@@ -1769,7 +1769,8 @@ POLITICS_PREAMBLE = """\
 # Politics at home (Task 5a, spec §§ 8.2, 8.3; te_pa_politics_effects.txt calls these). One branch or line an
 # interest group type (vanilla's and the mod's, numbered by key from 1): the country's patronage total for each
 # (te_pa_pat_<group>, pounds as the money counts), its modifier's multiplier (te_pa_pm_<group>), the campaign
-# money this election to the party a group leads (te_pa_cmp_<group>) and the momentum it bought (te_pa_cmm_<group>).
+# money this election to the party a group leads (te_pa_cmp_<group>) and the momentum it bought (te_pa_cmm_<group>);
+# on a firm, the patronage its secret money bought each group (te_pa_cms_<group>), taken back on exposure.
 # The per-group work is the hand-written helpers' (te_pa_<x>_one = { IG N }); these only name every group.
 """
 
@@ -1822,9 +1823,17 @@ def render_politics_effects(plan: Plan) -> str:
         by_type("te_pa_gen_pat_add", "te_pa_cm_ig", "te_pa_pat_add_one", [
             "# Scope: a country, scope:te_pa_cm_ig the interest group a firm's patronage goes to: the money (staged",
             "# te_pa_cm_units) onto its total."]),
-        by_type("te_pa_gen_pat_take", "te_pa_cm_ig", "te_pa_pat_take_one", [
-            "# Scope: a country, scope:te_pa_cm_ig a group whose secret patronage was exposed: what it bought (staged",
-            "# te_pa_cm_take) off its total."]),
+        by_type("te_pa_gen_cms_add", "te_pa_cm_ig", "te_pa_cms_add_one", [
+            "# Scope: a company, scope:te_pa_cm_ig the group its secret patronage went to: what the spend's secret",
+            "# part bought onto the firm's record for that group (te_pa_cms_<group>), so an exposure takes it back",
+            "# from the group it was given to."]),
+        per_group("te_pa_gen_cms_take", "te_pa_cms_take_one", [
+            "# Scope: a company whose secret campaign money was exposed (scope:te_pa_home its country): what it bought",
+            "# each group off that group's patronage total."]),
+        per_group("te_pa_gen_cms_quarter", "te_pa_cms_quarter_one", [
+            "# Scope: a company, the quarter: what its secret money bought each group fades with the patronage."]),
+        per_group("te_pa_gen_cms_clear", "te_pa_cms_clear_one", [
+            "# Scope: a company: its records of secret patronage go (the money faded below the floor, the clear)."]),
         by_type("te_pa_gen_cmp_add", "te_pa_cm_bet_ig", "te_pa_cmp_add_one", [
             "# Scope: a country, scope:te_pa_cm_bet_ig the largest member of the party a firm's campaign money backs",
             "# (te_pa_cm_pick): the money and the momentum it bought onto the party's record for this election."]),
@@ -1923,6 +1932,15 @@ def render_tariff_values(plan: Plan) -> str:
         by_index.append(f"\t{keyword} = {{ limit = {{ var:te_pa_tf_good ?= {plan.good_index(good)} }}"
                         f" value = te_pa_gen_tariff_{good} }}")
     out.append(_block(by_index + ["}"]))
+    petition = ["# Scope: a country. The import tariff level of the good its petition's record names (te_pa_pt_good,",
+                "# Task 5b), read at the answer without staging (te_pa_pt_tariff_met: an ask already met sets nothing);",
+                "# 0 for none.",
+                "te_pa_gen_tariff_pt = {", "\tvalue = 0"]
+    for n, good in enumerate(plan.tariff_goods()):
+        keyword = "if" if n == 0 else "else_if"
+        petition.append(f"\t{keyword} = {{ limit = {{ var:te_pa_pt_good ?= {plan.good_index(good)} }}"
+                        f" value = te_pa_gen_tariff_{good} }}")
+    out.append(_block(petition + ["}"]))
     return "\n".join(out)
 
 

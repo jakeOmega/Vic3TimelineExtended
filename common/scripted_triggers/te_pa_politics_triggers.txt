@@ -481,6 +481,25 @@ te_pa_pt_tariff_takeable = {
 	}
 }
 
+# Country scope. Its petition's tariff ask is already met at the answer (review B4): the good's import tariff level
+# (te_pa_gen_tariff_pt) is at or above the level asked for a raise (ask 2), at or below it for a lower tariff (ask 3),
+# because the government or the AI moved it during the countdown. Take it up then sets nothing, so it never moves the
+# tariff against what the firm asked (te_pa_pt_take_tariff).
+te_pa_pt_tariff_met = {
+	has_variable = te_pa_pt_good
+	has_variable = te_pa_pt_level
+	OR = {
+		AND = {
+			var:te_pa_pt_ask ?= 2
+			te_pa_gen_tariff_pt >= te_pa_v_pt_level
+		}
+		AND = {
+			var:te_pa_pt_ask ?= 3
+			te_pa_gen_tariff_pt <= te_pa_v_pt_level
+		}
+	}
+}
+
 # Company scope (scope:te_pa_firm the firm at its turn): it is the firm whose declared move is under way. Read in a
 # trigger_if behind its guard, so its negation never reads an unset move.
 te_pa_is_move_firm = {

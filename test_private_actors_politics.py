@@ -13,7 +13,10 @@ What is pinned here:
   in the cartel firm's lists, the side spend and the press after the goal's verb, stall widened (the quarter's stays
   the cartel's);
 - the presses' terms in the exposure hook, beside the inquiry's; the election's end hooked; ledger codes in 40-49;
-  the two self-checks with their play-test rows.
+  the two self-checks with their play-test rows;
+- secret money names no firm until exposed (the side's sums, its ranking, the row's total and the settlement's lines
+  count the open part), its exposure taints the foundation and takes back from each group what it was given, and
+  Donation Limits caps a firm's open money a year; the teardown drops a campaign's records and its wagers (review B).
 
 Run: .venv/bin/python -m pytest test_private_actors_politics.py -q
 """
@@ -279,6 +282,86 @@ class MoneyTest(unittest.TestCase):
         self.assertIn("te_pa_ef_public = yes", hidden)
         self.assertIn("multiply = te_pa_cm_secret_public_mult", block(POLITICS_VALUES, "te_pa_cm_secret_units_value"))
         self.assertIn("te_pa_cm_limit_share = 0.01", values)
+
+
+class SecretMoneyTest(unittest.TestCase):
+    """§ 4.6: secret campaign money names no firm until it is exposed (review B1, B3, B5, B9)."""
+
+    def test_the_named_figures_count_the_open_part_only(self):
+        side = block(POLITICS_EFFECTS, "te_pa_do_back_side")
+        # the side's sums and the firm's side spend take the open part; the secret part is held apart, unnamed
+        self.assertNotIn("te_pa_cm_paid", side)
+        self.assertIn("add = scope:te_pa_side_firm.var:te_pa_cm_open }", side)
+        self.assertIn("add = var:te_pa_cm_open", block(POLITICS_VALUES, "te_pa_side_spent_after"))
+        self.assertIn("add = var:te_pa_cm_hidden", block(POLITICS_VALUES, "te_pa_side_hidden_after"))
+        # the row shows what is known; the full sum stays where no firm is named (the Electoral Finance stance)
+        core = text("common/scripted_effects/te_pa_core_effects.txt")
+        self.assertIn("FROM = te_pa_campaign_open TO = te_pa_r_cm_total", core)
+        self.assertNotIn("FROM = te_pa_campaign_total TO", core)
+        self.assertNotIn("cm_hidden", block(POLITICS_VALUES, "te_pa_campaign_open_after"))
+        gen_values = text(gen.VALUES_OUT)
+        stance = gen_values[gen_values.index("\nte_pa_gen_campaign_share = {"):]
+        self.assertIn("var:te_pa_campaign_total", stance[:stance.index("\n}")])
+        # the ranking and the settlement's lines read the open figure only
+        self.assertEqual(parse(POLITICS_VALUES)["te_pa_side_rank_order"][1], {"value": ("=", "te_pa_v_side_spent")})
+        settle = block(POLITICS_EFFECTS, "te_pa_sides_settle")
+        self.assertIn("TOTAL = te_pa_side_for VERB = 41", settle)
+        self.assertIn("te_pa_drop = { VAR = te_pa_side_hidden }", settle)
+
+    def test_an_exposure_names_it_and_takes_back_by_group(self):
+        expose = block(POLITICS_EFFECTS, "te_pa_expose_cm")
+        reveal = expose.index("te_pa_ledger_reveal = { WHICH = cm }")
+        # what it gave in secret joins the named figures only here
+        self.assertLess(reveal, expose.index("name = te_pa_campaign_open value = te_pa_v_campaign_total"))
+        self.assertIn("value = te_pa_side_spent_exposed", expose)
+        self.assertIn("te_pa_sides_top = yes", expose)
+        # B3: the foundation is tainted, as every other exposure's costs do
+        self.assertIn("te_pa_taint_found = yes", expose)
+        self.assertIn("te_pa_press_discredit = yes", expose)
+        # B5: kept by group at the spend, taken back from each group
+        self.assertIn("te_pa_gen_cms_take = yes", expose)
+        self.assertIn("te_pa_gen_cms_add = yes", block(POLITICS_EFFECTS, "te_pa_campaign_spend"))
+        self.assertNotIn("te_pa_cm_secret_ig", text(POLITICS_EFFECTS))
+        generated = parse(gen.EFFECTS_OUT)
+        for name, helper in (("te_pa_gen_cms_add", "te_pa_cms_add_one"), ("te_pa_gen_cms_take", "te_pa_cms_take_one"),
+                             ("te_pa_gen_cms_quarter", "te_pa_cms_quarter_one"),
+                             ("te_pa_gen_cms_clear", "te_pa_cms_clear_one")):
+            with self.subTest(effect=name):
+                groups = {dict(items(v)).get("IG") for k, v in walk(generated[name][1]) if k == helper}
+                self.assertEqual(groups, set(plan().igs))
+        take = block(POLITICS_EFFECTS, "te_pa_cms_take_one")
+        self.assertIn("te_pa_pat_take_one = { IG = $IG$ }", take)
+        self.assertIn("remove_variable = te_pa_cms_$IG$", take)
+        # the quarter fades it and the clear drops it with the money
+        quarter = block(POLITICS_EFFECTS, "te_pa_politics_firm_quarter")
+        self.assertIn("te_pa_gen_cms_quarter = yes", quarter)
+        self.assertIn("te_pa_gen_cms_clear = yes", quarter)
+        self.assertIn("te_pa_gen_cms_clear = yes", block(POLITICS_EFFECTS, "te_pa_politics_clear"))
+
+    def test_donation_limits_caps_a_firms_open_money_a_year(self):
+        # B9: the cap reads the firm's open money since its last turn, and the turn starts the count again
+        room = block(POLITICS_VALUES, "te_pa_cm_cap_room")
+        self.assertIn("owner = { add = te_pa_cm_cap }", room)
+        self.assertIn("subtract = te_pa_v_cm_open_year", room)
+        self.assertIn("max = te_pa_cm_cap_room", block(POLITICS_VALUES, "te_pa_cm_open_value"))
+        self.assertIn("subtract = te_pa_cm_cap_room", block(POLITICS_VALUES, "te_pa_cm_hidden_value"))
+        self.assertIn("name = te_pa_cm_open_year value = te_pa_cm_open_year_after",
+                      block(POLITICS_EFFECTS, "te_pa_campaign_spend"))
+        self.assertIn("add = var:te_pa_cm_open", block(POLITICS_VALUES, "te_pa_cm_open_year_after"))
+        turn = block(POLITICS_EFFECTS, "te_pa_politics_turn")
+        self.assertLess(turn.index("te_pa_drop = { VAR = te_pa_cm_open_year }"), turn.index("te_pa_stake_pick"))
+        self.assertEqual(callers("te_pa_politics_turn"), {"te_pa_turn"})
+
+
+class TeardownTest(unittest.TestCase):
+    def test_the_rule_off_mid_campaign_leaves_no_campaign_behind(self):
+        # B6: the campaign's records and the firms' wagers on it go with the election awaiting settlement
+        teardown = block(POLITICS_EFFECTS, "te_pa_politics_teardown")
+        self.assertIn("te_pa_drop = { VAR = te_pa_elect_end }", teardown)
+        self.assertIn("te_pa_gen_campaign_clear = yes", teardown)
+        wager = teardown[teardown.index("limit = { var:te_pa_bet_form ?= 1 }"):]
+        for var in ("te_pa_bet_ig", "te_pa_bet_form", "te_pa_bet_out", "te_pa_bet_until"):
+            self.assertIn(f"te_pa_drop = {{ VAR = {var} }}", wager[:wager.index("\n\t}")])
 
 
 class VerbsTest(unittest.TestCase):
