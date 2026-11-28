@@ -656,8 +656,8 @@ python3 scripts/analysis/ai_probe_report.py report <run folder>/fixture_debug.lo
     government ordered") and our Involvement in the region falls by what it had built (see `involvement_taken_back`).
 142. **Stay quietly.** A firm with Boldness 30 or more may keep the concession open at half strength in secret from us:
     from the firm's next quarter nothing of ours names it, as if it had complied: no line in our ledger, no concession
-    on the firm's row, no blue on the Concessions map, nothing in our Abroad section, and our Involvement in the region
-    doesn't creep back. The host's Abroad section lists it as "A foreign firm", and its lines there read "Author
+    on the firm's row, no blue on the Concessions map, nothing in our Abroad section, no "<company> Concession"
+    modifier left on the host's state, and our Involvement in the region doesn't creep back. The host's Abroad section lists it as "A foreign firm", and its lines there read "Author
     unknown". The firm bribes, hires men and petitions for it no more, and no rival contests it. The host may still
     expel it: no notice to us, no relations lost. Exposed at the firm's yearly roll: relations with the host −10, our
     ledger shows the line "keeps its concession in <state> open against its government's orders" (its hover dated

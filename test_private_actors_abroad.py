@@ -527,6 +527,8 @@ class ReviewDTest(unittest.TestCase):
         self.assertIn("NOT = { te_pa_cn_is_quiet = { N = $N$ } }",
                       block(text("common/scripted_triggers/te_journal_map_triggers.txt"), "te_jmap_pa_ours_slot"))
         self.assertIn("NOT = { te_pa_cn_is_quiet = { N = $N$ } }", block(self.fx, "te_pa_cn_involve"))
+        # the state modifier names the company: a quiet slot's multiplier is 0, so the apply removes it
+        self.assertIn("NOT = { te_pa_cn_is_quiet = { N = $N$ } }", block(self.fx, "te_pa_cn_mult_write"))
         self.assertIn("te_pa_cn_involve = { N = $N$ }", block(self.fx, "te_pa_cn_slot_quarter"))
         self.assertIn("NOT = { te_pa_cn_is_quiet = { N = $N$ } }", block(self.tr, "te_pa_ab_out_of"))
 

@@ -1134,11 +1134,16 @@ te_pa_cn_stale = {
 	}
 }
 
-# State scope. Slot N's multiplier for its modifier (te_pa_cn_mult_value with the slot loaded), 0 for an empty slot.
+# State scope. Slot N's multiplier for its modifier (te_pa_cn_mult_value with the slot loaded), 0 for an empty slot
+# and for one kept quietly (te_pa_cn_is_quiet): the modifier carries the company's name, which the home could read on
+# the host's state, so a quiet concession works the state unseen and its firm keeps only its half yield.
 te_pa_cn_mult_write = {
 	set_variable = { name = te_pa_st_cn_mult$N$ value = 0 }
 	if = {
-		limit = { has_variable = te_pa_c$N$_str }
+		limit = {
+			has_variable = te_pa_c$N$_str
+			NOT = { te_pa_cn_is_quiet = { N = $N$ } }
+		}
 		te_pa_cn_load = { N = $N$ }
 		set_variable = { name = te_pa_st_cn_mult$N$ value = te_pa_cn_mult_value }
 		te_pa_cn_unload = yes
