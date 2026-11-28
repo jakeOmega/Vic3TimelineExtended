@@ -676,7 +676,7 @@ At most once a year (it looks monthly, and runs the first month its gate holds) 
 
 ## The AI electrification pass (#1877, 2026-11-28)
 
-Monthly, an AI country with Electrical Generation queues a batch of coal and oil plant levels (at most 10) in the one of its states shortest of Electricity (what it buys plus what its urban centers would take on electric street lights, less its plants' capacity or what is made there if more), while it has under a year of government construction queued and fewer than 3 batches of the pass's waiting; and switches a state's urban centers to electric street lights once what it can count on and does not already buy covers four-fifths of the lights' need, leaving for 180 days a state the AI put back. Details: `docs/systems/mod_systems/ai.md` § AI Electrification Pass, with the first test run's figures.
+Monthly, an AI country with Electrical Generation treats each of its power grids, or a state off a grid, as one reach; switches a state's urban centers to electric street lights once its reach's plants could make a quarter of what the reach would use with them on, leaving for 180 days a state the AI put back; queues a batch of coal and oil plant levels (at most 10), sized to light every urban center the reach serves at a quarter, in the reach's largest plant state, one batch at a time a reach, or in the largest unlit city that no grid with plants borders, while it has under a year of government construction queued and fewer than 3 batches of the pass's waiting; and with Electrical Capacitors queues one Grid Transfer Station a month where it would carry the plants' power. Details: `docs/systems/mod_systems/ai.md` § AI Electrification Pass, with the test runs' figures.
 
 ### Self-checks
 
