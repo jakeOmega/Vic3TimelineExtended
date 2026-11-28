@@ -1,0 +1,353 @@
+﻿# Private Actors, technology: research, the laboratory, espionage (docs/systems/mod_systems/private_actors.md
+# § Technology; spec §§ 10, 4.7, 13; plan Task 7). A Technical Lead's verbs (te_pa_act_tech, after te_pa_tech_pick has
+# read what the firm would research and steal), the laboratory's founding and quarter, and the clear and teardown.
+# Numbers in te_pa_tech_values.txt, triggers in te_pa_tech_triggers.txt; the per-technology rules (add_technology_progress
+# takes a literal, and script has no technology iterator) and the laboratory's modifiers, one a firm type, are
+# generated (te_pa_gen_effects.txt, te_pa_gen_modifiers.txt; gen_private_actors.py).
+#
+# On the firm (company variables, unset while unused; te_pa_tech_clear drops them with the firm):
+#   te_pa_rs_tech (the technology its research goes to this turn, every researchable technology's number by key from
+#     1; 0 none), te_pa_rs_size (1 a full grant, te_pa_research_half half), te_pa_rs_steps (the ladder's step),
+#     te_pa_rs_amt (the progress the grant gave)
+#   te_pa_sp_cand, te_pa_sp_tech (a theft's candidate and the technology found; 0 none), te_pa_sp_amt (what the
+#     theft gave), te_pa_sp_exposed (1: the target exposed it)
+#   te_pa_lab 0-100, te_pa_lab_state (the seat it stands in), te_pa_lab_mark (1 once the ledger marked it full),
+#     te_pa_lab_mult (its modifier's multiplier), te_pa_lab_tp (the throughput edge it gives, for the row),
+#     te_pa_lab_again (no new laboratory before this month)
+# Written by te_pa_gen_assess at each turn (te_pa_gen_effects.txt): te_pa_g_tech_c1-_c3 (the first three of its
+# sector's technologies by era that the home country can research), te_pa_g_tech_cur (the one it is researching, when
+# on the list), te_pa_g_main (its main building type's number, for the rival test).
+#
+# Ledger verbs (Task 7's 80-99), each a predicate after the firm's name (te_pa_custom_loc.txt):
+#   80 funds research on <tech> (size: the progress)          81 founds a laboratory in <state>
+#   82 builds its laboratory to full strength                 83 no longer keeps a laboratory
+#   84 steals research on <tech> from a firm of <country> (KNOWN 0, the thief's home ledger; size: the progress)
+#   85 is exposed stealing research on <tech> from a firm of <country> (the thief's home ledger)
+#   86 steals research on <tech> from a firm of this country (KNOWN 0, the target's ledger)
+#   87 of <country> is exposed stealing research on <tech> from a firm of this country (the target's ledger)
+#   88 has its laboratory robbed of <size> strength by a rival's espionage (the target's ledger, the robbed firm)
+# A theft is exposed or not when it is made (§ 10.2: the target's counterintelligence), so its lines are written
+# known or unknown and never revealed later. Unexposed it shows nowhere on the thief's row (§ 4.6).
+
+# ---------------------------------------------------------------------------
+# The turn (te_pa_act's A Technical Lead branch, before te_pa_act_tech)
+# ---------------------------------------------------------------------------
+
+# Company scope, the turn (scope:te_pa_firm the firm, scope:te_pa_home its country). What it would research and what it
+# would steal, both behind the gate (te_pa_tech_worth, § 13):
+#   - research: the technology the home country is researching, first for a Favored firm (§ 4.7) and always under
+#     State Intellectual Property (§ 10.3), whatever its list; else that technology while it is on its list; else the
+#     earliest on its list it can research (te_pa_g_tech_cur, _c1);
+#   - a theft, for a firm willing to steal (te_pa_spy_willing): the first of its candidates (the technology being
+#     researched when on its list, then the first three it can research) that a rival firm's country holds
+#     (te_pa_gen_steal_find, te_pa_steal_find), with that country in scope:te_pa_sp_target.
+te_pa_tech_pick = {
+	set_variable = { name = te_pa_rs_tech value = 0 }
+	set_variable = { name = te_pa_sp_tech value = 0 }
+	clear_saved_scope = te_pa_sp_target
+	if = {
+		limit = { te_pa_tech_worth = yes }
+		if = {
+			limit = { te_pa_rs_state_first = yes }
+			set_variable = { name = te_pa_rs_tech value = te_pa_firm_research_now }
+		}
+		if = {
+			limit = { var:te_pa_rs_tech ?= 0 }
+			set_variable = { name = te_pa_rs_tech value = te_pa_v_tech_cur }
+		}
+		if = {
+			limit = { var:te_pa_rs_tech ?= 0 }
+			set_variable = { name = te_pa_rs_tech value = te_pa_v_tech_c1 }
+		}
+		if = {
+			limit = { te_pa_spy_willing = yes }
+			te_pa_steal_try = { VAR = te_pa_g_tech_cur }
+			te_pa_steal_try = { VAR = te_pa_g_tech_c1 }
+			te_pa_steal_try = { VAR = te_pa_g_tech_c2 }
+			te_pa_steal_try = { VAR = te_pa_g_tech_c3 }
+		}
+	}
+}
+
+# Company scope, inside te_pa_tech_pick. One theft candidate (the variable VAR holds its number), while none is found
+# yet: a rival's country holding it, looked for through the generated key lookup.
+te_pa_steal_try = {
+	if = {
+		limit = {
+			var:te_pa_sp_tech ?= 0
+			has_variable = $VAR$
+			var:$VAR$ > 0
+		}
+		set_variable = { name = te_pa_sp_cand value = var:$VAR$ }
+		te_pa_gen_steal_find = yes
+		if = {
+			limit = { exists = scope:te_pa_sp_target }
+			set_variable = { name = te_pa_sp_tech value = var:te_pa_sp_cand }
+		}
+	}
+}
+
+# Company scope, from te_pa_gen_steal_find with the technology's key (TECH). A country, not the firm's own, that holds
+# it and has a rival firm of it (te_pa_rival_firm), saved as scope:te_pa_sp_target: the technology read first, the
+# cheapest test, then the country's firms.
+te_pa_steal_find = {
+	random_country = {
+		limit = {
+			has_technology_researched = $TECH$
+			NOT = { this = scope:te_pa_home }
+			any_company = { te_pa_rival_firm = yes }
+		}
+		save_scope_as = te_pa_sp_target
+	}
+}
+
+# ---------------------------------------------------------------------------
+# The verbs (te_pa_act_tech, A Technical Lead's list: te_pa_trust_effects.txt's te_pa_act dispatches to it)
+# ---------------------------------------------------------------------------
+
+# A Technical Lead (§ 10.2): a bold firm steals from a rival's country first, where one holds a technology on its
+# list; otherwise it pays for research. Its laboratory is the opportunistic check after the list (te_pa_act).
+te_pa_act_tech = {
+	if = {
+		limit = { te_pa_can_steal = yes }
+		te_pa_do_steal = yes
+	}
+	else_if = {
+		limit = { te_pa_can_research = yes }
+		te_pa_do_research = yes
+	}
+}
+
+# Company scope, the turn. Research (§ 10.2): the full grant if it can pay for it, else half the grant at half the
+# price, through te_pa_spend_funds; the generated ladder gives the technology its literal progress (the step:
+# te_pa_rs_steps_value, the laboratory's and the open laws' lift on the size), which the country keeps. Ledger 80.
+te_pa_do_research = {
+	if = {
+		limit = { te_pa_v_funds >= te_pa_research_cost_value }
+		set_variable = { name = te_pa_rs_size value = 1 }
+		te_pa_spend_funds = { AMOUNT = te_pa_research_cost_value }
+	}
+	else = {
+		set_variable = { name = te_pa_rs_size value = te_pa_research_half }
+		te_pa_spend_funds = { AMOUNT = te_pa_research_half_value }
+	}
+	if = {
+		limit = { var:te_pa_spent ?= 1 }
+		set_variable = { name = te_pa_rs_steps value = te_pa_rs_steps_value }
+		set_variable = { name = te_pa_rs_amt value = 0 }
+		te_pa_gen_research_grant = yes
+		if = {
+			limit = { var:te_pa_rs_amt > 0 }
+			save_scope_value_as = { name = te_pa_l_size value = var:te_pa_rs_amt }
+			save_scope_as = te_pa_l_actor
+			scope:te_pa_home = { te_pa_ledger_add = { VERB = 80 KNOWN = 1 } }
+			te_pa_ledger_note_tech = { VAR = te_pa_rs_tech }
+		}
+	}
+}
+
+# Company scope, the turn. Espionage (§ 10.2): it pays, the theft's literal progress goes to its home country (the
+# pattern of covert tech theft's grant, smaller, with no operation and no slot), and the target's counterintelligence
+# rolls once (te_pa_spy_expose_value, read in the target's scope). Unexposed, the lines in both ledgers name no author
+# (§ 4.6); exposed, te_pa_spy_exposed.
+te_pa_do_steal = {
+	te_pa_spend_funds = { AMOUNT = te_pa_spy_cost_value }
+	if = {
+		limit = { var:te_pa_spent ?= 1 }
+		set_variable = { name = te_pa_sp_amt value = 0 }
+		te_pa_gen_steal_grant = yes
+		if = {
+			limit = { var:te_pa_sp_amt > 0 }
+			save_scope_as = te_pa_sp_firm
+			set_variable = { name = te_pa_sp_exposed value = 0 }
+			scope:te_pa_sp_target = {
+				random = {
+					chance = te_pa_spy_expose_value
+					scope:te_pa_sp_firm = { set_variable = { name = te_pa_sp_exposed value = 1 } }
+				}
+			}
+			if = {
+				limit = { var:te_pa_sp_exposed ?= 1 }
+				te_pa_spy_exposed = yes
+			}
+			else = {
+				te_pa_spy_lines = { HOME_VERB = 84 TARGET_VERB = 86 KNOWN = 0 }
+			}
+		}
+	}
+}
+
+# Company scope, the thief (scope:te_pa_sp_firm, scope:te_pa_sp_target the country it stole from). Its theft's line in
+# its home's ledger (HOME_VERB, the target country named) and in the target's (TARGET_VERB, its home named), the
+# technology and the progress on each, author known or not (KNOWN).
+te_pa_spy_lines = {
+	save_scope_as = te_pa_l_actor
+	save_scope_value_as = { name = te_pa_l_size value = var:te_pa_sp_amt }
+	scope:te_pa_sp_target = { save_scope_as = te_pa_l_target }
+	scope:te_pa_home = { te_pa_ledger_add = { VERB = $HOME_VERB$ KNOWN = $KNOWN$ } }
+	te_pa_ledger_note_tech = { VAR = te_pa_sp_tech }
+	save_scope_as = te_pa_l_actor
+	save_scope_value_as = { name = te_pa_l_size value = var:te_pa_sp_amt }
+	scope:te_pa_home = { save_scope_as = te_pa_l_target }
+	scope:te_pa_sp_target = { te_pa_ledger_add = { VERB = $TARGET_VERB$ KNOWN = $KNOWN$ } }
+	te_pa_ledger_note_tech = { VAR = te_pa_sp_tech }
+}
+
+# Company scope, the thief, its theft exposed (§ 10.2): its lines in both ledgers name it (85, 87); it pays an
+# exposure's costs (Standing, halved by its press; its foundation tainted and its press discredited: § 4.6's package,
+# te_pa_exposure_costs); the two countries' relations fall a little; and each of the target's rival firms with a
+# laboratory loses te_pa_lab_robbed of its strength (ledger 88 in the target's ledger), which its own quarter reads.
+te_pa_spy_exposed = {
+	te_pa_spy_lines = { HOME_VERB = 85 TARGET_VERB = 87 KNOWN = 1 }
+	te_pa_exposure_costs = yes
+	scope:te_pa_home = {
+		change_relations = { country = scope:te_pa_sp_target value = te_pa_spy_relations }
+	}
+	scope:te_pa_sp_target = {
+		every_company = {
+			limit = {
+				te_pa_rival_firm = yes
+				te_pa_v_lab > 0
+			}
+			set_variable = { name = te_pa_lab value = te_pa_lab_after_robbery }
+			save_scope_as = te_pa_l_actor
+			save_scope_value_as = { name = te_pa_l_size value = te_pa_lab_robbed }
+			owner = { te_pa_ledger_add = { VERB = 88 KNOWN = 1 } }
+		}
+	}
+}
+
+# Company scope, straight after a te_pa_ledger_add: the technology the firm's variable VAR numbers on the new entry,
+# for te_pa_ledger_tech (generated: every researchable technology by key, from 1).
+te_pa_ledger_note_tech = {
+	save_scope_as = te_pa_l_tech_firm
+	if = {
+		limit = {
+			exists = scope:te_pa_l_new
+			has_variable = $VAR$
+		}
+		scope:te_pa_l_new = {
+			set_variable = { name = te_pa_l_tech value = scope:te_pa_l_tech_firm.var:$VAR$ }
+		}
+	}
+}
+
+# ---------------------------------------------------------------------------
+# The laboratory (§ 10.2), at the seat
+# ---------------------------------------------------------------------------
+
+# Company scope, the turn (te_pa_act's opportunistic check). Founds a laboratory at its seat: the founding cost, then
+# upkeep each quarter. Its modifier comes with the next quarter, the one refresh site. Ledger 81.
+te_pa_do_found_lab = {
+	te_pa_spend_funds = { AMOUNT = te_pa_lab_cost_value }
+	if = {
+		limit = { var:te_pa_spent ?= 1 }
+		set_variable = { name = te_pa_lab value = te_pa_lab_start }
+		set_variable = { name = te_pa_lab_state value = var:te_pa_seat }
+		set_variable = { name = te_pa_lab_mark value = 0 }
+		save_scope_as = te_pa_l_actor
+		var:te_pa_seat ?= { save_scope_as = te_pa_l_target }
+		scope:te_pa_home = { te_pa_ledger_add = { VERB = 81 KNOWN = 1 } }
+	}
+}
+
+# Company scope, the quarter (te_pa_tech_firm_quarter; scope:te_pa_home its country, ROOT the country). It ends when
+# its state has left the country (§ 13); otherwise upkeep through te_pa_spend_funds: paid, it grows (5 a year, 8 with
+# a Ministry of Science); unpaid, it decays; at 0, a rival's theft having robbed it or not, it is gone. Then its
+# modifier is replaced, at its strength times the Intellectual Property law's factor (te_pa_gen_lab_apply, the one
+# refresh site), and the row's figure written.
+te_pa_lab_quarter = {
+	if = {
+		limit = { te_pa_v_lab > 0 }
+		if = {
+			limit = {
+				NOT = {
+					var:te_pa_lab_state ?= {
+						exists = owner
+						owner = scope:te_pa_home
+					}
+				}
+			}
+			te_pa_lab_end = yes
+		}
+		else = {
+			te_pa_spend_funds = { AMOUNT = te_pa_lab_upkeep_value }
+			if = {
+				limit = { var:te_pa_spent ?= 1 }
+				set_variable = { name = te_pa_lab value = te_pa_lab_after_growth }
+			}
+			else = {
+				set_variable = { name = te_pa_lab value = te_pa_lab_after_decay }
+			}
+			if = {
+				limit = { te_pa_v_lab <= 0 }
+				te_pa_lab_end = yes
+			}
+			else = {
+				if = {
+					limit = {
+						te_pa_v_lab >= te_pa_lab_full
+						NOT = { var:te_pa_lab_mark ?= 1 }
+					}
+					set_variable = { name = te_pa_lab_mark value = 1 }
+					te_pa_ledger_firm = { VERB = 82 }
+				}
+				set_variable = { name = te_pa_lab_mult value = te_pa_lab_mult_value }
+				set_variable = { name = te_pa_lab_tp value = te_pa_lab_tp_value }
+				te_pa_gen_lab_apply = yes
+			}
+		}
+	}
+}
+
+# Company scope (scope:te_pa_home its country). The laboratory ends: its modifier comes off, its record goes, the firm
+# founds no other for te_pa_lab_again_months, and the ledger says so (83).
+te_pa_lab_end = {
+	te_pa_gen_lab_remove = yes
+	te_pa_drop = { VAR = te_pa_lab }
+	te_pa_drop = { VAR = te_pa_lab_state }
+	te_pa_drop = { VAR = te_pa_lab_mark }
+	te_pa_drop = { VAR = te_pa_lab_mult }
+	te_pa_drop = { VAR = te_pa_lab_tp }
+	set_variable = { name = te_pa_lab_again value = te_pa_lab_again_value }
+	te_pa_ledger_firm = { VERB = 83 }
+}
+
+# ---------------------------------------------------------------------------
+# The chassis's calls (one line each in te_pa_core_effects.txt)
+# ---------------------------------------------------------------------------
+
+# Company scope, the quarter (te_pa_quarter's walk of the firms): its laboratory.
+te_pa_tech_firm_quarter = {
+	te_pa_lab_quarter = yes
+}
+
+# Country scope, te_pa_teardown (the rule switched off). Every firm type's laboratory modifier off the country, which
+# also reaches one whose firm has gone. The laboratories' strengths stay on the records, so switching the rule back on
+# re-applies the modifiers at the next quarter.
+te_pa_tech_teardown = {
+	te_pa_gen_lab_remove_all = yes
+}
+
+# Company scope, te_pa_clear_firm (the company disbanded; scope:te_pa_home its country): its laboratory's modifier
+# comes off, and its laboratory and research records go.
+te_pa_tech_clear = {
+	if = {
+		limit = { te_pa_v_lab > 0 }
+		te_pa_gen_lab_remove = yes
+	}
+	te_pa_drop = { VAR = te_pa_lab }
+	te_pa_drop = { VAR = te_pa_lab_state }
+	te_pa_drop = { VAR = te_pa_lab_mark }
+	te_pa_drop = { VAR = te_pa_lab_mult }
+	te_pa_drop = { VAR = te_pa_lab_tp }
+	te_pa_drop = { VAR = te_pa_lab_again }
+	te_pa_drop = { VAR = te_pa_rs_tech }
+	te_pa_drop = { VAR = te_pa_rs_size }
+	te_pa_drop = { VAR = te_pa_rs_steps }
+	te_pa_drop = { VAR = te_pa_rs_amt }
+	te_pa_drop = { VAR = te_pa_sp_cand }
+	te_pa_drop = { VAR = te_pa_sp_tech }
+	te_pa_drop = { VAR = te_pa_sp_amt }
+	te_pa_drop = { VAR = te_pa_sp_exposed }
+}

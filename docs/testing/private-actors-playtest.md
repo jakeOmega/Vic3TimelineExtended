@@ -15,7 +15,8 @@ and the top-bar alerts (items 31 to 44, and the `charter_monopoly` self-check). 
 the law being enacted, stall and speed, campaign money and patronage, the press and the Politics section (items 45 to
 58, and the `law_progress` and `momentum_from_pulse` self-checks). Task 5b adds tariffs read per good, the petition for
 a law or a tariff with its sides, and the government's pledge (items 59 to 72, and the `ai_keeps_enactment` and
-`tariff_from_script` self-checks).
+`tariff_from_script` self-checks). Task 7 adds technology: research, the laboratory and espionage (items 73 to
+82, and the `firm_research` self-check).
 
 ## Self-checks
 
@@ -37,6 +38,7 @@ turn-time checks wait for 20 firms, so the first lines come within a few months 
 | `momentum_from_pulse` (probe 9) | armed at the first campaign money that buys momentum (`te_pa_campaign_spend`, in a campaign); the party's momentum read just before, at once after, and at the country's next monthly pulse | `momentum` rose by half the amount or more at once: `add_momentum` from a pulse moves the party's momentum; `in_government` says whether it was a governing party (probe 9's "for any party") | no rise at once: if `month` rose by the amount, the effect waits for a tick and works (move the OK to the month's read); if not, it does nothing from a pulse | patronage everywhere: `te_pa_cm_momentum_form` = `always = no` |
 | `ai_keeps_enactment` (probe 13) | armed when an AI government that took up a firm's petition for a law starts enacting it from script (`te_pa_pledge_start`, `start_enactment`, while it enacts nothing); read three months later | `same=1` (still enacting it) or `passed=1`: an AI country keeps an enactment script started; `now=1` says the enactment began at once | `now=0`: `start_enactment` started nothing; `now=1 same=0 passed=0`: the AI dropped it at its review (or it failed on its own: read the law panel's history) | the AI's pledge is only the head start: take `start_enactment` out of `te_pa_pledge_start`, and the free speed (and the kept line) comes when the AI enacts the law by itself |
 | `tariff_from_script` (probe 14) | armed at the first pledged tariff (`te_pa_pt_take_tariff`), just after `set_import_tariff_level`; read at the country's next monthly pulse, before any pledge's re-assert | `month` equals `want`: the tariff set from script took and held a month (`now` says whether it read at once; `ai` whose government it was) | `now` off `want`: the set was refused (the 3-month cooldown, the trade policy or a treaty: read the market panel); `now` on and `month` off: the government changed it back | the pledge is the player's to keep by hand (the event's tooltip says "set it to …" in place of setting it), and the monthly check reads the level and counts a lapse as a refusal (built) |
+| `firm_research` (Task 7) | the first research grant (`te_pa_gen_research_era_<N>`) whose technology reads under a quarter of the grant's progress before it; read at once after it | the technology reads at least three quarters of the grant (`after>=HIT`): `add_technology_progress` from a pulse moved it by about its amount | it reads less: the grant didn't land, or `has_technology_progress` (never used in the mod before; its form is guessed as `{ technology progress }`) reads otherwise: look in `error.log` at load for it, and at the technology panel's bar | the firm's research as a timed `country_weekly_innovation_mult` modifier on the home country, sized to the grant, in place of `add_technology_progress` |
 
 ## In the game
 
@@ -307,3 +309,46 @@ turn-time checks wait for 20 firms, so the first lines come within a few months 
     party with the most clout ("<firm> gives … to the campaign of the party of <group>").
 72. **Rules off with a pledge.** As the rules-off list's Private Actors section says: the petition's record and every
     pledge go, and none is counted broken; a tariff a pledge set stays where it is.
+
+### Technology (Task 7)
+
+73. **Research.** A firm whose goal is A Technical Lead logs "<firm> funds research on <technology>, +<n> progress"
+    once a year. The technology is one its buildings use, the earliest the country can research, or the country's
+    current research when that is on its list; the technology panel shows the bar moved by about 5% of its era's cost
+    (era 1: 375). Say whether a firm pushing a technology the player did not choose feels like a will of its own or
+    like noise.
+74. **The Favored aim and State Intellectual Property.** Favor a firm seeking A Technical Lead: its next grant goes to
+    the country's current research, whatever it is, and the posture's hover says so. Under State Intellectual Property
+    every firm's goes there, and A Technical Lead's weight on the detail reads half what it did (as under No IP
+    Protection).
+75. **The laboratory.** A firm seeking A Technical Lead with two years' Funds founds a laboratory ("<firm> founds a
+    laboratory in <state>", its seat): a Laboratory chip on its row, whose hover gives its strength, its state, the
+    research lift and the throughput edge. It grows 5 a year (8 under Ministry of Science Established) and at 100 logs
+    "builds its laboratory to full strength". Its next grants are larger (read `te_pa_rs_steps` on the firm: 8 at
+    strength 0, 16 at 100).
+76. **The laboratory's modifier.** From the quarter after it is founded, the country's modifiers show "<company>
+    Laboratory", raising each of its building types' throughput (+5% at 100, in proportion). Under No IP Protection,
+    Creative Commons and Open Source Innovation it shows nothing (the edge is 0); under Strict IP Protection twice the
+    figure. Say whether the throughput moves the buildings' output as the cartel's cut does (`cartel_rents` reads the
+    same kind of modifier).
+77. **The patent pool.** Under Strict IP Protection a firm seeking Dominance or A Protected Market whose laboratory has
+    reached 80 forms a cartel at 40% of its sector (Task 4a's branch reading `te_pa_lab`).
+78. **Espionage.** A firm with a bold executive (`te_pa_bold_t` 0.25 or more) and A Technical Lead, where another
+    country holds a technology on its list and has a firm of the same type or main building type, steals it: the
+    thief's ledger reads "Author unknown: a firm steals research on <technology> from a firm of <country>", the
+    victim's "Author unknown: a firm steals research on <technology> from a firm of this country", and the thief's row
+    shows nothing of it. The progress is 2.5% of the era's cost.
+79. **A theft exposed.** Against a country with high intelligence capacity (a great power) about a quarter of thefts
+    are caught: both ledgers name the firm ("is exposed stealing research on …", "<firm> of <country> is exposed …"),
+    the thief loses 15 Standing (its press discredited, its foundation tainted), the two countries' relations fall by
+    5, and the victim's firm of that sector with a laboratory logs "has its laboratory robbed of 10 strength". Strict IP
+    Protection on the victim's side makes it likelier, No IP Protection less likely.
+80. **The gate.** A firm with no gap (every technology of its sector held) and no laboratory never takes A Technical
+    Lead and never reaches the research rules; a firm with a laboratory and no gap keeps its laboratory but has no
+    research to fund.
+81. **Rules off with technology.** As the rules-off list's Private Actors section says: every "<company> Laboratory"
+    leaves the country within a month; switched back on, the modifiers return at the next quarter from the strengths
+    kept.
+82. **A laboratory's end.** Stop a laboratory's upkeep (set the firm's `te_pa_funds` to 0 with the console): it decays
+    5 a year and at 0 logs "no longer keeps a laboratory", and its modifier goes at that quarter. A seat state ceded
+    away ends it at the next quarter.

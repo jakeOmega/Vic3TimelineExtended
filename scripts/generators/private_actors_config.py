@@ -62,6 +62,23 @@ NUMBERS = {
     # strength this much (the generated te_pa_patronage_<group> modifiers carry it, applied with the total over
     # its full figure, at most 1: "capped at 20%").
     "patronage_cap": 0.2,
+    # Technology (Task 7, § 10.2): a firm's research adds at most research_share of a technology's cost a year (its
+    # era's cost, common/technology/eras/00_eras.txt), at strength 100 its laboratory makes it count
+    # research_lab_extra more (double, in proportion below), and Creative Commons and Open-Source Innovation
+    # research_open_ip_extra more (§ 10.3). add_technology_progress takes a literal, so the grant is a ladder of
+    # literal rungs, each research_steps-th of the base grant: the firm's multipliers are rounded down to a rung,
+    # never up past the cap (te_pa_rs_steps_value, te_pa_tech_values.txt).
+    "research_share": 0.05,
+    "research_lab_extra": 1,
+    "research_open_ip_extra": 0.25,
+    "research_steps": 8,
+    # Espionage (§ 10.2): a theft adds steal_share of the technology's cost, half a year's research and a tenth of
+    # what an established covert operation's monthly theft gives (covert_tech_theft_share, 5% at base).
+    "steal_share": 0.025,
+    # The laboratory at strength 100 (§ 10.2: "it knows how to run what it invented"): the throughput of each of
+    # its type's building types in the home country, in proportion below (te_pa_lab_<type>, applied with its
+    # strength over 100 times the Intellectual Property law's factor, § 10.3).
+    "lab_throughput": 0.05,
 }
 
 # ---------------------------------------------------------------------------
@@ -718,7 +735,8 @@ NEUTRAL_IDEOLOGIES = {
 @dataclass(frozen=True)
 class NameLoc:
     key: str        # the customizable localization's key
-    kind: str       # "good", "law" or "ig" (an interest group type, numbered by key from 1)
+    kind: str       # "good", "law", "ig" (an interest group type, numbered by key from 1) or "tech" (a
+                    # researchable technology, numbered by key from 1: Plan.research)
     variable: str   # the variable holding the index
     scope: str = "container"  # the custom loc's type: a script container's variable, or a country's
 
@@ -748,4 +766,6 @@ NAME_LOCS = (
     NameLoc("te_pa_pt_good_name", "good", "te_pa_pt_good", "country"),
     NameLoc("te_pa_row_pl_law", "law", "te_pa_r_pl_law"),
     NameLoc("te_pa_row_pl_good", "good", "te_pa_r_pl_good"),
+    # technology (Task 7): the technology a ledger line's research or theft went to
+    NameLoc("te_pa_ledger_tech", "tech", "te_pa_l_tech"),
 )

@@ -52,6 +52,20 @@ hand-set table in ``private_actors_config.py`` (§ 8.1's law table, the sector f
   - Task 4b: the effect ``te_pa_gen_charter_grant`` (a monopoly charter's ``add_company_monopoly`` on the type's
     main building type, ``Sector.expand``'s first) and the trigger ``te_pa_gen_charter_held`` (the
     ``charter_monopoly`` self-check's read).
+* Technology (plan Task 7; spec § 10): ``add_technology_progress`` takes a literal amount, and script has no technology
+  iterator and no link from a key to a technology, so every technology gets its rules here, on covert tech theft's
+  pattern (``gen_covert_tech_theft.py``). Technologies are numbered by key from 1 over every researchable one
+  (``Plan.research``; ``te_pa_gen_tech_held_<N>`` keeps Task 1's numbering of the sectors' union).
+  - ``te_pa_gen_assess`` also notes, from the sector's technologies in era order, the first three the home country
+    can research (``te_pa_g_tech_c1``-``_c3``) and the one it is researching when it is on the list
+    (``te_pa_g_tech_cur``), and the type's main building type's number (``te_pa_g_main``, for the rival test).
+  - effects ``te_pa_gen_research_grant`` (company scope: ``te_pa_rs_tech`` to its era's ladder),
+    ``te_pa_gen_research_era_<N>`` (the ladder: one literal rung for each step of ``te_pa_rs_steps``),
+    ``te_pa_gen_steal_find`` (``te_pa_sp_cand`` to the hand-written ``te_pa_steal_find``) and
+    ``te_pa_gen_steal_grant`` (``te_pa_sp_tech`` to its literal theft); the value ``te_pa_gen_research_now``
+    (country scope: the number of the technology being researched, its prerequisites held).
+  - the laboratory: ``te_pa_lab_<type>`` (country modifier, "<company> Laboratory", the type's building types'
+    throughput at strength 100) and ``te_pa_gen_lab_apply`` / ``_remove`` (company) / ``_remove_all`` (country).
 
 How the sector is read (the config says why for each hand-set part):
 
@@ -80,6 +94,7 @@ import re
 import sys
 import textwrap
 from dataclasses import dataclass
+from decimal import ROUND_FLOOR, Decimal
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -113,6 +128,12 @@ FOUNDATION_PREFIX = "te_pa_found_"
 # by this prefix, which the type's own key, ig_<name>, completes).
 PATRONAGE_PREFIX = "te_pa_patronage_"
 PATRONAGE_ICON = "gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds"
+# Technology (Task 7): the laboratory, one country modifier a firm type (organize_loc files their names by this
+# prefix, which the type's key, company_<name>, completes), and the country variable holding each one's multiplier.
+LAB_PREFIX = "te_pa_lab_"
+LAB_MULT_PREFIX = "te_pa_lm_"
+LAB_ICON = "gfx/interface/icons/timed_modifier_icons/modifier_lightbulb_positive.dds"
+ERAS_FILE = Path("common/technology/eras/00_eras.txt")
 CARTEL_MULT_PREFIX = "te_pa_cm_"
 CARTEL_ICON = "gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds"
 FOUNDATION_ICON = "gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds"
@@ -127,6 +148,7 @@ GOOD_SLOTS = ("in1", "in2", "out")
 GOOD_UNKNOWN_KEY = "te_pa_good_unknown"
 LAW_UNKNOWN_KEY = "te_pa_law_unknown"
 IG_UNKNOWN_KEY = "te_pa_ig_unknown"
+TECH_UNKNOWN_KEY = "te_pa_tech_unknown"
 STANCE_MIN, STANCE_MAX = -2, 2
 
 _INPUT_RE = re.compile(r"goods_input_(\w+)_add")
@@ -502,6 +524,38 @@ def law_catalog(data: Data) -> list[Law]:
 
 
 @dataclass(frozen=True)
+class Tech:
+    """A researchable technology (Task 7): its key, era and number (by key from 1), and its prerequisites."""
+    key: str
+    era: int
+    index: int
+    prereqs: tuple[str, ...] = ()
+
+
+def research_catalog(data: Data) -> tuple:
+    """Every technology a country can research (``can_research = no`` left out), by key, numbered from 1."""
+    rows = []
+    for key in sorted(data.technologies):
+        body = _body(data.technologies, key)
+        if _unwrap(body.get("can_research")) == "no":
+            continue
+        era = int(str(_unwrap(body.get("era"))).removeprefix("era_"))
+        rows.append((key, era, tuple(_names(body.get("unlocking_technologies")))))
+    return tuple(Tech(key, era, n, prereqs) for n, (key, era, prereqs) in enumerate(rows, 1))
+
+
+def read_era_costs(root: Path = ROOT) -> dict[int, int]:
+    """Each era's technology cost (common/technology/eras/00_eras.txt), which the research and theft amounts are
+    shares of."""
+    from paradox_file_parser import ParadoxFileParser
+
+    parser = ParadoxFileParser()
+    parser.parse_file(str(root / ERAS_FILE), apply_directives=False)
+    return {int(name.removeprefix("era_")): int(_number(_body(parser.data, name).get("technology_cost")))
+            for name in parser.data}
+
+
+@dataclass(frozen=True)
 class Plan:
     sectors: list
     goods: list          # every good, by key; index = position + 1
@@ -515,11 +569,50 @@ class Plan:
     loc: object = None
     # Every interest group type (vanilla's and the mod's), by key; index = position + 1 (Task 5a's patronage)
     igs: tuple = ()
+    # Task 7: every researchable technology (Tech, by key from 1), each era's technology cost, and the sectors'
+    # building types by key (index = position + 1: te_pa_g_main, a type's main building type's number)
+    research: tuple = ()
+    era_costs: dict = None
+    buildings: tuple = ()
     # The goods no market sets a tariff on (tradeable = no: gold), by key (Task 5b's tariffs)
     untradeable: frozenset = frozenset()
 
     def good_index(self, good: str) -> int:
         return self.goods.index(good) + 1
+
+    def research_tech(self, key: str) -> Tech:
+        return next(t for t in self.research if t.key == key)
+
+    def research_index(self, key: str) -> int:
+        return self.research_tech(key).index
+
+    def research_order(self, techs) -> list[str]:
+        """A sector's technologies in the order its research weighs them: earliest era first, then by key."""
+        return sorted(techs, key=lambda k: (self.research_tech(k).era, k))
+
+    def building_index(self, building: str) -> int:
+        return self.buildings.index(building) + 1
+
+    def research_base(self, era: int) -> Decimal:
+        """The full research grant before the laboratory and the law: research_share of the era's cost."""
+        return Decimal(self.era_costs[era]) * Decimal(str(cfg.NUMBERS["research_share"]))
+
+    def research_max_steps(self) -> int:
+        """The ladder's top rung: a full grant with the laboratory at 100 under an open Intellectual Property law."""
+        steps = Decimal(cfg.NUMBERS["research_steps"])
+        top = steps * (1 + Decimal(str(cfg.NUMBERS["research_lab_extra"]))) \
+            * (1 + Decimal(str(cfg.NUMBERS["research_open_ip_extra"])))
+        return int(top.to_integral_value(rounding=ROUND_FLOOR))
+
+    def research_amount(self, era: int, steps: int) -> int:
+        """The progress a rung gives: steps eighths (research_steps-ths) of the base grant, rounded down."""
+        amount = self.research_base(era) * steps / Decimal(cfg.NUMBERS["research_steps"])
+        return int(amount.to_integral_value(rounding=ROUND_FLOOR))
+
+    def steal_amount(self, era: int) -> int:
+        """The progress a theft gives: steal_share of the era's cost, rounded down."""
+        amount = Decimal(self.era_costs[era]) * Decimal(str(cfg.NUMBERS["steal_share"]))
+        return int(amount.to_integral_value(rounding=ROUND_FLOOR))
 
     def tech_index(self, tech: str) -> int:
         return self.techs.index(tech) + 1
@@ -616,9 +709,19 @@ def build_plan(mod_state, root: Path = ROOT) -> Plan:
         if not ig.startswith("ig_"):
             raise ValueError(f"{ig}: organize_loc files the patronage modifiers' names by {PATRONAGE_PREFIX}ig_")
     techs = sorted({t for s in sectors for t in s.techs})
+    research = research_catalog(data)
+    known = {t.key for t in research}
+    for s in sectors:
+        if set(s.techs) - known:
+            raise ValueError(f"{s.company}: technologies outside the research catalog: {set(s.techs) - known}")
+    era_costs = read_era_costs(root)
+    missing = {t.era for t in research} - set(era_costs)
+    if missing:
+        raise ValueError(f"eras with no technology_cost in {ERAS_FILE}: {sorted(missing)}")
+    buildings = tuple(sorted({b for s in sectors for b in s.buildings}))
     return Plan(sectors, sorted(data.goods), techs, law_catalog(data),
                 tuple(data.personality_traits()), tuple(data.character_ideologies()), registered_types(root),
-                entity_loc(root), igs,
+                entity_loc(root), igs, research, era_costs, buildings,
                 untradeable=frozenset(g for g in data.goods if _unwrap(_body(data.goods, g).get("tradeable")) == "no"))
 
 
@@ -654,6 +757,11 @@ EFFECTS_PREAMBLE = """\
 #   te_pa_g_tech_count     how many technologies unlock a method of its building types
 #   te_pa_g_tech_gap       how many of them the home country lacks and can research, each counted
 #                          te_pa_gen_tech_held_bonus more while some country holds it (te_pa_gen_tech_cache)
+#   te_pa_g_tech_c1, _c2, _c3  Task 7: the first three of them by era (then by key), by their number among every
+#                          researchable technology (by key from 1; 0 none): its research and theft candidates
+#   te_pa_g_tech_cur       Task 7: the technology the home country is researching, when it is one of them (0 not)
+#   te_pa_g_main           Task 7: its main building type's number (the sectors' building types by key, from 1),
+#                          which another country's firm shares to be its rival (te_pa_rival_firm)
 # A static fact is rewritten each call, so a config change never leaves one stale.
 """
 
@@ -668,6 +776,11 @@ def render_assess(plan: Plan) -> str:
         "\tset_variable = { name = te_pa_g_out_local value = 0 }",
         "\tset_variable = { name = te_pa_g_tech_count value = 0 }",
         "\tset_variable = { name = te_pa_g_tech_gap value = 0 }",
+        "\tset_variable = { name = te_pa_g_tech_c1 value = 0 }",
+        "\tset_variable = { name = te_pa_g_tech_c2 value = 0 }",
+        "\tset_variable = { name = te_pa_g_tech_c3 value = 0 }",
+        "\tset_variable = { name = te_pa_g_tech_cur value = 0 }",
+        "\tset_variable = { name = te_pa_g_main value = 0 }",
     ]
     lines += [f"\tte_pa_gen_clear_good = {{ SLOT = {slot} }}" for slot in GOOD_SLOTS]
     lines += [f"\tset_variable = {{ name = te_pa_g_f_{name} value = 0 }}" for name in cfg.FEATURES]
@@ -691,6 +804,7 @@ def render_assess(plan: Plan) -> str:
             "\t\t\t}",
             "\t\t}",
             f"\t\tset_variable = {{ name = te_pa_g_jobs value = {s.jobs} }}",
+            f"\t\tset_variable = {{ name = te_pa_g_main value = {plan.building_index(s.expand[0])} }}",
         ]
         for slot, good in zip(("in1", "in2"), s.inputs):
             lines.append(f"\t\tte_pa_gen_read_good = {{ SLOT = {slot} GOOD = {good} IDX = {plan.good_index(good)} }}")
@@ -704,7 +818,8 @@ def render_assess(plan: Plan) -> str:
         lines += [f"\t\tset_variable = {{ name = te_pa_g_f_{name} value = 1 }}" for name in s.features]
         if s.techs:
             lines.append(f"\t\tset_variable = {{ name = te_pa_g_tech_count value = {len(s.techs)} }}")
-            lines += [f"\t\tte_pa_gen_tech_check = {{ TECH = {t} N = {plan.tech_index(t)} }}" for t in s.techs]
+            lines += [f"\t\tte_pa_gen_tech_check = {{ TECH = {t} N = {plan.tech_index(t)} R = {plan.research_index(t)} }}"
+                      for t in plan.research_order(s.techs)]
         lines.append("\t}")
     lines.append("}")
     return _block(lines)
@@ -748,6 +863,9 @@ te_pa_gen_read_good = {
 TECH_HELPERS = """\
 # Scope: a company. One technology of its sector: counted in te_pa_g_tech_gap when the home country lacks it
 # and can research it, te_pa_gen_tech_held_bonus more while te_pa_gen_tech_cache found some country holding it.
+# Task 7: such a technology is also one of the first three candidates for its research and theft while a slot is
+# free (the calls come earliest era first), and the candidate it is researching (R: its number among every
+# researchable technology). All of it inside the gap's branch, so a firm with no gap pays nothing more (§ 13).
 te_pa_gen_tech_check = {
 	if = {
 		limit = {
@@ -760,6 +878,22 @@ te_pa_gen_tech_check = {
 		if = {
 			limit = { has_global_variable = te_pa_gen_tech_held_$N$ }
 			change_variable = { name = te_pa_g_tech_gap add = te_pa_gen_tech_held_bonus }
+		}
+		if = {
+			limit = { var:te_pa_g_tech_c1 ?= 0 }
+			set_variable = { name = te_pa_g_tech_c1 value = $R$ }
+		}
+		else_if = {
+			limit = { var:te_pa_g_tech_c2 ?= 0 }
+			set_variable = { name = te_pa_g_tech_c2 value = $R$ }
+		}
+		else_if = {
+			limit = { var:te_pa_g_tech_c3 ?= 0 }
+			set_variable = { name = te_pa_g_tech_c3 value = $R$ }
+		}
+		if = {
+			limit = { owner = { is_researching_technology = $TECH$ } }
+			set_variable = { name = te_pa_g_tech_cur value = $R$ }
 		}
 	}
 }
@@ -1243,6 +1377,14 @@ STATIC_MODIFIERS_PREAMBLE = """\
 """
 
 
+LAB_MODIFIERS_PREAMBLE = """\
+# Technology (Task 7, spec § 10.2): the laboratory, one country modifier a firm type, at strength 100: the throughput
+# of each of its building types in the home country (it knows how to run what it invented). Applied with its strength
+# over 100 times the Intellectual Property law's factor (none under No IP Protection, Creative Commons and Open-Source
+# Innovation, double under Strict IP Protection, § 10.3), from the quarter only (te_pa_gen_lab_apply).
+"""
+
+
 PATRONAGE_MODIFIERS_PREAMBLE = """\
 # Politics at home (Task 5a, spec § 8.3): patronage, one country modifier an interest group type, vanilla's and the
 # mod's. The firms' money for a group raises its political strength, at most patronage_cap; applied with the
@@ -1270,6 +1412,11 @@ def render_static_modifiers(plan: Plan) -> str:
             f"\tstate_mortality_mult = {_modifier_value(-cfg.NUMBERS['found_mortality'])}",
             "}",
         ]))
+    parts.append(LAB_MODIFIERS_PREAMBLE)
+    for s in plan.sectors:
+        tp = _modifier_value(cfg.NUMBERS["lab_throughput"])
+        parts.append(_block([f"{LAB_PREFIX}{s.company} = {{", f"\ticon = {LAB_ICON}",
+                             *(f"\t{b}_throughput_add = {tp}" for b in s.buildings), "}"]))
     parts.append(PATRONAGE_MODIFIERS_PREAMBLE)
     for ig in plan.igs:
         parts.append(_block([
@@ -1340,6 +1487,9 @@ def loc_entries(plan: Plan) -> dict[str, str]:
         entries[f"{CARTEL_SECRET_PREFIX}{s.company}_desc"] = '0 "$te_pa_cartel_secret_desc$"'
         entries[f"{FOUNDATION_PREFIX}{s.company}"] = _name(plan, f"{firm} $te_pa_holding_found$", False)
         entries[f"{FOUNDATION_PREFIX}{s.company}_desc"] = '0 "$te_pa_found_desc$"'
+    for s in plan.sectors:
+        entries[f"{LAB_PREFIX}{s.company}"] = _name(plan, f"{_splice(plan, s.company)} $te_pa_holding_lab$", False)
+        entries[f"{LAB_PREFIX}{s.company}_desc"] = '0 "$te_pa_lab_desc$"'
     for name in plan.missing_throughput_types():
         building = _splice(plan, name.removesuffix("_throughput_add"))
         entries[name] = _name(plan, f"{building} [concept_throughput]", True)
@@ -1578,6 +1728,145 @@ def render_petition_triggers(plan: Plan) -> str:
     for law in plan.laws:
         opened.append(f"\t\tAND = {{ var:$VAR$ ?= {law.index} te_pa_gen_law_open_{law.key} = yes }}")
     return _block(barred + ["\t}", "}"]) + "\n" + _block(opened + ["\t}", "}"])
+# Technology (plan Task 7; te_pa_tech_effects.txt is their caller)
+# ---------------------------------------------------------------------------
+
+TECH_PREAMBLE = """\
+# Technology (Task 7, spec §§ 10.1-10.3; te_pa_tech_effects.txt calls these). add_technology_progress takes a literal
+# amount and script has no technology iterator, so each technology has its line here, by its number among every
+# researchable technology (by key from 1; te_pa_ledger_tech names it), on covert tech theft's pattern
+# (covert_tech_grant_era_<N>, gen_covert_tech_theft.py). Each is reached only from a firm whose goal is A Technical
+# Lead and for which it is worth scoring (te_pa_tech_worth: a laboratory, or a gap), so no other firm pays for them.
+#
+# Scope: a company, its turn (te_pa_do_research), with te_pa_rs_tech the technology and te_pa_rs_steps the grant in
+# research_steps-ths of its base (te_pa_rs_steps_value). Each era's ladder gives the rung's literal progress to the
+# home country, never more than research_share of the era's cost times the laboratory's and the open laws' most
+# (private_actors_config.NUMBERS), and records it in te_pa_rs_amt; te_pa_debug_research_arm / _read are the
+# firm_research self-check's (te_pa_debug_effects.txt), which read has_technology_progress at a quarter and three
+# quarters of the rung.
+"""
+
+
+def render_research(plan: Plan) -> str:
+    grant = ["te_pa_gen_research_grant = {"]
+    for position, tech in enumerate(plan.research):
+        keyword = "if" if position == 0 else "else_if"
+        grant += [f"\t{keyword} = {{", f"\t\tlimit = {{ var:te_pa_rs_tech ?= {tech.index} }}",
+                  f"\t\tte_pa_gen_research_era_{tech.era} = {{ TECH = {tech.key} }}", "\t}"]
+    parts = [_block(grant + ["}"])]
+    top = plan.research_max_steps()
+    for era in sorted({tech.era for tech in plan.research}):
+        lines = [f"# Era {era}: research_share of {plan.era_costs[era]} is {_fmt(float(plan.research_base(era)))} "
+                 f"at {cfg.NUMBERS['research_steps']} steps.",
+                 f"te_pa_gen_research_era_{era} = {{"]
+        for position, steps in enumerate(range(top, 0, -1)):
+            keyword = "if" if position == 0 else "else_if"
+            amount = plan.research_amount(era, steps)
+            if amount <= 0:
+                continue
+            lines += [
+                f"\t{keyword} = {{",
+                f"\t\tlimit = {{ var:te_pa_rs_steps >= {steps} }}",
+                f"\t\tte_pa_debug_research_arm = {{ TECH = $TECH$ LOW = {amount // 4} }}",
+                f"\t\towner = {{ add_technology_progress = {{ technology = $TECH$ progress = {amount} }} }}",
+                f"\t\tset_variable = {{ name = te_pa_rs_amt value = {amount} }}",
+                f"\t\tte_pa_debug_research_read = {{ TECH = $TECH$ AMT = {amount} HIT = {amount * 3 // 4} }}",
+                "\t}",
+            ]
+        parts.append(_block(lines + ["}"]))
+    sector_techs = [plan.research_tech(key) for key in plan.techs]
+    find = [
+        "# Scope: a company, its turn (te_pa_tech_pick), with te_pa_sp_cand one of its theft candidates: the technology's",
+        "# key to te_pa_steal_find, which looks for a rival's country holding it (only the sectors' technologies are",
+        "# candidates).",
+        "te_pa_gen_steal_find = {",
+    ]
+    steal = [
+        "# Scope: a company, its turn (te_pa_do_steal), with te_pa_sp_tech the technology found: the theft's literal",
+        "# progress (steal_share of the era's cost) to the home country, recorded in te_pa_sp_amt.",
+        "te_pa_gen_steal_grant = {",
+    ]
+    for position, tech in enumerate(sector_techs):
+        keyword = "if" if position == 0 else "else_if"
+        amount = plan.steal_amount(tech.era)
+        find += [f"\t{keyword} = {{", f"\t\tlimit = {{ var:te_pa_sp_cand ?= {tech.index} }}",
+                 f"\t\tte_pa_steal_find = {{ TECH = {tech.key} }}", "\t}"]
+        steal += [
+            f"\t{keyword} = {{",
+            f"\t\tlimit = {{ var:te_pa_sp_tech ?= {tech.index} }}",
+            f"\t\towner = {{ add_technology_progress = {{ technology = {tech.key} progress = {amount} }} }}",
+            f"\t\tset_variable = {{ name = te_pa_sp_amt value = {amount} }}",
+            "\t}",
+        ]
+    parts.append(_block(find + ["}"]))
+    parts.append(_block(steal + ["}"]))
+    return "\n".join(parts)
+
+
+LAB_PREAMBLE = """\
+# The laboratory (Task 7, spec § 10.2). A firm type's modifier (te_pa_gen_modifiers.txt): te_pa_lab_<type>, "<company>
+# Laboratory", the throughput of each of its building types in the home country at strength 100.
+#
+# Scope: a company holding a laboratory, from the quarter (te_pa_lab_quarter), with its owner as ROOT (an
+# add_modifier's multiplier resolves against ROOT). Replaces the firm's laboratory modifier at te_pa_lab_mult (its
+# strength over 100 times the Intellectual Property law's factor, te_pa_lab_mult_value), which a country variable a
+# type holds (te_pa_lm_<type>), as the cartel's does; at 0 (a law that gives no edge) it only comes off.
+"""
+
+
+def render_lab_effects(plan: Plan) -> str:
+    apply = ["te_pa_gen_lab_apply = {", "\tsave_scope_as = te_pa_gen_lab_firm"]
+    remove = [
+        "# Scope: a company. Takes its laboratory modifier off its owner (the laboratory has ended, or the firm is cleared).",
+        "te_pa_gen_lab_remove = {",
+    ]
+    remove_all = [
+        "# Scope: a country. Takes every firm type's laboratory modifier off it: the teardown (the rule switched off),",
+        "# which also reaches a modifier whose firm has gone.",
+        "te_pa_gen_lab_remove_all = {",
+    ]
+    for position, s in enumerate(plan.sectors):
+        keyword = "if" if position == 0 else "else_if"
+        name, var = f"{LAB_PREFIX}{s.company}", f"{LAB_MULT_PREFIX}{s.company}"
+        apply += [
+            f"\t{keyword} = {{",
+            f"\t\tlimit = {{ is_company_type = company_type:{s.company} }}",
+            "\t\towner = {",
+            f"\t\t\tremove_modifier = {name}",
+            f"\t\t\tset_variable = {{ name = {var} value = scope:te_pa_gen_lab_firm.var:te_pa_lab_mult }}",
+            "\t\t\tif = {",
+            f"\t\t\t\tlimit = {{ var:{var} > 0 }}",
+            f"\t\t\t\tadd_modifier = {{ name = {name} multiplier = var:{var} }}",
+            "\t\t\t}",
+            "\t\t}",
+            "\t}",
+        ]
+        remove += [
+            f"\t{keyword} = {{",
+            f"\t\tlimit = {{ is_company_type = company_type:{s.company} }}",
+            f"\t\towner = {{ remove_modifier = {name} }}",
+            "\t}",
+        ]
+        remove_all.append(f"\tremove_modifier = {name}")
+    return "\n".join(_block(part + ["}"]) for part in (apply, remove, remove_all))
+
+
+def render_research_values(plan: Plan) -> str:
+    lines = [
+        "# Scope: a country. The number of the technology it is researching (every researchable technology by key, from 1),",
+        "# while it lacks it and holds its prerequisites, named rather than read through can_research, as covert tech",
+        "# theft's current-research branch is (a save can research a technology whose prerequisite came later, #1244); 0",
+        "# when none. A Favored firm's research goes there first, and every firm's under State Intellectual Property",
+        "# (Task 7, §§ 4.7, 10.3).",
+        "te_pa_gen_research_now = {",
+        "\tvalue = 0",
+    ]
+    for position, tech in enumerate(plan.research):
+        keyword = "if" if position == 0 else "else_if"
+        held = "".join(f" has_technology_researched = {p}" for p in tech.prereqs)
+        lines.append(f"\t{keyword} = {{ limit = {{ is_researching_technology = {tech.key}"
+                     f" NOT = {{ has_technology_researched = {tech.key} }}{held} }} value = {tech.index} }}")
+    return _block(lines + ["}"])
 
 
 def render_effects(plan: Plan) -> str:
@@ -1598,6 +1887,8 @@ def render_effects(plan: Plan) -> str:
         CHARTER_PREAMBLE + render_charter(plan),
         POLITICS_PREAMBLE + render_politics_effects(plan),
         PETITION_PREAMBLE + render_petition_effects(plan),
+        TECH_PREAMBLE + render_research(plan),
+        LAB_PREAMBLE + render_lab_effects(plan),
     ])
 
 
@@ -1743,18 +2034,21 @@ def render_values(plan: Plan) -> str:
     parts.append(render_politics_values(plan))
     parts.append(PETITION_PREAMBLE + render_tariff_values(plan))
     parts.append(render_petition_values(plan))
+    parts.append(render_research_values(plan))
     return "\n".join(parts)
 
 
 def render_custom_loc(plan: Plan) -> str:
-    names = {"good": plan.goods, "law": [law.key for law in plan.laws], "ig": list(plan.igs)}
-    unknown = {"good": GOOD_UNKNOWN_KEY, "law": LAW_UNKNOWN_KEY, "ig": IG_UNKNOWN_KEY}
+    names = {"good": plan.goods, "law": [law.key for law in plan.laws], "ig": list(plan.igs),
+             "tech": [tech.key for tech in plan.research]}
+    unknown = {"good": GOOD_UNKNOWN_KEY, "law": LAW_UNKNOWN_KEY, "ig": IG_UNKNOWN_KEY, "tech": TECH_UNKNOWN_KEY}
     parts = [
         HEADER,
-        "# A good's, a law's or an interest group's name from the index a firm's readings carry, read from a script\n"
-        "# container that holds a copy, or from a country (private_actors_config.NAME_LOCS):\n"
-        "# [ScriptContainer.GetCustom('<key>')], [Country.GetCustom('<key>')]. Goods and interest groups are numbered\n"
-        "# by key from 1, laws in the law table's order from 1; a name key is the good's, law's or group's own.\n",
+        "# A good's, a law's, an interest group's or a technology's name from the index a firm's readings carry, read\n"
+        "# from a script container that holds a copy, or from a country (private_actors_config.NAME_LOCS):\n"
+        "# [ScriptContainer.GetCustom('<key>')], [Country.GetCustom('<key>')]. Goods, interest groups and technologies\n"
+        "# (every researchable one) are numbered by key from 1, laws in the law table's order from 1; a name key is the\n"
+        "# good's, law's, group's or technology's own.\n",
     ]
     for entry in cfg.NAME_LOCS:
         lines = [f"# {entry.kind} from var:{entry.variable}", f"{entry.key} = {{", f"\ttype = {entry.scope}",

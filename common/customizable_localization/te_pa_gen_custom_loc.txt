@@ -2,10 +2,11 @@
 # Private Actors, the firms' sectors: docs/superpowers/specs/2026-11-28-actors-firms-design.md
 # (§ 5.1, § 8.1, § 10.1). Hand-set inputs: scripts/generators/private_actors_config.py.
 
-# A good's, a law's or an interest group's name from the index a firm's readings carry, read from a script
-# container that holds a copy, or from a country (private_actors_config.NAME_LOCS):
-# [ScriptContainer.GetCustom('<key>')], [Country.GetCustom('<key>')]. Goods and interest groups are numbered
-# by key from 1, laws in the law table's order from 1; a name key is the good's, law's or group's own.
+# A good's, a law's, an interest group's or a technology's name from the index a firm's readings carry, read
+# from a script container that holds a copy, or from a country (private_actors_config.NAME_LOCS):
+# [ScriptContainer.GetCustom('<key>')], [Country.GetCustom('<key>')]. Goods, interest groups and technologies
+# (every researchable one) are numbered by key from 1, laws in the law table's order from 1; a name key is the
+# good's, law's, group's or technology's own.
 
 # good from var:te_pa_r_reason_good
 te_pa_row_reason_good = {
@@ -3018,5 +3019,1490 @@ te_pa_row_pl_good = {
 	}
 	text = {
 		localization_key = te_pa_good_unknown
+	}
+}
+
+# tech from var:te_pa_l_tech
+te_pa_ledger_tech = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { var:te_pa_l_tech ?= 1 }
+		localization_key = ICBMs
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 2 }
+		localization_key = LGBTQ_rights_movement
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 3 }
+		localization_key = abyssal_plain_mining
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 4 }
+		localization_key = academia
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 5 }
+		localization_key = additive_manufacturing
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 6 }
+		localization_key = admiralty
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 7 }
+		localization_key = advanced_agricultural_statistics
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 8 }
+		localization_key = advanced_assembly_lines
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 9 }
+		localization_key = advanced_body_armor
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 10 }
+		localization_key = advanced_fission
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 11 }
+		localization_key = advanced_materials_armor
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 12 }
+		localization_key = advanced_military_aircraft
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 13 }
+		localization_key = advanced_nanofabrication
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 14 }
+		localization_key = advanced_structural_engineering
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 15 }
+		localization_key = advanced_submarine_technology
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 16 }
+		localization_key = advanced_workflow_optimization
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 17 }
+		localization_key = ai_agents
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 18 }
+		localization_key = ai_tutors
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 19 }
+		localization_key = aluminum_mass_production
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 20 }
+		localization_key = analytical_philosophy
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 21 }
+		localization_key = anarchism
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 22 }
+		localization_key = aneutronic_fusion
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 23 }
+		localization_key = aniline
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 24 }
+		localization_key = animation
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 25 }
+		localization_key = anti_sub_warfare
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 26 }
+		localization_key = anti_war_movement
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 27 }
+		localization_key = antibiotic_mass_production
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 28 }
+		localization_key = antibiotics
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 29 }
+		localization_key = antimatter_production
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 30 }
+		localization_key = arc_welding
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 31 }
+		localization_key = army_reserves
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 32 }
+		localization_key = art_deco_architecture
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 33 }
+		localization_key = art_silk
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 34 }
+		localization_key = artificial_intelligence
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 35 }
+		localization_key = artillery
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 36 }
+		localization_key = asteroid_mining
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 37 }
+		localization_key = atmospheric_engine
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 38 }
+		localization_key = augmented_reality_warfare
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 39 }
+		localization_key = automated_surveillance
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 40 }
+		localization_key = automatic_bottle_blowers
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 41 }
+		localization_key = automatic_machine_guns
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 42 }
+		localization_key = autonomous_vehicles
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 43 }
+		localization_key = autonomous_weapons
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 44 }
+		localization_key = baking_powder
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 45 }
+		localization_key = banking
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 46 }
+		localization_key = barcodes_and_scanners
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 47 }
+		localization_key = battlefleet_tactics
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 48 }
+		localization_key = battleship_tech
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 49 }
+		localization_key = behaviorism
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 50 }
+		localization_key = bergius_process
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 51 }
+		localization_key = bessemer_process
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 52 }
+		localization_key = bioenhanced_soldiers
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 53 }
+		localization_key = biohacking_and_human_augmentation
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 54 }
+		localization_key = biological_immortality
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 55 }
+		localization_key = biotechnology
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 56 }
+		localization_key = bolt_action_rifles
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 57 }
+		localization_key = bombing_aircraft
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 58 }
+		localization_key = brain_computer_interfaces
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 59 }
+		localization_key = breech_loading_artillery
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 60 }
+		localization_key = camera
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 61 }
+		localization_key = canneries
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 62 }
+		localization_key = carbon_capture_and_storage
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 63 }
+		localization_key = carrier_tech
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 64 }
+		localization_key = cellular_networks
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 65 }
+		localization_key = central_archives
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 66 }
+		localization_key = central_banking
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 67 }
+		localization_key = central_planning
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 68 }
+		localization_key = centralization
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 69 }
+		localization_key = chemical_bleaching
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 70 }
+		localization_key = chemical_warfare
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 71 }
+		localization_key = cislunar_infrastructure
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 72 }
+		localization_key = civil_rights_movement
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 73 }
+		localization_key = civilizing_mission
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 74 }
+		localization_key = clean_energy_technologies
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 75 }
+		localization_key = cloud_computing
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 76 }
+		localization_key = colonization
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 77 }
+		localization_key = combined_arms
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 78 }
+		localization_key = combustion_engine
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 79 }
+		localization_key = commercial_aviation
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 80 }
+		localization_key = compact_fusion_reactors
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 81 }
+		localization_key = compression_ignition
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 82 }
+		localization_key = computer_aided_design
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 83 }
+		localization_key = computer_networks
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 84 }
+		localization_key = computing_machines
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 85 }
+		localization_key = concrete_dockyards
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 86 }
+		localization_key = concrete_fortifications
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 87 }
+		localization_key = consumer_credit
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 88 }
+		localization_key = containerization
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 89 }
+		localization_key = contraceptive_pill
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 90 }
+		localization_key = conveyors
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 91 }
+		localization_key = corporate_charters
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 92 }
+		localization_key = corporate_management
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 93 }
+		localization_key = corporatism
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 94 }
+		localization_key = cotton_gin
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 95 }
+		localization_key = cryptography
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 96 }
+		localization_key = crystal_glass
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 97 }
+		localization_key = currency_standards
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 98 }
+		localization_key = cyber_warfare
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 99 }
+		localization_key = cybersecurity
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 100 }
+		localization_key = decline_of_organized_religion
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 101 }
+		localization_key = decolonization
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 102 }
+		localization_key = defense_in_depth
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 103 }
+		localization_key = democracy
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 104 }
+		localization_key = destroyer
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 105 }
+		localization_key = dialectics
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 106 }
+		localization_key = digital_education
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 107 }
+		localization_key = digital_entertainment
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 108 }
+		localization_key = digital_telecommunications
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 109 }
+		localization_key = directed_energy_defenses
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 110 }
+		localization_key = directed_energy_weapons
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 111 }
+		localization_key = distillation
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 112 }
+		localization_key = dough_rollers
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 113 }
+		localization_key = dreadnought_tech
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 114 }
+		localization_key = drydocks
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 115 }
+		localization_key = dynamite
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 116 }
+		localization_key = e-commerce
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 117 }
+		localization_key = early_nanotechnology
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 118 }
+		localization_key = egalitarianism
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 119 }
+		localization_key = electric_arc_process
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 120 }
+		localization_key = electric_railway
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 121 }
+		localization_key = electric_telegraph
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 122 }
+		localization_key = electric_vehicles
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 123 }
+		localization_key = electrical_capacitors
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 124 }
+		localization_key = electrical_generation
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 125 }
+		localization_key = electronic_warfare
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 126 }
+		localization_key = elevator
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 127 }
+		localization_key = empiricism
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 128 }
+		localization_key = enclosure
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 129 }
+		localization_key = enlistment_offices
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 130 }
+		localization_key = environmental_movement
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 131 }
+		localization_key = feminism
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 132 }
+		localization_key = fiber_optics
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 133 }
+		localization_key = field_works
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 134 }
+		localization_key = film
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 135 }
+		localization_key = flamethrowers
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 136 }
+		localization_key = flash_freezing
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 137 }
+		localization_key = floating_harbor
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 138 }
+		localization_key = fluorescent_lamps
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 139 }
+		localization_key = fractional_distillation
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 140 }
+		localization_key = fusion_batteries
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 141 }
+		localization_key = fusion_power
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 142 }
+		localization_key = gantry_cranes
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 143 }
+		localization_key = gene_splicing
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 144 }
+		localization_key = general_staff
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 145 }
+		localization_key = generative_ai
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 146 }
+		localization_key = genetic_engineering
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 147 }
+		localization_key = geoengineering
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 148 }
+		localization_key = globalization
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 149 }
+		localization_key = green_revolution
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 150 }
+		localization_key = guided_missiles
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 151 }
+		localization_key = gunsmithing
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 152 }
+		localization_key = handcranked_machine_gun
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 153 }
+		localization_key = human_rights
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 154 }
+		localization_key = humanoid_robotics
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 155 }
+		localization_key = hydraulic_cranes
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 156 }
+		localization_key = hydraulic_fracturing
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 157 }
+		localization_key = hypersonic_weapons
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 158 }
+		localization_key = identification_documents
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 159 }
+		localization_key = improved_fertilizer
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 160 }
+		localization_key = in_situ_resource_utilization
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 161 }
+		localization_key = inertial_navigation_systems
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 162 }
+		localization_key = infrared_night_vision
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 163 }
+		localization_key = integrated_circuits
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 164 }
+		localization_key = intensive_agriculture
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 165 }
+		localization_key = intergovernmental_organizations
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 166 }
+		localization_key = international_exchange_standards
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 167 }
+		localization_key = international_relations
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 168 }
+		localization_key = international_trade
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 169 }
+		localization_key = internet_of_things
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 170 }
+		localization_key = investment_banks
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 171 }
+		localization_key = ironclad_tech
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 172 }
+		localization_key = isoprene
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 173 }
+		localization_key = jadc2
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 174 }
+		localization_key = jet_engine_technology
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 175 }
+		localization_key = jeune_ecole
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 176 }
+		localization_key = joint_stock_companies
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 177 }
+		localization_key = keynesian_economics
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 178 }
+		localization_key = knowledge_economy
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 179 }
+		localization_key = lab-grown_food
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 180 }
+		localization_key = labor_movement
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 181 }
+		localization_key = landing_craft
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 182 }
+		localization_key = laser_technology
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 183 }
+		localization_key = lathe
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 184 }
+		localization_key = law_enforcement
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 185 }
+		localization_key = line_infantry
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 186 }
+		localization_key = liquid_democracy
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 187 }
+		localization_key = logistics
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 188 }
+		localization_key = machine_learning
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 189 }
+		localization_key = macroeconomics
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 190 }
+		localization_key = mainframe_computers
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 191 }
+		localization_key = malaria_prevention
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 192 }
+		localization_key = mandatory_service
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 193 }
+		localization_key = manufacturies
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 194 }
+		localization_key = marketing_research
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 195 }
+		localization_key = mass_communication
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 196 }
+		localization_key = mass_media
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 197 }
+		localization_key = mass_propaganda
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 198 }
+		localization_key = mass_surveillance
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 199 }
+		localization_key = mechanical_tools
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 200 }
+		localization_key = mechanized_farming
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 201 }
+		localization_key = mechanized_workshops
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 202 }
+		localization_key = medical_degrees
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 203 }
+		localization_key = mental_health_awareness
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 204 }
+		localization_key = microprocessor
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 205 }
+		localization_key = military_aviation
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 206 }
+		localization_key = military_drill
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 207 }
+		localization_key = military_grade_cybersecurity
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 208 }
+		localization_key = military_statistics
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 209 }
+		localization_key = mind_backups
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 210 }
+		localization_key = missile_defense_systems
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 211 }
+		localization_key = mobile_armor
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 212 }
+		localization_key = modern_automotive_technology
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 213 }
+		localization_key = modern_chemical_processes
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 214 }
+		localization_key = modern_financial_instruments
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 215 }
+		localization_key = modern_management_techniques
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 216 }
+		localization_key = modern_material_science
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 217 }
+		localization_key = modern_materials
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 218 }
+		localization_key = modern_nursing
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 219 }
+		localization_key = modern_pharmaceuticals
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 220 }
+		localization_key = modern_sewerage
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 221 }
+		localization_key = modern_skyscrapers
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 222 }
+		localization_key = modern_tools
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 223 }
+		localization_key = modern_urban_planning
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 224 }
+		localization_key = modern_vaccines
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 225 }
+		localization_key = molecular_assemblers
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 226 }
+		localization_key = monitor_tech
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 227 }
+		localization_key = morphological_freedom
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 228 }
+		localization_key = motorized_artillery
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 229 }
+		localization_key = mrna_therapeutics
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 230 }
+		localization_key = multilateral_alliances
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 231 }
+		localization_key = mutual_funds
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 232 }
+		localization_key = napoleonic_warfare
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 233 }
+		localization_key = nationalism
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 234 }
+		localization_key = naval_convoy_defense
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 235 }
+		localization_key = naval_fire_control_systems
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 236 }
+		localization_key = navigation
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 237 }
+		localization_key = nco_training
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 238 }
+		localization_key = network_centric_warfare
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 239 }
+		localization_key = neural_lace
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 240 }
+		localization_key = nitrogen_fixation
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 241 }
+		localization_key = nitroglycerin
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 242 }
+		localization_key = nuclear_energy
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 243 }
+		localization_key = nuclear_thermal_propulsion
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 244 }
+		localization_key = nuclear_weapons
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 245 }
+		localization_key = oil_turbine
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 246 }
+		localization_key = open_hearth_process
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 247 }
+		localization_key = orbital_manufacturing
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 248 }
+		localization_key = orbital_weapon_platforms
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 249 }
+		localization_key = organized_sports
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 250 }
+		localization_key = paddle_steamer
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 251 }
+		localization_key = pan-nationalism
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 252 }
+		localization_key = pasteurization
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 253 }
+		localization_key = paved_roads
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 254 }
+		localization_key = percussion_cap
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 255 }
+		localization_key = personal_appliances
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 256 }
+		localization_key = personal_computers
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 257 }
+		localization_key = personalized_medicine
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 258 }
+		localization_key = pharmaceuticals
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 259 }
+		localization_key = philosophical_pragmatism
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 260 }
+		localization_key = photocopiers
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 261 }
+		localization_key = plastic_mass_production
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 262 }
+		localization_key = plastics
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 263 }
+		localization_key = pneumatic_tools
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 264 }
+		localization_key = political_agitation
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 265 }
+		localization_key = pollution_control
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 266 }
+		localization_key = pop_culture
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 267 }
+		localization_key = post-scarcity_economy
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 268 }
+		localization_key = post_work_society
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 269 }
+		localization_key = postal_savings
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 270 }
+		localization_key = power_of_the_purse
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 271 }
+		localization_key = pre_dreadnought_tech
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 272 }
+		localization_key = precision_guided_munitions
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 273 }
+		localization_key = predictive_logistics
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 274 }
+		localization_key = prefabricated_construction
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 275 }
+		localization_key = programmable_matter
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 276 }
+		localization_key = prospecting
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 277 }
+		localization_key = psychiatry
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 278 }
+		localization_key = psychoanalysis
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 279 }
+		localization_key = public_works_programs
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 280 }
+		localization_key = pumpjacks
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 281 }
+		localization_key = quantum_communications
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 282 }
+		localization_key = quantum_computing
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 283 }
+		localization_key = quantum_materials
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 284 }
+		localization_key = quinine
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 285 }
+		localization_key = radar
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 286 }
+		localization_key = radio
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 287 }
+		localization_key = railways
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 288 }
+		localization_key = rapid_deployment_forces
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 289 }
+		localization_key = rationalism
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 290 }
+		localization_key = realism
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 291 }
+		localization_key = recon_satellites
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 292 }
+		localization_key = reinforced_concrete
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 293 }
+		localization_key = rejuvenation_therapies
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 294 }
+		localization_key = repeaters
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 295 }
+		localization_key = reusable_rocketry
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 296 }
+		localization_key = rifling
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 297 }
+		localization_key = robotics
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 298 }
+		localization_key = rocketry
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 299 }
+		localization_key = romanticism
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 300 }
+		localization_key = rotary_valve_engine
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 301 }
+		localization_key = rubber_mastication
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 302 }
+		localization_key = rural_electrification
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 303 }
+		localization_key = satellite_communications
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 304 }
+		localization_key = screw_frigate
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 305 }
+		localization_key = sea_lane_strategies
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 306 }
+		localization_key = second_wave_feminism
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 307 }
+		localization_key = self_directed_evolution
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 308 }
+		localization_key = self_driving_laboratories
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 309 }
+		localization_key = self_propelled_torpedoes
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 310 }
+		localization_key = semiautomatic_rifle
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 311 }
+		localization_key = sexual_revolution
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 312 }
+		localization_key = shaft_mining
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 313 }
+		localization_key = shell_gun
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 314 }
+		localization_key = shift_work
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 315 }
+		localization_key = smart_grids
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 316 }
+		localization_key = social_justice_movements
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 317 }
+		localization_key = social_media
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 318 }
+		localization_key = socialism
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 319 }
+		localization_key = sonar
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 320 }
+		localization_key = space_based_solar_power
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 321 }
+		localization_key = space_colonization
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 322 }
+		localization_key = space_elevator
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 323 }
+		localization_key = space_exploration
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 324 }
+		localization_key = space_militarization
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 325 }
+		localization_key = stainless_steel_mass_production
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 326 }
+		localization_key = standing_army
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 327 }
+		localization_key = stealth_technology
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 328 }
+		localization_key = steam_donkey
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 329 }
+		localization_key = steam_turbine
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 330 }
+		localization_key = steel_frame_buildings
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 331 }
+		localization_key = steel_railway_cars
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 332 }
+		localization_key = steelworking
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 333 }
+		localization_key = stock_exchange
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 334 }
+		localization_key = stormtroopers
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 335 }
+		localization_key = submarine
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 336 }
+		localization_key = supersonic_aircraft
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 337 }
+		localization_key = supply_chain_management
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 338 }
+		localization_key = swarm_technology
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 339 }
+		localization_key = synthetic_biology
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 340 }
+		localization_key = tactical_nuclear_weapons
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 341 }
+		localization_key = tech_bureaucracy
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 342 }
+		localization_key = telemedicine
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 343 }
+		localization_key = telepathic_communities
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 344 }
+		localization_key = telephone
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 345 }
+		localization_key = television
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 346 }
+		localization_key = television_broadcasting
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 347 }
+		localization_key = terraforming
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 348 }
+		localization_key = terrorism_and_anti_terrorism
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 349 }
+		localization_key = threshing_machine
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 350 }
+		localization_key = transistors
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 351 }
+		localization_key = trench_works
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 352 }
+		localization_key = triage
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 353 }
+		localization_key = universal_basic_income
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 354 }
+		localization_key = universal_digital_identity
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 355 }
+		localization_key = unmanned_aerial_vehicles
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 356 }
+		localization_key = urban_planning
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 357 }
+		localization_key = urbanization
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 358 }
+		localization_key = vactrains
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 359 }
+		localization_key = vacuum_canning
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 360 }
+		localization_key = video_games
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 361 }
+		localization_key = virtual_reality
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 362 }
+		localization_key = von_neumann_machines
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 363 }
+		localization_key = vulcanization
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 364 }
+		localization_key = war_propaganda
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 365 }
+		localization_key = wargaming
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 366 }
+		localization_key = watertube_boiler
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 367 }
+		localization_key = wireless_internet
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 368 }
+		localization_key = world_wide_web
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 369 }
+		localization_key = zeppelins
+	}
+	text = {
+		localization_key = te_pa_tech_unknown
 	}
 }

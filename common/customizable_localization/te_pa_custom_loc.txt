@@ -243,6 +243,43 @@ te_pa_ledger_line = {
 		trigger = { var:te_pa_l_verb ?= 57 }
 		localization_key = te_pa_ledger_verb_57
 	}
+	# Task 7's technology (te_pa_tech_effects.txt lists 80-88)
+	text = {
+		trigger = { var:te_pa_l_verb ?= 80 }
+		localization_key = te_pa_ledger_verb_80
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 81 }
+		localization_key = te_pa_ledger_verb_81
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 82 }
+		localization_key = te_pa_ledger_verb_82
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 83 }
+		localization_key = te_pa_ledger_verb_83
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 84 }
+		localization_key = te_pa_ledger_verb_84
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 85 }
+		localization_key = te_pa_ledger_verb_85
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 86 }
+		localization_key = te_pa_ledger_verb_86
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 87 }
+		localization_key = te_pa_ledger_verb_87
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 88 }
+		localization_key = te_pa_ledger_verb_88
+	}
 	text = {
 		localization_key = te_pa_ledger_verb_unknown
 	}
