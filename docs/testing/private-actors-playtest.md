@@ -16,7 +16,9 @@ the law being enacted, stall and speed, campaign money and patronage, the press 
 58, and the `law_progress` and `momentum_from_pulse` self-checks). Task 5b adds tariffs read per good, the petition for
 a law or a tariff with its sides, and the government's pledge (items 59 to 72, and the `ai_keeps_enactment` and
 `tariff_from_script` self-checks). Task 7 adds technology: research, the laboratory and espionage (items 73 to
-82, and the `firm_research` self-check).
+82, and the `firm_research` self-check). Task 6 adds the workforce: welfare and strikebreaking, the company town, the
+state's labor actions, the petition for a labor law and the tie to vanilla's Strike entry (items 83 to 100, and the
+`state_throughput_reach` and `strike_read` self-checks).
 
 ## Self-checks
 
@@ -39,6 +41,8 @@ turn-time checks wait for 20 firms, so the first lines come within a few months 
 | `ai_keeps_enactment` (probe 13) | armed when an AI government that took up a firm's petition for a law starts enacting it from script (`te_pa_pledge_start`, `start_enactment`, while it enacts nothing); read three months later | `same=1` (still enacting it) or `passed=1`: an AI country keeps an enactment script started; `now=1` says the enactment began at once | `now=0`: `start_enactment` started nothing; `now=1 same=0 passed=0`: the AI dropped it at its review (or it failed on its own: read the law panel's history) | the AI's pledge is only the head start: take `start_enactment` out of `te_pa_pledge_start`, and the free speed (and the kept line) comes when the AI enacts the law by itself |
 | `tariff_from_script` (probe 14) | armed at the first pledged tariff (`te_pa_pt_take_tariff`), just after `set_import_tariff_level`; read at the country's next monthly pulse, before any pledge's re-assert | `month` equals `want`: the tariff set from script took and held a month (`now` says whether it read at once; `ai` whose government it was) | `now` off `want`: the set was refused (the 3-month cooldown, the trade policy or a treaty: read the market panel); `now` on and `month` off: the government changed it back | the pledge is the player's to keep by hand (the event's tooltip says "set it to …" in place of setting it), and the monthly check reads the level and counts a lapse as a refusal (built) |
 | `firm_research` (Task 7) | the first research grant (`te_pa_gen_research_era_<N>`) whose technology reads under a quarter of the grant's progress before it; read at once after it | the technology reads at least three quarters of the grant (`after>=HIT`): `add_technology_progress` from a pulse moved it by about its amount | it reads less: the grant didn't land, or `has_technology_progress` (never used in the mod before; its form is guessed as `{ technology progress }`) reads otherwise: look in `error.log` at load for it, and at the technology panel's bar | the firm's research as a timed `country_weekly_innovation_mult` modifier on the home country, sized to the grant, in place of `add_technology_progress` |
+| `state_throughput_reach` (probe 12) | armed in the state pulse just before a harsh company town's modifier is first applied in a state (the town at strength 10 or more, the state holding a building of the firm's main type); read at that state's next monthly pulse | `here` rose by `want` (the town's throughput at its strength, to 0.002), and where another of the owner's states holds the same building (`other_has=1`) `other` did not move: a state modifier's `building_<type>_throughput_add` reaches that state's buildings of the type and no others | `here` off by `want`: the state line doesn't reach the state's buildings, or the multiplier (`var:te_pa_st_town_mult`) didn't resolve against the state; `other` moved too: the line reaches the type's buildings elsewhere (or another modifier moved it that month: read the numbers) | the harsh town pays its firm Funds and gives no throughput: drop the throughput lines from `te_pa_town_harsh_<type>` (`gen_private_actors.py`) and add a quarter's Funds in `te_pa_town_quarter`. Task 8's relief lift at the seat rests on the same probe |
+| `strike_read` (probe 15) | the first monthly pulse, with the rule on, of a country where vanilla's Strike entry is active (`has_journal_entry = je_strike`) | `timer` reads (`strike_timer_var`, the entry's progress, months toward the general strike at 60), with `path` (1 the government is breaking the strike, 2 negotiating, 0 neither yet) and `struck` (incorporated states carrying a strike modifier, `state_has_strike_modifier_trigger`) | `timer=none`: the entry is active and `strike_timer_var` is not set, so vanilla keeps its progress elsewhere and the firms' answers move nothing | `has_journal_entry` alone, which Labor Peace's +30 already reads; `te_pa_strike_harden` and `_ease` read the variable first, so nothing breaks |
 
 ## In the game
 
@@ -352,3 +356,67 @@ turn-time checks wait for 20 firms, so the first lines come within a few months 
 82. **A laboratory's end.** Stop a laboratory's upkeep (set the firm's `te_pa_funds` to 0 with the console): it decays
     5 a year and at 0 logs "no longer keeps a laboratory", and its modifier goes at that quarter. A seat state ceded
     away ends it at the next quarter.
+
+### The workforce (Task 6)
+
+83. **The Labour Associations laws.** In an 1836 country with a firm seeking Labor Peace (its seat in turmoil: set
+    `te_pa_p_labor` high by raising the seat's radicals with the console), read which answer it takes at its turn under
+    each law. Guild System, Combination Acts and Anti-Strike Laws: strikebreaking open and at half cost ("<firm> hires
+    men to break its workers' strike in <state>"). Right to Associate: the line reads "Author unknown: a firm hires men
+    …". Corporatized Unions and Factory Councils: never strikebreaking, and under Corporatized Unions `te_pa_p_labor`
+    is half what it was under Right to Associate. Say whether those readings of the laws feel right.
+84. **Paternalism.** A firm whose executive is reforming, humanitarian or religious (`te_pa_patern` above 0) pays for
+    welfare ("pays £… for its workers' welfare in <state>"); a market-liberal or authoritarian one (`te_pa_patern`
+    below 0) breaks strikes where the law allows. A firm short of welfare's funds breaks strikes instead.
+85. **Welfare's yield.** After a welfare turn: the seat gains loyalists (the state panel's pop chart), the firm's
+    Standing rises by 2, and the seat holds a mild company town ("builds a company town in <state>"), its chip on the
+    row, its line under Show Details, and "<company> Company Town" among the state's modifiers, at strength 10 (1/10
+    of the full figures: −2.5% radicals and loyalists from SoL change, +1% migration pull).
+86. **Strikebreaking's yield.** After a strikebreaking turn: Standing −5; within a month the seat carries
+    "Strikebreakers" (radicals from political movements −25%) for a year and then loses it; the seat holds a harsh
+    town ("<company> Company Town (Harsh)", its building types' throughput there +1% at strength 10). A state that
+    already carries vanilla's Strike Suppression shows no Strikebreakers while it does.
+87. **The harsh town's throughput (probe 12).** Read `state_throughput_reach` in `debug.log`. Then, on the town's state,
+    compare a building of the firm's type there with the same type's building in another state: the throughput
+    breakdown shows the town's line in the first only.
+88. **Bloodshed.** Over a decade about one strikebreaking in ten ends in blood: "breaks its workers' strike in <state>
+    with bloodshed", a notification, radicals at the seat, Standing −20, its foundation −20 strength, a harsh town
+    halved. Favor the firm first: the Trade Unions then show "Blood at a Favored Firm’s Gates" (−2 approval).
+89. **Secret strikebreaking exposed.** Under Right to Associate, a secret strikebreaking is exposed at a few percent a
+    year (more with an Inquiry or a rival's press): its earlier line gets the firm's name, "is exposed as having hired
+    men …", Standing −25 in all (15 and 10), and about half the time "is taken to court over the men it hired": the
+    row shows "In court", and twelve months on a notification with the verdict (lost: no strikebreaking for ten years,
+    a harsh town broken).
+90. **The town grows and turns.** A firm paying its town's upkeep sees it grow about 5 a year (more in a year it also
+    pays welfare or breaks a strike); set its `te_pa_funds` to 0 and it decays 5 a year. A harsh town under Worker
+    Protections or Right to Associate never passes 40. Five welfare turns turn a harsh town mild ("makes its company
+    town mild"); one strikebreaking turns a mild one harsh. Enact Factory Councils: a harsh town ends at the next
+    quarter.
+91. **Labor Peace rises under a harsh town.** A firm's `te_pa_p_labor` rises about 5 a year its harsh town stands, up
+    to 30, and its reason can read "its harsh company town turns its workers against it".
+92. **Send Troops.** On a firm whose Labor Peace is 20 or more, the button sends troops: "has troops sent against its
+    striking workers in <state>", Strikebreakers at its seat for a year, the Trade Unions −3 and the Industrialists +3
+    approval (five years, decaying), radicals at the seat; the firm's Standing does not move and no bloodshed comes of
+    it. Grayed under Corporatized Unions or Factory Councils, and for a year after.
+93. **Arbitrate.** The firm's Labor Peace reads 0 for 24 months (the row says how many are left), it loses 5
+    Connections (none if Favored), and at its next quarter "pays £… for its workers' welfare", whatever its executive
+    would have done.
+94. **Break the Town.** Only on a harsh town: "has its company town broken up by the government", its modifier gone
+    from the state at the next month, the firm's Grievance +1, and the cost by Standing (as Bring Suit's).
+95. **An AI government's labor actions.** Over a decade, in AI countries whose firms' seats are in turmoil (turmoil and
+    radicals averaging 0.3), find ledger lines of troops sent (Industrialists governing without the Trade Unions), an
+    arbitration, or a town broken (the Trade Unions governing).
+96. **The petition for a labor law.** A firm seeking Labor Peace at 70 or more with 40 Connections petitions for the
+    labor law it could move to that favors it most (`te_pa_g_labor_best_law`): the row's move line, the Politics
+    section ("asks for the enactment of <law>, a labor law") and `te_pa.4`'s labor text name it; the other firms spend
+    for and against as for any law.
+97. **The Strike entry (probe 15).** In a country where vanilla's Strike entry is active, read `strike_read`. With the
+    timer readable, a firm's strikebreaking moves the entry's bar 3 months toward the general strike and its welfare 3
+    months back (`strike_timer_var` before and after the turn); no second strike entry or strike modifier appears.
+98. **Automation Policy.** A firm in an automatable sector that has sought Labor Peace five turns running
+    (`te_pa_labor_years` 5) reads `te_pa_gen_stance_law_unrestricted_automation` 2, not 1.
+99. **Rules off with the workforce.** As the rules-off list's Private Actors section says: every "<company> Company
+    Town" (either kind) and "Strikebreakers" leaves its state within a month, and every interest group loses "Troops
+    Sent Against Strikers", "Strike Put Down" and "Blood at a Favored Firm’s Gates"; switched back on, the towns and a
+    strikebreaking still within its year return at the next month.
+100. **A firm dissolved.** Disband a firm with a company town: its town's modifier leaves the state at the next month.

@@ -250,8 +250,10 @@ somewhere (the console can set `te_pa_share` to 0.6 on a Dominance firm before i
 alert showing, one of the state's actions taken (a suit or an inquiry), and some firm's patronage on an interest
 group (a "Patronage from Firms" modifier on the country), a petition for a law or a tariff taken up, so some firm
 holds the government's pledge (`te_pa_pl_kind`; its tariff, if one, set), and a firm's laboratory (a "<company>
-Laboratory" modifier). Note a few firms' `te_pa_goal`, `te_pa_funds`, `te_pa_cartel`, `te_pa_found`, `te_pa_lab` and
-`te_pa_turn_in` and the player's `te_pa_ledger`.
+Laboratory" modifier), a company town of either kind on some state ("<company> Company Town", with or without
+"(Harsh)") and a state under "Strikebreakers" (Send Troops on a firm seeking Labor Peace gives one, with "Troops Sent
+Against Strikers" on the Trade Unions). Note a few firms' `te_pa_goal`, `te_pa_funds`, `te_pa_cartel`, `te_pa_found`,
+`te_pa_lab`, `te_pa_town` and `te_pa_turn_in` and the player's `te_pa_ledger`.
 
 1. **Within a month** the country's `te_pa_rows` list and its containers are gone, `te_pa_q_in` is gone, and no firm
    holds `te_pa_row`, `te_pa_n_failing` or `te_pa_n_big`. No modifier of the system's is on the country or its states:
@@ -263,15 +265,18 @@ Laboratory" modifier). Note a few firms' `te_pa_goal`, `te_pa_funds`, `te_pa_car
    petition's record (`te_pa_pt_firm` and the rest of `te_pa_pt_*`) is gone, and no firm holds a pledge
    (`te_pa_pl_kind`, `te_pa_pl_back`) or an ask (`te_pa_move_ask`): the pledges lapse with the rule, unbroken. A
    tariff a pledge set stays at its level (it is the market's own setting now). No "<company> Laboratory" is on any
-   country.
+   country. No "<company> Company Town" of either kind and no "Strikebreakers" is on any state, and no interest group
+   holds "Troops Sent Against Strikers", "Strike Put Down" or "Blood at a Favored Firm’s Gates".
 2. **The records stay**: each firm keeps `te_pa_init`, its goal, its currencies, its holdings (`te_pa_cartel`,
-   `te_pa_reg`, `te_pa_found`, `te_pa_lab`) and its `te_pa_turn_in`, which no longer counts down; a foundation's state keeps
-   `te_pa_st_found_str`. The ledger stays as it was.
+   `te_pa_reg`, `te_pa_found`, `te_pa_lab`, `te_pa_town`) and its `te_pa_turn_in`, which no longer counts down; a
+   foundation's state keeps `te_pa_st_found_str`, a town's `te_pa_st_town_str` and a strikebreaking's
+   `te_pa_st_sb_until`. The ledger stays as it was.
 3. **Nothing runs**: over the next year no `te_pa_turns` rises and no ledger line is written.
 4. **Switched back on**, within a month the rows are back (one a firm), the turns count down from where they stopped,
    and a firm still past a threshold posts its notice once more. A case under way (`te_pa_case_end`) reaches its
    verdict at the next month if its time has passed; a levy, an inquiry and a charter resume from the firm's record.
-   A petition that was under way counts as ended at the switch, so the next waits 12 months from it. The foundations' modifiers are back at the next month,
+   A petition that was under way counts as ended at the switch, so the next waits 12 months from it. The foundations',
+   the company towns' and a strikebreaking still within its year's modifiers are back at the next month,
    the cartels', the laboratories' and the patronage modifiers at the next quarter, at the strengths and totals the records held; a
    press, the sides on a law and a wager resume from the records (`te_pa_press`, `te_pa_side_law`, `te_pa_bet_ig`).
    No pledge comes back, and none is counted broken: a firm may petition again once the twelve months have passed.

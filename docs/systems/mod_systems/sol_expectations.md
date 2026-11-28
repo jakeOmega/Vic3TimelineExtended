@@ -77,4 +77,6 @@ What this means for mod authors:
 
 The risk to be aware of: if a mod system *also* adds loyalists/radicals tied to economic state (e.g. on an event where SoL crashed), it can double-count vanilla's autonomous response. Prefer to model unique additional triggers (a riot, a discriminatory incident, a political win) and let vanilla handle the SoL-delta side.
 
+Two mod systems scale that delta channel in one state rather than add to it, so neither double-counts: Resource Transition's Transition Assistance (`state_radicals_and_loyalists_from_sol_change_mult` −0.5) and Private Actors' mild company town (−0.25 at full strength, in proportion below; `private_actors.md` § The Workforce). Neither touches expected SoL.
+
 ---

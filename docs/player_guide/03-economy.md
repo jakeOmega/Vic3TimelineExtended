@@ -624,8 +624,9 @@ one-state country builds one only once it has an agreement with a neighbor.
 With the Private Actors game rule on (it is off by default, and experimental),
 every company is a firm: an actor with an aim of its own, chosen each year from
 its position, three currencies, and holdings it builds: cartels, captured
-regulators, foundations, presses and laboratories, money it puts behind the side
-it takes on your laws, research it pays for, and petitions you answer. You set a posture toward each of your firms and can act against them. The Private Actors tab of the Timeline Extended window shows what each
+regulators, foundations, presses, laboratories and company towns, money it puts
+behind the side it takes on your laws, research it pays for, how it handles its
+workers, and petitions you answer. You set a posture toward each of your firms and can act against them. The Private Actors tab of the Timeline Extended window shows what each
 firm wants and why, for your country or, in National Info, any other.
 
 ### Firms and their goals
@@ -642,7 +643,7 @@ from what the firm faces:
 | Security of Its Assets Abroad | Trouble at its concessions abroad; firms hold none, so this stays at 0 |
 | A Friendly Law | A law in force or being enacted that hurts its sector, one being enacted that helps it, a law you could enact that would help it, or your tariffs: none on its output while your market imports it, or one on an input it buys |
 | Dominance | Its share of its sector: the levels it owns over your levels of its building types (40% reads 50); nothing under Command Economy or Cooperative Ownership |
-| Labor Peace | Turmoil and radicals in its seat, the state with most of its buildings; a labor law being enacted against it; a strike |
+| Labor Peace | Turmoil and radicals in its seat, the state with most of its buildings; a labor law being enacted against it; a strike; a harsh company town of its; half under Corporatized Unions |
 | A Technical Lead | Technologies its buildings use that you haven't researched; weighed at half under No IP Protection and State Intellectual Property |
 | Survival | Low or falling prosperity, months of failing, a banking downturn or panic, or a law that would end private ownership |
 
@@ -689,8 +690,8 @@ The Ledger, collapsed until you open it, lists the last 20 things your firms
 did, newest first: a new goal and why, a new executive, a firm failing or
 coming to hold 40% of its sector, a firm founded or dissolved, a change of
 posture, the trust's moves, its political money and its press, its research,
-laboratory and thefts, petitions and how they were answered, and your actions
-against a firm. A secret move's line reads "Author
+laboratory and thefts, its workers' welfare, strikes broken and company towns,
+petitions and how they were answered, and your actions against a firm. A secret move's line reads "Author
 unknown: a firm …" until it is exposed. National Info shows another country's tab, all of it but the posture
 buttons. The "?" in the header opens How Private Actors Work.
 
@@ -879,6 +880,7 @@ you for what would serve that goal:
 | Cheaper Inputs | An import tariff one level lower on an input your market imports, or Antitrust Enforcement when a cartel your antitrust law allows sells it an input |
 | A Protected Market | An import tariff one level higher on its output while your market imports it, under a trade policy that collects tariffs |
 | A Friendly Law | The law you could enact that would favor it most |
+| Labor Peace | The labor law you could enact that would favor it most |
 
 Under the Tax Code's customs option your tariffs are legislated, so no firm
 asks for one. While the petition runs, the other firms that stand to gain or
@@ -939,6 +941,69 @@ countries' ledgers with the author unknown. A caught one names the firm in
 both, costs it 15 Standing, lowers relations between the two countries by 5,
 and takes 10 strength from the victim's laboratory in that sector. Your own
 firms can be robbed the same way.
+
+### The workforce
+
+A firm seeking Labor Peace answers its workers in one of two ways each year.
+An executive with a reforming, humanitarian or religious bent, or none, pays for
+their welfare; a market-liberal or authoritarian one breaks their strikes where
+your law allows, and so does any firm that can't afford welfare.
+
+| | Welfare | Strikebreaking |
+|---|---|---|
+| Costs the firm | 40% of a year's Funds | 20% of a year's Funds, half that where it is legal; 5 Standing |
+| At its seat | Loyalists | For a year, its workers' movements radicalize a quarter fewer of them |
+| For the firm | 2 Standing | A 10% chance of bloodshed |
+| Builds | A mild company town | A harsh company town |
+
+Your Labour Associations law decides what strikebreaking is:
+
+| Labour Associations law | Strikebreaking |
+|---|---|
+| Guild System, Combination Acts, Anti-Strike Laws | Legal and open, at half cost |
+| Right to Associate | Illegal, so done in secret: "author unknown" until it is exposed, as a secret cartel can be. Exposed, it costs 10 more Standing, and half the time the courts take the firm to court for a year; lost, it may break no strike for ten years |
+| Corporatized Unions | Not done, and Labor Peace weighs half |
+| Factory Councils | Not done, and no harsh town can stand |
+
+Bloodshed radicalizes the seat, costs the firm 20 Standing and 20 of its
+foundation's strength, halves a harsh town and exposes a secret strikebreaking.
+You get a notification. If you favor the firm, the Trade Unions blame you too.
+
+A company town sits in the firm's seat, one town to a state. It grows 5 a year
+while the firm pays its upkeep, and decays 5 a year when it doesn't. At
+strength 100, in proportion below:
+
+- **A mild town** gives a quarter fewer radicals and loyalists from changes in its
+  workers' standard of living, 10% more migration pull, and the firm a Connection
+  a year.
+- **A harsh town** raises the firm's building types' throughput in that state by
+  10% and gives it a Connection a year. Its workers grow angrier each year it
+  stands, which raises the firm's Labor Peace. Under Worker Protections or Right
+  to Associate it is held to strength 40.
+
+Five years of welfare turn a harsh town mild, and one broken strike turns a mild
+town harsh. Each shows under its company's name in the state's modifiers.
+
+A firm's State Actions, under Show Details, hold three more for its workers:
+
+| Action | Needs | Does |
+|---|---|---|
+| Send Troops | Labor Peace at 20 or more, and a law that allows strikebreaking | Breaks the strike at the firm's seat for a year, at no Standing and no risk of bloodshed for the firm. The Trade Unions lose 3 approval and the Industrialists gain 3, for five years, and the seat gains radicals |
+| Arbitrate | Labor Peace at 20 or more | The firm pays a year of welfare at its next quarter, and its Labor Peace scores 0 for two years. It loses 5 Connections, none if Favored |
+| Break the Town | A harsh company town | Ends the town; costs as Bring Suit does, by the firm's Standing |
+
+AI governments take one of these where a firm's seat is in turmoil: they send
+troops while the Industrialists govern without the Trade Unions, break a harsh
+town while the Trade Unions govern, and otherwise arbitrate. A firm seeking
+Labor Peace also petitions you for the labor law that would favor it most, as
+any firm petitions for a law (see [Petitions for a law or a
+tariff](#petitions-for-a-law-or-a-tariff)). After five years seeking Labor
+Peace, a firm in an automated sector backs Unrestricted Automation twice as
+hard.
+
+Where your Strike journal entry runs, each strike a firm breaks brings the
+general strike 3 months closer, and each year of welfare puts it 3 months off.
+Firms never start a strike of their own.
 
 ## Tariffs for all goods at once
 
