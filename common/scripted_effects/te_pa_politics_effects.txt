@@ -29,8 +29,9 @@
 #
 #   Task 5b, the petition for a law or a tariff (kind law, 3, on te_pa_moves_effects.txt's frame):
 #   on the firm: te_pa_move_ask (1 a law, 2 a tariff on its output, 3 a lower tariff on its input, 4 Antitrust
-#     Enforcement for a buyer, 5 Task 6's labor law), te_pa_move_law, te_pa_move_good, te_pa_move_level (what it
-#     asks for, written by te_pa_pt_pick at its nomination; the frame copies them onto the move's ledger entries)
+#     Enforcement for a buyer, 5 a labor law for Labor Peace, Task 6), te_pa_move_law, te_pa_move_good,
+#     te_pa_move_level (what it asks for, written by te_pa_pt_pick at its nomination; the frame copies them onto the
+#     move's ledger entries)
 #   | te_pa_law_again (no new petition before this month) | te_pa_pt_spent_amt, te_pa_pt_spent_sign (what it put
 #     for or against the country's petition) | the pledge: te_pa_pl_kind (1 a law, 2 a tariff), te_pa_pl_law,
 #     te_pa_pl_good, te_pa_pl_level, te_pa_pl_dir (1 raise, -1 lower), te_pa_pl_until, te_pa_pl_begun,
@@ -1113,8 +1114,8 @@ te_pa_politics_clear = {
 # (te_pa_moves_effects.txt's six steps). A firm whose goal scores 70 or more, with 40 Connections, asks the state for
 # what would serve its goal: Cheaper Inputs a lower tariff on its input (ask 3) or, a buyer of a lawful cartel's
 # good, Antitrust Enforcement (ask 4, § 6.3); A Protected Market a tariff on its output (ask 2); A Friendly Law the
-# law from the table it could move to that favors it most (ask 1). Labor Peace's labor law is Task 6's (ask 5: a
-# branch in te_pa_pt_can_ask and te_pa_pt_pick). During the countdown the firms for and against it spend Connections
+# law from the table it could move to that favors it most (ask 1); Labor Peace the labor law it could move to that
+# favors it most (ask 5, Task 6). During the countdown the firms for and against it spend Connections
 # on it (the record, te_pa_pt_monthly), which the event shows and an AI government weighs (te_pa_ai_lean_law). Take
 # it up is a pledge (the tariff set now and kept five years, the law begun within two), kept or broken
 # (te_pa_pledge_monthly); a pledge broken counts as a refusal.
@@ -1175,7 +1176,16 @@ te_pa_pt_pick = {
 		set_variable = { name = te_pa_move_ask value = 1 }
 		set_variable = { name = te_pa_move_law value = var:te_pa_g_law_best_law }
 	}
-	# Task 6: Labor Peace's labor law, ask 5, goes here (with its te_pa_pt_can_ask branch).
+	# Task 6: Labor Peace's labor law, ask 5 (te_pa_gen_labor_law_pick's best, written at the turn by
+	# te_pa_workforce_turn).
+	else_if = {
+		limit = {
+			var:te_pa_goal ?= 6
+			te_pa_pt_ask_labor = yes
+		}
+		set_variable = { name = te_pa_move_ask value = 5 }
+		set_variable = { name = te_pa_move_law value = var:te_pa_g_labor_best_law }
+	}
 }
 
 # Company scope. The firm's ask goes.

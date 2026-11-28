@@ -1,0 +1,334 @@
+﻿# Private Actors, the workforce: the numbers and the readings (docs/systems/mod_systems/private_actors.md § The
+# Workforce; spec §§ 9, 4.4, 5.5; plan Task 6). Every number is a first guess. Company scope unless noted.
+
+# ---------------------------------------------------------------------------
+# Readers, 0 while unset (company scope unless noted)
+# ---------------------------------------------------------------------------
+
+te_pa_v_town = { value = 0 if = { limit = { has_variable = te_pa_town } value = var:te_pa_town } }
+te_pa_v_town_harsh_q = { value = 0 if = { limit = { has_variable = te_pa_town_harsh_q } value = var:te_pa_town_harsh_q } }
+te_pa_v_town_welfare_n = { value = 0 if = { limit = { has_variable = te_pa_town_welfare_n } value = var:te_pa_town_welfare_n } }
+te_pa_v_arb_until = { value = 0 if = { limit = { has_variable = te_pa_arb_until } value = var:te_pa_arb_until } }
+te_pa_v_sb_secret_until = { value = 0 if = { limit = { has_variable = te_pa_sb_secret_until } value = var:te_pa_sb_secret_until } }
+te_pa_v_labor_years = { value = 0 if = { limit = { has_variable = te_pa_labor_years } value = var:te_pa_labor_years } }
+te_pa_v_p_labor = { value = 0 if = { limit = { has_variable = te_pa_p_labor } value = var:te_pa_p_labor } }
+te_pa_v_labor_best = { value = 0 if = { limit = { has_variable = te_pa_g_labor_best } value = var:te_pa_g_labor_best } }
+# State scope: the month a strikebreaking at the state ends.
+te_pa_v_st_sb_until = { value = 0 if = { limit = { has_variable = te_pa_st_sb_until } value = var:te_pa_st_sb_until } }
+
+# The counts, one more (set_variable from a reader, so an unset count starts at 1).
+te_pa_labor_years_next = { value = te_pa_v_labor_years add = 1 }
+te_pa_town_welfare_next = { value = te_pa_v_town_welfare_n add = 1 }
+te_pa_town_harsh_q_next = { value = te_pa_v_town_harsh_q add = 1 }
+
+# ---------------------------------------------------------------------------
+# Welfare (§ 9.2): funds a year by the firm's size (a share of a year's accrual, which is its share of the country's
+# building levels times the investment pool's income), loyalists at its seat, Standing
+# ---------------------------------------------------------------------------
+
+te_pa_welfare_years = 0.4
+te_pa_welfare_floor = 200
+te_pa_welfare_loyalists = 0.02
+te_pa_welfare_stand = 2
+
+te_pa_welfare_cost_value = {
+	value = te_pa_funds_year
+	multiply = te_pa_welfare_years
+	min = te_pa_welfare_floor
+}
+te_pa_stand_after_welfare = {
+	value = te_pa_v_stand
+	add = te_pa_welfare_stand
+	max = 100
+}
+
+# Arbitrate (§ 9.4): a year of welfare whether the firm would pay it or not, as much of it as its Funds hold.
+te_pa_arb_cost_value = {
+	value = te_pa_welfare_cost_value
+	max = te_pa_v_funds
+	min = 0
+}
+
+# ---------------------------------------------------------------------------
+# Strikebreaking (§ 9.2): fewer funds than welfare (half again under the laws that make it legal and open), 5
+# Standing, a year of fewer radicals at the seat, and a yearly chance of bloodshed
+# ---------------------------------------------------------------------------
+
+te_pa_sb_years = 0.2
+te_pa_sb_floor = 100
+te_pa_sb_open_factor = 0.5
+te_pa_sb_stand = 5
+te_pa_sb_months = 12
+te_pa_bloodshed_chance = 10
+te_pa_bloodshed_radicals = 0.05
+te_pa_bloodshed_stand = 20
+te_pa_town_bloodshed_factor = 0.5
+# Under Right to Associate it is secret: open to the yearly exposure roll for this long, then forgotten; exposed, it
+# costs this much Standing more than an exposure's, and a case is brought at this chance (percent).
+te_pa_sb_secret_months = 36
+te_pa_sb_exposed_stand = 10
+te_pa_sb_suit_chance = 50
+
+te_pa_sb_cost_value = {
+	value = te_pa_funds_year
+	multiply = te_pa_sb_years
+	min = te_pa_sb_floor
+	if = {
+		limit = { owner = { te_pa_sb_open_law = yes } }
+		multiply = te_pa_sb_open_factor
+	}
+}
+te_pa_stand_after_sb = {
+	value = te_pa_v_stand
+	subtract = te_pa_sb_stand
+	min = 0
+}
+te_pa_stand_after_bloodshed = {
+	value = te_pa_v_stand
+	subtract = te_pa_bloodshed_stand
+	min = 0
+}
+te_pa_stand_after_sb_exposed = {
+	value = te_pa_v_stand
+	subtract = te_pa_sb_exposed_stand
+	min = 0
+}
+te_pa_town_after_bloodshed = {
+	value = te_pa_v_town
+	multiply = te_pa_town_bloodshed_factor
+}
+# Any scope: the month a strikebreaking begun now ends, and the month a secret one is forgotten.
+te_pa_sb_until_value = {
+	value = te_history_month_index
+	add = te_pa_sb_months
+}
+te_pa_sb_secret_until_value = {
+	value = te_history_month_index
+	add = te_pa_sb_secret_months
+}
+# The secret strikebreaking's yearly roll: the hook every secret holding shares (te_pa_expose_chance_value: the
+# speech laws, the police and Home Affairs, the courts, an Inquiry, the presses), rounded to a whole percentage.
+te_pa_expose_sb_value = {
+	value = te_pa_expose_chance_value
+	round = yes
+	min = 0
+}
+
+# ---------------------------------------------------------------------------
+# The company town (§ 9.3): founded or grown by welfare (mild) and strikebreaking (harsh), upkeep each quarter
+# ---------------------------------------------------------------------------
+
+te_pa_town_start = 10
+te_pa_town_verb_growth = 5
+te_pa_town_growth_year = 5
+te_pa_town_decay_year = 5
+te_pa_town_upkeep_years = 0.1
+te_pa_town_upkeep_floor = 25
+# A harsh town under Worker Protections or Right to Associate.
+te_pa_town_cap_law = 40
+te_pa_town_conn_year = 1
+# Welfare turns that make a harsh town mild.
+te_pa_town_to_mild = 5
+# A town no firm has written for this many months has lost its firm, and decays by itself.
+te_pa_town_stale_months = 6
+te_pa_town_full = 100
+
+# Its strength's cap: 40 for a harsh town under the laws that cap it, 100 otherwise.
+te_pa_town_cap_value = {
+	value = te_pa_town_full
+	if = {
+		limit = {
+			var:te_pa_town_harsh ?= 1
+			owner = { te_pa_town_capped_law = yes }
+		}
+		value = te_pa_town_cap_law
+	}
+}
+te_pa_town_upkeep_value = {
+	value = te_pa_funds_year
+	multiply = te_pa_town_upkeep_years
+	divide = te_pa_quarters_a_year
+	min = te_pa_town_upkeep_floor
+}
+te_pa_town_after_verb = {
+	value = te_pa_v_town
+	add = te_pa_town_verb_growth
+	max = te_pa_town_cap_value
+}
+te_pa_town_after_growth = {
+	value = te_pa_v_town
+	add = { value = te_pa_town_growth_year divide = te_pa_quarters_a_year }
+	max = te_pa_town_cap_value
+}
+te_pa_town_after_decay = {
+	value = te_pa_v_town
+	subtract = { value = te_pa_town_decay_year divide = te_pa_quarters_a_year }
+	max = te_pa_town_cap_value
+	min = 0
+}
+# A quarter's Connection, either kind: 1 a year at strength 100, for the votes that follow the firm.
+te_pa_conn_after_town = {
+	value = te_pa_v_town
+	divide = te_pa_town_full
+	multiply = te_pa_town_conn_year
+	divide = te_pa_quarters_a_year
+	add = te_pa_v_conn
+	max = 100
+}
+
+# State scope, the town's state.
+te_pa_st_town_mult_value = {
+	value = 0
+	if = {
+		limit = { has_variable = te_pa_st_town_str }
+		value = var:te_pa_st_town_str
+		divide = te_pa_town_full
+	}
+	min = 0
+	max = 1
+}
+# Months since a firm last wrote the state's town.
+te_pa_st_town_age = {
+	value = 0
+	if = {
+		limit = { has_variable = te_pa_st_town_q }
+		value = te_history_month_index
+		subtract = var:te_pa_st_town_q
+	}
+}
+# A month's decay of a town whose firm has gone.
+te_pa_st_town_after_month = {
+	value = 0
+	if = { limit = { has_variable = te_pa_st_town_str } value = var:te_pa_st_town_str }
+	subtract = { value = te_pa_town_decay_year divide = te_pa_months_a_year }
+	min = 0
+}
+
+# ---------------------------------------------------------------------------
+# Labor Peace's pressure, Task 6's parts (§ 9.1, § 9.3; te_pa_p_labor_value, te_pa_goals_values.txt)
+# ---------------------------------------------------------------------------
+
+# A harsh town breeds radicals: this much a year it has stood, up to the most.
+te_pa_p_labor_harsh_per = 5
+te_pa_p_labor_harsh_max = 30
+# Under Corporatized Unions the state stands between firm and workers: the pressure at half (§ 9.2).
+te_pa_p_labor_corporatized = 0.5
+# Arbitrate: the pressure at 0 for this long (§ 9.4).
+te_pa_arb_months = 24
+te_pa_arb_conn = 5
+
+te_pa_p_labor_harsh = {
+	value = te_pa_v_town_harsh_q
+	divide = te_pa_quarters_a_year
+	multiply = te_pa_p_labor_harsh_per
+	max = te_pa_p_labor_harsh_max
+	min = 0
+}
+# The pressure's factor: 0 while arbitrated, half under Corporatized Unions, 1 otherwise.
+te_pa_p_labor_factor = {
+	value = 1
+	if = {
+		limit = { owner = { te_pa_labor_half_law = yes } }
+		value = te_pa_p_labor_corporatized
+	}
+	if = {
+		limit = { te_pa_arbitrated = yes }
+		value = 0
+	}
+}
+te_pa_arb_until_value = {
+	value = te_history_month_index
+	add = te_pa_arb_months
+}
+te_pa_conn_after_arb = {
+	value = te_pa_v_conn
+	subtract = te_pa_arb_conn
+	min = 0
+}
+
+# ---------------------------------------------------------------------------
+# Vanilla's Strike entry (§ 9.4, probe 15): its progress is the country variable strike_timer_var, months toward the
+# general strike at 60 (je_strike's current_value and goal_add_value). Strikebreaking hardens it, welfare eases it.
+# Country scope, read only while it is set.
+# ---------------------------------------------------------------------------
+
+te_pa_strike_months = 3
+te_pa_strike_goal = 60
+
+te_pa_strike_timer_harder = {
+	value = 0
+	if = { limit = { has_variable = strike_timer_var } value = var:strike_timer_var }
+	add = te_pa_strike_months
+	max = te_pa_strike_goal
+	min = 0
+}
+te_pa_strike_timer_easier = {
+	value = 0
+	if = { limit = { has_variable = strike_timer_var } value = var:strike_timer_var }
+	subtract = te_pa_strike_months
+	max = te_pa_strike_goal
+	min = 0
+}
+
+# ---------------------------------------------------------------------------
+# The state's actions (§ 9.4) and an AI government's (§ 12.1)
+# ---------------------------------------------------------------------------
+
+# Send Troops: the radicals at the seat (vanilla's strike_suppression events add medium_radicals; the state's other
+# actions at most 0.03).
+te_pa_troops_radicals = 0.03
+# A firm's Labor Peace pressure at which the state's labor actions open for it.
+te_pa_sa_labor_line = 20
+# An AI government steps in where a firm's seat's turmoil and radical fraction average this much.
+te_pa_wf_ai_unrest_line = 0.3
+
+# ---------------------------------------------------------------------------
+# The tab (container scope, a row): the town's yields as the hover shows them
+# ---------------------------------------------------------------------------
+
+te_pa_row_town_sol = {
+	value = 0
+	if = {
+		limit = { has_variable = te_pa_r_town }
+		value = var:te_pa_r_town
+		multiply = te_pa_gen_town_sol
+		divide = te_pa_town_full
+	}
+}
+te_pa_row_town_migration = {
+	value = 0
+	if = {
+		limit = { has_variable = te_pa_r_town }
+		value = var:te_pa_r_town
+		multiply = te_pa_gen_town_migration
+		divide = te_pa_town_full
+	}
+}
+te_pa_row_town_tp = {
+	value = 0
+	if = {
+		limit = { has_variable = te_pa_r_town }
+		value = var:te_pa_r_town
+		multiply = te_pa_gen_town_throughput
+		divide = te_pa_town_full
+	}
+}
+te_pa_row_town_conn = {
+	value = 0
+	if = {
+		limit = { has_variable = te_pa_r_town }
+		value = var:te_pa_r_town
+		multiply = te_pa_town_conn_year
+		divide = te_pa_town_full
+	}
+}
+# Months an arbitration still holds the firm's Labor Peace at 0, 0 when none does.
+te_pa_row_arb_left = {
+	value = 0
+	if = {
+		limit = { has_variable = te_pa_r_arb_until }
+		value = var:te_pa_r_arb_until
+		subtract = te_history_month_index
+	}
+	min = 0
+}

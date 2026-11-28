@@ -311,6 +311,8 @@ NOT_ON_COUNTRY = {
     "te_demog_primate_city": "states", "te_demog_provincial_neglect": "states",
     "te_demog_mt_*": "states",
     "te_pa_found_*": "states",
+    # Private Actors' company towns (two a firm type) and strikebreaking, state modifiers from the state pulse (Task 6).
+    "te_pa_town_*": "states", "te_pa_strikebreak": "states",
     "te_reserve_cadre_*": "states",
     "resettlement_*_destination": "states", "resettlement_arrivals": "the destination's buildings",
     "resettlement_transit_deaths": "the destination's buildings", "resettlement_recruits": "states",

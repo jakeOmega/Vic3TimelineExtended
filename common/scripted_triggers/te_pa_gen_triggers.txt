@@ -6049,6 +6049,1317 @@ te_pa_gen_charter_held = {
 	}
 }
 
+# Scope: a state. It holds a building of the main building type of the firm type numbered by the global
+# te_pa_sc_tr_type (the state_throughput_reach self-check, probe 12).
+te_pa_gen_town_main_has = {
+	OR = {
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 1
+			has_building = building_rice_farm
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 2
+			has_building = building_aerospace_industry
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 3
+			has_building = building_food_industry
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 4
+			has_building = building_shipyard
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 5
+			has_building = building_network_infrastructure
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 6
+			has_building = building_wheat_farm
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 7
+			has_building = building_steel_mill
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 8
+			has_building = building_network_infrastructure
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 9
+			has_building = building_oil_rig
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 10
+			has_building = building_sulfur_mine
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 11
+			has_building = building_steel_mill
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 12
+			has_building = building_shipyard
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 13
+			has_building = building_electrics_industry_appliances
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 14
+			has_building = building_vineyard
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 15
+			has_building = building_munition_plant
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 16
+			has_building = building_tooling_workshop
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 17
+			has_building = building_tea_plantation
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 18
+			has_building = building_space_resort
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 19
+			has_building = building_rice_farm
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 20
+			has_building = building_food_industry
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 21
+			has_building = building_aerospace_industry
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 22
+			has_building = building_chemical_plant
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 23
+			has_building = building_advanced_material_fabricator
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 24
+			has_building = building_aerospace_industry
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 25
+			has_building = building_wheat_farm
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 26
+			has_building = building_rice_farm
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 27
+			has_building = building_synthetics_plant_oil
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 28
+			has_building = building_synthetics_plant_biomass
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 29
+			has_building = building_chemical_plant
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 30
+			has_building = building_tea_plantation
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 31
+			has_building = building_sugar_plantation
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 32
+			has_building = building_electrics_industry_radio
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 33
+			has_building = building_electronic_components_and_semiconductor_industry
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 34
+			has_building = building_art_academy
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 35
+			has_building = building_cotton_plantation
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 36
+			has_building = building_fishing_wharf
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 37
+			has_building = building_food_industry
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 38
+			has_building = building_logging_camp
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 39
+			has_building = building_gold_mine
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 40
+			has_building = building_furniture_manufactory
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 41
+			has_building = building_nickel_cobalt_mine
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 42
+			has_building = building_tooling_workshop
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 43
+			has_building = building_sulfur_mine
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 44
+			has_building = building_motor_industry
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 45
+			has_building = building_munition_plant
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 46
+			has_building = building_synthetics_plant_oil
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 47
+			has_building = building_paper_mill
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 48
+			has_building = building_hydro_plant
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 49
+			has_building = building_shipyard
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 50
+			has_building = building_dye_plantation
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 51
+			has_building = building_software_industry
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 52
+			has_building = building_steel_mill
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 53
+			has_building = building_synthetics_plant_silk
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 54
+			has_building = building_textile_mill
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 55
+			has_building = building_arms_industry
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 56
+			has_building = building_banana_plantation
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 57
+			has_building = building_motor_industry
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 58
+			has_building = building_chemical_plant
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 59
+			has_building = building_coal_mine
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 60
+			has_building = building_software_industry
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 61
+			has_building = building_ocean_mine
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 62
+			has_building = building_synthetics_plant_opium
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 63
+			has_building = building_synthetics_plant_opium
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 64
+			has_building = building_electrics_industry
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 65
+			has_building = building_aerospace_industry
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 66
+			has_building = building_steel_mill
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 67
+			has_building = building_rubber_plantation
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 68
+			has_building = building_textile_mill
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 69
+			has_building = building_robotics_industry
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 70
+			has_building = building_synthetics_plant_oil
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 71
+			has_building = building_oil_rig
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 72
+			has_building = building_gold_mine
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 73
+			has_building = building_wheat_farm
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 74
+			has_building = building_art_academy
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 75
+			has_building = building_power_plant
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 76
+			has_building = building_oil_rig
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 77
+			has_building = building_advanced_material_fabricator
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 78
+			has_building = building_rubber_plantation
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 79
+			has_building = building_railway
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 80
+			has_building = building_vineyard
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 81
+			has_building = building_chemical_plant
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 82
+			has_building = building_electrics_industry_appliances
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 83
+			has_building = building_arms_industry
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 84
+			has_building = building_food_industry
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 85
+			has_building = building_construction_sector
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 86
+			has_building = building_railway
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 87
+			has_building = building_sulfur_mine
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 88
+			has_building = building_textile_mill
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 89
+			has_building = building_aerospace_industry
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 90
+			has_building = building_opium_plantation
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 91
+			has_building = building_gold_mine
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 92
+			has_building = building_tourism_industry
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 93
+			has_building = building_textile_mill
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 94
+			has_building = building_paper_mill
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 95
+			has_building = building_vineyard
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 96
+			has_building = building_explosives_factory
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 97
+			has_building = building_steel_mill
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 98
+			has_building = building_tea_plantation
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 99
+			has_building = building_power_plant
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 100
+			has_building = building_railway
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 101
+			has_building = building_oil_rig
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 102
+			has_building = building_power_plant
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 103
+			has_building = building_food_industry
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 104
+			has_building = building_oil_rig
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 105
+			has_building = building_electrics_industry
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 106
+			has_building = building_motor_industry
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 107
+			has_building = building_textile_mill
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 108
+			has_building = building_shipyard
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 109
+			has_building = building_copper_mine
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 110
+			has_building = building_arms_industry
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 111
+			has_building = building_robotics_industry
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 112
+			has_building = building_automotive_industry
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 113
+			has_building = building_electrics_industry_radio
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 114
+			has_building = building_automotive_industry
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 115
+			has_building = building_automotive_industry
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 116
+			has_building = building_motor_industry
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 117
+			has_building = building_shipyard
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 118
+			has_building = building_automotive_industry
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 119
+			has_building = building_motor_industry
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 120
+			has_building = building_steel_mill
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 121
+			has_building = building_steel_mill
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 122
+			has_building = building_oil_rig
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 123
+			has_building = building_oil_rig
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 124
+			has_building = building_furniture_manufactory
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 125
+			has_building = building_synthetics_plant_opium
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 126
+			has_building = building_electrics_industry_appliances
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 127
+			has_building = building_textile_mill
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 128
+			has_building = building_software_industry
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 129
+			has_building = building_tooling_workshop
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 130
+			has_building = building_sugar_plantation
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 131
+			has_building = building_railway
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 132
+			has_building = building_tobacco_plantation
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 133
+			has_building = building_food_industry
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 134
+			has_building = building_tea_plantation
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 135
+			has_building = building_railway
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 136
+			has_building = building_nanofabrication_center
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 137
+			has_building = building_power_plant
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 138
+			has_building = building_arms_industry
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 139
+			has_building = building_fishing_wharf
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 140
+			has_building = building_motor_industry
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 141
+			has_building = building_electrics_industry_appliances
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 142
+			has_building = building_network_infrastructure
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 143
+			has_building = building_automotive_industry
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 144
+			has_building = building_synthetics_plant_rubber
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 145
+			has_building = building_furniture_manufactory
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 146
+			has_building = building_steel_mill
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 147
+			has_building = building_shipyard
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 148
+			has_building = building_railway
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 149
+			has_building = building_tobacco_plantation
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 150
+			has_building = building_software_industry
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 151
+			has_building = building_highway
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 152
+			has_building = building_tourism_industry
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 153
+			has_building = building_power_plant
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 154
+			has_building = building_electronic_components_and_semiconductor_industry
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 155
+			has_building = building_railway
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 156
+			has_building = building_arms_industry
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 157
+			has_building = building_textile_mill
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 158
+			has_building = building_paper_mill
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 159
+			has_building = building_port
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 160
+			has_building = building_textile_mill
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 161
+			has_building = building_glassworks
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 162
+			has_building = building_steel_mill
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 163
+			has_building = building_steel_mill
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 164
+			has_building = building_rubber_plantation
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 165
+			has_building = building_steel_mill
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 166
+			has_building = building_synthetics_plant_rubber
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 167
+			has_building = building_steel_mill
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 168
+			has_building = building_paper_mill
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 169
+			has_building = building_coal_mine
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 170
+			has_building = building_wheat_farm
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 171
+			has_building = building_glassworks
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 172
+			has_building = building_coal_mine
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 173
+			has_building = building_food_industry
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 174
+			has_building = building_glassworks
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 175
+			has_building = building_motor_industry
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 176
+			has_building = building_textile_mill
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 177
+			has_building = building_arms_industry
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 178
+			has_building = building_arms_industry
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 179
+			has_building = building_gold_mine
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 180
+			has_building = building_cotton_plantation
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 181
+			has_building = building_steel_mill
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 182
+			has_building = building_iron_mine
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 183
+			has_building = building_aerospace_industry
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 184
+			has_building = building_glassworks
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 185
+			has_building = building_textile_mill
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 186
+			has_building = building_textile_mill
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 187
+			has_building = building_steel_mill
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 188
+			has_building = building_munition_plant
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 189
+			has_building = building_textile_mill
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 190
+			has_building = building_railway
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 191
+			has_building = building_furniture_manufactory
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 192
+			has_building = building_motor_industry
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 193
+			has_building = building_food_industry
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 194
+			has_building = building_motor_industry
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 195
+			has_building = building_food_industry
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 196
+			has_building = building_tooling_workshop
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 197
+			has_building = building_advanced_material_fabricator
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 198
+			has_building = building_synthetics_plant_rubber
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 199
+			has_building = building_software_industry
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 200
+			has_building = building_coal_mine
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 201
+			has_building = building_textile_mill
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 202
+			has_building = building_shipyard
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 203
+			has_building = building_textile_mill
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 204
+			has_building = building_synthetics_plant_sugar
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 205
+			has_building = building_cotton_plantation
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 206
+			has_building = building_tea_plantation
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 207
+			has_building = building_textile_mill
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 208
+			has_building = building_oil_rig
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 209
+			has_building = building_oil_rig
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 210
+			has_building = building_art_academy
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 211
+			has_building = building_mind_upload_nexus
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 212
+			has_building = building_sugar_plantation
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 213
+			has_building = building_silk_plantation
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 214
+			has_building = building_electrics_industry_appliances
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 215
+			has_building = building_food_industry
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 216
+			has_building = building_software_industry
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 217
+			has_building = building_chemical_plant
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 218
+			has_building = building_synthetics_plant_opium
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 219
+			has_building = building_electronic_components_and_semiconductor_industry
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 220
+			has_building = building_steel_mill
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 221
+			has_building = building_arms_industry
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 222
+			has_building = building_sulfur_mine
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 223
+			has_building = building_tea_plantation
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 224
+			has_building = building_software_industry
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 225
+			has_building = building_opium_plantation
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 226
+			has_building = building_network_infrastructure
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 227
+			has_building = building_railway
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 228
+			has_building = building_gold_mine
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 229
+			has_building = building_rice_farm
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 230
+			has_building = building_tobacco_plantation
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 231
+			has_building = building_trade_center
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 232
+			has_building = building_electrics_industry
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 233
+			has_building = building_vineyard
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 234
+			has_building = building_textile_mill
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 235
+			has_building = building_cotton_plantation
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 236
+			has_building = building_silk_plantation
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 237
+			has_building = building_rubber_plantation
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 238
+			has_building = building_oil_rig
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 239
+			has_building = building_synthetics_plant_opium
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 240
+			has_building = building_electrics_industry
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 241
+			has_building = building_synthetics_plant_rubber
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 242
+			has_building = building_textile_mill
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 243
+			has_building = building_railway
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 244
+			has_building = building_motor_industry
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 245
+			has_building = building_rice_farm
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 246
+			has_building = building_food_industry
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 247
+			has_building = building_synthetics_plant_opium
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 248
+			has_building = building_mind_upload_nexus
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 249
+			has_building = building_chemical_plant
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 250
+			has_building = building_automotive_industry
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 251
+			has_building = building_steel_mill
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 252
+			has_building = building_munition_plant
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 253
+			has_building = building_art_academy
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 254
+			has_building = building_synthetics_plant_opium
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 255
+			has_building = building_tobacco_plantation
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 256
+			has_building = building_automotive_industry
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 257
+			has_building = building_oil_rig
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 258
+			has_building = building_nuclear_plant
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 259
+			has_building = building_aerospace_industry
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 260
+			has_building = building_synthetics_plant_meat
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 261
+			has_building = building_arms_industry
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 262
+			has_building = building_logging_camp
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 263
+			has_building = building_automotive_industry
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 264
+			has_building = building_arms_industry
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 265
+			has_building = building_electrics_industry_appliances
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 266
+			has_building = building_food_industry
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 267
+			has_building = building_railway
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 268
+			has_building = building_software_industry
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 269
+			has_building = building_oil_rig
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 270
+			has_building = building_textile_mill
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 271
+			has_building = building_shipyard
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 272
+			has_building = building_artillery_foundry
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 273
+			has_building = building_steel_mill
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 274
+			has_building = building_oil_rig
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 275
+			has_building = building_cotton_plantation
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 276
+			has_building = building_textile_mill
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 277
+			has_building = building_highway
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 278
+			has_building = building_power_plant
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 279
+			has_building = building_chemical_plant
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 280
+			has_building = building_electrics_industry
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 281
+			has_building = building_steel_mill
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 282
+			has_building = building_coal_mine
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 283
+			has_building = building_iron_mine
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 284
+			has_building = building_network_infrastructure
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 285
+			has_building = building_art_academy
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 286
+			has_building = building_aerospace_industry
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 287
+			has_building = building_explosives_factory
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 288
+			has_building = building_oil_rig
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 289
+			has_building = building_oil_rig
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 290
+			has_building = building_shipyard
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 291
+			has_building = building_shipyard
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 292
+			has_building = building_trade_center
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 293
+			has_building = building_copper_mine
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 294
+			has_building = building_tobacco_plantation
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 295
+			has_building = building_railway
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 296
+			has_building = building_steel_mill
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 297
+			has_building = building_software_industry
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 298
+			has_building = building_mind_upload_nexus
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 299
+			has_building = building_steel_mill
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 300
+			has_building = building_power_plant
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 301
+			has_building = building_automotive_industry
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 302
+			has_building = building_arms_industry
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 303
+			has_building = building_electronic_components_and_semiconductor_industry
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 304
+			has_building = building_oil_rig
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 305
+			has_building = building_space_elevator
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 306
+			has_building = building_chemical_plant
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 307
+			has_building = building_sugar_plantation
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 308
+			has_building = building_tobacco_plantation
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 309
+			has_building = building_art_academy
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 310
+			has_building = building_motor_industry
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 311
+			has_building = building_steel_mill
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 312
+			has_building = building_ocean_mine
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 313
+			has_building = building_motor_industry
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 314
+			has_building = building_network_infrastructure
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 315
+			has_building = building_food_industry
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 316
+			has_building = building_highway
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 317
+			has_building = building_shipyard
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 318
+			has_building = building_oil_rig
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 319
+			has_building = building_port
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 320
+			has_building = building_shipyard
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 321
+			has_building = building_steel_mill
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 322
+			has_building = building_iron_mine
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 323
+			has_building = building_sulfur_mine
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 324
+			has_building = building_sugar_plantation
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 325
+			has_building = building_antimatter_engine
+		}
+		AND = {
+			global_var:te_pa_sc_tr_type ?= 326
+			has_building = building_arms_industry
+		}
+	}
+}
+
 # Scope: a country. The law numbered by its variable VAR (the law table's number) is in force: the enactment
 # its firms' sides were on passed (te_pa_sides_settle, VAR = te_pa_side_law), or the one the law_progress
 # self-check watched did.

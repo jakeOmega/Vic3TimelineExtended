@@ -38,6 +38,8 @@
 # te_pa_do_<verb> = yes }), one trigger and one effect; a goal with no list yet gets a te_pa_act_<g> and a line
 # below. test_private_actors_trust.py fails on a listed verb with no trigger or no effect.
 te_pa_act = {
+	# Task 6 (te_pa_workforce_effects.txt): Labor Peace's count of turns held, and the labor law it would petition for.
+	te_pa_workforce_turn = yes
 	if = {
 		limit = { var:te_pa_goal ?= 1 }
 		te_pa_act_inputs = yes
@@ -53,6 +55,11 @@ te_pa_act = {
 	else_if = {
 		limit = { var:te_pa_goal ?= 5 }
 		te_pa_act_dominance = yes
+	}
+	# Task 6 (te_pa_workforce_effects.txt): Labor Peace's welfare, strikebreaking and labor-law petition.
+	else_if = {
+		limit = { var:te_pa_goal ?= 6 }
+		te_pa_act_labor = yes
 	}
 	# Task 7 (te_pa_tech_effects.txt): what it would research and steal is read first, behind A Technical Lead's gate.
 	else_if = {
@@ -543,6 +550,14 @@ te_pa_expose_rolls = {
 			te_pa_expose_cm = yes
 		}
 	}
+	# Task 6: men hired against its workers under Right to Associate (te_pa_workforce_effects.txt).
+	if = {
+		limit = { te_pa_sb_secret_open = yes }
+		random = {
+			chance = te_pa_expose_sb_value
+			te_pa_expose_sb = yes
+		}
+	}
 }
 
 # Company scope. The cartel is exposed: known, its lines get their author, a line says so (verb 23), and the firm
@@ -570,6 +585,12 @@ te_pa_expose_reg = {
 te_pa_exposure_costs = {
 	set_variable = { name = te_pa_stand value = te_pa_stand_after_exposure }
 	te_pa_press_discredit = yes
+	te_pa_taint_found = yes
+}
+
+# Company scope. The foundation's taint (§ 5.5): an exposure of its founder, or a strike it broke with blood (Task 6,
+# te_pa_bloodshed).
+te_pa_taint_found = {
 	if = {
 		limit = { te_pa_v_found > 0 }
 		set_variable = { name = te_pa_found value = te_pa_found_after_taint }
@@ -746,6 +767,8 @@ te_pa_state_monthly = {
 			remove_list_global_variable = { name = te_pa_found_states target = this }
 		}
 	}
+	# Task 6: the company town's modifier and strikebreaking's (te_pa_workforce_effects.txt).
+	te_pa_wf_state_monthly = yes
 }
 
 # ---------------------------------------------------------------------------

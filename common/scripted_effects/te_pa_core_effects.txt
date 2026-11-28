@@ -41,6 +41,11 @@ te_pa_monthly = {
 			limit = { has_global_variable = te_pa_found_torn }
 			remove_global_variable = te_pa_found_torn
 		}
+		# Task 6: the same for the company towns' and strikebreaking's states (te_pa_workforce_teardown).
+		if = {
+			limit = { has_global_variable = te_pa_wf_torn }
+			remove_global_variable = te_pa_wf_torn
+		}
 		# The world's technology cache (te_pa_gen_tech_cache), here once until the global yearly pulse keeps it.
 		if = {
 			limit = { NOT = { has_global_variable = te_pa_tech_cached } }
@@ -395,6 +400,8 @@ te_pa_quarter = {
 		te_pa_politics_firm_quarter = yes
 		# Task 7: its laboratory's upkeep, growth and modifier (te_pa_tech_effects.txt).
 		te_pa_tech_firm_quarter = yes
+		# Task 6: arbitration's welfare and its company town's upkeep and growth (te_pa_workforce_effects.txt).
+		te_pa_workforce_firm_quarter = yes
 		te_pa_accrue = yes
 		te_pa_row_sync = yes
 	}
@@ -403,6 +410,8 @@ te_pa_quarter = {
 	te_pa_sa_ai_quarter = yes
 	# Task 5a: the sides ranked, the patronage modifiers' refresh, the Politics section, an AI government's press.
 	te_pa_politics_quarter = yes
+	# Task 6: an AI government's labor action where a firm's seat is in turmoil (te_pa_workforce_effects.txt).
+	te_pa_wf_ai_quarter = yes
 }
 
 # Company scope. A quarter of a year's Funds (a claim on the investment pool: nothing moves), Connections and
@@ -579,6 +588,11 @@ te_pa_row_sync = {
 		# Task 7: the throughput edge its laboratory gives now (its hover; 0 under a law that gives none) and its state.
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_lab_tp TO = te_pa_r_lab_tp }
 		te_pa_copy_scope = { FIRM = te_pa_sync_firm FROM = te_pa_lab_state TO = te_pa_r_lab_state }
+		# Task 6: its company town's kind and state, an arbitration's end, and whether its case is a labor case.
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_town_harsh TO = te_pa_r_town_harsh }
+		te_pa_copy_scope = { FIRM = te_pa_sync_firm FROM = te_pa_town_state TO = te_pa_r_town_state }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_arb_until TO = te_pa_r_arb_until }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_case_labor TO = te_pa_r_case_labor }
 	}
 }
 
@@ -753,6 +767,8 @@ te_pa_teardown = {
 	te_pa_politics_teardown = yes
 	# Task 7: the laboratories' modifiers (country, te_pa_tech_effects.txt).
 	te_pa_tech_teardown = yes
+	# Task 6: the company towns' and strikebreaking's modifiers (states) and the labor actions' (interest groups).
+	te_pa_workforce_teardown = yes
 	if = {
 		limit = { has_variable_list = te_pa_rows }
 		every_in_list = {
@@ -812,6 +828,8 @@ te_pa_clear_firm = {
 	te_pa_politics_clear = yes
 	# Task 7: its laboratory's modifier and its laboratory and research records (te_pa_tech_effects.txt).
 	te_pa_tech_clear = yes
+	# Task 6: its company town (which goes with it) and its labor marks (te_pa_workforce_effects.txt).
+	te_pa_workforce_clear = yes
 	if = {
 		limit = { has_variable = te_pa_init }
 		remove_variable = te_pa_init

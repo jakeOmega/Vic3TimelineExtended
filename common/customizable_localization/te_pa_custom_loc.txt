@@ -243,6 +243,67 @@ te_pa_ledger_line = {
 		trigger = { var:te_pa_l_verb ?= 57 }
 		localization_key = te_pa_ledger_verb_57
 	}
+	# Task 6's workforce (te_pa_workforce_effects.txt lists 60-74)
+	text = {
+		trigger = { var:te_pa_l_verb ?= 60 }
+		localization_key = te_pa_ledger_verb_60
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 61 }
+		localization_key = te_pa_ledger_verb_61
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 62 }
+		localization_key = te_pa_ledger_verb_62
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 63 }
+		localization_key = te_pa_ledger_verb_63
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 64 }
+		localization_key = te_pa_ledger_verb_64
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 65 }
+		localization_key = te_pa_ledger_verb_65
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 66 }
+		localization_key = te_pa_ledger_verb_66
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 67 }
+		localization_key = te_pa_ledger_verb_67
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 68 }
+		localization_key = te_pa_ledger_verb_68
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 69 }
+		localization_key = te_pa_ledger_verb_69
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 70 }
+		localization_key = te_pa_ledger_verb_70
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 71 }
+		localization_key = te_pa_ledger_verb_71
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 72 }
+		localization_key = te_pa_ledger_verb_72
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 73 }
+		localization_key = te_pa_ledger_verb_73
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 74 }
+		localization_key = te_pa_ledger_verb_74
+	}
 	# Task 7's technology (te_pa_tech_effects.txt lists 80-88)
 	text = {
 		trigger = { var:te_pa_l_verb ?= 80 }
@@ -345,6 +406,10 @@ te_pa_reason_text = {
 	text = {
 		trigger = { var:te_pa_r_reason ?= 63 }
 		localization_key = te_pa_reason_63
+	}
+	text = {
+		trigger = { var:te_pa_r_reason ?= 64 }
+		localization_key = te_pa_reason_64
 	}
 	text = {
 		trigger = { var:te_pa_r_reason ?= 71 }
@@ -672,7 +737,8 @@ te_pa_ledger_move = {
 		localization_key = te_pa_ledger_move_33_2
 	}
 	# Task 5b: the petition for a law or a tariff (kind 3), by what it asks for (te_pa_l_ask: 1 a law, 2 a tariff on
-	# its output, 3 a lower tariff on its input, 4 Antitrust Enforcement), then the kind's own line.
+	# its output, 3 a lower tariff on its input, 4 Antitrust Enforcement, 5 a labor law, Task 6), then the kind's own
+	# line.
 	text = {
 		trigger = {
 			var:te_pa_l_verb ?= 30
@@ -704,6 +770,14 @@ te_pa_ledger_move = {
 			var:te_pa_l_ask ?= 3
 		}
 		localization_key = te_pa_ledger_move_30_3_lower
+	}
+	text = {
+		trigger = {
+			var:te_pa_l_verb ?= 30
+			var:te_pa_l_kind ?= 3
+			var:te_pa_l_ask ?= 5
+		}
+		localization_key = te_pa_ledger_move_30_3_labor
 	}
 	text = {
 		trigger = {
@@ -748,6 +822,14 @@ te_pa_ledger_move = {
 		trigger = {
 			var:te_pa_l_verb ?= 31
 			var:te_pa_l_kind ?= 3
+			var:te_pa_l_ask ?= 5
+		}
+		localization_key = te_pa_ledger_move_31_3_labor
+	}
+	text = {
+		trigger = {
+			var:te_pa_l_verb ?= 31
+			var:te_pa_l_kind ?= 3
 		}
 		localization_key = te_pa_ledger_move_31_3
 	}
@@ -787,6 +869,14 @@ te_pa_ledger_move = {
 		trigger = {
 			var:te_pa_l_verb ?= 32
 			var:te_pa_l_kind ?= 3
+			var:te_pa_l_ask ?= 5
+		}
+		localization_key = te_pa_ledger_move_32_3_labor
+	}
+	text = {
+		trigger = {
+			var:te_pa_l_verb ?= 32
+			var:te_pa_l_kind ?= 3
 		}
 		localization_key = te_pa_ledger_move_32_3
 	}
@@ -821,6 +911,14 @@ te_pa_ledger_move = {
 			var:te_pa_l_ask ?= 3
 		}
 		localization_key = te_pa_ledger_move_33_3_lower
+	}
+	text = {
+		trigger = {
+			var:te_pa_l_verb ?= 33
+			var:te_pa_l_kind ?= 3
+			var:te_pa_l_ask ?= 5
+		}
+		localization_key = te_pa_ledger_move_33_3_labor
 	}
 	text = {
 		trigger = {
@@ -909,6 +1007,13 @@ te_pa_row_move_kind = {
 		localization_key = te_pa_row_move_kind_3_lower
 	}
 	text = {
+		trigger = {
+			var:te_pa_r_move_kind ?= 3
+			var:te_pa_r_move_ask ?= 5
+		}
+		localization_key = te_pa_row_move_kind_3_labor
+	}
+	text = {
 		trigger = { var:te_pa_r_move_kind ?= 3 }
 		localization_key = te_pa_move_kind_3
 	}
@@ -957,6 +1062,13 @@ te_pa_move_kind_now = {
 			var:te_pa_move_firm ?= { var:te_pa_move_ask ?= 3 }
 		}
 		localization_key = te_pa_move_kind_3_lower
+	}
+	text = {
+		trigger = {
+			var:te_pa_move_kind ?= 3
+			var:te_pa_move_firm ?= { var:te_pa_move_ask ?= 5 }
+		}
+		localization_key = te_pa_move_kind_3_labor
 	}
 	text = {
 		trigger = { var:te_pa_move_kind ?= 3 }
@@ -1153,6 +1265,10 @@ te_pa_pol_pt_ask_text = {
 	text = {
 		trigger = { var:te_pa_pt_ask ?= 3 }
 		localization_key = te_pa_pol_pt_ask_lower
+	}
+	text = {
+		trigger = { var:te_pa_pt_ask ?= 5 }
+		localization_key = te_pa_pol_pt_ask_labor
 	}
 	text = {
 		localization_key = te_pa_pol_pt_ask_unknown

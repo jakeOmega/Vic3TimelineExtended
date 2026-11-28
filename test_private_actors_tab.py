@@ -371,6 +371,9 @@ class StructureTest(unittest.TestCase):
         # and its rows' variables
         politics = os.path.join(REPO, "common", "script_values", "te_pa_politics_values.txt")
         values = set(re.findall(r"(?m)^(te_pa_\w+) = ", _read(politics)))
+        # Task 6's readers the actions section calls (te_pa_row_arb_left, te_pa_workforce_values.txt)
+        workforce = os.path.join(REPO, "common", "script_values", "te_pa_workforce_values.txt")
+        values |= set(re.findall(r"(?m)^(te_pa_\w+) = ", _read(workforce)))
         keys = {k for k in keys - values - {"te_pa_pol_view"} if not k.startswith("te_pa_pv_")}
         self.assertGreater(len(keys), 60)
         for key in sorted(keys):

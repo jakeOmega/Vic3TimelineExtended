@@ -18,7 +18,7 @@
 #   47 it wants a tariff on its output (good)
 #   51 its share of the sector (val: the share)
 #   61 turmoil and radicals at its seat (val: their mean)      62 a labor law being enacted (val: the stance, law)
-#   63 vanilla's Strike entry
+#   63 vanilla's Strike entry                             64 its harsh company town (val: the pressure it adds)
 #   71 the technology gap (val: te_pa_g_tech_gap)
 #   81 prosperity low and falling (val: prosperity)            82 the failing-company count (val: the months)
 #   83 the Banking Cycle in downturn or panic                  84 a law ending private ownership or removing its
@@ -184,6 +184,12 @@ te_pa_reason_write = {
 			set_variable = { name = te_pa_reason value = 62 }
 			set_variable = { name = te_pa_reason_val value = te_pa_v_law_enacting }
 			te_pa_reason_law_from = { WHICH = enacting }
+		}
+		# Task 6: its harsh company town's radicals, when they weigh more than the seat's unrest.
+		else_if = {
+			limit = { te_pa_p_labor_harsh > te_pa_p_labor_unrest }
+			set_variable = { name = te_pa_reason value = 64 }
+			set_variable = { name = te_pa_reason_val value = te_pa_p_labor_harsh }
 		}
 		else = {
 			set_variable = { name = te_pa_reason value = 61 }

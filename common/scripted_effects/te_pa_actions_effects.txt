@@ -187,7 +187,16 @@ te_pa_case_begin = {
 
 # Monthly, from te_pa_monthly's walk of the firms, while a case runs: the row's months left, and the verdict when due.
 te_pa_case_monthly = {
+	# Task 6: a case over the men it hired against its workers has its own verdict (te_pa_labor_case_verdict,
+	# te_pa_workforce_effects.txt).
 	if = {
+		limit = {
+			te_pa_case_left_value <= 0
+			var:te_pa_case_labor ?= 1
+		}
+		te_pa_labor_case_verdict = yes
+	}
+	else_if = {
 		limit = { te_pa_case_left_value <= 0 }
 		te_pa_case_verdict = yes
 	}

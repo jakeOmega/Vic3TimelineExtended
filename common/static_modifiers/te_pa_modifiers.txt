@@ -16,3 +16,33 @@ te_pa_charter_resented = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
 	interest_group_approval_add = -2
 }
+
+# On a state, from the state pulse only (te_pa_wf_state_monthly, te_pa_workforce_effects.txt): a firm has hired men
+# to break its workers' strike at its seat, or the government has sent troops (§ 9.2, § 9.4), for a year. On
+# vanilla's strike_suppression pattern (its radicals line; not its turmoil mortality, which the census leaves to the
+# engine): the workers' movements radicalize fewer of them. One modifier, naming no firm, since a secret one's author
+# is unknown (§ 4.6); the ledger names the firm when it is known. It steps aside while vanilla's own
+# strike_suppression is on the state, so the two never stack.
+te_pa_strikebreak = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_negative.dds
+	state_radicals_from_political_movements_mult = -0.25
+}
+
+# On the Trade Unions and the Industrialists, from te_pa_troops_cost (Send Troops, § 9.4), for five years, decaying:
+# vanilla's strike_suppression_unions and strike_suppression_industrialists, the mod's copies so the teardown can take
+# them without taking vanilla's.
+te_pa_troops_unions = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	interest_group_approval_add = -3
+}
+te_pa_troops_industrialists = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	interest_group_approval_add = 3
+}
+
+# On the Trade Unions, from te_pa_bloodshed: a Favored firm's strikebreaking ended in blood, and the unions blame the
+# government that favors it (§ 9.2), for five years, decaying.
+te_pa_bloodshed_blame = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	interest_group_approval_add = -2
+}

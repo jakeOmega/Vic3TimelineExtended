@@ -1,0 +1,501 @@
+"""Private Actors, the workforce (docs/systems/mod_systems/private_actors.md § The Workforce; plan Task 6).
+
+What is pinned here:
+
+- every Labour Associations law, vanilla's and any the mod adds, has exactly one strikebreaking rule (open, secret,
+  barred), and the rules sit where § 9.2's table puts them;
+- the company town's and strikebreaking's state modifiers are applied from the state pulse only, and removed by the
+  teardown, which walks the index of their states, never every state;
+- welfare, strikebreaking, the town's upkeep and arbitration spend only through te_pa_spend_funds;
+- the harsh and mild town modifiers exist for every firm type with building types, the harsh one carrying exactly the
+  type's building types' throughput, and every throughput type they name is registered;
+- Labor Peace's verbs sit in its list in order, the petition's ask 5 maps to a labor law in the table, and the
+  Automation Policy tie is one line in the stance;
+- the Strike entry is read and moved, never run beside: no strike modifier and no journal entry is added;
+- the state's three labor actions have their scripted GUIs, costs and buttons; bloodshed is the firm's alone;
+- the ledger codes sit in Task 6's block, 60-79, with loc, and the self-checks have their play-test rows.
+
+Run: .venv/bin/python -m pytest test_private_actors_workforce.py -q
+"""
+
+import json
+import re
+import sys
+import unittest
+from pathlib import Path
+
+from paradox_file_parser import ParadoxFileParser
+
+ROOT = Path(__file__).resolve().parent
+sys.path.insert(0, str(ROOT / "scripts" / "generators"))
+
+import gen_private_actors as gen  # noqa: E402
+import private_actors_config as cfg  # noqa: E402
+
+WF_EFFECTS = "common/scripted_effects/te_pa_workforce_effects.txt"
+WF_TRIGGERS = "common/scripted_triggers/te_pa_workforce_triggers.txt"
+WF_VALUES = "common/script_values/te_pa_workforce_values.txt"
+GOALS_VALUES = "common/script_values/te_pa_goals_values.txt"
+SGUIS = "common/scripted_guis/te_pa_sguis.txt"
+WIDGETS = "gui/te_pa_widgets.gui"
+CUSTOM_LOC = "common/customizable_localization/te_pa_custom_loc.txt"
+PLAYTEST = "docs/testing/private-actors-playtest.md"
+LAWS = "vanilla_parsed/common/laws.json"
+GROUP = "lawgroup_labour_associations"
+
+
+def text(rel) -> str:
+    return (ROOT / rel).read_text(encoding="utf-8-sig")
+
+
+def parse(rel) -> dict:
+    p = ParadoxFileParser()
+    return p.parse_object(p.tokenize("{" + text(rel) + "}"))[0]
+
+
+def items(node):
+    for part in node if isinstance(node, list) else [node]:
+        if isinstance(part, dict):
+            for key, (_op, value) in part.items():
+                yield key, value
+
+
+def walk(node):
+    for key, value in items(node):
+        yield key, value
+        if isinstance(value, (dict, list)):
+            yield from walk(value)
+
+
+def keys(node) -> list:
+    return [k for k, _ in walk(node)]
+
+
+def block(rel: str, name: str) -> str:
+    body = text(rel)
+    start = body.index(f"\n{name} = {{")
+    end = body.index("\n}", start)
+    return body[start:end]
+
+
+def te_pa(folder: str) -> dict:
+    out = {}
+    for path in sorted((ROOT / folder).glob("te_pa_*.txt")):
+        out.update(parse(path.relative_to(ROOT)))
+    return out
+
+
+_PLAN = None
+
+
+def plan():
+    global _PLAN
+    if _PLAN is None:
+        _PLAN = gen.build_plan(gen.load_state())
+    return _PLAN
+
+
+def callers(callee: str) -> set:
+    out = set()
+    for folder in ("common/scripted_effects", "common/on_actions", "common/scripted_guis", "events"):
+        for path in sorted((ROOT / folder).glob("*.txt")):
+            body = path.read_text(encoding="utf-8-sig", errors="replace")
+            if callee not in body:
+                continue
+            for top, (_op, value) in parse(path.relative_to(ROOT)).items():
+                if callee in keys(value):
+                    out.add(top)
+    return out
+
+
+def labour_association_laws() -> set:
+    """Every law of the group: vanilla's (the parsed snapshot) and any the mod defines."""
+    vanilla = json.loads((ROOT / LAWS).read_text(encoding="utf-8"))
+    laws = {k for k, v in vanilla.items() if f'"group": ["=", "{GROUP}"]' in json.dumps(v)}
+    for path in sorted((ROOT / "common" / "laws").glob("*.txt")):
+        for name, (_op, body) in parse(path.relative_to(ROOT)).items():
+            if ":" not in name and ("group", GROUP) in list(items(body)):
+                laws.add(name)
+    return laws
+
+
+class StrikebreakingRuleTest(unittest.TestCase):
+    """§ 9.2's second table: what each Labour Associations law means for strikebreaking."""
+
+    RULES = ("te_pa_sb_open_law", "te_pa_sb_secret_law", "te_pa_sb_barred_law")
+
+    @classmethod
+    def setUpClass(cls):
+        cls.triggers = parse(WF_TRIGGERS)
+
+    def laws_of(self, trigger: str) -> set:
+        return {v.removeprefix("law_type:") for k, v in walk(self.triggers[trigger][1]) if k == "has_law"}
+
+    def test_every_law_of_the_group_has_exactly_one_rule(self):
+        laws = labour_association_laws()
+        self.assertEqual(len(laws), 6, laws)
+        for law in sorted(laws):
+            with self.subTest(law=law):
+                rules = [r for r in self.RULES if law in self.laws_of(r)]
+                self.assertEqual(len(rules), 1, f"{law}: {rules}")
+
+    def test_the_rules_are_the_spec_table(self):
+        self.assertEqual(self.laws_of("te_pa_sb_open_law"),
+                         {"law_guild_system", "law_combination_acts", "law_anti_strike_laws"})
+        self.assertEqual(self.laws_of("te_pa_sb_secret_law"), {"law_right_to_associate"})
+        self.assertEqual(self.laws_of("te_pa_sb_barred_law"), {"law_corporatized_unions", "law_factory_councils"})
+        self.assertEqual(self.laws_of("te_pa_labor_half_law"), {"law_corporatized_unions"})
+        self.assertEqual(self.laws_of("te_pa_no_harsh_town_law"), {"law_factory_councils"})
+        self.assertEqual(self.laws_of("te_pa_town_capped_law"), {"law_worker_protections", "law_right_to_associate"})
+
+    def test_open_strikebreaking_is_at_half_cost(self):
+        values = parse(WF_VALUES)
+        self.assertEqual(float(values["te_pa_sb_open_factor"][1]), 0.5)
+        self.assertIn("te_pa_sb_open_law = yes", block(WF_VALUES, "te_pa_sb_cost_value"))
+        self.assertLess(float(values["te_pa_sb_years"][1]), float(values["te_pa_welfare_years"][1]),
+                        "strikebreaking costs fewer funds than welfare (§ 9.2)")
+
+    def test_strikebreaking_is_closed_by_the_barred_laws(self):
+        can = block(WF_TRIGGERS, "te_pa_can_strikebreak")
+        self.assertIn("te_pa_sb_barred_law = no", can)
+        self.assertIn("te_pa_sb_secret_law = yes", block(WF_EFFECTS, "te_pa_do_strikebreak"))
+
+
+class RefreshSiteTest(unittest.TestCase):
+    """The town's and strikebreaking's state modifiers: the state pulse is their one refresh site (ROOT the state)."""
+
+    def test_the_town_is_applied_from_the_state_pulse(self):
+        self.assertEqual(callers("te_pa_gen_town_apply"), {"te_pa_wf_state_monthly"})
+        self.assertEqual(callers("te_pa_wf_state_monthly"), {"te_pa_state_monthly"})
+        self.assertEqual(callers("te_pa_state_monthly"), {"te_pa_state_monthly_on_action"})
+
+    def test_strikebreaking_is_added_from_the_state_pulse_only(self):
+        sites = set()
+        for path in sorted((ROOT / "common").rglob("*.txt")):
+            body = path.read_text(encoding="utf-8-sig", errors="replace")
+            if "te_pa_strikebreak" not in body:
+                continue
+            for top, (_op, value) in parse(path.relative_to(ROOT)).items():
+                for k, v in walk(value):
+                    if k == "add_modifier" and "te_pa_strikebreak" in json.dumps(v):
+                        sites.add(top)
+        self.assertEqual(sites, {"te_pa_wf_state_monthly"})
+
+    def test_the_state_pulse_waits_for_the_rule(self):
+        body = parse(WF_EFFECTS)["te_pa_wf_state_monthly"][1]
+        first = dict(items(body))["if"]
+        self.assertIn(("te_pa_on", "yes"), list(items(dict(items(first))["limit"])))
+
+    def test_strikebreaking_steps_aside_for_vanillas_suppression(self):
+        self.assertIn("has_modifier = strike_suppression", block(WF_EFFECTS, "te_pa_wf_state_monthly"))
+
+
+class TeardownTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.effects = {**te_pa("common/scripted_effects"), **parse(gen.EFFECTS_OUT)}
+
+    def reached(self, start: str) -> tuple[set, set]:
+        removed, seen = set(), set()
+
+        def visit(name):
+            if name in seen or name not in self.effects:
+                return
+            seen.add(name)
+            for key, value in walk(self.effects[name][1]):
+                if key == "remove_modifier":
+                    removed.add(value)
+                elif key in self.effects:
+                    visit(key)
+
+        visit(start)
+        return removed, seen
+
+    def test_the_teardown_takes_the_towns_and_strikebreaking(self):
+        removed, seen = self.reached("te_pa_teardown")
+        self.assertIn("te_pa_workforce_teardown", seen)
+        self.assertIn("te_pa_gen_town_remove_all", seen)
+        mods = set(parse(gen.STATIC_MODIFIERS_OUT)) | set(parse("common/static_modifiers/te_pa_modifiers.txt"))
+        towns = {m for m in mods if m.startswith((gen.TOWN_MILD_PREFIX, gen.TOWN_HARSH_PREFIX))}
+        self.assertGreater(len(towns), 600)
+        ours = towns | {"te_pa_strikebreak", "te_pa_troops_unions", "te_pa_troops_industrialists",
+                        "te_pa_bloodshed_blame"}
+        self.assertEqual(ours - removed, set())
+
+    def test_the_teardown_walks_the_index_not_every_state(self):
+        body = self.effects["te_pa_workforce_teardown"][1]
+        lists = [dict(items(v)).get("variable") for k, v in walk(body) if k == "every_in_global_list"]
+        self.assertEqual(lists, ["te_pa_wf_states"])
+        self.assertFalse(any(k in ("every_state", "every_scope_state") for k in keys(body)))
+        # the world latch is cleared when the rule is back on, as the foundations' is
+        self.assertIn("remove_global_variable = te_pa_wf_torn", block("common/scripted_effects/te_pa_core_effects.txt",
+                                                                     "te_pa_monthly"))
+
+    def test_the_records_stay(self):
+        removed_vars = {v for k, v in walk(self.effects["te_pa_workforce_teardown"][1]) if k == "remove_variable"}
+        self.assertFalse(removed_vars & {"te_pa_town", "te_pa_town_harsh", "te_pa_st_town_str", "te_pa_st_sb_until"})
+
+    def test_the_clear_takes_the_town(self):
+        _removed, seen = self.reached("te_pa_clear_firm")
+        self.assertIn("te_pa_workforce_clear", seen)
+        self.assertIn("te_pa_town_drop", seen)
+
+
+class SpendTest(unittest.TestCase):
+    def test_every_pound_goes_through_the_spend(self):
+        effects = parse(WF_EFFECTS)
+        for name in ("te_pa_do_welfare", "te_pa_do_strikebreak", "te_pa_town_quarter", "te_pa_arb_pay"):
+            with self.subTest(effect=name):
+                self.assertIn("te_pa_spend_funds", keys(effects[name][1]))
+        body = text(WF_EFFECTS)
+        self.assertNotIn("name = te_pa_funds ", body)
+        self.assertNotIn("add_investment_pool", body)
+        self.assertNotIn("add_treasury", body)
+        for m in re.finditer(r"te_pa_spend_funds = \{ AMOUNT = (\S+) \}", body):
+            self.assertRegex(m.group(1), r"^te_pa_\w+_value$")
+
+    def test_a_scripted_gui_spends_nothing(self):
+        # arbitration's year of welfare is paid at the firm's next quarter, not in the click (a tooltip walk would read
+        # te_pa_spend_amt unset)
+        self.assertNotIn("te_pa_spend_funds", block(WF_EFFECTS, "te_pa_sa_arbitrate"))
+        self.assertIn("te_pa_arb_due", block(WF_EFFECTS, "te_pa_sa_arbitrate"))
+        self.assertIn("te_pa_arb_pay = yes", block(WF_EFFECTS, "te_pa_workforce_firm_quarter"))
+
+
+class GeneratedTownTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.modifiers = parse(gen.STATIC_MODIFIERS_OUT)
+
+    def fields(self, name) -> dict:
+        return {k: v for k, v in items(self.modifiers[name][1]) if k != "icon"}
+
+    def test_every_type_with_building_types_has_both_kinds(self):
+        sectors = [s for s in plan().sectors if s.buildings]
+        self.assertGreater(len(sectors), 300)
+        tp = gen._modifier_value(cfg.NUMBERS["town_throughput"])
+        for s in sectors:
+            with self.subTest(company=s.company):
+                harsh = self.fields(gen.TOWN_HARSH_PREFIX + s.company)
+                self.assertEqual(harsh, {f"{b}_throughput_add": tp for b in s.buildings})
+                mild = self.fields(gen.TOWN_MILD_PREFIX + s.company)
+                self.assertEqual(set(mild), {"state_radicals_and_loyalists_from_sol_change_mult",
+                                             "state_migration_pull_mult"})
+                self.assertLess(float(mild["state_radicals_and_loyalists_from_sol_change_mult"]), 0)
+                self.assertGreater(float(mild["state_migration_pull_mult"]), 0)
+
+    def test_no_town_modifier_carries_mortality(self):
+        # the census's cause tags (test_demographics_cause_tags.py): a town carries no mortality line to tag
+        for name, (_op, body) in self.modifiers.items():
+            if name.startswith((gen.TOWN_MILD_PREFIX, gen.TOWN_HARSH_PREFIX)):
+                self.assertFalse(any("mortality" in k for k, _ in items(body)), name)
+
+    def test_every_throughput_type_is_registered(self):
+        names = set(json.loads((ROOT / gen.VANILLA_MODIFIER_TYPES).read_text(encoding="utf-8")))
+        for path in (ROOT / gen.MODIFIER_TYPES_DIR).glob("*.txt"):
+            names.update(re.findall(r"^(?:[A-Z_]+:)?(\w+)\s*=\s*\{", path.read_text(encoding="utf-8-sig"), re.M))
+        for name, (_op, body) in self.modifiers.items():
+            if name.startswith(gen.TOWN_HARSH_PREFIX):
+                for field, _v in items(body):
+                    if field != "icon":
+                        self.assertIn(field, names, name)
+
+    def test_the_apply_takes_both_kinds_off_first(self):
+        apply = parse(gen.EFFECTS_OUT)["te_pa_gen_town_apply"][1]
+        branch = dict(items(apply))["if"]
+        removed = [v for k, v in items(branch) if k == "remove_modifier"]
+        self.assertEqual(len(removed), 2)
+
+    def test_names_name_the_firm(self):
+        loc = text(gen.LOC_OUT)
+        s = plan().sectors[0]
+        self.assertIn(f' {gen.TOWN_MILD_PREFIX}{s.company}:0 "', loc)
+        line = next(x for x in loc.splitlines() if x.strip().startswith(f"{gen.TOWN_HARSH_PREFIX}{s.company}:"))
+        self.assertIn("$te_pa_town_harsh_name$", line)
+
+
+class VerbTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.effects = te_pa("common/scripted_effects")
+
+    def test_labor_peace_dispatches_to_its_list(self):
+        act = block("common/scripted_effects/te_pa_trust_effects.txt", "te_pa_act")
+        self.assertIn("var:te_pa_goal ?= 6 }\n\t\tte_pa_act_labor = yes", act)
+        # the count and the labor law are read before the dispatch
+        self.assertLess(act.index("te_pa_workforce_turn = yes"), act.index("te_pa_act_inputs = yes"))
+
+    def test_the_list_order(self):
+        body = self.effects["te_pa_act_labor"][1]
+        order = [k for k in keys(body) if k.startswith("te_pa_do_")]
+        self.assertEqual(order, ["te_pa_do_declare_law", "te_pa_do_stall", "te_pa_do_welfare", "te_pa_do_strikebreak",
+                                 "te_pa_do_campaign"])
+
+    def test_paternalism_chooses_welfare_or_strikebreaking(self):
+        can = block(WF_TRIGGERS, "te_pa_can_welfare")
+        self.assertIn("te_pa_v_patern >= 0", can)
+        self.assertIn("te_pa_can_strikebreak = no", can)
+
+    def test_bloodshed_is_the_firms_alone(self):
+        self.assertIn("chance = te_pa_bloodshed_chance", block(WF_EFFECTS, "te_pa_do_strikebreak"))
+        self.assertEqual(float(parse(WF_VALUES)["te_pa_bloodshed_chance"][1]), 10)
+        self.assertEqual(callers("te_pa_bloodshed"), {"te_pa_do_strikebreak"})
+        troops = block(WF_EFFECTS, "te_pa_sa_troops")
+        self.assertNotIn("te_pa_stand", troops)
+        self.assertIn("te_pa_taint_found = yes", block(WF_EFFECTS, "te_pa_bloodshed"))
+        # the foundation's taint is the one exposures use (te_pa_exposure_costs)
+        self.assertIn("te_pa_taint_found = yes", block("common/scripted_effects/te_pa_trust_effects.txt",
+                                                      "te_pa_exposure_costs"))
+
+    def test_secret_strikebreaking_is_rolled_and_exposed(self):
+        rolls = block("common/scripted_effects/te_pa_trust_effects.txt", "te_pa_expose_rolls")
+        self.assertIn("te_pa_expose_sb = yes", rolls)
+        expose = block(WF_EFFECTS, "te_pa_expose_sb")
+        for line in ("te_pa_ledger_reveal = { WHICH = sb }", "te_pa_exposure_costs = yes",
+                     "te_pa_stand_after_sb_exposed", "te_pa_labor_case_begin = yes"):
+            self.assertIn(line, expose)
+        self.assertIn("te_pa_ledger_verb_of_sb", parse(WF_TRIGGERS))
+
+    def test_a_labor_case_has_its_own_verdict(self):
+        monthly = block("common/scripted_effects/te_pa_actions_effects.txt", "te_pa_case_monthly")
+        self.assertLess(monthly.index("te_pa_labor_case_verdict = yes"), monthly.index("te_pa_case_verdict = yes"))
+
+
+class PressureTest(unittest.TestCase):
+    def test_labor_peace_reads_the_town_and_the_laws(self):
+        labor = block(GOALS_VALUES, "te_pa_p_labor_value")
+        self.assertIn("add = te_pa_p_labor_harsh", labor)
+        self.assertIn("multiply = te_pa_p_labor_factor", labor)
+        self.assertLess(labor.index("multiply = te_pa_p_labor_factor"), labor.index("min = 0"))
+        factor = block(WF_VALUES, "te_pa_p_labor_factor")
+        self.assertIn("te_pa_labor_half_law = yes", factor)
+        self.assertLess(factor.index("te_pa_labor_half_law"), factor.index("te_pa_arbitrated"),
+                        "arbitration's 0 comes last, so it wins over the half")
+        values = parse(WF_VALUES)
+        self.assertEqual(float(values["te_pa_p_labor_corporatized"][1]), 0.5)
+        self.assertEqual(float(values["te_pa_arb_months"][1]), 24)
+
+    def test_the_harsh_town_rises_with_its_years_and_is_capped(self):
+        harsh = block(WF_VALUES, "te_pa_p_labor_harsh")
+        self.assertIn("te_pa_v_town_harsh_q", harsh)
+        self.assertIn("max = te_pa_p_labor_harsh_max", harsh)
+
+
+class PetitionTest(unittest.TestCase):
+    def test_ask_5_is_a_labor_law_from_the_table(self):
+        pick = block("common/scripted_effects/te_pa_politics_effects.txt", "te_pa_pt_pick")
+        self.assertIn("set_variable = { name = te_pa_move_ask value = 5 }", pick)
+        self.assertIn("set_variable = { name = te_pa_move_law value = var:te_pa_g_labor_best_law }", pick)
+        gen_pick = parse(gen.EFFECTS_OUT)["te_pa_gen_labor_law_pick"][1]
+        calls = [dict(items(v)) for k, v in walk(gen_pick) if k == "te_pa_gen_labor_pick_open"]
+        laws = {law.key: law for law in plan().laws}
+        self.assertTrue(calls)
+        for call in calls:
+            law = laws[call["LAW"]]
+            self.assertIn(law.group, cfg.LABOR_LAW_GROUPS)
+            self.assertEqual(int(call["N"]), law.index)
+        signed = {law.key for law in plan().laws if law.group in cfg.LABOR_LAW_GROUPS and law.row.terms}
+        self.assertEqual({c["LAW"] for c in calls}, signed)
+        self.assertIn("lawgroup_labour_associations", cfg.LABOR_LAW_GROUPS)
+        self.assertLessEqual(set(cfg.LABOR_LAW_GROUPS), set(cfg.LAW_TABLE))
+
+    def test_ask_5_reads_as_a_law_everywhere(self):
+        for rel, name in (("common/scripted_triggers/te_pa_politics_triggers.txt", "te_pa_pt_asks_law"),
+                          ("common/scripted_triggers/te_pa_politics_triggers.txt", "te_pa_ledger_ask_is_law"),
+                          ("common/script_values/te_pa_politics_values.txt", "te_pa_pt_stance_value"),
+                          ("common/script_values/te_pa_politics_values.txt", "te_pa_ig_pt_stance")):
+            with self.subTest(name=name):
+                self.assertRegex(block(rel, name), r"var:te_pa_(pt|l)_ask \?= 5")
+        events = text("events/te_pa_politics_events.txt")
+        self.assertIn("te_pa.4.d_labor_sides", events)
+        self.assertIn("te_pa.4.d_labor", events)
+
+    def test_the_automation_tie_is_one_line_in_the_stance(self):
+        row = cfg.LAW_TABLE["lawgroup_automation_policy"]["law_unrestricted_automation"]
+        whens = [t for t in row.terms if t.kind == "when"]
+        self.assertEqual([t.arg for t in whens], [("automatable_firm", "labor_held")])
+        self.assertIn("te_pa_labor_years", cfg.CONDITIONS["labor_held"])
+        self.assertEqual(cfg.NUMBERS["labor_held_years"], 5)
+        turn = block(WF_EFFECTS, "te_pa_workforce_turn")
+        self.assertIn("name = te_pa_labor_years value = te_pa_labor_years_next", turn)
+        self.assertIn("te_pa_drop = { VAR = te_pa_labor_years }", turn)
+
+
+class StrikeEntryTest(unittest.TestCase):
+    """Vanilla's Strike entry is read and moved where it runs, never duplicated (§ 9.4, probe 15)."""
+
+    def test_the_feed_reads_the_entry_first(self):
+        for name in ("te_pa_strike_harden", "te_pa_strike_ease"):
+            body = block(WF_EFFECTS, name)
+            self.assertIn("has_journal_entry = je_strike", body)
+            self.assertIn("has_variable = strike_timer_var", body)
+        self.assertIn("te_pa_strike_harden = yes", block(WF_EFFECTS, "te_pa_do_strikebreak"))
+        self.assertIn("te_pa_strike_ease = yes", block(WF_EFFECTS, "te_pa_welfare_paid"))
+        values = parse(WF_VALUES)
+        self.assertEqual(float(values["te_pa_strike_goal"][1]), 60)
+
+    def test_no_second_strike(self):
+        vanilla_strike = ("industrial_strike_modifier", "mining_strike_modifier", "railway_strike_modifier",
+                          "strike_suppression")
+        for path in sorted((ROOT / "common").rglob("te_pa_*.txt")):
+            body = path.read_text(encoding="utf-8-sig")
+            with self.subTest(file=path.name):
+                self.assertNotIn("add_journal_entry", body)
+                for name in vanilla_strike:
+                    self.assertNotRegex(body, rf"add_modifier = \{{ name = {name}\b|add_modifier = {name}\b")
+
+
+class ActionsTest(unittest.TestCase):
+    ACTIONS = {"troops": "te_pa_troops_cost", "arbitrate": "te_pa_arb_cost", "break_town": "te_pa_sa_cost"}
+
+    @classmethod
+    def setUpClass(cls):
+        cls.sguis = parse(SGUIS)
+        cls.gui = text(WIDGETS)
+
+    def test_each_action_has_its_gui_test_and_cost(self):
+        for action, cost in self.ACTIONS.items():
+            name = f"te_pa_sa_{action}_sgui"
+            with self.subTest(action=action):
+                body = dict(items(self.sguis[name][1]))
+                self.assertEqual(dict(items(body["is_valid"])), {f"te_pa_sa_can_{action}_row": "yes"})
+                self.assertEqual(dict(items(body["ai_is_valid"])), {"always": "no"})
+                self.assertEqual([k for k in keys(body["effect"]) if k in self.ACTIONS.values()], [cost])
+                self.assertIn(f"GetScriptedGui('{name}')", self.gui)
+
+    def test_the_widget_holds_five_rows(self):
+        actions = self.gui[self.gui.index("type te_pa_actions = widget {"):]
+        self.assertIn("size = { 480 168 }", actions[:300])
+
+    def test_an_ai_government_acts_by_who_governs(self):
+        ai = block(WF_EFFECTS, "te_pa_wf_ai_quarter")
+        self.assertIn("is_ai = yes", ai)
+        for call in ("te_pa_sa_break_town = yes", "te_pa_sa_troops = yes", "te_pa_sa_arbitrate = yes"):
+            self.assertIn(call, ai)
+        self.assertIn("te_pa_wf_ai_quarter = yes", block("common/scripted_effects/te_pa_core_effects.txt",
+                                                         "te_pa_quarter"))
+
+
+class LedgerAndChecksTest(unittest.TestCase):
+    def test_the_codes_sit_in_task_6s_block(self):
+        verbs = {int(v) for v in re.findall(r"\bVERB = (\d+)", text(WF_EFFECTS))}
+        self.assertTrue(verbs)
+        self.assertLessEqual(verbs, set(range(60, 80)))
+        custom = text(CUSTOM_LOC)
+        for verb in sorted(verbs):
+            with self.subTest(verb=verb):
+                self.assertIn(f"localization_key = te_pa_ledger_verb_{verb}", custom)
+
+    def test_the_self_checks_have_their_rows(self):
+        playtest = (ROOT / PLAYTEST).read_text(encoding="utf-8")
+        debug = text("common/scripted_effects/te_pa_debug_effects.txt")
+        for name, row in (("state_throughput_reach", "| `state_throughput_reach` (probe 12)"),
+                          ("strike_read", "| `strike_read` (probe 15)")):
+            with self.subTest(check=name):
+                self.assertIn(row, playtest)
+                self.assertIn(f"TE_SELF_CHECK OK {name}", debug)
+                self.assertIn(f"TE_SELF_CHECK BROKEN {name}", debug)
+
+
+if __name__ == "__main__":
+    unittest.main()

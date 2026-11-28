@@ -633,7 +633,7 @@ te_pa_pol_campaign_value = { value = 0 if = { limit = { has_variable = te_pa_pol
 # guess. The ask's codes (te_pa_move_ask on the firm, te_pa_pt_ask on the country, te_pa_l_ask on an entry):
 #   1 a law from the table (A Friendly Law)          2 a tariff on its output (A Protected Market)
 #   3 a lower tariff on its input (Cheaper Inputs)   4 Antitrust Enforcement (Cheaper Inputs: the buyers, § 6.3)
-#   5 reserved for Task 6's labor law (Labor Peace)
+#   5 a labor law (Labor Peace, Task 6: te_pa_pt_ask_labor, te_pa_gen_labor_law_pick's best)
 # ---------------------------------------------------------------------------
 
 # Who may ask: the goal's score and the Connections (§ 8.4).
@@ -723,6 +723,7 @@ te_pa_pt_stance_value = {
 				OR = {
 					var:te_pa_pt_ask ?= 1
 					var:te_pa_pt_ask ?= 4
+					var:te_pa_pt_ask ?= 5
 				}
 			}
 		}
@@ -923,6 +924,7 @@ te_pa_ig_pt_stance = {
 				OR = {
 					var:te_pa_pt_ask ?= 1
 					var:te_pa_pt_ask ?= 4
+					var:te_pa_pt_ask ?= 5
 				}
 			}
 		}

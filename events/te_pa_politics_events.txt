@@ -56,6 +56,17 @@ te_pa.4 = {
 				trigger = { var:te_pa_pt_ask ?= 3 }
 			}
 			triggered_desc = {
+				desc = te_pa.4.d_labor_sides
+				trigger = {
+					var:te_pa_pt_ask ?= 5
+					te_pa_pt_has_sides = yes
+				}
+			}
+			triggered_desc = {
+				desc = te_pa.4.d_labor
+				trigger = { var:te_pa_pt_ask ?= 5 }
+			}
+			triggered_desc = {
 				desc = te_pa.4.d_law_sides
 				trigger = { te_pa_pt_has_sides = yes }
 			}

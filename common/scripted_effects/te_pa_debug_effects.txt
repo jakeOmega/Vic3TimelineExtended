@@ -25,6 +25,11 @@
 #                    party's momentum, whatever the party
 #   firm_research    (Task 7: armed and read inside the first research grant, te_pa_gen_research_era_<N>) a firm's
 #                    add_technology_progress from a pulse moves the technology's progress by about its amount
+#   state_throughput_reach (Task 6: armed in the state pulse before a harsh company town's modifier is first applied,
+#                    read at that state's next pulse) probe 12: a state modifier's building_<type>_throughput_add
+#                    reaches that state's building of the type and not the same type's building in another state
+#   strike_read      (Task 6: te_pa_monthly, the first country with vanilla's Strike entry active) probe 15: what script
+#                    reads of je_strike, its progress (strike_timer_var), its path and the states it strikes in
 
 # Company scope, inside the turn (scope:te_pa_exec_now its executive, when it has one).
 te_pa_debug_turn = {
@@ -302,6 +307,8 @@ te_pa_debug_monthly = {
 	te_pa_debug_law_available = yes
 	te_pa_debug_rents_read = yes
 	te_pa_debug_charter_read = yes
+	# Task 6: probe 15's read of vanilla's Strike entry.
+	te_pa_debug_strike_read = yes
 }
 
 # Country scope, each monthly pulse with the rule on (te_pa_politics_monthly): Task 5a's reads.
@@ -881,5 +888,163 @@ te_pa_debug_research_read = {
 			debug_log = "TE_SELF_CHECK BROKEN firm_research tech=$TECH$ amount=$AMT$ after<$HIT$ (the grant didn't land, or has_technology_progress's form is wrong: read error.log and the technology panel. Fallback: a timed country_weekly_innovation_mult modifier sized to the grant) date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 		debug_log_scopes = yes
+	}
+}
+
+# state_throughput_reach (Task 6, probe 12), state scope, the state pulse (te_pa_wf_state_monthly) just before a harsh
+# company town's modifier is first applied in the state (no te_pa_st_town_tp_on yet; an add isn't seen in the block
+# that makes it, so these are the sums without it): the firm type (te_pa_sc_tr_type, which the generated reads take),
+# the throughput the town's strength asks (want), the type's main building's throughput modifier here (h0), and the
+# same building's in another of the owner's states (o0; other_has 0 when it has none). Degenerate inputs left out: a
+# town under strength 10, a state with no building of the type.
+te_pa_debug_reach_arm = {
+	if = {
+		limit = {
+			NOT = { has_global_variable = te_pa_sc_tr_done }
+			NOT = { has_global_variable = te_pa_sc_tr_armed }
+			var:te_pa_st_town_harsh ?= 1
+			NOT = { has_variable = te_pa_st_town_tp_on }
+			has_variable = te_pa_st_town_mult
+			var:te_pa_st_town_mult >= te_pa_sc_tr_min_mult
+			has_variable = te_pa_st_town_type
+		}
+		set_global_variable = { name = te_pa_sc_tr_type value = var:te_pa_st_town_type }
+		if = {
+			limit = { te_pa_gen_town_main_has = yes }
+			set_global_variable = { name = te_pa_sc_tr_armed value = 1 }
+			set_global_variable = { name = te_pa_sc_tr_state value = this }
+			set_global_variable = { name = te_pa_sc_tr_want value = te_pa_sc_tr_want_value }
+			set_global_variable = { name = te_pa_sc_tr_h0 value = te_pa_gen_town_tp_read }
+			set_global_variable = { name = te_pa_sc_tr_month value = te_history_month_index }
+			set_global_variable = { name = te_pa_sc_tr_other_has value = 0 }
+			save_scope_as = te_pa_sc_tr_here
+			owner ?= {
+				random_scope_state = {
+					limit = {
+						NOT = { this = scope:te_pa_sc_tr_here }
+						te_pa_gen_town_main_has = yes
+					}
+					set_global_variable = { name = te_pa_sc_tr_other value = this }
+					set_global_variable = { name = te_pa_sc_tr_o0 value = te_pa_gen_town_tp_read }
+					set_global_variable = { name = te_pa_sc_tr_other_has value = 1 }
+				}
+			}
+		}
+		else = {
+			remove_global_variable = te_pa_sc_tr_type
+		}
+	}
+}
+
+# State scope, the armed state's pulse a month or more after arming, before its re-apply. OK: the building here rose by
+# want (to te_pa_sc_rents_tolerance) and, where another state has one (other_has=1), that one did not move. BROKEN,
+# here off: the state line doesn't reach the state's buildings (or the multiplier, var:te_pa_st_town_mult, didn't
+# resolve against the state); other moved: it reaches the type's buildings elsewhere too. Fallback (the spec's): the
+# harsh town pays its firm Funds and gives no throughput (one value in te_pa_town_quarter in place of the modifier's
+# throughput lines). A town turned mild or gone before the read disarms the check for the next one.
+te_pa_debug_reach_read = {
+	if = {
+		limit = {
+			has_global_variable = te_pa_sc_tr_armed
+			NOT = { has_global_variable = te_pa_sc_tr_done }
+			global_var:te_pa_sc_tr_state = this
+			te_pa_sc_tr_age >= 1
+		}
+		if = {
+			limit = { NOT = { var:te_pa_st_town_harsh ?= 1 } }
+			te_pa_debug_reach_disarm = yes
+		}
+		else = {
+			set_global_variable = { name = te_pa_sc_tr_h1 value = te_pa_gen_town_tp_read }
+			global_var:te_pa_sc_tr_other ?= {
+				set_global_variable = { name = te_pa_sc_tr_o1 value = te_pa_gen_town_tp_read }
+			}
+			set_global_variable = { name = te_pa_sc_tr_done value = 1 }
+			if = {
+				limit = {
+					te_pa_sc_tr_here_gap < te_pa_sc_rents_tolerance
+					trigger_if = {
+						limit = { global_var:te_pa_sc_tr_other_has >= 1 }
+						te_pa_sc_tr_other_gap < te_pa_sc_rents_tolerance
+					}
+				}
+				debug_log = "TE_SELF_CHECK OK state_throughput_reach want=[GetGlobalVariable('te_pa_sc_tr_want').GetValue|3] here=[GetGlobalVariable('te_pa_sc_tr_h0').GetValue|3]>[GetGlobalVariable('te_pa_sc_tr_h1').GetValue|3] other_has=[GetGlobalVariable('te_pa_sc_tr_other_has').GetValue|0] other=[GetGlobalVariable('te_pa_sc_tr_o0').GetValue|3]>[GetGlobalVariable('te_pa_sc_tr_o1').GetValue|3] (a state modifier's building throughput reaches that state's buildings of the type and no others) date=[TimeKeeper.GetCurrentDate.GetString]"
+			}
+			else = {
+				debug_log = "TE_SELF_CHECK BROKEN state_throughput_reach want=[GetGlobalVariable('te_pa_sc_tr_want').GetValue|3] here=[GetGlobalVariable('te_pa_sc_tr_h0').GetValue|3]>[GetGlobalVariable('te_pa_sc_tr_h1').GetValue|3] other_has=[GetGlobalVariable('te_pa_sc_tr_other_has').GetValue|0] other=[GetGlobalVariable('te_pa_sc_tr_o0').GetValue|3]>[GetGlobalVariable('te_pa_sc_tr_o1').GetValue|3] (here off by want: the state line doesn't reach the state's buildings, or its multiplier didn't resolve; other moved: it reaches the type elsewhere too, or another modifier moved it that month. Fallback: the harsh town pays its firm Funds and gives no throughput) date=[TimeKeeper.GetCurrentDate.GetString]"
+			}
+			te_pa_debug_reach_disarm = yes
+		}
+	}
+}
+
+te_pa_debug_reach_disarm = {
+	remove_global_variable = te_pa_sc_tr_armed
+	remove_global_variable = te_pa_sc_tr_state
+	remove_global_variable = te_pa_sc_tr_type
+	remove_global_variable = te_pa_sc_tr_want
+	remove_global_variable = te_pa_sc_tr_h0
+	remove_global_variable = te_pa_sc_tr_month
+	remove_global_variable = te_pa_sc_tr_other_has
+	if = {
+		limit = { has_global_variable = te_pa_sc_tr_other }
+		remove_global_variable = te_pa_sc_tr_other
+		remove_global_variable = te_pa_sc_tr_o0
+	}
+	if = {
+		limit = { has_global_variable = te_pa_sc_tr_h1 }
+		remove_global_variable = te_pa_sc_tr_h1
+	}
+	if = {
+		limit = { has_global_variable = te_pa_sc_tr_o1 }
+		remove_global_variable = te_pa_sc_tr_o1
+	}
+}
+
+# strike_read (Task 6, probe 15), country scope, each monthly pulse with the rule on until it logs: in the first
+# country where vanilla's Strike entry is active (has_journal_entry = je_strike), what script reads of it. OK: its
+# progress reads (strike_timer_var, months toward the general strike at 60: timer), with its path (path=1 strike_breaker,
+# 2 strike_negotiator, 0 none chosen yet) and the incorporated states carrying a strike modifier
+# (state_has_strike_modifier_trigger: struck). BROKEN: active and no strike_timer_var (vanilla renamed or moved its
+# progress), so the firms' answers move nothing (te_pa_strike_harden / _ease read it first). Fallback (the spec's):
+# has_journal_entry alone, which Labor Peace's +30 already reads.
+te_pa_debug_strike_read = {
+	if = {
+		limit = {
+			NOT = { has_global_variable = te_pa_sc_strike_done }
+			has_journal_entry = je_strike
+		}
+		set_global_variable = { name = te_pa_sc_strike_done value = 1 }
+		set_global_variable = { name = te_pa_sc_strike_struck value = 0 }
+		every_scope_state = {
+			limit = {
+				is_incorporated = yes
+				state_has_strike_modifier_trigger = yes
+			}
+			change_global_variable = { name = te_pa_sc_strike_struck add = 1 }
+		}
+		set_global_variable = { name = te_pa_sc_strike_path value = 0 }
+		if = {
+			limit = { has_variable = strike_breaker }
+			set_global_variable = { name = te_pa_sc_strike_path value = 1 }
+		}
+		else_if = {
+			limit = { has_variable = strike_negotiator }
+			set_global_variable = { name = te_pa_sc_strike_path value = 2 }
+		}
+		if = {
+			limit = { has_variable = strike_timer_var }
+			set_global_variable = { name = te_pa_sc_strike_timer value = var:strike_timer_var }
+			debug_log = "TE_SELF_CHECK OK strike_read timer=[GetGlobalVariable('te_pa_sc_strike_timer').GetValue|0] path=[GetGlobalVariable('te_pa_sc_strike_path').GetValue|0] struck=[GetGlobalVariable('te_pa_sc_strike_struck').GetValue|0] country=[THIS.GetCountry.GetTagName] (je_strike's progress, strike_timer_var, reads from script, so the firms' welfare and strikebreaking move it) date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
+		else = {
+			debug_log = "TE_SELF_CHECK BROKEN strike_read timer=none path=[GetGlobalVariable('te_pa_sc_strike_path').GetValue|0] struck=[GetGlobalVariable('te_pa_sc_strike_struck').GetValue|0] country=[THIS.GetCountry.GetTagName] (je_strike is active but strike_timer_var is not set: the firms' answers move nothing. Fallback: has_journal_entry alone, which Labor Peace already reads) date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
+		remove_global_variable = te_pa_sc_strike_struck
+		remove_global_variable = te_pa_sc_strike_path
+		if = {
+			limit = { has_global_variable = te_pa_sc_strike_timer }
+			remove_global_variable = te_pa_sc_strike_timer
+		}
 	}
 }

@@ -200,3 +200,54 @@ te_pa_sa_close_press_sgui = {
 		te_pa_sa_close_press_cost = yes
 	}
 }
+
+# The workforce (Task 6, § 9.4; te_pa_workforce_effects.txt): Send Troops (its price te_pa_troops_cost: the Trade
+# Unions' approval down, the Industrialists' up, radicals at the seat), Arbitrate (its price te_pa_arb_cost: 5 of the
+# firm's Connections, nothing if it is Favored) and Break the Town (te_pa_sa_cost, by the firm's Standing).
+te_pa_sa_troops_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_sa_can_troops_row = yes }
+	effect = {
+		scope:te_pa_row = { var:te_pa_r_firm ?= { save_scope_as = te_pa_act_firm } }
+		custom_tooltip = {
+			text = te_pa_sa_troops_does_tt
+			te_pa_sa_troops = yes
+		}
+		te_pa_troops_cost = yes
+	}
+}
+
+te_pa_sa_arbitrate_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_sa_can_arbitrate_row = yes }
+	effect = {
+		scope:te_pa_row = { var:te_pa_r_firm ?= { save_scope_as = te_pa_act_firm } }
+		custom_tooltip = {
+			text = te_pa_sa_arbitrate_does_tt
+			te_pa_sa_arbitrate = yes
+		}
+		te_pa_arb_cost = yes
+	}
+}
+
+te_pa_sa_break_town_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_sa_can_break_town_row = yes }
+	effect = {
+		scope:te_pa_row = { var:te_pa_r_firm ?= { save_scope_as = te_pa_act_firm } }
+		custom_tooltip = {
+			text = te_pa_sa_break_town_does_tt
+			te_pa_sa_break_town = yes
+		}
+		te_pa_sa_cost = { SIZE = full }
+	}
+}

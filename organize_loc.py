@@ -678,7 +678,9 @@ GENERATED_CATEGORIES = {
 # asserted likewise), and the throughput types it registers for sector buildings nobody else registers, read from
 # its definition file, whose names would otherwise go to BUILDINGS beside the hand-registered ones.
 PA_GENERATED_PREFIXES = ("te_pa_cartel_company_", "te_pa_cartel_secret_company_", "te_pa_found_company_",
-                         "te_pa_patronage_ig_", "te_pa_lab_company_")
+                         "te_pa_patronage_ig_", "te_pa_lab_company_",
+                         # Task 6: the company town's two kinds
+                         "te_pa_town_mild_company_", "te_pa_town_harsh_company_")
 PA_GENERATED_TYPES_FILE = os.path.join("common", "modifier_type_definitions", "te_pa_gen_modifier_types.txt")
 _pa_generated_types_cache: dict = {}
 

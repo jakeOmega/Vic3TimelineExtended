@@ -316,8 +316,9 @@ te_pa_p_dominance_value = {
 
 # ---------------------------------------------------------------------------
 # 6. Labor peace: turmoil and radicals at its seat (both 0 to 1, their mean scaled, at most 60), a labor law being
-# enacted that burdens it, and vanilla's Strike entry; times 0.75, 1 or 1.25 by how many people a level of its
-# buildings employs (te_pa_gen_labor_band, from te_pa_g_jobs).
+# enacted that burdens it, vanilla's Strike entry, and (Task 6) the years a harsh company town of its has stood; times
+# 0.75, 1 or 1.25 by how many people a level of its buildings employs (te_pa_gen_labor_band, from te_pa_g_jobs); at
+# half under Corporatized Unions and 0 while arbitrated (te_pa_p_labor_factor, te_pa_workforce_values.txt).
 # ---------------------------------------------------------------------------
 
 te_pa_p_labor_unrest_scale = 150
@@ -367,7 +368,11 @@ te_pa_p_labor_value = {
 	value = te_pa_p_labor_unrest
 	add = te_pa_p_labor_law
 	if = { limit = { owner = { has_journal_entry = je_strike } } add = te_pa_p_labor_strike }
+	# Task 6 (§ 9.3): a harsh company town's radicals, more each year it stands (te_pa_workforce_values.txt).
+	add = te_pa_p_labor_harsh
 	multiply = te_pa_p_labor_staff_factor
+	# Task 6 (§§ 9.2, 9.4): half under Corporatized Unions, 0 for the two years an arbitration holds.
+	multiply = te_pa_p_labor_factor
 	min = 0
 	max = te_pa_pressure_max
 }

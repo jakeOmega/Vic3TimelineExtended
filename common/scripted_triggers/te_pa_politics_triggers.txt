@@ -362,8 +362,8 @@ te_pa_can_declare_law = {
 
 # A law or a tariff that would serve the goal it holds (§ 8.4): Cheaper Inputs asks for a lower tariff on an input
 # or, a buyer of a lawful cartel's good, for Antitrust Enforcement (§ 6.3); A Protected Market for a tariff on its
-# output; A Friendly Law for the law from the table it could move to that favors it most. Labor Peace's labor law is
-# Task 6's: its branch goes here (and in te_pa_pt_pick), ask 5.
+# output; A Friendly Law for the law from the table it could move to that favors it most; Labor Peace for the labor
+# law it could move to that favors it most (Task 6, ask 5).
 te_pa_pt_can_ask = {
 	OR = {
 		AND = {
@@ -381,7 +381,12 @@ te_pa_pt_can_ask = {
 			var:te_pa_goal ?= 4
 			te_pa_pt_ask_law = yes
 		}
-		# Task 6: Labor Peace (goal 6) asks for a labor law here, ask 5 (te_pa_pt_pick's branch beside it).
+		# Task 6: Labor Peace (goal 6) asks for the labor law it could move to that favors it most, ask 5
+		# (te_pa_workforce_triggers.txt; te_pa_pt_pick's branch beside it).
+		AND = {
+			var:te_pa_goal ?= 6
+			te_pa_pt_ask_labor = yes
+		}
 	}
 }
 
@@ -443,11 +448,13 @@ te_pa_pt_ask_antitrust = {
 	}
 }
 
-# Country scope. Its petition asks for a law (ask 1, or the buyers' Antitrust Enforcement, 4), not a tariff.
+# Country scope. Its petition asks for a law (ask 1, the buyers' Antitrust Enforcement, 4, or Labor Peace's labor law,
+# 5), not a tariff.
 te_pa_pt_asks_law = {
 	OR = {
 		var:te_pa_pt_ask ?= 1
 		var:te_pa_pt_ask ?= 4
+		var:te_pa_pt_ask ?= 5
 	}
 }
 
@@ -576,6 +583,7 @@ te_pa_ledger_ask_is_law = {
 	OR = {
 		var:te_pa_l_ask ?= 1
 		var:te_pa_l_ask ?= 4
+		var:te_pa_l_ask ?= 5
 	}
 }
 

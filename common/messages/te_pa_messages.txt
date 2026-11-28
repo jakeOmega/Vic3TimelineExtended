@@ -56,3 +56,26 @@ te_pa_pledge_due = {
 	notification_type = feed
 	color = neutral
 }
+
+# The workforce (Task 6, spec § 9.2; te_pa_workforce_effects.txt), scope:te_pa_note_firm the firm: a strike it broke
+# ended in bloodshed (te_pa_bloodshed), and the verdict of a case over the men it hired (te_pa_labor_case_verdict).
+te_pa_bloodshed = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/journal.dds"
+	notification_type = feed
+	color = bad
+}
+
+te_pa_labor_case_won = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/journal.dds"
+	notification_type = feed
+	color = neutral
+}
+
+te_pa_labor_case_lost = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/journal.dds"
+	notification_type = feed
+	color = neutral
+}

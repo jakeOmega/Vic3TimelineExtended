@@ -131,3 +131,57 @@ te_pa_sc_mom_now_gap = {
 		subtract = global_var:te_pa_sc_mom_before
 	}
 }
+
+# state_throughput_reach (Task 6, probe 12): the least town multiplier worth reading (strength 10, +1% throughput),
+# the throughput a harsh town's strength asks (state scope, its te_pa_st_town_mult times te_pa_gen_town_throughput),
+# the months since arming, and how far each reading moved from what it should have (the gaps; the tolerance is
+# cartel_rents' te_pa_sc_rents_tolerance).
+te_pa_sc_tr_min_mult = 0.1
+te_pa_sc_tr_want_value = {
+	value = 0
+	if = {
+		limit = { has_variable = te_pa_st_town_mult }
+		value = var:te_pa_st_town_mult
+		multiply = te_pa_gen_town_throughput
+	}
+}
+te_pa_sc_tr_age = {
+	value = 0
+	if = {
+		limit = { has_global_variable = te_pa_sc_tr_month }
+		value = te_history_month_index
+		subtract = global_var:te_pa_sc_tr_month
+	}
+}
+te_pa_sc_tr_here_delta = {
+	value = 0
+	if = {
+		limit = {
+			has_global_variable = te_pa_sc_tr_h1
+			has_global_variable = te_pa_sc_tr_h0
+			has_global_variable = te_pa_sc_tr_want
+		}
+		value = global_var:te_pa_sc_tr_h1
+		subtract = global_var:te_pa_sc_tr_h0
+		subtract = global_var:te_pa_sc_tr_want
+	}
+}
+te_pa_sc_tr_here_gap = {
+	value = te_pa_sc_tr_here_delta
+	if = { limit = { te_pa_sc_tr_here_delta < 0 } multiply = -1 }
+}
+te_pa_sc_tr_other_delta = {
+	value = 0
+	if = {
+		limit = {
+			has_global_variable = te_pa_sc_tr_o1
+			has_global_variable = te_pa_sc_tr_o0
+		}
+		value = global_var:te_pa_sc_tr_o1
+		subtract = global_var:te_pa_sc_tr_o0
+	}
+}
+te_pa_sc_tr_other_gap = {
+	value = te_pa_sc_tr_other_delta
+	if = { limit = { te_pa_sc_tr_other_delta < 0 } multiply = -1 }
+}

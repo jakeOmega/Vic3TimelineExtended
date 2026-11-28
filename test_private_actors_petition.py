@@ -98,7 +98,7 @@ class KindTest(unittest.TestCase):
                 trig = dict(items(dict(items(v)).get("trigger", {})))
                 lines.add((trig.get("var:te_pa_l_verb"), trig.get("var:te_pa_l_kind"), trig.get("var:te_pa_l_ask")))
         for verb in ("30", "31", "32", "33"):
-            for ask in ("1", "2", "3", "4", None):
+            for ask in ("1", "2", "3", "4", "5", None):
                 with self.subTest(verb=verb, ask=ask):
                     self.assertIn((verb, "3", ask), lines)
 
@@ -126,19 +126,16 @@ class AskTest(unittest.TestCase):
     def test_the_goals_that_ask_and_what_each_asks_for(self):
         can_ask = block(POLITICS_TRIGGERS, "te_pa_pt_can_ask")
         goals = {int(g) for g in re.findall(r"var:te_pa_goal \?= (\d)", can_ask)}
-        self.assertEqual(goals, {1, 2, 4})
+        self.assertEqual(goals, {1, 2, 4, 6})
         pick = block(POLITICS_EFFECTS, "te_pa_pt_pick")
         branches = re.findall(r"var:te_pa_goal \?= (\d)\s*(te_pa_pt_ask_\w+) = yes\s*\}\s*"
                               r"set_variable = \{ name = te_pa_move_ask value = (\d) \}", pick)
         self.assertEqual({(int(g), ask, int(code)) for g, ask, code in branches}, {
             (1, "te_pa_pt_ask_input_tariff", 3), (1, "te_pa_pt_ask_antitrust", 4),
-            (2, "te_pa_pt_ask_output_tariff", 2), (4, "te_pa_pt_ask_law", 1)})
+            (2, "te_pa_pt_ask_output_tariff", 2), (4, "te_pa_pt_ask_law", 1), (6, "te_pa_pt_ask_labor", 5)})
         # each ask the trigger allows is one the pick writes
         for _g, ask, _c in branches:
             self.assertIn(f"{ask} = yes", can_ask)
-        # Labor peace's labor law is Task 6's, with its branch marked in both
-        self.assertIn("Task 6", can_ask)
-        self.assertIn("Task 6", pick)
 
     def test_each_ask_writes_its_law_or_its_good_and_level(self):
         pick = block(POLITICS_EFFECTS, "te_pa_pt_pick")
@@ -151,6 +148,7 @@ class AskTest(unittest.TestCase):
         self.assertEqual(writes[4], {"law"})
         self.assertEqual(writes[2], {"good", "level"})
         self.assertEqual(writes[3], {"good", "level"})
+        self.assertEqual(writes[5], {"law"})  # Task 6: Labor Peace's labor law
         self.assertIn("te_pa_gen_law_index_law_trust_busting", pick)
 
     def test_the_petition_needs_70_and_40_connections(self):
@@ -165,7 +163,7 @@ class AskTest(unittest.TestCase):
 
     def test_the_declaring_verb_sits_in_the_goals_that_ask(self):
         effects = te_pa("common/scripted_effects")
-        for name in ("te_pa_act_inputs", "te_pa_act_market", "te_pa_act_law"):
+        for name in ("te_pa_act_inputs", "te_pa_act_market", "te_pa_act_law", "te_pa_act_labor"):
             with self.subTest(list=name):
                 calls = [k for k, _ in walk(effects[name][1])]
                 self.assertIn("te_pa_do_declare_law", calls)

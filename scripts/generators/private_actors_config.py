@@ -79,6 +79,18 @@ NUMBERS = {
     # its type's building types in the home country, in proportion below (te_pa_lab_<type>, applied with its
     # strength over 100 times the Intellectual Property law's factor, § 10.3).
     "lab_throughput": 0.05,
+    # The workforce (Task 6, § 9.3): a company town at strength 100, in its state. The mild kind softens the
+    # radicals and loyalists a change in the standard of living makes (state_radicals_and_loyalists_from_sol_change_mult,
+    # half Resource Transition's income support of -0.5) and pulls migrants (state_migration_pull_mult, a fifth of
+    # the mod's largest migration pulls); the harsh kind raises the throughput of each of the firm's building types
+    # in that state ("longer hours for the same pay"). The generated te_pa_town_mild_<type> and te_pa_town_harsh_<type>
+    # carry them, applied from the state pulse with the strength over 100.
+    "town_sol": 0.25,
+    "town_migration": 0.1,
+    "town_throughput": 0.1,
+    # Automation Policy (§ 9.5): a firm that has held Labor Peace this many turns running (a turn a year) counts
+    # double for Unrestricted Automation (CONDITIONS["labor_held"]; te_pa_labor_years, te_pa_workforce_effects.txt).
+    "labor_held_years": 5,
 }
 
 # ---------------------------------------------------------------------------
@@ -234,6 +246,10 @@ CONDITIONS = {
         "has_variable = te_pa_g_tech_gap var:te_pa_g_tech_gap > 0 "
         "trigger_if = { limit = { has_variable = te_pa_lab } var:te_pa_lab <= 0 }"
     ),
+    # Task 6 (§ 9.5): the automatable sector (the feature's flag, for a term that needs it beside a condition), and
+    # Labor Peace held labor_held_years turns running (te_pa_labor_years, te_pa_workforce_effects.txt).
+    "automatable_firm": "var:te_pa_g_f_automatable ?= 1",
+    "labor_held": "has_variable = te_pa_labor_years var:te_pa_labor_years >= te_pa_gen_labor_held_years",
 }
 
 # ---------------------------------------------------------------------------
@@ -292,6 +308,15 @@ def none(why: str) -> Row:
 EXCLUDED_LAW_GROUPS = {
     "lawgroup_trade_policy": "Read from the market (§ 8.1's first bullet): Task 2's hand-written values.",
 }
+
+# The labor laws (Task 6, § 9): the groups whose laws a firm seeking Labor Peace petitions for (§ 8.4: "Labor peace
+# for a labor law"), te_pa_gen_labor_law_pick's. The same four te_pa_enacting_labor_law reads for its pressure.
+LABOR_LAW_GROUPS = (
+    "lawgroup_labor_rights",
+    "lawgroup_childrens_rights",
+    "lawgroup_labour_associations",
+    "lawgroup_ministry_of_labor",
+)
 
 LAW_TABLE = {
     "lawgroup_economic_system": {
@@ -492,8 +517,11 @@ LAW_TABLE = {
     },
     "lawgroup_automation_policy": {
         "law_unrestricted_automation": row(
-            feature("automatable", 1),
-            why="Every robotic or AI-managed method open and nothing taken from what it earns (§ 8.1).",
+            feature("automatable", 1), when(("automatable_firm", "labor_held"), 1),
+            why=(
+                "Every robotic or AI-managed method open and nothing taken from what it earns (§ 8.1). A firm that "
+                "has held Labor Peace five years counts double (§ 9.5: machines don't strike)."
+            ),
         ),
         "law_robot_tax": row(
             feature("automatable", -1),
