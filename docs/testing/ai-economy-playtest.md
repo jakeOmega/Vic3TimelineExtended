@@ -718,3 +718,18 @@ Monthly, an AI country with Electrical Generation treats each of its power grids
 | **The government queue.** The share of the 20 largest with universities, administrations and railways waiting behind the pass's batches. | Batches take their turn; the other kinds still get built. | Universities starved for years: lower `TE_AI_POWER_MAX_BATCH`, or queue only while the government queue is under half a year. |
 | **Shortages.** Urban-center levels short of Electricity after a switch, and the 20 largest's Electricity bought against made. | Few, and falling as plants hire (the first run's design bought twice what it made). | Many and lasting: raise `TE_AI_POWER_SWITCH_SHARE` toward 1, or grow the batch. |
 | **Budgets.** Debt and default shares of AI countries, against a run without the pass. | About the same. | More defaults: the batches outrun what the purchase can pay; gate the pass on the surplus as #1880's pass does. |
+
+## The AI chooses methods by profit (#1877, 2026-11-28)
+
+`extra_defines.txt` sets `NAI.PRODUCTION_METHOD_PRODUCED_VALUE_FACTOR` and `PRODUCTION_METHOD_EMPLOYMENT_CHANGE_FACTOR` to 0. The owner, 2026-11-28: "include the defines change for now and check through the next long game how the AI does." What one five-year run showed, and what it can't: `docs/systems/mod_systems/construction.md`, "The AI chooses methods by profit". No self-check: the defines load or they don't, and the first row shows which.
+
+### Checks
+
+| Check | Expect | If it fails |
+|---|---|---|
+| **The defines bite.** AI industry and mines on No Automation, and plantations and mines on Road Carts, within a year of loading. | Rising at once: in the 1925 run half the automation-capable levels of 16 large AI economies were off after five years, against 22%. | Unchanged: the two lines aren't read (another mod's NAI block, a typo). |
+| **The big economies.** GDP and GDP per head of the 20 largest AI economies by year, against the observer baselines. | Ahead, by the most in the middle eras. | Level or behind: delete the two lines. |
+| **The labor-short late game.** The same from era 6 on; AI states with no unemployed or peasants; AI use of the mod's own automation methods and Consumer Robotics. | Automation back wherever wages are high, since profit counts them. | Rich AI economies short of workers with automation off: restore part of the employment factor. |
+| **Retooling** (default rule only; the 1925 run had it off). The probe's `rt_all`, `rt_mfg`, `rt_mine`, and AI method flips a year. | A first wave, then no more than before. | Levels retooling stay high: raise the stickiness, or restore part of the produced-value factor, which doesn't move with prices. |
+| **Infrastructure and Transportation.** The probe's `inf_short`, AI railway levels, the Transportation price. | No worse than the baselines (in the 1925 run no worse). | States short of infrastructure: the post's own warning. |
+| **Electrification.** AI Electricity made and used by year, with and without #2151's pass. | Not later than in the baselines. | Later: many of vanilla's electric methods save labor, which the factor favored. |

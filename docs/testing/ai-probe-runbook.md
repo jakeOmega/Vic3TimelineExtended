@@ -30,6 +30,16 @@ typical country last; its headline compares the 20 largest with the rest.
    the QA harness's unattended run does (`fixture_debug.log` in its run folder), and so does a session (`debug.log`
    there; "A run from a save", below).
 
+- **Read the save's game rules before judging a result** (`rules.settings` in `start`'s reply). The 1925 all-AI
+  fixture plays with `free_market_construction_no_retooling`, not the default, so every run from it switches
+  production methods for free and the probe's `rt_*` fields read 0 whatever the arm does (2026-11-28: noticed only
+  after a method-choice arm had been compared on it).
+- **Run no test suite or audit beside a game, and say so in every subagent's brief.** On 2026-11-28 two runs stopped
+  responding for over 60 s and were lost, both while `preflight.py --changed --jobs 4` ran beside them; a reviewing
+  subagent also started an uncapped preflight of its own. The arms run with the machine quiet did not freeze. The
+  cause was not isolated (both lost runs were the same arm and froze on the same game date). `--unresponsive-s`
+  takes 10 to 120.
+
 ## An unattended run from 1836 (the usual one)
 
 Needs the owner's grant, of the launch and of the hours (`.claude/skills/game-qa/SKILL.md`).
