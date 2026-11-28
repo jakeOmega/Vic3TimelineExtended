@@ -157,10 +157,7 @@ te_pa_cn_open = {
 				set_variable = { name = te_pa_cn_worst_n value = 2 }
 			}
 		}
-		if = {
-			limit = { NOT = { var:te_pa_cn_top ?= te_pa_cn_max } }
-			set_variable = { name = te_pa_cn_top value = { value = te_pa_cn_start max = te_pa_cn_max min = te_pa_v_cn_top } }
-		}
+		set_variable = { name = te_pa_cn_top value = { value = te_pa_cn_start min = te_pa_v_cn_top max = te_pa_cn_max } }
 	}
 }
 
@@ -1370,26 +1367,32 @@ te_pa_ab_refresh = {
 	set_variable = { name = te_pa_ab_out_count value = 0 }
 	set_variable = { name = te_pa_ab_bribes value = 0 }
 	if = {
-		limit = { has_global_variable_list = te_pa_concession_states }
-		every_in_global_list = {
-			variable = te_pa_concession_states
-			limit = { owner ?= scope:te_pa_ab_home }
-			te_pa_ab_here_one = { N = 1 }
-			te_pa_ab_here_one = { N = 2 }
+		limit = {
+			has_global_variable_list = te_pa_concession_states
+			NOT = { is_country_type = decentralized }
 		}
+		# One walk of the index for the concessions here and the hosts of this country's firms' concessions; then one
+		# more a host, so the rows abroad come by host (a country with none abroad walks the index once).
 		every_in_global_list = {
 			variable = te_pa_concession_states
-			limit = {
-				exists = owner
-				OR = {
-					te_pa_ab_out_of = { N = 1 }
-					te_pa_ab_out_of = { N = 2 }
-				}
+			limit = { exists = owner }
+			if = {
+				limit = { owner = scope:te_pa_ab_home }
+				te_pa_ab_here_one = { N = 1 }
+				te_pa_ab_here_one = { N = 2 }
 			}
-			owner = {
-				if = {
-					limit = { NOT = { is_in_list = te_pa_ab_hosts } }
-					add_to_temporary_list = te_pa_ab_hosts
+			else_if = {
+				limit = {
+					OR = {
+						te_pa_ab_out_of = { N = 1 }
+						te_pa_ab_out_of = { N = 2 }
+					}
+				}
+				owner = {
+					if = {
+						limit = { NOT = { is_in_list = te_pa_ab_hosts } }
+						add_to_temporary_list = te_pa_ab_hosts
+					}
 				}
 			}
 		}

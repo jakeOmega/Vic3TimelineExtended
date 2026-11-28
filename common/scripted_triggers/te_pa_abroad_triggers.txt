@@ -41,6 +41,7 @@ te_pa_cn_free_slot = {
 # Slot M holds a concession of another home than scope:te_pa_home: a rival (§ 7.2).
 te_pa_cn_is_rival_slot = {
 	has_variable = te_pa_c$M$_str
+	var:te_pa_c$M$_str > 0
 	has_variable = te_pa_c$M$_home
 	NOT = { var:te_pa_c$M$_home ?= scope:te_pa_home }
 }
