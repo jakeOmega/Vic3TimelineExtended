@@ -766,6 +766,12 @@ te_pa_found_end = {
 # quarter wrote. One no firm has written for te_pa_found_stale_months has lost its firm and decays by itself; at 0
 # its modifier goes and the state is cleared.
 te_pa_state_monthly = {
+	# Review A's 4: a state whose firms' type numbers predate a mod update has them re-derived first, so the refreshes
+	# below apply the right names.
+	if = {
+		limit = { te_pa_on = yes }
+		te_pa_gen_ver_state = yes
+	}
 	# Task 8: a relief line's lift at its firm's seat (te_pa_relief_effects.txt).
 	if = {
 		limit = {
@@ -802,6 +808,124 @@ te_pa_state_monthly = {
 	te_pa_wf_state_monthly = yes
 }
 
+# State scope, te_pa_state_monthly first (ROOT the state). The state families keep a firm type's number for their
+# modifiers (te_pa_g_type: a foundation's, a company town's, a relief lift's, a concession slot's, a trading post's).
+# A mod update that adds a company type renumbers the types after it, so a state whose numbers were written under
+# another version (te_pa_st_gen_ver; unset on a state not yet checked) has every family's modifier taken off once
+# (the generated remove_all effects, which reach the old number's name too) and each number rewritten from its firm's
+# record, the firm assessed afresh first if its own readings are stale (te_pa_gen_ver_firm):
+#   - a foundation's and a company town's firm is the owner's firm whose te_pa_found_state or te_pa_town_state is
+#     this state; with none (it outlived its firm and decays alone) its number goes, and its modifier with it;
+#   - a relief lift's is the owner's firm whose running line's seat (te_pa_rl_state) is this state; with none it is
+#     off (the lift's own refresh clears it);
+#   - a concession slot's is its te_pa_c<N>_firm; with none its number goes, and it decays as an unwritten slot;
+#   - a trading post's number comes from its concession at its home's next quarter (te_pa_cn_post_write), and until
+#     then it has none.
+# The families' refreshes below re-add each modifier in the same pulse. Review C's 7 (the lift) is the same fix.
+te_pa_gen_ver_state = {
+	if = {
+		limit = {
+			OR = {
+				has_variable = te_pa_st_found_type
+				has_variable = te_pa_st_town_type
+				has_variable = te_pa_st_lift_type
+				has_variable = te_pa_c1_type
+				has_variable = te_pa_c2_type
+				has_variable = te_pa_st_post_type
+			}
+			te_pa_gen_ver_stale = { VAR = te_pa_st_gen_ver }
+		}
+		set_variable = { name = te_pa_st_gen_ver value = te_pa_gen_version }
+		save_scope_as = te_pa_gv_state
+		te_pa_gen_found_remove_all = yes
+		te_pa_gen_town_remove_all = yes
+		te_pa_gen_lift_remove_all = yes
+		te_pa_gen_cn_remove_all = yes
+		te_pa_gen_post_remove_all = yes
+		if = {
+			limit = { has_variable = te_pa_st_found_type }
+			remove_variable = te_pa_st_found_type
+			clear_saved_scope = te_pa_gv_firm
+			owner ?= {
+				random_company = {
+					limit = {
+						has_variable = te_pa_init
+						var:te_pa_found_state ?= scope:te_pa_gv_state
+					}
+					save_scope_as = te_pa_gv_firm
+				}
+			}
+			if = {
+				limit = { exists = scope:te_pa_gv_firm }
+				scope:te_pa_gv_firm = { te_pa_gen_ver_firm = yes }
+				set_variable = { name = te_pa_st_found_type value = scope:te_pa_gv_firm.var:te_pa_g_type }
+			}
+		}
+		if = {
+			limit = { has_variable = te_pa_st_town_type }
+			remove_variable = te_pa_st_town_type
+			clear_saved_scope = te_pa_gv_firm
+			owner ?= {
+				random_company = {
+					limit = {
+						has_variable = te_pa_init
+						var:te_pa_town_state ?= scope:te_pa_gv_state
+					}
+					save_scope_as = te_pa_gv_firm
+				}
+			}
+			if = {
+				limit = { exists = scope:te_pa_gv_firm }
+				scope:te_pa_gv_firm = { te_pa_gen_ver_firm = yes }
+				set_variable = { name = te_pa_st_town_type value = scope:te_pa_gv_firm.var:te_pa_g_type }
+			}
+		}
+		if = {
+			limit = { has_variable = te_pa_st_lift_type }
+			clear_saved_scope = te_pa_gv_firm
+			owner ?= {
+				random_company = {
+					limit = {
+						has_variable = te_pa_init
+						has_variable = te_pa_rl_until
+						var:te_pa_rl_state ?= scope:te_pa_gv_state
+					}
+					save_scope_as = te_pa_gv_firm
+				}
+			}
+			if = {
+				limit = { exists = scope:te_pa_gv_firm }
+				scope:te_pa_gv_firm = { te_pa_gen_ver_firm = yes }
+				set_variable = { name = te_pa_st_lift_type value = scope:te_pa_gv_firm.var:te_pa_g_type }
+			}
+			else = {
+				set_variable = { name = te_pa_st_lift_on value = 0 }
+			}
+		}
+		te_pa_gen_ver_slot = { N = 1 }
+		te_pa_gen_ver_slot = { N = 2 }
+		te_pa_drop = { VAR = te_pa_st_post_type }
+	}
+}
+
+# State scope, inside te_pa_gen_ver_state. Concession slot N's number from its firm, or none.
+te_pa_gen_ver_slot = {
+	if = {
+		limit = { has_variable = te_pa_c$N$_type }
+		if = {
+			limit = { var:te_pa_c$N$_firm ?= { has_variable = te_pa_init } }
+			var:te_pa_c$N$_firm = {
+				te_pa_gen_ver_firm = yes
+				save_scope_as = te_pa_gv_firm
+			}
+			set_variable = { name = te_pa_c$N$_type value = scope:te_pa_gv_firm.var:te_pa_g_type }
+		}
+		else = {
+			remove_variable = te_pa_c$N$_type
+		}
+	}
+}
+
 # ---------------------------------------------------------------------------
 # The trust's petitions (Task 4b; § 6.3, § 6.5): two kinds of declared move on the frame of te_pa_moves_effects.txt
 # ---------------------------------------------------------------------------
@@ -835,10 +959,21 @@ te_pa_do_declare_suit = {
 # The answers (company scope, the petitioner; scope:te_pa_home its country, scope:te_pa_mv_target the target). The
 # frame logs each (verbs 31-33) and gives the refusal's Grievance.
 
-# Granted: the charter (te_pa_charter_grant) and its price (te_pa_charter_cost).
+# Granted: the charter (te_pa_charter_grant) and its price (te_pa_charter_cost), if the cartel it was asked for still
+# stands where a charter can make it lawful (te_pa_charter_grantable). The petition was declared six months earlier:
+# meanwhile the cartel may have ended or come under a law that bans cartels, or a charter been granted unasked.
+# Otherwise nothing is granted and nothing is paid, as a suit whose cartel can no longer be sued is moot, and the line
+# says so (te_pa_move_why 16). The event's Grant, the posture's default and an AI government's answer all come here.
 te_pa_answer_charter_grant = {
-	te_pa_charter_grant = yes
-	te_pa_charter_cost = yes
+	if = {
+		limit = { te_pa_charter_grantable = yes }
+		te_pa_charter_grant = yes
+		te_pa_charter_cost = yes
+	}
+	else = {
+		custom_tooltip = te_pa_answer_charter_moot_tt
+		hidden_effect = { set_variable = { name = te_pa_move_why value = 16 } }
+	}
 }
 
 # Stood aside: nothing changes, and the firm waits five years before it asks again.
@@ -868,6 +1003,7 @@ te_pa_answer_suit_grant = {
 	}
 	else = {
 		custom_tooltip = te_pa_answer_suit_moot_tt
+		hidden_effect = { set_variable = { name = te_pa_move_why value = 16 } }
 	}
 }
 

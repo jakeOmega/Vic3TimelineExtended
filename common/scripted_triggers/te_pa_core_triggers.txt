@@ -159,3 +159,41 @@ te_pa_can_set_posture = {
 		}
 	}
 }
+
+# ---------------------------------------------------------------------------
+# The generated numbers after a mod update (Review A's 4): te_pa_gen_version, the generator's stable number for the
+# lists it numbers (company types, goods, technologies, laws, building types, interest groups). A firm, a country and
+# a state keep the version their numbers were written under (te_pa_g_ver, te_pa_gen_ver, te_pa_st_gen_ver).
+# ---------------------------------------------------------------------------
+
+# Any scope. The variable VAR holds no version, or another than te_pa_gen_version: the numbers it marks may name
+# other things now. Unset counts as stale (a save from before the mark, or a state not yet checked).
+te_pa_gen_ver_stale = {
+	trigger_if = {
+		limit = { has_variable = $VAR$ }
+		OR = {
+			var:$VAR$ < te_pa_gen_version
+			var:$VAR$ > te_pa_gen_version
+		}
+	}
+}
+
+# Any scope. VAR holds a version, and another than te_pa_gen_version (unset is not old: nothing was written under one).
+te_pa_gen_ver_old = {
+	has_variable = $VAR$
+	OR = {
+		var:$VAR$ < te_pa_gen_version
+		var:$VAR$ > te_pa_gen_version
+	}
+}
+
+# The global VAR holds no version, or another than te_pa_gen_version.
+te_pa_gen_ver_stale_global = {
+	trigger_if = {
+		limit = { has_global_variable = $VAR$ }
+		OR = {
+			global_var:$VAR$ < te_pa_gen_version
+			global_var:$VAR$ > te_pa_gen_version
+		}
+	}
+}

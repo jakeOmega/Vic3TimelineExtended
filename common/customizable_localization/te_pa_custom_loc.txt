@@ -77,6 +77,14 @@ te_pa_ledger_line = {
 		trigger = { var:te_pa_l_verb ?= 17 }
 		localization_key = te_pa_ledger_verb_17
 	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 18 }
+		localization_key = te_pa_ledger_verb_18
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 19 }
+		localization_key = te_pa_ledger_verb_19
+	}
 	# The trust and the foundation (Task 4a: 20-29; te_pa_trust_effects.txt lists them)
 	text = {
 		trigger = { var:te_pa_l_verb ?= 20 }
@@ -861,6 +869,14 @@ te_pa_cartel_status = {
 te_pa_ledger_move = {
 	type = container
 	random_valid = no
+	# A grant that came too late (te_pa_l_why 16, the answers' moot branch): any kind, before the kind's own lines.
+	text = {
+		trigger = {
+			var:te_pa_l_verb ?= 31
+			var:te_pa_l_why ?= 16
+		}
+		localization_key = te_pa_ledger_move_31_moot
+	}
 	text = {
 		trigger = {
 			var:te_pa_l_verb ?= 30

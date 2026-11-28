@@ -44,7 +44,7 @@ te_pa_yearly_on_action = {
 	}
 	effect = {
 		te_pa_gen_tech_cache = yes
-		set_global_variable = { name = te_pa_tech_cached value = 1 }
+		set_global_variable = { name = te_pa_tech_cached value = te_pa_gen_version }
 	}
 }
 

@@ -2902,6 +2902,7 @@ te_aip_pa_tier_of = {
 	else_if = { limit = { te_aip_pa_verb_now >= 12 te_aip_pa_verb_now <= 13 } value = 10 }
 	else_if = { limit = { te_aip_pa_verb_now >= 14 te_aip_pa_verb_now <= 16 } value = 9 }
 	else_if = { limit = { te_aip_pa_verb_now = 17 } value = 8 }
+	else_if = { limit = { te_aip_pa_verb_now >= 18 te_aip_pa_verb_now <= 19 } value = 7 }
 	else_if = { limit = { te_aip_pa_verb_now = 20 } value = 1 }
 	else_if = { limit = { te_aip_pa_verb_now = 21 } value = 3 }
 	else_if = { limit = { te_aip_pa_verb_now >= 22 te_aip_pa_verb_now <= 24 } value = 7 }

@@ -560,7 +560,7 @@ te_pa_pr_enforce_begin = {
 	set_variable = { name = te_pa_case_defy value = 1 }
 	save_scope_as = te_pa_l_actor
 	var:te_pa_pr_defy ?= { save_scope_as = te_pa_l_target }
-	save_scope_value_as = { name = te_pa_l_size value = te_pa_case_chance_value }
+	save_scope_value_as = { name = te_pa_l_size value = te_pa_case_chance_shown_value }
 	scope:te_pa_home = { te_pa_ledger_add = { VERB = 155 KNOWN = 1 } }
 	te_pa_row_sync = yes
 }

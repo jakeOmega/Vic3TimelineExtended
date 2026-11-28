@@ -70,6 +70,21 @@ te_pa_conn_decay_quarter = 0.05
 te_pa_stand_neutral = 50
 te_pa_stand_drift_quarter = 0.1
 
+# Favored's third effect (§ 4.7: "rival actors' Standing with the state falls"): while another firm of its country in
+# its sector (the same main building type, te_pa_g_main) is Favored, a firm loses this much Standing a quarter, held
+# at 0 or more (te_pa_favored_rival_quarter). Against the drift toward 50, it settles 20 lower, about 30: where the
+# state's actions against it cost no approval (te_pa_sa_cost_line). A first guess.
+te_pa_favored_rival_stand = 2
+
+# Company scope, with scope:te_pa_fr_firm the firm whose rivals are looked for: its main building type's number.
+te_pa_fr_g_main = {
+	value = 0
+	if = {
+		limit = { exists = scope:te_pa_fr_firm }
+		scope:te_pa_fr_firm = { add = te_pa_v_g_main }
+	}
+}
+
 # ---------------------------------------------------------------------------
 # Grievance (§ 4.7): a Restrained firm's rises by one every five years (20 quarters).
 # ---------------------------------------------------------------------------

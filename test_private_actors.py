@@ -375,5 +375,120 @@ class LedgerTest(unittest.TestCase):
         self.assertIn("subtract = te_pa_ledger_recency_order", values)  # oldest first at position 0
 
 
+
+def block(rel: str, name: str) -> str:
+    """A top-level entity's text, from its `name = {` line to its closing brace."""
+    text = (ROOT / rel).read_text(encoding="utf-8-sig")
+    m = re.search(rf"^{re.escape(name)} = \{{\n.*?^\}}", text, re.S | re.M)
+    if not m:
+        raise AssertionError(f"{name} not in {rel}")
+    return m.group(0)
+
+
+class RemovalTest(unittest.TestCase):
+    """Review A's 2: whether remove_company fires on_company_disbanded is unread, so the mod clears a firm before each
+    of its own removals, and the on-action's guard then skips a second clear."""
+
+    def test_every_remove_company_of_the_mods_clears_the_firm_first(self):
+        found = 0
+        for folder in ("common", "events"):
+            for path in sorted((ROOT / folder).rglob("*.txt")):
+                text = path.read_text(encoding="utf-8-sig")
+                for m in re.finditer(r"remove_company = (\S+)", text):
+                    if "company_gm_name_carrier" in m.group(1):
+                        continue  # the Grand Monument naming placeholder: never a firm (te_pa_gen_excluded_type)
+                    found += 1
+                    before = text[max(0, m.start() - 400):m.start()]
+                    with self.subTest(file=path.name, at=m.start()):
+                        self.assertIn("te_pa_clear_before_removal = yes", before)
+        self.assertGreaterEqual(found, 3)
+
+    def test_the_clear_before_removal_saves_the_home_and_guards_the_record(self):
+        clear = block(CORE, "te_pa_clear_before_removal")
+        self.assertIn("has_variable = te_pa_init", clear)
+        self.assertLess(clear.index("save_scope_as = te_pa_home"), clear.index("te_pa_clear_firm = yes"))
+        self.assertNotRegex(clear, r"\broot\b|\bROOT\b")  # an article's on_entry_into_force has the article as ROOT
+        # The clear removes the marker the on-action's guard reads, so a second clear is skipped.
+        self.assertIn("remove_variable = te_pa_init", block(CORE, "te_pa_clear_firm"))
+        self.assertIn("limit = { has_variable = te_pa_init }",
+                      block("common/on_actions/te_pa_on_actions.txt", "te_pa_company_disbanded"))
+
+
+class VersionTest(unittest.TestCase):
+    """Review A's 4 and C's 7: numbers the generator gives by position are re-derived or lapse after a mod update."""
+
+    def test_the_country_check_runs_before_the_turns(self):
+        monthly = block(CORE, "te_pa_monthly")
+        self.assertLess(monthly.index("te_pa_gen_ver_check = yes"), monthly.index("te_pa_turn = yes"))
+        self.assertLess(monthly.index("save_scope_as = te_pa_home"), monthly.index("te_pa_gen_ver_check = yes"))
+        check = block(CORE, "te_pa_gen_ver_check")
+        self.assertIn("te_pa_gen_ver_stale = { VAR = te_pa_gen_ver }", check)
+        self.assertIn("set_variable = { name = te_pa_gen_ver value = te_pa_gen_version }", check)
+        self.assertIn("te_pa_gen_ver_firm = yes", check)
+        self.assertIn("te_pa_move_lapse = { VERB = 19 }", check)
+        for name in ("te_pa_move_ask_clear", "te_pa_pledge_drop", "te_pa_pt_close"):
+            self.assertIn(f"{name} = yes", check)
+        for var in ("te_pa_stake_law", "te_pa_rs_tech", "te_pa_sp_tech", "te_pa_reason_good", "te_pa_reason_law",
+                    "te_pa_l_good", "te_pa_l_law", "te_pa_l_tech"):
+            self.assertIn(f"te_pa_gen_ver_zero = {{ VAR = {var} }}", check)
+        for var in ("te_pa_stall_law", "te_pa_speed_law"):
+            self.assertIn(f"te_pa_drop = {{ VAR = {var} }}", check)
+        self.assertIn("te_pa_gen_assess = yes", block(CORE, "te_pa_gen_ver_firm"))
+
+    def test_the_state_check_runs_first_and_reaches_every_family(self):
+        trust = "common/scripted_effects/te_pa_trust_effects.txt"
+        pulse = block(trust, "te_pa_state_monthly")
+        self.assertLess(pulse.index("te_pa_gen_ver_state = yes"), pulse.index("te_pa_relief_state_monthly = yes"))
+        self.assertLess(pulse.index("te_pa_gen_ver_state = yes"), pulse.index("te_pa_gen_found_apply = yes"))
+        state = block(trust, "te_pa_gen_ver_state")
+        self.assertIn("te_pa_gen_ver_stale = { VAR = te_pa_st_gen_ver }", state)
+        for family in ("found", "town", "lift", "cn", "post"):
+            self.assertIn(f"te_pa_gen_{family}_remove_all = yes", state)
+        for var in ("te_pa_st_found_type", "te_pa_st_town_type", "te_pa_st_lift_type", "te_pa_c1_type",
+                    "te_pa_c2_type", "te_pa_st_post_type"):
+            self.assertIn(f"has_variable = {var}", state)
+        # Every state family that stores a firm type's number is one the check names.
+        stored = set()
+        for path in te_pa_files("common/scripted_effects"):
+            stored.update(re.findall(r"name = (te_pa_(?:st_\w+|c\$N\$)_type) value = scope:\w+\.var:te_pa_g_type",
+                                     path.read_text(encoding="utf-8-sig")))
+        self.assertEqual(stored, {"te_pa_st_found_type", "te_pa_st_town_type", "te_pa_st_lift_type",
+                                  "te_pa_c$N$_type"})
+
+    def test_the_lift_takes_an_old_number_for_its_own(self):
+        relief = "common/scripted_effects/te_pa_relief_effects.txt"
+        self.assertIn("te_pa_gen_ver_old = { VAR = te_pa_st_gen_ver }", block(relief, "te_pa_relief_lift_write"))
+        off = block(relief, "te_pa_relief_lift_off")
+        self.assertIn("te_pa_gen_ver_old = { VAR = te_pa_st_gen_ver }", off)
+        self.assertIn("te_pa_gen_lift_remove_all = yes", off)
+
+    def test_the_cache_latch_holds_the_version(self):
+        self.assertIn("te_pa_gen_ver_stale_global = { VAR = te_pa_tech_cached }", block(CORE, "te_pa_monthly"))
+        on_actions = (ROOT / "common/on_actions/te_pa_on_actions.txt").read_text(encoding="utf-8-sig")
+        self.assertIn("set_global_variable = { name = te_pa_tech_cached value = te_pa_gen_version }", on_actions)
+
+
+class FavoredRivalTest(unittest.TestCase):
+    """Review A's 6, spec § 4.7: while a firm is Favored, the other firms of its country in its sector lose Standing."""
+
+    def test_a_favored_rival_costs_standing_each_quarter(self):
+        values = parse(CORE_VALUES)
+        self.assertEqual(number(values, "te_pa_favored_rival_stand"), 2)
+        accrue = block(CORE, "te_pa_accrue")
+        self.assertLess(accrue.index("name = te_pa_stand value = te_pa_stand_after_quarter"),
+                        accrue.index("te_pa_favored_rival_quarter = yes"))
+        rival = block(CORE, "te_pa_favored_rival_quarter")
+        for needed in ("NOT = { this = scope:te_pa_fr_firm }", "var:te_pa_posture ?= 1", "te_pa_v_g_main > 0",
+                       "te_pa_v_g_main >= te_pa_fr_g_main", "te_pa_v_g_main <= te_pa_fr_g_main",
+                       "subtract = te_pa_favored_rival_stand", "clamp_variable = { name = te_pa_stand min = 0"):
+            self.assertIn(needed, rival)
+
+    def test_the_posture_says_so(self):
+        loc = "".join(p.read_text(encoding="utf-8-sig") for p in (ROOT / "localization/english").glob("*.yml"))
+        favored = re.search(r"^ te_pa_posture_favored_does_tt:0 \"(.*)\"$", loc, re.M).group(1)
+        self.assertIn("lose 2 Standing a quarter", favored)
+        self.assertIn("te_pa_favored_rival_stand", re.search(r"^ te_pa_how_posture:0 (.*)$", loc, re.M).group(1))
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -251,6 +251,15 @@ te_pa_can_declare_charter = {
 	te_pa_wait_over = { VAR = te_pa_charter_again }
 }
 
+# Kind charter, at its answer (te_pa_answer_charter_grant): what it asked for six months earlier can still be granted.
+# It still holds a cartel the state knows of, no law bans cartels outright (te_pa_cartel_banned: a charter makes a
+# cartel lawful under any other), and it holds no charter yet.
+te_pa_charter_grantable = {
+	te_pa_holds_known_cartel = yes
+	te_pa_cartel_banned = no
+	NOT = { has_variable = te_pa_charter }
+}
+
 # Kind suit (§ 6.3's major move), at a buyer's turn: it seeks Cheaper Inputs with that goal's score past
 # te_pa_suit_petition_score and Connections past te_pa_suit_petition_conn, a cartel the state could sue makes one of
 # its inputs, and five years have passed since it was last refused or left unanswered. (§ 6.3's other form, a

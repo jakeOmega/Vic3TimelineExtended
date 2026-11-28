@@ -38,8 +38,10 @@ te_pa_sa_hate_share = {
 	max = 1
 }
 
-# Any scope, with scope:te_pa_act_firm the firm (an add_modifier's multiplier and an add_radicals_in_state's value
-# are read where they are written, so each reads the firm through its saved scope). full and half: the two sizes.
+# Any scope, with scope:te_pa_act_firm the firm, read where the cost is written: the backers' size picks a rung of
+# te_pa_sa_backers_apply's ladder of literal multipliers (a timed modifier's multiplier is read again later, when
+# the saved scope is gone), and the radicals' and loyalists' are an add_*_in_state's one-off value. full and half:
+# the two sizes.
 te_pa_sa_backers_full = {
 	value = 0
 	if = {
@@ -129,8 +131,8 @@ te_pa_case_bar_value = {
 	add = te_pa_case_bar_months
 }
 
-# Company scope (the firm sued). The state's chance of winning, in whole percent.
-te_pa_case_chance_value = {
+# Company scope (the firm sued). The chance before the regulator's term: the base, Judicial Independence, Connections.
+te_pa_case_chance_part = {
 	value = te_pa_case_base
 	add = {
 		value = 0
@@ -142,8 +144,29 @@ te_pa_case_chance_value = {
 		value = te_pa_v_conn
 		multiply = te_pa_case_conn_per
 	}
+}
+
+# Company scope (the firm sued). The state's chance of winning, in whole percent: what the court rolls, with every
+# regulator the firm has captured, secret or known.
+te_pa_case_chance_value = {
+	value = te_pa_case_chance_part
 	subtract = {
 		value = te_pa_v_reg
+		multiply = te_pa_case_reg_per
+	}
+	min = te_pa_case_min
+	max = te_pa_case_max
+	round = yes
+}
+
+# Company scope (the firm sued). The chance as the government can know it, which the ledger's line prints (35, and
+# Task 6's 72 and Task 10's 155): a regulator captured in secret leaves its term out (te_pa_reg_shown_value is 0
+# while it is secret), so the printed figure gives nothing away (§ 4.6, Review E's 6); the tooltips say such a
+# regulator would lower it.
+te_pa_case_chance_shown_value = {
+	value = te_pa_case_chance_part
+	subtract = {
+		value = te_pa_reg_shown_value
 		multiply = te_pa_case_reg_per
 	}
 	min = te_pa_case_min

@@ -133,4 +133,6 @@ te_pa_ai_lean_posture = {
 #   11 the state's strength against the host (Task 10, protection)    12 its infamy (Task 10)
 #   13 its pacts with the host (Task 10)                               14 its ruler's ideology (Task 10)
 #   15 the firm's executive's interest group in government (Task 10)
-# Later tasks add theirs from 16.
+#   16 moot: granted, but what it asked for no longer stood (a charter's cartel ended or banned, a suit's cartel no
+#      longer suable), so nothing changed; its line is te_pa_ledger_move's te_pa_ledger_move_31_moot
+# Later tasks add theirs from 17.
