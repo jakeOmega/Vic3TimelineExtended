@@ -371,6 +371,15 @@ buying construction".
   crash in either game and GDP within 1.5 times (`ai_probe_compare.py paired`, above), before the 20 largest's
   totals, whose members change between games.
 - **Two or three games per build** where a decision rests on a difference the history alone could make.
+- **Runs of one build from one save replay their first year.** Five-year runs from the 1925 fixture (2026-11-28,
+  #1877): three runs of the unchanged build matched month by month, within 0.2% of GDP in each of the 20 largest,
+  until June 1926, and two runs of the electrification pass until February 1926. After that they drifted apart, to
+  about ±2% in GDP per head by 1930. So a shock in that first year lands in every run of the build: in both pass
+  runs Russia's GDP fell by a sixth from March to April 1925, before a plant was built, and in none of the
+  unchanged runs. A t test across runs counts such a shock once per run, and the spread between runs understates
+  the chance part of a gap between builds. Read a gap that opens in the first year as one draw, and look at the
+  shared months before trusting a run-level t. A way to part the runs from the start (a different setup per run)
+  is untried.
 - **Count each country once a year.** In versions 1 and 2 a country's reporting month drifts, so one to six
   countries a year report twice in one calendar year (China and Spain in 1900 in both games of 2026-11-16);
   `report` and `ai_probe_compare.py` fold the two into one (§ How the rows are spaced), and version 3 reports once a
