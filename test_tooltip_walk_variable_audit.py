@@ -278,6 +278,17 @@ class CallTests(unittest.TestCase):
         })
         self.assertEqual([(f.file, f.line, f.kind) for f in r.flags], [(SGUIS, 5, "value")])
 
+    def test_a_value_named_as_the_variable_it_reads_ends(self):
+        """The AI probe's wrappers (`te_aip_id` reads var:te_aip_id) recursed forever once a walked body called an
+        effect that read one (2026-11-28, Task 11a's ledger hook)."""
+        r = _run({
+            SGUIS: _sgui("\t\tx_count = yes"),
+            EFFECTS: "x_count = {\n\tif = {\n\t\tlimit = { x_id > 0 }\n\t\tchange_variable = { name = x_n add = 1 }\n"
+                     "\t}\n}\n",
+            VALUES: "x_id = { value = 0 if = { limit = { has_variable = x_id } value = var:x_id } }\n",
+        })
+        self.assertEqual(r.flags, [])
+
     def test_rebuild_level_as_a_switch_trigger_argument(self):
         """The 2026-10-12 case: gm_state_rededicate set gm_rebuild_level and
         passed it to the 200-case switch as SPEC_LEVEL; the button's tooltip
