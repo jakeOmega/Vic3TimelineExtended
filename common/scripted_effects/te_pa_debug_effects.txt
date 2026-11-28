@@ -947,7 +947,7 @@ te_pa_debug_reach_read = {
 		limit = {
 			has_global_variable = te_pa_sc_tr_armed
 			NOT = { has_global_variable = te_pa_sc_tr_done }
-			global_var:te_pa_sc_tr_state = this
+			global_var:te_pa_sc_tr_state ?= this
 			te_pa_sc_tr_age >= 1
 		}
 		if = {

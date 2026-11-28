@@ -11262,7 +11262,7 @@
  te_pa_sa_not_exempt_tt:0 "$amendment_national_champion_exemption$ does not shield it"
  te_pa_sa_not_immune_tt:0 "It has not won a case against us in the last ten years"
  te_pa_sa_press_closable_tt:0 "$law_censorship$ is in force, or we have won a suit against the firm in the last ten years"
- te_pa_sa_sb_lawful_tt:0 "Our Labour Associations law allows a strike to be broken (not $law_corporatized_unions$ or $law_factory_councils$)"
+ te_pa_sa_sb_lawful_tt:0 "Our Labor Associations law allows a strike to be broken (not $law_corporatized_unions$ or $law_factory_councils$)"
  te_pa_sa_seat_ours_tt:0 "Its seat is one of our states"
  te_pa_sa_suit_btn:0 "Bring Suit"
  te_pa_sa_suit_btn_tt:0 "#b $te_pa_sa_suit_btn$#!\n[ScriptedGui.IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]\n[ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"

@@ -506,6 +506,11 @@ te_pa_wf_state_monthly = {
 				te_pa_drop = { VAR = te_pa_st_town_mult }
 				te_pa_drop = { VAR = te_pa_st_town_q }
 				te_pa_drop = { VAR = te_pa_st_town_tp_on }
+				# The town's end before probe 12's read: the check waits for the next harsh town.
+				if = {
+					limit = { global_var:te_pa_sc_tr_state ?= this }
+					te_pa_debug_reach_disarm = yes
+				}
 			}
 			else_if = {
 				limit = { var:te_pa_st_town_harsh ?= 1 }

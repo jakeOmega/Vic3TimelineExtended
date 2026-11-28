@@ -956,9 +956,9 @@ your law allows, and so does any firm that can't afford welfare.
 | For the firm | 2 Standing | A 10% chance of bloodshed |
 | Builds | A mild company town | A harsh company town |
 
-Your Labour Associations law decides what strikebreaking is:
+Your Labor Associations law decides what strikebreaking is:
 
-| Labour Associations law | Strikebreaking |
+| Labor Associations law | Strikebreaking |
 |---|---|
 | Guild System, Combination Acts, Anti-Strike Laws | Legal and open, at half cost |
 | Right to Associate | Illegal, so done in secret: "author unknown" until it is exposed, as a secret cartel can be. Exposed, it costs 10 more Standing, and half the time the courts take the firm to court for a year; lost, it may break no strike for ten years |
