@@ -491,6 +491,8 @@ te_pa_press_upkeep_value = {
 	multiply = te_pa_press_upkeep_years
 	divide = te_pa_quarters_a_year
 	min = te_pa_press_upkeep_floor
+	# Task 8: retrenchment stops paying for it (§ 11.1, first in the order): nothing spent, so it decays unpaid.
+	if = { limit = { te_pa_retrench_cuts = { STAGE = te_pa_retrench_press } } value = 0 }
 }
 te_pa_press_after_growth = {
 	value = te_pa_v_press

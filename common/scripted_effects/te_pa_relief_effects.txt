@@ -1,0 +1,773 @@
+﻿# Private Actors, relief: the failing firm (docs/systems/mod_systems/private_actors.md § Relief; spec §§ 11, 12.1, 13;
+# plan Task 8). Retrenchment, routine (§ 11.1); the petition for relief, kind relief (code 4) on the declared-move
+# frame (te_pa_moves_effects.txt's recipe); the relief line (§ 11.2: its cost a weekly budget line, the money credited
+# to the firm and the pool, the lift at its seat, the failing count held at nothing); the answers, Rescue (with a term
+# a player may name, te_pa.101), Stand aside and Let it fail, and the Boldness swing they leave every firm. Numbers in
+# te_pa_relief_values.txt, triggers in te_pa_relief_triggers.txt, events in events/te_pa_relief_events.txt; the line's
+# cost and its lift, one modifier a firm type each, and their apply and remove effects are generated
+# (te_pa_gen_modifiers.txt, te_pa_gen_effects.txt; gen_private_actors.py).
+#
+# On the firm (company variables, unset while unused; te_pa_relief_clear drops them with the firm):
+#   te_pa_retrench          retrenching: the stage it has cut to (te_pa_retrench_press 1, _found 2, _lab 3,
+#                           _concession 4); each holding's upkeep value reads 0 from its stage on, so the holding's own
+#                           quarter decays it (te_pa_retrench_cuts); te_pa_retrench_month its last cut
+#   te_pa_surv_turns        turns running at which its Survival score was te_pa_relief_score or more
+#   te_pa_relief_again      no new petition for relief before this month | te_pa_rescues  how often it was rescued
+#   the line: te_pa_rl_until (the month its five years end), te_pa_rl_pay_from (weekly payments from this month: the
+#     grant, or two years on after a panic's payment at once), te_pa_rl_weekly (the weekly cost the quarter applied,
+#     0 while prepaid), te_pa_rl_paid_month (the month it was last settled), te_pa_rl_paid (what it has received),
+#     te_pa_rl_state (its seat at the grant, the lift's state), te_pa_rl_credit (a payment, staged)
+# On the country: te_pa_bold_swing (points, signed) and te_pa_bold_swing_until (§ 13: the swing and its ten-year
+#   timer), te_pa_rl_terms_firm (the firm a player's Rescue names a term for, staged for te_pa.101), te_pa_rl_amt (a
+#   payment, staged), te_pa_rm_<type> (each type's line's multiplier, generated), te_pa_rl_ev_cost (the event's quote)
+# On the seat state, for the state pulse: te_pa_st_lift_type (te_pa_g_type), te_pa_st_lift_on (1 while the line
+#   runs), te_pa_st_lift_q (the month a firm last wrote it); the global list te_pa_lift_states indexes those states.
+#
+# The petition's ask (te_pa_move_ask, step 7 of the frame): 2 a tariff on its output (Task 5b's code for the ask, so
+# its record, te_pa_pt_*, and its five-year pledge, te_pa_pl_*, are reused as they are), 6 a relief line.
+#
+# Ledger verbs (Task 8's block, 100-119), each a predicate after the firm's name:
+#   100 stops paying for its press, to cut its costs        101 likewise its foundation
+#   102 likewise its laboratory                             103 likewise its weakest concession (Task 9's hook)
+#   104 pays for its holdings again                         105 its relief line ends (size: what it received)
+#   106 the government ends its relief line early (size)    107 gives up its cartel, the term of its rescue
+#   108 releases the regulator it captured, the term of its rescue
+#   109 is paid two years of its relief line at once, in the panic (size)
+# The petition's own lines are the frame's (30-33, kind 4), with its ask on the entry (te_pa_l_ask).
+
+# ---------------------------------------------------------------------------
+# The turn (te_pa_turn, after the goal is chosen and before te_pa_act)
+# ---------------------------------------------------------------------------
+
+# Company scope (scope:te_pa_home its country). Its Survival streak (§ 11.2: 80 or more at two turns running); its
+# retrenchment begun when it takes Survival as its goal and no line runs, or ended when it leaves it; and a relief
+# line it no longer needs ended (§ 11.2: "the cost stops and the rest is never owed").
+te_pa_relief_turn = {
+	if = {
+		limit = {
+			has_variable = te_pa_s_survival
+			var:te_pa_s_survival >= te_pa_relief_score
+		}
+		if = {
+			limit = { NOT = { has_variable = te_pa_surv_turns } }
+			set_variable = { name = te_pa_surv_turns value = 0 }
+		}
+		change_variable = { name = te_pa_surv_turns add = 1 }
+	}
+	else = {
+		te_pa_drop = { VAR = te_pa_surv_turns }
+	}
+	if = {
+		limit = { var:te_pa_goal ?= 8 }
+		if = {
+			limit = {
+				te_pa_retrenching = no
+				te_pa_relief_line_on = no
+			}
+			te_pa_retrench_begin = yes
+		}
+	}
+	else = {
+		if = {
+			limit = { te_pa_retrenching = yes }
+			te_pa_retrench_end = yes
+		}
+		if = {
+			limit = { has_variable = te_pa_rl_until }
+			te_pa_relief_end = { VERB = 105 }
+		}
+	}
+}
+
+# ---------------------------------------------------------------------------
+# Retrenchment (§ 11.1): routine, needing nothing of the state
+# ---------------------------------------------------------------------------
+
+# Company scope. Retrenchment begins with its first cut.
+te_pa_retrench_begin = {
+	set_variable = { name = te_pa_retrench value = 0 }
+	te_pa_retrench_step = yes
+}
+
+# Company scope (scope:te_pa_home). It stops paying for the next holding it holds, in the fixed order: its press, its
+# foundation, its laboratory, then its weakest concession (Task 9's hook). The holding decays at its own rate from
+# its next quarter, and the ledger says why (one line a holding). A holding it doesn't hold is passed over.
+te_pa_retrench_step = {
+	if = {
+		limit = {
+			var:te_pa_retrench < te_pa_retrench_press
+			te_pa_v_press > 0
+		}
+		te_pa_retrench_cut = { STAGE = te_pa_retrench_press VERB = 100 }
+	}
+	else_if = {
+		limit = {
+			var:te_pa_retrench < te_pa_retrench_found
+			te_pa_v_found > 0
+		}
+		te_pa_retrench_cut = { STAGE = te_pa_retrench_found VERB = 101 }
+	}
+	else_if = {
+		limit = {
+			var:te_pa_retrench < te_pa_retrench_lab
+			te_pa_v_lab > 0
+		}
+		te_pa_retrench_cut = { STAGE = te_pa_retrench_lab VERB = 102 }
+	}
+	else_if = {
+		limit = {
+			var:te_pa_retrench < te_pa_retrench_concession
+			te_pa_retrench_has_concession = yes
+		}
+		te_pa_retrench_cut = { STAGE = te_pa_retrench_concession VERB = 103 }
+		te_pa_retrench_concession = yes
+	}
+}
+
+# Company scope. The cut to STAGE, logged (VERB).
+te_pa_retrench_cut = {
+	set_variable = { name = te_pa_retrench value = $STAGE$ }
+	set_variable = { name = te_pa_retrench_month value = te_history_month_index }
+	te_pa_ledger_firm = { VERB = $VERB$ }
+}
+
+# Company scope. Task 9's hook, the last of the order: its weakest concession goes unpaid. Task 9 marks the concession
+# here (its quarter reads te_pa_retrench_cuts = { STAGE = te_pa_retrench_concession } for its upkeep, as the other
+# holdings' upkeep values do) and widens te_pa_retrench_has_concession; until then it is never reached.
+te_pa_retrench_concession = {
+	set_variable = { name = te_pa_retrench_month value = te_history_month_index }
+}
+
+# Company scope. Retrenchment ends (its goal is no longer Survival, or a relief line lets it pay again): its holdings
+# above 0 are paid for again from their next quarter, and grow back.
+te_pa_retrench_end = {
+	te_pa_drop = { VAR = te_pa_retrench }
+	te_pa_drop = { VAR = te_pa_retrench_month }
+	te_pa_ledger_firm = { VERB = 104 }
+}
+
+# ---------------------------------------------------------------------------
+# The quarter (te_pa_quarter's walk of the firms, first, so a payment is in its Funds before its holdings' upkeep)
+# ---------------------------------------------------------------------------
+
+# Company scope (scope:te_pa_home). Its relief line: what the treasury paid since the last settlement credited, then
+# ended when its five years are out or its seat has left the country, otherwise its cost refreshed (the line's one
+# refresh site: te_pa_gen_relief_apply, removed first; nothing while a panic's payment covers it) and its lift written
+# for the state pulse. Then a retrenching firm's next cut, a quarter after its last.
+te_pa_relief_firm_quarter = {
+	if = {
+		limit = { has_variable = te_pa_rl_until }
+		te_pa_relief_settle = yes
+		if = {
+			limit = { te_history_month_index >= var:te_pa_rl_until }
+			te_pa_relief_end = { VERB = 105 }
+		}
+		else = {
+			set_variable = { name = te_pa_rl_weekly value = 0 }
+			if = {
+				limit = { te_history_month_index >= var:te_pa_rl_pay_from }
+				set_variable = { name = te_pa_rl_weekly value = te_pa_rl_weekly_value }
+			}
+			te_pa_relief_debug_arm = yes
+			te_pa_gen_relief_apply = yes
+			te_pa_relief_lift_write = yes
+		}
+	}
+	if = {
+		limit = {
+			te_pa_retrenching = yes
+			te_pa_retrench_due = yes
+		}
+		te_pa_retrench_step = yes
+	}
+}
+
+# ---------------------------------------------------------------------------
+# The relief line (§ 11.2)
+# ---------------------------------------------------------------------------
+
+# Company scope (scope:te_pa_home). Granted: five years from now; the mod's failing count reset and held at nothing
+# while it runs (te_pa_relief_shields, read by te_company_failing_monthly_effect); retrenchment stops at once, since
+# the firm can pay its upkeep again; in a Banking Cycle panic the first two years paid at once; the lift at its seat.
+# The weekly cost starts at the next quarter, its one refresh site.
+te_pa_relief_line_grant = {
+	custom_tooltip = {
+		text = te_pa_relief_line_tt
+		set_variable = { name = te_pa_rl_until value = te_pa_rl_until_value }
+		set_variable = { name = te_pa_rl_pay_from value = te_history_month_index }
+		set_variable = { name = te_pa_rl_paid_month value = te_history_month_index }
+		set_variable = { name = te_pa_rl_weekly value = 0 }
+		set_variable = { name = te_pa_rl_paid value = 0 }
+		te_pa_drop = { VAR = te_company_months_failing }
+		var:te_pa_seat ?= {
+			if = {
+				limit = { owner ?= scope:te_pa_home }
+				save_scope_as = te_pa_rl_state_new
+			}
+		}
+		if = {
+			limit = { exists = scope:te_pa_rl_state_new }
+			set_variable = { name = te_pa_rl_state value = scope:te_pa_rl_state_new }
+		}
+		clear_saved_scope = te_pa_rl_state_new
+	}
+	if = {
+		limit = { te_pa_retrenching = yes }
+		custom_tooltip = {
+			text = te_pa_relief_retrench_stops_tt
+			te_pa_retrench_end = yes
+		}
+	}
+	if = {
+		limit = { scope:te_pa_home = { te_pa_banking_panic = yes } }
+		custom_tooltip = {
+			text = te_pa_relief_prepay_tt
+			te_pa_relief_prepay = yes
+		}
+	}
+	hidden_effect = { te_pa_relief_lift_write = yes }
+}
+
+# Company scope (scope:te_pa_home). A panic's two years at once (§ 11.2): out of the treasury now (add_treasury), into
+# the firm's Funds and the pool (te_pa_relief_credit), the ledger says so (109), and weekly payments begin two years
+# on. The Banking Cycle is read, never written (§ 11.3).
+te_pa_relief_prepay = {
+	set_variable = { name = te_pa_rl_credit value = te_pa_rl_prepay_value }
+	set_variable = { name = te_pa_rl_pay_from value = te_pa_rl_prepaid_until_value }
+	# Behind the staged figure (a scratch name, never set while a tooltip walks this), so the walk reads none of it.
+	if = {
+		limit = { has_variable = te_pa_rl_credit }
+		save_scope_as = te_pa_rl_firm
+		save_scope_value_as = { name = te_pa_l_size value = var:te_pa_rl_credit }
+		scope:te_pa_home = {
+			set_variable = { name = te_pa_rl_amt value = scope:te_pa_rl_firm.var:te_pa_rl_credit }
+			if = {
+				limit = { has_variable = te_pa_rl_amt }
+				add_treasury = te_pa_rl_treasury_hit
+			}
+			te_pa_drop = { VAR = te_pa_rl_amt }
+		}
+		save_scope_as = te_pa_l_actor
+		scope:te_pa_home = { te_pa_ledger_add = { VERB = 109 KNOWN = 1 } }
+	}
+	te_pa_relief_credit = yes
+}
+
+# Company scope (scope:te_pa_home). What the treasury has paid the line since its last settlement (the weekly cost the
+# quarter applied, over the weeks since), credited to the firm and the pool, and the settlement's month moved on.
+te_pa_relief_settle = {
+	set_variable = { name = te_pa_rl_credit value = te_pa_rl_paid_since_value }
+	set_variable = { name = te_pa_rl_paid_month value = te_history_month_index }
+	te_pa_relief_credit = yes
+}
+
+# Company scope (scope:te_pa_home, te_pa_rl_credit staged). The money reaches the firm (§ 11.2, § 4.3): its Funds
+# are credited with what the treasury paid, and the home investment pool with the same sum, so that the claim is
+# real; what passes the claim's cap at the next accrual stays in the pool. The only writer of te_pa_funds that adds
+# money from outside the pool (test_private_actors_trust.SpendTest).
+te_pa_relief_credit = {
+	# Behind the staged figure (a scratch name, never set while a tooltip walks this), so the walk reads none of it.
+	if = {
+		limit = { has_variable = te_pa_rl_credit }
+		if = {
+			limit = { var:te_pa_rl_credit > 0 }
+			set_variable = { name = te_pa_funds value = te_pa_funds_after_relief }
+			if = {
+				limit = { NOT = { has_variable = te_pa_rl_paid } }
+				set_variable = { name = te_pa_rl_paid value = 0 }
+			}
+			change_variable = { name = te_pa_rl_paid add = var:te_pa_rl_credit }
+			save_scope_as = te_pa_rl_firm
+			scope:te_pa_home = {
+				set_variable = { name = te_pa_rl_amt value = scope:te_pa_rl_firm.var:te_pa_rl_credit }
+				if = {
+					limit = { has_variable = te_pa_rl_amt }
+					add_investment_pool = var:te_pa_rl_amt
+				}
+				te_pa_drop = { VAR = te_pa_rl_amt }
+			}
+		}
+	}
+	te_pa_drop = { VAR = te_pa_rl_credit }
+}
+
+# Company scope (scope:te_pa_home). The line ends (VERB 105: its five years out, or the firm no longer needs it; 106:
+# the government ended it early): settled, its cost off the budget, its lift off its seat at the next state pulse,
+# its record gone, and the ledger gives what it received.
+te_pa_relief_end = {
+	te_pa_relief_settle = yes
+	te_pa_gen_relief_remove = yes
+	te_pa_relief_lift_off = yes
+	save_scope_as = te_pa_l_actor
+	save_scope_value_as = { name = te_pa_l_size value = te_pa_rl_paid_shown_value }
+	scope:te_pa_home = { te_pa_ledger_add = { VERB = $VERB$ KNOWN = 1 } }
+	te_pa_relief_line_drop = yes
+}
+
+# Company scope. The line's record goes.
+te_pa_relief_line_drop = {
+	te_pa_drop = { VAR = te_pa_rl_until }
+	te_pa_drop = { VAR = te_pa_rl_pay_from }
+	te_pa_drop = { VAR = te_pa_rl_weekly }
+	te_pa_drop = { VAR = te_pa_rl_paid_month }
+	te_pa_drop = { VAR = te_pa_rl_paid }
+	te_pa_drop = { VAR = te_pa_rl_state }
+	te_pa_drop = { VAR = te_pa_rl_credit }
+}
+
+# Company scope (scope:te_pa_home). The lift at its seat (§ 11.2: the works stay open and staffed), written for the
+# state pulse, its one refresh site (te_pa_relief_state_monthly): the firm's type and the month. A state holds one
+# firm's lift: another firm's still running there leaves this one's line without it. A seat that has left the country
+# takes no lift, and the line's record forgets it.
+te_pa_relief_lift_write = {
+	if = {
+		limit = {
+			has_variable = te_pa_rl_state
+			NOT = { var:te_pa_rl_state ?= { owner ?= scope:te_pa_home } }
+		}
+		te_pa_relief_lift_off = yes
+		remove_variable = te_pa_rl_state
+	}
+	save_scope_as = te_pa_rl_lift_firm
+	var:te_pa_rl_state ?= {
+		if = {
+			limit = {
+				OR = {
+					NOT = { has_variable = te_pa_st_lift_type }
+					NOT = { var:te_pa_st_lift_on ?= 1 }
+					te_pa_relief_lift_ours = yes
+				}
+			}
+			if = {
+				limit = {
+					has_variable = te_pa_st_lift_type
+					te_pa_relief_lift_ours = no
+				}
+				te_pa_gen_lift_remove_all = yes
+			}
+			set_variable = { name = te_pa_st_lift_type value = scope:te_pa_rl_lift_firm.var:te_pa_g_type }
+			set_variable = { name = te_pa_st_lift_on value = 1 }
+			set_variable = { name = te_pa_st_lift_q value = te_history_month_index }
+			if = {
+				limit = { NOT = { is_target_in_global_variable_list = { name = te_pa_lift_states target = this } } }
+				add_to_global_variable_list = { name = te_pa_lift_states target = this }
+			}
+		}
+	}
+}
+
+# Company scope. Its lift goes from its state (the state pulse takes the modifier off and clears the state), when the
+# state holds this firm's.
+te_pa_relief_lift_off = {
+	save_scope_as = te_pa_rl_lift_firm
+	var:te_pa_rl_state ?= {
+		if = {
+			limit = { te_pa_relief_lift_ours = yes }
+			set_variable = { name = te_pa_st_lift_on value = 0 }
+		}
+	}
+}
+
+# State scope, the monthly state pulse (te_pa_state_monthly; ROOT the state, with the rule on). The lift's one refresh
+# site: on while a firm's line runs and the firm has written it within te_pa_lift_stale_months (a firm cleared without
+# its on-action leaves a lift nobody writes), off and cleared otherwise.
+te_pa_relief_state_monthly = {
+	if = {
+		limit = { te_pa_st_lift_age > te_pa_lift_stale_months }
+		set_variable = { name = te_pa_st_lift_on value = 0 }
+	}
+	te_pa_gen_lift_apply = yes
+	if = {
+		limit = { NOT = { var:te_pa_st_lift_on ?= 1 } }
+		te_pa_drop = { VAR = te_pa_st_lift_type }
+		te_pa_drop = { VAR = te_pa_st_lift_on }
+		te_pa_drop = { VAR = te_pa_st_lift_q }
+		remove_list_global_variable = { name = te_pa_lift_states target = this }
+	}
+}
+
+# ---------------------------------------------------------------------------
+# The petition (kind relief, code 4): the declaring verb, the answers
+# ---------------------------------------------------------------------------
+
+# Survival (§ 11): the petition for relief is its one verb. Retrenchment is routine, the turn's and the quarter's.
+te_pa_act_survival = {
+	if = {
+		limit = { te_pa_can_declare_relief = yes }
+		te_pa_do_declare_relief = yes
+	}
+}
+
+# Company scope, the turn. What it asks for (§ 11.2: a tariff on its output where the market imports it and the home
+# country owns the market, a relief line otherwise) onto the firm (step 7 of the frame), and its rank (§ 11.3: the
+# largest failing firm first), then the frame's nomination.
+te_pa_do_declare_relief = {
+	te_pa_move_ask_clear = yes
+	if = {
+		limit = { te_pa_relief_asks_tariff = yes }
+		set_variable = { name = te_pa_move_ask value = te_pa_relief_ask_tariff }
+		set_variable = { name = te_pa_move_good value = var:te_pa_g_out_good }
+		set_variable = { name = te_pa_move_level value = te_pa_pt_ask_out_level }
+	}
+	else = {
+		set_variable = { name = te_pa_move_ask value = te_pa_relief_ask_line }
+	}
+	set_variable = { name = te_pa_move_nom_rank value = te_pa_relief_rank_value }
+	te_pa_move_nominate = { KIND = relief }
+}
+
+# The answers (company scope, the petitioner; scope:te_pa_home its country, its record te_pa_pt_* open). The frame
+# logs each (30-33, kind 4) and gives the refusal's Grievance. Each closes the record last, in a hidden effect.
+
+# Rescued (§ 11.2).
+te_pa_answer_relief_grant = {
+	te_pa_relief_rescue = yes
+	hidden_effect = { scope:te_pa_home = { te_pa_pt_close = yes } }
+}
+
+# Stood aside: nothing changes; retrenchment goes on, and the firm waits five years before it asks again.
+te_pa_answer_relief_stand = {
+	custom_tooltip = te_pa_relief_stand_tt
+	custom_tooltip = {
+		text = te_pa_answer_wait_tt
+		set_variable = { name = te_pa_relief_again value = te_pa_move_again_until }
+	}
+	hidden_effect = { scope:te_pa_home = { te_pa_pt_close = yes } }
+}
+
+# Let it fail (§ 11.2), at full strength: the frame adds Grievance +1; it may not ask again for ten years.
+te_pa_answer_relief_refuse = {
+	te_pa_relief_let_fail = { SIZE = full }
+	custom_tooltip = {
+		text = te_pa_relief_fail_wait_full_tt
+		set_variable = { name = te_pa_relief_again value = te_pa_relief_fail_until_full }
+	}
+	hidden_effect = { scope:te_pa_home = { te_pa_pt_close = yes } }
+}
+
+# Company scope (scope:te_pa_home). A Rescue: what it asked for (the tariff kept five years, Task 5b's pledge, or the
+# relief line); Connections +10 and one Grievance cleared; every firm's Boldness +5 for ten years (the country's
+# swing: a second rescue of the same firm adds again); the count of its rescues ("Too Large to Break"'s second
+# cause); and its Survival streak starts over.
+te_pa_relief_rescue = {
+	te_pa_relief_grant_ask = yes
+	custom_tooltip = {
+		text = te_pa_relief_conn_tt
+		set_variable = { name = te_pa_conn value = te_pa_conn_after_rescue }
+	}
+	if = {
+		limit = { te_pa_v_griev > 0 }
+		custom_tooltip = {
+			text = te_pa_relief_griev_tt
+			change_variable = { name = te_pa_griev add = -1 }
+		}
+	}
+	custom_tooltip = {
+		text = te_pa_relief_swing_rescue_tt
+		scope:te_pa_home = { te_pa_bold_swing_add = { AMOUNT = te_pa_relief_swing_rescue } }
+	}
+	custom_tooltip = {
+		text = te_pa_answer_wait_tt
+		set_variable = { name = te_pa_relief_again value = te_pa_move_again_until }
+	}
+	hidden_effect = {
+		if = {
+			limit = { NOT = { has_variable = te_pa_rescues } }
+			set_variable = { name = te_pa_rescues value = 0 }
+		}
+		change_variable = { name = te_pa_rescues add = 1 }
+		te_pa_drop = { VAR = te_pa_surv_turns }
+	}
+}
+
+# Company scope (scope:te_pa_home, the record open). The tariff where it asked for one and it can still be set,
+# through Task 5b's own effect (te_pa_pt_take_tariff: set the way the Tax Code's customs sync sets one, pledged five
+# years, a lapse counted as a refusal, the firm backing the government at the next election), which keeps the Tax
+# Code tie (no tariff under its customs option); otherwise the relief line.
+te_pa_relief_grant_ask = {
+	if = {
+		limit = {
+			scope:te_pa_home = { te_pa_relief_tariff_takeable = yes }
+			NOT = { has_variable = te_pa_pl_kind }
+		}
+		te_pa_pt_take_tariff = yes
+	}
+	else = {
+		te_pa_relief_line_grant = yes
+		# The grant's ledger line names what it got: a line, where it asked for a tariff that can no longer be set.
+		hidden_effect = {
+			set_variable = { name = te_pa_move_ask value = te_pa_relief_ask_line }
+			te_pa_drop = { VAR = te_pa_move_good }
+			te_pa_drop = { VAR = te_pa_move_level }
+		}
+	}
+}
+
+# Company scope (scope:te_pa_home). Let it fail (§ 11.2) at SIZE full (the answer) or half (the government ending a
+# line early): its holdings keep half (three quarters at half), radicals rise at its seat as it lays off, and every
+# firm's Boldness falls by 5 (2.5) for ten years. The holdings' modifiers take the new strengths at their refresh
+# sites (the quarter, the state pulse).
+te_pa_relief_let_fail = {
+	custom_tooltip = {
+		text = te_pa_relief_halve_$SIZE$_tt
+		te_pa_holdings_scale = { KEEP = te_pa_relief_keep_$SIZE$ }
+	}
+	var:te_pa_seat ?= {
+		if = {
+			limit = { owner ?= scope:te_pa_home }
+			add_radicals_in_state = { value = te_pa_relief_radicals_$SIZE$ }
+		}
+	}
+	custom_tooltip = {
+		text = te_pa_relief_swing_fail_$SIZE$_tt
+		scope:te_pa_home = { te_pa_bold_swing_add = { AMOUNT = te_pa_relief_swing_fail_$SIZE$ } }
+	}
+}
+
+# Company scope (scope:te_pa_home). Each holding it holds keeps KEEP of its strength (a script value, 0 to 1): the
+# cartel, the captured regulator, the press, the company town (Task 6's te_pa_town), the laboratory and the
+# foundation, whose state takes its new strength now. Task 9 adds its concessions here.
+te_pa_holdings_scale = {
+	te_pa_holding_scale_one = { H = cartel KEEP = $KEEP$ }
+	te_pa_holding_scale_one = { H = reg KEEP = $KEEP$ }
+	te_pa_holding_scale_one = { H = press KEEP = $KEEP$ }
+	te_pa_holding_scale_one = { H = town KEEP = $KEEP$ }
+	te_pa_holding_scale_one = { H = lab KEEP = $KEEP$ }
+	te_pa_holding_scale_one = { H = found KEEP = $KEEP$ }
+	if = {
+		limit = { te_pa_v_found > 0 }
+		te_pa_found_write_state = yes
+	}
+}
+
+te_pa_holding_scale_one = {
+	if = {
+		limit = { has_variable = te_pa_$H$ }
+		set_variable = { name = te_pa_$H$ value = { value = var:te_pa_$H$ multiply = $KEEP$ } }
+	}
+}
+
+# Company scope (scope:te_pa_home), te_pa.101 (a player's Rescue with a term named): TERM cartel or reg. A firm with
+# Boldness te_pa_relief_terms_bold or more turns the term down, and that is Stand aside (§ 11.2: why 10, the rescue
+# falls through); otherwise it gives the holding up and is rescued.
+te_pa_relief_terms = {
+	if = {
+		limit = { te_pa_relief_refuses_terms = yes }
+		custom_tooltip = te_pa_relief_terms_refused_tt
+		hidden_effect = { set_variable = { name = te_pa_move_why value = 10 } }
+		te_pa_move_stand = { KIND = relief }
+	}
+	else = {
+		te_pa_relief_term_$TERM$ = yes
+		hidden_effect = { set_variable = { name = te_pa_move_why value = 0 } }
+		te_pa_move_grant = { KIND = relief }
+	}
+}
+
+# The cartel ends (te_pa_cartel_end: its modifier goes, line 22) and may not re-form for five years
+# (te_pa_cartel_barred_until, read by te_pa_can_form_cartel): § 11.4, a rescue on terms ends a cartel without a court.
+te_pa_relief_term_cartel = {
+	custom_tooltip = {
+		text = te_pa_relief_term_cartel_tt
+		te_pa_cartel_end = yes
+		set_variable = { name = te_pa_cartel_barred_until value = te_pa_move_again_until }
+		te_pa_ledger_firm = { VERB = 107 }
+	}
+}
+
+# The captured regulator goes.
+te_pa_relief_term_reg = {
+	custom_tooltip = {
+		text = te_pa_relief_term_reg_tt
+		te_pa_drop = { VAR = te_pa_reg }
+		te_pa_drop = { VAR = te_pa_reg_known }
+		te_pa_ledger_firm = { VERB = 108 }
+	}
+}
+
+# ---------------------------------------------------------------------------
+# The Boldness swing (§ 11.2, § 11.3, § 13): a signed count on the country with a ten-year timer, read by every
+# firm's Boldness (te_pa_bold_swing_term, in te_pa_v_bold)
+# ---------------------------------------------------------------------------
+
+# Country scope. AMOUNT points (signed) onto the swing, its total held to te_pa_bold_swing_cap either way, its timer
+# ten years from now. A swing whose timer has run out starts again from 0.
+te_pa_bold_swing_add = {
+	if = {
+		limit = { te_pa_bold_swing_on = no }
+		set_variable = { name = te_pa_bold_swing value = 0 }
+	}
+	change_variable = { name = te_pa_bold_swing add = $AMOUNT$ }
+	clamp_variable = { name = te_pa_bold_swing max = te_pa_bold_swing_cap min = te_pa_bold_swing_floor }
+	set_variable = { name = te_pa_bold_swing_until value = te_pa_bold_swing_until_value }
+}
+
+# ---------------------------------------------------------------------------
+# The state's action: End the Relief Line (§ 11.2: Let it fail at half strength)
+# ---------------------------------------------------------------------------
+
+# Country scope (ROOT), scope:te_pa_act_firm the firm (te_pa_sa_end_relief_sgui). The line ends now (106: the rest is
+# never paid), then Let it fail at half strength: three quarters of its holdings kept, half the radicals at its seat,
+# Grievance +1 (a ruling against it), Boldness -2.5 for ten years, and five years before it asks again. Its price is
+# te_pa_sa_cost at half, as the other actions'.
+te_pa_sa_end_relief = {
+	save_scope_as = te_pa_home
+	scope:te_pa_act_firm ?= {
+		te_pa_relief_end = { VERB = 106 }
+		te_pa_relief_let_fail = { SIZE = half }
+		change_variable = { name = te_pa_griev add = 1 }
+		set_variable = { name = te_pa_relief_again value = te_pa_relief_fail_until_half }
+		te_pa_row_sync = yes
+	}
+}
+
+# ---------------------------------------------------------------------------
+# The monthly pulse, the teardown and the clear
+# ---------------------------------------------------------------------------
+
+# Country scope, each monthly pulse with the rule on (te_pa_monthly, after Task 5b's petitions, scope:te_pa_home): a
+# petition for relief under way opens Task 5b's record (te_pa_pt_open) as a petition for a law or a tariff does, so a
+# tariff ask is answered with 5b's own reads; an expired swing goes; the lifts' teardown latch resets once the rule is
+# back on; the self-check's read.
+te_pa_relief_monthly = {
+	if = {
+		limit = {
+			has_variable = te_pa_move_firm
+			var:te_pa_move_kind ?= 4
+			te_pa_pt_is_open = no
+		}
+		te_pa_pt_open = yes
+	}
+	if = {
+		limit = {
+			has_variable = te_pa_bold_swing
+			te_pa_bold_swing_on = no
+		}
+		remove_variable = te_pa_bold_swing
+		te_pa_drop = { VAR = te_pa_bold_swing_until }
+	}
+	if = {
+		limit = { has_global_variable = te_pa_lift_torn }
+		remove_global_variable = te_pa_lift_torn
+	}
+	te_pa_relief_debug_read = yes
+}
+
+# Country scope, te_pa_teardown (the rule switched off). Every firm type's relief line cost off this country (a
+# generated effect, so it reaches a modifier whose firm has gone), each line settled to now and its weekly cost set to
+# 0, so the months the rule is off credit nothing (its five years keep running); the retrenchment flags go (a firm
+# still seeking Survival begins again at its next turn); and, once for the world, every lift off its state (the state
+# pulse applies nothing with the rule off).
+te_pa_relief_teardown = {
+	save_scope_as = te_pa_home
+	every_company = {
+		limit = { has_variable = te_pa_rl_until }
+		te_pa_relief_settle = yes
+		set_variable = { name = te_pa_rl_weekly value = 0 }
+	}
+	te_pa_gen_relief_remove_all = yes
+	every_company = {
+		limit = { has_variable = te_pa_retrench }
+		remove_variable = te_pa_retrench
+		te_pa_drop = { VAR = te_pa_retrench_month }
+	}
+	te_pa_drop = { VAR = te_pa_rl_terms_firm }
+	if = {
+		limit = {
+			NOT = { has_global_variable = te_pa_lift_torn }
+			has_global_variable_list = te_pa_lift_states
+		}
+		set_global_variable = { name = te_pa_lift_torn value = 1 }
+		every_in_global_list = {
+			variable = te_pa_lift_states
+			te_pa_gen_lift_remove_all = yes
+		}
+	}
+}
+
+# Company scope, te_pa_clear_firm (the company disbanded; scope:te_pa_home its country). Its line is settled (the
+# treasury paid it; the pool takes it) and its cost and lift go; its retrenchment and relief records go. The ledger's
+# line for the end of the firm is the chassis's (13, te_pa_clear_firm).
+te_pa_relief_clear = {
+	if = {
+		limit = { has_variable = te_pa_rl_until }
+		te_pa_relief_settle = yes
+		te_pa_gen_relief_remove = yes
+		te_pa_relief_lift_off = yes
+	}
+	te_pa_relief_line_drop = yes
+	te_pa_drop = { VAR = te_pa_retrench }
+	te_pa_drop = { VAR = te_pa_retrench_month }
+	te_pa_drop = { VAR = te_pa_surv_turns }
+	te_pa_drop = { VAR = te_pa_relief_again }
+	te_pa_drop = { VAR = te_pa_rescues }
+}
+
+# ---------------------------------------------------------------------------
+# The self-check relief_line_cost: does a relief line's cost reach the budget, and its mirror the Budget breakdown?
+# Here rather than in te_pa_debug_effects.txt, so this task's pieces stay in its own files.
+# ---------------------------------------------------------------------------
+
+# Company scope, the quarter, just before te_pa_gen_relief_apply (scope:te_pa_home). Armed once a game, at the first
+# line whose weekly cost is a pound or more: the owner's mirror (te_pa_relief_mirror_read) before and the cost asked.
+te_pa_relief_debug_arm = {
+	if = {
+		limit = {
+			NOT = { has_global_variable = te_pa_sc_relief_done }
+			NOT = { has_global_variable = te_pa_sc_relief_armed }
+			var:te_pa_rl_weekly >= 1
+		}
+		set_global_variable = { name = te_pa_sc_relief_armed value = 1 }
+		set_global_variable = { name = te_pa_sc_relief_firm value = this }
+		set_global_variable = { name = te_pa_sc_relief_month value = te_history_month_index }
+		set_global_variable = { name = te_pa_sc_relief_want value = var:te_pa_rl_weekly }
+		scope:te_pa_home = {
+			set_global_variable = { name = te_pa_sc_relief_before value = te_pa_relief_mirror_read }
+		}
+	}
+}
+
+# Country scope, the armed firm's owner, at a monthly pulse a month or more after arming. OK: the mirror rose by the
+# weekly cost (to te_pa_relief_check_share): country_expenses_add = 1 at a multiplier held in a country variable
+# reaches the budget, and the Breakdown lists it under Energy and Industry Programs. BROKEN: it rose by less (the
+# multiplier didn't resolve, or another energy program came off in the same month: read the numbers). A firm gone or
+# a line ended before the read disarms the check for the next line.
+te_pa_relief_debug_read = {
+	if = {
+		limit = {
+			has_global_variable = te_pa_sc_relief_armed
+			NOT = { has_global_variable = te_pa_sc_relief_done }
+		}
+		if = {
+			limit = {
+				NOT = { global_var:te_pa_sc_relief_firm ?= { has_variable = te_pa_rl_until } }
+			}
+			te_pa_relief_debug_disarm = yes
+		}
+		else_if = {
+			limit = {
+				global_var:te_pa_sc_relief_firm = { owner = root }
+				te_history_month_index > global_var:te_pa_sc_relief_month
+			}
+			set_global_variable = { name = te_pa_sc_relief_done value = 1 }
+			set_global_variable = { name = te_pa_sc_relief_after value = te_pa_relief_mirror_read }
+			if = {
+				limit = { global_var:te_pa_sc_relief_after >= te_pa_relief_check_line }
+				debug_log = "TE_SELF_CHECK OK relief_line_cost want=[GetGlobalVariable('te_pa_sc_relief_want').GetValue|0] before=[GetGlobalVariable('te_pa_sc_relief_before').GetValue|0] after=[GetGlobalVariable('te_pa_sc_relief_after').GetValue|0] country=[THIS.GetCountry.GetTagName] (a relief line's country_expenses_add = 1 at its multiplier reaches the budget and its Breakdown mirror) date=[TimeKeeper.GetCurrentDate.GetString]"
+			}
+			else = {
+				debug_log = "TE_SELF_CHECK BROKEN relief_line_cost want=[GetGlobalVariable('te_pa_sc_relief_want').GetValue|0] before=[GetGlobalVariable('te_pa_sc_relief_before').GetValue|0] after=[GetGlobalVariable('te_pa_sc_relief_after').GetValue|0] country=[THIS.GetCountry.GetTagName] (after-before below want: the multiplier var:te_pa_rm_<type> didn't resolve against the owner, or the mirror isn't read by modifier:; another Energy and Industry program ending the same month moves the sum too. Fallback: the line as a monthly add_treasury of its cost, outside the weekly budget, with OUTSIDE_THE_BUDGET's line in the Breakdown) date=[TimeKeeper.GetCurrentDate.GetString]"
+			}
+			remove_global_variable = te_pa_sc_relief_after
+			te_pa_relief_debug_disarm = yes
+		}
+	}
+}
+
+te_pa_relief_debug_disarm = {
+	remove_global_variable = te_pa_sc_relief_armed
+	if = { limit = { has_global_variable = te_pa_sc_relief_firm } remove_global_variable = te_pa_sc_relief_firm }
+	if = { limit = { has_global_variable = te_pa_sc_relief_month } remove_global_variable = te_pa_sc_relief_month }
+	if = { limit = { has_global_variable = te_pa_sc_relief_want } remove_global_variable = te_pa_sc_relief_want }
+	if = { limit = { has_global_variable = te_pa_sc_relief_before } remove_global_variable = te_pa_sc_relief_before }
+}

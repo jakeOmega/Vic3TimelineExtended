@@ -1,0 +1,387 @@
+﻿# Private Actors, relief: the numbers (docs/systems/mod_systems/private_actors.md § Relief; spec §§ 11, 12.1; plan
+# Task 8). Every number is a first guess, the spec's where it gives one. The effects are te_pa_relief_effects.txt's.
+
+# ---------------------------------------------------------------------------
+# Retrenchment (§ 11.1): the fixed order, one holding a quarter
+# ---------------------------------------------------------------------------
+
+# The stages (te_pa_retrench): a holding goes unpaid once the firm has cut as far as it (te_pa_retrench_cuts, read
+# last in each holding's upkeep value). Task 9's concession is the last.
+te_pa_retrench_press = 1
+te_pa_retrench_found = 2
+te_pa_retrench_lab = 3
+te_pa_retrench_concession = 4
+
+# Company scope. Months since its last cut, a long time while it has made none.
+te_pa_retrench_since = {
+	value = 999
+	if = {
+		limit = { has_variable = te_pa_retrench_month }
+		value = te_history_month_index
+		subtract = var:te_pa_retrench_month
+	}
+}
+
+# Company scope (te_pa_row_sync): the stage as the row shows it, 1 more than te_pa_retrench while it retrenches (1
+# begun, nothing yet cut), 0 otherwise.
+te_pa_retrench_shown_value = {
+	value = 0
+	if = {
+		limit = { has_variable = te_pa_retrench }
+		value = var:te_pa_retrench
+		add = 1
+	}
+}
+
+# ---------------------------------------------------------------------------
+# The petition (§ 11.2, § 11.3)
+# ---------------------------------------------------------------------------
+
+# A Survival score of this or more at this many turns running, and this share of the country's building levels (or
+# Favored), and a firm petitions for relief.
+te_pa_relief_score = 80
+te_pa_relief_turns = 2
+te_pa_relief_large_share = 0.05
+
+# The ask (te_pa_move_ask, step 7 of the frame): 2 a tariff on its output (Task 5b's code for that ask, so its
+# record and its pledge read it as theirs), 6 a relief line (5 is Task 6's labor law).
+te_pa_relief_ask_tariff = 2
+te_pa_relief_ask_line = 6
+
+# Company scope. Its nomination's rank (§ 11.3: "one declared move at a time, the largest firm first"): above any
+# goal score (te_pa_goal_score_value tops out at 165), so in a slump the failing firms' petitions queue before any
+# other, and among them the larger share of the country's building levels goes first. Replaces the goal score in
+# te_pa_move_nominate (te_pa_move_nom_rank).
+te_pa_relief_rank_base = 200
+te_pa_relief_rank_per = 100
+te_pa_relief_rank_value = {
+	value = te_pa_funds_level_share
+	multiply = te_pa_relief_rank_per
+	add = te_pa_relief_rank_base
+}
+
+# Rescue gives Connections +10; a firm rescued this many times is a cause for "Too Large to Break" (§ 11.4).
+te_pa_relief_conn = 10
+te_pa_relief_rescues_cause = 2
+te_pa_conn_after_rescue = {
+	value = te_pa_v_conn
+	add = te_pa_relief_conn
+	max = 100
+}
+
+# Company scope. Its Grievance, 0 while unset.
+te_pa_v_griev = { value = 0 if = { limit = { has_variable = te_pa_griev } value = var:te_pa_griev } }
+
+# ---------------------------------------------------------------------------
+# The relief line (§ 11.2; owner: not vanilla's subsidies, the money goes from the treasury to the company; the shape
+# is the designer's proposal, and the owner has not ruled on it, § 18 open 2)
+# ---------------------------------------------------------------------------
+
+# Five years; a fifth of the firm's share of the country's building levels as a share of GDP a year, at most 0.5% of
+# GDP a year; in a Banking Cycle panic the first two years paid at once.
+te_pa_relief_years = 5
+te_pa_relief_gdp_per_share = 0.2
+te_pa_relief_gdp_cap = 0.005
+te_pa_relief_panic_years = 2
+
+# Company scope. The month the line's five years end, from now.
+te_pa_rl_until_value = {
+	value = te_pa_relief_years
+	multiply = te_pa_months_a_year
+	add = te_history_month_index
+}
+
+# Company scope. The month weekly payments begin after a panic's two years paid at once.
+te_pa_rl_prepaid_until_value = {
+	value = te_pa_relief_panic_years
+	multiply = te_pa_months_a_year
+	add = te_history_month_index
+}
+
+# Company scope. The line's cost as a share of GDP a year: a fifth of the firm's share of the country's building
+# levels (te_pa_funds_level_share, 0 to 1), held to te_pa_relief_gdp_cap (0.5% of GDP a year).
+te_pa_rl_gdp_share_value = {
+	value = te_pa_funds_level_share
+	multiply = te_pa_relief_gdp_per_share
+	min = 0
+	max = te_pa_relief_gdp_cap
+}
+
+# Company scope. Its cost a year, pounds (GDP is yearly).
+te_pa_rl_year_value = {
+	value = 0
+	owner = { add = gdp }
+	multiply = te_pa_rl_gdp_share_value
+	min = 0
+}
+
+# Company scope. Its weekly cost, pounds: the multiplier of its te_pa_relief_<type> modifier (country_expenses_add =
+# 1 is a weekly amount, and gdp a yearly one: scripting_best_practices.md, "Expense Scaling with GDP"), so at most
+# 0.5% of GDP a year.
+te_pa_rl_weekly_value = {
+	value = te_pa_rl_year_value
+	divide = te_pa_weeks_a_year
+	min = 0
+}
+
+# Company scope. Two years of it, pounds: a panic's payment at once.
+te_pa_rl_prepay_value = {
+	value = te_pa_rl_year_value
+	multiply = te_pa_relief_panic_years
+	min = 0
+}
+
+# Company scope. What the treasury has paid the line since it was last settled (te_pa_relief_settle): its weekly
+# cost (te_pa_rl_weekly, the multiplier the quarter applied, 0 while prepaid or off) over the weeks since
+# (te_pa_rl_paid_month), so the firm's Funds and the pool are credited with what the budget paid, no more.
+te_pa_rl_paid_since_value = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_pa_rl_weekly
+			has_variable = te_pa_rl_paid_month
+		}
+		value = te_history_month_index
+		subtract = var:te_pa_rl_paid_month
+		min = 0
+		multiply = te_pa_weeks_a_year
+		divide = te_pa_months_a_year
+		multiply = var:te_pa_rl_weekly
+	}
+	min = 0
+}
+
+# Company scope. Its Funds after a relief payment (te_pa_rl_credit, staged by te_pa_relief_credit). The claim is
+# then held to its cap at the quarter's accrual like any other (te_pa_funds_after_quarter); what passes the cap stays
+# in the investment pool, which received the whole sum.
+te_pa_funds_after_relief = {
+	value = te_pa_v_funds
+	add = var:te_pa_rl_credit
+	min = 0
+}
+
+# Country scope (the firm's home, te_pa_rl_amt staged). The treasury's side of a panic's payment at once.
+te_pa_rl_treasury_hit = {
+	value = 0
+	subtract = var:te_pa_rl_amt
+	max = 0
+}
+
+# Company scope (te_pa_row_sync): months left on its line, its weekly cost now, and what it has received, 0 while
+# it has none.
+te_pa_rl_left_value = {
+	value = 0
+	if = {
+		limit = { has_variable = te_pa_rl_until }
+		value = var:te_pa_rl_until
+		subtract = te_history_month_index
+		min = 0
+	}
+}
+te_pa_rl_weekly_shown_value = {
+	value = 0
+	if = { limit = { has_variable = te_pa_rl_weekly } value = var:te_pa_rl_weekly }
+}
+te_pa_rl_paid_shown_value = {
+	value = 0
+	if = { limit = { has_variable = te_pa_rl_paid } value = var:te_pa_rl_paid }
+}
+
+# A state's lift (te_pa_st_lift_*) no firm has written for this many months has lost its firm, and goes.
+te_pa_lift_stale_months = 4
+
+# State scope. Months since a firm last wrote the state's lift.
+te_pa_st_lift_age = {
+	value = 999
+	if = {
+		limit = { has_variable = te_pa_st_lift_q }
+		value = te_history_month_index
+		subtract = var:te_pa_st_lift_q
+	}
+}
+
+# ---------------------------------------------------------------------------
+# Let it fail (§ 11.2), at full strength (the answer) and half (the state ending a line early)
+# ---------------------------------------------------------------------------
+
+# What a holding keeps: half at full strength, three quarters at half.
+te_pa_relief_keep_full = 0.5
+te_pa_relief_keep_half = 0.75
+# Radicals at its seat as it lays off (vanilla's medium_radicals is 0.05).
+te_pa_relief_radicals_full = 0.05
+te_pa_relief_radicals_half = 0.025
+# Years before it may ask again.
+te_pa_relief_fail_years_full = 10
+te_pa_relief_fail_years_half = 5
+te_pa_relief_fail_until_full = {
+	value = te_pa_relief_fail_years_full
+	multiply = te_pa_months_a_year
+	add = te_history_month_index
+}
+te_pa_relief_fail_until_half = {
+	value = te_pa_relief_fail_years_half
+	multiply = te_pa_months_a_year
+	add = te_history_month_index
+}
+
+# ---------------------------------------------------------------------------
+# The Boldness swing (§ 11.2, § 11.3, § 13): every firm's Boldness, after a Rescue or a Let it fail, for ten years
+# ---------------------------------------------------------------------------
+
+# Points on the 0-100 Boldness scale (§ 7.5): +5 a Rescue, -5 a Let it fail (half of it when the state ends a line
+# early), the count's total held to te_pa_bold_swing_cap either way, and its timer ten years from the latest answer.
+te_pa_relief_swing_rescue = 5
+te_pa_relief_swing_fail_full = -5
+te_pa_relief_swing_fail_half = -2.5
+te_pa_bold_swing_cap = 20
+te_pa_bold_swing_floor = -20
+te_pa_bold_swing_years = 10
+# Boldness points to a unit of temperament (te_pa_bold_t, -1 to 1, is 0 to 100 on the § 7.5 scale: 50 + 50 a unit).
+te_pa_bold_points_per_unit = 50
+
+te_pa_bold_swing_until_value = {
+	value = te_pa_bold_swing_years
+	multiply = te_pa_months_a_year
+	add = te_history_month_index
+}
+
+# Company scope. The country's swing in temperament units, 0 when none is in force: te_pa_v_bold reads it, so every
+# reader of Boldness does (the weights, secret money, espionage, the terms).
+te_pa_bold_swing_term = {
+	value = 0
+	owner = {
+		if = {
+			limit = { te_pa_bold_swing_on = yes }
+			add = var:te_pa_bold_swing
+		}
+	}
+	divide = te_pa_bold_points_per_unit
+}
+
+# Country scope: the swing in points, 0 when none (the events' tooltips and the tab's Help read it).
+te_pa_v_bold_swing = {
+	value = 0
+	if = {
+		limit = { te_pa_bold_swing_on = yes }
+		value = var:te_pa_bold_swing
+	}
+}
+
+# Company scope. Boldness on § 7.5's 0-100 scale, from the terms that exist in this slice: the executive's temperament
+# with the country's swing (te_pa_v_bold), 50 + 50 a unit, and Grievance, 10 a point. Task 10 adds § 7.5's others
+# (strength against the state, attachment, the state's reach abroad) here.
+te_pa_relief_terms_bold = 55
+te_pa_bold_griev_points = 10
+te_pa_boldness_value = {
+	value = te_pa_v_bold
+	multiply = te_pa_bold_points_per_unit
+	add = te_pa_bold_points_per_unit
+	add = { value = te_pa_v_griev multiply = te_pa_bold_griev_points }
+	min = 0
+	max = 100
+}
+
+# ---------------------------------------------------------------------------
+# An AI government's answer (§ 12.1): "shifted toward Rescue by the firm's share of the country's building levels and
+# by a solvent treasury, and toward Let it fail by debt and by a ruler or government hostile to the firm's owners"
+# ---------------------------------------------------------------------------
+
+# A firm with this share of the country's building levels is a full step toward Rescue (5% is half a step).
+te_pa_ai_relief_share_full = 0.1
+# A treasury with no debt: half a step toward Rescue; less this much a unit of scaled debt (its debt over its ceiling),
+# so a country at a third of its ceiling is neutral and one at its ceiling a step toward Let it fail.
+te_pa_ai_relief_solvent = 0.5
+te_pa_ai_relief_debt_per = 1.5
+# The executive's interest group marginalized: half a step toward Let it fail.
+te_pa_ai_relief_hostile = 0.5
+
+# Company scope (the petitioner).
+te_pa_ai_relief_size = {
+	value = te_pa_funds_level_share
+	divide = te_pa_ai_relief_share_full
+	min = 0
+	max = 1
+}
+te_pa_ai_relief_debt = {
+	value = 0
+	owner = { add = scaled_debt }
+	min = 0
+	max = 1
+}
+te_pa_ai_relief_treasury = {
+	value = te_pa_ai_relief_solvent
+	subtract = { value = te_pa_ai_relief_debt multiply = te_pa_ai_relief_debt_per }
+}
+te_pa_ai_relief_hostility = {
+	value = 0
+	if = {
+		limit = { var:te_pa_ig_marginal ?= 1 }
+		subtract = te_pa_ai_relief_hostile
+	}
+}
+te_pa_ai_lean_relief = {
+	value = te_pa_ai_relief_size
+	add = te_pa_ai_relief_treasury
+	add = te_pa_ai_relief_hostility
+}
+
+# The sizes of the three terms, whichever way each points, for the reason.
+te_pa_ai_relief_treasury_size = {
+	value = te_pa_ai_relief_treasury
+	if = { limit = { te_pa_ai_relief_treasury < 0 } multiply = -1 }
+}
+te_pa_ai_relief_hostility_size = {
+	value = te_pa_ai_relief_hostility
+	multiply = -1
+}
+
+# The reason on the ledger (te_pa_moves_values.txt's codes): 7 its size, 8 the treasury, 9 a government hostile to its
+# owners; the largest term.
+te_pa_ai_why_relief = {
+	value = 7
+	if = {
+		limit = {
+			te_pa_ai_relief_treasury_size > te_pa_ai_relief_size
+			te_pa_ai_relief_treasury_size >= te_pa_ai_relief_hostility_size
+		}
+		value = 8
+	}
+	else_if = {
+		limit = { te_pa_ai_relief_hostility_size > te_pa_ai_relief_size }
+		value = 9
+	}
+}
+
+# ---------------------------------------------------------------------------
+# The self-check relief_line_cost
+# ---------------------------------------------------------------------------
+
+# Country scope. Its Energy and Industry Programs mirror in the Budget breakdown (every relief line's cost carries it,
+# beside country_expenses_add).
+te_pa_relief_mirror_read = {
+	value = modifier:country_te_budget_expense_energy_industry_add
+}
+# Of the weekly cost the check asks for, this much must show (a modifier's sum is read a tick late at most).
+te_pa_relief_check_share = 0.99
+
+# ---------------------------------------------------------------------------
+# The events' figures (country scope: te_pa.100 and te_pa.101 stage them in their immediates)
+# ---------------------------------------------------------------------------
+
+# The line's cost a year, as te_pa.100 read it for the firm, and two years of it (a panic's payment at once).
+te_pa_rl_ev_cost_value = { value = 0 if = { limit = { has_variable = te_pa_rl_ev_cost } value = var:te_pa_rl_ev_cost } }
+te_pa_rl_ev_prepay_value = {
+	value = te_pa_rl_ev_cost_value
+	multiply = te_pa_relief_panic_years
+}
+# The firm's Boldness, as te_pa.101 read it, against the line at which it turns a term down.
+te_pa_rl_ev_bold_value = { value = 0 if = { limit = { has_variable = te_pa_rl_ev_bold } value = var:te_pa_rl_ev_bold } }
+# The swings' sizes, for the tooltips (the swings themselves are signed).
+te_pa_relief_swing_fail_full_size = { value = te_pa_relief_swing_fail_full multiply = -1 }
+te_pa_relief_swing_fail_half_size = { value = te_pa_relief_swing_fail_half multiply = -1 }
+# Any scope, the check armed: the mirror's sum it must reach, the sum before and most of the weekly cost asked.
+te_pa_relief_check_line = {
+	value = global_var:te_pa_sc_relief_want
+	multiply = te_pa_relief_check_share
+	add = global_var:te_pa_sc_relief_before
+}

@@ -74,7 +74,10 @@ Energy and Industry Programs each have a separate expense category. Nuclear Civi
 Defense also carries the two reactor-meltdown bills, Covert Actions the security
 state built after a terrorist attack, Space Race the event laser sweeps and the
 national space colony, and Energy and Industry Programs the event subsidies,
-reserve-power costs and labor-standard concessions. UN grants, Strategic Reserve
+reserve-power costs and labor-standard concessions, and Private Actors' relief
+lines, one modifier a firm type named "<company> Relief Line", whose names
+`_private_actors_relief_lines` reads from the Private Actors generator's output
+(`private_actors.md` § Relief). UN grants, Strategic Reserve
 sales, war-profit taxes and spectrum auctions have separate income categories.
 Hover a row for the engine's applied modifier sources and amounts.
 

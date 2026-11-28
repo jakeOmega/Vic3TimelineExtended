@@ -91,6 +91,11 @@ NUMBERS = {
     # Automation Policy (§ 9.5): a firm that has held Labor Peace this many turns running (a turn a year) counts
     # double for Unrestricted Automation (CONDITIONS["labor_held"]; te_pa_labor_years, te_pa_workforce_effects.txt).
     "labor_held_years": 5,
+    # Relief (Task 8, § 11.2): the lift at the seat while a relief line runs, the throughput of each of its type's
+    # building types in that one state ("the works stay open and staffed"; te_pa_relief_lift_<type>, a state
+    # modifier from the state pulse). The one piece of the relief line the owner has not ruled on (§ 18 open 2): set
+    # it to 0 and the generator writes the family empty, or drop it in te_pa_relief_state_monthly.
+    "relief_lift": 0.1,
 }
 
 # ---------------------------------------------------------------------------

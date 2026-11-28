@@ -18,7 +18,9 @@ a law or a tariff with its sides, and the government's pledge (items 59 to 72, a
 `tariff_from_script` self-checks). Task 7 adds technology: research, the laboratory and espionage (items 73 to
 82, and the `firm_research` self-check). Task 6 adds the workforce: welfare and strikebreaking, the company town, the
 state's labor actions, the petition for a labor law and the tie to vanilla's Strike entry (items 83 to 100, and the
-`state_throughput_reach` and `strike_read` self-checks).
+`state_throughput_reach` and `strike_read` self-checks). Task 8 adds relief: retrenchment, the petition for relief, the
+relief line, Rescue, Stand aside and Let it fail, and the Boldness swing (items 101 to 116, and the `relief_line_cost`
+self-check; the lift at the seat rests on Task 6's `state_throughput_reach`).
 
 ## Self-checks
 
@@ -43,6 +45,7 @@ turn-time checks wait for 20 firms, so the first lines come within a few months 
 | `firm_research` (Task 7) | the first research grant (`te_pa_gen_research_era_<N>`) whose technology reads under a quarter of the grant's progress before it; read at once after it | the technology reads at least three quarters of the grant (`after>=HIT`): `add_technology_progress` from a pulse moved it by about its amount | it reads less: the grant didn't land, or `has_technology_progress` (never used in the mod before; its form is guessed as `{ technology progress }`) reads otherwise: look in `error.log` at load for it, and at the technology panel's bar | the firm's research as a timed `country_weekly_innovation_mult` modifier on the home country, sized to the grant, in place of `add_technology_progress` |
 | `state_throughput_reach` (probe 12) | armed in the state pulse just before a harsh company town's modifier is first applied in a state (the town at strength 10 or more, the state holding a building of the firm's main type); read at that state's next monthly pulse | `here` rose by `want` (the town's throughput at its strength, to 0.002), and where another of the owner's states holds the same building (`other_has=1`) `other` did not move: a state modifier's `building_<type>_throughput_add` reaches that state's buildings of the type and no others | `here` off by `want`: the state line doesn't reach the state's buildings, or the multiplier (`var:te_pa_st_town_mult`) didn't resolve against the state; `other` moved too: the line reaches the type's buildings elsewhere (or another modifier moved it that month: read the numbers) | the harsh town pays its firm Funds and gives no throughput: drop the throughput lines from `te_pa_town_harsh_<type>` (`gen_private_actors.py`) and add a quarter's Funds in `te_pa_town_quarter`. Task 8's relief lift at the seat rests on the same probe |
 | `strike_read` (probe 15) | the first monthly pulse, with the rule on, of a country where vanilla's Strike entry is active (`has_journal_entry = je_strike`) | `timer` reads (`strike_timer_var`, the entry's progress, months toward the general strike at 60), with `path` (1 the government is breaking the strike, 2 negotiating, 0 neither yet) and `struck` (incorporated states carrying a strike modifier, `state_has_strike_modifier_trigger`) | `timer=none`: the entry is active and `strike_timer_var` is not set, so vanilla keeps its progress elsewhere and the firms' answers move nothing | `has_journal_entry` alone, which Labor Peace's +30 already reads; `te_pa_strike_harden` and `_ease` read the variable first, so nothing breaks |
+| `relief_line_cost` (Task 8) | armed at the first relief line whose weekly cost is a pound or more, at the quarter, just before its modifier is applied (the owner's Energy and Industry Programs mirror read before); read at the owner's next monthly pulse | `after` is at least `before` plus 99% of `want`: `te_pa_relief_<type>`'s `country_expenses_add = 1` at the multiplier held in `var:te_pa_rm_<type>` reaches the budget, and its mirror reaches the Breakdown | `after` short: the multiplier didn't resolve against the owner, or `modifier:` doesn't read the script-only mirror (read the budget panel: a "<company> Relief Line" line under Government Expenses says which); another Energy and Industry program ending in the same month moves the sum too | the line as a monthly `add_treasury` of its cost from `te_pa_relief_firm_quarter`, outside the weekly budget, with an `OUTSIDE_THE_BUDGET` line in `gen_budget_breakdown.py` |
 
 ## In the game
 
@@ -420,3 +423,62 @@ turn-time checks wait for 20 firms, so the first lines come within a few months 
     Sent Against Strikers", "Strike Put Down" and "Blood at a Favored Firm’s Gates"; switched back on, the towns and a
     strikebreaking still within its year return at the next month.
 100. **A firm dissolved.** Disband a firm with a company town: its town's modifier leaves the state at the next month.
+
+### Relief (Task 8)
+
+101. **A firm retrenches.** A firm whose goal becomes Survival logs "stops paying for its press, to cut its costs" at
+    that turn (or its foundation, or its laboratory, the first of those it holds), and one more of them each quarter
+    in that order; its detail shows "Retrenching: …". Each unpaid holding decays at its own rate (read `te_pa_press`,
+    `te_pa_found`, `te_pa_lab` a year on). When Survival is no longer its goal it logs "pays for its holdings again",
+    and the holdings above 0 grow back. A retrenching firm founds no press and endows no foundation.
+102. **The petition.** A firm with Survival 80 or more at two turns running (`te_pa_surv_turns` 2) and 5% of the
+    country's building levels, or Favored, declares a petition for relief: the alert, the row's move line ("a relief
+    line from the treasury" or "a tariff to save it") and the ledger's "petitions the government for …".
+103. **The largest goes first.** In a slump with several failing firms, the largest (by its share of the country's
+    building levels) declares first, and before any other petition that month; the rest wait the twelve months.
+104. **The tariff ask.** Where the market imports the firm's output and the country owns its market (no Tax Code
+    customs option, a trade policy that lets a tariff collect), the petition asks for a tariff on its output one level
+    up; `te_pa.100`'s description names the good and the level, and Rescue sets it the way Task 5b's petitions do
+    (its five-year pledge, item 59 on). Under the Tax Code's customs option it asks for a line instead.
+105. **The event.** `te_pa.100` shows the firm, what it asks, the line's cost a year (or the tariff), and, in a banking
+    panic, the two years at once; its picture is vanilla's closed factory. Its four options read as the frame's; the
+    default answers as the posture has it.
+106. **The relief line's cost.** From the quarter after a Rescue the country's modifiers show "<company> Relief Line",
+    the budget's expenses rise by its weekly figure, and the Budget panel's Breakdown lists it under Energy and Industry
+    Programs (Program Costs), named for the firm. The figure is about a fifth of the firm's share of the country's
+    building levels as a share of GDP a year, never more than 0.5% of GDP a year (a firm with 5% of the levels: 1% of
+    GDP asked, so 0.5%). The `relief_line_cost` self-check reads it.
+107. **The money reaches the firm.** Each quarter the firm's Funds and the investment pool both rise by what the
+    treasury paid since the last quarter (read `te_pa_funds`, `te_pa_rl_paid` and the pool's figure); Funds past the
+    claim's cap shrink to it at the accrual, and the pool keeps the rest. The firm stops retrenching at the Rescue.
+108. **The lift at the seat.** From the month after a Rescue the seat state shows "<company> Relief Works": its
+    building types run at +10% throughput there and nowhere else. Whether a state modifier reaches only that state's
+    buildings of the type is probe 12, Task 6's `state_throughput_reach` self-check; if it doesn't, the line pays funds
+    and gives no throughput (take the lift out in `te_pa_relief_state_monthly`, or set `relief_lift` to 0 in
+    `private_actors_config.py`). The owner's ruling on the lift is open (spec § 18 open 2).
+109. **The failing count.** At the Rescue the firm's `te_company_months_failing` goes, and while the line runs it
+    stays unset even though the firm fails the monthly test, so an AI country never drops it (`ai.md`). It counts again
+    from the month the line ends.
+110. **In a banking panic** the Rescue pays two years at once: the treasury falls by that sum, the firm's Funds and the
+    pool rise by it, the ledger says "is paid … at once in the banking panic", and the weekly line starts two years on.
+111. **The line ends.** After five years "<company> Relief Line" and "Relief Works" go and the ledger says "draws its
+    relief line no longer, after …"; earlier if the firm's goal stops being Survival at a turn (the rest is never
+    paid). End the Relief Line in the firm's detail ends it now and lets the firm fail at half strength.
+112. **Rescue on terms.** A Rescue for a firm with a cartel or a captured regulator the state knows of opens
+    `te_pa.101`: no term, or on condition it dissolves its cartel or releases the regulator. A firm at Boldness 55 or
+    more (the description shows its figure) turns a term down: the ledger reads "has its petition for relief left
+    unanswered (it turned down the government's terms)", and nothing is granted. Otherwise the term is kept (the
+    cartel ends and may not re-form for five years; the regulator goes) and the rescue goes ahead. An AI country names
+    no term.
+113. **Let it fail.** Its holdings keep half their strength at once (their modifiers at the next quarter and state
+    pulse), radicals rise at its seat, its Grievance rises by 1, and it may not petition for relief for ten years.
+114. **The Boldness swing.** After a Rescue every firm of the country reads Boldness 5 higher for ten years
+    (`te_pa_bold_swing` 5 on the country, its timer `te_pa_bold_swing_until`); after a Let it fail 5 lower. Firms of a
+    country that rescues go on secret moves (espionage at 0.25 on the -1 to 1 scale, secret money at 0) a little more
+    readily; judge whether that reads in the ledger.
+115. **An AI government's answer.** An AI country rescues a large firm with a solvent treasury, lets a small one fail
+    when deep in debt or when its executive's group is marginalized, and the ledger gives the reason ("its share of the
+    country's building levels", "the state of the treasury", "a government hostile to its owners").
+116. **Ties.** A fossil firm under Managed Fossil Phaseout, or while it is enacted, reads Survival 20 higher (unless it
+    prospers), so its owners can petition; a country with a firm rescued twice qualifies for "Too Large to Break"
+    (`amendment_petition_events.4`) as hard times do.

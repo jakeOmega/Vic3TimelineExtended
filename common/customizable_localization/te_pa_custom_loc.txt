@@ -341,6 +341,47 @@ te_pa_ledger_line = {
 		trigger = { var:te_pa_l_verb ?= 88 }
 		localization_key = te_pa_ledger_verb_88
 	}
+	# Task 8's relief (te_pa_relief_effects.txt lists 100-109)
+	text = {
+		trigger = { var:te_pa_l_verb ?= 100 }
+		localization_key = te_pa_ledger_verb_100
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 101 }
+		localization_key = te_pa_ledger_verb_101
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 102 }
+		localization_key = te_pa_ledger_verb_102
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 103 }
+		localization_key = te_pa_ledger_verb_103
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 104 }
+		localization_key = te_pa_ledger_verb_104
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 105 }
+		localization_key = te_pa_ledger_verb_105
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 106 }
+		localization_key = te_pa_ledger_verb_106
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 107 }
+		localization_key = te_pa_ledger_verb_107
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 108 }
+		localization_key = te_pa_ledger_verb_108
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 109 }
+		localization_key = te_pa_ledger_verb_109
+	}
 	text = {
 		localization_key = te_pa_ledger_verb_unknown
 	}
@@ -927,6 +968,67 @@ te_pa_ledger_move = {
 		}
 		localization_key = te_pa_ledger_move_33_3
 	}
+	# Task 8's relief (kind 4): ask 2 a tariff on its output, 6 a relief line
+	text = {
+		trigger = {
+			var:te_pa_l_verb ?= 30
+			var:te_pa_l_kind ?= 4
+			var:te_pa_l_ask ?= 2
+		}
+		localization_key = te_pa_ledger_move_30_4_tariff
+	}
+	text = {
+		trigger = {
+			var:te_pa_l_verb ?= 30
+			var:te_pa_l_kind ?= 4
+			var:te_pa_l_ask ?= 6
+		}
+		localization_key = te_pa_ledger_move_30_4_line
+	}
+	text = {
+		trigger = {
+			var:te_pa_l_verb ?= 30
+			var:te_pa_l_kind ?= 4
+		}
+		localization_key = te_pa_ledger_move_30_4
+	}
+	text = {
+		trigger = {
+			var:te_pa_l_verb ?= 31
+			var:te_pa_l_kind ?= 4
+			var:te_pa_l_ask ?= 2
+		}
+		localization_key = te_pa_ledger_move_31_4_tariff
+	}
+	text = {
+		trigger = {
+			var:te_pa_l_verb ?= 31
+			var:te_pa_l_kind ?= 4
+			var:te_pa_l_ask ?= 6
+		}
+		localization_key = te_pa_ledger_move_31_4_line
+	}
+	text = {
+		trigger = {
+			var:te_pa_l_verb ?= 31
+			var:te_pa_l_kind ?= 4
+		}
+		localization_key = te_pa_ledger_move_31_4
+	}
+	text = {
+		trigger = {
+			var:te_pa_l_verb ?= 32
+			var:te_pa_l_kind ?= 4
+		}
+		localization_key = te_pa_ledger_move_32_4
+	}
+	text = {
+		trigger = {
+			var:te_pa_l_verb ?= 33
+			var:te_pa_l_kind ?= 4
+		}
+		localization_key = te_pa_ledger_move_33_4
+	}
 	text = {
 		localization_key = te_pa_ledger_move_unknown
 	}
@@ -960,6 +1062,22 @@ te_pa_ledger_why = {
 	text = {
 		trigger = { var:te_pa_l_why ?= 6 }
 		localization_key = te_pa_why_6
+	}
+	text = {
+		trigger = { var:te_pa_l_why ?= 7 }
+		localization_key = te_pa_why_7
+	}
+	text = {
+		trigger = { var:te_pa_l_why ?= 8 }
+		localization_key = te_pa_why_8
+	}
+	text = {
+		trigger = { var:te_pa_l_why ?= 9 }
+		localization_key = te_pa_why_9
+	}
+	text = {
+		trigger = { var:te_pa_l_why ?= 10 }
+		localization_key = te_pa_why_10
 	}
 	text = {
 		localization_key = te_pa_why_none
@@ -1017,6 +1135,25 @@ te_pa_row_move_kind = {
 		trigger = { var:te_pa_r_move_kind ?= 3 }
 		localization_key = te_pa_move_kind_3
 	}
+	# Task 8's relief (kind 4)
+	text = {
+		trigger = {
+			var:te_pa_r_move_kind ?= 4
+			var:te_pa_r_move_ask ?= 2
+		}
+		localization_key = te_pa_move_kind_4_tariff
+	}
+	text = {
+		trigger = {
+			var:te_pa_r_move_kind ?= 4
+			var:te_pa_r_move_ask ?= 6
+		}
+		localization_key = te_pa_move_kind_4_line
+	}
+	text = {
+		trigger = { var:te_pa_r_move_kind ?= 4 }
+		localization_key = te_pa_move_kind_4
+	}
 	text = {
 		localization_key = te_pa_move_kind_unknown
 	}
@@ -1073,6 +1210,25 @@ te_pa_move_kind_now = {
 	text = {
 		trigger = { var:te_pa_move_kind ?= 3 }
 		localization_key = te_pa_move_kind_3
+	}
+	# Task 8's relief (kind 4)
+	text = {
+		trigger = {
+			var:te_pa_move_kind ?= 4
+			var:te_pa_move_firm ?= { var:te_pa_move_ask ?= 2 }
+		}
+		localization_key = te_pa_move_kind_4_tariff
+	}
+	text = {
+		trigger = {
+			var:te_pa_move_kind ?= 4
+			var:te_pa_move_firm ?= { var:te_pa_move_ask ?= 6 }
+		}
+		localization_key = te_pa_move_kind_4_line
+	}
+	text = {
+		trigger = { var:te_pa_move_kind ?= 4 }
+		localization_key = te_pa_move_kind_4
 	}
 	text = {
 		localization_key = te_pa_move_kind_unknown
@@ -1272,5 +1428,31 @@ te_pa_pol_pt_ask_text = {
 	}
 	text = {
 		localization_key = te_pa_pol_pt_ask_unknown
+	}
+}
+
+# Task 8: a row's retrenchment (te_pa_r_retrench, 1 more than its stage: te_pa_relief_effects.txt), for the firm
+# detail's line. A holding it doesn't hold was passed over, so each line says "up to".
+te_pa_row_retrench = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { var:te_pa_r_retrench ?= 2 }
+		localization_key = te_pa_retrench_line_2
+	}
+	text = {
+		trigger = { var:te_pa_r_retrench ?= 3 }
+		localization_key = te_pa_retrench_line_3
+	}
+	text = {
+		trigger = { var:te_pa_r_retrench ?= 4 }
+		localization_key = te_pa_retrench_line_4
+	}
+	text = {
+		trigger = { var:te_pa_r_retrench ?= 5 }
+		localization_key = te_pa_retrench_line_5
+	}
+	text = {
+		localization_key = te_pa_retrench_line_1
 	}
 }

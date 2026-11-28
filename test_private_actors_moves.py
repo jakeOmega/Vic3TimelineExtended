@@ -32,7 +32,7 @@ SGUIS = "common/scripted_guis/te_pa_sguis.txt"
 CUSTOM_LOC = "common/customizable_localization/te_pa_custom_loc.txt"
 EVENTS = "events/te_pa_trust_events.txt"
 # Every file of the namespace: a kind's end event sits in its chain's file (Task 5b's te_pa.4 in the politics events).
-EVENT_FILES = ("events/te_pa_trust_events.txt", "events/te_pa_politics_events.txt")
+EVENT_FILES = ("events/te_pa_trust_events.txt", "events/te_pa_politics_events.txt", "events/te_pa_relief_events.txt")
 WIDGETS = "gui/te_pa_widgets.gui"
 
 
@@ -181,8 +181,9 @@ class KindTest(unittest.TestCase):
         cls.end = block(MOVES_EFFECTS, "te_pa_move_end")
 
     def test_the_kinds_built_so_far(self):
-        # Task 4b's two and Task 5b's petition for a law or a tariff (3); 4 relief and 5 protection are reserved
-        self.assertEqual(kinds(), {"charter": 1, "suit": 2, "law": 3})
+        # Task 4b's two, Task 5b's petition for a law or a tariff (3) and Task 8's for relief (4); 5 protection is
+        # reserved
+        self.assertEqual(kinds(), {"charter": 1, "suit": 2, "law": 3, "relief": 4})
 
     def test_each_kind_has_its_pieces(self):
         for token, code in kinds().items():
@@ -271,7 +272,8 @@ class KindTest(unittest.TestCase):
 
 
 class StateActionsTest(unittest.TestCase):
-    ACTIONS = ("inquiry", "suit", "audit", "levy", "lift", "charter", "close_press")
+    # Task 8's End the Relief Line (end_relief) sits in its own row, te_pa_relief_actions, under the same guards
+    ACTIONS = ("inquiry", "suit", "audit", "levy", "lift", "charter", "close_press", "end_relief")
     # Task 5a's Close the Press costs through te_pa_sa_close_press_cost (te_pa_sa_cost, or nothing for a Restrained
     # firm's press under Censorship)
     COSTS = ("te_pa_sa_cost", "te_pa_charter_cost", "te_pa_sa_close_press_cost")

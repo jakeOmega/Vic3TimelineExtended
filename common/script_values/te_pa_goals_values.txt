@@ -21,7 +21,15 @@ te_pa_v_law_worst = { value = 0 if = { limit = { has_variable = te_pa_g_law_wors
 te_pa_v_law_enacting = { value = 0 if = { limit = { has_variable = te_pa_g_law_enacting } value = var:te_pa_g_law_enacting } }
 te_pa_v_law_best = { value = 0 if = { limit = { has_variable = te_pa_g_law_best } value = var:te_pa_g_law_best } }
 te_pa_v_trade = { value = 0 if = { limit = { has_variable = te_pa_trade } value = var:te_pa_trade } }
-te_pa_v_bold = { value = 0 if = { limit = { has_variable = te_pa_bold_t } value = var:te_pa_bold_t } }
+# Boldness, the executive's temperament with the country's swing after a Rescue or a Let it fail (Task 8, § 11.2,
+# § 13: te_pa_bold_swing_term, te_pa_relief_values.txt), so every reader of Boldness reads the swing; -1 to 1.
+te_pa_v_bold = {
+	value = 0
+	if = { limit = { has_variable = te_pa_bold_t } value = var:te_pa_bold_t }
+	add = te_pa_bold_swing_term
+	min = -1
+	max = 1
+}
 te_pa_v_force = { value = 0 if = { limit = { has_variable = te_pa_force } value = var:te_pa_force } }
 te_pa_v_patern = { value = 0 if = { limit = { has_variable = te_pa_patern } value = var:te_pa_patern } }
 te_pa_v_attach = { value = 0 if = { limit = { has_variable = te_pa_attach } value = var:te_pa_attach } }

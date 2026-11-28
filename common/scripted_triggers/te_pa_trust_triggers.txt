@@ -210,6 +210,8 @@ te_pa_can_press_cartel = {
 # incorporated home state holds no foundation yet.
 te_pa_can_endow = {
 	te_pa_v_found <= 0
+	# Task 8: a retrenching firm founds nothing it would stop paying for (§ 11.1).
+	te_pa_retrenching = no
 	te_pa_v_stand < te_pa_found_stand_line
 	te_pa_v_funds >= te_pa_found_spare_value
 	owner = {
