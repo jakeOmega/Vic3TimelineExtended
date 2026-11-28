@@ -1066,6 +1066,18 @@ types te_pa_widget_types
 			tooltip = "te_pa_row_pledge_tt"
 			text = "te_pa_det_pledge"
 		}
+		### Task 8: a relief line the government pays it (its weekly cost, what it
+		### has received, the months left), and its retrenchment, while either runs.
+		te_pa_line = {
+			visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_rl_left'), '(CFixedPoint)0' )]"
+			tooltip = "te_pa_det_relief_tt"
+			text = "te_pa_det_relief"
+		}
+		te_pa_line = {
+			visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_retrench'), '(CFixedPoint)0' )]"
+			tooltip = "te_pa_det_retrench_tt"
+			text = "te_pa_det_retrench"
+		}
 
 		te_pa_subheader = {
 			blockoverride "subheader_text" {
@@ -1102,6 +1114,8 @@ types te_pa_widget_types
 			text = "te_pa_det_levy"
 		}
 		te_pa_actions = {}
+		### Task 8, § 11.2: End the Relief Line, while one runs.
+		te_pa_relief_actions = {}
 	}
 
 	### One of the state's actions (the instance gives its datacontext, enabled,
@@ -1214,6 +1228,32 @@ types te_pa_widget_types
 					blockoverride "action_text" {
 						text = "te_pa_sa_close_press_btn"
 					}
+				}
+			}
+		}
+	}
+
+	### Task 8: End the Relief Line (§ 11.2: the state may end it early, Let it
+	### fail at half strength), on its own row under the same guards as
+	### te_pa_actions, shown only while the firm's line runs. 28 under a margin
+	### of 6: 34.
+	type te_pa_relief_actions = widget {
+		using = te_own_country_only
+		visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_rl_left'), '(CFixedPoint)0' )]"
+		size = { 480 34 }
+
+		flowcontainer = {
+			visible = "[Not( GetMetaPlayer.IsObserver )]"
+			direction = horizontal
+			margin_top = 6
+
+			te_pa_action_button = {
+				datacontext = "[GetScriptedGui('te_pa_sa_end_relief_sgui')]"
+				enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+				onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+				tooltip = "te_pa_sa_end_relief_btn_tt"
+				blockoverride "action_text" {
+					text = "te_pa_sa_end_relief_btn"
 				}
 			}
 		}

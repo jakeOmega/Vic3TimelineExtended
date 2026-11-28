@@ -200,3 +200,21 @@ te_pa_sa_close_press_sgui = {
 		te_pa_sa_close_press_cost = yes
 	}
 }
+
+# End the Relief Line (Task 8, § 11.2: "The state may end it early, and that is Let it fail at half strength";
+# te_pa_relief_effects.txt): while the firm's relief line runs. Its price is te_pa_sa_cost's at half, by Standing.
+te_pa_sa_end_relief_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_sa_can_end_relief_row = yes }
+	effect = {
+		scope:te_pa_row = { var:te_pa_r_firm ?= { save_scope_as = te_pa_act_firm } }
+		custom_tooltip = {
+			text = te_pa_sa_end_relief_does_tt
+			te_pa_sa_end_relief = yes
+		}
+		te_pa_sa_cost = { SIZE = half }
+	}
+}

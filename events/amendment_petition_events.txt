@@ -369,6 +369,8 @@ amendment_petition_events.4 = {
 		OR = {
 			te_ap_economy_faltering = yes
 			te_pa_holds_known_cartels = yes
+			# Private Actors: a firm the state has rescued twice (§ 11.4).
+			te_pa_holds_twice_rescued = yes
 		}
 		ig:ig_industrialists ?= { is_marginal = no }
 	}

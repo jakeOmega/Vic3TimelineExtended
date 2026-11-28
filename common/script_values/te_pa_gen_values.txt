@@ -21,6 +21,7 @@ te_pa_gen_research_open_ip_extra = 0.25
 te_pa_gen_research_steps = 8
 te_pa_gen_steal_share = 0.025
 te_pa_gen_lab_throughput = 0.05
+te_pa_gen_relief_lift = 0.1
 
 # Each good a sector reads: the home market's price over base, less 1, signed, built from both clamped
 # halves (scripting_best_practices.md § "Is it signed below base price?"). te_pa_gen_price_<good> is

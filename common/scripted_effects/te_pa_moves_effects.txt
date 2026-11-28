@@ -40,6 +40,9 @@
 #      table number), te_pa_move_good (a good's index), te_pa_move_level. te_pa_move_note_ask copies them onto each of
 #      the move's ledger entries (te_pa_l_ask, _law, _good, _level), so its lines can name the thing; the kind clears
 #      them from a firm whose nomination lost (Task 5b: te_pa_politics_turn).
+#   8. (A kind whose candidates rank by more than the goal score: Task 8's relief, the largest failing firm first,
+#      § 11.3.) Its declaring effect sets te_pa_move_nom_rank on the firm before the nomination, and
+#      te_pa_move_nominate ranks it by that in place of te_pa_goal_score_value.
 # test_private_actors_moves.py fails on a kind with a code and no trigger, effect, answers, event or AI block.
 
 # ---------------------------------------------------------------------------
@@ -53,6 +56,13 @@
 te_pa_move_nominate = {
 	save_scope_as = te_pa_nom_firm
 	set_variable = { name = te_pa_move_nom_score value = te_pa_goal_score_value }
+	# Step 8 of the header: a kind may rank its nominee by more than its goal score (Task 8's relief, § 11.3: the
+	# largest failing firm first), with te_pa_move_nom_rank set by its declaring effect, which replaces the score.
+	if = {
+		limit = { has_variable = te_pa_move_nom_rank }
+		set_variable = { name = te_pa_move_nom_score value = var:te_pa_move_nom_rank }
+		remove_variable = te_pa_move_nom_rank
+	}
 	scope:te_pa_home = {
 		if = {
 			limit = { te_pa_v_move_cand_score < scope:te_pa_nom_firm.var:te_pa_move_nom_score }
@@ -172,6 +182,10 @@ te_pa_move_end = {
 	else_if = {
 		limit = { var:te_pa_move_kind ?= 3 }
 		te_pa_move_close = { KIND = law EVENT = te_pa.4 }
+	}
+	else_if = {
+		limit = { var:te_pa_move_kind ?= 4 }
+		te_pa_move_close = { KIND = relief EVENT = te_pa.100 }
 	}
 	else = {
 		te_pa_move_clear = yes

@@ -60,6 +60,11 @@ te_pa_act = {
 		te_pa_tech_pick = yes
 		te_pa_act_tech = yes
 	}
+	# Task 8 (te_pa_relief_effects.txt): Survival's one verb, the petition for relief; retrenchment is routine.
+	else_if = {
+		limit = { var:te_pa_goal ?= 8 }
+		te_pa_act_survival = yes
+	}
 	if = {
 		limit = { te_pa_can_endow = yes }
 		te_pa_do_endow = yes
@@ -727,6 +732,14 @@ te_pa_found_end = {
 # quarter wrote. One no firm has written for te_pa_found_stale_months has lost its firm and decays by itself; at 0
 # its modifier goes and the state is cleared.
 te_pa_state_monthly = {
+	# Task 8: a relief line's lift at its firm's seat (te_pa_relief_effects.txt).
+	if = {
+		limit = {
+			has_variable = te_pa_st_lift_type
+			te_pa_on = yes
+		}
+		te_pa_relief_state_monthly = yes
+	}
 	if = {
 		limit = {
 			has_variable = te_pa_st_found_str

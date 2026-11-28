@@ -87,6 +87,8 @@ te_pa_monthly = {
 		te_pa_move_settle = yes
 		# Task 5a: an election a month past its end is settled; the tab's campaign flag (te_pa_politics_effects.txt).
 		te_pa_politics_monthly = yes
+		# Task 8: a petition for relief opens Task 5b's record; the Boldness swing's expiry (te_pa_relief_effects.txt).
+		te_pa_relief_monthly = yes
 		te_pa_ov_refresh = yes
 		te_pa_debug_monthly = yes
 	}
@@ -170,6 +172,8 @@ te_pa_turn = {
 	set_variable = { name = te_pa_trade value = te_pa_trade_stance_value }
 	te_pa_score_goals = yes
 	te_pa_choose_goal = yes
+	# Task 8: the Survival streak, retrenchment begun or ended, a relief line no longer needed (te_pa_relief_effects.txt).
+	te_pa_relief_turn = yes
 	# Task 5a: the country's sides checked, and the firm's law at stake read, before it acts (te_pa_politics_effects.txt).
 	te_pa_politics_turn = yes
 	te_pa_act = yes
@@ -391,6 +395,9 @@ te_pa_quarter = {
 	te_pa_politics_quarter_start = yes
 	every_company = {
 		limit = { has_variable = te_pa_init }
+		# Task 8: its relief line's payment and cost, its retrenchment's next cut, before the holdings' upkeep
+		# (te_pa_relief_effects.txt).
+		te_pa_relief_firm_quarter = yes
 		te_pa_trust_quarter = yes
 		te_pa_politics_firm_quarter = yes
 		# Task 7: its laboratory's upkeep, growth and modifier (te_pa_tech_effects.txt).
@@ -490,8 +497,18 @@ te_pa_row_sync = {
 	set_variable = { name = te_pa_move_shown_good value = te_pa_move_shown_good_value }
 	set_variable = { name = te_pa_move_shown_level value = te_pa_move_shown_level_value }
 	set_variable = { name = te_pa_pl_left value = te_pa_pl_left_value }
+	# Task 8: its relief line (months left, its weekly cost, what it has received) and its retrenchment's stage.
+	set_variable = { name = te_pa_rl_left value = te_pa_rl_left_value }
+	set_variable = { name = te_pa_rl_weekly_shown value = te_pa_rl_weekly_shown_value }
+	set_variable = { name = te_pa_rl_paid_shown value = te_pa_rl_paid_shown_value }
+	set_variable = { name = te_pa_retrench_shown value = te_pa_retrench_shown_value }
 	var:te_pa_row ?= {
 		set_variable = { name = te_pa_r_firm value = scope:te_pa_sync_firm }
+		# Task 8: the relief line and retrenchment, for the detail's lines and the End the Relief Line button.
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_rl_left TO = te_pa_r_rl_left }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_rl_weekly_shown TO = te_pa_r_rl_weekly }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_rl_paid_shown TO = te_pa_r_rl_paid }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_retrench_shown TO = te_pa_r_retrench }
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_goal TO = te_pa_r_goal }
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_reason TO = te_pa_r_reason }
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_reason_val TO = te_pa_r_reason_val }
@@ -746,6 +763,8 @@ te_pa_cmd_set_posture = {
 # test_private_actors.py holds every te_pa_ static modifier to a removal here, and test_private_actors_trust.py the
 # generated ones.
 te_pa_teardown = {
+	# Task 8: the relief lines' costs (country) and lifts (state), the retrenchment flags (te_pa_relief_effects.txt).
+	te_pa_relief_teardown = yes
 	te_pa_trust_teardown = yes
 	# Task 4b: the declared move and its candidates (the alerts' conditions), and the actions' approval modifiers.
 	te_pa_actions_teardown = yes
@@ -806,6 +825,8 @@ te_pa_clear_firm = {
 		}
 		remove_variable = te_pa_row
 	}
+	# Task 8: its relief line (settled, its cost and lift off) and its retrenchment (te_pa_relief_effects.txt).
+	te_pa_relief_clear = yes
 	# The trust's holdings (te_pa_trust_effects.txt): the cartel's modifier goes, the foundation outlasts the firm.
 	te_pa_trust_clear = yes
 	# Task 5a: its press, its side, its money and its wager (te_pa_politics_effects.txt).

@@ -242,6 +242,8 @@ te_pa_has_secret = {
 # secret holding to hide or a law at stake, and five years have passed since a press of its was closed.
 te_pa_can_found_press = {
 	te_pa_v_press <= 0
+	# Task 8: a retrenching firm founds nothing it would stop paying for (§ 11.1).
+	te_pa_retrenching = no
 	te_pa_press_allowed = yes
 	owner = { te_pa_private_ownership_ended = no }
 	te_pa_v_funds >= te_pa_press_spare_value

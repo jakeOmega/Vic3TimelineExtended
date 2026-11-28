@@ -79,6 +79,11 @@ NUMBERS = {
     # its type's building types in the home country, in proportion below (te_pa_lab_<type>, applied with its
     # strength over 100 times the Intellectual Property law's factor, § 10.3).
     "lab_throughput": 0.05,
+    # Relief (Task 8, § 11.2): the lift at the seat while a relief line runs, the throughput of each of its type's
+    # building types in that one state ("the works stay open and staffed"; te_pa_relief_lift_<type>, a state
+    # modifier from the state pulse). The one piece of the relief line the owner has not ruled on (§ 18 open 2): set
+    # it to 0 and the generator writes the family empty, or drop it in te_pa_relief_state_monthly.
+    "relief_lift": 0.1,
 }
 
 # ---------------------------------------------------------------------------

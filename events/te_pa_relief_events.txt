@@ -1,0 +1,171 @@
+﻿namespace = te_pa
+
+# Private Actors, relief: the events (docs/systems/mod_systems/private_actors.md § Relief; spec §§ 11.2, 12.1; plan
+# Task 8). A player's country only: an AI government answers a petition for relief by weight in script
+# (te_pa_move_ai_answer, te_pa_ai_lean_relief) and names no term.
+#
+# te_pa.100  The end of a petition for relief (kind relief, code 4), fired by te_pa_move_close once the move's six
+#            months are up and its variables are cleared, so nothing an option does can end the move again (plan
+#            Review Focus 3). scope:te_pa_mv_firm is the petitioner; the country's record (te_pa_pt_*, Task 5b's,
+#            opened for this kind by te_pa_relief_monthly) holds what it asks: te_pa_pt_ask 2 a tariff on its output
+#            (te_pa_pt_good to te_pa_pt_level), 6 a relief line. The four options are the frame's: Rescue, Stand aside,
+#            Let it fail, and the posture's default as the default option. Rescue, where the state could name a term
+#            (a cartel or a captured regulator it knows of), opens te_pa.101 first and grants nothing yet.
+# te_pa.101  A Rescue's term (§ 11.2: "the state may name one term"), fired by te_pa.100's Rescue, the firm staged
+#            as te_pa_rl_terms_firm: rescue without a term, or on condition it give up its cartel or its regulator.
+#            A firm with Boldness te_pa_relief_terms_bold or more turns a term down, and that is Stand aside
+#            (te_pa_relief_terms). Its default is the rescue without a term.
+#
+# Ids from 100, beside the ledger's block (100-119), so a chain built at the same time numbers its own from 5.
+# te_pa.100 fires undelayed from an effect that has already closed the move; te_pa.101 from an option. Both check
+# te_pa_on.
+
+te_pa.100 = {
+	type = country_event
+	placement = root
+
+	title = te_pa.100.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_pa.100.d_tariff
+				trigger = { var:te_pa_pt_ask ?= 2 }
+			}
+			triggered_desc = {
+				desc = te_pa.100.d_line_panic
+				trigger = { te_pa_banking_panic = yes }
+			}
+			triggered_desc = {
+				trigger = { always = yes }
+				desc = te_pa.100.d_line
+			}
+		}
+	}
+	flavor = te_pa.100.f
+
+	event_image = { video = "unspecific_factory_closed" }
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_industry.dds"
+
+	duration = 3
+
+	trigger = {
+		te_pa_on = yes
+		exists = scope:te_pa_mv_firm
+	}
+
+	immediate = {
+		save_scope_as = te_pa_home
+		# The line's cost as it stands, for the description and the Rescue's tooltip.
+		scope:te_pa_mv_firm = { set_variable = { name = te_pa_rl_quote value = te_pa_rl_year_value } }
+		set_variable = { name = te_pa_rl_ev_cost value = scope:te_pa_mv_firm.var:te_pa_rl_quote }
+		scope:te_pa_mv_firm = { remove_variable = te_pa_rl_quote }
+	}
+
+	option = { # Rescue it
+		name = te_pa.100.a
+		if = {
+			limit = { scope:te_pa_mv_firm = { te_pa_relief_terms_open = yes } }
+			custom_tooltip = te_pa_relief_terms_next_tt
+			hidden_effect = { set_variable = { name = te_pa_rl_terms_firm value = scope:te_pa_mv_firm } }
+			trigger_event = { id = te_pa.101 popup = yes }
+		}
+		else = {
+			scope:te_pa_mv_firm = {
+				hidden_effect = { set_variable = { name = te_pa_move_why value = 0 } }
+				te_pa_move_grant = { KIND = relief }
+			}
+		}
+		ai_chance = { base = 1 }
+	}
+
+	option = { # Stand aside
+		name = te_pa.100.b
+		scope:te_pa_mv_firm = {
+			hidden_effect = { set_variable = { name = te_pa_move_why value = 0 } }
+			te_pa_move_stand = { KIND = relief }
+		}
+		ai_chance = { base = 1 }
+	}
+
+	option = { # Let it fail
+		name = te_pa.100.c
+		scope:te_pa_mv_firm = {
+			hidden_effect = { set_variable = { name = te_pa_move_why value = 0 } }
+			te_pa_move_refuse = { KIND = relief }
+		}
+		ai_chance = { base = 1 }
+	}
+
+	option = { # As the posture has it
+		name = te_pa.100.e
+		default_option = yes
+		custom_tooltip = te_pa_move_default_tt
+		scope:te_pa_mv_firm = { te_pa_move_default = { KIND = relief } }
+		ai_chance = { base = 3 }
+	}
+}
+
+te_pa.101 = {
+	type = country_event
+	placement = root
+
+	title = te_pa.101.t
+	desc = te_pa.101.d
+	flavor = te_pa.101.f
+
+	event_image = { video = "unspecific_signed_contract" }
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_industry.dds"
+
+	duration = 3
+
+	trigger = {
+		te_pa_on = yes
+		var:te_pa_rl_terms_firm ?= {
+			has_variable = te_pa_init
+			owner = root
+		}
+	}
+
+	immediate = {
+		save_scope_as = te_pa_home
+		var:te_pa_rl_terms_firm = { save_scope_as = te_pa_mv_firm }
+		# The firm's Boldness, for the description and the terms' tooltips.
+		scope:te_pa_mv_firm = { set_variable = { name = te_pa_rl_quote value = te_pa_boldness_value } }
+		set_variable = { name = te_pa_rl_ev_bold value = scope:te_pa_mv_firm.var:te_pa_rl_quote }
+		scope:te_pa_mv_firm = { remove_variable = te_pa_rl_quote }
+	}
+
+	after = {
+		te_pa_drop = { VAR = te_pa_rl_terms_firm }
+	}
+
+	option = { # No term
+		name = te_pa.101.a
+		default_option = yes
+		scope:te_pa_mv_firm = {
+			hidden_effect = { set_variable = { name = te_pa_move_why value = 0 } }
+			te_pa_move_grant = { KIND = relief }
+		}
+		ai_chance = { base = 1 }
+	}
+
+	option = { # On condition it gives up its cartel
+		name = te_pa.101.b
+		trigger = { scope:te_pa_mv_firm = { te_pa_relief_term_cartel_open = yes } }
+		scope:te_pa_mv_firm = { te_pa_relief_terms = { TERM = cartel } }
+		ai_chance = { base = 1 }
+	}
+
+	option = { # On condition it releases the regulator
+		name = te_pa.101.c
+		trigger = { scope:te_pa_mv_firm = { te_pa_relief_term_reg_open = yes } }
+		scope:te_pa_mv_firm = { te_pa_relief_terms = { TERM = reg } }
+		ai_chance = { base = 1 }
+	}
+}
