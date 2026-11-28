@@ -249,24 +249,30 @@ te_pa_conn_after_arb = {
 # ---------------------------------------------------------------------------
 # Vanilla's Strike entry (§ 9.4, probe 15): its progress is the country variable strike_timer_var, months toward the
 # general strike at 60 (je_strike's current_value and goal_add_value). Strikebreaking hardens it, welfare eases it.
-# Country scope, read only while it is set.
+# Country scope, read only while it is set. The entry adds 1 every month and completes only on its own trigger, so a
+# general strike already under way carries a timer past 60: a harden is held to 60 only while the timer is below it,
+# so it never lowers one past it, and an ease takes exactly its months off, floored at 0, with no cap above.
 # ---------------------------------------------------------------------------
 
 te_pa_strike_months = 3
 te_pa_strike_goal = 60
 
-te_pa_strike_timer_harder = {
+te_pa_strike_timer_now = {
 	value = 0
 	if = { limit = { has_variable = strike_timer_var } value = var:strike_timer_var }
+}
+te_pa_strike_timer_harder = {
+	value = te_pa_strike_timer_now
 	add = te_pa_strike_months
-	max = te_pa_strike_goal
+	if = {
+		limit = { te_pa_strike_timer_now < te_pa_strike_goal }
+		max = te_pa_strike_goal
+	}
 	min = 0
 }
 te_pa_strike_timer_easier = {
-	value = 0
-	if = { limit = { has_variable = strike_timer_var } value = var:strike_timer_var }
+	value = te_pa_strike_timer_now
 	subtract = te_pa_strike_months
-	max = te_pa_strike_goal
 	min = 0
 }
 

@@ -398,11 +398,13 @@ python3 scripts/analysis/ai_probe_report.py report <run folder>/fixture_debug.lo
 ### The workforce (Task 6)
 
 83. **The Labour Associations laws.** In an 1836 country with a firm seeking Labor Peace (its seat in turmoil: set
-    `te_pa_p_labor` high by raising the seat's radicals with the console), read which answer it takes at its turn under
-    each law. Guild System, Combination Acts and Anti-Strike Laws: strikebreaking open and at half cost ("<firm> hires
-    men to break its workers' strike in <state>"). Right to Associate: the line reads "Author unknown: a firm hires men
-    …". Corporatized Unions and Factory Councils: never strikebreaking, and under Corporatized Unions `te_pa_p_labor`
-    is half what it was under Right to Associate. Say whether those readings of the laws feel right.
+    `te_pa_p_labor` high by raising the seat's radicals with the console), read which answer it takes at its turn
+    under each law. Guild System, Combination Acts and Anti-Strike Laws: strikebreaking open and at half cost ("<firm>
+    hires men to break its workers' strike in <state>"). Right to Associate: the line reads "Author unknown: a firm
+    hires men …", and no town follows it that turn: no "builds a harsh company town" or "makes its company town harsh"
+    line, no "<company> Company Town (Harsh)" on the seat, no town chip on the row (item 89). Corporatized Unions and
+    Factory Councils: never strikebreaking, and under Corporatized Unions `te_pa_p_labor` is half what it was under
+    Right to Associate. Say whether those readings of the laws feel right.
 84. **Paternalism.** A firm whose executive is reforming, humanitarian or religious (`te_pa_patern` above 0) pays for
     welfare ("pays £… for its workers' welfare in <state>"); a market-liberal or authoritarian one (`te_pa_patern`
     below 0) breaks strikes where the law allows. A firm short of welfare's funds breaks strikes instead.
@@ -412,8 +414,9 @@ python3 scripts/analysis/ai_probe_report.py report <run folder>/fixture_debug.lo
     of the full figures: −2.5% radicals and loyalists from SoL change, +1% migration pull).
 86. **Strikebreaking's yield.** After a strikebreaking turn: Standing −5; within a month the seat carries
     "Strikebreakers" (radicals from political movements −25%) for a year and then loses it; the seat holds a harsh
-    town ("<company> Company Town (Harsh)", its building types' throughput there +1% at strength 10). A state that
-    already carries vanilla's Strike Suppression shows no Strikebreakers while it does.
+    town ("<company> Company Town (Harsh)", its building types' throughput there +1% at strength 10), in the open
+    only: under Right to Associate the town comes once the strikebreaking is exposed (item 89). A state that already
+    carries vanilla's Strike Suppression shows no Strikebreakers while it does.
 87. **The harsh town's throughput (probe 12).** Read `state_throughput_reach` in `debug.log`. Then, on the town's state,
     compare a building of the firm's type there with the same type's building in another state: the throughput
     breakdown shows the town's line in the first only.
@@ -422,9 +425,10 @@ python3 scripts/analysis/ai_probe_report.py report <run folder>/fixture_debug.lo
     halved. Favor the firm first: the Trade Unions then show "Blood at a Favored Firm’s Gates" (−2 approval).
 89. **Secret strikebreaking exposed.** Under Right to Associate, a secret strikebreaking is exposed at a few percent a
     year (more with an Inquiry or a rival's press): its earlier line gets the firm's name, "is exposed as having hired
-    men …", Standing −25 in all (15 and 10), and about half the time "is taken to court over the men it hired": the
-    row shows "In court", and twelve months on a notification with the verdict (lost: no strikebreaking for ten years,
-    a harsh town broken).
+    men …", the harsh town it owed then follows under the firm's name (founded, or its mild town turned harsh, and
+    halved if the exposure came from bloodshed), Standing −25 in all (15 and 10), and about half the time "is taken to
+    court over the men it hired": the row shows "In court", and twelve months on a notification with the verdict
+    (lost: no strikebreaking for ten years, a harsh town broken).
 90. **The town grows and turns.** A firm paying its town's upkeep sees it grow about 5 a year (more in a year it also
     pays welfare or breaks a strike); set its `te_pa_funds` to 0 and it decays 5 a year. A harsh town under Worker
     Protections or Right to Associate never passes 40. Five welfare turns turn a harsh town mild ("makes its company
@@ -441,16 +445,23 @@ python3 scripts/analysis/ai_probe_report.py report <run folder>/fixture_debug.lo
     would have done.
 94. **Break the Town.** Only on a harsh town: "has its company town broken up by the government", its modifier gone
     from the state at the next month, the firm's Grievance +1, and the cost by Standing (as Bring Suit's).
-95. **An AI government's labor actions.** Over a decade, in AI countries whose firms' seats are in turmoil (turmoil and
-    radicals averaging 0.3), find ledger lines of troops sent (Industrialists governing without the Trade Unions), an
-    arbitration, or a town broken (the Trade Unions governing).
+95. **An AI government's labor actions.** Over a decade, in AI countries whose firms' seats are in turmoil (turmoil
+    and radicals averaging 0.3), find ledger lines of troops sent (Industrialists governing without the Trade Unions),
+    an arbitration, or a town broken (the Trade Unions governing). A firm no action fits (a harsh town and an
+    arbitration still holding, the Trade Unions out of government and its seat already struck) is passed over the same
+    quarter: the action goes to the next firm in turmoil, not to nobody until that firm's next turn.
 96. **The petition for a labor law.** A firm seeking Labor Peace at 70 or more with 40 Connections petitions for the
     labor law it could move to that favors it most (`te_pa_g_labor_best_law`): the row's move line, the Politics
     section ("asks for the enactment of <law>, a labor law") and `te_pa.4`'s labor text name it; the other firms spend
     for and against as for any law.
 97. **The Strike entry (probe 15).** In a country where vanilla's Strike entry is active, read `strike_read`. With the
     timer readable, a firm's strikebreaking moves the entry's bar 3 months toward the general strike and its welfare 3
-    months back (`strike_timer_var` before and after the turn); no second strike entry or strike modifier appears.
+    months back (`strike_timer_var` before and after the turn); no second strike entry or strike modifier appears. In
+    a general strike already under way (the bar full and the timer past 60, its status the general strike), a
+    strikebreaking takes the timer 3 further and never back to 60, and welfare takes exactly 3 off. Open (unread
+    offline: vanilla's strike events are not in the snapshot): do strike.3 and strike.5-9 read the timer past 60? Note
+    `strike_timer_var` before and after a firm's turn in such a strike and whether the events that follow change; if a
+    timer past 60 does something they don't expect, hold the harden at the timer as it stands once it reaches 60.
 98. **Automation Policy.** A firm in an automatable sector that has sought Labor Peace five turns running
     (`te_pa_labor_years` 5) reads `te_pa_gen_stance_law_unrestricted_automation` 2, not 1.
 99. **Rules off with the workforce.** As the rules-off list's Private Actors section says: every "<company> Company

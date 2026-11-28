@@ -966,7 +966,7 @@ Your Labor Associations law decides what strikebreaking is:
 | Labor Associations law | Strikebreaking |
 |---|---|
 | Guild System, Combination Acts, Anti-Strike Laws | Legal and open, at half cost |
-| Right to Associate | Illegal, so done in secret: "author unknown" until it is exposed, as a secret cartel can be. Exposed, it costs 10 more Standing, and half the time the courts take the firm to court for a year; lost, it may break no strike for ten years |
+| Right to Associate | Illegal, so done in secret: "author unknown" until it is exposed, as a secret cartel can be, and its harsh town comes only then. Exposed, it costs 10 more Standing, and half the time the courts take the firm to court for a year; lost, it may break no strike for ten years |
 | Corporatized Unions | Not done, and Labor Peace weighs half |
 | Factory Councils | Not done, and no harsh town can stand |
 

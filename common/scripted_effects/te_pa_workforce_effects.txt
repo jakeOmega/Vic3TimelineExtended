@@ -13,7 +13,8 @@
 #     turns while it is harsh, toward turning it mild)
 #   te_pa_arb_until (arbitration holds its Labor Peace at 0 until this month), te_pa_arb_due (1: the year's welfare
 #     arbitration ordered is paid at the next quarter), te_pa_sb_secret_until (its secret strikebreaking is open to
-#     exposure until this month), te_pa_sb_barred_until (a labor case lost: no strikebreaking before this month),
+#     exposure until this month), te_pa_sb_town_owed (1: a secret strikebreaking's town, founded or hardened only at
+#     its exposure, te_pa_expose_sb), te_pa_sb_barred_until (a labor case lost: no strikebreaking before this month),
 #     te_pa_case_labor (1 while its case, on Task 4b's case clock te_pa_case_end, is over the men it hired)
 #   te_pa_labor_years (turns running with Labor Peace as its goal: § 9.5's Automation Policy tie, the law table's
 #     CONDITIONS["labor_held"])
@@ -43,6 +44,14 @@
 # Peace counts the turns it has held it (§ 9.5) and reads the labor law it would petition for (ask 5); any other
 # drops both.
 te_pa_workforce_turn = {
+	# A secret strikebreaking forgotten unexposed (te_pa_sb_secret_until past) owes no town any more.
+	if = {
+		limit = {
+			has_variable = te_pa_sb_town_owed
+			te_pa_sb_secret_open = no
+		}
+		remove_variable = te_pa_sb_town_owed
+	}
 	if = {
 		limit = { var:te_pa_goal ?= 6 }
 		set_variable = { name = te_pa_labor_years value = te_pa_labor_years_next }
@@ -123,7 +132,13 @@ te_pa_welfare_paid = {
 # Company scope, the turn. Hires men to break its workers' strike: 5 Standing, a year of te_pa_strikebreak at its seat
 # (the state pulse applies it), its town made or turned harsh, vanilla's Strike entry hardened where one runs, and a
 # yearly chance of bloodshed. Under Right to Associate it is secret (§ 4.6): its line reads "author unknown" until
-# exposed, and the yearly roll may expose it (te_pa_expose_rolls) for te_pa_sb_secret_months.
+# exposed, and the yearly roll may expose it (te_pa_expose_rolls) for te_pa_sb_secret_months. A secret one founds and
+# hardens no town (its lines 65 and 66, the town's modifier and the row's chip would all name the firm): the town is
+# owed (te_pa_sb_town_owed) and follows at the exposure (te_pa_expose_sb), or at its next strikebreaking in the open.
+# Line 61 names the seat either way: te_pa_strikebreak, the visible effect § 4.6 keeps visible, sits on that state's
+# modifiers whatever the line says, so a region in its place would hide nothing; where one firm alone is seated
+# there, the place narrows the author as a secret cartel's price narrows it to its sector, and the ledger still names
+# no one.
 te_pa_do_strikebreak = {
 	te_pa_spend_funds = { AMOUNT = te_pa_sb_cost_value }
 	if = {
@@ -135,12 +150,13 @@ te_pa_do_strikebreak = {
 		if = {
 			limit = { owner = { te_pa_sb_secret_law = yes } }
 			set_variable = { name = te_pa_sb_secret_until value = te_pa_sb_secret_until_value }
+			set_variable = { name = te_pa_sb_town_owed value = 1 }
 			scope:te_pa_home = { te_pa_ledger_add = { VERB = 61 KNOWN = 0 } }
 		}
 		else = {
 			scope:te_pa_home = { te_pa_ledger_add = { VERB = 61 KNOWN = 1 } }
+			te_pa_town_from_strikebreak = yes
 		}
-		te_pa_town_from_strikebreak = yes
 		scope:te_pa_home = { te_pa_strike_harden = yes }
 		random = {
 			chance = te_pa_bloodshed_chance
@@ -167,9 +183,10 @@ te_pa_wf_index = {
 }
 
 # Company scope (scope:te_pa_home its country). The strike broken with blood (§ 9.2): radicals at its seat, 20
-# Standing, its foundation tainted (§ 5.5), a harsh town halved (§ 9.3), a secret strikebreaking exposed (blood is not
-# hidden, and the exposure taints the foundation in its place), a line and a notice; a Favored firm's blood is the
-# government's too in the Trade Unions' eyes.
+# Standing, its foundation tainted (§ 5.5), a secret strikebreaking exposed (blood is not hidden, and the exposure
+# taints the foundation in its place), a harsh town halved (§ 9.3: after the exposure, so the town a secret one owed
+# is halved as an open one's is), a line and a notice; a Favored firm's blood is the government's too in the Trade
+# Unions' eyes.
 te_pa_bloodshed = {
 	var:te_pa_seat ?= {
 		if = {
@@ -182,16 +199,16 @@ te_pa_bloodshed = {
 	}
 	set_variable = { name = te_pa_stand value = te_pa_stand_after_bloodshed }
 	if = {
-		limit = { te_pa_holds_harsh_town = yes }
-		set_variable = { name = te_pa_town value = te_pa_town_after_bloodshed }
-		te_pa_town_write_state = yes
-	}
-	if = {
 		limit = { te_pa_sb_secret_open = yes }
 		te_pa_expose_sb = yes
 	}
 	else = {
 		te_pa_taint_found = yes
+	}
+	if = {
+		limit = { te_pa_holds_harsh_town = yes }
+		set_variable = { name = te_pa_town value = te_pa_town_after_bloodshed }
+		te_pa_town_write_state = yes
 	}
 	save_scope_as = te_pa_l_actor
 	var:te_pa_seat ?= { save_scope_as = te_pa_l_target }
@@ -215,14 +232,19 @@ te_pa_bloodshed = {
 }
 
 # Company scope (scope:te_pa_home its country). Its secret strikebreaking is exposed (§ 9.2): its lines get their
-# author (te_pa_ledger_reveal), a line says so (63), the exposure's costs (te_pa_exposure_costs: Standing, the press,
-# the foundation) and 10 Standing more, and a case may be brought on Task 4b's case clock (te_pa_labor_case_begin) where
-# none runs and the firm hasn't won one in ten years.
+# author (te_pa_ledger_reveal), a line says so (63), the town it owed is founded or hardened now, in the open (65 or
+# 66, te_pa_town_from_strikebreak), the exposure's costs (te_pa_exposure_costs: Standing, the press, the foundation)
+# and 10 Standing more, and a case may be brought on Task 4b's case clock (te_pa_labor_case_begin) where none runs and
+# the firm hasn't won one in ten years.
 te_pa_expose_sb = {
 	te_pa_drop = { VAR = te_pa_sb_secret_until }
 	te_pa_ledger_reveal = { WHICH = sb }
 	save_scope_as = te_pa_l_actor
 	scope:te_pa_home = { te_pa_ledger_add = { VERB = 63 KNOWN = 1 } }
+	if = {
+		limit = { has_variable = te_pa_sb_town_owed }
+		te_pa_town_from_strikebreak = yes
+	}
 	te_pa_exposure_costs = yes
 	set_variable = { name = te_pa_stand value = te_pa_stand_after_sb_exposed }
 	if = {
@@ -316,9 +338,11 @@ te_pa_town_from_welfare = {
 	}
 }
 
-# Company scope. Strikebreaking's town: a harsh one founded where it can be (65); one it holds grown, and a mild one
-# turned harsh by this one broken strike (66), except under Factory Councils, where none can stand.
+# Company scope. Strikebreaking's town, an open one's or a secret one's at its exposure (whichever comes first pays
+# the town a secret one owed: te_pa_sb_town_owed goes): a harsh one founded where it can be (65); one it holds grown,
+# and a mild one turned harsh by this one broken strike (66), except under Factory Councils, where none can stand.
 te_pa_town_from_strikebreak = {
+	te_pa_drop = { VAR = te_pa_sb_town_owed }
 	if = {
 		limit = { te_pa_v_town > 0 }
 		te_pa_drop = { VAR = te_pa_town_welfare_n }
@@ -547,9 +571,10 @@ te_pa_wf_state_monthly = {
 # ---------------------------------------------------------------------------
 
 # Country scope. Where je_strike runs, its progress (strike_timer_var, months toward the general strike at 60) moves
-# te_pa_strike_months toward the general strike for a broken strike, and away from it for welfare; with no such
-# variable (probe 15's fallback: only has_journal_entry reads) nothing moves. The firm's own answers never add a strike
-# modifier or start a strike: the entry's choices stay the government's.
+# te_pa_strike_months toward the general strike for a broken strike (held to 60 only while below it, so a general
+# strike already past 60 is never pulled back), and away from it for welfare (floored at 0); with no such variable
+# (probe 15's fallback: only has_journal_entry reads) nothing moves. The firm's own answers never add a strike modifier
+# or start a strike: the entry's choices stay the government's.
 te_pa_strike_harden = {
 	if = {
 		limit = {
@@ -681,9 +706,12 @@ te_pa_arb_pay = {
 
 # Country scope, the quarter (te_pa_quarter, after the firms; scope:te_pa_home the country). An AI government takes one
 # labor action a quarter, on the first firm whose seat's turmoil and radicals pass te_pa_wf_ai_unrest_line with its
-# Labor Peace at the line (te_pa_wf_ai_target), by who governs: the Trade Unions in government break a harsh town; the
-# Industrialists without them send troops; otherwise it arbitrates. Each has the player's costs and line, so what it did
-# and to whom is in the ledger (§ 12.2 rule 1).
+# Labor Peace at the line and one of the three actions open to it (te_pa_wf_ai_target), by who governs: the Trade
+# Unions in government break a harsh town (te_pa_wf_ai_breaks); the Industrialists without them send troops
+# (te_pa_wf_ai_troops); otherwise it arbitrates (te_pa_wf_ai_arbitrates). The branches read the same three triggers
+# the target's OR does, so a firm the target picks is one a branch acts on, and the quarter's flag is set inside the
+# branch that acts, so a firm no branch takes never stalls the rest. Each has the player's costs and line, so what it
+# did and to whom is in the ledger (§ 12.2 rule 1).
 te_pa_wf_ai_quarter = {
 	if = {
 		limit = { is_ai = yes }
@@ -693,26 +721,21 @@ te_pa_wf_ai_quarter = {
 				limit = { NOT = { scope:te_pa_home = { has_variable = te_pa_wf_ai_done } } }
 				save_scope_as = te_pa_act_firm
 				scope:te_pa_home = {
-					set_variable = { name = te_pa_wf_ai_done value = 1 }
 					if = {
-						limit = {
-							scope:te_pa_act_firm = { te_pa_holds_harsh_town = yes }
-							ig:ig_trade_unions ?= { is_in_government = yes }
-						}
+						limit = { scope:te_pa_act_firm = { te_pa_wf_ai_breaks = yes } }
+						set_variable = { name = te_pa_wf_ai_done value = 1 }
 						te_pa_sa_break_town = yes
 						te_pa_sa_cost = { SIZE = full }
 					}
 					else_if = {
-						limit = {
-							ig:ig_industrialists ?= { is_in_government = yes }
-							NOT = { ig:ig_trade_unions ?= { is_in_government = yes } }
-							scope:te_pa_act_firm = { te_pa_sa_can_troops = yes }
-						}
+						limit = { scope:te_pa_act_firm = { te_pa_wf_ai_troops = yes } }
+						set_variable = { name = te_pa_wf_ai_done value = 1 }
 						te_pa_sa_troops = yes
 						te_pa_troops_cost = yes
 					}
 					else_if = {
-						limit = { scope:te_pa_act_firm = { te_pa_sa_can_arbitrate = yes } }
+						limit = { scope:te_pa_act_firm = { te_pa_wf_ai_arbitrates = yes } }
+						set_variable = { name = te_pa_wf_ai_done value = 1 }
 						te_pa_sa_arbitrate = yes
 						te_pa_arb_cost = yes
 					}
@@ -775,6 +798,7 @@ te_pa_workforce_clear = {
 	te_pa_drop = { VAR = te_pa_arb_until }
 	te_pa_drop = { VAR = te_pa_arb_due }
 	te_pa_drop = { VAR = te_pa_sb_secret_until }
+	te_pa_drop = { VAR = te_pa_sb_town_owed }
 	te_pa_drop = { VAR = te_pa_sb_barred_until }
 	te_pa_drop = { VAR = te_pa_case_labor }
 	te_pa_drop = { VAR = te_pa_labor_years }
