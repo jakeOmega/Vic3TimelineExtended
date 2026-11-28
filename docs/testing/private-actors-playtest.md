@@ -66,7 +66,7 @@ python3 scripts/analysis/ai_probe_report.py report <run folder>/fixture_debug.lo
 - **Section 6, goals by kind** (the 20 largest economies' firms first): does any goal never win (under 1% of a
   decade's firms) or always win (over 60%)? This is the plan's Review Focus 1 and the owner's phase-7 question.
   Security Abroad has nothing to score until Task 9's concessions. In the first decade No goal is high: the firms
-  awaiting their first turn (the next column but one).
+  awaiting their first turn (the next column).
 - **6a, ledger lines a firm-year by tier**: routine moves common, declared ones rare (§ 4.6). Opportunistic counts
   foundations, presses and laboratories founded; campaign money on a firm's side of the law being enacted counts as
   routine (it shares the goal's codes).

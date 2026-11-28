@@ -2148,8 +2148,8 @@ def pa_goal_tables(decades: list[tuple[int, str, list[dict]]], top_ids: dict[int
     line = key.get("pa_survival_line", 80)
     out = ["", "## 6. Private Actors: goals by kind (version 7, the rule on)", "",
            "Each cell is the share of the decade's firms that held the goal at their country's report (firm-years: a "
-           "firm counted once a year), of all of them. A firm holds no goal before its first turn (the next column "
-           "but one counts those) or when every goal scores 0. A goal held by under "
+           "firm counted once a year), of all of them. A firm holds no goal before its first turn (Awaiting a first "
+           "turn counts those) or when every goal scores 0. A goal held by under "
            f"{100 * PA_GOAL_NEVER:.0f}% of the firms of a decade never wins, and by over {100 * PA_GOAL_ALWAYS:.0f}% "
            "always wins (the plan's Review Focus 1, spec § 17 phase 7): such a cell is marked. Security Abroad has "
            "no trouble to score until the concessions abroad (Task 9) give firms assets there."]
