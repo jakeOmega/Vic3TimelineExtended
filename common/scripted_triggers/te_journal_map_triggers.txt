@@ -517,12 +517,14 @@ te_jmap_grid_mode = {
 # Concessions (the Map Room's 92; Private Actors, te_pa_abroad_effects.txt): a state's two concession slots
 # (te_pa_c<N>_*), read for the viewer
 # ---------------------------------------------------------------------------
-# Slot N holds a concession of a firm of the viewer's.
+# Slot N holds a concession of a firm of the viewer's, one its government knows of: not one its firm keeps open against
+# its orders in secret (Private Actors' Stay quietly, te_pa_cn_is_quiet), which its home believes closed.
 te_jmap_pa_ours_slot = {
 	global_var:te_jmap_viewer ?= { save_temporary_scope_as = te_jmap_viewer_scope }
 	has_variable = te_pa_c$N$_str
 	var:te_pa_c$N$_str > 0
 	var:te_pa_c$N$_home ?= scope:te_jmap_viewer_scope
+	NOT = { te_pa_cn_is_quiet = { N = $N$ } }
 }
 
 # Slot N holds a concession of a firm of another country than the viewer.

@@ -429,8 +429,10 @@ te_pa_pr_expose_value = {
 	max = 90
 }
 
-# Country scope, the host expelling (Task 9's te_pa_ex_expel; scope:te_pa_ex_ev_state, te_pa_ex_ev_n): the relations an
-# expulsion costs, at half within the year after the firm's campaign money there was exposed.
+# Country scope, the host at its expulsion's end (Task 9's te_pa_ex_end stages it as te_pa_ex_ev_rel, which the
+# expulsion and te_pa.120's tooltip both read; scope:te_pa_ex_ev_state, te_pa_ex_ev_n): the relations an expulsion
+# costs, at half within the year after the firm's campaign money there was exposed, and none for a concession kept
+# quietly (te_pa_cn_is_quiet: no government answers for it, and its home believes it closed).
 te_pa_pr_ex_relations_value = {
 	value = te_pa_ex_relations
 	if = {
@@ -448,6 +450,32 @@ te_pa_pr_ex_relations_value = {
 		}
 		multiply = te_pa_pr_cm_expel_share
 	}
+	if = {
+		limit = {
+			OR = {
+				AND = {
+					var:te_pa_ex_ev_n ?= 1
+					scope:te_pa_ex_ev_state ?= { te_pa_cn_is_quiet = { N = 1 } }
+				}
+				AND = {
+					var:te_pa_ex_ev_n ?= 2
+					scope:te_pa_ex_ev_state ?= { te_pa_cn_is_quiet = { N = 2 } }
+				}
+			}
+		}
+		value = 0
+	}
+}
+
+# Country scope, the host: the relations its expulsion's end costs (te_pa_ex_ev_rel, staged by te_pa_ex_end), and its
+# size for te_pa.120's tooltip.
+te_pa_ex_ev_rel_value = {
+	value = 0
+	if = { limit = { has_variable = te_pa_ex_ev_rel } value = var:te_pa_ex_ev_rel }
+}
+te_pa_ex_ev_rel_size = {
+	value = te_pa_ex_ev_rel_value
+	multiply = -1
 }
 
 # An Inquiry by the host into a foreign concession (§ 8.6, § 6.6) lasts a year.

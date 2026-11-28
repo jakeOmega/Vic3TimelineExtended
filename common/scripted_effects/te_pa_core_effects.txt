@@ -639,8 +639,9 @@ te_pa_row_sync = {
 		te_pa_copy_scope = { FIRM = te_pa_sync_firm FROM = te_pa_town_state TO = te_pa_r_town_state }
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_arb_until TO = te_pa_r_arb_until }
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_case_labor TO = te_pa_r_case_labor }
-		# Task 9: its concessions abroad (how many, the strongest, the most troubled and where, its rivalries).
-		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_cn_n TO = te_pa_r_cn_n }
+		# Task 9: its concessions abroad (how many, the strongest, the most troubled and where, its rivalries): those its
+		# home sees, so not one kept quietly (Task 10's Stay quietly, te_pa_cn_shown_n).
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_cn_shown_n TO = te_pa_r_cn_n }
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_cn_top TO = te_pa_r_cn_top }
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_cn_worst_trouble TO = te_pa_r_cn_trouble }
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_cn_rivals TO = te_pa_r_cn_rivals }

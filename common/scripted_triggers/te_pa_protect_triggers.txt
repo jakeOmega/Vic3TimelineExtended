@@ -24,7 +24,7 @@ te_pa_pr_slot_on = {
 # Slot N is under its home's own flag and in the open: not kept against orders (Stay quietly, Defy openly), not under
 # a protector's countdown, not passed under another flag.
 te_pa_pr_slot_plain = {
-	NOT = { var:te_pa_c$N$_quiet ?= 1 }
+	NOT = { te_pa_cn_is_quiet = { N = $N$ } }
 	NOT = { var:te_pa_c$N$_defy ?= 1 }
 	NOT = { var:te_pa_c$N$_seek ?= 1 }
 	NOT = { var:te_pa_c$N$_flag ?= 1 }
@@ -157,8 +157,8 @@ te_pa_pr_quiet_on = {
 	has_variable = te_pa_pr_quiet_state
 	var:te_pa_pr_quiet_state ?= {
 		OR = {
-			var:te_pa_c1_quiet ?= 1
-			var:te_pa_c2_quiet ?= 1
+			te_pa_cn_is_quiet = { N = 1 }
+			te_pa_cn_is_quiet = { N = 2 }
 		}
 	}
 }
@@ -194,11 +194,13 @@ te_pa_pr_country_defied = {
 # ---------------------------------------------------------------------------
 
 # "A country with an interest tier in the region that is not at war with the home country, not its rival, and not on
-# poor relations with it": nor the home or the host, nor a decentralized nation.
+# poor relations with it": nor the home or the host, nor a decentralized nation, nor a country still deciding another
+# firm's request (its te_pa_pq_*: one request at a time, so a second never overwrites the first).
 te_pa_pp_can_protect = {
 	NOT = { this = scope:te_pa_pp_q_home }
 	NOT = { this = scope:te_pa_pp_q_host }
 	NOT = { is_country_type = decentralized }
+	NOT = { has_variable = te_pa_pq_firm }
 	has_strategic_region_interest_tier = {
 		strategic_region = scope:te_pa_pp_q_region
 		value >= 1
@@ -223,6 +225,24 @@ te_pa_rd_acted = {
 			initiator ?= { this = scope:te_pa_rd_home_now }
 			any_scope_play_involved = { this = scope:te_pa_rd_host_now }
 		}
+	}
+}
+
+# A play can be opened against the host now: the host stands, the two are not at war, neither is committed to another
+# play (create_diplomatic_play opens nothing then: decolonization_events.3's lesson, irredentism.2), and no play the
+# home pressed last month is still waiting to be seen (te_pa_rd_pressed: te_pa_rd_monthly reads whether it opened).
+te_pa_rd_can_press = {
+	exists = scope:te_pa_rd_host_now
+	scope:te_pa_rd_host_now = { is_country_alive = yes }
+	NOT = { has_war_with = scope:te_pa_rd_host_now }
+	NOT = { has_variable = te_pa_rd_pressed }
+	custom_tooltip = {
+		text = te_pa_rd_free_tt
+		is_diplomatic_play_committed_participant = no
+	}
+	custom_tooltip = {
+		text = te_pa_rd_host_free_tt
+		scope:te_pa_rd_host_now = { is_diplomatic_play_committed_participant = no }
 	}
 }
 
@@ -263,9 +283,16 @@ te_pa_sa_can_enforce_row = {
 			var:te_pa_r_firm ?= { NOT = { has_variable = te_pa_case_end } }
 		}
 	}
+	# The verdict's ten years (te_pa_pr_defy_verdict sets te_pa_suit_immune_until when the firm wins), as the suit row
+	# and the AI's suit read it.
+	custom_tooltip = {
+		text = te_pa_sa_not_immune_tt
+		scope:te_pa_row ?= { var:te_pa_r_firm ?= { te_pa_wait_over = { VAR = te_pa_suit_immune_until } } }
+	}
 }
 
-# Hold an Inquiry (§ 8.6, § 6.6) into a foreign firm's concession on our soil, once a year a concession.
+# Hold an Inquiry (§ 8.6, § 6.6) into a foreign firm's concession on our soil, once a year a concession, the concession
+# still standing as the row names it (Task 9's te_pa_ab_row_stands).
 te_pa_ab_can_inquire_row = {
 	custom_tooltip = {
 		text = te_pa_ab_expel_ours_tt
@@ -275,6 +302,10 @@ te_pa_ab_can_inquire_row = {
 				owner = root
 			}
 		}
+	}
+	custom_tooltip = {
+		text = te_pa_ab_row_stands_tt
+		te_pa_ab_row_stands = yes
 	}
 	custom_tooltip = {
 		text = te_pa_ab_inquire_open_tt
@@ -336,5 +367,16 @@ te_pa_fm_tied = {
 		te_treaty_parties_have_military_ties = { OTHER = $OTHER$ }
 		has_diplomatic_pact = { who = $OTHER$ type = rivalry }
 		$OTHER$ = { has_diplomatic_pact = { who = prev type = rivalry } }
+	}
+}
+
+# Country scope, its mark just set (te_pa_fm_mark_one). An expulsion (kind 7, Task 9's te_pa_ex_declare) marks its host
+# and the concession's home for the alert without the notice: the host declared it, and the home has Task 9's own
+# (te_pa_expel_declared, with the host's reason).
+te_pa_fm_untold = {
+	var:te_pa_fm_kind ?= 7
+	OR = {
+		var:te_pa_fm_home ?= this
+		var:te_pa_fm_state ?= { owner ?= prev }
 	}
 }

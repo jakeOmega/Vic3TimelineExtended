@@ -24,10 +24,14 @@
 #   te_pa_c<N>_inq     the month until which the host's Inquiry into it runs
 # On the firm: te_pa_pr_again (no petition for protection before this month); te_pa_ld_bold (the ladder's Boldness at
 #   its last Forbid), te_pa_ld_rung (the rung taken); te_pa_pr_quiet_state / _quiet_n and te_pa_pr_defy / _defy_n (the
-#   concession it keeps against orders, quietly or openly); te_pa_case_defy (1: the case running is the enforcement
+#   concession it keeps against orders, quietly or openly), te_pa_pr_quiet_since (the month it began to keep it quietly,
+#   for the line its exposure writes); te_pa_case_defy (1: the case running is the enforcement
 #   suit); te_pa_ladder_bold (its Boldness now, for its row).
 # On the home country:
-#   the redress (a pledged concession lost): te_pa_rd_until, te_pa_rd_host, te_pa_rd_firm, te_pa_rd_state, te_pa_rd_new
+#   the redress (a pledged concession lost): te_pa_rd_until, te_pa_rd_host (the country that took it), te_pa_rd_firm,
+#     te_pa_rd_state, te_pa_rd_new, te_pa_rd_count (the losses it answers for: a second joins a running one),
+#     te_pa_rd_pressed (the month a play was pressed, until the next step sees it), te_pa_rd_ai_wait (an AI home
+#     waiting until a play can be opened)
 #   the protector countdown (one at a time): te_pa_pp_months, te_pa_pp_firm, te_pa_pp_state, te_pa_pp_n, te_pa_pp_prot
 #   the costs' months: te_pa_pr_pb_until (a broken pledge), te_pa_pr_rv_until (a Reverse), te_pa_pr_play_until (a play
 #     pressed, at reduced infamy); the four modifiers (te_pa_pr_defiance, _broken_word, _reversal, _redress_infamy) are
@@ -35,14 +39,16 @@
 #   te_pa_pr_marked (its petition for protection under way has told those it concerns)
 # On a candidate protector, its request while it decides: te_pa_pq_firm, _home, _state, _n, _str.
 # On any country a move abroad concerns (§ 12.2 rule 3; the alert te_pa_move_abroad reads it): te_pa_fm_months, _kind
-#   (5 a petition for protection, 6 a protector's countdown), _firm, _home, _state, _prot.
+#   (5 a petition for protection, 6 a protector's countdown, 7 a host's declared expulsion: Task 9's te_pa_ex_declare),
+#   _firm, _home, _state, _prot.
 #
 # Ledger verbs (Task 10's 140-159), each a predicate after the firm's name; "both" is its home's ledger and the
 # host's (Task 9's te_pa_cn_log_both: none for a decentralized host), "protector" the protector's too:
 #   140 has its concession in <state> guaranteed by its government for ten years (both)
 #   141 has its government stake a claim to the land at <state> behind it (home)
 #   142 gives up its concession in <state> as its government ordered (both)
-#   143 keeps its concession in <state> open against its government's orders (home, KNOWN 0)
+#   143 kept its concession in <state> open against its government's orders (home, written at its exposure, dated from
+#       when it began: nothing names it to its home while the secret holds)
 #   144 is exposed keeping its concession in <state> open against orders, and gives it up (both)
 #   145 defies its government and keeps its concession in <state> (both)
 #   146 asks <country> to take its concession in <state> under its flag (both, protector)
@@ -50,8 +56,9 @@
 #   148 has its concession in <state> pass under the flag of <country> (both, protector)
 #   149 is paid <size> by its government to give up its concession in <state> (both)
 #   150 is backed after all: its government keeps its concession in <state> from <country> (both, protector)
-#   151 has its government press a play against <country> over its lost concession in <state> (both)
-#   152 is left unprotected: its government breaks its pledge over <state> (home)
+#   151 has its government press a play against <country> over its lost concession in <state> (both; size: the losses
+#       it answers for, when more than one joined the redress)
+#   152 is left unprotected: its government breaks its pledge over <state> (home; size as for 151)
 #   153 gives <size> to <group> in <country>'s politics (both, KNOWN 0 until exposed)
 #   154 is exposed giving money to <group> in <country> (both)
 #   155 is taken to court for its defiance in <state> (home; size: the state's chance)
@@ -77,11 +84,14 @@ te_pa_do_declare_protection = {
 
 # State scope, slot N of a country nationalizing (te_pa_cn_nationalize_close / _trouble, Task 9's, § 7.6). The
 # concession's firm petitions its government for protection at once: nominated as its turn would, the month's
-# settlement declaring it. A pledged concession lost here is the redress's instead (te_pa_pr_lost).
+# settlement declaring it. A pledged concession lost here is the redress's instead (te_pa_pr_lost). Only one in the
+# open under its home's flag, as for the turn's petition (te_pa_pr_slot_plain): one kept quietly would name itself to
+# its home by asking.
 te_pa_pr_nat_petition = {
 	if = {
 		limit = {
 			te_pa_pr_slot_on = { N = $N$ }
+			te_pa_pr_slot_plain = { N = $N$ }
 			NOT = { te_pa_pr_slot_pledged = { N = $N$ } }
 		}
 		save_scope_as = te_pa_pr_nat_state
@@ -407,9 +417,13 @@ te_pa_pr_take_back = {
 	}
 }
 
-# Rung 2, Stay quietly (routine, secret): the order looks obeyed (its Involvement taken back) while the concession
-# keeps half its strength, the line in its home's ledger with its author unknown; the firm's yearly exposure roll
-# reads it (te_pa_pr_quiet_roll).
+# Rung 2, Stay quietly (routine, secret, § 7.5: the firm defies its own government in secret): the order looks obeyed
+# (its Involvement taken back) while the concession keeps half its strength. The secret is the home government's:
+# while the mark holds (Task 9's te_pa_cn_is_quiet) the concession is out of everything its home reads (no line in its
+# ledger, nothing on the firm's row, the map or the home's Abroad rows, no Involvement added), and other countries read
+# it unnamed. Until the firm's next quarter its row reads as it would had the firm complied (a closed concession
+# leaves the tallies at the quarter too). The firm's yearly exposure roll reads it (te_pa_pr_quiet_roll); the month it
+# began waits for the exposure's line (te_pa_pr_quiet_since).
 te_pa_ld_quiet = {
 	te_pa_pr_take_back = { N = $N$ }
 	set_variable = { name = te_pa_c$N$_str value = { value = var:te_pa_c$N$_str multiply = te_pa_pr_quiet_keep } }
@@ -417,8 +431,8 @@ te_pa_ld_quiet = {
 	scope:te_pa_cn_firm = {
 		set_variable = { name = te_pa_pr_quiet_state value = scope:te_pa_cn_state }
 		set_variable = { name = te_pa_pr_quiet_n value = $N$ }
+		set_variable = { name = te_pa_pr_quiet_since value = te_history_month_index }
 	}
-	te_pa_cn_log_home = { N = $N$ VERB = 143 KNOWN = 0 }
 }
 
 # Rung 3, Defy openly (major): the concession stays, the state must enforce (Enforce the Order, a suit) or carry a
@@ -497,8 +511,8 @@ te_pa_pr_quiet_roll = {
 	}
 }
 
-# Exposed (§ 7.5: "it embarrasses the home country with the host"): its secret line gets its author, relations between
-# home and host fall, the firm's Standing pays as for any exposure, and the concession is given up now (144, both).
+# Exposed (§ 7.5: "it embarrasses the home country with the host"): the secret ends (te_pa_pr_quiet_out), relations
+# between home and host fall, the firm's Standing pays as for any exposure, and the concession is given up now.
 te_pa_pr_quiet_exposed = {
 	save_scope_as = te_pa_cn_firm
 	var:te_pa_pr_quiet_state ?= {
@@ -510,18 +524,35 @@ te_pa_pr_quiet_exposed = {
 		limit = { exists = scope:te_pa_cn_host }
 		scope:te_pa_home = {
 			change_relations = { country = scope:te_pa_cn_host value = te_pa_pr_quiet_relations }
-			te_pa_pr_reveal = { VERB = 143 }
 		}
 		if = {
 			limit = { var:te_pa_pr_quiet_n ?= 1 }
-			scope:te_pa_cn_state = { te_pa_cn_close = { N = 1 VERB = 144 } }
+			scope:te_pa_cn_state = { te_pa_pr_quiet_out = { N = 1 } }
 		}
 		else = {
-			scope:te_pa_cn_state = { te_pa_cn_close = { N = 2 VERB = 144 } }
+			scope:te_pa_cn_state = { te_pa_pr_quiet_out = { N = 2 } }
 		}
 	}
 	te_pa_drop = { VAR = te_pa_pr_quiet_state }
 	te_pa_drop = { VAR = te_pa_pr_quiet_n }
+	te_pa_drop = { VAR = te_pa_pr_quiet_since }
+}
+
+# State scope, slot N (scope:te_pa_cn_firm, scope:te_pa_home). The secret ends: the mark goes first, so the lines name
+# the firm; its home's ledger learns what it did, the line dated from the month it began (143: the line it never had
+# while the secret held), and the concession is given up (144, both ledgers).
+te_pa_pr_quiet_out = {
+	te_pa_drop = { VAR = te_pa_c$N$_quiet }
+	clear_saved_scope = te_pa_l_new
+	te_pa_cn_log_home = { N = $N$ VERB = 143 KNOWN = 1 }
+	if = {
+		limit = {
+			exists = scope:te_pa_l_new
+			scope:te_pa_cn_firm = { has_variable = te_pa_pr_quiet_since }
+		}
+		scope:te_pa_l_new = { set_variable = { name = te_pa_l_month value = scope:te_pa_cn_firm.var:te_pa_pr_quiet_since } }
+	}
+	te_pa_cn_close = { N = $N$ VERB = 144 }
 }
 
 # Country scope, a ledger's home (scope:te_pa_cn_firm, scope:te_pa_cn_state). Its unknown VERB lines by that firm at
@@ -620,11 +651,12 @@ te_pa_pr_on_close = {
 		var:te_pa_c$N$_home ?= { te_pa_pr_defiance_check = yes }
 	}
 	if = {
-		limit = { var:te_pa_c$N$_quiet ?= 1 }
+		limit = { te_pa_cn_is_quiet = { N = $N$ } }
 		remove_variable = te_pa_c$N$_quiet
 		var:te_pa_c$N$_firm ?= {
 			te_pa_drop = { VAR = te_pa_pr_quiet_state }
 			te_pa_drop = { VAR = te_pa_pr_quiet_n }
+			te_pa_drop = { VAR = te_pa_pr_quiet_since }
 		}
 	}
 	te_pa_drop = { VAR = te_pa_c$N$_seek }
@@ -645,27 +677,31 @@ te_pa_pr_defiance_check = {
 # ---------------------------------------------------------------------------
 
 # State scope, slot N, before Task 9's close of a concession the host or a rival took (124 driven out, 131 expelled,
-# 133 nationalized): a pledged one opens its home's redress, if none runs. Its scopes are its own (te_pa_rd_*_new):
-# it runs inside a rival's, a host's or a nationalizing country's walk, whose scope:te_pa_cn_* it must leave alone.
+# 133 nationalized): a pledged one opens its home's redress, against CAUSE, the country that took it (the host that
+# expelled or nationalized it, the home of the firm that drove it out), saved now, whatever owns the state when the
+# home acts. Its scopes are its own (te_pa_rd_*_new): it runs inside a rival's, a host's or a nationalizing country's
+# walk, whose scope:te_pa_cn_* it must leave alone.
 te_pa_pr_lost = {
 	if = {
 		limit = {
 			te_pa_pr_slot_pledged = { N = $N$ }
 			has_variable = te_pa_c$N$_home
-			exists = owner
+			exists = $CAUSE$
 		}
 		save_scope_as = te_pa_rd_state_new
 		clear_saved_scope = te_pa_rd_firm_new
 		var:te_pa_c$N$_firm ?= { save_scope_as = te_pa_rd_firm_new }
-		owner = { save_scope_as = te_pa_rd_host_new }
+		$CAUSE$ = { save_scope_as = te_pa_rd_host_new }
 		remove_variable = te_pa_c$N$_pledge
 		var:te_pa_c$N$_home = { te_pa_rd_open = yes }
 	}
 }
 
 # Country scope, the home (scope:te_pa_rd_state_new, scope:te_pa_rd_host_new, scope:te_pa_rd_firm_new). The redress
-# opens: two years, the host, the firm, the state; its monthly step (te_pa_rd_monthly) asks a player at once
-# (te_pa.143) and decides for an AI.
+# opens: two years, the country that took the concession, the firm, the state; its monthly step (te_pa_rd_monthly)
+# asks a player at once (te_pa.143) and decides for an AI. A redress runs one at a time: a second pledged loss while
+# one runs joins it (te_pa_rd_count, the losses it answers for), so pressing or breaking settles every one of them,
+# and its line says how many (151, 152, sized by the count). The play goes against the first loss's taker.
 te_pa_rd_open = {
 	if = {
 		limit = { NOT = { has_variable = te_pa_rd_until } }
@@ -677,12 +713,24 @@ te_pa_rd_open = {
 			set_variable = { name = te_pa_rd_firm value = scope:te_pa_rd_firm_new }
 		}
 		set_variable = { name = te_pa_rd_new value = 1 }
+		set_variable = { name = te_pa_rd_count value = 1 }
+	}
+	else = {
+		if = {
+			limit = { NOT = { has_variable = te_pa_rd_count } }
+			set_variable = { name = te_pa_rd_count value = 1 }
+		}
+		change_variable = { name = te_pa_rd_count add = 1 }
 	}
 }
 
-# Country scope, monthly (te_pa_pr_monthly). The redress under way: a new one asks (the flag goes before the event);
-# a state that has acted against the host (at war with it, or leading a play it is party to) has kept its word; at
-# two years, the pledge is broken. A host that no longer exists closes it quietly.
+# Country scope, monthly (te_pa_pr_monthly). The redress under way. A state that has acted against the host (at war with
+# it, or leading a play it is party to, its own or one pressed here) has kept its word, read first, so an AI home
+# already at war with the host keeps it; at two years, the pledge is broken; a new one asks a player (the flag goes
+# before the event) and decides for an AI: one that will not press breaks it now, one that will presses as soon as a
+# play can be opened (te_pa_rd_can_press), waiting while it cannot (te_pa_rd_ai_wait). A press that opened no play a
+# month on (te_pa_rd_pressed still standing, te_pa_rd_acted not) is no word kept: its reduced infamy goes, and the
+# redress runs on to its deadline. A host that no longer exists closes it quietly.
 te_pa_rd_monthly = {
 	if = {
 		limit = { has_variable = te_pa_rd_until }
@@ -703,21 +751,6 @@ te_pa_rd_monthly = {
 			te_pa_rd_clear = yes
 		}
 		else_if = {
-			limit = { has_variable = te_pa_rd_new }
-			remove_variable = te_pa_rd_new
-			if = {
-				limit = { is_ai = no }
-				trigger_event = { id = te_pa.143 popup = yes }
-			}
-			else_if = {
-				limit = { te_pa_rd_ai_presses = yes }
-				te_pa_rd_press = yes
-			}
-			else = {
-				te_pa_rd_break = yes
-			}
-		}
-		else_if = {
 			limit = { te_pa_rd_acted = yes }
 			te_pa_rd_kept = yes
 		}
@@ -725,19 +758,59 @@ te_pa_rd_monthly = {
 			limit = { te_pa_rd_months_left <= 0 }
 			te_pa_rd_break = yes
 		}
+		else = {
+			if = {
+				limit = {
+					has_variable = te_pa_rd_pressed
+					var:te_pa_rd_pressed < te_history_month_index
+				}
+				te_pa_rd_press_failed = yes
+			}
+			if = {
+				limit = { has_variable = te_pa_rd_new }
+				remove_variable = te_pa_rd_new
+				if = {
+					limit = { is_ai = no }
+					trigger_event = { id = te_pa.143 popup = yes }
+				}
+				else_if = {
+					limit = { te_pa_rd_ai_presses = no }
+					te_pa_rd_break = yes
+				}
+				else = {
+					set_variable = { name = te_pa_rd_ai_wait value = 1 }
+				}
+			}
+			if = {
+				limit = {
+					var:te_pa_rd_ai_wait ?= 1
+					te_pa_rd_can_press = yes
+				}
+				remove_variable = te_pa_rd_ai_wait
+				te_pa_rd_press = yes
+			}
+		}
 	}
+}
+
+# Country scope. A play pressed last month that no one sees now (te_pa_rd_acted failed: vanilla's type refused it, or
+# it was settled at once): the infamy it was to go at goes, and the redress runs on.
+te_pa_rd_press_failed = {
+	remove_variable = te_pa_rd_pressed
+	te_pa_drop = { VAR = te_pa_pr_play_until }
+	te_pa_pr_country_refresh = yes
 }
 
 # Country scope (scope:te_pa_rd_host_now, _firm_now, _state_now). The state presses the play itself: vanilla's own
 # type (probe 6, play_from_script: a protectorate over an unrecognized host that is no one's subject, an open market
-# where its trade is closed, investment rights otherwise), at reduced infamy for two years (te_pa_pr_redress_infamy).
-# The host and the home are told who pressed for it and why (§ 12.2 rule 5).
+# where its trade is closed, investment rights otherwise), at reduced infamy for two years (te_pa_pr_redress_infamy),
+# once a play can be opened (te_pa_rd_can_press: neither side committed to another play, or create_diplomatic_play
+# opens nothing). The word counts as kept only once the play is seen at the next monthly step (te_pa_rd_acted, then
+# te_pa_rd_kept: the line, and the host and the home told who pressed for it and why, § 12.2 rule 5); until then the
+# redress stays open (te_pa_rd_pressed, the month).
 te_pa_rd_press = {
 	if = {
-		limit = {
-			NOT = { has_war_with = scope:te_pa_rd_host_now }
-			scope:te_pa_rd_host_now = { is_country_alive = yes }
-		}
+		limit = { te_pa_rd_can_press = yes }
 		set_variable = { name = te_pa_pr_play_until value = te_pa_pr_play_until }
 		te_pa_pr_country_refresh = yes
 		if = {
@@ -765,14 +838,12 @@ te_pa_rd_press = {
 				type = dp_give_foreign_investment_rights
 			}
 		}
+		set_variable = { name = te_pa_rd_pressed value = te_history_month_index }
 		te_pa_debug_play_arm = yes
-		te_pa_rd_line = { VERB = 151 BOTH = yes }
-		te_pa_rd_note = yes
 	}
-	te_pa_rd_clear = yes
 }
 
-# The state acted of its own accord: its word kept, the line said.
+# The state acted, of its own accord or by the play pressed here: its word kept, the line said.
 te_pa_rd_kept = {
 	te_pa_rd_line = { VERB = 151 BOTH = yes }
 	te_pa_rd_note = yes
@@ -800,12 +871,14 @@ te_pa_rd_break = {
 }
 
 # Country scope (the home). The redress's line in its ledger and, with BOTH, the host's: the firm, the state, and the
-# host as the line's other country on both (151 and 152 name the host).
+# host as the line's other country on both (151 and 152 name the host); sized by the losses it answers for when more
+# than one joined it (te_pa_rd_count).
 te_pa_rd_line = {
 	if = {
 		limit = { exists = scope:te_pa_rd_firm_now }
 		scope:te_pa_rd_firm_now = { save_scope_as = te_pa_l_actor }
 		scope:te_pa_rd_state_now ?= { save_scope_as = te_pa_l_target }
+		te_pa_rd_line_size = yes
 		te_pa_ledger_add = { VERB = $VERB$ KNOWN = 1 }
 		if = {
 			limit = { exists = scope:te_pa_l_new }
@@ -818,6 +891,7 @@ te_pa_rd_line = {
 			}
 			scope:te_pa_rd_firm_now = { save_scope_as = te_pa_l_actor }
 			scope:te_pa_rd_state_now ?= { save_scope_as = te_pa_l_target }
+			te_pa_rd_line_size = yes
 			scope:te_pa_rd_host_now = {
 				te_pa_ledger_add = { VERB = $VERB$ KNOWN = 1 }
 				if = {
@@ -847,12 +921,26 @@ te_pa_rd_note = {
 	}
 }
 
+# Country scope (the home): the redress's size on its next line, the losses it answers for when more than one.
+te_pa_rd_line_size = {
+	if = {
+		limit = {
+			has_variable = te_pa_rd_count
+			var:te_pa_rd_count > 1
+		}
+		save_scope_value_as = { name = te_pa_l_size value = var:te_pa_rd_count }
+	}
+}
+
 te_pa_rd_clear = {
 	te_pa_drop = { VAR = te_pa_rd_until }
 	te_pa_drop = { VAR = te_pa_rd_host }
 	te_pa_drop = { VAR = te_pa_rd_firm }
 	te_pa_drop = { VAR = te_pa_rd_state }
 	te_pa_drop = { VAR = te_pa_rd_new }
+	te_pa_drop = { VAR = te_pa_rd_count }
+	te_pa_drop = { VAR = te_pa_rd_pressed }
+	te_pa_drop = { VAR = te_pa_rd_ai_wait }
 }
 
 # ---------------------------------------------------------------------------
@@ -954,9 +1042,11 @@ te_pa_pp_accept = {
 }
 
 # Country scope, the candidate (te_pa_pq_load done). It declines (147, the home's ledger and its own): the firm falls
-# back to the highest rung below its Boldness allows (te_pa_ld_fallback).
+# back to the highest rung below its Boldness allows (te_pa_ld_fallback). The requested slot's mark goes first, even
+# where the firm or the concession has gone meanwhile (te_pa_pq_drop_seek).
 te_pa_pp_decline = {
 	save_scope_as = te_pa_pp_cand
+	te_pa_pq_drop_seek = yes
 	if = {
 		limit = {
 			exists = scope:te_pa_pq_state_s
@@ -991,6 +1081,20 @@ te_pa_pp_declined = {
 		te_pa_pr_log_third = { N = $N$ VERB = 147 TO = te_pa_pp_cand }
 		clear_saved_scope = te_pa_cn_log_vs
 		te_pa_ld_fallback = { N = $N$ }
+	}
+}
+
+# Country scope, a candidate holding a request: the requested slot's _seek mark (te_pa_pq_state, te_pa_pq_n) goes, so
+# no concession is left waiting on a request that no longer stands (te_pa_pr_slot_plain reads the mark). Every end of
+# a request but its acceptance (whose countdown keeps the mark until te_pa_pp_clear) calls it: the decline, the rule off.
+te_pa_pq_drop_seek = {
+	if = {
+		limit = { var:te_pa_pq_n ?= 1 }
+		var:te_pa_pq_state ?= { te_pa_drop = { VAR = te_pa_c1_seek } }
+	}
+	else_if = {
+		limit = { var:te_pa_pq_n ?= 2 }
+		var:te_pa_pq_state ?= { te_pa_drop = { VAR = te_pa_c2_seek } }
 	}
 }
 
@@ -1043,7 +1147,8 @@ te_pa_pp_end = {
 }
 
 # Country scope, an AI home (staged as for te_pa.142). Reverse when its lean toward Back reaches the frame's grant
-# line, Compensate when its treasury can and its debt is low, Let it go otherwise.
+# line, Compensate when its debt is low and its treasury holds the sum (te_pa_pp_ai_quote, the quote te_pa.142 shows a
+# player), Let it go otherwise.
 te_pa_pp_ai_answer = {
 	if = {
 		limit = { te_pa_pp_ev_stands = yes }
@@ -1052,17 +1157,34 @@ te_pa_pp_ai_answer = {
 			set_variable = { name = te_pa_pp_ai_lean value = te_pa_ai_lean_protection }
 		}
 		if = {
+			limit = { var:te_pa_pp_ev_n ?= 1 }
+			scope:te_pa_pp_ev_firm = { set_variable = { name = te_pa_pp_comp_str value = scope:te_pa_pp_ev_state.var:te_pa_c1_str } }
+		}
+		else = {
+			scope:te_pa_pp_ev_firm = { set_variable = { name = te_pa_pp_comp_str value = scope:te_pa_pp_ev_state.var:te_pa_c2_str } }
+		}
+		scope:te_pa_pp_ev_firm = {
+			set_variable = { name = te_pa_pp_ai_quote value = te_pa_pp_comp_value }
+			remove_variable = te_pa_pp_comp_str
+		}
+		if = {
 			limit = { scope:te_pa_pp_ev_firm.var:te_pa_pp_ai_lean >= te_pa_ai_grant_line }
 			te_pa_pp_reverse = yes
 		}
 		else_if = {
-			limit = { scaled_debt < te_pa_pp_ai_debt_line }
+			limit = {
+				scaled_debt < te_pa_pp_ai_debt_line
+				gold_reserves >= scope:te_pa_pp_ev_firm.var:te_pa_pp_ai_quote
+			}
 			te_pa_pp_compensate = yes
 		}
 		else = {
 			te_pa_pp_let_go = yes
 		}
-		scope:te_pa_pp_ev_firm = { te_pa_drop = { VAR = te_pa_pp_ai_lean } }
+		scope:te_pa_pp_ev_firm = {
+			te_pa_drop = { VAR = te_pa_pp_ai_lean }
+			te_pa_drop = { VAR = te_pa_pp_ai_quote }
+		}
 	}
 	te_pa_drop = { VAR = te_pa_pp_ev_n }
 }
@@ -1319,10 +1441,14 @@ te_pa_pr_cm_log = {
 }
 
 # State scope, slot N (scope:te_pa_cn_firm, scope:te_pa_cn_host, scope:te_pa_home). The host's counterintelligence
-# rolls once on secret money at work here, at Task 7's reading plus an Inquiry's term.
+# rolls once on secret money at work here, at Task 7's reading plus an Inquiry's term. Not on a concession kept quietly
+# (te_pa_cn_is_quiet): an exposure would name it to its home, which only the firm's own roll does (te_pa_pr_quiet_roll).
 te_pa_pr_cm_roll = {
 	if = {
-		limit = { var:te_pa_c$N$_cm_s ?= 1 }
+		limit = {
+			var:te_pa_c$N$_cm_s ?= 1
+			NOT = { te_pa_cn_is_quiet = { N = $N$ } }
+		}
 		scope:te_pa_cn_host = {
 			set_variable = { name = te_pa_pr_inq_on value = 0 }
 			if = {
@@ -1360,17 +1486,21 @@ te_pa_pr_cm_exposed = {
 }
 
 # Country scope, the host's Inquire button on a foreign concession here (te_pa_ab_inquire_sgui, scope:te_pa_ab_row).
-# A year's inquiry into it (159, the host's ledger), and at once a roll on any secret money of its at work.
+# A year's inquiry into it (159, the host's ledger), and at once a roll on any secret money of its at work. Only on the
+# concession the row names, read again at the click (Task 9's te_pa_ab_row_stands).
 te_pa_cmd_inquire = {
 	save_scope_as = te_pa_pr_inq_host
-	scope:te_pa_ab_row ?= {
-		var:te_pa_ab_state ?= {
-			if = {
-				limit = { scope:te_pa_ab_row = { var:te_pa_ab_n ?= 1 } }
-				te_pa_pr_inquire = { N = 1 }
-			}
-			else = {
-				te_pa_pr_inquire = { N = 2 }
+	if = {
+		limit = { te_pa_ab_row_stands = yes }
+		scope:te_pa_ab_row = {
+			var:te_pa_ab_state ?= {
+				if = {
+					limit = { scope:te_pa_ab_row = { var:te_pa_ab_n ?= 1 } }
+					te_pa_pr_inquire = { N = 1 }
+				}
+				else = {
+					te_pa_pr_inquire = { N = 2 }
+				}
 			}
 		}
 	}
@@ -1390,7 +1520,14 @@ te_pa_pr_inquire = {
 		set_variable = { name = te_pa_c$N$_inq value = te_pa_pr_inquiry_until }
 		save_scope_as = te_pa_l_target
 		scope:te_pa_cn_host = {
-			te_pa_ledger_add = { VERB = 159 KNOWN = 1 }
+			# Into a concession kept quietly (Task 9's te_pa_cn_is_quiet) the line names no firm: the ledger is public.
+			if = {
+				limit = { scope:te_pa_cn_state = { te_pa_cn_is_quiet = { N = $N$ } } }
+				te_pa_ledger_add = { VERB = 159 KNOWN = 0 }
+			}
+			else = {
+				te_pa_ledger_add = { VERB = 159 KNOWN = 1 }
+			}
 			if = {
 				limit = { exists = scope:te_pa_l_new }
 				scope:te_pa_l_new = { set_variable = { name = te_pa_l_country value = scope:te_pa_home } }
@@ -1457,8 +1594,9 @@ te_pa_pr_row_copy = {
 # ---------------------------------------------------------------------------
 
 # Country scope, the home (scope:te_pa_fm_firm, scope:te_pa_fm_state, scope:te_pa_fm_host, scope:te_pa_fm_home, and
-# scope:te_pa_fm_prot for a protector's countdown). KIND 5 a petition for protection, 6 a protector's countdown. Each
-# is marked for the countdown's months (te_pa_fm_mark_one); one walk of the countries, at a declaration.
+# scope:te_pa_fm_prot for a protector's countdown). KIND 5 a petition for protection, 6 a protector's countdown, 7 a
+# host's declared expulsion (Task 9's te_pa_ex_declare, from the home's scope). Each is marked for the countdown's
+# months (te_pa_fm_mark_one); one walk of the countries, at a declaration.
 te_pa_fm_mark_all = {
 	clear_saved_scope = te_pa_fm_region
 	clear_saved_scope = te_pa_fm_third
@@ -1495,7 +1633,8 @@ te_pa_fm_mark_all = {
 	}
 }
 
-# Country scope: the mark, and a player told.
+# Country scope: the mark, and a player told; for an expulsion (kind 7) not the host that declared it, nor the home,
+# whose notice is Task 9's te_pa_expel_declared with the host's reason.
 te_pa_fm_mark_one = {
 	set_variable = { name = te_pa_fm_months value = te_pa_fm_countdown }
 	set_variable = { name = te_pa_fm_kind value = $KIND$ }
@@ -1508,7 +1647,10 @@ te_pa_fm_mark_one = {
 		set_variable = { name = te_pa_fm_prot value = scope:te_pa_fm_prot }
 	}
 	if = {
-		limit = { is_ai = no }
+		limit = {
+			is_ai = no
+			NOT = { te_pa_fm_untold = yes }
+		}
 		post_notification = te_pa_foreign_move
 	}
 }
@@ -1650,6 +1792,7 @@ te_pa_protect_teardown = {
 		limit = { has_variable = te_pa_pp_months }
 		te_pa_pp_clear = yes
 	}
+	te_pa_pq_drop_seek = yes
 	te_pa_pq_clear = yes
 	te_pa_fm_clear = yes
 	te_pa_drop = { VAR = te_pa_pr_marked }
@@ -1674,6 +1817,7 @@ te_pa_protect_clear = {
 	te_pa_drop = { VAR = te_pa_pr_defy_n }
 	te_pa_drop = { VAR = te_pa_pr_quiet_state }
 	te_pa_drop = { VAR = te_pa_pr_quiet_n }
+	te_pa_drop = { VAR = te_pa_pr_quiet_since }
 	te_pa_drop = { VAR = te_pa_case_defy }
 	te_pa_drop = { VAR = te_pa_pr_again }
 	te_pa_drop = { VAR = te_pa_ld_bold }

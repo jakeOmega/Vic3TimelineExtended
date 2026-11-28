@@ -48,9 +48,11 @@ te_pa_act = {
 		limit = { var:te_pa_goal ?= 2 }
 		te_pa_act_market = yes
 	}
-	# Task 9 (te_pa_abroad_effects.txt): Security of Its Assets Abroad's answers at its most troubled concession.
+	# Task 9 (te_pa_abroad_effects.txt): Security of Its Assets Abroad's answers at its most troubled concession, whose
+	# slot te_pa_cn_answerable reads again as this firm's (scope:te_pa_cn_firm).
 	else_if = {
 		limit = { var:te_pa_goal ?= 3 }
+		save_scope_as = te_pa_cn_firm
 		te_pa_act_abroad = yes
 	}
 	else_if = {

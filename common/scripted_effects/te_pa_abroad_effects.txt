@@ -30,7 +30,8 @@
 # On the home country's colony state in a frontier concession's state region: te_pa_st_post_type, _str, _q (its
 # trading post); the global list te_pa_post_states indexes them.
 # On the firm (company variables, written by its quarter; unset while it holds none): te_pa_cn_n (its concessions),
-#   te_pa_cn_paid_n (those it still pays for), te_pa_cn_yield (their strengths over 100: its Funds), te_pa_cn_top (the
+#   te_pa_cn_shown_n (those its home sees: all but one kept quietly, Task 10; its row's count), te_pa_cn_paid_n (those
+#   it still pays for), te_pa_cn_yield (their strengths over 100: its Funds), te_pa_cn_top (the
 #   strongest), te_pa_cn_press (Security of Its Assets Abroad's pressure), te_pa_cn_worst (the state of the most
 #   troubled), te_pa_cn_worst_n (its slot), te_pa_cn_worst_trouble, te_pa_cn_rivals (rivalries) and the list
 #   te_pa_cn_rival_firms (te_pa_rival_firm reads it), te_pa_cn_again (no new look before this month).
@@ -119,8 +120,11 @@ te_pa_cn_site_try = {
 }
 
 # State scope, the pick (scope:te_pa_cn_firm, scope:te_pa_home). The concession opens in the first free slot; the state
-# joins the index; both ledgers see it, sized by what it cost.
+# joins the index; both ledgers see it, sized by what it cost. The index is rebuilt first if it is missing (the rule
+# back on after the teardown cleared it): otherwise this would make it anew with one state, and the older concessions,
+# no longer found by their firms' quarters or the other walks, would decay unwritten.
 te_pa_cn_open = {
+	te_pa_cn_index_check = yes
 	save_scope_as = te_pa_cn_state
 	owner = { save_scope_as = te_pa_cn_host }
 	if = {
@@ -144,6 +148,11 @@ te_pa_cn_open = {
 			set_variable = { name = te_pa_cn_n value = 0 }
 		}
 		change_variable = { name = te_pa_cn_n add = 1 }
+		if = {
+			limit = { NOT = { has_variable = te_pa_cn_shown_n } }
+			set_variable = { name = te_pa_cn_shown_n value = 0 }
+		}
+		change_variable = { name = te_pa_cn_shown_n add = 1 }
 		# Its row shows the new one before its first quarter.
 		if = {
 			limit = { NOT = { has_variable = te_pa_cn_worst } }
@@ -162,8 +171,10 @@ te_pa_cn_open = {
 }
 
 # State scope. Slot N's record, new (§ 7.1: strength from te_pa_cn_start; its home its protector; Standing with the host
-# from 50; what it cost counts as spent on it, for a rivalry). Probe 3's check arms on the first.
+# from 50; what it cost counts as spent on it, for a rivalry), from a clean slot: no mark of an earlier concession
+# there (a bribe's or hired men's month, an expulsion, a pledge) carries over. Probe 3's check arms on the first.
 te_pa_cn_write_new = {
+	te_pa_cn_slot_drop = { N = $N$ }
 	set_variable = { name = te_pa_c$N$_firm value = scope:te_pa_cn_firm }
 	set_variable = { name = te_pa_c$N$_home value = scope:te_pa_home }
 	set_variable = { name = te_pa_c$N$_protector value = scope:te_pa_home }
@@ -190,6 +201,8 @@ te_pa_cn_write_new = {
 # kind protection: at Trouble 60 or a declared expulsion), then hired force for a forceful executive (and for anyone
 # but a pacifist once a bribe is working or can't be paid), else bribes, else "a friendlier government" (§ 8.6, Task
 # 10): secret campaign money in the host for its side least hostile to foreign property (te_pa_protect_effects.txt).
+# Each reads te_pa_cn_answerable, which reads the worst concession's slot again as this firm's (scope:te_pa_cn_firm,
+# which te_pa_act saves before it calls this list).
 te_pa_act_abroad = {
 	if = {
 		limit = { te_pa_can_declare_protection = yes }
@@ -379,6 +392,9 @@ te_pa_cn_worst_log = {
 # decentralized nation (which keeps none a player reads), the host's. Each line's target is the state; te_pa_l_country
 # names the other country: scope:te_pa_cn_log_vs when the caller saved it (a rival's home), else the host on the home's
 # line and the home on the host's. te_pa_cn_log_size, a state variable the caller set, is the size (cleared here).
+# A slot kept quietly (te_pa_cn_is_quiet: Task 10's Stay quietly, unexposed) writes nothing in its home's ledger
+# (te_pa_cn_log_home), and its host's line has its author unknown: every ledger is public (National Info), and the
+# secret is the home government's. Its exposure clears the mark before it writes its own lines.
 te_pa_cn_log_both = {
 	te_pa_cn_log_home = { N = $N$ VERB = $VERB$ KNOWN = $KNOWN$ }
 	clear_saved_scope = te_pa_cn_log_host
@@ -397,7 +413,13 @@ te_pa_cn_log_both = {
 			save_scope_value_as = { name = te_pa_l_size value = var:te_pa_cn_log_size }
 		}
 		owner = {
-			te_pa_ledger_add = { VERB = $VERB$ KNOWN = $KNOWN$ }
+			if = {
+				limit = { scope:te_pa_cn_log_state = { te_pa_cn_is_quiet = { N = $N$ } } }
+				te_pa_ledger_add = { VERB = $VERB$ KNOWN = 0 }
+			}
+			else = {
+				te_pa_ledger_add = { VERB = $VERB$ KNOWN = $KNOWN$ }
+			}
 			if = {
 				limit = { exists = scope:te_pa_l_new }
 				scope:te_pa_l_new = {
@@ -430,11 +452,15 @@ te_pa_cn_note_why = {
 	}
 }
 
-# State scope. VERB about slot N's firm in its home's ledger only.
+# State scope. VERB about slot N's firm in its home's ledger only; none while the slot is kept quietly (its home
+# believes it closed).
 te_pa_cn_log_home = {
 	save_scope_as = te_pa_cn_log_state
 	if = {
-		limit = { has_variable = te_pa_c$N$_home }
+		limit = {
+			has_variable = te_pa_c$N$_home
+			NOT = { te_pa_cn_is_quiet = { N = $N$ } }
+		}
 		var:te_pa_c$N$_firm ?= { save_scope_as = te_pa_l_actor }
 		save_scope_as = te_pa_l_target
 		if = {
@@ -475,6 +501,7 @@ te_pa_abroad_firm_quarter = {
 		save_scope_as = te_pa_cn_firm
 		te_pa_cn_index_check = yes
 		set_variable = { name = te_pa_cn_n value = 0 }
+		set_variable = { name = te_pa_cn_shown_n value = 0 }
 		set_variable = { name = te_pa_cn_paid_n value = 0 }
 		set_variable = { name = te_pa_cn_yield value = 0 }
 		set_variable = { name = te_pa_cn_press value = 0 }
@@ -601,7 +628,7 @@ te_pa_cn_slot_quarter = {
 		set_variable = { name = te_pa_cn_w_str value = te_pa_cn_str_after_wear }
 		set_variable = { name = te_pa_cn_w_stand value = te_pa_cn_stand_after_quarter }
 		set_variable = { name = te_pa_cn_w_spent value = te_pa_cn_spent_after_quarter }
-		te_pa_cn_involve = yes
+		te_pa_cn_involve = { N = $N$ }
 		te_pa_cn_save = { N = $N$ }
 		if = {
 			limit = { var:te_pa_c$N$_str <= 0 }
@@ -609,8 +636,13 @@ te_pa_cn_slot_quarter = {
 		}
 		else = {
 			te_pa_cn_tally = { N = $N$ }
+			# A frontier concession kept quietly speeds no colony of its home's: its trading post would name the firm on
+			# the home's own state (te_pa_post_<type>), so it lapses as a closed one's does.
 			if = {
-				limit = { var:te_pa_cn_w_kind ?= 2 }
+				limit = {
+					var:te_pa_cn_w_kind ?= 2
+					NOT = { te_pa_cn_is_quiet = { N = $N$ } }
+				}
 				te_pa_cn_post_write = { N = $N$ }
 			}
 		}
@@ -681,7 +713,11 @@ te_pa_cn_w_copy = {
 	}
 }
 
-# State scope, the slot loaded (scope:te_pa_cn_firm, scope:te_pa_cn_state). Its firm's tallies for the quarter.
+# State scope, the slot loaded (scope:te_pa_cn_firm, scope:te_pa_cn_state). Its firm's tallies for the quarter. A slot
+# kept quietly (te_pa_cn_is_quiet) counts only in the firm's own reckoning: te_pa_cn_n (its cap of two, its quarter's
+# walk, its clear at a disband), its yield and its upkeep's count; not in what its home sees on the firm's row
+# (te_pa_cn_shown_n, the strongest, the most troubled) nor in what its turn answers (the most troubled, the goal's
+# pressure), so nothing at home names it and the firm takes no routine answer for it.
 te_pa_cn_tally = {
 	save_scope_as = te_pa_cn_tally_state
 	set_variable = { name = te_pa_cn_tally_press value = te_pa_cn_press_value }
@@ -698,18 +734,22 @@ te_pa_cn_tally = {
 			change_variable = { name = te_pa_cn_paid_n add = 1 }
 		}
 		if = {
-			limit = { scope:te_pa_cn_tally_state.var:te_pa_c$N$_str > var:te_pa_cn_top }
-			set_variable = { name = te_pa_cn_top value = scope:te_pa_cn_tally_state.var:te_pa_c$N$_str }
-		}
-		if = {
-			limit = { scope:te_pa_cn_tally_state.var:te_pa_cn_tally_press > var:te_pa_cn_press }
-			set_variable = { name = te_pa_cn_press value = scope:te_pa_cn_tally_state.var:te_pa_cn_tally_press }
-		}
-		if = {
-			limit = { scope:te_pa_cn_tally_state.var:te_pa_c$N$_trouble > var:te_pa_cn_worst_trouble }
-			set_variable = { name = te_pa_cn_worst_trouble value = scope:te_pa_cn_tally_state.var:te_pa_c$N$_trouble }
-			set_variable = { name = te_pa_cn_worst value = scope:te_pa_cn_tally_state }
-			set_variable = { name = te_pa_cn_worst_n value = $N$ }
+			limit = { NOT = { scope:te_pa_cn_tally_state = { te_pa_cn_is_quiet = { N = $N$ } } } }
+			change_variable = { name = te_pa_cn_shown_n add = 1 }
+			if = {
+				limit = { scope:te_pa_cn_tally_state.var:te_pa_c$N$_str > var:te_pa_cn_top }
+				set_variable = { name = te_pa_cn_top value = scope:te_pa_cn_tally_state.var:te_pa_c$N$_str }
+			}
+			if = {
+				limit = { scope:te_pa_cn_tally_state.var:te_pa_cn_tally_press > var:te_pa_cn_press }
+				set_variable = { name = te_pa_cn_press value = scope:te_pa_cn_tally_state.var:te_pa_cn_tally_press }
+			}
+			if = {
+				limit = { scope:te_pa_cn_tally_state.var:te_pa_c$N$_trouble > var:te_pa_cn_worst_trouble }
+				set_variable = { name = te_pa_cn_worst_trouble value = scope:te_pa_cn_tally_state.var:te_pa_c$N$_trouble }
+				set_variable = { name = te_pa_cn_worst value = scope:te_pa_cn_tally_state }
+				set_variable = { name = te_pa_cn_worst_n value = $N$ }
+			}
 		}
 	}
 	remove_variable = te_pa_cn_tally_press
@@ -719,11 +759,16 @@ te_pa_cn_tally = {
 # State scope, the slot loaded (scope:te_pa_home). Involvement in the state's strategic region by its strength (§ 7.1:
 # "Each quarter a concession adds Involvement in its strategic region in proportion to its strength, through
 # add_involvement"), up to the concession's own cap; the total it added stays on the slot for Task 10's Forbid.
-# Probe 1's check reads the home's interest tier there before and after (te_pa_debug_inv).
+# Probe 1's check reads the home's interest tier there before and after (te_pa_debug_inv). Slot N kept quietly adds
+# none: its home took back what it built when it ordered it out (te_pa_pr_take_back), and an add now would have no
+# source the home could see (§ 12.2 rule 1).
 te_pa_cn_involve = {
 	set_variable = { name = te_pa_cn_w_add value = te_pa_cn_inv_quarter_value }
 	if = {
-		limit = { var:te_pa_cn_w_add > 0 }
+		limit = {
+			var:te_pa_cn_w_add > 0
+			NOT = { te_pa_cn_is_quiet = { N = $N$ } }
+		}
 		clear_saved_scope = te_pa_cn_region
 		region ?= { save_scope_as = te_pa_cn_region }
 		if = {
@@ -827,6 +872,7 @@ te_pa_cn_close = {
 # Company scope. A firm with no concession left: its tallies go.
 te_pa_cn_drop_firm = {
 	te_pa_drop = { VAR = te_pa_cn_n }
+	te_pa_drop = { VAR = te_pa_cn_shown_n }
 	te_pa_drop = { VAR = te_pa_cn_paid_n }
 	te_pa_drop = { VAR = te_pa_cn_yield }
 	te_pa_drop = { VAR = te_pa_cn_press }
@@ -850,16 +896,22 @@ te_pa_cn_drop_firm = {
 # Each side counts the rivalry in its Trouble and its firm's rivals; the stronger by what it spent, its Standing with
 # the host and its home's interest tier takes te_pa_cn_rival_take strength from the weaker each quarter, both homes'
 # ledgers say so when it begins (123) and when the weaker is driven out (124, 125), and relations between the homes
-# fall a little each year it lasts. Only the stronger side acts, so a pair is resolved once a quarter.
+# fall a little each year it lasts. Only the stronger side acts, so a pair is resolved once a quarter. A slot kept
+# quietly (te_pa_cn_is_quiet) lies low: it contests no one and no one contests it (te_pa_cn_is_rival_slot), so no
+# home's ledger or relations name it.
 te_pa_cn_rivalry = {
 	set_variable = { name = te_pa_cn_w_rival_on value = 0 }
 	clear_saved_scope = te_pa_cn_rival_state
 	if = {
-		limit = { te_pa_cn_is_rival_slot = { M = $M$ } }
+		limit = {
+			NOT = { te_pa_cn_is_quiet = { N = $N$ } }
+			te_pa_cn_is_rival_slot = { M = $M$ }
+		}
 		save_scope_as = te_pa_cn_rival_state
 		set_variable = { name = te_pa_cn_rslot value = $M$ }
 	}
-	else = {
+	else_if = {
+		limit = { NOT = { te_pa_cn_is_quiet = { N = $N$ } } }
 		state_region = {
 			random_scope_state = {
 				limit = {
@@ -980,14 +1032,15 @@ te_pa_cn_rival_win = {
 		}
 		scope:te_pa_home = { save_scope_as = te_pa_cn_log_vs }
 		scope:te_pa_cn_rival_state = {
-			# Task 10: a pledged concession driven out is a loss its home must redress (te_pa_pr_lost).
+			# Task 10: a pledged concession driven out is a loss its home must redress (te_pa_pr_lost), against the
+			# country whose firm drove it out (the winner's home).
 			if = {
 				limit = { var:te_pa_cn_rslot ?= 1 }
-				te_pa_pr_lost = { N = 1 }
+				te_pa_pr_lost = { N = 1 CAUSE = scope:te_pa_home }
 				te_pa_cn_close = { N = 1 VERB = 124 }
 			}
 			else = {
-				te_pa_pr_lost = { N = 2 }
+				te_pa_pr_lost = { N = 2 CAUSE = scope:te_pa_home }
 				te_pa_cn_close = { N = 2 VERB = 124 }
 			}
 		}
@@ -1153,7 +1206,10 @@ te_pa_cn_slot_drop = {
 # slot's te_pa_c<N>_expel (§ 7.4: "or when the host declares an expulsion").
 
 # State scope, the concession's state, slot N (WHY its reason code). Declared: the host's countdown, the slot's mark,
-# both ledgers (130), the home's player told.
+# both ledgers (130), the home's player told, and, as a declared move abroad (§ 12.2 rule 3, kind 7), those it
+# concerns marked: the home, the host, and the allies and rivals of either with an interest in the region
+# (te_pa_fm_mark_all, Task 10's). A slot kept quietly (te_pa_cn_is_quiet) is expelled as a concession no government
+# answers for: its lines name no author (te_pa_cn_log_both), and no country is told.
 te_pa_ex_declare = {
 	save_scope_as = te_pa_ex_decl_state
 	clear_saved_scope = te_pa_ex_decl_firm
@@ -1176,24 +1232,42 @@ te_pa_ex_declare = {
 	}
 	set_variable = { name = te_pa_c$N$_expel value = 1 }
 	te_pa_cn_log_both = { N = $N$ VERB = 130 KNOWN = 1 }
-	var:te_pa_c$N$_firm ?= { save_scope_as = te_pa_note_firm }
-	save_scope_as = te_pa_note_state
-	var:te_pa_c$N$_home ?= {
-		if = {
-			limit = { is_ai = no }
-			post_notification = te_pa_expel_declared
+	if = {
+		limit = {
+			NOT = { te_pa_cn_is_quiet = { N = $N$ } }
+			exists = scope:te_pa_ex_decl_firm
+			exists = scope:te_pa_ex_decl_home
+		}
+		scope:te_pa_ex_decl_firm = { save_scope_as = te_pa_note_firm }
+		save_scope_as = te_pa_note_state
+		scope:te_pa_ex_decl_home = {
+			if = {
+				limit = { is_ai = no }
+				post_notification = te_pa_expel_declared
+			}
+		}
+		clear_saved_scope = te_pa_fm_prot
+		scope:te_pa_ex_decl_firm = { save_scope_as = te_pa_fm_firm }
+		save_scope_as = te_pa_fm_state
+		owner = { save_scope_as = te_pa_fm_host }
+		scope:te_pa_ex_decl_home = {
+			save_scope_as = te_pa_fm_home
+			te_pa_fm_mark_all = { KIND = 7 }
+			te_pa_fm_mark_one = { KIND = 7 }
 		}
 	}
 }
 
-# Country scope, each month (te_pa_monthly). The countdown: a concession that has closed or changed slot in the meantime
-# lapses quietly; at 0 the end.
+# Country scope, each month (te_pa_monthly). The countdown: a concession that has closed or changed slot in the meantime,
+# or whose state the host no longer owns (ceded, conquered), lapses quietly, at no cost: no line, no relations, and no
+# year's wait before the host may declare again (it decided nothing); at 0 the end.
 te_pa_ex_monthly = {
 	if = {
 		limit = { has_variable = te_pa_ex_months }
 		if = {
 			limit = { te_pa_ex_target_stands = no }
 			te_pa_ex_clear = yes
+			te_pa_drop = { VAR = te_pa_ex_again }
 		}
 		else = {
 			change_variable = { name = te_pa_ex_months add = -1 }
@@ -1206,13 +1280,32 @@ te_pa_ex_monthly = {
 }
 
 # Country scope. The end: the move's variables are cleared first (staged as scope:te_pa_ex_ev_state, _firm, _home and
-# te_pa_ex_ev_n for the answer), then a player gets te_pa.120, an AI host answers by its lean, re-read now.
+# te_pa_ex_ev_n for the answer, with what expelling it costs in relations, te_pa_ex_ev_rel, which the expulsion and
+# te_pa.120's tooltip both read, and te_pa_ex_ev_quiet 1 for a concession kept quietly), then a player gets te_pa.120,
+# an AI host answers by its lean, re-read now.
 te_pa_ex_end = {
 	var:te_pa_ex_state = { save_scope_as = te_pa_ex_ev_state }
 	var:te_pa_ex_home ?= { save_scope_as = te_pa_ex_ev_home }
 	var:te_pa_ex_firm ?= { save_scope_as = te_pa_ex_ev_firm }
 	set_variable = { name = te_pa_ex_ev_n value = var:te_pa_ex_n }
 	set_variable = { name = te_pa_ex_ev_why value = var:te_pa_ex_why }
+	set_variable = { name = te_pa_ex_ev_rel value = te_pa_pr_ex_relations_value }
+	set_variable = { name = te_pa_ex_ev_quiet value = 0 }
+	if = {
+		limit = {
+			OR = {
+				AND = {
+					var:te_pa_ex_ev_n ?= 1
+					scope:te_pa_ex_ev_state = { te_pa_cn_is_quiet = { N = 1 } }
+				}
+				AND = {
+					var:te_pa_ex_ev_n ?= 2
+					scope:te_pa_ex_ev_state = { te_pa_cn_is_quiet = { N = 2 } }
+				}
+			}
+		}
+		set_variable = { name = te_pa_ex_ev_quiet value = 1 }
+	}
 	te_pa_ex_clear = yes
 	if = {
 		limit = { is_ai = no }
@@ -1257,8 +1350,10 @@ te_pa_ex_lean_now_write = {
 	te_pa_cn_unload = yes
 }
 
-# Country scope (the host; scope:te_pa_ex_ev_state, _home, te_pa_ex_ev_n, te_pa_ex_ev_why). The concession is expelled:
-# it closes (131, the reason on the host's line), relations with its home fall (§ 7.3).
+# Country scope (the host; scope:te_pa_ex_ev_state, _home, te_pa_ex_ev_n, te_pa_ex_ev_why, te_pa_ex_ev_rel). The
+# concession is expelled: it closes (131, the reason on the host's line), relations with its home fall (§ 7.3) by the
+# figure staged at the end (Task 10's te_pa_pr_ex_relations_value: half after an exposure of the firm's campaign money
+# there, § 8.6; none for a concession kept quietly).
 te_pa_ex_expel = {
 	save_scope_as = te_pa_ex_host_now
 	if = {
@@ -1266,26 +1361,27 @@ te_pa_ex_expel = {
 		scope:te_pa_ex_ev_state = {
 			set_variable = { name = te_pa_cn_log_why value = scope:te_pa_ex_host_now.var:te_pa_ex_ev_why }
 		}
-		# Task 10: a pledged concession expelled is a loss its home must redress (te_pa_pr_lost).
+		# Task 10: a pledged concession expelled is a loss its home must redress (te_pa_pr_lost), against this host.
 		if = {
 			limit = { var:te_pa_ex_ev_n ?= 1 }
 			scope:te_pa_ex_ev_state = {
-				te_pa_pr_lost = { N = 1 }
+				te_pa_pr_lost = { N = 1 CAUSE = scope:te_pa_ex_host_now }
 				te_pa_cn_close = { N = 1 VERB = 131 }
 			}
 		}
 		else = {
 			scope:te_pa_ex_ev_state = {
-				te_pa_pr_lost = { N = 2 }
+				te_pa_pr_lost = { N = 2 CAUSE = scope:te_pa_ex_host_now }
 				te_pa_cn_close = { N = 2 VERB = 131 }
 			}
 		}
 		scope:te_pa_ex_ev_state = { te_pa_drop = { VAR = te_pa_cn_log_why } }
 		if = {
-			limit = { exists = scope:te_pa_ex_ev_home }
-			# Task 10: at half after an exposure of the firm's campaign money there (§ 8.6); the slot's mark outlasts
-			# its close until the state pulse clears it.
-			change_relations = { country = scope:te_pa_ex_ev_home value = te_pa_pr_ex_relations_value }
+			limit = {
+				exists = scope:te_pa_ex_ev_home
+				te_pa_ex_ev_rel_value < 0
+			}
+			change_relations = { country = scope:te_pa_ex_ev_home value = te_pa_ex_ev_rel_value }
 		}
 	}
 	te_pa_ex_ev_clear = yes
@@ -1327,6 +1423,8 @@ te_pa_ex_clear = {
 te_pa_ex_ev_clear = {
 	te_pa_drop = { VAR = te_pa_ex_ev_n }
 	te_pa_drop = { VAR = te_pa_ex_ev_why }
+	te_pa_drop = { VAR = te_pa_ex_ev_rel }
+	te_pa_drop = { VAR = te_pa_ex_ev_quiet }
 }
 
 # Country scope, an AI host's quarter (te_pa_quarter): the foreign concession on its soil it leans hardest to expel
@@ -1426,10 +1524,14 @@ te_pa_ex_declare_ai = {
 }
 
 # Country scope, the Abroad section's Expel button (te_pa_ab_expel_sgui, scope:te_pa_ab_row the concession's row). A
-# player host declares; its reason on the line is its own (0).
+# player host declares; its reason on the line is its own (0). Only on the concession the row names, read again at the
+# click (te_pa_ab_row_stands): a row is a quarter old at most, and its slot may hold another firm's by now.
 te_pa_cmd_expel = {
 	if = {
-		limit = { exists = scope:te_pa_ab_row }
+		limit = {
+			exists = scope:te_pa_ab_row
+			te_pa_ab_row_stands = yes
+		}
 		scope:te_pa_ab_row = {
 			if = {
 				limit = { var:te_pa_ab_n ?= 1 }
@@ -1449,8 +1551,8 @@ te_pa_cmd_expel = {
 
 # Its rows, rebuilt each quarter (te_pa_quarter) and after a player's Expel: te_pa_ab_here, the foreign firms'
 # concessions in this country, and te_pa_ab_out, this country's firms' concessions abroad, by host (each host's in turn).
-# Each row (a container: te_pa_ab_state, _n, _firm, _home, _host, _prot, _str, _trouble, _kind, _rival, _force,
-# _expel) copies one slot. Secrecy (§ 4.6): no row says who paid a bribe; the section counts the bribes taken in this
+# Each row (a container: te_pa_ab_state, _n, _firm, _home, _host, _prot, _str, _trouble, _kind, _type, _quiet, _rival,
+# _force, _expel) copies one slot. Secrecy (§ 4.6): no row says who paid a bribe; the section counts the bribes taken in this
 # country with their author unknown (te_pa_ab_bribes), as the ledger does.
 te_pa_ab_refresh = {
 	save_scope_as = te_pa_ab_home
@@ -1544,6 +1646,15 @@ te_pa_ab_row_make = {
 			te_pa_ab_copy = { N = $N$ FROM = str TO = te_pa_ab_str }
 			te_pa_ab_copy = { N = $N$ FROM = trouble TO = te_pa_ab_trouble }
 			te_pa_ab_copy = { N = $N$ FROM = kind TO = te_pa_ab_kind }
+			# The firm's type with its home name the concession for a click's re-reading (te_pa_ab_row_stands).
+			te_pa_ab_copy = { N = $N$ FROM = type TO = te_pa_ab_type }
+			# Task 10: kept quietly (te_pa_cn_is_quiet), the row names no firm and no home ("a foreign firm"): the
+			# section is public (National Info), and the secret is the home government's.
+			set_variable = { name = te_pa_ab_quiet value = 0 }
+			if = {
+				limit = { scope:te_pa_ab_row_state = { te_pa_cn_is_quiet = { N = $N$ } } }
+				set_variable = { name = te_pa_ab_quiet value = 1 }
+			}
 			set_variable = { name = te_pa_ab_host value = scope:te_pa_ab_row_state.owner }
 			set_variable = { name = te_pa_ab_rival value = 0 }
 			if = {
@@ -1709,9 +1820,10 @@ te_pa_cn_nationalize_close = {
 			var:te_pa_c$N$_str > 0
 			NOT = { var:te_pa_c$N$_home ?= scope:te_pa_cn_nat_host }
 		}
-		# Task 10 (§ 7.6): its firm petitions for protection, or, pledged, its home must redress the loss.
+		# Task 10 (§ 7.6): its firm petitions for protection, or, pledged, its home must redress the loss against the
+		# country nationalizing it.
 		te_pa_pr_nat_petition = { N = $N$ }
-		te_pa_pr_lost = { N = $N$ }
+		te_pa_pr_lost = { N = $N$ CAUSE = scope:te_pa_cn_nat_host }
 		te_pa_cn_close = { N = $N$ VERB = 133 }
 	}
 }

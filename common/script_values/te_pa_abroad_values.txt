@@ -536,6 +536,9 @@ te_pa_ex_again_until = {
 	add = te_pa_ex_gap_months
 }
 
+# The size of te_pa_ex_relations, for the Expel button's tooltip.
+te_pa_ex_relations_size = { value = te_pa_ex_relations multiply = -1 }
+
 te_pa_ex_months_left = {
 	value = 0
 	if = { limit = { has_variable = te_pa_ex_months } value = var:te_pa_ex_months }

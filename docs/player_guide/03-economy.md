@@ -1136,12 +1136,15 @@ the colonization lens. A Favored firm's petition left to its countdown is
 backed, and the event and the alert say so.
 
 **A pledge lost.** If a concession you pledged to protect is expelled,
-nationalized or driven out by a rival, you have two years to act. An event
-offers to press a play against the host at once (for investment rights, an
-open market, or a protectorate over an unrecognized country), with the infamy
-you earn halved for two years; starting your own play or war against the host
-in time also keeps your word. If you do neither, your prestige suffers for five
-years, and every firm grows bolder toward you and loses 5 Connections.
+nationalized or driven out by a rival, you have two years to act against the
+country that took it: the host, or the rival firm's country. An event offers to
+press a play against it at once (for investment rights, an open market, or a
+protectorate over an unrecognized country), with the infamy you earn halved for
+two years; the option is unavailable while you or that country are committed to
+another play. Starting your own play or war against it in time also keeps your
+word. If you do neither, your prestige suffers for five years, and every firm
+grows bolder toward you and loses 5 Connections. A second pledged concession
+lost within those two years shares the same deadline.
 
 **Boldness.** A forbidden firm's answer follows its Boldness, 0 to 100, which
 its detail in the tab shows: higher with a bold executive, Grievance, a large

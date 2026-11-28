@@ -1693,14 +1693,33 @@ te_pa_ledger_ex_why = {
 }
 
 # Task 10 (§ 12.2 rule 3): the move abroad the shown country is told of (its te_pa_fm_kind), for the top-bar alert
-# te_pa_move_abroad and the notice te_pa_foreign_move: a firm's petition for protection, or its turn to a protector,
-# by what the shown country is to it (the protector asked, the home that answers, or a country concerned).
+# te_pa_move_abroad and the notice te_pa_foreign_move: a firm's petition for protection, its turn to a protector, or a
+# host's declared expulsion (Task 9's te_pa_ex_declare), by what the shown country is to it (the protector asked, the
+# home that answers, the host that declared, or a country concerned).
 te_pa_fm_kind_now = {
 	type = country
 	random_valid = no
 	text = {
 		trigger = { var:te_pa_fm_kind ?= 5 }
 		localization_key = te_pa_fm_text_5
+	}
+	text = {
+		trigger = {
+			var:te_pa_fm_kind ?= 7
+			var:te_pa_fm_home ?= this
+		}
+		localization_key = te_pa_fm_text_7_home
+	}
+	text = {
+		trigger = {
+			var:te_pa_fm_kind ?= 7
+			var:te_pa_fm_state ?= { owner ?= prev }
+		}
+		localization_key = te_pa_fm_text_7_host
+	}
+	text = {
+		trigger = { var:te_pa_fm_kind ?= 7 }
+		localization_key = te_pa_fm_text_7
 	}
 	text = {
 		trigger = {

@@ -22,6 +22,23 @@ te_pa_cn_slot_of = {
 	}
 }
 
+# Slot N is kept open against its government's orders in secret (Task 10's Stay quietly, § 7.5 rung 2), not yet
+# exposed. The secret is the home government's: while it holds, the slot is out of everything the home reads (its
+# firm's tallies and row, the map's "ours", the home's Abroad rows and ledger, the Involvement it adds) and out of
+# what other countries read by name (the host's Abroad rows and ledger lines, written with the author unknown); its
+# firm takes no routine answer for it (bribes, hired force, campaign money, a petition) and it takes no part in a
+# rivalry. The one test every site reads; the exposure (te_pa_pr_quiet_exposed) ends it.
+te_pa_cn_is_quiet = {
+	var:te_pa_c$N$_quiet ?= 1
+}
+
+# Slot N holds scope:te_pa_cn_firm's concession, standing, and not kept quietly: one its firm may answer for.
+te_pa_cn_slot_live = {
+	te_pa_cn_slot_of = { N = $N$ }
+	var:te_pa_c$N$_str > 0
+	NOT = { te_pa_cn_is_quiet = { N = $N$ } }
+}
+
 # Either slot holds scope:te_pa_cn_firm's concession.
 te_pa_cn_holds_firm = {
 	OR = {
@@ -38,12 +55,14 @@ te_pa_cn_free_slot = {
 	}
 }
 
-# Slot M holds a concession of another home than scope:te_pa_home: a rival (§ 7.2).
+# Slot M holds a concession of another home than scope:te_pa_home: a rival (§ 7.2). One kept quietly lies low and is
+# no one's rival.
 te_pa_cn_is_rival_slot = {
 	has_variable = te_pa_c$M$_str
 	var:te_pa_c$M$_str > 0
 	has_variable = te_pa_c$M$_home
 	NOT = { var:te_pa_c$M$_home ?= scope:te_pa_home }
+	NOT = { te_pa_cn_is_quiet = { N = $M$ } }
 }
 
 # Either slot holds a rival of scope:te_pa_home.
@@ -172,7 +191,9 @@ te_pa_can_open_concession = {
 }
 
 # Security of Its Assets Abroad has a concession to answer for: its most troubled (te_pa_cn_worst, slot
-# te_pa_cn_worst_n, written by the quarter) still holds its slot.
+# te_pa_cn_worst_n, written by the quarter) still holds its slot. The quarter's record can be months old by the turn
+# (the concession expelled, driven out or nationalized meanwhile, another firm opened in the slot), so the slot is read
+# again: it still holds this firm (scope:te_pa_cn_firm, saved by te_pa_act_abroad), standing and not kept quietly.
 te_pa_cn_answerable = {
 	var:te_pa_goal ?= 3
 	owner = { te_pa_private_ownership_ended = no }
@@ -180,6 +201,24 @@ te_pa_cn_answerable = {
 	var:te_pa_cn_worst ?= {
 		exists = owner
 		NOT = { owner = scope:te_pa_home }
+	}
+	te_pa_cn_worst_stands = yes
+}
+
+# Company scope (scope:te_pa_cn_firm this firm, scope:te_pa_home its country). Slot te_pa_cn_worst_n of te_pa_cn_worst
+# is still this firm's live concession.
+te_pa_cn_worst_stands = {
+	exists = scope:te_pa_cn_firm
+	this = scope:te_pa_cn_firm
+	OR = {
+		AND = {
+			var:te_pa_cn_worst_n ?= 1
+			var:te_pa_cn_worst ?= { te_pa_cn_slot_live = { N = 1 } }
+		}
+		AND = {
+			var:te_pa_cn_worst_n ?= 2
+			var:te_pa_cn_worst ?= { te_pa_cn_slot_live = { N = 2 } }
+		}
 	}
 }
 
@@ -241,7 +280,8 @@ te_pa_ex_slot_open = {
 }
 
 # The Abroad section's Expel button (te_pa_ab_expel_sgui; scope:te_pa_ab_row a foreign concession's row): the row is a
-# concession in this country, still standing, and the country may declare.
+# concession in this country, still standing as the row names it (te_pa_ab_row_stands: a row is rebuilt only each
+# quarter, so the click reads the state), and the country may declare.
 te_pa_ab_can_expel_row = {
 	custom_tooltip = {
 		text = te_pa_ab_expel_ours_tt
@@ -253,18 +293,58 @@ te_pa_ab_can_expel_row = {
 		}
 	}
 	custom_tooltip = {
+		text = te_pa_ab_row_stands_tt
+		te_pa_ab_row_stands = yes
+	}
+	custom_tooltip = {
 		text = te_pa_ab_expel_open_tt
 		te_pa_ex_slot_open = yes
 	}
 }
 
+# Any scope, scope:te_pa_ab_row an Abroad row. The concession the row names still stands in its slot: slot te_pa_ab_n of
+# te_pa_ab_state holds a concession of the row's home and firm type (the firm's identity whether or not a state variable
+# holds a company: a country establishes a company type once, te_pa_cn_slot_of's fallback), strength above 0. A
+# concession closed since the row was made, or another firm's in its slot, fails it.
+te_pa_ab_row_stands = {
+	scope:te_pa_ab_row ?= {
+		has_variable = te_pa_ab_type
+		var:te_pa_ab_home ?= { save_temporary_scope_as = te_pa_ab_row_home_t }
+		var:te_pa_ab_state ?= {
+			OR = {
+				AND = {
+					scope:te_pa_ab_row = { var:te_pa_ab_n ?= 1 }
+					te_pa_ab_slot_is_row = { N = 1 }
+				}
+				AND = {
+					scope:te_pa_ab_row = { var:te_pa_ab_n ?= 2 }
+					te_pa_ab_slot_is_row = { N = 2 }
+				}
+			}
+		}
+	}
+}
+
+# State scope (scope:te_pa_ab_row, its home as scope:te_pa_ab_row_home_t): slot N is the row's concession.
+te_pa_ab_slot_is_row = {
+	has_variable = te_pa_c$N$_str
+	var:te_pa_c$N$_str > 0
+	var:te_pa_c$N$_home ?= scope:te_pa_ab_row_home_t
+	has_variable = te_pa_c$N$_type
+	var:te_pa_c$N$_type >= scope:te_pa_ab_row.var:te_pa_ab_type
+	var:te_pa_c$N$_type <= scope:te_pa_ab_row.var:te_pa_ab_type
+}
+
 # Country scope, the host with an expulsion under way. Its concession still stands where it was declared: the slot at
-# te_pa_ex_state still holds a concession marked for it.
+# te_pa_ex_state still holds a concession marked for it, in a state the host still owns (one ceded meanwhile ends the
+# expulsion: te_pa_ex_monthly lapses it).
 te_pa_ex_target_stands = {
+	save_temporary_scope_as = te_pa_ex_host_t
 	OR = {
 		AND = {
 			var:te_pa_ex_n ?= 1
 			var:te_pa_ex_state ?= {
+				owner ?= scope:te_pa_ex_host_t
 				var:te_pa_c1_expel ?= 1
 				has_variable = te_pa_c1_str
 				var:te_pa_c1_str > 0
@@ -273,6 +353,7 @@ te_pa_ex_target_stands = {
 		AND = {
 			var:te_pa_ex_n ?= 2
 			var:te_pa_ex_state ?= {
+				owner ?= scope:te_pa_ex_host_t
 				var:te_pa_c2_expel ?= 1
 				has_variable = te_pa_c2_str
 				var:te_pa_c2_str > 0
@@ -282,10 +363,12 @@ te_pa_ex_target_stands = {
 }
 
 # Country scope, the host answering (scope:te_pa_ex_ev_state, te_pa_ex_ev_n, scope:te_pa_ex_ev_home). The concession it
-# declared against still stands there, of the same home.
+# declared against still stands there, of the same home, in a state it still owns.
 te_pa_ex_ev_stands = {
 	exists = scope:te_pa_ex_ev_state
 	exists = scope:te_pa_ex_ev_home
+	save_temporary_scope_as = te_pa_ex_host_t
+	scope:te_pa_ex_ev_state = { owner ?= scope:te_pa_ex_host_t }
 	OR = {
 		AND = {
 			var:te_pa_ex_ev_n ?= 1
@@ -317,5 +400,5 @@ te_pa_ab_out_of = {
 	var:te_pa_c$N$_home ?= scope:te_pa_ab_home
 	NOT = { owner ?= scope:te_pa_ab_home }
 	# Task 10: one kept open against its government's orders in secret (Stay quietly) shows nowhere under its home.
-	NOT = { var:te_pa_c$N$_quiet ?= 1 }
+	NOT = { te_pa_cn_is_quiet = { N = $N$ } }
 }

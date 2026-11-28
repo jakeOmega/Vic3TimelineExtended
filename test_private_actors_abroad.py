@@ -15,7 +15,10 @@ What is pinned here:
 - the expulsion is a countdown of its own whose variables clear before its end event fires, and its event checks the rule;
 - the ledger's codes sit in Task 9's block, every self-check has its play-test row;
 - the Map Room's Concessions map is registered as the Map Room expects (selector, gate, group, paint, hover, colors);
-- the Abroad section's layout: its lists, its rows, the Expel button for the own country only.
+- the Abroad section's layout: its lists, its rows, the Expel button for the own country only;
+- review D's fixes (ReviewDTest): a concession kept quietly is out of everything its home reads, an answer and an
+  Abroad row's buttons read the slot again, the index is rebuilt before an opening writes it, an expulsion ends with
+  the host's hold on the state, its figure is staged for the tooltip, and it is a move abroad others see.
 
 Run: .venv/bin/python -m pytest test_private_actors_abroad.py -q
 """
@@ -285,7 +288,7 @@ class GoalsTest(unittest.TestCase):
 
     def test_the_answers_are_goal_3s_list(self):
         act = block(text("common/scripted_effects/te_pa_trust_effects.txt"), "te_pa_act")
-        self.assertRegex(act, r"var:te_pa_goal \?= 3 \}\s*te_pa_act_abroad = yes")
+        self.assertRegex(act, r"var:te_pa_goal \?= 3 \}\s*save_scope_as = te_pa_cn_firm\s*te_pa_act_abroad = yes")
         lst = block(text(EFFECTS), "te_pa_act_abroad")
         self.assertLess(lst.index("te_pa_can_hire_force"), lst.index("te_pa_can_bribe"))
         # a forceful executive hires force first; a pacifist never does
@@ -369,8 +372,10 @@ class ExpelTest(unittest.TestCase):
         self.assertIn("event_image", event)
 
     def test_expelling_costs_relations_and_one_at_a_time(self):
-        self.assertIn("change_relations = { country = scope:te_pa_ex_ev_home value = te_pa_pr_ex_relations_value }",
+        # the figure staged at the end, which te_pa.120's tooltip reads too (review D, finding 10)
+        self.assertIn("change_relations = { country = scope:te_pa_ex_ev_home value = te_pa_ex_ev_rel_value }",
                       block(text(EFFECTS), "te_pa_ex_expel"))
+        self.assertIn("te_pa_ex_ev_rel value = te_pa_pr_ex_relations_value", block(text(EFFECTS), "te_pa_ex_end"))
         # Task 10: te_pa_ex_relations, halved within a year of an exposure of the firm's campaign money (§ 8.6)
         rel = block(text("common/script_values/te_pa_protect_values.txt"), "te_pa_pr_ex_relations_value")
         self.assertIn("value = te_pa_ex_relations", rel)
@@ -477,6 +482,154 @@ class AbroadSectionTest(unittest.TestCase):
     def test_the_help_page(self):
         body = gui_type(self.gui, "te_private_actors_help_body")
         self.assertLess(body.index("te_pa_how_abroad"), body.index("te_pa_how_rule"))
+
+
+class ReviewDTest(unittest.TestCase):
+    """The fixes of review D (docs/superpowers/plans/2026-11-28-private-actors.md, Tasks 9 and 10), each pinned where
+    it lives."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.fx = text(EFFECTS)
+        cls.tr = text(TRIGGERS)
+        cls.protect = text("common/scripted_effects/te_pa_protect_effects.txt")
+        cls.misc = text("localization/english/te_miscellaneous_l_english.yml")
+        cls.events_loc = text("localization/english/te_events_l_english.yml")
+
+    def loc(self, source, key):
+        m = re.search(r"^ " + re.escape(key) + r':0 "(.*)"$', source, re.M)
+        self.assertTrue(m, key)
+        return m.group(1)
+
+    # Ruling 1 (and review E, finding 3): Stay quietly is secret from the home government too.
+    def test_one_trigger_reads_the_quiet_mark(self):
+        self.assertIn("var:te_pa_c$N$_quiet ?= 1", block(self.tr, "te_pa_cn_is_quiet"))
+        reads = []
+        for folder in ("common/scripted_effects", "common/scripted_triggers", "common/script_values",
+                       "common/customizable_localization", "events"):
+            for path in (ROOT / folder).glob("*.txt"):
+                for line in path.read_text(encoding="utf-8-sig").splitlines():
+                    if re.search(r"var:te_pa_c(\$N\$|\$M\$|1|2)_quiet\b", line):
+                        reads.append((path.name, line.strip()))
+        self.assertEqual(reads, [("te_pa_abroad_triggers.txt", "var:te_pa_c$N$_quiet ?= 1")])
+
+    def test_the_home_sees_nothing_of_it(self):
+        tally = block(self.fx, "te_pa_cn_tally")
+        hidden = tally.index("NOT = { scope:te_pa_cn_tally_state = { te_pa_cn_is_quiet = { N = $N$ } } }")
+        # the firm's own reckoning counts it; what its row shows and what its turn answers do not
+        self.assertLess(tally.index("te_pa_cn_n add = 1"), hidden)
+        for shown in ("te_pa_cn_shown_n add = 1", "name = te_pa_cn_top", "name = te_pa_cn_press",
+                      "name = te_pa_cn_worst value"):
+            self.assertGreater(tally.index(shown), hidden, shown)
+        sync = block(text("common/scripted_effects/te_pa_core_effects.txt"), "te_pa_row_sync")
+        self.assertIn("FROM = te_pa_cn_shown_n TO = te_pa_r_cn_n", sync)
+        self.assertIn("te_pa_cn_shown_n add = 1", block(self.fx, "te_pa_cn_open"))
+        self.assertIn("NOT = { te_pa_cn_is_quiet = { N = $N$ } }",
+                      block(text("common/scripted_triggers/te_journal_map_triggers.txt"), "te_jmap_pa_ours_slot"))
+        self.assertIn("NOT = { te_pa_cn_is_quiet = { N = $N$ } }", block(self.fx, "te_pa_cn_involve"))
+        self.assertIn("te_pa_cn_involve = { N = $N$ }", block(self.fx, "te_pa_cn_slot_quarter"))
+        self.assertIn("NOT = { te_pa_cn_is_quiet = { N = $N$ } }", block(self.tr, "te_pa_ab_out_of"))
+
+    def test_its_lines_name_no_firm_at_home(self):
+        home = block(self.fx, "te_pa_cn_log_home")
+        self.assertIn("NOT = { te_pa_cn_is_quiet = { N = $N$ } }", home)
+        both = block(self.fx, "te_pa_cn_log_both")
+        self.assertRegex(both, r"te_pa_cn_is_quiet = \{ N = \$N\$ \} \} \}\s*te_pa_ledger_add = \{ VERB = \$VERB\$ "
+                               r"KNOWN = 0 \}")
+        # Stay quietly writes no line; its exposure clears the mark first, then writes 143 at home and closes (144)
+        self.assertNotIn("VERB", block(self.protect, "te_pa_ld_quiet"))
+        out = block(self.protect, "te_pa_pr_quiet_out")
+        order = [out.index(k) for k in ("te_pa_drop = { VAR = te_pa_c$N$_quiet }", "VERB = 143 KNOWN = 1",
+                                         "te_pa_l_month value", "VERB = 144")]
+        self.assertEqual(order, sorted(order))
+
+    def test_it_takes_no_routine_answer_and_no_rival(self):
+        live = block(self.tr, "te_pa_cn_slot_live")
+        self.assertIn("NOT = { te_pa_cn_is_quiet = { N = $N$ } }", live)
+        self.assertIn("NOT = { te_pa_cn_is_quiet = { N = $M$ } }", block(self.tr, "te_pa_cn_is_rival_slot"))
+        rivalry = block(self.fx, "te_pa_cn_rivalry")
+        self.assertEqual(rivalry.count("NOT = { te_pa_cn_is_quiet = { N = $N$ } }"), 2)
+        # an expulsion of one names it to no one: no notice, no mark, no relations
+        declare = block(self.fx, "te_pa_ex_declare")
+        guard = declare.index("NOT = { te_pa_cn_is_quiet = { N = $N$ } }")
+        self.assertLess(guard, declare.index("post_notification = te_pa_expel_declared"))
+        self.assertLess(guard, declare.index("te_pa_fm_mark_all = { KIND = 7 }"))
+        rel = block(text("common/script_values/te_pa_protect_values.txt"), "te_pa_pr_ex_relations_value")
+        self.assertIn("te_pa_cn_is_quiet = { N = 1 }", rel)
+        self.assertIn("te_pa.120.d_quiet", block(text(EVENTS), "te_pa.120"))
+
+    def test_the_hosts_rows_name_neither_firm_nor_home(self):
+        row = block(self.fx, "te_pa_ab_row_make")
+        self.assertIn("te_pa_cn_is_quiet = { N = $N$ }", row)
+        self.assertIn("name = te_pa_ab_quiet value = 1", row)
+        for key in ("te_pa_ab_here_row", "te_pa_ab_row_tt"):
+            self.assertIn("GetVariableValue('te_pa_ab_quiet')", self.loc(self.misc, key))
+        for key in ("te_pa_ab_here_row_quiet", "te_pa_ab_row_quiet_tt", "te_pa_ab_expel_quiet_line"):
+            body = self.loc(self.misc, key)
+            for field in ("te_pa_ab_firm", "te_pa_ab_home", "te_pa_ab_prot"):
+                self.assertNotIn(field, body, key)
+
+    # Ruling 3: the index after the rule comes back.
+    def test_an_opening_rebuilds_a_missing_index_first(self):
+        body = block(self.fx, "te_pa_cn_open")
+        self.assertLess(body.index("te_pa_cn_index_check = yes"), body.index("add_to_global_variable_list"))
+
+    # Ruling 6 (and review E, finding 5): a stale worst concession, a stale row.
+    def test_an_answer_reads_the_slot_again(self):
+        self.assertIn("te_pa_cn_worst_stands = yes", block(self.tr, "te_pa_cn_answerable"))
+        stands = block(self.tr, "te_pa_cn_worst_stands")
+        self.assertIn("this = scope:te_pa_cn_firm", stands)
+        self.assertIn("te_pa_cn_slot_live = { N = 1 }", stands)
+        self.assertIn("te_pa_cn_slot_of = { N = $N$ }", block(self.tr, "te_pa_cn_slot_live"))
+        act = block(text("common/scripted_effects/te_pa_trust_effects.txt"), "te_pa_act")
+        self.assertRegex(act, r"var:te_pa_goal \?= 3 \}\s*save_scope_as = te_pa_cn_firm\s*te_pa_act_abroad = yes")
+        # a new record starts clean: no hired men or bribe of an earlier concession there carries over
+        new = block(self.fx, "te_pa_cn_write_new")
+        self.assertLess(new.index("te_pa_cn_slot_drop = { N = $N$ }"), new.index("set_variable"))
+
+    def test_expel_and_inquire_act_on_the_row_they_show(self):
+        self.assertIn("te_pa_ab_row_stands = yes", block(self.tr, "te_pa_ab_can_expel_row"))
+        self.assertIn("te_pa_ab_row_stands = yes",
+                      block(text("common/scripted_triggers/te_pa_protect_triggers.txt"), "te_pa_ab_can_inquire_row"))
+        self.assertIn("te_pa_ab_row_stands = yes", block(self.fx, "te_pa_cmd_expel"))
+        self.assertIn("te_pa_ab_row_stands = yes", block(self.protect, "te_pa_cmd_inquire"))
+        is_row = block(self.tr, "te_pa_ab_slot_is_row")
+        for part in ("var:te_pa_c$N$_str > 0", "var:te_pa_c$N$_home ?= scope:te_pa_ab_row_home_t",
+                     "var:te_pa_c$N$_type >= scope:te_pa_ab_row.var:te_pa_ab_type"):
+            self.assertIn(part, is_row)
+        self.assertIn("FROM = type TO = te_pa_ab_type", block(self.fx, "te_pa_ab_row_make"))
+
+    # Ruling 7: an expulsion when the state changes hands.
+    def test_an_expulsion_ends_with_the_hosts_hold_on_the_state(self):
+        for name in ("te_pa_ex_target_stands", "te_pa_ex_ev_stands"):
+            body = block(self.tr, name)
+            self.assertIn("save_temporary_scope_as = te_pa_ex_host_t", body)
+            self.assertIn("owner ?= scope:te_pa_ex_host_t", body)
+        monthly = block(self.fx, "te_pa_ex_monthly")
+        self.assertRegex(monthly, r"te_pa_ex_target_stands = no \}\s*te_pa_ex_clear = yes\s*"
+                                  r"te_pa_drop = \{ VAR = te_pa_ex_again \}")
+
+    # Ruling 10: te_pa.120's figure.
+    def test_the_expulsions_tooltip_shows_the_staged_size(self):
+        tt = self.loc(self.events_loc, "te_pa.120.a.tt")
+        self.assertIn("ScriptValue('te_pa_ex_ev_rel_size')", tt)
+        self.assertNotIn("'te_pa_ex_relations'", self.misc + self.events_loc)
+        self.assertIn("multiply = -1", block(text("common/script_values/te_pa_protect_values.txt"),
+                                            "te_pa_ex_ev_rel_size"))
+        self.assertIn("te_pa.120.a.tt_free", block(text(EVENTS), "te_pa.120"))
+
+    # Ruling 11: § 12.2 rule 3 for Expel.
+    def test_an_expulsion_is_a_move_abroad_others_see(self):
+        declare = block(self.fx, "te_pa_ex_declare")
+        self.assertIn("te_pa_fm_mark_all = { KIND = 7 }", declare)
+        self.assertIn("te_pa_fm_mark_one = { KIND = 7 }", declare)
+        custom = text("common/customizable_localization/te_pa_custom_loc.txt")
+        kinds = block(custom, "te_pa_fm_kind_now")
+        for key in ("te_pa_fm_text_7_home", "te_pa_fm_text_7_host", "te_pa_fm_text_7"):
+            self.assertIn(f"localization_key = {key}", kinds)
+            self.loc(self.misc, key)
+        # the host and the home have their own notice: the mark gives them the alert only
+        self.assertIn("NOT = { te_pa_fm_untold = yes }", block(self.protect, "te_pa_fm_mark_one"))
 
 
 if __name__ == "__main__":

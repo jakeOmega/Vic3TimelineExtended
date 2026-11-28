@@ -563,9 +563,13 @@ python3 scripts/analysis/ai_probe_report.py report <run folder>/fixture_debug.lo
     men guard it" in the row's hover); one time in five an incident: the home country gains infamy with the host as
     the incident's victim (read the diplomacy panel) and both ledgers say whose men they were.
 128. **Expel (a player host).** On a foreign concession in our state the Abroad section's Expel button declares the
-    expulsion: both ledgers, the home's player notified, and six months later `te_pa.120`: carry it out (the concession
-    closes, relations with its home −20, the ledger's line "is expelled from <state>") or let it stay. The button is
-    grayed, with its reason, while another expulsion runs or for a year after one.
+    expulsion: both ledgers, the home's player notified, any country with an interest in the region allied with or
+    rival to either side sees the yellow "A Move Abroad" alert, and six months later `te_pa.120`: carry it out (the
+    concession closes, relations with its home −20, the tooltip saying "fall by 20", or 10 within a year of an exposure
+    of the firm's campaign money there; the ledger's line "is expelled from <state>") or let it stay. The button is
+    grayed, with its reason, while another expulsion runs, for a year after one, and once the row's concession has
+    closed or another firm holds its slot (the row is a quarter old at most). Cede the state within the six months:
+    the expulsion ends with no line, no relations lost and no year's wait.
 129. **Expel (an AI host).** An AI host with a troubled foreign concession, a law against foreign property, poor relations
     or a firm of its own pressing declares one, and after six months expels it if it still leans to, the reason on the
     line ("over the Trouble there", "under a law against foreign property"…). Judge how often: rare is right.
@@ -577,7 +581,8 @@ python3 scripts/analysis/ai_probe_report.py report <run folder>/fixture_debug.lo
     its concessions' strength with its other holdings.
 132. **The Abroad section.** Foreign concessions here, then ours abroad by host, each with its strength, Trouble and
     protector; the hover says what it yields. In another country's tab (National Info) the same lists read for that
-    country and the Expel button doesn't show.
+    country and the Expel button doesn't show. A concession its firm keeps quietly (item 142) reads "A foreign firm" in
+    its host's list, naming no firm and no home.
 133. **The map.** The Map Room's Economy group shows Concessions while the rule is on: our firms' concessions blue,
     foreign ones in our states vermilion, other countries' violet, and at home our states with a firm's seat, town,
     laboratory or foundation green; the hover names the firm, its country, its strength and Trouble. Seats and
@@ -616,26 +621,35 @@ python3 scripts/analysis/ai_probe_report.py report <run folder>/fixture_debug.lo
 141. **Forbid, and Comply.** Connections −30 and Grievance +1 on the row, the executive's interest group −2 approval,
     relations with the host +10. Most firms comply: the concession closes ("gives up its concession … as its
     government ordered") and our Involvement in the region falls by what it had built (see `involvement_taken_back`).
-142. **Stay quietly.** A firm with Boldness 30 or more may keep the concession open at half strength in secret: our
-    ledger "Author unknown: a firm keeps its concession in <state> open against its government's orders", and our
-    Abroad section no longer lists it while the host's still does. Exposed at the firm's yearly roll: relations with
-    the host −10, the line gets its author, and the concession closes.
+142. **Stay quietly.** A firm with Boldness 30 or more may keep the concession open at half strength in secret from us:
+    from the firm's next quarter nothing of ours names it, as if it had complied: no line in our ledger, no concession
+    on the firm's row, no blue on the Concessions map, nothing in our Abroad section, and our Involvement in the region
+    doesn't creep back. The host's Abroad section lists it as "A foreign firm", and its lines there read "Author
+    unknown". The firm bribes, hires men and petitions for it no more, and no rival contests it. The host may still
+    expel it: no notice to us, no relations lost. Exposed at the firm's yearly roll: relations with the host −10, our
+    ledger shows the line "keeps its concession in <state> open against its government's orders" (its hover dated
+    from the Forbid) and "is exposed … and gives it up", and the concession closes.
 143. **Defy openly.** A firm with Boldness 55 or more may defy us: the notice, both ledgers, "Defiant Firm Abroad" in
     our modifiers (authority cost), every firm's Boldness +5 on their rows, and Enforce the Order on the firm's row.
     The modifier goes the month the concession closes, by any road. Enforce the Order: a twelve-month case ("is taken
-    to court for defying …"); won, the concession closes and the firm's holdings halve; lost, "wins its case".
+    to court for defying …"); won, the concession closes and the firm's holdings halve; lost, "wins its case", and the
+    button is grayed for ten years ("It has not won a case against us in the last ten years" crossed out).
 144. **Seek a protector.** A firm with Boldness 75 or more, where a country with an interest in the region is not at
     war with us, not our rival and not on poor terms, may ask it to take the concession under its flag: three
     ledgers. A player candidate gets `te_pa.141`; declined, the firm defies us, keeps it quietly or complies as its
-    Boldness allows. Accepted, our "A Move Abroad" alert and the firm's detail line count six months down, then
+    Boldness allows. A candidate still deciding one firm's request is not asked for another's. Accepted, our "A Move Abroad" alert and the firm's detail line count six months down, then
     `te_pa.142`: Reverse ("Reversed Order Abroad" for two years), Compensate (the treasury pays the quoted sum, the
     firm's Grievance clears, the concession closes) or Let it go (the Abroad row's protector becomes the other
-    country, relations −20, and the region's Involvement it builds goes to the protector).
+    country, relations −20, and the region's Involvement it builds goes to the protector). On a frontier, Reverse's
+    tooltip names a claim, not a guarantee. An AI home compensates only when its treasury holds the sum.
 145. **A pledge lost.** A pledged concession expelled, driven out by a rival or nationalized: `te_pa.143` at once.
-    Press a play: a vanilla play against the host starts (see `play_from_script`), "Pressing a Pledge" (infamy −50%)
-    for two years, both players told who pressed for it and why. Wait: starting our own play or war within two years
-    keeps the word ("has its government move against …"). Otherwise, or Let it pass: "Broken Pledge Abroad" for five
-    years, every firm's Boldness +5 and Connections −5, the notice.
+    Press a play: a vanilla play against the country that took it (the host, or the rival firm's home) starts (see
+    `play_from_script`), "Pressing a Pledge" (infamy −50%) for two years, and the next month the ledger's "has its
+    government move against …" and both players told who pressed for it and why. While we or the taker are committed
+    to another play, Press is grayed with its reason. Wait: starting our own play or war within two years keeps the
+    word. Otherwise, or Let it pass: "Broken Pledge Abroad" for five years, every firm's Boldness +5 and Connections −5,
+    the notice. A second pledged concession lost meanwhile joins the redress: the one line says ", one of 2 pledged
+    concessions lost…". An AI home already at war with the taker keeps its word.
 146. **AI governments.** An AI government answers petitions for protection by its army against the host's, its
     infamy, its pacts with the host, its ruler's ideology and the firm's backers in government, the reason on the
     ledger line ("(the state's strength against the host)"…); it presses a play over a lost pledge, enforces against
