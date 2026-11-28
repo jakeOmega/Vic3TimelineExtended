@@ -91,8 +91,9 @@ te_pa_can_found_lab = {
 
 # Company scope, with scope:te_pa_firm the firm that looks for its rivals (its turn saves it). THIS is a rival firm of
 # it for espionage: a firm of another country of the same company type, or with the same main building type
-# (te_pa_g_type, te_pa_g_main, both written by te_pa_gen_assess at each firm's turn). The one definition: Task 9
-# widens it with the rivals at a concession (§ 7.2).
+# (te_pa_g_type, te_pa_g_main, both written by te_pa_gen_assess at each firm's turn), or (Task 9, § 7.2) a firm whose
+# concession contests one of the thief's in a state or a state region (te_pa_cn_rival_firms, the list each side's
+# quarter rebuilds: rivalry is mutual, so this firm's own list names the thief). The one definition.
 te_pa_rival_firm = {
 	has_variable = te_pa_init
 	has_variable = te_pa_g_type
@@ -106,6 +107,10 @@ te_pa_rival_firm = {
 			te_pa_v_g_main > 0
 			te_pa_v_g_main >= te_pa_ref_g_main
 			te_pa_v_g_main <= te_pa_ref_g_main
+		}
+		AND = {
+			has_variable_list = te_pa_cn_rival_firms
+			is_target_in_variable_list = { name = te_pa_cn_rival_firms target = scope:te_pa_firm }
 		}
 	}
 }

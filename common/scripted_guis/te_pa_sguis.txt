@@ -269,3 +269,20 @@ te_pa_sa_end_relief_sgui = {
 		te_pa_sa_cost = { SIZE = half }
 	}
 }
+
+# Concessions abroad (Task 9, § 7.3; te_pa_abroad_effects.txt): Expel, on a foreign firm's concession in the Abroad
+# section (the row's container as its saved scope, te_pa_ab_row), declares the host government's expulsion: six months
+# in the open, then te_pa.120. Its is_valid is the country's own soil and its one expulsion at a time.
+te_pa_ab_expel_sgui = {
+	scope = country
+	saved_scopes = { te_pa_ab_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_ab_can_expel_row = yes }
+	effect = {
+		custom_tooltip = {
+			text = te_pa_ab_expel_does_tt
+			te_pa_cmd_expel = yes
+		}
+	}
+}

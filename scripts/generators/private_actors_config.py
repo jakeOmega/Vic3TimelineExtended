@@ -96,6 +96,20 @@ NUMBERS = {
     # modifier from the state pulse). The one piece of the relief line the owner has not ruled on (§ 18 open 2): set
     # it to 0 and the generator writes the family empty, or drop it in te_pa_relief_state_monthly.
     "relief_lift": 0.1,
+    # Concessions abroad (Task 9, § 7.1): a concession at strength 100 in a weaker country raises the throughput of
+    # each of its firm type's building types in that one state (te_pa_concession_<type>, a state modifier from the
+    # state pulse, as the harsh town's; probe 12 is the same question), and a trading post on the frontier speeds a
+    # colony its home country grows in the same state region (te_pa_post_<type>, state_colony_growth_speed_mult on
+    # that colony's state). First guesses: the harsh town's throughput, and a quarter faster colony growth.
+    "concession_throughput": 0.1,
+    "post_colony_growth": 0.25,
+}
+
+# Concessions abroad (Task 9, § 7.1): a good whose main maker by gen_private_actors.goods_producers' rule (most of a
+# building's output value, then the earliest open) is not where a firm would look for it. Hardwood is a by-product of
+# the logging camp, which makes most of it, and the whole of the late synthetics plant's.
+INPUT_MAKER_OVERRIDES = {
+    "hardwood": "building_logging_camp",
 }
 
 # ---------------------------------------------------------------------------

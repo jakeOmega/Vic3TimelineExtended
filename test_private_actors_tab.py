@@ -191,7 +191,7 @@ class StructureTest(unittest.TestCase):
         content = _no_comments(body[body.index('block "te_pa_tab_layout"'):])
         self.assertEqual(re.findall(r"^\t+(te_pa_\w+_panel) = \{\}", content, re.M),
                          ["te_pa_overview_panel", "te_pa_roster_panel", "te_pa_politics_panel",
-                          "te_pa_ledger_panel"])
+                          "te_pa_abroad_panel", "te_pa_ledger_panel"])
         self.assertIn("GetVariableSystem.Set('te_popup', 'help_private_actors')", body)
         self.assertIn('blockoverride "tab_open_journal" {}', body)
         self.assertIn("te_window_private_actors_tab_sgui", body[body.index('blockoverride "tab_gate"'):])
@@ -199,10 +199,10 @@ class StructureTest(unittest.TestCase):
     def test_the_columns(self):
         columns = assert_wide_matches_narrow(self, "te_pa_wide_sections",
                                              layout=("te_pa_tab_body", "te_pa_tab_layout"))
-        # in the tab's order, the roster a column of its own and Politics above the ledger (Task 5a); none hides
-        # while the tab is open
+        # in the tab's order, the roster a column of its own, Politics (Task 5a) and Abroad (Task 9) above the ledger;
+        # none hides while the tab is open
         self.assertEqual(columns, [["te_pa_overview_panel"], ["te_pa_roster_panel"],
-                                   ["te_pa_politics_panel", "te_pa_ledger_panel"]])
+                                   ["te_pa_politics_panel", "te_pa_abroad_panel", "te_pa_ledger_panel"]])
         self.assertNotIn("_visible", _type_body(self.gui, "te_pa_wide_sections"))
 
     def test_the_registry(self):
@@ -374,7 +374,15 @@ class StructureTest(unittest.TestCase):
         # Task 6's readers the actions section calls (te_pa_row_arb_left, te_pa_workforce_values.txt)
         workforce = os.path.join(REPO, "common", "script_values", "te_pa_workforce_values.txt")
         values |= set(re.findall(r"(?m)^(te_pa_\w+) = ", _read(workforce)))
-        keys = {k for k in keys - values - {"te_pa_pol_view"} if not k.startswith("te_pa_pv_")}
+        # Task 9's Abroad section: its readers (te_pa_abroad_values.txt), its two lists and its rows' variables, and
+        # the Expel button's saved scope
+        abroad = os.path.join(REPO, "common", "script_values", "te_pa_abroad_values.txt")
+        values |= set(re.findall(r"(?m)^(te_pa_\w+) = ", _read(abroad)))
+        keys = {k for k in keys - values - {"te_pa_pol_view", "te_pa_ab_here", "te_pa_ab_out", "te_pa_ab_row"}
+                if not k.startswith(("te_pa_pv_", "te_pa_ab_state", "te_pa_ab_firm", "te_pa_ab_home", "te_pa_ab_host",
+                                     "te_pa_ab_prot", "te_pa_ab_str", "te_pa_ab_trouble", "te_pa_ab_kind",
+                                     "te_pa_ab_rival", "te_pa_ab_force", "te_pa_ab_expel", "te_pa_ab_n"))
+                or k in self.loc}
         self.assertGreater(len(keys), 60)
         for key in sorted(keys):
             with self.subTest(key=key):

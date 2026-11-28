@@ -130,6 +130,8 @@ class FrameTest(unittest.TestCase):
         clears = {
             "te_pa_move_close": "te_pa_move_clear = yes",
             "te_pa_case_verdict": "remove_variable = te_pa_case_end",
+            # Task 9: the host's expulsion, a countdown of its own (te_pa_abroad_effects.txt)
+            "te_pa_ex_end": "te_pa_ex_clear = yes",
         }
         fired = set()
         for rel in sorted((ROOT / "common/scripted_effects").glob("te_pa_*.txt")):

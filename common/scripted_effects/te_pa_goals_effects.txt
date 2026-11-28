@@ -11,12 +11,13 @@
 # names, by index; te_pa_reason_text names it, te_pa_custom_loc.txt):
 #   11 an input's price above base (val: the share above, good: the input)
 #   21 its output's price below base while the market imports it (val: the share below, good: the output)
-#   31 trouble at its concessions (Task 9)
+#   31 trouble at its concessions (val: the most troubled one's Trouble; Task 9)
 #   41 a law in force burdens it (val: the stance, law)        42 a law being enacted burdens it (val, law)
 #   43 a law being enacted favors it (val, law)                44 a law it could move to favors it (val, law)
 #   45 the trade policy in force burdens it (val: the burden)  46 the trade policy being enacted burdens it (val)
 #   47 it wants a tariff on its output (good)
-#   51 its share of the sector (val: the share)
+#   51 its share of the sector (val: the share)              52 a rival country's firm contests its concession
+#                                                                 (Task 9; val: its share)
 #   61 turmoil and radicals at its seat (val: their mean)      62 a labor law being enacted (val: the stance, law)
 #   63 vanilla's Strike entry                             64 its harsh company town (val: the pressure it adds)
 #   71 the technology gap (val: te_pa_g_tech_gap)
@@ -163,6 +164,7 @@ te_pa_reason_write = {
 	else_if = {
 		limit = { var:te_pa_goal ?= 3 }
 		set_variable = { name = te_pa_reason value = 31 }
+		set_variable = { name = te_pa_reason_val value = te_pa_v_cn_worst_trouble }
 	}
 	else_if = {
 		limit = { var:te_pa_goal ?= 4 }
@@ -172,6 +174,11 @@ te_pa_reason_write = {
 		limit = { var:te_pa_goal ?= 5 }
 		set_variable = { name = te_pa_reason value = 51 }
 		set_variable = { name = te_pa_reason_val value = te_pa_v_share }
+		# Task 9: its rival abroad, where it weighs more than its share at home.
+		if = {
+			limit = { te_pa_p_dom_rival > te_pa_p_dom_share }
+			set_variable = { name = te_pa_reason value = 52 }
+		}
 	}
 	else_if = {
 		limit = { var:te_pa_goal ?= 6 }

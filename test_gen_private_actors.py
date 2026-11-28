@@ -581,7 +581,9 @@ class AuditsTest(unittest.TestCase):
               "common/scripted_triggers/te_bulk_tariff_triggers.txt",
               # Task 7: the theft's search and the firm_research self-check the generated ladders call
               "common/scripted_effects/te_pa_tech_effects.txt",
-              "common/scripted_effects/te_pa_debug_effects.txt")
+              "common/scripted_effects/te_pa_debug_effects.txt",
+              # Task 9: the concession's site search the generated per-type search calls
+              "common/scripted_effects/te_pa_abroad_effects.txt")
 
     @classmethod
     def setUpClass(cls):

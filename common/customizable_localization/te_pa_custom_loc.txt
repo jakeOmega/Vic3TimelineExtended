@@ -383,6 +383,62 @@ te_pa_ledger_line = {
 		localization_key = te_pa_ledger_verb_109
 	}
 	text = {
+		trigger = { var:te_pa_l_verb ?= 120 }
+		localization_key = te_pa_ledger_verb_120
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 121 }
+		localization_key = te_pa_ledger_verb_121
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 123 }
+		localization_key = te_pa_ledger_verb_123
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 124 }
+		localization_key = te_pa_ledger_verb_124
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 125 }
+		localization_key = te_pa_ledger_verb_125
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 126 }
+		localization_key = te_pa_ledger_verb_126
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 127 }
+		localization_key = te_pa_ledger_verb_127
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 128 }
+		localization_key = te_pa_ledger_verb_128
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 129 }
+		localization_key = te_pa_ledger_verb_129
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 130 }
+		localization_key = te_pa_ledger_verb_130
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 131 }
+		localization_key = te_pa_ledger_verb_131
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 132 }
+		localization_key = te_pa_ledger_verb_132
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 133 }
+		localization_key = te_pa_ledger_verb_133
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 134 }
+		localization_key = te_pa_ledger_verb_134
+	}
+	text = {
 		localization_key = te_pa_ledger_verb_unknown
 	}
 }
@@ -435,6 +491,10 @@ te_pa_reason_text = {
 	text = {
 		trigger = { var:te_pa_r_reason ?= 51 }
 		localization_key = te_pa_reason_51
+	}
+	text = {
+		trigger = { var:te_pa_r_reason ?= 52 }
+		localization_key = te_pa_reason_52
 	}
 	text = {
 		trigger = { var:te_pa_r_reason ?= 61 }
@@ -1454,5 +1514,32 @@ te_pa_row_retrench = {
 	}
 	text = {
 		localization_key = te_pa_retrench_line_1
+	}
+}
+
+# Task 9: an expulsion's reason on its ledger line (te_pa_l_ex_why, te_pa_abroad_effects.txt's te_pa_ex_expel): 0 the
+# player host's own decision, 1 the Trouble at the concession, 2 a law hostile to foreign property, 3 relations with
+# its home, 4 a firm of the host's own pressing for it.
+te_pa_ledger_ex_why = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { var:te_pa_l_ex_why ?= 1 }
+		localization_key = te_pa_ex_why_1
+	}
+	text = {
+		trigger = { var:te_pa_l_ex_why ?= 2 }
+		localization_key = te_pa_ex_why_2
+	}
+	text = {
+		trigger = { var:te_pa_l_ex_why ?= 3 }
+		localization_key = te_pa_ex_why_3
+	}
+	text = {
+		trigger = { var:te_pa_l_ex_why ?= 4 }
+		localization_key = te_pa_ex_why_4
+	}
+	text = {
+		localization_key = te_pa_ex_why_0
 	}
 }

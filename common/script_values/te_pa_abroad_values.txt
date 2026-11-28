@@ -1,0 +1,607 @@
+﻿# Private Actors, concessions abroad: the numbers (docs/systems/mod_systems/private_actors.md § Abroad; spec §§ 7.1-7.3,
+# 7.6, 12.2; plan Task 9). Every number is a first guess. The effects are te_pa_abroad_effects.txt's, the triggers
+# te_pa_abroad_triggers.txt's. A concession lives on the state it sits in, in one of two slots (te_pa_c<N>_*); its
+# quarter loads a slot into the state's work variables (te_pa_cn_w_*) and saves it back, so one set of values serves
+# both slots (a script value takes no argument). State scope reads the work variables; company scope the firm.
+
+# ---------------------------------------------------------------------------
+# Readers: a record variable, 0 while unset
+# ---------------------------------------------------------------------------
+
+te_pa_v_cn_n = { value = 0 if = { limit = { has_variable = te_pa_cn_n } value = var:te_pa_cn_n } }
+te_pa_v_cn_press = { value = 0 if = { limit = { has_variable = te_pa_cn_press } value = var:te_pa_cn_press } }
+te_pa_v_cn_yield = { value = 0 if = { limit = { has_variable = te_pa_cn_yield } value = var:te_pa_cn_yield } }
+te_pa_v_cn_top = { value = 0 if = { limit = { has_variable = te_pa_cn_top } value = var:te_pa_cn_top } }
+te_pa_v_cn_worst_trouble = { value = 0 if = { limit = { has_variable = te_pa_cn_worst_trouble } value = var:te_pa_cn_worst_trouble } }
+te_pa_v_cn_rivals = { value = 0 if = { limit = { has_variable = te_pa_cn_rivals } value = var:te_pa_cn_rivals } }
+# State scope, the work variables.
+te_pa_v_cn_w_str = { value = 0 if = { limit = { has_variable = te_pa_cn_w_str } value = var:te_pa_cn_w_str } }
+te_pa_v_cn_w_trouble = { value = 0 if = { limit = { has_variable = te_pa_cn_w_trouble } value = var:te_pa_cn_w_trouble } }
+te_pa_v_cn_w_stand = { value = 50 if = { limit = { has_variable = te_pa_cn_w_stand } value = var:te_pa_cn_w_stand } }
+te_pa_v_cn_w_spent = { value = 0 if = { limit = { has_variable = te_pa_cn_w_spent } value = var:te_pa_cn_w_spent } }
+te_pa_v_cn_w_inv = { value = 0 if = { limit = { has_variable = te_pa_cn_w_inv } value = var:te_pa_cn_w_inv } }
+
+# ---------------------------------------------------------------------------
+# Opening (§ 7.1): the cost, by the soft caps
+# ---------------------------------------------------------------------------
+
+# A firm may hold this many concessions (two slots a state, any number of states: a bound on the walk).
+te_pa_cn_max_firm = 2
+# A firm that opened one (or found no site) looks again no sooner than this.
+te_pa_cn_again_months = 24
+# The base cost: a year of the firm's accrual, at least te_pa_cn_open_min pounds.
+te_pa_cn_open_years = 1
+te_pa_cn_open_min = 1000
+# "With funds to spare": it opens only with this many times the cost in hand.
+te_pa_cn_spare_factor = 1.5
+# The soft caps (§ 7.1): each doubles or halves; nothing forbids a site.
+te_pa_cn_cap_double = 2
+te_pa_cn_cap_half = 0.5
+# § 4.7: a Restrained firm's routine moves abroad cost it more; § 5.4: a boom opens concessions faster (cheaper).
+te_pa_cn_restrained_mult = 1.5
+te_pa_cn_boom_mult = 0.75
+
+# Company scope. The base cost, before the site's soft caps.
+te_pa_cn_open_base = {
+	value = te_pa_funds_year
+	multiply = te_pa_cn_open_years
+	min = te_pa_cn_open_min
+	if = { limit = { var:te_pa_posture ?= -1 } multiply = te_pa_cn_restrained_mult }
+	if = { limit = { owner = { te_pa_banking_boom = yes } } multiply = te_pa_cn_boom_mult }
+}
+
+# State scope, a candidate site (scope:te_pa_home the firm's home country). The soft caps' product: doubled for a home
+# with no interest tier in the region, for a host of equal or higher rank and for a host on poor terms with the home;
+# halved for an unrecognized host and for a subject or power-bloc partner of the home (§ 7.6: "a bloc partner is a
+# cheap host"). The tier is read as vanilla's colonial claim reads it, the state's region through prev.
+te_pa_cn_site_factor = {
+	value = 1
+	if = {
+		limit = {
+			scope:te_pa_home = {
+				NOT = {
+					has_strategic_region_interest_tier = {
+						strategic_region = prev.region
+						value >= 1
+					}
+				}
+			}
+		}
+		multiply = te_pa_cn_cap_double
+	}
+	if = {
+		limit = { owner = { country_rank >= scope:te_pa_home.country_rank } }
+		multiply = te_pa_cn_cap_double
+	}
+	if = {
+		limit = { owner = { scope:te_pa_home.relations:this <= relations_threshold:poor } }
+		multiply = te_pa_cn_cap_double
+	}
+	if = {
+		limit = { owner = { is_country_type = unrecognized } }
+		multiply = te_pa_cn_cap_half
+	}
+	if = {
+		limit = {
+			owner = {
+				OR = {
+					is_subject_of = scope:te_pa_home
+					is_in_same_power_bloc = scope:te_pa_home
+				}
+			}
+		}
+		multiply = te_pa_cn_cap_half
+	}
+}
+
+te_pa_cn_again_until = {
+	value = te_history_month_index
+	add = te_pa_cn_again_months
+}
+
+# State scope, a candidate site: the search's order, the cheapest first (the soft caps' product, inverted).
+te_pa_cn_site_order = {
+	value = 100
+	divide = te_pa_cn_site_factor
+}
+
+# Company scope, scope:te_pa_cn_pick the site found (te_pa_cn_search_sites). What opening it costs: the base times the
+# site's soft caps. Spent through te_pa_spend_funds.
+te_pa_cn_open_cost_value = {
+	value = te_pa_cn_open_base
+	if = {
+		limit = { exists = scope:te_pa_cn_pick }
+		scope:te_pa_cn_pick = { multiply = te_pa_cn_site_factor }
+	}
+}
+
+# Company scope. What it must hold to open there: the cost with funds to spare.
+te_pa_cn_open_need_value = {
+	value = te_pa_cn_open_cost_value
+	multiply = te_pa_cn_spare_factor
+}
+
+# Company scope. The least it must hold for the turn to look at all: the cheapest site's cost (every cap halving
+# twice) with funds to spare.
+te_pa_cn_spare_value = {
+	value = te_pa_cn_open_base
+	multiply = te_pa_cn_cap_half
+	multiply = te_pa_cn_cap_half
+	multiply = te_pa_cn_spare_factor
+}
+
+# ---------------------------------------------------------------------------
+# The quarter (§ 7.1): upkeep, strength, Standing with the host, Involvement, the yield
+# ---------------------------------------------------------------------------
+
+te_pa_cn_start = 10
+te_pa_cn_max = 100
+# Upkeep: a fifth of a year's accrual a year, at least £50 a quarter (as the foundation's).
+te_pa_cn_upkeep_years = 0.05
+te_pa_cn_upkeep_min = 50
+# Strength: 5 a year paid (§ 7.1), half again where the home country holds investment rights in the host (§ 7.6);
+# 5 a year lost unpaid.
+te_pa_cn_growth_quarter = 1.25
+te_pa_cn_rights_mult = 1.5
+te_pa_cn_decay_quarter = 1.25
+# Trouble above this wears the concession down, a twentieth of a point of strength a quarter for each point over.
+te_pa_cn_trouble_wear_line = 50
+te_pa_cn_trouble_wear_per = 0.05
+# Standing with the host, 0-100, from 50; drifts back a tenth of the way each quarter.
+te_pa_cn_stand_start = 50
+te_pa_cn_stand_anchor = 50
+te_pa_cn_stand_drift = 0.1
+# What it spent on the concession counts in a rivalry (§ 7.2), fading by a quarter each quarter.
+te_pa_cn_spent_keep = 0.75
+# Involvement (§ 7.1): each quarter strength times this, while the concession's own total is under strength times the
+# cap (probe 1: whether script-added Involvement stays, decays or caps; the cap keeps a stock that stays from growing
+# without end). At strength 100: 125 a quarter, to 3,000, a little above an investment-rights treaty's 2,000.
+te_pa_cn_inv_per_str = 1.25
+te_pa_cn_inv_cap_per_str = 30
+# The yield: a concession at strength 100 adds this share of a year's accrual to the firm's Funds (§ 7.1: "pays the
+# firm funds"), through te_pa_cn_funds_factor in te_pa_funds_year, as a cartel's rents do: a larger claim on the
+# home's pool, no money from nowhere.
+te_pa_cn_funds_full = 0.25
+
+# Company scope. A quarter's upkeep for the slot loaded on scope:te_pa_cn_state: nothing once retrenchment has cut it
+# (Task 8's hook: te_pa_retrench_cuts at te_pa_retrench_concession, and the slot marked unpaid).
+te_pa_cn_upkeep_value = {
+	value = te_pa_funds_year
+	multiply = te_pa_cn_upkeep_years
+	min = te_pa_cn_upkeep_min
+	if = { limit = { var:te_pa_posture ?= -1 } multiply = te_pa_cn_restrained_mult }
+	if = {
+		limit = {
+			te_pa_retrench_cuts = { STAGE = te_pa_retrench_concession }
+			scope:te_pa_cn_state = { var:te_pa_cn_w_unpaid ?= 1 }
+		}
+		value = 0
+	}
+}
+
+# State scope (scope:te_pa_cn_host, scope:te_pa_home saved). A paid quarter's growth.
+te_pa_cn_growth_value = {
+	value = te_pa_cn_growth_quarter
+	if = { limit = { te_pa_cn_rights = yes } multiply = te_pa_cn_rights_mult }
+}
+
+te_pa_cn_str_after_growth = {
+	value = te_pa_v_cn_w_str
+	add = te_pa_cn_growth_value
+	max = te_pa_cn_max
+}
+
+te_pa_cn_str_after_decay = {
+	value = te_pa_v_cn_w_str
+	subtract = te_pa_cn_decay_quarter
+	min = 0
+}
+
+# The wear of Trouble above its line.
+te_pa_cn_str_after_wear = {
+	value = te_pa_v_cn_w_trouble
+	subtract = te_pa_cn_trouble_wear_line
+	min = 0
+	multiply = te_pa_cn_trouble_wear_per
+	multiply = -1
+	add = te_pa_v_cn_w_str
+	min = 0
+}
+
+te_pa_cn_stand_after_quarter = {
+	value = te_pa_cn_stand_anchor
+	subtract = te_pa_v_cn_w_stand
+	multiply = te_pa_cn_stand_drift
+	add = te_pa_v_cn_w_stand
+	min = 0
+	max = 100
+}
+
+te_pa_cn_spent_after_quarter = {
+	value = te_pa_v_cn_w_spent
+	multiply = te_pa_cn_spent_keep
+}
+
+# State scope. This quarter's Involvement, 0 once the concession's own total has reached its cap.
+te_pa_cn_inv_quarter_value = {
+	value = te_pa_v_cn_w_str
+	multiply = te_pa_cn_inv_per_str
+	if = {
+		limit = { te_pa_v_cn_w_inv >= te_pa_cn_inv_cap_value }
+		value = 0
+	}
+}
+
+te_pa_cn_inv_cap_value = {
+	value = te_pa_v_cn_w_str
+	multiply = te_pa_cn_inv_cap_per_str
+}
+
+te_pa_cn_inv_after = {
+	value = te_pa_v_cn_w_inv
+	add = te_pa_cn_inv_quarter_value
+}
+
+# Company scope. The Funds a year's accrual gains from the firm's concessions: 1 plus a quarter of a year's for each
+# at full strength (te_pa_cn_yield, the sum of their strengths over 100, written by the quarter).
+te_pa_cn_funds_factor = {
+	value = te_pa_v_cn_yield
+	multiply = te_pa_cn_funds_full
+	add = 1
+}
+
+# State scope. The concession modifier's multiplier for the loaded slot: its strength over 100 in a weaker country
+# (kind 1), none on the frontier (kind 2, whose yield is the trading post: te_pa_cn_post_mult).
+te_pa_cn_mult_value = {
+	value = 0
+	if = {
+		limit = { var:te_pa_cn_w_kind ?= 1 }
+		value = te_pa_v_cn_w_str
+		divide = te_pa_cn_max
+	}
+}
+
+# State scope, the home country's colony state (te_pa_cn_post_write): the trading post's multiplier, its strength
+# over 100.
+te_pa_cn_post_mult = {
+	value = 0
+	if = {
+		limit = { has_variable = te_pa_st_post_str }
+		value = var:te_pa_st_post_str
+		divide = te_pa_cn_max
+	}
+}
+
+# A slot or a post not written for this many months has lost its firm (a company gone without on_company_disbanded,
+# or its home's pulse no longer reaching it) and decays by itself in the state pulse, this much a month.
+te_pa_cn_stale_months = 6
+te_pa_cn_stale_decay = 5
+
+# State scope. Slot 2's type, for the state pulse's one-type test.
+te_pa_cn_slot2_type = {
+	value = 0
+	if = { limit = { has_variable = te_pa_c2_type } value = var:te_pa_c2_type }
+}
+
+# State scope. Months since slot N's firm last wrote it.
+te_pa_cn_age_1 = {
+	value = te_history_month_index
+	if = { limit = { has_variable = te_pa_c1_q } subtract = var:te_pa_c1_q }
+}
+te_pa_cn_age_2 = {
+	value = te_history_month_index
+	if = { limit = { has_variable = te_pa_c2_q } subtract = var:te_pa_c2_q }
+}
+te_pa_cn_post_age = {
+	value = te_history_month_index
+	if = { limit = { has_variable = te_pa_st_post_q } subtract = var:te_pa_st_post_q }
+}
+
+# ---------------------------------------------------------------------------
+# Trouble (§ 7.3), 0-100, state scope with the slot loaded (scope:te_pa_cn_firm, scope:te_pa_cn_host, scope:te_pa_home)
+# ---------------------------------------------------------------------------
+
+# Turmoil and radicals in its state: their sum times 50, at most 40.
+te_pa_cn_t_unrest_scale = 50
+te_pa_cn_t_unrest_max = 40
+# A host law hostile to foreign property: an economic system without private ownership (Command Economy, Cooperative
+# Ownership), or a trade policy closed to foreigners (Isolationism, the Canton System, Sakoku).
+te_pa_cn_t_law_hostile = 30
+te_pa_cn_t_law_closed = 15
+# A host government hostile to the home: relations poor or worse.
+te_pa_cn_t_gov = 10
+# A rival concession (§ 7.2), a host firm with A Protected Market in its good pressing to expel the foreigners, and
+# native resistance in a decentralized nation.
+te_pa_cn_t_rival = 15
+te_pa_cn_t_host_firm = 15
+te_pa_cn_t_native = 15
+# Decolonization's selective nationalization (decolonization_events.15, § 7.6).
+te_pa_cn_t_nat = 30
+# A declared expulsion hangs over it.
+te_pa_cn_t_expel = 20
+# How long nationalization's trouble lasts (te_pa_cn_nat_until), in months.
+te_pa_cn_nat_months = 60
+# The firm's answers, while each lasts.
+te_pa_cn_bribe_cut = 20
+te_pa_cn_force_cut = 25
+
+te_pa_cn_nat_until = {
+	value = te_history_month_index
+	add = te_pa_cn_nat_months
+}
+
+te_pa_cn_t_unrest = {
+	value = turmoil
+	add = radical_fraction
+	multiply = te_pa_cn_t_unrest_scale
+	max = te_pa_cn_t_unrest_max
+}
+
+te_pa_cn_trouble_value = {
+	value = te_pa_cn_t_unrest
+	if = { limit = { scope:te_pa_cn_host = { te_pa_private_ownership_ended = yes } } add = te_pa_cn_t_law_hostile }
+	else_if = { limit = { scope:te_pa_cn_host = { te_pa_cn_trade_closed = yes } } add = te_pa_cn_t_law_closed }
+	if = { limit = { scope:te_pa_cn_host = { scope:te_pa_home.relations:this <= relations_threshold:poor } } add = te_pa_cn_t_gov }
+	if = { limit = { var:te_pa_cn_w_rival_on ?= 1 } add = te_pa_cn_t_rival }
+	if = { limit = { te_pa_cn_host_presses = yes } add = te_pa_cn_t_host_firm }
+	if = { limit = { var:te_pa_cn_w_kind ?= 2 } add = te_pa_cn_t_native }
+	if = { limit = { te_pa_cn_w_open = { VAR = te_pa_cn_w_nat } } add = te_pa_cn_t_nat }
+	if = { limit = { te_pa_cn_expel_on = yes } add = te_pa_cn_t_expel }
+	if = { limit = { te_pa_cn_w_open = { VAR = te_pa_cn_w_bribe } } subtract = te_pa_cn_bribe_cut }
+	if = { limit = { te_pa_cn_w_open = { VAR = te_pa_cn_w_force } } subtract = te_pa_cn_force_cut }
+	min = 0
+	max = 100
+}
+
+# State scope, the loaded slot: what it weighs in Security of Its Assets Abroad (te_pa_cn_press): its Trouble, at half
+# for a concession of no strength and in full for one at 100.
+te_pa_cn_press_value = {
+	value = te_pa_v_cn_w_str
+	divide = te_pa_cn_max
+	multiply = 0.5
+	add = 0.5
+	multiply = te_pa_v_cn_w_trouble
+}
+
+# ---------------------------------------------------------------------------
+# Rivalry (§ 7.2)
+# ---------------------------------------------------------------------------
+
+# Each quarter the stronger takes this much strength from the weaker (the stronger by funds spent, Standing with the
+# host and its home's interest in the region). Relations between the two homes fall this much a year it lasts.
+te_pa_cn_rival_take = 5
+te_pa_cn_rival_relations = -3
+# A pound spent counts this much in the contest (£1,000 a point), at most te_pa_cn_spent_max points; a tier of the
+# home's interest in the region counts te_pa_cn_tier_points.
+te_pa_cn_spent_per_point = 1000
+te_pa_cn_spent_max = 50
+te_pa_cn_tier_points = 10
+
+# State scope. The interest tier (0-5) of slot N's home in the state's region, read as the soft caps read it.
+te_pa_cn_tier_1 = {
+	value = 0
+	if = { limit = { var:te_pa_c1_home ?= { has_strategic_region_interest_tier = { strategic_region = prev.region value >= 5 } } } value = 5 }
+	else_if = { limit = { var:te_pa_c1_home ?= { has_strategic_region_interest_tier = { strategic_region = prev.region value >= 4 } } } value = 4 }
+	else_if = { limit = { var:te_pa_c1_home ?= { has_strategic_region_interest_tier = { strategic_region = prev.region value >= 3 } } } value = 3 }
+	else_if = { limit = { var:te_pa_c1_home ?= { has_strategic_region_interest_tier = { strategic_region = prev.region value >= 2 } } } value = 2 }
+	else_if = { limit = { var:te_pa_c1_home ?= { has_strategic_region_interest_tier = { strategic_region = prev.region value >= 1 } } } value = 1 }
+}
+te_pa_cn_tier_2 = {
+	value = 0
+	if = { limit = { var:te_pa_c2_home ?= { has_strategic_region_interest_tier = { strategic_region = prev.region value >= 5 } } } value = 5 }
+	else_if = { limit = { var:te_pa_c2_home ?= { has_strategic_region_interest_tier = { strategic_region = prev.region value >= 4 } } } value = 4 }
+	else_if = { limit = { var:te_pa_c2_home ?= { has_strategic_region_interest_tier = { strategic_region = prev.region value >= 3 } } } value = 3 }
+	else_if = { limit = { var:te_pa_c2_home ?= { has_strategic_region_interest_tier = { strategic_region = prev.region value >= 2 } } } value = 2 }
+	else_if = { limit = { var:te_pa_c2_home ?= { has_strategic_region_interest_tier = { strategic_region = prev.region value >= 1 } } } value = 1 }
+}
+
+# State scope. Slot N's weight in a contest: what it spent (a point a £1,000, at most 50), its Standing with the host
+# and its home's interest tier.
+te_pa_cn_score_1 = {
+	value = 0
+	if = { limit = { has_variable = te_pa_c1_spent } value = var:te_pa_c1_spent }
+	divide = te_pa_cn_spent_per_point
+	max = te_pa_cn_spent_max
+	if = { limit = { has_variable = te_pa_c1_stand } add = var:te_pa_c1_stand }
+	add = { value = te_pa_cn_tier_1 multiply = te_pa_cn_tier_points }
+}
+te_pa_cn_score_2 = {
+	value = 0
+	if = { limit = { has_variable = te_pa_c2_spent } value = var:te_pa_c2_spent }
+	divide = te_pa_cn_spent_per_point
+	max = te_pa_cn_spent_max
+	if = { limit = { has_variable = te_pa_c2_stand } add = var:te_pa_c2_stand }
+	add = { value = te_pa_cn_tier_2 multiply = te_pa_cn_tier_points }
+}
+
+# State scope, a rival's state: its slot N's strength after the take.
+te_pa_cn_str_minus_take_1 = {
+	value = 0
+	if = { limit = { has_variable = te_pa_c1_str } value = var:te_pa_c1_str }
+	subtract = te_pa_cn_rival_take
+	min = 0
+}
+te_pa_cn_str_minus_take_2 = {
+	value = 0
+	if = { limit = { has_variable = te_pa_c2_str } value = var:te_pa_c2_str }
+	subtract = te_pa_cn_rival_take
+	min = 0
+}
+
+te_pa_cn_str_after_take = {
+	value = te_pa_v_cn_w_str
+	add = te_pa_cn_rival_take
+	max = te_pa_cn_max
+}
+
+# ---------------------------------------------------------------------------
+# The firm's answers (§ 7.3): bribes and hired force
+# ---------------------------------------------------------------------------
+
+# Months each holds Trouble down.
+te_pa_cn_answer_months = 12
+# Bribes: a quarter of a year's accrual (at least £250), secret; the host's counterintelligence exposes them at the
+# reading Task 7's espionage takes of it (te_pa_spy_expose_value, in the host's scope), and an exposure costs
+# Standing in both countries: the firm's at home (te_pa_exposure_costs) and its concession's with the host.
+te_pa_cn_bribe_years = 0.25
+te_pa_cn_bribe_min = 250
+te_pa_cn_bribe_stand_host = -20
+te_pa_cn_bribe_relations = -5
+# Hired force: three tenths of a year's accrual (at least £300) and Standing; each year it holds, a chance of an
+# incident that gives the home country infamy with the host as its victim (create_incident).
+te_pa_cn_force_years = 0.3
+te_pa_cn_force_min = 300
+te_pa_cn_force_stand = -5
+te_pa_cn_force_stand_host = -10
+te_pa_cn_incident_chance = 20
+te_pa_cn_incident_infamy = 5
+# A forceful executive (Taste for Force at least this, -1 to 1) hires force before it bribes; a pacifist or a
+# humanitarian (below te_pa_cn_force_never) never does.
+te_pa_cn_force_first = 0.25
+te_pa_cn_force_never = -0.25
+
+te_pa_cn_bribe_cost_value = {
+	value = te_pa_funds_year
+	multiply = te_pa_cn_bribe_years
+	min = te_pa_cn_bribe_min
+	if = { limit = { var:te_pa_posture ?= -1 } multiply = te_pa_cn_restrained_mult }
+}
+
+te_pa_cn_force_cost_value = {
+	value = te_pa_funds_year
+	multiply = te_pa_cn_force_years
+	min = te_pa_cn_force_min
+	if = { limit = { var:te_pa_posture ?= -1 } multiply = te_pa_cn_restrained_mult }
+}
+
+te_pa_cn_answer_until = {
+	value = te_history_month_index
+	add = te_pa_cn_answer_months
+}
+
+# Company scope. Its Standing after hiring force.
+te_pa_stand_after_force = {
+	value = te_pa_v_stand
+	add = te_pa_cn_force_stand
+	min = 0
+}
+
+# State scope, the loaded slot. Its Standing with the host after an exposure or an incident.
+te_pa_cn_stand_after_bribe_exposed = {
+	value = te_pa_v_cn_w_stand
+	add = te_pa_cn_bribe_stand_host
+	min = 0
+}
+te_pa_cn_stand_after_incident = {
+	value = te_pa_v_cn_w_stand
+	add = te_pa_cn_force_stand_host
+	min = 0
+}
+
+# ---------------------------------------------------------------------------
+# Expel the concession (§ 7.3): the host government's major move, its own countdown
+# ---------------------------------------------------------------------------
+
+# Six months in the open, as every declared move (§ 4.6); a host declares one at a time, none within a year of its
+# last; expelling costs relations with the home country.
+te_pa_ex_countdown = 6
+te_pa_ex_gap_months = 12
+te_pa_ex_relations = -20
+# An AI host weighs Trouble (from 50), a law hostile to foreign property, poor relations and a firm of its own
+# pressing for it, against the home's rank above its own; it declares above te_pa_ex_line, and at the end expels if
+# the weight still stands above 0.
+te_pa_ex_line = 1
+te_pa_ex_trouble_from = 50
+te_pa_ex_trouble_per = 0.02
+te_pa_ex_law_term = 1
+te_pa_ex_gov_term = 0.5
+te_pa_ex_firm_term = 0.5
+te_pa_ex_rank_term = -0.5
+
+te_pa_ex_again_until = {
+	value = te_history_month_index
+	add = te_pa_ex_gap_months
+}
+
+te_pa_ex_months_left = {
+	value = 0
+	if = { limit = { has_variable = te_pa_ex_months } value = var:te_pa_ex_months }
+}
+
+# State scope, the loaded slot (scope:te_pa_cn_host the host, scope:te_pa_ex_chome the concession's home: the host's
+# own pulse holds scope:te_pa_home). How far an AI host leans to expel it, and its parts.
+te_pa_ex_trouble_part = {
+	value = te_pa_v_cn_w_trouble
+	subtract = te_pa_ex_trouble_from
+	multiply = te_pa_ex_trouble_per
+}
+te_pa_ex_law_part = {
+	value = 0
+	if = { limit = { scope:te_pa_cn_host = { te_pa_private_ownership_ended = yes } } value = te_pa_ex_law_term }
+}
+te_pa_ex_gov_part = {
+	value = 0
+	if = { limit = { scope:te_pa_cn_host = { scope:te_pa_ex_chome.relations:this <= relations_threshold:poor } } value = te_pa_ex_gov_term }
+}
+te_pa_ex_firm_part = {
+	value = 0
+	if = { limit = { te_pa_cn_host_presses = yes } value = te_pa_ex_firm_term }
+}
+te_pa_ex_rank_part = {
+	value = 0
+	if = { limit = { scope:te_pa_ex_chome = { country_rank > scope:te_pa_cn_host.country_rank } } value = te_pa_ex_rank_term }
+}
+te_pa_ex_lean_value = {
+	value = te_pa_ex_trouble_part
+	add = te_pa_ex_law_part
+	add = te_pa_ex_gov_part
+	add = te_pa_ex_firm_part
+	add = te_pa_ex_rank_part
+}
+
+# ---------------------------------------------------------------------------
+# The Abroad section's readers (gui/te_pa_widgets.gui), country scope
+# ---------------------------------------------------------------------------
+
+te_pa_ab_here_n = {
+	value = 0
+	if = { limit = { has_variable = te_pa_ab_here_count } value = var:te_pa_ab_here_count }
+}
+te_pa_ab_out_n = {
+	value = 0
+	if = { limit = { has_variable = te_pa_ab_out_count } value = var:te_pa_ab_out_count }
+}
+te_pa_ab_bribes_n = {
+	value = 0
+	if = { limit = { has_variable = te_pa_ab_bribes } value = var:te_pa_ab_bribes }
+}
+
+# ---------------------------------------------------------------------------
+# The self-checks (te_pa_abroad_effects.txt)
+# ---------------------------------------------------------------------------
+
+# involvement_added (probe 1): read once the concessions in the armed region have added this much, the 2,500 vanilla's
+# Texas entry gives a country with no interest to make it one; or once the home's tier there has risen.
+te_pa_sc_inv_enough = 2500
+te_pa_sc_inv_added = {
+	value = 0
+	if = { limit = { has_global_variable = te_pa_sc_inv_sum } value = global_var:te_pa_sc_inv_sum }
+}
+
+# ---------------------------------------------------------------------------
+# References to the firm in scope:te_pa_cn_firm, for comparisons (te_pa_v_out_good is Task 5a's)
+# ---------------------------------------------------------------------------
+
+te_pa_v_cn_paid_n = { value = 0 if = { limit = { has_variable = te_pa_cn_paid_n } value = var:te_pa_cn_paid_n } }
+te_pa_cn_ref_type = {
+	value = 0
+	scope:te_pa_cn_firm ?= { add = te_pa_v_g_type }
+}
+te_pa_cn_ref_out = {
+	value = 0
+	scope:te_pa_cn_firm ?= { add = te_pa_v_out_good }
+}
+te_pa_cn_ref_main = {
+	value = 0
+	scope:te_pa_cn_firm ?= { add = te_pa_v_g_main }
+}

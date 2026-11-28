@@ -79,3 +79,13 @@ te_pa_labor_case_lost = {
 	notification_type = feed
 	color = neutral
 }
+
+# An expulsion (Task 9, spec § 7.3; te_pa_ex_declare, te_pa_abroad_effects.txt): a foreign government has declared it
+# will expel a player's firm's concession on its soil in six months, scope:te_pa_note_firm the firm and
+# scope:te_pa_note_state the state. Spec § 12.2 rule 3: a declared move is visible to those it concerns.
+te_pa_expel_declared = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/journal.dds"
+	notification_type = feed
+	color = bad
+}

@@ -681,7 +681,9 @@ PA_GENERATED_PREFIXES = ("te_pa_cartel_company_", "te_pa_cartel_secret_company_"
                          "te_pa_patronage_ig_", "te_pa_lab_company_", "te_pa_relief_company_",
                          "te_pa_relief_lift_company_",
                          # Task 6: the company town's two kinds
-                         "te_pa_town_mild_company_", "te_pa_town_harsh_company_")
+                         "te_pa_town_mild_company_", "te_pa_town_harsh_company_",
+                         # Task 9: the concession and the trading post
+                         "te_pa_concession_company_", "te_pa_post_company_")
 PA_GENERATED_TYPES_FILE = os.path.join("common", "modifier_type_definitions", "te_pa_gen_modifier_types.txt")
 _pa_generated_types_cache: dict = {}
 

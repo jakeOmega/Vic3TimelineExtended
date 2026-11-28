@@ -210,12 +210,15 @@ te_pa_p_market_value = {
 }
 
 # ---------------------------------------------------------------------------
-# 3. Security of its assets abroad: Trouble at its concessions (§ 7.3). No firm holds a concession until Task 9,
-# which replaces this value with the reading.
+# 3. Security of its assets abroad: Trouble at its concessions (§ 7.3), Task 9's reading: the most troubled of them,
+# its Trouble weighed by its strength (half for one of no strength, in full at 100; te_pa_cn_press, which the firm's
+# quarter writes: te_pa_abroad_effects.txt). 0 for a firm with none.
 # ---------------------------------------------------------------------------
 
 te_pa_p_abroad_value = {
-	value = 0
+	value = te_pa_v_cn_press
+	min = 0
+	max = te_pa_pressure_max
 }
 
 # ---------------------------------------------------------------------------
@@ -307,16 +310,28 @@ te_pa_p_law_value = {
 }
 
 # ---------------------------------------------------------------------------
-# 5. Dominance: its share of the sector (te_pa_share; the rival abroad is Task 9's). 40% reads 50, 80% the full 100.
-# 0 where no verb can serve it (§ 5.2a): Command Economy, Cooperative Ownership, or the Command or Cooperative
-# Economy antitrust law.
+# 5. Dominance: its share of the sector (te_pa_share), 40% reading 50 and 80% the full 100, and (Task 9, § 5.2) a
+# rival country's firm in the same region: te_pa_p_dom_rival while one of its concessions has a rival (te_pa_cn_rivals,
+# its quarter's count). 0 where no verb can serve it (§ 5.2a): Command Economy, Cooperative Ownership, or the Command or
+# Cooperative Economy antitrust law.
 # ---------------------------------------------------------------------------
 
 te_pa_p_dom_scale = 125
+te_pa_p_dom_rival_term = 20
 
-te_pa_p_dominance_value = {
+te_pa_p_dom_share = {
 	value = te_pa_v_share
 	multiply = te_pa_p_dom_scale
+}
+
+te_pa_p_dom_rival = {
+	value = 0
+	if = { limit = { te_pa_v_cn_rivals > 0 } value = te_pa_p_dom_rival_term }
+}
+
+te_pa_p_dominance_value = {
+	value = te_pa_p_dom_share
+	add = te_pa_p_dom_rival
 	if = { limit = { owner = { te_pa_dominance_illegal = yes } } value = 0 }
 	min = 0
 	max = te_pa_pressure_max

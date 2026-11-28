@@ -26,6 +26,8 @@ te_pa_gen_town_migration = 0.1
 te_pa_gen_town_throughput = 0.1
 te_pa_gen_labor_held_years = 5
 te_pa_gen_relief_lift = 0.1
+te_pa_gen_concession_throughput = 0.1
+te_pa_gen_post_colony_growth = 0.25
 
 # Each good a sector reads: the home market's price over base, less 1, signed, built from both clamped
 # halves (scripting_best_practices.md § "Is it signed below base price?"). te_pa_gen_price_<good> is

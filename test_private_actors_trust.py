@@ -104,6 +104,8 @@ class GeneratedModifiersTest(unittest.TestCase):
         expected |= {p + s.company for s in self.sectors for p in (gen.TOWN_MILD_PREFIX, gen.TOWN_HARSH_PREFIX)}
         # Task 8's relief lines and their lifts at the seat, a pair a firm type (test_private_actors_relief.py)
         expected |= {p + s.company for s in self.sectors for p in (gen.RELIEF_PREFIX, gen.RELIEF_LIFT_PREFIX)}
+        # Task 9's concessions and trading posts, a pair a firm type (test_private_actors_abroad.py)
+        expected |= {p + s.company for s in self.sectors for p in (gen.CONCESSION_PREFIX, gen.POST_PREFIX)}
         self.assertEqual(set(self.modifiers), expected, "a generated modifier for no sector")
 
     def test_cartels_carry_exactly_the_types_building_types(self):
@@ -274,7 +276,8 @@ class DispatchTest(unittest.TestCase):
     def test_every_listed_verb_has_a_trigger_and_an_effect(self):
         lists = [name for name in self.effects if name.startswith("te_pa_act_")]
         self.assertEqual(set(lists), {"te_pa_act_inputs", "te_pa_act_market", "te_pa_act_dominance", "te_pa_act_law",
-                                      "te_pa_act_tech", "te_pa_act_labor", "te_pa_act_survival"})
+                                      "te_pa_act_tech", "te_pa_act_labor", "te_pa_act_survival",
+                                      "te_pa_act_abroad"})
         verbs = set()
         for name in lists + ["te_pa_act"]:
             for key, value in walk(self.effects[name][1]):
@@ -292,7 +295,7 @@ class DispatchTest(unittest.TestCase):
 
     def test_each_branch_pairs_its_trigger_with_its_effect(self):
         for name in ("te_pa_act_inputs", "te_pa_act_market", "te_pa_act_dominance", "te_pa_act_law", "te_pa_act_tech",
-                     "te_pa_act_labor", "te_pa_act_survival"):
+                     "te_pa_act_labor", "te_pa_act_survival", "te_pa_act_abroad"):
             for key, value in items(self.effects[name][1]):
                 self.assertIn(key, ("if", "else_if"))
                 branch = dict(items(value))

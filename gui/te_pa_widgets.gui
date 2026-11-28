@@ -57,14 +57,14 @@
 ###     Holdings (te_pa_firm_holdings, one te_pa_detail_line likewise) and its
 ###     term in te_pa_row_holdings_count (te_pa_core_values.txt). The six
 ###     company holdings are in all three already, at 0 until built; Task 9's
-###     Concession adds its own.
+###     Concession has one chip and one line for all a firm's concessions.
 ###   - Task 4b's declared move is the line in te_pa_firm_row (a new kind of
 ###     petition needs no GUI: te_pa_row_move_kind names it); the state's
 ###     actions are te_pa_actions at the foot of te_pa_firm_detail. Tasks 5
 ###     and 6 added their actions' buttons there, a te_pa_action_button each.
 ###   - Task 5a's Politics section (te_pa_politics_panel) sits after the
 ###     roster, and in te_pa_wide_sections' third column above the ledger;
-###     Task 9's Abroad section goes beside it, where marked.
+###     Task 9's Abroad section (te_pa_abroad_panel) after it, in both.
 
 template te_pa_fontsize_row {
 	fontsize = 17
@@ -402,6 +402,13 @@ types te_pa_widget_types
 			visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_found'), '(CFixedPoint)0' )]"
 			texture = "gfx/interface/icons/diplomatic_treaties_articles_icons/education_aid.dds"
 			tooltip = "te_pa_chip_found_tt"
+		}
+		### Task 9: its concessions abroad, one chip for them all (the
+		### Abroad section lists each).
+		te_pa_holding_chip = {
+			visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_cn_n'), '(CFixedPoint)0' )]"
+			texture = "gfx/interface/icons/diplomatic_treaties_articles_icons/foreign_investment_agreement_treaties.dds"
+			tooltip = "te_pa_chip_concession_tt"
 		}
 	}
 
@@ -1010,6 +1017,11 @@ types te_pa_widget_types
 			tooltip = "te_pa_chip_found_tt"
 			text = "te_pa_det_found"
 		}
+		te_pa_detail_line = {
+			visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_cn_n'), '(CFixedPoint)0' )]"
+			tooltip = "te_pa_chip_concession_tt"
+			text = "te_pa_det_concession"
+		}
 	}
 
 	type te_pa_firm_detail = flowcontainer {
@@ -1550,10 +1562,122 @@ types te_pa_widget_types
 		}
 	}
 
-	### Task 9: the Abroad section (te_pa_abroad_panel: foreign firms'
-	### concessions here, this country's firms' concessions by host) goes
-	### here, as a type of its own placed in te_pa_tab_layout and
-	### te_pa_wide_sections column 3, as the Politics section is.
+	### ----------------------------------------------------------------------
+	### Abroad (Task 9, spec § 14; rule 5: it describes, so it is stored): the
+	### foreign firms' concessions in this country, then this country's firms'
+	### concessions elsewhere, by host (the country lists te_pa_ab_here and
+	### te_pa_ab_out, a container a concession, rebuilt each quarter by
+	### te_pa_ab_refresh). A row is the firm, where, its strength, Trouble and
+	### protector; its hover adds its rival, hired men and a declared
+	### expulsion. Secrecy (§ 4.6): no row names a bribe's author; the section
+	### counts the bribes taken in this country as of unknown authorship. On a
+	### foreign concession here, the own country's Expel button (te_pa_ab_expel_sgui,
+	### the row's container as te_pa_ab_row), rooted on GetPlayer as the
+	### roster's buttons are.
+	### ----------------------------------------------------------------------
+	type te_pa_ab_expel_button = button {
+		using = default_button_action
+		size = { 160 26 }
+		parentanchor = right
+		datacontext = "[GetScriptedGui('te_pa_ab_expel_sgui')]"
+		enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_ab_row', ScriptContainer.MakeScope ).End )]"
+		onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_ab_row', ScriptContainer.MakeScope ).End )]"
+		tooltip = "te_pa_ab_expel_btn_tt"
+
+		textbox = {
+			parentanchor = center
+			align = center|nobaseline
+			autoresize = yes
+			max_width = 152
+			using = te_pa_fontsize_row
+			text = "te_pa_ab_expel_btn"
+		}
+	}
+
+	type te_pa_abroad_panel = flowcontainer {
+		direction = vertical
+		parentanchor = hcenter
+		ignoreinvisible = yes
+
+		te_pa_panel = {
+			te_pa_heading = {
+				blockoverride "heading_text" {
+					text = "te_pa_ab_header"
+				}
+				blockoverride "heading_right" {
+					tooltip = "te_pa_ab_header_tt"
+					text = "te_pa_ab_header_right"
+				}
+			}
+			te_pa_subheader = {
+				blockoverride "subheader_text" {
+					text = "te_pa_ab_here_sub"
+				}
+			}
+			te_pa_note = {
+				visible = "[Not( GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_ab_here_n'), '(CFixedPoint)0' ) )]"
+				tooltip = "te_pa_ab_here_none_tt"
+				text = "te_pa_ab_here_none"
+			}
+			flowcontainer = {
+				direction = vertical
+				ignoreinvisible = yes
+				spacing = 4
+				datamodel = "[Country.MakeScope.GetList('te_pa_ab_here')]"
+
+				item = {
+					flowcontainer = {
+						datacontext = "[Scope.GetScriptContainer]"
+						direction = vertical
+						ignoreinvisible = yes
+						spacing = 2
+
+						te_pa_line = {
+							tooltip = "te_pa_ab_row_tt"
+							text = "te_pa_ab_here_row"
+						}
+						widget = {
+							using = te_own_country_only
+							size = { 480 26 }
+
+							te_pa_ab_expel_button = {
+								visible = "[Not( GetMetaPlayer.IsObserver )]"
+							}
+						}
+					}
+				}
+			}
+			te_pa_line = {
+				visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_ab_bribes_n'), '(CFixedPoint)0' )]"
+				tooltip = "te_pa_ab_bribes_tt"
+				text = "te_pa_ab_bribes"
+			}
+			te_pa_subheader = {
+				blockoverride "subheader_text" {
+					text = "te_pa_ab_out_sub"
+				}
+			}
+			te_pa_note = {
+				visible = "[Not( GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_ab_out_n'), '(CFixedPoint)0' ) )]"
+				tooltip = "te_pa_ab_out_none_tt"
+				text = "te_pa_ab_out_none"
+			}
+			flowcontainer = {
+				direction = vertical
+				ignoreinvisible = yes
+				spacing = 2
+				datamodel = "[Country.MakeScope.GetList('te_pa_ab_out')]"
+
+				item = {
+					te_pa_line = {
+						datacontext = "[Scope.GetScriptContainer]"
+						tooltip = "te_pa_ab_row_tt"
+						text = "te_pa_ab_out_row"
+					}
+				}
+			}
+		}
+	}
 
 	### ----------------------------------------------------------------------
 	### The ledger (rule 1: a list of past items, collapsed; te_pa_ledger_open):
@@ -1709,6 +1833,14 @@ types te_pa_widget_types
 		}
 		te_pa_subheader = {
 			blockoverride "subheader_text" {
+				text = "te_pa_how_sub_abroad"
+			}
+		}
+		te_pa_note = {
+			text = "te_pa_how_abroad"
+		}
+		te_pa_subheader = {
+			blockoverride "subheader_text" {
 				text = "te_pa_how_sub_rule"
 			}
 		}
@@ -1768,7 +1900,7 @@ types te_pa_widget_types
 				te_pa_overview_panel = {}
 				te_pa_roster_panel = {}
 				te_pa_politics_panel = {}
-				### Task 9: te_pa_abroad_panel = {} here.
+				te_pa_abroad_panel = {}
 				te_pa_ledger_panel = {}
 			}
 		}
@@ -1779,7 +1911,7 @@ types te_pa_widget_types
 	### § 7), te_pa_tab_layout's override in the window's full-screen frame: the
 	### overview, the roster, then the ledger, one to a column of a fixed 520
 	### (te_ui_columns_three), in the tab's order. The roster is the long one
-	### and has its column; Task 5a's Politics, and Task 9's Abroad, sit in
+	### and has its column; Task 5a's Politics, then Task 9's Abroad, sit in
 	### column 3 above the ledger. The tab's gate stays on the frame's parent, and none
 	### of the three hides while the tab is open, so the three columns always
 	### draw.
@@ -1794,6 +1926,7 @@ types te_pa_widget_types
 
 		blockoverride "column_3" {
 			te_pa_politics_panel = {}
+			te_pa_abroad_panel = {}
 			te_pa_ledger_panel = {}
 		}
 	}

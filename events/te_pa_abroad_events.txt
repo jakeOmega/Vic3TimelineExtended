@@ -1,0 +1,57 @@
+﻿namespace = te_pa
+
+# Private Actors, concessions abroad: the events (docs/systems/mod_systems/private_actors.md § Abroad; spec § 7.3; plan
+# Task 9). A player's country only: an AI host answers its own expulsion in script (te_pa_ex_ai_answer), its reason on
+# the ledger's line.
+#
+# te_pa.120  The end of an expulsion a player's government declared against a foreign firm's concession on its soil,
+#            fired by te_pa_ex_end once the six months are up and the expulsion's variables are cleared, so nothing an
+#            option does can end it again (plan Review Focus 3). scope:te_pa_ex_ev_state is the concession's state,
+#            scope:te_pa_ex_ev_firm its firm and scope:te_pa_ex_ev_home its home, te_pa_ex_ev_n its slot on the country.
+#            Two options: expel it (the default, since the government declared it) or let it stay. Each checks that the
+#            concession still stands (te_pa_ex_ev_stands): it may have closed in the six months.
+#
+# Ids from 120, beside the ledger's block (120-139). It fires undelayed from an effect that has already closed the
+# expulsion, and checks te_pa_on.
+
+te_pa.120 = {
+	type = country_event
+	placement = root
+	# REVIEWED 2026-11-28 (unchosen_self_action): "we declared" is true: a player host's expulsion is declared only by its own Expel button (te_pa_ab_expel_sgui); an AI host's is answered in script (te_pa_ex_ai_answer) and never reaches this event
+
+	title = te_pa.120.t
+	desc = te_pa.120.d
+	flavor = te_pa.120.f
+
+	event_image = { video = "africa_diplomats_negotiating" }
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_trade.dds"
+
+	duration = 3
+
+	trigger = {
+		te_pa_on = yes
+		exists = scope:te_pa_ex_ev_state
+		exists = scope:te_pa_ex_ev_firm
+		exists = scope:te_pa_ex_ev_home
+	}
+
+	option = { # Expel it
+		name = te_pa.120.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_pa.120.a.tt
+			te_pa_ex_expel = yes
+		}
+	}
+
+	option = { # Let it stay
+		name = te_pa.120.b
+		custom_tooltip = {
+			text = te_pa.120.b.tt
+			te_pa_ex_relent = yes
+		}
+	}
+}

@@ -229,6 +229,9 @@ te_pa_funds_year = {
 	if = { limit = { var:te_pa_cond ?= -1 } multiply = te_pa_funds_failing_mult }
 	# A cartel's rents (§ 6.1 stage 4): up to double at strength 100 (te_pa_trust_values.txt).
 	multiply = te_pa_cartel_funds_factor
+	# Its concessions abroad (Task 9, § 7.1: they pay the firm funds): a quarter more for each at strength 100
+	# (te_pa_abroad_values.txt).
+	multiply = te_pa_cn_funds_factor
 	if = { limit = { owner = { te_pa_private_ownership_ended = yes } } value = 0 }
 	min = 0
 }
@@ -414,4 +417,5 @@ te_pa_row_holdings_count = {
 	if = { limit = { has_variable = te_pa_r_town var:te_pa_r_town > 0 } add = 1 }
 	if = { limit = { has_variable = te_pa_r_lab var:te_pa_r_lab > 0 } add = 1 }
 	if = { limit = { has_variable = te_pa_r_found var:te_pa_r_found > 0 } add = 1 }
+	if = { limit = { has_variable = te_pa_r_cn_n var:te_pa_r_cn_n > 0 } add = 1 }
 }

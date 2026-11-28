@@ -1,0 +1,1836 @@
+﻿# Private Actors, concessions abroad (docs/systems/mod_systems/private_actors.md § Abroad; spec §§ 4.4-4.6, 7.1-7.3,
+# 7.6, 12.2, 13, 14, probes 1 and 3; plan Task 9). A firm seeking Cheaper Inputs or Dominance opens a concession in
+# another country's state, routine and needing nothing of its government; the concession grows, pays the firm Funds,
+# raises its building types' output in a weaker country or speeds its home's colony on the frontier, and builds its
+# home's Involvement in the region; two of different homes in one state or state region are rivals; Trouble rises and
+# the firm answers it (bribes, hired force) under Security of Its Assets Abroad; the host may move to expel it. Numbers
+# in te_pa_abroad_values.txt, triggers in te_pa_abroad_triggers.txt, the end event in events/te_pa_abroad_events.txt;
+# the two modifier families (te_pa_concession_<type>, te_pa_post_<type>), their apply and remove effects and the
+# per-type search are generated (te_pa_gen_modifiers.txt, te_pa_gen_effects.txt; gen_private_actors.py).
+#
+# A concession lives on the state it sits in (spec § 13: a state keeps its concessions when it changes hands, and the
+# new owner inherits the Trouble), in one of two slots, N = 1 or 2:
+#   te_pa_c<N>_firm       the firm (a company: probe 3's preferred form, the state_holds_company self-check)
+#   te_pa_c<N>_home       its home country          te_pa_c<N>_protector  whose flag it is under (its home; Task 10)
+#   te_pa_c<N>_str        strength 0-100            te_pa_c<N>_trouble    Trouble 0-100 (§ 7.3)
+#   te_pa_c<N>_type       the firm type's number (te_pa_g_type): its modifier, and with _home probe 3's fallback
+#                         identity (a country establishes a company type once)
+#   te_pa_c<N>_kind       1 in a country (informal empire), 2 in a decentralized nation (the frontier)
+#   te_pa_c<N>_stand      its Standing with the host, 0-100     te_pa_c<N>_spent  what it spent on it (fading)
+#   te_pa_c<N>_inv        the Involvement it has added (Task 10's Forbid takes it back)
+#   te_pa_c<N>_q          the month its firm last wrote it (a slot left unwritten decays in the state pulse)
+#   te_pa_c<N>_bribe, _force  the month until which a bribe, hired men, hold its Trouble down
+#   te_pa_c<N>_rival      quarters a rivalry it is winning has run    te_pa_c<N>_nat  nationalization's trouble until
+#   te_pa_c<N>_unpaid     1: retrenchment stopped paying for it (Task 8's hook)
+#   te_pa_c<N>_expel      1: its host has declared its expulsion
+# On the state, for the state pulse: te_pa_st_cn_mult1, _mult2 (each slot's modifier multiplier). The global list
+# te_pa_concession_states indexes every state with a slot (rebuilt from the states when missing: te_pa_cn_index_check;
+# cleared by the teardown). A quarter loads a slot into the state's work variables (te_pa_cn_w_*, te_pa_cn_load) and
+# saves it back (te_pa_cn_save), so one set of values serves both slots.
+# On the home country's colony state in a frontier concession's state region: te_pa_st_post_type, _str, _q (its
+# trading post); the global list te_pa_post_states indexes them.
+# On the firm (company variables, written by its quarter; unset while it holds none): te_pa_cn_n (its concessions),
+#   te_pa_cn_paid_n (those it still pays for), te_pa_cn_yield (their strengths over 100: its Funds), te_pa_cn_top (the
+#   strongest), te_pa_cn_press (Security of Its Assets Abroad's pressure), te_pa_cn_worst (the state of the most
+#   troubled), te_pa_cn_worst_n (its slot), te_pa_cn_worst_trouble, te_pa_cn_rivals (rivalries) and the list
+#   te_pa_cn_rival_firms (te_pa_rival_firm reads it), te_pa_cn_again (no new look before this month).
+# On a host country, its expulsion (§ 7.3), a countdown of its own: te_pa_ex_state, te_pa_ex_n, te_pa_ex_months,
+#   te_pa_ex_firm, te_pa_ex_home, te_pa_ex_why, te_pa_ex_again (the year's gap). The Abroad section's rows: the
+#   country lists te_pa_ab_here and te_pa_ab_out (containers, rebuilt each quarter: te_pa_ab_refresh).
+#
+# Ledger verbs (Task 9's 120-139), each a predicate after the firm's name, in its home's ledger and, but where marked,
+# its host's (te_pa_l_target the state; te_pa_l_country the other country the line names):
+#   120 opens a concession in <state>                      121 no longer keeps its concession in <state>
+#   123 contests <state> with a firm of <country> (home)   124 is driven out of <state> by a firm of <country>
+#   125 drives a firm of <country> out of <state> (home)   126 bribes officials in <state> (KNOWN 0 until exposed)
+#   127 is exposed bribing officials in <state>            128 hires armed men at <state>
+#   129 its armed men cause an incident in <state>         130 faces expulsion from <state>
+#   131 is expelled from <state>                           132 is no longer to be expelled from <state>
+#   133 loses its concession in <state> to nationalization 134 has its concession in <state> troubled by it
+# 122 and 135-139 are free.
+
+# ---------------------------------------------------------------------------
+# The turn: opening a concession (§ 7.1), te_pa_act's opportunistic check
+# ---------------------------------------------------------------------------
+
+# Company scope, the turn (scope:te_pa_firm, scope:te_pa_home). It looks once (te_pa_cn_again), finds the cheapest site
+# its type's search reaches (te_pa_gen_cn_search: the regions where its home holds an interest, and the states
+# bordering its home; a state of another country that makes its input under Cheaper Inputs, or holds its main building
+# type under Dominance, or any state of a decentralized nation), and opens there if it has the cost with funds to
+# spare. The cost goes through te_pa_spend_funds, by § 7.1's soft caps (te_pa_cn_site_factor).
+te_pa_do_open_concession = {
+	save_scope_as = te_pa_cn_firm
+	set_variable = { name = te_pa_cn_again value = te_pa_cn_again_until }
+	clear_saved_scope = te_pa_cn_pick
+	set_variable = { name = te_pa_cn_best value = 0 }
+	te_pa_gen_cn_search = yes
+	remove_variable = te_pa_cn_best
+	if = {
+		limit = {
+			exists = scope:te_pa_cn_pick
+			te_pa_v_funds >= te_pa_cn_open_need_value
+		}
+		te_pa_spend_funds = { AMOUNT = te_pa_cn_open_cost_value }
+		if = {
+			limit = { var:te_pa_spent ?= 1 }
+			set_variable = { name = te_pa_cn_open_paid value = var:te_pa_spend_amt }
+			scope:te_pa_cn_pick = { te_pa_cn_open = yes }
+			remove_variable = te_pa_cn_open_paid
+		}
+	}
+}
+
+# Company scope (scope:te_pa_home, scope:te_pa_cn_firm), from the generated search with its type's building types.
+# Every candidate the bounded walk reaches is priced (te_pa_cn_site_try); the cheapest is scope:te_pa_cn_pick. The walk:
+# the strategic regions where the home holds an interest marker, and the states bordering the home, a few hundred
+# states at most for a great power, once a year for a firm with room, funds and the goal.
+te_pa_cn_search_sites = {
+	scope:te_pa_home = {
+		every_scope_held_interest_marker = {
+			region ?= {
+				every_scope_state = {
+					limit = {
+						te_pa_cn_site_ok = yes
+						te_pa_cn_site_has = { MAIN = $MAIN$ IN = $IN$ }
+					}
+					te_pa_cn_site_try = yes
+				}
+			}
+		}
+		every_neighbouring_state = {
+			limit = {
+				te_pa_cn_site_ok = yes
+				te_pa_cn_site_has = { MAIN = $MAIN$ IN = $IN$ }
+			}
+			te_pa_cn_site_try = yes
+		}
+	}
+}
+
+# State scope, a candidate. It becomes the pick when it is cheaper than the best so far (te_pa_cn_best on the firm).
+te_pa_cn_site_try = {
+	set_variable = { name = te_pa_cn_try value = te_pa_cn_site_order }
+	if = {
+		limit = { var:te_pa_cn_try > scope:te_pa_cn_firm.var:te_pa_cn_best }
+		save_scope_as = te_pa_cn_pick
+		scope:te_pa_cn_firm = { set_variable = { name = te_pa_cn_best value = scope:te_pa_cn_pick.var:te_pa_cn_try } }
+	}
+	remove_variable = te_pa_cn_try
+}
+
+# State scope, the pick (scope:te_pa_cn_firm, scope:te_pa_home). The concession opens in the first free slot; the state
+# joins the index; both ledgers see it, sized by what it cost.
+te_pa_cn_open = {
+	save_scope_as = te_pa_cn_state
+	owner = { save_scope_as = te_pa_cn_host }
+	if = {
+		limit = { NOT = { has_variable = te_pa_c1_str } }
+		te_pa_cn_write_new = { N = 1 }
+		set_variable = { name = te_pa_cn_log_size value = scope:te_pa_cn_firm.var:te_pa_cn_open_paid }
+		te_pa_cn_log_both = { N = 1 VERB = 120 KNOWN = 1 }
+	}
+	else = {
+		te_pa_cn_write_new = { N = 2 }
+		set_variable = { name = te_pa_cn_log_size value = scope:te_pa_cn_firm.var:te_pa_cn_open_paid }
+		te_pa_cn_log_both = { N = 2 VERB = 120 KNOWN = 1 }
+	}
+	if = {
+		limit = { NOT = { is_target_in_global_variable_list = { name = te_pa_concession_states target = this } } }
+		add_to_global_variable_list = { name = te_pa_concession_states target = this }
+	}
+	scope:te_pa_cn_firm = {
+		if = {
+			limit = { NOT = { has_variable = te_pa_cn_n } }
+			set_variable = { name = te_pa_cn_n value = 0 }
+		}
+		change_variable = { name = te_pa_cn_n add = 1 }
+		# Its row shows the new one before its first quarter.
+		if = {
+			limit = { NOT = { has_variable = te_pa_cn_worst } }
+			set_variable = { name = te_pa_cn_worst value = scope:te_pa_cn_state }
+			set_variable = { name = te_pa_cn_worst_trouble value = 0 }
+			if = {
+				limit = { scope:te_pa_cn_state = { te_pa_cn_slot_of = { N = 1 } } }
+				set_variable = { name = te_pa_cn_worst_n value = 1 }
+			}
+			else = {
+				set_variable = { name = te_pa_cn_worst_n value = 2 }
+			}
+		}
+		if = {
+			limit = { NOT = { var:te_pa_cn_top ?= te_pa_cn_max } }
+			set_variable = { name = te_pa_cn_top value = { value = te_pa_cn_start max = te_pa_cn_max min = te_pa_v_cn_top } }
+		}
+	}
+}
+
+# State scope. Slot N's record, new (§ 7.1: strength from te_pa_cn_start; its home its protector; Standing with the host
+# from 50; what it cost counts as spent on it, for a rivalry). Probe 3's check arms on the first.
+te_pa_cn_write_new = {
+	set_variable = { name = te_pa_c$N$_firm value = scope:te_pa_cn_firm }
+	set_variable = { name = te_pa_c$N$_home value = scope:te_pa_home }
+	set_variable = { name = te_pa_c$N$_protector value = scope:te_pa_home }
+	set_variable = { name = te_pa_c$N$_str value = te_pa_cn_start }
+	set_variable = { name = te_pa_c$N$_trouble value = 0 }
+	set_variable = { name = te_pa_c$N$_type value = scope:te_pa_cn_firm.var:te_pa_g_type }
+	set_variable = { name = te_pa_c$N$_kind value = 1 }
+	if = {
+		limit = { owner = { is_country_type = decentralized } }
+		set_variable = { name = te_pa_c$N$_kind value = 2 }
+	}
+	set_variable = { name = te_pa_c$N$_stand value = te_pa_cn_stand_start }
+	set_variable = { name = te_pa_c$N$_inv value = 0 }
+	set_variable = { name = te_pa_c$N$_spent value = scope:te_pa_cn_firm.var:te_pa_cn_open_paid }
+	set_variable = { name = te_pa_c$N$_q value = te_history_month_index }
+	te_pa_debug_shc_arm = { N = $N$ }
+}
+
+# ---------------------------------------------------------------------------
+# The firm's answers (§ 7.3): Security of Its Assets Abroad's list (goal 3)
+# ---------------------------------------------------------------------------
+
+# Company scope, the turn. Its most troubled concession's answer: hired force first for a forceful executive (and for
+# anyone but a pacifist once a bribe is working or can't be paid), else bribes. Task 10 (§ 8.6) adds "a friendlier
+# government", campaign money in the host for its side least hostile to foreign property, after the bribe, and the
+# petition for protection (§ 7.4) before both.
+te_pa_act_abroad = {
+	if = {
+		limit = { te_pa_can_hire_force = yes }
+		te_pa_do_hire_force = yes
+	}
+	else_if = {
+		limit = { te_pa_can_bribe = yes }
+		te_pa_do_bribe = yes
+	}
+}
+
+# Company scope. Bribes at its worst concession: funds, secret; the host's counterintelligence rolls once
+# (te_pa_spy_expose_value in the host's scope, as Task 7's espionage reads it). Unexposed, both ledgers' lines name no
+# author (§ 4.6) and its effect shows (Trouble falls for a year); exposed, Standing falls in both countries (the firm's
+# at home, te_pa_exposure_costs; its concession's with the host) and relations between them.
+te_pa_do_bribe = {
+	te_pa_spend_funds = { AMOUNT = te_pa_cn_bribe_cost_value }
+	if = {
+		limit = { var:te_pa_spent ?= 1 }
+		save_scope_as = te_pa_cn_firm
+		set_variable = { name = te_pa_cn_exposed value = 0 }
+		var:te_pa_cn_worst = {
+			save_scope_as = te_pa_cn_state
+			owner = { save_scope_as = te_pa_cn_host }
+			if = {
+				limit = { scope:te_pa_cn_firm = { var:te_pa_cn_worst_n ?= 1 } }
+				set_variable = { name = te_pa_c1_bribe value = te_pa_cn_answer_until }
+				change_variable = { name = te_pa_c1_spent add = scope:te_pa_cn_firm.var:te_pa_spend_amt }
+			}
+			else = {
+				set_variable = { name = te_pa_c2_bribe value = te_pa_cn_answer_until }
+				change_variable = { name = te_pa_c2_spent add = scope:te_pa_cn_firm.var:te_pa_spend_amt }
+			}
+			scope:te_pa_cn_host = {
+				random = {
+					chance = te_pa_spy_expose_value
+					scope:te_pa_cn_firm = { set_variable = { name = te_pa_cn_exposed value = 1 } }
+				}
+			}
+		}
+		if = {
+			limit = { var:te_pa_cn_exposed ?= 1 }
+			te_pa_cn_bribe_exposed = yes
+		}
+		else = {
+			te_pa_cn_worst_log = { VERB = 126 KNOWN = 0 }
+		}
+		remove_variable = te_pa_cn_exposed
+	}
+}
+
+# Company scope (scope:te_pa_cn_firm, scope:te_pa_cn_state its worst concession's state, scope:te_pa_cn_host). The
+# bribe exposed: the line with its author, any earlier unknown bribe lines there get theirs, and the costs.
+te_pa_cn_bribe_exposed = {
+	te_pa_cn_worst_log = { VERB = 127 KNOWN = 1 }
+	te_pa_exposure_costs = yes
+	scope:te_pa_cn_state = {
+		if = {
+			limit = { scope:te_pa_cn_firm = { var:te_pa_cn_worst_n ?= 1 } }
+			set_variable = { name = te_pa_c1_stand value = { value = 0 if = { limit = { has_variable = te_pa_c1_stand } value = var:te_pa_c1_stand } add = te_pa_cn_bribe_stand_host min = 0 } }
+		}
+		else = {
+			set_variable = { name = te_pa_c2_stand value = { value = 0 if = { limit = { has_variable = te_pa_c2_stand } value = var:te_pa_c2_stand } add = te_pa_cn_bribe_stand_host min = 0 } }
+		}
+	}
+	scope:te_pa_home = {
+		change_relations = { country = scope:te_pa_cn_host value = te_pa_cn_bribe_relations }
+		te_pa_cn_reveal_in = yes
+	}
+	scope:te_pa_cn_host = { te_pa_cn_reveal_in = yes }
+}
+
+# Country scope, a ledger's home (scope:te_pa_cn_firm, scope:te_pa_cn_state). Its unknown bribe lines (126) by that firm
+# at that state get their author.
+te_pa_cn_reveal_in = {
+	if = {
+		limit = { has_variable_list = te_pa_ledger }
+		save_scope_as = te_pa_l_home
+		every_in_list = {
+			variable = te_pa_ledger
+			limit = {
+				var:te_pa_l_known ?= 0
+				var:te_pa_l_verb ?= 126
+				var:te_pa_l_actor ?= scope:te_pa_cn_firm
+				var:te_pa_l_target ?= scope:te_pa_cn_state
+			}
+			set_variable = { name = te_pa_l_known value = 1 }
+		}
+		te_pa_ledger_view_rebuild = yes
+	}
+}
+
+# Company scope. Hired force at its worst concession: funds and Standing (§ 7.3); for a year its Trouble falls, and the
+# turn's roll may make an incident that gives its home country infamy, the host its victim (create_incident).
+te_pa_do_hire_force = {
+	te_pa_spend_funds = { AMOUNT = te_pa_cn_force_cost_value }
+	if = {
+		limit = { var:te_pa_spent ?= 1 }
+		save_scope_as = te_pa_cn_firm
+		set_variable = { name = te_pa_stand value = te_pa_stand_after_force }
+		var:te_pa_cn_worst = {
+			save_scope_as = te_pa_cn_state
+			owner = { save_scope_as = te_pa_cn_host }
+			if = {
+				limit = { scope:te_pa_cn_firm = { var:te_pa_cn_worst_n ?= 1 } }
+				set_variable = { name = te_pa_c1_force value = te_pa_cn_answer_until }
+				change_variable = { name = te_pa_c1_spent add = scope:te_pa_cn_firm.var:te_pa_spend_amt }
+			}
+			else = {
+				set_variable = { name = te_pa_c2_force value = te_pa_cn_answer_until }
+				change_variable = { name = te_pa_c2_spent add = scope:te_pa_cn_firm.var:te_pa_spend_amt }
+			}
+		}
+		te_pa_cn_worst_log = { VERB = 128 KNOWN = 1 }
+		random = {
+			chance = te_pa_cn_incident_chance
+			te_pa_cn_incident = yes
+		}
+	}
+}
+
+# Company scope (scope:te_pa_cn_firm, scope:te_pa_cn_state, scope:te_pa_cn_host). The incident (§ 7.3, § 12.2's "an
+# incident in its name"): infamy for the home country with the host its victim, Standing with the host lost, a line in
+# both ledgers that says whose men they were.
+te_pa_cn_incident = {
+	scope:te_pa_home = {
+		create_incident = {
+			country = scope:te_pa_cn_host
+			value = te_pa_cn_incident_infamy
+		}
+	}
+	scope:te_pa_cn_state = {
+		if = {
+			limit = { scope:te_pa_cn_firm = { var:te_pa_cn_worst_n ?= 1 } }
+			set_variable = { name = te_pa_c1_stand value = { value = 0 if = { limit = { has_variable = te_pa_c1_stand } value = var:te_pa_c1_stand } add = te_pa_cn_force_stand_host min = 0 } }
+		}
+		else = {
+			set_variable = { name = te_pa_c2_stand value = { value = 0 if = { limit = { has_variable = te_pa_c2_stand } value = var:te_pa_c2_stand } add = te_pa_cn_force_stand_host min = 0 } }
+		}
+	}
+	te_pa_cn_worst_log = { VERB = 129 KNOWN = 1 }
+}
+
+# Company scope (scope:te_pa_cn_firm, scope:te_pa_cn_state its worst concession's state). A line about it in both
+# ledgers.
+te_pa_cn_worst_log = {
+	scope:te_pa_cn_state = {
+		if = {
+			limit = { scope:te_pa_cn_firm = { var:te_pa_cn_worst_n ?= 1 } }
+			te_pa_cn_log_both = { N = 1 VERB = $VERB$ KNOWN = $KNOWN$ }
+		}
+		else = {
+			te_pa_cn_log_both = { N = 2 VERB = $VERB$ KNOWN = $KNOWN$ }
+		}
+	}
+}
+
+# ---------------------------------------------------------------------------
+# The ledgers: a concession's line in its home's ledger and its host's
+# ---------------------------------------------------------------------------
+
+# State scope, the concession's state. VERB about slot N's firm in its home's ledger and, unless the host is a
+# decentralized nation (which keeps none a player reads), the host's. Each line's target is the state; te_pa_l_country
+# names the other country: scope:te_pa_cn_log_vs when the caller saved it (a rival's home), else the host on the home's
+# line and the home on the host's. te_pa_cn_log_size, a state variable the caller set, is the size (cleared here).
+te_pa_cn_log_both = {
+	te_pa_cn_log_home = { N = $N$ VERB = $VERB$ KNOWN = $KNOWN$ }
+	clear_saved_scope = te_pa_cn_log_host
+	owner ?= { save_scope_as = te_pa_cn_log_host }
+	if = {
+		limit = {
+			exists = scope:te_pa_cn_log_host
+			NOT = { scope:te_pa_cn_log_host = { is_country_type = decentralized } }
+			NOT = { var:te_pa_c$N$_home ?= scope:te_pa_cn_log_host }
+		}
+		save_scope_as = te_pa_cn_log_state
+		var:te_pa_c$N$_firm ?= { save_scope_as = te_pa_l_actor }
+		save_scope_as = te_pa_l_target
+		if = {
+			limit = { has_variable = te_pa_cn_log_size }
+			save_scope_value_as = { name = te_pa_l_size value = var:te_pa_cn_log_size }
+		}
+		owner = {
+			te_pa_ledger_add = { VERB = $VERB$ KNOWN = $KNOWN$ }
+			if = {
+				limit = { exists = scope:te_pa_l_new }
+				scope:te_pa_l_new = {
+					if = {
+						limit = { exists = scope:te_pa_cn_log_vs }
+						set_variable = { name = te_pa_l_country value = scope:te_pa_cn_log_vs }
+					}
+					else = {
+						set_variable = { name = te_pa_l_country value = scope:te_pa_cn_log_state.var:te_pa_c$N$_home }
+					}
+					te_pa_cn_note_why = yes
+				}
+			}
+		}
+	}
+	te_pa_drop = { VAR = te_pa_cn_log_size }
+}
+
+# Container scope, a new ledger entry (scope:te_pa_cn_log_state its state). An expulsion's reason, when the state holds
+# one staged (te_pa_cn_log_why: te_pa_ex_expel), as te_pa_l_ex_why (te_pa_ledger_ex_why names it).
+te_pa_cn_note_why = {
+	if = {
+		limit = { scope:te_pa_cn_log_state = { has_variable = te_pa_cn_log_why } }
+		set_variable = { name = te_pa_l_ex_why value = scope:te_pa_cn_log_state.var:te_pa_cn_log_why }
+	}
+}
+
+# State scope. VERB about slot N's firm in its home's ledger only.
+te_pa_cn_log_home = {
+	save_scope_as = te_pa_cn_log_state
+	if = {
+		limit = { has_variable = te_pa_c$N$_home }
+		var:te_pa_c$N$_firm ?= { save_scope_as = te_pa_l_actor }
+		save_scope_as = te_pa_l_target
+		if = {
+			limit = { has_variable = te_pa_cn_log_size }
+			save_scope_value_as = { name = te_pa_l_size value = var:te_pa_cn_log_size }
+		}
+		var:te_pa_c$N$_home = {
+			te_pa_ledger_add = { VERB = $VERB$ KNOWN = $KNOWN$ }
+			if = {
+				limit = { exists = scope:te_pa_l_new }
+				scope:te_pa_l_new = {
+					if = {
+						limit = { exists = scope:te_pa_cn_log_vs }
+						set_variable = { name = te_pa_l_country value = scope:te_pa_cn_log_vs }
+					}
+					else_if = {
+						limit = { scope:te_pa_cn_log_state = { exists = owner } }
+						set_variable = { name = te_pa_l_country value = scope:te_pa_cn_log_state.owner }
+					}
+					te_pa_cn_note_why = yes
+				}
+			}
+		}
+	}
+}
+
+# ---------------------------------------------------------------------------
+# The quarter (te_pa_quarter's walk of the firms, scope:te_pa_home)
+# ---------------------------------------------------------------------------
+
+# Company scope. A firm with concessions walks the index for its slots (te_pa_cn_slot_quarter), its tallies made again
+# from what it finds, and its rivals' list (te_pa_cn_rival_firms) with them. A firm with none does nothing.
+te_pa_abroad_firm_quarter = {
+	if = {
+		limit = { te_pa_v_cn_n > 0 }
+		save_scope_as = te_pa_cn_firm
+		te_pa_cn_index_check = yes
+		set_variable = { name = te_pa_cn_n value = 0 }
+		set_variable = { name = te_pa_cn_paid_n value = 0 }
+		set_variable = { name = te_pa_cn_yield value = 0 }
+		set_variable = { name = te_pa_cn_press value = 0 }
+		set_variable = { name = te_pa_cn_top value = 0 }
+		set_variable = { name = te_pa_cn_rivals value = 0 }
+		set_variable = { name = te_pa_cn_worst_trouble value = -1 }
+		te_pa_drop = { VAR = te_pa_cn_worst }
+		te_pa_drop = { VAR = te_pa_cn_worst_n }
+		if = {
+			limit = { has_variable_list = te_pa_cn_rival_firms }
+			clear_variable_list = te_pa_cn_rival_firms
+		}
+		if = {
+			limit = { has_global_variable_list = te_pa_concession_states }
+			every_in_global_list = {
+				variable = te_pa_concession_states
+				limit = { te_pa_cn_holds_firm = yes }
+				if = {
+					limit = { te_pa_cn_slot_of = { N = 1 } }
+					te_pa_cn_slot_quarter = { N = 1 M = 2 }
+				}
+				if = {
+					limit = { te_pa_cn_slot_of = { N = 2 } }
+					te_pa_cn_slot_quarter = { N = 2 M = 1 }
+				}
+			}
+		}
+		if = {
+			limit = { var:te_pa_cn_worst_trouble < 0 }
+			set_variable = { name = te_pa_cn_worst_trouble value = 0 }
+		}
+		if = {
+			limit = { var:te_pa_cn_n <= 0 }
+			te_pa_cn_drop_firm = yes
+		}
+	}
+}
+
+# Any scope. The index again from the states when it is missing (an older save; the teardown clears it, and the rule
+# back on finds it gone): every state with a slot. A world walk, once, while some firm counts a concession.
+te_pa_cn_index_check = {
+	if = {
+		limit = { NOT = { has_global_variable_list = te_pa_concession_states } }
+		every_state = {
+			limit = {
+				OR = {
+					has_variable = te_pa_c1_str
+					has_variable = te_pa_c2_str
+				}
+			}
+			add_to_global_variable_list = { name = te_pa_concession_states target = this }
+		}
+	}
+}
+
+# State scope, slot N of scope:te_pa_cn_firm (M the other slot), scope:te_pa_home its home. The concession's quarter:
+#   - it ends when its state is no longer another country's (the home took it, or it has no owner);
+#   - its record kept current (a revolution's winner continues the firm's home), its kind read from its host;
+#   - upkeep through te_pa_spend_funds: paid, it grows (faster under investment rights, § 7.6); unpaid, it decays;
+#   - its rival (§ 7.2) and its Trouble (§ 7.3), which wears it down above 50; its Standing with the host drifts back;
+#   - Involvement in its region by its strength (§ 7.1, probe 1: involvement_added);
+#   - at 0 it is abandoned; otherwise it counts in the firm's tallies, and a frontier concession writes its trading
+#     post onto the home's colony state in the region.
+te_pa_cn_slot_quarter = {
+	save_scope_as = te_pa_cn_state
+	te_pa_debug_shc_read = { N = $N$ }
+	te_pa_cn_load = { N = $N$ }
+	if = {
+		limit = {
+			OR = {
+				NOT = { exists = owner }
+				owner = scope:te_pa_home
+			}
+		}
+		te_pa_cn_close = { N = $N$ VERB = 121 }
+	}
+	else = {
+		owner = { save_scope_as = te_pa_cn_host }
+		if = {
+			limit = {
+				has_variable = te_pa_c$N$_type
+				OR = {
+					var:te_pa_c$N$_type > te_pa_cn_ref_type
+					var:te_pa_c$N$_type < te_pa_cn_ref_type
+				}
+			}
+			te_pa_gen_cn_remove_all = yes
+		}
+		set_variable = { name = te_pa_c$N$_firm value = scope:te_pa_cn_firm }
+		set_variable = { name = te_pa_c$N$_home value = scope:te_pa_home }
+		set_variable = { name = te_pa_c$N$_type value = scope:te_pa_cn_firm.var:te_pa_g_type }
+		set_variable = { name = te_pa_c$N$_q value = te_history_month_index }
+		set_variable = { name = te_pa_cn_w_kind value = 1 }
+		if = {
+			limit = { scope:te_pa_cn_host = { is_country_type = decentralized } }
+			set_variable = { name = te_pa_cn_w_kind value = 2 }
+		}
+		if = {
+			limit = { scope:te_pa_cn_firm = { te_pa_retrenching = no } }
+			te_pa_drop = { VAR = te_pa_cn_w_unpaid }
+		}
+		scope:te_pa_cn_firm = { te_pa_spend_funds = { AMOUNT = te_pa_cn_upkeep_value } }
+		if = {
+			limit = { scope:te_pa_cn_firm = { var:te_pa_spent ?= 1 } }
+			set_variable = { name = te_pa_cn_w_str value = te_pa_cn_str_after_growth }
+			set_variable = { name = te_pa_cn_w_spent value = { value = te_pa_v_cn_w_spent add = scope:te_pa_cn_firm.var:te_pa_spend_amt } }
+		}
+		else = {
+			set_variable = { name = te_pa_cn_w_str value = te_pa_cn_str_after_decay }
+		}
+		te_pa_cn_rivalry = { N = $N$ M = $M$ }
+		set_variable = { name = te_pa_cn_w_trouble value = te_pa_cn_trouble_value }
+		set_variable = { name = te_pa_cn_w_str value = te_pa_cn_str_after_wear }
+		set_variable = { name = te_pa_cn_w_stand value = te_pa_cn_stand_after_quarter }
+		set_variable = { name = te_pa_cn_w_spent value = te_pa_cn_spent_after_quarter }
+		te_pa_cn_involve = yes
+		te_pa_cn_save = { N = $N$ }
+		if = {
+			limit = { var:te_pa_c$N$_str <= 0 }
+			te_pa_cn_close = { N = $N$ VERB = 121 }
+		}
+		else = {
+			te_pa_cn_tally = { N = $N$ }
+			if = {
+				limit = { var:te_pa_cn_w_kind ?= 2 }
+				te_pa_cn_post_write = { N = $N$ }
+			}
+		}
+	}
+	te_pa_cn_unload = yes
+}
+
+# State scope. Slot N into the work variables, and back. te_pa_cn_w_copy copies a variable that is set, drops one that
+# is not.
+te_pa_cn_load = {
+	te_pa_cn_w_copy = { FROM = te_pa_c$N$_str TO = te_pa_cn_w_str }
+	te_pa_cn_w_copy = { FROM = te_pa_c$N$_trouble TO = te_pa_cn_w_trouble }
+	te_pa_cn_w_copy = { FROM = te_pa_c$N$_stand TO = te_pa_cn_w_stand }
+	te_pa_cn_w_copy = { FROM = te_pa_c$N$_spent TO = te_pa_cn_w_spent }
+	te_pa_cn_w_copy = { FROM = te_pa_c$N$_inv TO = te_pa_cn_w_inv }
+	te_pa_cn_w_copy = { FROM = te_pa_c$N$_kind TO = te_pa_cn_w_kind }
+	te_pa_cn_w_copy = { FROM = te_pa_c$N$_bribe TO = te_pa_cn_w_bribe }
+	te_pa_cn_w_copy = { FROM = te_pa_c$N$_force TO = te_pa_cn_w_force }
+	te_pa_cn_w_copy = { FROM = te_pa_c$N$_nat TO = te_pa_cn_w_nat }
+	te_pa_cn_w_copy = { FROM = te_pa_c$N$_unpaid TO = te_pa_cn_w_unpaid }
+	te_pa_cn_w_copy = { FROM = te_pa_c$N$_rival TO = te_pa_cn_w_rival }
+	te_pa_cn_w_copy = { FROM = te_pa_c$N$_expel TO = te_pa_cn_w_expel }
+}
+
+te_pa_cn_save = {
+	te_pa_cn_w_copy = { FROM = te_pa_cn_w_str TO = te_pa_c$N$_str }
+	te_pa_cn_w_copy = { FROM = te_pa_cn_w_trouble TO = te_pa_c$N$_trouble }
+	te_pa_cn_w_copy = { FROM = te_pa_cn_w_stand TO = te_pa_c$N$_stand }
+	te_pa_cn_w_copy = { FROM = te_pa_cn_w_spent TO = te_pa_c$N$_spent }
+	te_pa_cn_w_copy = { FROM = te_pa_cn_w_inv TO = te_pa_c$N$_inv }
+	te_pa_cn_w_copy = { FROM = te_pa_cn_w_kind TO = te_pa_c$N$_kind }
+	te_pa_cn_w_copy = { FROM = te_pa_cn_w_unpaid TO = te_pa_c$N$_unpaid }
+	te_pa_cn_w_copy = { FROM = te_pa_cn_w_rival TO = te_pa_c$N$_rival }
+}
+
+te_pa_cn_unload = {
+	te_pa_drop = { VAR = te_pa_cn_w_str }
+	te_pa_drop = { VAR = te_pa_cn_w_trouble }
+	te_pa_drop = { VAR = te_pa_cn_w_stand }
+	te_pa_drop = { VAR = te_pa_cn_w_spent }
+	te_pa_drop = { VAR = te_pa_cn_w_inv }
+	te_pa_drop = { VAR = te_pa_cn_w_kind }
+	te_pa_drop = { VAR = te_pa_cn_w_bribe }
+	te_pa_drop = { VAR = te_pa_cn_w_force }
+	te_pa_drop = { VAR = te_pa_cn_w_nat }
+	te_pa_drop = { VAR = te_pa_cn_w_unpaid }
+	te_pa_drop = { VAR = te_pa_cn_w_rival }
+	te_pa_drop = { VAR = te_pa_cn_w_expel }
+	te_pa_drop = { VAR = te_pa_cn_w_rival_on }
+}
+
+te_pa_cn_w_copy = {
+	if = {
+		limit = { has_variable = $FROM$ }
+		set_variable = { name = $TO$ value = var:$FROM$ }
+	}
+	else = {
+		te_pa_drop = { VAR = $TO$ }
+	}
+}
+
+# State scope, the slot loaded (scope:te_pa_cn_firm, scope:te_pa_cn_state). Its firm's tallies for the quarter.
+te_pa_cn_tally = {
+	save_scope_as = te_pa_cn_tally_state
+	set_variable = { name = te_pa_cn_tally_press value = te_pa_cn_press_value }
+	set_variable = { name = te_pa_cn_tally_yield value = { value = var:te_pa_c$N$_str divide = te_pa_cn_max } }
+	scope:te_pa_cn_firm = {
+		change_variable = { name = te_pa_cn_n add = 1 }
+		change_variable = { name = te_pa_cn_yield add = scope:te_pa_cn_tally_state.var:te_pa_cn_tally_yield }
+		if = {
+			limit = { NOT = { scope:te_pa_cn_tally_state = { var:te_pa_c$N$_unpaid ?= 1 } } }
+			change_variable = { name = te_pa_cn_paid_n add = 1 }
+		}
+		if = {
+			limit = { scope:te_pa_cn_tally_state.var:te_pa_c$N$_str > var:te_pa_cn_top }
+			set_variable = { name = te_pa_cn_top value = scope:te_pa_cn_tally_state.var:te_pa_c$N$_str }
+		}
+		if = {
+			limit = { scope:te_pa_cn_tally_state.var:te_pa_cn_tally_press > var:te_pa_cn_press }
+			set_variable = { name = te_pa_cn_press value = scope:te_pa_cn_tally_state.var:te_pa_cn_tally_press }
+		}
+		if = {
+			limit = { scope:te_pa_cn_tally_state.var:te_pa_c$N$_trouble > var:te_pa_cn_worst_trouble }
+			set_variable = { name = te_pa_cn_worst_trouble value = scope:te_pa_cn_tally_state.var:te_pa_c$N$_trouble }
+			set_variable = { name = te_pa_cn_worst value = scope:te_pa_cn_tally_state }
+			set_variable = { name = te_pa_cn_worst_n value = $N$ }
+		}
+	}
+	remove_variable = te_pa_cn_tally_press
+	remove_variable = te_pa_cn_tally_yield
+}
+
+# State scope, the slot loaded (scope:te_pa_home). Involvement in the state's strategic region by its strength (§ 7.1:
+# "Each quarter a concession adds Involvement in its strategic region in proportion to its strength, through
+# add_involvement"), up to the concession's own cap; the total it added stays on the slot for Task 10's Forbid.
+# Probe 1's check reads the home's interest tier there before and after (te_pa_debug_inv).
+te_pa_cn_involve = {
+	set_variable = { name = te_pa_cn_w_add value = te_pa_cn_inv_quarter_value }
+	if = {
+		limit = { var:te_pa_cn_w_add > 0 }
+		clear_saved_scope = te_pa_cn_region
+		region ?= { save_scope_as = te_pa_cn_region }
+		if = {
+			limit = { exists = scope:te_pa_cn_region }
+			te_pa_debug_inv_arm = yes
+			scope:te_pa_home = {
+				add_involvement = {
+					strategic_region = scope:te_pa_cn_region
+					value = scope:te_pa_cn_state.var:te_pa_cn_w_add
+				}
+			}
+			set_variable = { name = te_pa_cn_w_inv value = te_pa_cn_inv_after }
+			te_pa_debug_inv_read = yes
+		}
+	}
+	remove_variable = te_pa_cn_w_add
+}
+
+# State scope, the frontier concession loaded (scope:te_pa_home). Its trading post (§ 7.1: it "speeds any colony its
+# home country grows in that state region"): the home's unincorporated state in the same state region, if it has one,
+# takes the post's type and the strength of the strongest of its home's concessions there this quarter; the state
+# pulse applies te_pa_post_<type> (state_colony_growth_speed_mult) from it. Task 10's Back starts the colony.
+te_pa_cn_post_write = {
+	save_scope_as = te_pa_cn_post_from
+	clear_saved_scope = te_pa_cn_colony
+	state_region = {
+		random_scope_state = {
+			limit = {
+				owner ?= scope:te_pa_home
+				is_incorporated = no
+			}
+			save_scope_as = te_pa_cn_colony
+		}
+	}
+	if = {
+		limit = { exists = scope:te_pa_cn_colony }
+		scope:te_pa_cn_colony = {
+			if = {
+				limit = {
+					OR = {
+						NOT = { has_variable = te_pa_st_post_str }
+						te_pa_cn_post_age > 0
+						var:te_pa_st_post_str < scope:te_pa_cn_post_from.var:te_pa_c$N$_str
+					}
+				}
+				if = {
+					limit = {
+						has_variable = te_pa_st_post_type
+						OR = {
+							var:te_pa_st_post_type > scope:te_pa_cn_post_from.var:te_pa_c$N$_type
+							var:te_pa_st_post_type < scope:te_pa_cn_post_from.var:te_pa_c$N$_type
+						}
+					}
+					te_pa_gen_post_remove_all = yes
+				}
+				set_variable = { name = te_pa_st_post_type value = scope:te_pa_cn_post_from.var:te_pa_c$N$_type }
+				set_variable = { name = te_pa_st_post_str value = scope:te_pa_cn_post_from.var:te_pa_c$N$_str }
+			}
+			set_variable = { name = te_pa_st_post_q value = te_history_month_index }
+			if = {
+				limit = { NOT = { is_target_in_global_variable_list = { name = te_pa_post_states target = this } } }
+				add_to_global_variable_list = { name = te_pa_post_states target = this }
+			}
+		}
+	}
+}
+
+# State scope, slot N (its own variables name its firm and home). It ends: the line in both ledgers (VERB), its
+# strength 0, so the state pulse takes its modifier off and clears the slot (the Involvement it built stays: only
+# Task 10's Forbid takes it back, § 7.4).
+te_pa_cn_close = {
+	te_pa_cn_log_both = { N = $N$ VERB = $VERB$ KNOWN = 1 }
+	set_variable = { name = te_pa_c$N$_str value = 0 }
+	te_pa_drop = { VAR = te_pa_c$N$_expel }
+}
+
+# Company scope. A firm with no concession left: its tallies go.
+te_pa_cn_drop_firm = {
+	te_pa_drop = { VAR = te_pa_cn_n }
+	te_pa_drop = { VAR = te_pa_cn_paid_n }
+	te_pa_drop = { VAR = te_pa_cn_yield }
+	te_pa_drop = { VAR = te_pa_cn_press }
+	te_pa_drop = { VAR = te_pa_cn_top }
+	te_pa_drop = { VAR = te_pa_cn_rivals }
+	te_pa_drop = { VAR = te_pa_cn_worst }
+	te_pa_drop = { VAR = te_pa_cn_worst_n }
+	te_pa_drop = { VAR = te_pa_cn_worst_trouble }
+	if = {
+		limit = { has_variable_list = te_pa_cn_rival_firms }
+		clear_variable_list = te_pa_cn_rival_firms
+	}
+}
+
+# ---------------------------------------------------------------------------
+# Rivalry (§ 7.2)
+# ---------------------------------------------------------------------------
+
+# State scope, slot N loaded (M the other slot here; scope:te_pa_cn_firm, scope:te_pa_home, scope:te_pa_cn_state). Its
+# rival: the other slot here if another home's, else a concession of another home in another state of the state region.
+# Each side counts the rivalry in its Trouble and its firm's rivals; the stronger by what it spent, its Standing with
+# the host and its home's interest tier takes te_pa_cn_rival_take strength from the weaker each quarter, both homes'
+# ledgers say so when it begins (123) and when the weaker is driven out (124, 125), and relations between the homes
+# fall a little each year it lasts. Only the stronger side acts, so a pair is resolved once a quarter.
+te_pa_cn_rivalry = {
+	set_variable = { name = te_pa_cn_w_rival_on value = 0 }
+	clear_saved_scope = te_pa_cn_rival_state
+	if = {
+		limit = { te_pa_cn_is_rival_slot = { M = $M$ } }
+		save_scope_as = te_pa_cn_rival_state
+		set_variable = { name = te_pa_cn_rslot value = $M$ }
+	}
+	else = {
+		state_region = {
+			random_scope_state = {
+				limit = {
+					NOT = { this = scope:te_pa_cn_state }
+					te_pa_cn_has_rival_slot = yes
+				}
+				save_scope_as = te_pa_cn_rival_state
+				if = {
+					limit = { te_pa_cn_is_rival_slot = { M = 1 } }
+					set_variable = { name = te_pa_cn_rslot value = 1 }
+				}
+				else = {
+					set_variable = { name = te_pa_cn_rslot value = 2 }
+				}
+			}
+		}
+	}
+	if = {
+		limit = { exists = scope:te_pa_cn_rival_state }
+		set_variable = { name = te_pa_cn_w_rival_on value = 1 }
+		set_variable = { name = te_pa_cn_w_score value = te_pa_cn_score_$N$ }
+		scope:te_pa_cn_rival_state = {
+			if = {
+				limit = { var:te_pa_cn_rslot ?= 1 }
+				set_variable = { name = te_pa_cn_rscore value = te_pa_cn_score_1 }
+				var:te_pa_c1_firm ?= { save_scope_as = te_pa_cn_rival_firm }
+				var:te_pa_c1_home ?= { save_scope_as = te_pa_cn_rival_home }
+			}
+			else = {
+				set_variable = { name = te_pa_cn_rscore value = te_pa_cn_score_2 }
+				var:te_pa_c2_firm ?= { save_scope_as = te_pa_cn_rival_firm }
+				var:te_pa_c2_home ?= { save_scope_as = te_pa_cn_rival_home }
+			}
+		}
+		scope:te_pa_cn_firm = {
+			change_variable = { name = te_pa_cn_rivals add = 1 }
+			if = {
+				limit = {
+					exists = scope:te_pa_cn_rival_firm
+					NOT = { is_target_in_variable_list = { name = te_pa_cn_rival_firms target = scope:te_pa_cn_rival_firm } }
+				}
+				add_to_variable_list = { name = te_pa_cn_rival_firms target = scope:te_pa_cn_rival_firm }
+			}
+		}
+		if = {
+			limit = {
+				exists = scope:te_pa_cn_rival_home
+				var:te_pa_cn_w_score > scope:te_pa_cn_rival_state.var:te_pa_cn_rscore
+			}
+			te_pa_cn_rival_win = { N = $N$ }
+		}
+		scope:te_pa_cn_rival_state = {
+			te_pa_drop = { VAR = te_pa_cn_rscore }
+			te_pa_drop = { VAR = te_pa_cn_rslot }
+		}
+		te_pa_drop = { VAR = te_pa_cn_w_score }
+	}
+	else = {
+		te_pa_drop = { VAR = te_pa_cn_w_rival }
+	}
+	clear_saved_scope = te_pa_cn_rival_firm
+	clear_saved_scope = te_pa_cn_rival_home
+}
+
+# State scope, the stronger slot N loaded (scope:te_pa_cn_rival_state, its slot te_pa_cn_rslot, scope:te_pa_cn_rival_home).
+te_pa_cn_rival_win = {
+	set_variable = { name = te_pa_cn_w_str value = te_pa_cn_str_after_take }
+	if = {
+		limit = { NOT = { has_variable = te_pa_cn_w_rival } }
+		set_variable = { name = te_pa_cn_w_rival value = 1 }
+		scope:te_pa_cn_rival_home = { save_scope_as = te_pa_cn_log_vs }
+		te_pa_cn_log_home = { N = $N$ VERB = 123 KNOWN = 1 }
+		scope:te_pa_home = { save_scope_as = te_pa_cn_log_vs }
+		scope:te_pa_cn_rival_state = {
+			if = {
+				limit = { var:te_pa_cn_rslot ?= 1 }
+				te_pa_cn_log_home = { N = 1 VERB = 123 KNOWN = 1 }
+			}
+			else = {
+				te_pa_cn_log_home = { N = 2 VERB = 123 KNOWN = 1 }
+			}
+		}
+		clear_saved_scope = te_pa_cn_log_vs
+	}
+	else = {
+		change_variable = { name = te_pa_cn_w_rival add = 1 }
+		if = {
+			limit = { var:te_pa_cn_w_rival > 4 }
+			set_variable = { name = te_pa_cn_w_rival value = 1 }
+			scope:te_pa_home = {
+				change_relations = { country = scope:te_pa_cn_rival_home value = te_pa_cn_rival_relations }
+			}
+		}
+	}
+	scope:te_pa_cn_rival_state = {
+		if = {
+			limit = { var:te_pa_cn_rslot ?= 1 }
+			set_variable = { name = te_pa_c1_str value = te_pa_cn_str_minus_take_1 }
+		}
+		else = {
+			set_variable = { name = te_pa_c2_str value = te_pa_cn_str_minus_take_2 }
+		}
+	}
+	if = {
+		limit = {
+			scope:te_pa_cn_rival_state = {
+				OR = {
+					AND = {
+						var:te_pa_cn_rslot ?= 1
+						var:te_pa_c1_str <= 0
+					}
+					AND = {
+						var:te_pa_cn_rslot ?= 2
+						var:te_pa_c2_str <= 0
+					}
+				}
+			}
+		}
+		scope:te_pa_home = { save_scope_as = te_pa_cn_log_vs }
+		scope:te_pa_cn_rival_state = {
+			if = {
+				limit = { var:te_pa_cn_rslot ?= 1 }
+				te_pa_cn_close = { N = 1 VERB = 124 }
+			}
+			else = {
+				te_pa_cn_close = { N = 2 VERB = 124 }
+			}
+		}
+		scope:te_pa_cn_rival_home = { save_scope_as = te_pa_cn_log_vs }
+		te_pa_cn_log_home = { N = $N$ VERB = 125 KNOWN = 1 }
+		clear_saved_scope = te_pa_cn_log_vs
+		te_pa_drop = { VAR = te_pa_cn_w_rival }
+	}
+}
+
+# ---------------------------------------------------------------------------
+# The state pulse (te_pa_state_monthly): the concession's and the trading post's modifiers, their one refresh site
+# ---------------------------------------------------------------------------
+
+# State scope, ROOT the state (which the modifiers' multipliers resolve against), with the rule on. A slot its firm
+# hasn't written for te_pa_cn_stale_months decays by itself; each slot's multiplier (its strength over 100 in a weaker
+# country, none on the frontier); one type's two slots share one modifier at the sum (slot 2 folded into slot 1, slot 2
+# applied first, so a same-named add never stacks); a slot at 0 is cleared, and a state with none leaves the index.
+te_pa_cn_state_monthly = {
+	if = {
+		limit = {
+			OR = {
+				has_variable = te_pa_c1_str
+				has_variable = te_pa_c2_str
+			}
+		}
+		te_pa_cn_stale = { N = 1 }
+		te_pa_cn_stale = { N = 2 }
+		te_pa_cn_mult_write = { N = 1 }
+		te_pa_cn_mult_write = { N = 2 }
+		if = {
+			limit = {
+				has_variable = te_pa_c1_type
+				has_variable = te_pa_c2_type
+				var:te_pa_c1_type >= te_pa_cn_slot2_type
+				var:te_pa_c1_type <= te_pa_cn_slot2_type
+			}
+			set_variable = { name = te_pa_st_cn_mult1 value = { value = var:te_pa_st_cn_mult1 add = var:te_pa_st_cn_mult2 } }
+			set_variable = { name = te_pa_st_cn_mult2 value = 0 }
+		}
+		te_pa_gen_cn_apply = { N = 2 }
+		te_pa_gen_cn_apply = { N = 1 }
+		te_pa_cn_clear_dead = { N = 1 }
+		te_pa_cn_clear_dead = { N = 2 }
+		if = {
+			limit = {
+				NOT = { has_variable = te_pa_c1_str }
+				NOT = { has_variable = te_pa_c2_str }
+			}
+			te_pa_drop = { VAR = te_pa_st_cn_mult1 }
+			te_pa_drop = { VAR = te_pa_st_cn_mult2 }
+			if = {
+				limit = { has_global_variable_list = te_pa_concession_states }
+				remove_list_global_variable = { name = te_pa_concession_states target = this }
+			}
+		}
+	}
+	if = {
+		limit = { has_variable = te_pa_st_post_str }
+		if = {
+			limit = { te_pa_cn_post_age > te_pa_cn_stale_months }
+			set_variable = { name = te_pa_st_post_str value = { value = var:te_pa_st_post_str subtract = te_pa_cn_stale_decay min = 0 } }
+		}
+		set_variable = { name = te_pa_st_post_mult value = te_pa_cn_post_mult }
+		te_pa_gen_post_apply = yes
+		if = {
+			limit = { var:te_pa_st_post_str <= 0 }
+			remove_variable = te_pa_st_post_str
+			te_pa_drop = { VAR = te_pa_st_post_type }
+			te_pa_drop = { VAR = te_pa_st_post_q }
+			te_pa_drop = { VAR = te_pa_st_post_mult }
+			if = {
+				limit = { has_global_variable_list = te_pa_post_states }
+				remove_list_global_variable = { name = te_pa_post_states target = this }
+			}
+		}
+	}
+	te_pa_debug_shc_gone_read = yes
+}
+
+# State scope. Slot N, unwritten for te_pa_cn_stale_months (its firm gone without on_company_disbanded, or its home's
+# pulse no longer reaching it), decays by itself.
+te_pa_cn_stale = {
+	if = {
+		limit = {
+			has_variable = te_pa_c$N$_str
+			te_pa_cn_age_$N$ > te_pa_cn_stale_months
+		}
+		set_variable = { name = te_pa_c$N$_str value = { value = var:te_pa_c$N$_str subtract = te_pa_cn_stale_decay min = 0 } }
+	}
+}
+
+# State scope. Slot N's multiplier for its modifier (te_pa_cn_mult_value with the slot loaded), 0 for an empty slot.
+te_pa_cn_mult_write = {
+	set_variable = { name = te_pa_st_cn_mult$N$ value = 0 }
+	if = {
+		limit = { has_variable = te_pa_c$N$_str }
+		te_pa_cn_load = { N = $N$ }
+		set_variable = { name = te_pa_st_cn_mult$N$ value = te_pa_cn_mult_value }
+		te_pa_cn_unload = yes
+	}
+}
+
+# State scope. Slot N at strength 0, its modifier already taken off by this pulse's apply: its record goes.
+te_pa_cn_clear_dead = {
+	if = {
+		limit = {
+			has_variable = te_pa_c$N$_str
+			var:te_pa_c$N$_str <= 0
+		}
+		te_pa_cn_slot_drop = { N = $N$ }
+	}
+}
+
+te_pa_cn_slot_drop = {
+	te_pa_drop = { VAR = te_pa_c$N$_firm }
+	te_pa_drop = { VAR = te_pa_c$N$_home }
+	te_pa_drop = { VAR = te_pa_c$N$_protector }
+	te_pa_drop = { VAR = te_pa_c$N$_str }
+	te_pa_drop = { VAR = te_pa_c$N$_trouble }
+	te_pa_drop = { VAR = te_pa_c$N$_type }
+	te_pa_drop = { VAR = te_pa_c$N$_kind }
+	te_pa_drop = { VAR = te_pa_c$N$_stand }
+	te_pa_drop = { VAR = te_pa_c$N$_spent }
+	te_pa_drop = { VAR = te_pa_c$N$_inv }
+	te_pa_drop = { VAR = te_pa_c$N$_q }
+	te_pa_drop = { VAR = te_pa_c$N$_bribe }
+	te_pa_drop = { VAR = te_pa_c$N$_force }
+	te_pa_drop = { VAR = te_pa_c$N$_rival }
+	te_pa_drop = { VAR = te_pa_c$N$_nat }
+	te_pa_drop = { VAR = te_pa_c$N$_unpaid }
+	te_pa_drop = { VAR = te_pa_c$N$_expel }
+	te_pa_drop = { VAR = te_pa_st_cn_mult$N$ }
+}
+
+# ---------------------------------------------------------------------------
+# Expel the concession (§ 7.3): the host government's major move
+# ---------------------------------------------------------------------------
+#
+# Not on Task 4b's frame: the frame's move is a firm's petition to its own government (te_pa_move_settle declares only a
+# firm the country owns, its answers are the posture's, and its one slot a country is the cap on moves against its own
+# government, § 4.6), where an expulsion is a government's move against another country's firm. So it is a countdown of
+# its own in the frame's shape: one at a time per host, none within a year of the last, six months in the open, the
+# variables cleared before the end event fires (plan Review Focus 3). A player host declares it from the Abroad section
+# (te_pa_ab_expel_sgui) and answers at the end in te_pa.120; an AI host declares the concession it leans hardest to
+# expel at its quarter and answers in script, its reason on the expulsion's ledger lines (te_pa_l_ex_why, its own
+# codes beside the frame's te_pa_l_why: 0 the player's decision, 1 Trouble, 2 a law hostile to foreign property, 3
+# relations, 4 a firm of its own pressing for it). Task 10's petition for protection reads the
+# slot's te_pa_c<N>_expel (§ 7.4: "or when the host declares an expulsion").
+
+# State scope, the concession's state, slot N (WHY its reason code). Declared: the host's countdown, the slot's mark,
+# both ledgers (130), the home's player told.
+te_pa_ex_declare = {
+	save_scope_as = te_pa_ex_decl_state
+	clear_saved_scope = te_pa_ex_decl_firm
+	clear_saved_scope = te_pa_ex_decl_home
+	var:te_pa_c$N$_firm ?= { save_scope_as = te_pa_ex_decl_firm }
+	var:te_pa_c$N$_home ?= { save_scope_as = te_pa_ex_decl_home }
+	owner = {
+		set_variable = { name = te_pa_ex_state value = scope:te_pa_ex_decl_state }
+		set_variable = { name = te_pa_ex_n value = $N$ }
+		set_variable = { name = te_pa_ex_months value = te_pa_ex_countdown }
+		set_variable = { name = te_pa_ex_why value = $WHY$ }
+		if = {
+			limit = { exists = scope:te_pa_ex_decl_firm }
+			set_variable = { name = te_pa_ex_firm value = scope:te_pa_ex_decl_firm }
+		}
+		if = {
+			limit = { exists = scope:te_pa_ex_decl_home }
+			set_variable = { name = te_pa_ex_home value = scope:te_pa_ex_decl_home }
+		}
+	}
+	set_variable = { name = te_pa_c$N$_expel value = 1 }
+	te_pa_cn_log_both = { N = $N$ VERB = 130 KNOWN = 1 }
+	var:te_pa_c$N$_firm ?= { save_scope_as = te_pa_note_firm }
+	save_scope_as = te_pa_note_state
+	var:te_pa_c$N$_home ?= {
+		if = {
+			limit = { is_ai = no }
+			post_notification = te_pa_expel_declared
+		}
+	}
+}
+
+# Country scope, each month (te_pa_monthly). The countdown: a concession that has closed or changed slot in the meantime
+# lapses quietly; at 0 the end.
+te_pa_ex_monthly = {
+	if = {
+		limit = { has_variable = te_pa_ex_months }
+		if = {
+			limit = { te_pa_ex_target_stands = no }
+			te_pa_ex_clear = yes
+		}
+		else = {
+			change_variable = { name = te_pa_ex_months add = -1 }
+			if = {
+				limit = { var:te_pa_ex_months <= 0 }
+				te_pa_ex_end = yes
+			}
+		}
+	}
+}
+
+# Country scope. The end: the move's variables are cleared first (staged as scope:te_pa_ex_ev_state, _firm, _home and
+# te_pa_ex_ev_n for the answer), then a player gets te_pa.120, an AI host answers by its lean, re-read now.
+te_pa_ex_end = {
+	var:te_pa_ex_state = { save_scope_as = te_pa_ex_ev_state }
+	var:te_pa_ex_home ?= { save_scope_as = te_pa_ex_ev_home }
+	var:te_pa_ex_firm ?= { save_scope_as = te_pa_ex_ev_firm }
+	set_variable = { name = te_pa_ex_ev_n value = var:te_pa_ex_n }
+	set_variable = { name = te_pa_ex_ev_why value = var:te_pa_ex_why }
+	te_pa_ex_clear = yes
+	if = {
+		limit = { is_ai = no }
+		trigger_event = { id = te_pa.120 popup = yes }
+	}
+	else = {
+		te_pa_ex_ai_answer = yes
+	}
+}
+
+# Country scope (the AI host; scope:te_pa_ex_ev_state, te_pa_ex_ev_n). It expels if it still leans to, else relents.
+te_pa_ex_ai_answer = {
+	if = {
+		limit = { var:te_pa_ex_ev_n ?= 1 }
+		scope:te_pa_ex_ev_state = { te_pa_ex_lean_now_write = { N = 1 } }
+	}
+	else = {
+		scope:te_pa_ex_ev_state = { te_pa_ex_lean_now_write = { N = 2 } }
+	}
+	if = {
+		limit = { scope:te_pa_ex_ev_state.var:te_pa_ex_lean_now > 0 }
+		te_pa_ex_expel = yes
+	}
+	else = {
+		te_pa_ex_relent = yes
+	}
+	scope:te_pa_ex_ev_state = { te_pa_drop = { VAR = te_pa_ex_lean_now } }
+}
+
+# State scope, slot N of the expulsion's state. How far its host leans to expel it now, onto te_pa_ex_lean_now.
+te_pa_ex_lean_now_write = {
+	save_scope_as = te_pa_cn_state
+	owner = { save_scope_as = te_pa_cn_host }
+	var:te_pa_c$N$_home ?= { save_scope_as = te_pa_ex_chome }
+	var:te_pa_c$N$_firm ?= { save_scope_as = te_pa_cn_firm }
+	te_pa_cn_load = { N = $N$ }
+	set_variable = { name = te_pa_ex_lean_now value = 0 }
+	if = {
+		limit = { exists = scope:te_pa_ex_chome }
+		set_variable = { name = te_pa_ex_lean_now value = te_pa_ex_lean_value }
+	}
+	te_pa_cn_unload = yes
+}
+
+# Country scope (the host; scope:te_pa_ex_ev_state, _home, te_pa_ex_ev_n, te_pa_ex_ev_why). The concession is expelled:
+# it closes (131, the reason on the host's line), relations with its home fall (§ 7.3).
+te_pa_ex_expel = {
+	save_scope_as = te_pa_ex_host_now
+	if = {
+		limit = { te_pa_ex_ev_stands = yes }
+		scope:te_pa_ex_ev_state = {
+			set_variable = { name = te_pa_cn_log_why value = scope:te_pa_ex_host_now.var:te_pa_ex_ev_why }
+		}
+		if = {
+			limit = { var:te_pa_ex_ev_n ?= 1 }
+			scope:te_pa_ex_ev_state = { te_pa_cn_close = { N = 1 VERB = 131 } }
+		}
+		else = {
+			scope:te_pa_ex_ev_state = { te_pa_cn_close = { N = 2 VERB = 131 } }
+		}
+		scope:te_pa_ex_ev_state = { te_pa_drop = { VAR = te_pa_cn_log_why } }
+		if = {
+			limit = { exists = scope:te_pa_ex_ev_home }
+			change_relations = { country = scope:te_pa_ex_ev_home value = te_pa_ex_relations }
+		}
+	}
+	te_pa_ex_ev_clear = yes
+}
+
+# Country scope (the host). It relents: the concession stays (132).
+te_pa_ex_relent = {
+	if = {
+		limit = { te_pa_ex_ev_stands = yes }
+		if = {
+			limit = { var:te_pa_ex_ev_n ?= 1 }
+			scope:te_pa_ex_ev_state = { te_pa_cn_log_both = { N = 1 VERB = 132 KNOWN = 1 } }
+		}
+		else = {
+			scope:te_pa_ex_ev_state = { te_pa_cn_log_both = { N = 2 VERB = 132 KNOWN = 1 } }
+		}
+	}
+	te_pa_ex_ev_clear = yes
+}
+
+# Country scope. The expulsion's variables and the slot's mark go; the year's gap starts.
+te_pa_ex_clear = {
+	if = {
+		limit = { var:te_pa_ex_n ?= 1 }
+		var:te_pa_ex_state ?= { te_pa_drop = { VAR = te_pa_c1_expel } }
+	}
+	else = {
+		var:te_pa_ex_state ?= { te_pa_drop = { VAR = te_pa_c2_expel } }
+	}
+	te_pa_drop = { VAR = te_pa_ex_state }
+	te_pa_drop = { VAR = te_pa_ex_n }
+	te_pa_drop = { VAR = te_pa_ex_months }
+	te_pa_drop = { VAR = te_pa_ex_why }
+	te_pa_drop = { VAR = te_pa_ex_firm }
+	te_pa_drop = { VAR = te_pa_ex_home }
+	set_variable = { name = te_pa_ex_again value = te_pa_ex_again_until }
+}
+
+te_pa_ex_ev_clear = {
+	te_pa_drop = { VAR = te_pa_ex_ev_n }
+	te_pa_drop = { VAR = te_pa_ex_ev_why }
+}
+
+# Country scope, an AI host's quarter (te_pa_quarter): the foreign concession on its soil it leans hardest to expel
+# (te_pa_ex_lean_value), declared above te_pa_ex_line, its reason the largest part. A decentralized nation declares none.
+te_pa_ex_ai_quarter = {
+	if = {
+		limit = {
+			is_ai = yes
+			NOT = { is_country_type = decentralized }
+			te_pa_ex_slot_open = yes
+			has_global_variable_list = te_pa_concession_states
+		}
+		save_scope_as = te_pa_ex_host
+		set_variable = { name = te_pa_ex_best value = te_pa_ex_line }
+		clear_saved_scope = te_pa_ex_pick
+		every_in_global_list = {
+			variable = te_pa_concession_states
+			limit = { owner ?= scope:te_pa_ex_host }
+			te_pa_ex_weigh = { N = 1 }
+			te_pa_ex_weigh = { N = 2 }
+		}
+		if = {
+			limit = { exists = scope:te_pa_ex_pick }
+			scope:te_pa_ex_pick = {
+				if = {
+					limit = { var:te_pa_ex_pick_n ?= 1 }
+					te_pa_ex_declare_ai = { N = 1 }
+				}
+				else = {
+					te_pa_ex_declare_ai = { N = 2 }
+				}
+				remove_variable = te_pa_ex_pick_n
+			}
+		}
+		remove_variable = te_pa_ex_best
+	}
+}
+
+# State scope (scope:te_pa_ex_host). Slot N, a foreign firm's still standing and not yet under an expulsion, weighed.
+te_pa_ex_weigh = {
+	if = {
+		limit = {
+			has_variable = te_pa_c$N$_str
+			var:te_pa_c$N$_str > 0
+			NOT = { var:te_pa_c$N$_home ?= scope:te_pa_ex_host }
+		}
+		save_scope_as = te_pa_cn_state
+		scope:te_pa_ex_host = { save_scope_as = te_pa_cn_host }
+		var:te_pa_c$N$_home ?= { save_scope_as = te_pa_ex_chome }
+		var:te_pa_c$N$_firm ?= { save_scope_as = te_pa_cn_firm }
+		te_pa_cn_load = { N = $N$ }
+		set_variable = { name = te_pa_ex_try value = te_pa_ex_lean_value }
+		if = {
+			limit = { var:te_pa_ex_try > scope:te_pa_ex_host.var:te_pa_ex_best }
+			scope:te_pa_ex_host = { set_variable = { name = te_pa_ex_best value = scope:te_pa_cn_state.var:te_pa_ex_try } }
+			save_scope_as = te_pa_ex_pick
+			set_variable = { name = te_pa_ex_pick_n value = $N$ }
+		}
+		te_pa_cn_unload = yes
+		remove_variable = te_pa_ex_try
+	}
+}
+
+# State scope, the AI host's pick, slot N. Declared with the largest part of its lean as the reason.
+te_pa_ex_declare_ai = {
+	save_scope_as = te_pa_cn_state
+	owner = { save_scope_as = te_pa_cn_host }
+	var:te_pa_c$N$_home ?= { save_scope_as = te_pa_ex_chome }
+	var:te_pa_c$N$_firm ?= { save_scope_as = te_pa_cn_firm }
+	te_pa_cn_load = { N = $N$ }
+	if = {
+		limit = {
+			te_pa_ex_law_part >= te_pa_ex_trouble_part
+			te_pa_ex_law_part >= te_pa_ex_gov_part
+			te_pa_ex_law_part >= te_pa_ex_firm_part
+		}
+		te_pa_cn_unload = yes
+		te_pa_ex_declare = { N = $N$ WHY = 2 }
+	}
+	else_if = {
+		limit = {
+			te_pa_ex_firm_part >= te_pa_ex_trouble_part
+			te_pa_ex_firm_part >= te_pa_ex_gov_part
+		}
+		te_pa_cn_unload = yes
+		te_pa_ex_declare = { N = $N$ WHY = 4 }
+	}
+	else_if = {
+		limit = { te_pa_ex_gov_part >= te_pa_ex_trouble_part }
+		te_pa_cn_unload = yes
+		te_pa_ex_declare = { N = $N$ WHY = 3 }
+	}
+	else = {
+		te_pa_cn_unload = yes
+		te_pa_ex_declare = { N = $N$ WHY = 1 }
+	}
+}
+
+# Country scope, the Abroad section's Expel button (te_pa_ab_expel_sgui, scope:te_pa_ab_row the concession's row). A
+# player host declares; its reason on the line is its own (0).
+te_pa_cmd_expel = {
+	if = {
+		limit = { exists = scope:te_pa_ab_row }
+		scope:te_pa_ab_row = {
+			if = {
+				limit = { var:te_pa_ab_n ?= 1 }
+				var:te_pa_ab_state ?= { te_pa_ex_declare = { N = 1 WHY = 0 } }
+			}
+			else = {
+				var:te_pa_ab_state ?= { te_pa_ex_declare = { N = 2 WHY = 0 } }
+			}
+		}
+	}
+	te_pa_ab_refresh = yes
+}
+
+# ---------------------------------------------------------------------------
+# The Abroad section (§ 14; gui/te_pa_widgets.gui), country scope
+# ---------------------------------------------------------------------------
+
+# Its rows, rebuilt each quarter (te_pa_quarter) and after a player's Expel: te_pa_ab_here, the foreign firms'
+# concessions in this country, and te_pa_ab_out, this country's firms' concessions abroad, by host (each host's in turn).
+# Each row (a container: te_pa_ab_state, _n, _firm, _home, _host, _prot, _str, _trouble, _kind, _rival, _force,
+# _expel) copies one slot. Secrecy (§ 4.6): no row says who paid a bribe; the section counts the bribes taken in this
+# country with their author unknown (te_pa_ab_bribes), as the ledger does.
+te_pa_ab_refresh = {
+	save_scope_as = te_pa_ab_home
+	te_pa_ab_clear = yes
+	set_variable = { name = te_pa_ab_here_count value = 0 }
+	set_variable = { name = te_pa_ab_out_count value = 0 }
+	set_variable = { name = te_pa_ab_bribes value = 0 }
+	if = {
+		limit = { has_global_variable_list = te_pa_concession_states }
+		every_in_global_list = {
+			variable = te_pa_concession_states
+			limit = { owner ?= scope:te_pa_ab_home }
+			te_pa_ab_here_one = { N = 1 }
+			te_pa_ab_here_one = { N = 2 }
+		}
+		every_in_global_list = {
+			variable = te_pa_concession_states
+			limit = {
+				exists = owner
+				OR = {
+					te_pa_ab_out_of = { N = 1 }
+					te_pa_ab_out_of = { N = 2 }
+				}
+			}
+			owner = {
+				if = {
+					limit = { NOT = { is_in_list = te_pa_ab_hosts } }
+					add_to_temporary_list = te_pa_ab_hosts
+				}
+			}
+		}
+		every_in_list = {
+			list = te_pa_ab_hosts
+			save_scope_as = te_pa_ab_host_now
+			every_in_global_list = {
+				variable = te_pa_concession_states
+				limit = { owner ?= scope:te_pa_ab_host_now }
+				if = {
+					limit = { te_pa_ab_out_of = { N = 1 } }
+					te_pa_ab_row_make = { N = 1 LIST = te_pa_ab_out }
+				}
+				if = {
+					limit = { te_pa_ab_out_of = { N = 2 } }
+					te_pa_ab_row_make = { N = 2 LIST = te_pa_ab_out }
+				}
+			}
+		}
+	}
+}
+
+# State scope (scope:te_pa_ab_home the viewing country): slot N is a foreign firm's concession here: its row, and an
+# unexposed bribe counted with no author.
+te_pa_ab_here_one = {
+	if = {
+		limit = {
+			has_variable = te_pa_c$N$_str
+			var:te_pa_c$N$_str > 0
+			NOT = { var:te_pa_c$N$_home ?= scope:te_pa_ab_home }
+		}
+		te_pa_ab_row_make = { N = $N$ LIST = te_pa_ab_here }
+		if = {
+			limit = { te_pa_cn_w_open = { VAR = te_pa_c$N$_bribe } }
+			scope:te_pa_ab_home = { change_variable = { name = te_pa_ab_bribes add = 1 } }
+		}
+	}
+}
+
+# State scope. Slot N's row on LIST.
+te_pa_ab_row_make = {
+	save_scope_as = te_pa_ab_row_state
+	clear_saved_scope = te_pa_ab_row_new
+	create_container = {
+		tags = { te_pa_ab }
+		parent = scope:te_pa_ab_home
+		save_scope_as = te_pa_ab_row_new
+	}
+	if = {
+		limit = { exists = scope:te_pa_ab_row_new }
+		scope:te_pa_ab_row_new = {
+			set_variable = { name = te_pa_ab_state value = scope:te_pa_ab_row_state }
+			set_variable = { name = te_pa_ab_n value = $N$ }
+			te_pa_ab_copy = { N = $N$ FROM = firm TO = te_pa_ab_firm }
+			te_pa_ab_copy = { N = $N$ FROM = home TO = te_pa_ab_home }
+			te_pa_ab_copy = { N = $N$ FROM = protector TO = te_pa_ab_prot }
+			te_pa_ab_copy = { N = $N$ FROM = str TO = te_pa_ab_str }
+			te_pa_ab_copy = { N = $N$ FROM = trouble TO = te_pa_ab_trouble }
+			te_pa_ab_copy = { N = $N$ FROM = kind TO = te_pa_ab_kind }
+			set_variable = { name = te_pa_ab_host value = scope:te_pa_ab_row_state.owner }
+			set_variable = { name = te_pa_ab_rival value = 0 }
+			if = {
+				limit = {
+					scope:te_pa_ab_row_state = {
+						has_variable = te_pa_c$N$_rival
+						var:te_pa_c$N$_rival > 0
+					}
+				}
+				set_variable = { name = te_pa_ab_rival value = 1 }
+			}
+			set_variable = { name = te_pa_ab_force value = 0 }
+			if = {
+				limit = { scope:te_pa_ab_row_state = { te_pa_cn_w_open = { VAR = te_pa_c$N$_force } } }
+				set_variable = { name = te_pa_ab_force value = 1 }
+			}
+			set_variable = { name = te_pa_ab_expel value = 0 }
+			if = {
+				limit = { scope:te_pa_ab_row_state = { var:te_pa_c$N$_expel ?= 1 } }
+				set_variable = { name = te_pa_ab_expel value = 1 }
+			}
+		}
+		scope:te_pa_ab_home = {
+			add_to_variable_list = { name = $LIST$ target = scope:te_pa_ab_row_new }
+			change_variable = { name = $LIST$_count add = 1 }
+		}
+	}
+}
+
+# Container scope, a row (scope:te_pa_ab_row_state its state). Slot N's te_pa_c<N>_<FROM> onto the row as TO.
+te_pa_ab_copy = {
+	if = {
+		limit = { scope:te_pa_ab_row_state = { has_variable = te_pa_c$N$_$FROM$ } }
+		set_variable = { name = $TO$ value = scope:te_pa_ab_row_state.var:te_pa_c$N$_$FROM$ }
+	}
+}
+
+# Country scope. The section's rows go.
+te_pa_ab_clear = {
+	if = {
+		limit = { has_variable_list = te_pa_ab_here }
+		every_in_list = {
+			variable = te_pa_ab_here
+			add_to_temporary_list = te_pa_ab_gone
+		}
+		clear_variable_list = te_pa_ab_here
+	}
+	if = {
+		limit = { has_variable_list = te_pa_ab_out }
+		every_in_list = {
+			variable = te_pa_ab_out
+			add_to_temporary_list = te_pa_ab_gone
+		}
+		clear_variable_list = te_pa_ab_out
+	}
+	every_in_list = {
+		list = te_pa_ab_gone
+		destroy_container = yes
+	}
+}
+
+# ---------------------------------------------------------------------------
+# Retrenchment's cut (Task 8's hook), a failing firm's Let it fail, decolonization (§ 7.6)
+# ---------------------------------------------------------------------------
+
+# Company scope, te_pa_retrench_concession (Task 8, § 11.1's last cut). Its weakest concession it still pays for is
+# marked unpaid: its upkeep (te_pa_cn_upkeep_value) reads 0 while the firm retrenches, so it decays unpaid.
+te_pa_cn_cut_weakest = {
+	save_scope_as = te_pa_cn_firm
+	owner = { save_scope_as = te_pa_home }
+	set_variable = { name = te_pa_cn_best value = 1000 }
+	clear_saved_scope = te_pa_cn_weak
+	if = {
+		limit = { has_global_variable_list = te_pa_concession_states }
+		every_in_global_list = {
+			variable = te_pa_concession_states
+			limit = { te_pa_cn_holds_firm = yes }
+			te_pa_cn_weak_try = { N = 1 }
+			te_pa_cn_weak_try = { N = 2 }
+		}
+	}
+	if = {
+		limit = { exists = scope:te_pa_cn_weak }
+		scope:te_pa_cn_weak = {
+			if = {
+				limit = { var:te_pa_cn_weak_n ?= 1 }
+				set_variable = { name = te_pa_c1_unpaid value = 1 }
+			}
+			else = {
+				set_variable = { name = te_pa_c2_unpaid value = 1 }
+			}
+			remove_variable = te_pa_cn_weak_n
+		}
+	}
+	remove_variable = te_pa_cn_best
+}
+
+# State scope. Slot N, the firm's and still paid, becomes the weakest so far.
+te_pa_cn_weak_try = {
+	if = {
+		limit = {
+			te_pa_cn_slot_of = { N = $N$ }
+			NOT = { var:te_pa_c$N$_unpaid ?= 1 }
+			var:te_pa_c$N$_str < scope:te_pa_cn_firm.var:te_pa_cn_best
+		}
+		if = {
+			limit = { exists = scope:te_pa_cn_weak }
+			scope:te_pa_cn_weak = { te_pa_drop = { VAR = te_pa_cn_weak_n } }
+		}
+		save_scope_as = te_pa_cn_weak
+		set_variable = { name = te_pa_cn_weak_n value = $N$ }
+		scope:te_pa_cn_firm = { set_variable = { name = te_pa_cn_best value = scope:te_pa_cn_weak.var:te_pa_c$N$_str } }
+	}
+}
+
+# Company scope (Task 8's te_pa_holdings_scale): each of its concessions keeps KEEP of its strength.
+te_pa_cn_scale = {
+	save_scope_as = te_pa_cn_firm
+	owner = { save_scope_as = te_pa_home }
+	if = {
+		limit = { has_global_variable_list = te_pa_concession_states }
+		every_in_global_list = {
+			variable = te_pa_concession_states
+			limit = { te_pa_cn_holds_firm = yes }
+			if = {
+				limit = { te_pa_cn_slot_of = { N = 1 } }
+				set_variable = { name = te_pa_c1_str value = { value = var:te_pa_c1_str multiply = $KEEP$ } }
+			}
+			if = {
+				limit = { te_pa_cn_slot_of = { N = 2 } }
+				set_variable = { name = te_pa_c2_str value = { value = var:te_pa_c2_str multiply = $KEEP$ } }
+			}
+		}
+	}
+}
+
+# Country scope, a newly independent country nationalizing (decolonization_events.15, § 7.6). HOW close (full
+# nationalization: every foreign concession in it ends, 133) or trouble (selective: their Trouble rises for five years,
+# 134). Task 10 makes their firms petition for protection.
+te_pa_cn_nationalize = {
+	if = {
+		limit = {
+			te_pa_on = yes
+			has_global_variable_list = te_pa_concession_states
+		}
+		save_scope_as = te_pa_cn_nat_host
+		every_in_global_list = {
+			variable = te_pa_concession_states
+			limit = { owner ?= scope:te_pa_cn_nat_host }
+			te_pa_cn_nationalize_$HOW$ = { N = 1 }
+			te_pa_cn_nationalize_$HOW$ = { N = 2 }
+		}
+	}
+}
+
+te_pa_cn_nationalize_close = {
+	if = {
+		limit = {
+			has_variable = te_pa_c$N$_str
+			var:te_pa_c$N$_str > 0
+			NOT = { var:te_pa_c$N$_home ?= scope:te_pa_cn_nat_host }
+		}
+		te_pa_cn_close = { N = $N$ VERB = 133 }
+	}
+}
+
+te_pa_cn_nationalize_trouble = {
+	if = {
+		limit = {
+			has_variable = te_pa_c$N$_str
+			var:te_pa_c$N$_str > 0
+			NOT = { var:te_pa_c$N$_home ?= scope:te_pa_cn_nat_host }
+		}
+		set_variable = { name = te_pa_c$N$_nat value = te_pa_cn_nat_until }
+		te_pa_cn_log_both = { N = $N$ VERB = 134 KNOWN = 1 }
+	}
+}
+
+# ---------------------------------------------------------------------------
+# The rule off and the firm cleared
+# ---------------------------------------------------------------------------
+
+# Country scope, te_pa_teardown (the rule switched off). This country's expulsion and its Abroad rows; and, once for the
+# world (te_pa_cn_torn, cleared by te_pa_monthly when the rule is on again), every concession modifier and trading post
+# off the states of the two indexes, which are then cleared (te_pa_cn_index_check rebuilds the concessions' when a firm
+# next counts one; a post is written again each quarter). The slots' and posts' records stay on the states, so the
+# rule back on re-applies them at the next state pulse.
+te_pa_abroad_teardown = {
+	if = {
+		limit = { has_variable = te_pa_ex_months }
+		te_pa_ex_clear = yes
+	}
+	te_pa_ab_clear = yes
+	te_pa_drop = { VAR = te_pa_ab_here_count }
+	te_pa_drop = { VAR = te_pa_ab_out_count }
+	te_pa_drop = { VAR = te_pa_ab_bribes }
+	if = {
+		limit = { NOT = { has_global_variable = te_pa_cn_torn } }
+		set_global_variable = { name = te_pa_cn_torn value = 1 }
+		if = {
+			limit = { has_global_variable_list = te_pa_concession_states }
+			every_in_global_list = {
+				variable = te_pa_concession_states
+				te_pa_gen_cn_remove_all = yes
+				te_pa_drop = { VAR = te_pa_st_cn_mult1 }
+				te_pa_drop = { VAR = te_pa_st_cn_mult2 }
+			}
+			clear_global_variable_list = te_pa_concession_states
+		}
+		if = {
+			limit = { has_global_variable_list = te_pa_post_states }
+			every_in_global_list = {
+				variable = te_pa_post_states
+				te_pa_gen_post_remove_all = yes
+				te_pa_drop = { VAR = te_pa_st_post_mult }
+			}
+			clear_global_variable_list = te_pa_post_states
+		}
+	}
+}
+
+# Company scope, te_pa_clear_firm (the company disbanded; scope:te_pa_home its country). Its concessions end with it:
+# each slot reads strength 0, so the state pulse takes its modifier off and clears it (the dissolution's line, 13, says
+# why at home). Probe 3's second reading arms on the first.
+te_pa_abroad_clear = {
+	if = {
+		limit = {
+			te_pa_v_cn_n > 0
+			has_global_variable_list = te_pa_concession_states
+		}
+		save_scope_as = te_pa_cn_firm
+		every_in_global_list = {
+			variable = te_pa_concession_states
+			limit = { te_pa_cn_holds_firm = yes }
+			if = {
+				limit = { te_pa_cn_slot_of = { N = 1 } }
+				te_pa_debug_shc_gone_arm = { N = 1 }
+				set_variable = { name = te_pa_c1_str value = 0 }
+			}
+			if = {
+				limit = { te_pa_cn_slot_of = { N = 2 } }
+				te_pa_debug_shc_gone_arm = { N = 2 }
+				set_variable = { name = te_pa_c2_str value = 0 }
+			}
+		}
+	}
+	te_pa_cn_drop_firm = yes
+	te_pa_drop = { VAR = te_pa_cn_again }
+}
+
+# ---------------------------------------------------------------------------
+# The self-checks (CLAUDE.md, "In-game checks"; docs/testing/private-actors-playtest.md's Self-checks)
+# ---------------------------------------------------------------------------
+
+# state_holds_company (probe 3), state scope, armed as the first concession opens (te_pa_cn_write_new): slot N's
+# te_pa_c<N>_firm was just set to the company. Read at that slot's next quarter (te_pa_cn_slot_quarter), before the
+# quarter writes it again: OK when it reads back as that company (te_pa_cn_slot_of matched it by the scope); BROKEN
+# when only the fallback identity (its type and home) matched it, so a state variable doesn't hold a company scope.
+te_pa_debug_shc_arm = {
+	if = {
+		limit = {
+			NOT = { has_global_variable = te_pa_sc_shc_done }
+			NOT = { has_global_variable = te_pa_sc_shc_armed }
+		}
+		set_global_variable = { name = te_pa_sc_shc_armed value = 1 }
+		set_global_variable = { name = te_pa_sc_shc_state value = this }
+		set_global_variable = { name = te_pa_sc_shc_n value = $N$ }
+		set_global_variable = { name = te_pa_sc_shc_month value = te_history_month_index }
+	}
+}
+
+te_pa_debug_shc_read = {
+	if = {
+		limit = {
+			has_global_variable = te_pa_sc_shc_armed
+			global_var:te_pa_sc_shc_state ?= this
+			global_var:te_pa_sc_shc_n ?= $N$
+		}
+		remove_global_variable = te_pa_sc_shc_armed
+		set_global_variable = { name = te_pa_sc_shc_done value = 1 }
+		if = {
+			limit = { var:te_pa_c$N$_firm ?= scope:te_pa_cn_firm }
+			debug_log = "TE_SELF_CHECK OK state_holds_company slot=$N$ (a state variable set to a company reads back as that company a quarter on) date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
+		else = {
+			debug_log = "TE_SELF_CHECK BROKEN state_holds_company slot=$N$ (te_pa_c<N>_firm doesn't read back as the company it was set to; the slot was found by its type and home. Fallback, built: the type's number and the home country name the firm, te_pa_cn_slot_of's second branch; the Abroad rows' names then need the firm found through the home's companies) date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
+		debug_log_scopes = yes
+	}
+}
+
+# Its second reading, state scope, armed as the first firm with a concession is disbanded (te_pa_abroad_clear, while the
+# company still exists): the slot's company copied to te_pa_sc_shc_gone on the state. Read at the state's pulse a month
+# or more later, the company gone: OK when the variable no longer resolves (a ?= read on it fails cleanly); BROKEN when
+# it still enters a scope, so a slot could name a dissolved firm (the clear at on_company_disbanded keeps every slot
+# clean of it, built; the stale-slot decay covers a company removed without the on-action).
+te_pa_debug_shc_gone_arm = {
+	if = {
+		limit = {
+			NOT = { has_global_variable = te_pa_sc_shg_done }
+			NOT = { has_global_variable = te_pa_sc_shg_armed }
+			has_variable = te_pa_c$N$_firm
+		}
+		set_global_variable = { name = te_pa_sc_shg_armed value = 1 }
+		set_global_variable = { name = te_pa_sc_shg_state value = this }
+		set_global_variable = { name = te_pa_sc_shg_month value = te_history_month_index }
+		set_variable = { name = te_pa_sc_shc_gone value = var:te_pa_c$N$_firm }
+	}
+}
+
+te_pa_debug_shc_gone_read = {
+	if = {
+		limit = {
+			has_global_variable = te_pa_sc_shg_armed
+			global_var:te_pa_sc_shg_state ?= this
+			te_history_month_index > global_var:te_pa_sc_shg_month
+		}
+		remove_global_variable = te_pa_sc_shg_armed
+		set_global_variable = { name = te_pa_sc_shg_done value = 1 }
+		if = {
+			limit = { var:te_pa_sc_shc_gone ?= { always = yes } }
+			debug_log = "TE_SELF_CHECK BROKEN state_holds_company_gone resolves=1 (a state variable holding a disbanded company still enters a scope; the clear at on_company_disbanded is what keeps the slots clean) date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
+		else = {
+			debug_log = "TE_SELF_CHECK OK state_holds_company_gone resolves=0 (a state variable holding a disbanded company no longer resolves, so a ?= read on it fails cleanly) date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
+		te_pa_drop = { VAR = te_pa_sc_shc_gone }
+		remove_global_variable = te_pa_sc_shg_state
+		remove_global_variable = te_pa_sc_shg_month
+	}
+}
+
+# involvement_added (probe 1), state scope inside te_pa_cn_involve (scope:te_pa_home, scope:te_pa_cn_region, the slot
+# loaded): armed at the first add in a region where the home holds no interest tier (None), on that state; the adds the
+# armed state's concessions of that home make are summed (te_pa_sc_inv_sum). Read after each add there: OK once the
+# home's tier in the region has risen (with what was added by then); BROKEN once te_pa_sc_inv_enough (2,500, what
+# vanilla's Texas entry gives a country with none) has gone in and the tier hasn't moved: script-added Involvement
+# doesn't stay, or `value` takes no script value. Degenerate inputs left out: a region where the home is already
+# Observant or more, and too little added to cross a tier. Probe 1's other questions (decay, a cap, a negative value)
+# are the play-test list's.
+te_pa_debug_inv_arm = {
+	if = {
+		limit = {
+			NOT = { has_global_variable = te_pa_sc_inv_done }
+			NOT = { has_global_variable = te_pa_sc_inv_armed }
+			scope:te_pa_home = {
+				NOT = {
+					has_strategic_region_interest_tier = {
+						strategic_region = scope:te_pa_cn_region
+						value >= 1
+					}
+				}
+			}
+		}
+		set_global_variable = { name = te_pa_sc_inv_armed value = 1 }
+		set_global_variable = { name = te_pa_sc_inv_state value = this }
+		set_global_variable = { name = te_pa_sc_inv_home value = scope:te_pa_home }
+		set_global_variable = { name = te_pa_sc_inv_sum value = 0 }
+		set_global_variable = { name = te_pa_sc_inv_month value = te_history_month_index }
+	}
+}
+
+te_pa_debug_inv_read = {
+	if = {
+		limit = {
+			has_global_variable = te_pa_sc_inv_armed
+			global_var:te_pa_sc_inv_state ?= this
+			global_var:te_pa_sc_inv_home ?= scope:te_pa_home
+		}
+		change_global_variable = { name = te_pa_sc_inv_sum add = var:te_pa_cn_w_add }
+		if = {
+			limit = {
+				scope:te_pa_home = {
+					has_strategic_region_interest_tier = {
+						strategic_region = scope:te_pa_cn_region
+						value >= 1
+					}
+				}
+			}
+			debug_log = "TE_SELF_CHECK OK involvement_added added=[GetGlobalVariable('te_pa_sc_inv_sum').GetValue|0] since_month=[GetGlobalVariable('te_pa_sc_inv_month').GetValue|0] (add_involvement from a pulse raised the home's interest tier in the region from None) date=[TimeKeeper.GetCurrentDate.GetString]"
+			te_pa_debug_inv_done = yes
+		}
+		else_if = {
+			limit = { te_pa_sc_inv_added >= te_pa_sc_inv_enough }
+			debug_log = "TE_SELF_CHECK BROKEN involvement_added added=[GetGlobalVariable('te_pa_sc_inv_sum').GetValue|0] since_month=[GetGlobalVariable('te_pa_sc_inv_month').GetValue|0] (the home's tier in the region is still None: script-added Involvement doesn't stay, or add_involvement's value takes no script value. Fallback: add it once when a concession opens, a literal, and never take it back) date=[TimeKeeper.GetCurrentDate.GetString]"
+			te_pa_debug_inv_done = yes
+		}
+	}
+}
+
+te_pa_debug_inv_done = {
+	set_global_variable = { name = te_pa_sc_inv_done value = 1 }
+	remove_global_variable = te_pa_sc_inv_armed
+	remove_global_variable = te_pa_sc_inv_state
+	remove_global_variable = te_pa_sc_inv_home
+	remove_global_variable = te_pa_sc_inv_sum
+	remove_global_variable = te_pa_sc_inv_month
+}

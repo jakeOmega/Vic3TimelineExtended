@@ -48,6 +48,11 @@ te_pa_act = {
 		limit = { var:te_pa_goal ?= 2 }
 		te_pa_act_market = yes
 	}
+	# Task 9 (te_pa_abroad_effects.txt): Security of Its Assets Abroad's answers at its most troubled concession.
+	else_if = {
+		limit = { var:te_pa_goal ?= 3 }
+		te_pa_act_abroad = yes
+	}
 	else_if = {
 		limit = { var:te_pa_goal ?= 4 }
 		te_pa_act_law = yes
@@ -92,13 +97,19 @@ te_pa_act = {
 		limit = { te_pa_can_found_lab = yes }
 		te_pa_do_found_lab = yes
 	}
+	# Task 9 (te_pa_abroad_effects.txt): a concession abroad, for a firm seeking Cheaper Inputs or Dominance with Funds
+	# to spare (§ 7.1), after the goal's verb like the laboratory.
+	if = {
+		limit = { te_pa_can_open_concession = yes }
+		te_pa_do_open_concession = yes
+	}
 }
 
 # Cheaper Inputs (§ 6.3): a buyer of a known cartel's good petitions the state to sue it (a declared move, Task 4b);
 # failing that, it petitions for a lower tariff on its input or, a buyer of a lawful cartel's good, for Antitrust
 # Enforcement (§ 8.4, § 6.3's other form, Task 5b); a buyer of a secret cartel's good pays to expose it; where a
-# tariff taxes its imported inputs, campaign money for the side that would lift it (Task 5a, § 8.3). (Task 9 adds a
-# concession where the good is made.)
+# tariff taxes its imported inputs, campaign money for the side that would lift it (Task 5a, § 8.3). A concession
+# where the good is made is te_pa_act's opportunistic check (Task 9, § 7.1).
 te_pa_act_inputs = {
 	if = {
 		limit = { te_pa_can_declare_suit = yes }
@@ -760,6 +771,11 @@ te_pa_state_monthly = {
 			te_pa_on = yes
 		}
 		te_pa_relief_state_monthly = yes
+	}
+	# Task 9: the concessions here and a trading post's colony growth (te_pa_abroad_effects.txt).
+	if = {
+		limit = { te_pa_on = yes }
+		te_pa_cn_state_monthly = yes
 	}
 	if = {
 		limit = {

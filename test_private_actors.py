@@ -80,10 +80,6 @@ class PressureAndWeightTest(unittest.TestCase):
         for goal in GOAL_CODES:
             with self.subTest(goal=goal):
                 ops = list(items(self.values[f"te_pa_p_{goal}_value"][1]))
-                if goal == "abroad":
-                    # Task 9 replaces it; until then it reads 0 and nothing else
-                    self.assertEqual(ops, [("value", "0")])
-                    continue
                 self.assertEqual(ops[-2:], [("min", "0"), ("max", "te_pa_pressure_max")])
 
     def test_every_weight_ends_clamped_to_half_and_one_and_a_half(self):

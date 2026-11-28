@@ -46,6 +46,11 @@ te_pa_monthly = {
 			limit = { has_global_variable = te_pa_wf_torn }
 			remove_global_variable = te_pa_wf_torn
 		}
+		# Task 9: the same for the concessions' and trading posts' states (te_pa_abroad_teardown).
+		if = {
+			limit = { has_global_variable = te_pa_cn_torn }
+			remove_global_variable = te_pa_cn_torn
+		}
 		# The world's technology cache (te_pa_gen_tech_cache), here once until the global yearly pulse keeps it.
 		if = {
 			limit = { NOT = { has_global_variable = te_pa_tech_cached } }
@@ -94,6 +99,8 @@ te_pa_monthly = {
 		te_pa_politics_monthly = yes
 		# Task 8: a petition for relief opens Task 5b's record; the Boldness swing's expiry (te_pa_relief_effects.txt).
 		te_pa_relief_monthly = yes
+		# Task 9: an expulsion this country declared against a foreign concession counts down (te_pa_abroad_effects.txt).
+		te_pa_ex_monthly = yes
 		te_pa_ov_refresh = yes
 		te_pa_debug_monthly = yes
 	}
@@ -409,6 +416,9 @@ te_pa_quarter = {
 		te_pa_tech_firm_quarter = yes
 		# Task 6: arbitration's welfare and its company town's upkeep and growth (te_pa_workforce_effects.txt).
 		te_pa_workforce_firm_quarter = yes
+		# Task 9: its concessions abroad, their upkeep, strength, rivals, Trouble and Involvement, before the accrual
+		# that their yield joins (te_pa_abroad_effects.txt).
+		te_pa_abroad_firm_quarter = yes
 		te_pa_accrue = yes
 		te_pa_row_sync = yes
 	}
@@ -419,6 +429,10 @@ te_pa_quarter = {
 	te_pa_politics_quarter = yes
 	# Task 6: an AI government's labor action where a firm's seat is in turmoil (te_pa_workforce_effects.txt).
 	te_pa_wf_ai_quarter = yes
+	# Task 9: an AI host's expulsion of a foreign concession (§ 7.3), and the Abroad section's rows
+	# (te_pa_abroad_effects.txt).
+	te_pa_ex_ai_quarter = yes
+	te_pa_ab_refresh = yes
 }
 
 # Company scope. A quarter of a year's Funds (a claim on the investment pool: nothing moves), Connections and
@@ -610,6 +624,12 @@ te_pa_row_sync = {
 		te_pa_copy_scope = { FIRM = te_pa_sync_firm FROM = te_pa_town_state TO = te_pa_r_town_state }
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_arb_until TO = te_pa_r_arb_until }
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_case_labor TO = te_pa_r_case_labor }
+		# Task 9: its concessions abroad (how many, the strongest, the most troubled and where, its rivalries).
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_cn_n TO = te_pa_r_cn_n }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_cn_top TO = te_pa_r_cn_top }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_cn_worst_trouble TO = te_pa_r_cn_trouble }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_cn_rivals TO = te_pa_r_cn_rivals }
+		te_pa_copy_scope = { FIRM = te_pa_sync_firm FROM = te_pa_cn_worst TO = te_pa_r_cn_worst }
 	}
 }
 
@@ -788,6 +808,8 @@ te_pa_teardown = {
 	te_pa_tech_teardown = yes
 	# Task 6: the company towns' and strikebreaking's modifiers (states) and the labor actions' (interest groups).
 	te_pa_workforce_teardown = yes
+	# Task 9: the concessions' and trading posts' modifiers (states) and their index, an expulsion, the Abroad rows.
+	te_pa_abroad_teardown = yes
 	if = {
 		limit = { has_variable_list = te_pa_rows }
 		every_in_list = {
@@ -851,6 +873,8 @@ te_pa_clear_firm = {
 	te_pa_tech_clear = yes
 	# Task 6: its company town (which goes with it) and its labor marks (te_pa_workforce_effects.txt).
 	te_pa_workforce_clear = yes
+	# Task 9: its concessions abroad, which end with it (te_pa_abroad_effects.txt).
+	te_pa_abroad_clear = yes
 	if = {
 		limit = { has_variable = te_pa_init }
 		remove_variable = te_pa_init
