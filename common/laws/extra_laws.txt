@@ -3524,6 +3524,9 @@ law_trust_busting = {
 		country_company_throughput_bonus_add = 0.1                  # competitive gains
 		country_max_companies_add = 1                               # more firms
 		country_wealth_concentration_economy_add = -5               # Wealth Concentration's economic laws term (spec §4.2)
+		# Small business against the trusts (ig attraction design § 6.4,
+		# docs/superpowers/specs/2026-11-28-ig-attraction-expectations-design.md)
+		interest_group_ig_petty_bourgeoisie_pop_attraction_mult = 0.15
 	}
 }
 
@@ -3923,6 +3926,9 @@ law_pro_labor_ministry_of_labor = {
 
 	modifier = {
 		country_institution_ministry_of_labor_max_investment_add = 3
+		# Labor's ministry: workers organize, the shopkeepers' party loses its pull (ig attraction design § 6.4)
+		interest_group_ig_petty_bourgeoisie_pop_attraction_mult = -0.15
+		interest_group_ig_trade_unions_pop_attraction_mult = 0.15
 	}
 
 	ai_enact_weight_modifier = {
@@ -3958,6 +3964,9 @@ law_pro_capital_ministry_of_labor = {
 
 	modifier = {
 		country_institution_ministry_of_labor_max_investment_add = 3
+		# Capital's ministry: business, small and large, sets the terms (ig attraction design § 6.4)
+		interest_group_ig_petty_bourgeoisie_pop_attraction_mult = 0.10
+		interest_group_ig_industrialists_pop_attraction_mult = 0.10
 	}
 
 	ai_enact_weight_modifier = {

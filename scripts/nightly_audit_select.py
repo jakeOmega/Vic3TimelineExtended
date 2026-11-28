@@ -52,6 +52,7 @@ SCAN_ROOTS = ["common", "events", "gui", "localization/english", "map_data", "gf
 EXCLUDED_REGISTRY_GLOBS = [
     "common/ideologies/modified.txt",
     "common/interest_groups/zz_te_ig_female_chance.txt",
+    "common/interest_groups/zz_te_ig_attraction.txt",
     "common/parties/zz_te_party_join_weights.txt",
     "common/buy_packages/00_buy_packages.txt",
     "common/script_values/auto_combat_unit_market_costs.txt",
@@ -231,7 +232,8 @@ INTENTIONALLY_NOT_EXCLUDED = {
     "common/goods/*.txt": "input to pm_costs.py — vanilla goods data, not generator output",
     "common/pop_needs/*.txt": "input to gen_tax_code.py (consumption-goods catalog) — hand-authored pop needs, not generator output",
     "common/ideologies/*.txt": "input to apply_ideologies.py — vanilla ideology data (modified.txt is the actual output)",
-    "common/interest_groups/*.txt": "input to ig_feminism.py — vanilla interest groups (zz_te_ig_female_chance.txt is the actual output)",
+    "common/interest_groups/*.txt": "input to ig_feminism.py and gen_ig_attraction.py — vanilla interest groups (zz_te_ig_female_chance.txt and zz_te_ig_attraction.txt are the actual outputs)",
+    "common/script_values/te_ig_attraction_values.txt": "hand-authored coefficients the generated zz_te_ig_attraction.txt reads by name (gen_ig_attraction.py writes the INJECTs, not these values)",
     "common/parties/*.txt": "input to gen_party_join_weights.py — vanilla parties (zz_te_party_join_weights.txt is the actual output); the mod's three parties are hand-authored",
     "common/strategic_regions/*.txt": "input to gen_formable_regions.py — vanilla data, not generator output",
     "common/company_types/*.txt": "input to gen_company_building_cleanup.py — hand-authored company definitions",

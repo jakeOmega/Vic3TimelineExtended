@@ -1390,6 +1390,12 @@ class ValidationRoutes:
                     "header_marker": True,
                 },
                 {
+                    "pattern": "common/interest_groups/zz_te_ig_attraction.txt",
+                    "owner": "scripts/generators/gen_ig_attraction.py",
+                    "input": "vanilla Petty Bourgeoisie and Trade Unions pop_weight",
+                    "header_marker": True,
+                },
+                {
                     "pattern": "common/buy_packages/00_buy_packages.txt",
                     "owner": "pop_needs_curves.py",
                     "input": "mod state",

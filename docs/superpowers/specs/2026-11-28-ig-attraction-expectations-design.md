@@ -3,7 +3,28 @@
 Date: 2026-11-28. From the owner's brainstorm of the same day. Rulings marked
 **owner** are the owner's. Everything else is the designer's call, and the
 owner may revisit any of it with a stated reason. The numbers are first guesses
-from an offline model (§ 8), for the builder to tune. Nothing here is built.
+from an offline model (§ 8), for the builder to tune.
+
+**Built 2026-11-28** as designed, with the § 10 calls as written. System notes:
+`docs/systems/mod_systems/sol_expectations.md` § Interest Group Attraction;
+play-test list: `docs/testing/ig-attraction-playtest.md`. The builder's calls:
+- **The coefficients are script values** (`te_ig_attraction_values.txt`), read
+  by name from the generated terms, so tuning needs no rerun.
+- **One more generated file**, `zz_te_ig_attraction.txt`, beside
+  `zz_te_ig_female_chance.txt` (§ 7's open choice). Two INJECTs of one interest
+  group from two files both apply: the 2026-10-10 replace-or-add probe was two
+  such files.
+- **The boom and bust terms go after `URBAN_POP`** for the PB, ahead of British
+  India's colonial-rule multiplier and every other one, and before
+  `LEADER_POPULARITY` for the Unions.
+- **The per-pop lines show only for a pop with radicals (or loyalists)**: each
+  limit tests the fraction above 0, so a pop with none shows no ×1 line.
+- **The PB's restated field opens with `value = 0`.** Vanilla's has no `value`
+  line, and without one the mod-state parser merges rather than replaces.
+- **The committed file was generated without the game**, from vanilla's two
+  fields rebuilt from the 1.14.2 copies in commit `4ad11d6` plus 1.15's new
+  blocks; both parse identical to the 1.15.2 snapshot, and the first `/reload`
+  with the game confirms the cross-key order.
 
 The owner was away when this was written up. Three of the designer's calls
 change something the owner saw in the brainstorm: the cap in § 6.1, the

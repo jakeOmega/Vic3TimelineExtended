@@ -1,0 +1,34 @@
+﻿# ============================================================================
+# INTEREST GROUP ATTRACTION AGAINST EXPECTATIONS — the coefficients of the Petty Bourgeoisie's and the Trade Unions'
+# attraction terms. The terms are in common/interest_groups/zz_te_ig_attraction.txt, which
+# scripts/generators/gen_ig_attraction.py writes from vanilla's pop_weight; they read these values by name, so tuning
+# needs no rerun. Design: docs/superpowers/specs/2026-11-28-ig-attraction-expectations-design.md; the values are its
+# first guesses from an offline model of the saves (§ 8). test_ig_attraction.py pins them to the design.
+# ============================================================================
+
+# ---- § 6.1: the cap -------------------------------------------------------------------------------------------------
+# The standard of living vanilla's Petty Bourgeoisie terms were tuned for (1836-1936). Each of the four SoL-scaled
+# terms reads min(SoL, reference): the lower strata's base attraction and the Clerks term the lower reference, the
+# middle strata's base attraction the middle one, and the non-agricultural term the pop's own (lower, or middle for
+# everyone else). A pop below its reference is exactly as in vanilla. Mean SoL in the 1964 save: lower 9, middle 15.
+te_ig_attraction_ref_lower = 10
+te_ig_attraction_ref_middle = 20
+
+# ---- § 6.2: boom and bust, from the national SoL expectations gap ---------------------------------------------------
+# The gap is the country's sol_expectations_gap_cached, read as max(gap, -sol_expectations_shift): a fall can't run
+# deeper than the expectations the mod built up, so a country at the default floor (shift 0) has no bust.
+# Falling behind: middle-strata pops add bust_pb_weight x min(-gap, bust_cap) to the Petty Bourgeoisie (status
+# anxiety), lower-strata pops bust_tu_weight x the same to the Trade Unions. Both grow, and neither runs away.
+te_ig_attraction_bust_pb_weight = 10
+te_ig_attraction_bust_tu_weight = 10
+te_ig_attraction_bust_cap = 15
+# Running ahead: non-agricultural pops add boom_pb_weight x min(gap, boom_cap) to the Petty Bourgeoisie. It fades as
+# expectations catch up (a 10-year half-life).
+te_ig_attraction_boom_pb_weight = 2
+te_ig_attraction_boom_cap = 10
+
+# ---- § 6.3: the per-pop term, kept small (owner) --------------------------------------------------------------------
+# Middle-strata radicals multiply the Petty Bourgeoisie's weight, lower-strata radicals the Trade Unions', and
+# lower-strata loyalists the Petty Bourgeoisie's, each by 1 + this x the fraction: at most x1.25, the size of vanilla's
+# own loyalist and radical multipliers.
+te_ig_attraction_per_pop_weight = 0.25
