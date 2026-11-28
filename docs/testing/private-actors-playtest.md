@@ -52,6 +52,33 @@ turn-time checks wait for 20 firms, so the first lines come within a few months 
 | `state_holds_company` (probe 3) | armed as the first concession opens (its slot's `te_pa_c<N>_firm` set to the company); read at the slot's next quarter, before the quarter writes it again. A second line, `state_holds_company_gone`, arms as the first firm with a concession is disbanded (the company copied to `te_pa_sc_shc_gone` on the state) and reads at the state's pulse a month later | `state_holds_company`: the state variable reads back as that company. `_gone`: `resolves=0`, the variable no longer enters a scope once the company is gone | `state_holds_company`: the slot was found only by its firm type's number and home (`te_pa_cn_slot_of`'s second branch), so a state variable doesn't hold a company scope. `_gone resolves=1`: a dissolved company still enters a scope (the clear at `on_company_disbanded` keeps the slots clean either way) | built: the type's number and the home country name the firm (a country establishes a company type once); the Abroad rows' and the map's names then need the firm found through the home's companies (`any_company` by `te_pa_g_type`) |
 | `involvement_added` (probe 1) | armed at the first quarterly `add_involvement` in a region where the concession's home holds no interest tier (None); the adds of that concession summed; read after each add | the home's tier in the region rose (with `added`, what went in by then): Involvement added from a pulse stays long enough to move a tier | `added` reached 2,500 (vanilla's Texas entry's step from None) and the tier is still None: script-added Involvement doesn't stay, or `add_involvement`'s `value` takes no script value (the effect gets `scope:te_pa_cn_state.var:te_pa_cn_w_add`) | Involvement added once when a concession opens, a literal, and never taken back (probe 1's own); a literal ladder if only the script value fails |
 
+## An observer run (Task 11a)
+
+The AI telemetry probe (`docs/testing/ai-probe-runbook.md`, version 7) reads the firms in an unattended run. Set
+Private Actors to Enabled in the lobby before the run (the harness plays under the rules last applied there), then
+run the short check before the long run, as the runbook says:
+
+```bash
+python3 scripts/analysis/ai_probe_report.py check <run folder>/fixture_debug.log
+python3 scripts/analysis/ai_probe_report.py report <run folder>/fixture_debug.log --md <where>.md
+```
+
+- **`check`**: "Private Actors (version 7): rule te_private_actors_enabled" with Z1 and Z2 in every snapshot; the
+  goals and no goal add up to the firms in every snapshot, and the three conditions too (a shortfall is a code the
+  probe does not read). No line saying "a code gen_ai_probe.PA_LEDGER lacks": Tasks 9 and 10's codes (120 to 159)
+  count there until their tiers are added. No "CAP BROKEN": two declarations of one country within a year mean the
+  cap of § 4.6 failed.
+- **Section 6, goals by kind** (the 20 largest economies' firms first): does any goal never win (under 1% of a
+  decade's firms) or always win (over 60%)? This is the plan's Review Focus 1 and the owner's phase-7 question.
+  Security Abroad has nothing to score until Task 9's concessions. In the first decade No goal is high: the firms
+  awaiting their first turn (the next column).
+- **6a, ledger lines a firm-year by tier**: routine moves common, declared ones rare (§ 4.6). Opportunistic counts
+  foundations, presses and laboratories founded; campaign money on a firm's side of the law being enacted counts as
+  routine (it shares the goal's codes).
+- **6b, declared moves a country-decade** against the owner's budget (about one in two or three years: three to five
+  a decade, more than five is over it), the answers by kind, the share the posture's default decided, and the
+  state's actions. Judge whether the world is busy without being noisy, and which kinds of move crowd out the rest.
+
 ## In the game
 
 1. **Records and turns.** Start a game with Private Actors Enabled and play six months. With the console, read

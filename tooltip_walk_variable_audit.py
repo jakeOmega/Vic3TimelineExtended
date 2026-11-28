@@ -1000,10 +1000,13 @@ class Walker:
             st["guarded"] |= guards
         return result
 
-    def _relevant(self, reads, writes, guards, params) -> bool:
+    def _relevant(self, reads, writes, guards, params, seen: frozenset = frozenset()) -> bool:
         """Could a call with these static names matter? It does if it may read
         a name some walk could have written (`Keepers.volatile`: a name
-        written somewhere that nothing keeps), or write or test one."""
+        written somewhere that nothing keeps), or write or test one. A script
+        value read is followed into its own reads once: `seen` holds the values
+        already followed, since a value may read a variable of its own name
+        (the AI probe's `te_aip_id`), which would otherwise recurse forever."""
         pool = self.keepers.volatile
         vals = {k: v[0] for k, v in params.items()}
         for n in list(reads) + list(writes) + list(guards):
@@ -1023,7 +1026,7 @@ class Walker:
             if n in pool:
                 return True
             d = self.mod.defs["value"].get(n)
-            if d is not None and self._relevant(*self.mod.summary(d)[:3], {}):
+            if d is not None and n not in seen and self._relevant(*self.mod.summary(d)[:3], {}, seen | {n}):
                 return True
         return False
 

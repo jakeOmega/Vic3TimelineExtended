@@ -277,6 +277,10 @@ def check(parsed: Parsed, key: dict) -> tuple[list[str], bool]:
         out.extend(check_version_3(parsed, key, records))
     if version >= 4:
         out.extend(check_version_4(parsed, key, records))
+    if version >= key.get("pa_from", 99):
+        lines, good = check_private_actors(parsed, key, records)
+        out.extend(lines)
+        ok = ok and good
     if parsed.k_restarts:
         out.append(f"WARNING: the month count went back {parsed.k_restarts} times: these files hold more than one "
                    "run, whose serials and months collide. Read each run alone.")
@@ -1930,6 +1934,35 @@ def report(parsed: Parsed, key: dict, bucket_years: int = 10, cadence_from: int 
                        f"{w.get('dn_states', '-')} | {w.get('states', '-')} | {w.get('c_states', '-')} | "
                        f"{difference} |")
 
+    # --- 6. Private Actors (version 7, with its rule on) -------------------------------------------------------------
+    pa_rows = [r for r in ai if num(r, "pa_firms") > 0]
+    if pa_rows and key.get("pa_tiers"):
+        decades = [(start, label_of(start), [r for r in rows if num(r, "pa_firms") > 0])
+                   for start, rows in sorted(bucket_rows.items())]
+        decades = [(start, label, rows) for start, label, rows in decades if rows]
+        out.extend(pa_goal_tables(decades, top_ids, key))
+
+        def firms_among(r):
+            return num(r, "pa_firms") > 0
+
+        tiers = key["pa_tiers"]
+        table("6a. Private Actors: what the firms did, ledger lines a firm-year, by tier", [
+            Col(PA_TIER_NAMES.get(tier, tier), ratio=(field(f"n_pa_{tier}"), field("pa_firms")), digits=2,
+                among=firms_among) for tier in tiers
+        ] + [
+            Col("Secret, % of all lines", ratio=(field("n_pa_secret"), pa_lines_of), digits=0, scale=100,
+                among=firms_among),
+        ], note="Each cell is the lines a country's ledger took since its last report over its firms at the report "
+                "(a firm counted once a year), by the tier gen_ai_probe.PA_LEDGER gives each code: routine is a firm's "
+                "verb on its turn (campaign money and patronage on its side of the law being enacted share the codes "
+                "of the goal's own, so they count here too), opportunistic a foundation endowed or a press or a "
+                "laboratory founded, threshold § 4.6's middle tier, declared and answer a major move and how the "
+                "state met it, the state's actions those the tab offers and the AI takes (a charter granted unasked "
+                "among them), outcome what followed a move. A theft's lines are written in the target's ledger too. "
+                "The spec's owner wants minor moves common and major ones rare (§ 4.6): read the declared column "
+                "against 6b.")
+        out.extend(pa_budget_tables(decades, top_ids, parsed.events, key, year_of, bucket_of, label_of))
+
     # --- the last decade's laws and strategies ---------------------------------------------------------------------
     latest = {}
     for record in bucket_rows[last_start]:
@@ -1978,6 +2011,287 @@ def report(parsed: Parsed, key: dict, bucket_years: int = 10, cadence_from: int 
             if chances:
                 out.append(f"Chance to pass when started: {spread(chances, 2)}")
     return "\n".join(out) + "\n"
+
+
+# --- Private Actors (version 7) -------------------------------------------------------------------------------------
+
+# The goals' names in game (te_pa_goal_<code>), by the key's pa_goals.
+PA_GOAL_NAMES = {"inputs": "Cheaper Inputs", "market": "A Protected Market", "abroad": "Security Abroad",
+                 "law": "A Friendly Law", "dominance": "Dominance", "labor": "Labor Peace", "tech": "A Technical Lead",
+                 "survival": "Survival"}
+PA_TIER_NAMES = {"routine": "Routine", "opportunistic": "Opportunistic", "threshold": "Threshold",
+                 "declared": "Declared", "answer": "Answered", "state": "The state's actions", "outcome": "Outcomes",
+                 "goal": "Goal changes", "posture": "Postures set", "chassis": "Executives, firms founded or ended"}
+# The Review Focus's first question (plan, Review Focus 1; spec § 17 phase 7): a goal held by under 1% or over 60% of
+# the firms of a decade never wins, or always does.
+PA_GOAL_NEVER = 0.01
+PA_GOAL_ALWAYS = 0.60
+# The noise budget (spec § 4.6, the owner): "major actions about one in two or three years against the player, fewer
+# if things go well", so a country seeing more than one declared move in two years is over it. The cap under it (one
+# move at a time, a six-month countdown, none within a year of the last's end) leaves twelve months at the least
+# between two declarations of one country: a shorter gap breaks the cap.
+PA_BUDGET_A_DECADE = 5
+PA_CAP_GAP_MONTHS = 12
+# A country-decade is judged against the budget only with this many years reported in it: one move in a single year
+# reads as ten a decade.
+PA_BUDGET_MIN_YEARS = 5
+
+
+def pa_lines_of(r: dict) -> int:
+    """Every ledger line a Z2 line counts, whatever its tier."""
+    return sum(num(r, name) for name in r if name.startswith("n_pa_") and name != "n_pa_secret")
+
+
+def pa_rule_settings(parsed: Parsed, key: dict) -> list[str]:
+    """The Private Actors rule's settings the W lines read (version 7), in month order; [] for a log that names none."""
+    return rule_settings(parsed, key).get("r_pa", [])
+
+
+def check_private_actors(parsed: Parsed, key: dict, records: list[dict]) -> tuple[list[str], bool]:
+    """Version 7: whether Private Actors' lines printed as the rule's setting says they should, and agree with each
+    other. With the rule off they never print, and that is right."""
+    out, ok = [], True
+    settings = pa_rule_settings(parsed, key)
+    on = "te_private_actors_enabled" in settings
+    z1 = [r for r in records if "pa_firms" in r]
+    z2 = [r for r in records if "n_pa_routine" in r]
+    events = [e for e in parsed.events if e["event"].startswith("pa_")]
+    head = "Private Actors (version 7): "
+    if not on and not z1 and not z2 and not events:
+        out.append(head + (f"the rule read {', '.join(settings)}: no Z line, as it should be" if settings else
+                           "no W line names the rule and no Z line printed"))
+        return out, ok
+    if on and not z1:
+        ok = False
+        out.append(head + "the rule was on, but no Z1 line ever printed: the engine dropped te_aip_pa_snapshot's "
+                          "lines (an accessor it cannot render), or te_pa_on read false at the report")
+    if settings and not on and (z1 or z2):
+        out.append(head + f"Z lines printed although every W line read the rule off ({', '.join(settings)})")
+    out.append(head + f"rule {', '.join(settings) or 'unnamed'}; Z1 in {len(z1)} and Z2 in {len(z2)} of "
+                      f"{len(records)} snapshots; {len(events)} E lines "
+                      f"{dict(Counter(e['event'] for e in events).most_common())}")
+    if z1:
+        goals = key.get("pa_goals", [])
+        conditions = key.get("pa_conditions", {})
+        firms = [r for r in z1 if num(r, "pa_firms") > 0]
+        if not firms:
+            out.append("  pa_firms is 0 in every snapshot: no firm records were made (te_pa_monthly's records)")
+        else:
+            whole = sum(1 for r in firms if sum(num(r, f"pa_g_{g}") for g in goals) + num(r, "pa_g_none")
+                        == num(r, "pa_firms"))
+            cond = sum(1 for r in firms if sum(num(r, f"pa_c_{c}") for c in conditions) == num(r, "pa_firms"))
+            out.append(f"  goals + no goal = firms in {whole} of {len(firms)} snapshots with firms; the three "
+                       f"conditions = firms in {cond} of {len(firms)} (a shortfall is a goal or condition code the "
+                       "probe does not read)")
+    if z2:
+        unknown = sum(num(r, "n_pa_unknown") for r in z2)
+        if unknown:
+            out.append(f"  {unknown} ledger lines of a code gen_ai_probe.PA_LEDGER lacks: add its tier there and rerun "
+                       "the generator (Tasks 9 and 10's codes, 120 to 159, if they are newer than the table)")
+        declared = sum(num(r, "n_pa_declared") for r in z2)
+        declares = [e for e in events if e["event"] == "pa_declare"]
+        out.append(f"  declared moves: {declared} counted in Z2 lines, {len(declares)} pa_declare lines (the counters "
+                   "leave out what came after a country's last report)")
+    kinds = key.get("pa_kinds", [])
+    unkind = [e for e in events if e["event"] in ("pa_declare", "pa_answer")
+              and not (isinstance(e.get("kind"), int) and 0 < e["kind"] <= len(kinds))]
+    if unkind:
+        out.append(f"  {len(unkind)} declarations or answers name no kind the key knows: te_pa_move_kind was unset at "
+                   "the declaration, or a kind newer than pa_kinds")
+    breaches = pa_cap_breaches(events)
+    if breaches:
+        out.append(f"  CAP BROKEN: {len(breaches)} declarations within {PA_CAP_GAP_MONTHS} months of the country's "
+                   "last (one at a time, none within a year of the last's end): "
+                   + ", ".join(f"{tag} k={k} ({gap} months)" for tag, k, gap in breaches[:8]))
+    return out, ok
+
+
+def pa_cap_breaches(events: list[dict]) -> list[tuple[str, int, int]]:
+    """Declarations of one country less than PA_CAP_GAP_MONTHS after its last: (tag, month, gap)."""
+    last: dict[tuple, int] = {}
+    out = []
+    for e in sorted((e for e in events if e["event"] == "pa_declare"), key=lambda e: e["k"]):
+        who = (e["tag"], e["id"])
+        if who in last and e["k"] - last[who] < PA_CAP_GAP_MONTHS:
+            out.append((e["tag"], e["k"], e["k"] - last[who]))
+        last[who] = e["k"]
+    return out
+
+
+def pa_goal_shares(rows: list[dict], key: dict) -> dict[str, float] | None:
+    """Each goal's share of the rows' firm-years (and no goal's, and the conditions'), or None with no firms."""
+    firms = sum(num(r, "pa_firms") for r in rows)
+    if firms <= 0:
+        return None
+    names = ([f"pa_g_{g}" for g in key.get("pa_goals", [])] + ["pa_g_none", "pa_unturned"]
+             + [f"pa_c_{c}" for c in key.get("pa_conditions", {})] + ["pa_surv80"])
+    return {name: sum(num(r, name) for r in rows) / firms for name in names} | {"firms": firms}
+
+
+def pa_goal_flags(shares: dict[str, float], key: dict) -> list[tuple[str, float, str]]:
+    """The goals of a decade's shares that never win or always win: (goal, share, 'never' or 'always')."""
+    out = []
+    for goal in key.get("pa_goals", []):
+        share = shares[f"pa_g_{goal}"]
+        if share < PA_GOAL_NEVER:
+            out.append((goal, share, "never"))
+        elif share > PA_GOAL_ALWAYS:
+            out.append((goal, share, "always"))
+    return out
+
+
+def pa_goal_tables(decades: list[tuple[int, str, list[dict]]], top_ids: dict[int, set[int]], key: dict) -> list[str]:
+    """Section 6: goals by kind by decade, the largest economies' firms first, then every AI country's, with the
+    Review Focus's first question answered under them."""
+    goals = key.get("pa_goals", [])
+    conditions = list(key.get("pa_conditions", {}))
+    line = key.get("pa_survival_line", 80)
+    out = ["", "## 6. Private Actors: goals by kind (version 7, the rule on)", "",
+           "Each cell is the share of the decade's firms that held the goal at their country's report (firm-years: a "
+           "firm counted once a year), of all of them. A firm holds no goal before its first turn (Awaiting a first "
+           "turn counts those) or when every goal scores 0. A goal held by under "
+           f"{100 * PA_GOAL_NEVER:.0f}% of the firms of a decade never wins, and by over {100 * PA_GOAL_ALWAYS:.0f}% "
+           "always wins (the plan's Review Focus 1, spec § 17 phase 7): such a cell is marked. Security Abroad has "
+           "no trouble to score until the concessions abroad (Task 9) give firms assets there."]
+    header = ("| Years | Firm-years | " + " | ".join(PA_GOAL_NAMES.get(g, g) for g in goals)
+              + " | No goal | Awaiting a first turn | " + " | ".join(c.capitalize() for c in conditions)
+              + f" | Survival pressure past {line} |")
+    flagged: list[str] = []
+    for lens, title in (("top", f"The {TOP_N} largest AI economies of the decade (by GDP): their firms, %"),
+                        ("all", "Every AI country's firms, %")):
+        out += ["", f"**{title}**", "", header, "|---|---|" + "---|" * (len(goals) + 3 + len(conditions))]
+        for start, label, rows in decades:
+            chosen = [r for r in rows if r["id"] in top_ids.get(start, set())] if lens == "top" else rows
+            shares = pa_goal_shares(chosen, key)
+            if shares is None:
+                out.append(f"| {label} | 0 |" + " - |" * (len(goals) + 3 + len(conditions)))
+                continue
+            marks = {goal: mark for goal, _, mark in pa_goal_flags(shares, key)}
+            if lens == "all":
+                flagged += [f"{label}: {PA_GOAL_NAMES.get(goal, goal)} {100 * share:.1f}% ({mark} wins)"
+                            for goal, share, mark in pa_goal_flags(shares, key)]
+            cells = [f"{100 * shares[f'pa_g_{g}']:.1f}" + (f" **{marks[g]}**" if g in marks else "") for g in goals]
+            cells += [f"{100 * shares[name]:.1f}" for name in ["pa_g_none", "pa_unturned"]
+                      + [f"pa_c_{c}" for c in conditions] + ["pa_surv80"]]
+            out.append(f"| {label} | {shares['firms']:.0f} | " + " | ".join(cells) + " |")
+    out += ["", "**Does any goal never win, or always win?** "
+            + ("; ".join(flagged) + "." if flagged else
+               f"No: in every decade each goal is held by {100 * PA_GOAL_NEVER:.0f}% to {100 * PA_GOAL_ALWAYS:.0f}% "
+               "of every AI country's firms.")]
+    return out
+
+
+def pa_budget_tables(decades, top_ids, events, key, year_of, bucket_of, label_of) -> list[str]:
+    """Section 6b: declared moves a country-decade against § 4.6's noise budget, how they were answered, by kind, and
+    the state's actions; the Review Focus's second question answered under them."""
+    kinds = key.get("pa_kinds", [])
+    ends = key.get("pa_ends", ["granted", "stood aside", "refused"])
+    default_why = key.get("pa_default_why", 1)
+    ledger = key.get("pa_ledger", {})
+    pa_events = [e for e in events if e["event"] in ("pa_declare", "pa_answer", "pa_state")]
+    by_decade: dict[int, list[dict]] = defaultdict(list)
+    for e in pa_events:
+        year = year_of(e["k"])
+        if isinstance(year, int):
+            by_decade[bucket_of(year)].append(e)
+
+    def rates(rows, name):
+        """Each country's count of `name` a decade (its rows' sum over its years reported, times ten), for the
+        countries with PA_BUDGET_MIN_YEARS or more years in the rows."""
+        years, counts = Counter(), Counter()
+        for r in rows:
+            years[r["id"]] += 1
+            counts[r["id"]] += num(r, name)
+        return {ident: 10 * counts[ident] / years[ident] for ident in years if years[ident] >= PA_BUDGET_MIN_YEARS}
+
+    def median_max(values):
+        values = list(values)
+        if not values:
+            return "-"
+        return f"{statistics.median(values):.1f} (max {max(values):.1f})"
+
+    def over(values):
+        values = list(values)
+        if not values:
+            return "-"
+        hits = sum(1 for v in values if v > PA_BUDGET_A_DECADE)
+        return f"{100 * hits / len(values):.0f}% ({hits}/{len(values)})"
+
+    out = ["", "## 6b. Private Actors: declared moves against the noise budget (spec § 4.6)", "",
+           "The owner's budget: a major move against the state about one in two or three years a country, fewer if "
+           f"things go well, so more than {PA_BUDGET_A_DECADE} a decade is over it. The cap beneath it (one move at a "
+           "time, a six-month countdown, none within a year of the last's end) leaves twelve months at the least "
+           "between two declarations; `check` names any shorter gap. A country's rate is its declared moves (Z2's "
+           "n_pa_declared) over its years reported in the decade, times ten, for the countries with firms and "
+           f"{PA_BUDGET_MIN_YEARS} years or more reported in it. The answers are the E lines' (pa_answer), by the "
+           "decade they fell in; the posture's default is an answer whose reason is the posture (the player let the "
+           "event go, or an AI government answered as its posture has it).", "",
+           f"| Years | Countries | Declared a country-decade, {TOP_N} largest: median (max) | Every country: median "
+           f"(max) | Over {PA_BUDGET_A_DECADE} a decade, {TOP_N} largest | Over, every country | Answers: "
+           + " / ".join(ends) + " | Of which the posture's default | The state's actions a country-decade: median "
+           "(max) |",
+           "|---|---|---|---|---|---|---|---|---|"]
+    verdicts, judged = [], 0
+    for start, label, rows in decades:
+        top = [r for r in rows if r["id"] in top_ids.get(start, set())]
+        declared_top, declared_all = rates(top, "n_pa_declared"), rates(rows, "n_pa_declared")
+        answers = [e for e in by_decade.get(start, []) if e["event"] == "pa_answer"]
+        shapes = Counter(num(e, "verb") - 30 for e in answers)
+        defaults = sum(1 for e in answers if num(e, "why") == default_why)
+        out.append(f"| {label} | {len({r['id'] for r in rows})} | {median_max(declared_top.values())} | "
+                   f"{median_max(declared_all.values())} | {over(declared_top.values())} | "
+                   f"{over(declared_all.values())} | " + " / ".join(str(shapes[i]) for i in range(1, len(ends) + 1))
+                   + f" | {defaults} | {median_max(rates(rows, 'n_pa_state').values())} |")
+        judged += len(declared_all)
+        for name, values in ((f"the {TOP_N} largest", declared_top), ("every country", declared_all)):
+            if values and statistics.median(values.values()) > PA_BUDGET_A_DECADE:
+                verdicts.append(f"{label}: {name} median {statistics.median(values.values()):.1f} a decade")
+
+    declares = [e for e in pa_events if e["event"] == "pa_declare"]
+    if declares:
+        def kind_of(e):
+            k = e.get("kind")
+            return kinds[k - 1] if isinstance(k, int) and 0 < k <= len(kinds) else "unknown"
+
+        out += ["", "**By kind, the whole run** (the E lines)", "",
+                "| Kind | Declared | " + " | ".join(end.capitalize() for end in ends)
+                + " | The posture's default | Not answered (lapsed, or under way at the end) |",
+                "|---|---|" + "---|" * (len(ends) + 2)]
+        answers = [e for e in pa_events if e["event"] == "pa_answer"]
+        for kind in [*kinds, "unknown"]:
+            mine = [e for e in declares if kind_of(e) == kind]
+            met = [e for e in answers if kind_of(e) == kind]
+            if not mine and not met:
+                continue
+            shapes = Counter(num(e, "verb") - 30 for e in met)
+            out.append(f"| {kind} | {len(mine)} | " + " | ".join(str(shapes[i]) for i in range(1, len(ends) + 1))
+                       + f" | {sum(1 for e in met if num(e, 'why') == default_why)} | {len(mine) - len(met)} |")
+        goals = key.get("pa_goals", [])
+        by_goal = Counter(num(e, "goal") for e in declares)
+        out += ["", "The declaring firm's goal: " + ", ".join(
+            f"{PA_GOAL_NAMES.get(goals[g - 1], goals[g - 1]) if 0 < g <= len(goals) else 'none'} {n}"
+            for g, n in by_goal.most_common())]
+    acts = Counter(num(e, "verb") for e in pa_events if e["event"] == "pa_state")
+    if acts:
+        def act(code):
+            # An answer's code logged as the state's action: no move was there to answer (te_pa_sa_charter).
+            if code == 31:
+                return "grants a charter unasked"
+            return ledger.get(str(code), [None, f"code {code}"])[1]
+        out += ["", "The state's actions, the whole run: "
+                + ", ".join(f"{act(code)} {n}" for code, n in acts.most_common()) + "."]
+    breaches = pa_cap_breaches(pa_events)
+    if verdicts:
+        verdict = "No: " + "; ".join(verdicts) + "."
+    elif judged:
+        verdict = (f"Yes: in every decade the median country with firms declares {PA_BUDGET_A_DECADE} or fewer a "
+                   "decade.")
+    else:
+        verdict = (f"Not judged: no country with firms reported {PA_BUDGET_MIN_YEARS} years in any decade.")
+    out += ["", "**Are declared moves within § 4.6's budget?** " + verdict
+            + (f" The cap broke {len(breaches)} times (`check` lists them)." if breaches else
+               " The cap held: no country declared twice within a year.")]
+    return out
 
 
 def write_parse(parsed: Parsed, folder: Path) -> None:

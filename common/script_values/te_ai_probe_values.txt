@@ -2766,3 +2766,192 @@ te_aip_w_r_bank = {
 	else_if = { limit = { te_banking_system_on = yes } value = 2 }
 	else_if = { limit = { te_banking_system_on = no } value = 3 }
 }
+te_aip_w_r_pa = {
+	value = 0
+	if = { limit = { te_pa_on = no } value = 1 }
+	else_if = { limit = { te_pa_on = yes } value = 2 }
+}
+
+# --- version 7: Private Actors (PA_LINES), the country's firms and what they did, by tier ---
+te_aip_pa_firms = {
+	value = 0
+	every_company = {
+		limit = { has_variable = te_pa_init }
+		add = 1
+	}
+}
+te_aip_pa_unturned = {
+	value = 0
+	every_company = {
+		limit = { has_variable = te_pa_init var:te_pa_turns ?= 0 }
+		add = 1
+	}
+}
+te_aip_pa_g_inputs = {
+	value = 0
+	every_company = {
+		limit = { has_variable = te_pa_init var:te_pa_goal ?= 1 }
+		add = 1
+	}
+}
+te_aip_pa_g_market = {
+	value = 0
+	every_company = {
+		limit = { has_variable = te_pa_init var:te_pa_goal ?= 2 }
+		add = 1
+	}
+}
+te_aip_pa_g_abroad = {
+	value = 0
+	every_company = {
+		limit = { has_variable = te_pa_init var:te_pa_goal ?= 3 }
+		add = 1
+	}
+}
+te_aip_pa_g_law = {
+	value = 0
+	every_company = {
+		limit = { has_variable = te_pa_init var:te_pa_goal ?= 4 }
+		add = 1
+	}
+}
+te_aip_pa_g_dominance = {
+	value = 0
+	every_company = {
+		limit = { has_variable = te_pa_init var:te_pa_goal ?= 5 }
+		add = 1
+	}
+}
+te_aip_pa_g_labor = {
+	value = 0
+	every_company = {
+		limit = { has_variable = te_pa_init var:te_pa_goal ?= 6 }
+		add = 1
+	}
+}
+te_aip_pa_g_tech = {
+	value = 0
+	every_company = {
+		limit = { has_variable = te_pa_init var:te_pa_goal ?= 7 }
+		add = 1
+	}
+}
+te_aip_pa_g_survival = {
+	value = 0
+	every_company = {
+		limit = { has_variable = te_pa_init var:te_pa_goal ?= 8 }
+		add = 1
+	}
+}
+te_aip_pa_g_none = {
+	value = 0
+	every_company = {
+		limit = { has_variable = te_pa_init var:te_pa_goal ?= 0 }
+		add = 1
+	}
+}
+te_aip_pa_c_prospering = {
+	value = 0
+	every_company = {
+		limit = { has_variable = te_pa_init var:te_pa_cond ?= 1 }
+		add = 1
+	}
+}
+te_aip_pa_c_steady = {
+	value = 0
+	every_company = {
+		limit = { has_variable = te_pa_init var:te_pa_cond ?= 0 }
+		add = 1
+	}
+}
+te_aip_pa_c_failing = {
+	value = 0
+	every_company = {
+		limit = { has_variable = te_pa_init var:te_pa_cond ?= -1 }
+		add = 1
+	}
+}
+te_aip_pa_surv80 = {
+	value = 0
+	every_company = {
+		limit = { has_variable = te_pa_init has_variable = te_pa_p_survival var:te_pa_p_survival > 80 }
+		add = 1
+	}
+}
+te_aip_n_pa_routine = { value = 0 if = { limit = { has_variable = te_aip_n_pa_routine } value = var:te_aip_n_pa_routine } }
+te_aip_n_pa_opportunistic = { value = 0 if = { limit = { has_variable = te_aip_n_pa_opportunistic } value = var:te_aip_n_pa_opportunistic } }
+te_aip_n_pa_threshold = { value = 0 if = { limit = { has_variable = te_aip_n_pa_threshold } value = var:te_aip_n_pa_threshold } }
+te_aip_n_pa_declared = { value = 0 if = { limit = { has_variable = te_aip_n_pa_declared } value = var:te_aip_n_pa_declared } }
+te_aip_n_pa_answer = { value = 0 if = { limit = { has_variable = te_aip_n_pa_answer } value = var:te_aip_n_pa_answer } }
+te_aip_n_pa_state = { value = 0 if = { limit = { has_variable = te_aip_n_pa_state } value = var:te_aip_n_pa_state } }
+te_aip_n_pa_outcome = { value = 0 if = { limit = { has_variable = te_aip_n_pa_outcome } value = var:te_aip_n_pa_outcome } }
+te_aip_n_pa_goal = { value = 0 if = { limit = { has_variable = te_aip_n_pa_goal } value = var:te_aip_n_pa_goal } }
+te_aip_n_pa_posture = { value = 0 if = { limit = { has_variable = te_aip_n_pa_posture } value = var:te_aip_n_pa_posture } }
+te_aip_n_pa_chassis = { value = 0 if = { limit = { has_variable = te_aip_n_pa_chassis } value = var:te_aip_n_pa_chassis } }
+te_aip_n_pa_unknown = { value = 0 if = { limit = { has_variable = te_aip_n_pa_unknown } value = var:te_aip_n_pa_unknown } }
+te_aip_n_pa_secret = { value = 0 if = { limit = { has_variable = te_aip_n_pa_secret } value = var:te_aip_n_pa_secret } }
+# The ledger line being counted (te_aip_pa_ledger), and its tier (PA_TIERS, 1-based; 0 for a code PA_LEDGER
+# lacks). The chain is PA_LEDGER's runs of codes with one tier.
+te_aip_pa_verb_now = { value = 0 if = { limit = { has_variable = te_aip_pa_verb } value = var:te_aip_pa_verb } }
+te_aip_pa_tier_now = { value = 0 if = { limit = { has_variable = te_aip_pa_tier } value = var:te_aip_pa_tier } }
+te_aip_pa_tier_of = {
+	value = 0
+	if = { limit = { te_aip_pa_verb_now >= 1 te_aip_pa_verb_now <= 8 } value = 8 }
+	else_if = { limit = { te_aip_pa_verb_now = 9 } value = 10 }
+	else_if = { limit = { te_aip_pa_verb_now >= 10 te_aip_pa_verb_now <= 11 } value = 3 }
+	else_if = { limit = { te_aip_pa_verb_now >= 12 te_aip_pa_verb_now <= 13 } value = 10 }
+	else_if = { limit = { te_aip_pa_verb_now >= 14 te_aip_pa_verb_now <= 16 } value = 9 }
+	else_if = { limit = { te_aip_pa_verb_now = 17 } value = 8 }
+	else_if = { limit = { te_aip_pa_verb_now = 20 } value = 1 }
+	else_if = { limit = { te_aip_pa_verb_now = 21 } value = 3 }
+	else_if = { limit = { te_aip_pa_verb_now >= 22 te_aip_pa_verb_now <= 24 } value = 7 }
+	else_if = { limit = { te_aip_pa_verb_now >= 25 te_aip_pa_verb_now <= 26 } value = 1 }
+	else_if = { limit = { te_aip_pa_verb_now = 27 } value = 2 }
+	else_if = { limit = { te_aip_pa_verb_now = 28 } value = 7 }
+	else_if = { limit = { te_aip_pa_verb_now = 29 } value = 1 }
+	else_if = { limit = { te_aip_pa_verb_now = 30 } value = 4 }
+	else_if = { limit = { te_aip_pa_verb_now >= 31 te_aip_pa_verb_now <= 33 } value = 5 }
+	else_if = { limit = { te_aip_pa_verb_now >= 34 te_aip_pa_verb_now <= 35 } value = 6 }
+	else_if = { limit = { te_aip_pa_verb_now >= 36 te_aip_pa_verb_now <= 37 } value = 7 }
+	else_if = { limit = { te_aip_pa_verb_now >= 38 te_aip_pa_verb_now <= 39 } value = 6 }
+	else_if = { limit = { te_aip_pa_verb_now = 40 } value = 1 }
+	else_if = { limit = { te_aip_pa_verb_now >= 41 te_aip_pa_verb_now <= 42 } value = 7 }
+	else_if = { limit = { te_aip_pa_verb_now >= 43 te_aip_pa_verb_now <= 44 } value = 1 }
+	else_if = { limit = { te_aip_pa_verb_now = 45 } value = 7 }
+	else_if = { limit = { te_aip_pa_verb_now = 46 } value = 2 }
+	else_if = { limit = { te_aip_pa_verb_now >= 47 te_aip_pa_verb_now <= 48 } value = 7 }
+	else_if = { limit = { te_aip_pa_verb_now = 49 } value = 6 }
+	else_if = { limit = { te_aip_pa_verb_now >= 50 te_aip_pa_verb_now <= 51 } value = 1 }
+	else_if = { limit = { te_aip_pa_verb_now >= 52 te_aip_pa_verb_now <= 57 } value = 7 }
+	else_if = { limit = { te_aip_pa_verb_now >= 60 te_aip_pa_verb_now <= 61 } value = 1 }
+	else_if = { limit = { te_aip_pa_verb_now >= 62 te_aip_pa_verb_now <= 63 } value = 7 }
+	else_if = { limit = { te_aip_pa_verb_now >= 64 te_aip_pa_verb_now <= 65 } value = 1 }
+	else_if = { limit = { te_aip_pa_verb_now >= 66 te_aip_pa_verb_now <= 68 } value = 7 }
+	else_if = { limit = { te_aip_pa_verb_now >= 69 te_aip_pa_verb_now <= 72 } value = 6 }
+	else_if = { limit = { te_aip_pa_verb_now >= 73 te_aip_pa_verb_now <= 74 } value = 7 }
+	else_if = { limit = { te_aip_pa_verb_now = 80 } value = 1 }
+	else_if = { limit = { te_aip_pa_verb_now = 81 } value = 2 }
+	else_if = { limit = { te_aip_pa_verb_now = 82 } value = 3 }
+	else_if = { limit = { te_aip_pa_verb_now = 83 } value = 7 }
+	else_if = { limit = { te_aip_pa_verb_now = 84 } value = 1 }
+	else_if = { limit = { te_aip_pa_verb_now >= 85 te_aip_pa_verb_now <= 88 } value = 7 }
+	else_if = { limit = { te_aip_pa_verb_now >= 100 te_aip_pa_verb_now <= 103 } value = 1 }
+	else_if = { limit = { te_aip_pa_verb_now >= 104 te_aip_pa_verb_now <= 105 } value = 7 }
+	else_if = { limit = { te_aip_pa_verb_now = 106 } value = 6 }
+	else_if = { limit = { te_aip_pa_verb_now >= 107 te_aip_pa_verb_now <= 109 } value = 7 }
+	else_if = { limit = { te_aip_pa_verb_now = 120 } value = 2 }
+	else_if = { limit = { te_aip_pa_verb_now = 121 } value = 7 }
+	else_if = { limit = { te_aip_pa_verb_now >= 123 te_aip_pa_verb_now <= 125 } value = 7 }
+	else_if = { limit = { te_aip_pa_verb_now = 126 } value = 1 }
+	else_if = { limit = { te_aip_pa_verb_now = 127 } value = 7 }
+	else_if = { limit = { te_aip_pa_verb_now = 128 } value = 1 }
+	else_if = { limit = { te_aip_pa_verb_now = 129 } value = 7 }
+	else_if = { limit = { te_aip_pa_verb_now >= 130 te_aip_pa_verb_now <= 131 } value = 6 }
+	else_if = { limit = { te_aip_pa_verb_now = 132 } value = 7 }
+	else_if = { limit = { te_aip_pa_verb_now >= 133 te_aip_pa_verb_now <= 134 } value = 6 }
+}
+# What an E line prints, from the country variables te_aip_pa_ledger sets (a script value in a debug_log line
+# can't see a saved scope).
+te_aip_pa_ev_kind = { value = 0 if = { limit = { has_variable = te_aip_pa_kind } value = var:te_aip_pa_kind } }
+te_aip_pa_ev_why = { value = 0 if = { limit = { has_variable = te_aip_pa_why } value = var:te_aip_pa_why } }
+te_aip_pa_ev_goal = { value = 0 if = { limit = { has_variable = te_aip_pa_goal } value = var:te_aip_pa_goal } }
