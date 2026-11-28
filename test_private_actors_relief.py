@@ -32,7 +32,6 @@ sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "scripts" / "generators"))
 
 import gen_private_actors as gen  # noqa: E402
-import private_actors_config as cfg  # noqa: E402
 from scripts.generators import gen_budget_breakdown as budget  # noqa: E402
 
 RELIEF_EFFECTS = "common/scripted_effects/te_pa_relief_effects.txt"
