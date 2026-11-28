@@ -197,6 +197,8 @@ te_pa_spy_lines = {
 # exposure's costs (Standing, halved by its press; its foundation tainted and its press discredited: § 4.6's package,
 # te_pa_exposure_costs); the two countries' relations fall a little; and each of the target's rival firms with a
 # laboratory loses te_pa_lab_robbed of its strength (ledger 88 in the target's ledger), which its own quarter reads.
+# A laboratory robbed to 0 ends at once (te_pa_lab_end: ledger 83 in its own ledger, the five-year wait, its modifier
+# off), as one its upkeep takes to 0 does, so its firm can't found another the next turn without the wait.
 te_pa_spy_exposed = {
 	te_pa_spy_lines = { HOME_VERB = 85 TARGET_VERB = 87 KNOWN = 1 }
 	te_pa_exposure_costs = yes
@@ -213,6 +215,10 @@ te_pa_spy_exposed = {
 			save_scope_as = te_pa_l_actor
 			save_scope_value_as = { name = te_pa_l_size value = te_pa_lab_robbed }
 			owner = { te_pa_ledger_add = { VERB = 88 KNOWN = 1 } }
+			if = {
+				limit = { te_pa_v_lab <= 0 }
+				te_pa_lab_end = yes
+			}
 		}
 	}
 }
@@ -253,9 +259,10 @@ te_pa_do_found_lab = {
 
 # Company scope, the quarter (te_pa_tech_firm_quarter; scope:te_pa_home its country, ROOT the country). It ends when
 # its state has left the country (§ 13); otherwise upkeep through te_pa_spend_funds: paid, it grows (5 a year, 8 with
-# a Ministry of Science); unpaid, it decays; at 0, a rival's theft having robbed it or not, it is gone. Then its
-# modifier is replaced, at its strength times the Intellectual Property law's factor (te_pa_gen_lab_apply, the one
-# refresh site), and the row's figure written.
+# a Ministry of Science); unpaid, it decays; at 0 it is gone (one a rival's exposed theft robs to 0 ends at the
+# robbery, te_pa_spy_exposed; a record left at 0 from before that ends here). Then its modifier is replaced, at its
+# strength times the Intellectual Property law's factor (te_pa_gen_lab_apply, the one refresh site), and the row's
+# figure written.
 te_pa_lab_quarter = {
 	if = {
 		limit = { te_pa_v_lab > 0 }
@@ -298,10 +305,15 @@ te_pa_lab_quarter = {
 			}
 		}
 	}
+	else_if = {
+		limit = { has_variable = te_pa_lab }
+		te_pa_lab_end = yes
+	}
 }
 
-# Company scope (scope:te_pa_home its country). The laboratory ends: its modifier comes off, its record goes, the firm
-# founds no other for te_pa_lab_again_months, and the ledger says so (83).
+# Company scope. The laboratory ends (its quarter: its state lost, or its strength at 0 unpaid; a rival's exposed
+# theft that robs it to 0, te_pa_spy_exposed, where scope:te_pa_home is the thief's country): its modifier comes off,
+# its record goes, the firm founds no other for te_pa_lab_again_months, and its owner's ledger says so (83).
 te_pa_lab_end = {
 	te_pa_gen_lab_remove = yes
 	te_pa_drop = { VAR = te_pa_lab }
@@ -310,7 +322,8 @@ te_pa_lab_end = {
 	te_pa_drop = { VAR = te_pa_lab_mult }
 	te_pa_drop = { VAR = te_pa_lab_tp }
 	set_variable = { name = te_pa_lab_again value = te_pa_lab_again_value }
-	te_pa_ledger_firm = { VERB = 83 }
+	save_scope_as = te_pa_l_actor
+	owner = { te_pa_ledger_add = { VERB = 83 KNOWN = 1 } }
 }
 
 # ---------------------------------------------------------------------------
@@ -330,10 +343,11 @@ te_pa_tech_teardown = {
 }
 
 # Company scope, te_pa_clear_firm (the company disbanded; scope:te_pa_home its country): its laboratory's modifier
-# comes off, and its laboratory and research records go.
+# comes off whenever it has a laboratory record (at 0 as well, so no modifier can outlive it), and its laboratory and
+# research records go.
 te_pa_tech_clear = {
 	if = {
-		limit = { te_pa_v_lab > 0 }
+		limit = { has_variable = te_pa_lab }
 		te_pa_gen_lab_remove = yes
 	}
 	te_pa_drop = { VAR = te_pa_lab }

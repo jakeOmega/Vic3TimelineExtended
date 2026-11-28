@@ -42,7 +42,10 @@ NUMBERS = {
     # The laboratory strength at which a firm under Strict IP Protection may form a patent pool (§ 10.3).
     "patent_pool_lab": 80,
     # A technology the home country lacks counts this much more when some country in the world holds it
-    # (§ 10.1: "counted half again").
+    # (§ 10.1: "counted half again"). A deliberate simplification: the spec counts it for each one held by a
+    # rival firm's home country (§ 7.2), and by any country only when no firm has a rival; the gap always uses
+    # that fallback, the world's held cache (private_actors.md § Technology), and leaves the rival read to
+    # espionage (te_pa_rival_firm).
     "tech_held_bonus": 0.5,
     # The campaign spending at which a firm's stance on the Electoral Finance laws is full (te_pa_campaign_total,
     # pounds, written by Task 5). First guess, for Task 5 to set against what firms actually spend.

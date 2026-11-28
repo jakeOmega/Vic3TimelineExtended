@@ -384,7 +384,9 @@ python3 scripts/analysis/ai_probe_report.py report <run folder>/fixture_debug.lo
     are caught: both ledgers name the firm ("is exposed stealing research on …", "<firm> of <country> is exposed …"),
     the thief loses 15 Standing (its press discredited, its foundation tainted), the two countries' relations fall by
     5, and the victim's firm of that sector with a laboratory logs "has its laboratory robbed of 10 strength". Strict IP
-    Protection on the victim's side makes it likelier, No IP Protection less likely.
+    Protection on the victim's side makes it likelier, No IP Protection less likely. A laboratory of 10 or less robbed
+    so logs "no longer keeps a laboratory" straight after, its "<company> Laboratory" modifier goes at once, and its
+    firm founds no new one for five years.
 80. **The gate.** A firm with no gap (every technology of its sector held) and no laboratory never takes A Technical
     Lead and never reaches the research rules; a firm with a laboratory and no gap keeps its laboratory but has no
     research to fund.
@@ -393,7 +395,7 @@ python3 scripts/analysis/ai_probe_report.py report <run folder>/fixture_debug.lo
     kept.
 82. **A laboratory's end.** Stop a laboratory's upkeep (set the firm's `te_pa_funds` to 0 with the console): it decays
     5 a year and at 0 logs "no longer keeps a laboratory", and its modifier goes at that quarter. A seat state ceded
-    away ends it at the next quarter.
+    away ends it at the next quarter. A firm that is retrenching (Survival, § Relief) founds no laboratory.
 
 ### The workforce (Task 6)
 

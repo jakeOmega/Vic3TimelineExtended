@@ -234,6 +234,28 @@ class LaboratoryModifiersTest(unittest.TestCase):
                 _removed, seen = self.reached(start)
                 self.assertIn("te_pa_gen_lab_remove", seen)
 
+    def test_a_laboratory_robbed_to_nothing_ends_and_the_clear_reads_the_record(self):
+        # Review B2: the robbery's own 0 ends it at once (line 83, the wait, the modifier off), not only upkeep's
+        source = (ROOT / TECH_EFFECTS).read_text(encoding="utf-8-sig")
+        exposed = block(source, "te_pa_spy_exposed")
+        robbed = exposed.index("value = te_pa_lab_after_robbery")
+        self.assertLess(robbed, exposed.index("te_pa_v_lab <= 0", robbed))
+        self.assertLess(exposed.index("te_pa_v_lab <= 0", robbed), exposed.index("te_pa_lab_end = yes", robbed))
+        # the end writes its line in its owner's ledger, so it reads right where scope:te_pa_home is the thief's
+        end = block(source, "te_pa_lab_end")
+        self.assertIn("owner = { te_pa_ledger_add = { VERB = 83 KNOWN = 1 } }", end)
+        self.assertIn("set_variable = { name = te_pa_lab_again value = te_pa_lab_again_value }", end)
+        # a record left at 0 ends at its quarter; the clear removes the modifier whenever a record exists
+        quarter = block(source, "te_pa_lab_quarter")
+        self.assertIn("limit = { has_variable = te_pa_lab }\n\t\tte_pa_lab_end = yes", quarter)
+        clear = block(source, "te_pa_tech_clear")
+        self.assertIn("limit = { has_variable = te_pa_lab }\n\t\tte_pa_gen_lab_remove = yes", clear)
+
+    def test_a_retrenching_firm_founds_no_laboratory(self):
+        # Review B7, § 11.1: as the press's and the foundation's founding triggers
+        triggers = parse(TECH_TRIGGERS)
+        self.assertIn(("te_pa_retrenching", "no"), list(items(triggers["te_pa_can_found_lab"][1])))
+
     def test_applied_from_the_quarter_only(self):
         callers = {name for name, (_op, body) in self.effects.items()
                    if any(k == "te_pa_gen_lab_apply" for k, _ in walk(body))}
