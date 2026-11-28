@@ -47,7 +47,7 @@ The house style is `docs/guides/loc_style_guide.md`. Read it in full before writ
 - **Do not translate.** A rewritten key's German and Spanish go stale and ship English until the next translation pass; that is expected.
 - **Script bugs found while reading** (an option that does not do what its name says, a trigger that does not guarantee what the text needs) are reported as their own issues, not written around.
 - **What only the game shows** (how a list or document renders, a new gated description, a live figure) goes in `docs/testing/event-text-playtest.md`, a few rows per batch.
-- **Before pushing:** `.venv/bin/python scripts/preflight.py`.
+- **Before pushing:** `timeout 1500 .venv/bin/python scripts/preflight.py`.
 
 ## For a rewrite batch (#1539)
 
