@@ -30,12 +30,12 @@ An event that parses can still never fire, draw a magenta blob, show raw keys, o
 ## Verify
 
 ```sh
-.venv/bin/python scripts/run_audits.py orphaned_event event_image event_context silent_variable empty_effect \
+timeout 600 .venv/bin/python scripts/run_audits.py orphaned_event event_image event_context silent_variable empty_effect \
     script_loc_reference loc_coverage effect_trigger_validity script_argument modifier_duration kill_character \
     event_magnitude
 python3 scripts/analysis/check_loc_style.py --check
 python3 scripts/analysis/flavor_forms.py --check
-.venv/bin/python scripts/preflight.py --quick
+timeout 600 .venv/bin/python scripts/preflight.py --quick
 ```
 
 A failing audit prints what its flag means and the comment that suppresses an intended one (`docs/guides/audits.md`).
