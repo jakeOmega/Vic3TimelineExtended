@@ -27,7 +27,8 @@
 #   13   it is dissolved (on_company_disbanded)
 #   14   the state now Favors it        15 Tolerates it        16 Restrains it (§ 4.7; any source)
 #   17   it no longer presses for anything
-#   18, 19 free
+#   18   its petition lapses: the firm it named is dissolved (te_pa_move_lapse; the entry carries the kind)
+#   19   its petition lapses: a mod update has numbered anew what it asks for (te_pa_move_lapse)
 
 # Country scope, the firm's home. One writer for the ledger: appends an entry and evicts the oldest past 20.
 # VERB: the verb code. KNOWN: 1, or 0 for a secret move. The caller saves scope:te_pa_l_actor (the firm),

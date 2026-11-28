@@ -223,6 +223,27 @@ te_pa_move_close = {
 	}
 }
 
+# Country scope (scope:te_pa_home the country). The move under way lapses unanswered, with a line that answers its
+# line 30: VERB 18, the firm it named is dissolved (a suit's target, te_pa_actions_clear); VERB 19, a mod update has
+# numbered anew the law or the good it asks for (te_pa_gen_ver_check). Logged from the petitioner with the kind, no
+# target (the one a suit named is about to go) and no reason; then the move's variables go, and the gap starts.
+te_pa_move_lapse = {
+	clear_saved_scope = te_pa_mv_firm
+	clear_saved_scope = te_pa_mv_target
+	clear_saved_scope = te_pa_mv_log_firm
+	var:te_pa_move_firm ?= { save_scope_as = te_pa_mv_firm }
+	if = {
+		limit = { exists = scope:te_pa_mv_firm }
+		scope:te_pa_mv_firm = { set_variable = { name = te_pa_move_why value = 0 } }
+		te_pa_move_log_from = { VERB = $VERB$ CODE = scope:te_pa_l_home.var:te_pa_move_kind }
+	}
+	te_pa_move_clear = yes
+	if = {
+		limit = { exists = scope:te_pa_mv_firm }
+		scope:te_pa_mv_firm = { te_pa_row_sync = yes }
+	}
+}
+
 # Country scope. The move's variables go, and the gap starts (te_pa_move_last). The teardown, the clear of a
 # disbanded firm and a lapse call it too.
 te_pa_move_clear = {

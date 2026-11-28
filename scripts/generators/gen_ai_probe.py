@@ -426,6 +426,8 @@ PA_LEDGER = {
     13: ("chassis", "is dissolved"),
     14: ("posture", "is Favored"), 15: ("posture", "is Tolerated"), 16: ("posture", "is Restrained"),
     17: ("goal", "no longer presses for anything"),
+    18: ("outcome", "its petition lapses: the firm it named is dissolved"),
+    19: ("outcome", "its petition lapses after a mod update"),
     # Task 4a, the trust and the foundation (te_pa_trust_effects.txt)
     20: ("routine", "forms a cartel"),
     21: ("threshold", "builds its cartel to a strength mark"),

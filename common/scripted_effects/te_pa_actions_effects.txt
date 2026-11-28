@@ -37,15 +37,7 @@ te_pa_sa_cost = {
 		if = {
 			limit = { te_pa_v_stand > te_pa_sa_cost_line }
 			executive ?= {
-				interest_group ?= {
-					hidden_effect = { remove_modifier = te_pa_sa_backers }
-					add_modifier = {
-						name = te_pa_sa_backers
-						days = normal_modifier_time
-						multiplier = te_pa_sa_backers_$SIZE$
-						is_decaying = yes
-					}
-				}
+				interest_group ?= { te_pa_sa_backers_apply = { SIZE = $SIZE$ } }
 			}
 			var:te_pa_seat ?= {
 				if = {
@@ -62,6 +54,47 @@ te_pa_sa_cost = {
 				}
 			}
 		}
+	}
+}
+
+# Interest group scope, the firm's executive's group (scope:te_pa_act_firm the firm). Its five-year approval cost,
+# te_pa_sa_backers at the size its Standing asks (te_pa_sa_backers_<SIZE>, 0 to 4), rounded to the nearest half point
+# on a ladder of literal multipliers. A timed modifier's multiplier is read again after it is applied, when the saved
+# scope the size reads is gone and would read as 0 (scripting_best_practices.md, "A Timed Modifier's multiplier Must
+# Not Read a Saved Scope"); a literal stays what it was. Under a quarter point, nothing is added.
+te_pa_sa_backers_apply = {
+	hidden_effect = { remove_modifier = te_pa_sa_backers }
+	if = {
+		limit = { te_pa_sa_backers_$SIZE$ >= 3.75 }
+		add_modifier = { name = te_pa_sa_backers days = normal_modifier_time multiplier = 4 is_decaying = yes }
+	}
+	else_if = {
+		limit = { te_pa_sa_backers_$SIZE$ >= 3.25 }
+		add_modifier = { name = te_pa_sa_backers days = normal_modifier_time multiplier = 3.5 is_decaying = yes }
+	}
+	else_if = {
+		limit = { te_pa_sa_backers_$SIZE$ >= 2.75 }
+		add_modifier = { name = te_pa_sa_backers days = normal_modifier_time multiplier = 3 is_decaying = yes }
+	}
+	else_if = {
+		limit = { te_pa_sa_backers_$SIZE$ >= 2.25 }
+		add_modifier = { name = te_pa_sa_backers days = normal_modifier_time multiplier = 2.5 is_decaying = yes }
+	}
+	else_if = {
+		limit = { te_pa_sa_backers_$SIZE$ >= 1.75 }
+		add_modifier = { name = te_pa_sa_backers days = normal_modifier_time multiplier = 2 is_decaying = yes }
+	}
+	else_if = {
+		limit = { te_pa_sa_backers_$SIZE$ >= 1.25 }
+		add_modifier = { name = te_pa_sa_backers days = normal_modifier_time multiplier = 1.5 is_decaying = yes }
+	}
+	else_if = {
+		limit = { te_pa_sa_backers_$SIZE$ >= 0.75 }
+		add_modifier = { name = te_pa_sa_backers days = normal_modifier_time multiplier = 1 is_decaying = yes }
+	}
+	else_if = {
+		limit = { te_pa_sa_backers_$SIZE$ >= 0.25 }
+		add_modifier = { name = te_pa_sa_backers days = normal_modifier_time multiplier = 0.5 is_decaying = yes }
 	}
 }
 
@@ -175,11 +208,12 @@ te_pa_sa_charter = {
 # ---------------------------------------------------------------------------
 
 # A case opens: it ends in te_pa_case_months (checked monthly, te_pa_case_monthly), logged with the state's chance
-# of winning as it stands (verb 35, the cartel's good).
+# of winning as it stands and as the state can know it (verb 35, the cartel's good; te_pa_case_chance_shown_value,
+# which leaves out a regulator captured in secret: the verdict rolls with it).
 te_pa_case_begin = {
 	set_variable = { name = te_pa_case_end value = te_pa_case_end_value }
 	save_scope_as = te_pa_l_actor
-	save_scope_value_as = { name = te_pa_l_size value = te_pa_case_chance_value }
+	save_scope_value_as = { name = te_pa_l_size value = te_pa_case_chance_shown_value }
 	scope:te_pa_home = { te_pa_ledger_add = { VERB = 35 KNOWN = 1 } }
 	te_pa_ledger_note_good = yes
 	te_pa_row_sync = yes
@@ -367,7 +401,10 @@ te_pa_actions_teardown = {
 }
 
 # Company scope, the firm being cleared (te_pa_trust_clear; scope:te_pa_home its country): its marks go, and a move it
-# declared, or stands as a candidate for, lapses.
+# declared, or stands as a candidate for, lapses. So does a move against it: a buyers' suit whose cartel's firm is
+# dissolved lapses with its own line (18, te_pa_move_lapse), which answers its line 30, and a candidate that named it
+# is dropped. The one clear path for a move (Review A's 7 and E's 9): every country's mark of a move abroad that names
+# it (te_pa_fm_*, the alert te_pa_move_abroad reads) goes too, so no alert speaks of a firm that is gone.
 te_pa_actions_clear = {
 	te_pa_drop = { VAR = te_pa_inquiry_until }
 	te_pa_drop = { VAR = te_pa_case_end }
@@ -390,10 +427,28 @@ te_pa_actions_clear = {
 		}
 		if = {
 			limit = {
+				has_variable = te_pa_move_target
+				var:te_pa_move_target = scope:te_pa_cleared_firm
+			}
+			te_pa_move_lapse = { VERB = 18 }
+		}
+		if = {
+			limit = {
 				has_variable = te_pa_move_cand
 				var:te_pa_move_cand = scope:te_pa_cleared_firm
 			}
 			te_pa_move_cand_clear = yes
 		}
+		if = {
+			limit = {
+				has_variable = te_pa_move_cand_target
+				var:te_pa_move_cand_target = scope:te_pa_cleared_firm
+			}
+			te_pa_move_cand_clear = yes
+		}
+	}
+	every_country = {
+		limit = { var:te_pa_fm_firm ?= scope:te_pa_cleared_firm }
+		te_pa_fm_clear = yes
 	}
 }

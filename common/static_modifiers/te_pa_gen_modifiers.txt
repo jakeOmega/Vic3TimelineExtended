@@ -6,7 +6,9 @@
 # with the strength over 100 as their multiplier (te_pa_gen_cartel_apply from the quarter, te_pa_gen_found_apply
 # from the state pulse). A cartel cuts the throughput of each of the type's building types in the country (the
 # market price rises from the supply it takes away, § 6.7) and adds to Wealth Concentration's economic laws term;
-# te_pa_cartel_secret_<type> is the same for a secret cartel under a name that names no firm. A foundation gives
+# te_pa_cartel_secret_<type> is a secret cartel's, under a name that names no firm, and reaches only the type's
+# building types that are not a flagship (Sector.plain), whose throughput line would name the company: a type with
+# no other building type has no throughput line in its secret form, only the Wealth Concentration. A foundation gives
 # its state education access and lower mortality, with the census's cause tag beside its mortality line at its value
 # (infection and hunger: demographics_params.DEATH_CAUSE_TAG_FAMILIES). The numbers: private_actors_config.NUMBERS.
 
@@ -22,7 +24,6 @@ te_pa_cartel_secret_company_a_markwald_and_company = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_rice_farm_throughput_add = -0.2
 	building_port_throughput_add = -0.2
-	building_markwald_bangkok_rice_mill_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -45,7 +46,6 @@ te_pa_cartel_secret_company_airbus = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_aerospace_industry_throughput_add = -0.2
 	building_motor_industry_throughput_add = -0.2
-	building_airbus_lagardere_plant_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -72,7 +72,6 @@ te_pa_cartel_secret_company_ajinomoto = {
 	building_synthetics_plant_sugar_throughput_add = -0.2
 	building_synthetics_plant_drinks_throughput_add = -0.2
 	building_electronic_components_and_semiconductor_industry_throughput_add = -0.2
-	building_ajinomoto_kawasaki_plant_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -95,7 +94,6 @@ te_pa_cartel_secret_company_aker_mek = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_shipyard_throughput_add = -0.2
 	building_motor_industry_throughput_add = -0.2
-	building_aker_oslo_shipyard_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -118,7 +116,6 @@ te_pa_cartel_secret_company_alibaba = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_network_infrastructure_throughput_add = -0.2
 	building_software_industry_throughput_add = -0.2
-	building_alibaba_cainiao_park_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -141,7 +138,6 @@ te_pa_cartel_secret_company_allatini_mills = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_wheat_farm_throughput_add = -0.2
 	building_rye_farm_throughput_add = -0.2
-	building_allatini_thessaloniki_flour_mill_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -164,7 +160,6 @@ te_pa_cartel_secret_company_altos_hornos_de_vizcaya = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_steel_mill_throughput_add = -0.2
 	building_iron_mine_throughput_add = -0.2
-	building_altos_hornos_baracaldo_furnaces_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -187,7 +182,6 @@ te_pa_cartel_secret_company_amazon = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_network_infrastructure_throughput_add = -0.2
 	building_port_throughput_add = -0.2
-	building_amazon_fulfillment_center_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -208,7 +202,6 @@ te_pa_cartel_company_anglo_persian_oil = {
 te_pa_cartel_secret_company_anglo_persian_oil = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_oil_rig_throughput_add = -0.2
-	building_anglo_persian_abadan_refinery_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -229,7 +222,6 @@ te_pa_cartel_company_anglo_sicilian_sulphur_company = {
 te_pa_cartel_secret_company_anglo_sicilian_sulphur_company = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_sulfur_mine_throughput_add = -0.2
-	building_anglo_sicilian_licata_wharf_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -254,7 +246,6 @@ te_pa_cartel_secret_company_ansaldo = {
 	building_artillery_foundry_throughput_add = -0.2
 	building_steel_mill_throughput_add = -0.2
 	building_tooling_workshop_throughput_add = -0.2
-	building_ansaldo_sestri_ponente_works_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -275,7 +266,6 @@ te_pa_cartel_company_ap_moller = {
 te_pa_cartel_secret_company_ap_moller = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_shipyard_throughput_add = -0.2
-	building_ap_moller_copenhagen_wharf_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -300,7 +290,6 @@ te_pa_cartel_secret_company_apple = {
 	building_electrics_industry_appliances_throughput_add = -0.2
 	building_software_industry_throughput_add = -0.2
 	building_electrics_industry_radio_throughput_add = -0.2
-	building_apple_park_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -321,7 +310,6 @@ te_pa_cartel_company_argentinian_wine = {
 te_pa_cartel_secret_company_argentinian_wine = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_vineyard_throughput_add = -0.2
-	building_argentinian_wine_mendoza_bodega_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -346,7 +334,6 @@ te_pa_cartel_secret_company_armstrong_whitworth = {
 	building_shipyard_throughput_add = -0.2
 	building_motor_industry_throughput_add = -0.2
 	building_munition_plant_throughput_add = -0.2
-	building_armstrong_elswick_works_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -369,7 +356,6 @@ te_pa_cartel_secret_company_asml = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_tooling_workshop_throughput_add = -0.2
 	building_electronic_components_and_semiconductor_industry_throughput_add = -0.2
-	building_asml_veldhoven_campus_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -390,7 +376,6 @@ te_pa_cartel_company_assam_company = {
 te_pa_cartel_secret_company_assam_company = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_tea_plantation_throughput_add = -0.2
-	building_assam_company_nazira_tea_estate_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -417,7 +402,6 @@ te_pa_cartel_secret_company_axiom_space = {
 	building_tourism_industry_throughput_add = -0.2
 	building_space_mine_throughput_add = -0.2
 	building_space_resort_throughput_add = -0.2
-	building_axiom_space_hq_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -438,7 +422,6 @@ te_pa_cartel_company_b_grimm = {
 te_pa_cartel_secret_company_b_grimm = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_rice_farm_throughput_add = -0.2
-	building_b_grimm_bangkok_warehouse_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -461,7 +444,6 @@ te_pa_cartel_secret_company_bacardi = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_food_industry_throughput_add = -0.2
 	building_glassworks_throughput_add = -0.2
-	building_bacardi_santiago_distillery_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -488,7 +470,6 @@ te_pa_cartel_secret_company_bae_systems = {
 	building_arms_industry_throughput_add = -0.2
 	building_artillery_foundry_throughput_add = -0.2
 	building_shipyard_throughput_add = -0.2
-	building_bae_samlesbury_aerodrome_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -511,7 +492,6 @@ te_pa_cartel_secret_company_basf = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_synthetics_plant_throughput_add = -0.2
 	building_chemical_plant_throughput_add = -0.2
-	building_basf_ludwigshafen_plant_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -532,7 +512,6 @@ te_pa_cartel_company_basic_advanced_materials = {
 te_pa_cartel_secret_company_basic_advanced_materials = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_advanced_material_fabricator_throughput_add = -0.2
-	building_generic_materials_lab_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -553,7 +532,6 @@ te_pa_cartel_company_basic_aerospace = {
 te_pa_cartel_secret_company_basic_aerospace = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_aerospace_industry_throughput_add = -0.2
-	building_generic_proving_grounds_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -576,7 +554,6 @@ te_pa_cartel_secret_company_basic_agriculture_1 = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_wheat_farm_throughput_add = -0.2
 	building_rye_farm_throughput_add = -0.2
-	building_generic_granary_complex_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -601,7 +578,6 @@ te_pa_cartel_secret_company_basic_agriculture_2 = {
 	building_rice_farm_throughput_add = -0.2
 	building_millet_farm_throughput_add = -0.2
 	building_maize_farm_throughput_add = -0.2
-	building_generic_granary_complex_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -624,7 +600,6 @@ te_pa_cartel_secret_company_basic_autarky = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_synthetics_plant_oil_throughput_add = -0.2
 	building_synthetics_plant_rubber_throughput_add = -0.2
-	building_generic_resource_depository_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -653,7 +628,6 @@ te_pa_cartel_secret_company_basic_biotechnology = {
 	building_synthetics_plant_fruit_throughput_add = -0.2
 	building_synthetics_plant_drinks_throughput_add = -0.2
 	building_synthetics_plant_biomass_throughput_add = -0.2
-	building_generic_rd_complex_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -678,7 +652,6 @@ te_pa_cartel_secret_company_basic_chemicals = {
 	building_chemical_plant_throughput_add = -0.2
 	building_synthetics_plant_throughput_add = -0.2
 	building_synthetics_plant_biomass_throughput_add = -0.2
-	building_generic_chem_works_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -701,7 +674,6 @@ te_pa_cartel_secret_company_basic_colonial_plantations_1 = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_opium_plantation_throughput_add = -0.2
 	building_tea_plantation_throughput_add = -0.2
-	building_generic_colonial_depot_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -726,7 +698,6 @@ te_pa_cartel_secret_company_basic_colonial_plantations_2 = {
 	building_coffee_plantation_throughput_add = -0.2
 	building_sugar_plantation_throughput_add = -0.2
 	building_tobacco_plantation_throughput_add = -0.2
-	building_generic_export_warehouse_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -751,7 +722,6 @@ te_pa_cartel_secret_company_basic_electrics = {
 	building_electrics_industry_throughput_add = -0.2
 	building_electrics_industry_radio_throughput_add = -0.2
 	building_electrics_industry_appliances_throughput_add = -0.2
-	building_generic_electronics_lab_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -772,7 +742,6 @@ te_pa_cartel_company_basic_electronics = {
 te_pa_cartel_secret_company_basic_electronics = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_electronic_components_and_semiconductor_industry_throughput_add = -0.2
-	building_generic_robotics_institute_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -795,7 +764,6 @@ te_pa_cartel_secret_company_basic_entertainment = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_art_academy_throughput_add = -0.2
 	building_tourism_industry_throughput_add = -0.2
-	building_generic_media_hq_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -818,7 +786,6 @@ te_pa_cartel_secret_company_basic_fabrics = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_cotton_plantation_throughput_add = -0.2
 	building_livestock_ranch_throughput_add = -0.2
-	building_generic_textile_depot_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -841,7 +808,6 @@ te_pa_cartel_secret_company_basic_fishing = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_fishing_wharf_throughput_add = -0.2
 	building_whaling_station_throughput_add = -0.2
-	building_generic_fish_market_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -862,7 +828,6 @@ te_pa_cartel_company_basic_food = {
 te_pa_cartel_secret_company_basic_food = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_food_industry_throughput_add = -0.2
-	building_generic_cold_storage_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -885,7 +850,6 @@ te_pa_cartel_secret_company_basic_forestry = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_logging_camp_throughput_add = -0.2
 	building_rubber_plantation_throughput_add = -0.2
-	building_generic_lumber_yard_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -906,7 +870,6 @@ te_pa_cartel_company_basic_gold_mining = {
 te_pa_cartel_secret_company_basic_gold_mining = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_gold_mine_throughput_add = -0.2
-	building_generic_assay_office_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -929,7 +892,6 @@ te_pa_cartel_secret_company_basic_home_goods = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_glassworks_throughput_add = -0.2
 	building_furniture_manufactory_throughput_add = -0.2
-	building_generic_furniture_showroom_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -968,7 +930,6 @@ te_pa_cartel_secret_company_basic_metal_mining = {
 	building_precious_minor_base_metal_mine_throughput_add = -0.2
 	building_nickel_cobalt_mine_throughput_add = -0.2
 	building_lithium_mine_throughput_add = -0.2
-	building_generic_ore_processing_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -989,7 +950,6 @@ te_pa_cartel_company_basic_metalworks = {
 te_pa_cartel_secret_company_basic_metalworks = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_tooling_workshop_throughput_add = -0.2
-	building_generic_machine_shop_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -1024,7 +984,6 @@ te_pa_cartel_secret_company_basic_mineral_mining = {
 	building_phosphate_mine_throughput_add = -0.2
 	building_potash_mine_throughput_add = -0.2
 	building_industrial_mineral_salt_mine_throughput_add = -0.2
-	building_generic_mineral_refinery_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -1047,7 +1006,6 @@ te_pa_cartel_secret_company_basic_motors = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_motor_industry_throughput_add = -0.2
 	building_automotive_industry_throughput_add = -0.2
-	building_generic_motor_works_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -1070,7 +1028,6 @@ te_pa_cartel_secret_company_basic_munitions = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_munition_plant_throughput_add = -0.2
 	building_explosives_factory_throughput_add = -0.2
-	building_generic_ordnance_depot_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -1093,7 +1050,6 @@ te_pa_cartel_secret_company_basic_oil = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_oil_rig_throughput_add = -0.2
 	building_synthetics_plant_oil_throughput_add = -0.2
-	building_generic_tank_farm_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -1114,7 +1070,6 @@ te_pa_cartel_company_basic_paper = {
 te_pa_cartel_secret_company_basic_paper = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_paper_mill_throughput_add = -0.2
-	building_generic_paper_mill_complex_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -1139,7 +1094,6 @@ te_pa_cartel_secret_company_basic_power = {
 	building_power_plant_throughput_add = -0.2
 	building_hydro_plant_throughput_add = -0.2
 	building_renewable_energy_plant_throughput_add = -0.2
-	building_generic_power_hub_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -1160,7 +1114,6 @@ te_pa_cartel_company_basic_shipyards = {
 te_pa_cartel_secret_company_basic_shipyards = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_shipyard_throughput_add = -0.2
-	building_generic_dry_dock_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -1183,7 +1136,6 @@ te_pa_cartel_secret_company_basic_silk_and_dye = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_silk_plantation_throughput_add = -0.2
 	building_dye_plantation_throughput_add = -0.2
-	building_generic_silk_exchange_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -1204,7 +1156,6 @@ te_pa_cartel_company_basic_software = {
 te_pa_cartel_secret_company_basic_software = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_software_industry_throughput_add = -0.2
-	building_generic_data_fortress_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -1225,7 +1176,6 @@ te_pa_cartel_company_basic_steel = {
 te_pa_cartel_secret_company_basic_steel = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_steel_mill_throughput_add = -0.2
-	building_generic_foundry_complex_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -1248,7 +1198,6 @@ te_pa_cartel_secret_company_basic_synthetics = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_synthetics_plant_throughput_add = -0.2
 	building_synthetics_plant_silk_throughput_add = -0.2
-	building_generic_dye_fiber_park_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -1269,7 +1218,6 @@ te_pa_cartel_company_basic_textiles = {
 te_pa_cartel_secret_company_basic_textiles = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_textile_mill_throughput_add = -0.2
-	building_generic_textile_depot_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -1292,7 +1240,6 @@ te_pa_cartel_secret_company_basic_weapons = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_arms_industry_throughput_add = -0.2
 	building_artillery_foundry_throughput_add = -0.2
-	building_generic_arsenal_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -1315,7 +1262,6 @@ te_pa_cartel_secret_company_basic_wine_and_fruit = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_vineyard_throughput_add = -0.2
 	building_banana_plantation_throughput_add = -0.2
-	building_generic_vintner_hall_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -1338,7 +1284,6 @@ te_pa_cartel_secret_company_basileiades = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_motor_industry_throughput_add = -0.2
 	building_shipyard_throughput_add = -0.2
-	building_basileiades_piraeus_works_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -1365,7 +1310,6 @@ te_pa_cartel_secret_company_bayer = {
 	building_synthetics_plant_throughput_add = -0.2
 	building_synthetics_plant_silk_throughput_add = -0.2
 	building_synthetics_plant_biomass_throughput_add = -0.2
-	building_bayer_leverkusen_plant_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -1386,7 +1330,6 @@ te_pa_cartel_company_bengal_coal_company = {
 te_pa_cartel_secret_company_bengal_coal_company = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_coal_mine_throughput_add = -0.2
-	building_bengal_coal_raniganj_mine_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -1411,7 +1354,6 @@ te_pa_cartel_secret_company_bgi = {
 	building_synthetics_plant_opium_throughput_add = -0.2
 	building_synthetics_plant_fruit_throughput_add = -0.2
 	building_software_industry_throughput_add = -0.2
-	building_bgi_national_genebank_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -1442,7 +1384,6 @@ te_pa_cartel_secret_company_bhp_group = {
 	building_potash_mine_throughput_add = -0.2
 	building_nickel_cobalt_mine_throughput_add = -0.2
 	building_ocean_mine_throughput_add = -0.2
-	building_bhp_mount_whaleback_mine_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -1467,7 +1408,6 @@ te_pa_cartel_secret_company_biocon = {
 	building_synthetics_plant_opium_throughput_add = -0.2
 	building_synthetics_plant_biomass_throughput_add = -0.2
 	building_chemical_plant_throughput_add = -0.2
-	building_biocon_park_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -1490,7 +1430,6 @@ te_pa_cartel_secret_company_biontech = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_synthetics_plant_opium_throughput_add = -0.2
 	building_chemical_plant_throughput_add = -0.2
-	building_biontech_mainz_campus_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -1517,7 +1456,6 @@ te_pa_cartel_secret_company_blackberry = {
 	building_electrics_industry_throughput_add = -0.2
 	building_software_industry_throughput_add = -0.2
 	building_electrics_industry_appliances_throughput_add = -0.2
-	building_blackberry_rim_campus_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -1540,7 +1478,6 @@ te_pa_cartel_secret_company_boeing = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_aerospace_industry_throughput_add = -0.2
 	building_motor_industry_throughput_add = -0.2
-	building_boeing_everett_factory_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -1565,7 +1502,6 @@ te_pa_cartel_secret_company_bolckow_vaughan = {
 	building_coal_mine_throughput_add = -0.2
 	building_iron_mine_throughput_add = -0.2
 	building_steel_mill_throughput_add = -0.2
-	building_bolckow_eston_ironworks_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -1588,7 +1524,6 @@ te_pa_cartel_secret_company_bombay_burmah_trading_corporation = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_logging_camp_throughput_add = -0.2
 	building_rubber_plantation_throughput_add = -0.2
-	building_bombay_burmah_rangoon_timber_depot_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -1609,7 +1544,6 @@ te_pa_cartel_company_bombay_dyeing_company = {
 te_pa_cartel_secret_company_bombay_dyeing_company = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_textile_mill_throughput_add = -0.2
-	building_bombay_dyeing_spring_mills_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -1630,7 +1564,6 @@ te_pa_cartel_company_boston_dynamics = {
 te_pa_cartel_secret_company_boston_dynamics = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_robotics_industry_throughput_add = -0.2
-	building_boston_dynamics_ai_institute_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -1653,7 +1586,6 @@ te_pa_cartel_secret_company_bp = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_oil_rig_throughput_add = -0.2
 	building_synthetics_plant_oil_throughput_add = -0.2
-	building_bp_refinery_complex_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -1674,7 +1606,6 @@ te_pa_cartel_company_branobel = {
 te_pa_cartel_secret_company_branobel = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_oil_rig_throughput_add = -0.2
-	building_nobel_baku_refinery_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -1697,7 +1628,6 @@ te_pa_cartel_secret_company_broken_hill_proprietary_company = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_gold_mine_throughput_add = -0.2
 	building_copper_mine_throughput_add = -0.2
-	building_bhp_broken_hill_mine_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -1722,7 +1652,6 @@ te_pa_cartel_secret_company_bunge_born = {
 	building_wheat_farm_throughput_add = -0.2
 	building_maize_farm_throughput_add = -0.2
 	building_food_industry_throughput_add = -0.2
-	building_bunge_born_buenos_aires_grain_silo_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -1745,7 +1674,6 @@ te_pa_cartel_secret_company_bytedance = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_art_academy_throughput_add = -0.2
 	building_software_industry_throughput_add = -0.2
-	building_bytedance_data_fortress_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -1766,7 +1694,6 @@ te_pa_cartel_company_calcutta_electric = {
 te_pa_cartel_secret_company_calcutta_electric = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_power_plant_throughput_add = -0.2
-	building_calcutta_electric_victoria_house_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -1787,7 +1714,6 @@ te_pa_cartel_company_caribbean_petroleum = {
 te_pa_cartel_secret_company_caribbean_petroleum = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_oil_rig_throughput_add = -0.2
-	building_caribbean_petroleum_maracaibo_depot_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -1810,7 +1736,6 @@ te_pa_cartel_secret_company_catl = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_advanced_material_fabricator_throughput_add = -0.2
 	building_chemical_plant_throughput_add = -0.2
-	building_catl_gigafactory_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -1835,7 +1760,6 @@ te_pa_cartel_secret_company_ccci = {
 	building_rubber_plantation_throughput_add = -0.2
 	building_logging_camp_throughput_add = -0.2
 	building_iron_mine_throughput_add = -0.2
-	building_ccci_leopoldville_depot_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -1856,7 +1780,6 @@ te_pa_cartel_company_cfr = {
 te_pa_cartel_secret_company_cfr = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_railway_throughput_add = -0.2
-	building_cfr_bucharest_railway_works_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -1877,7 +1800,6 @@ te_pa_cartel_company_cgv = {
 te_pa_cartel_secret_company_cgv = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_vineyard_throughput_add = -0.2
-	building_cgv_haut_brion_estate_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -1900,7 +1822,6 @@ te_pa_cartel_secret_company_chr_hansens = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_food_industry_throughput_add = -0.2
 	building_chemical_plant_throughput_add = -0.2
-	building_chr_hansen_copenhagen_laboratory_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -1923,7 +1844,6 @@ te_pa_cartel_secret_company_cochlear = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_chemical_plant_throughput_add = -0.2
 	building_electrics_industry_appliances_throughput_add = -0.2
-	building_cochlear_global_hq_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -1944,7 +1864,6 @@ te_pa_cartel_company_colt_firearms = {
 te_pa_cartel_secret_company_colt_firearms = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_arms_industry_throughput_add = -0.2
-	building_colt_hartford_armory_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -1967,7 +1886,6 @@ te_pa_cartel_secret_company_compania_sansinena_de_carnes_congeladas = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_livestock_ranch_throughput_add = -0.2
 	building_food_industry_throughput_add = -0.2
-	building_sansinena_avellaneda_frigorifico_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -1988,7 +1906,6 @@ te_pa_cartel_company_construction_power_bloc = {
 te_pa_cartel_secret_company_construction_power_bloc = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_construction_sector_throughput_add = -0.2
-	building_generic_industrial_zone_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -2009,7 +1926,6 @@ te_pa_cartel_company_cordoba_railway = {
 te_pa_cartel_secret_company_cordoba_railway = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_railway_throughput_add = -0.2
-	building_cordoba_railway_alta_gracia_works_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -2032,7 +1948,6 @@ te_pa_cartel_secret_company_csfa = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_sulfur_mine_throughput_add = -0.2
 	building_railway_throughput_add = -0.2
-	building_csfa_sicilian_sulfur_depot_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -2053,7 +1968,6 @@ te_pa_cartel_company_da_afghan_nassaji_sherkat = {
 te_pa_cartel_secret_company_da_afghan_nassaji_sherkat = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_textile_mill_throughput_add = -0.2
-	building_afghan_nassaji_kabul_mills_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -2078,7 +1992,6 @@ te_pa_cartel_secret_company_dassault_aviation = {
 	building_aerospace_industry_throughput_add = -0.2
 	building_arms_industry_throughput_add = -0.2
 	building_artillery_foundry_throughput_add = -0.2
-	building_dassault_merignac_plant_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -2101,7 +2014,6 @@ te_pa_cartel_secret_company_david_sassoon = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_opium_plantation_throughput_add = -0.2
 	building_cotton_plantation_throughput_add = -0.2
-	building_sassoon_bombay_docks_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -2122,7 +2034,6 @@ te_pa_cartel_company_de_beers = {
 te_pa_cartel_secret_company_de_beers = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_gold_mine_throughput_add = -0.2
-	building_de_beers_sorting_office_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -2145,7 +2056,6 @@ te_pa_cartel_secret_company_disney = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_art_academy_throughput_add = -0.2
 	building_tourism_industry_throughput_add = -0.2
-	building_disney_world_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -2168,7 +2078,6 @@ te_pa_cartel_secret_company_dmc = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_textile_mill_throughput_add = -0.2
 	building_coal_mine_throughput_add = -0.2
-	building_dmc_mulhouse_mills_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -2210,7 +2119,6 @@ te_pa_cartel_secret_company_douro_wine_company = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_vineyard_throughput_add = -0.2
 	building_food_industry_throughput_add = -0.2
-	building_douro_wine_lodge_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -2235,7 +2143,6 @@ te_pa_cartel_secret_company_dupont = {
 	building_chemical_plant_throughput_add = -0.2
 	building_synthetics_plant_rubber_throughput_add = -0.2
 	building_explosives_factory_throughput_add = -0.2
-	building_dupont_experimental_station_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -2260,7 +2167,6 @@ te_pa_cartel_secret_company_duro_y_compania = {
 	building_coal_mine_throughput_add = -0.2
 	building_steel_mill_throughput_add = -0.2
 	building_iron_mine_throughput_add = -0.2
-	building_duro_la_felguera_steelworks_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -2285,7 +2191,6 @@ te_pa_cartel_secret_company_east_india_company = {
 	building_tea_plantation_throughput_add = -0.2
 	building_tobacco_plantation_throughput_add = -0.2
 	building_opium_plantation_throughput_add = -0.2
-	building_eic_trading_house_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -2306,7 +2211,6 @@ te_pa_cartel_company_eea = {
 te_pa_cartel_secret_company_eea = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_power_plant_throughput_add = -0.2
-	building_eea_dock_sud_power_station_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -2327,7 +2231,6 @@ te_pa_cartel_company_egyptian_rail = {
 te_pa_cartel_secret_company_egyptian_rail = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_railway_throughput_add = -0.2
-	building_egyptian_rail_cairo_central_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -2348,7 +2251,6 @@ te_pa_cartel_company_el_aguila = {
 te_pa_cartel_secret_company_el_aguila = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_oil_rig_throughput_add = -0.2
-	building_el_aguila_tampico_refinery_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -2369,7 +2271,6 @@ te_pa_cartel_company_electricidad_de_caracas = {
 te_pa_cartel_secret_company_electricidad_de_caracas = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_power_plant_throughput_add = -0.2
-	building_electricidad_caracas_power_house_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -2392,7 +2293,6 @@ te_pa_cartel_secret_company_elso_budapesti_gozmalom = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_wheat_farm_throughput_add = -0.2
 	building_food_industry_throughput_add = -0.2
-	building_elso_budapesti_steam_mill_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -2417,7 +2317,6 @@ te_pa_cartel_secret_company_eni = {
 	building_oil_rig_throughput_add = -0.2
 	building_chemical_plant_throughput_add = -0.2
 	building_power_plant_throughput_add = -0.2
-	building_eni_palazzo_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -2438,7 +2337,6 @@ te_pa_cartel_company_ericsson = {
 te_pa_cartel_secret_company_ericsson = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_electrics_industry_throughput_add = -0.2
-	building_ericsson_telefonplan_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -2461,7 +2359,6 @@ te_pa_cartel_secret_company_erste_brunner = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_motor_industry_throughput_add = -0.2
 	building_tooling_workshop_throughput_add = -0.2
-	building_erste_brunner_maschinenwerk_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -2484,7 +2381,6 @@ te_pa_cartel_secret_company_espana_industrial = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_textile_mill_throughput_add = -0.2
 	building_cotton_plantation_throughput_add = -0.2
-	building_espana_industrial_sants_mills_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -2507,7 +2403,6 @@ te_pa_cartel_secret_company_estaleiro_maua = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_shipyard_throughput_add = -0.2
 	building_artillery_foundry_throughput_add = -0.2
-	building_estaleiro_maua_niteroi_dockyard_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -2530,7 +2425,6 @@ te_pa_cartel_secret_company_estanifera_llallagua = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_lead_mine_throughput_add = -0.2
 	building_copper_mine_throughput_add = -0.2
-	building_estanifera_llallagua_tin_concentrator_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -2555,7 +2449,6 @@ te_pa_cartel_secret_company_famae = {
 	building_arms_industry_throughput_add = -0.2
 	building_artillery_foundry_throughput_add = -0.2
 	building_munition_plant_throughput_add = -0.2
-	building_famae_santiago_arsenal_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -2578,7 +2471,6 @@ te_pa_cartel_secret_company_fanuc = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_robotics_industry_throughput_add = -0.2
 	building_tooling_workshop_throughput_add = -0.2
-	building_fanuc_forest_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -2601,7 +2493,6 @@ te_pa_cartel_secret_company_fcm = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_shipyard_throughput_add = -0.2
 	building_automotive_industry_throughput_add = -0.2
-	building_fcm_la_seyne_shipyard_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -2626,7 +2517,6 @@ te_pa_cartel_secret_company_ferranti_ltd = {
 	building_power_plant_throughput_add = -0.2
 	building_electrics_industry_throughput_add = -0.2
 	building_electrics_industry_radio_throughput_add = -0.2
-	building_ferranti_hollinwood_works_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -2649,7 +2539,6 @@ te_pa_cartel_secret_company_ferrari = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_automotive_industry_throughput_add = -0.2
 	building_motor_industry_throughput_add = -0.2
-	building_ferrari_maranello_factory_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -2672,7 +2561,6 @@ te_pa_cartel_secret_company_fiat = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_motor_industry_throughput_add = -0.2
 	building_automotive_industry_throughput_add = -0.2
-	building_fiat_lingotto_factory_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -2718,7 +2606,6 @@ te_pa_cartel_secret_company_foochow_arsenal = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_shipyard_throughput_add = -0.2
 	building_artillery_foundry_throughput_add = -0.2
-	building_foochow_mawei_dockyard_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -2741,7 +2628,6 @@ te_pa_cartel_secret_company_ford_motor = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_motor_industry_throughput_add = -0.2
 	building_automotive_industry_throughput_add = -0.2
-	building_ford_rouge_plant_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -2764,7 +2650,6 @@ te_pa_cartel_secret_company_franco_belge = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_motor_industry_throughput_add = -0.2
 	building_railway_throughput_add = -0.2
-	building_franco_belge_raismes_works_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -2787,7 +2672,6 @@ te_pa_cartel_secret_company_fundicao_ipanema = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_steel_mill_throughput_add = -0.2
 	building_iron_mine_throughput_add = -0.2
-	building_fundicao_ipanema_sorocaba_foundry_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -2810,7 +2694,6 @@ te_pa_cartel_secret_company_fundidora_monterrey = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_steel_mill_throughput_add = -0.2
 	building_coal_mine_throughput_add = -0.2
-	building_fundidora_monterrey_blast_furnace_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -2831,7 +2714,6 @@ te_pa_cartel_company_galician_carpathian_oil = {
 te_pa_cartel_secret_company_galician_carpathian_oil = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_oil_rig_throughput_add = -0.2
-	building_galician_boryslaw_oil_field_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -2854,7 +2736,6 @@ te_pa_cartel_secret_company_gazprom = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_oil_rig_throughput_add = -0.2
 	building_power_plant_throughput_add = -0.2
-	building_gazprom_lakhta_center_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -2875,7 +2756,6 @@ te_pa_cartel_company_gebruder_thonet = {
 te_pa_cartel_secret_company_gebruder_thonet = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_furniture_manufactory_throughput_add = -0.2
-	building_thonet_bystrice_bentwood_factory_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -2900,7 +2780,6 @@ te_pa_cartel_secret_company_genentech = {
 	building_synthetics_plant_opium_throughput_add = -0.2
 	building_chemical_plant_throughput_add = -0.2
 	building_synthetics_plant_biomass_throughput_add = -0.2
-	building_genentech_dna_way_campus_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -2927,7 +2806,6 @@ te_pa_cartel_secret_company_general_electric = {
 	building_power_plant_throughput_add = -0.2
 	building_electrics_industry_radio_throughput_add = -0.2
 	building_electrics_industry_appliances_throughput_add = -0.2
-	building_ge_schenectady_works_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -2950,7 +2828,6 @@ te_pa_cartel_secret_company_getzner_mutter = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_textile_mill_throughput_add = -0.2
 	building_power_plant_throughput_add = -0.2
-	building_getzner_bludenz_textile_works_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -2973,7 +2850,6 @@ te_pa_cartel_secret_company_google = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_network_infrastructure_throughput_add = -0.2
 	building_software_industry_throughput_add = -0.2
-	building_googleplex_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -2998,7 +2874,6 @@ te_pa_cartel_secret_company_gotaverken = {
 	building_shipyard_throughput_add = -0.2
 	building_motor_industry_throughput_add = -0.2
 	building_tooling_workshop_throughput_add = -0.2
-	building_gotaverken_gothenburg_shipyard_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -3023,7 +2898,6 @@ te_pa_cartel_secret_company_gran_azucarera = {
 	building_sugar_plantation_throughput_add = -0.2
 	building_logging_camp_throughput_add = -0.2
 	building_livestock_ranch_throughput_add = -0.2
-	building_gran_azucarera_aranjuez_refinery_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -3044,7 +2918,6 @@ te_pa_cartel_company_great_indian_railway = {
 te_pa_cartel_secret_company_great_indian_railway = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_railway_throughput_add = -0.2
-	building_great_indian_railway_jamalpur_works_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -3084,7 +2957,6 @@ te_pa_cartel_company_guinness = {
 te_pa_cartel_secret_company_guinness = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_food_industry_throughput_add = -0.2
-	building_guinness_st_james_gate_brewery_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -3107,7 +2979,6 @@ te_pa_cartel_secret_company_guthrie = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_coffee_plantation_throughput_add = -0.2
 	building_tea_plantation_throughput_add = -0.2
-	building_guthrie_singapore_agency_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -3128,7 +2999,6 @@ te_pa_cartel_company_gwr = {
 te_pa_cartel_secret_company_gwr = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_railway_throughput_add = -0.2
-	building_gwr_swindon_works_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -3153,7 +3023,6 @@ te_pa_cartel_secret_company_hanka_precision = {
 	building_electronic_components_and_semiconductor_industry_throughput_add = -0.2
 	building_software_industry_throughput_add = -0.2
 	building_nanofabrication_center_throughput_add = -0.2
-	building_hanka_precision_hq_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -3174,7 +3043,6 @@ te_pa_cartel_company_hanseong_jeongi_hoesa = {
 te_pa_cartel_secret_company_hanseong_jeongi_hoesa = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_power_plant_throughput_add = -0.2
-	building_hanseong_jeongi_gwanghwamun_station_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -3199,7 +3067,6 @@ te_pa_cartel_secret_company_hanyang_arsenal = {
 	building_arms_industry_throughput_add = -0.2
 	building_artillery_foundry_throughput_add = -0.2
 	building_munition_plant_throughput_add = -0.2
-	building_hanyang_arsenal_iron_works_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -3222,7 +3089,6 @@ te_pa_cartel_secret_company_hbc = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_fishing_wharf_throughput_add = -0.2
 	building_logging_camp_throughput_add = -0.2
-	building_hbc_york_factory_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -3245,7 +3111,6 @@ te_pa_cartel_secret_company_hispano_suiza = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_automotive_industry_throughput_add = -0.2
 	building_motor_industry_throughput_add = -0.2
-	building_hispano_suiza_barcelona_factory_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -3268,7 +3133,6 @@ te_pa_cartel_secret_company_hp = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_electrics_industry_appliances_throughput_add = -0.2
 	building_electronic_components_and_semiconductor_industry_throughput_add = -0.2
-	building_hp_labs_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -3293,7 +3157,6 @@ te_pa_cartel_secret_company_huawei = {
 	building_network_infrastructure_throughput_add = -0.2
 	building_electrics_industry_appliances_throughput_add = -0.2
 	building_electrics_industry_throughput_add = -0.2
-	building_huawei_ox_horn_campus_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -3318,7 +3181,6 @@ te_pa_cartel_secret_company_hyundai = {
 	building_automotive_industry_throughput_add = -0.2
 	building_motor_industry_throughput_add = -0.2
 	building_shipyard_throughput_add = -0.2
-	building_hyundai_ulsan_factory_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -3343,7 +3205,6 @@ te_pa_cartel_secret_company_ig_farben = {
 	building_chemical_plant_throughput_add = -0.2
 	building_synthetics_plant_throughput_add = -0.2
 	building_synthetics_plant_rubber_throughput_add = -0.2
-	building_ig_farben_buna_werke_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -3364,7 +3225,6 @@ te_pa_cartel_company_ikea = {
 te_pa_cartel_secret_company_ikea = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_furniture_manufactory_throughput_add = -0.2
-	building_ikea_almhult_campus_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -3387,7 +3247,6 @@ te_pa_cartel_secret_company_ilva = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_steel_mill_throughput_add = -0.2
 	building_iron_mine_throughput_add = -0.2
-	building_ilva_bagnoli_steelworks_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -3410,7 +3269,6 @@ te_pa_cartel_secret_company_imperial_arsenal = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_shipyard_throughput_add = -0.2
 	building_artillery_foundry_throughput_add = -0.2
-	building_imperial_arsenal_golden_horn_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -3431,7 +3289,6 @@ te_pa_cartel_company_imperial_ethiopian_railways = {
 te_pa_cartel_secret_company_imperial_ethiopian_railways = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_railway_throughput_add = -0.2
-	building_ethiopian_railway_dire_dawa_depot_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -3452,7 +3309,6 @@ te_pa_cartel_company_imperial_tobacco = {
 te_pa_cartel_secret_company_imperial_tobacco = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_tobacco_plantation_throughput_add = -0.2
-	building_imperial_tobacco_wills_factory_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -3473,7 +3329,6 @@ te_pa_cartel_company_infosys = {
 te_pa_cartel_secret_company_infosys = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_software_industry_throughput_add = -0.2
-	building_infosys_mysore_campus_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -3500,7 +3355,6 @@ te_pa_cartel_secret_company_infrastructure = {
 	building_airport_throughput_add = -0.2
 	building_railway_throughput_add = -0.2
 	building_port_throughput_add = -0.2
-	building_generic_logistics_hub_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -3523,7 +3377,6 @@ te_pa_cartel_secret_company_ingen = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_tourism_industry_throughput_add = -0.2
 	building_livestock_ranch_throughput_add = -0.2
-	building_ingen_biological_preserve_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -3544,7 +3397,6 @@ te_pa_cartel_company_ingolstadt_electrical_company = {
 te_pa_cartel_secret_company_ingolstadt_electrical_company = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_power_plant_throughput_add = -0.2
-	building_ingolstadt_power_station_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -3565,7 +3417,6 @@ te_pa_cartel_company_intel = {
 te_pa_cartel_secret_company_intel = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_electronic_components_and_semiconductor_industry_throughput_add = -0.2
-	building_intel_ronler_acres_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -3586,7 +3437,6 @@ te_pa_cartel_company_iranian_state_railway = {
 te_pa_cartel_secret_company_iranian_state_railway = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_railway_throughput_add = -0.2
-	building_iranian_state_railway_veresk_station_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -3609,7 +3459,6 @@ te_pa_cartel_secret_company_izhevsk_arms_plant = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_arms_industry_throughput_add = -0.2
 	building_munition_plant_throughput_add = -0.2
-	building_izhevsk_arms_factory_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -3630,7 +3479,6 @@ te_pa_cartel_company_j_p_coats = {
 te_pa_cartel_secret_company_j_p_coats = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_textile_mill_throughput_add = -0.2
-	building_coats_ferguslie_mills_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -3653,7 +3501,6 @@ te_pa_cartel_secret_company_jakub_klein = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_logging_camp_throughput_add = -0.2
 	building_paper_mill_throughput_add = -0.2
-	building_klein_galician_paper_mill_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -3676,7 +3523,6 @@ te_pa_cartel_secret_company_jardine_matheson = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_port_throughput_add = -0.2
 	building_trade_center_throughput_add = -0.2
-	building_jardine_princeps_house_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -3699,7 +3545,6 @@ te_pa_cartel_secret_company_jiangnan_weaving_bureaus = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_silk_plantation_throughput_add = -0.2
 	building_textile_mill_throughput_add = -0.2
-	building_jiangnan_nanjing_brocade_hall_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -3720,7 +3565,6 @@ te_pa_cartel_company_jingdezhen = {
 te_pa_cartel_secret_company_jingdezhen = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_glassworks_throughput_add = -0.2
-	building_jingdezhen_imperial_kiln_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -3743,7 +3587,6 @@ te_pa_cartel_secret_company_john_brown = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_shipyard_throughput_add = -0.2
 	building_steel_mill_throughput_add = -0.2
-	building_john_brown_clydebank_yard_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -3768,7 +3611,6 @@ te_pa_cartel_secret_company_john_cockerill = {
 	building_steel_mill_throughput_add = -0.2
 	building_tooling_workshop_throughput_add = -0.2
 	building_motor_industry_throughput_add = -0.2
-	building_cockerill_seraing_works_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -3793,7 +3635,6 @@ te_pa_cartel_secret_company_john_holt = {
 	building_rubber_plantation_throughput_add = -0.2
 	building_logging_camp_throughput_add = -0.2
 	building_port_throughput_add = -0.2
-	building_john_holt_lagos_trading_house_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -3818,7 +3659,6 @@ te_pa_cartel_secret_company_john_hughes = {
 	building_steel_mill_throughput_add = -0.2
 	building_coal_mine_throughput_add = -0.2
 	building_iron_mine_throughput_add = -0.2
-	building_hughes_yuzovka_steelworks_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -3841,7 +3681,6 @@ te_pa_cartel_secret_company_jsr = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_synthetics_plant_rubber_throughput_add = -0.2
 	building_chemical_plant_throughput_add = -0.2
-	building_jsr_yokkaichi_complex_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -3862,7 +3701,6 @@ te_pa_cartel_company_jsw_steel = {
 te_pa_cartel_secret_company_jsw_steel = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_steel_mill_throughput_add = -0.2
-	building_jsw_vijayanagar_works_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -3885,7 +3723,6 @@ te_pa_cartel_secret_company_kablin = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_paper_mill_throughput_add = -0.2
 	building_logging_camp_throughput_add = -0.2
-	building_kablin_zarate_paper_mill_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -3908,7 +3745,6 @@ te_pa_cartel_secret_company_kaiping_mining = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_coal_mine_throughput_add = -0.2
 	building_railway_throughput_add = -0.2
-	building_kaiping_tangshan_colliery_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -3950,7 +3786,6 @@ te_pa_cartel_company_kinkozan_sobei = {
 te_pa_cartel_secret_company_kinkozan_sobei = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_glassworks_throughput_add = -0.2
-	building_kinkozan_kiyomizu_kiln_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -3971,7 +3806,6 @@ te_pa_cartel_company_kirgizian_mining_company = {
 te_pa_cartel_secret_company_kirgizian_mining_company = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_coal_mine_throughput_add = -0.2
-	building_kirgizian_copper_smelter_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -3994,7 +3828,6 @@ te_pa_cartel_secret_company_klanicko_drustvo = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_food_industry_throughput_add = -0.2
 	building_livestock_ranch_throughput_add = -0.2
-	building_klanicko_belgrade_slaughterhouse_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -4015,7 +3848,6 @@ te_pa_cartel_company_konigliche_porzellan_manufaktur_meissen = {
 te_pa_cartel_secret_company_konigliche_porzellan_manufaktur_meissen = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_glassworks_throughput_add = -0.2
-	building_meissen_porcelain_manufactory_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -4038,7 +3870,6 @@ te_pa_cartel_secret_company_kouppas = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_motor_industry_throughput_add = -0.2
 	building_tooling_workshop_throughput_add = -0.2
-	building_kouppas_piraeus_foundry_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -4084,7 +3915,6 @@ te_pa_cartel_secret_company_krupp = {
 	building_arms_industry_throughput_add = -0.2
 	building_artillery_foundry_throughput_add = -0.2
 	building_steel_mill_throughput_add = -0.2
-	building_krupp_essen_works_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -4109,7 +3939,6 @@ te_pa_cartel_secret_company_la_rosada = {
 	building_steel_mill_throughput_add = -0.2
 	building_arms_industry_throughput_add = -0.2
 	building_artillery_foundry_throughput_add = -0.2
-	building_la_rosada_buenos_aires_arsenal_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -4132,7 +3961,6 @@ te_pa_cartel_secret_company_lanfang_kongsi = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_gold_mine_throughput_add = -0.2
 	building_port_throughput_add = -0.2
-	building_lanfang_pontianak_kongsi_house_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -4157,7 +3985,6 @@ te_pa_cartel_secret_company_lee_wilson = {
 	building_cotton_plantation_throughput_add = -0.2
 	building_logging_camp_throughput_add = -0.2
 	building_wheat_farm_throughput_add = -0.2
-	building_lee_wilson_plantation_depot_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -4182,7 +4009,6 @@ te_pa_cartel_secret_company_lilpop = {
 	building_steel_mill_throughput_add = -0.2
 	building_iron_mine_throughput_add = -0.2
 	building_tooling_workshop_throughput_add = -0.2
-	building_lilpop_warsaw_metalworks_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -4203,7 +4029,6 @@ te_pa_cartel_company_lkab = {
 te_pa_cartel_secret_company_lkab = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_iron_mine_throughput_add = -0.2
-	building_lkab_kiruna_mine_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -4228,7 +4053,6 @@ te_pa_cartel_secret_company_lockheed_martin = {
 	building_arms_industry_throughput_add = -0.2
 	building_artillery_foundry_throughput_add = -0.2
 	building_aerospace_industry_throughput_add = -0.2
-	building_lockheed_skunk_works_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -4249,7 +4073,6 @@ te_pa_cartel_company_ludwig_moser_and_sons = {
 te_pa_cartel_secret_company_ludwig_moser_and_sons = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_glassworks_throughput_add = -0.2
-	building_moser_karlsbad_glass_works_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -4270,7 +4093,6 @@ te_pa_cartel_company_madura_mills = {
 te_pa_cartel_secret_company_madura_mills = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_textile_mill_throughput_add = -0.2
-	building_madura_mills_madurai_complex_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -4291,7 +4113,6 @@ te_pa_cartel_company_maison_worth = {
 te_pa_cartel_secret_company_maison_worth = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_textile_mill_throughput_add = -0.2
-	building_worth_rue_de_la_paix_atelier_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -4337,7 +4158,6 @@ te_pa_cartel_secret_company_manfred_weiss = {
 	building_steel_mill_throughput_add = -0.2
 	building_munition_plant_throughput_add = -0.2
 	building_automotive_industry_throughput_add = -0.2
-	building_manfred_weiss_csepel_works_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -4360,7 +4180,6 @@ te_pa_cartel_secret_company_mantero_seta = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_silk_plantation_throughput_add = -0.2
 	building_textile_mill_throughput_add = -0.2
-	building_mantero_como_silk_mill_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -4385,7 +4204,6 @@ te_pa_cartel_secret_company_mantetsu = {
 	building_railway_throughput_add = -0.2
 	building_coal_mine_throughput_add = -0.2
 	building_glassworks_throughput_add = -0.2
-	building_mantetsu_dalian_railway_hub_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -4406,7 +4224,6 @@ te_pa_cartel_company_maple_and_co = {
 te_pa_cartel_secret_company_maple_and_co = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_furniture_manufactory_throughput_add = -0.2
-	building_maple_tottenham_court_showroom_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -4429,7 +4246,6 @@ te_pa_cartel_secret_company_maschinenfabrik_oerlikon = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_motor_industry_throughput_add = -0.2
 	building_tooling_workshop_throughput_add = -0.2
-	building_mfo_oerlikon_works_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -4473,7 +4289,6 @@ te_pa_cartel_secret_company_massey_harris = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_motor_industry_throughput_add = -0.2
 	building_tooling_workshop_throughput_add = -0.2
-	building_massey_harris_toronto_implement_works_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -4494,7 +4309,6 @@ te_pa_cartel_company_mate_gavrilovic = {
 te_pa_cartel_secret_company_mate_gavrilovic = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_food_industry_throughput_add = -0.2
-	building_gavrilovic_petrinja_meatworks_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -4517,7 +4331,6 @@ te_pa_cartel_secret_company_mav = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_motor_industry_throughput_add = -0.2
 	building_tooling_workshop_throughput_add = -0.2
-	building_mav_budapest_locomotive_works_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -4540,7 +4353,6 @@ te_pa_cartel_secret_company_megastructure_consortium = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_aerospace_industry_throughput_add = -0.2
 	building_advanced_material_fabricator_throughput_add = -0.2
-	building_megastructure_consortium_hq_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -4563,7 +4375,6 @@ te_pa_cartel_secret_company_michelin = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_rubber_plantation_throughput_add = -0.2
 	building_synthetics_plant_rubber_throughput_add = -0.2
-	building_michelin_clermont_ferrand_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -4584,7 +4395,6 @@ te_pa_cartel_company_microsoft = {
 te_pa_cartel_secret_company_microsoft = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_software_industry_throughput_add = -0.2
-	building_microsoft_redmond_campus_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -4605,7 +4415,6 @@ te_pa_cartel_company_mines_anzin = {
 te_pa_cartel_secret_company_mines_anzin = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_coal_mine_throughput_add = -0.2
-	building_anzin_colliery_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -4628,7 +4437,6 @@ te_pa_cartel_secret_company_misr = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_textile_mill_throughput_add = -0.2
 	building_cotton_plantation_throughput_add = -0.2
-	building_misr_mahalla_textile_complex_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -4653,7 +4461,6 @@ te_pa_cartel_secret_company_mitsubishi = {
 	building_shipyard_throughput_add = -0.2
 	building_iron_mine_throughput_add = -0.2
 	building_paper_mill_throughput_add = -0.2
-	building_mitsubishi_nagasaki_shipyard_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -4678,7 +4485,6 @@ te_pa_cartel_secret_company_mitsui = {
 	building_textile_mill_throughput_add = -0.2
 	building_silk_plantation_throughput_add = -0.2
 	building_dye_plantation_throughput_add = -0.2
-	building_mitsui_trading_house_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -4707,7 +4513,6 @@ te_pa_cartel_secret_company_monsanto = {
 	building_cotton_plantation_throughput_add = -0.2
 	building_sugar_plantation_throughput_add = -0.2
 	building_synthetics_plant_sugar_throughput_add = -0.2
-	building_monsanto_chesterfield_center_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -4730,7 +4535,6 @@ te_pa_cartel_secret_company_moscow_irrigation_company = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_cotton_plantation_throughput_add = -0.2
 	building_rice_farm_throughput_add = -0.2
-	building_moscow_irrigation_cotton_depot_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -4755,7 +4559,6 @@ te_pa_cartel_secret_company_mozambique_company = {
 	building_cotton_plantation_throughput_add = -0.2
 	building_tea_plantation_throughput_add = -0.2
 	building_millet_farm_throughput_add = -0.2
-	building_mozambique_company_beira_concession_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -4776,7 +4579,6 @@ te_pa_cartel_company_nam_dinh = {
 te_pa_cartel_secret_company_nam_dinh = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_textile_mill_throughput_add = -0.2
-	building_nam_dinh_textile_plant_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -4797,7 +4599,6 @@ te_pa_cartel_company_national_iranian_oil = {
 te_pa_cartel_secret_company_national_iranian_oil = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_oil_rig_throughput_add = -0.2
-	building_nioc_masjed_soleyman_field_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -4818,7 +4619,6 @@ te_pa_cartel_company_nederlandse_petroleum = {
 te_pa_cartel_secret_company_nederlandse_petroleum = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_oil_rig_throughput_add = -0.2
-	building_nederlandse_petroleum_pangkalan_depot_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -4841,7 +4641,6 @@ te_pa_cartel_secret_company_netflix = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_art_academy_throughput_add = -0.2
 	building_network_infrastructure_throughput_add = -0.2
-	building_netflix_animation_studios_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -4866,7 +4665,6 @@ te_pa_cartel_secret_company_neurovault = {
 	building_software_industry_throughput_add = -0.2
 	building_electronic_components_and_semiconductor_industry_throughput_add = -0.2
 	building_mind_upload_nexus_throughput_add = -0.2
-	building_neurovault_hq_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -4891,7 +4689,6 @@ te_pa_cartel_secret_company_nhm = {
 	building_coffee_plantation_throughput_add = -0.2
 	building_sugar_plantation_throughput_add = -0.2
 	building_dye_plantation_throughput_add = -0.2
-	building_nhm_factorij_batavia_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -4912,7 +4709,6 @@ te_pa_cartel_company_nicolas_portalis = {
 te_pa_cartel_secret_company_nicolas_portalis = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_silk_plantation_throughput_add = -0.2
-	building_portalis_lyon_silk_house_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -4937,7 +4733,6 @@ te_pa_cartel_secret_company_nintendo = {
 	building_art_academy_throughput_add = -0.2
 	building_electrics_industry_appliances_throughput_add = -0.2
 	building_software_industry_throughput_add = -0.2
-	building_nintendo_development_center_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -4958,7 +4753,6 @@ te_pa_cartel_company_noda_shoyu = {
 te_pa_cartel_secret_company_noda_shoyu = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_food_industry_throughput_add = -0.2
-	building_noda_shoyu_goyogura_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -4985,7 +4779,6 @@ te_pa_cartel_secret_company_nokia = {
 	building_logging_camp_throughput_add = -0.2
 	building_power_plant_throughput_add = -0.2
 	building_software_industry_throughput_add = -0.2
-	building_nokia_cable_works_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -5008,7 +4801,6 @@ te_pa_cartel_secret_company_norsk_hydro = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_chemical_plant_throughput_add = -0.2
 	building_power_plant_throughput_add = -0.2
-	building_norsk_hydro_rjukan_plant_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -5033,7 +4825,6 @@ te_pa_cartel_secret_company_novo_nordisk = {
 	building_synthetics_plant_opium_throughput_add = -0.2
 	building_synthetics_plant_biomass_throughput_add = -0.2
 	building_synthetics_plant_sugar_throughput_add = -0.2
-	building_novo_nordisk_kalundborg_plant_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -5056,7 +4847,6 @@ te_pa_cartel_secret_company_nvidia = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_electronic_components_and_semiconductor_industry_throughput_add = -0.2
 	building_software_industry_throughput_add = -0.2
-	building_nvidia_endeavor_campus_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -5079,7 +4869,6 @@ te_pa_cartel_secret_company_oesterreichisch_alpine_montangesellschaft = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_steel_mill_throughput_add = -0.2
 	building_iron_mine_throughput_add = -0.2
-	building_alpine_donawitz_steelworks_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -5102,7 +4891,6 @@ te_pa_cartel_secret_company_oevg = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_arms_industry_throughput_add = -0.2
 	building_artillery_foundry_throughput_add = -0.2
-	building_oevg_steyr_arms_works_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -5125,7 +4913,6 @@ te_pa_cartel_secret_company_office_cherifien_des_phosphates = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_sulfur_mine_throughput_add = -0.2
 	building_chemical_plant_throughput_add = -0.2
-	building_ocp_khouribga_mine_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -5146,7 +4933,6 @@ te_pa_cartel_company_ong_lung_sheng_tea_company = {
 te_pa_cartel_secret_company_ong_lung_sheng_tea_company = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_tea_plantation_throughput_add = -0.2
-	building_ong_lung_sheng_tea_warehouse_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -5167,7 +4953,6 @@ te_pa_cartel_company_openai = {
 te_pa_cartel_secret_company_openai = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_software_industry_throughput_add = -0.2
-	building_openai_research_lab_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -5188,7 +4973,6 @@ te_pa_cartel_company_opium_export_monopoly = {
 te_pa_cartel_secret_company_opium_export_monopoly = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_opium_plantation_throughput_add = -0.2
-	building_opium_ghazipur_factory_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -5211,7 +4995,6 @@ te_pa_cartel_secret_company_oracle = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_software_industry_throughput_add = -0.2
 	building_network_infrastructure_throughput_add = -0.2
-	building_oracle_cloud_data_center_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -5232,7 +5015,6 @@ te_pa_cartel_company_orient_express = {
 te_pa_cartel_secret_company_orient_express = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_railway_throughput_add = -0.2
-	building_orient_express_sirkeci_terminal_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -5255,7 +5037,6 @@ te_pa_cartel_secret_company_oriental_consolidated_mining = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_gold_mine_throughput_add = -0.2
 	building_logging_camp_throughput_add = -0.2
-	building_ocmc_unsan_gold_mines_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -5280,7 +5061,6 @@ te_pa_cartel_secret_company_oriental_development_company = {
 	building_rice_farm_throughput_add = -0.2
 	building_millet_farm_throughput_add = -0.2
 	building_wheat_farm_throughput_add = -0.2
-	building_oriental_dev_kunsan_granary_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -5301,7 +5081,6 @@ te_pa_cartel_company_ottoman_tobacco_regie = {
 te_pa_cartel_secret_company_ottoman_tobacco_regie = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_tobacco_plantation_throughput_add = -0.2
-	building_tobacco_regie_cibali_factory_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -5324,7 +5103,6 @@ te_pa_cartel_secret_company_panama_company = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_trade_center_throughput_add = -0.2
 	building_port_throughput_add = -0.2
-	building_panama_company_culebra_cut_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -5347,7 +5125,6 @@ te_pa_cartel_secret_company_paradox = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_art_academy_throughput_add = -0.2
 	building_electrics_industry_throughput_add = -0.2
-	building_paradox_kvarnholmen_studio_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -5370,7 +5147,6 @@ te_pa_cartel_secret_company_pedro_domecq = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_vineyard_throughput_add = -0.2
 	building_food_industry_throughput_add = -0.2
-	building_pedro_domecq_jerez_bodega_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -5391,7 +5167,6 @@ te_pa_cartel_company_pernambuco_textiles = {
 te_pa_cartel_secret_company_pernambuco_textiles = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_textile_mill_throughput_add = -0.2
-	building_pernambuco_recife_cotton_mill_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -5412,7 +5187,6 @@ te_pa_cartel_company_perskhlopok = {
 te_pa_cartel_secret_company_perskhlopok = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_cotton_plantation_throughput_add = -0.2
-	building_perskhlopok_cotton_combines_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -5433,7 +5207,6 @@ te_pa_cartel_company_persshelk = {
 te_pa_cartel_secret_company_persshelk = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_silk_plantation_throughput_add = -0.2
-	building_persshelk_silk_reeling_house_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -5454,7 +5227,6 @@ te_pa_cartel_company_peruvian_amazon = {
 te_pa_cartel_secret_company_peruvian_amazon = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_rubber_plantation_throughput_add = -0.2
-	building_peruvian_amazon_iquitos_depot_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -5475,7 +5247,6 @@ te_pa_cartel_company_petrobras = {
 te_pa_cartel_secret_company_petrobras = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_oil_rig_throughput_add = -0.2
-	building_petrobras_cenpes_center_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -5498,7 +5269,6 @@ te_pa_cartel_secret_company_pfizer = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_chemical_plant_throughput_add = -0.2
 	building_synthetics_plant_opium_throughput_add = -0.2
-	building_pfizer_rd_campus_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -5523,7 +5293,6 @@ te_pa_cartel_secret_company_philips = {
 	building_electrics_industry_throughput_add = -0.2
 	building_electrics_industry_radio_throughput_add = -0.2
 	building_electrics_industry_appliances_throughput_add = -0.2
-	building_philips_eindhoven_natlab_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -5546,7 +5315,6 @@ te_pa_cartel_secret_company_pirelli = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_rubber_plantation_throughput_add = -0.2
 	building_synthetics_plant_rubber_throughput_add = -0.2
-	building_pirelli_bicocca_plant_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -5586,7 +5354,6 @@ te_pa_cartel_company_prussian_state_railways = {
 te_pa_cartel_secret_company_prussian_state_railways = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_railway_throughput_add = -0.2
-	building_prussian_railway_directorate_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -5611,7 +5378,6 @@ te_pa_cartel_secret_company_putilov_company = {
 	building_motor_industry_throughput_add = -0.2
 	building_artillery_foundry_throughput_add = -0.2
 	building_shipyard_throughput_add = -0.2
-	building_putilov_works_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -5634,7 +5400,6 @@ te_pa_cartel_secret_company_ralli_brothers = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_rice_farm_throughput_add = -0.2
 	building_wheat_farm_throughput_add = -0.2
-	building_ralli_odessa_grain_elevator_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -5657,7 +5422,6 @@ te_pa_cartel_secret_company_ramirez = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_food_industry_throughput_add = -0.2
 	building_fishing_wharf_throughput_add = -0.2
-	building_ramirez_vila_real_cannery_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -5680,7 +5444,6 @@ te_pa_cartel_secret_company_rejoovenesense = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_synthetics_plant_opium_throughput_add = -0.2
 	building_synthetics_plant_biomass_throughput_add = -0.2
-	building_rejoovenesense_compound_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -5705,7 +5468,6 @@ te_pa_cartel_secret_company_rekal = {
 	building_software_industry_throughput_add = -0.2
 	building_mind_upload_nexus_throughput_add = -0.2
 	building_network_infrastructure_throughput_add = -0.2
-	building_rekal_hq_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -5730,7 +5492,6 @@ te_pa_cartel_secret_company_reliance = {
 	building_oil_rig_throughput_add = -0.2
 	building_chemical_plant_throughput_add = -0.2
 	building_network_infrastructure_throughput_add = -0.2
-	building_reliance_jamnagar_refinery_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -5753,7 +5514,6 @@ te_pa_cartel_secret_company_renault = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_automotive_industry_throughput_add = -0.2
 	building_motor_industry_throughput_add = -0.2
-	building_renault_billancourt_plant_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -5801,7 +5561,6 @@ te_pa_cartel_secret_company_rheinmetall = {
 	building_artillery_foundry_throughput_add = -0.2
 	building_munition_plant_throughput_add = -0.2
 	building_explosives_factory_throughput_add = -0.2
-	building_rheinmetall_unterluss_proving_ground_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -5822,7 +5581,6 @@ te_pa_cartel_company_ricordi = {
 te_pa_cartel_secret_company_ricordi = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_art_academy_throughput_add = -0.2
-	building_ricordi_galleria_vittorio_emanuele_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -5845,7 +5603,6 @@ te_pa_cartel_secret_company_roche = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_chemical_plant_throughput_add = -0.2
 	building_synthetics_plant_opium_throughput_add = -0.2
-	building_roche_tower_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -5866,7 +5623,6 @@ te_pa_cartel_company_rodriguez_arguelles_y_cia = {
 te_pa_cartel_secret_company_rodriguez_arguelles_y_cia = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_tobacco_plantation_throughput_add = -0.2
-	building_rodriguez_arguelles_havana_tobacco_house_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -5891,7 +5647,6 @@ te_pa_cartel_secret_company_rolls_royce = {
 	building_automotive_industry_throughput_add = -0.2
 	building_motor_industry_throughput_add = -0.2
 	building_aerospace_industry_throughput_add = -0.2
-	building_rolls_royce_derby_works_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -5912,7 +5667,6 @@ te_pa_cartel_company_romanian_star = {
 te_pa_cartel_secret_company_romanian_star = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_oil_rig_throughput_add = -0.2
-	building_romanian_star_ploiesti_refinery_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -5937,7 +5691,6 @@ te_pa_cartel_secret_company_rosatom = {
 	building_nuclear_plant_throughput_add = -0.2
 	building_power_plant_throughput_add = -0.2
 	building_advanced_material_fabricator_throughput_add = -0.2
-	building_rosatom_mayak_association_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -5958,7 +5711,6 @@ te_pa_cartel_company_roscosmos = {
 te_pa_cartel_secret_company_roscosmos = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_aerospace_industry_throughput_add = -0.2
-	building_roscosmos_vostochny_cosmodrome_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -5985,7 +5737,6 @@ te_pa_cartel_secret_company_rosen_association = {
 	building_synthetics_plant_biomass_throughput_add = -0.2
 	building_robotics_industry_throughput_add = -0.2
 	building_livestock_ranch_throughput_add = -0.2
-	building_rosen_association_hq_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -6008,7 +5759,6 @@ te_pa_cartel_secret_company_rossi = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_arms_industry_throughput_add = -0.2
 	building_munition_plant_throughput_add = -0.2
-	building_rossi_sao_leopoldo_arms_factory_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -6033,7 +5783,6 @@ te_pa_cartel_secret_company_russian_american_company = {
 	building_logging_camp_throughput_add = -0.2
 	building_whaling_station_throughput_add = -0.2
 	building_port_throughput_add = -0.2
-	building_rac_sitka_trading_post_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -6077,7 +5826,6 @@ te_pa_cartel_secret_company_saint_etienne = {
 	building_arms_industry_throughput_add = -0.2
 	building_artillery_foundry_throughput_add = -0.2
 	building_munition_plant_throughput_add = -0.2
-	building_saint_etienne_arms_manufactory_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -6102,7 +5850,6 @@ te_pa_cartel_secret_company_samsung = {
 	building_electrics_industry_appliances_throughput_add = -0.2
 	building_electrics_industry_radio_throughput_add = -0.2
 	building_shipyard_throughput_add = -0.2
-	building_samsung_digital_city_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -6123,7 +5870,6 @@ te_pa_cartel_company_san_miguel = {
 te_pa_cartel_secret_company_san_miguel = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_food_industry_throughput_add = -0.2
-	building_san_miguel_manila_brewery_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -6144,7 +5890,6 @@ te_pa_cartel_company_sao_paulo_railway = {
 te_pa_cartel_secret_company_sao_paulo_railway = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_railway_throughput_add = -0.2
-	building_sao_paulo_railway_paranapiacaba_workshop_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -6167,7 +5912,6 @@ te_pa_cartel_secret_company_sap = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_software_industry_throughput_add = -0.2
 	building_railway_throughput_add = -0.2
-	building_sap_headquarters_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -6188,7 +5932,6 @@ te_pa_cartel_company_saudi_aramco = {
 te_pa_cartel_secret_company_saudi_aramco = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_oil_rig_throughput_add = -0.2
-	building_saudi_aramco_abqaiq_plant_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -6209,7 +5952,6 @@ te_pa_cartel_company_savva_morozov = {
 te_pa_cartel_secret_company_savva_morozov = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_textile_mill_throughput_add = -0.2
-	building_morozov_orekhovo_zuevo_mills_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -6232,7 +5974,6 @@ te_pa_cartel_secret_company_schichau = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_motor_industry_throughput_add = -0.2
 	building_shipyard_throughput_add = -0.2
-	building_schichau_elbing_shipyard_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -6257,7 +5998,6 @@ te_pa_cartel_secret_company_schneider_creusot = {
 	building_steel_mill_throughput_add = -0.2
 	building_artillery_foundry_throughput_add = -0.2
 	building_motor_industry_throughput_add = -0.2
-	building_schneider_le_creusot_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -6280,7 +6020,6 @@ te_pa_cartel_secret_company_secn = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_shipyard_throughput_add = -0.2
 	building_steel_mill_throughput_add = -0.2
-	building_secn_ferrol_shipyard_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -6305,7 +6044,6 @@ te_pa_cartel_secret_company_shell = {
 	building_oil_rig_throughput_add = -0.2
 	building_chemical_plant_throughput_add = -0.2
 	building_synthetics_plant_rubber_throughput_add = -0.2
-	building_shell_pernis_refinery_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -6326,7 +6064,6 @@ te_pa_cartel_company_sherkat_shemali = {
 te_pa_cartel_secret_company_sherkat_shemali = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_cotton_plantation_throughput_add = -0.2
-	building_sherkat_shemali_cotton_gin_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -6347,7 +6084,6 @@ te_pa_cartel_company_sherkate_eslamiya = {
 te_pa_cartel_secret_company_sherkate_eslamiya = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_textile_mill_throughput_add = -0.2
-	building_sherkate_eslamiya_isfahan_mill_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -6372,7 +6108,6 @@ te_pa_cartel_secret_company_shopify = {
 	building_software_industry_throughput_add = -0.2
 	building_network_infrastructure_throughput_add = -0.2
 	building_highway_throughput_add = -0.2
-	building_shopify_fulfillment_hub_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -6393,7 +6128,6 @@ te_pa_cartel_company_siam_electrical_company_limited = {
 te_pa_cartel_secret_company_siam_electrical_company_limited = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_power_plant_throughput_add = -0.2
-	building_siam_electric_wat_liab_station_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -6418,7 +6152,6 @@ te_pa_cartel_secret_company_sibur = {
 	building_chemical_plant_throughput_add = -0.2
 	building_synthetics_plant_rubber_throughput_add = -0.2
 	building_oil_rig_throughput_add = -0.2
-	building_sibur_tobolsk_complex_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -6441,7 +6174,6 @@ te_pa_cartel_secret_company_siemens_and_halske = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_electrics_industry_throughput_add = -0.2
 	building_electrics_industry_appliances_throughput_add = -0.2
-	building_siemens_erlangen_campus_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -6466,7 +6198,6 @@ te_pa_cartel_secret_company_skoda = {
 	building_steel_mill_throughput_add = -0.2
 	building_motor_industry_throughput_add = -0.2
 	building_artillery_foundry_throughput_add = -0.2
-	building_skoda_pilsen_works_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -6489,7 +6220,6 @@ te_pa_cartel_secret_company_societe_francaise_charbonnages_du_tonkin = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_coal_mine_throughput_add = -0.2
 	building_logging_camp_throughput_add = -0.2
-	building_sfct_hon_gai_collieries_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -6512,7 +6242,6 @@ te_pa_cartel_secret_company_societe_mokta_el_hadid = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_iron_mine_throughput_add = -0.2
 	building_sulfur_mine_throughput_add = -0.2
-	building_mokta_el_hadid_beni_saf_mine_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -6533,7 +6262,6 @@ te_pa_cartel_company_softbank = {
 te_pa_cartel_secret_company_softbank = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_network_infrastructure_throughput_add = -0.2
-	building_softbank_vision_fund_hq_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -6558,7 +6286,6 @@ te_pa_cartel_secret_company_sony = {
 	building_electrics_industry_appliances_throughput_add = -0.2
 	building_electronic_components_and_semiconductor_industry_throughput_add = -0.2
 	building_art_academy_throughput_add = -0.2
-	building_sony_pictures_studios_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -6581,7 +6308,6 @@ te_pa_cartel_secret_company_spacex = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_aerospace_industry_throughput_add = -0.2
 	building_space_mine_throughput_add = -0.2
-	building_spacex_starbase_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -6604,7 +6330,6 @@ te_pa_cartel_secret_company_stabilimento_tecnico_di_fiume = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_shipyard_throughput_add = -0.2
 	building_explosives_factory_throughput_add = -0.2
-	building_stf_fiume_torpedo_works_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -6627,7 +6352,6 @@ te_pa_cartel_secret_company_standard_oil = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_oil_rig_throughput_add = -0.2
 	building_railway_throughput_add = -0.2
-	building_standard_oil_refinery_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -6650,7 +6374,6 @@ te_pa_cartel_secret_company_steel_brothers = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_oil_rig_throughput_add = -0.2
 	building_rice_farm_throughput_add = -0.2
-	building_steel_brothers_syriam_depot_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -6673,7 +6396,6 @@ te_pa_cartel_secret_company_stt = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_shipyard_throughput_add = -0.2
 	building_artillery_foundry_throughput_add = -0.2
-	building_stt_haskoy_shipyard_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -6694,7 +6416,6 @@ te_pa_cartel_company_sudamericana_de_vapores = {
 te_pa_cartel_secret_company_sudamericana_de_vapores = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_shipyard_throughput_add = -0.2
-	building_sudamericana_valparaiso_pier_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -6717,7 +6438,6 @@ te_pa_cartel_secret_company_suez_company = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_trade_center_throughput_add = -0.2
 	building_port_throughput_add = -0.2
-	building_suez_company_ismailia_hq_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -6742,7 +6462,6 @@ te_pa_cartel_secret_company_sumitomo = {
 	building_copper_mine_throughput_add = -0.2
 	building_steel_mill_throughput_add = -0.2
 	building_chemical_plant_throughput_add = -0.2
-	building_sumitomo_besshi_mine_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -6765,7 +6484,6 @@ te_pa_cartel_secret_company_sunhwaguk = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_tobacco_plantation_throughput_add = -0.2
 	building_rice_farm_throughput_add = -0.2
-	building_sunhwaguk_seoul_tobacco_factory_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -6786,7 +6504,6 @@ te_pa_cartel_company_tashkent_railroad = {
 te_pa_cartel_secret_company_tashkent_railroad = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_railway_throughput_add = -0.2
-	building_tashkent_railroad_workshops_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -6809,7 +6526,6 @@ te_pa_cartel_secret_company_tata = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_textile_mill_throughput_add = -0.2
 	building_steel_mill_throughput_add = -0.2
-	building_tata_jamshedpur_works_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -6834,7 +6550,6 @@ te_pa_cartel_secret_company_tencent = {
 	building_software_industry_throughput_add = -0.2
 	building_art_academy_throughput_add = -0.2
 	building_network_infrastructure_throughput_add = -0.2
-	building_tencent_seafront_towers_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -6859,7 +6574,6 @@ te_pa_cartel_secret_company_tessier_ashpool = {
 	building_software_industry_throughput_add = -0.2
 	building_network_infrastructure_throughput_add = -0.2
 	building_mind_upload_nexus_throughput_add = -0.2
-	building_tessier_ashpool_hq_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -6882,7 +6596,6 @@ te_pa_cartel_secret_company_thyssen = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_steel_mill_throughput_add = -0.2
 	building_iron_mine_throughput_add = -0.2
-	building_thyssen_steelworks_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -6903,7 +6616,6 @@ te_pa_cartel_company_tokyo_electric_light_company = {
 te_pa_cartel_secret_company_tokyo_electric_light_company = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_power_plant_throughput_add = -0.2
-	building_tokyo_electric_asakusa_station_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -6926,7 +6638,6 @@ te_pa_cartel_secret_company_toyota = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_automotive_industry_throughput_add = -0.2
 	building_robotics_industry_throughput_add = -0.2
-	building_toyota_kaikan_plant_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -6949,7 +6660,6 @@ te_pa_cartel_secret_company_trubia = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_arms_industry_throughput_add = -0.2
 	building_artillery_foundry_throughput_add = -0.2
-	building_trubia_cannon_foundry_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -6972,7 +6682,6 @@ te_pa_cartel_secret_company_tsmc = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_electronic_components_and_semiconductor_industry_throughput_add = -0.2
 	building_advanced_material_fabricator_throughput_add = -0.2
-	building_tsmc_fab_18_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -6993,7 +6702,6 @@ te_pa_cartel_company_turkish_petroleum = {
 te_pa_cartel_secret_company_turkish_petroleum = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_oil_rig_throughput_add = -0.2
-	building_turkish_petroleum_kirkuk_depot_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -7018,7 +6726,6 @@ te_pa_cartel_secret_company_tycho_manufacturing = {
 	building_aerospace_industry_throughput_add = -0.2
 	building_space_elevator_throughput_add = -0.2
 	building_advanced_material_fabricator_throughput_add = -0.2
-	building_tycho_manufacturing_hq_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -7043,7 +6750,6 @@ te_pa_cartel_secret_company_uniao_fabril = {
 	building_chemical_plant_throughput_add = -0.2
 	building_wheat_farm_throughput_add = -0.2
 	building_tobacco_plantation_throughput_add = -0.2
-	building_uniao_fabril_barreiro_plant_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -7066,7 +6772,6 @@ te_pa_cartel_secret_company_united_fruit = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_sugar_plantation_throughput_add = -0.2
 	building_banana_plantation_throughput_add = -0.2
-	building_united_fruit_great_white_fleet_terminal_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -7087,7 +6792,6 @@ te_pa_cartel_company_united_tobacco_factories = {
 te_pa_cartel_secret_company_united_tobacco_factories = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_tobacco_plantation_throughput_add = -0.2
-	building_united_tobacco_moscow_plant_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -7108,7 +6812,6 @@ te_pa_cartel_company_universal = {
 te_pa_cartel_secret_company_universal = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_art_academy_throughput_add = -0.2
-	building_universal_studios_hollywood_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -7129,7 +6832,6 @@ te_pa_cartel_company_ursus = {
 te_pa_cartel_secret_company_ursus = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_motor_industry_throughput_add = -0.2
-	building_ursus_warsaw_tractor_plant_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -7154,7 +6856,6 @@ te_pa_cartel_secret_company_us_steel = {
 	building_steel_mill_throughput_add = -0.2
 	building_iron_mine_throughput_add = -0.2
 	building_coal_mine_throughput_add = -0.2
-	building_carnegie_homestead_mill_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -7189,7 +6890,6 @@ te_pa_cartel_secret_company_vale = {
 	building_potash_mine_throughput_add = -0.2
 	building_ocean_mine_throughput_add = -0.2
 	building_steel_mill_throughput_add = -0.2
-	building_vale_carajas_mine_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -7214,7 +6914,6 @@ te_pa_cartel_secret_company_van_vlissingen_en_dudok_van_heel = {
 	building_motor_industry_throughput_add = -0.2
 	building_tooling_workshop_throughput_add = -0.2
 	building_shipyard_throughput_add = -0.2
-	building_van_vlissingen_oostenburg_works_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -7237,7 +6936,6 @@ te_pa_cartel_secret_company_verizon = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_network_infrastructure_throughput_add = -0.2
 	building_electrics_industry_throughput_add = -0.2
-	building_verizon_building_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -7260,7 +6958,6 @@ te_pa_cartel_secret_company_vodka_monopoly = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_food_industry_throughput_add = -0.2
 	building_vineyard_throughput_add = -0.2
-	building_vodka_monopoly_warehouse_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -7285,7 +6982,6 @@ te_pa_cartel_secret_company_volkswagen = {
 	building_automotive_industry_throughput_add = -0.2
 	building_motor_industry_throughput_add = -0.2
 	building_highway_throughput_add = -0.2
-	building_volkswagen_autostadt_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -7308,7 +7004,6 @@ te_pa_cartel_secret_company_wadia_shipbuilders = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_shipyard_throughput_add = -0.2
 	building_artillery_foundry_throughput_add = -0.2
-	building_wadia_bombay_dockyard_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -7329,7 +7024,6 @@ te_pa_cartel_company_west_ural_petroleum = {
 te_pa_cartel_secret_company_west_ural_petroleum = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_oil_rig_throughput_add = -0.2
-	building_west_ural_oil_depot_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -7350,7 +7044,6 @@ te_pa_cartel_company_white_star_line = {
 te_pa_cartel_secret_company_white_star_line = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_port_throughput_add = -0.2
-	building_white_star_albion_house_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -7373,7 +7066,6 @@ te_pa_cartel_secret_company_william_cramp = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_shipyard_throughput_add = -0.2
 	building_motor_industry_throughput_add = -0.2
-	building_cramp_philadelphia_shipyard_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -7394,7 +7086,6 @@ te_pa_cartel_company_william_sandford = {
 te_pa_cartel_secret_company_william_sandford = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_steel_mill_throughput_add = -0.2
-	building_sandford_newcastle_natal_ironworks_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -7417,7 +7108,6 @@ te_pa_cartel_secret_company_witkowitzer_bergbau_und_huttengewerkschaft = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_coal_mine_throughput_add = -0.2
 	building_iron_mine_throughput_add = -0.2
-	building_witkowitzer_ostrava_ironworks_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -7442,7 +7132,6 @@ te_pa_cartel_secret_company_yasuda = {
 	building_sulfur_mine_throughput_add = -0.2
 	building_railway_throughput_add = -0.2
 	building_port_throughput_add = -0.2
-	building_yasuda_atosanupuri_mine_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -7467,7 +7156,6 @@ te_pa_cartel_secret_company_ynchausti_y_compania = {
 	building_food_industry_throughput_add = -0.2
 	building_port_throughput_add = -0.2
 	building_sugar_plantation_throughput_add = -0.2
-	building_ynchausti_manila_trading_house_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -7490,7 +7178,6 @@ te_pa_cartel_secret_company_yoyodyne_propulsion = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_aerospace_industry_throughput_add = -0.2
 	building_antimatter_engine_throughput_add = -0.2
-	building_yoyodyne_propulsion_hq_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 
@@ -7513,7 +7200,6 @@ te_pa_cartel_secret_company_zastava = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	building_arms_industry_throughput_add = -0.2
 	building_munition_plant_throughput_add = -0.2
-	building_zastava_kragujevac_arsenal_throughput_add = -0.2
 	country_wealth_concentration_economy_add = 5
 }
 

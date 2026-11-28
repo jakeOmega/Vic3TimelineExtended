@@ -23,7 +23,8 @@ relief line, Rescue, Stand aside and Let it fail, and the Boldness swing (items 
 self-check; the lift at the seat rests on Task 6's `state_throughput_reach`). Task 9 adds concessions abroad: the
 concession, rivalry, Trouble, bribes and hired force, the host's Expel, the Abroad section and the Map Room's
 Concessions map (items 117 to 134, and the `state_holds_company` and `involvement_added` self-checks; the concession's
-throughput rests on `state_throughput_reach` too).
+throughput rests on `state_throughput_reach` too). The fixes after review A (the chassis, the trust, the frame and the
+state's actions) add items 150 to 160.
 
 ## Self-checks
 
@@ -695,3 +696,45 @@ python3 scripts/analysis/ai_probe_report.py report <run folder>/fixture_debug.lo
 149. **The rule off and on.** With a defiance, a pledge, a redress and a protector countdown under way, switch the rule
     off: the four modifiers go at the next pulse, the redress, the countdown and the "A Move Abroad" alerts go; back
     on, a standing defiance's cost returns at the next quarter, the pledge and the flag hold.
+
+### Review A's fixes (the chassis, the trust, the frame, the state's actions)
+
+150. **A secret cartel names no flagship.** Under Antitrust Enforcement, a firm with a flagship (Krupp, the Essen
+    Works) forms a secret cartel: "Restricted Supply (author unknown)" carries its sector's throughput lines, and none
+    for the company's flagship, so neither its tooltip nor the flagship's throughput breakdown names the firm. Once
+    exposed, its "<company> Cartel" adds the flagship's line.
+151. **A firm the mod removes.** An AI country drops a failing firm that holds a cartel, or a Disband Company treaty
+    removes one on a relief line: the Cartel modifier (and its Wealth Concentration) and the relief line's weekly cost
+    leave the country at once, and the ledger reads "<firm> is dissolved" once, not twice. **Not seen in game: whether
+    `remove_company` fires `on_company_disbanded`**; either way the firm is cleared once (the clear before the removal
+    removes `te_pa_init`, which the on-action's clear needs).
+152. **A charter come too late.** Under Guilds and Chartered Monopolies, let a firm petition for a charter, then end
+    its cartel during the six months (set `te_pa_share` to 0.3, or enact Command Economy): at the end Grant's hover says
+    no charter is granted and nothing is paid, and after it the ledger reads "has its petition granted too late", with no
+    monopoly, no Connections and no Petty Bourgeoisie modifier. A Favored firm's default and an AI government's answer
+    do the same.
+153. **The backers' cost holds.** Bring Suit against a firm at Standing 80: its executive's group shows "State Action
+    Against Its Firm" at −3 approval (a rung of half points), and a month later still about −3, decaying slowly, not 0.
+154. **Favoring a firm costs its rivals.** Favor one of two firms of ours that share a main building type: at each
+    quarter the other's Standing falls by 2 (on its row), down toward 30 over a few years, and stops falling once the
+    first is Tolerated again. A firm in another sector is untouched.
+155. **A suit's target dissolved.** While a buyers' suit petition runs, disband the cartel's firm: the move ends at
+    once, the alert goes, and the ledger reads "<buyer> sees its petition to sue a cartel lapse: the cartel's firm is
+    dissolved"; no `te_pa.2` fires.
+156. **Grant a Charter during a petition.** While a firm's own charter petition runs, its Grant a Charter button is
+    grayed, its hover saying the petition is answered when it comes due; once the petition is answered, the button is
+    as before.
+157. **The printed chance and a secret regulator.** Sue a firm that has captured the regulator in secret: the ledger's
+    "taken to court" line gives the chance without the regulator's term (50, plus or less Judicial Independence and
+    Connections), and the case's hover says a regulator captured in secret would lower it; the verdict still counts it.
+158. **Arbitrate.** Arbitrate a Tolerated firm: its Connections bar on the row is 5 lower at once, not at its next
+    quarter.
+159. **A move abroad's alert after its firm disbands.** While a firm's petition for protection, or a protector's
+    countdown, shows "A Move Abroad" to the host or a third country, disband the firm: the alert goes from every
+    country at once.
+160. **A mod update.** To imitate one with the console: set a country's `te_pa_gen_ver` to 1 while one of its firms
+    petitions for a law or a tariff; at its next monthly pulse the move lapses ("sees its petition lapse unanswered
+    after an update to the game"), its pledges drop and the ledger's goods and laws read "a good", "a law". Set a
+    state's `te_pa_st_gen_ver` to 1 where a foundation, a company town or a concession stands: at its next pulse the
+    modifiers come off and go straight back under the same firm's name (read the state's modifiers before and after).
+

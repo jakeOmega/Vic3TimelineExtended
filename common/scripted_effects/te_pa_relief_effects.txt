@@ -350,7 +350,9 @@ te_pa_relief_line_drop = {
 # Company scope (scope:te_pa_home). The lift at its seat (§ 11.2: the works stay open and staffed), written for the
 # state pulse, its one refresh site (te_pa_relief_state_monthly): the firm's type and the month. A state holds one
 # firm's lift: another firm's still running there leaves this one's line without it. A seat that has left the country
-# takes no lift, and the line's record forgets it.
+# takes no lift, and the line's record forgets it. A lift whose number predates a mod update (the state's
+# te_pa_st_gen_ver is old: it may be this firm's under its old number, Review C's 7) is not taken for another firm's:
+# every type's lift comes off and this one is written, as the town's writer does on a changed number.
 te_pa_relief_lift_write = {
 	if = {
 		limit = {
@@ -368,6 +370,7 @@ te_pa_relief_lift_write = {
 					NOT = { has_variable = te_pa_st_lift_type }
 					NOT = { var:te_pa_st_lift_on ?= 1 }
 					te_pa_relief_lift_ours = yes
+					te_pa_gen_ver_old = { VAR = te_pa_st_gen_ver }
 				}
 			}
 			if = {
@@ -389,12 +392,21 @@ te_pa_relief_lift_write = {
 }
 
 # Company scope. Its lift goes from its state (the state pulse takes the modifier off and clears the state), when the
-# state holds this firm's.
+# state holds this firm's, or a lift whose number predates a mod update (Review C's 7: every type's comes off, since
+# the old number's name is the one to reach).
 te_pa_relief_lift_off = {
 	save_scope_as = te_pa_rl_lift_firm
 	var:te_pa_rl_state ?= {
 		if = {
 			limit = { te_pa_relief_lift_ours = yes }
+			set_variable = { name = te_pa_st_lift_on value = 0 }
+		}
+		else_if = {
+			limit = {
+				has_variable = te_pa_st_lift_type
+				te_pa_gen_ver_old = { VAR = te_pa_st_gen_ver }
+			}
+			te_pa_gen_lift_remove_all = yes
 			set_variable = { name = te_pa_st_lift_on value = 0 }
 		}
 	}

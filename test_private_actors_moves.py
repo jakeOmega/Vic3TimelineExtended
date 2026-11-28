@@ -319,8 +319,29 @@ class StateActionsTest(unittest.TestCase):
         self.assertEqual(share["value"], "te_pa_v_stand")
         self.assertEqual((share["min"], share["max"]), ("0", "1"))
         cost = block(ACTIONS_EFFECTS, "te_pa_sa_cost")
-        self.assertIn("multiplier = te_pa_sa_backers_$SIZE$", cost)
+        self.assertIn("te_pa_sa_backers_apply = { SIZE = $SIZE$ }", cost)
         self.assertIn("add_loyalists_in_state", cost)  # a hated firm is popular to break
+
+    def test_the_backers_cost_is_a_ladder_of_literals(self):
+        # Review A's 5: a timed modifier's multiplier is read again after the effect, when scope:te_pa_act_firm is
+        # gone; a script value that reads it would then read 0. So the size picks a rung, and each rung is a literal.
+        cost = block(ACTIONS_EFFECTS, "te_pa_sa_cost")
+        self.assertNotIn("multiplier", cost)
+        ladder = block(ACTIONS_EFFECTS, "te_pa_sa_backers_apply")
+        rungs = re.findall(r"multiplier = (\S+)", ladder)
+        self.assertEqual(rungs, ["4", "3.5", "3", "2.5", "2", "1.5", "1", "0.5"])
+        self.assertEqual(float(rungs[0]), float(parse("common/script_values/te_pa_actions_values.txt")
+                                                   ["te_pa_sa_backers_max"][1]))
+        self.assertEqual(len(re.findall(r"te_pa_sa_backers_\$SIZE\$ >= ", ladder)), len(rungs))
+        self.assertLess(ladder.index("remove_modifier = te_pa_sa_backers"), ladder.index("add_modifier"))
+        # No timed te_pa_ modifier anywhere reads a saved scope through its multiplier.
+        for path in sorted((ROOT / "common/scripted_effects").glob("te_pa_*.txt")):
+            body = path.read_text(encoding="utf-8-sig")
+            for m in re.finditer(r"add_modifier = \{([^{}]*)\}", body):
+                if "days" in m.group(1) or "months" in m.group(1):
+                    mult = re.search(r"multiplier = (\S+)", m.group(1))
+                    with self.subTest(file=path.name, modifier=m.group(1).strip()[:60]):
+                        self.assertTrue(mult is None or re.fullmatch(r"[\d.]+|te_pa_pr_forbid_backers", mult.group(1)))
 
     def test_actions_on_a_holding_need_one_the_state_knows_of(self):
         triggers = te_pa("common/scripted_triggers")
@@ -392,10 +413,12 @@ class AlertsTest(unittest.TestCase):
 
 class LedgerTest(unittest.TestCase):
     def test_task_4bs_codes_sit_in_its_block(self):
+        # 18 and 19 are the chassis's lapse lines (te_pa_move_lapse, te_pa_ledger_effects.txt's block): a suit whose
+        # target is dissolved lapses from te_pa_actions_clear.
         for rel in (MOVES_EFFECTS, ACTIONS_EFFECTS):
             verbs = {int(v) for v in re.findall(r"\bVERB = (\d+)", text(rel))}
             self.assertTrue(verbs)
-            self.assertLessEqual(verbs, set(range(30, 40)), rel)
+            self.assertLessEqual(verbs, set(range(30, 40)) | {18, 19}, rel)
 
     def test_the_charter_self_check_has_its_row(self):
         playtest = (ROOT / "docs/testing/private-actors-playtest.md").read_text(encoding="utf-8")
@@ -403,6 +426,76 @@ class LedgerTest(unittest.TestCase):
         debug = text("common/scripted_effects/te_pa_debug_effects.txt")
         self.assertIn("TE_SELF_CHECK OK charter_monopoly", debug)
         self.assertIn("TE_SELF_CHECK BROKEN charter_monopoly", debug)
+
+
+
+class ReviewFixesTest(unittest.TestCase):
+    """The fixes after review A (3, 7) and review E (4, 6, 8, 9) in the frame and the state's actions."""
+
+    TRUST = "common/scripted_effects/te_pa_trust_effects.txt"
+
+    def test_a_charter_is_granted_only_while_it_still_stands(self):
+        # A3: the answer re-reads the cartel six months on, as the suit's does; moot, nothing is granted or paid.
+        grant = block(self.TRUST, "te_pa_answer_charter_grant")
+        self.assertIn("limit = { te_pa_charter_grantable = yes }", grant)
+        self.assertLess(grant.index("te_pa_charter_grantable"), grant.index("te_pa_charter_grant = yes"))
+        self.assertLess(grant.index("te_pa_charter_grant = yes"), grant.index("else = {"))
+        self.assertLess(grant.index("te_pa_charter_cost = yes"), grant.index("else = {"))
+        self.assertIn("custom_tooltip = te_pa_answer_charter_moot_tt", grant)
+        self.assertIn("name = te_pa_move_why value = 16", grant)
+        grantable = block("common/scripted_triggers/te_pa_trust_triggers.txt", "te_pa_charter_grantable")
+        for needed in ("te_pa_holds_known_cartel = yes", "te_pa_cartel_banned = no",
+                       "NOT = { has_variable = te_pa_charter }"):
+            self.assertIn(needed, grantable)
+        self.assertIn("name = te_pa_move_why value = 16", block(self.TRUST, "te_pa_answer_suit_grant"))
+        # The moot line comes before the kinds' own, so a moot grant never reads as granted.
+        move = block(CUSTOM_LOC, "te_pa_ledger_move")
+        self.assertLess(move.index("te_pa_ledger_move_31_moot"), move.index("te_pa_ledger_move_31_1"))
+        self.assertIn("var:te_pa_l_why ?= 16", move)
+
+    def test_a_cleared_firm_ends_what_names_it(self):
+        # A7, E9: one clear path for a firm's moves: a suit against it lapses with its own line, a candidate naming
+        # it goes, and the marks of a move abroad naming it go from every country.
+        clear = block(ACTIONS_EFFECTS, "te_pa_actions_clear")
+        self.assertIn("var:te_pa_move_target = scope:te_pa_cleared_firm", clear)
+        self.assertIn("te_pa_move_lapse = { VERB = 18 }", clear)
+        self.assertIn("var:te_pa_move_cand_target = scope:te_pa_cleared_firm", clear)
+        self.assertIn("var:te_pa_fm_firm ?= scope:te_pa_cleared_firm", clear)
+        self.assertIn("te_pa_fm_clear = yes", clear)
+        lapse = block(MOVES_EFFECTS, "te_pa_move_lapse")
+        self.assertLess(lapse.index("te_pa_move_log_from = { VERB = $VERB$"), lapse.index("te_pa_move_clear = yes"))
+        self.assertIn("clear_saved_scope = te_pa_mv_target", lapse)  # no target: the one a suit named is going
+        verbs = {m.group(1): m.group(2) for m in re.finditer(r"var:te_pa_l_verb \?= (\d+) \}\s*localization_key = (\w+)",
+                                                             block(CUSTOM_LOC, "te_pa_ledger_line"))}
+        self.assertEqual((verbs["18"], verbs["19"]), ("te_pa_ledger_verb_18", "te_pa_ledger_verb_19"))
+
+    def test_grant_a_charter_waits_for_the_firms_own_petition(self):
+        # E4: granted unasked while its petition runs, the charter would be paid for twice.
+        row = block("common/scripted_triggers/te_pa_actions_triggers.txt", "te_pa_sa_can_charter_row")
+        tip = row[row.index("te_pa_sa_charter_pending_tt"):]
+        self.assertIn("var:te_pa_move_kind ?= 1", tip)
+        self.assertIn("NOT = { this = root.var:te_pa_move_firm }", tip)
+
+    def test_the_printed_chance_leaves_a_secret_regulator_out(self):
+        # E6: the ledger's chance and the roll differ only by a regulator the state can't see.
+        values = text("common/script_values/te_pa_actions_values.txt")
+        shown = block("common/script_values/te_pa_actions_values.txt", "te_pa_case_chance_shown_value")
+        rolled = block("common/script_values/te_pa_actions_values.txt", "te_pa_case_chance_value")
+        self.assertIn("value = te_pa_reg_shown_value", shown)
+        self.assertNotIn("te_pa_v_reg", shown)
+        self.assertIn("value = te_pa_v_reg", rolled)
+        self.assertIn("te_pa_case_chance_part", values)
+        self.assertIn("value = te_pa_case_chance_shown_value", block(ACTIONS_EFFECTS, "te_pa_case_begin"))
+        self.assertIn("chance = te_pa_case_chance_value", block(ACTIONS_EFFECTS, "te_pa_case_verdict"))
+        for path in sorted((ROOT / "common/scripted_effects").glob("te_pa_*.txt")):
+            with self.subTest(file=path.name):
+                self.assertNotIn("name = te_pa_l_size value = te_pa_case_chance_value",
+                                 path.read_text(encoding="utf-8-sig"))
+
+    def test_arbitrate_copies_the_row_after_its_cost(self):
+        # E8: the Connections cost is taken after the action's own sync, so the cost syncs again.
+        cost = block("common/scripted_effects/te_pa_workforce_effects.txt", "te_pa_arb_cost")
+        self.assertLess(cost.index("name = te_pa_conn value = te_pa_conn_after_arb"), cost.index("te_pa_row_sync = yes"))
 
 
 if __name__ == "__main__":

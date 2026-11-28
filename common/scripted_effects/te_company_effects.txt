@@ -53,6 +53,8 @@ te_company_failing_monthly_effect = {
 		}
 		random_company = {
 			limit = { te_company_is_failing = yes }
+			# Private Actors: the firm's record and its country modifiers go first (te_pa_clear_before_removal).
+			te_pa_clear_before_removal = yes
 			owner ?= {
 				remove_company = prev.type
 			}

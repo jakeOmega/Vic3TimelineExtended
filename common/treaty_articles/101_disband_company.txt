@@ -69,6 +69,8 @@ disband_company = {  # REVIEWED 2026-11-03 (involvement): a one-off concession, 
 				input_company = {
 					save_scope_as = target_company
 				}
+				# Private Actors: the firm's record and its country modifiers go first (te_pa_clear_before_removal).
+				scope:target_company = { te_pa_clear_before_removal = yes }
 				source_country = {
 					remove_company = scope:target_company.type
 				}

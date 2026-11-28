@@ -72,6 +72,16 @@ def plan():
     return _PLAN
 
 
+_DATA = None
+
+
+def gen_data():
+    global _DATA
+    if _DATA is None:
+        _DATA = gen.Data.from_state(gen.load_state())
+    return _DATA
+
+
 def registered() -> set:
     names = set(json.loads((ROOT / gen.VANILLA_MODIFIER_TYPES).read_text(encoding="utf-8")))
     for path in (ROOT / gen.MODIFIER_TYPES_DIR).glob("*.txt"):
@@ -109,10 +119,13 @@ class GeneratedModifiersTest(unittest.TestCase):
         self.assertEqual(set(self.modifiers), expected, "a generated modifier for no sector")
 
     def test_cartels_carry_exactly_the_types_building_types(self):
+        # The open cartel reaches every building type of the sector; the secret one only those that are not a
+        # flagship, whose throughput line carries the company's name (Review A's 1: the author would be plain).
         cut = -gen.cfg.NUMBERS["cartel_cut"]
         for s in self.sectors:
-            want = {f"{b}_throughput_add" for b in s.buildings}
-            for name in (gen.CARTEL_PREFIX + s.company, gen.CARTEL_SECRET_PREFIX + s.company):
+            for name, buildings in ((gen.CARTEL_PREFIX + s.company, s.buildings),
+                                    (gen.CARTEL_SECRET_PREFIX + s.company, s.plain)):
+                want = {f"{b}_throughput_add" for b in buildings}
                 with self.subTest(modifier=name):
                     fields = self.fields(name)
                     throughput = {k for k in fields if k.endswith("_throughput_add")}
@@ -120,6 +133,17 @@ class GeneratedModifiersTest(unittest.TestCase):
                     for k in throughput:
                         self.assertAlmostEqual(float(fields[k]), cut)
                     self.assertEqual(set(fields) - throughput, {"country_wealth_concentration_economy_add"})
+
+    def test_a_secret_cartel_names_no_flagship(self):
+        flagships = 0
+        for s in self.sectors:
+            self.assertEqual(set(s.plain), {b for b in s.buildings if not gen_data().is_flagship(b)})
+            flagships += len(set(s.buildings) - set(s.plain))
+            secret = self.fields(gen.CARTEL_SECRET_PREFIX + s.company)
+            for b in set(s.buildings) - set(s.plain):
+                with self.subTest(company=s.company, flagship=b):
+                    self.assertNotIn(f"{b}_throughput_add", secret)
+        self.assertGreater(flagships, 300, "most company types have a flagship")
 
     def test_foundations_carry_education_and_mortality(self):
         for s in self.sectors:
