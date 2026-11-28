@@ -327,6 +327,18 @@ class SelfChecks(unittest.TestCase):
         self.assertTrue(share.startswith("value = te_ai_power_early_reverts_g divide = { value = te_ai_power_judged_g"),
                         share)
 
+    def test_lights_check_accepts_reverts(self):
+        # Owner, 2026-11-28: reverts are accepted, "Let's loosen that broken". BROKEN only where hardly a light stays.
+        check = _norm(_block(_code(ON_ACTIONS), "te_ai_power_lights_selfcheck"))
+        self.assertIn("if = { limit = { te_ai_power_revert_share <= 0.75 } debug_log = \"TE_SELF_CHECK OK ", check)
+        self.assertIn("else_if = { limit = { te_ai_power_revert_share >= 0.9 } debug_log = \"TE_SELF_CHECK BROKEN ",
+                      check)
+        for doc in (AI_DOC, PLAYTEST):
+            with self.subTest(doc=doc.name):
+                text = doc.read_text(encoding="utf-8")
+                self.assertIn("three-quarters or fewer undone", text)
+                self.assertIn("nine-tenths or more", text)
+
     def test_build_check_reads_a_closed_cohort(self):
         batch = _norm(_block(_code(EFFECTS), "te_ai_power_queue_batch"))
         self.assertIn("if = { limit = { te_ai_power_cohort_g < TE_AI_POWER_COHORT } set_variable = te_ai_power_in_cohort",
