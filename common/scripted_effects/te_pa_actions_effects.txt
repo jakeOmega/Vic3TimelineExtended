@@ -196,6 +196,14 @@ te_pa_case_monthly = {
 		}
 		te_pa_labor_case_verdict = yes
 	}
+	# Task 10: the suit to end a firm's defiance over a concession abroad (te_pa_protect_effects.txt).
+	else_if = {
+		limit = {
+			te_pa_case_left_value <= 0
+			var:te_pa_case_defy ?= 1
+		}
+		te_pa_pr_defy_verdict = yes
+	}
 	else_if = {
 		limit = { te_pa_case_left_value <= 0 }
 		te_pa_case_verdict = yes

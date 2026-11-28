@@ -46,3 +46,30 @@ te_pa_bloodshed_blame = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
 	interest_group_approval_add = -2
 }
+
+# On a country, from te_pa_pr_country_refresh only (te_pa_protect_effects.txt), Task 10. None takes a multiplier, so
+# each comes and goes with what it stands for; the ledger names the firm (a country modifier has no company in reach).
+# Defiance (§ 7.5's third rung): a firm of the country keeps a concession abroad open against its orders; it costs
+# authority exactly as long as the defiant concession stands (a positive cost: CLAUDE.md's rule).
+te_pa_pr_defiance = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	country_authority_cost_add = 100
+}
+# A broken pledge (§ 7.4): a concession the state pledged to protect was lost, and it did not act within two years;
+# five years.
+te_pa_pr_broken_word = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	country_prestige_mult = -0.1
+}
+# A reversal (§ 7.5's Reverse): the state backed a firm it had forbidden, to keep its concession from a protector;
+# two years.
+te_pa_pr_reversal = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	country_prestige_mult = -0.05
+	country_authority_cost_add = 100
+}
+# A play pressed over a lost concession (§ 7.4: "at reduced infamy"), for two years from the pressing.
+te_pa_pr_redress_infamy = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_infamy_generation_mult = -0.5
+}

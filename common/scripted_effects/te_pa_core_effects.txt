@@ -101,6 +101,9 @@ te_pa_monthly = {
 		te_pa_relief_monthly = yes
 		# Task 9: an expulsion this country declared against a foreign concession counts down (te_pa_abroad_effects.txt).
 		te_pa_ex_monthly = yes
+		# Task 10: a petition for protection told to those it concerns, the protector's countdown, the redress of a
+		# pledge, the marks of moves abroad (te_pa_protect_effects.txt).
+		te_pa_pr_monthly = yes
 		te_pa_ov_refresh = yes
 		te_pa_debug_monthly = yes
 	}
@@ -433,6 +436,9 @@ te_pa_quarter = {
 	# (te_pa_abroad_effects.txt).
 	te_pa_ex_ai_quarter = yes
 	te_pa_ab_refresh = yes
+	# Task 10: the country modifiers of defiance, a broken pledge, a reversal and a play pressed; an AI government's
+	# suit against a defiant firm (te_pa_protect_effects.txt).
+	te_pa_pr_quarter = yes
 }
 
 # Company scope. A quarter of a year's Funds (a claim on the investment pool: nothing moves), Connections and
@@ -525,6 +531,15 @@ te_pa_row_sync = {
 	set_variable = { name = te_pa_rl_weekly_shown value = te_pa_rl_weekly_shown_value }
 	set_variable = { name = te_pa_rl_paid_shown value = te_pa_rl_paid_shown_value }
 	set_variable = { name = te_pa_retrench_shown value = te_pa_retrench_shown_value }
+	# Task 10: its Boldness for the ladder (§ 7.5), whether it defies the state over a concession, and the months left
+	# on its home's protector countdown while it is the firm turning to a protector.
+	set_variable = { name = te_pa_ladder_bold value = te_pa_ladder_bold_value }
+	set_variable = { name = te_pa_pr_defy_shown value = 0 }
+	if = {
+		limit = { te_pa_pr_defying = yes }
+		set_variable = { name = te_pa_pr_defy_shown value = 1 }
+	}
+	set_variable = { name = te_pa_pp_shown value = te_pa_pp_shown_value }
 	var:te_pa_row ?= {
 		set_variable = { name = te_pa_r_firm value = scope:te_pa_sync_firm }
 		# Task 8: the relief line and retrenchment, for the detail's lines and the End the Relief Line button.
@@ -630,6 +645,11 @@ te_pa_row_sync = {
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_cn_worst_trouble TO = te_pa_r_cn_trouble }
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_cn_rivals TO = te_pa_r_cn_rivals }
 		te_pa_copy_scope = { FIRM = te_pa_sync_firm FROM = te_pa_cn_worst TO = te_pa_r_cn_worst }
+		# Task 10: Boldness, defiance (and where), a protector countdown.
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_ladder_bold TO = te_pa_r_ladder_bold }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_pr_defy_shown TO = te_pa_r_defy }
+		te_pa_copy_scope = { FIRM = te_pa_sync_firm FROM = te_pa_pr_defy TO = te_pa_r_defy_state }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_pp_shown TO = te_pa_r_pp_months }
 	}
 }
 
@@ -810,6 +830,8 @@ te_pa_teardown = {
 	te_pa_workforce_teardown = yes
 	# Task 9: the concessions' and trading posts' modifiers (states) and their index, an expulsion, the Abroad rows.
 	te_pa_abroad_teardown = yes
+	# Task 10: the four country modifiers, the redress, the protector countdown, the marks of moves abroad.
+	te_pa_protect_teardown = yes
 	if = {
 		limit = { has_variable_list = te_pa_rows }
 		every_in_list = {
@@ -875,6 +897,8 @@ te_pa_clear_firm = {
 	te_pa_workforce_clear = yes
 	# Task 9: its concessions abroad, which end with it (te_pa_abroad_effects.txt).
 	te_pa_abroad_clear = yes
+	# Task 10: its defiance, a protector countdown or a redress of its (te_pa_protect_effects.txt).
+	te_pa_protect_clear = yes
 	if = {
 		limit = { has_variable = te_pa_init }
 		remove_variable = te_pa_init

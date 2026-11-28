@@ -1065,6 +1065,23 @@ types te_pa_widget_types
 			tooltip = "te_pa_det_griev_tt"
 			text = "te_pa_det_griev"
 		}
+		### Task 10: Boldness (§ 7.5), the one figure the ladder after a Forbid
+		### and campaign money abroad read; its defiance over a concession
+		### abroad, and its turn to a protector, while either runs.
+		te_pa_line = {
+			tooltip = "te_pa_det_bold_tt"
+			text = "te_pa_det_bold"
+		}
+		te_pa_line = {
+			visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_defy'), '(CFixedPoint)0' )]"
+			tooltip = "te_pa_det_defy_tt"
+			text = "te_pa_det_defy"
+		}
+		te_pa_line = {
+			visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pp_months'), '(CFixedPoint)0' )]"
+			tooltip = "te_pa_det_pp_tt"
+			text = "te_pa_det_pp"
+		}
 		### Task 5a: its campaign money in all, and what it has put behind its
 		### side of the law being enacted.
 		te_pa_line = {
@@ -1135,6 +1152,8 @@ types te_pa_widget_types
 		te_pa_actions = {}
 		### Task 8, § 11.2: End the Relief Line, while one runs.
 		te_pa_relief_actions = {}
+		### Task 10, § 7.5: Enforce the Order, while the firm defies the state.
+		te_pa_protect_actions = {}
 	}
 
 	### One of the state's actions (the instance gives its datacontext, enabled,
@@ -1316,6 +1335,37 @@ types te_pa_widget_types
 					tooltip = "te_pa_sa_end_relief_btn_tt"
 					blockoverride "action_text" {
 						text = "te_pa_sa_end_relief_btn"
+					}
+				}
+			}
+		}
+	}
+
+	### Task 10: Enforce the Order (§ 7.5: the state must enforce a defiant
+	### firm's order with a suit, or carry the loss of authority), on its own
+	### row as End the Relief Line's, shown only while the firm defies the
+	### state over a concession abroad. 28 under a margin of 6: 34.
+	type te_pa_protect_actions = widget {
+		visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_defy'), '(CFixedPoint)0' )]"
+		size = { 480 34 }
+
+		### The guard on a widget of its own, as te_pa_actions has it.
+		widget = {
+			using = te_own_country_only
+			size = { 480 34 }
+
+			flowcontainer = {
+				visible = "[Not( GetMetaPlayer.IsObserver )]"
+				direction = horizontal
+				margin_top = 6
+
+				te_pa_action_button = {
+					datacontext = "[GetScriptedGui('te_pa_sa_enforce_sgui')]"
+					enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+					onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+					tooltip = "te_pa_sa_enforce_btn_tt"
+					blockoverride "action_text" {
+						text = "te_pa_sa_enforce_btn"
 					}
 				}
 			}
@@ -1594,6 +1644,26 @@ types te_pa_widget_types
 		}
 	}
 
+	### Task 10 (§ 8.6, § 6.6): Inquire, beside Expel, on a foreign firm's
+	### concession here: a year's inquiry into its money (te_pa_ab_inquire_sgui).
+	type te_pa_ab_inquire_button = button {
+		using = default_button_action
+		size = { 160 26 }
+		datacontext = "[GetScriptedGui('te_pa_ab_inquire_sgui')]"
+		enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_ab_row', ScriptContainer.MakeScope ).End )]"
+		onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_ab_row', ScriptContainer.MakeScope ).End )]"
+		tooltip = "te_pa_ab_inquire_btn_tt"
+
+		textbox = {
+			parentanchor = center
+			align = center|nobaseline
+			autoresize = yes
+			max_width = 152
+			using = te_pa_fontsize_row
+			text = "te_pa_ab_inquire_btn"
+		}
+	}
+
 	type te_pa_abroad_panel = flowcontainer {
 		direction = vertical
 		parentanchor = hcenter
@@ -1640,6 +1710,9 @@ types te_pa_widget_types
 							using = te_own_country_only
 							size = { 480 26 }
 
+							te_pa_ab_inquire_button = {
+								visible = "[Not( GetMetaPlayer.IsObserver )]"
+							}
 							te_pa_ab_expel_button = {
 								visible = "[Not( GetMetaPlayer.IsObserver )]"
 							}

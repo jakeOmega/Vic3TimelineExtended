@@ -89,3 +89,48 @@ te_pa_expel_declared = {
 	notification_type = feed
 	color = bad
 }
+
+# Task 10, pulled abroad (te_pa_protect_effects.txt; spec §§ 7.4, 7.5, 12.2). A firm defies the government over a
+# concession abroad (scope:te_pa_note_firm, scope:te_pa_note_state).
+te_pa_defiance = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/journal.dds"
+	notification_type = feed
+	color = bad
+}
+
+# § 12.2 rule 3: a declared move abroad that concerns this country (the country's te_pa_fm_* mark: a foreign firm's
+# petition for protection of a concession here or in a region where it has an interest, or a firm turning to a
+# protector).
+te_pa_foreign_move = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/journal.dds"
+	notification_type = feed
+	color = neutral
+}
+
+# § 12.2 rule 5: a play out of this system says who pressed for it and why (scope:te_pa_note_firm, the lost
+# concession's scope:te_pa_note_state, the pressing country scope:te_pa_note_home), to the home and the host.
+te_pa_play_pressed = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/journal.dds"
+	notification_type = feed
+	color = neutral
+}
+
+# § 12.2 rule 5: an incident out of this system (Task 9's hired men) says whose men they were (scope:te_pa_note_firm,
+# scope:te_pa_note_state, the firm's home scope:te_pa_note_home), to both countries.
+te_pa_incident = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/journal.dds"
+	notification_type = feed
+	color = bad
+}
+
+# A pledge over a concession abroad broken (te_pa_rd_break): the state did not act within two years.
+te_pa_pledge_broken_abroad = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/journal.dds"
+	notification_type = feed
+	color = bad
+}

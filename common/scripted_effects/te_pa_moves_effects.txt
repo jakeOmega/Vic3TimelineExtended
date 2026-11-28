@@ -65,7 +65,11 @@ te_pa_move_nominate = {
 	}
 	scope:te_pa_home = {
 		if = {
-			limit = { te_pa_v_move_cand_score < scope:te_pa_nom_firm.var:te_pa_move_nom_score }
+			# The guard: a tooltip that walks a nomination (Task 10's, from decolonization_events.15) finds no score.
+			limit = {
+				scope:te_pa_nom_firm = { has_variable = te_pa_move_nom_score }
+				te_pa_v_move_cand_score < scope:te_pa_nom_firm.var:te_pa_move_nom_score
+			}
 			set_variable = { name = te_pa_move_cand value = scope:te_pa_nom_firm }
 			set_variable = { name = te_pa_move_cand_kind value = te_pa_move_code_$KIND$ }
 			set_variable = { name = te_pa_move_cand_score value = scope:te_pa_nom_firm.var:te_pa_move_nom_score }
@@ -186,6 +190,10 @@ te_pa_move_end = {
 	else_if = {
 		limit = { var:te_pa_move_kind ?= 4 }
 		te_pa_move_close = { KIND = relief EVENT = te_pa.100 }
+	}
+	else_if = {
+		limit = { var:te_pa_move_kind ?= 5 }
+		te_pa_move_close = { KIND = protection EVENT = te_pa.140 }
 	}
 	else = {
 		te_pa_move_clear = yes

@@ -316,4 +316,6 @@ te_pa_ab_out_of = {
 	var:te_pa_c$N$_str > 0
 	var:te_pa_c$N$_home ?= scope:te_pa_ab_home
 	NOT = { owner ?= scope:te_pa_ab_home }
+	# Task 10: one kept open against its government's orders in secret (Stay quietly) shows nowhere under its home.
+	NOT = { var:te_pa_c$N$_quiet ?= 1 }
 }

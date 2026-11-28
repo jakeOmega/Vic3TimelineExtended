@@ -269,6 +269,11 @@ te_pa_cn_post_mult = {
 		limit = { has_variable = te_pa_st_post_str }
 		value = var:te_pa_st_post_str
 		divide = te_pa_cn_max
+		# Task 10: Back on the frontier speeds the colony twice over while its pledge holds.
+		if = {
+			limit = { te_pa_cn_w_open = { VAR = te_pa_st_post_back } }
+			multiply = te_pa_pr_back_post_mult
+		}
 	}
 }
 
@@ -353,6 +358,10 @@ te_pa_cn_trouble_value = {
 	if = { limit = { te_pa_cn_expel_on = yes } add = te_pa_cn_t_expel }
 	if = { limit = { te_pa_cn_w_open = { VAR = te_pa_cn_w_bribe } } subtract = te_pa_cn_bribe_cut }
 	if = { limit = { te_pa_cn_w_open = { VAR = te_pa_cn_w_force } } subtract = te_pa_cn_force_cut }
+	# Task 10: the guarantee while its home's pledge holds (§ 7.4), and a year after its campaign money is exposed
+	# (§ 8.6).
+	if = { limit = { te_pa_cn_w_open = { VAR = te_pa_cn_w_pledge } } subtract = te_pa_pr_guard_cut }
+	if = { limit = { te_pa_cn_w_open = { VAR = te_pa_cn_w_cm_x } } add = te_pa_pr_cm_trouble }
 	min = 0
 	max = 100
 }

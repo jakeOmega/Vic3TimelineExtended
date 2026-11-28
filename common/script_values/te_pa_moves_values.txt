@@ -25,11 +25,13 @@ te_pa_move_again_until = {
 
 # Kind codes (te_pa_move_kind, te_pa_l_kind), one a kind of petition, and the token its pieces are named by
 # (te_pa_move_code_<token>). 1 and 2 are Task 4b's; 3 law (Task 5b: a law or a tariff, te_pa_politics_effects.txt),
-# 4 relief (Task 8: a tariff or a relief line, te_pa_relief_effects.txt), 5 protection (Task 10).
+# 4 relief (Task 8: a tariff or a relief line, te_pa_relief_effects.txt), 5 protection (Task 10: a concession abroad,
+# te_pa_protect_effects.txt).
 te_pa_move_code_charter = 1
 te_pa_move_code_suit = 2
 te_pa_move_code_law = 3
 te_pa_move_code_relief = 4
+te_pa_move_code_protection = 5
 
 # Country scope. Months since the last move against this government ended (a long time while none has).
 te_pa_move_since = {
@@ -128,4 +130,7 @@ te_pa_ai_lean_posture = {
 #   8 the treasury: solvent, or in debt (Task 8)
 #   9 a government hostile to the firm's owners: its executive's interest group marginalized (Task 8)
 #   10 the firm turned down the government's terms for its rescue, so the rescue fell through (Task 8)
-# Later tasks add theirs from 11.
+#   11 the state's strength against the host (Task 10, protection)    12 its infamy (Task 10)
+#   13 its pacts with the host (Task 10)                               14 its ruler's ideology (Task 10)
+#   15 the firm's executive's interest group in government (Task 10)
+# Later tasks add theirs from 16.

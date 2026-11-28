@@ -574,6 +574,8 @@ te_pa_expose_rolls = {
 			te_pa_expose_sb = yes
 		}
 	}
+	# Task 10: a concession kept open against its government's orders in secret (te_pa_protect_effects.txt).
+	te_pa_pr_quiet_roll = yes
 }
 
 # Company scope. The cartel is exposed: known, its lines get their author, a line says so (verb 23), and the firm

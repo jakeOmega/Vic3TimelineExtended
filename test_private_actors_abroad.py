@@ -345,8 +345,13 @@ class TiesTest(unittest.TestCase):
         body = block(text(EFFECTS), "te_pa_cn_involve")
         self.assertIn("add_involvement = {", body)
         self.assertIn("strategic_region = scope:te_pa_cn_region", body)
-        self.assertLess(body.index("te_pa_debug_inv_arm"), body.index("add_involvement"))
-        self.assertLess(body.index("add_involvement"), body.index("te_pa_debug_inv_read"))
+        # the home's add, between probe 1's arm and its read (Task 10's protector branch comes first, unread)
+        arm = body.index("te_pa_debug_inv_arm")
+        home_add = body.index("add_involvement", arm)
+        self.assertLess(home_add, body.index("te_pa_debug_inv_read"))
+        self.assertLess(body.index("scope:te_pa_home = {", arm), home_add)
+        # Task 10: under a protector's flag the protector takes it (§ 7.5)
+        self.assertLess(body.index("var:te_pa_cn_w_prot = {"), arm)
 
 
 class ExpelTest(unittest.TestCase):
@@ -364,8 +369,12 @@ class ExpelTest(unittest.TestCase):
         self.assertIn("event_image", event)
 
     def test_expelling_costs_relations_and_one_at_a_time(self):
-        self.assertIn("change_relations = { country = scope:te_pa_ex_ev_home value = te_pa_ex_relations }",
+        self.assertIn("change_relations = { country = scope:te_pa_ex_ev_home value = te_pa_pr_ex_relations_value }",
                       block(text(EFFECTS), "te_pa_ex_expel"))
+        # Task 10: te_pa_ex_relations, halved within a year of an exposure of the firm's campaign money (§ 8.6)
+        rel = block(text("common/script_values/te_pa_protect_values.txt"), "te_pa_pr_ex_relations_value")
+        self.assertIn("value = te_pa_ex_relations", rel)
+        self.assertIn("multiply = te_pa_pr_cm_expel_share", rel)
         slot = block(text(TRIGGERS), "te_pa_ex_slot_open")
         self.assertIn("NOT = { has_variable = te_pa_ex_months }", slot)
         self.assertIn("te_pa_wait_over = { VAR = te_pa_ex_again }", slot)
@@ -437,7 +446,9 @@ class AbroadSectionTest(unittest.TestCase):
         self.assertIn('text = "te_pa_ab_out_row"', panel)
         self.assertIn('text = "te_pa_ab_bribes"', panel)
         # the Expel button for the own country only, not an observer, rooted on the player
-        self.assertRegex(panel, r"using = te_own_country_only\s*size = \{ 480 26 \}\s*te_pa_ab_expel_button")
+        # Task 10's Inquire beside it (§ 8.6), under the same guard
+        self.assertRegex(panel, r"using = te_own_country_only\s*size = \{ 480 26 \}\s*te_pa_ab_inquire_button = \{"
+                                r"[^}]*\}\s*te_pa_ab_expel_button")
         button = gui_type(self.gui, "te_pa_ab_expel_button")
         self.assertIn("GetScriptedGui('te_pa_ab_expel_sgui')", button)
         self.assertIn("AddScope( 'te_pa_ab_row', ScriptContainer.MakeScope )", button)

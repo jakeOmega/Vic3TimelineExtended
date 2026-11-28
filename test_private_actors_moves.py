@@ -32,7 +32,8 @@ SGUIS = "common/scripted_guis/te_pa_sguis.txt"
 CUSTOM_LOC = "common/customizable_localization/te_pa_custom_loc.txt"
 EVENTS = "events/te_pa_trust_events.txt"
 # Every file of the namespace: a kind's end event sits in its chain's file (Task 5b's te_pa.4 in the politics events).
-EVENT_FILES = ("events/te_pa_trust_events.txt", "events/te_pa_politics_events.txt", "events/te_pa_relief_events.txt")
+EVENT_FILES = ("events/te_pa_trust_events.txt", "events/te_pa_politics_events.txt", "events/te_pa_relief_events.txt",
+               "events/te_pa_abroad_events.txt")
 WIDGETS = "gui/te_pa_widgets.gui"
 
 
@@ -132,6 +133,11 @@ class FrameTest(unittest.TestCase):
             "te_pa_case_verdict": "remove_variable = te_pa_case_end",
             # Task 9: the host's expulsion, a countdown of its own (te_pa_abroad_effects.txt)
             "te_pa_ex_end": "te_pa_ex_clear = yes",
+            # Task 10 (te_pa_protect_effects.txt): a candidate protector's request is staged before it is asked; the
+            # protector countdown is cleared before its end; a redress's new flag goes before its question
+            "te_pa_ld_seek": "set_variable = { name = te_pa_pq_n",
+            "te_pa_pp_end": "te_pa_pp_clear = yes",
+            "te_pa_rd_monthly": "remove_variable = te_pa_rd_new",
         }
         fired = set()
         for rel in sorted((ROOT / "common/scripted_effects").glob("te_pa_*.txt")):
@@ -183,9 +189,9 @@ class KindTest(unittest.TestCase):
         cls.end = block(MOVES_EFFECTS, "te_pa_move_end")
 
     def test_the_kinds_built_so_far(self):
-        # Task 4b's two, Task 5b's petition for a law or a tariff (3) and Task 8's for relief (4); 5 protection is
-        # reserved
-        self.assertEqual(kinds(), {"charter": 1, "suit": 2, "law": 3, "relief": 4})
+        # Task 4b's two, Task 5b's petition for a law or a tariff (3), Task 8's for relief (4) and Task 10's for
+        # protection abroad (5)
+        self.assertEqual(kinds(), {"charter": 1, "suit": 2, "law": 3, "relief": 4, "protection": 5})
 
     def test_each_kind_has_its_pieces(self):
         for token, code in kinds().items():
@@ -348,7 +354,8 @@ class AlertsTest(unittest.TestCase):
 
     def test_two_alerts_yellow_and_red(self):
         alerts = parse(ALERTS)
-        self.assertEqual(set(alerts), {"te_pa_move_pending", "te_pa_move_due"})
+        # Task 10's third, a move abroad shown to those it concerns (§ 12.2 rule 3)
+        self.assertEqual(set(alerts), {"te_pa_move_pending", "te_pa_move_due", "te_pa_move_abroad"})
         self.assertEqual(dict(items(alerts["te_pa_move_pending"][1]))["color"], "yellow")
         self.assertEqual(dict(items(alerts["te_pa_move_due"][1]))["color"], "red")
 

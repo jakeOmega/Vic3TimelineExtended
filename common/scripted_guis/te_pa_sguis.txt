@@ -286,3 +286,39 @@ te_pa_ab_expel_sgui = {
 		}
 	}
 }
+
+# Pulled abroad (Task 10, § 7.5; te_pa_protect_effects.txt): Enforce the Order, on a firm that defies the government
+# over a concession abroad (the row as its saved scope): the suit on Task 4b's case clock; won, the concession closes
+# and the firm's holdings are cut. Its price is te_pa_sa_cost at half, as the other actions'.
+te_pa_sa_enforce_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_sa_can_enforce_row = yes }
+	effect = {
+		scope:te_pa_row = { var:te_pa_r_firm ?= { save_scope_as = te_pa_act_firm } }
+		custom_tooltip = {
+			text = te_pa_sa_enforce_does_tt
+			te_pa_sa_enforce = yes
+		}
+		te_pa_sa_cost = { SIZE = half }
+	}
+}
+
+# Pulled abroad (Task 10, § 8.6, § 6.6): Inquire, on a foreign firm's concession in the Abroad section (the row's
+# container as te_pa_ab_row): a year's inquiry into its money here, which rolls at once on any of it still secret and
+# raises every later roll. Free, once a year a concession.
+te_pa_ab_inquire_sgui = {
+	scope = country
+	saved_scopes = { te_pa_ab_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_ab_can_inquire_row = yes }
+	effect = {
+		custom_tooltip = {
+			text = te_pa_ab_inquire_does_tt
+			te_pa_cmd_inquire = yes
+		}
+	}
+}

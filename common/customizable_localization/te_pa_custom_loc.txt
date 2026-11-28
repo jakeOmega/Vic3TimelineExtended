@@ -439,6 +439,86 @@ te_pa_ledger_line = {
 		localization_key = te_pa_ledger_verb_134
 	}
 	text = {
+		trigger = { var:te_pa_l_verb ?= 140 }
+		localization_key = te_pa_ledger_verb_140
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 141 }
+		localization_key = te_pa_ledger_verb_141
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 142 }
+		localization_key = te_pa_ledger_verb_142
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 143 }
+		localization_key = te_pa_ledger_verb_143
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 144 }
+		localization_key = te_pa_ledger_verb_144
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 145 }
+		localization_key = te_pa_ledger_verb_145
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 146 }
+		localization_key = te_pa_ledger_verb_146
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 147 }
+		localization_key = te_pa_ledger_verb_147
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 148 }
+		localization_key = te_pa_ledger_verb_148
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 149 }
+		localization_key = te_pa_ledger_verb_149
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 150 }
+		localization_key = te_pa_ledger_verb_150
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 151 }
+		localization_key = te_pa_ledger_verb_151
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 152 }
+		localization_key = te_pa_ledger_verb_152
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 153 }
+		localization_key = te_pa_ledger_verb_153
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 154 }
+		localization_key = te_pa_ledger_verb_154
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 155 }
+		localization_key = te_pa_ledger_verb_155
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 156 }
+		localization_key = te_pa_ledger_verb_156
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 157 }
+		localization_key = te_pa_ledger_verb_157
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 158 }
+		localization_key = te_pa_ledger_verb_158
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 159 }
+		localization_key = te_pa_ledger_verb_159
+	}
+	text = {
 		localization_key = te_pa_ledger_verb_unknown
 	}
 }
@@ -1089,6 +1169,35 @@ te_pa_ledger_move = {
 		}
 		localization_key = te_pa_ledger_move_33_4
 	}
+	# Task 10's protection (kind 5): the state is the move's target (te_pa_l_target)
+	text = {
+		trigger = {
+			var:te_pa_l_verb ?= 30
+			var:te_pa_l_kind ?= 5
+		}
+		localization_key = te_pa_ledger_move_30_5
+	}
+	text = {
+		trigger = {
+			var:te_pa_l_verb ?= 31
+			var:te_pa_l_kind ?= 5
+		}
+		localization_key = te_pa_ledger_move_31_5
+	}
+	text = {
+		trigger = {
+			var:te_pa_l_verb ?= 32
+			var:te_pa_l_kind ?= 5
+		}
+		localization_key = te_pa_ledger_move_32_5
+	}
+	text = {
+		trigger = {
+			var:te_pa_l_verb ?= 33
+			var:te_pa_l_kind ?= 5
+		}
+		localization_key = te_pa_ledger_move_33_5
+	}
 	text = {
 		localization_key = te_pa_ledger_move_unknown
 	}
@@ -1138,6 +1247,26 @@ te_pa_ledger_why = {
 	text = {
 		trigger = { var:te_pa_l_why ?= 10 }
 		localization_key = te_pa_why_10
+	}
+	text = {
+		trigger = { var:te_pa_l_why ?= 11 }
+		localization_key = te_pa_why_11
+	}
+	text = {
+		trigger = { var:te_pa_l_why ?= 12 }
+		localization_key = te_pa_why_12
+	}
+	text = {
+		trigger = { var:te_pa_l_why ?= 13 }
+		localization_key = te_pa_why_13
+	}
+	text = {
+		trigger = { var:te_pa_l_why ?= 14 }
+		localization_key = te_pa_why_14
+	}
+	text = {
+		trigger = { var:te_pa_l_why ?= 15 }
+		localization_key = te_pa_why_15
 	}
 	text = {
 		localization_key = te_pa_why_none
@@ -1214,6 +1343,11 @@ te_pa_row_move_kind = {
 		trigger = { var:te_pa_r_move_kind ?= 4 }
 		localization_key = te_pa_move_kind_4
 	}
+	# Task 10's protection (kind 5)
+	text = {
+		trigger = { var:te_pa_r_move_kind ?= 5 }
+		localization_key = te_pa_move_kind_5
+	}
 	text = {
 		localization_key = te_pa_move_kind_unknown
 	}
@@ -1289,6 +1423,20 @@ te_pa_move_kind_now = {
 	text = {
 		trigger = { var:te_pa_move_kind ?= 4 }
 		localization_key = te_pa_move_kind_4
+	}
+	# Task 10's protection (kind 5): on the frontier, a Favored firm's left to its countdown is backed, and the state
+	# stakes its claim to colonize (the alerts and the notice say so)
+	text = {
+		trigger = {
+			var:te_pa_move_kind ?= 5
+			var:te_pa_move_firm ?= { var:te_pa_posture ?= 1 }
+			var:te_pa_move_target ?= { owner ?= { is_country_type = decentralized } }
+		}
+		localization_key = te_pa_move_kind_5_frontier_favored
+	}
+	text = {
+		trigger = { var:te_pa_move_kind ?= 5 }
+		localization_key = te_pa_move_kind_5
 	}
 	text = {
 		localization_key = te_pa_move_kind_unknown
@@ -1541,5 +1689,59 @@ te_pa_ledger_ex_why = {
 	}
 	text = {
 		localization_key = te_pa_ex_why_0
+	}
+}
+
+# Task 10 (§ 12.2 rule 3): the move abroad the shown country is told of (its te_pa_fm_kind), for the top-bar alert
+# te_pa_move_abroad and the notice te_pa_foreign_move: a firm's petition for protection, or its turn to a protector,
+# by what the shown country is to it (the protector asked, the home that answers, or a country concerned).
+te_pa_fm_kind_now = {
+	type = country
+	random_valid = no
+	text = {
+		trigger = { var:te_pa_fm_kind ?= 5 }
+		localization_key = te_pa_fm_text_5
+	}
+	text = {
+		trigger = {
+			var:te_pa_fm_kind ?= 6
+			var:te_pa_fm_home ?= this
+		}
+		localization_key = te_pa_fm_text_6_home
+	}
+	text = {
+		trigger = {
+			var:te_pa_fm_kind ?= 6
+			var:te_pa_fm_prot ?= this
+		}
+		localization_key = te_pa_fm_text_6_prot
+	}
+	text = {
+		localization_key = te_pa_fm_text_6
+	}
+}
+
+# Task 10 (§ 12.2 rule 5): why a host declared an expulsion (its te_pa_ex_why), for the notice the firm's home gets.
+te_pa_ex_why_now = {
+	type = country
+	random_valid = no
+	text = {
+		trigger = { var:te_pa_ex_why ?= 1 }
+		localization_key = te_pa_ex_why_note_1
+	}
+	text = {
+		trigger = { var:te_pa_ex_why ?= 2 }
+		localization_key = te_pa_ex_why_note_2
+	}
+	text = {
+		trigger = { var:te_pa_ex_why ?= 3 }
+		localization_key = te_pa_ex_why_note_3
+	}
+	text = {
+		trigger = { var:te_pa_ex_why ?= 4 }
+		localization_key = te_pa_ex_why_note_4
+	}
+	text = {
+		localization_key = te_pa_ex_why_note_0
 	}
 }

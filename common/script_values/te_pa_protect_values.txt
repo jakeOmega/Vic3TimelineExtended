@@ -1,0 +1,660 @@
+﻿# Private Actors, pulled abroad: the numbers (docs/systems/mod_systems/private_actors.md § Pulled Abroad; spec §§ 7.4,
+# 7.5, 8.6, 12; plan Task 10). Every number is a first guess. The effects are te_pa_protect_effects.txt's, the
+# triggers te_pa_protect_triggers.txt's; a concession's slot (te_pa_c<N>_*) and its quarter are Task 9's
+# (te_pa_abroad_*.txt).
+
+# ---------------------------------------------------------------------------
+# The petition for protection (kind protection, code 5 on the frame; § 7.4)
+# ---------------------------------------------------------------------------
+
+# A concession's Trouble at which its firm asks (§ 7.4: "at Trouble 60, or when the host declares an expulsion").
+te_pa_pr_trouble_line = 60
+# Its executive's interest group in government and a Favored posture each add this to its rank among the month's
+# candidates (§ 7.4: "its executive's interest group and any Favored status add weight"), held below relief's
+# (te_pa_relief_rank_base, 200), which goes first (§ 11.3).
+te_pa_pr_rank_ig = 20
+te_pa_pr_rank_favored = 20
+te_pa_pr_rank_cap = 199
+# Backed, a firm may ask again after this many years ("it will ask again"); stood aside or forbidden, after the frame's
+# five (te_pa_move_again_until).
+te_pa_pr_back_again_years = 2
+
+# Company scope, at its nomination (step 8 of the frame): its goal score, plus the two weights.
+te_pa_pr_rank_value = {
+	value = te_pa_goal_score_value
+	if = { limit = { var:te_pa_ig_gov ?= 1 } add = te_pa_pr_rank_ig }
+	if = { limit = { var:te_pa_posture ?= 1 } add = te_pa_pr_rank_favored }
+	max = te_pa_pr_rank_cap
+}
+
+te_pa_pr_back_again_until = {
+	value = te_pa_pr_back_again_years
+	multiply = te_pa_months_a_year
+	add = te_history_month_index
+}
+
+# ---------------------------------------------------------------------------
+# Back (§ 7.4)
+# ---------------------------------------------------------------------------
+
+# The state's own Involvement in the region, a large step at once (vanilla's journal entry gives 2,500 to make a
+# country with none Observant; this is most of that).
+te_pa_pr_back_inv = 1500
+# The firm's Connections rise.
+te_pa_pr_back_conn = 15
+# Against a country: the guarantee (Trouble -30 while the pledge holds, relations with the host -20) and a pledge for
+# ten years; a concession lost while pledged gives the state two years to act (a play) before the pledge is broken.
+te_pa_pr_guard_cut = 30
+te_pa_pr_guard_relations = -20
+te_pa_pr_pledge_years = 10
+te_pa_pr_redress_months = 24
+# Against a decentralized nation: the home's trading post in the state region speeds its colony this many times the
+# post's own while the pledge holds (te_pa_cn_post_mult).
+te_pa_pr_back_post_mult = 2
+
+te_pa_pr_pledge_until = {
+	value = te_pa_pr_pledge_years
+	multiply = te_pa_months_a_year
+	add = te_history_month_index
+}
+
+te_pa_pr_redress_until = {
+	value = te_history_month_index
+	add = te_pa_pr_redress_months
+}
+
+# Company scope. Its Connections after a Back, and after a Forbid.
+te_pa_conn_after_back = {
+	value = te_pa_v_conn
+	add = te_pa_pr_back_conn
+	max = 100
+}
+te_pa_conn_after_forbid = {
+	value = te_pa_v_conn
+	subtract = te_pa_pr_forbid_conn
+	min = 0
+}
+
+# ---------------------------------------------------------------------------
+# Forbid (§ 7.4) and the ladder after it (§ 7.5)
+# ---------------------------------------------------------------------------
+
+# Connections -30, its backers' (the executive's interest group's) approval down (te_pa_sa_backers at this
+# multiplier, five years, decaying), relations with the host up.
+te_pa_pr_forbid_conn = 30
+te_pa_pr_forbid_backers = 2
+te_pa_pr_forbid_relations = 10
+
+# The rungs: the Boldness each needs (§ 7.5's table), and the weights of the draw among those it allows ("a strong
+# weight toward the lower ones").
+te_pa_ld_quiet_line = 30
+te_pa_ld_defy_line = 55
+te_pa_ld_protector_line = 75
+te_pa_ld_w_comply = 8
+te_pa_ld_w_quiet = 4
+te_pa_ld_w_defy = 2
+te_pa_ld_w_protector = 1
+
+# The draw's chances, from the top down (te_pa_ld_climb): each rung at its weight's share of the weights at and below.
+te_pa_ld_p_protector = {
+	value = te_pa_ld_w_protector
+	divide = { value = te_pa_ld_w_comply add = te_pa_ld_w_quiet add = te_pa_ld_w_defy add = te_pa_ld_w_protector }
+	multiply = 100
+}
+te_pa_ld_p_defy = {
+	value = te_pa_ld_w_defy
+	divide = { value = te_pa_ld_w_comply add = te_pa_ld_w_quiet add = te_pa_ld_w_defy }
+	multiply = 100
+}
+te_pa_ld_p_quiet = {
+	value = te_pa_ld_w_quiet
+	divide = { value = te_pa_ld_w_comply add = te_pa_ld_w_quiet }
+	multiply = 100
+}
+# The Grievance of the Forbid being answered, counted while the ladder reads Boldness (te_pa_ld_now): the frame adds
+# it after the answer.
+te_pa_ld_forbid_griev = 1
+
+# Boldness for the ladder, 0-100 (§ 7.5), its terms:
+#   the executive's temperament with the country's swing, 50 + 50 a unit, and Grievance, 10 a point (Task 8's
+#     te_pa_ld_base_value);
+#   up with its strength against the state: its share of the country's levels of its types (50 points at all of
+#     them) and its funds against the treasury (10 points for funds equal to the treasury, at most 15);
+#   down with Attachment: the executive's (te_pa_attach, -1 to 1, 20 points a unit) and the share of its assets at
+#     home (10 points for a firm with nothing abroad, none for one whose concessions add up to one at full strength);
+#   down with the state's reach: its navy (a point a flotilla, at most 15) and its interest tier in the concession's
+#     region (3 points a tier).
+te_pa_ld_share_points = 50
+te_pa_ld_funds_points = 10
+te_pa_ld_funds_max = 15
+te_pa_ld_treasury_floor = 1000
+te_pa_ld_attach_points = 20
+te_pa_ld_home_points = 10
+te_pa_ld_navy_max = 15
+te_pa_ld_tier_points = 3
+
+# Company scope. Task 8's part: temperament (with the swing) and Grievance.
+te_pa_ld_base_value = {
+	value = te_pa_v_bold
+	multiply = te_pa_bold_points_per_unit
+	add = te_pa_bold_points_per_unit
+	add = { value = te_pa_v_griev multiply = te_pa_bold_griev_points }
+	if = {
+		limit = { var:te_pa_ld_now ?= 1 }
+		add = { value = te_pa_ld_forbid_griev multiply = te_pa_bold_griev_points }
+	}
+}
+
+te_pa_ld_funds_value = {
+	value = te_pa_v_funds
+	divide = {
+		value = 0
+		owner = { add = gold_reserves }
+		min = te_pa_ld_treasury_floor
+	}
+	multiply = te_pa_ld_funds_points
+	max = te_pa_ld_funds_max
+	min = 0
+}
+
+te_pa_ld_strength_value = {
+	value = te_pa_v_share
+	multiply = te_pa_ld_share_points
+	add = te_pa_ld_funds_value
+}
+
+te_pa_ld_attach_value = {
+	value = te_pa_v_attach
+	multiply = te_pa_ld_attach_points
+	add = {
+		value = 1
+		subtract = { value = te_pa_v_cn_yield max = 1 }
+		multiply = te_pa_ld_home_points
+	}
+}
+
+# State scope (scope:te_pa_home the firm's home, when saved): the home's interest tier in the state's region, 0-5.
+te_pa_ld_state_tier = {
+	value = 0
+	if = { limit = { scope:te_pa_home ?= { has_strategic_region_interest_tier = { strategic_region = prev.region value >= 5 } } } value = 5 }
+	else_if = { limit = { scope:te_pa_home ?= { has_strategic_region_interest_tier = { strategic_region = prev.region value >= 4 } } } value = 4 }
+	else_if = { limit = { scope:te_pa_home ?= { has_strategic_region_interest_tier = { strategic_region = prev.region value >= 3 } } } value = 3 }
+	else_if = { limit = { scope:te_pa_home ?= { has_strategic_region_interest_tier = { strategic_region = prev.region value >= 2 } } } value = 2 }
+	else_if = { limit = { scope:te_pa_home ?= { has_strategic_region_interest_tier = { strategic_region = prev.region value >= 1 } } } value = 1 }
+}
+
+# Company scope: the state's reach at the concession in question (scope:te_pa_ld_state, saved by the ladder), or at
+# its most troubled one.
+te_pa_ld_reach_value = {
+	value = 0
+	owner = { add = navy_size }
+	max = te_pa_ld_navy_max
+	if = {
+		limit = { exists = scope:te_pa_ld_state }
+		scope:te_pa_ld_state = { add = { value = te_pa_ld_state_tier multiply = te_pa_ld_tier_points } }
+	}
+	else_if = {
+		limit = { has_variable = te_pa_cn_worst }
+		var:te_pa_cn_worst = { add = { value = te_pa_ld_state_tier multiply = te_pa_ld_tier_points } }
+	}
+}
+
+# Company scope. Boldness for the ladder (§ 7.5), 0-100: the one figure the ladder's rungs, campaign money abroad and
+# the firm's detail read. Task 8's te_pa_boldness_value reads it, so a rescue's terms are turned down by the same
+# Boldness.
+te_pa_ladder_bold_value = {
+	value = te_pa_ld_base_value
+	add = te_pa_ld_strength_value
+	subtract = te_pa_ld_attach_value
+	subtract = te_pa_ld_reach_value
+	min = 0
+	max = 100
+}
+
+# Stay quietly: the concession keeps half its strength, in secret; exposed (the home's own exposure, at the firm's
+# yearly roll), it embarrasses the home country with the host.
+te_pa_pr_quiet_keep = 0.5
+te_pa_pr_quiet_relations = -10
+# Defy openly: every firm's Boldness rises for ten years (the country's swing, Task 8's); the defiance costs the state
+# authority while the defiant concession stands (te_pa_pr_defiance, te_pa_modifiers.txt).
+te_pa_pr_swing_defy = 5
+# Enforcing the order: a suit (Task 4b's case clock); won, the concession closes and the firm's holdings keep half
+# their strength ("a suit to dissolve the firm's holdings").
+te_pa_pr_enforce_keep = 0.5
+
+# ---------------------------------------------------------------------------
+# The protector (§ 7.5's fourth rung): asked, then a countdown the home country answers
+# ---------------------------------------------------------------------------
+
+te_pa_pp_countdown = 6
+# Let it go: relations between the home and the protector fall.
+te_pa_pp_relations = -20
+# Compensate: the treasury pays the firm a year of its accrual (at least £500) times its concession's strength over 100.
+te_pa_pp_comp_years = 1
+te_pa_pp_comp_min = 500
+# An AI candidate accepts at te_pa_pp_ai_line or more: 0.2 a tier of its interest in the region, half a point at the
+# concession's full strength, half a point against a home of higher rank.
+te_pa_pp_ai_line = 0.5
+te_pa_pp_ai_tier = 0.2
+te_pa_pp_ai_str = 0.5
+te_pa_pp_ai_rank = -0.5
+# A candidate's weight: an ally (alliance or defensive pact) or a bloc partner of the firm's home first, then by its
+# relations with the home and its interest tier in the region.
+te_pa_pp_w_ally = 100
+te_pa_pp_w_bloc = 80
+te_pa_pp_w_tier = 5
+
+# Country scope (the candidate, saved as scope:te_pa_pp_cand; scope:te_pa_pp_q_region the concession's strategic
+# region, scope:te_pa_pp_q_home the firm's home): its interest tier there, 0-5, its weight as a protector, and an AI
+# candidate's lean to accept.
+te_pa_pp_tier_value = {
+	value = 0
+	if = { limit = { has_strategic_region_interest_tier = { strategic_region = scope:te_pa_pp_q_region value >= 5 } } value = 5 }
+	else_if = { limit = { has_strategic_region_interest_tier = { strategic_region = scope:te_pa_pp_q_region value >= 4 } } value = 4 }
+	else_if = { limit = { has_strategic_region_interest_tier = { strategic_region = scope:te_pa_pp_q_region value >= 3 } } value = 3 }
+	else_if = { limit = { has_strategic_region_interest_tier = { strategic_region = scope:te_pa_pp_q_region value >= 2 } } value = 2 }
+	else_if = { limit = { has_strategic_region_interest_tier = { strategic_region = scope:te_pa_pp_q_region value >= 1 } } value = 1 }
+}
+
+te_pa_pp_w_friendly = 30
+te_pa_pp_weight_value = {
+	value = te_pa_pp_tier_value
+	multiply = te_pa_pp_w_tier
+	if = { limit = { te_treaty_parties_have_military_ties = { OTHER = scope:te_pa_pp_q_home } } add = te_pa_pp_w_ally }
+	else_if = { limit = { is_in_same_power_bloc = scope:te_pa_pp_q_home } add = te_pa_pp_w_bloc }
+	else_if = { limit = { scope:te_pa_pp_q_home.relations:this >= relations_threshold:cordial } add = te_pa_pp_w_friendly }
+}
+
+te_pa_pp_ai_accept_value = {
+	value = te_pa_pp_tier_value
+	multiply = te_pa_pp_ai_tier
+	add = {
+		value = 0
+		if = { limit = { has_variable = te_pa_pq_str } value = var:te_pa_pq_str }
+		divide = te_pa_cn_max
+		multiply = te_pa_pp_ai_str
+	}
+	if = { limit = { scope:te_pa_pp_q_home = { country_rank > scope:te_pa_pp_cand.country_rank } } add = te_pa_pp_ai_rank }
+}
+
+# Company scope (scope:te_pa_cn_state's slot loaded as te_pa_pp_comp_str on the firm): what Compensate pays.
+te_pa_pp_comp_value = {
+	value = te_pa_funds_year
+	multiply = te_pa_pp_comp_years
+	multiply = {
+		value = 0
+		if = { limit = { has_variable = te_pa_pp_comp_str } value = var:te_pa_pp_comp_str }
+		divide = te_pa_cn_max
+	}
+	min = te_pa_pp_comp_min
+}
+
+te_pa_funds_after_comp = {
+	value = te_pa_v_funds
+	add = var:te_pa_pp_comp_paid
+	min = 0
+}
+
+# Country scope (the home). The treasury's side of a compensation (te_pa_pp_comp_amt staged).
+te_pa_pp_comp_treasury = {
+	value = 0
+	if = { limit = { has_variable = te_pa_pp_comp_amt } subtract = var:te_pa_pp_comp_amt }
+}
+
+# Country scope (the home): months left on its protector countdown, 0 while none.
+te_pa_pp_months_left = {
+	value = 0
+	if = { limit = { has_variable = te_pa_pp_months } value = var:te_pa_pp_months }
+}
+
+# ---------------------------------------------------------------------------
+# A pledge broken, a reversal, a play pressed: the costs and their months
+# ---------------------------------------------------------------------------
+
+# A broken pledge (§ 7.4: "loses prestige and every firm's trust"): te_pa_pr_broken_word for five years; every firm's
+# Boldness up (the country's swing) and its Connections down.
+te_pa_pr_broken_years = 5
+te_pa_pr_swing_broken = 5
+te_pa_pr_broken_conn = 5
+# Reverse (§ 7.5: "Back the firm after all, at a cost in prestige and authority"): te_pa_pr_reversal for two years.
+te_pa_pr_reversal_years = 2
+# A play pressed over a lost concession goes at reduced infamy (te_pa_pr_redress_infamy) for two years.
+te_pa_pr_play_years = 2
+
+te_pa_pr_broken_until = {
+	value = te_pa_pr_broken_years
+	multiply = te_pa_months_a_year
+	add = te_history_month_index
+}
+te_pa_pr_reversal_until = {
+	value = te_pa_pr_reversal_years
+	multiply = te_pa_months_a_year
+	add = te_history_month_index
+}
+te_pa_pr_play_until = {
+	value = te_pa_pr_play_years
+	multiply = te_pa_months_a_year
+	add = te_history_month_index
+}
+
+# Company scope. Every firm's Connections after a broken pledge.
+te_pa_conn_after_broken = {
+	value = te_pa_v_conn
+	subtract = te_pa_pr_broken_conn
+	min = 0
+}
+
+# Country scope: months left of the redress (a concession lost while pledged), 0 while none.
+te_pa_rd_months_left = {
+	value = 0
+	if = {
+		limit = { has_variable = te_pa_rd_until }
+		value = var:te_pa_rd_until
+		subtract = te_history_month_index
+		min = 0
+	}
+}
+
+# ---------------------------------------------------------------------------
+# Campaign money abroad (§ 8.6): a friendlier government
+# ---------------------------------------------------------------------------
+
+# Boldness 30; half a year's accrual a spend (at least £250); once a year a concession; at most this many patronage
+# units in the host (its own unit, a thousandth of its pool's yearly income); exposed, Trouble +20 for a year, the
+# concession's Standing with the host -20, relations -5, and an expulsion within the year costs half the relations.
+te_pa_pr_cm_bold = 30
+te_pa_pr_cm_years = 0.5
+te_pa_pr_cm_min = 250
+te_pa_pr_cm_months = 12
+te_pa_pr_cm_units_max = 5
+te_pa_pr_cm_trouble = 20
+te_pa_pr_cm_stand_host = -20
+te_pa_pr_cm_relations = -5
+te_pa_pr_cm_expel_share = 0.5
+
+te_pa_pr_cm_cost_value = {
+	value = te_pa_funds_year
+	multiply = te_pa_pr_cm_years
+	min = te_pa_pr_cm_min
+	if = { limit = { var:te_pa_posture ?= -1 } multiply = te_pa_cn_restrained_mult }
+}
+
+te_pa_pr_cm_until = {
+	value = te_history_month_index
+	add = te_pa_pr_cm_months
+}
+
+# Company scope (scope:te_pa_cn_host the host): the patronage units its spend buys in the host, and the momentum they
+# buy a party there in a campaign (as at home: 0.05 a unit, at most 0.2).
+te_pa_pr_cm_units_value = {
+	value = 0
+	if = { limit = { has_variable = te_pa_pr_cm_paid } value = var:te_pa_pr_cm_paid }
+	divide = {
+		value = 0
+		scope:te_pa_cn_host ?= { add = te_pa_cm_unit }
+		min = 1
+	}
+	max = te_pa_pr_cm_units_max
+}
+te_pa_pr_cm_momentum_value = {
+	value = 0
+	scope:te_pa_pr_cm_firm ?= { if = { limit = { has_variable = te_pa_pr_cm_units } value = var:te_pa_pr_cm_units } }
+	multiply = te_pa_cm_momentum_per
+	max = te_pa_cm_momentum_max
+	min = 0
+}
+
+# Interest group scope, in the host: how little hostile it is to foreign property, -4 to 4, its stances on
+# Laissez-Faire and on Free Trade.
+te_pa_pr_ig_friendly_value = {
+	value = te_pa_ig_free_trade_stance
+	if = { limit = { law_stance = { law = law_type:law_laissez_faire value > approve } } add = 2 }
+	else_if = { limit = { law_stance = { law = law_type:law_laissez_faire value > neutral } } add = 1 }
+	else_if = { limit = { law_stance = { law = law_type:law_laissez_faire value < disapprove } } add = -2 }
+	else_if = { limit = { law_stance = { law = law_type:law_laissez_faire value < neutral } } add = -1 }
+}
+# The pick's order: its friendliness first, its clout second.
+te_pa_pr_ig_pick_order = {
+	value = te_pa_pr_ig_friendly_value
+	multiply = 10
+	add = ig_clout
+}
+
+# Country scope (the host): its counterintelligence against the money, Task 7's reading (te_pa_spy_expose_value),
+# plus the Inquiry's term while the host holds one into this concession (scope:te_pa_cn_state's te_pa_c<N>_inq,
+# staged as te_pa_pr_inq_on on the host).
+te_pa_pr_expose_value = {
+	value = te_pa_spy_expose_value
+	if = { limit = { var:te_pa_pr_inq_on ?= 1 } add = te_pa_inquiry_term }
+	max = 90
+}
+
+# Country scope, the host expelling (Task 9's te_pa_ex_expel; scope:te_pa_ex_ev_state, te_pa_ex_ev_n): the relations an
+# expulsion costs, at half within the year after the firm's campaign money there was exposed.
+te_pa_pr_ex_relations_value = {
+	value = te_pa_ex_relations
+	if = {
+		limit = {
+			OR = {
+				AND = {
+					var:te_pa_ex_ev_n ?= 1
+					scope:te_pa_ex_ev_state ?= { te_pa_cn_w_open = { VAR = te_pa_c1_cm_x } }
+				}
+				AND = {
+					var:te_pa_ex_ev_n ?= 2
+					scope:te_pa_ex_ev_state ?= { te_pa_cn_w_open = { VAR = te_pa_c2_cm_x } }
+				}
+			}
+		}
+		multiply = te_pa_pr_cm_expel_share
+	}
+}
+
+# An Inquiry by the host into a foreign concession (§ 8.6, § 6.6) lasts a year.
+te_pa_pr_inquiry_months = 12
+te_pa_pr_inquiry_until = {
+	value = te_history_month_index
+	add = te_pa_pr_inquiry_months
+}
+
+# ---------------------------------------------------------------------------
+# An AI government's answer to the petition (§ 12.1): "shifted by the state's strength against the host, its infamy,
+# its pacts with the host and its ruler's ideology"; and the executive's interest group's weight (§ 7.4)
+# ---------------------------------------------------------------------------
+
+# Strength: half a step toward Back with twice the host's army, half a step away with no more than the host's.
+te_pa_ai_pr_strength = 0.5
+te_pa_ai_pr_army_ratio = 2
+te_pa_ai_pr_weak = -0.5
+# Infamy: a quarter step away when Infamous, half a step when Notorious or worse.
+te_pa_ai_pr_infamous = -0.25
+te_pa_ai_pr_notorious = -0.5
+# Pacts: half a step away from backing a firm against an ally, a bloc partner or a subject.
+te_pa_ai_pr_pact = -0.5
+# The ruler: a jingoist half a step toward Back, a pacifist or a humanitarian half a step away.
+te_pa_ai_pr_jingo = 0.5
+te_pa_ai_pr_pacific = -0.5
+# The executive's interest group in government: a quarter step toward Back.
+te_pa_ai_pr_ig = 0.25
+
+# Company scope (the petitioner; scope:te_pa_mv_target the concession's state, its owner the host). Its home's army
+# over the host's.
+te_pa_ai_pr_army_ratio_value = {
+	value = 0
+	owner = { add = army_size }
+	divide = {
+		value = 0
+		scope:te_pa_mv_target ?= { owner ?= { add = army_size } }
+		min = 1
+	}
+}
+te_pa_ai_pr_strength_term = {
+	value = 0
+	if = { limit = { te_pa_ai_pr_army_ratio_value >= te_pa_ai_pr_army_ratio } value = te_pa_ai_pr_strength }
+	else_if = { limit = { te_pa_ai_pr_army_ratio_value <= 1 } value = te_pa_ai_pr_weak }
+}
+te_pa_ai_pr_infamy_term = {
+	value = 0
+	if = { limit = { owner = { infamy >= infamy_threshold:notorious } } value = te_pa_ai_pr_notorious }
+	else_if = { limit = { owner = { infamy >= infamy_threshold:infamous } } value = te_pa_ai_pr_infamous }
+}
+te_pa_ai_pr_pact_term = {
+	value = 0
+	if = {
+		limit = {
+			scope:te_pa_mv_target ?= {
+				owner ?= {
+					OR = {
+						te_treaty_parties_have_military_ties = { OTHER = scope:te_pa_home }
+						is_in_same_power_bloc = scope:te_pa_home
+						is_subject_of = scope:te_pa_home
+					}
+				}
+			}
+		}
+		value = te_pa_ai_pr_pact
+	}
+}
+te_pa_ai_pr_ruler_term = {
+	value = 0
+	if = {
+		limit = {
+			owner = {
+				ruler ?= {
+					OR = {
+						has_ideology = ideology:ideology_jingoist_leader
+						has_ideology = ideology:ideology_jingoist
+					}
+				}
+			}
+		}
+		value = te_pa_ai_pr_jingo
+	}
+	else_if = {
+		limit = {
+			owner = {
+				ruler ?= {
+					OR = {
+						has_ideology = ideology:ideology_pacifist
+						has_ideology = ideology:ideology_humanitarian
+						has_ideology = ideology:ideology_humanitarian_royalist
+					}
+				}
+			}
+		}
+		value = te_pa_ai_pr_pacific
+	}
+}
+te_pa_ai_pr_ig_term = {
+	value = 0
+	if = { limit = { var:te_pa_ig_gov ?= 1 } value = te_pa_ai_pr_ig }
+}
+te_pa_ai_lean_protection = {
+	value = te_pa_ai_pr_strength_term
+	add = te_pa_ai_pr_infamy_term
+	add = te_pa_ai_pr_pact_term
+	add = te_pa_ai_pr_ruler_term
+	add = te_pa_ai_pr_ig_term
+}
+
+# Each term's size, whichever way it points, for the reason.
+te_pa_ai_pr_strength_size = { value = te_pa_ai_pr_strength_term if = { limit = { te_pa_ai_pr_strength_term < 0 } multiply = -1 } }
+te_pa_ai_pr_infamy_size = { value = te_pa_ai_pr_infamy_term multiply = -1 }
+te_pa_ai_pr_pact_size = { value = te_pa_ai_pr_pact_term multiply = -1 }
+te_pa_ai_pr_ruler_size = { value = te_pa_ai_pr_ruler_term if = { limit = { te_pa_ai_pr_ruler_term < 0 } multiply = -1 } }
+
+# The reason on the ledger (te_pa_moves_values.txt's codes): 11 the state's strength against the host, 12 its infamy,
+# 13 its pacts with the host, 14 its ruler's ideology, 15 the executive's interest group in government; the largest.
+te_pa_ai_why_protection = {
+	value = 15
+	if = {
+		limit = {
+			te_pa_ai_pr_strength_size >= te_pa_ai_pr_infamy_size
+			te_pa_ai_pr_strength_size >= te_pa_ai_pr_pact_size
+			te_pa_ai_pr_strength_size >= te_pa_ai_pr_ruler_size
+			te_pa_ai_pr_strength_size > te_pa_ai_pr_ig_term
+		}
+		value = 11
+	}
+	else_if = {
+		limit = {
+			te_pa_ai_pr_infamy_size >= te_pa_ai_pr_pact_size
+			te_pa_ai_pr_infamy_size >= te_pa_ai_pr_ruler_size
+			te_pa_ai_pr_infamy_size > te_pa_ai_pr_ig_term
+		}
+		value = 12
+	}
+	else_if = {
+		limit = {
+			te_pa_ai_pr_pact_size >= te_pa_ai_pr_ruler_size
+			te_pa_ai_pr_pact_size > te_pa_ai_pr_ig_term
+		}
+		value = 13
+	}
+	else_if = {
+		limit = { te_pa_ai_pr_ruler_size > te_pa_ai_pr_ig_term }
+		value = 14
+	}
+}
+
+# An AI government's answer at the end of a protector countdown (§ 12.1): Reverse when its lean toward Back reaches
+# te_pa_ai_grant_line, else Compensate when the treasury is solvent (scaled debt below this) and holds the sum, else
+# Let it go.
+te_pa_pp_ai_debt_line = 0.25
+
+# An AI government brings the suit against a defiant firm (§ 12.1: state actions "when a firm's Boldness passes set
+# levels") unless the firm is Favored.
+te_pa_pr_ai_enforce_bold = 55
+
+# ---------------------------------------------------------------------------
+# Rule 3 (§ 12.2): a declared move abroad shown to those it concerns, for as long as the move's countdown
+# ---------------------------------------------------------------------------
+
+te_pa_fm_countdown = 6
+# Country scope: months left on the move abroad it is told of, 0 while none (the alert's read).
+te_pa_v_fm_months = {
+	value = 0
+	if = { limit = { has_variable = te_pa_fm_months } value = var:te_pa_fm_months }
+}
+
+# ---------------------------------------------------------------------------
+# The self-checks (te_pa_protect_effects.txt)
+# ---------------------------------------------------------------------------
+
+# colony_from_script (probe 5): read for this many months after the first Back on the frontier.
+te_pa_sc_col_months = 24
+# play_from_script (probe 6) and involvement_taken_back (probe 1's negative half): read the month after.
+# involvement_taken_back arms only where the Involvement taken back is at least this much.
+te_pa_sc_inv_back_enough = 2500
+# Months since colony_from_script was armed.
+te_pa_sc_col_since = {
+	value = 0
+	if = {
+		limit = { has_global_variable = te_pa_sc_col_month }
+		value = te_history_month_index
+		subtract = global_var:te_pa_sc_col_month
+	}
+}
+
+# Company scope (te_pa_row_sync; scope:te_pa_sync_firm the firm): the months left on its home's protector countdown
+# while it is the firm turning to a protector, 0 otherwise.
+te_pa_pp_shown_value = {
+	value = 0
+	if = {
+		limit = {
+			owner = {
+				has_variable = te_pa_pp_firm
+				var:te_pa_pp_firm = scope:te_pa_sync_firm
+			}
+		}
+		owner = { add = te_pa_pp_months_left }
+	}
+}
+
+# The sizes of the signed figures, for the tooltips.
+te_pa_pr_guard_relations_size = { value = te_pa_pr_guard_relations multiply = -1 }
+te_pa_pp_relations_size = { value = te_pa_pp_relations multiply = -1 }
+te_pa_pr_cm_relations_size = { value = te_pa_pr_cm_relations multiply = -1 }
+te_pa_pr_quiet_relations_size = { value = te_pa_pr_quiet_relations multiply = -1 }
+# Country scope (te_pa.142's immediate staged it): Compensate's sum.
+te_pa_pp_ev_cost_value = { value = 0 if = { limit = { has_variable = te_pa_pp_ev_cost } value = var:te_pa_pp_ev_cost } }

@@ -224,6 +224,9 @@ class SpendTest(unittest.TestCase):
         # Task 8: a relief line's payment, credited to the firm and the pool with the same sum the treasury paid
         # (test_private_actors_relief.py holds it to that)
         ("te_pa_relief_credit", "te_pa_funds_after_relief"),
+        # Task 10: Compensate, paid once from the treasury into the pool and onto the firm's claim
+        # (test_private_actors_protect.py holds it to that)
+        ("te_pa_pp_comp_credit", "te_pa_funds_after_comp"),
     }
 
     def test_te_pa_spend_funds_is_the_only_spender(self):

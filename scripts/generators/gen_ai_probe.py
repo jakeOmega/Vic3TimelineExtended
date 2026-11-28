@@ -521,6 +521,29 @@ PA_LEDGER = {
     132: ("outcome", "is no longer to be expelled"),
     133: ("state", "loses a concession to nationalization"),
     134: ("state", "has a concession troubled by nationalization"),
+    # Task 10, pulled abroad (te_pa_protect_effects.txt). The petition itself is the frame's 30-33 (kind 5). The
+    # ladder's open defiance and a turn to a protector are § 4.6's major tier, but they follow a Forbid rather than
+    # being declared on the frame, so they count as outcomes: only 30 is a declaration (the reader matches pa_declare).
+    140: ("outcome", "has its concession guaranteed by its government"),
+    141: ("outcome", "has its government stake a claim behind its trading post"),
+    142: ("outcome", "gives up its concession as its government ordered"),
+    143: ("routine", "keeps its concession open against orders, in secret"),
+    144: ("outcome", "is exposed keeping its concession open against orders"),
+    145: ("outcome", "defies its government over its concession"),
+    146: ("outcome", "asks another power to take its concession under its flag"),
+    147: ("outcome", "is turned down by the power it asked"),
+    148: ("outcome", "has its concession pass under another power's flag"),
+    149: ("state", "is paid by its government to give up its concession"),
+    150: ("state", "is backed by its government after all, against a protector"),
+    151: ("state", "has its government move against the host over a lost concession"),
+    152: ("outcome", "is left unprotected: a pledge broken"),
+    153: ("routine", "gives secret campaign money in the host"),
+    154: ("outcome", "is exposed giving campaign money in the host"),
+    155: ("state", "is taken to court for its defiance"),
+    156: ("outcome", "loses its case: its defiant concession closes"),
+    157: ("outcome", "wins its case: its defiance stands"),
+    158: ("routine", "is matched by a foreign government's election interference (the host's line)"),
+    159: ("state", "is the subject of the host's inquiry into foreign money"),
 }
 # The counters Z2 prints (te_aip_n_pa_<name>), flows since the country's last report: one a tier, the lines of a code
 # PA_LEDGER lacks, and the secret lines (KNOWN 0) among all of them.

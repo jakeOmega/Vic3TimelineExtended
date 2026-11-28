@@ -226,6 +226,10 @@ KEEP_IN_LIST = {
                    "named for the firm and carrying its type's building throughput types, which no section's rows "
                    "place; the Private Actors tab shows each firm's laboratory and its yield, and All Modifiers the "
                    "modifier",
+    "te_pa_pr_*": "Private Actors abroad: four country costs the system's own refresh adds and removes (a defiant firm "
+                  "while its concession stands, a broken pledge for five years, a reversal for two, a play's reduced "
+                  "infamy for two), each standing for a firm's concession the ledger names; the Private Actors tab's "
+                  "detail and ledger show the cause, and All Modifiers the modifier",
     "sr_orbital_superiority": "a wartime edge from holding Earth orbit, refreshed monthly with the fleets there: it "
                               "belongs beside the anti-satellite strike's timed te_orbital_network_disrupted in "
                               "All Modifiers",

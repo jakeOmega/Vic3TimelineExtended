@@ -2949,6 +2949,17 @@ te_aip_pa_tier_of = {
 	else_if = { limit = { te_aip_pa_verb_now >= 130 te_aip_pa_verb_now <= 131 } value = 6 }
 	else_if = { limit = { te_aip_pa_verb_now = 132 } value = 7 }
 	else_if = { limit = { te_aip_pa_verb_now >= 133 te_aip_pa_verb_now <= 134 } value = 6 }
+	else_if = { limit = { te_aip_pa_verb_now >= 140 te_aip_pa_verb_now <= 142 } value = 7 }
+	else_if = { limit = { te_aip_pa_verb_now = 143 } value = 1 }
+	else_if = { limit = { te_aip_pa_verb_now >= 144 te_aip_pa_verb_now <= 148 } value = 7 }
+	else_if = { limit = { te_aip_pa_verb_now >= 149 te_aip_pa_verb_now <= 151 } value = 6 }
+	else_if = { limit = { te_aip_pa_verb_now = 152 } value = 7 }
+	else_if = { limit = { te_aip_pa_verb_now = 153 } value = 1 }
+	else_if = { limit = { te_aip_pa_verb_now = 154 } value = 7 }
+	else_if = { limit = { te_aip_pa_verb_now = 155 } value = 6 }
+	else_if = { limit = { te_aip_pa_verb_now >= 156 te_aip_pa_verb_now <= 157 } value = 7 }
+	else_if = { limit = { te_aip_pa_verb_now = 158 } value = 1 }
+	else_if = { limit = { te_aip_pa_verb_now = 159 } value = 6 }
 }
 # What an E line prints, from the country variables te_aip_pa_ledger sets (a script value in a debug_log line
 # can't see a saved scope).

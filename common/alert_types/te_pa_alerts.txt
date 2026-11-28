@@ -61,3 +61,23 @@ te_pa_move_due = {
 	type = alert
 	color = red
 }
+
+# Task 10 (§ 12.2 rule 3): a declared move abroad visible to those it concerns, for its countdown: a foreign firm's
+# petition for protection of a concession in this country or in a region where it has an interest and is the ally or
+# rival of one of the parties, or a firm's turn to a protector, which this country may be (the candidate), host or
+# answer (the home: Reverse, Compensate or Let it go). The country's te_pa_fm_* mark, written when the move is
+# declared and counted down monthly (te_pa_protect_effects.txt); a separate alert rather than a wider trigger on the
+# two above, so each keeps one text. A click opens the companies panel, as the two above do.
+te_pa_move_abroad = {
+	script_context = player_country
+	texture = "gfx/interface/icons/alert_icons/can_establish_company.dds"
+
+	valid = {
+		te_pa_on = yes
+		has_variable = te_pa_fm_months
+	}
+
+	open_panel = companies
+	type = alert
+	color = yellow
+}

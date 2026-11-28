@@ -186,18 +186,26 @@ te_pa_cn_write_new = {
 # The firm's answers (§ 7.3): Security of Its Assets Abroad's list (goal 3)
 # ---------------------------------------------------------------------------
 
-# Company scope, the turn. Its most troubled concession's answer: hired force first for a forceful executive (and for
-# anyone but a pacifist once a bribe is working or can't be paid), else bribes. Task 10 (§ 8.6) adds "a friendlier
-# government", campaign money in the host for its side least hostile to foreign property, after the bribe, and the
-# petition for protection (§ 7.4) before both.
+# Company scope, the turn. Its most troubled concession's answer: first the petition for protection (§ 7.4, Task 10's
+# kind protection: at Trouble 60 or a declared expulsion), then hired force for a forceful executive (and for anyone
+# but a pacifist once a bribe is working or can't be paid), else bribes, else "a friendlier government" (§ 8.6, Task
+# 10): secret campaign money in the host for its side least hostile to foreign property (te_pa_protect_effects.txt).
 te_pa_act_abroad = {
 	if = {
+		limit = { te_pa_can_declare_protection = yes }
+		te_pa_do_declare_protection = yes
+	}
+	else_if = {
 		limit = { te_pa_can_hire_force = yes }
 		te_pa_do_hire_force = yes
 	}
 	else_if = {
 		limit = { te_pa_can_bribe = yes }
 		te_pa_do_bribe = yes
+	}
+	else_if = {
+		limit = { te_pa_can_cm_abroad = yes }
+		te_pa_do_cm_abroad = yes
 	}
 }
 
@@ -331,6 +339,22 @@ te_pa_cn_incident = {
 		}
 	}
 	te_pa_cn_worst_log = { VERB = 129 KNOWN = 1 }
+	# § 12.2 rule 5 (Task 10): an incident out of this system says whose men caused it, to both countries' players.
+	save_scope_as = te_pa_note_firm
+	scope:te_pa_cn_state = { save_scope_as = te_pa_note_state }
+	scope:te_pa_home = { save_scope_as = te_pa_note_home }
+	scope:te_pa_home = {
+		if = {
+			limit = { is_ai = no }
+			post_notification = te_pa_incident
+		}
+	}
+	scope:te_pa_cn_host = {
+		if = {
+			limit = { is_ai = no }
+			post_notification = te_pa_incident
+		}
+	}
 }
 
 # Company scope (scope:te_pa_cn_firm, scope:te_pa_cn_state its worst concession's state). A line about it in both
@@ -398,6 +422,11 @@ te_pa_cn_note_why = {
 	if = {
 		limit = { scope:te_pa_cn_log_state = { has_variable = te_pa_cn_log_why } }
 		set_variable = { name = te_pa_l_ex_why value = scope:te_pa_cn_log_state.var:te_pa_cn_log_why }
+	}
+	# Task 10: campaign money abroad's group (te_pa_pr_cm_log stages it), as Task 5a's lines carry it (te_pa_l_ig).
+	if = {
+		limit = { scope:te_pa_cn_log_state = { has_variable = te_pa_cn_log_ig } }
+		set_variable = { name = te_pa_l_ig value = scope:te_pa_cn_log_state.var:te_pa_cn_log_ig }
 	}
 }
 
@@ -604,6 +633,11 @@ te_pa_cn_load = {
 	te_pa_cn_w_copy = { FROM = te_pa_c$N$_unpaid TO = te_pa_cn_w_unpaid }
 	te_pa_cn_w_copy = { FROM = te_pa_c$N$_rival TO = te_pa_cn_w_rival }
 	te_pa_cn_w_copy = { FROM = te_pa_c$N$_expel TO = te_pa_cn_w_expel }
+	# Task 10: the pledge's guarantee and an exposure of campaign money (Trouble's terms), the flag it is under.
+	te_pa_cn_w_copy = { FROM = te_pa_c$N$_pledge TO = te_pa_cn_w_pledge }
+	te_pa_cn_w_copy = { FROM = te_pa_c$N$_cm_x TO = te_pa_cn_w_cm_x }
+	te_pa_cn_w_copy = { FROM = te_pa_c$N$_flag TO = te_pa_cn_w_flag }
+	te_pa_cn_w_copy = { FROM = te_pa_c$N$_protector TO = te_pa_cn_w_prot }
 }
 
 te_pa_cn_save = {
@@ -631,6 +665,10 @@ te_pa_cn_unload = {
 	te_pa_drop = { VAR = te_pa_cn_w_rival }
 	te_pa_drop = { VAR = te_pa_cn_w_expel }
 	te_pa_drop = { VAR = te_pa_cn_w_rival_on }
+	te_pa_drop = { VAR = te_pa_cn_w_pledge }
+	te_pa_drop = { VAR = te_pa_cn_w_cm_x }
+	te_pa_drop = { VAR = te_pa_cn_w_flag }
+	te_pa_drop = { VAR = te_pa_cn_w_prot }
 }
 
 te_pa_cn_w_copy = {
@@ -650,7 +688,11 @@ te_pa_cn_tally = {
 	set_variable = { name = te_pa_cn_tally_yield value = { value = var:te_pa_c$N$_str divide = te_pa_cn_max } }
 	scope:te_pa_cn_firm = {
 		change_variable = { name = te_pa_cn_n add = 1 }
-		change_variable = { name = te_pa_cn_yield add = scope:te_pa_cn_tally_state.var:te_pa_cn_tally_yield }
+		# Task 10: a concession under a protector's flag yields to the protector, not the firm (§ 7.5).
+		if = {
+			limit = { NOT = { scope:te_pa_cn_tally_state = { var:te_pa_c$N$_flag ?= 1 } } }
+			change_variable = { name = te_pa_cn_yield add = scope:te_pa_cn_tally_state.var:te_pa_cn_tally_yield }
+		}
 		if = {
 			limit = { NOT = { scope:te_pa_cn_tally_state = { var:te_pa_c$N$_unpaid ?= 1 } } }
 			change_variable = { name = te_pa_cn_paid_n add = 1 }
@@ -685,6 +727,22 @@ te_pa_cn_involve = {
 		clear_saved_scope = te_pa_cn_region
 		region ?= { save_scope_as = te_pa_cn_region }
 		if = {
+			limit = {
+				exists = scope:te_pa_cn_region
+				var:te_pa_cn_w_flag ?= 1
+				var:te_pa_cn_w_prot ?= { is_country_alive = yes }
+			}
+			# Task 10: under a protector's flag, the protector takes the Involvement it builds (§ 7.5); its line (148)
+			# named the firm when it passed, and the Abroad rows show the flag.
+			var:te_pa_cn_w_prot = {
+				add_involvement = {
+					strategic_region = scope:te_pa_cn_region
+					value = scope:te_pa_cn_state.var:te_pa_cn_w_add
+				}
+			}
+			set_variable = { name = te_pa_cn_w_inv value = te_pa_cn_inv_after }
+		}
+		else_if = {
 			limit = { exists = scope:te_pa_cn_region }
 			te_pa_debug_inv_arm = yes
 			scope:te_pa_home = {
@@ -740,6 +798,12 @@ te_pa_cn_post_write = {
 				set_variable = { name = te_pa_st_post_type value = scope:te_pa_cn_post_from.var:te_pa_c$N$_type }
 				set_variable = { name = te_pa_st_post_str value = scope:te_pa_cn_post_from.var:te_pa_c$N$_str }
 			}
+			# Task 10: Back on the frontier speeds the colony twice over while its pledge holds (te_pa_cn_post_mult).
+			te_pa_drop = { VAR = te_pa_st_post_back }
+			if = {
+				limit = { scope:te_pa_cn_post_from = { te_pa_cn_w_open = { VAR = te_pa_c$N$_back } } }
+				set_variable = { name = te_pa_st_post_back value = scope:te_pa_cn_post_from.var:te_pa_c$N$_back }
+			}
 			set_variable = { name = te_pa_st_post_q value = te_history_month_index }
 			if = {
 				limit = { NOT = { is_target_in_global_variable_list = { name = te_pa_post_states target = this } } }
@@ -756,6 +820,8 @@ te_pa_cn_close = {
 	te_pa_cn_log_both = { N = $N$ VERB = $VERB$ KNOWN = 1 }
 	set_variable = { name = te_pa_c$N$_str value = 0 }
 	te_pa_drop = { VAR = te_pa_c$N$_expel }
+	# Task 10: a defiant, quiet or protector-bound concession's marks go with it (te_pa_protect_effects.txt).
+	te_pa_pr_on_close = { N = $N$ }
 }
 
 # Company scope. A firm with no concession left: its tallies go.
@@ -914,11 +980,14 @@ te_pa_cn_rival_win = {
 		}
 		scope:te_pa_home = { save_scope_as = te_pa_cn_log_vs }
 		scope:te_pa_cn_rival_state = {
+			# Task 10: a pledged concession driven out is a loss its home must redress (te_pa_pr_lost).
 			if = {
 				limit = { var:te_pa_cn_rslot ?= 1 }
+				te_pa_pr_lost = { N = 1 }
 				te_pa_cn_close = { N = 1 VERB = 124 }
 			}
 			else = {
+				te_pa_pr_lost = { N = 2 }
 				te_pa_cn_close = { N = 2 VERB = 124 }
 			}
 		}
@@ -990,6 +1059,7 @@ te_pa_cn_state_monthly = {
 			te_pa_drop = { VAR = te_pa_st_post_type }
 			te_pa_drop = { VAR = te_pa_st_post_q }
 			te_pa_drop = { VAR = te_pa_st_post_mult }
+			te_pa_drop = { VAR = te_pa_st_post_back }
 			if = {
 				limit = { has_global_variable_list = te_pa_post_states }
 				remove_list_global_variable = { name = te_pa_post_states target = this }
@@ -1051,6 +1121,19 @@ te_pa_cn_slot_drop = {
 	te_pa_drop = { VAR = te_pa_c$N$_nat }
 	te_pa_drop = { VAR = te_pa_c$N$_unpaid }
 	te_pa_drop = { VAR = te_pa_c$N$_expel }
+	# Task 10's (te_pa_protect_effects.txt's header)
+	te_pa_drop = { VAR = te_pa_c$N$_answer }
+	te_pa_drop = { VAR = te_pa_c$N$_pledge }
+	te_pa_drop = { VAR = te_pa_c$N$_back }
+	te_pa_drop = { VAR = te_pa_c$N$_quiet }
+	te_pa_drop = { VAR = te_pa_c$N$_defy }
+	te_pa_drop = { VAR = te_pa_c$N$_seek }
+	te_pa_drop = { VAR = te_pa_c$N$_flag }
+	te_pa_drop = { VAR = te_pa_c$N$_cm }
+	te_pa_drop = { VAR = te_pa_c$N$_cm_s }
+	te_pa_drop = { VAR = te_pa_c$N$_cm_x }
+	te_pa_drop = { VAR = te_pa_c$N$_cm_ig }
+	te_pa_drop = { VAR = te_pa_c$N$_inq }
 	te_pa_drop = { VAR = te_pa_st_cn_mult$N$ }
 }
 
@@ -1183,17 +1266,26 @@ te_pa_ex_expel = {
 		scope:te_pa_ex_ev_state = {
 			set_variable = { name = te_pa_cn_log_why value = scope:te_pa_ex_host_now.var:te_pa_ex_ev_why }
 		}
+		# Task 10: a pledged concession expelled is a loss its home must redress (te_pa_pr_lost).
 		if = {
 			limit = { var:te_pa_ex_ev_n ?= 1 }
-			scope:te_pa_ex_ev_state = { te_pa_cn_close = { N = 1 VERB = 131 } }
+			scope:te_pa_ex_ev_state = {
+				te_pa_pr_lost = { N = 1 }
+				te_pa_cn_close = { N = 1 VERB = 131 }
+			}
 		}
 		else = {
-			scope:te_pa_ex_ev_state = { te_pa_cn_close = { N = 2 VERB = 131 } }
+			scope:te_pa_ex_ev_state = {
+				te_pa_pr_lost = { N = 2 }
+				te_pa_cn_close = { N = 2 VERB = 131 }
+			}
 		}
 		scope:te_pa_ex_ev_state = { te_pa_drop = { VAR = te_pa_cn_log_why } }
 		if = {
 			limit = { exists = scope:te_pa_ex_ev_home }
-			change_relations = { country = scope:te_pa_ex_ev_home value = te_pa_ex_relations }
+			# Task 10: at half after an exposure of the firm's campaign money there (§ 8.6); the slot's mark outlasts
+			# its close until the state pulse clears it.
+			change_relations = { country = scope:te_pa_ex_ev_home value = te_pa_pr_ex_relations_value }
 		}
 	}
 	te_pa_ex_ev_clear = yes
@@ -1473,6 +1565,9 @@ te_pa_ab_row_make = {
 				limit = { scope:te_pa_ab_row_state = { var:te_pa_c$N$_expel ?= 1 } }
 				set_variable = { name = te_pa_ab_expel value = 1 }
 			}
+			# Task 10: the pledge, defiance, the flag, an inquiry, the Involvement it has built, and its firm's petition
+			# for protection under way (§ 12.2 rules 3 and 6: a host that sees a petition coming can act on the firm).
+			te_pa_pr_row_copy = { N = $N$ }
 		}
 		scope:te_pa_ab_home = {
 			add_to_variable_list = { name = $LIST$ target = scope:te_pa_ab_row_new }
@@ -1614,6 +1709,9 @@ te_pa_cn_nationalize_close = {
 			var:te_pa_c$N$_str > 0
 			NOT = { var:te_pa_c$N$_home ?= scope:te_pa_cn_nat_host }
 		}
+		# Task 10 (§ 7.6): its firm petitions for protection, or, pledged, its home must redress the loss.
+		te_pa_pr_nat_petition = { N = $N$ }
+		te_pa_pr_lost = { N = $N$ }
 		te_pa_cn_close = { N = $N$ VERB = 133 }
 	}
 }
@@ -1627,6 +1725,8 @@ te_pa_cn_nationalize_trouble = {
 		}
 		set_variable = { name = te_pa_c$N$_nat value = te_pa_cn_nat_until }
 		te_pa_cn_log_both = { N = $N$ VERB = 134 KNOWN = 1 }
+		# Task 10 (§ 7.6): its firm petitions for protection.
+		te_pa_pr_nat_petition = { N = $N$ }
 	}
 }
 
