@@ -273,7 +273,8 @@ firms' `te_pa_goal`, `te_pa_funds`, `te_pa_cartel`, `te_pa_found`,
    country. No "<company> Company Town" of either kind and no "Strikebreakers" is on any state, and no interest group
    holds "Troops Sent Against Strikers", "Strike Put Down" or "Blood at a Favored Firm’s Gates". No "<company> Relief
    Line" is on any country, so the Budget breakdown's Energy and Industry Programs row loses it, and no "<company>
-   Relief Works" is on any state; no firm holds `te_pa_retrench`, and a relief line's `te_pa_rl_weekly` reads 0. No
+   Relief Works" is on any state; no firm holds `te_pa_retrench` or a standing nomination for relief
+   (`te_pa_rl_stand`), and a relief line's `te_pa_rl_weekly` reads 0. No
    "<company> Concession" and no "<company> Trading Post" is on any state, the global lists `te_pa_concession_states`
    and `te_pa_post_states` are gone, the host's expulsion (`te_pa_ex_months` and the rest of `te_pa_ex_*`) is gone, and
    the Abroad section's rows (`te_pa_ab_here`, `te_pa_ab_out`) are gone. The Map Room's Concessions pick leaves the
@@ -294,7 +295,9 @@ firms' `te_pa_goal`, `te_pa_funds`, `te_pa_cartel`, `te_pa_found`,
    A petition that was under way counts as ended at the switch, so the next waits 12 months from it. The foundations',
    the company towns' and a strikebreaking still within its year's modifiers are back at the next month,
    the cartels', the laboratories' and the patronage modifiers at the next quarter, at the strengths and totals the records held; a
-   press, the sides on a law and a wager resume from the records (`te_pa_press`, `te_pa_side_law`, `te_pa_bet_ig`).
+   press, the sides on a law and a patronage wager resume from the records (`te_pa_press`, `te_pa_side_law`,
+   `te_pa_bet_ig`); an election campaign under way at the switch is dropped with its parties' records and the firms'
+   wagers on it, so the next campaign's rows start from nothing.
    No pledge comes back, and none is counted broken: a firm may petition again once the twelve months have passed.
    A relief line comes back at the next quarter if its five years are not out (they kept running while the rule was
    off, and the months off credit the firm nothing), its lift at the next state pulse after that; a firm still

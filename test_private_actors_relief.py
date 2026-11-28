@@ -7,9 +7,11 @@ What is pinned here:
   and each holding's upkeep value reads its own stage last, so an unpaid holding decays on its own unpaid path;
 - the petition (kind relief, 4): its code and its end event, the two turns at Survival 80 and the size test, the ask
   (a tariff through Task 5b's own reads and setter, else a line), the rank that puts the largest failing firm first
-  (§ 11.3), and the answers closing Task 5b's record;
+  (§ 11.3), the standing nomination that keeps that order across months (renominated before each month's settlement
+  while the slot is open, gone once declared or no longer wanted), and the answers closing Task 5b's record;
 - the relief line: its cost a share of GDP held to 0.5% a year, weekly, refreshed from the quarter only; the money
-  reaching the firm and the pool once, with the treasury's side; the Budget breakdown's sources; the lift at the seat
+  reaching the firm and the pool once, with the treasury's side, and raising the Funds cap for the accrual it lands
+  for, so the cap doesn't clip it; the Budget breakdown's sources; the lift at the seat
   applied only from the state pulse; the failing count held at nothing while a line runs;
 - the answers: Rescue clears one Grievance and swings every firm's Boldness +5 for ten years, Let it fail -5 (half
   when the state ends a line early), the term a player may name in te_pa.101 (a bold firm turns it down: Stand
@@ -163,11 +165,14 @@ class PetitionTest(unittest.TestCase):
 
     def test_who_declares(self):
         can = dict(items(self.triggers["te_pa_can_declare_relief"][1]))
+        self.assertEqual(can, {"te_pa_move_open": "yes", "te_pa_relief_wants": "yes"})
         self.assertEqual(next(items(self.triggers["te_pa_can_declare_relief"][1])), ("te_pa_move_open", "yes"))
         self.assertEqual(self.values["te_pa_relief_score"][1], "80")
         self.assertEqual(self.values["te_pa_relief_turns"][1], "2")
         self.assertEqual(self.values["te_pa_relief_large_share"][1], "0.05")
-        body = block(RELIEF_TRIGGERS, "te_pa_can_declare_relief")
+        body = block(RELIEF_TRIGGERS, "te_pa_relief_wants")
+        can = dict(items(self.triggers["te_pa_relief_wants"][1]))
+        self.assertIn("var:te_pa_goal ?= 8", body)
         self.assertIn("var:te_pa_surv_turns >= te_pa_relief_turns", body)
         self.assertIn("te_pa_funds_level_share >= te_pa_relief_large_share", body)
         self.assertIn("var:te_pa_posture ?= 1", body)
@@ -203,6 +208,29 @@ class PetitionTest(unittest.TestCase):
         self.assertGreater(float(self.values["te_pa_relief_rank_base"][1]), top)
         rank = dict(items(self.values["te_pa_relief_rank_value"][1]))
         self.assertEqual(rank["value"], "te_pa_funds_level_share")
+
+    def test_a_standing_nomination_keeps_the_order_across_months(self):
+        # Review C 4: a nominee that loses its month's ballot, or finds the slot closed, stands nominated with its
+        # rank until declared or no longer wanted, and joins every ballot while the slot is open, so the largest
+        # failing firm still asking declares first whatever its turn's month.
+        turn = block(RELIEF_EFFECTS, "te_pa_relief_turn")
+        self.assertRegex(turn, r"limit = \{ te_pa_relief_wants = yes \}\s*"
+                               r"set_variable = \{ name = te_pa_rl_stand value = te_pa_relief_rank_value \}")
+        self.assertIn("te_pa_drop = { VAR = te_pa_rl_stand }", turn)
+        standing = block(RELIEF_EFFECTS, "te_pa_relief_nominate_standing")
+        self.assertIn("limit = { te_pa_move_slot_open = yes }", standing)
+        self.assertRegex(standing, r"limit = \{ te_pa_can_declare_relief = yes \}\s*te_pa_do_declare_relief = yes")
+        self.assertIn("remove_variable = te_pa_rl_stand", standing)
+        # on the month's own ballot: after the countdown, before the settlement, which is the frame's, unchanged
+        monthly = block(CORE_EFFECTS, "te_pa_monthly")
+        self.assertLess(monthly.index("te_pa_move_monthly = yes"), monthly.index("te_pa_relief_nominate_standing = yes"))
+        self.assertLess(monthly.index("te_pa_relief_nominate_standing = yes"), monthly.index("te_pa_move_settle = yes"))
+        self.assertEqual(callers("te_pa_relief_nominate_standing"), {"te_pa_monthly"})
+        # declared, it has done its work; the teardown and the clear drop it
+        self.assertRegex(block(RELIEF_EFFECTS, "te_pa_relief_monthly"),
+                         r"var:te_pa_move_kind \?= 4 \}\s*var:te_pa_move_firm \?= \{ te_pa_drop = \{ VAR = te_pa_rl_stand \} \}")
+        self.assertIn("remove_variable = te_pa_rl_stand", block(RELIEF_EFFECTS, "te_pa_relief_teardown"))
+        self.assertIn("te_pa_drop = { VAR = te_pa_rl_stand }", block(RELIEF_EFFECTS, "te_pa_relief_clear"))
 
     def test_every_answer_closes_the_record(self):
         for shape in ("grant", "stand", "refuse"):
@@ -285,6 +313,28 @@ class LineTest(unittest.TestCase):
         self.assertIn("banking_cycle_is_panic = yes", block(RELIEF_TRIGGERS, "te_pa_banking_panic"))
         for rel in (RELIEF_EFFECTS, RELIEF_EVENTS):
             self.assertNotIn("finance_cycle_value", text(rel))
+
+    def test_the_cap_does_not_clip_a_payment(self):
+        # Review C 5: the Funds cap is raised, for the accrual a payment lands for, by every payment since the last
+        # quarter's walk (the walk's own and a panic's two years), so the money reaches the firm's Funds as
+        # te_pa_relief_line_tt says.
+        cap = block("common/script_values/te_pa_core_values.txt", "te_pa_funds_cap")
+        self.assertIn("add = te_pa_rl_cap_raise_value", cap)
+        self.assertIn("max = te_pa_funds_cap", block("common/script_values/te_pa_core_values.txt",
+                                                     "te_pa_funds_after_quarter"))
+        credit = block(RELIEF_EFFECTS, "te_pa_relief_credit")
+        self.assertIn("change_variable = { name = te_pa_rl_cap_due add = var:te_pa_rl_credit }", credit)
+        quarter = block(RELIEF_EFFECTS, "te_pa_relief_firm_quarter")
+        self.assertLess(quarter.index("te_pa_drop = { VAR = te_pa_rl_cap_raise }"), quarter.index("te_pa_relief_settle"))
+        self.assertLess(quarter.index("te_pa_relief_settle"),
+                        quarter.index("set_variable = { name = te_pa_rl_cap_raise value = var:te_pa_rl_cap_due }"))
+        # the panic's payment goes through the same credit, so its quarter's accrual holds it too
+        self.assertIn("te_pa_relief_credit = yes", block(RELIEF_EFFECTS, "te_pa_relief_prepay"))
+        walk_ = block(CORE_EFFECTS, "te_pa_quarter")
+        self.assertLess(walk_.index("te_pa_relief_firm_quarter = yes"), walk_.index("te_pa_accrue = yes"))
+        clear = block(RELIEF_EFFECTS, "te_pa_relief_clear")
+        for var in ("te_pa_rl_cap_due", "te_pa_rl_cap_raise"):
+            self.assertIn(f"te_pa_drop = {{ VAR = {var} }}", clear)
 
     def test_the_lift_is_applied_only_from_the_state_pulse(self):
         self.assertEqual(callers("te_pa_gen_lift_apply"), {"te_pa_relief_state_monthly"})
@@ -416,6 +466,15 @@ class LedgerAndTeardownTest(unittest.TestCase):
         # the months the rule is off credit nothing
         self.assertLess(teardown.index("te_pa_relief_settle = yes"),
                         teardown.index("set_variable = { name = te_pa_rl_weekly value = 0 }"))
+
+    def test_the_teardown_drops_the_events_figures(self):
+        # Review C 8: the events' staged figures go; the swing and the types' multipliers stay, said in § The Rule.
+        teardown = block(RELIEF_EFFECTS, "te_pa_relief_teardown")
+        for var in ("te_pa_rl_ev_cost", "te_pa_rl_ev_bold", "te_pa_rl_terms_firm"):
+            self.assertIn(f"te_pa_drop = {{ VAR = {var} }}", teardown)
+        rule = text("docs/systems/mod_systems/private_actors.md").split("## The Rule", 1)[1]
+        for var in ("te_pa_bold_swing", "te_pa_rm_<type>"):
+            self.assertIn(var, rule)
 
     def test_the_clear_settles_and_takes_its_own(self):
         clear = block(RELIEF_EFFECTS, "te_pa_relief_clear")

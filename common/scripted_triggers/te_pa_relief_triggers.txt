@@ -58,12 +58,20 @@ te_pa_relief_shields = {
 # The petition for relief (§ 11.2), kind relief (code 4) on the declared-move frame
 # ---------------------------------------------------------------------------
 
-# Kind relief, at its turn (goal Survival, te_pa_act_survival): its Survival score has been te_pa_relief_score or
-# more at te_pa_relief_turns turns running (this one included), it is large enough to matter (te_pa_relief_large_share
-# of the country's building levels, or Favored), no relief line runs, its wait is over (five years after a Rescue or
-# a Stand aside, ten after a Let it fail), and private ownership stands.
+# Kind relief, at its turn (goal Survival, te_pa_act_survival) or renominated standing (te_pa_relief_nominate_standing):
+# the slot is open and it would ask (te_pa_relief_wants).
 te_pa_can_declare_relief = {
 	te_pa_move_open = yes
+	te_pa_relief_wants = yes
+}
+
+# It would petition for relief, slot or no slot (§ 11.2): its goal is Survival, its Survival score has been
+# te_pa_relief_score or more at te_pa_relief_turns turns running (this one included), it is large enough to matter
+# (te_pa_relief_large_share of the country's building levels, or Favored), no relief line runs, its wait is over (five
+# years after a Rescue or a Stand aside, ten after a Let it fail), and private ownership stands. Its standing
+# nomination (te_pa_rl_stand, § 11.3) lasts as long as this holds.
+te_pa_relief_wants = {
+	var:te_pa_goal ?= 8
 	has_variable = te_pa_surv_turns
 	var:te_pa_surv_turns >= te_pa_relief_turns
 	OR = {
@@ -86,10 +94,13 @@ te_pa_relief_asks_tariff = {
 
 # Country scope, the move's answer (scope:te_pa_home, its record open: te_pa_relief_monthly opened it as Task 5b's
 # petitions open theirs). The petition asked for a tariff, and it can still be set: Task 5b's te_pa_pt_tariff_takeable
-# (the Tax Code's customs option off, its own market, a trade policy that lets it collect, no treaty barring it).
+# (the Tax Code's customs option off, its own market, a trade policy that lets it collect, no treaty barring it), and
+# the level is not there already (te_pa_pt_tariff_met, where Task 5b's Take it up sets nothing): a failing firm whose
+# tariff came during the countdown is rescued with the line instead.
 te_pa_relief_tariff_takeable = {
 	var:te_pa_pt_ask ?= 2
 	te_pa_pt_tariff_takeable = yes
+	te_pa_pt_tariff_met = no
 }
 
 # State scope, a seat (scope:te_pa_rl_lift_firm the firm): the lift the state holds is this firm's (its type's

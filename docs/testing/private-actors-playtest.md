@@ -259,7 +259,9 @@ python3 scripts/analysis/ai_probe_report.py report <run folder>/fixture_debug.lo
     When the enactment ends, every firm that spent on the winning side gains 5 Connections and every one on the losing
     side loses 5 (read `te_pa_conn` before and after), the ledger has "<firm> led the winning side on <law>" and its
     losing twin, and the section reads "No law the firms take sides on is being enacted." The settlement happens once:
-    the Connections move once, not again at the next quarter.
+    the Connections move once, not again at the next quarter. A side's sums, its three largest and the settlement's
+    lines count only money given openly: a firm that gave in secret (item 51) is in none of them, nor in its row's
+    "Campaign Money", until its money is exposed (item 52).
 46. **Stall, widened.** A firm seeking A Friendly Law and against the law being enacted spends 20 Connections for a
     setback ("<firm> stalls <law> with a setback"), at most once a year; a second firm against it does not stall the same
     law within the year. The law never fails from the stall alone.
@@ -279,13 +281,16 @@ python3 scripts/analysis/ai_probe_report.py report <run folder>/fixture_debug.lo
     Governance. With no more money it fades over about three years and goes. Say whether the political strength moves
     enough to see in the politics panel.
 51. **The Electoral Finance laws.** Under Unregulated Donations all money is open. Under Donation Limits a large
-    firm's spend past 1% of the country's yearly investment-pool income goes in secret ("Author unknown: a firm gives …")
-    if its executive is bold, and the Politics section shows "Secret money: <sum>, author unknown". Under Publicly
-    Funded Elections only bold firms spend, all in secret, at half effect. Under No Campaign Finance Laws it is
-    patronage only.
+    firm's money past 1% of the country's yearly investment-pool income in a year (its goal's campaign, its side spend
+    and its backing together, counted from its last turn: `te_pa_cm_open_year`) goes in secret ("Author unknown: a
+    firm gives …") if its executive is bold, and the Politics section shows "Secret money: <sum>, author unknown". Under
+    Publicly Funded Elections only bold firms spend, all in secret, at half effect: no firm's name, row or side sum
+    shows any of it. Under No Campaign Finance Laws it is patronage only.
 52. **Secret money exposed.** Over a decade some secret money is exposed ("<firm> is exposed as the author of …"): its
-    earlier secret lines get its name, it loses 10 Standing (15 and 10 Connections under Publicly Funded Elections),
-    and the group's patronage falls at the next quarter. An Inquiry makes it likelier.
+    earlier secret lines get its name, its row's "Campaign Money" and its side's sum and ranking take the secret part
+    in, it loses 10 Standing (15 and 10 Connections under Publicly Funded Elections), its foundation loses 20, and the
+    patronage of each group its secret money went to falls at the next quarter (a firm that switched groups between
+    years: both fall). An Inquiry makes it likelier.
 53. **The wager.** After an election, a month on, the firms that backed a party now in government gain 10
     Connections and the others lose 5; a firm that patronized a group out of government gains 10 when the group
     enters government. The Politics rows' hover says which groups are in government.
@@ -305,7 +310,9 @@ python3 scripts/analysis/ai_probe_report.py report <run folder>/fixture_debug.lo
     raises its pressure) stall it and put money against it, and against the phaseout the others put in half.
 58. **Rules off with politics.** As the rules-off list's Private Actors section says: every "Patronage from Firms"
     modifier leaves the country within a month, and the Politics section's rows go; switched back on, the modifiers
-    return at the next quarter from the totals kept.
+    return at the next quarter from the totals kept. Switched off during an election campaign and on again a year
+    later, the next campaign's party rows start from nothing, its notice can post, and no firm's wager on the old
+    campaign is settled against it.
 59. **Tariffs read.** In a protectionist country, read `te_pa_g_in1_tariff` and `te_pa_g_out_tariff` on a few firms
     after their turns: each matches the import tariff level on the good in the market panel (Low Tariffs 1, High 2,
     Maximum 3, subventions negative; 0 where the good has no level in the capital). Under Free Trade the levels may
@@ -330,13 +337,16 @@ python3 scripts/analysis/ai_probe_report.py report <run folder>/fixture_debug.lo
     ("<firm> spends 10 Connections against the petition of <firm>"), and those for it likewise; the Politics section
     lists each side's sum, count and three largest. Read `te_pa_conn` before and after on one of them.
 66. **The end event.** Six months on, `te_pa.4` names the law or the good and the level; Take it up and Refuse list each
-    side's firms and what each spent; Refuse's hover says how many firms gain 5 Connections. **Check that the
+    side's firms and what each spent; Refuse's hover says how many firms gain 5 Connections (counted in the event's
+    immediate, `te_pa_pt_n_other`: check it matches the firms against). **Check that the
     description's law, good and level names render** (nested custom localization on the country) and that the
     tooltips' firm names resolve.
 67. **Take it up, a tariff.** The tariff moves at once in the market panel (the `tariff_from_script` line), and the
     firm's detail reads "The government's pledge: <level> on imports of <good> for 60 more months". Lower it by hand:
     at the next month the pledge breaks ("… break its pledge on the import tariff on <good>, which counts as a
-    refusal"), the firm's Grievance rises by 1 and its Connections fall by 10, and a notice says so.
+    refusal"), the firm's Grievance rises by 1 and its Connections fall by 10, and a notice says so. Raise the tariff
+    past the ask by hand during the countdown: Take it up's hover says it is already met, and the answer leaves it
+    where it is, with no pledge.
 68. **Take it up, a law.** The detail reads "… to begin enacting <law> within 24 months"; six months before the
     deadline a notice reminds us. Begin enacting it: the next month "… keep its pledge on <law>", and the firm speeds
     it at no cost ("… speeds <law> at no cost, on the government's pledge"), once a year while it is enacted. Let a
@@ -384,7 +394,9 @@ python3 scripts/analysis/ai_probe_report.py report <run folder>/fixture_debug.lo
     are caught: both ledgers name the firm ("is exposed stealing research on …", "<firm> of <country> is exposed …"),
     the thief loses 15 Standing (its press discredited, its foundation tainted), the two countries' relations fall by
     5, and the victim's firm of that sector with a laboratory logs "has its laboratory robbed of 10 strength". Strict IP
-    Protection on the victim's side makes it likelier, No IP Protection less likely.
+    Protection on the victim's side makes it likelier, No IP Protection less likely. A laboratory of 10 or less robbed
+    so logs "no longer keeps a laboratory" straight after, its "<company> Laboratory" modifier goes at once, and its
+    firm founds no new one for five years.
 80. **The gate.** A firm with no gap (every technology of its sector held) and no laboratory never takes A Technical
     Lead and never reaches the research rules; a firm with a laboratory and no gap keeps its laboratory but has no
     research to fund.
@@ -393,16 +405,18 @@ python3 scripts/analysis/ai_probe_report.py report <run folder>/fixture_debug.lo
     kept.
 82. **A laboratory's end.** Stop a laboratory's upkeep (set the firm's `te_pa_funds` to 0 with the console): it decays
     5 a year and at 0 logs "no longer keeps a laboratory", and its modifier goes at that quarter. A seat state ceded
-    away ends it at the next quarter.
+    away ends it at the next quarter. A firm that is retrenching (Survival, § Relief) founds no laboratory.
 
 ### The workforce (Task 6)
 
 83. **The Labour Associations laws.** In an 1836 country with a firm seeking Labor Peace (its seat in turmoil: set
-    `te_pa_p_labor` high by raising the seat's radicals with the console), read which answer it takes at its turn under
-    each law. Guild System, Combination Acts and Anti-Strike Laws: strikebreaking open and at half cost ("<firm> hires
-    men to break its workers' strike in <state>"). Right to Associate: the line reads "Author unknown: a firm hires men
-    …". Corporatized Unions and Factory Councils: never strikebreaking, and under Corporatized Unions `te_pa_p_labor`
-    is half what it was under Right to Associate. Say whether those readings of the laws feel right.
+    `te_pa_p_labor` high by raising the seat's radicals with the console), read which answer it takes at its turn
+    under each law. Guild System, Combination Acts and Anti-Strike Laws: strikebreaking open and at half cost ("<firm>
+    hires men to break its workers' strike in <state>"). Right to Associate: the line reads "Author unknown: a firm
+    hires men …", and no town follows it that turn: no "builds a harsh company town" or "makes its company town harsh"
+    line, no "<company> Company Town (Harsh)" on the seat, no town chip on the row (item 89). Corporatized Unions and
+    Factory Councils: never strikebreaking, and under Corporatized Unions `te_pa_p_labor` is half what it was under
+    Right to Associate. Say whether those readings of the laws feel right.
 84. **Paternalism.** A firm whose executive is reforming, humanitarian or religious (`te_pa_patern` above 0) pays for
     welfare ("pays £… for its workers' welfare in <state>"); a market-liberal or authoritarian one (`te_pa_patern`
     below 0) breaks strikes where the law allows. A firm short of welfare's funds breaks strikes instead.
@@ -412,8 +426,9 @@ python3 scripts/analysis/ai_probe_report.py report <run folder>/fixture_debug.lo
     of the full figures: −2.5% radicals and loyalists from SoL change, +1% migration pull).
 86. **Strikebreaking's yield.** After a strikebreaking turn: Standing −5; within a month the seat carries
     "Strikebreakers" (radicals from political movements −25%) for a year and then loses it; the seat holds a harsh
-    town ("<company> Company Town (Harsh)", its building types' throughput there +1% at strength 10). A state that
-    already carries vanilla's Strike Suppression shows no Strikebreakers while it does.
+    town ("<company> Company Town (Harsh)", its building types' throughput there +1% at strength 10), in the open
+    only: under Right to Associate the town comes once the strikebreaking is exposed (item 89). A state that already
+    carries vanilla's Strike Suppression shows no Strikebreakers while it does.
 87. **The harsh town's throughput (probe 12).** Read `state_throughput_reach` in `debug.log`. Then, on the town's state,
     compare a building of the firm's type there with the same type's building in another state: the throughput
     breakdown shows the town's line in the first only.
@@ -422,9 +437,10 @@ python3 scripts/analysis/ai_probe_report.py report <run folder>/fixture_debug.lo
     halved. Favor the firm first: the Trade Unions then show "Blood at a Favored Firm’s Gates" (−2 approval).
 89. **Secret strikebreaking exposed.** Under Right to Associate, a secret strikebreaking is exposed at a few percent a
     year (more with an Inquiry or a rival's press): its earlier line gets the firm's name, "is exposed as having hired
-    men …", Standing −25 in all (15 and 10), and about half the time "is taken to court over the men it hired": the
-    row shows "In court", and twelve months on a notification with the verdict (lost: no strikebreaking for ten years,
-    a harsh town broken).
+    men …", the harsh town it owed then follows under the firm's name (founded, or its mild town turned harsh, and
+    halved if the exposure came from bloodshed), Standing −25 in all (15 and 10), and about half the time "is taken to
+    court over the men it hired": the row shows "In court", and twelve months on a notification with the verdict
+    (lost: no strikebreaking for ten years, a harsh town broken).
 90. **The town grows and turns.** A firm paying its town's upkeep sees it grow about 5 a year (more in a year it also
     pays welfare or breaks a strike); set its `te_pa_funds` to 0 and it decays 5 a year. A harsh town under Worker
     Protections or Right to Associate never passes 40. Five welfare turns turn a harsh town mild ("makes its company
@@ -441,16 +457,23 @@ python3 scripts/analysis/ai_probe_report.py report <run folder>/fixture_debug.lo
     would have done.
 94. **Break the Town.** Only on a harsh town: "has its company town broken up by the government", its modifier gone
     from the state at the next month, the firm's Grievance +1, and the cost by Standing (as Bring Suit's).
-95. **An AI government's labor actions.** Over a decade, in AI countries whose firms' seats are in turmoil (turmoil and
-    radicals averaging 0.3), find ledger lines of troops sent (Industrialists governing without the Trade Unions), an
-    arbitration, or a town broken (the Trade Unions governing).
+95. **An AI government's labor actions.** Over a decade, in AI countries whose firms' seats are in turmoil (turmoil
+    and radicals averaging 0.3), find ledger lines of troops sent (Industrialists governing without the Trade Unions),
+    an arbitration, or a town broken (the Trade Unions governing). A firm no action fits (a harsh town and an
+    arbitration still holding, the Trade Unions out of government and its seat already struck) is passed over the same
+    quarter: the action goes to the next firm in turmoil, not to nobody until that firm's next turn.
 96. **The petition for a labor law.** A firm seeking Labor Peace at 70 or more with 40 Connections petitions for the
     labor law it could move to that favors it most (`te_pa_g_labor_best_law`): the row's move line, the Politics
     section ("asks for the enactment of <law>, a labor law") and `te_pa.4`'s labor text name it; the other firms spend
     for and against as for any law.
 97. **The Strike entry (probe 15).** In a country where vanilla's Strike entry is active, read `strike_read`. With the
     timer readable, a firm's strikebreaking moves the entry's bar 3 months toward the general strike and its welfare 3
-    months back (`strike_timer_var` before and after the turn); no second strike entry or strike modifier appears.
+    months back (`strike_timer_var` before and after the turn); no second strike entry or strike modifier appears. In
+    a general strike already under way (the bar full and the timer past 60, its status the general strike), a
+    strikebreaking takes the timer 3 further and never back to 60, and welfare takes exactly 3 off. Open (unread
+    offline: vanilla's strike events are not in the snapshot): do strike.3 and strike.5-9 read the timer past 60? Note
+    `strike_timer_var` before and after a firm's turn in such a strike and whether the events that follow change; if a
+    timer past 60 does something they don't expect, hold the harden at the timer as it stands once it reaches 60.
 98. **Automation Policy.** A firm in an automatable sector that has sought Labor Peace five turns running
     (`te_pa_labor_years` 5) reads `te_pa_gen_stance_law_unrestricted_automation` 2, not 1.
 99. **Rules off with the workforce.** As the rules-off list's Private Actors section says: every "<company> Company
@@ -465,16 +488,23 @@ python3 scripts/analysis/ai_probe_report.py report <run folder>/fixture_debug.lo
     that turn (or its foundation, or its laboratory, the first of those it holds), and one more of them each quarter
     in that order; its detail shows "Retrenching: …". Each unpaid holding decays at its own rate (read `te_pa_press`,
     `te_pa_found`, `te_pa_lab` a year on). When Survival is no longer its goal it logs "pays for its holdings again",
-    and the holdings above 0 grow back. A retrenching firm founds no press and endows no foundation.
+    and the holdings above 0 grow back. A retrenching firm founds no press, endows no foundation and founds no
+    laboratory.
 102. **The petition.** A firm with Survival 80 or more at two turns running (`te_pa_surv_turns` 2) and 5% of the
     country's building levels, or Favored, declares a petition for relief: the alert, the row's move line ("a relief
-    line from the treasury" or "a tariff to save it") and the ledger's "petitions the government for …".
+    line from the treasury" or "a tariff to save it") and the ledger's "petitions the government for …". The Politics
+    section's "The Petition" reads "<firm> asks for a relief line from the treasury" (or the tariff), its hover is "A
+    Petition for Relief", and it shows no For and Against.
 103. **The largest goes first.** In a slump with several failing firms, the largest (by its share of the country's
-    building levels) declares first, and before any other petition that month; the rest wait the twelve months.
+    building levels) declares first, and before any other petition that month; the rest wait the twelve months. Across
+    months too: a larger failing firm whose turn falls after a smaller one's, or that found the slot closed at its
+    turn, still declares first when the slot opens (it stands nominated, `te_pa_rl_stand` on the firm, renominated
+    each month the slot is open), and its standing goes once it declares or stops asking.
 104. **The tariff ask.** Where the market imports the firm's output and the country owns its market (no Tax Code
     customs option, a trade policy that lets a tariff collect), the petition asks for a tariff on its output one level
     up; `te_pa.100`'s description names the good and the level, and Rescue sets it the way Task 5b's petitions do
-    (its five-year pledge, item 59 on). Under the Tax Code's customs option it asks for a line instead.
+    (its five-year pledge, item 59 on). Under the Tax Code's customs option it asks for a line instead. A tariff raised
+    to the ask during the countdown: Rescue grants the line instead.
 105. **The event.** `te_pa.100` shows the firm, what it asks, the line's cost a year (or the tariff), and, in a banking
     panic, the two years at once; its picture is vanilla's closed factory. Its four options read as the frame's; the
     default answers as the posture has it.
@@ -484,8 +514,11 @@ python3 scripts/analysis/ai_probe_report.py report <run folder>/fixture_debug.lo
     building levels as a share of GDP a year, never more than 0.5% of GDP a year (a firm with 5% of the levels: 1% of
     GDP asked, so 0.5%). The `relief_line_cost` self-check reads it.
 107. **The money reaches the firm.** Each quarter the firm's Funds and the investment pool both rise by what the
-    treasury paid since the last quarter (read `te_pa_funds`, `te_pa_rl_paid` and the pool's figure); Funds past the
-    claim's cap shrink to it at the accrual, and the pool keeps the rest. The firm stops retrenching at the Rescue.
+    treasury paid since the last quarter (read `te_pa_funds`, `te_pa_rl_paid` and the pool's figure); the accrual a
+    payment lands for holds it above the claim's cap (`te_pa_rl_cap_raise` on the firm, the payments since the last
+    quarter, a panic's two years included), so a firm at its cap still shows the payment in its Funds; at the accrual
+    after, what it holds past its cap shrinks to it, and the pool keeps the rest. The firm stops retrenching at the
+    Rescue.
 108. **The lift at the seat.** From the month after a Rescue the seat state shows "<company> Relief Works": its
     building types run at +10% throughput there and nowhere else. Whether a state modifier reaches only that state's
     buildings of the type is probe 12, Task 6's `state_throughput_reach` self-check; if it doesn't, the line pays funds

@@ -12,7 +12,11 @@ What is pinned here:
 - Labor Peace's verbs sit in its list in order, the petition's ask 5 maps to a labor law in the table, and the
   Automation Policy tie is one line in the stance;
 - the Strike entry is read and moved, never run beside: no strike modifier and no journal entry is added;
-- the state's three labor actions have their scripted GUIs, costs and buttons; bloodshed is the firm's alone;
+- the state's three labor actions have their scripted GUIs, costs and buttons; bloodshed is the firm's alone; an AI
+  government's target reads exactly the triggers its branches act on, and its quarter's flag is set only by a branch
+  that acts;
+- a secret strikebreaking founds and hardens no town until it is exposed (no line, modifier or row names its firm);
+- the Strike entry's timer: a harden never lowers it, an ease takes exactly its months off, floored at 0;
 - the ledger codes sit in Task 6's block, 60-79, with loc, and the self-checks have their play-test rows.
 
 Run: .venv/bin/python -m pytest test_private_actors_workforce.py -q
@@ -356,6 +360,34 @@ class VerbTest(unittest.TestCase):
             self.assertIn(line, expose)
         self.assertIn("te_pa_ledger_verb_of_sb", parse(WF_TRIGGERS))
 
+    def test_a_secret_strikebreaking_builds_no_town_until_exposed(self):
+        # Review C 1: the town's lines (65, 66), its modifier and the row's chip all name the firm, so a secret
+        # strikebreaking only owes its town, and the exposure (or the next one in the open) pays it.
+        do = block(WF_EFFECTS, "te_pa_do_strikebreak")
+        secret = do[do.index("te_pa_sb_secret_law = yes"):do.index("else = {")]
+        opened = do[do.index("else = {"):do.index("te_pa_strike_harden = yes")]
+        self.assertIn("VERB = 61 KNOWN = 0", secret)
+        self.assertIn("set_variable = { name = te_pa_sb_town_owed value = 1 }", secret)
+        self.assertNotIn("te_pa_town_from_strikebreak", secret)
+        self.assertIn("VERB = 61 KNOWN = 1", opened)
+        self.assertIn("te_pa_town_from_strikebreak = yes", opened)
+        self.assertEqual(do.count("te_pa_town_from_strikebreak = yes"), 1)
+        # the exposure builds the owed town, after the line that names the firm
+        expose = block(WF_EFFECTS, "te_pa_expose_sb")
+        self.assertRegex(expose, r"limit = \{ has_variable = te_pa_sb_town_owed \}\s*te_pa_town_from_strikebreak = yes")
+        self.assertLess(expose.index("VERB = 63"), expose.index("te_pa_town_from_strikebreak = yes"))
+        self.assertEqual(callers("te_pa_town_from_strikebreak"), {"te_pa_do_strikebreak", "te_pa_expose_sb"})
+        # whichever comes first pays the debt, and the town's lines are always in the open
+        town = block(WF_EFFECTS, "te_pa_town_from_strikebreak")
+        self.assertLess(town.index("te_pa_drop = { VAR = te_pa_sb_town_owed }"), town.index("if = {"))
+        self.assertNotIn("KNOWN = 0", block(WF_EFFECTS, "te_pa_town_found"))
+        # bloodshed exposes before it halves a harsh town, so the town a secret one owed is halved as an open one's
+        blood = block(WF_EFFECTS, "te_pa_bloodshed")
+        self.assertLess(blood.index("te_pa_expose_sb = yes"), blood.index("te_pa_town_after_bloodshed"))
+        # a forgotten secret owes nothing, and the clear drops the debt
+        self.assertIn("te_pa_sb_secret_open = no", block(WF_EFFECTS, "te_pa_workforce_turn"))
+        self.assertIn("te_pa_drop = { VAR = te_pa_sb_town_owed }", block(WF_EFFECTS, "te_pa_workforce_clear"))
+
     def test_a_labor_case_has_its_own_verdict(self):
         monthly = block("common/scripted_effects/te_pa_actions_effects.txt", "te_pa_case_monthly")
         self.assertLess(monthly.index("te_pa_labor_case_verdict = yes"), monthly.index("te_pa_case_verdict = yes"))
@@ -434,6 +466,21 @@ class StrikeEntryTest(unittest.TestCase):
         values = parse(WF_VALUES)
         self.assertEqual(float(values["te_pa_strike_goal"][1]), 60)
 
+    def test_a_harden_never_lowers_the_timer(self):
+        # Review C 3: the entry adds 1 a month and completes on its own trigger, so a general strike under way carries
+        # a timer past 60; a harden holds it to 60 only below 60, and an ease has no cap above.
+        harder = block(WF_VALUES, "te_pa_strike_timer_harder")
+        self.assertRegex(harder, r"if = \{\s*limit = \{ te_pa_strike_timer_now < te_pa_strike_goal \}\s*"
+                                 r"max = te_pa_strike_goal\s*\}")
+        self.assertEqual(harder.count("max ="), 1)
+        self.assertIn("add = te_pa_strike_months", harder)
+        easier = block(WF_VALUES, "te_pa_strike_timer_easier")
+        self.assertNotIn("max", easier)
+        self.assertIn("subtract = te_pa_strike_months", easier)
+        self.assertIn("min = 0", easier)
+        playtest = (ROOT / PLAYTEST).read_text(encoding="utf-8")
+        self.assertIn("timer past 60", playtest)
+
     def test_no_second_strike(self):
         vanilla_strike = ("industrial_strike_modifier", "mining_strike_modifier", "railway_strike_modifier",
                           "strike_suppression")
@@ -474,6 +521,23 @@ class ActionsTest(unittest.TestCase):
             self.assertIn(call, ai)
         self.assertIn("te_pa_wf_ai_quarter = yes", block("common/scripted_effects/te_pa_core_effects.txt",
                                                          "te_pa_quarter"))
+
+    def test_the_ai_target_is_its_branches(self):
+        # Review C 6: a firm the target picks must be one a branch acts on, and only an acting branch spends the
+        # quarter, so a firm no branch takes can't stall the rest.
+        branches = ["te_pa_wf_ai_breaks", "te_pa_wf_ai_troops", "te_pa_wf_ai_arbitrates"]
+        triggers = parse(WF_TRIGGERS)
+        target = dict(items(triggers["te_pa_wf_ai_target"][1]))
+        self.assertEqual([k for k, _ in items(target["OR"])], branches)
+        body = block(WF_EFFECTS, "te_pa_wf_ai_quarter")
+        chain = body[body.index("scope:te_pa_home = {"):]
+        found = re.findall(r"scope:te_pa_act_firm = \{ (te_pa_wf_ai_\w+) = yes \} \}\s*"
+                           r"set_variable = \{ name = te_pa_wf_ai_done value = 1 \}", chain)
+        self.assertEqual(found, branches)
+        self.assertEqual(body.count("name = te_pa_wf_ai_done value = 1"), 3)
+        self.assertIn("te_pa_holds_harsh_town = yes", block(WF_TRIGGERS, "te_pa_wf_ai_breaks"))
+        self.assertIn("te_pa_sa_can_troops = yes", block(WF_TRIGGERS, "te_pa_wf_ai_troops"))
+        self.assertIn("te_pa_sa_can_arbitrate = yes", block(WF_TRIGGERS, "te_pa_wf_ai_arbitrates"))
 
 
 class LedgerAndChecksTest(unittest.TestCase):

@@ -1512,7 +1512,10 @@ types te_pa_widget_types
 			### country's record, te_pa_pt_*, from the month it is declared to
 			### its answer): who asks for what, when it is answered, and what
 			### the firms for and against it have spent, the three largest on
-			### each side, as the law's sides above.
+			### each side, as the law's sides above. A petition for relief
+			### (Task 8, kind 4, te_pa_pol_pt_relief) opens the same record:
+			### it has its own hover and no sides, since no firm spends on it
+			### and no AI weighs them.
 			flowcontainer = {
 				visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_pol_has_pt'), '(CFixedPoint)0' )]"
 				direction = vertical
@@ -1525,7 +1528,13 @@ types te_pa_widget_types
 					}
 				}
 				te_pa_line = {
+					visible = "[Not( GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_pol_pt_relief'), '(CFixedPoint)0' ) )]"
 					tooltip = "te_pa_pol_pt_tt"
+					text = "te_pa_pol_pt"
+				}
+				te_pa_line = {
+					visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_pol_pt_relief'), '(CFixedPoint)0' )]"
+					tooltip = "te_pa_pol_pt_relief_tt"
 					text = "te_pa_pol_pt"
 				}
 				te_pa_line = {
@@ -1533,6 +1542,7 @@ types te_pa_widget_types
 					text = "te_pa_pol_pt_months"
 				}
 				flowcontainer = {
+					visible = "[Not( GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_pol_pt_relief'), '(CFixedPoint)0' ) )]"
 					direction = horizontal
 					spacing = 8
 

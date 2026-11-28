@@ -244,6 +244,8 @@ te_pa_funds_quarter = {
 te_pa_funds_cap = {
 	value = te_pa_funds_year
 	multiply = te_pa_funds_cap_years
+	# Task 8: a relief line's payments raise it for the accrual they land for (te_pa_relief_values.txt).
+	add = te_pa_rl_cap_raise_value
 }
 
 # The record's funds after a quarter's accrual, held to the cap (a claim above five years at today's rate shrinks

@@ -1610,7 +1610,8 @@ te_pa_row_pledge = {
 	}
 }
 
-# Task 5b: the country's petition for a law or a tariff (te_pa_pt_ask), for the Politics section.
+# Task 5b: the country's petition for a law or a tariff (te_pa_pt_ask), for the Politics section; Task 8's petition
+# for relief, whose record is the same, too.
 te_pa_pol_pt_ask_text = {
 	type = country
 	random_valid = no
@@ -1633,6 +1634,11 @@ te_pa_pol_pt_ask_text = {
 	text = {
 		trigger = { var:te_pa_pt_ask ?= 5 }
 		localization_key = te_pa_pol_pt_ask_labor
+	}
+	# Task 8: a petition for relief opens the record too (kind 4): ask 6, a relief line; its tariff ask is 2's text.
+	text = {
+		trigger = { var:te_pa_pt_ask ?= 6 }
+		localization_key = te_pa_pol_pt_ask_relief
 	}
 	text = {
 		localization_key = te_pa_pol_pt_ask_unknown
