@@ -364,4 +364,11 @@ colors = {
 	te_jmap_grid_send = hsv360 { 208 72 82 }
 	te_jmap_grid_receive = hsv360 { 28 84 94 }
 	te_jmap_grid_idle = hsv360 { 46 22 82 }
+	# Concessions (92, Private Actors): the viewer's firms' concessions abroad blue, foreign firms' in the viewer's
+	# states vermilion (the pair colorblind viewers tell apart), other countries' a muted violet, and at home a state
+	# with a firm's seat, company town, laboratory or foundation a sage green.
+	te_jmap_pa_ours = hsv360 { 208 72 82 }
+	te_jmap_pa_foreign = hsv360 { 18 84 90 }
+	te_jmap_pa_other = hsv360 { 270 26 70 }
+	te_jmap_pa_home = hsv360 { 120 28 72 }
 }

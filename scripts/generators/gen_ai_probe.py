@@ -47,7 +47,10 @@ WHAT THE LOG HOLDS (every line starts `TE_AIP `; `scripts/analysis/ai_probe_repo
   E <event> <TAG> <id> <k> ... a decision as it happens: a law enactment started, passed, failed or ended, a
                                default and its end, a diplomatic play. From version 2 a law's end says how it ended
                                (`how`: ai_probe_key.json, law_end_how) and a play gives its type and both sides'
-                               ranks.
+                               ranks. From version 7, with Private Actors' rule on: a firm's declared move
+                               (pa_declare: its kind and the firm's goal), its answer (pa_answer: verb 31 granted,
+                               32 stood aside, 33 refused; its kind; why, 1 for the posture's default) and the state's
+                               action against a firm (pa_state: its ledger code).
   W <k> y=<year> ...           from version 2, once a year (the month the probe armed in, and every twelfth after):
                                the world outside the AI countries, which no snapshot covers (decentralized nations
                                and the states they hold). Version 2 counted them with `every_country`, which does
@@ -78,6 +81,16 @@ Version 6 (#2090) takes out the army census: a combat unit holds no variables (i
 read v=0 in the first game it ran in, 2026-11-26: "This scope doesn't support variables"), so the battalions could not
 be marked and every u_* field read 0. Its six fields leave the end of P2 (RETIRED_TAIL), with the canary, the
 battalion's type index and the marks; the net change in irregulars (report table 4b) still reads from the R line.
+Version 7 (2026-11-28, Private Actors' phase 7: spec § 17) counts the firms' goals and moves. With
+te_private_actors_rule on, each report adds Z1 (the country's firms by goal, by condition, those awaiting their first
+turn, and those whose Survival pressure passes 80) and Z2 (the Private Actors ledger's lines since the last report,
+by tier: routine, opportunistic, threshold, declared, answer, the state's actions, outcomes, goal changes, postures
+and the record's own; the lines of a code the table lacks; the secret ones). Both are keyed lines under `pa_lines`
+in the key, not `lines`, since a game with the rule off never prints them. Each declared move, its answer and each
+of the state's actions also log an E line as they happen (pa_declare, pa_answer, pa_state). The counts come from
+the ledger's one writer, te_pa_ledger_add (te_pa_ledger_effects.txt, hand-written), which calls te_aip_pa_ledger
+behind the probe's latch: that one call is the probe's only line in Private Actors' files, and goes with the probe.
+PA_LEDGER maps every ledger code to its tier; the W line gains the rule's setting (`r_pa`).
 Every figure in an S line comes through a script value (`[THIS.ScriptValue('x')|n]`), the one accessor form the
 mod has always seen print (docs/guides/scripting_best_practices.md, `debug_log` Loc-String Templating Limitations).
 
@@ -104,7 +117,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 
-VERSION = 6
+VERSION = 7
 PREFIX = "te_aip_"
 FIELDS_PER_LINE = 15
 POSITIONAL_PER_LINE = 22
@@ -124,6 +137,7 @@ LINES_ADDED = {
     4: ["H2", "P1", "P2"],
     5: [],          # version 5 added fields to C2 (the rate the purchase reads, and the AI construction pass) and B2
     6: [],          # version 6 took the army census's six fields off the end of P2 (RETIRED_TAIL)
+    7: [],          # version 7's Private Actors lines are printed only with that rule on: PA_LINES, not `lines`
 }
 
 VALUES_FILE = "common/script_values/te_ai_probe_values.txt"
@@ -350,6 +364,8 @@ RULES = [
         "te_small_economy_construction_standard", "te_small_economy_construction_enabled"]),
     ("r_bank", "banking_system_rule", ["banking_system_enabled", "banking_system_simplified",
                                        "banking_system_disabled"]),
+    # Version 7: Private Actors, whose lines (PA_LINES) print only with its rule on.
+    ("r_pa", "te_private_actors_rule", ["te_private_actors_disabled", "te_private_actors_enabled"]),
 ]
 # The tests of the settings read through a system's triggers, in RULES's order (common/scripted_triggers/
 # te_construction_cost_triggers.txt, banking_policy_triggers.txt, te_monetary_triggers.txt). The others are
@@ -358,11 +374,198 @@ RULE_TESTS = {
     "r_small": ["te_small_economy_construction_on = no", "te_small_economy_construction_mild_on = yes",
                 "te_small_economy_construction_standard_on = yes", "te_small_economy_construction_strong_on = yes"],
     "r_bank": ["te_mon_full_system = yes", "te_banking_system_on = yes", "te_banking_system_on = no"],
+    # The rule's one reader (te_pa_rule_triggers.txt): test_private_actors.py fails on a has_game_rule for it anywhere
+    # else.
+    "r_pa": ["te_pa_on = no", "te_pa_on = yes"],
 }
 
 
 def rule_tests(name: str, settings: list[str]) -> list[str]:
     return RULE_TESTS.get(name) or [f"has_game_rule = {setting}" for setting in settings]
+
+
+# --- Version 7: Private Actors (docs/systems/mod_systems/private_actors.md; spec § 17 phase 7) ----------------------
+# With te_private_actors_rule on, each AI country's report adds two lines (PA_LINES): its firms by goal and by
+# condition (Z1), and what they did since its last report, by tier (Z2). A declared move, its answer and each of the
+# state's actions also log an E line as they happen (pa_declare, pa_answer, pa_state). The counts come from the
+# ledger: every line a firm's action writes passes through its one writer, te_pa_ledger_add
+# (te_pa_ledger_effects.txt), which calls te_aip_pa_ledger behind the probe's latch, so a played game pays one
+# global-variable test a line.
+#
+# The goal codes of the firm record (te_pa_goal; plan § Storage), 1-based; 0 is no goal yet.
+PA_GOALS = ["inputs", "market", "abroad", "law", "dominance", "labor", "tech", "survival"]
+# The condition (te_pa_cond): 1 prospering, 0 steady, -1 failing (§ 5.4).
+PA_CONDITIONS = [("prospering", 1), ("steady", 0), ("failing", -1)]
+# Survival's pressure passes this only when prosperity is low and falling (§ 5.2a): it interrupts, and does not linger.
+PA_SURVIVAL_LINE = 80
+# The declared moves' kinds (te_pa_move_code_<token>, te_pa_moves_values.txt), 1-based. Protection is Task 10's.
+PA_KINDS = ["charter", "suit", "law", "relief", "protection"]
+# The tiers a ledger line is counted under (§ 4.6's three, split as the report reads them), 1-based in the order the
+# report prints them: a firm's routine verb (on its turn, from its goal's list, or the Survival chain's retrenchment);
+# an opportunistic one, a holding founded when it can whatever its goal (a foundation endowed, a press or a laboratory
+# founded); a threshold crossed (§ 4.6's middle tier); a declared move, its answer (Grant, Stand aside, Refuse; the
+# frame's lines 31-33); the state's own action against a firm (the tab's State Actions, the AI's, and a charter
+# granted unasked); an outcome (an exposure, a verdict, a holding lost, a pledge kept or broken: what followed a move);
+# a change of goal; a posture set; the record's own events (an executive, a firm founded or dissolved).
+PA_TIERS = ["routine", "opportunistic", "threshold", "declared", "answer", "state", "outcome", "goal", "posture",
+            "chassis"]
+# Every ledger code, its tier and what its line says (te_pa_ledger_line, te_pa_custom_loc.txt). One table for the
+# script (te_aip_pa_tier_of, a chain of its ranges) and the reader (ai_probe_key.json, pa_ledger). A code it lacks
+# is counted as `unknown` (and `check` names it): add Tasks 9 and 10's (120-159) here when they land, and rerun the
+# generator. test_ai_probe.py holds the table to the ledger's custom loc, code by code.
+PA_LEDGER = {
+    # Task 2, the chassis (te_pa_ledger_effects.txt)
+    1: ("goal", "now seeks Cheaper Inputs"), 2: ("goal", "now seeks A Protected Market"),
+    3: ("goal", "now seeks Security Abroad"), 4: ("goal", "now seeks A Friendly Law"),
+    5: ("goal", "now seeks Dominance"), 6: ("goal", "now seeks Labor Peace"),
+    7: ("goal", "now seeks A Technical Lead"), 8: ("goal", "now seeks Survival"),
+    9: ("chassis", "has a new executive"),
+    10: ("threshold", "is failing"),
+    11: ("threshold", "controls 40% of its sector"),
+    12: ("chassis", "is established"),
+    13: ("chassis", "is dissolved"),
+    14: ("posture", "is Favored"), 15: ("posture", "is Tolerated"), 16: ("posture", "is Restrained"),
+    17: ("goal", "no longer presses for anything"),
+    18: ("outcome", "its petition lapses: the firm it named is dissolved"),
+    19: ("outcome", "its petition lapses after a mod update"),
+    # Task 4a, the trust and the foundation (te_pa_trust_effects.txt)
+    20: ("routine", "forms a cartel"),
+    21: ("threshold", "builds its cartel to a strength mark"),
+    22: ("outcome", "no longer holds a cartel"),
+    23: ("outcome", "is exposed as a cartel's author"),
+    24: ("outcome", "is exposed as having captured the regulator"),
+    25: ("routine", "captures the regulator"),
+    26: ("routine", "stalls a law"),
+    27: ("opportunistic", "endows a foundation"),
+    28: ("outcome", "no longer keeps a foundation"),
+    29: ("routine", "pays to expose a cartel"),
+    # Task 4b, declared moves (te_pa_moves_effects.txt) and the state's actions (te_pa_actions_effects.txt)
+    30: ("declared", "declares a petition"),
+    31: ("answer", "the state grants it"),
+    32: ("answer", "the state stands aside"),
+    33: ("answer", "the state refuses it"),
+    34: ("state", "is placed under inquiry"),
+    35: ("state", "is taken to court over its cartel"),
+    36: ("outcome", "loses its case over its cartel"),
+    37: ("outcome", "wins its case over its cartel"),
+    38: ("state", "is audited over the regulator"),
+    39: ("state", "has its cartel's rents levied"),
+    # Task 5, politics at home (te_pa_politics_effects.txt). 43 and 44 are both the goal's campaign verb and its money
+    # on its side of the law being enacted (te_pa_do_back_side, which te_pa_act runs after the goal's verb): one code
+    # for both, so the probe counts them routine.
+    40: ("routine", "speeds a law"),
+    41: ("outcome", "led the winning side on a law"),
+    42: ("outcome", "led the losing side on a law"),
+    43: ("routine", "gives campaign money to a party"),
+    44: ("routine", "gives patronage to an interest group"),
+    45: ("outcome", "is exposed as the author of secret campaign money"),
+    46: ("opportunistic", "founds a press"),
+    47: ("outcome", "sees its press discredited"),
+    48: ("outcome", "no longer keeps a press"),
+    49: ("state", "has its press closed by the government"),
+    50: ("routine", "spends Connections against a petition"),
+    51: ("routine", "spends Connections for a petition"),
+    52: ("outcome", "the government keeps its pledge on a law"),
+    53: ("outcome", "the government keeps its pledge on a tariff"),
+    54: ("outcome", "the government breaks its pledge on a law"),
+    55: ("outcome", "the government breaks its pledge on a tariff"),
+    56: ("outcome", "speeds a law at no cost, on the government's pledge"),
+    57: ("outcome", "the pledge on a tariff lapses"),
+    # Task 6, the workforce (te_pa_workforce_effects.txt)
+    60: ("routine", "pays for its workers' welfare"),
+    61: ("routine", "hires men to break a strike"),
+    62: ("outcome", "breaks a strike with bloodshed"),
+    63: ("outcome", "is exposed as having hired strikebreakers"),
+    64: ("routine", "builds a company town"),
+    65: ("routine", "builds a harsh company town"),
+    66: ("outcome", "its company town turns harsh"),
+    67: ("outcome", "its company town turns mild"),
+    68: ("outcome", "no longer keeps a company town"),
+    69: ("state", "has troops sent against its strikers"),
+    70: ("state", "is put to arbitration"),
+    71: ("state", "has its company town broken up"),
+    72: ("state", "is taken to court over the men it hired"),
+    73: ("outcome", "loses its case over the men it hired"),
+    74: ("outcome", "wins its case over the men it hired"),
+    # Task 7, technology (te_pa_tech_effects.txt). 86 to 88 are written in the target country's ledger.
+    80: ("routine", "funds research"),
+    81: ("opportunistic", "founds a laboratory"),
+    82: ("threshold", "builds its laboratory to full strength"),
+    83: ("outcome", "no longer keeps a laboratory"),
+    84: ("routine", "steals research"),
+    85: ("outcome", "is exposed stealing research"),
+    86: ("outcome", "a foreign firm steals research from it"),
+    87: ("outcome", "a foreign firm is exposed stealing research from it"),
+    88: ("outcome", "has its laboratory robbed"),
+    # Task 8, relief (te_pa_relief_effects.txt): 100-103 are Survival's retrenchment, a routine verb
+    100: ("routine", "stops paying for its press"),
+    101: ("routine", "stops paying for its foundation"),
+    102: ("routine", "stops paying for its laboratory"),
+    103: ("routine", "stops paying for its weakest concession"),
+    104: ("outcome", "pays for its holdings again"),
+    105: ("outcome", "its relief line ends"),
+    106: ("state", "has its relief line ended early by the government"),
+    107: ("outcome", "dissolves its cartel, the term of its rescue"),
+    108: ("outcome", "releases the regulator, the term of its rescue"),
+    109: ("outcome", "is paid two years of its relief line at once, in a panic"),
+    # Task 9, concessions abroad (te_pa_abroad_effects.txt; 122 unused). A line written to both ledgers counts in each.
+    120: ("opportunistic", "opens a concession"),
+    121: ("outcome", "no longer keeps a concession"),
+    123: ("outcome", "contests a state with a firm of another country"),
+    124: ("outcome", "is driven out of a concession by a rival"),
+    125: ("outcome", "drives a rival out of a concession"),
+    126: ("routine", "bribes officials at a concession"),
+    127: ("outcome", "is exposed bribing officials"),
+    128: ("routine", "hires armed men at a concession"),
+    129: ("outcome", "its armed men cause an incident"),
+    130: ("state", "faces expulsion by the host"),
+    131: ("state", "is expelled by the host"),
+    132: ("outcome", "is no longer to be expelled"),
+    133: ("state", "loses a concession to nationalization"),
+    134: ("state", "has a concession troubled by nationalization"),
+    # Task 10, pulled abroad (te_pa_protect_effects.txt). The petition itself is the frame's 30-33 (kind 5). The
+    # ladder's open defiance and a turn to a protector are § 4.6's major tier, but they follow a Forbid rather than
+    # being declared on the frame, so they count as outcomes: only 30 is a declaration (the reader matches pa_declare).
+    140: ("outcome", "has its concession guaranteed by its government"),
+    141: ("outcome", "has its government claim the land and take colonization rights behind its trading post"),
+    142: ("outcome", "gives up its concession as its government ordered"),
+    143: ("routine", "keeps its concession open against orders, in secret"),
+    144: ("outcome", "is exposed keeping its concession open against orders"),
+    145: ("outcome", "defies its government over its concession"),
+    146: ("outcome", "asks another power to take its concession under its flag"),
+    147: ("outcome", "is turned down by the power it asked"),
+    148: ("outcome", "has its concession pass under another power's flag"),
+    149: ("state", "is paid by its government to give up its concession"),
+    150: ("state", "is backed by its government after all, against a protector"),
+    151: ("state", "has its government move against the host over a lost concession"),
+    152: ("outcome", "is left unprotected: a pledge broken"),
+    153: ("routine", "gives secret campaign money in the host"),
+    154: ("outcome", "is exposed giving campaign money in the host"),
+    155: ("state", "is taken to court for its defiance"),
+    156: ("outcome", "loses its case: its defiant concession closes"),
+    157: ("outcome", "wins its case: its defiance stands"),
+    158: ("routine", "is matched by a foreign government's election interference (the host's line)"),
+    159: ("state", "is the subject of the host's inquiry into foreign money"),
+}
+# The counters Z2 prints (te_aip_n_pa_<name>), flows since the country's last report: one a tier, the lines of a code
+# PA_LEDGER lacks, and the secret lines (KNOWN 0) among all of them.
+PA_COUNTERS = PA_TIERS + ["unknown", "secret"]
+# How the E line of an answer ends (its verb less 30); an answer whose firm's te_pa_move_why is 1 was the posture's
+# default (te_pa_moves_values.txt's reason codes: the player let the event go, or an AI answered as its posture has it).
+PA_ENDS = ["granted", "stood aside", "refused"]
+PA_DEFAULT_WHY = 1
+
+
+def pa_tier_ranges() -> list[tuple[int, int, int]]:
+    """PA_LEDGER as runs of consecutive codes with one tier: (first, last, the tier's 1-based index)."""
+    runs: list[list[int]] = []
+    for code in sorted(PA_LEDGER):
+        tier = PA_TIERS.index(PA_LEDGER[code][0]) + 1
+        if runs and runs[-1][1] == code - 1 and runs[-1][2] == tier:
+            runs[-1][1] = code
+        else:
+            runs.append([code, code, tier])
+    return [tuple(run) for run in runs]
 
 
 # Fields a version took off the end of a positional line: {line: [field, ...]}, in the order older logs print them.
@@ -1235,6 +1438,8 @@ def render_effects(cat: dict) -> str:
             body = " ".join(field.accessor() for field in part)
         out.append(f'\tdebug_log = "TE_AIP S {name} {LINE_HEAD} {body}"\n')
     out.append("\tte_aip_snapshot_data_functions = yes\n")
+    out.append("\t# Version 7: Private Actors' lines, only with its rule on (te_pa_on, the rule's one reader).\n"
+               "\tif = {\n\t\tlimit = { te_pa_on = yes }\n\t\tte_aip_pa_snapshot = yes\n\t}\n")
     for name in COUNTERS:
         out.append(f"\tset_variable = {{ name = te_aip_n_{name} value = 0 }}\n")
     out.append("}\n\n")
@@ -1292,6 +1497,7 @@ def render_effects(cat: dict) -> str:
         out.append(f"\t\t{word} = {{\n\t\t\tlimit = {{ scope:te_aip_building = {{ {test} }} }}\n"
                    f"\t\t\tte_aip_count = {{ N = built_{name} }}\n\t\t}}\n")
     out.append("\t}\n}\n")
+    out.append(pa_effects())
     return "".join(out)
 
 
@@ -1572,6 +1778,159 @@ te_aip_colony_created = {
 }
 """
 
+def pa_lines() -> list[tuple[str, list[Field]]]:
+    """Version 7's two Private Actors lines (keyed): Z1, the country's firms by goal and condition, read at the
+    report; Z2, the ledger's lines since the last report, by tier (te_aip_pa_ledger's counters)."""
+    def firms(key: str, test: str = "") -> Field:
+        limit = "has_variable = te_pa_init" + (f" {test}" if test else "")
+        return Field(key, f"\tvalue = 0\n\tevery_company = {{\n\t\tlimit = {{ {limit} }}\n\t\tadd = 1\n\t}}")
+
+    goals = (
+        [firms("pa_firms"), firms("pa_unturned", "var:te_pa_turns ?= 0")]
+        + [firms(f"pa_g_{goal}", f"var:te_pa_goal ?= {code}") for code, goal in enumerate(PA_GOALS, 1)]
+        + [firms("pa_g_none", "var:te_pa_goal ?= 0")]
+        + [firms(f"pa_c_{name}", f"var:te_pa_cond ?= {value}") for name, value in PA_CONDITIONS]
+        + [firms("pa_surv80", f"has_variable = te_pa_p_survival var:te_pa_p_survival > {PA_SURVIVAL_LINE}")]
+    )
+    moves = [variable(f"n_pa_{name}", f"te_aip_n_pa_{name}") for name in PA_COUNTERS]
+    return [("Z1", goals), ("Z2", moves)]
+
+
+def pa_values() -> str:
+    """Version 7's script values: the two lines' fields, the ledger's table and what the E lines print."""
+    parts = ["\n# --- version 7: Private Actors (PA_LINES), the country's firms and what they did, by tier ---\n"]
+    for _, fields in pa_lines():
+        parts.extend(field.script_value() for field in fields)
+    parts.append("# The ledger line being counted (te_aip_pa_ledger), and its tier (PA_TIERS, 1-based; 0 for a code PA_LEDGER\n"
+                 "# lacks). The chain is PA_LEDGER's runs of codes with one tier.\n")
+    parts.append(variable("pa_verb_now", "te_aip_pa_verb").script_value())
+    parts.append(variable("pa_tier_now", "te_aip_pa_tier").script_value())
+    chain = ["\tvalue = 0"]
+    for i, (first, last, tier) in enumerate(pa_tier_ranges()):
+        word = "if" if i == 0 else "else_if"
+        test = (f"te_aip_pa_verb_now = {first}" if first == last
+                else f"te_aip_pa_verb_now >= {first} te_aip_pa_verb_now <= {last}")
+        chain.append(f"\t{word} = {{ limit = {{ {test} }} value = {tier} }}")
+    parts.append(Field("pa_tier_of", "\n".join(chain)).script_value())
+    parts.append("# What an E line prints, from the country variables te_aip_pa_ledger sets (a script value in a debug_log line\n"
+                 "# can't see a saved scope).\n")
+    parts.append(variable("pa_ev_kind", "te_aip_pa_kind").script_value())
+    parts.append(variable("pa_ev_why", "te_aip_pa_why").script_value())
+    parts.append(variable("pa_ev_goal", "te_aip_pa_goal").script_value())
+    return "".join(parts)
+
+
+def pa_effects() -> str:
+    """Version 7's effects: the counter, the report's lines and the ledger's hook (te_aip_pa_ledger)."""
+    answer, state, declared = (PA_TIERS.index(name) + 1 for name in ("answer", "state", "declared"))
+    out = [
+        "\n# --- version 7: Private Actors (gen_ai_probe.py, PA_LEDGER) ---\n\n"
+        "# One more of a Private Actors counter (te_aip_count's pattern, under names of their own, so the N lines keep\n"
+        "# theirs).\n"
+        "te_aip_pa_count = {\n"
+        "\tif = {\n"
+        "\t\tlimit = { NOT = { has_variable = te_aip_n_pa_$N$ } }\n"
+        "\t\tset_variable = { name = te_aip_n_pa_$N$ value = 0 }\n"
+        "\t}\n"
+        "\tchange_variable = { name = te_aip_n_pa_$N$ add = 1 }\n"
+        "}\n\n"
+        "# The country's Private Actors lines, at its report with the rule on (te_aip_snapshot); then their counters\n"
+        "# start again.\n"
+        "te_aip_pa_snapshot = {\n"
+    ]
+    for name, fields in pa_lines():
+        out.append(f'\tdebug_log = "TE_AIP S {name} {LINE_HEAD} ' + " ".join(f.accessor() for f in fields) + '"\n')
+    for name in PA_COUNTERS:
+        out.append(f"\tset_variable = {{ name = te_aip_n_pa_{name} value = 0 }}\n")
+    out.append("}\n\n")
+    count = []
+    for i, name in enumerate(PA_TIERS, 1):
+        word = "if" if i == 1 else "else_if"
+        count.append(f"\t{word} = {{ limit = {{ te_aip_pa_tier_now = {i} }} te_aip_pa_count = {{ N = {name} }} }}\n")
+    count.append("\telse = { te_aip_pa_count = { N = unknown } }\n")
+    out.append(
+        "# A Private Actors ledger line, counted for the country whose ledger it goes in (country scope; scope:te_pa_l_actor\n"
+        "# the firm). Called from the ledger's one writer, te_pa_ledger_add (te_pa_ledger_effects.txt), behind the probe's\n"
+        "# latch. VERB the line's code (PA_LEDGER gives its tier), KNOWN 0 for a secret line.\n"
+        "# A declaration (30) logs a pa_declare line with the move's kind (te_pa_move_kind, set just before) and the firm's\n"
+        "# goal, and keeps the kind and the firm, because its answer's line (31-33) comes after the frame has cleared the\n"
+        "# move (te_pa_move_close). So an answer for that firm with no move under way answers it (a pa_answer line: the\n"
+        "# end, the kind, the firm's te_pa_move_why, 1 for the posture's default), and any other answer is the state's own\n"
+        "# act (a charter granted unasked, te_pa_sa_charter), counted with the state's actions (a pa_state line, as each\n"
+        "# of those logs).\n"
+        "te_aip_pa_ledger = {\n"
+        "\tte_aip_ensure_id = yes\n"
+        "\tset_variable = { name = te_aip_pa_verb value = $VERB$ }\n"
+        "\tset_variable = { name = te_aip_pa_tier value = te_aip_pa_tier_of }\n"
+        "\tif = {\n"
+        f"\t\tlimit = {{ te_aip_pa_tier_now = {answer} }}\n"
+        "\t\tif = {\n"
+        "\t\t\tlimit = {\n"
+        "\t\t\t\thas_variable = te_aip_pa_kind\n"
+        "\t\t\t\thas_variable = te_aip_pa_mv_firm\n"
+        "\t\t\t\tNOT = { has_variable = te_pa_move_firm }\n"
+        "\t\t\t\texists = scope:te_pa_l_actor\n"
+        "\t\t\t\tscope:te_pa_l_actor = var:te_aip_pa_mv_firm\n"
+        "\t\t\t}\n"
+        "\t\t\tset_variable = { name = te_aip_pa_why value = 0 }\n"
+        "\t\t\tif = {\n"
+        "\t\t\t\tlimit = { scope:te_pa_l_actor = { has_variable = te_pa_move_why } }\n"
+        "\t\t\t\tset_variable = { name = te_aip_pa_why value = scope:te_pa_l_actor.var:te_pa_move_why }\n"
+        "\t\t\t}\n"
+        f"\t\t\tdebug_log = \"TE_AIP E pa_answer {LINE_HEAD} verb=[THIS.ScriptValue('te_aip_pa_verb_now')|0] "
+        "kind=[THIS.ScriptValue('te_aip_pa_ev_kind')|0] why=[THIS.ScriptValue('te_aip_pa_ev_why')|0]\"\n"
+        "\t\t\tremove_variable = te_aip_pa_kind\n"
+        "\t\t\tremove_variable = te_aip_pa_mv_firm\n"
+        "\t\t\tremove_variable = te_aip_pa_why\n"
+        "\t\t}\n"
+        "\t\telse = {\n"
+        f"\t\t\tset_variable = {{ name = te_aip_pa_tier value = {state} }}\n"
+        "\t\t}\n"
+        "\t}\n"
+        "\tif = {\n"
+        f"\t\tlimit = {{ te_aip_pa_tier_now = {declared} }}\n"
+        "\t\tset_variable = { name = te_aip_pa_kind value = 0 }\n"
+        "\t\tif = {\n"
+        "\t\t\tlimit = { has_variable = te_pa_move_kind }\n"
+        "\t\t\tset_variable = { name = te_aip_pa_kind value = var:te_pa_move_kind }\n"
+        "\t\t}\n"
+        "\t\tif = {\n"
+        "\t\t\tlimit = { has_variable = te_aip_pa_mv_firm }\n"
+        "\t\t\tremove_variable = te_aip_pa_mv_firm\n"
+        "\t\t}\n"
+        "\t\tset_variable = { name = te_aip_pa_goal value = 0 }\n"
+        "\t\tif = {\n"
+        "\t\t\tlimit = { exists = scope:te_pa_l_actor }\n"
+        "\t\t\tset_variable = { name = te_aip_pa_mv_firm value = scope:te_pa_l_actor }\n"
+        "\t\t\tif = {\n"
+        "\t\t\t\tlimit = { scope:te_pa_l_actor = { has_variable = te_pa_goal } }\n"
+        "\t\t\t\tset_variable = { name = te_aip_pa_goal value = scope:te_pa_l_actor.var:te_pa_goal }\n"
+        "\t\t\t}\n"
+        "\t\t}\n"
+        f"\t\tdebug_log = \"TE_AIP E pa_declare {LINE_HEAD} kind=[THIS.ScriptValue('te_aip_pa_ev_kind')|0] "
+        "goal=[THIS.ScriptValue('te_aip_pa_ev_goal')|0]\"\n"
+        "\t\tremove_variable = te_aip_pa_goal\n"
+        "\t}\n"
+        "\telse_if = {\n"
+        f"\t\tlimit = {{ te_aip_pa_tier_now = {state} }}\n"
+        f"\t\tdebug_log = \"TE_AIP E pa_state {LINE_HEAD} verb=[THIS.ScriptValue('te_aip_pa_verb_now')|0]\"\n"
+        "\t}\n"
+    )
+    out.extend(count)
+    out.append(
+        "\tset_variable = { name = te_aip_pa_known value = $KNOWN$ }\n"
+        "\tif = {\n"
+        "\t\tlimit = { var:te_aip_pa_known ?= 0 }\n"
+        "\t\tte_aip_pa_count = { N = secret }\n"
+        "\t}\n"
+        "\tremove_variable = te_aip_pa_known\n"
+        "\tremove_variable = te_aip_pa_verb\n"
+        "\tremove_variable = te_aip_pa_tier\n"
+        "}\n"
+    )
+    return "".join(out)
+
+
 EVENTS = HEADER + """#
 #   event te_debug_ai_probe.1    arm the probe in a game someone is playing (a save loaded with `observe` after it)
 #   event te_debug_ai_probe.2    disarm it, and keep it from arming itself again in this game
@@ -1651,6 +2010,19 @@ def render_key(cat: dict) -> str:
         "retooling_waived": RETOOLING_WAIVED,
         # Version 6: the fields a version took off the end of a positional line, which an older log still prints.
         "retired_tail": RETIRED_TAIL,
+        # Version 7: Private Actors' lines (keyed, printed only with its rule on, so not under `lines`), the codes
+        # their fields count, and every ledger code's tier and what its line says.
+        "pa_from": 7,
+        "pa_lines": {name: [field.key for field in fields] for name, fields in pa_lines()},
+        "pa_goals": PA_GOALS,
+        "pa_conditions": dict(PA_CONDITIONS),
+        "pa_survival_line": PA_SURVIVAL_LINE,
+        "pa_kinds": PA_KINDS,
+        "pa_tiers": PA_TIERS,
+        "pa_counters": PA_COUNTERS,
+        "pa_ends": PA_ENDS,
+        "pa_default_why": PA_DEFAULT_WHY,
+        "pa_ledger": {str(code): list(entry) for code, entry in sorted(PA_LEDGER.items())},
     }
     return json.dumps(key, indent=1) + "\n"
 
@@ -1686,7 +2058,7 @@ def catalog_from_key(key: dict) -> dict:
 
 def render_outputs(cat: dict) -> dict[str, tuple[str, bool]]:
     return {
-        VALUES_FILE: (render_values(cat) + EVENT_VALUES, True),
+        VALUES_FILE: (render_values(cat) + EVENT_VALUES + pa_values(), True),
         EFFECTS_FILE: (render_effects(cat), True),
         ON_ACTIONS_FILE: (ON_ACTIONS, True),
         EVENTS_FILE: (EVENTS, True),

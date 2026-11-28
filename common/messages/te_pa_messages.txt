@@ -1,0 +1,136 @@
+﻿# ============================================================================
+# PRIVATE ACTORS: the threshold notices (spec § 4.6), once per crossing, and a declared move's notice
+# ============================================================================
+# te_pa_notices (te_pa_core_effects.txt) posts each to a player's country the turn a firm crosses the line, with
+# scope:te_pa_note_firm the firm; a flag on the firm (te_pa_n_failing, te_pa_n_big) holds while it stays past it.
+# Loc: notification_<message>_name / _desc / _tooltip, in te_notifications_l_english.yml.
+# ============================================================================
+
+te_pa_firm_failing = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/journal.dds"
+	notification_type = feed
+	color = bad
+}
+
+te_pa_firm_big = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/journal.dds"
+	notification_type = feed
+	color = neutral
+}
+
+# A declared move (spec § 4.6; te_pa_move_declare, te_pa_moves_effects.txt): one of a player's firms has petitioned
+# the government, scope:te_pa_mv_firm the firm. The top-bar alerts (te_pa_alerts.txt) keep it in view until the end.
+te_pa_move_declared = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/journal.dds"
+	notification_type = feed
+	color = neutral
+}
+
+# The campaign-money threshold (spec §§ 4.6, 8.3; te_pa_cmp_add_one, te_pa_politics_effects.txt): once a campaign,
+# the firms together have bought one party more momentum than a medium election event; scope:te_pa_note_party the
+# party.
+te_pa_campaign_money_big = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/journal.dds"
+	notification_type = feed
+	color = neutral
+}
+
+# A pledge (Task 5b, spec § 8.4; te_pa_pledge_break, te_pa_politics_effects.txt): we took up a firm's petition for a
+# law or a tariff and did not keep the pledge, which counts as a refusal; scope:te_pa_note_firm the firm.
+te_pa_pledge_broken = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/journal.dds"
+	notification_type = feed
+	color = bad
+}
+
+# A law pledge's reminder (te_pa_pledge_law_monthly): te_pa_pl_due_months before its deadline, the law not yet begun;
+# scope:te_pa_note_firm the firm.
+te_pa_pledge_due = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/journal.dds"
+	notification_type = feed
+	color = neutral
+}
+
+# The workforce (Task 6, spec § 9.2; te_pa_workforce_effects.txt), scope:te_pa_note_firm the firm: a strike it broke
+# ended in bloodshed (te_pa_bloodshed), and the verdict of a case over the men it hired (te_pa_labor_case_verdict).
+te_pa_bloodshed = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/journal.dds"
+	notification_type = feed
+	color = bad
+}
+
+te_pa_labor_case_won = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/journal.dds"
+	notification_type = feed
+	color = neutral
+}
+
+te_pa_labor_case_lost = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/journal.dds"
+	notification_type = feed
+	color = neutral
+}
+
+# An expulsion (Task 9, spec § 7.3; te_pa_ex_declare, te_pa_abroad_effects.txt): a foreign government has declared it
+# will expel a player's firm's concession on its soil in six months, scope:te_pa_note_firm the firm and
+# scope:te_pa_note_state the state. Spec § 12.2 rule 3: a declared move is visible to those it concerns.
+te_pa_expel_declared = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/journal.dds"
+	notification_type = feed
+	color = bad
+}
+
+# Task 10, pulled abroad (te_pa_protect_effects.txt; spec §§ 7.4, 7.5, 12.2). A firm defies the government over a
+# concession abroad (scope:te_pa_note_firm, scope:te_pa_note_state).
+te_pa_defiance = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/journal.dds"
+	notification_type = feed
+	color = bad
+}
+
+# § 12.2 rule 3: a declared move abroad that concerns this country (the country's te_pa_fm_* mark: a foreign firm's
+# petition for protection of a concession here or in a region where it has an interest, or a firm turning to a
+# protector).
+te_pa_foreign_move = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/journal.dds"
+	notification_type = feed
+	color = neutral
+}
+
+# § 12.2 rule 5: a play out of this system says who pressed for it and why (scope:te_pa_note_firm, the lost
+# concession's scope:te_pa_note_state, the pressing country scope:te_pa_note_home), to the home and the host.
+te_pa_play_pressed = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/journal.dds"
+	notification_type = feed
+	color = neutral
+}
+
+# § 12.2 rule 5: an incident out of this system (Task 9's hired men) says whose men they were (scope:te_pa_note_firm,
+# scope:te_pa_note_state, the firm's home scope:te_pa_note_home), to both countries.
+te_pa_incident = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/journal.dds"
+	notification_type = feed
+	color = bad
+}
+
+# A pledge over a concession abroad broken (te_pa_rd_break): the state did not act within two years.
+te_pa_pledge_broken_abroad = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/journal.dds"
+	notification_type = feed
+	color = bad
+}

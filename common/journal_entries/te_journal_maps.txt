@@ -1491,6 +1491,42 @@ je_te_map_room = {
 			}
 			value = "te_jmap_none"
 		}
+		# 92. Concessions (Private Actors, 2026-11-28): for the viewer, its firms' concessions abroad, foreign firms' in its
+		# states, other countries' elsewhere, and at home its firms' seats, company towns, laboratories and foundations.
+		else_if = {
+			limit = {
+				te_jmap_selector = 92
+				te_jmap_pa_ours = yes
+			}
+			value = "te_jmap_pa_ours"
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 92
+				te_jmap_pa_foreign = yes
+			}
+			value = "te_jmap_pa_foreign"
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 92
+				te_jmap_pa_other = yes
+			}
+			value = "te_jmap_pa_other"
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 92
+				te_jmap_pa_home = yes
+			}
+			value = "te_jmap_pa_home"
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 92
+			}
+			value = "te_jmap_none"
+		}
 		# The first tier of the owner's new maps (2026-11-23, #1976): living standards, the economy and politics.
 		# 74. Standard of Living: the yearly walk's people-weighted mean (te_dg_sol), whatever the Demographics rule.
 		else_if = {
@@ -3342,6 +3378,64 @@ je_te_map_room = {
 				te_jmap_selector = 91
 			}
 			custom_tooltip_no_bullet = te_jmap_tt_grid_none
+		}
+		# 92. Concessions: whose concession, its firm, strength and Trouble, slot by slot (a branch each, since a key a
+		# SelectLocalization names loses THIS); at home what the viewer's firms keep there; or none.
+		else_if = {
+			limit = {
+				te_jmap_selector = 92
+				te_jmap_pa_ours_slot = { N = 1 }
+			}
+			custom_tooltip_no_bullet = te_jmap_tt_pa_ours_1
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 92
+				te_jmap_pa_ours_slot = { N = 2 }
+			}
+			custom_tooltip_no_bullet = te_jmap_tt_pa_ours_2
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 92
+				te_jmap_pa_foreign = yes
+				te_jmap_pa_foreign_slot = { N = 1 }
+			}
+			custom_tooltip_no_bullet = te_jmap_tt_pa_foreign_1
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 92
+				te_jmap_pa_foreign = yes
+			}
+			custom_tooltip_no_bullet = te_jmap_tt_pa_foreign_2
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 92
+				te_jmap_pa_foreign_slot = { N = 1 }
+			}
+			custom_tooltip_no_bullet = te_jmap_tt_pa_other_1
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 92
+				te_jmap_pa_foreign_slot = { N = 2 }
+			}
+			custom_tooltip_no_bullet = te_jmap_tt_pa_other_2
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 92
+				te_jmap_pa_home = yes
+			}
+			custom_tooltip_no_bullet = te_jmap_tt_pa_home
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 92
+			}
+			custom_tooltip_no_bullet = te_jmap_tt_pa_none
 		}
 		# The first tier (#1976), in the paint's order.
 		else_if = {

@@ -197,7 +197,13 @@ class ParserTest(unittest.TestCase):
         self.assertEqual(set(record["x"]) - {"tag", "id", "k"}, set(self.key["data_functions"]))
         self.assertEqual(set(parsed.canary), {"start", "date", "end", *self.key["data_functions"]})
         events = {event["event"] for event in parsed.events}
-        self.assertEqual(events, {"law_start", "law_pass", "law_fail", "law_end", "default", "default_end", "play"})
+        self.assertEqual(events, {"law_start", "law_pass", "law_fail", "law_end", "default", "default_end", "play",
+                                  "pa_declare", "pa_answer", "pa_state"})
+        for name, fields in self.key["pa_lines"].items():           # version 7's lines, keyed
+            for field in fields:
+                self.assertEqual(record.get(field), 7, f"{name}: {field}")
+        answer = next(event for event in parsed.events if event["event"] == "pa_answer")
+        self.assertEqual({f: answer.get(f) for f in ("verb", "kind", "why")}, {"verb": 7, "kind": 7, "why": 7})
         play = next(event for event in parsed.events if event["event"] == "play")
         self.assertEqual((play["tag"], play["target"]), ("FRA", "GBR"))
         self.assertEqual({f: play.get(f) for f in ("id", "type", "rank", "target_rank", "target_id")},
@@ -923,6 +929,303 @@ class ConstructionReadingTest(unittest.TestCase):
         self.assertTrue(lines[0].startswith("X construction readings left out of the report's construction figures: "
                                             "1 unpaid"), lines)
         self.assertIn("BBB 1840 unpaid", lines[1])
+
+
+LEDGER_EFFECTS = ROOT / "common/scripted_effects/te_pa_ledger_effects.txt"
+PA_CUSTOM_LOC = ROOT / "common/customizable_localization/te_pa_custom_loc.txt"
+PA_MOVES_EFFECTS = ROOT / "common/scripted_effects/te_pa_moves_effects.txt"
+PA_MOVES_VALUES = ROOT / "common/script_values/te_pa_moves_values.txt"
+PA_GOALS_EFFECTS = ROOT / "common/scripted_effects/te_pa_goals_effects.txt"
+
+
+def ledger_codes() -> set[int]:
+    """Every verb code the Private Actors ledger has a line for (te_pa_ledger_line)."""
+    return {int(code) for code in re.findall(r"var:te_pa_l_verb \?= (\d+)", block("te_pa_ledger_line",
+                                                                                   text(PA_CUSTOM_LOC)))}
+
+
+def chain_tier(chain: str, code: int) -> int:
+    """What te_aip_pa_tier_of's chain gives a code, read as the engine reads it: the first branch whose limit holds."""
+    for test, value in re.findall(r"if = \{ limit = \{ (.*?) \} value = (\d+) \}", chain):
+        ok = True
+        for op, bound in re.findall(r"te_aip_pa_verb_now (>=|<=|=) (\d+)", test):
+            bound = int(bound)
+            ok = ok and {">=": code >= bound, "<=": code <= bound, "=": code == bound}[op]
+        if ok:
+            return int(value)
+    return 0
+
+
+class PrivateActorsTest(unittest.TestCase):
+    """Version 7 (Private Actors' phase 7, spec § 17): the firms by goal and condition (Z1), the ledger's lines by tier
+    (Z2), and an E line for each declared move, answer and state's action."""
+
+    def setUp(self):
+        self.key = json.loads(KEY.read_text(encoding="utf-8"))
+        self.values = text(VALUES)
+        self.effects = text(EFFECTS)
+
+    def test_the_lines_are_keyed_and_in_the_key(self):
+        body = block("te_aip_pa_snapshot", self.effects)
+        lines = dict(re.findall(r'debug_log = "TE_AIP S ([A-Z][0-9]+) ([^"]*)"', body))
+        self.assertEqual(list(lines), list(self.key["pa_lines"]))
+        defined = set(re.findall(r"(?m)^(te_aip_[a-z0-9_]+) = \{", self.values))
+        for name, template in lines.items():
+            with self.subTest(line=name):
+                self.assertNotIn(name[0], self.key["positional_groups"])
+                self.assertNotIn(name, self.key["lines"])           # printed only with the rule on
+                keyed = re.findall(r"([a-z0-9_]+)=\[THIS\.ScriptValue\('te_aip_([a-z0-9_]+)'\)\|0\]", template)
+                self.assertEqual([k for k, _ in keyed], self.key["pa_lines"][name])
+                self.assertEqual([k for k, _ in keyed], [v for _, v in keyed])
+                self.assertEqual({"te_aip_" + v for _, v in keyed} - defined, set())
+        z1 = self.key["pa_lines"]["Z1"]
+        self.assertEqual([f for f in z1 if f.startswith("pa_g_")],
+                         [f"pa_g_{g}" for g in gen_ai_probe.PA_GOALS] + ["pa_g_none"])
+        self.assertEqual(self.key["pa_lines"]["Z2"], [f"n_pa_{c}" for c in gen_ai_probe.PA_COUNTERS])
+        # The counters fold as the N lines' do when a country reports twice in a year (once_a_year: `n_*`).
+        self.assertTrue(all(f.startswith("n_") for f in self.key["pa_lines"]["Z2"]))
+
+    def test_every_ledger_code_has_a_tier_in_the_table(self):
+        """When Tasks 9 and 10 add their codes (120-159), add their tiers to gen_ai_probe.PA_LEDGER and rerun it."""
+        codes = ledger_codes()
+        self.assertGreater(len(codes), 80)
+        self.assertEqual(sorted(codes - set(gen_ai_probe.PA_LEDGER)), [], "codes with no tier in PA_LEDGER")
+        self.assertEqual(sorted(set(gen_ai_probe.PA_LEDGER) - codes), [], "PA_LEDGER codes the ledger has no line for")
+        self.assertEqual({int(code) for code in self.key["pa_ledger"]}, codes)
+        for code, (tier, what) in gen_ai_probe.PA_LEDGER.items():
+            with self.subTest(code=code):
+                self.assertIn(tier, gen_ai_probe.PA_TIERS)
+                self.assertTrue(what)
+                self.assertEqual(self.key["pa_ledger"][str(code)], [tier, what])
+        self.assertEqual(self.key["pa_tiers"], gen_ai_probe.PA_TIERS)
+        # Every tier is some code's, and the frame's lines are where the hook looks for them.
+        self.assertEqual({tier for tier, _ in gen_ai_probe.PA_LEDGER.values()}, set(gen_ai_probe.PA_TIERS))
+        self.assertEqual(gen_ai_probe.PA_LEDGER[30][0], "declared")
+        self.assertEqual({gen_ai_probe.PA_LEDGER[c][0] for c in (31, 32, 33)}, {"answer"})
+
+    def test_the_script_table_gives_each_code_the_keys_tier(self):
+        chain = block("te_aip_pa_tier_of", self.values)
+        tiers = self.key["pa_tiers"]
+        for code in range(0, 201):
+            with self.subTest(code=code):
+                entry = self.key["pa_ledger"].get(str(code))
+                want = tiers.index(entry[0]) + 1 if entry else 0
+                self.assertEqual(chain_tier(chain, code), want)
+
+    def test_every_tier_is_counted_and_every_counter_reset(self):
+        hook = block("te_aip_pa_ledger", self.effects)
+        counted = set(re.findall(r"te_aip_pa_count = \{ N = ([a-z_]+) \}", hook))
+        self.assertEqual(counted, set(gen_ai_probe.PA_COUNTERS))
+        for i, tier in enumerate(gen_ai_probe.PA_TIERS, 1):
+            self.assertIn(f"limit = {{ te_aip_pa_tier_now = {i} }} te_aip_pa_count = {{ N = {tier} }}", hook)
+        self.assertIn("else = { te_aip_pa_count = { N = unknown } }", hook)
+        snapshot = block("te_aip_pa_snapshot", self.effects)
+        reset = re.findall(r"set_variable = \{ name = te_aip_n_pa_([a-z_]+) value = 0 \}", snapshot)
+        self.assertEqual(reset, gen_ai_probe.PA_COUNTERS)
+        helper = block("te_aip_pa_count", self.effects)
+        self.assertLess(helper.index("set_variable = { name = te_aip_n_pa_$N$ value = 0 }"),
+                        helper.index("change_variable = { name = te_aip_n_pa_$N$ add = 1 }"))
+        # The variables the hook stages are spent before it ends; the move's kind and firm wait for the answer.
+        for name in ("te_aip_pa_known", "te_aip_pa_verb", "te_aip_pa_tier", "te_aip_pa_goal", "te_aip_pa_why"):
+            self.assertIn(f"remove_variable = {name}\n", hook)
+
+    def test_the_hook_is_one_call_in_the_ledgers_writer_behind_the_latch(self):
+        """The probe's only line in Private Actors' files, and it costs a played game one global-variable test."""
+        writer = block("te_pa_ledger_add", text(LEDGER_EFFECTS))
+        self.assertEqual(re.findall(r"te_aip_[a-z_]+", writer), ["te_aip_on", "te_aip_pa_ledger"])
+        self.assertIn("\tif = {\n\t\tlimit = { has_global_variable = te_aip_on }\n"
+                      "\t\tte_aip_pa_ledger = { VERB = $VERB$ KNOWN = $KNOWN$ }\n\t}", writer)
+        # It runs before the entry's scopes are cleared: the hook reads scope:te_pa_l_actor.
+        self.assertLess(writer.index("te_aip_pa_ledger"), writer.index("clear_saved_scope = te_pa_l_actor"))
+        callers = []
+        for folder in ("common", "events", "gui"):
+            for path in (ROOT / folder).rglob("*"):
+                if path.suffix in (".txt", ".gui") and "te_aip_pa_ledger = { VERB" in text(path):
+                    callers.append(path.relative_to(ROOT).as_posix())
+        self.assertEqual(callers, [LEDGER_EFFECTS.relative_to(ROOT).as_posix()])
+        others = [p.name for p in (ROOT / "common").rglob("te_pa_*.txt")
+                  if p != LEDGER_EFFECTS and "te_aip_" in text(p)]
+        self.assertEqual(others, [])
+
+    def test_the_section_is_inert_with_the_rule_off(self):
+        snapshot = block("te_aip_snapshot", self.effects)
+        self.assertIn("\tif = {\n\t\tlimit = { te_pa_on = yes }\n\t\tte_aip_pa_snapshot = yes\n\t}", snapshot)
+        self.assertEqual(self.effects.count("te_aip_pa_snapshot = yes"), 1)
+        self.assertNotIn("TE_AIP S Z", snapshot)
+        # The W line says which setting a year ran under, through the rule's one reader.
+        self.assertEqual(re.findall(r"limit = \{ (.*?) \}", block("te_aip_w_r_pa", self.values)),
+                         ["te_pa_on = no", "te_pa_on = yes"])
+        self.assertIn("r_pa", self.key["world_fields"])
+        self.assertEqual(self.key["rules"]["r_pa"]["settings"],
+                         ["te_private_actors_disabled", "te_private_actors_enabled"])
+        # A rule-off run's log has no Z or pa_ line: check passes it and the report has no Private Actors section.
+        log = [line.replace("r_pa=7", "r_pa=1") for line in ParserTest.rendered(7)
+               if " S Z" not in line and " E pa_" not in line]
+        parsed = ai_probe_report.parse_lines(log, self.key)
+        lines, ok = ai_probe_report.check(parsed, self.key)
+        self.assertTrue(ok, "\n".join(lines))
+        self.assertIn("Private Actors (version 7): the rule read te_private_actors_disabled: no Z line, as it should be",
+                      lines)
+        self.assertNotIn("Private Actors", ai_probe_report.report(parsed, self.key))
+        # With the rule on and no Z line, check says the lines were dropped.
+        on = [line.replace("r_pa=1", "r_pa=2") for line in log]
+        lines, ok = ai_probe_report.check(ai_probe_report.parse_lines(on, self.key), self.key)
+        self.assertFalse(ok)
+        self.assertTrue(any("no Z1 line ever printed" in line for line in lines), lines)
+
+    def test_the_codes_are_the_systems(self):
+        """The goals, kinds and conditions the probe reads are the record's and the frame's."""
+        scored = re.findall(r"te_pa_score_one = \{ G = ([a-z]+) CODE = (\d+) \}", text(PA_GOALS_EFFECTS))
+        self.assertEqual([(g, int(c)) for g, c in scored], [(g, i) for i, g in enumerate(gen_ai_probe.PA_GOALS, 1)])
+        kinds = dict(re.findall(r"(?m)^te_pa_move_code_([a-z]+) = (\d+)", text(PA_MOVES_VALUES)))
+        self.assertGreaterEqual(len(kinds), 4)
+        for kind, code in kinds.items():
+            self.assertEqual(gen_ai_probe.PA_KINDS[int(code) - 1], kind)
+        self.assertIn("#   0 the player's own answer (nothing more is said)    1 the posture's default",
+                      text(PA_MOVES_VALUES))
+        self.assertEqual(gen_ai_probe.PA_DEFAULT_WHY, 1)
+        self.assertEqual(dict(gen_ai_probe.PA_CONDITIONS), {"prospering": 1, "steady": 0, "failing": -1})
+
+    def test_an_answer_is_matched_to_the_move_it_answers(self):
+        """The frame clears the move before the answer's line (te_pa_move_close), so the hook keeps the declared kind
+        and firm; an answer with a move still under way, or for another firm, is the state's own act."""
+        declare = block("te_pa_move_declare", text(PA_MOVES_EFFECTS))
+        self.assertLess(declare.index("set_variable = { name = te_pa_move_kind"),
+                        declare.index("te_pa_move_log_from = { VERB = 30"))
+        hook = block("te_aip_pa_ledger", self.effects)
+        answer, state, declared = (gen_ai_probe.PA_TIERS.index(t) + 1 for t in ("answer", "state", "declared"))
+        branch = hook[hook.index(f"limit = {{ te_aip_pa_tier_now = {answer} }}"):
+                      hook.index(f"limit = {{ te_aip_pa_tier_now = {declared} }}")]
+        for test in ("has_variable = te_aip_pa_kind", "NOT = { has_variable = te_pa_move_firm }",
+                     "scope:te_pa_l_actor = var:te_aip_pa_mv_firm", "TE_AIP E pa_answer",
+                     "remove_variable = te_aip_pa_kind", f"set_variable = {{ name = te_aip_pa_tier value = {state} }}"):
+            self.assertIn(test, branch)
+        self.assertLess(branch.index("TE_AIP E pa_answer"), branch.index("else = {"))
+        self.assertIn("set_variable = { name = te_aip_pa_kind value = var:te_pa_move_kind }", hook)
+        self.assertIn("set_variable = { name = te_aip_pa_mv_firm value = scope:te_pa_l_actor }", hook)
+        # The state's own grant (te_pa_sa_charter) logs a line 31 with no move declared.
+        self.assertIn("te_pa_move_log = { VERB = 31 KIND = charter }",
+                      text(ROOT / "common/scripted_effects/te_pa_actions_effects.txt"))
+
+
+def pa_log(countries: int = 25, years: range = range(1840, 1860)) -> list[str]:
+    """A synthetic version-7 log: a K and W line a month (the rule on), each country's report a year (A1, Z1, Z2),
+    and the E lines of its declared moves, answers and the state's actions.
+
+    Country i (1-based) has GDP 1000 - i, so the first 20 are the largest; 10 firms a report, by decade: in the
+    1840s 7 seek Cheaper Inputs (70%: always wins) and 3 Labor Peace, and Survival none (never); in the 1850s 4, 3, 2,
+    1 hold inputs, labor, tech and survival (none flagged but the four never held). Country 1 declares a charter each
+    January (ten a decade: over budget, and its gaps of 12 months keep the cap); the rest one in 1845 and one in 1855,
+    and country 2 a suit six months after its 1855 charter as well (a broken cap, never answered). Each charter is
+    granted in July, as the posture has it; the state opens an inquiry each February. Every report counts 20 routine
+    lines and 1 secret."""
+    mark = "[12:00:00][jomini_effect.cpp:1]: TE_AIP "
+    out = [mark + "ARM v=7"]
+    k_of = {}
+    k = 0
+    for year in years:
+        for _ in range(12):
+            k += 1
+            out.append(mark + f"K {k} y={year}")
+            if k % 12 == 1:
+                out.append(mark + f"W {k} y={year} r_pa=2")
+        k_of[year] = k - 11
+    goals = gen_ai_probe.PA_GOALS
+    for year in years:
+        for i in range(1, countries + 1):
+            k = k_of[year] + i % 12
+            tag, head = f"C{i:02d}", f"C{i:02d} {i} {k}"
+            if year < 1850:
+                held = {"inputs": 7, "labor": 3}
+            else:
+                held = {"inputs": 4, "labor": 3, "tech": 2, "survival": 1}
+            declared = 1 if i == 1 or (year % 10 == 5) else 0
+            out.append(mark + f"S A1 {head} y={year} ai=1 rank=3 type=1 gdp={1000 - i} pop=100")
+            out.append(mark + f"S Z1 {head} pa_firms=10 pa_unturned=0 "
+                       + " ".join(f"pa_g_{g}={held.get(g, 0)}" for g in goals)
+                       + " pa_g_none=0 pa_c_prospering=5 pa_c_steady=4 pa_c_failing=1 pa_surv80=1")
+            out.append(mark + f"S Z2 {head} n_pa_routine=20 n_pa_opportunistic=2 n_pa_threshold=0 "
+                       f"n_pa_declared={declared} n_pa_answer={declared} n_pa_state=1 n_pa_outcome=3 n_pa_goal=4 "
+                       "n_pa_posture=0 n_pa_chassis=0 n_pa_unknown=0 n_pa_secret=1")
+            if declared:
+                out.append(mark + f"E pa_declare {tag} {i} {k_of[year]} kind=1 goal=2")
+                out.append(mark + f"E pa_answer {tag} {i} {k_of[year] + 6} verb=31 kind=1 why=1")
+            out.append(mark + f"E pa_state {tag} {i} {k_of[year] + 1} verb=34")
+    out.append(mark + f"E pa_declare C02 2 {k_of[1855] + 6} kind=2 goal=1")
+    return out
+
+
+class PrivateActorsReportTest(unittest.TestCase):
+    """ai_probe_report.py's Private Actors section (6, 6a, 6b) and check, on a synthetic version-7 log."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.key = json.loads(KEY.read_text(encoding="utf-8"))
+        cls.parsed = ai_probe_report.parse_lines(pa_log(), cls.key)
+        cls.out = ai_probe_report.report(cls.parsed, cls.key)
+
+    def section(self, heading: str) -> str:
+        start = self.out.index(heading)
+        end = self.out.find("\n## ", start + 1)
+        return self.out[start:end if end > 0 else None]
+
+    def test_the_log_parses_and_check_reads_it(self):
+        self.assertEqual(self.parsed.bad, [])
+        lines, ok = ai_probe_report.check_private_actors(self.parsed, self.key, self.parsed.records())
+        text_ = "\n".join(lines)
+        self.assertTrue(ok, text_)
+        self.assertIn("rule te_private_actors_enabled; Z1 in 500 and Z2 in 500 of 500 snapshots", text_)
+        self.assertIn("goals + no goal = firms in 500 of 500", text_)
+        self.assertIn("the three conditions = firms in 500 of 500", text_)
+        self.assertIn("CAP BROKEN: 1 declarations within 12 months", text_)
+        self.assertIn("C02 k=", text_)
+
+    def test_goals_by_kind_lead_with_the_largest_and_flag_never_and_always(self):
+        goals = self.section("## 6. Private Actors: goals by kind")
+        self.assertLess(goals.index(f"**The {ai_probe_report.TOP_N} largest AI economies"),
+                        goals.index("**Every AI country's firms"))
+        rows = [line for line in goals.splitlines() if line.startswith("| 1840s")]
+        self.assertEqual(len(rows), 2)
+        self.assertIn("| 1840s | 2000 | 70.0 **always** | 0.0 **never** |", rows[0])     # the 20 largest' firms
+        self.assertIn("| 1840s | 2500 | 70.0 **always** |", rows[1])                     # everyone's
+        self.assertIn("| 1850s | 2500 | 40.0 | 0.0 **never** |", goals)
+        verdict = goals[goals.index("**Does any goal never win, or always win?**"):]
+        self.assertIn("1840s: Cheaper Inputs 70.0% (always wins)", verdict)
+        self.assertIn("1840s: Survival 0.0% (never wins)", verdict)
+        self.assertNotIn("1850s: Survival", verdict)
+        self.assertNotIn("1850s: Cheaper Inputs", verdict)
+        self.assertIn("| 50.0 | 40.0 | 10.0 | 10.0 |", rows[1])    # prospering, steady, failing, Survival past 80
+
+    def test_moves_a_firm_year_by_tier(self):
+        tiers = self.section("## 6a. Private Actors: what the firms did")
+        world = tiers[tiers.index("**All AI countries, weighted by GDP"):tiers.index("**The typical country")]
+        row = next(line for line in world.splitlines() if line.startswith("| 1840s"))
+        cells = [cell.strip() for cell in row.strip("|").split("|")]
+        named = dict(zip(["Years"] + [ai_probe_report.PA_TIER_NAMES[t] for t in self.key["pa_tiers"]]
+                         + ["Secret"], cells))
+        self.assertEqual(named["Routine"], "2.00")                  # 20 lines over 10 firms
+        self.assertEqual(named["Opportunistic"], "0.20")
+        self.assertEqual(named["The state's actions"], "0.10")
+        self.assertEqual(named["Secret"], "3")                      # 1 of the 30-odd lines a report
+
+    def test_declared_moves_against_the_budget(self):
+        budget = self.section("## 6b. Private Actors: declared moves against the noise budget")
+        row = next(line for line in budget.splitlines() if line.startswith("| 1840s"))
+        # Country 1 declares ten a decade, the rest one: the median is 1, and 1 of the 20 largest (of 25) is over.
+        self.assertIn("| 1840s | 25 | 1.0 (max 10.0) | 1.0 (max 10.0) | 5% (1/20) | 4% (1/25) |", row)
+        self.assertIn("| 34 / 0 / 0 | 34 |", row)                   # granted / stood aside / refused, by default
+        self.assertIn("| 10.0 (max 10.0) |", row)                   # an inquiry a year
+        self.assertIn("| charter | 68 | 68 | 0 | 0 | 68 | 0 |", budget)
+        self.assertIn("| suit | 1 | 0 | 0 | 0 | 0 | 1 |", budget)
+        self.assertIn("The declaring firm's goal: A Protected Market 68, Cheaper Inputs 1", budget)
+        self.assertIn("The state's actions, the whole run: is placed under inquiry 500.", budget)
+        self.assertIn("**Are declared moves within § 4.6's budget?** Yes", budget)
+        self.assertIn("The cap broke 1 times", budget)
+
+    def test_a_run_over_budget_is_said_to_be(self):
+        lines = [line.replace("n_pa_declared=0", "n_pa_declared=1") for line in pa_log(countries=21)]
+        out = ai_probe_report.report(ai_probe_report.parse_lines(lines, self.key), self.key)
+        self.assertIn("**Are declared moves within § 4.6's budget?** No: 1840s: the 20 largest median 10.0 a decade", out)
 
 
 if __name__ == "__main__":

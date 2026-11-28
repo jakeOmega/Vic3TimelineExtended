@@ -26,7 +26,12 @@ te_company_failing_monthly_effect = {
 	}
 	every_company = {
 		if = {
-			limit = { te_company_fails_this_month = yes }
+			# A firm on a Private Actors relief line counts nothing while the line runs, so an AI country does not
+			# drop it (te_pa_relief_shields, te_pa_relief_triggers.txt; private_actors.md § Relief).
+			limit = {
+				te_company_fails_this_month = yes
+				te_pa_relief_shields = no
+			}
 			if = {
 				limit = { has_variable = te_company_months_failing }
 				change_variable = { name = te_company_months_failing add = 1 }
@@ -48,6 +53,8 @@ te_company_failing_monthly_effect = {
 		}
 		random_company = {
 			limit = { te_company_is_failing = yes }
+			# Private Actors: the firm's record and its country modifiers go first (te_pa_clear_before_removal).
+			te_pa_clear_before_removal = yes
 			owner ?= {
 				remove_company = prev.type
 			}

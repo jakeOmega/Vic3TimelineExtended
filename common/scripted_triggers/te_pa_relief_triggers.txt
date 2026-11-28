@@ -1,0 +1,179 @@
+﻿# Private Actors, relief: the triggers (docs/systems/mod_systems/private_actors.md § Relief; spec § 11; plan Task 8).
+# The effects are te_pa_relief_effects.txt's, the numbers te_pa_relief_values.txt's.
+
+# ---------------------------------------------------------------------------
+# Retrenchment (§ 11.1), company scope
+# ---------------------------------------------------------------------------
+
+# The firm is retrenching: its goal is Survival and no relief line runs (te_pa_retrench, the stage it has cut to).
+te_pa_retrenching = {
+	has_variable = te_pa_retrench
+}
+
+# Its upkeep for the holding at STAGE (te_pa_retrench_press 1, _found 2, _lab 3, _concession 4) goes unpaid: it is
+# retrenching and has cut as far as that holding. Read last in each holding's upkeep value, which then reads 0, so
+# te_pa_spend_funds spends nothing and the holding's own quarter decays it (each holding's unpaid path).
+te_pa_retrench_cuts = {
+	has_variable = te_pa_retrench
+	var:te_pa_retrench >= $STAGE$
+}
+
+# A quarter or more has passed since its last cut, so the quarter cuts the next (one a quarter, in the fixed order).
+te_pa_retrench_due = {
+	te_pa_retrench_since >= te_pa_quarter_months
+}
+
+# Task 9's hook, last in the order (§ 11.1: "then its weakest concession"): the firm holds a concession it still
+# pays for (te_pa_cn_paid_n, its last quarter's count; te_pa_abroad_effects.txt). te_pa_retrench_concession is the
+# effect.
+te_pa_retrench_has_concession = {
+	te_pa_v_cn_paid_n > 0
+}
+
+# ---------------------------------------------------------------------------
+# The relief line (§ 11.2), company scope
+# ---------------------------------------------------------------------------
+
+# A relief line runs for the firm: granted, and its five years not out. Read in a trigger_if behind its guard, so its
+# negation never reads an unset line.
+te_pa_relief_line_on = {
+	trigger_if = {
+		limit = { has_variable = te_pa_rl_until }
+		te_history_month_index < var:te_pa_rl_until
+	}
+	trigger_else = {
+		always = no
+	}
+}
+
+# The mod's failing-company rule (te_company_failing_monthly_effect, ai.md § Failing companies) holds its count at
+# nothing for the firm while a relief line runs, so an AI country does not drop it (§ 11.2). With the rule off the
+# line is paused and the count runs again.
+te_pa_relief_shields = {
+	te_pa_on = yes
+	te_pa_relief_line_on = yes
+}
+
+# ---------------------------------------------------------------------------
+# The petition for relief (§ 11.2), kind relief (code 4) on the declared-move frame
+# ---------------------------------------------------------------------------
+
+# Kind relief, at its turn (goal Survival, te_pa_act_survival) or renominated standing (te_pa_relief_nominate_standing):
+# the slot is open and it would ask (te_pa_relief_wants).
+te_pa_can_declare_relief = {
+	te_pa_move_open = yes
+	te_pa_relief_wants = yes
+}
+
+# It would petition for relief, slot or no slot (§ 11.2): its goal is Survival, its Survival score has been
+# te_pa_relief_score or more at te_pa_relief_turns turns running (this one included), it is large enough to matter
+# (te_pa_relief_large_share of the country's building levels, or Favored), no relief line runs, its wait is over (five
+# years after a Rescue or a Stand aside, ten after a Let it fail), and private ownership stands. Its standing
+# nomination (te_pa_rl_stand, § 11.3) lasts as long as this holds.
+te_pa_relief_wants = {
+	var:te_pa_goal ?= 8
+	has_variable = te_pa_surv_turns
+	var:te_pa_surv_turns >= te_pa_relief_turns
+	OR = {
+		te_pa_funds_level_share >= te_pa_relief_large_share
+		var:te_pa_posture ?= 1
+	}
+	te_pa_relief_line_on = no
+	te_pa_wait_over = { VAR = te_pa_relief_again }
+	owner = { te_pa_private_ownership_ended = no }
+}
+
+# It asks for a tariff on its output (§ 11.2): the market imports what it makes and the home country owns the market
+# (Task 5b's te_pa_pt_ask_output_tariff: its own market, the Tax Code's customs option off, a trade policy that lets a
+# tariff collect, a level to raise), and it holds no pledge already, since the relief tariff is the same five-year
+# pledge (te_pa_pl_*). Otherwise it asks for a relief line.
+te_pa_relief_asks_tariff = {
+	te_pa_pt_ask_output_tariff = yes
+	NOT = { has_variable = te_pa_pl_kind }
+}
+
+# Country scope, the move's answer (scope:te_pa_home, its record open: te_pa_relief_monthly opened it as Task 5b's
+# petitions open theirs). The petition asked for a tariff, and it can still be set: Task 5b's te_pa_pt_tariff_takeable
+# (the Tax Code's customs option off, its own market, a trade policy that lets it collect, no treaty barring it), and
+# the level is not there already (te_pa_pt_tariff_met, where Task 5b's Take it up sets nothing): a failing firm whose
+# tariff came during the countdown is rescued with the line instead.
+te_pa_relief_tariff_takeable = {
+	var:te_pa_pt_ask ?= 2
+	te_pa_pt_tariff_takeable = yes
+	te_pa_pt_tariff_met = no
+}
+
+# State scope, a seat (scope:te_pa_rl_lift_firm the firm): the lift the state holds is this firm's (its type's
+# number, te_pa_g_type; a company type is one firm).
+te_pa_relief_lift_ours = {
+	has_variable = te_pa_st_lift_type
+	exists = scope:te_pa_rl_lift_firm
+	scope:te_pa_rl_lift_firm = { has_variable = te_pa_g_type }
+	var:te_pa_st_lift_type >= scope:te_pa_rl_lift_firm.var:te_pa_g_type
+	var:te_pa_st_lift_type <= scope:te_pa_rl_lift_firm.var:te_pa_g_type
+}
+
+# A Rescue may name one term (§ 11.2): that the firm give up a cartel or a captured regulator the state knows of
+# (§ 4.6: it names only what it can see). A chartered cartel is the state's own grant, not a term to name.
+te_pa_relief_terms_open = {
+	OR = {
+		te_pa_relief_term_cartel_open = yes
+		te_pa_relief_term_reg_open = yes
+	}
+}
+
+te_pa_relief_term_cartel_open = {
+	te_pa_holds_known_cartel = yes
+	NOT = { has_variable = te_pa_charter }
+}
+
+te_pa_relief_term_reg_open = {
+	te_pa_v_reg > 0
+	var:te_pa_reg_known ?= 1
+}
+
+# The firm turns a term down (§ 11.2: "a firm with Boldness 55 turns the terms down, and that is Stand aside").
+te_pa_relief_refuses_terms = {
+	te_pa_boldness_value >= te_pa_relief_terms_bold
+}
+
+# ---------------------------------------------------------------------------
+# Country scope
+# ---------------------------------------------------------------------------
+
+# The Banking Cycle is in panic (§ 11.2: the first two years of a relief line paid at once), read only while the cycle
+# runs. Read, never written (§ 11.3).
+te_pa_banking_panic = {
+	te_banking_cycle_running = yes
+	banking_cycle_is_panic = yes
+}
+
+# The Boldness swing (§ 11.2, § 13: a signed count with a ten-year timer) is in force.
+te_pa_bold_swing_on = {
+	has_variable = te_pa_bold_swing
+	has_variable = te_pa_bold_swing_until
+	te_history_month_index < var:te_pa_bold_swing_until
+}
+
+# One of its firms has been rescued twice (§ 11.4): a second cause for "Too Large to Break"
+# (amendment_petition_events.4), with the rule on.
+te_pa_holds_twice_rescued = {
+	te_pa_on = yes
+	any_company = {
+		has_variable = te_pa_rescues
+		var:te_pa_rescues >= te_pa_relief_rescues_cause
+	}
+}
+
+# ---------------------------------------------------------------------------
+# The state's action (§ 11.2: "The state may end it early, and that is Let it fail at half strength")
+# ---------------------------------------------------------------------------
+
+# Country scope, the scripted GUI's root, with scope:te_pa_row the row (te_pa_sa_end_relief_sgui).
+te_pa_sa_can_end_relief_row = {
+	te_pa_sa_row_ours = yes
+	custom_tooltip = {
+		text = te_pa_sa_relief_on_tt
+		scope:te_pa_row ?= { var:te_pa_r_firm ?= { te_pa_relief_line_on = yes } }
+	}
+}

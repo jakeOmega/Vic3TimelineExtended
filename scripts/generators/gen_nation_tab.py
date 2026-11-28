@@ -102,6 +102,9 @@ SECTIONS = {
         "heir_ed_*",
         # Liquid Democracy with Neural Lace (te_liquid_democracy_effects.txt)
         "te_continuous_vote",
+        # Private Actors' patronage: the firms' money for an interest group, one modifier a group, refreshed each
+        # quarter from the country's total for it (te_pa_gen_patronage_quarter, te_pa_politics_effects.txt)
+        "te_pa_patronage_*",
     ),
     "society": (
         # Inheritance: a dynasty's continuity (event outcome)
@@ -215,6 +218,18 @@ KEEP_IN_LIST = {
     "te_debug_*": "debug",
     "te_tp_*": "debug (the developer-only tax probes)",
     "te_demog_fast_*": "debug (the fast demographic clock)",
+    "te_pa_cartel_*": "Private Actors' cartels: a firm's, one modifier a firm type (two each, open and secret: 652, past "
+                      "a section's MAX_GROUP), named for the firm once it is open or exposed and Restricted Supply "
+                      "while it is secret, and each carrying its type's building throughput types, which no section's "
+                      "rows place; the Private Actors tab shows each firm's cartel, and All Modifiers the modifier",
+    "te_pa_lab_*": "Private Actors' laboratories: a firm's, one modifier a firm type (326, past a section's MAX_GROUP), "
+                   "named for the firm and carrying its type's building throughput types, which no section's rows "
+                   "place; the Private Actors tab shows each firm's laboratory and its yield, and All Modifiers the "
+                   "modifier",
+    "te_pa_pr_*": "Private Actors abroad: four country costs the system's own refresh adds and removes (a defiant firm "
+                  "while its concession stands, a broken pledge for five years, a reversal for two, a play's reduced "
+                  "infamy for two), each standing for a firm's concession the ledger names; the Private Actors tab's "
+                  "detail and ledger show the cause, and All Modifiers the modifier",
     "sr_orbital_superiority": "a wartime edge from holding Earth orbit, refreshed monthly with the fleets there: it "
                               "belongs beside the anti-satellite strike's timed te_orbital_network_disrupted in "
                               "All Modifiers",
@@ -299,6 +314,13 @@ NOT_ON_COUNTRY = {
     "te_demog_census_*": "states", "te_demog_line_*": "states", "te_demog_lx_gap_labor": "states",
     "te_demog_primate_city": "states", "te_demog_provincial_neglect": "states",
     "te_demog_mt_*": "states",
+    "te_pa_found_*": "states",
+    # Private Actors' company towns (two a firm type) and strikebreaking, state modifiers from the state pulse (Task 6).
+    "te_pa_town_*": "states", "te_pa_strikebreak": "states",
+    "te_pa_relief_lift_*": "states",
+    # Private Actors' concessions abroad and their trading posts' colony growth, state modifiers from the state pulse
+    # (Task 9).
+    "te_pa_concession_*": "states", "te_pa_post_*": "states",
     "te_reserve_cadre_*": "states",
     "resettlement_*_destination": "states", "resettlement_arrivals": "the destination's buildings",
     "resettlement_transit_deaths": "the destination's buildings", "resettlement_recruits": "states",
@@ -336,6 +358,8 @@ SOURCE_GROUPS = {
     # Barracks doctrine, heir education, Liquid Democracy
     "governance": ("te_officer_academies_standing", "te_political_commissars_indoctrination", "heir_ed_*",
                    "te_continuous_vote"),
+    # Private Actors: the firms' patronage of the interest groups
+    "private_actors": ("te_pa_patronage_*",),
     "family_measures": ("te_demog_ms_*",),
     "civil_rights": ("cr_*",),
     # A colonial subject's overlord in decline, a great power's stance on colonialism
@@ -400,9 +424,11 @@ TYPE_ROWS = {
         ),
         "interest_groups": (
             # The eight approvals: tax-code views, resettlement's politics,
-            # demographic measures, pension positions
+            # demographic measures, pension positions; the eight groups'
+            # political strength (Private Actors' patronage, the armed forces'
+            # standing from training)
             "interest_group_ig_*_approval_add",
-            "interest_group_ig_armed_forces_pol_str_mult", "interest_group_ig_armed_forces_pop_attraction_mult",
+            "interest_group_ig_*_pol_str_mult", "interest_group_ig_armed_forces_pop_attraction_mult",
             "interest_group_in_government_attraction_mult",
         ),
     },

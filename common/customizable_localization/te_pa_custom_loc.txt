@@ -1,0 +1,1788 @@
+﻿# Private Actors: names and lines read from a firm's row or a ledger entry (docs/systems/mod_systems/private_actors.md).
+# Each is type = container: [ScriptContainer.GetCustom('<key>')] in the tab (Task 3). Task 1's generated
+# te_pa_row_reason_good and te_pa_row_reason_law (te_pa_gen_custom_loc.txt) name the good and the law a reason
+# carries. A later task that adds a ledger verb adds its text here, with its loc key te_pa_ledger_verb_<code>
+# (test_private_actors.py fails on a verb te_pa_ledger_add is called with and that has no line).
+
+# A ledger entry's line (te_pa_l_verb; te_pa_ledger_effects.txt lists the codes). It reads as what follows the firm's
+# name, which the tab prints first from te_pa_l_actor.
+te_pa_ledger_line = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { var:te_pa_l_verb ?= 1 }
+		localization_key = te_pa_ledger_verb_1
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 2 }
+		localization_key = te_pa_ledger_verb_2
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 3 }
+		localization_key = te_pa_ledger_verb_3
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 4 }
+		localization_key = te_pa_ledger_verb_4
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 5 }
+		localization_key = te_pa_ledger_verb_5
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 6 }
+		localization_key = te_pa_ledger_verb_6
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 7 }
+		localization_key = te_pa_ledger_verb_7
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 8 }
+		localization_key = te_pa_ledger_verb_8
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 9 }
+		localization_key = te_pa_ledger_verb_9
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 10 }
+		localization_key = te_pa_ledger_verb_10
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 11 }
+		localization_key = te_pa_ledger_verb_11
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 12 }
+		localization_key = te_pa_ledger_verb_12
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 13 }
+		localization_key = te_pa_ledger_verb_13
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 14 }
+		localization_key = te_pa_ledger_verb_14
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 15 }
+		localization_key = te_pa_ledger_verb_15
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 16 }
+		localization_key = te_pa_ledger_verb_16
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 17 }
+		localization_key = te_pa_ledger_verb_17
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 18 }
+		localization_key = te_pa_ledger_verb_18
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 19 }
+		localization_key = te_pa_ledger_verb_19
+	}
+	# The trust and the foundation (Task 4a: 20-29; te_pa_trust_effects.txt lists them)
+	text = {
+		trigger = { var:te_pa_l_verb ?= 20 }
+		localization_key = te_pa_ledger_verb_20
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 21 }
+		localization_key = te_pa_ledger_verb_21
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 22 }
+		localization_key = te_pa_ledger_verb_22
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 23 }
+		localization_key = te_pa_ledger_verb_23
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 24 }
+		localization_key = te_pa_ledger_verb_24
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 25 }
+		localization_key = te_pa_ledger_verb_25
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 26 }
+		localization_key = te_pa_ledger_verb_26
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 27 }
+		localization_key = te_pa_ledger_verb_27
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 28 }
+		localization_key = te_pa_ledger_verb_28
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 29 }
+		localization_key = te_pa_ledger_verb_29
+	}
+	# Declared moves (Task 4b: 30-33, te_pa_moves_effects.txt) and the state's actions (34-39,
+	# te_pa_actions_effects.txt). 30-33 read the kind from the entry (te_pa_ledger_move) and the reason
+	# (te_pa_ledger_why).
+	text = {
+		trigger = { var:te_pa_l_verb ?= 30 }
+		localization_key = te_pa_ledger_verb_30
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 31 }
+		localization_key = te_pa_ledger_verb_31
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 32 }
+		localization_key = te_pa_ledger_verb_32
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 33 }
+		localization_key = te_pa_ledger_verb_33
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 34 }
+		localization_key = te_pa_ledger_verb_34
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 35 }
+		localization_key = te_pa_ledger_verb_35
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 36 }
+		localization_key = te_pa_ledger_verb_36
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 37 }
+		localization_key = te_pa_ledger_verb_37
+	}
+	text = {
+		trigger = {
+			var:te_pa_l_verb ?= 38
+			var:te_pa_l_size ?= 1
+		}
+		localization_key = te_pa_ledger_verb_38_found
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 38 }
+		localization_key = te_pa_ledger_verb_38
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 39 }
+		localization_key = te_pa_ledger_verb_39
+	}
+	# Task 5a's politics (te_pa_politics_effects.txt lists 40-49)
+	text = {
+		trigger = { var:te_pa_l_verb ?= 40 }
+		localization_key = te_pa_ledger_verb_40
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 41 }
+		localization_key = te_pa_ledger_verb_41
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 42 }
+		localization_key = te_pa_ledger_verb_42
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 43 }
+		localization_key = te_pa_ledger_verb_43
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 44 }
+		localization_key = te_pa_ledger_verb_44
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 45 }
+		localization_key = te_pa_ledger_verb_45
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 46 }
+		localization_key = te_pa_ledger_verb_46
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 47 }
+		localization_key = te_pa_ledger_verb_47
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 48 }
+		localization_key = te_pa_ledger_verb_48
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 49 }
+		localization_key = te_pa_ledger_verb_49
+	}
+	# Task 5b: the petition for a law or a tariff, its sides and the government's pledge (te_pa_politics_effects.txt
+	# lists 50-57)
+	text = {
+		trigger = { var:te_pa_l_verb ?= 50 }
+		localization_key = te_pa_ledger_verb_50
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 51 }
+		localization_key = te_pa_ledger_verb_51
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 52 }
+		localization_key = te_pa_ledger_verb_52
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 53 }
+		localization_key = te_pa_ledger_verb_53
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 54 }
+		localization_key = te_pa_ledger_verb_54
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 55 }
+		localization_key = te_pa_ledger_verb_55
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 56 }
+		localization_key = te_pa_ledger_verb_56
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 57 }
+		localization_key = te_pa_ledger_verb_57
+	}
+	# Task 6's workforce (te_pa_workforce_effects.txt lists 60-74)
+	text = {
+		trigger = { var:te_pa_l_verb ?= 60 }
+		localization_key = te_pa_ledger_verb_60
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 61 }
+		localization_key = te_pa_ledger_verb_61
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 62 }
+		localization_key = te_pa_ledger_verb_62
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 63 }
+		localization_key = te_pa_ledger_verb_63
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 64 }
+		localization_key = te_pa_ledger_verb_64
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 65 }
+		localization_key = te_pa_ledger_verb_65
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 66 }
+		localization_key = te_pa_ledger_verb_66
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 67 }
+		localization_key = te_pa_ledger_verb_67
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 68 }
+		localization_key = te_pa_ledger_verb_68
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 69 }
+		localization_key = te_pa_ledger_verb_69
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 70 }
+		localization_key = te_pa_ledger_verb_70
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 71 }
+		localization_key = te_pa_ledger_verb_71
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 72 }
+		localization_key = te_pa_ledger_verb_72
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 73 }
+		localization_key = te_pa_ledger_verb_73
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 74 }
+		localization_key = te_pa_ledger_verb_74
+	}
+	# Task 7's technology (te_pa_tech_effects.txt lists 80-88)
+	text = {
+		trigger = { var:te_pa_l_verb ?= 80 }
+		localization_key = te_pa_ledger_verb_80
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 81 }
+		localization_key = te_pa_ledger_verb_81
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 82 }
+		localization_key = te_pa_ledger_verb_82
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 83 }
+		localization_key = te_pa_ledger_verb_83
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 84 }
+		localization_key = te_pa_ledger_verb_84
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 85 }
+		localization_key = te_pa_ledger_verb_85
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 86 }
+		localization_key = te_pa_ledger_verb_86
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 87 }
+		localization_key = te_pa_ledger_verb_87
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 88 }
+		localization_key = te_pa_ledger_verb_88
+	}
+	# Task 8's relief (te_pa_relief_effects.txt lists 100-109)
+	text = {
+		trigger = { var:te_pa_l_verb ?= 100 }
+		localization_key = te_pa_ledger_verb_100
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 101 }
+		localization_key = te_pa_ledger_verb_101
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 102 }
+		localization_key = te_pa_ledger_verb_102
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 103 }
+		localization_key = te_pa_ledger_verb_103
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 104 }
+		localization_key = te_pa_ledger_verb_104
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 105 }
+		localization_key = te_pa_ledger_verb_105
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 106 }
+		localization_key = te_pa_ledger_verb_106
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 107 }
+		localization_key = te_pa_ledger_verb_107
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 108 }
+		localization_key = te_pa_ledger_verb_108
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 109 }
+		localization_key = te_pa_ledger_verb_109
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 120 }
+		localization_key = te_pa_ledger_verb_120
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 121 }
+		localization_key = te_pa_ledger_verb_121
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 123 }
+		localization_key = te_pa_ledger_verb_123
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 124 }
+		localization_key = te_pa_ledger_verb_124
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 125 }
+		localization_key = te_pa_ledger_verb_125
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 126 }
+		localization_key = te_pa_ledger_verb_126
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 127 }
+		localization_key = te_pa_ledger_verb_127
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 128 }
+		localization_key = te_pa_ledger_verb_128
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 129 }
+		localization_key = te_pa_ledger_verb_129
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 130 }
+		localization_key = te_pa_ledger_verb_130
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 131 }
+		localization_key = te_pa_ledger_verb_131
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 132 }
+		localization_key = te_pa_ledger_verb_132
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 133 }
+		localization_key = te_pa_ledger_verb_133
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 134 }
+		localization_key = te_pa_ledger_verb_134
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 140 }
+		localization_key = te_pa_ledger_verb_140
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 141 }
+		localization_key = te_pa_ledger_verb_141
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 142 }
+		localization_key = te_pa_ledger_verb_142
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 143 }
+		localization_key = te_pa_ledger_verb_143
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 144 }
+		localization_key = te_pa_ledger_verb_144
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 145 }
+		localization_key = te_pa_ledger_verb_145
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 146 }
+		localization_key = te_pa_ledger_verb_146
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 147 }
+		localization_key = te_pa_ledger_verb_147
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 148 }
+		localization_key = te_pa_ledger_verb_148
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 149 }
+		localization_key = te_pa_ledger_verb_149
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 150 }
+		localization_key = te_pa_ledger_verb_150
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 151 }
+		localization_key = te_pa_ledger_verb_151
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 152 }
+		localization_key = te_pa_ledger_verb_152
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 153 }
+		localization_key = te_pa_ledger_verb_153
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 154 }
+		localization_key = te_pa_ledger_verb_154
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 155 }
+		localization_key = te_pa_ledger_verb_155
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 156 }
+		localization_key = te_pa_ledger_verb_156
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 157 }
+		localization_key = te_pa_ledger_verb_157
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 158 }
+		localization_key = te_pa_ledger_verb_158
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 159 }
+		localization_key = te_pa_ledger_verb_159
+	}
+	text = {
+		localization_key = te_pa_ledger_verb_unknown
+	}
+}
+
+# The reason for a goal, on a row or on a change-of-goal ledger entry (te_pa_r_reason; te_pa_goals_effects.txt lists
+# the codes), with its figure te_pa_r_reason_val and the good or law it names.
+te_pa_reason_text = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { var:te_pa_r_reason ?= 11 }
+		localization_key = te_pa_reason_11
+	}
+	text = {
+		trigger = { var:te_pa_r_reason ?= 21 }
+		localization_key = te_pa_reason_21
+	}
+	text = {
+		trigger = { var:te_pa_r_reason ?= 31 }
+		localization_key = te_pa_reason_31
+	}
+	text = {
+		trigger = { var:te_pa_r_reason ?= 41 }
+		localization_key = te_pa_reason_41
+	}
+	text = {
+		trigger = { var:te_pa_r_reason ?= 42 }
+		localization_key = te_pa_reason_42
+	}
+	text = {
+		trigger = { var:te_pa_r_reason ?= 43 }
+		localization_key = te_pa_reason_43
+	}
+	text = {
+		trigger = { var:te_pa_r_reason ?= 44 }
+		localization_key = te_pa_reason_44
+	}
+	text = {
+		trigger = { var:te_pa_r_reason ?= 45 }
+		localization_key = te_pa_reason_45
+	}
+	text = {
+		trigger = { var:te_pa_r_reason ?= 46 }
+		localization_key = te_pa_reason_46
+	}
+	text = {
+		trigger = { var:te_pa_r_reason ?= 47 }
+		localization_key = te_pa_reason_47
+	}
+	text = {
+		trigger = { var:te_pa_r_reason ?= 51 }
+		localization_key = te_pa_reason_51
+	}
+	text = {
+		trigger = { var:te_pa_r_reason ?= 52 }
+		localization_key = te_pa_reason_52
+	}
+	text = {
+		trigger = { var:te_pa_r_reason ?= 61 }
+		localization_key = te_pa_reason_61
+	}
+	text = {
+		trigger = { var:te_pa_r_reason ?= 62 }
+		localization_key = te_pa_reason_62
+	}
+	text = {
+		trigger = { var:te_pa_r_reason ?= 63 }
+		localization_key = te_pa_reason_63
+	}
+	text = {
+		trigger = { var:te_pa_r_reason ?= 64 }
+		localization_key = te_pa_reason_64
+	}
+	text = {
+		trigger = { var:te_pa_r_reason ?= 71 }
+		localization_key = te_pa_reason_71
+	}
+	text = {
+		trigger = { var:te_pa_r_reason ?= 81 }
+		localization_key = te_pa_reason_81
+	}
+	text = {
+		trigger = { var:te_pa_r_reason ?= 82 }
+		localization_key = te_pa_reason_82
+	}
+	text = {
+		trigger = { var:te_pa_r_reason ?= 83 }
+		localization_key = te_pa_reason_83
+	}
+	text = {
+		trigger = { var:te_pa_r_reason ?= 84 }
+		localization_key = te_pa_reason_84
+	}
+	text = {
+		trigger = { var:te_pa_r_reason ?= 85 }
+		localization_key = te_pa_reason_85
+	}
+	text = {
+		localization_key = te_pa_reason_none
+	}
+}
+
+# A row's goal (te_pa_r_goal), by name.
+te_pa_goal_name = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { var:te_pa_r_goal ?= 1 }
+		localization_key = te_pa_goal_1
+	}
+	text = {
+		trigger = { var:te_pa_r_goal ?= 2 }
+		localization_key = te_pa_goal_2
+	}
+	text = {
+		trigger = { var:te_pa_r_goal ?= 3 }
+		localization_key = te_pa_goal_3
+	}
+	text = {
+		trigger = { var:te_pa_r_goal ?= 4 }
+		localization_key = te_pa_goal_4
+	}
+	text = {
+		trigger = { var:te_pa_r_goal ?= 5 }
+		localization_key = te_pa_goal_5
+	}
+	text = {
+		trigger = { var:te_pa_r_goal ?= 6 }
+		localization_key = te_pa_goal_6
+	}
+	text = {
+		trigger = { var:te_pa_r_goal ?= 7 }
+		localization_key = te_pa_goal_7
+	}
+	text = {
+		trigger = { var:te_pa_r_goal ?= 8 }
+		localization_key = te_pa_goal_8
+	}
+	text = {
+		localization_key = te_pa_goal_0
+	}
+}
+
+# A row's condition (te_pa_r_cond: 1 prospering, 0 steady, -1 failing).
+te_pa_cond_name = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { var:te_pa_r_cond ?= 1 }
+		localization_key = te_pa_cond_prospering
+	}
+	text = {
+		trigger = { var:te_pa_r_cond ?= -1 }
+		localization_key = te_pa_cond_failing
+	}
+	text = {
+		localization_key = te_pa_cond_steady
+	}
+}
+
+# A row's posture (te_pa_r_posture: 1 Favored, 0 Tolerated, -1 Restrained).
+te_pa_posture_name = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { var:te_pa_r_posture ?= 1 }
+		localization_key = te_pa_posture_favored
+	}
+	text = {
+		trigger = { var:te_pa_r_posture ?= -1 }
+		localization_key = te_pa_posture_restrained
+	}
+	text = {
+		localization_key = te_pa_posture_tolerated
+	}
+}
+
+# The tab (Task 3). A row's stance on the law being enacted (te_pa_r_stance_enacting, -2 to 2; Task 1's
+# te_pa_gen_stance_enacting, which can fall between whole points: the labor laws' middle steps weigh half).
+te_pa_stance_name = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { var:te_pa_r_stance_enacting ?= 0 }
+		localization_key = te_pa_stance_none
+	}
+	text = {
+		trigger = {
+			has_variable = te_pa_r_stance_enacting
+			var:te_pa_r_stance_enacting <= -1.5
+		}
+		localization_key = te_pa_stance_against_strongly
+	}
+	text = {
+		trigger = {
+			has_variable = te_pa_r_stance_enacting
+			var:te_pa_r_stance_enacting < 0
+		}
+		localization_key = te_pa_stance_against
+	}
+	text = {
+		trigger = {
+			has_variable = te_pa_r_stance_enacting
+			var:te_pa_r_stance_enacting >= 1.5
+		}
+		localization_key = te_pa_stance_for_strongly
+	}
+	text = {
+		trigger = {
+			has_variable = te_pa_r_stance_enacting
+			var:te_pa_r_stance_enacting > 0
+		}
+		localization_key = te_pa_stance_for
+	}
+	text = {
+		localization_key = te_pa_stance_none
+	}
+}
+
+# The overview's goal: the goal most of the country's firms hold (te_pa_ov_goal, te_pa_ov_refresh).
+te_pa_ov_goal_name = {
+	type = country
+	random_valid = no
+	text = {
+		trigger = { var:te_pa_ov_goal ?= 1 }
+		localization_key = te_pa_goal_1
+	}
+	text = {
+		trigger = { var:te_pa_ov_goal ?= 2 }
+		localization_key = te_pa_goal_2
+	}
+	text = {
+		trigger = { var:te_pa_ov_goal ?= 3 }
+		localization_key = te_pa_goal_3
+	}
+	text = {
+		trigger = { var:te_pa_ov_goal ?= 4 }
+		localization_key = te_pa_goal_4
+	}
+	text = {
+		trigger = { var:te_pa_ov_goal ?= 5 }
+		localization_key = te_pa_goal_5
+	}
+	text = {
+		trigger = { var:te_pa_ov_goal ?= 6 }
+		localization_key = te_pa_goal_6
+	}
+	text = {
+		trigger = { var:te_pa_ov_goal ?= 7 }
+		localization_key = te_pa_goal_7
+	}
+	text = {
+		trigger = { var:te_pa_ov_goal ?= 8 }
+		localization_key = te_pa_goal_8
+	}
+	text = {
+		localization_key = te_pa_goal_0
+	}
+}
+
+# The overview's goal by its short name, for the box (a goal's full name runs past its 154): te_pa_ov_goal.
+te_pa_ov_goal_short = {
+	type = country
+	random_valid = no
+	text = {
+		trigger = { var:te_pa_ov_goal ?= 1 }
+		localization_key = te_pa_goal_short_1
+	}
+	text = {
+		trigger = { var:te_pa_ov_goal ?= 2 }
+		localization_key = te_pa_goal_short_2
+	}
+	text = {
+		trigger = { var:te_pa_ov_goal ?= 3 }
+		localization_key = te_pa_goal_short_3
+	}
+	text = {
+		trigger = { var:te_pa_ov_goal ?= 4 }
+		localization_key = te_pa_goal_short_4
+	}
+	text = {
+		trigger = { var:te_pa_ov_goal ?= 5 }
+		localization_key = te_pa_goal_short_5
+	}
+	text = {
+		trigger = { var:te_pa_ov_goal ?= 6 }
+		localization_key = te_pa_goal_short_6
+	}
+	text = {
+		trigger = { var:te_pa_ov_goal ?= 7 }
+		localization_key = te_pa_goal_short_7
+	}
+	text = {
+		trigger = { var:te_pa_ov_goal ?= 8 }
+		localization_key = te_pa_goal_short_8
+	}
+	text = {
+		localization_key = te_pa_goal_0
+	}
+}
+
+# What a row's posture does (te_pa_r_posture), for the posture's hover: the same lines the posture buttons print.
+te_pa_posture_does = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { var:te_pa_r_posture ?= 1 }
+		localization_key = te_pa_posture_favored_does_tt
+	}
+	text = {
+		trigger = { var:te_pa_r_posture ?= -1 }
+		localization_key = te_pa_posture_restrained_does_tt
+	}
+	text = {
+		localization_key = te_pa_posture_tolerated_does_tt
+	}
+}
+
+# The trust (Task 4). A row's cartel, as the state knows it (te_pa_r_cartel above 0 only once it is open or exposed):
+# chartered (te_pa_r_charter 1, Task 4b), lawful under the antitrust law in force (te_pa_r_cartel_open 1), or known
+# and illegal.
+te_pa_cartel_status = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { var:te_pa_r_charter ?= 1 }
+		localization_key = te_pa_cartel_status_charter
+	}
+	text = {
+		trigger = { var:te_pa_r_cartel_open ?= 1 }
+		localization_key = te_pa_cartel_status_open
+	}
+	text = {
+		localization_key = te_pa_cartel_status_illegal
+	}
+}
+
+# Declared moves (Task 4b; te_pa_moves_effects.txt). A move's line in the ledger (verbs 30-33), by its verb and its
+# kind (te_pa_l_kind): what follows the firm's name. A new kind of petition adds its four lines here.
+te_pa_ledger_move = {
+	type = container
+	random_valid = no
+	# A grant that came too late (te_pa_l_why 16, the answers' moot branch): any kind, before the kind's own lines.
+	text = {
+		trigger = {
+			var:te_pa_l_verb ?= 31
+			var:te_pa_l_why ?= 16
+		}
+		localization_key = te_pa_ledger_move_31_moot
+	}
+	text = {
+		trigger = {
+			var:te_pa_l_verb ?= 30
+			var:te_pa_l_kind ?= 1
+		}
+		localization_key = te_pa_ledger_move_30_1
+	}
+	text = {
+		trigger = {
+			var:te_pa_l_verb ?= 31
+			var:te_pa_l_kind ?= 1
+		}
+		localization_key = te_pa_ledger_move_31_1
+	}
+	text = {
+		trigger = {
+			var:te_pa_l_verb ?= 32
+			var:te_pa_l_kind ?= 1
+		}
+		localization_key = te_pa_ledger_move_32_1
+	}
+	text = {
+		trigger = {
+			var:te_pa_l_verb ?= 33
+			var:te_pa_l_kind ?= 1
+		}
+		localization_key = te_pa_ledger_move_33_1
+	}
+	text = {
+		trigger = {
+			var:te_pa_l_verb ?= 30
+			var:te_pa_l_kind ?= 2
+		}
+		localization_key = te_pa_ledger_move_30_2
+	}
+	text = {
+		trigger = {
+			var:te_pa_l_verb ?= 31
+			var:te_pa_l_kind ?= 2
+		}
+		localization_key = te_pa_ledger_move_31_2
+	}
+	text = {
+		trigger = {
+			var:te_pa_l_verb ?= 32
+			var:te_pa_l_kind ?= 2
+		}
+		localization_key = te_pa_ledger_move_32_2
+	}
+	text = {
+		trigger = {
+			var:te_pa_l_verb ?= 33
+			var:te_pa_l_kind ?= 2
+		}
+		localization_key = te_pa_ledger_move_33_2
+	}
+	# Task 5b: the petition for a law or a tariff (kind 3), by what it asks for (te_pa_l_ask: 1 a law, 2 a tariff on
+	# its output, 3 a lower tariff on its input, 4 Antitrust Enforcement, 5 a labor law, Task 6), then the kind's own
+	# line.
+	text = {
+		trigger = {
+			var:te_pa_l_verb ?= 30
+			var:te_pa_l_kind ?= 3
+			var:te_pa_l_ask ?= 1
+		}
+		localization_key = te_pa_ledger_move_30_3_law
+	}
+	text = {
+		trigger = {
+			var:te_pa_l_verb ?= 30
+			var:te_pa_l_kind ?= 3
+			var:te_pa_l_ask ?= 4
+		}
+		localization_key = te_pa_ledger_move_30_3_antitrust
+	}
+	text = {
+		trigger = {
+			var:te_pa_l_verb ?= 30
+			var:te_pa_l_kind ?= 3
+			var:te_pa_l_ask ?= 2
+		}
+		localization_key = te_pa_ledger_move_30_3_raise
+	}
+	text = {
+		trigger = {
+			var:te_pa_l_verb ?= 30
+			var:te_pa_l_kind ?= 3
+			var:te_pa_l_ask ?= 3
+		}
+		localization_key = te_pa_ledger_move_30_3_lower
+	}
+	text = {
+		trigger = {
+			var:te_pa_l_verb ?= 30
+			var:te_pa_l_kind ?= 3
+			var:te_pa_l_ask ?= 5
+		}
+		localization_key = te_pa_ledger_move_30_3_labor
+	}
+	text = {
+		trigger = {
+			var:te_pa_l_verb ?= 30
+			var:te_pa_l_kind ?= 3
+		}
+		localization_key = te_pa_ledger_move_30_3
+	}
+	text = {
+		trigger = {
+			var:te_pa_l_verb ?= 31
+			var:te_pa_l_kind ?= 3
+			var:te_pa_l_ask ?= 1
+		}
+		localization_key = te_pa_ledger_move_31_3_law
+	}
+	text = {
+		trigger = {
+			var:te_pa_l_verb ?= 31
+			var:te_pa_l_kind ?= 3
+			var:te_pa_l_ask ?= 4
+		}
+		localization_key = te_pa_ledger_move_31_3_antitrust
+	}
+	text = {
+		trigger = {
+			var:te_pa_l_verb ?= 31
+			var:te_pa_l_kind ?= 3
+			var:te_pa_l_ask ?= 2
+		}
+		localization_key = te_pa_ledger_move_31_3_raise
+	}
+	text = {
+		trigger = {
+			var:te_pa_l_verb ?= 31
+			var:te_pa_l_kind ?= 3
+			var:te_pa_l_ask ?= 3
+		}
+		localization_key = te_pa_ledger_move_31_3_lower
+	}
+	text = {
+		trigger = {
+			var:te_pa_l_verb ?= 31
+			var:te_pa_l_kind ?= 3
+			var:te_pa_l_ask ?= 5
+		}
+		localization_key = te_pa_ledger_move_31_3_labor
+	}
+	text = {
+		trigger = {
+			var:te_pa_l_verb ?= 31
+			var:te_pa_l_kind ?= 3
+		}
+		localization_key = te_pa_ledger_move_31_3
+	}
+	text = {
+		trigger = {
+			var:te_pa_l_verb ?= 32
+			var:te_pa_l_kind ?= 3
+			var:te_pa_l_ask ?= 1
+		}
+		localization_key = te_pa_ledger_move_32_3_law
+	}
+	text = {
+		trigger = {
+			var:te_pa_l_verb ?= 32
+			var:te_pa_l_kind ?= 3
+			var:te_pa_l_ask ?= 4
+		}
+		localization_key = te_pa_ledger_move_32_3_antitrust
+	}
+	text = {
+		trigger = {
+			var:te_pa_l_verb ?= 32
+			var:te_pa_l_kind ?= 3
+			var:te_pa_l_ask ?= 2
+		}
+		localization_key = te_pa_ledger_move_32_3_raise
+	}
+	text = {
+		trigger = {
+			var:te_pa_l_verb ?= 32
+			var:te_pa_l_kind ?= 3
+			var:te_pa_l_ask ?= 3
+		}
+		localization_key = te_pa_ledger_move_32_3_lower
+	}
+	text = {
+		trigger = {
+			var:te_pa_l_verb ?= 32
+			var:te_pa_l_kind ?= 3
+			var:te_pa_l_ask ?= 5
+		}
+		localization_key = te_pa_ledger_move_32_3_labor
+	}
+	text = {
+		trigger = {
+			var:te_pa_l_verb ?= 32
+			var:te_pa_l_kind ?= 3
+		}
+		localization_key = te_pa_ledger_move_32_3
+	}
+	text = {
+		trigger = {
+			var:te_pa_l_verb ?= 33
+			var:te_pa_l_kind ?= 3
+			var:te_pa_l_ask ?= 1
+		}
+		localization_key = te_pa_ledger_move_33_3_law
+	}
+	text = {
+		trigger = {
+			var:te_pa_l_verb ?= 33
+			var:te_pa_l_kind ?= 3
+			var:te_pa_l_ask ?= 4
+		}
+		localization_key = te_pa_ledger_move_33_3_antitrust
+	}
+	text = {
+		trigger = {
+			var:te_pa_l_verb ?= 33
+			var:te_pa_l_kind ?= 3
+			var:te_pa_l_ask ?= 2
+		}
+		localization_key = te_pa_ledger_move_33_3_raise
+	}
+	text = {
+		trigger = {
+			var:te_pa_l_verb ?= 33
+			var:te_pa_l_kind ?= 3
+			var:te_pa_l_ask ?= 3
+		}
+		localization_key = te_pa_ledger_move_33_3_lower
+	}
+	text = {
+		trigger = {
+			var:te_pa_l_verb ?= 33
+			var:te_pa_l_kind ?= 3
+			var:te_pa_l_ask ?= 5
+		}
+		localization_key = te_pa_ledger_move_33_3_labor
+	}
+	text = {
+		trigger = {
+			var:te_pa_l_verb ?= 33
+			var:te_pa_l_kind ?= 3
+		}
+		localization_key = te_pa_ledger_move_33_3
+	}
+	# Task 8's relief (kind 4): ask 2 a tariff on its output, 6 a relief line
+	text = {
+		trigger = {
+			var:te_pa_l_verb ?= 30
+			var:te_pa_l_kind ?= 4
+			var:te_pa_l_ask ?= 2
+		}
+		localization_key = te_pa_ledger_move_30_4_tariff
+	}
+	text = {
+		trigger = {
+			var:te_pa_l_verb ?= 30
+			var:te_pa_l_kind ?= 4
+			var:te_pa_l_ask ?= 6
+		}
+		localization_key = te_pa_ledger_move_30_4_line
+	}
+	text = {
+		trigger = {
+			var:te_pa_l_verb ?= 30
+			var:te_pa_l_kind ?= 4
+		}
+		localization_key = te_pa_ledger_move_30_4
+	}
+	text = {
+		trigger = {
+			var:te_pa_l_verb ?= 31
+			var:te_pa_l_kind ?= 4
+			var:te_pa_l_ask ?= 2
+		}
+		localization_key = te_pa_ledger_move_31_4_tariff
+	}
+	text = {
+		trigger = {
+			var:te_pa_l_verb ?= 31
+			var:te_pa_l_kind ?= 4
+			var:te_pa_l_ask ?= 6
+		}
+		localization_key = te_pa_ledger_move_31_4_line
+	}
+	text = {
+		trigger = {
+			var:te_pa_l_verb ?= 31
+			var:te_pa_l_kind ?= 4
+		}
+		localization_key = te_pa_ledger_move_31_4
+	}
+	text = {
+		trigger = {
+			var:te_pa_l_verb ?= 32
+			var:te_pa_l_kind ?= 4
+		}
+		localization_key = te_pa_ledger_move_32_4
+	}
+	text = {
+		trigger = {
+			var:te_pa_l_verb ?= 33
+			var:te_pa_l_kind ?= 4
+		}
+		localization_key = te_pa_ledger_move_33_4
+	}
+	# Task 10's protection (kind 5): the state is the move's target (te_pa_l_target)
+	text = {
+		trigger = {
+			var:te_pa_l_verb ?= 30
+			var:te_pa_l_kind ?= 5
+		}
+		localization_key = te_pa_ledger_move_30_5
+	}
+	text = {
+		trigger = {
+			var:te_pa_l_verb ?= 31
+			var:te_pa_l_kind ?= 5
+		}
+		localization_key = te_pa_ledger_move_31_5
+	}
+	text = {
+		trigger = {
+			var:te_pa_l_verb ?= 32
+			var:te_pa_l_kind ?= 5
+		}
+		localization_key = te_pa_ledger_move_32_5
+	}
+	text = {
+		trigger = {
+			var:te_pa_l_verb ?= 33
+			var:te_pa_l_kind ?= 5
+		}
+		localization_key = te_pa_ledger_move_33_5
+	}
+	text = {
+		localization_key = te_pa_ledger_move_unknown
+	}
+}
+
+# Why a move was answered as it was (te_pa_l_why; te_pa_moves_values.txt lists the codes), after the line: nothing
+# for a player's own answer, the reason an AI government's answer or the posture's default rests on otherwise.
+te_pa_ledger_why = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { var:te_pa_l_why ?= 1 }
+		localization_key = te_pa_why_1
+	}
+	text = {
+		trigger = { var:te_pa_l_why ?= 2 }
+		localization_key = te_pa_why_2
+	}
+	text = {
+		trigger = { var:te_pa_l_why ?= 3 }
+		localization_key = te_pa_why_3
+	}
+	text = {
+		trigger = { var:te_pa_l_why ?= 4 }
+		localization_key = te_pa_why_4
+	}
+	text = {
+		trigger = { var:te_pa_l_why ?= 5 }
+		localization_key = te_pa_why_5
+	}
+	text = {
+		trigger = { var:te_pa_l_why ?= 6 }
+		localization_key = te_pa_why_6
+	}
+	text = {
+		trigger = { var:te_pa_l_why ?= 7 }
+		localization_key = te_pa_why_7
+	}
+	text = {
+		trigger = { var:te_pa_l_why ?= 8 }
+		localization_key = te_pa_why_8
+	}
+	text = {
+		trigger = { var:te_pa_l_why ?= 9 }
+		localization_key = te_pa_why_9
+	}
+	text = {
+		trigger = { var:te_pa_l_why ?= 10 }
+		localization_key = te_pa_why_10
+	}
+	text = {
+		trigger = { var:te_pa_l_why ?= 11 }
+		localization_key = te_pa_why_11
+	}
+	text = {
+		trigger = { var:te_pa_l_why ?= 12 }
+		localization_key = te_pa_why_12
+	}
+	text = {
+		trigger = { var:te_pa_l_why ?= 13 }
+		localization_key = te_pa_why_13
+	}
+	text = {
+		trigger = { var:te_pa_l_why ?= 14 }
+		localization_key = te_pa_why_14
+	}
+	text = {
+		trigger = { var:te_pa_l_why ?= 15 }
+		localization_key = te_pa_why_15
+	}
+	text = {
+		localization_key = te_pa_why_none
+	}
+}
+
+# A row's declared move (te_pa_r_move_kind, 0 for none), for the row's line. A new kind adds its line.
+te_pa_row_move_kind = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { var:te_pa_r_move_kind ?= 1 }
+		localization_key = te_pa_move_kind_1
+	}
+	text = {
+		trigger = { var:te_pa_r_move_kind ?= 2 }
+		localization_key = te_pa_move_kind_2
+	}
+	text = {
+		trigger = {
+			var:te_pa_r_move_kind ?= 3
+			var:te_pa_r_move_ask ?= 1
+		}
+		localization_key = te_pa_row_move_kind_3_law
+	}
+	text = {
+		trigger = {
+			var:te_pa_r_move_kind ?= 3
+			var:te_pa_r_move_ask ?= 4
+		}
+		localization_key = te_pa_row_move_kind_3_antitrust
+	}
+	text = {
+		trigger = {
+			var:te_pa_r_move_kind ?= 3
+			var:te_pa_r_move_ask ?= 2
+		}
+		localization_key = te_pa_row_move_kind_3_raise
+	}
+	text = {
+		trigger = {
+			var:te_pa_r_move_kind ?= 3
+			var:te_pa_r_move_ask ?= 3
+		}
+		localization_key = te_pa_row_move_kind_3_lower
+	}
+	text = {
+		trigger = {
+			var:te_pa_r_move_kind ?= 3
+			var:te_pa_r_move_ask ?= 5
+		}
+		localization_key = te_pa_row_move_kind_3_labor
+	}
+	text = {
+		trigger = { var:te_pa_r_move_kind ?= 3 }
+		localization_key = te_pa_move_kind_3
+	}
+	# Task 8's relief (kind 4)
+	text = {
+		trigger = {
+			var:te_pa_r_move_kind ?= 4
+			var:te_pa_r_move_ask ?= 2
+		}
+		localization_key = te_pa_move_kind_4_tariff
+	}
+	text = {
+		trigger = {
+			var:te_pa_r_move_kind ?= 4
+			var:te_pa_r_move_ask ?= 6
+		}
+		localization_key = te_pa_move_kind_4_line
+	}
+	text = {
+		trigger = { var:te_pa_r_move_kind ?= 4 }
+		localization_key = te_pa_move_kind_4
+	}
+	# Task 10's protection (kind 5)
+	text = {
+		trigger = { var:te_pa_r_move_kind ?= 5 }
+		localization_key = te_pa_move_kind_5
+	}
+	text = {
+		localization_key = te_pa_move_kind_unknown
+	}
+}
+
+# The declared move against the shown country (its te_pa_move_kind), for the notice and the top-bar alerts. A new
+# kind adds its line.
+te_pa_move_kind_now = {
+	type = country
+	random_valid = no
+	text = {
+		trigger = { var:te_pa_move_kind ?= 1 }
+		localization_key = te_pa_move_kind_1
+	}
+	text = {
+		trigger = { var:te_pa_move_kind ?= 2 }
+		localization_key = te_pa_move_kind_2
+	}
+	text = {
+		trigger = {
+			var:te_pa_move_kind ?= 3
+			var:te_pa_move_firm ?= { var:te_pa_move_ask ?= 1 }
+		}
+		localization_key = te_pa_move_kind_3_law
+	}
+	text = {
+		trigger = {
+			var:te_pa_move_kind ?= 3
+			var:te_pa_move_firm ?= { var:te_pa_move_ask ?= 4 }
+		}
+		localization_key = te_pa_move_kind_3_antitrust
+	}
+	text = {
+		trigger = {
+			var:te_pa_move_kind ?= 3
+			var:te_pa_move_firm ?= { var:te_pa_move_ask ?= 2 }
+		}
+		localization_key = te_pa_move_kind_3_raise
+	}
+	text = {
+		trigger = {
+			var:te_pa_move_kind ?= 3
+			var:te_pa_move_firm ?= { var:te_pa_move_ask ?= 3 }
+		}
+		localization_key = te_pa_move_kind_3_lower
+	}
+	text = {
+		trigger = {
+			var:te_pa_move_kind ?= 3
+			var:te_pa_move_firm ?= { var:te_pa_move_ask ?= 5 }
+		}
+		localization_key = te_pa_move_kind_3_labor
+	}
+	text = {
+		trigger = { var:te_pa_move_kind ?= 3 }
+		localization_key = te_pa_move_kind_3
+	}
+	# Task 8's relief (kind 4)
+	text = {
+		trigger = {
+			var:te_pa_move_kind ?= 4
+			var:te_pa_move_firm ?= { var:te_pa_move_ask ?= 2 }
+		}
+		localization_key = te_pa_move_kind_4_tariff
+	}
+	text = {
+		trigger = {
+			var:te_pa_move_kind ?= 4
+			var:te_pa_move_firm ?= { var:te_pa_move_ask ?= 6 }
+		}
+		localization_key = te_pa_move_kind_4_line
+	}
+	text = {
+		trigger = { var:te_pa_move_kind ?= 4 }
+		localization_key = te_pa_move_kind_4
+	}
+	# Task 10's protection (kind 5): on the frontier, a Favored firm's left to its countdown is backed, and the state
+	# stakes its claim to colonize (the alerts and the notice say so)
+	text = {
+		trigger = {
+			var:te_pa_move_kind ?= 5
+			var:te_pa_move_firm ?= { var:te_pa_posture ?= 1 }
+			var:te_pa_move_target ?= { owner ?= { is_country_type = decentralized } }
+		}
+		localization_key = te_pa_move_kind_5_frontier_favored
+	}
+	text = {
+		trigger = { var:te_pa_move_kind ?= 5 }
+		localization_key = te_pa_move_kind_5
+	}
+	text = {
+		localization_key = te_pa_move_kind_unknown
+	}
+}
+
+# The answer a row's posture gives a petition left to it (§ 4.7), for the move's hover.
+te_pa_posture_default = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { var:te_pa_r_posture ?= 1 }
+		localization_key = te_pa_default_grant
+	}
+	text = {
+		trigger = { var:te_pa_r_posture ?= -1 }
+		localization_key = te_pa_default_refuse
+	}
+	text = {
+		localization_key = te_pa_default_stand
+	}
+}
+
+# The answer the declared move's firm's posture gives if the petition is left to it (§ 4.7), for the top-bar alerts:
+# the shown country's te_pa_move_firm.
+te_pa_move_default_now = {
+	type = country
+	random_valid = no
+	text = {
+		trigger = { var:te_pa_move_firm ?= { var:te_pa_posture ?= 1 } }
+		localization_key = te_pa_default_grant
+	}
+	text = {
+		trigger = { var:te_pa_move_firm ?= { var:te_pa_posture ?= -1 } }
+		localization_key = te_pa_default_refuse
+	}
+	text = {
+		localization_key = te_pa_default_stand
+	}
+}
+
+# A Politics row's interest group in or out of government (te_pa_pv_gov; Task 5a, te_pa_pol_view_one), and what that
+# means for the firms backing it, on the row's hover.
+te_pa_pol_row_gov_text = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { var:te_pa_pv_gov ?= 1 }
+		localization_key = te_pa_pol_row_gov
+	}
+	text = {
+		localization_key = te_pa_pol_row_out
+	}
+}
+
+# Task 5b: an import tariff level by its number (0 none to 3 max), vanilla's names: a petition's on its row, its ledger
+# entries and the country's record, and a pledge's in the firm's detail.
+# The row's declared move (te_pa_r_move_level).
+te_pa_row_move_level_name = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { var:te_pa_r_move_level ?= 3 }
+		localization_key = max_tariffs
+	}
+	text = {
+		trigger = { var:te_pa_r_move_level ?= 2 }
+		localization_key = high_tariffs
+	}
+	text = {
+		trigger = { var:te_pa_r_move_level ?= 1 }
+		localization_key = low_tariffs
+	}
+	text = {
+		localization_key = no_tariffs
+	}
+}
+
+# A ledger entry (te_pa_l_level).
+te_pa_ledger_level_name = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { var:te_pa_l_level ?= 3 }
+		localization_key = max_tariffs
+	}
+	text = {
+		trigger = { var:te_pa_l_level ?= 2 }
+		localization_key = high_tariffs
+	}
+	text = {
+		trigger = { var:te_pa_l_level ?= 1 }
+		localization_key = low_tariffs
+	}
+	text = {
+		localization_key = no_tariffs
+	}
+}
+
+# The country's petition (te_pa_pt_level).
+te_pa_pt_level_name = {
+	type = country
+	random_valid = no
+	text = {
+		trigger = { var:te_pa_pt_level ?= 3 }
+		localization_key = max_tariffs
+	}
+	text = {
+		trigger = { var:te_pa_pt_level ?= 2 }
+		localization_key = high_tariffs
+	}
+	text = {
+		trigger = { var:te_pa_pt_level ?= 1 }
+		localization_key = low_tariffs
+	}
+	text = {
+		localization_key = no_tariffs
+	}
+}
+
+# The row's pledge (te_pa_r_pl_level).
+te_pa_row_pl_level_name = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { var:te_pa_r_pl_level ?= 3 }
+		localization_key = max_tariffs
+	}
+	text = {
+		trigger = { var:te_pa_r_pl_level ?= 2 }
+		localization_key = high_tariffs
+	}
+	text = {
+		trigger = { var:te_pa_r_pl_level ?= 1 }
+		localization_key = low_tariffs
+	}
+	text = {
+		localization_key = no_tariffs
+	}
+}
+
+# Task 5b: the government's pledge to a row's firm (te_pa_r_pl_kind 1 a law, 2 a tariff; te_pa_r_pl_dir, _begun), for
+# the firm's detail.
+te_pa_row_pledge = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = {
+			var:te_pa_r_pl_kind ?= 1
+			var:te_pa_r_pl_begun ?= 1
+		}
+		localization_key = te_pa_row_pledge_law_begun
+	}
+	text = {
+		trigger = { var:te_pa_r_pl_kind ?= 1 }
+		localization_key = te_pa_row_pledge_law
+	}
+	text = {
+		trigger = {
+			var:te_pa_r_pl_kind ?= 2
+			var:te_pa_r_pl_dir ?= -1
+		}
+		localization_key = te_pa_row_pledge_lower
+	}
+	text = {
+		trigger = { var:te_pa_r_pl_kind ?= 2 }
+		localization_key = te_pa_row_pledge_raise
+	}
+	text = {
+		localization_key = te_pa_row_pledge_none
+	}
+}
+
+# Task 5b: the country's petition for a law or a tariff (te_pa_pt_ask), for the Politics section; Task 8's petition
+# for relief, whose record is the same, too.
+te_pa_pol_pt_ask_text = {
+	type = country
+	random_valid = no
+	text = {
+		trigger = { var:te_pa_pt_ask ?= 1 }
+		localization_key = te_pa_pol_pt_ask_law
+	}
+	text = {
+		trigger = { var:te_pa_pt_ask ?= 4 }
+		localization_key = te_pa_pol_pt_ask_antitrust
+	}
+	text = {
+		trigger = { var:te_pa_pt_ask ?= 2 }
+		localization_key = te_pa_pol_pt_ask_raise
+	}
+	text = {
+		trigger = { var:te_pa_pt_ask ?= 3 }
+		localization_key = te_pa_pol_pt_ask_lower
+	}
+	text = {
+		trigger = { var:te_pa_pt_ask ?= 5 }
+		localization_key = te_pa_pol_pt_ask_labor
+	}
+	# Task 8: a petition for relief opens the record too (kind 4): ask 6, a relief line; its tariff ask is 2's text.
+	text = {
+		trigger = { var:te_pa_pt_ask ?= 6 }
+		localization_key = te_pa_pol_pt_ask_relief
+	}
+	text = {
+		localization_key = te_pa_pol_pt_ask_unknown
+	}
+}
+
+# Task 8: a row's retrenchment (te_pa_r_retrench, 1 more than its stage: te_pa_relief_effects.txt), for the firm
+# detail's line. A holding it doesn't hold was passed over, so each line says "up to".
+te_pa_row_retrench = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { var:te_pa_r_retrench ?= 2 }
+		localization_key = te_pa_retrench_line_2
+	}
+	text = {
+		trigger = { var:te_pa_r_retrench ?= 3 }
+		localization_key = te_pa_retrench_line_3
+	}
+	text = {
+		trigger = { var:te_pa_r_retrench ?= 4 }
+		localization_key = te_pa_retrench_line_4
+	}
+	text = {
+		trigger = { var:te_pa_r_retrench ?= 5 }
+		localization_key = te_pa_retrench_line_5
+	}
+	text = {
+		localization_key = te_pa_retrench_line_1
+	}
+}
+
+# Task 9: an expulsion's reason on its ledger line (te_pa_l_ex_why, te_pa_abroad_effects.txt's te_pa_ex_expel): 0 the
+# player host's own decision, 1 the Trouble at the concession, 2 a law hostile to foreign property, 3 relations with
+# its home, 4 a firm of the host's own pressing for it.
+te_pa_ledger_ex_why = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { var:te_pa_l_ex_why ?= 1 }
+		localization_key = te_pa_ex_why_1
+	}
+	text = {
+		trigger = { var:te_pa_l_ex_why ?= 2 }
+		localization_key = te_pa_ex_why_2
+	}
+	text = {
+		trigger = { var:te_pa_l_ex_why ?= 3 }
+		localization_key = te_pa_ex_why_3
+	}
+	text = {
+		trigger = { var:te_pa_l_ex_why ?= 4 }
+		localization_key = te_pa_ex_why_4
+	}
+	text = {
+		localization_key = te_pa_ex_why_0
+	}
+}
+
+# Task 10 (§ 12.2 rule 3): the move abroad the shown country is told of (its te_pa_fm_kind), for the top-bar alert
+# te_pa_move_abroad and the notice te_pa_foreign_move: a firm's petition for protection, its turn to a protector, or a
+# host's declared expulsion (Task 9's te_pa_ex_declare), by what the shown country is to it (the protector asked, the
+# home that answers, the host that declared, or a country concerned).
+te_pa_fm_kind_now = {
+	type = country
+	random_valid = no
+	text = {
+		trigger = { var:te_pa_fm_kind ?= 5 }
+		localization_key = te_pa_fm_text_5
+	}
+	text = {
+		trigger = {
+			var:te_pa_fm_kind ?= 7
+			var:te_pa_fm_home ?= this
+		}
+		localization_key = te_pa_fm_text_7_home
+	}
+	text = {
+		trigger = {
+			var:te_pa_fm_kind ?= 7
+			var:te_pa_fm_state ?= { owner ?= prev }
+		}
+		localization_key = te_pa_fm_text_7_host
+	}
+	text = {
+		trigger = { var:te_pa_fm_kind ?= 7 }
+		localization_key = te_pa_fm_text_7
+	}
+	text = {
+		trigger = {
+			var:te_pa_fm_kind ?= 6
+			var:te_pa_fm_home ?= this
+		}
+		localization_key = te_pa_fm_text_6_home
+	}
+	text = {
+		trigger = {
+			var:te_pa_fm_kind ?= 6
+			var:te_pa_fm_prot ?= this
+		}
+		localization_key = te_pa_fm_text_6_prot
+	}
+	text = {
+		localization_key = te_pa_fm_text_6
+	}
+}
+
+# Task 10 (§ 12.2 rule 5): why a host declared an expulsion (its te_pa_ex_why), for the notice the firm's home gets.
+te_pa_ex_why_now = {
+	type = country
+	random_valid = no
+	text = {
+		trigger = { var:te_pa_ex_why ?= 1 }
+		localization_key = te_pa_ex_why_note_1
+	}
+	text = {
+		trigger = { var:te_pa_ex_why ?= 2 }
+		localization_key = te_pa_ex_why_note_2
+	}
+	text = {
+		trigger = { var:te_pa_ex_why ?= 3 }
+		localization_key = te_pa_ex_why_note_3
+	}
+	text = {
+		trigger = { var:te_pa_ex_why ?= 4 }
+		localization_key = te_pa_ex_why_note_4
+	}
+	text = {
+		localization_key = te_pa_ex_why_note_0
+	}
+}

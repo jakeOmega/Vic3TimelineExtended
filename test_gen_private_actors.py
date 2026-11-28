@@ -1,0 +1,664 @@
+"""gen_private_actors: every company type's sector, the law table against the laws, the committed outputs, a
+synthetic type end to end, and the script audits over the generated files.
+
+Run: .venv/bin/python test_gen_private_actors.py
+"""
+
+import re
+import shutil
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(ROOT / "scripts" / "generators"))
+import gen_private_actors as gen  # noqa: E402
+import private_actors_config as cfg  # noqa: E402
+
+# The groups the plan's Task 1 names, by key: the table must cover each, and no other.
+COVERED = (
+    "lawgroup_economic_system", "lawgroup_labor_rights", "lawgroup_childrens_rights",
+    "lawgroup_labour_associations", "lawgroup_ministry_of_labor", "lawgroup_antitrust",
+    "lawgroup_resource_transition", "lawgroup_automation_policy", "lawgroup_intellectual_property",
+    "lawgroup_financial_regulation", "lawgroup_electoral_finance",
+)
+SCRIPT_OUTPUTS = (gen.EFFECTS_OUT, gen.TRIGGERS_OUT, gen.VALUES_OUT, gen.CUSTOM_LOC_OUT, gen.STATIC_MODIFIERS_OUT,
+                  gen.MODIFIER_TYPES_OUT)
+OUTPUTS = (*SCRIPT_OUTPUTS, gen.LOC_OUT)
+
+_STATE = None
+
+
+def state():
+    global _STATE
+    if _STATE is None:
+        _STATE = gen.load_state(ROOT)
+    return _STATE
+
+
+def read(rel: Path) -> str:
+    return (ROOT / rel).read_text(encoding="utf-8-sig")
+
+
+def block(text: str, name: str) -> str:
+    """The body of the top-level `name = { … }` block."""
+    m = re.search(rf"^{re.escape(name)} = \{{", text, re.M)
+    if not m:
+        raise AssertionError(f"no {name} block")
+    depth, i = 0, m.end() - 1
+    while True:
+        depth += {"{": 1, "}": -1}.get(text[i], 0)
+        if depth == 0:
+            return text[m.end():i]
+        i += 1
+
+
+_ASSESS: dict = {}
+
+
+def branch(effects: str, company: str) -> str:
+    """te_pa_gen_assess's branch for one company type."""
+    if effects not in _ASSESS:
+        _ASSESS[effects] = block(effects, "te_pa_gen_assess")
+    body = _ASSESS[effects]
+    m = re.search(rf"\n\t(?:if|else_if) = \{{\n\t\tlimit = \{{ is_company_type = company_type:{company} \}}\n", body)
+    if not m:
+        raise AssertionError(f"no branch for {company}")
+    end = body.find("\n\t}", m.end())
+    return body[m.end():end]
+
+
+class CoverageTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.data = gen.Data.from_state(state())
+        cls.plan = gen.build_plan(state())
+        cls.by_company = {s.company: s for s in cls.plan.sectors}
+        cls.effects = read(gen.EFFECTS_OUT)
+
+    def test_every_company_type_has_a_branch_or_a_reason(self):
+        types = set(self.data.company_types)
+        self.assertGreater(len(types), 300)  # vanilla's and the mod's, merged
+        assess = block(self.effects, "te_pa_gen_assess")
+        for company in sorted(types):
+            with self.subTest(company=company):
+                if company in cfg.EXCLUDED_COMPANY_TYPES:
+                    self.assertTrue(cfg.EXCLUDED_COMPANY_TYPES[company].strip())
+                    self.assertNotIn(f"company_type:{company} }}", assess)
+                else:
+                    self.assertIn(company, self.by_company)
+                    branch(self.effects, company)
+
+    def test_flavored_generic_and_mod_types_are_covered(self):
+        for company in ("company_basic_steel", "company_krupp", "company_softbank", "company_east_india_company"):
+            self.assertIn(company, self.by_company)
+
+    def test_every_sector_is_non_empty(self):
+        for s in self.plan.sectors:
+            with self.subTest(company=s.company):
+                self.assertTrue(s.buildings)
+                self.assertIsNotNone(s.output)
+                self.assertGreater(s.jobs, 0)
+                self.assertTrue(s.techs)
+
+    def test_excluded_types_exist(self):
+        for company in cfg.EXCLUDED_COMPANY_TYPES:
+            self.assertIn(company, self.data.company_types)
+        self.assertIn("company_gm_name_carrier", block(read(gen.TRIGGERS_OUT), "te_pa_gen_excluded_type"))
+
+    def test_known_sectors(self):
+        steel = self.by_company["company_basic_steel"]
+        self.assertEqual(steel.inputs, ("iron", "coal"))
+        self.assertEqual(steel.output, "steel")
+        self.assertIn("manufacturing", steel.features)
+        self.assertIn("rm_industry_banned", steel.features)
+        coal = self.by_company["company_bengal_coal_company"]
+        self.assertEqual(coal.output, "coal")
+        self.assertIn("fossil", coal.features)
+        self.assertIn("extraction", coal.features)
+        rail = self.by_company["company_gwr"]
+        self.assertTrue(rail.output_local)
+        self.assertIn("infrastructure", rail.features)
+
+    def test_inputs_leave_out_local_own_and_listed_goods(self):
+        for s in self.plan.sectors:
+            made = set()
+            for b in s.buildings:
+                made |= set(gen.read_building(self.data, b).outputs)
+            for good in s.inputs:
+                with self.subTest(company=s.company, good=good):
+                    self.assertFalse(self.data.is_local(good))
+                    self.assertNotIn(good, made)
+                    self.assertNotIn(good, cfg.INPUTS_LEFT_OUT)
+
+    def test_every_feature_marks_some_type(self):
+        for name in cfg.FEATURES:
+            with self.subTest(feature=name):
+                self.assertTrue(any(name in s.features for s in self.plan.sectors))
+
+    def test_law_derived_feature_sets_read_something(self):
+        sets = gen.law_sets(self.data)
+        self.assertIn("building_steel_mill", sets["removes"]["law_industry_banned"])
+        self.assertIn("building_power_plant", sets["removes"]["law_industry_banned"])
+        self.assertNotIn("building_power_plant", sets["removes"]["law_extraction_economy"])
+        self.assertEqual(sets["subsidizes"]["law_interventionism"], {"building_airport", "building_highway"})
+        self.assertIn("bg_manufacturing", sets["collectivizes"]["law_factory_councils"])
+
+    def test_financial_companies_exist(self):
+        for company in cfg.FEATURES["financial"].companies:
+            self.assertIn(company, self.data.company_types)
+
+    def test_base_method_is_the_default_or_the_first(self):
+        # The trade center's trade-quantity group lists its default second.
+        self.assertEqual(self.data.base_method("pmg_trade_quantity_trade_center"), "pm_trade_center_trade_quantity_normal")
+        self.assertEqual(self.data.base_method("pmg_mining_equipment_building_coal_mine"),
+                         "pm_picks_and_shovels_building_coal_mine")
+
+
+class LawTableTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.data = gen.Data.from_state(state())
+
+    def test_covered_groups(self):
+        self.assertEqual(tuple(cfg.LAW_TABLE), COVERED)
+        self.assertFalse(set(cfg.EXCLUDED_LAW_GROUPS) & set(COVERED))
+        for group, why in cfg.EXCLUDED_LAW_GROUPS.items():
+            self.assertTrue(self.data.laws_of(group), group)
+            self.assertTrue(why.strip())
+
+    def test_every_law_of_a_covered_group_has_a_row(self):
+        """A law added to a covered group fails here until private_actors_config signs it."""
+        for group in COVERED:
+            with self.subTest(group=group):
+                laws = self.data.laws_of(group)
+                self.assertTrue(laws)
+                self.assertEqual(sorted(cfg.LAW_TABLE[group]), sorted(laws))
+
+    def test_every_row_has_its_reason_and_known_terms(self):
+        for group, rows in cfg.LAW_TABLE.items():
+            for law, row in rows.items():
+                with self.subTest(law=law):
+                    self.assertTrue(row.why.strip())
+                    for term in row.terms:
+                        self.assertIn(term.kind, ("feature", "all", "when", "labor", "campaign"))
+                        self.assertNotEqual(term.weight, 0)
+                        self.assertLessEqual(abs(term.weight), 2)
+                        if term.kind == "feature":
+                            self.assertIn(term.arg, cfg.FEATURES)
+                        if term.kind == "when":
+                            for condition in term.arg:
+                                self.assertIn(condition, cfg.CONDITIONS)
+
+    def test_can_enact_is_mirrored(self):
+        gated = {law for rows in cfg.LAW_TABLE.values() for law in rows if self.data.law_has_can_enact(law)}
+        self.assertEqual(gated, set(cfg.CAN_ENACT_MIRROR))
+
+    def test_collectivization_groups_match_the_laws(self):
+        sets = gen.law_sets(self.data)
+        groups = set().union(*sets["collectivizes"].values())
+        self.assertEqual(groups, {"bg_manufacturing", "bg_extraction", "bg_power", "bg_private_infrastructure", "bg_arts"})
+
+    def test_every_covered_law_has_a_stance_value(self):
+        values = read(gen.VALUES_OUT)
+        for rows in cfg.LAW_TABLE.values():
+            for law, row in rows.items():
+                with self.subTest(law=law):
+                    body = block(values, f"te_pa_gen_stance_{law}")
+                    if row.terms:
+                        self.assertIn("min = -2", body)
+                        self.assertIn("max = 2", body)
+                    else:
+                        self.assertEqual(body.strip(), "value = 0")
+
+    def test_chains_name_every_signed_law(self):
+        values = read(gen.VALUES_OUT)
+        triggers = read(gen.TRIGGERS_OUT)
+        enacting = block(values, "te_pa_gen_stance_enacting")
+        worst = block(values, "te_pa_gen_stance_in_force_worst")
+        best = block(values, "te_pa_gen_stance_best_available")
+        for rows in cfg.LAW_TABLE.values():
+            for law, row in rows.items():
+                block(triggers, f"te_pa_gen_law_open_{law}")
+                if not row.terms:
+                    continue
+                with self.subTest(law=law):
+                    self.assertIn(f"is_enacting_law = law_type:{law} }} }} value = te_pa_gen_stance_{law}", enacting)
+                    self.assertIn(f"max = te_pa_gen_stance_{law}", worst)
+                    self.assertIn(f"te_pa_gen_law_open_{law} = yes }} }} min = te_pa_gen_stance_{law}", best)
+
+    def test_stance_terms_render(self):
+        values = read(gen.VALUES_OUT)
+        self.assertIn("if = { limit = { var:te_pa_g_f_fossil ?= 1 } add = -2 }",
+                      block(values, "te_pa_gen_stance_law_managed_fossil_phaseout"))
+        self.assertIn("add = { value = te_pa_gen_labor_band multiply = -1 }",
+                      block(values, "te_pa_gen_stance_law_worker_protections"))
+        self.assertIn("add = { value = te_pa_gen_campaign_share multiply = 2 }",
+                      block(values, "te_pa_gen_stance_law_unregulated_donations"))
+        self.assertIn("add = -2", block(values, "te_pa_gen_stance_law_command_economy"))
+        self.assertIn(cfg.CONDITIONS["big"], block(values, "te_pa_gen_stance_law_trust_busting"))
+
+
+class TemperamentTest(unittest.TestCase):
+    """§ 5.3's tables against the real lists: every personality trait and character ideology has weights or a
+    reason to have none, so one added later can't slip past (the law table's rule, for temperament)."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.data = gen.Data.from_state(state())
+        cls.plan = gen.build_plan(state())
+        cls.values = read(gen.VALUES_OUT)
+
+    def test_every_personality_trait_has_a_row(self):
+        traits = self.data.personality_traits()
+        self.assertGreater(len(traits), 40)
+        for trait in traits:
+            with self.subTest(trait=trait):
+                neutral = trait in cfg.NEUTRAL_TRAITS or trait.startswith(cfg.NEUTRAL_TRAIT_PREFIXES)
+                self.assertNotEqual(trait in cfg.TRAIT_TEMPERAMENT, neutral, "weights or a reason, not both")
+        for trait, reason in cfg.NEUTRAL_TRAITS.items():
+            self.assertIn(trait, traits)
+            self.assertTrue(reason.strip())
+        for trait in cfg.TRAIT_TEMPERAMENT:
+            self.assertIn(trait, traits)
+
+    def test_every_character_ideology_has_a_row(self):
+        ideologies = self.data.character_ideologies()
+        self.assertGreater(len(ideologies), 50)  # vanilla's 48 and the mod's 6
+        for ideology in ideologies:
+            with self.subTest(ideology=ideology):
+                self.assertNotEqual(ideology in cfg.IDEOLOGY_TEMPERAMENT, ideology in cfg.NEUTRAL_IDEOLOGIES)
+        for ideology in (*cfg.IDEOLOGY_TEMPERAMENT, *cfg.NEUTRAL_IDEOLOGIES):
+            self.assertIn(ideology, ideologies)
+
+    def test_weights_name_known_axes(self):
+        for table in (cfg.TRAIT_TEMPERAMENT, cfg.IDEOLOGY_TEMPERAMENT):
+            for key, weights in table.items():
+                with self.subTest(key=key):
+                    self.assertTrue(weights)
+                    self.assertLessEqual(set(weights), set(cfg.TEMPERAMENT_AXES))
+                    for weight in weights.values():
+                        self.assertTrue(-1 <= weight <= 1 and weight != 0)
+
+    def test_each_axis_renders_clamped_through_the_executive(self):
+        for axis, lines in gen.temperament_weights(self.plan).items():
+            with self.subTest(axis=axis):
+                body = block(self.values, f"te_pa_gen_temper_{axis}")
+                self.assertIn("executive ?= {", body)
+                self.assertTrue(body.rstrip().endswith("min = -1\n\tmax = 1"))
+                for kind, key, weight in lines:
+                    self.assertIn(f"{gen._temper_test(kind, key)} }} add = {gen._fmt(weight)} }}", body)
+        held = block(self.values, "te_pa_gen_exec_traits_held")
+        for trait in self.plan.traits:
+            self.assertIn(f"has_trait = {trait} }}", held)
+        ideologies = block(self.values, "te_pa_gen_exec_ideologies_held")
+        for ideology in self.plan.ideologies:
+            self.assertIn(f"has_ideology = ideology:{ideology} }}", ideologies)
+
+
+class SeatAndGroupsTest(unittest.TestCase):
+    """The seat (§ 4.5) is picked by each type's own building types; the enacting triggers name each group's laws."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.plan = gen.build_plan(state())
+        cls.effects = read(gen.EFFECTS_OUT)
+        cls.values = read(gen.VALUES_OUT)
+        cls.triggers = read(gen.TRIGGERS_OUT)
+        cls.pick = block(cls.effects, "te_pa_gen_seat_pick")
+
+    def test_every_sector_picks_its_seat_by_its_buildings(self):
+        for s in self.plan.sectors:
+            with self.subTest(company=s.company):
+                m = re.search(rf"limit = \{{ is_company_type = company_type:{s.company} \}}\n(.*?)\n\t\}}\n",
+                              self.pick, re.S)
+                self.assertIsNotNone(m)
+                body = m.group(1)
+                self.assertIn("is_incorporated = yes", body)
+                self.assertIn(f"order_by = te_pa_gen_seat_levels_{s.company}", body)
+                self.assertIn("save_scope_as = te_pa_seat_pick", body)
+                levels = block(self.values, f"te_pa_gen_seat_levels_{s.company}")
+                for b in s.buildings:
+                    self.assertIn(f"has_building = {b}", body)
+                    self.assertIn(f"if = {{ limit = {{ has_building = {b} }} add = b:{b}.level }}", levels)
+
+    def test_enacting_triggers_name_every_law_of_the_group(self):
+        for group in COVERED:
+            with self.subTest(group=group):
+                body = block(self.triggers, f"te_pa_gen_enacting_{group}")
+                named = set(re.findall(r"is_enacting_law = law_type:(\w+)", body))
+                self.assertEqual(named, {law.key for law in self.plan.laws if law.group == group})
+
+
+class OutputsTest(unittest.TestCase):
+    def test_committed_outputs_are_current(self):
+        result = gen.regenerate(state(), dry_run=True)
+        self.assertFalse(result["changed"], f"stale: {result['changed_files']}; run gen_private_actors.py")
+
+    def test_check_flag(self):
+        self.assertEqual(gen.main(["--check"]), 0)
+
+    def test_one_bom_and_header(self):
+        for rel in OUTPUTS:
+            with self.subTest(file=str(rel)):
+                raw = (ROOT / rel).read_bytes()
+                self.assertTrue(raw.startswith(b"\xef\xbb\xbf"))
+                self.assertFalse(raw[3:].startswith(b"\xef\xbb\xbf"))
+                self.assertIn("AUTO-GENERATED by scripts/generators/gen_private_actors.py", read(rel))
+
+    def test_tabs_not_spaces(self):
+        for rel in SCRIPT_OUTPUTS:
+            for n, line in enumerate(read(rel).splitlines(), 1):
+                self.assertFalse(line.startswith(" "), f"{rel}:{n}")
+
+    def test_registered_before_organize_loc(self):
+        text = (ROOT / "server" / "post_load.py").read_text(encoding="utf-8")
+        mine = text.index('"scripts.generators.gen_private_actors"')
+        self.assertLess(mine, text.index('("organize_loc",'))
+
+    def test_name_locs_and_fallbacks(self):
+        custom = read(gen.CUSTOM_LOC_OUT)
+        loc = "".join(p.read_text(encoding="utf-8-sig") for p in (ROOT / "localization" / "english").glob("*.yml"))
+        for key in (gen.GOOD_UNKNOWN_KEY, gen.LAW_UNKNOWN_KEY, gen.IG_UNKNOWN_KEY, gen.TECH_UNKNOWN_KEY):
+            self.assertRegex(loc, rf"(?m)^ {key}:0 ")
+        for entry in cfg.NAME_LOCS:
+            with self.subTest(key=entry.key):
+                self.assertTrue(entry.key.startswith("te_pa_"))
+                body = block(custom, entry.key)
+                self.assertIn(f"type = {entry.scope}", body)
+                self.assertIn(f"var:{entry.variable} ?= 1 }}", body)
+        good = block(custom, "te_pa_row_reason_good")
+        plan = gen.build_plan(state())
+        self.assertIn(f"var:te_pa_r_reason_good ?= {plan.good_index('coal')} }}\n\t\tlocalization_key = coal\n", good)
+
+
+class VersionTest(unittest.TestCase):
+    """Review A's 4: the version of the numbered lists, which saves compare to re-derive or lapse an old number."""
+
+    def test_the_version_is_written_and_is_the_plans(self):
+        plan = gen.build_plan(state())
+        version = plan.version()
+        self.assertTrue(10000 <= version < 100000, "five digits: an exact integer in a script value")
+        self.assertRegex(read(gen.VALUES_OUT), rf"(?m)^te_pa_gen_version = {version}$")
+        self.assertIn("set_variable = { name = te_pa_g_ver value = te_pa_gen_version }",
+                      block(read(gen.EFFECTS_OUT), "te_pa_gen_assess"))
+
+    def test_the_version_moves_with_any_numbered_list(self):
+        import dataclasses
+
+        plan = gen.build_plan(state())
+        base = plan.version()
+        self.assertEqual(base, plan.version(), "stable")
+        changes = {
+            "sectors": plan.sectors[1:],
+            "goods": ["aaa_new_good", *plan.goods],
+            "techs": ["aaa_new_tech", *plan.techs],
+            "laws": plan.laws[1:],
+            "buildings": ("building_aaa_new", *plan.buildings),
+            "igs": ("ig_aaa_new", *plan.igs),
+        }
+        for field, value in changes.items():
+            with self.subTest(changed=field):
+                self.assertNotEqual(dataclasses.replace(plan, **{field: value}).version(), base)
+
+
+class TariffTest(unittest.TestCase):
+    """Task 5b: every good a sector reads has its import tariff reading, the slot readings carry it, and the
+    petition's dispatch names every good a market can set a tariff on and every law."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.plan = gen.build_plan(state())
+        cls.values = read(gen.VALUES_OUT)
+        cls.effects = read(gen.EFFECTS_OUT)
+        cls.triggers = read(gen.TRIGGERS_OUT)
+
+    def test_every_read_good_has_its_tariff_reading(self):
+        goods = self.plan.read_goods()
+        self.assertGreater(len(goods), 30)
+        for good in goods:
+            with self.subTest(good=good):
+                self.assertIn(f"\nte_pa_gen_firm_tariff_{good} = {{ value = 0 owner = {{ add = te_pa_gen_tariff_{good} }} }}",
+                              self.values)
+                body = block(self.values, f"te_pa_gen_tariff_{good}") if good not in self.plan.untradeable else ""
+                if good in self.plan.untradeable:
+                    self.assertIn(f"\nte_pa_gen_tariff_{good} = {{ value = 0 }}", self.values)
+                    continue
+                for level, key in gen.TARIFF_LEVELS.items():
+                    if level:
+                        self.assertIn(f"capital ?= {{ sg:{good} ?= {{ import_tariff_level = {key} }} }} }} value = {level} }}",
+                                      body)
+
+    def test_the_slots_carry_the_tariff(self):
+        self.assertIn("set_variable = { name = te_pa_g_$SLOT$_tariff value = 0 }", block(self.effects, "te_pa_gen_clear_good"))
+        self.assertIn("set_variable = { name = te_pa_g_$SLOT$_tariff value = te_pa_gen_firm_tariff_$GOOD$ }",
+                      block(self.effects, "te_pa_gen_read_good"))
+
+    def test_gold_is_read_but_never_set(self):
+        self.assertIn("gold", self.plan.untradeable)
+        self.assertNotIn("gold", self.plan.tariff_goods())
+
+    def test_the_dispatch_names_every_tariff_good_and_every_law(self):
+        tariff_set = block(self.effects, "te_pa_gen_tariff_set")
+        by_index = block(self.values, "te_pa_gen_tariff_n")
+        barred = block(self.triggers, "te_pa_gen_tariff_barred_n")
+        for good in self.plan.tariff_goods():
+            n = self.plan.good_index(good)
+            with self.subTest(good=good):
+                self.assertIn(f"var:$VAR$ ?= {n} }} te_pa_tariff_set_good = {{ GOOD = {good} LEVEL = $LEVEL$ }}", tariff_set)
+                self.assertIn(f"var:te_pa_tf_good ?= {n} }} value = te_pa_gen_tariff_{good} }}", by_index)
+                self.assertIn(f"var:$VAR$ ?= {n} te_bulk_tariff_barred = {{ GOOD = {good} ARTICLE = no_tariffs }}", barred)
+        start = block(self.effects, "te_pa_gen_law_start")
+        opened = block(self.triggers, "te_pa_gen_law_n_open")
+        for law in self.plan.laws:
+            with self.subTest(law=law.key):
+                self.assertIn(f"var:$VAR$ ?= {law.index} }} start_enactment = law_type:{law.key} }}", start)
+                self.assertIn(f"var:$VAR$ ?= {law.index} te_pa_gen_law_open_{law.key} = yes }}", opened)
+                self.assertIn(f"\nte_pa_gen_law_index_{law.key} = {law.index}\n", self.values)
+        self.assertIn("te_pa_gen_law_index_law_trust_busting", self.values)
+
+
+SYNTHETIC = {
+    "common/company_types/zz_te_pa_test.txt": """
+company_te_pa_test = {
+	icon = "gfx/interface/icons/company_icons/company_basic_textiles.dds"
+	background = "gfx/interface/icons/company_icons/company_backgrounds/comp_illu_textile.dds"
+	flavored_company = yes
+	building_types = { building_te_pa_test_mill building_te_pa_test_farm }
+	extension_building_types = { building_coal_mine }
+	possible = { always = yes }
+}
+""",
+    "common/buildings/zz_te_pa_test.txt": """
+building_te_pa_test_mill = {
+	building_group = bg_light_industry
+	production_method_groups = { pmg_te_pa_test_mill pmg_te_pa_test_staff }
+}
+building_te_pa_test_farm = {
+	building_group = bg_staple_crops
+	production_method_groups = { pmg_te_pa_test_farm }
+}
+""",
+    "common/production_method_groups/zz_te_pa_test.txt": """
+pmg_te_pa_test_mill = { production_methods = { pm_te_pa_test_mill_base pm_te_pa_test_mill_robots } }
+pmg_te_pa_test_staff = { production_methods = { pm_te_pa_test_staff_a pm_te_pa_test_staff_b } }
+pmg_te_pa_test_farm = { production_methods = { pm_te_pa_test_farm_base } }
+""",
+    "common/production_methods/zz_te_pa_test.txt": """
+pm_te_pa_test_mill_base = {
+	building_modifiers = {
+		workforce_scaled = {
+			goods_input_grain_add = 50
+			goods_input_dye_add = 10
+			goods_input_fabric_add = 10
+			goods_input_tools_add = 1
+			goods_input_electricity_add = 100
+			goods_output_clothes_add = 30
+		}
+		level_scaled = {
+			building_employment_laborers_add = 4000
+			building_employment_machinists_add = 1000
+			goods_input_construction_add = 1
+		}
+	}
+}
+pm_te_pa_test_mill_robots = {
+	unlocking_technologies = { mechanical_tools }
+	building_modifiers = {
+		workforce_scaled = { goods_input_fabric_add = 10 goods_output_clothes_add = 60 }
+		level_scaled = { building_employment_laborers_add = 1000 }
+		unscaled = { building_robotic_or_ai_managed_bool = yes }
+	}
+}
+pm_te_pa_test_staff_a = {
+	building_modifiers = { level_scaled = { building_employment_clerks_add = 9000 } }
+}
+pm_te_pa_test_staff_b = {
+	is_default = yes
+	building_modifiers = { level_scaled = { building_employment_clerks_add = 500 } }
+}
+pm_te_pa_test_farm_base = {
+	building_modifiers = {
+		workforce_scaled = { goods_output_grain_add = 20 }
+		level_scaled = { building_employment_farmers_add = 2000 }
+	}
+}
+""",
+}
+
+
+class SyntheticTypeTest(unittest.TestCase):
+    """A company type of two building types in a temp tree, regenerated end to end."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.tmp = tempfile.TemporaryDirectory()
+        root = Path(cls.tmp.name)
+        (root / "vanilla_parsed").symlink_to(ROOT / "vanilla_parsed", target_is_directory=True)
+        for rel, text in SYNTHETIC.items():
+            path = root / rel
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(text, encoding="utf-8")
+        # Task 7: the research and theft amounts are shares of each era's technology cost
+        (root / gen.ERAS_FILE).parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy(ROOT / gen.ERAS_FILE, root / gen.ERAS_FILE)
+        cls.result = gen.regenerate(root=root)
+        cls.effects = (root / gen.EFFECTS_OUT).read_text(encoding="utf-8-sig")
+        cls.plan = gen.build_plan(gen.load_state(root))
+        cls.sector = next(s for s in cls.plan.sectors if s.company == "company_te_pa_test")
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.tmp.cleanup()
+
+    def test_writes_every_output(self):
+        self.assertEqual(sorted(self.result["changed_files"]), sorted(str(p) for p in OUTPUTS))
+
+    def test_inputs_ranked_by_value(self):
+        # dye 10 x 40 = 400 beats fabric 10 x 20 = 200 and tools 1 x 40; grain is the farm's own output,
+        # electricity is local and construction is the upkeep (INPUTS_LEFT_OUT), so none of them counts.
+        self.assertEqual(self.sector.inputs, ("dye", "fabric"))
+        self.assertEqual(self.sector.output, "clothes")  # 1.0 of the mill and 1.0 of the farm: clothes' 900 beats 400
+
+    def test_jobs_take_the_default_method_and_average(self):
+        # mill: 4,000 + 1,000 by its base method and 500 by the default (not the first) staff method; farm 2,000
+        self.assertEqual(self.sector.jobs, round((5500 + 2000) / 2))
+
+    def test_features(self):
+        self.assertEqual(set(self.sector.features),
+                         {"automatable", "manufacturing", "agriculture", "consumer_good", "collectivizable"})
+
+    def test_extension_types_are_left_out(self):
+        self.assertNotIn("building_coal_mine", self.sector.buildings)
+        self.assertNotIn("fossil", self.sector.features)
+
+    def test_branch(self):
+        text = branch(self.effects, "company_te_pa_test")
+        self.assertIn('add = "country_has_building_type_levels(bt:building_te_pa_test_mill)"', text)
+        self.assertIn('add = "country_has_building_type_levels(bt:building_te_pa_test_farm)"', text)
+        self.assertIn("set_variable = { name = te_pa_g_jobs value = 3750 }", text)
+        dye, fabric, clothes = (self.plan.good_index(g) for g in ("dye", "fabric", "clothes"))
+        self.assertIn(f"te_pa_gen_read_good = {{ SLOT = in1 GOOD = dye IDX = {dye} }}", text)
+        self.assertIn(f"te_pa_gen_read_good = {{ SLOT = in2 GOOD = fabric IDX = {fabric} }}", text)
+        self.assertIn(f"te_pa_gen_read_good = {{ SLOT = out GOOD = clothes IDX = {clothes} }}", text)
+        for feature in self.sector.features:
+            self.assertIn(f"set_variable = {{ name = te_pa_g_f_{feature} value = 1 }}", text)
+        self.assertNotIn("te_pa_g_f_fossil value = 1", text)
+        self.assertIn(f"te_pa_gen_tech_check = {{ TECH = mechanical_tools N = {self.plan.tech_index('mechanical_tools')}"
+                      f" R = {self.plan.research_index('mechanical_tools')} }}", text)
+        main = self.plan.building_index(self.sector.expand[0])
+        self.assertIn(f"set_variable = {{ name = te_pa_g_main value = {main} }}", text)
+        self.assertIn(f"set_variable = {{ name = te_pa_g_tech_count value = {len(self.sector.techs)} }}", text)
+
+    def test_the_cache_names_its_technologies(self):
+        cache = block(self.effects, "te_pa_gen_tech_cache")
+        self.assertIn(f"TECH = mechanical_tools N = {self.plan.tech_index('mechanical_tools')} }}", cache)
+
+
+class AuditsTest(unittest.TestCase):
+    """The script audits that apply, over a tree holding the generated files and the hand-written files they call:
+    three trigger files, Task 5a's politics effects, whose per-interest-group helpers (te_pa_<x>_one) the
+    generated dispatch calls, and Task 7's technology and self-check effects, which the research ladders and the
+    theft's lookup call (the audits' catalogs and vanilla's names come from the repo's docs/ and
+    vanilla_parsed/)."""
+
+    CALLED = ("common/scripted_triggers/te_creditors_consortium_triggers.txt",
+              "common/scripted_triggers/resource_transition_triggers.txt",
+              "common/scripted_effects/te_pa_politics_effects.txt",
+              # Task 5b: the treaty test the tariff petition's generated trigger calls
+              "common/scripted_triggers/te_bulk_tariff_triggers.txt",
+              # Task 7: the theft's search and the firm_research self-check the generated ladders call
+              "common/scripted_effects/te_pa_tech_effects.txt",
+              "common/scripted_effects/te_pa_debug_effects.txt",
+              # Task 9: the concession's site search the generated per-type search calls
+              "common/scripted_effects/te_pa_abroad_effects.txt")
+
+    @classmethod
+    def setUpClass(cls):
+        cls.tmp = tempfile.TemporaryDirectory()
+        cls.root = Path(cls.tmp.name)
+        for name in ("docs", "vanilla_parsed"):
+            (cls.root / name).symlink_to(ROOT / name, target_is_directory=True)
+        for rel in (*map(str, OUTPUTS), *cls.CALLED):
+            (cls.root / rel).parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy(ROOT / rel, cls.root / rel)
+        (cls.root / "events").mkdir()
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.tmp.cleanup()
+
+    def ours(self, flags):
+        return [f for f in flags if "te_pa_gen" in str(getattr(f, "file", "")) and not getattr(f, "exemption", None)]
+
+    def test_effect_trigger_validity(self):
+        import effect_trigger_validity_audit as audit
+        result = audit.audit(str(self.root))
+        self.assertEqual(self.ours(result.flags), [])
+
+    def test_script_value_references(self):
+        import script_value_reference_audit as audit
+        result = audit.audit(self.root)
+        self.assertGreaterEqual(result.files_scanned, 4)
+        self.assertEqual(self.ours(result.flags), [])
+
+    def test_script_arguments(self):
+        import script_argument_audit as audit
+        result = audit.audit(mod_path=str(self.root), vanilla_game=None)
+        for helper in ("te_pa_gen_read_good", "te_pa_gen_tech_check", "te_pa_gen_law_pick_open"):
+            self.assertIn(helper, result.call_sites)
+        self.assertEqual(self.ours(result.flags), [])
+
+    def test_variable_guards(self):
+        import variable_guard_audit as audit
+        self.assertEqual(self.ours(audit.audit(mod_path=str(self.root)).flags), [])
+
+    def test_change_variable_init(self):
+        import change_variable_init_audit as audit
+        self.assertEqual(self.ours(audit.audit(mod_path=str(self.root)).flags), [])
+
+
+if __name__ == "__main__":
+    unittest.main()

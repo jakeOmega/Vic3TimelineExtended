@@ -1,0 +1,1117 @@
+﻿# Private Actors, the chassis (docs/systems/mod_systems/private_actors.md; spec
+# docs/superpowers/specs/2026-11-28-actors-firms-design.md §§ 4.1-4.3, 4.5, 4.7, 5.1-5.4, 13; plan Task 2).
+#
+# A firm is a company; its record is company variables (plan § Storage). Each country's monthly pulse
+# (te_pa_monthly) makes records for new firms, counts each firm's te_pa_turn_in down to its yearly turn
+# (te_pa_turn) and the country's te_pa_q_in down to the quarterly step (te_pa_quarter). The turn assesses the firm
+# (te_pa_gen_assess and the readings below), scores the eight goals and picks one (te_pa_goals_effects.txt), logs a
+# change (te_pa_ledger_effects.txt), posts a threshold notice, and copies what the tab shows onto the firm's row.
+# The quarter runs the holdings (te_pa_trust_quarter), accrues the currencies and copies again. The turn's verb
+# (te_pa_act) and the holdings are te_pa_trust_effects.txt's (Task 4); declared moves are te_pa_moves_effects.txt's
+# and the state's actions te_pa_actions_effects.txt's (Task 4b).
+#
+# The firm's record (company variables; the plan's Storage table has the full list):
+#   te_pa_init 1 | te_pa_turn_in 1-12 | te_pa_turns (turns taken) | te_pa_age_q (quarters since the record)
+#   te_pa_goal 0-8, te_pa_reason, te_pa_reason_val, _good, _law | te_pa_p_<g>, te_pa_w_<g>, te_pa_s_<g>
+#   te_pa_funds (pounds), te_pa_conn, te_pa_stand (0-100) | te_pa_griev, te_pa_restrained_q
+#   te_pa_posture -1/0/1 | te_pa_levels, te_pa_share | te_pa_cond 1/0/-1, te_pa_cycle 1/0/-1
+#   te_pa_bold_t, te_pa_force, te_pa_patern, te_pa_attach (-1 to 1) | te_pa_exec, te_pa_ig_gov, te_pa_ig_marginal
+#   te_pa_seat (a state), te_pa_seat_fallback | te_pa_trade (stance on protection, -2 to 2)
+#   te_pa_row (its row container) | te_pa_n_failing, te_pa_n_big (a notice's crossing, set until back below)
+#   te_pa_funds_fill (the tab's Funds bar, 0-1, written by te_pa_row_sync)
+
+# ---------------------------------------------------------------------------
+# The monthly pulse (te_pa_on_actions.txt)
+# ---------------------------------------------------------------------------
+
+# Country scope. Rule off: the teardown, once (te_pa_q_in marks a country the system has run in, and the teardown
+# removes it). Rule on: records, turns, the quarter.
+te_pa_monthly = {
+	if = {
+		limit = { te_pa_on = no }
+		if = {
+			limit = { has_variable = te_pa_q_in }
+			te_pa_teardown = yes
+		}
+	}
+	else = {
+		save_scope_as = te_pa_home
+		# The rule is on again: the next teardown walks the foundations' states afresh (te_pa_trust_teardown).
+		if = {
+			limit = { has_global_variable = te_pa_found_torn }
+			remove_global_variable = te_pa_found_torn
+		}
+		# Task 6: the same for the company towns' and strikebreaking's states (te_pa_workforce_teardown).
+		if = {
+			limit = { has_global_variable = te_pa_wf_torn }
+			remove_global_variable = te_pa_wf_torn
+		}
+		# Task 9: the same for the concessions' and trading posts' states (te_pa_abroad_teardown).
+		if = {
+			limit = { has_global_variable = te_pa_cn_torn }
+			remove_global_variable = te_pa_cn_torn
+		}
+		# The world's technology cache (te_pa_gen_tech_cache), here once until the global yearly pulse keeps it, and
+		# again after a mod update renumbers the technologies (the latch holds te_pa_gen_version).
+		if = {
+			limit = { te_pa_gen_ver_stale_global = { VAR = te_pa_tech_cached } }
+			te_pa_gen_tech_cache = yes
+			set_global_variable = { name = te_pa_tech_cached value = te_pa_gen_version }
+		}
+		# A mod update that renumbered the generated lists: the firms re-read, what an old number names lapses.
+		te_pa_gen_ver_check = yes
+		# Probe 8's verdict reads the firms before any record is made for them (te_pa_debug_effects.txt).
+		te_pa_debug_revolution_read = yes
+		te_pa_rows_check = yes
+		every_company = {
+			limit = {
+				NOT = { has_variable = te_pa_init }
+				te_pa_gen_excluded_type = no
+			}
+			te_pa_make_record = yes
+		}
+		every_company = {
+			limit = { has_variable = te_pa_turn_in }
+			change_variable = { name = te_pa_turn_in add = -1 }
+			if = {
+				limit = { var:te_pa_turn_in <= 0 }
+				set_variable = { name = te_pa_turn_in value = te_pa_turn_months }
+				te_pa_turn = yes
+			}
+			# A suit's case runs month by month (te_pa_actions_effects.txt).
+			if = {
+				limit = { has_variable = te_pa_case_end }
+				te_pa_case_monthly = yes
+			}
+		}
+		if = {
+			limit = { NOT = { has_variable = te_pa_q_in } }
+			set_variable = { name = te_pa_q_in value = te_pa_quarter_months }
+		}
+		change_variable = { name = te_pa_q_in add = -1 }
+		if = {
+			limit = { var:te_pa_q_in <= 0 }
+			set_variable = { name = te_pa_q_in value = te_pa_quarter_months }
+			te_pa_quarter = yes
+		}
+		# The declared move (te_pa_moves_effects.txt): a month off the move under way, then the month's best candidate
+		# declares, so a new move starts its six months next month.
+		te_pa_move_monthly = yes
+		# Task 8: the failing firms standing nominated join the month's ballot (te_pa_relief_effects.txt, § 11.3).
+		te_pa_relief_nominate_standing = yes
+		te_pa_move_settle = yes
+		# Task 5a: an election a month past its end is settled; the tab's campaign flag (te_pa_politics_effects.txt).
+		te_pa_politics_monthly = yes
+		# Task 8: a petition for relief opens Task 5b's record; the Boldness swing's expiry (te_pa_relief_effects.txt).
+		te_pa_relief_monthly = yes
+		# Task 9: an expulsion this country declared against a foreign concession counts down (te_pa_abroad_effects.txt).
+		te_pa_ex_monthly = yes
+		# Task 10: a petition for protection told to those it concerns, the protector's countdown, the redress of a
+		# pledge, the marks of moves abroad (te_pa_protect_effects.txt).
+		te_pa_pr_monthly = yes
+		te_pa_ov_refresh = yes
+		te_pa_debug_monthly = yes
+	}
+}
+
+# ---------------------------------------------------------------------------
+# The record
+# ---------------------------------------------------------------------------
+
+# Company scope, inside te_pa_monthly (scope:te_pa_home its country). A new firm's record: its first turn 1 to 12
+# months away, so turns spread over the year; starting currencies; its row. Logged (verb 12) only in a country the
+# system has already run in, so a game's or a rule's first month doesn't fill the ledger with them.
+te_pa_make_record = {
+	set_variable = { name = te_pa_init value = 1 }
+	random_list = {
+		1 = { set_variable = { name = te_pa_turn_in value = 1 } }
+		2 = { set_variable = { name = te_pa_turn_in value = 2 } }
+		3 = { set_variable = { name = te_pa_turn_in value = 3 } }
+		4 = { set_variable = { name = te_pa_turn_in value = 4 } }
+		5 = { set_variable = { name = te_pa_turn_in value = 5 } }
+		6 = { set_variable = { name = te_pa_turn_in value = 6 } }
+		7 = { set_variable = { name = te_pa_turn_in value = 7 } }
+		8 = { set_variable = { name = te_pa_turn_in value = 8 } }
+		9 = { set_variable = { name = te_pa_turn_in value = 9 } }
+		10 = { set_variable = { name = te_pa_turn_in value = 10 } }
+		11 = { set_variable = { name = te_pa_turn_in value = 11 } }
+		12 = { set_variable = { name = te_pa_turn_in value = 12 } }
+	}
+	set_variable = { name = te_pa_turns value = 0 }
+	set_variable = { name = te_pa_age_q value = 0 }
+	set_variable = { name = te_pa_goal value = 0 }
+	set_variable = { name = te_pa_reason value = 0 }
+	set_variable = { name = te_pa_reason_val value = 0 }
+	set_variable = { name = te_pa_reason_good value = 0 }
+	set_variable = { name = te_pa_reason_law value = 0 }
+	te_pa_score_zero_one = { G = inputs }
+	te_pa_score_zero_one = { G = market }
+	te_pa_score_zero_one = { G = abroad }
+	te_pa_score_zero_one = { G = law }
+	te_pa_score_zero_one = { G = dominance }
+	te_pa_score_zero_one = { G = labor }
+	te_pa_score_zero_one = { G = tech }
+	te_pa_score_zero_one = { G = survival }
+	set_variable = { name = te_pa_posture value = 0 }
+	set_variable = { name = te_pa_griev value = 0 }
+	set_variable = { name = te_pa_restrained_q value = 0 }
+	set_variable = { name = te_pa_cond value = 0 }
+	set_variable = { name = te_pa_cycle value = 0 }
+	set_variable = { name = te_pa_trade value = 0 }
+	set_variable = { name = te_pa_ig_gov value = 0 }
+	set_variable = { name = te_pa_ig_marginal value = 0 }
+	set_variable = { name = te_pa_bold_t value = 0 }
+	set_variable = { name = te_pa_force value = 0 }
+	set_variable = { name = te_pa_patern value = 0 }
+	set_variable = { name = te_pa_attach value = 0 }
+	set_variable = { name = te_pa_levels value = te_pa_owned_levels_ladder }
+	set_variable = { name = te_pa_share value = 0 }
+	set_variable = { name = te_pa_funds value = te_pa_funds_starting }
+	set_variable = { name = te_pa_conn value = te_pa_conn_start }
+	set_variable = { name = te_pa_stand value = te_pa_stand_start }
+	te_pa_row_sync = yes
+	if = {
+		limit = { scope:te_pa_home = { has_variable = te_pa_q_in } }
+		te_pa_ledger_firm = { VERB = 12 }
+	}
+}
+
+# ---------------------------------------------------------------------------
+# The turn (§ 4.2): assess, score, choose, act (one verb, te_pa_act), and the yearly exposure rolls.
+# ---------------------------------------------------------------------------
+
+# Company scope, inside te_pa_monthly (scope:te_pa_home saved there).
+te_pa_turn = {
+	save_scope_as = te_pa_firm
+	te_pa_gen_assess = yes
+	te_pa_read_position = yes
+	te_pa_read_temperament = yes
+	te_pa_read_seat = yes
+	te_pa_ai_posture = yes
+	te_pa_gen_law_pick = yes
+	set_variable = { name = te_pa_trade value = te_pa_trade_stance_value }
+	te_pa_score_goals = yes
+	te_pa_choose_goal = yes
+	# Task 8: the Survival streak, retrenchment begun or ended, a relief line no longer needed (te_pa_relief_effects.txt).
+	te_pa_relief_turn = yes
+	# Task 5a: the country's sides checked, and the firm's law at stake read, before it acts (te_pa_politics_effects.txt).
+	te_pa_politics_turn = yes
+	te_pa_act = yes
+	te_pa_expose_rolls = yes
+	te_pa_notices = yes
+	te_pa_debug_turn = yes
+	change_variable = { name = te_pa_turns add = 1 }
+	te_pa_row_sync = yes
+}
+
+# Its size, share and condition (§ 5.1, § 5.4), and the home country's Banking Cycle phase.
+te_pa_read_position = {
+	set_variable = { name = te_pa_levels value = te_pa_owned_levels_ladder }
+	set_variable = { name = te_pa_share value = te_pa_share_value }
+	set_variable = { name = te_pa_cond value = te_pa_cond_value }
+	set_variable = { name = te_pa_cycle value = { value = 0 owner = { add = te_pa_cycle_value } } }
+}
+
+# Temperament (§ 5.3) from the executive, neutral when it has none (probe 7's fallback); whether the executive's
+# interest group is in government or marginalized; a change of executive goes in the ledger (verb 9).
+te_pa_read_temperament = {
+	clear_saved_scope = te_pa_exec_now
+	executive ?= { save_scope_as = te_pa_exec_now }
+	if = {
+		limit = { exists = scope:te_pa_exec_now }
+		set_variable = { name = te_pa_bold_t value = te_pa_gen_temper_bold }
+		set_variable = { name = te_pa_force value = te_pa_gen_temper_force }
+		set_variable = { name = te_pa_patern value = te_pa_gen_temper_patern }
+		set_variable = { name = te_pa_attach value = te_pa_gen_temper_attach }
+		if = {
+			limit = { scope:te_pa_exec_now = { culture ?= { is_primary_culture_of = scope:te_pa_home } } }
+			change_variable = { name = te_pa_attach add = te_pa_attach_primary }
+		}
+		else = {
+			change_variable = { name = te_pa_attach add = te_pa_attach_foreign }
+		}
+		clamp_variable = { name = te_pa_attach max = 1 min = -1 }
+		if = {
+			limit = { scope:te_pa_exec_now = { interest_group ?= { is_in_government = yes } } }
+			set_variable = { name = te_pa_ig_gov value = 1 }
+		}
+		else = {
+			set_variable = { name = te_pa_ig_gov value = 0 }
+		}
+		if = {
+			limit = { scope:te_pa_exec_now = { interest_group ?= { is_marginal = yes } } }
+			set_variable = { name = te_pa_ig_marginal value = 1 }
+		}
+		else = {
+			set_variable = { name = te_pa_ig_marginal value = 0 }
+		}
+		if = {
+			limit = {
+				has_variable = te_pa_exec
+				NOT = { scope:te_pa_exec_now = var:te_pa_exec }
+			}
+			save_scope_as = te_pa_l_actor
+			scope:te_pa_exec_now = { save_scope_as = te_pa_l_target }
+			scope:te_pa_home = { te_pa_ledger_add = { VERB = 9 KNOWN = 1 } }
+		}
+		set_variable = { name = te_pa_exec value = scope:te_pa_exec_now }
+	}
+	else = {
+		set_variable = { name = te_pa_bold_t value = 0 }
+		set_variable = { name = te_pa_force value = 0 }
+		set_variable = { name = te_pa_patern value = 0 }
+		set_variable = { name = te_pa_attach value = 0 }
+		set_variable = { name = te_pa_ig_gov value = 0 }
+		set_variable = { name = te_pa_ig_marginal value = 0 }
+	}
+}
+
+# The seat (§ 4.5): the incorporated home state with the most levels of its building types
+# (te_pa_gen_seat_pick; probe 11 found no link to a company's headquarters), kept while the state stays in the
+# country. A firm with no such state is seated at the capital (te_pa_seat_fallback), and looks again each turn.
+te_pa_read_seat = {
+	if = {
+		limit = {
+			OR = {
+				te_pa_seat_kept = no
+				has_variable = te_pa_seat_fallback
+			}
+		}
+		clear_saved_scope = te_pa_seat_pick
+		te_pa_gen_seat_pick = yes
+		if = {
+			limit = { exists = scope:te_pa_seat_pick }
+			set_variable = { name = te_pa_seat value = scope:te_pa_seat_pick }
+			if = {
+				limit = { has_variable = te_pa_seat_fallback }
+				remove_variable = te_pa_seat_fallback
+			}
+		}
+		else = {
+			scope:te_pa_home = {
+				capital ?= { save_scope_as = te_pa_seat_pick }
+			}
+			if = {
+				limit = { exists = scope:te_pa_seat_pick }
+				set_variable = { name = te_pa_seat value = scope:te_pa_seat_pick }
+				set_variable = { name = te_pa_seat_fallback value = 1 }
+			}
+		}
+		te_pa_debug_seat = yes
+	}
+}
+
+# An AI country's posture toward the firm, derived each turn (§ 12.1): Favored when the executive's interest group
+# is in government or the antitrust law is Dirigiste Policy; Restrained when that group is marginalized, or under
+# Antitrust Enforcement while the firm holds a cartel the state knows of (a secret one it can't see); Tolerated
+# otherwise. A player's posture is the player's
+# (Task 3's control). A change goes in the ledger (verbs 14-16).
+te_pa_ai_posture = {
+	if = {
+		limit = { scope:te_pa_home = { is_ai = yes } }
+		if = {
+			limit = {
+				OR = {
+					var:te_pa_ig_gov ?= 1
+					scope:te_pa_home = { has_law = law_type:law_dirigisme }
+				}
+			}
+			te_pa_set_posture = { POSTURE = 1 VERB = 14 }
+		}
+		else_if = {
+			limit = {
+				OR = {
+					var:te_pa_ig_marginal ?= 1
+					AND = {
+						scope:te_pa_home = { has_law = law_type:law_trust_busting }
+						te_pa_holds_known_cartel = yes
+					}
+				}
+			}
+			te_pa_set_posture = { POSTURE = -1 VERB = 16 }
+		}
+		else = {
+			te_pa_set_posture = { POSTURE = 0 VERB = 15 }
+		}
+	}
+}
+
+# Company scope (scope:te_pa_home its country). Sets the posture; a change is logged. Task 3's control calls it
+# too, with the same pairs: 1 and 14 (Favored), 0 and 15 (Tolerated), -1 and 16 (Restrained).
+te_pa_set_posture = {
+	if = {
+		limit = { NOT = { var:te_pa_posture ?= $POSTURE$ } }
+		set_variable = { name = te_pa_posture value = $POSTURE$ }
+		te_pa_ledger_firm = { VERB = $VERB$ }
+	}
+}
+
+# The threshold notices (§ 4.6), once per crossing: a flag holds while the firm stays past the line and is cleared
+# when it falls back. Only a player is told; the ledger takes the line either way. A firm's first turn sets the
+# flags quietly, so a game's start reads no crossing.
+te_pa_notices = {
+	if = {
+		limit = { var:te_pa_cond ?= -1 }
+		if = {
+			limit = { NOT = { has_variable = te_pa_n_failing } }
+			set_variable = { name = te_pa_n_failing value = 1 }
+			if = {
+				limit = { var:te_pa_turns > 0 }
+				te_pa_ledger_firm = { VERB = 10 }
+				save_scope_as = te_pa_note_firm
+				scope:te_pa_home = {
+					if = {
+						limit = { is_ai = no }
+						post_notification = te_pa_firm_failing
+					}
+				}
+			}
+		}
+	}
+	else_if = {
+		limit = { has_variable = te_pa_n_failing }
+		remove_variable = te_pa_n_failing
+	}
+	if = {
+		limit = {
+			has_variable = te_pa_share
+			var:te_pa_share >= te_pa_gen_big_share
+		}
+		if = {
+			limit = { NOT = { has_variable = te_pa_n_big } }
+			set_variable = { name = te_pa_n_big value = 1 }
+			if = {
+				limit = { var:te_pa_turns > 0 }
+				save_scope_as = te_pa_l_actor
+				save_scope_value_as = { name = te_pa_l_size value = var:te_pa_share }
+				scope:te_pa_home = { te_pa_ledger_add = { VERB = 11 KNOWN = 1 } }
+				te_pa_debug_ledger_size = yes
+				save_scope_as = te_pa_note_firm
+				scope:te_pa_home = {
+					if = {
+						limit = { is_ai = no }
+						post_notification = te_pa_firm_big
+					}
+				}
+			}
+		}
+	}
+	else_if = {
+		limit = { has_variable = te_pa_n_big }
+		remove_variable = te_pa_n_big
+	}
+}
+
+# ---------------------------------------------------------------------------
+# The quarterly step (§ 4.2): the holdings grow or decay and the cartels' modifiers are refreshed
+# (te_pa_trust_quarter, te_pa_trust_effects.txt), then the currencies accrue. Walks the country's companies only,
+# never its states (a foundation's state modifier is the state pulse's, te_pa_state_monthly).
+# ---------------------------------------------------------------------------
+
+# Country scope (scope:te_pa_home saved by te_pa_monthly).
+te_pa_quarter = {
+	te_pa_cartels_rebuild = yes
+	# Task 5a: the sides checked and the presses' list rebuilt before the firms (te_pa_politics_effects.txt).
+	te_pa_politics_quarter_start = yes
+	every_company = {
+		limit = { has_variable = te_pa_init }
+		# Task 8: its relief line's payment and cost, its retrenchment's next cut, before the holdings' upkeep
+		# (te_pa_relief_effects.txt).
+		te_pa_relief_firm_quarter = yes
+		te_pa_trust_quarter = yes
+		te_pa_politics_firm_quarter = yes
+		# Task 7: its laboratory's upkeep, growth and modifier (te_pa_tech_effects.txt).
+		te_pa_tech_firm_quarter = yes
+		# Task 6: arbitration's welfare and its company town's upkeep and growth (te_pa_workforce_effects.txt).
+		te_pa_workforce_firm_quarter = yes
+		# Task 9: its concessions abroad, their upkeep, strength, rivals, Trouble and Involvement, before the accrual
+		# that their yield joins (te_pa_abroad_effects.txt).
+		te_pa_abroad_firm_quarter = yes
+		te_pa_accrue = yes
+		te_pa_row_sync = yes
+	}
+	te_pa_rows_sweep = yes
+	# An AI government's action against a cartel whose price passes its line (§ 12.1).
+	te_pa_sa_ai_quarter = yes
+	# Task 5a: the sides ranked, the patronage modifiers' refresh, the Politics section, an AI government's press.
+	te_pa_politics_quarter = yes
+	# Task 6: an AI government's labor action where a firm's seat is in turmoil (te_pa_workforce_effects.txt).
+	te_pa_wf_ai_quarter = yes
+	# Task 9: an AI host's expulsion of a foreign concession (§ 7.3), and the Abroad section's rows
+	# (te_pa_abroad_effects.txt).
+	te_pa_ex_ai_quarter = yes
+	te_pa_ab_refresh = yes
+	# Task 10: the country modifiers of defiance, a broken pledge, a reversal and a play pressed; an AI government's
+	# suit against a defiant firm (te_pa_protect_effects.txt).
+	te_pa_pr_quarter = yes
+}
+
+# Company scope. A quarter of a year's Funds (a claim on the investment pool: nothing moves), Connections and
+# Standing (§ 4.3), and a Restrained firm's Grievance (§ 4.7).
+te_pa_accrue = {
+	set_variable = { name = te_pa_funds value = te_pa_funds_after_quarter }
+	set_variable = { name = te_pa_conn value = te_pa_conn_after_quarter }
+	set_variable = { name = te_pa_stand value = te_pa_stand_after_quarter }
+	te_pa_favored_rival_quarter = yes
+	change_variable = { name = te_pa_age_q add = 1 }
+	if = {
+		limit = { var:te_pa_posture ?= -1 }
+		change_variable = { name = te_pa_restrained_q add = 1 }
+		if = {
+			limit = { var:te_pa_restrained_q >= te_pa_griev_restrained_quarters }
+			set_variable = { name = te_pa_restrained_q value = 0 }
+			change_variable = { name = te_pa_griev add = 1 }
+		}
+	}
+}
+
+# Company scope, the quarter (te_pa_accrue). Favored's third effect (§ 4.7): while another firm of its country in its
+# sector (the same main building type, te_pa_g_main, which each firm's turn writes) is Favored, its Standing with the
+# state falls by te_pa_favored_rival_stand, held at 0 or more. Once a quarter whatever the number of Favored rivals.
+# A firm whose turn has not yet read its sector (te_pa_g_main 0) has no rivals.
+te_pa_favored_rival_quarter = {
+	save_scope_as = te_pa_fr_firm
+	if = {
+		limit = {
+			te_pa_v_g_main > 0
+			owner = {
+				any_company = {
+					NOT = { this = scope:te_pa_fr_firm }
+					has_variable = te_pa_init
+					var:te_pa_posture ?= 1
+					te_pa_v_g_main >= te_pa_fr_g_main
+					te_pa_v_g_main <= te_pa_fr_g_main
+				}
+			}
+		}
+		change_variable = { name = te_pa_stand subtract = te_pa_favored_rival_stand }
+		clamp_variable = { name = te_pa_stand min = 0 max = 100 }
+	}
+}
+
+# ---------------------------------------------------------------------------
+# Rows (plan § Rows): one script container a firm in the country list te_pa_rows, holding te_pa_r_firm and a copy
+# of every figure the tab shows, because GUI access to a company's variables is unproven and a container's is
+# proven. te_pa_row_sync writes the copy at the end of each turn and quarter; a task that shows another figure
+# adds its line there (test_private_actors.py holds every te_pa_r_ read to a write here).
+# ---------------------------------------------------------------------------
+
+# Company scope. Makes the firm's row.
+te_pa_row_make = {
+	save_scope_as = te_pa_row_firm
+	owner = { save_scope_as = te_pa_row_home }
+	clear_saved_scope = te_pa_row_new
+	create_container = {
+		tags = { te_pa_row }
+		parent = scope:te_pa_row_home
+		save_scope_as = te_pa_row_new
+	}
+	if = {
+		limit = { exists = scope:te_pa_row_new }
+		scope:te_pa_row_new = { set_variable = { name = te_pa_r_firm value = scope:te_pa_row_firm } }
+		set_variable = { name = te_pa_row value = scope:te_pa_row_new }
+		scope:te_pa_row_home = { add_to_variable_list = { name = te_pa_rows target = scope:te_pa_row_new } }
+	}
+}
+
+# Company scope. Copies the record onto the row, making the row first if the firm has none (or a dead one).
+te_pa_row_sync = {
+	if = {
+		limit = { NOT = { var:te_pa_row ?= { has_tag = te_pa_row } } }
+		if = {
+			limit = { has_variable = te_pa_row }
+			remove_variable = te_pa_row
+		}
+		te_pa_row_make = yes
+	}
+	# The Funds bar's fill on the tab (Task 3): the claim over its cap, 0 to 1.
+	set_variable = { name = te_pa_funds_fill value = te_pa_funds_fill_value }
+	# The holdings as the state knows them (Task 4, § 4.6: a secret holding shows nowhere under its firm's name, so
+	# its strength reads 0 on the row until it is exposed), and whether the cartel is lawful.
+	set_variable = { name = te_pa_cartel_shown value = te_pa_cartel_shown_value }
+	set_variable = { name = te_pa_reg_shown value = te_pa_reg_shown_value }
+	set_variable = { name = te_pa_cartel_open value = te_pa_cartel_open_value }
+	save_scope_as = te_pa_sync_firm
+	# Task 4b: its declared move as the row shows it (the country holds the move), its case's months left, and whether
+	# an inquiry is open.
+	set_variable = { name = te_pa_move_shown_kind value = te_pa_move_shown_kind_value }
+	set_variable = { name = te_pa_move_shown_months value = te_pa_move_shown_months_value }
+	set_variable = { name = te_pa_case_left value = te_pa_case_left_value }
+	set_variable = { name = te_pa_inquiry_shown value = 0 }
+	if = {
+		limit = { te_pa_sa_under_inquiry = yes }
+		set_variable = { name = te_pa_inquiry_shown value = 1 }
+	}
+	set_variable = { name = te_pa_levy_shown value = te_pa_levy_shown_value }
+	# Task 5a: what it has put behind its side of the law being enacted openly (0 for a firm that has spent on none;
+	# its secret part joins at its exposure).
+	set_variable = { name = te_pa_side_shown value = 0 }
+	if = {
+		limit = { te_pa_side_on_current = yes }
+		set_variable = { name = te_pa_side_shown value = te_pa_v_side_spent }
+	}
+	# Task 5b: what its declared move asks for (a law, or a good and a tariff level: 0 unless it is the move under
+	# way), and the months left on a pledge the government made it.
+	set_variable = { name = te_pa_move_shown_ask value = te_pa_move_shown_ask_value }
+	set_variable = { name = te_pa_move_shown_law value = te_pa_move_shown_law_value }
+	set_variable = { name = te_pa_move_shown_good value = te_pa_move_shown_good_value }
+	set_variable = { name = te_pa_move_shown_level value = te_pa_move_shown_level_value }
+	set_variable = { name = te_pa_pl_left value = te_pa_pl_left_value }
+	# Task 8: its relief line (months left, its weekly cost, what it has received) and its retrenchment's stage.
+	set_variable = { name = te_pa_rl_left value = te_pa_rl_left_value }
+	set_variable = { name = te_pa_rl_weekly_shown value = te_pa_rl_weekly_shown_value }
+	set_variable = { name = te_pa_rl_paid_shown value = te_pa_rl_paid_shown_value }
+	set_variable = { name = te_pa_retrench_shown value = te_pa_retrench_shown_value }
+	# Task 10: its Boldness for the ladder (§ 7.5), whether it defies the state over a concession, and the months left
+	# on its home's protector countdown while it is the firm turning to a protector.
+	set_variable = { name = te_pa_ladder_bold value = te_pa_ladder_bold_value }
+	set_variable = { name = te_pa_pr_defy_shown value = 0 }
+	if = {
+		limit = { te_pa_pr_defying = yes }
+		set_variable = { name = te_pa_pr_defy_shown value = 1 }
+	}
+	set_variable = { name = te_pa_pp_shown value = te_pa_pp_shown_value }
+	var:te_pa_row ?= {
+		set_variable = { name = te_pa_r_firm value = scope:te_pa_sync_firm }
+		# Task 8: the relief line and retrenchment, for the detail's lines and the End the Relief Line button.
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_rl_left TO = te_pa_r_rl_left }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_rl_weekly_shown TO = te_pa_r_rl_weekly }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_rl_paid_shown TO = te_pa_r_rl_paid }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_retrench_shown TO = te_pa_r_retrench }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_goal TO = te_pa_r_goal }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_reason TO = te_pa_r_reason }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_reason_val TO = te_pa_r_reason_val }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_reason_good TO = te_pa_r_reason_good }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_reason_law TO = te_pa_r_reason_law }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_cond TO = te_pa_r_cond }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_cycle TO = te_pa_r_cycle }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_funds TO = te_pa_r_funds }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_funds_fill TO = te_pa_r_funds_fill }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_conn TO = te_pa_r_conn }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_stand TO = te_pa_r_stand }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_griev TO = te_pa_r_griev }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_posture TO = te_pa_r_posture }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_levels TO = te_pa_r_levels }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_share TO = te_pa_r_share }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_turns TO = te_pa_r_turns }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_turn_in TO = te_pa_r_turn_in }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_bold_t TO = te_pa_r_bold_t }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_force TO = te_pa_r_force }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_patern TO = te_pa_r_patern }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_attach TO = te_pa_r_attach }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_p_inputs TO = te_pa_r_p_inputs }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_w_inputs TO = te_pa_r_w_inputs }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_s_inputs TO = te_pa_r_s_inputs }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_p_market TO = te_pa_r_p_market }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_w_market TO = te_pa_r_w_market }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_s_market TO = te_pa_r_s_market }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_p_abroad TO = te_pa_r_p_abroad }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_w_abroad TO = te_pa_r_w_abroad }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_s_abroad TO = te_pa_r_s_abroad }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_p_law TO = te_pa_r_p_law }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_w_law TO = te_pa_r_w_law }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_s_law TO = te_pa_r_s_law }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_p_dominance TO = te_pa_r_p_dominance }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_w_dominance TO = te_pa_r_w_dominance }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_s_dominance TO = te_pa_r_s_dominance }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_p_labor TO = te_pa_r_p_labor }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_w_labor TO = te_pa_r_w_labor }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_s_labor TO = te_pa_r_s_labor }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_p_tech TO = te_pa_r_p_tech }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_w_tech TO = te_pa_r_w_tech }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_s_tech TO = te_pa_r_s_tech }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_p_survival TO = te_pa_r_p_survival }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_w_survival TO = te_pa_r_w_survival }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_s_survival TO = te_pa_r_s_survival }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_g_law_enacting TO = te_pa_r_stance_enacting }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_g_law_enacting_law TO = te_pa_r_enacting_law }
+		# Holdings' strengths, 0 until the tasks that build them (Tasks 4 to 9) set their variables. The cartel's and
+		# the regulator's as the state knows them (0 while secret).
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_cartel_shown TO = te_pa_r_cartel }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_cartel_open TO = te_pa_r_cartel_open }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_reg_shown TO = te_pa_r_reg }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_press TO = te_pa_r_press }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_town TO = te_pa_r_town }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_lab TO = te_pa_r_lab }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_found TO = te_pa_r_found }
+		te_pa_copy_scope = { FIRM = te_pa_sync_firm FROM = te_pa_found_state TO = te_pa_r_found_state }
+		# Task 4b: the declared move, the charter, and the state's actions under way.
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_move_shown_kind TO = te_pa_r_move_kind }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_move_shown_months TO = te_pa_r_move_months }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_charter TO = te_pa_r_charter }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_case_left TO = te_pa_r_case }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_inquiry_shown TO = te_pa_r_inquiry }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_levy TO = te_pa_r_levy }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_levy_shown TO = te_pa_r_levy_take }
+		# Task 5a: what it has put behind its side of the law being enacted (and which side), its campaign money in
+		# all: the open part, and the secret part once exposed (§ 4.6: the row is public, so its secret money names
+		# no author until then).
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_side_shown TO = te_pa_r_side_spent }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_side_sign TO = te_pa_r_side_sign }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_campaign_open TO = te_pa_r_cm_total }
+		# Task 5b: the petition's ask on the move's line, and the government's pledge in the detail.
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_move_shown_ask TO = te_pa_r_move_ask }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_move_shown_law TO = te_pa_r_move_law }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_move_shown_good TO = te_pa_r_move_good }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_move_shown_level TO = te_pa_r_move_level }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_pl_kind TO = te_pa_r_pl_kind }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_pl_law TO = te_pa_r_pl_law }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_pl_good TO = te_pa_r_pl_good }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_pl_level TO = te_pa_r_pl_level }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_pl_dir TO = te_pa_r_pl_dir }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_pl_begun TO = te_pa_r_pl_begun }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_pl_left TO = te_pa_r_pl_left }
+		te_pa_copy_scope = { FIRM = te_pa_sync_firm FROM = te_pa_seat TO = te_pa_r_seat }
+		te_pa_copy_scope = { FIRM = te_pa_sync_firm FROM = te_pa_exec TO = te_pa_r_exec }
+		# Task 7: the throughput edge its laboratory gives now (its hover; 0 under a law that gives none) and its state.
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_lab_tp TO = te_pa_r_lab_tp }
+		te_pa_copy_scope = { FIRM = te_pa_sync_firm FROM = te_pa_lab_state TO = te_pa_r_lab_state }
+		# Task 6: its company town's kind and state, an arbitration's end, and whether its case is a labor case.
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_town_harsh TO = te_pa_r_town_harsh }
+		te_pa_copy_scope = { FIRM = te_pa_sync_firm FROM = te_pa_town_state TO = te_pa_r_town_state }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_arb_until TO = te_pa_r_arb_until }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_case_labor TO = te_pa_r_case_labor }
+		# Task 9: its concessions abroad (how many, the strongest, the most troubled and where, its rivalries): those its
+		# home sees, so not one kept quietly (Task 10's Stay quietly, te_pa_cn_shown_n).
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_cn_shown_n TO = te_pa_r_cn_n }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_cn_top TO = te_pa_r_cn_top }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_cn_worst_trouble TO = te_pa_r_cn_trouble }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_cn_rivals TO = te_pa_r_cn_rivals }
+		te_pa_copy_scope = { FIRM = te_pa_sync_firm FROM = te_pa_cn_worst TO = te_pa_r_cn_worst }
+		# Task 10: Boldness, defiance (and where), a protector countdown.
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_ladder_bold TO = te_pa_r_ladder_bold }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_pr_defy_shown TO = te_pa_r_defy }
+		te_pa_copy_scope = { FIRM = te_pa_sync_firm FROM = te_pa_pr_defy TO = te_pa_r_defy_state }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_pp_shown TO = te_pa_r_pp_months }
+	}
+}
+
+# Container scope. A scope from a firm's record (scope:<FIRM>) onto the container, or none while the firm has none.
+te_pa_copy_scope = {
+	if = {
+		limit = { scope:$FIRM$ = { has_variable = $FROM$ } }
+		set_variable = { name = $TO$ value = scope:$FIRM$.var:$FROM$ }
+	}
+	else_if = {
+		limit = { has_variable = $TO$ }
+		remove_variable = $TO$
+	}
+}
+
+# Country scope. The rows list is rebuilt from the companies when it is missing: a revolution's winner inherits no
+# lists (spec § 13), and the teardown destroys the rows.
+te_pa_rows_check = {
+	if = {
+		limit = {
+			NOT = { has_variable_list = te_pa_rows }
+			any_company = { has_variable = te_pa_init }
+		}
+		every_company = {
+			limit = { has_variable = te_pa_init }
+			if = {
+				limit = { has_variable = te_pa_row }
+				remove_variable = te_pa_row
+			}
+			te_pa_row_sync = yes
+		}
+	}
+}
+
+# Country scope. A row whose firm no longer resolves, or holds no record, goes: a company removed without
+# on_company_disbanded (whether remove_company fires it is unread; the mod's own removals clear the firm first,
+# te_pa_clear_before_removal), or a record cleared.
+te_pa_rows_sweep = {
+	if = {
+		limit = { has_variable_list = te_pa_rows }
+		save_scope_as = te_pa_sweep_home
+		every_in_list = {
+			variable = te_pa_rows
+			limit = { NOT = { var:te_pa_r_firm ?= { has_variable = te_pa_init } } }
+			add_to_temporary_list = te_pa_rows_dead
+		}
+		every_in_list = {
+			list = te_pa_rows_dead
+			save_scope_as = te_pa_row_dead
+			scope:te_pa_sweep_home = { remove_list_variable = { name = te_pa_rows target = scope:te_pa_row_dead } }
+			destroy_container = yes
+		}
+	}
+}
+
+# ---------------------------------------------------------------------------
+# The tab (Task 3, gui/te_pa_widgets.gui)
+# ---------------------------------------------------------------------------
+
+# Country scope. The tab's overview, stored at the end of each monthly pulse and when a firm is cleared, since it
+# describes and asks nothing of the player (gui_style_guide.md rule 5, a call to action reads live): the firms, how
+# many are prospering and failing (by the rows' condition), the firm with the largest share of its sector and that
+# share, and the goal most firms hold (ties to the lower code) with how many hold it. Read through the guarded
+# te_pa_tab_* values (te_pa_core_values.txt).
+te_pa_ov_refresh = {
+	save_scope_as = te_pa_ov_home
+	set_variable = { name = te_pa_ov_firms value = te_pa_ov_count_firms }
+	set_variable = { name = te_pa_ov_prospering value = te_pa_ov_count_prospering }
+	set_variable = { name = te_pa_ov_failing value = te_pa_ov_count_failing }
+	set_variable = { name = te_pa_ov_top_share value = 0 }
+	set_variable = { name = te_pa_ov_goal value = 0 }
+	set_variable = { name = te_pa_ov_goal_n value = 0 }
+	if = {
+		limit = { has_variable = te_pa_ov_top }
+		remove_variable = te_pa_ov_top
+	}
+	if = {
+		limit = { has_variable_list = te_pa_rows }
+		clear_saved_scope = te_pa_ov_top_row
+		ordered_in_list = {
+			variable = te_pa_rows
+			limit = { var:te_pa_r_firm ?= { has_variable = te_pa_init } }
+			order_by = te_pa_row_share_order
+			position = 0
+			check_range_bounds = no
+			save_scope_as = te_pa_ov_top_row
+		}
+		if = {
+			limit = { exists = scope:te_pa_ov_top_row }
+			set_variable = { name = te_pa_ov_top value = scope:te_pa_ov_top_row.var:te_pa_r_firm }
+			set_variable = { name = te_pa_ov_top_share value = scope:te_pa_ov_top_row.var:te_pa_r_share }
+		}
+		te_pa_ov_goal_try = { CODE = 1 }
+		te_pa_ov_goal_try = { CODE = 2 }
+		te_pa_ov_goal_try = { CODE = 3 }
+		te_pa_ov_goal_try = { CODE = 4 }
+		te_pa_ov_goal_try = { CODE = 5 }
+		te_pa_ov_goal_try = { CODE = 6 }
+		te_pa_ov_goal_try = { CODE = 7 }
+		te_pa_ov_goal_try = { CODE = 8 }
+		if = {
+			limit = { has_variable = te_pa_ov_try }
+			remove_variable = te_pa_ov_try
+		}
+	}
+}
+
+# Country scope, inside te_pa_ov_refresh (scope:te_pa_ov_home the country). How many rows hold goal CODE; it becomes
+# the overview's goal when more do than hold the best so far.
+te_pa_ov_goal_try = {
+	set_variable = { name = te_pa_ov_try value = 0 }
+	every_in_list = {
+		variable = te_pa_rows
+		limit = { var:te_pa_r_goal ?= $CODE$ }
+		scope:te_pa_ov_home = { change_variable = { name = te_pa_ov_try add = 1 } }
+	}
+	if = {
+		limit = { var:te_pa_ov_try > var:te_pa_ov_goal_n }
+		set_variable = { name = te_pa_ov_goal value = $CODE$ }
+		set_variable = { name = te_pa_ov_goal_n value = var:te_pa_ov_try }
+	}
+}
+
+# Country scope, the scripted GUI's root (te_pa_posture_<name>_sgui, te_pa_sguis.txt), with scope:te_pa_row the row
+# the button sits on. The player's posture toward the row's firm (§ 4.7): te_pa_set_posture sets it and logs the
+# change (VERB 14, 15 or 16), marks it as set by hand (te_pa_posture_hand, the red alert's read), and the row is
+# copied again so the tab shows it at once.
+te_pa_cmd_set_posture = {
+	if = {
+		limit = { exists = scope:te_pa_row }
+		scope:te_pa_row = {
+			var:te_pa_r_firm ?= {
+				owner = { save_scope_as = te_pa_home }
+				te_pa_set_posture = { POSTURE = $POSTURE$ VERB = $VERB$ }
+				# Set by hand (Task 4b): a declared move this firm ends is answered as the player chose, so the
+				# top-bar alert stays yellow (te_pa_alerts.txt).
+				set_variable = { name = te_pa_posture_hand value = 1 }
+				save_scope_as = te_pa_hand_firm
+				scope:te_pa_home = {
+					if = {
+						limit = {
+							has_variable = te_pa_move_firm
+							var:te_pa_move_firm = scope:te_pa_hand_firm
+						}
+						set_variable = { name = te_pa_move_hand value = 1 }
+					}
+				}
+				te_pa_row_sync = yes
+			}
+		}
+	}
+}
+
+# ---------------------------------------------------------------------------
+# The teardown and the clear
+# ---------------------------------------------------------------------------
+
+# Country scope: the rule switched off (te_pa_monthly, once). Removes what the system keeps outside the firms'
+# records, which stay, so switching the rule back on resumes from them:
+#   - the rows, a copy for the tab, which hides with the rule; rebuilt when it comes back (te_pa_rows_check);
+#   - the threshold notices' flags, so a firm still past a line when the rule returns is noticed again;
+#   - te_pa_q_in, which marks the country as running the system.
+# The ledger stays (a record of what happened). Modifiers: the trust's cartels (country) and foundations (state),
+# te_pa_trust_teardown; the state's actions' and the charters' approval modifiers (interest groups), and the declared
+# move, whose variables are the alerts' conditions, te_pa_actions_teardown. Every task that applies one removes it here, country and state alike;
+# test_private_actors.py holds every te_pa_ static modifier to a removal here, and test_private_actors_trust.py the
+# generated ones.
+te_pa_teardown = {
+	# Task 8: the relief lines' costs (country) and lifts (state), the retrenchment flags (te_pa_relief_effects.txt).
+	te_pa_relief_teardown = yes
+	te_pa_trust_teardown = yes
+	# Task 4b: the declared move and its candidates (the alerts' conditions), and the actions' approval modifiers.
+	te_pa_actions_teardown = yes
+	# Task 5a: the patronage modifiers (country), the Politics section's rows and the presses' list.
+	te_pa_politics_teardown = yes
+	# Task 7: the laboratories' modifiers (country, te_pa_tech_effects.txt).
+	te_pa_tech_teardown = yes
+	# Task 6: the company towns' and strikebreaking's modifiers (states) and the labor actions' (interest groups).
+	te_pa_workforce_teardown = yes
+	# Task 9: the concessions' and trading posts' modifiers (states) and their index, an expulsion, the Abroad rows.
+	te_pa_abroad_teardown = yes
+	# Task 10: the four country modifiers, the redress, the protector countdown, the marks of moves abroad.
+	te_pa_protect_teardown = yes
+	if = {
+		limit = { has_variable_list = te_pa_rows }
+		every_in_list = {
+			variable = te_pa_rows
+			add_to_temporary_list = te_pa_rows_gone
+		}
+		every_in_list = {
+			list = te_pa_rows_gone
+			destroy_container = yes
+		}
+		clear_variable_list = te_pa_rows
+	}
+	every_company = {
+		limit = { has_variable = te_pa_init }
+		if = {
+			limit = { has_variable = te_pa_row }
+			remove_variable = te_pa_row
+		}
+		if = {
+			limit = { has_variable = te_pa_n_failing }
+			remove_variable = te_pa_n_failing
+		}
+		if = {
+			limit = { has_variable = te_pa_n_big }
+			remove_variable = te_pa_n_big
+		}
+	}
+	remove_variable = te_pa_q_in
+}
+
+# Company scope, the company being disbanded (te_pa_company_disbanded, on_company_disbanded; or, just before the mod's
+# own remove_company, te_pa_clear_before_removal), with scope:te_pa_home its country. The ledger records the end
+# (verb 13, while the rule is on); the row goes; the record's marker goes, so the same object can never carry a stale
+# one. Each holding a later task builds is cleared here too.
+te_pa_clear_firm = {
+	if = {
+		limit = { te_pa_on = yes }
+		te_pa_ledger_firm = { VERB = 13 }
+	}
+	if = {
+		limit = { has_variable = te_pa_row }
+		var:te_pa_row ?= {
+			save_scope_as = te_pa_row_dead
+			scope:te_pa_home = {
+				if = {
+					limit = { has_variable_list = te_pa_rows }
+					remove_list_variable = { name = te_pa_rows target = scope:te_pa_row_dead }
+				}
+			}
+			destroy_container = yes
+		}
+		remove_variable = te_pa_row
+	}
+	# Task 8: its relief line (settled, its cost and lift off) and its retrenchment (te_pa_relief_effects.txt).
+	te_pa_relief_clear = yes
+	# The trust's holdings (te_pa_trust_effects.txt): the cartel's modifier goes, the foundation outlasts the firm.
+	te_pa_trust_clear = yes
+	# Task 5a: its press, its side, its money and its wager (te_pa_politics_effects.txt).
+	te_pa_politics_clear = yes
+	# Task 7: its laboratory's modifier and its laboratory and research records (te_pa_tech_effects.txt).
+	te_pa_tech_clear = yes
+	# Task 6: its company town (which goes with it) and its labor marks (te_pa_workforce_effects.txt).
+	te_pa_workforce_clear = yes
+	# Task 9: its concessions abroad, which end with it (te_pa_abroad_effects.txt).
+	te_pa_abroad_clear = yes
+	# Task 10: its defiance, a protector countdown or a redress of its (te_pa_protect_effects.txt).
+	te_pa_protect_clear = yes
+	if = {
+		limit = { has_variable = te_pa_init }
+		remove_variable = te_pa_init
+	}
+	if = {
+		limit = { has_variable = te_pa_turn_in }
+		remove_variable = te_pa_turn_in
+	}
+	# Its ledger lines name a company about to go: the tab prints "a dissolved firm" for a line marked so, rather
+	# than reading a company that no longer exists (te_pa_l_gone; gui/te_pa_widgets.gui, the ledger).
+	save_scope_as = te_pa_gone_firm
+	scope:te_pa_home = {
+		if = {
+			limit = { has_variable_list = te_pa_ledger }
+			every_in_list = {
+				variable = te_pa_ledger
+				limit = {
+					has_variable = te_pa_l_actor
+					var:te_pa_l_actor = scope:te_pa_gone_firm
+				}
+				set_variable = { name = te_pa_l_gone value = 1 }
+			}
+		}
+		if = {
+			limit = { te_pa_on = yes }
+			te_pa_ov_refresh = yes
+		}
+	}
+}
+
+# ---------------------------------------------------------------------------
+# The generated numbers after a mod update (Review A's 4 and C's 7)
+# ---------------------------------------------------------------------------
+# The generator numbers its lists by position (te_pa_g_type, a good's index, a law's, a technology's), so a mod update
+# that adds a company type, a good, a law or a technology ahead of others renumbers what follows, and a number a save
+# holds then names another thing. te_pa_gen_version changes with any list; a firm (te_pa_g_ver, written by
+# te_pa_gen_assess), its country (te_pa_gen_ver) and a state holding a firm's type (te_pa_st_gen_ver,
+# te_pa_gen_ver_state in te_pa_trust_effects.txt) keep the one their numbers were written under. A stale one is
+# re-derived where it can be and lapses, at no cost, where it can't.
+
+# Company scope. A firm whose readings predate the current version is assessed again (its type's number, its main
+# building type's, its goods and technologies), and its law picks with it, so whatever writes from it writes current
+# numbers. The state pulse calls it on a foreign concession's firm too.
+te_pa_gen_ver_firm = {
+	if = {
+		limit = { te_pa_gen_ver_stale = { VAR = te_pa_g_ver } }
+		te_pa_gen_assess = yes
+		te_pa_gen_law_pick = yes
+	}
+}
+
+# Country scope, the start of te_pa_monthly with the rule on (scope:te_pa_home the country), once after each version
+# change. Every firm is assessed afresh (te_pa_gen_ver_firm), so the turns, the quarter and the writers onto states
+# use current numbers. What a firm or the country holds by an old number lapses, with no cost to anyone:
+#   - the move under way, if it asks for a law or a good by number (Task 5b's and Task 8's asks), with its line (19),
+#     and the petition's record;
+#   - a firm's staged ask, its pledge (Task 5b), its law at stake (Task 5a), its research and theft aims (Task 7),
+#     and the reason its row gives, each rewritten at its next turn;
+#   - the country's marks of the last stalled and sped law (Task 5a), and the sides' law: renumbered while a law is
+#     being enacted (the sides are on it), dropped with the sides otherwise;
+#   - the ledger's names of goods, laws and technologies, which read "a good", "a law", "a technology" after.
+te_pa_gen_ver_check = {
+	if = {
+		limit = { te_pa_gen_ver_stale = { VAR = te_pa_gen_ver } }
+		set_variable = { name = te_pa_gen_ver value = te_pa_gen_version }
+		if = {
+			limit = {
+				var:te_pa_move_firm ?= {
+					OR = {
+						has_variable = te_pa_move_law
+						has_variable = te_pa_move_good
+					}
+				}
+			}
+			te_pa_move_lapse = { VERB = 19 }
+		}
+		if = {
+			limit = {
+				OR = {
+					has_variable = te_pa_pt_law
+					has_variable = te_pa_pt_good
+				}
+			}
+			te_pa_pt_close = yes
+		}
+		every_company = {
+			limit = { has_variable = te_pa_init }
+			te_pa_gen_ver_firm = yes
+			if = {
+				limit = {
+					OR = {
+						has_variable = te_pa_move_law
+						has_variable = te_pa_move_good
+					}
+				}
+				te_pa_move_ask_clear = yes
+			}
+			if = {
+				limit = {
+					OR = {
+						has_variable = te_pa_pl_law
+						has_variable = te_pa_pl_good
+					}
+				}
+				te_pa_pledge_drop = yes
+			}
+			te_pa_gen_ver_zero = { VAR = te_pa_stake_law }
+			te_pa_gen_ver_zero = { VAR = te_pa_rs_tech }
+			te_pa_gen_ver_zero = { VAR = te_pa_sp_tech }
+			te_pa_gen_ver_zero = { VAR = te_pa_reason_good }
+			te_pa_gen_ver_zero = { VAR = te_pa_reason_law }
+			te_pa_row_sync = yes
+		}
+		te_pa_drop = { VAR = te_pa_stall_law }
+		te_pa_drop = { VAR = te_pa_speed_law }
+		if = {
+			limit = { has_variable = te_pa_side_law }
+			if = {
+				limit = { te_pa_gen_enacting_law_index > 0 }
+				set_variable = { name = te_pa_side_law value = te_pa_gen_enacting_law_index }
+				every_company = {
+					limit = { has_variable = te_pa_side_of }
+					set_variable = { name = te_pa_side_of value = scope:te_pa_home.var:te_pa_side_law }
+				}
+			}
+			else = {
+				every_company = {
+					limit = { has_variable = te_pa_side_of }
+					te_pa_drop = { VAR = te_pa_side_of }
+					te_pa_drop = { VAR = te_pa_side_sign }
+					te_pa_drop = { VAR = te_pa_side_spent }
+				}
+				te_pa_sides_clear = yes
+				remove_variable = te_pa_side_law
+			}
+		}
+		if = {
+			limit = { has_variable_list = te_pa_ledger }
+			every_in_list = {
+				variable = te_pa_ledger
+				te_pa_gen_ver_zero = { VAR = te_pa_l_good }
+				te_pa_gen_ver_zero = { VAR = te_pa_l_law }
+				te_pa_gen_ver_zero = { VAR = te_pa_l_tech }
+			}
+		}
+	}
+}
+
+# Any scope. VAR, if set, reads 0 (a number that may name another thing now; every reader treats 0 as none).
+te_pa_gen_ver_zero = {
+	if = {
+		limit = { has_variable = $VAR$ }
+		set_variable = { name = $VAR$ value = 0 }
+	}
+}
+
+# Company scope, a company the mod's own script is about to remove with remove_company: the AI's failing company
+# (te_company_effects.txt) and the Disband and Seize Company articles (101_disband_company.txt,
+# 102_seize_company.txt). Whether remove_company fires on_company_disbanded is unread, and without the clear the
+# firm's modifiers on its country (a cartel's, a laboratory's, a relief line's cost) would stay for good, so the firm
+# is cleared here first, with its owner as scope:te_pa_home. The clear removes te_pa_init, so the on-action, if the
+# engine fires it too, skips the firm (te_pa_company_disbanded's guard). It names no root: an article's
+# on_entry_into_force runs with the article as ROOT.
+te_pa_clear_before_removal = {
+	if = {
+		limit = {
+			has_variable = te_pa_init
+			exists = owner
+		}
+		owner = { save_scope_as = te_pa_home }
+		te_pa_clear_firm = yes
+	}
+}
+
+# Country scope, a civil war's winner (te_civil_war_on_won, te_civil_war_on_actions.txt). The winner continues the
+# nation (owner, 2026-09-26): the firms' records are company variables, which move with the companies if the
+# companies move, and the rows list, which a winner never inherits, is rebuilt at its next monthly pulse
+# (te_pa_rows_check); the ledger is lost by design. What this cannot know is whether the companies and their
+# variables do move: probe 8, the firm_revolution self-check, armed here (te_pa_debug_effects.txt).
+te_pa_repair_after_civil_war = {
+	te_pa_debug_revolution_arm = yes
+}

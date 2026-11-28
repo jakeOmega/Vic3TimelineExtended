@@ -1,0 +1,385 @@
+﻿namespace = te_pa
+
+# Private Actors, concessions abroad: the events (docs/systems/mod_systems/private_actors.md § Abroad; spec § 7.3; plan
+# Task 9). A player's country only: an AI host answers its own expulsion in script (te_pa_ex_ai_answer), its reason on
+# the ledger's line.
+#
+# te_pa.120  The end of an expulsion a player's government declared against a foreign firm's concession on its soil,
+#            fired by te_pa_ex_end once the six months are up and the expulsion's variables are cleared, so nothing an
+#            option does can end it again (plan Review Focus 3). scope:te_pa_ex_ev_state is the concession's state,
+#            scope:te_pa_ex_ev_firm its firm and scope:te_pa_ex_ev_home its home, te_pa_ex_ev_n its slot on the country.
+#            Two options: expel it (the default, since the government declared it) or let it stay. Each checks that the
+#            concession still stands (te_pa_ex_ev_stands): it may have closed in the six months.
+#
+# Ids from 120, beside the ledger's block (120-139). It fires undelayed from an effect that has already closed the
+# expulsion, and checks te_pa_on.
+
+te_pa.120 = {
+	type = country_event
+	placement = root
+	# REVIEWED 2026-11-28 (unchosen_self_action): "we declared" is true: a player host's expulsion is declared only by its own Expel button (te_pa_ab_expel_sgui); an AI host's is answered in script (te_pa_ex_ai_answer) and never reaches this event
+
+	title = te_pa.120.t
+	desc = {
+		first_valid = {
+			# Task 10: a concession its firm keeps in secret from its own government (Stay quietly) has no government
+			# behind it to take offense (te_pa_ex_ev_quiet, staged by te_pa_ex_end).
+			triggered_desc = {
+				trigger = { var:te_pa_ex_ev_quiet ?= 1 }
+				desc = te_pa.120.d_quiet
+			}
+			triggered_desc = {
+				trigger = { always = yes }
+				desc = te_pa.120.d
+			}
+		}
+	}
+	flavor = te_pa.120.f
+
+	event_image = { video = "africa_diplomats_negotiating" }
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_trade.dds"
+
+	duration = 3
+
+	trigger = {
+		te_pa_on = yes
+		exists = scope:te_pa_ex_ev_state
+		exists = scope:te_pa_ex_ev_firm
+		exists = scope:te_pa_ex_ev_home
+	}
+
+	option = { # Expel it
+		name = te_pa.120.a
+		default_option = yes
+		# The relations it costs are the figure te_pa_ex_end staged (te_pa_ex_ev_rel), which the expulsion itself reads:
+		# halved after an exposure of the firm's campaign money there, none for a concession no government answers for.
+		if = {
+			limit = { te_pa_ex_ev_rel_value < 0 }
+			custom_tooltip = {
+				text = te_pa.120.a.tt
+				te_pa_ex_expel = yes
+			}
+		}
+		else = {
+			custom_tooltip = {
+				text = te_pa.120.a.tt_free
+				te_pa_ex_expel = yes
+			}
+		}
+	}
+
+	option = { # Let it stay
+		name = te_pa.120.b
+		custom_tooltip = {
+			text = te_pa.120.b.tt
+			te_pa_ex_relent = yes
+		}
+	}
+}
+
+# Task 10, pulled abroad (te_pa_protect_effects.txt; spec §§ 7.4, 7.5). A player's country only: an AI government
+# answers in script (te_pa_move_ai_answer, te_pa_pp_ai_decide, te_pa_pp_ai_answer, te_pa_rd_monthly), its reason on
+# the ledger.
+#
+# te_pa.140  The end of a petition for protection (kind protection, code 5), fired by te_pa_move_close once the move's
+#            six months are up and its variables are cleared. scope:te_pa_mv_firm the petitioner, scope:te_pa_mv_target
+#            the concession's state. The frame's four options: Back, Stand aside, Forbid, and the posture's default.
+# te_pa.141  A firm of another country asks a player's country to take its concession under its flag (§ 7.5's fourth
+#            rung), fired by te_pa_ld_seek with the request staged on the country (te_pa_pq_*). Accept starts the firm's
+#            home's countdown; Decline, the default, sends the firm back down its ladder.
+# te_pa.142  The end of a protector countdown, to the player home, fired by te_pa_pp_end once its variables are
+#            cleared (staged as scope:te_pa_pp_ev_firm, _state, _prot, te_pa_pp_ev_n): Reverse, Compensate, or Let it
+#            go (the default: a countdown left to run out lets the concession go).
+# te_pa.143  A concession pledged to a player's country was lost (te_pa_rd_monthly, its new flag removed first): press
+#            a play now (greyed while either side is committed to another play; the word counts as kept once the play
+#            is seen at the next monthly step), take the two years (the default), or let it pass.
+#
+# Ids from 140, beside the ledger's block (140-159). Each fires undelayed from an effect that has closed what the
+# event reads first, and checks te_pa_on.
+
+te_pa.140 = {
+	type = country_event
+	placement = root
+
+	title = te_pa.140.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_pa.140.d_lost
+				trigger = {
+					NOT = {
+						scope:te_pa_mv_target ?= {
+							OR = {
+								AND = {
+									var:te_pa_c1_firm ?= scope:te_pa_mv_firm
+									te_pa_pr_slot_on = { N = 1 }
+								}
+								AND = {
+									var:te_pa_c2_firm ?= scope:te_pa_mv_firm
+									te_pa_pr_slot_on = { N = 2 }
+								}
+							}
+						}
+					}
+				}
+			}
+			triggered_desc = {
+				desc = te_pa.140.d_frontier
+				trigger = { scope:te_pa_mv_target ?= { owner ?= { is_country_type = decentralized } } }
+			}
+			triggered_desc = {
+				trigger = { always = yes }
+				desc = te_pa.140.d_country
+			}
+		}
+	}
+	flavor = te_pa.140.f
+
+	event_image = { video = "asia_westerners_arriving" }
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_trade.dds"
+
+	duration = 3
+
+	trigger = {
+		te_pa_on = yes
+		exists = scope:te_pa_mv_firm
+		exists = scope:te_pa_mv_target
+	}
+
+	immediate = {
+		save_scope_as = te_pa_home
+	}
+
+	option = { # Back it
+		name = te_pa.140.a
+		scope:te_pa_mv_firm = {
+			hidden_effect = { set_variable = { name = te_pa_move_why value = 0 } }
+			te_pa_move_grant = { KIND = protection }
+		}
+		ai_chance = { base = 1 }
+	}
+
+	option = { # Stand aside
+		name = te_pa.140.b
+		scope:te_pa_mv_firm = {
+			hidden_effect = { set_variable = { name = te_pa_move_why value = 0 } }
+			te_pa_move_stand = { KIND = protection }
+		}
+		ai_chance = { base = 1 }
+	}
+
+	option = { # Forbid it
+		name = te_pa.140.c
+		scope:te_pa_mv_firm = {
+			hidden_effect = { set_variable = { name = te_pa_move_why value = 0 } }
+			te_pa_move_refuse = { KIND = protection }
+		}
+		ai_chance = { base = 1 }
+	}
+
+	option = { # As the posture has it
+		name = te_pa.140.e
+		default_option = yes
+		custom_tooltip = te_pa_move_default_tt
+		if = {
+			limit = {
+				scope:te_pa_mv_firm = { var:te_pa_posture ?= 1 }
+				scope:te_pa_mv_target = { owner ?= { is_country_type = decentralized } }
+			}
+			custom_tooltip = te_pa_pr_default_colony_tt
+		}
+		scope:te_pa_mv_firm = { te_pa_move_default = { KIND = protection } }
+		ai_chance = { base = 3 }
+	}
+}
+
+te_pa.141 = {
+	type = country_event
+	placement = root
+
+	title = te_pa.141.t
+	desc = te_pa.141.d
+	flavor = te_pa.141.f
+
+	event_image = { video = "africa_diplomats_negotiating" }
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_trade.dds"
+
+	duration = 3
+
+	trigger = {
+		te_pa_on = yes
+		has_variable = te_pa_pq_firm
+		has_variable = te_pa_pq_state
+	}
+
+	immediate = {
+		te_pa_pq_load = yes
+	}
+
+	option = { # Take it under our flag
+		name = te_pa.141.a
+		custom_tooltip = {
+			text = te_pa.141.a.tt
+			te_pa_pp_accept = yes
+		}
+	}
+
+	option = { # Decline
+		name = te_pa.141.b
+		default_option = yes
+		custom_tooltip = {
+			text = te_pa.141.b.tt
+			te_pa_pp_decline = yes
+		}
+	}
+}
+
+te_pa.142 = {
+	type = country_event
+	placement = root
+	# REVIEWED 2026-11-28 (unchosen_self_action): "when we ordered it to" is true: a protector's countdown follows only a Forbid, our own answer in te_pa.140 or the default of a Restrained posture, which a player's country holds only by setting it (te_pa_ai_posture derives postures for AI countries alone)
+
+	title = te_pa.142.t
+	desc = te_pa.142.d
+	flavor = te_pa.142.f
+
+	event_image = { video = "unspecific_politicians_arguing" }
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_trade.dds"
+
+	duration = 3
+
+	trigger = {
+		te_pa_on = yes
+		exists = scope:te_pa_pp_ev_firm
+		exists = scope:te_pa_pp_ev_state
+		exists = scope:te_pa_pp_ev_prot
+	}
+
+	immediate = {
+		save_scope_as = te_pa_home
+		scope:te_pa_pp_ev_firm = {
+			set_variable = { name = te_pa_pp_comp_str value = 0 }
+			if = {
+				limit = { scope:te_pa_home = { var:te_pa_pp_ev_n ?= 1 } }
+				set_variable = { name = te_pa_pp_comp_str value = scope:te_pa_pp_ev_state.var:te_pa_c1_str }
+			}
+			else = {
+				set_variable = { name = te_pa_pp_comp_str value = scope:te_pa_pp_ev_state.var:te_pa_c2_str }
+			}
+			set_variable = { name = te_pa_pp_ev_quote value = te_pa_pp_comp_value }
+			remove_variable = te_pa_pp_comp_str
+		}
+		set_variable = { name = te_pa_pp_ev_cost value = scope:te_pa_pp_ev_firm.var:te_pa_pp_ev_quote }
+		scope:te_pa_pp_ev_firm = { remove_variable = te_pa_pp_ev_quote }
+	}
+
+	option = { # Reverse: back it after all
+		name = te_pa.142.a
+		# Back as at first (te_pa_pr_back): a guarantee against a country, a claim to the land on the frontier.
+		if = {
+			limit = { scope:te_pa_pp_ev_state = { owner ?= { is_country_type = decentralized } } }
+			custom_tooltip = {
+				text = te_pa.142.a.tt_frontier
+				te_pa_pp_reverse = yes
+			}
+		}
+		else = {
+			custom_tooltip = {
+				text = te_pa.142.a.tt
+				te_pa_pp_reverse = yes
+			}
+		}
+		hidden_effect = { te_pa_pp_ev_done = yes }
+	}
+
+	option = { # Compensate it
+		name = te_pa.142.b
+		custom_tooltip = {
+			text = te_pa.142.b.tt
+			te_pa_pp_compensate = yes
+		}
+		hidden_effect = { te_pa_pp_ev_done = yes }
+	}
+
+	option = { # Let it go
+		name = te_pa.142.c
+		default_option = yes
+		custom_tooltip = {
+			text = te_pa.142.c.tt
+			te_pa_pp_let_go = yes
+		}
+		hidden_effect = { te_pa_pp_ev_done = yes }
+	}
+}
+
+te_pa.143 = {
+	type = country_event
+	placement = root
+
+	title = te_pa.143.t
+	desc = te_pa.143.d
+	flavor = te_pa.143.f
+
+	event_image = { video = "unspecific_military_parade" }
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+
+	duration = 3
+
+	trigger = {
+		te_pa_on = yes
+		has_variable = te_pa_rd_until
+		exists = scope:te_pa_rd_host_now
+	}
+
+	option = { # Press a play now
+		name = te_pa.143.a
+		# Greyed, with its reason, while either side is committed to another play (create_diplomatic_play would open
+		# nothing): the redress then runs on, and waiting or a play of our own later keeps the word.
+		trigger = {
+			custom_tooltip = {
+				text = te_pa_rd_free_tt
+				is_diplomatic_play_committed_participant = no
+			}
+			custom_tooltip = {
+				text = te_pa_rd_host_free_tt
+				scope:te_pa_rd_host_now = { is_diplomatic_play_committed_participant = no }
+			}
+		}
+		show_as_unavailable = { always = yes }
+		highlighted_option = yes
+		custom_tooltip = {
+			text = te_pa.143.a.tt
+			te_pa_rd_press = yes
+		}
+	}
+
+	option = { # We have two years
+		name = te_pa.143.b
+		# REVIEWED 2026-11-28 (no_effect_option): waiting is the choice; the tooltip says the pledge breaks if we have not acted in time, and te_pa_rd_monthly reads it each month
+		default_option = yes
+		custom_tooltip = te_pa.143.b.tt
+	}
+
+	option = { # Let it pass
+		name = te_pa.143.c
+		custom_tooltip = {
+			text = te_pa.143.c.tt
+			te_pa_rd_break = yes
+		}
+	}
+}

@@ -242,6 +242,72 @@ infamy, relations and legitimacy. Switch the rule to Simplified.
 7. **Switched back to Full**, the dial, inflation and exchange rate start again from the neutral seeds, and the log has
    one `TE_MONETARY: … left the full monetary system` line per country from the earlier switch.
 
+## Private Actors
+
+Setup: a game with Private Actors Enabled, played a year so every firm has taken a turn, with a firm of the player's
+past 40% of its sector or failing (its notice posted), and, played on, a cartel (open or secret) and a foundation
+somewhere (the console can set `te_pa_share` to 0.6 on a Dominance firm before its turn), a petition under way with its
+alert showing, one of the state's actions taken (a suit or an inquiry), and some firm's patronage on an interest
+group (a "Patronage from Firms" modifier on the country), a petition for a law or a tariff taken up, so some firm
+holds the government's pledge (`te_pa_pl_kind`; its tariff, if one, set), and a firm's laboratory (a "<company>
+Laboratory" modifier), a company town of either kind on some state ("<company> Company Town", with or without
+"(Harsh)"), a state under "Strikebreakers" (Send Troops on a firm seeking Labor Peace gives one, with "Troops Sent
+Against Strikers" on the Trade Unions), and a rescued firm drawing a relief line (a "<company> Relief Line" modifier on
+the country and "<company> Relief Works" on its seat state; the console can set `te_pa_s_survival` to 90 on a large
+failing firm before its turns), and a concession abroad (a "<company> Concession" modifier on a foreign state, or on
+the frontier a "<company> Trading Post" on its home's colony state; the console can set a Dominance firm's
+`te_pa_funds` high before its turn) with an expulsion declared somewhere (a player host's Expel button). Note a few
+firms' `te_pa_goal`, `te_pa_funds`, `te_pa_cartel`, `te_pa_found`,
+`te_pa_lab`, `te_pa_town`, `te_pa_rl_until` and `te_pa_turn_in` and the player's `te_pa_ledger`.
+
+1. **Within a month** the country's `te_pa_rows` list and its containers are gone, `te_pa_q_in` is gone, and no firm
+   holds `te_pa_row`, `te_pa_n_failing` or `te_pa_n_big`. No modifier of the system's is on the country or its states:
+   no "<company> Cartel" or "Restricted Supply (author unknown)" on any country, no "<company> Foundation" on any state,
+   and `te_pa_cartels` is gone. The declared move's variables (`te_pa_move_firm`, `te_pa_move_months`,
+   `te_pa_move_hand`) and the month's candidates are gone, so neither top-bar alert shows, and no interest group holds
+   "State Action Against Its Firm" or "Resents a Monopoly Charter". No "Patronage from Firms: <group>" is on any
+   country, the Politics section's rows (`te_pa_pol_view`), `te_pa_presses` and `te_pa_elect_end` are gone. The
+   petition's record (`te_pa_pt_firm` and the rest of `te_pa_pt_*`) is gone, and no firm holds a pledge
+   (`te_pa_pl_kind`, `te_pa_pl_back`) or an ask (`te_pa_move_ask`): the pledges lapse with the rule, unbroken. A
+   tariff a pledge set stays at its level (it is the market's own setting now). No "<company> Laboratory" is on any
+   country. No "<company> Company Town" of either kind and no "Strikebreakers" is on any state, and no interest group
+   holds "Troops Sent Against Strikers", "Strike Put Down" or "Blood at a Favored Firm’s Gates". No "<company> Relief
+   Line" is on any country, so the Budget breakdown's Energy and Industry Programs row loses it, and no "<company>
+   Relief Works" is on any state; no firm holds `te_pa_retrench` or a standing nomination for relief
+   (`te_pa_rl_stand`), and a relief line's `te_pa_rl_weekly` reads 0. No
+   "<company> Concession" and no "<company> Trading Post" is on any state, the global lists `te_pa_concession_states`
+   and `te_pa_post_states` are gone, the host's expulsion (`te_pa_ex_months` and the rest of `te_pa_ex_*`) is gone, and
+   the Abroad section's rows (`te_pa_ab_here`, `te_pa_ab_out`) are gone. The Map Room's Concessions pick leaves the
+   page, and the seat and laboratory marks (`te_pa_st_seat`, `te_pa_st_lab`) lapse within a hundred days. No country
+   holds "Defiant Firm Abroad", "Broken Pledge Abroad", "Reversed Order Abroad" or "Pressing a Pledge"; a redress
+   (`te_pa_rd_until`), a protector's countdown (`te_pa_pp_months`, its slot's `te_pa_c<N>_seek`), a candidate's request
+   (`te_pa_pq_*`) and the marks of moves abroad (`te_pa_fm_*`, so the "A Move Abroad" alert) are gone.
+2. **The records stay**: each firm keeps `te_pa_init`, its goal, its currencies, its holdings (`te_pa_cartel`,
+   `te_pa_reg`, `te_pa_found`, `te_pa_lab`, `te_pa_town`) and its `te_pa_turn_in`, which no longer counts down; a
+   foundation's state keeps `te_pa_st_found_str`, a town's `te_pa_st_town_str` and a strikebreaking's
+   `te_pa_st_sb_until`; a concession's state keeps its slot (`te_pa_c1_str` and the rest of `te_pa_c<N>_*`) and a
+   trading post's colony `te_pa_st_post_str`, with Task 10's marks on the slot (a pledge, a defiance, a quiet
+   concession, a protector's flag: `te_pa_c<N>_pledge`, `_defy`, `_quiet`, `_flag`). The ledger stays as it was. So do
+   colonization rights a Back on the frontier gave and their truce: they are vanilla's own and end with the truce.
+3. **Nothing runs**: over the next year no `te_pa_turns` rises and no ledger line is written.
+4. **Switched back on**, within a month the rows are back (one a firm), the turns count down from where they stopped,
+   and a firm still past a threshold posts its notice once more. A case under way (`te_pa_case_end`) reaches its
+   verdict at the next month if its time has passed; a levy, an inquiry and a charter resume from the firm's record.
+   A petition that was under way counts as ended at the switch, so the next waits 12 months from it. The foundations',
+   the company towns' and a strikebreaking still within its year's modifiers are back at the next month,
+   the cartels', the laboratories' and the patronage modifiers at the next quarter, at the strengths and totals the records held; a
+   press, the sides on a law and a patronage wager resume from the records (`te_pa_press`, `te_pa_side_law`,
+   `te_pa_bet_ig`); an election campaign under way at the switch is dropped with its parties' records and the firms'
+   wagers on it, so the next campaign's rows start from nothing.
+   No pledge comes back, and none is counted broken: a firm may petition again once the twelve months have passed.
+   A relief line comes back at the next quarter if its five years are not out (they kept running while the rule was
+   off, and the months off credit the firm nothing), its lift at the next state pulse after that; a firm still
+   seeking Survival begins retrenching again at its next turn. The concessions' and trading posts' modifiers are back at
+   the next state pulse; `te_pa_concession_states` is rebuilt at the first quarter of a firm that holds one, and the
+   expulsion that was under way counts as ended (the host may declare again after a year). A defiance that still
+   stands puts "Defiant Firm Abroad" back at the next quarter, and a pledge or a protector's flag holds as it was; a
+   redress, a protector's countdown and the marks of moves abroad do not come back (the concession stays as it was).
+
 ## Self-checks
 
 Every other check above is a look at the panels and the modifier list. A failure's fallback is in the system's own doc,

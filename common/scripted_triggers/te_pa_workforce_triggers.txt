@@ -1,0 +1,246 @@
+﻿# Private Actors, the workforce: the triggers (docs/systems/mod_systems/private_actors.md § The Workforce; spec §§ 9.2,
+# 9.3, 9.4). Company scope (the firm) unless noted. Each verb is a te_pa_can_<verb> trigger here with its
+# te_pa_do_<verb> effect in te_pa_workforce_effects.txt.
+
+# ---------------------------------------------------------------------------
+# The Labour Associations laws and the labor laws that shape the answers (country scope). § 9.2's table, each
+# checked against the law's modifiers (vanilla_parsed/common/laws.json; the mod adds no law to the group and
+# injects only wage pressure, te_monetary_wage_pressure_injections.txt). Every law of lawgroup_labour_associations
+# is in exactly one of the first three triggers (test_private_actors_workforce.py).
+# ---------------------------------------------------------------------------
+
+# Legal and open, at half cost (§ 9.2). Guild System: no union in the law at all (shopkeepers' power +25%, the
+# guilds' self-investment), so nothing stands in a firm's way. Combination Acts: Trade Unions' political strength
+# -25%, radicals from political movements +25%, the labor movement's support -10% (combination outlawed). Anti-Strike
+# Laws: Trade Unions -10%, radicals from movements +10% (the strike itself outlawed).
+te_pa_sb_open_law = {
+	OR = {
+		has_law = law_type:law_guild_system
+		has_law = law_type:law_combination_acts
+		has_law = law_type:law_anti_strike_laws
+	}
+}
+
+# Illegal, so done in secret through hired men (§ 9.2). Right to Associate: Trade Unions +10%, radicals from movements
+# -10%, the labor movement's support +10%: the strike is lawful and breaking it is not.
+te_pa_sb_secret_law = {
+	has_law = law_type:law_right_to_associate
+}
+
+# Not available (§ 9.2). Corporatized Unions: radicals and loyalists from a change in the standard of living +15%,
+# the radical movements' support -5% each: the state stands between the firm and its workers. Factory Councils:
+# Trade Unions +25%, every private group collectivizable at 0.5, the radical movements +25%: the workers run the works.
+te_pa_sb_barred_law = {
+	OR = {
+		has_law = law_type:law_corporatized_unions
+		has_law = law_type:law_factory_councils
+	}
+}
+
+# Labor Peace scored at half (§ 9.2: Corporatized Unions).
+te_pa_labor_half_law = {
+	has_law = law_type:law_corporatized_unions
+}
+
+# No harsh company town can stand (§ 9.2: Factory Councils).
+te_pa_no_harsh_town_law = {
+	has_law = law_type:law_factory_councils
+}
+
+# A harsh town is held to strength 40 (§ 9.3): Worker Protections (the labor rights law with the minimum wage and the
+# most wage pressure) or Right to Associate.
+te_pa_town_capped_law = {
+	OR = {
+		has_law = law_type:law_worker_protections
+		has_law = law_type:law_right_to_associate
+	}
+}
+
+# ---------------------------------------------------------------------------
+# The verbs (te_pa_act_labor, te_pa_workforce_effects.txt)
+# ---------------------------------------------------------------------------
+
+# Strikebreaking (§ 9.2): its seat is its country's, private ownership stands, the Labour Associations law allows it
+# (openly or in secret), no court has barred it from hiring men (a labor case lost, te_pa_labor_case_verdict), and it
+# can pay.
+te_pa_can_strikebreak = {
+	te_pa_seat_kept = yes
+	owner = {
+		te_pa_private_ownership_ended = no
+		te_pa_sb_barred_law = no
+	}
+	te_pa_wait_over = { VAR = te_pa_sb_barred_until }
+	te_pa_can_afford = { AMOUNT = te_pa_sb_cost_value }
+}
+
+# Welfare (§ 9.2, § 5.3): its seat is its country's, private ownership stands, it can pay, and its executive's
+# Paternalism leans that way (0 or more: reforming, humanitarian, religious, or neither) or strikebreaking is closed
+# to it. A market-liberal or authoritarian executive breaks strikes where it can (te_pa_act_labor takes welfare
+# first, strikebreaking next).
+te_pa_can_welfare = {
+	te_pa_seat_kept = yes
+	owner = { te_pa_private_ownership_ended = no }
+	te_pa_can_afford = { AMOUNT = te_pa_welfare_cost_value }
+	OR = {
+		te_pa_v_patern >= 0
+		te_pa_can_strikebreak = no
+	}
+}
+
+# It may found a company town at its seat (§ 9.3, § 4.5): it holds none, its type has been read (a turn taken), its
+# seat is its country's, and no other firm's town stands there (a state holds one town; the state pulse applies its
+# one record).
+te_pa_can_found_town = {
+	te_pa_v_town <= 0
+	has_variable = te_pa_g_type
+	te_pa_seat_kept = yes
+	var:te_pa_seat ?= { NOT = { has_variable = te_pa_st_town_str } }
+}
+
+# It holds a harsh company town.
+te_pa_holds_harsh_town = {
+	te_pa_v_town > 0
+	var:te_pa_town_harsh ?= 1
+}
+
+# Arbitration holds its Labor Peace at 0 (§ 9.4). One comparison through a guarded reader, so "= no" is safe.
+te_pa_arbitrated = {
+	te_pa_v_arb_until > te_history_month_index
+}
+
+# Its secret strikebreaking is still open to exposure (§ 9.2: under Right to Associate; § 4.6).
+te_pa_sb_secret_open = {
+	te_pa_v_sb_secret_until > te_history_month_index
+}
+
+# Its Labor Peace pressure is at the line where the state's labor actions open for it.
+te_pa_labor_troubled = {
+	te_pa_v_p_labor >= te_pa_sa_labor_line
+}
+
+# The petition (§ 8.4: "Labor peace for a labor law"; ask 5, te_pa_pt_can_ask): a labor law it could move to favors it
+# (te_pa_gen_labor_law_pick's best, the Labour Associations group and the other labor groups,
+# private_actors_config.LABOR_LAW_GROUPS), not the one being enacted (that one it speeds and backs, § 8.2).
+te_pa_pt_ask_labor = {
+	te_pa_v_labor_best > 0
+	has_variable = te_pa_g_labor_best_law
+	var:te_pa_g_labor_best_law > 0
+	NOR = {
+		AND = {
+			te_pa_enacting_law_firm >= var:te_pa_g_labor_best_law
+			te_pa_enacting_law_firm <= var:te_pa_g_labor_best_law
+		}
+	}
+}
+
+# Container scope, a ledger entry: a line of the firm's secret strikebreaking (61), which an exposure gives its author
+# (te_pa_ledger_reveal = { WHICH = sb }).
+te_pa_ledger_verb_of_sb = {
+	var:te_pa_l_verb ?= 61
+}
+
+# ---------------------------------------------------------------------------
+# The state's actions (§ 9.4; te_pa_workforce_effects.txt, te_pa_sguis.txt)
+# ---------------------------------------------------------------------------
+
+# Its seat is ROOT's, the country acting (a scripted GUI's root, or the pulse's): te_pa_seat_kept without
+# scope:te_pa_home, which only the turn and the quarter save.
+te_pa_seat_at_root = {
+	var:te_pa_seat ?= {
+		exists = owner
+		owner = root
+	}
+}
+
+# Send Troops: its seat is its country's, the Labour Associations law lets strikes be broken at all, its seat is not
+# already under strikebreaking, and its Labor Peace is at the line.
+te_pa_sa_can_troops = {
+	te_pa_seat_at_root = yes
+	owner = { te_pa_sb_barred_law = no }
+	var:te_pa_seat ?= { te_pa_v_st_sb_until <= te_history_month_index }
+	te_pa_labor_troubled = yes
+}
+
+# Arbitrate: its Labor Peace is at the line and no arbitration holds it already.
+te_pa_sa_can_arbitrate = {
+	te_pa_labor_troubled = yes
+	te_pa_arbitrated = no
+}
+
+# The buttons' tests (country scope, the scripted GUI's root, scope:te_pa_row the row): one custom_tooltip a
+# condition, as the trust's actions' (te_pa_actions_triggers.txt).
+te_pa_sa_can_troops_row = {
+	te_pa_sa_row_ours = yes
+	custom_tooltip = {
+		text = te_pa_sa_seat_ours_tt
+		scope:te_pa_row ?= { var:te_pa_r_firm ?= { te_pa_seat_at_root = yes } }
+	}
+	custom_tooltip = {
+		text = te_pa_sa_sb_lawful_tt
+		te_pa_sb_barred_law = no
+	}
+	custom_tooltip = {
+		text = te_pa_sa_no_troops_tt
+		scope:te_pa_row ?= { var:te_pa_r_firm ?= { var:te_pa_seat ?= { te_pa_v_st_sb_until <= te_history_month_index } } }
+	}
+	custom_tooltip = {
+		text = te_pa_sa_labor_troubled_tt
+		scope:te_pa_row ?= { var:te_pa_r_firm ?= { te_pa_labor_troubled = yes } }
+	}
+}
+
+te_pa_sa_can_arbitrate_row = {
+	te_pa_sa_row_ours = yes
+	custom_tooltip = {
+		text = te_pa_sa_labor_troubled_tt
+		scope:te_pa_row ?= { var:te_pa_r_firm ?= { te_pa_labor_troubled = yes } }
+	}
+	custom_tooltip = {
+		text = te_pa_sa_not_arbitrated_tt
+		scope:te_pa_row ?= { var:te_pa_r_firm ?= { te_pa_arbitrated = no } }
+	}
+}
+
+te_pa_sa_can_break_town_row = {
+	te_pa_sa_row_ours = yes
+	custom_tooltip = {
+		text = te_pa_sa_harsh_town_tt
+		scope:te_pa_row ?= { var:te_pa_r_firm ?= { te_pa_holds_harsh_town = yes } }
+	}
+}
+
+# An AI government's labor action (§ 12.1; te_pa_wf_ai_quarter): the turmoil and radicals at the firm's seat pass the
+# line, its Labor Peace is at the line, and one of the three actions applies: exactly the three triggers the effect's
+# branches read, so the target and the branches can't drift apart.
+te_pa_wf_ai_target = {
+	has_variable = te_pa_init
+	te_pa_seat_unrest >= te_pa_wf_ai_unrest_line
+	te_pa_labor_troubled = yes
+	OR = {
+		te_pa_wf_ai_breaks = yes
+		te_pa_wf_ai_troops = yes
+		te_pa_wf_ai_arbitrates = yes
+	}
+}
+
+# The three, in the effect's order (company scope, the firm; its owner the AI government). Break the Town: it holds a
+# harsh town and the Trade Unions are in government.
+te_pa_wf_ai_breaks = {
+	te_pa_holds_harsh_town = yes
+	owner = { ig:ig_trade_unions ?= { is_in_government = yes } }
+}
+
+# Send Troops: the Industrialists are in government without the Trade Unions, and the action is open (its seat ours, a
+# law that lets a strike be broken, none broken there this year).
+te_pa_wf_ai_troops = {
+	owner = {
+		ig:ig_industrialists ?= { is_in_government = yes }
+		NOT = { ig:ig_trade_unions ?= { is_in_government = yes } }
+	}
+	te_pa_sa_can_troops = yes
+}
+
+# Arbitrate: no arbitration holds it already.
+te_pa_wf_ai_arbitrates = {
+	te_pa_sa_can_arbitrate = yes
+}

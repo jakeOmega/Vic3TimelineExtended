@@ -1,0 +1,1937 @@
+﻿# Private Actors, politics at home (docs/systems/mod_systems/private_actors.md § Politics at Home; spec §§ 8.2, 8.3,
+# 8.5, 8.7, 6.4; plan Task 5). Sides on the law being enacted and their settlement; stalling (te_pa_do_stall, in
+# te_pa_trust_effects.txt) and speeding the law; campaign money in its two forms, momentum for a party in a campaign
+# and patronage for an interest group otherwise, under each Electoral Finance law, open or secret; the wager on the
+# side it backed; the press; the government's Close the Press. Numbers in te_pa_politics_values.txt, triggers in
+# te_pa_politics_triggers.txt; the patronage modifiers, one an interest group type, and the per-group dispatch are
+# generated (te_pa_gen_modifiers.txt, te_pa_gen_effects.txt; gen_private_actors.py).
+#
+# On the firm (company variables, unset while unused; te_pa_politics_clear drops them with the firm):
+#   te_pa_stake_law (the law table's number of its law at stake), te_pa_stake_sign (1 for it, -1 against it),
+#     te_pa_stake_trade (1: the stake is the trade policy, sign 1 toward Free Trade) | te_pa_stake_pick writes them
+#   te_pa_side_of (the law its side spending is on), te_pa_side_sign, te_pa_side_spent (pounds given openly, the
+#     figure the tab and the settlement's lines name), te_pa_side_hidden (pounds given in secret, unnamed until its
+#     exposure adds it to _spent)
+#   te_pa_speed_month (its last speed) | te_pa_campaign_total (its campaign money in all, open and secret, pounds: the
+#     Electoral Finance stances read it, and name no firm) | te_pa_campaign_open (what of it is known: the open part,
+#     and the secret part once exposed; the row shows it) | te_pa_cm_open_year (its open money since its last turn,
+#     which Donation Limits caps) | te_pa_cm_want, _open, _hidden, _paid, _units, _mom (a spend, staged)
+#   te_pa_cm_secret (secret money still at risk, pounds), te_pa_cms_<group> (the patronage units its secret money
+#     bought each group, so an exposure takes back from each what it was given: the generated te_pa_gen_cms_*)
+#   te_pa_bet_ig (the group backed: a party's largest member, or the group patronized), te_pa_bet_form (1 momentum,
+#     2 patronage), te_pa_bet_out (1: the group was out of government), te_pa_bet_until (a patronage wager's month)
+#   te_pa_press 0-100, te_pa_press_again (no new press before this month)
+# On the country:
+#   te_pa_side_law (the law the sides are on), te_pa_side_for / _against (pounds given openly or exposed; the secret
+#     part is in te_pa_pol_secret, author unknown), te_pa_side_top_<for|against>_<1-3> (the three largest firms each
+#     side, by what they gave openly) and te_pa_side_amt_<side>_<n> (theirs), te_pa_side_n_for / _against
+#   te_pa_stall_law and _month, te_pa_speed_law and _month: the last firm setback and progress, a law a year
+#   te_pa_pat_<group> (patronage, units), te_pa_pm_<group> (its modifier's multiplier), te_pa_cmp_<group> (campaign
+#     money to the party the group leads this election, pounds), te_pa_cmm_<group> (the momentum it bought),
+#     te_pa_cmn_<group> (the campaign's notice posted) | te_pa_elect_end (the month a campaign ended, until settled)
+#   te_pa_pol_secret (secret money at risk, all firms, pounds) | te_pa_pol_campaign (1 in a campaign, for the tab)
+#   te_pa_pt_kind (the record's move kind: 3 this petition, 4 Task 8's petition for relief, which opens it too)
+#   te_pa_pt_n_other (te_pa.4's immediate: the firms a refusal pays, for its tooltip)
+#   the lists te_pa_presses (the firms with a press) and te_pa_pol_view (the Politics section's rows), rebuilt
+#
+#   Task 5b, the petition for a law or a tariff (kind law, 3, on te_pa_moves_effects.txt's frame):
+#   on the firm: te_pa_move_ask (1 a law, 2 a tariff on its output, 3 a lower tariff on its input, 4 Antitrust
+#     Enforcement for a buyer, 5 a labor law for Labor Peace, Task 6), te_pa_move_law, te_pa_move_good,
+#     te_pa_move_level (what it asks for, written by te_pa_pt_pick at its nomination; the frame copies them onto the
+#     move's ledger entries)
+#   | te_pa_law_again (no new petition before this month) | te_pa_pt_spent_amt, te_pa_pt_spent_sign (what it put
+#     for or against the country's petition) | the pledge: te_pa_pl_kind (1 a law, 2 a tariff), te_pa_pl_law,
+#     te_pa_pl_good, te_pa_pl_level, te_pa_pl_dir (1 raise, -1 lower), te_pa_pl_until, te_pa_pl_begun,
+#     te_pa_pl_started, te_pa_pl_speed_month, te_pa_pl_reminded, te_pa_pl_set_month | te_pa_pl_back, te_pa_pl_back_until (it backs the
+#     government at the next election) | te_pa_cm_gov (staged: this spend backs the government)
+#   on the country: the petition's record, te_pa_pt_firm, te_pa_pt_ask, te_pa_pt_law, te_pa_pt_good, te_pa_pt_level,
+#     te_pa_pt_end (its answer's month), te_pa_pt_for / _against (Connections), te_pa_pt_n_for / _against,
+#     te_pa_pt_top_<for|against>_<1-3> and te_pa_pt_amt_<side>_<n> | te_pa_tf_law, te_pa_tf_good, te_pa_tf_level
+#     (a pledge's, staged for the generated readers)
+#
+# Ledger verbs (Task 5a's 40-49; 5b's are 50-59), each a predicate after the firm's name:
+#   40 speeds <law>                                      41 was on the winning side of <law> (size: its side's money)
+#   42 was on the losing side of <law> (size: likewise)  43 gives <size> to the campaign of the party of <group>
+#   44 gives <size> in patronage to <group>              45 is exposed as the author of secret campaign money
+#   46 founds a press                                    47 its press is discredited
+#   48 no longer keeps a press                           49 has its press closed by the government
+# 43 and 44 carry KNOWN 0 for the secret part, whose lines get their author when it is exposed.
+#   50 spends <size> Connections against <target>'s petition   51 spends <size> Connections for <target>'s petition
+#   52 the government begins enacting <law>, as it pledged     53 the government has held the tariff on <good> for
+#      (or the law is in force)                                   the five years it pledged
+#   54 the government breaks its pledge to enact <law>         55 the government breaks its pledge on the tariff
+#      (counted as a refusal: Grievance +1, Connections -10)      on <good> (likewise)
+#   56 speeds <law> at no cost, on the government's pledge     57 the pledge on the tariff on <good> lapses: the Tax
+#                                                                 Code legislates tariffs, or the market is not ours
+# The petition's own lines are the frame's (30-33, kind 3), with its ask on the entry (te_pa_l_ask, _law, _good,
+# _level).
+
+# ---------------------------------------------------------------------------
+# The turn (te_pa_turn, after the goal is chosen and before te_pa_act)
+# ---------------------------------------------------------------------------
+
+# Company scope (scope:te_pa_home its country). The country's sides are settled if their law has ended and opened on
+# a new one (te_pa_sides_check), and the firm's law at stake is read.
+te_pa_politics_turn = {
+	# Donation Limits caps a firm's open money a year (§ 8.3): the count starts again at each turn, before it acts.
+	te_pa_drop = { VAR = te_pa_cm_open_year }
+	scope:te_pa_home = { te_pa_sides_check = yes }
+	te_pa_stake_pick = yes
+	# Task 5b: an ask left from a nomination that lost goes, unless its move is the one under way, so no later move's
+	# ledger entry carries it (te_pa_move_note_ask).
+	if = {
+		limit = {
+			has_variable = te_pa_move_ask
+			te_pa_is_move_firm = no
+		}
+		te_pa_move_ask_clear = yes
+	}
+}
+
+# Company scope, after te_pa_gen_law_pick and the trade stance. The law it has most at stake, the side campaign money
+# goes to: the law being enacted where it has a stance; else the law in force that burdens it most (against it); else
+# the law it could move to that favors it most (for it); else the trade policy where it burdens it. A firm seeking
+# Cheaper Inputs looks first at a tariff on an input the market imports (§ 8.3: "a tariff on its input", Task 5b's
+# readings: te_pa_tariff_on_inputs), one seeking A Protected Market at the missing tariff on its imported output
+# (te_pa_p_market_tariff's case). A tariff's stake is written as the trade's (te_pa_stake_trade 1, sign 1 toward
+# Free Trade, -1 toward protection), since an interest group's stance on a tariff is its stance on Free Trade
+# (te_pa_ig_side_value). None: its executive's interest group is the side (§ 5.3, te_pa_cm_pick).
+te_pa_stake_pick = {
+	set_variable = { name = te_pa_stake_law value = 0 }
+	set_variable = { name = te_pa_stake_sign value = 0 }
+	set_variable = { name = te_pa_stake_trade value = 0 }
+	if = {
+		limit = {
+			var:te_pa_goal ?= 1
+			te_pa_tariff_on_inputs > 0
+		}
+		set_variable = { name = te_pa_stake_trade value = 1 }
+		set_variable = { name = te_pa_stake_sign value = 1 }
+	}
+	else_if = {
+		limit = {
+			var:te_pa_goal ?= 2
+			te_pa_wants_output_tariff = yes
+			te_pa_v_out_tariff <= 0
+		}
+		set_variable = { name = te_pa_stake_trade value = 1 }
+		set_variable = { name = te_pa_stake_sign value = -1 }
+	}
+	else_if = {
+		limit = {
+			has_variable = te_pa_g_law_enacting_law
+			var:te_pa_g_law_enacting_law > 0
+			OR = {
+				te_pa_v_law_enacting > 0
+				te_pa_v_law_enacting < 0
+			}
+		}
+		set_variable = { name = te_pa_stake_law value = var:te_pa_g_law_enacting_law }
+		set_variable = { name = te_pa_stake_sign value = 1 }
+		if = {
+			limit = { te_pa_v_law_enacting < 0 }
+			set_variable = { name = te_pa_stake_sign value = -1 }
+		}
+	}
+	else_if = {
+		limit = {
+			te_pa_v_law_worst < 0
+			has_variable = te_pa_g_law_worst_law
+			var:te_pa_g_law_worst_law > 0
+		}
+		set_variable = { name = te_pa_stake_law value = var:te_pa_g_law_worst_law }
+		set_variable = { name = te_pa_stake_sign value = -1 }
+	}
+	else_if = {
+		limit = {
+			te_pa_v_law_best > 0
+			has_variable = te_pa_g_law_best_law
+			var:te_pa_g_law_best_law > 0
+		}
+		set_variable = { name = te_pa_stake_law value = var:te_pa_g_law_best_law }
+		set_variable = { name = te_pa_stake_sign value = 1 }
+	}
+	else_if = {
+		limit = { te_pa_trade_burden_value > 0 }
+		set_variable = { name = te_pa_stake_trade value = 1 }
+		set_variable = { name = te_pa_stake_sign value = 1 }
+		if = {
+			limit = { te_pa_v_trade > 0 }
+			set_variable = { name = te_pa_stake_sign value = -1 }
+		}
+	}
+}
+
+# A Friendly Law (§ 8.3): set back the law being enacted that it is against, push the one it is for, petition the
+# government for the law it could move to that favors it most (§ 8.4, a declared move: Task 5b), or put money on
+# its law at stake.
+te_pa_act_law = {
+	if = {
+		limit = { te_pa_can_stall = yes }
+		te_pa_do_stall = yes
+	}
+	else_if = {
+		limit = { te_pa_can_speed = yes }
+		te_pa_do_speed = yes
+	}
+	else_if = {
+		limit = { te_pa_can_declare_law = yes }
+		te_pa_do_declare_law = yes
+	}
+	else_if = {
+		limit = { te_pa_can_campaign = yes }
+		te_pa_do_campaign = yes
+	}
+}
+
+# ---------------------------------------------------------------------------
+# Speeding the law (§ 8.3)
+# ---------------------------------------------------------------------------
+
+# Company scope (scope:te_pa_home its country). Twenty Connections for ten points of the current checkpoint
+# (add_law_progress, a fraction of it), logged with the law named. The law_progress self-check (probe 10) reads the
+# enactment a month later. Fallback, if it is BROKEN: a timed country_law_enactment_success_add modifier in its place,
+# as vanilla's strike events use.
+te_pa_do_speed = {
+	set_variable = { name = te_pa_conn value = te_pa_conn_after_speed }
+	set_variable = { name = te_pa_speed_month value = te_history_month_index }
+	scope:te_pa_home = {
+		set_variable = { name = te_pa_speed_law value = te_pa_gen_enacting_law_index }
+		set_variable = { name = te_pa_speed_law_month value = te_history_month_index }
+		te_pa_debug_progress_arm = yes
+		add_law_progress = te_pa_speed_progress
+	}
+	save_scope_as = te_pa_l_actor
+	scope:te_pa_home = { te_pa_ledger_add = { VERB = 40 KNOWN = 1 } }
+	if = {
+		limit = { exists = scope:te_pa_l_new }
+		scope:te_pa_l_new = {
+			set_variable = { name = te_pa_l_law value = scope:te_pa_home.var:te_pa_speed_law }
+		}
+	}
+}
+
+# ---------------------------------------------------------------------------
+# Campaign money (§ 8.3)
+# ---------------------------------------------------------------------------
+
+# Company scope, the turn. A goal's campaign money on its law at stake, in full.
+te_pa_do_campaign = {
+	te_pa_campaign_spend = { SIZE = full }
+}
+
+# Company scope, the turn, after the goal's verb (§ 8.2). Its money on its side of the law being enacted: its stake
+# is that law, with its stance's sign; in full for a firm seeking A Friendly Law or defending its cartel, at half
+# otherwise. What it gives openly adds to its side's and is named (its country's three largest each side are ranked
+# again); what it gives in secret is held apart (te_pa_side_hidden) and counted only in the unnamed secret money
+# (te_pa_pol_secret) until its exposure (te_pa_expose_cm) adds it to the side.
+te_pa_do_back_side = {
+	set_variable = { name = te_pa_stake_law value = te_pa_enacting_law_firm }
+	set_variable = { name = te_pa_stake_trade value = 0 }
+	set_variable = { name = te_pa_stake_sign value = 1 }
+	if = {
+		limit = { te_pa_gen_stance_enacting < 0 }
+		set_variable = { name = te_pa_stake_sign value = -1 }
+	}
+	if = {
+		limit = { te_pa_back_side_full = yes }
+		te_pa_campaign_spend = { SIZE = full }
+	}
+	else = {
+		te_pa_campaign_spend = { SIZE = half }
+	}
+	if = {
+		limit = { var:te_pa_spent ?= 1 }
+		set_variable = { name = te_pa_side_of value = te_pa_side_law_now }
+		set_variable = { name = te_pa_side_sign value = var:te_pa_stake_sign }
+		set_variable = { name = te_pa_side_spent value = te_pa_side_spent_after }
+		if = {
+			limit = { var:te_pa_cm_hidden > 0 }
+			set_variable = { name = te_pa_side_hidden value = te_pa_side_hidden_after }
+		}
+		save_scope_as = te_pa_side_firm
+		scope:te_pa_home = {
+			if = {
+				limit = { scope:te_pa_side_firm = { var:te_pa_side_sign ?= 1 } }
+				change_variable = { name = te_pa_side_for add = scope:te_pa_side_firm.var:te_pa_cm_open }
+			}
+			else = {
+				change_variable = { name = te_pa_side_against add = scope:te_pa_side_firm.var:te_pa_cm_open }
+			}
+			te_pa_sides_top = yes
+		}
+	}
+}
+
+# Company scope (scope:te_pa_home its country). The one place campaign money is spent: SIZE full or half of
+# te_pa_cm_cost_<SIZE>_value, through te_pa_spend_funds (out of the investment pool). The Electoral Finance law splits
+# it into what goes openly and what goes in secret (te_pa_cm_open_value, _hidden_value); what it buys, in units, goes
+# to a party's momentum in a campaign or to an interest group's patronage otherwise (te_pa_cm_pick), and the firm
+# wagers on that side (te_pa_bet_place). Its secret part is at risk of exposure at its yearly roll, and named in no
+# figure until then (te_pa_campaign_open, te_pa_side_spent: § 4.6). Sets te_pa_spent.
+te_pa_campaign_spend = {
+	save_scope_as = te_pa_stake_firm
+	set_variable = { name = te_pa_cm_want value = te_pa_cm_cost_$SIZE$_value }
+	set_variable = { name = te_pa_cm_open value = te_pa_cm_open_value }
+	set_variable = { name = te_pa_cm_hidden value = te_pa_cm_hidden_value }
+	te_pa_spend_funds = { AMOUNT = te_pa_cm_spend_value }
+	if = {
+		limit = { var:te_pa_spent ?= 1 }
+		set_variable = { name = te_pa_cm_paid value = te_pa_cm_spend_value }
+		set_variable = { name = te_pa_cm_units value = te_pa_cm_units_value }
+		set_variable = { name = te_pa_cm_mom value = te_pa_cm_momentum_value }
+		set_variable = { name = te_pa_campaign_total value = te_pa_campaign_total_after }
+		set_variable = { name = te_pa_campaign_open value = te_pa_campaign_open_after }
+		set_variable = { name = te_pa_cm_open_year value = te_pa_cm_open_year_after }
+		te_pa_cm_pick = yes
+		if = {
+			limit = { exists = scope:te_pa_cm_party }
+			te_pa_debug_momentum_arm = yes
+			scope:te_pa_cm_party = {
+				save_scope_as = te_pa_note_party
+				add_momentum = te_pa_cm_momentum_value
+			}
+			te_pa_debug_momentum_after = yes
+			scope:te_pa_home = {
+				set_variable = { name = te_pa_cm_stage_paid value = scope:te_pa_stake_firm.var:te_pa_cm_paid }
+				set_variable = { name = te_pa_cm_stage_mom value = scope:te_pa_stake_firm.var:te_pa_cm_mom }
+				te_pa_gen_cmp_add = yes
+				remove_variable = te_pa_cm_stage_paid
+				remove_variable = te_pa_cm_stage_mom
+			}
+			te_pa_bet_place = { FORM = 1 }
+			te_pa_cm_lines = { OPEN = 43 }
+		}
+		else_if = {
+			limit = { exists = scope:te_pa_cm_ig }
+			scope:te_pa_home = {
+				set_variable = { name = te_pa_cm_stage value = scope:te_pa_stake_firm.var:te_pa_cm_units }
+				te_pa_gen_pat_add = yes
+				remove_variable = te_pa_cm_stage
+			}
+			# What its secret part bought this group, kept by group (review B5), so an exposure takes back from
+			# each group what it was given.
+			if = {
+				limit = { var:te_pa_cm_hidden > 0 }
+				te_pa_gen_cms_add = yes
+			}
+			te_pa_bet_place = { FORM = 2 }
+			te_pa_cm_lines = { OPEN = 44 }
+		}
+		if = {
+			limit = { var:te_pa_cm_hidden > 0 }
+			set_variable = { name = te_pa_cm_secret value = te_pa_cm_secret_after_spend }
+		}
+		scope:te_pa_home = { te_pa_pol_refresh = yes }
+	}
+}
+
+# Company scope. Who the money goes to (§ 8.3): in a campaign (te_pa_cm_momentum_form), the party whose members stand
+# best on its side, weighed by clout (te_pa_party_side_value), or its executive's interest group's party (§ 5.3) when
+# none stands for it, the wager on the party's largest member; otherwise, or with no party to back, the interest
+# group that stands best on its side, or its executive's. Saves scope:te_pa_cm_party (momentum) or scope:te_pa_cm_ig
+# (patronage), and scope:te_pa_cm_bet_ig, the group the wager is on.
+te_pa_cm_pick = {
+	clear_saved_scope = te_pa_cm_party
+	clear_saved_scope = te_pa_cm_ig
+	clear_saved_scope = te_pa_cm_bet_ig
+	# Task 5b: a firm whose petition the government took up backs the government's side at the next election
+	# (te_pa_cm_gov staged by te_pa_pledge_back_monthly).
+	if = {
+		limit = { var:te_pa_cm_gov ?= 1 }
+		te_pa_cm_pick_gov = yes
+	}
+	if = {
+		limit = {
+			owner = { te_pa_cm_momentum_form = yes }
+			NOT = { exists = scope:te_pa_cm_party }
+			NOT = { exists = scope:te_pa_cm_ig }
+		}
+		scope:te_pa_home = {
+			if = {
+				limit = { any_active_party = { te_pa_party_side_value > 0 } }
+				ordered_active_party = {
+					limit = { te_pa_party_side_value > 0 }
+					order_by = te_pa_party_side_value
+					position = 0
+					check_range_bounds = no
+					save_scope_as = te_pa_cm_party
+				}
+			}
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_cm_party } }
+			executive ?= { interest_group ?= { party ?= { save_scope_as = te_pa_cm_party } } }
+		}
+		scope:te_pa_cm_party ?= {
+			ordered_member = {
+				order_by = ig_clout
+				position = 0
+				check_range_bounds = no
+				save_scope_as = te_pa_cm_bet_ig
+			}
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_cm_bet_ig } }
+			clear_saved_scope = te_pa_cm_party
+		}
+	}
+	if = {
+		limit = {
+			NOT = { exists = scope:te_pa_cm_party }
+			NOT = { exists = scope:te_pa_cm_ig }
+		}
+		scope:te_pa_home = {
+			if = {
+				limit = { any_interest_group = { te_pa_ig_side_value > 0 } }
+				ordered_interest_group = {
+					limit = { te_pa_ig_side_value > 0 }
+					order_by = te_pa_ig_side_value
+					position = 0
+					check_range_bounds = no
+					save_scope_as = te_pa_cm_ig
+				}
+			}
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_cm_ig } }
+			executive ?= { interest_group ?= { save_scope_as = te_pa_cm_ig } }
+		}
+		scope:te_pa_cm_ig ?= { save_scope_as = te_pa_cm_bet_ig }
+	}
+}
+
+# Company scope, a spend made (scope:te_pa_cm_bet_ig the group). The ledger's lines: the open part (verb OPEN, 43 a
+# campaign or 44 patronage), and the secret part with its author unknown, each with its sum and the group.
+te_pa_cm_lines = {
+	clear_saved_scope = te_pa_cm_n
+	scope:te_pa_cm_bet_ig ?= { save_scope_value_as = { name = te_pa_cm_n value = te_pa_gen_ig_n } }
+	if = {
+		limit = { var:te_pa_cm_open > 0 }
+		te_pa_cm_line = { VERB = $OPEN$ KNOWN = 1 SIZE = te_pa_cm_open }
+	}
+	if = {
+		limit = { var:te_pa_cm_hidden > 0 }
+		te_pa_cm_line = { VERB = $OPEN$ KNOWN = 0 SIZE = te_pa_cm_hidden }
+	}
+}
+
+te_pa_cm_line = {
+	save_scope_as = te_pa_l_actor
+	save_scope_value_as = { name = te_pa_l_size value = var:$SIZE$ }
+	scope:te_pa_home = { te_pa_ledger_add = { VERB = $VERB$ KNOWN = $KNOWN$ } }
+	if = {
+		limit = {
+			exists = scope:te_pa_l_new
+			exists = scope:te_pa_cm_n
+		}
+		scope:te_pa_l_new = { set_variable = { name = te_pa_l_ig value = scope:te_pa_cm_n } }
+	}
+}
+
+# Company scope (scope:te_pa_cm_bet_ig the group). The wager (§ 8.3): FORM 1, the party it backed in a campaign, read
+# when the election is settled; FORM 2, the group it patronized, read when the group enters government or, if it is
+# in government already, after te_pa_bet_months. A newer wager replaces an older one.
+te_pa_bet_place = {
+	if = {
+		limit = { exists = scope:te_pa_cm_bet_ig }
+		set_variable = { name = te_pa_bet_ig value = scope:te_pa_cm_bet_ig }
+		set_variable = { name = te_pa_bet_form value = $FORM$ }
+		set_variable = { name = te_pa_bet_until value = te_pa_bet_until_value }
+		set_variable = { name = te_pa_bet_out value = 1 }
+		if = {
+			limit = { scope:te_pa_cm_bet_ig = { is_in_government = yes } }
+			set_variable = { name = te_pa_bet_out value = 0 }
+		}
+	}
+}
+
+# Company scope, the quarter. A patronage wager is settled when its group enters government, or when its time is up.
+te_pa_bet_quarter = {
+	if = {
+		limit = { var:te_pa_bet_form ?= 2 }
+		if = {
+			limit = {
+				OR = {
+					AND = {
+						var:te_pa_bet_out ?= 1
+						var:te_pa_bet_ig ?= { is_in_government = yes }
+					}
+					te_pa_wait_over = { VAR = te_pa_bet_until }
+				}
+			}
+			te_pa_bet_settle = yes
+		}
+	}
+}
+
+# Company scope. The side it backed is in government: Connections +10; it is not: -5 (§ 8.3, § 4.3: backing the loser
+# of an election costs Connections). The wager goes.
+te_pa_bet_settle = {
+	if = {
+		limit = { var:te_pa_bet_ig ?= { is_in_government = yes } }
+		set_variable = { name = te_pa_conn value = te_pa_conn_after_bet_win }
+	}
+	else = {
+		set_variable = { name = te_pa_conn value = te_pa_conn_after_bet_lose }
+	}
+	te_pa_drop = { VAR = te_pa_bet_ig }
+	te_pa_drop = { VAR = te_pa_bet_form }
+	te_pa_drop = { VAR = te_pa_bet_out }
+	te_pa_drop = { VAR = te_pa_bet_until }
+}
+
+# ---------------------------------------------------------------------------
+# The per-group records (country scope; the generated te_pa_gen_* effects call these with the group's key)
+# ---------------------------------------------------------------------------
+
+# Patronage onto the group's total (te_pa_cm_stage: units).
+te_pa_pat_add_one = {
+	if = {
+		limit = { NOT = { has_variable = te_pa_pat_$IG$ } }
+		set_variable = { name = te_pa_pat_$IG$ value = 0 }
+	}
+	change_variable = { name = te_pa_pat_$IG$ add = te_pa_v_cm_stage }
+}
+
+# Exposed secret patronage off the group's total (te_pa_cm_stage: what it bought).
+te_pa_pat_take_one = {
+	if = {
+		limit = { has_variable = te_pa_pat_$IG$ }
+		change_variable = { name = te_pa_pat_$IG$ subtract = te_pa_v_cm_stage }
+		clamp_variable = { name = te_pa_pat_$IG$ min = 0 }
+	}
+}
+
+# Company scope, the generated te_pa_gen_cms_* (one line or branch a group): a firm's secret patronage, kept by the
+# group it went to (te_pa_cms_<group>, units), so an exposure takes back from each group what it was given.
+# A spend's secret part onto its group's (scope:te_pa_cm_ig, te_pa_gen_cms_add; te_pa_cm_hidden staged).
+te_pa_cms_add_one = {
+	if = {
+		limit = { NOT = { has_variable = te_pa_cms_$IG$ } }
+		set_variable = { name = te_pa_cms_$IG$ value = 0 }
+	}
+	change_variable = { name = te_pa_cms_$IG$ add = te_pa_cm_secret_units_value }
+}
+
+# Exposed (te_pa_gen_cms_take, scope:te_pa_home its country): what it bought the group comes off the group's total,
+# and the record goes.
+te_pa_cms_take_one = {
+	if = {
+		limit = { has_variable = te_pa_cms_$IG$ }
+		save_scope_as = te_pa_cm_take_firm
+		scope:te_pa_home = {
+			set_variable = { name = te_pa_cm_stage value = scope:te_pa_cm_take_firm.var:te_pa_cms_$IG$ }
+			te_pa_pat_take_one = { IG = $IG$ }
+			remove_variable = te_pa_cm_stage
+		}
+		remove_variable = te_pa_cms_$IG$
+	}
+}
+
+# The quarter (te_pa_gen_cms_quarter): it fades with the patronage it bought (te_pa_pat_keep).
+te_pa_cms_quarter_one = {
+	if = {
+		limit = { has_variable = te_pa_cms_$IG$ }
+		change_variable = { name = te_pa_cms_$IG$ multiply = te_pa_pat_keep }
+	}
+}
+
+# The record goes (te_pa_gen_cms_clear: the money faded, the firm disbanded).
+te_pa_cms_clear_one = {
+	te_pa_drop = { VAR = te_pa_cms_$IG$ }
+}
+
+# The quarter: the group's total decays, gone below te_pa_pat_floor, and its modifier's multiplier is the total over
+# te_pa_pat_full_units, at most 1 (the generated caller replaces the modifier right after).
+te_pa_pat_quarter_one = {
+	if = {
+		limit = { has_variable = te_pa_pat_$IG$ }
+		change_variable = { name = te_pa_pat_$IG$ multiply = te_pa_pat_keep }
+		if = {
+			limit = { var:te_pa_pat_$IG$ < te_pa_pat_floor }
+			remove_variable = te_pa_pat_$IG$
+			te_pa_drop = { VAR = te_pa_pm_$IG$ }
+		}
+		else = {
+			set_variable = { name = te_pa_pm_$IG$ value = var:te_pa_pat_$IG$ }
+			change_variable = { name = te_pa_pm_$IG$ divide = te_pa_pat_full_units }
+			clamp_variable = { name = te_pa_pm_$IG$ max = 1 min = 0 }
+		}
+	}
+	else = {
+		te_pa_drop = { VAR = te_pa_pm_$IG$ }
+	}
+}
+
+# Campaign money onto the record of the party the group leads (te_pa_cm_stage_paid pounds, te_pa_cm_stage_mom the
+# momentum), and the threshold notice (§ 4.6, § 8.3): once a campaign, when the firms together have bought a party
+# more momentum than a medium election event (vanilla's momentum_medium), a player is told (scope:te_pa_note_party).
+te_pa_cmp_add_one = {
+	if = {
+		limit = { NOT = { has_variable = te_pa_cmp_$IG$ } }
+		set_variable = { name = te_pa_cmp_$IG$ value = 0 }
+		set_variable = { name = te_pa_cmm_$IG$ value = 0 }
+	}
+	change_variable = { name = te_pa_cmp_$IG$ add = var:te_pa_cm_stage_paid }
+	change_variable = { name = te_pa_cmm_$IG$ add = var:te_pa_cm_stage_mom }
+	if = {
+		limit = {
+			var:te_pa_cmm_$IG$ > momentum_medium
+			NOT = { has_variable = te_pa_cmn_$IG$ }
+		}
+		set_variable = { name = te_pa_cmn_$IG$ value = 1 }
+		if = {
+			limit = { is_ai = no }
+			post_notification = te_pa_campaign_money_big
+		}
+	}
+}
+
+# An election settled: the party's record of this campaign goes.
+te_pa_cmp_clear_one = {
+	te_pa_drop = { VAR = te_pa_cmp_$IG$ }
+	te_pa_drop = { VAR = te_pa_cmm_$IG$ }
+	te_pa_drop = { VAR = te_pa_cmn_$IG$ }
+}
+
+# The Politics section's row for group N (scope:te_pa_pv_home the country), while it has patronage or campaign money:
+# a script container with the group's number, its modifier's multiplier, its party's campaign money and whether it
+# is in government.
+te_pa_pol_view_one = {
+	if = {
+		limit = {
+			OR = {
+				has_variable = te_pa_pm_$IG$
+				has_variable = te_pa_cmp_$IG$
+			}
+		}
+		clear_saved_scope = te_pa_pv_new
+		create_container = {
+			tags = { te_pa_pol_row }
+			parent = scope:te_pa_pv_home
+			save_scope_as = te_pa_pv_new
+		}
+		if = {
+			limit = { exists = scope:te_pa_pv_new }
+			scope:te_pa_pv_new = {
+				set_variable = { name = te_pa_pv_ig value = $N$ }
+				set_variable = { name = te_pa_pv_mult value = 0 }
+				set_variable = { name = te_pa_pv_cmp value = 0 }
+				set_variable = { name = te_pa_pv_gov value = 0 }
+				if = {
+					limit = { scope:te_pa_pv_home = { has_variable = te_pa_pm_$IG$ } }
+					set_variable = { name = te_pa_pv_mult value = scope:te_pa_pv_home.var:te_pa_pm_$IG$ }
+				}
+				if = {
+					limit = { scope:te_pa_pv_home = { has_variable = te_pa_cmp_$IG$ } }
+					set_variable = { name = te_pa_pv_cmp value = scope:te_pa_pv_home.var:te_pa_cmp_$IG$ }
+				}
+				if = {
+					limit = { scope:te_pa_pv_home = { ig:$IG$ ?= { is_in_government = yes } } }
+					set_variable = { name = te_pa_pv_gov value = 1 }
+				}
+			}
+			add_to_variable_list = { name = te_pa_pol_view target = scope:te_pa_pv_new }
+		}
+	}
+}
+
+# Country scope. The Politics section's figures again: its rows (destroyed and made anew, one a group with money on
+# it), the secret money at risk across the firms, and whether a campaign is under way. After each spend, each
+# quarter, and each month (the campaign).
+te_pa_pol_refresh = {
+	save_scope_as = te_pa_pv_home
+	te_pa_pol_view_clear = yes
+	te_pa_gen_pol_view_rebuild = yes
+	set_variable = { name = te_pa_pol_secret value = 0 }
+	every_company = {
+		limit = { te_pa_v_cm_secret > 0 }
+		save_scope_as = te_pa_pv_firm
+		scope:te_pa_pv_home = { change_variable = { name = te_pa_pol_secret add = scope:te_pa_pv_firm.var:te_pa_cm_secret } }
+	}
+	set_variable = { name = te_pa_pol_campaign value = 0 }
+	if = {
+		limit = { in_election_campaign = yes }
+		set_variable = { name = te_pa_pol_campaign value = 1 }
+	}
+}
+
+# Country scope. The Politics section's rows go.
+te_pa_pol_view_clear = {
+	if = {
+		limit = { has_variable_list = te_pa_pol_view }
+		every_in_list = {
+			variable = te_pa_pol_view
+			add_to_temporary_list = te_pa_pol_view_gone
+		}
+		every_in_list = {
+			list = te_pa_pol_view_gone
+			destroy_container = yes
+		}
+		clear_variable_list = te_pa_pol_view
+	}
+}
+
+# ---------------------------------------------------------------------------
+# Sides (§ 8.2), country scope
+# ---------------------------------------------------------------------------
+
+# The sides' law has ended: settle them. A covered law is being enacted and no sides are open: open them on it.
+te_pa_sides_check = {
+	if = {
+		limit = {
+			has_variable = te_pa_side_law
+			te_pa_side_law_enacting = no
+		}
+		te_pa_sides_settle = yes
+	}
+	if = {
+		limit = {
+			NOT = { has_variable = te_pa_side_law }
+			te_pa_gen_enacting_law_index > 0
+		}
+		set_variable = { name = te_pa_side_law value = te_pa_gen_enacting_law_index }
+		set_variable = { name = te_pa_side_for value = 0 }
+		set_variable = { name = te_pa_side_against value = 0 }
+	}
+}
+
+# The enactment the sides were on has ended. Whether it passed is read first (te_pa_gen_law_n_in_force); then
+# te_pa_side_law goes, before anything is paid, so the settlement runs once for an ended law (a second check finds no
+# sides). Each firm that spent on the winning side gains te_pa_side_conn_win Connections, each on the losing side
+# loses te_pa_side_conn_lose, whether it gave openly or in secret (the Connections name no one); the largest on each
+# side by what it gave openly gets the ledger's line, sized by its side's open money (verbs 41 and 42); the sides go.
+te_pa_sides_settle = {
+	save_scope_as = te_pa_side_home
+	set_variable = { name = te_pa_side_passed value = 0 }
+	if = {
+		limit = { te_pa_gen_law_n_in_force = { VAR = te_pa_side_law } }
+		set_variable = { name = te_pa_side_passed value = 1 }
+	}
+	set_variable = { name = te_pa_side_done value = var:te_pa_side_law }
+	remove_variable = te_pa_side_law
+	every_company = {
+		limit = { has_variable = te_pa_side_of }
+		if = {
+			limit = { te_pa_side_won = yes }
+			set_variable = { name = te_pa_conn value = te_pa_conn_after_side_win }
+		}
+		else = {
+			set_variable = { name = te_pa_conn value = te_pa_conn_after_side_lose }
+		}
+		te_pa_drop = { VAR = te_pa_side_of }
+		te_pa_drop = { VAR = te_pa_side_sign }
+		te_pa_drop = { VAR = te_pa_side_spent }
+		te_pa_drop = { VAR = te_pa_side_hidden }
+	}
+	if = {
+		limit = { var:te_pa_side_passed ?= 1 }
+		te_pa_side_line = { TOP = te_pa_side_top_for_1 TOTAL = te_pa_side_for VERB = 41 }
+		te_pa_side_line = { TOP = te_pa_side_top_against_1 TOTAL = te_pa_side_against VERB = 42 }
+	}
+	else = {
+		te_pa_side_line = { TOP = te_pa_side_top_against_1 TOTAL = te_pa_side_against VERB = 41 }
+		te_pa_side_line = { TOP = te_pa_side_top_for_1 TOTAL = te_pa_side_for VERB = 42 }
+	}
+	te_pa_sides_clear = yes
+	te_pa_drop = { VAR = te_pa_side_passed }
+	te_pa_drop = { VAR = te_pa_side_done }
+}
+
+# A settled side's line, from its largest firm (TOP), with the side's money (TOTAL) and the law, while it spent.
+te_pa_side_line = {
+	if = {
+		limit = {
+			has_variable = $TOTAL$
+			var:$TOTAL$ > 0
+			var:$TOP$ ?= { has_variable = te_pa_init }
+		}
+		var:$TOP$ = { save_scope_as = te_pa_l_actor }
+		save_scope_value_as = { name = te_pa_l_size value = var:$TOTAL$ }
+		te_pa_ledger_add = { VERB = $VERB$ KNOWN = 1 }
+		if = {
+			limit = { exists = scope:te_pa_l_new }
+			scope:te_pa_l_new = { set_variable = { name = te_pa_l_law value = scope:te_pa_side_home.var:te_pa_side_done } }
+		}
+	}
+}
+
+# The sides' figures go (the settlement, and the teardown).
+te_pa_sides_clear = {
+	te_pa_drop = { VAR = te_pa_side_for }
+	te_pa_drop = { VAR = te_pa_side_against }
+	te_pa_drop = { VAR = te_pa_side_n_for }
+	te_pa_drop = { VAR = te_pa_side_n_against }
+	te_pa_drop = { VAR = te_pa_side_top_for_1 }
+	te_pa_drop = { VAR = te_pa_side_top_for_2 }
+	te_pa_drop = { VAR = te_pa_side_top_for_3 }
+	te_pa_drop = { VAR = te_pa_side_top_against_1 }
+	te_pa_drop = { VAR = te_pa_side_top_against_2 }
+	te_pa_drop = { VAR = te_pa_side_top_against_3 }
+	te_pa_drop = { VAR = te_pa_side_amt_for_1 }
+	te_pa_drop = { VAR = te_pa_side_amt_for_2 }
+	te_pa_drop = { VAR = te_pa_side_amt_for_3 }
+	te_pa_drop = { VAR = te_pa_side_amt_against_1 }
+	te_pa_drop = { VAR = te_pa_side_amt_against_2 }
+	te_pa_drop = { VAR = te_pa_side_amt_against_3 }
+}
+
+# The three largest firms on each side, and how many firms stand for and against (their stances now).
+te_pa_sides_top = {
+	te_pa_side_top_one = { SIDE = for SIGN = 1 POS = 0 N = 1 }
+	te_pa_side_top_one = { SIDE = for SIGN = 1 POS = 1 N = 2 }
+	te_pa_side_top_one = { SIDE = for SIGN = 1 POS = 2 N = 3 }
+	te_pa_side_top_one = { SIDE = against SIGN = -1 POS = 0 N = 1 }
+	te_pa_side_top_one = { SIDE = against SIGN = -1 POS = 1 N = 2 }
+	te_pa_side_top_one = { SIDE = against SIGN = -1 POS = 2 N = 3 }
+	set_variable = { name = te_pa_side_n_for value = te_pa_side_count_for }
+	set_variable = { name = te_pa_side_n_against value = te_pa_side_count_against }
+}
+
+te_pa_side_top_one = {
+	te_pa_drop = { VAR = te_pa_side_top_$SIDE$_$N$ }
+	te_pa_drop = { VAR = te_pa_side_amt_$SIDE$_$N$ }
+	clear_saved_scope = te_pa_side_pick
+	ordered_company = {
+		limit = {
+			te_pa_side_on_current = yes
+			var:te_pa_side_sign ?= $SIGN$
+			te_pa_v_side_spent > 0
+		}
+		order_by = te_pa_side_rank_order
+		position = $POS$
+		check_range_bounds = no
+		save_scope_as = te_pa_side_pick
+	}
+	if = {
+		limit = { exists = scope:te_pa_side_pick }
+		set_variable = { name = te_pa_side_top_$SIDE$_$N$ value = scope:te_pa_side_pick }
+		set_variable = { name = te_pa_side_amt_$SIDE$_$N$ value = scope:te_pa_side_pick.var:te_pa_side_spent }
+	}
+}
+
+# ---------------------------------------------------------------------------
+# The election (on_election_campaign_end, te_pa_on_actions.txt)
+# ---------------------------------------------------------------------------
+
+# Country scope, a campaign's end. Its month is marked; the wagers are read a month later (te_pa_politics_monthly),
+# once the new government has formed.
+te_pa_election_end = {
+	if = {
+		limit = { te_pa_on = yes }
+		set_variable = { name = te_pa_elect_end value = te_history_month_index }
+	}
+}
+
+# Country scope. The election is settled: its mark goes first, so it is settled once; every firm that backed a party
+# in it wins or loses its wager (te_pa_bet_settle: is the party's largest member in government?); the parties'
+# records of the campaign go.
+te_pa_election_settle = {
+	remove_variable = te_pa_elect_end
+	every_company = {
+		limit = { var:te_pa_bet_form ?= 1 }
+		te_pa_bet_settle = yes
+	}
+	te_pa_gen_campaign_clear = yes
+}
+
+# ---------------------------------------------------------------------------
+# The press (§ 8.5)
+# ---------------------------------------------------------------------------
+
+# Company scope, the turn. Founds a press: the founding cost, then upkeep each quarter.
+te_pa_do_found_press = {
+	te_pa_spend_funds = { AMOUNT = te_pa_press_cost_value }
+	if = {
+		limit = { var:te_pa_spent ?= 1 }
+		set_variable = { name = te_pa_press value = te_pa_press_start }
+		save_scope_as = te_pa_press_new
+		scope:te_pa_home = {
+			if = {
+				limit = {
+					NOT = { is_target_in_variable_list = { name = te_pa_presses target = scope:te_pa_press_new } }
+				}
+				add_to_variable_list = { name = te_pa_presses target = scope:te_pa_press_new }
+			}
+		}
+		te_pa_ledger_firm = { VERB = 46 }
+	}
+}
+
+# Company scope, the quarter. Under Outlawed Dissent the press closes; otherwise upkeep through te_pa_spend_funds:
+# paid, it grows; unpaid, it decays; at 0 it is gone.
+te_pa_press_quarter = {
+	if = {
+		limit = { te_pa_v_press > 0 }
+		if = {
+			limit = { owner = { has_law = law_type:law_outlawed_dissent } }
+			te_pa_press_end = { VERB = 48 }
+		}
+		else = {
+			te_pa_spend_funds = { AMOUNT = te_pa_press_upkeep_value }
+			if = {
+				limit = { var:te_pa_spent ?= 1 }
+				set_variable = { name = te_pa_press value = te_pa_press_after_growth }
+			}
+			else = {
+				set_variable = { name = te_pa_press value = te_pa_press_after_decay }
+			}
+			if = {
+				limit = { te_pa_v_press <= 0 }
+				te_pa_press_end = { VERB = 48 }
+			}
+		}
+	}
+}
+
+# Company scope (scope:te_pa_home its country). The press ends (VERB 48 or 49): its record goes, it leaves the
+# country's list, and the firm founds no other for te_pa_press_again_months.
+te_pa_press_end = {
+	te_pa_drop = { VAR = te_pa_press }
+	set_variable = { name = te_pa_press_again value = te_pa_press_again_value }
+	save_scope_as = te_pa_press_gone
+	scope:te_pa_home = {
+		if = {
+			limit = { has_variable_list = te_pa_presses }
+			remove_list_variable = { name = te_pa_presses target = scope:te_pa_press_gone }
+		}
+	}
+	te_pa_ledger_firm = { VERB = $VERB$ }
+}
+
+# Company scope. Its owner's secret move is exposed after its press denied it (§ 8.5): the press is discredited
+# (verb 47), and ends at 0. Called from each exposure's costs, after the Standing it halved is paid.
+te_pa_press_discredit = {
+	if = {
+		limit = { te_pa_v_press > 0 }
+		set_variable = { name = te_pa_press value = te_pa_press_after_discredit }
+		te_pa_ledger_firm = { VERB = 47 }
+		if = {
+			limit = { te_pa_v_press <= 0 }
+			te_pa_press_end = { VERB = 48 }
+		}
+	}
+}
+
+# Country scope, the quarter (scope:te_pa_home): te_pa_presses again from the firms, a list a revolution's winner
+# doesn't inherit.
+te_pa_presses_rebuild = {
+	if = {
+		limit = { has_variable_list = te_pa_presses }
+		clear_variable_list = te_pa_presses
+	}
+	every_company = {
+		limit = {
+			has_variable = te_pa_init
+			te_pa_v_press > 0
+		}
+		save_scope_as = te_pa_press_entry
+		scope:te_pa_home = { add_to_variable_list = { name = te_pa_presses target = scope:te_pa_press_entry } }
+	}
+}
+
+# ---------------------------------------------------------------------------
+# Secret campaign money, exposed (te_pa_expose_rolls, te_pa_trust_effects.txt)
+# ---------------------------------------------------------------------------
+
+# Company scope (scope:te_pa_home its country). Its secret money comes out: its lines get their author, a line says
+# so (verb 45), and what it gave in secret joins the figures that name it (its campaign money in all, its side's
+# spend on the law being enacted, the side's sum and ranking); it pays Standing (and, under Publicly Funded
+# Elections, Connections) for it, what the money bought each group is taken back from that group's patronage, its
+# press is discredited and its foundation tainted (§ 5.5, as every exposure's costs, te_pa_exposure_costs).
+te_pa_expose_cm = {
+	te_pa_ledger_reveal = { WHICH = cm }
+	save_scope_as = te_pa_l_actor
+	save_scope_value_as = { name = te_pa_l_size value = te_pa_v_cm_secret }
+	scope:te_pa_home = { te_pa_ledger_add = { VERB = 45 KNOWN = 1 } }
+	set_variable = { name = te_pa_campaign_open value = te_pa_v_campaign_total }
+	if = {
+		limit = { te_pa_v_side_hidden > 0 }
+		if = {
+			limit = { te_pa_side_on_current = yes }
+			set_variable = { name = te_pa_side_spent value = te_pa_side_spent_exposed }
+			save_scope_as = te_pa_side_firm
+			scope:te_pa_home = {
+				if = {
+					limit = { scope:te_pa_side_firm = { var:te_pa_side_sign ?= 1 } }
+					change_variable = { name = te_pa_side_for add = scope:te_pa_side_firm.var:te_pa_side_hidden }
+				}
+				else = {
+					change_variable = { name = te_pa_side_against add = scope:te_pa_side_firm.var:te_pa_side_hidden }
+				}
+				te_pa_sides_top = yes
+			}
+		}
+		te_pa_drop = { VAR = te_pa_side_hidden }
+	}
+	set_variable = { name = te_pa_stand value = te_pa_stand_after_cm_exposure }
+	set_variable = { name = te_pa_conn value = te_pa_conn_after_cm_exposure }
+	te_pa_gen_cms_take = yes
+	te_pa_press_discredit = yes
+	te_pa_taint_found = yes
+	te_pa_drop = { VAR = te_pa_cm_secret }
+	scope:te_pa_home = { te_pa_pol_refresh = yes }
+}
+
+# ---------------------------------------------------------------------------
+# The government's actions (§ 8.7): Close the Press, as te_pa_actions_effects.txt's are (country scope, the
+# government acting, with scope:te_pa_act_firm the firm). Its cost is the caller's (te_pa_sguis.txt, the AI below).
+# ---------------------------------------------------------------------------
+
+te_pa_sa_close_press = {
+	save_scope_as = te_pa_home
+	scope:te_pa_act_firm ?= {
+		te_pa_press_end = { VERB = 49 }
+		te_pa_row_sync = yes
+	}
+}
+
+# Country scope. What closing the press costs: nothing under Censorship for a Restrained firm (§ 8.5), the full
+# action's price otherwise (te_pa_sa_cost, by its Standing).
+te_pa_sa_close_press_cost = {
+	if = {
+		limit = { scope:te_pa_act_firm ?= { te_pa_press_close_free = yes } }
+		custom_tooltip = te_pa_sa_close_free_tt
+	}
+	else = {
+		te_pa_sa_cost = { SIZE = full }
+	}
+}
+
+# Country scope, the quarter. An AI government under Censorship closes a Restrained firm's press, which costs it
+# nothing (§ 8.5, § 12.1), one a quarter, in the ledger like the player's (§ 12.2 rule 1).
+te_pa_politics_ai_quarter = {
+	if = {
+		limit = {
+			is_ai = yes
+			has_law = law_type:law_censorship
+			any_company = {
+				te_pa_v_press > 0
+				te_pa_press_close_free = yes
+			}
+		}
+		random_company = {
+			limit = {
+				te_pa_v_press > 0
+				te_pa_press_close_free = yes
+			}
+			save_scope_as = te_pa_act_firm
+		}
+		te_pa_sa_close_press = yes
+		clear_saved_scope = te_pa_act_firm
+	}
+}
+
+# ---------------------------------------------------------------------------
+# The month, the quarter, the teardown and the clear
+# ---------------------------------------------------------------------------
+
+# Country scope, each monthly pulse with the rule on (te_pa_monthly). An election a month past its end is settled; the
+# tab's campaign flag; the self-checks.
+te_pa_politics_monthly = {
+	# Task 5b: probe 14's read comes first, before a pledge's re-assert could hide a level that did not hold.
+	te_pa_debug_tariff_read = yes
+	if = {
+		limit = {
+			has_variable = te_pa_elect_end
+			te_history_month_index > var:te_pa_elect_end
+		}
+		te_pa_election_settle = yes
+	}
+	# Task 5b: the petition for a law or a tariff (its record and its sides), the pledges and the backing.
+	te_pa_pt_monthly = yes
+	every_company = {
+		limit = { has_variable = te_pa_pl_kind }
+		te_pa_pledge_monthly = yes
+	}
+	every_company = {
+		limit = { has_variable = te_pa_pl_back }
+		te_pa_pledge_back_monthly = yes
+	}
+	set_variable = { name = te_pa_pol_campaign value = 0 }
+	if = {
+		limit = { in_election_campaign = yes }
+		set_variable = { name = te_pa_pol_campaign value = 1 }
+	}
+	te_pa_debug_politics_monthly = yes
+}
+
+# Country scope, the quarter, before the firms (scope:te_pa_home): the sides checked (a law may have ended between
+# two turns), the presses' list again.
+te_pa_politics_quarter_start = {
+	te_pa_sides_check = yes
+	te_pa_presses_rebuild = yes
+}
+
+# Company scope, the quarter (te_pa_quarter's walk of the firms): its press, its secret money's decay (the pounds at
+# risk, and what they bought each group), its patronage wager.
+te_pa_politics_firm_quarter = {
+	te_pa_press_quarter = yes
+	if = {
+		limit = { te_pa_v_cm_secret > 0 }
+		set_variable = { name = te_pa_cm_secret value = te_pa_cm_secret_after_quarter }
+		te_pa_gen_cms_quarter = yes
+		if = {
+			limit = { te_pa_v_cm_secret < te_pa_cm_secret_floor }
+			te_pa_drop = { VAR = te_pa_cm_secret }
+			te_pa_gen_cms_clear = yes
+		}
+	}
+	te_pa_bet_quarter = yes
+}
+
+# Country scope, the quarter, after the firms. The sides ranked; the patronage modifiers' one refresh site (the
+# generated te_pa_gen_patronage_quarter: each group's total decays and its modifier is replaced); the Politics
+# section's figures; an AI government's Close the Press.
+te_pa_politics_quarter = {
+	if = {
+		limit = { has_variable = te_pa_side_law }
+		te_pa_sides_top = yes
+	}
+	te_pa_gen_patronage_quarter = yes
+	te_pa_pol_refresh = yes
+	te_pa_politics_ai_quarter = yes
+}
+
+# Country scope, te_pa_teardown (the rule switched off). Every group's patronage modifier off; the Politics section's
+# rows and the presses' list go; an election awaiting its settlement is let go, and with it this campaign's records
+# (each party's money, momentum and notice: te_pa_gen_campaign_clear) and every firm's wager on it (FORM 1), so none
+# is read against a later election. The patronage totals, the sides and the firms' other records stay, so switching
+# the rule back on re-applies the modifiers at the next quarter.
+te_pa_politics_teardown = {
+	te_pa_gen_patronage_remove_all = yes
+	te_pa_pol_view_clear = yes
+	if = {
+		limit = { has_variable_list = te_pa_presses }
+		clear_variable_list = te_pa_presses
+	}
+	te_pa_drop = { VAR = te_pa_elect_end }
+	te_pa_drop = { VAR = te_pa_pol_campaign }
+	te_pa_gen_campaign_clear = yes
+	every_company = {
+		limit = { var:te_pa_bet_form ?= 1 }
+		te_pa_drop = { VAR = te_pa_bet_ig }
+		te_pa_drop = { VAR = te_pa_bet_form }
+		te_pa_drop = { VAR = te_pa_bet_out }
+		te_pa_drop = { VAR = te_pa_bet_until }
+	}
+	# Task 5b: the petition's record (the move itself is te_pa_actions_teardown's) and the government's pledges, which
+	# lapse with the rule rather than fall due unwatched while it is off; a tariff a pledge set stays at its level.
+	te_pa_pt_close = yes
+	every_company = {
+		limit = {
+			OR = {
+				has_variable = te_pa_pl_kind
+				has_variable = te_pa_pl_back
+				has_variable = te_pa_move_ask
+			}
+		}
+		te_pa_pledge_drop = yes
+		te_pa_drop = { VAR = te_pa_pl_back }
+		te_pa_drop = { VAR = te_pa_pl_back_until }
+		te_pa_move_ask_clear = yes
+	}
+	te_pa_tf_clear = yes
+}
+
+# Company scope, te_pa_clear_firm (the company disbanded; scope:te_pa_home its country): its press, its sides, its
+# stake, its money and its wager go.
+te_pa_politics_clear = {
+	if = {
+		limit = { te_pa_v_press > 0 }
+		save_scope_as = te_pa_press_gone
+		scope:te_pa_home = {
+			if = {
+				limit = { has_variable_list = te_pa_presses }
+				remove_list_variable = { name = te_pa_presses target = scope:te_pa_press_gone }
+			}
+		}
+	}
+	te_pa_drop = { VAR = te_pa_press }
+	te_pa_drop = { VAR = te_pa_press_again }
+	te_pa_drop = { VAR = te_pa_stake_law }
+	te_pa_drop = { VAR = te_pa_stake_sign }
+	te_pa_drop = { VAR = te_pa_stake_trade }
+	te_pa_drop = { VAR = te_pa_side_of }
+	te_pa_drop = { VAR = te_pa_side_sign }
+	te_pa_drop = { VAR = te_pa_side_spent }
+	te_pa_drop = { VAR = te_pa_side_hidden }
+	te_pa_drop = { VAR = te_pa_speed_month }
+	te_pa_drop = { VAR = te_pa_campaign_total }
+	te_pa_drop = { VAR = te_pa_campaign_open }
+	te_pa_drop = { VAR = te_pa_cm_open_year }
+	te_pa_drop = { VAR = te_pa_cm_secret }
+	te_pa_gen_cms_clear = yes
+	te_pa_drop = { VAR = te_pa_bet_ig }
+	te_pa_drop = { VAR = te_pa_bet_form }
+	te_pa_drop = { VAR = te_pa_bet_out }
+	te_pa_drop = { VAR = te_pa_bet_until }
+	# Task 5b: its petition's record, if it is the petitioner (its move lapses, te_pa_actions_clear), its ask, its
+	# spend on another's petition, its pledge and its backing.
+	save_scope_as = te_pa_pt_gone
+	scope:te_pa_home = {
+		if = {
+			limit = {
+				has_variable = te_pa_pt_firm
+				var:te_pa_pt_firm = scope:te_pa_pt_gone
+			}
+			te_pa_pt_close = yes
+		}
+	}
+	te_pa_move_ask_clear = yes
+	te_pa_drop = { VAR = te_pa_law_again }
+	te_pa_drop = { VAR = te_pa_pt_spent_amt }
+	te_pa_drop = { VAR = te_pa_pt_spent_sign }
+	te_pa_pledge_drop = yes
+	te_pa_drop = { VAR = te_pa_pl_back }
+	te_pa_drop = { VAR = te_pa_pl_back_until }
+}
+
+# ---------------------------------------------------------------------------
+# The petition for a law or a tariff (Task 5b; § 8.4, § 12.1): kind law (code 3) on the declared-move frame
+# (te_pa_moves_effects.txt's six steps). A firm whose goal scores 70 or more, with 40 Connections, asks the state for
+# what would serve its goal: Cheaper Inputs a lower tariff on its input (ask 3) or, a buyer of a lawful cartel's
+# good, Antitrust Enforcement (ask 4, § 6.3); A Protected Market a tariff on its output (ask 2); A Friendly Law the
+# law from the table it could move to that favors it most (ask 1); Labor Peace the labor law it could move to that
+# favors it most (ask 5, Task 6). During the countdown the firms for and against it spend Connections
+# on it (the record, te_pa_pt_monthly), which the event shows and an AI government weighs (te_pa_ai_lean_law). Take
+# it up is a pledge (the tariff set now and kept five years, the law begun within two), kept or broken
+# (te_pa_pledge_monthly); a pledge broken counts as a refusal.
+# ---------------------------------------------------------------------------
+
+# Company scope, the turn. Kind law: what it asks for (te_pa_pt_pick), then the frame's nomination.
+te_pa_do_declare_law = {
+	te_pa_pt_pick = yes
+	te_pa_move_nominate = { KIND = law }
+}
+
+# Company scope, the turn (scope:te_pa_firm the firm). What it asks for, onto the firm (the frame copies it onto the
+# move's ledger entries, te_pa_move_note_ask; the record copies it at the declaration, te_pa_pt_open): the ask's code,
+# and its law (the law table's number) or its good (by index) and the import tariff level it asks for.
+te_pa_pt_pick = {
+	te_pa_move_ask_clear = yes
+	if = {
+		limit = {
+			var:te_pa_goal ?= 1
+			te_pa_pt_ask_input_tariff = yes
+		}
+		set_variable = { name = te_pa_move_ask value = 3 }
+		if = {
+			limit = {
+				var:te_pa_g_in1_imported ?= 1
+				te_pa_v_in1_tariff > 0
+			}
+			set_variable = { name = te_pa_move_good value = var:te_pa_g_in1_good }
+			set_variable = { name = te_pa_move_level value = te_pa_pt_ask_in1_level }
+		}
+		else = {
+			set_variable = { name = te_pa_move_good value = var:te_pa_g_in2_good }
+			set_variable = { name = te_pa_move_level value = te_pa_pt_ask_in2_level }
+		}
+	}
+	else_if = {
+		limit = {
+			var:te_pa_goal ?= 1
+			te_pa_pt_ask_antitrust = yes
+		}
+		set_variable = { name = te_pa_move_ask value = 4 }
+		set_variable = { name = te_pa_move_law value = te_pa_gen_law_index_law_trust_busting }
+	}
+	else_if = {
+		limit = {
+			var:te_pa_goal ?= 2
+			te_pa_pt_ask_output_tariff = yes
+		}
+		set_variable = { name = te_pa_move_ask value = 2 }
+		set_variable = { name = te_pa_move_good value = var:te_pa_g_out_good }
+		set_variable = { name = te_pa_move_level value = te_pa_pt_ask_out_level }
+	}
+	else_if = {
+		limit = {
+			var:te_pa_goal ?= 4
+			te_pa_pt_ask_law = yes
+		}
+		set_variable = { name = te_pa_move_ask value = 1 }
+		set_variable = { name = te_pa_move_law value = var:te_pa_g_law_best_law }
+	}
+	# Task 6: Labor Peace's labor law, ask 5 (te_pa_gen_labor_law_pick's best, written at the turn by
+	# te_pa_workforce_turn).
+	else_if = {
+		limit = {
+			var:te_pa_goal ?= 6
+			te_pa_pt_ask_labor = yes
+		}
+		set_variable = { name = te_pa_move_ask value = 5 }
+		set_variable = { name = te_pa_move_law value = var:te_pa_g_labor_best_law }
+	}
+}
+
+# Company scope. The firm's ask goes.
+te_pa_move_ask_clear = {
+	te_pa_drop = { VAR = te_pa_move_ask }
+	te_pa_drop = { VAR = te_pa_move_law }
+	te_pa_drop = { VAR = te_pa_move_good }
+	te_pa_drop = { VAR = te_pa_move_level }
+}
+
+# ---------------------------------------------------------------------------
+# The record and the other side (country scope, te_pa_politics_monthly, scope:te_pa_home the country)
+# ---------------------------------------------------------------------------
+
+# A record whose move has gone (its firm disbanded) and whose answer is past due goes; a petition for a law or a
+# tariff declared this month opens its record; while it runs, the firms that stand for or against it and hold the
+# Connections spend them on it, once each.
+te_pa_pt_monthly = {
+	if = {
+		limit = {
+			te_pa_pt_is_open = yes
+			te_pa_pt_running = no
+			te_history_month_index > te_pa_pt_stale_value
+		}
+		te_pa_pt_close = yes
+	}
+	if = {
+		limit = {
+			has_variable = te_pa_move_firm
+			var:te_pa_move_kind ?= 3
+			te_pa_pt_is_open = no
+		}
+		te_pa_pt_open = yes
+	}
+	if = {
+		limit = { te_pa_pt_running = yes }
+		clear_saved_scope = te_pa_pt_petitioner
+		var:te_pa_pt_firm = { save_scope_as = te_pa_pt_petitioner }
+		every_company = {
+			limit = { te_pa_pt_may_side = yes }
+			te_pa_pt_side_spend = yes
+		}
+	}
+}
+
+# The record opens, from the declared move's firm: who asks, what for (its ask, law, good and level), when it is
+# answered, and the sides at nothing.
+te_pa_pt_open = {
+	clear_saved_scope = te_pa_pt_new
+	var:te_pa_move_firm = { save_scope_as = te_pa_pt_new }
+	set_variable = { name = te_pa_pt_firm value = scope:te_pa_pt_new }
+	# The move's kind (3 this petition, 4 relief), which outlives the move to the answer: the tab reads it.
+	set_variable = { name = te_pa_pt_kind value = 0 }
+	if = {
+		limit = { has_variable = te_pa_move_kind }
+		set_variable = { name = te_pa_pt_kind value = var:te_pa_move_kind }
+	}
+	set_variable = { name = te_pa_pt_ask value = 0 }
+	if = {
+		limit = { scope:te_pa_pt_new = { has_variable = te_pa_move_ask } }
+		set_variable = { name = te_pa_pt_ask value = scope:te_pa_pt_new.var:te_pa_move_ask }
+	}
+	if = {
+		limit = { scope:te_pa_pt_new = { has_variable = te_pa_move_law } }
+		set_variable = { name = te_pa_pt_law value = scope:te_pa_pt_new.var:te_pa_move_law }
+	}
+	if = {
+		limit = { scope:te_pa_pt_new = { has_variable = te_pa_move_good } }
+		set_variable = { name = te_pa_pt_good value = scope:te_pa_pt_new.var:te_pa_move_good }
+	}
+	if = {
+		limit = { scope:te_pa_pt_new = { has_variable = te_pa_move_level } }
+		set_variable = { name = te_pa_pt_level value = scope:te_pa_pt_new.var:te_pa_move_level }
+	}
+	set_variable = { name = te_pa_pt_end value = te_pa_pt_end_value }
+	set_variable = { name = te_pa_pt_for value = 0 }
+	set_variable = { name = te_pa_pt_against value = 0 }
+	set_variable = { name = te_pa_pt_n_for value = 0 }
+	set_variable = { name = te_pa_pt_n_against value = 0 }
+}
+
+# Company scope (scope:te_pa_home its country, scope:te_pa_pt_petitioner the petitioner). A firm for or against the
+# petition spends Connections on it (5 a point of its stance): its side's sum and count, the three largest each side
+# ranked again, a ledger line (50 against, 51 for: the petitioner its target, the Connections its size), and its row.
+te_pa_pt_side_spend = {
+	set_variable = { name = te_pa_pt_spent_amt value = te_pa_pt_spend_value }
+	set_variable = { name = te_pa_pt_spent_sign value = 1 }
+	if = {
+		limit = { te_pa_pt_stance_value < 0 }
+		set_variable = { name = te_pa_pt_spent_sign value = -1 }
+	}
+	set_variable = { name = te_pa_conn value = te_pa_conn_after_pt_spend }
+	save_scope_as = te_pa_pt_spender
+	scope:te_pa_home = {
+		if = {
+			limit = { scope:te_pa_pt_spender = { var:te_pa_pt_spent_sign ?= 1 } }
+			change_variable = { name = te_pa_pt_for add = scope:te_pa_pt_spender.var:te_pa_pt_spent_amt }
+			change_variable = { name = te_pa_pt_n_for add = 1 }
+		}
+		else = {
+			change_variable = { name = te_pa_pt_against add = scope:te_pa_pt_spender.var:te_pa_pt_spent_amt }
+			change_variable = { name = te_pa_pt_n_against add = 1 }
+		}
+		te_pa_pt_top = yes
+	}
+	save_scope_as = te_pa_l_actor
+	scope:te_pa_pt_petitioner = { save_scope_as = te_pa_l_target }
+	save_scope_value_as = { name = te_pa_l_size value = var:te_pa_pt_spent_amt }
+	if = {
+		limit = { var:te_pa_pt_spent_sign ?= 1 }
+		scope:te_pa_home = { te_pa_ledger_add = { VERB = 51 KNOWN = 1 } }
+	}
+	else = {
+		scope:te_pa_home = { te_pa_ledger_add = { VERB = 50 KNOWN = 1 } }
+	}
+	te_pa_row_sync = yes
+}
+
+# Country scope. The three firms that have put most behind each side of its petition.
+te_pa_pt_top = {
+	te_pa_pt_top_one = { SIDE = for SIGN = 1 POS = 0 N = 1 }
+	te_pa_pt_top_one = { SIDE = for SIGN = 1 POS = 1 N = 2 }
+	te_pa_pt_top_one = { SIDE = for SIGN = 1 POS = 2 N = 3 }
+	te_pa_pt_top_one = { SIDE = against SIGN = -1 POS = 0 N = 1 }
+	te_pa_pt_top_one = { SIDE = against SIGN = -1 POS = 1 N = 2 }
+	te_pa_pt_top_one = { SIDE = against SIGN = -1 POS = 2 N = 3 }
+}
+
+te_pa_pt_top_one = {
+	te_pa_drop = { VAR = te_pa_pt_top_$SIDE$_$N$ }
+	te_pa_drop = { VAR = te_pa_pt_amt_$SIDE$_$N$ }
+	clear_saved_scope = te_pa_pt_pick
+	ordered_company = {
+		limit = {
+			has_variable = te_pa_pt_spent_amt
+			var:te_pa_pt_spent_sign ?= $SIGN$
+		}
+		order_by = te_pa_pt_rank_order
+		position = $POS$
+		check_range_bounds = no
+		save_scope_as = te_pa_pt_pick
+	}
+	if = {
+		limit = { exists = scope:te_pa_pt_pick }
+		set_variable = { name = te_pa_pt_top_$SIDE$_$N$ value = scope:te_pa_pt_pick }
+		set_variable = { name = te_pa_pt_amt_$SIDE$_$N$ value = scope:te_pa_pt_pick.var:te_pa_pt_spent_amt }
+	}
+}
+
+# Country scope. The record goes (its answer given, its move lapsed, the teardown), and with it every firm's mark of
+# what it spent on it.
+te_pa_pt_close = {
+	te_pa_drop = { VAR = te_pa_pt_firm }
+	te_pa_drop = { VAR = te_pa_pt_kind }
+	te_pa_drop = { VAR = te_pa_pt_n_other }
+	te_pa_drop = { VAR = te_pa_pt_ask }
+	te_pa_drop = { VAR = te_pa_pt_law }
+	te_pa_drop = { VAR = te_pa_pt_good }
+	te_pa_drop = { VAR = te_pa_pt_level }
+	te_pa_drop = { VAR = te_pa_pt_end }
+	te_pa_drop = { VAR = te_pa_pt_for }
+	te_pa_drop = { VAR = te_pa_pt_against }
+	te_pa_drop = { VAR = te_pa_pt_n_for }
+	te_pa_drop = { VAR = te_pa_pt_n_against }
+	te_pa_drop = { VAR = te_pa_pt_top_for_1 }
+	te_pa_drop = { VAR = te_pa_pt_top_for_2 }
+	te_pa_drop = { VAR = te_pa_pt_top_for_3 }
+	te_pa_drop = { VAR = te_pa_pt_top_against_1 }
+	te_pa_drop = { VAR = te_pa_pt_top_against_2 }
+	te_pa_drop = { VAR = te_pa_pt_top_against_3 }
+	te_pa_drop = { VAR = te_pa_pt_amt_for_1 }
+	te_pa_drop = { VAR = te_pa_pt_amt_for_2 }
+	te_pa_drop = { VAR = te_pa_pt_amt_for_3 }
+	te_pa_drop = { VAR = te_pa_pt_amt_against_1 }
+	te_pa_drop = { VAR = te_pa_pt_amt_against_2 }
+	te_pa_drop = { VAR = te_pa_pt_amt_against_3 }
+	every_company = {
+		limit = { has_variable = te_pa_pt_spent_amt }
+		remove_variable = te_pa_pt_spent_amt
+		te_pa_drop = { VAR = te_pa_pt_spent_sign }
+	}
+}
+
+# ---------------------------------------------------------------------------
+# The answers (company scope, the petitioner; scope:te_pa_home its country, its record open). The frame logs each
+# (30-33, kind 3) and gives the refusal's Grievance. Each closes the record last, in a hidden effect.
+# ---------------------------------------------------------------------------
+
+# Taken up (§ 8.4): a pledge. For a law, to begin enacting it within two years (an AI government enacting nothing
+# starts it now, § 12.1); for a tariff, set now and kept five years. Either way the firm backs the government's side
+# at the next election, and speeds a pledged law for nothing while it is enacted.
+te_pa_answer_law_grant = {
+	if = {
+		limit = { scope:te_pa_home = { te_pa_pt_asks_law = yes } }
+		te_pa_pt_take_law = yes
+	}
+	else = {
+		te_pa_pt_take_tariff = yes
+	}
+	hidden_effect = { scope:te_pa_home = { te_pa_pt_close = yes } }
+}
+
+# Stood aside: nothing changes, and the firm waits five years before it asks again.
+te_pa_answer_law_stand = {
+	custom_tooltip = {
+		text = te_pa_answer_wait_tt
+		set_variable = { name = te_pa_law_again value = te_pa_move_again_until }
+	}
+	hidden_effect = { scope:te_pa_home = { te_pa_pt_close = yes } }
+}
+
+# Refused (§ 8.4): Connections -10 (the frame adds Grievance +1), and each firm on the other side gains 5: the state
+# took its part. The firm waits five years before it asks again.
+te_pa_answer_law_refuse = {
+	custom_tooltip = {
+		text = te_pa_pt_refuse_conn_tt
+		set_variable = { name = te_pa_conn value = te_pa_conn_after_pt_refuse }
+	}
+	if = {
+		limit = { scope:te_pa_home = { te_pa_pt_count_against > 0 } }
+		custom_tooltip = {
+			text = te_pa_pt_refuse_others_tt
+			scope:te_pa_home = {
+				every_company = {
+					limit = { te_pa_pt_other_side = yes }
+					set_variable = { name = te_pa_conn value = te_pa_conn_after_pt_other }
+				}
+			}
+		}
+	}
+	custom_tooltip = {
+		text = te_pa_answer_wait_tt
+		set_variable = { name = te_pa_law_again value = te_pa_move_again_until }
+	}
+	hidden_effect = { scope:te_pa_home = { te_pa_pt_close = yes } }
+}
+
+# Taken up, a law (ask 1 or 4): already in force, or no longer one the country could move to, nothing is pledged;
+# otherwise the pledge, and an AI government enacting nothing starts it at once.
+te_pa_pt_take_law = {
+	if = {
+		limit = { scope:te_pa_home = { te_pa_gen_law_n_in_force = { VAR = te_pa_pt_law } } }
+		custom_tooltip = te_pa_pt_law_moot_in_force_tt
+	}
+	else_if = {
+		limit = {
+			scope:te_pa_home = {
+				NOT = { te_pa_gen_law_n_open = { VAR = te_pa_pt_law } }
+				te_pa_pt_enacting_its_law = no
+			}
+		}
+		custom_tooltip = te_pa_pt_law_moot_closed_tt
+	}
+	else = {
+		custom_tooltip = {
+			text = te_pa_pt_pledge_law_tt
+			set_variable = { name = te_pa_pl_kind value = 1 }
+			set_variable = { name = te_pa_pl_law value = scope:te_pa_home.var:te_pa_pt_law }
+			set_variable = { name = te_pa_pl_until value = te_pa_pl_until_law_value }
+			te_pa_pledge_back_mark = yes
+		}
+		te_pa_pledge_back_tt = yes
+		if = {
+			limit = {
+				scope:te_pa_home = {
+					is_ai = yes
+					NOT = { enacting_any_law = yes }
+				}
+			}
+			custom_tooltip = {
+				text = te_pa_pt_ai_starts_tt
+				te_pa_pledge_start = { VAR = te_pa_pt_law }
+			}
+		}
+	}
+}
+
+# Taken up, a tariff (ask 2 or 3): where the good's level already meets the ask (at or above it for a raise, at or
+# below it for a lower tariff: the government or the AI moved it during the countdown), nothing is set, so the answer
+# never reverses it, and nothing is pledged; where the government can still set it (its market, no treaty barring a
+# tariff on the good, a raise under a trade policy that lets it collect), it is set now, the way the Tax Code's
+# customs sync sets one, and pledged for five years; otherwise nothing is pledged. An AI government's Grant comes
+# here too (te_pa_move_ai_answer, te_pa_answer_law_grant), and so does a relief tariff (te_pa_relief_grant_ask,
+# which gives the line instead when the ask is met).
+te_pa_pt_take_tariff = {
+	if = {
+		limit = { scope:te_pa_home = { te_pa_pt_tariff_met = yes } }
+		custom_tooltip = te_pa_pt_tariff_met_tt
+	}
+	else_if = {
+		limit = { scope:te_pa_home = { te_pa_pt_tariff_takeable = yes } }
+		custom_tooltip = {
+			text = te_pa_pt_pledge_tariff_tt
+			scope:te_pa_home = {
+				te_pa_gen_tariff_set = { VAR = te_pa_pt_good LEVEL = te_pa_pt_level }
+			}
+			set_variable = { name = te_pa_pl_kind value = 2 }
+			set_variable = { name = te_pa_pl_good value = scope:te_pa_home.var:te_pa_pt_good }
+			set_variable = { name = te_pa_pl_level value = scope:te_pa_home.var:te_pa_pt_level }
+			set_variable = { name = te_pa_pl_dir value = 1 }
+			if = {
+				limit = { scope:te_pa_home = { var:te_pa_pt_ask ?= 3 } }
+				set_variable = { name = te_pa_pl_dir value = -1 }
+			}
+			set_variable = { name = te_pa_pl_until value = te_pa_pl_until_tariff_value }
+			set_variable = { name = te_pa_pl_set_month value = te_history_month_index }
+			te_pa_pledge_back_mark = yes
+			scope:te_pa_home = { te_pa_debug_tariff_arm = yes }
+		}
+		te_pa_pledge_back_tt = yes
+	}
+	else = {
+		custom_tooltip = te_pa_pt_tariff_moot_tt
+	}
+}
+
+# Company scope (scope:te_pa_home its country), an answer's tooltip: in a country with elections to buy (an
+# Electoral Finance law other than none), the line saying the firm backs the governing parties at the next campaign.
+te_pa_pledge_back_tt = {
+	if = {
+		limit = { scope:te_pa_home = { te_pa_ef_none = no } }
+		custom_tooltip = te_pa_pt_back_tt
+	}
+}
+
+# Company scope. The firm will back the government's side at the next election (§ 8.4), within te_pa_pl_back_months.
+te_pa_pledge_back_mark = {
+	set_variable = { name = te_pa_pl_back value = 1 }
+	set_variable = { name = te_pa_pl_back_until value = te_pa_pl_back_until_value }
+}
+
+# Company scope (scope:te_pa_home its country, which holds the pledged law's number in its variable VAR: the record's
+# te_pa_pt_law at the answer, the staged te_pa_tf_law later). An AI government starts enacting the pledged law from
+# script (§ 12.1, probe 13), once a pledge, while it enacts nothing; the ai_keeps_enactment self-check is armed.
+te_pa_pledge_start = {
+	set_variable = { name = te_pa_pl_started value = 1 }
+	scope:te_pa_home = {
+		te_pa_debug_enact_arm = { VAR = $VAR$ }
+		te_pa_gen_law_start = { VAR = $VAR$ }
+		te_pa_debug_enact_after = yes
+	}
+}
+
+# ---------------------------------------------------------------------------
+# The pledge (company scope, te_pa_politics_monthly; scope:te_pa_home its country). Its law or good is staged on the
+# country (te_pa_tf_law, te_pa_tf_good, te_pa_tf_level) for the generated readers, and cleared after.
+# ---------------------------------------------------------------------------
+
+te_pa_pledge_monthly = {
+	save_scope_as = te_pa_pl_firm
+	scope:te_pa_home = {
+		te_pa_tf_clear = yes
+		if = {
+			limit = { scope:te_pa_pl_firm = { has_variable = te_pa_pl_law } }
+			set_variable = { name = te_pa_tf_law value = scope:te_pa_pl_firm.var:te_pa_pl_law }
+		}
+		if = {
+			limit = { scope:te_pa_pl_firm = { has_variable = te_pa_pl_good } }
+			set_variable = { name = te_pa_tf_good value = scope:te_pa_pl_firm.var:te_pa_pl_good }
+		}
+		if = {
+			limit = { scope:te_pa_pl_firm = { has_variable = te_pa_pl_level } }
+			set_variable = { name = te_pa_tf_level value = scope:te_pa_pl_firm.var:te_pa_pl_level }
+		}
+	}
+	if = {
+		limit = { var:te_pa_pl_kind ?= 1 }
+		te_pa_pledge_law_monthly = yes
+	}
+	else_if = {
+		limit = { var:te_pa_pl_kind ?= 2 }
+		te_pa_pledge_tariff_monthly = yes
+	}
+	scope:te_pa_home = { te_pa_tf_clear = yes }
+	te_pa_row_sync = yes
+}
+
+# A law: begun (enacted now, or in force: a line, 52, and the free speed), started by an AI government enacting
+# nothing, broken at the deadline, or a player reminded six months before it. Once begun, the firm speeds it for
+# nothing once a year (its own count) while it is enacted; when the enactment ends, passed or not, the pledge is
+# kept and done.
+te_pa_pledge_law_monthly = {
+	if = {
+		limit = { NOT = { has_variable = te_pa_pl_begun } }
+		if = {
+			limit = { scope:te_pa_home = { te_pa_pl_law_enacting = yes } }
+			set_variable = { name = te_pa_pl_begun value = 1 }
+			te_pa_pledge_line = { VERB = 52 }
+			te_pa_pledge_speed = yes
+		}
+		else_if = {
+			limit = { scope:te_pa_home = { te_pa_gen_law_n_in_force = { VAR = te_pa_tf_law } } }
+			te_pa_pledge_line = { VERB = 52 }
+			te_pa_pledge_drop = yes
+		}
+		else_if = {
+			limit = {
+				NOT = { has_variable = te_pa_pl_started }
+				scope:te_pa_home = {
+					is_ai = yes
+					NOT = { enacting_any_law = yes }
+					te_pa_gen_law_n_open = { VAR = te_pa_tf_law }
+				}
+			}
+			te_pa_pledge_start = { VAR = te_pa_tf_law }
+		}
+		else_if = {
+			limit = { te_history_month_index >= var:te_pa_pl_until }
+			te_pa_pledge_break = { VERB = 54 }
+		}
+		else_if = {
+			limit = {
+				NOT = { has_variable = te_pa_pl_reminded }
+				te_pa_pl_left_value <= te_pa_pl_due_months
+				scope:te_pa_home = { is_ai = no }
+			}
+			set_variable = { name = te_pa_pl_reminded value = 1 }
+			save_scope_as = te_pa_note_firm
+			scope:te_pa_home = { post_notification = te_pa_pledge_due }
+		}
+	}
+	else_if = {
+		limit = { scope:te_pa_home = { te_pa_pl_law_enacting = yes } }
+		if = {
+			limit = { te_pa_pl_speed_due = yes }
+			te_pa_pledge_speed = yes
+		}
+	}
+	else = {
+		te_pa_pledge_drop = yes
+	}
+}
+
+# A tariff: the Tax Code's customs option or the loss of the market makes the pledge lapse (57); a level that no
+# longer holds is set again by an AI government, or by anyone in the month after the set (te_pa_pl_tariff_reassert:
+# a set the engine kept back is tried again once before it counts), and otherwise breaks the pledge (55); five
+# years held (or, for an AI government, kept up by its re-asserts), it is kept (53) and done, checked first so a
+# re-assert the engine keeps refusing can't run past the deadline.
+te_pa_pledge_tariff_monthly = {
+	if = {
+		limit = { scope:te_pa_home = { te_pa_tariffs_settable = no } }
+		te_pa_pledge_line = { VERB = 57 }
+		te_pa_pledge_drop = yes
+	}
+	else_if = {
+		limit = {
+			te_history_month_index >= var:te_pa_pl_until
+			OR = {
+				te_pa_pl_tariff_held = yes
+				te_pa_pl_tariff_reassert = yes
+			}
+		}
+		te_pa_pledge_line = { VERB = 53 }
+		te_pa_pledge_drop = yes
+	}
+	else_if = {
+		limit = { te_pa_pl_tariff_held = no }
+		if = {
+			limit = { te_pa_pl_tariff_reassert = yes }
+			scope:te_pa_home = { te_pa_gen_tariff_set = { VAR = te_pa_tf_good LEVEL = te_pa_tf_level } }
+		}
+		else = {
+			te_pa_pledge_break = { VERB = 55 }
+		}
+	}
+}
+
+# A pledge broken counts as a refusal (§ 8.4): the pledge goes first, so the check runs once a pledge; then
+# Grievance +1, Connections -10, the line (VERB 54 a law, 55 a tariff) and a player's notice.
+te_pa_pledge_break = {
+	te_pa_pledge_drop = yes
+	change_variable = { name = te_pa_griev add = 1 }
+	set_variable = { name = te_pa_conn value = te_pa_conn_after_pt_refuse }
+	te_pa_pledge_line = { VERB = $VERB$ }
+	if = {
+		limit = { scope:te_pa_home = { is_ai = no } }
+		save_scope_as = te_pa_note_firm
+		scope:te_pa_home = { post_notification = te_pa_pledge_broken }
+	}
+}
+
+# A pledge's line (52-57), with its law or good from the staging (te_pa_tf_law, te_pa_tf_good).
+te_pa_pledge_line = {
+	save_scope_as = te_pa_l_actor
+	scope:te_pa_home = { te_pa_ledger_add = { VERB = $VERB$ KNOWN = 1 } }
+	if = {
+		limit = { exists = scope:te_pa_l_new }
+		scope:te_pa_l_new = {
+			if = {
+				limit = { scope:te_pa_home = { has_variable = te_pa_tf_law } }
+				set_variable = { name = te_pa_l_law value = scope:te_pa_home.var:te_pa_tf_law }
+			}
+			if = {
+				limit = { scope:te_pa_home = { has_variable = te_pa_tf_good } }
+				set_variable = { name = te_pa_l_good value = scope:te_pa_home.var:te_pa_tf_good }
+			}
+		}
+	}
+}
+
+# The free speed on a pledged law (§ 8.4: Task 5a's speed without its cost): progress on the law being enacted,
+# once a year a pledge on its own count, which neither the firm's yearly speed nor the law's (te_pa_can_speed)
+# counts.
+te_pa_pledge_speed = {
+	set_variable = { name = te_pa_pl_speed_month value = te_history_month_index }
+	scope:te_pa_home = { add_law_progress = te_pa_speed_progress }
+	te_pa_pledge_line = { VERB = 56 }
+}
+
+# The pledge's variables go (kept, broken, lapsed, the firm disbanded, the teardown). The backing at the next
+# election (te_pa_pl_back) is apart from it and stays.
+te_pa_pledge_drop = {
+	te_pa_drop = { VAR = te_pa_pl_kind }
+	te_pa_drop = { VAR = te_pa_pl_law }
+	te_pa_drop = { VAR = te_pa_pl_good }
+	te_pa_drop = { VAR = te_pa_pl_level }
+	te_pa_drop = { VAR = te_pa_pl_dir }
+	te_pa_drop = { VAR = te_pa_pl_until }
+	te_pa_drop = { VAR = te_pa_pl_begun }
+	te_pa_drop = { VAR = te_pa_pl_started }
+	te_pa_drop = { VAR = te_pa_pl_speed_month }
+	te_pa_drop = { VAR = te_pa_pl_reminded }
+	te_pa_drop = { VAR = te_pa_pl_set_month }
+}
+
+# Country scope. The pledge's staging goes.
+te_pa_tf_clear = {
+	te_pa_drop = { VAR = te_pa_tf_law }
+	te_pa_drop = { VAR = te_pa_tf_good }
+	te_pa_drop = { VAR = te_pa_tf_level }
+}
+
+# Company scope (scope:te_pa_home its country). At the next election campaign after a petition was taken up, the
+# firm puts campaign money behind the government's side, in full, once (te_pa_campaign_spend, the one spend site,
+# with te_pa_cm_gov staged for te_pa_cm_pick); with no campaign in te_pa_pl_back_months, the mark goes.
+te_pa_pledge_back_monthly = {
+	if = {
+		limit = { te_pa_wait_over = { VAR = te_pa_pl_back_until } }
+		te_pa_drop = { VAR = te_pa_pl_back }
+		te_pa_drop = { VAR = te_pa_pl_back_until }
+	}
+	else_if = {
+		limit = {
+			owner = { te_pa_cm_momentum_form = yes }
+			te_pa_cm_allowed = yes
+			te_pa_can_afford = { AMOUNT = te_pa_cm_cost_full_value }
+		}
+		set_variable = { name = te_pa_cm_gov value = 1 }
+		te_pa_campaign_spend = { SIZE = full }
+		remove_variable = te_pa_cm_gov
+		if = {
+			limit = { var:te_pa_spent ?= 1 }
+			te_pa_drop = { VAR = te_pa_pl_back }
+			te_pa_drop = { VAR = te_pa_pl_back_until }
+			te_pa_row_sync = yes
+		}
+	}
+}
+
+# Company scope, inside te_pa_cm_pick. The government's side: in a campaign, the active party whose members in
+# government hold the most clout, the wager on its largest member; otherwise the governing group with most clout.
+te_pa_cm_pick_gov = {
+	if = {
+		limit = { owner = { te_pa_cm_momentum_form = yes } }
+		scope:te_pa_home = {
+			if = {
+				limit = { any_active_party = { any_member = { is_in_government = yes } } }
+				ordered_active_party = {
+					limit = { any_member = { is_in_government = yes } }
+					order_by = te_pa_party_gov_clout
+					position = 0
+					check_range_bounds = no
+					save_scope_as = te_pa_cm_party
+				}
+			}
+		}
+		scope:te_pa_cm_party ?= {
+			ordered_member = {
+				order_by = ig_clout
+				position = 0
+				check_range_bounds = no
+				save_scope_as = te_pa_cm_bet_ig
+			}
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_cm_bet_ig } }
+			clear_saved_scope = te_pa_cm_party
+		}
+	}
+	if = {
+		limit = { NOT = { exists = scope:te_pa_cm_party } }
+		scope:te_pa_home = {
+			if = {
+				limit = { any_interest_group = { is_in_government = yes } }
+				ordered_interest_group = {
+					limit = { is_in_government = yes }
+					order_by = ig_clout
+					position = 0
+					check_range_bounds = no
+					save_scope_as = te_pa_cm_ig
+				}
+			}
+		}
+		scope:te_pa_cm_ig ?= { save_scope_as = te_pa_cm_bet_ig }
+	}
+}
+
+# Country scope, the event (scope:te_pa_mv_firm the petitioner). The record's three largest on each side, saved for
+# the event's tooltips (te_pa_pt_sides_tt).
+te_pa_pt_save_sides = {
+	var:te_pa_pt_top_for_1 ?= { save_scope_as = te_pa_pt_f1 }
+	var:te_pa_pt_top_for_2 ?= { save_scope_as = te_pa_pt_f2 }
+	var:te_pa_pt_top_for_3 ?= { save_scope_as = te_pa_pt_f3 }
+	var:te_pa_pt_top_against_1 ?= { save_scope_as = te_pa_pt_a1 }
+	var:te_pa_pt_top_against_2 ?= { save_scope_as = te_pa_pt_a2 }
+	var:te_pa_pt_top_against_3 ?= { save_scope_as = te_pa_pt_a3 }
+}
+
+# Country scope, an option of the end event (te_pa_pt_save_sides run in its immediate). Who stood for and against
+# the petition and what each spent, a line a firm: § 8.4's "a player sees who is for and who is against before
+# answering", in the tooltip.
+te_pa_pt_sides_tt = {
+	if = {
+		limit = { te_pa_v_pt_for > 0 }
+		custom_tooltip = te_pa_pt_for_tt
+		if = { limit = { exists = scope:te_pa_pt_f1 } custom_tooltip = te_pa_pt_f1_tt }
+		if = { limit = { exists = scope:te_pa_pt_f2 } custom_tooltip = te_pa_pt_f2_tt }
+		if = { limit = { exists = scope:te_pa_pt_f3 } custom_tooltip = te_pa_pt_f3_tt }
+	}
+	if = {
+		limit = { te_pa_v_pt_against > 0 }
+		custom_tooltip = te_pa_pt_against_tt
+		if = { limit = { exists = scope:te_pa_pt_a1 } custom_tooltip = te_pa_pt_a1_tt }
+		if = { limit = { exists = scope:te_pa_pt_a2 } custom_tooltip = te_pa_pt_a2_tt }
+		if = { limit = { exists = scope:te_pa_pt_a3 } custom_tooltip = te_pa_pt_a3_tt }
+	}
+	if = {
+		limit = {
+			te_pa_v_pt_for <= 0
+			te_pa_v_pt_against <= 0
+		}
+		custom_tooltip = te_pa_pt_no_sides_tt
+	}
+}
+
+# Country scope. The hand-written half of the generated te_pa_gen_tariff_set: the good GOOD gets the import tariff
+# level LEVEL (a country variable, 0 to 3), the way the Tax Code's customs sync sets one (set_import_tariff_level),
+# unless a treaty bars a tariff on the good (a level of 0, none, every treaty allows). Reached only behind
+# te_pa_tariffs_settable, which defers to the Tax Code's customs option.
+te_pa_tariff_set_good = {
+	if = {
+		limit = { var:$LEVEL$ ?= 0 }
+		set_import_tariff_level = { goods = g:$GOOD$ level = no_tariffs_or_subventions }
+	}
+	else_if = {
+		limit = { NOT = { te_bulk_tariff_barred = { GOOD = $GOOD$ ARTICLE = no_tariffs } } }
+		if = {
+			limit = { var:$LEVEL$ ?= 1 }
+			set_import_tariff_level = { goods = g:$GOOD$ level = low_tariffs }
+		}
+		else_if = {
+			limit = { var:$LEVEL$ ?= 2 }
+			set_import_tariff_level = { goods = g:$GOOD$ level = high_tariffs }
+		}
+		else_if = {
+			limit = { var:$LEVEL$ ?= 3 }
+			set_import_tariff_level = { goods = g:$GOOD$ level = max_tariffs }
+		}
+	}
+}

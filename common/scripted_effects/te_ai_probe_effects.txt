@@ -26,7 +26,7 @@ te_aip_arm = {
 		set_global_variable = { name = te_aip_k value = 0 }
 		set_global_variable = { name = te_aip_next_id value = 0 }
 	}
-	debug_log = "TE_AIP ARM v=6"
+	debug_log = "TE_AIP ARM v=7"
 	ordered_country = {
 		limit = { NOT = { is_country_type = decentralized } }
 		order_by = gdp
@@ -93,7 +93,7 @@ te_aip_global_tick = {
 			debug_log = "TE_AIP KDATE [THIS.ScriptValue('te_aip_k')|0] [TimeKeeper.GetCurrentDate.GetString]"
 			if = {
 				limit = { te_aip_k_phase = 1 }
-				debug_log = "TE_AIP W [THIS.ScriptValue('te_aip_k')|0] y=[THIS.ScriptValue('te_aip_year')|0] countries=[THIS.ScriptValue('te_aip_w_countries')|0] dn=[THIS.ScriptValue('te_aip_w_dn')|0] dn_states=[THIS.ScriptValue('te_aip_w_dn_states')|0] states=[THIS.ScriptValue('te_aip_w_states')|0] c_states=[THIS.ScriptValue('te_aip_w_c_states')|0] r_fmc=[THIS.ScriptValue('te_aip_w_r_fmc')|0] r_small=[THIS.ScriptValue('te_aip_w_r_small')|0] r_bank=[THIS.ScriptValue('te_aip_w_r_bank')|0]"
+				debug_log = "TE_AIP W [THIS.ScriptValue('te_aip_k')|0] y=[THIS.ScriptValue('te_aip_year')|0] countries=[THIS.ScriptValue('te_aip_w_countries')|0] dn=[THIS.ScriptValue('te_aip_w_dn')|0] dn_states=[THIS.ScriptValue('te_aip_w_dn_states')|0] states=[THIS.ScriptValue('te_aip_w_states')|0] c_states=[THIS.ScriptValue('te_aip_w_c_states')|0] r_fmc=[THIS.ScriptValue('te_aip_w_r_fmc')|0] r_small=[THIS.ScriptValue('te_aip_w_r_small')|0] r_bank=[THIS.ScriptValue('te_aip_w_r_bank')|0] r_pa=[THIS.ScriptValue('te_aip_w_r_pa')|0]"
 			}
 		}
 	}
@@ -177,6 +177,11 @@ te_aip_snapshot = {
 	debug_log = "TE_AIP S P1 [THIS.GetCountry.GetTagName] [THIS.ScriptValue('te_aip_id')|0] [THIS.ScriptValue('te_aip_k')|0] [THIS.ScriptValue('te_aip_pp_states')|0];[THIS.ScriptValue('te_aip_q_power')|0];[THIS.ScriptValue('te_aip_elec_made')|0];[THIS.ScriptValue('te_aip_elec_used')|0];[THIS.ScriptValue('te_aip_elec_price')|3];[THIS.ScriptValue('te_aip_uc_gas_light')|0];[THIS.ScriptValue('te_aip_uc_elec_light')|0];[THIS.ScriptValue('te_aip_radio_price')|3];[THIS.ScriptValue('te_aip_radio_buy')|1];[THIS.ScriptValue('te_aip_radio_sell')|1];[THIS.ScriptValue('te_aip_q_uni')|0];[THIS.ScriptValue('te_aip_q_admin')|0];[THIS.ScriptValue('te_aip_q_mil')|0];[THIS.ScriptValue('te_aip_q_infra')|0];[THIS.ScriptValue('te_aip_cc_scale')|3];[THIS.ScriptValue('te_aip_cc_total')|3];[THIS.ScriptValue('te_aip_bur_add')|0];[THIS.ScriptValue('te_aip_bur_mult')|2]"
 	debug_log = "TE_AIP S P2 [THIS.GetCountry.GetTagName] [THIS.ScriptValue('te_aip_id')|0] [THIS.ScriptValue('te_aip_k')|0] [THIS.ScriptValue('te_aip_bur_cost_add')|0];[THIS.ScriptValue('te_aip_bur_inst_mult')|2];[THIS.ScriptValue('te_aip_bur_pop_mult')|2];[THIS.ScriptValue('te_aip_slack')|3];[THIS.ScriptValue('te_aip_slack_peasants')|3]"
 	te_aip_snapshot_data_functions = yes
+	# Version 7: Private Actors' lines, only with its rule on (te_pa_on, the rule's one reader).
+	if = {
+		limit = { te_pa_on = yes }
+		te_aip_pa_snapshot = yes
+	}
 	set_variable = { name = te_aip_n_built value = 0 }
 	set_variable = { name = te_aip_n_expanded value = 0 }
 	set_variable = { name = te_aip_n_built_gov value = 0 }
@@ -279,4 +284,120 @@ te_aip_built_event = {
 			te_aip_count = { N = built_agri }
 		}
 	}
+}
+
+# --- version 7: Private Actors (gen_ai_probe.py, PA_LEDGER) ---
+
+# One more of a Private Actors counter (te_aip_count's pattern, under names of their own, so the N lines keep
+# theirs).
+te_aip_pa_count = {
+	if = {
+		limit = { NOT = { has_variable = te_aip_n_pa_$N$ } }
+		set_variable = { name = te_aip_n_pa_$N$ value = 0 }
+	}
+	change_variable = { name = te_aip_n_pa_$N$ add = 1 }
+}
+
+# The country's Private Actors lines, at its report with the rule on (te_aip_snapshot); then their counters
+# start again.
+te_aip_pa_snapshot = {
+	debug_log = "TE_AIP S Z1 [THIS.GetCountry.GetTagName] [THIS.ScriptValue('te_aip_id')|0] [THIS.ScriptValue('te_aip_k')|0] pa_firms=[THIS.ScriptValue('te_aip_pa_firms')|0] pa_unturned=[THIS.ScriptValue('te_aip_pa_unturned')|0] pa_g_inputs=[THIS.ScriptValue('te_aip_pa_g_inputs')|0] pa_g_market=[THIS.ScriptValue('te_aip_pa_g_market')|0] pa_g_abroad=[THIS.ScriptValue('te_aip_pa_g_abroad')|0] pa_g_law=[THIS.ScriptValue('te_aip_pa_g_law')|0] pa_g_dominance=[THIS.ScriptValue('te_aip_pa_g_dominance')|0] pa_g_labor=[THIS.ScriptValue('te_aip_pa_g_labor')|0] pa_g_tech=[THIS.ScriptValue('te_aip_pa_g_tech')|0] pa_g_survival=[THIS.ScriptValue('te_aip_pa_g_survival')|0] pa_g_none=[THIS.ScriptValue('te_aip_pa_g_none')|0] pa_c_prospering=[THIS.ScriptValue('te_aip_pa_c_prospering')|0] pa_c_steady=[THIS.ScriptValue('te_aip_pa_c_steady')|0] pa_c_failing=[THIS.ScriptValue('te_aip_pa_c_failing')|0] pa_surv80=[THIS.ScriptValue('te_aip_pa_surv80')|0]"
+	debug_log = "TE_AIP S Z2 [THIS.GetCountry.GetTagName] [THIS.ScriptValue('te_aip_id')|0] [THIS.ScriptValue('te_aip_k')|0] n_pa_routine=[THIS.ScriptValue('te_aip_n_pa_routine')|0] n_pa_opportunistic=[THIS.ScriptValue('te_aip_n_pa_opportunistic')|0] n_pa_threshold=[THIS.ScriptValue('te_aip_n_pa_threshold')|0] n_pa_declared=[THIS.ScriptValue('te_aip_n_pa_declared')|0] n_pa_answer=[THIS.ScriptValue('te_aip_n_pa_answer')|0] n_pa_state=[THIS.ScriptValue('te_aip_n_pa_state')|0] n_pa_outcome=[THIS.ScriptValue('te_aip_n_pa_outcome')|0] n_pa_goal=[THIS.ScriptValue('te_aip_n_pa_goal')|0] n_pa_posture=[THIS.ScriptValue('te_aip_n_pa_posture')|0] n_pa_chassis=[THIS.ScriptValue('te_aip_n_pa_chassis')|0] n_pa_unknown=[THIS.ScriptValue('te_aip_n_pa_unknown')|0] n_pa_secret=[THIS.ScriptValue('te_aip_n_pa_secret')|0]"
+	set_variable = { name = te_aip_n_pa_routine value = 0 }
+	set_variable = { name = te_aip_n_pa_opportunistic value = 0 }
+	set_variable = { name = te_aip_n_pa_threshold value = 0 }
+	set_variable = { name = te_aip_n_pa_declared value = 0 }
+	set_variable = { name = te_aip_n_pa_answer value = 0 }
+	set_variable = { name = te_aip_n_pa_state value = 0 }
+	set_variable = { name = te_aip_n_pa_outcome value = 0 }
+	set_variable = { name = te_aip_n_pa_goal value = 0 }
+	set_variable = { name = te_aip_n_pa_posture value = 0 }
+	set_variable = { name = te_aip_n_pa_chassis value = 0 }
+	set_variable = { name = te_aip_n_pa_unknown value = 0 }
+	set_variable = { name = te_aip_n_pa_secret value = 0 }
+}
+
+# A Private Actors ledger line, counted for the country whose ledger it goes in (country scope; scope:te_pa_l_actor
+# the firm). Called from the ledger's one writer, te_pa_ledger_add (te_pa_ledger_effects.txt), behind the probe's
+# latch. VERB the line's code (PA_LEDGER gives its tier), KNOWN 0 for a secret line.
+# A declaration (30) logs a pa_declare line with the move's kind (te_pa_move_kind, set just before) and the firm's
+# goal, and keeps the kind and the firm, because its answer's line (31-33) comes after the frame has cleared the
+# move (te_pa_move_close). So an answer for that firm with no move under way answers it (a pa_answer line: the
+# end, the kind, the firm's te_pa_move_why, 1 for the posture's default), and any other answer is the state's own
+# act (a charter granted unasked, te_pa_sa_charter), counted with the state's actions (a pa_state line, as each
+# of those logs).
+te_aip_pa_ledger = {
+	te_aip_ensure_id = yes
+	set_variable = { name = te_aip_pa_verb value = $VERB$ }
+	set_variable = { name = te_aip_pa_tier value = te_aip_pa_tier_of }
+	if = {
+		limit = { te_aip_pa_tier_now = 5 }
+		if = {
+			limit = {
+				has_variable = te_aip_pa_kind
+				has_variable = te_aip_pa_mv_firm
+				NOT = { has_variable = te_pa_move_firm }
+				exists = scope:te_pa_l_actor
+				scope:te_pa_l_actor = var:te_aip_pa_mv_firm
+			}
+			set_variable = { name = te_aip_pa_why value = 0 }
+			if = {
+				limit = { scope:te_pa_l_actor = { has_variable = te_pa_move_why } }
+				set_variable = { name = te_aip_pa_why value = scope:te_pa_l_actor.var:te_pa_move_why }
+			}
+			debug_log = "TE_AIP E pa_answer [THIS.GetCountry.GetTagName] [THIS.ScriptValue('te_aip_id')|0] [THIS.ScriptValue('te_aip_k')|0] verb=[THIS.ScriptValue('te_aip_pa_verb_now')|0] kind=[THIS.ScriptValue('te_aip_pa_ev_kind')|0] why=[THIS.ScriptValue('te_aip_pa_ev_why')|0]"
+			remove_variable = te_aip_pa_kind
+			remove_variable = te_aip_pa_mv_firm
+			remove_variable = te_aip_pa_why
+		}
+		else = {
+			set_variable = { name = te_aip_pa_tier value = 6 }
+		}
+	}
+	if = {
+		limit = { te_aip_pa_tier_now = 4 }
+		set_variable = { name = te_aip_pa_kind value = 0 }
+		if = {
+			limit = { has_variable = te_pa_move_kind }
+			set_variable = { name = te_aip_pa_kind value = var:te_pa_move_kind }
+		}
+		if = {
+			limit = { has_variable = te_aip_pa_mv_firm }
+			remove_variable = te_aip_pa_mv_firm
+		}
+		set_variable = { name = te_aip_pa_goal value = 0 }
+		if = {
+			limit = { exists = scope:te_pa_l_actor }
+			set_variable = { name = te_aip_pa_mv_firm value = scope:te_pa_l_actor }
+			if = {
+				limit = { scope:te_pa_l_actor = { has_variable = te_pa_goal } }
+				set_variable = { name = te_aip_pa_goal value = scope:te_pa_l_actor.var:te_pa_goal }
+			}
+		}
+		debug_log = "TE_AIP E pa_declare [THIS.GetCountry.GetTagName] [THIS.ScriptValue('te_aip_id')|0] [THIS.ScriptValue('te_aip_k')|0] kind=[THIS.ScriptValue('te_aip_pa_ev_kind')|0] goal=[THIS.ScriptValue('te_aip_pa_ev_goal')|0]"
+		remove_variable = te_aip_pa_goal
+	}
+	else_if = {
+		limit = { te_aip_pa_tier_now = 6 }
+		debug_log = "TE_AIP E pa_state [THIS.GetCountry.GetTagName] [THIS.ScriptValue('te_aip_id')|0] [THIS.ScriptValue('te_aip_k')|0] verb=[THIS.ScriptValue('te_aip_pa_verb_now')|0]"
+	}
+	if = { limit = { te_aip_pa_tier_now = 1 } te_aip_pa_count = { N = routine } }
+	else_if = { limit = { te_aip_pa_tier_now = 2 } te_aip_pa_count = { N = opportunistic } }
+	else_if = { limit = { te_aip_pa_tier_now = 3 } te_aip_pa_count = { N = threshold } }
+	else_if = { limit = { te_aip_pa_tier_now = 4 } te_aip_pa_count = { N = declared } }
+	else_if = { limit = { te_aip_pa_tier_now = 5 } te_aip_pa_count = { N = answer } }
+	else_if = { limit = { te_aip_pa_tier_now = 6 } te_aip_pa_count = { N = state } }
+	else_if = { limit = { te_aip_pa_tier_now = 7 } te_aip_pa_count = { N = outcome } }
+	else_if = { limit = { te_aip_pa_tier_now = 8 } te_aip_pa_count = { N = goal } }
+	else_if = { limit = { te_aip_pa_tier_now = 9 } te_aip_pa_count = { N = posture } }
+	else_if = { limit = { te_aip_pa_tier_now = 10 } te_aip_pa_count = { N = chassis } }
+	else = { te_aip_pa_count = { N = unknown } }
+	set_variable = { name = te_aip_pa_known value = $KNOWN$ }
+	if = {
+		limit = { var:te_aip_pa_known ?= 0 }
+		te_aip_pa_count = { N = secret }
+	}
+	remove_variable = te_aip_pa_known
+	remove_variable = te_aip_pa_verb
+	remove_variable = te_aip_pa_tier
 }

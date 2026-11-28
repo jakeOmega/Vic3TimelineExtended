@@ -734,8 +734,8 @@ te_jmap_pick_class_spacers_share_sgui = {
 
 # Economy: output (GDP, GDP per capita) and work (unemployment, the jobs open); how wealth is spread (the walk's Gini
 # and Dynastic Wealth) and who owns the capital; where the companies keep their headquarters, what the owners invest
-# and the trade a state can carry; its infrastructure to spare and the market access it buys; the power grids, and
-# what each station sends or receives on them.
+# and the trade a state can carry; its infrastructure to spare and the market access it buys, and the firms'
+# concessions abroad while Private Actors runs; the power grids, and what each station sends or receives on them.
 
 te_jmap_pick_gdp_sgui = {
 	scope = country
@@ -854,6 +854,19 @@ te_jmap_pick_market_access_sgui = {
 	is_valid = { NOT = { te_jmap_selector = 83 } }
 	effect = {
 		te_jmap_set_selector = { SEL = 83 }
+	}
+}
+
+te_jmap_pick_concessions_sgui = {
+	scope = country
+	is_shown = {
+		is_player = yes
+		te_pa_on = yes
+	}
+	ai_is_valid = { always = no }
+	is_valid = { NOT = { te_jmap_selector = 92 } }
+	effect = {
+		te_jmap_set_selector = { SEL = 92 }
 	}
 }
 

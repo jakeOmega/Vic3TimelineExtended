@@ -1,0 +1,247 @@
+﻿# Private Actors, technology: the numbers and the readings (docs/systems/mod_systems/private_actors.md § Technology;
+# spec §§ 10, 4.7; plan Task 7). Every number is a first guess, named here so a later task or a play-test can move
+# it. The effects are te_pa_tech_effects.txt's, the triggers te_pa_tech_triggers.txt's; the per-technology rules and
+# the laboratory's modifiers are generated (te_pa_gen_effects.txt, te_pa_gen_modifiers.txt; gen_private_actors.py),
+# with their shares in private_actors_config.NUMBERS (te_pa_gen_research_share and its kin).
+
+# ---------------------------------------------------------------------------
+# Readers: a record variable, 0 while unset (company scope). The laboratory's own, te_pa_v_lab, is in
+# te_pa_trust_values.txt, where Task 4a's patent pool reads it.
+# ---------------------------------------------------------------------------
+
+te_pa_v_g_type = { value = 0 if = { limit = { has_variable = te_pa_g_type } value = var:te_pa_g_type } }
+te_pa_v_g_main = { value = 0 if = { limit = { has_variable = te_pa_g_main } value = var:te_pa_g_main } }
+te_pa_v_tech_c1 = { value = 0 if = { limit = { has_variable = te_pa_g_tech_c1 } value = var:te_pa_g_tech_c1 } }
+te_pa_v_tech_cur = { value = 0 if = { limit = { has_variable = te_pa_g_tech_cur } value = var:te_pa_g_tech_cur } }
+te_pa_v_rs_size = { value = 0 if = { limit = { has_variable = te_pa_rs_size } value = var:te_pa_rs_size } }
+
+# Company scope, inside te_pa_rival_firm: the asking firm's type number and main building type's (scope:te_pa_firm,
+# which every firm's turn saves first).
+te_pa_ref_g_type = {
+	value = 0
+	scope:te_pa_firm = { add = te_pa_v_g_type }
+}
+te_pa_ref_g_main = {
+	value = 0
+	scope:te_pa_firm = { add = te_pa_v_g_main }
+}
+
+# ---------------------------------------------------------------------------
+# Research (§ 10.2): funds into progress on one of its technologies, at most te_pa_gen_research_share of the
+# technology's cost a year
+# ---------------------------------------------------------------------------
+
+# A full grant costs half a year's accrual (at least £250); a firm that can't pay it buys half the grant at half the
+# price.
+te_pa_research_cost_years = 0.5
+te_pa_research_cost_floor = 250
+te_pa_research_half = 0.5
+
+te_pa_research_cost_value = {
+	value = te_pa_funds_year
+	multiply = te_pa_research_cost_years
+	min = te_pa_research_cost_floor
+}
+te_pa_research_half_value = {
+	value = te_pa_research_cost_value
+	multiply = te_pa_research_half
+}
+
+# Company scope. The laboratory's lift: 1, up to 1 + te_pa_gen_research_lab_extra (double) at strength 100.
+te_pa_rs_lab_factor = {
+	value = te_pa_v_lab
+	divide = 100
+	multiply = te_pa_gen_research_lab_extra
+	add = 1
+}
+# Under Creative Commons and Open-Source Innovation research counts a quarter more (§ 10.3).
+te_pa_rs_open_factor = {
+	value = 1
+	add = te_pa_gen_research_open_ip_extra
+}
+
+# Company scope, the turn (te_pa_do_research, after te_pa_rs_size is set: 1 full, te_pa_research_half half). The grant
+# in te_pa_gen_research_steps-ths of the base, the step of the generated ladder (te_pa_gen_research_era_<N>) it takes:
+# the size, times the laboratory's lift and the open laws', rounded down, so a rung never gives more than the share
+# times those multipliers. 8 is the full base grant; the ladder's top is 20 (double, and a quarter more).
+te_pa_rs_steps_value = {
+	value = te_pa_gen_research_steps
+	multiply = te_pa_v_rs_size
+	multiply = te_pa_rs_lab_factor
+	if = {
+		limit = { owner = { te_pa_ip_open = yes } }
+		multiply = te_pa_rs_open_factor
+	}
+	floor = yes
+	min = 0
+}
+
+# Company scope. The technology its home country is researching (every researchable technology's number), its
+# prerequisites held; 0 when none (te_pa_gen_research_now, generated).
+te_pa_firm_research_now = {
+	value = 0
+	owner = { add = te_pa_gen_research_now }
+}
+
+# ---------------------------------------------------------------------------
+# The laboratory (§ 10.2): founded at the seat, then kept by upkeep; strength grows 5 a year, 8 with a Ministry of
+# Science; decays unpaid; at 100 its research counts double and its building types' throughput at home rises
+# te_pa_gen_lab_throughput, in proportion below, as the Intellectual Property law allows (§ 10.3)
+# ---------------------------------------------------------------------------
+
+# Founding: a year's accrual (at least £1,000), with a year's besides to spare; upkeep a fifth of a year's accrual
+# a year (at least £50 a quarter): the press's figures.
+te_pa_lab_cost_years = 1
+te_pa_lab_cost_floor = 1000
+te_pa_lab_spare_years = 1
+te_pa_lab_upkeep_years = 0.2
+te_pa_lab_upkeep_floor = 50
+te_pa_lab_start = 5
+te_pa_lab_growth_year = 5
+te_pa_lab_growth_mos_year = 8
+te_pa_lab_decay_year = 5
+# The strength the ledger marks once (verb 82), where its research counts double.
+te_pa_lab_full = 100
+# A firm whose laboratory ended waits this long before it founds another.
+te_pa_lab_again_months = 60
+# The throughput edge: none under No IP Protection, Creative Commons and Open-Source Innovation, doubled under Strict
+# IP Protection (§ 10.3).
+te_pa_lab_strict_factor = 2
+# What a rival's theft, once exposed, takes from the robbed firm's laboratory (§ 10.2).
+te_pa_lab_robbed = 10
+
+te_pa_lab_cost_value = {
+	value = te_pa_funds_year
+	multiply = te_pa_lab_cost_years
+	min = te_pa_lab_cost_floor
+}
+te_pa_lab_spare_value = {
+	value = te_pa_funds_year
+	multiply = te_pa_lab_spare_years
+	add = te_pa_lab_cost_value
+}
+te_pa_lab_upkeep_value = {
+	value = te_pa_funds_year
+	multiply = te_pa_lab_upkeep_years
+	divide = te_pa_quarters_a_year
+	min = te_pa_lab_upkeep_floor
+	# Task 8: retrenchment stops paying for it (§ 11.1, third in the order): nothing spent, so it decays unpaid.
+	if = { limit = { te_pa_retrench_cuts = { STAGE = te_pa_retrench_lab } } value = 0 }
+}
+te_pa_lab_after_growth = {
+	value = te_pa_v_lab
+	if = {
+		limit = { owner = { has_law = law_type:law_ministry_of_science } }
+		add = { value = te_pa_lab_growth_mos_year divide = te_pa_quarters_a_year }
+	}
+	else = {
+		add = { value = te_pa_lab_growth_year divide = te_pa_quarters_a_year }
+	}
+	max = 100
+}
+te_pa_lab_after_decay = {
+	value = te_pa_v_lab
+	subtract = { value = te_pa_lab_decay_year divide = te_pa_quarters_a_year }
+	min = 0
+}
+te_pa_lab_after_robbery = {
+	value = te_pa_v_lab
+	subtract = te_pa_lab_robbed
+	min = 0
+}
+te_pa_lab_again_value = {
+	value = te_history_month_index
+	add = te_pa_lab_again_months
+}
+
+# Company scope. The Intellectual Property law's factor on the throughput edge (§ 10.3): 0 under the laws that give
+# none, te_pa_lab_strict_factor under Strict IP Protection, 1 otherwise (Traditional and State Intellectual Property).
+te_pa_lab_ip_factor = {
+	value = 1
+	if = {
+		limit = { owner = { te_pa_ip_no_edge = yes } }
+		value = 0
+	}
+	else_if = {
+		limit = { owner = { has_law = law_type:law_strict_ip_protection } }
+		value = te_pa_lab_strict_factor
+	}
+}
+
+# Company scope. Its modifier's multiplier (te_pa_gen_lab_apply): strength over 100 times the law's factor.
+te_pa_lab_mult_value = {
+	value = te_pa_v_lab
+	divide = 100
+	multiply = te_pa_lab_ip_factor
+}
+
+# Company scope. The throughput edge it gives now, for the row's hover (te_pa_lab_tp, copied as te_pa_r_lab_tp).
+te_pa_lab_tp_value = {
+	value = te_pa_lab_mult_value
+	multiply = te_pa_gen_lab_throughput
+}
+
+# ---------------------------------------------------------------------------
+# Espionage (§ 10.2): a theft from a rival firm's country, secret; its counterintelligence exposes it, helped by the
+# economic covert defense its Intellectual Property law gives
+# ---------------------------------------------------------------------------
+
+# A theft costs a fifth of a year's accrual (at least £150): half the progress of a full research grant at under half
+# its price, and the risk. A firm steals only while its executive's Boldness is at least te_pa_spy_bold_min.
+te_pa_spy_cost_years = 0.2
+te_pa_spy_cost_floor = 150
+te_pa_spy_bold_min = 0.25
+# The chance in percent the target exposes it: te_pa_spy_expose_base, and te_pa_spy_expose_per_point a point of the
+# target's intelligence capacity (Covert Warfare's intelligence_capacity_total, which counts whether it runs an
+# agency or not) plus its economic covert defense (country_covert_defense_economic_add: No IP Protection -10, Strict
+# +10), between te_pa_spy_expose_min and _max. A great power of about 100 capacity reads about 25%.
+te_pa_spy_expose_base = 5
+te_pa_spy_expose_per_point = 0.2
+te_pa_spy_expose_min = 5
+te_pa_spy_expose_max = 60
+# Exposed: the two countries' relations fall this much ("a little").
+te_pa_spy_relations = -5
+
+te_pa_spy_cost_value = {
+	value = te_pa_funds_year
+	multiply = te_pa_spy_cost_years
+	min = te_pa_spy_cost_floor
+}
+
+# Country scope, the target (te_pa_do_steal). The chance its counterintelligence exposes the theft.
+te_pa_spy_expose_value = {
+	value = intelligence_capacity_total
+	add = modifier:country_covert_defense_economic_add
+	multiply = te_pa_spy_expose_per_point
+	add = te_pa_spy_expose_base
+	min = te_pa_spy_expose_min
+	max = te_pa_spy_expose_max
+}
+
+# ---------------------------------------------------------------------------
+# § 10.3's weight on A Technical Lead: half under No IP Protection (what a firm invents, its neighbors copy) and State
+# Intellectual Property (its research goes to the state's choice); te_pa_w_tech_value (te_pa_goals_values.txt) reads it
+# ---------------------------------------------------------------------------
+
+te_pa_w_tech_ip_half = 0.5
+
+# ---------------------------------------------------------------------------
+# The tab (container scope, a row): the laboratory's yields as its hover shows them
+# ---------------------------------------------------------------------------
+
+te_pa_row_lab_research = {
+	value = 0
+	if = {
+		limit = { has_variable = te_pa_r_lab }
+		value = var:te_pa_r_lab
+		divide = 100
+		multiply = te_pa_gen_research_lab_extra
+	}
+}
+te_pa_row_lab_tp = {
+	value = 0
+	if = {
+		limit = { has_variable = te_pa_r_lab_tp }
+		value = var:te_pa_r_lab_tp
+	}
+}

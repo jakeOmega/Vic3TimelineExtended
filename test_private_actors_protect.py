@@ -1,0 +1,669 @@
+"""Private Actors, pulled abroad (docs/systems/mod_systems/private_actors.md § Pulled Abroad; plan Task 10).
+
+What is pinned here:
+
+- kind protection (5) is on the frame with every piece (test_private_actors_moves.KindTest walks them all) and its
+  declaring verb is first in Security of Its Assets Abroad's list, campaign money abroad after the bribe;
+- the ladder's rungs follow § 7.5's Boldness thresholds (30, 55, 75), its draw weights the lower rungs more (a Python
+  replay of the top-down draw gives each rung its weight's share), and only Forbid opens it: a refused petition of any
+  other kind (Task 5b's law among them) never climbs, though its Grievance feeds Boldness;
+- the defiance's authority modifier is a positive country_authority_cost_add, comes off when the defiant concession
+  ends (te_pa_pr_on_close, from Task 9's close) and with the rule (the teardown), and its refresh is the quarter's;
+- campaign money abroad spends only through te_pa_spend_funds, never through Task 5a's te_pa_campaign_spend, and its
+  lines are always secret until exposed, the host's counterintelligence rolling on it;
+- the money of a compensation moves once (treasury, pool, the firm's claim);
+- a pledged concession's loss (driven out, expelled, nationalized) opens the redress before Task 9 closes it, and the
+  redress presses vanilla's own play types, with its self-check;
+- § 12.2: every effect on another country (relations, Involvement, infamy, plays, claims, momentum and patronage)
+  sits in an effect that writes a ledger line, or inside a custom_tooltip, or is named below with its reason (rule
+  1); a move abroad is marked on the host, the protector and the interested allies and rivals, and the alert reads
+  the mark (rule 3); a play, an incident and an expulsion say who pressed for them (rule 5);
+- the ledger's codes sit in Task 10's block, 140-159, each with its tier in the AI probe's table, and each self-check
+  has its play-test row;
+- review D's fixes (ReviewDTest): Enforce waits out the immunity, the redress reads acting first, presses only a play
+  that can open and counts it kept once seen, targets the taker, joins a second loss; one protector request a
+  candidate; the AI compensates from its treasury.
+
+Run: .venv/bin/python -m pytest test_private_actors_protect.py -q
+"""
+
+import json
+import re
+import unittest
+from fractions import Fraction
+from pathlib import Path
+
+from paradox_file_parser import ParadoxFileParser
+
+ROOT = Path(__file__).resolve().parent
+EFFECTS = "common/scripted_effects/te_pa_protect_effects.txt"
+TRIGGERS = "common/scripted_triggers/te_pa_protect_triggers.txt"
+VALUES = "common/script_values/te_pa_protect_values.txt"
+ABROAD = "common/scripted_effects/te_pa_abroad_effects.txt"
+EVENTS = "events/te_pa_abroad_events.txt"
+MODIFIERS = "common/static_modifiers/te_pa_modifiers.txt"
+PLAYTEST = "docs/testing/private-actors-playtest.md"
+
+# The effects that change another country, or a country's standing with another (§ 12.2 rules 1 and 2).
+FOREIGN = {"change_relations", "create_incident", "create_diplomatic_play", "change_infamy", "add_involvement",
+           "add_momentum", "add_claim", "te_pa_gen_pat_add", "set_state_owner", "annex", "create_diplomatic_pact",
+           "create_bidirectional_truce", "create_unidirectional_truce"}
+# The one ledger writer (plan § Storage).
+LEDGER = "te_pa_ledger_add"
+# Effects with a foreign effect that write no line of their own, each with where the player sees it.
+ALLOWED = {
+    # Task 9: the Involvement a concession builds each quarter; its opening line (120) names the firm, the Abroad
+    # row shows what it has added (te_pa_ab_inv), and a flag it passed under has its line (148)
+    "te_pa_cn_involve": "quarterly Involvement, shown on the Abroad row",
+}
+
+
+def text(rel) -> str:
+    return (ROOT / rel).read_text(encoding="utf-8-sig")
+
+
+def parse(rel) -> dict:
+    p = ParadoxFileParser()
+    return p.parse_object(p.tokenize("{" + text(rel) + "}"))[0]
+
+
+def items(node):
+    for part in node if isinstance(node, list) else [node]:
+        if isinstance(part, dict):
+            for key, (_op, value) in part.items():
+                yield key, value
+
+
+def walk(node):
+    for key, value in items(node):
+        yield key, value
+        if isinstance(value, (dict, list)):
+            yield from walk(value)
+
+
+def te_pa(folder: str, generated: bool = True) -> dict:
+    out = {}
+    for path in sorted((ROOT / folder).glob("te_pa_*.txt")):
+        if not generated and path.name.startswith("te_pa_gen_"):
+            continue
+        out.update(parse(path.relative_to(ROOT)))
+    return out
+
+
+def block(rel: str, name: str) -> str:
+    source = text(rel)
+    m = re.search(r"^" + re.escape(name) + r"\s*=\s*\{", source, re.M)
+    assert m, name
+    depth, i = 0, m.end() - 1
+    while True:
+        if source[i] == "{":
+            depth += 1
+        elif source[i] == "}":
+            depth -= 1
+            if depth == 0:
+                return source[m.start():i + 1]
+        i += 1
+
+
+def callers(effects: dict, name: str) -> set:
+    return {top for top, (_op, body) in effects.items() if any(k == name for k, _ in walk(body))}
+
+
+class KindTest(unittest.TestCase):
+    def test_protection_is_kind_5_on_the_frame(self):
+        self.assertRegex(text("common/script_values/te_pa_moves_values.txt"), r"(?m)^te_pa_move_code_protection = 5$")
+        end = block("common/scripted_effects/te_pa_moves_effects.txt", "te_pa_move_end")
+        self.assertRegex(end, r"var:te_pa_move_kind \?= 5 \}\s*te_pa_move_close = \{ KIND = protection "
+                              r"EVENT = te_pa\.140 \}")
+        first = next(items(parse(TRIGGERS)["te_pa_can_declare_protection"][1]))
+        self.assertEqual(first, ("te_pa_move_open", "yes"))
+
+    def test_first_in_the_abroad_list_and_money_after_the_bribe(self):
+        lst = block(ABROAD, "te_pa_act_abroad")
+        order = [lst.index(k) for k in ("te_pa_can_declare_protection", "te_pa_can_hire_force", "te_pa_can_bribe",
+                                         "te_pa_can_cm_abroad")]
+        self.assertEqual(order, sorted(order))
+
+    def test_it_asks_at_trouble_60_or_a_declared_expulsion(self):
+        values = parse(VALUES)
+        self.assertEqual(values["te_pa_pr_trouble_line"][1], "60")
+        asks = block(TRIGGERS, "te_pa_pr_slot_asks")
+        self.assertIn("var:te_pa_c$N$_expel ?= 1", asks)
+        self.assertIn("var:te_pa_c$N$_trouble >= te_pa_pr_trouble_line", asks)
+
+    def test_its_group_and_favored_weigh_and_relief_goes_first(self):
+        rank = block(VALUES, "te_pa_pr_rank_value")
+        self.assertIn("var:te_pa_ig_gov ?= 1", rank)
+        self.assertIn("var:te_pa_posture ?= 1", rank)
+        self.assertIn("max = te_pa_pr_rank_cap", rank)
+        cap = int(parse(VALUES)["te_pa_pr_rank_cap"][1])
+        self.assertLess(cap, int(parse("common/script_values/te_pa_relief_values.txt")["te_pa_relief_rank_base"][1]))
+        self.assertIn("te_pa_move_nom_rank value = te_pa_pr_rank_value", block(EFFECTS, "te_pa_do_declare_protection"))
+
+    def test_the_end_event(self):
+        event = block(EVENTS, "te_pa.140")
+        self.assertIn("te_pa_on = yes", event)
+        self.assertIn("save_scope_as = te_pa_home", event)
+        # a Favored firm's left to its countdown on the frontier: the default's tooltip says what follows
+        self.assertIn("te_pa_pr_default_colony_tt", event)
+
+    def test_the_ai_answer_weighs_the_specs_terms(self):
+        lean = block(VALUES, "te_pa_ai_lean_protection")
+        for term in ("te_pa_ai_pr_strength_term", "te_pa_ai_pr_infamy_term", "te_pa_ai_pr_pact_term",
+                     "te_pa_ai_pr_ruler_term", "te_pa_ai_pr_ig_term"):
+            self.assertIn(term, lean)
+        why = block(VALUES, "te_pa_ai_why_protection")
+        self.assertEqual(set(re.findall(r"value = (\d+)", why)), {"11", "12", "13", "14", "15"})
+        reasons = text("common/customizable_localization/te_pa_custom_loc.txt")
+        for code in range(11, 16):
+            self.assertIn(f"localization_key = te_pa_why_{code}", reasons)
+
+
+class AnswersTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.effects = te_pa("common/scripted_effects")
+
+    def test_back_commits_involvement_and_the_guarantee_or_colonization_rights(self):
+        back = block(EFFECTS, "te_pa_pr_back")
+        self.assertIn("te_pa_pr_back_involve = yes", back)
+        self.assertIn("add_claim = scope:te_pa_home", back)
+        self.assertIn("scope:te_pa_home = { te_pa_pr_col_rights = yes }", back)
+        self.assertIn("te_pa_c$N$_pledge value = te_pa_pr_pledge_until", back)
+        self.assertIn("value = te_pa_pr_guard_relations", back)
+        self.assertIn("value = te_pa_pr_back_inv", block(EFFECTS, "te_pa_pr_back_involve"))
+        values = parse(VALUES)
+        self.assertEqual(values["te_pa_pr_guard_cut"][1], "30")
+        self.assertEqual(values["te_pa_pr_guard_relations"][1], "-20")
+        self.assertEqual(values["te_pa_pr_pledge_years"][1], "10")
+        # the guarantee holds Trouble down while the pledge holds, as a term of Task 9's Trouble
+        trouble = block("common/script_values/te_pa_abroad_values.txt", "te_pa_cn_trouble_value")
+        self.assertIn("VAR = te_pa_cn_w_pledge } } subtract = te_pa_pr_guard_cut", trouble)
+
+    def test_back_on_the_frontier_takes_vanillas_colonization_rights(self):
+        # the pact a won native uprising leaves (the second country grants it to the first, so the home creates it)
+        # and the truce its requirement_to_maintain reads, both ways, for the pledge's ten years
+        rights = block(EFFECTS, "te_pa_pr_col_rights")
+        self.assertIn("create_diplomatic_pact = { country = scope:te_pa_pr_cr_host type = colonization_rights }", rights)
+        truce = re.search(r"create_bidirectional_truce = \{ country = scope:te_pa_pr_cr_host months = (\d+) \}", rights)
+        self.assertTrue(truce)
+        self.assertEqual(int(truce.group(1)), int(parse(VALUES)["te_pa_pr_pledge_years"][1]) * 12)
+        self.assertLess(rights.index("create_bidirectional_truce"), rights.index("create_diplomatic_pact"))
+        for guard in ("is_country_type = decentralized", "NOT = { has_war_with = scope:te_pa_pr_cr_host }",
+                      "NOT = { has_diplomatic_pact = { who = scope:te_pa_pr_cr_host type = colonization_rights } }"):
+            self.assertIn(guard, rights)
+        vanilla = json.loads((ROOT / "vanilla_parsed/common/diplomatic_actions.json").read_text(encoding="utf-8"))
+        self.assertIn('"is_colonization_rights": ["=", "yes"]', json.dumps(vanilla["colonization_rights"]))
+        self.assertIn("has_truce_with", json.dumps(vanilla["colonization_rights"]))
+        # the trading post's doubled growth is the fallback: only while the home holds no rights over the host
+        post = block("common/script_values/te_pa_abroad_values.txt", "te_pa_cn_post_mult")
+        self.assertIn("multiply = te_pa_pr_back_post_mult", post)
+        write = block(ABROAD, "te_pa_cn_post_write")
+        self.assertIn("te_pa_st_post_back", write)
+        self.assertRegex(write, r"VAR = te_pa_c\$N\$_back \} \}\s*trigger_if = \{\s*limit = \{ exists = "
+                                r"scope:te_pa_cn_post_host \}\s*NOT = \{ scope:te_pa_home = \{ has_diplomatic_pact = "
+                                r"\{ who = scope:te_pa_cn_post_host type = colonization_rights \} \} \}")
+
+    def test_forbid_costs_the_firm_and_opens_the_ladder(self):
+        refuse = block(EFFECTS, "te_pa_answer_protection_refuse")
+        self.assertIn("te_pa_conn value = te_pa_conn_after_forbid", refuse)
+        self.assertEqual(parse(VALUES)["te_pa_pr_forbid_conn"][1], "30")
+        forbid = block(EFFECTS, "te_pa_pr_forbid_do")
+        self.assertIn("name = te_pa_sa_backers", forbid)
+        self.assertIn("value = te_pa_pr_forbid_relations", forbid)
+        # Grievance +1 is the frame's, the one ruling against the firm
+        self.assertNotIn("te_pa_griev", refuse)
+
+    def test_only_forbid_climbs(self):
+        self.assertEqual(callers(self.effects, "te_pa_ld_climb"), {"te_pa_pr_forbid"})
+        # te_pa_pr_forbid runs through te_pa_pr_on_slot = { DO = forbid }, which only Forbid's effect passes
+        dispatched = {top for top, (_op, body) in self.effects.items()
+                      for k, v in walk(body) if k == "te_pa_pr_on_slot" and dict(items(v)).get("DO") == "forbid"}
+        self.assertEqual(dispatched, {"te_pa_pr_forbid_do"})
+        self.assertEqual(callers(self.effects, "te_pa_pr_forbid_do"), {"te_pa_answer_protection_refuse"})
+        # the refusal of a law petition gives Grievance and nothing more
+        self.assertNotIn("te_pa_ld_", block("common/scripted_effects/te_pa_politics_effects.txt",
+                                            "te_pa_answer_law_refuse"))
+
+    def test_the_involvement_built_is_taken_back(self):
+        back = block(EFFECTS, "te_pa_pr_take_back")
+        self.assertIn("multiply = -1", back)
+        self.assertIn("te_pa_debug_invb_arm", back)
+        for rung in ("te_pa_ld_comply", "te_pa_ld_quiet"):
+            self.assertIn("te_pa_pr_take_back = { N = $N$ }", block(EFFECTS, rung))
+
+
+class LadderTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.values = parse(VALUES)
+
+    def test_the_thresholds_are_the_specs(self):
+        self.assertEqual([self.values[k][1] for k in ("te_pa_ld_quiet_line", "te_pa_ld_defy_line",
+                                                      "te_pa_ld_protector_line")], ["30", "55", "75"])
+
+    def test_each_rung_needs_its_boldness(self):
+        climb = block(EFFECTS, "te_pa_ld_climb")
+        self.assertRegex(climb, r"var:te_pa_ld_bold >= te_pa_ld_protector_line\s*exists = scope:te_pa_pp_cand")
+        self.assertRegex(climb, r"var:te_pa_ld_rung \?= 1\s*var:te_pa_ld_bold >= te_pa_ld_defy_line")
+        self.assertRegex(climb, r"var:te_pa_ld_rung \?= 1\s*var:te_pa_ld_bold >= te_pa_ld_quiet_line")
+        # the draw runs top down, each rung once the higher has not been drawn
+        order = [climb.index(f"chance = te_pa_ld_p_{r}") for r in ("protector", "defy", "quiet")]
+        self.assertEqual(order, sorted(order))
+        self.assertRegex(climb, r"else = \{\s*te_pa_ld_comply")
+
+    def test_the_draw_weights_the_lower_rungs(self):
+        w = {r: Fraction(self.values[f"te_pa_ld_w_{r}"][1]) for r in ("comply", "quiet", "defy", "protector")}
+        self.assertGreater(w["comply"], w["quiet"])
+        self.assertGreater(w["quiet"], w["defy"])
+        self.assertGreater(w["defy"], w["protector"])
+        # the top-down draw's chances, as te_pa_ld_p_* compute them
+        p_prot = w["protector"] / (w["comply"] + w["quiet"] + w["defy"] + w["protector"])
+        p_defy = w["defy"] / (w["comply"] + w["quiet"] + w["defy"])
+        p_quiet = w["quiet"] / (w["comply"] + w["quiet"])
+        # a firm allowed every rung lands on each at its weight's share
+        total = sum(w.values())
+        reached = 1 - p_prot
+        got = {"protector": p_prot, "defy": reached * p_defy}
+        reached *= 1 - p_defy
+        got["quiet"] = reached * p_quiet
+        got["comply"] = reached * (1 - p_quiet)
+        for rung in w:
+            self.assertEqual(got[rung], w[rung] / total, rung)
+        for name, rungs in (("te_pa_ld_p_protector", ("comply", "quiet", "defy", "protector")),
+                            ("te_pa_ld_p_defy", ("comply", "quiet", "defy")), ("te_pa_ld_p_quiet", ("comply", "quiet"))):
+            body = block(VALUES, name)
+            for r in rungs:
+                self.assertIn(f"te_pa_ld_w_{r}", body)
+            self.assertIn("multiply = 100", body)
+
+    def test_one_boldness_with_the_specs_terms(self):
+        bold = block(VALUES, "te_pa_ladder_bold_value")
+        for term in ("te_pa_ld_base_value", "te_pa_ld_strength_value", "subtract = te_pa_ld_attach_value",
+                     "subtract = te_pa_ld_reach_value", "min = 0", "max = 100"):
+            self.assertIn(term, bold)
+        self.assertIn("navy_size", block(VALUES, "te_pa_ld_reach_value"))
+        self.assertIn("gold_reserves", block(VALUES, "te_pa_ld_funds_value"))
+        self.assertIn("te_pa_v_attach", block(VALUES, "te_pa_ld_attach_value"))
+        # Task 8's Boldness reads the same figure, and the swing is in it
+        self.assertIn("value = te_pa_ladder_bold_value",
+                      block("common/script_values/te_pa_relief_values.txt", "te_pa_boldness_value"))
+        self.assertIn("te_pa_v_bold", block(VALUES, "te_pa_ld_base_value"))
+        # the firm's detail shows it
+        self.assertIn("te_pa_r_ladder_bold", text("gui/te_pa_widgets.gui") + text(
+            "localization/english/te_miscellaneous_l_english.yml"))
+
+    def test_a_declined_protector_falls_back_down(self):
+        self.assertIn("te_pa_ld_fallback = { N = $N$ }", block(EFFECTS, "te_pa_pp_declined"))
+        seek = block(EFFECTS, "te_pa_ld_seek")
+        self.assertIn("trigger_event = { id = te_pa.141 popup = yes }", seek)
+        self.assertIn("te_pa_pp_ai_decide = yes", seek)
+
+
+class DefianceTest(unittest.TestCase):
+    def test_the_modifier_is_a_positive_authority_cost(self):
+        body = dict(items(parse(MODIFIERS)["te_pa_pr_defiance"][1]))
+        self.assertGreater(float(body["country_authority_cost_add"]), 0)
+        self.assertNotIn("country_authority_add", body)
+
+    def test_it_lasts_while_the_defiant_concession_stands(self):
+        refresh = block(EFFECTS, "te_pa_pr_country_refresh")
+        self.assertLess(refresh.index("remove_modifier = te_pa_pr_defiance"),
+                        refresh.index("add_modifier = { name = te_pa_pr_defiance }"))
+        self.assertIn("te_pa_pr_country_defied = yes", refresh)
+        self.assertIn("te_pa_pr_quarter = yes", block("common/scripted_effects/te_pa_core_effects.txt",
+                                                       "te_pa_quarter"))
+        # it ends with the concession: Task 9's close calls the hook, which takes it off once none defies
+        self.assertIn("te_pa_pr_on_close = { N = $N$ }", block(ABROAD, "te_pa_cn_close"))
+        self.assertIn("te_pa_pr_defiance_check = yes", block(EFFECTS, "te_pa_pr_on_close"))
+        self.assertIn("remove_modifier = te_pa_pr_defiance", block(EFFECTS, "te_pa_pr_defiance_check"))
+        # a defiance counts only while its concession stands
+        self.assertIn("te_pa_pr_slot_on", block(TRIGGERS, "te_pa_pr_defying"))
+
+    def test_the_teardown_takes_the_four(self):
+        teardown = block(EFFECTS, "te_pa_protect_teardown")
+        for name in ("te_pa_pr_defiance", "te_pa_pr_broken_word", "te_pa_pr_reversal", "te_pa_pr_redress_infamy"):
+            self.assertIn(f"remove_modifier = {name}", teardown)
+        self.assertIn("te_pa_protect_teardown = yes", block("common/scripted_effects/te_pa_core_effects.txt",
+                                                             "te_pa_teardown"))
+
+    def test_enforcing_is_a_suit_on_the_case_clock(self):
+        begin = block(EFFECTS, "te_pa_pr_enforce_begin")
+        self.assertIn("te_pa_case_end value = te_pa_case_end_value", begin)
+        self.assertIn("te_pa_case_defy value = 1", begin)
+        monthly = block("common/scripted_effects/te_pa_actions_effects.txt", "te_pa_case_monthly")
+        self.assertRegex(monthly, r"var:te_pa_case_defy \?= 1\s*\}\s*te_pa_pr_defy_verdict = yes")
+        verdict = block(EFFECTS, "te_pa_pr_defy_verdict")
+        self.assertLess(verdict.index("remove_variable = te_pa_case_end"), verdict.index("random"))
+        self.assertIn("te_pa_holdings_scale = { KEEP = te_pa_pr_enforce_keep }", verdict)
+        sguis = text("common/scripted_guis/te_pa_sguis.txt")
+        self.assertIn("te_pa_sa_enforce_sgui = {", sguis)
+
+
+class CampaignAbroadTest(unittest.TestCase):
+    def test_it_spends_only_through_the_one_spender(self):
+        body = block(EFFECTS, "te_pa_do_cm_abroad")
+        self.assertIn("te_pa_spend_funds = { AMOUNT = te_pa_pr_cm_cost_value }", body)
+        keys = {k for _n, (_op, b) in parse(EFFECTS).items() for k, _ in walk(b)}
+        self.assertNotIn("te_pa_campaign_spend", keys)
+        # the one write of te_pa_funds in this file is Compensate's credit (SpendTest's allowed list)
+        writes = re.findall(r"name = te_pa_funds value = (\w+)", text(EFFECTS))
+        self.assertEqual(writes, ["te_pa_funds_after_comp"])
+
+    def test_it_is_always_secret(self):
+        spent = block(EFFECTS, "te_pa_pr_cm_spent")
+        self.assertIn("te_pa_pr_cm_log = { N = $N$ VERB = 153 KNOWN = 0 }", spent)
+        self.assertIn("VERB = 158 KNOWN = 0", spent)
+        self.assertEqual(re.findall(r"VERB = 153 KNOWN = (\d)", text(EFFECTS)), ["0"])
+        roll = block(EFFECTS, "te_pa_pr_cm_roll")
+        self.assertIn("chance = te_pa_pr_expose_value", roll)
+        self.assertIn("te_pa_spy_expose_value", block(VALUES, "te_pa_pr_expose_value"))
+        exposed = block(EFFECTS, "te_pa_pr_cm_exposed")
+        for part in ("te_pa_exposure_costs = yes", "value = te_pa_pr_cm_relations", "te_pa_pr_reveal = { VERB = 153 }",
+                     "te_pa_c$N$_cm_x value = te_pa_pr_cm_until"):
+            self.assertIn(part, exposed)
+
+    def test_it_needs_boldness_30_and_a_state_that_stood_aside_or_was_not_asked(self):
+        self.assertEqual(parse(VALUES)["te_pa_pr_cm_bold"][1], "30")
+        self.assertIn("te_pa_ladder_bold_value >= te_pa_pr_cm_bold", block(TRIGGERS, "te_pa_can_cm_abroad"))
+        ok = block(TRIGGERS, "te_pa_pr_cm_slot_ok")
+        self.assertIn("NOT = { var:te_pa_c$N$_answer ?= 1 }", ok)
+        self.assertIn("NOT = { var:te_pa_c$N$_answer ?= -1 }", ok)
+        self.assertIn("te_pa_private_ownership_ended = yes", ok)
+
+    def test_an_exposure_raises_trouble_and_halves_an_expulsions_cost(self):
+        trouble = block("common/script_values/te_pa_abroad_values.txt", "te_pa_cn_trouble_value")
+        self.assertIn("VAR = te_pa_cn_w_cm_x } } add = te_pa_pr_cm_trouble", trouble)
+        self.assertEqual(parse(VALUES)["te_pa_pr_cm_trouble"][1], "20")
+        # staged at the expulsion's end, which the expulsion and te_pa.120's tooltip both read
+        self.assertIn("te_pa_ex_ev_rel value = te_pa_pr_ex_relations_value", block(ABROAD, "te_pa_ex_end"))
+        self.assertIn("value = te_pa_ex_ev_rel_value", block(ABROAD, "te_pa_ex_expel"))
+
+
+class MoneyAndRedressTest(unittest.TestCase):
+    def test_a_compensation_moves_money_once(self):
+        credit = block(EFFECTS, "te_pa_pp_comp_credit")
+        self.assertIn("add_treasury = te_pa_pp_comp_treasury", credit)
+        self.assertIn("add_investment_pool = var:te_pa_pp_comp_amt", credit)
+        self.assertEqual(credit.count("te_pa_funds value"), 1)
+        self.assertIn("subtract = var:te_pa_pp_comp_amt", block(VALUES, "te_pa_pp_comp_treasury"))
+
+    def test_a_pledged_concession_lost_opens_the_redress_before_it_closes(self):
+        abroad = text(ABROAD)
+        for verb in ("124", "131", "133"):
+            for m in re.finditer(r"te_pa_cn_close = \{ N = (\S+) VERB = %s \}" % verb, abroad):
+                before = abroad[max(0, m.start() - 200):m.start()]
+                self.assertIn("te_pa_pr_lost = { N = ", before, verb)
+
+    def test_the_redress_presses_vanillas_plays(self):
+        press = block(EFFECTS, "te_pa_rd_press")
+        for play in ("dp_make_protectorate", "dp_open_market", "dp_give_foreign_investment_rights"):
+            self.assertIn(f"type = {play}", press)
+        self.assertNotIn("initiator =", press)
+        self.assertIn("te_pa_debug_play_arm = yes", press)
+        self.assertIn("te_pa_pr_play_until", press)
+        self.assertIn("country_infamy_generation_mult", block(MODIFIERS, "te_pa_pr_redress_infamy"))
+        monthly = block(EFFECTS, "te_pa_rd_monthly")
+        self.assertLess(monthly.index("remove_variable = te_pa_rd_new"), monthly.index("trigger_event"))
+        self.assertIn("te_pa_rd_break = yes", monthly)
+
+
+class LegibilityTest(unittest.TestCase):
+    """§ 12.2 rule 1: no hidden switch. Every effect on another country sits in an effect that writes a ledger line, or
+    inside a custom_tooltip, or every effect that calls it does; the rest are named in ALLOWED with their reason."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.effects = {k: v for k, v in te_pa("common/scripted_effects", generated=False).items()
+                       if not k.startswith("te_pa_debug_")}
+        cls.generated = parse("common/scripted_effects/te_pa_gen_effects.txt")
+        cls.all = {**cls.generated, **cls.effects}
+        cls._reach = {}
+
+    def calls(self, body, args=None):
+        """The te_pa effects a body calls, a $X$ name filled from the call's own arguments."""
+        out = set()
+        for key, value in walk(body):
+            name = key
+            if "$" in key and args:
+                for a, v in args.items():
+                    name = name.replace(f"${a}$", str(v))
+            if name in self.all:
+                call_args = dict(items(value)) if isinstance(value, (dict, list)) else {}
+                out.add((name, tuple(sorted((k, v) for k, v in call_args.items() if isinstance(v, str)))))
+        return out
+
+    def reaches_ledger(self, name, args=(), seen=None):
+        seen = set() if seen is None else seen
+        if (name, args) in seen:
+            return False
+        seen.add((name, args))
+        body = self.all[name][1]
+        if any(k == LEDGER for k, _ in walk(body)):
+            return True
+        return any(self.reaches_ledger(n, a, seen) for n, a in self.calls(body, dict(args)))
+
+    def foreign_outside_tooltips(self, body) -> list:
+        found = []
+
+        def visit(node, in_tt):
+            for key, value in items(node):
+                if key in FOREIGN and not in_tt:
+                    found.append(key)
+                if isinstance(value, (dict, list)):
+                    visit(value, in_tt or key == "custom_tooltip")
+
+        visit(body, False)
+        return found
+
+    def legible(self, name, seen=None) -> bool:
+        seen = set() if seen is None else seen
+        if name in seen:
+            return False
+        seen.add(name)
+        if self.reaches_ledger(name) or name in ALLOWED:
+            return True
+        up = {top for top, (_op, body) in self.effects.items()
+              if any(n == name for n, _a in self.calls(body, None))}
+        up |= {top for top, (_op, body) in self.effects.items()
+               for k, v in walk(body) if "$" in k and k.startswith("te_pa_")
+               and any(name == k.replace(f"${a}$", str(val)) for a, val in
+                       (dict(items(v)).items() if isinstance(v, (dict, list)) else []))}
+        return bool(up) and all(self.legible(u, seen) for u in up)
+
+    def test_every_effect_on_another_country_is_logged_or_tooltipped(self):
+        bad = []
+        for name, (_op, body) in sorted(self.effects.items()):
+            if self.foreign_outside_tooltips(body) and not self.legible(name):
+                bad.append((name, self.foreign_outside_tooltips(body)))
+        self.assertEqual(bad, [], "an effect on another country no ledger line or tooltip names (§ 12.2 rule 1)")
+
+    def test_the_test_sees_each_kind(self):
+        # it reads relations, Involvement, incidents, plays, claims, pacts, truces, momentum and patronage where the
+        # system has them
+        seen = {k for _n, (_op, body) in self.effects.items() for k, _ in walk(body) if k in FOREIGN}
+        self.assertLessEqual({"change_relations", "add_involvement", "create_incident", "create_diplomatic_play",
+                              "add_claim", "create_diplomatic_pact", "create_bidirectional_truce", "add_momentum",
+                              "te_pa_gen_pat_add"}, seen)
+
+    def test_allowed_names_still_hold_a_foreign_effect(self):
+        for name in ALLOWED:
+            self.assertTrue(self.foreign_outside_tooltips(self.effects[name][1]), name)
+
+    def test_event_options_and_scripted_guis(self):
+        for rel in [*(ROOT / "events").glob("te_pa_*.txt"), ROOT / "common/scripted_guis/te_pa_sguis.txt"]:
+            for name, (_op, body) in parse(rel.relative_to(ROOT)).items():
+                for key, value in walk(body):
+                    if key in ("option", "effect") and isinstance(value, (dict, list)):
+                        foreign = self.foreign_outside_tooltips(value)
+                        if foreign:
+                            reached = any(self.reaches_ledger(n, a) for n, a in self.calls(value))
+                            self.assertTrue(reached, (rel.name, name, foreign))
+
+
+class RuleThreeAndFiveTest(unittest.TestCase):
+    def test_a_move_abroad_is_marked_on_those_it_concerns(self):
+        mark = block(EFFECTS, "te_pa_fm_mark_all")
+        self.assertIn("scope:te_pa_fm_host ?= {", mark)
+        self.assertIn("scope:te_pa_fm_prot ?= { te_pa_fm_mark_one", mark)
+        self.assertIn("every_country = {", mark)
+        self.assertIn("has_strategic_region_interest_tier", mark)
+        for other in ("scope:te_pa_fm_home", "scope:te_pa_fm_host", "scope:te_pa_fm_third"):
+            self.assertIn(f"te_pa_fm_tied = {{ OTHER = {other} }}", mark)
+        tied = block(TRIGGERS, "te_pa_fm_tied")
+        self.assertIn("te_treaty_parties_have_military_ties", tied)
+        self.assertIn("type = rivalry", tied)
+        self.assertIn("te_pa_fm_mark_all = { KIND = 5 }", block(EFFECTS, "te_pa_pr_mark_declared"))
+        self.assertIn("te_pa_fm_mark_all = { KIND = 6 }", block(EFFECTS, "te_pa_pp_accept"))
+        alerts = parse("common/alert_types/te_pa_alerts.txt")
+        valid = dict(items(dict(items(alerts["te_pa_move_abroad"][1]))["valid"]))
+        self.assertEqual(valid, {"te_pa_on": "yes", "has_variable": "te_pa_fm_months"})
+        self.assertIn("te_pa_fm_monthly = yes", block(EFFECTS, "te_pa_pr_monthly"))
+        self.assertIn("te_pa_fm_clear = yes", block(EFFECTS, "te_pa_protect_teardown"))
+
+    def test_a_play_an_incident_and_an_expulsion_say_who_pressed(self):
+        self.assertIn("post_notification = te_pa_play_pressed", block(EFFECTS, "te_pa_rd_note"))
+        # once the play is seen (te_pa_rd_acted, then te_pa_rd_kept): a press that opened none says nothing
+        self.assertIn("te_pa_rd_note = yes", block(EFFECTS, "te_pa_rd_kept"))
+        self.assertIn("post_notification = te_pa_incident", block(ABROAD, "te_pa_cn_incident"))
+        notes = text("localization/english/te_notifications_l_english.yml")
+        expel = re.search(r"^ notification_te_pa_expel_declared_desc:0 \"(.*)\"$", notes, re.M).group(1)
+        self.assertIn("GetCustom('te_pa_ex_why_now')", expel)
+        self.assertIn("te_pa_note_firm", re.search(r"^ notification_te_pa_play_pressed_desc:0 \"(.*)\"$", notes,
+                                                   re.M).group(1))
+
+    def test_a_host_can_act_on_a_firm_whose_petition_it_sees(self):
+        # rule 6: the Abroad row says a petition is coming, and Expel (Task 9) and Inquire sit on the row
+        self.assertIn("te_pa_ab_pet", block(EFFECTS, "te_pa_pr_row_copy"))
+        self.assertIn("te_pa_pr_row_copy = { N = $N$ }", block(ABROAD, "te_pa_ab_row_make"))
+        gui = text("gui/te_pa_widgets.gui")
+        self.assertIn("te_pa_ab_inquire_button = {", gui)
+        self.assertIn("te_pa_ab_expel_button = {", gui)
+
+
+class TiesAndLedgerTest(unittest.TestCase):
+    def test_decolonizations_nationalization_makes_the_firm_petition(self):
+        for how in ("te_pa_cn_nationalize_close", "te_pa_cn_nationalize_trouble"):
+            self.assertIn("te_pa_pr_nat_petition = { N = $N$ }", block(ABROAD, how))
+        self.assertIn("te_pa_move_nominate = { KIND = protection }", block(EFFECTS, "te_pa_pr_nat_petition"))
+
+    def test_the_codes_sit_in_task_10s_block_with_their_lines_and_tiers(self):
+        codes = {int(c) for c in re.findall(r"VERB = (\d+)", text(EFFECTS))}
+        self.assertEqual(codes, set(range(140, 160)))
+        loc = text("common/customizable_localization/te_pa_custom_loc.txt")
+        probe = (ROOT / "scripts/generators/gen_ai_probe.py").read_text(encoding="utf-8")
+        for code in range(140, 160):
+            self.assertIn(f"localization_key = te_pa_ledger_verb_{code}", loc)
+            self.assertRegex(probe, r"\n    %d: \(\"" % code)
+
+    def test_every_self_check_has_its_row(self):
+        names = set(re.findall(r"TE_SELF_CHECK (?:OK|BROKEN) (\w+)", text(EFFECTS)))
+        self.assertEqual(names, {"colonization_rights_pact", "play_from_script", "involvement_taken_back"})
+        rows = text(PLAYTEST)
+        for name in names:
+            self.assertRegex(rows, r"\| `" + name + r"`")
+
+    def test_the_firm_cleared_and_the_teardown(self):
+        self.assertIn("te_pa_protect_clear = yes", block("common/scripted_effects/te_pa_core_effects.txt",
+                                                          "te_pa_clear_firm"))
+        slot = block(ABROAD, "te_pa_cn_slot_drop")
+        for var in ("answer", "pledge", "back", "quiet", "defy", "seek", "flag", "cm", "cm_s", "cm_x", "cm_ig",
+                    "inq"):
+            self.assertIn(f"VAR = te_pa_c$N$_{var} }}", slot)
+
+
+class ReviewDTest(unittest.TestCase):
+    """The fixes of review D to Task 10's chain, each pinned where it lives."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.fx = text(EFFECTS)
+        cls.tr = text(TRIGGERS)
+        cls.misc = text("localization/english/te_miscellaneous_l_english.yml")
+
+    # Ruling 2: Enforce the Order reads the ten years a lost case gives the firm.
+    def test_enforce_waits_out_the_immunity(self):
+        row = block(TRIGGERS, "te_pa_sa_can_enforce_row")
+        self.assertIn("te_pa_wait_over = { VAR = te_pa_suit_immune_until }", row)
+        self.assertIn("text = te_pa_sa_not_immune_tt", row)
+        self.assertIn("te_pa_suit_immune_until value = te_pa_case_bar_value", block(EFFECTS, "te_pa_pr_defy_verdict"))
+
+    # Ruling 4: an AI home at war with the host keeps its word.
+    def test_acting_is_read_before_a_new_redress_decides(self):
+        monthly = block(EFFECTS, "te_pa_rd_monthly")
+        self.assertLess(monthly.index("te_pa_rd_acted = yes"), monthly.index("has_variable = te_pa_rd_new"))
+        self.assertLess(monthly.index("te_pa_rd_acted = yes"), monthly.index("te_pa_rd_ai_presses = no"))
+
+    # Ruling 5: a press that opens no play is no pledge kept.
+    def test_a_press_needs_a_play_that_can_open_and_is_seen(self):
+        can = block(TRIGGERS, "te_pa_rd_can_press")
+        self.assertEqual(can.count("is_diplomatic_play_committed_participant = no"), 2)
+        self.assertIn("NOT = { has_war_with = scope:te_pa_rd_host_now }", can)
+        press = block(EFFECTS, "te_pa_rd_press")
+        self.assertLess(press.index("te_pa_rd_can_press = yes"), press.index("create_diplomatic_play"))
+        self.assertIn("te_pa_rd_pressed value = te_history_month_index", press)
+        # the word is kept only when te_pa_rd_acted sees the play; the press itself writes no line, clears nothing
+        for gone in ("te_pa_rd_line", "te_pa_rd_note", "te_pa_rd_clear"):
+            self.assertNotIn(gone, press)
+        monthly = block(EFFECTS, "te_pa_rd_monthly")
+        self.assertRegex(monthly, r"var:te_pa_rd_pressed < te_history_month_index\s*\}\s*te_pa_rd_press_failed = yes")
+        failed = block(EFFECTS, "te_pa_rd_press_failed")
+        self.assertIn("te_pa_drop = { VAR = te_pa_pr_play_until }", failed)
+        # an AI home that would press waits until it can
+        self.assertRegex(monthly, r"var:te_pa_rd_ai_wait \?= 1\s*te_pa_rd_can_press = yes")
+        # the player's option is greyed with its reasons while either side is committed
+        option = block(EVENTS, "te_pa.143").split("option = {")[1]
+        for part in ("text = te_pa_rd_free_tt", "text = te_pa_rd_host_free_tt", "show_as_unavailable = { always = yes }",
+                     "highlighted_option = yes"):
+            self.assertIn(part, option)
+
+    # Ruling 7: the redress goes against the country that took the concession, saved at the loss.
+    def test_the_redress_targets_the_taker(self):
+        lost = block(EFFECTS, "te_pa_pr_lost")
+        self.assertIn("$CAUSE$ = { save_scope_as = te_pa_rd_host_new }", lost)
+        self.assertNotIn("owner = { save_scope_as = te_pa_rd_host_new }", lost)
+        abroad = text(ABROAD)
+        calls = re.findall(r"te_pa_pr_lost = \{ N = \S+ CAUSE = (\S+) \}", abroad)
+        self.assertEqual(len(calls), len(re.findall(r"te_pa_pr_lost = \{", abroad)))
+        self.assertEqual(set(calls), {"scope:te_pa_home", "scope:te_pa_ex_host_now", "scope:te_pa_cn_nat_host"})
+
+    # Ruling 8: one protector request at a time per candidate, and no mark stranded.
+    def test_one_request_a_candidate_and_its_mark_cleared(self):
+        self.assertIn("NOT = { has_variable = te_pa_pq_firm }", block(TRIGGERS, "te_pa_pp_can_protect"))
+        drop = block(EFFECTS, "te_pa_pq_drop_seek")
+        for n in (1, 2):
+            self.assertIn(f"te_pa_drop = {{ VAR = te_pa_c{n}_seek }}", drop)
+        teardown = block(EFFECTS, "te_pa_protect_teardown")
+        self.assertLess(teardown.index("te_pa_pq_drop_seek = yes"), teardown.index("te_pa_pq_clear = yes"))
+        decline = block(EFFECTS, "te_pa_pp_decline")
+        self.assertLess(decline.index("te_pa_pq_drop_seek = yes"), decline.index("te_pa_pq_clear = yes"))
+
+    # Ruling 9: a second pledged loss joins the redress under way.
+    def test_a_second_loss_joins_the_redress(self):
+        opening = block(EFFECTS, "te_pa_rd_open")
+        # one under way (the else of its "none runs" branch) counts the new loss
+        self.assertLess(opening.index("else = {"), opening.index("change_variable = { name = te_pa_rd_count add = 1 }"))
+        self.assertIn("set_variable = { name = te_pa_rd_count value = 1 }", opening.split("else = {")[0])
+        self.assertEqual(block(EFFECTS, "te_pa_rd_line").count("te_pa_rd_line_size = yes"), 2)
+        self.assertIn("name = te_pa_l_size value = var:te_pa_rd_count", block(EFFECTS, "te_pa_rd_line_size"))
+        for code in (151, 152):
+            line = re.search(r"^ te_pa_ledger_verb_%d:0 \"(.*)\"$" % code, self.misc, re.M).group(1)
+            self.assertIn("'te_pa_ledger_rd_more'", line)
+        self.assertIn("te_pa_drop = { VAR = te_pa_rd_count }", block(EFFECTS, "te_pa_rd_clear"))
+
+    # Ruling 12: the AI's Compensate pays only what it holds; Reverse on the frontier names colonization rights.
+    def test_the_ai_compensates_from_its_treasury(self):
+        answer = block(EFFECTS, "te_pa_pp_ai_answer")
+        self.assertRegex(answer, r"scaled_debt < te_pa_pp_ai_debt_line\s*gold_reserves >= "
+                                 r"scope:te_pa_pp_ev_firm.var:te_pa_pp_ai_quote")
+        self.assertIn("te_pa_pp_ai_quote value = te_pa_pp_comp_value", answer)
+        reverse = block(EVENTS, "te_pa.142")
+        self.assertIn("text = te_pa.142.a.tt_frontier", reverse)
+        frontier = re.search(r'^ te_pa\.142\.a\.tt_frontier:0 "(.*)"$',
+                             text("localization/english/te_events_l_english.yml"), re.M).group(1)
+        self.assertNotIn("guarantee", frontier)
+        self.assertIn("colonization rights", frontier)
+
+
+if __name__ == "__main__":
+    unittest.main()

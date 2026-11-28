@@ -1,0 +1,187 @@
+﻿# Private Actors, the self-checks' values (te_pa_debug_effects.txt; docs/testing/private-actors-playtest.md).
+
+# Firms a sample holds before its verdict.
+te_pa_sc_sample = 20
+
+# ledger_size: how far the entry's size may sit from the share it was saved from.
+te_pa_sc_size_tolerance = 0.001
+
+# Any scope: the gap between the two globals te_pa_debug_ledger_size sets, whichever is larger.
+te_pa_sc_size_gap = {
+	value = 0
+	if = {
+		limit = {
+			has_global_variable = te_pa_sc_size_got
+			has_global_variable = te_pa_sc_size_want
+		}
+		value = global_var:te_pa_sc_size_got
+		subtract = global_var:te_pa_sc_size_want
+		if = { limit = { global_var:te_pa_sc_size_got < global_var:te_pa_sc_size_want } multiply = -1 }
+	}
+}
+
+# cartel_rents (probe 2): the smallest cut worth reading (a cartel at strength 5 cuts 1%), how far a reading may sit
+# from the cut, and the reads (te_pa_debug_rents_arm / _read).
+te_pa_sc_rents_min = -0.01
+te_pa_sc_rents_tolerance = 0.002
+
+# Company scope. The cut the firm's cartel asks of each of its building types: minus te_pa_gen_cartel_cut times its
+# multiplier.
+te_pa_sc_rents_want_value = {
+	value = 0
+	if = {
+		limit = { has_variable = te_pa_cartel_mult }
+		value = var:te_pa_cartel_mult
+		multiply = te_pa_gen_cartel_cut
+		multiply = -1
+	}
+}
+
+# Any scope. Months since cartel_rents was armed.
+te_pa_sc_rents_age = {
+	value = 0
+	if = {
+		limit = { has_global_variable = te_pa_sc_rents_month }
+		value = te_history_month_index
+		subtract = global_var:te_pa_sc_rents_month
+	}
+}
+
+# Any scope. How far the country's and the seat's readings moved from the cut, either way (the gaps).
+te_pa_sc_rents_country_delta = {
+	value = 0
+	if = {
+		limit = {
+			has_global_variable = te_pa_sc_rents_c1
+			has_global_variable = te_pa_sc_rents_c0
+			has_global_variable = te_pa_sc_rents_want
+		}
+		value = global_var:te_pa_sc_rents_c1
+		subtract = global_var:te_pa_sc_rents_c0
+		subtract = global_var:te_pa_sc_rents_want
+	}
+}
+te_pa_sc_rents_seat_delta = {
+	value = 0
+	if = {
+		limit = {
+			has_global_variable = te_pa_sc_rents_s1
+			has_global_variable = te_pa_sc_rents_s0
+			has_global_variable = te_pa_sc_rents_want
+		}
+		value = global_var:te_pa_sc_rents_s1
+		subtract = global_var:te_pa_sc_rents_s0
+		subtract = global_var:te_pa_sc_rents_want
+	}
+}
+te_pa_sc_rents_country_gap = {
+	value = te_pa_sc_rents_country_delta
+	if = { limit = { te_pa_sc_rents_country_delta < 0 } multiply = -1 }
+}
+te_pa_sc_rents_seat_gap = {
+	value = te_pa_sc_rents_seat_delta
+	if = { limit = { te_pa_sc_rents_seat_delta < 0 } multiply = -1 }
+}
+
+# law_progress (Task 5a, probe 10), country scope: the enactment's phase and setbacks, as values.
+te_pa_sc_phase_value = { value = enactment_phase }
+te_pa_sc_setbacks_value = { value = enactment_setback_count }
+
+# ai_keeps_enactment (Task 5b, probe 13): the months after arming it is read (past an AI's review of its enactment),
+# and the months since it was armed (country scope).
+te_pa_sc_enact_months = 3
+te_pa_sc_enact_age = {
+	value = 0
+	if = {
+		limit = { has_global_variable = te_pa_sc_enact_month }
+		value = te_history_month_index
+		subtract = global_var:te_pa_sc_enact_month
+	}
+}
+
+# tariff_from_script (Task 5b, probe 14): how far the month's reading is from the level wanted, either way.
+te_pa_sc_tariff_gap = {
+	value = 0
+	if = {
+		limit = {
+			has_global_variable = te_pa_sc_tariff_later
+			has_global_variable = te_pa_sc_tariff_want
+		}
+		value = global_var:te_pa_sc_tariff_later
+		subtract = global_var:te_pa_sc_tariff_want
+		if = { limit = { global_var:te_pa_sc_tariff_later < global_var:te_pa_sc_tariff_want } multiply = -1 }
+	}
+}
+
+# momentum_from_pulse (Task 5a, probe 9): the least momentum the check reads, half the amount, and the rise read at once.
+te_pa_sc_mom_min = 0.005
+te_pa_sc_mom_half = {
+	value = 0
+	if = { limit = { has_global_variable = te_pa_sc_mom_want } value = global_var:te_pa_sc_mom_want }
+	multiply = 0.5
+}
+te_pa_sc_mom_now_gap = {
+	value = 0
+	if = {
+		limit = {
+			has_global_variable = te_pa_sc_mom_now
+			has_global_variable = te_pa_sc_mom_before
+		}
+		value = global_var:te_pa_sc_mom_now
+		subtract = global_var:te_pa_sc_mom_before
+	}
+}
+
+# state_throughput_reach (Task 6, probe 12): the least town multiplier worth reading (strength 10, +1% throughput),
+# the throughput a harsh town's strength asks (state scope, its te_pa_st_town_mult times te_pa_gen_town_throughput),
+# the months since arming, and how far each reading moved from what it should have (the gaps; the tolerance is
+# cartel_rents' te_pa_sc_rents_tolerance).
+te_pa_sc_tr_min_mult = 0.1
+te_pa_sc_tr_want_value = {
+	value = 0
+	if = {
+		limit = { has_variable = te_pa_st_town_mult }
+		value = var:te_pa_st_town_mult
+		multiply = te_pa_gen_town_throughput
+	}
+}
+te_pa_sc_tr_age = {
+	value = 0
+	if = {
+		limit = { has_global_variable = te_pa_sc_tr_month }
+		value = te_history_month_index
+		subtract = global_var:te_pa_sc_tr_month
+	}
+}
+te_pa_sc_tr_here_delta = {
+	value = 0
+	if = {
+		limit = {
+			has_global_variable = te_pa_sc_tr_h1
+			has_global_variable = te_pa_sc_tr_h0
+			has_global_variable = te_pa_sc_tr_want
+		}
+		value = global_var:te_pa_sc_tr_h1
+		subtract = global_var:te_pa_sc_tr_h0
+		subtract = global_var:te_pa_sc_tr_want
+	}
+}
+te_pa_sc_tr_here_gap = {
+	value = te_pa_sc_tr_here_delta
+	if = { limit = { te_pa_sc_tr_here_delta < 0 } multiply = -1 }
+}
+te_pa_sc_tr_other_delta = {
+	value = 0
+	if = {
+		limit = {
+			has_global_variable = te_pa_sc_tr_o1
+			has_global_variable = te_pa_sc_tr_o0
+		}
+		value = global_var:te_pa_sc_tr_o1
+		subtract = global_var:te_pa_sc_tr_o0
+	}
+}
+te_pa_sc_tr_other_gap = {
+	value = te_pa_sc_tr_other_delta
+	if = { limit = { te_pa_sc_tr_other_delta < 0 } multiply = -1 }
+}

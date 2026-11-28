@@ -1,0 +1,139 @@
+﻿# Private Actors, technology: the triggers (docs/systems/mod_systems/private_actors.md § Technology; spec §§ 10, 4.7;
+# plan Task 7). The effects are te_pa_tech_effects.txt's, the numbers te_pa_tech_values.txt's.
+
+# ---------------------------------------------------------------------------
+# The gate (§ 13, load)
+# ---------------------------------------------------------------------------
+
+# Company scope. A Technical Lead is worth scoring for the firm: it holds a laboratory, or its home country lacks a
+# technology of its sector that it can research (te_pa_g_tech_gap, te_pa_gen_assess). Every per-technology rule (the
+# research and theft ladders, the rival search) sits behind it, so a firm with neither pays for none of them.
+te_pa_tech_worth = {
+	OR = {
+		te_pa_v_lab > 0
+		te_pa_v_tech_gap > 0
+	}
+}
+
+# ---------------------------------------------------------------------------
+# The Intellectual Property laws (§ 10.3), country scope
+# ---------------------------------------------------------------------------
+
+# A laboratory gives no throughput edge: No IP Protection (what a firm invents, its neighbors copy), Creative Commons
+# and Open-Source Innovation.
+te_pa_ip_no_edge = {
+	OR = {
+		has_law = law_type:law_no_ip_protection
+		has_law = law_type:law_creative_commons
+		has_law = law_type:law_open_source_innovation
+	}
+}
+
+# Research counts a quarter more.
+te_pa_ip_open = {
+	OR = {
+		has_law = law_type:law_creative_commons
+		has_law = law_type:law_open_source_innovation
+	}
+}
+
+# A Technical Lead is weighted at half (te_pa_w_tech_value).
+te_pa_ip_tech_half = {
+	OR = {
+		has_law = law_type:law_no_ip_protection
+		has_law = law_type:law_state_intellectual_property
+	}
+}
+
+# ---------------------------------------------------------------------------
+# Research (§ 10.2)
+# ---------------------------------------------------------------------------
+
+# Company scope. Its research goes to the technology the home country is researching before its own choice: a Favored
+# firm's (§ 4.7, its laboratory works where the state is), and every firm's under State Intellectual Property (§ 10.3).
+te_pa_rs_state_first = {
+	OR = {
+		var:te_pa_posture ?= 1
+		owner = { has_law = law_type:law_state_intellectual_property }
+	}
+}
+
+# Research (§ 10.2), A Technical Lead's routine verb: worth scoring, a technology to put it into (te_pa_tech_pick:
+# the state's research first where te_pa_rs_state_first holds, else the country's research while it is on its list,
+# else the earliest it can research), private ownership standing, and at least half a grant's cost.
+te_pa_can_research = {
+	te_pa_tech_worth = yes
+	has_variable = te_pa_rs_tech
+	var:te_pa_rs_tech > 0
+	owner = { te_pa_private_ownership_ended = no }
+	te_pa_v_funds >= te_pa_research_half_value
+}
+
+# ---------------------------------------------------------------------------
+# The laboratory (§ 10.2)
+# ---------------------------------------------------------------------------
+
+# Found a laboratory, an opportunistic verb after the goal's (as the press is): a firm seeking A Technical Lead with
+# none, not retrenching, a seat it keeps, private ownership standing, the founding cost and a year's accrual
+# besides, and five years since a laboratory of its ended.
+te_pa_can_found_lab = {
+	var:te_pa_goal ?= 7
+	te_pa_v_lab <= 0
+	# Task 8: a retrenching firm founds nothing it would stop paying for (§ 11.1); the laboratory is the cuts' third
+	# stage, so its upkeep would read 0.
+	te_pa_retrenching = no
+	te_pa_seat_kept = yes
+	owner = { te_pa_private_ownership_ended = no }
+	te_pa_v_funds >= te_pa_lab_spare_value
+	te_pa_wait_over = { VAR = te_pa_lab_again }
+}
+
+# ---------------------------------------------------------------------------
+# Espionage (§ 10.2)
+# ---------------------------------------------------------------------------
+
+# Company scope, with scope:te_pa_firm the firm that looks for its rivals (its turn saves it). THIS is a rival firm of
+# it for espionage: a firm of another country of the same company type, or with the same main building type
+# (te_pa_g_type, te_pa_g_main, both written by te_pa_gen_assess at each firm's turn), or (Task 9, § 7.2) a firm whose
+# concession contests one of the thief's in a state or a state region (te_pa_cn_rival_firms, the list each side's
+# quarter rebuilds: rivalry is mutual, so this firm's own list names the thief). The one definition.
+te_pa_rival_firm = {
+	has_variable = te_pa_init
+	has_variable = te_pa_g_type
+	NOT = { owner = scope:te_pa_firm.owner }
+	OR = {
+		AND = {
+			te_pa_v_g_type >= te_pa_ref_g_type
+			te_pa_v_g_type <= te_pa_ref_g_type
+		}
+		AND = {
+			te_pa_v_g_main > 0
+			te_pa_v_g_main >= te_pa_ref_g_main
+			te_pa_v_g_main <= te_pa_ref_g_main
+		}
+		AND = {
+			has_variable_list = te_pa_cn_rival_firms
+			is_target_in_variable_list = { name = te_pa_cn_rival_firms target = scope:te_pa_firm }
+		}
+	}
+}
+
+# Company scope, its turn. It would steal: worth scoring, a bold enough executive (a secret move, § 4.6; Boldness at
+# least te_pa_spy_bold_min), private ownership standing, and the theft's cost. te_pa_tech_pick looks for a target only
+# then.
+te_pa_spy_willing = {
+	te_pa_tech_worth = yes
+	te_pa_v_bold >= te_pa_spy_bold_min
+	owner = { te_pa_private_ownership_ended = no }
+	te_pa_v_funds >= te_pa_spy_cost_value
+}
+
+# Espionage (§ 10.2), routine and secret, before research for a bold firm: te_pa_tech_pick found a technology on its
+# list that its home country lacks and can research and that a rival firm's country holds (te_pa_sp_tech, the country
+# in scope:te_pa_sp_target).
+te_pa_can_steal = {
+	te_pa_spy_willing = yes
+	has_variable = te_pa_sp_tech
+	var:te_pa_sp_tech > 0
+	exists = scope:te_pa_sp_target
+}

@@ -2093,6 +2093,12 @@ decolonization_events.15 = {
 		# Infamy from seizing property
 		change_infamy = 10
 
+		# Private Actors (§ 7.6): every foreign firm's concession here ends (te_pa_abroad_effects.txt)
+		if = {
+			limit = { te_pa_on = yes }
+			custom_tooltip = { text = te_pa_cn_nationalize_close_tt te_pa_cn_nationalize = { HOW = close } }
+		}
+
 		# Domestic reaction
 		add_loyalists = { value = medium_radicals strata = lower }
 		add_loyalists = { value = small_radicals pop_type = academics }
@@ -2141,6 +2147,12 @@ decolonization_events.15 = {
 		}
 
 		change_infamy = 5
+
+		# Private Actors (§ 7.6): foreign firms' concessions here are troubled for five years (te_pa_abroad_effects.txt)
+		if = {
+			limit = { te_pa_on = yes }
+			custom_tooltip = { text = te_pa_cn_nationalize_trouble_tt te_pa_cn_nationalize = { HOW = trouble } }
+		}
 
 		add_loyalists = { value = small_radicals strata = lower }
 		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
