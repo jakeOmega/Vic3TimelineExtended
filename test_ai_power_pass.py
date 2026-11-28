@@ -161,13 +161,15 @@ class Gates(unittest.TestCase):
         possible = _norm(json.dumps(_vanilla(VANILLA_BUILDINGS, "building_power_plant")["possible"]))
         self.assertIn("law_type:law_industry_banned", possible)
         self.assertNotIn("possible", _block(_code(EXTRA_BUILDINGS), "INJECT:building_power_plant"))
-        self.assertIn("owner = { NOT = { has_law_or_variant = law_type:law_industry_banned } }", site)
+        host = _norm(_block(_code(TRIGGERS), "te_ai_power_can_host_plant"))
+        self.assertIn("te_ai_power_can_host_plant = yes", site)
+        self.assertIn("owner = { NOT = { has_law_or_variant = law_type:law_industry_banned } }", host)
         # And the state allows industry at all (the 2026-11-21/22 test arms' seed passes asked the same).
-        self.assertIn("is_industrial_production_allowed = yes", site)
+        self.assertIn("is_industrial_production_allowed = yes", host)
         government = _norm(_block(_block(_code(EXTRA_BUILDINGS), "INJECT:building_power_plant"),
                                   "\tcan_build_government"))
         self.assertIn("rt_fossil_construction_allowed_here = yes", government)
-        self.assertIn("rt_fossil_construction_allowed_here = yes", site)
+        self.assertIn("rt_fossil_construction_allowed_here = yes", host)
         self.assertIn("te_ai_power_levels_wanted >= 1", site)
         self.assertIn("NOT = { has_variable = te_ai_power_pending }", site)
         # No second batch on top of plant levels still queued there (a batch given up on, an investor's).
@@ -183,10 +185,14 @@ class Gates(unittest.TestCase):
             with self.subTest(line=line):
                 self.assertIn(line, gate)
 
-    def test_short_counts_the_lights(self):
-        short = _norm(_block(_code(VALUES), "te_ai_power_short"))
-        self.assertEqual(short, "value = te_grid_electricity_consumption add = te_ai_power_light_need "
-                                "subtract = te_ai_power_supply min = 0")
+    def test_short_counts_the_lights_at_a_quarter_while_any_are_unlit(self):
+        short = _norm(_block(_code(VALUES), "te_ai_power_reach_short"))
+        self.assertEqual(short, "value = 0 if = { limit = { te_ai_power_reach_need > 0 } value = te_ai_power_reach_use "
+                                "add = te_ai_power_reach_need multiply = TE_AI_POWER_SWITCH_SHARE subtract = "
+                                "te_ai_power_reach_cap subtract = { value = te_ai_power_reach_queued multiply = "
+                                "owner.var:te_ai_power_level_output } min = 0 }")
+        wanted = _norm(_block(_code(VALUES), "te_ai_power_levels_wanted"))
+        self.assertTrue(wanted.startswith("value = te_ai_power_reach_short divide = owner.var:te_ai_power_level_output"))
         # What it can count on is its plants' capacity, or what is made there if more.
         supply = _norm(_block(_code(VALUES), "te_ai_power_supply"))
         self.assertEqual(supply, "value = te_grid_electricity_production if = { limit = { te_ai_power_plant_capacity > "
@@ -203,7 +209,7 @@ class Gates(unittest.TestCase):
         site = _norm(_block(_code(TRIGGERS), "te_ai_power_light_site"))
         self.assertIn("can_activate_production_method = { building_type = building_urban_center "
                       "production_method = pm_electric_streetlights }", site)
-        self.assertIn("te_ai_power_spare >= te_ai_power_switch_threshold", site)
+        self.assertIn("te_ai_power_reach_cap >= te_ai_power_switch_need", site)
         self.assertIn("NOT = { has_variable = te_ai_power_revert_wait }", site)
 
     def test_a_revert_waits(self):
@@ -211,6 +217,66 @@ class Gates(unittest.TestCase):
         self.assertIn("remove_variable = te_ai_power_lit if = { limit = { has_variable = te_ai_power_lit_judged } "
                       "remove_variable = te_ai_power_lit_judged } set_variable = { name = te_ai_power_revert_wait value = yes "
                       "days = 180 }", effect)
+
+
+class Reach(unittest.TestCase):
+    """A state's reach is its grid, or the state alone; the lights switch at a quarter; one plant state a reach."""
+
+    def test_switch_at_a_quarter(self):
+        self.assertEqual(_constant("TE_AI_POWER_SWITCH_SHARE"), 0.25)
+        need = _norm(_block(_code(VALUES), "te_ai_power_switch_need"))
+        self.assertEqual(need, "value = te_ai_power_reach_use add = te_ai_power_light_need "
+                               "multiply = TE_AI_POWER_SWITCH_SHARE")
+
+    def test_reach_values_read_what_the_refresh_sets(self):
+        values = _code(VALUES)
+        read = set(re.findall(r"var:te_grid_hub\.var:(te_ai_power_r\w+)", values))
+        refresh = _norm(_block(_code(EFFECTS), "te_ai_power_reach_refresh"))
+        zeroed = set(re.findall(r"set_variable = \{ name = (te_ai_power_r\w+) value = 0 \}", refresh))
+        summed = set(re.findall(r"change_variable = \{ name = (te_ai_power_r\w+) add =", refresh))
+        self.assertEqual(read, {"te_ai_power_rcap", "te_ai_power_ruse", "te_ai_power_rneed", "te_ai_power_rqueued",
+                                "te_ai_power_rplants", "te_ai_power_rimport", "te_ai_power_rplants_max"})
+        self.assertEqual(zeroed, read)
+        self.assertEqual(summed, read - {"te_ai_power_rplants_max"})
+        # The largest plant state is kept among the members that may host a plant.
+        self.assertIn("if = { limit = { te_ai_power_can_host_plant = yes var:te_grid_hub = { var:te_ai_power_rplants_max "
+                      "< scope:te_ai_power_member.te_ai_power_plants_all } }", refresh)
+        # The grid test reads the variable the refresh always sets.
+        self.assertIn("var:te_grid_hub = { has_variable = te_ai_power_rcap }",
+                      _norm(_block(_code(TRIGGERS), "te_ai_power_on_grid")))
+
+    def test_refresh_before_the_switches_and_switches_add_to_the_grid(self):
+        effect = _norm(_block(_code(EFFECTS), "te_ai_power_pass_effect"))
+        self.assertLess(effect.index("te_ai_power_reach_refresh = yes"),
+                        effect.index("limit = { te_ai_power_light_site = yes }"))
+        self.assertLess(effect.index("change_variable = { name = te_ai_power_ruse add = "
+                                     "scope:te_ai_power_sw.te_ai_power_light_need }"),
+                        effect.index("activate_production_method"))
+        # Each switch is read again inside the loop, after the ones before it added their need.
+        self.assertIn("every_scope_state = { limit = { te_ai_power_light_site = yes } if = { limit = { "
+                      "te_ai_power_light_site = yes }", effect)
+
+    def test_one_plant_state_a_reach(self):
+        site = _norm(_block(_code(TRIGGERS), "te_ai_power_pass_site"))
+        self.assertIn("te_ai_power_site_gap >= 0 te_ai_power_reach_queued <= 0", site)
+        self.assertIn("OR = { te_ai_power_on_grid = yes te_ai_power_plants_all > 0 "
+                      "te_ai_power_near_plant_grid = no }", site)
+        gap = _norm(_block(_code(VALUES), "te_ai_power_site_gap"))
+        self.assertEqual(gap, "value = 0 if = { limit = { te_ai_power_on_grid = yes } value = te_ai_power_plants_all "
+                              "subtract = var:te_grid_hub.var:te_ai_power_rplants_max }")
+        # Queued levels are anyone's, read from the building, so a batch the pass stopped following still counts.
+        self.assertIn("b:building_power_plant ?= { add = level_after_queued_constructions }",
+                      _norm(_block(_code(VALUES), "te_ai_power_plants_all")))
+
+    def test_stations_carry_the_plants_power(self):
+        effect = _norm(_block(_code(EFFECTS), "te_ai_power_pass_effect"))
+        self.assertIn("ordered_scope_state = { limit = { te_ai_power_station_site = yes } order_by = "
+                      "te_ai_power_station_rank min = 0 max = 1 check_range_bounds = no start_building_construction = "
+                      "building_grid_transfer_station", effect)
+        gate = _norm(_block(_code(TRIGGERS), "te_ai_power_may_queue_station"))
+        self.assertIn("has_technology_researched = electrical_capacitors", gate)
+        site = _norm(_block(_code(TRIGGERS), "te_ai_power_station_site"))
+        self.assertTrue(site.startswith("te_grid_station_buildable = yes te_grid_ai_station_has_use = yes"))
 
 
 class Hooks(unittest.TestCase):
@@ -225,10 +291,12 @@ class Hooks(unittest.TestCase):
         self.assertIn("start_building_construction = building_power_plant", batch)
         self.assertNotIn("create_building", _code(EFFECTS))
 
-    def test_one_state_a_month_shortest_first(self):
+    def test_one_state_a_month_plants_first(self):
         effect = _norm(_block(_code(EFFECTS), "te_ai_power_pass_effect"))
-        self.assertIn("ordered_scope_state = { limit = { te_ai_power_pass_site = yes } order_by = te_ai_power_short "
+        self.assertIn("ordered_scope_state = { limit = { te_ai_power_pass_site = yes } order_by = te_ai_power_site_rank "
                       "min = 0 max = 1 check_range_bounds = no te_ai_power_queue_batch = yes }", effect)
+        rank = _norm(_block(_code(VALUES), "te_ai_power_site_rank"))
+        self.assertTrue(rank.startswith("value = te_ai_power_plants_all max = 200 multiply = 10000"))
         # The output per level is stored before any state reads it.
         self.assertLess(effect.index("set_variable = { name = te_ai_power_level_output"),
                         effect.index("every_scope_state"))

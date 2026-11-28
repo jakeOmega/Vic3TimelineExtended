@@ -28,19 +28,62 @@ te_ai_power_lights_unswitched = {
 	}
 }
 
-# State scope. A state the pass may queue a batch of plant levels in: it has urban centers, it is short of at least
-# half a level's output (te_ai_power_levels_wanted, which counts what the lights would take), no batch of the pass's
-# is still followed there, no coal or oil plant there is under construction or has levels queued (anyone's: a batch
-# given up on at the follow's limit, an investor's, the construction pass's first plant; its capacity counts only
-# once built, so the state would read as short and get a second batch on top), and vanilla's possible and the mod's
-# Resource Transition rule allow a coal or oil plant (copied from building_power_plant: start_building_construction's
-# respect for them is unverified, scripting_best_practices.md § "AI and Cost-Only Buildings").
+# State scope. The state is on a power grid whose hub carries reach figures (te_ai_power_reach_refresh): the
+# te_ai_power_reach_* values then read the grid, not the state alone. The hub keeps the figures of the last country
+# whose pass summed them, so this is only meaningful inside the pass, after its refresh.
+te_ai_power_on_grid = {
+	has_variable = te_grid_hub
+	exists = var:te_grid_hub
+	var:te_grid_hub = { has_variable = te_ai_power_rcap }
+}
+
+# State scope. A state that borders one of its owner's states on a grid with plants, built or queued, and has a
+# station or could have one (te_grid_station_buildable: the tech, and a station of its owner's next to it): a station
+# there, not a plant of its own, should bring it power (te_ai_power_station_site). A state that can't have one isn't
+# held back.
+te_ai_power_near_plant_grid = {
+	owner = { has_technology_researched = electrical_capacitors }
+	save_temporary_scope_as = te_ai_power_near
+	any_neighbouring_state = {
+		owner = scope:te_ai_power_near.owner
+		te_ai_power_on_grid = yes
+		te_ai_power_reach_plants > 0
+	}
+	OR = {
+		te_grid_state_has_station = yes
+		te_grid_station_buildable = yes
+	}
+}
+
+# State scope. A state where a coal or oil plant may be built: the gates of te_ai_power_pass_site that belong to the
+# place, not to the moment.
+te_ai_power_can_host_plant = {
+	is_industrial_production_allowed = yes
+	rt_fossil_construction_allowed_here = yes
+	owner = { NOT = { has_law_or_variant = law_type:law_industry_banned } }
+}
+
+# State scope. A state the pass may queue a batch of plant levels in:
+#   - its reach is short of at least a hundredth of a level's output to light the urban centers it serves at a
+#     quarter (te_ai_power_levels_wanted; a reach with every urban center lit, or none, is short of nothing);
+#   - on a grid, it holds the most plant levels, built and queued, of the grid's states that may host one
+#     (te_ai_power_site_gap), and no plant level is queued anywhere on the grid (te_ai_power_reach_queued): a grid's
+#     plants stay in one state, which the grid shares out, one batch at a time, until its lights switch (owner,
+#     2026-11-28: "why not one until you could swap the lights, then the next, and so on?"). Until then each month's
+#     batch went to the state most short, never to one with a batch waiting, so a slow builder's batches lay in three
+#     states at once and none switched;
+#   - off a grid with no plants of its own, it does not border a grid with plants while its owner can build a station
+#     (te_ai_power_near_plant_grid): the pass queues a station there instead;
+#   - no batch of the pass's is still followed there, no coal or oil plant there is under construction or has levels
+#     queued (anyone's: a batch given up on at the follow's limit, an investor's, the construction pass's first plant,
+#     whose capacity counts only once built), and vanilla's possible and the mod's Resource Transition rule allow a
+#     coal or oil plant (copied from building_power_plant: start_building_construction's respect for them is
+#     unverified, scripting_best_practices.md § "AI and Cost-Only Buildings").
 # is_industrial_production_allowed is stricter than vanilla's possible, which asks only for no law banning industry:
-# it is the state-level gate the 2026-11-21/22 test arms' seed passes used, kept as they ran it. The owner's rule for the build pass's first plant
-# (2026-11-17), that a country with other power is not made to build a fossil plant, holds here state by state: a
-# state that already makes or receives what it needs is not short.
+# it is the state-level gate the 2026-11-21/22 test arms' seed passes used, kept as they ran it. The owner's rule for
+# the build pass's first plant (2026-11-17), that a country with other power is not made to build a fossil plant,
+# holds here reach by reach: a reach that already makes or receives what its lights need is not short.
 te_ai_power_pass_site = {
-	has_building = building_urban_center
 	NOT = { has_variable = te_ai_power_pending }
 	NOT = {
 		any_scope_building = {
@@ -51,17 +94,82 @@ te_ai_power_pass_site = {
 			}
 		}
 	}
-	is_industrial_production_allowed = yes
-	rt_fossil_construction_allowed_here = yes
-	owner = { NOT = { has_law_or_variant = law_type:law_industry_banned } }
+	te_ai_power_can_host_plant = yes
 	te_ai_power_levels_wanted >= 1
+	te_ai_power_site_gap >= 0
+	te_ai_power_reach_queued <= 0
+	OR = {
+		te_ai_power_on_grid = yes
+		te_ai_power_plants_all > 0
+		te_ai_power_near_plant_grid = no
+	}
+}
+
+# Country scope. An AI country that can queue a Grid Transfer Station for the pass this month: it has Electrical
+# Capacitors, is not in default or paused, and fewer than two stations of its own wait to be built (the grid's own
+# AI queues one a month too, te_grid_ai_build_effect). A station is 100 points (construction_cost_very_low), a
+# quarter of one plant level.
+te_ai_power_may_queue_station = {
+	is_country_alive = yes
+	is_ai = yes
+	NOT = { is_country_type = decentralized }
+	has_technology_researched = electrical_capacitors
+	in_default = no
+	is_construction_paused = no
+	NOT = {
+		any_scope_state = {
+			count >= 2
+			te_grid_state_has_station = yes
+			b:building_grid_transfer_station ?= { level < 1 }
+		}
+	}
+}
+
+# State scope. A state the pass queues a Grid Transfer Station in (te_grid_station_buildable: none there, the tech,
+# and one of its owner's stations next to it or none yet in its market area; te_grid_ai_station_has_use: another
+# state for it to share with, the grid AI's own test): a state holding plants with a neighbour of its owner's whose
+# urban centers are still unlit, so their power can reach it, or a state with urban centers still unlit next to one
+# of its owner's states on a grid with plants, or next to a state of plants with a station of its own. A station
+# hires 500 engineers and 500 clerks (power_grid_pms.txt), so none goes where it would carry nothing.
+te_ai_power_station_site = {
+	te_grid_station_buildable = yes
+	te_grid_ai_station_has_use = yes
+	OR = {
+		AND = {
+			te_ai_power_plants_all > 0
+			save_temporary_scope_as = te_ai_power_st_plants
+			any_neighbouring_state = {
+				owner = scope:te_ai_power_st_plants.owner
+				te_ai_power_light_need > 0
+			}
+		}
+		AND = {
+			te_ai_power_light_need > 0
+			save_temporary_scope_as = te_ai_power_st
+			any_neighbouring_state = {
+				owner = scope:te_ai_power_st.owner
+				OR = {
+					AND = {
+						te_ai_power_on_grid = yes
+						te_ai_power_reach_plants > 0
+					}
+					AND = {
+						te_ai_power_plants_all > 0
+						te_grid_state_has_station = yes
+					}
+				}
+			}
+		}
+	}
 }
 
 # State scope. An AI state whose urban centers should switch to electric street lights now: they are on no lighting
-# or gas lights, the method is open to them, what the state can count on and does not already buy (te_ai_power_spare:
-# its plants' capacity, or what is made there if more) covers TE_AI_POWER_SWITCH_SHARE of what the lights would
-# take, and the AI has not put them back in the last 180 days (te_ai_power_revert_wait: a state switched back is
-# short of power, and switching it again each month only flips its lights).
+# or gas lights, the method is open to them, its reach's plants could make TE_AI_POWER_SWITCH_SHARE of what the reach
+# would use with these lights on (te_ai_power_switch_need: a quarter; the reach is the state's grid, or the state
+# alone), and the AI has not put them back in the last 180 days (te_ai_power_revert_wait: a state switched back is
+# short of power, and switching it again each month only flips its lights). The pass doesn't hold the lights on
+# beyond that wait: they are there to give a first plant buyers, and the owner, 2026-11-28, on holding them: "To be
+# honest, I don't think we need to."
 te_ai_power_light_site = {
 	te_ai_power_lights_unswitched = yes
 	NOT = { has_variable = te_ai_power_revert_wait }
@@ -69,5 +177,5 @@ te_ai_power_light_site = {
 		building_type = building_urban_center
 		production_method = pm_electric_streetlights
 	}
-	te_ai_power_spare >= te_ai_power_switch_threshold
+	te_ai_power_reach_cap >= te_ai_power_switch_need
 }
