@@ -295,7 +295,7 @@ te_ai_power_follow_missing = {
 # electricity as the demand will be - per the usual supply and demand system of the game, if we're willing to
 # tolerate high electricity prices, you can switch with as little as a quarter of demand met." Until then the
 # state's spare had to cover four-fifths of its lights' need, which in one 1925 test run France's 38 plant levels,
-# spread over several states, never did in any (0-1% staffed for four years, no street lit). The plants' capacity,
+# spread over several states, never did in any (0-3% staffed for four years, no street lit). The plants' capacity,
 # not what they make, is read, so a new plant with no buyers yet still counts.
 TE_AI_POWER_SWITCH_SHARE = 0.25
 
