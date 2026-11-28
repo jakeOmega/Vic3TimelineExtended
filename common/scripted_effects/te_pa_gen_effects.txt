@@ -24,6 +24,8 @@
 #   te_pa_g_tech_cur       Task 7: the technology the home country is researching, when it is one of them (0 not)
 #   te_pa_g_main           Task 7: its main building type's number (the sectors' building types by key, from 1),
 #                          which another country's firm shares to be its rival (te_pa_rival_firm)
+#   te_pa_g_ver            te_pa_gen_version when these were written: an older one means a mod update has
+#                          renumbered the lists since (te_pa_gen_ver_firm assesses the firm again)
 # A static fact is rewritten each call, so a config change never leaves one stale.
 
 te_pa_gen_assess = {
@@ -39,6 +41,7 @@ te_pa_gen_assess = {
 	set_variable = { name = te_pa_g_tech_c3 value = 0 }
 	set_variable = { name = te_pa_g_tech_cur value = 0 }
 	set_variable = { name = te_pa_g_main value = 0 }
+	set_variable = { name = te_pa_g_ver value = te_pa_gen_version }
 	te_pa_gen_clear_good = { SLOT = in1 }
 	te_pa_gen_clear_good = { SLOT = in2 }
 	te_pa_gen_clear_good = { SLOT = out }

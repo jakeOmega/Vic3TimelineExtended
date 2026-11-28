@@ -29,6 +29,14 @@ te_pa_gen_relief_lift = 0.1
 te_pa_gen_concession_throughput = 0.1
 te_pa_gen_post_colony_growth = 0.25
 
+
+# The lists' version (Plan.version): a stable number for the company types, goods, technologies, laws,
+# building types and interest groups this file numbers. A mod update that renumbers any of them changes it;
+# the firms, the countries and the states keep the one their numbers were written under (te_pa_g_ver,
+# te_pa_gen_ver, te_pa_st_gen_ver), and a stale one is re-derived or lapses (te_pa_gen_ver_check,
+# te_pa_gen_ver_state, te_pa_core_effects.txt).
+te_pa_gen_version = 77877
+
 # Each good a sector reads: the home market's price over base, less 1, signed, built from both clamped
 # halves (scripting_best_practices.md § "Is it signed below base price?"). te_pa_gen_price_<good> is
 # country scope; te_pa_gen_firm_price_<good> the same from a company, through its owner.

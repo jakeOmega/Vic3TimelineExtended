@@ -99,6 +99,7 @@ from __future__ import annotations
 
 import argparse
 import re
+import zlib
 import sys
 import textwrap
 from dataclasses import dataclass
@@ -437,6 +438,9 @@ class Sector:
     # Its building types in the order expansion tries them (te_pa_gen_expand): those that make the main output,
     # most of it first, then the type's other buildings, flagships last. The first is its main building type.
     expand: tuple[str, ...] = ()
+    # Its building types that are not a company flagship (a flagship's name is the company's: a secret cartel's
+    # modifier reaches only these, te_pa_cartel_secret_<type>).
+    plain: tuple[str, ...] = ()
 
 
 def law_sets(data: Data) -> dict:
@@ -532,7 +536,7 @@ def build_sectors(data: Data) -> list[Sector]:
                       key=lambda b: -read[b].outputs[output])
         expand = tuple(main + [b for b in plain if b not in main] + [b for b in buildings if b not in plain])
         sectors.append(Sector(company, tuple(buildings), inputs, output,
-                              bool(output and data.is_local(output)), jobs, techs, features, expand))
+                              bool(output and data.is_local(output)), jobs, techs, features, expand, tuple(plain)))
     return sectors
 
 
@@ -612,6 +616,19 @@ class Plan:
     # Task 9: each good's main maker, the building type (not a flagship) whose base methods make the most of it a
     # level (good -> building), where a concession for Cheaper Inputs looks for its input
     producers: dict = None
+
+    def version(self) -> int:
+        """te_pa_gen_version: a stable number for every list this file numbers (the company types, goods, sector and
+        researchable technologies, laws, building types and interest groups), so a mod update that renumbers any of
+        them changes it. Saves keep the numbers on states and firms; the hand-written checks compare against this
+        (te_pa_gen_ver_check, te_pa_gen_ver_state) and re-derive or lapse what an old number names. Five digits, so
+        it stays an exact integer in a script value; a collision is one in 90,000 per change."""
+        lists = (
+            [s.company for s in self.sectors], list(self.goods), list(self.techs),
+            [t.key for t in self.research], [law.key for law in self.laws], list(self.buildings), list(self.igs),
+        )
+        text = "\n--\n".join("\n".join(items) for items in lists)
+        return zlib.crc32(text.encode("utf-8")) % 90000 + 10000
 
     def input_maker(self, sector) -> str:
         """The building type a Cheaper Inputs concession looks for (Task 9, § 7.1: "a state ... that makes its input
@@ -839,6 +856,8 @@ EFFECTS_PREAMBLE = """\
 #   te_pa_g_tech_cur       Task 7: the technology the home country is researching, when it is one of them (0 not)
 #   te_pa_g_main           Task 7: its main building type's number (the sectors' building types by key, from 1),
 #                          which another country's firm shares to be its rival (te_pa_rival_firm)
+#   te_pa_g_ver            te_pa_gen_version when these were written: an older one means a mod update has
+#                          renumbered the lists since (te_pa_gen_ver_firm assesses the firm again)
 # A static fact is rewritten each call, so a config change never leaves one stale.
 """
 
@@ -858,6 +877,7 @@ def render_assess(plan: Plan) -> str:
         "\tset_variable = { name = te_pa_g_tech_c3 value = 0 }",
         "\tset_variable = { name = te_pa_g_tech_cur value = 0 }",
         "\tset_variable = { name = te_pa_g_main value = 0 }",
+        "\tset_variable = { name = te_pa_g_ver value = te_pa_gen_version }",
     ]
     lines += [f"\tte_pa_gen_clear_good = {{ SLOT = {slot} }}" for slot in GOOD_SLOTS]
     lines += [f"\tset_variable = {{ name = te_pa_g_f_{name} value = 0 }}" for name in cfg.FEATURES]
@@ -1550,7 +1570,9 @@ STATIC_MODIFIERS_PREAMBLE = """\
 # with the strength over 100 as their multiplier (te_pa_gen_cartel_apply from the quarter, te_pa_gen_found_apply
 # from the state pulse). A cartel cuts the throughput of each of the type's building types in the country (the
 # market price rises from the supply it takes away, § 6.7) and adds to Wealth Concentration's economic laws term;
-# te_pa_cartel_secret_<type> is the same for a secret cartel under a name that names no firm. A foundation gives
+# te_pa_cartel_secret_<type> is a secret cartel's, under a name that names no firm, and reaches only the type's
+# building types that are not a flagship (Sector.plain), whose throughput line would name the company: a type with
+# no other building type has no throughput line in its secret form, only the Wealth Concentration. A foundation gives
 # its state education access and lower mortality, with the census's cause tag beside its mortality line at its value
 # (infection and hunger: demographics_params.DEATH_CAUSE_TAG_FAMILIES). The numbers: private_actors_config.NUMBERS.
 """
@@ -1611,11 +1633,14 @@ def _modifier_value(number: float) -> str:
 def render_static_modifiers(plan: Plan) -> str:
     cut = _modifier_value(-cfg.NUMBERS["cartel_cut"])
     parts = [HEADER, STATIC_MODIFIERS_PREAMBLE]
+    wealth = f"\tcountry_wealth_concentration_economy_add = {_modifier_value(cfg.NUMBERS['cartel_wealth'])}"
     for s in plan.sectors:
-        body = [f"\t{b}_throughput_add = {cut}" for b in s.buildings]
-        body.append(f"\tcountry_wealth_concentration_economy_add = {_modifier_value(cfg.NUMBERS['cartel_wealth'])}")
-        for name in (f"{CARTEL_PREFIX}{s.company}", f"{CARTEL_SECRET_PREFIX}{s.company}"):
-            parts.append(_block([f"{name} = {{", f"\ticon = {CARTEL_ICON}", *body, "}"]))
+        # The open cartel reaches every building type of the sector; the secret one only those that are not a
+        # flagship, whose throughput line would carry the company's name and so name the cartel's author (§ 4.6).
+        for name, buildings in ((f"{CARTEL_PREFIX}{s.company}", s.buildings),
+                                (f"{CARTEL_SECRET_PREFIX}{s.company}", s.plain)):
+            body = [f"\t{b}_throughput_add = {cut}" for b in buildings]
+            parts.append(_block([f"{name} = {{", f"\ticon = {CARTEL_ICON}", *body, wealth, "}"]))
         parts.append(_block([
             f"{FOUNDATION_PREFIX}{s.company} = {{",
             f"\ticon = {FOUNDATION_ICON}",
@@ -2376,6 +2401,14 @@ VALUES_PREAMBLE = """\
 def render_values(plan: Plan) -> str:
     parts = [HEADER, VALUES_PREAMBLE]
     parts.append("".join(f"te_pa_gen_{name} = {_fmt(value)}\n" for name, value in cfg.NUMBERS.items()))
+    parts.append(
+        "\n# The lists' version (Plan.version): a stable number for the company types, goods, technologies, laws,\n"
+        "# building types and interest groups this file numbers. A mod update that renumbers any of them changes it;\n"
+        "# the firms, the countries and the states keep the one their numbers were written under (te_pa_g_ver,\n"
+        "# te_pa_gen_ver, te_pa_st_gen_ver), and a stale one is re-derived or lapses (te_pa_gen_ver_check,\n"
+        "# te_pa_gen_ver_state, te_pa_core_effects.txt).\n"
+        f"te_pa_gen_version = {plan.version()}\n"
+    )
     parts.append(
         "# Each good a sector reads: the home market's price over base, less 1, signed, built from both clamped\n"
         "# halves (scripting_best_practices.md § \"Is it signed below base price?\"). te_pa_gen_price_<good> is\n"

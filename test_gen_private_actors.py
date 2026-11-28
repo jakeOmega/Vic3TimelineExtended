@@ -374,6 +374,36 @@ class OutputsTest(unittest.TestCase):
         self.assertIn(f"var:te_pa_r_reason_good ?= {plan.good_index('coal')} }}\n\t\tlocalization_key = coal\n", good)
 
 
+class VersionTest(unittest.TestCase):
+    """Review A's 4: the version of the numbered lists, which saves compare to re-derive or lapse an old number."""
+
+    def test_the_version_is_written_and_is_the_plans(self):
+        plan = gen.build_plan(state())
+        version = plan.version()
+        self.assertTrue(10000 <= version < 100000, "five digits: an exact integer in a script value")
+        self.assertRegex(read(gen.VALUES_OUT), rf"(?m)^te_pa_gen_version = {version}$")
+        self.assertIn("set_variable = { name = te_pa_g_ver value = te_pa_gen_version }",
+                      block(read(gen.EFFECTS_OUT), "te_pa_gen_assess"))
+
+    def test_the_version_moves_with_any_numbered_list(self):
+        import dataclasses
+
+        plan = gen.build_plan(state())
+        base = plan.version()
+        self.assertEqual(base, plan.version(), "stable")
+        changes = {
+            "sectors": plan.sectors[1:],
+            "goods": ["aaa_new_good", *plan.goods],
+            "techs": ["aaa_new_tech", *plan.techs],
+            "laws": plan.laws[1:],
+            "buildings": ("building_aaa_new", *plan.buildings),
+            "igs": ("ig_aaa_new", *plan.igs),
+        }
+        for field, value in changes.items():
+            with self.subTest(changed=field):
+                self.assertNotEqual(dataclasses.replace(plan, **{field: value}).version(), base)
+
+
 class TariffTest(unittest.TestCase):
     """Task 5b: every good a sector reads has its import tariff reading, the slot readings carry it, and the
     petition's dispatch names every good a market can set a tariff on and every law."""
