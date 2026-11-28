@@ -27,6 +27,7 @@ What is pinned here:
 Run: .venv/bin/python -m pytest test_private_actors_protect.py -q
 """
 
+import json
 import re
 import unittest
 from fractions import Fraction
@@ -45,7 +46,8 @@ PLAYTEST = "docs/testing/private-actors-playtest.md"
 
 # The effects that change another country, or a country's standing with another (§ 12.2 rules 1 and 2).
 FOREIGN = {"change_relations", "create_incident", "create_diplomatic_play", "change_infamy", "add_involvement",
-           "add_momentum", "add_claim", "te_pa_gen_pat_add", "set_state_owner", "annex"}
+           "add_momentum", "add_claim", "te_pa_gen_pat_add", "set_state_owner", "annex", "create_diplomatic_pact",
+           "create_bidirectional_truce", "create_unidirectional_truce"}
 # The one ledger writer (plan § Storage).
 LEDGER = "te_pa_ledger_add"
 # Effects with a foreign effect that write no line of their own, each with where the player sees it.
@@ -162,10 +164,11 @@ class AnswersTest(unittest.TestCase):
     def setUpClass(cls):
         cls.effects = te_pa("common/scripted_effects")
 
-    def test_back_commits_involvement_and_the_guarantee_or_the_claim(self):
+    def test_back_commits_involvement_and_the_guarantee_or_colonization_rights(self):
         back = block(EFFECTS, "te_pa_pr_back")
         self.assertIn("te_pa_pr_back_involve = yes", back)
         self.assertIn("add_claim = scope:te_pa_home", back)
+        self.assertIn("scope:te_pa_home = { te_pa_pr_col_rights = yes }", back)
         self.assertIn("te_pa_c$N$_pledge value = te_pa_pr_pledge_until", back)
         self.assertIn("value = te_pa_pr_guard_relations", back)
         self.assertIn("value = te_pa_pr_back_inv", block(EFFECTS, "te_pa_pr_back_involve"))
@@ -177,10 +180,29 @@ class AnswersTest(unittest.TestCase):
         trouble = block("common/script_values/te_pa_abroad_values.txt", "te_pa_cn_trouble_value")
         self.assertIn("VAR = te_pa_cn_w_pledge } } subtract = te_pa_pr_guard_cut", trouble)
 
-    def test_back_on_the_frontier_speeds_the_trading_post(self):
+    def test_back_on_the_frontier_takes_vanillas_colonization_rights(self):
+        # the pact a won native uprising leaves (the second country grants it to the first, so the home creates it)
+        # and the truce its requirement_to_maintain reads, both ways, for the pledge's ten years
+        rights = block(EFFECTS, "te_pa_pr_col_rights")
+        self.assertIn("create_diplomatic_pact = { country = scope:te_pa_pr_cr_host type = colonization_rights }", rights)
+        truce = re.search(r"create_bidirectional_truce = \{ country = scope:te_pa_pr_cr_host months = (\d+) \}", rights)
+        self.assertTrue(truce)
+        self.assertEqual(int(truce.group(1)), int(parse(VALUES)["te_pa_pr_pledge_years"][1]) * 12)
+        self.assertLess(rights.index("create_bidirectional_truce"), rights.index("create_diplomatic_pact"))
+        for guard in ("is_country_type = decentralized", "NOT = { has_war_with = scope:te_pa_pr_cr_host }",
+                      "NOT = { has_diplomatic_pact = { who = scope:te_pa_pr_cr_host type = colonization_rights } }"):
+            self.assertIn(guard, rights)
+        vanilla = json.loads((ROOT / "vanilla_parsed/common/diplomatic_actions.json").read_text(encoding="utf-8"))
+        self.assertIn('"is_colonization_rights": ["=", "yes"]', json.dumps(vanilla["colonization_rights"]))
+        self.assertIn("has_truce_with", json.dumps(vanilla["colonization_rights"]))
+        # the trading post's doubled growth is the fallback: only while the home holds no rights over the host
         post = block("common/script_values/te_pa_abroad_values.txt", "te_pa_cn_post_mult")
         self.assertIn("multiply = te_pa_pr_back_post_mult", post)
-        self.assertIn("te_pa_st_post_back", block(ABROAD, "te_pa_cn_post_write"))
+        write = block(ABROAD, "te_pa_cn_post_write")
+        self.assertIn("te_pa_st_post_back", write)
+        self.assertRegex(write, r"VAR = te_pa_c\$N\$_back \} \}\s*trigger_if = \{\s*limit = \{ exists = "
+                                r"scope:te_pa_cn_post_host \}\s*NOT = \{ scope:te_pa_home = \{ has_diplomatic_pact = "
+                                r"\{ who = scope:te_pa_cn_post_host type = colonization_rights \} \} \}")
 
     def test_forbid_costs_the_firm_and_opens_the_ladder(self):
         refuse = block(EFFECTS, "te_pa_answer_protection_refuse")
@@ -457,10 +479,12 @@ class LegibilityTest(unittest.TestCase):
         self.assertEqual(bad, [], "an effect on another country no ledger line or tooltip names (§ 12.2 rule 1)")
 
     def test_the_test_sees_each_kind(self):
-        # it reads relations, Involvement, incidents, plays, claims, momentum and patronage where the system has them
+        # it reads relations, Involvement, incidents, plays, claims, pacts, truces, momentum and patronage where the
+        # system has them
         seen = {k for _n, (_op, body) in self.effects.items() for k, _ in walk(body) if k in FOREIGN}
         self.assertLessEqual({"change_relations", "add_involvement", "create_incident", "create_diplomatic_play",
-                              "add_claim", "add_momentum", "te_pa_gen_pat_add"}, seen)
+                              "add_claim", "create_diplomatic_pact", "create_bidirectional_truce", "add_momentum",
+                              "te_pa_gen_pat_add"}, seen)
 
     def test_allowed_names_still_hold_a_foreign_effect(self):
         for name in ALLOWED:
@@ -534,7 +558,7 @@ class TiesAndLedgerTest(unittest.TestCase):
 
     def test_every_self_check_has_its_row(self):
         names = set(re.findall(r"TE_SELF_CHECK (?:OK|BROKEN) (\w+)", text(EFFECTS)))
-        self.assertEqual(names, {"colony_from_script", "play_from_script", "involvement_taken_back"})
+        self.assertEqual(names, {"colonization_rights_pact", "play_from_script", "involvement_taken_back"})
         rows = text(PLAYTEST)
         for name in names:
             self.assertRegex(rows, r"\| `" + name + r"`")
@@ -627,7 +651,7 @@ class ReviewDTest(unittest.TestCase):
             self.assertIn("'te_pa_ledger_rd_more'", line)
         self.assertIn("te_pa_drop = { VAR = te_pa_rd_count }", block(EFFECTS, "te_pa_rd_clear"))
 
-    # Ruling 12: the AI's Compensate pays only what it holds; Reverse on the frontier names a claim.
+    # Ruling 12: the AI's Compensate pays only what it holds; Reverse on the frontier names colonization rights.
     def test_the_ai_compensates_from_its_treasury(self):
         answer = block(EFFECTS, "te_pa_pp_ai_answer")
         self.assertRegex(answer, r"scaled_debt < te_pa_pp_ai_debt_line\s*gold_reserves >= "
@@ -638,7 +662,7 @@ class ReviewDTest(unittest.TestCase):
         frontier = re.search(r'^ te_pa\.142\.a\.tt_frontier:0 "(.*)"$',
                              text("localization/english/te_events_l_english.yml"), re.M).group(1)
         self.assertNotIn("guarantee", frontier)
-        self.assertIn("claim", frontier)
+        self.assertIn("colonization rights", frontier)
 
 
 if __name__ == "__main__":

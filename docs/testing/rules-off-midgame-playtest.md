@@ -287,7 +287,8 @@ firms' `te_pa_goal`, `te_pa_funds`, `te_pa_cartel`, `te_pa_found`,
    foundation's state keeps `te_pa_st_found_str`, a town's `te_pa_st_town_str` and a strikebreaking's
    `te_pa_st_sb_until`; a concession's state keeps its slot (`te_pa_c1_str` and the rest of `te_pa_c<N>_*`) and a
    trading post's colony `te_pa_st_post_str`, with Task 10's marks on the slot (a pledge, a defiance, a quiet
-   concession, a protector's flag: `te_pa_c<N>_pledge`, `_defy`, `_quiet`, `_flag`). The ledger stays as it was.
+   concession, a protector's flag: `te_pa_c<N>_pledge`, `_defy`, `_quiet`, `_flag`). The ledger stays as it was. So do
+   colonization rights a Back on the frontier gave and their truce: they are vanilla's own and end with the truce.
 3. **Nothing runs**: over the next year no `te_pa_turns` rises and no ledger line is written.
 4. **Switched back on**, within a month the rows are back (one a firm), the turns count down from where they stopped,
    and a firm still past a threshold posts its notice once more. A case under way (`te_pa_case_end`) reaches its

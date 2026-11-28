@@ -817,7 +817,7 @@ unanswered waits five years before asking for the same thing again.
 | A suit against a cartel | A firm seeking Cheaper Inputs with 30 Connections, whose input a cartel your antitrust law forbids makes | Your government sues the cartel's firm at once, at no cost in approval |
 | A law or a tariff | A firm whose goal scores 70 or more, with 40 Connections (see [Petitions for a law or a tariff](#petitions-for-a-law-or-a-tariff)) | A pledge: the tariff set at once and kept five years, or the law begun within two years |
 | Relief | A failing firm with 5% of your building levels, or Favored (see [Relief for a failing firm](#relief-for-a-failing-firm)) | A tariff kept five years, or a relief line from the treasury |
-| Protection abroad | A firm seeking Security of Its Assets Abroad whose concession reaches Trouble 60 or faces expulsion (see [Pulled abroad](#pulled-abroad)) | Your Involvement in the region rises, and you guarantee the concession for ten years, or on a frontier stake a claim to the land |
+| Protection abroad | A firm seeking Security of Its Assets Abroad whose concession reaches Trouble 60 or faces expulsion (see [Pulled abroad](#pulled-abroad)) | Your Involvement in the region rises, and you guarantee the concession for ten years, or on a frontier stake a claim to the land and take colonization rights over its people |
 
 Show Details on one of your firms opens State Actions, a row of buttons; a
 grayed one says what it lacks, and each says on hover what it does and costs.
@@ -1152,12 +1152,13 @@ Abroad section says the petition is coming, beside its Expel button.
 
 | Answer | You | The firm |
 |---|---|---|
-| Back | Your Involvement in the region rises by 1,500 at once. In a country, you guarantee the concession: its Trouble falls by 30 while your pledge holds, your relations with the host fall by 20, and you pledge to protect it for ten years. On a frontier, you stake a claim to the state region and the trading post speeds your colony there twice over | Its Connections rise 15; it may ask again in two years |
+| Back | Your Involvement in the region rises by 1,500 at once. In a country, you guarantee the concession: its Trouble falls by 30 while your pledge holds, your relations with the host fall by 20, and you pledge to protect it for ten years. On a frontier, you stake a claim to the state region and take colonization rights over the people who hold it, with a ten-year truce both ways: a colony of yours there grows faster, and neither of you may make war on the other meanwhile | Its Connections rise 15; it may ask again in two years |
 | Stand aside | Nothing | It answers its trouble on its own, at its own risk |
 | Forbid | The concession is to close and the Involvement it built comes off you; your relations with the host rise by 10, and the firm's executive's interest group loses 2 approval | Its Connections fall 30 and its Grievance rises; it may not obey |
 
 Backing a firm on a frontier is not a colony by itself: it gives you the
-claim and the Involvement a colony needs, and you plant the colony yourself in
+claim, the Involvement and the colonization rights a colony needs, as if you
+had won a war against the people there, and you plant the colony yourself in
 the colonization lens. A Favored firm's petition left to its countdown is
 backed, and the event and the alert say so.
 

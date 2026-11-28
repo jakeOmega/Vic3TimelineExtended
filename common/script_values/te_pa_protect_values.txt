@@ -48,8 +48,9 @@ te_pa_pr_guard_cut = 30
 te_pa_pr_guard_relations = -20
 te_pa_pr_pledge_years = 10
 te_pa_pr_redress_months = 24
-# Against a decentralized nation: the home's trading post in the state region speeds its colony this many times the
-# post's own while the pledge holds (te_pa_cn_post_mult).
+# Against a decentralized nation: while the pledge holds and the home holds no colonization rights over the host (the
+# fallback, te_pa_cn_post_write), the home's trading post in the state region speeds its colony this many times the
+# post's own (te_pa_cn_post_mult).
 te_pa_pr_back_post_mult = 2
 
 te_pa_pr_pledge_until = {
@@ -649,12 +650,12 @@ te_pa_v_fm_months = {
 # The self-checks (te_pa_protect_effects.txt)
 # ---------------------------------------------------------------------------
 
-# colony_from_script (probe 5): read for this many months after the first Back on the frontier.
-te_pa_sc_col_months = 24
+# colonization_rights_pact (probe 5's answer): read this many months after the first rights created.
+te_pa_sc_col_months = 1
 # play_from_script (probe 6) and involvement_taken_back (probe 1's negative half): read the month after.
 # involvement_taken_back arms only where the Involvement taken back is at least this much.
 te_pa_sc_inv_back_enough = 2500
-# Months since colony_from_script was armed.
+# Months since colonization_rights_pact was armed.
 te_pa_sc_col_since = {
 	value = 0
 	if = {

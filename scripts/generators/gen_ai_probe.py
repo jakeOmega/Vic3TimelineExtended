@@ -527,7 +527,7 @@ PA_LEDGER = {
     # ladder's open defiance and a turn to a protector are § 4.6's major tier, but they follow a Forbid rather than
     # being declared on the frame, so they count as outcomes: only 30 is a declaration (the reader matches pa_declare).
     140: ("outcome", "has its concession guaranteed by its government"),
-    141: ("outcome", "has its government stake a claim behind its trading post"),
+    141: ("outcome", "has its government claim the land and take colonization rights behind its trading post"),
     142: ("outcome", "gives up its concession as its government ordered"),
     143: ("routine", "keeps its concession open against orders, in secret"),
     144: ("outcome", "is exposed keeping its concession open against orders"),

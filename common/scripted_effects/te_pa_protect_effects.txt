@@ -1,8 +1,8 @@
 ﻿# Private Actors, pulled abroad (docs/systems/mod_systems/private_actors.md § Pulled Abroad; spec §§ 7.4-7.6, 8.6, 12,
 # probes 1, 5 and 6; plan Task 10). A firm whose concession abroad is in trouble petitions its government for
 # protection, a major move on the declared-move frame (kind protection, code 5, te_pa_moves_effects.txt). Back commits
-# the state (Involvement of its own, a guarantee and a ten-year pledge against a country, a claim to the land on the
-# frontier); Stand aside leaves the firm to its own answers; Forbid orders it out, and the firm climbs § 7.5's ladder
+# the state (Involvement of its own, a guarantee and a ten-year pledge against a country, a claim to the land and
+# vanilla's colonization rights on the frontier); Stand aside leaves the firm to its own answers; Forbid orders it out, and the firm climbs § 7.5's ladder
 # by its Boldness (comply, stay quietly, defy openly, seek a protector). A concession lost while pledged gives the
 # state two years to press a play (vanilla's for investment rights, an open market or a protectorate) or break its
 # word. A firm whose concession's Trouble comes from the host's government puts secret money behind the host's side
@@ -13,7 +13,8 @@
 # On a concession's slot (state scope, N = 1 or 2), beside Task 9's:
 #   te_pa_c<N>_answer  the last answer to a petition for it: 1 Back, 0 Stand aside, -1 Forbid (unset: never asked)
 #   te_pa_c<N>_pledge  the month until which the home's pledge holds (Back against a country: Trouble -30 meanwhile)
-#   te_pa_c<N>_back    the month until which Back on the frontier speeds the home's colony there (its trading post)
+#   te_pa_c<N>_back    the month until which Back on the frontier holds (its colonization rights' truce; the trading
+#                      post's doubled growth stands in while the home holds no colonization rights over the host)
 #   te_pa_c<N>_quiet   1: kept open against orders in secret (Stay quietly)
 #   te_pa_c<N>_defy    1: kept open in open defiance (Defy openly)
 #   te_pa_c<N>_seek    1: its firm has turned to a protector, the home's countdown running
@@ -159,7 +160,7 @@ te_pa_pr_target_load = {
 }
 
 # Company scope. Back: Connections +15, the wait to ask again, and on the concession, if it still stands, the state's
-# Involvement step and the guarantee (a country) or the claim (the frontier). One lost before the answer (to a
+# Involvement step and the guarantee (a country) or a claim and colonization rights (the frontier). One lost before the answer (to a
 # nationalization) is a pledge lost at once: the redress opens (§ 7.4: the state acts within two years).
 te_pa_pr_back_do = {
 	te_pa_pr_target_load = yes
@@ -225,11 +226,13 @@ te_pa_pr_back_involve = {
 
 # State scope, slot N (scope:te_pa_cn_firm, scope:te_pa_home, scope:te_pa_cn_host). Back on the concession itself, the
 # state's Involvement step first (te_pa_pr_back_involve), then:
-#   - the frontier (kind 2): the state stakes a claim to the state region for the home and its trading post speeds
-#     the home's colony there twice over for the pledge's ten years (Task 9's te_pa_cn_post_write reads _back). No
-#     effect in 1.15.2's list starts a colony (probe 5, answered offline: te_pa.140's text says what Back does), so
-#     the claim and the Involvement are the state's decision to colonize, and colony_from_script reads whether a
-#     colony follows;
+#   - the frontier (kind 2): the state stakes a claim to the state region for the home (while a claimant holds
+#     Engaged Involvement there, only claimants may colonize it), and the home takes vanilla's colonization rights over
+#     the host (te_pa_pr_col_rights: the pact a won native uprising leaves, which speeds the holder's colonization of
+#     the nation's land, held by a two-way truce of the pledge's ten years). No effect in 1.15.2's list starts a colony (probe 5, answered offline),
+#     so the rights speed a colony the home starts itself, as after a won uprising. While the home holds no such
+#     pact (at war with the host, or the engine refused it: colonization_rights_pact reads which), the trading post
+#     speeds the colony twice over instead (Task 9's te_pa_cn_post_write reads _back);
 #   - a country (kind 1): the guarantee, its Trouble down by 30 now and while the pledge holds, relations with the
 #     host -20, and the ten-year pledge (a loss meanwhile opens the redress, te_pa_pr_lost).
 te_pa_pr_back = {
@@ -244,7 +247,10 @@ te_pa_pr_back = {
 				add_claim = scope:te_pa_home
 			}
 		}
-		te_pa_debug_col_arm = yes
+		save_scope_as = te_pa_pr_cr_state
+		clear_saved_scope = te_pa_pr_cr_host
+		owner ?= { save_scope_as = te_pa_pr_cr_host }
+		scope:te_pa_home = { te_pa_pr_col_rights = yes }
 		te_pa_cn_log_home = { N = $N$ VERB = 141 KNOWN = 1 }
 	}
 	else = {
@@ -255,6 +261,27 @@ te_pa_pr_back = {
 		}
 		scope:te_pa_home = { change_relations = { country = scope:te_pa_cn_host value = te_pa_pr_guard_relations } }
 		te_pa_cn_log_both = { N = $N$ VERB = 140 KNOWN = 1 }
+	}
+}
+
+# Country scope, the home (scope:te_pa_pr_cr_host the decentralized nation, scope:te_pa_pr_cr_state the trading post's
+# state). Vanilla's colonization rights (the diplomatic action colonization_rights: a one-sided pact, the second
+# country granting it to the first, so the home creates it) and the truce its requirement_to_maintain reads
+# (has_truce_with), both ways as a won native uprising leaves it, for the pledge's ten years (120 months, a literal:
+# te_pa_pr_pledge_years x 12; test_private_actors_protect.py holds the two together). Not while at war with the host
+# or while it already holds the rights (vanilla's own, from an uprising, or an earlier Back's). The first is armed for
+# colonization_rights_pact.
+te_pa_pr_col_rights = {
+	if = {
+		limit = {
+			exists = scope:te_pa_pr_cr_host
+			scope:te_pa_pr_cr_host = { is_country_type = decentralized }
+			NOT = { has_war_with = scope:te_pa_pr_cr_host }
+			NOT = { has_diplomatic_pact = { who = scope:te_pa_pr_cr_host type = colonization_rights } }
+		}
+		create_bidirectional_truce = { country = scope:te_pa_pr_cr_host months = 120 }
+		create_diplomatic_pact = { country = scope:te_pa_pr_cr_host type = colonization_rights }
+		te_pa_debug_col_arm = yes
 	}
 }
 
@@ -1829,13 +1856,16 @@ te_pa_protect_clear = {
 # The self-checks (CLAUDE.md, "In-game checks"; docs/testing/private-actors-playtest.md's Self-checks)
 # ---------------------------------------------------------------------------
 
-# colony_from_script (probe 5). 1.15.2's effect list has no effect that starts a colony, so Back on the frontier stakes
-# a claim and adds Involvement, and this reads what follows: armed at the first Back on the frontier (state scope,
-# slot loaded: the state region and the home, and whether its law allows colonial affairs). Read at the home's
-# monthly pulse for te_pa_sc_col_months: OK once the home holds a state under colonization in that state region (a
-# colony followed the claim; the line says whether its law has colonial affairs and whether the backed trading post
-# reaches it), BROKEN at the end with none. Fallback (built): the trading post's growth modifier, twice over while
-# backed, speeds a colony the home starts itself.
+# colonization_rights_pact (probe 5's answer). No effect starts a colony, so Back on the frontier gives the home
+# vanilla's colonization rights over the host with a two-way truce (te_pa_pr_col_rights). Two engine facts are
+# unread: whether create_diplomatic_pact makes a pact vanilla marks unselectable (selectable = { always = no }: vanilla
+# grants it only at a native uprising's end), and whether the pact's requirement (has_truce_with) holds on the truce
+# script makes. Armed at the first rights created (country scope, the home: the host, the trading post's state, the
+# month, whether its law allows colonial affairs); read at the home's monthly pulse te_pa_sc_col_months later: OK if
+# the home holds the pact and the truce (the line says whether a colony of the home grows in the state region yet),
+# BROKEN if not (pact=0: refused or cancelled at once). Fallback (built, automatic): while the home holds no rights
+# over the host, its trading post speeds the colony twice over (te_pa_cn_post_write); or a play of the mod's own whose
+# war goal is colonization_rights.
 te_pa_debug_col_arm = {
 	if = {
 		limit = {
@@ -1843,12 +1873,13 @@ te_pa_debug_col_arm = {
 			NOT = { has_global_variable = te_pa_sc_col_armed }
 		}
 		set_global_variable = { name = te_pa_sc_col_armed value = 1 }
-		set_global_variable = { name = te_pa_sc_col_state value = this }
-		set_global_variable = { name = te_pa_sc_col_home value = scope:te_pa_home }
+		set_global_variable = { name = te_pa_sc_col_state value = scope:te_pa_pr_cr_state }
+		set_global_variable = { name = te_pa_sc_col_home value = this }
+		set_global_variable = { name = te_pa_sc_col_host value = scope:te_pa_pr_cr_host }
 		set_global_variable = { name = te_pa_sc_col_month value = te_history_month_index }
 		set_global_variable = { name = te_pa_sc_col_affairs value = 1 }
 		if = {
-			limit = { scope:te_pa_home = { has_law = law_type:law_no_colonial_affairs } }
+			limit = { has_law = law_type:law_no_colonial_affairs }
 			set_global_variable = { name = te_pa_sc_col_affairs value = 0 }
 		}
 	}
@@ -1860,8 +1891,27 @@ te_pa_debug_col_read = {
 		limit = {
 			has_global_variable = te_pa_sc_col_armed
 			global_var:te_pa_sc_col_home ?= this
+			te_pa_sc_col_since >= te_pa_sc_col_months
 		}
 		save_scope_as = te_pa_sc_col_home_now
+		set_global_variable = { name = te_pa_sc_col_pact value = 0 }
+		set_global_variable = { name = te_pa_sc_col_truce value = 0 }
+		set_global_variable = { name = te_pa_sc_col_colony value = 0 }
+		global_var:te_pa_sc_col_host ?= { save_scope_as = te_pa_sc_col_host_now }
+		if = {
+			limit = {
+				exists = scope:te_pa_sc_col_host_now
+				has_diplomatic_pact = { who = scope:te_pa_sc_col_host_now type = colonization_rights }
+			}
+			set_global_variable = { name = te_pa_sc_col_pact value = 1 }
+		}
+		if = {
+			limit = {
+				exists = scope:te_pa_sc_col_host_now
+				has_truce_with = scope:te_pa_sc_col_host_now
+			}
+			set_global_variable = { name = te_pa_sc_col_truce value = 1 }
+		}
 		if = {
 			limit = {
 				global_var:te_pa_sc_col_state ?= {
@@ -1873,14 +1923,19 @@ te_pa_debug_col_read = {
 					}
 				}
 			}
-			debug_log = "TE_SELF_CHECK OK colony_from_script months=[GetGlobalVariable('te_pa_sc_col_month').GetValue|0] colonial_affairs=[GetGlobalVariable('te_pa_sc_col_affairs').GetValue|0] (a colony of the home grows in the state region where it backed its firm's trading post: the claim and the Involvement Back gives were followed) date=[TimeKeeper.GetCurrentDate.GetString]"
-			te_pa_debug_col_done = yes
+			set_global_variable = { name = te_pa_sc_col_colony value = 1 }
 		}
-		else_if = {
-			limit = { te_pa_sc_col_since >= te_pa_sc_col_months }
-			debug_log = "TE_SELF_CHECK BROKEN colony_from_script colonial_affairs=[GetGlobalVariable('te_pa_sc_col_affairs').GetValue|0] (two years after Back on the frontier the home has no colony in the state region: no script effect starts one, and the claim and the Involvement were not followed. Fallback, built: the trading post's growth modifier for a colony the home starts itself; or the owner's call, set_state_owner on the frontier state, which gives the land at once rather than a colony) date=[TimeKeeper.GetCurrentDate.GetString]"
-			te_pa_debug_col_done = yes
+		if = {
+			limit = {
+				global_var:te_pa_sc_col_pact ?= 1
+				global_var:te_pa_sc_col_truce ?= 1
+			}
+			debug_log = "TE_SELF_CHECK OK colonization_rights_pact pact=1 truce=1 colony=[GetGlobalVariable('te_pa_sc_col_colony').GetValue|0] colonial_affairs=[GetGlobalVariable('te_pa_sc_col_affairs').GetValue|0] (a month after Back on the frontier the home holds vanilla's colonization rights over the host and the truce they need: script makes the pact, and the trading post's doubled growth stands down) date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
+		else = {
+			debug_log = "TE_SELF_CHECK BROKEN colonization_rights_pact pact=[GetGlobalVariable('te_pa_sc_col_pact').GetValue|0] truce=[GetGlobalVariable('te_pa_sc_col_truce').GetValue|0] colony=[GetGlobalVariable('te_pa_sc_col_colony').GetValue|0] (a month after Back on the frontier the home lacks the colonization rights or their truce: pact=0 means create_diplomatic_pact refused a pact vanilla marks unselectable, or its requirement cancelled it at once. Fallback, built and automatic: the trading post's growth twice over while the home holds no rights; or a play of the mod's own with the colonization_rights war goal) date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
+		te_pa_debug_col_done = yes
 	}
 }
 
@@ -1889,8 +1944,12 @@ te_pa_debug_col_done = {
 	remove_global_variable = te_pa_sc_col_armed
 	remove_global_variable = te_pa_sc_col_state
 	remove_global_variable = te_pa_sc_col_home
+	remove_global_variable = te_pa_sc_col_host
 	remove_global_variable = te_pa_sc_col_month
 	remove_global_variable = te_pa_sc_col_affairs
+	remove_global_variable = te_pa_sc_col_pact
+	remove_global_variable = te_pa_sc_col_truce
+	remove_global_variable = te_pa_sc_col_colony
 }
 
 # play_from_script (probe 6): armed as the first play is pressed (country scope, the home; scope:te_pa_rd_host_now),
