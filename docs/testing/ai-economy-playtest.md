@@ -673,3 +673,18 @@ At most once a year (it looks monthly, and runs the first month its gate holds) 
 | **Goods in a war.** AI countries at war after the pass: shortages of small arms, artillery, tanks and the mod's unit goods; `army_power` against the baseline. | Small arms and the rest bought more (raised modern conscripts buy goods where Irregular Infantry buys none), shortages no worse than the baseline's regulars show, and `army_power` up. | Shortages common and organization low: the cost the design named; the owner's call (fewer types cleared, or the pass for great powers only). |
 | **The rebuilt mix.** The infantry share of the rebuilt pools, by type after a clear: from two saves, a battalion record's building and type, since the probe's `u_new` reads 0 (a combat unit holds no variables, 2026-11-26; #2090). | Mostly infantry, as the formation defaults put first. The measurement's Dutch state rebuilt with no infantry (17 Motorized Artillery, 19 Light Tanks). | Few infantry in many rebuilt pools: the AI fills a center from all its formation's default types; a battalion mix the owner may want shaped. |
 | **Russia's Irregular pool.** Russia's Irregular Infantry count by year (R1). | Falling at its first year at peace after Trench Works, and staying low. | Growing again: Russia's defaults are themselves Irregular (the self-check's `stale`), which this pass cannot change. |
+
+## The AI chooses methods by profit (#1877, 2026-11-28)
+
+`extra_defines.txt` sets `NAI.PRODUCTION_METHOD_PRODUCED_VALUE_FACTOR` and `PRODUCTION_METHOD_EMPLOYMENT_CHANGE_FACTOR` to 0. The owner, 2026-11-28: "include the defines change for now and check through the next long game how the AI does." What one five-year run showed, and what it can't: `docs/systems/mod_systems/construction.md`, "The AI chooses methods by profit". No self-check: the defines load or they don't, and the first row shows which.
+
+### Checks
+
+| Check | Expect | If it fails |
+|---|---|---|
+| **The defines bite.** AI industry and mines on No Automation, and plantations and mines on Road Carts, within a year of loading. | Rising at once: in the 1925 run half the automation-capable levels of 16 large AI economies were off after five years, against 22%. | Unchanged: the two lines aren't read (another mod's NAI block, a typo). |
+| **The big economies.** GDP and GDP per head of the 20 largest AI economies by year, against the observer baselines. | Ahead, by the most in the middle eras. | Level or behind: delete the two lines. |
+| **The labor-short late game.** The same from era 6 on; AI states with no unemployed or peasants; AI use of the mod's own automation methods and Consumer Robotics. | Automation back wherever wages are high, since profit counts them. | Rich AI economies short of workers with automation off: restore part of the employment factor. |
+| **Retooling** (default rule only; the 1925 run had it off). The probe's `rt_all`, `rt_mfg`, `rt_mine`, and AI method flips a year. | A first wave, then no more than before. | Levels retooling stay high: raise the stickiness, or restore part of the produced-value factor, which doesn't move with prices. |
+| **Infrastructure and Transportation.** The probe's `inf_short`, AI railway levels, the Transportation price. | No worse than the baselines (in the 1925 run no worse). | States short of infrastructure: the post's own warning. |
+| **Electrification.** AI Electricity made and used by year, with and without #2151's pass. | Not later than in the baselines. | Later: many of vanilla's electric methods save labor, which the factor favored. |

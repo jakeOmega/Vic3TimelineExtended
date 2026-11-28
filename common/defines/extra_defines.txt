@@ -31,6 +31,16 @@ NAI = {
 	PRODUCTION_METHOD_STICKINESS_DOWNGRADE = 0.6	# vanilla 0.75. Score of non-current method is multiplied by this when it produces less (or equal) goods base value in total
 	PRODUCTION_METHOD_CHANCE_TO_CHANGE = 0.05		# vanilla 0.1. Chance that the AI will consider changing a production method when evaluating methods
 
+	# The AI scores a method by the profit it would make (owner, 2026-11-28: "include the defines change for now and
+	# check through the next long game how the AI does"). Vanilla adds a quarter of the base value of what the method
+	# makes, then multiplies or divides the whole score by 1 + 2 x the share of labor saved or added (x3 where a state
+	# has no spare labor), though the profit already counts the wages: a method that earns less can win. One five-year
+	# test run from 1925, with the electrification pass (#2151): GDP per head of 16 large AI economies +10.4% against
+	# four unchanged runs that spread -1.5 to +1.9%; no run of these two lines alone finished, and the save plays with
+	# retooling off. Evidence and limits: docs/systems/mod_systems/construction.md, "The AI chooses methods by profit".
+	PRODUCTION_METHOD_PRODUCED_VALUE_FACTOR = 0		# vanilla 0.25. Per pound of produced goods in base value
+	PRODUCTION_METHOD_EMPLOYMENT_CHANGE_FACTOR = 0	# vanilla 2.0. The score is multiplied or divided by 1 + this x the share of labor added or saved
+
 	# The reserve gate on a new construction (#1877, 2026-11-16): vanilla 0.1, "if gold reserves are less than this
 	# after adding the cost of a new construction, don't queue it". In a market game a tenth held a government with a
 	# surplus idle while it saved: in an AI-only run of 1925-1947 the 20 largest AI economies had nothing queued in 36%
