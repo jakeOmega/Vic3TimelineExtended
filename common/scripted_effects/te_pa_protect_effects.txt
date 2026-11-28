@@ -160,10 +160,7 @@ te_pa_pr_back_do = {
 			exists = scope:te_pa_cn_host
 			scope:te_pa_cn_state = { te_pa_pr_holds_live = yes }
 		}
-		scope:te_pa_cn_state = {
-			te_pa_pr_back_involve = yes
-			te_pa_pr_on_slot = { DO = back }
-		}
+		scope:te_pa_cn_state = { te_pa_pr_on_slot = { DO = back } }
 	}
 	else_if = {
 		limit = { exists = scope:te_pa_cn_host }
@@ -214,7 +211,8 @@ te_pa_pr_back_involve = {
 	}
 }
 
-# State scope, slot N (scope:te_pa_cn_firm, scope:te_pa_home, scope:te_pa_cn_host). Back on the concession itself:
+# State scope, slot N (scope:te_pa_cn_firm, scope:te_pa_home, scope:te_pa_cn_host). Back on the concession itself, the
+# state's Involvement step first (te_pa_pr_back_involve), then:
 #   - the frontier (kind 2): the state stakes a claim to the state region for the home and its trading post speeds
 #     the home's colony there twice over for the pledge's ten years (Task 9's te_pa_cn_post_write reads _back). No
 #     effect in 1.15.2's list starts a colony (probe 5, answered offline: te_pa.140's text says what Back does), so
@@ -223,6 +221,7 @@ te_pa_pr_back_involve = {
 #   - a country (kind 1): the guarantee, its Trouble down by 30 now and while the pledge holds, relations with the
 #     host -20, and the ten-year pledge (a loss meanwhile opens the redress, te_pa_pr_lost).
 te_pa_pr_back = {
+	te_pa_pr_back_involve = yes
 	set_variable = { name = te_pa_c$N$_answer value = 1 }
 	if = {
 		limit = { var:te_pa_c$N$_kind ?= 2 }
@@ -1073,7 +1072,6 @@ te_pa_pp_reverse = {
 		te_pa_pr_country_refresh = yes
 		te_pa_pp_ev_load = yes
 		scope:te_pa_cn_state = {
-			te_pa_pr_back_involve = yes
 			if = {
 				limit = { scope:te_pa_home.var:te_pa_pp_ev_n ?= 1 }
 				te_pa_pp_reversed = { N = 1 }

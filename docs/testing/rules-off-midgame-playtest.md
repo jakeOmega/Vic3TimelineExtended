@@ -277,12 +277,16 @@ firms' `te_pa_goal`, `te_pa_funds`, `te_pa_cartel`, `te_pa_found`,
    "<company> Concession" and no "<company> Trading Post" is on any state, the global lists `te_pa_concession_states`
    and `te_pa_post_states` are gone, the host's expulsion (`te_pa_ex_months` and the rest of `te_pa_ex_*`) is gone, and
    the Abroad section's rows (`te_pa_ab_here`, `te_pa_ab_out`) are gone. The Map Room's Concessions pick leaves the
-   page, and the seat and laboratory marks (`te_pa_st_seat`, `te_pa_st_lab`) lapse within a hundred days.
+   page, and the seat and laboratory marks (`te_pa_st_seat`, `te_pa_st_lab`) lapse within a hundred days. No country
+   holds "Defiant Firm Abroad", "Broken Pledge Abroad", "Reversed Order Abroad" or "Pressing a Pledge"; a redress
+   (`te_pa_rd_until`), a protector's countdown (`te_pa_pp_months`, its slot's `te_pa_c<N>_seek`), a candidate's request
+   (`te_pa_pq_*`) and the marks of moves abroad (`te_pa_fm_*`, so the "A Move Abroad" alert) are gone.
 2. **The records stay**: each firm keeps `te_pa_init`, its goal, its currencies, its holdings (`te_pa_cartel`,
    `te_pa_reg`, `te_pa_found`, `te_pa_lab`, `te_pa_town`) and its `te_pa_turn_in`, which no longer counts down; a
    foundation's state keeps `te_pa_st_found_str`, a town's `te_pa_st_town_str` and a strikebreaking's
    `te_pa_st_sb_until`; a concession's state keeps its slot (`te_pa_c1_str` and the rest of `te_pa_c<N>_*`) and a
-   trading post's colony `te_pa_st_post_str`. The ledger stays as it was.
+   trading post's colony `te_pa_st_post_str`, with Task 10's marks on the slot (a pledge, a defiance, a quiet
+   concession, a protector's flag: `te_pa_c<N>_pledge`, `_defy`, `_quiet`, `_flag`). The ledger stays as it was.
 3. **Nothing runs**: over the next year no `te_pa_turns` rises and no ledger line is written.
 4. **Switched back on**, within a month the rows are back (one a firm), the turns count down from where they stopped,
    and a firm still past a threshold posts its notice once more. A case under way (`te_pa_case_end`) reaches its
@@ -296,7 +300,9 @@ firms' `te_pa_goal`, `te_pa_funds`, `te_pa_cartel`, `te_pa_found`,
    off, and the months off credit the firm nothing), its lift at the next state pulse after that; a firm still
    seeking Survival begins retrenching again at its next turn. The concessions' and trading posts' modifiers are back at
    the next state pulse; `te_pa_concession_states` is rebuilt at the first quarter of a firm that holds one, and the
-   expulsion that was under way counts as ended (the host may declare again after a year).
+   expulsion that was under way counts as ended (the host may declare again after a year). A defiance that still
+   stands puts "Defiant Firm Abroad" back at the next quarter, and a pledge or a protector's flag holds as it was; a
+   redress, a protector's countdown and the marks of moves abroad do not come back (the concession stays as it was).
 
 ## Self-checks
 

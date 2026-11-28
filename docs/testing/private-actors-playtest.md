@@ -51,6 +51,9 @@ turn-time checks wait for 20 firms, so the first lines come within a few months 
 | `relief_line_cost` (Task 8) | armed at the first relief line whose weekly cost is a pound or more, at the quarter, just before its modifier is applied (the owner's Energy and Industry Programs mirror read before); read at the owner's next monthly pulse | `after` is at least `before` plus 99% of `want`: `te_pa_relief_<type>`'s `country_expenses_add = 1` at the multiplier held in `var:te_pa_rm_<type>` reaches the budget, and its mirror reaches the Breakdown | `after` short: the multiplier didn't resolve against the owner, or `modifier:` doesn't read the script-only mirror (read the budget panel: a "<company> Relief Line" line under Government Expenses says which); another Energy and Industry program ending in the same month moves the sum too | the line as a monthly `add_treasury` of its cost from `te_pa_relief_firm_quarter`, outside the weekly budget, with an `OUTSIDE_THE_BUDGET` line in `gen_budget_breakdown.py` |
 | `state_holds_company` (probe 3) | armed as the first concession opens (its slot's `te_pa_c<N>_firm` set to the company); read at the slot's next quarter, before the quarter writes it again. A second line, `state_holds_company_gone`, arms as the first firm with a concession is disbanded (the company copied to `te_pa_sc_shc_gone` on the state) and reads at the state's pulse a month later | `state_holds_company`: the state variable reads back as that company. `_gone`: `resolves=0`, the variable no longer enters a scope once the company is gone | `state_holds_company`: the slot was found only by its firm type's number and home (`te_pa_cn_slot_of`'s second branch), so a state variable doesn't hold a company scope. `_gone resolves=1`: a dissolved company still enters a scope (the clear at `on_company_disbanded` keeps the slots clean either way) | built: the type's number and the home country name the firm (a country establishes a company type once); the Abroad rows' and the map's names then need the firm found through the home's companies (`any_company` by `te_pa_g_type`) |
 | `involvement_added` (probe 1) | armed at the first quarterly `add_involvement` in a region where the concession's home holds no interest tier (None); the adds of that concession summed; read after each add | the home's tier in the region rose (with `added`, what went in by then): Involvement added from a pulse stays long enough to move a tier | `added` reached 2,500 (vanilla's Texas entry's step from None) and the tier is still None: script-added Involvement doesn't stay, or `add_involvement`'s `value` takes no script value (the effect gets `scope:te_pa_cn_state.var:te_pa_cn_w_add`) | Involvement added once when a concession opens, a literal, and never taken back (probe 1's own); a literal ladder if only the script value fails |
+| `colony_from_script` (probe 5) | armed at the first Back on the frontier (the state region, the home, whether its law has colonial affairs); read at the home's monthly pulse for 24 months | the home holds a state under colonization in that state region within two years (`colonial_affairs` says whether its law allows it): a colony followed the claim and the Involvement Back gave | 24 months on, no colony of the home's there. No effect in 1.15.2 starts a colony (answered offline: `effects_summary.txt`), so Back stakes a claim (`add_claim`) and adds Involvement, and this reads whether the player or the AI then colonizes | built: the trading post's colony-growth modifier, twice over while backed, for a colony the home starts itself; the owner's call: `set_state_owner` on the frontier state, the land at once rather than a colony |
+| `play_from_script` (probe 6) | armed at the first play pressed over a lost pledge (`te_pa_rd_press`); read at the home's next monthly pulse | the home leads a play the host is party to, or is at war with it: vanilla's `dp_give_foreign_investment_rights`, `dp_open_market` or `dp_make_protectorate` started from script | no play of the home's against the host a month on: the type's `possible` (aggressive plays permitted, the interest marker investment rights requires) or the engine refused it | a play type of the mod's own for each of the three, as `dp_te_independence_war` is (not built) |
+| `involvement_taken_back` (probe 1, its negative half) | armed at the first Involvement of 2,500 or more taken back (Forbid's Comply or Stay quietly, Enforce the Order won, Compensate) where the home holds a tier in the region; read a month later | the home's tier in the region fell: a negative `add_involvement` takes Involvement back | the tier did not fall: it takes nothing back, or the home's other Involvement there holds the tier (look at the diplomatic lens's figure before and after) | take nothing back (spec § 16, probe 1); drop the add in `te_pa_pr_take_back` |
 
 ## An observer run (Task 11a)
 
@@ -581,3 +584,67 @@ python3 scripts/analysis/ai_probe_report.py report <run folder>/fixture_debug.lo
     laboratories drop off the map within about a hundred days of moving.
 134. **A firm dissolved, a state taken.** A disbanded firm's concessions end at once (the state's modifier goes at the
     next month); a concession whose state its home annexes ends at its next quarter ("no longer keeps its concession").
+
+### Pulled abroad (Task 10)
+
+135. **A petition for protection.** A firm seeking Security of Its Assets Abroad whose most troubled concession reaches
+    Trouble 60, or whose host declares an expulsion, petitions its government (the alert, the notice, the row's move
+    line: "protection of its concession abroad"). Six months on, `te_pa.140`: Back, Stand aside, Forbid, or as our
+    policy has it. Judge how often a country sees one: rare is right. The host's player and any country with an
+    interest in the region allied with or rival to either side see the yellow "A Move Abroad" alert for the six
+    months, and the host's Abroad row says the petition is under way.
+136. **Back against a country.** Our Involvement in the region rises at once by about 1,500 (look at the diplomatic
+    lens before and after), the concession's Trouble falls by 30 and stays down while the pledge holds, relations with
+    the host fall by 20, both ledgers say "has its concession in <state> guaranteed by its government for ten years",
+    and the Abroad row's hover says its home has pledged to protect it.
+137. **Back on the frontier.** Our Involvement rises, we hold a claim on the state region (the colonization lens), and
+    the ledger says "has its government stake a claim to the land around its trading post in <state>". If we start a
+    colony there, its growth reads about twice the trading post's usual speed (the state's modifiers). The event and,
+    for a Favored firm, the alert say what a lapsed countdown does. Owner's call: is a claim enough, or should Back
+    give the frontier state outright (`set_state_owner`)?
+138. **Stand aside and campaign money abroad.** After Stand aside, a bold firm (Boldness 30 or more on its row) whose
+    host's government is behind its Trouble (Command Economy, Cooperative Ownership, a closed trade policy, or poor
+    relations) puts secret money behind the host's group least hostile to foreign property: both ledgers "Author
+    unknown: a firm gives £… in secret to the … of <host>", the host's patronage of that group in its Politics
+    section, or its party's momentum in a campaign. If we run Election Interference against that host, its ledger
+    shows a second line.
+139. **Campaign money exposed.** The host's counterintelligence (or an Inquiry, item 140) exposes it: the line gets its
+    author, "is exposed giving money to …", relations −5, the concession's Trouble +20 for a year, and an expulsion
+    within the year costs 10 relations instead of 20.
+140. **Inquire.** On a foreign concession in our states, the Abroad row's Inquire button opens a year's inquiry
+    (grayed for a year after), our ledger says so, and a secret payment of the firm's there is likelier to come out.
+141. **Forbid, and Comply.** Connections −30 and Grievance +1 on the row, the executive's interest group −2 approval,
+    relations with the host +10. Most firms comply: the concession closes ("gives up its concession … as its
+    government ordered") and our Involvement in the region falls by what it had built (see `involvement_taken_back`).
+142. **Stay quietly.** A firm with Boldness 30 or more may keep the concession open at half strength in secret: our
+    ledger "Author unknown: a firm keeps its concession in <state> open against its government's orders", and our
+    Abroad section no longer lists it while the host's still does. Exposed at the firm's yearly roll: relations with
+    the host −10, the line gets its author, and the concession closes.
+143. **Defy openly.** A firm with Boldness 55 or more may defy us: the notice, both ledgers, "Defiant Firm Abroad" in
+    our modifiers (authority cost), every firm's Boldness +5 on their rows, and Enforce the Order on the firm's row.
+    The modifier goes the month the concession closes, by any road. Enforce the Order: a twelve-month case ("is taken
+    to court for defying …"); won, the concession closes and the firm's holdings halve; lost, "wins its case".
+144. **Seek a protector.** A firm with Boldness 75 or more, where a country with an interest in the region is not at
+    war with us, not our rival and not on poor terms, may ask it to take the concession under its flag: three
+    ledgers. A player candidate gets `te_pa.141`; declined, the firm defies us, keeps it quietly or complies as its
+    Boldness allows. Accepted, our "A Move Abroad" alert and the firm's detail line count six months down, then
+    `te_pa.142`: Reverse ("Reversed Order Abroad" for two years), Compensate (the treasury pays the quoted sum, the
+    firm's Grievance clears, the concession closes) or Let it go (the Abroad row's protector becomes the other
+    country, relations −20, and the region's Involvement it builds goes to the protector).
+145. **A pledge lost.** A pledged concession expelled, driven out by a rival or nationalized: `te_pa.143` at once.
+    Press a play: a vanilla play against the host starts (see `play_from_script`), "Pressing a Pledge" (infamy −50%)
+    for two years, both players told who pressed for it and why. Wait: starting our own play or war within two years
+    keeps the word ("has its government move against …"). Otherwise, or Let it pass: "Broken Pledge Abroad" for five
+    years, every firm's Boldness +5 and Connections −5, the notice.
+146. **AI governments.** An AI government answers petitions for protection by its army against the host's, its
+    infamy, its pacts with the host, its ruler's ideology and the firm's backers in government, the reason on the
+    ledger line ("(the state's strength against the host)"…); it presses a play over a lost pledge, enforces against
+    a defiant firm, and answers a protector's countdown. Judge whether its answers read as reasoned.
+147. **A nationalization.** `decolonization_events.15`: each foreign firm whose concession is closed or troubled
+    petitions its government for protection that month (or, pledged, its home gets the redress). A backed petition
+    for a concession already gone opens the redress.
+148. **Incidents and expulsions say who.** A hired men's incident posts "An Incident in <state>" to both players,
+    naming the firm; an expulsion's notice to the firm's home gives the host's reason.
+149. **The rule off and on.** With a defiance, a pledge, a redress and a protector countdown under way, switch the rule
+    off: the four modifiers go at the next pulse, the redress, the countdown and the "A Move Abroad" alerts go; back
+    on, a standing defiance's cost returns at the next quarter, the pledge and the flag hold.

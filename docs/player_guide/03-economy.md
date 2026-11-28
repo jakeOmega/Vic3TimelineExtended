@@ -627,7 +627,7 @@ its position, three currencies, and holdings it builds: cartels, captured
 regulators, foundations, presses, laboratories, company towns and concessions
 abroad, money it puts behind the side it takes on your laws, research it pays
 for, how it handles its workers, and petitions you answer, a plea for rescue
-among them. You set a posture toward each of your firms and can act against them. The Private Actors tab of the Timeline Extended window shows what each
+and a call to protect a concession abroad among them. You set a posture toward each of your firms and can act against them. The Private Actors tab of the Timeline Extended window shows what each
 firm wants and why, for your country or, in National Info, any other.
 
 ### Firms and their goals
@@ -793,6 +793,7 @@ unanswered waits five years before asking for the same thing again.
 | A suit against a cartel | A firm seeking Cheaper Inputs with 30 Connections, whose input a cartel your antitrust law forbids makes | Your government sues the cartel's firm at once, at no cost in approval |
 | A law or a tariff | A firm whose goal scores 70 or more, with 40 Connections (see [Petitions for a law or a tariff](#petitions-for-a-law-or-a-tariff)) | A pledge: the tariff set at once and kept five years, or the law begun within two years |
 | Relief | A failing firm with 5% of your building levels, or Favored (see [Relief for a failing firm](#relief-for-a-failing-firm)) | A tariff kept five years, or a relief line from the treasury |
+| Protection abroad | A firm seeking Security of Its Assets Abroad whose concession reaches Trouble 60 or faces expulsion (see [Pulled abroad](#pulled-abroad)) | Your Involvement in the region rises, and you guarantee the concession for ten years, or on a frontier stake a claim to the land |
 
 Show Details on one of your firms opens State Actions, a row of buttons; a
 grayed one says what it lacks, and each says on hover what it does and costs.
@@ -1112,6 +1113,61 @@ firms' seats, company towns, laboratories and foundations.
 A newly independent country that nationalizes foreign property ends or
 troubles the concessions in it, and a retrenching firm stops paying for its
 weakest concession last.
+
+### Pulled abroad
+
+A firm whose concession reaches Trouble 60, or whose host declares it will
+expel it, petitions you for protection, six months in the open like any
+petition. A firm whose executive's interest group is in your government, or
+whom you favor, goes ahead of others asking that month. Its host, and any
+country with an interest in the region that is allied with or a rival of you
+or the host, sees an "A Move Abroad" alert for the six months, and the host's
+Abroad section says the petition is coming, beside its Expel button.
+
+| Answer | You | The firm |
+|---|---|---|
+| Back | Your Involvement in the region rises by 1,500 at once. In a country, you guarantee the concession: its Trouble falls by 30 while your pledge holds, your relations with the host fall by 20, and you pledge to protect it for ten years. On a frontier, you stake a claim to the state region and the trading post speeds your colony there twice over | Its Connections rise 15; it may ask again in two years |
+| Stand aside | Nothing | It answers its trouble on its own, at its own risk |
+| Forbid | The concession is to close and the Involvement it built comes off you; your relations with the host rise by 10, and the firm's executive's interest group loses 2 approval | Its Connections fall 30 and its Grievance rises; it may not obey |
+
+Backing a firm on a frontier is not a colony by itself: it gives you the
+claim and the Involvement a colony needs, and you plant the colony yourself in
+the colonization lens. A Favored firm's petition left to its countdown is
+backed, and the event and the alert say so.
+
+**A pledge lost.** If a concession you pledged to protect is expelled,
+nationalized or driven out by a rival, you have two years to act. An event
+offers to press a play against the host at once (for investment rights, an
+open market, or a protectorate over an unrecognized country), with the infamy
+you earn halved for two years; starting your own play or war against the host
+in time also keeps your word. If you do neither, your prestige suffers for five
+years, and every firm grows bolder toward you and loses 5 Connections.
+
+**Boldness.** A forbidden firm's answer follows its Boldness, 0 to 100, which
+its detail in the tab shows: higher with a bold executive, Grievance, a large
+share of its sector and Funds large against your treasury; lower with an
+executive attached to home, most of its assets at home, a large navy of yours
+and a strong interest of yours in the concession's region. Most firms comply.
+From 30, a firm may keep the concession open at half strength in secret, until
+your own scrutiny exposes it and embarrasses you with the host. From 55, it may
+defy you openly: you pay authority for as long as the concession stands, every
+firm grows bolder for ten years, and Enforce the Order on its row takes it to
+court for a year (won, the concession closes and its holdings halve). From 75,
+it may ask another country with an interest in the region to take the
+concession under its flag; if that country agrees, you have six months, shown
+on the top bar, to back the firm after all (at a cost in prestige and
+authority), pay it to give the concession up, or let the concession go to the
+other country, which then takes the Involvement it builds.
+
+**A friendlier government.** A bold firm whose host's government is behind its
+Trouble (a law against foreign property, or poor relations with you), and which
+you stood aside from or were never asked about, gives money in secret to the
+host's group least hostile to foreign property: patronage, or momentum for its
+party in an election. Both ledgers show it with the author unknown. The host's
+counterintelligence may expose it, and then the concession's Trouble rises, your
+relations with the host fall and the host may expel it at half the usual cost.
+For a foreign concession in your states, Inquire in the Abroad section opens a
+year's inquiry into its firm's money.
 
 ## Tariffs for all goods at once
 
