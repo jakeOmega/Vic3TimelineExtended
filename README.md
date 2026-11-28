@@ -248,6 +248,7 @@ A few directories are owned by **generators** — never hand-edit:
 - `common/buy_packages/00_buy_packages.txt` ← `pop_needs_curves.py`
 - `common/ideologies/modified.txt` ← `apply_ideologies.py` (input: `ideology_modifications.py`)
 - `common/interest_groups/zz_te_ig_female_chance.txt` ← `ig_feminism.py`
+- `common/interest_groups/zz_te_ig_attraction.txt` ← `scripts/generators/gen_ig_attraction.py`
 - `common/scripted_effects/extra_law_consistency_generated.txt` ← `gen_law_consistency.py`
 - `localization/english/te_*_l_english.yml` ← `organize_loc.py` (categorization)
 - `localization/english/te_un_button_effects_l_english.yml` ← `gen_un_button_descs.py` (effect descs)

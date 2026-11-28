@@ -6,10 +6,10 @@ good that Construction Sectors sell and that your government and investors buy,
 and most industry uses a little of it as upkeep. It runs from the first day of
 the game under the Free Market Construction game rule, which also offers four
 alternative settings. The rest of the chapter covers what construction costs in rich
-countries, how living-standard expectations adapt, what wealthy pops buy, the
-transport goods, power grids, the firms of the Private Actors game rule, setting
-tariffs for all goods at once, the Strategic Reserve journal entry, wartime demand
-for ammunition and the mod's new mineral deposits.
+countries, how living-standard expectations adapt and move interest groups,
+what wealthy pops buy, the transport goods, power grids, the firms of the Private
+Actors game rule, setting tariffs for all goods at once, the Strategic Reserve
+journal entry, wartime demand for ammunition and the mod's new mineral deposits.
 
 ## The construction market
 
@@ -379,6 +379,30 @@ otherwise would, because its people know others live better; one 10 points
 above it expects 1.6 less, which makes a rich, educated country easier to keep
 content. This comparison is added after the floors above, so it can take
 expectations below the base-game level.
+
+### Expectations and interest groups
+
+How your pops fare against their expectations also moves their politics. While
+your country's standard of living falls behind its expectations, middle-class
+pops lean toward the Petite Bourgeoisie and lower-class pops toward the Trade
+Unions, so a fall in living standards pulls politics apart to both sides. The
+pull grows with the shortfall, up to 15 SoL, but never past how far
+expectations have risen above the base-game level, so a country whose
+expectations still sit at that level feels none of it. While you run ahead of expectations, the Petite
+Bourgeoisie gain a little among pops outside farming, and the lift fades as
+expectations catch up. Each pop's own radicals and loyalists add a little:
+radical middle-class pops lean further to the Petite Bourgeoisie, radical
+workers to the Trade Unions, and loyal workers to the Petite Bourgeoisie. Each
+shows as its own line in an interest group's attraction breakdown.
+
+The Petite Bourgeoisie's pull from standard of living stops growing at SoL 10
+for lower-class pops and 20 for middle-class ones. In the base game it keeps
+growing, so that past about SoL 40 even a laborer leans more to the Petite
+Bourgeoisie than to the Trade Unions. Laws move the balance too: the
+Pro-Labor Ministry of Labor lowers Petite Bourgeoisie attraction by 15% and
+raises the Trade Unions' by 15%, the Pro-Capital one raises the Petite
+Bourgeoisie's and the Industrialists' by 10%, and Antitrust Enforcement raises
+the Petite Bourgeoisie's by 15%.
 
 ## Pop consumption at high wealth
 

@@ -35,6 +35,7 @@ POST_LOAD_REGENERATORS = [
     ("pop_needs_curves",              "pop_needs_curves"),
     ("apply_ideologies",              "apply_ideologies"),
     ("ig_feminism",                   "ig_feminism"),
+    ("gen_ig_attraction",             "scripts.generators.gen_ig_attraction"),
     ("pm_costs",                      "pm_costs"),
     ("resources",                     "resources"),
     ("gen_pb_principle_unlock_descs", "gen_pb_principle_unlock_descs"),
@@ -139,6 +140,7 @@ VANILLA_FILE_REGENERATORS = frozenset({
     "pop_needs_curves",
     "apply_ideologies",
     "ig_feminism",
+    "gen_ig_attraction",
     "resources",
 })
 
