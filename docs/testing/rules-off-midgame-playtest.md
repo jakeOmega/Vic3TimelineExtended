@@ -273,7 +273,8 @@ firms' `te_pa_goal`, `te_pa_funds`, `te_pa_cartel`, `te_pa_found`,
    country. No "<company> Company Town" of either kind and no "Strikebreakers" is on any state, and no interest group
    holds "Troops Sent Against Strikers", "Strike Put Down" or "Blood at a Favored Firm’s Gates". No "<company> Relief
    Line" is on any country, so the Budget breakdown's Energy and Industry Programs row loses it, and no "<company>
-   Relief Works" is on any state; no firm holds `te_pa_retrench`, and a relief line's `te_pa_rl_weekly` reads 0. No
+   Relief Works" is on any state; no firm holds `te_pa_retrench` or a standing nomination for relief
+   (`te_pa_rl_stand`), and a relief line's `te_pa_rl_weekly` reads 0. No
    "<company> Concession" and no "<company> Trading Post" is on any state, the global lists `te_pa_concession_states`
    and `te_pa_post_states` are gone, the host's expulsion (`te_pa_ex_months` and the rest of `te_pa_ex_*`) is gone, and
    the Abroad section's rows (`te_pa_ab_here`, `te_pa_ab_out`) are gone. The Map Room's Concessions pick leaves the

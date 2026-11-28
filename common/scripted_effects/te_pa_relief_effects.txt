@@ -13,10 +13,16 @@
 #                           quarter decays it (te_pa_retrench_cuts); te_pa_retrench_month its last cut
 #   te_pa_surv_turns        turns running at which its Survival score was te_pa_relief_score or more
 #   te_pa_relief_again      no new petition for relief before this month | te_pa_rescues  how often it was rescued
+#   te_pa_rl_stand          a standing nomination (§ 11.3), its rank: set at a turn where it would petition for relief
+#                           whether or not the slot is open, renominated each month the slot is open
+#                           (te_pa_relief_nominate_standing), gone once its petition is declared or it would no longer ask
 #   the line: te_pa_rl_until (the month its five years end), te_pa_rl_pay_from (weekly payments from this month: the
 #     grant, or two years on after a panic's payment at once), te_pa_rl_weekly (the weekly cost the quarter applied,
 #     0 while prepaid), te_pa_rl_paid_month (the month it was last settled), te_pa_rl_paid (what it has received),
 #     te_pa_rl_state (its seat at the grant, the lift's state), te_pa_rl_credit (a payment, staged)
+#   the Funds cap's raise (te_pa_funds_cap, so the cap clips no relief payment at the accrual it lands for):
+#     te_pa_rl_cap_due (payments credited since the last quarter's walk), te_pa_rl_cap_raise (what the walk's accrual
+#     holds above the cap: this quarter's payment and any since the last walk, a panic's two years among them)
 # On the country: te_pa_bold_swing (points, signed) and te_pa_bold_swing_until (§ 13: the swing and its ten-year
 #   timer), te_pa_rl_terms_firm (the firm a player's Rescue names a term for, staged for te_pa.101), te_pa_rl_amt (a
 #   payment, staged), te_pa_rm_<type> (each type's line's multiplier, generated), te_pa_rl_ev_cost (the event's quote)
@@ -76,6 +82,16 @@ te_pa_relief_turn = {
 			limit = { has_variable = te_pa_rl_until }
 			te_pa_relief_end = { VERB = 105 }
 		}
+	}
+	# § 11.3, a slump's order: a firm that would petition for relief stands nominated, with its rank, until its petition
+	# is declared or it would ask no longer, so a ballot it loses, or a slot it finds closed, doesn't send it to the
+	# back of the year (te_pa_relief_nominate_standing renominates it each month the slot is open).
+	if = {
+		limit = { te_pa_relief_wants = yes }
+		set_variable = { name = te_pa_rl_stand value = te_pa_relief_rank_value }
+	}
+	else = {
+		te_pa_drop = { VAR = te_pa_rl_stand }
 	}
 }
 
@@ -152,10 +168,13 @@ te_pa_retrench_end = {
 # ---------------------------------------------------------------------------
 
 # Company scope (scope:te_pa_home). Its relief line: what the treasury paid since the last settlement credited, then
-# ended when its five years are out or its seat has left the country, otherwise its cost refreshed (the line's one
-# refresh site: te_pa_gen_relief_apply, removed first; nothing while a panic's payment covers it) and its lift written
-# for the state pulse. Then a retrenching firm's next cut, a quarter after its last.
+# ended when its five years are out, otherwise its cost refreshed (the line's one refresh site: te_pa_gen_relief_apply,
+# removed first; nothing while a panic's payment covers it) and its lift written for the state pulse (a seat that has
+# left the country loses the lift there, te_pa_relief_lift_write, and the line pays on). The payments credited since
+# the last walk, this one's included, raise the Funds cap for this walk's accrual (te_pa_rl_cap_raise). Then a
+# retrenching firm's next cut, a quarter after its last.
 te_pa_relief_firm_quarter = {
+	te_pa_drop = { VAR = te_pa_rl_cap_raise }
 	if = {
 		limit = { has_variable = te_pa_rl_until }
 		te_pa_relief_settle = yes
@@ -173,6 +192,11 @@ te_pa_relief_firm_quarter = {
 			te_pa_gen_relief_apply = yes
 			te_pa_relief_lift_write = yes
 		}
+	}
+	if = {
+		limit = { has_variable = te_pa_rl_cap_due }
+		set_variable = { name = te_pa_rl_cap_raise value = var:te_pa_rl_cap_due }
+		remove_variable = te_pa_rl_cap_due
 	}
 	if = {
 		limit = {
@@ -264,8 +288,10 @@ te_pa_relief_settle = {
 
 # Company scope (scope:te_pa_home, te_pa_rl_credit staged). The money reaches the firm (§ 11.2, § 4.3): its Funds
 # are credited with what the treasury paid, and the home investment pool with the same sum, so that the claim is
-# real; what passes the claim's cap at the next accrual stays in the pool. The only writer of te_pa_funds that adds
-# money from outside the pool (test_private_actors_trust.SpendTest).
+# real. The sum also raises the claim's cap at the next quarter's accrual (te_pa_rl_cap_due, then te_pa_rl_cap_raise),
+# so the cap doesn't clip it as it lands; what the firm still holds past its cap at the accrual after that goes back
+# to the pool's share, as any claim's does. The only writer of te_pa_funds that adds money from outside the pool
+# (test_private_actors_trust.SpendTest).
 te_pa_relief_credit = {
 	# Behind the staged figure (a scratch name, never set while a tooltip walks this), so the walk reads none of it.
 	if = {
@@ -278,6 +304,11 @@ te_pa_relief_credit = {
 				set_variable = { name = te_pa_rl_paid value = 0 }
 			}
 			change_variable = { name = te_pa_rl_paid add = var:te_pa_rl_credit }
+			if = {
+				limit = { NOT = { has_variable = te_pa_rl_cap_due } }
+				set_variable = { name = te_pa_rl_cap_due value = 0 }
+			}
+			change_variable = { name = te_pa_rl_cap_due add = var:te_pa_rl_credit }
 			save_scope_as = te_pa_rl_firm
 			scope:te_pa_home = {
 				set_variable = { name = te_pa_rl_amt value = scope:te_pa_rl_firm.var:te_pa_rl_credit }
@@ -629,8 +660,8 @@ te_pa_sa_end_relief = {
 
 # Country scope, each monthly pulse with the rule on (te_pa_monthly, after Task 5b's petitions, scope:te_pa_home): a
 # petition for relief under way opens Task 5b's record (te_pa_pt_open) as a petition for a law or a tariff does, so a
-# tariff ask is answered with 5b's own reads; an expired swing goes; the lifts' teardown latch resets once the rule is
-# back on; the self-check's read.
+# tariff ask is answered with 5b's own reads, and its firm's standing nomination goes; an expired swing goes; the
+# lifts' teardown latch resets once the rule is back on; the self-check's read.
 te_pa_relief_monthly = {
 	if = {
 		limit = {
@@ -639,6 +670,11 @@ te_pa_relief_monthly = {
 			te_pa_pt_is_open = no
 		}
 		te_pa_pt_open = yes
+	}
+	# Its petition declared, the firm's standing nomination has done its work.
+	if = {
+		limit = { var:te_pa_move_kind ?= 4 }
+		var:te_pa_move_firm ?= { te_pa_drop = { VAR = te_pa_rl_stand } }
 	}
 	if = {
 		limit = {
@@ -655,11 +691,35 @@ te_pa_relief_monthly = {
 	te_pa_relief_debug_read = yes
 }
 
+# Country scope, each monthly pulse with the rule on (te_pa_monthly, after the countdown and before the month's
+# settlement, te_pa_move_settle; scope:te_pa_home): § 11.3's order across a slump. While the slot is open, every firm
+# standing nominated (te_pa_rl_stand) that would still ask is put on this month's ballot again (te_pa_do_declare_relief:
+# its ask and its rank, then the frame's own nomination), so the largest failing firm still asking declares first,
+# whatever month its turn falls in; one that would no longer ask loses its standing. The frame's ballot is unchanged:
+# the month's best candidate declares, the rest are forgotten until next month.
+te_pa_relief_nominate_standing = {
+	if = {
+		limit = { te_pa_move_slot_open = yes }
+		every_company = {
+			limit = { has_variable = te_pa_rl_stand }
+			if = {
+				limit = { te_pa_can_declare_relief = yes }
+				te_pa_do_declare_relief = yes
+			}
+			else = {
+				remove_variable = te_pa_rl_stand
+			}
+		}
+	}
+}
+
 # Country scope, te_pa_teardown (the rule switched off). Every firm type's relief line cost off this country (a
 # generated effect, so it reaches a modifier whose firm has gone), each line settled to now and its weekly cost set to
-# 0, so the months the rule is off credit nothing (its five years keep running); the retrenchment flags go (a firm
-# still seeking Survival begins again at its next turn); and, once for the world, every lift off its state (the state
-# pulse applies nothing with the rule off).
+# 0, so the months the rule is off credit nothing (its five years keep running); the retrenchment flags and the
+# standing nominations go (a firm still seeking Survival begins again at its next turn); the events' staged figures go;
+# and, once for the world, every lift off its state (the state pulse applies nothing with the rule off). The Boldness
+# swing (te_pa_bold_swing, _until, its timer running on) and the types' multipliers (te_pa_rm_<type>, 0 or the last
+# applied, rewritten at the quarter's apply) stay on the country (private_actors.md § The Rule).
 te_pa_relief_teardown = {
 	save_scope_as = te_pa_home
 	every_company = {
@@ -673,7 +733,13 @@ te_pa_relief_teardown = {
 		remove_variable = te_pa_retrench
 		te_pa_drop = { VAR = te_pa_retrench_month }
 	}
+	every_company = {
+		limit = { has_variable = te_pa_rl_stand }
+		remove_variable = te_pa_rl_stand
+	}
 	te_pa_drop = { VAR = te_pa_rl_terms_firm }
+	te_pa_drop = { VAR = te_pa_rl_ev_cost }
+	te_pa_drop = { VAR = te_pa_rl_ev_bold }
 	if = {
 		limit = {
 			NOT = { has_global_variable = te_pa_lift_torn }
@@ -698,6 +764,9 @@ te_pa_relief_clear = {
 		te_pa_relief_lift_off = yes
 	}
 	te_pa_relief_line_drop = yes
+	te_pa_drop = { VAR = te_pa_rl_cap_due }
+	te_pa_drop = { VAR = te_pa_rl_cap_raise }
+	te_pa_drop = { VAR = te_pa_rl_stand }
 	te_pa_drop = { VAR = te_pa_retrench }
 	te_pa_drop = { VAR = te_pa_retrench_month }
 	te_pa_drop = { VAR = te_pa_surv_turns }

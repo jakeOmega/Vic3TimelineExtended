@@ -481,7 +481,10 @@ python3 scripts/analysis/ai_probe_report.py report <run folder>/fixture_debug.lo
     country's building levels, or Favored, declares a petition for relief: the alert, the row's move line ("a relief
     line from the treasury" or "a tariff to save it") and the ledger's "petitions the government for …".
 103. **The largest goes first.** In a slump with several failing firms, the largest (by its share of the country's
-    building levels) declares first, and before any other petition that month; the rest wait the twelve months.
+    building levels) declares first, and before any other petition that month; the rest wait the twelve months. Across
+    months too: a larger failing firm whose turn falls after a smaller one's, or that found the slot closed at its
+    turn, still declares first when the slot opens (it stands nominated, `te_pa_rl_stand` on the firm, renominated
+    each month the slot is open), and its standing goes once it declares or stops asking.
 104. **The tariff ask.** Where the market imports the firm's output and the country owns its market (no Tax Code
     customs option, a trade policy that lets a tariff collect), the petition asks for a tariff on its output one level
     up; `te_pa.100`'s description names the good and the level, and Rescue sets it the way Task 5b's petitions do
@@ -495,8 +498,11 @@ python3 scripts/analysis/ai_probe_report.py report <run folder>/fixture_debug.lo
     building levels as a share of GDP a year, never more than 0.5% of GDP a year (a firm with 5% of the levels: 1% of
     GDP asked, so 0.5%). The `relief_line_cost` self-check reads it.
 107. **The money reaches the firm.** Each quarter the firm's Funds and the investment pool both rise by what the
-    treasury paid since the last quarter (read `te_pa_funds`, `te_pa_rl_paid` and the pool's figure); Funds past the
-    claim's cap shrink to it at the accrual, and the pool keeps the rest. The firm stops retrenching at the Rescue.
+    treasury paid since the last quarter (read `te_pa_funds`, `te_pa_rl_paid` and the pool's figure); the accrual a
+    payment lands for holds it above the claim's cap (`te_pa_rl_cap_raise` on the firm, the payments since the last
+    quarter, a panic's two years included), so a firm at its cap still shows the payment in its Funds; at the accrual
+    after, what it holds past its cap shrinks to it, and the pool keeps the rest. The firm stops retrenching at the
+    Rescue.
 108. **The lift at the seat.** From the month after a Rescue the seat state shows "<company> Relief Works": its
     building types run at +10% throughput there and nowhere else. Whether a state modifier reaches only that state's
     buildings of the type is probe 12, Task 6's `state_throughput_reach` self-check; if it doesn't, the line pays funds

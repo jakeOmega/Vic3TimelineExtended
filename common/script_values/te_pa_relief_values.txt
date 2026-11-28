@@ -152,11 +152,20 @@ te_pa_rl_paid_since_value = {
 }
 
 # Company scope. Its Funds after a relief payment (te_pa_rl_credit, staged by te_pa_relief_credit). The claim is
-# then held to its cap at the quarter's accrual like any other (te_pa_funds_after_quarter); what passes the cap stays
-# in the investment pool, which received the whole sum.
+# then held to its cap at the quarter's accrual like any other (te_pa_funds_after_quarter), the cap raised by the
+# payment for that accrual (te_pa_rl_cap_raise_value), so the payment isn't clipped as it lands.
 te_pa_funds_after_relief = {
 	value = te_pa_v_funds
 	add = var:te_pa_rl_credit
+	min = 0
+}
+
+# Company scope. What a relief line's payments raise the Funds cap by at this quarter's accrual (te_pa_funds_cap,
+# te_pa_core_values.txt), 0 while none: the sums credited since the last quarter's walk and in it (a panic's two
+# years among them), so the cap doesn't clip a payment at the accrual it lands for.
+te_pa_rl_cap_raise_value = {
+	value = 0
+	if = { limit = { has_variable = te_pa_rl_cap_raise } value = var:te_pa_rl_cap_raise }
 	min = 0
 }
 

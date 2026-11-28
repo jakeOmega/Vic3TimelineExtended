@@ -94,6 +94,8 @@ te_pa_monthly = {
 		# The declared move (te_pa_moves_effects.txt): a month off the move under way, then the month's best candidate
 		# declares, so a new move starts its six months next month.
 		te_pa_move_monthly = yes
+		# Task 8: the failing firms standing nominated join the month's ballot (te_pa_relief_effects.txt, § 11.3).
+		te_pa_relief_nominate_standing = yes
 		te_pa_move_settle = yes
 		# Task 5a: an election a month past its end is settled; the tab's campaign flag (te_pa_politics_effects.txt).
 		te_pa_politics_monthly = yes
