@@ -100,6 +100,8 @@ class GeneratedModifiersTest(unittest.TestCase):
         expected |= {gen.PATRONAGE_PREFIX + ig for ig in plan().igs}
         # Task 7's laboratories, one a firm type (test_private_actors_tech.py holds them)
         expected |= {gen.LAB_PREFIX + s.company for s in self.sectors}
+        # Task 8's relief lines and their lifts at the seat, a pair a firm type (test_private_actors_relief.py)
+        expected |= {p + s.company for s in self.sectors for p in (gen.RELIEF_PREFIX, gen.RELIEF_LIFT_PREFIX)}
         self.assertEqual(set(self.modifiers), expected, "a generated modifier for no sector")
 
     def test_cartels_carry_exactly_the_types_building_types(self):
@@ -213,6 +215,9 @@ class SpendTest(unittest.TestCase):
         ("te_pa_make_record", "te_pa_funds_starting"),
         ("te_pa_accrue", "te_pa_funds_after_quarter"),
         ("te_pa_spend_funds", "te_pa_funds_after_spend"),
+        # Task 8: a relief line's payment, credited to the firm and the pool with the same sum the treasury paid
+        # (test_private_actors_relief.py holds it to that)
+        ("te_pa_relief_credit", "te_pa_funds_after_relief"),
     }
 
     def test_te_pa_spend_funds_is_the_only_spender(self):
@@ -265,7 +270,7 @@ class DispatchTest(unittest.TestCase):
     def test_every_listed_verb_has_a_trigger_and_an_effect(self):
         lists = [name for name in self.effects if name.startswith("te_pa_act_")]
         self.assertEqual(set(lists), {"te_pa_act_inputs", "te_pa_act_market", "te_pa_act_dominance", "te_pa_act_law",
-                                      "te_pa_act_tech"})
+                                      "te_pa_act_tech", "te_pa_act_survival"})
         verbs = set()
         for name in lists + ["te_pa_act"]:
             for key, value in walk(self.effects[name][1]):
@@ -282,7 +287,8 @@ class DispatchTest(unittest.TestCase):
                 self.assertIn(f"te_pa_do_{verb}", self.effects)
 
     def test_each_branch_pairs_its_trigger_with_its_effect(self):
-        for name in ("te_pa_act_inputs", "te_pa_act_market", "te_pa_act_dominance", "te_pa_act_law", "te_pa_act_tech"):
+        for name in ("te_pa_act_inputs", "te_pa_act_market", "te_pa_act_dominance", "te_pa_act_law", "te_pa_act_tech",
+                     "te_pa_act_survival"):
             for key, value in items(self.effects[name][1]):
                 self.assertIn(key, ("if", "else_if"))
                 branch = dict(items(value))

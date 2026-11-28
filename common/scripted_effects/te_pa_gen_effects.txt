@@ -63534,7 +63534,7 @@ te_pa_gen_relief_remove_all = {
 }
 
 # Scope: a state, from the state pulse (te_pa_relief_state_monthly: ROOT is the state). Replaces the state's relief
-# lift (te_pa_relief_lift_<type>, "<company> Works Kept Open"), the one of the type numbered te_pa_st_lift_type
+# lift (te_pa_relief_lift_<type>, "<company> Relief Works"), the one of the type numbered te_pa_st_lift_type
 # (te_pa_g_type), while te_pa_st_lift_on is 1; takes it off otherwise.
 te_pa_gen_lift_apply = {
 	if = {

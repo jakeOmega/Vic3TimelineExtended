@@ -11181,7 +11181,7 @@
  te_pa_relief_halve_full_tt:0 "Its holdings keep #v [GetPlayer.MakeScope.ScriptValue('te_pa_relief_keep_full')|%0]#! of their strength."
  te_pa_relief_halve_half_tt:0 "Its holdings keep #v [GetPlayer.MakeScope.ScriptValue('te_pa_relief_keep_half')|%0]#! of their strength."
  te_pa_relief_lift_desc:0 "A relief line from the treasury keeps this company's works in the state open and staffed."
- te_pa_relief_lift_word:0 "Works Kept Open"
+ te_pa_relief_lift_word:0 "Relief Works"
  te_pa_relief_line_tt:0 "The treasury pays [SCOPE.sCompany('te_pa_mv_firm').GetName] a relief line for #v [GetPlayer.MakeScope.ScriptValue('te_pa_relief_years')|0]#! years: @money!#v [ROOT.GetCountry.MakeScope.ScriptValue('te_pa_rl_ev_cost_value')|0]#! a year at today's figures, a weekly budget line from the next quarter. The money reaches the firm's Funds and the [concept_investment_pool], its building types at its seat run at #v +[GetPlayer.MakeScope.ScriptValue('te_pa_gen_relief_lift')|%0]#! throughput, and its record of failing is cleared. The line ends early if Survival is no longer the firm's goal, or if we end it."
  te_pa_relief_prepay_tt:0 "In the banking panic, the first #v [GetPlayer.MakeScope.ScriptValue('te_pa_relief_panic_years')|0]#! years are paid now: @money!#v [ROOT.GetCountry.MakeScope.ScriptValue('te_pa_rl_ev_prepay_value')|0]#! from the treasury."
  te_pa_relief_retrench_stops_tt:0 "It pays for its holdings again at once."

@@ -33,7 +33,10 @@ te_pa.100 = {
 			}
 			triggered_desc = {
 				desc = te_pa.100.d_line_panic
-				trigger = { te_pa_banking_panic = yes }
+				trigger = {
+					te_banking_cycle_running = yes
+					banking_cycle_is_panic = yes
+				}
 			}
 			triggered_desc = {
 				trigger = { always = yes }

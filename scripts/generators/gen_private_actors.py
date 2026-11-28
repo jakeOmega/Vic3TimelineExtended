@@ -71,7 +71,7 @@ hand-set table in ``private_actors_config.py`` (§ 8.1's law table, the sector f
     breakdown mirror (``RELIEF_BUDGET_MIRROR``, Energy and Industry Programs; ``gen_budget_breakdown.py`` reads the
     names from this file), applied with the weekly cost as its multiplier; ``te_pa_gen_relief_apply`` / ``_remove``
     (company) / ``_remove_all`` (country).
-  - ``te_pa_relief_lift_<type>`` (state modifier, "<company> Works Kept Open"): the type's building types'
+  - ``te_pa_relief_lift_<type>`` (state modifier, "<company> Relief Works"): the type's building types'
     throughput at its seat by ``relief_lift``, from the state pulse; ``te_pa_gen_lift_apply`` / ``_remove_all``
     (state).
 
@@ -1948,7 +1948,7 @@ def render_relief_effects(plan: Plan) -> str:
 
 LIFT_PREAMBLE = """\
 # Scope: a state, from the state pulse (te_pa_relief_state_monthly: ROOT is the state). Replaces the state's relief
-# lift (te_pa_relief_lift_<type>, "<company> Works Kept Open"), the one of the type numbered te_pa_st_lift_type
+# lift (te_pa_relief_lift_<type>, "<company> Relief Works"), the one of the type numbered te_pa_st_lift_type
 # (te_pa_g_type), while te_pa_st_lift_on is 1; takes it off otherwise.
 """
 

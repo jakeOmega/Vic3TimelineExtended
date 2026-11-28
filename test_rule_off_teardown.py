@@ -417,6 +417,27 @@ class PrivateActorsTeardownTest(unittest.TestCase):
         removed_vars = {n.value for n in walk(self.effects["te_pa_teardown"].children) if n.key == "remove_variable"}
         self.assertNotIn("te_pa_lab", removed_vars)
 
+    def test_the_teardown_takes_the_relief_lines_and_their_lifts(self):
+        # Task 8: every firm type's relief line cost off the country (generated, one a type), every lift off its
+        # state once for the world (over the index te_pa_lift_states), each line settled and its weekly cost zeroed
+        # so the months off credit nothing, and the retrenchment flags; the lines' records stay
+        self.assertIn("te_pa_relief_teardown", keys(self.effects["te_pa_teardown"]))
+        relief = top("common/scripted_effects/te_pa_relief_effects.txt")
+        teardown = relief["te_pa_relief_teardown"]
+        self.assertLessEqual({"te_pa_gen_relief_remove_all", "te_pa_relief_settle"}, keys(teardown))
+        self.assertIn(("variable", "te_pa_lift_states"), pairs(walk(teardown.children)))
+        self.assertIn("te_pa_gen_lift_remove_all", keys(teardown))
+        self.assertIn(("remove_variable", "te_pa_retrench"), pairs(walk(teardown.children)))
+        removed_vars = {n.value for n in walk(teardown.children) if n.key == "remove_variable"}
+        self.assertFalse(removed_vars & {"te_pa_rl_until", "te_pa_rl_paid", "te_pa_rescues"})
+        generated = top("common/scripted_effects/te_pa_gen_effects.txt")
+        modifiers = top("common/static_modifiers/te_pa_gen_modifiers.txt")
+        removed = {n.value for name in ("te_pa_gen_relief_remove_all", "te_pa_gen_lift_remove_all")
+                   for n in walk(generated[name].children) if n.key == "remove_modifier"}
+        family = {name for name in modifiers if name.startswith("te_pa_relief_")}
+        self.assertTrue(family)
+        self.assertEqual(removed, family)
+
 
 if __name__ == "__main__":
     unittest.main()

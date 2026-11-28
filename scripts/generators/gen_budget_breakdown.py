@@ -26,7 +26,8 @@ def _private_actors_relief_lines():
     if not path.exists():
         return ()
     text = path.read_text(encoding="utf-8-sig")
-    return tuple(re.findall(r"^(te_pa_relief_company_\w+) = \{", text, re.M))
+    # A company type's key may hold a hyphen (company_russo-baltic_wagon_factory).
+    return tuple(re.findall(r"^(te_pa_relief_company_[^\s=]+) = \{", text, re.M))
 
 
 # Mirrors travel with the actual timed modifier, including its multiplier,
