@@ -20,7 +20,10 @@ a law or a tariff with its sides, and the government's pledge (items 59 to 72, a
 state's labor actions, the petition for a labor law and the tie to vanilla's Strike entry (items 83 to 100, and the
 `state_throughput_reach` and `strike_read` self-checks). Task 8 adds relief: retrenchment, the petition for relief, the
 relief line, Rescue, Stand aside and Let it fail, and the Boldness swing (items 101 to 116, and the `relief_line_cost`
-self-check; the lift at the seat rests on Task 6's `state_throughput_reach`).
+self-check; the lift at the seat rests on Task 6's `state_throughput_reach`). Task 9 adds concessions abroad: the
+concession, rivalry, Trouble, bribes and hired force, the host's Expel, the Abroad section and the Map Room's
+Concessions map (items 117 to 134, and the `state_holds_company` and `involvement_added` self-checks; the concession's
+throughput rests on `state_throughput_reach` too).
 
 ## Self-checks
 
@@ -46,6 +49,8 @@ turn-time checks wait for 20 firms, so the first lines come within a few months 
 | `state_throughput_reach` (probe 12) | armed in the state pulse just before a harsh company town's modifier is first applied in a state (the town at strength 10 or more, the state holding a building of the firm's main type); read at that state's next monthly pulse | `here` rose by `want` (the town's throughput at its strength, to 0.002), and where another of the owner's states holds the same building (`other_has=1`) `other` did not move: a state modifier's `building_<type>_throughput_add` reaches that state's buildings of the type and no others | `here` off by `want`: the state line doesn't reach the state's buildings, or the multiplier (`var:te_pa_st_town_mult`) didn't resolve against the state; `other` moved too: the line reaches the type's buildings elsewhere (or another modifier moved it that month: read the numbers) | the harsh town pays its firm Funds and gives no throughput: drop the throughput lines from `te_pa_town_harsh_<type>` (`gen_private_actors.py`) and add a quarter's Funds in `te_pa_town_quarter`. Task 8's relief lift at the seat rests on the same probe |
 | `strike_read` (probe 15) | the first monthly pulse, with the rule on, of a country where vanilla's Strike entry is active (`has_journal_entry = je_strike`) | `timer` reads (`strike_timer_var`, the entry's progress, months toward the general strike at 60), with `path` (1 the government is breaking the strike, 2 negotiating, 0 neither yet) and `struck` (incorporated states carrying a strike modifier, `state_has_strike_modifier_trigger`) | `timer=none`: the entry is active and `strike_timer_var` is not set, so vanilla keeps its progress elsewhere and the firms' answers move nothing | `has_journal_entry` alone, which Labor Peace's +30 already reads; `te_pa_strike_harden` and `_ease` read the variable first, so nothing breaks |
 | `relief_line_cost` (Task 8) | armed at the first relief line whose weekly cost is a pound or more, at the quarter, just before its modifier is applied (the owner's Energy and Industry Programs mirror read before); read at the owner's next monthly pulse | `after` is at least `before` plus 99% of `want`: `te_pa_relief_<type>`'s `country_expenses_add = 1` at the multiplier held in `var:te_pa_rm_<type>` reaches the budget, and its mirror reaches the Breakdown | `after` short: the multiplier didn't resolve against the owner, or `modifier:` doesn't read the script-only mirror (read the budget panel: a "<company> Relief Line" line under Government Expenses says which); another Energy and Industry program ending in the same month moves the sum too | the line as a monthly `add_treasury` of its cost from `te_pa_relief_firm_quarter`, outside the weekly budget, with an `OUTSIDE_THE_BUDGET` line in `gen_budget_breakdown.py` |
+| `state_holds_company` (probe 3) | armed as the first concession opens (its slot's `te_pa_c<N>_firm` set to the company); read at the slot's next quarter, before the quarter writes it again. A second line, `state_holds_company_gone`, arms as the first firm with a concession is disbanded (the company copied to `te_pa_sc_shc_gone` on the state) and reads at the state's pulse a month later | `state_holds_company`: the state variable reads back as that company. `_gone`: `resolves=0`, the variable no longer enters a scope once the company is gone | `state_holds_company`: the slot was found only by its firm type's number and home (`te_pa_cn_slot_of`'s second branch), so a state variable doesn't hold a company scope. `_gone resolves=1`: a dissolved company still enters a scope (the clear at `on_company_disbanded` keeps the slots clean either way) | built: the type's number and the home country name the firm (a country establishes a company type once); the Abroad rows' and the map's names then need the firm found through the home's companies (`any_company` by `te_pa_g_type`) |
+| `involvement_added` (probe 1) | armed at the first quarterly `add_involvement` in a region where the concession's home holds no interest tier (None); the adds of that concession summed; read after each add | the home's tier in the region rose (with `added`, what went in by then): Involvement added from a pulse stays long enough to move a tier | `added` reached 2,500 (vanilla's Texas entry's step from None) and the tier is still None: script-added Involvement doesn't stay, or `add_involvement`'s `value` takes no script value (the effect gets `scope:te_pa_cn_state.var:te_pa_cn_w_add`) | Involvement added once when a concession opens, a literal, and never taken back (probe 1's own); a literal ladder if only the script value fails |
 
 ## In the game
 
@@ -482,3 +487,70 @@ turn-time checks wait for 20 firms, so the first lines come within a few months 
 116. **Ties.** A fossil firm under Managed Fossil Phaseout, or while it is enacted, reads Survival 20 higher (unless it
     prospers), so its owners can petition; a country with a firm rescued twice qualifies for "Too Large to Break"
     (`amendment_petition_events.4`) as hard times do.
+
+### Abroad (Task 9)
+
+117. **A concession opens.** A firm whose goal is Cheaper Inputs or Dominance, with Funds to spare (at least one and a
+    half times the cost), opens a concession in a state of another country within two years: one that makes its
+    input, one that holds its own main building type, or a decentralized nation's. Both ledgers say "opens a
+    concession in <state> for £…", the row shows the Concession chip, and the Abroad sections of both countries list
+    it. Judge whether the sites it picks are plausible (and whether the search, the home's interest regions and its
+    neighbors, finds any at all for a country with few interests: `every_scope_held_interest_marker` is unread in
+    the mod before this).
+118. **The soft caps.** The cost doubles for a home with no interest tier in the region, for a host of equal or higher
+    rank and for one on poor terms, and halves for an unrecognized host and for a subject or bloc partner (read the
+    ledger's sizes: a great power's concession in a minor's state it has an interest in costs a year of the firm's
+    accrual; one in another great power's state with no interest, four times that).
+119. **At most two a state.** A third firm finds no slot in a state that holds two; a firm never opens a second in a
+    state where it holds one.
+120. **Growth and the yield.** A paid concession grows 5 a year (7.5 under investment rights in the host); its firm's
+    Funds accrue a quarter faster at strength 100; in a weaker country the state shows "<company> Concession" in its
+    modifiers and the firm's building types there run at up to +10% throughput, in that state alone (probe 12, the
+    `state_throughput_reach` check, is the same question).
+121. **The frontier.** A concession among a decentralized nation's people shows no throughput; where its home grows a
+    colony in the same state region, the colony's state shows "<company> Trading Post" and grows faster. Judge whether
+    `is_incorporated = no` finds the colony's state and only it.
+122. **Involvement.** The home's Involvement in the concession's strategic region rises each quarter (the diplomatic
+    lens's region tooltip lists its sources: does a script-added line show, and with what name?), up to its cap of
+    strength × 30. Probe 1's other questions: does it decay once the concession closes, does the engine cap it under the
+    treaties' 5,000, does a negative `add_involvement` take it back (Task 10's Forbid will need it).
+123. **Rivalry.** Two concessions of different homes in one state, or in one state region, contest it: each home's
+    ledger reads "contests <state> with a firm of <country>" when it begins, the stronger gains and the weaker loses 5
+    strength a quarter, relations between the two homes fall 3 a year, and the weaker is in the end "driven out". A
+    concession rival is also an espionage target (`te_pa_rival_firm`).
+124. **Trouble.** A concession's Trouble (its row in the Abroad section) rises with turmoil and radicals in its state,
+    under Command Economy or Cooperative Ownership in the host (+30) or a closed trade policy (+15), with the host on
+    poor terms with its home, with a rival, a host firm seeking A Protected Market in its good, on the frontier, and
+    while an expulsion is declared. Above 50 it wears the concession down.
+125. **Security of Its Assets Abroad.** A firm whose most troubled concession has high Trouble takes the goal, its reason
+    "trouble at its concessions abroad". Judge how often: the goal should come and go with trouble, not hold for good.
+126. **Bribes.** A firm with the goal and a pacifist or mild executive bribes: both ledgers read "Author unknown: a firm
+    bribes officials at a concession in <state>", the host's Abroad section counts a bribe of unknown authorship, and
+    the Trouble falls by 20 for a year. Higher counterintelligence in the host (its intelligence capacity and economic
+    covert defense) exposes more: the line then names the firm, both lines get their author, the firm loses Standing,
+    the concession its Standing with the host, and relations between the two countries fall 5.
+127. **Hired force.** A forceful executive hires armed men (both ledgers, Standing −5, Trouble −25 for a year, "Armed
+    men guard it" in the row's hover); one time in five an incident: the home country gains infamy with the host as
+    the incident's victim (read the diplomacy panel) and both ledgers say whose men they were.
+128. **Expel (a player host).** On a foreign concession in our state the Abroad section's Expel button declares the
+    expulsion: both ledgers, the home's player notified, and six months later `te_pa.120`: carry it out (the concession
+    closes, relations with its home −20, the ledger's line "is expelled from <state>") or let it stay. The button is
+    grayed, with its reason, while another expulsion runs or for a year after one.
+129. **Expel (an AI host).** An AI host with a troubled foreign concession, a law against foreign property, poor relations
+    or a firm of its own pressing declares one, and after six months expels it if it still leans to, the reason on the
+    line ("over the Trouble there", "under a law against foreign property"…). Judge how often: rare is right.
+130. **Decolonization.** A newly independent country's full nationalization (`decolonization_events.15`'s first option)
+    ends every foreign concession in it; the selective one raises their Trouble for five years. Both say so in the
+    ledgers.
+131. **Retrenchment and Let it fail.** A retrenching firm that has cut its press, foundation and laboratory stops paying
+    for its weakest concession ("stops paying for its weakest concession"), which decays unpaid; Let it fail halves
+    its concessions' strength with its other holdings.
+132. **The Abroad section.** Foreign concessions here, then ours abroad by host, each with its strength, Trouble and
+    protector; the hover says what it yields. In another country's tab (National Info) the same lists read for that
+    country and the Expel button doesn't show.
+133. **The map.** The Map Room's Economy group shows Concessions while the rule is on: our firms' concessions blue,
+    foreign ones in our states vermilion, other countries' violet, and at home our states with a firm's seat, town,
+    laboratory or foundation green; the hover names the firm, its country, its strength and Trouble. Seats and
+    laboratories drop off the map within about a hundred days of moving.
+134. **A firm dissolved, a state taken.** A disbanded firm's concessions end at once (the state's modifier goes at the
+    next month); a concession whose state its home annexes ends at its next quarter ("no longer keeps its concession").

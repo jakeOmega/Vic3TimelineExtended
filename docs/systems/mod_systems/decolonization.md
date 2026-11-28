@@ -354,6 +354,7 @@ An empire never condemns and mostly supports: 0 : 1 : 10-13 (Support 91-93%), or
   - **(B) Selective nationalization:** Strategic sectors only. +5 infamy, -30 relations, moderate prestige boost.
   - **(C) Protect foreign property:** No infamy, +20 relations, foreign investment continues. Radicals among lower strata, industrialists approve.
 - **Modifiers:** `independence_nationalization_modifier`, `selective_nationalization_modifier`, `foreign_property_protected_modifier` (all timed, decaying).
+- **Private Actors** (its rule on): (A) ends every foreign firm's concession in the new country, (B) raises their Trouble for five years (`te_pa_cn_nationalize`, `private_actors.md` § Abroad).
 - **Notification:** `nationalization_notice` sent to affected foreign countries.
 - **Files:** `events/decolonization_events.txt` (event 15), `common/on_actions/extra_on_actions.txt` (hook), `common/static_modifiers/extra_modifiers.txt` (3 modifiers), `common/messages/extra_messages.txt` (notification).
 

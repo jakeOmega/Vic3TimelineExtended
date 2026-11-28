@@ -254,7 +254,10 @@ Laboratory" modifier), a company town of either kind on some state ("<company> C
 "(Harsh)"), a state under "Strikebreakers" (Send Troops on a firm seeking Labor Peace gives one, with "Troops Sent
 Against Strikers" on the Trade Unions), and a rescued firm drawing a relief line (a "<company> Relief Line" modifier on
 the country and "<company> Relief Works" on its seat state; the console can set `te_pa_s_survival` to 90 on a large
-failing firm before its turns). Note a few firms' `te_pa_goal`, `te_pa_funds`, `te_pa_cartel`, `te_pa_found`,
+failing firm before its turns), and a concession abroad (a "<company> Concession" modifier on a foreign state, or on
+the frontier a "<company> Trading Post" on its home's colony state; the console can set a Dominance firm's
+`te_pa_funds` high before its turn) with an expulsion declared somewhere (a player host's Expel button). Note a few
+firms' `te_pa_goal`, `te_pa_funds`, `te_pa_cartel`, `te_pa_found`,
 `te_pa_lab`, `te_pa_town`, `te_pa_rl_until` and `te_pa_turn_in` and the player's `te_pa_ledger`.
 
 1. **Within a month** the country's `te_pa_rows` list and its containers are gone, `te_pa_q_in` is gone, and no firm
@@ -270,11 +273,16 @@ failing firm before its turns). Note a few firms' `te_pa_goal`, `te_pa_funds`, `
    country. No "<company> Company Town" of either kind and no "Strikebreakers" is on any state, and no interest group
    holds "Troops Sent Against Strikers", "Strike Put Down" or "Blood at a Favored Firm’s Gates". No "<company> Relief
    Line" is on any country, so the Budget breakdown's Energy and Industry Programs row loses it, and no "<company>
-   Relief Works" is on any state; no firm holds `te_pa_retrench`, and a relief line's `te_pa_rl_weekly` reads 0.
+   Relief Works" is on any state; no firm holds `te_pa_retrench`, and a relief line's `te_pa_rl_weekly` reads 0. No
+   "<company> Concession" and no "<company> Trading Post" is on any state, the global lists `te_pa_concession_states`
+   and `te_pa_post_states` are gone, the host's expulsion (`te_pa_ex_months` and the rest of `te_pa_ex_*`) is gone, and
+   the Abroad section's rows (`te_pa_ab_here`, `te_pa_ab_out`) are gone. The Map Room's Concessions pick leaves the
+   page, and the seat and laboratory marks (`te_pa_st_seat`, `te_pa_st_lab`) lapse within a hundred days.
 2. **The records stay**: each firm keeps `te_pa_init`, its goal, its currencies, its holdings (`te_pa_cartel`,
    `te_pa_reg`, `te_pa_found`, `te_pa_lab`, `te_pa_town`) and its `te_pa_turn_in`, which no longer counts down; a
    foundation's state keeps `te_pa_st_found_str`, a town's `te_pa_st_town_str` and a strikebreaking's
-   `te_pa_st_sb_until`. The ledger stays as it was.
+   `te_pa_st_sb_until`; a concession's state keeps its slot (`te_pa_c1_str` and the rest of `te_pa_c<N>_*`) and a
+   trading post's colony `te_pa_st_post_str`. The ledger stays as it was.
 3. **Nothing runs**: over the next year no `te_pa_turns` rises and no ledger line is written.
 4. **Switched back on**, within a month the rows are back (one a firm), the turns count down from where they stopped,
    and a firm still past a threshold posts its notice once more. A case under way (`te_pa_case_end`) reaches its
@@ -286,7 +294,9 @@ failing firm before its turns). Note a few firms' `te_pa_goal`, `te_pa_funds`, `
    No pledge comes back, and none is counted broken: a firm may petition again once the twelve months have passed.
    A relief line comes back at the next quarter if its five years are not out (they kept running while the rule was
    off, and the months off credit the firm nothing), its lift at the next state pulse after that; a firm still
-   seeking Survival begins retrenching again at its next turn.
+   seeking Survival begins retrenching again at its next turn. The concessions' and trading posts' modifiers are back at
+   the next state pulse; `te_pa_concession_states` is rebuilt at the first quarter of a firm that holds one, and the
+   expulsion that was under way counts as ended (the host may declare again after a year).
 
 ## Self-checks
 

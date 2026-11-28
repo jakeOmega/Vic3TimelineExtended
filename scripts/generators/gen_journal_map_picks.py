@@ -108,6 +108,8 @@ MAPS = [
     dict(key="nuclear_reach", sel=90, gate="has_game_rule = nuclear_weapons_enabled"),
     # what each power grid station sends or receives (2026-11-27), beside the Power Grids map; no game rule either
     dict(key="grid_flows", sel=91),
+    # Private Actors' concessions abroad, for the viewer, and its firms' holdings at home (2026-11-28, plan Task 9)
+    dict(key="concessions", sel=92, gate="te_pa_on = yes"),
 ]
 # The class maps (#1975): two per pop type, its people and its share of the people, from journal_map_classes.py. The
 # Count/Share switch (te_jmap_class_mode) shows one of a class's two buttons, so `mode` joins the pick's is_shown.
@@ -153,12 +155,13 @@ GROUPS = [
          note="output (GDP, GDP per capita) and work (unemployment, the jobs open); how wealth is spread (the walk's "
               "Gini and Dynastic Wealth) and who owns the capital; where the companies keep their headquarters, what "
               "the owners invest and the trade a state can carry; its infrastructure to spare and the market access it "
-              "buys; the power grids, and what each station sends or receives on them",
+              "buys, and the firms' concessions abroad while Private Actors runs; the power grids, and what each "
+              "station sends or receives on them",
          rows=[["gdp", "gdp_per_capita"],
                ["unemployment", "vacant_jobs"],
                ["gini", "dynastic_wealth", "ownership"],
                ["company_hqs", "investment", "trade_capacity"],
-               ["infrastructure", "market_access"],
+               ["infrastructure", "market_access", "concessions"],
                ["power_grids", "grid_flows"]]),
     dict(key="politics", name="Politics",
          note="turmoil, the loyalists against the radicals, and the people short of full acceptance; then the "

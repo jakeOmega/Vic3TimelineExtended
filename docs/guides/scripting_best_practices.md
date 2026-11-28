@@ -5686,6 +5686,15 @@ reads the tier that results. Not yet known, and to be checked in game before a d
 on them: whether Involvement added this way stays, decays or sits under a cap like the
 treaties' 5,000 a region, and whether a negative `value` takes it back.
 
+No trigger or value reads the Involvement score itself (the 1.15 trigger and event-target
+lists have only `has_strategic_region_interest_tier`, `highest_overlapping_interest_tier` and
+the interest-marker iterators), so a check that script-added Involvement took effect reads
+the tier before and after, and has to wait until enough has gone in to cross one: Private
+Actors' `involvement_added` arms where the home has no tier and waits for 2,500, the step
+vanilla's Texas entry gives from None (2026-11-28). The regions a country holds an interest
+in are `every_scope_held_interest_marker` (country scope) → `region` → `every_scope_state`,
+a bounded walk where "every state in the world" is too dear (the concession's site search).
+
 ## An "at least tier N" trigger must list every higher tier — extending a ladder breaks the short ones
 
 Script often reads a tiered entity's level with an OR-list, because the engine has no

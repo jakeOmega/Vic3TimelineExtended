@@ -440,8 +440,10 @@ te_pa_cn_log_home = {
 # ---------------------------------------------------------------------------
 
 # Company scope. A firm with concessions walks the index for its slots (te_pa_cn_slot_quarter), its tallies made again
-# from what it finds, and its rivals' list (te_pa_cn_rival_firms) with them. A firm with none does nothing.
+# from what it finds, and its rivals' list (te_pa_cn_rival_firms) with them. A firm with none does nothing but leave
+# the map its marks.
 te_pa_abroad_firm_quarter = {
+	te_pa_cn_map_marks = yes
 	if = {
 		limit = { te_pa_v_cn_n > 0 }
 		save_scope_as = te_pa_cn_firm
@@ -482,6 +484,17 @@ te_pa_abroad_firm_quarter = {
 			limit = { var:te_pa_cn_n <= 0 }
 			te_pa_cn_drop_firm = yes
 		}
+	}
+}
+
+# Company scope. The Map Room's Concessions map (selector 92) marks a firm's seat and its laboratory's state at home
+# (te_jmap_pa_home): timed state variables that lapse a little after a quarter, so a seat or laboratory moved or gone
+# drops off by itself, the rule off included.
+te_pa_cn_map_marks = {
+	var:te_pa_seat ?= { set_variable = { name = te_pa_st_seat value = 1 days = te_pa_cn_mark_days } }
+	if = {
+		limit = { te_pa_v_lab > 0 }
+		var:te_pa_lab_state ?= { set_variable = { name = te_pa_st_lab value = 1 days = te_pa_cn_mark_days } }
 	}
 }
 

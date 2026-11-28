@@ -624,9 +624,10 @@ one-state country builds one only once it has an agreement with a neighbor.
 With the Private Actors game rule on (it is off by default, and experimental),
 every company is a firm: an actor with an aim of its own, chosen each year from
 its position, three currencies, and holdings it builds: cartels, captured
-regulators, foundations, presses, laboratories and company towns, money it puts
-behind the side it takes on your laws, research it pays for, how it handles its
-workers, and petitions you answer, a plea for rescue among them. You set a posture toward each of your firms and can act against them. The Private Actors tab of the Timeline Extended window shows what each
+regulators, foundations, presses, laboratories, company towns and concessions
+abroad, money it puts behind the side it takes on your laws, research it pays
+for, how it handles its workers, and petitions you answer, a plea for rescue
+among them. You set a posture toward each of your firms and can act against them. The Private Actors tab of the Timeline Extended window shows what each
 firm wants and why, for your country or, in National Info, any other.
 
 ### Firms and their goals
@@ -640,9 +641,9 @@ from what the firm faces:
 |---|---|
 | Cheaper Inputs | One of its two largest inputs costing more than its base price, or a tariff on one your market imports |
 | A Protected Market | Its output selling below its base price while your market imports it, or no tariff on that import |
-| Security of Its Assets Abroad | Trouble at its concessions abroad; firms hold none, so this stays at 0 |
+| Security of Its Assets Abroad | Trouble at its concessions abroad, the most troubled one's, weighed by its strength |
 | A Friendly Law | A law in force or being enacted that hurts its sector, one being enacted that helps it, a law you could enact that would help it, or your tariffs: none on its output while your market imports it, or one on an input it buys |
-| Dominance | Its share of its sector: the levels it owns over your levels of its building types (40% reads 50); nothing under Command Economy or Cooperative Ownership |
+| Dominance | Its share of its sector: the levels it owns over your levels of its building types (40% reads 50); 20 more while a firm of another country contests one of its concessions; nothing under Command Economy or Cooperative Ownership |
 | Labor Peace | Turmoil and radicals in its seat, the state with most of its buildings; a labor law being enacted against it; a strike; a harsh company town of its; half under Corporatized Unions |
 | A Technical Lead | Technologies its buildings use that you haven't researched; weighed at half under No IP Protection and State Intellectual Property |
 | Survival | Low or falling prosperity, months of failing, a banking downturn or panic, a law that would end private ownership, or Managed Fossil Phaseout for a coal or oil firm |
@@ -691,7 +692,8 @@ did, newest first: a new goal and why, a new executive, a firm failing or
 coming to hold 40% of its sector, a firm founded or dissolved, a change of
 posture, the trust's moves, its political money and its press, its research,
 laboratory and thefts, its workers' welfare, strikes broken and company towns,
-petitions and how they were answered, and your actions against a firm. A secret move's line reads "Author
+its concessions abroad and their rivals, bribes and expulsions, petitions and
+how they were answered, and your actions against a firm. A secret move's line reads "Author
 unknown: a firm …" until it is exposed. National Info shows another country's tab, all of it but the posture
 buttons. The "?" in the header opens How Private Actors Work.
 
@@ -1011,7 +1013,7 @@ Firms never start a strike of their own.
 
 A firm whose goal is Survival retrenches: it stops paying for what it can live
 without, in a fixed order, one a quarter: its press, its foundation, its
-laboratory. Each decays while unpaid, the ledger says so, and its detail shows
+laboratory, its weakest concession. Each decays while unpaid, the ledger says so, and its detail shows
 how far it has cut. It founds nothing new meanwhile. Once Survival is no longer
 its goal it pays again, and what is left grows back.
 
@@ -1026,7 +1028,7 @@ other, the largest first.
 |---|---|
 | Rescue | The tariff is set and kept five years, as a granted tariff petition's is, or the relief line runs five years. The firm gains 10 Connections and loses a point of Grievance, and every firm of yours is bolder for ten years: you have shown you pay |
 | Stand aside | Nothing; it goes on cutting, and asks again in five years at the earliest |
-| Let it fail | Its holdings lose half their strength at once, radicals rise in its seat as it lays off, its Grievance rises by 1, it may not ask again for ten years, and every firm of yours is less bold for ten years |
+| Let it fail | Its holdings, concessions included, lose half their strength at once, radicals rise in its seat as it lays off, its Grievance rises by 1, it may not ask again for ten years, and every firm of yours is less bold for ten years |
 
 A relief line costs you each year a share of GDP a fifth of the firm's share of
 your building levels, never more than 0.5% of GDP a year. It is a weekly
@@ -1055,6 +1057,61 @@ a firm fail when deep in debt or when the firm's executive's interest group is
 marginalized; the ledger gives the reason. A firm rescued twice is also a cause
 for Too Large to Break, and a coal or oil firm under Managed Fossil Phaseout
 weighs Survival up, so a rescue is how its owners can be paid.
+
+### Concessions abroad
+
+A firm seeking Cheaper Inputs or Dominance with Funds to spare opens a
+concession in another country, without asking you: in a state that makes its
+input or works its own trade, in a region where you have an interest or a state
+on your border, or anywhere among a decentralized nation's people. It costs a
+year of the firm's accrual, doubled for each of: no interest of yours in the
+region, a host that ranks as high as you or higher, and a host on poor terms
+with you; halved for an unrecognized host and for your subject or a partner in
+your power bloc. A state holds at most two concessions.
+
+A concession grows 5 a year while its firm pays for it (half again where you
+hold investment rights in the host), and at full strength:
+
+- pays its firm Funds a quarter faster;
+- in a country, raises the throughput of the firm's building types in that state
+  by 10% (Krupp Concession, say, on the state);
+- on a frontier, speeds a colony you grow in the same state region by 25%
+  (Krupp Trading Post on your colony's state);
+- adds to your Involvement in its strategic region each quarter, so a firm can
+  give you an interest there, and with it a tier's plays and claims, that you
+  never sought.
+
+Two concessions of different countries in one state or state region are rivals.
+The stronger, by what it has spent there, its standing with the host and its
+country's interest in the region, takes 5 strength a quarter from the weaker
+until it is driven out, and relations between the two countries fall a little
+each year it lasts. A rival also counts toward Dominance.
+
+Each concession has Trouble, 0 to 100, from unrest in its state, a host law
+against foreign property (Command Economy, Cooperative Ownership, a closed
+trade policy), a host on poor terms with its country, a rival, a host firm
+protecting its own market, and native resistance on a frontier. Above 50 it
+wears the concession down. A firm whose concessions are in trouble takes
+Security of Its Assets Abroad as its goal and answers: a forceful executive
+hires armed men, who may cause an incident that gives your country infamy with
+the host as its victim; others bribe officials, in secret, until the host's
+counterintelligence exposes it and costs the firm its standing in both
+countries.
+
+A host may declare it will expel a concession, six months in the open; your
+firm's country is told, and the expulsion costs the host 20 relations with you.
+For a foreign concession in your states, Expel in the tab's Abroad section does
+the same for you: after six months you decide whether to carry it out. The
+Abroad section lists the foreign concessions in your country and your firms'
+concessions abroad by host, with each one's strength, Trouble and the country
+whose flag it is under, and counts the bribes taken in your country with their
+author unknown. The Map Room's Concessions map shows the same: your firms'
+concessions, foreign ones in your states, other countries', and at home your
+firms' seats, company towns, laboratories and foundations.
+
+A newly independent country that nationalizes foreign property ends or
+troubles the concessions in it, and a retrenching firm stops paying for its
+weakest concession last.
 
 ## Tariffs for all goods at once
 

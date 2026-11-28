@@ -438,6 +438,33 @@ class PrivateActorsTeardownTest(unittest.TestCase):
         self.assertTrue(family)
         self.assertEqual(removed, family)
 
+    def test_the_teardown_takes_the_concessions(self):
+        # Task 9: every concession and trading post modifier off its state, once for the world (te_pa_cn_torn) over the
+        # two indexes, which are then cleared (te_pa_cn_index_check rebuilds the concessions' when a firm next counts
+        # one); this country's expulsion and its Abroad rows go; the slots' records stay on the states
+        self.assertIn("te_pa_abroad_teardown", keys(self.effects["te_pa_teardown"]))
+        abroad = top("common/scripted_effects/te_pa_abroad_effects.txt")
+        teardown = abroad["te_pa_abroad_teardown"]
+        found = pairs(walk(teardown.children))
+        for name in ("te_pa_concession_states", "te_pa_post_states"):
+            self.assertIn(("variable", name), found)
+            self.assertIn(("clear_global_variable_list", name), found)
+        self.assertLessEqual({"te_pa_gen_cn_remove_all", "te_pa_gen_post_remove_all", "te_pa_ex_clear",
+                              "te_pa_ab_clear"}, keys(teardown))
+        self.assertIn(("set_global_variable", None), found)
+        removed_vars = {n.value for n in walk(teardown.children) if n.key == "VAR"}
+        self.assertFalse({v for v in removed_vars if v.startswith("te_pa_c1_") or v.startswith("te_pa_c2_")})
+        # the latch goes when the rule is on again
+        monthly = top("common/scripted_effects/te_pa_core_effects.txt")["te_pa_monthly"]
+        self.assertIn(("remove_global_variable", "te_pa_cn_torn"), pairs(walk(monthly.children)))
+        generated = top("common/scripted_effects/te_pa_gen_effects.txt")
+        modifiers = top("common/static_modifiers/te_pa_gen_modifiers.txt")
+        removed = {n.value for name in ("te_pa_gen_cn_remove_all", "te_pa_gen_post_remove_all")
+                   for n in walk(generated[name].children) if n.key == "remove_modifier"}
+        family = {name for name in modifiers if name.startswith(("te_pa_concession_", "te_pa_post_"))}
+        self.assertTrue(family)
+        self.assertEqual(removed, family)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -512,3 +512,66 @@ te_jmap_grid_mode = {
 	has_building = building_grid_transfer_station
 	te_grid_mode_disp = $MODE$
 }
+
+# ---------------------------------------------------------------------------
+# Concessions (the Map Room's 92; Private Actors, te_pa_abroad_effects.txt): a state's two concession slots
+# (te_pa_c<N>_*), read for the viewer
+# ---------------------------------------------------------------------------
+# Slot N holds a concession of a firm of the viewer's.
+te_jmap_pa_ours_slot = {
+	global_var:te_jmap_viewer ?= { save_temporary_scope_as = te_jmap_viewer_scope }
+	has_variable = te_pa_c$N$_str
+	var:te_pa_c$N$_str > 0
+	var:te_pa_c$N$_home ?= scope:te_jmap_viewer_scope
+}
+
+# Slot N holds a concession of a firm of another country than the viewer.
+te_jmap_pa_foreign_slot = {
+	global_var:te_jmap_viewer ?= { save_temporary_scope_as = te_jmap_viewer_scope }
+	has_variable = te_pa_c$N$_str
+	var:te_pa_c$N$_str > 0
+	NOT = { var:te_pa_c$N$_home ?= scope:te_jmap_viewer_scope }
+}
+
+# The viewer's firms hold a concession here.
+te_jmap_pa_ours = {
+	OR = {
+		te_jmap_pa_ours_slot = { N = 1 }
+		te_jmap_pa_ours_slot = { N = 2 }
+	}
+}
+
+# A foreign firm holds a concession in this state of the viewer's.
+te_jmap_pa_foreign = {
+	te_jmap_owner_is_viewer = yes
+	OR = {
+		te_jmap_pa_foreign_slot = { N = 1 }
+		te_jmap_pa_foreign_slot = { N = 2 }
+	}
+}
+
+# Another country's firm holds a concession here.
+te_jmap_pa_other = {
+	OR = {
+		te_jmap_pa_foreign_slot = { N = 1 }
+		te_jmap_pa_foreign_slot = { N = 2 }
+	}
+}
+
+# At home: this state of the viewer's holds a firm's seat or laboratory (the marks its quarter leaves for the map,
+# te_pa_cn_map_marks), a company town or a foundation.
+te_jmap_pa_home = {
+	te_jmap_owner_is_viewer = yes
+	OR = {
+		has_variable = te_pa_st_seat
+		has_variable = te_pa_st_lab
+		AND = {
+			has_variable = te_pa_st_town_str
+			var:te_pa_st_town_str > 0
+		}
+		AND = {
+			has_variable = te_pa_st_found_str
+			var:te_pa_st_found_str > 0
+		}
+	}
+}

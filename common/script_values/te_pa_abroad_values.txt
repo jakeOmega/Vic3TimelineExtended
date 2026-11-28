@@ -272,6 +272,9 @@ te_pa_cn_post_mult = {
 	}
 }
 
+# The map's marks of a seat and a laboratory (te_pa_cn_map_marks) last this many days, a little over a quarter.
+te_pa_cn_mark_days = 100
+
 # A slot or a post not written for this many months has lost its firm (a company gone without on_company_disbanded,
 # or its home's pulse no longer reaching it) and decays by itself in the state pulse, this much a month.
 te_pa_cn_stale_months = 6
@@ -319,8 +322,9 @@ te_pa_cn_t_native = 15
 te_pa_cn_t_nat = 30
 # A declared expulsion hangs over it.
 te_pa_cn_t_expel = 20
-# How long nationalization's trouble lasts (te_pa_cn_nat_until), in months.
+# How long nationalization's trouble lasts (te_pa_cn_nat_until), in months, and in years for its tooltip.
 te_pa_cn_nat_months = 60
+te_pa_cn_nat_years = 5
 # The firm's answers, while each lasts.
 te_pa_cn_bribe_cut = 20
 te_pa_cn_force_cut = 25
