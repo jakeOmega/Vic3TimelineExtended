@@ -250,8 +250,10 @@ somewhere (the console can set `te_pa_share` to 0.6 on a Dominance firm before i
 alert showing, one of the state's actions taken (a suit or an inquiry), and some firm's patronage on an interest
 group (a "Patronage from Firms" modifier on the country), a petition for a law or a tariff taken up, so some firm
 holds the government's pledge (`te_pa_pl_kind`; its tariff, if one, set), and a firm's laboratory (a "<company>
-Laboratory" modifier). Note a few firms' `te_pa_goal`, `te_pa_funds`, `te_pa_cartel`, `te_pa_found`, `te_pa_lab` and
-`te_pa_turn_in` and the player's `te_pa_ledger`.
+Laboratory" modifier), and a rescued firm drawing a relief line (a "<company> Relief Line" modifier on the country and
+"<company> Relief Works" on its seat state; the console can set `te_pa_s_survival` to 90 on a large failing firm before
+its turns). Note a few firms' `te_pa_goal`, `te_pa_funds`, `te_pa_cartel`, `te_pa_found`, `te_pa_lab`, `te_pa_rl_until`
+and `te_pa_turn_in` and the player's `te_pa_ledger`.
 
 1. **Within a month** the country's `te_pa_rows` list and its containers are gone, `te_pa_q_in` is gone, and no firm
    holds `te_pa_row`, `te_pa_n_failing` or `te_pa_n_big`. No modifier of the system's is on the country or its states:
@@ -263,7 +265,9 @@ Laboratory" modifier). Note a few firms' `te_pa_goal`, `te_pa_funds`, `te_pa_car
    petition's record (`te_pa_pt_firm` and the rest of `te_pa_pt_*`) is gone, and no firm holds a pledge
    (`te_pa_pl_kind`, `te_pa_pl_back`) or an ask (`te_pa_move_ask`): the pledges lapse with the rule, unbroken. A
    tariff a pledge set stays at its level (it is the market's own setting now). No "<company> Laboratory" is on any
-   country.
+   country. No "<company> Relief Line" is on any country, so the Budget breakdown's Energy and Industry Programs row
+   loses it, and no "<company> Relief Works" is on any state; no firm holds `te_pa_retrench`, and a relief line's
+   `te_pa_rl_weekly` reads 0.
 2. **The records stay**: each firm keeps `te_pa_init`, its goal, its currencies, its holdings (`te_pa_cartel`,
    `te_pa_reg`, `te_pa_found`, `te_pa_lab`) and its `te_pa_turn_in`, which no longer counts down; a foundation's state keeps
    `te_pa_st_found_str`. The ledger stays as it was.
@@ -275,6 +279,9 @@ Laboratory" modifier). Note a few firms' `te_pa_goal`, `te_pa_funds`, `te_pa_car
    the cartels', the laboratories' and the patronage modifiers at the next quarter, at the strengths and totals the records held; a
    press, the sides on a law and a wager resume from the records (`te_pa_press`, `te_pa_side_law`, `te_pa_bet_ig`).
    No pledge comes back, and none is counted broken: a firm may petition again once the twelve months have passed.
+   A relief line comes back at the next quarter if its five years are not out (they kept running while the rule was
+   off, and the months off credit the firm nothing), its lift at the next state pulse after that; a firm still
+   seeking Survival begins retrenching again at its next turn.
 
 ## Self-checks
 

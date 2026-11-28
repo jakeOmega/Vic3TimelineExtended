@@ -752,13 +752,7 @@ te_pa_relief_debug_read = {
 			set_global_variable = { name = te_pa_sc_relief_done value = 1 }
 			set_global_variable = { name = te_pa_sc_relief_after value = te_pa_relief_mirror_read }
 			if = {
-				limit = {
-					global_var:te_pa_sc_relief_after >= {
-						value = global_var:te_pa_sc_relief_want
-						multiply = te_pa_relief_check_share
-						add = global_var:te_pa_sc_relief_before
-					}
-				}
+				limit = { global_var:te_pa_sc_relief_after >= te_pa_relief_check_line }
 				debug_log = "TE_SELF_CHECK OK relief_line_cost want=[GetGlobalVariable('te_pa_sc_relief_want').GetValue|0] before=[GetGlobalVariable('te_pa_sc_relief_before').GetValue|0] after=[GetGlobalVariable('te_pa_sc_relief_after').GetValue|0] country=[THIS.GetCountry.GetTagName] (a relief line's country_expenses_add = 1 at its multiplier reaches the budget and its Breakdown mirror) date=[TimeKeeper.GetCurrentDate.GetString]"
 			}
 			else = {

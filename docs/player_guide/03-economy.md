@@ -625,7 +625,7 @@ With the Private Actors game rule on (it is off by default, and experimental),
 every company is a firm: an actor with an aim of its own, chosen each year from
 its position, three currencies, and holdings it builds: cartels, captured
 regulators, foundations, presses and laboratories, money it puts behind the side
-it takes on your laws, research it pays for, and petitions you answer. You set a posture toward each of your firms and can act against them. The Private Actors tab of the Timeline Extended window shows what each
+it takes on your laws, research it pays for, and petitions you answer, a plea for rescue among them. You set a posture toward each of your firms and can act against them. The Private Actors tab of the Timeline Extended window shows what each
 firm wants and why, for your country or, in National Info, any other.
 
 ### Firms and their goals
@@ -644,7 +644,7 @@ from what the firm faces:
 | Dominance | Its share of its sector: the levels it owns over your levels of its building types (40% reads 50); nothing under Command Economy or Cooperative Ownership |
 | Labor Peace | Turmoil and radicals in its seat, the state with most of its buildings; a labor law being enacted against it; a strike |
 | A Technical Lead | Technologies its buildings use that you haven't researched; weighed at half under No IP Protection and State Intellectual Property |
-| Survival | Low or falling prosperity, months of failing, a banking downturn or panic, or a law that would end private ownership |
+| Survival | Low or falling prosperity, months of failing, a banking downturn or panic, a law that would end private ownership, or Managed Fossil Phaseout for a coal or oil firm |
 
 The executive's temperament weighs each pressure by 0.5 to 1.5: a bold
 executive leans toward Dominance and a technical lead, and one with strong
@@ -789,6 +789,7 @@ unanswered waits five years before asking for the same thing again.
 | A monopoly charter | A firm with a cartel you know of, at strength 80 under Guilds and Chartered Monopolies, or at any strength while Favored | The company gets the monopoly on its main building type, its cartel is legal and no longer ends when its share falls, and its Connections rise 15; the Petty Bourgeoisie lose 2 approval for five years |
 | A suit against a cartel | A firm seeking Cheaper Inputs with 30 Connections, whose input a cartel your antitrust law forbids makes | Your government sues the cartel's firm at once, at no cost in approval |
 | A law or a tariff | A firm whose goal scores 70 or more, with 40 Connections (see [Petitions for a law or a tariff](#petitions-for-a-law-or-a-tariff)) | A pledge: the tariff set at once and kept five years, or the law begun within two years |
+| Relief | A failing firm with 5% of your building levels, or Favored (see [Relief for a failing firm](#relief-for-a-failing-firm)) | A tariff kept five years, or a relief line from the treasury |
 
 Show Details on one of your firms opens State Actions, a row of buttons; a
 grayed one says what it lacks, and each says on hover what it does and costs.
@@ -801,6 +802,7 @@ grayed one says what it lacks, and each says on hover what it does and costs.
 | Levy on Rents | An open, legal cartel | Each quarter the treasury takes half of what the cartel adds to the firm's Funds, out of the investment pool, until you lift it; Grievance +1 |
 | Grant a Charter | Guilds and Chartered Monopolies and a cartel you know of | The charter above, unasked |
 | Close the Press | A press, and Censorship or a suit you won against the firm in the last ten years | Closes the firm's press; it may found no other for five years. Free for a Restrained firm under Censorship |
+| End the Relief Line | A relief line running | Ends it now, and the firm fails at half strength (see [Relief for a failing firm](#relief-for-a-failing-firm)); costs half |
 
 Moving against a firm costs approval with its executive's interest group, up to
 4 for five years, and radicals in its seat, both more the higher its Standing;
@@ -939,6 +941,55 @@ countries' ledgers with the author unknown. A caught one names the firm in
 both, costs it 15 Standing, lowers relations between the two countries by 5,
 and takes 10 strength from the victim's laboratory in that sector. Your own
 firms can be robbed the same way.
+
+### Relief for a failing firm
+
+A firm whose goal is Survival retrenches: it stops paying for what it can live
+without, in a fixed order, one a quarter: its press, its foundation, its
+laboratory. Each decays while unpaid, the ledger says so, and its detail shows
+how far it has cut. It founds nothing new meanwhile. Once Survival is no longer
+its goal it pays again, and what is left grows back.
+
+A failing firm that matters (5% of your building levels, or Favored) and has
+scored Survival 80 or more at two turns running petitions you for relief. It
+asks for a tariff on what it makes, one level up, where your market imports it
+and you set your own tariffs (not under the Tax Code's customs option), and for
+a relief line from your treasury otherwise. In a slump the failing firms' petitions come before any
+other, the largest first.
+
+| Answer | Then |
+|---|---|
+| Rescue | The tariff is set and kept five years, as a granted tariff petition's is, or the relief line runs five years. The firm gains 10 Connections and loses a point of Grievance, and every firm of yours is bolder for ten years: you have shown you pay |
+| Stand aside | Nothing; it goes on cutting, and asks again in five years at the earliest |
+| Let it fail | Its holdings lose half their strength at once, radicals rise in its seat as it lays off, its Grievance rises by 1, it may not ask again for ten years, and every firm of yours is less bold for ten years |
+
+A relief line costs you each year a share of GDP a fifth of the firm's share of
+your building levels, never more than 0.5% of GDP a year. It is a weekly
+expense, shown in the Budget panel's Breakdown under Energy and Industry
+Programs with the firm's name, such as Krupp Relief Line, and it starts at the
+next quarter. What you pay reaches the firm's Funds and your investment pool,
+the firm stops retrenching, and while the line runs its building types in its
+seat get 10% more throughput (Krupp Relief Works on that state) and an AI
+country never drops the company for failing. In a banking panic the first two years are paid
+at once. The line ends after five years, or as soon as Survival is no longer the
+firm's goal, and the rest is never paid. End the Relief Line on the firm's
+detail stops it sooner, which lets the firm fail at half strength: its holdings
+keep three quarters of their strength, its Grievance rises by 1, it may not ask
+again for five years, and your firms grow less bold by half as much as at a
+Let it fail. It costs you as the other state actions do, at half.
+
+When you rescue a firm with a cartel or a captured regulator you know of, you
+may name one term first: dissolve the cartel, or release the regulator. A firm
+with Boldness 55 or more turns it down, and the rescue falls through as if you
+had stood aside. The event shows its Boldness. Rescue and Let it fail move
+every firm's Boldness, so a country that rescues often finds its firms readier
+to refuse terms and to take secret moves.
+
+AI governments rescue the larger firms and those of a solvent treasury, and let
+a firm fail when deep in debt or when the firm's executive's interest group is
+marginalized; the ledger gives the reason. A firm rescued twice is also a cause
+for Too Large to Break, and a coal or oil firm under Managed Fossil Phaseout
+weighs Survival up, so a rescue is how its owners can be paid.
 
 ## Tariffs for all goods at once
 

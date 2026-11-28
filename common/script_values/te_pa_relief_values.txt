@@ -379,3 +379,9 @@ te_pa_rl_ev_bold_value = { value = 0 if = { limit = { has_variable = te_pa_rl_ev
 # The swings' sizes, for the tooltips (the swings themselves are signed).
 te_pa_relief_swing_fail_full_size = { value = te_pa_relief_swing_fail_full multiply = -1 }
 te_pa_relief_swing_fail_half_size = { value = te_pa_relief_swing_fail_half multiply = -1 }
+# Any scope, the check armed: the mirror's sum it must reach, the sum before and most of the weekly cost asked.
+te_pa_relief_check_line = {
+	value = global_var:te_pa_sc_relief_want
+	multiply = te_pa_relief_check_share
+	add = global_var:te_pa_sc_relief_before
+}
