@@ -36,6 +36,12 @@
 # fields of its own.
 te_pa_ledger_add = {
 	save_scope_as = te_pa_l_home
+	# The AI telemetry probe (TEMPORARY, scripts/generators/gen_ai_probe.py): counts the line by its tier while the
+	# probe is armed. Remove this with the probe (docs/testing/ai-probe-runbook.md, Removing it).
+	if = {
+		limit = { has_global_variable = te_aip_on }
+		te_aip_pa_ledger = { VERB = $VERB$ KNOWN = $KNOWN$ }
+	}
 	if = {
 		limit = { NOT = { has_variable = te_pa_ledger_seq } }
 		set_variable = { name = te_pa_ledger_seq value = 0 }
