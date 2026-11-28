@@ -390,6 +390,21 @@ class PrivateActorsTeardownTest(unittest.TestCase):
         view = politics["te_pa_pol_view_clear"]
         self.assertIn("destroy_container", keys(view))
 
+    def test_the_teardown_takes_the_laboratories(self):
+        # Task 7: every firm type's laboratory modifier (generated, one a type) comes off the country; the strengths
+        # stay on the records (te_pa_lab), so the quarter re-applies them when the rule is back
+        self.assertIn("te_pa_tech_teardown", keys(self.effects["te_pa_teardown"]))
+        tech = top("common/scripted_effects/te_pa_tech_effects.txt")
+        self.assertEqual(keys(tech["te_pa_tech_teardown"]), {"te_pa_gen_lab_remove_all"})
+        generated = top("common/scripted_effects/te_pa_gen_effects.txt")["te_pa_gen_lab_remove_all"]
+        removed = {n.value for n in walk(generated.children) if n.key == "remove_modifier"}
+        modifiers = top("common/static_modifiers/te_pa_gen_modifiers.txt")
+        labs = {name for name in modifiers if name.startswith("te_pa_lab_")}
+        self.assertTrue(labs)
+        self.assertEqual(removed, labs)
+        removed_vars = {n.value for n in walk(self.effects["te_pa_teardown"].children) if n.key == "remove_variable"}
+        self.assertNotIn("te_pa_lab", removed_vars)
+
 
 if __name__ == "__main__":
     unittest.main()

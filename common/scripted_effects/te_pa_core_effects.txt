@@ -393,6 +393,8 @@ te_pa_quarter = {
 		limit = { has_variable = te_pa_init }
 		te_pa_trust_quarter = yes
 		te_pa_politics_firm_quarter = yes
+		# Task 7: its laboratory's upkeep, growth and modifier (te_pa_tech_effects.txt).
+		te_pa_tech_firm_quarter = yes
 		te_pa_accrue = yes
 		te_pa_row_sync = yes
 	}
@@ -555,6 +557,9 @@ te_pa_row_sync = {
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_campaign_total TO = te_pa_r_cm_total }
 		te_pa_copy_scope = { FIRM = te_pa_sync_firm FROM = te_pa_seat TO = te_pa_r_seat }
 		te_pa_copy_scope = { FIRM = te_pa_sync_firm FROM = te_pa_exec TO = te_pa_r_exec }
+		# Task 7: the throughput edge its laboratory gives now (its hover; 0 under a law that gives none) and its state.
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_lab_tp TO = te_pa_r_lab_tp }
+		te_pa_copy_scope = { FIRM = te_pa_sync_firm FROM = te_pa_lab_state TO = te_pa_r_lab_state }
 	}
 }
 
@@ -727,6 +732,8 @@ te_pa_teardown = {
 	te_pa_actions_teardown = yes
 	# Task 5a: the patronage modifiers (country), the Politics section's rows and the presses' list.
 	te_pa_politics_teardown = yes
+	# Task 7: the laboratories' modifiers (country, te_pa_tech_effects.txt).
+	te_pa_tech_teardown = yes
 	if = {
 		limit = { has_variable_list = te_pa_rows }
 		every_in_list = {
@@ -784,6 +791,8 @@ te_pa_clear_firm = {
 	te_pa_trust_clear = yes
 	# Task 5a: its press, its side, its money and its wager (te_pa_politics_effects.txt).
 	te_pa_politics_clear = yes
+	# Task 7: its laboratory's modifier and its laboratory and research records (te_pa_tech_effects.txt).
+	te_pa_tech_clear = yes
 	if = {
 		limit = { has_variable = te_pa_init }
 		remove_variable = te_pa_init

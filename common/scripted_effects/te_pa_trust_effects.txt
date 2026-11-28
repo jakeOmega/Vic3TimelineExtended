@@ -54,6 +54,12 @@ te_pa_act = {
 		limit = { var:te_pa_goal ?= 5 }
 		te_pa_act_dominance = yes
 	}
+	# Task 7 (te_pa_tech_effects.txt): what it would research and steal is read first, behind A Technical Lead's gate.
+	else_if = {
+		limit = { var:te_pa_goal ?= 7 }
+		te_pa_tech_pick = yes
+		te_pa_act_tech = yes
+	}
 	if = {
 		limit = { te_pa_can_endow = yes }
 		te_pa_do_endow = yes
@@ -67,6 +73,12 @@ te_pa_act = {
 	if = {
 		limit = { te_pa_can_found_press = yes }
 		te_pa_do_found_press = yes
+	}
+	# Task 7 (te_pa_tech_effects.txt): a laboratory at its seat, for a firm seeking A Technical Lead with Funds to spare
+	# (§ 10.2), after the goal's verb like the press.
+	if = {
+		limit = { te_pa_can_found_lab = yes }
+		te_pa_do_found_lab = yes
 	}
 }
 

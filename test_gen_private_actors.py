@@ -361,7 +361,7 @@ class OutputsTest(unittest.TestCase):
     def test_name_locs_and_fallbacks(self):
         custom = read(gen.CUSTOM_LOC_OUT)
         loc = "".join(p.read_text(encoding="utf-8-sig") for p in (ROOT / "localization" / "english").glob("*.yml"))
-        for key in (gen.GOOD_UNKNOWN_KEY, gen.LAW_UNKNOWN_KEY, gen.IG_UNKNOWN_KEY):
+        for key in (gen.GOOD_UNKNOWN_KEY, gen.LAW_UNKNOWN_KEY, gen.IG_UNKNOWN_KEY, gen.TECH_UNKNOWN_KEY):
             self.assertRegex(loc, rf"(?m)^ {key}:0 ")
         for entry in cfg.NAME_LOCS:
             with self.subTest(key=entry.key):
@@ -455,6 +455,9 @@ class SyntheticTypeTest(unittest.TestCase):
             path = root / rel
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(text, encoding="utf-8")
+        # Task 7: the research and theft amounts are shares of each era's technology cost
+        (root / gen.ERAS_FILE).parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy(ROOT / gen.ERAS_FILE, root / gen.ERAS_FILE)
         cls.result = gen.regenerate(root=root)
         cls.effects = (root / gen.EFFECTS_OUT).read_text(encoding="utf-8-sig")
         cls.plan = gen.build_plan(gen.load_state(root))
@@ -497,8 +500,10 @@ class SyntheticTypeTest(unittest.TestCase):
         for feature in self.sector.features:
             self.assertIn(f"set_variable = {{ name = te_pa_g_f_{feature} value = 1 }}", text)
         self.assertNotIn("te_pa_g_f_fossil value = 1", text)
-        self.assertIn(f"te_pa_gen_tech_check = {{ TECH = mechanical_tools N = {self.plan.tech_index('mechanical_tools')} }}",
-                      text)
+        self.assertIn(f"te_pa_gen_tech_check = {{ TECH = mechanical_tools N = {self.plan.tech_index('mechanical_tools')}"
+                      f" R = {self.plan.research_index('mechanical_tools')} }}", text)
+        main = self.plan.building_index(self.sector.expand[0])
+        self.assertIn(f"set_variable = {{ name = te_pa_g_main value = {main} }}", text)
         self.assertIn(f"set_variable = {{ name = te_pa_g_tech_count value = {len(self.sector.techs)} }}", text)
 
     def test_the_cache_names_its_technologies(self):
@@ -508,13 +513,17 @@ class SyntheticTypeTest(unittest.TestCase):
 
 class AuditsTest(unittest.TestCase):
     """The script audits that apply, over a tree holding the generated files and the hand-written files they call:
-    two trigger files, and Task 5a's politics effects, whose per-interest-group helpers (te_pa_<x>_one) the
-    generated dispatch calls (the audits' catalogs and vanilla's names come from the repo's docs/ and
+    two trigger files, Task 5a's politics effects, whose per-interest-group helpers (te_pa_<x>_one) the
+    generated dispatch calls, and Task 7's technology and self-check effects, which the research ladders and the
+    theft's lookup call (the audits' catalogs and vanilla's names come from the repo's docs/ and
     vanilla_parsed/)."""
 
     CALLED = ("common/scripted_triggers/te_creditors_consortium_triggers.txt",
               "common/scripted_triggers/resource_transition_triggers.txt",
-              "common/scripted_effects/te_pa_politics_effects.txt")
+              "common/scripted_effects/te_pa_politics_effects.txt",
+              # Task 7: the theft's search and the firm_research self-check the generated ladders call
+              "common/scripted_effects/te_pa_tech_effects.txt",
+              "common/scripted_effects/te_pa_debug_effects.txt")
 
     @classmethod
     def setUpClass(cls):

@@ -222,6 +222,10 @@ KEEP_IN_LIST = {
                       "a section's MAX_GROUP), named for the firm once it is open or exposed and Restricted Supply "
                       "while it is secret, and each carrying its type's building throughput types, which no section's "
                       "rows place; the Private Actors tab shows each firm's cartel, and All Modifiers the modifier",
+    "te_pa_lab_*": "Private Actors' laboratories: a firm's, one modifier a firm type (326, past a section's MAX_GROUP), "
+                   "named for the firm and carrying its type's building throughput types, which no section's rows "
+                   "place; the Private Actors tab shows each firm's laboratory and its yield, and All Modifiers the "
+                   "modifier",
     "sr_orbital_superiority": "a wartime edge from holding Earth orbit, refreshed monthly with the fleets there: it "
                               "belongs beside the anti-satellite strike's timed te_orbital_network_disrupted in "
                               "All Modifiers",

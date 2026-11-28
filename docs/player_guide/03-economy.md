@@ -624,8 +624,8 @@ one-state country builds one only once it has an agreement with a neighbor.
 With the Private Actors game rule on (it is off by default, and experimental),
 every company is a firm: an actor with an aim of its own, chosen each year from
 its position, three currencies, and holdings it builds: cartels, captured
-regulators, foundations and presses, money it puts behind the side it takes on
-your laws, and petitions you answer. You set a posture toward each of your firms and can act against them. The Private Actors tab of the Timeline Extended window shows what each
+regulators, foundations, presses and laboratories, money it puts behind the side
+it takes on your laws, research it pays for, and petitions you answer. You set a posture toward each of your firms and can act against them. The Private Actors tab of the Timeline Extended window shows what each
 firm wants and why, for your country or, in National Info, any other.
 
 ### Firms and their goals
@@ -643,7 +643,7 @@ from what the firm faces:
 | A Friendly Law | A law in force or being enacted that hurts its sector, one being enacted that helps it, a law you could enact that would help it, or a tariff it wants on its output while your market imports it |
 | Dominance | Its share of its sector: the levels it owns over your levels of its building types (40% reads 50); nothing under Command Economy or Cooperative Ownership |
 | Labor Peace | Turmoil and radicals in its seat, the state with most of its buildings; a labor law being enacted against it; a strike |
-| A Technical Lead | Technologies its buildings use that you haven't researched |
+| A Technical Lead | Technologies its buildings use that you haven't researched; weighed at half under No IP Protection and State Intellectual Property |
 | Survival | Low or falling prosperity, months of failing, a banking downturn or panic, or a law that would end private ownership |
 
 The executive's temperament weighs each pressure by 0.5 to 1.5: a bold
@@ -688,8 +688,9 @@ share of its sector and its Grievance.
 The Ledger, collapsed until you open it, lists the last 20 things your firms
 did, newest first: a new goal and why, a new executive, a firm failing or
 coming to hold 40% of its sector, a firm founded or dissolved, a change of
-posture, the trust's moves, its political money and its press, petitions and
-how they were answered, and your actions against a firm. A secret move's line reads "Author
+posture, the trust's moves, its political money and its press, its research,
+laboratory and thefts, petitions and how they were answered, and your actions
+against a firm. A secret move's line reads "Author
 unknown: a firm …" until it is exposed. National Info shows another country's tab, all of it but the posture
 buttons. The "?" in the header opens How Private Actors Work.
 
@@ -703,7 +704,7 @@ ledger.
 
 | Posture | What it does |
 |---|---|
-| Favored | Its Connections grow half again as fast, it supports Dirigiste Policy, under which it may hold a cartel in the open, and it endows its foundation in your state with the lowest literacy. A petition you leave unanswered is granted |
+| Favored | Its Connections grow half again as fast, it supports Dirigiste Policy, under which it may hold a cartel in the open, it endows its foundation in your state with the lowest literacy, and its research goes first to the technology you are researching. A petition you leave unanswered is granted |
 | Tolerated (the default) | Its Connections grow at the usual pace, and it opposes Dirigiste Policy. You stand aside from a petition you leave unanswered |
 | Restrained | Its Connections grow at half the pace, its Grievance rises by one every five years, and it opposes Dirigiste Policy. A petition you leave unanswered is refused. Under Censorship it may keep no press, and closing its press costs you nothing |
 
@@ -866,6 +867,43 @@ secrets is exposed anyway, the press loses 30 strength. Your speech law decides
 what you can do about it: Outlawed Dissent closes every press, Censorship lets
 you close one with Close the Press, and under Right of Assembly or Protected
 Speech you can close one only after winning a suit against the firm.
+
+### Technology
+
+A firm whose goal is A Technical Lead pays for research once a year: half a
+year's Funds buys up to 5% of a technology's cost in progress, which your
+country keeps, and a firm short of that buys half as much at half the price.
+The research goes to the technology you are researching if it is one the firm's
+buildings use; otherwise to the earliest of its own that you can research, so a
+firm may push a technology you did not choose. A Favored firm puts it into your
+current research whatever it is, and under State Intellectual Property every
+firm does. The ledger names the technology and the progress.
+
+With Funds to spare such a firm founds a laboratory in its seat. It grows 5 a
+year while its upkeep is paid, 8 with a Ministry of Science, and decays 5 a year
+when it isn't. At strength 100, in proportion below that, the firm's research
+counts double and its building types' throughput across your country rises 5%,
+shown as a modifier under its name, such as Siemens & Halske Laboratory. Your
+Intellectual Property law shapes the edge:
+
+| Intellectual Property law | For firms |
+|---|---|
+| No IP Protection | No throughput edge; A Technical Lead weighed at half |
+| Traditional IP Protection | As above |
+| Strict IP Protection | The throughput edge is doubled, and a firm with a laboratory at 80 may form a cartel at 40% of its sector, not half |
+| Creative Commons, Open Source Innovation | No throughput edge; research counts a quarter more |
+| State Intellectual Property | Research always goes to your current research; A Technical Lead weighed at half |
+
+A firm with a bold executive steals instead when another country holds a
+technology on its list that you lack and has a firm of the same kind there. The
+theft costs a fifth of a year's Funds and gives 2.5% of the technology's cost.
+The victim's counterintelligence catches it at a chance of 5% to 60%: higher the
+greater its intelligence capacity, and higher still under Strict IP Protection,
+lower under No IP Protection. A theft that isn't caught shows in both
+countries' ledgers with the author unknown. A caught one names the firm in
+both, costs it 15 Standing, lowers relations between the two countries by 5,
+and takes 10 strength from the victim's laboratory in that sector. Your own
+firms can be robbed the same way.
 
 ## Tariffs for all goods at once
 

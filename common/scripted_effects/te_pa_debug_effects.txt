@@ -23,6 +23,8 @@
 #   momentum_from_pulse (armed at the first campaign money that buys momentum, te_pa_campaign_spend; read in the same
 #                    effect and at the country's next monthly pulse) probe 9: add_momentum from a pulse moves the
 #                    party's momentum, whatever the party
+#   firm_research    (Task 7: armed and read inside the first research grant, te_pa_gen_research_era_<N>) a firm's
+#                    add_technology_progress from a pulse moves the technology's progress by about its amount
 
 # Company scope, inside the turn (scope:te_pa_exec_now its executive, when it has one).
 te_pa_debug_turn = {
@@ -691,5 +693,38 @@ te_pa_debug_ledger_size = {
 		}
 		remove_global_variable = te_pa_sc_size_want
 		remove_global_variable = te_pa_sc_size_got
+	}
+}
+
+# firm_research (Task 7), in the generated research ladder (te_pa_gen_research_era_<N>), around the first grant whose
+# technology reads less than a quarter of the grant's progress before it (LOW; a technology already further on is the
+# degenerate case, left out). After the grant, OK: the technology reads at least three quarters of it (HIT), so the
+# progress moved by at least half the amount (AMT) and landed on that technology. BROKEN: it didn't; read error.log for
+# has_technology_progress (an unread trigger here, whose form is { technology progress } as add_technology_progress's)
+# and the technology panel for the bar. Fallback: the firm's research as a timed country_weekly_innovation_mult modifier
+# on its home country, sized to the grant, in place of add_technology_progress.
+te_pa_debug_research_arm = {
+	if = {
+		limit = {
+			NOT = { has_global_variable = te_pa_sc_research_done }
+			owner = { NOT = { has_technology_progress = { technology = $TECH$ progress = $LOW$ } } }
+		}
+		set_variable = { name = te_pa_sc_research_armed value = 1 }
+	}
+}
+
+te_pa_debug_research_read = {
+	if = {
+		limit = { has_variable = te_pa_sc_research_armed }
+		remove_variable = te_pa_sc_research_armed
+		set_global_variable = { name = te_pa_sc_research_done value = 1 }
+		if = {
+			limit = { owner = { has_technology_progress = { technology = $TECH$ progress = $HIT$ } } }
+			debug_log = "TE_SELF_CHECK OK firm_research tech=$TECH$ amount=$AMT$ after>=$HIT$ (add_technology_progress from a pulse moves the technology by its amount) date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
+		else = {
+			debug_log = "TE_SELF_CHECK BROKEN firm_research tech=$TECH$ amount=$AMT$ after<$HIT$ (the grant didn't land, or has_technology_progress's form is wrong: read error.log and the technology panel. Fallback: a timed country_weekly_innovation_mult modifier sized to the grant) date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
+		debug_log_scopes = yes
 	}
 }

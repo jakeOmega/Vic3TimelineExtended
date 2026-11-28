@@ -414,12 +414,14 @@ te_pa_w_labor_value = {
 	max = te_pa_weight_max
 }
 
-# A technical lead: prosperous (§ 5.4), bold, in a boom.
+# A technical lead: prosperous (§ 5.4), bold, in a boom; at half under No IP Protection and State Intellectual Property
+# (Task 7, § 10.3; te_pa_tech_values.txt), still within 0.5-1.5.
 te_pa_w_tech_value = {
 	value = 1
 	if = { limit = { var:te_pa_cond ?= 1 } add = te_pa_w_tech_prosperous }
 	add = { value = te_pa_v_bold multiply = te_pa_w_tech_bold }
 	if = { limit = { var:te_pa_cycle ?= 1 } add = te_pa_w_tech_boom }
+	if = { limit = { owner = { te_pa_ip_tech_half = yes } } multiply = te_pa_w_tech_ip_half }
 	min = te_pa_weight_min
 	max = te_pa_weight_max
 }
