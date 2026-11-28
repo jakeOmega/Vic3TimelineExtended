@@ -707,7 +707,7 @@ ledger.
 
 | Posture | What it does |
 |---|---|
-| Favored | Its Connections grow half again as fast, it supports Dirigiste Policy, under which it may hold a cartel in the open, it endows its foundation in your state with the lowest literacy, and its research goes first to the technology you are researching. A petition you leave unanswered is granted |
+| Favored | Its Connections grow half again as fast, it supports Dirigiste Policy, under which it may hold a cartel in the open, it endows its foundation in your state with the lowest literacy, and its research goes first to the technology you are researching. Your other firms in its sector lose 2 Standing a quarter while it is Favored. A petition you leave unanswered is granted |
 | Tolerated (the default) | Its Connections grow at the usual pace, and it opposes Dirigiste Policy. You stand aside from a petition you leave unanswered |
 | Restrained | Its Connections grow at half the pace, its Grievance rises by one every five years, and it opposes Dirigiste Policy. A petition you leave unanswered is refused. Under Censorship it may keep no press, and closing its press costs you nothing |
 
@@ -789,7 +789,7 @@ unanswered waits five years before asking for the same thing again.
 
 | Petition | Who asks | Granted |
 |---|---|---|
-| A monopoly charter | A firm with a cartel you know of, at strength 80 under Guilds and Chartered Monopolies, or at any strength while Favored | The company gets the monopoly on its main building type, its cartel is legal and no longer ends when its share falls, and its Connections rise 15; the Petty Bourgeoisie lose 2 approval for five years |
+| A monopoly charter | A firm with a cartel you know of, at strength 80 under Guilds and Chartered Monopolies, or at any strength while Favored | The company gets the monopoly on its main building type, its cartel is legal and no longer ends when its share falls, and its Connections rise 15; the Petty Bourgeoisie lose 2 approval for five years. If its cartel has ended by then, or a law now bans cartels, nothing is granted or paid |
 | A suit against a cartel | A firm seeking Cheaper Inputs with 30 Connections, whose input a cartel your antitrust law forbids makes | Your government sues the cartel's firm at once, at no cost in approval |
 | A law or a tariff | A firm whose goal scores 70 or more, with 40 Connections (see [Petitions for a law or a tariff](#petitions-for-a-law-or-a-tariff)) | A pledge: the tariff set at once and kept five years, or the law begun within two years |
 | Relief | A failing firm with 5% of your building levels, or Favored (see [Relief for a failing firm](#relief-for-a-failing-firm)) | A tariff kept five years, or a relief line from the treasury |
@@ -804,7 +804,7 @@ grayed one says what it lacks, and each says on hover what it does and costs.
 | Bring Suit | A cartel you know of that your antitrust law forbids, not covered by National Champion Exemption | A year-long case. The court rules for you at 50%, more with Judicial Independence, less with the firm's Connections and a captured regulator. Won, the cartel is broken and can't re-form for ten years; lost, the firm can't be sued for ten years |
 | Audit the Regulator | A law with a regulator; once a year | Usually finds and breaks a captured regulator; a miss still weakens it, unseen |
 | Levy on Rents | An open, legal cartel | Each quarter the treasury takes half of what the cartel adds to the firm's Funds, out of the investment pool, until you lift it; Grievance +1 |
-| Grant a Charter | Guilds and Chartered Monopolies and a cartel you know of | The charter above, unasked |
+| Grant a Charter | Guilds and Chartered Monopolies and a cartel you know of, while the firm has no charter petition of its own running | The charter above, unasked |
 | Close the Press | A press, and Censorship or a suit you won against the firm in the last ten years | Closes the firm's press; it may found no other for five years. Free for a Restrained firm under Censorship |
 | End the Relief Line | A relief line running | Ends it now, and the firm fails at half strength (see [Relief for a failing firm](#relief-for-a-failing-firm)); costs half |
 
