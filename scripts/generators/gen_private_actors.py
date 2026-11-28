@@ -1480,8 +1480,13 @@ STATIC_MODIFIERS_PREAMBLE = """\
 # from the state pulse). A cartel cuts the throughput of each of the type's building types in the country (the
 # market price rises from the supply it takes away, § 6.7) and adds to Wealth Concentration's economic laws term;
 # te_pa_cartel_secret_<type> is the same for a secret cartel under a name that names no firm. A foundation gives
-# its state education access and lower mortality. The numbers: private_actors_config.NUMBERS.
+# its state education access and lower mortality, with the census's cause tag beside its mortality line at its value
+# (infection and hunger: demographics_params.DEATH_CAUSE_TAG_FAMILIES). The numbers: private_actors_config.NUMBERS.
 """
+
+# The Demographics census's tag for a foundation's mortality line (demographics_params.DEATH_CAUSE_TYPES["inf"]): its
+# deaths count under infection and hunger, as medicine and nursing do (test_demographics_cause_tags.py).
+FOUNDATION_DEATH_TAG = "state_death_cause_inf_mult"
 
 
 LAB_MODIFIERS_PREAMBLE = """\
@@ -1526,6 +1531,7 @@ def render_static_modifiers(plan: Plan) -> str:
             f"\ticon = {FOUNDATION_ICON}",
             f"\tstate_education_access_add = {_modifier_value(cfg.NUMBERS['found_education'])}",
             f"\tstate_mortality_mult = {_modifier_value(-cfg.NUMBERS['found_mortality'])}",
+            f"\t{FOUNDATION_DEATH_TAG} = {_modifier_value(-cfg.NUMBERS['found_mortality'])}",
             "}",
         ]))
     parts.append(LAB_MODIFIERS_PREAMBLE)

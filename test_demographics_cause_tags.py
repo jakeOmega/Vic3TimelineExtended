@@ -93,9 +93,13 @@ class TestCauseTags(unittest.TestCase):
 
     def test_every_carrier_has_a_cause(self):
         carriers = (set(self.vanilla) - self._replaced_away()) | self._mod_carriers()
-        known = set(P.DEATH_CAUSE_OF) | P.DEATH_CAUSE_UNTAGGED
+        family = {name for name in carriers if name not in P.DEATH_CAUSE_OF and P.death_cause_of(name)}
+        known = set(P.DEATH_CAUSE_OF) | P.DEATH_CAUSE_UNTAGGED | family
         self.assertEqual(sorted(carriers - known), [], "a mortality line with no cause: tag it in DEATH_CAUSE_TAGS")
         self.assertEqual(sorted(known - carriers), [], "a tag or exception on something that carries no mortality line")
+        for prefix in P.DEATH_CAUSE_TAG_FAMILIES:
+            with self.subTest(family=prefix):
+                self.assertTrue(any(name.startswith(prefix) for name in family), "a family with no carrier")
 
     def test_each_tag_sits_beside_its_line_at_its_value(self):
         """In the generated INJECT or the mod's own block, the tag is the line's value on its cause's type: the engine
@@ -112,7 +116,10 @@ class TestCauseTags(unittest.TestCase):
                     for t in TAG_TYPES & set(b):
                         tagged.setdefault(name, []).append((p[1:] if p and p[0] == "=" else p, t, float(_value(b[t])),
                                                             float(_value(b[FIELD])) if FIELD in b else None))
-        for name, cause in P.DEATH_CAUSE_OF.items():
+        causes = dict(P.DEATH_CAUSE_OF)
+        causes.update({name: P.death_cause_of(name) for name in self.mod
+                       if name not in causes and P.death_cause_of(name)})
+        for name, cause in causes.items():
             with self.subTest(name=name):
                 rows = tagged.get(name, [])
                 self.assertEqual(len(rows), 1, rows)

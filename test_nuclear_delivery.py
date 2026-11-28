@@ -52,6 +52,9 @@ TOP_LEVEL = re.compile(r"^([A-Za-z_][\w:]*)\s*=\s*\{", re.M)
 # (file, top-level block) -> why it reads the technology itself. A whole file
 # is listed under block None.
 ALLOWED = {
+    ("common/script_values/te_pa_gen_values.txt", "te_pa_gen_research_now"):
+        "knowledge: which technology the country is researching, with its prerequisites named, so a firm's "
+        "research grant can go there (Private Actors spec § 10.2; gen_private_actors.py)",
     ("common/scripted_triggers/nuclear_deterrence_triggers.txt", "nd_fields_icbms"):
         "the trigger's bridge: until the delivery migration has run, a save's legs are its technologies "
         "(phase 2 plan D7)",

@@ -7,7 +7,8 @@
 # from the state pulse). A cartel cuts the throughput of each of the type's building types in the country (the
 # market price rises from the supply it takes away, § 6.7) and adds to Wealth Concentration's economic laws term;
 # te_pa_cartel_secret_<type> is the same for a secret cartel under a name that names no firm. A foundation gives
-# its state education access and lower mortality. The numbers: private_actors_config.NUMBERS.
+# its state education access and lower mortality, with the census's cause tag beside its mortality line at its value
+# (infection and hunger: demographics_params.DEATH_CAUSE_TAG_FAMILIES). The numbers: private_actors_config.NUMBERS.
 
 te_pa_cartel_company_a_markwald_and_company = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
@@ -29,6 +30,7 @@ te_pa_found_company_a_markwald_and_company = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_airbus = {
@@ -51,6 +53,7 @@ te_pa_found_company_airbus = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_ajinomoto = {
@@ -77,6 +80,7 @@ te_pa_found_company_ajinomoto = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_aker_mek = {
@@ -99,6 +103,7 @@ te_pa_found_company_aker_mek = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_alibaba = {
@@ -121,6 +126,7 @@ te_pa_found_company_alibaba = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_allatini_mills = {
@@ -143,6 +149,7 @@ te_pa_found_company_allatini_mills = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_altos_hornos_de_vizcaya = {
@@ -165,6 +172,7 @@ te_pa_found_company_altos_hornos_de_vizcaya = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_amazon = {
@@ -187,6 +195,7 @@ te_pa_found_company_amazon = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_anglo_persian_oil = {
@@ -207,6 +216,7 @@ te_pa_found_company_anglo_persian_oil = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_anglo_sicilian_sulphur_company = {
@@ -227,6 +237,7 @@ te_pa_found_company_anglo_sicilian_sulphur_company = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_ansaldo = {
@@ -251,6 +262,7 @@ te_pa_found_company_ansaldo = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_ap_moller = {
@@ -271,6 +283,7 @@ te_pa_found_company_ap_moller = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_apple = {
@@ -295,6 +308,7 @@ te_pa_found_company_apple = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_argentinian_wine = {
@@ -315,6 +329,7 @@ te_pa_found_company_argentinian_wine = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_armstrong_whitworth = {
@@ -339,6 +354,7 @@ te_pa_found_company_armstrong_whitworth = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_asml = {
@@ -361,6 +377,7 @@ te_pa_found_company_asml = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_assam_company = {
@@ -381,6 +398,7 @@ te_pa_found_company_assam_company = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_axiom_space = {
@@ -407,6 +425,7 @@ te_pa_found_company_axiom_space = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_b_grimm = {
@@ -427,6 +446,7 @@ te_pa_found_company_b_grimm = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_bacardi = {
@@ -449,6 +469,7 @@ te_pa_found_company_bacardi = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_bae_systems = {
@@ -475,6 +496,7 @@ te_pa_found_company_bae_systems = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_basf = {
@@ -497,6 +519,7 @@ te_pa_found_company_basf = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_basic_advanced_materials = {
@@ -517,6 +540,7 @@ te_pa_found_company_basic_advanced_materials = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_basic_aerospace = {
@@ -537,6 +561,7 @@ te_pa_found_company_basic_aerospace = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_basic_agriculture_1 = {
@@ -559,6 +584,7 @@ te_pa_found_company_basic_agriculture_1 = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_basic_agriculture_2 = {
@@ -583,6 +609,7 @@ te_pa_found_company_basic_agriculture_2 = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_basic_autarky = {
@@ -605,6 +632,7 @@ te_pa_found_company_basic_autarky = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_basic_biotechnology = {
@@ -633,6 +661,7 @@ te_pa_found_company_basic_biotechnology = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_basic_chemicals = {
@@ -657,6 +686,7 @@ te_pa_found_company_basic_chemicals = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_basic_colonial_plantations_1 = {
@@ -679,6 +709,7 @@ te_pa_found_company_basic_colonial_plantations_1 = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_basic_colonial_plantations_2 = {
@@ -703,6 +734,7 @@ te_pa_found_company_basic_colonial_plantations_2 = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_basic_electrics = {
@@ -727,6 +759,7 @@ te_pa_found_company_basic_electrics = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_basic_electronics = {
@@ -747,6 +780,7 @@ te_pa_found_company_basic_electronics = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_basic_entertainment = {
@@ -769,6 +803,7 @@ te_pa_found_company_basic_entertainment = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_basic_fabrics = {
@@ -791,6 +826,7 @@ te_pa_found_company_basic_fabrics = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_basic_fishing = {
@@ -813,6 +849,7 @@ te_pa_found_company_basic_fishing = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_basic_food = {
@@ -833,6 +870,7 @@ te_pa_found_company_basic_food = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_basic_forestry = {
@@ -855,6 +893,7 @@ te_pa_found_company_basic_forestry = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_basic_gold_mining = {
@@ -875,6 +914,7 @@ te_pa_found_company_basic_gold_mining = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_basic_home_goods = {
@@ -897,6 +937,7 @@ te_pa_found_company_basic_home_goods = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_basic_metal_mining = {
@@ -935,6 +976,7 @@ te_pa_found_company_basic_metal_mining = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_basic_metalworks = {
@@ -955,6 +997,7 @@ te_pa_found_company_basic_metalworks = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_basic_mineral_mining = {
@@ -989,6 +1032,7 @@ te_pa_found_company_basic_mineral_mining = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_basic_motors = {
@@ -1011,6 +1055,7 @@ te_pa_found_company_basic_motors = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_basic_munitions = {
@@ -1033,6 +1078,7 @@ te_pa_found_company_basic_munitions = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_basic_oil = {
@@ -1055,6 +1101,7 @@ te_pa_found_company_basic_oil = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_basic_paper = {
@@ -1075,6 +1122,7 @@ te_pa_found_company_basic_paper = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_basic_power = {
@@ -1099,6 +1147,7 @@ te_pa_found_company_basic_power = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_basic_shipyards = {
@@ -1119,6 +1168,7 @@ te_pa_found_company_basic_shipyards = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_basic_silk_and_dye = {
@@ -1141,6 +1191,7 @@ te_pa_found_company_basic_silk_and_dye = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_basic_software = {
@@ -1161,6 +1212,7 @@ te_pa_found_company_basic_software = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_basic_steel = {
@@ -1181,6 +1233,7 @@ te_pa_found_company_basic_steel = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_basic_synthetics = {
@@ -1203,6 +1256,7 @@ te_pa_found_company_basic_synthetics = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_basic_textiles = {
@@ -1223,6 +1277,7 @@ te_pa_found_company_basic_textiles = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_basic_weapons = {
@@ -1245,6 +1300,7 @@ te_pa_found_company_basic_weapons = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_basic_wine_and_fruit = {
@@ -1267,6 +1323,7 @@ te_pa_found_company_basic_wine_and_fruit = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_basileiades = {
@@ -1289,6 +1346,7 @@ te_pa_found_company_basileiades = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_bayer = {
@@ -1315,6 +1373,7 @@ te_pa_found_company_bayer = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_bengal_coal_company = {
@@ -1335,6 +1394,7 @@ te_pa_found_company_bengal_coal_company = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_bgi = {
@@ -1359,6 +1419,7 @@ te_pa_found_company_bgi = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_bhp_group = {
@@ -1389,6 +1450,7 @@ te_pa_found_company_bhp_group = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_biocon = {
@@ -1413,6 +1475,7 @@ te_pa_found_company_biocon = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_biontech = {
@@ -1435,6 +1498,7 @@ te_pa_found_company_biontech = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_blackberry = {
@@ -1461,6 +1525,7 @@ te_pa_found_company_blackberry = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_boeing = {
@@ -1483,6 +1548,7 @@ te_pa_found_company_boeing = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_bolckow_vaughan = {
@@ -1507,6 +1573,7 @@ te_pa_found_company_bolckow_vaughan = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_bombay_burmah_trading_corporation = {
@@ -1529,6 +1596,7 @@ te_pa_found_company_bombay_burmah_trading_corporation = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_bombay_dyeing_company = {
@@ -1549,6 +1617,7 @@ te_pa_found_company_bombay_dyeing_company = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_boston_dynamics = {
@@ -1569,6 +1638,7 @@ te_pa_found_company_boston_dynamics = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_bp = {
@@ -1591,6 +1661,7 @@ te_pa_found_company_bp = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_branobel = {
@@ -1611,6 +1682,7 @@ te_pa_found_company_branobel = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_broken_hill_proprietary_company = {
@@ -1633,6 +1705,7 @@ te_pa_found_company_broken_hill_proprietary_company = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_bunge_born = {
@@ -1657,6 +1730,7 @@ te_pa_found_company_bunge_born = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_bytedance = {
@@ -1679,6 +1753,7 @@ te_pa_found_company_bytedance = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_calcutta_electric = {
@@ -1699,6 +1774,7 @@ te_pa_found_company_calcutta_electric = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_caribbean_petroleum = {
@@ -1719,6 +1795,7 @@ te_pa_found_company_caribbean_petroleum = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_catl = {
@@ -1741,6 +1818,7 @@ te_pa_found_company_catl = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_ccci = {
@@ -1765,6 +1843,7 @@ te_pa_found_company_ccci = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_cfr = {
@@ -1785,6 +1864,7 @@ te_pa_found_company_cfr = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_cgv = {
@@ -1805,6 +1885,7 @@ te_pa_found_company_cgv = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_chr_hansens = {
@@ -1827,6 +1908,7 @@ te_pa_found_company_chr_hansens = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_cochlear = {
@@ -1849,6 +1931,7 @@ te_pa_found_company_cochlear = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_colt_firearms = {
@@ -1869,6 +1952,7 @@ te_pa_found_company_colt_firearms = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_compania_sansinena_de_carnes_congeladas = {
@@ -1891,6 +1975,7 @@ te_pa_found_company_compania_sansinena_de_carnes_congeladas = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_construction_power_bloc = {
@@ -1911,6 +1996,7 @@ te_pa_found_company_construction_power_bloc = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_cordoba_railway = {
@@ -1931,6 +2017,7 @@ te_pa_found_company_cordoba_railway = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_csfa = {
@@ -1953,6 +2040,7 @@ te_pa_found_company_csfa = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_da_afghan_nassaji_sherkat = {
@@ -1973,6 +2061,7 @@ te_pa_found_company_da_afghan_nassaji_sherkat = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_dassault_aviation = {
@@ -1997,6 +2086,7 @@ te_pa_found_company_dassault_aviation = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_david_sassoon = {
@@ -2019,6 +2109,7 @@ te_pa_found_company_david_sassoon = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_de_beers = {
@@ -2039,6 +2130,7 @@ te_pa_found_company_de_beers = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_disney = {
@@ -2061,6 +2153,7 @@ te_pa_found_company_disney = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_dmc = {
@@ -2083,6 +2176,7 @@ te_pa_found_company_dmc = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_dobrush_paper = {
@@ -2101,6 +2195,7 @@ te_pa_found_company_dobrush_paper = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_douro_wine_company = {
@@ -2123,6 +2218,7 @@ te_pa_found_company_douro_wine_company = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_dupont = {
@@ -2147,6 +2243,7 @@ te_pa_found_company_dupont = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_duro_y_compania = {
@@ -2171,6 +2268,7 @@ te_pa_found_company_duro_y_compania = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_east_india_company = {
@@ -2195,6 +2293,7 @@ te_pa_found_company_east_india_company = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_eea = {
@@ -2215,6 +2314,7 @@ te_pa_found_company_eea = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_egyptian_rail = {
@@ -2235,6 +2335,7 @@ te_pa_found_company_egyptian_rail = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_el_aguila = {
@@ -2255,6 +2356,7 @@ te_pa_found_company_el_aguila = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_electricidad_de_caracas = {
@@ -2275,6 +2377,7 @@ te_pa_found_company_electricidad_de_caracas = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_elso_budapesti_gozmalom = {
@@ -2297,6 +2400,7 @@ te_pa_found_company_elso_budapesti_gozmalom = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_eni = {
@@ -2321,6 +2425,7 @@ te_pa_found_company_eni = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_ericsson = {
@@ -2341,6 +2446,7 @@ te_pa_found_company_ericsson = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_erste_brunner = {
@@ -2363,6 +2469,7 @@ te_pa_found_company_erste_brunner = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_espana_industrial = {
@@ -2385,6 +2492,7 @@ te_pa_found_company_espana_industrial = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_estaleiro_maua = {
@@ -2407,6 +2515,7 @@ te_pa_found_company_estaleiro_maua = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_estanifera_llallagua = {
@@ -2429,6 +2538,7 @@ te_pa_found_company_estanifera_llallagua = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_famae = {
@@ -2453,6 +2563,7 @@ te_pa_found_company_famae = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_fanuc = {
@@ -2475,6 +2586,7 @@ te_pa_found_company_fanuc = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_fcm = {
@@ -2497,6 +2609,7 @@ te_pa_found_company_fcm = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_ferranti_ltd = {
@@ -2521,6 +2634,7 @@ te_pa_found_company_ferranti_ltd = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_ferrari = {
@@ -2543,6 +2657,7 @@ te_pa_found_company_ferrari = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_fiat = {
@@ -2565,6 +2680,7 @@ te_pa_found_company_fiat = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_fiskars = {
@@ -2587,6 +2703,7 @@ te_pa_found_company_fiskars = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_foochow_arsenal = {
@@ -2609,6 +2726,7 @@ te_pa_found_company_foochow_arsenal = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_ford_motor = {
@@ -2631,6 +2749,7 @@ te_pa_found_company_ford_motor = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_franco_belge = {
@@ -2653,6 +2772,7 @@ te_pa_found_company_franco_belge = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_fundicao_ipanema = {
@@ -2675,6 +2795,7 @@ te_pa_found_company_fundicao_ipanema = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_fundidora_monterrey = {
@@ -2697,6 +2818,7 @@ te_pa_found_company_fundidora_monterrey = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_galician_carpathian_oil = {
@@ -2717,6 +2839,7 @@ te_pa_found_company_galician_carpathian_oil = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_gazprom = {
@@ -2739,6 +2862,7 @@ te_pa_found_company_gazprom = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_gebruder_thonet = {
@@ -2759,6 +2883,7 @@ te_pa_found_company_gebruder_thonet = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_genentech = {
@@ -2783,6 +2908,7 @@ te_pa_found_company_genentech = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_general_electric = {
@@ -2809,6 +2935,7 @@ te_pa_found_company_general_electric = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_getzner_mutter = {
@@ -2831,6 +2958,7 @@ te_pa_found_company_getzner_mutter = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_google = {
@@ -2853,6 +2981,7 @@ te_pa_found_company_google = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_gotaverken = {
@@ -2877,6 +3006,7 @@ te_pa_found_company_gotaverken = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_gran_azucarera = {
@@ -2901,6 +3031,7 @@ te_pa_found_company_gran_azucarera = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_great_indian_railway = {
@@ -2921,6 +3052,7 @@ te_pa_found_company_great_indian_railway = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_grodno_tobacco = {
@@ -2939,6 +3071,7 @@ te_pa_found_company_grodno_tobacco = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_guinness = {
@@ -2959,6 +3092,7 @@ te_pa_found_company_guinness = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_guthrie = {
@@ -2981,6 +3115,7 @@ te_pa_found_company_guthrie = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_gwr = {
@@ -3001,6 +3136,7 @@ te_pa_found_company_gwr = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_hanka_precision = {
@@ -3025,6 +3161,7 @@ te_pa_found_company_hanka_precision = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_hanseong_jeongi_hoesa = {
@@ -3045,6 +3182,7 @@ te_pa_found_company_hanseong_jeongi_hoesa = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_hanyang_arsenal = {
@@ -3069,6 +3207,7 @@ te_pa_found_company_hanyang_arsenal = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_hbc = {
@@ -3091,6 +3230,7 @@ te_pa_found_company_hbc = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_hispano_suiza = {
@@ -3113,6 +3253,7 @@ te_pa_found_company_hispano_suiza = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_hp = {
@@ -3135,6 +3276,7 @@ te_pa_found_company_hp = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_huawei = {
@@ -3159,6 +3301,7 @@ te_pa_found_company_huawei = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_hyundai = {
@@ -3183,6 +3326,7 @@ te_pa_found_company_hyundai = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_ig_farben = {
@@ -3207,6 +3351,7 @@ te_pa_found_company_ig_farben = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_ikea = {
@@ -3227,6 +3372,7 @@ te_pa_found_company_ikea = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_ilva = {
@@ -3249,6 +3395,7 @@ te_pa_found_company_ilva = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_imperial_arsenal = {
@@ -3271,6 +3418,7 @@ te_pa_found_company_imperial_arsenal = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_imperial_ethiopian_railways = {
@@ -3291,6 +3439,7 @@ te_pa_found_company_imperial_ethiopian_railways = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_imperial_tobacco = {
@@ -3311,6 +3460,7 @@ te_pa_found_company_imperial_tobacco = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_infosys = {
@@ -3331,6 +3481,7 @@ te_pa_found_company_infosys = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_infrastructure = {
@@ -3357,6 +3508,7 @@ te_pa_found_company_infrastructure = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_ingen = {
@@ -3379,6 +3531,7 @@ te_pa_found_company_ingen = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_ingolstadt_electrical_company = {
@@ -3399,6 +3552,7 @@ te_pa_found_company_ingolstadt_electrical_company = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_intel = {
@@ -3419,6 +3573,7 @@ te_pa_found_company_intel = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_iranian_state_railway = {
@@ -3439,6 +3594,7 @@ te_pa_found_company_iranian_state_railway = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_izhevsk_arms_plant = {
@@ -3461,6 +3617,7 @@ te_pa_found_company_izhevsk_arms_plant = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_j_p_coats = {
@@ -3481,6 +3638,7 @@ te_pa_found_company_j_p_coats = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_jakub_klein = {
@@ -3503,6 +3661,7 @@ te_pa_found_company_jakub_klein = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_jardine_matheson = {
@@ -3525,6 +3684,7 @@ te_pa_found_company_jardine_matheson = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_jiangnan_weaving_bureaus = {
@@ -3547,6 +3707,7 @@ te_pa_found_company_jiangnan_weaving_bureaus = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_jingdezhen = {
@@ -3567,6 +3728,7 @@ te_pa_found_company_jingdezhen = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_john_brown = {
@@ -3589,6 +3751,7 @@ te_pa_found_company_john_brown = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_john_cockerill = {
@@ -3613,6 +3776,7 @@ te_pa_found_company_john_cockerill = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_john_holt = {
@@ -3637,6 +3801,7 @@ te_pa_found_company_john_holt = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_john_hughes = {
@@ -3661,6 +3826,7 @@ te_pa_found_company_john_hughes = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_jsr = {
@@ -3683,6 +3849,7 @@ te_pa_found_company_jsr = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_jsw_steel = {
@@ -3703,6 +3870,7 @@ te_pa_found_company_jsw_steel = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_kablin = {
@@ -3725,6 +3893,7 @@ te_pa_found_company_kablin = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_kaiping_mining = {
@@ -3747,6 +3916,7 @@ te_pa_found_company_kaiping_mining = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_kharitonenko_and_son = {
@@ -3767,6 +3937,7 @@ te_pa_found_company_kharitonenko_and_son = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_kinkozan_sobei = {
@@ -3787,6 +3958,7 @@ te_pa_found_company_kinkozan_sobei = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_kirgizian_mining_company = {
@@ -3807,6 +3979,7 @@ te_pa_found_company_kirgizian_mining_company = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_klanicko_drustvo = {
@@ -3829,6 +4002,7 @@ te_pa_found_company_klanicko_drustvo = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_konigliche_porzellan_manufaktur_meissen = {
@@ -3849,6 +4023,7 @@ te_pa_found_company_konigliche_porzellan_manufaktur_meissen = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_kouppas = {
@@ -3871,6 +4046,7 @@ te_pa_found_company_kouppas = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_kreenholmi_manufaktuur = {
@@ -3891,6 +4067,7 @@ te_pa_found_company_kreenholmi_manufaktuur = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_krupp = {
@@ -3915,6 +4092,7 @@ te_pa_found_company_krupp = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_la_rosada = {
@@ -3939,6 +4117,7 @@ te_pa_found_company_la_rosada = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_lanfang_kongsi = {
@@ -3961,6 +4140,7 @@ te_pa_found_company_lanfang_kongsi = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_lee_wilson = {
@@ -3985,6 +4165,7 @@ te_pa_found_company_lee_wilson = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_lilpop = {
@@ -4009,6 +4190,7 @@ te_pa_found_company_lilpop = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_lkab = {
@@ -4029,6 +4211,7 @@ te_pa_found_company_lkab = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_lockheed_martin = {
@@ -4053,6 +4236,7 @@ te_pa_found_company_lockheed_martin = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_ludwig_moser_and_sons = {
@@ -4073,6 +4257,7 @@ te_pa_found_company_ludwig_moser_and_sons = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_madura_mills = {
@@ -4093,6 +4278,7 @@ te_pa_found_company_madura_mills = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_maison_worth = {
@@ -4113,6 +4299,7 @@ te_pa_found_company_maison_worth = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_malaxa = {
@@ -4133,6 +4320,7 @@ te_pa_found_company_malaxa = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_manfred_weiss = {
@@ -4157,6 +4345,7 @@ te_pa_found_company_manfred_weiss = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_mantero_seta = {
@@ -4179,6 +4368,7 @@ te_pa_found_company_mantero_seta = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_mantetsu = {
@@ -4203,6 +4393,7 @@ te_pa_found_company_mantetsu = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_maple_and_co = {
@@ -4223,6 +4414,7 @@ te_pa_found_company_maple_and_co = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_maschinenfabrik_oerlikon = {
@@ -4245,6 +4437,7 @@ te_pa_found_company_maschinenfabrik_oerlikon = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_maslosoyuz = {
@@ -4265,6 +4458,7 @@ te_pa_found_company_maslosoyuz = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_massey_harris = {
@@ -4287,6 +4481,7 @@ te_pa_found_company_massey_harris = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_mate_gavrilovic = {
@@ -4307,6 +4502,7 @@ te_pa_found_company_mate_gavrilovic = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_mav = {
@@ -4329,6 +4525,7 @@ te_pa_found_company_mav = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_megastructure_consortium = {
@@ -4351,6 +4548,7 @@ te_pa_found_company_megastructure_consortium = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_michelin = {
@@ -4373,6 +4571,7 @@ te_pa_found_company_michelin = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_microsoft = {
@@ -4393,6 +4592,7 @@ te_pa_found_company_microsoft = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_mines_anzin = {
@@ -4413,6 +4613,7 @@ te_pa_found_company_mines_anzin = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_misr = {
@@ -4435,6 +4636,7 @@ te_pa_found_company_misr = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_mitsubishi = {
@@ -4459,6 +4661,7 @@ te_pa_found_company_mitsubishi = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_mitsui = {
@@ -4483,6 +4686,7 @@ te_pa_found_company_mitsui = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_monsanto = {
@@ -4511,6 +4715,7 @@ te_pa_found_company_monsanto = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_moscow_irrigation_company = {
@@ -4533,6 +4738,7 @@ te_pa_found_company_moscow_irrigation_company = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_mozambique_company = {
@@ -4557,6 +4763,7 @@ te_pa_found_company_mozambique_company = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_nam_dinh = {
@@ -4577,6 +4784,7 @@ te_pa_found_company_nam_dinh = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_national_iranian_oil = {
@@ -4597,6 +4805,7 @@ te_pa_found_company_national_iranian_oil = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_nederlandse_petroleum = {
@@ -4617,6 +4826,7 @@ te_pa_found_company_nederlandse_petroleum = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_netflix = {
@@ -4639,6 +4849,7 @@ te_pa_found_company_netflix = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_neurovault = {
@@ -4663,6 +4874,7 @@ te_pa_found_company_neurovault = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_nhm = {
@@ -4687,6 +4899,7 @@ te_pa_found_company_nhm = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_nicolas_portalis = {
@@ -4707,6 +4920,7 @@ te_pa_found_company_nicolas_portalis = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_nintendo = {
@@ -4731,6 +4945,7 @@ te_pa_found_company_nintendo = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_noda_shoyu = {
@@ -4751,6 +4966,7 @@ te_pa_found_company_noda_shoyu = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_nokia = {
@@ -4777,6 +4993,7 @@ te_pa_found_company_nokia = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_norsk_hydro = {
@@ -4799,6 +5016,7 @@ te_pa_found_company_norsk_hydro = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_novo_nordisk = {
@@ -4823,6 +5041,7 @@ te_pa_found_company_novo_nordisk = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_nvidia = {
@@ -4845,6 +5064,7 @@ te_pa_found_company_nvidia = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_oesterreichisch_alpine_montangesellschaft = {
@@ -4867,6 +5087,7 @@ te_pa_found_company_oesterreichisch_alpine_montangesellschaft = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_oevg = {
@@ -4889,6 +5110,7 @@ te_pa_found_company_oevg = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_office_cherifien_des_phosphates = {
@@ -4911,6 +5133,7 @@ te_pa_found_company_office_cherifien_des_phosphates = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_ong_lung_sheng_tea_company = {
@@ -4931,6 +5154,7 @@ te_pa_found_company_ong_lung_sheng_tea_company = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_openai = {
@@ -4951,6 +5175,7 @@ te_pa_found_company_openai = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_opium_export_monopoly = {
@@ -4971,6 +5196,7 @@ te_pa_found_company_opium_export_monopoly = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_oracle = {
@@ -4993,6 +5219,7 @@ te_pa_found_company_oracle = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_orient_express = {
@@ -5013,6 +5240,7 @@ te_pa_found_company_orient_express = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_oriental_consolidated_mining = {
@@ -5035,6 +5263,7 @@ te_pa_found_company_oriental_consolidated_mining = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_oriental_development_company = {
@@ -5059,6 +5288,7 @@ te_pa_found_company_oriental_development_company = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_ottoman_tobacco_regie = {
@@ -5079,6 +5309,7 @@ te_pa_found_company_ottoman_tobacco_regie = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_panama_company = {
@@ -5101,6 +5332,7 @@ te_pa_found_company_panama_company = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_paradox = {
@@ -5123,6 +5355,7 @@ te_pa_found_company_paradox = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_pedro_domecq = {
@@ -5145,6 +5378,7 @@ te_pa_found_company_pedro_domecq = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_pernambuco_textiles = {
@@ -5165,6 +5399,7 @@ te_pa_found_company_pernambuco_textiles = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_perskhlopok = {
@@ -5185,6 +5420,7 @@ te_pa_found_company_perskhlopok = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_persshelk = {
@@ -5205,6 +5441,7 @@ te_pa_found_company_persshelk = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_peruvian_amazon = {
@@ -5225,6 +5462,7 @@ te_pa_found_company_peruvian_amazon = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_petrobras = {
@@ -5245,6 +5483,7 @@ te_pa_found_company_petrobras = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_pfizer = {
@@ -5267,6 +5506,7 @@ te_pa_found_company_pfizer = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_philips = {
@@ -5291,6 +5531,7 @@ te_pa_found_company_philips = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_pirelli = {
@@ -5313,6 +5554,7 @@ te_pa_found_company_pirelli = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_poznanski_cotton_products = {
@@ -5331,6 +5573,7 @@ te_pa_found_company_poznanski_cotton_products = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_prussian_state_railways = {
@@ -5351,6 +5594,7 @@ te_pa_found_company_prussian_state_railways = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_putilov_company = {
@@ -5375,6 +5619,7 @@ te_pa_found_company_putilov_company = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_ralli_brothers = {
@@ -5397,6 +5642,7 @@ te_pa_found_company_ralli_brothers = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_ramirez = {
@@ -5419,6 +5665,7 @@ te_pa_found_company_ramirez = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_rejoovenesense = {
@@ -5441,6 +5688,7 @@ te_pa_found_company_rejoovenesense = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_rekal = {
@@ -5465,6 +5713,7 @@ te_pa_found_company_rekal = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_reliance = {
@@ -5489,6 +5738,7 @@ te_pa_found_company_reliance = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_renault = {
@@ -5511,6 +5761,7 @@ te_pa_found_company_renault = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_resita_works = {
@@ -5533,6 +5784,7 @@ te_pa_found_company_resita_works = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_rheinmetall = {
@@ -5557,6 +5809,7 @@ te_pa_found_company_rheinmetall = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_ricordi = {
@@ -5577,6 +5830,7 @@ te_pa_found_company_ricordi = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_roche = {
@@ -5599,6 +5853,7 @@ te_pa_found_company_roche = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_rodriguez_arguelles_y_cia = {
@@ -5619,6 +5874,7 @@ te_pa_found_company_rodriguez_arguelles_y_cia = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_rolls_royce = {
@@ -5643,6 +5899,7 @@ te_pa_found_company_rolls_royce = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_romanian_star = {
@@ -5663,6 +5920,7 @@ te_pa_found_company_romanian_star = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_rosatom = {
@@ -5687,6 +5945,7 @@ te_pa_found_company_rosatom = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_roscosmos = {
@@ -5707,6 +5966,7 @@ te_pa_found_company_roscosmos = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_rosen_association = {
@@ -5733,6 +5993,7 @@ te_pa_found_company_rosen_association = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_rossi = {
@@ -5755,6 +6016,7 @@ te_pa_found_company_rossi = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_russian_american_company = {
@@ -5779,6 +6041,7 @@ te_pa_found_company_russian_american_company = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_russo-baltic_wagon_factory = {
@@ -5797,6 +6060,7 @@ te_pa_found_company_russo-baltic_wagon_factory = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_saint_etienne = {
@@ -5821,6 +6085,7 @@ te_pa_found_company_saint_etienne = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_samsung = {
@@ -5845,6 +6110,7 @@ te_pa_found_company_samsung = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_san_miguel = {
@@ -5865,6 +6131,7 @@ te_pa_found_company_san_miguel = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_sao_paulo_railway = {
@@ -5885,6 +6152,7 @@ te_pa_found_company_sao_paulo_railway = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_sap = {
@@ -5907,6 +6175,7 @@ te_pa_found_company_sap = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_saudi_aramco = {
@@ -5927,6 +6196,7 @@ te_pa_found_company_saudi_aramco = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_savva_morozov = {
@@ -5947,6 +6217,7 @@ te_pa_found_company_savva_morozov = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_schichau = {
@@ -5969,6 +6240,7 @@ te_pa_found_company_schichau = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_schneider_creusot = {
@@ -5993,6 +6265,7 @@ te_pa_found_company_schneider_creusot = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_secn = {
@@ -6015,6 +6288,7 @@ te_pa_found_company_secn = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_shell = {
@@ -6039,6 +6313,7 @@ te_pa_found_company_shell = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_sherkat_shemali = {
@@ -6059,6 +6334,7 @@ te_pa_found_company_sherkat_shemali = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_sherkate_eslamiya = {
@@ -6079,6 +6355,7 @@ te_pa_found_company_sherkate_eslamiya = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_shopify = {
@@ -6103,6 +6380,7 @@ te_pa_found_company_shopify = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_siam_electrical_company_limited = {
@@ -6123,6 +6401,7 @@ te_pa_found_company_siam_electrical_company_limited = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_sibur = {
@@ -6147,6 +6426,7 @@ te_pa_found_company_sibur = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_siemens_and_halske = {
@@ -6169,6 +6449,7 @@ te_pa_found_company_siemens_and_halske = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_skoda = {
@@ -6193,6 +6474,7 @@ te_pa_found_company_skoda = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_societe_francaise_charbonnages_du_tonkin = {
@@ -6215,6 +6497,7 @@ te_pa_found_company_societe_francaise_charbonnages_du_tonkin = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_societe_mokta_el_hadid = {
@@ -6237,6 +6520,7 @@ te_pa_found_company_societe_mokta_el_hadid = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_softbank = {
@@ -6257,6 +6541,7 @@ te_pa_found_company_softbank = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_sony = {
@@ -6281,6 +6566,7 @@ te_pa_found_company_sony = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_spacex = {
@@ -6303,6 +6589,7 @@ te_pa_found_company_spacex = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_stabilimento_tecnico_di_fiume = {
@@ -6325,6 +6612,7 @@ te_pa_found_company_stabilimento_tecnico_di_fiume = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_standard_oil = {
@@ -6347,6 +6635,7 @@ te_pa_found_company_standard_oil = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_steel_brothers = {
@@ -6369,6 +6658,7 @@ te_pa_found_company_steel_brothers = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_stt = {
@@ -6391,6 +6681,7 @@ te_pa_found_company_stt = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_sudamericana_de_vapores = {
@@ -6411,6 +6702,7 @@ te_pa_found_company_sudamericana_de_vapores = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_suez_company = {
@@ -6433,6 +6725,7 @@ te_pa_found_company_suez_company = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_sumitomo = {
@@ -6457,6 +6750,7 @@ te_pa_found_company_sumitomo = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_sunhwaguk = {
@@ -6479,6 +6773,7 @@ te_pa_found_company_sunhwaguk = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_tashkent_railroad = {
@@ -6499,6 +6794,7 @@ te_pa_found_company_tashkent_railroad = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_tata = {
@@ -6521,6 +6817,7 @@ te_pa_found_company_tata = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_tencent = {
@@ -6545,6 +6842,7 @@ te_pa_found_company_tencent = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_tessier_ashpool = {
@@ -6569,6 +6867,7 @@ te_pa_found_company_tessier_ashpool = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_thyssen = {
@@ -6591,6 +6890,7 @@ te_pa_found_company_thyssen = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_tokyo_electric_light_company = {
@@ -6611,6 +6911,7 @@ te_pa_found_company_tokyo_electric_light_company = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_toyota = {
@@ -6633,6 +6934,7 @@ te_pa_found_company_toyota = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_trubia = {
@@ -6655,6 +6957,7 @@ te_pa_found_company_trubia = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_tsmc = {
@@ -6677,6 +6980,7 @@ te_pa_found_company_tsmc = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_turkish_petroleum = {
@@ -6697,6 +7001,7 @@ te_pa_found_company_turkish_petroleum = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_tycho_manufacturing = {
@@ -6721,6 +7026,7 @@ te_pa_found_company_tycho_manufacturing = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_uniao_fabril = {
@@ -6745,6 +7051,7 @@ te_pa_found_company_uniao_fabril = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_united_fruit = {
@@ -6767,6 +7074,7 @@ te_pa_found_company_united_fruit = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_united_tobacco_factories = {
@@ -6787,6 +7095,7 @@ te_pa_found_company_united_tobacco_factories = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_universal = {
@@ -6807,6 +7116,7 @@ te_pa_found_company_universal = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_ursus = {
@@ -6827,6 +7137,7 @@ te_pa_found_company_ursus = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_us_steel = {
@@ -6851,6 +7162,7 @@ te_pa_found_company_us_steel = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_vale = {
@@ -6885,6 +7197,7 @@ te_pa_found_company_vale = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_van_vlissingen_en_dudok_van_heel = {
@@ -6909,6 +7222,7 @@ te_pa_found_company_van_vlissingen_en_dudok_van_heel = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_verizon = {
@@ -6931,6 +7245,7 @@ te_pa_found_company_verizon = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_vodka_monopoly = {
@@ -6953,6 +7268,7 @@ te_pa_found_company_vodka_monopoly = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_volkswagen = {
@@ -6977,6 +7293,7 @@ te_pa_found_company_volkswagen = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_wadia_shipbuilders = {
@@ -6999,6 +7316,7 @@ te_pa_found_company_wadia_shipbuilders = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_west_ural_petroleum = {
@@ -7019,6 +7337,7 @@ te_pa_found_company_west_ural_petroleum = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_white_star_line = {
@@ -7039,6 +7358,7 @@ te_pa_found_company_white_star_line = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_william_cramp = {
@@ -7061,6 +7381,7 @@ te_pa_found_company_william_cramp = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_william_sandford = {
@@ -7081,6 +7402,7 @@ te_pa_found_company_william_sandford = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_witkowitzer_bergbau_und_huttengewerkschaft = {
@@ -7103,6 +7425,7 @@ te_pa_found_company_witkowitzer_bergbau_und_huttengewerkschaft = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_yasuda = {
@@ -7127,6 +7450,7 @@ te_pa_found_company_yasuda = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_ynchausti_y_compania = {
@@ -7151,6 +7475,7 @@ te_pa_found_company_ynchausti_y_compania = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_yoyodyne_propulsion = {
@@ -7173,6 +7498,7 @@ te_pa_found_company_yoyodyne_propulsion = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 te_pa_cartel_company_zastava = {
@@ -7195,6 +7521,7 @@ te_pa_found_company_zastava = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	state_education_access_add = 0.1
 	state_mortality_mult = -0.05
+	state_death_cause_inf_mult = -0.05
 }
 
 # Technology (Task 7, spec § 10.2): the laboratory, one country modifier a firm type, at strength 100: the throughput
