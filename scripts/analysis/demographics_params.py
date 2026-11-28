@@ -900,6 +900,19 @@ DEATH_CAUSE_TAGS = {
 }
 DEATH_CAUSE_OF = {name: c for c, names in DEATH_CAUSE_TAGS.items() for name in names}
 assert len(DEATH_CAUSE_OF) == sum(len(v) for v in DEATH_CAUSE_TAGS.values()), "a carrier tagged under two causes"
+# Generated families of carriers, tagged by the prefix their names share: {prefix: cause}. Each member carries its tag
+# beside its line in its generator's output, as a hand-tagged carrier does in its own block. Private Actors' foundations
+# (gen_private_actors.py, te_pa_found_<company type>, one a type): a firm's endowed schools and hospitals.
+DEATH_CAUSE_TAG_FAMILIES = {"te_pa_found_": "inf"}
+
+
+def death_cause_of(name):
+    """The cause a carrier's deaths count under: its own tag (DEATH_CAUSE_TAGS) or its family's; None for neither."""
+    if name in DEATH_CAUSE_OF:
+        return DEATH_CAUSE_OF[name]
+    return next((c for prefix, c in DEATH_CAUSE_TAG_FAMILIES.items() if name.startswith(prefix)), None)
+
+
 # Lines that stay untagged (their deaths spread over the census's own causes, as the census's lag does): the census's own
 # terms and pairs, the engine's per-pop starvation penalties (the walk reads them), the moved laws' cancels, and vanilla
 # databases whose INJECT into a nested modifier block no read has shown to add rather than replace (companies'

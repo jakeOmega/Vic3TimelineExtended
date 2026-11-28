@@ -120,7 +120,9 @@ class GeneratedModifiersTest(unittest.TestCase):
             fields = self.fields(gen.FOUNDATION_PREFIX + s.company)
             self.assertEqual(float(fields["state_education_access_add"]), gen.cfg.NUMBERS["found_education"])
             self.assertEqual(float(fields["state_mortality_mult"]), -gen.cfg.NUMBERS["found_mortality"])
-            self.assertEqual(set(fields), {"state_education_access_add", "state_mortality_mult"})
+            # the census's cause tag beside the mortality line, at its value (test_demographics_cause_tags.py)
+            self.assertEqual(float(fields[gen.FOUNDATION_DEATH_TAG]), -gen.cfg.NUMBERS["found_mortality"])
+            self.assertEqual(set(fields), {"state_education_access_add", "state_mortality_mult", gen.FOUNDATION_DEATH_TAG})
 
     def test_every_type_they_name_is_registered(self):
         names = registered()

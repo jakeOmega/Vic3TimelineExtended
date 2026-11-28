@@ -809,8 +809,11 @@ class SoleWriterTest(unittest.TestCase):
         r"|add_amendment = \{ type = amendment_te_tax_"
         r"|(add|remove)_modifier = (\{ name = )?te_tax_relief_"
     )
+    # Private Actors' tariff pledge (Task 5b) sets a firm's petitioned import level as the customs sync does, only
+    # behind te_pa_tariffs_settable, which needs the customs option off (test_private_actors_petition.py pins it;
+    # test_tax_code_customs.py's DEFERS_TO_CUSTOMS exempts the same file), so the code's records are never written.
     ALLOWED = {COLLECTION, GEN_EFFECTS, "common/scripted_effects/te_tax_light_generated_effects.txt",
-               "events/te_tax_debug_events.txt"}
+               "events/te_tax_debug_events.txt", "common/scripted_effects/te_pa_politics_effects.txt"}
 
     def test_no_other_file_writes_native_tax_state(self):
         offenders = []
