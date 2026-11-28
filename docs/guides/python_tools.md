@@ -227,7 +227,7 @@ Defensive pattern: make the regex match BOTH the legacy untagged form and the ta
 
 ### Before you push: `scripts/preflight.py`
 
-`.venv/bin/python scripts/preflight.py` runs every check of CI's main job and prints, for each failure, the output's
+`timeout 1500 .venv/bin/python scripts/preflight.py` runs every check of CI's main job and prints, for each failure, the output's
 tail, the fix and the command that reruns that one check. Its `CHECKS` table is the single list of those checks:
 `.github/workflows/ci.yml` runs `preflight.py --ci --only <group>` once per group (`python`, `tests`, `content`,
 `audits`, `docs`), so a check added to the table runs in CI and locally alike.
@@ -307,21 +307,61 @@ A bare pytest run needs no game install and no environment: `conftest.py` sets d
 has neither `paths.local.json` nor the variables. `unittest` does not read `conftest.py`.
 
 
-`.venv/bin/python -m pytest -n auto test_*.py` runs every test file in parallel (pytest-xdist, one worker per CPU).
+`timeout 1500 .venv/bin/python -m pytest -n auto test_*.py` runs every test file in parallel (pytest-xdist, one worker per CPU).
 CI's "Unit tests" step adds `--dist loadfile`, which runs each file whole, in order, on one worker, and `--durations=25`,
 which lists the slowest tests in the log. Don't use `--dist loadscope` here. It splits a file's classes into batches,
 and pytest runs `tearDownModule` after each batch, so `test_econ_save_series` deleted its temporary directory before
 its later classes ran (five files define `setUpModule` or `tearDownModule`). The tests are plain `unittest` classes, so
-`python3 -m unittest discover -s . -p 'test_*.py'` runs the same tests one at a time. The two totals differ by about 20:
+`timeout 3600 python3 -m unittest discover -s . -p 'test_*.py'` runs the same tests one at a time. The two totals differ by about 20:
 a class whose `setUpClass` raises `SkipTest` (no game install) is one skip to unittest and one per test to pytest.
 
-On the owner's machine, pytest needs `env -u PYTHONPATH` in front (`env -u PYTHONPATH .venv/bin/python -m pytest …`):
+On the owner's machine, pytest needs `env -u PYTHONPATH` in front (`env -u PYTHONPATH timeout 1500 .venv/bin/python -m pytest …`):
 the shell's `PYTHONPATH` carries a ROS install whose pytest plugin crashes collection before any test runs.
 
 Cache what a test helper parses when tests call it in a loop. `test_demographics_registry`'s `_raw_blocks` re-read
 about 2 MB of script for every `_Engine`, and some tests build one per loop pass: about 700 s of the Demographics
 tests' 900, two fifths of the suite. Its cache keys each file's parse on (path, mtime, size) and hands each caller a new
 dict (2026-10-27).
+
+### Timeouts on long commands
+
+Run a long command under a coreutils `timeout` of about twice its expected time, so that a hang fails with exit code
+124 instead of waiting until someone notices: `timeout 1500` for the whole suite (`-n auto`) or a full preflight,
+about 12 minutes on a busy machine; `timeout 600` for `preflight.py --quick` (about 3) or `scripts/run_audits.py`;
+`timeout 300` for one or a few test files or the guide build; `timeout 3600` for the whole suite on one worker
+(`unittest discover`). `timeout` signals the command's whole process group, so pytest-xdist's workers go with it;
+add `-k 60` for a run that ignores the first signal. On 2026-11-28 a background preflight lost a pytest-xdist worker to
+the out-of-memory killer and then waited at zero CPU. The Bash call's own 40-minute limit was its only bound, and half
+an hour went by before the owner asked.
+
+A project hook holds agents to this. `.claude/settings.json` registers `.claude/hooks/bash_timeout.py` (standard
+library only, run by the system `python3`) as a `PreToolUse` hook on Bash. It refuses a command that runs one of these
+with no `timeout` in the same simple command, and its reason names the ceiling to give: `pytest`, `python -m pytest`,
+`python -m unittest`, a `test_*.py` file run as a script, `scripts/preflight.py`, `scripts/run_audits.py`,
+`scripts/build_player_guide.py` and `vanilla_parsed.py build`. The generators are not on the list: `--check` runs of
+`gen_demographics`, `gen_nuclear_raze`, `gen_batch_investment` and `gen_ebase` took about a second each, and
+`organize_loc.py --check` about ten (2026-11-28).
+
+- **Each run takes its own.** `cd x && timeout 300 pytest test_a.py` passes; `timeout 60 git fetch && pytest` and
+  `pytest | timeout 60 tail` do not. A variable prefix or a wrapper may sit on either side (`VAR=1 timeout 300 …`,
+  `env -u PYTHONPATH timeout 300 …`, `timeout 300 env …`, `nice`, `nohup`); `timeout -k 60 1500` is fine and
+  `timeout 0` is no timeout. `bash -c '…'` is read as a command of its own.
+- **The Bash tool's `timeout` parameter does not count, in the background or not.** It was 40 minutes for a
+  12-minute job, and it gives no exit code 124 in the output. Send a background run's output to a file rather than
+  through `| tail`, which would exit 0 over the 124.
+- **Let through:** `mod_state_server.py` (meant to run for hours); `--help`, `--version` and preflight's `--list`; a
+  tool's name that is not the command word (an `echo`, a `grep` pattern, a quoted commit message, a heredoc body); and
+  a command that carries the comment `# no-timeout: <reason>`.
+- **Not seen:** a run inside `"$(…)"` within double quotes, a heredoc fed to a shell, `xargs`. The hook lets what it
+  cannot read through rather than refuse a harmless command.
+- **Subagents are held to it too.** Claude Code's hooks reference: hooks from settings files "also run inside
+  subagents. When a subagent calls a tool, tool events such as `PreToolUse` and `PostToolUse` fire the same configured
+  hooks as in the main conversation". Checked live on 2026-11-28 (Claude Code 2.1.332, `claude -p` in a worktree):
+  the refusal reached a subagent's Bash call, and a top-level one allowed by `--allowedTools Bash`. A session started
+  before the settings file existed picks the hook up after a restart, or once `/hooks` is opened.
+
+`test_bash_timeout_hook.py` feeds the hook Claude Code's input for each case, runs the configured command end to end,
+and fails when a command that CLAUDE.md, `.claude/rules/` or a skill gives would be refused.
 
 ### Reusing another test file's helpers
 
@@ -741,7 +781,7 @@ ModState's vanilla half — every entity type in `mod_state.VANILLA_COMMON_DIRS`
 ```bash
 python3 vanilla_parsed.py check            # fast; exit 1 + reasons when stale
 python3 vanilla_parsed.py check --full     # hash every source file (catches same-size edits)
-python3 vanilla_parsed.py build            # rewrite vanilla_parsed/ (a no-op when nothing changed)
+timeout 900 python3 vanilla_parsed.py build  # rewrite vanilla_parsed/ (a no-op when nothing changed)
 python3 vanilla_parsed.py info             # one-line summary of the committed snapshot
 ```
 

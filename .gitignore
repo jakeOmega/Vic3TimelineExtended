@@ -45,6 +45,10 @@ generate_images.log
 .claude/*
 !.claude/skills/
 !.claude/rules/
+# The project's hooks: settings.json registers what .claude/hooks/ holds (the Bash
+# timeout rule). settings.local.json stays per-machine and ignored.
+!.claude/settings.json
+!.claude/hooks/
 scratch
 
 # Player guide build intermediate (scripts/build_player_guide.py)

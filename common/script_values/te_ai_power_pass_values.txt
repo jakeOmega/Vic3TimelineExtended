@@ -1,0 +1,441 @@
+﻿# The AI electrification pass (common/scripted_effects/te_ai_power_pass_effects.txt; #1877 trap 2): the numbers it
+# sizes a state's plant by, and the reasons for them. docs/systems/mod_systems/ai.md § AI Electrification Pass.
+
+# Electricity a level of vanilla's coal and oil plant (building_power_plant) makes at full staff, at the best method
+# the country has unlocked. The plant's group is most_productive (extra_pm_groups.txt), so the AI runs the method
+# with the highest output: pm_early_power_plant 25 (Electrical Generation), pm_coal-fired_plant 50 (Steam Turbine),
+# pm_modern_coal-fired_plant 90 (Modern Urban Planning). The oil methods make more (80 from Oil Turbine, 140 modern)
+# but need oil, which a state may not get; reading coal's figure sizes a little large where oil is used, never
+# short. Country scope; te_ai_power_pass_effect stores it as the country variable te_ai_power_level_output, which
+# the state values below read through owner.
+te_ai_power_level_output_value = {
+	value = 25
+	if = {
+		limit = { has_technology_researched = steam_turbine }
+		value = 50
+	}
+	if = {
+		limit = { has_technology_researched = modern_urban_planning }
+		value = 90
+	}
+}
+
+# State scope. Levels of the state's urban centers.
+te_ai_power_uc_levels = {
+	value = 0
+	every_scope_building = {
+		limit = { is_building_type = building_urban_center }
+		add = level
+	}
+}
+
+# State scope. Levels of vanilla's coal and oil plant in the state, built (what the pass follows its batches by).
+te_ai_power_plant_levels = {
+	value = 0
+	every_scope_building = {
+		limit = { is_building_type = building_power_plant }
+		add = level
+	}
+}
+
+# Electricity a level of urban center takes on electric street lights at full staff: pm_electric_streetlights'
+# goods_input_electricity_add (vanilla 3, workforce_scaled).
+TE_AI_POWER_LIGHT_INPUT = 3
+
+# State scope. What the state's urban centers would buy if they took electric street lights, while they are on no
+# lighting or gas lights: their levels times TE_AI_POWER_LIGHT_INPUT. Zero once they are on electric lights or
+# better, since what they buy is then in the state's consumption.
+te_ai_power_light_need = {
+	value = 0
+	if = {
+		limit = { te_ai_power_lights_unswitched = yes }
+		add = te_ai_power_uc_levels
+		multiply = TE_AI_POWER_LIGHT_INPUT
+	}
+}
+
+# State scope. What the state's coal and oil plants make at full staff at the country's best method. A plant hires
+# only as it finds buyers, so what it makes lags this (the 1925 test run of 2026-11-28: the 20 largest AI
+# economies' plants 12-91% staffed, two years after the pass began); sizing and switching by what is made would
+# queue again for plants that only lack workers, and never switch a state whose new plant waits for its buyers.
+# 0 for a country the pass has not reached (no Electrical Generation yet).
+te_ai_power_plant_capacity = {
+	value = 0
+	if = {
+		limit = { owner = { has_variable = te_ai_power_level_output } }
+		value = te_ai_power_plant_levels
+		multiply = owner.var:te_ai_power_level_output
+	}
+}
+
+# State scope. What the state can count on: its plants' capacity, or what is made in it if more (another kind of
+# plant, a Grid Transfer Station's delivery).
+te_ai_power_supply = {
+	value = te_grid_electricity_production
+	if = {
+		limit = { te_ai_power_plant_capacity > te_grid_electricity_production }
+		value = te_ai_power_plant_capacity
+	}
+}
+
+# A state's reach: the plants it can draw on and the use they serve. On a power grid (te_grid_hub, which the grid's
+# monthly balancing keeps on each member), every state of its owner's on that grid; else the state alone. The grid
+# moves Electricity between its members, so a city needs no plant of its own once a station joins it to one with
+# plants (owner, 2026-11-28: "given that we have an electrical transmission grid, I don't see why you need to build
+# power plants everywhere"). te_ai_power_reach_refresh sums the country's own members' figures onto the hub state
+# (te_ai_power_r* variables) at the start of each country's pass, and the te_ai_power_reach_* values read them there.
+# The grid's own figures (te_grid_region_ratio) count what is made, which a new plant with no buyers doesn't.
+
+# State scope. What a grid member brings to its reach: its plants' capacity, or what its own plants make if more (the
+# station's download taken out, te_grid_local_production_value).
+te_ai_power_member_cap = {
+	value = te_grid_local_production_value
+	if = {
+		limit = { te_ai_power_plant_capacity > te_grid_local_production_value }
+		value = te_ai_power_plant_capacity
+	}
+}
+
+# State scope. What a grid member's station brought in from the rest of its grid: what it delivered, less what it
+# sent. Summed over the country's members, flows between them leave only their losses, and what a partner country
+# sends over a shared grid is left (te_ai_power_reach_cap counts the sum where it is above 0).
+te_ai_power_member_import = {
+	value = te_grid_own_downloaded
+	multiply = te_grid_delivery_value
+	subtract = te_grid_own_uploaded
+}
+
+# State scope. Plant levels in the state once everything queued there is built: the pass's batches, one it stopped
+# following with levels still queued, an investor's, the construction pass's first plant.
+te_ai_power_plants_all = {
+	value = 0
+	b:building_power_plant ?= {
+		add = level_after_queued_constructions
+	}
+}
+
+# State scope. Plant levels queued or under construction in the state, anyone's.
+te_ai_power_plants_queued = {
+	value = te_ai_power_plants_all
+	subtract = te_ai_power_plant_levels
+	min = 0
+}
+
+# State scope. The reach's plants' capacity, or what is made there if more (te_ai_power_supply off a grid), and on a
+# grid shared with another country what that country's states send in.
+te_ai_power_reach_cap = {
+	value = te_ai_power_supply
+	if = {
+		limit = { te_ai_power_on_grid = yes }
+		value = var:te_grid_hub.var:te_ai_power_rimport
+		min = 0
+		add = var:te_grid_hub.var:te_ai_power_rcap
+	}
+}
+
+# State scope. What the reach's buildings and pops use, last week's figure, plus the lights the pass switched there
+# this month (te_ai_power_pass_effect adds each switch's need on the hub as it makes it).
+te_ai_power_reach_use = {
+	value = te_grid_electricity_consumption
+	if = {
+		limit = { te_ai_power_on_grid = yes }
+		value = var:te_grid_hub.var:te_ai_power_ruse
+	}
+}
+
+# State scope. What the reach's urban centers still on no lighting or gas would take on electric lights.
+te_ai_power_reach_need = {
+	value = te_ai_power_light_need
+	if = {
+		limit = { te_ai_power_on_grid = yes }
+		value = var:te_grid_hub.var:te_ai_power_rneed
+	}
+}
+
+# State scope. Plant levels queued or under construction in the reach, anyone's.
+te_ai_power_reach_queued = {
+	value = te_ai_power_plants_queued
+	if = {
+		limit = { te_ai_power_on_grid = yes }
+		value = var:te_grid_hub.var:te_ai_power_rqueued
+	}
+}
+
+# State scope. Plant levels in the reach, built and queued (te_ai_power_plants_all summed).
+te_ai_power_reach_plants = {
+	value = te_ai_power_plants_all
+	if = {
+		limit = { te_ai_power_on_grid = yes }
+		value = var:te_grid_hub.var:te_ai_power_rplants
+	}
+}
+
+# State scope. Electricity the reach is short of to light every urban center it serves: TE_AI_POWER_SWITCH_SHARE of
+# what it would use with them all on electric lights, less its plants' capacity and the levels queued there.
+# None once every urban center it serves is lit: from there plants follow demand through the market (owner,
+# 2026-11-28: with some power the AI switches to the methods that use it, "which will spur electricity demand, which
+# will make power plants profitable, which will let the normal investment loop handle it"). Never below zero.
+te_ai_power_reach_short = {
+	value = 0
+	if = {
+		limit = { te_ai_power_reach_need > 0 }
+		value = te_ai_power_reach_use
+		add = te_ai_power_reach_need
+		multiply = TE_AI_POWER_SWITCH_SHARE
+		subtract = te_ai_power_reach_cap
+		subtract = {
+			value = te_ai_power_reach_queued
+			multiply = owner.var:te_ai_power_level_output
+		}
+		min = 0
+	}
+}
+
+# The most levels the pass queues in a state at once. A level is 400 points (construction_cost_medium), so a batch
+# of 10 is 4,000. At a quarter (TE_AI_POWER_SWITCH_SHARE) a batch of the early plant, 250 Electricity, lights a reach
+# of up to about 330 urban-center levels using nothing else; a reach that needs more gets its next batch once this one
+# is decided (te_ai_power_follow).
+TE_AI_POWER_MAX_BATCH = 10
+
+# The most batches of the pass's a country waits on at once. The government queue's length in weeks
+# (construction_queue_government_duration, "very roughly approximated" in the engine's own words) never held the
+# pass back in the 1925 test run: France had 28 batches waiting at the end, the USA 29, and a third of the levels
+# decided were lost to the 30-month limit. Three keeps the queue for the country's other government building.
+TE_AI_POWER_MAX_PENDING = 3
+
+# Country scope. The batches of the pass's the country waits on.
+te_ai_power_pending_count = {
+	value = 0
+	every_scope_state = {
+		limit = { has_variable = te_ai_power_pending }
+		add = 1
+	}
+}
+
+# State scope. Levels of the coal and oil plant that would cover te_ai_power_reach_short at the country's best
+# method, rounded up (a reach short of under a hundredth of a level's output gets none), at most
+# TE_AI_POWER_MAX_BATCH.
+te_ai_power_levels_wanted = {
+	value = te_ai_power_reach_short
+	divide = owner.var:te_ai_power_level_output
+	add = 0.49
+	round = yes
+	max = TE_AI_POWER_MAX_BATCH
+}
+
+# State scope. Which site the pass queues in first: the one holding the most plant levels, built and queued, so a
+# reach's plants stay in one state and a site is finished before a new one starts; then the one most short; then,
+# among a grid's states (which share one shortfall), the largest city. Each part is capped so the sum stays inside a
+# script value's range.
+te_ai_power_site_rank = {
+	value = te_ai_power_plants_all
+	max = 200
+	multiply = 10000
+	add = {
+		value = te_ai_power_reach_short
+		max = 9998
+	}
+	add = {
+		value = te_ai_power_light_need
+		max = 999
+		multiply = 0.001
+	}
+}
+
+# State scope. The state's plant levels, built and queued, less the most any state of its grid that may host a plant
+# holds (te_ai_power_rplants_max, te_ai_power_can_host_plant): at least 0 for the grid's largest plant state, and for
+# every state that may host one on a grid with none yet; 0 off a grid. The 2026-11-28 review: a rule of "half the
+# reach's plants" let no state qualify once a grid joined plant states of about equal size (4/4/4).
+te_ai_power_site_gap = {
+	value = 0
+	if = {
+		limit = { te_ai_power_on_grid = yes }
+		value = te_ai_power_plants_all
+		subtract = var:te_grid_hub.var:te_ai_power_rplants_max
+	}
+}
+
+# State scope. Which station site the pass queues in first: a state with plants, then the largest city.
+te_ai_power_station_rank = {
+	value = te_ai_power_plants_all
+	max = 200
+	multiply = 10000
+	add = {
+		value = te_ai_power_light_need
+		max = 9999
+	}
+}
+
+# A state's batch is given up on after this many monthly follows with some of it unbuilt: 36 months. A 10-level batch
+# is 4,000 points, about 80 weeks of a large 1920s government's own construction, and it may wait behind two more of
+# the pass's and up to a year of other building. Its unbuilt levels count as lost for the self-check, so a BROKEN can
+# mean slow as well as dropped: the self-check's line prints the cohort's built and lost.
+TE_AI_POWER_FOLLOW_MONTHS = 36
+
+# State scope, for a state with a batch followed (te_ai_power_follow): the plant levels that would mean the batch is
+# built, the levels of it built so far (never below 0 or above the batch: a level taken down there, or an investor's,
+# moves the count), and the levels still missing.
+te_ai_power_follow_target = {
+	value = var:te_ai_power_base
+	add = var:te_ai_power_want
+}
+te_ai_power_follow_got = {
+	value = te_ai_power_plant_levels
+	subtract = var:te_ai_power_base
+	min = 0
+	max = var:te_ai_power_want
+}
+te_ai_power_follow_missing = {
+	value = var:te_ai_power_want
+	subtract = te_ai_power_follow_got
+}
+
+# The share of what a reach would use, with a state's urban centers on electric lights, that its plants must be able
+# to make before the pass switches them: a quarter. The owner, 2026-11-28: "you don't need to make as much
+# electricity as the demand will be - per the usual supply and demand system of the game, if we're willing to
+# tolerate high electricity prices, you can switch with as little as a quarter of demand met." Until then the
+# state's spare had to cover four-fifths of its lights' need, which in one 1925 test run France's 38 plant levels,
+# spread over several states, never did in any (0-3% staffed for four years, no street lit). The plants' capacity,
+# not what they make, is read, so a new plant with no buyers yet still counts.
+TE_AI_POWER_SWITCH_SHARE = 0.25
+
+# State scope. What the state's reach must be able to make before its urban centers switch: TE_AI_POWER_SWITCH_SHARE
+# of what the reach uses with this state's lights added.
+te_ai_power_switch_need = {
+	value = te_ai_power_reach_use
+	add = te_ai_power_light_need
+	multiply = TE_AI_POWER_SWITCH_SHARE
+}
+
+# The self-checks' thresholds (te_ai_power_pass_on_actions.txt). The build check follows a closed cohort, the first
+# TE_AI_POWER_COHORT batches queued in a game, and reads once every one is decided: the first batches decided are the
+# quick builds (losses show only at the follow's limit), so a verdict on them reads OK whatever the loss rate (the
+# 1925 test run: OK on the first 32 decided, none lost; 35% of levels lost by the end).
+TE_AI_POWER_COHORT = 40
+# Read once this many of the cohort are decided: a batch whose state passes to a country that does not follow it (a
+# player, or one without Electrical Generation) would otherwise hold the verdict for good.
+TE_AI_POWER_COHORT_READ = 36
+TE_AI_POWER_CHECK_JUDGED = 20
+
+# The pass's global counters (te_ai_power_count), 0 while unset, for the self-checks and their lines.
+te_ai_power_batches_g = {
+	value = 0
+	if = {
+		limit = { has_global_variable = te_ai_power_g_batches }
+		value = global_var:te_ai_power_g_batches
+	}
+}
+te_ai_power_levels_g = {
+	value = 0
+	if = {
+		limit = { has_global_variable = te_ai_power_g_levels }
+		value = global_var:te_ai_power_g_levels
+	}
+}
+te_ai_power_built_g = {
+	value = 0
+	if = {
+		limit = { has_global_variable = te_ai_power_g_built }
+		value = global_var:te_ai_power_g_built
+	}
+}
+te_ai_power_lost_g = {
+	value = 0
+	if = {
+		limit = { has_global_variable = te_ai_power_g_lost }
+		value = global_var:te_ai_power_g_lost
+	}
+}
+te_ai_power_decided_g = {
+	value = 0
+	if = {
+		limit = { has_global_variable = te_ai_power_g_decided }
+		value = global_var:te_ai_power_g_decided
+	}
+}
+te_ai_power_switches_g = {
+	value = 0
+	if = {
+		limit = { has_global_variable = te_ai_power_g_switches }
+		value = global_var:te_ai_power_g_switches
+	}
+}
+te_ai_power_switched_levels_g = {
+	value = 0
+	if = {
+		limit = { has_global_variable = te_ai_power_g_switched_levels }
+		value = global_var:te_ai_power_g_switched_levels
+	}
+}
+te_ai_power_reverts_g = {
+	value = 0
+	if = {
+		limit = { has_global_variable = te_ai_power_g_reverts }
+		value = global_var:te_ai_power_g_reverts
+	}
+}
+te_ai_power_cohort_g = {
+	value = 0
+	if = {
+		limit = { has_global_variable = te_ai_power_g_cohort }
+		value = global_var:te_ai_power_g_cohort
+	}
+}
+te_ai_power_cohort_decided_g = {
+	value = 0
+	if = {
+		limit = { has_global_variable = te_ai_power_g_cohort_decided }
+		value = global_var:te_ai_power_g_cohort_decided
+	}
+}
+te_ai_power_cohort_built_g = {
+	value = 0
+	if = {
+		limit = { has_global_variable = te_ai_power_g_cohort_built }
+		value = global_var:te_ai_power_g_cohort_built
+	}
+}
+te_ai_power_cohort_lost_g = {
+	value = 0
+	if = {
+		limit = { has_global_variable = te_ai_power_g_cohort_lost }
+		value = global_var:te_ai_power_g_cohort_lost
+	}
+}
+te_ai_power_judged_g = {
+	value = 0
+	if = {
+		limit = { has_global_variable = te_ai_power_g_judged }
+		value = global_var:te_ai_power_g_judged
+	}
+}
+te_ai_power_early_reverts_g = {
+	value = 0
+	if = {
+		limit = { has_global_variable = te_ai_power_g_early_reverts }
+		value = global_var:te_ai_power_g_early_reverts
+	}
+}
+te_ai_power_stations_g = {
+	value = 0
+	if = {
+		limit = { has_global_variable = te_ai_power_g_stations }
+		value = global_var:te_ai_power_g_stations
+	}
+}
+# Of the cohort's levels, the share lost; and of the switches judged, the share the AI undid within 180 days.
+te_ai_power_lost_share = {
+	value = te_ai_power_cohort_lost_g
+	divide = {
+		value = te_ai_power_cohort_built_g
+		add = te_ai_power_cohort_lost_g
+		min = 1
+	}
+}
+te_ai_power_revert_share = {
+	value = te_ai_power_early_reverts_g
+	divide = {
+		value = te_ai_power_judged_g
+		min = 1
+	}
+}

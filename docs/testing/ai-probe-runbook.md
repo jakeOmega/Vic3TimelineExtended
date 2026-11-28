@@ -30,6 +30,16 @@ typical country last; its headline compares the 20 largest with the rest.
    the QA harness's unattended run does (`fixture_debug.log` in its run folder), and so does a session (`debug.log`
    there; "A run from a save", below).
 
+- **Read the save's game rules before judging a result** (`rules.settings` in `start`'s reply). The 1925 all-AI
+  fixture plays with `free_market_construction_no_retooling`, not the default, so every run from it switches
+  production methods for free and the probe's `rt_*` fields read 0 whatever the arm does (2026-11-28: noticed only
+  after a method-choice arm had been compared on it).
+- **Run no test suite or audit beside a game, and say so in every subagent's brief.** On 2026-11-28 two runs stopped
+  responding for over 60 s and were lost, both while `preflight.py --changed --jobs 4` ran beside them; a reviewing
+  subagent also started an uncapped preflight of its own. The arms run with the machine quiet did not freeze. The
+  cause was not isolated (both lost runs were the same arm and froze on the same game date). `--unresponsive-s`
+  takes 10 to 120.
+
 ## An unattended run from 1836 (the usual one)
 
 Needs the owner's grant, of the launch and of the hours (`.claude/skills/game-qa/SKILL.md`).
@@ -404,6 +414,17 @@ buying construction".
   crash in either game and GDP within 1.5 times (`ai_probe_compare.py paired`, above), before the 20 largest's
   totals, whose members change between games.
 - **Two or three games per build** where a decision rests on a difference the history alone could make.
+- **Runs of one build from one save often replay the same history.** Five-year runs from the 1925 fixture
+  (2026-11-28, #1877), compared month by month to within 0.2% of GDP in each of the 20 largest:
+  - four runs of the unchanged build matched until June 1926, and two of them until March 1928;
+  - two runs of the electrification pass matched until February 1926, and a third parted from them in March 1925.
+
+  After they part, runs drift to about ±2% in GDP per head by 1930. A shock in the shared months lands in every run
+  that shares them. In the two pass runs that stayed together, Russia's GDP fell by a sixth from March to April
+  1925, before a plant was built; in the third pass run it fell 7%, and in no unchanged run. A t test across runs
+  counts such a shock once per run, so the spread between runs understates the chance part of a gap between
+  builds. Before trusting a run-level t, find the months the runs share, and read a gap that opens in them as one
+  draw. A way to part the runs from the start, such as a different setup per run, is untried.
 - **Count each country once a year.** In versions 1 and 2 a country's reporting month drifts, so one to six
   countries a year report twice in one calendar year (China and Spain in 1900 in both games of 2026-11-16);
   `report` and `ai_probe_compare.py` fold the two into one (§ How the rows are spaced), and version 3 reports once a

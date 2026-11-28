@@ -1,0 +1,256 @@
+﻿# The AI electrification pass (#1877 trap 2). docs/systems/mod_systems/ai.md § AI Electrification Pass; numbers in
+# common/script_values/te_ai_power_pass_values.txt, conditions in common/scripted_triggers/te_ai_power_pass_triggers.txt,
+# the monthly hook and the self-checks in common/on_actions/te_ai_power_pass_on_actions.txt.
+#
+# Why: left alone, AI countries make almost no Electricity until about 40 technologies into era 6, in every game
+# (the owner's six games' saves, #1877, 2026-11-22), and their urban centers stay unlit even where power is made, so
+# a first plant has no buyers and loses its workers (#1880's first plants stood 2-26% staffed). In two nights of
+# test runs on the owner's 1964 save, every change that put a plant in the AI's states and switched their urban
+# centers to electric street lights raised the large AI economies' GDP per head, about 5% in three years against
+# chance across fourteen runs; restoring the plant subsidy, the first-plant bonus, the urban-center methods alone or
+# free factories did not.
+#
+# What it does, monthly for each AI country with Electrical Generation:
+#   1. follows each batch of plant levels it queued (te_ai_power_follow), and notes a state where the AI put the
+#      pass's lights back on no lighting or gas (and leaves it for 180 days);
+#   2. sums each power grid's figures over the country's states on it (te_ai_power_reach_refresh): a state's reach,
+#      the plants it can draw on, is its grid, or the state alone off a grid;
+#   3. switches to electric street lights the urban centers of each state whose reach's plants could make a quarter
+#      of what the reach would use with them on (te_ai_power_light_site);
+#   4. where the country may queue (te_ai_power_pass_may_queue: under a year of government construction queued,
+#      fewer than TE_AI_POWER_MAX_PENDING batches of the pass's waiting, not in default), queues one batch a month of
+#      vanilla's coal and oil plant, sized to light at a quarter every urban center its reach serves
+#      (te_ai_power_levels_wanted, at most TE_AI_POWER_MAX_BATCH levels), in the state of a reach that already holds
+#      its plants, else in the largest unlit city that no grid with plants borders (te_ai_power_pass_site,
+#      te_ai_power_site_rank). Government construction, the country's own treasury: the owner, 2026-11-28,
+#      "Government construction is the natural way to do it.";
+#   5. with Electrical Capacitors, queues one Grid Transfer Station a month where it would carry the plants' power:
+#      in a state of plants, then in the largest unlit city next to a grid with plants (te_ai_power_station_site).
+# Once a reach's urban centers are lit the pass builds no more there: the lights give the plants their first buyers,
+# and the methods that use power, then the market's investors, do the rest (owner, 2026-11-28).
+
+# Country scope, monthly, AI only (te_ai_power_pass_on_actions.txt).
+te_ai_power_pass_effect = {
+	if = {
+		limit = { has_technology_researched = electrical_generation }
+		set_variable = { name = te_ai_power_level_output value = te_ai_power_level_output_value }
+		every_scope_state = {
+			limit = { has_variable = te_ai_power_pending }
+			te_ai_power_follow = yes
+		}
+		every_scope_state = {
+			limit = { has_variable = te_ai_power_lit }
+			# The lights self-check judges each switch once: undone if the AI puts the lights back while the switch's
+			# 180-day window (te_ai_power_lit_window) runs, kept if they are still on when it ends
+			# (te_ai_power_lit_judged). A single look a month on missed most reverts: the 1925 test run of the
+			# revision, 4 of the first 21 switches back at that look, 64 of 121 by the end.
+			if = {
+				limit = { te_ai_power_lights_unswitched = yes }
+				if = {
+					limit = { NOT = { has_variable = te_ai_power_lit_judged } }
+					te_ai_power_count = { NAME = te_ai_power_g_judged ADD = 1 }
+					te_ai_power_count = { NAME = te_ai_power_g_early_reverts ADD = 1 }
+				}
+				remove_variable = te_ai_power_lit
+				if = {
+					limit = { has_variable = te_ai_power_lit_judged }
+					remove_variable = te_ai_power_lit_judged
+				}
+				set_variable = { name = te_ai_power_revert_wait value = yes days = 180 }
+				te_ai_power_count = { NAME = te_ai_power_g_reverts ADD = 1 }
+			}
+			else_if = {
+				limit = {
+					NOT = { has_variable = te_ai_power_lit_judged }
+					NOT = { has_variable = te_ai_power_lit_window }
+				}
+				set_variable = te_ai_power_lit_judged
+				te_ai_power_count = { NAME = te_ai_power_g_judged ADD = 1 }
+			}
+		}
+		te_ai_power_reach_refresh = yes
+		every_scope_state = {
+			limit = { te_ai_power_light_site = yes }
+			# Read again: a switch earlier in this loop added its need to the grid's use.
+			if = {
+				limit = { te_ai_power_light_site = yes }
+				if = {
+					limit = { te_ai_power_on_grid = yes }
+					save_temporary_scope_as = te_ai_power_sw
+					var:te_grid_hub = {
+						change_variable = { name = te_ai_power_ruse add = scope:te_ai_power_sw.te_ai_power_light_need }
+						change_variable = { name = te_ai_power_rneed subtract = scope:te_ai_power_sw.te_ai_power_light_need }
+					}
+				}
+				activate_production_method = {
+					building_type = building_urban_center
+					production_method = pm_electric_streetlights
+				}
+				set_variable = te_ai_power_lit
+				set_variable = { name = te_ai_power_lit_window value = yes days = 180 }
+				te_ai_power_count = { NAME = te_ai_power_g_switches ADD = 1 }
+				te_ai_power_count = { NAME = te_ai_power_g_switched_levels ADD = te_ai_power_uc_levels }
+			}
+		}
+		if = {
+			limit = { te_ai_power_pass_may_queue = yes }
+			ordered_scope_state = {
+				limit = { te_ai_power_pass_site = yes }
+				order_by = te_ai_power_site_rank
+				min = 0
+				max = 1
+				check_range_bounds = no
+				te_ai_power_queue_batch = yes
+			}
+		}
+		if = {
+			limit = { te_ai_power_may_queue_station = yes }
+			ordered_scope_state = {
+				limit = { te_ai_power_station_site = yes }
+				order_by = te_ai_power_station_rank
+				min = 0
+				max = 1
+				check_range_bounds = no
+				start_building_construction = building_grid_transfer_station
+				te_ai_power_count = { NAME = te_ai_power_g_stations ADD = 1 }
+			}
+		}
+	}
+}
+
+# Country scope. Sums the country's own grid members' figures onto each grid's hub state, for the te_ai_power_reach_*
+# values (te_ai_power_pass_values.txt): capacity, what came in from the rest of the grid, use, the unlit lights' need,
+# plant levels queued, plant levels, and the most plant levels a member that may host a plant holds. Each hub a
+# member names is set to 0 first, so a hub shared with another country's states carries only this country's sums
+# while its pass runs.
+te_ai_power_reach_refresh = {
+	every_scope_state = {
+		limit = {
+			has_variable = te_grid_hub
+			exists = var:te_grid_hub
+		}
+		var:te_grid_hub = {
+			set_variable = { name = te_ai_power_rcap value = 0 }
+			set_variable = { name = te_ai_power_ruse value = 0 }
+			set_variable = { name = te_ai_power_rneed value = 0 }
+			set_variable = { name = te_ai_power_rqueued value = 0 }
+			set_variable = { name = te_ai_power_rplants value = 0 }
+			set_variable = { name = te_ai_power_rimport value = 0 }
+			set_variable = { name = te_ai_power_rplants_max value = 0 }
+		}
+	}
+	every_scope_state = {
+		limit = {
+			has_variable = te_grid_hub
+			exists = var:te_grid_hub
+		}
+		save_temporary_scope_as = te_ai_power_member
+		var:te_grid_hub = {
+			change_variable = { name = te_ai_power_rcap add = scope:te_ai_power_member.te_ai_power_member_cap }
+			change_variable = { name = te_ai_power_ruse add = scope:te_ai_power_member.te_grid_local_consumption_value }
+			change_variable = { name = te_ai_power_rneed add = scope:te_ai_power_member.te_ai_power_light_need }
+			change_variable = { name = te_ai_power_rqueued add = scope:te_ai_power_member.te_ai_power_plants_queued }
+			change_variable = { name = te_ai_power_rplants add = scope:te_ai_power_member.te_ai_power_plants_all }
+			change_variable = { name = te_ai_power_rimport add = scope:te_ai_power_member.te_ai_power_member_import }
+		}
+		if = {
+			limit = {
+				te_ai_power_can_host_plant = yes
+				var:te_grid_hub = {
+					var:te_ai_power_rplants_max < scope:te_ai_power_member.te_ai_power_plants_all
+				}
+			}
+			var:te_grid_hub = {
+				set_variable = { name = te_ai_power_rplants_max value = scope:te_ai_power_member.te_ai_power_plants_all }
+			}
+		}
+	}
+}
+
+# State scope. Queues te_ai_power_levels_wanted levels of the coal and oil plant as government construction, and
+# starts following them: te_ai_power_base is the plant levels the state held then, te_ai_power_want the levels
+# asked for.
+te_ai_power_queue_batch = {
+	set_variable = { name = te_ai_power_want value = te_ai_power_levels_wanted }
+	set_variable = { name = te_ai_power_base value = te_ai_power_plant_levels }
+	set_variable = { name = te_ai_power_months value = 0 }
+	set_variable = { name = te_ai_power_queued value = 0 }
+	while = {
+		limit = { var:te_ai_power_queued < var:te_ai_power_want }
+		start_building_construction = building_power_plant
+		change_variable = { name = te_ai_power_queued add = 1 }
+	}
+	remove_variable = te_ai_power_queued
+	set_variable = te_ai_power_pending
+	te_ai_power_count = { NAME = te_ai_power_g_batches ADD = 1 }
+	te_ai_power_count = { NAME = te_ai_power_g_levels ADD = var:te_ai_power_want }
+	if = {
+		limit = { te_ai_power_cohort_g < TE_AI_POWER_COHORT }
+		set_variable = te_ai_power_in_cohort
+		te_ai_power_count = { NAME = te_ai_power_g_cohort ADD = 1 }
+	}
+}
+
+# State scope, monthly, for a state with a batch followed. Decided when:
+#   - built: the state holds te_ai_power_want levels more than when it queued (an investor's level there counts too,
+#     the same allowance as the build pass's follow, ai.md § AI Government Construction);
+#   - ended: the government queue is empty with the batch not all built (the rest was dropped, or the state's
+#     levels went to another use), or TE_AI_POWER_FOLLOW_MONTHS have passed. Levels still queued then stay queued,
+#     and no new batch goes to the state until they are built or dropped (te_ai_power_pass_site).
+# The self-check counts the levels built and lost of the first TE_AI_POWER_COHORT batches queued in a game.
+te_ai_power_follow = {
+	change_variable = { name = te_ai_power_months add = 1 }
+	if = {
+		limit = {
+			te_ai_power_plant_levels >= te_ai_power_follow_target
+		}
+		te_ai_power_count = { NAME = te_ai_power_g_built ADD = var:te_ai_power_want }
+		te_ai_power_count = { NAME = te_ai_power_g_decided ADD = 1 }
+		if = {
+			limit = { has_variable = te_ai_power_in_cohort }
+			te_ai_power_count = { NAME = te_ai_power_g_cohort_built ADD = var:te_ai_power_want }
+			te_ai_power_count = { NAME = te_ai_power_g_cohort_lost ADD = 0 }
+			te_ai_power_count = { NAME = te_ai_power_g_cohort_decided ADD = 1 }
+		}
+		te_ai_power_follow_end = yes
+	}
+	else_if = {
+		limit = {
+			OR = {
+				owner = { NOT = { construction_queue_num_queued_government_levels > 0 } }
+				var:te_ai_power_months >= TE_AI_POWER_FOLLOW_MONTHS
+			}
+		}
+		te_ai_power_count = { NAME = te_ai_power_g_built ADD = te_ai_power_follow_got }
+		te_ai_power_count = { NAME = te_ai_power_g_lost ADD = te_ai_power_follow_missing }
+		te_ai_power_count = { NAME = te_ai_power_g_decided ADD = 1 }
+		if = {
+			limit = { has_variable = te_ai_power_in_cohort }
+			te_ai_power_count = { NAME = te_ai_power_g_cohort_built ADD = te_ai_power_follow_got }
+			te_ai_power_count = { NAME = te_ai_power_g_cohort_lost ADD = te_ai_power_follow_missing }
+			te_ai_power_count = { NAME = te_ai_power_g_cohort_decided ADD = 1 }
+		}
+		te_ai_power_follow_end = yes
+	}
+}
+
+te_ai_power_follow_end = {
+	remove_variable = te_ai_power_pending
+	if = {
+		limit = { has_variable = te_ai_power_in_cohort }
+		remove_variable = te_ai_power_in_cohort
+	}
+	remove_variable = te_ai_power_want
+	remove_variable = te_ai_power_base
+	remove_variable = te_ai_power_months
+}
+
+# Adds $ADD$ to the global counter $NAME$, starting it at 0 (change_global_variable does nothing on an unset
+# variable, scripting_best_practices.md § "`change_variable` Does Not Create a Variable").
+te_ai_power_count = {
+	if = {
+		limit = { NOT = { has_global_variable = $NAME$ } }
+		set_global_variable = { name = $NAME$ value = 0 }
+	}
+	change_global_variable = { name = $NAME$ add = $ADD$ }
+}
