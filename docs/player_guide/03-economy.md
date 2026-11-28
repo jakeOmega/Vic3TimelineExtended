@@ -856,13 +856,14 @@ patronized enters government, the firm gains 10 Connections; if not, it loses
 |---|---|
 | No Campaign Finance Laws | Patronage only, open and unlimited |
 | Unregulated Donations | Open and unlimited |
-| Donation Limits | Open up to 1% of your investment pool's yearly income a firm each time; a bold executive gives the rest in secret |
+| Donation Limits | Open up to 1% of your investment pool's yearly income a firm a year; a bold executive gives the rest in secret |
 | Publicly Funded Elections | Only in secret, by a bold executive, and at half effect |
 
-Secret money shows in the Politics section as a sum with the author unknown.
-It may be exposed each year, as a secret cartel may, and more likely during an
-Inquiry; exposed, the firm loses 10 Standing (15, and 10 Connections, under
-Publicly Funded Elections), and the patronage it bought is taken back.
+Secret money shows in the Politics section as a sum with the author unknown,
+and in no firm's figures until it is exposed. It may be exposed each year, as a
+secret cartel may, and more likely during an Inquiry; exposed, the firm loses
+10 Standing (15, and 10 Connections, under Publicly Funded Elections), and the
+patronage it bought is taken back.
 
 A firm with a secret to hide or a law at stake, and a year's Funds to spare,
 may found a press. Its strength grows 8 a year while its upkeep is paid. At
@@ -896,8 +897,9 @@ section shows the petition, each side's total and the three firms that put in
 most, and the event names them.
 
 Taking it up is a pledge. A tariff is set at once and must stay there for five
-years; a law must be in force or being enacted within two years, and while you
-enact it the firm speeds it once a year at no cost. At the next election
+years, unless you have already moved it as far as the firm asked, when nothing
+is set or pledged; a law must be in force or being enacted within two years,
+and while you enact it the firm speeds it once a year at no cost. At the next election
 campaign the firm puts money behind your governing party. The firm's details
 show the pledge and the time left, and a notification reminds you six months
 before a law's deadline. A pledge broken (the law not begun in time, the tariff

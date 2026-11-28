@@ -10096,6 +10096,61 @@ te_pa_gen_tariff_n = {
 	else_if = { limit = { var:te_pa_tf_good ?= 67 } value = te_pa_gen_tariff_wood }
 }
 
+# Scope: a country. The import tariff level of the good its petition's record names (te_pa_pt_good,
+# Task 5b), read at the answer without staging (te_pa_pt_tariff_met: an ask already met sets nothing);
+# 0 for none.
+te_pa_gen_tariff_pt = {
+	value = 0
+	if = { limit = { var:te_pa_pt_good ?= 1 } value = te_pa_gen_tariff_advanced_materials }
+	else_if = { limit = { var:te_pa_pt_good ?= 2 } value = te_pa_gen_tariff_aeroplanes }
+	else_if = { limit = { var:te_pa_pt_good ?= 3 } value = te_pa_gen_tariff_ammunition }
+	else_if = { limit = { var:te_pa_pt_good ?= 4 } value = te_pa_gen_tariff_artillery }
+	else_if = { limit = { var:te_pa_pt_good ?= 5 } value = te_pa_gen_tariff_automobiles }
+	else_if = { limit = { var:te_pa_pt_good ?= 6 } value = te_pa_gen_tariff_clippers }
+	else_if = { limit = { var:te_pa_pt_good ?= 7 } value = te_pa_gen_tariff_clothes }
+	else_if = { limit = { var:te_pa_pt_good ?= 8 } value = te_pa_gen_tariff_coal }
+	else_if = { limit = { var:te_pa_pt_good ?= 11 } value = te_pa_gen_tariff_consumer_appliances }
+	else_if = { limit = { var:te_pa_pt_good ?= 12 } value = te_pa_gen_tariff_copper }
+	else_if = { limit = { var:te_pa_pt_good ?= 14 } value = te_pa_gen_tariff_digital_assets }
+	else_if = { limit = { var:te_pa_pt_good ?= 15 } value = te_pa_gen_tariff_dye }
+	else_if = { limit = { var:te_pa_pt_good ?= 17 } value = te_pa_gen_tariff_electronic_components }
+	else_if = { limit = { var:te_pa_pt_good ?= 18 } value = te_pa_gen_tariff_engines }
+	else_if = { limit = { var:te_pa_pt_good ?= 19 } value = te_pa_gen_tariff_explosives }
+	else_if = { limit = { var:te_pa_pt_good ?= 20 } value = te_pa_gen_tariff_fabric }
+	else_if = { limit = { var:te_pa_pt_good ?= 21 } value = te_pa_gen_tariff_fertilizer }
+	else_if = { limit = { var:te_pa_pt_good ?= 22 } value = te_pa_gen_tariff_fine_art }
+	else_if = { limit = { var:te_pa_pt_good ?= 24 } value = te_pa_gen_tariff_fruit }
+	else_if = { limit = { var:te_pa_pt_good ?= 25 } value = te_pa_gen_tariff_furniture }
+	else_if = { limit = { var:te_pa_pt_good ?= 26 } value = te_pa_gen_tariff_glass }
+	else_if = { limit = { var:te_pa_pt_good ?= 28 } value = te_pa_gen_tariff_grain }
+	else_if = { limit = { var:te_pa_pt_good ?= 30 } value = te_pa_gen_tariff_groceries }
+	else_if = { limit = { var:te_pa_pt_good ?= 31 } value = te_pa_gen_tariff_hardwood }
+	else_if = { limit = { var:te_pa_pt_good ?= 32 } value = te_pa_gen_tariff_iron }
+	else_if = { limit = { var:te_pa_pt_good ?= 34 } value = te_pa_gen_tariff_launch_capacity }
+	else_if = { limit = { var:te_pa_pt_good ?= 41 } value = te_pa_gen_tariff_meat }
+	else_if = { limit = { var:te_pa_pt_good ?= 42 } value = te_pa_gen_tariff_merchant_marine }
+	else_if = { limit = { var:te_pa_pt_good ?= 43 } value = te_pa_gen_tariff_motor_ships }
+	else_if = { limit = { var:te_pa_pt_good ?= 44 } value = te_pa_gen_tariff_oil }
+	else_if = { limit = { var:te_pa_pt_good ?= 45 } value = te_pa_gen_tariff_opium }
+	else_if = { limit = { var:te_pa_pt_good ?= 46 } value = te_pa_gen_tariff_paper }
+	else_if = { limit = { var:te_pa_pt_good ?= 48 } value = te_pa_gen_tariff_radios }
+	else_if = { limit = { var:te_pa_pt_good ?= 49 } value = te_pa_gen_tariff_robotics }
+	else_if = { limit = { var:te_pa_pt_good ?= 50 } value = te_pa_gen_tariff_rubber }
+	else_if = { limit = { var:te_pa_pt_good ?= 52 } value = te_pa_gen_tariff_silk }
+	else_if = { limit = { var:te_pa_pt_good ?= 53 } value = te_pa_gen_tariff_small_arms }
+	else_if = { limit = { var:te_pa_pt_good ?= 55 } value = te_pa_gen_tariff_steel }
+	else_if = { limit = { var:te_pa_pt_good ?= 56 } value = te_pa_gen_tariff_sugar }
+	else_if = { limit = { var:te_pa_pt_good ?= 57 } value = te_pa_gen_tariff_sulfur }
+	else_if = { limit = { var:te_pa_pt_good ?= 59 } value = te_pa_gen_tariff_tea }
+	else_if = { limit = { var:te_pa_pt_good ?= 60 } value = te_pa_gen_tariff_tech_metals }
+	else_if = { limit = { var:te_pa_pt_good ?= 61 } value = te_pa_gen_tariff_telephones }
+	else_if = { limit = { var:te_pa_pt_good ?= 62 } value = te_pa_gen_tariff_tobacco }
+	else_if = { limit = { var:te_pa_pt_good ?= 63 } value = te_pa_gen_tariff_tools }
+	else_if = { limit = { var:te_pa_pt_good ?= 64 } value = te_pa_gen_tariff_tourism }
+	else_if = { limit = { var:te_pa_pt_good ?= 66 } value = te_pa_gen_tariff_wine }
+	else_if = { limit = { var:te_pa_pt_good ?= 67 } value = te_pa_gen_tariff_wood }
+}
+
 # Each covered law's number in the law table (te_pa_stake_law, te_pa_pt_law and their kin), for the
 # hand-written script that names one law (the buyers' petition for Antitrust Enforcement).
 te_pa_gen_law_index_law_traditionalism = 1

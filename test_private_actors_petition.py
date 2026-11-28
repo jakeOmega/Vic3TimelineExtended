@@ -13,7 +13,9 @@ What is pinned here:
   stand-in is gone), set only behind te_pa_tariffs_settable, which defers to the Tax Code's customs option, and set
   the way the customs sync sets one;
 - the record closes in every answer, the teardown and the clear take the petition and the pledges, and the two
-  self-checks have their play-test rows.
+  self-checks have their play-test rows;
+- a tariff ask already met at the answer sets nothing, the refusal's count is stored in the event's immediate, and a
+  petition for relief reads as one in the Politics section (review B, E7, C2).
 
 The generated readings themselves (one a good a sector reads) are test_gen_private_actors.py's TariffTest.
 
@@ -266,6 +268,68 @@ class TariffTest(unittest.TestCase):
         monthly = block(POLITICS_EFFECTS, "te_pa_pledge_tariff_monthly")
         self.assertLess(monthly.index("te_pa_tariffs_settable = no"), monthly.index("te_pa_pl_tariff_reassert"))
         self.assertLess(monthly.index("te_pa_pl_tariff_reassert = yes"), monthly.index("te_pa_gen_tariff_set"))
+
+
+class AnswerReadsTest(unittest.TestCase):
+    """Fixes from review B (B4, B10) and E7 / C2: what an answer and the tab read at the answer."""
+
+    def test_an_ask_already_met_sets_nothing(self):
+        # B4: Take it up checks the level first and sets no tariff, nor a pledge, where the ask is already met
+        take = block(POLITICS_EFFECTS, "te_pa_pt_take_tariff")
+        met = take.index("te_pa_pt_tariff_met = yes")
+        self.assertLess(met, take.index("te_pa_pt_tariff_takeable = yes"))
+        self.assertLess(met, take.index("te_pa_gen_tariff_set"))
+        branch = take[met:take.index("else_if")]
+        self.assertIn("custom_tooltip = te_pa_pt_tariff_met_tt", branch)
+        self.assertNotIn("set_variable", branch)
+        trigger = block(POLITICS_TRIGGERS, "te_pa_pt_tariff_met")
+        self.assertIn("var:te_pa_pt_ask ?= 2\n\t\t\tte_pa_gen_tariff_pt >= te_pa_v_pt_level", trigger)
+        self.assertIn("var:te_pa_pt_ask ?= 3\n\t\t\tte_pa_gen_tariff_pt <= te_pa_v_pt_level", trigger)
+        # the reading is generated over the record's good, as the staged te_pa_gen_tariff_n is over te_pa_tf_good
+        generated = text("common/script_values/te_pa_gen_values.txt")
+        reading = generated[generated.index("\nte_pa_gen_tariff_pt = {"):]
+        reading = reading[:reading.index("\n}")]
+        staged = generated[generated.index("\nte_pa_gen_tariff_n = {"):]
+        staged = staged[:staged.index("\n}")]
+        self.assertEqual(reading.count("var:te_pa_pt_good ?="), staged.count("var:te_pa_tf_good ?="))
+        # an AI government's Grant runs the same effect; a relief tariff already met is rescued with the line
+        self.assertIn("te_pa_pt_take_tariff = yes", block(POLITICS_EFFECTS, "te_pa_answer_law_grant"))
+        self.assertIn("te_pa_move_grant = { KIND = $KIND$ }", block(MOVES_EFFECTS, "te_pa_move_ai_answer"))
+        self.assertIn("te_pa_pt_tariff_met = no",
+                      block("common/scripted_triggers/te_pa_relief_triggers.txt", "te_pa_relief_tariff_takeable"))
+
+    def test_the_refusals_count_is_stored_where_the_event_scope_is(self):
+        # B10: counted in te_pa.4's immediate (scope:te_pa_mv_firm in reach), printed from a variable, dropped at close
+        events = text(EVENTS)
+        immediate = events[events.index("immediate = {"):]
+        immediate = immediate[:immediate.index("\n\t}")]
+        self.assertIn("set_variable = { name = te_pa_pt_n_other value = te_pa_pt_count_against }", immediate)
+        loc = (ROOT / "localization/english/te_miscellaneous_l_english.yml").read_text(encoding="utf-8-sig")
+        line = next(ln for ln in loc.splitlines() if ln.startswith(" te_pa_pt_refuse_others_tt:"))
+        self.assertIn("ScriptValue('te_pa_pol_pt_n_other')", line)
+        self.assertNotIn("te_pa_pt_count_against", line)
+        self.assertIn("te_pa_drop = { VAR = te_pa_pt_n_other }", block(POLITICS_EFFECTS, "te_pa_pt_close"))
+
+    def test_a_relief_petition_reads_as_one_in_the_politics_section(self):
+        # E7 / C2: ask 6 has its text; kind 4 has its own hover and no sides
+        custom = text(CUSTOM_LOC)
+        ask = custom[custom.index("te_pa_pol_pt_ask_text = {"):]
+        ask = ask[:ask.index("\n}")]
+        self.assertIn("trigger = { var:te_pa_pt_ask ?= 6 }\n\t\tlocalization_key = te_pa_pol_pt_ask_relief", ask)
+        opened = block(POLITICS_EFFECTS, "te_pa_pt_open")
+        self.assertIn("set_variable = { name = te_pa_pt_kind value = var:te_pa_move_kind }", opened)
+        self.assertIn("te_pa_drop = { VAR = te_pa_pt_kind }", block(POLITICS_EFFECTS, "te_pa_pt_close"))
+        self.assertIn("te_pa_pol_pt_relief = { value = 0 if = { limit = { var:te_pa_pt_kind ?= 4 } value = 1 } }",
+                      text(POLITICS_VALUES))
+        gui = (ROOT / "gui/te_pa_widgets.gui").read_text(encoding="utf-8-sig")
+        petition = gui[gui.index('text = "te_pa_pol_pt_sub"'):gui.index('text = "te_pa_pol_money_sub"')]
+        relief = "Country.MakeScope.ScriptValue('te_pa_pol_pt_relief')"
+        not_relief = f"[Not( GreaterThan_CFixedPoint( {relief}, '(CFixedPoint)0' ) )]"
+        is_relief = f"[GreaterThan_CFixedPoint( {relief}, '(CFixedPoint)0' )]"
+        self.assertIn(f'visible = "{not_relief}"\n\t\t\t\t\ttooltip = "te_pa_pol_pt_tt"', petition)
+        self.assertIn(f'visible = "{is_relief}"\n\t\t\t\t\ttooltip = "te_pa_pol_pt_relief_tt"', petition)
+        sides = petition[petition.index('text = "te_pa_pol_pt_months"'):]
+        self.assertLess(sides.index(f'visible = "{not_relief}"'), sides.index('text = "te_pa_pol_pt_for"'))
 
 
 class SelfCheckTest(unittest.TestCase):

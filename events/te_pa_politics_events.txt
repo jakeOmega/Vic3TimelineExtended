@@ -94,6 +94,10 @@ te_pa.4 = {
 	immediate = {
 		save_scope_as = te_pa_home
 		te_pa_pt_save_sides = yes
+		# The firms a refusal pays, counted here where scope:te_pa_mv_firm is in reach, for the refusal's tooltip
+		# (te_pa_pt_refuse_others_tt prints the variable: a loc ScriptValue need not see the event's saved scopes).
+		# The record's close drops it.
+		set_variable = { name = te_pa_pt_n_other value = te_pa_pt_count_against }
 	}
 
 	option = { # Take it up

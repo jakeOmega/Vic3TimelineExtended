@@ -294,7 +294,9 @@ firms' `te_pa_goal`, `te_pa_funds`, `te_pa_cartel`, `te_pa_found`,
    A petition that was under way counts as ended at the switch, so the next waits 12 months from it. The foundations',
    the company towns' and a strikebreaking still within its year's modifiers are back at the next month,
    the cartels', the laboratories' and the patronage modifiers at the next quarter, at the strengths and totals the records held; a
-   press, the sides on a law and a wager resume from the records (`te_pa_press`, `te_pa_side_law`, `te_pa_bet_ig`).
+   press, the sides on a law and a patronage wager resume from the records (`te_pa_press`, `te_pa_side_law`,
+   `te_pa_bet_ig`); an election campaign under way at the switch is dropped with its parties' records and the firms'
+   wagers on it, so the next campaign's rows start from nothing.
    No pledge comes back, and none is counted broken: a firm may petition again once the twelve months have passed.
    A relief line comes back at the next quarter if its five years are not out (they kept running while the rule was
    off, and the months off credit the firm nothing), its lift at the next state pulse after that; a firm still

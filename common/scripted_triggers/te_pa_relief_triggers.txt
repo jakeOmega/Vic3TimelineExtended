@@ -86,10 +86,13 @@ te_pa_relief_asks_tariff = {
 
 # Country scope, the move's answer (scope:te_pa_home, its record open: te_pa_relief_monthly opened it as Task 5b's
 # petitions open theirs). The petition asked for a tariff, and it can still be set: Task 5b's te_pa_pt_tariff_takeable
-# (the Tax Code's customs option off, its own market, a trade policy that lets it collect, no treaty barring it).
+# (the Tax Code's customs option off, its own market, a trade policy that lets it collect, no treaty barring it), and
+# the level is not there already (te_pa_pt_tariff_met, where Task 5b's Take it up sets nothing): a failing firm whose
+# tariff came during the countdown is rescued with the line instead.
 te_pa_relief_tariff_takeable = {
 	var:te_pa_pt_ask ?= 2
 	te_pa_pt_tariff_takeable = yes
+	te_pa_pt_tariff_met = no
 }
 
 # State scope, a seat (scope:te_pa_rl_lift_firm the firm): the lift the state holds is this firm's (its type's
