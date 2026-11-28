@@ -329,6 +329,39 @@ Version 6 (#2090) takes the army census out: its six fields leave the end of P2,
 type index. The key names them (`retired_tail`), and the parser drops them from the end of an older log's P2 line,
 so a version 4 or 5 log still reads with the version 6 key (`test_ai_probe.py` holds every version-5 line to it).
 
+Version 7 (Private Actors' phase 7: `docs/systems/mod_systems/private_actors.md`, spec § 17) reads the firms, and
+only in a run with `te_private_actors_rule` on, which the owner sets in the lobby before the run (the harness plays
+under the rules last applied there; the dry run lists them). The W line's `r_pa` says which setting each year ran
+under (1 off, 2 on). With it on, each AI country's report adds two keyed lines, listed under `pa_lines` in the key
+(not `lines`, since a run with the rule off never prints them, and `check` expects them only when a W line reads the
+rule on):
+
+- **Z1, the firms at the report**: `pa_firms`, `pa_unturned` (records made, no turn taken yet: their goal is 0),
+  `pa_g_<goal>` for the eight goals (`pa_goals`, the record's codes 1 to 8) and `pa_g_none`, `pa_c_prospering`,
+  `_steady` and `_failing`, and `pa_surv80` (Survival pressure above 80, which § 5.2a says comes only with low and
+  falling prosperity). The goals and none add up to `pa_firms`, and so do the conditions; `check` counts the
+  snapshots where they don't.
+- **Z2, the ledger since the last report** (`n_pa_<tier>`, flows like the N lines' counters, and folded as they are):
+  every line a Private Actors ledger takes, counted for the country whose ledger it is (a theft's lines go in the
+  target's ledger too), by the tier `gen_ai_probe.PA_LEDGER` gives its code (`pa_ledger` in the key: each code's tier
+  and what its line says). `n_pa_unknown` counts lines of a code the table lacks: Tasks 9 and 10's (120 to 159) until
+  their tiers are added. `n_pa_secret` counts the secret lines (KNOWN 0) among them all. Campaign money and patronage
+  on a firm's side of the law being enacted (§ 8.2, an opportunistic verb) write the same codes, 43 and 44, as the
+  goal's own campaign verb, so they count as routine.
+- **E lines**: `pa_declare` (the move's `kind`, `pa_kinds`, and the declaring firm's `goal`), `pa_answer` (`verb`
+  31 granted, 32 stood aside, 33 refused; `kind`; `why`, 1 for the posture's default, the frame's reason codes in
+  `te_pa_moves_values.txt`) and `pa_state` (the ledger code of the state's action; 31 is a charter granted unasked).
+  The answer's line comes after the frame has cleared the move (`te_pa_move_close`), so the probe keeps the declared
+  kind and firm on the country (`te_aip_pa_kind`, `te_aip_pa_mv_firm`) and counts an answer as the move's only when
+  it is for that firm and no move is under way; any other is the state's own act.
+
+The scorecard's section 6 reads them, the 20 largest economies first: goals by kind by decade (6, shares of
+firm-years, a goal under 1% or over 60% of a decade's firms marked as never or always winning, the plan's Review
+Focus 1), ledger lines a firm-year by tier (6a), and declared moves a country-decade against § 4.6's budget (6b:
+more than five is over it; how they were answered, by kind; the state's actions by kind; two declarations of one
+country within twelve months break the cap, which `check` lists). In game: fifteen passes over a reporting country's
+companies a year, and at each ledger line one global-variable test, plus a few variables while the probe is armed.
+
 The scorecard starts with a headline (the 20 largest economies' growth against the rest's, and their share of AI
 GDP) and GDP growth by rank band, then a table for each of the five priorities (growth has seven: outcomes, the means
 of growth, staffing, the Construction Sector, the construction purchase, solvency, and where the money goes), each
@@ -474,5 +507,8 @@ variable on each).
 
 Delete the four generated files, the generator, the report, `ai_probe_compare.py`, the key, `test_ai_probe.py`,
 `test_ai_probe_compare.py`, `test_fixtures/ai_probe/` and this runbook, and take its rows out of `docs/auto_generated_files.md`, `scripts/nightly_audit_select.py`,
-`docs/guides/python_tools.md` and `docs/systems/mod_systems/ai.md`. The variables it leaves in a save (`te_aip_*`)
-are inert.
+`docs/guides/python_tools.md` and `docs/systems/mod_systems/ai.md`. Take out too the one call it has in a
+hand-written file, the `if` on `te_aip_on` that calls `te_aip_pa_ledger` at the top of `te_pa_ledger_add`
+(`common/scripted_effects/te_pa_ledger_effects.txt`), and the Telemetry line of
+`docs/systems/mod_systems/private_actors.md` § The Rule and § An observer run of `docs/testing/private-actors-playtest.md`.
+The variables it leaves in a save (`te_aip_*`) are inert.

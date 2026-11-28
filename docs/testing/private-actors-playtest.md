@@ -47,6 +47,33 @@ turn-time checks wait for 20 firms, so the first lines come within a few months 
 | `strike_read` (probe 15) | the first monthly pulse, with the rule on, of a country where vanilla's Strike entry is active (`has_journal_entry = je_strike`) | `timer` reads (`strike_timer_var`, the entry's progress, months toward the general strike at 60), with `path` (1 the government is breaking the strike, 2 negotiating, 0 neither yet) and `struck` (incorporated states carrying a strike modifier, `state_has_strike_modifier_trigger`) | `timer=none`: the entry is active and `strike_timer_var` is not set, so vanilla keeps its progress elsewhere and the firms' answers move nothing | `has_journal_entry` alone, which Labor Peace's +30 already reads; `te_pa_strike_harden` and `_ease` read the variable first, so nothing breaks |
 | `relief_line_cost` (Task 8) | armed at the first relief line whose weekly cost is a pound or more, at the quarter, just before its modifier is applied (the owner's Energy and Industry Programs mirror read before); read at the owner's next monthly pulse | `after` is at least `before` plus 99% of `want`: `te_pa_relief_<type>`'s `country_expenses_add = 1` at the multiplier held in `var:te_pa_rm_<type>` reaches the budget, and its mirror reaches the Breakdown | `after` short: the multiplier didn't resolve against the owner, or `modifier:` doesn't read the script-only mirror (read the budget panel: a "<company> Relief Line" line under Government Expenses says which); another Energy and Industry program ending in the same month moves the sum too | the line as a monthly `add_treasury` of its cost from `te_pa_relief_firm_quarter`, outside the weekly budget, with an `OUTSIDE_THE_BUDGET` line in `gen_budget_breakdown.py` |
 
+## An observer run (Task 11a)
+
+The AI telemetry probe (`docs/testing/ai-probe-runbook.md`, version 7) reads the firms in an unattended run. Set
+Private Actors to Enabled in the lobby before the run (the harness plays under the rules last applied there), then
+run the short check before the long run, as the runbook says:
+
+```bash
+python3 scripts/analysis/ai_probe_report.py check <run folder>/fixture_debug.log
+python3 scripts/analysis/ai_probe_report.py report <run folder>/fixture_debug.log --md <where>.md
+```
+
+- **`check`**: "Private Actors (version 7): rule te_private_actors_enabled" with Z1 and Z2 in every snapshot; the
+  goals and no goal add up to the firms in every snapshot, and the three conditions too (a shortfall is a code the
+  probe does not read). No line saying "a code gen_ai_probe.PA_LEDGER lacks": Tasks 9 and 10's codes (120 to 159)
+  count there until their tiers are added. No "CAP BROKEN": two declarations of one country within a year mean the
+  cap of § 4.6 failed.
+- **Section 6, goals by kind** (the 20 largest economies' firms first): does any goal never win (under 1% of a
+  decade's firms) or always win (over 60%)? This is the plan's Review Focus 1 and the owner's phase-7 question.
+  Security Abroad has nothing to score until Task 9's concessions. In the first decade No goal is high: the firms
+  awaiting their first turn (the next column but one).
+- **6a, ledger lines a firm-year by tier**: routine moves common, declared ones rare (§ 4.6). Opportunistic counts
+  foundations, presses and laboratories founded; campaign money on a firm's side of the law being enacted counts as
+  routine (it shares the goal's codes).
+- **6b, declared moves a country-decade** against the owner's budget (about one in two or three years: three to five
+  a decade, more than five is over it), the answers by kind, the share the posture's default decided, and the
+  state's actions. Judge whether the world is busy without being noisy, and which kinds of move crowd out the rest.
+
 ## In the game
 
 1. **Records and turns.** Start a game with Private Actors Enabled and play six months. With the console, read
