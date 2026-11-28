@@ -165,6 +165,8 @@ te_pa_pr_back_do = {
 	else_if = {
 		limit = { exists = scope:te_pa_cn_host }
 		scope:te_pa_cn_state = { save_scope_as = te_pa_rd_state_new }
+		scope:te_pa_cn_host = { save_scope_as = te_pa_rd_host_new }
+		save_scope_as = te_pa_rd_firm_new
 		scope:te_pa_home = { te_pa_rd_open = yes }
 	}
 }
@@ -466,17 +468,17 @@ te_pa_ld_seek = {
 	}
 }
 
-# State scope, slot N (scope:te_pa_cn_firm): a line in a third country's ledger (TO, a saved scope: a protector), its
-# other country the firm's home.
+# State scope, slot N: a line in a third country's ledger (TO, a saved scope: a protector). Its other country is the
+# protector too, as on the home's and the host's lines (146-150 name the protector), so one text reads in all three.
 te_pa_pr_log_third = {
 	var:te_pa_c$N$_firm ?= { save_scope_as = te_pa_l_actor }
 	save_scope_as = te_pa_l_target
-	save_scope_as = te_pa_pr_log_state
 	scope:$TO$ ?= {
+		save_scope_as = te_pa_pr_log_to
 		te_pa_ledger_add = { VERB = $VERB$ KNOWN = 1 }
 		if = {
 			limit = { exists = scope:te_pa_l_new }
-			scope:te_pa_l_new = { set_variable = { name = te_pa_l_country value = scope:te_pa_pr_log_state.var:te_pa_c$N$_home } }
+			scope:te_pa_l_new = { set_variable = { name = te_pa_l_country value = scope:te_pa_pr_log_to } }
 		}
 	}
 }
@@ -643,7 +645,8 @@ te_pa_pr_defiance_check = {
 # ---------------------------------------------------------------------------
 
 # State scope, slot N, before Task 9's close of a concession the host or a rival took (124 driven out, 131 expelled,
-# 133 nationalized): a pledged one opens its home's redress, if none runs.
+# 133 nationalized): a pledged one opens its home's redress, if none runs. Its scopes are its own (te_pa_rd_*_new):
+# it runs inside a rival's, a host's or a nationalizing country's walk, whose scope:te_pa_cn_* it must leave alone.
 te_pa_pr_lost = {
 	if = {
 		limit = {
@@ -652,25 +655,26 @@ te_pa_pr_lost = {
 			exists = owner
 		}
 		save_scope_as = te_pa_rd_state_new
-		var:te_pa_c$N$_firm ?= { save_scope_as = te_pa_cn_firm }
-		owner = { save_scope_as = te_pa_cn_host }
+		clear_saved_scope = te_pa_rd_firm_new
+		var:te_pa_c$N$_firm ?= { save_scope_as = te_pa_rd_firm_new }
+		owner = { save_scope_as = te_pa_rd_host_new }
 		remove_variable = te_pa_c$N$_pledge
 		var:te_pa_c$N$_home = { te_pa_rd_open = yes }
 	}
 }
 
-# Country scope, the home (scope:te_pa_rd_state_new, scope:te_pa_cn_host, scope:te_pa_cn_firm). The redress opens: two
-# years, the host, the firm, the state; its monthly step (te_pa_rd_monthly) asks a player at once (te_pa.143) and
-# decides for an AI.
+# Country scope, the home (scope:te_pa_rd_state_new, scope:te_pa_rd_host_new, scope:te_pa_rd_firm_new). The redress
+# opens: two years, the host, the firm, the state; its monthly step (te_pa_rd_monthly) asks a player at once
+# (te_pa.143) and decides for an AI.
 te_pa_rd_open = {
 	if = {
 		limit = { NOT = { has_variable = te_pa_rd_until } }
 		set_variable = { name = te_pa_rd_until value = te_pa_pr_redress_until }
-		set_variable = { name = te_pa_rd_host value = scope:te_pa_cn_host }
+		set_variable = { name = te_pa_rd_host value = scope:te_pa_rd_host_new }
 		set_variable = { name = te_pa_rd_state value = scope:te_pa_rd_state_new }
 		if = {
-			limit = { exists = scope:te_pa_cn_firm }
-			set_variable = { name = te_pa_rd_firm value = scope:te_pa_cn_firm }
+			limit = { exists = scope:te_pa_rd_firm_new }
+			set_variable = { name = te_pa_rd_firm value = scope:te_pa_rd_firm_new }
 		}
 		set_variable = { name = te_pa_rd_new value = 1 }
 	}
@@ -795,7 +799,8 @@ te_pa_rd_break = {
 	te_pa_rd_clear = yes
 }
 
-# Country scope (the home). The redress's line in its ledger and, with BOTH, the host's: the firm, the state, the host.
+# Country scope (the home). The redress's line in its ledger and, with BOTH, the host's: the firm, the state, and the
+# host as the line's other country on both (151 and 152 name the host).
 te_pa_rd_line = {
 	if = {
 		limit = { exists = scope:te_pa_rd_firm_now }
@@ -817,7 +822,7 @@ te_pa_rd_line = {
 				te_pa_ledger_add = { VERB = $VERB$ KNOWN = 1 }
 				if = {
 					limit = { exists = scope:te_pa_l_new }
-					scope:te_pa_l_new = { set_variable = { name = te_pa_l_country value = scope:te_pa_rd_home_now } }
+					scope:te_pa_l_new = { set_variable = { name = te_pa_l_country value = scope:te_pa_rd_host_now } }
 				}
 			}
 		}

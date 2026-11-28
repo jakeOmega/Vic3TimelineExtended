@@ -465,6 +465,26 @@ class PrivateActorsTeardownTest(unittest.TestCase):
         self.assertTrue(family)
         self.assertEqual(removed, family)
 
+    def test_the_teardown_takes_pulled_abroad(self):
+        # Task 10: the four country costs off the country (defiance, a broken pledge, a reversal, a play's reduced
+        # infamy), the redress, the protector countdown, a candidate's request and the marks of moves abroad (the
+        # third alert's condition); the slots' marks stay on the states, so the quarter's refresh puts a standing
+        # defiance's cost back when the rule is on again
+        self.assertIn("te_pa_protect_teardown", keys(self.effects["te_pa_teardown"]))
+        protect = top("common/scripted_effects/te_pa_protect_effects.txt")
+        teardown = protect["te_pa_protect_teardown"]
+        removed = {n.value for n in walk(teardown.children) if n.key == "remove_modifier"}
+        self.assertEqual(removed, {"te_pa_pr_defiance", "te_pa_pr_broken_word", "te_pa_pr_reversal",
+                                   "te_pa_pr_redress_infamy"})
+        self.assertLessEqual({"te_pa_rd_clear", "te_pa_pp_clear", "te_pa_pq_clear", "te_pa_fm_clear"}, keys(teardown))
+        dropped = {n.value for n in walk(protect["te_pa_fm_clear"].children) if n.key == "VAR"}
+        self.assertIn("te_pa_fm_months", dropped)
+        vars_ = {n.value for n in walk(teardown.children) if n.key == "VAR"}
+        self.assertFalse({v for v in vars_ if v.startswith(("te_pa_c1_", "te_pa_c2_"))})
+        refresh = protect["te_pa_pr_country_refresh"]
+        self.assertIn("te_pa_pr_country_refresh", keys(protect["te_pa_pr_quarter"]))
+        self.assertEqual({n.value for n in walk(refresh.children) if n.key == "remove_modifier"}, removed)
+
 
 if __name__ == "__main__":
     unittest.main()
