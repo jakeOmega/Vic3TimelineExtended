@@ -162,6 +162,26 @@ class ArticleTest(unittest.TestCase):
             self.assertNotIn(stale, tag.group(2))
 
 
+class BreachTest(unittest.TestCase):
+    """non_fulfillment's conditions name the breach: a condition that holds means the source is contravening
+    (vanilla's treaty_articles.md, "conditions"; its law_commitment and the mod's 106_religious_mission_rights.txt
+    write the bad state). Written as the good state, every market-economy host was in breach from the first month and
+    the article froze."""
+
+    def test_in_breach_when_private_ownership_has_ended_at_the_source(self):
+        nf = get(article(), "non_fulfillment")
+        self.assertEqual(get(nf, "consequences"), "freeze")
+        monthly = get(get(nf, "conditions"), "monthly")
+        source = get(get(monthly, "scope:article"), "source_country")
+        self.assertEqual([(k, v) for k, _o, v in items(source)], [("te_pa_private_ownership_ended", "yes")])
+        # the mod's trigger is the bad state: either law that ends private ownership
+        ended = block(text("common/scripted_triggers/te_pa_core_triggers.txt"), "te_pa_private_ownership_ended")
+        self.assertRegex(ended, r"te_pa_private_ownership_ended = \{\s*OR = \{\s*has_law = law_type:law_command_economy"
+                                r"\s*has_law = law_type:law_cooperative_ownership\s*\}\s*\}")
+        # vanilla's default 0: frozen at the first month in breach, and a negative count is invalid
+        self.assertNotIn("max_consecutive_contraventions", flat(nf))
+
+
 class AiTest(unittest.TestCase):
     """The AI block: a wide gate weighted for the AI (the owner's rule for diplomacy), and no asking where the article
     buys nothing."""

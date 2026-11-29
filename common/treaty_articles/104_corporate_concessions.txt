@@ -89,17 +89,17 @@ corporate_concessions = {
 		}
 	}
 
+	# A condition that holds means the source is in breach (vanilla's treaty_articles.md, "conditions"; its law_commitment
+	# writes the bad state, as 106_religious_mission_rights.txt does): here, private ownership has ended in the granting
+	# country, so the license it gave can't be honored. No max_consecutive_contraventions: vanilla's default 0 freezes
+	# the article at the first month in breach, which suits a law that ends private ownership (it does not lapse within
+	# a month, as an enactment under way does for law_commitment's 6). The freeze lifts once private ownership returns.
 	non_fulfillment = {
 		consequences = freeze
 		conditions = {
 			monthly = {
 				scope:article = {
-					source_country = {
-						NOR = {
-							has_law = law_type:law_command_economy
-							has_law = law_type:law_cooperative_ownership
-						}
-					}
+					source_country = { te_pa_private_ownership_ended = yes }
 				}
 			}
 		}
