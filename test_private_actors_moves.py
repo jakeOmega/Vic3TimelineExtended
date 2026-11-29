@@ -177,6 +177,92 @@ class FrameTest(unittest.TestCase):
         self.assertIn("set_variable = { name = te_pa_move_hand value = 1 }", cmd)
 
 
+class RefusalTest(unittest.TestCase):
+    """Refusing a petition always costs the firm Connections (the owner, 2026-11-29: "Why should a player choose to
+    refuse a petition rather than stand aside? It seems it usually just adds greviance, which is typically bad. Should
+    it reduce connections perhaps"). One shared value, te_pa_move_refuse_conn (10, the coordinator's size: the law's
+    figure), through te_pa_conn_after_refuse, shown by te_pa_move_refuse_conn_tt; the frame's Grievance besides. A kind
+    whose refusal is an outcome of its own is listed here with its reason."""
+
+    # Refusals that cost Connections by a value of their own: protection's Forbid orders the concession out, a larger
+    # step than a refusal at home (te_pa_pr_forbid_conn, 30).
+    OWN_COST = {"protection": "te_pa_conn_after_forbid"}
+    # Refusals that are an outcome of their own and cost no Connections: relief's Let it fail halves the firm's holdings
+    # and makes every firm less bold for ten years (§ 11.2).
+    OWN_OUTCOME = {"relief": "te_pa_relief_let_fail"}
+    SHARED = "te_pa_conn_set = { TO = te_pa_conn_after_refuse WHY = ev }"
+
+    @classmethod
+    def setUpClass(cls):
+        cls.files = {}
+        for rel in sorted((ROOT / "common/scripted_effects").glob("te_pa_*.txt")):
+            body = rel.read_text(encoding="utf-8-sig")
+            for m in re.finditer(r"^(te_pa_answer_\w+) = \{", body, re.M):
+                cls.files[m.group(1)] = str(rel.relative_to(ROOT))
+        cls.loc = (ROOT / "localization/english/te_miscellaneous_l_english.yml").read_text(encoding="utf-8-sig")
+
+    def answer(self, token: str, shape: str) -> str:
+        name = f"te_pa_answer_{token}_{shape}"
+        return block(self.files[name], name)
+
+    def loc_line(self, key: str) -> str:
+        m = re.search(rf'^ {key}:0 "(.*)"', self.loc, re.M)
+        self.assertIsNotNone(m, key)
+        return m.group(1)
+
+    def test_the_shared_value(self):
+        values = parse(MOVES_VALUES)
+        self.assertEqual(float(values["te_pa_move_refuse_conn"][1]), 10)
+        after = list(items(values["te_pa_conn_after_refuse"][1]))
+        self.assertEqual(after, [("value", "te_pa_v_conn"), ("subtract", "te_pa_move_refuse_conn"), ("min", "0")])
+        # the law's own names read it, so the pledge broken and the law's refusal cost the same
+        politics = text("common/script_values/te_pa_politics_values.txt")
+        self.assertIn("te_pa_pt_refuse_conn = { value = te_pa_move_refuse_conn }", politics)
+        self.assertIn("te_pa_conn_after_pt_refuse = {\n\tvalue = te_pa_conn_after_refuse\n}", politics)
+
+    def test_every_kinds_refusal_costs_connections_or_is_its_own_outcome(self):
+        for token in kinds():
+            with self.subTest(kind=token):
+                refuse = self.answer(token, "refuse")
+                if token in self.OWN_OUTCOME:
+                    self.assertIn(self.OWN_OUTCOME[token], refuse)
+                    self.assertNotIn("te_pa_conn_set", refuse)
+                elif token in self.OWN_COST:
+                    self.assertIn(f"te_pa_conn_set = {{ TO = {self.OWN_COST[token]} WHY = ev }}", refuse)
+                else:
+                    # the shared cost, inside the custom_tooltip that names it
+                    self.assertRegex(refuse, r"custom_tooltip = \{\s*text = te_pa_move_refuse_conn_tt\s*"
+                                     + re.escape(self.SHARED) + r"\s*\}")
+        self.assertLessEqual(set(self.OWN_OUTCOME) | set(self.OWN_COST), set(kinds()))
+
+    def test_refuse_is_more_than_stand_aside_with_a_grievance(self):
+        for token in ("charter", "suit", "law"):
+            with self.subTest(kind=token):
+                stand, refuse = self.answer(token, "stand"), self.answer(token, "refuse")
+                self.assertNotIn("te_pa_conn", stand)
+                self.assertIn(self.SHARED, refuse)
+                # both wait the same five years; Refuse's Connections are the difference
+                self.assertIn("te_pa_answer_wait_tt", stand)
+                self.assertIn("te_pa_answer_wait_tt", refuse)
+        # and the frame adds the Grievance to every refusal alone
+        frame = block(MOVES_EFFECTS, "te_pa_move_refuse")
+        self.assertRegex(frame, r"custom_tooltip = \{\s*text = te_pa_move_griev_tt\s*"
+                                r"change_variable = \{ name = te_pa_griev add = 1 \}")
+
+    def test_the_tooltips_say_what_both_costs_mean(self):
+        conn = self.loc_line("te_pa_move_refuse_conn_tt")
+        self.assertIn("ScriptValue('te_pa_move_refuse_conn')", conn)
+        for word in ("Connections", "law", "petition", "captured regulator"):
+            self.assertIn(word, conn)
+        griev = self.loc_line("te_pa_move_griev_tt")
+        self.assertIn("ScriptValue('te_pa_bd_griev_points')", griev)
+        for word in ("Grievance", "Boldness", "rescue", "concession", "does not fade"):
+            self.assertIn(word, griev)
+        self.assertNotIn("te_pa_pt_refuse_conn_tt", self.loc)
+        # the petition box's early Refuse walks the same answers as the end event's option
+        self.assertIn("te_pa_move_$SHAPE$ = { KIND = charter }", block(MOVES_EFFECTS, "te_pa_move_answer_now"))
+
+
 class KindTest(unittest.TestCase):
     """A later task adds a kind by its code and these pieces (te_pa_moves_effects.txt's header)."""
 

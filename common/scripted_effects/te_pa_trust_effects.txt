@@ -1059,7 +1059,13 @@ te_pa_answer_charter_stand = {
 	}
 }
 
+# Refused: the Connections every refusal costs (te_pa_move_refuse_conn; the frame adds Grievance +1), so Refuse is more
+# than Stand aside (the owner, 2026-11-29), and the same five years' wait.
 te_pa_answer_charter_refuse = {
+	custom_tooltip = {
+		text = te_pa_move_refuse_conn_tt
+		te_pa_conn_set = { TO = te_pa_conn_after_refuse WHY = ev }
+	}
 	custom_tooltip = {
 		text = te_pa_answer_wait_tt
 		set_variable = { name = te_pa_charter_again value = te_pa_move_again_until }
@@ -1089,7 +1095,12 @@ te_pa_answer_suit_stand = {
 	}
 }
 
+# Refused: as a charter's refusal, the Connections every refusal costs and the five years' wait.
 te_pa_answer_suit_refuse = {
+	custom_tooltip = {
+		text = te_pa_move_refuse_conn_tt
+		te_pa_conn_set = { TO = te_pa_conn_after_refuse WHY = ev }
+	}
 	custom_tooltip = {
 		text = te_pa_answer_wait_tt
 		set_variable = { name = te_pa_suit_again value = te_pa_move_again_until }

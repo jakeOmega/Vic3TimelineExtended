@@ -1515,12 +1515,12 @@ te_pa_answer_law_stand = {
 	hidden_effect = { scope:te_pa_home = { te_pa_pt_close = yes } }
 }
 
-# Refused (§ 8.4): Connections -10 (the frame adds Grievance +1), and each firm on the other side gains 5: the state
-# took its part. The firm waits five years before it asks again.
+# Refused (§ 8.4): Connections -10, as every kind's refusal costs (te_pa_move_refuse_conn; the frame adds Grievance +1),
+# and each firm on the other side gains 5: the state took its part. The firm waits five years before it asks again.
 te_pa_answer_law_refuse = {
 	custom_tooltip = {
-		text = te_pa_pt_refuse_conn_tt
-		te_pa_conn_set = { TO = te_pa_conn_after_pt_refuse WHY = ev }
+		text = te_pa_move_refuse_conn_tt
+		te_pa_conn_set = { TO = te_pa_conn_after_refuse WHY = ev }
 	}
 	if = {
 		limit = { scope:te_pa_home = { te_pa_pt_count_against > 0 } }
