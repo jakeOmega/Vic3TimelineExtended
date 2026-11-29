@@ -15459,12 +15459,10 @@ te_pa_gen_law_selfcheck = {
 	}
 }
 
-# Scope: a company, from the turn when the firm has no seat or its seat has left the country (te_pa_core_effects.txt).
-# The firm's seat (§ 4.5): the incorporated home state with the most levels of its type's building types, saved as
-# scope:te_pa_seat_pick (unset when no incorporated home state holds one; the turn falls back on the capital).
-# Script has no link from a company to its headquarters' state (§ 16, probe 11: the 1.15 event targets give a
-# company only executive, owner, type, prosperity and weekly_prosperity_change; its regional headquarters are
-# iterable, its main one is not), so the seat is the spec's fallback. te_pa_gen_seat_levels_<type> is the order.
+# Scope: a company, from the turn when its headquarters is not found (te_pa_gen_hq_find) and the firm has no seat or
+# its seat has left the country (te_pa_core_effects.txt). The seat's fallback (§ 4.5): the incorporated home state
+# with the most levels of its type's building types, saved as scope:te_pa_seat_pick (unset when no incorporated home
+# state holds one; the turn falls back on the capital). te_pa_gen_seat_levels_<type> is the order.
 te_pa_gen_seat_pick = {
 	if = {
 		limit = { is_company_type = company_type:company_a_markwald_and_company }
@@ -21668,6 +21666,3982 @@ te_pa_gen_seat_pick = {
 			}
 		}
 	}
+}
+
+# Scope: a company, the turn (te_pa_read_power, te_pa_core_effects.txt; second pass §§ 6.2, 6.4). Its own
+# headquarters, saved as scope:te_pa_hq: the engine makes a building type for each company type, building_ + the
+# type's key (building_company_kouppas for company_kouppas, read in game on 1.15.2), whose building owns the
+# company's levels (num_building_assets_of_type, te_pa_gen_own_levels). Looked for first in scope:te_pa_hq_seat, the
+# firm's seat while it stays in the country (where the last turn found it, a few buildings), then in every building
+# of its home country. Unset when none is found: a company before its building exists, a headquarters in a state
+# that has left the country, or a type this file does not know; the turn then falls back on the levels ladder and
+# the levels pick of the seat.
+te_pa_gen_hq_find = {
+	clear_saved_scope = te_pa_hq
+	if = {
+		limit = { is_company_type = company_type:company_a_markwald_and_company }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_a_markwald_and_company } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_a_markwald_and_company } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_airbus }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_airbus } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_airbus } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_ajinomoto }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_ajinomoto } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_ajinomoto } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_aker_mek }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_aker_mek } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_aker_mek } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_alibaba }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_alibaba } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_alibaba } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_allatini_mills }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_allatini_mills } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_allatini_mills } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_altos_hornos_de_vizcaya }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_altos_hornos_de_vizcaya } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_altos_hornos_de_vizcaya } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_amazon }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_amazon } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_amazon } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_anglo_persian_oil }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_anglo_persian_oil } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_anglo_persian_oil } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_anglo_sicilian_sulphur_company }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_anglo_sicilian_sulphur_company } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_anglo_sicilian_sulphur_company } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_ansaldo }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_ansaldo } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_ansaldo } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_ap_moller }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_ap_moller } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_ap_moller } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_apple }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_apple } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_apple } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_argentinian_wine }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_argentinian_wine } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_argentinian_wine } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_armstrong_whitworth }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_armstrong_whitworth } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_armstrong_whitworth } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_asml }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_asml } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_asml } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_assam_company }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_assam_company } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_assam_company } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_axiom_space }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_axiom_space } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_axiom_space } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_b_grimm }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_b_grimm } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_b_grimm } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_bacardi }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_bacardi } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_bacardi } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_bae_systems }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_bae_systems } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_bae_systems } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_basf }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_basf } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_basf } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_basic_advanced_materials }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_basic_advanced_materials } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_basic_advanced_materials } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_basic_aerospace }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_basic_aerospace } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_basic_aerospace } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_basic_agriculture_1 }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_basic_agriculture_1 } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_basic_agriculture_1 } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_basic_agriculture_2 }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_basic_agriculture_2 } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_basic_agriculture_2 } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_basic_autarky }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_basic_autarky } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_basic_autarky } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_basic_biotechnology }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_basic_biotechnology } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_basic_biotechnology } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_basic_chemicals }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_basic_chemicals } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_basic_chemicals } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_basic_colonial_plantations_1 }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_basic_colonial_plantations_1 } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_basic_colonial_plantations_1 } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_basic_colonial_plantations_2 }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_basic_colonial_plantations_2 } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_basic_colonial_plantations_2 } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_basic_electrics }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_basic_electrics } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_basic_electrics } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_basic_electronics }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_basic_electronics } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_basic_electronics } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_basic_entertainment }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_basic_entertainment } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_basic_entertainment } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_basic_fabrics }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_basic_fabrics } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_basic_fabrics } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_basic_fishing }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_basic_fishing } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_basic_fishing } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_basic_food }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_basic_food } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_basic_food } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_basic_forestry }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_basic_forestry } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_basic_forestry } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_basic_gold_mining }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_basic_gold_mining } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_basic_gold_mining } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_basic_home_goods }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_basic_home_goods } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_basic_home_goods } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_basic_metal_mining }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_basic_metal_mining } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_basic_metal_mining } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_basic_metalworks }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_basic_metalworks } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_basic_metalworks } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_basic_mineral_mining }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_basic_mineral_mining } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_basic_mineral_mining } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_basic_motors }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_basic_motors } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_basic_motors } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_basic_munitions }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_basic_munitions } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_basic_munitions } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_basic_oil }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_basic_oil } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_basic_oil } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_basic_paper }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_basic_paper } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_basic_paper } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_basic_power }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_basic_power } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_basic_power } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_basic_shipyards }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_basic_shipyards } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_basic_shipyards } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_basic_silk_and_dye }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_basic_silk_and_dye } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_basic_silk_and_dye } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_basic_software }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_basic_software } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_basic_software } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_basic_steel }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_basic_steel } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_basic_steel } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_basic_synthetics }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_basic_synthetics } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_basic_synthetics } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_basic_textiles }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_basic_textiles } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_basic_textiles } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_basic_weapons }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_basic_weapons } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_basic_weapons } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_basic_wine_and_fruit }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_basic_wine_and_fruit } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_basic_wine_and_fruit } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_basileiades }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_basileiades } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_basileiades } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_bayer }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_bayer } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_bayer } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_bengal_coal_company }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_bengal_coal_company } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_bengal_coal_company } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_bgi }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_bgi } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_bgi } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_bhp_group }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_bhp_group } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_bhp_group } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_biocon }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_biocon } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_biocon } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_biontech }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_biontech } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_biontech } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_blackberry }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_blackberry } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_blackberry } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_boeing }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_boeing } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_boeing } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_bolckow_vaughan }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_bolckow_vaughan } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_bolckow_vaughan } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_bombay_burmah_trading_corporation }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_bombay_burmah_trading_corporation } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_bombay_burmah_trading_corporation } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_bombay_dyeing_company }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_bombay_dyeing_company } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_bombay_dyeing_company } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_boston_dynamics }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_boston_dynamics } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_boston_dynamics } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_bp }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_bp } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_bp } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_branobel }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_branobel } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_branobel } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_broken_hill_proprietary_company }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_broken_hill_proprietary_company } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_broken_hill_proprietary_company } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_bunge_born }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_bunge_born } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_bunge_born } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_bytedance }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_bytedance } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_bytedance } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_calcutta_electric }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_calcutta_electric } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_calcutta_electric } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_caribbean_petroleum }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_caribbean_petroleum } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_caribbean_petroleum } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_catl }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_catl } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_catl } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_ccci }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_ccci } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_ccci } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_cfr }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_cfr } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_cfr } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_cgv }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_cgv } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_cgv } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_chr_hansens }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_chr_hansens } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_chr_hansens } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_cochlear }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_cochlear } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_cochlear } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_colt_firearms }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_colt_firearms } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_colt_firearms } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_compania_sansinena_de_carnes_congeladas }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_compania_sansinena_de_carnes_congeladas } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_compania_sansinena_de_carnes_congeladas } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_construction_power_bloc }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_construction_power_bloc } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_construction_power_bloc } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_cordoba_railway }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_cordoba_railway } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_cordoba_railway } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_csfa }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_csfa } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_csfa } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_da_afghan_nassaji_sherkat }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_da_afghan_nassaji_sherkat } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_da_afghan_nassaji_sherkat } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_dassault_aviation }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_dassault_aviation } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_dassault_aviation } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_david_sassoon }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_david_sassoon } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_david_sassoon } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_de_beers }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_de_beers } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_de_beers } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_disney }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_disney } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_disney } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_dmc }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_dmc } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_dmc } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_dobrush_paper }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_dobrush_paper } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_dobrush_paper } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_douro_wine_company }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_douro_wine_company } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_douro_wine_company } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_dupont }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_dupont } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_dupont } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_duro_y_compania }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_duro_y_compania } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_duro_y_compania } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_east_india_company }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_east_india_company } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_east_india_company } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_eea }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_eea } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_eea } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_egyptian_rail }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_egyptian_rail } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_egyptian_rail } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_el_aguila }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_el_aguila } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_el_aguila } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_electricidad_de_caracas }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_electricidad_de_caracas } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_electricidad_de_caracas } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_elso_budapesti_gozmalom }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_elso_budapesti_gozmalom } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_elso_budapesti_gozmalom } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_eni }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_eni } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_eni } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_ericsson }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_ericsson } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_ericsson } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_erste_brunner }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_erste_brunner } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_erste_brunner } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_espana_industrial }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_espana_industrial } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_espana_industrial } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_estaleiro_maua }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_estaleiro_maua } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_estaleiro_maua } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_estanifera_llallagua }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_estanifera_llallagua } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_estanifera_llallagua } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_famae }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_famae } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_famae } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_fanuc }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_fanuc } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_fanuc } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_fcm }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_fcm } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_fcm } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_ferranti_ltd }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_ferranti_ltd } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_ferranti_ltd } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_ferrari }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_ferrari } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_ferrari } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_fiat }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_fiat } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_fiat } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_fiskars }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_fiskars } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_fiskars } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_foochow_arsenal }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_foochow_arsenal } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_foochow_arsenal } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_ford_motor }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_ford_motor } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_ford_motor } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_franco_belge }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_franco_belge } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_franco_belge } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_fundicao_ipanema }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_fundicao_ipanema } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_fundicao_ipanema } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_fundidora_monterrey }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_fundidora_monterrey } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_fundidora_monterrey } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_galician_carpathian_oil }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_galician_carpathian_oil } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_galician_carpathian_oil } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_gazprom }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_gazprom } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_gazprom } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_gebruder_thonet }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_gebruder_thonet } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_gebruder_thonet } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_genentech }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_genentech } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_genentech } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_general_electric }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_general_electric } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_general_electric } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_getzner_mutter }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_getzner_mutter } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_getzner_mutter } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_google }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_google } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_google } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_gotaverken }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_gotaverken } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_gotaverken } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_gran_azucarera }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_gran_azucarera } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_gran_azucarera } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_great_indian_railway }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_great_indian_railway } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_great_indian_railway } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_grodno_tobacco }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_grodno_tobacco } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_grodno_tobacco } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_guinness }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_guinness } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_guinness } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_guthrie }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_guthrie } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_guthrie } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_gwr }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_gwr } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_gwr } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_hanka_precision }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_hanka_precision } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_hanka_precision } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_hanseong_jeongi_hoesa }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_hanseong_jeongi_hoesa } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_hanseong_jeongi_hoesa } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_hanyang_arsenal }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_hanyang_arsenal } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_hanyang_arsenal } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_hbc }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_hbc } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_hbc } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_hispano_suiza }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_hispano_suiza } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_hispano_suiza } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_hp }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_hp } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_hp } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_huawei }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_huawei } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_huawei } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_hyundai }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_hyundai } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_hyundai } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_ig_farben }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_ig_farben } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_ig_farben } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_ikea }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_ikea } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_ikea } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_ilva }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_ilva } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_ilva } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_imperial_arsenal }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_imperial_arsenal } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_imperial_arsenal } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_imperial_ethiopian_railways }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_imperial_ethiopian_railways } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_imperial_ethiopian_railways } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_imperial_tobacco }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_imperial_tobacco } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_imperial_tobacco } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_infosys }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_infosys } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_infosys } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_infrastructure }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_infrastructure } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_infrastructure } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_ingen }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_ingen } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_ingen } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_ingolstadt_electrical_company }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_ingolstadt_electrical_company } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_ingolstadt_electrical_company } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_intel }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_intel } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_intel } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_iranian_state_railway }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_iranian_state_railway } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_iranian_state_railway } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_izhevsk_arms_plant }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_izhevsk_arms_plant } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_izhevsk_arms_plant } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_j_p_coats }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_j_p_coats } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_j_p_coats } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_jakub_klein }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_jakub_klein } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_jakub_klein } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_jardine_matheson }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_jardine_matheson } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_jardine_matheson } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_jiangnan_weaving_bureaus }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_jiangnan_weaving_bureaus } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_jiangnan_weaving_bureaus } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_jingdezhen }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_jingdezhen } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_jingdezhen } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_john_brown }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_john_brown } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_john_brown } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_john_cockerill }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_john_cockerill } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_john_cockerill } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_john_holt }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_john_holt } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_john_holt } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_john_hughes }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_john_hughes } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_john_hughes } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_jsr }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_jsr } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_jsr } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_jsw_steel }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_jsw_steel } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_jsw_steel } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_kablin }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_kablin } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_kablin } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_kaiping_mining }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_kaiping_mining } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_kaiping_mining } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_kharitonenko_and_son }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_kharitonenko_and_son } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_kharitonenko_and_son } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_kinkozan_sobei }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_kinkozan_sobei } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_kinkozan_sobei } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_kirgizian_mining_company }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_kirgizian_mining_company } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_kirgizian_mining_company } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_klanicko_drustvo }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_klanicko_drustvo } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_klanicko_drustvo } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_konigliche_porzellan_manufaktur_meissen }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_konigliche_porzellan_manufaktur_meissen } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_konigliche_porzellan_manufaktur_meissen } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_kouppas }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_kouppas } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_kouppas } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_kreenholmi_manufaktuur }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_kreenholmi_manufaktuur } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_kreenholmi_manufaktuur } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_krupp }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_krupp } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_krupp } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_la_rosada }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_la_rosada } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_la_rosada } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_lanfang_kongsi }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_lanfang_kongsi } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_lanfang_kongsi } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_lee_wilson }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_lee_wilson } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_lee_wilson } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_lilpop }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_lilpop } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_lilpop } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_lkab }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_lkab } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_lkab } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_lockheed_martin }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_lockheed_martin } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_lockheed_martin } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_ludwig_moser_and_sons }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_ludwig_moser_and_sons } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_ludwig_moser_and_sons } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_madura_mills }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_madura_mills } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_madura_mills } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_maison_worth }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_maison_worth } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_maison_worth } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_malaxa }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_malaxa } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_malaxa } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_manfred_weiss }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_manfred_weiss } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_manfred_weiss } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_mantero_seta }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_mantero_seta } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_mantero_seta } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_mantetsu }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_mantetsu } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_mantetsu } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_maple_and_co }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_maple_and_co } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_maple_and_co } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_maschinenfabrik_oerlikon }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_maschinenfabrik_oerlikon } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_maschinenfabrik_oerlikon } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_maslosoyuz }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_maslosoyuz } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_maslosoyuz } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_massey_harris }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_massey_harris } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_massey_harris } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_mate_gavrilovic }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_mate_gavrilovic } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_mate_gavrilovic } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_mav }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_mav } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_mav } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_megastructure_consortium }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_megastructure_consortium } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_megastructure_consortium } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_michelin }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_michelin } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_michelin } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_microsoft }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_microsoft } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_microsoft } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_mines_anzin }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_mines_anzin } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_mines_anzin } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_misr }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_misr } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_misr } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_mitsubishi }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_mitsubishi } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_mitsubishi } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_mitsui }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_mitsui } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_mitsui } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_monsanto }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_monsanto } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_monsanto } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_moscow_irrigation_company }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_moscow_irrigation_company } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_moscow_irrigation_company } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_mozambique_company }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_mozambique_company } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_mozambique_company } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_nam_dinh }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_nam_dinh } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_nam_dinh } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_national_iranian_oil }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_national_iranian_oil } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_national_iranian_oil } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_nederlandse_petroleum }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_nederlandse_petroleum } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_nederlandse_petroleum } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_netflix }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_netflix } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_netflix } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_neurovault }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_neurovault } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_neurovault } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_nhm }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_nhm } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_nhm } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_nicolas_portalis }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_nicolas_portalis } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_nicolas_portalis } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_nintendo }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_nintendo } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_nintendo } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_noda_shoyu }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_noda_shoyu } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_noda_shoyu } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_nokia }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_nokia } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_nokia } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_norsk_hydro }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_norsk_hydro } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_norsk_hydro } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_novo_nordisk }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_novo_nordisk } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_novo_nordisk } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_nvidia }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_nvidia } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_nvidia } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_oesterreichisch_alpine_montangesellschaft }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_oesterreichisch_alpine_montangesellschaft } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_oesterreichisch_alpine_montangesellschaft } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_oevg }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_oevg } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_oevg } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_office_cherifien_des_phosphates }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_office_cherifien_des_phosphates } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_office_cherifien_des_phosphates } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_ong_lung_sheng_tea_company }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_ong_lung_sheng_tea_company } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_ong_lung_sheng_tea_company } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_openai }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_openai } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_openai } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_opium_export_monopoly }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_opium_export_monopoly } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_opium_export_monopoly } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_oracle }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_oracle } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_oracle } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_orient_express }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_orient_express } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_orient_express } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_oriental_consolidated_mining }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_oriental_consolidated_mining } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_oriental_consolidated_mining } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_oriental_development_company }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_oriental_development_company } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_oriental_development_company } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_ottoman_tobacco_regie }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_ottoman_tobacco_regie } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_ottoman_tobacco_regie } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_panama_company }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_panama_company } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_panama_company } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_paradox }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_paradox } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_paradox } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_pedro_domecq }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_pedro_domecq } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_pedro_domecq } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_pernambuco_textiles }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_pernambuco_textiles } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_pernambuco_textiles } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_perskhlopok }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_perskhlopok } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_perskhlopok } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_persshelk }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_persshelk } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_persshelk } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_peruvian_amazon }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_peruvian_amazon } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_peruvian_amazon } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_petrobras }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_petrobras } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_petrobras } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_pfizer }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_pfizer } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_pfizer } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_philips }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_philips } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_philips } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_pirelli }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_pirelli } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_pirelli } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_poznanski_cotton_products }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_poznanski_cotton_products } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_poznanski_cotton_products } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_prussian_state_railways }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_prussian_state_railways } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_prussian_state_railways } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_putilov_company }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_putilov_company } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_putilov_company } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_ralli_brothers }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_ralli_brothers } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_ralli_brothers } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_ramirez }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_ramirez } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_ramirez } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_rejoovenesense }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_rejoovenesense } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_rejoovenesense } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_rekal }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_rekal } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_rekal } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_reliance }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_reliance } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_reliance } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_renault }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_renault } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_renault } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_resita_works }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_resita_works } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_resita_works } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_rheinmetall }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_rheinmetall } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_rheinmetall } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_ricordi }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_ricordi } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_ricordi } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_roche }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_roche } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_roche } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_rodriguez_arguelles_y_cia }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_rodriguez_arguelles_y_cia } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_rodriguez_arguelles_y_cia } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_rolls_royce }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_rolls_royce } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_rolls_royce } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_romanian_star }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_romanian_star } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_romanian_star } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_rosatom }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_rosatom } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_rosatom } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_roscosmos }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_roscosmos } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_roscosmos } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_rosen_association }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_rosen_association } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_rosen_association } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_rossi }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_rossi } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_rossi } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_russian_american_company }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_russian_american_company } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_russian_american_company } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_russo-baltic_wagon_factory }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_russo-baltic_wagon_factory } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_russo-baltic_wagon_factory } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_saint_etienne }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_saint_etienne } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_saint_etienne } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_samsung }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_samsung } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_samsung } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_san_miguel }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_san_miguel } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_san_miguel } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_sao_paulo_railway }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_sao_paulo_railway } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_sao_paulo_railway } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_sap }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_sap } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_sap } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_saudi_aramco }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_saudi_aramco } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_saudi_aramco } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_savva_morozov }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_savva_morozov } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_savva_morozov } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_schichau }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_schichau } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_schichau } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_schneider_creusot }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_schneider_creusot } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_schneider_creusot } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_secn }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_secn } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_secn } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_shell }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_shell } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_shell } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_sherkat_shemali }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_sherkat_shemali } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_sherkat_shemali } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_sherkate_eslamiya }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_sherkate_eslamiya } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_sherkate_eslamiya } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_shopify }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_shopify } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_shopify } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_siam_electrical_company_limited }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_siam_electrical_company_limited } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_siam_electrical_company_limited } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_sibur }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_sibur } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_sibur } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_siemens_and_halske }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_siemens_and_halske } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_siemens_and_halske } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_skoda }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_skoda } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_skoda } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_societe_francaise_charbonnages_du_tonkin }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_societe_francaise_charbonnages_du_tonkin } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_societe_francaise_charbonnages_du_tonkin } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_societe_mokta_el_hadid }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_societe_mokta_el_hadid } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_societe_mokta_el_hadid } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_softbank }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_softbank } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_softbank } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_sony }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_sony } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_sony } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_spacex }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_spacex } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_spacex } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_stabilimento_tecnico_di_fiume }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_stabilimento_tecnico_di_fiume } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_stabilimento_tecnico_di_fiume } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_standard_oil }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_standard_oil } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_standard_oil } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_steel_brothers }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_steel_brothers } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_steel_brothers } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_stt }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_stt } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_stt } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_sudamericana_de_vapores }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_sudamericana_de_vapores } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_sudamericana_de_vapores } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_suez_company }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_suez_company } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_suez_company } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_sumitomo }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_sumitomo } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_sumitomo } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_sunhwaguk }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_sunhwaguk } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_sunhwaguk } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_tashkent_railroad }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_tashkent_railroad } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_tashkent_railroad } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_tata }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_tata } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_tata } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_tencent }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_tencent } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_tencent } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_tessier_ashpool }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_tessier_ashpool } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_tessier_ashpool } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_thyssen }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_thyssen } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_thyssen } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_tokyo_electric_light_company }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_tokyo_electric_light_company } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_tokyo_electric_light_company } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_toyota }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_toyota } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_toyota } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_trubia }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_trubia } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_trubia } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_tsmc }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_tsmc } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_tsmc } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_turkish_petroleum }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_turkish_petroleum } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_turkish_petroleum } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_tycho_manufacturing }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_tycho_manufacturing } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_tycho_manufacturing } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_uniao_fabril }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_uniao_fabril } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_uniao_fabril } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_united_fruit }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_united_fruit } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_united_fruit } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_united_tobacco_factories }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_united_tobacco_factories } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_united_tobacco_factories } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_universal }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_universal } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_universal } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_ursus }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_ursus } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_ursus } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_us_steel }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_us_steel } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_us_steel } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_vale }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_vale } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_vale } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_van_vlissingen_en_dudok_van_heel }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_van_vlissingen_en_dudok_van_heel } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_van_vlissingen_en_dudok_van_heel } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_verizon }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_verizon } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_verizon } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_vodka_monopoly }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_vodka_monopoly } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_vodka_monopoly } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_volkswagen }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_volkswagen } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_volkswagen } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_wadia_shipbuilders }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_wadia_shipbuilders } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_wadia_shipbuilders } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_west_ural_petroleum }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_west_ural_petroleum } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_west_ural_petroleum } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_white_star_line }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_white_star_line } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_white_star_line } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_william_cramp }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_william_cramp } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_william_cramp } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_william_sandford }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_william_sandford } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_william_sandford } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_witkowitzer_bergbau_und_huttengewerkschaft }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_witkowitzer_bergbau_und_huttengewerkschaft } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_witkowitzer_bergbau_und_huttengewerkschaft } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_yasuda }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_yasuda } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_yasuda } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_ynchausti_y_compania }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_ynchausti_y_compania } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_ynchausti_y_compania } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_yoyodyne_propulsion }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_yoyodyne_propulsion } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_yoyodyne_propulsion } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_zastava }
+		scope:te_pa_hq_seat ?= {
+			random_scope_building = { limit = { is_building_type = building_company_zastava } save_scope_as = te_pa_hq }
+		}
+		if = {
+			limit = { NOT = { exists = scope:te_pa_hq } }
+			owner = {
+				random_scope_building = { limit = { is_building_type = building_company_zastava } save_scope_as = te_pa_hq }
+			}
+		}
+	}
+}
+
+# No scope; once a year (te_pa_yearly_on_action) and at the first monthly pulse with the rule on (te_pa_monthly). The
+# world's production of each good a sector's Market Power reads (second pass § 6.2's world share: the sectors' main
+# outputs, neither local nor untradeable), market_goods_production summed over every market, into the global
+# te_pa_wp_<good>, which te_pa_gen_world_share divides by.
+te_pa_gen_world_prod_cache = {
+	set_global_variable = { name = te_pa_wp_advanced_materials value = { value = 0 every_market = { mg:advanced_materials ?= { add = market_goods_production } } } }
+	set_global_variable = { name = te_pa_wp_aeroplanes value = { value = 0 every_market = { mg:aeroplanes ?= { add = market_goods_production } } } }
+	set_global_variable = { name = te_pa_wp_ammunition value = { value = 0 every_market = { mg:ammunition ?= { add = market_goods_production } } } }
+	set_global_variable = { name = te_pa_wp_artillery value = { value = 0 every_market = { mg:artillery ?= { add = market_goods_production } } } }
+	set_global_variable = { name = te_pa_wp_automobiles value = { value = 0 every_market = { mg:automobiles ?= { add = market_goods_production } } } }
+	set_global_variable = { name = te_pa_wp_clippers value = { value = 0 every_market = { mg:clippers ?= { add = market_goods_production } } } }
+	set_global_variable = { name = te_pa_wp_clothes value = { value = 0 every_market = { mg:clothes ?= { add = market_goods_production } } } }
+	set_global_variable = { name = te_pa_wp_coal value = { value = 0 every_market = { mg:coal ?= { add = market_goods_production } } } }
+	set_global_variable = { name = te_pa_wp_consumer_appliances value = { value = 0 every_market = { mg:consumer_appliances ?= { add = market_goods_production } } } }
+	set_global_variable = { name = te_pa_wp_copper value = { value = 0 every_market = { mg:copper ?= { add = market_goods_production } } } }
+	set_global_variable = { name = te_pa_wp_digital_assets value = { value = 0 every_market = { mg:digital_assets ?= { add = market_goods_production } } } }
+	set_global_variable = { name = te_pa_wp_dye value = { value = 0 every_market = { mg:dye ?= { add = market_goods_production } } } }
+	set_global_variable = { name = te_pa_wp_electronic_components value = { value = 0 every_market = { mg:electronic_components ?= { add = market_goods_production } } } }
+	set_global_variable = { name = te_pa_wp_engines value = { value = 0 every_market = { mg:engines ?= { add = market_goods_production } } } }
+	set_global_variable = { name = te_pa_wp_explosives value = { value = 0 every_market = { mg:explosives ?= { add = market_goods_production } } } }
+	set_global_variable = { name = te_pa_wp_fabric value = { value = 0 every_market = { mg:fabric ?= { add = market_goods_production } } } }
+	set_global_variable = { name = te_pa_wp_fertilizer value = { value = 0 every_market = { mg:fertilizer ?= { add = market_goods_production } } } }
+	set_global_variable = { name = te_pa_wp_fine_art value = { value = 0 every_market = { mg:fine_art ?= { add = market_goods_production } } } }
+	set_global_variable = { name = te_pa_wp_fruit value = { value = 0 every_market = { mg:fruit ?= { add = market_goods_production } } } }
+	set_global_variable = { name = te_pa_wp_furniture value = { value = 0 every_market = { mg:furniture ?= { add = market_goods_production } } } }
+	set_global_variable = { name = te_pa_wp_glass value = { value = 0 every_market = { mg:glass ?= { add = market_goods_production } } } }
+	set_global_variable = { name = te_pa_wp_grain value = { value = 0 every_market = { mg:grain ?= { add = market_goods_production } } } }
+	set_global_variable = { name = te_pa_wp_groceries value = { value = 0 every_market = { mg:groceries ?= { add = market_goods_production } } } }
+	set_global_variable = { name = te_pa_wp_iron value = { value = 0 every_market = { mg:iron ?= { add = market_goods_production } } } }
+	set_global_variable = { name = te_pa_wp_launch_capacity value = { value = 0 every_market = { mg:launch_capacity ?= { add = market_goods_production } } } }
+	set_global_variable = { name = te_pa_wp_meat value = { value = 0 every_market = { mg:meat ?= { add = market_goods_production } } } }
+	set_global_variable = { name = te_pa_wp_merchant_marine value = { value = 0 every_market = { mg:merchant_marine ?= { add = market_goods_production } } } }
+	set_global_variable = { name = te_pa_wp_oil value = { value = 0 every_market = { mg:oil ?= { add = market_goods_production } } } }
+	set_global_variable = { name = te_pa_wp_opium value = { value = 0 every_market = { mg:opium ?= { add = market_goods_production } } } }
+	set_global_variable = { name = te_pa_wp_paper value = { value = 0 every_market = { mg:paper ?= { add = market_goods_production } } } }
+	set_global_variable = { name = te_pa_wp_radios value = { value = 0 every_market = { mg:radios ?= { add = market_goods_production } } } }
+	set_global_variable = { name = te_pa_wp_robotics value = { value = 0 every_market = { mg:robotics ?= { add = market_goods_production } } } }
+	set_global_variable = { name = te_pa_wp_rubber value = { value = 0 every_market = { mg:rubber ?= { add = market_goods_production } } } }
+	set_global_variable = { name = te_pa_wp_silk value = { value = 0 every_market = { mg:silk ?= { add = market_goods_production } } } }
+	set_global_variable = { name = te_pa_wp_small_arms value = { value = 0 every_market = { mg:small_arms ?= { add = market_goods_production } } } }
+	set_global_variable = { name = te_pa_wp_steel value = { value = 0 every_market = { mg:steel ?= { add = market_goods_production } } } }
+	set_global_variable = { name = te_pa_wp_sugar value = { value = 0 every_market = { mg:sugar ?= { add = market_goods_production } } } }
+	set_global_variable = { name = te_pa_wp_sulfur value = { value = 0 every_market = { mg:sulfur ?= { add = market_goods_production } } } }
+	set_global_variable = { name = te_pa_wp_tea value = { value = 0 every_market = { mg:tea ?= { add = market_goods_production } } } }
+	set_global_variable = { name = te_pa_wp_telephones value = { value = 0 every_market = { mg:telephones ?= { add = market_goods_production } } } }
+	set_global_variable = { name = te_pa_wp_tobacco value = { value = 0 every_market = { mg:tobacco ?= { add = market_goods_production } } } }
+	set_global_variable = { name = te_pa_wp_tools value = { value = 0 every_market = { mg:tools ?= { add = market_goods_production } } } }
+	set_global_variable = { name = te_pa_wp_tourism value = { value = 0 every_market = { mg:tourism ?= { add = market_goods_production } } } }
+	set_global_variable = { name = te_pa_wp_wine value = { value = 0 every_market = { mg:wine ?= { add = market_goods_production } } } }
+	set_global_variable = { name = te_pa_wp_wood value = { value = 0 every_market = { mg:wood ?= { add = market_goods_production } } } }
 }
 
 # The trust and the foundation (spec §§ 5.5, 6.1; te_pa_trust_effects.txt calls these). A firm type's modifiers
