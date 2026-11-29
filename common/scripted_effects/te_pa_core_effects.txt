@@ -36,7 +36,9 @@
 # while a war it is in runs on stays in the game with no market and no capital, or a capital that is the state it
 # lost (docs/vanilla/vanilla_known_bugs.md; scripting_best_practices.md § "Guard Scope References in Triggers"):
 # nothing here runs for it, so its firms take no turn and no quarter step, and the counters (the turns', the
-# quarter's, a move's) wait where they are until it holds a state again. test_private_actors.py pins the guard.
+# quarter's, a move's) wait where they are until it holds a state again. Its firms' concessions abroad, which their
+# quarter no longer writes, decay after six months as any unwritten slot does (te_pa_cn_stale, the host's pulse).
+# test_private_actors.py pins the guard.
 te_pa_monthly = {
 	if = {
 		limit = { te_pa_on = no }
