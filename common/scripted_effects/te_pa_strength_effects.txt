@@ -24,7 +24,8 @@
 #   te_pa_short_of_funds  1: at this turn some move open to it but for money was not affordable (te_pa_note_short)
 #   te_pa_cn_upk_sum  its concessions' upkeep this quarter (their steps, for the reserve)
 #   te_pa_st_bought_q  1 when it bought a point in Funds this quarter (the strength_bought self-check)
-# On a concession's state, slot N: te_pa_c<N>_ceil, _price, _upk, _st, the same four.
+# On a concession's state, slot N: te_pa_c<N>_ceil, _price, _upk, _st, the same four; its _st also reads 3, no legal
+#   basis this quarter (second pass § 6.5: no upkeep, no points, the unpaid rate's decay).
 # The row copies them (te_pa_row_sync; the Abroad row te_pa_ab_*): a secret cartel's or regulator's as 0.
 
 # ---------------------------------------------------------------------------
@@ -305,36 +306,47 @@ te_pa_strength_rollover = {
 # 0 where retrenchment cut it; what it spent counts in a rivalry, te_pa_cn_w_spent), unpaid its decay
 # (te_pa_cn_decay_quarter), above its ceiling worn down toward it, then its points (te_pa_cn_strength_buy) and the next
 # point's price, each onto the slot (te_pa_c<N>_ceil, _upk, _st, _price). The firm sums its concessions' upkeep for its
-# reserve (te_pa_cn_upk_sum).
+# reserve (te_pa_cn_upk_sum). Second pass § 6.5, "When the basis ends": a concession with no legal basis this quarter
+# (te_pa_cn_basis_read, before this step; a first-version slot without one included) is not deleted, but it is billed
+# no upkeep (plan P7: it decays anyway, and upkeep would buy nothing), loses points at the unpaid rate, buys none, and
+# reads te_pa_c<N>_st 3; its Trouble carries te_pa_cn_t_no_basis.
 te_pa_cn_strength_step = {
 	set_variable = { name = te_pa_c$N$_ceil value = te_pa_cn_ceiling_value }
 	set_variable = { name = te_pa_st_s value = te_pa_v_cn_w_str }
-	set_variable = { name = te_pa_c$N$_upk value = te_pa_cn_upkeep_value }
 	set_variable = { name = te_pa_c$N$_st value = 0 }
-	set_variable = { name = te_pa_st_amt value = var:te_pa_c$N$_upk }
-	scope:te_pa_cn_firm = {
-		set_variable = { name = te_pa_st_amt value = scope:te_pa_cn_state.var:te_pa_st_amt }
-		if = {
-			limit = { NOT = { has_variable = te_pa_cn_upk_sum } }
-			set_variable = { name = te_pa_cn_upk_sum value = 0 }
-		}
-		change_variable = { name = te_pa_cn_upk_sum add = te_pa_v_st_amt }
-		# Second pass: a concession kept quietly pays as a secret spend.
-		if = {
-			limit = { scope:te_pa_cn_state = { te_pa_cn_is_quiet = { N = $N$ } } }
-			te_pa_spend_funds = { AMOUNT = te_pa_v_st_amt USE = secret }
-		}
-		else = {
-			te_pa_spend_funds = { AMOUNT = te_pa_v_st_amt USE = upkeep }
-		}
-	}
 	if = {
-		limit = { scope:te_pa_cn_firm = { var:te_pa_spent ?= 1 } }
-		set_variable = { name = te_pa_cn_w_spent value = { value = te_pa_v_cn_w_spent add = scope:te_pa_cn_firm.var:te_pa_spend_amt } }
+		limit = { var:te_pa_cn_w_basis ?= 0 }
+		set_variable = { name = te_pa_c$N$_upk value = 0 }
+		set_variable = { name = te_pa_cn_w_str value = te_pa_cn_str_after_decay }
+		set_variable = { name = te_pa_c$N$_st value = 3 }
 	}
 	else = {
-		set_variable = { name = te_pa_cn_w_str value = te_pa_cn_str_after_decay }
-		set_variable = { name = te_pa_c$N$_st value = 1 }
+		set_variable = { name = te_pa_c$N$_upk value = te_pa_cn_upkeep_value }
+		set_variable = { name = te_pa_st_amt value = var:te_pa_c$N$_upk }
+		scope:te_pa_cn_firm = {
+			set_variable = { name = te_pa_st_amt value = scope:te_pa_cn_state.var:te_pa_st_amt }
+			if = {
+				limit = { NOT = { has_variable = te_pa_cn_upk_sum } }
+				set_variable = { name = te_pa_cn_upk_sum value = 0 }
+			}
+			change_variable = { name = te_pa_cn_upk_sum add = te_pa_v_st_amt }
+			# Second pass: a concession kept quietly pays as a secret spend.
+			if = {
+				limit = { scope:te_pa_cn_state = { te_pa_cn_is_quiet = { N = $N$ } } }
+				te_pa_spend_funds = { AMOUNT = te_pa_v_st_amt USE = secret }
+			}
+			else = {
+				te_pa_spend_funds = { AMOUNT = te_pa_v_st_amt USE = upkeep }
+			}
+		}
+		if = {
+			limit = { scope:te_pa_cn_firm = { var:te_pa_spent ?= 1 } }
+			set_variable = { name = te_pa_cn_w_spent value = { value = te_pa_v_cn_w_spent add = scope:te_pa_cn_firm.var:te_pa_spend_amt } }
+		}
+		else = {
+			set_variable = { name = te_pa_cn_w_str value = te_pa_cn_str_after_decay }
+			set_variable = { name = te_pa_c$N$_st value = 1 }
+		}
 	}
 	set_variable = { name = te_pa_st_s value = te_pa_v_cn_w_str }
 	set_variable = { name = te_pa_st_ceil value = var:te_pa_c$N$_ceil }
@@ -346,7 +358,10 @@ te_pa_cn_strength_step = {
 			set_variable = { name = te_pa_c$N$_st value = 2 }
 		}
 	}
-	te_pa_cn_strength_buy = { N = $N$ }
+	if = {
+		limit = { NOT = { var:te_pa_cn_w_basis ?= 0 } }
+		te_pa_cn_strength_buy = { N = $N$ }
+	}
 	set_variable = { name = te_pa_st_s value = te_pa_v_cn_w_str }
 	set_variable = { name = te_pa_c$N$_price value = te_pa_cn_price_value }
 	te_pa_drop = { VAR = te_pa_st_s }

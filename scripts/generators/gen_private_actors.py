@@ -40,7 +40,10 @@ hand-set table in ``private_actors_config.py`` (§ 8.1's law table, the sector f
   readings (company scope): ``te_pa_gen_own_levels`` (the levels its headquarters owns of its building types,
   ``num_building_assets_of_type``), ``te_pa_gen_mkt_levels`` (those types' levels in every country of its home
   market), and, by its main output, ``te_pa_gen_world_share``, ``te_pa_gen_export_adv``, ``te_pa_gen_imp_share`` and
-  ``te_pa_gen_reach_local`` (1 for an output that cannot be traded, ``Plan.local_outputs``).
+  ``te_pa_gen_reach_local`` (1 for an output that cannot be traded, ``Plan.local_outputs``); and the concession's
+  readings (state scope, the Concessions track's C2): ``te_pa_gen_cn_owned_levels`` (the levels the home's investors
+  own of the firm type's plain building types in the state, the site's tier and real-investment privilege) and
+  ``te_pa_gen_cn_came_levels`` (the state's levels of the building the concession came for, its flat privilege).
 * ``common/customizable_localization/te_pa_gen_custom_loc.txt``: a good's or a law's name from its index, read
   from a script container (``NAME_LOCS``).
 * The trust and the foundation (plan Task 4; spec §§ 5.5, 6.1): one modifier a firm type each, since a modifier
@@ -1277,6 +1280,54 @@ def render_power_values(plan: Plan) -> str:
         local.append(f"\t{keyword} = {{ limit = {{ var:te_pa_g_out_good ?= {plan.good_index(g)} }} value = 1 }}  # {g}")
     local.append("}")
     return POWER_VALUES_PREAMBLE + "\n".join(_block(part) for part in (own, mkt, world, adv, imports, local))
+
+
+CONCESSION_VALUES_PREAMBLE = """\
+# Concessions abroad (second pass § 6.5; the Concessions track's C2). State scope, scope:te_pa_cn_firm the firm and
+# scope:te_pa_home its home saved: the search's candidate, or the concession's quarter with its slot loaded.
+#   te_pa_gen_cn_owned_levels  the levels the home country's investors own of the firm type's building types that are
+#                              not a flagship (Sector.plain) in the state ("levels_owned_by_country", in each
+#                              building): te_pa_cn_site_tier's second tier, and the privilege where a basis licenses
+#                              real investment
+#   te_pa_gen_cn_came_levels   the state's levels of the building type the concession came for (te_pa_cn_w_came: 2
+#                              its input's main maker, Plan.input_maker, for Cheaper Inputs; 1 or unset its main
+#                              building type, Sector.expand's first, for Dominance): the flat privilege
+# 0 for a firm of a type with no sector.
+"""
+
+
+def render_concession_values(plan: Plan) -> str:
+    owned = ["te_pa_gen_cn_owned_levels = {", "\tvalue = 0"]
+    came = ["te_pa_gen_cn_came_levels = {", "\tvalue = 0"]
+    for position, s in enumerate(plan.sectors):
+        keyword = "if" if position == 0 else "else_if"
+        limit = [f"\t{keyword} = {{",
+                 f"\t\tlimit = {{ scope:te_pa_cn_firm = {{ is_company_type = company_type:{s.company} }} }}"]
+        if len(s.plain) == 1:
+            which = [f"\t\t\tlimit = {{ is_building_type = {s.plain[0]} }}"]
+        else:
+            which = ["\t\t\tlimit = {", "\t\t\t\tOR = {", *(f"\t\t\t\t\tis_building_type = {b}" for b in s.plain),
+                     "\t\t\t\t}", "\t\t\t}"]
+        owned += [*limit, "\t\tevery_scope_building = {", *which,
+                  "\t\t\tadd = \"levels_owned_by_country(scope:te_pa_home)\"", "\t\t}", "\t}"]
+        came += [
+            *limit,
+            "\t\tif = {",
+            "\t\t\tlimit = { var:te_pa_cn_w_came ?= 2 }",
+            "\t\t\tevery_scope_building = {",
+            f"\t\t\t\tlimit = {{ is_building_type = {plan.input_maker(s)} }}",
+            "\t\t\t\tadd = level",
+            "\t\t\t}",
+            "\t\t}",
+            "\t\telse = {",
+            "\t\t\tevery_scope_building = {",
+            f"\t\t\t\tlimit = {{ is_building_type = {s.expand[0]} }}",
+            "\t\t\t\tadd = level",
+            "\t\t\t}",
+            "\t\t}",
+            "\t}",
+        ]
+    return CONCESSION_VALUES_PREAMBLE + _block(owned + ["}"]) + "\n" + _block(came + ["}"])
 
 
 def render_seat_pick(plan: Plan, name: str = "te_pa_gen_seat_pick", save_as: str = "te_pa_seat_pick",
@@ -2651,6 +2702,7 @@ def render_values(plan: Plan) -> str:
     parts.append(render_temperament(plan))
     parts.append(render_seat_values(plan))
     parts.append(render_power_values(plan))
+    parts.append(render_concession_values(plan))
     parts.append(render_trust_values(plan))
     parts.append(render_town_reads(plan)[1])
     parts.append(render_politics_values(plan))

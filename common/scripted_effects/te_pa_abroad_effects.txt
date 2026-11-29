@@ -27,6 +27,9 @@
 #                         te_pa_cn_basis_code, 0 none to 6 the frontier (te_pa_abroad_triggers.txt lists them); written
 #                         when it opens and read again every quarter before its strength step (te_pa_cn_basis_read);
 #                         unset on a slot made by the first version until its first quarter
+#   te_pa_c<N>_came       what it came for (the Concessions track, C2): 1 its firm's main building type (Dominance), 2
+#                         its input's maker (Cheaper Inputs), as the search looked for it; unset (a slot the first
+#                         version made) reads 1 (te_pa_gen_cn_came_levels)
 # On the state, for the state pulse: te_pa_st_cn_mult1, _mult2 (each slot's modifier multiplier). The global list
 # te_pa_concession_states indexes every state with a slot (rebuilt from the states when missing: te_pa_cn_index_check;
 # cleared by the teardown). A quarter loads a slot into the state's work variables (te_pa_cn_w_*, te_pa_cn_load) and
@@ -39,6 +42,10 @@
 #   strongest), te_pa_cn_press (Security of Its Assets Abroad's pressure), te_pa_cn_worst (the state of the most
 #   troubled), te_pa_cn_worst_n (its slot), te_pa_cn_worst_trouble, te_pa_cn_rivals (rivalries) and the list
 #   te_pa_cn_rival_firms (te_pa_rival_firm reads it), te_pa_cn_again (no new look before this month).
+#   Its ask (second pass § 6.5, the Concessions track's C2; the petition for investment rights reads it): te_pa_cn_ask
+#   the state, te_pa_cn_ask_host its owner then, the best site its last search found with no legal basis, kept only
+#   when it ranked above the best site with one (or there was none); dropped by a search that found none such.
+# On a state, for one search's walk only: te_pa_cn_rhq_of (the firm with a regional headquarters there).
 # On a host country, its expulsion (§ 7.3), a countdown of its own: te_pa_ex_state, te_pa_ex_n, te_pa_ex_months,
 #   te_pa_ex_firm, te_pa_ex_home, te_pa_ex_why, te_pa_ex_again (the year's gap). The Abroad section's rows: the
 #   country lists te_pa_ab_here and te_pa_ab_out (containers, rebuilt each quarter: te_pa_ab_refresh).
@@ -59,18 +66,40 @@
 # The turn: opening a concession (§ 7.1), te_pa_act's opportunistic check
 # ---------------------------------------------------------------------------
 
-# Company scope, the turn (scope:te_pa_firm, scope:te_pa_home). It looks once (te_pa_cn_again), finds the cheapest site
-# its type's search reaches (te_pa_gen_cn_search: the regions where its home holds an interest, and the states
-# bordering its home; a state of another country that makes its input under Cheaper Inputs, or holds its main building
-# type under Dominance, or any state of a decentralized nation), and opens there if it has the cost with funds to
-# spare. The cost goes through te_pa_spend_funds, by § 7.1's soft caps (te_pa_cn_site_factor).
+# Company scope, the turn (scope:te_pa_firm, scope:te_pa_home). It looks once (te_pa_cn_again), finds the best site its
+# type's search reaches (te_pa_gen_cn_search: the regions where its home holds an interest, the states bordering its
+# home and those of its own regional headquarters; a state of another country that makes its input under Cheaper
+# Inputs, or holds its main building type under Dominance, or any state of a decentralized nation; second pass § 6.5:
+# one with a legal basis, by te_pa_cn_site_order's preference, then the cheapest), and opens there if it has the cost
+# with funds to spare. The cost goes through te_pa_spend_funds, by § 7.1's soft caps (te_pa_cn_site_factor). The best
+# site with no basis is kept as its ask.
 te_pa_do_open_concession = {
 	save_scope_as = te_pa_cn_firm
 	set_variable = { name = te_pa_cn_again value = te_pa_cn_again_until }
 	clear_saved_scope = te_pa_cn_pick
 	set_variable = { name = te_pa_cn_best value = 0 }
+	clear_saved_scope = te_pa_cn_ask_pick
+	set_variable = { name = te_pa_cn_ask_best value = 0 }
 	te_pa_gen_cn_search = yes
+	# Second pass § 6.5: its ask, the best site with no legal basis, kept only where it ranks above the best site with
+	# one or there is none (plan P9); the firm still opens where it can.
+	if = {
+		limit = {
+			exists = scope:te_pa_cn_ask_pick
+			OR = {
+				NOT = { exists = scope:te_pa_cn_pick }
+				var:te_pa_cn_ask_best > var:te_pa_cn_best
+			}
+		}
+		set_variable = { name = te_pa_cn_ask value = scope:te_pa_cn_ask_pick }
+		set_variable = { name = te_pa_cn_ask_host value = scope:te_pa_cn_ask_pick.owner }
+	}
+	else = {
+		te_pa_drop = { VAR = te_pa_cn_ask }
+		te_pa_drop = { VAR = te_pa_cn_ask_host }
+	}
 	remove_variable = te_pa_cn_best
+	remove_variable = te_pa_cn_ask_best
 	if = {
 		limit = {
 			exists = scope:te_pa_cn_pick
@@ -88,10 +117,18 @@ te_pa_do_open_concession = {
 
 # Company scope (scope:te_pa_home, scope:te_pa_cn_firm), from the generated search with its type's building types.
 # Every candidate the bounded walk reaches is weighed (te_pa_cn_site_weigh: a legal basis there, a host not closed) and
-# priced (te_pa_cn_site_try); the cheapest is scope:te_pa_cn_pick. The walk: the strategic regions where the home holds
-# an interest marker, and the states bordering the home, a few hundred states at most for a great power, once a year
-# for a firm with room, funds and the goal.
+# ranked (te_pa_cn_site_try, by te_pa_cn_site_order); the best is scope:te_pa_cn_pick, and the best with no basis
+# scope:te_pa_cn_ask_pick. The walk: the strategic regions where the home holds an interest marker, and the states
+# bordering the home, a few hundred states at most for a great power, once a year for a firm with room, funds and the
+# goal; then the states of the firm's own regional headquarters (a few, wherever they are). Second pass § 6.5, "The
+# site": those states are marked for the walk first (te_pa_cn_site_tier ranks them first), and the last walk takes the
+# marks off.
 te_pa_cn_search_sites = {
+	scope:te_pa_cn_firm = {
+		every_scope_regional_hqs = {
+			state ?= { set_variable = { name = te_pa_cn_rhq_of value = scope:te_pa_cn_firm } }
+		}
+	}
 	scope:te_pa_home = {
 		every_scope_held_interest_marker = {
 			region ?= {
@@ -112,12 +149,30 @@ te_pa_cn_search_sites = {
 			te_pa_cn_site_weigh = yes
 		}
 	}
+	# Its own regional headquarters' states, candidates wherever they are (once each: the mark is on while it is
+	# weighed), then the marks go.
+	scope:te_pa_cn_firm = {
+		every_scope_regional_hqs = {
+			state ?= {
+				if = {
+					limit = {
+						has_variable = te_pa_cn_rhq_of
+						te_pa_cn_site_ok = yes
+						te_pa_cn_site_has = { MAIN = $MAIN$ IN = $IN$ }
+					}
+					te_pa_cn_site_weigh = yes
+				}
+				te_pa_drop = { VAR = te_pa_cn_rhq_of }
+			}
+		}
+	}
 }
 
 # State scope, a candidate the walk's limit passed (scope:te_pa_home, scope:te_pa_cn_firm). Second pass § 6.5: a firm
 # opens only where its home holds a legal basis (te_pa_cn_basis_write), and never in a host closed to it, whatever the
-# basis (te_pa_cn_host_closed: the opening of a new concession under any basis). The basis is the state's for this
-# candidate alone, removed here.
+# basis (te_pa_cn_host_closed: the opening of a new concession under any basis). A candidate with no basis whose host
+# could grant one (te_pa_cn_ask_ok) is ranked for the firm's ask instead (te_pa_cn_ask_try). The basis is the state's
+# for this candidate alone, removed here.
 te_pa_cn_site_weigh = {
 	te_pa_cn_basis_write = yes
 	if = {
@@ -127,16 +182,36 @@ te_pa_cn_site_weigh = {
 		}
 		te_pa_cn_site_try = yes
 	}
+	else_if = {
+		limit = {
+			var:te_pa_cn_basis_now ?= 0
+			te_pa_cn_ask_ok = yes
+		}
+		te_pa_cn_ask_try = yes
+	}
 	remove_variable = te_pa_cn_basis_now
 }
 
-# State scope, a candidate. It becomes the pick when it is cheaper than the best so far (te_pa_cn_best on the firm).
+# State scope, a candidate with a basis. It becomes the pick when it ranks above the best so far (te_pa_cn_site_order:
+# its tier, then the cheapest; te_pa_cn_best on the firm).
 te_pa_cn_site_try = {
 	set_variable = { name = te_pa_cn_try value = te_pa_cn_site_order }
 	if = {
 		limit = { var:te_pa_cn_try > scope:te_pa_cn_firm.var:te_pa_cn_best }
 		save_scope_as = te_pa_cn_pick
 		scope:te_pa_cn_firm = { set_variable = { name = te_pa_cn_best value = scope:te_pa_cn_pick.var:te_pa_cn_try } }
+	}
+	remove_variable = te_pa_cn_try
+}
+
+# State scope, a candidate with no basis whose host could grant one, ranked as a site is: the firm's ask when it ranks
+# above the best so far (te_pa_cn_ask_best on the firm, the state scope:te_pa_cn_ask_pick).
+te_pa_cn_ask_try = {
+	set_variable = { name = te_pa_cn_try value = te_pa_cn_site_order }
+	if = {
+		limit = { var:te_pa_cn_try > scope:te_pa_cn_firm.var:te_pa_cn_ask_best }
+		save_scope_as = te_pa_cn_ask_pick
+		scope:te_pa_cn_firm = { set_variable = { name = te_pa_cn_ask_best value = scope:te_pa_cn_ask_pick.var:te_pa_cn_try } }
 	}
 	remove_variable = te_pa_cn_try
 }
@@ -197,8 +272,9 @@ te_pa_cn_open = {
 
 # State scope. Slot N's record, new (§ 7.1: strength from te_pa_cn_start; its home its protector; Standing with the host
 # from 50; what it cost counts as spent on it, for a rivalry; second pass § 6.5: the legal basis te_pa_cn_open read
-# there), from a clean slot: no mark of an earlier concession there (a bribe's or hired men's month, an expulsion, a
-# pledge) carries over. Probe 3's check arms on the first.
+# there, and what it came for, its input's maker under Cheaper Inputs, else its main building type), from a clean slot:
+# no mark of an earlier concession there (a bribe's or hired men's month, an expulsion, a pledge) carries over. Probe
+# 3's check arms on the first.
 te_pa_cn_write_new = {
 	te_pa_cn_slot_drop = { N = $N$ }
 	set_variable = { name = te_pa_c$N$_firm value = scope:te_pa_cn_firm }
@@ -219,6 +295,11 @@ te_pa_cn_write_new = {
 	if = {
 		limit = { has_variable = te_pa_cn_basis_now }
 		set_variable = { name = te_pa_c$N$_basis value = var:te_pa_cn_basis_now }
+	}
+	set_variable = { name = te_pa_c$N$_came value = 1 }
+	if = {
+		limit = { scope:te_pa_cn_firm = { var:te_pa_goal ?= 1 } }
+		set_variable = { name = te_pa_c$N$_came value = 2 }
 	}
 	te_pa_debug_shc_arm = { N = $N$ }
 }
@@ -706,6 +787,7 @@ te_pa_cn_load = {
 	te_pa_cn_w_copy = { FROM = te_pa_c$N$_protector TO = te_pa_cn_w_prot }
 	# The Concessions track (second pass § 6.5).
 	te_pa_cn_w_copy = { FROM = te_pa_c$N$_basis TO = te_pa_cn_w_basis }
+	te_pa_cn_w_copy = { FROM = te_pa_c$N$_came TO = te_pa_cn_w_came }
 }
 
 te_pa_cn_save = {
@@ -718,6 +800,7 @@ te_pa_cn_save = {
 	te_pa_cn_w_copy = { FROM = te_pa_cn_w_unpaid TO = te_pa_c$N$_unpaid }
 	te_pa_cn_w_copy = { FROM = te_pa_cn_w_rival TO = te_pa_c$N$_rival }
 	te_pa_cn_w_copy = { FROM = te_pa_cn_w_basis TO = te_pa_c$N$_basis }
+	te_pa_cn_w_copy = { FROM = te_pa_cn_w_came TO = te_pa_c$N$_came }
 }
 
 te_pa_cn_unload = {
@@ -739,6 +822,7 @@ te_pa_cn_unload = {
 	te_pa_drop = { VAR = te_pa_cn_w_flag }
 	te_pa_drop = { VAR = te_pa_cn_w_prot }
 	te_pa_drop = { VAR = te_pa_cn_w_basis }
+	te_pa_drop = { VAR = te_pa_cn_w_came }
 }
 
 te_pa_cn_w_copy = {
@@ -821,8 +905,13 @@ te_pa_cn_tally = {
 			limit = { NOT = { scope:te_pa_cn_tally_state = { var:te_pa_c$N$_flag ?= 1 } } }
 			change_variable = { name = te_pa_cn_yield add = scope:te_pa_cn_tally_state.var:te_pa_cn_tally_yield }
 		}
+		# Second pass § 6.5: one with no legal basis pays no upkeep (te_pa_cn_strength_step), so retrenchment has
+		# nothing there to cut.
 		if = {
-			limit = { NOT = { scope:te_pa_cn_tally_state = { var:te_pa_c$N$_unpaid ?= 1 } } }
+			limit = {
+				NOT = { scope:te_pa_cn_tally_state = { var:te_pa_c$N$_unpaid ?= 1 } }
+				NOT = { scope:te_pa_cn_tally_state = { var:te_pa_c$N$_basis ?= 0 } }
+			}
 			change_variable = { name = te_pa_cn_paid_n add = 1 }
 		}
 		if = {
@@ -1310,6 +1399,7 @@ te_pa_cn_slot_drop = {
 	te_pa_drop = { VAR = te_pa_c$N$_inq }
 	# The Concessions track's (second pass § 6.5)
 	te_pa_drop = { VAR = te_pa_c$N$_basis }
+	te_pa_drop = { VAR = te_pa_c$N$_came }
 	te_pa_drop = { VAR = te_pa_st_cn_mult$N$ }
 }
 
@@ -1897,12 +1987,14 @@ te_pa_cn_cut_weakest = {
 	remove_variable = te_pa_cn_best
 }
 
-# State scope. Slot N, the firm's and still paid, becomes the weakest so far.
+# State scope. Slot N, the firm's and still paid, becomes the weakest so far. One with no legal basis pays no upkeep
+# (second pass § 6.5), so it is not the one to cut; a first-version slot not yet read still pays.
 te_pa_cn_weak_try = {
 	if = {
 		limit = {
 			te_pa_cn_slot_of = { N = $N$ }
 			NOT = { var:te_pa_c$N$_unpaid ?= 1 }
+			NOT = { var:te_pa_c$N$_basis ?= 0 }
 			var:te_pa_c$N$_str < scope:te_pa_cn_firm.var:te_pa_cn_best
 		}
 		if = {
@@ -2054,6 +2146,8 @@ te_pa_abroad_clear = {
 	}
 	te_pa_cn_drop_firm = yes
 	te_pa_drop = { VAR = te_pa_cn_again }
+	te_pa_drop = { VAR = te_pa_cn_ask }
+	te_pa_drop = { VAR = te_pa_cn_ask_host }
 }
 
 # ---------------------------------------------------------------------------

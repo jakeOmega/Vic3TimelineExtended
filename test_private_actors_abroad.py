@@ -151,7 +151,8 @@ class OpeningTest(unittest.TestCase):
         cost = block(text(VALUES), "te_pa_cn_open_cost_value")
         self.assertIn("value = te_pa_cn_open_base", cost)
         self.assertIn("scope:te_pa_cn_pick = { multiply = te_pa_cn_site_factor }", cost)
-        # the search takes the cheapest site it reaches
+        # the search takes the cheapest site it reaches within a tier (second pass § 6.5's preference ranks the tiers
+        # first: test_private_actors_site.py)
         self.assertIn("divide = te_pa_cn_site_factor", block(text(VALUES), "te_pa_cn_site_order"))
 
     def test_the_cost_is_spent_through_the_one_spender(self):
@@ -193,8 +194,10 @@ class OpeningTest(unittest.TestCase):
         self.assertIn("every_scope_held_interest_marker", body)
         self.assertIn("every_neighbouring_state", body)
         self.assertNotRegex(body, r"\bevery_(state|country)\b")
-        # second pass § 6.5: every candidate either walk reaches is weighed by its legal basis before it is priced
-        self.assertEqual(body.count("te_pa_cn_site_weigh = yes"), 2)
+        # second pass § 6.5: every candidate a walk reaches is weighed by its legal basis before it is priced: the home's
+        # two walks, and the firm's own regional headquarters (a few states; their marks rank the site, Task C2)
+        self.assertEqual(body.count("te_pa_cn_site_weigh = yes"), 3)
+        self.assertEqual(len(re.findall(r"scope:te_pa_cn_firm = \{\s*every_scope_regional_hqs = \{", body)), 2)
         self.assertNotIn("te_pa_cn_site_try", body)
         self.assertIn("te_pa_cn_site_try = yes", block(text(EFFECTS), "te_pa_cn_site_weigh"))
         generated = block(text(gen.EFFECTS_OUT), "te_pa_gen_cn_search")

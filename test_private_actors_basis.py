@@ -52,7 +52,7 @@ BASES = {
 }
 # The fields a concession's slot carries that this track adds: each is loaded, saved, unloaded and dropped with the
 # slot (C2 adds `came`, C3 `pw` and `tw`).
-FIELDS = ["basis"]
+FIELDS = ["basis", "came"]
 
 
 def text(rel) -> str:
@@ -357,9 +357,10 @@ class SearchAndQuarterTest(unittest.TestCase):
 
     def test_no_site_without_a_basis(self):
         search = block(self.text, "te_pa_cn_search_sites")
-        # both walks weigh their candidates; none is tried directly
+        # every walk weighs its candidates (the home's two, and C2's of the firm's own regional headquarters); none
+        # is tried directly
         self.assertNotIn("te_pa_cn_site_try", search)
-        self.assertEqual(search.count("te_pa_cn_site_weigh = yes"), 2)
+        self.assertEqual(search.count("te_pa_cn_site_weigh = yes"), 3)
         self.assertEqual(callers(self.all_effects, "te_pa_cn_site_try"), {"te_pa_cn_site_weigh"})
         self.assertEqual(callers(self.all_effects, "te_pa_cn_site_weigh"), {"te_pa_cn_search_sites"})
         weigh = block(self.text, "te_pa_cn_site_weigh")
@@ -414,8 +415,10 @@ class SearchAndQuarterTest(unittest.TestCase):
         copy = block(self.text, "te_pa_cn_w_copy")
         self.assertIn("limit = { has_variable = $FROM$ }", copy)
         self.assertRegex(copy, r"else = \{\s*te_pa_drop = \{ VAR = \$TO\$ \}")
-        # the header lists the field
-        self.assertIn("te_pa_c<N>_basis", self.text[:self.text.index("te_pa_do_open_concession = {")])
+        # the header lists each field
+        header = self.text[:self.text.index("te_pa_do_open_concession = {")]
+        for field in FIELDS:
+            self.assertIn(f"te_pa_c<N>_{field}", header)
 
 
 class CeilingTest(unittest.TestCase):

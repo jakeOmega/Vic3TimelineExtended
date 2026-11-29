@@ -142,10 +142,32 @@ te_pa_cn_again_until = {
 	add = te_pa_cn_again_months
 }
 
-# State scope, a candidate site: the search's order, the cheapest first (the soft caps' product, inverted).
+# State scope, a candidate site (scope:te_pa_home, scope:te_pa_cn_firm): the search's order, the larger first. Its tier
+# first (second pass § 6.5, "The site": te_pa_cn_site_tier), then within a tier the cheapest (the soft caps' product,
+# inverted: 100 / the factor, 12.5 to 400 between every halving and every doubling, so a tier's step of 1000 keeps the
+# dearest site of a tier above the cheapest of the tier below).
 te_pa_cn_site_order = {
-	value = 100
-	divide = te_pa_cn_site_factor
+	value = te_pa_cn_site_tier
+	multiply = te_pa_cn_tier_step
+	add = { value = 100 divide = te_pa_cn_site_factor }
+}
+te_pa_cn_tier_step = 1000
+
+# State scope, a candidate site (scope:te_pa_home, scope:te_pa_cn_firm). Second pass § 6.5: a firm prefers a state where
+# it has a regional headquarters (3: te_pa_cn_search_sites marks their states for the walk), then one where its home's
+# investors own levels of its building types (2: te_pa_gen_cn_owned_levels), then one that answers its goal as before
+# (1: every candidate does, by the search's limit). A headquarters' read only loses a preference if it is wrong (plan
+# P10: no self-check; play-test 203).
+te_pa_cn_site_tier = {
+	value = 1
+	if = {
+		limit = { var:te_pa_cn_rhq_of ?= scope:te_pa_cn_firm }
+		value = 3
+	}
+	else_if = {
+		limit = { te_pa_gen_cn_owned_levels > 0 }
+		value = 2
+	}
 }
 
 # Company scope, scope:te_pa_cn_pick the site found (te_pa_cn_search_sites). What opening it costs: the base times the
@@ -418,6 +440,8 @@ te_pa_cn_t_native = 15
 te_pa_cn_t_nat = 30
 # A declared expulsion hangs over it.
 te_pa_cn_t_expel = 20
+# It stands on no legal basis (second pass § 6.5, "When the basis ends": its firm petitions for protection).
+te_pa_cn_t_no_basis = 30
 # How long nationalization's trouble lasts (te_pa_cn_nat_until), in months, and in years for its tooltip.
 te_pa_cn_nat_months = 60
 te_pa_cn_nat_years = 5
@@ -447,6 +471,8 @@ te_pa_cn_trouble_value = {
 	if = { limit = { var:te_pa_cn_w_kind ?= 2 } add = te_pa_cn_t_native }
 	if = { limit = { te_pa_cn_w_open = { VAR = te_pa_cn_w_nat } } add = te_pa_cn_t_nat }
 	if = { limit = { te_pa_cn_expel_on = yes } add = te_pa_cn_t_expel }
+	# Second pass § 6.5: no legal basis this quarter (te_pa_cn_basis_read wrote it before the strength step).
+	if = { limit = { var:te_pa_cn_w_basis ?= 0 } add = te_pa_cn_t_no_basis }
 	if = { limit = { te_pa_cn_w_open = { VAR = te_pa_cn_w_bribe } } subtract = te_pa_cn_bribe_cut }
 	if = { limit = { te_pa_cn_w_open = { VAR = te_pa_cn_w_force } } subtract = te_pa_cn_force_cut }
 	# Task 10: the guarantee while its home's pledge holds (§ 7.4), and a year after its campaign money is exposed

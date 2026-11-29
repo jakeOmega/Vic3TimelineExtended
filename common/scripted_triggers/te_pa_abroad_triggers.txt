@@ -48,6 +48,14 @@ te_pa_cn_holds_firm = {
 	}
 }
 
+# Slot N stands on a legal basis (second pass § 6.5): the code its quarter read (te_pa_cn_basis_read), above 0. A slot
+# from the first version has none recorded until its first quarter, and reads as without one. What the basis licensed
+# goes with it: the Concessions track's privilege and draw read this.
+te_pa_cn_has_basis = {
+	has_variable = te_pa_c$N$_basis
+	var:te_pa_c$N$_basis > 0
+}
+
 # A slot is free (§ 7.1: at most two concessions a state).
 te_pa_cn_free_slot = {
 	OR = {
@@ -235,6 +243,17 @@ te_pa_cn_host_closed = {
 		te_pa_cn_trade_closed = yes
 		te_pa_private_ownership_ended = yes
 		has_diplomatic_pact = { who = $HOME$ type = embargo }
+	}
+}
+
+# State scope, a candidate with no legal basis (scope:te_pa_home). A host that could grant the firm's home one (second
+# pass § 6.5, "The petition for investment rights"; the Concessions track's C2): a country (plan P23: a decentralized
+# nation's only basis is the frontier, which stands on the home's own law and interest), and not closed to the home,
+# which forbids an opening under any basis. The search keeps the best such site as the firm's ask (te_pa_cn_ask).
+te_pa_cn_ask_ok = {
+	owner = {
+		NOT = { is_country_type = decentralized }
+		NOT = { te_pa_cn_host_closed = { HOME = scope:te_pa_home } }
 	}
 }
 
