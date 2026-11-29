@@ -398,8 +398,17 @@ class RowSecrecyTest(unittest.TestCase):
         self.assertNotIn("FROM = te_pa_inc_rent_y TO", sync)
         self.assertIn("var:te_pa_cartel_known ?= 1", values["te_pa_inc_rent_shown_value"])
         ret = values["te_pa_inc_ret_shown_value"]
-        for needed in ("value = te_pa_v_inc_ret_y", "add = te_pa_v_inc_rent_y", "subtract = te_pa_inc_rent_shown_value"):
+        for needed in ("value = te_pa_v_inc_ret_y", "add = te_pa_v_inc_rent_y", "subtract = te_pa_inc_rent_shown_value",
+                       "add = te_pa_v_inc_conc_y", "subtract = te_pa_inc_conc_shown_value"):
             self.assertIn(needed, ret)
+        # Likewise the concessions' share from a concession kept quietly (te_pa_inc_conc_hid, the firm's own).
+        self.assertIn("FROM = te_pa_inc_conc_shown TO = te_pa_r_inc_conc }", sync)
+        self.assertIn("te_pa_tally_move = { K = inc_conc_hid }", tally)
+        self.assertNotIn("te_pa_inc_conc_hid", sync)
+        self.assertIn("te_pa_v_cn_yield_shown", values["te_pa_ret_conc_hid_value"])
+        retain = block(CORE_EFFECTS, "te_pa_retain_quarter")
+        self.assertLess(retain.index("name = te_pa_conc_hid_q value = te_pa_ret_conc_hid_value"),
+                        retain.index("te_pa_income = { AMOUNT = te_pa_ret_conc_value SRC = conc }"))
         # The regulator's Connections never reach the row's spent while it is unknown: its capture, upkeep and points
         # go to the secret tally, and only a known regulator's to spent.
         self.assertIn("te_pa_conn_set = { TO = te_pa_conn_after_capture WHY = secret }", effects["te_pa_do_capture_reg"])

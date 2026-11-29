@@ -270,10 +270,19 @@ te_pa_inc_rent_shown_value = {
 	value = 0
 	if = { limit = { var:te_pa_cartel_known ?= 1 } value = te_pa_v_inc_rent_y }
 }
+# A concession kept quietly: its part of the concessions' share shows as retained earnings too.
+te_pa_v_inc_conc_y = { value = 0 if = { limit = { has_variable = te_pa_inc_conc_y } value = var:te_pa_inc_conc_y } }
+te_pa_v_inc_conc_hid_y = { value = 0 if = { limit = { has_variable = te_pa_inc_conc_hid_y } value = var:te_pa_inc_conc_hid_y } }
+te_pa_inc_conc_shown_value = {
+	value = te_pa_v_inc_conc_y
+	subtract = { value = te_pa_v_inc_conc_hid_y max = te_pa_v_inc_conc_y }
+}
 te_pa_inc_ret_shown_value = {
 	value = te_pa_v_inc_ret_y
 	add = te_pa_v_inc_rent_y
 	subtract = te_pa_inc_rent_shown_value
+	add = te_pa_v_inc_conc_y
+	subtract = te_pa_inc_conc_shown_value
 }
 
 te_pa_cartel_ceil_shown_value = { value = 0 if = { limit = { var:te_pa_cartel_known ?= 1 has_variable = te_pa_cartel_ceil } value = var:te_pa_cartel_ceil } }

@@ -609,8 +609,17 @@ te_pa_retain_quarter = {
 		}
 		te_pa_debug_retain_read = yes
 		te_pa_income = { AMOUNT = te_pa_ret_rent_value SRC = rent }
+		# The concessions' share from those kept quietly, for the row (te_pa_inc_conc_hid_acc, the firm's own), before
+		# the credits change what the values read.
+		set_variable = { name = te_pa_conc_hid_q value = te_pa_ret_conc_hid_value }
 		te_pa_income = { AMOUNT = te_pa_ret_conc_value SRC = conc }
 		te_pa_income = { AMOUNT = te_pa_ret_own_value SRC = ret }
+		if = {
+			limit = { NOT = { has_variable = te_pa_inc_conc_hid_acc } }
+			set_variable = { name = te_pa_inc_conc_hid_acc value = 0 }
+		}
+		change_variable = { name = te_pa_inc_conc_hid_acc add = var:te_pa_conc_hid_q }
+		remove_variable = te_pa_conc_hid_q
 	}
 }
 
@@ -640,6 +649,7 @@ te_pa_tally_year = {
 	# What the state doesn't know of (§ 4.6): Funds spent in secret and Connections spent on a secret regulator, the
 	# firm's own figures, copied to no row field.
 	te_pa_tally_move = { K = out_secret }
+	te_pa_tally_move = { K = inc_conc_hid }
 	te_pa_tally_move = { K = conn_secret }
 }
 
@@ -763,6 +773,7 @@ te_pa_row_sync = {
 	# retained earnings).
 	set_variable = { name = te_pa_inc_ret_shown value = te_pa_inc_ret_shown_value }
 	set_variable = { name = te_pa_inc_rent_shown value = te_pa_inc_rent_shown_value }
+	set_variable = { name = te_pa_inc_conc_shown value = te_pa_inc_conc_shown_value }
 	save_scope_as = te_pa_sync_firm
 	# Task 4b: its declared move as the row shows it (the country holds the move), its case's months left, and whether
 	# an inquiry is open.
@@ -822,7 +833,7 @@ te_pa_row_sync = {
 		# Second pass § 6.1: Funds income over its last turn-year by source, and spending by use (te_pa_tally_year).
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_inc_ret_shown TO = te_pa_r_inc_ret }
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_inc_rent_shown TO = te_pa_r_inc_rent }
-		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_inc_conc_y TO = te_pa_r_inc_conc }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_inc_conc_shown TO = te_pa_r_inc_conc }
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_inc_relief_y TO = te_pa_r_inc_relief }
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_inc_other_y TO = te_pa_r_inc_other }
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_out_points_y TO = te_pa_r_out_points }

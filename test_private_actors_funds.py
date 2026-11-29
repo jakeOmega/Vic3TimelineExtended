@@ -262,7 +262,7 @@ class TallyTest(unittest.TestCase):
         sync = code(block(CORE_EFFECTS, "te_pa_row_sync"))
         for src in SOURCES:
             # A secret cartel's rents show as retained earnings (test_private_actors_scales.py, the row's secrecy).
-            frm = f"te_pa_inc_{src}_shown" if src in ("ret", "rent") else f"te_pa_inc_{src}_y"
+            frm = f"te_pa_inc_{src}_shown" if src in ("ret", "rent", "conc") else f"te_pa_inc_{src}_y"
             self.assertIn(f"te_pa_copy_from = {{ FIRM = te_pa_sync_firm FROM = {frm} TO = te_pa_r_inc_{src} }}", sync)
         for use in USES:
             self.assertIn(f"te_pa_copy_from = {{ FIRM = te_pa_sync_firm FROM = te_pa_out_{use}_y TO = te_pa_r_out_{use} }}",

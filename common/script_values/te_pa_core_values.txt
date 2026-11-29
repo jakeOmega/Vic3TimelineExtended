@@ -472,6 +472,22 @@ te_pa_ret_rent_value = {
 	}
 	min = 0
 }
+# The part of the concessions' share that comes from concessions kept quietly (their yield over the whole yield,
+# te_pa_cn_yield_shown against te_pa_cn_yield): the row shows it as retained earnings (te_pa_inc_ret_shown_value), so
+# its page gives away no concession kept quietly; the firm's te_pa_inc_conc_y stays true.
+te_pa_ret_conc_hid_value = {
+	value = 0
+	if = {
+		limit = { te_pa_v_cn_yield > 0 }
+		value = te_pa_ret_conc_value
+		multiply = {
+			value = te_pa_v_cn_yield
+			subtract = { value = te_pa_v_cn_yield_shown max = te_pa_v_cn_yield }
+			divide = te_pa_v_cn_yield
+		}
+	}
+	min = 0
+}
 te_pa_ret_own_value = {
 	value = te_pa_v_ret_q
 	subtract = te_pa_ret_rent_value
