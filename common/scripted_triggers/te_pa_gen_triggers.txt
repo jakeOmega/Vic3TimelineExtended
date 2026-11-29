@@ -72,9 +72,10 @@ te_pa_gen_excluded_type = {
 
 # Scope: a country. It could move to the law: not in force, available on the country's law object
 # (law_is_available), its one unlocking technology held where it has one, and its can_enact met where it
-# has one (private_actors_config.CAN_ENACT_MIRROR). te_pa_gen_law_selfcheck checks the first reading. A trade
-# policy open only from a closed one (TRADE_POLICIES' only_from_closed: Mercantilism) also needs a closed
-# policy in force.
+# has one (private_actors_config.CAN_ENACT_MIRROR). te_pa_gen_law_selfcheck checks the first reading. Its
+# group's change_allowed_trigger where the group has one, read from the merged data (the trade policies':
+# no change under forced_market_opening, a lost Open Market war's five years). A trade policy open only
+# from a closed one (TRADE_POLICIES' only_from_closed: Mercantilism) also needs a closed policy in force.
 
 te_pa_gen_law_open_law_traditionalism = {
 	NOT = { has_law = law_type:law_traditionalism }
@@ -383,18 +384,21 @@ te_pa_gen_law_open_law_free_trade = {
 	NOT = { has_law = law_type:law_free_trade }
 	any_law = { type = law_type:law_free_trade law_is_available = yes }
 	has_technology_researched = international_trade
+	NOT = { has_modifier = forced_market_opening }
 }
 
 te_pa_gen_law_open_law_protectionism = {
 	NOT = { has_law = law_type:law_protectionism }
 	any_law = { type = law_type:law_protectionism law_is_available = yes }
 	has_technology_researched = stock_exchange
+	NOT = { has_modifier = forced_market_opening }
 }
 
 te_pa_gen_law_open_law_mercantilism = {
 	NOT = { has_law = law_type:law_mercantilism }
 	any_law = { type = law_type:law_mercantilism law_is_available = yes }
 	has_technology_researched = international_trade
+	NOT = { has_modifier = forced_market_opening }
 	OR = { has_law = law_type:law_isolationism has_law = law_type:law_canton_system has_law = law_type:law_sakoku }
 }
 

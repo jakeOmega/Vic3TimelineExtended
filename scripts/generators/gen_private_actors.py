@@ -277,6 +277,39 @@ def _has_key_deep(value, key: str) -> bool:
     return False
 
 
+_OPERATORS = ("=", "?=", "<", ">", "<=", ">=", "!=", "==")
+
+
+def _is_entry(value) -> bool:
+    """One parsed `operator value` pair (a key's single entry), not a list of a repeated key's entries."""
+    return isinstance(value, (tuple, list)) and len(value) == 2 and isinstance(value[0], str) \
+        and value[0] in _OPERATORS
+
+
+def _script(block) -> str:
+    """A parsed trigger block written back as one line of script: each key's entries in order, a repeated key's
+    in the order the parse kept them (the parse groups a repeated key's entries at its first place, which a
+    trigger's implicit AND does not mind). Raises on a shape it can't write."""
+    block = _unwrap(block)
+    if not isinstance(block, dict):
+        raise ValueError(f"not a trigger block: {block!r}")
+    parts = []
+    for key, value in block.items():
+        for op, item in ([value] if _is_entry(value) else list(value)):
+            if not (isinstance(op, str) and op in _OPERATORS):
+                raise ValueError(f"cannot write {key}: {value!r}")
+            parts.append(f"{key} {op} {_script_item(item)}")
+    return " ".join(parts)
+
+
+def _script_item(item) -> str:
+    if isinstance(item, dict):
+        return "{ " + _script(item) + " }"
+    if isinstance(item, (tuple, list)):
+        return "{ " + " ".join(_script_item(x) for x in item) + " }"
+    return str(item)
+
+
 def _fmt(number: float) -> str:
     if float(number).is_integer():
         return str(int(number))
@@ -317,6 +350,7 @@ class Data:
     character_traits: dict = None
     ideologies: dict = None
     interest_groups: dict = None
+    law_groups: dict = None
 
     @classmethod
     def from_state(cls, mod_state) -> "Data":
@@ -324,7 +358,7 @@ class Data:
             return mod_state.get_data(kind) or {}
         return cls(get("Company Types"), get("Buildings"), get("PM Groups"), get("PMs"), get("Goods"),
                    get("Technologies"), get("Laws"), get("Building Groups"), get("Pop Needs"),
-                   get("Character Traits"), get("Ideologies"), get("Interest Groups"))
+                   get("Character Traits"), get("Ideologies"), get("Interest Groups"), get("Law Groups"))
 
     def personality_traits(self) -> list[str]:
         """Every trait of type personality, by key (§ 5.3 reads only these)."""
@@ -396,6 +430,13 @@ class Data:
 
     def law_has_can_enact(self, law: str) -> bool:
         return "can_enact" in _body(self.laws, law)
+
+    def group_gate(self, group: str):
+        """The law group's change_allowed_trigger (parsed; None without one): while it is false no law of the
+        group can be enacted, whatever the law's own can_enact says (vanilla's trade policy group: no change under
+        forced_market_opening)."""
+        gate = _body(self.law_groups or {}, group).get("change_allowed_trigger")
+        return _unwrap(gate) if gate is not None else None
 
 
 @dataclass(frozen=True)
@@ -563,22 +604,28 @@ class Law:
     row: object  # cfg.Row
     techs: tuple[str, ...]
     can_enact: bool
+    gate: str = ""  # its group's change_allowed_trigger written as script (_script), "" when the group has none
 
 
 def law_catalog(data: Data) -> list[Law]:
     """The covered laws that exist, in the table's order, numbered from 1; then the trade policies a firm may ask
     for (cfg.TRADE_POLICIES' candidates, the owner's of 2026-11-29), numbered after them, so no number a save holds
     moves. A candidate's one term is its protection stance signed by the move (cfg.trade)."""
+    def gate(group):
+        found = data.group_gate(group)
+        return _script(found) if found is not None else ""
+
     laws = []
     for group, rows in cfg.LAW_TABLE.items():
         for key, row in rows.items():
             if key in data.laws:
-                laws.append(Law(key, group, len(laws) + 1, row, tuple(data.law_techs(key)), data.law_has_can_enact(key)))
+                laws.append(Law(key, group, len(laws) + 1, row, tuple(data.law_techs(key)), data.law_has_can_enact(key),
+                                gate(group)))
     for key, policy in cfg.TRADE_POLICIES.items():
         if policy.candidate and key in data.laws:
             row = cfg.row(cfg.trade(policy.protection), why=policy.why)
             laws.append(Law(key, cfg.TRADE_POLICY_GROUP, len(laws) + 1, row, tuple(data.law_techs(key)),
-                            data.law_has_can_enact(key)))
+                            data.law_has_can_enact(key), gate(cfg.TRADE_POLICY_GROUP)))
     return laws
 
 
@@ -2674,9 +2721,10 @@ def render_triggers(plan: Plan) -> str:
     parts.append(
         "# Scope: a country. It could move to the law: not in force, available on the country's law object\n"
         "# (law_is_available), its one unlocking technology held where it has one, and its can_enact met where it\n"
-        "# has one (private_actors_config.CAN_ENACT_MIRROR). te_pa_gen_law_selfcheck checks the first reading. A trade\n"
-        "# policy open only from a closed one (TRADE_POLICIES' only_from_closed: Mercantilism) also needs a closed\n"
-        "# policy in force.\n"
+        "# has one (private_actors_config.CAN_ENACT_MIRROR). te_pa_gen_law_selfcheck checks the first reading. Its\n"
+        "# group's change_allowed_trigger where the group has one, read from the merged data (the trade policies':\n"
+        "# no change under forced_market_opening, a lost Open Market war's five years). A trade policy open only\n"
+        "# from a closed one (TRADE_POLICIES' only_from_closed: Mercantilism) also needs a closed policy in force.\n"
     )
     closed_policies = [key for key, policy in cfg.TRADE_POLICIES.items() if not policy.candidate]
     for law in plan.laws:
@@ -2689,6 +2737,8 @@ def render_triggers(plan: Plan) -> str:
             lines.append(f"\thas_technology_researched = {law.techs[0]}")
         if law.key in cfg.CAN_ENACT_MIRROR:
             lines.append(f"\t{cfg.CAN_ENACT_MIRROR[law.key]}")
+        if law.gate:
+            lines.append(f"\t{law.gate}")
         if law.group == cfg.TRADE_POLICY_GROUP and cfg.TRADE_POLICIES[law.key].only_from_closed:
             lines.append("\tOR = {" + "".join(f" has_law = law_type:{key}" for key in closed_policies) + " }")
         lines.append("}")

@@ -212,6 +212,34 @@ class LawTableTest(unittest.TestCase):
         gated = {law for rows in cfg.LAW_TABLE.values() for law in rows if self.data.law_has_can_enact(law)}
         self.assertEqual(gated, set(cfg.CAN_ENACT_MIRROR))
 
+    def test_a_groups_gate_is_read_from_the_data_into_each_open_reading(self):
+        """A reviewer's finding, 2026-11-29: lawgroup_trade_policy has change_allowed_trigger = { NOT = {
+        has_modifier = forced_market_opening } }, five years after a lost Open Market war, the first covered group
+        with a gate of its own; the open-law readings mirrored each law's can_enact but not its group's gate. The
+        generator now writes any group's gate from the merged data (Data.group_gate, written back by _script) into
+        each of its laws' te_pa_gen_law_open_<law>; it round-trips to the data's block, and the trade candidates carry
+        the forced market opening's."""
+        triggers = read(gen.TRIGGERS_OUT)
+        gated = set()
+        for law in gen.law_catalog(self.data):
+            gate = self.data.group_gate(law.group)
+            body = block(triggers, f"te_pa_gen_law_open_{law.key}")
+            with self.subTest(law=law.key):
+                if gate is None:
+                    self.assertEqual(law.gate, "")
+                    continue
+                gated.add(law.group)
+                self.assertEqual(parsed_trigger(law.gate), plain(gate))
+                self.assertIn(f"\n\t{law.gate}\n", body)
+        self.assertIn(cfg.TRADE_POLICY_GROUP, gated)
+        for key in (k for k, p in cfg.TRADE_POLICIES.items() if p.candidate):
+            self.assertIn("\n\tNOT = { has_modifier = forced_market_opening }\n",
+                          block(triggers, f"te_pa_gen_law_open_{key}"))
+        # the writer keeps every shape the catalog's triggers use (repeated keys, nested blocks, comparisons)
+        for key in cfg.AI_WILL_DO_MIRROR:
+            body = gen._unwrap(gen._body(self.data.laws, key)["ai_will_do"])
+            self.assertEqual(parsed_trigger(gen._script(body)), plain(body), key)
+
     def test_ai_will_do_is_mirrored_as_written(self):
         """An AI country enacts no law whose ai_will_do is false, so an AI government's answer reads each catalog
         law's (a reviewer's finding for Mercantilism, the coordinator's call for every law, 2026-11-29). Each mirror
