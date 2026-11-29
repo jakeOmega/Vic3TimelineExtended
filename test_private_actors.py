@@ -665,5 +665,24 @@ class OrderByTest(unittest.TestCase):
                       block("common/scripted_effects/te_pa_politics_effects.txt", "te_pa_cm_pick_gov"))
 
 
+class FirstTurnSpreadTest(unittest.TestCase):
+    """A new firm's first turn falls in each of the twelve months as often as in any other, so the world's turns
+    spread over the year. A random_list's key is its entry's weight: with the keys 1 to 12 the twelfth month was
+    drawn twelve times as often as the first (found 2026-11-29)."""
+
+    def test_each_month_is_as_likely_as_another(self):
+        record = parse(CORE)["te_pa_make_record"][1]
+        lists = [v for k, v in items(record) if k == "random_list"]
+        self.assertEqual(len(lists), 1)
+        branches = list(items(lists[0]))
+        self.assertEqual({w for w, _ in branches}, {"1"}, "every month weighs the same (a random_list's keys are weights)")
+        months = []
+        for _w, body in branches:
+            sets = [dict(items(v)) for k, v in items(body) if k == "set_variable"]
+            self.assertEqual([s["name"] for s in sets], ["te_pa_turn_in"])
+            months.append(int(float(sets[0]["value"])))
+        self.assertEqual(months, list(range(1, 13)))
+
+
 if __name__ == "__main__":
     unittest.main()

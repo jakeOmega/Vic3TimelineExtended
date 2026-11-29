@@ -154,23 +154,25 @@ te_pa_monthly = {
 # ---------------------------------------------------------------------------
 
 # Company scope, inside te_pa_monthly (scope:te_pa_home its country). A new firm's record: its first turn 1 to 12
-# months away, so turns spread over the year; starting currencies; its row. Logged (verb 12) only in a country the
+# months away, each month as likely as another (a random_list's key is its entry's weight, so every key is 1: with
+# the keys 1 to 12 a first turn fell in the twelfth month twelve times as often as in the first), so turns spread
+# over the year; starting currencies; its row. Logged (verb 12) only in a country the
 # system has already run in, so a game's or a rule's first month doesn't fill the ledger with them.
 te_pa_make_record = {
 	set_variable = { name = te_pa_init value = 1 }
 	random_list = {
 		1 = { set_variable = { name = te_pa_turn_in value = 1 } }
-		2 = { set_variable = { name = te_pa_turn_in value = 2 } }
-		3 = { set_variable = { name = te_pa_turn_in value = 3 } }
-		4 = { set_variable = { name = te_pa_turn_in value = 4 } }
-		5 = { set_variable = { name = te_pa_turn_in value = 5 } }
-		6 = { set_variable = { name = te_pa_turn_in value = 6 } }
-		7 = { set_variable = { name = te_pa_turn_in value = 7 } }
-		8 = { set_variable = { name = te_pa_turn_in value = 8 } }
-		9 = { set_variable = { name = te_pa_turn_in value = 9 } }
-		10 = { set_variable = { name = te_pa_turn_in value = 10 } }
-		11 = { set_variable = { name = te_pa_turn_in value = 11 } }
-		12 = { set_variable = { name = te_pa_turn_in value = 12 } }
+		1 = { set_variable = { name = te_pa_turn_in value = 2 } }
+		1 = { set_variable = { name = te_pa_turn_in value = 3 } }
+		1 = { set_variable = { name = te_pa_turn_in value = 4 } }
+		1 = { set_variable = { name = te_pa_turn_in value = 5 } }
+		1 = { set_variable = { name = te_pa_turn_in value = 6 } }
+		1 = { set_variable = { name = te_pa_turn_in value = 7 } }
+		1 = { set_variable = { name = te_pa_turn_in value = 8 } }
+		1 = { set_variable = { name = te_pa_turn_in value = 9 } }
+		1 = { set_variable = { name = te_pa_turn_in value = 10 } }
+		1 = { set_variable = { name = te_pa_turn_in value = 11 } }
+		1 = { set_variable = { name = te_pa_turn_in value = 12 } }
 	}
 	set_variable = { name = te_pa_turns value = 0 }
 	set_variable = { name = te_pa_age_q value = 0 }
