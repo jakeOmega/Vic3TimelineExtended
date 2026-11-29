@@ -687,7 +687,7 @@ te_grid_refresh_partners_effect = {
 te_grid_ai_interconnectors_effect = {
 	if = {
 		limit = {
-			has_technology_researched = clean_energy_technologies
+			has_technology_researched = transistors
 			in_default = no
 			construction_queue_government_duration < 52
 			NOT = {
