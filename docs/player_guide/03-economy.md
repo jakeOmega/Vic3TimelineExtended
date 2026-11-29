@@ -1012,7 +1012,8 @@ nothing. Either way, the firm waits five years before asking again.
 
 AI governments answer by the firm's posture, moved by their governing groups'
 stance on the law or on free trade and by the Connections each side spent. An
-AI government that takes up a law while enacting nothing starts it at once.
+AI government that takes up a law keeps the pledge only if it chooses to enact
+that law within the two years; nothing makes it.
 
 ### Technology
 

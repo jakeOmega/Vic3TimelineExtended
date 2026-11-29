@@ -11615,7 +11615,6 @@
  te_pa_pt_a2_tt:0 "[SCOPE.sCompany('te_pa_pt_a2').GetName]: #v [ROOT.GetCountry.MakeScope.ScriptValue('te_pa_pol_pt_amt_against_2')|0]#!"
  te_pa_pt_a3_tt:0 "[SCOPE.sCompany('te_pa_pt_a3').GetName]: #v [ROOT.GetCountry.MakeScope.ScriptValue('te_pa_pol_pt_amt_against_3')|0]#!"
  te_pa_pt_against_tt:0 "#b Against the petition:#! #v [ROOT.GetCountry.MakeScope.ScriptValue('te_pa_v_pt_against')|0]#! Connections from #v [ROOT.GetCountry.MakeScope.ScriptValue('te_pa_pol_pt_n_against')|0]#! firms"
- te_pa_pt_ai_starts_tt:0 "We are enacting no other law, so we begin enacting it at once."
  te_pa_pt_back_tt:0 "At the next election campaign, [SCOPE.sCompany('te_pa_mv_firm').GetName] puts money behind the governing party with the most clout."
  te_pa_pt_f1_tt:0 "[SCOPE.sCompany('te_pa_pt_f1').GetName]: #v [ROOT.GetCountry.MakeScope.ScriptValue('te_pa_pol_pt_amt_for_1')|0]#!"
  te_pa_pt_f2_tt:0 "[SCOPE.sCompany('te_pa_pt_f2').GetName]: #v [ROOT.GetCountry.MakeScope.ScriptValue('te_pa_pol_pt_amt_for_2')|0]#!"

@@ -57717,64 +57717,6 @@ te_pa_gen_tariff_set = {
 	else_if = { limit = { var:$VAR$ ?= 67 } te_pa_tariff_set_good = { GOOD = wood LEVEL = $LEVEL$ } }
 }
 
-# Scope: a country enacting nothing (the caller checks). Starts enacting the law numbered by its variable VAR
-# (the law table's number): an AI government keeping its pledge to a firm (§ 12.1, probe 13).
-te_pa_gen_law_start = {
-	if = { limit = { var:$VAR$ ?= 1 } start_enactment = law_type:law_traditionalism }
-	else_if = { limit = { var:$VAR$ ?= 2 } start_enactment = law_type:law_interventionism }
-	else_if = { limit = { var:$VAR$ ?= 3 } start_enactment = law_type:law_agrarianism }
-	else_if = { limit = { var:$VAR$ ?= 4 } start_enactment = law_type:law_industry_banned }
-	else_if = { limit = { var:$VAR$ ?= 5 } start_enactment = law_type:law_extraction_economy }
-	else_if = { limit = { var:$VAR$ ?= 6 } start_enactment = law_type:law_laissez_faire }
-	else_if = { limit = { var:$VAR$ ?= 7 } start_enactment = law_type:law_cooperative_ownership }
-	else_if = { limit = { var:$VAR$ ?= 8 } start_enactment = law_type:law_command_economy }
-	else_if = { limit = { var:$VAR$ ?= 9 } start_enactment = law_type:law_no_workers_rights }
-	else_if = { limit = { var:$VAR$ ?= 10 } start_enactment = law_type:law_regulatory_bodies }
-	else_if = { limit = { var:$VAR$ ?= 11 } start_enactment = law_type:law_worker_protections }
-	else_if = { limit = { var:$VAR$ ?= 12 } start_enactment = law_type:law_child_labor_allowed }
-	else_if = { limit = { var:$VAR$ ?= 13 } start_enactment = law_type:law_restricted_child_labor }
-	else_if = { limit = { var:$VAR$ ?= 14 } start_enactment = law_type:law_compulsory_primary_school }
-	else_if = { limit = { var:$VAR$ ?= 15 } start_enactment = law_type:law_guild_system }
-	else_if = { limit = { var:$VAR$ ?= 16 } start_enactment = law_type:law_combination_acts }
-	else_if = { limit = { var:$VAR$ ?= 17 } start_enactment = law_type:law_anti_strike_laws }
-	else_if = { limit = { var:$VAR$ ?= 18 } start_enactment = law_type:law_right_to_associate }
-	else_if = { limit = { var:$VAR$ ?= 19 } start_enactment = law_type:law_corporatized_unions }
-	else_if = { limit = { var:$VAR$ ?= 20 } start_enactment = law_type:law_factory_councils }
-	else_if = { limit = { var:$VAR$ ?= 21 } start_enactment = law_type:law_no_ministry_of_labor }
-	else_if = { limit = { var:$VAR$ ?= 22 } start_enactment = law_type:law_pro_labor_ministry_of_labor }
-	else_if = { limit = { var:$VAR$ ?= 23 } start_enactment = law_type:law_pro_capital_ministry_of_labor }
-	else_if = { limit = { var:$VAR$ ?= 24 } start_enactment = law_type:law_guilds_chartered_monopolies }
-	else_if = { limit = { var:$VAR$ ?= 25 } start_enactment = law_type:law_freedom_of_contract }
-	else_if = { limit = { var:$VAR$ ?= 26 } start_enactment = law_type:law_trust_busting }
-	else_if = { limit = { var:$VAR$ ?= 27 } start_enactment = law_type:law_regulated_utilities }
-	else_if = { limit = { var:$VAR$ ?= 28 } start_enactment = law_type:law_dirigisme }
-	else_if = { limit = { var:$VAR$ ?= 29 } start_enactment = law_type:law_command_cooperative_economy }
-	else_if = { limit = { var:$VAR$ ?= 30 } start_enactment = law_type:law_unrestricted_extraction }
-	else_if = { limit = { var:$VAR$ ?= 31 } start_enactment = law_type:law_fossil_expansion_moratorium }
-	else_if = { limit = { var:$VAR$ ?= 32 } start_enactment = law_type:law_managed_fossil_phaseout }
-	else_if = { limit = { var:$VAR$ ?= 33 } start_enactment = law_type:law_unrestricted_automation }
-	else_if = { limit = { var:$VAR$ ?= 34 } start_enactment = law_type:law_robot_tax }
-	else_if = { limit = { var:$VAR$ ?= 35 } start_enactment = law_type:law_human_labor_quotas }
-	else_if = { limit = { var:$VAR$ ?= 36 } start_enactment = law_type:law_automation_dividend }
-	else_if = { limit = { var:$VAR$ ?= 37 } start_enactment = law_type:law_no_ip_protection }
-	else_if = { limit = { var:$VAR$ ?= 38 } start_enactment = law_type:law_creative_commons }
-	else_if = { limit = { var:$VAR$ ?= 39 } start_enactment = law_type:law_traditional_ip_protection }
-	else_if = { limit = { var:$VAR$ ?= 40 } start_enactment = law_type:law_strict_ip_protection }
-	else_if = { limit = { var:$VAR$ ?= 41 } start_enactment = law_type:law_open_source_innovation }
-	else_if = { limit = { var:$VAR$ ?= 42 } start_enactment = law_type:law_state_intellectual_property }
-	else_if = { limit = { var:$VAR$ ?= 43 } start_enactment = law_type:law_unregulated_banking }
-	else_if = { limit = { var:$VAR$ ?= 44 } start_enactment = law_type:law_free_mutual_banking }
-	else_if = { limit = { var:$VAR$ ?= 45 } start_enactment = law_type:law_universal_banking_light_prudence }
-	else_if = { limit = { var:$VAR$ ?= 46 } start_enactment = law_type:law_prudential_narrow_banking }
-	else_if = { limit = { var:$VAR$ ?= 47 } start_enactment = law_type:law_directed_credit_development_banks }
-	else_if = { limit = { var:$VAR$ ?= 48 } start_enactment = law_type:law_state_owned_banking }
-	else_if = { limit = { var:$VAR$ ?= 49 } start_enactment = law_type:law_central_bank_independence }
-	else_if = { limit = { var:$VAR$ ?= 50 } start_enactment = law_type:law_no_campaign_finance_laws }
-	else_if = { limit = { var:$VAR$ ?= 51 } start_enactment = law_type:law_unregulated_donations }
-	else_if = { limit = { var:$VAR$ ?= 52 } start_enactment = law_type:law_donation_limits }
-	else_if = { limit = { var:$VAR$ ?= 53 } start_enactment = law_type:law_publicly_funded_elections }
-}
-
 # Technology (Task 7, spec §§ 10.1-10.3; te_pa_tech_effects.txt calls these). add_technology_progress takes a literal
 # amount and script has no technology iterator, so each technology has its line here, by its number among every
 # researchable technology (by key from 1; te_pa_ledger_tech names it), on covert tech theft's pattern
