@@ -32,7 +32,8 @@ hand-set table in ``private_actors_config.py`` (§ 8.1's law table, the sector f
   ``te_pa_gen_enacting_<lawgroup>`` (country scope: it is enacting a law of a covered group), and
   ``te_pa_gen_cn_drawless`` (the firm type the concession_draw self-check names has no draw group), and
   ``te_pa_gen_cn_type_drawless = { VAR }`` (any scope holding a firm type's number in ``VAR``: that type draws
-  nothing; the Concessions track's C7, for the surfaces).
+  nothing; the Concessions track's C7, for the surfaces), and ``te_pa_gen_cn_site_has`` (state scope: the state
+  still answers the firm's goal with its type's buildings, the search's test, for a kept pledge's opening).
 * ``common/script_values/te_pa_gen_values.txt``: the config's numbers (``te_pa_gen_<name>``); each good's
   signed price reading (``te_pa_gen_price_<good>``, country scope, and ``te_pa_gen_firm_price_<good>``, company
   scope through its owner); the staffing band and campaign share; ``te_pa_gen_stance_<law>`` for every covered
@@ -1422,6 +1423,22 @@ def render_drawless_trigger(plan: Plan) -> str:
     return _block(lines + ["}"])
 
 
+def render_site_has_trigger(plan: Plan) -> str:
+    """te_pa_gen_cn_site_has: the search's te_pa_cn_site_has for the firm's own type, its MAIN and IN as
+    te_pa_gen_cn_search passes them, so an opening outside the search (a kept pledge's, te_pa_rights_open) reads the
+    site again with the firm's type's buildings."""
+    cases = [f"\t\tAND = {{ scope:te_pa_cn_firm = {{ var:te_pa_g_type ?= {n} }} "
+             f"te_pa_cn_site_has = {{ MAIN = {s.expand[0]} IN = {plan.input_maker(s)} }} }}"
+             for n, s in enumerate(plan.sectors, 1)]
+    lines = ["# State scope (scope:te_pa_cn_firm the firm, its type numbered te_pa_g_type, scope:te_pa_home its country). The",
+             "# state still answers the firm's goal with its type's buildings, as the search reads it (te_pa_cn_site_has with",
+             "# te_pa_gen_cn_search's MAIN and IN): a kept pledge's opening reads it again (te_pa_rights_open), since the ask",
+             "# it was given about may be years old. A frontier state passes whatever the type, as in the search.",
+             "te_pa_gen_cn_site_has = {"]
+    lines += ["\tOR = {", *cases, "\t}"] if cases else ["\talways = no"]
+    return _block(lines + ["}"])
+
+
 STANDING_PREAMBLE = """\
 # Standing's resting level (second pass § 6.7; the owner's four sources, 2026-11-29). The terms are hand-written
 # (te_pa_sn_<term>_value, te_pa_core_values.txt); these are the readings only the data can write.
@@ -2783,6 +2800,7 @@ def render_triggers(plan: Plan) -> str:
     parts.append(render_charter_trigger(plan))
     parts.append(render_town_reads(plan)[0])
     parts.append(render_drawless_trigger(plan))
+    parts.append(render_site_has_trigger(plan))
     parts.append(render_politics_triggers(plan))
     parts.append(PETITION_PREAMBLE + render_petition_triggers(plan))
     parts.append(render_business_triggers(plan))

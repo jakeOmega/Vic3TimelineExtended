@@ -396,6 +396,51 @@ class PledgeTest(unittest.TestCase):
                 # the pledge goes first, so an ending runs once a pledge
                 self.assertLess(body.index("te_pa_rights_done = yes"), body.index(f"VERB = {verb}"))
 
+    def test_the_ask_goes_only_when_it_is_the_pledges_own(self):
+        # a newer search that pointed the ask at another host keeps it; the same host, or nothing to compare, drops it
+        done = block(self.effects, "te_pa_rights_done")
+        body = self.parsed["te_pa_rights_done"][1]
+        self.assertEqual([k for k, _o, _v in items(body)], ["te_pa_rp_drop", "if"])
+        branch = get(body, "if")
+        cases = sorted((k, o, str(v)) for k, o, v in items(get(get(branch, "limit"), "OR")))
+        self.assertEqual(cases, sorted([("NOT", "=", str({"has_variable": ("=", "te_pa_cn_ask_host")})),
+                                        ("NOT", "=", str({"exists": ("=", "scope:te_pa_rp_host_now")})),
+                                        ("var:te_pa_cn_ask_host", "?=", "scope:te_pa_rp_host_now")]))
+        self.assertEqual(sorted(re.findall(r"te_pa_drop = \{ VAR = (\w+) \}", done)),
+                         ["te_pa_cn_ask", "te_pa_cn_ask_held", "te_pa_cn_ask_host"])
+        # every caller has the pledge's host saved: the Grant's keep, and the month's keep, break and lapse
+        grant = block(self.effects, "te_pa_answer_rights_grant")
+        self.assertLess(grant.index("save_scope_as = te_pa_rp_host_now"), grant.index("te_pa_rights_keep = yes"))
+        month = block(self.effects, "te_pa_rights_pledge_monthly")
+        self.assertLess(month.index("var:te_pa_rp_host ?= { save_scope_as = te_pa_rp_host_now }"),
+                        month.index("te_pa_rights_lapse = yes"))
+
+    def test_a_kept_pledge_reads_the_site_again(self):
+        # the ask may be years old: the opening reads te_pa_cn_site_has again, with the firm's type's buildings
+        opened = block(self.effects, "te_pa_rights_open")
+        pick = opened[opened.index("scope:te_pa_cn_pick = {", opened.index("te_pa_can_open_concession = yes")):]
+        pick = pick[:pick.index("te_pa_v_funds")]
+        self.assertIn("te_pa_cn_site_ok = yes", pick)
+        self.assertIn("te_pa_gen_cn_site_has = yes", pick)
+        # the generated trigger is the search's test for each type: its number (te_pa_gen_assess's te_pa_g_type) to
+        # the MAIN and IN te_pa_gen_cn_search passes that type
+        gen_fx = (ROOT / "common/scripted_effects/te_pa_gen_effects.txt").read_text(encoding="utf-8-sig")
+        gen_tr = (ROOT / "common/scripted_triggers/te_pa_gen_triggers.txt").read_text(encoding="utf-8-sig")
+        number = dict(re.findall(r"limit = \{ is_company_type = company_type:([\w-]+) \}\n\t\t# [^\n]*\n"
+                                 r"\t\tset_variable = \{ name = te_pa_g_known value = 1 \}\n"
+                                 r"\t\tset_variable = \{ name = te_pa_g_type value = (\d+) \}", gen_fx))
+        search = block(gen_fx, "te_pa_gen_cn_search")
+        wants = {number[c]: (m, i) for c, m, i in re.findall(
+            r"is_company_type = company_type:([\w-]+) \}\n\t\tte_pa_cn_search_sites = \{ MAIN = (\w+) IN = (\w+) \}",
+            search)}
+        has = block(gen_tr, "te_pa_gen_cn_site_has")
+        got = {n: (m, i) for n, m, i in re.findall(
+            r"AND = \{ scope:te_pa_cn_firm = \{ var:te_pa_g_type \?= (\d+) \} "
+            r"te_pa_cn_site_has = \{ MAIN = (\w+) IN = (\w+) \} \}", has)}
+        self.assertGreater(len(wants), 100)
+        self.assertEqual(len(wants), search.count("te_pa_cn_search_sites = {"))
+        self.assertEqual(got, wants)
+
     def test_kept_writes_its_line_pays_and_opens(self):
         keep = block(self.effects, "te_pa_rights_keep")
         self.assertIn("te_pa_rights_line = { VERB = 162 }", keep)
