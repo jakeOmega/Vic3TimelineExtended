@@ -278,17 +278,19 @@ class LadderTest(unittest.TestCase):
             self.assertIn("multiply = 100", body)
 
     def test_one_boldness_with_the_specs_terms(self):
+        # Second pass § 6.7: nine signed terms (test_private_actors_scales.py pins them and their scales).
         bold = block(VALUES, "te_pa_ladder_bold_value")
-        for term in ("te_pa_ld_base_value", "te_pa_ld_strength_value", "subtract = te_pa_ld_attach_value",
-                     "subtract = te_pa_ld_reach_value", "min = 0", "max = 100"):
+        for term in ("te_pa_bd_base_value", "te_pa_bd_temper_value", "te_pa_bd_swing_value",
+                     "te_pa_bd_griev_value", "te_pa_bd_power_value", "te_pa_bd_funds_value",
+                     "te_pa_bd_attach_value", "te_pa_bd_cn_value", "te_pa_bd_reach_value", "min = 0", "max = 100"):
             self.assertIn(term, bold)
-        self.assertIn("navy_size", block(VALUES, "te_pa_ld_reach_value"))
-        self.assertIn("gold_reserves", block(VALUES, "te_pa_ld_funds_value"))
-        self.assertIn("te_pa_v_attach", block(VALUES, "te_pa_ld_attach_value"))
+        self.assertIn("navy_size", block(VALUES, "te_pa_bd_reach_value"))
+        self.assertIn("gold_reserves", block(VALUES, "te_pa_bd_funds_value"))
+        self.assertIn("te_pa_v_attach", block(VALUES, "te_pa_bd_attach_value"))
         # Task 8's Boldness reads the same figure, and the swing is in it
         self.assertIn("value = te_pa_ladder_bold_value",
                       block("common/script_values/te_pa_relief_values.txt", "te_pa_boldness_value"))
-        self.assertIn("te_pa_v_bold", block(VALUES, "te_pa_ld_base_value"))
+        self.assertIn("te_pa_v_bold_swing", block(VALUES, "te_pa_bd_swing_value"))
         # the firm's detail shows it
         self.assertIn("te_pa_r_ladder_bold", text("gui/te_pa_widgets.gui") + text(
             "localization/english/te_miscellaneous_l_english.yml"))

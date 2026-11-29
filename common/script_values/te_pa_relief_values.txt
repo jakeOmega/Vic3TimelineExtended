@@ -271,11 +271,10 @@ te_pa_v_bold_swing = {
 }
 
 # Company scope. Boldness on § 7.5's 0-100 scale: Task 10's te_pa_ladder_bold_value (te_pa_protect_values.txt), the
-# executive's temperament with the country's swing (te_pa_v_bold), 50 + 50 a unit, and Grievance, 10 a point, with
-# § 7.5's others (strength against the state, attachment, the state's reach abroad), so a rescue's terms and the
-# ladder read one Boldness.
+# sum of its nine terms (second pass § 6.7: a base of 40, the executive's temperament, the country's swing,
+# Grievance, Market Power, Funds against the treasury, attachment, assets at home, the state's reach abroad), so a
+# rescue's terms and the ladder read one Boldness.
 te_pa_relief_terms_bold = 55
-te_pa_bold_griev_points = 10
 te_pa_boldness_value = {
 	value = te_pa_ladder_bold_value
 }

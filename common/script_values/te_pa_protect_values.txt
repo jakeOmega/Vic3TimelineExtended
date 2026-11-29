@@ -116,38 +116,57 @@ te_pa_ld_p_quiet = {
 # it after the answer.
 te_pa_ld_forbid_griev = 1
 
-# Boldness for the ladder, 0-100 (§ 7.5), its terms:
-#   the executive's temperament with the country's swing, 50 + 50 a unit, and Grievance, 10 a point (Task 8's
-#     te_pa_ld_base_value);
-#   up with its strength against the state: its Market Power (second pass § 6.2, te_pa_v_power: 50 points at 1; the
-#     scales' task sets it to 20) and its funds against the treasury (10 points for funds equal to the treasury, at
-#     most 15);
-#   down with Attachment: the executive's (te_pa_attach, -1 to 1, 20 points a unit) and the share of its assets at
-#     home (10 points for a firm with nothing abroad, none for one whose concessions add up to one at full strength);
-#   down with the state's reach: its navy (a point a flotilla, at most 15) and its interest tier in the concession's
-#     region (3 points a tier).
-te_pa_ld_share_points = 50
+# Boldness for the ladder, 0-100 (§ 7.5; second pass § 6.7, whose scales are first guesses): nine terms in points,
+# signed, each its own value (te_pa_bd_<term>_value) and, at each row sync, its own firm variable te_pa_bd_<term>
+# (te_pa_bd_write), summed and then held to 0-100:
+#   base     40;
+#   temper   the executive's Boldness temperament (te_pa_bold_t, -1 to 1), 25 points a unit;
+#   swing    the country's swing after a Rescue or a Let it fail (Task 8's te_pa_bold_swing, in points, ±20);
+#   griev    its Grievance, 8 points each, this Forbid's counted while the ladder reads it (te_pa_ld_now);
+#   power    its Market Power (second pass § 6.2, te_pa_v_power, 0-1), 20 points at 1;
+#   funds    its Funds against the treasury, 10 points for Funds equal to the treasury, at most 10;
+#   attach   less the executive's Attachment (te_pa_attach, -1 to 1), 15 points a unit;
+#   cn       less the share of its assets at home: 10 points for a firm with nothing abroad, none for one whose
+#            concessions add up to one at full strength;
+#   reach    less the state's reach: its navy (a point a flotilla, at most 15) and its interest tier in the
+#            concession's region (3 points a tier).
+te_pa_bd_base_points = 40
+te_pa_bd_temper_points = 25
+te_pa_bd_griev_points = 8
+te_pa_bd_power_points = 20
 te_pa_ld_funds_points = 10
-te_pa_ld_funds_max = 15
+te_pa_ld_funds_max = 10
 te_pa_ld_treasury_floor = 1000
-te_pa_ld_attach_points = 20
+te_pa_bd_attach_points = 15
 te_pa_ld_home_points = 10
 te_pa_ld_navy_max = 15
 te_pa_ld_tier_points = 3
 
-# Company scope. Task 8's part: temperament (with the swing) and Grievance.
-te_pa_ld_base_value = {
-	value = te_pa_v_bold
-	multiply = te_pa_bold_points_per_unit
-	add = te_pa_bold_points_per_unit
-	add = { value = te_pa_v_griev multiply = te_pa_bold_griev_points }
+# Company scope, each term in points.
+te_pa_bd_base_value = {
+	value = te_pa_bd_base_points
+}
+te_pa_bd_temper_value = {
+	value = te_pa_v_bold_t
+	multiply = te_pa_bd_temper_points
+}
+te_pa_bd_swing_value = {
+	value = 0
+	owner = { add = te_pa_v_bold_swing }
+}
+te_pa_bd_griev_value = {
+	value = te_pa_v_griev
 	if = {
 		limit = { var:te_pa_ld_now ?= 1 }
-		add = { value = te_pa_ld_forbid_griev multiply = te_pa_bold_griev_points }
+		add = te_pa_ld_forbid_griev
 	}
+	multiply = te_pa_bd_griev_points
 }
-
-te_pa_ld_funds_value = {
+te_pa_bd_power_value = {
+	value = te_pa_v_power
+	multiply = te_pa_bd_power_points
+}
+te_pa_bd_funds_value = {
 	value = te_pa_v_funds
 	divide = {
 		value = 0
@@ -158,21 +177,16 @@ te_pa_ld_funds_value = {
 	max = te_pa_ld_funds_max
 	min = 0
 }
-
-te_pa_ld_strength_value = {
-	value = te_pa_v_power
-	multiply = te_pa_ld_share_points
-	add = te_pa_ld_funds_value
-}
-
-te_pa_ld_attach_value = {
+te_pa_bd_attach_value = {
 	value = te_pa_v_attach
-	multiply = te_pa_ld_attach_points
-	add = {
-		value = 1
-		subtract = { value = te_pa_v_cn_yield max = 1 }
-		multiply = te_pa_ld_home_points
-	}
+	multiply = te_pa_bd_attach_points
+	multiply = -1
+}
+te_pa_bd_cn_value = {
+	value = 1
+	subtract = { value = te_pa_v_cn_yield max = 1 }
+	multiply = te_pa_ld_home_points
+	multiply = -1
 }
 
 # State scope (scope:te_pa_home the firm's home, when saved): the home's interest tier in the state's region, 0-5.
@@ -186,8 +200,8 @@ te_pa_ld_state_tier = {
 }
 
 # Company scope: the state's reach at the concession in question (scope:te_pa_ld_state, saved by the ladder), or at
-# its most troubled one.
-te_pa_ld_reach_value = {
+# its most troubled one, as negative points.
+te_pa_bd_reach_value = {
 	value = 0
 	owner = { add = navy_size }
 	max = te_pa_ld_navy_max
@@ -199,16 +213,22 @@ te_pa_ld_reach_value = {
 		limit = { has_variable = te_pa_cn_worst }
 		var:te_pa_cn_worst = { add = { value = te_pa_ld_state_tier multiply = te_pa_ld_tier_points } }
 	}
+	multiply = -1
 }
 
 # Company scope. Boldness for the ladder (§ 7.5), 0-100: the one figure the ladder's rungs, campaign money abroad and
 # the firm's detail read. Task 8's te_pa_boldness_value reads it, so a rescue's terms are turned down by the same
-# Boldness.
+# Boldness. The weights, secret money and espionage read te_pa_v_bold (temperament with the swing, -1 to 1) instead.
 te_pa_ladder_bold_value = {
-	value = te_pa_ld_base_value
-	add = te_pa_ld_strength_value
-	subtract = te_pa_ld_attach_value
-	subtract = te_pa_ld_reach_value
+	value = te_pa_bd_base_value
+	add = te_pa_bd_temper_value
+	add = te_pa_bd_swing_value
+	add = te_pa_bd_griev_value
+	add = te_pa_bd_power_value
+	add = te_pa_bd_funds_value
+	add = te_pa_bd_attach_value
+	add = te_pa_bd_cn_value
+	add = te_pa_bd_reach_value
 	min = 0
 	max = 100
 }

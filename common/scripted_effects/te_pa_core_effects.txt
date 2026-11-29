@@ -735,7 +735,7 @@ te_pa_row_sync = {
 	set_variable = { name = te_pa_retrench_shown value = te_pa_retrench_shown_value }
 	# Task 10: its Boldness for the ladder (§ 7.5), whether it defies the state over a concession, and the months left
 	# on its home's protector countdown while it is the firm turning to a protector.
-	set_variable = { name = te_pa_ladder_bold value = te_pa_ladder_bold_value }
+	te_pa_bd_write = yes
 	set_variable = { name = te_pa_pr_defy_shown value = 0 }
 	if = {
 		limit = { te_pa_pr_defying = yes }
@@ -906,10 +906,35 @@ te_pa_row_sync = {
 		te_pa_copy_scope = { FIRM = te_pa_sync_firm FROM = te_pa_cn_worst TO = te_pa_r_cn_worst }
 		# Task 10: Boldness, defiance (and where), a protector countdown.
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_ladder_bold TO = te_pa_r_ladder_bold }
+		# Second pass § 6.7: Boldness's nine terms in points, signed, which sum to it before its clamp (te_pa_bd_write).
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_bd_base TO = te_pa_r_bd_base }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_bd_temper TO = te_pa_r_bd_temper }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_bd_swing TO = te_pa_r_bd_swing }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_bd_griev TO = te_pa_r_bd_griev }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_bd_power TO = te_pa_r_bd_power }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_bd_funds TO = te_pa_r_bd_funds }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_bd_attach TO = te_pa_r_bd_attach }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_bd_cn TO = te_pa_r_bd_cn }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_bd_reach TO = te_pa_r_bd_reach }
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_pr_defy_shown TO = te_pa_r_defy }
 		te_pa_copy_scope = { FIRM = te_pa_sync_firm FROM = te_pa_pr_defy TO = te_pa_r_defy_state }
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_pp_shown TO = te_pa_r_pp_months }
 	}
+}
+
+# Company scope (te_pa_row_sync). Boldness for the ladder and its nine terms in points (second pass § 6.7,
+# te_pa_protect_values.txt), each signed, which sum to te_pa_ladder_bold before its 0-100 clamp.
+te_pa_bd_write = {
+	set_variable = { name = te_pa_bd_base value = te_pa_bd_base_value }
+	set_variable = { name = te_pa_bd_temper value = te_pa_bd_temper_value }
+	set_variable = { name = te_pa_bd_swing value = te_pa_bd_swing_value }
+	set_variable = { name = te_pa_bd_griev value = te_pa_bd_griev_value }
+	set_variable = { name = te_pa_bd_power value = te_pa_bd_power_value }
+	set_variable = { name = te_pa_bd_funds value = te_pa_bd_funds_value }
+	set_variable = { name = te_pa_bd_attach value = te_pa_bd_attach_value }
+	set_variable = { name = te_pa_bd_cn value = te_pa_bd_cn_value }
+	set_variable = { name = te_pa_bd_reach value = te_pa_bd_reach_value }
+	set_variable = { name = te_pa_ladder_bold value = te_pa_ladder_bold_value }
 }
 
 # Container scope. A scope from a firm's record (scope:<FIRM>) onto the container, or none while the firm has none.

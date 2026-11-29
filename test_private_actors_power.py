@@ -452,7 +452,7 @@ class ReadersTest(unittest.TestCase):
     def test_share_no_longer_decides_power(self):
         defs = definitions()
         for name in ("te_pa_p_dominance_value", "te_pa_cartel_ceiling_value", "te_pa_sa_ai_target",
-                     "te_pa_ld_strength_value", "te_pa_can_form_cartel", "te_pa_can_expand"):
+                     "te_pa_bd_power_value", "te_pa_can_form_cartel", "te_pa_can_expand"):
             with self.subTest(reader=name):
                 self.assert_power(name, defs[name])
         # te_pa_cartel_threshold_value is the line: every test against it in the trust's triggers reads power.
