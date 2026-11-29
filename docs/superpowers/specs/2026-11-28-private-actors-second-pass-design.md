@@ -318,14 +318,17 @@ investors own levels).
 
 **What it yields.** The throughput bonus on buildings it does not own goes, and so does its multiplier on the
 firm's retained earnings. In their place, **privilege**: each quarter the host pays and the firm receives a sum
-scaled by the concession's strength and by what stands behind it: the home investors' levels of the firm's
-building types in that state where a basis for real investment exists, a smaller flat rate on the state's levels
-of the building it came for where none does (**mine**: the two rates, first guesses the builder sets from the
-snapshot so that a concession at 50 is worth about a tenth of its firm's retained earnings). The host's side is
-one country modifier, "Concession Privileges" (`country_expenses_add`, with its Budget Breakdown mirror as the
-relief line has), sized to all the concessions in its states; each concession's share is on its card and its
-Abroad row. Involvement, rivalry, Trouble, the answers, Expel, the protection chain and the trading post's colony
-growth are unchanged.
+**sized against the concession's own upkeep** (**owner**, 2026-11-29: "Agreed - size against upkeep"; the first
+target, a tenth of the firm's retained earnings, came to about a third of the upkeep the strength rules set, so a
+concession would have lost most firms money). The sum is the concession's upkeep that quarter at its strength,
+times a multiple by what stands behind it (**mine**: the multiples): 0.75 with no real property, rising with the
+home investors' levels of the firm's building types in that state to 1.5 at four levels or more, where a basis for
+real investment exists. So a concession with property behind it earns somewhat more than it costs, and one that is
+only a licence (Corporate Concessions, the open world) costs a little to keep. Without a basis it pays nothing.
+The host's side is one country modifier, "Concession Privileges" (`country_expenses_add`, with its Budget
+Breakdown mirror as the relief line has), sized to all the concessions in its states; each concession's share is
+on its card and its Abroad row. Involvement, rivalry, Trouble, the answers, Expel, the protection chain and the
+trading post's colony growth are unchanged.
 
 **What the host gets** (**owner**: "making the investment logic favor locations with concessions might make
 sense. So the host gains in the sense that the company is likely to invest more in their country"). The
@@ -551,8 +554,8 @@ hand-edited.
 4. The frontier's gate: a colonial affairs law and a declared interest (§ 6.5).
 5. A concession whose basis ends decays and carries +30 Trouble, and concessions from the first version with no
    basis start in that state (§ 6.5).
-6. Privilege's size: about a tenth of the firm's retained earnings for a concession at 50, larger where real
-   property stands behind it; the host's cost as one budget line (§ 6.5).
+6. Privilege's two multiples of upkeep, 0.75 and 1.5 at four owned levels; the host's cost as one budget line
+   (§ 6.5). The owner set the rule (sized against upkeep).
 7. Corporate Concessions loses its country-wide modifiers (§ 6.5).
 8. The pledge for investment rights runs three years (§ 6.5).
 9. The keywords' wording, three holdings before Show All, and their order (§ 6.6).

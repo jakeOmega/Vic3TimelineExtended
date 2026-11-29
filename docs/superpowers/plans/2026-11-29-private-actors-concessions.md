@@ -280,6 +280,21 @@ by the effect that writes them.
 
 ### Task C3: Privilege, the host's cost, frontier trade, the old yields, the expel term (line A)
 
+> **Sizing changed on 2026-11-29, on the owner's word ("Agreed - size against upkeep").** Where this task's text
+> below sizes privilege as a tenth of median retained earnings (`te_pa_cn_priv_per_level` 9, the flat rate a
+> third of it, the test `test_a_concession_at_50_is_a_tenth_of_median_earnings`), build this instead: a
+> concession's privilege a quarter is **its own upkeep that quarter at its strength** (the strength rules' upkeep
+> value for the slot, before a Restrained firm's multiplier, so a posture does not raise what the host pays)
+> **times a multiple**: `te_pa_cn_priv_mult_base` 0.75 with no real property behind it, rising linearly with the
+> home investors' levels of the firm's building types in that state (`te_pa_gen_cn_owned_levels`, only under a
+> real-investment basis, codes 1 to 3) to `te_pa_cn_priv_mult_full` 1.5 at `te_pa_cn_priv_levels_full` 4 levels
+> or more. Without a basis: 0 (P8). The host's weekly cost is still the sum of what its concessions pay. The
+> balance test becomes `test_privilege_is_sized_against_upkeep`: at strengths 25, 50 and 100 the pay equals the
+> upkeep times the multiple; with four owned levels it exceeds the upkeep; with none it is below it. The design's
+> § 6.5 "What it yields" has the rule. A trading post's frontier trade (P15) is sized the same way against its
+> own upkeep, at `te_pa_cn_trade_mult` 0.5.
+
+
 **Spec:** § 6.5 "What it yields", "A trading post pays", "What the host gets" (the lean term); § 11 calls 6, 18.
 
 **Files:**
