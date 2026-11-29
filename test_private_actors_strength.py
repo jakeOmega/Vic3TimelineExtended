@@ -246,11 +246,9 @@ class BuyingTest(unittest.TestCase):
         cls.text = read(STRENGTH_EFFECTS)
 
     def test_buying_is_bounded(self):
-        for name, budget, reserve, after in (
-                ("te_pa_strength_buy", "te_pa_v_st_budget", "te_pa_v_st_reserve", "te_pa_st_funds_after"),
-                ("te_pa_strength_buy_conn", "te_pa_v_st_conn_budget", "te_pa_v_st_conn_reserve",
-                 "te_pa_st_conn_after"),
-                ("te_pa_cn_strength_buy", "te_pa_v_st_budget", "te_pa_v_st_reserve", "te_pa_st_funds_after")):
+        for name, pay in (("te_pa_strength_buy", "te_pa_st_pay_value"),
+                          ("te_pa_strength_buy_conn", "te_pa_st_conn_pay_value"),
+                          ("te_pa_cn_strength_buy", "te_pa_st_pay_value")):
             body = block(self.text, name)
             with self.subTest(effect=name):
                 loop = inner(body, body.index("while = {"))
@@ -258,11 +256,54 @@ class BuyingTest(unittest.TestCase):
                 self.assertIsNotNone(count, "a fixed count, no unbounded loop")
                 self.assertIn(count.group(1), ("$N$", "te_pa_buy_points_quarter"))
                 self.assertNotIn("limit", loop.split("\n")[1])
+                self.assertIn(f"set_variable = {{ name = te_pa_st_pay value = {pay} }}", loop)
                 self.assertIn("te_pa_v_st_s < te_pa_v_st_ceil", loop)
-                self.assertIn(f"te_pa_v_st_amt <= {budget}", loop)
-                self.assertIn(f"{after} >= {reserve}", loop)
+                self.assertIn("te_pa_v_st_pay > 0", loop)
+                self.assertIn("value = te_pa_st_after_pay }", loop)
                 if name != "te_pa_strength_buy_conn":
-                    self.assertIn("te_pa_spend_funds = { AMOUNT = te_pa_v_st_amt USE = points }", loop)
+                    self.assertIn("te_pa_spend_funds = { AMOUNT = te_pa_v_st_pay USE = points }", loop)
+        # What a step pays: the price of the room below the ceiling (a point at most), no more than the budget left and
+        # no more than what it holds above the reserve.
+        values = parse(STRENGTH_VALUES)
+        for name, budget, reserve, held in (("te_pa_st_pay_value", "te_pa_v_st_budget", "te_pa_v_st_reserve", "te_pa_v_funds"),
+                                            ("te_pa_st_conn_pay_value", "te_pa_v_st_conn_budget",
+                                             "te_pa_v_st_conn_reserve", "te_pa_v_conn")):
+            ops = list(items(values[name][1]))
+            with self.subTest(value=name):
+                self.assertEqual(ops[:2], [("value", "te_pa_v_st_amt"), ("multiply", "te_pa_st_room")])
+                self.assertIn(("max", budget), ops)
+                above = [v for k, v in ops if k == "max" and isinstance(v, dict)]
+                self.assertEqual(dict(items(above[0])), {"value": held, "subtract": reserve})
+                self.assertIn(("min", "0"), ops)
+
+    def test_a_dear_point_is_bought_in_part(self):
+        """A point that costs more than what is left of the budget is bought in part, so a firm whose half-quarter
+        income is below a point's price still climbs (the median firm of the 1882 snapshot)."""
+        values = parse(STRENGTH_VALUES)
+
+        def run(env, name):
+            return evaluate(values[name][1], env, values)
+        env = {"te_pa_v_st_s": 30, "te_pa_v_st_ceil": 40, "te_pa_v_st_amt": 195.0, "te_pa_v_st_budget": 88.0,
+               "te_pa_v_funds": 1000.0, "te_pa_v_st_reserve": 500.0}
+        pay = run(env, "te_pa_st_pay_value")
+        self.assertAlmostEqual(pay, 88.0)
+        env["te_pa_v_st_pay"] = pay
+        self.assertAlmostEqual(run(env, "te_pa_st_after_pay"), 30 + 88 / 195)
+        # the reserve binds before the budget
+        env.update({"te_pa_v_funds": 550.0})
+        self.assertAlmostEqual(run(env, "te_pa_st_pay_value"), 50.0)
+        # at the ceiling's fraction it pays for that much only, and stops at the ceiling
+        env.update({"te_pa_v_st_s": 39.5, "te_pa_v_funds": 10000.0, "te_pa_v_st_budget": 1000.0})
+        pay = run(env, "te_pa_st_pay_value")
+        self.assertAlmostEqual(pay, 97.5)
+        env["te_pa_v_st_pay"] = pay
+        self.assertAlmostEqual(run(env, "te_pa_st_after_pay"), 40)
+        # nothing left of the budget, or nothing above the reserve: nothing paid
+        env.update({"te_pa_v_st_s": 30, "te_pa_v_st_budget": 0.0})
+        self.assertEqual(run(env, "te_pa_st_pay_value"), 0)
+        env.update({"te_pa_v_st_budget": 100.0, "te_pa_v_funds": 400.0})
+        self.assertEqual(run(env, "te_pa_st_pay_value"), 0)
+
         # Every while in the file has a fixed count.
         for m in re.finditer(r"while = \{", self.text):
             self.assertRegex(inner(self.text, m.start()), r"^\s*count = ")
@@ -271,7 +312,6 @@ class BuyingTest(unittest.TestCase):
         self.assertIn("te_pa_strength_buy_order = { N = te_pa_buy_points_quarter }", quarter)
         self.assertIn("te_pa_strength_buy_conn = { H = reg N = te_pa_buy_points_quarter }", quarter)
         self.assertIn("te_pa_strength_buy_order = { N = te_pa_rollover_points }", block(self.text, "te_pa_strength_rollover"))
-        values = parse(STRENGTH_VALUES)
         self.assertLessEqual(float(values["te_pa_rollover_points"][1]), 20)
         # The quarter's budget is half of its income.
         budget = list(items(values["te_pa_st_budget_value"][1]))

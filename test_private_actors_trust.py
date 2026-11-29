@@ -284,7 +284,7 @@ class SpendTest(unittest.TestCase):
         for path in sorted((ROOT / "common").rglob("te_pa_*.txt")):
             for m in re.finditer(r"te_pa_spend_funds = \{ AMOUNT = (\S+) USE = \w+ \}", path.read_text(encoding="utf-8-sig")):
                 # a holding's value by its token, or the strength step's staged sum (te_pa_strength_effects.txt)
-                self.assertRegex(m.group(1), r"^te_pa_(\w|\$H\$)+_value$|^te_pa_v_st_amt$", path.name)
+                self.assertRegex(m.group(1), r"^te_pa_(\w|\$H\$)+_value$|^te_pa_v_st_(amt|pay)$", path.name)
 
 
 class DispatchTest(unittest.TestCase):

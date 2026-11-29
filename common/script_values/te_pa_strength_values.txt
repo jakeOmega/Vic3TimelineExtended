@@ -80,6 +80,7 @@ te_pa_world_factor_value = {
 te_pa_v_st_s = { value = 0 if = { limit = { has_variable = te_pa_st_s } value = var:te_pa_st_s } }
 te_pa_v_st_ceil = { value = 0 if = { limit = { has_variable = te_pa_st_ceil } value = var:te_pa_st_ceil } }
 te_pa_v_st_amt = { value = 0 if = { limit = { has_variable = te_pa_st_amt } value = var:te_pa_st_amt } }
+te_pa_v_st_pay = { value = 0 if = { limit = { has_variable = te_pa_st_pay } value = var:te_pa_st_pay } }
 te_pa_v_st_budget = { value = 0 if = { limit = { has_variable = te_pa_st_budget } value = var:te_pa_st_budget } }
 te_pa_v_st_reserve = { value = 0 if = { limit = { has_variable = te_pa_st_reserve } value = var:te_pa_st_reserve } }
 te_pa_v_st_conn_budget = { value = 0 if = { limit = { has_variable = te_pa_st_conn_budget } value = var:te_pa_st_conn_budget } }
@@ -123,10 +124,23 @@ te_pa_upkeep_factor = {
 	add = 1
 }
 
-# Any scope: the staged strength after one point bought, never past the staged ceiling or 100.
-te_pa_st_after_point = {
+# Any scope: the room below the staged ceiling a step may buy, at most one point.
+te_pa_st_room = {
+	value = te_pa_v_st_ceil
+	subtract = te_pa_v_st_s
+	min = 0
+	max = 1
+}
+
+# Any scope: the staged strength after te_pa_st_pay is paid at the staged price te_pa_st_amt (a point's), so a point
+# that costs more than what is left of the budget is bought in part: the strength rises by the share of it paid for,
+# never past the staged ceiling or 100.
+te_pa_st_after_pay = {
 	value = te_pa_v_st_s
-	add = 1
+	add = {
+		value = te_pa_v_st_pay
+		divide = { value = te_pa_v_st_amt min = 0.01 }
+	}
 	max = te_pa_v_st_ceil
 	max = 100
 }
@@ -188,18 +202,41 @@ te_pa_st_conn_reserve_value = {
 	multiply = te_pa_buy_reserve_years
 }
 
-# Funds after the staged sum is spent, and Connections after it.
-te_pa_st_funds_after = {
-	value = te_pa_v_funds
-	subtract = te_pa_v_st_amt
+# Company scope: what a step of buying pays in Funds (te_pa_st_pay): the price of the room it has below its ceiling (a
+# point, or what is left of one), no more than what is left of the budget, and no more than it holds above the
+# reserve; 0 when either is spent.
+te_pa_st_pay_value = {
+	value = te_pa_v_st_amt
+	multiply = te_pa_st_room
+	max = te_pa_v_st_budget
+	max = {
+		value = te_pa_v_funds
+		subtract = te_pa_v_st_reserve
+	}
+	min = 0
 }
-te_pa_st_conn_after = {
-	value = te_pa_v_conn
-	subtract = te_pa_v_st_amt
+
+# Company scope: the same in Connections (the captured regulator).
+te_pa_st_conn_pay_value = {
+	value = te_pa_v_st_amt
+	multiply = te_pa_st_room
+	max = te_pa_v_st_conn_budget
+	max = {
+		value = te_pa_v_conn
+		subtract = te_pa_v_st_conn_reserve
+	}
+	min = 0
 }
+
+# Connections after the staged upkeep (te_pa_st_amt) or payment (te_pa_st_pay) is paid.
 te_pa_conn_after_st = {
 	value = te_pa_v_conn
 	subtract = te_pa_v_st_amt
+	min = 0
+}
+te_pa_conn_after_st_pay = {
+	value = te_pa_v_conn
+	subtract = te_pa_v_st_pay
 	min = 0
 }
 

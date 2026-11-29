@@ -10,7 +10,7 @@
 # Then, once every holding has paid, the firm buys points (te_pa_strength_buy_quarter): the holding that serves its
 # goal first, then the others in a fixed order; each holding at most te_pa_buy_points_quarter points, all of them
 # together no more than half of the quarter's income, and never below a reserve of a year's upkeep of everything it
-# holds. A concession takes the same step and buys on its slot (te_pa_cn_strength_step, after the firm's other
+# holds; a point dearer than what is left is bought in part. A concession takes the same step and buys on its slot (te_pa_cn_strength_step, after the firm's other
 # holdings). At its yearly turn, once it has taken its moves, a firm that was short of Funds for no move open to it
 # but for money spends what it holds above the reserve on points past the half-income limit (te_pa_strength_rollover).
 #
@@ -19,7 +19,8 @@
 #   te_pa_<h>_upk    its upkeep a quarter             te_pa_<h>_st     0 sound, 1 unpaid last quarter, 2 above its ceiling
 #   te_pa_st_budget  what is left of the quarter's half-income limit (the turn's roll-over: its Funds)
 #   te_pa_st_conn_budget  the same in Connections     te_pa_st_reserve, te_pa_st_conn_reserve  the reserves
-#   te_pa_st_s, te_pa_st_ceil, te_pa_st_amt  the step's stage (the strength, the ceiling, a sum)
+#   te_pa_st_s, te_pa_st_ceil, te_pa_st_amt, te_pa_st_pay  the step's stage (the strength, the ceiling, a point's
+#     price or the upkeep, what a step of buying pays)
 #   te_pa_short_of_funds  1: at this turn some move open to it but for money was not affordable (te_pa_note_short)
 #   te_pa_cn_upk_sum  its concessions' upkeep this quarter (their steps, for the reserve)
 #   te_pa_st_bought_q  1 when it bought a point in Funds this quarter (the strength_bought self-check)
@@ -154,10 +155,12 @@ te_pa_strength_buy_order = {
 	}
 }
 
-# Company scope. Up to N points of holding H in Funds (a fixed count: no unbounded loop), each at its price for the
-# strength it has (te_pa_<h>_price_value) through te_pa_spend_funds (USE points), while it is below its ceiling, the
-# price is within what is left of the budget (te_pa_st_budget: half the quarter's income, or at the roll-over its
-# Funds), and what it would leave is at least the reserve (te_pa_st_reserve). Then the next point's price.
+# Company scope. Up to N points of holding H in Funds (a fixed count of steps: no unbounded loop). Each step stages the
+# price of the next point at the strength it has (te_pa_<h>_price_value) and pays for the room below its ceiling, at
+# most a point, no more than what is left of the budget (te_pa_st_budget: half the quarter's income, or at the
+# roll-over its Funds) and no more than it holds above the reserve (te_pa_st_reserve), through te_pa_spend_funds (USE
+# points): a point dearer than what is left is bought in part (te_pa_st_after_pay), so a firm whose quarter's half
+# income is less than a point still climbs. A step with nothing to pay does nothing. Then the next point's price.
 te_pa_strength_buy = {
 	if = {
 		limit = {
@@ -169,18 +172,18 @@ te_pa_strength_buy = {
 			set_variable = { name = te_pa_st_s value = te_pa_v_$H$ }
 			set_variable = { name = te_pa_st_ceil value = var:te_pa_$H$_ceil }
 			set_variable = { name = te_pa_st_amt value = te_pa_$H$_price_value }
+			set_variable = { name = te_pa_st_pay value = te_pa_st_pay_value }
 			if = {
 				limit = {
 					te_pa_v_st_s < te_pa_v_st_ceil
 					te_pa_v_st_amt > 0
-					te_pa_v_st_amt <= te_pa_v_st_budget
-					te_pa_st_funds_after >= te_pa_v_st_reserve
+					te_pa_v_st_pay > 0
 				}
-				te_pa_spend_funds = { AMOUNT = te_pa_v_st_amt USE = points }
+				te_pa_spend_funds = { AMOUNT = te_pa_v_st_pay USE = points }
 				if = {
 					limit = { var:te_pa_spent ?= 1 }
-					set_variable = { name = te_pa_st_budget value = { value = te_pa_v_st_budget subtract = te_pa_v_st_amt } }
-					set_variable = { name = te_pa_$H$ value = te_pa_st_after_point }
+					set_variable = { name = te_pa_st_budget value = { value = te_pa_v_st_budget subtract = te_pa_v_st_pay } }
+					set_variable = { name = te_pa_$H$ value = te_pa_st_after_pay }
 					set_variable = { name = te_pa_st_bought_q value = 1 }
 				}
 			}
@@ -190,8 +193,8 @@ te_pa_strength_buy = {
 	}
 }
 
-# Company scope. Up to N points of holding H in Connections (the captured regulator): the same limits, in Connections
-# (te_pa_st_conn_budget, half a quarter's inflow; te_pa_st_conn_reserve), and Funds are never touched.
+# Company scope. Up to N points of holding H in Connections (the captured regulator): the same steps and limits, in
+# Connections (te_pa_st_conn_budget, half a quarter's inflow; te_pa_st_conn_reserve), and Funds are never touched.
 te_pa_strength_buy_conn = {
 	if = {
 		limit = {
@@ -203,16 +206,16 @@ te_pa_strength_buy_conn = {
 			set_variable = { name = te_pa_st_s value = te_pa_v_$H$ }
 			set_variable = { name = te_pa_st_ceil value = var:te_pa_$H$_ceil }
 			set_variable = { name = te_pa_st_amt value = te_pa_$H$_price_value }
+			set_variable = { name = te_pa_st_pay value = te_pa_st_conn_pay_value }
 			if = {
 				limit = {
 					te_pa_v_st_s < te_pa_v_st_ceil
 					te_pa_v_st_amt > 0
-					te_pa_v_st_amt <= te_pa_v_st_conn_budget
-					te_pa_st_conn_after >= te_pa_v_st_conn_reserve
+					te_pa_v_st_pay > 0
 				}
-				set_variable = { name = te_pa_conn value = te_pa_conn_after_st }
-				set_variable = { name = te_pa_st_conn_budget value = { value = te_pa_v_st_conn_budget subtract = te_pa_v_st_amt } }
-				set_variable = { name = te_pa_$H$ value = te_pa_st_after_point }
+				set_variable = { name = te_pa_conn value = te_pa_conn_after_st_pay }
+				set_variable = { name = te_pa_st_conn_budget value = { value = te_pa_v_st_conn_budget subtract = te_pa_v_st_pay } }
+				set_variable = { name = te_pa_$H$ value = te_pa_st_after_pay }
 			}
 		}
 		set_variable = { name = te_pa_st_s value = te_pa_v_$H$ }
@@ -318,37 +321,44 @@ te_pa_cn_strength_step = {
 }
 
 # Up to te_pa_buy_points_quarter points of the loaded concession, from what is left of its firm's quarter's budget and
-# above its reserve (te_pa_strength_buy's limits; a retrenching firm buys none), each through its firm's
-# te_pa_spend_funds (USE points).
+# above its reserve (te_pa_strength_buy's steps and limits, a dear point bought in part; a retrenching firm buys none),
+# each through its firm's te_pa_spend_funds (USE points).
 te_pa_cn_strength_buy = {
 	while = {
 		count = te_pa_buy_points_quarter
 		set_variable = { name = te_pa_st_s value = te_pa_v_cn_w_str }
 		set_variable = { name = te_pa_st_ceil value = var:te_pa_c$N$_ceil }
 		set_variable = { name = te_pa_st_amt value = te_pa_cn_price_value }
-		scope:te_pa_cn_firm = { set_variable = { name = te_pa_st_amt value = scope:te_pa_cn_state.var:te_pa_st_amt } }
+		scope:te_pa_cn_firm = {
+			set_variable = { name = te_pa_st_s value = scope:te_pa_cn_state.var:te_pa_st_s }
+			set_variable = { name = te_pa_st_ceil value = scope:te_pa_cn_state.var:te_pa_st_ceil }
+			set_variable = { name = te_pa_st_amt value = scope:te_pa_cn_state.var:te_pa_st_amt }
+			set_variable = { name = te_pa_st_pay value = 0 }
+			if = {
+				limit = { te_pa_retrenching = no }
+				set_variable = { name = te_pa_st_pay value = te_pa_st_pay_value }
+			}
+		}
+		set_variable = { name = te_pa_st_pay value = scope:te_pa_cn_firm.var:te_pa_st_pay }
 		if = {
 			limit = {
 				te_pa_v_st_s > 0
 				te_pa_v_st_s < te_pa_v_st_ceil
 				te_pa_v_st_amt > 0
-				scope:te_pa_cn_firm = {
-					te_pa_retrenching = no
-					te_pa_v_st_amt <= te_pa_v_st_budget
-					te_pa_st_funds_after >= te_pa_v_st_reserve
-				}
+				te_pa_v_st_pay > 0
 			}
 			scope:te_pa_cn_firm = {
-				te_pa_spend_funds = { AMOUNT = te_pa_v_st_amt USE = points }
+				te_pa_spend_funds = { AMOUNT = te_pa_v_st_pay USE = points }
 				if = {
 					limit = { var:te_pa_spent ?= 1 }
-					set_variable = { name = te_pa_st_budget value = { value = te_pa_v_st_budget subtract = te_pa_v_st_amt } }
+					set_variable = { name = te_pa_st_budget value = { value = te_pa_v_st_budget subtract = te_pa_v_st_pay } }
 				}
 			}
 			if = {
 				limit = { scope:te_pa_cn_firm = { var:te_pa_spent ?= 1 } }
-				set_variable = { name = te_pa_cn_w_str value = te_pa_st_after_point }
+				set_variable = { name = te_pa_cn_w_str value = te_pa_st_after_pay }
 			}
 		}
 	}
+	te_pa_drop = { VAR = te_pa_st_pay }
 }
