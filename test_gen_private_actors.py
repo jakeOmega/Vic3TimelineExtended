@@ -374,6 +374,92 @@ class OutputsTest(unittest.TestCase):
         self.assertIn(f"var:te_pa_r_reason_good ?= {plan.good_index('coal')} }}\n\t\tlocalization_key = coal\n", good)
 
 
+class StandingReadingsTest(unittest.TestCase):
+    """Standing's resting level (second pass § 6.7; the owner's four sources, 2026-11-29): the political climate's
+    table against the real ideologies and groups (the temperament tables' rule), and the generated readings."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.data = gen.Data.from_state(state())
+        cls.plan = gen.build_plan(state())
+        cls.values = read(gen.VALUES_OUT)
+        cls.effects = read(gen.EFFECTS_OUT)
+        cls.triggers = read(gen.TRIGGERS_OUT)
+
+    def test_every_character_ideology_is_signed_for_business(self):
+        ideologies = self.data.character_ideologies()
+        self.assertEqual(set(cfg.IDEOLOGY_BUSINESS), set(ideologies), "every character ideology, and no other")
+        for ideology, (sign, reason) in cfg.IDEOLOGY_BUSINESS.items():
+            with self.subTest(ideology=ideology):
+                self.assertIn(sign, (-1, 0, 1))
+                self.assertTrue(reason.strip())
+        signs = {i: s for i, (s, _r) in cfg.IDEOLOGY_BUSINESS.items()}
+        self.assertEqual(signs["ideology_market_liberal"], 1)
+        self.assertEqual(signs["ideology_communist_leader"], -1)
+        self.assertEqual(signs["ideology_moderate"], 0)
+        for ig, (sign, reason) in cfg.IG_BUSINESS.items():
+            with self.subTest(ig=ig):
+                self.assertIn(ig, self.plan.igs)
+                self.assertIn(sign, (-1, 1))
+                self.assertTrue(reason.strip())
+        self.assertEqual({ig: s for ig, (s, _r) in cfg.IG_BUSINESS.items()},
+                         {"ig_industrialists": 1, "ig_petty_bourgeoisie": 1, "ig_trade_unions": -1})
+
+    def test_the_climate_triggers_follow_the_tables(self):
+        for sign, name in ((1, "friendly"), (-1, "hostile")):
+            body = block(self.triggers, f"te_pa_gen_ig_business_{name}")
+            with self.subTest(side=name):
+                for ig, (s, _r) in cfg.IG_BUSINESS.items():
+                    if s == sign:
+                        self.assertIn(f"\t\tis_interest_group_type = {ig}\n", body)
+                    else:
+                        self.assertIn(f"NOT = {{ is_interest_group_type = {ig} }}", body)
+                held = set(re.findall(r"has_ideology = ideology:(\w+)", body))
+                self.assertEqual(held, {i for i, (s, _r) in cfg.IDEOLOGY_BUSINESS.items() if s == sign})
+                self.assertIn("leader ?= {", body)
+
+    def test_the_wage_walk_names_each_staffed_building_with_its_jobs(self):
+        walk = block(self.effects, "te_pa_gen_wage_walk")
+        for s in self.plan.sectors:
+            for b in s.buildings:
+                jobs = self.plan.jobs[b]
+                line = (f"if = {{ limit = {{ has_building = {b} }} b:{b} = {{ te_pa_wage_building = {{ JOBS = {jobs} }} "
+                        f"}} }}")
+                with self.subTest(company=s.company, building=b):
+                    if jobs > 0:
+                        self.assertIn(line, walk)
+                    else:
+                        self.assertNotIn(f"has_building = {b} }} b:{b}", walk)
+        self.assertIn("var:te_pa_seat ?= {", walk)
+        self.assertNotIn("save_scope_value_as", walk)
+        kouppas = walk[walk.index("company_type:company_kouppas"):]
+        kouppas = kouppas[:kouppas.index("else_if")]
+        self.assertIn("building_tooling_workshop }", kouppas)
+        self.assertIn("building_motor_industry }", kouppas)
+
+    def test_the_seat_and_price_readings(self):
+        own = block(self.values, "te_pa_gen_seat_own_levels")
+        for s in self.plan.sectors:
+            with self.subTest(company=s.company):
+                self.assertIn(f"is_company_type = company_type:{s.company} }} var:te_pa_seat ?= "
+                              f"{{ add = te_pa_gen_seat_levels_{s.company} }}", own)
+        price = block(self.values, "te_pa_gen_out_price_now")
+        outputs = {s.output: s.output_local for s in self.plan.sectors if s.output}
+        for good, local in outputs.items():
+            n = self.plan.good_index(good)
+            with self.subTest(good=good):
+                if local:
+                    branch = price[price.index(f"var:te_pa_g_out_good ?= {n} }}"):]
+                    branch = branch[:branch.index("\n\t}\n")]
+                    self.assertIn(f"sg:{good} ?= {{", branch)
+                    self.assertIn("var:te_pa_seat ?= {", branch)
+                    self.assertIn("state_goods_pricier", branch)
+                else:
+                    self.assertIn(f"var:te_pa_g_out_good ?= {n} }} add = te_pa_gen_firm_price_{good} }}", price)
+                    self.assertIn(f"\nte_pa_gen_firm_price_{good} = ", self.values)
+        self.assertTrue(any(outputs.values()), "a local output (electricity) is read at its seat")
+
+
 class MarketGuardTest(unittest.TestCase):
     """A country that has lost every state while a war it is in runs on stays in the game with no market and no
     capital (docs/vanilla/vanilla_known_bugs.md). te_pa_gen_mkt_levels walked every country and compared each one's
@@ -657,7 +743,9 @@ class AuditsTest(unittest.TestCase):
               "common/scripted_effects/te_pa_tech_effects.txt",
               "common/scripted_effects/te_pa_debug_effects.txt",
               # Task 9: the concession's site search the generated per-type search calls
-              "common/scripted_effects/te_pa_abroad_effects.txt")
+              "common/scripted_effects/te_pa_abroad_effects.txt",
+              # Standing's wage term (2026-11-29): the building step the generated wage walk calls
+              "common/scripted_effects/te_pa_core_effects.txt")
 
     @classmethod
     def setUpClass(cls):

@@ -440,6 +440,19 @@ annotated sheets.
 - **Standing** gains two sources a player can see: its anchor falls by a fifth of its cartel's strength (the public
   pays the cartel's prices) and by 10 for a harsh company town, and rises by 5 for a mild one. The foundation's
   term is unchanged.
+- **Standing's four more sources** (**owner**, 2026-11-29: "All four sound good! Price is a nice idea."; the sizes
+  are first guesses). The overnight run left 43% of firms at exactly 50, since only a cartel or a company town moved
+  the neutral value. Each is its own term, written to the firm and its row:
+  - *the political climate*, ±10: in the home country the clout of the interest groups friendly to business (the
+    Industrialists, the Petite Bourgeoisie, and any other group led by a market liberal) less that of those hostile
+    to it (the Trade Unions, and any other group led by a socialist), ×20; a marginalized group counts nothing;
+  - *employment*, 0 to +10: its building types' levels in its seat state over that state's building levels, full
+    at a quarter;
+  - *wages*, ±5: the wage share at its works, 1 less profit over value added (`earnings` × its staff, against
+    `weekly_profit` × 52), 0 at a half, +5 at three quarters, −5 at a quarter; the owner: "We'll have to see how good
+    the wage proxy is", so it ships with the `wage_share` self-check and a fallback of 0;
+  - *the price of its good*, −10 to +5: its main output's price against base, −10 at 40% or more above, +5 at 20%
+    or more below; a local good counts at its seat's price, since people pay for dear electricity too.
 - **The ledger** stops filling with routine money: a firm's new patronage or campaign line replaces its last line
   of the same verb (the size summed over the year) instead of adding one.
 - **Trouble's line** for the petition for protection stays at 60. A concession without a basis (+30) and a closed

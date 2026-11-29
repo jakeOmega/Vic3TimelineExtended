@@ -692,10 +692,15 @@ Connections, from 0 to 100, are its reach into government: they grow with its
 years and while its executive's interest group is in government, fade a little
 each quarter, and pay for stalling or speeding a law and for a captured
 regulator.
-Standing, from 0 to 100, is how the public regards it: it drifts toward 50,
-lower by a fifth of the strength of a cartel you know of, 10 lower with a harsh
-company town and 5 higher with a mild one; a foundation raises it, and an
-exposure costs it 15.
+Standing, from 0 to 100, is how the public regards it: it drifts toward a
+resting level of 50, lower by a fifth of the strength of a cartel you know of,
+10 lower with a harsh company town and 5 higher with a mild one, and moved by
+four things more: your politics (up to 10 either way, by the clout of the
+interest groups friendly to business against those hostile to it), how large an
+employer it is in its state (up to 10 higher), the share of its works' earnings
+it pays in wages (up to 5 either way), and the price of its good (up to 10
+lower when expensive, up to 5 higher when cheap). A foundation raises it, and
+an exposure costs it 15.
 
 Market Power, from 0 to 100, is how far a firm can set its own prices: its hold
 on your market times its reach. Hold is its share of what your market consumes
