@@ -930,6 +930,7 @@ te_pa_gen_ver_state = {
 		te_pa_gen_town_remove_all = yes
 		te_pa_gen_lift_remove_all = yes
 		te_pa_gen_cn_remove_all = yes
+		te_pa_gen_cn_pull_clear = yes
 		te_pa_gen_post_remove_all = yes
 		if = {
 			limit = { has_variable = te_pa_st_found_type }

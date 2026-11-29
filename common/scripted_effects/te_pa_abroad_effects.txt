@@ -36,7 +36,10 @@
 #   te_pa_c<N>_tw         its frontier trade a week (C3: te_pa_cn_trade_week_value), a trading post's new money; 0 for
 #                         a quarter whose upkeep went unpaid
 #   te_pa_c<N>_sf         1: its privilege or trade covers its upkeep, so it keeps itself (retrenchment passes it over)
-# On the state, for the state pulse: te_pa_st_cn_mult1, _mult2 (each slot's modifier multiplier: its draw, C4). The
+# On the state, for the state pulse: te_pa_st_cn_mult1, _mult2 (each slot's modifier multiplier: its draw, C4), and
+# te_pa_pull_<group> (the concession's pull on the investment AI, read by each firm building's ai_value: written with
+# the multipliers, te_pa_gen_cn_pull_add, and cleared with the modifiers, te_pa_gen_cn_pull_clear;
+# gen_pa_concession_pull.py). The
 # global list te_pa_concession_states indexes every state with a slot (rebuilt from the states when missing:
 # te_pa_cn_index_check; cleared by the teardown). A quarter loads a slot into the state's work variables (te_pa_cn_w_*,
 # te_pa_cn_load) and saves it back (te_pa_cn_save), so one set of values serves both slots. The state card stages
@@ -726,6 +729,7 @@ te_pa_cn_slot_quarter = {
 				}
 			}
 			te_pa_gen_cn_remove_all = yes
+			te_pa_gen_cn_pull_clear = yes
 		}
 		set_variable = { name = te_pa_c$N$_firm value = scope:te_pa_cn_firm }
 		set_variable = { name = te_pa_c$N$_home value = scope:te_pa_home }
@@ -1390,7 +1394,9 @@ te_pa_cn_rival_win = {
 # another country while it stands on a legal basis, none on the frontier); one type's two slots share one modifier at
 # the sum (slot 2 folded into slot 1, slot 2 applied first, so a same-named add never stacks); a slot at 0 is cleared,
 # and a state with none leaves the index. The concession_draw self-check reads first, before this month's writes move
-# the sums, and arms before the writes, while the sums still hold last month's.
+# the sums, and arms before the writes, while the sums still hold last month's. The pull on the investment AI
+# (te_pa_pull_<group>) is cleared before the writes and added slot by slot with the multipliers, so two slots on one
+# group add up, and goes with the multipliers when no slot is left.
 te_pa_cn_state_monthly = {
 	te_pa_cn_draw_debug_read = yes
 	if = {
@@ -1404,6 +1410,7 @@ te_pa_cn_state_monthly = {
 		te_pa_cn_stale = { N = 2 }
 		te_pa_cn_draw_debug_arm = { N = 1 M = 2 }
 		te_pa_cn_draw_debug_arm = { N = 2 M = 1 }
+		te_pa_gen_cn_pull_clear = yes
 		te_pa_cn_mult_write = { N = 1 }
 		te_pa_cn_mult_write = { N = 2 }
 		if = {
@@ -1427,6 +1434,7 @@ te_pa_cn_state_monthly = {
 			}
 			te_pa_drop = { VAR = te_pa_st_cn_mult1 }
 			te_pa_drop = { VAR = te_pa_st_cn_mult2 }
+			te_pa_gen_cn_pull_clear = yes
 			if = {
 				limit = { has_global_variable_list = te_pa_concession_states }
 				remove_list_global_variable = { name = te_pa_concession_states target = this }
@@ -1473,13 +1481,20 @@ te_pa_cn_stale = {
 # loaded), its draw of investment (the Concessions track's C4), only while it draws (te_pa_cn_draws): 0 for an empty
 # slot, for one with no legal basis (plan P8; a first-version slot reads as without one until its first quarter) and for
 # one kept quietly (the modifier carries the company's name, which the home could read on the host's state, so a quiet
-# concession works the state unseen and draws nothing).
+# concession works the state unseen and draws nothing). Under the same test, its pull on the investment AI
+# (second pass § 6.5, "What the host gets"): te_pa_cn_pull_value, the multiplier times te_pa_cn_pull_full, added to
+# te_pa_pull_<group> for each group its firm type draws to (te_pa_gen_cn_pull_add; the pulse cleared them first), which
+# each firm building type's ai_value reads (gen_pa_concession_pull.py).
 te_pa_cn_mult_write = {
 	set_variable = { name = te_pa_st_cn_mult$N$ value = 0 }
 	if = {
 		limit = { te_pa_cn_draws = { N = $N$ } }
 		te_pa_cn_load = { N = $N$ }
 		set_variable = { name = te_pa_st_cn_mult$N$ value = te_pa_cn_mult_value }
+		if = {
+			limit = { te_pa_cn_pull_value > 0 }
+			te_pa_gen_cn_pull_add = { N = $N$ }
+		}
 		te_pa_cn_unload = yes
 	}
 }
@@ -2304,6 +2319,7 @@ te_pa_abroad_teardown = {
 				te_pa_gen_cn_remove_all = yes
 				te_pa_drop = { VAR = te_pa_st_cn_mult1 }
 				te_pa_drop = { VAR = te_pa_st_cn_mult2 }
+				te_pa_gen_cn_pull_clear = yes
 			}
 			clear_global_variable_list = te_pa_concession_states
 		}

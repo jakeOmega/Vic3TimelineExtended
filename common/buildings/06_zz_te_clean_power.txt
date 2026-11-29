@@ -52,6 +52,13 @@ building_hydro_plant = {
 	}
 	ownership_type = self
 	background = "gfx/interface/icons/building_icons/backgrounds/building_panel_bg_monuments.dds"
+
+	# Private Actors (second pass § 6.5): the engine's base, and a concession's pull in this state
+	# (gen_pa_concession_pull.py)
+	ai_value = {
+		value = te_pa_gen_ai_base_value
+		add = te_pa_gen_ai_pull_building_hydro_plant
+	}
 }
 
 building_nuclear_plant = {
@@ -73,6 +80,13 @@ building_nuclear_plant = {
 	required_construction = construction_cost_mega_high
 	ownership_type = self
 	background = "gfx/interface/icons/building_icons/backgrounds/building_panel_bg_monuments.dds"
+
+	# Private Actors (second pass § 6.5): the engine's base, and a concession's pull in this state
+	# (gen_pa_concession_pull.py)
+	ai_value = {
+		value = te_pa_gen_ai_base_value
+		add = te_pa_gen_ai_pull_building_nuclear_plant
+	}
 }
 
 building_renewable_energy_plant = {
@@ -94,6 +108,13 @@ building_renewable_energy_plant = {
 	required_construction = construction_cost_super_high
 	ownership_type = self
 	background = "gfx/interface/icons/building_icons/backgrounds/building_panel_bg_monuments.dds"
+
+	# Private Actors (second pass § 6.5): the engine's base, and a concession's pull in this state
+	# (gen_pa_concession_pull.py)
+	ai_value = {
+		value = te_pa_gen_ai_base_value
+		add = te_pa_gen_ai_pull_building_renewable_energy_plant
+	}
 }
 
 building_fusion_plant = {

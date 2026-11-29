@@ -35,7 +35,10 @@ building_airport = {
 
 	required_construction = construction_cost_super_high
 	# The engine's base, under a name so it can be tuned (te_ai_coverage_values.txt, #1822).
-	ai_value = { value = te_infrastructure_ai_value }
+	ai_value = {
+		value = te_infrastructure_ai_value
+		add = te_pa_gen_ai_pull_building_airport  # a concession's pull in this state (gen_pa_concession_pull.py)
+	}
 	ownership_type = self
 	background = "gfx/interface/icons/building_icons/backgrounds/building_panel_bg_monuments.dds"
 }
@@ -63,7 +66,10 @@ building_highway = {
 
 	required_construction = construction_cost_super_high
 	# The engine's base, under a name so it can be tuned (te_ai_coverage_values.txt, #1822).
-	ai_value = { value = te_infrastructure_ai_value }
+	ai_value = {
+		value = te_infrastructure_ai_value
+		add = te_pa_gen_ai_pull_building_highway  # a concession's pull in this state (gen_pa_concession_pull.py)
+	}
 	ownership_type = self
 	background = "gfx/interface/icons/building_icons/backgrounds/building_panel_bg_monuments.dds"
 }
@@ -95,7 +101,10 @@ building_network_infrastructure = {
 
 	required_construction = construction_cost_mega_high
 	# The engine's base, under a name so it can be tuned (te_ai_coverage_values.txt, #1822).
-	ai_value = { value = te_infrastructure_ai_value }
+	ai_value = {
+		value = te_infrastructure_ai_value
+		add = te_pa_gen_ai_pull_building_network_infrastructure  # a concession's pull in this state (gen_pa_concession_pull.py)
+	}
 	ownership_type = self
 	background = "gfx/interface/icons/building_icons/backgrounds/building_panel_bg_monuments.dds"
 }
