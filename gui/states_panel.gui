@@ -2376,6 +2376,9 @@ types state_panel_types
 		### tourism its Monuments row counts: it was above vanilla's grid, where
 		### its 200 units pushed every state's tiles down.
 		te_state_tourism_card = {}
+		### Private Actors (the second pass's W3): what the state holds of the firms, a line a holding
+		### with its effect here (te_state_pa_card, te_state_panel_widgets.gui).
+		te_state_pa_card = {}
 	}
 
 	type state_panel_population_content = flowcontainer {

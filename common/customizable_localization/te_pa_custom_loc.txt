@@ -2015,3 +2015,256 @@ te_pa_ex_why_now = {
 		localization_key = te_pa_ex_why_note_0
 	}
 }
+
+# ---------------------------------------------------------------------------
+# The state card's lines (the second pass's W3; te_pa_card_effects.txt, te_state_pa_line in
+# gui/te_state_panel_widgets.gui). A line is a container: te_pa_k_kind 1 works, 2 foundation, 3 company town (mild),
+# 4 company town (harsh), 5 laboratory, 6 concession, 7 trading post, 8 headquarters; te_pa_k_firm unset for a
+# concession kept quietly and a holding no firm keeps up.
+# ---------------------------------------------------------------------------
+
+# The name over a firm's first line in the state.
+te_pa_k_head = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = {
+			var:te_pa_k_kind ?= 6
+			NOT = { has_variable = te_pa_k_firm }
+		}
+		localization_key = te_pa_k_head_quiet
+	}
+	text = {
+		trigger = { NOT = { has_variable = te_pa_k_firm } }
+		localization_key = te_pa_k_head_gone
+	}
+	text = {
+		trigger = { var:te_pa_k_kind ?= 8 }
+		localization_key = te_pa_k_head_hq
+	}
+	text = {
+		trigger = { var:te_pa_k_kind ?= 1 }
+		localization_key = te_pa_k_head_works
+	}
+	text = {
+		localization_key = te_pa_k_head_firm
+	}
+}
+
+# Its hover.
+te_pa_k_head_hover = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = {
+			var:te_pa_k_kind ?= 6
+			NOT = { has_variable = te_pa_k_firm }
+		}
+		localization_key = te_pa_k_head_quiet_tt
+	}
+	text = {
+		trigger = { NOT = { has_variable = te_pa_k_firm } }
+		localization_key = te_pa_k_head_gone_tt
+	}
+	text = {
+		trigger = { var:te_pa_k_kind ?= 8 }
+		localization_key = te_pa_k_head_hq_tt
+	}
+	text = {
+		trigger = { var:te_pa_k_kind ?= 1 }
+		localization_key = te_pa_k_head_works_tt
+	}
+	text = {
+		trigger = { var:te_pa_k_kind ?= 6 }
+		localization_key = te_pa_k_head_foreign_tt
+	}
+	text = {
+		localization_key = te_pa_k_head_firm_tt
+	}
+}
+
+# The holding's name on its line (not drawn for the works and the headquarters).
+te_pa_k_name = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { var:te_pa_k_kind ?= 2 }
+		localization_key = te_pa_holding_found
+	}
+	text = {
+		trigger = { var:te_pa_k_kind ?= 3 }
+		localization_key = te_pa_holding_town
+	}
+	text = {
+		trigger = { var:te_pa_k_kind ?= 4 }
+		localization_key = te_pa_town_harsh_name
+	}
+	text = {
+		trigger = { var:te_pa_k_kind ?= 5 }
+		localization_key = te_pa_holding_lab
+	}
+	text = {
+		trigger = { var:te_pa_k_kind ?= 6 }
+		localization_key = te_pa_holding_concession
+	}
+	text = {
+		trigger = { var:te_pa_k_kind ?= 7 }
+		localization_key = te_pa_post_word
+	}
+	text = {
+		localization_key = te_pa_empty
+	}
+}
+
+# The holding's hover: a concession's is the host's Abroad row's (te_pa_ab_row_tt: one kept quietly names no firm).
+te_pa_k_line_hover = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { var:te_pa_k_kind ?= 2 }
+		localization_key = te_pa_k_found_tt
+	}
+	text = {
+		trigger = { var:te_pa_k_kind ?= 3 }
+		localization_key = te_pa_k_town_mild_tt
+	}
+	text = {
+		trigger = { var:te_pa_k_kind ?= 4 }
+		localization_key = te_pa_k_town_harsh_tt
+	}
+	text = {
+		trigger = { var:te_pa_k_kind ?= 5 }
+		localization_key = te_pa_k_lab_tt
+	}
+	text = {
+		trigger = { var:te_pa_k_kind ?= 6 }
+		localization_key = te_pa_ab_row_tt
+	}
+	text = {
+		trigger = { var:te_pa_k_kind ?= 7 }
+		localization_key = te_pa_k_post_line_tt
+	}
+	text = {
+		localization_key = te_pa_empty
+	}
+}
+
+# The first figure's label and hover: the window's labels and hovers where it has them.
+te_pa_k_v1_label = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = {
+			OR = {
+				var:te_pa_k_kind ?= 1
+				var:te_pa_k_kind ?= 8
+			}
+		}
+		localization_key = te_pa_relief_lift_word
+	}
+	text = {
+		trigger = { var:te_pa_k_kind ?= 2 }
+		localization_key = te_pa_aw_l_found_education
+	}
+	text = {
+		trigger = { var:te_pa_k_kind ?= 3 }
+		localization_key = te_pa_aw_l_town_sol
+	}
+	text = {
+		trigger = {
+			OR = {
+				var:te_pa_k_kind ?= 4
+				var:te_pa_k_kind ?= 5
+				var:te_pa_k_kind ?= 6
+			}
+		}
+		localization_key = te_pa_aw_l_throughput
+	}
+	text = {
+		trigger = { var:te_pa_k_kind ?= 7 }
+		localization_key = te_pa_k_l_colony
+	}
+	text = {
+		localization_key = te_pa_empty
+	}
+}
+te_pa_k_v1_hover = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = {
+			OR = {
+				var:te_pa_k_kind ?= 1
+				var:te_pa_k_kind ?= 8
+			}
+		}
+		localization_key = te_pa_k_lift_tt
+	}
+	text = {
+		trigger = { var:te_pa_k_kind ?= 2 }
+		localization_key = te_pa_aw_found_education_tt
+	}
+	text = {
+		trigger = { var:te_pa_k_kind ?= 3 }
+		localization_key = te_pa_aw_town_sol_tt
+	}
+	text = {
+		trigger = { var:te_pa_k_kind ?= 4 }
+		localization_key = te_pa_aw_town_tp_tt
+	}
+	text = {
+		trigger = { var:te_pa_k_kind ?= 5 }
+		localization_key = te_pa_aw_lab_tp_tt
+	}
+	text = {
+		trigger = { var:te_pa_k_kind ?= 6 }
+		localization_key = te_pa_k_cn_tp_tt
+	}
+	text = {
+		trigger = { var:te_pa_k_kind ?= 7 }
+		localization_key = te_pa_k_post_tt
+	}
+	text = {
+		localization_key = te_pa_empty
+	}
+}
+
+# The second figure's: a foundation's mortality, a mild town's migration pull, a laboratory's research.
+te_pa_k_v2_label = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { var:te_pa_k_kind ?= 2 }
+		localization_key = te_pa_aw_l_found_mortality
+	}
+	text = {
+		trigger = { var:te_pa_k_kind ?= 3 }
+		localization_key = te_pa_aw_l_town_migration
+	}
+	text = {
+		trigger = { var:te_pa_k_kind ?= 5 }
+		localization_key = te_pa_aw_l_lab_research
+	}
+	text = {
+		localization_key = te_pa_empty
+	}
+}
+te_pa_k_v2_hover = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { var:te_pa_k_kind ?= 2 }
+		localization_key = te_pa_aw_found_mortality_tt
+	}
+	text = {
+		trigger = { var:te_pa_k_kind ?= 3 }
+		localization_key = te_pa_aw_town_migration_tt
+	}
+	text = {
+		trigger = { var:te_pa_k_kind ?= 5 }
+		localization_key = te_pa_aw_lab_research_tt
+	}
+	text = {
+		localization_key = te_pa_empty
+	}
+}
