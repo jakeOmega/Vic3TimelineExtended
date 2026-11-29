@@ -532,8 +532,8 @@ te_pa_gen_stance_law_pro_capital_ministry_of_labor = {
 # small firm pays for nothing.
 te_pa_gen_stance_law_guilds_chartered_monopolies = {
 	value = 0
-	if = { limit = { has_variable = te_pa_share var:te_pa_share >= te_pa_gen_big_share } add = 2 }
-	if = { limit = { trigger_if = { limit = { has_variable = te_pa_share } var:te_pa_share < te_pa_gen_big_share } } add = -1 }
+	if = { limit = { te_pa_v_power >= te_pa_gen_big_share } add = 2 }
+	if = { limit = { te_pa_v_power < te_pa_gen_big_share } add = -1 }
 	min = -2
 	max = 2
 }
@@ -542,8 +542,8 @@ te_pa_gen_stance_law_guilds_chartered_monopolies = {
 # company construction efficiency +40% for every firm, against company throughput -10%.
 te_pa_gen_stance_law_freedom_of_contract = {
 	value = 0
-	if = { limit = { has_variable = te_pa_share var:te_pa_share >= te_pa_gen_big_share } add = 2 }
-	if = { limit = { trigger_if = { limit = { has_variable = te_pa_share } var:te_pa_share < te_pa_gen_big_share } } add = 1 }
+	if = { limit = { te_pa_v_power >= te_pa_gen_big_share } add = 2 }
+	if = { limit = { te_pa_v_power < te_pa_gen_big_share } add = 1 }
 	min = -2
 	max = 2
 }
@@ -552,8 +552,8 @@ te_pa_gen_stance_law_freedom_of_contract = {
 # throughput +10% and one more company slot, so the small firm gains while the big one is cut down.
 te_pa_gen_stance_law_trust_busting = {
 	value = 0
-	if = { limit = { has_variable = te_pa_share var:te_pa_share >= te_pa_gen_big_share } add = -2 }
-	if = { limit = { trigger_if = { limit = { has_variable = te_pa_share } var:te_pa_share < te_pa_gen_big_share } } add = 1 }
+	if = { limit = { te_pa_v_power >= te_pa_gen_big_share } add = -2 }
+	if = { limit = { te_pa_v_power < te_pa_gen_big_share } add = 1 }
 	min = -2
 	max = 2
 }
@@ -562,9 +562,9 @@ te_pa_gen_stance_law_trust_busting = {
 # capped at 40 elsewhere (§ 6.2); company throughput +10%, government dividends +10%.
 te_pa_gen_stance_law_regulated_utilities = {
 	value = 0
-	if = { limit = { has_variable = te_pa_share var:te_pa_share >= te_pa_gen_big_share } add = -1 }
-	if = { limit = { has_variable = te_pa_share var:te_pa_share >= te_pa_gen_big_share OR = { var:te_pa_g_f_infrastructure ?= 1 var:te_pa_g_f_power ?= 1 } } add = -1 }
-	if = { limit = { trigger_if = { limit = { has_variable = te_pa_share } var:te_pa_share < te_pa_gen_big_share } } add = 1 }
+	if = { limit = { te_pa_v_power >= te_pa_gen_big_share } add = -1 }
+	if = { limit = { te_pa_v_power >= te_pa_gen_big_share OR = { var:te_pa_g_f_infrastructure ?= 1 var:te_pa_g_f_power ?= 1 } } add = -1 }
+	if = { limit = { te_pa_v_power < te_pa_gen_big_share } add = 1 }
 	min = -2
 	max = 2
 }
@@ -573,10 +573,10 @@ te_pa_gen_stance_law_regulated_utilities = {
 # Enforcement (§ 6.2); government dividends +10% taken from every company, export advantage +10%.
 te_pa_gen_stance_law_dirigisme = {
 	value = 0
-	if = { limit = { has_variable = te_pa_share var:te_pa_share >= te_pa_gen_big_share var:te_pa_posture ?= 1 } add = 2 }
-	if = { limit = { trigger_if = { limit = { has_variable = te_pa_share } var:te_pa_share < te_pa_gen_big_share } var:te_pa_posture ?= 1 } add = 1 }
-	if = { limit = { has_variable = te_pa_share var:te_pa_share >= te_pa_gen_big_share NOT = { var:te_pa_posture ?= 1 } } add = -2 }
-	if = { limit = { trigger_if = { limit = { has_variable = te_pa_share } var:te_pa_share < te_pa_gen_big_share } NOT = { var:te_pa_posture ?= 1 } } add = -1 }
+	if = { limit = { te_pa_v_power >= te_pa_gen_big_share var:te_pa_posture ?= 1 } add = 2 }
+	if = { limit = { te_pa_v_power < te_pa_gen_big_share var:te_pa_posture ?= 1 } add = 1 }
+	if = { limit = { te_pa_v_power >= te_pa_gen_big_share NOT = { var:te_pa_posture ?= 1 } } add = -2 }
+	if = { limit = { te_pa_v_power < te_pa_gen_big_share NOT = { var:te_pa_posture ?= 1 } } add = -1 }
 	min = -2
 	max = 2
 }

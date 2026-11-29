@@ -259,8 +259,8 @@ te_pa_levy_shown_value = {
 # ---------------------------------------------------------------------------
 # An AI government's actions (§ 12.1): taken when a cartel's price effect passes a set level
 # ---------------------------------------------------------------------------
-# Once a quarter an AI government looks at its firms that hold its sector's 40% share (the notice's line, which it
-# sees) and whose good sells this far above its base price: Restrained firms at te_pa_sa_ai_price_restrained,
+# Once a quarter an AI government looks at its firms whose Market Power is at the notice's line (te_pa_gen_big_share,
+# which it sees; second pass § 6.2) and whose good sells this far above its base price: Restrained firms at te_pa_sa_ai_price_restrained,
 # Tolerated ones at te_pa_sa_ai_price_tolerated, Favored ones never. It takes the first action that applies to the
 # first such firm: a suit, a levy, an audit, an inquiry.
 te_pa_sa_ai_price_restrained = 0.15

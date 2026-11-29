@@ -200,6 +200,137 @@ te_pa_share_value = {
 }
 
 # ---------------------------------------------------------------------------
+# Market Power (second pass, docs/superpowers/specs/2026-11-28-private-actors-second-pass-design.md §§ 6.2, 6.4):
+# Power = Hold x Reach, each 0 to 1 (shown as 0 to 100), read at the turn (te_pa_read_power, te_pa_core_effects.txt).
+# Hold is its share of what its market consumes: its owned levels of its building types, from its headquarters (the
+# levels ladder when none is found), over every level of those types in its market, times one minus the market's
+# imports over its consumption of its main output. Reach is its freedom from the world price, the largest of three:
+# the tariff on its good, its market's share of the world's production of it, and its relative export advantage in
+# it. It replaces the share wherever the share stood for power over a market: Dominance's pressure, the cartel's
+# line, end and cap, the threshold notice, the AI government's target test, the ladder's strength and the antitrust
+# laws' big and small firm. The firm's weight in the economy (te_pa_funds_level_share) is another reading.
+# ---------------------------------------------------------------------------
+
+# A first guess (second pass § 6.2, the designer's scale): the world share counts in full at a quarter of the world's
+# production of the good.
+te_pa_reach_world_full = 0.25
+# A first guess (§ 6.2): the trade advantage counts 0 at a relative export advantage of -0.3 or below and in full at 0
+# or above (read in the owner's 1882 game from -0.58, Byzantium's iron, to +0.19, Russia's grain).
+te_pa_reach_adv_lo = -0.3
+te_pa_reach_adv_hi = 0
+# A first guess (§ 6.2): a level of import tariff on its good is a third of the protection part (low a third, high two
+# thirds, maximum all of it), a level the system reads only while the trade policy lets a tariff collect.
+te_pa_reach_tariff_step = 0.3334
+# A first guess (§ 6.2): the protection part under a closed trade policy (Isolationism, the Canton System, Sakoku).
+te_pa_reach_closed = 1
+
+# Readers (company scope), 0 while unset; Market Power reads the share while it is unset, so a firm before its first
+# turn on this build (a save from the first version) keeps today's reading.
+te_pa_v_power = { value = te_pa_v_share if = { limit = { has_variable = te_pa_power } value = var:te_pa_power } }
+te_pa_v_hold = { value = 0 if = { limit = { has_variable = te_pa_hold } value = var:te_pa_hold } }
+te_pa_v_reach = { value = 0 if = { limit = { has_variable = te_pa_reach } value = var:te_pa_reach } }
+te_pa_v_reach_tariff = { value = 0 if = { limit = { has_variable = te_pa_reach_tariff } value = var:te_pa_reach_tariff } }
+te_pa_v_reach_world = { value = 0 if = { limit = { has_variable = te_pa_reach_world } value = var:te_pa_reach_world } }
+te_pa_v_reach_adv = { value = 0 if = { limit = { has_variable = te_pa_reach_adv } value = var:te_pa_reach_adv } }
+te_pa_v_own_levels = { value = 0 if = { limit = { has_variable = te_pa_own_levels } value = var:te_pa_own_levels } }
+te_pa_v_mkt_levels = { value = 0 if = { limit = { has_variable = te_pa_mkt_levels } value = var:te_pa_mkt_levels } }
+te_pa_v_imp_share = { value = 0 if = { limit = { has_variable = te_pa_imp_share } value = var:te_pa_imp_share } }
+
+# Company scope. Hold's first factor: its owned levels over its market's levels of its building types, at most 1 (the
+# ladder, its fallback, counts levels abroad and in extension types, so it can pass the market's).
+te_pa_hold_own_ratio = {
+	value = te_pa_v_own_levels
+	divide = { value = te_pa_v_mkt_levels min = 1 }
+	min = 0
+	max = 1
+}
+
+# Company scope. Hold: that ratio times one minus the market's import share of its main output.
+te_pa_hold_value = {
+	value = te_pa_hold_own_ratio
+	multiply = { value = 1 subtract = te_pa_v_imp_share min = 0 max = 1 }
+	min = 0
+	max = 1
+}
+
+# Company scope. Reach's protection part: the import tariff on its main output a third a level, as the system reads it
+# (te_pa_v_out_tariff: 0 where the trade policy lets none collect), all of it under a closed trade policy.
+te_pa_reach_tariff_value = {
+	value = te_pa_v_out_tariff
+	multiply = te_pa_reach_tariff_step
+	if = {
+		limit = { owner = { has_law_or_variant = law_type:law_isolationism } }
+		value = te_pa_reach_closed
+	}
+	min = 0
+	max = 1
+}
+
+# Company scope, the turn. Reach's world share part: its market's share of the world's production of its main output
+# (te_pa_gen_world_share, 0 for a good the cache holds none of), full at te_pa_reach_world_full.
+te_pa_reach_world_value = {
+	value = te_pa_gen_world_share
+	divide = { value = te_pa_reach_world_full min = 0.01 }
+	min = 0
+	max = 1
+}
+
+# Company scope, the turn. Reach's trade advantage part: its relative export advantage in its main output
+# (te_pa_gen_export_adv, -1 for a good not read), 0 at te_pa_reach_adv_lo and below, 1 at te_pa_reach_adv_hi and above.
+te_pa_reach_adv_value = {
+	value = te_pa_gen_export_adv
+	subtract = te_pa_reach_adv_lo
+	divide = { value = te_pa_reach_adv_hi subtract = te_pa_reach_adv_lo min = 0.01 }
+	min = 0
+	max = 1
+}
+
+# Company scope. Reach: the largest of its three parts (min = raises the value to each).
+te_pa_reach_value = {
+	value = te_pa_v_reach_tariff
+	min = te_pa_v_reach_world
+	min = te_pa_v_reach_adv
+	min = 0
+	max = 1
+}
+
+# Company scope. Market Power: Hold times Reach.
+te_pa_power_value = {
+	value = te_pa_v_hold
+	multiply = te_pa_v_reach
+	min = 0
+	max = 1
+}
+
+# Container scope, a row or a ledger entry: Market Power on 0 to 100 for the text that shows it (te_pa_r_power, the
+# reason's figure te_pa_r_reason_val for reason 51, a ledger line's te_pa_l_size for verb 11), and the threshold
+# notice's line (any scope).
+te_pa_row_power_points = { value = 0 if = { limit = { has_variable = te_pa_r_power } value = var:te_pa_r_power } multiply = 100 }
+te_pa_row_reason_points = { value = 0 if = { limit = { has_variable = te_pa_r_reason_val } value = var:te_pa_r_reason_val } multiply = 100 }
+te_pa_ledger_size_points = { value = 0 if = { limit = { has_variable = te_pa_l_size } value = var:te_pa_l_size } multiply = 100 }
+te_pa_big_power_points = { value = te_pa_gen_big_share multiply = 100 }
+
+# ---------------------------------------------------------------------------
+# How many times richer the world is than in 1836 (second pass § 6.3): Task R2's prices and upkeeps are sums in 1836
+# pounds times this, cached by the system's own yearly pulse (te_pa_world_factor, te_pa_yearly_on_action) so it does
+# not wait on the Grand Monuments rule. The 1836 figure is that system's constant, a value loaded whatever its rule.
+# ---------------------------------------------------------------------------
+
+# A first guess: the factor never reads below this (a world GDP read low in a game's first days, or not at all).
+te_pa_world_factor_min = 0.5
+
+# No scope. World GDP (global_gdp_script_value) over its 1836 figure (gm_world_gdp_1836), 1 with none.
+te_pa_world_factor_now = {
+	value = 1
+	if = {
+		limit = { global_gdp_script_value > 0 }
+		value = global_gdp_script_value
+		divide = { value = gm_world_gdp_1836 min = 1 }
+	}
+	min = te_pa_world_factor_min
+}
+
+# ---------------------------------------------------------------------------
 # Funds (company scope)
 # ---------------------------------------------------------------------------
 

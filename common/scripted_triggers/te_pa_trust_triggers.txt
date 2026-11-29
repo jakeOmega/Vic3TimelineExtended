@@ -119,8 +119,8 @@ te_pa_can_afford = {
 	te_pa_v_funds >= $AMOUNT$
 }
 
-# Form a cartel (§ 6.1 stage 3): it holds none, its goal is Dominance or A Protected Market, and its share is at the
-# line; any law but one that bans cartels outright (an illegal one forms in secret); and no court has broken one of
+# Form a cartel (§ 6.1 stage 3): it holds none, its goal is Dominance or A Protected Market, and its Market Power is at
+# the line (second pass § 6.2); any law but one that bans cartels outright (an illegal one forms in secret); and no court has broken one of
 # its cartels in the last ten years.
 te_pa_can_form_cartel = {
 	te_pa_v_cartel <= 0
@@ -129,7 +129,7 @@ te_pa_can_form_cartel = {
 		var:te_pa_goal ?= 2
 	}
 	te_pa_cartel_banned = no
-	te_pa_v_share >= te_pa_cartel_threshold_value
+	te_pa_v_power >= te_pa_cartel_threshold_value
 	# A suit that broke its cartel bars a new one for ten years (§ 6.6, te_pa_case_verdict).
 	te_pa_wait_over = { VAR = te_pa_cartel_barred_until }
 }
@@ -146,10 +146,10 @@ te_pa_can_capture_reg = {
 # Stall the law (§ 6.4): te_pa_can_stall, widened by Task 5a to any law a firm is against, and the quarter's
 # te_pa_can_stall_cartel are te_pa_politics_triggers.txt's.
 
-# Expand (§ 6.1 stage 1: it builds in its sector): below the cartel's share, private ownership stands, the
+# Expand (§ 6.1 stage 1: it builds in its sector): below the cartel's Market Power, private ownership stands, the
 # investment pool holds money, and its seat can take a level of one of its building types.
 te_pa_can_expand = {
-	te_pa_v_share < te_pa_cartel_threshold_value
+	te_pa_v_power < te_pa_cartel_threshold_value
 	owner = {
 		te_pa_private_ownership_ended = no
 		investment_pool > 0

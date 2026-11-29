@@ -310,7 +310,8 @@ te_pa_p_law_value = {
 }
 
 # ---------------------------------------------------------------------------
-# 5. Dominance: its share of the sector (te_pa_share), 40% reading 50 and 80% the full 100, and (Task 9, § 5.2) a
+# 5. Dominance: its Market Power (second pass § 6.2, te_pa_v_power: the share until its first turn on that build),
+# 0.4 reading 50 and 0.8 the full 100, and (Task 9, § 5.2) a
 # rival country's firm in the same region: te_pa_p_dom_rival while one of its concessions has a rival (te_pa_cn_rivals,
 # its quarter's count). 0 where no verb can serve it (§ 5.2a): Command Economy, Cooperative Ownership, or the Command or
 # Cooperative Economy antitrust law.
@@ -319,8 +320,8 @@ te_pa_p_law_value = {
 te_pa_p_dom_scale = 125
 te_pa_p_dom_rival_term = 20
 
-te_pa_p_dom_share = {
-	value = te_pa_v_share
+te_pa_p_dom_power = {
+	value = te_pa_v_power
 	multiply = te_pa_p_dom_scale
 }
 
@@ -330,7 +331,7 @@ te_pa_p_dom_rival = {
 }
 
 te_pa_p_dominance_value = {
-	value = te_pa_p_dom_share
+	value = te_pa_p_dom_power
 	add = te_pa_p_dom_rival
 	if = { limit = { owner = { te_pa_dominance_illegal = yes } } value = 0 }
 	min = 0

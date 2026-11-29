@@ -119,8 +119,9 @@ te_pa_ld_forbid_griev = 1
 # Boldness for the ladder, 0-100 (§ 7.5), its terms:
 #   the executive's temperament with the country's swing, 50 + 50 a unit, and Grievance, 10 a point (Task 8's
 #     te_pa_ld_base_value);
-#   up with its strength against the state: its share of the country's levels of its types (50 points at all of
-#     them) and its funds against the treasury (10 points for funds equal to the treasury, at most 15);
+#   up with its strength against the state: its Market Power (second pass § 6.2, te_pa_v_power: 50 points at 1; the
+#     scales' task sets it to 20) and its funds against the treasury (10 points for funds equal to the treasury, at
+#     most 15);
 #   down with Attachment: the executive's (te_pa_attach, -1 to 1, 20 points a unit) and the share of its assets at
 #     home (10 points for a firm with nothing abroad, none for one whose concessions add up to one at full strength);
 #   down with the state's reach: its navy (a point a flotilla, at most 15) and its interest tier in the concession's
@@ -159,7 +160,7 @@ te_pa_ld_funds_value = {
 }
 
 te_pa_ld_strength_value = {
-	value = te_pa_v_share
+	value = te_pa_v_power
 	multiply = te_pa_ld_share_points
 	add = te_pa_ld_funds_value
 }

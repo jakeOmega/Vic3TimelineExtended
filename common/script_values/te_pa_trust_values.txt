@@ -39,15 +39,16 @@ te_pa_spend_pool_hit = {
 # The cartel (§§ 6.1, 6.2)
 # ---------------------------------------------------------------------------
 
-# A firm whose goal is Dominance or A Protected Market forms one at this share of its sector...
+# A firm whose goal is Dominance or A Protected Market forms one at this Market Power (second pass § 6.2, 0 to 1:
+# te_pa_v_power, its share of the sector until its first turn on that build)...
 te_pa_cartel_share = 0.5
 # ...or at this one under Strict IP Protection with a laboratory at te_pa_gen_patent_pool_lab (§ 10.3's patent pool;
 # the laboratory is Task 7's, so the branch waits for it).
 te_pa_cartel_share_ip = 0.4
-# It ends when the share falls this far below the share it forms at, so a firm on the line doesn't form and end a
-# cartel at every turn (the share is read at each turn).
+# It ends when its Market Power falls this far below the line it forms at, so a firm on the line doesn't form and end
+# a cartel at every turn (the power is read at each turn).
 te_pa_cartel_end_margin = 0.05
-# Strength at formation, and its growth a year: 15 under Freedom of Contract, 10 otherwise, up to the share x 100.
+# Strength at formation, and its growth a year: 15 under Freedom of Contract, 10 otherwise, up to Market Power x 100.
 te_pa_cartel_start = 5
 te_pa_cartel_growth_year = 10
 te_pa_cartel_growth_free_year = 15
@@ -62,7 +63,10 @@ te_pa_cartel_mark_1 = 50
 te_pa_cartel_mark_2 = 80
 te_pa_cartel_mark_3 = 100
 
-# Company scope. The share it forms a cartel at.
+# Any scope: the line on Market Power's 0 to 100, for the Help page.
+te_pa_cartel_power_points = { value = te_pa_cartel_share multiply = 100 }
+
+# Company scope. The Market Power it forms a cartel at.
 te_pa_cartel_threshold_value = {
 	value = te_pa_cartel_share
 	if = {
@@ -74,7 +78,7 @@ te_pa_cartel_threshold_value = {
 	}
 }
 
-# Company scope. The share below which its cartel ends.
+# Company scope. The Market Power below which its cartel ends.
 te_pa_cartel_end_value = {
 	value = te_pa_cartel_threshold_value
 	subtract = te_pa_cartel_end_margin
@@ -96,17 +100,17 @@ te_pa_cartel_ru_cap_now = {
 	add = te_pa_cartel_ru_cap
 }
 
-# Company scope. How strong its cartel can be: its share x 100, under Regulated Utilities outside infrastructure and
-# utilities no more than the cap, never past 100.
+# Company scope. How strong its cartel can be: its Market Power x 100, under Regulated Utilities outside infrastructure
+# and utilities no more than the cap, never past 100.
 te_pa_cartel_cap_value = {
-	value = te_pa_v_share
+	value = te_pa_v_power
 	multiply = 100
 	if = { limit = { te_pa_cartel_ru_capped = yes } max = te_pa_cartel_ru_cap_now }
 	max = 100
 	min = 0
 }
 
-# Company scope. The strength after a quarter's growth, held to the cap (a share that falls takes it down with it). A
+# Company scope. The strength after a quarter's growth, held to the cap (a power that falls takes it down with it). A
 # chartered cartel is permanent (§ 6.5): it never falls below its starting strength, so it never ends that way.
 te_pa_cartel_after_quarter = {
 	value = te_pa_v_cartel

@@ -166,10 +166,10 @@ te_pa_act_market = {
 }
 
 # Dominance (§ 6.1): defend the cartel, ask for a charter for it (§ 6.5, a declared move), form it, entrench it behind
-# a regulator and a press (§ 6.4, Task 5a); below the cartel's share, build in the sector; else campaign money on its
-# law at stake. The spec orders no trust verb by temperament (Paternalism's "endows a foundation early" moves the
-# foundation's Standing line, te_pa_found_stand_line), and each of these four needs its own position (a cartel or
-# none, the share or below it), so the order tells only for a cartel firm: defend it, then entrench it.
+# a regulator and a press (§ 6.4, Task 5a); below the cartel's Market Power, build in the sector; else campaign money
+# on its law at stake. The spec orders no trust verb by temperament (Paternalism's "endows a foundation early" moves
+# the foundation's Standing line, te_pa_found_stand_line), and each of these four needs its own position (a cartel or
+# none, the power or below it), so the order tells only for a cartel firm: defend it, then entrench it.
 te_pa_act_dominance = {
 	if = {
 		limit = { te_pa_can_stall = yes }
@@ -255,7 +255,7 @@ te_pa_do_form_cartel = {
 			add_to_variable_list = { name = te_pa_cartels target = scope:te_pa_cartel_new }
 		}
 	}
-	save_scope_value_as = { name = te_pa_l_size value = var:te_pa_share }
+	save_scope_value_as = { name = te_pa_l_size value = te_pa_v_power }
 	te_pa_ledger_cartel = { VERB = 20 }
 }
 
@@ -306,7 +306,8 @@ te_pa_cartels_rebuild = {
 }
 
 # Company scope, the quarter. The cartel re-reads the law (legislated away when a law bans cartels; a secret one the
-# law now allows comes into the open) and its share (it ends below te_pa_cartel_end_value, unless it holds a monopoly
+# law now allows comes into the open) and its Market Power (second pass § 6.2; it ends below te_pa_cartel_end_value,
+# unless it holds a monopoly
 # charter, which makes it permanent: § 6.5, te_pa_cartel_after_quarter's floor), grows toward its cap,
 # logs a mark it passes, and re-applies its modifier (the dynamic-modifier pattern: one refresh site, removed first).
 te_pa_cartel_quarter = {
@@ -318,7 +319,7 @@ te_pa_cartel_quarter = {
 					te_pa_cartel_banned = yes
 					AND = {
 						NOT = { has_variable = te_pa_charter }
-						te_pa_v_share < te_pa_cartel_end_value
+						te_pa_v_power < te_pa_cartel_end_value
 					}
 				}
 			}
