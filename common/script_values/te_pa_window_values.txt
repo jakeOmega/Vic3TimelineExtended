@@ -9,8 +9,8 @@
 # (te_pa_ab_out, a concession kept quietly left out) and its ledger lines (te_pa_ledger_view, a line still secret left
 # out). Nothing here is stored; the page reads each while it is shown.
 #
-# Names: te_pa_row_holding_rank_<h> (the plan's), every other te_pa_page_. The rules track (pa-rules) defines the
-# te_pa_row_*_points and te_pa_v_* values; none of those names is used here.
+# Names: te_pa_row_holding_rank_<h> (the plan's), every other te_pa_page_. The te_pa_row_*_points and te_pa_v_* values
+# are the rules' (te_pa_core_values.txt and the rest); none of those names is defined here.
 #
 # THE HOLDINGS' ORDER (§ 6.6; the owner: "the most important (high trouble, important, etc.) at the top with a 'Show
 # All' type expand view"). A GUI cannot sort a fixed set of cards, so each holding gets a place, 1 to 7
@@ -380,8 +380,8 @@ te_pa_page_holding_pos_cn = {
 }
 
 # ---------------------------------------------------------------------------
-# What each section reads to say "Not read yet": 1 once any of its figures is other than 0. A field the rules track
-# adds reads 0 until a firm's first turn or quarter on its build (and on this branch alone, always).
+# What each section reads to say "Not read yet": 1 once any of its figures is other than 0. A field the second pass
+# added reads 0 until a firm's first turn or quarter on this build (a save's firms from the first version).
 # ---------------------------------------------------------------------------
 
 te_pa_page_power_read = {

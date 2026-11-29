@@ -1,7 +1,7 @@
 ﻿# Private Actors, the state card: the triggers (te_pa_card_effects.txt; the second pass's Task W3, spec
 # docs/superpowers/specs/2026-11-28-private-actors-second-pass-design.md § 6.6, "The state card"). Each reads a line's
 # state as it is made (te_pa_k_add): scope:te_pa_k_st the state, scope:te_pa_k_line_firm its firm, scope:te_pa_k_hq its
-# firm's headquarters' state while one is read (the rules track's te_pa_hq_state).
+# firm's headquarters' state while one is read (te_pa_hq_state, te_pa_read_seat's).
 
 # State scope. This state is the firm's headquarters'.
 te_pa_k_is_hq = {

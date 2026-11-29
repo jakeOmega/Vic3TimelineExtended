@@ -862,17 +862,20 @@ python3 scripts/analysis/ai_probe_report.py report <run folder>/fixture_debug.lo
     console: clear `te_pa_actor_focus`) one line asks for one; with the rule off one line says so.
 184. **The page's head.** The company's icon with vanilla's company tooltip, the name, the posture with Favor,
     Tolerate and Restrain (the one in force grayed; a click changes it, the posture's line and the ledger follow at
-    once), the executive, the seat (the headquarters' line waits for the rules track), the goal and its keyword.
+    once), the executive, the headquarters' state and, where the works stand elsewhere, the works' (one state only
+    where they are the same; the seat alone before the firm's first turn on this build), the goal and its keyword.
+    Compare the headquarters' state with vanilla's company panel.
 185. **The petition box on the firm's page.** While a firm's petition runs, its page shows the tab's box under the
     head; no other firm's page does. Hover each part: the heading, the months, the ask, "Left unanswered", each button
     (what it does now; the reason when grayed). Answer from the page: the box goes from the page and the tab at once,
     both petition marks and both alerts go, and the ledger's line follows, as from the tab (item 179).
-186. **The left column at 0.** On this branch alone, Currencies' year (income, spending, Connections and Standing),
-    Market Power's parts and Boldness's terms read "Not read yet" with their bars at 0, and nothing is drawn out of
-    place; Boldness's total shows, with the ladder's three lines on its bar, each line's hover its step. Once the rules
-    branch is in, each fills at the firm's next turn or quarter, Reach's largest part marked. The goals: eight bars,
-    the held one ticked, its pressure and weight on each hover; the position under them (the law, Grievance, campaign
-    money, a pledge, a retrenchment) as the old detail had it.
+186. **The left column, before and after a turn.** On a save from the first version, before a firm's first turn or
+    quarter on this build, Currencies' year (income, spending, Connections and Standing), Market Power's parts and
+    Boldness's terms read "Not read yet" with their bars at 0, and nothing is drawn out of place; Boldness's total
+    shows, with the ladder's three lines on its bar, each line's hover its step. Each fills at the firm's next turn
+    or quarter, Reach's largest part marked, and Boldness's terms add up to its total (item 174). The goals: eight
+    bars, the held one ticked, its pressure and weight on each hover; the position under them (the law, Grievance,
+    campaign money, a pledge, a retrenchment) as the old detail had it.
 187. **Holdings and Show All.** A firm with four holdings or more shows three cards and Show All; Show All lists the
     rest and turns to Show Fewer, and stays open on the next firm's page. The order: bring suit against one firm's
     cartel (or, with the console, give a concession Trouble 50 or more), and that card goes first, its status word at

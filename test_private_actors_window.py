@@ -14,8 +14,8 @@ What is pinned here:
   arrow that sets the window's client-side keys (te_pa_actor_focus, te_popup);
 - the tab draws the box straight under the overview, narrow and full screen;
 - the window (Task W2): instanced in te_popups on te_popup = pa_actor, the firms on buttons at the left and the shown
-  firm's page at the right, built only while it is the one shown; every row field the page reads is the row's today or
-  the plan's seam; its hovers read the row; its buttons are the player's own, each state action under the holding it
+  firm's page at the right, built only while it is the one shown; every Abroad row field the page reads is written
+  (its te_pa_r_ fields are test_private_actors.py's RowsTest's); its hovers read the row; its buttons are the player's own, each state action under the holding it
   acts on; the holdings in their order with the first three shown and the rest under Show All; nothing secret shown.
 
 The frame's half (the early answer clears the move before it answers, and a cleared move can't be answered again) is
@@ -295,8 +295,6 @@ class RowTest(unittest.TestCase):
 # --- The window (Task W2) ----------------------------------------------------------------------------------------
 
 POPUPS = os.path.join(REPO, "gui", "te_popups.gui")
-PLAN = os.path.join(REPO, "docs", "superpowers", "plans", "2026-11-28-private-actors-second-pass.md")
-CORE_EFFECTS = os.path.join(REPO, "common", "scripted_effects", "te_pa_core_effects.txt")
 ABROAD_EFFECTS = os.path.join(REPO, "common", "scripted_effects", "te_pa_abroad_effects.txt")
 WINDOW_VALUES = os.path.join(REPO, "common", "script_values", "te_pa_window_values.txt")
 GUI_PATH = "gui/te_pa_widgets.gui"
@@ -345,42 +343,6 @@ def _loc_closure(loc, keys, depth=8):
         out.append(v)
         todo += re.findall(r"\$(\w+)\$", v) + re.findall(r"'(te_pa_\w+)'", v)
     return "\n".join(out)
-
-
-def seam_fields():
-    """Every row name in the plan's seam table, with its shorthand expanded: `<h>` over the holdings the table's head
-    names, another `<x>` over the backticked words of its row's meaning, and a `_tail` after a full name as that
-    name's stem (to any underscore) plus the tail."""
-    seam = _read(PLAN)
-    seam = seam[seam.index("### The seam"):seam.index("## Review Focus")]
-    holdings = re.findall(r"`(\w+)`", re.search(r"Holdings `<h>`: ([^\n]*)", seam).group(1))
-    names = set()
-    for line in seam.splitlines():
-        cells = [c.strip() for c in line.strip().strip("|").split("|")]
-        if len(cells) != 3 or "`te_pa_r_" not in cells[1]:
-            continue
-        copies = re.findall(r"`([\w<>]+)`", cells[1])
-        words = re.findall(r"`(\w+)`", cells[2])
-        for copy in copies:
-            if copy.startswith("_"):
-                first = copies[0]
-                cands = {first[:i] + copy for i, ch in enumerate(first) if ch == "_" and i >= len("te_pa_r")}
-            else:
-                cands = {copy}
-            for cand in cands:
-                m = re.search(r"<(\w+)>", cand)
-                if m:
-                    for w in (holdings if m.group(1) == "h" else words):
-                        names.add(cand.replace(m.group(0), w))
-                else:
-                    names.add(cand)
-    return names
-
-
-def row_fields():
-    """The row names te_pa_row_sync writes on this branch."""
-    sync = _txt_block(_read(CORE_EFFECTS), "te_pa_row_sync")
-    return set(re.findall(r"\bTO = (te_pa_r_\w+)", sync)) | set(re.findall(r"name = (te_pa_r_\w+)", sync))
 
 
 class WindowTest(unittest.TestCase):
@@ -454,28 +416,20 @@ class WindowTest(unittest.TestCase):
         self.assertIn("te_pa_petition_box = {}", box)
         self.assertEqual(sum(t.body.count("te_pa_petition_box = {}") for t in self.types.values()), 1)
 
-    def test_every_seam_field_the_page_reads_exists_in_this_plan(self):
-        """Each te_pa_r_ name the page reads, in its markup, the loc it shows and the window's values, is a row
-        field te_pa_row_sync writes today or a row name in the plan's seam."""
-        seam, rows = seam_fields(), row_fields()
-        for name in ("te_pa_r_power", "te_pa_r_reach_adv", "te_pa_r_mkt_levels", "te_pa_r_lab_ceil",
-                     "te_pa_r_inc_rent", "te_pa_r_out_abroad", "te_pa_r_conn_ev", "te_pa_r_bd_reach",
-                     "te_pa_r_stand_anchor", "te_pa_r_seat_hq"):
-            self.assertIn(name, seam)      # guard the parse
+    def test_every_abroad_field_the_page_reads_is_written(self):
+        """Each te_pa_ab_ field the page reads, in its markup, the loc it shows and the window's values, is one the
+        Abroad row's effects write (te_pa_ab_row_fill and the rest). Its te_pa_r_ fields are held to te_pa_row_sync by
+        test_private_actors.py's RowsTest, and the plan's seam to the sync by test_private_actors_scales.py."""
         bodies = "\n".join(t.body for t in self.types.values())
         text = bodies + "\n" + _read(WINDOW_VALUES) + "\n" + _loc_closure(self.loc, _keys_shown(bodies))
-        read = set(re.findall(r"\b(te_pa_r_\w+)", text))
-        self.assertGreater(len(read), 60)
-        for name in sorted(read):
-            with self.subTest(field=name):
-                self.assertTrue(name in rows or name in seam, f"{name}: neither a row field nor in the seam")
-        # the Abroad rows' fields likewise: written there today, or named in the seam's sentence on them
-        seam_text = _read(PLAN)[_read(PLAN).index("### The seam"):_read(PLAN).index("## Review Focus")]
         abroad = set(re.findall(r"\bTO = (te_pa_ab_\w+)", _read(ABROAD_EFFECTS)))
         abroad |= set(re.findall(r"name = (te_pa_ab_\w+)", _read(ABROAD_EFFECTS)))
-        for name in sorted(set(re.findall(r"\b(te_pa_ab_(?!out\b|here\b|row\b)\w+)", text))):
+        read = set(re.findall(r"\b(te_pa_ab_(?!out\b|here\b|row\b)\w+)", text))
+        for name in ("te_pa_ab_ceil", "te_pa_ab_price", "te_pa_ab_upk", "te_pa_ab_st", "te_pa_ab_quiet"):
+            self.assertIn(name, read)      # guard the parse
+        for name in sorted(read):
             with self.subTest(field=name):
-                self.assertTrue(name in abroad or f"`{name}`" in seam_text, name)
+                self.assertIn(name, abroad)
 
     def test_tooltips_inside_the_page_read_the_row_only(self):
         """A hover inside a datamodel item renders with the item's datacontext alone (gotcha #24): the page's read
@@ -601,7 +555,7 @@ class WindowTest(unittest.TestCase):
         self.assertIn("var:te_pa_l_known ?= 1", _txt_block(values, "te_pa_page_recent_n"))
         for name in ("te_pa_page_cn_unsound", "te_pa_page_cn_expelled"):
             self.assertIn("var:te_pa_ab_quiet ?= 0", _txt_block(values, name))
-        # no new name collides with the rules track's
+        # no name of the window's values collides with the rules' (te_pa_row_*_points, te_pa_v_*)
         for name in re.findall(r"(?m)^(te_pa_\w+) = ", values):
             with self.subTest(value=name):
                 self.assertTrue(name.startswith(("te_pa_page_", "te_pa_row_holding_rank_")), name)

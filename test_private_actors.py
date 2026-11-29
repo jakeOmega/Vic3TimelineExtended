@@ -257,11 +257,7 @@ class RowsTest(unittest.TestCase):
                 for m in re.finditer(r"(?:var:|Var\('|GetVariableValue\('|HasVariable\(')(te_pa_r_\w+)", text):
                     reads.setdefault(m.group(1), str(path.relative_to(ROOT)))
         self.assertTrue(reads, "the custom loc reads row variables")
-        # The second pass's window (Task W2) reads the row names the rules track adds to te_pa_row_sync (the plan's
-        # seam table), each 0 or unset on the window's branch alone; once both have landed the sync writes them all.
-        from test_private_actors_window import seam_fields
-        seam = seam_fields()
-        missing = {name: where for name, where in reads.items() if name not in self.written and name not in seam}
+        missing = {name: where for name, where in reads.items() if name not in self.written}
         self.assertEqual(missing, {}, "a row variable the tab reads that te_pa_row_sync never writes")
 
     def test_the_sync_copies_the_firm_and_the_figures_task_3_shows(self):

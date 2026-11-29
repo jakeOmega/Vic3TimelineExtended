@@ -883,7 +883,7 @@ types te_pa_widget_types
 	### reads the country's move, under datacontext = "[GetPlayer]" set inside
 	### the item (te_pa_page_petition). Every part draws at 0: a bar at 0, a
 	### card with no ceiling line, "Not read yet" over a section whose every
-	### figure is 0 (on this branch alone, every figure the rules track adds).
+	### figure is 0 (a firm before its first turn or quarter on this build).
 	###
 	### SECRETS (§ 4.6). The row holds what the state knows: a secret holding
 	### reads 0 there, so it ranks 0 and draws no card; a concession kept
@@ -1480,10 +1480,10 @@ types te_pa_widget_types
 			tooltip = "te_pa_row_exec_tt"
 			text = "[SelectLocalization( ScriptContainer.HasVariable('te_pa_r_exec'), 'te_pa_row_exec', 'te_pa_row_exec_none' )]"
 		}
-		### Where it is: the headquarters' state once read (te_pa_r_hq_state,
-		### the rules track), and the works' state beside it where the two
-		### differ (te_pa_r_seat_hq 0); until then the seat as the first
-		### version picked it.
+		### Where it is: the headquarters' state once a turn has found it
+		### (te_pa_r_hq_state, te_pa_read_seat), and the works' state beside it
+		### where the two differ (te_pa_r_seat_hq 0); with none found, the seat
+		### alone.
 		flowcontainer = {
 			visible = "[ScriptContainer.HasVariable('te_pa_r_hq_state')]"
 			direction = horizontal
@@ -1534,7 +1534,7 @@ types te_pa_widget_types
 
 	### The three currencies (§ 6.6: "each with its sources on the page, not
 	### only on hover"): each its figure over its bar, then what moved it over
-	### the firm's last turn-year (the rules track's tallies), or "Not read
+	### the firm's last turn-year (te_pa_tally_year's tallies), or "Not read
 	### yet" while every one is 0. Funds: income by source and spending by
 	### use, two columns of 236. Connections: gained, faded, spent and won or
 	### lost by events. Standing: where it drifts to and what events moved it.
@@ -1874,12 +1874,12 @@ types te_pa_widget_types
 		}
 	}
 
-	### Market Power (§ 6.2): the headline (te_pa_det_share, Market Power once
-	### the rules track lands), then its two factors as bars, Hold and Reach,
+	### Market Power (§ 6.2): the headline (te_pa_det_share, its points,
+	### te_pa_row_power_points), then its two factors as bars, Hold and Reach,
 	### and Reach's three parts, the largest marked; a firm whose good cannot
 	### be traded has no world price to be free of (te_pa_r_reach_local), so
-	### one line says so instead. "Not read yet" until its first turn on the
-	### rules track's build. Bars 0 to 1; the largest part's flag sits in its
+	### one line says so instead. "Not read yet" until its first turn on this
+	### build. Bars 0 to 1; the largest part's flag sits in its
 	### figure's cell.
 	type te_pa_page_power = flowcontainer {
 		direction = vertical
@@ -2684,8 +2684,8 @@ types te_pa_widget_types
 	### order, while that is more than being held (te_pa_aw_status_*). Its
 	### strength row: the figure 130, 6, the bar 200 with the ceiling's line
 	### while one is read, 6, the ceiling 122. Then its effect in figures
-	### (te_pa_card_kv, two to a row), its next point and upkeep (0 until the
-	### rules track reads them: one line says so), its lines, its buttons. A
+	### (te_pa_card_kv, two to a row), its next point and upkeep (0 until its
+	### first quarter on this build: one line says so), its lines, its buttons. A
 	### card a holding derives from it (te_pa_card_<h>).
 	type te_pa_holding_card = flowcontainer {
 		direction = vertical
@@ -3723,7 +3723,7 @@ types te_pa_widget_types
 
 	### A concession abroad on the concessions' card (an Abroad row, the
 	### datacontext): its state, strength and Trouble; its ceiling, next
-	### point and upkeep once the rules track reads them; why it is pressing
+	### point and upkeep once its quarter has read them; why it is pressing
 	### (an expulsion declared, unpaid, above its ceiling). The card's list
 	### shows a row only when it names a firm and is not kept quietly, then
 	### only when the firm is the page's, on two nested tests so a row with

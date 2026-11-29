@@ -13,7 +13,7 @@ What is pinned here:
   strikebreaking's owed town), and a concession kept quietly names no firm and no home ("a foreign firm");
 - every kind's two figures are its modifier's at its strength, from the same named values the modifiers and the chips'
   hovers use, never a literal;
-- the headquarters is read once, with ?=, from the rules track's te_pa_hq_state (unset on this branch);
+- the headquarters is read once, with ?=, from te_pa_hq_state (te_pa_read_seat's, unset where a turn found none);
 - a concession's line carries the Abroad row's fields, so the Abroad row's Inquire and Expel take it as their row;
 - the GUI type te_state_pa_card: mounted once, after the tourism card; a datamodel of the state's te_pa_st_cards,
   hidden while it is empty or the rule is off; the company's icon or the home's flag; the arrow to the Private Actors
