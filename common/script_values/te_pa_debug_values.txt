@@ -231,3 +231,27 @@ te_pa_sc_retain_pool = {
 	value = 0
 	owner = { add = investment_pool }
 }
+
+# wage_share (Standing's wage term, 2026-11-29): a building's reads as values (building scope, te_pa_debug_wage_share),
+# and the share from the logged value added and profit (no scope): 1 less profit over value added, -1 when the value
+# added read 0 or less.
+te_pa_sc_wg_level_value = { value = level }
+te_pa_sc_wg_occ_value = { value = occupancy }
+te_pa_sc_wg_earn_value = { value = earnings }
+te_pa_sc_wg_week_value = { value = weekly_profit }
+te_pa_sc_wg_va_value = {
+	value = te_pa_wg_b_va_here
+	multiply = scope:te_pa_wg_firm.var:te_pa_wg_jobs
+}
+te_pa_sc_wg_share_value = {
+	value = -1
+	if = {
+		limit = {
+			has_global_variable = te_pa_sc_wg_va
+			has_global_variable = te_pa_sc_wg_pr
+			global_var:te_pa_sc_wg_va > 0
+		}
+		value = 1
+		subtract = { value = global_var:te_pa_sc_wg_pr divide = global_var:te_pa_sc_wg_va }
+	}
+}

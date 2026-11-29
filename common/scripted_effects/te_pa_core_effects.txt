@@ -218,6 +218,8 @@ te_pa_turn = {
 	te_pa_read_power = yes
 	te_pa_read_temperament = yes
 	te_pa_read_seat = yes
+	# The owner's wage term for Standing (2026-11-29): the wage share at its works, once a year, the seat known.
+	te_pa_wage_read = yes
 	te_pa_ai_posture = yes
 	te_pa_gen_law_pick = yes
 	set_variable = { name = te_pa_trade value = te_pa_trade_stance_value }
@@ -585,6 +587,7 @@ te_pa_accrue = {
 	change_variable = { name = te_pa_conn_out_acc add = te_pa_conn_out_quarter }
 	set_variable = { name = te_pa_conn value = var:te_pa_conn_new }
 	remove_variable = te_pa_conn_new
+	te_pa_stand_terms_write = yes
 	set_variable = { name = te_pa_stand_anchor_now value = te_pa_stand_anchor }
 	set_variable = { name = te_pa_stand value = te_pa_stand_after_quarter }
 	te_pa_favored_rival_quarter = yes
@@ -597,6 +600,64 @@ te_pa_accrue = {
 			set_variable = { name = te_pa_restrained_q value = 0 }
 			change_variable = { name = te_pa_griev add = 1 }
 		}
+	}
+}
+
+# Company scope, the quarter (te_pa_accrue), just before Standing's anchor is written: the terms of its neutral value
+# (second pass § 6.7; the owner's four sources of 2026-11-29: the political climate, employment, wages and the price of
+# its good, beside the cartel's and the company town's), each to its own variable, which te_pa_stand_neutral_now sums
+# and the row copies (te_pa_r_sn_<term>), with the foundation's floor beside them. Each reads only what the state
+# knows (a secret cartel moves nothing). The wage term reads the share its last turn measured (te_pa_wage_read); the
+# rest are read now. Values: te_pa_core_values.txt, te_pa_sn_<term>_value.
+te_pa_stand_terms_write = {
+	set_variable = { name = te_pa_sn_cartel value = te_pa_sn_cartel_value }
+	set_variable = { name = te_pa_sn_town value = te_pa_sn_town_value }
+	set_variable = { name = te_pa_sn_climate value = te_pa_sn_climate_value }
+	set_variable = { name = te_pa_sn_employ value = te_pa_sn_employ_value }
+	set_variable = { name = te_pa_sn_wage value = te_pa_sn_wage_value }
+	set_variable = { name = te_pa_sn_price value = te_pa_sn_price_value }
+	set_variable = { name = te_pa_sn_found value = te_pa_sn_found_value }
+}
+
+# Company scope, the turn, after the seat is read (te_pa_read_seat). The wage share at its works (the owner's formula,
+# 2026-11-29; te_pa_wage_share_value): the generated walk visits each building of its types at its seat
+# (te_pa_gen_wage_walk), and te_pa_wage_building adds each staffed one's value added and profit a year to the staged
+# sums. te_pa_wage_share is written where something was added and removed otherwise, so the wage term reads 0
+# (te_pa_sn_wage_value). The cost: one state's buildings of a few types, once a year.
+te_pa_wage_read = {
+	save_scope_as = te_pa_wg_firm
+	set_variable = { name = te_pa_wg_va value = 0 }
+	set_variable = { name = te_pa_wg_pr value = 0 }
+	te_pa_gen_wage_walk = yes
+	if = {
+		limit = { var:te_pa_wg_va > 0 }
+		set_variable = { name = te_pa_wage_share value = te_pa_wage_share_value }
+	}
+	else = {
+		te_pa_drop = { VAR = te_pa_wage_share }
+	}
+	remove_variable = te_pa_wg_va
+	remove_variable = te_pa_wg_pr
+	te_pa_drop = { VAR = te_pa_wg_jobs }
+}
+
+# Building scope, from te_pa_gen_wage_walk (scope:te_pa_wg_firm the firm; JOBS its type's jobs a level). A building
+# with staff adds a year's value added and profit to the firm's staged sums: a building holds no variables, so the
+# building is saved as a scope and the firm reads it (te_pa_wg_b_va_value, te_pa_wg_b_pr_value); the wage_share
+# self-check reads the first fit one.
+te_pa_wage_building = {
+	if = {
+		limit = {
+			level >= 1
+			occupancy > 0
+		}
+		save_scope_as = te_pa_wg_b
+		scope:te_pa_wg_firm = {
+			set_variable = { name = te_pa_wg_jobs value = $JOBS$ }
+			change_variable = { name = te_pa_wg_va add = te_pa_wg_b_va_value }
+			change_variable = { name = te_pa_wg_pr add = te_pa_wg_b_pr_value }
+		}
+		te_pa_debug_wage_share = yes
 	}
 }
 
@@ -868,6 +929,17 @@ te_pa_row_sync = {
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_conn_ev_y TO = te_pa_r_conn_ev }
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_stand_anchor_now TO = te_pa_r_stand_anchor }
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_stand_ev_y TO = te_pa_r_stand_ev }
+		# Standing's neutral value, term by term, as the state knows it (the owner's four sources of 2026-11-29 and the
+		# cartel's and the town's: 50 plus the six, held to 0-100), the foundation's floor beside them, and the wage
+		# share the wage term reads (0 on the row with no reading, when the wage term is 0 too).
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_sn_cartel TO = te_pa_r_sn_cartel }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_sn_town TO = te_pa_r_sn_town }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_sn_climate TO = te_pa_r_sn_climate }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_sn_employ TO = te_pa_r_sn_employ }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_sn_wage TO = te_pa_r_sn_wage }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_sn_price TO = te_pa_r_sn_price }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_sn_found TO = te_pa_r_sn_found }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_wage_share TO = te_pa_r_wage_share }
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_griev TO = te_pa_r_griev }
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_posture TO = te_pa_r_posture }
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_levels TO = te_pa_r_levels }

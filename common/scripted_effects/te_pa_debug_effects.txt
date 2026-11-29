@@ -46,6 +46,8 @@
 #                    state it gave lines, read at that country's next monthly pulse) a state's own variable list of
 #                    script containers, parented to the state, still holds the card's lines a month on. Whether the
 #                    state view draws them (State.MakeScope.GetList) is the play-test's to see
+#   wage_share       (te_pa_wage_building, the turn's wage walk; the owner's wage term for Standing, 2026-11-29) a
+#                    building's earnings is before wages, and occupancy, earnings and weekly_profit read as values
 
 # Company scope, inside the turn (scope:te_pa_exec_now its executive, when it has one).
 te_pa_debug_turn = {
@@ -940,6 +942,59 @@ te_pa_debug_law_available = {
 		}
 		remove_variable = te_pa_sc_law_open
 		remove_variable = te_pa_sc_law_open_untech
+	}
+}
+
+# wage_share (Standing's wage term, the owner's formula of 2026-11-29). Building scope, from te_pa_wage_building
+# (scope:te_pa_wg_firm saved, holding te_pa_wg_jobs, the jobs a level), once a game: the first
+# building of a firm's types at its seat that the triggers say is half staffed or more, makes a profit and earns
+# something (occupancy >= 0.5, weekly_profit > 0, earnings > 0), and is not subsidized, so that a sound read gives a
+# share strictly between 0 and 1. Logs its level, occupancy, earnings, weekly profit, the jobs a level used, the value
+# added and profit a year, and the share (1 less profit over value added, before the clamp; -1 when the value added
+# read 0). OK: the share is strictly between 0 and 1. BROKEN: a value at 0 that its trigger read above 0 (occupancy,
+# earnings or weekly_profit does not read as a value in a building's scope), a share at or below 0 (earnings is after
+# wages, so the profit is all of it or more), or a share of 1 (the profit read 0). Fallback: the wage term reads 0 and
+# the other three stand.
+te_pa_debug_wage_share = {
+	if = {
+		limit = {
+			NOT = { has_global_variable = te_pa_sc_wage_done }
+			occupancy >= 0.5
+			weekly_profit > 0
+			earnings > 0
+			is_subsidized = no
+		}
+		set_global_variable = { name = te_pa_sc_wage_done value = 1 }
+		set_global_variable = { name = te_pa_sc_wg_level value = te_pa_sc_wg_level_value }
+		set_global_variable = { name = te_pa_sc_wg_occ value = te_pa_sc_wg_occ_value }
+		set_global_variable = { name = te_pa_sc_wg_earn value = te_pa_sc_wg_earn_value }
+		set_global_variable = { name = te_pa_sc_wg_week value = te_pa_sc_wg_week_value }
+		set_global_variable = { name = te_pa_sc_wg_jobs value = scope:te_pa_wg_firm.var:te_pa_wg_jobs }
+		set_global_variable = { name = te_pa_sc_wg_va value = te_pa_sc_wg_va_value }
+		set_global_variable = { name = te_pa_sc_wg_pr value = te_pa_wg_b_pr_here }
+		set_global_variable = { name = te_pa_sc_wg_share value = te_pa_sc_wg_share_value }
+		scope:te_pa_wg_firm = {
+			owner = {
+				if = {
+					limit = {
+						global_var:te_pa_sc_wg_share > 0
+						global_var:te_pa_sc_wg_share < 1
+					}
+					debug_log = "TE_SELF_CHECK OK wage_share level=[GetGlobalVariable('te_pa_sc_wg_level').GetValue|0] occupancy=[GetGlobalVariable('te_pa_sc_wg_occ').GetValue|2] earnings=[GetGlobalVariable('te_pa_sc_wg_earn').GetValue|2] weekly_profit=[GetGlobalVariable('te_pa_sc_wg_week').GetValue|2] jobs=[GetGlobalVariable('te_pa_sc_wg_jobs').GetValue|0] value_added=[GetGlobalVariable('te_pa_sc_wg_va').GetValue|0] profit=[GetGlobalVariable('te_pa_sc_wg_pr').GetValue|0] share=[GetGlobalVariable('te_pa_sc_wg_share').GetValue|3] country=[THIS.GetCountry.GetTagName] (earnings is before wages, and the three read as values in a building's scope) date=[TimeKeeper.GetCurrentDate.GetString]"
+				}
+				else = {
+					debug_log = "TE_SELF_CHECK BROKEN wage_share level=[GetGlobalVariable('te_pa_sc_wg_level').GetValue|0] occupancy=[GetGlobalVariable('te_pa_sc_wg_occ').GetValue|2] earnings=[GetGlobalVariable('te_pa_sc_wg_earn').GetValue|2] weekly_profit=[GetGlobalVariable('te_pa_sc_wg_week').GetValue|2] jobs=[GetGlobalVariable('te_pa_sc_wg_jobs').GetValue|0] value_added=[GetGlobalVariable('te_pa_sc_wg_va').GetValue|0] profit=[GetGlobalVariable('te_pa_sc_wg_pr').GetValue|0] share=[GetGlobalVariable('te_pa_sc_wg_share').GetValue|3] country=[THIS.GetCountry.GetTagName] (occupancy, earnings or weekly_profit at 0: it does not read as a value in a building's scope; share at or below 0: earnings is after wages; share 1: the profit read 0. Fallback: the wage term reads 0, the other three stand) date=[TimeKeeper.GetCurrentDate.GetString]"
+				}
+			}
+		}
+		remove_global_variable = te_pa_sc_wg_level
+		remove_global_variable = te_pa_sc_wg_occ
+		remove_global_variable = te_pa_sc_wg_earn
+		remove_global_variable = te_pa_sc_wg_week
+		remove_global_variable = te_pa_sc_wg_jobs
+		remove_global_variable = te_pa_sc_wg_va
+		remove_global_variable = te_pa_sc_wg_pr
+		remove_global_variable = te_pa_sc_wg_share
 	}
 }
 
