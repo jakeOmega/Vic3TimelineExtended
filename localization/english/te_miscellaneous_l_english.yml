@@ -11179,6 +11179,7 @@
  te_pa_cartel_status_charter:0 "It holds a monopoly charter: legal, and permanent."
  te_pa_cartel_status_illegal:0 "It is known to the state, and illegal under the antitrust law in force."
  te_pa_cartel_status_open:0 "It is legal under the antitrust law in force."
+ te_pa_cc_firm_stands_tt:0 "The company it names still exists and is still the receiving country's"
  te_pa_cc_host_open_tt:0 "[SCOPE.sCountry('source_country').GetName] is open to [SCOPE.sCountry('target_country').GetAdjective] companies: not under $law_isolationism$, the $law_canton_system$, $law_sakoku$, $law_command_economy$ or $law_cooperative_ownership$, and no embargo between the two"
  te_pa_charter_grant_tt:0 "The firm is granted a monopoly on its main building type. Its cartel becomes lawful under the antitrust law in force and permanent: it no longer ends when the firm's Market Power falls. Its Connections rise by #v [GetPlayer.MakeScope.ScriptValue('te_pa_charter_conn')|0]#!."
  te_pa_charter_resented:0 "Resents a Monopoly Charter"

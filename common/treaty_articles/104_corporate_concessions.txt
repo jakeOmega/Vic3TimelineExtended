@@ -67,6 +67,26 @@ corporate_concessions = {
 		}
 	}
 
+	# The license outlives no firm: an article in force breaks at the next update once the company it names is gone or no
+	# longer the receiving country's (sold or seized abroad, its home annexed), so the receiving side stops paying for a
+	# license nobody holds. Vanilla's own form for an input that goes (14_treaty_port.txt: scope:article.input_state),
+	# read only in force (scope:is_treaty_active), since company_valid_trigger holds the draft to the target's firms.
+	# Not tied to the rule: an article stays in force while the rule is off, as the other bases do.
+	requirement_to_maintain = {
+		trigger = {
+			custom_tooltip = {
+				text = te_pa_cc_firm_stands_tt
+				trigger_if = {
+					limit = { exists = scope:is_treaty_active }
+					scope:article.input_company ?= { owner = scope:article.target_country }
+				}
+				trigger_else = {
+					always = yes
+				}
+			}
+		}
+	}
+
 	can_ratify = {
 		custom_tooltip = {
 			text = DUPLICATE_ARTICLE_SAME_INPUTS
@@ -132,6 +152,13 @@ corporate_concessions = {
 			NOT = { te_pa_cc_home_invests = yes }
 			te_pa_cc_firm_wants_in = yes
 		}
+
+		# A license is worth to a receiving AI what one article scores, and a second little more: stacking licenses for
+		# several of its firms buys no more acceptance for the rest of a treaty than vanilla's monopoly article allows
+		# (its 50). One article on the usual terms (15 base, +20 the firm wants in, +10 Laissez-Faire) scores 45, under
+		# the cap; only one with every term in its favor (Industrialists, domineering) is trimmed. A first guess (the
+		# reviewers', 2026-11-29).
+		combined_acceptance_cap_max = 50
 
 		evaluation_chance = {
 			# Root-only proposal frequency; partner preferences belong in acceptance.

@@ -182,6 +182,41 @@ class BreachTest(unittest.TestCase):
         self.assertNotIn("max_consecutive_contraventions", flat(nf))
 
 
+class OutlivesNoFirmTest(unittest.TestCase):
+    """An article in force breaks once the company it names is gone or no longer the receiving country's (vanilla's
+    requirement_to_maintain, as its treaty port reads an input that goes), read only in force; never tied to the
+    rule. And a receiving AI's acceptance from stacking licenses is capped as vanilla caps its monopoly article."""
+
+    def test_it_breaks_when_its_firm_is_gone_or_another_countrys(self):
+        keys = [k for k, _o, _v in items(article())]
+        self.assertEqual(keys.count("requirement_to_maintain"), 1)
+        self.assertLess(keys.index("possible"), keys.index("requirement_to_maintain"))
+        req = get(get(article(), "requirement_to_maintain"), "trigger")
+        tip = get(req, "custom_tooltip")
+        self.assertIn(get(tip, "text"), loc_keys())
+        when = get(tip, "trigger_if")
+        self.assertEqual(get(get(when, "limit"), "exists"), "scope:is_treaty_active")
+        self.assertEqual(flat(when).split("limit = { exists = scope:is_treaty_active } ")[1],
+                         "scope:article.input_company ?= { owner = scope:article.target_country }")
+        self.assertEqual(flat(get(tip, "trigger_else")), "always = yes")
+        self.assertNotIn("te_pa_on", flat(req), "off pauses, on resumes: the rule never breaks an article")
+        # vanilla's form for an input that goes, which this follows
+        port = (ROOT.parent / "vic3" / "game" / "common" / "treaty_articles" / "14_treaty_port.txt")
+        if port.is_file():
+            self.assertIn("exists = scope:article.input_state", port.read_text(encoding="utf-8-sig"))
+
+    def test_stacked_licenses_buy_little_more_acceptance(self):
+        ai = get(article(), "ai")
+        self.assertEqual(get(ai, "combined_acceptance_cap_max"), "50")
+        source = text(ARTICLE)
+        receiving = source[source.index("# Target (the firm's home) wants this"):]
+        # one article on the usual terms: the base, the firm wants in, Laissez-Faire; under the cap
+        usual = sum(int(re.search(rf'desc = "{d}"\s*value = (-?\d+)', receiving).group(1))
+                    for d in ("DIPLOMATIC_ACCEPTANCE_BASE", "AI_CC_FIRM_WANTS_IN", "AI_LAISSEZ_FAIRE_ECONOMY"))
+        self.assertEqual(usual, 45)
+        self.assertLess(usual, 50)
+
+
 class AiTest(unittest.TestCase):
     """The AI block: a wide gate weighted for the AI (the owner's rule for diplomacy), and no asking where the article
     buys nothing."""
