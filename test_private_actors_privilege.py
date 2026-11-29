@@ -390,6 +390,52 @@ class PayTest(unittest.TestCase):
             self.assertIn(f"te_pa_drop = {{ VAR = te_pa_c$N$_{f} }}", drop)
 
 
+class ExpelReasonTest(unittest.TestCase):
+    """An AI host can name the cost as its reason to expel (reason 5), and the cost alone never makes it declare. The
+    reason needs the cost part strictly above the law's, Trouble's, relations' and its own firm's parts, and the
+    declaration a lean strictly above te_pa_ex_line (te_pa_ex_ai_quarter's te_pa_ex_best starts there). At a cap of 0.5
+    the rest then summed to under 0.5 and the lean to under 1: reason 5 was unreachable."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.values = all_values()
+
+    def num(self, name):
+        return float(self.values[name][1])
+
+    def test_reason_5_is_reachable_and_the_cost_alone_passes_no_line(self):
+        line, cap = self.num("te_pa_ex_line"), self.num("te_pa_ex_cost_max")
+        start, per = self.num("te_pa_ex_trouble_from"), self.num("te_pa_ex_trouble_per")
+        law, gov, firm, rank = (self.num(n) for n in ("te_pa_ex_law_term", "te_pa_ex_gov_term", "te_pa_ex_firm_term",
+                                                       "te_pa_ex_rank_term"))
+        # each part's values (Trouble 0 to 100 a point at a time), as te_pa_ex_*_part read them
+        troubles = [(t - start) * per for t in range(0, 101)]
+        costs = [cap * i / 100 for i in range(0, 101)]
+        reachable = []
+        for tr in troubles:
+            for lw in (0, law):
+                for gv in (0, gov):
+                    for fm in (0, firm):
+                        for rk in (0, rank):
+                            for c in costs:
+                                lean = tr + lw + gv + fm + rk + c
+                                if lean > line and c > max(lw, tr, gv, fm):
+                                    reachable.append((tr, lw, gv, fm, rk, c))
+        self.assertTrue(reachable, "an AI host could never name the cost as its reason")
+        # the plainest: Trouble 65 and the cost in full, nothing else
+        self.assertIn(((65 - start) * per, 0, 0, 0, 0, cap), [tuple(round(x, 9) for x in r) for r in reachable])
+        # the cost alone (every other part 0, Trouble at 50) stays at or under the line
+        self.assertLessEqual(cap, line)
+        # and the order the declaration reads the reasons in: 5 first, strictly above each other part
+        declare = block(text(EFFECTS), "te_pa_ex_declare_ai")
+        limit = declare[declare.index("limit = {"):declare.index("te_pa_ex_declare = { N = $N$ WHY = 5 }")]
+        self.assertEqual(sorted(re.findall(r"te_pa_ex_cost_part > (\w+)", limit)),
+                         ["te_pa_ex_firm_part", "te_pa_ex_gov_part", "te_pa_ex_law_part", "te_pa_ex_trouble_part"])
+        best = block(text(EFFECTS), "te_pa_ex_ai_quarter")
+        self.assertIn("set_variable = { name = te_pa_ex_best value = te_pa_ex_line }", best)
+        self.assertIn("limit = { var:te_pa_ex_try > scope:te_pa_ex_host.var:te_pa_ex_best }", text(EFFECTS))
+
+
 class OldYieldsTest(unittest.TestCase):
     GONE = ("te_pa_cn_funds_factor", "te_pa_cn_funds_full", "te_pa_ret_conc_value", "te_pa_ret_conc_hid_value",
             "te_pa_conc_hid_q")
@@ -426,7 +472,7 @@ class ExpelTest(unittest.TestCase):
     def test_the_expel_lean_counts_the_cost(self):
         lean = block(text(VALUES), "te_pa_ex_lean_value")
         self.assertIn("add = te_pa_ex_cost_part", lean)
-        self.assertEqual(float(self.values["te_pa_ex_cost_max"][1]), 0.5)
+        self.assertEqual(float(self.values["te_pa_ex_cost_max"][1]), 0.75)
         self.assertEqual(float(self.values["te_pa_ex_cost_per_gdp"][1]), 500)
 
         def part(pw, gdp):
@@ -438,7 +484,7 @@ class ExpelTest(unittest.TestCase):
         # a concession costing a thousandth of the host's GDP a year leans it the most; nothing for none
         self.assertAlmostEqual(part(1000 / 52, 1_000_000), 0.5)
         self.assertAlmostEqual(part(100 / 52, 1_000_000), 0.05)
-        self.assertAlmostEqual(part(1e6, 1_000_000), 0.5)
+        self.assertAlmostEqual(part(1e6, 1_000_000), 0.75)
         self.assertEqual(part(None, 1_000_000), 0)
         self.assertEqual(part(0, 1_000_000), 0)
         gdp = block(text(VALUES), "te_pa_ex_host_gdp")

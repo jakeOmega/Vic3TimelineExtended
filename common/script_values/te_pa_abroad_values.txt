@@ -801,10 +801,13 @@ te_pa_ex_firm_term = 0.5
 te_pa_ex_rank_term = -0.5
 # First guesses (second pass § 6.5, "What the host gets": the lean gains a term for what the concession costs it; the
 # Concessions track, C3): its privilege a year over the host's GDP, times te_pa_ex_cost_per_gdp, at most
-# te_pa_ex_cost_max. A concession costing a thousandth of its host's GDP a year counts in full; most cost far less
-# (one at 50 with four levels behind it, 360 1836 pounds a year, is 0.018 against a GDP of 10 million).
+# te_pa_ex_cost_max. A concession costing a thousandth of its host's GDP a year counts 0.5; most cost far less (one at
+# 50 with four levels behind it, 360 1836 pounds a year, is 0.018 against a GDP of 10 million). The cap is 0.75 (a
+# first guess, the reviewers' of 2026-11-29): at 0.5 the cost could never be the reason (5), which needs it above
+# every other part while the lean passes te_pa_ex_line (1), so the rest summed to under 0.5 and the lean to under 1.
+# At 0.75 it can (with Trouble at 65, the cost in full: 0.3 + 0.75), and the cost alone still cannot pass the line.
 te_pa_ex_cost_per_gdp = 500
-te_pa_ex_cost_max = 0.5
+te_pa_ex_cost_max = 0.75
 
 te_pa_ex_again_until = {
 	value = te_history_month_index
