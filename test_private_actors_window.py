@@ -23,6 +23,7 @@ test_private_actors_moves.py's EarlyAnswerTest.
 
 Run: .venv/bin/python -m pytest test_private_actors_window.py -q
 """
+import glob
 import os
 import re
 import unittest
@@ -382,7 +383,7 @@ class WindowTest(unittest.TestCase):
         self.assertIn("datamodel = \"[Country.MakeScope.GetList('te_pa_rows')]\"", body)
         self.assertRegex(body, r"te_pa_actor_switch_row = \{\s*datacontext = \"\[Scope\.GetScriptContainer\]\"")
         row = _type_body(self.gui, "te_pa_actor_switch_row")
-        self.assertIn("size = { 212 40 }", row)
+        self.assertIn("minimumsize = { 212 44 }", row)
         self.assertIn(f'enabled = "[Not( {FOCUS} )]"', row)
         self.assertIn("onclick = \"[GetVariableSystem.Set( 'te_pa_actor_focus', "
                       "ScriptContainer.MakeScope.Var('te_pa_r_firm').GetCompany.GetNameNoFormatting )]\"", row)
@@ -585,6 +586,43 @@ class WindowTest(unittest.TestCase):
 FIGURES = {"D0": "999,999", "%0": "100%", "+%0": "+100%", "0": "165", "+0": "+40", "1": "99.9", "+1": "+99.9",
            "2": "1.50"}
 
+# The longest company names the game can show (2026-11-29, from vanilla 1.15.2's localization and its dynamic name
+# patterns, common/dynamic_company_names/00_dynamic_company_names.txt, with the mod's tags and dynamic country names):
+# "<tag> <type> of <country>" from the mod's longest tag and longest dynamic country name, and vanilla's two longest
+# flavored names. Each word fits a line of the window's list, so the row grows to them. A word wider than the line
+# (vanilla's "Erste Brünner Maschinenfabriks-Gesellschaft", "Österreichische Waffenfabriks-Gesellschaft", the
+# adjective in "Combined Galician-Lodomerian ...") wraps only if the game breaks at its hyphen, and the row's hover
+# holds it (the play-test list, item 202).
+LONG_NAMES = (
+    "Synthetic Fuels & Rubber Conglomerate of Union of European Socialist Republics",
+    "Companhia Geral da Agricultura das Vinhas do Alto Douro",
+    "Compañía de Salitres y Ferrocarril de Antofagasta",
+)
+
+
+def _wrap(text, per_line):
+    """Greedy word wrap at per_line characters, as a textbox breaks its lines at spaces."""
+    lines, cur = [], ""
+    for word in text.split():
+        if cur and len(cur) + 1 + len(word) > per_line:
+            lines.append(cur)
+            cur = word
+        else:
+            cur = f"{cur} {word}" if cur else word
+    if cur:
+        lines.append(cur)
+    return lines
+
+
+def _mod_company_names(loc):
+    """The name of every company type the mod defines."""
+    names = {}
+    for path in sorted(glob.glob(os.path.join(REPO, "common", "company_types", "*.txt"))):
+        for key in re.findall(r"(?m)^(company_\w+)\s*=\s*\{", _read(path)):
+            if key in loc:
+                names[key] = loc[key]
+    return names
+
 
 class WindowWidthTest(unittest.TestCase):
     """Every fixed cell on the window fits its longest text (style guide rule 3), and each row of cells sums to its
@@ -630,16 +668,38 @@ class WindowWidthTest(unittest.TestCase):
         self.assertLessEqual(212 + 14 + 976 + 70 + 20 + 24, 1320)
 
     def test_the_firms_list(self):
+        """212: 4, the icon 28, 4, the name 150, 4, the mark 18, 4. The name wraps rather than ending in "..." (style
+        rule 3), and the row grows to it: a container sizes the button (resizeparent, vanilla's
+        add_wargoal_type_item), at least 44 tall, the two lines at 17 the roster's row holds."""
         row = _type_body(self.gui, "te_pa_actor_switch_row")
-        self.assertIn("size = { 212 40 }", row)
+        self.assertNotRegex(row, r"\bsize = \{ 212 ")                 # no fixed height
+        self.assertIn("resizeparent = yes", row)
+        self.assertIn("minimumsize = { 212 44 }", row)
+        self.assertIn("maximumsize = { 212 -1 }", row)
         self.assertIn("position = { 4 0 }", row)
-        self.assertIn("size = { 182 40 }", row)
-        self.assertIn("position = { 32 0 }", row)
-        self.assertIn("maximumsize = { 150 40 }", row)
+        self.assertIn("size = { 28 28 }", row)
+        self.assertIn("position = { 36 0 }", row)
+        name = _block_from(row, row.index("{", row.index("textbox = {")))
+        self.assertIn("multiline = yes", name)
+        self.assertIn("maximumsize = { 150 -1 }", name)
+        self.assertIn("using = te_pa_fontsize_row", name)
+        self.assertIn("raw_text = \"[Company.GetNameNoFormatting]\"", name)
         self.assertIn("position = { 190 0 }", row)
-        self.assertIn("size = { 18 40 }", row)
-        self.assertLessEqual(4 + 182, 190)
-        self.assertLessEqual(190 + 18, 212)
+        self.assertIn("size = { 18 18 }", row)
+        self.assertEqual(4 + 28 + 4 + 150 + 4 + 18 + 4, 212)
+        # the hover gives the name whole
+        self.assertIn('tooltip = "te_pa_aw_switch_tt"', row[:row.index("container = {")])
+        self.assertIn("GetCompany.GetNameNoFormatting", self.budget.loc["te_pa_aw_switch_tt"])
+        # two lines at 17 hold the name the first look elided; the longest the game can show takes more lines, each
+        # word on a line (the row grows to them)
+        per_line = 150 / (self.units["row"] * 1.1)
+        self.assertEqual(len(_wrap("East Roman Plantations Inc.", per_line)), 2)
+        names = list(LONG_NAMES) + list(_mod_company_names(self.budget.loc).values())
+        self.assertGreater(len(names), 50)
+        for name in names:
+            with self.subTest(name=name):
+                lines = _wrap(name, per_line)
+                self.assertTrue(all(len(line) <= per_line for line in lines), lines)
         self.fits("te_pa_roster_header", 130, "heading")
         self.fits("te_pa_roster_count", 74)
 

@@ -11070,6 +11070,7 @@
  te_pa_aw_str_press:0 "Strength #v [ScriptContainer.GetVariableValue('te_pa_r_press')|0]#!"
  te_pa_aw_str_reg:0 "Strength #v [ScriptContainer.GetVariableValue('te_pa_r_reg')|0]#!"
  te_pa_aw_str_town:0 "Strength #v [ScriptContainer.GetVariableValue('te_pa_r_town')|0]#!"
+ te_pa_aw_switch_tt:0 "#b [ScriptContainer.MakeScope.Var('te_pa_r_firm').GetCompany.GetNameNoFormatting]#!"
  te_pa_aw_title:0 "$te_pa_system_name$"
  te_pa_aw_town_conn_tt:0 "#b Connections#!\nWhat the town adds to the firm's Connections each year."
  te_pa_aw_town_migration_tt:0 "#b Migration Pull#!\nThe pull of the town's state on migrants, while the town is mild."

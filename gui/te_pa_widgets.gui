@@ -1048,51 +1048,64 @@ types te_pa_widget_types
 		}
 	}
 
-	### A firm in the window's list: its company's icon, its name (two lines at
-	### most) and the petition mark while its petition is under way, on a
-	### button (clean_button, as the Colonies window's list), greyed for the
-	### firm shown. 212: 4 + 28 + 4 + 150 + 4 + 18 + 4. The mark reads the
-	### country's move live, as the roster's row does (a widget's visible sees
-	### the whole chain); its hover reads nothing.
+	### A firm in the window's list: its company's icon, its name and the
+	### petition mark while its petition is under way, on a button
+	### (clean_button, as the Colonies window's list), greyed for the firm
+	### shown; its hover gives the name whole (te_pa_aw_switch_tt). 212: 4 + 28
+	### + 4 + 150 + 4 + 18 + 4. The name wraps rather than ending in "..."
+	### (style rule 3): two lines at the row font fill the row's 44 and hold a
+	### name such as "East Roman Plantations Inc.", and a longer one, up to the
+	### 78 letters of a dynamic "Synthetic Fuels & Rubber Conglomerate of Union
+	### of European Socialist Republics", takes more lines while the row grows
+	### to them, as vanilla's war goal list does (add_wargoal_type_item: a
+	### container with resizeparent sizes its button). Only a single word wider
+	### than the line, as in a few German companies' names
+	### ("Maschinenfabriks-Gesellschaft"), can still elide, and the hover holds
+	### it. The mark reads the country's move live, as the roster's row does (a
+	### widget's visible sees the whole chain); its hover reads nothing.
 	type te_pa_actor_switch_row = button {
 		using = clean_button
-		size = { 212 40 }
 		enabled = "[Not( GetVariableSystem.HasValue( 'te_pa_actor_focus', ScriptContainer.MakeScope.Var('te_pa_r_firm').GetCompany.GetNameNoFormatting ) )]"
 		onclick = "[GetVariableSystem.Set( 'te_pa_actor_focus', ScriptContainer.MakeScope.Var('te_pa_r_firm').GetCompany.GetNameNoFormatting )]"
+		tooltip = "te_pa_aw_switch_tt"
 
-		widget = {
-			datacontext = "[ScriptContainer.MakeScope.Var('te_pa_r_firm').GetCompany]"
-			position = { 4 0 }
-			size = { 182 40 }
+		container = {
+			resizeparent = yes
+			minimumsize = { 212 44 }
+			maximumsize = { 212 -1 }
 
 			icon = {
+				datacontext = "[ScriptContainer.MakeScope.Var('te_pa_r_firm').GetCompany]"
+				position = { 4 0 }
 				size = { 28 28 }
 				parentanchor = left|vcenter
 				texture = "[Company.GetCompanyType.GetIcon]"
 			}
 			textbox = {
-				position = { 32 0 }
+				datacontext = "[ScriptContainer.MakeScope.Var('te_pa_r_firm').GetCompany]"
+				position = { 36 0 }
 				parentanchor = left|vcenter
 				autoresize = yes
 				multiline = yes
 				elide = right
-				maximumsize = { 150 40 }
+				maximumsize = { 150 -1 }
 				align = left|nobaseline
 				using = te_pa_fontsize_row
 				raw_text = "[Company.GetNameNoFormatting]"
 			}
-		}
-		widget = {
-			position = { 190 0 }
-			size = { 18 40 }
-			visible = "[Country.MakeScope.Var('te_pa_move_firm').IsSet]"
-
-			icon = {
-				visible = "[ObjectsEqual( Country.MakeScope.Var('te_pa_move_firm').GetCompany.Self, ScriptContainer.MakeScope.Var('te_pa_r_firm').GetCompany.Self )]"
+			widget = {
+				position = { 190 0 }
 				size = { 18 18 }
-				parentanchor = center
-				texture = "gfx/interface/icons/alert_icons/can_establish_company.dds"
-				tooltip = "te_pa_aw_petition_mark_tt"
+				parentanchor = left|vcenter
+				visible = "[Country.MakeScope.Var('te_pa_move_firm').IsSet]"
+
+				icon = {
+					visible = "[ObjectsEqual( Country.MakeScope.Var('te_pa_move_firm').GetCompany.Self, ScriptContainer.MakeScope.Var('te_pa_r_firm').GetCompany.Self )]"
+					size = { 18 18 }
+					parentanchor = center
+					texture = "gfx/interface/icons/alert_icons/can_establish_company.dds"
+					tooltip = "te_pa_aw_petition_mark_tt"
+				}
 			}
 		}
 	}
