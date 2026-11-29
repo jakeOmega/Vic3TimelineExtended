@@ -1,14 +1,22 @@
 ﻿# =================================================================
 # TREATY ARTICLE: corporate_concessions
-# Forces a country to give preferential regulatory treatment to
-# corporate interests, boosting company throughput at the expense of
-# general industrial output and political stability.
-# Historical: East India Company, United Fruit, Belgian Congo
-# concessions, modern Special Economic Zones.
+# Rights for one named company: the source (the granting country)
+# licenses a company of the target (the receiving country) to hold
+# concessions in its states, where vanilla's investment rights open the
+# source to all of the target's investors. Historical: the East India
+# Company, United Fruit, the Congo concessions, modern Special Economic
+# Zones.
 #
-# The company input selects a target company for diplomatic flavor
-# and usage_limit tracking. The mechanical effects are country-wide
-# (engine has no per-company modifier).
+# Private Actors (docs/systems/mod_systems/private_actors.md; second
+# pass spec § 6.5, "Corporate Concessions, revived"; the Concessions
+# track's plan, Task C6). The article does nothing itself: the firm's
+# concessions read it as their legal basis 4 (te_pa_cn_b_cc: in force,
+# source the host, target the home, input_company the firm), which pays
+# privilege at a license's rate and adds te_pa_ceiling_cn_legal_cc to
+# their ceiling, the host paying on its budget. Its country-wide
+# modifiers went (spec § 11 call 7): the privilege is the concession's
+# own now. Visible only while the rule is on; an article in force when
+# the rule is switched off stays, and is read again when it comes back.
 # =================================================================
 corporate_concessions = {
 	icon = "gfx/interface/icons/diplomatic_treaties_articles_icons/corporate_concessions.dds"
@@ -35,21 +43,15 @@ corporate_concessions = {
 		corporate_charters
 	}
 
-	source_modifier = {
-		country_company_throughput_bonus_add = 0.25
-		state_radicals_from_political_movements_mult = 0.25
-		country_authority_cost_add = 200
-	}
-
-	target_modifier = {
-		country_prestige_mult = 0.03
-		country_company_construction_efficiency_bonus_add = 0.1
-	}
+	# No source_modifier or target_modifier: what it grants is the named firm's concession (te_pa_cn_b_cc).
 
 	visible = {
-		always = no # WIP
+		te_pa_on = yes
 	}
 
+	# ROOT the source (the granting country), scope:other_country the target, whose firm it names: as vanilla's
+	# acquire_monopoly_for_company asks its target to own a company, the target must have a firm with a Private Actors
+	# record to name.
 	possible = {
 		has_diplomatic_relevance = scope:other_country
 		NOT = { is_country_type = decentralized }
@@ -59,6 +61,7 @@ corporate_concessions = {
 				has_law = law_type:law_command_economy
 				has_law = law_type:law_cooperative_ownership
 			}
+			any_company = { has_variable = te_pa_init }
 		}
 	}
 
@@ -74,6 +77,13 @@ corporate_concessions = {
 					}
 				}
 			}
+		}
+		# A host closed to the firm's home (a closed trade policy, no private ownership, an embargo either way) licenses
+		# none of its firms: closure forbids an opening under any basis (spec § 6.5, "Closed"). One already in force
+		# stands, as the other bases do (plan P4), so this is not a requirement_to_maintain.
+		custom_tooltip = {
+			text = te_pa_cc_host_open_tt
+			scope:source_country = { NOT = { te_pa_cn_host_closed = { HOME = scope:target_country } } }
 		}
 	}
 
@@ -93,8 +103,18 @@ corporate_concessions = {
 		}
 	}
 
+	# A firm of the target (the receiving country, the firm's home) with a Private Actors record. ROOT is the source in
+	# a valid trigger and scope:other_country the target; with no partner bound there is no firm to name.
+	company_valid_trigger = {
+		exists = scope:other_country
+		scope:input = {
+			owner = scope:other_country
+			has_variable = te_pa_init
+		}
+	}
+
 	ai = {
-		# REVIEWED 2026-11-08 (ai_demand_weight): no proposal_weight or wargoal_score_multiplier. The article is hidden (visible is always = no while it is WIP), and the demander's gain (prestige, company construction efficiency) is the same whoever concedes.
+		# REVIEWED 2026-11-29 (ai_demand_weight): no proposal_weight or wargoal_score_multiplier. The article licenses one firm of the demander, whose own search decides whether to open in the conceder, and the scores below already weigh the conceder's governing groups and attitude. A weight that skips a conceder where the demander already holds a stronger basis (investment rights, a subject, a bloc) is left for the owner (the Concessions track keeps this block, plan Task C6).
 		treaty_categories = { other }
 		article_ai_usage = { request }
 

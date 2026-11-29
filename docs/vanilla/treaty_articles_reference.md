@@ -155,82 +155,50 @@ non_fulfillment = {
 
 ---
 
-## Article 3: Corporate Tax Exemption / Corporate Concessions
+## Article 3: Corporate Concessions
 
 ### Historical Context
 European companies in colonial Africa and Asia operated under favorable terms — the British East India Company, Belgian concessions in the Congo, United Fruit Company in Central America, modern Special Economic Zones, Export Processing Zones where labor and environmental laws are relaxed. Multinational corporations lobby for regulatory exemptions as a condition of investment.
+
+### What It Is
+Rights for one named company (Private Actors second pass, 2026-11-29; the owner: "for company-specific investment rights"; spec `docs/superpowers/specs/2026-11-28-private-actors-second-pass-design.md` § 6.5, "Corporate Concessions, revived"). The source, the granting country, licenses one company of the target, the receiving country, to hold Private Actors concessions in its states. Vanilla's `foreign_investment_rights` opens the source to all of the target's investors; this article opens it to one firm, and to that firm's concessions only, so the engine's investors can build or buy nothing under it. Until then the article was defined with country-wide modifiers and never shown.
 
 ### Mechanical Design
 
 | Property | Value |
 |---|---|
 | **Kind** | `directed` |
-| **Required Inputs** | `company` |
-| **Cost** | 100 |
+| **Required Inputs** | `company`: a firm of the target with a Private Actors record |
+| **Cost** | 100, paid by the target (`maintenance_paid_by = target_country`) |
 | **Flags** | `can_be_enforced`, `can_be_renegotiated`, `hostile` |
-| **Usage Limit** | `once_per_side_with_same_inputs` |
-| **Maintenance** | `target_country` |
+| **Usage Limit** | `once_per_side_with_same_inputs`: one article a firm |
+| **Involvement** | 1,000, the source local |
 | **Unlock Tech** | `corporate_charters` |
+| **Visible** | `te_pa_on = yes`, the Private Actors rule |
 
 ### Effects
+No `source_modifier` or `target_modifier`: the article does nothing itself. The country-wide company throughput, radicals, authority cost, prestige and company construction efficiency it carried before went with the revival (spec § 11 call 7), since the privilege is the concession's own. The named firm's concessions read the article as their legal basis 4, `te_pa_cn_b_cc` in `common/scripted_triggers/te_pa_abroad_triggers.txt`: an article in force, source the host, target the home, `input_company ?= scope:te_pa_cn_firm`, so two firms of one home in one state read it apart. Under basis 4 a concession:
+- may open, the firm's search trying the host's states, and stands when the host later closes (plan P4: closure takes the open world and new openings only);
+- is paid privilege at a license's multiple, `te_pa_cn_priv_mult_base` (0.75) times its upkeep at its strength, which the host pays on its budget as Concession Privileges;
+- gains `te_pa_ceiling_cn_legal_cc` (10) on its ceiling, against 20 for investment rights, a subject or a power bloc.
 
-**On the source country** (the one granting concessions to the foreign company):
-- `country_company_throughput_bonus_add = 0.15` — 15% throughput bonus for all companies (engine limitation: this is country-wide, not per-company; see Design Alternatives below)
+The basis code (`te_pa_cn_basis_code`) takes the first basis that holds, in the order subject, investment rights, bloc, this article, the open world, so where the home holds a stronger basis in the host the article adds nothing. A firm's pledge of rights (the petition for investment rights) is kept by any basis, this article included.
 
-**Problem**: There is no per-company modifier in the engine. `country_company_throughput_bonus_add` is country-scoped and affects ALL companies in that country.
-
-### Design Alternatives
-
-**Option A: Country-wide modifier (simple but imprecise)**
-Apply `country_company_throughput_bonus_add` to the source country. Every company benefits, not just the targeted one. This is mechanically weak — it doesn't feel targeted enough.
-
-**Option B: Building-targeted via `on_entry_into_force` (complex but precise)**
-In `on_entry_into_force`, iterate the company's buildings and apply throughput modifiers directly to each building's state:
+### Company Valid Trigger
 ```
-scope:article_options = {
-    input_company = { save_scope_as = target_company }
-    source_country = {
-        every_scope_state = {
-            every_scope_building = {
-                limit = {
-                    exists = owning_company
-                    owning_company = scope:target_company
-                }
-                state = {
-                    add_modifier = {
-                        name = corporate_concession_state_modifier
-                        # No days = permanent until removed
-                    }
-                }
-            }
-        }
+company_valid_trigger = {
+    exists = scope:other_country
+    scope:input = {
+        owner = scope:other_country
+        has_variable = te_pa_init
     }
 }
 ```
-**Problem**: Buildings can change ownership, new buildings can be built by the company, etc. This is a snapshot at treaty time, not a living effect. Would require periodic on_action updates.
+ROOT is the source, `scope:other_country` the target. The mod's generic company picker lists only the source's companies (`article_input_company_list_source_only`, right for Seize and Disband Company), so this article has two lists of its own in `gui/right_click_menu.gui`, as vanilla's monopoly article does: `WarGoalDraft.GetHolder.GetCompanies` in a war goal, and `ArticleDraft.GetValidCompanies` unfiltered in the treaty designer.
 
-**Option C: Country-wide throughput + political costs**
-Accept the country-wide nature and balance with significant political costs. The concession represents a general weakening of labor/environmental standards to attract foreign investment. This is historically accurate to how concessions worked — they degraded conditions country-wide, not just in one factory.
-
-**Option D: Building-specific throughput with general penalty (recommended)**
-Use building-specific country modifiers (e.g., `building_textile_mills_throughput_add`) to target the concession company's industry. Combine with a general throughput penalty so that granting a concession is a net negative for non-concession industries. For example: reduce all building throughput by 10% but add 20% to the specific industry → net +10% for the concession company's building type, -10% for everything else. This makes stacking multiple concessions increasingly painful, since each one adds another -10% general penalty.
-
-The `company` input tells us which company is targeted; the company's `building_types` block identifies which building-specific modifiers to apply. This requires per-company-type logic in `on_entry_into_force` (a switch on the company's building types).
-
-### Recommended Design (Option D)
-
-**Source modifier** (country granting concessions):
-- `building_throughput_mult = -0.1` — General throughput penalty (represents regulatory degradation)
-- `state_radicals_from_political_movements_mult = 0.25` — Workers radicalize against exploitative conditions
-- `country_authority_cost_add = 200` — Governance cost of enforcing foreign corporate privileges
-
-**On entry into force** (applied to source country based on the selected company's building types):
-- Building-specific throughput bonus (e.g., `building_textile_mills_throughput_add = 0.2`) via a modifier determined by the company type
-- This creates a net +10% for the concession industry and -10% for everything else
-
-**Target modifier** (country whose company benefits):
-- `country_prestige_mult = 0.03` — Prestige from economic imperialism
-- `country_company_construction_efficiency_bonus_add = 0.1` — Company constructs more efficiently
+### Possible / Can Ratify
+- `possible` (ROOT the source): diplomatic relevance; neither party decentralized; the target keeps private ownership (not Command Economy or Cooperative Ownership) and has a firm with a record (`any_company = { has_variable = te_pa_init }`), as the monopoly article's target must own a company.
+- `can_ratify`: the duplicate check, and the source not closed to the target, `te_pa_cn_host_closed = { HOME = scope:target_country }` (Isolationism, the Canton System, Sakoku, Command Economy or Cooperative Ownership, or an embargo either way), in a custom tooltip (`te_pa_cc_host_open_tt`). A host that closes later does not end an article in force.
 
 ### Non-Fulfillment
 Source country must not have `law_command_economy` or `law_cooperative_ownership` (collectivized economies don't grant corporate concessions):
@@ -252,12 +220,22 @@ non_fulfillment = {
 }
 ```
 
-### AI Design
-- `article_ai_usage = { request }` — Great powers demand concessions from weaker nations
-- Source reluctance: high if trade unions or intelligentsia are in government, low if industrialists dominate
-- Target benefit: commercial interest, trade volume with source country
+### The Rule Off
+The article leaves the designer. One in force stays: nothing reads it while the rule is off, and the firm's concessions read it again when the rule comes back on (off pauses, on resumes). Its target pays its upkeep meanwhile, and either side may withdraw.
 
-### Event Hooks
+### AI Design
+The block written before the revival, kept as it was:
+- `article_ai_usage = { request }`; `evaluation_chance` 0.05, +0.1 for a great power, +0.05 under Laissez-Faire or Interventionism.
+- The source's acceptance: −60, −20 with Trade Unions in government, +15 with Industrialists, −30 when domineering or belligerent toward the target.
+- The target's: +15, +15 when domineering toward the source, +10 with Industrialists in government, +10 under Laissez-Faire, −20 when genial or cooperative toward it; −1000 outside Laissez-Faire and Interventionism.
+- No `proposal_weight` or `wargoal_score_multiplier` (a `# REVIEWED … (ai_demand_weight)` tag says why): the AI may ask for it where it already holds a stronger basis, or name a firm that will not open there.
+
+An AI government that takes up a firm's petition for rights signs investment rights, not this article (`te_pa_rights_ai_treaty`).
+
+### Unverified in Game
+That the designer lists the target's firms (spec § 7 fact 3), and that `input_company` compares with a company scope in an article scope. The self-check `cc_names_firm` reads both from the first article in force (`te_pa_cc_check`, `common/scripted_effects/te_pa_rights_effects.txt`), and play-test 210 looks in the window. Fallback: a scripted button on the host's Abroad section granting a named foreign firm the right, held in script and read as basis 4.
+
+### Event Hooks (ideas, unbuilt)
 - **Labor Unrest** — Workers in the concession country strike against foreign corporate privileges
 - **Environmental Scandal** — Foreign company's negligence causes pollution/disaster, source country must decide whether to crack down
 
@@ -357,7 +335,7 @@ The company input selects one of the source country's companies (the arms manufa
 
 **Source modifier** (arms provider):
 - `country_military_goods_cost_mult = 0.05` — Slight domestic military cost increase (production capacity diverted to exports)
-- Consider adding a throughput bonus for the specific arms company's building types (similar to Corporate Concessions Option D), but this may be unnecessary — the main benefit to the source is diplomatic influence and the arms company is a flavor input rather than a mechanical target
+- Consider adding a throughput bonus for the specific arms company's building types (the building-specific design once proposed for Corporate Concessions), but this may be unnecessary — the main benefit to the source is diplomatic influence and the arms company is a flavor input rather than a mechanical target
 
 **Target modifier** (arms recipient):
 - `country_military_tech_spread_mult = 0.15` — Faster military tech adoption from using foreign weapons
@@ -975,7 +953,7 @@ Solar System Colonization, slice 1 (`docs/superpowers/specs/2026-10-25-solar-col
 | **4** | Enforce Privatization | Low | Uses existing `country_force_privatization_bool` |
 | **5** | Extradition Treaty | Low | Mutual, simple modifiers, police institution gate |
 | **6** | Extraterritoriality | Low-Medium | Country modifiers only, prestige mechanics |
-| **7** | Corporate Concessions | Medium | Company input (existing GUI), building-specific throughput design |
+| **7** | Corporate Concessions | Medium | Company input (its own target-side picker), Private Actors' legal basis 4 |
 | **8** | Arms Licensing | Medium | Company input, arms company type filter, tech gate |
 | **9** | Forced Disarmament | Low-Medium | Country modifiers, hostile/punitive |
 | **10** | Cultural Exchange | Low | Mutual, cultural acceptance modifier |

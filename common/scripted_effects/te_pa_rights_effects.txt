@@ -183,7 +183,8 @@ te_pa_rights_ai_treaty = {
 # The pledge (country scope, te_pa_monthly after te_pa_politics_monthly; scope:te_pa_home the country)
 # ---------------------------------------------------------------------------
 
-# The month: a petition declared this month tells those it concerns; each pledge is read; the self-check.
+# The month: a petition declared this month tells those it concerns; each pledge is read; the self-checks (C6's
+# cc_names_firm last, plan P25).
 te_pa_rights_monthly = {
 	te_pa_rights_mark_declared = yes
 	every_company = {
@@ -194,6 +195,7 @@ te_pa_rights_monthly = {
 		te_pa_rights_pledge_monthly = yes
 	}
 	te_pa_debug_rt_read = yes
+	te_pa_cc_check = yes
 }
 
 # Company scope, a firm holding a pledge. In order: the state changed hands (its owner is not the host the pledge was
@@ -451,4 +453,138 @@ te_pa_debug_rt_done = {
 	remove_global_variable = te_pa_sc_rt_home
 	remove_global_variable = te_pa_sc_rt_month
 	remove_global_variable = te_pa_sc_rt_article
+}
+
+# cc_names_firm (plan facts 3 and 4; the Concessions track, Task C6; run from te_pa_rights_monthly, P25, so line B stays
+# out of te_pa_quarter). Once a game, at the first country that is the target of an in-force Corporate Concessions
+# article (104_corporate_concessions.txt), found by the article's type and that party alone, so the find reads no
+# company input. The plan arms it at the source; it runs at the target instead, where the pulse's scope:te_pa_home is
+# already the firm's home, so it can read the basis trigger itself (te_pa_cn_b_cc) without moving the home the rest of
+# te_pa_monthly reads. The article's company input is read as a scope, then te_pa_cn_b_cc twice, with the article's
+# source as the host: for that company, and for a company of a third country, which no article between the two can
+# name. OK (input=1 named=1 other=0): input_company resolves in an article scope and the basis's
+# `input_company ?= <the firm>` tells the named firm from any other, so basis 4 licenses that firm alone; and a firm
+# was named at all, so the treaty window (or the AI) offered the target's companies (fact 3). BROKEN: input=0, the
+# input read as nothing (or its company is gone: the diplomacy panel shows which); named=0, the comparison failed for
+# the named firm; other=1, it held for a company the article does not name. Degenerate cases wait for another month,
+# so OK cannot be a false pass: a named company that is not a firm of the target's with a Private Actors record, or no
+# third country with a company to compare. Fallback (the plan's): a scripted button on the host's Abroad section
+# granting a named foreign firm the right, held in script and read as basis 4. The pulse's own scope:te_pa_cn_firm and
+# scope:te_pa_cn_bhost are put back as they were.
+te_pa_cc_check = {
+	if = {
+		limit = {
+			NOT = { has_global_variable = te_pa_sc_cc_done }
+			any_scope_treaty = {
+				any_scope_article = {
+					has_type = corporate_concessions
+					target_country = scope:te_pa_home
+				}
+			}
+		}
+		clear_saved_scope = te_pa_sc_cc_host
+		clear_saved_scope = te_pa_sc_cc_firm
+		clear_saved_scope = te_pa_sc_cc_other
+		random_scope_treaty = {
+			limit = {
+				any_scope_article = {
+					has_type = corporate_concessions
+					target_country = scope:te_pa_home
+				}
+			}
+			random_scope_article = {
+				limit = {
+					has_type = corporate_concessions
+					target_country = scope:te_pa_home
+				}
+				source_country = { save_scope_as = te_pa_sc_cc_host }
+				input_company ?= { save_scope_as = te_pa_sc_cc_firm }
+			}
+		}
+		if = {
+			limit = {
+				exists = scope:te_pa_sc_cc_host
+				NOT = { exists = scope:te_pa_sc_cc_firm }
+			}
+			debug_log = "TE_SELF_CHECK BROKEN cc_names_firm input=0 named=0 other=0 host=[SCOPE.sCountry('te_pa_sc_cc_host').GetNameNoFormatting] home=[SCOPE.sCountry('te_pa_home').GetNameNoFormatting] (a Corporate Concessions article is in force, source the host, target the home, and its input_company read as nothing: the link does not resolve in an article scope, or the company it named is gone, which the diplomacy panel shows. Fallback: a scripted button on the host's Abroad section granting a named foreign firm the right, read as basis 4; docs/testing/private-actors-playtest.md) date=[TimeKeeper.GetCurrentDate.GetString]"
+			te_pa_debug_cc_done = yes
+		}
+		else_if = {
+			limit = {
+				exists = scope:te_pa_sc_cc_host
+				scope:te_pa_sc_cc_firm ?= {
+					has_variable = te_pa_init
+					owner = scope:te_pa_home
+				}
+			}
+			random_country = {
+				limit = {
+					NOT = { this = scope:te_pa_home }
+					NOT = { this = scope:te_pa_sc_cc_host }
+					any_company = { always = yes }
+				}
+				random_company = { save_scope_as = te_pa_sc_cc_other }
+			}
+			if = {
+				limit = { exists = scope:te_pa_sc_cc_other }
+				clear_saved_scope = te_pa_sc_cc_keep_cn_firm
+				clear_saved_scope = te_pa_sc_cc_keep_cn_bhost
+				scope:te_pa_cn_firm ?= { save_scope_as = te_pa_sc_cc_keep_cn_firm }
+				scope:te_pa_cn_bhost ?= { save_scope_as = te_pa_sc_cc_keep_cn_bhost }
+				scope:te_pa_sc_cc_host = { save_scope_as = te_pa_cn_bhost }
+				scope:te_pa_sc_cc_firm = { save_scope_as = te_pa_cn_firm }
+				set_global_variable = { name = te_pa_sc_cc_named value = 0 }
+				if = {
+					limit = { te_pa_cn_b_cc = yes }
+					set_global_variable = { name = te_pa_sc_cc_named value = 1 }
+				}
+				scope:te_pa_sc_cc_other = { save_scope_as = te_pa_cn_firm }
+				set_global_variable = { name = te_pa_sc_cc_other value = 0 }
+				if = {
+					limit = { te_pa_cn_b_cc = yes }
+					set_global_variable = { name = te_pa_sc_cc_other value = 1 }
+				}
+				if = {
+					limit = { exists = scope:te_pa_sc_cc_keep_cn_firm }
+					scope:te_pa_sc_cc_keep_cn_firm = { save_scope_as = te_pa_cn_firm }
+				}
+				else = {
+					clear_saved_scope = te_pa_cn_firm
+				}
+				if = {
+					limit = { exists = scope:te_pa_sc_cc_keep_cn_bhost }
+					scope:te_pa_sc_cc_keep_cn_bhost = { save_scope_as = te_pa_cn_bhost }
+				}
+				else = {
+					clear_saved_scope = te_pa_cn_bhost
+				}
+				if = {
+					limit = {
+						global_var:te_pa_sc_cc_named ?= 1
+						global_var:te_pa_sc_cc_other ?= 0
+					}
+					debug_log = "TE_SELF_CHECK OK cc_names_firm input=1 named=1 other=0 host=[SCOPE.sCountry('te_pa_sc_cc_host').GetNameNoFormatting] home=[SCOPE.sCountry('te_pa_home').GetNameNoFormatting] firm=[SCOPE.sCompany('te_pa_sc_cc_firm').GetNameNoFormatting] (a Corporate Concessions article in force names a firm of the home with a record; te_pa_cn_b_cc holds for that firm and not for another country's company, so input_company resolves in an article scope and basis 4 licenses the named firm alone) date=[TimeKeeper.GetCurrentDate.GetString]"
+				}
+				else = {
+					debug_log = "TE_SELF_CHECK BROKEN cc_names_firm input=1 named=[GetGlobalVariable('te_pa_sc_cc_named').GetValue|0] other=[GetGlobalVariable('te_pa_sc_cc_other').GetValue|0] host=[SCOPE.sCountry('te_pa_sc_cc_host').GetNameNoFormatting] home=[SCOPE.sCountry('te_pa_home').GetNameNoFormatting] firm=[SCOPE.sCompany('te_pa_sc_cc_firm').GetNameNoFormatting] (a Corporate Concessions article in force names a firm of the home with a record, and te_pa_cn_b_cc read wrong: named=0, the input_company comparison failed for the named firm; other=1, it held for another country's company. Fallback: a scripted button on the host's Abroad section granting a named foreign firm the right, read as basis 4; docs/testing/private-actors-playtest.md) date=[TimeKeeper.GetCurrentDate.GetString]"
+				}
+				te_pa_debug_cc_done = yes
+			}
+		}
+		clear_saved_scope = te_pa_sc_cc_host
+		clear_saved_scope = te_pa_sc_cc_firm
+		clear_saved_scope = te_pa_sc_cc_other
+	}
+}
+
+te_pa_debug_cc_done = {
+	set_global_variable = { name = te_pa_sc_cc_done value = 1 }
+	if = {
+		limit = { has_global_variable = te_pa_sc_cc_named }
+		remove_global_variable = te_pa_sc_cc_named
+	}
+	if = {
+		limit = { has_global_variable = te_pa_sc_cc_other }
+		remove_global_variable = te_pa_sc_cc_other
+	}
 }
