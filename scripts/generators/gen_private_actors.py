@@ -2308,7 +2308,35 @@ def render_petition_triggers(plan: Plan) -> str:
               "te_pa_gen_law_n_open = {", "\tOR = {"]
     for law in plan.laws:
         opened.append(f"\t\tAND = {{ var:$VAR$ ?= {law.index} te_pa_gen_law_open_{law.key} = yes }}")
-    return _block(barred + ["\t}", "}"]) + "\n" + _block(opened + ["\t}", "}"])
+    return "\n".join([_block(barred + ["\t}", "}"]), _block(opened + ["\t}", "}"]), render_ai_will_do(plan)])
+
+
+def render_ai_will_do(plan: Plan) -> str:
+    """Each catalog law's ai_will_do (private_actors_config.AI_WILL_DO_MIRROR) as a country trigger, and the dispatch
+    by number an AI government's answer reads (te_pa_ai_withhold_law)."""
+    mirrored = [law for law in plan.laws if law.key in cfg.AI_WILL_DO_MIRROR]
+    out = [
+        "# Scope: a country. The law's own rule for when an AI country enacts it (its ai_will_do, mirrored as written",
+        "# in private_actors_config.AI_WILL_DO_MIRROR; vanilla's AI enacts no law whose ai_will_do is false). One for",
+        "# each law of the catalog that has one.",
+    ]
+    for law in mirrored:
+        out += ["", f"# {law.index}. {law.key}", f"te_pa_gen_law_ai_will_{law.key} = {{",
+                f"\t{cfg.AI_WILL_DO_MIRROR[law.key]}", "}"]
+    rules_out = [
+        "# Scope: a country. The law numbered by its variable VAR is one its ai_will_do rules out now",
+        "# (te_pa_gen_law_ai_will_<law> false): an AI government stands aside from a petition for it",
+        "# (te_pa_ai_withhold_law, reason 17). A law with no ai_will_do is never ruled out here.",
+        "te_pa_gen_law_n_ai_rules_out = {",
+    ]
+    if mirrored:
+        rules_out.append("\tOR = {")
+        rules_out += [f"\t\tAND = {{ var:$VAR$ ?= {law.index} te_pa_gen_law_ai_will_{law.key} = no }}"
+                      for law in mirrored]
+        rules_out.append("\t}")
+    else:
+        rules_out.append("\tvar:$VAR$ ?= 0  # no law of the catalog has an ai_will_do: no number is 0")
+    return _block(out) + "\n" + _block(rules_out + ["}"])
 # Technology (plan Task 7; te_pa_tech_effects.txt is their caller)
 # ---------------------------------------------------------------------------
 
@@ -2646,8 +2674,11 @@ def render_triggers(plan: Plan) -> str:
     parts.append(
         "# Scope: a country. It could move to the law: not in force, available on the country's law object\n"
         "# (law_is_available), its one unlocking technology held where it has one, and its can_enact met where it\n"
-        "# has one (private_actors_config.CAN_ENACT_MIRROR). te_pa_gen_law_selfcheck checks the first reading.\n"
+        "# has one (private_actors_config.CAN_ENACT_MIRROR). te_pa_gen_law_selfcheck checks the first reading. A trade\n"
+        "# policy open only from a closed one (TRADE_POLICIES' only_from_closed: Mercantilism) also needs a closed\n"
+        "# policy in force.\n"
     )
+    closed_policies = [key for key, policy in cfg.TRADE_POLICIES.items() if not policy.candidate]
     for law in plan.laws:
         lines = [
             f"te_pa_gen_law_open_{law.key} = {{",
@@ -2658,6 +2689,8 @@ def render_triggers(plan: Plan) -> str:
             lines.append(f"\thas_technology_researched = {law.techs[0]}")
         if law.key in cfg.CAN_ENACT_MIRROR:
             lines.append(f"\t{cfg.CAN_ENACT_MIRROR[law.key]}")
+        if law.group == cfg.TRADE_POLICY_GROUP and cfg.TRADE_POLICIES[law.key].only_from_closed:
+            lines.append("\tOR = {" + "".join(f" has_law = law_type:{key}" for key in closed_policies) + " }")
         lines.append("}")
         parts.append(_block(lines))
     parts.append(render_enacting_groups(plan))

@@ -72,7 +72,9 @@ te_pa_gen_excluded_type = {
 
 # Scope: a country. It could move to the law: not in force, available on the country's law object
 # (law_is_available), its one unlocking technology held where it has one, and its can_enact met where it
-# has one (private_actors_config.CAN_ENACT_MIRROR). te_pa_gen_law_selfcheck checks the first reading.
+# has one (private_actors_config.CAN_ENACT_MIRROR). te_pa_gen_law_selfcheck checks the first reading. A trade
+# policy open only from a closed one (TRADE_POLICIES' only_from_closed: Mercantilism) also needs a closed
+# policy in force.
 
 te_pa_gen_law_open_law_traditionalism = {
 	NOT = { has_law = law_type:law_traditionalism }
@@ -393,6 +395,7 @@ te_pa_gen_law_open_law_mercantilism = {
 	NOT = { has_law = law_type:law_mercantilism }
 	any_law = { type = law_type:law_mercantilism law_is_available = yes }
 	has_technology_researched = international_trade
+	OR = { has_law = law_type:law_isolationism has_law = law_type:law_canton_system has_law = law_type:law_sakoku }
 }
 
 # Scope: a country. It is enacting a law of a covered group (any of the group's laws in the law table).
@@ -7573,6 +7576,84 @@ te_pa_gen_law_n_open = {
 		AND = { var:$VAR$ ?= 54 te_pa_gen_law_open_law_free_trade = yes }
 		AND = { var:$VAR$ ?= 55 te_pa_gen_law_open_law_protectionism = yes }
 		AND = { var:$VAR$ ?= 56 te_pa_gen_law_open_law_mercantilism = yes }
+	}
+}
+
+# Scope: a country. The law's own rule for when an AI country enacts it (its ai_will_do, mirrored as written
+# in private_actors_config.AI_WILL_DO_MIRROR; vanilla's AI enacts no law whose ai_will_do is false). One for
+# each law of the catalog that has one.
+
+# 1. law_traditionalism
+te_pa_gen_law_ai_will_law_traditionalism = {
+	always = no
+}
+
+# 3. law_agrarianism
+te_pa_gen_law_ai_will_law_agrarianism = {
+	OR = { has_law_or_variant = law_type:law_traditionalism literacy_rate < 0.4 }
+}
+
+# 4. law_industry_banned
+te_pa_gen_law_ai_will_law_industry_banned = {
+	OR = { has_law_or_variant = law_type:law_traditionalism literacy_rate < 0.4 }
+}
+
+# 5. law_extraction_economy
+te_pa_gen_law_ai_will_law_extraction_economy = {
+	always = no
+}
+
+# 8. law_command_economy
+te_pa_gen_law_ai_will_law_command_economy = {
+	calc_true_if = { amount >= 2 has_law_or_variant = law_type:law_technocracy has_law_or_variant = law_type:law_council_republic has_law_or_variant = law_type:law_corporate_state ruler = { law_stance = { law = law_type:law_command_economy value >= approve } } }
+}
+
+# 12. law_child_labor_allowed
+te_pa_gen_law_ai_will_law_child_labor_allowed = {
+	exists = ruler ruler = { has_ideology = ideology:ideology_market_liberal }
+}
+
+# 13. law_restricted_child_labor
+te_pa_gen_law_ai_will_law_restricted_child_labor = {
+	OR = { has_law_or_variant = law_type:law_child_labor_allowed AND = { exists = ruler ruler = { has_ideology = ideology:ideology_market_liberal } } }
+}
+
+# 15. law_guild_system
+te_pa_gen_law_ai_will_law_guild_system = {
+	NOT = { has_technology_researched = corporatism } any_interest_group = { is_in_government = yes leader ?= { OR = { has_ideology = ideology:ideology_traditionalist has_ideology = ideology:ideology_traditionalist_minoritarian has_ideology = ideology:ideology_legitimist } } }
+}
+
+# 19. law_corporatized_unions
+te_pa_gen_law_ai_will_law_corporatized_unions = {
+	any_interest_group = { is_in_government = yes law_enactment_stance = { law = law_type:law_corporatized_unions value > neutral } }
+}
+
+# 20. law_factory_councils
+te_pa_gen_law_ai_will_law_factory_councils = {
+	always = no
+}
+
+# 56. law_mercantilism
+te_pa_gen_law_ai_will_law_mercantilism = {
+	NOR = { has_law_or_variant = law_type:law_protectionism has_law_or_variant = law_type:law_free_trade }
+}
+
+# Scope: a country. The law numbered by its variable VAR is one its ai_will_do rules out now
+# (te_pa_gen_law_ai_will_<law> false): an AI government stands aside from a petition for it
+# (te_pa_ai_withhold_law, reason 17). A law with no ai_will_do is never ruled out here.
+te_pa_gen_law_n_ai_rules_out = {
+	OR = {
+		AND = { var:$VAR$ ?= 1 te_pa_gen_law_ai_will_law_traditionalism = no }
+		AND = { var:$VAR$ ?= 3 te_pa_gen_law_ai_will_law_agrarianism = no }
+		AND = { var:$VAR$ ?= 4 te_pa_gen_law_ai_will_law_industry_banned = no }
+		AND = { var:$VAR$ ?= 5 te_pa_gen_law_ai_will_law_extraction_economy = no }
+		AND = { var:$VAR$ ?= 8 te_pa_gen_law_ai_will_law_command_economy = no }
+		AND = { var:$VAR$ ?= 12 te_pa_gen_law_ai_will_law_child_labor_allowed = no }
+		AND = { var:$VAR$ ?= 13 te_pa_gen_law_ai_will_law_restricted_child_labor = no }
+		AND = { var:$VAR$ ?= 15 te_pa_gen_law_ai_will_law_guild_system = no }
+		AND = { var:$VAR$ ?= 19 te_pa_gen_law_ai_will_law_corporatized_unions = no }
+		AND = { var:$VAR$ ?= 20 te_pa_gen_law_ai_will_law_factory_councils = no }
+		AND = { var:$VAR$ ?= 56 te_pa_gen_law_ai_will_law_mercantilism = no }
 	}
 }
 

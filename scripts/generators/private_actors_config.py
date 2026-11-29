@@ -678,6 +678,9 @@ class TradePolicy:
     protection: int    # its place on the firm's protection axis: 0 the freest; higher shields home industry more
     candidate: bool    # a firm may ask for it (a closed policy, which would end the firm's own trade, never)
     why: str           # what in the law's effects and loc the place rests on
+    # A candidate a firm may ask for only while a closed policy (candidate False) is in force: the open-law trigger
+    # (te_pa_gen_law_open_<law>) reads one of them in force, for every country
+    only_from_closed: bool = False
 
 
 # Every law of lawgroup_trade_policy in the merged data (vanilla's six; the mod adds or renames none), placed on one
@@ -685,9 +688,10 @@ class TradePolicy:
 # its description. A candidate's stance for a firm is the firm's protection stance (+1 an output the market imports,
 # -1 an output it exports, -0.5 an input it imports, -2 to 2), signed by the move from the policy in force: + toward
 # a higher place, - toward a lower one. The candidates are numbered after the law table, in this order (54, 55, 56
-# when the table holds 53 laws). Among equal stances the law pick draws (te_pa_gen_law_pick_open), so an exporter
-# under Protectionism asks for Free Trade or Mercantilism, and a firm whose output the market imports under Free
-# Trade for Protectionism or Mercantilism, as often as for a law of the table tied with them.
+# when the table holds 53 laws). Mercantilism is open only from a closed policy (only_from_closed), so an exporter
+# under Protectionism or Mercantilism asks for Free Trade, a firm whose output the market imports under Free Trade or
+# Mercantilism for Protectionism, and an exporter under Isolationism or a variant draws among all three. Among equal
+# stances the law pick draws (te_pa_gen_law_pick_open), so a policy is named as often as a law of the table tied with it.
 # test_gen_private_actors.py holds this to the data, as it holds the law table.
 TRADE_POLICIES = {
     "law_free_trade": TradePolicy(0, True, (
@@ -701,8 +705,12 @@ TRADE_POLICIES = {
     "law_mercantilism": TradePolicy(1, True, (
         "Import tariff +50% and import advantage -25%, but export tariff only +20% and export advantage +25%; its "
         "description: \"an export-focused economy\". It shields the home market as much as Protectionism and "
-        "favors its exporters, so it sits between Free Trade and Protectionism."
-    )),
+        "favors its exporters, so it sits between Free Trade and Protectionism. A candidate only from a closed "
+        "policy (a reviewer's finding and the coordinator's call, 2026-11-29): vanilla's AI enacts it from neither "
+        "open policy (its ai_will_do: NOR Protectionism, Free Trade), so an AI government that took up a petition for "
+        "it there broke the pledge every time; and from an open policy it tied with the other open one at every move, "
+        "so the draw made a firm's ask a coin toss between two different policies."
+    ), only_from_closed=True),
     "law_isolationism": TradePolicy(3, False, (
         "Disallows trade (country_disallow_trade_bool): a firm never asks for a policy that would end its own trade. "
         "In force or being enacted it is read as a protective burden (te_pa_trade_burden_value, "
@@ -727,6 +735,47 @@ CAN_ENACT_MIRROR = {
     "law_command_economy": "te_cred_leads_consortium = no",
     "law_factory_councils": "is_revolutionary = yes",
     "law_managed_fossil_phaseout": "rt_ministry_funded_for_phaseout = yes",
+}
+
+# An AI country enacts a law only while the law's ai_will_do holds (vanilla's common/laws/readme.md: the AI may not
+# enact a law if "ai_will_do evaluates to false"), and script starts no enactment for a pledge, so an AI government
+# that takes up a petition for a law its ai_will_do rules out breaks the pledge every time (a reviewer's finding
+# for Mercantilism, the coordinator's call for every law, 2026-11-29). Each law of the catalog (the law table's and the trade candidates) with an ai_will_do has it mirrored
+# here as written in the merged data, country scope, as the generated te_pa_gen_law_ai_will_<law>; an AI government
+# stands aside from a petition for one whose mirror is false (te_pa_gen_law_n_ai_rules_out, te_pa_ai_withhold_law,
+# reason 17). test_gen_private_actors.py parses each line and compares it with the law's ai_will_do in the merged data,
+# so a vanilla patch that changes one, adds one or drops one fails until this is brought level. Every ai_will_do of
+# the catalog is a plain trigger (none is a weight; the weights are each law's ai_enact_weight_modifier, left alone).
+# Laws whose stance is never above 0 (Traditionalism, Command Economy, Restricted Child Labor, Corporatized Unions,
+# Factory Councils) are never asked for today; their lines cost nothing and keep the rule whole if a term changes.
+AI_WILL_DO_MIRROR = {
+    "law_traditionalism": "always = no",
+    "law_agrarianism": "OR = { has_law_or_variant = law_type:law_traditionalism literacy_rate < 0.4 }",
+    "law_industry_banned": "OR = { has_law_or_variant = law_type:law_traditionalism literacy_rate < 0.4 }",
+    "law_extraction_economy": "always = no",
+    "law_command_economy": (
+        "calc_true_if = { amount >= 2 has_law_or_variant = law_type:law_technocracy "
+        "has_law_or_variant = law_type:law_council_republic has_law_or_variant = law_type:law_corporate_state "
+        "ruler = { law_stance = { law = law_type:law_command_economy value >= approve } } }"
+    ),
+    "law_child_labor_allowed": "exists = ruler ruler = { has_ideology = ideology:ideology_market_liberal }",
+    "law_restricted_child_labor": (
+        "OR = { has_law_or_variant = law_type:law_child_labor_allowed "
+        "AND = { exists = ruler ruler = { has_ideology = ideology:ideology_market_liberal } } }"
+    ),
+    "law_guild_system": (
+        "NOT = { has_technology_researched = corporatism } any_interest_group = { is_in_government = yes "
+        "leader ?= { OR = { has_ideology = ideology:ideology_traditionalist "
+        "has_ideology = ideology:ideology_traditionalist_minoritarian has_ideology = ideology:ideology_legitimist } } }"
+    ),
+    "law_corporatized_unions": (
+        "any_interest_group = { is_in_government = yes "
+        "law_enactment_stance = { law = law_type:law_corporatized_unions value > neutral } }"
+    ),
+    "law_factory_councils": "always = no",
+    "law_mercantilism": (
+        "NOR = { has_law_or_variant = law_type:law_protectionism has_law_or_variant = law_type:law_free_trade }"
+    ),
 }
 
 # ---------------------------------------------------------------------------

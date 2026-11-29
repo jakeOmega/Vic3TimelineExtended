@@ -279,6 +279,27 @@ class AIGrantTest(unittest.TestCase):
         asks = block(POLITICS_TRIGGERS, "te_pa_pt_asks_law")
         self.assertEqual(re.findall(r"var:te_pa_pt_ask \?= (\d)", asks), ["1", "4", "5"])
 
+    def test_an_ais_grant_of_a_law_its_ai_will_do_rules_out_is_stand_aside(self):
+        """A reviewer's finding and the coordinator's call, 2026-11-29: an AI country enacts no law whose ai_will_do
+        is false (vanilla's Mercantilism under Protectionism or Free Trade), so a Grant of one is a broken pledge every
+        time. Where the stance alone would not hold it back, it stands aside for reason 17."""
+        held = block(POLITICS_VALUES, "te_pa_ai_withhold_law")
+        stance_at = held.index("te_pa_ai_pt_stance_value <= 0")
+        rules_at = held.index("te_pa_gen_law_n_ai_rules_out = { VAR = te_pa_pt_law }")
+        self.assertLess(stance_at, rules_at, "the stance's reason first: where both hold, 5 is true too")
+        ruled = held[held.index("else_if = {"):]
+        self.assertRegex(ruled, r"limit = \{\s*owner = \{\s*te_pa_pt_asks_law = yes\s*"
+                                r"te_pa_gen_law_n_ai_rules_out = \{ VAR = te_pa_pt_law \}\s*\}\s*\}\s*value = 17\s*\}")
+        # its words in the ledger, and the code's line in the list of reasons
+        self.assertEqual(_loc("te_pa_why_17"), " (a law its government would not enact now)")
+        reasons = text("common/customizable_localization/te_pa_custom_loc.txt")
+        self.assertRegex(reasons, r"trigger = \{ var:te_pa_l_why \?= 17 \}\s*localization_key = te_pa_why_17")
+        self.assertIn("#   17 a law the government's own rule for enacting it (its ai_will_do)", text(MOVES_VALUES))
+        # the dispatch is generated from the mirrors (test_gen_private_actors.py holds each to the law's ai_will_do)
+        generated = text("common/scripted_triggers/te_pa_gen_triggers.txt")
+        self.assertIn("te_pa_gen_law_n_ai_rules_out = {", generated)
+        self.assertIn("te_pa_gen_law_ai_will_law_mercantilism = no", generated)
+
     def test_at_0_or_below_the_grant_is_stand_aside(self):
         answer = block(MOVES_EFFECTS, "te_pa_move_ai_answer")
         branches = re.findall(r"(?:if|else_if|else) = \{", answer)
