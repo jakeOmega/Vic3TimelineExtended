@@ -418,10 +418,13 @@ te_pa_cm_lines = {
 	}
 }
 
+# Second pass § 6.7: the line replaces the firm's newest of the same verb, known flag and group (its target), the
+# sums added (te_pa_ledger_add_replacing).
 te_pa_cm_line = {
 	save_scope_as = te_pa_l_actor
 	save_scope_value_as = { name = te_pa_l_size value = var:$SIZE$ }
-	scope:te_pa_home = { te_pa_ledger_add = { VERB = $VERB$ KNOWN = $KNOWN$ } }
+	scope:te_pa_cm_bet_ig ?= { save_scope_as = te_pa_l_target }
+	scope:te_pa_home = { te_pa_ledger_add_replacing = { VERB = $VERB$ KNOWN = $KNOWN$ } }
 	if = {
 		limit = {
 			exists = scope:te_pa_l_new
