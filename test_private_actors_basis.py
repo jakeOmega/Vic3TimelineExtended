@@ -530,5 +530,50 @@ class LostBasisTest(unittest.TestCase):
         self.assertEqual(gen_ai_probe.PA_LEDGER[161], ("outcome", "regains a legal basis for its concession"))
 
 
+
+class WhatTheBasisLicensedTest(unittest.TestCase):
+    """What the basis licensed goes with it (plan P8, the coordinator's call of 2026-11-29): a concession with no basis
+    this quarter adds no Involvement and its trading post speeds no colony, as it already draws nothing and is paid
+    nothing. Both read the quarter's own basis (te_pa_cn_w_basis, read before them), never the slot's saved one."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.text = text(EFFECTS)
+        cls.effects = parse(EFFECTS)
+
+    def test_no_involvement_without_a_basis(self):
+        involve = self.effects["te_pa_cn_involve"][1]
+        limit = get(get(involve, "if"), "limit")
+        for env, want in (({"te_pa_cn_w_add": 50, "te_pa_cn_w_basis": 2}, True),
+                          ({"te_pa_cn_w_add": 50, "te_pa_cn_w_basis": 0}, False),
+                          ({"te_pa_cn_w_add": 50}, False),
+                          ({"te_pa_cn_w_add": 0, "te_pa_cn_w_basis": 2}, False)):
+            with self.subTest(env=env):
+                quiet_off = {k: v for k, v in env.items()}
+                self.assertEqual(holds([{k: (o, v)} for k, o, v in items(limit) if k != "NOT"], quiet_off), want)
+        self.assertIn("NOT = { te_pa_cn_is_quiet = { N = $N$ } }", block(self.text, "te_pa_cn_involve"))
+        quarter = block(self.text, "te_pa_cn_slot_quarter")
+        self.assertLess(quarter.index("te_pa_cn_basis_read = { N = $N$ }"), quarter.index("te_pa_cn_involve = { N = $N$ }"))
+
+    def test_no_trading_post_without_a_basis(self):
+        quarter = block(self.text, "te_pa_cn_slot_quarter")
+        call = quarter.index("te_pa_cn_post_write = { N = $N$ }")
+        guard = quarter[quarter.rindex("limit = {", 0, call):call]
+        for needed in ("var:te_pa_cn_w_kind ?= 2", "NOT = { te_pa_cn_is_quiet = { N = $N$ } }",
+                       "has_variable = te_pa_cn_w_basis", "var:te_pa_cn_w_basis > 0"):
+            self.assertIn(needed, guard)
+        self.assertEqual(quarter.count("te_pa_cn_post_write = { N = $N$ }"), 1)
+
+    def test_a_quiet_row_says_nothing_of_its_basis(self):
+        # P24: a quiet concession's row (its host's Abroad section, the state card) names no basis, so its status
+        # 3, "No Basis", reads as sound instead
+        fill = block(self.text, "te_pa_ab_row_fill")
+        quiet = fill[fill.index("limit = { var:te_pa_ab_quiet ?= 1 }"):]
+        quiet = quiet[:quiet.index("set_variable = { name = te_pa_ab_host")]
+        self.assertIn("set_variable = { name = te_pa_ab_basis value = -1 }", quiet)
+        self.assertRegex(quiet, r"limit = \{ var:te_pa_ab_st \?= 3 \}\s*set_variable = \{ name = te_pa_ab_st value = 0 \}")
+        self.assertLess(fill.index("FROM = st TO = te_pa_ab_st"), fill.index("limit = { var:te_pa_ab_quiet ?= 1 }"))
+
+
 if __name__ == "__main__":
     unittest.main()

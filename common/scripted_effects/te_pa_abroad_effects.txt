@@ -792,11 +792,15 @@ te_pa_cn_slot_quarter = {
 			te_pa_cn_tally = { N = $N$ }
 			te_pa_cn_held_ask_try = { N = $N$ }
 			# A frontier concession kept quietly speeds no colony of its home's: its trading post would name the firm on
-			# the home's own state (te_pa_post_<type>), so it lapses as a closed one's does.
+			# the home's own state (te_pa_post_<type>), so it lapses as a closed one's does. Nor one with no legal basis
+			# this quarter (the frontier's own, basis 6, gone with the home's interest or its colonial affairs law): what
+			# the basis licensed goes with it, so its post lapses the same way.
 			if = {
 				limit = {
 					var:te_pa_cn_w_kind ?= 2
 					NOT = { te_pa_cn_is_quiet = { N = $N$ } }
+					has_variable = te_pa_cn_w_basis
+					var:te_pa_cn_w_basis > 0
 				}
 				te_pa_cn_post_write = { N = $N$ }
 			}
@@ -1166,13 +1170,16 @@ te_pa_cn_host_add = {
 # add_involvement"), up to the concession's own cap; the total it added stays on the slot for Task 10's Forbid.
 # Probe 1's check reads the home's interest tier there before and after (te_pa_debug_inv). Slot N kept quietly adds
 # none: its home took back what it built when it ordered it out (te_pa_pr_take_back), and an add now would have no
-# source the home could see (§ 12.2 rule 1).
+# source the home could see (§ 12.2 rule 1). Nor one with no legal basis this quarter (te_pa_cn_w_basis, read before
+# it): what the basis licensed goes with it (plan P8), and a concession wearing down builds its home no presence.
 te_pa_cn_involve = {
 	set_variable = { name = te_pa_cn_w_add value = te_pa_cn_inv_quarter_value }
 	if = {
 		limit = {
 			var:te_pa_cn_w_add > 0
 			NOT = { te_pa_cn_is_quiet = { N = $N$ } }
+			has_variable = te_pa_cn_w_basis
+			var:te_pa_cn_w_basis > 0
 		}
 		clear_saved_scope = te_pa_cn_region
 		region ?= { save_scope_as = te_pa_cn_region }
@@ -2177,12 +2184,17 @@ te_pa_ab_row_fill = {
 		limit = { scope:te_pa_ab_row_state = { te_pa_cn_is_quiet = { N = $N$ } } }
 		set_variable = { name = te_pa_ab_quiet value = 1 }
 	}
-	# P24: nor its basis, which would say what right the firm stands on, nor the basis's term in its ceiling. Its
-	# privilege stays: its host pays it, and sees the cost.
+	# P24: nor its basis, which would say what right the firm stands on, nor the basis's term in its ceiling, nor the
+	# status that says it has none (3, "No Basis": the row reads sound instead). Its privilege stays: its host pays it,
+	# and sees the cost.
 	if = {
 		limit = { var:te_pa_ab_quiet ?= 1 }
 		set_variable = { name = te_pa_ab_basis value = -1 }
 		set_variable = { name = te_pa_ab_legal value = 0 }
+		if = {
+			limit = { var:te_pa_ab_st ?= 3 }
+			set_variable = { name = te_pa_ab_st value = 0 }
+		}
 	}
 	set_variable = { name = te_pa_ab_host value = scope:te_pa_ab_row_state.owner }
 	set_variable = { name = te_pa_ab_rival value = 0 }
