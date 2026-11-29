@@ -609,8 +609,7 @@ te_pa_retain_quarter = {
 		}
 		te_pa_debug_retain_read = yes
 		te_pa_income = { AMOUNT = te_pa_ret_rent_value SRC = rent }
-		# The concessions' share from those kept quietly, for the row (te_pa_inc_conc_hid_acc, the firm's own), before
-		# the credits change what the values read.
+		# The concessions' share from those kept quietly, for the row (te_pa_inc_conc_hid_acc, the firm's own).
 		set_variable = { name = te_pa_conc_hid_q value = te_pa_ret_conc_hid_value }
 		te_pa_income = { AMOUNT = te_pa_ret_conc_value SRC = conc }
 		te_pa_income = { AMOUNT = te_pa_ret_own_value SRC = ret }
