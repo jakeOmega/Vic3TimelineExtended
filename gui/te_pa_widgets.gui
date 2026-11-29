@@ -2400,9 +2400,10 @@ types te_pa_widget_types
 	### A goal's row: the held mark 20, 4, its short name 150 (the goal's
 	### concept link, te_pa_goal_link_short_<g>), 4, its score as a
 	### bar 240, 4, the score 58: 480. A score is the pressure (0 to 100) times
-	### the weight (te_pa_weight_min to te_pa_weight_max, 0.5 to 1.5), and
-	### te_pa_goal_held_bonus (15) more for the held goal: the bar's 165. The
-	### instance gives the hover (its pressure and weight) and the blocks.
+	### the weight (te_pa_weight_min to te_pa_weight_max, 0.5 to 1.5),
+	### te_pa_goal_held_bonus (15) more for the held goal, and this turn's
+	### chance (te_pa_goal_chance, 5 either way): the bar's 170. The instance
+	### gives the hover (its pressure, weight and chance) and the blocks.
 	type te_pa_page_goal_row = flowcontainer {
 		direction = horizontal
 		ignoreinvisible = yes
@@ -2432,10 +2433,11 @@ types te_pa_widget_types
 				blockoverride "values" {
 					min = 0
 					block "goal_bar" {}
-					### 100 × 1.5 + 15, the highest score: the pressure's 100 times
-					### the weight's cap (te_pa_weight_max), plus the held goal's
-					### te_pa_goal_held_bonus. It must follow both.
-					max = 165
+					### 100 × 1.5 + 15 + 5, the highest score: the pressure's 100
+					### times the weight's cap (te_pa_weight_max), plus the held
+					### goal's te_pa_goal_held_bonus and the top of its chance,
+					### te_pa_goal_chance. It must follow all three.
+					max = 170
 				}
 			}
 		}
@@ -2451,7 +2453,8 @@ types te_pa_widget_types
 	}
 
 	### The eight goals (§ 6.6): each its score as a bar, the held one ticked,
-	### its name a concept link, its pressure and weight on its row's hover.
+	### its name a concept link, its pressure, weight and chance on its row's
+	### hover.
 	### Then the firm's position: the law being enacted and its stance, its
 	### Grievance, its campaign money, a pledge and a retrenchment while either
 	### runs.

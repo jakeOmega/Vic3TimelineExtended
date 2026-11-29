@@ -978,27 +978,35 @@ te_pa_row_sync = {
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_p_inputs TO = te_pa_r_p_inputs }
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_w_inputs TO = te_pa_r_w_inputs }
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_s_inputs TO = te_pa_r_s_inputs }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_n_inputs TO = te_pa_r_n_inputs }
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_p_market TO = te_pa_r_p_market }
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_w_market TO = te_pa_r_w_market }
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_s_market TO = te_pa_r_s_market }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_n_market TO = te_pa_r_n_market }
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_p_abroad TO = te_pa_r_p_abroad }
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_w_abroad TO = te_pa_r_w_abroad }
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_s_abroad TO = te_pa_r_s_abroad }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_n_abroad TO = te_pa_r_n_abroad }
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_p_law TO = te_pa_r_p_law }
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_w_law TO = te_pa_r_w_law }
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_s_law TO = te_pa_r_s_law }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_n_law TO = te_pa_r_n_law }
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_p_dominance TO = te_pa_r_p_dominance }
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_w_dominance TO = te_pa_r_w_dominance }
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_s_dominance TO = te_pa_r_s_dominance }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_n_dominance TO = te_pa_r_n_dominance }
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_p_labor TO = te_pa_r_p_labor }
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_w_labor TO = te_pa_r_w_labor }
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_s_labor TO = te_pa_r_s_labor }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_n_labor TO = te_pa_r_n_labor }
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_p_tech TO = te_pa_r_p_tech }
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_w_tech TO = te_pa_r_w_tech }
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_s_tech TO = te_pa_r_s_tech }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_n_tech TO = te_pa_r_n_tech }
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_p_survival TO = te_pa_r_p_survival }
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_w_survival TO = te_pa_r_w_survival }
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_s_survival TO = te_pa_r_s_survival }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_n_survival TO = te_pa_r_n_survival }
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_g_law_enacting TO = te_pa_r_stance_enacting }
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_g_law_enacting_law TO = te_pa_r_enacting_law }
 		# Holdings' strengths, 0 until the tasks that build them (Tasks 4 to 9) set their variables. The cartel's and

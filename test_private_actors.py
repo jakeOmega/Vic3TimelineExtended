@@ -142,6 +142,96 @@ class PressureAndWeightTest(unittest.TestCase):
         self.assertIn("law_type:law_cooperative_ownership", ended)
 
 
+class ChanceTest(unittest.TestCase):
+    """The owner, 2026-11-29: "a bit of randomness to it - small compared to the real causes, but enough to
+    occasionally be the difference between close options. Since the choice is sticky, that shouldn't lead to flip
+    flopping I think." Each turn a goal with a pressure above 0 adds a roll of at most te_pa_goal_chance (5, the
+    coordinator's size) either way, stored on the firm as te_pa_n_<g>."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.effects = parse(GOALS)
+        cls.core_values = parse(CORE_VALUES)
+        cls.text = (ROOT / GOALS).read_text(encoding="utf-8-sig")
+
+    def test_twice_the_chance_stays_under_the_held_bonus(self):
+        chance = number(self.core_values, "te_pa_goal_chance")
+        bonus = number(self.core_values, "te_pa_goal_held_bonus")
+        self.assertEqual(chance, 5)
+        self.assertLess(2 * chance, bonus,
+                        "te_pa_goal_chance x 2 must stay under te_pa_goal_held_bonus: a challenger must truly lead the "
+                        "held goal by more than the bonus less twice the chance to win, and the old goal must lead "
+                        "by as much to win back, so chance alone never flips a firm back and forth")
+
+    def test_the_roll_is_only_for_a_goal_with_a_pressure(self):
+        ops = list(items(self.effects["te_pa_score_one"][1]))
+        keys = [k for k, _ in ops]
+        # zeroed first, then rolled and added inside the one branch for a pressure above 0, after the held bonus
+        zero = keys.index("set_variable", 3)
+        self.assertEqual(dict(items(ops[zero][1])), {"name": "te_pa_n_$G$", "value": "0"})
+        branches = [v for k, v in ops if k == "if"]
+        self.assertEqual(len(branches), 2)
+        roll = list(items(branches[1]))
+        self.assertEqual(list(items(dict(roll)["limit"])), [("var:te_pa_p_$G$", "0")])
+        self.assertIn("var:te_pa_p_$G$ > 0 }\n\t\tte_pa_goal_chance_roll = { G = $G$ }", self.text)
+        self.assertEqual([k for k, _ in roll], ["limit", "te_pa_goal_chance_roll", "change_variable"])
+        self.assertEqual(dict(items(dict(roll)["change_variable"])), {"name": "te_pa_s_$G$", "add": "var:te_pa_n_$G$"})
+        self.assertLess(keys.index("if"), zero)
+
+    def test_the_roll_is_even_and_bounded_by_the_named_value(self):
+        ops = list(items(self.effects["te_pa_goal_chance_roll"][1]))
+        self.assertEqual([k for k, _ in ops], ["random_list", "change_variable"])
+        self.assertEqual(dict(items(ops[1][1])), {"name": "te_pa_n_$G$", "multiply": "te_pa_goal_chance"})
+        branches = list(items(ops[0][1]))
+        self.assertGreaterEqual(len(branches), 5)
+        self.assertEqual({w for w, _ in branches}, {"1"}, "every step weighs the same (a random_list's keys are weights)")
+        steps = []
+        for _w, body in branches:
+            sets = [dict(items(v)) for k, v in items(body) if k == "set_variable"]
+            self.assertEqual(len(sets), 1)
+            self.assertEqual(sets[0]["name"], "te_pa_n_$G$")
+            steps.append(float(sets[0]["value"]))
+        self.assertEqual(steps, sorted(steps))
+        self.assertEqual((steps[0], steps[-1]), (-1.0, 1.0), "the steps span -1 to 1, so the roll is at most the value")
+        gaps = {round(b - a, 6) for a, b in zip(steps, steps[1:])}
+        self.assertEqual(len(gaps), 1, "the steps are evenly spaced")
+        self.assertEqual(steps, [-s for s in reversed(steps)])
+
+    def test_the_roll_is_drawn_once_a_turn(self):
+        # te_pa_score_goals has one caller, the turn, which a firm takes once in twelve months; nothing else rolls
+        callers, rollers = [], []
+        for folder in ("common", "events"):
+            for path in sorted((ROOT / folder).rglob("*.txt")):
+                body = path.read_text(encoding="utf-8-sig")
+                callers += [path.name for _ in re.finditer(r"\bte_pa_score_goals = yes", body)]
+                rollers += [path.name for _ in re.finditer(r"\bte_pa_goal_chance_roll = \{", body)]
+        self.assertEqual(callers, ["te_pa_core_effects.txt"])
+        self.assertEqual(rollers, ["te_pa_goals_effects.txt", "te_pa_goals_effects.txt"])  # its definition and call
+        turn = parse(CORE)["te_pa_turn"][1]
+        self.assertEqual([k for k, _ in items(turn)].count("te_pa_score_goals"), 1)
+        # the choice and every later reader read the stored score, with its chance in it
+        for name in ("te_pa_choose_held", "te_pa_choose_one"):
+            self.assertIn("var:te_pa_s_$G$", str(self.effects[name][1]))
+        self.assertNotIn("te_pa_goal_chance_roll", str(self.effects["te_pa_choose_goal"][1]))
+
+    def test_chance_alone_never_flips_a_firm_back_and_forth(self):
+        """The choice with its chance, run in Python: two goals of equal true score, the held one keeps it whatever
+        the rolls; a challenger takes it only with a true lead of more than the bonus less twice the chance, and the
+        old goal takes it back only with as much."""
+        chance = number(self.core_values, "te_pa_goal_chance")
+        bonus = number(self.core_values, "te_pa_goal_held_bonus")
+        rolls = [chance * s / 10 for s in range(-10, 11)]
+        margin = bonus - 2 * chance
+
+        def can_win(challenger, held):
+            return any(challenger + a > held + bonus + b for a in rolls for b in rolls)
+
+        for held_true in (20.0, 60.0, 100.0):
+            self.assertFalse(can_win(held_true, held_true))
+            self.assertFalse(can_win(held_true + margin, held_true))
+            self.assertTrue(can_win(held_true + margin + 0.5, held_true))
+
+
 class ScoreTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -158,6 +248,7 @@ class ScoreTest(unittest.TestCase):
             ("te_pa_p_$G$", "te_pa_p_$G$_value"),
             ("te_pa_w_$G$", "te_pa_w_$G$_value"),
             ("te_pa_s_$G$", "var:te_pa_p_$G$"),
+            ("te_pa_n_$G$", "0"),     # this turn's chance, rolled below for a goal with a pressure (ChanceTest)
         ])
         changes = [dict(items(val)) for key, val in ops if key == "change_variable"]
         self.assertEqual(changes, [{"name": "te_pa_s_$G$", "multiply": "var:te_pa_w_$G$"}])
@@ -170,6 +261,11 @@ class ScoreTest(unittest.TestCase):
         text = (ROOT / GOALS).read_text(encoding="utf-8-sig")
         self.assertIn("var:te_pa_goal ?= $CODE$", text)
         self.assertIn("var:te_pa_p_$G$ > 0", text)
+
+    def test_an_unknown_type_scores_no_chance(self):
+        sets = {dict(items(v))["name"]: dict(items(v))["value"]
+                for k, v in items(self.effects["te_pa_score_zero_one"][1]) if k == "set_variable"}
+        self.assertEqual(sets, {"te_pa_p_$G$": "0", "te_pa_w_$G$": "1", "te_pa_n_$G$": "0", "te_pa_s_$G$": "0"})
 
     def test_every_goal_is_scored_with_its_code(self):
         known = dict(items(self.effects["te_pa_score_goals"][1]))["if"]

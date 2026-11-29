@@ -1,8 +1,8 @@
 ﻿# Private Actors, the eight goals: pressures and weights (docs/systems/mod_systems/private_actors.md § Goals; spec
 # docs/superpowers/specs/2026-11-28-actors-firms-design.md §§ 5.2, 5.2a, 5.4). Company scope throughout. A goal's
 # pressure is its readout on one 0-100 scale; its weight, from temperament (§ 5.3) and condition (§ 5.4), stays
-# within 0.5-1.5; the score is the product, with te_pa_goal_held_bonus for the goal held (te_pa_score_one,
-# te_pa_goals_effects.txt). Every number is a first guess. The readings te_pa_g_* are te_pa_gen_assess's
+# within 0.5-1.5; the score is the product, with te_pa_goal_held_bonus for the goal held and this turn's chance,
+# at most te_pa_goal_chance either way, for a goal with a pressure above 0 (te_pa_score_one, te_pa_goals_effects.txt). Every number is a first guess. The readings te_pa_g_* are te_pa_gen_assess's
 # (common/scripted_effects/te_pa_gen_effects.txt), written at the top of the turn.
 
 te_pa_pressure_max = 100

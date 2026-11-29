@@ -22,6 +22,14 @@ te_pa_off_gap_value = {
 }
 # The goal already held gets this on a 0-100 score when re-scored (§ 4.2, § 5.2a), so goals don't flap.
 te_pa_goal_held_bonus = 15
+# Chance in the choice (the owner, 2026-11-29: "a bit of randomness to it - small compared to the real causes, but
+# enough to occasionally be the difference between close options. Since the choice is sticky, that shouldn't lead to
+# flip flopping I think."): each turn every goal with a pressure above 0 adds a roll of at most this many points either
+# way (te_pa_goal_chance_roll, te_pa_goals_effects.txt). A first guess, the coordinator's: twice it stays under the held
+# bonus, so a challenger must truly lead the held goal by more than 15 - 2 x 5 = 5 to win, and once it holds, the old
+# goal must truly lead by more than 5 to win back; chance alone never flips a firm back and forth
+# (test_private_actors.py holds it).
+te_pa_goal_chance = 5
 
 # ---------------------------------------------------------------------------
 # A new record's starting values (first guesses)
