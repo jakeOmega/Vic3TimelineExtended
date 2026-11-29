@@ -127,6 +127,14 @@ te_pa_ai_lean_posture = {
 	else_if = { limit = { var:te_pa_posture ?= -1 } value = -1 }
 }
 
+# A kind's withholding (te_pa_ai_withhold_<kind>, company scope): 0, or the reason's code (te_pa_move_why) while an
+# AI government won't grant what the weights say it would, so the Grant is Stand aside (te_pa_move_ai_answer). The
+# law's is te_pa_politics_values.txt's; these four withhold nothing.
+te_pa_ai_withhold_charter = 0
+te_pa_ai_withhold_suit = 0
+te_pa_ai_withhold_relief = 0
+te_pa_ai_withhold_protection = 0
+
 # Why an answer was given (te_pa_move_why, onto the ledger entry as te_pa_l_why; te_pa_move_why_text names it):
 #   0 the player's own answer (nothing more is said)    1 the posture's default
 #   2 the price the cartel holds up                     3 the government's stance on the antitrust laws

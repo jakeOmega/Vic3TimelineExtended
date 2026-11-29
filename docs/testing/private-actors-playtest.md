@@ -370,10 +370,13 @@ python3 scripts/analysis/ai_probe_report.py report <run folder>/fixture_debug.lo
     it at no cost ("… speeds <law> at no cost, on the government's pledge"), once a year while it is enacted. Let a
     second pledge run out unbegun: it breaks.
 69. **An AI government's pledge.** Over a decade, find an AI country that took up a law petition ("has its petition
-    taken up: the government pledges …" with a reason). Since 2026-11-29 script starts nothing: count how many such
-    pledges end kept ("… keep its pledge on <law>") and how many broken ("… break its pledge to enact <law>"), and
-    say whether an AI's Grant of a law is mostly a broken pledge (the report on the change expects so). An AI tariff
-    pledge stays put for five years: the monthly check sets it again if the AI moves it.
+    taken up: the government pledges …" with a reason). Since 2026-11-29 script starts nothing, and an AI government
+    takes up a law only while its governing groups' stance on it is above 0: one whose groups don't favor the law
+    stands aside "(the governing groups' stance on what it asks)", even for a Favored firm. Count how many law
+    pledges end kept ("… keep its pledge on <law>") and how many broken ("… break its pledge to enact <law>"): the
+    first run's two were a Favored firm's default and neither was kept, so say whether more are kept now, and whether
+    AI governments still take up enough laws to be worth a firm's asking. An AI tariff pledge stays put for five
+    years: the monthly check sets it again if the AI moves it.
 70. **Refuse.** The petitioner loses 10 Connections and gains 1 Grievance; each firm on the other side gains 5; the
     firm does not ask again for five years. Stand aside: nothing changes, the same wait.
 71. **The backing.** At the next election campaign after a Take it up, the firm gives campaign money to the governing

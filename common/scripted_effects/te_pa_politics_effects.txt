@@ -1491,9 +1491,10 @@ te_pa_pt_close = {
 # (30-33, kind 3) and gives the refusal's Grievance. Each closes the record last, in a hidden effect.
 # ---------------------------------------------------------------------------
 
-# Taken up (§ 8.4): a pledge. For a law, to begin enacting it within two years (an AI government enacting nothing
-# starts it now, § 12.1); for a tariff, set now and kept five years. Either way the firm backs the government's side
-# at the next election, and speeds a pledged law for nothing while it is enacted.
+# Taken up (§ 8.4): a pledge. For a law, to begin enacting it within two years (script starts no enactment, for any
+# government; an AI government takes up only a law its government favors, te_pa_ai_withhold_law); for a tariff, set
+# now and kept five years. Either way the firm backs the government's side at the next election, and speeds a pledged
+# law for nothing while it is enacted.
 te_pa_answer_law_grant = {
 	if = {
 		limit = { scope:te_pa_home = { te_pa_pt_asks_law = yes } }

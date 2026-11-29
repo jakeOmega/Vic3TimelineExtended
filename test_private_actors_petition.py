@@ -18,6 +18,9 @@ What is pinned here:
   variable, and the first pulse back shifts each month-stamped one by the months off, before anything reads a pledge;
 - script starts no enactment for a pledge, for an AI government either (2026-11-29: the ai_keeps_enactment
   self-check read BROKEN, the AI cancelled the law script started), and that check is retired with its row kept;
+- an AI government takes up a petition for a law only when the groups in its government favor the law (the owner,
+  2026-11-29): its Grant needs their stance above 0, and at 0 or below the Grant its weights give is Stand aside, for
+  that stance; the player's answers have no such test, and a broken pledge costs a firm the same whoever governs;
 - a tariff ask already met at the answer sets nothing, the refusal's count is stored in the event's immediate, and a
   petition for relief reads as one in the Politics section (review B, E7, C2).
 
@@ -82,6 +85,15 @@ def te_pa(folder: str) -> dict:
     for path in sorted((ROOT / folder).glob("te_pa_*.txt")):
         out.update(parse(path.relative_to(ROOT)))
     return out
+
+
+def _loc(key: str) -> str:
+    """A key's English value, from whichever file holds it."""
+    for path in sorted((ROOT / "localization/english").glob("*.yml")):
+        m = re.search(rf'(?m)^ {re.escape(key)}:\d* "(.*)"$', path.read_text(encoding="utf-8-sig"))
+        if m:
+            return m.group(1)
+    raise AssertionError(f"no loc key {key}")
 
 
 class KindTest(unittest.TestCase):
@@ -241,6 +253,102 @@ class PledgeTest(unittest.TestCase):
         self.assertIn("te_pa_conn_after_pt_refuse", refuse)
         self.assertIn("te_pa_conn_after_pt_other", refuse)
 
+
+class AIGrantTest(unittest.TestCase):
+    """An AI government takes up a petition for a law only when it favors the law (the owner, 2026-11-29). Script
+    starts no enactment for a pledge, and nothing else moves an AI toward the law it pledged, so an AI's Grant of a
+    law its government didn't favor came to a broken pledge: in the first run both of the AI law grants still in the
+    ledgers were a Favored firm's default (reason 1), and neither was kept. The test belongs in the AI's own choice
+    of answer and nowhere else (the owner's standing rule: asymmetric outcomes from shared mechanics, not is_ai)."""
+
+    def test_an_ais_grant_of_a_law_needs_the_stance_above_0(self):
+        held = block(POLITICS_VALUES, "te_pa_ai_withhold_law")
+        self.assertRegex(held, r"\{\s*value = 0\s*if = \{")
+        limit = re.search(r"limit = \{(.*?)\n\t\t\}", held, re.S).group(1)
+        # a law ask only (1, 4 and 5: te_pa_pt_asks_law), and the governing groups' stance the lean reads
+        self.assertIn("owner = { te_pa_pt_asks_law = yes }", limit)
+        self.assertIn("te_pa_ai_pt_stance_value <= 0", limit)
+        # the reason it stands aside: the governing groups' stance on what it asks (te_pa_why_5)
+        self.assertRegex(held, r"\}\s*value = 5\s*\}")
+        self.assertIn("(the governing groups' stance", _loc("te_pa_why_5"))
+        # the stance is the lean's own term: the groups in government, a quarter step a point
+        stance = block(POLITICS_VALUES, "te_pa_ai_pt_stance_value")
+        self.assertIn("is_in_government = yes", stance)
+        self.assertIn("te_pa_ai_pt_stance_value", block(POLITICS_VALUES, "te_pa_ai_lean_law"))
+        asks = block(POLITICS_TRIGGERS, "te_pa_pt_asks_law")
+        self.assertEqual(re.findall(r"var:te_pa_pt_ask \?= (\d)", asks), ["1", "4", "5"])
+
+    def test_at_0_or_below_the_grant_is_stand_aside(self):
+        answer = block(MOVES_EFFECTS, "te_pa_move_ai_answer")
+        branches = re.findall(r"(?:if|else_if|else) = \{", answer)
+        self.assertEqual(branches[:4], ["if = {", "else_if = {", "else_if = {", "else = {"])
+        grant_at = answer.index("te_pa_move_grant = { KIND = $KIND$ }")
+        withheld_at = answer.index("te_pa_move_stand = { KIND = $KIND$ }")
+        refuse_at = answer.index("te_pa_move_refuse = { KIND = $KIND$ }")
+        self.assertLess(grant_at, withheld_at)
+        self.assertLess(withheld_at, refuse_at)
+        grant = answer[:grant_at]
+        self.assertRegex(grant, r"limit = \{\s*var:te_pa_ai_lean >= te_pa_ai_grant_line\s*"
+                                r"te_pa_ai_withhold_\$KIND\$ <= 0\s*\}")
+        withheld = answer[grant_at:withheld_at]
+        self.assertRegex(withheld, r"else_if = \{\s*limit = \{ var:te_pa_ai_lean >= te_pa_ai_grant_line \}")
+        self.assertIn("set_variable = { name = te_pa_move_why value = te_pa_ai_withhold_$KIND$ }", withheld)
+        self.assertNotIn("te_pa_move_refuse", withheld)
+        # every kind has its value; only the law's withholds anything
+        values = te_pa("common/script_values")
+        for token in ("charter", "suit", "law", "relief", "protection"):
+            with self.subTest(kind=token):
+                self.assertIn(f"te_pa_ai_withhold_{token}", values)
+        for token in ("charter", "suit", "relief", "protection"):
+            self.assertRegex(text(MOVES_VALUES), rf"(?m)^te_pa_ai_withhold_{token} = 0$")
+
+    def test_the_players_path_has_no_such_test(self):
+        """The withholding is read in te_pa_move_ai_answer alone: the player's answers (the end event's options, the
+        petition box's buttons, the default a lapsed event gives) grant whatever the groups think."""
+        readers = set()
+        for folder in ("common", "events"):
+            for path in sorted((ROOT / folder).rglob("te_pa_*.txt")):
+                body = path.read_text(encoding="utf-8-sig")
+                for m in re.finditer(r"te_pa_ai_withhold_", body):
+                    line = body[body.rfind("\n", 0, m.start()) + 1:body.find("\n", m.start())]
+                    if line.lstrip().startswith("#") or re.match(r"te_pa_ai_withhold_\w+ = ", line):
+                        continue
+                    top = re.findall(r"(?m)^(\w+) = \{", body[:m.start()])
+                    readers.add(top[-1] if top else path.name)
+        self.assertEqual(readers, {"te_pa_move_ai_answer"})
+        for name in ("te_pa_move_grant", "te_pa_move_default", "te_pa_move_answer_now"):
+            with self.subTest(effect=name):
+                self.assertNotIn("te_pa_ai_pt_stance_value", block(MOVES_EFFECTS, name))
+                self.assertNotIn("te_pa_ai_withhold", block(MOVES_EFFECTS, name))
+        grant = block(POLITICS_EFFECTS, "te_pa_answer_law_grant")
+        for word in ("is_ai", "te_pa_ai_", "stance"):
+            self.assertNotIn(word, grant)
+        # te_pa.4's Take it up runs the same grant for a player's answer, untested
+        event = text(EVENTS)
+        self.assertIn("te_pa_move_grant = { KIND = law }", event)
+        self.assertNotIn("te_pa_ai_withhold", event)
+
+    def test_the_break_costs_are_the_same_value_for_both(self):
+        """A broken pledge counts as a refusal for every government: Grievance +1 and the refusal's Connections, with
+        no is_ai but the player's notice, and the refusal's size one value for both."""
+        brk = block(POLITICS_EFFECTS, "te_pa_pledge_break")
+        self.assertIn("change_variable = { name = te_pa_griev add = 1 }", brk)
+        self.assertIn("te_pa_conn_set = { TO = te_pa_conn_after_pt_refuse WHY = ev }", brk)
+        self.assertEqual(brk.count("is_ai"), 1)
+        notice = brk[brk.index("is_ai"):]
+        self.assertTrue(notice.startswith("is_ai = no }"), notice[:40])
+        self.assertIn("post_notification = te_pa_pledge_broken", notice)
+        self.assertNotIn("te_pa_griev", notice)
+        self.assertNotIn("te_pa_conn", notice)
+        after = block(POLITICS_VALUES, "te_pa_conn_after_pt_refuse")
+        self.assertNotIn("is_ai", after)
+        self.assertIn("te_pa_pt_refuse_conn", after)
+        self.assertNotRegex(text(POLITICS_VALUES), r"(?m)^te_pa_pt_refuse_conn_ai\b")
+        # the deadline's break is the same branch for both; the one is_ai there is the player's reminder, after it
+        law = block(POLITICS_EFFECTS, "te_pa_pledge_law_monthly")
+        self.assertEqual(law.count("is_ai"), 1)
+        self.assertLess(law.index("te_pa_pledge_break = { VERB = 54 }"), law.index("is_ai = no"))
+        self.assertIn("post_notification = te_pa_pledge_due", law[law.index("is_ai = no"):])
 
 # The pledge's and the backing's variables, deliberately kept across a rule-off (the owner, 2026-11-29: "let's keep
 # for now"); the month-stamped ones among them get the months the rule was off back when it comes on again.
