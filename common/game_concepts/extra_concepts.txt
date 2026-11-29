@@ -414,3 +414,7 @@ concept_te_pa_grievance = {}
 concept_te_pa_market_power = {}
 concept_te_pa_posture = {}
 concept_te_pa_petition = {}
+# The Concessions track's two, the same way: Legal Basis (no plain label names it alone, so its name is its own) and
+# Privilege (named from te_pa_aw_l_priv, which the labels that name it print as te_pa_link_privilege).
+concept_te_pa_basis = {}
+concept_te_pa_privilege = {}

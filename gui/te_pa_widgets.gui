@@ -4740,7 +4740,7 @@ types te_pa_widget_types
 					tooltip = "te_pa_cn_pay_tt"
 				}
 				blockoverride "kv_label" {
-					text = "[SelectLocalization( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_ab_kind'), '(CFixedPoint)2' ), 'te_pa_aw_l_trade', 'te_pa_aw_l_priv' )]"
+					text = "[SelectLocalization( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_ab_kind'), '(CFixedPoint)2' ), 'te_pa_aw_l_trade', 'te_pa_link_privilege' )]"
 				}
 				blockoverride "kv_value" {
 					text = "[SelectLocalization( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_ab_st'), '(CFixedPoint)1' ), 'te_pa_aw_cn_unpaid_value', SelectLocalization( GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_page_cn_pay_q'), '(CFixedPoint)0' ), 'te_pa_aw_cn_pay_value', 'te_pa_aw_cn_pay_none' ) )]"

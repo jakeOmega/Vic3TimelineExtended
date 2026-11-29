@@ -39,7 +39,8 @@ equally favored laws (items 222 and 223), the cartel suit's odds and the pressur
 concepts (item 232), and what the two reviews of the branch changed (items 233 to 240). The concessions track adds the
 legal bases, privilege and the host's Concession Privileges, frontier trade, the draw of investment, the petition for
 investment rights and Corporate Concessions (items 250 to 264, and the `rights_treaty`, `cn_privilege_cost`,
-`concession_draw` and `cc_names_firm` self-checks); the review's fixes to it add items 265 to 271.
+`concession_draw` and `cc_names_firm` self-checks); the review's fixes to it add items 265 to 271, and its two
+terms as concepts item 272.
 
 ## Self-checks
 
@@ -1310,3 +1311,12 @@ four lines.
     let the state pass to another country: the old lines still name the host they were about.
 271. **An AI host names the cost.** In a long game with privilege paid in AI hosts, look for an expulsion declared
     "over what its privileges cost the country"; say whether any comes, and how often.
+272. **Legal Basis and Privilege as concepts.** Hover the concession card's "Basis:" line and each Abroad row's
+    second line: "Basis" opens Legal Basis, with the ceiling's +20 and +10 and the no-basis +30 Trouble read live;
+    each basis hover's heading carries the same link, and its body says only which basis stands. Hover the card's
+    Privilege (or a trading post's Frontier Trade) cell, Pays for Itself, the state card's Cost a Week, the Funds
+    section's Concessions and Frontier Trade lines and the Abroad rows' privilege figure: each opens Privilege, with
+    75% rising to 150% at 4 levels and the trading post's 50% read live. The hovers beside them now give only this
+    concession's figures (its pay a week and a quarter; Pays for Itself, its pay against its upkeep). As in item 232,
+    note what the game shows where the link sits in a textbox with a hover of its own (the Basis line, the cells),
+    and lock the basis hover to check that its heading's link opens the concept.

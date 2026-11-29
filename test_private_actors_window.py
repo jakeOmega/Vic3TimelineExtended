@@ -281,8 +281,12 @@ TERMS = {
     "posture": ("te_pa_how_sub_posture", ("te_pa_ceiling_posture",)),
     "petition": (None, ("te_pa_move_gap", "te_pa_move_countdown", "te_pa_move_refuse_conn", "te_pa_pl_law_months",
                         "te_pa_pl_tariff_months")),
+    # the Concessions track's two (the coordinator, 2026-11-29: "the concessions branch would add two more")
+    "basis": (None, ("te_pa_ceiling_cn_legal_rights", "te_pa_ceiling_cn_legal_cc", "te_pa_cn_t_no_basis")),
+    "privilege": ("te_pa_aw_l_priv", ("te_pa_cn_priv_mult_base", "te_pa_cn_priv_mult_full", "te_pa_cn_priv_levels_full",
+                                      "te_pa_cn_trade_mult")),
 }
-TERM_NAMES = {"strength": "Holding Strength", "ceiling": "Ceiling", "petition": "Petition"}
+TERM_NAMES = {"strength": "Holding Strength", "ceiling": "Ceiling", "petition": "Petition", "basis": "Legal Basis"}
 # A figure a text may still write: the scale every term runs on, and the point price's curve (one point at 50
 # costs five times one at 0), which no single named value states.
 TERM_FIGURES = {"strength": {"50", "0"}}
@@ -381,7 +385,8 @@ class TermConceptTest(_TermTexts, unittest.TestCase):
 
 # The labels' links, for the labels whose plain key is a concept's name (a label can't print its own concept).
 TERM_LINKS = {"funds": "funds", "conn": "connections", "stand": "standing", "power": "market_power",
-              "bold": "boldness", "griev": "grievance", "trouble": "trouble"}
+              "bold": "boldness", "griev": "grievance", "trouble": "trouble", "privilege": "privilege"}
+BASIS_HOVERS = ("none", "hidden", "subject", "rights", "bloc", "cc", "open", "frontier")
 HOLDINGS = ("cartel", "reg", "press", "town", "lab", "found")
 # Every label that names a term, by its key, and the terms it prints as their concepts (gui_style_guide.md rule 3).
 TERM_SURFACES = {
@@ -418,6 +423,21 @@ TERM_SURFACES = {
     **{f"te_pa_aw_str_{h}": ("strength",) for h in HOLDINGS},
     **{f"te_pa_aw_ceil_{h}": ("ceiling",) for h in HOLDINGS},
     **{f"te_pa_chip_{h}_tt": ("strength",) for h in HOLDINGS},
+    # Legal Basis: the card's and the Abroad rows' "Basis:" lines, the row hover's no-basis line, the basis hovers'
+    # headings (picked by te_pa_cn_basis_hover)
+    "te_pa_aw_cn_basis": ("basis",),
+    "te_pa_ab_here_line2": ("basis",),
+    "te_pa_ab_out_line2": ("basis",),
+    "te_pa_cn_basis_line_none": ("basis",),
+    **{f"te_pa_basis_{b}_tt": ("basis",) for b in BASIS_HOVERS},
+    # Privilege: the card's cell (te_pa_link_privilege or Frontier Trade), Pays for Itself, the state card's cost,
+    # the Funds section's two income lines, and the Abroad rows' privilege figure
+    "te_pa_aw_l_trade": ("privilege",),
+    "te_pa_aw_cn_sf": ("privilege",),
+    "te_pa_k_l_cost": ("privilege",),
+    "te_pa_aw_l_conc": ("privilege",),
+    "te_pa_cn_pay_here_cost": ("privilege",),
+    "te_pa_cn_pay_out_priv": ("privilege",),
 }
 # The hovers cut to the firm's own figures once a concept said the rest, each by a phrase of the rule it gave.
 TERM_CUTS = {
@@ -441,6 +461,20 @@ TERM_CUTS = {
     "te_pa_k_trouble_tt": "above 50",
     "te_pa_k_str_tt": "How far the holding",
     **{f"te_pa_aw_ceil_{h}_tt": "te_pa_aw_ceil_tail" for h in HOLDINGS + ("cn",)},
+    # the concessions' hovers once Legal Basis and Privilege said the rule
+    "te_pa_cn_priv_tt": "rising to",
+    "te_pa_cn_trade_tt": "its upkeep times",
+    "te_pa_cn_sf_tt": "retrenchment",
+    "te_pa_aw_inc_trade_tt": "no government",
+    "te_pa_cn_unpaid_tt": "loses strength",
+    "te_pa_cn_basis_line_none": "loses strength",
+    "te_pa_basis_none_tt": "A basis would come from",
+    "te_pa_basis_subject_tt": "may own property",
+    "te_pa_basis_rights_tt": "may own property",
+    "te_pa_basis_bloc_tt": "may own property",
+    "te_pa_basis_cc_tt": "not property",
+    "te_pa_basis_open_tt": "licenses no property",
+    "te_pa_basis_frontier_tt": "trading post",
 }
 
 class TermLinkTest(_TermTexts, unittest.TestCase):
@@ -471,12 +505,19 @@ class TermLinkTest(_TermTexts, unittest.TestCase):
         for plain in ("te_pa_rx_l_funds", "te_pa_rx_l_conn", "te_pa_rx_l_stand", "te_pa_aw_power", "te_pa_aw_bold",
                       "te_pa_aw_l_bd_griev", "te_pa_k_l_trouble"):
             self.assertNotIn(f'text = "{plain}"', self.gui + state, plain)
-        # each place the term stands is in the window or on the state card, or a text one of them picks
+        # each place the term stands is in the window or on the state card, or a text one of them picks (by a
+        # splice or a custom loc's branch)
         everything = self.gui + state
         picked = "\n".join(v for k, v in self.loc.items() if k.startswith("te_pa_"))
+        custom = _read(os.path.join(REPO, "common", "customizable_localization", "te_pa_custom_loc.txt"))
         for key in TERM_SURFACES:
             with self.subTest(shown=key):
-                self.assertTrue(f'"{key}"' in everything or f"'{key}'" in picked, key)
+                self.assertTrue(f'"{key}"' in everything or f"'{key}'" in picked
+                                or re.search(rf"localization_key = {key}\b", custom), key)
+        # the concession card's privilege cell prints the link key, Frontier Trade for a trading post
+        row = _type_body(self.gui, "te_pa_card_cn_row")
+        self.assertIn("'te_pa_aw_l_trade', 'te_pa_link_privilege' )]", row)
+        self.assertNotIn("'te_pa_aw_l_priv'", self.gui)
 
     def test_a_term_is_linked_once_a_text(self):
         keys = list(TERM_SURFACES) + [f"concept_te_pa_{t}_desc" for t in TERMS]
@@ -1599,12 +1640,16 @@ class ConcessionSurfacesTest(unittest.TestCase):
         line = _block_from(self.row, self.row.rindex("te_pa_card_line = {", 0, at) + len("te_pa_card_line = "))
         self.assertIn("EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_ab_st'), '(CFixedPoint)3' ), "
                       "'te_pa_aw_status_no_basis'", line)
-        # its basis line says None, and its hover what would give one, by the game's own names
+        # its basis line says None, and its hover its own Trouble; what would give one is the Legal Basis concept's,
+        # linked in the hover's heading, by the game's own names
         self.assertEqual(_custom_branches("te_pa_cn_basis_hover")[0], "te_pa_basis_none_tt")
         tt = self.rendered("te_pa_basis_none_tt")
-        for name in ("Investment Rights", "Corporate Concessions", "Subject", "Power Bloc", "Globalization"):
-            self.assertIn(name, tt)
         self.assertIn("te_pa_cn_t_no_basis", tt)
+        self.assertIn("[concept_te_pa_basis]", self.loc["te_pa_basis_none_tt"])
+        rule = self.rendered("concept_te_pa_basis_desc")
+        for name in ("Investment Rights", "Corporate Concessions", "Subject", "Power Bloc", "Globalization"):
+            self.assertIn(name, rule)
+        self.assertIn("te_pa_cn_t_no_basis", rule)
         # no figure for what it is not paid: the yield row hides
         yields = _block_from(self.row, self.row.rindex("flowcontainer = {", 0, self.row.index("te_pa_cn_pay_tt"))
                              + len("flowcontainer = "))
@@ -1616,7 +1661,7 @@ class ConcessionSurfacesTest(unittest.TestCase):
         self.assertIn("var:te_pa_ab_pw", pay)
         self.assertIn("var:te_pa_ab_tw", pay)
         self.assertIn("multiply = te_pa_cn_weeks_quarter", pay)
-        self.assertIn("'te_pa_aw_l_priv'", self.row)
+        self.assertIn("'te_pa_link_privilege'", self.row)
         self.assertIn("'te_pa_aw_l_trade'", self.row)
         self.assertIn("'te_pa_aw_cn_pay_value'", self.row)
         self.assertIn("ScriptValue('te_pa_page_cn_pay_q')|D0", self.loc["te_pa_aw_cn_pay_value"])
@@ -1625,15 +1670,20 @@ class ConcessionSurfacesTest(unittest.TestCase):
         value = self.row[self.row.index("'te_pa_aw_cn_unpaid_value'") - 300:self.row.index("'te_pa_aw_cn_unpaid_value'")]
         self.assertIn("EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_ab_st'), '(CFixedPoint)1' )", value)
         self.assertIn("Unpaid", self.rendered("te_pa_aw_cn_unpaid_value"))
-        # the hover: how it is sized, from the live values, and what the firm needs Funds for
+        # the hover: this concession's pay; how it is sized, from the live values, and what the firm needs Funds for,
+        # are the Privilege concept's
         branches = _custom_branches("te_pa_cn_pay_hover")
         self.assertIn("te_pa_cn_priv_tt", branches.values())
         priv = self.loc["te_pa_cn_priv_tt"]
-        for name in ("te_pa_cn_priv_mult_base", "te_pa_cn_priv_mult_full", "te_pa_cn_priv_levels_full",
-                     "te_pa_page_cn_pay_q", "te_pa_ab_pw"):
+        for name in ("te_pa_page_cn_pay_q", "te_pa_ab_pw"):
             self.assertIn(f"ScriptValue('{name}')" if not name.startswith("te_pa_ab_") else f"('{name}')", priv, name)
-        self.assertIn("upkeep", priv)
         self.assertIn("$te_pa_cn_host_privileges$", priv)
+        rule = self.loc["concept_te_pa_privilege_desc"]
+        for name in ("te_pa_cn_priv_mult_base", "te_pa_cn_priv_mult_full", "te_pa_cn_priv_levels_full",
+                     "te_pa_cn_trade_mult"):
+            self.assertIn(f"ScriptValue('{name}')", rule, name)
+        for words in ("upkeep", "$te_pa_cn_host_privileges$", "[concept_te_pa_funds] only for the rest"):
+            self.assertIn(words, rule)
         self.assertIn("te_pa_cn_unpaid_tt", branches.values())
         # the host's Abroad row shows the privilege as its cost, a week, as its budget does
         self.assertIn("te_pa_ab_pw", self.loc["te_pa_cn_pay_here_cost"])
@@ -1652,25 +1702,29 @@ class ConcessionSurfacesTest(unittest.TestCase):
         box = _block_from(self.row, self.row.rindex("textbox = {", 0, at) + len("textbox = "))
         self.assertIn("EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_ab_sf'), '(CFixedPoint)1' )", box)
         self.assertIn('tooltip = "te_pa_cn_sf_tt"', box)
-        self.assertEqual(self.loc["te_pa_aw_cn_sf"], "Pays for Itself")
+        self.assertEqual(self.loc["te_pa_aw_cn_sf"], "[Concept('concept_te_pa_privilege','Pays for Itself')]")
+        # the hover: its own pay and upkeep; what it means, the concept
         tt = self.loc["te_pa_cn_sf_tt"]
-        self.assertIn("no Funds", tt)
-        self.assertIn("retrenchment", tt)
+        self.assertIn("ScriptValue('te_pa_page_cn_pay_q')", tt)
+        self.assertIn("GetVariableValue('te_pa_ab_upk')", tt)
+        rule = self.loc["concept_te_pa_privilege_desc"]
+        self.assertIn("Pays for Itself", rule)
+        self.assertIn("retrenchment", rule)
 
     def test_frontier_trade_is_named_new_money(self):
         currencies = _type_body(self.gui, "te_pa_page_currencies")
         self.assertIn('tooltip = "te_pa_aw_inc_trade_tt"', currencies)
         self.assertIn('text = "te_pa_aw_l_trade"', currencies)
         self.assertIn("ScriptContainer.GetVariableValue('te_pa_r_inc_trade')|D0", currencies)
-        self.assertIn("new money", self.loc["te_pa_aw_inc_trade_tt"])
-        self.assertEqual(self.loc["te_pa_aw_l_trade"], "Frontier Trade")
+        self.assertIn("new money", self.loc["concept_te_pa_privilege_desc"])
+        self.assertEqual(self.loc["te_pa_aw_l_trade"], "[Concept('concept_te_pa_privilege','Frontier Trade')]")
         # after the concessions' privilege, and the funds section reads it as income
         self.assertLess(currencies.index("te_pa_r_inc_conc"), currencies.index("te_pa_r_inc_trade"))
         self.assertIn("AND = { has_variable = te_pa_r_inc_trade var:te_pa_r_inc_trade > 0 }",
                       _txt_block(self.values, "te_pa_page_funds_read"))
-        # a trading post's own figure on the card and its Abroad row: new money too
+        # a trading post's own figure on its Abroad row: new money too, and on the card its week's and quarter's
         self.assertIn("new money", self.loc["te_pa_cn_pay_out_trade"])
-        self.assertIn("new money", self.loc["te_pa_cn_trade_tt"])
+        self.assertIn("GetVariableValue('te_pa_ab_tw')", self.loc["te_pa_cn_trade_tt"])
 
     def test_a_quiet_concession_hides_its_basis(self):
         at = self.fill.index("limit = { var:te_pa_ab_quiet ?= 1 }")
@@ -1744,7 +1798,7 @@ class ConcessionSurfacesTest(unittest.TestCase):
         from test_private_actors_tab import UNITS, _Budget
         budget = type("B", (_Budget, unittest.TestCase), {"runTest": lambda self: None})()
         budget.setUpClass()
-        for key in ("te_pa_aw_l_priv", "te_pa_aw_l_trade", "te_pa_aw_l_draw"):
+        for key in ("te_pa_aw_l_priv", "te_pa_link_privilege", "te_pa_aw_l_trade", "te_pa_aw_l_draw"):
             budget.fits(key, 136, "row")
         for key in ("te_pa_aw_cn_unpaid_value", "te_pa_aw_cn_pay_none"):
             budget.fits(key, 92, "row")
