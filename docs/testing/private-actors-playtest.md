@@ -37,6 +37,7 @@ turn-time checks wait for 20 firms, so the first lines come within a few months 
 | `firm_executive` (probe 7) | after the first 20 firms' turns | every firm had an executive (`executive` = `firms`), each held exactly one character ideology, and some held a personality trait | `executive` below `firms`: some company has none; `with_trait` 0: `has_trait` doesn't reach through `company.executive`; `one_ideology` below `executive`: `has_ideology` doesn't | none needed for a missing executive (its temperament is neutral, built); no traits: drop `TRAIT_TEMPERAMENT` and read the ideology alone; no ideology: drop `IDEOLOGY_TEMPERAMENT` |
 | `firm_hq` (second pass § 6.4) | after 20 turns of firms whose type is known and whose sector has levels at home | some firm's own headquarters was found (`found` above 0): `is_building_type = building_<type key>` finds the company's headquarters building in the state the last turn found it in or in its home country (read in game on 1.15.2 for Kouppas), recorded as `te_pa_hq_state`. `hq_is_seat` counts the firms whose headquarters stands in their seat (the home state with most levels of their types, which stays the seat either way), `capital` those seated at the capital for want of one | `found=0`: `te_pa_gen_hq_find` found no headquarters (read `error.log` for "Invalid building type") | what the readings fall back on already: owned levels from the levels ladder, no headquarters' state shown; the seat does not depend on it |
 | `power_parts` (second pass §§ 6.2, 7) | after the turns of 20 firms whose headquarters was found and whose main output is not a local good | some headquarters owns levels of its types (`own_read` above 0, `num_building_assets_of_type`), none owns more than its market holds of them (`over_market=0`, the `every_country` market test), and some relative export advantage read (`adv_read` above 0); the first firm's own and market levels, Reach's three parts and its raw advantage follow, to judge the span −0.3 to 0 by | `own_read=0`: the asset count reads nothing; `over_market` above 0: the market's levels read low; `adv_read=0`: the state goods read nothing | own levels: the levels ladder; market levels: the home country's (`te_pa_g_sector_levels`); the advantage: drop the trade advantage from Reach (spec § 7 fact 1) |
+| `strength_bought` (second pass § 6.3) | after the first 20 quarters of firms that hold a holding paid in Funds | some firm bought a point that quarter (`bought` above 0: `while = { count = te_pa_buy_points_quarter }` ran and a price fit within half the quarter's income and above the reserve) and not every one went unpaid; `over` counts the firms with a holding above its ceiling (a save's from the first version), worn down 5 a year; the world factor and the first firm's budget, reserve, Funds and next price follow, to judge the calibration of `te_pa_strength_values.txt`'s header by | `bought=0`: prices outrun half the income everywhere, or the count read 0; `unpaid` equal to `quarters`: the upkeep outruns income | lower `te_pa_strength_base_price` (or write the three steps as literals); lower `te_pa_strength_base_upkeep`; rescale both by the run's world factor at 1882 over `te_pa_strength_calib_factor_1882` |
 | `firm_revolution` (probe 8) | armed when revolutionaries win with the rule on and firms on either side (a `START` line); read at the winner's next monthly pulse | the winner holds companies and every one kept its record (`with_record` = `companies`; `kept_turns` counts those that had taken a turn before) | `with_record` below `companies`: records were lost; `companies=0`: the loser's companies did not pass to the winner | lost records: the pulse makes new ones for those companies (built); no companies: nothing to keep, firms start over as the winner founds companies |
 | `firm_price_read` (Task 1) | after 20 firms' turns whose output is a traded good | some output reads a price off base (`off_base` above 0) | every output reads exactly its base price: `te_pa_gen_firm_price_<good>` fails through the owner | read the country-scope `te_pa_gen_price_<good>` in the owner's scope |
 | `law_available` (Task 1) | the first monthly pulse with the rule on, in the first country with a covered law it could move to | `untech=0`: `law_is_available` reads a law's unlocking technology | `untech` above 0: it doesn't | the open-law triggers already carry the technology and `can_enact` lines; drop the `any_law` line and mirror the disallowing laws too |
@@ -741,4 +742,26 @@ python3 scripts/analysis/ai_probe_report.py report <run folder>/fixture_debug.lo
     after an update to the game"), its pledges drop and the ledger's goods and laws read "a good", "a law". Set a
     state's `te_pa_st_gen_ver` to 1 where a foundation, a company town or a concession stands: at its next pulse the
     modifiers come off and go straight back under the same firm's name (read the state's modifiers before and after).
+
+### Second pass: strength is bought, kept and capped (Task R2)
+
+161. **A save from the first version.** Load a save with a press or a cartel at 100 that a Tolerated firm holds
+    under no friendly speech law: after its next quarter the holding reads 98.75 (its ceiling about 40 for the press,
+    Market Power x 100 for the cartel), falling 1.25 a quarter until it reaches the ceiling, never dropped there at
+    once and never closed for it. A cartel whose firm's Market Power has been read below the line less 0.05 ends as
+    before (the first turn on the new build reads it; until then the share stands in).
+162. **Points bought.** A firm with Funds and a holding below its ceiling: at its quarter its Funds fall by the price
+    of each point it buys (at most 3 a holding, together at most half the quarter's income), and it keeps a year's
+    upkeep of everything it holds. A Dominance firm's cartel buys first, a Friendly Law firm's press, a Labor Peace
+    firm's town, a Technical Lead firm's laboratory. Read `te_pa_<h>_price`, `_upk`, `_ceil` with the console
+    before and after.
+163. **The regulator in Connections.** A firm that has captured the regulator pays its upkeep and buys its points in
+    Connections (its Funds unchanged by it); without a cartel, or under a law with no regulator, it decays 5 a year.
+164. **What the moves leave.** A firm with nothing left to found and no paid move it cannot afford spends what it
+    holds above its reserve on points at its yearly turn (up to 10 a holding); one saving for a foundation, a press,
+    a laboratory or a campaign does not.
+165. **Retrenchment.** A Survival firm's press, foundation and laboratory go unpaid in that order and decay 5 a
+    year; its cartel's upkeep is never cut. A retrenching firm buys no points.
+166. **Secrecy.** A secret cartel's or captured regulator's ceiling, price, upkeep and state read 0 on the row
+    (`te_pa_r_cartel_ceil` and kin) until it is exposed.
 
