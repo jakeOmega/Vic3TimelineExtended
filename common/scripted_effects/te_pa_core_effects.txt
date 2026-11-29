@@ -153,6 +153,13 @@ te_pa_monthly = {
 		te_pa_ov_refresh = yes
 		te_pa_debug_monthly = yes
 	}
+	# The Concessions track's C3: a country with no market (it has lost every state) runs no quarter, so its Concession
+	# Privileges' one refresh site (te_pa_cn_host_refresh) never comes again: the charge goes here, in the same guard.
+	else_if = {
+		limit = { has_modifier = te_pa_cn_host_privileges }
+		remove_modifier = te_pa_cn_host_privileges
+		te_pa_drop = { VAR = te_pa_cn_priv_wk }
+	}
 }
 
 # ---------------------------------------------------------------------------

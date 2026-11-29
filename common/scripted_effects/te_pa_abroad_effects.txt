@@ -698,7 +698,8 @@ te_pa_cn_map_marks = {
 }
 
 # Any scope. The index again from the states when it is missing (an older save; the teardown clears it, and the rule
-# back on finds it gone): every state with a slot. A world walk, once, while some firm counts a concession.
+# back on finds it gone): every state with a slot. A world walk, once, at the first of a firm's quarter, an opening, a
+# host's refresh of its Concession Privileges or the teardown to find it gone.
 te_pa_cn_index_check = {
 	if = {
 		limit = { NOT = { has_global_variable_list = te_pa_concession_states } }
@@ -1117,6 +1118,9 @@ te_pa_cn_pay = {
 # while it is above 0. One kept quietly is charged too, naming no firm: the host knows a foreign firm is there, and
 # the modifier names none. The host pays only through its budget, so an empty treasury is ordinary debt.
 te_pa_cn_host_refresh = {
+	# The index again if it is missing (the rule off, on and off again within a quarter: the teardown cleared it and no
+	# firm's quarter has rebuilt it yet), so no foreign concession here goes uncharged.
+	te_pa_cn_index_check = yes
 	save_scope_as = te_pa_cn_payer
 	set_variable = { name = te_pa_cn_priv_wk value = 0 }
 	if = {
@@ -2391,6 +2395,9 @@ te_pa_abroad_teardown = {
 	if = {
 		limit = { NOT = { has_global_variable = te_pa_cn_torn } }
 		set_global_variable = { name = te_pa_cn_torn value = 1 }
+		# The index again if it is missing: the rule switched off, on and off again within a quarter, when the state
+		# pulse has put the modifiers back on but no firm's quarter has rebuilt the index the first teardown cleared.
+		te_pa_cn_index_check = yes
 		if = {
 			limit = { has_global_variable_list = te_pa_concession_states }
 			every_in_global_list = {

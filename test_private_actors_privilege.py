@@ -354,6 +354,30 @@ class PayTest(unittest.TestCase):
                        "change_variable = { name = te_pa_cn_priv_wk add = scope:te_pa_cn_padd.var:te_pa_c$N$_pw }"):
             self.assertIn(needed, add_body)
 
+    def test_no_walk_misses_a_state_while_the_index_is_missing(self):
+        # the rule off, on and off again within a quarter: the state pulse puts the modifiers back on states the index
+        # the first teardown cleared no longer lists; the host's refresh and the teardown's world walk rebuild it first
+        refresh = block(self.effects, "te_pa_cn_host_refresh")
+        self.assertLess(refresh.index("te_pa_cn_index_check = yes"), refresh.index("every_in_global_list = {"))
+        teardown = block(self.effects, "te_pa_abroad_teardown")
+        latch = teardown.index("set_global_variable = { name = te_pa_cn_torn value = 1 }")
+        check = teardown.index("te_pa_cn_index_check = yes")
+        self.assertLess(latch, check)
+        self.assertLess(check, teardown.index("variable = te_pa_concession_states"))
+        index = block(self.effects, "te_pa_cn_index_check")
+        self.assertIn("limit = { NOT = { has_global_variable_list = te_pa_concession_states } }", index)
+        self.assertIn("add_to_global_variable_list = { name = te_pa_concession_states target = this }", index)
+
+    def test_a_country_with_no_market_pays_no_privileges(self):
+        # te_pa_monthly runs the quarter only for a country with a market, so the refresh never comes again for one
+        # that lost every state: the charge comes off in the same guard
+        monthly = block(text(CORE_EFFECTS), "te_pa_monthly")
+        on = monthly.index("exists = market")
+        rest = monthly[on:]
+        tail = rest[rest.index("\n\telse_if = {"):]
+        self.assertRegex(tail, rf"limit = \{{ has_modifier = {MODIFIER} \}}\s*remove_modifier = {MODIFIER}"
+                               r"\s*te_pa_drop = \{ VAR = te_pa_cn_priv_wk \}")
+
     def test_the_teardown_takes_the_privileges(self):
         # Review Focus 5: the rule switched off with Concession Privileges on a budget
         body = block(self.effects, "te_pa_abroad_teardown")
