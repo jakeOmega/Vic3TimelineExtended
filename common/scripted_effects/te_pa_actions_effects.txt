@@ -16,10 +16,13 @@
 #   te_pa_levy            1 while the state levies its rents        te_pa_audit_found   an audit's finding, staged
 #   te_pa_case_press      a cartel suit's pressure, 1 or 2 (unset: none)  te_pa_case_press_sum, _n  its tally: the
 #                         authority pressed each month, summed, and the months counted
+#   te_pa_case_press_floor  the lowest level held since the last tally, 0-2, which the next one credits
+#   te_pa_case_press_fresh  for a day after the case opens: a level chosen then counts from its start
 # On the country: te_pa_levy_take (a quarter's levy, staged), te_pa_sa_ai_done (an AI government acted this quarter),
 # te_pa_press_total (the authority its suits are pressed with, te_pa_suit_pressure's multiplier, kept), te_pa_press_free
 # (an AI government's free authority while it sets its pressure, staged), te_pa_suit_view (the target of the suit
-# petition's end event while it is open, for its Grant hover).
+# petition's end event while it is open, for its Grant hover), te_pa_press_in_pulse (while its monthly pulse runs, so
+# the pulse refreshes the pressure once), te_pa_press_base (for a day after a change, the multiplier before it).
 #
 # Ledger verbs 34-39 (Task 4b's block, after the frame's 30-33), each a predicate after the firm's name:
 #   34 is placed under inquiry                   35 is taken to court over its cartel (size: the state's chance)
@@ -213,6 +216,8 @@ te_pa_case_begin = {
 	te_pa_drop = { VAR = te_pa_case_press }
 	set_variable = { name = te_pa_case_press_sum value = 0 }
 	set_variable = { name = te_pa_case_press_n value = 0 }
+	set_variable = { name = te_pa_case_press_floor value = 0 }
+	set_variable = { name = te_pa_case_press_fresh value = 1 days = 1 }
 	save_scope_as = te_pa_l_actor
 	save_scope_value_as = { name = te_pa_l_size value = te_pa_case_chance_shown_value }
 	scope:te_pa_home = { te_pa_ledger_add = { VERB = 35 KNOWN = 1 } }
@@ -309,9 +314,11 @@ te_pa_case_verdict = {
 # Pressing the court (a cartel suit's three levels; te_pa_actions_values.txt § Bring suit)
 # ---------------------------------------------------------------------------
 
-# Company scope, a cartel suit's month (te_pa_case_monthly, before any verdict): the level in force joins the tally,
-# its authority (te_pa_case_press_auth_value) added to te_pa_case_press_sum and the month to te_pa_case_press_n. The
-# verdict reads the average (te_pa_case_press_avg_value), so a level counts for the months it was kept.
+# Company scope, a cartel suit's month (te_pa_case_monthly, before any verdict): the lowest level held since the last
+# tally joins it (te_pa_case_press_floor_auth_value), its authority added to te_pa_case_press_sum and the month to
+# te_pa_case_press_n; then the floor starts again at the level in force. The verdict reads the average
+# (te_pa_case_press_avg_value), so a month counts at the lowest level kept through it: Heavy Pressure set the day
+# before the pulse and dropped the day after buys nothing (the review of 2026-11-29).
 te_pa_case_press_tally = {
 	if = {
 		limit = { NOT = { has_variable = te_pa_case_press_sum } }
@@ -321,12 +328,28 @@ te_pa_case_press_tally = {
 		limit = { NOT = { has_variable = te_pa_case_press_n } }
 		set_variable = { name = te_pa_case_press_n value = 0 }
 	}
-	change_variable = { name = te_pa_case_press_sum add = te_pa_case_press_auth_value }
+	change_variable = { name = te_pa_case_press_sum add = te_pa_case_press_floor_auth_value }
 	change_variable = { name = te_pa_case_press_n add = 1 }
+	set_variable = { name = te_pa_case_press_floor value = te_pa_case_press_level_value }
 }
 
-# Company scope. The case's level: LEVEL 0 (No Pressure, the variable unset), 1 (Pressure) or 2 (Heavy Pressure).
+# Company scope. The case's level: LEVEL 0 (No Pressure, the variable unset), 1 (Pressure) or 2 (Heavy Pressure). The
+# month's floor follows a fall at once; a rise counts from the next tally, unless the case opened today
+# (te_pa_case_press_fresh), when the level chosen is held from its start. A case with no floor yet takes the level in
+# force before the change as its floor.
 te_pa_case_press_set = {
+	if = {
+		limit = { NOT = { has_variable = te_pa_case_press_floor } }
+		set_variable = { name = te_pa_case_press_floor value = te_pa_case_press_level_value }
+	}
+	if = {
+		limit = { has_variable = te_pa_case_press_fresh }
+		set_variable = { name = te_pa_case_press_floor value = $LEVEL$ }
+	}
+	else_if = {
+		limit = { var:te_pa_case_press_floor > $LEVEL$ }
+		set_variable = { name = te_pa_case_press_floor value = $LEVEL$ }
+	}
 	set_variable = { name = te_pa_case_press value = $LEVEL$ }
 	if = {
 		limit = { var:te_pa_case_press ?= 0 }
@@ -345,28 +368,46 @@ te_pa_cmd_press = {
 
 # Country scope. The one refresh site of te_pa_suit_pressure (dynamic_modifier_pattern.md): the authority all its
 # running cartel suits are pressed with (te_pa_press_total_value) is stored as the multiplier (te_pa_press_total,
-# never removed, since a multiplier is read again after it is applied), the modifier removed, and added again while
-# the rule is on and something is pressed. A multiplier resolves against ROOT, so the add needs ROOT to be this
-# country: its month (te_pa_press_month), its button (te_pa_cmd_press) and a case's end in its month's walk are; a
-# firm removed by a treaty article (te_pa_clear_before_removal) is not, and there the modifier waits for the month.
-# Called where a level changes, a case ends or a firm goes, and every month (te_pa_press_month); the rule switched
-# off removes it (te_pa_actions_teardown), and its month puts it back once the rule is on again.
+# never removed, since a multiplier is read again after it is applied), the modifier removed where the country holds
+# it, and added again while the rule is on and something is pressed. A remove cannot see an add made earlier in the
+# same effect, so this must run once an effect (scripting_best_practices.md, "A recompute that removes and re-adds
+# stacks too when it runs twice in one effect"; the review of 2026-11-29): the monthly pulse refreshes once, at its
+# end (te_pa_press_month), and a case's end inside the pulse leaves it to that (te_pa_case_press_end reads
+# te_pa_press_in_pulse); outside the pulse a button (te_pa_cmd_press), an on_company_disbanded and the failing
+# company's removal each clear one firm in an effect of their own. A multiplier resolves against ROOT, so nothing
+# happens unless ROOT is this country: a firm removed by a treaty article (te_pa_clear_before_removal, the article
+# ROOT) leaves the modifier as it was until the month's refresh. Before its first change of the day the multiplier in
+# force is kept for a day (te_pa_press_base), so a rise's condition counts what its free authority may not show yet
+# (te_pa_press_free_now). The rule switched off removes it (te_pa_actions_teardown), and its month puts it back once
+# the rule is on again.
 te_pa_press_refresh = {
-	set_variable = { name = te_pa_press_total value = te_pa_press_total_value }
-	remove_modifier = te_pa_suit_pressure
 	if = {
 		limit = {
-			te_pa_on = yes
-			te_pa_press_total_value > 0
-			has_variable = te_pa_press_total
 			this = root
+			OR = {
+				te_pa_press_total_value > 0
+				has_modifier = te_pa_suit_pressure
+			}
 		}
-		add_modifier = { name = te_pa_suit_pressure multiplier = var:te_pa_press_total }
+		if = {
+			limit = { NOT = { has_variable = te_pa_press_base } }
+			set_variable = { name = te_pa_press_base value = te_pa_press_applied_value days = 1 }
+		}
+		set_variable = { name = te_pa_press_total value = te_pa_press_total_value }
+		remove_modifier_if_exists_effect = { MODIFIER = te_pa_suit_pressure }
+		if = {
+			limit = {
+				te_pa_on = yes
+				var:te_pa_press_total > 0
+			}
+			add_modifier = { name = te_pa_suit_pressure multiplier = var:te_pa_press_total }
+		}
 	}
 }
 
 # Company scope (scope:te_pa_home its country), any way a case ends: a verdict of any kind, or the firm cleared
-# (te_pa_actions_clear). Its pressure and tally go, and its country's cost is refreshed.
+# (te_pa_actions_clear). Its pressure and tally go, and its country's cost is refreshed, at once outside its monthly
+# pulse and at the pulse's end inside it (te_pa_press_in_pulse, te_pa_press_month), so the pulse applies one copy.
 te_pa_case_press_end = {
 	if = {
 		limit = {
@@ -374,20 +415,31 @@ te_pa_case_press_end = {
 				has_variable = te_pa_case_press
 				has_variable = te_pa_case_press_sum
 				has_variable = te_pa_case_press_n
+				has_variable = te_pa_case_press_floor
 			}
 		}
 		te_pa_drop = { VAR = te_pa_case_press }
 		te_pa_drop = { VAR = te_pa_case_press_sum }
 		te_pa_drop = { VAR = te_pa_case_press_n }
-		scope:te_pa_home ?= { te_pa_press_refresh = yes }
+		te_pa_drop = { VAR = te_pa_case_press_floor }
+		te_pa_drop = { VAR = te_pa_case_press_fresh }
+		scope:te_pa_home ?= {
+			if = {
+				limit = { NOT = { has_variable = te_pa_press_in_pulse } }
+				te_pa_press_refresh = yes
+			}
+		}
 	}
 }
 
-# Country scope, the month (te_pa_monthly, after the quarter, so a suit an AI government brought this quarter is
-# pressed from the start). An AI government sets the pressure on each of its running cartel suits by the player's
-# rules and costs (§ 12.1; no outcome reads is_ai): the highest level its free authority carries without going into
-# deficit, one level less while it is in deficit, walking the suits with the authority each change takes or frees
-# (te_pa_press_free) so two suits never count the same authority. Then the one refresh, for every country.
+# Country scope, the month (te_pa_monthly, the last of its steps that can open or close a case: after the walk's
+# verdicts, the quarter's suits and a suit granted from a petition when the moves settle, so an AI government presses
+# a suit from the month it opens; te_pa_press_in_pulse is set until this has run). An AI government sets the pressure
+# on each of its running cartel suits by the player's rules and costs (§ 12.1; no outcome reads is_ai): none while
+# the level would buy nothing at its courts' share (te_pa_suit_press_worth), otherwise the highest level its free
+# authority carries without going into deficit, one level less while it is in deficit, walking the suits with the
+# authority each change takes or frees (te_pa_press_free) so two suits never count the same authority; a level it
+# chooses here counts for the month it is then held (the floor set again). Then the one refresh, for every country.
 te_pa_press_month = {
 	if = {
 		limit = { is_ai = yes }
@@ -406,6 +458,12 @@ te_pa_press_ai_pick = {
 	save_scope_as = te_pa_press_firm
 	set_variable = { name = te_pa_press_was value = te_pa_case_press_auth_value }
 	if = {
+		limit = {
+			owner = { te_pa_press_full_2 < te_pa_suit_press_worth }
+		}
+		te_pa_case_press_set = { LEVEL = 0 }
+	}
+	else_if = {
 		limit = { te_pa_press_free_here < 0 }
 		if = {
 			limit = { var:te_pa_case_press ?= 2 }
@@ -420,9 +478,17 @@ te_pa_press_ai_pick = {
 		te_pa_case_press_set = { LEVEL = 2 }
 	}
 	else_if = {
+		limit = {
+			owner = { te_pa_press_full_1 < te_pa_suit_press_worth }
+		}
+		te_pa_case_press_set = { LEVEL = 0 }
+	}
+	else_if = {
 		limit = { te_pa_case_press_need_1 <= te_pa_press_free_here }
 		te_pa_case_press_set = { LEVEL = 1 }
 	}
+	# The tally has run this month: the level now held counts from here.
+	set_variable = { name = te_pa_case_press_floor value = te_pa_case_press_level_value }
 	# What the change freed (negative where it took more): back into the month's free authority.
 	change_variable = { name = te_pa_press_was subtract = te_pa_case_press_auth_value }
 	owner = { change_variable = { name = te_pa_press_free add = scope:te_pa_press_firm.var:te_pa_press_was } }
@@ -524,13 +590,15 @@ te_pa_sa_ai_quarter = {
 # variables. A firm's own marks (a case, a levy, an inquiry, a charter) stay with its record, so switching the rule
 # back on resumes them.
 te_pa_actions_teardown = {
+	# Each removal only where the scope holds the modifier: one it lacks logs a line in error.log a call
+	# (scripting_best_practices.md, "Deleted-tool migration").
 	every_interest_group = {
-		remove_modifier = te_pa_sa_backers
-		remove_modifier = te_pa_charter_resented
+		remove_modifier_if_exists_effect = { MODIFIER = te_pa_sa_backers }
+		remove_modifier_if_exists_effect = { MODIFIER = te_pa_charter_resented }
 	}
-	# The suits' pressure: its authority cost goes, the levels and tallies stay with the cases, and the month puts
-	# the cost back once the rule is on again (te_pa_press_month).
-	remove_modifier = te_pa_suit_pressure
+	# The suits' pressure: its authority cost goes, the levels, floors and tallies stay with the cases, and the month
+	# puts the cost back once the rule is on again (te_pa_press_month). One copy: the refresh applies one an effect.
+	remove_modifier_if_exists_effect = { MODIFIER = te_pa_suit_pressure }
 	te_pa_drop = { VAR = te_pa_suit_view }
 	if = {
 		limit = { has_variable = te_pa_move_firm }

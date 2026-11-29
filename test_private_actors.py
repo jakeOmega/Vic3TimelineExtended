@@ -427,6 +427,9 @@ class TeardownTest(unittest.TestCase):
             for key, value in walk(effects[name][1]):
                 if key == "remove_modifier":
                     removed.add(value)
+                elif key == "remove_modifier_if_exists_effect" and isinstance(value, (dict, list)):
+                    # the guarded removal (extra_effects.txt): a modifier the scope lacks logs a line a bare call
+                    removed.add(dict(items(value)).get("MODIFIER"))
                 elif key in effects:
                     visit(key)
 
