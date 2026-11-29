@@ -1,0 +1,120 @@
+﻿# Byzantium (BYZ): the conditions its dynamic names
+# (common/dynamic_country_names/te_vanilla_country_names.txt) and its ruler
+# titles (common/government_types/00_te_byzantium_government_types.txt) share,
+# so a name and the title of the ruler it shows can't disagree. Country scope:
+# a name's trigger calls them inside `scope:actor ?= { }`, a government type's
+# `possible` on the country itself.
+
+# The City is Eastern Thrace's city hub, the province the game names
+# Constantinople (HUB_NAME_STATE_EASTERN_THRACE_city). Testing the province
+# rather than the state region means a split Eastern Thrace counts only for
+# whoever holds the City itself. Vanilla tests one province's owner the same
+# way in the Transvaal's flags (00_flag_definitions.txt, p:x04FA29).
+te_byz_holds_constantinople = {
+	p:xF0A020.state.owner ?= this
+}
+
+# Rome is Lazio's city hub (HUB_NAME_STATE_LAZIO_city).
+te_byz_holds_rome = {
+	p:xB5726E.state.owner ?= this
+}
+
+te_byz_catholic = {
+	country_has_state_religion = rel:catholic
+}
+
+# Vanilla's Muslim faiths, as its Sunni and Shiite theocracies list them.
+te_byz_muslim = {
+	OR = {
+		country_has_state_religion = rel:sunni
+		country_has_state_religion = rel:shiite
+		country_has_state_religion = rel:ibadi
+	}
+}
+
+# Roman Empire: a monarchy holding both Rome and the City, in no one's service.
+te_byz_roman_empire_name = {
+	coa_monarchy_trigger = yes
+	is_subject = no
+	te_byz_holds_constantinople = yes
+	te_byz_holds_rome = yes
+}
+
+# The successor states of 1204 (Empire of Nicaea, of Trebizond, of
+# Thessalonica): a monarchy that has lost the City, named for its capital.
+# Smyrna and Magnesia, in Aydin, were the Nicaean emperors' residences.
+te_byz_successor_empire_name = {
+	coa_monarchy_trigger = yes
+	te_byz_holds_constantinople = no
+	OR = {
+		capital ?= { state_region = s:STATE_HUDAVENDIGAR }
+		capital ?= { state_region = s:STATE_AYDIN }
+		capital ?= { state_region = s:STATE_TRABZON }
+		capital ?= { state_region = s:STATE_MACEDONIA }
+	}
+}
+
+# Despotate of the Morea, Despotate of Epirus: the same, below Great Power
+# rank, so a great empire waiting on a truce to retake the City isn't called a
+# despotate. Thessalia holds Arta, Epirus's capital, and the Despotate also held
+# Dyrrhachium, now Durrës in Albania.
+te_byz_successor_despotate_name = {
+	coa_monarchy_trigger = yes
+	te_byz_holds_constantinople = no
+	country_rank < rank_value:great_power
+	OR = {
+		capital ?= { state_region = s:STATE_PELOPONNESE }
+		capital ?= { state_region = s:STATE_THESSALIA }
+		capital ?= { state_region = s:STATE_ALBANIA }
+	}
+}
+
+# Despotate of the Romans: a monarchy that is another country's subject, since
+# despot was a rank an emperor granted. Russia's Byzantium (vanilla's
+# tsarpoints_events.7, a personal union) keeps vanilla's Empire of the Hellenes,
+# and a successor state keeps its own name.
+te_byz_subject_despotate_name = {
+	coa_monarchy_trigger = yes
+	is_subject = yes
+	NOT = { has_variable = empire_of_the_hellenes_var }
+	te_byz_successor_empire_name = no
+	te_byz_successor_despotate_name = no
+}
+
+# A despot rules: the name is one of the three despotates.
+te_byz_despot_ruler = {
+	OR = {
+		te_byz_successor_despotate_name = yes
+		te_byz_subject_despotate_name = yes
+	}
+}
+
+# Latin Empire, Sultanate of Rum: a Catholic or Muslim monarchy in no one's
+# service whose name no place decides. Russia's Byzantium keeps the Hellenes,
+# which shares their priority, so its ruler's title follows that name too.
+te_byz_faith_monarchy_name_applies = {
+	coa_monarchy_trigger = yes
+	is_subject = no
+	NOT = { has_variable = empire_of_the_hellenes_var }
+	te_byz_roman_empire_name = no
+	te_byz_successor_empire_name = no
+	te_byz_successor_despotate_name = no
+}
+
+te_byz_latin_empire_name = {
+	te_byz_catholic = yes
+	te_byz_faith_monarchy_name_applies = yes
+}
+
+te_byz_sultanate_of_rum_name = {
+	te_byz_muslim = yes
+	te_byz_faith_monarchy_name_applies = yes
+}
+
+# A plain or technocratic presidential or parliamentary republic.
+te_byz_elected_republic = {
+	OR = {
+		has_law_or_variant = law_type:law_presidential_republic
+		has_law_or_variant = law_type:law_parliamentary_republic
+	}
+}

@@ -143,3 +143,268 @@ REPLACE:USA = {
 		}
 	}
 }
+
+# Byzantium. An INJECT, not a REPLACE: vanilla's block has one entry, Empire of
+# the Hellenes (priority 1: a monarchy Russia created, tsarpoints_events.7),
+# and it stays. Place outranks it, by design: Russia's Byzantium that loses the
+# City takes a successor state's name where its capital has one, and one that
+# goes independent and takes Rome becomes the Roman Empire. The conditions live
+# in te_byzantium_name_triggers.txt, which the ruler titles
+# (00_te_byzantium_government_types.txt) read too.
+#
+# Priorities, highest first:
+#   4  Roman Empire (adjective "Roman"): a monarchy holding Rome and the City
+#   3  successor states, a monarchy without the City, by capital: Empire of
+#      Nicaea / Trebizond / Thessalonica; below Great Power, Despotate of the
+#      Morea / of Epirus
+#   1  vanilla's Empire of the Hellenes; Despotate of the Romans (a subject);
+#      Latin Empire (Catholic); Sultanate of Rum (Muslim)
+#   0  one name per Governance Principles law, as the USA's. Council republic
+#      and Neocameralism name the City, so they take another name without it;
+#      Patriarchate of New Rome keeps the title in exile, as the patriarchs at
+#      Nicaea did. A theocracy of a faith other than Orthodox, Catholic or
+#      Muslim falls back to the bare BYZ loc key, "Byzantium".
+# Every name but the Roman Empire uses dyn_c_byz_adj ("East Roman"). Vanilla's
+# Hellenes entry keeps its own adjective.
+
+INJECT:BYZ = {
+	dynamic_country_name = { # Rome and the City
+		name = dyn_c_byz_roman_empire
+		adjective = dyn_c_byz_roman_empire_adj
+		is_main_tag_only = yes
+		priority = 4
+		trigger = {
+			scope:actor ?= { te_byz_roman_empire_name = yes }
+		}
+	}
+	dynamic_country_name = { # Without the City, capital in Bithynia or Ionia
+		name = dyn_c_byz_empire_of_nicaea
+		adjective = dyn_c_byz_adj
+		is_main_tag_only = yes
+		priority = 3
+		trigger = {
+			scope:actor ?= {
+				te_byz_successor_empire_name = yes
+				OR = {
+					capital ?= { state_region = s:STATE_HUDAVENDIGAR }
+					capital ?= { state_region = s:STATE_AYDIN }
+				}
+			}
+		}
+	}
+	dynamic_country_name = { # Without the City, capital in Trabzon
+		name = dyn_c_byz_empire_of_trebizond
+		adjective = dyn_c_byz_adj
+		is_main_tag_only = yes
+		priority = 3
+		trigger = {
+			scope:actor ?= {
+				te_byz_successor_empire_name = yes
+				capital ?= { state_region = s:STATE_TRABZON }
+			}
+		}
+	}
+	dynamic_country_name = { # Without the City, capital in Macedonia
+		name = dyn_c_byz_empire_of_thessalonica
+		adjective = dyn_c_byz_adj
+		is_main_tag_only = yes
+		priority = 3
+		trigger = {
+			scope:actor ?= {
+				te_byz_successor_empire_name = yes
+				capital ?= { state_region = s:STATE_MACEDONIA }
+			}
+		}
+	}
+	dynamic_country_name = { # Without the City, below Great Power, capital in the Peloponnese
+		name = dyn_c_byz_despotate_of_the_morea
+		adjective = dyn_c_byz_adj
+		is_main_tag_only = yes
+		priority = 3
+		trigger = {
+			scope:actor ?= {
+				te_byz_successor_despotate_name = yes
+				capital ?= { state_region = s:STATE_PELOPONNESE }
+			}
+		}
+	}
+	dynamic_country_name = { # Without the City, below Great Power, capital in Thessalia or Albania
+		name = dyn_c_byz_despotate_of_epirus
+		adjective = dyn_c_byz_adj
+		is_main_tag_only = yes
+		priority = 3
+		trigger = {
+			scope:actor ?= {
+				te_byz_successor_despotate_name = yes
+				OR = {
+					capital ?= { state_region = s:STATE_THESSALIA }
+					capital ?= { state_region = s:STATE_ALBANIA }
+				}
+			}
+		}
+	}
+	dynamic_country_name = { # A subject
+		name = dyn_c_byz_despotate_of_the_romans
+		adjective = dyn_c_byz_adj
+		is_main_tag_only = yes
+		priority = 1
+		trigger = {
+			scope:actor ?= { te_byz_subject_despotate_name = yes }
+		}
+	}
+	dynamic_country_name = { # Catholic
+		name = dyn_c_byz_latin_empire
+		adjective = dyn_c_byz_adj
+		is_main_tag_only = yes
+		priority = 1
+		trigger = {
+			scope:actor ?= { te_byz_latin_empire_name = yes }
+		}
+	}
+	dynamic_country_name = { # Muslim
+		name = dyn_c_byz_sultanate_of_rum
+		adjective = dyn_c_byz_adj
+		is_main_tag_only = yes
+		priority = 1
+		trigger = {
+			scope:actor ?= { te_byz_sultanate_of_rum_name = yes }
+		}
+	}
+	dynamic_country_name = { # Any monarchy
+		name = dyn_c_byz_empire_of_the_romans
+		adjective = dyn_c_byz_adj
+		is_main_tag_only = yes
+		priority = 0
+		trigger = {
+			coa_def_monarchy_flag_trigger = yes
+		}
+	}
+	dynamic_country_name = { # Presidential / parliamentary republic
+		name = dyn_c_byz_politeia_of_the_romans
+		adjective = dyn_c_byz_adj
+		is_main_tag_only = yes
+		priority = 0
+		trigger = {
+			scope:actor ?= {
+				te_byz_elected_republic = yes
+				NOT = { has_law_or_variant = law_type:law_technocracy }
+			}
+		}
+	}
+	dynamic_country_name = { # Technocracy
+		name = dyn_c_byz_logothesion_of_the_romans
+		adjective = dyn_c_byz_adj
+		is_main_tag_only = yes
+		priority = 0
+		trigger = {
+			scope:actor ?= {
+				te_byz_elected_republic = yes
+				has_law_or_variant = law_type:law_technocracy
+			}
+		}
+	}
+	dynamic_country_name = { # Council republic holding the City
+		name = dyn_c_byz_commune_of_new_rome
+		adjective = dyn_c_byz_adj
+		is_main_tag_only = yes
+		priority = 0
+		trigger = {
+			scope:actor ?= {
+				coa_communist_trigger = yes
+				te_byz_holds_constantinople = yes
+			}
+		}
+	}
+	dynamic_country_name = { # Council republic without the City
+		name = dyn_c_byz_commune_of_the_romans
+		adjective = dyn_c_byz_adj
+		is_main_tag_only = yes
+		priority = 0
+		trigger = {
+			scope:actor ?= {
+				coa_communist_trigger = yes
+				te_byz_holds_constantinople = no
+			}
+		}
+	}
+	dynamic_country_name = { # Orthodox theocracy
+		name = dyn_c_byz_patriarchate_of_new_rome
+		adjective = dyn_c_byz_adj
+		is_main_tag_only = yes
+		priority = 0
+		trigger = {
+			scope:actor ?= {
+				coa_theocracy_trigger = yes
+				country_has_state_religion = rel:orthodox
+			}
+		}
+	}
+	dynamic_country_name = { # Catholic theocracy
+		name = dyn_c_byz_latin_patriarchate
+		adjective = dyn_c_byz_adj
+		is_main_tag_only = yes
+		priority = 0
+		trigger = {
+			scope:actor ?= {
+				coa_theocracy_trigger = yes
+				te_byz_catholic = yes
+			}
+		}
+	}
+	dynamic_country_name = { # Muslim theocracy
+		name = dyn_c_byz_caliphate_of_rum
+		adjective = dyn_c_byz_adj
+		is_main_tag_only = yes
+		priority = 0
+		trigger = {
+			scope:actor ?= {
+				coa_theocracy_trigger = yes
+				te_byz_muslim = yes
+			}
+		}
+	}
+	dynamic_country_name = { # Corporatist (corporate state)
+		name = dyn_c_byz_east_roman_state
+		adjective = dyn_c_byz_adj
+		is_main_tag_only = yes
+		priority = 0
+		trigger = {
+			coa_def_corporate_state_flag_trigger = yes
+		}
+	}
+	dynamic_country_name = { # Corpocracy (Neocameralism) holding the City
+		name = dyn_c_byz_consortium_of_the_golden_horn
+		adjective = dyn_c_byz_adj
+		is_main_tag_only = yes
+		priority = 0
+		trigger = {
+			scope:actor ?= {
+				has_law_or_variant = law_type:law_neocameralism
+				te_byz_holds_constantinople = yes
+			}
+		}
+	}
+	dynamic_country_name = { # Corpocracy (Neocameralism) without the City
+		name = dyn_c_byz_east_roman_consortium
+		adjective = dyn_c_byz_adj
+		is_main_tag_only = yes
+		priority = 0
+		trigger = {
+			scope:actor ?= {
+				has_law_or_variant = law_type:law_neocameralism
+				te_byz_holds_constantinople = no
+			}
+		}
+	}
+	dynamic_country_name = { # Collective Governance
+		name = dyn_c_byz_commonwealth_of_the_demes
+		adjective = dyn_c_byz_adj
+		is_main_tag_only = yes
+		priority = 0
+		trigger = {
+			scope:actor ?= {
+				has_law_or_variant = law_type:law_direct_democracy
+			}
+		}
+	}
+}
