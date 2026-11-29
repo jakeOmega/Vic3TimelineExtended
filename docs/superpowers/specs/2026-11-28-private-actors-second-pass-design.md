@@ -460,6 +460,10 @@ annotated sheets.
     the wage proxy is", so it ships with the `wage_share` self-check and a fallback of 0;
   - *the price of its good*, −10 to +5: its main output's price against base, −10 at 40% or more above, +5 at 20%
     or more below; a local good counts at its seat's price, since people pay for dear electricity too.
+- **Grievance fades** (**owner**, 2026-11-29: "I might say X%/year, so if you accumulate a ton of grievance, it isn't stuck at high boldness for many decades - a generation or two should be enough to wipe the slate clean, more or less"). Each year at its turn, before anything that turn reads it, a
+  firm's Grievance loses 5% of itself (`te_pa_griev_fade`, a first guess, the coordinator's, for the owner's X): half
+  is gone in about 14 years, a quarter is left after a generation of 27, under a tenth after two. It becomes a
+  fraction; a remainder under 0.05 becomes 0, and a rescue's point never takes it below 0.
 - **The ledger** stops filling with routine money: a firm's new patronage or campaign line replaces its last line
   of the same verb (the size summed over the year) instead of adding one.
 - **Trouble's line** for the petition for protection stays at 60. A concession without a basis (+30) and a closed

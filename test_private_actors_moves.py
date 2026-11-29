@@ -256,8 +256,8 @@ class RefusalTest(unittest.TestCase):
             self.assertIn(word, conn)
         griev = self.loc_line("te_pa_move_griev_tt")
         self.assertIn("ScriptValue('te_pa_bd_griev_points')", griev)
-        for word in ("Grievance", "Boldness", "rescue", "concession", "does not fade"):
-            self.assertIn(word, griev)
+        for word in ("Grievance", "Boldness", "rescue", "concession", "ScriptValue('te_pa_griev_fade')|%0] of itself a year"):
+            self.assertIn(word, griev.replace("#!", ""))
         self.assertNotIn("te_pa_pt_refuse_conn_tt", self.loc)
         # the petition box's early Refuse walks the same answers as the end event's option
         self.assertIn("te_pa_move_$SHAPE$ = { KIND = charter }", block(MOVES_EFFECTS, "te_pa_move_answer_now"))

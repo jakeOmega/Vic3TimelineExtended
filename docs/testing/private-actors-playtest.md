@@ -1098,3 +1098,8 @@ good (−10 to +5).
 220. **Dominance is held by fewer firms.** After ten years on this build, the save scan's "firms seeking Dominance" is
     well under a half of the firms, and no other goal is held by more than about four firms in ten. Say which goal is
     the most common.
+221. **Grievance fades.** Refuse two petitions from one firm, or take any two rulings against it, and note its
+    Grievance on its page (2.0) and the Grievance term of its Boldness (+16). After its next turn it reads 1.9 and the
+    term +15, and the page's Grievance hover and the Boldness bar's hover give the fade as 5% a year. A firm that never
+    had one reads "None". Rescue a firm whose Grievance has faded below one: it reads "None" after, never a negative
+    figure.

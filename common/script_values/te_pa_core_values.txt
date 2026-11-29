@@ -133,10 +133,25 @@ te_pa_fr_g_main = {
 }
 
 # ---------------------------------------------------------------------------
-# Grievance (§ 4.7): a Restrained firm's rises by one every five years (20 quarters).
+# Grievance (§ 4.7): a point for each ruling against the firm; a Restrained firm's rises by one every five years (20
+# quarters). It fades by a share of itself each year, at the firm's turn (te_pa_griev_fade_year), so it is a fraction.
 # ---------------------------------------------------------------------------
 
 te_pa_griev_restrained_quarters = 20
+# The share of its Grievance a firm lets go each year, at its turn before anything that turn reads it. The owner,
+# 2026-11-29: "I might say X%/year, so if you accumulate a ton of grievance, it isn't stuck at high boldness for many
+# decades - a generation or two should be enough to wipe the slate clean, more or less." A first guess, the
+# coordinator's, for the owner's X: half is gone in about 14 years, a quarter is left after a generation of 27 years,
+# under a tenth after two (10 points are about 6 after ten years, under 1 after forty-six).
+te_pa_griev_fade = 0.05
+# What a year's fade leaves of it.
+te_pa_griev_keep = {
+	value = 1
+	subtract = te_pa_griev_fade
+}
+# A remainder under this is made 0 (te_pa_griev_tidy), so a trace of a point does not linger for decades. A first
+# guess, the coordinator's: the fade's own size, a twentieth of a point.
+te_pa_griev_floor = 0.05
 
 # ---------------------------------------------------------------------------
 # Condition (§ 5.4): 1 prospering (company_is_prosperous), -1 failing, 0 steady

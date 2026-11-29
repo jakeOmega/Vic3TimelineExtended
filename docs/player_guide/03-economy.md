@@ -899,7 +899,8 @@ while the firm still has the posture it started with, since that answer is then
 one you never chose; setting any posture on the firm's page turns it back to
 yellow. Only a refusal raises the firm's Grievance, and every refusal costs the
 firm 10 Connections (forbidding a concession abroad costs 30, and letting a
-failing firm fail costs none). One petition runs at a
+failing firm fail costs none). Grievance fades by a twentieth of itself each
+year, so half of it is gone in about fourteen years. One petition runs at a
 time, and none comes within a year of the last; a firm you refused or left
 unanswered waits five years before asking for the same thing again.
 

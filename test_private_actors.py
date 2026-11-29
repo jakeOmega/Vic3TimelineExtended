@@ -684,5 +684,113 @@ class FirstTurnSpreadTest(unittest.TestCase):
         self.assertEqual(months, list(range(1, 13)))
 
 
+class GrievanceFadeTest(unittest.TestCase):
+    """The owner, 2026-11-29: "I might say X%/year, so if you accumulate a ton of grievance, it isn't stuck at high
+    boldness for many decades - a generation or two should be enough to wipe the slate clean, more or less." Each year
+    at its turn, before anything that turn reads it, a firm's Grievance loses te_pa_griev_fade of itself (5%, the
+    coordinator's first guess for the X); a remainder under te_pa_griev_floor becomes 0. Grievance is a fraction."""
+
+    READ = re.compile(r"(var:te_pa_griev|te_pa_v_griev|var:te_pa_r_griev)\s*(\?=|<=|>=|<|>|=)\s*([\w.:-]+)")
+    # The only comparisons a fraction cannot break: set or not, and under the floor.
+    ALLOWED = {(">", "0"), ("=", "0"), ("?=", "0"), ("<", "te_pa_griev_floor")}
+
+    @classmethod
+    def setUpClass(cls):
+        cls.values = parse(CORE_VALUES)
+        cls.values_text = (ROOT / CORE_VALUES).read_text(encoding="utf-8-sig")
+        cls.loc = (ROOT / "localization/english/te_miscellaneous_l_english.yml").read_text(encoding="utf-8-sig")
+
+    def loc_line(self, key):
+        m = re.search(rf'^ {key}:0 "(.*)"', self.loc, re.M)
+        self.assertIsNotNone(m, key)
+        return m.group(1)
+
+    def test_the_fade_is_a_named_first_guess_with_the_owners_words(self):
+        self.assertEqual(number(self.values, "te_pa_griev_fade"), 0.05)
+        self.assertEqual(number(self.values, "te_pa_griev_floor"), 0.05)
+        above = self.values_text[:self.values_text.index("\nte_pa_griev_fade = ")][-900:]
+        self.assertIn("wipe the slate clean", above)
+        self.assertIn("A first guess, the\n# coordinator's", above)
+        keep = list(items(self.values["te_pa_griev_keep"][1]))
+        self.assertEqual(keep, [("value", "1"), ("subtract", "te_pa_griev_fade")])
+
+    def test_the_fade_is_the_turns_first_step_and_runs_nowhere_else(self):
+        turn = block(CORE, "te_pa_turn")
+        steps = [line.strip() for line in turn.splitlines()[1:-1] if line.strip() and not line.strip().startswith("#")]
+        self.assertEqual(steps[:2], ["save_scope_as = te_pa_firm", "te_pa_griev_fade_year = yes"])
+        callers = []
+        for path in te_pa_files("common/scripted_effects", "events", "common/on_actions", generated=True):
+            text = path.read_text(encoding="utf-8-sig")
+            callers += [path.name for _ in re.finditer(r"\bte_pa_griev_fade_year = yes", text)]
+        self.assertEqual(callers, ["te_pa_core_effects.txt"], "once a year: the turn is its one caller")
+        # te_pa_turn itself has one caller, the monthly countdown that runs it every te_pa_turn_months
+        core = (ROOT / CORE).read_text(encoding="utf-8-sig")
+        self.assertEqual(len(re.findall(r"\bte_pa_turn = yes", core)), 1)
+        fade = block(CORE, "te_pa_griev_fade_year")
+        self.assertIn("change_variable = { name = te_pa_griev multiply = te_pa_griev_keep }", fade)
+        self.assertLess(fade.index("multiply = te_pa_griev_keep"), fade.index("te_pa_griev_tidy = yes"))
+
+    def test_ten_points_fade_as_the_owner_asked(self):
+        fade, floor = number(self.values, "te_pa_griev_fade"), number(self.values, "te_pa_griev_floor")
+
+        def after(points, years):
+            for _ in range(years):
+                points *= 1 - fade
+                if points < floor:
+                    points = 0.0
+            return points
+
+        self.assertAlmostEqual(after(10, 10), 6, delta=0.1)
+        self.assertLess(after(10, 46), 1)
+        self.assertGreater(after(10, 27), 2, "a generation leaves about a quarter")
+        self.assertLess(after(10, 27), 3)
+        self.assertEqual(after(1, 60), 0, "a point's remainder goes to 0 within two generations")
+
+    def test_the_remainder_under_the_floor_becomes_0(self):
+        tidy = block(CORE, "te_pa_griev_tidy")
+        self.assertIn("var:te_pa_griev < te_pa_griev_floor", tidy)
+        self.assertIn("set_variable = { name = te_pa_griev value = 0 }", tidy)
+
+    def test_a_rescue_never_takes_grievance_below_0(self):
+        rescue = block("common/scripted_effects/te_pa_relief_effects.txt", "te_pa_relief_rescue")
+        at = rescue.index("change_variable = { name = te_pa_griev add = -1 }")
+        self.assertIn("te_pa_griev_tidy = yes", rescue[at:at + 200])
+        self.assertIn("limit = { te_pa_v_griev > 0 }", rescue[:at])
+        self.assertEqual(self.loc_line("te_pa_relief_griev_tt"), "Its Grievance falls by #v 1#!, or to none if it has less.")
+
+    def test_nothing_compares_grievance_in_a_way_a_fraction_breaks(self):
+        found = []
+        for d in ("common/scripted_effects", "common/script_values", "common/scripted_triggers", "events",
+                  "common/scripted_guis", "common/customizable_localization"):
+            for path in te_pa_files(d, generated=True):
+                for line in path.read_text(encoding="utf-8-sig").splitlines():
+                    code = line.split("#", 1)[0]
+                    for m in self.READ.finditer(code):
+                        found.append((path.name, m.group(2), m.group(3)))
+        self.assertTrue(found)
+        for name, op, right in found:
+            with self.subTest(file=name, compare=f"{op} {right}"):
+                self.assertIn((op, right), self.ALLOWED)
+        gui = "\n".join(path.read_text(encoding="utf-8-sig") for path in sorted((ROOT / "gui").glob("te_pa*.gui")))
+        self.assertNotIn("te_pa_r_griev", gui, "the page prints it through its loc line, which tests 0 alone")
+        self.assertIn("EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_griev'), '(CFixedPoint)0' )",
+                      self.loc_line("te_pa_det_griev"))
+
+    def test_the_page_prints_one_decimal_and_none_at_0(self):
+        self.assertEqual(self.loc_line("te_pa_det_griev_n"), "#v [ScriptContainer.GetVariableValue('te_pa_r_griev')|1]#!")
+        self.assertEqual(self.loc_line("te_pa_det_griev_none"), "None")
+        self.assertIn("'te_pa_det_griev_none', 'te_pa_det_griev_n'", self.loc_line("te_pa_det_griev"))
+
+    def test_the_hovers_read_the_named_value_and_none_says_it_is_permanent(self):
+        for key, scope in (("te_pa_move_griev_tt", "GetPlayer"), ("te_pa_how_moves", "GetPlayer"),
+                           ("te_pa_det_griev_tt", "ScriptContainer"), ("te_pa_aw_bd_griev_tt", "ScriptContainer")):
+            with self.subTest(key=key):
+                self.assertIn(f"[{scope}.MakeScope.ScriptValue('te_pa_griev_fade')|%0]", self.loc_line(key))
+        self.assertTrue(self.loc_line("te_pa_move_griev_tt").endswith("of itself a year, and a rescue clears a point."))
+        for line in self.loc.splitlines():
+            if "Grievance" in line:
+                self.assertNotIn("not fade", line)
+
+
 if __name__ == "__main__":
     unittest.main()
