@@ -343,6 +343,23 @@ chance (**mine**: the lever; § 7, fact 7). It is on the state card with its fig
 concession because expelling costs relations with the firm's home and can bring a petition for protection, a play
 or a redress. An AI host's lean to expel (`te_pa_ex_lean_value`) gains a term for what the concession costs it.
 
+**The pull on the investment AI** (**owner**, 2026-11-29). The construction bonus pulls only weakly (the
+Concessions track's C4, reading vanilla's investment logic): where to build is decided by predicted profit and a base
+value, and cost barely enters. A building type's `ai_value`, a script value
+the engine evaluates in the state the building would stand in, is that base value, for the government's construction
+and for private and foreign investors alike. The owner: "I do prefer not to overwrite vanilla when we can avoid it,
+especially for large sections (there are real maintainability and compatibility tradeoffs doing so) but I think it
+may be worth it here, if we can do it in a way that will be relatively easy to handle vanilla updates for. For
+example, could we read/parse the vanilla ai value section, add our section, and write that automatically, so a patch
+just requires running the script again? ... I think we can exclude [company unique buildings], as they can only be
+built by the government and privatized. I would lean towards doing all though, for consistency, and then measuring
+the impact." So every building type a firm's sector runs but the flagships (93) ends its `ai_value` with its building
+group's pull, which the state pulse writes where a concession draws: its modifier multiplier times 2000 at strength
+100 (**mine**: the size, two of the engine's base values). Vanilla's buildings get theirs from a generated INJECT that
+restates vanilla's field from the parse, so a patch is a rerun; the mod's own definitions name it.
+`docs/systems/mod_systems/ai.md` § "Building `ai_value`" has the rule and the two engine facts it rests on, unread in
+game. The construction bonus stays beside it.
+
 **A trading post pays its firm a small sum of new money** (**owner**), its frontier trade, sized well under a
 concession's privilege at the same strength and named as new money on the firm's page. Its other yields stay: its
 home's colony growth, Involvement and the claim a Back stakes.
