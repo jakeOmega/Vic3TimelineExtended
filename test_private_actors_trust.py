@@ -7,7 +7,8 @@ What is pinned here:
   throughput type they name is registered (vanilla's, the mod's, or the generated definitions);
 - the teardown removes the cartel and foundation families (generated remove-all effects it reaches), and every
   generated add_modifier names a modifier those remove;
-- te_pa_spend_funds is the only effect that lowers te_pa_funds for a spend (plan Review Focus 4);
+- te_pa_spend_funds is the only effect that lowers te_pa_funds, and te_pa_income the only one that raises it
+  (plan Review Focus 4; second pass § 6.1);
 - te_pa_act's lists name only verbs that have both a te_pa_can_ trigger and a te_pa_do_ effect;
 - each modifier has one refresh site: the cartel's in the quarter, the foundation's in the state pulse;
 - a secret holding shows on no row: the sync copies the strength the state knows of;
@@ -237,20 +238,17 @@ class TeardownTest(unittest.TestCase):
 
 
 class SpendTest(unittest.TestCase):
-    """Money from nowhere or money twice (plan Review Focus 4): te_pa_funds goes down for a spend in one place."""
+    """Money from nowhere or money twice (plan Review Focus 4; second pass § 6.1): te_pa_funds rises in one place and
+    goes down in one place."""
 
     ALLOWED = {
-        # (effect, value written): the record's start, the quarter's accrual (adds, or holds the claim to its cap
-        # as the pool shrinks; nothing moves), and the spend
-        ("te_pa_make_record", "te_pa_funds_starting"),
-        ("te_pa_accrue", "te_pa_funds_after_quarter"),
+        # (effect, value written): the record's start (0, then its starting capital through te_pa_income), the one
+        # income effect (retained earnings out of the pool, a relief line's and a compensation's payments from the
+        # treasury: test_private_actors_funds.py holds each to its source), and the spend. No clamp: a balance above
+        # the cap stays the firm's, and the cap only stops what it keeps back.
+        ("te_pa_make_record", "0"),
+        ("te_pa_income", "te_pa_funds_after_income"),
         ("te_pa_spend_funds", "te_pa_funds_after_spend"),
-        # Task 8: a relief line's payment, credited to the firm and the pool with the same sum the treasury paid
-        # (test_private_actors_relief.py holds it to that)
-        ("te_pa_relief_credit", "te_pa_funds_after_relief"),
-        # Task 10: Compensate, paid once from the treasury into the pool and onto the firm's claim
-        # (test_private_actors_protect.py holds it to that)
-        ("te_pa_pp_comp_credit", "te_pa_funds_after_comp"),
     }
 
     def test_te_pa_spend_funds_is_the_only_spender(self):
@@ -267,23 +265,20 @@ class SpendTest(unittest.TestCase):
                             found.add((top, fields.get("value", "change_variable")))
         self.assertEqual(found, self.ALLOWED)
 
-    def test_the_accrual_never_subtracts(self):
+    def test_income_never_subtracts(self):
         values = parse("common/script_values/te_pa_core_values.txt")
-        keys = {k for k, _ in walk(values["te_pa_funds_after_quarter"][1])}
+        keys = {k for k, _ in walk(values["te_pa_funds_after_income"][1])}
         self.assertNotIn("subtract", keys)
 
-    def test_the_spend_takes_the_pool_capped(self):
-        values = parse("common/script_values/te_pa_trust_values.txt")
-        hit = dict(items(values["te_pa_spend_pool_hit"][1]))
-        self.assertEqual(hit["max"], "0")
-        self.assertIn("investment_pool", str(hit["min"]))
+    def test_the_spend_takes_nothing_from_the_pool(self):
         body = te_pa("common/scripted_effects")["te_pa_spend_funds"][1]
-        self.assertIn(("add_investment_pool", "te_pa_spend_pool_hit"), list(walk(body)))
+        self.assertNotIn("add_investment_pool", {k for k, _ in walk(body)})
 
     def test_every_spend_passes_a_named_value(self):
         for path in sorted((ROOT / "common").rglob("te_pa_*.txt")):
-            for m in re.finditer(r"te_pa_spend_funds = \{ AMOUNT = (\S+) \}", path.read_text(encoding="utf-8-sig")):
-                self.assertRegex(m.group(1), r"^te_pa_\w+_value$", path.name)
+            for m in re.finditer(r"te_pa_spend_funds = \{ AMOUNT = (\S+) USE = \w+ \}", path.read_text(encoding="utf-8-sig")):
+                # a holding's value by its token, or the strength step's staged sum (te_pa_strength_effects.txt)
+                self.assertRegex(m.group(1), r"^te_pa_(\w|\$H\$)+_value$|^te_pa_v_st_(amt|pay)$", path.name)
 
 
 class DispatchTest(unittest.TestCase):
@@ -324,6 +319,8 @@ class DispatchTest(unittest.TestCase):
         for name in ("te_pa_act_inputs", "te_pa_act_market", "te_pa_act_dominance", "te_pa_act_law", "te_pa_act_tech",
                      "te_pa_act_labor", "te_pa_act_survival", "te_pa_act_abroad"):
             for key, value in items(self.effects[name][1]):
+                if key == "te_pa_note_short":
+                    continue  # second pass § 6.3: a paid move's shortage of Funds, noted before the list
                 self.assertIn(key, ("if", "else_if"))
                 branch = dict(items(value))
                 limit = [k for k, _ in items(branch["limit"])]

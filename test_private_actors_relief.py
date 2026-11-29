@@ -140,7 +140,8 @@ class RetrenchmentTest(unittest.TestCase):
     def test_a_retrenching_firm_founds_no_holding_it_would_not_pay_for(self):
         triggers = te_pa("common/scripted_triggers")
         for name in ("te_pa_can_endow", "te_pa_can_found_press"):
-            self.assertIn(("te_pa_retrenching", "no"), list(items(triggers[name][1])), name)
+            # second pass § 6.3: the conditions but money sit in the trigger's twin
+            self.assertIn(("te_pa_retrenching", "no"), list(items(triggers[f"{name}_but_money"][1])), name)
 
     def test_the_flag_goes_with_the_teardown_and_the_clear(self):
         for name in ("te_pa_relief_teardown", "te_pa_relief_clear"):
@@ -291,12 +292,10 @@ class LineTest(unittest.TestCase):
             self.assertEqual(fields[gen.RELIEF_BUDGET_MIRROR], "1")
 
     def test_the_money_moves_once(self):
+        # second pass § 6.1: treasury to firm, credited as relief, with no leg through the pool
         credit = block(RELIEF_EFFECTS, "te_pa_relief_credit")
-        self.assertIn("set_variable = { name = te_pa_funds value = te_pa_funds_after_relief }", credit)
-        self.assertIn("add_investment_pool = var:te_pa_rl_amt", credit)
-        self.assertIn("scope:te_pa_rl_firm.var:te_pa_rl_credit", credit)
-        after = dict(items(self.values["te_pa_funds_after_relief"][1]))
-        self.assertEqual((after["value"], after["add"]), ("te_pa_v_funds", "var:te_pa_rl_credit"))
+        self.assertIn("te_pa_income = { AMOUNT = var:te_pa_rl_credit SRC = relief }", credit)
+        self.assertNotIn("add_investment_pool", credit)
         # the weekly payments are credited from the weekly cost the quarter applied, over the weeks since
         since = block(RELIEF_VALUES, "te_pa_rl_paid_since_value")
         self.assertIn("multiply = var:te_pa_rl_weekly", since)
@@ -307,7 +306,7 @@ class LineTest(unittest.TestCase):
         self.assertLess(prepay.index("add_treasury"), prepay.index("te_pa_relief_credit = yes"))
         self.assertEqual(self.values["te_pa_relief_panic_years"][1], "2")
         for rel in (RELIEF_EFFECTS,):
-            self.assertEqual(text(rel).count("add_investment_pool ="), 1)
+            self.assertEqual(text(rel).count("add_investment_pool ="), 0)
             self.assertEqual(text(rel).count("add_treasury ="), 1)
         # and the panic is read, never written
         self.assertIn("banking_cycle_is_panic = yes", block(RELIEF_TRIGGERS, "te_pa_banking_panic"))
@@ -316,12 +315,14 @@ class LineTest(unittest.TestCase):
 
     def test_the_cap_does_not_clip_a_payment(self):
         # Review C 5: the Funds cap is raised, for the accrual a payment lands for, by every payment since the last
-        # quarter's walk (the walk's own and a panic's two years), so the money reaches the firm's Funds as
-        # te_pa_relief_line_tt says.
+        # quarter's walk (the walk's own and a panic's two years), so a payment takes no room from the retained
+        # earnings of that quarter (second pass § 6.1: the cap limits only what is kept back, te_pa_funds_room).
         cap = block("common/script_values/te_pa_core_values.txt", "te_pa_funds_cap")
         self.assertIn("add = te_pa_rl_cap_raise_value", cap)
-        self.assertIn("max = te_pa_funds_cap", block("common/script_values/te_pa_core_values.txt",
-                                                     "te_pa_funds_after_quarter"))
+        self.assertIn("value = te_pa_funds_cap", block("common/script_values/te_pa_core_values.txt",
+                                                       "te_pa_funds_room"))
+        self.assertIn("max = te_pa_funds_room", block("common/script_values/te_pa_core_values.txt",
+                                                      "te_pa_retain_value"))
         credit = block(RELIEF_EFFECTS, "te_pa_relief_credit")
         self.assertIn("change_variable = { name = te_pa_rl_cap_due add = var:te_pa_rl_credit }", credit)
         quarter = block(RELIEF_EFFECTS, "te_pa_relief_firm_quarter")
@@ -330,8 +331,14 @@ class LineTest(unittest.TestCase):
                         quarter.index("set_variable = { name = te_pa_rl_cap_raise value = var:te_pa_rl_cap_due }"))
         # the panic's payment goes through the same credit, so its quarter's accrual holds it too
         self.assertIn("te_pa_relief_credit = yes", block(RELIEF_EFFECTS, "te_pa_relief_prepay"))
+        # Second pass § 6.3: the accrual runs first in the walk (income before the holdings' buying), so the raise a
+        # quarter's credit sets is read at the next quarter's accrual, before that quarter's relief drops it.
         walk_ = block(CORE_EFFECTS, "te_pa_quarter")
-        self.assertLess(walk_.index("te_pa_relief_firm_quarter = yes"), walk_.index("te_pa_accrue = yes"))
+        self.assertLess(walk_.index("te_pa_accrue = yes"), walk_.index("te_pa_relief_firm_quarter = yes"))
+        self.assertEqual(walk_.count("te_pa_accrue = yes"), 1)
+        # and what was credited since the last relief quarter (a panic's payment) is held above the cap as well
+        self.assertIn("add = var:te_pa_rl_cap_due", block("common/script_values/te_pa_relief_values.txt",
+                                                           "te_pa_rl_cap_raise_value"))
         clear = block(RELIEF_EFFECTS, "te_pa_relief_clear")
         for var in ("te_pa_rl_cap_due", "te_pa_rl_cap_raise"):
             self.assertIn(f"te_pa_drop = {{ VAR = {var} }}", clear)
@@ -381,7 +388,7 @@ class AnswersTest(unittest.TestCase):
 
     def test_rescue(self):
         rescue = block(RELIEF_EFFECTS, "te_pa_relief_rescue")
-        self.assertIn("set_variable = { name = te_pa_conn value = te_pa_conn_after_rescue }", rescue)
+        self.assertIn("te_pa_conn_set = { TO = te_pa_conn_after_rescue WHY = ev }", rescue)
         self.assertEqual(self.values["te_pa_relief_conn"][1], "10")
         self.assertIn("change_variable = { name = te_pa_griev add = -1 }", rescue)
         self.assertIn("limit = { te_pa_v_griev > 0 }", rescue)

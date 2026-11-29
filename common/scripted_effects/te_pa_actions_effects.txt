@@ -299,10 +299,11 @@ te_pa_case_verdict = {
 # The quarter's levy (company scope, from te_pa_trust_quarter; scope:te_pa_home its country)
 # ---------------------------------------------------------------------------
 
-# The levy ends when its cartel is no longer open (ended, secret, or illegal under a new law). Otherwise: what the
-# spend will take from the pool is read first (te_pa_levy_take_value), the firm spends its levy through
-# te_pa_spend_funds (out of the pool, capped), and the treasury receives what the pool gave. A firm that can't pay
-# pays nothing this quarter.
+# The levy ends when its cartel is no longer open (ended, secret, or illegal under a new law). Otherwise the firm pays
+# its levy (half the rents its cartel added to its Funds this quarter, te_pa_levy_quarter_value) out of its Funds
+# through te_pa_spend_funds (USE = other), and the treasury receives the same sum: firm to state (second pass § 6.1),
+# staged on the country from the sum the spend took (te_pa_spend_amt). A firm that can't pay pays nothing this
+# quarter.
 te_pa_levy_quarter = {
 	if = {
 		limit = { has_variable = te_pa_levy }
@@ -317,13 +318,15 @@ te_pa_levy_quarter = {
 		}
 		else = {
 			save_scope_as = te_pa_levy_firm
-			owner = { set_variable = { name = te_pa_levy_take value = te_pa_levy_take_value } }
-			te_pa_spend_funds = { AMOUNT = te_pa_levy_quarter_value }
+			te_pa_spend_funds = { AMOUNT = te_pa_levy_quarter_value USE = other }
 			if = {
 				limit = { var:te_pa_spent ?= 1 }
-				owner = { add_treasury = var:te_pa_levy_take }
+				owner = {
+					set_variable = { name = te_pa_levy_take value = scope:te_pa_levy_firm.var:te_pa_spend_amt }
+					add_treasury = var:te_pa_levy_take
+					remove_variable = te_pa_levy_take
+				}
 			}
-			owner = { remove_variable = te_pa_levy_take }
 		}
 	}
 }

@@ -172,7 +172,7 @@ class StrikebreakingRuleTest(unittest.TestCase):
                         "strikebreaking costs fewer funds than welfare (§ 9.2)")
 
     def test_strikebreaking_is_closed_by_the_barred_laws(self):
-        can = block(WF_TRIGGERS, "te_pa_can_strikebreak")
+        can = block(WF_TRIGGERS, "te_pa_can_strikebreak_but_money")
         self.assertIn("te_pa_sb_barred_law = no", can)
         self.assertIn("te_pa_sb_secret_law = yes", block(WF_EFFECTS, "te_pa_do_strikebreak"))
 
@@ -260,14 +260,16 @@ class TeardownTest(unittest.TestCase):
 class SpendTest(unittest.TestCase):
     def test_every_pound_goes_through_the_spend(self):
         effects = parse(WF_EFFECTS)
-        for name in ("te_pa_do_welfare", "te_pa_do_strikebreak", "te_pa_town_quarter", "te_pa_arb_pay"):
+        for name in ("te_pa_do_welfare", "te_pa_do_strikebreak", "te_pa_arb_pay"):
             with self.subTest(effect=name):
                 self.assertIn("te_pa_spend_funds", keys(effects[name][1]))
+        # second pass § 6.3: the town's upkeep is spent by its strength step
+        self.assertIn("te_pa_strength_step", keys(effects["te_pa_town_quarter"][1]))
         body = text(WF_EFFECTS)
         self.assertNotIn("name = te_pa_funds ", body)
         self.assertNotIn("add_investment_pool", body)
         self.assertNotIn("add_treasury", body)
-        for m in re.finditer(r"te_pa_spend_funds = \{ AMOUNT = (\S+) \}", body):
+        for m in re.finditer(r"te_pa_spend_funds = \{ AMOUNT = (\S+) USE = \w+ \}", body):
             self.assertRegex(m.group(1), r"^te_pa_\w+_value$")
 
     def test_a_scripted_gui_spends_nothing(self):
@@ -348,7 +350,7 @@ class VerbTest(unittest.TestCase):
                                  "te_pa_do_campaign"])
 
     def test_paternalism_chooses_welfare_or_strikebreaking(self):
-        can = block(WF_TRIGGERS, "te_pa_can_welfare")
+        can = block(WF_TRIGGERS, "te_pa_can_welfare_but_money")
         self.assertIn("te_pa_v_patern >= 0", can)
         self.assertIn("te_pa_can_strikebreak = no", can)
 

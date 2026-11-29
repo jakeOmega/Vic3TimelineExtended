@@ -258,7 +258,7 @@ class MoneyTest(unittest.TestCase):
 
     def test_campaign_money_is_spent_only_through_te_pa_spend_funds(self):
         spend = block(POLITICS_EFFECTS, "te_pa_campaign_spend")
-        self.assertIn("te_pa_spend_funds = { AMOUNT = te_pa_cm_spend_value }", spend)
+        self.assertIn("te_pa_spend_funds = { AMOUNT = te_pa_cm_spend_value USE = camp }", spend)
         # the money's effects only once it is spent
         self.assertLess(spend.index("te_pa_spend_funds"), spend.index("var:te_pa_spent ?= 1"))
         self.assertLess(spend.index("var:te_pa_spent ?= 1"), spend.index("add_momentum"))
@@ -271,7 +271,7 @@ class MoneyTest(unittest.TestCase):
             self.assertNotIn("name = te_pa_funds ", body)
             self.assertNotIn("add_investment_pool", body)
             self.assertNotIn("add_treasury", body)
-        for m in re.finditer(r"te_pa_spend_funds = \{ AMOUNT = (\S+) \}", text(POLITICS_EFFECTS)):
+        for m in re.finditer(r"te_pa_spend_funds = \{ AMOUNT = (\S+) USE = \w+ \}", text(POLITICS_EFFECTS)):
             self.assertRegex(m.group(1), r"^te_pa_\w+_value$")
 
     def test_the_secret_part_is_what_the_law_forbids(self):
@@ -428,7 +428,8 @@ class PressTest(unittest.TestCase):
                       block("common/script_values/te_pa_trust_values.txt", "te_pa_stand_after_exposure"))
         values = parse(POLITICS_VALUES)
         self.assertEqual(values["te_pa_press_discredit"][1], "30")
-        self.assertEqual(values["te_pa_press_growth_year"][1], "8")
+        # second pass § 6.3: a press no longer grows by itself; its points are bought (te_pa_strength_effects.txt)
+        self.assertNotIn("te_pa_press_growth_year", values)
 
     def test_the_press_applies_no_modifier(self):
         for rel in (POLITICS_EFFECTS,):

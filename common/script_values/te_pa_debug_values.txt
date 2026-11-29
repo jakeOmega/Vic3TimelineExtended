@@ -185,3 +185,37 @@ te_pa_sc_tr_other_gap = {
 	value = te_pa_sc_tr_other_delta
 	if = { limit = { te_pa_sc_tr_other_delta < 0 } multiply = -1 }
 }
+
+# Company scope, the strength_bought self-check: the price of the next point of its first holding paid in Funds (the
+# cartel, the press, the foundation, the town, the laboratory), as last written by its step; 0 with none.
+te_pa_debug_st_price = {
+	value = 0
+	if = { limit = { has_variable = te_pa_cartel_price te_pa_v_cartel > 0 } value = var:te_pa_cartel_price }
+	else_if = { limit = { has_variable = te_pa_press_price te_pa_v_press > 0 } value = var:te_pa_press_price }
+	else_if = { limit = { has_variable = te_pa_found_price te_pa_v_found > 0 } value = var:te_pa_found_price }
+	else_if = { limit = { has_variable = te_pa_town_price te_pa_v_town > 0 } value = var:te_pa_town_price }
+	else_if = { limit = { has_variable = te_pa_lab_price te_pa_v_lab > 0 } value = var:te_pa_lab_price }
+}
+
+# funds_retained (second pass § 6.1): the smallest retained quarter worth reading, how far the pool's fall may sit from
+# the sum, and the gap between the fall and the sum (te_pa_debug_retain_arm / _read), whichever is larger.
+te_pa_sc_retain_min = 1
+te_pa_sc_retain_tolerance = 1
+te_pa_sc_retain_gap = {
+	value = 0
+	if = {
+		limit = {
+			has_global_variable = te_pa_sc_fr_fell
+			has_global_variable = te_pa_sc_fr_sum
+		}
+		value = global_var:te_pa_sc_fr_fell
+		subtract = global_var:te_pa_sc_fr_sum
+		if = { limit = { global_var:te_pa_sc_fr_fell < global_var:te_pa_sc_fr_sum } multiply = -1 }
+	}
+}
+
+# Company scope: what its home's investment pool holds, for the reads before and after the debit.
+te_pa_sc_retain_pool = {
+	value = 0
+	owner = { add = investment_pool }
+}

@@ -9,11 +9,15 @@ What is pinned here:
 - the game rule is read only through te_pa_on;
 - every te_pa_r_ variable read anywhere (the tab, its loc) is one te_pa_row_sync writes;
 - the teardown removes every static modifier the system applies (none yet; the test holds later tasks to it);
-- every ledger verb and every reason code has its loc line.
+- every ledger verb and every reason code has its loc line;
+- every order_by in a te_pa_ script file names a script value the mod or vanilla defines, or an engine trigger that
+  reads as a number (an undefined name is an error.log line, "Cannot read [X] as a script value", and the order
+  falls back to none: te_pa_party_gov_clout was one, smoke run of 2026-11-28).
 
 Run: .venv/bin/python -m pytest test_private_actors.py -q
 """
 
+import json
 import re
 import unittest
 from pathlib import Path
@@ -484,14 +488,59 @@ class FavoredRivalTest(unittest.TestCase):
         rival = block(CORE, "te_pa_favored_rival_quarter")
         for needed in ("NOT = { this = scope:te_pa_fr_firm }", "var:te_pa_posture ?= 1", "te_pa_v_g_main > 0",
                        "te_pa_v_g_main >= te_pa_fr_g_main", "te_pa_v_g_main <= te_pa_fr_g_main",
-                       "subtract = te_pa_favored_rival_stand", "clamp_variable = { name = te_pa_stand min = 0"):
+                       "te_pa_stand_set = { TO = te_pa_stand_after_favored_rival }"):
             self.assertIn(needed, rival)
+        # The loss, held at 0 or more (second pass: through te_pa_stand_set, so the year's tally sees it).
+        after = block(CORE_VALUES, "te_pa_stand_after_favored_rival")
+        for needed in ("subtract = te_pa_favored_rival_stand", "min = 0"):
+            self.assertIn(needed, after)
 
     def test_the_posture_says_so(self):
         loc = "".join(p.read_text(encoding="utf-8-sig") for p in (ROOT / "localization/english").glob("*.yml"))
         favored = re.search(r"^ te_pa_posture_favored_does_tt:0 \"(.*)\"$", loc, re.M).group(1)
         self.assertIn("lose 2 Standing a quarter", favored)
         self.assertIn("te_pa_favored_rival_stand", re.search(r"^ te_pa_how_posture:0 (.*)$", loc, re.M).group(1))
+
+
+class OrderByTest(unittest.TestCase):
+    """An ordered iterator's order_by names a value the engine can read.
+
+    The engine reads an unknown name as an event target link, logs it to error.log and orders the list by nothing, so
+    position = 0 picks an arbitrary element: te_pa_cm_pick_gov's te_pa_party_gov_clout was undefined from the first
+    version until the second pass's smoke run (2026-11-28).
+    """
+
+    SCRIPT_DIRS = ("common/scripted_effects", "common/scripted_triggers", "common/script_values",
+                   "common/scripted_guis", "events")
+
+    def test_every_order_by_names_a_defined_value(self):
+        defined = set()
+        for path in (ROOT / "common/script_values").glob("*.txt"):
+            defined |= set(re.findall(r"^([A-Za-z0-9_.\-]+)\s*=", path.read_text(encoding="utf-8-sig"), re.M))
+        defined |= set(json.loads((ROOT / "vanilla_parsed/common/script_values.json").read_text(encoding="utf-8")))
+        engine = set()
+        for line in (ROOT / "docs/engine/triggers_summary.txt").read_text(encoding="utf-8").splitlines():
+            parts = line.split("|")
+            if len(parts) >= 3 and not line.startswith("#"):
+                engine.add(parts[1])
+        self.assertIn("ig_clout", engine)
+        seen, unknown = 0, []
+        for path in te_pa_files(*self.SCRIPT_DIRS, generated=True):
+            for match in re.finditer(r"\border_by\s*=\s*([^\s{}]+)", path.read_text(encoding="utf-8-sig")):
+                seen += 1
+                if match.group(1) not in defined | engine:
+                    unknown.append(f"{path.name}: {match.group(1)}")
+        self.assertGreater(seen, 100)
+        self.assertEqual(unknown, [], "order_by names no script value or engine trigger")
+
+    def test_the_governments_party_is_ordered_by_its_governing_members_clout(self):
+        values = parse("common/script_values/te_pa_politics_values.txt")
+        body = repr(values["te_pa_party_gov_clout"][1])
+        self.assertIn("every_member", body)
+        self.assertIn("is_in_government", body)
+        self.assertIn("ig_clout", body)
+        self.assertIn("order_by = te_pa_party_gov_clout",
+                      block("common/scripted_effects/te_pa_politics_effects.txt", "te_pa_cm_pick_gov"))
 
 
 if __name__ == "__main__":
