@@ -12,8 +12,10 @@ creates may land at the end. A REPLACE keeps the vanilla building's place;
 INJECT never moves one.
 
 An INJECT appends its production method groups in file order too, so the
-generated carbon capture injects load last (`zz_te_carbon_capture_injects.txt`)
-and every pollution control group follows the production groups in the panel.
+generated carbon capture injects are the last to add any
+(`zz_te_carbon_capture_injects.txt`) and every pollution control group follows
+the production groups in the panel. The one file after them, the concession
+pull's `ai_value` INJECTs (`zz_te_pa_ai_value_injects.txt`), adds no group.
 
 Rule and file map: docs/guides/scripting_best_practices.md § Load Order (probed
 2026-10-26), "Building list order".
@@ -105,9 +107,16 @@ class SectorFileTest(unittest.TestCase):
                 self.assertEqual(created, [], f"{name}: write these as bare definitions")
 
     def test_the_carbon_capture_injects_load_last(self):
-        """INJECTs apply in ASCII file order (§ Load Order, fact 9)."""
+        """INJECTs apply in ASCII file order (§ Load Order, fact 9): no file after the carbon capture injects adds a
+        production method group. Only the concession pull's ai_value INJECTs (gen_pa_concession_pull.py) sort after
+        them, so that theirs is the last ai_value INJECTed; they add no group."""
         names = sorted(_mod_files() + _vanilla_files(), key=lambda file: file.encode())
-        self.assertEqual(names[-1], "zz_te_carbon_capture_injects.txt")
+        after = names[names.index("zz_te_carbon_capture_injects.txt") + 1:]
+        self.assertEqual(after, ["zz_te_pa_ai_value_injects.txt"])
+        for name in after:
+            with self.subTest(file=name):
+                text = _strip_comments((BUILDINGS / name).read_text(encoding="utf-8-sig"))
+                self.assertNotIn("production_method_groups", text)
 
 
 class NewBuildingPlacementTest(unittest.TestCase):
