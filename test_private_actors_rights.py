@@ -663,6 +663,35 @@ class LinesTest(unittest.TestCase):
         for verb in (30, 31, 32, 33):
             self.assertIn(f"te_pa_ledger_move_{verb}_6", self.loc)
 
+    def test_an_old_line_names_the_host_it_was_about(self):
+        # the lines that name the host read it from the entry (te_pa_l_host, stored as the line is written), never
+        # from the state's owner now, so a line stays true once the state changes hands
+        for key in ("te_pa_ledger_move_30_6", "te_pa_ledger_verb_165"):
+            with self.subTest(key=key):
+                self.assertIn("ScriptContainer.MakeScope.Var('te_pa_l_host').GetCountry.GetName", self.loc[key])
+                self.assertNotIn("GetOwner", self.loc[key])
+        for code in (30, 31, 32, 33):
+            self.assertNotIn("GetOwner", self.loc[f"te_pa_ledger_move_{code}_6"])
+        for code in range(160, 166):
+            self.assertNotIn("GetOwner", self.loc[f"te_pa_ledger_verb_{code}"])
+        effects = text(RIGHTS_EFFECTS)
+        line = block(effects, "te_pa_rights_line")
+        self.assertLess(line.index("te_pa_ledger_add = { VERB = $VERB$ KNOWN = 1 }"),
+                        line.index("scope:te_pa_l_new = { set_variable = { name = te_pa_l_host value = scope:te_pa_rp_host_now } }"))
+        self.assertIn("exists = scope:te_pa_rp_host_now", line)
+        log = block(text("common/scripted_effects/te_pa_moves_effects.txt"), "te_pa_move_log_from")
+        kind = log.index("set_variable = { name = te_pa_l_kind value = $CODE$ }")
+        host = log.index("scope:te_pa_l_new = { set_variable = { name = te_pa_l_host value = scope:te_pa_mv_target.owner } }")
+        self.assertLess(kind, host)
+        guard = log[log.rindex("limit = {", 0, host):host]
+        for needed in ("var:te_pa_l_kind >= te_pa_move_code_rights", "var:te_pa_l_kind <= te_pa_move_code_rights",
+                       "exists = scope:te_pa_mv_target.owner"):
+            self.assertIn(needed, guard)
+        self.assertLess(guard.index("te_pa_move_code_rights"), guard.index("exists = scope:te_pa_mv_target.owner"),
+                        "the kind first, so no other kind's target is asked for an owner")
+        # inside the writer's own guard: the tooltip walk, which makes no entry, never reaches it
+        self.assertLess(log.index("limit = { exists = scope:te_pa_l_new }"), host)
+
     def test_the_pledge_tooltip_gives_its_years_and_its_bases(self):
         tip = self.loc["te_pa_rp_pledge_tt"]
         self.assertIn("ScriptValue('te_pa_rp_years')", tip)

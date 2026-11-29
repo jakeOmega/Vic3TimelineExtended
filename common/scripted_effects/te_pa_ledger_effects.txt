@@ -12,7 +12,9 @@
 # The country list te_pa_ledger_view holds the same entries newest first, for the tab (te_pa_ledger_view_rebuild).
 # A change of goal (verbs 1-8, the verb being the new goal) also carries its reason, under the row's own names
 # (te_pa_r_reason, te_pa_r_reason_val, te_pa_r_reason_good, te_pa_r_reason_law), so one set of reason lines
-# renders a row and a ledger entry alike (te_pa_reason_text, te_pa_custom_loc.txt).
+# renders a row and a ledger entry alike (te_pa_reason_text, te_pa_custom_loc.txt). A line of the petition for
+# investment rights (kind 6's move lines, te_pa_move_log_from; the pledge's 162-165, te_pa_rights_line) also carries
+# te_pa_l_host, the host country as the line was written, which its text names.
 #
 # Lost to a revolution's winner by design (a list; spec § 13), and kept when the rule is switched off.
 #

@@ -554,6 +554,18 @@ te_pa_move_log_from = {
 			limit = { scope:te_pa_mv_entry_firm = { has_variable = te_pa_move_why } }
 			scope:te_pa_l_new = { set_variable = { name = te_pa_l_why value = scope:te_pa_mv_entry_firm.var:te_pa_move_why } }
 		}
+		# A petition for investment rights (kind 6) keeps its host, the state's owner as the line is written
+		# (te_pa_l_host), so an old line names the country it was about once the state changes hands.
+		if = {
+			limit = {
+				scope:te_pa_l_new = {
+					var:te_pa_l_kind >= te_pa_move_code_rights
+					var:te_pa_l_kind <= te_pa_move_code_rights
+				}
+				exists = scope:te_pa_mv_target.owner
+			}
+			scope:te_pa_l_new = { set_variable = { name = te_pa_l_host value = scope:te_pa_mv_target.owner } }
+		}
 		if = {
 			limit = { exists = scope:te_pa_mv_target }
 			scope:te_pa_mv_target = { te_pa_ledger_note_good = yes }

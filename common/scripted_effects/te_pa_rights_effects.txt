@@ -360,13 +360,21 @@ te_pa_rp_drop = {
 	te_pa_drop = { VAR = te_pa_rp_reminded }
 }
 
-# Company scope (scope:te_pa_home; scope:te_pa_rp_st the state, when it still exists). A pledge's line (162-165), never
-# secret.
+# Company scope (scope:te_pa_home; scope:te_pa_rp_st the state, when it still exists; scope:te_pa_rp_host_now the host).
+# A pledge's line (162-165), never secret. The entry keeps the host (te_pa_l_host, the ledger's field for a caller), so
+# an old line names the country it was about once the state changes hands.
 te_pa_rights_line = {
 	save_scope_as = te_pa_l_actor
 	clear_saved_scope = te_pa_l_target
 	scope:te_pa_rp_st ?= { save_scope_as = te_pa_l_target }
 	scope:te_pa_home = { te_pa_ledger_add = { VERB = $VERB$ KNOWN = 1 } }
+	if = {
+		limit = {
+			exists = scope:te_pa_l_new
+			exists = scope:te_pa_rp_host_now
+		}
+		scope:te_pa_l_new = { set_variable = { name = te_pa_l_host value = scope:te_pa_rp_host_now } }
+	}
 }
 
 # Country scope, monthly after the frame's settlement (te_pa_rights_monthly). § 12.2 rule 3, as for a petition for
