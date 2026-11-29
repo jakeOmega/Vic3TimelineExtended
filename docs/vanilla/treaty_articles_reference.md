@@ -201,24 +201,37 @@ ROOT is the source, `scope:other_country` the target. The mod's generic company 
 - `can_ratify`: the duplicate check, and the source not closed to the target, `te_pa_cn_host_closed = { HOME = scope:target_country }` (Isolationism, the Canton System, Sakoku, Command Economy or Cooperative Ownership, or an embargo either way), in a custom tooltip (`te_pa_cc_host_open_tt`). A host that closes later does not end an article in force.
 
 ### Non-Fulfillment
-Source country must not have `law_command_economy` or `law_cooperative_ownership` (collectivized economies don't grant corporate concessions):
+The article freezes once the source ends private ownership (`law_command_economy` or `law_cooperative_ownership`: collectivized economies don't grant corporate concessions). A `non_fulfillment` condition is the breach, true when the source is in breach, and with no `max_consecutive_contraventions` (vanilla's default, 0) the first true month freezes it. Until 2026-11-29 the condition was a `NOR` of the two laws, the other way round, which froze every article at once:
 ```
 non_fulfillment = {
     consequences = freeze
     conditions = {
         monthly = {
             scope:article = {
-                source_country = {
-                    NOR = {
-                        has_law = law_type:law_command_economy
-                        has_law = law_type:law_cooperative_ownership
-                    }
-                }
+                source_country = { te_pa_private_ownership_ended = yes }
             }
         }
     }
 }
 ```
+
+### Requirement to Maintain
+An article in force breaks once the company it names is gone or no longer the target's (sold or seized abroad, its home annexed), so the target stops paying for a license nobody holds. Vanilla's form for an input that goes (`14_treaty_port.txt`: `exists = scope:article.input_state`), read only in force, since `company_valid_trigger` already holds a draft to the target's firms:
+```
+requirement_to_maintain = {
+    trigger = {
+        custom_tooltip = {
+            text = te_pa_cc_firm_stands_tt
+            trigger_if = {
+                limit = { exists = scope:is_treaty_active }
+                scope:article.input_company ?= { owner = scope:article.target_country }
+            }
+            trigger_else = { always = yes }
+        }
+    }
+}
+```
+Not tied to the rule: off pauses, on resumes.
 
 ### The Rule Off
 The article leaves the designer. One in force stays: nothing reads it while the rule is off, and the firm's concessions read it again when the rule comes back on (off pauses, on resumes). Its target pays its upkeep meanwhile, and either side may withdraw.
@@ -229,6 +242,7 @@ A wide gate weighted for the AI, no locks (the owner's rule for diplomacy). Ever
 - `company_input_filter` (ROOT the source, `scope:other_country` the target, `scope:input` the candidate): the AI names only a firm that seeks or holds a concession in the source (`te_pa_cc_firm_wants_in`: its last search's ask, `te_pa_cn_ask_host`, is the source, or a slot of the source's states holds it), and only where its country cannot already invest there (`te_pa_cc_home_invests`: bases 1–3). Both triggers are in `common/scripted_triggers/te_pa_rights_triggers.txt` and read the temporary scopes `te_pa_home`, `te_pa_cn_bhost` and `te_pa_cn_firm`, as the concession's own basis triggers do.
 - The source's acceptance: −60, −20 with Trade Unions in government, +15 with Industrialists, −30 when domineering or belligerent toward the target.
 - The target's: +15; −20 outside Laissez-Faire and Interventionism (`AI_NOT_CAPITALIST_ECONOMY`, a tilt in place of the old lock: private ownership, the legal gate, is in `possible`); +15 when domineering toward the source, +10 with Industrialists in government, +10 under Laissez-Faire, −20 when genial or cooperative toward it. Then −100 where its country can already invest in the source (`AI_CC_INVESTS_ALREADY`); otherwise, once the company is set, +20 when the firm seeks or holds a concession there (`AI_CC_FIRM_WANTS_IN`) and −50 when it does neither (`AI_CC_FIRM_STAYS_OUT`).
+- `combined_acceptance_cap_max = 50`, vanilla's cap on its monopoly article: one article on the usual terms (15, +20 the firm wants in, +10 Laissez-Faire: 45) scores as before, and stacking licenses for several firms adds at most 5 more. A first guess.
 - No `proposal_weight` or `wargoal_score_multiplier` (a `# REVIEWED … (ai_demand_weight)` tag says why): the filter and the score carry the worth test. A war goal pressing it is not weighted.
 
 An AI government that takes up a firm's petition for rights signs investment rights, not this article (`te_pa_rights_ai_treaty`).

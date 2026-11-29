@@ -36,7 +36,8 @@ goals as concepts items 206 to 208. The owner's additions of 2026-11-29 add the 
 Standing breakdown (item 214), the roster's two views (item 215), the goal's chance, the refusals' cost and Reach's
 readings (items 216 to 220). The concessions track adds the legal bases, privilege and the host's Concession
 Privileges, frontier trade, the draw of investment, the petition for investment rights and Corporate Concessions
-(items 240 to 254, and the `rights_treaty`, `cn_privilege_cost`, `concession_draw` and `cc_names_firm` self-checks).
+(items 240 to 254, and the `rights_treaty`, `cn_privilege_cost`, `concession_draw` and `cc_names_firm` self-checks);
+the review's fixes to it add items 255 to 261.
 
 ## Self-checks
 
@@ -1199,8 +1200,9 @@ four lines.
     holder's). The short description names the receiving country by its adjective, the effects tooltip shows 75%,
     and with the granting country under Isolationism or in an embargo with the other the ratify tooltip says it
     must be open. Once in force, the named firm's concession there reads "Basis: Corporate Concessions" with +10 on
-    its ceiling, and another firm of the same country in the same host reads its own basis. Have the host adopt
-    Command Economy: say whether the article freezes and whether the concession still reads Corporate Concessions.
+    its ceiling, and another firm of the same country in the same host reads its own basis. In force, the article
+    is not frozen (until the review's fix it froze at once). Have the host adopt Command Economy: the article
+    freezes within a month; say whether the concession still reads Corporate Concessions while it is frozen.
     The logs hold no line on the AI block's `company_input_filter`; read the `cc_names_firm` line, and say whether
     an AI proposes the article naming a firm.
 253. **The rule off with privileges on a budget.** Switch the rule off while a host pays Concession Privileges:
@@ -1212,3 +1214,29 @@ four lines.
     the two (either side): the concession stays, "Basis: Investment Rights" and paid, but no firm of its country
     opens a new concession in that host while the embargo lasts, and a concession there under Globalization reads
     No Basis at its next quarter.
+255. **A lost basis frees its firm's place.** A firm with two concessions, one of which loses its basis (cancel
+    the treaty under it): at its next quarters it may open a third where it has a basis and the Funds, since only
+    concessions with a basis count toward its two. The one with no basis adds no Involvement (the diplomatic lens's
+    figure in its region stops rising) and, as a trading post whose home gives up its colonial affairs law, its
+    "<company> Trading Post" leaves the home's colony state. Its firm's next petition for investment rights names
+    that concession's state, not a new site.
+256. **An AI government that cannot deliver stands aside.** An AI country's firm petitions for rights in a
+    player's state, or in a host it is at war with: its ledger reads "has its petition for investment rights for a
+    concession in <state> left unanswered (no investment rights treaty it could sign with the host now)", and no
+    treaty is offered to the player. An AI home holding a pledge whose host is an AI tries the treaty each month:
+    say how many pledges an AI home keeps against how many break.
+257. **Take it up's hover when a basis stands.** Declare a petition, then sign the Investment Rights treaty with
+    its host before answering: the box's Take it up and `te_pa.160`'s option say "We hold a legal basis in <host>
+    already, so the pledge is kept at once", not three years; the click gives the 10 Connections and, with the
+    Funds, the concession opens that month. The error log holds no new line from hovering it.
+258. **A quiet concession with no basis.** A concession kept quietly (item 142) whose basis ends: its host's
+    Abroad row reads "Basis: Undisclosed" and its Cost a Week cell shows the cost, never "No Basis".
+259. **Corporate Concessions ends with its firm.** With an article in force, disband its named firm (the console)
+    or let it pass to another country: at the next update the article breaks, and the receiving country's
+    upkeep for it stops. With the rule off, an article whose firm still stands stays in force. In the treaty
+    window, a draft with two Corporate Concessions articles to an AI receiving country: its acceptance rises little
+    for the second.
+260. **An old ledger line keeps its host.** After a petition for investment rights and a signed treaty (item 251),
+    let the state pass to another country: the old lines still name the host they were about.
+261. **An AI host names the cost.** In a long game with privilege paid in AI hosts, look for an expulsion declared
+    "over what its privileges cost the country"; say whether any comes, and how often.
