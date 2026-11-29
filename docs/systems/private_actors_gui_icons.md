@@ -9,7 +9,7 @@ replaces it.
 **Where each is set.** Every placeholder is a literal `texture = "…"` line: the tab's and the window's in
 `gui/te_pa_widgets.gui`, the state card's in `gui/te_state_panel_widgets.gui` (`te_state_pa_card`, `te_state_pa_line`),
 the alerts' in `common/alert_types/te_pa_alerts.txt`. No script reads the paths. One vanilla texture can stand for two
-things (`privately_owned_building_icon.dds` is both the Largest Firm box and the headquarters mark;
+things (`privately_owned_building_icon.dds` is both the overview's Market Power box and the headquarters mark;
 `foreign_investment_agreement_treaties.dds` both the concession and the trading post), so swapping in the new art means
 changing each line below, not each texture.
 
@@ -31,7 +31,7 @@ The four boxes of `te_pa_overview_panel`, each a `te_pa_ov_cell` (its `icon` blo
 |---|---|---|---|
 | Firms | `gfx/interface/main_hud/companies_btn.dds` | `ov_firms` | three small office buildings side by side, brick, tan and grey stone |
 | Condition | `gfx/interface/icons/generic_icons/trend_up.dds`, `trend_down.dds`, `trend_nochange.dds` | none yet: `ov_condition` (below) | up while more firms prosper than fail, down while more fail, level otherwise |
-| Largest Firm | `gfx/interface/icons/generic_icons/privately_owned_building_icon.dds` | `ov_largest` | one tall brick office tower over two low grey buildings |
+| Market Power (the overview's box) | `gfx/interface/icons/generic_icons/privately_owned_building_icon.dds` | `ov_largest` | one tall brick office tower over two low grey buildings |
 | Common Goal | `gfx/interface/icons/generic_icons/mandate.dds` | `ov_goal` | an archery target of tan straw, one arrow in its red center |
 
 The Condition box shows how many firms prosper and how many fail, and its arrow follows the two counts
@@ -55,10 +55,10 @@ header, 26 px). Each place has its own texture line, so all three change togethe
 | Foundation | `gfx/interface/icons/diplomatic_treaties_articles_icons/education_aid.dds` | chip, `te_pa_card_found`, the state card's line of a foundation no firm keeps (`te_pa_k_kind` 2) | `hold_foundation` | a small honey-stone classical building with a green copper dome |
 | Concession | `gfx/interface/icons/diplomatic_treaties_articles_icons/foreign_investment_agreement_treaties.dds` | chip (one for all a firm's concessions), `te_pa_card_cn`, the state card's line of a concession kept quietly (`te_pa_k_kind` 6, no firm) | `hold_concession` | a small globe with a dark red pennant planted in its top |
 | Trading post | the concession's texture, on the same state card line | the state card's line of a trading post whose firm is gone (`te_pa_k_kind` 7, no firm): the one icon line serves kinds 6 and 7 today | `hold_post` | a small log cabin with a barrel and a bundle of furs at its door |
-| Headquarters | `gfx/interface/icons/generic_icons/privately_owned_building_icon.dds` (the Largest Firm box's) | the state card's headquarters mark, 20 px, on a firm's line where it is run from (`te_pa_k_kind` 8, a line only once the rules track reads the headquarters) | `hold_hq` | a grey stone office building with a short clock tower |
+| Headquarters | `gfx/interface/icons/generic_icons/privately_owned_building_icon.dds` (the Market Power box's) | the state card's headquarters mark, 20 px, on a firm's line where it is run from (`te_pa_k_kind` 8, a line only once the rules track reads the headquarters) | `hold_hq` | a grey stone office building with a short clock tower |
 
 The `pa-icons` registry gives `hold_hq` the placeholder `home_hq.dds`, which no line here draws: its slot is the one
-above, on the Largest Firm box's texture. Wiring `hold_post` in means splitting the state card's no-firm icon into one
+above, on the Market Power box's texture. Wiring `hold_post` in means splitting the state card's no-firm icon into one
 line for a concession and one for a trading post.
 
 ## Marks

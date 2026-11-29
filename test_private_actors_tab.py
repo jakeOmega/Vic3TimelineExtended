@@ -106,7 +106,8 @@ class WidthTest(_Budget, unittest.TestCase):
             if key == "te_pa_ov_top_fig":
                 continue    # the firm's name, shrunk toward 12 before it elides (the type's comment)
             with self.subTest(key=key):
-                number = SHARE if key == "te_pa_ov_top_word" else NUMBER
+                # the Market Power box's word, "Highest: N", at its top of 100 points
+                number = CURRENCY if key == "te_pa_ov_top_word" else NUMBER
                 self.fits(key, column, "overview", number)
         # the goal's short names, which the box's word prints (te_pa_ov_goal_short)
         for n in range(1, 9):

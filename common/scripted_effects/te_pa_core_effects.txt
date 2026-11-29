@@ -1095,15 +1095,16 @@ te_pa_rows_sweep = {
 
 # Country scope. The tab's overview, stored at the end of each monthly pulse and when a firm is cleared, since it
 # describes and asks nothing of the player (gui_style_guide.md rule 5, a call to action reads live): the firms, how
-# many are prospering and failing (by the rows' condition), the firm with the largest share of its sector and that
-# share, and the goal most firms hold (ties to the lower code) with how many hold it. Read through the guarded
-# te_pa_tab_* values (te_pa_core_values.txt).
+# many are prospering and failing (by the rows' condition), the firm with the most Market Power and its Market Power
+# (second pass § 6.2: Hold times Reach, at the firm's last turn, as its page's headline reads it; none until a firm has
+# had a turn on that build), and the goal most firms hold (ties to the lower code) with how many hold it. Read through
+# the guarded te_pa_tab_* values (te_pa_core_values.txt).
 te_pa_ov_refresh = {
 	save_scope_as = te_pa_ov_home
 	set_variable = { name = te_pa_ov_firms value = te_pa_ov_count_firms }
 	set_variable = { name = te_pa_ov_prospering value = te_pa_ov_count_prospering }
 	set_variable = { name = te_pa_ov_failing value = te_pa_ov_count_failing }
-	set_variable = { name = te_pa_ov_top_share value = 0 }
+	set_variable = { name = te_pa_ov_top_power value = 0 }
 	set_variable = { name = te_pa_ov_goal value = 0 }
 	set_variable = { name = te_pa_ov_goal_n value = 0 }
 	if = {
@@ -1115,8 +1116,12 @@ te_pa_ov_refresh = {
 		clear_saved_scope = te_pa_ov_top_row
 		ordered_in_list = {
 			variable = te_pa_rows
-			limit = { var:te_pa_r_firm ?= { has_variable = te_pa_init } }
-			order_by = te_pa_row_share_order
+			limit = {
+				var:te_pa_r_firm ?= { has_variable = te_pa_init }
+				has_variable = te_pa_r_power
+				var:te_pa_r_power > 0
+			}
+			order_by = te_pa_row_power_order
 			position = 0
 			check_range_bounds = no
 			save_scope_as = te_pa_ov_top_row
@@ -1124,7 +1129,7 @@ te_pa_ov_refresh = {
 		if = {
 			limit = { exists = scope:te_pa_ov_top_row }
 			set_variable = { name = te_pa_ov_top value = scope:te_pa_ov_top_row.var:te_pa_r_firm }
-			set_variable = { name = te_pa_ov_top_share value = scope:te_pa_ov_top_row.var:te_pa_r_share }
+			set_variable = { name = te_pa_ov_top_power value = scope:te_pa_ov_top_row.var:te_pa_r_power }
 		}
 		te_pa_ov_goal_try = { CODE = 1 }
 		te_pa_ov_goal_try = { CODE = 2 }

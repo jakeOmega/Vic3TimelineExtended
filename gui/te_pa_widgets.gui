@@ -245,7 +245,7 @@ types te_pa_widget_types
 			using = te_pa_fontsize_overview
 			block "word" {}
 		}
-		### The figure's line. The Largest Firm box puts the firm's name here,
+		### The figure's line. The Market Power box puts the firm's name here,
 		### which can run past 154 at 16: it shrinks toward 12 before it elides,
 		### as vanilla's tab names do (tab_text_properties), with the full name
 		### on the box's hover (style rule 3's "nothing ends in ...": a company's
@@ -261,7 +261,9 @@ types te_pa_widget_types
 		}
 	}
 
-	### The overview: Firms and Condition, the Largest Firm and the Common Goal
+	### The overview: Firms and Condition, Market Power (the firm with the most
+	### and its figure, "Highest: N": "Market Power: 100" runs past the 154 at
+	### 16, so the caption says it, style rule 3's first remedy) and the Common Goal
 	### (rule 4). Each box's hover says what it counts. With no firm yet (the
 	### rule just switched on, before the month's pulse) one line says so.
 	type te_pa_overview_panel = flowcontainer {
