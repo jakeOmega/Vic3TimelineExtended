@@ -211,7 +211,11 @@ te_pa_turn = {
 	te_pa_relief_turn = yes
 	# Task 5a: the country's sides checked, and the firm's law at stake read, before it acts (te_pa_politics_effects.txt).
 	te_pa_politics_turn = yes
+	# Second pass § 6.3: the lists mark a move open to it but for money (te_pa_note_short); what its moves leave rolls
+	# over to points when no such move was (te_pa_strength_effects.txt).
+	te_pa_short_clear = yes
 	te_pa_act = yes
+	te_pa_strength_rollover = yes
 	te_pa_expose_rolls = yes
 	te_pa_notices = yes
 	te_pa_debug_turn = yes
@@ -503,19 +507,24 @@ te_pa_quarter = {
 	te_pa_politics_quarter_start = yes
 	every_company = {
 		limit = { has_variable = te_pa_init }
+		# Second pass § 6.3: the quarter's income first, so the holdings' buying knows half of it (te_pa_strength_effects.txt);
+		# a concession's yield joins the next quarter's.
+		te_pa_accrue = yes
+		te_pa_strength_quarter_start = yes
 		# Task 8: its relief line's payment and cost, its retrenchment's next cut, before the holdings' upkeep
 		# (te_pa_relief_effects.txt).
 		te_pa_relief_firm_quarter = yes
 		te_pa_trust_quarter = yes
 		te_pa_politics_firm_quarter = yes
-		# Task 7: its laboratory's upkeep, growth and modifier (te_pa_tech_effects.txt).
+		# Task 7: its laboratory's step and modifier (te_pa_tech_effects.txt).
 		te_pa_tech_firm_quarter = yes
-		# Task 6: arbitration's welfare and its company town's upkeep and growth (te_pa_workforce_effects.txt).
+		# Task 6: arbitration's welfare and its company town's step (te_pa_workforce_effects.txt).
 		te_pa_workforce_firm_quarter = yes
-		# Task 9: its concessions abroad, their upkeep, strength, rivals, Trouble and Involvement, before the accrual
-		# that their yield joins (te_pa_abroad_effects.txt).
+		# Second pass § 6.3: once every holding at home has paid its upkeep, the points, the goal's holding first.
+		te_pa_strength_buy_quarter = yes
+		# Task 9: its concessions abroad, their step and points (from what is left), rivals, Trouble and Involvement
+		# (te_pa_abroad_effects.txt).
 		te_pa_abroad_firm_quarter = yes
-		te_pa_accrue = yes
 		te_pa_row_sync = yes
 	}
 	te_pa_rows_sweep = yes
@@ -534,8 +543,9 @@ te_pa_quarter = {
 	te_pa_pr_quarter = yes
 }
 
-# Company scope. A quarter of a year's Funds (a claim on the investment pool: nothing moves), Connections and
-# Standing (§ 4.3), and a Restrained firm's Grievance (§ 4.7).
+# Company scope, first in the quarter's walk (second pass § 6.3: income before the holdings' buying). A quarter of a
+# year's Funds (a claim on the investment pool: nothing moves), Connections and Standing (§ 4.3), and a Restrained
+# firm's Grievance (§ 4.7).
 te_pa_accrue = {
 	set_variable = { name = te_pa_funds value = te_pa_funds_after_quarter }
 	set_variable = { name = te_pa_conn value = te_pa_conn_after_quarter }
@@ -618,6 +628,15 @@ te_pa_row_sync = {
 	# its strength reads 0 on the row until it is exposed), and whether the cartel is lawful.
 	set_variable = { name = te_pa_cartel_shown value = te_pa_cartel_shown_value }
 	set_variable = { name = te_pa_reg_shown value = te_pa_reg_shown_value }
+	# Second pass § 6.3: the cartel's and the regulator's ceiling, price, upkeep and state, as the state knows them.
+	set_variable = { name = te_pa_cartel_ceil_shown value = te_pa_cartel_ceil_shown_value }
+	set_variable = { name = te_pa_cartel_price_shown value = te_pa_cartel_price_shown_value }
+	set_variable = { name = te_pa_cartel_upk_shown value = te_pa_cartel_upk_shown_value }
+	set_variable = { name = te_pa_cartel_st_shown value = te_pa_cartel_st_shown_value }
+	set_variable = { name = te_pa_reg_ceil_shown value = te_pa_reg_ceil_shown_value }
+	set_variable = { name = te_pa_reg_price_shown value = te_pa_reg_price_shown_value }
+	set_variable = { name = te_pa_reg_upk_shown value = te_pa_reg_upk_shown_value }
+	set_variable = { name = te_pa_reg_st_shown value = te_pa_reg_st_shown_value }
 	set_variable = { name = te_pa_cartel_open value = te_pa_cartel_open_value }
 	save_scope_as = te_pa_sync_firm
 	# Task 4b: its declared move as the row shows it (the country holds the move), its case's months left, and whether
@@ -738,6 +757,32 @@ te_pa_row_sync = {
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_lab TO = te_pa_r_lab }
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_found TO = te_pa_r_found }
 		te_pa_copy_scope = { FIRM = te_pa_sync_firm FROM = te_pa_found_state TO = te_pa_r_found_state }
+		# Second pass § 6.3: each holding's ceiling, next point's price, upkeep a quarter and state (0 sound, 1 unpaid,
+		# 2 above its ceiling); the cartel's and the regulator's as the state knows them (0 while secret).
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_cartel_ceil_shown TO = te_pa_r_cartel_ceil }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_cartel_price_shown TO = te_pa_r_cartel_price }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_cartel_upk_shown TO = te_pa_r_cartel_upk }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_cartel_st_shown TO = te_pa_r_cartel_st }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_reg_ceil_shown TO = te_pa_r_reg_ceil }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_reg_price_shown TO = te_pa_r_reg_price }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_reg_upk_shown TO = te_pa_r_reg_upk }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_reg_st_shown TO = te_pa_r_reg_st }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_press_ceil TO = te_pa_r_press_ceil }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_press_price TO = te_pa_r_press_price }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_press_upk TO = te_pa_r_press_upk }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_press_st TO = te_pa_r_press_st }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_found_ceil TO = te_pa_r_found_ceil }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_found_price TO = te_pa_r_found_price }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_found_upk TO = te_pa_r_found_upk }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_found_st TO = te_pa_r_found_st }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_town_ceil TO = te_pa_r_town_ceil }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_town_price TO = te_pa_r_town_price }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_town_upk TO = te_pa_r_town_upk }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_town_st TO = te_pa_r_town_st }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_lab_ceil TO = te_pa_r_lab_ceil }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_lab_price TO = te_pa_r_lab_price }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_lab_upk TO = te_pa_r_lab_upk }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_lab_st TO = te_pa_r_lab_st }
 		# Task 4b: the declared move, the charter, and the state's actions under way.
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_move_shown_kind TO = te_pa_r_move_kind }
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_move_shown_months TO = te_pa_r_move_months }

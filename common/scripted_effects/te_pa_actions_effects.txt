@@ -318,7 +318,7 @@ te_pa_levy_quarter = {
 		else = {
 			save_scope_as = te_pa_levy_firm
 			owner = { set_variable = { name = te_pa_levy_take value = te_pa_levy_take_value } }
-			te_pa_spend_funds = { AMOUNT = te_pa_levy_quarter_value }
+			te_pa_spend_funds = { AMOUNT = te_pa_levy_quarter_value USE = other }
 			if = {
 				limit = { var:te_pa_spent ?= 1 }
 				owner = { add_treasury = var:te_pa_levy_take }

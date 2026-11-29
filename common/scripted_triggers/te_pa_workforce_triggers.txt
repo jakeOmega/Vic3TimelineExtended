@@ -63,13 +63,19 @@ te_pa_town_capped_law = {
 # Strikebreaking (§ 9.2): its seat is its country's, private ownership stands, the Labour Associations law allows it
 # (openly or in secret), no court has barred it from hiring men (a labor case lost, te_pa_labor_case_verdict), and it
 # can pay.
-te_pa_can_strikebreak = {
+# te_pa_can_strikebreak in everything but money (second pass § 6.3: te_pa_note_short marks the turn short of Funds when this
+# holds and te_pa_can_strikebreak does not).
+te_pa_can_strikebreak_but_money = {
 	te_pa_seat_kept = yes
 	owner = {
 		te_pa_private_ownership_ended = no
 		te_pa_sb_barred_law = no
 	}
 	te_pa_wait_over = { VAR = te_pa_sb_barred_until }
+}
+
+te_pa_can_strikebreak = {
+	te_pa_can_strikebreak_but_money = yes
 	te_pa_can_afford = { AMOUNT = te_pa_sb_cost_value }
 }
 
@@ -77,14 +83,20 @@ te_pa_can_strikebreak = {
 # Paternalism leans that way (0 or more: reforming, humanitarian, religious, or neither) or strikebreaking is closed
 # to it. A market-liberal or authoritarian executive breaks strikes where it can (te_pa_act_labor takes welfare
 # first, strikebreaking next).
-te_pa_can_welfare = {
+# te_pa_can_welfare in everything but money (second pass § 6.3: te_pa_note_short marks the turn short of Funds when this
+# holds and te_pa_can_welfare does not).
+te_pa_can_welfare_but_money = {
 	te_pa_seat_kept = yes
 	owner = { te_pa_private_ownership_ended = no }
-	te_pa_can_afford = { AMOUNT = te_pa_welfare_cost_value }
 	OR = {
 		te_pa_v_patern >= 0
 		te_pa_can_strikebreak = no
 	}
+}
+
+te_pa_can_welfare = {
+	te_pa_can_welfare_but_money = yes
+	te_pa_can_afford = { AMOUNT = te_pa_welfare_cost_value }
 }
 
 # It may found a company town at its seat (§ 9.3, § 4.5): it holds none, its type has been read (a turn taken), its

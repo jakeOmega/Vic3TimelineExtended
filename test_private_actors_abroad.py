@@ -137,7 +137,7 @@ class OpeningTest(unittest.TestCase):
 
     def test_the_cost_is_spent_through_the_one_spender(self):
         body = block(text(EFFECTS), "te_pa_do_open_concession")
-        self.assertIn("te_pa_spend_funds = { AMOUNT = te_pa_cn_open_cost_value }", body)
+        self.assertIn("te_pa_spend_funds = { AMOUNT = te_pa_cn_open_cost_value USE = abroad }", body)
         self.assertLess(body.index("te_pa_spend_funds"), body.index("te_pa_cn_open = yes"))
         self.assertIn("var:te_pa_spent ?= 1", body)
         # with funds to spare
@@ -145,9 +145,13 @@ class OpeningTest(unittest.TestCase):
 
     def test_every_pound_goes_through_te_pa_spend_funds(self):
         source = text(EFFECTS)
-        spends = re.findall(r"te_pa_spend_funds = \{ AMOUNT = (\S+) \}", source)
+        spends = re.findall(r"te_pa_spend_funds = \{ AMOUNT = (\S+) USE = \w+ \}", source)
         self.assertEqual(sorted(set(spends)), ["te_pa_cn_bribe_cost_value", "te_pa_cn_force_cost_value",
-                                               "te_pa_cn_open_cost_value", "te_pa_cn_upkeep_value"])
+                                               "te_pa_cn_open_cost_value"])
+        # second pass § 6.3: the concession's upkeep and points are spent by its strength step, on its firm
+        step = block(text("common/scripted_effects/te_pa_strength_effects.txt"), "te_pa_cn_strength_step")
+        self.assertIn("set_variable = { name = te_pa_c$N$_upk value = te_pa_cn_upkeep_value }", step)
+        self.assertIn("te_pa_spend_funds = { AMOUNT = te_pa_v_st_amt USE = upkeep }", step)
         for _top, (_op, body) in parse(EFFECTS).items():
             for key, value in walk(body):
                 if key in ("set_variable", "change_variable") and isinstance(value, (dict, list)):
@@ -158,7 +162,8 @@ class OpeningTest(unittest.TestCase):
     def test_the_verb_is_opportunistic_for_the_two_goals(self):
         act = block(text("common/scripted_effects/te_pa_trust_effects.txt"), "te_pa_act")
         self.assertRegex(act, r"limit = \{ te_pa_can_open_concession = yes \}\s*te_pa_do_open_concession = yes")
-        trigger = block(text(TRIGGERS), "te_pa_can_open_concession")
+        # second pass § 6.3: its conditions but money in its twin (te_pa_note_short), the money in the trigger
+        trigger = block(text(TRIGGERS), "te_pa_can_open_concession_but_money") + block(text(TRIGGERS), "te_pa_can_open_concession")
         for needed in ("var:te_pa_goal ?= 1", "var:te_pa_goal ?= 5", "te_pa_v_cn_n < te_pa_cn_max_firm",
                        "te_pa_retrenching = no", "te_pa_v_funds >= te_pa_cn_spare_value"):
             self.assertIn(needed, trigger)
@@ -292,7 +297,7 @@ class GoalsTest(unittest.TestCase):
         lst = block(text(EFFECTS), "te_pa_act_abroad")
         self.assertLess(lst.index("te_pa_can_hire_force"), lst.index("te_pa_can_bribe"))
         # a forceful executive hires force first; a pacifist never does
-        force = block(text(TRIGGERS), "te_pa_can_hire_force")
+        force = block(text(TRIGGERS), "te_pa_can_hire_force_but_money") + block(text(TRIGGERS), "te_pa_can_hire_force")
         self.assertIn("te_pa_v_force >= te_pa_cn_force_never", force)
         self.assertIn("te_pa_v_force >= te_pa_cn_force_first", force)
 
@@ -337,7 +342,8 @@ class TiesTest(unittest.TestCase):
             self.assertIn(f"te_pa_cn_nationalize_{how} = {{", text(EFFECTS))
 
     def test_investment_rights_speed_it(self):
-        self.assertIn("te_pa_cn_rights = yes", block(text(VALUES), "te_pa_cn_growth_value"))
+        # second pass § 6.3: a point is bought, cheaper under investment rights (it grew half again as fast)
+        self.assertIn("te_pa_cn_rights = yes", block(text(VALUES), "te_pa_cn_price_value"))
         self.assertIn("has_type = foreign_investment_rights", block(text(TRIGGERS), "te_pa_cn_rights"))
 
     def test_the_funds_join_the_accrual(self):

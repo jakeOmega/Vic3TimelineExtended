@@ -254,7 +254,7 @@ class LaboratoryModifiersTest(unittest.TestCase):
     def test_a_retrenching_firm_founds_no_laboratory(self):
         # Review B7, § 11.1: as the press's and the foundation's founding triggers
         triggers = parse(TECH_TRIGGERS)
-        self.assertIn(("te_pa_retrenching", "no"), list(items(triggers["te_pa_can_found_lab"][1])))
+        self.assertIn(("te_pa_retrenching", "no"), list(items(triggers["te_pa_can_found_lab_but_money"][1])))
 
     def test_applied_from_the_quarter_only(self):
         callers = {name for name, (_op, body) in self.effects.items()
@@ -289,9 +289,10 @@ class SpendAndGateTest(unittest.TestCase):
 
     def test_every_spend_goes_through_the_helper(self):
         text = (ROOT / TECH_EFFECTS).read_text(encoding="utf-8-sig")
-        spends = re.findall(r"te_pa_spend_funds = \{ AMOUNT = (\w+) \}", text)
+        spends = re.findall(r"te_pa_spend_funds = \{ AMOUNT = (\w+) USE = \w+ \}", text)
+        # second pass § 6.3: the laboratory's upkeep is spent by its strength step (te_pa_strength_effects.txt)
         self.assertEqual(set(spends), {"te_pa_research_cost_value", "te_pa_research_half_value",
-                                       "te_pa_spy_cost_value", "te_pa_lab_cost_value", "te_pa_lab_upkeep_value"})
+                                       "te_pa_spy_cost_value", "te_pa_lab_cost_value"})
         for name, (_op, body) in parse(TECH_EFFECTS).items():
             for key, value in walk(body):
                 if key in ("set_variable", "change_variable") and isinstance(value, (dict, list)):
@@ -312,7 +313,8 @@ class SpendAndGateTest(unittest.TestCase):
         self.assertEqual([k for k, _ in items(branch)], ["limit", "te_pa_tech_pick", "te_pa_act_tech"])
         self.assertIn(("te_pa_can_found_lab", "yes"), list(walk(act)))
         lists = [k for k, _ in items(self.effects["te_pa_act_tech"][1])]
-        self.assertEqual(lists, ["if", "else_if"])
+        # second pass § 6.3: its paid move notes a shortage of Funds first (te_pa_note_short)
+        self.assertEqual(lists, ["te_pa_note_short", "if", "else_if"])
 
     def callers(self, callee: str) -> set:
         found = set()
@@ -332,7 +334,7 @@ class SpendAndGateTest(unittest.TestCase):
         pick = self.effects["te_pa_tech_pick"][1]
         gated = next(v for k, v in items(pick) if k == "if")
         self.assertEqual(dict(items(dict(items(gated))["limit"])), {"te_pa_tech_worth": "yes"})
-        for trigger in ("te_pa_can_research", "te_pa_spy_willing"):
+        for trigger in ("te_pa_can_research_but_money", "te_pa_spy_willing"):
             self.assertIn(("te_pa_tech_worth", "yes"), list(items(self.triggers[trigger][1])))
         self.assertIn(("te_pa_spy_willing", "yes"), list(items(self.triggers["te_pa_can_steal"][1])))
         worth = (ROOT / TECH_TRIGGERS).read_text(encoding="utf-8-sig")

@@ -134,13 +134,13 @@ te_pa_can_form_cartel = {
 	te_pa_wait_over = { VAR = te_pa_cartel_barred_until }
 }
 
-# Capture the regulator (§ 6.4): it holds a cartel and no regulator, the law has one, and it has a quarter's
-# Connections to begin.
+# Capture the regulator (§ 6.4): it holds a cartel and no regulator, the law has one, and it has the capture's
+# Connections (second pass § 6.3: then it buys points with Connections).
 te_pa_can_capture_reg = {
 	te_pa_v_cartel > 0
 	te_pa_v_reg <= 0
 	owner = { te_pa_law_has_regulator = yes }
-	te_pa_v_conn >= te_pa_reg_conn_quarter
+	te_pa_v_conn >= te_pa_reg_capture_conn
 }
 
 # Stall the law (§ 6.4): te_pa_can_stall, widened by Task 5a to any law a firm is against, and the quarter's
@@ -193,9 +193,10 @@ te_pa_cartel_suable_by_buyer = {
 
 # Pay to expose a cartel (§ 6.3, a buyer's routine verb): its goal is Cheaper Inputs, a secret cartel in its country
 # makes one of its inputs, and it can pay.
-te_pa_can_press_cartel = {
+# te_pa_can_press_cartel in everything but money (second pass § 6.3: te_pa_note_short marks the turn short of Funds when this
+# holds and te_pa_can_press_cartel does not).
+te_pa_can_press_cartel_but_money = {
 	var:te_pa_goal ?= 1
-	te_pa_can_afford = { AMOUNT = te_pa_buyer_cost_value }
 	owner = {
 		has_variable_list = te_pa_cartels
 		any_in_list = {
@@ -205,15 +206,21 @@ te_pa_can_press_cartel = {
 	}
 }
 
+te_pa_can_press_cartel = {
+	te_pa_can_press_cartel_but_money = yes
+	te_pa_can_afford = { AMOUNT = te_pa_buyer_cost_value }
+}
+
 # Endow a foundation (§ 5.5; checked each turn after the goal's verb): it has none, its Standing is under the line
 # its Paternalism sets, it has the founding cost and a year's accrual besides, private ownership stands, and some
 # incorporated home state holds no foundation yet.
-te_pa_can_endow = {
+# te_pa_can_endow in everything but money (second pass § 6.3: te_pa_note_short marks the turn short of Funds when this
+# holds and te_pa_can_endow does not).
+te_pa_can_endow_but_money = {
 	te_pa_v_found <= 0
 	# Task 8: a retrenching firm founds nothing it would stop paying for (§ 11.1).
 	te_pa_retrenching = no
 	te_pa_v_stand < te_pa_found_stand_line
-	te_pa_v_funds >= te_pa_found_spare_value
 	owner = {
 		te_pa_private_ownership_ended = no
 		any_scope_state = {
@@ -221,6 +228,11 @@ te_pa_can_endow = {
 			NOT = { has_variable = te_pa_st_found_str }
 		}
 	}
+}
+
+te_pa_can_endow = {
+	te_pa_can_endow_but_money = yes
+	te_pa_v_funds >= te_pa_found_spare_value
 }
 
 # ---------------------------------------------------------------------------

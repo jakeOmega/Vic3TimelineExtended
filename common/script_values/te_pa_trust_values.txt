@@ -48,10 +48,8 @@ te_pa_cartel_share_ip = 0.4
 # It ends when its Market Power falls this far below the line it forms at, so a firm on the line doesn't form and end
 # a cartel at every turn (the power is read at each turn).
 te_pa_cartel_end_margin = 0.05
-# Strength at formation, and its growth a year: 15 under Freedom of Contract, 10 otherwise, up to Market Power x 100.
+# Strength at formation (second pass § 6.3: then bought with Funds, up to its ceiling, Market Power x 100).
 te_pa_cartel_start = 5
-te_pa_cartel_growth_year = 10
-te_pa_cartel_growth_free_year = 15
 # Under Regulated Utilities, outside infrastructure and utilities, it is capped here; a captured regulator raises the
 # cap toward te_pa_cartel_ru_cap_max with its strength.
 te_pa_cartel_ru_cap = 40
@@ -84,13 +82,6 @@ te_pa_cartel_end_value = {
 	subtract = te_pa_cartel_end_margin
 }
 
-# Company scope. A quarter's growth.
-te_pa_cartel_growth_quarter = {
-	value = te_pa_cartel_growth_year
-	if = { limit = { owner = { has_law = law_type:law_freedom_of_contract } } value = te_pa_cartel_growth_free_year }
-	divide = te_pa_quarters_a_year
-}
-
 # Company scope. Regulated Utilities' cap, raised by the captured regulator: 40 at none, 80 at strength 100.
 te_pa_cartel_ru_cap_now = {
 	value = te_pa_cartel_ru_cap_max
@@ -100,28 +91,38 @@ te_pa_cartel_ru_cap_now = {
 	add = te_pa_cartel_ru_cap
 }
 
-# Company scope. How strong its cartel can be: its Market Power x 100, under Regulated Utilities outside infrastructure
-# and utilities no more than the cap, never past 100.
-te_pa_cartel_cap_value = {
+# Company scope. Its ceiling (second pass § 6.3): its Market Power x 100 (te_pa_v_power, its share until its first turn
+# on that build), under Regulated Utilities outside infrastructure and utilities no more than the cap the regulator
+# raises, less pressure from rivals, 0 to 100.
+te_pa_cartel_ceiling_value = {
 	value = te_pa_v_power
 	multiply = 100
 	if = { limit = { te_pa_cartel_ru_capped = yes } max = te_pa_cartel_ru_cap_now }
+	subtract = te_pa_ceiling_rivals
 	max = 100
 	min = 0
 }
 
-# Company scope. The strength after a quarter's growth, held to the cap (a power that falls takes it down with it). A
-# chartered cartel is permanent (§ 6.5): it never falls below its starting strength, so it never ends that way.
-te_pa_cartel_after_quarter = {
-	value = te_pa_v_cartel
-	add = te_pa_cartel_growth_quarter
-	max = te_pa_cartel_cap_value
-	min = 0
-	if = {
-		limit = { has_variable = te_pa_charter }
-		min = te_pa_cartel_start
-	}
+# First guesses (§ 6.3; the working is te_pa_strength_values.txt's header): a point's base price and the base upkeep a
+# quarter, in 1836 pounds. Retrenchment never cuts its upkeep (its rents pay for it).
+te_pa_cartel_base_price = { value = te_pa_strength_base_price }
+te_pa_cartel_base_upkeep = { value = te_pa_strength_base_upkeep }
+# Paid in Funds.
+te_pa_cartel_in_conn = 0
+
+# Company scope, te_pa_st_s staged (te_pa_strength_effects.txt): the next point's price and the quarter's upkeep, in
+# pounds of the day; its loss a quarter unpaid.
+te_pa_cartel_price_value = {
+	value = te_pa_cartel_base_price
+	multiply = te_pa_point_factor
+	multiply = te_pa_world_factor_value
 }
+te_pa_cartel_upkeep_value = {
+	value = te_pa_cartel_base_upkeep
+	multiply = te_pa_upkeep_factor
+	multiply = te_pa_world_factor_value
+}
+te_pa_cartel_unpaid_quarter = { value = te_pa_cartel_unpaid_year divide = te_pa_quarters_a_year }
 
 # Company scope. The cartel modifier's multiplier: its strength over 100 (the generated modifiers hold strength 100).
 te_pa_cartel_mult_value = {
@@ -164,34 +165,42 @@ te_pa_cartel_open_value = {
 # The captured regulator (§ 6.4)
 # ---------------------------------------------------------------------------
 
-# Connections a year it costs, strength a year it grows (half again as fast under Contracted Administration or the
-# Spoils System), and decay a year unpaid.
-te_pa_reg_conn_year = 10
-te_pa_reg_growth_year = 8
-te_pa_reg_fast_mult = 1.5
+# First guesses (second pass § 6.3): strength at capture, bought then with Connections up to its ceiling, and what the
+# capture costs in Connections; unpaid, it loses te_pa_reg_decay_year a year. Its base price and upkeep are
+# te_pa_reg_base_price and te_pa_reg_base_upkeep (te_pa_strength_values.txt), in Connections, with no world factor.
+te_pa_reg_start = 2
+te_pa_reg_capture_conn = 5
 te_pa_reg_decay_year = 5
+# First guesses (§ 6.3's table): its ceiling's terms beyond the base and the posture: Contracted Administration or the
+# Spoils System, and its Connections over this.
+te_pa_ceiling_reg_admin = 20
+te_pa_ceiling_reg_conn_div = 5
+# Paid in Connections.
+te_pa_reg_in_conn = 1
 
-te_pa_reg_conn_quarter = { value = te_pa_reg_conn_year divide = te_pa_quarters_a_year }
-
-# Company scope.
-te_pa_reg_growth_quarter = {
-	value = te_pa_reg_growth_year
-	if = { limit = { owner = { te_pa_reg_fast = yes } } multiply = te_pa_reg_fast_mult }
-	divide = te_pa_quarters_a_year
-}
-te_pa_reg_after_growth = {
-	value = te_pa_v_reg
-	add = te_pa_reg_growth_quarter
+# Company scope. Its ceiling: 40, +20 Favored / -20 Restrained, +20 under Contracted Administration or the Spoils
+# System, + Connections / 5, less pressure from rivals, 0 to 100.
+te_pa_reg_ceiling_value = {
+	value = te_pa_ceiling_common
+	if = { limit = { owner = { te_pa_reg_fast = yes } } add = te_pa_ceiling_reg_admin }
+	add = { value = te_pa_v_conn divide = te_pa_ceiling_reg_conn_div }
 	max = 100
-}
-te_pa_reg_after_decay = {
-	value = te_pa_v_reg
-	subtract = { value = te_pa_reg_decay_year divide = te_pa_quarters_a_year }
 	min = 0
 }
-te_pa_conn_after_reg = {
+
+# Company scope, te_pa_st_s staged: the next point's price and the quarter's upkeep, in Connections; the loss unpaid.
+te_pa_reg_price_value = {
+	value = te_pa_reg_base_price
+	multiply = te_pa_point_factor
+}
+te_pa_reg_upkeep_value = {
+	value = te_pa_reg_base_upkeep
+	multiply = te_pa_upkeep_factor
+}
+te_pa_reg_unpaid_quarter = { value = te_pa_reg_decay_year divide = te_pa_quarters_a_year }
+te_pa_conn_after_capture = {
 	value = te_pa_v_conn
-	subtract = te_pa_reg_conn_quarter
+	subtract = te_pa_reg_capture_conn
 	min = 0
 }
 te_pa_reg_shown_value = {
@@ -369,13 +378,9 @@ te_pa_found_patern_shift = 20
 te_pa_found_cost_years = 1
 te_pa_found_cost_floor = 1000
 te_pa_found_spare_years = 1
-# Upkeep: a fifth of a year's accrual a year, at least te_pa_found_upkeep_floor pounds a quarter.
-te_pa_found_upkeep_years = 0.2
-te_pa_found_upkeep_floor = 50
-# Strength at founding, growth a year paid, decay a year unpaid; Standing a year it gives, up to its strength; the
-# taint on an exposure of its founder.
+# Strength at founding (then bought with Funds, second pass § 6.3), decay a year unpaid (and a stale one's, the state
+# pulse); Standing a year it gives, up to its strength; the taint on an exposure of its founder.
 te_pa_found_start = 5
-te_pa_found_growth_year = 5
 te_pa_found_decay_year = 5
 te_pa_found_stand_year = 2
 te_pa_found_taint = 20
@@ -400,24 +405,45 @@ te_pa_found_spare_value = {
 	multiply = te_pa_found_spare_years
 	add = te_pa_found_cost_value
 }
+
+# First guesses (second pass § 6.3; the working is te_pa_strength_values.txt's header): a point's base price and the
+# base upkeep a quarter, in 1836 pounds; paid in Funds. Its ceiling's terms beyond the base and the posture: the
+# executive's Paternalism (-1 to 1) times this, and this where its state's literacy is under the line.
+te_pa_found_base_price = { value = te_pa_strength_base_price }
+te_pa_found_base_upkeep = { value = te_pa_strength_base_upkeep }
+te_pa_found_in_conn = 0
+te_pa_ceiling_found_patern = 20
+te_pa_ceiling_found_literacy = 20
+te_pa_ceiling_found_literacy_line = 0.5
+
+# Company scope. Its ceiling: 40, +20 Favored / -20 Restrained, + Paternalism x 20, +20 where its state's literacy is
+# under half, less pressure from rivals, 0 to 100.
+te_pa_found_ceiling_value = {
+	value = te_pa_ceiling_common
+	add = { value = te_pa_v_patern multiply = te_pa_ceiling_found_patern }
+	if = {
+		limit = { var:te_pa_found_state ?= { literacy_rate < te_pa_ceiling_found_literacy_line } }
+		add = te_pa_ceiling_found_literacy
+	}
+	max = 100
+	min = 0
+}
+
+# Company scope, te_pa_st_s staged: the next point's price and the quarter's upkeep in pounds of the day; the loss
+# unpaid.
+te_pa_found_price_value = {
+	value = te_pa_found_base_price
+	multiply = te_pa_point_factor
+	multiply = te_pa_world_factor_value
+}
 te_pa_found_upkeep_value = {
-	value = te_pa_funds_year
-	multiply = te_pa_found_upkeep_years
-	divide = te_pa_quarters_a_year
-	min = te_pa_found_upkeep_floor
+	value = te_pa_found_base_upkeep
+	multiply = te_pa_upkeep_factor
+	multiply = te_pa_world_factor_value
 	# Task 8: retrenchment stops paying for it (§ 11.1, second in the order): nothing spent, so it decays unpaid.
 	if = { limit = { te_pa_retrench_cuts = { STAGE = te_pa_retrench_found } } value = 0 }
 }
-te_pa_found_after_growth = {
-	value = te_pa_v_found
-	add = { value = te_pa_found_growth_year divide = te_pa_quarters_a_year }
-	max = 100
-}
-te_pa_found_after_decay = {
-	value = te_pa_v_found
-	subtract = { value = te_pa_found_decay_year divide = te_pa_quarters_a_year }
-	min = 0
-}
+te_pa_found_unpaid_quarter = { value = te_pa_found_decay_year divide = te_pa_quarters_a_year }
 te_pa_found_after_taint = {
 	value = te_pa_v_found
 	subtract = te_pa_found_taint

@@ -132,7 +132,9 @@ te_pa_law_progress_open = {
 # one is te_pa_do_back_side's, after the goal's verb, so it is not paid for twice in a turn), the law lets it spend,
 # and it can pay. Cheaper Inputs spends only where the trade policy taxes its imported inputs (§ 8.3's "a tariff on
 # its input": the tariffs themselves are Task 5b's).
-te_pa_can_campaign = {
+# te_pa_can_campaign in everything but money (second pass § 6.3: te_pa_note_short marks the turn short of Funds when this
+# holds and te_pa_can_campaign does not).
+te_pa_can_campaign_but_money = {
 	te_pa_has_stake = yes
 	te_pa_stake_is_enacting = no
 	trigger_if = {
@@ -141,13 +143,19 @@ te_pa_can_campaign = {
 		var:te_pa_stake_sign ?= 1
 	}
 	te_pa_cm_allowed = yes
+}
+
+te_pa_can_campaign = {
+	te_pa_can_campaign_but_money = yes
 	te_pa_can_afford = { AMOUNT = te_pa_cm_cost_full_value }
 }
 
 # Back its side on the law being enacted (§ 8.2), after the goal's verb, like the foundation: a firm whose goal is A
 # Friendly Law spends on its side every turn, a cartel firm against a law that would outlaw its cartel (§ 6.4) too;
 # a firm with another goal only on a stance of weight 2, and half as much (te_pa_back_side_size).
-te_pa_can_back_side = {
+# te_pa_can_back_side in everything but money (second pass § 6.3: te_pa_note_short marks the turn short of Funds when this
+# holds and te_pa_can_back_side does not).
+te_pa_can_back_side_but_money = {
 	owner = {
 		enacting_any_law = yes
 		has_variable = te_pa_side_law
@@ -166,6 +174,10 @@ te_pa_can_back_side = {
 		}
 	}
 	te_pa_cm_allowed = yes
+}
+
+te_pa_can_back_side = {
+	te_pa_can_back_side_but_money = yes
 	te_pa_can_afford = { AMOUNT = te_pa_cm_cost_side_value }
 }
 
@@ -240,18 +252,24 @@ te_pa_has_secret = {
 # Found a press (§ 8.5), an opportunistic verb after the goal's (and the trust's defence in the cartel firm's lists,
 # § 6.4): it holds none, the speech law allows one, it has the founding cost and a year's accrual besides, it has a
 # secret holding to hide or a law at stake, and five years have passed since a press of its was closed.
-te_pa_can_found_press = {
+# te_pa_can_found_press in everything but money (second pass § 6.3: te_pa_note_short marks the turn short of Funds when this
+# holds and te_pa_can_found_press does not).
+te_pa_can_found_press_but_money = {
 	te_pa_v_press <= 0
 	# Task 8: a retrenching firm founds nothing it would stop paying for (§ 11.1).
 	te_pa_retrenching = no
 	te_pa_press_allowed = yes
 	owner = { te_pa_private_ownership_ended = no }
-	te_pa_v_funds >= te_pa_press_spare_value
 	OR = {
 		te_pa_has_secret = yes
 		te_pa_has_stake = yes
 	}
 	te_pa_wait_over = { VAR = te_pa_press_again }
+}
+
+te_pa_can_found_press = {
+	te_pa_can_found_press_but_money = yes
+	te_pa_v_funds >= te_pa_press_spare_value
 }
 
 # The government may close its press (§ 8.7): under Censorship (a speech law that allows it), or once it has won a

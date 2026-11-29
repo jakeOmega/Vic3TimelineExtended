@@ -166,6 +166,9 @@ te_pa_funds_after_relief = {
 te_pa_rl_cap_raise_value = {
 	value = 0
 	if = { limit = { has_variable = te_pa_rl_cap_raise } value = var:te_pa_rl_cap_raise }
+	# Second pass § 6.3: the accrual runs first in the quarter's walk, before the relief quarter turns what was credited
+	# since (a panic's payment, te_pa_relief_prepay) into the raise, so that sum is held above the cap too.
+	if = { limit = { has_variable = te_pa_rl_cap_due } add = var:te_pa_rl_cap_due }
 	min = 0
 }
 

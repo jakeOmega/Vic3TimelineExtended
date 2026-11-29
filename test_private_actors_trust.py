@@ -282,8 +282,9 @@ class SpendTest(unittest.TestCase):
 
     def test_every_spend_passes_a_named_value(self):
         for path in sorted((ROOT / "common").rglob("te_pa_*.txt")):
-            for m in re.finditer(r"te_pa_spend_funds = \{ AMOUNT = (\S+) \}", path.read_text(encoding="utf-8-sig")):
-                self.assertRegex(m.group(1), r"^te_pa_\w+_value$", path.name)
+            for m in re.finditer(r"te_pa_spend_funds = \{ AMOUNT = (\S+) USE = \w+ \}", path.read_text(encoding="utf-8-sig")):
+                # a holding's value by its token, or the strength step's staged sum (te_pa_strength_effects.txt)
+                self.assertRegex(m.group(1), r"^te_pa_(\w|\$H\$)+_value$|^te_pa_v_st_amt$", path.name)
 
 
 class DispatchTest(unittest.TestCase):
@@ -324,6 +325,8 @@ class DispatchTest(unittest.TestCase):
         for name in ("te_pa_act_inputs", "te_pa_act_market", "te_pa_act_dominance", "te_pa_act_law", "te_pa_act_tech",
                      "te_pa_act_labor", "te_pa_act_survival", "te_pa_act_abroad"):
             for key, value in items(self.effects[name][1]):
+                if key == "te_pa_note_short":
+                    continue  # second pass § 6.3: a paid move's shortage of Funds, noted before the list
                 self.assertIn(key, ("if", "else_if"))
                 branch = dict(items(value))
                 limit = [k for k, _ in items(branch["limit"])]

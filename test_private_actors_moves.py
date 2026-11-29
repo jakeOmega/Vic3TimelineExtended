@@ -357,7 +357,7 @@ class StateActionsTest(unittest.TestCase):
     def test_the_levy_moves_money_once(self):
         levy = block(ACTIONS_EFFECTS, "te_pa_levy_quarter")
         take, spend, pay = (levy.index("te_pa_levy_take value = te_pa_levy_take_value"),
-                            levy.index("te_pa_spend_funds = { AMOUNT = te_pa_levy_quarter_value }"),
+                            levy.index("te_pa_spend_funds = { AMOUNT = te_pa_levy_quarter_value USE = other }"),
                             levy.index("add_treasury = var:te_pa_levy_take"))
         self.assertLess(take, spend)
         self.assertLess(spend, pay)

@@ -68,6 +68,10 @@ te_pa_workforce_turn = {
 # enacted that it is against; welfare, or strikebreaking (te_pa_can_welfare gives way to strikebreaking for a
 # market-liberal or authoritarian executive, § 5.3); else campaign money on its law at stake.
 te_pa_act_labor = {
+	# Second pass § 6.3: its paid moves open to it but for money mark the turn short of Funds (te_pa_strength_rollover).
+	te_pa_note_short = { VERB = welfare }
+	te_pa_note_short = { VERB = strikebreak }
+	te_pa_note_short = { VERB = campaign }
 	if = {
 		limit = { te_pa_can_declare_law = yes }
 		te_pa_do_declare_law = yes
@@ -96,7 +100,7 @@ te_pa_act_labor = {
 
 # Company scope, the turn. Pays for its workers' welfare (verb 60), then its yield (te_pa_welfare_paid).
 te_pa_do_welfare = {
-	te_pa_spend_funds = { AMOUNT = te_pa_welfare_cost_value }
+	te_pa_spend_funds = { AMOUNT = te_pa_welfare_cost_value USE = labor }
 	if = {
 		limit = { var:te_pa_spent ?= 1 }
 		save_scope_as = te_pa_l_actor
@@ -140,7 +144,7 @@ te_pa_welfare_paid = {
 # there, the place narrows the author as a secret cartel's price narrows it to its sector, and the ledger still names
 # no one.
 te_pa_do_strikebreak = {
-	te_pa_spend_funds = { AMOUNT = te_pa_sb_cost_value }
+	te_pa_spend_funds = { AMOUNT = te_pa_sb_cost_value USE = labor }
 	if = {
 		limit = { var:te_pa_spent ?= 1 }
 		set_variable = { name = te_pa_stand value = te_pa_stand_after_sb }
@@ -394,9 +398,9 @@ te_pa_town_make_mild = {
 }
 
 # Company scope, the quarter (te_pa_workforce_firm_quarter; scope:te_pa_home its country). It ends when its state has
-# left the country, or, harsh, under Factory Councils (68); otherwise upkeep through te_pa_spend_funds: paid, it grows
-# 5 a year; unpaid, it decays 5 a year; either way held to its cap (40 for a harsh town under Worker Protections or
-# Right to Associate). A harsh one counts the quarter it stood (Labor Peace's rise). At 0 it ends; else a quarter's
+# left the country, or, harsh, under Factory Councils (68); otherwise the strength step (second pass § 6.3: its
+# ceiling, 40 for a harsh town under Worker Protections or Right to Associate, its upkeep through te_pa_spend_funds,
+# unpaid a decay of 5 a year, above its ceiling a wear of 5 a year; its points are bought later in the quarter). A harsh one counts the quarter it stood (Labor Peace's rise). At 0 it ends; else a quarter's
 # Connection (1 a year at 100, either kind) and its state written for the state pulse.
 te_pa_town_quarter = {
 	if = {
@@ -420,14 +424,7 @@ te_pa_town_quarter = {
 			te_pa_town_end = { VERB = 68 }
 		}
 		else = {
-			te_pa_spend_funds = { AMOUNT = te_pa_town_upkeep_value }
-			if = {
-				limit = { var:te_pa_spent ?= 1 }
-				set_variable = { name = te_pa_town value = te_pa_town_after_growth }
-			}
-			else = {
-				set_variable = { name = te_pa_town value = te_pa_town_after_decay }
-			}
+			te_pa_strength_step = { H = town }
 			if = {
 				limit = { var:te_pa_town_harsh ?= 1 }
 				set_variable = { name = te_pa_town_harsh_q value = te_pa_town_harsh_q_next }
@@ -481,6 +478,7 @@ te_pa_town_end = {
 	save_scope_as = te_pa_l_actor
 	scope:te_pa_home = { te_pa_ledger_add = { VERB = $VERB$ KNOWN = 1 } }
 	te_pa_town_drop = yes
+	te_pa_strength_drop = { H = town }
 }
 
 # Company scope. The town's record goes.
@@ -690,7 +688,7 @@ te_pa_arb_pay = {
 	if = {
 		limit = { has_variable = te_pa_arb_due }
 		remove_variable = te_pa_arb_due
-		te_pa_spend_funds = { AMOUNT = te_pa_arb_cost_value }
+		te_pa_spend_funds = { AMOUNT = te_pa_arb_cost_value USE = labor }
 		if = {
 			limit = { var:te_pa_spent ?= 1 }
 			save_scope_as = te_pa_l_actor

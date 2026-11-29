@@ -343,7 +343,7 @@ class DefianceTest(unittest.TestCase):
 class CampaignAbroadTest(unittest.TestCase):
     def test_it_spends_only_through_the_one_spender(self):
         body = block(EFFECTS, "te_pa_do_cm_abroad")
-        self.assertIn("te_pa_spend_funds = { AMOUNT = te_pa_pr_cm_cost_value }", body)
+        self.assertIn("te_pa_spend_funds = { AMOUNT = te_pa_pr_cm_cost_value USE = camp }", body)
         keys = {k for _n, (_op, b) in parse(EFFECTS).items() for k, _ in walk(b)}
         self.assertNotIn("te_pa_campaign_spend", keys)
         # the one write of te_pa_funds in this file is Compensate's credit (SpendTest's allowed list)
@@ -365,7 +365,7 @@ class CampaignAbroadTest(unittest.TestCase):
 
     def test_it_needs_boldness_30_and_a_state_that_stood_aside_or_was_not_asked(self):
         self.assertEqual(parse(VALUES)["te_pa_pr_cm_bold"][1], "30")
-        self.assertIn("te_pa_ladder_bold_value >= te_pa_pr_cm_bold", block(TRIGGERS, "te_pa_can_cm_abroad"))
+        self.assertIn("te_pa_ladder_bold_value >= te_pa_pr_cm_bold", block(TRIGGERS, "te_pa_can_cm_abroad_but_money"))
         ok = block(TRIGGERS, "te_pa_pr_cm_slot_ok")
         self.assertIn("NOT = { var:te_pa_c$N$_answer ?= 1 }", ok)
         self.assertIn("NOT = { var:te_pa_c$N$_answer ?= -1 }", ok)

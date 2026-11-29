@@ -140,7 +140,8 @@ class RetrenchmentTest(unittest.TestCase):
     def test_a_retrenching_firm_founds_no_holding_it_would_not_pay_for(self):
         triggers = te_pa("common/scripted_triggers")
         for name in ("te_pa_can_endow", "te_pa_can_found_press"):
-            self.assertIn(("te_pa_retrenching", "no"), list(items(triggers[name][1])), name)
+            # second pass § 6.3: the conditions but money sit in the trigger's twin
+            self.assertIn(("te_pa_retrenching", "no"), list(items(triggers[f"{name}_but_money"][1])), name)
 
     def test_the_flag_goes_with_the_teardown_and_the_clear(self):
         for name in ("te_pa_relief_teardown", "te_pa_relief_clear"):
@@ -330,8 +331,14 @@ class LineTest(unittest.TestCase):
                         quarter.index("set_variable = { name = te_pa_rl_cap_raise value = var:te_pa_rl_cap_due }"))
         # the panic's payment goes through the same credit, so its quarter's accrual holds it too
         self.assertIn("te_pa_relief_credit = yes", block(RELIEF_EFFECTS, "te_pa_relief_prepay"))
+        # Second pass § 6.3: the accrual runs first in the walk (income before the holdings' buying), so the raise a
+        # quarter's credit sets is read at the next quarter's accrual, before that quarter's relief drops it.
         walk_ = block(CORE_EFFECTS, "te_pa_quarter")
-        self.assertLess(walk_.index("te_pa_relief_firm_quarter = yes"), walk_.index("te_pa_accrue = yes"))
+        self.assertLess(walk_.index("te_pa_accrue = yes"), walk_.index("te_pa_relief_firm_quarter = yes"))
+        self.assertEqual(walk_.count("te_pa_accrue = yes"), 1)
+        # and what was credited since the last relief quarter (a panic's payment) is held above the cap as well
+        self.assertIn("add = var:te_pa_rl_cap_due", block("common/script_values/te_pa_relief_values.txt",
+                                                           "te_pa_rl_cap_raise_value"))
         clear = block(RELIEF_EFFECTS, "te_pa_relief_clear")
         for var in ("te_pa_rl_cap_due", "te_pa_rl_cap_raise"):
             self.assertIn(f"te_pa_drop = {{ VAR = {var} }}", clear)

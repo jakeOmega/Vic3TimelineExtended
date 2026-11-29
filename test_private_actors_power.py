@@ -451,7 +451,7 @@ class ReadersTest(unittest.TestCase):
 
     def test_share_no_longer_decides_power(self):
         defs = definitions()
-        for name in ("te_pa_p_dominance_value", "te_pa_cartel_cap_value", "te_pa_sa_ai_target",
+        for name in ("te_pa_p_dominance_value", "te_pa_cartel_ceiling_value", "te_pa_sa_ai_target",
                      "te_pa_ld_strength_value", "te_pa_can_form_cartel", "te_pa_can_expand"):
             with self.subTest(reader=name):
                 self.assert_power(name, defs[name])

@@ -130,9 +130,10 @@ te_pa_pr_can_nat_petition = {
 
 # Campaign money abroad (§ 8.6), after the bribe in Security of Its Assets Abroad's list: Boldness 30 (the ladder's
 # figure), funds for it, and its most troubled concession one that may take it.
-te_pa_can_cm_abroad = {
+# te_pa_can_cm_abroad in everything but money (second pass § 6.3: te_pa_note_short marks the turn short of Funds when this
+# holds and te_pa_can_cm_abroad does not).
+te_pa_can_cm_abroad_but_money = {
 	te_pa_cn_answerable = yes
-	te_pa_v_funds >= te_pa_pr_cm_cost_value
 	te_pa_ladder_bold_value >= te_pa_pr_cm_bold
 	OR = {
 		AND = {
@@ -144,6 +145,11 @@ te_pa_can_cm_abroad = {
 			var:te_pa_cn_worst ?= { te_pa_pr_cm_slot_ok = { N = 2 } }
 		}
 	}
+}
+
+te_pa_can_cm_abroad = {
+	te_pa_can_cm_abroad_but_money = yes
+	te_pa_v_funds >= te_pa_pr_cm_cost_value
 }
 
 # Company scope. Its Boldness at its last Forbid (te_pa_ld_bold) reaches LINE.
