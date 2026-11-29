@@ -794,6 +794,56 @@ class SelfCheckTest(unittest.TestCase):
         playtest = (ROOT / PLAYTEST).read_text(encoding="utf-8")
         self.assertIn("| `rights_treaty`", playtest)
 
+    def test_rights_treaty_says_nothing_of_a_degenerate_case_and_re_arms(self):
+        """The home gone, or at the later read the host gone, the two at war or one the other's subject: no verdict,
+        and the check waits for the next treaty (armed no longer, never done). Read at once too, so a treaty in force
+        at its making is OK whatever ends it within the month."""
+        effects = text(RIGHTS_EFFECTS)
+        parsed = parse(RIGHTS_EFFECTS)
+        arm = block(effects, "te_pa_debug_rt_arm")
+        self.assertLess(arm.index("set_global_variable = { name = te_pa_sc_rt_month"),
+                        arm.index("scope:te_pa_home = { te_pa_debug_rt_read = yes }"))
+        disarm = block(effects, "te_pa_debug_rt_disarm")
+        for name in ("armed", "host", "home", "month"):
+            self.assertIn(f"remove_global_variable = te_pa_sc_rt_{name}", disarm)
+        self.assertNotIn("te_pa_sc_rt_done", disarm)
+        done = block(effects, "te_pa_debug_rt_done")
+        self.assertIn("set_global_variable = { name = te_pa_sc_rt_done value = 1 }", done)
+        self.assertIn("te_pa_debug_rt_disarm = yes", done)
+        armed = chain(get(parsed["te_pa_debug_rt_read"][1], "if"))
+        self.assertEqual(len(armed), 2, "the home gone, else the home's own read")
+        gone, home = armed
+
+        def does(body):
+            return [k for k, _o, _v in items(body) if k != "limit"]
+        self.assertEqual(gone[0], {"NOT": ("=", {"global_var:te_pa_sc_rt_home": ("?=", {"is_country_alive": ("=", "yes")})})})
+        self.assertEqual(does(gone[1]), ["te_pa_debug_rt_disarm"])
+        self.assertEqual(home[0], {"global_var:te_pa_sc_rt_home": ("?=", "this")})
+        verdicts = chain(home[1])
+        self.assertEqual(len(verdicts), 2, "OK whenever the article is there, else the later read")
+        ok, later = verdicts
+        self.assertIn("te_pa_debug_rt_done", does(ok[1]))
+        self.assertIn("TE_SELF_CHECK OK rights_treaty", str(ok[1]))
+        self.assertEqual(later[0], {"te_pa_sc_rt_since": (">=", "te_pa_sc_rt_months")})
+        degenerate, broken = get(later[1], "if"), get(later[1], "else")
+        cases = flat_text(get(get(degenerate, "limit"), "OR"))
+        for case in ("NOT = { exists = scope:te_pa_sc_rt_host_now }",
+                     "scope:te_pa_sc_rt_host_now = { is_country_alive = no }",
+                     "has_war_with = scope:te_pa_sc_rt_host_now", "is_subject_of = scope:te_pa_sc_rt_host_now",
+                     "scope:te_pa_sc_rt_host_now = { is_subject_of = scope:te_pa_sc_rt_home_now }"):
+            self.assertIn(case, cases)
+        self.assertEqual(does(degenerate), ["te_pa_debug_rt_disarm"])
+        self.assertIn("te_pa_debug_rt_done", does(broken))
+        self.assertIn("TE_SELF_CHECK BROKEN rights_treaty", str(broken))
+
+
+def flat_text(node) -> str:
+    """A parsed block as one line of script, its children in parse order."""
+    out = []
+    for k, o, v in items(node):
+        out.append(f"{k} {o} {{ {flat_text(v)} }}" if isinstance(v, (dict, list)) else f"{k} {o} {v}")
+    return " ".join(out)
+
 
 class WalkTest(unittest.TestCase):
     """R4: an effect a tooltip walks reads back nothing it staged in the same walk. Grant once read a basis it staged,

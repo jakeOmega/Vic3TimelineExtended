@@ -664,6 +664,31 @@ class SelfCheckTest(unittest.TestCase):
         self.assertIn("te_pa_cn_priv_debug_seen = yes", block(effects, "te_pa_cn_pay_write"))
         self.assertRegex(text(PLAYTEST), r"\| `cn_privilege_cost`")
 
+    def test_the_line_says_when_it_tested_no_owned_levels(self):
+        # OK means the budget line alone; its word levels_read says whether fact 5 was tested at all: yes with owned
+        # above 0, untested at 0, after which the first slot to read owned levels logs a TE_PA_INFO line
+        effects = text(EFFECTS)
+        body = parse(EFFECTS)["te_pa_cn_priv_debug_read"][1]
+        branches = [(k, v) for k, _o, v in items(get(get(get(body, "if"), "else_if"), "else"))
+                    if k in ("if", "else_if", "else") and "cn_privilege_cost" in str(v)]
+        self.assertEqual([k for k, _v in branches], ["if", "else_if", "else"])
+        (_, yes), (_, untested), (_, broken) = branches
+        line = "global_var:te_pa_sc_cnp_after"
+        self.assertEqual(get(yes, "limit"), {line: (">=", "te_pa_cn_priv_check_line"),
+                                             "global_var:te_pa_sc_cnp_owned": (">", "0")})
+        self.assertEqual(get(untested, "limit"), {line: (">=", "te_pa_cn_priv_check_line")})
+        self.assertIn("TE_SELF_CHECK OK cn_privilege_cost levels_read=yes ", get(yes, "debug_log"))
+        self.assertIn("TE_SELF_CHECK OK cn_privilege_cost levels_read=untested ", get(untested, "debug_log"))
+        self.assertIn("TE_SELF_CHECK BROKEN cn_privilege_cost ", get(broken, "debug_log"))
+        self.assertEqual(get(untested, "set_global_variable"), {"name": ("=", "te_pa_sc_cnp_lv_wait"), "value": ("=", "1")})
+        seen = block(effects, "te_pa_cn_priv_debug_seen")
+        info = seen[:seen.index("TE_PA_INFO cn_privilege_cost_levels")]
+        for needed in ("has_global_variable = te_pa_sc_cnp_lv_wait", "var:te_pa_cn_lv_now > 0",
+                       "remove_global_variable = te_pa_sc_cnp_lv_wait"):
+            self.assertIn(needed, info)
+        self.assertIn("levels_read=untested", text(PLAYTEST))
+        self.assertIn("TE_PA_INFO cn_privilege_cost_levels", text(PLAYTEST))
+
 
 if __name__ == "__main__":
     unittest.main()

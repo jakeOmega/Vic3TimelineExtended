@@ -430,13 +430,18 @@ te_pa_rights_clear = {
 # The self-check (CLAUDE.md, "In-game checks"; docs/testing/private-actors-playtest.md's Self-checks)
 # ---------------------------------------------------------------------------
 
-# rights_treaty (spec § 7 fact 2). Armed at the first treaty an AI government signs for a pledge, once its
-# can_create_treaty passed (company scope, te_pa_rights_ai_treaty: the host, the home and the month); read at the
-# home's monthly pulse te_pa_sc_rt_months later: OK when the host holds a foreign_investment_rights article with the
-# home (source the host, target the home, te_pa_cn_rights's form), so create_treaty from a pulse makes the treaty in
-# force without the host's acceptance; BROKEN when it holds none (not made, made as a draft, or left for the host to
-# accept). Fallback (the design's): an AI's Grant weighed only where the home outranks the host, and the right held in
-# script as a state variable read as a seventh basis licensing a concession only.
+# rights_treaty (spec § 7 fact 2). Armed at the first treaty an AI government signs for a pledge, once its guard
+# passed (company scope, te_pa_rights_ai_treaty: the host, the home and the month), and read at once at the home: OK
+# when the host holds a foreign_investment_rights article with the home (source the host, target the home,
+# te_pa_cn_rights's form), so create_treaty from a pulse makes the treaty in force without the host's acceptance. Not
+# there at once (the engine may make it later in the day), it is read again at the home's monthly pulse
+# te_pa_sc_rt_months later: OK as above; BROKEN when it holds none (not made, made as a draft, or left for the host to
+# accept). Degenerate cases say nothing, so the check disarms and re-arms at the next such treaty: the home gone (no
+# pulse of its would read it: any country's pulse disarms it), and, at the later read, the host gone (annexed), the
+# two at war, or one now the other's subject, any of which can end the article within the month. An article ended
+# otherwise in its first month (the host breaking a five-year treaty at once) can still read BROKEN. Fallback (the
+# design's): an AI's Grant weighed only where the home outranks the host, and the right held in script as a state
+# variable read as a seventh basis licensing a concession only.
 te_pa_debug_rt_arm = {
 	if = {
 		limit = {
@@ -447,54 +452,75 @@ te_pa_debug_rt_arm = {
 		set_global_variable = { name = te_pa_sc_rt_host value = scope:te_pa_rp_host_now }
 		set_global_variable = { name = te_pa_sc_rt_home value = scope:te_pa_home }
 		set_global_variable = { name = te_pa_sc_rt_month value = te_history_month_index }
+		# Read at once: a treaty in force the moment it is made is the fact, and nothing that ends it later hides it.
+		scope:te_pa_home = { te_pa_debug_rt_read = yes }
 	}
 }
 
-# Country scope, the home's monthly pulse (te_pa_rights_monthly): see above.
+# Country scope: every country's monthly pulse (te_pa_rights_monthly), and the home's at the arming. See above.
 te_pa_debug_rt_read = {
 	if = {
-		limit = {
-			has_global_variable = te_pa_sc_rt_armed
-			global_var:te_pa_sc_rt_home ?= this
-			te_pa_sc_rt_since >= te_pa_sc_rt_months
-		}
-		save_scope_as = te_pa_sc_rt_home_now
-		clear_saved_scope = te_pa_sc_rt_host_now
-		global_var:te_pa_sc_rt_host ?= { save_scope_as = te_pa_sc_rt_host_now }
-		set_global_variable = { name = te_pa_sc_rt_article value = 0 }
+		limit = { has_global_variable = te_pa_sc_rt_armed }
 		if = {
-			limit = {
-				exists = scope:te_pa_sc_rt_host_now
-				scope:te_pa_sc_rt_host_now = {
-					any_scope_treaty = {
-						any_scope_article = {
-							has_type = foreign_investment_rights
-							source_country = scope:te_pa_sc_rt_host_now
-							target_country = scope:te_pa_sc_rt_home_now
+			limit = { NOT = { global_var:te_pa_sc_rt_home ?= { is_country_alive = yes } } }
+			te_pa_debug_rt_disarm = yes
+		}
+		else_if = {
+			limit = { global_var:te_pa_sc_rt_home ?= this }
+			save_scope_as = te_pa_sc_rt_home_now
+			clear_saved_scope = te_pa_sc_rt_host_now
+			global_var:te_pa_sc_rt_host ?= { save_scope_as = te_pa_sc_rt_host_now }
+			if = {
+				limit = {
+					exists = scope:te_pa_sc_rt_host_now
+					scope:te_pa_sc_rt_host_now = {
+						any_scope_treaty = {
+							any_scope_article = {
+								has_type = foreign_investment_rights
+								source_country = scope:te_pa_sc_rt_host_now
+								target_country = scope:te_pa_sc_rt_home_now
+							}
 						}
 					}
 				}
+				debug_log = "TE_SELF_CHECK OK rights_treaty article=1 host=[SCOPE.sCountry('te_pa_sc_rt_host_now').GetNameNoFormatting] home=[SCOPE.sCountry('te_pa_sc_rt_home_now').GetNameNoFormatting] months=[THIS.ScriptValue('te_pa_sc_rt_since')|0] (after an AI government signed investment rights for a firm's pledge, the host holds the foreign_investment_rights article with the home: create_treaty from a pulse makes the treaty in force without the host's acceptance; months=0 read at once) date=[TimeKeeper.GetCurrentDate.GetString]"
+				te_pa_debug_rt_done = yes
 			}
-			set_global_variable = { name = te_pa_sc_rt_article value = 1 }
+			else_if = {
+				limit = { te_pa_sc_rt_since >= te_pa_sc_rt_months }
+				if = {
+					limit = {
+						OR = {
+							NOT = { exists = scope:te_pa_sc_rt_host_now }
+							scope:te_pa_sc_rt_host_now = { is_country_alive = no }
+							has_war_with = scope:te_pa_sc_rt_host_now
+							is_subject_of = scope:te_pa_sc_rt_host_now
+							scope:te_pa_sc_rt_host_now = { is_subject_of = scope:te_pa_sc_rt_home_now }
+						}
+					}
+					te_pa_debug_rt_disarm = yes
+				}
+				else = {
+					debug_log = "TE_SELF_CHECK BROKEN rights_treaty article=0 host=[SCOPE.sCountry('te_pa_sc_rt_host_now').GetNameNoFormatting] home=[SCOPE.sCountry('te_pa_sc_rt_home_now').GetNameNoFormatting] (neither at once nor a month after an AI government's create_treaty for a firm's pledge passed its guard does the host hold a foreign_investment_rights article with the home, the two still at peace, neither the other's subject: the treaty was not made, was made as a draft, or waits on the host. Fallback: an AI's Grant weighed only where the home outranks the host, and the right held in script as a state variable read as a seventh basis; docs/testing/private-actors-playtest.md) date=[TimeKeeper.GetCurrentDate.GetString]"
+					te_pa_debug_rt_done = yes
+				}
+			}
 		}
-		if = {
-			limit = { global_var:te_pa_sc_rt_article ?= 1 }
-			debug_log = "TE_SELF_CHECK OK rights_treaty article=1 host=[SCOPE.sCountry('te_pa_sc_rt_host_now').GetNameNoFormatting] home=[SCOPE.sCountry('te_pa_sc_rt_home_now').GetNameNoFormatting] (a month after an AI government signed investment rights for a firm's pledge, the host holds the foreign_investment_rights article with the home: create_treaty from a pulse makes the treaty in force without the host's acceptance) date=[TimeKeeper.GetCurrentDate.GetString]"
-		}
-		else = {
-			debug_log = "TE_SELF_CHECK BROKEN rights_treaty article=0 host=[SCOPE.sCountry('te_pa_sc_rt_host_now').GetNameNoFormatting] home=[SCOPE.sCountry('te_pa_sc_rt_home_now').GetNameNoFormatting] (a month after an AI government's create_treaty for a firm's pledge passed can_create_treaty, the host holds no foreign_investment_rights article with the home: the treaty was not made, was made as a draft, or waits on the host. Fallback: an AI's Grant weighed only where the home outranks the host, and the right held in script as a state variable read as a seventh basis; docs/testing/private-actors-playtest.md) date=[TimeKeeper.GetCurrentDate.GetString]"
-		}
-		te_pa_debug_rt_done = yes
 	}
 }
 
+# Its verdict logged: done for the game.
 te_pa_debug_rt_done = {
 	set_global_variable = { name = te_pa_sc_rt_done value = 1 }
-	remove_global_variable = te_pa_sc_rt_armed
-	remove_global_variable = te_pa_sc_rt_host
-	remove_global_variable = te_pa_sc_rt_home
-	remove_global_variable = te_pa_sc_rt_month
-	remove_global_variable = te_pa_sc_rt_article
+	te_pa_debug_rt_disarm = yes
+}
+
+# Armed no longer (a verdict, or a degenerate case that waits for the next treaty).
+te_pa_debug_rt_disarm = {
+	if = { limit = { has_global_variable = te_pa_sc_rt_armed } remove_global_variable = te_pa_sc_rt_armed }
+	if = { limit = { has_global_variable = te_pa_sc_rt_host } remove_global_variable = te_pa_sc_rt_host }
+	if = { limit = { has_global_variable = te_pa_sc_rt_home } remove_global_variable = te_pa_sc_rt_home }
+	if = { limit = { has_global_variable = te_pa_sc_rt_month } remove_global_variable = te_pa_sc_rt_month }
 }
 
 # cc_names_firm (plan facts 3 and 4; the Concessions track, Task C6; run from te_pa_rights_monthly, P25, so line B stays

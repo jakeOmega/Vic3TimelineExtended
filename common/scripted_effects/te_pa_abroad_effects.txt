@@ -2622,7 +2622,10 @@ te_pa_debug_inv_done = {
 # the mirror before. Read at that host's next month (te_pa_ex_monthly): OK when the mirror rose by 99% of the cost or
 # more. It logs too what pay_write saw of the owned levels the multiple reads (plan fact 5: whether
 # "levels_owned_by_country(scope:te_pa_home)" reads as a value): of = the slots under a basis for real investment
-# priced so far, owned = those with any levels, levels = the levels summed.
+# priced so far, owned = those with any levels, levels = the levels summed. The line's word levels_read says which:
+# yes when owned is above 0, untested when it is 0 (no slot read any owned level, which tests nothing of fact 5; OK
+# still means the budget line alone). After untested, the first slot that reads owned levels logs a TE_PA_INFO
+# cn_privilege_cost_levels line (te_pa_cn_priv_debug_seen), so the play-test row knows to look for it.
 te_pa_cn_priv_debug_arm = {
 	if = {
 		limit = {
@@ -2640,8 +2643,18 @@ te_pa_cn_priv_debug_arm = {
 }
 
 # State scope, te_pa_cn_pay_write, the levels staged (te_pa_cn_lv_now, set only under codes 1-3). The owned-levels
-# count the check logs, gathered until it has read.
+# count the check logs, gathered until it has read; after a verdict of levels_read=untested, the first slot that reads
+# owned levels logs them once (fact 5's answer).
 te_pa_cn_priv_debug_seen = {
+	if = {
+		limit = {
+			has_global_variable = te_pa_sc_cnp_lv_wait
+			has_variable = te_pa_cn_lv_now
+			var:te_pa_cn_lv_now > 0
+		}
+		remove_global_variable = te_pa_sc_cnp_lv_wait
+		debug_log = "TE_PA_INFO cn_privilege_cost_levels owned=1 levels=[THIS.Var('te_pa_cn_lv_now').GetValue|0] state=[THIS.GetState.GetNameNoFormatting] (after the cn_privilege_cost line said levels_read=untested, a slot under a basis for real investment read its home's owned levels as above 0: levels_owned_by_country(scope:te_pa_home) reads as a value, plan fact 5) date=[TimeKeeper.GetCurrentDate.GetString]"
+	}
 	if = {
 		limit = {
 			NOT = { has_global_variable = te_pa_sc_cnp_done }
@@ -2693,8 +2706,16 @@ te_pa_cn_priv_debug_read = {
 					set_global_variable = { name = te_pa_sc_cnp_levels value = 0 }
 				}
 				if = {
+					limit = {
+						global_var:te_pa_sc_cnp_after >= te_pa_cn_priv_check_line
+						global_var:te_pa_sc_cnp_owned > 0
+					}
+					debug_log = "TE_SELF_CHECK OK cn_privilege_cost levels_read=yes want=[GetGlobalVariable('te_pa_sc_cnp_want').GetValue|1] before=[GetGlobalVariable('te_pa_sc_cnp_before').GetValue|1] after=[GetGlobalVariable('te_pa_sc_cnp_after').GetValue|1] owned=[GetGlobalVariable('te_pa_sc_cnp_owned').GetValue|0] of=[GetGlobalVariable('te_pa_sc_cnp_of').GetValue|0] levels=[GetGlobalVariable('te_pa_sc_cnp_levels').GetValue|0] country=[THIS.GetCountry.GetTagName] (Concession Privileges' country_expenses_add = 1 at the multiplier var:te_pa_cn_priv_wk reaches the host's budget and its Breakdown mirror; owned above 0 says levels_owned_by_country(scope:te_pa_home) reads as a value) date=[TimeKeeper.GetCurrentDate.GetString]"
+				}
+				else_if = {
 					limit = { global_var:te_pa_sc_cnp_after >= te_pa_cn_priv_check_line }
-					debug_log = "TE_SELF_CHECK OK cn_privilege_cost want=[GetGlobalVariable('te_pa_sc_cnp_want').GetValue|1] before=[GetGlobalVariable('te_pa_sc_cnp_before').GetValue|1] after=[GetGlobalVariable('te_pa_sc_cnp_after').GetValue|1] owned=[GetGlobalVariable('te_pa_sc_cnp_owned').GetValue|0] of=[GetGlobalVariable('te_pa_sc_cnp_of').GetValue|0] levels=[GetGlobalVariable('te_pa_sc_cnp_levels').GetValue|0] country=[THIS.GetCountry.GetTagName] (Concession Privileges' country_expenses_add = 1 at the multiplier var:te_pa_cn_priv_wk reaches the host's budget and its Breakdown mirror; owned above 0 says levels_owned_by_country(scope:te_pa_home) reads as a value) date=[TimeKeeper.GetCurrentDate.GetString]"
+					debug_log = "TE_SELF_CHECK OK cn_privilege_cost levels_read=untested want=[GetGlobalVariable('te_pa_sc_cnp_want').GetValue|1] before=[GetGlobalVariable('te_pa_sc_cnp_before').GetValue|1] after=[GetGlobalVariable('te_pa_sc_cnp_after').GetValue|1] owned=0 of=[GetGlobalVariable('te_pa_sc_cnp_of').GetValue|0] levels=[GetGlobalVariable('te_pa_sc_cnp_levels').GetValue|0] country=[THIS.GetCountry.GetTagName] (Concession Privileges' country_expenses_add = 1 at the multiplier var:te_pa_cn_priv_wk reaches the host's budget and its Breakdown mirror. No slot read any owned level, so this tests nothing of levels_owned_by_country(scope:te_pa_home): a TE_PA_INFO cn_privilege_cost_levels line follows when a slot first does) date=[TimeKeeper.GetCurrentDate.GetString]"
+					set_global_variable = { name = te_pa_sc_cnp_lv_wait value = 1 }
 				}
 				else = {
 					debug_log = "TE_SELF_CHECK BROKEN cn_privilege_cost want=[GetGlobalVariable('te_pa_sc_cnp_want').GetValue|1] before=[GetGlobalVariable('te_pa_sc_cnp_before').GetValue|1] after=[GetGlobalVariable('te_pa_sc_cnp_after').GetValue|1] owned=[GetGlobalVariable('te_pa_sc_cnp_owned').GetValue|0] of=[GetGlobalVariable('te_pa_sc_cnp_of').GetValue|0] levels=[GetGlobalVariable('te_pa_sc_cnp_levels').GetValue|0] country=[THIS.GetCountry.GetTagName] (after-before below want: the multiplier var:te_pa_cn_priv_wk didn't resolve against the host, or modifier: doesn't read the mirror; another Energy and Industry program ending the same month moves the sum too. Fallback: the cost charged to the treasury once a month outside the weekly budget, with an OUTSIDE_THE_BUDGET line in the Breakdown) date=[TimeKeeper.GetCurrentDate.GetString]"
