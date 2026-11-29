@@ -919,7 +919,7 @@ lacks, and each says on hover what it does and costs.
 | Action | Needs | Does |
 |---|---|---|
 | Inquiry | Nothing open already | For a year, the chance its secret holdings are exposed rises 30 points |
-| Bring Suit | A cartel you know of that your antitrust law forbids, not covered by National Champion Exemption | A year-long case. The court rules for you at 50%, more with Judicial Independence, less with the firm's Connections and a captured regulator. Won, the cartel is broken and can't re-form for ten years; lost, the firm can't be sued for ten years |
+| Bring Suit | A cartel you know of that your antitrust law forbids, not covered by National Champion Exemption | A year-long case. The court rules for you at 50%, more for a strong cartel and less for a weak one, less for the firm's Connections and a captured regulator, and more while you press the court. Won, the cartel is broken and can't re-form for ten years; lost, the firm can't be sued for ten years |
 | Audit the Regulator | A law with a regulator; once a year | Usually finds and breaks a captured regulator; a miss still weakens it, unseen |
 | Levy on Rents | An open, legal cartel | Each quarter the treasury takes half of what the cartel adds to the firm's Funds, from those Funds, until you lift it; Grievance +1 |
 | Grant a Charter | Guilds and Chartered Monopolies and a cartel you know of, while the firm has no charter petition of its own running | The charter above, unasked |
@@ -933,12 +933,23 @@ enough that moving against it costs no approval and wins loyalists in its seat.
 So it pays to act while a firm's Standing is low, or after an exposure has cut
 it.
 
+While a suit runs, the cartel's card shows your chance in court and three
+buttons: No Pressure, Pressure and Heavy Pressure. Pressure costs 100 authority
+and Heavy Pressure 200 for as long as you keep it up, and what counts at the
+verdict is the pressure kept up over the whole case: Heavy Pressure from the
+start adds up to 40 to your chance, but switched on for the last month only a
+twelfth of that. The more independent your courts, the less either side can
+sway them: at Judicial Independence 100 neither the firm's Connections nor your
+pressure counts, at 0 both count in full. Bring Suit's hover gives the chance
+and each term before you sue.
+
 AI governments answer petitions by the firm's posture, moved by the price of
 the cartel's good, their governing groups' stance on antitrust and the
 Standing of a firm they would sue; the ledger line of each answer gives the
 reason in parentheses. They also sue, levy, audit or inquire into a firm at
 Market Power 40 or more while its good sells well above its base price, never a
-Favored one. With the game rule on, a known cartel can also bring Too Large to
+Favored one. They press their suits as hard as their free authority allows.
+With the game rule on, a known cartel can also bring Too Large to
 Break, the petition for National Champion Exemption, in good times as in bad,
 naming the firm with the largest one.
 
@@ -1003,7 +1014,7 @@ you for what would serve that goal:
 |---|---|
 | Cheaper Inputs | An import tariff one level lower on an input your market imports, or Antitrust Enforcement when a cartel your antitrust law allows sells it an input |
 | A Protected Market | An import tariff one level higher on its output while your market imports it, under a trade policy that collects tariffs |
-| A Friendly Law | The law you could enact that would favor it most. A trade policy counts: Free Trade for a firm whose market exports its output or imports its inputs, Protectionism for one whose output your market imports, never Isolationism or its variants. A law of its sector wins a tie |
+| A Friendly Law | The law you could enact that would favor it most, drawn at its turn among those that favor it as much. A trade policy counts: a freer one (Free Trade or Mercantilism) for a firm whose market exports its output or imports its inputs, a more protective one (Protectionism or Mercantilism) for one whose output your market imports, never Isolationism or its variants |
 | Labor Peace | The labor law you could enact that would favor it most |
 
 Under the Tax Code's customs option your tariffs are legislated, so no firm

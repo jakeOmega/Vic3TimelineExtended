@@ -971,6 +971,18 @@ te_pa_gen_stance_in_force_worst = {
 	else_if = { limit = { owner = { has_law = law_type:law_publicly_funded_elections } } max = te_pa_gen_stance_law_publicly_funded_elections }
 }
 
+# Scope: a company, inside te_pa_gen_law_pick. The chance, in percent, that the law just found tied at the best
+# stance takes the best's place: one in the count of tied laws found so far (te_pa_g_law_best_ties, this one
+# counted), so the n-th replaces the pick 1 time in n and every tied law ends up named as often (a reservoir
+# draw). A named script value is the proven form for random's chance (covert_op_roll_chance).
+te_pa_gen_law_tie_chance = {
+	value = 100
+	if = {
+		limit = { has_variable = te_pa_g_law_best_ties var:te_pa_g_law_best_ties > 1 }
+		divide = var:te_pa_g_law_best_ties
+	}
+}
+
 # Scope: a company. The most positive of its stances on the covered laws the home country could move to
 # (te_pa_gen_law_open_<law>); 0 when none favors it.
 te_pa_gen_stance_best_available = {

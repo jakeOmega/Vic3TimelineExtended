@@ -685,9 +685,10 @@ class TradePolicy:
 # its description. A candidate's stance for a firm is the firm's protection stance (+1 an output the market imports,
 # -1 an output it exports, -0.5 an input it imports, -2 to 2), signed by the move from the policy in force: + toward
 # a higher place, - toward a lower one. The candidates are numbered after the law table, in this order (54, 55, 56
-# when the table holds 53 laws), and the law pick keeps the first of equal stances, so an exporter offered two
-# freer policies asks for Free Trade and a firm whose output the market imports offered two more protective ones
-# asks for Protectionism. test_gen_private_actors.py holds this to the data, as it holds the law table.
+# when the table holds 53 laws). Among equal stances the law pick draws (te_pa_gen_law_pick_open), so an exporter
+# under Protectionism asks for Free Trade or Mercantilism, and a firm whose output the market imports under Free
+# Trade for Protectionism or Mercantilism, as often as for a law of the table tied with them.
+# test_gen_private_actors.py holds this to the data, as it holds the law table.
 TRADE_POLICIES = {
     "law_free_trade": TradePolicy(0, True, (
         "No import or export tariff, trade advantage +25%; its description: \"the free exchange of goods must not be "

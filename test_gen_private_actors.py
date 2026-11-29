@@ -4,6 +4,7 @@ synthetic type end to end, and the script audits over the generated files.
 Run: .venv/bin/python test_gen_private_actors.py
 """
 
+import collections
 import re
 import shutil
 import sys
@@ -651,15 +652,11 @@ class TradePolicyTest(unittest.TestCase):
         return value
 
     def best(self, place, protection):
-        """The pick among the candidates: the highest stance above 0, the first of equals (te_pa_gen_law_pick_open)."""
-        top, top_s = None, 0
-        for law in self.plan.laws:
-            if law.group != cfg.TRADE_POLICY_GROUP or cfg.TRADE_POLICIES[law.key].protection == place:
-                continue
-            s = self.stance(law.key, place, protection)
-            if s > top_s:
-                top, top_s = law.key, s
-        return top, top_s
+        """The candidates the pick draws among: those at the highest stance above 0 (te_pa_gen_law_pick_open)."""
+        stances = {law.key: self.stance(law.key, place, protection) for law in self.plan.laws
+                   if law.group == cfg.TRADE_POLICY_GROUP and cfg.TRADE_POLICIES[law.key].protection != place}
+        top = max([0, *stances.values()])
+        return ({k for k, s in stances.items() if s == top} if top > 0 else set()), top
 
     def test_an_exporter_asks_for_a_freer_policy_and_an_import_competing_firm_a_more_protective_one(self):
         place = {k: p.protection for k, p in cfg.TRADE_POLICIES.items()}
@@ -668,13 +665,14 @@ class TradePolicyTest(unittest.TestCase):
             for protection in (-2, -1, 1, 2):
                 self.assertEqual(self.stance(key, place[key], protection), 0)
         exporter, domestic = -1, 1  # an exported output; an output the market imports
-        self.assertEqual(self.best(place["law_protectionism"], exporter), ("law_free_trade", 1))
-        self.assertEqual(self.best(place["law_mercantilism"], exporter), ("law_free_trade", 1))
-        self.assertEqual(self.best(place["law_isolationism"], exporter), ("law_free_trade", 1))
-        self.assertEqual(self.best(place["law_free_trade"], domestic), ("law_protectionism", 1))
-        self.assertEqual(self.best(place["law_mercantilism"], domestic), ("law_protectionism", 1))
-        self.assertEqual(self.best(place["law_free_trade"], exporter), (None, 0))
-        self.assertEqual(self.best(place["law_protectionism"], domestic), (None, 0))
+        # an exporter: a freer policy; a firm whose output the market imports: a more protective one (drawn if two)
+        self.assertEqual(self.best(place["law_protectionism"], exporter), ({"law_free_trade", "law_mercantilism"}, 1))
+        self.assertEqual(self.best(place["law_mercantilism"], exporter), ({"law_free_trade"}, 1))
+        self.assertEqual(self.best(place["law_isolationism"], exporter), (set(self.candidates), 1))
+        self.assertEqual(self.best(place["law_free_trade"], domestic), ({"law_protectionism", "law_mercantilism"}, 1))
+        self.assertEqual(self.best(place["law_mercantilism"], domestic), ({"law_protectionism"}, 1))
+        self.assertEqual(self.best(place["law_free_trade"], exporter), (set(), 0))
+        self.assertEqual(self.best(place["law_protectionism"], domestic), (set(), 0))
         self.assertEqual(self.stance("law_mercantilism", place["law_protectionism"], exporter), 1)
         self.assertEqual(self.stance("law_mercantilism", place["law_free_trade"], exporter), -1)
         # the policy in force, read by its place
@@ -735,6 +733,95 @@ class TradePolicyTest(unittest.TestCase):
         self.assertEqual(sorted(re.findall(r"law_type:(\w+)", closed)),
                          sorted(k for k, p in cfg.TRADE_POLICIES.items() if not p.candidate))
         self.assertNotIn("te_pa_trade_enacting_protective", read(Path("common/scripted_triggers/te_pa_core_triggers.txt")))
+
+
+class LawDrawTest(unittest.TestCase):
+    """Among the laws a firm could move to that share its best stance, the one it names is a fair draw (the owner's
+    "sufficiently dynamic" law goal and "a bit of randomness", 2026-11-29): a reservoir draw as te_pa_gen_law_pick
+    walks the laws, the n-th tied law taking the pick with a chance of 1 in n, once a turn. The stance, and so the
+    goal's pressure, is the same whichever law carries it."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.effects = read(gen.EFFECTS_OUT)
+        cls.values = read(gen.VALUES_OUT)
+        cls.helper = block(cls.effects, "te_pa_gen_law_pick_open")
+        cls.pick = block(cls.effects, "te_pa_gen_law_pick")
+        cls.plan = gen.build_plan(state())
+
+    def test_the_helper_keeps_a_higher_stance_and_draws_among_equal_ones(self):
+        higher, _, tie = self.helper.partition("else_if = {")
+        self.assertIn("te_pa_gen_stance_$LAW$ > var:te_pa_g_law_best", higher)
+        self.assertIn("set_variable = { name = te_pa_g_law_best value = te_pa_gen_stance_$LAW$ }", higher)
+        self.assertIn("set_variable = { name = te_pa_g_law_best_ties value = 1 }", higher)
+        self.assertNotIn("random", higher)
+        self.assertIn("var:te_pa_g_law_best > 0", tie)
+        self.assertIn("te_pa_gen_stance_$LAW$ >= var:te_pa_g_law_best", tie)
+        self.assertIn("owner = { te_pa_gen_law_open_$LAW$ = yes }", tie)
+        self.assertLess(tie.index("change_variable = { name = te_pa_g_law_best_ties add = 1 }"),
+                        tie.index("chance = te_pa_gen_law_tie_chance"))
+        self.assertIn("set_variable = { name = te_pa_g_law_best_law value = $N$ }", tie)
+        # a tie never moves the stance kept, so the pressure (te_pa_v_law_best x te_pa_p_law_open_per) is unchanged
+        self.assertNotIn("name = te_pa_g_law_best value", tie)
+        chance = [line.strip() for line in block(self.values, "te_pa_gen_law_tie_chance").strip().splitlines()]
+        self.assertEqual(chance, ["value = 100", "if = {",
+                                  "limit = { has_variable = te_pa_g_law_best_ties var:te_pa_g_law_best_ties > 1 }",
+                                  "divide = var:te_pa_g_law_best_ties", "}"])
+
+    @staticmethod
+    def walk(stances, rng):
+        """The generated pick over stances (a law's index -> its stance, every law open), rolled with rng."""
+        best, best_law, ties = 0, 0, 0
+        for n, s in stances:
+            if s > best:
+                best, best_law, ties = s, n, 1
+            elif best > 0 and s >= best:
+                ties += 1
+                if rng.random() * 100 < 100 / ties:
+                    best_law = n
+        return best, best_law
+
+    def test_each_tied_law_can_be_named_and_a_higher_one_always_is(self):
+        import random
+        rng = random.Random(11)
+        named = collections.Counter(self.walk([(3, 2), (20, 1), (54, 2)], rng)[1] for _ in range(4000))
+        self.assertEqual(set(named), {3, 54}, "both laws at the best stance are named, the lower one never")
+        self.assertAlmostEqual(named[3] / 4000, 0.5, delta=0.04)
+        for _ in range(200):
+            self.assertEqual(self.walk([(3, 1), (20, 2), (54, 1)], rng), (2, 20))
+        # nothing at a stance of 0 is a favor to draw among
+        self.assertEqual(self.walk([(3, 0), (20, 0)], rng), (0, 0))
+
+    def test_the_reservoirs_chances_are_one_in_the_count(self):
+        from fractions import Fraction
+        most = len([law for law in self.plan.laws if law.row.terms])
+        for n in range(1, most + 1):
+            with self.subTest(ties=n):
+                chance = [Fraction(100, k) / 100 for k in range(1, n + 1)]  # te_pa_gen_law_tie_chance at each count
+                for k in range(1, n + 1):
+                    kept = chance[k - 1]
+                    for j in range(k + 1, n + 1):
+                        kept *= 1 - chance[j - 1]
+                    self.assertEqual(kept, Fraction(1, n))
+
+    def test_the_draw_is_in_one_place_once_a_turn(self):
+        self.assertEqual(self.helper.count("random = {"), 1)
+        self.assertNotIn("random", self.pick)
+        lines = [line.strip() for line in self.pick.strip().splitlines()]
+        self.assertIn("set_variable = { name = te_pa_g_law_best_ties value = 0 }", lines[:8])
+        opens = [i for i, line in enumerate(lines) if line.startswith("te_pa_gen_law_pick_open = ")]
+        self.assertEqual(lines[opens[-1] + 1], "remove_variable = te_pa_g_law_best_ties")
+        # te_pa_gen_law_pick runs at the turn, and again only when the generator's version changes (te_pa_gen_ver_firm)
+        callers = []
+        for path in sorted((ROOT / "common").rglob("te_pa_*.txt")):
+            if "_gen_" in path.name:
+                continue
+            text = path.read_text(encoding="utf-8-sig")
+            for m in re.finditer(r"^(\w+) = \{", text, re.M):
+                body = block(text, m.group(1))
+                if re.search(r"\bte_pa_gen_law_pick = yes", body):
+                    callers.append(m.group(1))
+        self.assertEqual(sorted(callers), ["te_pa_gen_ver_firm", "te_pa_turn"])
 
 
 SYNTHETIC = {

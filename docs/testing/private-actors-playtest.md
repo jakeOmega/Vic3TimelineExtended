@@ -34,7 +34,8 @@ the scales and the row's figures (items 173 to 175) and two fixes from the smoke
 goals as concepts items 206 to 208. The owner's additions of 2026-11-29 add the four sources of Standing (items 209 to
 212, and the `wage_share` self-check), a pledge kept while the rule is off (item 213) and the firm's page's
 Standing breakdown (item 214), the roster's two views (item 215), the goal's chance, the refusals' cost and Reach's
-readings (items 216 to 220).
+readings (items 216 to 220), Grievance's fade (item 221), trade policies as laws a firm asks for and the draw among
+equally favored laws (items 222 and 223), and the cartel suit's odds and the pressure on the court (items 224 to 231).
 
 ## Self-checks
 
@@ -1110,3 +1111,31 @@ good (−10 to +5).
     within two years. Under Free Trade a firm whose output the market imports asks for Protectionism. No firm asks
     for Isolationism, the Canton System or Sakoku. While Mercantilism is enacted from Protectionism, exporters back
     the side for it; enacted from Free Trade, against it.
+223. **Equally favored laws are drawn.** On a save a year or more after this build, the roster's reasons show A
+    Friendly Law's firms naming laws of several groups (labor associations, antitrust, economic
+    system, children's rights, labor rights, trade), not the same two or three. A firm names the same law in its
+    reason, its petition and its hover for the whole year between its turns, and a petition under way keeps its
+    law after the firm's next turn.
+
+### Second pass: the cartel suit's odds and pressing the court (the owner, 2026-11-29)
+
+224. **The suit's odds before.** Under an antitrust law that forbids it, hover Bring Suit on a known cartel at Judicial
+    Independence 50 (say strength 76, Connections 26): "Our chance as things stand: 59%", with Base 50, the case's
+    strength +13, the firm's influence −4, our pressure +0 and "up to +20 more", then the line on Judicial
+    Independence at 50%. Say whether the whole hover reads too long.
+225. **The case's card.** After suing, the cartel's card shows "Our Chance in Court: 59%" and three buttons, No
+    Pressure grayed. Click Pressure: it grays, and Pressure on the Courts appears among the country's modifiers at 100
+    authority. A month on, "Our pressure so far" reads about +1 and the up-to line has shrunk. Heavy Pressure is
+    grayed, with the free-authority line, while authority is short.
+226. **Pressure counts by the months kept.** Press only in the case's last month: the chance rises by about a twelfth
+    of what the hover gives for the level kept from the start.
+227. **The verdict.** At the verdict the modifier goes, the buttons go, and the ledger's chance is the card's last
+    figure (less a regulator captured in secret, which the card never counted).
+228. **No "−0".** Bring Suit against a firm at Standing 31 to 33: the hover says the move costs no approval, and no
+    "−0 Interest Group Approval" line appears.
+229. **The rule off, and the cartel lost mid-case.** Switch the rule off mid-case with Pressure on: the modifier goes;
+    switch it on: it is back within a month and the tally carries on. Grant the cartel a charter mid-case with Heavy
+    Pressure on: within a month the cost is gone.
+230. **A suit petition's Grant.** Its hover gives the chance as a number with the same terms.
+231. **An AI government presses.** In an observer or probe run, an AI government with a suit running carries Pressure
+    on the Courts at a level its free authority affords, and drops it when in deficit.
