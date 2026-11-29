@@ -1003,7 +1003,7 @@ you for what would serve that goal:
 |---|---|
 | Cheaper Inputs | An import tariff one level lower on an input your market imports, or Antitrust Enforcement when a cartel your antitrust law allows sells it an input |
 | A Protected Market | An import tariff one level higher on its output while your market imports it, under a trade policy that collects tariffs |
-| A Friendly Law | The law you could enact that would favor it most. A trade policy counts: Free Trade for a firm whose market exports its output or imports its inputs, Protectionism for one whose output your market imports, never Isolationism or its variants. A law of its sector wins a tie |
+| A Friendly Law | The law you could enact that would favor it most, drawn at its turn among those that favor it as much. A trade policy counts: a freer one (Free Trade or Mercantilism) for a firm whose market exports its output or imports its inputs, a more protective one (Protectionism or Mercantilism) for one whose output your market imports, never Isolationism or its variants |
 | Labor Peace | The labor law you could enact that would favor it most |
 
 Under the Tax Code's customs option your tariffs are legislated, so no firm

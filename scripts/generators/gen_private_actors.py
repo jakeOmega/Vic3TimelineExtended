@@ -1067,7 +1067,8 @@ LAW_PICK_PREAMBLE = """\
 # comes from (the table's order, from 1; 0 none), for the reason line and te_pa_row_reason_law:
 #   te_pa_g_law_worst, _worst_law        the law in force that burdens the sector most (stance <= 0)
 #   te_pa_g_law_best, _best_law          the law it could move to that favors it most (stance >= 0;
-#                                        te_pa_gen_law_open_<law>)
+#                                        te_pa_gen_law_open_<law>); among laws tied at that stance, one drawn
+#                                        fairly (te_pa_g_law_best_ties, the count, gone after the pick)
 #   te_pa_g_law_enacting, _enacting_law  the law the home country is enacting, when covered
 # The stances read the firm's own record too (te_pa_share, te_pa_posture, te_pa_lab, te_pa_campaign_total),
 # so run it after the turn has written those.
@@ -1087,7 +1088,11 @@ te_pa_gen_law_pick_in_force = {
 }
 
 # Scope: a company. One covered law the home country could move to: kept when it favors the sector more than
-# the best so far.
+# the best so far; one that favors it as much as the best so far (above 0) takes the best's place with a chance of
+# one in the count of such laws found (te_pa_gen_law_tie_chance), a reservoir draw, so each of the tied laws is
+# named as often as another (the owner, 2026-11-29: the law goal "sufficiently dynamic", and "a bit of randomness
+# ... enough to occasionally be the difference between close options"). The stance kept, and so the goal's
+# pressure, is the same whichever law carries it.
 te_pa_gen_law_pick_open = {
 	if = {
 		limit = {
@@ -1096,6 +1101,19 @@ te_pa_gen_law_pick_open = {
 		}
 		set_variable = { name = te_pa_g_law_best value = te_pa_gen_stance_$LAW$ }
 		set_variable = { name = te_pa_g_law_best_law value = $N$ }
+		set_variable = { name = te_pa_g_law_best_ties value = 1 }
+	}
+	else_if = {
+		limit = {
+			var:te_pa_g_law_best > 0
+			te_pa_gen_stance_$LAW$ >= var:te_pa_g_law_best
+			owner = { te_pa_gen_law_open_$LAW$ = yes }
+		}
+		change_variable = { name = te_pa_g_law_best_ties add = 1 }
+		random = {
+			chance = te_pa_gen_law_tie_chance
+			set_variable = { name = te_pa_g_law_best_law value = $N$ }
+		}
 	}
 }
 
@@ -1117,13 +1135,14 @@ def _signed(law: Law) -> bool:
 def render_law_pick(plan: Plan) -> str:
     signed = [law for law in plan.laws if _signed(law)]
     lines = ["te_pa_gen_law_pick = {"]
-    for name in ("worst", "worst_law", "best", "best_law", "enacting", "enacting_law"):
+    for name in ("worst", "worst_law", "best", "best_law", "best_ties", "enacting", "enacting_law"):
         lines.append(f"\tset_variable = {{ name = te_pa_g_law_{name} value = 0 }}")
     # The trade policy in force is read by its burden (te_pa_trade_burden_value), and its own stance is 0 (no move),
     # so the in-force pick leaves the trade policies out.
     lines += [f"\tte_pa_gen_law_pick_in_force = {{ LAW = {law.key} N = {law.index} }}" for law in signed
               if law.group != cfg.TRADE_POLICY_GROUP]
     lines += [f"\tte_pa_gen_law_pick_open = {{ LAW = {law.key} N = {law.index} }}" for law in signed]
+    lines.append("\tremove_variable = te_pa_g_law_best_ties")
     lines += ["\tif = {", "\t\tlimit = { owner = { enacting_any_law = yes } }"]
     lines += [f"\t\tte_pa_gen_law_pick_enacting = {{ LAW = {law.key} N = {law.index} }}" for law in signed]
     lines += ["\t}", "}"]
@@ -2784,6 +2803,19 @@ def render_values(plan: Plan) -> str:
     worst.append("}")
     parts.append(_block(worst))
 
+    parts.append(_block([
+        "# Scope: a company, inside te_pa_gen_law_pick. The chance, in percent, that the law just found tied at the best",
+        "# stance takes the best's place: one in the count of tied laws found so far (te_pa_g_law_best_ties, this one",
+        "# counted), so the n-th replaces the pick 1 time in n and every tied law ends up named as often (a reservoir",
+        "# draw). A named script value is the proven form for random's chance (covert_op_roll_chance).",
+        "te_pa_gen_law_tie_chance = {",
+        "\tvalue = 100",
+        "\tif = {",
+        "\t\tlimit = { has_variable = te_pa_g_law_best_ties var:te_pa_g_law_best_ties > 1 }",
+        "\t\tdivide = var:te_pa_g_law_best_ties",
+        "\t}",
+        "}",
+    ]))
     best = ["# Scope: a company. The most positive of its stances on the covered laws the home country could move to",
             "# (te_pa_gen_law_open_<law>); 0 when none favors it.",
             "te_pa_gen_stance_best_available = {", "\tvalue = 0"]

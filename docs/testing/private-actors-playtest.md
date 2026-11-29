@@ -1110,3 +1110,8 @@ good (−10 to +5).
     within two years. Under Free Trade a firm whose output the market imports asks for Protectionism. No firm asks
     for Isolationism, the Canton System or Sakoku. While Mercantilism is enacted from Protectionism, exporters back
     the side for it; enacted from Free Trade, against it.
+223. **Equally favored laws are drawn.** On a save a year or more after this build, the roster's reasons show A
+    Friendly Law's firms naming laws of several groups (labor associations, antitrust, economic
+    system, children's rights, labor rights, trade), not the same two or three. A firm names the same law in its
+    reason, its petition and its hover for the whole year between its turns, and a petition under way keeps its
+    law after the firm's next turn.
