@@ -234,7 +234,7 @@ A wide gate weighted for the AI, no locks (the owner's rule for diplomacy). Ever
 An AI government that takes up a firm's petition for rights signs investment rights, not this article (`te_pa_rights_ai_treaty`).
 
 ### Unverified in Game
-That the designer lists the target's firms (spec § 7 fact 3), and that `input_company` compares with a company scope in an article scope. The self-check `cc_names_firm` reads both from the first article in force (`te_pa_cc_check`, `common/scripted_effects/te_pa_rights_effects.txt`), and play-test 227 looks in the window. Fallback: a scripted button on the host's Abroad section granting a named foreign firm the right, held in script and read as basis 4.
+That the designer lists the target's firms (spec § 7 fact 3), and that `input_company` compares with a company scope in an article scope. The self-check `cc_names_firm` reads both from the first article in force (`te_pa_cc_check`, `common/scripted_effects/te_pa_rights_effects.txt`), and play-test 252 looks in the window. Fallback: a scripted button on the host's Abroad section granting a named foreign firm the right, held in script and read as basis 4.
 
 ### Event Hooks (ideas, unbuilt)
 - **Labor Unrest** — Workers in the concession country strike against foreign corporate privileges
