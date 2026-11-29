@@ -466,7 +466,9 @@ class StateActionsTest(unittest.TestCase):
         self.assertNotIn("multiplier", cost)
         ladder = block(ACTIONS_EFFECTS, "te_pa_sa_backers_apply")
         rungs = re.findall(r"multiplier = (\S+)", ladder)
-        self.assertEqual(rungs, ["4", "3.5", "3", "2.5", "2", "1.5", "1", "0.5"])
+        # whole points (the owner's screenshot, 2026-11-29: a half point printed "-0"); under half a point nothing,
+        # and te_pa_sa_cost says the move costs no approval (test_private_actors_suit.py's OutcomeTest)
+        self.assertEqual(rungs, ["4", "3", "2", "1"])
         self.assertEqual(float(rungs[0]), float(parse("common/script_values/te_pa_actions_values.txt")
                                                    ["te_pa_sa_backers_max"][1]))
         self.assertEqual(len(re.findall(r"te_pa_sa_backers_\$SIZE\$ >= ", ladder)), len(rungs))

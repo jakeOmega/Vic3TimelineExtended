@@ -738,7 +738,7 @@ python3 scripts/analysis/ai_probe_report.py report <run folder>/fixture_debug.lo
     monopoly, no Connections and no Petty Bourgeoisie modifier. A Favored firm's default and an AI government's answer
     do the same.
 153. **The backers' cost holds.** Bring Suit against a firm at Standing 80: its executive's group shows "State Action
-    Against Its Firm" at −3 approval (a rung of half points), and a month later still about −3, decaying slowly, not 0.
+    Against Its Firm" at −3 approval (a rung of whole points), and a month later still about −3, decaying slowly, not 0.
 154. **Favoring a firm costs its rivals.** Favor one of two firms of ours that share a main building type: at each
     quarter the other's Standing falls by 2 (on its row), down toward 30 over a few years, and stops falling once the
     first is Tolerated again. A firm in another sector is untouched.
