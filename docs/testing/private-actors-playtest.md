@@ -32,7 +32,8 @@ the scales and the row's figures (items 173 to 175) and two fixes from the smoke
 `petition_answered_early` self-check), the Private Actors window (items 183 to 192) and the state card (items 193 to
 200, and the `state_card_list` self-check); the polish after the first look in game adds items 201 to 205, and the
 goals as concepts items 206 to 208. The owner's additions of 2026-11-29 add the four sources of Standing (items 209 to
-212, and the `wage_share` self-check) and a pledge kept while the rule is off (item 213).
+212, and the `wage_share` self-check), a pledge kept while the rule is off (item 213) and the firm's page's
+Standing breakdown (item 214).
 
 ## Self-checks
 
@@ -1033,3 +1034,17 @@ good (−10 to +5).
     gone from the country), the row shows the same months left as at the switch, and no "breaks its pledge" line
     (54, 55) is written that month. Off and on in the same month moves nothing. A tariff pledge's re-assert and a
     law pledge's yearly free speed wait the same months they had left.
+
+### Second pass: the firm's page shows what moves Standing (2026-11-29)
+
+214. **The page's Standing breakdown adds up to "Drifting To", and each hover reads sense.** On a few firms' pages
+    (one with a known cartel, one with a company town, one with a foundation stronger than its resting level) the
+    Currencies section shows under Standing's bar the Base (50), then Political Climate, Employment, Wages, Price of
+    Its Good, Cartel and Company Town, each signed, green for a rise and red for a fall (say how a 0 prints),
+    then Drifting To. Without a foundation holding it up, 50 plus the six is Drifting To, give or take a tenth for
+    the figures' cut; with one, the Foundation line shows its strength and Drifting To lies between the sum and it.
+    Each line's hover says what the term reads and its size: Wages gives the share ("63% of what its works earn goes
+    to wages", or that there was nothing to read), Employment the firm's share of its works' state's levels,
+    Cartel its known cartel's strength, Foundation its strength and the 2 a year. A firm before its first quarter on
+    this build shows "Not read yet" over the terms and its Drifting To row under it, nothing out of place. The
+    column runs about eight lines longer: scroll it to Goals and say whether it reads too long beside the holdings.

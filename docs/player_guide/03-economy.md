@@ -737,7 +737,8 @@ The Private Actors window lists your firms at the left; click one to show its
 page. The page has the firm's posture and the buttons that set it, its
 executive, its headquarters and its seat, its goal, the petition box while its
 petition runs, its three currencies with what moved each over its last year
-(for Funds, its income by source and its spending by use), its Market Power
+(for Funds, its income by source and its spending by use; for Standing, also
+its resting level term by term and the level it drifts to), its Market Power
 with its parts, its Boldness term by term, its eight goals with their pressure,
 weight and score, the law being enacted and its stance on it, its Grievance,
 its holdings, your actions against it, the buildings it owns and its recent

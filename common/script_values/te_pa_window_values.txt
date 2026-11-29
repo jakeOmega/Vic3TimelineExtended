@@ -529,6 +529,79 @@ te_pa_page_stand_read = {
 	}
 }
 
+# Standing's resting level term by term (second pass § 6.7; te_pa_r_sn_<term>, written each quarter): 1 once a term,
+# the foundation's floor or the wage share is other than 0, so a firm before its first quarter on this build reads
+# "Not read yet" over the terms while its anchor, the first version's figure, still shows.
+te_pa_page_sn_read = {
+	value = 0
+	if = {
+		limit = {
+			OR = {
+				AND = { has_variable = te_pa_r_sn_climate NOT = { var:te_pa_r_sn_climate = 0 } }
+				AND = { has_variable = te_pa_r_sn_employ NOT = { var:te_pa_r_sn_employ = 0 } }
+				AND = { has_variable = te_pa_r_sn_wage NOT = { var:te_pa_r_sn_wage = 0 } }
+				AND = { has_variable = te_pa_r_sn_price NOT = { var:te_pa_r_sn_price = 0 } }
+				AND = { has_variable = te_pa_r_sn_cartel NOT = { var:te_pa_r_sn_cartel = 0 } }
+				AND = { has_variable = te_pa_r_sn_town NOT = { var:te_pa_r_sn_town = 0 } }
+				AND = { has_variable = te_pa_r_sn_found var:te_pa_r_sn_found > 0 }
+				AND = { has_variable = te_pa_r_wage_share var:te_pa_r_wage_share > 0 }
+			}
+		}
+		value = 1
+	}
+}
+
+# The resting level the terms make on the row: the base and the six, held to 0-100, as te_pa_stand_neutral_now sums
+# them on the firm.
+te_pa_page_sn_rest = {
+	value = te_pa_stand_neutral
+	add = { value = 0 if = { limit = { has_variable = te_pa_r_sn_climate } value = var:te_pa_r_sn_climate } }
+	add = { value = 0 if = { limit = { has_variable = te_pa_r_sn_employ } value = var:te_pa_r_sn_employ } }
+	add = { value = 0 if = { limit = { has_variable = te_pa_r_sn_wage } value = var:te_pa_r_sn_wage } }
+	add = { value = 0 if = { limit = { has_variable = te_pa_r_sn_price } value = var:te_pa_r_sn_price } }
+	add = { value = 0 if = { limit = { has_variable = te_pa_r_sn_cartel } value = var:te_pa_r_sn_cartel } }
+	add = { value = 0 if = { limit = { has_variable = te_pa_r_sn_town } value = var:te_pa_r_sn_town } }
+	min = 0
+	max = 100
+}
+
+# How far the anchor stands above that resting level: more than 0 only while a foundation stronger than the resting
+# level holds Standing up (te_pa_stand_anchor: Standing held between the resting level and the foundation's strength).
+te_pa_page_sn_lift = {
+	value = 0
+	if = {
+		limit = { has_variable = te_pa_r_stand_anchor }
+		value = var:te_pa_r_stand_anchor
+		subtract = te_pa_page_sn_rest
+	}
+}
+
+# 1 while the foundation's floor is what holds Standing up, when the page draws it between the terms and the anchor.
+te_pa_page_sn_found_holds = {
+	value = 0
+	if = {
+		limit = {
+			te_pa_page_sn_read > 0
+			has_variable = te_pa_r_sn_found
+			var:te_pa_r_sn_found > te_pa_page_sn_rest
+			te_pa_page_sn_lift >= te_pa_shown_min
+		}
+		value = 1
+	}
+}
+
+# Employment's own figure for its hover: the firm's share of its works' state's building levels, counted up to the
+# quarter at which the term is full (te_pa_sn_employ_value, read back from the term).
+te_pa_page_sn_employ_share = {
+	value = 0
+	if = {
+		limit = { has_variable = te_pa_r_sn_employ }
+		value = var:te_pa_r_sn_employ
+		divide = te_pa_sn_employ_max
+		multiply = te_pa_sn_employ_full
+	}
+}
+
 # Reach's largest part, marked on the page: 1 while the part named is at least each of the other two, and only while
 # Reach prints above 0% (te_pa_shown_min): the second in-game look (2026-11-29) saw the mark on a World Share of 0%
 # beside a Reach of 0%, both a sliver above 0.

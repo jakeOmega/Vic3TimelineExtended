@@ -1178,6 +1178,34 @@ types te_pa_widget_types
 		}
 	}
 
+	### A term of Standing's resting level (second pass § 6.7): its label and
+	### its figure in a fixed cell of 236, as te_pa_page_kv but with room for
+	### a longer label ("Political Climate", "Price of Its Good"): label 176,
+	### figure 60, the figure's right edge under te_pa_page_kv's. The instance
+	### gives the hover, the label's text and the figure's raw_text.
+	type te_pa_page_term = widget {
+		size = { 236 22 }
+		block "term_tooltip" {}
+
+		textbox = {
+			parentanchor = left|vcenter
+			autoresize = yes
+			max_width = 176
+			align = left|nobaseline
+			using = te_pa_fontsize_row
+			block "term_label" {}
+		}
+		textbox = {
+			parentanchor = right|vcenter
+			autoresize = yes
+			max_width = 60
+			align = right|nobaseline
+			using = te_pa_fontsize_row
+			default_format = "#v"
+			block "term_value" {}
+		}
+	}
+
 	### The same in a holding's card, whose inside is 464: 228, label 136 and
 	### figure 92.
 	type te_pa_card_kv = widget {
@@ -1580,7 +1608,13 @@ types te_pa_widget_types
 	### the firm's last turn-year (te_pa_tally_year's tallies), or "Not read
 	### yet" while every one is 0. Funds: income by source and spending by
 	### use, two columns of 236. Connections: gained, faded, spent and won or
-	### lost by events. Standing: where it drifts to and what events moved it.
+	### lost by events. Standing: its resting level term by term (the base,
+	### the six terms, each signed and colored, and the foundation's floor
+	### while it holds Standing above them), then where it drifts to and what
+	### events moved it. The terms are open lines, as Boldness's are (the
+	### owner was told "a line under 'Drifting To'"); they lengthen the left
+	### column only, beside the holdings. "Not read yet" over the terms
+	### while every one is 0 (a firm before its first quarter on this build).
 	type te_pa_page_currencies = flowcontainer {
 		direction = vertical
 		ignoreinvisible = yes
@@ -1885,7 +1919,109 @@ types te_pa_widget_types
 			visible = "[GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_page_stand_read'), '(CFixedPoint)0' )]"
 			direction = vertical
 			ignoreinvisible = yes
+			spacing = 1
 
+			te_pa_note = {
+				visible = "[Not( GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_page_sn_read'), '(CFixedPoint)0' ) )]"
+				tooltip = "te_pa_aw_not_read_tt"
+				text = "te_pa_aw_not_read"
+			}
+			flowcontainer = {
+				visible = "[GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_page_sn_read'), '(CFixedPoint)0' )]"
+				direction = vertical
+				ignoreinvisible = yes
+				spacing = 1
+
+				te_pa_page_term = {
+					blockoverride "term_tooltip" {
+						tooltip = "te_pa_aw_sn_base_tt"
+					}
+					blockoverride "term_label" {
+						text = "te_pa_aw_l_sn_base"
+					}
+					blockoverride "term_value" {
+						raw_text = "[ScriptContainer.MakeScope.ScriptValue('te_pa_stand_neutral')|0]"
+					}
+				}
+				te_pa_page_term = {
+					blockoverride "term_tooltip" {
+						tooltip = "te_pa_aw_sn_climate_tt"
+					}
+					blockoverride "term_label" {
+						text = "te_pa_aw_l_sn_climate"
+					}
+					blockoverride "term_value" {
+						raw_text = "[ScriptContainer.GetVariableValue('te_pa_r_sn_climate')|+1]"
+					}
+				}
+				te_pa_page_term = {
+					blockoverride "term_tooltip" {
+						tooltip = "te_pa_aw_sn_employ_tt"
+					}
+					blockoverride "term_label" {
+						text = "te_pa_aw_l_sn_employ"
+					}
+					blockoverride "term_value" {
+						raw_text = "[ScriptContainer.GetVariableValue('te_pa_r_sn_employ')|+1]"
+					}
+				}
+				te_pa_page_term = {
+					blockoverride "term_tooltip" {
+						tooltip = "te_pa_aw_sn_wage_tt"
+					}
+					blockoverride "term_label" {
+						text = "te_pa_aw_l_sn_wage"
+					}
+					blockoverride "term_value" {
+						raw_text = "[ScriptContainer.GetVariableValue('te_pa_r_sn_wage')|+1]"
+					}
+				}
+				te_pa_page_term = {
+					blockoverride "term_tooltip" {
+						tooltip = "te_pa_aw_sn_price_tt"
+					}
+					blockoverride "term_label" {
+						text = "te_pa_aw_l_sn_price"
+					}
+					blockoverride "term_value" {
+						raw_text = "[ScriptContainer.GetVariableValue('te_pa_r_sn_price')|+1]"
+					}
+				}
+				te_pa_page_term = {
+					blockoverride "term_tooltip" {
+						tooltip = "te_pa_aw_sn_cartel_tt"
+					}
+					blockoverride "term_label" {
+						text = "te_pa_aw_l_sn_cartel"
+					}
+					blockoverride "term_value" {
+						raw_text = "[ScriptContainer.GetVariableValue('te_pa_r_sn_cartel')|+1]"
+					}
+				}
+				te_pa_page_term = {
+					blockoverride "term_tooltip" {
+						tooltip = "te_pa_aw_sn_town_tt"
+					}
+					blockoverride "term_label" {
+						text = "te_pa_aw_l_sn_town"
+					}
+					blockoverride "term_value" {
+						raw_text = "[ScriptContainer.GetVariableValue('te_pa_r_sn_town')|+1]"
+					}
+				}
+				te_pa_page_term = {
+					visible = "[GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_page_sn_found_holds'), '(CFixedPoint)0' )]"
+					blockoverride "term_tooltip" {
+						tooltip = "te_pa_aw_sn_found_tt"
+					}
+					blockoverride "term_label" {
+						text = "te_pa_aw_l_sn_found"
+					}
+					blockoverride "term_value" {
+						raw_text = "[ScriptContainer.GetVariableValue('te_pa_r_sn_found')|0]"
+					}
+				}
+			}
 			flowcontainer = {
 				direction = horizontal
 				ignoreinvisible = yes
