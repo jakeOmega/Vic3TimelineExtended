@@ -138,6 +138,8 @@ te_pa_fr_g_main = {
 # ---------------------------------------------------------------------------
 
 te_pa_griev_restrained_quarters = 20
+# The same in years, for Grievance's concept (concept_te_pa_grievance_desc) to print: a label's figure, no rule.
+te_pa_griev_restrained_years = { value = te_pa_griev_restrained_quarters divide = te_pa_quarters_a_year }
 # The share of its Grievance a firm lets go each year, at its turn before anything that turn reads it. The owner,
 # 2026-11-29: "I might say X%/year, so if you accumulate a ton of grievance, it isn't stuck at high boldness for many
 # decades - a generation or two should be enough to wipe the slate clean, more or less." A first guess, the
