@@ -33,7 +33,8 @@ the scales and the row's figures (items 173 to 175) and two fixes from the smoke
 200, and the `state_card_list` self-check); the polish after the first look in game adds items 201 to 205, and the
 goals as concepts items 206 to 208. The owner's additions of 2026-11-29 add the four sources of Standing (items 209 to
 212, and the `wage_share` self-check), a pledge kept while the rule is off (item 213) and the firm's page's
-Standing breakdown (item 214), and the roster's two views (item 215).
+Standing breakdown (item 214), the roster's two views (item 215), the goal's chance, the refusals' cost and Reach's
+readings (items 216 to 220).
 
 ## Self-checks
 
@@ -1076,3 +1077,36 @@ good (−10 to +5).
     chips sit at the same height as its neighbors'. (f) *Before a firm's first turn.* On a save from before the second
     pass, a firm not yet read shows "Not read yet." where Market Power and Boldness go, its chips' strength without a
     ceiling, and Standing without a drift, nothing out of place.
+
+### Second pass: Dominance, chance, refusals and Reach (the owner, 2026-11-29)
+
+216. **Size the Trade Advantage ends.** On a save made a year or more after this build, run
+    `scripts/analysis/pa_save_scan.py` and read its two new lines: the raw trade advantage's spread (min, p10, p25,
+    p50, p75, p90, p95, max) with the counts of firms at or above +0.2 and at or below −0.1, and the raw world
+    share's spread. Move `te_pa_reach_adv_lo` and `te_pa_reach_adv_hi` so that few firms read full (the owner: "full
+    should be rare - it implies a lot of market power"), keeping par below a half.
+217. **The two hovers print the firm's own reading.** Hover a firm's Trade Advantage and World Share before its first
+    turn on this build: both say "Now: not read yet." After its turn: "Now: +x% against par" (signed and colored) and
+    "Now: x.x% of the world's supply". The ends read −10% and +20%, and par 33%. A quarter of the world's supply
+    reads 50% of the World Share part.
+218. **Chance in the goal's score.** A goal's hover on the firm's page shows "Chance this turn: ±x.x" only for a goal
+    with any pressure, never more than 5 either way, and the bar is not cut short at its right end. Over ten years no
+    firm goes back and forth between two goals year after year.
+219. **A refusal's cost.** Refuse a petition for a charter and one for a suit: each hover gives the Connections line
+    and the Grievance line with what each means, the firm loses 10 Connections and gains a point of Grievance, and
+    Stand Aside does neither.
+220. **Dominance is held by fewer firms.** After ten years on this build, the save scan's "firms seeking Dominance" is
+    well under a half of the firms, and no other goal is held by more than about four firms in ten. Say which goal is
+    the most common.
+221. **Grievance fades.** Refuse two petitions from one firm, or take any two rulings against it, and note its
+    Grievance on its page (2.0) and the Grievance term of its Boldness (+16). After its next turn it reads 1.9 and the
+    term +15, and the page's Grievance hover and the Boldness bar's hover give the fade as 5% a year. A firm that never
+    had one reads "None". Rescue a firm whose Grievance has faded below one: it reads "None" after, never a negative
+    figure.
+222. **A firm asks for a trade policy.** Under Protectionism, find a firm whose market exports its output (its page's
+    trade readings) seeking A Friendly Law: once Free Trade favors it more than any law of its sector, its reason
+    names Free Trade and its petition asks for it, the firms whose output the market imports stand against it and the
+    exporters for it, and the end event names Free Trade. Take it up: the pledge is kept when Free Trade is enacted
+    within two years. Under Free Trade a firm whose output the market imports asks for Protectionism. No firm asks
+    for Isolationism, the Canton System or Sakoku. While Mercantilism is enacted from Protectionism, exporters back
+    the side for it; enacted from Free Trade, against it.

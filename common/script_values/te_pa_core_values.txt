@@ -22,6 +22,14 @@ te_pa_off_gap_value = {
 }
 # The goal already held gets this on a 0-100 score when re-scored (§ 4.2, § 5.2a), so goals don't flap.
 te_pa_goal_held_bonus = 15
+# Chance in the choice (the owner, 2026-11-29: "a bit of randomness to it - small compared to the real causes, but
+# enough to occasionally be the difference between close options. Since the choice is sticky, that shouldn't lead to
+# flip flopping I think."): each turn every goal with a pressure above 0 adds a roll of at most this many points either
+# way (te_pa_goal_chance_roll, te_pa_goals_effects.txt). A first guess, the coordinator's: twice it stays under the held
+# bonus, so a challenger must truly lead the held goal by more than 15 - 2 x 5 = 5 to win, and once it holds, the old
+# goal must truly lead by more than 5 to win back; chance alone never flips a firm back and forth
+# (test_private_actors.py holds it).
+te_pa_goal_chance = 5
 
 # ---------------------------------------------------------------------------
 # A new record's starting values (first guesses)
@@ -125,10 +133,25 @@ te_pa_fr_g_main = {
 }
 
 # ---------------------------------------------------------------------------
-# Grievance (§ 4.7): a Restrained firm's rises by one every five years (20 quarters).
+# Grievance (§ 4.7): a point for each ruling against the firm; a Restrained firm's rises by one every five years (20
+# quarters). It fades by a share of itself each year, at the firm's turn (te_pa_griev_fade_year), so it is a fraction.
 # ---------------------------------------------------------------------------
 
 te_pa_griev_restrained_quarters = 20
+# The share of its Grievance a firm lets go each year, at its turn before anything that turn reads it. The owner,
+# 2026-11-29: "I might say X%/year, so if you accumulate a ton of grievance, it isn't stuck at high boldness for many
+# decades - a generation or two should be enough to wipe the slate clean, more or less." A first guess, the
+# coordinator's, for the owner's X: half is gone in about 14 years, a quarter is left after a generation of 27 years,
+# under a tenth after two (10 points are about 6 after ten years, under 1 after forty-six).
+te_pa_griev_fade = 0.05
+# What a year's fade leaves of it.
+te_pa_griev_keep = {
+	value = 1
+	subtract = te_pa_griev_fade
+}
+# A remainder under this is made 0 (te_pa_griev_tidy), so a trace of a point does not linger for decades. A first
+# guess, the coordinator's: the fade's own size, a twentieth of a point.
+te_pa_griev_floor = 0.05
 
 # ---------------------------------------------------------------------------
 # Condition (§ 5.4): 1 prospering (company_is_prosperous), -1 failing, 0 steady
@@ -250,13 +273,15 @@ te_pa_share_value = {
 # laws' big and small firm. The firm's weight in the economy (te_pa_funds_level_share) is another reading.
 # ---------------------------------------------------------------------------
 
-# A first guess (second pass § 6.2, the designer's scale): the world share counts in full at a quarter of the world's
-# production of the good.
-te_pa_reach_world_full = 0.25
-# A first guess (§ 6.2): the trade advantage counts 0 at a relative export advantage of -0.3 or below and in full at 0
-# or above (read in the owner's 1882 game from -0.58, Byzantium's iron, to +0.19, Russia's grain).
-te_pa_reach_adv_lo = -0.3
-te_pa_reach_adv_hi = 0
+# The trade advantage counts 0 at a relative export advantage of te_pa_reach_adv_lo or below and in full at
+# te_pa_reach_adv_hi or above, in proportion between, so par (0) reads a third (te_pa_reach_adv_at_par) and half needs
+# +0.05. The owner's aim, 2026-11-29: "I'm also thinking we may want an offset (50 requires more than par). My
+# thinking is that full should be rare - it implies a lot of market power." The designer's -0.3 to 0 read 26 of the 160
+# firms of the owner's 1926 game full. The largest value read in the owner's 1882 game was +0.19 (Russia's grain), the
+# smallest -0.58 (Byzantium's iron). Provisional first guesses, the coordinator's of 2026-11-29, to be sized against a
+# save once the raw reading is stored (te_pa_export_adv, which pa_save_scan.py reports).
+te_pa_reach_adv_lo = -0.10
+te_pa_reach_adv_hi = 0.20
 # A first guess (§ 6.2): a level of import tariff on its good is a third of the protection part (low a third, high two
 # thirds, maximum all of it), a level the system reads only while the trade policy lets a tariff collect.
 te_pa_reach_tariff_step = 0.3334
@@ -306,11 +331,14 @@ te_pa_reach_tariff_value = {
 	max = 1
 }
 
-# Company scope, the turn. Reach's world share part: its market's share of the world's production of its main output
-# (te_pa_gen_world_share, 0 for a good the cache holds none of), full at te_pa_reach_world_full.
+# Company scope, the turn. Reach's world share part: the square root of its market's share of the world's production of
+# its main output (te_pa_world_share, from te_pa_gen_world_share, 0 for a good the cache holds none of), which
+# te_pa_read_power takes with te_set_sqrt into te_pa_reach_world before this holds it to 0-1: a hundredth of the world's
+# supply reads 0.1, a quarter 0.5, all of it 1. The owner, 2026-11-29: "I do wonder if the World Share maybe should be
+# nonlinear, with 100 at 100% of global supply, and maybe 50 at 25% of supply - so maybe something like sqrt(global
+# supply) * 100?" It replaced a straight line full at a quarter (te_pa_reach_world_full, the designer's 0.25).
 te_pa_reach_world_value = {
-	value = te_pa_gen_world_share
-	divide = { value = te_pa_reach_world_full min = 0.01 }
+	value = te_pa_v_reach_world
 	min = 0
 	max = 1
 }
@@ -319,6 +347,15 @@ te_pa_reach_world_value = {
 # (te_pa_gen_export_adv, -1 for a good not read), 0 at te_pa_reach_adv_lo and below, 1 at te_pa_reach_adv_hi and above.
 te_pa_reach_adv_value = {
 	value = te_pa_gen_export_adv
+	subtract = te_pa_reach_adv_lo
+	divide = { value = te_pa_reach_adv_hi subtract = te_pa_reach_adv_lo min = 0.01 }
+	min = 0
+	max = 1
+}
+
+# Any scope. What a relative export advantage of exactly par (0) reads on the trade advantage part (the hover's).
+te_pa_reach_adv_at_par = {
+	value = 0
 	subtract = te_pa_reach_adv_lo
 	divide = { value = te_pa_reach_adv_hi subtract = te_pa_reach_adv_lo min = 0.01 }
 	min = 0

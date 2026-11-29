@@ -23,6 +23,22 @@ te_pa_move_again_until = {
 	add = te_history_month_index
 }
 
+# A refusal costs the petitioner this many Connections, whatever it asked for: one rule for every kind, so Refuse is
+# never Stand aside with a Grievance added. The owner, 2026-11-29: "Why should a player choose to refuse a petition
+# rather than stand aside? It seems it usually just adds greviance, which is typically bad. Should it reduce connections
+# perhaps (maybe it already does? if so, it seems like the tooltip does not state that, in at least some cases)". A
+# first guess, the coordinator's: the petition for a law's own 10 (§ 8.4), now every kind's, through te_pa_conn_after_refuse
+# and the tooltip te_pa_move_refuse_conn_tt. The kinds whose refusal is an outcome of its own keep it: relief's Let it
+# fail (its holdings halved), and protection's Forbid, which costs 30 (te_pa_pr_forbid_conn).
+te_pa_move_refuse_conn = 10
+
+# Company scope. The petitioner's Connections after a refusal (te_pa_conn_set's TO, WHY = ev).
+te_pa_conn_after_refuse = {
+	value = te_pa_v_conn
+	subtract = te_pa_move_refuse_conn
+	min = 0
+}
+
 # Kind codes (te_pa_move_kind, te_pa_l_kind), one a kind of petition, and the token its pieces are named by
 # (te_pa_move_code_<token>). 1 and 2 are Task 4b's; 3 law (Task 5b: a law or a tariff, te_pa_politics_effects.txt),
 # 4 relief (Task 8: a tariff or a relief line, te_pa_relief_effects.txt), 5 protection (Task 10: a concession abroad,

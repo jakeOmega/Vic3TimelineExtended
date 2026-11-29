@@ -1,8 +1,8 @@
 ﻿# Private Actors, the eight goals: pressures and weights (docs/systems/mod_systems/private_actors.md § Goals; spec
 # docs/superpowers/specs/2026-11-28-actors-firms-design.md §§ 5.2, 5.2a, 5.4). Company scope throughout. A goal's
 # pressure is its readout on one 0-100 scale; its weight, from temperament (§ 5.3) and condition (§ 5.4), stays
-# within 0.5-1.5; the score is the product, with te_pa_goal_held_bonus for the goal held (te_pa_score_one,
-# te_pa_goals_effects.txt). Every number is a first guess. The readings te_pa_g_* are te_pa_gen_assess's
+# within 0.5-1.5; the score is the product, with te_pa_goal_held_bonus for the goal held and this turn's chance,
+# at most te_pa_goal_chance either way, for a goal with a pressure above 0 (te_pa_score_one, te_pa_goals_effects.txt). Every number is a first guess. The readings te_pa_g_* are te_pa_gen_assess's
 # (common/scripted_effects/te_pa_gen_effects.txt), written at the top of the turn.
 
 te_pa_pressure_max = 100
@@ -66,11 +66,14 @@ te_pa_trade_burden_value = {
 	max = 2
 }
 
-# The same for a trade policy being enacted.
+# The same for a trade policy closed to trade being enacted (Isolationism and its variants: the generated
+# te_pa_gen_trade_enacting_closed), by its stance against protection. The trade policies a firm may ask for are in
+# the law pick (private_actors_config.TRADE_POLICIES, the owner's of 2026-11-29), so their enactment is read once,
+# there, as its stance on the move (te_pa_v_law_enacting): an exporter is against Mercantilism enacted from Free
+# Trade and for it enacted from Protectionism.
 te_pa_trade_enacting_burden_value = {
 	value = 0
-	if = { limit = { owner = { te_pa_trade_enacting_protective = yes } } subtract = te_pa_v_trade }
-	else_if = { limit = { owner = { is_enacting_law = law_type:law_free_trade } } add = te_pa_v_trade }
+	if = { limit = { owner = { te_pa_gen_trade_enacting_closed = yes } } subtract = te_pa_v_trade }
 	min = 0
 	max = 2
 }
@@ -313,13 +316,16 @@ te_pa_p_law_value = {
 
 # ---------------------------------------------------------------------------
 # 5. Dominance: its Market Power (second pass § 6.2, te_pa_v_power: the share until its first turn on that build),
-# 0.4 reading 50 and 0.8 the full 100, and (Task 9, § 5.2) a
+# 0.5 reading 50 and 1 the full 100, and (Task 9, § 5.2) a
 # rival country's firm in the same region: te_pa_p_dom_rival while one of its concessions has a rival (te_pa_cn_rivals,
 # its quarter's count). 0 where no verb can serve it (§ 5.2a): Command Economy, Cooperative Ownership, or the Command or
 # Cooperative Economy antitrust law.
 # ---------------------------------------------------------------------------
 
-te_pa_p_dom_scale = 125
+# A first guess, the coordinator's, which the owner accepted on 2026-11-29 ("I like that tweak") after reading their 1926
+# game: "I think dominance might be a bit overrepresented still." 125 read Market Power 0.4 as 50 and took half that
+# save's firms to Dominance; at 100 a fresh choice there takes about 37%.
+te_pa_p_dom_scale = 100
 te_pa_p_dom_rival_term = 20
 
 te_pa_p_dom_power = {
@@ -482,7 +488,9 @@ te_pa_w_abroad_attach = -0.2
 te_pa_w_abroad_boom = 0.2
 te_pa_w_law_ig_gov = 0.2
 te_pa_w_law_failing = 0.1
-te_pa_w_dom_prosperous = 0.3
+# A first guess, the coordinator's, accepted by the owner on 2026-11-29 with te_pa_p_dom_scale (was 0.3): a
+# prosperous firm weighs Dominance a little more, no longer as much as a bold one does.
+te_pa_w_dom_prosperous = 0.15
 te_pa_w_dom_bold = 0.3
 te_pa_w_dom_boom = 0.2
 te_pa_w_dom_slump = -0.2

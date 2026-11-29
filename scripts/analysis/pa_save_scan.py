@@ -10,8 +10,9 @@ the second pass's balance test (docs/superpowers/specs/2026-11-28-private-actors
 seeking Dominance, goals held by at least 5% of firms, firms with a cartel, presses at 100, Boldness at 100,
 Standing at exactly 50, petitions for protection), then § 2's (each holding's holders and how many at 100, charters,
 secret holdings, sector share, concessions and their Trouble, the ledger's patronage lines) and the second pass's
-own figures (Market Power and its parts, ceilings, unpaid and over-ceiling holdings, the headquarters, Funds and the
-year's income, points bought). The save's date and the global te_pa_world_factor (the world's wealth against 1836,
+own figures (Market Power and its parts, with the raw trade advantage and world share behind two of them on a save
+that holds them, ceilings, unpaid and over-ceiling holdings, the headquarters, Funds and the year's income, points
+bought). The save's date and the global te_pa_world_factor (the world's wealth against 1836,
 which scales the price of strength) head the table. Quartile rows read min / q1 / median / q3 / max over the firms that hold the figure.
 
 --tag TAG adds, under the table, that country's firms, a row each, for every input. --csv OUT writes every firm of
@@ -94,6 +95,10 @@ from save_country_probe import (  # noqa: E402
 REPO = HERE.parents[1]
 GEN_CUSTOM_LOC = REPO / "common" / "customizable_localization" / "te_pa_gen_custom_loc.txt"
 GEN_VALUES = REPO / "common" / "script_values" / "te_pa_gen_values.txt"
+CORE_VALUES = REPO / "common" / "script_values" / "te_pa_core_values.txt"
+# The trade advantage part's ends when the checkout's values cannot be read (te_pa_reach_adv_lo, _hi: the coordinator's
+# provisional scale of 2026-11-29, which the raw reading's spread below is for sizing).
+ADV_ENDS_DEFAULT = (-0.10, 0.20)
 
 KEY_COMPANY_DB, KEY_COMPANY_TYPE = 0x5C81, 0x5C80
 KEY_CONTAINER_DB, KEY_CONTAINER_TAG, KEY_PARENT = 0x6553, 0x01CF, 0x0087
@@ -552,6 +557,17 @@ def checkout_tables(repo=REPO):
     return goods, int(m.group(1)) if m else None
 
 
+def adv_ends(repo=REPO):
+    """(te_pa_reach_adv_lo, te_pa_reach_adv_hi) from the checkout's te_pa_core_values.txt, ADV_ENDS_DEFAULT without."""
+    path = repo / CORE_VALUES.relative_to(REPO)
+    text = path.read_text(encoding="utf-8-sig") if path.exists() else ""
+    ends = []
+    for name, default in zip(("te_pa_reach_adv_lo", "te_pa_reach_adv_hi"), ADV_ENDS_DEFAULT):
+        m = re.search(rf"^{name} = (-?[0-9.]+)\s*$", text, re.M)
+        ends.append(float(m.group(1)) if m else default)
+    return tuple(ends)
+
+
 # ---------------------------------------------------------------- readings
 def numeric(vs):
     """The numeric variables of a record."""
@@ -583,6 +599,18 @@ def quartiles(xs):
     return " / ".join(fmt(x) for x in (xs[0], at(0.25), at(0.5), at(0.75), xs[-1]))
 
 
+def spread(xs):
+    """min / p10 / p25 / p50 / p75 / p90 / p95 / max by nearest rank, or '-' with none."""
+    xs = sorted(xs)
+    if not xs:
+        return "-"
+
+    def at(p):
+        return xs[min(len(xs) - 1, int(p * (len(xs) - 1) + 0.5))]
+
+    return " / ".join(fmt(x) for x in (xs[0], at(0.1), at(0.25), at(0.5), at(0.75), at(0.9), at(0.95), xs[-1]))
+
+
 def pct(n, d):
     return f"{n} ({100 * n / d:.0f}%)" if d else f"{n}"
 
@@ -608,8 +636,9 @@ def ledgers(data):
     return out
 
 
-def readings(data, gen_version=None):
-    """[(reading, text)] for one input, in the table's order."""
+def readings(data, gen_version=None, ends=None):
+    """[(reading, text)] for one input, in the table's order. `ends`, the trade advantage part's (lo, hi), defaults to
+    the checkout's."""
     rows = []
 
     def put(label, text):
@@ -671,6 +700,17 @@ def readings(data, gen_version=None):
     for part in POWER_PARTS:
         put(f"  {part}", quartiles([v[f"te_pa_{part}"] for v in V if f"te_pa_{part}" in v]))
     put("  untradeable output (Reach 1)", str(sum(v.get("te_pa_reach_local", 0) == 1 for v in V)))
+    # The raw readings behind two parts (2026-11-29), on a save made after the build that stores them: the trade
+    # advantage's spread, to size te_pa_reach_adv_lo and _hi so that few firms read full, and the world share's.
+    adv = [v["te_pa_export_adv"] for v in V if "te_pa_export_adv" in v]
+    if adv:
+        lo, hi = ends if ends is not None else adv_ends()
+        put("  trade advantage, raw: min / p10 / p25 / p50 / p75 / p90 / p95 / max; full / nothing",
+            f"{spread(adv)}; {pct(sum(x >= hi for x in adv), len(adv))} at {hi:+g} or more / "
+            f"{pct(sum(x <= lo for x in adv), len(adv))} at {lo:+g} or less")
+    world_share = [v["te_pa_world_share"] for v in V if "te_pa_world_share" in v]
+    if world_share:
+        put("  world share, raw: min / p10 / p25 / p50 / p75 / p90 / p95 / max", spread(world_share))
     put("Headquarters found / its state is the seat",
         f"{sum('te_pa_hq_state' in r for r in raw)} / {sum(v.get('te_pa_seat_hq', 0) == 1 for v in V)}")
     put("Boldness", quartiles(bold))
@@ -717,7 +757,16 @@ def table(header, rows):
 def readings_table(columns, gen_version=None):
     """The readings of several inputs side by side: columns is [(label, extract)]."""
     per = [readings(data, gen_version) for _, data in columns]
-    labels = [k for k, _ in per[0]] if per else []
+    # every input's labels in order, so a line only some inputs have (the raw readings, 2026-11-29) still shows
+    labels = []
+    for p in per:
+        at = 0
+        for k, _ in p:
+            if k in labels:
+                at = labels.index(k) + 1
+            else:
+                labels.insert(at, k)
+                at += 1
     looked = [dict(p) for p in per]
     return table(["Reading"] + [label for label, _ in columns], [[k] + [p.get(k, "-") for p in looked] for k in labels])
 

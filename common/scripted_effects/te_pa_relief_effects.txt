@@ -481,9 +481,10 @@ te_pa_answer_relief_refuse = {
 }
 
 # Company scope (scope:te_pa_home). A Rescue: what it asked for (the tariff kept five years, Task 5b's pledge, or the
-# relief line); Connections +10 and one Grievance cleared; every firm's Boldness +5 for ten years (the country's
-# swing: a second rescue of the same firm adds again); the count of its rescues ("Too Large to Break"'s second
-# cause); and its Survival streak starts over.
+# relief line); Connections +10 and a point of Grievance cleared (never below 0: Grievance fades by a share of itself
+# a year, so it may be less than one); every firm's Boldness +5 for ten years (the country's swing: a second rescue of
+# the same firm adds again); the count of its rescues ("Too Large to Break"'s second cause); and its Survival streak
+# starts over.
 te_pa_relief_rescue = {
 	te_pa_relief_grant_ask = yes
 	custom_tooltip = {
@@ -494,7 +495,9 @@ te_pa_relief_rescue = {
 		limit = { te_pa_v_griev > 0 }
 		custom_tooltip = {
 			text = te_pa_relief_griev_tt
+			# A point, or what is left of a faded one (te_pa_griev_tidy: never below 0).
 			change_variable = { name = te_pa_griev add = -1 }
+			te_pa_griev_tidy = yes
 		}
 	}
 	custom_tooltip = {

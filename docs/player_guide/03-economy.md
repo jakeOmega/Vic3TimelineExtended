@@ -667,7 +667,7 @@ from what the firm faces:
 | A Protected Market | Its output selling below its base price while your market imports it, or no tariff on that import |
 | Security of Its Assets Abroad | Trouble at its concessions abroad, the most troubled one's, weighed by its strength |
 | A Friendly Law | A law in force or being enacted that hurts its sector, one being enacted that helps it, a law you could enact that would help it, or your tariffs: none on its output while your market imports it, or one on an input it buys |
-| Dominance | Its Market Power (below: 40 reads 50, 80 the full 100); 20 more while a firm of another country contests one of its concessions; nothing under Command Economy or Cooperative Ownership |
+| Dominance | Its Market Power (below: 50 reads 50, 100 the full 100); 20 more while a firm of another country contests one of its concessions; nothing under Command Economy or Cooperative Ownership |
 | Labor Peace | Turmoil and radicals in its seat, the state with most of its buildings; a labor law being enacted against it; a strike; a harsh company town of its; half under Corporatized Unions |
 | A Technical Lead | Technologies its buildings use that you haven't researched; weighed at half under No IP Protection and State Intellectual Property |
 | Survival | Low or falling prosperity, months of failing, a banking downturn or panic, a law that would end private ownership, or Managed Fossil Phaseout for a coal or oil firm |
@@ -676,9 +676,10 @@ The executive's temperament weighs each pressure by 0.5 to 1.5: a bold
 executive leans toward Dominance and a technical lead, and one with strong
 views on workers, kindly or harsh, toward labor peace. So does how the firm is
 doing: a failing firm weighs Survival up,
-a prosperous one Dominance. The score is pressure times weight, and the goal a
-firm already holds gets 15 more, so a goal changes only when another clearly
-outscores it. The firm's row on the tab names its goal and, under it, a
+a prosperous one Dominance, a little. The score is pressure times weight, plus
+a chance of up to 5 either way each turn for a goal with any pressure, and the
+goal a firm already holds gets 15 more, so a goal changes only when another
+clearly outscores it. The firm's row on the tab names its goal and, under it, a
 keyword for the reason, such as Input Prices: hover the goal for what the firm
 wants and what it does about it, the keyword for what the reason means, and the
 cell beside them for the reading behind it ("Input Prices: Iron costs 34% more
@@ -710,9 +711,10 @@ on your market times its reach. Hold is its share of what your market consumes
 of its good, the levels of its building types it owns over all such levels in
 your market, less what the market imports. Reach is its freedom from the world
 price, the largest of three: the import tariff on its good (a third a level,
-and all of it under a closed trade policy), your market's share of the world's
-production of the good (all of it at a quarter), and its advantage in exporting
-the good. A good that can't be traded, such as electricity or services, gives
+and all of it under a closed trade policy), the square root of your market's
+share of the world's production of the good (a hundredth reads a tenth, a
+quarter half, all of it in full), and your country's advantage in exporting the
+good (nothing at 10% below par, a third at par, all of it at 20% above). A good that can't be traded, such as electricity or services, gives
 full reach, so a utility's Market Power is its hold. The firm's page in the
 Private Actors window shows the parts. Dominance, the cartel, an AI government's
 actions against a firm and its Boldness all read it. You get a notification when one of your firms starts failing or
@@ -895,7 +897,10 @@ comes six months after the petition. If you let the event lapse, the firm's
 posture answers for you, and the alert turns red two months before the end
 while the firm still has the posture it started with, since that answer is then
 one you never chose; setting any posture on the firm's page turns it back to
-yellow. Only a refusal raises the firm's Grievance. One petition runs at a
+yellow. Only a refusal raises the firm's Grievance, and every refusal costs the
+firm 10 Connections (forbidding a concession abroad costs 30, and letting a
+failing firm fail costs none). Grievance fades by a twentieth of itself each
+year, so half of it is gone in about fourteen years. One petition runs at a
 time, and none comes within a year of the last; a firm you refused or left
 unanswered waits five years before asking for the same thing again.
 
@@ -998,14 +1003,16 @@ you for what would serve that goal:
 |---|---|
 | Cheaper Inputs | An import tariff one level lower on an input your market imports, or Antitrust Enforcement when a cartel your antitrust law allows sells it an input |
 | A Protected Market | An import tariff one level higher on its output while your market imports it, under a trade policy that collects tariffs |
-| A Friendly Law | The law you could enact that would favor it most |
+| A Friendly Law | The law you could enact that would favor it most. A trade policy counts: Free Trade for a firm whose market exports its output or imports its inputs, Protectionism for one whose output your market imports, never Isolationism or its variants. A law of its sector wins a tie |
 | Labor Peace | The labor law you could enact that would favor it most |
 
 Under the Tax Code's customs option your tariffs are legislated, so no firm
 asks for one. While the petition runs, the other firms that stand to gain or
 lose spend Connections on it, once each: 5 or 10, by how much it weighs on
 them. Makers of a good stand against a lower tariff on it and buyers against a
-higher one; for a law, the firms its sector favors or burdens. The Politics
+higher one; for a law, the firms its sector favors or burdens; for a trade
+policy, the firms by what your market imports and exports of what they make
+and buy. The Politics
 section shows the petition, each side's total and the three firms that put in
 most, and the event names them.
 

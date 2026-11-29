@@ -566,12 +566,19 @@ class Law:
 
 
 def law_catalog(data: Data) -> list[Law]:
-    """The covered laws that exist, in the table's order, numbered from 1."""
+    """The covered laws that exist, in the table's order, numbered from 1; then the trade policies a firm may ask
+    for (cfg.TRADE_POLICIES' candidates, the owner's of 2026-11-29), numbered after them, so no number a save holds
+    moves. A candidate's one term is its protection stance signed by the move (cfg.trade)."""
     laws = []
     for group, rows in cfg.LAW_TABLE.items():
         for key, row in rows.items():
             if key in data.laws:
                 laws.append(Law(key, group, len(laws) + 1, row, tuple(data.law_techs(key)), data.law_has_can_enact(key)))
+    for key, policy in cfg.TRADE_POLICIES.items():
+        if policy.candidate and key in data.laws:
+            row = cfg.row(cfg.trade(policy.protection), why=policy.why)
+            laws.append(Law(key, cfg.TRADE_POLICY_GROUP, len(laws) + 1, row, tuple(data.law_techs(key)),
+                            data.law_has_can_enact(key)))
     return laws
 
 
@@ -1112,7 +1119,10 @@ def render_law_pick(plan: Plan) -> str:
     lines = ["te_pa_gen_law_pick = {"]
     for name in ("worst", "worst_law", "best", "best_law", "enacting", "enacting_law"):
         lines.append(f"\tset_variable = {{ name = te_pa_g_law_{name} value = 0 }}")
-    lines += [f"\tte_pa_gen_law_pick_in_force = {{ LAW = {law.key} N = {law.index} }}" for law in signed]
+    # The trade policy in force is read by its burden (te_pa_trade_burden_value), and its own stance is 0 (no move),
+    # so the in-force pick leaves the trade policies out.
+    lines += [f"\tte_pa_gen_law_pick_in_force = {{ LAW = {law.key} N = {law.index} }}" for law in signed
+              if law.group != cfg.TRADE_POLICY_GROUP]
     lines += [f"\tte_pa_gen_law_pick_open = {{ LAW = {law.key} N = {law.index} }}" for law in signed]
     lines += ["\tif = {", "\t\tlimit = { owner = { enacting_any_law = yes } }"]
     lines += [f"\t\tte_pa_gen_law_pick_enacting = {{ LAW = {law.key} N = {law.index} }}" for law in signed]
@@ -2632,6 +2642,13 @@ def render_triggers(plan: Plan) -> str:
         lines.append("}")
         parts.append(_block(lines))
     parts.append(render_enacting_groups(plan))
+    closed = ["# Scope: a country. It is enacting a trade policy no firm asks for, one closed to trade",
+              "# (private_actors_config.TRADE_POLICIES): te_pa_trade_enacting_burden_value's case. The policies a firm",
+              "# may ask for are in the law pick, so their enactment is read there, once.",
+              "te_pa_gen_trade_enacting_closed = {", "\tOR = {"]
+    closed += [f"\t\tis_enacting_law = law_type:{key}" for key, policy in cfg.TRADE_POLICIES.items()
+               if not policy.candidate]
+    parts.append(_block(closed + ["\t}", "}"]))
     parts.append(render_trust_triggers(plan))
     parts.append(render_charter_trigger(plan))
     parts.append(render_town_reads(plan)[0])
@@ -2654,6 +2671,17 @@ def render_term(term) -> list[str]:
         return [f"\tadd = {{ value = te_pa_gen_labor_band multiply = {weight} }}"]
     if term.kind == "campaign":
         return [f"\tadd = {{ value = te_pa_gen_campaign_share multiply = {weight} }}"]
+    if term.kind == "trade":
+        # + from a freer place, - from a more shielding one; a branch no place in TRADE_POLICIES can take is left out
+        places = {policy.protection for policy in cfg.TRADE_POLICIES.values()}
+        lines = []
+        if min(places) < term.arg:
+            lines.append(f"\tif = {{ limit = {{ owner = {{ te_pa_gen_trade_pos < {term.arg} }} }} add = te_pa_trade_stance_value }}")
+        if max(places) > term.arg:
+            keyword = "else_if" if lines else "if"
+            lines.append(f"\t{keyword} = {{ limit = {{ owner = {{ te_pa_gen_trade_pos > {term.arg} }} }}"
+                         f" subtract = te_pa_trade_stance_value }}")
+        return lines
     raise ValueError(f"unknown term kind {term.kind!r}")
 
 
@@ -2716,9 +2744,21 @@ def render_values(plan: Plan) -> str:
         "\tmax = 1",
         "}",
     ]))
+    trade_pos = [
+        "# Scope: a country. Its trade policy's place on the firm's protection axis (private_actors_config.",
+        "# TRADE_POLICIES, the owner's of 2026-11-29): 0 the freest, 3 a policy closed to trade; 0 with none listed.",
+        "# A trade policy's stance for a firm is its protection stance signed by the move from this place.",
+        "te_pa_gen_trade_pos = {",
+        "\tvalue = 0",
+    ]
+    for position, (key, policy) in enumerate(cfg.TRADE_POLICIES.items()):
+        keyword = "if" if position == 0 else "else_if"
+        trade_pos.append(f"\t{keyword} = {{ limit = {{ has_law = law_type:{key} }} value = {policy.protection} }}")
+    parts.append(_block(trade_pos + ["}"]))
     parts.append(
         "# Scope: a company. Its stance on each covered law, -2 (burdens it) to +2 (favors it): § 8.1's table\n"
-        "# (private_actors_config.LAW_TABLE), summed over its sector and clamped. A law with no terms reads 0.\n"
+        "# (private_actors_config.LAW_TABLE), summed over its sector and clamped, then the trade policies a firm may\n"
+        "# ask for (TRADE_POLICIES), its protection stance signed by the move. A law with no terms reads 0.\n"
     )
     parts += [render_stance(law) for law in plan.laws]
 
