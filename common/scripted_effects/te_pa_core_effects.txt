@@ -300,9 +300,14 @@ te_pa_read_power = {
 		set_variable = { name = te_pa_reach_tariff value = 0 }
 		set_variable = { name = te_pa_reach_world value = 0 }
 		set_variable = { name = te_pa_reach_adv value = 0 }
+		te_pa_drop = { VAR = te_pa_world_share }
 	}
 	else = {
 		set_variable = { name = te_pa_reach_tariff value = te_pa_reach_tariff_value }
+		# The world share part is the square root of the share (the owner, 2026-11-29): its market's share of the world's
+		# production of its main output, kept on the firm, and its root, held to 0-1 (te_pa_reach_world_value).
+		set_variable = { name = te_pa_world_share value = te_pa_gen_world_share }
+		te_set_sqrt = { IN = var:te_pa_world_share OUT = te_pa_reach_world }
 		set_variable = { name = te_pa_reach_world value = te_pa_reach_world_value }
 		set_variable = { name = te_pa_reach_adv value = te_pa_reach_adv_value }
 	}

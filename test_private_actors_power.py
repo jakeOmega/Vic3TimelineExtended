@@ -268,7 +268,7 @@ class PowerTest(unittest.TestCase):
         self.assertIn(("max", "1"), ops, name)
 
     def test_the_named_first_guesses(self):
-        for name, number in (("te_pa_reach_world_full", 0.25), ("te_pa_reach_adv_lo", -0.3), ("te_pa_reach_adv_hi", 0),
+        for name, number in (("te_pa_reach_adv_lo", -0.3), ("te_pa_reach_adv_hi", 0),
                              ("te_pa_reach_tariff_step", 0.3334), ("te_pa_reach_closed", 1)):
             with self.subTest(name=name):
                 self.assertEqual(float(self.values[name][1]), number)
@@ -320,12 +320,33 @@ class PowerTest(unittest.TestCase):
         self.assertIn("has_law_or_variant", str(dict(items(closed))["limit"]))
         self.assertEqual(dict(items(closed))["value"], "te_pa_reach_closed")
         world = self.ops("te_pa_reach_world_value")
-        self.assertEqual(world[0], ("value", "te_pa_gen_world_share"))
-        self.assertEqual(dict(items(dict(world)["divide"]))["value"], "te_pa_reach_world_full")
+        self.assertEqual(world[0], ("value", "te_pa_v_reach_world"))
         adv = self.ops("te_pa_reach_adv_value")
         self.assertEqual(adv[:2], [("value", "te_pa_gen_export_adv"), ("subtract", "te_pa_reach_adv_lo")])
         span = list(items(dict(adv)["divide"]))
         self.assertEqual(span[:2], [("value", "te_pa_reach_adv_hi"), ("subtract", "te_pa_reach_adv_lo")])
+
+    def test_the_world_share_part_is_the_square_root_of_the_share(self):
+        """The owner, 2026-11-29: "I do wonder if the World Share maybe should be nonlinear, with 100 at 100% of global
+        supply, and maybe 50 at 25% of supply - so maybe something like sqrt(global supply) * 100?" The turn keeps the
+        share on the firm, takes its root with the mod's te_set_sqrt into the part, then holds the part to 0-1."""
+        self.assertNotIn("te_pa_reach_world_full", self.values)
+        share = self.read_power.index("set_variable = { name = te_pa_world_share value = te_pa_gen_world_share }")
+        root = self.read_power.index("te_set_sqrt = { IN = var:te_pa_world_share OUT = te_pa_reach_world }")
+        held = self.read_power.index("set_variable = { name = te_pa_reach_world value = te_pa_reach_world_value }")
+        self.assertLess(share, root)
+        self.assertLess(root, held)
+        self.assertLess(held, self.read_power.index("name = te_pa_reach value = "))
+        # a local good keeps no share (its parts are not read)
+        at = self.read_power.index("limit = { var:te_pa_reach_local ?= 1 }")
+        local = self.read_power[at:self.read_power.index("else = {", at)]
+        self.assertIn("te_pa_drop = { VAR = te_pa_world_share }", local)
+        self.assertEqual(self.ops("te_pa_reach_world_value"), [("value", "te_pa_v_reach_world"), ("min", "0"),
+                                                               ("max", "1")])
+        # the mod's root: te_set_sqrt sets the input, stores te_sqrt and removes the input
+        sqrt = block(read("common/scripted_effects/te_math_effects.txt"), "te_set_sqrt")
+        self.assertIn("set_variable = { name = $OUT$ value = te_sqrt }", sqrt)
+        self.assertIn("te_sqrt = {", read("common/script_values/te_math_generated.txt"))
 
     def test_the_reader_falls_back_on_the_share(self):
         ops = self.ops("te_pa_v_power")

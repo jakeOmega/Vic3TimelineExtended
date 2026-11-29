@@ -258,9 +258,6 @@ te_pa_share_value = {
 # laws' big and small firm. The firm's weight in the economy (te_pa_funds_level_share) is another reading.
 # ---------------------------------------------------------------------------
 
-# A first guess (second pass § 6.2, the designer's scale): the world share counts in full at a quarter of the world's
-# production of the good.
-te_pa_reach_world_full = 0.25
 # A first guess (§ 6.2): the trade advantage counts 0 at a relative export advantage of -0.3 or below and in full at 0
 # or above (read in the owner's 1882 game from -0.58, Byzantium's iron, to +0.19, Russia's grain).
 te_pa_reach_adv_lo = -0.3
@@ -314,11 +311,14 @@ te_pa_reach_tariff_value = {
 	max = 1
 }
 
-# Company scope, the turn. Reach's world share part: its market's share of the world's production of its main output
-# (te_pa_gen_world_share, 0 for a good the cache holds none of), full at te_pa_reach_world_full.
+# Company scope, the turn. Reach's world share part: the square root of its market's share of the world's production of
+# its main output (te_pa_world_share, from te_pa_gen_world_share, 0 for a good the cache holds none of), which
+# te_pa_read_power takes with te_set_sqrt into te_pa_reach_world before this holds it to 0-1: a hundredth of the world's
+# supply reads 0.1, a quarter 0.5, all of it 1. The owner, 2026-11-29: "I do wonder if the World Share maybe should be
+# nonlinear, with 100 at 100% of global supply, and maybe 50 at 25% of supply - so maybe something like sqrt(global
+# supply) * 100?" It replaced a straight line full at a quarter (te_pa_reach_world_full, the designer's 0.25).
 te_pa_reach_world_value = {
-	value = te_pa_gen_world_share
-	divide = { value = te_pa_reach_world_full min = 0.01 }
+	value = te_pa_v_reach_world
 	min = 0
 	max = 1
 }
