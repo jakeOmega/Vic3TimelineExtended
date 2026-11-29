@@ -3096,7 +3096,8 @@
   "suit",
   "law",
   "relief",
-  "protection"
+  "protection",
+  "rights"
  ],
  "pa_tiers": [
   "routine",
@@ -3638,6 +3639,22 @@
   "161": [
    "outcome",
    "regains a legal basis for its concession"
+  ],
+  "162": [
+   "outcome",
+   "has its government obtain the rights it asked for"
+  ],
+  "163": [
+   "outcome",
+   "is let down: its government did not obtain the rights it pledged"
+  ],
+  "164": [
+   "state",
+   "loses its pledge of rights: the state changed hands"
+  ],
+  "165": [
+   "outcome",
+   "has its government sign an investment treaty for it"
   ]
  }
 }
