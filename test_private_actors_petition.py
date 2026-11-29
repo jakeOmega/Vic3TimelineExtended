@@ -157,6 +157,23 @@ class AskTest(unittest.TestCase):
         for _g, ask, _c in branches:
             self.assertIn(f"{ask} = yes", can_ask)
 
+    def test_a_law_is_asked_for_only_above_the_one_being_enacted(self):
+        """A reviewer's finding, 2026-11-29: with ties drawn, a firm's best law may be another of the same stance as
+        the law being enacted, and a pledge for it would compete with the enactment the firm itself backs. While a law
+        is being enacted the firm asks only for one it favors strictly more; with none the test is not read, so the
+        common case is as before."""
+        ask = block(POLITICS_TRIGGERS, "te_pa_pt_ask_law")
+        self.assertRegex(ask, r"trigger_if = \{\s*limit = \{ owner = \{ enacting_any_law = yes \} \}\s*"
+                              r"te_pa_v_law_enacting < te_pa_v_law_best\s*\}")
+        # the very law being enacted is still left out by number, and the best must favor it at all
+        self.assertIn("te_pa_enacting_law_firm >= var:te_pa_g_law_best_law", ask)
+        self.assertIn("te_pa_v_law_best > 0", ask)
+        # both stances are the same pick's (te_pa_gen_law_pick), each 0 when unset
+        goals = text("common/script_values/te_pa_goals_values.txt")
+        for name, var in (("te_pa_v_law_enacting", "te_pa_g_law_enacting"), ("te_pa_v_law_best", "te_pa_g_law_best")):
+            self.assertIn(f"{name} = {{ value = 0 if = {{ limit = {{ has_variable = {var} }} value = var:{var} }} }}",
+                          goals)
+
     def test_each_ask_writes_its_law_or_its_good_and_level(self):
         pick = block(POLITICS_EFFECTS, "te_pa_pt_pick")
         parts = re.split(r"name = te_pa_move_ask value = ", pick)[1:]
