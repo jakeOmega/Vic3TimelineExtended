@@ -252,6 +252,8 @@ te_pa_sa_break_town_sgui = {
 		custom_tooltip = {
 			text = te_pa_sa_break_town_does_tt
 			te_pa_sa_break_town = yes
+			# The second pass's W3: the town's line leaves the state card at once.
+			te_pa_cards_refresh_click = yes
 		}
 		te_pa_sa_cost = { SIZE = full }
 	}

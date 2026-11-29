@@ -1,0 +1,198 @@
+﻿# ============================================================================
+# PRIVATE ACTORS: the state card's lines (te_pa_card_effects.txt; gui/te_state_panel_widgets.gui, te_state_pa_card;
+# the second pass's Task W3, spec docs/superpowers/specs/2026-11-28-private-actors-second-pass-design.md § 6.6)
+# ============================================================================
+# No new number. Each figure is the holding's effect on its state as its modifier applies it: the multiplier the state
+# pulse or the firm's quarter applies the modifier at, times the unit yield the modifier is generated from
+# (te_pa_gen_values.txt, from private_actors_config.py), the same named values the chips' and the window's hovers
+# read. A figure that lowers something the player wants lower (mortality, radicals) is negative, as the modifier's
+# line is.
+
+# ---------------------------------------------------------------------------
+# A line's figures, in the line's state (te_pa_k_add stages them there; scope:te_pa_k_line_firm its firm)
+# ---------------------------------------------------------------------------
+
+# The works and the headquarters: the relief line's lift at the firm's seat (te_pa_relief_lift_<type>, "Relief Works",
+# the throughput of the firm's building types, applied whole while its line runs: te_pa_gen_lift_apply), when this
+# state carries the firm's own.
+te_pa_k_lift_v1 = {
+	value = 0
+	if = {
+		limit = {
+			var:te_pa_st_lift_on ?= 1
+			has_variable = te_pa_st_lift_type
+			scope:te_pa_k_line_firm ?= { has_variable = te_pa_g_type }
+			var:te_pa_st_lift_type >= scope:te_pa_k_line_firm.var:te_pa_g_type
+			var:te_pa_st_lift_type <= scope:te_pa_k_line_firm.var:te_pa_g_type
+		}
+		value = te_pa_gen_relief_lift
+	}
+}
+
+# A foundation: te_pa_found_<type> at te_pa_st_found_mult_value (its strength over 100), education access and
+# mortality.
+te_pa_k_found_str = {
+	value = 0
+	if = {
+		limit = { has_variable = te_pa_st_found_str }
+		value = var:te_pa_st_found_str
+	}
+}
+te_pa_k_found_v1 = {
+	value = te_pa_st_found_mult_value
+	multiply = te_pa_gen_found_education
+}
+te_pa_k_found_v2 = {
+	value = te_pa_st_found_mult_value
+	multiply = te_pa_gen_found_mortality
+	multiply = -1
+}
+
+# A company town: te_pa_town_mild_<type> or te_pa_town_harsh_<type> at te_pa_st_town_mult_value (its strength over
+# te_pa_town_full). Mild: radicals and loyalists from changes in standard of living, and migration pull. Harsh: the
+# throughput of the firm's building types in the state.
+te_pa_k_town_str = {
+	value = 0
+	if = {
+		limit = { has_variable = te_pa_st_town_str }
+		value = var:te_pa_st_town_str
+	}
+}
+te_pa_k_town_sol = {
+	value = te_pa_st_town_mult_value
+	multiply = te_pa_gen_town_sol
+	multiply = -1
+}
+te_pa_k_town_migration = {
+	value = te_pa_st_town_mult_value
+	multiply = te_pa_gen_town_migration
+}
+te_pa_k_town_tp = {
+	value = te_pa_st_town_mult_value
+	multiply = te_pa_gen_town_throughput
+}
+
+# A laboratory: te_pa_lab_<type> is a country modifier, so its throughput edge is the whole country's, the one the
+# firm's quarter keeps for its row (te_pa_lab_tp, te_pa_lab_tp_value: strength over 100 times the Intellectual
+# Property law's factor times its unit yield); and the firm's research counts more by te_pa_gen_research_lab_extra at
+# its strength over 100, as the tab's te_pa_row_lab_research reads it.
+te_pa_k_lab_str = {
+	value = 0
+	if = {
+		limit = { scope:te_pa_k_line_firm ?= { has_variable = te_pa_lab } }
+		value = scope:te_pa_k_line_firm.var:te_pa_lab
+	}
+}
+te_pa_k_lab_tp = {
+	value = 0
+	if = {
+		limit = { scope:te_pa_k_line_firm ?= { has_variable = te_pa_lab_tp } }
+		value = scope:te_pa_k_line_firm.var:te_pa_lab_tp
+	}
+}
+te_pa_k_lab_research = {
+	value = te_pa_k_lab_str
+	divide = 100
+	multiply = te_pa_gen_research_lab_extra
+}
+
+# A concession, its slot loaded into the state's work variables (te_pa_cn_load): te_pa_concession_<type> at
+# te_pa_cn_mult_value (its strength over 100 in a country; on the frontier none, its yield the trading post), the
+# throughput of the firm's building types in the state, whoever owns them. Its strength and Trouble are
+# te_pa_v_cn_w_str and te_pa_v_cn_w_trouble.
+te_pa_k_cn_v1 = {
+	value = te_pa_cn_mult_value
+	multiply = te_pa_gen_concession_throughput
+}
+
+# A trading post, on its home's colony state: te_pa_post_<type> at te_pa_cn_post_mult (its strength over 100, twice
+# over while Back on the frontier's pledge speeds it), colony growth.
+te_pa_k_post_str = {
+	value = 0
+	if = {
+		limit = { has_variable = te_pa_st_post_str }
+		value = var:te_pa_st_post_str
+	}
+}
+te_pa_k_post_v1 = {
+	value = te_pa_cn_post_mult
+	multiply = te_pa_gen_post_colony_growth
+}
+
+# 1 on the first line of its firm in the state, so the GUI draws the firm's name over it: a firm's lines are made one
+# after another in this order (te_pa_k_firm_lines), the works or headquarters, the foundation, the town, the laboratory.
+te_pa_k_head_found = {
+	value = 1
+	if = {
+		limit = { te_pa_k_firm_marked_here = yes }
+		value = 0
+	}
+}
+te_pa_k_head_town = {
+	value = 1
+	if = {
+		limit = {
+			OR = {
+				te_pa_k_firm_marked_here = yes
+				te_pa_k_firm_found_here = yes
+			}
+		}
+		value = 0
+	}
+}
+te_pa_k_head_lab = {
+	value = 1
+	if = {
+		limit = {
+			OR = {
+				te_pa_k_firm_marked_here = yes
+				te_pa_k_firm_found_here = yes
+				te_pa_k_firm_town_here = yes
+			}
+		}
+		value = 0
+	}
+}
+
+# ---------------------------------------------------------------------------
+# The card (container scope, a line; read as ScriptContainer.MakeScope.ScriptValue('<name>'))
+# ---------------------------------------------------------------------------
+
+# A holding's line under the name: every kind but the works and the headquarters, which are the name's own line.
+te_pa_k_shows_line = {
+	value = 1
+	if = {
+		limit = {
+			OR = {
+				var:te_pa_k_kind ?= 1
+				var:te_pa_k_kind ?= 8
+			}
+		}
+		value = 0
+	}
+}
+# Its first figure: every holding's, and the works' or headquarters' while its relief works run there.
+te_pa_k_shows_v1 = {
+	value = te_pa_k_shows_line
+	if = {
+		limit = {
+			has_variable = te_pa_k_v1
+			var:te_pa_k_v1 > 0
+		}
+		value = 1
+	}
+}
+# Its second: a foundation's mortality, a mild town's migration pull, a laboratory's research.
+te_pa_k_shows_v2 = {
+	value = 0
+	if = {
+		limit = {
+			OR = {
+				var:te_pa_k_kind ?= 2
+				var:te_pa_k_kind ?= 3
+				var:te_pa_k_kind ?= 5
+			}
+		}
+		value = 1
+	}
+}

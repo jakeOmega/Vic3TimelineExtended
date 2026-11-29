@@ -465,6 +465,30 @@ class PrivateActorsTeardownTest(unittest.TestCase):
         self.assertTrue(family)
         self.assertEqual(removed, family)
 
+    def test_teardown_destroys_the_cards(self):
+        # The second pass's W3: the state view's Private Actors card. Every state's lines (script containers on its
+        # list te_pa_st_cards) are destroyed and the index te_pa_card_states cleared, once for the world: the first
+        # country's teardown takes them all, and the next finds the index gone. Nothing rebuilds them with the rule off
+        # (te_pa_quarter, the clicks); the rule back on, each country's next quarter makes them again.
+        self.assertIn("te_pa_cards_teardown", keys(self.effects["te_pa_teardown"]))
+        cards = top("common/scripted_effects/te_pa_card_effects.txt")
+        teardown = cards["te_pa_cards_teardown"]
+        found = pairs(walk(teardown.children))
+        self.assertIn(("has_global_variable_list", "te_pa_card_states"), found)
+        self.assertIn(("variable", "te_pa_card_states"), found)
+        self.assertIn(("clear_global_variable_list", "te_pa_card_states"), found)
+        self.assertIn(("te_pa_k_state_clear", "yes"), found)
+        self.assertIn(("destroy_container", "yes"), found)
+        state = pairs(walk(cards["te_pa_k_state_clear"].children))
+        self.assertIn(("clear_variable_list", "te_pa_st_cards"), state)
+        self.assertIn(("variable", "te_pa_st_cards"), state)
+        # the holdings themselves stay: no state's foundation, town or slot record is touched
+        touched = {n.value for n in walk(teardown.children) if n.key in ("VAR", "remove_variable")}
+        touched |= {n.value for n in walk(cards["te_pa_k_state_clear"].children) if n.key in ("VAR", "remove_variable")}
+        self.assertFalse({v for v in touched if v.startswith(("te_pa_st_found", "te_pa_st_town", "te_pa_c1_",
+                                                              "te_pa_c2_", "te_pa_st_post"))})
+        self.assertNotIn("te_pa_cards_refresh", keys(teardown))
+
     def test_the_teardown_takes_pulled_abroad(self):
         # Task 10: the four country costs off the country (defiance, a broken pledge, a reversal, a play's reduced
         # infamy), the redress, the protector countdown, a candidate's request and the marks of moves abroad (the

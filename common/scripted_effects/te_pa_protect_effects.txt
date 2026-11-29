@@ -1532,6 +1532,8 @@ te_pa_cmd_inquire = {
 		}
 	}
 	te_pa_ab_refresh = yes
+	# The second pass's W3: the state card's line of it at once, whose Inquire reads its te_pa_ab_inq.
+	te_pa_cards_refresh_click = yes
 }
 
 te_pa_pr_inquire = {

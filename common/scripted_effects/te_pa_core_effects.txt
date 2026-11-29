@@ -444,6 +444,9 @@ te_pa_quarter = {
 	# Task 10: the country modifiers of defiance, a broken pledge, a reversal and a play pressed; an AI government's
 	# suit against a defiant firm (te_pa_protect_effects.txt).
 	te_pa_pr_quarter = yes
+	# The second pass's W3: the state view's Private Actors card, a line a holding in this country's states, after
+	# everything above has moved them (te_pa_card_effects.txt).
+	te_pa_cards_refresh = yes
 }
 
 # Company scope. A quarter of a year's Funds (a claim on the investment pool: nothing moves), Connections and
@@ -866,6 +869,8 @@ te_pa_teardown = {
 	te_pa_abroad_teardown = yes
 	# Task 10: the four country modifiers, the redress, the protector countdown, the marks of moves abroad.
 	te_pa_protect_teardown = yes
+	# The second pass's W3: every state's card lines and their index, once for the world (te_pa_card_effects.txt).
+	te_pa_cards_teardown = yes
 	if = {
 		limit = { has_variable_list = te_pa_rows }
 		every_in_list = {
