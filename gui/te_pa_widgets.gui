@@ -1695,6 +1695,17 @@ types te_pa_widget_types
 				}
 				te_pa_page_kv = {
 					blockoverride "kv_tooltip" {
+						tooltip = "te_pa_aw_inc_trade_tt"
+					}
+					blockoverride "kv_label" {
+						text = "te_pa_aw_l_trade"
+					}
+					blockoverride "kv_value" {
+						raw_text = "@money![ScriptContainer.GetVariableValue('te_pa_r_inc_trade')|D0]"
+					}
+				}
+				te_pa_page_kv = {
+					blockoverride "kv_tooltip" {
 						tooltip = "te_pa_aw_inc_relief_tt"
 					}
 					blockoverride "kv_label" {
@@ -2453,8 +2464,8 @@ types te_pa_widget_types
 	### The eight goals (§ 6.6): each its score as a bar, the held one ticked,
 	### its name a concept link, its pressure and weight on its row's hover.
 	### Then the firm's position: the law being enacted and its stance, its
-	### Grievance, its campaign money, a pledge and a retrenchment while either
-	### runs.
+	### Grievance, its campaign money, a pledge, a pledge of investment rights
+	### (the Concessions track's C7) and a retrenchment while any runs.
 	type te_pa_page_goals = flowcontainer {
 		direction = vertical
 		ignoreinvisible = yes
@@ -2611,6 +2622,11 @@ types te_pa_widget_types
 			visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_pl_kind'), '(CFixedPoint)0' )]"
 			tooltip = "te_pa_row_pledge_tt"
 			text = "te_pa_det_pledge"
+		}
+		te_pa_line = {
+			visible = "[ScriptContainer.HasVariable('te_pa_r_rp_state')]"
+			tooltip = "te_pa_row_rights_pledge_tt"
+			text = "te_pa_det_rights_pledge"
 		}
 		te_pa_line = {
 			visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_retrench'), '(CFixedPoint)0' )]"
@@ -3831,7 +3847,7 @@ types te_pa_widget_types
 			text = "te_pa_aw_holding_cn"
 		}
 		blockoverride "card_status" {
-			text = "[SelectLocalization( GreaterThanOrEqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_row_holding_rank_cn'), '(CFixedPoint)4' ), 'te_pa_aw_status_action', SelectLocalization( GreaterThanOrEqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_row_holding_rank_cn'), '(CFixedPoint)3' ), 'te_pa_aw_status_trouble', SelectLocalization( GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_page_cn_above'), '(CFixedPoint)0' ), 'te_pa_aw_status_above', SelectLocalization( GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_page_cn_unpaid'), '(CFixedPoint)0' ), 'te_pa_aw_status_unpaid', 'te_pa_empty' ) ) ) )]"
+			text = "[SelectLocalization( GreaterThanOrEqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_row_holding_rank_cn'), '(CFixedPoint)4' ), 'te_pa_aw_status_action', SelectLocalization( GreaterThanOrEqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_row_holding_rank_cn'), '(CFixedPoint)3' ), 'te_pa_aw_status_trouble', SelectLocalization( GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_page_cn_no_basis'), '(CFixedPoint)0' ), 'te_pa_aw_status_no_basis', SelectLocalization( GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_page_cn_above'), '(CFixedPoint)0' ), 'te_pa_aw_status_above', SelectLocalization( GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_page_cn_unpaid'), '(CFixedPoint)0' ), 'te_pa_aw_status_unpaid', 'te_pa_empty' ) ) ) ) )]"
 		}
 		blockoverride "card_strength_shown" {
 			visible = "[GreaterThanOrEqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_cn_n'), '(CFixedPoint)2' )]"
@@ -3936,9 +3952,14 @@ types te_pa_widget_types
 	### its Trouble at the right; its strength, the bar with its ceiling as a
 	### line once its quarter has read one (te_pa_page_mark, as every card's),
 	### and the ceiling; its next point and upkeep (te_pa_card_kv, "not read
-	### yet" until its quarter); and, in red, an expulsion declared, or with
-	### two or more concessions, which is unpaid or above its ceiling (with one,
-	### the card's head says it: te_pa_page_cn_row_many, the firm's count). The
+	### yet" until its quarter); what it is paid a quarter (its privilege, a
+	### trading post's frontier trade; "Unpaid" for a quarter whose upkeep went
+	### unpaid) and the draw of investment while it draws, both hidden with no
+	### legal basis (the Concessions track's C7); its basis, and "Pays for
+	### Itself" where its pay covers its upkeep (the name 300, 8, the mark 156);
+	### and, in red, an expulsion declared, or with two or more concessions,
+	### which is unpaid, above its ceiling or without a basis (with one, the
+	### card's head says it: te_pa_page_cn_row_many, the firm's count). The
 	### card's list shows a row only when it names a firm and is not kept
 	### quietly, then only when the firm is the page's, on two nested tests so
 	### a row with no firm reads no company; the list has no spacing, so a
@@ -4054,10 +4075,64 @@ types te_pa_widget_types
 			tooltip = "te_pa_aw_not_read_tt"
 			text = "te_pa_aw_money_not_read"
 		}
+		flowcontainer = {
+			visible = "[And( Not( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_ab_st'), '(CFixedPoint)3' ) ), Or( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_ab_price'), '(CFixedPoint)0' ), GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_ab_upk'), '(CFixedPoint)0' ) ) )]"
+			direction = horizontal
+			ignoreinvisible = yes
+			spacing = 8
+
+			te_pa_card_kv = {
+				blockoverride "kv_tooltip" {
+					tooltip = "te_pa_cn_pay_tt"
+				}
+				blockoverride "kv_label" {
+					text = "[SelectLocalization( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_ab_kind'), '(CFixedPoint)2' ), 'te_pa_aw_l_trade', 'te_pa_aw_l_priv' )]"
+				}
+				blockoverride "kv_value" {
+					text = "[SelectLocalization( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_ab_st'), '(CFixedPoint)1' ), 'te_pa_aw_cn_unpaid_value', SelectLocalization( GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_page_cn_pay_q'), '(CFixedPoint)0' ), 'te_pa_aw_cn_pay_value', 'te_pa_aw_cn_pay_none' ) )]"
+				}
+			}
+			te_pa_card_kv = {
+				visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_ab_draw'), '(CFixedPoint)0' )]"
+				blockoverride "kv_tooltip" {
+					tooltip = "te_pa_cn_draw_tt"
+				}
+				blockoverride "kv_label" {
+					text = "te_pa_aw_l_draw"
+				}
+				blockoverride "kv_value" {
+					raw_text = "#G [ScriptContainer.GetVariableValue('te_pa_ab_draw')|=%0]#!"
+				}
+			}
+		}
+		widget = {
+			size = { 464 22 }
+
+			textbox = {
+				parentanchor = left|vcenter
+				autoresize = yes
+				maximumsize = { 300 22 }
+				align = left|nobaseline
+				using = te_pa_fontsize_row
+				tooltip = "te_pa_cn_basis_tt"
+				text = "te_pa_aw_cn_basis"
+			}
+			textbox = {
+				visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_ab_sf'), '(CFixedPoint)1' )]"
+				parentanchor = right|vcenter
+				autoresize = yes
+				maximumsize = { 156 22 }
+				align = right|nobaseline
+				using = te_pa_fontsize_row
+				default_format = "#G"
+				tooltip = "te_pa_cn_sf_tt"
+				text = "te_pa_aw_cn_sf"
+			}
+		}
 		te_pa_card_line = {
 			visible = "[Or( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_ab_expel'), '(CFixedPoint)1' ), And( GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_page_cn_row_many'), '(CFixedPoint)0' ), GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_ab_st'), '(CFixedPoint)0' ) ) )]"
 			default_format = "#R"
-			text = "[SelectLocalization( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_ab_expel'), '(CFixedPoint)1' ), 'te_pa_aw_cn_row_expel', SelectLocalization( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_ab_st'), '(CFixedPoint)2' ), 'te_pa_aw_status_above', 'te_pa_aw_status_unpaid' ) )]"
+			text = "[SelectLocalization( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_ab_expel'), '(CFixedPoint)1' ), 'te_pa_aw_cn_row_expel', SelectLocalization( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_ab_st'), '(CFixedPoint)2' ), 'te_pa_aw_status_above', SelectLocalization( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_ab_st'), '(CFixedPoint)3' ), 'te_pa_aw_status_no_basis', 'te_pa_aw_status_unpaid' ) ) )]"
 		}
 	}
 
@@ -4659,7 +4734,9 @@ types te_pa_widget_types
 	### te_pa_ab_out, a container a concession, rebuilt each quarter by
 	### te_pa_ab_refresh). A row is the firm, where, its strength, Trouble and
 	### protector; its hover adds its rival, hired men and a declared
-	### expulsion. Secrecy (§ 4.6): no row names a bribe's author; the section
+	### expulsion. A second line gives its legal basis and its privilege, as a
+	### cost a week on the host's rows and as pay on the home's (the
+	### Concessions track's C7). Secrecy (§ 4.6): no row names a bribe's author; the section
 	### counts the bribes taken in this country as of unknown authorship. On a
 	### foreign concession here, the own country's Expel button (te_pa_ab_expel_sgui,
 	### the row's container as te_pa_ab_row), rooted on GetPlayer as the
@@ -4746,6 +4823,10 @@ types te_pa_widget_types
 							tooltip = "te_pa_ab_row_tt"
 							text = "te_pa_ab_here_row"
 						}
+						te_pa_line = {
+							tooltip = "te_pa_ab_line2_tt"
+							text = "te_pa_ab_here_line2"
+						}
 						widget = {
 							using = te_own_country_only
 							size = { 480 26 }
@@ -4782,10 +4863,19 @@ types te_pa_widget_types
 				datamodel = "[Country.MakeScope.GetList('te_pa_ab_out')]"
 
 				item = {
-					te_pa_line = {
+					flowcontainer = {
 						datacontext = "[Scope.GetScriptContainer]"
-						tooltip = "te_pa_ab_row_tt"
-						text = "te_pa_ab_out_row"
+						direction = vertical
+						ignoreinvisible = yes
+
+						te_pa_line = {
+							tooltip = "te_pa_ab_row_tt"
+							text = "te_pa_ab_out_row"
+						}
+						te_pa_line = {
+							tooltip = "te_pa_ab_line2_tt"
+							text = "te_pa_ab_out_line2"
+						}
 					}
 				}
 			}

@@ -193,10 +193,8 @@ class OwnedLevelsTest(unittest.TestCase):
 
     def test_the_owned_levels_cover_every_type(self):
         owned = block(self.values, "te_pa_gen_cn_owned_levels")
-        came = block(self.values, "te_pa_gen_cn_came_levels")
-        for body in (owned, came):
-            self.assertEqual(list(items(parse_text(body).popitem()[1][1]))[0], ("value", "=", "0"))
-            self.assertEqual(len(re.findall(r"is_company_type = company_type:", body)), len(self.plan.sectors))
+        self.assertEqual(list(items(parse_text(owned).popitem()[1][1]))[0], ("value", "=", "0"))
+        self.assertEqual(len(re.findall(r"is_company_type = company_type:", owned)), len(self.plan.sectors))
         self.assertGreater(len(self.plan.sectors), 300)
         for s in self.plan.sectors:
             with self.subTest(company=s.company):
@@ -204,21 +202,17 @@ class OwnedLevelsTest(unittest.TestCase):
                 self.assertEqual(branch.count("every_scope_building = {"), 1)
                 self.assertEqual(sorted(re.findall(r"is_building_type = (\w+)", branch)), sorted(s.plain))
                 self.assertIn('add = "levels_owned_by_country(scope:te_pa_home)"', branch)
-                cbranch = type_branch(came, s.company)
-                at = cbranch.index("limit = { var:te_pa_cn_w_came ?= 2 }")
-                two = inner(cbranch, cbranch.rindex("if = {", 0, at))
-                one = inner(cbranch, cbranch.index("else = {", at))
-                self.assertEqual(re.findall(r"is_building_type = (\w+)", two), [self.plan.input_maker(s)])
-                self.assertEqual(re.findall(r"is_building_type = (\w+)", one), [s.expand[0]])
-                for part in (two, one):
-                    self.assertIn("add = level", part)
                 # each a building type of the plan's
-                for name in re.findall(r"is_building_type = (\w+)", branch + cbranch):
+                for name in re.findall(r"is_building_type = (\w+)", branch):
                     self.assertGreaterEqual(self.plan.building_index(name), 1)
 
     def test_the_readings_are_generated(self):
         self.assertIn("te_pa_gen_cn_owned_levels = {", gen.render_values(self.plan))
-        self.assertIn("te_pa_gen_cn_came_levels = {", gen.render_values(self.plan))
+        # the levels of the building a concession came for were the flat privilege's reading; privilege is sized
+        # against upkeep (the owner, 2026-11-29) and no surface reads them, so the generator writes them no more
+        # (the Concessions track's C7)
+        self.assertNotIn("te_pa_gen_cn_came_levels", gen.render_values(self.plan))
+        self.assertNotIn("te_pa_cn_w_came ?=", gen.render_values(self.plan))
 
 
 class AskTest(unittest.TestCase):

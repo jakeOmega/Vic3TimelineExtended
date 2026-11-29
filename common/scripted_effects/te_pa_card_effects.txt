@@ -21,7 +21,8 @@
 #                    (te_pa_card_values.txt), 0 where it has no second; the works' and headquarters' first is the
 #                    relief works there while the firm's relief line runs
 #   te_pa_k_trouble  a concession's Trouble, 0 otherwise
-#   te_pa_k_cost     what a concession costs its host a week: 0 until the Concessions track writes it
+#   te_pa_k_cost     what a concession costs its host a week: its slot's privilege (te_pa_c<N>_pw, the Concessions
+#                    track's C3, through te_pa_ab_pw), 0 for every other line
 #   te_pa_ab_*       a concession's Abroad row fields (te_pa_ab_row_fill), so the Abroad row's Inquire and Expel
 #                    (te_pa_ab_inquire_sgui, te_pa_ab_expel_sgui) take the line as their te_pa_ab_row unchanged, and
 #                    the line's hover is the Abroad row's (te_pa_ab_row_tt)
@@ -330,14 +331,20 @@ te_pa_k_cn_line = {
 			var:te_pa_c$N$_home ?= { save_scope_as = te_pa_k_line_home }
 		}
 		te_pa_cn_load = { N = $N$ }
-		# The Concessions track's C4: its figure is the draw the state pulse applies, so only while the slot draws.
+		# The Concessions track's C4: its figure is the draw the state pulse applies, so only while the slot draws; C7:
+		# and not for a firm type whose concession draws for no building group (its modifier carries no draw line).
 		if = {
-			limit = { te_pa_cn_draws = { N = $N$ } }
+			limit = {
+				te_pa_cn_draws = { N = $N$ }
+				NOT = { te_pa_gen_cn_type_drawless = { VAR = te_pa_c$N$_type } }
+			}
 			set_variable = { name = te_pa_cn_w_draws value = 1 }
 		}
 		te_pa_k_add = { KIND = 6 STR = te_pa_v_cn_w_str V1 = te_pa_k_cn_v1 V2 = 0 TROUBLE = te_pa_v_cn_w_trouble HEAD = 1 }
 		te_pa_cn_unload = yes
 		scope:te_pa_k_new ?= { te_pa_ab_row_fill = { N = $N$ } }
+		# C7: its cost to the host a week is its privilege, the row's copy of the slot's.
+		scope:te_pa_k_new ?= { set_variable = { name = te_pa_k_cost value = var:te_pa_ab_pw } }
 	}
 }
 

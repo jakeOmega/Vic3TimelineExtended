@@ -174,8 +174,9 @@ te_pa_row_holding_rank_cn = {
 	}
 }
 
-# 1 while one of the firm's concessions its home knows of is unpaid or above its ceiling (its Abroad row's te_pa_ab_st
-# 1 or 2). A declared expulsion is te_pa_page_cn_expelled's, below.
+# 1 while one of the firm's concessions its home knows of is unpaid, above its ceiling or without a legal basis (its
+# Abroad row's te_pa_ab_st 1, 2 or 3, the Concessions track's C7). A declared expulsion is te_pa_page_cn_expelled's,
+# below.
 te_pa_page_cn_unsound = {
 	value = 0
 	if = {
@@ -190,6 +191,7 @@ te_pa_page_cn_unsound = {
 						OR = {
 							var:te_pa_ab_st ?= 1
 							var:te_pa_ab_st ?= 2
+							var:te_pa_ab_st ?= 3
 						}
 					}
 				}
@@ -258,6 +260,43 @@ te_pa_page_cn_unpaid = {
 		}
 		value = 1
 	}
+}
+# The Concessions track's C7: one stands on no legal basis (st 3; te_pa_cn_strength_step), its own word at the card's
+# head, before Above Ceiling and Unpaid (it pays no upkeep, so it is neither).
+te_pa_page_cn_no_basis = {
+	value = 0
+	if = {
+		limit = {
+			var:te_pa_r_firm ?= {
+				owner = {
+					has_variable_list = te_pa_ab_out
+					any_in_list = {
+						variable = te_pa_ab_out
+						var:te_pa_ab_firm ?= root.var:te_pa_r_firm
+						var:te_pa_ab_quiet ?= 0
+						var:te_pa_ab_st ?= 3
+					}
+				}
+			}
+		}
+		value = 1
+	}
+}
+
+# Container scope, an Abroad row on the concession card (the Concessions track's C7): what the concession is paid a
+# quarter, its privilege or a trading post's frontier trade (te_pa_ab_pw, _tw, the slot's weekly figures) times the
+# weeks its firm is paid at its quarter (te_pa_cn_priv_paid_value), beside its upkeep a quarter.
+te_pa_page_cn_pay_q = {
+	value = 0
+	if = {
+		limit = { has_variable = te_pa_ab_pw }
+		add = var:te_pa_ab_pw
+	}
+	if = {
+		limit = { has_variable = te_pa_ab_tw }
+		add = var:te_pa_ab_tw
+	}
+	multiply = te_pa_cn_weeks_quarter
 }
 
 # Container scope, an Abroad row on the concessions' card: 1 while its firm holds two or more concessions its home knows
@@ -485,6 +524,7 @@ te_pa_page_funds_read = {
 				AND = { has_variable = te_pa_r_inc_ret var:te_pa_r_inc_ret > 0 }
 				AND = { has_variable = te_pa_r_inc_rent var:te_pa_r_inc_rent > 0 }
 				AND = { has_variable = te_pa_r_inc_conc var:te_pa_r_inc_conc > 0 }
+				AND = { has_variable = te_pa_r_inc_trade var:te_pa_r_inc_trade > 0 }
 				AND = { has_variable = te_pa_r_inc_relief var:te_pa_r_inc_relief > 0 }
 				AND = { has_variable = te_pa_r_inc_other var:te_pa_r_inc_other > 0 }
 				AND = { has_variable = te_pa_r_out_points var:te_pa_r_out_points > 0 }

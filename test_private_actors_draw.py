@@ -332,5 +332,65 @@ class AbroadHeaderTest(unittest.TestCase):
         self.assertIn("build", desc)
 
 
+class DrawNamesTest(unittest.TestCase):
+    """The Concessions track's C7: the surfaces name the building groups a concession draws for (the draw's hover), and
+    show no draw for a firm type that draws for none. Both are generated from Plan.draw_groups: the groups' own names
+    spliced, one loc key a set of groups (sorted by key, so a set is one key whatever the buildings' order), chosen by
+    the row's firm type (te_pa_ab_type, the type's number); and a trigger on any variable holding a type's number."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.plan, _data = plan_and_data()
+        cls.custom = text(gen.CUSTOM_LOC_OUT)
+        cls.gen_triggers = text(gen.TRIGGERS_OUT)
+        cls.loc = {}
+        for path in sorted((ROOT / "localization" / "english").glob("*.yml")):
+            for line in path.read_text(encoding="utf-8-sig").splitlines():
+                m = re.match(r"\s+([\w.]+):\d*\s+\"(.*)\"", line)
+                if m:
+                    cls.loc[m.group(1)] = m.group(2)
+
+    def test_the_drawless_trigger_names_the_drawless_types(self):
+        body = block(self.gen_triggers, "te_pa_gen_cn_type_drawless")
+        numbers = sorted(int(n) for n in re.findall(r"var:\$VAR\$ \?= (\d+)", body))
+        self.assertEqual(numbers, sorted(self.plan.type_index(c) for c in DRAWLESS))
+        self.assertIn("OR = {", body)
+
+    def test_every_drawing_type_has_its_groups_named(self):
+        body = block(self.custom, gen.DRAW_GROUPS_CUSTOM)
+        self.assertIn("type = container", body)
+        self.assertRegex(body, r"text = \{\s*localization_key = te_pa_cn_draw_groups_none\s*\}\s*\}\s*$")
+        self.assertIn("te_pa_cn_draw_groups_none", self.loc)
+        branches = re.findall(r"text = \{\s*trigger = \{(.*?)\}\s*localization_key = (\w+)\s*\}", body, re.S)
+        seen = {}
+        for trigger, key in branches:
+            self.assertTrue(key.startswith(gen.DRAW_GROUPS_PREFIX), key)
+            for n in re.findall(r"var:te_pa_ab_type \?= (\d+)", trigger):
+                self.assertNotIn(int(n), seen, n)
+                seen[int(n)] = key
+        for n, s in enumerate(self.plan.sectors, 1):
+            groups = self.plan.draw_groups(s)
+            with self.subTest(company=s.company):
+                if not groups:
+                    self.assertNotIn(n, seen)
+                    continue
+                key = seen[n]
+                spliced = re.findall(r"\$(\w+)\$", self.loc[key])
+                self.assertEqual(spliced, sorted(groups))
+        # each group's own name, which the game defines
+        vanilla = (ROOT / "vanilla_parsed" / "localization_english.json").read_text(encoding="utf-8")
+        for group in sorted({g for s in self.plan.sectors for g in self.plan.draw_groups(s)}):
+            self.assertTrue(group in self.loc or f'"{group}"' in vanilla, group)
+
+    def test_the_names_file_as_generated(self):
+        import organize_loc
+        entries = gen.loc_entries(self.plan)
+        keys = [k for k in entries if k.startswith(gen.DRAW_GROUPS_PREFIX)]
+        self.assertGreater(len(keys), 20)
+        for key in keys:
+            self.assertEqual(organize_loc.categorize_key(key, set()), "PA_GENERATED", key)
+        self.assertNotEqual(organize_loc.categorize_key("te_pa_cn_draw_groups_none", set()), "PA_GENERATED")
+
+
 if __name__ == "__main__":
     unittest.main()

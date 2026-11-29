@@ -7372,6 +7372,17 @@ te_pa_gen_cn_drawless = {
 	}
 }
 
+# Any scope holding a firm type's number in the variable VAR (a slot's te_pa_c<N>_type, an Abroad row's
+# te_pa_ab_type): that type draws nothing, so the surfaces show no draw for it (the Concessions track's C7).
+te_pa_gen_cn_type_drawless = {
+	OR = {
+		var:$VAR$ ?= 34  # company_basic_entertainment
+		var:$VAR$ ?= 92  # company_disney
+		var:$VAR$ ?= 253  # company_ricordi
+		var:$VAR$ ?= 309  # company_universal
+	}
+}
+
 # Scope: a country. The law numbered by its variable VAR (the law table's number) is in force: the enactment
 # its firms' sides were on passed (te_pa_sides_settle, VAR = te_pa_side_law), or the one the law_progress
 # self-check watched did.

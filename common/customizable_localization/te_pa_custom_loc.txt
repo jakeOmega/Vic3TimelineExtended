@@ -2330,10 +2330,15 @@ te_pa_k_v1_label = {
 			OR = {
 				var:te_pa_k_kind ?= 4
 				var:te_pa_k_kind ?= 5
-				var:te_pa_k_kind ?= 6
 			}
 		}
 		localization_key = te_pa_aw_l_throughput
+	}
+	# The Concessions track's C7: a concession's figure is the draw of investment (C4), the construction efficiency of
+	# its firm's building groups in the state.
+	text = {
+		trigger = { var:te_pa_k_kind ?= 6 }
+		localization_key = te_pa_aw_l_draw
 	}
 	text = {
 		trigger = { var:te_pa_k_kind ?= 7 }
@@ -2373,7 +2378,7 @@ te_pa_k_v1_hover = {
 	}
 	text = {
 		trigger = { var:te_pa_k_kind ?= 6 }
-		localization_key = te_pa_k_cn_tp_tt
+		localization_key = te_pa_cn_draw_tt
 	}
 	text = {
 		trigger = { var:te_pa_k_kind ?= 7 }
@@ -2421,5 +2426,193 @@ te_pa_k_v2_hover = {
 	}
 	text = {
 		localization_key = te_pa_empty
+	}
+}
+
+# ---------------------------------------------------------------------------
+# A concession's legal basis, privilege and frontier trade on the surfaces (the Concessions track's C7): an Abroad row
+# (te_pa_ab_row_fill), which the window's concession card and a concession's state card line carry too. te_pa_ab_basis
+# is the slot's te_pa_cn_basis_code (0 none, 1 subject, 2 investment rights, 3 power bloc, 4 Corporate Concessions,
+# 5 the open world, 6 the frontier), -1 on a row kept quietly (plan P24: it would say what right the firm stands on);
+# te_pa_ab_st 1 unpaid, 3 no basis; te_pa_ab_pw its privilege a week, te_pa_ab_tw a trading post's trade a week.
+# ---------------------------------------------------------------------------
+
+# The basis by name.
+te_pa_cn_basis_name = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { var:te_pa_ab_basis ?= -1 }
+		localization_key = te_pa_basis_hidden
+	}
+	text = {
+		trigger = { var:te_pa_ab_basis ?= 0 }
+		localization_key = te_pa_basis_none
+	}
+	text = {
+		trigger = { var:te_pa_ab_basis ?= 1 }
+		localization_key = te_pa_basis_subject
+	}
+	text = {
+		trigger = { var:te_pa_ab_basis ?= 2 }
+		localization_key = te_pa_basis_rights
+	}
+	text = {
+		trigger = { var:te_pa_ab_basis ?= 3 }
+		localization_key = te_pa_basis_bloc
+	}
+	text = {
+		trigger = { var:te_pa_ab_basis ?= 4 }
+		localization_key = te_pa_basis_cc
+	}
+	text = {
+		trigger = { var:te_pa_ab_basis ?= 5 }
+		localization_key = te_pa_basis_open
+	}
+	text = {
+		trigger = { var:te_pa_ab_basis ?= 6 }
+		localization_key = te_pa_basis_frontier
+	}
+	text = {
+		localization_key = te_pa_basis_none
+	}
+}
+
+# The basis's hover: what it is, and for none what would give one.
+te_pa_cn_basis_hover = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { var:te_pa_ab_basis ?= -1 }
+		localization_key = te_pa_basis_hidden_tt
+	}
+	text = {
+		trigger = { var:te_pa_ab_basis ?= 0 }
+		localization_key = te_pa_basis_none_tt
+	}
+	text = {
+		trigger = { var:te_pa_ab_basis ?= 1 }
+		localization_key = te_pa_basis_subject_tt
+	}
+	text = {
+		trigger = { var:te_pa_ab_basis ?= 2 }
+		localization_key = te_pa_basis_rights_tt
+	}
+	text = {
+		trigger = { var:te_pa_ab_basis ?= 3 }
+		localization_key = te_pa_basis_bloc_tt
+	}
+	text = {
+		trigger = { var:te_pa_ab_basis ?= 4 }
+		localization_key = te_pa_basis_cc_tt
+	}
+	text = {
+		trigger = { var:te_pa_ab_basis ?= 5 }
+		localization_key = te_pa_basis_open_tt
+	}
+	text = {
+		trigger = { var:te_pa_ab_basis ?= 6 }
+		localization_key = te_pa_basis_frontier_tt
+	}
+	text = {
+		localization_key = te_pa_basis_none_tt
+	}
+}
+
+# The row's hover's line on it: the basis and what it adds to the ceiling.
+te_pa_cn_basis_line = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { var:te_pa_ab_basis ?= -1 }
+		localization_key = te_pa_cn_basis_line_hidden
+	}
+	text = {
+		trigger = { var:te_pa_ab_basis ?= 0 }
+		localization_key = te_pa_cn_basis_line_none
+	}
+	text = {
+		localization_key = te_pa_cn_basis_line_some
+	}
+}
+
+# The privilege's or the trade's hover, on the firm's card and the host's state card: no basis, unpaid, under a
+# protector's flag (te_pa_ab_flag: neither is owed), a trading post's trade, or the privilege.
+te_pa_cn_pay_hover = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { var:te_pa_ab_st ?= 3 }
+		localization_key = te_pa_basis_none_tt
+	}
+	text = {
+		trigger = { var:te_pa_ab_st ?= 1 }
+		localization_key = te_pa_cn_unpaid_tt
+	}
+	text = {
+		trigger = { var:te_pa_ab_flag ?= 1 }
+		localization_key = te_pa_cn_flag_pay_tt
+	}
+	text = {
+		trigger = { var:te_pa_ab_kind ?= 2 }
+		localization_key = te_pa_cn_trade_tt
+	}
+	text = {
+		localization_key = te_pa_cn_priv_tt
+	}
+}
+
+# The host's Abroad row (Foreign Concessions Here): what the concession costs it.
+te_pa_cn_pay_here = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { var:te_pa_ab_st ?= 3 }
+		localization_key = te_pa_cn_pay_here_no_basis
+	}
+	text = {
+		trigger = { var:te_pa_ab_st ?= 1 }
+		localization_key = te_pa_cn_pay_here_unpaid
+	}
+	text = {
+		trigger = {
+			has_variable = te_pa_ab_pw
+			var:te_pa_ab_pw > 0
+		}
+		localization_key = te_pa_cn_pay_here_cost
+	}
+	text = {
+		localization_key = te_pa_cn_pay_here_none
+	}
+}
+
+# The home's Abroad row (This Country's Concessions Abroad): what the concession pays its firm.
+te_pa_cn_pay_out = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { var:te_pa_ab_st ?= 3 }
+		localization_key = te_pa_cn_pay_out_no_basis
+	}
+	text = {
+		trigger = { var:te_pa_ab_st ?= 1 }
+		localization_key = te_pa_cn_pay_out_unpaid
+	}
+	text = {
+		trigger = {
+			has_variable = te_pa_ab_tw
+			var:te_pa_ab_tw > 0
+		}
+		localization_key = te_pa_cn_pay_out_trade
+	}
+	text = {
+		trigger = {
+			has_variable = te_pa_ab_pw
+			var:te_pa_ab_pw > 0
+		}
+		localization_key = te_pa_cn_pay_out_priv
+	}
+	text = {
+		localization_key = te_pa_cn_pay_out_none
 	}
 }

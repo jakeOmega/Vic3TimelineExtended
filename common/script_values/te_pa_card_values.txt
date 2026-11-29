@@ -203,6 +203,12 @@ te_pa_k_shows_line = {
 # Its first figure: every holding's, and the works' or headquarters' while its relief works run there.
 te_pa_k_shows_v1 = {
 	value = te_pa_k_shows_line
+	# The Concessions track's C7: a concession's figure, the draw, only while it draws (none for a type that draws for
+	# no building group, a slot with no basis or kept quietly); its Trouble and cost stand on a row of their own.
+	if = {
+		limit = { var:te_pa_k_kind ?= 6 }
+		value = 0
+	}
 	if = {
 		limit = {
 			has_variable = te_pa_k_v1
