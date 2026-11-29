@@ -1,0 +1,819 @@
+#!/usr/bin/env python3
+"""Private Actors balance readings from Victoria 3 saves, one column a save (#2159).
+
+    python3 scripts/analysis/pa_save_scan.py <save.v3> [<save.v3> ...] [--tag TAG] [--csv OUT] [--json OUT]
+    python3 scripts/analysis/pa_save_scan.py first=pa_extract.json run1=<autosave.v3> --tag BYZ
+
+Each input is a binary `.v3` save, a plain-text one (debug mode writes these), the raw `gamestate` out of a
+binary one (as `unzip` leaves it), or an extract this tool wrote with --json. `LABEL=PATH` names its column; the default is the file's stem. The table holds the readings of
+the second pass's balance test (docs/superpowers/specs/2026-11-28-private-actors-second-pass-design.md § 9: firms
+seeking Dominance, goals held by at least 5% of firms, firms with a cartel, presses at 100, Boldness at 100,
+Standing at exactly 50, petitions for protection), then § 2's (each holding's holders and how many at 100, charters,
+secret holdings, sector share, concessions and their Trouble, the ledger's patronage lines) and the second pass's
+own figures (Market Power and its parts, ceilings, unpaid and over-ceiling holdings, the headquarters, Funds and the
+year's income, points bought). The save's date and the global te_pa_world_factor (the world's wealth against 1836,
+which scales the price of strength) head the table. Quartile rows read min / q1 / median / q3 / max over the firms that hold the figure.
+
+--tag TAG adds, under the table, that country's firms, a row each, for every input. --csv OUT writes every firm of
+every input, a row each: the input's label, company id, owner tag, company type, then every te_pa_ variable any of
+them holds (a reference as kind#id, unset empty). --json OUT writes the one input's extract (its companies, the
+script containers whose tag starts te_pa_, and the countries and states that hold a te_pa_ variable), which a later
+run takes in place of the save; the 2026-11-28 balance read's pa_extract.json has the same shape.
+
+Two limits. The ledger keeps a country's last 20 lines, so "petitions for protection" counts the ones still in a
+ledger plus those under way, a floor on how many were made. And the names of goods (the --tag table's output good)
+come from this checkout's generated tables (te_pa_gen_custom_loc.txt), numbered by the generator: a firm assessed
+under another generator version (its te_pa_g_ver against this checkout's te_pa_gen_version) makes the tool print a
+warning, since its numbers may name other goods. Company types are saved by name, so they are always right.
+
+A binary gamestate is read whole and its company and script-container databases are parsed whole; countries and
+states are parsed only where their bytes hold "te_pa_". A plain-text save is read line by line, never whole (205 MB
+for a 46-year game, about 20 s): only each record's variables block and its depth-3 fields are kept, and a variables
+block is parsed only where it holds "te_pa_" (a container: where its tag starts te_pa_).
+
+BINARY LAYOUT (on top of save_country_probe.py's, whose decoder this uses; read on the 1.15.2 save of the owner's
+1882 game, 2026-11-28, issue #2159):
+
+  companies  0x5c81 = { 0x05ab = { u32:<id> = { 0x2840 = u32:<owner country id>  0x5c80 = "<company type>"
+                                                0x0555 = { <variables and lists, laid out as a country's> } ... } } }
+             Ids count from 0 (the save held 88, every one with a record). A record id bound to a bare token
+             in place of a block, as a free slot is in the law database, is skipped. The record's other keys are
+             not read (0x27f8, 0x3a54, 0x3771, 0x6087, 0x609f and more); six large blocks among them, 0x6097,
+             0x6098, 0x6099, 0x609a, 0x609c and 0x609d, are about 39 KB of a 50 KB record.
+  containers 0x6553 = { 0x05ab = { u32:<id> = { 0x0555 = { <variables and lists> }
+                                                0x0087 = { 0x00e1 = <kind>  0x00db = <parent id> }
+                                                0x01cf = { "<tag>" } ... } } }
+             The parent of every Private Actors container is a country (kind 0x333c: 1,177 ledger lines, 176
+             Abroad rows, 88 roster rows and 82 Politics rows). 0x0555 comes first, the shape
+             check_save_history_order.py finds a history container by.
+  variables  as save_country_probe.py's, with two reference kinds more: 0x5c7b a company (checked by round trip on
+             88 companies: each firm's te_pa_row names a container whose te_pa_r_firm names the firm back) and
+             0x3341 an interest group (read from the script, which stores one in te_pa_bet_ig; no record was
+             looked up). A reference to id 0 is saved with no value, as a script value of 0 is: read as kind#0.
+             Script values keep their five decimals (save_country_probe.py rounds to three).
+  globals    the gamestate's first 0x0555 block, at depth 0 in its head after the counters (2.5 KB in, on the 1882
+             save: 607 globals, the same first names in the same order as the plain-text save's top-level
+             variables). Looked for in the first 64 KB only, and read only when the braces counted from the start
+             put it at depth 0, so a gamestate with none reads none rather than a company's.
+
+TEXT LAYOUT (a 1.15.2 debug-mode save of an AI game, 1836 to 1882, 2026-11-29). Braces are counted per line outside
+quotes; a line may open with the braces that close the entry before it (`} {`). Top-level sections sit at depth 0:
+
+  variables={ data={ { flag=<name> tick=0 data={ type=value identity=<value x 1e5> } } { ... } } list={ ... } }
+  companies={ database={ <id>={ country=<owner id> company_type=<type> variables={ data={ ... } list={ { name="<list>"
+      item={ type=company identity=44 } duration={ 1 0=0 } } } } ... } } }
+  script_container_manager={ database={ <id>={ variables={ ... } parent={ type=ctry identity=<id> } tags={ "<tag>" } } } }
+  country_manager={ database={ <id>={ definition="<TAG>" ... variables={ ... } } } }
+  states={ database={ <id>={ country=<owner id> ... variables={ ... } region="<STATE_X>" ... } } }
+
+A record opens at depth 2 (`<id>={`, the engine writing it at column 0) and its own keys sit at depth 3. A zero is
+saved with no `identity`, and a negative value as its 64-bit two's complement (2^64 - 50000 is -0.5). Reference
+types are saved by name: ctry (country), com (a character), ig (an interest group), state, company, container;
+read as the binary reader labels them. `type=flag flag="x"` is flag:x, `type=boolean` with no identity is no. The
+date is the top-level `date=`.
+"""
+
+import argparse
+import collections
+import csv
+import json
+import re
+import struct
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+from check_save_history_order import PlainTextSave, read_gamestate  # noqa: E402
+from save_country_probe import (  # noqa: E402
+    DATE_KEY, FIXED, KEY_DATA, KEY_DATABASE, KEY_KIND, KEY_LIST, KEY_LIST_ITEM, KEY_LIST_NAME, KEY_NAME, KEY_OWNER,
+    KEY_REGION, KEY_VAL, KEY_VARS, KIND_BOOL, KIND_COUNTRY, KIND_FLAG, KIND_VALUE, LIST_KINDS, country_headers,
+    fmt_hours, get, parse_block, save_date, state_headers, tokens,
+)
+
+REPO = HERE.parents[1]
+GEN_CUSTOM_LOC = REPO / "common" / "customizable_localization" / "te_pa_gen_custom_loc.txt"
+GEN_VALUES = REPO / "common" / "script_values" / "te_pa_gen_values.txt"
+
+KEY_COMPANY_DB, KEY_COMPANY_TYPE = 0x5C81, 0x5C80
+KEY_CONTAINER_DB, KEY_CONTAINER_TAG, KEY_PARENT = 0x6553, 0x01CF, 0x0087
+KIND_COMPANY, KIND_INTEREST_GROUP = 0x5C7B, 0x3341
+REF_KINDS = {**LIST_KINDS, KIND_COMPANY: "company", KIND_INTEREST_GROUP: "interest_group"}
+
+
+def db_header(key):
+    """The bytes `<key> = { 0x05ab = {` that open a database."""
+    return struct.pack("<H", key) + b"\x01\x00\x03\x00" + struct.pack("<H", KEY_DATABASE) + b"\x01\x00\x03\x00"
+
+
+COMPANY_DB_HDR, CONTAINER_DB_HDR = db_header(KEY_COMPANY_DB), db_header(KEY_CONTAINER_DB)
+
+GOALS = {0: "none", 1: "Cheaper Inputs", 2: "A Protected Market", 3: "Security Abroad", 4: "A Friendly Law",
+         5: "Dominance", 6: "Labor Peace", 7: "A Technical Lead", 8: "Survival"}
+HOLDINGS = (("cartel", "Cartel"), ("reg", "Captured regulator"), ("press", "Press"), ("found", "Foundation"),
+            ("town", "Company town"), ("lab", "Laboratory"))
+POWER_PARTS = ("hold", "reach", "reach_tariff", "reach_world", "reach_adv")
+WORLD_FACTOR = "te_pa_world_factor"
+LEDGER_TAG = "te_pa_ledger"
+VERB_PETITION, KIND_PROTECTION, VERB_CAMPAIGN, VERB_PATRONAGE = 30, 5, 43, 44
+AT_100 = 99.95  # a strength at 100, its fixed point allowing
+
+
+# ---------------------------------------------------------------- decoding
+def read_vars(items):
+    """{name: value} for a record's variables: a script value as a float, a reference as "kind#id" (kinds in
+    REF_KINDS, others as their token), "flag:x", "yes"/"no" for a bool, "flag" for an entry with no data."""
+    out = {}
+    block = get(items, KEY_VARS)
+    data = get(block, KEY_DATA) if isinstance(block, list) else None
+    for _, entry in data or []:
+        if not isinstance(entry, list):
+            continue
+        name = get(entry, KEY_NAME)
+        if not name or name[0] != "str":
+            continue
+        wrap = get(entry, KEY_DATA)
+        if not isinstance(wrap, list):
+            out[name[1]] = "flag"
+            continue
+        kind, val, flag = get(wrap, KEY_KIND), get(wrap, KEY_VAL), get(wrap, KIND_FLAG)
+        token = kind[1] if kind and kind[0] == "tok" else None
+        number = val[1] if val and not isinstance(val, list) and val[0] == "int" else None
+        if token == KIND_VALUE:
+            out[name[1]] = round(number / FIXED, 5) if number is not None else 0.0
+        elif token == KIND_FLAG:
+            out[name[1]] = f"flag:{flag[1]}" if flag and flag[0] == "str" else "flag:?"
+        elif token == KIND_BOOL:
+            out[name[1]] = "yes" if number else "no"
+        else:
+            label = REF_KINDS.get(token, f"0x{token:04x}" if token is not None else "?")
+            out[name[1]] = f"{label}#{number if number is not None else 0}"
+    return out
+
+
+def read_lists(items):
+    """{name: ["company#34", "state#5", ...]} for a record's variable lists, in saved order: save_country_probe.py's
+    read_lists with the reference kinds of REF_KINDS (a firm's te_pa_cn_rival_firms holds companies)."""
+    out = {}
+    block = get(items, KEY_VARS)
+    lists = get(block, KEY_LIST) if isinstance(block, list) else None
+    for _, entry in lists or []:
+        if not isinstance(entry, list):
+            continue
+        name = get(entry, KEY_LIST_NAME)
+        if not name or name[0] != "str":
+            continue
+        found = []
+        for key, item in entry:
+            if key != ("tok", KEY_LIST_ITEM) or not isinstance(item, list):
+                continue
+            kind, val = get(item, KEY_KIND), get(item, KEY_VAL)
+            label = REF_KINDS.get(kind[1], f"0x{kind[1]:04x}") if kind and kind[0] == "tok" else "?"
+            found.append(f"{label}#{val[1] if val and not isinstance(val, list) else 0}")
+        out[name[1]] = found
+    return out
+
+
+def database_records(blob, header, what, warnings):
+    """[(id, items)] for each block record of the database `header` opens; a warning when it is missing or twice."""
+    at = blob.find(header)
+    if at == -1:
+        warnings.append(f"no {what} database in the gamestate; {what} not read")
+        return []
+    if blob.find(header, at + 1) != -1:
+        warnings.append(f"two {what} databases in the gamestate; the first is read")
+    items, _ = parse_block(blob, at)
+    return [(k[1], v) for k, v in get(items, KEY_DATABASE) or [] if isinstance(v, list) and k and k[0] == "int"]
+
+
+def read_companies(blob, tags, warnings):
+    """{str(id): record} for every company: its type, owner (id and tag), variables and variable lists."""
+    out = {}
+    for cid, items in database_records(blob, COMPANY_DB_HDR, "company", warnings):
+        ctype, owner = get(items, KEY_COMPANY_TYPE), get(items, KEY_OWNER)
+        oid = owner[1] if owner and owner[0] == "int" else None
+        out[str(cid)] = {"id": cid, "type": ctype[1] if ctype and ctype[0] == "str" else None, "owner": oid,
+                         "tag": tags.get(oid), "vars": read_vars(items), "lists": read_lists(items)}
+    return out
+
+
+def read_containers(blob, tags, warnings, prefix="te_pa_"):
+    """{str(id): record} for every script container whose tag starts with `prefix`, with its parent."""
+    out = {}
+    for kid, items in database_records(blob, CONTAINER_DB_HDR, "script-container", warnings):
+        tag = get(items, KEY_CONTAINER_TAG)
+        tag = tag[0][1][1] if isinstance(tag, list) and tag and tag[0][0] is None and tag[0][1][0] == "str" else None
+        if not tag or not tag.startswith(prefix):
+            continue
+        parent = get(items, KEY_PARENT)
+        pid = get(parent, KEY_VAL) if isinstance(parent, list) else None
+        pkind = get(parent, KEY_KIND) if isinstance(parent, list) else None
+        pid = pid[1] if pid and not isinstance(pid, list) else None
+        out[str(kid)] = {"id": kid, "tag": tag, "parent": pid, "parent_kind": pkind[1] if pkind else None,
+                         "parent_tag": tags.get(pid), "vars": read_vars(items), "lists": read_lists(items)}
+    return out
+
+
+def read_countries(blob, heads, prefix="te_pa_"):
+    """{tag: record} for every country block holding a `prefix` variable or list (a second block of a tag is
+    keyed TAG#<id>)."""
+    out = {}
+    needle = prefix.encode()
+    for pos, (start, cid, tag, flags) in enumerate(heads):
+        nxt = heads[pos + 1][0] if pos + 1 < len(heads) else len(blob)
+        if needle not in blob[start:nxt]:
+            continue
+        items, _ = parse_block(blob, start)
+        vs = {k: v for k, v in read_vars(items).items() if k.startswith(prefix)}
+        ls = {k: v for k, v in read_lists(items).items() if k.startswith(prefix)}
+        if vs or ls:
+            out[tag if tag not in out else f"{tag}#{cid}"] = {"id": cid, "tag": tag, "vars": vs, "lists": ls}
+    return out
+
+
+def read_states(blob, tags, warnings, prefix="te_pa_"):
+    """{str(id): record} for every state holding a `prefix` variable or list: region, owner, both."""
+    heads, last_end, warning = state_headers(blob)
+    if warning:
+        warnings.append(warning)
+    out = {}
+    needle = prefix.encode()
+    for pos, (start, sid) in enumerate(heads):
+        nxt = heads[pos + 1][0] if pos + 1 < len(heads) else last_end
+        if nxt is None or needle not in blob[start:nxt]:
+            continue
+        items, _ = parse_block(blob, start)
+        vs = {k: v for k, v in read_vars(items).items() if k.startswith(prefix)}
+        ls = {k: v for k, v in read_lists(items).items() if k.startswith(prefix)}
+        if not (vs or ls):
+            continue
+        owner, region = get(items, KEY_OWNER), get(items, KEY_REGION)
+        oid = owner[1] if owner and owner[0] == "int" else None
+        out[str(sid)] = {"id": sid, "region": region[1] if region and region[0] == "str" else None, "owner": oid,
+                         "tag": tags.get(oid), "vars": vs, "lists": ls}
+    return out
+
+
+def blob_date(blob):
+    """The game date from the gamestate's head (an autosave has no meta, and a raw gamestate none either)."""
+    at = blob.find(DATE_KEY, 0, 4096)
+    return fmt_hours(struct.unpack_from("<i", blob, at + 6)[0]) if at != -1 else "?"
+
+
+GLOBALS_HDR, GLOBALS_WITHIN = struct.pack("<H", KEY_VARS) + b"\x01\x00\x03\x00", 65536
+
+
+def at_top_level(blob, at):
+    """Whether the token at `at` sits at depth 0, the gamestate's braces counted from its start."""
+    depth = 0
+    for offset, kind, _ in tokens(blob, 0, at + 2):  # it reads while offset < end - 1
+        if offset >= at:
+            return depth == 0 and offset == at
+        depth += (kind == "{") - (kind == "}")
+    return False
+
+
+def read_globals(blob, prefix="te_pa_"):
+    """{name: value} of the `prefix` global variables: the gamestate's first variables block, in its head and at
+    depth 0 (a gamestate cut from the middle, as the test fixture is, has none)."""
+    at = blob.find(GLOBALS_HDR, 0, GLOBALS_WITHIN)
+    if at == -1 or not at_top_level(blob, at):
+        return {}
+    items, _ = parse_block(blob, at)
+    return {k: v for k, v in read_vars([(("tok", KEY_VARS), items)]).items() if k.startswith(prefix)}
+
+
+def extract(blob):
+    """Every Private Actors record of one gamestate, in the shape --json writes."""
+    warnings = []
+    heads = country_headers(blob)
+    tags = {cid: tag for _, cid, tag, _ in heads}
+    return {
+        "date": blob_date(blob),
+        "globals": read_globals(blob),
+        "companies": read_companies(blob, tags, warnings),
+        "containers": read_containers(blob, tags, warnings),
+        "countries": read_countries(blob, heads),
+        "states": read_states(blob, tags, warnings),
+        "warnings": warnings,
+        "n_country_blocks": len(heads),
+    }
+
+
+# ---------------------------------------------------------------- plain-text saves
+TEXT_SECTIONS = {b"variables", b"country_manager", b"states", b"companies", b"script_container_manager"}
+TEXT_RECORD = re.compile(rb"(\d+)=\{$")
+TEXT_TOKEN = re.compile(r'"[^"]*"|[{}=]|[^\s{}="]+')
+TEXT_QUOTED = re.compile(rb'"[^"]*"')
+TEXT_KINDS = {"ctry": "country", "com": "character", "ig": "interest_group"}  # state, company, container as saved
+TEXT_KEPT_BLOCKS = (b"variables", b"parent")  # a record's depth-3 blocks the reader keeps
+U63, U64 = 1 << 63, 1 << 64
+
+
+def is_text_save(head):
+    """A plain-text save's head: `SAV0...`, then `meta_data={` on the next line, and no zip after it."""
+    first, _, rest = head.partition(b"\n")
+    return first.startswith(b"SAV0") and rest.startswith(b"meta_data={") and b"PK\x03\x04" not in head
+
+
+def parse_text(text):
+    """[(key | None, value)] for Clausewitz text: a value is a string or a nested list; `{ { } { } }` nests."""
+    tokens, at = TEXT_TOKEN.findall(text), 0
+
+    def block():
+        nonlocal at
+        items = []
+        while at < len(tokens):
+            token = tokens[at]
+            at += 1
+            if token == "}":
+                return items
+            if token == "{":
+                items.append((None, block()))
+            elif at < len(tokens) and tokens[at] == "=":
+                value = tokens[at + 1] if at + 1 < len(tokens) else ""
+                at += 2
+                items.append((token, block() if value == "{" else value.strip('"')))
+            else:
+                items.append((None, token.strip('"')))
+        return items
+
+    return block()
+
+
+def text_child(items, key):
+    return next((v for k, v in items if k == key), None) if isinstance(items, list) else None
+
+
+def text_value(data):
+    """One variable's `data={ }` (or a list's `item={ }`) as read_vars reads its binary twin."""
+    kind, ident = text_child(data, "type"), text_child(data, "identity")
+    if kind == "value":
+        number = int(ident or 0)
+        return round((number - U64 if number >= U63 else number) / FIXED, 5)
+    if kind == "boolean":
+        return "yes" if ident not in (None, "0") else "no"
+    if kind == "flag":
+        return "flag:" + (text_child(data, "flag") or "?")
+    key = text_child(data, "key")
+    if key is not None and ident is None:
+        return f"{kind}:{key}"  # a technology, a law type: saved by name
+    return f"{TEXT_KINDS.get(kind, kind or '?')}#{ident or 0}"
+
+
+def read_text_vars(items):
+    """({name: value}, {list name: [items]}) from the children of a record's `variables={ }`."""
+    variables, lists = {}, {}
+    for key, value in items or []:
+        if key == "data" and isinstance(value, list):
+            for _, entry in value:
+                name = text_child(entry, "flag")
+                if name:
+                    data = text_child(entry, "data")
+                    variables[name] = text_value(data) if isinstance(data, list) else "flag"
+        elif key == "list" and isinstance(value, list):
+            for _, entry in value:
+                name = text_child(entry, "name")
+                if name:
+                    lists[name] = [text_value(item) for k, item in entry if k == "item" and isinstance(item, list)]
+    return variables, lists
+
+
+def brace_delta(line):
+    """(the closing braces the line opens with, its net change in depth, the line after them): `} {` closes one
+    entry, then opens the next. Braces inside quotes are not counted."""
+    bare = TEXT_QUOTED.sub(b"", line) if b'"' in line else line
+    rest = line.strip()
+    lead = 0
+    while rest[:1] == b"}":
+        lead += 1
+        rest = rest[1:].lstrip()
+    return lead, bare.count(b"{") - bare.count(b"}"), rest
+
+
+def text_records(handle):
+    """(section, record id, {depth-3 field: value}, {kept block: its text}) for each record of the wanted database
+    sections, and ("variables", None, {}, {"variables": text}) for the top-level variables; ("date", value, ...) once."""
+    depth, section, rec, kept, block_name = 0, None, None, None, None
+    for line in handle:
+        lead, delta, rest = brace_delta(line)
+        before, at, depth = depth, depth - lead, depth + delta
+        if before == 0:
+            key, _, value = rest.partition(b"=")
+            section = key if delta > 0 and key in TEXT_SECTIONS else None
+            if key == b"date" and delta == 0:
+                yield "date", value.strip().decode(), {}, {}
+            if section == b"variables":
+                kept = [line]
+            continue
+        if section is None:
+            continue
+        if section == b"variables":
+            kept.append(line)
+            if depth <= 0:
+                yield "variables", None, {}, {"variables": b"".join(kept).decode("utf-8", "replace")}
+                section = None
+            continue
+        if rec is None:
+            match = TEXT_RECORD.match(rest) if at == 2 and delta > 0 else None
+            if match:
+                rec, fields, blocks, block_name = int(match.group(1)), {}, {}, None
+        else:
+            if block_name is not None:
+                blocks[block_name].append(line)
+                if depth <= 3:
+                    block_name = None
+            elif at == 3 and b"=" in rest:
+                key, _, value = rest.partition(b"=")
+                if key in TEXT_KEPT_BLOCKS and key not in blocks:  # a block on one line, `parent={ ... }`, too
+                    blocks[key] = [rest + b"\n"]
+                    block_name = key if delta > 0 else None
+                elif delta == 0:
+                    fields.setdefault(key.decode(), value.strip().decode("utf-8", "replace"))
+            if depth <= 2:
+                yield (section.decode(), rec, fields,
+                       {k.decode(): b"".join(v).decode("utf-8", "replace") for k, v in blocks.items()})
+                rec, block_name = None, None
+        if depth <= 0:
+            section = None
+
+
+def text_int(fields, key):
+    value = fields.get(key, "")
+    return int(value) if value.lstrip("-").isdigit() else None
+
+
+def extract_text(path, prefix="te_pa_"):
+    """Every Private Actors record of a plain-text save, in the shape extract() gives a binary one."""
+    out = {"date": "?", "globals": {}, "companies": {}, "containers": {}, "countries": {}, "states": {}}
+    seen, tags, pending = set(), {}, {"containers": [], "states": [], "companies": []}
+
+    def parsed(text, name):
+        return text_child(parse_text(text), name) if text else None
+
+    with open(path, "rb") as handle:
+        for section, rid, fields, blocks in text_records(handle):
+            seen.add(section)
+            if section == "date":
+                out["date"] = rid
+                continue
+            text = blocks.get("variables", "")
+            if section == "variables":
+                vs, _ = read_text_vars(parsed(text, "variables"))
+                out["globals"] = {k: v for k, v in vs.items() if k.startswith(prefix)}
+            elif section == "country_manager":
+                tag = fields.get("definition", "").strip('"')
+                if tag:
+                    tags[rid] = tag
+                    if prefix in text:
+                        vs, ls = read_text_vars(parsed(text, "variables"))
+                        vs = {k: v for k, v in vs.items() if k.startswith(prefix)}
+                        ls = {k: v for k, v in ls.items() if k.startswith(prefix)}
+                        if vs or ls:
+                            out["countries"][tag if tag not in out["countries"] else f"{tag}#{rid}"] = {
+                                "id": rid, "tag": tag, "vars": vs, "lists": ls}
+            elif section == "companies":
+                vs, ls = read_text_vars(parsed(text, "variables"))
+                pending["companies"].append({"id": rid, "type": fields.get("company_type", "").strip('"') or None,
+                                             "owner": text_int(fields, "country"), "vars": vs, "lists": ls})
+            elif section == "script_container_manager":
+                tag = (re.findall(r'"([^"]*)"', fields.get("tags", "")) or [None])[0]
+                if tag and tag.startswith(prefix):
+                    parent = parsed(blocks.get("parent", ""), "parent")
+                    pid, pkind = text_child(parent, "identity"), text_child(parent, "type")
+                    vs, ls = read_text_vars(parsed(text, "variables"))
+                    pending["containers"].append({"id": rid, "tag": tag, "parent": int(pid or 0) if parent else None,
+                                                  "parent_kind": KIND_COUNTRY if pkind == "ctry" else pkind,
+                                                  "vars": vs, "lists": ls})
+            elif section == "states" and prefix in text:
+                vs, ls = read_text_vars(parsed(text, "variables"))
+                vs = {k: v for k, v in vs.items() if k.startswith(prefix)}
+                ls = {k: v for k, v in ls.items() if k.startswith(prefix)}
+                if vs or ls:
+                    pending["states"].append({"id": rid, "region": fields.get("region", "").strip('"') or None,
+                                              "owner": text_int(fields, "country"), "vars": vs, "lists": ls})
+    # Countries come before companies and containers in the save, but take the tags only once all are read.
+    for c in pending["companies"]:
+        out["companies"][str(c["id"])] = {"id": c["id"], "type": c["type"], "owner": c["owner"],
+                                          "tag": tags.get(c["owner"]), "vars": c["vars"], "lists": c["lists"]}
+    for c in pending["containers"]:
+        out["containers"][str(c["id"])] = {"id": c["id"], "tag": c["tag"], "parent": c["parent"],
+                                           "parent_kind": c["parent_kind"], "parent_tag": tags.get(c["parent"]),
+                                           "vars": c["vars"], "lists": c["lists"]}
+    for s in pending["states"]:
+        out["states"][str(s["id"])] = {"id": s["id"], "region": s["region"], "owner": s["owner"],
+                                       "tag": tags.get(s["owner"]), "vars": s["vars"], "lists": s["lists"]}
+    names = {"companies": "company", "script_container_manager": "script-container", "states": "state",
+             "country_manager": "country"}
+    out["warnings"] = [f"no {what} database in the save; {what} not read" for key, what in names.items()
+                       if key not in seen]
+    out["n_country_blocks"] = len(tags)
+    return out
+
+
+def load_input(path):
+    """The extract of one input: a --json extract read back, else a save or a raw gamestate decoded."""
+    path = Path(path)
+    if path.suffix == ".json":
+        data = json.loads(path.read_text(encoding="utf-8"))
+        data.setdefault("warnings", [w for w in [data.get("state_warning")] if w])
+        return data
+    with open(path, "rb") as handle:
+        head = handle.read(4096)
+    if is_text_save(head):
+        return extract_text(path)
+    if b"PK\x03\x04" not in head and b"meta_data={" not in head:
+        return extract(path.read_bytes())  # a raw gamestate
+    blob = read_gamestate(path)
+    data = extract(blob)
+    data["date"] = save_date(path, blob)  # meta's, else the gamestate's
+    return data
+
+
+# ---------------------------------------------------------------- the checkout's tables
+def custom_loc_table(text, name, var):
+    """{number: loc key} of one generated custom loc block, `trigger = { var:<var> ?= N } localization_key = K`."""
+    at = text.find(f"\n{name} = {{")
+    if at == -1:
+        return {}
+    block = text[at : text.find("\n}", at)]
+    return {int(n): k for n, k in re.findall(r"var:" + re.escape(var) + r" \?= (\d+) \}\s*localization_key = (\S+)",
+                                             block)}
+
+
+def checkout_tables(repo=REPO):
+    """(goods by number, the generator version) from the checkout's generated files; ({}, None) without them."""
+    gen_loc = repo / GEN_CUSTOM_LOC.relative_to(REPO)
+    gen_values = repo / GEN_VALUES.relative_to(REPO)
+    goods = custom_loc_table(gen_loc.read_text(encoding="utf-8-sig"), "te_pa_ledger_good", "te_pa_l_good") \
+        if gen_loc.exists() else {}
+    m = re.search(r"^te_pa_gen_version = (\d+)", gen_values.read_text(encoding="utf-8-sig"), re.M) \
+        if gen_values.exists() else None
+    return goods, int(m.group(1)) if m else None
+
+
+# ---------------------------------------------------------------- readings
+def numeric(vs):
+    """The numeric variables of a record."""
+    return {k: v for k, v in vs.items() if isinstance(v, (int, float)) and not isinstance(v, bool)}
+
+
+def firms(data):
+    """[(company record, numeric variables)] for every company with a record (te_pa_init), by id."""
+    out = []
+    for c in sorted(data["companies"].values(), key=lambda c: c["id"]):
+        if "te_pa_init" in c["vars"]:
+            out.append((c, numeric(c["vars"])))
+    return out
+
+
+def fmt(x):
+    return f"{x:,.0f}" if abs(x) >= 1000 else f"{x:.3g}"
+
+
+def quartiles(xs):
+    """min / q1 / median / q3 / max by nearest rank, or '-' with none."""
+    xs = sorted(xs)
+    if not xs:
+        return "-"
+
+    def at(p):
+        return xs[min(len(xs) - 1, int(p * (len(xs) - 1) + 0.5))]
+
+    return " / ".join(fmt(x) for x in (xs[0], at(0.25), at(0.5), at(0.75), xs[-1]))
+
+
+def pct(n, d):
+    return f"{n} ({100 * n / d:.0f}%)" if d else f"{n}"
+
+
+def concession_slots(data):
+    """[{field: value}] for every concession slot on a state (te_pa_c1_*, te_pa_c2_*), its prefix dropped."""
+    out = []
+    for s in data["states"].values():
+        sv = s["vars"]
+        for n in ("1", "2"):
+            prefix = f"te_pa_c{n}_"
+            if any(k in sv for k in (prefix + "str", prefix + "firm", prefix + "type")):
+                out.append({k[len(prefix):]: v for k, v in sv.items() if k.startswith(prefix)})
+    return out
+
+
+def ledgers(data):
+    """{parent country id: [numeric variables of each ledger line]}."""
+    out = collections.defaultdict(list)
+    for c in data["containers"].values():
+        if c.get("tag") == LEDGER_TAG:
+            out[c.get("parent")].append(numeric(c["vars"]))
+    return out
+
+
+def readings(data, gen_version=None):
+    """[(reading, text)] for one input, in the table's order."""
+    rows = []
+
+    def put(label, text):
+        rows.append((label, text))
+
+    fs = firms(data)
+    n = len(fs)
+    V = [v for _, v in fs]
+    raw = [c["vars"] for c, _ in fs]
+    put("Date", data.get("date", "?"))
+    world = data.get("globals", {}).get(WORLD_FACTOR)
+    put("World factor (global te_pa_world_factor)", f"{world:.3g}" if isinstance(world, (int, float)) else "-")
+    put("Firms (countries with firms)", f"{n} ({len({c['tag'] for c, _ in fs})})")
+    goals = collections.Counter(int(v.get("te_pa_goal", 0)) for v in V)
+    by_count = sorted(goals.items(), key=lambda gc: (-gc[1], gc[0]))
+    put("§ 9: firms seeking Dominance", pct(goals.get(5, 0), n))
+    common = [(g, c) for g, c in by_count if g and c >= 0.05 * n]
+    put("§ 9: goals held by at least 5% of firms",
+        f"{len(common)}: " + ", ".join(f"{GOALS.get(g, g)} {c}" for g, c in common) if common else "0")
+    put("§ 9: firms with a cartel", pct(sum(v.get("te_pa_cartel", 0) > 0 for v in V), n))
+    presses = [v["te_pa_press"] for v in V if v.get("te_pa_press", 0) > 0]
+    put("§ 9: presses at 100, of all presses", pct(sum(x >= AT_100 for x in presses), len(presses)))
+    bold = [v["te_pa_ladder_bold"] for v in V if "te_pa_ladder_bold" in v]
+    put("§ 9: firms with Boldness 100", f"{pct(sum(x >= AT_100 for x in bold), len(bold))} of {len(bold)} read")
+    stand = [v.get("te_pa_stand", 50) for v in V]
+    put("§ 9: firms with Standing exactly 50", pct(sum(x == 50 for x in stand), n))  # at its anchor; 49.99897 is not
+    led = ledgers(data)
+    lines = [line for entries in led.values() for line in entries]
+    asked = sum(int(line.get("te_pa_l_verb", 0)) == VERB_PETITION and int(line.get("te_pa_l_kind", 0)) == KIND_PROTECTION
+                for line in lines)
+    running = sum(int(numeric(c["vars"]).get("te_pa_move_kind", 0)) == KIND_PROTECTION
+                  for c in data["countries"].values())
+    put("§ 9: petitions for protection (in ledgers / under way)", f"{asked} / {running}")
+
+    put("All goals", ", ".join(f"{GOALS.get(g, g)} {c}" for g, c in by_count) or "-")
+    for h, name in HOLDINGS:
+        held = [v for v in V if v.get(f"te_pa_{h}", 0) > 0]
+        s = [v[f"te_pa_{h}"] for v in held]
+        put(f"{name}: holders", pct(len(s), n))
+        put(f"{name}: at 100 / 80 or more, of holders",
+            f"{pct(sum(x >= AT_100 for x in s), len(s))} / {pct(sum(x >= 80 for x in s), len(s))}")
+        put(f"{name}: strength", quartiles(s))
+        put(f"{name}: ceiling", quartiles([v[f"te_pa_{h}_ceil"] for v in held if f"te_pa_{h}_ceil" in v]))
+        put(f"{name}: unpaid / above its ceiling, last quarter",
+            f"{sum(v.get(f'te_pa_{h}_st', 0) == 1 for v in held)} / {sum(v.get(f'te_pa_{h}_st', 0) == 2 for v in held)}")
+    put("Monopoly charters", pct(sum(v.get("te_pa_charter", 0) == 1 for v in V), n))
+    put("Secret holdings (cartel or regulator the state doesn't know of)",
+        str(sum((v.get("te_pa_cartel", 0) > 0 and v.get("te_pa_cartel_known", 0) != 1)
+                + (v.get("te_pa_reg", 0) > 0 and v.get("te_pa_reg_known", 0) != 1) for v in V)))
+    share = [v.get("te_pa_share", 0) for v in V]
+    put("Sector share 0.4 or more / exactly 1",
+        f"{pct(sum(x >= 0.4 for x in share), n)} / {pct(sum(x >= 0.9995 for x in share), n)}")
+    power = [v["te_pa_power"] for v in V if "te_pa_power" in v]
+    put("Market Power: read on", f"{len(power)} firms")
+    put("Market Power", quartiles(power))
+    put("Market Power 0.5 or more / 0.4 or more",
+        f"{pct(sum(x >= 0.5 for x in power), len(power))} / {pct(sum(x >= 0.4 for x in power), len(power))}"
+        if power else "-")
+    for part in POWER_PARTS:
+        put(f"  {part}", quartiles([v[f"te_pa_{part}"] for v in V if f"te_pa_{part}" in v]))
+    put("  untradeable output (Reach 1)", str(sum(v.get("te_pa_reach_local", 0) == 1 for v in V)))
+    put("Headquarters found / its state is the seat",
+        f"{sum('te_pa_hq_state' in r for r in raw)} / {sum(v.get('te_pa_seat_hq', 0) == 1 for v in V)}")
+    put("Boldness", quartiles(bold))
+    put("Standing", quartiles(stand))
+    put("Connections", quartiles([v.get("te_pa_conn", 0) for v in V]))
+    put("Funds", quartiles([v.get("te_pa_funds", 0) for v in V]))
+    income = [sum(x for k, x in v.items() if k.startswith("te_pa_inc_") and k.endswith("_y")) for v in V]
+    put("Income over the last turn-year, of firms with any", quartiles([x for x in income if x > 0]))
+    put("Firms that bought points over the last turn-year", pct(sum(v.get("te_pa_out_points_y", 0) > 0 for v in V), n))
+    put("Record age in quarters", quartiles([v.get("te_pa_age_q", 0) for v in V]))
+    slots = concession_slots(data)
+    put("Concessions (at 100)", f"{len(slots)} ({sum(c.get('str', 0) >= AT_100 for c in slots)})")
+    put("Concession strength", quartiles([c.get("str", 0) for c in slots]))
+    put("Concession Trouble", quartiles([c.get("trouble", 0) for c in slots]))
+    put("Concessions at Trouble 60 or more", str(sum(c.get("trouble", 0) >= 60 for c in slots)))
+    verbs = collections.Counter(int(line.get("te_pa_l_verb", 0)) for line in lines)
+    put("Ledger lines (patronage 44 / campaign 43)",
+        f"{len(lines)} ({verbs.get(VERB_PATRONAGE, 0)} / {verbs.get(VERB_CAMPAIGN, 0)})")
+    fullest = max(led.values(), key=lambda entries: sum(int(e.get("te_pa_l_verb", 0)) == VERB_PATRONAGE
+                                                        for e in entries), default=[])
+    put("Most patronage lines in one ledger",
+        f"{sum(int(e.get('te_pa_l_verb', 0)) == VERB_PATRONAGE for e in fullest)} of {len(fullest)}")
+    versions = sorted({int(v["te_pa_g_ver"]) for v in V if "te_pa_g_ver" in v})
+    put("Generator version (the firms' / this checkout's)",
+        f"{', '.join(map(str, versions)) or '-'} / {gen_version if gen_version is not None else '-'}")
+    return rows
+
+
+def version_warnings(data, gen_version):
+    """A warning when a firm was assessed under another generator version than this checkout's."""
+    if gen_version is None:
+        return ["this checkout has no te_pa_gen_version: names of goods not checked against the save"]
+    stale = sorted({int(v["te_pa_g_ver"]) for _, v in firms(data) if v.get("te_pa_g_ver", gen_version) != gen_version})
+    return [f"firms assessed under generator version {', '.join(map(str, stale))}, this checkout's is {gen_version}: "
+            "numbered names (goods) may be wrong"] if stale else []
+
+
+def table(header, rows):
+    """Text table: `header` and `rows` are lists of cells, columns padded and joined by ' | '."""
+    widths = [max(len(str(r[i])) for r in [header] + rows) for i in range(len(header))]
+    return "\n".join(" | ".join(str(c).ljust(w) for c, w in zip(r, widths)).rstrip() for r in [header] + rows)
+
+
+def readings_table(columns, gen_version=None):
+    """The readings of several inputs side by side: columns is [(label, extract)]."""
+    per = [readings(data, gen_version) for _, data in columns]
+    labels = [k for k, _ in per[0]] if per else []
+    looked = [dict(p) for p in per]
+    return table(["Reading"] + [label for label, _ in columns], [[k] + [p.get(k, "-") for p in looked] for k in labels])
+
+
+def holding_cell(v, h):
+    """A holding's strength, `/ceiling` when it has one, `*` while the state doesn't know of it; '-' with none."""
+    s = v.get(f"te_pa_{h}", 0)
+    if s <= 0:
+        return "-"
+    cell = f"{s:.0f}"
+    if f"te_pa_{h}_ceil" in v:
+        cell += f"/{v[f'te_pa_{h}_ceil']:.0f}"
+    if h in ("cartel", "reg") and v.get(f"te_pa_{h}_known", 0) != 1:
+        cell += "*"
+    return cell
+
+
+FIRM_HEADER = ["firm", "id", "goal", "why", "good", "power", "hold", "reach", "share", "funds", "income", "conn",
+               "stand", "bold"] + [h for h, _ in HOLDINGS] + ["conc"]
+
+
+def firm_rows(data, tag, goods):
+    """The --tag table's rows: one a firm of `tag`, by company type."""
+    rows = []
+    for c, v in sorted((f for f in firms(data) if f[0]["tag"] == tag), key=lambda f: f[0]["type"] or ""):
+        good = int(v.get("te_pa_g_out_good", 0))
+        income = sum(x for k, x in v.items() if k.startswith("te_pa_inc_") and k.endswith("_y"))
+        rows.append([
+            (c["type"] or "?").removeprefix("company_"), c["id"], GOALS.get(int(v.get("te_pa_goal", 0)), "?"),
+            f"{v.get('te_pa_reason', 0):.0f}", goods.get(good, good or "-"),
+            *(f"{v[k]:.2f}" if k in v else "-" for k in ("te_pa_power", "te_pa_hold", "te_pa_reach", "te_pa_share")),
+            fmt(v.get("te_pa_funds", 0)), fmt(income), f"{v.get('te_pa_conn', 0):.0f}",
+            f"{v.get('te_pa_stand', 50):.0f}", f"{v['te_pa_ladder_bold']:.0f}" if "te_pa_ladder_bold" in v else "-",
+            *(holding_cell(v, h) for h, _ in HOLDINGS),
+            f"{v.get('te_pa_cn_n', 0):.0f}",
+        ])
+    return rows
+
+
+def csv_rows(columns):
+    """(header, rows) of --csv: every firm of every input, every te_pa_ variable any of them holds."""
+    names = sorted({k for _, data in columns for c, _ in firms(data) for k in c["vars"]})
+    header = ["save", "id", "tag", "type"] + names
+    rows = [[label, c["id"], c["tag"], c["type"]] + [c["vars"].get(k, "") for k in names]
+            for label, data in columns for c, _ in firms(data)]
+    return header, rows
+
+
+# ---------------------------------------------------------------- the command
+def split_label(arg):
+    """(label, path) from LABEL=PATH or PATH (the label then the file's stem, `.gamestate` dropped too)."""
+    label, sep, path = arg.partition("=")
+    if sep and label and not Path(arg).exists():
+        return label, Path(path)
+    path = Path(arg)
+    return path.name.split(".")[0], path
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    parser.add_argument("inputs", nargs="+", metavar="[LABEL=]SAVE",
+                        help="a binary or plain-text .v3 save, a raw gamestate, or a --json extract")
+    parser.add_argument("--tag", action="append", default=[], help="add a table of this country's firms (repeatable)")
+    parser.add_argument("--csv", type=Path, metavar="OUT", help="write every firm of every input, a row each")
+    parser.add_argument("--json", type=Path, metavar="OUT", help="write the one input's extract")
+    args = parser.parse_args(argv)
+    if args.json and len(args.inputs) != 1:
+        parser.error("--json writes one input's extract: give one input")
+    goods, gen_version = checkout_tables()
+    columns = []
+    for arg in args.inputs:
+        label, path = split_label(arg)
+        try:
+            columns.append((label, load_input(path)))
+        except (PlainTextSave, ValueError) as exc:  # a debug-mode or ironman save: say what it is, not a traceback
+            print(exc)
+            return 1
+    print(readings_table(columns, gen_version))
+    for label, data in columns:
+        for w in data.get("warnings", []) + version_warnings(data, gen_version):
+            print(f"WARNING ({label}): {w}")
+    for tag in args.tag:
+        for label, data in columns:
+            print(f"\n{tag} in {label} ({data.get('date', '?')}); strength/ceiling, * a holding the state doesn't know of")
+            rows = firm_rows(data, tag, goods)
+            print(table(FIRM_HEADER, rows) if rows else "no firms")
+    if args.csv:
+        header, rows = csv_rows(columns)
+        with open(args.csv, "w", newline="", encoding="utf-8") as handle:
+            writer = csv.writer(handle)
+            writer.writerow(header)
+            writer.writerows(rows)
+    if args.json:
+        args.json.write_text(json.dumps(columns[0][1], indent=1), encoding="utf-8")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -232,6 +232,24 @@ class SettlementTest(unittest.TestCase):
         opener = [b for b in branches if b is not guarded[0]][0]
         self.assertIn(("NOT", {"has_variable": ("=", "te_pa_side_law")}), list(items(dict(items(opener))["limit"])))
 
+    def test_a_side_s_place_past_its_end_takes_no_firm(self):
+        # 2026-11-29: "Given position was bigger than the list" at the ordered list, 4 lines; a position past the end
+        # takes the last firm again, so the third place showed the second firm. The place is taken only when the
+        # side has that many firms, counted on the ordered list's own conditions, and each call's place is N - 1.
+        one = parse(POLITICS_EFFECTS)["te_pa_side_top_one"][1]
+        guard = next(v for k, v in items(one) if k == "if")
+        count = dict(items(dict(items(guard))["limit"]))["any_company"]
+        ordered = dict(items(guard))["ordered_company"]
+        conditions = [kv for kv in items(count) if kv[0] != "count"]
+        self.assertEqual(conditions, list(items(dict(items(ordered))["limit"])))
+        self.assertIn(("count", "$N$"), list(items(count)))
+        self.assertIn(">=", str(count))
+        self.assertNotIn("ordered_company", [k for k, _ in items(one)])
+        calls = re.findall(r"te_pa_side_top_one = \{ SIDE = (\w+) SIGN = -?1 POS = (\d) N = (\d) \}",
+                           block(POLITICS_EFFECTS, "te_pa_sides_top"))
+        self.assertEqual(len(calls), 6)
+        self.assertTrue(all(int(pos) == int(n) - 1 for _, pos, n in calls))
+
     def test_the_check_runs_at_the_turn_and_the_quarter(self):
         self.assertEqual(callers("te_pa_sides_check"), {"te_pa_politics_turn", "te_pa_politics_quarter_start"})
         self.assertEqual(callers("te_pa_politics_turn"), {"te_pa_turn"})
@@ -258,7 +276,7 @@ class MoneyTest(unittest.TestCase):
 
     def test_campaign_money_is_spent_only_through_te_pa_spend_funds(self):
         spend = block(POLITICS_EFFECTS, "te_pa_campaign_spend")
-        self.assertIn("te_pa_spend_funds = { AMOUNT = te_pa_cm_spend_value }", spend)
+        self.assertIn("te_pa_spend_funds = { AMOUNT = te_pa_cm_spend_value USE = camp }", spend)
         # the money's effects only once it is spent
         self.assertLess(spend.index("te_pa_spend_funds"), spend.index("var:te_pa_spent ?= 1"))
         self.assertLess(spend.index("var:te_pa_spent ?= 1"), spend.index("add_momentum"))
@@ -271,7 +289,7 @@ class MoneyTest(unittest.TestCase):
             self.assertNotIn("name = te_pa_funds ", body)
             self.assertNotIn("add_investment_pool", body)
             self.assertNotIn("add_treasury", body)
-        for m in re.finditer(r"te_pa_spend_funds = \{ AMOUNT = (\S+) \}", text(POLITICS_EFFECTS)):
+        for m in re.finditer(r"te_pa_spend_funds = \{ AMOUNT = (\S+) USE = \w+ \}", text(POLITICS_EFFECTS)):
             self.assertRegex(m.group(1), r"^te_pa_\w+_value$")
 
     def test_the_secret_part_is_what_the_law_forbids(self):
@@ -428,7 +446,8 @@ class PressTest(unittest.TestCase):
                       block("common/script_values/te_pa_trust_values.txt", "te_pa_stand_after_exposure"))
         values = parse(POLITICS_VALUES)
         self.assertEqual(values["te_pa_press_discredit"][1], "30")
-        self.assertEqual(values["te_pa_press_growth_year"][1], "8")
+        # second pass § 6.3: a press no longer grows by itself; its points are bought (te_pa_strength_effects.txt)
+        self.assertNotIn("te_pa_press_growth_year", values)
 
     def test_the_press_applies_no_modifier(self):
         for rel in (POLITICS_EFFECTS,):

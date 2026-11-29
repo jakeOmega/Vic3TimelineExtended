@@ -11,7 +11,7 @@ What is pinned here:
   ends (te_pa_pr_on_close, from Task 9's close) and with the rule (the teardown), and its refresh is the quarter's;
 - campaign money abroad spends only through te_pa_spend_funds, never through Task 5a's te_pa_campaign_spend, and its
   lines are always secret until exposed, the host's counterintelligence rolling on it;
-- the money of a compensation moves once (treasury, pool, the firm's claim);
+- the money of a compensation moves once (treasury to the firm's Funds);
 - a pledged concession's loss (driven out, expelled, nationalized) opens the redress before Task 9 closes it, and the
   redress presses vanilla's own play types, with its self-check;
 - § 12.2: every effect on another country (relations, Involvement, infamy, plays, claims, momentum and patronage)
@@ -206,7 +206,7 @@ class AnswersTest(unittest.TestCase):
 
     def test_forbid_costs_the_firm_and_opens_the_ladder(self):
         refuse = block(EFFECTS, "te_pa_answer_protection_refuse")
-        self.assertIn("te_pa_conn value = te_pa_conn_after_forbid", refuse)
+        self.assertIn("te_pa_conn_set = { TO = te_pa_conn_after_forbid WHY = ev }", refuse)
         self.assertEqual(parse(VALUES)["te_pa_pr_forbid_conn"][1], "30")
         forbid = block(EFFECTS, "te_pa_pr_forbid_do")
         self.assertIn("name = te_pa_sa_backers", forbid)
@@ -278,17 +278,22 @@ class LadderTest(unittest.TestCase):
             self.assertIn("multiply = 100", body)
 
     def test_one_boldness_with_the_specs_terms(self):
+        # Second pass § 6.7: nine signed terms (test_private_actors_scales.py pins them and their scales).
         bold = block(VALUES, "te_pa_ladder_bold_value")
-        for term in ("te_pa_ld_base_value", "te_pa_ld_strength_value", "subtract = te_pa_ld_attach_value",
-                     "subtract = te_pa_ld_reach_value", "min = 0", "max = 100"):
+        for term in ("te_pa_bd_base_value", "te_pa_bd_temper_value", "te_pa_bd_swing_value",
+                     "te_pa_bd_griev_value", "te_pa_bd_power_value", "te_pa_bd_funds_value",
+                     "te_pa_bd_attach_value", "te_pa_bd_cn_value", "te_pa_bd_reach_value", "min = 0", "max = 100"):
             self.assertIn(term, bold)
-        self.assertIn("navy_size", block(VALUES, "te_pa_ld_reach_value"))
-        self.assertIn("gold_reserves", block(VALUES, "te_pa_ld_funds_value"))
-        self.assertIn("te_pa_v_attach", block(VALUES, "te_pa_ld_attach_value"))
+        self.assertIn("navy_size", block(VALUES, "te_pa_bd_reach_value"))
+        # 2026-11-29: the most troubled concession's state had gone (a null state, 10 lines); it is asked to exist
+        self.assertRegex(block(VALUES, "te_pa_bd_reach_value"),
+                         r"has_variable = te_pa_cn_worst\s+exists = var:te_pa_cn_worst")
+        self.assertIn("gold_reserves", block(VALUES, "te_pa_bd_funds_value"))
+        self.assertIn("te_pa_v_attach", block(VALUES, "te_pa_bd_attach_value"))
         # Task 8's Boldness reads the same figure, and the swing is in it
         self.assertIn("value = te_pa_ladder_bold_value",
                       block("common/script_values/te_pa_relief_values.txt", "te_pa_boldness_value"))
-        self.assertIn("te_pa_v_bold", block(VALUES, "te_pa_ld_base_value"))
+        self.assertIn("te_pa_v_bold_swing", block(VALUES, "te_pa_bd_swing_value"))
         # the firm's detail shows it
         self.assertIn("te_pa_r_ladder_bold", text("gui/te_pa_widgets.gui") + text(
             "localization/english/te_miscellaneous_l_english.yml"))
@@ -343,12 +348,12 @@ class DefianceTest(unittest.TestCase):
 class CampaignAbroadTest(unittest.TestCase):
     def test_it_spends_only_through_the_one_spender(self):
         body = block(EFFECTS, "te_pa_do_cm_abroad")
-        self.assertIn("te_pa_spend_funds = { AMOUNT = te_pa_pr_cm_cost_value }", body)
+        self.assertIn("te_pa_spend_funds = { AMOUNT = te_pa_pr_cm_cost_value USE = secret }", body)
         keys = {k for _n, (_op, b) in parse(EFFECTS).items() for k, _ in walk(b)}
         self.assertNotIn("te_pa_campaign_spend", keys)
-        # the one write of te_pa_funds in this file is Compensate's credit (SpendTest's allowed list)
+        # no write of te_pa_funds in this file: Compensate credits it through te_pa_income (SpendTest's allowed list)
         writes = re.findall(r"name = te_pa_funds value = (\w+)", text(EFFECTS))
-        self.assertEqual(writes, ["te_pa_funds_after_comp"])
+        self.assertEqual(writes, [])
 
     def test_it_is_always_secret(self):
         spent = block(EFFECTS, "te_pa_pr_cm_spent")
@@ -365,7 +370,7 @@ class CampaignAbroadTest(unittest.TestCase):
 
     def test_it_needs_boldness_30_and_a_state_that_stood_aside_or_was_not_asked(self):
         self.assertEqual(parse(VALUES)["te_pa_pr_cm_bold"][1], "30")
-        self.assertIn("te_pa_ladder_bold_value >= te_pa_pr_cm_bold", block(TRIGGERS, "te_pa_can_cm_abroad"))
+        self.assertIn("te_pa_ladder_bold_value >= te_pa_pr_cm_bold", block(TRIGGERS, "te_pa_can_cm_abroad_but_money"))
         ok = block(TRIGGERS, "te_pa_pr_cm_slot_ok")
         self.assertIn("NOT = { var:te_pa_c$N$_answer ?= 1 }", ok)
         self.assertIn("NOT = { var:te_pa_c$N$_answer ?= -1 }", ok)
@@ -382,10 +387,11 @@ class CampaignAbroadTest(unittest.TestCase):
 
 class MoneyAndRedressTest(unittest.TestCase):
     def test_a_compensation_moves_money_once(self):
+        # second pass § 6.1: treasury to firm, no leg through the pool
         credit = block(EFFECTS, "te_pa_pp_comp_credit")
         self.assertIn("add_treasury = te_pa_pp_comp_treasury", credit)
-        self.assertIn("add_investment_pool = var:te_pa_pp_comp_amt", credit)
-        self.assertEqual(credit.count("te_pa_funds value"), 1)
+        self.assertNotIn("add_investment_pool", credit)
+        self.assertEqual(credit.count("te_pa_income = { AMOUNT = var:te_pa_pp_comp_paid SRC = other }"), 1)
         self.assertIn("subtract = var:te_pa_pp_comp_amt", block(VALUES, "te_pa_pp_comp_treasury"))
 
     def test_a_pledged_concession_lost_opens_the_redress_before_it_closes(self):

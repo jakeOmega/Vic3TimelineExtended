@@ -345,6 +345,25 @@ class SelfCheckTest(unittest.TestCase):
         monthly = block(POLITICS_EFFECTS, "te_pa_politics_monthly")
         self.assertLess(monthly.index("te_pa_debug_tariff_read"), monthly.index("te_pa_pledge_monthly"))
 
+    def test_the_tariff_check_counts_a_level_beyond_the_ask_as_held(self):
+        # 2026-11-29: the check asked for the level itself, so a tariff the government moved further the firm's way,
+        # which the pledge counts as kept (te_pa_pt_tariff_met), read BROKEN. It records the ask and reads the
+        # shortfall that way; both lines print it.
+        debug = "common/scripted_effects/te_pa_debug_effects.txt"
+        arm, read = block(debug, "te_pa_debug_tariff_arm"), block(debug, "te_pa_debug_tariff_read")
+        self.assertIn("set_global_variable = { name = te_pa_sc_tariff_ask value = var:te_pa_pt_ask }", arm)
+        self.assertIn("limit = { te_pa_sc_tariff_short < te_pa_sc_size_tolerance }", read)
+        self.assertEqual(read.count("tariff_from_script ask=[GetGlobalVariable('te_pa_sc_tariff_ask')"), 2)
+        self.assertIn("remove_global_variable = te_pa_sc_tariff_ask", read)
+        short = block("common/script_values/te_pa_debug_values.txt", "te_pa_sc_tariff_short")
+        self.assertIn("value = te_pa_sc_tariff_gap", short)
+        self.assertRegex(short, r"te_pa_sc_tariff_ask \?= 2\s+global_var:te_pa_sc_tariff_later >= global_var:te_pa_sc_tariff_want")
+        self.assertRegex(short, r"te_pa_sc_tariff_ask \?= 3\s+global_var:te_pa_sc_tariff_later <= global_var:te_pa_sc_tariff_want")
+        # the same directions as the pledge's own reading of a met ask
+        met = block("common/scripted_triggers/te_pa_politics_triggers.txt", "te_pa_pt_tariff_met")
+        self.assertRegex(met, r"var:te_pa_pt_ask \?= 2\s+te_pa_gen_tariff_pt >= te_pa_v_pt_level")
+        self.assertRegex(met, r"var:te_pa_pt_ask \?= 3\s+te_pa_gen_tariff_pt <= te_pa_v_pt_level")
+
     def test_task_5bs_codes_have_their_lines(self):
         custom = text(CUSTOM_LOC)
         for code in range(50, 58):

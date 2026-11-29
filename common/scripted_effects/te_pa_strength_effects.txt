@@ -1,0 +1,404 @@
+﻿# Private Actors, second pass: strength is bought, kept and capped (docs/superpowers/specs/2026-11-28-private-actors-
+# second-pass-design.md § 6.3; plan Task R2). Numbers and readings in te_pa_strength_values.txt; each holding's
+# ceiling, base price and base upkeep in its own values file (te_pa_<h>_ceiling_value, te_pa_<h>_base_price,
+# te_pa_<h>_base_upkeep, with te_pa_<h>_price_value and te_pa_<h>_upkeep_value made of them, te_pa_<h>_unpaid_quarter
+# its loss unpaid and te_pa_<h>_in_conn 1 for the one paid in Connections, the captured regulator).
+#
+# A holding no longer grows by itself. Each quarter, after the firm's income (te_pa_accrue, first in te_pa_quarter's
+# walk), its holding's quarter effect takes the step (te_pa_strength_step): the ceiling, the upkeep paid or the holding
+# marked unpaid and worn by its unpaid rate, a holding above its ceiling worn down toward it, the next point's price.
+# Then, once every holding has paid, the firm buys points (te_pa_strength_buy_quarter): the holding that serves its
+# goal first, then the others in a fixed order; each holding at most te_pa_buy_points_quarter points, all of them
+# together no more than half of the quarter's income, and never below a reserve of a year's upkeep of everything it
+# holds; a point dearer than what is left is bought in part. A concession takes the same step and buys on its slot (te_pa_cn_strength_step, after the firm's other
+# holdings). At its yearly turn, once it has taken its moves, a firm that was short of Funds for no move open to it
+# but for money spends what it holds above the reserve on points past the half-income limit (te_pa_strength_rollover).
+#
+# The record, on the firm (company variables), a holding <h> of cartel, reg, press, found, town, lab:
+#   te_pa_<h>_ceil   its ceiling, 0-100              te_pa_<h>_price  the next point's price (pounds; Connections: reg)
+#   te_pa_<h>_upk    its upkeep a quarter             te_pa_<h>_st     0 sound, 1 unpaid last quarter, 2 above its ceiling
+#   te_pa_st_budget  what is left of the quarter's half-income limit (the turn's roll-over: its Funds)
+#   te_pa_st_conn_budget  the same in Connections     te_pa_st_reserve, te_pa_st_conn_reserve  the reserves
+#   te_pa_st_s, te_pa_st_ceil, te_pa_st_amt, te_pa_st_pay  the step's stage (the strength, the ceiling, a point's
+#     price or the upkeep, what a step of buying pays)
+#   te_pa_short_of_funds  1: at this turn some move open to it but for money was not affordable (te_pa_note_short)
+#   te_pa_cn_upk_sum  its concessions' upkeep this quarter (their steps, for the reserve)
+#   te_pa_st_bought_q  1 when it bought a point in Funds this quarter (the strength_bought self-check)
+# On a concession's state, slot N: te_pa_c<N>_ceil, _price, _upk, _st, the same four.
+# The row copies them (te_pa_row_sync; the Abroad row te_pa_ab_*): a secret cartel's or regulator's as 0.
+
+# ---------------------------------------------------------------------------
+# The quarter
+# ---------------------------------------------------------------------------
+
+# Company scope, te_pa_quarter's walk, after te_pa_accrue: the quarter's buying budgets, half of its income in Funds and
+# in Connections.
+te_pa_strength_quarter_start = {
+	set_variable = { name = te_pa_st_budget value = te_pa_st_budget_value }
+	set_variable = { name = te_pa_st_conn_budget value = te_pa_st_conn_budget_value }
+	set_variable = { name = te_pa_st_bought_q value = 0 }
+}
+
+# Company scope, a holding's quarter effect (H the holding: cartel, reg, press, found, town, lab), while it holds it.
+# The ceiling; the upkeep (te_pa_<h>_upkeep_value, 0 where retrenchment has cut it), paid, or the holding marked unpaid
+# (te_pa_<h>_st 1) and worn by te_pa_<h>_unpaid_quarter; a holding above its ceiling (a save's from the first version,
+# or one whose conditions changed) worn down by te_pa_over_ceiling_year / 4 and held at the ceiling, never zeroed by
+# it (te_pa_<h>_st 2); and the next point's price. The holding's own quarter ends it at 0. Buying comes later in the
+# quarter (te_pa_strength_buy_quarter), once every holding has paid.
+te_pa_strength_step = {
+	set_variable = { name = te_pa_$H$_ceil value = te_pa_$H$_ceiling_value }
+	set_variable = { name = te_pa_st_s value = te_pa_v_$H$ }
+	set_variable = { name = te_pa_$H$_upk value = te_pa_$H$_upkeep_value }
+	set_variable = { name = te_pa_$H$_st value = 0 }
+	if = {
+		limit = { te_pa_$H$_in_conn > 0 }
+		te_pa_strength_pay_conn = { H = $H$ }
+	}
+	else = {
+		te_pa_strength_pay_funds = { H = $H$ }
+	}
+	set_variable = { name = te_pa_st_s value = te_pa_v_$H$ }
+	set_variable = { name = te_pa_st_ceil value = var:te_pa_$H$_ceil }
+	if = {
+		limit = { te_pa_v_st_s > te_pa_v_st_ceil }
+		set_variable = { name = te_pa_$H$ value = te_pa_st_after_wear }
+		if = {
+			limit = { var:te_pa_$H$_st ?= 0 }
+			set_variable = { name = te_pa_$H$_st value = 2 }
+		}
+	}
+	set_variable = { name = te_pa_st_s value = te_pa_v_$H$ }
+	set_variable = { name = te_pa_$H$_price value = te_pa_$H$_price_value }
+}
+
+# Company scope, the step: the upkeep in Funds (te_pa_spend_funds, USE upkeep); unpaid, the holding loses its unpaid
+# rate. te_pa_st_s holds its strength (the upkeep's curve reads it).
+te_pa_strength_pay_funds = {
+	# Second pass: a holding the state doesn't know (te_pa_st_hidden: a secret cartel) pays as a secret spend.
+	if = {
+		limit = { te_pa_st_hidden = { H = $H$ } }
+		te_pa_spend_funds = { AMOUNT = te_pa_$H$_upkeep_value USE = secret }
+	}
+	else = {
+		te_pa_spend_funds = { AMOUNT = te_pa_$H$_upkeep_value USE = upkeep }
+	}
+	if = {
+		limit = { NOT = { var:te_pa_spent ?= 1 } }
+		te_pa_strength_unpaid = { H = $H$ }
+	}
+}
+
+# Company scope, the step: the upkeep in Connections (the captured regulator); unpaid, the holding loses its unpaid
+# rate. Funds are never touched.
+te_pa_strength_pay_conn = {
+	set_variable = { name = te_pa_st_amt value = te_pa_$H$_upkeep_value }
+	if = {
+		limit = {
+			te_pa_v_st_amt > 0
+			te_pa_v_conn >= te_pa_v_st_amt
+		}
+		# Second pass: the captured regulator's upkeep is a secret until it is exposed (te_pa_conn_secret_acc, the
+		# firm's own; once known it counts as spent).
+		if = {
+			limit = { te_pa_st_hidden = { H = $H$ } }
+			te_pa_conn_set = { TO = te_pa_conn_after_st WHY = secret }
+		}
+		else = {
+			te_pa_conn_set = { TO = te_pa_conn_after_st WHY = spent }
+		}
+	}
+	else = {
+		te_pa_strength_unpaid = { H = $H$ }
+	}
+}
+
+# Company scope. The holding went unpaid this quarter.
+te_pa_strength_unpaid = {
+	set_variable = { name = te_pa_$H$ value = { value = te_pa_v_$H$ subtract = te_pa_$H$_unpaid_quarter min = 0 } }
+	set_variable = { name = te_pa_$H$_st value = 1 }
+}
+
+# Company scope, te_pa_quarter's walk after the holdings' quarters: the reserves, then the points, in Funds in the goal's
+# order (te_pa_strength_buy_order) and the captured regulator's in Connections. A retrenching firm buys none.
+te_pa_strength_buy_quarter = {
+	if = {
+		limit = { te_pa_retrenching = no }
+		set_variable = { name = te_pa_st_reserve value = te_pa_st_reserve_value }
+		set_variable = { name = te_pa_st_conn_reserve value = te_pa_st_conn_reserve_value }
+		te_pa_strength_buy_order = { N = te_pa_buy_points_quarter }
+		te_pa_strength_buy_conn = { H = reg N = te_pa_buy_points_quarter }
+	}
+	te_pa_debug_strength = yes
+}
+
+# Company scope. Each holding paid in Funds buys up to N points (te_pa_strength_buy), the holding that serves the
+# firm's goal first (§ 6.3): the cartel for A Protected Market and Dominance, the press for A Friendly Law, the company
+# town for Labor Peace, the laboratory for A Technical Lead; then the others in a fixed order (the cartel, the
+# foundation, the press, the laboratory, the town). Its concessions buy on their slots, after these
+# (te_pa_cn_strength_step).
+te_pa_strength_buy_order = {
+	if = {
+		limit = { var:te_pa_goal ?= 4 }
+		te_pa_strength_buy = { H = press N = $N$ }
+		te_pa_strength_buy = { H = cartel N = $N$ }
+		te_pa_strength_buy = { H = found N = $N$ }
+		te_pa_strength_buy = { H = lab N = $N$ }
+		te_pa_strength_buy = { H = town N = $N$ }
+	}
+	else_if = {
+		limit = { var:te_pa_goal ?= 6 }
+		te_pa_strength_buy = { H = town N = $N$ }
+		te_pa_strength_buy = { H = cartel N = $N$ }
+		te_pa_strength_buy = { H = found N = $N$ }
+		te_pa_strength_buy = { H = press N = $N$ }
+		te_pa_strength_buy = { H = lab N = $N$ }
+	}
+	else_if = {
+		limit = { var:te_pa_goal ?= 7 }
+		te_pa_strength_buy = { H = lab N = $N$ }
+		te_pa_strength_buy = { H = cartel N = $N$ }
+		te_pa_strength_buy = { H = found N = $N$ }
+		te_pa_strength_buy = { H = press N = $N$ }
+		te_pa_strength_buy = { H = town N = $N$ }
+	}
+	else = {
+		te_pa_strength_buy = { H = cartel N = $N$ }
+		te_pa_strength_buy = { H = found N = $N$ }
+		te_pa_strength_buy = { H = press N = $N$ }
+		te_pa_strength_buy = { H = lab N = $N$ }
+		te_pa_strength_buy = { H = town N = $N$ }
+	}
+}
+
+# Company scope. Up to N points of holding H in Funds (a fixed count of steps: no unbounded loop). Each step stages the
+# price of the next point at the strength it has (te_pa_<h>_price_value) and pays for the room below its ceiling, at
+# most a point, no more than what is left of the budget (te_pa_st_budget: half the quarter's income, or at the
+# roll-over its Funds) and no more than it holds above the reserve (te_pa_st_reserve), through te_pa_spend_funds (USE
+# points): a point dearer than what is left is bought in part (te_pa_st_after_pay), so a firm whose quarter's half
+# income is less than a point still climbs. A step with nothing to pay does nothing. Then the next point's price.
+te_pa_strength_buy = {
+	if = {
+		limit = {
+			te_pa_v_$H$ > 0
+			has_variable = te_pa_$H$_ceil
+		}
+		while = {
+			count = $N$
+			set_variable = { name = te_pa_st_s value = te_pa_v_$H$ }
+			set_variable = { name = te_pa_st_ceil value = var:te_pa_$H$_ceil }
+			set_variable = { name = te_pa_st_amt value = te_pa_$H$_price_value }
+			set_variable = { name = te_pa_st_pay value = te_pa_st_pay_value }
+			if = {
+				limit = {
+					te_pa_v_st_s < te_pa_v_st_ceil
+					te_pa_v_st_amt > 0
+					te_pa_v_st_pay > 0
+				}
+				if = {
+					limit = { te_pa_st_hidden = { H = $H$ } }
+					te_pa_spend_funds = { AMOUNT = te_pa_v_st_pay USE = secret }
+				}
+				else = {
+					te_pa_spend_funds = { AMOUNT = te_pa_v_st_pay USE = points }
+				}
+				if = {
+					limit = { var:te_pa_spent ?= 1 }
+					set_variable = { name = te_pa_st_budget value = { value = te_pa_v_st_budget subtract = te_pa_v_st_pay } }
+					set_variable = { name = te_pa_$H$ value = te_pa_st_after_pay }
+					set_variable = { name = te_pa_st_bought_q value = 1 }
+				}
+			}
+		}
+		set_variable = { name = te_pa_st_s value = te_pa_v_$H$ }
+		set_variable = { name = te_pa_$H$_price value = te_pa_$H$_price_value }
+	}
+}
+
+# Company scope. Up to N points of holding H in Connections (the captured regulator): the same steps and limits, in
+# Connections (te_pa_st_conn_budget, half a quarter's inflow; te_pa_st_conn_reserve), and Funds are never touched.
+te_pa_strength_buy_conn = {
+	if = {
+		limit = {
+			te_pa_v_$H$ > 0
+			has_variable = te_pa_$H$_ceil
+		}
+		while = {
+			count = $N$
+			set_variable = { name = te_pa_st_s value = te_pa_v_$H$ }
+			set_variable = { name = te_pa_st_ceil value = var:te_pa_$H$_ceil }
+			set_variable = { name = te_pa_st_amt value = te_pa_$H$_price_value }
+			set_variable = { name = te_pa_st_pay value = te_pa_st_conn_pay_value }
+			if = {
+				limit = {
+					te_pa_v_st_s < te_pa_v_st_ceil
+					te_pa_v_st_amt > 0
+					te_pa_v_st_pay > 0
+				}
+				if = {
+					limit = { te_pa_st_hidden = { H = $H$ } }
+					te_pa_conn_set = { TO = te_pa_conn_after_st_pay WHY = secret }
+				}
+				else = {
+					te_pa_conn_set = { TO = te_pa_conn_after_st_pay WHY = spent }
+				}
+				set_variable = { name = te_pa_st_conn_budget value = { value = te_pa_v_st_conn_budget subtract = te_pa_v_st_pay } }
+				set_variable = { name = te_pa_$H$ value = te_pa_st_after_pay }
+			}
+		}
+		set_variable = { name = te_pa_st_s value = te_pa_v_$H$ }
+		set_variable = { name = te_pa_$H$_price value = te_pa_$H$_price_value }
+	}
+}
+
+# Company scope. A holding has ended: its four figures go, so the row and the reserve read none.
+te_pa_strength_drop = {
+	te_pa_drop = { VAR = te_pa_$H$_ceil }
+	te_pa_drop = { VAR = te_pa_$H$_price }
+	te_pa_drop = { VAR = te_pa_$H$_upk }
+	te_pa_drop = { VAR = te_pa_$H$_st }
+}
+
+# ---------------------------------------------------------------------------
+# The turn: what its moves leave rolls over to points (§ 6.3, the owner's rule)
+# ---------------------------------------------------------------------------
+
+# Company scope, te_pa_turn before te_pa_act: no shortage noted yet this turn.
+te_pa_short_clear = {
+	te_pa_drop = { VAR = te_pa_short_of_funds }
+}
+
+# Company scope, in te_pa_act's lists before their verbs (VERB the verb, as in te_pa_can_<VERB>): a move open to it in
+# everything but money (te_pa_can_<VERB>_but_money) that it cannot afford (te_pa_can_<VERB>) marks it short of Funds
+# for the turn, so the roll-over waits for that move.
+te_pa_note_short = {
+	if = {
+		limit = {
+			NOT = { has_variable = te_pa_short_of_funds }
+			te_pa_can_$VERB$_but_money = yes
+			te_pa_can_$VERB$ = no
+		}
+		set_variable = { name = te_pa_short_of_funds value = 1 }
+	}
+}
+
+# Company scope, te_pa_turn after te_pa_act. A firm short of Funds for no move open to it, and not retrenching, spends
+# what it holds above the reserve on points of the holdings it pays in Funds, past the half-income limit: up to
+# te_pa_rollover_points a holding, in the goal's order, each below its ceiling.
+te_pa_strength_rollover = {
+	if = {
+		limit = {
+			NOT = { has_variable = te_pa_short_of_funds }
+			te_pa_retrenching = no
+		}
+		set_variable = { name = te_pa_st_reserve value = te_pa_st_reserve_value }
+		set_variable = { name = te_pa_st_budget value = te_pa_v_funds }
+		te_pa_strength_buy_order = { N = te_pa_rollover_points }
+	}
+}
+
+# ---------------------------------------------------------------------------
+# The concession (te_pa_cn_slot_quarter: state scope, slot N loaded into te_pa_cn_w_*, scope:te_pa_cn_firm its firm,
+# scope:te_pa_cn_state the state, scope:te_pa_cn_host and scope:te_pa_home saved)
+# ---------------------------------------------------------------------------
+
+# The concession's step: its ceiling (te_pa_cn_ceiling_value), its upkeep in the firm's Funds (te_pa_cn_upkeep_value,
+# 0 where retrenchment cut it; what it spent counts in a rivalry, te_pa_cn_w_spent), unpaid its decay
+# (te_pa_cn_decay_quarter), above its ceiling worn down toward it, then its points (te_pa_cn_strength_buy) and the next
+# point's price, each onto the slot (te_pa_c<N>_ceil, _upk, _st, _price). The firm sums its concessions' upkeep for its
+# reserve (te_pa_cn_upk_sum).
+te_pa_cn_strength_step = {
+	set_variable = { name = te_pa_c$N$_ceil value = te_pa_cn_ceiling_value }
+	set_variable = { name = te_pa_st_s value = te_pa_v_cn_w_str }
+	set_variable = { name = te_pa_c$N$_upk value = te_pa_cn_upkeep_value }
+	set_variable = { name = te_pa_c$N$_st value = 0 }
+	set_variable = { name = te_pa_st_amt value = var:te_pa_c$N$_upk }
+	scope:te_pa_cn_firm = {
+		set_variable = { name = te_pa_st_amt value = scope:te_pa_cn_state.var:te_pa_st_amt }
+		if = {
+			limit = { NOT = { has_variable = te_pa_cn_upk_sum } }
+			set_variable = { name = te_pa_cn_upk_sum value = 0 }
+		}
+		change_variable = { name = te_pa_cn_upk_sum add = te_pa_v_st_amt }
+		# Second pass: a concession kept quietly pays as a secret spend.
+		if = {
+			limit = { scope:te_pa_cn_state = { te_pa_cn_is_quiet = { N = $N$ } } }
+			te_pa_spend_funds = { AMOUNT = te_pa_v_st_amt USE = secret }
+		}
+		else = {
+			te_pa_spend_funds = { AMOUNT = te_pa_v_st_amt USE = upkeep }
+		}
+	}
+	if = {
+		limit = { scope:te_pa_cn_firm = { var:te_pa_spent ?= 1 } }
+		set_variable = { name = te_pa_cn_w_spent value = { value = te_pa_v_cn_w_spent add = scope:te_pa_cn_firm.var:te_pa_spend_amt } }
+	}
+	else = {
+		set_variable = { name = te_pa_cn_w_str value = te_pa_cn_str_after_decay }
+		set_variable = { name = te_pa_c$N$_st value = 1 }
+	}
+	set_variable = { name = te_pa_st_s value = te_pa_v_cn_w_str }
+	set_variable = { name = te_pa_st_ceil value = var:te_pa_c$N$_ceil }
+	if = {
+		limit = { te_pa_v_st_s > te_pa_v_st_ceil }
+		set_variable = { name = te_pa_cn_w_str value = te_pa_st_after_wear }
+		if = {
+			limit = { var:te_pa_c$N$_st ?= 0 }
+			set_variable = { name = te_pa_c$N$_st value = 2 }
+		}
+	}
+	te_pa_cn_strength_buy = { N = $N$ }
+	set_variable = { name = te_pa_st_s value = te_pa_v_cn_w_str }
+	set_variable = { name = te_pa_c$N$_price value = te_pa_cn_price_value }
+	te_pa_drop = { VAR = te_pa_st_s }
+	te_pa_drop = { VAR = te_pa_st_ceil }
+	te_pa_drop = { VAR = te_pa_st_amt }
+}
+
+# Up to te_pa_buy_points_quarter points of the loaded concession, from what is left of its firm's quarter's budget and
+# above its reserve (te_pa_strength_buy's steps and limits, a dear point bought in part; a retrenching firm buys none),
+# each through its firm's te_pa_spend_funds (USE points).
+te_pa_cn_strength_buy = {
+	while = {
+		count = te_pa_buy_points_quarter
+		set_variable = { name = te_pa_st_s value = te_pa_v_cn_w_str }
+		set_variable = { name = te_pa_st_ceil value = var:te_pa_c$N$_ceil }
+		set_variable = { name = te_pa_st_amt value = te_pa_cn_price_value }
+		scope:te_pa_cn_firm = {
+			set_variable = { name = te_pa_st_s value = scope:te_pa_cn_state.var:te_pa_st_s }
+			set_variable = { name = te_pa_st_ceil value = scope:te_pa_cn_state.var:te_pa_st_ceil }
+			set_variable = { name = te_pa_st_amt value = scope:te_pa_cn_state.var:te_pa_st_amt }
+			set_variable = { name = te_pa_st_pay value = 0 }
+			if = {
+				limit = { te_pa_retrenching = no }
+				set_variable = { name = te_pa_st_pay value = te_pa_st_pay_value }
+			}
+		}
+		set_variable = { name = te_pa_st_pay value = scope:te_pa_cn_firm.var:te_pa_st_pay }
+		if = {
+			limit = {
+				te_pa_v_st_s > 0
+				te_pa_v_st_s < te_pa_v_st_ceil
+				te_pa_v_st_amt > 0
+				te_pa_v_st_pay > 0
+			}
+			scope:te_pa_cn_firm = {
+				if = {
+					limit = { scope:te_pa_cn_state = { te_pa_cn_is_quiet = { N = $N$ } } }
+					te_pa_spend_funds = { AMOUNT = te_pa_v_st_pay USE = secret }
+				}
+				else = {
+					te_pa_spend_funds = { AMOUNT = te_pa_v_st_pay USE = points }
+				}
+				if = {
+					limit = { var:te_pa_spent ?= 1 }
+					set_variable = { name = te_pa_st_budget value = { value = te_pa_v_st_budget subtract = te_pa_v_st_pay } }
+				}
+			}
+			if = {
+				limit = { scope:te_pa_cn_firm = { var:te_pa_spent ?= 1 } }
+				set_variable = { name = te_pa_cn_w_str value = te_pa_st_after_pay }
+			}
+		}
+	}
+	te_pa_drop = { VAR = te_pa_st_pay }
+}

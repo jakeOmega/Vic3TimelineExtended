@@ -36,8 +36,9 @@ NUMBERS = {
     # flavored ones average it with a small flagship building.
     "jobs_band_1": 3000,
     "jobs_band_2": 6000,
-    # A firm this share of its sector or more is "big" on the antitrust laws: § 6.1's threshold, where the
-    # home state is told the firm could soon restrict the market (te_pa_share, Task 2).
+    # A firm with this Market Power or more (0 to 1, te_pa_v_power: Hold x Reach, second pass § 6.2; its share of
+    # the sector until its first turn on that build) is "big" on the antitrust laws: § 6.1's threshold, where the
+    # home state is told the firm could soon restrict the market (the threshold notice, te_pa_notices).
     "big_share": 0.4,
     # The laboratory strength at which a firm under Strict IP Protection may form a patent pool (§ 10.3).
     "patent_pool_lab": 80,
@@ -255,10 +256,11 @@ FEATURES = {
 # ---------------------------------------------------------------------------
 
 # Each reads a variable a later task writes (the plan's Storage table), guarded so it reads as false (or, for
-# "small", as true) while the variable is unset.
+# "small", as true) while the variable is unset. "big" and "small" read Market Power (second pass § 6.2), through
+# its reader te_pa_v_power, which reads the share while the power is unset and 0 while both are, so "small" holds.
 CONDITIONS = {
-    "big": "has_variable = te_pa_share var:te_pa_share >= te_pa_gen_big_share",
-    "small": "trigger_if = { limit = { has_variable = te_pa_share } var:te_pa_share < te_pa_gen_big_share }",
+    "big": "te_pa_v_power >= te_pa_gen_big_share",
+    "small": "te_pa_v_power < te_pa_gen_big_share",
     "utility": "OR = { var:te_pa_g_f_infrastructure ?= 1 var:te_pa_g_f_power ?= 1 }",
     "favored": "var:te_pa_posture ?= 1",
     "not_favored": "NOT = { var:te_pa_posture ?= 1 }",

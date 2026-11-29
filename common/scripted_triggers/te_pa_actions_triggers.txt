@@ -158,11 +158,11 @@ te_pa_sa_can_charter_row = {
 # An AI government's actions (§ 12.1; te_pa_sa_ai_quarter)
 # ---------------------------------------------------------------------------
 
-# The firm draws an AI government's action: it holds its sector's 40% share, its good sells at its posture's price
-# line above base or more (a Favored firm never), and some action applies.
+# The firm draws an AI government's action: its Market Power is at the notice's line (second pass § 6.2), its good
+# sells at its posture's price line above base or more (a Favored firm never), and some action applies.
 te_pa_sa_ai_target = {
 	has_variable = te_pa_init
-	te_pa_v_share >= te_pa_gen_big_share
+	te_pa_v_power >= te_pa_gen_big_share
 	te_pa_v_out_pricier >= te_pa_sa_ai_price_line
 	OR = {
 		te_pa_sa_suable = yes

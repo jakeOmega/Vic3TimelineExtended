@@ -1,0 +1,295 @@
+﻿# Private Actors, second pass: strength is bought, kept and capped (docs/superpowers/specs/2026-11-28-private-actors-
+# second-pass-design.md § 6.3; plan Task R2). The numbers and the readings te_pa_strength_effects.txt runs on. Every
+# number is a first guess, named here (or in the holding's own values file) so a play-test can move it.
+#
+# A point of a holding at strength s costs its base price x (1 + (s/25)^2): x1 at 0, x2 at 25, x5 at 50, x10 at 75, x17
+# at 100. Its upkeep a quarter is its base upkeep x (1 + s/25): x1 at 0 to x5 at 100. Prices and upkeeps are sums in
+# 1836 pounds times how many times richer the world is than in 1836 (te_pa_world_factor_value); the captured regulator's
+# are Connections and take no factor. Each holding names its te_pa_<h>_ceiling_value, te_pa_<h>_base_price and
+# te_pa_<h>_base_upkeep in its own values file; the concession's are te_pa_cn_* in te_pa_abroad_values.txt.
+#
+# Base prices and upkeeps: the working (§ 6.3's target, from /mnt/d/vic3te-data/pa-balance-2026-11-28/data/
+# world_firms.csv, the owner's game at 1882, 88 firms; a firm's yearly income there is its Funds cap / 5, the cap
+# being its Funds over its bar's fill):
+#   yearly income, 1882 pounds: 25th percentile 427, median 2,122, 75th 23,301, 90th 70,649, 95th 126,169.
+#   The world factor at 1882 is not in the save: te_pa_strength_calib_factor_1882 (3) is an assumption, which the
+#   first run corrects (its te_pa_world_factor at 1882 over 3 is the ratio to divide the sums below by). In 1836
+#   pounds: median 707, 75th 7,767, 95th 42,056.
+#   Upkeep: two holdings at 30 cost 2 x 4 x 2.2 = 17.6 base upkeeps a year; the median firm holds them from half its
+#   income (the other half for buying and its moves) at 0.5 x 707 / 17.6 = 20.1, so 20 a quarter. At 20 the upper
+#   quartile's income keeps two at 100 by upkeep alone: there the ceilings bind (a Tolerated firm's near 40 to 60).
+#   Price: 0 to 30 costs 43.7 base prices, 0 to 50 114.7, 0 to 100 625.4. At 80 a point, from half its income: the
+#   median firm takes ~20 years to two at 30; the upper quartile ~6 to two at 50 and ~13 to one at 100; the top tenth
+#   and twentieth reach 100 in the 8.3 years the three-a-quarter limit allows.
+#   The snapshot's incomes spread 59 times from the median to the top twentieth, far more than the upkeep curve's x5
+#   or the price curve's x17 can separate with one sum, so "100 needs the top twentieth" rests on the ceilings (100
+#   needs a Favored firm under a friendly law) and on the price at the top; the median target sets the upkeep.
+#
+#   | Firm (1836 pounds a year)  | two holdings kept by half its income | years to two at 30 | years to one at 100 |
+#   | median (707)               | 30                                   | ~20                | ~140                |
+#   | upper quartile (7,767)     | 100 (its ceilings bind first)        | ~1.8               | ~13                 |
+#   | top twentieth (42,056)     | 100                                  | ~0.3               | 8.3 (3 a quarter)   |
+
+# A first guess (§ 6.3, the owner's table): the point price's curve, 1 + (s / this)^2.
+te_pa_point_curve_div = 25
+# A first guess (§ 6.3): the upkeep's curve, 1 + s / this.
+te_pa_upkeep_curve_div = 25
+# A first guess (§ 6.3, the owner agreed): a quarter's buying spends no more than this share of that quarter's income.
+te_pa_buy_income_share = 0.5
+# A first guess (§ 6.3, mine): it keeps this many years of the upkeep of everything it holds.
+te_pa_buy_reserve_years = 1
+# A first guess (§ 6.3, mine): at most this many points a holding a quarter.
+te_pa_buy_points_quarter = 3
+# A first guess (mine): at most this many points a holding at the turn's roll-over (te_pa_strength_rollover).
+te_pa_rollover_points = 10
+# A first guess (§ 6.3): a holding above its ceiling loses this many points a year until it is at it.
+te_pa_over_ceiling_year = 5
+# A first guess (§ 6.3): the cartel, unpaid, loses this many points a year.
+te_pa_cartel_unpaid_year = 5
+# A first guess (§ 6.3): the base price of a captured regulator's point and its base upkeep a quarter, in Connections
+# (2.5 a quarter at strength 100, the first version's payment).
+te_pa_reg_base_price = 1
+te_pa_reg_base_upkeep = 0.5
+# First guesses (§ 6.3's table): every ceiling's base, the posture's term (+ Favored, - Restrained), and pressure from
+# rivals (0 for now: the slot the deferred attacks will use, issue #2160).
+te_pa_ceiling_base = 40
+te_pa_ceiling_posture = 20
+te_pa_ceiling_rivals = 0
+# A first guess: how many times richer the world was at the 1882 snapshot the sums were set from (see the header).
+te_pa_strength_calib_factor_1882 = 3
+# First guesses (the header's working): the base price of a point and the base upkeep a quarter, in 1836 pounds, that
+# each holding paid in Funds starts from (its te_pa_<h>_base_price and _base_upkeep).
+te_pa_strength_base_price = 80
+te_pa_strength_base_upkeep = 20
+
+# ---------------------------------------------------------------------------
+# Readers (company scope unless said; 0 while unset)
+# ---------------------------------------------------------------------------
+
+# No scope: the world factor (te_pa_world_factor, the system's yearly pulse), 1 while unset.
+te_pa_world_factor_value = {
+	value = 1
+	if = {
+		limit = { has_global_variable = te_pa_world_factor }
+		value = global_var:te_pa_world_factor
+	}
+}
+
+# Any scope: the strength staged by the step (te_pa_st_s), the staged ceiling and the staged sum (pounds or
+# Connections), the quarter's buying budget, the reserve.
+te_pa_v_st_s = { value = 0 if = { limit = { has_variable = te_pa_st_s } value = var:te_pa_st_s } }
+te_pa_v_st_ceil = { value = 0 if = { limit = { has_variable = te_pa_st_ceil } value = var:te_pa_st_ceil } }
+te_pa_v_st_amt = { value = 0 if = { limit = { has_variable = te_pa_st_amt } value = var:te_pa_st_amt } }
+te_pa_v_st_pay = { value = 0 if = { limit = { has_variable = te_pa_st_pay } value = var:te_pa_st_pay } }
+te_pa_v_st_budget = { value = 0 if = { limit = { has_variable = te_pa_st_budget } value = var:te_pa_st_budget } }
+te_pa_v_st_reserve = { value = 0 if = { limit = { has_variable = te_pa_st_reserve } value = var:te_pa_st_reserve } }
+te_pa_v_st_conn_budget = { value = 0 if = { limit = { has_variable = te_pa_st_conn_budget } value = var:te_pa_st_conn_budget } }
+te_pa_v_st_conn_reserve = { value = 0 if = { limit = { has_variable = te_pa_st_conn_reserve } value = var:te_pa_st_conn_reserve } }
+
+# Each holding's ceiling, price and upkeep as last written (te_pa_strength_step), 0 while unset.
+te_pa_v_cartel_ceil = { value = 0 if = { limit = { has_variable = te_pa_cartel_ceil } value = var:te_pa_cartel_ceil } }
+te_pa_v_reg_ceil = { value = 0 if = { limit = { has_variable = te_pa_reg_ceil } value = var:te_pa_reg_ceil } }
+te_pa_v_press_ceil = { value = 0 if = { limit = { has_variable = te_pa_press_ceil } value = var:te_pa_press_ceil } }
+te_pa_v_found_ceil = { value = 0 if = { limit = { has_variable = te_pa_found_ceil } value = var:te_pa_found_ceil } }
+te_pa_v_town_ceil = { value = 0 if = { limit = { has_variable = te_pa_town_ceil } value = var:te_pa_town_ceil } }
+te_pa_v_lab_ceil = { value = 0 if = { limit = { has_variable = te_pa_lab_ceil } value = var:te_pa_lab_ceil } }
+te_pa_v_cartel_upk = { value = 0 if = { limit = { has_variable = te_pa_cartel_upk } value = var:te_pa_cartel_upk } }
+te_pa_v_reg_upk = { value = 0 if = { limit = { has_variable = te_pa_reg_upk } value = var:te_pa_reg_upk } }
+te_pa_v_press_upk = { value = 0 if = { limit = { has_variable = te_pa_press_upk } value = var:te_pa_press_upk } }
+te_pa_v_found_upk = { value = 0 if = { limit = { has_variable = te_pa_found_upk } value = var:te_pa_found_upk } }
+te_pa_v_town_upk = { value = 0 if = { limit = { has_variable = te_pa_town_upk } value = var:te_pa_town_upk } }
+te_pa_v_lab_upk = { value = 0 if = { limit = { has_variable = te_pa_lab_upk } value = var:te_pa_lab_upk } }
+# The quarter's upkeep of its concessions, summed by their slots' steps in the last walk (te_pa_abroad_firm_quarter).
+te_pa_v_cn_upk_sum = { value = 0 if = { limit = { has_variable = te_pa_cn_upk_sum } value = var:te_pa_cn_upk_sum } }
+
+# ---------------------------------------------------------------------------
+# The two curves, of the strength staged in te_pa_st_s (any scope)
+# ---------------------------------------------------------------------------
+
+# The point price's factor: 1 + (s / 25)^2.
+te_pa_point_factor = {
+	value = te_pa_v_st_s
+	divide = te_pa_point_curve_div
+	multiply = {
+		value = te_pa_v_st_s
+		divide = te_pa_point_curve_div
+	}
+	add = 1
+}
+
+# The upkeep's factor: 1 + s / 25.
+te_pa_upkeep_factor = {
+	value = te_pa_v_st_s
+	divide = te_pa_upkeep_curve_div
+	add = 1
+}
+
+# Any scope: the room below the staged ceiling a step may buy, at most one point.
+te_pa_st_room = {
+	value = te_pa_v_st_ceil
+	subtract = te_pa_v_st_s
+	min = 0
+	max = 1
+}
+
+# Any scope: the staged strength after te_pa_st_pay is paid at the staged price te_pa_st_amt (a point's), so a point
+# that costs more than what is left of the budget is bought in part: the strength rises by the share of it paid for,
+# never past the staged ceiling or 100.
+te_pa_st_after_pay = {
+	value = te_pa_v_st_s
+	add = {
+		value = te_pa_v_st_pay
+		divide = { value = te_pa_v_st_amt min = 0.01 }
+	}
+	max = te_pa_v_st_ceil
+	max = 100
+}
+
+# Any scope: the staged strength after a quarter above its ceiling, worn down by te_pa_over_ceiling_year / 4 and held
+# at the ceiling: never below it, so nothing is zeroed because of a ceiling.
+te_pa_st_after_wear = {
+	value = te_pa_v_st_s
+	subtract = { value = te_pa_over_ceiling_year divide = te_pa_quarters_a_year }
+	min = te_pa_v_st_ceil
+	min = 0
+}
+
+# ---------------------------------------------------------------------------
+# What the firm may spend on points (company scope)
+# ---------------------------------------------------------------------------
+
+# The quarter's income the half-income limit reads: what the quarter's accrual kept back and credited (te_pa_ret_q,
+# its three parts together, second pass § 6.1), 0 before the firm's first quarter on this build.
+te_pa_st_income_quarter = {
+	value = te_pa_v_ret_q
+	min = 0
+}
+
+# The quarter's buying budget in Funds: half of that income.
+te_pa_st_budget_value = {
+	value = te_pa_st_income_quarter
+	multiply = te_pa_buy_income_share
+	min = 0
+}
+
+# The quarter's buying budget in Connections (the regulator's): half of a quarter's inflow.
+te_pa_st_conn_budget_value = {
+	value = te_pa_conn_inflow_year
+	divide = te_pa_quarters_a_year
+	multiply = te_pa_buy_income_share
+	min = 0
+}
+
+# The reserve in Funds: a year's upkeep of every holding it pays for in Funds, from the figures their steps wrote, and
+# of its concessions (their last walk's sum).
+te_pa_st_reserve_value = {
+	value = 0
+	if = { limit = { te_pa_v_cartel > 0 } add = te_pa_v_cartel_upk }
+	if = { limit = { te_pa_v_press > 0 } add = te_pa_v_press_upk }
+	if = { limit = { te_pa_v_found > 0 } add = te_pa_v_found_upk }
+	if = { limit = { te_pa_v_town > 0 } add = te_pa_v_town_upk }
+	if = { limit = { te_pa_v_lab > 0 } add = te_pa_v_lab_upk }
+	if = { limit = { te_pa_v_cn_n > 0 } add = te_pa_v_cn_upk_sum }
+	multiply = te_pa_quarters_a_year
+	multiply = te_pa_buy_reserve_years
+}
+
+# The reserve in Connections: a year's upkeep of its captured regulator.
+te_pa_st_conn_reserve_value = {
+	value = 0
+	if = { limit = { te_pa_v_reg > 0 } add = te_pa_v_reg_upk }
+	multiply = te_pa_quarters_a_year
+	multiply = te_pa_buy_reserve_years
+}
+
+# Company scope: what a step of buying pays in Funds (te_pa_st_pay): the price of the room it has below its ceiling (a
+# point, or what is left of one), no more than what is left of the budget, and no more than it holds above the
+# reserve; 0 when either is spent.
+te_pa_st_pay_value = {
+	value = te_pa_v_st_amt
+	multiply = te_pa_st_room
+	max = te_pa_v_st_budget
+	max = {
+		value = te_pa_v_funds
+		subtract = te_pa_v_st_reserve
+	}
+	min = 0
+}
+
+# Company scope: the same in Connections (the captured regulator).
+te_pa_st_conn_pay_value = {
+	value = te_pa_v_st_amt
+	multiply = te_pa_st_room
+	max = te_pa_v_st_conn_budget
+	max = {
+		value = te_pa_v_conn
+		subtract = te_pa_v_st_conn_reserve
+	}
+	min = 0
+}
+
+# Connections after the staged upkeep (te_pa_st_amt) or payment (te_pa_st_pay) is paid.
+te_pa_conn_after_st = {
+	value = te_pa_v_conn
+	subtract = te_pa_v_st_amt
+	min = 0
+}
+te_pa_conn_after_st_pay = {
+	value = te_pa_v_conn
+	subtract = te_pa_v_st_pay
+	min = 0
+}
+
+# ---------------------------------------------------------------------------
+# Ceiling terms every holding shares (company scope)
+# ---------------------------------------------------------------------------
+
+# The posture's term: + Favored, - Restrained, 0 Tolerated.
+te_pa_ceiling_posture_term = {
+	value = 0
+	if = { limit = { var:te_pa_posture ?= 1 } value = te_pa_ceiling_posture }
+	else_if = { limit = { var:te_pa_posture ?= -1 } value = { value = te_pa_ceiling_posture multiply = -1 } }
+}
+
+# The base, the posture and pressure from rivals: where every ceiling but the cartel's starts.
+te_pa_ceiling_common = {
+	value = te_pa_ceiling_base
+	add = te_pa_ceiling_posture_term
+	subtract = te_pa_ceiling_rivals
+}
+
+# ---------------------------------------------------------------------------
+# The row (company scope): a secret holding's figures as the state knows them, 0 while it is secret (§ 4.6)
+# ---------------------------------------------------------------------------
+
+# The year's Funds income as the row shows it (second pass): a cartel's rents show as plain retained earnings while
+# the cartel is not known, so its row names no cartel; the firm's te_pa_inc_rent_y stays true.
+te_pa_v_inc_ret_y = { value = 0 if = { limit = { has_variable = te_pa_inc_ret_y } value = var:te_pa_inc_ret_y } }
+te_pa_v_inc_rent_y = { value = 0 if = { limit = { has_variable = te_pa_inc_rent_y } value = var:te_pa_inc_rent_y } }
+te_pa_inc_rent_shown_value = {
+	value = 0
+	if = { limit = { var:te_pa_cartel_known ?= 1 } value = te_pa_v_inc_rent_y }
+}
+# A concession kept quietly: its part of the concessions' share shows as retained earnings too.
+te_pa_v_inc_conc_y = { value = 0 if = { limit = { has_variable = te_pa_inc_conc_y } value = var:te_pa_inc_conc_y } }
+te_pa_v_inc_conc_hid_y = { value = 0 if = { limit = { has_variable = te_pa_inc_conc_hid_y } value = var:te_pa_inc_conc_hid_y } }
+te_pa_inc_conc_shown_value = {
+	value = te_pa_v_inc_conc_y
+	subtract = { value = te_pa_v_inc_conc_hid_y max = te_pa_v_inc_conc_y }
+}
+te_pa_inc_ret_shown_value = {
+	value = te_pa_v_inc_ret_y
+	add = te_pa_v_inc_rent_y
+	subtract = te_pa_inc_rent_shown_value
+	add = te_pa_v_inc_conc_y
+	subtract = te_pa_inc_conc_shown_value
+}
+
+te_pa_cartel_ceil_shown_value = { value = 0 if = { limit = { var:te_pa_cartel_known ?= 1 has_variable = te_pa_cartel_ceil } value = var:te_pa_cartel_ceil } }
+te_pa_cartel_price_shown_value = { value = 0 if = { limit = { var:te_pa_cartel_known ?= 1 has_variable = te_pa_cartel_price } value = var:te_pa_cartel_price } }
+te_pa_cartel_upk_shown_value = { value = 0 if = { limit = { var:te_pa_cartel_known ?= 1 has_variable = te_pa_cartel_upk } value = var:te_pa_cartel_upk } }
+te_pa_cartel_st_shown_value = { value = 0 if = { limit = { var:te_pa_cartel_known ?= 1 has_variable = te_pa_cartel_st } value = var:te_pa_cartel_st } }
+te_pa_reg_ceil_shown_value = { value = 0 if = { limit = { var:te_pa_reg_known ?= 1 has_variable = te_pa_reg_ceil } value = var:te_pa_reg_ceil } }
+te_pa_reg_price_shown_value = { value = 0 if = { limit = { var:te_pa_reg_known ?= 1 has_variable = te_pa_reg_price } value = var:te_pa_reg_price } }
+te_pa_reg_upk_shown_value = { value = 0 if = { limit = { var:te_pa_reg_known ?= 1 has_variable = te_pa_reg_upk } value = var:te_pa_reg_upk } }
+te_pa_reg_st_shown_value = { value = 0 if = { limit = { var:te_pa_reg_known ?= 1 has_variable = te_pa_reg_st } value = var:te_pa_reg_st } }

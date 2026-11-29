@@ -71,7 +71,7 @@ te_pa_do_open_concession = {
 			exists = scope:te_pa_cn_pick
 			te_pa_v_funds >= te_pa_cn_open_need_value
 		}
-		te_pa_spend_funds = { AMOUNT = te_pa_cn_open_cost_value }
+		te_pa_spend_funds = { AMOUNT = te_pa_cn_open_cost_value USE = abroad }
 		if = {
 			limit = { var:te_pa_spent ?= 1 }
 			set_variable = { name = te_pa_cn_open_paid value = var:te_pa_spend_amt }
@@ -204,6 +204,10 @@ te_pa_cn_write_new = {
 # Each reads te_pa_cn_answerable, which reads the worst concession's slot again as this firm's (scope:te_pa_cn_firm,
 # which te_pa_act saves before it calls this list).
 te_pa_act_abroad = {
+	# Second pass § 6.3: its paid moves open to it but for money mark the turn short of Funds (te_pa_strength_rollover).
+	te_pa_note_short = { VERB = hire_force }
+	te_pa_note_short = { VERB = bribe }
+	te_pa_note_short = { VERB = cm_abroad }
 	if = {
 		limit = { te_pa_can_declare_protection = yes }
 		te_pa_do_declare_protection = yes
@@ -227,7 +231,7 @@ te_pa_act_abroad = {
 # author (§ 4.6) and its effect shows (Trouble falls for a year); exposed, Standing falls in both countries (the firm's
 # at home, te_pa_exposure_costs; its concession's with the host) and relations between them.
 te_pa_do_bribe = {
-	te_pa_spend_funds = { AMOUNT = te_pa_cn_bribe_cost_value }
+	te_pa_spend_funds = { AMOUNT = te_pa_cn_bribe_cost_value USE = secret }
 	if = {
 		limit = { var:te_pa_spent ?= 1 }
 		save_scope_as = te_pa_cn_firm
@@ -306,11 +310,11 @@ te_pa_cn_reveal_in = {
 # Company scope. Hired force at its worst concession: funds and Standing (§ 7.3); for a year its Trouble falls, and the
 # turn's roll may make an incident that gives its home country infamy, the host its victim (create_incident).
 te_pa_do_hire_force = {
-	te_pa_spend_funds = { AMOUNT = te_pa_cn_force_cost_value }
+	te_pa_spend_funds = { AMOUNT = te_pa_cn_force_cost_value USE = abroad }
 	if = {
 		limit = { var:te_pa_spent ?= 1 }
 		save_scope_as = te_pa_cn_firm
-		set_variable = { name = te_pa_stand value = te_pa_stand_after_force }
+		te_pa_stand_set = { TO = te_pa_stand_after_force }
 		var:te_pa_cn_worst = {
 			save_scope_as = te_pa_cn_state
 			owner = { save_scope_as = te_pa_cn_host }
@@ -503,7 +507,9 @@ te_pa_abroad_firm_quarter = {
 		set_variable = { name = te_pa_cn_n value = 0 }
 		set_variable = { name = te_pa_cn_shown_n value = 0 }
 		set_variable = { name = te_pa_cn_paid_n value = 0 }
+		set_variable = { name = te_pa_cn_upk_sum value = 0 }
 		set_variable = { name = te_pa_cn_yield value = 0 }
+		set_variable = { name = te_pa_cn_yield_shown value = 0 }
 		set_variable = { name = te_pa_cn_press value = 0 }
 		set_variable = { name = te_pa_cn_top value = 0 }
 		set_variable = { name = te_pa_cn_rivals value = 0 }
@@ -571,7 +577,9 @@ te_pa_cn_index_check = {
 # State scope, slot N of scope:te_pa_cn_firm (M the other slot), scope:te_pa_home its home. The concession's quarter:
 #   - it ends when its state is no longer another country's (the home took it, or it has no owner);
 #   - its record kept current (a revolution's winner continues the firm's home), its kind read from its host;
-#   - upkeep through te_pa_spend_funds: paid, it grows (faster under investment rights, § 7.6); unpaid, it decays;
+#   - the strength step (second pass § 6.3, te_pa_cn_strength_step): its ceiling, upkeep through te_pa_spend_funds
+#     (unpaid, it decays), a wear above its ceiling, and its points bought from what is left of its firm's quarter's
+#     budget (cheaper under investment rights, § 7.6);
 #   - its rival (§ 7.2) and its Trouble (§ 7.3), which wears it down above 50; its Standing with the host drifts back;
 #   - Involvement in its region by its strength (§ 7.1, probe 1: involvement_added);
 #   - at 0 it is abandoned; otherwise it counts in the firm's tallies, and a frontier concession writes its trading
@@ -614,15 +622,8 @@ te_pa_cn_slot_quarter = {
 			limit = { scope:te_pa_cn_firm = { te_pa_retrenching = no } }
 			te_pa_drop = { VAR = te_pa_cn_w_unpaid }
 		}
-		scope:te_pa_cn_firm = { te_pa_spend_funds = { AMOUNT = te_pa_cn_upkeep_value } }
-		if = {
-			limit = { scope:te_pa_cn_firm = { var:te_pa_spent ?= 1 } }
-			set_variable = { name = te_pa_cn_w_str value = te_pa_cn_str_after_growth }
-			set_variable = { name = te_pa_cn_w_spent value = { value = te_pa_v_cn_w_spent add = scope:te_pa_cn_firm.var:te_pa_spend_amt } }
-		}
-		else = {
-			set_variable = { name = te_pa_cn_w_str value = te_pa_cn_str_after_decay }
-		}
+		# Second pass § 6.3: its ceiling, upkeep, wear above the ceiling and points (te_pa_strength_effects.txt).
+		te_pa_cn_strength_step = { N = $N$ }
 		te_pa_cn_rivalry = { N = $N$ M = $M$ }
 		set_variable = { name = te_pa_cn_w_trouble value = te_pa_cn_trouble_value }
 		set_variable = { name = te_pa_cn_w_str value = te_pa_cn_str_after_wear }
@@ -736,6 +737,15 @@ te_pa_cn_tally = {
 		if = {
 			limit = { NOT = { scope:te_pa_cn_tally_state = { te_pa_cn_is_quiet = { N = $N$ } } } }
 			change_variable = { name = te_pa_cn_shown_n add = 1 }
+			# Second pass: the yield its home sees, for the row's Boldness (te_pa_bd_cn_shown_value).
+			if = {
+				limit = { NOT = { scope:te_pa_cn_tally_state = { var:te_pa_c$N$_flag ?= 1 } } }
+				if = {
+					limit = { NOT = { has_variable = te_pa_cn_yield_shown } }
+					set_variable = { name = te_pa_cn_yield_shown value = 0 }
+				}
+				change_variable = { name = te_pa_cn_yield_shown add = scope:te_pa_cn_tally_state.var:te_pa_cn_tally_yield }
+			}
 			if = {
 				limit = { scope:te_pa_cn_tally_state.var:te_pa_c$N$_str > var:te_pa_cn_top }
 				set_variable = { name = te_pa_cn_top value = scope:te_pa_cn_tally_state.var:te_pa_c$N$_str }
@@ -885,6 +895,7 @@ te_pa_cn_drop_firm = {
 	te_pa_drop = { VAR = te_pa_cn_shown_n }
 	te_pa_drop = { VAR = te_pa_cn_paid_n }
 	te_pa_drop = { VAR = te_pa_cn_yield }
+	te_pa_drop = { VAR = te_pa_cn_yield_shown }
 	te_pa_drop = { VAR = te_pa_cn_press }
 	te_pa_drop = { VAR = te_pa_cn_top }
 	te_pa_drop = { VAR = te_pa_cn_rivals }
@@ -1174,6 +1185,10 @@ te_pa_cn_clear_dead = {
 te_pa_cn_slot_drop = {
 	te_pa_drop = { VAR = te_pa_c$N$_firm }
 	te_pa_drop = { VAR = te_pa_c$N$_home }
+	te_pa_drop = { VAR = te_pa_c$N$_ceil }
+	te_pa_drop = { VAR = te_pa_c$N$_price }
+	te_pa_drop = { VAR = te_pa_c$N$_upk }
+	te_pa_drop = { VAR = te_pa_c$N$_st }
 	te_pa_drop = { VAR = te_pa_c$N$_protector }
 	te_pa_drop = { VAR = te_pa_c$N$_str }
 	te_pa_drop = { VAR = te_pa_c$N$_trouble }
@@ -1350,13 +1365,24 @@ te_pa_ex_ai_answer = {
 	scope:te_pa_ex_ev_state = { te_pa_drop = { VAR = te_pa_ex_lean_now } }
 }
 
-# State scope, slot N of the expulsion's state. How far its host leans to expel it now, onto te_pa_ex_lean_now.
-te_pa_ex_lean_now_write = {
+# State scope, slot N: the scopes te_pa_ex_lean_value and its parts read, and the slot loaded (te_pa_cn_unload after).
+# scope:te_pa_cn_state the state, scope:te_pa_cn_host its owner, scope:te_pa_ex_chome the concession's home and
+# scope:te_pa_cn_firm its firm, each unset when gone: a slot's home or firm can be gone while the slot stands, since
+# a slot nobody writes decays by itself (te_pa_cn_stale), so neither is left over from another slot or another call.
+# Every reader of the lean loads through here (test_private_actors_abroad.py, ExpelTest).
+te_pa_ex_lean_load = {
 	save_scope_as = te_pa_cn_state
 	owner = { save_scope_as = te_pa_cn_host }
+	clear_saved_scope = te_pa_ex_chome
+	clear_saved_scope = te_pa_cn_firm
 	var:te_pa_c$N$_home ?= { save_scope_as = te_pa_ex_chome }
 	var:te_pa_c$N$_firm ?= { save_scope_as = te_pa_cn_firm }
 	te_pa_cn_load = { N = $N$ }
+}
+
+# State scope, slot N of the expulsion's state. How far its host leans to expel it now, onto te_pa_ex_lean_now.
+te_pa_ex_lean_now_write = {
+	te_pa_ex_lean_load = { N = $N$ }
 	set_variable = { name = te_pa_ex_lean_now value = 0 }
 	if = {
 		limit = { exists = scope:te_pa_ex_chome }
@@ -1478,19 +1504,19 @@ te_pa_ex_ai_quarter = {
 	}
 }
 
-# State scope (scope:te_pa_ex_host). Slot N, a foreign firm's still standing and not yet under an expulsion, weighed.
+# State scope (scope:te_pa_ex_host, its owner). Slot N, a foreign firm's still standing and not yet under an
+# expulsion, weighed. A slot whose home is gone is no one's to expel: unwritten, it decays by itself (te_pa_cn_stale).
+# The 2026-11-29 run weighed two such slots for four quarters, their home's scope unset (40 error lines).
 te_pa_ex_weigh = {
 	if = {
 		limit = {
 			has_variable = te_pa_c$N$_str
 			var:te_pa_c$N$_str > 0
+			has_variable = te_pa_c$N$_home
+			exists = var:te_pa_c$N$_home
 			NOT = { var:te_pa_c$N$_home ?= scope:te_pa_ex_host }
 		}
-		save_scope_as = te_pa_cn_state
-		scope:te_pa_ex_host = { save_scope_as = te_pa_cn_host }
-		var:te_pa_c$N$_home ?= { save_scope_as = te_pa_ex_chome }
-		var:te_pa_c$N$_firm ?= { save_scope_as = te_pa_cn_firm }
-		te_pa_cn_load = { N = $N$ }
+		te_pa_ex_lean_load = { N = $N$ }
 		set_variable = { name = te_pa_ex_try value = te_pa_ex_lean_value }
 		if = {
 			limit = { var:te_pa_ex_try > scope:te_pa_ex_host.var:te_pa_ex_best }
@@ -1505,11 +1531,7 @@ te_pa_ex_weigh = {
 
 # State scope, the AI host's pick, slot N. Declared with the largest part of its lean as the reason.
 te_pa_ex_declare_ai = {
-	save_scope_as = te_pa_cn_state
-	owner = { save_scope_as = te_pa_cn_host }
-	var:te_pa_c$N$_home ?= { save_scope_as = te_pa_ex_chome }
-	var:te_pa_c$N$_firm ?= { save_scope_as = te_pa_cn_firm }
-	te_pa_cn_load = { N = $N$ }
+	te_pa_ex_lean_load = { N = $N$ }
 	if = {
 		limit = {
 			te_pa_ex_law_part >= te_pa_ex_trouble_part
@@ -1659,6 +1681,11 @@ te_pa_ab_row_make = {
 			te_pa_ab_copy = { N = $N$ FROM = home TO = te_pa_ab_home }
 			te_pa_ab_copy = { N = $N$ FROM = protector TO = te_pa_ab_prot }
 			te_pa_ab_copy = { N = $N$ FROM = str TO = te_pa_ab_str }
+			# Second pass § 6.3: its ceiling, the next point's price, its upkeep a quarter and whether it is sound.
+			te_pa_ab_copy = { N = $N$ FROM = ceil TO = te_pa_ab_ceil }
+			te_pa_ab_copy = { N = $N$ FROM = price TO = te_pa_ab_price }
+			te_pa_ab_copy = { N = $N$ FROM = upk TO = te_pa_ab_upk }
+			te_pa_ab_copy = { N = $N$ FROM = st TO = te_pa_ab_st }
 			te_pa_ab_copy = { N = $N$ FROM = trouble TO = te_pa_ab_trouble }
 			te_pa_ab_copy = { N = $N$ FROM = kind TO = te_pa_ab_kind }
 			# The firm's type with its home name the concession for a click's re-reading (te_pa_ab_row_stands).

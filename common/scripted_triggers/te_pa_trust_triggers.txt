@@ -24,6 +24,21 @@ te_pa_cartel_utility = {
 # holds a monopoly charter (Task 4b, § 6.5). Under
 # any other (Antitrust Enforcement, Regulated Utilities in its own sectors, Dirigiste Policy for a firm not Favored)
 # a cartel is illegal and forms in secret.
+# Holding H (cartel, reg, press, found, town, lab) is one the state doesn't know (second pass; § 4.6): a cartel or a
+# captured regulator not known (te_pa_<H>_known unset or 0). Only those two can be secret (te_pa_st_can_hide_<H>).
+# Its upkeep and points are then secret spends (te_pa_spend_funds' USE secret; the regulator's Connections tally
+# secret), so the row's tallies give nothing away.
+te_pa_st_hidden = {
+	te_pa_st_can_hide_$H$ = yes
+	NOT = { var:te_pa_$H$_known ?= 1 }
+}
+te_pa_st_can_hide_cartel = { always = yes }
+te_pa_st_can_hide_reg = { always = yes }
+te_pa_st_can_hide_press = { always = no }
+te_pa_st_can_hide_found = { always = no }
+te_pa_st_can_hide_town = { always = no }
+te_pa_st_can_hide_lab = { always = no }
+
 te_pa_cartel_lawful = {
 	te_pa_cartel_banned = no
 	OR = {
@@ -119,8 +134,8 @@ te_pa_can_afford = {
 	te_pa_v_funds >= $AMOUNT$
 }
 
-# Form a cartel (§ 6.1 stage 3): it holds none, its goal is Dominance or A Protected Market, and its share is at the
-# line; any law but one that bans cartels outright (an illegal one forms in secret); and no court has broken one of
+# Form a cartel (§ 6.1 stage 3): it holds none, its goal is Dominance or A Protected Market, and its Market Power is at
+# the line (second pass § 6.2); any law but one that bans cartels outright (an illegal one forms in secret); and no court has broken one of
 # its cartels in the last ten years.
 te_pa_can_form_cartel = {
 	te_pa_v_cartel <= 0
@@ -129,27 +144,27 @@ te_pa_can_form_cartel = {
 		var:te_pa_goal ?= 2
 	}
 	te_pa_cartel_banned = no
-	te_pa_v_share >= te_pa_cartel_threshold_value
+	te_pa_v_power >= te_pa_cartel_threshold_value
 	# A suit that broke its cartel bars a new one for ten years (§ 6.6, te_pa_case_verdict).
 	te_pa_wait_over = { VAR = te_pa_cartel_barred_until }
 }
 
-# Capture the regulator (§ 6.4): it holds a cartel and no regulator, the law has one, and it has a quarter's
-# Connections to begin.
+# Capture the regulator (§ 6.4): it holds a cartel and no regulator, the law has one, and it has the capture's
+# Connections (second pass § 6.3: then it buys points with Connections).
 te_pa_can_capture_reg = {
 	te_pa_v_cartel > 0
 	te_pa_v_reg <= 0
 	owner = { te_pa_law_has_regulator = yes }
-	te_pa_v_conn >= te_pa_reg_conn_quarter
+	te_pa_v_conn >= te_pa_reg_capture_conn
 }
 
 # Stall the law (§ 6.4): te_pa_can_stall, widened by Task 5a to any law a firm is against, and the quarter's
 # te_pa_can_stall_cartel are te_pa_politics_triggers.txt's.
 
-# Expand (§ 6.1 stage 1: it builds in its sector): below the cartel's share, private ownership stands, the
+# Expand (§ 6.1 stage 1: it builds in its sector): below the cartel's Market Power, private ownership stands, the
 # investment pool holds money, and its seat can take a level of one of its building types.
 te_pa_can_expand = {
-	te_pa_v_share < te_pa_cartel_threshold_value
+	te_pa_v_power < te_pa_cartel_threshold_value
 	owner = {
 		te_pa_private_ownership_ended = no
 		investment_pool > 0
@@ -193,9 +208,10 @@ te_pa_cartel_suable_by_buyer = {
 
 # Pay to expose a cartel (§ 6.3, a buyer's routine verb): its goal is Cheaper Inputs, a secret cartel in its country
 # makes one of its inputs, and it can pay.
-te_pa_can_press_cartel = {
+# te_pa_can_press_cartel in everything but money (second pass § 6.3: te_pa_note_short marks the turn short of Funds when this
+# holds and te_pa_can_press_cartel does not).
+te_pa_can_press_cartel_but_money = {
 	var:te_pa_goal ?= 1
-	te_pa_can_afford = { AMOUNT = te_pa_buyer_cost_value }
 	owner = {
 		has_variable_list = te_pa_cartels
 		any_in_list = {
@@ -205,15 +221,21 @@ te_pa_can_press_cartel = {
 	}
 }
 
+te_pa_can_press_cartel = {
+	te_pa_can_press_cartel_but_money = yes
+	te_pa_can_afford = { AMOUNT = te_pa_buyer_cost_value }
+}
+
 # Endow a foundation (§ 5.5; checked each turn after the goal's verb): it has none, its Standing is under the line
 # its Paternalism sets, it has the founding cost and a year's accrual besides, private ownership stands, and some
 # incorporated home state holds no foundation yet.
-te_pa_can_endow = {
+# te_pa_can_endow in everything but money (second pass § 6.3: te_pa_note_short marks the turn short of Funds when this
+# holds and te_pa_can_endow does not).
+te_pa_can_endow_but_money = {
 	te_pa_v_found <= 0
 	# Task 8: a retrenching firm founds nothing it would stop paying for (§ 11.1).
 	te_pa_retrenching = no
 	te_pa_v_stand < te_pa_found_stand_line
-	te_pa_v_funds >= te_pa_found_spare_value
 	owner = {
 		te_pa_private_ownership_ended = no
 		any_scope_state = {
@@ -221,6 +243,11 @@ te_pa_can_endow = {
 			NOT = { has_variable = te_pa_st_found_str }
 		}
 	}
+}
+
+te_pa_can_endow = {
+	te_pa_can_endow_but_money = yes
+	te_pa_v_funds >= te_pa_found_spare_value
 }
 
 # ---------------------------------------------------------------------------

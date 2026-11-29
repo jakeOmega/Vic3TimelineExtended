@@ -355,12 +355,14 @@ class StateActionsTest(unittest.TestCase):
         self.assertIn("add = te_pa_inquiry_term", hook)
 
     def test_the_levy_moves_money_once(self):
+        # second pass § 6.1: the firm pays from its Funds and the treasury receives the sum the spend took
         levy = block(ACTIONS_EFFECTS, "te_pa_levy_quarter")
-        take, spend, pay = (levy.index("te_pa_levy_take value = te_pa_levy_take_value"),
-                            levy.index("te_pa_spend_funds = { AMOUNT = te_pa_levy_quarter_value }"),
+        spend, take, pay = (levy.index("te_pa_spend_funds = { AMOUNT = te_pa_levy_quarter_value USE = other }"),
+                            levy.index("te_pa_levy_take value = scope:te_pa_levy_firm.var:te_pa_spend_amt"),
                             levy.index("add_treasury = var:te_pa_levy_take"))
-        self.assertLess(take, spend)
-        self.assertLess(spend, pay)
+        self.assertLess(spend, take)
+        self.assertLess(take, pay)
+        self.assertNotIn("investment_pool", levy)
 
     def test_the_ai_acts_once_a_quarter(self):
         quarter = block("common/scripted_effects/te_pa_core_effects.txt", "te_pa_quarter")
@@ -495,7 +497,7 @@ class ReviewFixesTest(unittest.TestCase):
     def test_arbitrate_copies_the_row_after_its_cost(self):
         # E8: the Connections cost is taken after the action's own sync, so the cost syncs again.
         cost = block("common/scripted_effects/te_pa_workforce_effects.txt", "te_pa_arb_cost")
-        self.assertLess(cost.index("name = te_pa_conn value = te_pa_conn_after_arb"), cost.index("te_pa_row_sync = yes"))
+        self.assertLess(cost.index("te_pa_conn_set = { TO = te_pa_conn_after_arb WHY = ev }"), cost.index("te_pa_row_sync = yes"))
 
 
 if __name__ == "__main__":

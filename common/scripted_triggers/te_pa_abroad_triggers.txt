@@ -178,7 +178,9 @@ te_pa_cn_expel_on = {
 # Opening a concession (§ 7.1), opportunistic (te_pa_act, after the goal's verb): a firm seeking Cheaper Inputs or
 # Dominance, with room for another, not retrenching, private ownership standing at home, the wait since its last
 # look over, and funds to spare for the cheapest site. The search is the effect's (te_pa_do_open_concession).
-te_pa_can_open_concession = {
+# te_pa_can_open_concession in everything but money (second pass § 6.3: te_pa_note_short marks the turn short of Funds when this
+# holds and te_pa_can_open_concession does not).
+te_pa_can_open_concession_but_money = {
 	OR = {
 		var:te_pa_goal ?= 1
 		var:te_pa_goal ?= 5
@@ -187,6 +189,10 @@ te_pa_can_open_concession = {
 	te_pa_retrenching = no
 	owner = { te_pa_private_ownership_ended = no }
 	te_pa_wait_over = { VAR = te_pa_cn_again }
+}
+
+te_pa_can_open_concession = {
+	te_pa_can_open_concession_but_money = yes
 	te_pa_v_funds >= te_pa_cn_spare_value
 }
 
@@ -249,24 +255,36 @@ te_pa_cn_worst_forced = {
 }
 
 # Bribes (§ 7.3): secret; for any executive, a pacifist's or a humanitarian's first (§ 5.3).
-te_pa_can_bribe = {
+# te_pa_can_bribe in everything but money (second pass § 6.3: te_pa_note_short marks the turn short of Funds when this
+# holds and te_pa_can_bribe does not).
+te_pa_can_bribe_but_money = {
 	te_pa_cn_answerable = yes
 	NOT = { te_pa_cn_worst_bribed = yes }
+}
+
+te_pa_can_bribe = {
+	te_pa_can_bribe_but_money = yes
 	te_pa_v_funds >= te_pa_cn_bribe_cost_value
 }
 
 # Hired force (§ 7.3): a forceful executive's first answer; anyone's but a pacifist's once a bribe is working or
 # can't be paid.
-te_pa_can_hire_force = {
+# te_pa_can_hire_force in everything but money (second pass § 6.3: te_pa_note_short marks the turn short of Funds when this
+# holds and te_pa_can_hire_force does not).
+te_pa_can_hire_force_but_money = {
 	te_pa_cn_answerable = yes
 	NOT = { te_pa_cn_worst_forced = yes }
 	te_pa_v_force >= te_pa_cn_force_never
-	te_pa_v_funds >= te_pa_cn_force_cost_value
 	OR = {
 		te_pa_v_force >= te_pa_cn_force_first
 		te_pa_cn_worst_bribed = yes
 		te_pa_v_funds < te_pa_cn_bribe_cost_value
 	}
+}
+
+te_pa_can_hire_force = {
+	te_pa_can_hire_force_but_money = yes
+	te_pa_v_funds >= te_pa_cn_force_cost_value
 }
 
 # ---------------------------------------------------------------------------
