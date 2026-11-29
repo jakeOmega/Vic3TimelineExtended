@@ -861,17 +861,24 @@ te_pa_cn_w_copy = {
 
 # State scope (scope:te_pa_home and scope:te_pa_cn_firm saved by the caller). The code of the legal basis the firm's
 # home holds in this state (te_pa_cn_basis_code, 0-6) into te_pa_cn_basis_now, for the caller to read and remove: this
-# state saved as scope:te_pa_cn_bstate and its owner as scope:te_pa_cn_bhost, the scopes the six bases read. The one
-# place the code is evaluated. A state with no owner has no basis.
+# state saved as scope:te_pa_cn_bstate and its owner as scope:te_pa_cn_bhost (te_pa_cn_basis_scopes), the scopes the
+# six bases read. The one place the code is evaluated. A state with no owner has no basis.
 te_pa_cn_basis_write = {
-	save_scope_as = te_pa_cn_bstate
-	clear_saved_scope = te_pa_cn_bhost
-	owner ?= { save_scope_as = te_pa_cn_bhost }
+	te_pa_cn_basis_scopes = yes
 	set_variable = { name = te_pa_cn_basis_now value = 0 }
 	if = {
 		limit = { exists = scope:te_pa_cn_bhost }
 		set_variable = { name = te_pa_cn_basis_now value = te_pa_cn_basis_code }
 	}
+}
+
+# State scope. The scopes the six bases read: this state as scope:te_pa_cn_bstate and its owner as
+# scope:te_pa_cn_bhost (unset for a state with no owner). Saves only, so a tooltip walk runs it too (the walk writes no
+# variable but saves scopes): a trigger read after it (te_pa_cn_basis_any) shows the walk what a click will find.
+te_pa_cn_basis_scopes = {
+	save_scope_as = te_pa_cn_bstate
+	clear_saved_scope = te_pa_cn_bhost
+	owner ?= { save_scope_as = te_pa_cn_bhost }
 }
 
 # State scope, slot N loaded (te_pa_cn_slot_quarter: scope:te_pa_cn_firm, scope:te_pa_home, scope:te_pa_cn_state). Its

@@ -146,6 +146,27 @@ te_pa_ai_why_rights = {
 	}
 }
 
+# An AI that cannot deliver does not promise (the reviewers' rule for the Concessions track, 2026-11-29). An AI
+# government takes up a petition for rights only where it could keep the pledge now: a legal basis stands there
+# already (kept at once: te_pa_cn_basis_any), or it can make the investment rights treaty itself (te_pa_rp_treaty_ok:
+# an AI host, not closed to it, not at war with it, and the engine's can_create_treaty). Otherwise (a player's host,
+# who negotiates its own treaties; a host closed to it; a war between them; a treaty the engine would refuse) the Grant
+# the weights say is Stand aside, for reason 21 (te_pa_move_why: no treaty it could sign there now), and the firm waits
+# its five years rather than hold a pledge that breaks. A state no longer a foreign country's (te_pa_rp_host_ok no)
+# makes any Grant moot, so it withholds nothing. Reads the scopes te_pa_rights_ai_scopes saved just before
+# (te_pa_move_ai_stage), in te_pa_move_ai_answer alone.
+te_pa_ai_withhold_rights = {
+	value = 0
+	if = {
+		limit = {
+			te_pa_rp_host_ok = yes
+			NOT = { scope:te_pa_rp_st = { te_pa_cn_basis_any = yes } }
+			te_pa_rp_treaty_ok = no
+		}
+		value = 21
+	}
+}
+
 # ---------------------------------------------------------------------------
 # The self-check rights_treaty (te_pa_rights_effects.txt)
 # ---------------------------------------------------------------------------

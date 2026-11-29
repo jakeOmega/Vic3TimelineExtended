@@ -146,12 +146,11 @@ te_pa_ai_lean_posture = {
 
 # A kind's withholding (te_pa_ai_withhold_<kind>, company scope): 0, or the reason's code (te_pa_move_why) while an
 # AI government won't grant what the weights say it would, so the Grant is Stand aside (te_pa_move_ai_answer). The
-# law's is te_pa_politics_values.txt's; these five withhold nothing.
+# law's is te_pa_politics_values.txt's and rights' te_pa_rights_values.txt's; these four withhold nothing.
 te_pa_ai_withhold_charter = 0
 te_pa_ai_withhold_suit = 0
 te_pa_ai_withhold_relief = 0
 te_pa_ai_withhold_protection = 0
-te_pa_ai_withhold_rights = 0
 
 # Why an answer was given (te_pa_move_why, onto the ledger entry as te_pa_l_why; te_pa_move_why_text names it):
 #   0 the player's own answer (nothing more is said)    1 the posture's default
@@ -173,4 +172,6 @@ te_pa_ai_withhold_rights = 0
 #   18 a power bloc shared with the host (C5)
 #   19 its relations with the host (C5)
 #   20 the firm's executive's interest group in government (C5)
-# Later tasks add theirs from 21.
+#   21 no investment rights treaty it could sign with the host now, and no basis there: an AI government's Grant of
+#      rights withheld (te_pa_ai_withhold_rights)
+# Later tasks add theirs from 22.

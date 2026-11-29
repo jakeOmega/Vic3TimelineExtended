@@ -265,6 +265,21 @@ class PledgeTest(unittest.TestCase):
         self.assertEqual(stands[:2], [("exists", "scope:te_pa_rp_st"), ("exists", "scope:te_pa_rp_host_now")])
         self.assertEqual(stands[2], ("scope:te_pa_rp_st", {"owner": ("?=", "scope:te_pa_rp_host_now")}))
 
+    def test_an_ai_home_tries_the_treaty_each_month(self):
+        month = block(self.effects, "te_pa_rights_pledge_monthly")
+        first_read = month.index("te_pa_cn_basis_write = yes")
+        call = month.index("te_pa_rights_ai_treaty = yes")
+        keep = month.index("te_pa_rights_keep = yes")
+        # after the lapse, with no basis there yet, before the keep reads the basis again
+        self.assertLess(month.index("te_pa_rights_lapse = yes"), first_read)
+        self.assertLess(first_read, call)
+        self.assertLess(call, keep)
+        guard = month[month.rindex("limit = {", 0, call):call]
+        self.assertIn("scope:te_pa_home = { is_ai = yes }", guard)
+        self.assertIn("scope:te_pa_rp_st = { var:te_pa_cn_basis_now ?= 0 }", guard)
+        again = month.index("te_pa_cn_basis_write = yes", call)
+        self.assertLess(again, keep, "a treaty made now keeps the pledge now")
+
     def test_every_ending_drops_the_pledge_and_the_ask(self):
         done = block(self.effects, "te_pa_rights_done")
         self.assertIn("te_pa_rp_drop = yes", done)
@@ -356,11 +371,66 @@ class TreatyTest(unittest.TestCase):
     def test_never_a_treaty_with_a_players_government(self):
         # P22: a player's government negotiates its own treaties, so script never puts one in force on it, whichever
         # side the player is: the home's Grant calls the treaty for an AI home only (below), and the guard asks the
-        # host to be an AI's before the engine's gates are read
+        # host to be an AI's before the engine's gates are read; nor with a host closed to the home or at war with it
         ok = [(k, v) for k, _o, v in items(parse(RIGHTS_TRIGGERS)["te_pa_rp_treaty_ok"][1])]
         self.assertEqual(ok[0], ("exists", "scope:te_pa_rp_host_now"))
-        self.assertEqual(ok[1], ("scope:te_pa_rp_host_now", {"is_ai": ("=", "yes")}))
+        self.assertEqual(ok[1][0], "scope:te_pa_rp_host_now")
+        host = [(k, v) for k, _o, v in items(ok[1][1])]
+        self.assertEqual(host[0], ("is_ai", "yes"))
+        self.assertIn(("NOT", {"te_pa_cn_host_closed": ("=", {"HOME": ("=", "scope:te_pa_home")})}), host)
+        self.assertIn(("NOT", {"has_war_with": ("=", "scope:te_pa_home")}), host)
         self.assertEqual(ok[-1][0], "can_create_treaty", "the engine's gates read last")
+
+
+class WithholdTest(unittest.TestCase):
+    """An AI that cannot deliver does not promise (the reviewers', 2026-11-29). te_pa_ai_withhold_rights was 0, so an
+    AI home took up a petition whenever its lean said so, tried the treaty once and, where the engine refused it, held
+    a pledge that broke three years on (Grievance, Connections, the five years' wait). Now its Grant is Stand aside,
+    reason 21, unless a basis stands there already or it could make the treaty now."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.values = parse(RIGHTS_VALUES)
+        cls.effects = text(RIGHTS_EFFECTS)
+        cls.moves = text(MOVES_EFFECTS)
+
+    def test_the_withholding_names_reason_21_where_it_cannot_deliver(self):
+        body = self.values["te_pa_ai_withhold_rights"][1]
+        self.assertEqual(list(items(body))[0], ("value", "=", "0"))
+        branch = get(body, "if")
+        self.assertEqual([(k, v) for k, _o, v in items(get(branch, "limit"))], [
+            ("te_pa_rp_host_ok", "yes"),
+            ("NOT", {"scope:te_pa_rp_st": ("=", {"te_pa_cn_basis_any": ("=", "yes")})}),
+            ("te_pa_rp_treaty_ok", "no"),
+        ])
+        self.assertEqual(get(branch, "value"), "21")
+        # the moves file keeps the four kinds that withhold nothing, not this one
+        self.assertNotRegex(text(MOVES_VALUES), r"(?m)^te_pa_ai_withhold_rights = ")
+        listing = text(MOVES_VALUES)
+        self.assertRegex(listing, r"#\s+21 no investment rights treaty it could sign with the host now")
+        self.assertIn("Later tasks add theirs from 22.", listing)
+
+    def test_the_answer_saves_what_the_withholding_reads_first(self):
+        answer = block(self.moves, "te_pa_move_ai_answer")
+        first = re.search(r"te_pa_move_ai_answer = \{\s*(\S+ = \{ KIND = \$KIND\$ \})", answer)
+        self.assertEqual(first.group(1), "te_pa_move_ai_stage = { KIND = $KIND$ }")
+        stage = block(self.moves, "te_pa_move_ai_stage")
+        self.assertRegex(stage, r"limit = \{\s*te_pa_move_code_\$KIND\$ >= te_pa_move_code_rights\s*"
+                                r"te_pa_move_code_\$KIND\$ <= te_pa_move_code_rights\s*\}\s*te_pa_rights_ai_scopes = yes")
+        scopes = block(self.effects, "te_pa_rights_ai_scopes")
+        for line in ("save_scope_as = te_pa_cn_firm", "save_scope_as = te_pa_rp_st",
+                     "owner ?= { save_scope_as = te_pa_rp_host_now }", "te_pa_cn_basis_scopes = yes"):
+            self.assertIn(line, scopes)
+        # saves only: nothing staged for a script value to read back
+        self.assertNotIn("set_variable", scopes)
+        for scope in ("te_pa_rp_st", "te_pa_rp_host_now", "te_pa_cn_bstate", "te_pa_cn_bhost"):
+            self.assertLess(scopes.index(f"clear_saved_scope = {scope}"), scopes.index("scope:te_pa_mv_target ?= {"))
+
+    def test_reason_21_has_its_words(self):
+        loc = loc_keys()
+        self.assertEqual(loc["te_pa_why_21"], " (no investment rights treaty it could sign with the host now)")
+        whys = custom_branches(parse(CUSTOM_LOC), "te_pa_ledger_why", "var:te_pa_l_why")
+        self.assertEqual(whys.get("21"), "te_pa_why_21")
 
     def test_the_treaty_is_for_an_ai_home_only(self):
         callers = set()
@@ -372,7 +442,11 @@ class TreatyTest(unittest.TestCase):
         grant = block(self.effects, "te_pa_answer_rights_grant")
         call = grant.index("te_pa_rights_ai_treaty = yes")
         self.assertRegex(grant[:call], r"limit = \{ scope:te_pa_home = \{ is_ai = yes \} \}\s*$")
-        self.assertEqual(self.effects.count("te_pa_rights_ai_treaty = yes"), 1)
+        # the Grant, and each month of an AI home's pledge (PledgeTest.test_an_ai_home_tries_the_treaty_each_month)
+        self.assertEqual(self.effects.count("te_pa_rights_ai_treaty = yes"), 2)
+        month = block(self.effects, "te_pa_rights_pledge_monthly")
+        call = month.index("te_pa_rights_ai_treaty = yes")
+        self.assertIn("scope:te_pa_home = { is_ai = yes }", month[month.rindex("limit = {", 0, call):call])
 
 
 class LeanTest(unittest.TestCase):

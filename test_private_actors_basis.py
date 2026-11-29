@@ -236,12 +236,14 @@ class BasesTest(unittest.TestCase):
 
     def test_the_write_saves_the_scopes_and_alone_evaluates_the_code(self):
         write = block(self.effects_text, "te_pa_cn_basis_write")
-        self.assertIn("save_scope_as = te_pa_cn_bstate", write)
-        self.assertIn("clear_saved_scope = te_pa_cn_bhost", write)
-        self.assertIn("owner ?= { save_scope_as = te_pa_cn_bhost }", write)
+        scopes = block(self.effects_text, "te_pa_cn_basis_scopes")
+        self.assertIn("save_scope_as = te_pa_cn_bstate", scopes)
+        self.assertIn("clear_saved_scope = te_pa_cn_bhost", scopes)
+        self.assertIn("owner ?= { save_scope_as = te_pa_cn_bhost }", scopes)
+        self.assertNotIn("set_variable", scopes, "saves only, so a tooltip walk runs it as a click does")
+        self.assertRegex(write, r"te_pa_cn_basis_write = \{\s*te_pa_cn_basis_scopes = yes")
         self.assertRegex(write, r"limit = \{ exists = scope:te_pa_cn_bhost \}\s*"
                                 r"set_variable = \{ name = te_pa_cn_basis_now value = te_pa_cn_basis_code \}")
-        self.assertLess(write.index("save_scope_as = te_pa_cn_bhost"), write.index("te_pa_cn_basis_code"))
         uses = []
         for folder in ("common/scripted_effects", "common/scripted_triggers", "common/script_values"):
             for path in sorted((ROOT / folder).glob("*.txt")):
@@ -250,6 +252,26 @@ class BasesTest(unittest.TestCase):
         # its definition and the write's one read
         self.assertEqual(sorted(uses), sorted(["te_pa_abroad_values.txt", "te_pa_abroad_effects.txt"]))
         self.assertEqual(readers(te_pa("common/scripted_effects"), "te_pa_cn_basis_code"), {"te_pa_cn_basis_write"})
+
+    def test_any_basis_reads_as_the_code_above_0(self):
+        """te_pa_cn_basis_any, the code's reading as a trigger (for a tooltip walk and a script value): the frontier,
+        or a host that is no decentralized nation and any of the five others; the code's decentralized catch is its
+        one 0 before them."""
+        body = parse(TRIGGERS)["te_pa_cn_basis_any"][1]
+        parts = [(k, v) for k, _o, v in items(body)]
+        self.assertEqual(parts[0], ("exists", "scope:te_pa_cn_bhost"))
+        either = get(body, "OR")
+        self.assertEqual(get(either, "te_pa_cn_b_frontier"), "yes")
+        rest = get(either, "AND")
+        self.assertEqual(get(rest, "scope:te_pa_cn_bhost"), {"NOT": ("=", {"is_country_type": ("=", "decentralized")})})
+        others = [k for k, _o, v in items(get(rest, "OR")) if v == "yes"]
+        code_bases = [k for k, v in BASES.items() if k != "te_pa_cn_b_frontier"]
+        self.assertEqual(others, code_bases, "the five others, as te_pa_cn_basis_code reads them")
+        # the code: the frontier first, then the decentralized catch, then the five
+        _op, code = self.values["te_pa_cn_basis_code"]
+        firsts = [limit for limit, _b in chain(code)]
+        self.assertEqual(firsts[0], {"te_pa_cn_b_frontier": ("=", "yes")})
+        self.assertIn("scope:te_pa_cn_bhost", firsts[1])
 
     def test_the_subject_and_the_treaty(self):
         self.assertIn("scope:te_pa_cn_bhost = { is_subject_of = scope:te_pa_home }",

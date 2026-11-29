@@ -173,6 +173,23 @@ te_pa_rights_ai_treaty = {
 	}
 }
 
+# Company scope, the petitioner (scope:te_pa_home its country, scope:te_pa_mv_target the state): an AI government's
+# answer, before it reads te_pa_ai_withhold_rights (te_pa_move_ai_stage). The scopes Grant would save (the firm, the
+# state, its owner now) and those its legal bases read (te_pa_cn_basis_scopes), so the withholding can ask whether a
+# basis stands there or the government could make the treaty now. Saves scopes only.
+te_pa_rights_ai_scopes = {
+	save_scope_as = te_pa_cn_firm
+	clear_saved_scope = te_pa_rp_st
+	clear_saved_scope = te_pa_rp_host_now
+	clear_saved_scope = te_pa_cn_bstate
+	clear_saved_scope = te_pa_cn_bhost
+	scope:te_pa_mv_target ?= {
+		save_scope_as = te_pa_rp_st
+		owner ?= { save_scope_as = te_pa_rp_host_now }
+		te_pa_cn_basis_scopes = yes
+	}
+}
+
 # ---------------------------------------------------------------------------
 # The pledge (country scope, te_pa_monthly after te_pa_politics_monthly; scope:te_pa_home the country)
 # ---------------------------------------------------------------------------
@@ -194,7 +211,10 @@ te_pa_rights_monthly = {
 
 # Company scope, a firm holding a pledge. In order: the state changed hands (its owner is not the host the pledge was
 # given about), so it lapses (164); a basis there now (any basis, P18), so it is kept (162); its deadline come, so it is
-# broken (163); or six months before it, a player's government reminded once.
+# broken (163); or six months before it, a player's government reminded once. An AI home with no basis there yet tries
+# the treaty again first, under its Grant's guard (te_pa_rights_ai_treaty: te_pa_rp_treaty_ok), one test a month for
+# the few firms holding a pledge, so a pledge is not lost to one month the engine refused it; a treaty made now keeps
+# the pledge now (the basis read again after it).
 te_pa_rights_pledge_monthly = {
 	save_scope_as = te_pa_cn_firm
 	clear_saved_scope = te_pa_rp_st
@@ -207,6 +227,14 @@ te_pa_rights_pledge_monthly = {
 	}
 	else = {
 		scope:te_pa_rp_st = { te_pa_cn_basis_write = yes }
+		if = {
+			limit = {
+				scope:te_pa_home = { is_ai = yes }
+				scope:te_pa_rp_st = { var:te_pa_cn_basis_now ?= 0 }
+			}
+			te_pa_rights_ai_treaty = yes
+			scope:te_pa_rp_st = { te_pa_cn_basis_write = yes }
+		}
 		if = {
 			limit = { scope:te_pa_rp_st = { var:te_pa_cn_basis_now > 0 } }
 			te_pa_rights_keep = yes

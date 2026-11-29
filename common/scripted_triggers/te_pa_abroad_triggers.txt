@@ -241,6 +241,28 @@ te_pa_cn_b_frontier = {
 	}
 }
 
+# State scope, after te_pa_cn_basis_scopes saved scope:te_pa_cn_bstate and scope:te_pa_cn_bhost (with scope:te_pa_home
+# and scope:te_pa_cn_firm saved by the caller). Any legal basis holds there: te_pa_cn_basis_code above 0, read as a
+# trigger, so a tooltip walk reads it as a click does (te_pa_answer_rights_grant's hover) and a script value can read
+# it too (te_pa_ai_withhold_rights). The code's own reading: the frontier, or a host that is no decentralized nation
+# (one has no treaties or bloc, plan P3) and any of the five others. test_private_actors_basis.py holds the two alike.
+te_pa_cn_basis_any = {
+	exists = scope:te_pa_cn_bhost
+	OR = {
+		te_pa_cn_b_frontier = yes
+		AND = {
+			scope:te_pa_cn_bhost = { NOT = { is_country_type = decentralized } }
+			OR = {
+				te_pa_cn_b_subject = yes
+				te_pa_cn_b_treaty = yes
+				te_pa_cn_b_bloc = yes
+				te_pa_cn_b_cc = yes
+				te_pa_cn_b_open = yes
+			}
+		}
+	}
+}
+
 # Country scope, the host. Closed to the firms of HOME (the owner: closed by law, "plus maybe blocking companies from
 # countries you are embargoing"; Expel stays for single firms): a trade policy closed to foreigners (Isolationism, the
 # Canton System, Sakoku), an economic system without private ownership, or an embargo between the two in either

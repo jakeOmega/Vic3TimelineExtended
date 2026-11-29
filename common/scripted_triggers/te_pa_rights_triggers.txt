@@ -45,12 +45,18 @@ te_pa_rp_stands = {
 # Company scope (scope:te_pa_home the firm's home, an AI's; scope:te_pa_rp_host_now the host). The home's government can
 # make the investment rights treaty for a pledge itself, from script (P22): the host is an AI's too, since a player's
 # government is never bound by script (it negotiates its own treaties: an AI home whose firm asks for rights in a
-# player's state signs nothing), and the engine would make the treaty (a can_create_treaty identical to
+# player's state signs nothing); the host is not closed to the home (te_pa_cn_host_closed: a basis there would open
+# nothing) nor at war with it; and the engine would make the treaty (a can_create_treaty identical to
 # te_pa_rights_ai_treaty's create_treaty, so the engine's own gates decide: the article's possible and can_ratify, no
-# subject of the home, an interest in the host's capital region, no such article between them already).
+# subject of the home, an interest in the host's capital region, no such article between them already). The AI's
+# answer (te_pa_ai_withhold_rights), its Grant and each month of its pledge (te_pa_rights_pledge_monthly) read it.
 te_pa_rp_treaty_ok = {
 	exists = scope:te_pa_rp_host_now
-	scope:te_pa_rp_host_now = { is_ai = yes }
+	scope:te_pa_rp_host_now = {
+		is_ai = yes
+		NOT = { te_pa_cn_host_closed = { HOME = scope:te_pa_home } }
+		NOT = { has_war_with = scope:te_pa_home }
+	}
 	# Keep identical to the create_treaty in te_pa_rights_ai_treaty (te_pa_rights_effects.txt).
 	can_create_treaty = {
 		first_country = scope:te_pa_rp_host_now

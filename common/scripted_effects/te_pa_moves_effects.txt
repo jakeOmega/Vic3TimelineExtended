@@ -452,8 +452,10 @@ te_pa_move_default = {
 # player can read why an AI country answered as it did (§ 12.2 rule 1). A Grant the kind withholds
 # (te_pa_ai_withhold_<kind> above 0: a law the government doesn't favor, a designer's call of 2026-11-29) is Stand
 # aside instead, for the reason that value names. This is the AI's choice of answer only: a player's answers, and what
-# a pledge costs when it is broken, are the same for every government.
+# a pledge costs when it is broken, are the same for every government. A kind whose withholding reads saved scopes has
+# them saved first (te_pa_move_ai_stage).
 te_pa_move_ai_answer = {
+	te_pa_move_ai_stage = { KIND = $KIND$ }
 	set_variable = { name = te_pa_ai_lean value = te_pa_ai_lean_posture }
 	change_variable = { name = te_pa_ai_lean add = te_pa_ai_lean_$KIND$ }
 	if = {
@@ -481,6 +483,20 @@ te_pa_move_ai_answer = {
 		te_pa_move_ai_why = { KIND = $KIND$ SHAPE = 0 }
 		remove_variable = te_pa_ai_lean
 		te_pa_move_stand = { KIND = $KIND$ }
+	}
+}
+
+# Company scope, the petitioner (scope:te_pa_home, scope:te_pa_mv_target), first in te_pa_move_ai_answer. What a kind's
+# withholding reads that a script value can't save for itself: for rights, the state, its host and the scopes its legal
+# bases read (te_pa_rights_ai_scopes), so te_pa_ai_withhold_rights can ask whether the government could keep a pledge
+# now. Saves scopes only; the other kinds' withholdings read nothing saved.
+te_pa_move_ai_stage = {
+	if = {
+		limit = {
+			te_pa_move_code_$KIND$ >= te_pa_move_code_rights
+			te_pa_move_code_$KIND$ <= te_pa_move_code_rights
+		}
+		te_pa_rights_ai_scopes = yes
 	}
 }
 
