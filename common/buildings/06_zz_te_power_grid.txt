@@ -113,8 +113,12 @@ building_grid_hvdc_interconnector = {
 	has_max_level = yes
 	ignore_stateregion_max_level = yes
 
+	# Transistors (era 7), with the Electronic Components its converters use:
+	# the first undersea HVDC links were laid in the 1950s and 1960s (Gotland
+	# 1954, the Cross-Channel link 1961). Until 2026-11-29 it waited for Clean
+	# Energy Technologies (era 9), a generation late.
 	unlocking_technologies = {
-		clean_energy_technologies
+		transistors
 	}
 
 	production_method_groups = {
