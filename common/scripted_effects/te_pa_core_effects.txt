@@ -675,7 +675,8 @@ te_pa_conn_set = {
 		set_variable = { name = te_pa_conn_$WHY$_acc value = 0 }
 	}
 	change_variable = { name = te_pa_conn_$WHY$_acc add = te_pa_conn_d_$WHY$ }
-	set_variable = { name = te_pa_conn value = var:te_pa_conn_new }
+	# From TO again, not the staged copy: a tooltip's walk writes nothing, so a read of te_pa_conn_new would log.
+	set_variable = { name = te_pa_conn value = $TO$ }
 	remove_variable = te_pa_conn_new
 }
 
@@ -690,7 +691,7 @@ te_pa_stand_set = {
 		set_variable = { name = te_pa_stand_ev_acc value = 0 }
 	}
 	change_variable = { name = te_pa_stand_ev_acc add = te_pa_stand_d_ev }
-	set_variable = { name = te_pa_stand value = var:te_pa_stand_new }
+	set_variable = { name = te_pa_stand value = $TO$ }
 	remove_variable = te_pa_stand_new
 }
 
