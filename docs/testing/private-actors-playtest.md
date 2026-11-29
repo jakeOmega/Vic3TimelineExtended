@@ -30,7 +30,7 @@ state's actions) add items 150 to 160. The second pass's rules track adds Market
 the scales and the row's figures (items 173 to 175) and two fixes from the smoke run (items 176 and 177, and
 `firm_research` rewritten). Its window track adds the petition box and the one-line row (items 178 to 182, and the
 `petition_answered_early` self-check), the Private Actors window (items 183 to 192) and the state card (items 193 to
-200, and the `state_card_list` self-check).
+200, and the `state_card_list` self-check); the polish after the first look in game adds items 201 to 205.
 
 ## Self-checks
 
@@ -160,9 +160,10 @@ python3 scripts/analysis/ai_probe_report.py report <run folder>/fixture_debug.lo
     few years of a large country) the order still holds (`te_pa_ledger_view`). A dissolved firm's lines read "A
     dissolved firm …" and log nothing. Secret moves ("Author unknown: a firm …") come with Task 4.
 18. **The overview.** Prospering, Steady and Failing add up to Firms; Condition's arrow points up while more firms
-    prosper than fail, down while more fail, and level when as many do each; Largest Firm names the firm with the highest
-    share and its share, its name shrinking rather than ending in "..." when long; Common Goal names the goal most
-    firms hold. They follow the month's pulse, so a turn's change shows on the 1st.
+    prosper than fail, down while more fail, and level when as many do each; Market Power names the firm with the
+    most Market Power and its figure ("Highest: N", the figure its page's headline gives; "None" until a firm has had
+    a turn on the second pass's build), its name shrinking rather than ending in "..." when long; Common Goal names
+    the goal most firms hold. They follow the month's pulse, so a turn's change shows on the 1st.
 19. **Verbs.** With the rule on for five years in a large 1900 country (Britain, Germany, the United States), the ledger
     shows trust lines (verbs 20 to 29). A firm seeking Dominance below half its sector queues a level of its main
     building type at its seat once a year (`te_pa_expands` counts them; the construction queue shows the private level):
@@ -933,3 +934,44 @@ python3 scripts/analysis/ai_probe_report.py report <run folder>/fixture_debug.lo
     petition runs and hide when it ends, answered early or at its event, and with no petition the tab has no gap and
     `error.log` no GUI line for them. If (a) fails: a key a firm, `Concatenate( 'te_pa_actor_', … )`, as the old
     detail's `te_pa_firm_open_<name>` was. If (b) fails: gate on the guarded `te_pa_v_move_months` above 0.
+
+**Seen in game on 2026-11-29** (a copy of the owner's September 1882 Byzantium save, after the setup that runs each
+firm's turn and the quarter). The petition box drew under the overview with its three buttons (Peloponnese Metals
+asking for a monopoly charter, six months left, "Left unanswered: Favored, it is granted"). The roster's rows were
+one line each, the goal over its keyword. The window opened on Kouppas with real figures: Market Power 16 from Hold
+90% and Reach 18%, its cartel ended (the Recent line), its press at 98 above a ceiling of 50 and its foundation at 62
+above a ceiling of 60, each card's ceiling a line on its bar. The state card drew at the foot of Stereá Elláda's
+Overview, so the state's list of script containers is readable from the GUI (the design's § 7 fact 4 holds). Not
+seen: any hover, a button pressed, the Property section opened, Show All (Kouppas holds three holdings), another
+country's state. The look found the five fixes items 201 to 205 check (screenshots on D:,
+`vic3te-data/pa-second-pass/shots/`).
+
+### Second pass: the polish after the first look
+
+201. **The petition box draws the firm's icon once.** The box's large company icon, then "<firm> asks for <what>"
+    with the name in the company's link color and no small icon before it (`GetNameNoIcon`). Hover the name: vanilla's
+    company tooltip.
+202. **A long name in the window's list.** "East Roman Plantations Inc." reads on two lines with no "..."; the rows
+    of shorter names keep the list's height. Give a firm a long name (a save with a dynamic name of 40 letters or
+    more, or rename a company where the game allows it): its row grows to three or four lines and its neighbours move
+    down, nothing overlaps, and the hover gives the name whole. A single word wider than the line (an Austrian game's
+    "Erste Brünner Maschinenfabriks-Gesellschaft") may still elide that word: note whether the game breaks it at the
+    hyphen. If the row does not grow (the `container` with `resizeparent`, vanilla's `add_wargoal_type_item` form),
+    fall back to a fixed 212 × 46 with `fontsize_min = 12`, as vanilla's window headers shrink.
+203. **Signs and colors.** On each card and each state card line, every effect figure carries its sign and is green
+    when it is good for the country and red when bad: a foundation's "+6%" education and "-3%" mortality, both
+    green, on its card and its state's line alike; a cartel's throughput ("-N%") and the Funds its rents add ("+N%"),
+    both red; the captured regulator's cut to its cartel's exposure ("-N%") red; the press's own exposure "-29" red, its rivals' "+29" green, its campaign
+    money "+24%" in the plain figure color; a town's throughput, radicals and migration pull green, its Connections
+    plain; a laboratory's research and throughput green; a concession's throughput, a trading post's colony growth
+    and the relief works green on the state card. The state card's "+" comes from the `=` format flag: if it prints
+    no "+", the figure's sign is missing but its color holds.
+204. **Points Bought.** Under Spending Last Year the first line reads "Points Bought", and its hover what the firm
+    paid for new points of strength.
+205. **The Concessions card.** A firm with one concession: the card's head says "Above Ceiling" (or Unpaid,
+    Troubled, Contested) at the right; no "Strongest" bar and no summary line; the concession's row gives its state
+    and Trouble, its strength on a bar with its ceiling as a line (hover: what raises the ceiling), the ceiling, the
+    next point and the upkeep, and no status line of its own. A firm with two or more: the "Strongest" bar with "N
+    abroad", "Most Troubled: <state>, N Trouble", then each row, each with its own Above Ceiling or Unpaid in red. An
+    expulsion declared shows its red line on its row either way. The overview's Market Power box (item 18) names
+    Kouppas with "Highest: 16" on the 1882 save.
