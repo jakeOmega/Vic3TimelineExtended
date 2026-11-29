@@ -9,15 +9,16 @@ What is pinned here:
   within a tier, so no price lifts a candidate over a better tier;
 - the search marks its firm's regional headquarters' states before it walks, weighs those states too, and clears the
   marks after; the search stays bounded;
-- the two generated readings have a branch for every registered type: the levels the home's investors own of the
-  type's plain building types in the state, and the levels of the building the concession came for (its main
-  building, or its input's maker);
+- the generated reading has a branch for every registered type: the levels the home's investors own of the type's
+  plain building types in the state;
 - the ask: a candidate with no basis whose host could grant one (a country, not closed to the home, P23) is ranked
   as a site is; the firm keeps the best as te_pa_cn_ask (with its host) only when it ranks above the best site with a
   basis, or there is none (P9), and opens where it can either way;
 - a concession with no basis buys no points, pays no upkeep (P7), wears down at the unpaid rate and carries +30
   Trouble (Review Focus 1);
-- a slot from the first version has no basis and no `came`: every read of them is null-safe or guarded.
+- a slot from the first version has no basis: every read of it is null-safe or guarded;
+- no slot records what it came for (C2's `came`, read by nothing once privilege was sized against upkeep, went in C8);
+  the search still looks for its input's maker under Cheaper Inputs and its main building type under Dominance.
 
 Run: .venv/bin/python -m pytest test_private_actors_site.py -q
 """
@@ -386,9 +387,9 @@ class NoBasisTest(unittest.TestCase):
 
 
 class FirstVersionTest(unittest.TestCase):
-    """A slot the first version made carries no basis and no `came` until its first quarter (and `came` never)."""
+    """A slot the first version made carries no basis until its first quarter."""
 
-    READ = re.compile(r"var:(te_pa_c(?:\$N\$|1|2)_(?:basis|came)|te_pa_cn_w_(?:basis|came))\b(\s*(\?=|[<>!]=?|=))?")
+    READ = re.compile(r"var:(te_pa_c(?:\$N\$|1|2)_basis|te_pa_cn_w_basis)\b(\s*(\?=|[<>!]=?|=))?")
 
     def test_a_first_version_slot_starts_without_a_basis(self):
         seen = 0
@@ -419,17 +420,19 @@ class FirstVersionTest(unittest.TestCase):
         self.assertEqual(depth_at(read, at), 1)
         self.assertIn("var:te_pa_cn_w_basis ?= 0", block(text(STRENGTH), "te_pa_cn_strength_step"))
 
-    def test_the_opening_records_what_it_came_for(self):
-        new = block(text(EFFECTS), "te_pa_cn_write_new")
-        one = new.index("set_variable = { name = te_pa_c$N$_came value = 1 }")
-        self.assertLess(new.index("te_pa_cn_slot_drop = { N = $N$ }"), one)
-        self.assertRegex(new[one:], r"limit = \{ scope:te_pa_cn_firm = \{ var:te_pa_goal \?= 1 \} \}\s*"
-                                    r"set_variable = \{ name = te_pa_c\$N\$_came value = 2 \}")
+    def test_the_search_looks_for_what_the_goal_needs(self):
         # the search's goal test: Cheaper Inputs (1) looks for its input's maker, Dominance (5) its main building
         has = block(text(TRIGGERS), "te_pa_cn_site_has")
         self.assertRegex(has, r"var:te_pa_goal \?= 1 \}\s*has_building = \$IN\$")
         self.assertRegex(has, r"var:te_pa_goal \?= 5 \}\s*has_building = \$MAIN\$")
-        self.assertIn("te_pa_c<N>_came", text(EFFECTS)[:text(EFFECTS).index("te_pa_do_open_concession = {")])
+
+    def test_no_slot_records_what_it_came_for(self):
+        # C2's `came` was read by nothing once privilege was sized against upkeep, so it went (C8): no file writes,
+        # copies or drops it, and the header lists no such field
+        for path in sorted((ROOT / "common").rglob("te_pa_*.txt")):
+            source = path.read_text(encoding="utf-8-sig")
+            with self.subTest(file=path.name):
+                self.assertNotRegex(source, r"te_pa_c(?:\$N\$|<N>|1|2)_came\b|te_pa_cn_w_came\b")
 
 
 if __name__ == "__main__":

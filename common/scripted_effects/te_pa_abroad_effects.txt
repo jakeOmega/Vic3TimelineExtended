@@ -30,10 +30,6 @@
 #                         te_pa_cn_basis_code, 0 none to 6 the frontier (te_pa_abroad_triggers.txt lists them); written
 #                         when it opens and read again every quarter before its strength step (te_pa_cn_basis_read);
 #                         unset on a slot made by the first version until its first quarter
-#   te_pa_c<N>_came       what it came for (the Concessions track, C2): 1 its firm's main building type (Dominance), 2
-#                         its input's maker (Cheaper Inputs), as the search looked for it; unset (a slot the first
-#                         version made) reads 1. Kept with the slot; nothing reads it since privilege was sized against
-#                         upkeep (the owner, 2026-11-29), and the generator writes no reading of it (C7)
 #   te_pa_c<N>_pw         its privilege a week (C3: te_pa_cn_priv_week_value), what its host pays and its firm is paid
 #                         thirteen weeks of at its quarter; 0 without a basis, on the frontier or under a flag, and
 #                         for a quarter whose upkeep went unpaid (te_pa_cn_strength_step)
@@ -285,9 +281,8 @@ te_pa_cn_open = {
 
 # State scope. Slot N's record, new (§ 7.1: strength from te_pa_cn_start; its home its protector; Standing with the host
 # from 50; what it cost counts as spent on it, for a rivalry; second pass § 6.5: the legal basis te_pa_cn_open read
-# there, and what it came for, its input's maker under Cheaper Inputs, else its main building type), from a clean slot:
-# no mark of an earlier concession there (a bribe's or hired men's month, an expulsion, a pledge) carries over. Probe
-# 3's check arms on the first.
+# there), from a clean slot: no mark of an earlier concession there (a bribe's or hired men's month, an expulsion, a
+# pledge) carries over. Probe 3's check arms on the first.
 te_pa_cn_write_new = {
 	te_pa_cn_slot_drop = { N = $N$ }
 	set_variable = { name = te_pa_c$N$_firm value = scope:te_pa_cn_firm }
@@ -308,11 +303,6 @@ te_pa_cn_write_new = {
 	if = {
 		limit = { has_variable = te_pa_cn_basis_now }
 		set_variable = { name = te_pa_c$N$_basis value = var:te_pa_cn_basis_now }
-	}
-	set_variable = { name = te_pa_c$N$_came value = 1 }
-	if = {
-		limit = { scope:te_pa_cn_firm = { var:te_pa_goal ?= 1 } }
-		set_variable = { name = te_pa_c$N$_came value = 2 }
 	}
 	te_pa_debug_shc_arm = { N = $N$ }
 }
@@ -808,7 +798,6 @@ te_pa_cn_load = {
 	te_pa_cn_w_copy = { FROM = te_pa_c$N$_protector TO = te_pa_cn_w_prot }
 	# The Concessions track (second pass § 6.5).
 	te_pa_cn_w_copy = { FROM = te_pa_c$N$_basis TO = te_pa_cn_w_basis }
-	te_pa_cn_w_copy = { FROM = te_pa_c$N$_came TO = te_pa_cn_w_came }
 	te_pa_cn_w_copy = { FROM = te_pa_c$N$_pw TO = te_pa_cn_w_pw }
 	te_pa_cn_w_copy = { FROM = te_pa_c$N$_tw TO = te_pa_cn_w_tw }
 }
@@ -823,7 +812,6 @@ te_pa_cn_save = {
 	te_pa_cn_w_copy = { FROM = te_pa_cn_w_unpaid TO = te_pa_c$N$_unpaid }
 	te_pa_cn_w_copy = { FROM = te_pa_cn_w_rival TO = te_pa_c$N$_rival }
 	te_pa_cn_w_copy = { FROM = te_pa_cn_w_basis TO = te_pa_c$N$_basis }
-	te_pa_cn_w_copy = { FROM = te_pa_cn_w_came TO = te_pa_c$N$_came }
 	te_pa_cn_w_copy = { FROM = te_pa_cn_w_pw TO = te_pa_c$N$_pw }
 	te_pa_cn_w_copy = { FROM = te_pa_cn_w_tw TO = te_pa_c$N$_tw }
 }
@@ -847,7 +835,6 @@ te_pa_cn_unload = {
 	te_pa_drop = { VAR = te_pa_cn_w_flag }
 	te_pa_drop = { VAR = te_pa_cn_w_prot }
 	te_pa_drop = { VAR = te_pa_cn_w_basis }
-	te_pa_drop = { VAR = te_pa_cn_w_came }
 	te_pa_drop = { VAR = te_pa_cn_w_pw }
 	te_pa_drop = { VAR = te_pa_cn_w_tw }
 	# The Concessions track's C4: the state card's staged test (te_pa_k_cn_line).
@@ -1546,7 +1533,6 @@ te_pa_cn_slot_drop = {
 	te_pa_drop = { VAR = te_pa_c$N$_inq }
 	# The Concessions track's (second pass § 6.5)
 	te_pa_drop = { VAR = te_pa_c$N$_basis }
-	te_pa_drop = { VAR = te_pa_c$N$_came }
 	te_pa_drop = { VAR = te_pa_c$N$_pw }
 	te_pa_drop = { VAR = te_pa_c$N$_tw }
 	te_pa_drop = { VAR = te_pa_st_cn_mult$N$ }

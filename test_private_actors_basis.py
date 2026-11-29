@@ -51,8 +51,9 @@ BASES = {
     "te_pa_cn_b_open": "5",
 }
 # The fields a concession's slot carries that this track adds: each is loaded, saved, unloaded and dropped with the
-# slot (C2 adds `came`, C3 `pw` and `tw`).
-FIELDS = ["basis", "came", "pw", "tw"]
+# slot (C3 adds `pw` and `tw`). C2's `came`, what a concession came for, went once privilege was sized against upkeep
+# and nothing read it (C8).
+FIELDS = ["basis", "pw", "tw"]
 
 
 def text(rel) -> str:
