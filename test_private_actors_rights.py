@@ -203,7 +203,7 @@ class GrantTest(unittest.TestCase):
                       [(k, v) for k, _o, v in items(get(parse(RIGHTS_TRIGGERS)["te_pa_rp_host_ok"][1],
                                                          "scope:te_pa_rp_host_now"))])
 
-    def test_stand_and_refuse_only_wait(self):
+    def test_stand_waits_and_refuse_costs_connections_too(self):
         for shape in ("stand", "refuse"):
             with self.subTest(shape=shape):
                 body = block(self.effects, f"te_pa_answer_rights_{shape}")
@@ -211,6 +211,20 @@ class GrantTest(unittest.TestCase):
                                        r"te_pa_rights_again value = te_pa_move_again_until \}")
                 self.assertNotIn("te_pa_griev", body)
                 self.assertNotIn("te_pa_rp_", body.replace("te_pa_rp_stand_tt", "").replace("te_pa_rp_refuse_tt", ""))
+        self.assertNotIn("te_pa_conn", block(self.effects, "te_pa_answer_rights_stand"))
+        # every refusal's Connections (RefusalTest in test_private_actors_moves.py), the cost a broken pledge has too,
+        # so "counts as a refusal" in the pledge's texts means one thing
+        refuse = block(self.effects, "te_pa_answer_rights_refuse")
+        self.assertRegex(refuse, r"custom_tooltip = \{\s*text = te_pa_move_refuse_conn_tt\s*"
+                                 r"te_pa_conn_set = \{ TO = te_pa_conn_after_refuse WHY = ev \}\s*\}")
+        brk = block(self.effects, "te_pa_rights_break")
+        self.assertIn("te_pa_conn_set = { TO = te_pa_conn_after_pt_refuse WHY = ev }", brk)
+        politics = text("common/script_values/te_pa_politics_values.txt")
+        self.assertIn("te_pa_conn_after_pt_refuse = {\n\tvalue = te_pa_conn_after_refuse\n}", politics)
+        loc = loc_keys()
+        for key in ("te_pa_row_rights_pledge_tt", "notification_te_pa_rights_broken_desc"):
+            with self.subTest(key=key):
+                self.assertIn("ScriptValue('te_pa_pt_refuse_conn')", loc[key])
 
 
 class PledgeTest(unittest.TestCase):

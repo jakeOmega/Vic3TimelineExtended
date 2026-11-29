@@ -128,9 +128,15 @@ te_pa_answer_rights_stand = {
 	}
 }
 
-# Refuse: the frame's Grievance +1, and the same wait.
+# Refuse: the Connections every refusal costs (te_pa_move_refuse_conn; the frame adds Grievance +1), so Refuse is more
+# than Stand aside (the owner, 2026-11-29), and the same wait. A broken pledge costs the same two (te_pa_rights_break),
+# so "counts as a refusal" means one thing.
 te_pa_answer_rights_refuse = {
 	custom_tooltip = te_pa_rp_refuse_tt
+	custom_tooltip = {
+		text = te_pa_move_refuse_conn_tt
+		te_pa_conn_set = { TO = te_pa_conn_after_refuse WHY = ev }
+	}
 	custom_tooltip = {
 		text = te_pa_answer_wait_tt
 		set_variable = { name = te_pa_rights_again value = te_pa_move_again_until }
