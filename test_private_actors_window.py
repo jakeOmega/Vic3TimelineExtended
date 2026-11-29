@@ -375,6 +375,122 @@ class TermConceptTest(_TermTexts, unittest.TestCase):
         self.assertNotIn("Hold", desc)
 
 
+# The labels' links, for the labels whose plain key is a concept's name (a label can't print its own concept).
+TERM_LINKS = {"funds": "funds", "conn": "connections", "stand": "standing", "power": "market_power",
+              "bold": "boldness", "griev": "grievance", "trouble": "trouble"}
+HOLDINGS = ("cartel", "reg", "press", "town", "lab", "found")
+# Every label that names a term, by its key, and the terms it prints as their concepts (gui_style_guide.md rule 3).
+TERM_SURFACES = {
+    "te_pa_ov_top_cap": ("market_power",),
+    "te_pa_roster_view_compact_tt": ("funds", "connections", "standing"),
+    "te_pa_roster_view_expanded_tt": ("market_power", "boldness", "funds", "connections", "standing", "strength",
+                                      "ceiling"),
+    "te_pa_row_bar_funds_tt": ("funds",),
+    "te_pa_row_bar_conn_tt": ("connections",),
+    "te_pa_row_bar_stand_tt": ("standing",),
+    "te_pa_aw_funds": ("funds",),
+    "te_pa_row_conn": ("connections",),
+    "te_pa_row_stand": ("standing",),
+    "te_pa_aw_l_hold": ("market_power",),
+    "te_pa_aw_l_reach": ("market_power",),
+    "te_pa_aw_l_bd_funds": ("funds",),
+    "te_pa_aw_l_bd_power": ("market_power",),
+    "te_pa_aw_l_point": ("strength",),
+    "te_pa_aw_l_upkeep": ("strength",),
+    "te_pa_aw_l_town_conn": ("connections",),
+    "te_pa_aw_str_cn": ("strength",),
+    "te_pa_row_posture": ("posture",),
+    "te_pa_box_header": ("petition",),
+    "te_pa_det_griev": ("grievance",),
+    "te_pa_ab_here_row_named": ("strength", "trouble"),
+    "te_pa_ab_here_row_quiet": ("strength", "trouble"),
+    "te_pa_ab_out_row": ("strength", "trouble"),
+    "te_pa_aw_cn_row_str": ("strength",),
+    "te_pa_aw_cn_row_ceil": ("ceiling",),
+    "te_pa_aw_cn_row_trouble": ("trouble",),
+    "te_pa_det_concession": ("trouble",),
+    "te_pa_k_str": ("strength",),
+    "te_pa_chip_concession_tt": ("strength", "trouble"),
+    **{f"te_pa_aw_str_{h}": ("strength",) for h in HOLDINGS},
+    **{f"te_pa_aw_ceil_{h}": ("ceiling",) for h in HOLDINGS},
+    **{f"te_pa_chip_{h}_tt": ("strength",) for h in HOLDINGS},
+}
+# The hovers cut to the firm's own figures once a concept said the rest, each by a phrase of the rule it gave.
+TERM_CUTS = {
+    "te_pa_row_funds_tt": "are estimated",
+    "te_pa_row_conn_tt": "fades each quarter",
+    "te_pa_row_stand_tt": "resting level",
+    "te_pa_det_share_tt": "can set its own prices",
+    "te_pa_det_bold_tt": "It rises with",
+    "te_pa_det_griev_tt": "fading by",
+    "te_pa_row_posture_tt": "How the state treats",
+    "te_pa_box_header_tt": "may petition again",
+    "te_pa_box_default_tt": "grants the petition",
+    "te_pa_aw_price_tt": "climbs steeply",
+    "te_pa_aw_price_reg_tt": "climbs steeply",
+    "te_pa_aw_upk_tt": "Unpaid",
+    "te_pa_aw_upk_reg_tt": "Unpaid",
+    "te_pa_aw_reach_tt": "Hold times",
+    "te_pa_ov_top_tt": "is a firm's Hold",
+    "te_pa_aw_cn_row_tt": "is how badly",
+    "te_pa_aw_cn_trouble_tt": "above 50",
+    "te_pa_k_trouble_tt": "above 50",
+    "te_pa_k_str_tt": "How far the holding",
+    **{f"te_pa_aw_ceil_{h}_tt": "te_pa_aw_ceil_tail" for h in HOLDINGS + ("cn",)},
+}
+
+class TermLinkTest(_TermTexts, unittest.TestCase):
+    """Each term linked wherever a label names it, once a text, and the hovers beside those labels cut to the firm's
+    own figures."""
+
+    def test_the_links(self):
+        for key, term in TERM_LINKS.items():
+            with self.subTest(link=key):
+                self.assertEqual(self.loc[f"te_pa_link_{key}"], f"[concept_te_pa_{term}]")
+
+    def test_every_label_prints_the_term(self):
+        for key, terms in TERM_SURFACES.items():
+            text = _loc_closure(self.loc, {key})
+            for term in terms:
+                with self.subTest(label=key, term=term):
+                    self.assertTrue(any(link in text for link in _term_link(term)), self.loc[key])
+        # the labels whose plain key names the concept print its link key instead
+        row = _type_body(self.gui, "te_pa_firm_row_expanded")
+        for key in ("funds", "conn", "stand", "power", "bold"):
+            self.assertIn(f'text = "te_pa_link_{key}"', row)
+        self.assertIn('text = "te_pa_link_power"', _type_body(self.gui, "te_pa_page_power"))
+        bold = _type_body(self.gui, "te_pa_page_boldness")
+        self.assertIn('text = "te_pa_link_bold"', bold)
+        self.assertIn('text = "te_pa_link_griev"', bold)
+        state = _no_comments(_read(os.path.join(REPO, "gui", "te_state_panel_widgets.gui")))
+        self.assertIn('text = "te_pa_link_trouble"', state)
+        for plain in ("te_pa_rx_l_funds", "te_pa_rx_l_conn", "te_pa_rx_l_stand", "te_pa_aw_power", "te_pa_aw_bold",
+                      "te_pa_aw_l_bd_griev", "te_pa_k_l_trouble"):
+            self.assertNotIn(f'text = "{plain}"', self.gui + state, plain)
+        # each place the term stands is in the window or on the state card, or a text one of them picks
+        everything = self.gui + state
+        picked = "\n".join(v for k, v in self.loc.items() if k.startswith("te_pa_"))
+        for key in TERM_SURFACES:
+            with self.subTest(shown=key):
+                self.assertTrue(f'"{key}"' in everything or f"'{key}'" in picked, key)
+
+    def test_a_term_is_linked_once_a_text(self):
+        keys = list(TERM_SURFACES) + [f"concept_te_pa_{t}_desc" for t in TERMS]
+        for key in keys:
+            for term in TERMS:
+                with self.subTest(key=key, term=term):
+                    self.assertLessEqual(sum(self.loc[key].count(link) for link in _term_link(term)), 1)
+        # a concept's text doesn't link itself
+        for term in TERMS:
+            self.assertFalse(any(link in self.loc[f"concept_te_pa_{term}_desc"] for link in _term_link(term)), term)
+
+    def test_the_hovers_keep_the_firms_own(self):
+        for key, phrase in TERM_CUTS.items():
+            with self.subTest(hover=key):
+                self.assertNotIn(phrase, self.loc[key])
+        self.assertNotIn("te_pa_aw_ceil_tail", self.loc)
+
+
 class PetitionBoxTest(unittest.TestCase):
     """§ 6.6: the petition can be answered where it is shown."""
 
@@ -1583,7 +1699,8 @@ class RosterViewTest(unittest.TestCase):
                                                       ("conn", "te_pa_r_conn", "100"),
                                                       ("stand", "te_pa_r_stand", "100"))):
             with self.subTest(currency=label):
-                self.assertIn(f'text = "te_pa_rx_l_{label}"', cell)
+                # the label is its concept's link (TermLinkTest): te_pa_rx_l_<label> is the concept's name
+                self.assertIn(f'text = "te_pa_link_{label}"', cell)
                 self.assertIn(f"value = \"[FixedPointToFloat( ScriptContainer.GetVariableValue('{field}') )]\"", cell)
                 self.assertIn(f"max = {top}", cell)
         self.assertIn("'te_pa_rx_funds', 'te_pa_rx_funds_small'", cells[0])
@@ -1604,7 +1721,7 @@ class RosterViewTest(unittest.TestCase):
         self.assertIn(f'visible = "[{read}]"', self.row)
         self.assertIn(f'visible = "[Not( {read} )]"', self.row)
         self.assertIn('text = "te_pa_aw_not_read"', self.row)
-        for label, hover in (("te_pa_aw_power", "te_pa_det_share_tt"), ("te_pa_aw_bold", "te_pa_det_bold_tt")):
+        for label, hover in (("te_pa_link_power", "te_pa_det_share_tt"), ("te_pa_link_bold", "te_pa_det_bold_tt")):
             self.assertIn(f'text = "{label}"', self.row)
             self.assertIn(f'tooltip = "{hover}"', self.row)
         self.assertIn("ScriptValue('te_pa_row_power_points')|0]", self.row)
@@ -1647,8 +1764,8 @@ class RosterViewTest(unittest.TestCase):
         for g in GOALS:
             budget.fits(f"te_pa_goal_link_short_{g}", 156, "row")
         budget.fits("te_pa_goal_0", 156, "row")
-        budget.fits("te_pa_aw_power", 114, "row")
-        budget.fits("te_pa_aw_bold", 76, "row")
+        budget.fits("te_pa_link_power", 114, "row")
+        budget.fits("te_pa_link_bold", 76, "row")
         self.assertLessEqual(3 * per, 30)                 # a figure to 100
         budget.fits("te_pa_aw_not_read", 264, "row")
         # the name: one line of 380, at 17 down to 12 before it elides; most names fit at 17, and the whole name is
@@ -1689,7 +1806,7 @@ class RosterViewTest(unittest.TestCase):
         self.assertIn("max_width = 108", cur)
         self.assertIn("max_width = 76", cur)
         for label in ("funds", "conn", "stand"):
-            budget.fits(f"te_pa_rx_l_{label}", 108, "row")
+            budget.fits(f"te_pa_link_{label}", 108, "row")
         budget.fits("te_pa_rx_funds", 76, "row", "999.9M")
         budget.fits("te_pa_rx_funds_small", 76, "row", "999")
         budget.fits("te_pa_rx_conn", 76, "row", "100")
@@ -1742,6 +1859,7 @@ class RosterViewTest(unittest.TestCase):
         long-tooltip audit's 500."""
         keys = ["te_pa_roster_view_compact", "te_pa_roster_view_expanded", "te_pa_roster_view_compact_tt",
                 "te_pa_roster_view_expanded_tt", "te_pa_rx_l_funds", "te_pa_rx_l_conn", "te_pa_rx_l_stand",
+                "te_pa_link_funds", "te_pa_link_conn", "te_pa_link_stand", "te_pa_link_power", "te_pa_link_bold",
                 "te_pa_rx_funds", "te_pa_rx_funds_small", "te_pa_rx_conn", "te_pa_rx_stand", "te_pa_rx_stand_drift",
                 "te_pa_rx_no_holdings"]
         for key in keys:

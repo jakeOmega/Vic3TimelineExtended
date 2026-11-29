@@ -698,7 +698,9 @@ class GrievanceFadeTest(unittest.TestCase):
     def setUpClass(cls):
         cls.values = parse(CORE_VALUES)
         cls.values_text = (ROOT / CORE_VALUES).read_text(encoding="utf-8-sig")
-        cls.loc = (ROOT / "localization/english/te_miscellaneous_l_english.yml").read_text(encoding="utf-8-sig")
+        # the texts, and the concepts' (Grievance's own, concept_te_pa_grievance_desc)
+        cls.loc = "".join((ROOT / f"localization/english/te_{name}_l_english.yml").read_text(encoding="utf-8-sig")
+                          for name in ("miscellaneous", "concepts"))
 
     def loc_line(self, key):
         m = re.search(rf'^ {key}:0 "(.*)"', self.loc, re.M)
@@ -783,7 +785,7 @@ class GrievanceFadeTest(unittest.TestCase):
 
     def test_the_hovers_read_the_named_value_and_none_says_it_is_permanent(self):
         for key, scope in (("te_pa_move_griev_tt", "GetPlayer"), ("te_pa_how_moves", "GetPlayer"),
-                           ("te_pa_det_griev_tt", "ScriptContainer"), ("te_pa_aw_bd_griev_tt", "ScriptContainer")):
+                           ("concept_te_pa_grievance_desc", "GetPlayer"), ("te_pa_aw_bd_griev_tt", "ScriptContainer")):
             with self.subTest(key=key):
                 self.assertIn(f"[{scope}.MakeScope.ScriptValue('te_pa_griev_fade')|%0]", self.loc_line(key))
         self.assertTrue(self.loc_line("te_pa_move_griev_tt").endswith("of itself a year, and a rescue clears a point."))

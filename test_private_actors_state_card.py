@@ -538,7 +538,7 @@ class CardWidthTest(unittest.TestCase):
         for name in ("te_pa_k_v1_label", "te_pa_k_v2_label"):
             for _, key in custom_options(name):
                 self.fits(key, 136)
-        for key in ("te_pa_k_l_trouble", "te_pa_k_l_cost"):
+        for key in ("te_pa_link_trouble", "te_pa_k_l_cost"):
             self.fits(key, 136)
         self.assertLessEqual(len("+100.0%") * self.units["row"] * 1.1, 100)
         self.assertIn("minimumsize = { 476 -1 }", self.line)
