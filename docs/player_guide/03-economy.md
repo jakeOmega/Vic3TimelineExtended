@@ -718,7 +718,7 @@ The tab is the sixth on the Timeline Extended window's second strip, after
 Global Warming. With the game rule off the tab is not shown.
 
 The overview counts your firms, how many are prospering and failing, the firm
-with the largest share of its sector and that share, and the goal most of your
+with the most Market Power and its Market Power, and the goal most of your
 firms pursue. While one of your firms has a petition under way, the petition
 box sits under the overview (see [Petitions and the state's
 actions](#petitions-and-the-states-actions)). Under it, Firms lists one line per
@@ -739,7 +739,8 @@ lines in the ledger. Its seat, where its laboratory and company town go, is
 the state with most of its buildings, which need not be where its headquarters
 stands; the page names one state when the two are the same. Each
 holding is a card with its strength against its ceiling, the next point's price,
-its upkeep and what it does in figures. The cards come most pressing first: a
+its upkeep and what it does in figures, green where it helps your country and red
+where it harms it. The cards come most pressing first: a
 holding in court, under a levy or facing expulsion, then a concession whose
 Trouble is 50 or more, then a holding left unpaid or above its ceiling, then the
 rest by strength. Three show at a time, and Show All lists the rest. The window
