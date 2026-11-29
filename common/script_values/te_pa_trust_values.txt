@@ -16,7 +16,7 @@ te_pa_v_patern = { value = 0 if = { limit = { has_variable = te_pa_patern } valu
 te_pa_v_expose_push = { value = 0 if = { limit = { has_variable = te_pa_expose_push } value = var:te_pa_expose_push } }
 
 # ---------------------------------------------------------------------------
-# Spending (te_pa_spend_funds): the one place a firm's funds go down for a spend
+# Spending (te_pa_spend_funds): the one place a firm's Funds go down for a spend
 # ---------------------------------------------------------------------------
 
 # Company scope: the funds after the spend staged in te_pa_spend_amt.
@@ -24,15 +24,6 @@ te_pa_funds_after_spend = {
 	value = te_pa_v_funds
 	subtract = var:te_pa_spend_amt
 	min = 0
-}
-
-# Country scope: what leaves the investment pool for the spend staged in te_pa_spend_amt, the same sum capped at what
-# the pool holds (te_mon_union_exit_pool_hit's pattern), and nothing from an empty or negative pool.
-te_pa_spend_pool_hit = {
-	value = var:te_pa_spend_amt
-	multiply = -1
-	min = { value = investment_pool multiply = -1 }
-	max = 0
 }
 
 # ---------------------------------------------------------------------------

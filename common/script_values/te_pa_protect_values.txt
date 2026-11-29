@@ -291,12 +291,6 @@ te_pa_pp_comp_value = {
 	min = te_pa_pp_comp_min
 }
 
-te_pa_funds_after_comp = {
-	value = te_pa_v_funds
-	add = var:te_pa_pp_comp_paid
-	min = 0
-}
-
 # Country scope (the home). The treasury's side of a compensation (te_pa_pp_comp_amt staged).
 te_pa_pp_comp_treasury = {
 	value = 0

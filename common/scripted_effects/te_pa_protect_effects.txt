@@ -1286,20 +1286,19 @@ te_pa_pp_compensated = {
 	te_pa_cn_close = { N = $N$ VERB = 149 }
 }
 
-# Company scope (scope:te_pa_home, te_pa_pp_comp_paid staged): the payment, once, from the treasury into the pool and
-# onto the firm's claim (as Task 8's relief credit does).
+# Company scope (scope:te_pa_home, te_pa_pp_comp_paid staged): the payment, once, from the treasury into the firm's
+# Funds (second pass § 6.1: treasury to firm, no leg through the investment pool; te_pa_income, SRC = other).
 te_pa_pp_comp_credit = {
 	if = {
 		limit = {
 			has_variable = te_pa_pp_comp_paid
 			var:te_pa_pp_comp_paid > 0
 		}
-		set_variable = { name = te_pa_funds value = te_pa_funds_after_comp }
+		te_pa_income = { AMOUNT = var:te_pa_pp_comp_paid SRC = other }
 		save_scope_as = te_pa_pp_comp_firm
 		scope:te_pa_home = {
 			set_variable = { name = te_pa_pp_comp_amt value = scope:te_pa_pp_comp_firm.var:te_pa_pp_comp_paid }
 			add_treasury = te_pa_pp_comp_treasury
-			add_investment_pool = var:te_pa_pp_comp_amt
 			remove_variable = te_pa_pp_comp_amt
 		}
 	}

@@ -158,10 +158,10 @@ te_pa_st_after_wear = {
 # What the firm may spend on points (company scope)
 # ---------------------------------------------------------------------------
 
-# The quarter's income the half-income limit reads: the quarter's accrual at today's rate (Task R3 makes it what
-# te_pa_income credited that quarter).
+# The quarter's income the half-income limit reads: what the quarter's accrual kept back and credited (te_pa_ret_q,
+# its three parts together, second pass § 6.1), 0 before the firm's first quarter on this build.
 te_pa_st_income_quarter = {
-	value = te_pa_funds_quarter
+	value = te_pa_v_ret_q
 	min = 0
 }
 

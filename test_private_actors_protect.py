@@ -11,7 +11,7 @@ What is pinned here:
   ends (te_pa_pr_on_close, from Task 9's close) and with the rule (the teardown), and its refresh is the quarter's;
 - campaign money abroad spends only through te_pa_spend_funds, never through Task 5a's te_pa_campaign_spend, and its
   lines are always secret until exposed, the host's counterintelligence rolling on it;
-- the money of a compensation moves once (treasury, pool, the firm's claim);
+- the money of a compensation moves once (treasury to the firm's Funds);
 - a pledged concession's loss (driven out, expelled, nationalized) opens the redress before Task 9 closes it, and the
   redress presses vanilla's own play types, with its self-check;
 - § 12.2: every effect on another country (relations, Involvement, infamy, plays, claims, momentum and patronage)
@@ -346,9 +346,9 @@ class CampaignAbroadTest(unittest.TestCase):
         self.assertIn("te_pa_spend_funds = { AMOUNT = te_pa_pr_cm_cost_value USE = camp }", body)
         keys = {k for _n, (_op, b) in parse(EFFECTS).items() for k, _ in walk(b)}
         self.assertNotIn("te_pa_campaign_spend", keys)
-        # the one write of te_pa_funds in this file is Compensate's credit (SpendTest's allowed list)
+        # no write of te_pa_funds in this file: Compensate credits it through te_pa_income (SpendTest's allowed list)
         writes = re.findall(r"name = te_pa_funds value = (\w+)", text(EFFECTS))
-        self.assertEqual(writes, ["te_pa_funds_after_comp"])
+        self.assertEqual(writes, [])
 
     def test_it_is_always_secret(self):
         spent = block(EFFECTS, "te_pa_pr_cm_spent")
@@ -382,10 +382,11 @@ class CampaignAbroadTest(unittest.TestCase):
 
 class MoneyAndRedressTest(unittest.TestCase):
     def test_a_compensation_moves_money_once(self):
+        # second pass § 6.1: treasury to firm, no leg through the pool
         credit = block(EFFECTS, "te_pa_pp_comp_credit")
         self.assertIn("add_treasury = te_pa_pp_comp_treasury", credit)
-        self.assertIn("add_investment_pool = var:te_pa_pp_comp_amt", credit)
-        self.assertEqual(credit.count("te_pa_funds value"), 1)
+        self.assertNotIn("add_investment_pool", credit)
+        self.assertEqual(credit.count("te_pa_income = { AMOUNT = var:te_pa_pp_comp_paid SRC = other }"), 1)
         self.assertIn("subtract = var:te_pa_pp_comp_amt", block(VALUES, "te_pa_pp_comp_treasury"))
 
     def test_a_pledged_concession_lost_opens_the_redress_before_it_closes(self):

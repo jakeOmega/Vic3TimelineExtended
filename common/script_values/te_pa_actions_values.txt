@@ -219,31 +219,17 @@ te_pa_v_audit_found = { value = 0 if = { limit = { has_variable = te_pa_audit_fo
 # ---------------------------------------------------------------------------
 # Levy on rents (§ 6.6): while it stands, the treasury takes half the cartel's rents each quarter
 # ---------------------------------------------------------------------------
-# The rents are the part of the firm's accrual its cartel adds (te_pa_cartel_funds_factor: up to double at strength
-# 100), a claim on the investment pool. The levy spends that share of the firm's Funds (te_pa_spend_funds, which takes
-# it from the pool) and pays what the pool gave to the treasury, so the money moves once, from the pool to the state.
+# The rents are the part of the firm's retained earnings its cartel adds (te_pa_cartel_funds_factor: up to double at
+# strength 100), kept back from the investment pool with the rest at the quarter's accrual (te_pa_rent_q, second pass
+# § 6.1). The levy takes this share of them out of the firm's Funds (te_pa_spend_funds) and pays the same sum to the
+# treasury, so the money moves once, from the firm to the state.
 te_pa_levy_share = 0.5
 
-# Company scope. A quarter's levy, in pounds: the share of the quarter's accrual the cartel adds.
+# Company scope. A quarter's levy, in pounds: the share of the rents its cartel added this quarter (0 before its first
+# quarter on this build).
 te_pa_levy_quarter_value = {
-	value = te_pa_funds_quarter
-	subtract = {
-		value = te_pa_funds_quarter
-		divide = te_pa_cartel_funds_factor
-	}
+	value = te_pa_v_rent_q
 	multiply = te_pa_levy_share
-	min = 0
-}
-
-# Country scope (scope:te_pa_levy_firm the firm): what the spend will take from the pool, read before it, which the
-# treasury then receives: the levy, held to what the pool holds and to 0.
-te_pa_levy_take_value = {
-	value = 0
-	if = {
-		limit = { exists = scope:te_pa_levy_firm }
-		scope:te_pa_levy_firm = { add = te_pa_levy_quarter_value }
-	}
-	max = investment_pool
 	min = 0
 }
 

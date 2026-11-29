@@ -219,19 +219,41 @@ te_pa_act_dominance = {
 }
 
 # ---------------------------------------------------------------------------
-# Spending
+# Funds: income and spending (second pass § 6.1: the firm's own money)
 # ---------------------------------------------------------------------------
 
-# Company scope. The one place a firm's funds are spent (plan Review Focus 4): AMOUNT, a script value in the firm's
-# scope (pounds; a scripted effect's argument is one token), comes off te_pa_funds and the same sum leaves the home
-# country's investment pool, capped at what the pool holds (te_mon_union_exit_pool_hit's pattern), since the funds
-# are a claim on it (§ 4.3; second pass Task R3 moves the pool's debit to the accrual). USE (second pass § 6.1) is
-# what it is spent on, one of points, upkeep, found, camp, tech, labor, abroad, other: the sum is added to the year's
-# tally te_pa_out_<USE>_acc (Task R3 copies it to te_pa_out_<USE>_y at the turn). A firm that can't afford it spends
-# nothing. Sets te_pa_spent 1 or 0 for the caller. Construction the firm starts is ordinary private construction,
-# which the pool pays for itself: not a spend.
+# Company scope. The one place a firm's Funds rise: AMOUNT, a script value in the firm's scope (pounds; a scripted
+# effect's argument is one token), is added to te_pa_funds and to the year's tally te_pa_inc_<SRC>_acc (moved to
+# te_pa_inc_<SRC>_y at the firm's turn, te_pa_tally_year). SRC names where the money came from: ret (retained
+# earnings, out of the investment pool), rent (the cartel's part of them), conc (its concessions' part), relief (the
+# treasury's relief line), other (its capital at founding, a compensation). It moves no money itself: the caller has
+# taken the sum from wherever it came. Nothing for 0 or less. The staged figure is read only once set, so a tooltip's
+# walk, which writes nothing, reads none of it.
+te_pa_income = {
+	set_variable = { name = te_pa_inc_amt value = $AMOUNT$ }
+	if = {
+		limit = {
+			has_variable = te_pa_inc_amt
+			var:te_pa_inc_amt > 0
+		}
+		set_variable = { name = te_pa_funds value = te_pa_funds_after_income }
+		if = {
+			limit = { NOT = { has_variable = te_pa_inc_$SRC$_acc } }
+			set_variable = { name = te_pa_inc_$SRC$_acc value = 0 }
+		}
+		change_variable = { name = te_pa_inc_$SRC$_acc add = var:te_pa_inc_amt }
+	}
+	te_pa_drop = { VAR = te_pa_inc_amt }
+}
+
+# Company scope. The one place a firm's Funds are spent (plan Review Focus 4): AMOUNT, a script value in the firm's
+# scope (pounds), comes off te_pa_funds and nothing else (second pass § 6.1: what it spends left the investment pool
+# when it was kept back). USE is what it is spent on, one of points, upkeep, found, camp, tech, labor, abroad, other:
+# the sum is added to the year's tally te_pa_out_<USE>_acc (moved to te_pa_out_<USE>_y at the firm's turn,
+# te_pa_tally_year). A firm that can't afford it spends nothing. Sets te_pa_spent 1 or 0 for the caller, and leaves
+# the sum in te_pa_spend_amt (the levy pays it to the treasury). Construction the firm starts is ordinary private
+# construction, which the pool pays for itself: not a spend.
 te_pa_spend_funds = {
-	save_scope_as = te_pa_spend_firm
 	set_variable = { name = te_pa_spend_amt value = $AMOUNT$ }
 	if = {
 		limit = {
@@ -239,10 +261,6 @@ te_pa_spend_funds = {
 			te_pa_v_funds >= var:te_pa_spend_amt
 		}
 		set_variable = { name = te_pa_funds value = te_pa_funds_after_spend }
-		owner = {
-			set_variable = { name = te_pa_spend_amt value = scope:te_pa_spend_firm.var:te_pa_spend_amt }
-			add_investment_pool = te_pa_spend_pool_hit
-		}
 		if = {
 			limit = { NOT = { has_variable = te_pa_out_$USE$_acc } }
 			set_variable = { name = te_pa_out_$USE$_acc value = 0 }

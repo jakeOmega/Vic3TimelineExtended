@@ -13,6 +13,8 @@
 #                                    the relative export advantage read, with the first firm's Market Power parts
 #   strength_bought  (te_pa_strength_buy_quarter) second pass § 6.3: firms holding something in Funds buy points from
 #                                    half their quarter's income at the world's prices, and some pay their upkeep
+#   funds_retained   (te_pa_retain_quarter) second pass § 6.1: the first quarter that keeps back £1 or more takes that
+#                                    sum out of the home investment pool, read before and after the debit
 #   firm_revolution  (armed at on_civil_war_won, read at the winner's next monthly pulse) probe 8: the winner's
 #                                    companies keep their records
 #   law_available    (te_pa_monthly) Task 1's open-law reading: law_is_available reads a law's technology
@@ -1220,5 +1222,47 @@ te_pa_debug_strength = {
 			remove_global_variable = te_pa_sc_st_funds
 			remove_global_variable = te_pa_sc_st_price
 		}
+	}
+}
+
+# funds_retained (second pass § 6.1, spec § 7 fact 6), in te_pa_retain_quarter around the first debit of a retained
+# quarter of te_pa_sc_retain_min (£1) or more: the home's investment pool before the debit (armed), and after it in
+# the same effect (read). OK: the pool fell by the sum, within te_pa_sc_retain_tolerance (£1). BROKEN: it did not;
+# fell=0 says add_investment_pool did not land or the pool's figure does not move inside the effect that changes it
+# (read the budget panel's pool against the firm's Funds a quarter apart); another fall says the hit's cap or the
+# staged sum is wrong. Fallback (spec § 7 fact 6): the debit moves to the firm's turn, once a year, from a yearly
+# tally of what it kept back. A sum below £1 is left out, as a read could not tell it from nothing.
+te_pa_debug_retain_arm = {
+	if = {
+		limit = {
+			NOT = { has_global_variable = te_pa_sc_fr_done }
+			var:te_pa_ret_q >= te_pa_sc_retain_min
+		}
+		set_global_variable = { name = te_pa_sc_fr_done value = 1 }
+		set_global_variable = { name = te_pa_sc_fr_sum value = var:te_pa_ret_q }
+		set_global_variable = { name = te_pa_sc_fr_before value = te_pa_sc_retain_pool }
+		set_variable = { name = te_pa_sc_fr_armed value = 1 }
+	}
+}
+
+te_pa_debug_retain_read = {
+	if = {
+		limit = { has_variable = te_pa_sc_fr_armed }
+		remove_variable = te_pa_sc_fr_armed
+		set_global_variable = { name = te_pa_sc_fr_after value = te_pa_sc_retain_pool }
+		set_global_variable = { name = te_pa_sc_fr_fell value = global_var:te_pa_sc_fr_before }
+		change_global_variable = { name = te_pa_sc_fr_fell subtract = global_var:te_pa_sc_fr_after }
+		if = {
+			limit = { te_pa_sc_retain_gap < te_pa_sc_retain_tolerance }
+			debug_log = "TE_SELF_CHECK OK funds_retained sum=[GetGlobalVariable('te_pa_sc_fr_sum').GetValue|2] before=[GetGlobalVariable('te_pa_sc_fr_before').GetValue|0] after=[GetGlobalVariable('te_pa_sc_fr_after').GetValue|0] fell=[GetGlobalVariable('te_pa_sc_fr_fell').GetValue|2] (the sum a firm keeps back leaves the investment pool as it is kept) date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
+		else = {
+			debug_log = "TE_SELF_CHECK BROKEN funds_retained sum=[GetGlobalVariable('te_pa_sc_fr_sum').GetValue|2] before=[GetGlobalVariable('te_pa_sc_fr_before').GetValue|0] after=[GetGlobalVariable('te_pa_sc_fr_after').GetValue|0] fell=[GetGlobalVariable('te_pa_sc_fr_fell').GetValue|2] (fell=0: the debit did not land, or the pool does not move inside the effect: compare the budget panel's pool a quarter apart; another fall: the hit's cap or the staged sum is wrong. Fallback: debit a yearly tally at the firm's turn) date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
+		debug_log_scopes = yes
+		remove_global_variable = te_pa_sc_fr_sum
+		remove_global_variable = te_pa_sc_fr_before
+		remove_global_variable = te_pa_sc_fr_after
+		remove_global_variable = te_pa_sc_fr_fell
 	}
 }

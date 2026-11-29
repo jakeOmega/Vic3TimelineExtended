@@ -23,6 +23,9 @@
 #   te_pa_seat_hq (1: the seat is that state) | te_pa_trade (stance on protection, -2 to 2)
 #   te_pa_row (its row container) | te_pa_n_failing, te_pa_n_big (a notice's crossing, set until back below)
 #   te_pa_funds_fill (the tab's Funds bar, 0-1, written by te_pa_row_sync)
+#   Funds (second pass § 6.1): te_pa_ret_q, te_pa_rent_q (the quarter's retained sum and its cartel's part);
+#   te_pa_inc_<src>_acc / _y (income by source: ret, rent, conc, relief, other) and te_pa_out_<use>_acc / _y
+#   (spending by use: points, upkeep, found, camp, tech, labor, abroad, other), the year so far and the last year
 
 # ---------------------------------------------------------------------------
 # The monthly pulse (te_pa_on_actions.txt)
@@ -178,7 +181,10 @@ te_pa_make_record = {
 	set_variable = { name = te_pa_attach value = 0 }
 	set_variable = { name = te_pa_levels value = te_pa_owned_levels_ladder }
 	set_variable = { name = te_pa_share value = 0 }
-	set_variable = { name = te_pa_funds value = te_pa_funds_starting }
+	# Its capital at founding (second pass § 6.1): a year's retained earnings, a start with no debit of the pool,
+	# credited as income from elsewhere so the firm's first year names it.
+	set_variable = { name = te_pa_funds value = 0 }
+	te_pa_income = { AMOUNT = te_pa_funds_starting SRC = other }
 	set_variable = { name = te_pa_conn value = te_pa_conn_start }
 	set_variable = { name = te_pa_stand value = te_pa_stand_start }
 	te_pa_row_sync = yes
@@ -220,6 +226,9 @@ te_pa_turn = {
 	te_pa_notices = yes
 	te_pa_debug_turn = yes
 	change_variable = { name = te_pa_turns add = 1 }
+	# Second pass § 6.1: the year's Funds income by source and spending by use, this turn's moves included, become
+	# the figures the row shows (te_pa_tally_year).
+	te_pa_tally_year = yes
 	te_pa_row_sync = yes
 }
 
@@ -543,11 +552,11 @@ te_pa_quarter = {
 	te_pa_pr_quarter = yes
 }
 
-# Company scope, first in the quarter's walk (second pass § 6.3: income before the holdings' buying). A quarter of a
-# year's Funds (a claim on the investment pool: nothing moves), Connections and Standing (§ 4.3), and a Restrained
-# firm's Grievance (§ 4.7).
+# Company scope, first in the quarter's walk (second pass § 6.3: income before the holdings' buying). The quarter's
+# retained earnings, taken out of the home investment pool (te_pa_retain_quarter, second pass § 6.1), a quarter of a
+# year's Connections and Standing (§ 4.3), and a Restrained firm's Grievance (§ 4.7).
 te_pa_accrue = {
-	set_variable = { name = te_pa_funds value = te_pa_funds_after_quarter }
+	te_pa_retain_quarter = yes
 	set_variable = { name = te_pa_conn value = te_pa_conn_after_quarter }
 	set_variable = { name = te_pa_stand value = te_pa_stand_after_quarter }
 	te_pa_favored_rival_quarter = yes
@@ -561,6 +570,61 @@ te_pa_accrue = {
 			change_variable = { name = te_pa_griev add = 1 }
 		}
 	}
+}
+
+# Company scope, first in te_pa_accrue (second pass § 6.1; plan Review Focus 4). The firm keeps back part of its
+# dividends (te_pa_retain_value: the quarter's accrual at today's rate, held to the room under its cap and to what
+# the pool holds, 0 once private ownership has ended, never below 0), and that sum leaves the home investment pool
+# now: staged on the firm (te_pa_ret_q) and copied to the owner through the saved scope's variable, never a saved
+# scope value. At the cap, or from an empty pool, the sum is 0 and nothing is debited. The sum is credited in its
+# three parts (the cartel's rents, the concessions' share, the rest), which add up to it; te_pa_rent_q keeps the
+# cartel's part for the Levy on Rents (te_pa_levy_quarter_value). Self-check funds_retained around the debit.
+te_pa_retain_quarter = {
+	set_variable = { name = te_pa_ret_q value = te_pa_retain_value }
+	set_variable = { name = te_pa_rent_q value = 0 }
+	if = {
+		limit = { var:te_pa_ret_q > 0 }
+		set_variable = { name = te_pa_rent_q value = te_pa_ret_rent_value }
+		save_scope_as = te_pa_ret_firm
+		te_pa_debug_retain_arm = yes
+		owner = {
+			set_variable = { name = te_pa_ret_amt value = scope:te_pa_ret_firm.var:te_pa_ret_q }
+			add_investment_pool = te_pa_retain_pool_hit
+			remove_variable = te_pa_ret_amt
+		}
+		te_pa_debug_retain_read = yes
+		te_pa_income = { AMOUNT = te_pa_ret_rent_value SRC = rent }
+		te_pa_income = { AMOUNT = te_pa_ret_conc_value SRC = conc }
+		te_pa_income = { AMOUNT = te_pa_ret_own_value SRC = ret }
+	}
+}
+
+# Company scope, the turn (te_pa_turn, before the row's sync). Each tally of the year (te_pa_<K>_acc: Funds income by
+# source, te_pa_income; spending by use, te_pa_spend_funds) becomes the year's figure (te_pa_<K>_y, 0 where nothing
+# came in or went out) and starts again at 0.
+te_pa_tally_year = {
+	te_pa_tally_move = { K = inc_ret }
+	te_pa_tally_move = { K = inc_rent }
+	te_pa_tally_move = { K = inc_conc }
+	te_pa_tally_move = { K = inc_relief }
+	te_pa_tally_move = { K = inc_other }
+	te_pa_tally_move = { K = out_points }
+	te_pa_tally_move = { K = out_upkeep }
+	te_pa_tally_move = { K = out_found }
+	te_pa_tally_move = { K = out_camp }
+	te_pa_tally_move = { K = out_tech }
+	te_pa_tally_move = { K = out_labor }
+	te_pa_tally_move = { K = out_abroad }
+	te_pa_tally_move = { K = out_other }
+}
+
+te_pa_tally_move = {
+	set_variable = { name = te_pa_$K$_y value = 0 }
+	if = {
+		limit = { has_variable = te_pa_$K$_acc }
+		set_variable = { name = te_pa_$K$_y value = var:te_pa_$K$_acc }
+	}
+	set_variable = { name = te_pa_$K$_acc value = 0 }
 }
 
 # Company scope, the quarter (te_pa_accrue). Favored's third effect (§ 4.7): while another firm of its country in its
@@ -622,7 +686,7 @@ te_pa_row_sync = {
 		}
 		te_pa_row_make = yes
 	}
-	# The Funds bar's fill on the tab (Task 3): the claim over its cap, 0 to 1.
+	# The Funds bar's fill on the tab (Task 3): its Funds over its cap, 0 to 1.
 	set_variable = { name = te_pa_funds_fill value = te_pa_funds_fill_value }
 	# The holdings as the state knows them (Task 4, § 4.6: a secret holding shows nowhere under its firm's name, so
 	# its strength reads 0 on the row until it is exposed), and whether the cartel is lawful.
@@ -694,6 +758,20 @@ te_pa_row_sync = {
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_cycle TO = te_pa_r_cycle }
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_funds TO = te_pa_r_funds }
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_funds_fill TO = te_pa_r_funds_fill }
+		# Second pass § 6.1: Funds income over its last turn-year by source, and spending by use (te_pa_tally_year).
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_inc_ret_y TO = te_pa_r_inc_ret }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_inc_rent_y TO = te_pa_r_inc_rent }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_inc_conc_y TO = te_pa_r_inc_conc }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_inc_relief_y TO = te_pa_r_inc_relief }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_inc_other_y TO = te_pa_r_inc_other }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_out_points_y TO = te_pa_r_out_points }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_out_upkeep_y TO = te_pa_r_out_upkeep }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_out_found_y TO = te_pa_r_out_found }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_out_camp_y TO = te_pa_r_out_camp }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_out_tech_y TO = te_pa_r_out_tech }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_out_labor_y TO = te_pa_r_out_labor }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_out_abroad_y TO = te_pa_r_out_abroad }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_out_other_y TO = te_pa_r_out_other }
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_conn TO = te_pa_r_conn }
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_stand TO = te_pa_r_stand }
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_griev TO = te_pa_r_griev }
@@ -1081,6 +1159,17 @@ te_pa_clear_firm = {
 	te_pa_abroad_clear = yes
 	# Task 10: its defiance, a protector countdown or a redress of its (te_pa_protect_effects.txt).
 	te_pa_protect_clear = yes
+	# Second pass § 6.1: its Funds are its own money, kept back from the investment pool; when it is wound up they go
+	# back to the pool (its owners), a relief line's last settlement among them, so none is lost with the firm.
+	save_scope_as = te_pa_wound_firm
+	if = {
+		limit = { te_pa_v_funds > 0 }
+		scope:te_pa_home = {
+			set_variable = { name = te_pa_wound_amt value = scope:te_pa_wound_firm.var:te_pa_funds }
+			add_investment_pool = var:te_pa_wound_amt
+			remove_variable = te_pa_wound_amt
+		}
+	}
 	if = {
 		limit = { has_variable = te_pa_init }
 		remove_variable = te_pa_init

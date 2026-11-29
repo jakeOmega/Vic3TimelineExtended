@@ -20,21 +20,23 @@ te_pa_goal_held_bonus = 15
 # A new record's starting values (first guesses)
 # ---------------------------------------------------------------------------
 
-# Funds start at this many years' accrual, so a firm has something to act on at its first turns.
+# Funds start at this many years' retained earnings, so a firm has something to act on at its first turns: its
+# capital at founding (second pass § 6.1 leaves it open; kept as a start, with no debit of the pool), credited through
+# te_pa_income as SRC = other.
 te_pa_funds_start_years = 1
 te_pa_conn_start = 20
 te_pa_stand_start = 50
 
 # ---------------------------------------------------------------------------
-# Funds (§ 4.3): a claim on the home country's investment pool, accrued each quarter. Nothing leaves the pool
-# here; spending is Task 4's (te_pa_spend_funds).
+# Funds (§ 4.3; second pass § 6.1): the firm's own money. Each quarter it keeps back part of its dividends, and that
+# sum leaves the home country's investment pool then (te_pa_retain_quarter); spending takes nothing more from it.
 # ---------------------------------------------------------------------------
 
 # A tenth a year of the firm's estimated dividends: its share of the country's building levels times the pool's
 # gross income (weekly, so x52), scaled by prosperity.
 te_pa_funds_rate = 0.1
 te_pa_weeks_a_year = 52
-# The claim is capped at this many years' accrual at the current rate.
+# It keeps back nothing more once it holds this many years' retained earnings at the current rate.
 te_pa_funds_cap_years = 5
 # Prosperity's scale on the accrual: 0.5 at prosperity 0, 1 at 50, 1.5 at 100.
 te_pa_funds_pros_base = 0.5
@@ -402,12 +404,79 @@ te_pa_funds_cap = {
 	add = te_pa_rl_cap_raise_value
 }
 
-# The record's funds after a quarter's accrual, held to the cap (a claim above five years at today's rate shrinks
-# to it, as the pool it is a claim on has).
-te_pa_funds_after_quarter = {
+# The room left under the cap. At the cap nothing more is kept back, so the pool keeps it (second pass § 6.1). A
+# balance above the cap (a relief payment, a compensation, a cap that fell with the pool's income) stays the firm's:
+# it is its own money, and nothing takes it back.
+te_pa_funds_room = {
+	value = te_pa_funds_cap
+	subtract = te_pa_v_funds
+	min = 0
+}
+
+# What the home investment pool holds (it can read below 0).
+te_pa_owner_pool_value = {
+	value = 0
+	owner = { add = investment_pool }
+}
+
+# The quarter's retained earnings (te_pa_retain_quarter, second pass § 6.1 and plan Review Focus 4): the quarter's
+# accrual at today's rate, held to the room under the cap and to what the pool holds, none once private ownership
+# has ended, and never below 0 (an empty, negative or disabled pool gives nothing, and nothing is accrued for it).
+te_pa_retain_value = {
+	value = te_pa_funds_quarter
+	max = te_pa_funds_room
+	max = te_pa_owner_pool_value
+	if = { limit = { owner = { te_pa_private_ownership_ended = yes } } value = 0 }
+	min = 0
+}
+
+# Country scope (the firm's home, te_pa_ret_amt staged from the firm): what leaves the pool for the sum kept back,
+# capped at what the pool holds (te_mon_union_exit_pool_hit's pattern, as the first version's spend took it).
+te_pa_retain_pool_hit = {
+	value = var:te_pa_ret_amt
+	multiply = -1
+	min = { value = investment_pool multiply = -1 }
+	max = 0
+}
+
+# The quarter's retained sum (te_pa_ret_q, written by te_pa_retain_quarter) and its cartel's part (te_pa_rent_q), 0
+# while unset (a save from the first version before its first quarter on this build).
+te_pa_v_ret_q = { value = 0 if = { limit = { has_variable = te_pa_ret_q } value = var:te_pa_ret_q } }
+te_pa_v_rent_q = { value = 0 if = { limit = { has_variable = te_pa_rent_q } value = var:te_pa_rent_q } }
+
+# The retained sum in three parts that add up to it, for the year's tallies (te_pa_inc_<src>_acc). The concessions'
+# multiplier is read first: conc = q (cn - 1) / cn. The cartel's of what is left: rent = q / cn x (c - 1) / c. The
+# rest, q / (c cn), is the firm's retained earnings as such (ret). Both factors are 1 or more.
+te_pa_ret_conc_value = {
+	value = te_pa_v_ret_q
+	multiply = {
+		value = te_pa_cn_funds_factor
+		subtract = 1
+		divide = te_pa_cn_funds_factor
+	}
+	min = 0
+}
+te_pa_ret_rent_value = {
+	value = te_pa_v_ret_q
+	divide = te_pa_cn_funds_factor
+	multiply = {
+		value = te_pa_cartel_funds_factor
+		subtract = 1
+		divide = te_pa_cartel_funds_factor
+	}
+	min = 0
+}
+te_pa_ret_own_value = {
+	value = te_pa_v_ret_q
+	subtract = te_pa_ret_rent_value
+	subtract = te_pa_ret_conc_value
+	min = 0
+}
+
+# The firm's Funds after an income staged in te_pa_inc_amt (te_pa_income, te_pa_trust_effects.txt).
+te_pa_funds_after_income = {
 	value = te_pa_v_funds
-	add = te_pa_funds_quarter
-	max = te_pa_funds_cap
+	add = var:te_pa_inc_amt
 	min = 0
 }
 
@@ -489,7 +558,7 @@ te_pa_cycle_value = {
 # The tab (Task 3, gui/te_pa_widgets.gui)
 # ---------------------------------------------------------------------------
 
-# Company scope. The Funds bar's fill: the claim over its cap, five years' accrual at today's rate (te_pa_funds_cap),
+# Company scope. The Funds bar's fill: its Funds over its cap, five years' accrual at today's rate (te_pa_funds_cap),
 # 0 to 1; 0 with no cap (no accrual under Command Economy or Cooperative Ownership). Copied to the row as
 # te_pa_r_funds_fill by te_pa_row_sync.
 te_pa_funds_fill_value = {
