@@ -17,8 +17,9 @@
 # Lost to a revolution's winner by design (a list; spec § 13), and kept when the rule is switched off.
 #
 # Verb codes, in blocks (plan § Storage): 1-19 the chassis (this file), 20-39 Task 4, 40-59 Task 5, 60-79 Task 6,
-# 80-99 Task 7, 100-119 Task 8, 120-139 Task 9, 140-159 Task 10. Each has a line in te_pa_ledger_line
-# (te_pa_custom_loc.txt), loc te_pa_ledger_verb_<code>, which reads as what follows the firm's name:
+# 80-99 Task 7, 100-119 Task 8, 120-139 Task 9, 140-159 Task 10, 160-179 the second pass's Concessions track. Each
+# has a line in te_pa_ledger_line (te_pa_custom_loc.txt), loc te_pa_ledger_verb_<code>, which reads as what follows the
+# firm's name:
 #   1-8  it now seeks goal <code> (te_pa_goal's codes), for the reason on the entry
 #   9    a new executive (target: the character)
 #   10   it is failing (§ 4.6's threshold)

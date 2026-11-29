@@ -364,7 +364,8 @@ class LedgerTest(unittest.TestCase):
         lines = self.lines("te_pa_ledger_line", "te_pa_l_verb")
         for verb in sorted(verbs):
             with self.subTest(verb=verb):
-                self.assertLessEqual(verb, 159, "plan § Storage: codes run 1-159")
+                # plan § Storage: codes run 1-159; the second pass's Concessions track adds 160-179
+                self.assertLessEqual(verb, 179, "codes run 1-179")
                 self.assertIn(str(verb), lines)
                 self.assertIn(lines[str(verb)], self.loc)
         self.assertIn(lines["fallback"], self.loc)

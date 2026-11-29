@@ -526,6 +526,15 @@ te_pa_ledger_line = {
 		trigger = { var:te_pa_l_verb ?= 159 }
 		localization_key = te_pa_ledger_verb_159
 	}
+	# The second pass's Concessions track (te_pa_abroad_effects.txt): a concession's legal basis lost and regained.
+	text = {
+		trigger = { var:te_pa_l_verb ?= 160 }
+		localization_key = te_pa_ledger_verb_160
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 161 }
+		localization_key = te_pa_ledger_verb_161
+	}
 	text = {
 		localization_key = te_pa_ledger_verb_unknown
 	}

@@ -134,3 +134,13 @@ te_pa_pledge_broken_abroad = {
 	notification_type = feed
 	color = bad
 }
+
+# The Concessions track (second pass § 6.5; te_pa_cn_basis_read, te_pa_abroad_effects.txt): a concession of one of our
+# firms abroad no longer stands on a legal basis, scope:te_pa_note_firm the firm and scope:te_pa_note_state the state.
+# On a loss only (plan P5): a basis regained calls for nothing.
+te_pa_cn_basis_lost = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/journal.dds"
+	notification_type = feed
+	color = bad
+}

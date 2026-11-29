@@ -193,6 +193,10 @@ class OpeningTest(unittest.TestCase):
         self.assertIn("every_scope_held_interest_marker", body)
         self.assertIn("every_neighbouring_state", body)
         self.assertNotRegex(body, r"\bevery_(state|country)\b")
+        # second pass § 6.5: every candidate either walk reaches is weighed by its legal basis before it is priced
+        self.assertEqual(body.count("te_pa_cn_site_weigh = yes"), 2)
+        self.assertNotIn("te_pa_cn_site_try", body)
+        self.assertIn("te_pa_cn_site_try = yes", block(text(EFFECTS), "te_pa_cn_site_weigh"))
         generated = block(text(gen.EFFECTS_OUT), "te_pa_gen_cn_search")
         self.assertGreater(generated.count("te_pa_cn_search_sites = { MAIN = building_"), 300)
         self.assertEqual(callers(self.effects | parse(gen.EFFECTS_OUT), "te_pa_gen_cn_search"),
@@ -204,7 +208,10 @@ class SlotsTest(unittest.TestCase):
         script = "".join(text(p) for p in (EFFECTS, TRIGGERS, VALUES))
         self.assertEqual(set(re.findall(r"te_pa_c(\d)_", script)) - {"$"}, {"1", "2"})
         self.assertNotRegex(script, r"te_pa_c[3-9]_")
-        self.assertIn("te_pa_cn_free_slot = yes", block(text(TRIGGERS), "te_pa_cn_site_ok"))
+        site_ok = block(text(TRIGGERS), "te_pa_cn_site_ok")
+        self.assertIn("te_pa_cn_free_slot = yes", site_ok)
+        # the legal basis is the search's own test (te_pa_cn_site_weigh), read once a candidate passes this
+        self.assertNotIn("basis", site_ok.split("\n", 1)[1])
         free = block(text(TRIGGERS), "te_pa_cn_free_slot")
         self.assertIn("NOT = { has_variable = te_pa_c1_str }", free)
         self.assertIn("NOT = { has_variable = te_pa_c2_str }", free)
@@ -456,9 +463,10 @@ class ExpelTest(unittest.TestCase):
 
 class LedgerAndChecksTest(unittest.TestCase):
     def test_the_codes_sit_in_task_9s_block(self):
+        # Task 9's block, and the second pass's Concessions track's (160-179: a legal basis lost and regained)
         codes = {int(c) for c in re.findall(r"VERB = (\d+)", text(EFFECTS))}
         self.assertTrue(codes)
-        self.assertTrue(all(120 <= c <= 139 for c in codes), sorted(codes))
+        self.assertTrue(all(120 <= c <= 139 or 160 <= c <= 179 for c in codes), sorted(codes))
 
     def test_every_self_check_has_its_row(self):
         names = set(re.findall(r"TE_SELF_CHECK (?:OK|BROKEN) (\w+)", text(EFFECTS)))

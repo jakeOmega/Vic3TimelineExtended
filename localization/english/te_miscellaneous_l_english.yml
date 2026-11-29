@@ -11384,6 +11384,8 @@
  te_pa_ledger_verb_158:0 "is not alone: a foreign government's agents are interfering in the elections here too"
  te_pa_ledger_verb_159:0 "is the subject of the government's inquiry into foreign money at [ScriptContainer.MakeScope.Var('te_pa_l_target').GetState.GetName]"
  te_pa_ledger_verb_16:0 "is now $te_pa_posture_restrained$ by the state"
+ te_pa_ledger_verb_160:0 "loses the legal basis for its concession in [ScriptContainer.MakeScope.Var('te_pa_l_target').GetState.GetName]"
+ te_pa_ledger_verb_161:0 "regains a legal basis for its concession in [ScriptContainer.MakeScope.Var('te_pa_l_target').GetState.GetName]"
  te_pa_ledger_verb_17:0 "no longer presses for anything"
  te_pa_ledger_verb_18:0 "sees its petition to sue a cartel lapse: the cartel's firm is dissolved"
  te_pa_ledger_verb_19:0 "sees its petition lapse unanswered after an update to the game, and may ask again"

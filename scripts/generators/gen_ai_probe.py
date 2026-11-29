@@ -546,6 +546,10 @@ PA_LEDGER = {
     157: ("outcome", "wins its case: its defiance stands"),
     158: ("routine", "is matched by a foreign government's election interference (the host's line)"),
     159: ("state", "is the subject of the host's inquiry into foreign money"),
+    # The second pass's Concessions track (te_pa_abroad_effects.txt; 160-179). A line written to both ledgers counts in
+    # each.
+    160: ("outcome", "loses the legal basis for its concession"),
+    161: ("outcome", "regains a legal basis for its concession"),
 }
 # The counters Z2 prints (te_aip_n_pa_<name>), flows since the country's last report: one a tier, the lines of a code
 # PA_LEDGER lacks, and the secret lines (KNOWN 0) among all of them.

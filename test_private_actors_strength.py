@@ -216,8 +216,13 @@ class HoldingsTest(unittest.TestCase):
         # Kept as they were: rivalry, Trouble and its wear, Involvement.
         for kept in ("te_pa_cn_rivalry", "te_pa_cn_trouble_value", "te_pa_cn_str_after_wear", "te_pa_cn_involve"):
             self.assertIn(kept, slot)
-        # Its legal-basis ceiling term is 0 here (the Concessions track sets it).
-        self.assertEqual(parse("common/script_values/te_pa_abroad_values.txt")["te_pa_ceiling_cn_legal"][1], "0")
+        # Its legal-basis ceiling term is the basis read this quarter (the Concessions track's C1; its figures are
+        # test_private_actors_basis.py's), and the basis is read before the step.
+        abroad = parse("common/script_values/te_pa_abroad_values.txt")
+        self.assertNotIn("te_pa_ceiling_cn_legal", abroad)
+        self.assertIn("add = te_pa_cn_legal_value",
+                      block(read("common/script_values/te_pa_abroad_values.txt"), "te_pa_cn_ceiling_value"))
+        self.assertLess(slot.index("te_pa_cn_basis_read = { N = $N$ }"), slot.index("te_pa_cn_strength_step = { N = $N$ }"))
 
     def test_the_step_writes_the_four_figures(self):
         step = block(read(STRENGTH_EFFECTS), "te_pa_strength_step")

@@ -23,6 +23,10 @@
 #   te_pa_c<N>_rival      quarters a rivalry it is winning has run    te_pa_c<N>_nat  nationalization's trouble until
 #   te_pa_c<N>_unpaid     1: retrenchment stopped paying for it (Task 8's hook)
 #   te_pa_c<N>_expel      1: its host has declared its expulsion
+#   te_pa_c<N>_basis      the legal basis its home holds there (second pass § 6.5, the Concessions track): the code of
+#                         te_pa_cn_basis_code, 0 none to 6 the frontier (te_pa_abroad_triggers.txt lists them); written
+#                         when it opens and read again every quarter before its strength step (te_pa_cn_basis_read);
+#                         unset on a slot made by the first version until its first quarter
 # On the state, for the state pulse: te_pa_st_cn_mult1, _mult2 (each slot's modifier multiplier). The global list
 # te_pa_concession_states indexes every state with a slot (rebuilt from the states when missing: te_pa_cn_index_check;
 # cleared by the teardown). A quarter loads a slot into the state's work variables (te_pa_cn_w_*, te_pa_cn_load) and
@@ -48,7 +52,8 @@
 #   129 its armed men cause an incident in <state>         130 faces expulsion from <state>
 #   131 is expelled from <state>                           132 is no longer to be expelled from <state>
 #   133 loses its concession in <state> to nationalization 134 has its concession in <state> troubled by it
-# 122 and 135-139 are free.
+# 122 and 135-139 are free. The second pass's Concessions track (160-179; C1's two, each in both ledgers as 120 is):
+#   160 loses the legal basis for its concession in <state>  161 regains a legal basis for its concession in <state>
 
 # ---------------------------------------------------------------------------
 # The turn: opening a concession (§ 7.1), te_pa_act's opportunistic check
@@ -82,9 +87,10 @@ te_pa_do_open_concession = {
 }
 
 # Company scope (scope:te_pa_home, scope:te_pa_cn_firm), from the generated search with its type's building types.
-# Every candidate the bounded walk reaches is priced (te_pa_cn_site_try); the cheapest is scope:te_pa_cn_pick. The walk:
-# the strategic regions where the home holds an interest marker, and the states bordering the home, a few hundred
-# states at most for a great power, once a year for a firm with room, funds and the goal.
+# Every candidate the bounded walk reaches is weighed (te_pa_cn_site_weigh: a legal basis there, a host not closed) and
+# priced (te_pa_cn_site_try); the cheapest is scope:te_pa_cn_pick. The walk: the strategic regions where the home holds
+# an interest marker, and the states bordering the home, a few hundred states at most for a great power, once a year
+# for a firm with room, funds and the goal.
 te_pa_cn_search_sites = {
 	scope:te_pa_home = {
 		every_scope_held_interest_marker = {
@@ -94,7 +100,7 @@ te_pa_cn_search_sites = {
 						te_pa_cn_site_ok = yes
 						te_pa_cn_site_has = { MAIN = $MAIN$ IN = $IN$ }
 					}
-					te_pa_cn_site_try = yes
+					te_pa_cn_site_weigh = yes
 				}
 			}
 		}
@@ -103,9 +109,25 @@ te_pa_cn_search_sites = {
 				te_pa_cn_site_ok = yes
 				te_pa_cn_site_has = { MAIN = $MAIN$ IN = $IN$ }
 			}
-			te_pa_cn_site_try = yes
+			te_pa_cn_site_weigh = yes
 		}
 	}
+}
+
+# State scope, a candidate the walk's limit passed (scope:te_pa_home, scope:te_pa_cn_firm). Second pass § 6.5: a firm
+# opens only where its home holds a legal basis (te_pa_cn_basis_write), and never in a host closed to it, whatever the
+# basis (te_pa_cn_host_closed: the opening of a new concession under any basis). The basis is the state's for this
+# candidate alone, removed here.
+te_pa_cn_site_weigh = {
+	te_pa_cn_basis_write = yes
+	if = {
+		limit = {
+			var:te_pa_cn_basis_now > 0
+			owner = { NOT = { te_pa_cn_host_closed = { HOME = scope:te_pa_home } } }
+		}
+		te_pa_cn_site_try = yes
+	}
+	remove_variable = te_pa_cn_basis_now
 }
 
 # State scope, a candidate. It becomes the pick when it is cheaper than the best so far (te_pa_cn_best on the firm).
@@ -127,6 +149,8 @@ te_pa_cn_open = {
 	te_pa_cn_index_check = yes
 	save_scope_as = te_pa_cn_state
 	owner = { save_scope_as = te_pa_cn_host }
+	# Second pass § 6.5: the basis it opens under, for its slot (te_pa_cn_write_new); each quarter reads it again.
+	te_pa_cn_basis_write = yes
 	if = {
 		limit = { NOT = { has_variable = te_pa_c1_str } }
 		te_pa_cn_write_new = { N = 1 }
@@ -138,6 +162,7 @@ te_pa_cn_open = {
 		set_variable = { name = te_pa_cn_log_size value = scope:te_pa_cn_firm.var:te_pa_cn_open_paid }
 		te_pa_cn_log_both = { N = 2 VERB = 120 KNOWN = 1 }
 	}
+	remove_variable = te_pa_cn_basis_now
 	if = {
 		limit = { NOT = { is_target_in_global_variable_list = { name = te_pa_concession_states target = this } } }
 		add_to_global_variable_list = { name = te_pa_concession_states target = this }
@@ -171,8 +196,9 @@ te_pa_cn_open = {
 }
 
 # State scope. Slot N's record, new (§ 7.1: strength from te_pa_cn_start; its home its protector; Standing with the host
-# from 50; what it cost counts as spent on it, for a rivalry), from a clean slot: no mark of an earlier concession
-# there (a bribe's or hired men's month, an expulsion, a pledge) carries over. Probe 3's check arms on the first.
+# from 50; what it cost counts as spent on it, for a rivalry; second pass § 6.5: the legal basis te_pa_cn_open read
+# there), from a clean slot: no mark of an earlier concession there (a bribe's or hired men's month, an expulsion, a
+# pledge) carries over. Probe 3's check arms on the first.
 te_pa_cn_write_new = {
 	te_pa_cn_slot_drop = { N = $N$ }
 	set_variable = { name = te_pa_c$N$_firm value = scope:te_pa_cn_firm }
@@ -190,6 +216,10 @@ te_pa_cn_write_new = {
 	set_variable = { name = te_pa_c$N$_inv value = 0 }
 	set_variable = { name = te_pa_c$N$_spent value = scope:te_pa_cn_firm.var:te_pa_cn_open_paid }
 	set_variable = { name = te_pa_c$N$_q value = te_history_month_index }
+	if = {
+		limit = { has_variable = te_pa_cn_basis_now }
+		set_variable = { name = te_pa_c$N$_basis value = var:te_pa_cn_basis_now }
+	}
 	te_pa_debug_shc_arm = { N = $N$ }
 }
 
@@ -576,7 +606,8 @@ te_pa_cn_index_check = {
 
 # State scope, slot N of scope:te_pa_cn_firm (M the other slot), scope:te_pa_home its home. The concession's quarter:
 #   - it ends when its state is no longer another country's (the home took it, or it has no owner);
-#   - its record kept current (a revolution's winner continues the firm's home), its kind read from its host;
+#   - its record kept current (a revolution's winner continues the firm's home), its kind read from its host, and its
+#     legal basis read again (second pass § 6.5, te_pa_cn_basis_read: never the opening's or last quarter's trusted);
 #   - the strength step (second pass § 6.3, te_pa_cn_strength_step): its ceiling, upkeep through te_pa_spend_funds
 #     (unpaid, it decays), a wear above its ceiling, and its points bought from what is left of its firm's quarter's
 #     budget (cheaper under investment rights, § 7.6);
@@ -622,6 +653,8 @@ te_pa_cn_slot_quarter = {
 			limit = { scope:te_pa_cn_firm = { te_pa_retrenching = no } }
 			te_pa_drop = { VAR = te_pa_cn_w_unpaid }
 		}
+		# Second pass § 6.5: its legal basis this quarter, which its ceiling (and the Concessions track's later steps) read.
+		te_pa_cn_basis_read = { N = $N$ }
 		# Second pass § 6.3: its ceiling, upkeep, wear above the ceiling and points (te_pa_strength_effects.txt).
 		te_pa_cn_strength_step = { N = $N$ }
 		te_pa_cn_rivalry = { N = $N$ M = $M$ }
@@ -671,6 +704,8 @@ te_pa_cn_load = {
 	te_pa_cn_w_copy = { FROM = te_pa_c$N$_cm_x TO = te_pa_cn_w_cm_x }
 	te_pa_cn_w_copy = { FROM = te_pa_c$N$_flag TO = te_pa_cn_w_flag }
 	te_pa_cn_w_copy = { FROM = te_pa_c$N$_protector TO = te_pa_cn_w_prot }
+	# The Concessions track (second pass § 6.5).
+	te_pa_cn_w_copy = { FROM = te_pa_c$N$_basis TO = te_pa_cn_w_basis }
 }
 
 te_pa_cn_save = {
@@ -682,6 +717,7 @@ te_pa_cn_save = {
 	te_pa_cn_w_copy = { FROM = te_pa_cn_w_kind TO = te_pa_c$N$_kind }
 	te_pa_cn_w_copy = { FROM = te_pa_cn_w_unpaid TO = te_pa_c$N$_unpaid }
 	te_pa_cn_w_copy = { FROM = te_pa_cn_w_rival TO = te_pa_c$N$_rival }
+	te_pa_cn_w_copy = { FROM = te_pa_cn_w_basis TO = te_pa_c$N$_basis }
 }
 
 te_pa_cn_unload = {
@@ -702,6 +738,7 @@ te_pa_cn_unload = {
 	te_pa_drop = { VAR = te_pa_cn_w_cm_x }
 	te_pa_drop = { VAR = te_pa_cn_w_flag }
 	te_pa_drop = { VAR = te_pa_cn_w_prot }
+	te_pa_drop = { VAR = te_pa_cn_w_basis }
 }
 
 te_pa_cn_w_copy = {
@@ -712,6 +749,60 @@ te_pa_cn_w_copy = {
 	else = {
 		te_pa_drop = { VAR = $TO$ }
 	}
+}
+
+# ---------------------------------------------------------------------------
+# The legal basis (second pass § 6.5, "Where one may open"; the Concessions track, Task C1)
+# ---------------------------------------------------------------------------
+
+# State scope (scope:te_pa_home and scope:te_pa_cn_firm saved by the caller). The code of the legal basis the firm's
+# home holds in this state (te_pa_cn_basis_code, 0-6) into te_pa_cn_basis_now, for the caller to read and remove: this
+# state saved as scope:te_pa_cn_bstate and its owner as scope:te_pa_cn_bhost, the scopes the six bases read. The one
+# place the code is evaluated. A state with no owner has no basis.
+te_pa_cn_basis_write = {
+	save_scope_as = te_pa_cn_bstate
+	clear_saved_scope = te_pa_cn_bhost
+	owner ?= { save_scope_as = te_pa_cn_bhost }
+	set_variable = { name = te_pa_cn_basis_now value = 0 }
+	if = {
+		limit = { exists = scope:te_pa_cn_bhost }
+		set_variable = { name = te_pa_cn_basis_now value = te_pa_cn_basis_code }
+	}
+}
+
+# State scope, slot N loaded (te_pa_cn_slot_quarter: scope:te_pa_cn_firm, scope:te_pa_home, scope:te_pa_cn_state). Its
+# basis this quarter, onto the work variable te_pa_cn_w_basis (saved to te_pa_c<N>_basis with the slot). A change is
+# a line in both ledgers, as its opening's line 120 is (plan P6): 160 when it has none now but had one, or had none
+# recorded (a slot the first version made gets its one line at its first quarter); 161 when it had none and has one
+# now. A change from one basis to another writes nothing. On a loss its home's player is told (P5), unless the slot is
+# kept quietly (its home believes it closed).
+te_pa_cn_basis_read = {
+	te_pa_cn_basis_write = yes
+	if = {
+		limit = {
+			var:te_pa_cn_basis_now <= 0
+			NOT = { var:te_pa_cn_w_basis ?= 0 }
+		}
+		te_pa_cn_log_both = { N = $N$ VERB = 160 KNOWN = 1 }
+		if = {
+			limit = {
+				NOT = { te_pa_cn_is_quiet = { N = $N$ } }
+				scope:te_pa_home = { is_ai = no }
+			}
+			scope:te_pa_cn_firm = { save_scope_as = te_pa_note_firm }
+			save_scope_as = te_pa_note_state
+			scope:te_pa_home = { post_notification = te_pa_cn_basis_lost }
+		}
+	}
+	else_if = {
+		limit = {
+			var:te_pa_cn_basis_now > 0
+			var:te_pa_cn_w_basis ?= 0
+		}
+		te_pa_cn_log_both = { N = $N$ VERB = 161 KNOWN = 1 }
+	}
+	set_variable = { name = te_pa_cn_w_basis value = var:te_pa_cn_basis_now }
+	remove_variable = te_pa_cn_basis_now
 }
 
 # State scope, the slot loaded (scope:te_pa_cn_firm, scope:te_pa_cn_state). Its firm's tallies for the quarter. A slot
@@ -1217,6 +1308,8 @@ te_pa_cn_slot_drop = {
 	te_pa_drop = { VAR = te_pa_c$N$_cm_x }
 	te_pa_drop = { VAR = te_pa_c$N$_cm_ig }
 	te_pa_drop = { VAR = te_pa_c$N$_inq }
+	# The Concessions track's (second pass § 6.5)
+	te_pa_drop = { VAR = te_pa_c$N$_basis }
 	te_pa_drop = { VAR = te_pa_st_cn_mult$N$ }
 }
 
