@@ -56,6 +56,16 @@ te_pa_cn_has_basis = {
 	var:te_pa_c$N$_basis > 0
 }
 
+# Slot N draws investment to its state (second pass § 6.5, "What the host gets"; the Concessions track's C4): it stands,
+# on a legal basis (plan P8: what the basis licensed goes with it), and is not kept quietly (its modifier names the
+# firm on the host's state). The saved basis, so read outside the slot's quarter: the state pulse's multiplier
+# (te_pa_cn_mult_write), the concession_draw self-check, the state card's figure (te_pa_k_cn_line).
+te_pa_cn_draws = {
+	has_variable = te_pa_c$N$_str
+	te_pa_cn_has_basis = { N = $N$ }
+	NOT = { te_pa_cn_is_quiet = { N = $N$ } }
+}
+
 # A slot is free (§ 7.1: at most two concessions a state).
 te_pa_cn_free_slot = {
 	OR = {

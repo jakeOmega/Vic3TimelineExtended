@@ -255,15 +255,18 @@ class ModifierTest(unittest.TestCase):
         cls.modifiers = parse(gen.STATIC_MODIFIERS_OUT)
         cls.generated = parse(gen.EFFECTS_OUT)
         cls.effects = te_pa("common/scripted_effects")
-        cls.sectors = gen.build_plan(gen.load_state()).sectors
+        cls.plan = gen.build_plan(gen.load_state())
+        cls.sectors = cls.plan.sectors
 
     def test_every_type_has_its_pair(self):
-        tp = gen.cfg.NUMBERS["concession_throughput"]
+        # the Concessions track's C4: the draw of investment, one construction efficiency line a draw group
+        # (test_private_actors_draw.py), in place of the throughput of the type's building types
+        draw = gen.cfg.NUMBERS["concession_draw"]
         for s in self.sectors:
             with self.subTest(company=s.company):
                 fields = {k: v for k, v in items(self.modifiers[gen.CONCESSION_PREFIX + s.company][1]) if k != "icon"}
-                self.assertEqual(set(fields), {f"{b}_throughput_add" for b in s.buildings})
-                self.assertTrue(all(float(v) == tp for v in fields.values()))
+                self.assertEqual(set(fields), {gen.DRAW_TYPE.format(g) for g in self.plan.draw_groups(s)})
+                self.assertTrue(all(float(v) == draw for v in fields.values()))
                 post = {k: v for k, v in items(self.modifiers[gen.POST_PREFIX + s.company][1]) if k != "icon"}
                 self.assertEqual(post, {"state_colony_growth_speed_mult": str(gen.cfg.NUMBERS["post_colony_growth"])})
 
@@ -477,9 +480,9 @@ class LedgerAndChecksTest(unittest.TestCase):
     def test_every_self_check_has_its_row(self):
         names = set(re.findall(r"TE_SELF_CHECK (?:OK|BROKEN) (\w+)", text(EFFECTS)))
         self.assertEqual(names, {"state_holds_company", "state_holds_company_gone", "involvement_added",
-                                 "cn_privilege_cost"})
+                                 "cn_privilege_cost", "concession_draw"})
         rows = text(PLAYTEST)
-        for name in ("state_holds_company", "involvement_added", "cn_privilege_cost"):
+        for name in ("state_holds_company", "involvement_added", "cn_privilege_cost", "concession_draw"):
             self.assertRegex(rows, r"\| `" + name + r"`")
 
 
@@ -611,8 +614,10 @@ class ReviewDTest(unittest.TestCase):
         self.assertIn("NOT = { te_pa_cn_is_quiet = { N = $N$ } }",
                       block(text("common/scripted_triggers/te_journal_map_triggers.txt"), "te_jmap_pa_ours_slot"))
         self.assertIn("NOT = { te_pa_cn_is_quiet = { N = $N$ } }", block(self.fx, "te_pa_cn_involve"))
-        # the state modifier names the company: a quiet slot's multiplier is 0, so the apply removes it
-        self.assertIn("NOT = { te_pa_cn_is_quiet = { N = $N$ } }", block(self.fx, "te_pa_cn_mult_write"))
+        # the state modifier names the company: a quiet slot's multiplier is 0, so the apply removes it (the
+        # Concessions track's C4: the test is te_pa_cn_draws, which a basis needs too)
+        self.assertIn("te_pa_cn_draws = { N = $N$ }", block(self.fx, "te_pa_cn_mult_write"))
+        self.assertIn("NOT = { te_pa_cn_is_quiet = { N = $N$ } }", block(self.tr, "te_pa_cn_draws"))
         self.assertIn("te_pa_cn_involve = { N = $N$ }", block(self.fx, "te_pa_cn_slot_quarter"))
         self.assertIn("NOT = { te_pa_cn_is_quiet = { N = $N$ } }", block(self.tr, "te_pa_ab_out_of"))
 

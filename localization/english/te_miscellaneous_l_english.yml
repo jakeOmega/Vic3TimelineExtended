@@ -11127,7 +11127,7 @@
  te_pa_cn_host_privileges_desc:0 "We pay the foreign firms that hold concessions in our states for the exemptions and exclusive rights we grant them. A stronger concession costs us more, and one whose country's investors own property in its state costs up to twice as much."
  te_pa_cn_nationalize_close_tt:0 "Every foreign firm's concession in our states ends."
  te_pa_cn_nationalize_trouble_tt:0 "Foreign firms' concessions in our states face more Trouble for #v [GetPlayer.MakeScope.ScriptValue('te_pa_cn_nat_years')|0]#! years."
- te_pa_concession_desc:0 "A foreign firm works these buildings under a concession, and their output rises with its strength."
+ te_pa_concession_desc:0 "A foreign firm holds a concession in this state, which makes it a better place to build the kinds of buildings the firm runs: they go up faster here, the more so the stronger the concession."
  te_pa_cond_failing:0 "Failing"
  te_pa_cond_prospering:0 "Prospering"
  te_pa_cond_steady:0 "Steady"

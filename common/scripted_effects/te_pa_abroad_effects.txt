@@ -2,8 +2,9 @@
 # 7.6, 12.2, 13, 14, probes 1 and 3; plan Task 9). A firm seeking Cheaper Inputs or Dominance opens a concession in
 # another country's state, routine and needing nothing of its government; the concession grows, is paid privilege by
 # its host or, on the frontier, frontier trade (the second pass's Concessions track, C3: te_pa_cn_pay, and the host's
-# Concession Privileges, te_pa_cn_host_refresh), raises its building types' output in a weaker country or speeds its
-# home's colony on the frontier, and builds its home's Involvement in the region; two of different homes in one state
+# Concession Privileges, te_pa_cn_host_refresh), draws investment to its state while it stands on a legal basis (C4:
+# the construction efficiency of its firm type's building groups there) or speeds its home's colony on the frontier,
+# and builds its home's Involvement in the region; two of different homes in one state
 # or state region are rivals; Trouble rises and the firm answers it (bribes, hired force) under Security of Its Assets
 # Abroad; the host may move to expel it. Numbers
 # in te_pa_abroad_values.txt, triggers in te_pa_abroad_triggers.txt, the end event in events/te_pa_abroad_events.txt;
@@ -35,10 +36,11 @@
 #   te_pa_c<N>_pw         its privilege a week (C3: te_pa_cn_priv_week_value), what its host pays and its firm is paid
 #                         thirteen weeks of at its quarter; 0 without a basis, on the frontier or under a flag
 #   te_pa_c<N>_tw         its frontier trade a week (C3: te_pa_cn_trade_week_value), a trading post's new money
-# On the state, for the state pulse: te_pa_st_cn_mult1, _mult2 (each slot's modifier multiplier). The global list
-# te_pa_concession_states indexes every state with a slot (rebuilt from the states when missing: te_pa_cn_index_check;
-# cleared by the teardown). A quarter loads a slot into the state's work variables (te_pa_cn_w_*, te_pa_cn_load) and
-# saves it back (te_pa_cn_save), so one set of values serves both slots.
+# On the state, for the state pulse: te_pa_st_cn_mult1, _mult2 (each slot's modifier multiplier: its draw, C4). The
+# global list te_pa_concession_states indexes every state with a slot (rebuilt from the states when missing:
+# te_pa_cn_index_check; cleared by the teardown). A quarter loads a slot into the state's work variables (te_pa_cn_w_*,
+# te_pa_cn_load) and saves it back (te_pa_cn_save), so one set of values serves both slots. The state card stages
+# te_pa_cn_w_draws (1: the slot draws, te_pa_cn_draws) with the slot loaded; te_pa_cn_unload drops it.
 # On the home country's colony state in a frontier concession's state region: te_pa_st_post_type, _str, _q (its
 # trading post); the global list te_pa_post_states indexes them.
 # On the firm (company variables, written by its quarter; unset while it holds none): te_pa_cn_n (its concessions),
@@ -842,6 +844,8 @@ te_pa_cn_unload = {
 	te_pa_drop = { VAR = te_pa_cn_w_came }
 	te_pa_drop = { VAR = te_pa_cn_w_pw }
 	te_pa_drop = { VAR = te_pa_cn_w_tw }
+	# The Concessions track's C4: the state card's staged test (te_pa_k_cn_line).
+	te_pa_drop = { VAR = te_pa_cn_w_draws }
 }
 
 te_pa_cn_w_copy = {
@@ -1386,10 +1390,13 @@ te_pa_cn_rival_win = {
 # ---------------------------------------------------------------------------
 
 # State scope, ROOT the state (which the modifiers' multipliers resolve against), with the rule on. A slot its firm
-# hasn't written for te_pa_cn_stale_months decays by itself; each slot's multiplier (its strength over 100 in a weaker
-# country, none on the frontier); one type's two slots share one modifier at the sum (slot 2 folded into slot 1, slot 2
-# applied first, so a same-named add never stacks); a slot at 0 is cleared, and a state with none leaves the index.
+# hasn't written for te_pa_cn_stale_months decays by itself; each slot's multiplier (its draw: its strength over 100 in
+# another country while it stands on a legal basis, none on the frontier); one type's two slots share one modifier at
+# the sum (slot 2 folded into slot 1, slot 2 applied first, so a same-named add never stacks); a slot at 0 is cleared,
+# and a state with none leaves the index. The concession_draw self-check reads first, before this month's writes move
+# the sums, and arms before the writes, while the sums still hold last month's.
 te_pa_cn_state_monthly = {
+	te_pa_cn_draw_debug_read = yes
 	if = {
 		limit = {
 			OR = {
@@ -1399,6 +1406,8 @@ te_pa_cn_state_monthly = {
 		}
 		te_pa_cn_stale = { N = 1 }
 		te_pa_cn_stale = { N = 2 }
+		te_pa_cn_draw_debug_arm = { N = 1 M = 2 }
+		te_pa_cn_draw_debug_arm = { N = 2 M = 1 }
 		te_pa_cn_mult_write = { N = 1 }
 		te_pa_cn_mult_write = { N = 2 }
 		if = {
@@ -1464,16 +1473,15 @@ te_pa_cn_stale = {
 	}
 }
 
-# State scope. Slot N's multiplier for its modifier (te_pa_cn_mult_value with the slot loaded), 0 for an empty slot
-# and for one kept quietly (te_pa_cn_is_quiet): the modifier carries the company's name, which the home could read on
-# the host's state, so a quiet concession works the state unseen and its firm keeps only its half yield.
+# State scope, outside the slot's quarter. Slot N's multiplier for its modifier (te_pa_cn_mult_value with the slot
+# loaded), its draw of investment (the Concessions track's C4), only while it draws (te_pa_cn_draws): 0 for an empty
+# slot, for one with no legal basis (plan P8; a first-version slot reads as without one until its first quarter) and for
+# one kept quietly (the modifier carries the company's name, which the home could read on the host's state, so a quiet
+# concession works the state unseen and draws nothing).
 te_pa_cn_mult_write = {
 	set_variable = { name = te_pa_st_cn_mult$N$ value = 0 }
 	if = {
-		limit = {
-			has_variable = te_pa_c$N$_str
-			NOT = { te_pa_cn_is_quiet = { N = $N$ } }
-		}
+		limit = { te_pa_cn_draws = { N = $N$ } }
 		te_pa_cn_load = { N = $N$ }
 		set_variable = { name = te_pa_st_cn_mult$N$ value = te_pa_cn_mult_value }
 		te_pa_cn_unload = yes
@@ -2549,4 +2557,135 @@ te_pa_cn_priv_debug_disarm = {
 	if = { limit = { has_global_variable = te_pa_sc_cnp_month } remove_global_variable = te_pa_sc_cnp_month }
 	if = { limit = { has_global_variable = te_pa_sc_cnp_want } remove_global_variable = te_pa_sc_cnp_want }
 	if = { limit = { has_global_variable = te_pa_sc_cnp_before } remove_global_variable = te_pa_sc_cnp_before }
+}
+
+# concession_draw (plan facts 2 and 8; the Concessions track, C4): does a state modifier's
+# building_group_<group>_construction_efficiency_add, applied at a multiplier held in a state variable, reach the state's
+# sum of that field, and does modifier: read it there? And what do the state's levels in the group do in the year
+# after (fact 2's second half, data for the owner: whether the engine's investment then chooses the state more often)?
+# Armed once a game in the state pulse (te_pa_cn_state_monthly), after the stale decay and before the writes, at the
+# first slot that draws (te_pa_cn_draws) whose modifier was not on last month (te_pa_st_cn_mult<N> unset or 0: a new
+# concession, a basis regained, a quiet one exposed), so the sum read before holds none of its draw; in a state with no
+# other concession, so no other draw moves the sums and no slot folds into this one; of a type with a draw group, at a
+# multiplier of te_pa_sc_cnd_min_mult or more (a new concession's strength 10). Stored: the state, the slot, the type
+# (te_pa_sc_cnd_type, which the generated reads take), the month, the draw it asks (want), the sum before
+# (te_pa_gen_cn_draw_read: the type's first draw group) and the state's levels in that group (te_pa_gen_cn_draw_levels).
+te_pa_cn_draw_debug_arm = {
+	if = {
+		limit = {
+			NOT = { has_global_variable = te_pa_sc_cnd_done }
+			NOT = { has_global_variable = te_pa_sc_cnd_armed }
+			te_pa_gen_concession_draw > 0
+			te_pa_cn_draws = { N = $N$ }
+			has_variable = te_pa_c$N$_type
+			NOT = { has_variable = te_pa_c$M$_str }
+			trigger_if = { limit = { has_variable = te_pa_st_cn_mult$N$ } NOT = { var:te_pa_st_cn_mult$N$ > 0 } }
+		}
+		set_global_variable = { name = te_pa_sc_cnd_type value = var:te_pa_c$N$_type }
+		te_pa_cn_load = { N = $N$ }
+		if = {
+			limit = {
+				NOT = { te_pa_gen_cn_drawless = yes }
+				te_pa_cn_mult_value >= te_pa_sc_cnd_min_mult
+			}
+			set_global_variable = { name = te_pa_sc_cnd_armed value = 1 }
+			set_global_variable = { name = te_pa_sc_cnd_state value = this }
+			set_global_variable = { name = te_pa_sc_cnd_n value = $N$ }
+			set_global_variable = { name = te_pa_sc_cnd_month value = te_history_month_index }
+			set_global_variable = { name = te_pa_sc_cnd_want value = te_pa_sc_cnd_want_value }
+			set_global_variable = { name = te_pa_sc_cnd_before value = te_pa_gen_cn_draw_read }
+			set_global_variable = { name = te_pa_sc_cnd_lv0 value = te_pa_gen_cn_draw_levels }
+		}
+		else = {
+			remove_global_variable = te_pa_sc_cnd_type
+		}
+		te_pa_cn_unload = yes
+	}
+}
+
+# State scope, the start of the state pulse, before this month's writes: the sums still hold what last month applied.
+# The armed state a month or more on: the slot's multiplier last applied (te_pa_sc_cnd_m1, its te_pa_st_cn_mult<N>), the
+# draw that asked of the sum (want1; a quarter between may have moved it from want) and the sum now (after). OK when
+# after is at least before plus 99% of want1. A slot that stopped drawing before the read (closed, its basis lost, kept
+# quietly, weaker than te_pa_sc_cnd_min_mult) disarms the check for the next. Twelve months after arming, a TE_PA_INFO
+# line gives the state's levels in the group again, whoever built them, and the check is put away for the game.
+te_pa_cn_draw_debug_read = {
+	if = {
+		limit = {
+			has_global_variable = te_pa_sc_cnd_armed
+			global_var:te_pa_sc_cnd_state ?= this
+			te_pa_sc_cnd_age >= 1
+		}
+		if = {
+			limit = { NOT = { has_global_variable = te_pa_sc_cnd_done } }
+			set_global_variable = { name = te_pa_sc_cnd_m1 value = 0 }
+			if = {
+				limit = {
+					global_var:te_pa_sc_cnd_n ?= 1
+					has_variable = te_pa_st_cn_mult1
+				}
+				set_global_variable = { name = te_pa_sc_cnd_m1 value = var:te_pa_st_cn_mult1 }
+			}
+			else_if = {
+				limit = {
+					global_var:te_pa_sc_cnd_n ?= 2
+					has_variable = te_pa_st_cn_mult2
+				}
+				set_global_variable = { name = te_pa_sc_cnd_m1 value = var:te_pa_st_cn_mult2 }
+			}
+			if = {
+				limit = { global_var:te_pa_sc_cnd_m1 < te_pa_sc_cnd_min_mult }
+				te_pa_cn_draw_debug_disarm = yes
+			}
+			else = {
+				set_global_variable = { name = te_pa_sc_cnd_done value = 1 }
+				set_global_variable = { name = te_pa_sc_cnd_want1 value = te_pa_sc_cnd_want1_value }
+				set_global_variable = { name = te_pa_sc_cnd_after value = te_pa_gen_cn_draw_read }
+				if = {
+					limit = { global_var:te_pa_sc_cnd_after >= te_pa_sc_cnd_line }
+					debug_log = "TE_SELF_CHECK OK concession_draw want=[GetGlobalVariable('te_pa_sc_cnd_want1').GetValue|3] armed_want=[GetGlobalVariable('te_pa_sc_cnd_want').GetValue|3] before=[GetGlobalVariable('te_pa_sc_cnd_before').GetValue|3] after=[GetGlobalVariable('te_pa_sc_cnd_after').GetValue|3] mult=[GetGlobalVariable('te_pa_sc_cnd_m1').GetValue|2] type=[GetGlobalVariable('te_pa_sc_cnd_type').GetValue|0] levels=[GetGlobalVariable('te_pa_sc_cnd_lv0').GetValue|0] state=[THIS.GetState.GetNameNoFormatting] owner=[THIS.GetState.GetOwner.GetTagName] (a state modifier's building group construction efficiency at the multiplier var:te_pa_st_cn_mult<N> reaches the state's sum, and modifier: reads it in state scope; after-before equal to want says nothing else moved it; TE_PA_INFO concession_draw_levels follows a year after arming) date=[TimeKeeper.GetCurrentDate.GetString]"
+				}
+				else = {
+					debug_log = "TE_SELF_CHECK BROKEN concession_draw want=[GetGlobalVariable('te_pa_sc_cnd_want1').GetValue|3] armed_want=[GetGlobalVariable('te_pa_sc_cnd_want').GetValue|3] before=[GetGlobalVariable('te_pa_sc_cnd_before').GetValue|3] after=[GetGlobalVariable('te_pa_sc_cnd_after').GetValue|3] mult=[GetGlobalVariable('te_pa_sc_cnd_m1').GetValue|2] type=[GetGlobalVariable('te_pa_sc_cnd_type').GetValue|0] levels=[GetGlobalVariable('te_pa_sc_cnd_lv0').GetValue|0] state=[THIS.GetState.GetNameNoFormatting] owner=[THIS.GetState.GetOwner.GetTagName] (after-before below want: the multiplier didn't resolve against the state, a state modifier's building group field doesn't reach the state's sum, or modifier: doesn't read it in state scope; the state's Modifiers tooltip and its buildings' construction speed say which; another source of that group's construction efficiency falling the same month moves the sum too. Fallback: no draw, concession_draw 0 in private_actors_config.py, which writes the concession modifiers with no line and hides the card's figure) date=[TimeKeeper.GetCurrentDate.GetString]"
+				}
+			}
+		}
+		else_if = {
+			limit = { te_pa_sc_cnd_age >= te_pa_sc_cnd_info_months }
+			set_global_variable = { name = te_pa_sc_cnd_lv1 value = te_pa_gen_cn_draw_levels }
+			set_global_variable = { name = te_pa_sc_cnd_after value = te_pa_gen_cn_draw_read }
+			set_global_variable = { name = te_pa_sc_cnd_m1 value = 0 }
+			if = {
+				limit = {
+					global_var:te_pa_sc_cnd_n ?= 1
+					has_variable = te_pa_st_cn_mult1
+				}
+				set_global_variable = { name = te_pa_sc_cnd_m1 value = var:te_pa_st_cn_mult1 }
+			}
+			else_if = {
+				limit = {
+					global_var:te_pa_sc_cnd_n ?= 2
+					has_variable = te_pa_st_cn_mult2
+				}
+				set_global_variable = { name = te_pa_sc_cnd_m1 value = var:te_pa_st_cn_mult2 }
+			}
+			debug_log = "TE_PA_INFO concession_draw_levels levels=[GetGlobalVariable('te_pa_sc_cnd_lv0').GetValue|0]>[GetGlobalVariable('te_pa_sc_cnd_lv1').GetValue|0] mult_now=[GetGlobalVariable('te_pa_sc_cnd_m1').GetValue|2] sum_now=[GetGlobalVariable('te_pa_sc_cnd_after').GetValue|3] type=[GetGlobalVariable('te_pa_sc_cnd_type').GetValue|0] state=[THIS.GetState.GetNameNoFormatting] owner=[THIS.GetState.GetOwner.GetTagName] (the state's levels in the type's first draw group when the check armed and a year on, whoever built them: data for whether the draw brings investment, no verdict) date=[TimeKeeper.GetCurrentDate.GetString]"
+			te_pa_cn_draw_debug_disarm = yes
+		}
+	}
+}
+
+te_pa_cn_draw_debug_disarm = {
+	remove_global_variable = te_pa_sc_cnd_armed
+	if = { limit = { has_global_variable = te_pa_sc_cnd_state } remove_global_variable = te_pa_sc_cnd_state }
+	if = { limit = { has_global_variable = te_pa_sc_cnd_n } remove_global_variable = te_pa_sc_cnd_n }
+	if = { limit = { has_global_variable = te_pa_sc_cnd_type } remove_global_variable = te_pa_sc_cnd_type }
+	if = { limit = { has_global_variable = te_pa_sc_cnd_month } remove_global_variable = te_pa_sc_cnd_month }
+	if = { limit = { has_global_variable = te_pa_sc_cnd_want } remove_global_variable = te_pa_sc_cnd_want }
+	if = { limit = { has_global_variable = te_pa_sc_cnd_before } remove_global_variable = te_pa_sc_cnd_before }
+	if = { limit = { has_global_variable = te_pa_sc_cnd_lv0 } remove_global_variable = te_pa_sc_cnd_lv0 }
+	if = { limit = { has_global_variable = te_pa_sc_cnd_lv1 } remove_global_variable = te_pa_sc_cnd_lv1 }
+	if = { limit = { has_global_variable = te_pa_sc_cnd_m1 } remove_global_variable = te_pa_sc_cnd_m1 }
+	if = { limit = { has_global_variable = te_pa_sc_cnd_want1 } remove_global_variable = te_pa_sc_cnd_want1 }
+	if = { limit = { has_global_variable = te_pa_sc_cnd_after } remove_global_variable = te_pa_sc_cnd_after }
 }

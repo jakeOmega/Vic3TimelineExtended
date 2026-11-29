@@ -77068,8 +77068,9 @@ te_pa_gen_lift_remove_all = {
 # Concessions abroad (Task 9, spec § 7.1; te_pa_abroad_effects.txt calls these). A state holds at most two concessions,
 # slots 1 and 2, each with its firm type's number (te_pa_c<N>_type, te_pa_g_type). Scope: a state, from the state pulse
 # (te_pa_cn_state_monthly: ROOT is the state, which an add_modifier's multiplier resolves against). te_pa_gen_cn_apply
-# replaces slot N's concession modifier (te_pa_concession_<type>, "<company> Concession": the throughput of each of its
-# building types in the state) at te_pa_st_cn_mult<N>, while that is above 0; takes it off otherwise. The pulse runs
+# replaces slot N's concession modifier (te_pa_concession_<type>, "<company> Concession": the construction efficiency
+# of its type's building groups in the state, the draw of investment) at te_pa_st_cn_mult<N>, while that is above 0
+# (a slot under a legal basis and not kept quietly, te_pa_cn_mult_write); takes it off otherwise. The pulse runs
 # slot 2 before slot 1 and folds slot 2's multiplier into slot 1's when the two are one type, so a same-named add
 # never stacks. te_pa_gen_post_apply does the same for a trading post's colony growth on the home country's colony
 # state in the region (te_pa_post_<type>, "<company> Trading Post", te_pa_st_post_type at te_pa_st_post_mult).

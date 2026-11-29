@@ -60,7 +60,7 @@ FIGURES = {
     "te_pa_k_town_migration": ("te_pa_st_town_mult_value", "te_pa_gen_town_migration"),
     "te_pa_k_town_tp": ("te_pa_st_town_mult_value", "te_pa_gen_town_throughput"),
     "te_pa_k_lab_research": ("te_pa_k_lab_str", "te_pa_gen_research_lab_extra"),
-    "te_pa_k_cn_v1": ("te_pa_cn_mult_value", "te_pa_gen_concession_throughput"),
+    "te_pa_k_cn_v1": ("te_pa_cn_mult_value", "te_pa_gen_concession_draw"),
     "te_pa_k_post_v1": ("te_pa_cn_post_mult", "te_pa_gen_post_colony_growth"),
     "te_pa_k_lift_v1": ("te_pa_st_lift_on", "te_pa_gen_relief_lift"),
 }

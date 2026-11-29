@@ -330,6 +330,11 @@ te_pa_k_cn_line = {
 			var:te_pa_c$N$_home ?= { save_scope_as = te_pa_k_line_home }
 		}
 		te_pa_cn_load = { N = $N$ }
+		# The Concessions track's C4: its figure is the draw the state pulse applies, so only while the slot draws.
+		if = {
+			limit = { te_pa_cn_draws = { N = $N$ } }
+			set_variable = { name = te_pa_cn_w_draws value = 1 }
+		}
 		te_pa_k_add = { KIND = 6 STR = te_pa_v_cn_w_str V1 = te_pa_k_cn_v1 V2 = 0 TROUBLE = te_pa_v_cn_w_trouble HEAD = 1 }
 		te_pa_cn_unload = yes
 		scope:te_pa_k_new ?= { te_pa_ab_row_fill = { N = $N$ } }

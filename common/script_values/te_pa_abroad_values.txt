@@ -476,8 +476,10 @@ te_pa_cn_trade_paid_value = {
 	}
 }
 
-# State scope. The concession modifier's multiplier for the loaded slot: its strength over 100 in a weaker country
-# (kind 1), none on the frontier (kind 2, whose yield is the trading post: te_pa_cn_post_mult).
+# State scope. The concession modifier's multiplier for the loaded slot, its draw of investment (the Concessions track's
+# C4): its strength over 100 in another country (kind 1), none on the frontier (kind 2, whose yield is the trading
+# post: te_pa_cn_post_mult). Written only for a slot that draws (te_pa_cn_mult_write, te_pa_cn_draws: a legal basis,
+# not kept quietly); the state card reads it the same way (te_pa_k_cn_v1).
 te_pa_cn_mult_value = {
 	value = 0
 	if = {
@@ -872,6 +874,40 @@ te_pa_cn_priv_check_line = {
 	value = global_var:te_pa_sc_cnp_want
 	multiply = te_pa_cn_priv_check_share
 	add = global_var:te_pa_sc_cnp_before
+}
+
+# concession_draw (plan facts 2 and 8; the Concessions track, C4): the least multiplier worth reading (a new concession's
+# strength 10, +2% construction efficiency at the full draw), as state_throughput_reach's te_pa_sc_tr_min_mult; the draw
+# a loaded slot asks of its state's sum (its multiplier times te_pa_gen_concession_draw, state scope); the draw the
+# multiplier last applied asks (te_pa_sc_cnd_m1); of it, this much must show at the read (a modifier's sum is read a
+# tick late at most), as cn_privilege_cost asks; the months since arming, and when the levels are read again.
+te_pa_sc_cnd_min_mult = 0.1
+te_pa_sc_cnd_share = 0.99
+te_pa_sc_cnd_info_months = 12
+te_pa_sc_cnd_want_value = {
+	value = te_pa_cn_mult_value
+	multiply = te_pa_gen_concession_draw
+}
+te_pa_sc_cnd_want1_value = {
+	value = 0
+	if = {
+		limit = { has_global_variable = te_pa_sc_cnd_m1 }
+		value = global_var:te_pa_sc_cnd_m1
+		multiply = te_pa_gen_concession_draw
+	}
+}
+te_pa_sc_cnd_line = {
+	value = global_var:te_pa_sc_cnd_want1
+	multiply = te_pa_sc_cnd_share
+	add = global_var:te_pa_sc_cnd_before
+}
+te_pa_sc_cnd_age = {
+	value = 0
+	if = {
+		limit = { has_global_variable = te_pa_sc_cnd_month }
+		value = te_history_month_index
+		subtract = global_var:te_pa_sc_cnd_month
+	}
 }
 
 # ---------------------------------------------------------------------------

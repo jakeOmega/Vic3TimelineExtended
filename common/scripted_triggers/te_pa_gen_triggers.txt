@@ -7360,6 +7360,18 @@ te_pa_gen_town_main_has = {
 	}
 }
 
+# Any scope. The firm type numbered by the global te_pa_sc_cnd_type draws nothing (Plan.drawless_types: its
+# concession's modifier carries no construction efficiency line), so the concession_draw self-check passes it
+# by (the Concessions track's C4).
+te_pa_gen_cn_drawless = {
+	OR = {
+		global_var:te_pa_sc_cnd_type ?= 34  # company_basic_entertainment
+		global_var:te_pa_sc_cnd_type ?= 92  # company_disney
+		global_var:te_pa_sc_cnd_type ?= 253  # company_ricordi
+		global_var:te_pa_sc_cnd_type ?= 309  # company_universal
+	}
+}
+
 # Scope: a country. The law numbered by its variable VAR (the law table's number) is in force: the enactment
 # its firms' sides were on passed (te_pa_sides_settle, VAR = te_pa_side_law), or the one the law_progress
 # self-check watched did.

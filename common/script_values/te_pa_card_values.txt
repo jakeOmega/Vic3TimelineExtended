@@ -97,12 +97,18 @@ te_pa_k_lab_research = {
 }
 
 # A concession, its slot loaded into the state's work variables (te_pa_cn_load): te_pa_concession_<type> at
-# te_pa_cn_mult_value (its strength over 100 in a country; on the frontier none, its yield the trading post), the
-# throughput of the firm's building types in the state, whoever owns them. Its strength and Trouble are
+# te_pa_cn_mult_value (its strength over 100 in a country; on the frontier none, its yield the trading post), its draw
+# of investment (the Concessions track's C4): the construction efficiency of each building group its firm type works
+# in, here. Only while it draws, as the state pulse applies it (te_pa_cn_w_draws, staged by te_pa_k_cn_line from
+# te_pa_cn_draws: a legal basis, not kept quietly); else 0, and the card shows no figure. Its strength and Trouble are
 # te_pa_v_cn_w_str and te_pa_v_cn_w_trouble.
 te_pa_k_cn_v1 = {
-	value = te_pa_cn_mult_value
-	multiply = te_pa_gen_concession_throughput
+	value = 0
+	if = {
+		limit = { var:te_pa_cn_w_draws ?= 1 }
+		value = te_pa_cn_mult_value
+		multiply = te_pa_gen_concession_draw
+	}
 }
 
 # A trading post, on its home's colony state: te_pa_post_<type> at te_pa_cn_post_mult (its strength over 100, twice
