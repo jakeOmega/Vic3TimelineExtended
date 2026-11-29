@@ -54,7 +54,9 @@ the one it licenses. Free Port Concession needs a coastal state, and a
 demilitarized zone can't be the capital. A country can concede each of the four state
 articles to the same partner only once at a time, across all their treaties, so
 a second demilitarized zone against the same country waits until the first
-ends. The company articles can be repeated for different companies.
+ends. The company articles can be repeated for different companies, and a
+Corporate Concessions article breaks once the firm it names is gone or belongs
+to another country.
 
 The four state articles act on the state itself, and only while the conceding
 country owns it under a treaty in force. They end with the treaty, and they

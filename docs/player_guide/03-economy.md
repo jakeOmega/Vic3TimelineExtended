@@ -910,7 +910,7 @@ unanswered waits five years before asking for the same thing again.
 | A suit against a cartel | A firm seeking Cheaper Inputs with 30 Connections, whose input a cartel your antitrust law forbids makes | Your government sues the cartel's firm at once, at no cost in approval |
 | A law or a tariff | A firm whose goal scores 70 or more, with 40 Connections (see [Petitions for a law or a tariff](#petitions-for-a-law-or-a-tariff)) | A pledge: the tariff set at once and kept five years, or the law begun within two years |
 | Relief | A failing firm with 5% of your building levels, or Favored (see [Relief for a failing firm](#relief-for-a-failing-firm)) | A tariff kept five years, or a relief line from the treasury |
-| Investment rights | A firm seeking Cheaper Inputs or Dominance whose best site abroad has no legal basis (see [Concessions abroad](#concessions-abroad)) | A pledge to hold a legal basis in that host within three years: kept, the firm's Connections rise 10 and it opens its concession at once if it has the Funds; broken, it counts as a refusal; it lapses if the state changes hands. An AI government signs Investment Rights with the host where it can |
+| Investment rights | A firm seeking Cheaper Inputs or Dominance whose best site abroad has no legal basis (see [Concessions abroad](#concessions-abroad)) | A pledge to hold a legal basis in that host within three years: kept, the firm's Connections rise 10 and it opens its concession at once if it has the Funds; broken, it counts as a refusal; it lapses if the state changes hands. An AI government takes it up only where it can sign Investment Rights with the host itself, which it then does: never with a player's country |
 | Protection abroad | A firm seeking Security of Its Assets Abroad whose concession reaches Trouble 60 or faces expulsion (see [Pulled abroad](#pulled-abroad)) | Your Involvement in the region rises, and you guarantee the concession for ten years, or on a frontier stake a claim to the land and take colonization rights over its people |
 
 Your actions against a firm are buttons on its page, each on the card of the
@@ -1242,10 +1242,12 @@ nothing and costs the host nothing. At full strength a concession also:
 
 If its basis ends, as when your subject breaks free or the treaty is canceled,
 both ledgers say so and you are told. The concession then shows No Basis: it
-is owed no privilege, draws nothing, pays no upkeep, buys no strength, loses 5
-a year and has 30 more Trouble, until a basis stands again. A firm whose best
-site has no basis may instead petition you for investment rights in that host
-(see [Petitions and the state's actions](#petitions-and-the-states-actions)),
+is owed no privilege, draws nothing, adds no Involvement, speeds no colony,
+pays no upkeep, buys no strength, loses 5 a year and has 30 more Trouble, until
+a basis stands again. Its firm may still open a concession elsewhere, and it
+asks first to restore the one it holds: a firm whose concession has lost its
+basis, or whose best site has none, may petition you for investment rights in
+that host (see [Petitions and the state's actions](#petitions-and-the-states-actions)),
 and the host sees it coming on an "A Move Abroad" alert.
 
 Two concessions of different countries in one state or state region are rivals.
