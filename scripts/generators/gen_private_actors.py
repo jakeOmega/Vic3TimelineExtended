@@ -49,6 +49,11 @@ hand-set table in ``private_actors_config.py`` (§ 8.1's law table, the sector f
   the draw's reads for its self-check (state scope, the Concessions track's C4): ``te_pa_gen_cn_draw_read`` (the
   state's construction efficiency of the type's first draw group, ``Plan.draw_groups``) and
   ``te_pa_gen_cn_draw_levels`` (the state's levels in that group).
+* Standing's resting level (second pass § 6.7, the owner's four sources of 2026-11-29): the values
+  ``te_pa_gen_seat_own_levels`` (its seat's levels of its building types) and ``te_pa_gen_out_price_now`` (its main
+  output's price over base, the seat's own for a local good); the effect ``te_pa_gen_wage_walk`` (its seat's
+  buildings of its types, each with its type's jobs a level, ``Plan.jobs``); and the interest-group triggers
+  ``te_pa_gen_ig_business_friendly`` / ``_hostile`` (``IG_BUSINESS`` and ``IDEOLOGY_BUSINESS``).
 * ``common/customizable_localization/te_pa_gen_custom_loc.txt``: a good's or a law's name from its index, read
   from a script container (``NAME_LOCS``).
 * The trust and the foundation (plan Task 4; spec §§ 5.5, 6.1): one modifier a firm type each, since a modifier
@@ -641,6 +646,9 @@ class Plan:
     # The Concessions track's C4: each sector building's chain of building groups, its own first, then each parent
     # (Data.group_chain), which the draw of investment reads (draw_groups)
     chains: dict = None
+    # Standing's wage term (the owner's, 2026-11-29): each sector building type's jobs a level, the level_scaled
+    # employment of its base methods (Building.jobs, which Sector.jobs averages), rounded
+    jobs: dict = None
 
     def version(self) -> int:
         """te_pa_gen_version: a stable number for every list this file numbers (the company types, goods, sector and
@@ -844,11 +852,15 @@ def build_plan(mod_state, root: Path = ROOT) -> Plan:
     if missing:
         raise ValueError(f"eras with no technology_cost in {ERAS_FILE}: {sorted(missing)}")
     buildings = tuple(sorted({b for s in sectors for b in s.buildings}))
+    for ig in cfg.IG_BUSINESS:
+        if ig not in igs:
+            raise ValueError(f"IG_BUSINESS names {ig}, which is no interest group type")
     return Plan(sectors, sorted(data.goods), techs, law_catalog(data),
                 tuple(data.personality_traits()), tuple(data.character_ideologies()), registered_types(root),
                 entity_loc(root), igs, research, era_costs, buildings,
                 untradeable=frozenset(g for g in data.goods if _unwrap(_body(data.goods, g).get("tradeable")) == "no"),
-                producers=goods_producers(data), chains={b: tuple(data.group_chain(b)) for b in buildings})
+                producers=goods_producers(data), chains={b: tuple(data.group_chain(b)) for b in buildings},
+                jobs={b: round(read_building(data, b).jobs) for b in buildings})
 
 
 def goods_producers(data: Data) -> dict:
@@ -1407,6 +1419,100 @@ def render_drawless_trigger(plan: Plan) -> str:
              "te_pa_gen_cn_drawless = {"]
     lines += ["\tOR = {", *numbers, "\t}"] if numbers else ["\talways = no"]
     return _block(lines + ["}"])
+
+
+STANDING_PREAMBLE = """\
+# Standing's resting level (second pass § 6.7; the owner's four sources, 2026-11-29). The terms are hand-written
+# (te_pa_sn_<term>_value, te_pa_core_values.txt); these are the readings only the data can write.
+#   te_pa_gen_seat_own_levels  company scope: its seat's levels of its type's building types
+#                              (te_pa_gen_seat_levels_<type>), the employment term's share over the seat's levels
+#   te_pa_gen_out_price_now    company scope: its main output's price over base, less 1, signed (0.4 = 40% above):
+#                              the home market's (te_pa_gen_firm_price_<good>) for a good with a market price, the
+#                              seat's own price (state goods, as the power grid reads Electricity) for a local one;
+#                              0 with no output read (te_pa_g_out_good, the turn's te_pa_gen_assess)
+#   te_pa_gen_wage_walk        an effect, company scope (scope:te_pa_wg_firm saved, the turn): each building at its
+#                              seat of its type's building types that employ anyone, with the type's jobs a level (the
+#                              base methods' level_scaled employment, Plan.jobs) passed as JOBS to the hand-written
+#                              te_pa_wage_building (building scope)
+#   te_pa_gen_ig_business_friendly, _hostile  interest group scope (te_pa_gen_triggers.txt): the political climate's
+#                              two sides, by type (private_actors_config.IG_BUSINESS) and else by the leader's
+#                              ideology (IDEOLOGY_BUSINESS)
+"""
+
+
+def render_standing_values(plan: Plan) -> str:
+    own = ["te_pa_gen_seat_own_levels = {", "\tvalue = 0"]
+    for position, s in enumerate(plan.sectors):
+        keyword = "if" if position == 0 else "else_if"
+        own.append(f"\t{keyword} = {{ limit = {{ is_company_type = company_type:{s.company} }}"
+                   f" var:te_pa_seat ?= {{ add = te_pa_gen_seat_levels_{s.company} }} }}")
+    own.append("}")
+    local = {s.output: s.output_local for s in plan.sectors if s.output}
+    price = ["te_pa_gen_out_price_now = {", "\tvalue = 0"]
+    for position, good in enumerate(sorted(local)):
+        keyword = "if" if position == 0 else "else_if"
+        n = plan.good_index(good)
+        if local[good]:
+            price += [
+                f"\t{keyword} = {{",
+                f"\t\tlimit = {{ var:te_pa_g_out_good ?= {n} }}",
+                "\t\tvar:te_pa_seat ?= {",
+                f"\t\t\tsg:{good} ?= {{",
+                "\t\t\t\tadd = { value = state_goods_pricier min = 0 }",
+                "\t\t\t\tsubtract = { value = state_goods_cheaper min = 0 }",
+                "\t\t\t}",
+                "\t\t}",
+                "\t}",
+            ]
+        else:
+            price.append(f"\t{keyword} = {{ limit = {{ var:te_pa_g_out_good ?= {n} }} add = te_pa_gen_firm_price_{good} }}")
+    price.append("}")
+    return STANDING_PREAMBLE + "\n".join(_block(part) for part in (own, price))
+
+
+def render_wage_walk(plan: Plan) -> str:
+    lines = ["# Scope: a company (scope:te_pa_wg_firm, the turn's te_pa_wage_read). Standing's wage term: see the values'",
+             "# preamble (te_pa_gen_values.txt, Standing's resting level).",
+             "te_pa_gen_wage_walk = {"]
+    position = 0
+    for s in plan.sectors:
+        staffed = [b for b in s.buildings if (plan.jobs or {}).get(b, 0) > 0]
+        if not staffed:
+            continue
+        keyword = "if" if position == 0 else "else_if"
+        position += 1
+        lines += [f"\t{keyword} = {{", f"\t\tlimit = {{ is_company_type = company_type:{s.company} }}",
+                  "\t\tvar:te_pa_seat ?= {"]
+        lines += [f"\t\t\tif = {{ limit = {{ has_building = {b} }} b:{b} = {{ te_pa_wage_building = {{ JOBS = "
+                  f"{plan.jobs[b]} }} }} }}" for b in staffed]
+        lines += ["\t\t}", "\t}"]
+    lines.append("}")
+    return _block(lines)
+
+
+def render_business_triggers(plan: Plan) -> str:
+    def side(sign: int) -> list[str]:
+        named = [ig for ig, (s, _why) in sorted(cfg.IG_BUSINESS.items()) if s == sign]
+        others = [ig for ig, (s, _why) in sorted(cfg.IG_BUSINESS.items()) if s != sign]
+        ideologies = [i for i in plan.ideologies if cfg.IDEOLOGY_BUSINESS.get(i, (0, ""))[0] == sign]
+        name = "friendly" if sign > 0 else "hostile"
+        lines = [f"te_pa_gen_ig_business_{name} = {{", "\tOR = {"]
+        lines += [f"\t\tis_interest_group_type = {ig}" for ig in named]
+        if ideologies:
+            lines += ["\t\tAND = {"]
+            lines += [f"\t\t\tNOT = {{ is_interest_group_type = {ig} }}" for ig in others]
+            lines += ["\t\t\tleader ?= {", "\t\t\t\tOR = {"]
+            lines += [f"\t\t\t\t\thas_ideology = ideology:{i}" for i in ideologies]
+            lines += ["\t\t\t\t}", "\t\t\t}", "\t\t}"]
+        lines += ["\t}", "}"]
+        return lines
+
+    head = _comment(
+        "Scope: an interest group. Friendly to business, or hostile to it, for Standing's political climate (second "
+        "pass § 6.7, the owner's, 2026-11-29; te_pa_sn_climate_value): a group private_actors_config.IG_BUSINESS "
+        "names counts by its type whoever leads it; any other counts by its leader's ideology (IDEOLOGY_BUSINESS: "
+        "+1 market-liberal, -1 socialist). The two never both hold. The caller leaves out a marginalized group.")
+    return _block(head + side(1) + [""] + side(-1))
 
 
 def render_seat_pick(plan: Plan, name: str = "te_pa_gen_seat_pick", save_as: str = "te_pa_seat_pick",
@@ -2291,13 +2397,9 @@ def render_petition_effects(plan: Plan) -> str:
         keyword = "if" if n == 0 else "else_if"
         tariff.append(f"\t{keyword} = {{ limit = {{ var:$VAR$ ?= {plan.good_index(good)} }}"
                       f" te_pa_tariff_set_good = {{ GOOD = {good} LEVEL = $LEVEL$ }} }}")
-    start = ["# Scope: a country enacting nothing (the caller checks). Starts enacting the law numbered by its variable VAR",
-             "# (the law table's number): an AI government keeping its pledge to a firm (§ 12.1, probe 13).",
-             "te_pa_gen_law_start = {"]
-    for n, law in enumerate(plan.laws):
-        keyword = "if" if n == 0 else "else_if"
-        start.append(f"\t{keyword} = {{ limit = {{ var:$VAR$ ?= {law.index} }} start_enactment = law_type:{law.key} }}")
-    return _block(tariff + ["}"]) + "\n" + _block(start + ["}"])
+    # No law is started from script (2026-11-29: an AI government cancelled the enactment script started for a pledge,
+    # the ai_keeps_enactment self-check's BROKEN line), so te_pa_gen_law_start is gone.
+    return _block(tariff + ["}"])
 
 
 def render_petition_triggers(plan: Plan) -> str:
@@ -2635,6 +2737,7 @@ def render_effects(plan: Plan) -> str:
         RELIEF_PREAMBLE + render_relief_effects(plan),
         LIFT_PREAMBLE + render_lift_effects(plan),
         CONCESSION_PREFIX_DOC + render_concession_effects(plan),
+        render_wage_walk(plan),
     ])
 
 
@@ -2671,6 +2774,7 @@ def render_triggers(plan: Plan) -> str:
     parts.append(render_drawless_trigger(plan))
     parts.append(render_politics_triggers(plan))
     parts.append(PETITION_PREAMBLE + render_petition_triggers(plan))
+    parts.append(render_business_triggers(plan))
     return "\n".join(parts)
 
 
@@ -2795,6 +2899,7 @@ def render_values(plan: Plan) -> str:
     parts.append(PETITION_PREAMBLE + render_tariff_values(plan))
     parts.append(render_petition_values(plan))
     parts.append(render_research_values(plan))
+    parts.append(render_standing_values(plan))
     return "\n".join(parts)
 
 

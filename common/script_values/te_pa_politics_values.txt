@@ -1078,6 +1078,22 @@ te_pa_ai_why_law = {
 		value = 6
 	}
 }
+# An AI government takes up a petition for a law only when it favors the law (a designer's call, 2026-11-29): the groups in
+# its government's stance on it (te_pa_ai_pt_stance_value, the lean's own term) above 0. Script starts no enactment
+# for a pledge and nothing else moves an AI toward the law it pledged, so a law it took up against its government
+# came to a broken pledge (the first run's two AI law grants still in the ledgers, both a Favored firm's default:
+# neither kept). Where the weights say Grant and the stance is 0 or below, it stands aside, for that stance
+# (te_pa_move_why 5). A tariff ask (2, 3) is set at the answer, and is answered as the weights say.
+te_pa_ai_withhold_law = {
+	value = 0
+	if = {
+		limit = {
+			owner = { te_pa_pt_asks_law = yes }
+			te_pa_ai_pt_stance_value <= 0
+		}
+		value = 5
+	}
+}
 
 # ---------------------------------------------------------------------------
 # The tab (country scope: the Politics section's petition; container scope: a row's pledge)

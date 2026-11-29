@@ -15,6 +15,8 @@ plan's Task 1). Everything the data can say is derived there. This file holds on
 * The numbers: each becomes a named script value in ``common/script_values/te_pa_gen_values.txt``.
 * ``TRAIT_TEMPERAMENT`` and ``IDEOLOGY_TEMPERAMENT`` (with their neutral lists): § 5.3's temperament, what each
   personality trait and character ideology an executive can hold says about the firm, on four axes.
+* ``IG_BUSINESS`` and ``IDEOLOGY_BUSINESS``: Standing's political climate (second pass § 6.7, the owner's, 2026-11-29),
+  which interest groups count as friendly to business and which as hostile, by type and by their leader's ideology.
 
 ``test_gen_private_actors.py`` holds the table to the laws: every law of a covered group has a row (terms or a
 reason), so a law added later fails the test until it is signed here; and the temperament tables to the traits and
@@ -782,6 +784,95 @@ NEUTRAL_IDEOLOGIES = {
     "ideology_nihilist": "Rejects every creed, so it gives none of these leans.",
     "ideology_luddite": "Against machines; the law table's automation terms carry that, not temperament.",
     "ideology_child": "A child holds no executive post.",
+}
+
+# ---------------------------------------------------------------------------
+# Standing's political climate (second pass § 6.7; the owner's, 2026-11-29)
+# ---------------------------------------------------------------------------
+
+# A firm's resting Standing gains the home country's political climate: the clout of the interest groups friendly to
+# business less the clout of those hostile to it (te_pa_sn_climate_value). A group named here counts by its type,
+# whoever leads it: +1 friendly, -1 hostile, with the reason. Every other group counts by its leader's ideology
+# (IDEOLOGY_BUSINESS). The generator writes the two interest-group triggers from both tables
+# (te_pa_gen_ig_business_friendly, te_pa_gen_ig_business_hostile).
+IG_BUSINESS = {
+    "ig_industrialists": (1, "The owners of industry: what helps a firm's public name helps them."),
+    "ig_petty_bourgeoisie": (1, "Shopkeepers and small proprietors: property and enterprise are their creed."),
+    "ig_trade_unions": (-1, "Organized labor: the firm's workers' case against it, whoever leads them."),
+}
+
+# Every character ideology (vanilla's and the mod's), as a leader of some other group: +1 market-liberal (the group
+# is friendly to business), -1 socialist (hostile), 0 neither, with the reason, read from the ideology's stances on
+# the economic system, labor rights and antitrust laws (the merged data, 2026-11-29). test_gen_private_actors.py
+# fails on a character ideology missing here, and on a key that is no character ideology.
+IDEOLOGY_BUSINESS = {
+    "ideology_market_liberal": (1, "Strongly approves Laissez-Faire and Freedom of Contract, strongly disapproves "
+                                   "Worker Protections: the market-liberal creed itself."),
+    "ideology_corporate": (1, "Strongly approves Laissez-Faire and Unregulated Banking: the corporation's own creed."),
+    "ideology_orleanist": (1, "Strongly approves Laissez-Faire and Free Trade: the bourgeois monarchy's program."),
+    "ideology_communist_leader": (-1, "Strongly approves the Command and Cooperative Economy and a pro-labor "
+                                      "Ministry of Labor, strongly disapproves Freedom of Contract."),
+    "ideology_vanguardist": (-1, "Strongly approves the Command Economy and the Command and Cooperative Economy."),
+    "ideology_anarchist": (-1, "Strongly approves Cooperative Ownership, strongly disapproves Laissez-Faire."),
+    "ideology_state_socialist": (-1, "Strongly approves the Command Economy and Worker Protections, strongly "
+                                     "disapproves Laissez-Faire."),
+    "ideology_utopian": (-1, "Strongly approves Cooperative Ownership and Worker Protections, strongly disapproves "
+                             "Laissez-Faire: the utopian socialists."),
+    "ideology_abolitionist": (0, "Against slavery and serfdom, not against owners of industry."),
+    "ideology_anti_colonialist_leader": (0, "Against empire abroad; no stance on the economic system."),
+    "ideology_authoritarian": (0, "A view of the state's power, with no stance on the economic system."),
+    "ideology_bonapartist": (0, "Strongly approves Interventionism: the state steers business, it doesn't oppose it."),
+    "ideology_carlist": (0, "Strongly approves Traditionalism: for the old order, not for or against industry's owners."),
+    "ideology_carlist_2": (0, "Strongly approves Agrarianism: for the land, not for or against industry's owners."),
+    "ideology_child": (0, "A child leads no interest group."),
+    "ideology_corporatist_leader": (0, "Strongly approves Corporatized Unions: owners and workers bound together "
+                                       "under the state, neither side's."),
+    "ideology_despotic_utopian": (0, "A dream of a perfect order, with no stance on the economic system."),
+    "ideology_environmentalists": (0, "Disapproves Laissez-Faire and strongly disapproves the Extraction Economy: "
+                                      "against some industries, not a socialist creed."),
+    "ideology_ethno_nationalist": (0, "A creed of the nation, with no stance on the economic system."),
+    "ideology_fascist": (0, "Strongly approves Corporatized Unions and directed credit: the state over both sides."),
+    "ideology_feminist": (0, "Women's rights, with no stance on the economic system."),
+    "ideology_humanitarian": (0, "Care for the suffering, with no stance on the economic system."),
+    "ideology_humanitarian_royalist": (0, "As the humanitarian's, under a crown."),
+    "ideology_ilustrado_leader": (0, "An educated reformist elite's nationalism, with no stance on the economic system."),
+    "ideology_integralist": (0, "Strongly approves Corporatized Unions: a Catholic corporatism, neither side's."),
+    "ideology_jacksonian_democrat": (0, "A creed of the common man's vote and patronage, with no stance on the "
+                                        "economic system."),
+    "ideology_jingoist_leader": (0, "A creed of war and glory, with no stance on the economic system."),
+    "ideology_land_reformer": (0, "Strongly approves Peasant Proprietorship: against the landlords, not industry's "
+                                  "owners."),
+    "ideology_legitimist": (0, "A dynastic claim, with no stance on the economic system."),
+    "ideology_liberal_leader": (0, "Constitutional liberalism: its stances are on rights and votes, not the economic "
+                                   "system."),
+    "ideology_luddite": (0, "Strongly approves Industry Banned: against machines, not for the workers' ownership; "
+                            "the owner's climate counts socialist leaders only."),
+    "ideology_miguelist": (0, "Strongly approves Traditionalism: for the old order, as the Carlist's."),
+    "ideology_miguelist_2": (0, "Strongly approves Agrarianism: for the land, as the second Carlist's."),
+    "ideology_mitogaku": (0, "Approves Interventionism: a state that builds the nation's industry."),
+    "ideology_moderate": (0, "The middle of the road."),
+    "ideology_modernizer_leader": (0, "Approves Interventionism: a state that builds the nation's industry."),
+    "ideology_multicultural": (0, "A creed of citizenship, with no stance on the economic system."),
+    "ideology_multicultural_inclusive": (0, "As the multiculturalist's."),
+    "ideology_nihilist": (0, "Rejects every creed, this one too."),
+    "ideology_optimist_transhumanist": (0, "A creed of human change, with no stance on the economic system."),
+    "ideology_pacifist": (0, "A creed of peace, with no stance on the economic system."),
+    "ideology_positivist": (0, "Order and progress through science, with no stance on the economic system."),
+    "ideology_protectionist": (0, "Strongly approves Protectionism and approves Interventionism: it shelters "
+                                  "business, it doesn't oppose it."),
+    "ideology_radical": (0, "Approves Trust Busting and strongly disapproves the Command and Cooperative Economy: "
+                            "against monopoly, not against owners."),
+    "ideology_reformer": (0, "Approves Trust Busting and strongly disapproves the Command and Cooperative Economy, "
+                             "as the radical's."),
+    "ideology_republican_leader": (0, "A form of government, with no stance on the economic system."),
+    "ideology_royalist": (0, "Loyalty to a crown, with no stance on the economic system."),
+    "ideology_shojoi": (0, "Against the foreigner and free trade, not against business at home."),
+    "ideology_slaver": (0, "For slavery: no stance on the economic system the climate reads."),
+    "ideology_sovereignist_leader": (0, "A creed of the nation's independence, with no stance on the economic system."),
+    "ideology_theocrat": (0, "A creed of the church in the state, with no stance on the economic system."),
+    "ideology_traditionalist": (0, "Approves Guilds and Chartered Monopolies: the old trades, not against owners."),
+    "ideology_traditionalist_minoritarian": (0, "As the traditionalist's, for a minority's ways."),
+    "ideology_utilitarian_leader": (0, "The greatest good, with no fixed stance on the economic system."),
 }
 
 # ---------------------------------------------------------------------------

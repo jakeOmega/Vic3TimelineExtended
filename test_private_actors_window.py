@@ -677,6 +677,133 @@ class WindowTest(unittest.TestCase):
 
 
 
+# Standing's resting level on the page (second pass § 6.7, the owner's four sources of 2026-11-29): the six terms in
+# the page's order, each a field of the row (te_pa_r_sn_<term>), and the foundation's floor after them.
+SN_TERMS = ("climate", "employ", "wage", "price", "cartel", "town")
+
+
+class StandingBreakdownTest(unittest.TestCase):
+    """The firm's page shows what moves Standing (the owner was told "Each would show as a line under 'Drifting
+    To'"): the base, the six terms of its resting level as signed and colored figures, the foundation's floor while it
+    is what holds Standing up, then where it drifts to; "Not read yet" over the terms before the firm's first quarter
+    on this build; each line's hover in neutral words, since another country's firms show the same texts."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.gui = _no_comments(_read(GUI))
+        cls.raw = _read(GUI)
+        cls.loc = _all_loc()
+        cls.values = _read(WINDOW_VALUES)
+        cls.types = _page_types()
+        cur = _type_body(cls.gui, "te_pa_page_currencies")
+        cls.stand = cur[cur.index("te_pa_row_stand_tt"):]
+
+    def test_every_standing_field_the_rules_write_is_read_by_the_page(self):
+        sync = _txt_block(_read(CORE_EFFECTS), "te_pa_row_sync")
+        written = set(re.findall(r"\bTO = (te_pa_r_sn_\w+|te_pa_r_wage_share)\b", sync))
+        self.assertEqual(written, {f"te_pa_r_sn_{t}" for t in SN_TERMS + ("found",)} | {"te_pa_r_wage_share"})
+        bodies = "\n".join(t.body for t in self.types.values())
+        text = bodies + "\n" + _read(WINDOW_VALUES) + "\n" + _loc_closure(self.loc, _keys_shown(bodies))
+        for name in sorted(written):
+            with self.subTest(field=name):
+                self.assertRegex(text, rf"(?:GetVariableValue\('|var:){name}\b")
+
+    def test_the_lines_in_order(self):
+        """The base, the six terms, the foundation, then the row that ends the section: Drifting To and Events."""
+        keys = re.findall(r'text = "te_pa_aw_l_(sn_\w+|drift|events)"', self.stand)
+        self.assertEqual(keys, ["sn_base"] + [f"sn_{t}" for t in SN_TERMS] + ["sn_found", "drift", "events"])
+        terms = re.findall(r"te_pa_page_term = \{", self.stand)
+        self.assertEqual(len(terms), 8)
+        for t in ("base",) + SN_TERMS + ("found",):
+            with self.subTest(term=t):
+                self.assertIn(f'tooltip = "te_pa_aw_sn_{t}_tt"', self.stand)
+                self.assertIn(f"te_pa_aw_sn_{t}_tt", self.loc)
+                self.assertIn(f"te_pa_aw_l_sn_{t}", self.loc)
+        # the base is the rules' own constant, not a typed 50
+        self.assertIn("raw_text = \"[ScriptContainer.MakeScope.ScriptValue('te_pa_stand_neutral')|0]\"", self.stand)
+
+    def test_each_term_is_signed_and_colored(self):
+        """|+ prints the sign and colors the figure: green for a rise, red for a fall. The base and the floor are
+        levels, not terms, and keep the row's #v."""
+        for t in SN_TERMS:
+            with self.subTest(term=t):
+                self.assertIn(f"raw_text = \"[ScriptContainer.GetVariableValue('te_pa_r_sn_{t}')|+1]\"", self.stand)
+        self.assertIn("raw_text = \"[ScriptContainer.GetVariableValue('te_pa_r_sn_found')|0]\"", self.stand)
+        self.assertIn('default_format = "#v"', _type_body(self.raw, "te_pa_page_term"))
+
+    def test_the_foundation_shows_only_while_it_holds_standing_up(self):
+        at = self.stand.index('text = "te_pa_aw_l_sn_found"')
+        cell = _block_from(self.stand, self.stand.rindex("te_pa_page_term = {", 0, at) + len("te_pa_page_term = "))
+        self.assertIn("visible = \"[GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue("
+                      "'te_pa_page_sn_found_holds'), '(CFixedPoint)0' )]\"", cell)
+        holds = _no_comments(_txt_block(self.values, "te_pa_page_sn_found_holds"))
+        for line in ("te_pa_page_sn_read > 0", "var:te_pa_r_sn_found > te_pa_page_sn_rest",
+                     "te_pa_page_sn_lift >= te_pa_shown_min"):
+            self.assertIn(line, holds)
+        lift = _no_comments(_txt_block(self.values, "te_pa_page_sn_lift"))
+        self.assertIn("value = var:te_pa_r_stand_anchor", lift)
+        self.assertIn("subtract = te_pa_page_sn_rest", lift)
+
+    def test_the_resting_level_is_the_rules_sum(self):
+        """The page's sum is te_pa_stand_neutral_now's: the base and the same six, held to 0-100."""
+        rest = _no_comments(_txt_block(self.values, "te_pa_page_sn_rest"))
+        self.assertTrue(rest.strip().startswith("{\n\tvalue = te_pa_stand_neutral\n"), rest[:60])
+        self.assertEqual(sorted(re.findall(r"value = var:te_pa_r_sn_(\w+)", rest)), sorted(SN_TERMS))
+        neutral = _no_comments(_txt_block(_read(CORE_VALUES), "te_pa_stand_neutral_now"))
+        self.assertEqual(sorted(re.findall(r"add = te_pa_v_sn_(\w+)", neutral)), sorted(SN_TERMS))
+        for clamp in ("min = 0", "max = 100"):
+            self.assertIn(clamp, rest)
+            self.assertIn(clamp, neutral)
+        self.assertNotIn("found", rest)          # the floor is not a part of the sum
+
+    def test_not_read_yet_before_the_first_quarter(self):
+        """Every field reads 0 on a row before the firm's first quarter on this build: "Not read yet" over the terms,
+        as Boldness, while the anchor (the first version's figure) shows; nothing else drawn."""
+        read = _no_comments(_txt_block(self.values, "te_pa_page_sn_read"))
+        for t in SN_TERMS:
+            self.assertIn(f"AND = {{ has_variable = te_pa_r_sn_{t} NOT = {{ var:te_pa_r_sn_{t} = 0 }} }}", read)
+        self.assertIn("AND = { has_variable = te_pa_r_sn_found var:te_pa_r_sn_found > 0 }", read)
+        self.assertIn("AND = { has_variable = te_pa_r_wage_share var:te_pa_r_wage_share > 0 }", read)
+        gate = "ScriptContainer.MakeScope.ScriptValue('te_pa_page_sn_read'), '(CFixedPoint)0' )"
+        note = self.stand.index(f'visible = "[Not( GreaterThan_CFixedPoint( {gate} )]"')
+        self.assertIn('text = "te_pa_aw_not_read"', self.stand[note:note + 300])
+        at = self.stand.index(f'visible = "[GreaterThan_CFixedPoint( {gate}]"')
+        terms = _block_from(self.stand, self.stand.rindex("{", 0, at))
+        self.assertEqual(terms.count("te_pa_page_term = {"), 8)
+        self.assertNotIn("te_pa_aw_l_drift", terms)
+        # both sit inside the Standing section's own gate, with the anchor's row after them
+        outer_at = self.stand.index("ScriptValue('te_pa_page_stand_read'), '(CFixedPoint)0' )]\"\n")
+        outer = _block_from(self.stand, self.stand.rindex("{", 0, outer_at))
+        self.assertIn(terms, outer)
+        self.assertGreater(outer.index("te_pa_aw_l_drift"), outer.index(terms))
+
+    def test_the_hovers_are_plain_and_neutral(self):
+        """The same page shows another country's firms: no "we", "our" or "us"; each names its figure."""
+        keys = [f"te_pa_aw_sn_{t}_tt" for t in ("base",) + SN_TERMS + ("found",)]
+        keys += ["te_pa_aw_sn_wage_share", "te_pa_aw_sn_wage_none", "te_pa_aw_stand_anchor_tt"]
+        for key in keys:
+            with self.subTest(key=key):
+                text = _loc_closure(self.loc, {key})
+                self.assertNotRegex(text, r"(?i)\b(we|our|us)\b")
+                self.assertNotIn("\u2014", text)
+        # the wage share as a percentage, and the employment share, the firm's own figures
+        self.assertIn("GetVariableValue('te_pa_r_wage_share')|%0]", self.loc["te_pa_aw_sn_wage_share"])
+        self.assertIn("goes to wages", self.loc["te_pa_aw_sn_wage_share"])
+        self.assertIn("ScriptValue('te_pa_page_sn_employ_share')|%0]", self.loc["te_pa_aw_sn_employ_tt"])
+        self.assertIn("te_pa_r_cartel", self.loc["te_pa_aw_sn_cartel_tt"])
+        self.assertIn("te_pa_r_sn_found", self.loc["te_pa_aw_sn_found_tt"])
+        # the game's own names and concepts, single-sourced
+        climate = self.loc["te_pa_aw_sn_climate_tt"]
+        for name in ("$ig_industrialists$", "$ig_petty_bourgeoisie$", "$ig_trade_unions$", "[concept_clout]",
+                     "[concept_marginalized]", "concept_interest_group"):
+            self.assertIn(name, climate)
+        for t, holding in (("cartel", "cartel"), ("town", "town"), ("found", "found")):
+            self.assertEqual(self.loc[f"te_pa_aw_l_sn_{t}"], f"$te_pa_holding_{holding}$")
+        # the employment share read back from the term: its full share over its points
+        share = _no_comments(_txt_block(self.values, "te_pa_page_sn_employ_share"))
+        self.assertIn("divide = te_pa_sn_employ_max", share)
+        self.assertIn("multiply = te_pa_sn_employ_full", share)
+
 # The widest figure each format prints in a fixed cell: money (|D0) to a million, a percentage to 100, a signed
 # Boldness term to 40, a strength or a score to its top.
 FIGURES = {"D0": "999,999", "%0": "100%", "+%0": "+100%", "=%0": "+100%", "0": "165", "+0": "+40", "1": "99.9",
@@ -1006,6 +1133,22 @@ class WindowWidthTest(unittest.TestCase):
         self.fits("te_pa_det_score_head", 180)
         for key in ("te_pa_aw_income", "te_pa_aw_spending"):
             self.fits(key, 236)
+
+    def test_the_standing_terms(self):
+        """Standing's term cells, two to a row's width like te_pa_page_kv but with a longer label: 176 and 60."""
+        body = _type_body(self.gui, "te_pa_page_term")
+        self.assertIn("size = { 236 22 }", body)
+        self.assertIn("max_width = 176", body)
+        self.assertIn("max_width = 60", body)
+        self.assertEqual(176 + 60, 236)
+        labels = sorted(set(re.findall(r'blockoverride "term_label" \{\s*text = "(\w+)"', self.gui)))
+        self.assertEqual(len(labels), 8)
+        for key in labels:
+            self.fits(key, 176)
+        raws = sorted(set(re.findall(r'blockoverride "term_value" \{\s*raw_text = "([^"]+)"', _read(GUI))))
+        self.assertEqual(len(raws), 8)
+        for raw in raws:
+            self.raw_fits(raw, 60)
 
     def test_the_card(self):
         card = _type_body(self.gui, "te_pa_holding_card")

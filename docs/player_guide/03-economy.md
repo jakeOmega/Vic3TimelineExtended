@@ -695,10 +695,15 @@ Connections, from 0 to 100, are its reach into government: they grow with its
 years and while its executive's interest group is in government, fade a little
 each quarter, and pay for stalling or speeding a law and for a captured
 regulator.
-Standing, from 0 to 100, is how the public regards it: it drifts toward 50,
-lower by a fifth of the strength of a cartel you know of, 10 lower with a harsh
-company town and 5 higher with a mild one; a foundation raises it, and an
-exposure costs it 15.
+Standing, from 0 to 100, is how the public regards it: it drifts toward a
+resting level of 50, lower by a fifth of the strength of a cartel you know of,
+10 lower with a harsh company town and 5 higher with a mild one, and moved by
+four things more: your politics (up to 10 either way, by the clout of the
+interest groups friendly to business against those hostile to it), how large an
+employer it is in its state (up to 10 higher), the share of its works' earnings
+it pays in wages (up to 5 either way), and the price of its good (up to 10
+lower when expensive, up to 5 higher when cheap). A foundation raises it, and
+an exposure costs it 15.
 
 Market Power, from 0 to 100, is how far a firm can set its own prices: its hold
 on your market times its reach. Hold is its share of what your market consumes
@@ -732,7 +737,8 @@ The Private Actors window lists your firms at the left; click one to show its
 page. The page has the firm's posture and the buttons that set it, its
 executive, its headquarters and its seat, its goal, the petition box while its
 petition runs, its three currencies with what moved each over its last year
-(for Funds, its income by source and its spending by use), its Market Power
+(for Funds, its income by source and its spending by use; for Standing, also
+its resting level term by term and the level it drifts to), its Market Power
 with its parts, its Boldness term by term, its eight goals with their pressure,
 weight and score, the law being enacted and its stance on it, its Grievance,
 its holdings, your actions against it, the buildings it owns and its recent
@@ -1012,7 +1018,9 @@ nothing. Either way, the firm waits five years before asking again.
 
 AI governments answer by the firm's posture, moved by their governing groups'
 stance on the law or on free trade and by the Connections each side spent. An
-AI government that takes up a law while enacting nothing starts it at once.
+AI government takes up a law only when its governing groups favor it, and
+stands aside otherwise, whatever the firm's posture. It keeps the pledge only
+if it chooses to enact that law within the two years; nothing makes it.
 
 ### Technology
 

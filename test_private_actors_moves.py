@@ -8,8 +8,8 @@ What is pinned here:
   move's variables (or the case's mark) go before any trigger_event or AI answer (plan Review Focus 3);
 - every kind of petition (a te_pa_move_code_<token>) has its trigger, its declaring effect in a goal's list, its three
   answers, a branch in te_pa_move_end naming an end event with the four options (the posture's default the default
-  option), an AI weight block, and its ledger, row and notice lines; the posture's default covers all three postures,
-  and only a refusal raises Grievance;
+  option), an AI weight block (its lean, its reason and its withholding), and its ledger, row and notice lines; the
+  posture's default covers all three postures, and only a refusal raises Grievance;
 - every state action's scripted GUI has an is_valid and a cost (Lift the Levy excepted), and a button in the tab;
 - the alerts' valid blocks read the rule and country variables only, and walk no list;
 - the teardown reaches the move's clear and the actions' modifiers; the ledger codes sit in Task 4b's block, 30-39.
@@ -205,6 +205,7 @@ class KindTest(unittest.TestCase):
                     self.assertIn(f"te_pa_answer_{token}_{shape}", self.effects)
                 self.assertIn(f"te_pa_ai_lean_{token}", self.values)
                 self.assertIn(f"te_pa_ai_why_{token}", self.values)
+                self.assertIn(f"te_pa_ai_withhold_{token}", self.values)
                 self.assertIn(f"te_pa_move_nominate = {{ KIND = {token} }}",
                               block(self._file_of(f"te_pa_do_declare_{token}"), f"te_pa_do_declare_{token}"))
 
@@ -278,6 +279,8 @@ class KindTest(unittest.TestCase):
         self.assertIn("te_pa_ai_lean_$KIND$", answer)
         why = block(MOVES_EFFECTS, "te_pa_move_ai_why")
         self.assertIn("te_pa_ai_why_$KIND$", why)
+        # a Grant the kind withholds is Stand aside (te_pa_ai_withhold_<kind>; test_private_actors_petition.AIGrantTest)
+        self.assertIn("te_pa_ai_withhold_$KIND$ <= 0", answer)
         # The reason reaches the ledger entry.
         self.assertIn("name = te_pa_l_why", block(MOVES_EFFECTS, "te_pa_move_log_from"))
 

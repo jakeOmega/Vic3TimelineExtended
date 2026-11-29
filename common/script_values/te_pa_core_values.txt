@@ -13,6 +13,13 @@ te_pa_turn_months = 12
 # The quarterly step comes every this many monthly pulses (te_pa_q_in, a country variable).
 te_pa_quarter_months = 3
 te_pa_quarters_a_year = 4
+# Country scope, the first pulse with the rule on after a teardown (te_pa_monthly): the months the rule was off, since
+# te_pa_teardown recorded te_pa_off_month; 0 when it went off and came back in the same month, and never less.
+te_pa_off_gap_value = {
+	value = te_history_month_index
+	subtract = var:te_pa_off_month
+	min = 0
+}
 # The goal already held gets this on a 0-100 score when re-scored (§ 4.2, § 5.2a), so goals don't flap.
 te_pa_goal_held_bonus = 15
 
@@ -77,6 +84,30 @@ te_pa_stand_drift_quarter = 0.1
 te_pa_stand_cartel_part = 0.2
 te_pa_stand_town_harsh = -10
 te_pa_stand_town_mild = 5
+# The owner's four sources of the neutral value (2026-11-29; second pass § 6.7), each its own term in points; the sizes
+# are first guesses. The terms and the cartel's and the town's are written to the firm each quarter before the anchor
+# (te_pa_sn_<term>, te_pa_stand_terms_write) and copied to its row; te_pa_stand_neutral_now is 50 plus them.
+# Political climate: in the home country, the clout of the interest groups friendly to business less that of those
+# hostile to it (the generated te_pa_gen_ig_business_friendly / _hostile; a marginalized group counts nothing), times
+# 20, held to 10 either way. Industrialists at a third of the clout and no hostile group read +6.7.
+te_pa_sn_climate_per = 20
+te_pa_sn_climate_max = 10
+# Employment: its building types' levels in its seat state over the state's building levels (subsistence and
+# ownership buildings left out), full at a quarter of the state: 0 to +10.
+te_pa_sn_employ_full = 0.25
+te_pa_sn_employ_max = 10
+# Wages: the wage share at its works (te_pa_wage_share, measured at its turn, te_pa_wage_read): 0 at a share of half,
+# +5 at three quarters or more, -5 at a quarter or less, linear between. With no reading it is 0.
+te_pa_sn_wage_mid = 0.5
+te_pa_sn_wage_span = 0.25
+te_pa_sn_wage_max = 5
+# Price of its good: its main output's price over base (te_pa_gen_out_price_now): -10 at 40% or more above base, +5 at
+# 20% or more below, linear between, 0 at base. A local good counts at its seat's price (people pay for dear
+# electricity).
+te_pa_sn_price_dear = 0.4
+te_pa_sn_price_dear_pts = 10
+te_pa_sn_price_cheap = 0.2
+te_pa_sn_price_cheap_pts = 5
 
 # Favored's third effect (§ 4.7: "rival actors' Standing with the state falls"): while another firm of its country in
 # its sector (the same main building type, te_pa_g_main) is Favored, a firm loses this much Standing a quarter, held
@@ -563,23 +594,179 @@ te_pa_stand_after_favored_rival = {
 	max = 100
 }
 
-# The neutral value in force (second pass § 6.7): 50, less a fifth of its cartel as the state knows it
-# (te_pa_cartel_shown_value: 0 while secret), less 10 for a harsh company town, plus 5 for a mild one; 0 to 100.
+# The neutral value in force (second pass § 6.7): 50 plus its six terms as the quarter wrote them (te_pa_sn_<term>,
+# te_pa_stand_terms_write, before the anchor), 0 to 100. Each term reads only what the state knows.
 te_pa_stand_neutral_now = {
 	value = te_pa_stand_neutral
-	subtract = { value = te_pa_cartel_shown_value multiply = te_pa_stand_cartel_part }
+	add = te_pa_v_sn_cartel
+	add = te_pa_v_sn_town
+	add = te_pa_v_sn_climate
+	add = te_pa_v_sn_employ
+	add = te_pa_v_sn_wage
+	add = te_pa_v_sn_price
+	min = 0
+	max = 100
+}
+te_pa_v_sn_cartel = { value = 0 if = { limit = { has_variable = te_pa_sn_cartel } value = var:te_pa_sn_cartel } }
+te_pa_v_sn_town = { value = 0 if = { limit = { has_variable = te_pa_sn_town } value = var:te_pa_sn_town } }
+te_pa_v_sn_climate = { value = 0 if = { limit = { has_variable = te_pa_sn_climate } value = var:te_pa_sn_climate } }
+te_pa_v_sn_employ = { value = 0 if = { limit = { has_variable = te_pa_sn_employ } value = var:te_pa_sn_employ } }
+te_pa_v_sn_wage = { value = 0 if = { limit = { has_variable = te_pa_sn_wage } value = var:te_pa_sn_wage } }
+te_pa_v_sn_price = { value = 0 if = { limit = { has_variable = te_pa_sn_price } value = var:te_pa_sn_price } }
+
+# The terms (company scope, the quarter), each in points, signed, and held to its size.
+# The cartel: less a fifth of its strength as the state knows it (te_pa_cartel_shown_value: 0 while secret).
+te_pa_sn_cartel_value = {
+	value = te_pa_cartel_shown_value
+	multiply = te_pa_stand_cartel_part
+	multiply = -1
+}
+# The company town: 10 less for a harsh one, 5 more for a mild one, 0 with none (a town is open).
+te_pa_sn_town_value = {
+	value = 0
 	if = {
 		limit = { te_pa_v_town > 0 }
 		if = {
 			limit = { var:te_pa_town_harsh ?= 1 }
-			add = te_pa_stand_town_harsh
+			value = te_pa_stand_town_harsh
 		}
 		else = {
-			add = te_pa_stand_town_mild
+			value = te_pa_stand_town_mild
 		}
 	}
+}
+# The foundation's floor: the Standing it holds the firm up to (its strength, te_pa_stand_ceiling), 0 with none. Not a
+# part of the neutral value's sum; the row shows it beside the six.
+te_pa_sn_found_value = { value = te_pa_v_found }
+# The political climate: the home country's friendly clout less its hostile clout (0 to 1 each), x 20, held to 10.
+te_pa_sn_climate_value = {
+	value = 0
+	owner = {
+		every_interest_group = {
+			limit = {
+				is_marginal = no
+				te_pa_gen_ig_business_friendly = yes
+			}
+			add = ig_clout
+		}
+		every_interest_group = {
+			limit = {
+				is_marginal = no
+				te_pa_gen_ig_business_hostile = yes
+			}
+			subtract = ig_clout
+		}
+	}
+	multiply = te_pa_sn_climate_per
+	min = { value = te_pa_sn_climate_max multiply = -1 }
+	max = te_pa_sn_climate_max
+}
+# Employment: its seat's levels of its building types over the seat's building levels, over a quarter, at most 1, x 10.
+te_pa_sn_employ_value = {
+	value = te_pa_gen_seat_own_levels
+	divide = { value = te_pa_sn_seat_levels min = 1 }
+	divide = te_pa_sn_employ_full
 	min = 0
-	max = 100
+	max = 1
+	multiply = te_pa_sn_employ_max
+}
+# Company scope. Its seat's building levels: every building there but subsistence farms and pastures and the
+# ownership buildings (financial districts, manor houses, headquarters), whose levels count others' again. No engine
+# value reads a state's levels (country scope has building_levels; state_has_building_levels only compares), so the
+# seat's buildings are summed, once a quarter.
+te_pa_sn_seat_levels = {
+	value = 0
+	var:te_pa_seat ?= {
+		every_scope_building = {
+			limit = {
+				is_subsistence_building = no
+				NOT = { is_building_group = bg_financial_districts }
+				NOT = { is_building_group = bg_manor_houses }
+				NOT = { is_building_group = bg_company_headquarter }
+				NOT = { is_building_group = bg_company_regional_headquarter }
+			}
+			add = level
+		}
+	}
+}
+# Wages: the share its turn measured (te_pa_wage_share) less a half, over a quarter, held to 1 either way, x 5; 0 with
+# no reading (no staffed building of its types at its seat, or no value added there).
+te_pa_sn_wage_value = {
+	value = 0
+	if = {
+		limit = { has_variable = te_pa_wage_share }
+		value = var:te_pa_wage_share
+		subtract = te_pa_sn_wage_mid
+		divide = te_pa_sn_wage_span
+		min = -1
+		max = 1
+		multiply = te_pa_sn_wage_max
+	}
+}
+# The price of its good: above base, the share of 40% it is, at most 1, x -10; below base, the share of 20%, x 5.
+te_pa_sn_price_value = {
+	value = 0
+	if = {
+		limit = { te_pa_gen_out_price_now > 0 }
+		value = te_pa_gen_out_price_now
+		divide = te_pa_sn_price_dear
+		max = 1
+		multiply = te_pa_sn_price_dear_pts
+		multiply = -1
+	}
+	else_if = {
+		limit = { te_pa_gen_out_price_now < 0 }
+		value = te_pa_gen_out_price_now
+		divide = te_pa_sn_price_cheap
+		min = -1
+		multiply = te_pa_sn_price_cheap_pts
+		multiply = -1
+	}
+}
+
+# The wage share at its works (the turn, te_pa_wage_read; the owner's formula, 2026-11-29): over the buildings of its
+# types at its seat that have staff, value added a year is earnings (the engine's annual earnings per employee) x its
+# employees (level x occupancy x the type's jobs a level), and profit a year weekly_profit x 52. The share is 1 less
+# their total profit over their total value added, 0 to 1. Company scope, with the walk's sums staged (te_pa_wg_va,
+# te_pa_wg_pr); 0 while either is unset or nothing was added. Whether earnings is before wages, and whether occupancy,
+# earnings and weekly_profit read as values in a building's scope, is the wage_share self-check's.
+te_pa_wage_share_value = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_pa_wg_va
+			has_variable = te_pa_wg_pr
+			var:te_pa_wg_va > 0
+		}
+		value = 1
+		subtract = { value = var:te_pa_wg_pr divide = var:te_pa_wg_va }
+	}
+	min = 0
+	max = 1
+}
+# Company scope, the firm (te_pa_wage_building: scope:te_pa_wg_b the building, te_pa_wg_jobs its type's jobs a level):
+# the building's value added and profit a year. Each building's figures reach the firm through a saved scope and a
+# firm variable, not a saved scope value, since the walk visits many buildings in one effect and whether a second
+# save_scope_value_as under the same name replaces the first is unverified (save_scope_as in a loop is routine).
+te_pa_wg_b_va_value = {
+	value = 0
+	scope:te_pa_wg_b = { add = te_pa_wg_b_va_here }
+	multiply = var:te_pa_wg_jobs
+}
+te_pa_wg_b_pr_value = {
+	value = 0
+	scope:te_pa_wg_b = { add = te_pa_wg_b_pr_here }
+}
+# Building scope: earnings (the engine's annual earnings per employee) × level × occupancy, the jobs a level apart;
+# weekly profit × 52.
+te_pa_wg_b_va_here = {
+	value = earnings
+	multiply = level
+	multiply = occupancy
+}
+te_pa_wg_b_pr_here = {
+	value = weekly_profit
+	multiply = te_pa_weeks_a_year
 }
 # The highest Standing it drifts down to: the neutral value in force, or its foundation's strength above that.
 te_pa_stand_ceiling = {

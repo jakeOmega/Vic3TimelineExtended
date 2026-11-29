@@ -267,9 +267,10 @@ firms' `te_pa_goal`, `te_pa_funds`, `te_pa_cartel`, `te_pa_found`,
    `te_pa_move_hand`) and the month's candidates are gone, so neither top-bar alert shows, and no interest group holds
    "State Action Against Its Firm" or "Resents a Monopoly Charter". No "Patronage from Firms: <group>" is on any
    country, the Politics section's rows (`te_pa_pol_view`), `te_pa_presses` and `te_pa_elect_end` are gone. The
-   petition's record (`te_pa_pt_firm` and the rest of `te_pa_pt_*`) is gone, and no firm holds a pledge
-   (`te_pa_pl_kind`, `te_pa_pl_back`) or an ask (`te_pa_move_ask`): the pledges lapse with the rule, unbroken. A
-   tariff a pledge set stays at its level (it is the market's own setting now). No "<company> Laboratory" is on any
+   petition's record (`te_pa_pt_firm` and the rest of `te_pa_pt_*`) is gone, and no firm holds an ask
+   (`te_pa_move_ask`). A firm the government pledged to keeps its pledge (`te_pa_pl_kind`, `te_pa_pl_until`) and its
+   backing at the next election (`te_pa_pl_back`), and the country holds `te_pa_off_month`, the month the rule went
+   off. A tariff a pledge set stays at its level. No "<company> Laboratory" is on any
    country. No "<company> Company Town" of either kind and no "Strikebreakers" is on any state, and no interest group
    holds "Troops Sent Against Strikers", "Strike Put Down" or "Blood at a Favored Firm’s Gates". No "<company> Relief
    Line" is on any country, so the Budget breakdown's Energy and Industry Programs row loses it, and no "<company>
@@ -299,7 +300,11 @@ firms' `te_pa_goal`, `te_pa_funds`, `te_pa_cartel`, `te_pa_found`,
    press, the sides on a law and a patronage wager resume from the records (`te_pa_press`, `te_pa_side_law`,
    `te_pa_bet_ig`); an election campaign under way at the switch is dropped with its parties' records and the firms'
    wagers on it, so the next campaign's rows start from nothing.
-   No pledge comes back, and none is counted broken: a firm may petition again once the twelve months have passed.
+   A pledge resumes where it stood (2026-11-29): at the first month back `te_pa_off_month` is gone, each pledge's
+   `te_pa_pl_until` (and `te_pa_pl_set_month`, `te_pa_pl_speed_month`, `te_pa_pl_back_until` where held) is later by
+   the months the rule was off, so its months left on the row are what they were at the switch, and none is broken
+   that month for a deadline that passed while the rule was off. A firm may petition again once the twelve months
+   have passed.
    A relief line comes back at the next quarter if its five years are not out (they kept running while the rule was
    off, and the months off credit the firm nothing), its lift at the next state pulse after that; a firm still
    seeking Survival begins retrenching again at its next turn. The concessions' and trading posts' modifiers are back at

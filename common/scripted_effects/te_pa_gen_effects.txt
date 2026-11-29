@@ -57717,64 +57717,6 @@ te_pa_gen_tariff_set = {
 	else_if = { limit = { var:$VAR$ ?= 67 } te_pa_tariff_set_good = { GOOD = wood LEVEL = $LEVEL$ } }
 }
 
-# Scope: a country enacting nothing (the caller checks). Starts enacting the law numbered by its variable VAR
-# (the law table's number): an AI government keeping its pledge to a firm (§ 12.1, probe 13).
-te_pa_gen_law_start = {
-	if = { limit = { var:$VAR$ ?= 1 } start_enactment = law_type:law_traditionalism }
-	else_if = { limit = { var:$VAR$ ?= 2 } start_enactment = law_type:law_interventionism }
-	else_if = { limit = { var:$VAR$ ?= 3 } start_enactment = law_type:law_agrarianism }
-	else_if = { limit = { var:$VAR$ ?= 4 } start_enactment = law_type:law_industry_banned }
-	else_if = { limit = { var:$VAR$ ?= 5 } start_enactment = law_type:law_extraction_economy }
-	else_if = { limit = { var:$VAR$ ?= 6 } start_enactment = law_type:law_laissez_faire }
-	else_if = { limit = { var:$VAR$ ?= 7 } start_enactment = law_type:law_cooperative_ownership }
-	else_if = { limit = { var:$VAR$ ?= 8 } start_enactment = law_type:law_command_economy }
-	else_if = { limit = { var:$VAR$ ?= 9 } start_enactment = law_type:law_no_workers_rights }
-	else_if = { limit = { var:$VAR$ ?= 10 } start_enactment = law_type:law_regulatory_bodies }
-	else_if = { limit = { var:$VAR$ ?= 11 } start_enactment = law_type:law_worker_protections }
-	else_if = { limit = { var:$VAR$ ?= 12 } start_enactment = law_type:law_child_labor_allowed }
-	else_if = { limit = { var:$VAR$ ?= 13 } start_enactment = law_type:law_restricted_child_labor }
-	else_if = { limit = { var:$VAR$ ?= 14 } start_enactment = law_type:law_compulsory_primary_school }
-	else_if = { limit = { var:$VAR$ ?= 15 } start_enactment = law_type:law_guild_system }
-	else_if = { limit = { var:$VAR$ ?= 16 } start_enactment = law_type:law_combination_acts }
-	else_if = { limit = { var:$VAR$ ?= 17 } start_enactment = law_type:law_anti_strike_laws }
-	else_if = { limit = { var:$VAR$ ?= 18 } start_enactment = law_type:law_right_to_associate }
-	else_if = { limit = { var:$VAR$ ?= 19 } start_enactment = law_type:law_corporatized_unions }
-	else_if = { limit = { var:$VAR$ ?= 20 } start_enactment = law_type:law_factory_councils }
-	else_if = { limit = { var:$VAR$ ?= 21 } start_enactment = law_type:law_no_ministry_of_labor }
-	else_if = { limit = { var:$VAR$ ?= 22 } start_enactment = law_type:law_pro_labor_ministry_of_labor }
-	else_if = { limit = { var:$VAR$ ?= 23 } start_enactment = law_type:law_pro_capital_ministry_of_labor }
-	else_if = { limit = { var:$VAR$ ?= 24 } start_enactment = law_type:law_guilds_chartered_monopolies }
-	else_if = { limit = { var:$VAR$ ?= 25 } start_enactment = law_type:law_freedom_of_contract }
-	else_if = { limit = { var:$VAR$ ?= 26 } start_enactment = law_type:law_trust_busting }
-	else_if = { limit = { var:$VAR$ ?= 27 } start_enactment = law_type:law_regulated_utilities }
-	else_if = { limit = { var:$VAR$ ?= 28 } start_enactment = law_type:law_dirigisme }
-	else_if = { limit = { var:$VAR$ ?= 29 } start_enactment = law_type:law_command_cooperative_economy }
-	else_if = { limit = { var:$VAR$ ?= 30 } start_enactment = law_type:law_unrestricted_extraction }
-	else_if = { limit = { var:$VAR$ ?= 31 } start_enactment = law_type:law_fossil_expansion_moratorium }
-	else_if = { limit = { var:$VAR$ ?= 32 } start_enactment = law_type:law_managed_fossil_phaseout }
-	else_if = { limit = { var:$VAR$ ?= 33 } start_enactment = law_type:law_unrestricted_automation }
-	else_if = { limit = { var:$VAR$ ?= 34 } start_enactment = law_type:law_robot_tax }
-	else_if = { limit = { var:$VAR$ ?= 35 } start_enactment = law_type:law_human_labor_quotas }
-	else_if = { limit = { var:$VAR$ ?= 36 } start_enactment = law_type:law_automation_dividend }
-	else_if = { limit = { var:$VAR$ ?= 37 } start_enactment = law_type:law_no_ip_protection }
-	else_if = { limit = { var:$VAR$ ?= 38 } start_enactment = law_type:law_creative_commons }
-	else_if = { limit = { var:$VAR$ ?= 39 } start_enactment = law_type:law_traditional_ip_protection }
-	else_if = { limit = { var:$VAR$ ?= 40 } start_enactment = law_type:law_strict_ip_protection }
-	else_if = { limit = { var:$VAR$ ?= 41 } start_enactment = law_type:law_open_source_innovation }
-	else_if = { limit = { var:$VAR$ ?= 42 } start_enactment = law_type:law_state_intellectual_property }
-	else_if = { limit = { var:$VAR$ ?= 43 } start_enactment = law_type:law_unregulated_banking }
-	else_if = { limit = { var:$VAR$ ?= 44 } start_enactment = law_type:law_free_mutual_banking }
-	else_if = { limit = { var:$VAR$ ?= 45 } start_enactment = law_type:law_universal_banking_light_prudence }
-	else_if = { limit = { var:$VAR$ ?= 46 } start_enactment = law_type:law_prudential_narrow_banking }
-	else_if = { limit = { var:$VAR$ ?= 47 } start_enactment = law_type:law_directed_credit_development_banks }
-	else_if = { limit = { var:$VAR$ ?= 48 } start_enactment = law_type:law_state_owned_banking }
-	else_if = { limit = { var:$VAR$ ?= 49 } start_enactment = law_type:law_central_bank_independence }
-	else_if = { limit = { var:$VAR$ ?= 50 } start_enactment = law_type:law_no_campaign_finance_laws }
-	else_if = { limit = { var:$VAR$ ?= 51 } start_enactment = law_type:law_unregulated_donations }
-	else_if = { limit = { var:$VAR$ ?= 52 } start_enactment = law_type:law_donation_limits }
-	else_if = { limit = { var:$VAR$ ?= 53 } start_enactment = law_type:law_publicly_funded_elections }
-}
-
 # Technology (Task 7, spec §§ 10.1-10.3; te_pa_tech_effects.txt calls these). add_technology_progress takes a literal
 # amount and script has no technology iterator, so each technology has its line here, by its number among every
 # researchable technology (by key from 1; te_pa_ledger_tech names it), on covert tech theft's pattern
@@ -86220,5 +86162,2623 @@ te_pa_gen_cn_search = {
 	else_if = {
 		limit = { is_company_type = company_type:company_zastava }
 		te_pa_cn_search_sites = { MAIN = building_arms_industry IN = building_explosives_factory }
+	}
+}
+
+# Scope: a company (scope:te_pa_wg_firm, the turn's te_pa_wage_read). Standing's wage term: see the values'
+# preamble (te_pa_gen_values.txt, Standing's resting level).
+te_pa_gen_wage_walk = {
+	if = {
+		limit = { is_company_type = company_type:company_a_markwald_and_company }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_rice_farm } b:building_rice_farm = { te_pa_wage_building = { JOBS = 10000 } } }
+			if = { limit = { has_building = building_port } b:building_port = { te_pa_wage_building = { JOBS = 100 } } }
+			if = { limit = { has_building = building_markwald_bangkok_rice_mill } b:building_markwald_bangkok_rice_mill = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_airbus }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_aerospace_industry } b:building_aerospace_industry = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_motor_industry } b:building_motor_industry = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_airbus_lagardere_plant } b:building_airbus_lagardere_plant = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_ajinomoto }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_food_industry } b:building_food_industry = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_synthetics_plant_sugar } b:building_synthetics_plant_sugar = { te_pa_wage_building = { JOBS = 5500 } } }
+			if = { limit = { has_building = building_synthetics_plant_drinks } b:building_synthetics_plant_drinks = { te_pa_wage_building = { JOBS = 5500 } } }
+			if = { limit = { has_building = building_electronic_components_and_semiconductor_industry } b:building_electronic_components_and_semiconductor_industry = { te_pa_wage_building = { JOBS = 4500 } } }
+			if = { limit = { has_building = building_ajinomoto_kawasaki_plant } b:building_ajinomoto_kawasaki_plant = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_aker_mek }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_shipyard } b:building_shipyard = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_motor_industry } b:building_motor_industry = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_aker_oslo_shipyard } b:building_aker_oslo_shipyard = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_alibaba }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_network_infrastructure } b:building_network_infrastructure = { te_pa_wage_building = { JOBS = 500 } } }
+			if = { limit = { has_building = building_software_industry } b:building_software_industry = { te_pa_wage_building = { JOBS = 2500 } } }
+			if = { limit = { has_building = building_alibaba_cainiao_park } b:building_alibaba_cainiao_park = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_allatini_mills }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_wheat_farm } b:building_wheat_farm = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_rye_farm } b:building_rye_farm = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_allatini_thessaloniki_flour_mill } b:building_allatini_thessaloniki_flour_mill = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_altos_hornos_de_vizcaya }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_steel_mill } b:building_steel_mill = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_iron_mine } b:building_iron_mine = { te_pa_wage_building = { JOBS = 7000 } } }
+			if = { limit = { has_building = building_altos_hornos_baracaldo_furnaces } b:building_altos_hornos_baracaldo_furnaces = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_amazon }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_network_infrastructure } b:building_network_infrastructure = { te_pa_wage_building = { JOBS = 500 } } }
+			if = { limit = { has_building = building_port } b:building_port = { te_pa_wage_building = { JOBS = 100 } } }
+			if = { limit = { has_building = building_amazon_fulfillment_center } b:building_amazon_fulfillment_center = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_anglo_persian_oil }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_oil_rig } b:building_oil_rig = { te_pa_wage_building = { JOBS = 7000 } } }
+			if = { limit = { has_building = building_anglo_persian_abadan_refinery } b:building_anglo_persian_abadan_refinery = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_anglo_sicilian_sulphur_company }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_sulfur_mine } b:building_sulfur_mine = { te_pa_wage_building = { JOBS = 7000 } } }
+			if = { limit = { has_building = building_anglo_sicilian_licata_wharf } b:building_anglo_sicilian_licata_wharf = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_ansaldo }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_artillery_foundry } b:building_artillery_foundry = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_steel_mill } b:building_steel_mill = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_tooling_workshop } b:building_tooling_workshop = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_ansaldo_sestri_ponente_works } b:building_ansaldo_sestri_ponente_works = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_ap_moller }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_shipyard } b:building_shipyard = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_ap_moller_copenhagen_wharf } b:building_ap_moller_copenhagen_wharf = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_apple }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_electrics_industry_appliances } b:building_electrics_industry_appliances = { te_pa_wage_building = { JOBS = 4500 } } }
+			if = { limit = { has_building = building_software_industry } b:building_software_industry = { te_pa_wage_building = { JOBS = 2500 } } }
+			if = { limit = { has_building = building_electrics_industry_radio } b:building_electrics_industry_radio = { te_pa_wage_building = { JOBS = 4500 } } }
+			if = { limit = { has_building = building_apple_park } b:building_apple_park = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_argentinian_wine }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_vineyard } b:building_vineyard = { te_pa_wage_building = { JOBS = 7000 } } }
+			if = { limit = { has_building = building_argentinian_wine_mendoza_bodega } b:building_argentinian_wine_mendoza_bodega = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_armstrong_whitworth }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_shipyard } b:building_shipyard = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_motor_industry } b:building_motor_industry = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_munition_plant } b:building_munition_plant = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_armstrong_elswick_works } b:building_armstrong_elswick_works = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_asml }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_tooling_workshop } b:building_tooling_workshop = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_electronic_components_and_semiconductor_industry } b:building_electronic_components_and_semiconductor_industry = { te_pa_wage_building = { JOBS = 4500 } } }
+			if = { limit = { has_building = building_asml_veldhoven_campus } b:building_asml_veldhoven_campus = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_assam_company }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_tea_plantation } b:building_tea_plantation = { te_pa_wage_building = { JOBS = 9000 } } }
+			if = { limit = { has_building = building_assam_company_nazira_tea_estate } b:building_assam_company_nazira_tea_estate = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_axiom_space }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_aerospace_industry } b:building_aerospace_industry = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_tourism_industry } b:building_tourism_industry = { te_pa_wage_building = { JOBS = 1000 } } }
+			if = { limit = { has_building = building_axiom_space_hq } b:building_axiom_space_hq = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_b_grimm }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_rice_farm } b:building_rice_farm = { te_pa_wage_building = { JOBS = 10000 } } }
+			if = { limit = { has_building = building_b_grimm_bangkok_warehouse } b:building_b_grimm_bangkok_warehouse = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_bacardi }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_food_industry } b:building_food_industry = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_glassworks } b:building_glassworks = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_bacardi_santiago_distillery } b:building_bacardi_santiago_distillery = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_bae_systems }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_aerospace_industry } b:building_aerospace_industry = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_arms_industry } b:building_arms_industry = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_artillery_foundry } b:building_artillery_foundry = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_shipyard } b:building_shipyard = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_bae_samlesbury_aerodrome } b:building_bae_samlesbury_aerodrome = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_basf }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_synthetics_plant } b:building_synthetics_plant = { te_pa_wage_building = { JOBS = 5500 } } }
+			if = { limit = { has_building = building_chemical_plant } b:building_chemical_plant = { te_pa_wage_building = { JOBS = 5500 } } }
+			if = { limit = { has_building = building_basf_ludwigshafen_plant } b:building_basf_ludwigshafen_plant = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_basic_advanced_materials }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_advanced_material_fabricator } b:building_advanced_material_fabricator = { te_pa_wage_building = { JOBS = 300 } } }
+			if = { limit = { has_building = building_generic_materials_lab } b:building_generic_materials_lab = { te_pa_wage_building = { JOBS = 10000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_basic_aerospace }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_aerospace_industry } b:building_aerospace_industry = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_generic_proving_grounds } b:building_generic_proving_grounds = { te_pa_wage_building = { JOBS = 10000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_basic_agriculture_1 }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_wheat_farm } b:building_wheat_farm = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_rye_farm } b:building_rye_farm = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_generic_granary_complex } b:building_generic_granary_complex = { te_pa_wage_building = { JOBS = 10000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_basic_agriculture_2 }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_rice_farm } b:building_rice_farm = { te_pa_wage_building = { JOBS = 10000 } } }
+			if = { limit = { has_building = building_millet_farm } b:building_millet_farm = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_maize_farm } b:building_maize_farm = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_generic_granary_complex } b:building_generic_granary_complex = { te_pa_wage_building = { JOBS = 10000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_basic_autarky }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_synthetics_plant_oil } b:building_synthetics_plant_oil = { te_pa_wage_building = { JOBS = 5500 } } }
+			if = { limit = { has_building = building_synthetics_plant_rubber } b:building_synthetics_plant_rubber = { te_pa_wage_building = { JOBS = 5500 } } }
+			if = { limit = { has_building = building_generic_resource_depository } b:building_generic_resource_depository = { te_pa_wage_building = { JOBS = 10000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_basic_biotechnology }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_synthetics_plant_sugar } b:building_synthetics_plant_sugar = { te_pa_wage_building = { JOBS = 5500 } } }
+			if = { limit = { has_building = building_synthetics_plant_meat } b:building_synthetics_plant_meat = { te_pa_wage_building = { JOBS = 5500 } } }
+			if = { limit = { has_building = building_synthetics_plant_fruit } b:building_synthetics_plant_fruit = { te_pa_wage_building = { JOBS = 5500 } } }
+			if = { limit = { has_building = building_synthetics_plant_drinks } b:building_synthetics_plant_drinks = { te_pa_wage_building = { JOBS = 5500 } } }
+			if = { limit = { has_building = building_synthetics_plant_biomass } b:building_synthetics_plant_biomass = { te_pa_wage_building = { JOBS = 5500 } } }
+			if = { limit = { has_building = building_generic_rd_complex } b:building_generic_rd_complex = { te_pa_wage_building = { JOBS = 10000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_basic_chemicals }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_chemical_plant } b:building_chemical_plant = { te_pa_wage_building = { JOBS = 5500 } } }
+			if = { limit = { has_building = building_synthetics_plant } b:building_synthetics_plant = { te_pa_wage_building = { JOBS = 5500 } } }
+			if = { limit = { has_building = building_synthetics_plant_biomass } b:building_synthetics_plant_biomass = { te_pa_wage_building = { JOBS = 5500 } } }
+			if = { limit = { has_building = building_generic_chem_works } b:building_generic_chem_works = { te_pa_wage_building = { JOBS = 10000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_basic_colonial_plantations_1 }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_opium_plantation } b:building_opium_plantation = { te_pa_wage_building = { JOBS = 7000 } } }
+			if = { limit = { has_building = building_tea_plantation } b:building_tea_plantation = { te_pa_wage_building = { JOBS = 9000 } } }
+			if = { limit = { has_building = building_generic_colonial_depot } b:building_generic_colonial_depot = { te_pa_wage_building = { JOBS = 10000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_basic_colonial_plantations_2 }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_coffee_plantation } b:building_coffee_plantation = { te_pa_wage_building = { JOBS = 10500 } } }
+			if = { limit = { has_building = building_sugar_plantation } b:building_sugar_plantation = { te_pa_wage_building = { JOBS = 12000 } } }
+			if = { limit = { has_building = building_tobacco_plantation } b:building_tobacco_plantation = { te_pa_wage_building = { JOBS = 11000 } } }
+			if = { limit = { has_building = building_generic_export_warehouse } b:building_generic_export_warehouse = { te_pa_wage_building = { JOBS = 10000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_basic_electrics }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_electrics_industry } b:building_electrics_industry = { te_pa_wage_building = { JOBS = 4500 } } }
+			if = { limit = { has_building = building_electrics_industry_radio } b:building_electrics_industry_radio = { te_pa_wage_building = { JOBS = 4500 } } }
+			if = { limit = { has_building = building_electrics_industry_appliances } b:building_electrics_industry_appliances = { te_pa_wage_building = { JOBS = 4500 } } }
+			if = { limit = { has_building = building_generic_electronics_lab } b:building_generic_electronics_lab = { te_pa_wage_building = { JOBS = 10000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_basic_electronics }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_electronic_components_and_semiconductor_industry } b:building_electronic_components_and_semiconductor_industry = { te_pa_wage_building = { JOBS = 4500 } } }
+			if = { limit = { has_building = building_generic_robotics_institute } b:building_generic_robotics_institute = { te_pa_wage_building = { JOBS = 10000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_basic_entertainment }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_art_academy } b:building_art_academy = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_tourism_industry } b:building_tourism_industry = { te_pa_wage_building = { JOBS = 1000 } } }
+			if = { limit = { has_building = building_generic_media_hq } b:building_generic_media_hq = { te_pa_wage_building = { JOBS = 10000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_basic_fabrics }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_cotton_plantation } b:building_cotton_plantation = { te_pa_wage_building = { JOBS = 10000 } } }
+			if = { limit = { has_building = building_livestock_ranch } b:building_livestock_ranch = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_generic_textile_depot } b:building_generic_textile_depot = { te_pa_wage_building = { JOBS = 10000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_basic_fishing }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_fishing_wharf } b:building_fishing_wharf = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_whaling_station } b:building_whaling_station = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_generic_fish_market } b:building_generic_fish_market = { te_pa_wage_building = { JOBS = 10000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_basic_food }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_food_industry } b:building_food_industry = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_generic_cold_storage } b:building_generic_cold_storage = { te_pa_wage_building = { JOBS = 10000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_basic_forestry }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_logging_camp } b:building_logging_camp = { te_pa_wage_building = { JOBS = 7000 } } }
+			if = { limit = { has_building = building_rubber_plantation } b:building_rubber_plantation = { te_pa_wage_building = { JOBS = 9000 } } }
+			if = { limit = { has_building = building_generic_lumber_yard } b:building_generic_lumber_yard = { te_pa_wage_building = { JOBS = 10000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_basic_gold_mining }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_gold_mine } b:building_gold_mine = { te_pa_wage_building = { JOBS = 7000 } } }
+			if = { limit = { has_building = building_generic_assay_office } b:building_generic_assay_office = { te_pa_wage_building = { JOBS = 10000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_basic_home_goods }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_glassworks } b:building_glassworks = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_furniture_manufactory } b:building_furniture_manufactory = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_generic_furniture_showroom } b:building_generic_furniture_showroom = { te_pa_wage_building = { JOBS = 10000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_basic_metal_mining }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_iron_mine } b:building_iron_mine = { te_pa_wage_building = { JOBS = 7000 } } }
+			if = { limit = { has_building = building_lead_mine } b:building_lead_mine = { te_pa_wage_building = { JOBS = 7000 } } }
+			if = { limit = { has_building = building_copper_mine } b:building_copper_mine = { te_pa_wage_building = { JOBS = 7000 } } }
+			if = { limit = { has_building = building_bauxite_mine } b:building_bauxite_mine = { te_pa_wage_building = { JOBS = 7000 } } }
+			if = { limit = { has_building = building_chromium_mine } b:building_chromium_mine = { te_pa_wage_building = { JOBS = 7000 } } }
+			if = { limit = { has_building = building_manganese_mine } b:building_manganese_mine = { te_pa_wage_building = { JOBS = 7000 } } }
+			if = { limit = { has_building = building_specialty_alloy_metal_mine } b:building_specialty_alloy_metal_mine = { te_pa_wage_building = { JOBS = 7000 } } }
+			if = { limit = { has_building = building_precious_minor_base_metal_mine } b:building_precious_minor_base_metal_mine = { te_pa_wage_building = { JOBS = 7000 } } }
+			if = { limit = { has_building = building_nickel_cobalt_mine } b:building_nickel_cobalt_mine = { te_pa_wage_building = { JOBS = 7000 } } }
+			if = { limit = { has_building = building_lithium_mine } b:building_lithium_mine = { te_pa_wage_building = { JOBS = 7000 } } }
+			if = { limit = { has_building = building_generic_ore_processing } b:building_generic_ore_processing = { te_pa_wage_building = { JOBS = 10000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_basic_metalworks }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_tooling_workshop } b:building_tooling_workshop = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_generic_machine_shop } b:building_generic_machine_shop = { te_pa_wage_building = { JOBS = 10000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_basic_mineral_mining }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_sulfur_mine } b:building_sulfur_mine = { te_pa_wage_building = { JOBS = 7000 } } }
+			if = { limit = { has_building = building_coal_mine } b:building_coal_mine = { te_pa_wage_building = { JOBS = 7000 } } }
+			if = { limit = { has_building = building_rare_earth_metals_mine } b:building_rare_earth_metals_mine = { te_pa_wage_building = { JOBS = 7000 } } }
+			if = { limit = { has_building = building_platinum_group_metals_mine } b:building_platinum_group_metals_mine = { te_pa_wage_building = { JOBS = 7000 } } }
+			if = { limit = { has_building = building_graphite_mine } b:building_graphite_mine = { te_pa_wage_building = { JOBS = 7000 } } }
+			if = { limit = { has_building = building_phosphate_mine } b:building_phosphate_mine = { te_pa_wage_building = { JOBS = 7000 } } }
+			if = { limit = { has_building = building_potash_mine } b:building_potash_mine = { te_pa_wage_building = { JOBS = 7000 } } }
+			if = { limit = { has_building = building_industrial_mineral_salt_mine } b:building_industrial_mineral_salt_mine = { te_pa_wage_building = { JOBS = 7000 } } }
+			if = { limit = { has_building = building_generic_mineral_refinery } b:building_generic_mineral_refinery = { te_pa_wage_building = { JOBS = 10000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_basic_motors }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_motor_industry } b:building_motor_industry = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_automotive_industry } b:building_automotive_industry = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_generic_motor_works } b:building_generic_motor_works = { te_pa_wage_building = { JOBS = 10000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_basic_munitions }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_munition_plant } b:building_munition_plant = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_explosives_factory } b:building_explosives_factory = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_generic_ordnance_depot } b:building_generic_ordnance_depot = { te_pa_wage_building = { JOBS = 10000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_basic_oil }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_oil_rig } b:building_oil_rig = { te_pa_wage_building = { JOBS = 7000 } } }
+			if = { limit = { has_building = building_synthetics_plant_oil } b:building_synthetics_plant_oil = { te_pa_wage_building = { JOBS = 5500 } } }
+			if = { limit = { has_building = building_generic_tank_farm } b:building_generic_tank_farm = { te_pa_wage_building = { JOBS = 10000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_basic_paper }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_paper_mill } b:building_paper_mill = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_generic_paper_mill_complex } b:building_generic_paper_mill_complex = { te_pa_wage_building = { JOBS = 10000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_basic_power }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_power_plant } b:building_power_plant = { te_pa_wage_building = { JOBS = 1000 } } }
+			if = { limit = { has_building = building_hydro_plant } b:building_hydro_plant = { te_pa_wage_building = { JOBS = 5500 } } }
+			if = { limit = { has_building = building_renewable_energy_plant } b:building_renewable_energy_plant = { te_pa_wage_building = { JOBS = 1000 } } }
+			if = { limit = { has_building = building_generic_power_hub } b:building_generic_power_hub = { te_pa_wage_building = { JOBS = 10000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_basic_shipyards }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_shipyard } b:building_shipyard = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_generic_dry_dock } b:building_generic_dry_dock = { te_pa_wage_building = { JOBS = 10000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_basic_silk_and_dye }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_silk_plantation } b:building_silk_plantation = { te_pa_wage_building = { JOBS = 7000 } } }
+			if = { limit = { has_building = building_dye_plantation } b:building_dye_plantation = { te_pa_wage_building = { JOBS = 9000 } } }
+			if = { limit = { has_building = building_generic_silk_exchange } b:building_generic_silk_exchange = { te_pa_wage_building = { JOBS = 10000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_basic_software }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_software_industry } b:building_software_industry = { te_pa_wage_building = { JOBS = 2500 } } }
+			if = { limit = { has_building = building_generic_data_fortress } b:building_generic_data_fortress = { te_pa_wage_building = { JOBS = 10000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_basic_steel }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_steel_mill } b:building_steel_mill = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_generic_foundry_complex } b:building_generic_foundry_complex = { te_pa_wage_building = { JOBS = 10000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_basic_synthetics }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_synthetics_plant } b:building_synthetics_plant = { te_pa_wage_building = { JOBS = 5500 } } }
+			if = { limit = { has_building = building_synthetics_plant_silk } b:building_synthetics_plant_silk = { te_pa_wage_building = { JOBS = 5500 } } }
+			if = { limit = { has_building = building_generic_dye_fiber_park } b:building_generic_dye_fiber_park = { te_pa_wage_building = { JOBS = 10000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_basic_textiles }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_textile_mill } b:building_textile_mill = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_generic_textile_depot } b:building_generic_textile_depot = { te_pa_wage_building = { JOBS = 10000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_basic_weapons }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_arms_industry } b:building_arms_industry = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_artillery_foundry } b:building_artillery_foundry = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_generic_arsenal } b:building_generic_arsenal = { te_pa_wage_building = { JOBS = 10000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_basic_wine_and_fruit }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_vineyard } b:building_vineyard = { te_pa_wage_building = { JOBS = 7000 } } }
+			if = { limit = { has_building = building_banana_plantation } b:building_banana_plantation = { te_pa_wage_building = { JOBS = 8000 } } }
+			if = { limit = { has_building = building_generic_vintner_hall } b:building_generic_vintner_hall = { te_pa_wage_building = { JOBS = 10000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_basileiades }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_motor_industry } b:building_motor_industry = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_shipyard } b:building_shipyard = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_basileiades_piraeus_works } b:building_basileiades_piraeus_works = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_bayer }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_chemical_plant } b:building_chemical_plant = { te_pa_wage_building = { JOBS = 5500 } } }
+			if = { limit = { has_building = building_synthetics_plant } b:building_synthetics_plant = { te_pa_wage_building = { JOBS = 5500 } } }
+			if = { limit = { has_building = building_synthetics_plant_silk } b:building_synthetics_plant_silk = { te_pa_wage_building = { JOBS = 5500 } } }
+			if = { limit = { has_building = building_synthetics_plant_biomass } b:building_synthetics_plant_biomass = { te_pa_wage_building = { JOBS = 5500 } } }
+			if = { limit = { has_building = building_bayer_leverkusen_plant } b:building_bayer_leverkusen_plant = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_bengal_coal_company }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_coal_mine } b:building_coal_mine = { te_pa_wage_building = { JOBS = 7000 } } }
+			if = { limit = { has_building = building_bengal_coal_raniganj_mine } b:building_bengal_coal_raniganj_mine = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_bgi }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_synthetics_plant_opium } b:building_synthetics_plant_opium = { te_pa_wage_building = { JOBS = 7000 } } }
+			if = { limit = { has_building = building_synthetics_plant_fruit } b:building_synthetics_plant_fruit = { te_pa_wage_building = { JOBS = 5500 } } }
+			if = { limit = { has_building = building_software_industry } b:building_software_industry = { te_pa_wage_building = { JOBS = 2500 } } }
+			if = { limit = { has_building = building_bgi_national_genebank } b:building_bgi_national_genebank = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_bhp_group }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_iron_mine } b:building_iron_mine = { te_pa_wage_building = { JOBS = 7000 } } }
+			if = { limit = { has_building = building_coal_mine } b:building_coal_mine = { te_pa_wage_building = { JOBS = 7000 } } }
+			if = { limit = { has_building = building_copper_mine } b:building_copper_mine = { te_pa_wage_building = { JOBS = 7000 } } }
+			if = { limit = { has_building = building_potash_mine } b:building_potash_mine = { te_pa_wage_building = { JOBS = 7000 } } }
+			if = { limit = { has_building = building_nickel_cobalt_mine } b:building_nickel_cobalt_mine = { te_pa_wage_building = { JOBS = 7000 } } }
+			if = { limit = { has_building = building_ocean_mine } b:building_ocean_mine = { te_pa_wage_building = { JOBS = 1000 } } }
+			if = { limit = { has_building = building_bhp_mount_whaleback_mine } b:building_bhp_mount_whaleback_mine = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_biocon }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_synthetics_plant_opium } b:building_synthetics_plant_opium = { te_pa_wage_building = { JOBS = 7000 } } }
+			if = { limit = { has_building = building_synthetics_plant_biomass } b:building_synthetics_plant_biomass = { te_pa_wage_building = { JOBS = 5500 } } }
+			if = { limit = { has_building = building_chemical_plant } b:building_chemical_plant = { te_pa_wage_building = { JOBS = 5500 } } }
+			if = { limit = { has_building = building_biocon_park } b:building_biocon_park = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_biontech }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_synthetics_plant_opium } b:building_synthetics_plant_opium = { te_pa_wage_building = { JOBS = 7000 } } }
+			if = { limit = { has_building = building_chemical_plant } b:building_chemical_plant = { te_pa_wage_building = { JOBS = 5500 } } }
+			if = { limit = { has_building = building_biontech_mainz_campus } b:building_biontech_mainz_campus = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_blackberry }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_network_infrastructure } b:building_network_infrastructure = { te_pa_wage_building = { JOBS = 500 } } }
+			if = { limit = { has_building = building_electrics_industry } b:building_electrics_industry = { te_pa_wage_building = { JOBS = 4500 } } }
+			if = { limit = { has_building = building_software_industry } b:building_software_industry = { te_pa_wage_building = { JOBS = 2500 } } }
+			if = { limit = { has_building = building_electrics_industry_appliances } b:building_electrics_industry_appliances = { te_pa_wage_building = { JOBS = 4500 } } }
+			if = { limit = { has_building = building_blackberry_rim_campus } b:building_blackberry_rim_campus = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_boeing }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_aerospace_industry } b:building_aerospace_industry = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_motor_industry } b:building_motor_industry = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_boeing_everett_factory } b:building_boeing_everett_factory = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_bolckow_vaughan }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_coal_mine } b:building_coal_mine = { te_pa_wage_building = { JOBS = 7000 } } }
+			if = { limit = { has_building = building_iron_mine } b:building_iron_mine = { te_pa_wage_building = { JOBS = 7000 } } }
+			if = { limit = { has_building = building_steel_mill } b:building_steel_mill = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_bolckow_eston_ironworks } b:building_bolckow_eston_ironworks = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_bombay_burmah_trading_corporation }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_logging_camp } b:building_logging_camp = { te_pa_wage_building = { JOBS = 7000 } } }
+			if = { limit = { has_building = building_rubber_plantation } b:building_rubber_plantation = { te_pa_wage_building = { JOBS = 9000 } } }
+			if = { limit = { has_building = building_bombay_burmah_rangoon_timber_depot } b:building_bombay_burmah_rangoon_timber_depot = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_bombay_dyeing_company }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_textile_mill } b:building_textile_mill = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_bombay_dyeing_spring_mills } b:building_bombay_dyeing_spring_mills = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_boston_dynamics }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_robotics_industry } b:building_robotics_industry = { te_pa_wage_building = { JOBS = 4500 } } }
+			if = { limit = { has_building = building_boston_dynamics_ai_institute } b:building_boston_dynamics_ai_institute = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_bp }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_oil_rig } b:building_oil_rig = { te_pa_wage_building = { JOBS = 7000 } } }
+			if = { limit = { has_building = building_synthetics_plant_oil } b:building_synthetics_plant_oil = { te_pa_wage_building = { JOBS = 5500 } } }
+			if = { limit = { has_building = building_bp_refinery_complex } b:building_bp_refinery_complex = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_branobel }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_oil_rig } b:building_oil_rig = { te_pa_wage_building = { JOBS = 7000 } } }
+			if = { limit = { has_building = building_nobel_baku_refinery } b:building_nobel_baku_refinery = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_broken_hill_proprietary_company }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_gold_mine } b:building_gold_mine = { te_pa_wage_building = { JOBS = 7000 } } }
+			if = { limit = { has_building = building_copper_mine } b:building_copper_mine = { te_pa_wage_building = { JOBS = 7000 } } }
+			if = { limit = { has_building = building_bhp_broken_hill_mine } b:building_bhp_broken_hill_mine = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_bunge_born }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_wheat_farm } b:building_wheat_farm = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_maize_farm } b:building_maize_farm = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_food_industry } b:building_food_industry = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_bunge_born_buenos_aires_grain_silo } b:building_bunge_born_buenos_aires_grain_silo = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_bytedance }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_art_academy } b:building_art_academy = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_software_industry } b:building_software_industry = { te_pa_wage_building = { JOBS = 2500 } } }
+			if = { limit = { has_building = building_bytedance_data_fortress } b:building_bytedance_data_fortress = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_calcutta_electric }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_power_plant } b:building_power_plant = { te_pa_wage_building = { JOBS = 1000 } } }
+			if = { limit = { has_building = building_calcutta_electric_victoria_house } b:building_calcutta_electric_victoria_house = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_caribbean_petroleum }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_oil_rig } b:building_oil_rig = { te_pa_wage_building = { JOBS = 7000 } } }
+			if = { limit = { has_building = building_caribbean_petroleum_maracaibo_depot } b:building_caribbean_petroleum_maracaibo_depot = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_catl }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_advanced_material_fabricator } b:building_advanced_material_fabricator = { te_pa_wage_building = { JOBS = 300 } } }
+			if = { limit = { has_building = building_chemical_plant } b:building_chemical_plant = { te_pa_wage_building = { JOBS = 5500 } } }
+			if = { limit = { has_building = building_catl_gigafactory } b:building_catl_gigafactory = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_ccci }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_rubber_plantation } b:building_rubber_plantation = { te_pa_wage_building = { JOBS = 9000 } } }
+			if = { limit = { has_building = building_logging_camp } b:building_logging_camp = { te_pa_wage_building = { JOBS = 7000 } } }
+			if = { limit = { has_building = building_iron_mine } b:building_iron_mine = { te_pa_wage_building = { JOBS = 7000 } } }
+			if = { limit = { has_building = building_ccci_leopoldville_depot } b:building_ccci_leopoldville_depot = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_cfr }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_railway } b:building_railway = { te_pa_wage_building = { JOBS = 1000 } } }
+			if = { limit = { has_building = building_cfr_bucharest_railway_works } b:building_cfr_bucharest_railway_works = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_cgv }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_vineyard } b:building_vineyard = { te_pa_wage_building = { JOBS = 7000 } } }
+			if = { limit = { has_building = building_cgv_haut_brion_estate } b:building_cgv_haut_brion_estate = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_chr_hansens }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_food_industry } b:building_food_industry = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_chemical_plant } b:building_chemical_plant = { te_pa_wage_building = { JOBS = 5500 } } }
+			if = { limit = { has_building = building_chr_hansen_copenhagen_laboratory } b:building_chr_hansen_copenhagen_laboratory = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_cochlear }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_chemical_plant } b:building_chemical_plant = { te_pa_wage_building = { JOBS = 5500 } } }
+			if = { limit = { has_building = building_electrics_industry_appliances } b:building_electrics_industry_appliances = { te_pa_wage_building = { JOBS = 4500 } } }
+			if = { limit = { has_building = building_cochlear_global_hq } b:building_cochlear_global_hq = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_colt_firearms }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_arms_industry } b:building_arms_industry = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_colt_hartford_armory } b:building_colt_hartford_armory = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_compania_sansinena_de_carnes_congeladas }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_livestock_ranch } b:building_livestock_ranch = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_food_industry } b:building_food_industry = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_sansinena_avellaneda_frigorifico } b:building_sansinena_avellaneda_frigorifico = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_construction_power_bloc }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_construction_sector } b:building_construction_sector = { te_pa_wage_building = { JOBS = 2000 } } }
+			if = { limit = { has_building = building_generic_industrial_zone } b:building_generic_industrial_zone = { te_pa_wage_building = { JOBS = 10000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_cordoba_railway }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_railway } b:building_railway = { te_pa_wage_building = { JOBS = 1000 } } }
+			if = { limit = { has_building = building_cordoba_railway_alta_gracia_works } b:building_cordoba_railway_alta_gracia_works = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_csfa }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_sulfur_mine } b:building_sulfur_mine = { te_pa_wage_building = { JOBS = 7000 } } }
+			if = { limit = { has_building = building_railway } b:building_railway = { te_pa_wage_building = { JOBS = 1000 } } }
+			if = { limit = { has_building = building_csfa_sicilian_sulfur_depot } b:building_csfa_sicilian_sulfur_depot = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_da_afghan_nassaji_sherkat }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_textile_mill } b:building_textile_mill = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_afghan_nassaji_kabul_mills } b:building_afghan_nassaji_kabul_mills = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_dassault_aviation }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_aerospace_industry } b:building_aerospace_industry = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_arms_industry } b:building_arms_industry = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_artillery_foundry } b:building_artillery_foundry = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_dassault_merignac_plant } b:building_dassault_merignac_plant = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_david_sassoon }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_opium_plantation } b:building_opium_plantation = { te_pa_wage_building = { JOBS = 7000 } } }
+			if = { limit = { has_building = building_cotton_plantation } b:building_cotton_plantation = { te_pa_wage_building = { JOBS = 10000 } } }
+			if = { limit = { has_building = building_sassoon_bombay_docks } b:building_sassoon_bombay_docks = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_de_beers }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_gold_mine } b:building_gold_mine = { te_pa_wage_building = { JOBS = 7000 } } }
+			if = { limit = { has_building = building_de_beers_sorting_office } b:building_de_beers_sorting_office = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_disney }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_art_academy } b:building_art_academy = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_tourism_industry } b:building_tourism_industry = { te_pa_wage_building = { JOBS = 1000 } } }
+			if = { limit = { has_building = building_disney_world } b:building_disney_world = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_dmc }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_textile_mill } b:building_textile_mill = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_coal_mine } b:building_coal_mine = { te_pa_wage_building = { JOBS = 7000 } } }
+			if = { limit = { has_building = building_dmc_mulhouse_mills } b:building_dmc_mulhouse_mills = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_dobrush_paper }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_paper_mill } b:building_paper_mill = { te_pa_wage_building = { JOBS = 5000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_douro_wine_company }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_vineyard } b:building_vineyard = { te_pa_wage_building = { JOBS = 7000 } } }
+			if = { limit = { has_building = building_food_industry } b:building_food_industry = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_douro_wine_lodge } b:building_douro_wine_lodge = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_dupont }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_chemical_plant } b:building_chemical_plant = { te_pa_wage_building = { JOBS = 5500 } } }
+			if = { limit = { has_building = building_synthetics_plant_rubber } b:building_synthetics_plant_rubber = { te_pa_wage_building = { JOBS = 5500 } } }
+			if = { limit = { has_building = building_explosives_factory } b:building_explosives_factory = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_dupont_experimental_station } b:building_dupont_experimental_station = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_duro_y_compania }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_coal_mine } b:building_coal_mine = { te_pa_wage_building = { JOBS = 7000 } } }
+			if = { limit = { has_building = building_steel_mill } b:building_steel_mill = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_iron_mine } b:building_iron_mine = { te_pa_wage_building = { JOBS = 7000 } } }
+			if = { limit = { has_building = building_duro_la_felguera_steelworks } b:building_duro_la_felguera_steelworks = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_east_india_company }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_tea_plantation } b:building_tea_plantation = { te_pa_wage_building = { JOBS = 9000 } } }
+			if = { limit = { has_building = building_tobacco_plantation } b:building_tobacco_plantation = { te_pa_wage_building = { JOBS = 11000 } } }
+			if = { limit = { has_building = building_opium_plantation } b:building_opium_plantation = { te_pa_wage_building = { JOBS = 7000 } } }
+			if = { limit = { has_building = building_eic_trading_house } b:building_eic_trading_house = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_eea }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_power_plant } b:building_power_plant = { te_pa_wage_building = { JOBS = 1000 } } }
+			if = { limit = { has_building = building_eea_dock_sud_power_station } b:building_eea_dock_sud_power_station = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_egyptian_rail }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_railway } b:building_railway = { te_pa_wage_building = { JOBS = 1000 } } }
+			if = { limit = { has_building = building_egyptian_rail_cairo_central } b:building_egyptian_rail_cairo_central = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_el_aguila }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_oil_rig } b:building_oil_rig = { te_pa_wage_building = { JOBS = 7000 } } }
+			if = { limit = { has_building = building_el_aguila_tampico_refinery } b:building_el_aguila_tampico_refinery = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_electricidad_de_caracas }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_power_plant } b:building_power_plant = { te_pa_wage_building = { JOBS = 1000 } } }
+			if = { limit = { has_building = building_electricidad_caracas_power_house } b:building_electricidad_caracas_power_house = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_elso_budapesti_gozmalom }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_wheat_farm } b:building_wheat_farm = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_food_industry } b:building_food_industry = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_elso_budapesti_steam_mill } b:building_elso_budapesti_steam_mill = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_eni }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_oil_rig } b:building_oil_rig = { te_pa_wage_building = { JOBS = 7000 } } }
+			if = { limit = { has_building = building_chemical_plant } b:building_chemical_plant = { te_pa_wage_building = { JOBS = 5500 } } }
+			if = { limit = { has_building = building_power_plant } b:building_power_plant = { te_pa_wage_building = { JOBS = 1000 } } }
+			if = { limit = { has_building = building_eni_palazzo } b:building_eni_palazzo = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_ericsson }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_electrics_industry } b:building_electrics_industry = { te_pa_wage_building = { JOBS = 4500 } } }
+			if = { limit = { has_building = building_ericsson_telefonplan } b:building_ericsson_telefonplan = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_erste_brunner }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_motor_industry } b:building_motor_industry = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_tooling_workshop } b:building_tooling_workshop = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_erste_brunner_maschinenwerk } b:building_erste_brunner_maschinenwerk = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_espana_industrial }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_textile_mill } b:building_textile_mill = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_cotton_plantation } b:building_cotton_plantation = { te_pa_wage_building = { JOBS = 10000 } } }
+			if = { limit = { has_building = building_espana_industrial_sants_mills } b:building_espana_industrial_sants_mills = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_estaleiro_maua }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_shipyard } b:building_shipyard = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_artillery_foundry } b:building_artillery_foundry = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_estaleiro_maua_niteroi_dockyard } b:building_estaleiro_maua_niteroi_dockyard = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_estanifera_llallagua }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_lead_mine } b:building_lead_mine = { te_pa_wage_building = { JOBS = 7000 } } }
+			if = { limit = { has_building = building_copper_mine } b:building_copper_mine = { te_pa_wage_building = { JOBS = 7000 } } }
+			if = { limit = { has_building = building_estanifera_llallagua_tin_concentrator } b:building_estanifera_llallagua_tin_concentrator = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_famae }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_arms_industry } b:building_arms_industry = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_artillery_foundry } b:building_artillery_foundry = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_munition_plant } b:building_munition_plant = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_famae_santiago_arsenal } b:building_famae_santiago_arsenal = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_fanuc }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_robotics_industry } b:building_robotics_industry = { te_pa_wage_building = { JOBS = 4500 } } }
+			if = { limit = { has_building = building_tooling_workshop } b:building_tooling_workshop = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_fanuc_forest } b:building_fanuc_forest = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_fcm }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_shipyard } b:building_shipyard = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_automotive_industry } b:building_automotive_industry = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_fcm_la_seyne_shipyard } b:building_fcm_la_seyne_shipyard = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_ferranti_ltd }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_power_plant } b:building_power_plant = { te_pa_wage_building = { JOBS = 1000 } } }
+			if = { limit = { has_building = building_electrics_industry } b:building_electrics_industry = { te_pa_wage_building = { JOBS = 4500 } } }
+			if = { limit = { has_building = building_electrics_industry_radio } b:building_electrics_industry_radio = { te_pa_wage_building = { JOBS = 4500 } } }
+			if = { limit = { has_building = building_ferranti_hollinwood_works } b:building_ferranti_hollinwood_works = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_ferrari }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_automotive_industry } b:building_automotive_industry = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_motor_industry } b:building_motor_industry = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_ferrari_maranello_factory } b:building_ferrari_maranello_factory = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_fiat }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_motor_industry } b:building_motor_industry = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_automotive_industry } b:building_automotive_industry = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_fiat_lingotto_factory } b:building_fiat_lingotto_factory = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_fiskars }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_tooling_workshop } b:building_tooling_workshop = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_motor_industry } b:building_motor_industry = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_iron_mine } b:building_iron_mine = { te_pa_wage_building = { JOBS = 7000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_foochow_arsenal }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_shipyard } b:building_shipyard = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_artillery_foundry } b:building_artillery_foundry = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_foochow_mawei_dockyard } b:building_foochow_mawei_dockyard = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_ford_motor }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_motor_industry } b:building_motor_industry = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_automotive_industry } b:building_automotive_industry = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_ford_rouge_plant } b:building_ford_rouge_plant = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_franco_belge }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_motor_industry } b:building_motor_industry = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_railway } b:building_railway = { te_pa_wage_building = { JOBS = 1000 } } }
+			if = { limit = { has_building = building_franco_belge_raismes_works } b:building_franco_belge_raismes_works = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_fundicao_ipanema }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_steel_mill } b:building_steel_mill = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_iron_mine } b:building_iron_mine = { te_pa_wage_building = { JOBS = 7000 } } }
+			if = { limit = { has_building = building_fundicao_ipanema_sorocaba_foundry } b:building_fundicao_ipanema_sorocaba_foundry = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_fundidora_monterrey }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_steel_mill } b:building_steel_mill = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_coal_mine } b:building_coal_mine = { te_pa_wage_building = { JOBS = 7000 } } }
+			if = { limit = { has_building = building_fundidora_monterrey_blast_furnace } b:building_fundidora_monterrey_blast_furnace = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_galician_carpathian_oil }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_oil_rig } b:building_oil_rig = { te_pa_wage_building = { JOBS = 7000 } } }
+			if = { limit = { has_building = building_galician_boryslaw_oil_field } b:building_galician_boryslaw_oil_field = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_gazprom }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_oil_rig } b:building_oil_rig = { te_pa_wage_building = { JOBS = 7000 } } }
+			if = { limit = { has_building = building_power_plant } b:building_power_plant = { te_pa_wage_building = { JOBS = 1000 } } }
+			if = { limit = { has_building = building_gazprom_lakhta_center } b:building_gazprom_lakhta_center = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_gebruder_thonet }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_furniture_manufactory } b:building_furniture_manufactory = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_thonet_bystrice_bentwood_factory } b:building_thonet_bystrice_bentwood_factory = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_genentech }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_synthetics_plant_opium } b:building_synthetics_plant_opium = { te_pa_wage_building = { JOBS = 7000 } } }
+			if = { limit = { has_building = building_chemical_plant } b:building_chemical_plant = { te_pa_wage_building = { JOBS = 5500 } } }
+			if = { limit = { has_building = building_synthetics_plant_biomass } b:building_synthetics_plant_biomass = { te_pa_wage_building = { JOBS = 5500 } } }
+			if = { limit = { has_building = building_genentech_dna_way_campus } b:building_genentech_dna_way_campus = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_general_electric }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_electrics_industry } b:building_electrics_industry = { te_pa_wage_building = { JOBS = 4500 } } }
+			if = { limit = { has_building = building_power_plant } b:building_power_plant = { te_pa_wage_building = { JOBS = 1000 } } }
+			if = { limit = { has_building = building_electrics_industry_radio } b:building_electrics_industry_radio = { te_pa_wage_building = { JOBS = 4500 } } }
+			if = { limit = { has_building = building_electrics_industry_appliances } b:building_electrics_industry_appliances = { te_pa_wage_building = { JOBS = 4500 } } }
+			if = { limit = { has_building = building_ge_schenectady_works } b:building_ge_schenectady_works = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_getzner_mutter }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_textile_mill } b:building_textile_mill = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_power_plant } b:building_power_plant = { te_pa_wage_building = { JOBS = 1000 } } }
+			if = { limit = { has_building = building_getzner_bludenz_textile_works } b:building_getzner_bludenz_textile_works = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_google }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_network_infrastructure } b:building_network_infrastructure = { te_pa_wage_building = { JOBS = 500 } } }
+			if = { limit = { has_building = building_software_industry } b:building_software_industry = { te_pa_wage_building = { JOBS = 2500 } } }
+			if = { limit = { has_building = building_googleplex } b:building_googleplex = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_gotaverken }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_shipyard } b:building_shipyard = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_motor_industry } b:building_motor_industry = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_tooling_workshop } b:building_tooling_workshop = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_gotaverken_gothenburg_shipyard } b:building_gotaverken_gothenburg_shipyard = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_gran_azucarera }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_sugar_plantation } b:building_sugar_plantation = { te_pa_wage_building = { JOBS = 12000 } } }
+			if = { limit = { has_building = building_logging_camp } b:building_logging_camp = { te_pa_wage_building = { JOBS = 7000 } } }
+			if = { limit = { has_building = building_livestock_ranch } b:building_livestock_ranch = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_gran_azucarera_aranjuez_refinery } b:building_gran_azucarera_aranjuez_refinery = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_great_indian_railway }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_railway } b:building_railway = { te_pa_wage_building = { JOBS = 1000 } } }
+			if = { limit = { has_building = building_great_indian_railway_jamalpur_works } b:building_great_indian_railway_jamalpur_works = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_grodno_tobacco }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_tobacco_plantation } b:building_tobacco_plantation = { te_pa_wage_building = { JOBS = 11000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_guinness }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_food_industry } b:building_food_industry = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_guinness_st_james_gate_brewery } b:building_guinness_st_james_gate_brewery = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_guthrie }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_coffee_plantation } b:building_coffee_plantation = { te_pa_wage_building = { JOBS = 10500 } } }
+			if = { limit = { has_building = building_tea_plantation } b:building_tea_plantation = { te_pa_wage_building = { JOBS = 9000 } } }
+			if = { limit = { has_building = building_guthrie_singapore_agency } b:building_guthrie_singapore_agency = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_gwr }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_railway } b:building_railway = { te_pa_wage_building = { JOBS = 1000 } } }
+			if = { limit = { has_building = building_gwr_swindon_works } b:building_gwr_swindon_works = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_hanka_precision }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_electronic_components_and_semiconductor_industry } b:building_electronic_components_and_semiconductor_industry = { te_pa_wage_building = { JOBS = 4500 } } }
+			if = { limit = { has_building = building_software_industry } b:building_software_industry = { te_pa_wage_building = { JOBS = 2500 } } }
+			if = { limit = { has_building = building_nanofabrication_center } b:building_nanofabrication_center = { te_pa_wage_building = { JOBS = 6000 } } }
+			if = { limit = { has_building = building_hanka_precision_hq } b:building_hanka_precision_hq = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_hanseong_jeongi_hoesa }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_power_plant } b:building_power_plant = { te_pa_wage_building = { JOBS = 1000 } } }
+			if = { limit = { has_building = building_hanseong_jeongi_gwanghwamun_station } b:building_hanseong_jeongi_gwanghwamun_station = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_hanyang_arsenal }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_arms_industry } b:building_arms_industry = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_artillery_foundry } b:building_artillery_foundry = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_munition_plant } b:building_munition_plant = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_hanyang_arsenal_iron_works } b:building_hanyang_arsenal_iron_works = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_hbc }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_fishing_wharf } b:building_fishing_wharf = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_logging_camp } b:building_logging_camp = { te_pa_wage_building = { JOBS = 7000 } } }
+			if = { limit = { has_building = building_hbc_york_factory } b:building_hbc_york_factory = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_hispano_suiza }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_automotive_industry } b:building_automotive_industry = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_motor_industry } b:building_motor_industry = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_hispano_suiza_barcelona_factory } b:building_hispano_suiza_barcelona_factory = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_hp }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_electrics_industry_appliances } b:building_electrics_industry_appliances = { te_pa_wage_building = { JOBS = 4500 } } }
+			if = { limit = { has_building = building_electronic_components_and_semiconductor_industry } b:building_electronic_components_and_semiconductor_industry = { te_pa_wage_building = { JOBS = 4500 } } }
+			if = { limit = { has_building = building_hp_labs } b:building_hp_labs = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_huawei }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_network_infrastructure } b:building_network_infrastructure = { te_pa_wage_building = { JOBS = 500 } } }
+			if = { limit = { has_building = building_electrics_industry_appliances } b:building_electrics_industry_appliances = { te_pa_wage_building = { JOBS = 4500 } } }
+			if = { limit = { has_building = building_electrics_industry } b:building_electrics_industry = { te_pa_wage_building = { JOBS = 4500 } } }
+			if = { limit = { has_building = building_huawei_ox_horn_campus } b:building_huawei_ox_horn_campus = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_hyundai }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_automotive_industry } b:building_automotive_industry = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_motor_industry } b:building_motor_industry = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_shipyard } b:building_shipyard = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_hyundai_ulsan_factory } b:building_hyundai_ulsan_factory = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_ig_farben }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_chemical_plant } b:building_chemical_plant = { te_pa_wage_building = { JOBS = 5500 } } }
+			if = { limit = { has_building = building_synthetics_plant } b:building_synthetics_plant = { te_pa_wage_building = { JOBS = 5500 } } }
+			if = { limit = { has_building = building_synthetics_plant_rubber } b:building_synthetics_plant_rubber = { te_pa_wage_building = { JOBS = 5500 } } }
+			if = { limit = { has_building = building_ig_farben_buna_werke } b:building_ig_farben_buna_werke = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_ikea }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_furniture_manufactory } b:building_furniture_manufactory = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_ikea_almhult_campus } b:building_ikea_almhult_campus = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_ilva }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_steel_mill } b:building_steel_mill = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_iron_mine } b:building_iron_mine = { te_pa_wage_building = { JOBS = 7000 } } }
+			if = { limit = { has_building = building_ilva_bagnoli_steelworks } b:building_ilva_bagnoli_steelworks = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_imperial_arsenal }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_shipyard } b:building_shipyard = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_artillery_foundry } b:building_artillery_foundry = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_imperial_arsenal_golden_horn } b:building_imperial_arsenal_golden_horn = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_imperial_ethiopian_railways }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_railway } b:building_railway = { te_pa_wage_building = { JOBS = 1000 } } }
+			if = { limit = { has_building = building_ethiopian_railway_dire_dawa_depot } b:building_ethiopian_railway_dire_dawa_depot = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_imperial_tobacco }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_tobacco_plantation } b:building_tobacco_plantation = { te_pa_wage_building = { JOBS = 11000 } } }
+			if = { limit = { has_building = building_imperial_tobacco_wills_factory } b:building_imperial_tobacco_wills_factory = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_infosys }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_software_industry } b:building_software_industry = { te_pa_wage_building = { JOBS = 2500 } } }
+			if = { limit = { has_building = building_infosys_mysore_campus } b:building_infosys_mysore_campus = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_infrastructure }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_highway } b:building_highway = { te_pa_wage_building = { JOBS = 1500 } } }
+			if = { limit = { has_building = building_airport } b:building_airport = { te_pa_wage_building = { JOBS = 1500 } } }
+			if = { limit = { has_building = building_railway } b:building_railway = { te_pa_wage_building = { JOBS = 1000 } } }
+			if = { limit = { has_building = building_port } b:building_port = { te_pa_wage_building = { JOBS = 100 } } }
+			if = { limit = { has_building = building_generic_logistics_hub } b:building_generic_logistics_hub = { te_pa_wage_building = { JOBS = 10000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_ingen }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_tourism_industry } b:building_tourism_industry = { te_pa_wage_building = { JOBS = 1000 } } }
+			if = { limit = { has_building = building_livestock_ranch } b:building_livestock_ranch = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_ingen_biological_preserve } b:building_ingen_biological_preserve = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_ingolstadt_electrical_company }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_power_plant } b:building_power_plant = { te_pa_wage_building = { JOBS = 1000 } } }
+			if = { limit = { has_building = building_ingolstadt_power_station } b:building_ingolstadt_power_station = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_intel }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_electronic_components_and_semiconductor_industry } b:building_electronic_components_and_semiconductor_industry = { te_pa_wage_building = { JOBS = 4500 } } }
+			if = { limit = { has_building = building_intel_ronler_acres } b:building_intel_ronler_acres = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_iranian_state_railway }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_railway } b:building_railway = { te_pa_wage_building = { JOBS = 1000 } } }
+			if = { limit = { has_building = building_iranian_state_railway_veresk_station } b:building_iranian_state_railway_veresk_station = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_izhevsk_arms_plant }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_arms_industry } b:building_arms_industry = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_munition_plant } b:building_munition_plant = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_izhevsk_arms_factory } b:building_izhevsk_arms_factory = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_j_p_coats }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_textile_mill } b:building_textile_mill = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_coats_ferguslie_mills } b:building_coats_ferguslie_mills = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_jakub_klein }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_logging_camp } b:building_logging_camp = { te_pa_wage_building = { JOBS = 7000 } } }
+			if = { limit = { has_building = building_paper_mill } b:building_paper_mill = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_klein_galician_paper_mill } b:building_klein_galician_paper_mill = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_jardine_matheson }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_port } b:building_port = { te_pa_wage_building = { JOBS = 100 } } }
+			if = { limit = { has_building = building_trade_center } b:building_trade_center = { te_pa_wage_building = { JOBS = 1000 } } }
+			if = { limit = { has_building = building_jardine_princeps_house } b:building_jardine_princeps_house = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_jiangnan_weaving_bureaus }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_silk_plantation } b:building_silk_plantation = { te_pa_wage_building = { JOBS = 7000 } } }
+			if = { limit = { has_building = building_textile_mill } b:building_textile_mill = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_jiangnan_nanjing_brocade_hall } b:building_jiangnan_nanjing_brocade_hall = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_jingdezhen }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_glassworks } b:building_glassworks = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_jingdezhen_imperial_kiln } b:building_jingdezhen_imperial_kiln = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_john_brown }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_shipyard } b:building_shipyard = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_steel_mill } b:building_steel_mill = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_john_brown_clydebank_yard } b:building_john_brown_clydebank_yard = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_john_cockerill }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_steel_mill } b:building_steel_mill = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_tooling_workshop } b:building_tooling_workshop = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_motor_industry } b:building_motor_industry = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_cockerill_seraing_works } b:building_cockerill_seraing_works = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_john_holt }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_rubber_plantation } b:building_rubber_plantation = { te_pa_wage_building = { JOBS = 9000 } } }
+			if = { limit = { has_building = building_logging_camp } b:building_logging_camp = { te_pa_wage_building = { JOBS = 7000 } } }
+			if = { limit = { has_building = building_port } b:building_port = { te_pa_wage_building = { JOBS = 100 } } }
+			if = { limit = { has_building = building_john_holt_lagos_trading_house } b:building_john_holt_lagos_trading_house = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_john_hughes }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_steel_mill } b:building_steel_mill = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_coal_mine } b:building_coal_mine = { te_pa_wage_building = { JOBS = 7000 } } }
+			if = { limit = { has_building = building_iron_mine } b:building_iron_mine = { te_pa_wage_building = { JOBS = 7000 } } }
+			if = { limit = { has_building = building_hughes_yuzovka_steelworks } b:building_hughes_yuzovka_steelworks = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_jsr }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_synthetics_plant_rubber } b:building_synthetics_plant_rubber = { te_pa_wage_building = { JOBS = 5500 } } }
+			if = { limit = { has_building = building_chemical_plant } b:building_chemical_plant = { te_pa_wage_building = { JOBS = 5500 } } }
+			if = { limit = { has_building = building_jsr_yokkaichi_complex } b:building_jsr_yokkaichi_complex = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_jsw_steel }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_steel_mill } b:building_steel_mill = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_jsw_vijayanagar_works } b:building_jsw_vijayanagar_works = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_kablin }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_paper_mill } b:building_paper_mill = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_logging_camp } b:building_logging_camp = { te_pa_wage_building = { JOBS = 7000 } } }
+			if = { limit = { has_building = building_kablin_zarate_paper_mill } b:building_kablin_zarate_paper_mill = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_kaiping_mining }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_coal_mine } b:building_coal_mine = { te_pa_wage_building = { JOBS = 7000 } } }
+			if = { limit = { has_building = building_railway } b:building_railway = { te_pa_wage_building = { JOBS = 1000 } } }
+			if = { limit = { has_building = building_kaiping_tangshan_colliery } b:building_kaiping_tangshan_colliery = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_kharitonenko_and_son }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_wheat_farm } b:building_wheat_farm = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_rye_farm } b:building_rye_farm = { te_pa_wage_building = { JOBS = 5000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_kinkozan_sobei }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_glassworks } b:building_glassworks = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_kinkozan_kiyomizu_kiln } b:building_kinkozan_kiyomizu_kiln = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_kirgizian_mining_company }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_coal_mine } b:building_coal_mine = { te_pa_wage_building = { JOBS = 7000 } } }
+			if = { limit = { has_building = building_kirgizian_copper_smelter } b:building_kirgizian_copper_smelter = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_klanicko_drustvo }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_food_industry } b:building_food_industry = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_livestock_ranch } b:building_livestock_ranch = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_klanicko_belgrade_slaughterhouse } b:building_klanicko_belgrade_slaughterhouse = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_konigliche_porzellan_manufaktur_meissen }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_glassworks } b:building_glassworks = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_meissen_porcelain_manufactory } b:building_meissen_porcelain_manufactory = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_kouppas }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_motor_industry } b:building_motor_industry = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_tooling_workshop } b:building_tooling_workshop = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_kouppas_piraeus_foundry } b:building_kouppas_piraeus_foundry = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_kreenholmi_manufaktuur }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_textile_mill } b:building_textile_mill = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_livestock_ranch } b:building_livestock_ranch = { te_pa_wage_building = { JOBS = 5000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_krupp }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_arms_industry } b:building_arms_industry = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_artillery_foundry } b:building_artillery_foundry = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_steel_mill } b:building_steel_mill = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_krupp_essen_works } b:building_krupp_essen_works = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_la_rosada }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_steel_mill } b:building_steel_mill = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_arms_industry } b:building_arms_industry = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_artillery_foundry } b:building_artillery_foundry = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_la_rosada_buenos_aires_arsenal } b:building_la_rosada_buenos_aires_arsenal = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_lanfang_kongsi }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_gold_mine } b:building_gold_mine = { te_pa_wage_building = { JOBS = 7000 } } }
+			if = { limit = { has_building = building_port } b:building_port = { te_pa_wage_building = { JOBS = 100 } } }
+			if = { limit = { has_building = building_lanfang_pontianak_kongsi_house } b:building_lanfang_pontianak_kongsi_house = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_lee_wilson }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_cotton_plantation } b:building_cotton_plantation = { te_pa_wage_building = { JOBS = 10000 } } }
+			if = { limit = { has_building = building_logging_camp } b:building_logging_camp = { te_pa_wage_building = { JOBS = 7000 } } }
+			if = { limit = { has_building = building_wheat_farm } b:building_wheat_farm = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_lee_wilson_plantation_depot } b:building_lee_wilson_plantation_depot = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_lilpop }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_steel_mill } b:building_steel_mill = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_iron_mine } b:building_iron_mine = { te_pa_wage_building = { JOBS = 7000 } } }
+			if = { limit = { has_building = building_tooling_workshop } b:building_tooling_workshop = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_lilpop_warsaw_metalworks } b:building_lilpop_warsaw_metalworks = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_lkab }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_iron_mine } b:building_iron_mine = { te_pa_wage_building = { JOBS = 7000 } } }
+			if = { limit = { has_building = building_lkab_kiruna_mine } b:building_lkab_kiruna_mine = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_lockheed_martin }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_arms_industry } b:building_arms_industry = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_artillery_foundry } b:building_artillery_foundry = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_aerospace_industry } b:building_aerospace_industry = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_lockheed_skunk_works } b:building_lockheed_skunk_works = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_ludwig_moser_and_sons }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_glassworks } b:building_glassworks = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_moser_karlsbad_glass_works } b:building_moser_karlsbad_glass_works = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_madura_mills }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_textile_mill } b:building_textile_mill = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_madura_mills_madurai_complex } b:building_madura_mills_madurai_complex = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_maison_worth }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_textile_mill } b:building_textile_mill = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_worth_rue_de_la_paix_atelier } b:building_worth_rue_de_la_paix_atelier = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_malaxa }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_motor_industry } b:building_motor_industry = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_steel_mill } b:building_steel_mill = { te_pa_wage_building = { JOBS = 5000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_manfred_weiss }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_steel_mill } b:building_steel_mill = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_munition_plant } b:building_munition_plant = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_automotive_industry } b:building_automotive_industry = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_manfred_weiss_csepel_works } b:building_manfred_weiss_csepel_works = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_mantero_seta }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_silk_plantation } b:building_silk_plantation = { te_pa_wage_building = { JOBS = 7000 } } }
+			if = { limit = { has_building = building_textile_mill } b:building_textile_mill = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_mantero_como_silk_mill } b:building_mantero_como_silk_mill = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_mantetsu }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_railway } b:building_railway = { te_pa_wage_building = { JOBS = 1000 } } }
+			if = { limit = { has_building = building_coal_mine } b:building_coal_mine = { te_pa_wage_building = { JOBS = 7000 } } }
+			if = { limit = { has_building = building_glassworks } b:building_glassworks = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_mantetsu_dalian_railway_hub } b:building_mantetsu_dalian_railway_hub = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_maple_and_co }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_furniture_manufactory } b:building_furniture_manufactory = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_maple_tottenham_court_showroom } b:building_maple_tottenham_court_showroom = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_maschinenfabrik_oerlikon }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_motor_industry } b:building_motor_industry = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_tooling_workshop } b:building_tooling_workshop = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_mfo_oerlikon_works } b:building_mfo_oerlikon_works = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_maslosoyuz }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_livestock_ranch } b:building_livestock_ranch = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_food_industry } b:building_food_industry = { te_pa_wage_building = { JOBS = 5000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_massey_harris }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_motor_industry } b:building_motor_industry = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_tooling_workshop } b:building_tooling_workshop = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_massey_harris_toronto_implement_works } b:building_massey_harris_toronto_implement_works = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_mate_gavrilovic }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_food_industry } b:building_food_industry = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_gavrilovic_petrinja_meatworks } b:building_gavrilovic_petrinja_meatworks = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_mav }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_motor_industry } b:building_motor_industry = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_tooling_workshop } b:building_tooling_workshop = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_mav_budapest_locomotive_works } b:building_mav_budapest_locomotive_works = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_megastructure_consortium }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_aerospace_industry } b:building_aerospace_industry = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_advanced_material_fabricator } b:building_advanced_material_fabricator = { te_pa_wage_building = { JOBS = 300 } } }
+			if = { limit = { has_building = building_megastructure_consortium_hq } b:building_megastructure_consortium_hq = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_michelin }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_rubber_plantation } b:building_rubber_plantation = { te_pa_wage_building = { JOBS = 9000 } } }
+			if = { limit = { has_building = building_synthetics_plant_rubber } b:building_synthetics_plant_rubber = { te_pa_wage_building = { JOBS = 5500 } } }
+			if = { limit = { has_building = building_michelin_clermont_ferrand } b:building_michelin_clermont_ferrand = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_microsoft }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_software_industry } b:building_software_industry = { te_pa_wage_building = { JOBS = 2500 } } }
+			if = { limit = { has_building = building_microsoft_redmond_campus } b:building_microsoft_redmond_campus = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_mines_anzin }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_coal_mine } b:building_coal_mine = { te_pa_wage_building = { JOBS = 7000 } } }
+			if = { limit = { has_building = building_anzin_colliery } b:building_anzin_colliery = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_misr }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_textile_mill } b:building_textile_mill = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_cotton_plantation } b:building_cotton_plantation = { te_pa_wage_building = { JOBS = 10000 } } }
+			if = { limit = { has_building = building_misr_mahalla_textile_complex } b:building_misr_mahalla_textile_complex = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_mitsubishi }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_shipyard } b:building_shipyard = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_iron_mine } b:building_iron_mine = { te_pa_wage_building = { JOBS = 7000 } } }
+			if = { limit = { has_building = building_paper_mill } b:building_paper_mill = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_mitsubishi_nagasaki_shipyard } b:building_mitsubishi_nagasaki_shipyard = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_mitsui }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_textile_mill } b:building_textile_mill = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_silk_plantation } b:building_silk_plantation = { te_pa_wage_building = { JOBS = 7000 } } }
+			if = { limit = { has_building = building_dye_plantation } b:building_dye_plantation = { te_pa_wage_building = { JOBS = 9000 } } }
+			if = { limit = { has_building = building_mitsui_trading_house } b:building_mitsui_trading_house = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_monsanto }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_chemical_plant } b:building_chemical_plant = { te_pa_wage_building = { JOBS = 5500 } } }
+			if = { limit = { has_building = building_maize_farm } b:building_maize_farm = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_cotton_plantation } b:building_cotton_plantation = { te_pa_wage_building = { JOBS = 10000 } } }
+			if = { limit = { has_building = building_sugar_plantation } b:building_sugar_plantation = { te_pa_wage_building = { JOBS = 12000 } } }
+			if = { limit = { has_building = building_synthetics_plant_sugar } b:building_synthetics_plant_sugar = { te_pa_wage_building = { JOBS = 5500 } } }
+			if = { limit = { has_building = building_monsanto_chesterfield_center } b:building_monsanto_chesterfield_center = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_moscow_irrigation_company }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_cotton_plantation } b:building_cotton_plantation = { te_pa_wage_building = { JOBS = 10000 } } }
+			if = { limit = { has_building = building_rice_farm } b:building_rice_farm = { te_pa_wage_building = { JOBS = 10000 } } }
+			if = { limit = { has_building = building_moscow_irrigation_cotton_depot } b:building_moscow_irrigation_cotton_depot = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_mozambique_company }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_cotton_plantation } b:building_cotton_plantation = { te_pa_wage_building = { JOBS = 10000 } } }
+			if = { limit = { has_building = building_tea_plantation } b:building_tea_plantation = { te_pa_wage_building = { JOBS = 9000 } } }
+			if = { limit = { has_building = building_millet_farm } b:building_millet_farm = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_mozambique_company_beira_concession } b:building_mozambique_company_beira_concession = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_nam_dinh }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_textile_mill } b:building_textile_mill = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_nam_dinh_textile_plant } b:building_nam_dinh_textile_plant = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_national_iranian_oil }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_oil_rig } b:building_oil_rig = { te_pa_wage_building = { JOBS = 7000 } } }
+			if = { limit = { has_building = building_nioc_masjed_soleyman_field } b:building_nioc_masjed_soleyman_field = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_nederlandse_petroleum }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_oil_rig } b:building_oil_rig = { te_pa_wage_building = { JOBS = 7000 } } }
+			if = { limit = { has_building = building_nederlandse_petroleum_pangkalan_depot } b:building_nederlandse_petroleum_pangkalan_depot = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_netflix }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_art_academy } b:building_art_academy = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_network_infrastructure } b:building_network_infrastructure = { te_pa_wage_building = { JOBS = 500 } } }
+			if = { limit = { has_building = building_netflix_animation_studios } b:building_netflix_animation_studios = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_neurovault }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_software_industry } b:building_software_industry = { te_pa_wage_building = { JOBS = 2500 } } }
+			if = { limit = { has_building = building_electronic_components_and_semiconductor_industry } b:building_electronic_components_and_semiconductor_industry = { te_pa_wage_building = { JOBS = 4500 } } }
+			if = { limit = { has_building = building_mind_upload_nexus } b:building_mind_upload_nexus = { te_pa_wage_building = { JOBS = 10000 } } }
+			if = { limit = { has_building = building_neurovault_hq } b:building_neurovault_hq = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_nhm }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_coffee_plantation } b:building_coffee_plantation = { te_pa_wage_building = { JOBS = 10500 } } }
+			if = { limit = { has_building = building_sugar_plantation } b:building_sugar_plantation = { te_pa_wage_building = { JOBS = 12000 } } }
+			if = { limit = { has_building = building_dye_plantation } b:building_dye_plantation = { te_pa_wage_building = { JOBS = 9000 } } }
+			if = { limit = { has_building = building_nhm_factorij_batavia } b:building_nhm_factorij_batavia = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_nicolas_portalis }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_silk_plantation } b:building_silk_plantation = { te_pa_wage_building = { JOBS = 7000 } } }
+			if = { limit = { has_building = building_portalis_lyon_silk_house } b:building_portalis_lyon_silk_house = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_nintendo }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_art_academy } b:building_art_academy = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_electrics_industry_appliances } b:building_electrics_industry_appliances = { te_pa_wage_building = { JOBS = 4500 } } }
+			if = { limit = { has_building = building_software_industry } b:building_software_industry = { te_pa_wage_building = { JOBS = 2500 } } }
+			if = { limit = { has_building = building_nintendo_development_center } b:building_nintendo_development_center = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_noda_shoyu }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_food_industry } b:building_food_industry = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_noda_shoyu_goyogura } b:building_noda_shoyu_goyogura = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_nokia }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_paper_mill } b:building_paper_mill = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_logging_camp } b:building_logging_camp = { te_pa_wage_building = { JOBS = 7000 } } }
+			if = { limit = { has_building = building_power_plant } b:building_power_plant = { te_pa_wage_building = { JOBS = 1000 } } }
+			if = { limit = { has_building = building_software_industry } b:building_software_industry = { te_pa_wage_building = { JOBS = 2500 } } }
+			if = { limit = { has_building = building_nokia_cable_works } b:building_nokia_cable_works = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_norsk_hydro }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_chemical_plant } b:building_chemical_plant = { te_pa_wage_building = { JOBS = 5500 } } }
+			if = { limit = { has_building = building_power_plant } b:building_power_plant = { te_pa_wage_building = { JOBS = 1000 } } }
+			if = { limit = { has_building = building_norsk_hydro_rjukan_plant } b:building_norsk_hydro_rjukan_plant = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_novo_nordisk }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_synthetics_plant_opium } b:building_synthetics_plant_opium = { te_pa_wage_building = { JOBS = 7000 } } }
+			if = { limit = { has_building = building_synthetics_plant_biomass } b:building_synthetics_plant_biomass = { te_pa_wage_building = { JOBS = 5500 } } }
+			if = { limit = { has_building = building_synthetics_plant_sugar } b:building_synthetics_plant_sugar = { te_pa_wage_building = { JOBS = 5500 } } }
+			if = { limit = { has_building = building_novo_nordisk_kalundborg_plant } b:building_novo_nordisk_kalundborg_plant = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_nvidia }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_electronic_components_and_semiconductor_industry } b:building_electronic_components_and_semiconductor_industry = { te_pa_wage_building = { JOBS = 4500 } } }
+			if = { limit = { has_building = building_software_industry } b:building_software_industry = { te_pa_wage_building = { JOBS = 2500 } } }
+			if = { limit = { has_building = building_nvidia_endeavor_campus } b:building_nvidia_endeavor_campus = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_oesterreichisch_alpine_montangesellschaft }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_steel_mill } b:building_steel_mill = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_iron_mine } b:building_iron_mine = { te_pa_wage_building = { JOBS = 7000 } } }
+			if = { limit = { has_building = building_alpine_donawitz_steelworks } b:building_alpine_donawitz_steelworks = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_oevg }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_arms_industry } b:building_arms_industry = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_artillery_foundry } b:building_artillery_foundry = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_oevg_steyr_arms_works } b:building_oevg_steyr_arms_works = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_office_cherifien_des_phosphates }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_sulfur_mine } b:building_sulfur_mine = { te_pa_wage_building = { JOBS = 7000 } } }
+			if = { limit = { has_building = building_chemical_plant } b:building_chemical_plant = { te_pa_wage_building = { JOBS = 5500 } } }
+			if = { limit = { has_building = building_ocp_khouribga_mine } b:building_ocp_khouribga_mine = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_ong_lung_sheng_tea_company }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_tea_plantation } b:building_tea_plantation = { te_pa_wage_building = { JOBS = 9000 } } }
+			if = { limit = { has_building = building_ong_lung_sheng_tea_warehouse } b:building_ong_lung_sheng_tea_warehouse = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_openai }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_software_industry } b:building_software_industry = { te_pa_wage_building = { JOBS = 2500 } } }
+			if = { limit = { has_building = building_openai_research_lab } b:building_openai_research_lab = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_opium_export_monopoly }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_opium_plantation } b:building_opium_plantation = { te_pa_wage_building = { JOBS = 7000 } } }
+			if = { limit = { has_building = building_opium_ghazipur_factory } b:building_opium_ghazipur_factory = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_oracle }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_software_industry } b:building_software_industry = { te_pa_wage_building = { JOBS = 2500 } } }
+			if = { limit = { has_building = building_network_infrastructure } b:building_network_infrastructure = { te_pa_wage_building = { JOBS = 500 } } }
+			if = { limit = { has_building = building_oracle_cloud_data_center } b:building_oracle_cloud_data_center = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_orient_express }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_railway } b:building_railway = { te_pa_wage_building = { JOBS = 1000 } } }
+			if = { limit = { has_building = building_orient_express_sirkeci_terminal } b:building_orient_express_sirkeci_terminal = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_oriental_consolidated_mining }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_gold_mine } b:building_gold_mine = { te_pa_wage_building = { JOBS = 7000 } } }
+			if = { limit = { has_building = building_logging_camp } b:building_logging_camp = { te_pa_wage_building = { JOBS = 7000 } } }
+			if = { limit = { has_building = building_ocmc_unsan_gold_mines } b:building_ocmc_unsan_gold_mines = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_oriental_development_company }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_rice_farm } b:building_rice_farm = { te_pa_wage_building = { JOBS = 10000 } } }
+			if = { limit = { has_building = building_millet_farm } b:building_millet_farm = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_wheat_farm } b:building_wheat_farm = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_oriental_dev_kunsan_granary } b:building_oriental_dev_kunsan_granary = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_ottoman_tobacco_regie }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_tobacco_plantation } b:building_tobacco_plantation = { te_pa_wage_building = { JOBS = 11000 } } }
+			if = { limit = { has_building = building_tobacco_regie_cibali_factory } b:building_tobacco_regie_cibali_factory = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_panama_company }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_trade_center } b:building_trade_center = { te_pa_wage_building = { JOBS = 1000 } } }
+			if = { limit = { has_building = building_port } b:building_port = { te_pa_wage_building = { JOBS = 100 } } }
+			if = { limit = { has_building = building_panama_company_culebra_cut } b:building_panama_company_culebra_cut = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_paradox }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_art_academy } b:building_art_academy = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_electrics_industry } b:building_electrics_industry = { te_pa_wage_building = { JOBS = 4500 } } }
+			if = { limit = { has_building = building_paradox_kvarnholmen_studio } b:building_paradox_kvarnholmen_studio = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_pedro_domecq }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_vineyard } b:building_vineyard = { te_pa_wage_building = { JOBS = 7000 } } }
+			if = { limit = { has_building = building_food_industry } b:building_food_industry = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_pedro_domecq_jerez_bodega } b:building_pedro_domecq_jerez_bodega = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_pernambuco_textiles }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_textile_mill } b:building_textile_mill = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_pernambuco_recife_cotton_mill } b:building_pernambuco_recife_cotton_mill = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_perskhlopok }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_cotton_plantation } b:building_cotton_plantation = { te_pa_wage_building = { JOBS = 10000 } } }
+			if = { limit = { has_building = building_perskhlopok_cotton_combines } b:building_perskhlopok_cotton_combines = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_persshelk }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_silk_plantation } b:building_silk_plantation = { te_pa_wage_building = { JOBS = 7000 } } }
+			if = { limit = { has_building = building_persshelk_silk_reeling_house } b:building_persshelk_silk_reeling_house = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_peruvian_amazon }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_rubber_plantation } b:building_rubber_plantation = { te_pa_wage_building = { JOBS = 9000 } } }
+			if = { limit = { has_building = building_peruvian_amazon_iquitos_depot } b:building_peruvian_amazon_iquitos_depot = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_petrobras }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_oil_rig } b:building_oil_rig = { te_pa_wage_building = { JOBS = 7000 } } }
+			if = { limit = { has_building = building_petrobras_cenpes_center } b:building_petrobras_cenpes_center = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_pfizer }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_chemical_plant } b:building_chemical_plant = { te_pa_wage_building = { JOBS = 5500 } } }
+			if = { limit = { has_building = building_synthetics_plant_opium } b:building_synthetics_plant_opium = { te_pa_wage_building = { JOBS = 7000 } } }
+			if = { limit = { has_building = building_pfizer_rd_campus } b:building_pfizer_rd_campus = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_philips }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_electrics_industry } b:building_electrics_industry = { te_pa_wage_building = { JOBS = 4500 } } }
+			if = { limit = { has_building = building_electrics_industry_radio } b:building_electrics_industry_radio = { te_pa_wage_building = { JOBS = 4500 } } }
+			if = { limit = { has_building = building_electrics_industry_appliances } b:building_electrics_industry_appliances = { te_pa_wage_building = { JOBS = 4500 } } }
+			if = { limit = { has_building = building_philips_eindhoven_natlab } b:building_philips_eindhoven_natlab = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_pirelli }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_rubber_plantation } b:building_rubber_plantation = { te_pa_wage_building = { JOBS = 9000 } } }
+			if = { limit = { has_building = building_synthetics_plant_rubber } b:building_synthetics_plant_rubber = { te_pa_wage_building = { JOBS = 5500 } } }
+			if = { limit = { has_building = building_pirelli_bicocca_plant } b:building_pirelli_bicocca_plant = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_poznanski_cotton_products }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_textile_mill } b:building_textile_mill = { te_pa_wage_building = { JOBS = 5000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_prussian_state_railways }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_railway } b:building_railway = { te_pa_wage_building = { JOBS = 1000 } } }
+			if = { limit = { has_building = building_prussian_railway_directorate } b:building_prussian_railway_directorate = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_putilov_company }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_motor_industry } b:building_motor_industry = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_artillery_foundry } b:building_artillery_foundry = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_shipyard } b:building_shipyard = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_putilov_works } b:building_putilov_works = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_ralli_brothers }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_rice_farm } b:building_rice_farm = { te_pa_wage_building = { JOBS = 10000 } } }
+			if = { limit = { has_building = building_wheat_farm } b:building_wheat_farm = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_ralli_odessa_grain_elevator } b:building_ralli_odessa_grain_elevator = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_ramirez }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_food_industry } b:building_food_industry = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_fishing_wharf } b:building_fishing_wharf = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_ramirez_vila_real_cannery } b:building_ramirez_vila_real_cannery = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_rejoovenesense }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_synthetics_plant_opium } b:building_synthetics_plant_opium = { te_pa_wage_building = { JOBS = 7000 } } }
+			if = { limit = { has_building = building_synthetics_plant_biomass } b:building_synthetics_plant_biomass = { te_pa_wage_building = { JOBS = 5500 } } }
+			if = { limit = { has_building = building_rejoovenesense_compound } b:building_rejoovenesense_compound = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_rekal }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_software_industry } b:building_software_industry = { te_pa_wage_building = { JOBS = 2500 } } }
+			if = { limit = { has_building = building_mind_upload_nexus } b:building_mind_upload_nexus = { te_pa_wage_building = { JOBS = 10000 } } }
+			if = { limit = { has_building = building_network_infrastructure } b:building_network_infrastructure = { te_pa_wage_building = { JOBS = 500 } } }
+			if = { limit = { has_building = building_rekal_hq } b:building_rekal_hq = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_reliance }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_oil_rig } b:building_oil_rig = { te_pa_wage_building = { JOBS = 7000 } } }
+			if = { limit = { has_building = building_chemical_plant } b:building_chemical_plant = { te_pa_wage_building = { JOBS = 5500 } } }
+			if = { limit = { has_building = building_network_infrastructure } b:building_network_infrastructure = { te_pa_wage_building = { JOBS = 500 } } }
+			if = { limit = { has_building = building_reliance_jamnagar_refinery } b:building_reliance_jamnagar_refinery = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_renault }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_automotive_industry } b:building_automotive_industry = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_motor_industry } b:building_motor_industry = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_renault_billancourt_plant } b:building_renault_billancourt_plant = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_resita_works }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_iron_mine } b:building_iron_mine = { te_pa_wage_building = { JOBS = 7000 } } }
+			if = { limit = { has_building = building_tooling_workshop } b:building_tooling_workshop = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_steel_mill } b:building_steel_mill = { te_pa_wage_building = { JOBS = 5000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_rheinmetall }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_artillery_foundry } b:building_artillery_foundry = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_munition_plant } b:building_munition_plant = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_explosives_factory } b:building_explosives_factory = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_rheinmetall_unterluss_proving_ground } b:building_rheinmetall_unterluss_proving_ground = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_ricordi }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_art_academy } b:building_art_academy = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_ricordi_galleria_vittorio_emanuele } b:building_ricordi_galleria_vittorio_emanuele = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_roche }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_chemical_plant } b:building_chemical_plant = { te_pa_wage_building = { JOBS = 5500 } } }
+			if = { limit = { has_building = building_synthetics_plant_opium } b:building_synthetics_plant_opium = { te_pa_wage_building = { JOBS = 7000 } } }
+			if = { limit = { has_building = building_roche_tower } b:building_roche_tower = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_rodriguez_arguelles_y_cia }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_tobacco_plantation } b:building_tobacco_plantation = { te_pa_wage_building = { JOBS = 11000 } } }
+			if = { limit = { has_building = building_rodriguez_arguelles_havana_tobacco_house } b:building_rodriguez_arguelles_havana_tobacco_house = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_rolls_royce }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_automotive_industry } b:building_automotive_industry = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_motor_industry } b:building_motor_industry = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_aerospace_industry } b:building_aerospace_industry = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_rolls_royce_derby_works } b:building_rolls_royce_derby_works = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_romanian_star }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_oil_rig } b:building_oil_rig = { te_pa_wage_building = { JOBS = 7000 } } }
+			if = { limit = { has_building = building_romanian_star_ploiesti_refinery } b:building_romanian_star_ploiesti_refinery = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_rosatom }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_nuclear_plant } b:building_nuclear_plant = { te_pa_wage_building = { JOBS = 1100 } } }
+			if = { limit = { has_building = building_power_plant } b:building_power_plant = { te_pa_wage_building = { JOBS = 1000 } } }
+			if = { limit = { has_building = building_advanced_material_fabricator } b:building_advanced_material_fabricator = { te_pa_wage_building = { JOBS = 300 } } }
+			if = { limit = { has_building = building_rosatom_mayak_association } b:building_rosatom_mayak_association = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_roscosmos }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_aerospace_industry } b:building_aerospace_industry = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_roscosmos_vostochny_cosmodrome } b:building_roscosmos_vostochny_cosmodrome = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_rosen_association }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_synthetics_plant_meat } b:building_synthetics_plant_meat = { te_pa_wage_building = { JOBS = 5500 } } }
+			if = { limit = { has_building = building_synthetics_plant_biomass } b:building_synthetics_plant_biomass = { te_pa_wage_building = { JOBS = 5500 } } }
+			if = { limit = { has_building = building_robotics_industry } b:building_robotics_industry = { te_pa_wage_building = { JOBS = 4500 } } }
+			if = { limit = { has_building = building_livestock_ranch } b:building_livestock_ranch = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_rosen_association_hq } b:building_rosen_association_hq = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_rossi }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_arms_industry } b:building_arms_industry = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_munition_plant } b:building_munition_plant = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_rossi_sao_leopoldo_arms_factory } b:building_rossi_sao_leopoldo_arms_factory = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_russian_american_company }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_logging_camp } b:building_logging_camp = { te_pa_wage_building = { JOBS = 7000 } } }
+			if = { limit = { has_building = building_whaling_station } b:building_whaling_station = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_port } b:building_port = { te_pa_wage_building = { JOBS = 100 } } }
+			if = { limit = { has_building = building_rac_sitka_trading_post } b:building_rac_sitka_trading_post = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_russo-baltic_wagon_factory }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_automotive_industry } b:building_automotive_industry = { te_pa_wage_building = { JOBS = 5000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_saint_etienne }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_arms_industry } b:building_arms_industry = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_artillery_foundry } b:building_artillery_foundry = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_munition_plant } b:building_munition_plant = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_saint_etienne_arms_manufactory } b:building_saint_etienne_arms_manufactory = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_samsung }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_electrics_industry_appliances } b:building_electrics_industry_appliances = { te_pa_wage_building = { JOBS = 4500 } } }
+			if = { limit = { has_building = building_electrics_industry_radio } b:building_electrics_industry_radio = { te_pa_wage_building = { JOBS = 4500 } } }
+			if = { limit = { has_building = building_shipyard } b:building_shipyard = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_samsung_digital_city } b:building_samsung_digital_city = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_san_miguel }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_food_industry } b:building_food_industry = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_san_miguel_manila_brewery } b:building_san_miguel_manila_brewery = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_sao_paulo_railway }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_railway } b:building_railway = { te_pa_wage_building = { JOBS = 1000 } } }
+			if = { limit = { has_building = building_sao_paulo_railway_paranapiacaba_workshop } b:building_sao_paulo_railway_paranapiacaba_workshop = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_sap }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_software_industry } b:building_software_industry = { te_pa_wage_building = { JOBS = 2500 } } }
+			if = { limit = { has_building = building_railway } b:building_railway = { te_pa_wage_building = { JOBS = 1000 } } }
+			if = { limit = { has_building = building_sap_headquarters } b:building_sap_headquarters = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_saudi_aramco }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_oil_rig } b:building_oil_rig = { te_pa_wage_building = { JOBS = 7000 } } }
+			if = { limit = { has_building = building_saudi_aramco_abqaiq_plant } b:building_saudi_aramco_abqaiq_plant = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_savva_morozov }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_textile_mill } b:building_textile_mill = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_morozov_orekhovo_zuevo_mills } b:building_morozov_orekhovo_zuevo_mills = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_schichau }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_motor_industry } b:building_motor_industry = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_shipyard } b:building_shipyard = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_schichau_elbing_shipyard } b:building_schichau_elbing_shipyard = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_schneider_creusot }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_steel_mill } b:building_steel_mill = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_artillery_foundry } b:building_artillery_foundry = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_motor_industry } b:building_motor_industry = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_schneider_le_creusot } b:building_schneider_le_creusot = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_secn }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_shipyard } b:building_shipyard = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_steel_mill } b:building_steel_mill = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_secn_ferrol_shipyard } b:building_secn_ferrol_shipyard = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_shell }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_oil_rig } b:building_oil_rig = { te_pa_wage_building = { JOBS = 7000 } } }
+			if = { limit = { has_building = building_chemical_plant } b:building_chemical_plant = { te_pa_wage_building = { JOBS = 5500 } } }
+			if = { limit = { has_building = building_synthetics_plant_rubber } b:building_synthetics_plant_rubber = { te_pa_wage_building = { JOBS = 5500 } } }
+			if = { limit = { has_building = building_shell_pernis_refinery } b:building_shell_pernis_refinery = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_sherkat_shemali }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_cotton_plantation } b:building_cotton_plantation = { te_pa_wage_building = { JOBS = 10000 } } }
+			if = { limit = { has_building = building_sherkat_shemali_cotton_gin } b:building_sherkat_shemali_cotton_gin = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_sherkate_eslamiya }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_textile_mill } b:building_textile_mill = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_sherkate_eslamiya_isfahan_mill } b:building_sherkate_eslamiya_isfahan_mill = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_shopify }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_software_industry } b:building_software_industry = { te_pa_wage_building = { JOBS = 2500 } } }
+			if = { limit = { has_building = building_network_infrastructure } b:building_network_infrastructure = { te_pa_wage_building = { JOBS = 500 } } }
+			if = { limit = { has_building = building_highway } b:building_highway = { te_pa_wage_building = { JOBS = 1500 } } }
+			if = { limit = { has_building = building_shopify_fulfillment_hub } b:building_shopify_fulfillment_hub = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_siam_electrical_company_limited }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_power_plant } b:building_power_plant = { te_pa_wage_building = { JOBS = 1000 } } }
+			if = { limit = { has_building = building_siam_electric_wat_liab_station } b:building_siam_electric_wat_liab_station = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_sibur }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_chemical_plant } b:building_chemical_plant = { te_pa_wage_building = { JOBS = 5500 } } }
+			if = { limit = { has_building = building_synthetics_plant_rubber } b:building_synthetics_plant_rubber = { te_pa_wage_building = { JOBS = 5500 } } }
+			if = { limit = { has_building = building_oil_rig } b:building_oil_rig = { te_pa_wage_building = { JOBS = 7000 } } }
+			if = { limit = { has_building = building_sibur_tobolsk_complex } b:building_sibur_tobolsk_complex = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_siemens_and_halske }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_electrics_industry } b:building_electrics_industry = { te_pa_wage_building = { JOBS = 4500 } } }
+			if = { limit = { has_building = building_electrics_industry_appliances } b:building_electrics_industry_appliances = { te_pa_wage_building = { JOBS = 4500 } } }
+			if = { limit = { has_building = building_siemens_erlangen_campus } b:building_siemens_erlangen_campus = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_skoda }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_steel_mill } b:building_steel_mill = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_motor_industry } b:building_motor_industry = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_artillery_foundry } b:building_artillery_foundry = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_skoda_pilsen_works } b:building_skoda_pilsen_works = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_societe_francaise_charbonnages_du_tonkin }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_coal_mine } b:building_coal_mine = { te_pa_wage_building = { JOBS = 7000 } } }
+			if = { limit = { has_building = building_logging_camp } b:building_logging_camp = { te_pa_wage_building = { JOBS = 7000 } } }
+			if = { limit = { has_building = building_sfct_hon_gai_collieries } b:building_sfct_hon_gai_collieries = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_societe_mokta_el_hadid }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_iron_mine } b:building_iron_mine = { te_pa_wage_building = { JOBS = 7000 } } }
+			if = { limit = { has_building = building_sulfur_mine } b:building_sulfur_mine = { te_pa_wage_building = { JOBS = 7000 } } }
+			if = { limit = { has_building = building_mokta_el_hadid_beni_saf_mine } b:building_mokta_el_hadid_beni_saf_mine = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_softbank }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_network_infrastructure } b:building_network_infrastructure = { te_pa_wage_building = { JOBS = 500 } } }
+			if = { limit = { has_building = building_softbank_vision_fund_hq } b:building_softbank_vision_fund_hq = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_sony }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_electrics_industry_appliances } b:building_electrics_industry_appliances = { te_pa_wage_building = { JOBS = 4500 } } }
+			if = { limit = { has_building = building_electronic_components_and_semiconductor_industry } b:building_electronic_components_and_semiconductor_industry = { te_pa_wage_building = { JOBS = 4500 } } }
+			if = { limit = { has_building = building_art_academy } b:building_art_academy = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_sony_pictures_studios } b:building_sony_pictures_studios = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_spacex }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_aerospace_industry } b:building_aerospace_industry = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_spacex_starbase } b:building_spacex_starbase = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_stabilimento_tecnico_di_fiume }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_shipyard } b:building_shipyard = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_explosives_factory } b:building_explosives_factory = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_stf_fiume_torpedo_works } b:building_stf_fiume_torpedo_works = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_standard_oil }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_oil_rig } b:building_oil_rig = { te_pa_wage_building = { JOBS = 7000 } } }
+			if = { limit = { has_building = building_railway } b:building_railway = { te_pa_wage_building = { JOBS = 1000 } } }
+			if = { limit = { has_building = building_standard_oil_refinery } b:building_standard_oil_refinery = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_steel_brothers }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_oil_rig } b:building_oil_rig = { te_pa_wage_building = { JOBS = 7000 } } }
+			if = { limit = { has_building = building_rice_farm } b:building_rice_farm = { te_pa_wage_building = { JOBS = 10000 } } }
+			if = { limit = { has_building = building_steel_brothers_syriam_depot } b:building_steel_brothers_syriam_depot = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_stt }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_shipyard } b:building_shipyard = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_artillery_foundry } b:building_artillery_foundry = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_stt_haskoy_shipyard } b:building_stt_haskoy_shipyard = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_sudamericana_de_vapores }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_shipyard } b:building_shipyard = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_sudamericana_valparaiso_pier } b:building_sudamericana_valparaiso_pier = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_suez_company }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_trade_center } b:building_trade_center = { te_pa_wage_building = { JOBS = 1000 } } }
+			if = { limit = { has_building = building_port } b:building_port = { te_pa_wage_building = { JOBS = 100 } } }
+			if = { limit = { has_building = building_suez_company_ismailia_hq } b:building_suez_company_ismailia_hq = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_sumitomo }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_copper_mine } b:building_copper_mine = { te_pa_wage_building = { JOBS = 7000 } } }
+			if = { limit = { has_building = building_steel_mill } b:building_steel_mill = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_chemical_plant } b:building_chemical_plant = { te_pa_wage_building = { JOBS = 5500 } } }
+			if = { limit = { has_building = building_sumitomo_besshi_mine } b:building_sumitomo_besshi_mine = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_sunhwaguk }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_tobacco_plantation } b:building_tobacco_plantation = { te_pa_wage_building = { JOBS = 11000 } } }
+			if = { limit = { has_building = building_rice_farm } b:building_rice_farm = { te_pa_wage_building = { JOBS = 10000 } } }
+			if = { limit = { has_building = building_sunhwaguk_seoul_tobacco_factory } b:building_sunhwaguk_seoul_tobacco_factory = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_tashkent_railroad }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_railway } b:building_railway = { te_pa_wage_building = { JOBS = 1000 } } }
+			if = { limit = { has_building = building_tashkent_railroad_workshops } b:building_tashkent_railroad_workshops = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_tata }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_textile_mill } b:building_textile_mill = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_steel_mill } b:building_steel_mill = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_tata_jamshedpur_works } b:building_tata_jamshedpur_works = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_tencent }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_software_industry } b:building_software_industry = { te_pa_wage_building = { JOBS = 2500 } } }
+			if = { limit = { has_building = building_art_academy } b:building_art_academy = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_network_infrastructure } b:building_network_infrastructure = { te_pa_wage_building = { JOBS = 500 } } }
+			if = { limit = { has_building = building_tencent_seafront_towers } b:building_tencent_seafront_towers = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_tessier_ashpool }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_software_industry } b:building_software_industry = { te_pa_wage_building = { JOBS = 2500 } } }
+			if = { limit = { has_building = building_network_infrastructure } b:building_network_infrastructure = { te_pa_wage_building = { JOBS = 500 } } }
+			if = { limit = { has_building = building_mind_upload_nexus } b:building_mind_upload_nexus = { te_pa_wage_building = { JOBS = 10000 } } }
+			if = { limit = { has_building = building_tessier_ashpool_hq } b:building_tessier_ashpool_hq = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_thyssen }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_steel_mill } b:building_steel_mill = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_iron_mine } b:building_iron_mine = { te_pa_wage_building = { JOBS = 7000 } } }
+			if = { limit = { has_building = building_thyssen_steelworks } b:building_thyssen_steelworks = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_tokyo_electric_light_company }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_power_plant } b:building_power_plant = { te_pa_wage_building = { JOBS = 1000 } } }
+			if = { limit = { has_building = building_tokyo_electric_asakusa_station } b:building_tokyo_electric_asakusa_station = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_toyota }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_automotive_industry } b:building_automotive_industry = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_robotics_industry } b:building_robotics_industry = { te_pa_wage_building = { JOBS = 4500 } } }
+			if = { limit = { has_building = building_toyota_kaikan_plant } b:building_toyota_kaikan_plant = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_trubia }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_arms_industry } b:building_arms_industry = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_artillery_foundry } b:building_artillery_foundry = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_trubia_cannon_foundry } b:building_trubia_cannon_foundry = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_tsmc }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_electronic_components_and_semiconductor_industry } b:building_electronic_components_and_semiconductor_industry = { te_pa_wage_building = { JOBS = 4500 } } }
+			if = { limit = { has_building = building_advanced_material_fabricator } b:building_advanced_material_fabricator = { te_pa_wage_building = { JOBS = 300 } } }
+			if = { limit = { has_building = building_tsmc_fab_18 } b:building_tsmc_fab_18 = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_turkish_petroleum }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_oil_rig } b:building_oil_rig = { te_pa_wage_building = { JOBS = 7000 } } }
+			if = { limit = { has_building = building_turkish_petroleum_kirkuk_depot } b:building_turkish_petroleum_kirkuk_depot = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_tycho_manufacturing }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_aerospace_industry } b:building_aerospace_industry = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_space_elevator } b:building_space_elevator = { te_pa_wage_building = { JOBS = 10000 } } }
+			if = { limit = { has_building = building_advanced_material_fabricator } b:building_advanced_material_fabricator = { te_pa_wage_building = { JOBS = 300 } } }
+			if = { limit = { has_building = building_tycho_manufacturing_hq } b:building_tycho_manufacturing_hq = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_uniao_fabril }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_chemical_plant } b:building_chemical_plant = { te_pa_wage_building = { JOBS = 5500 } } }
+			if = { limit = { has_building = building_wheat_farm } b:building_wheat_farm = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_tobacco_plantation } b:building_tobacco_plantation = { te_pa_wage_building = { JOBS = 11000 } } }
+			if = { limit = { has_building = building_uniao_fabril_barreiro_plant } b:building_uniao_fabril_barreiro_plant = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_united_fruit }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_sugar_plantation } b:building_sugar_plantation = { te_pa_wage_building = { JOBS = 12000 } } }
+			if = { limit = { has_building = building_banana_plantation } b:building_banana_plantation = { te_pa_wage_building = { JOBS = 8000 } } }
+			if = { limit = { has_building = building_united_fruit_great_white_fleet_terminal } b:building_united_fruit_great_white_fleet_terminal = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_united_tobacco_factories }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_tobacco_plantation } b:building_tobacco_plantation = { te_pa_wage_building = { JOBS = 11000 } } }
+			if = { limit = { has_building = building_united_tobacco_moscow_plant } b:building_united_tobacco_moscow_plant = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_universal }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_art_academy } b:building_art_academy = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_universal_studios_hollywood } b:building_universal_studios_hollywood = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_ursus }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_motor_industry } b:building_motor_industry = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_ursus_warsaw_tractor_plant } b:building_ursus_warsaw_tractor_plant = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_us_steel }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_steel_mill } b:building_steel_mill = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_iron_mine } b:building_iron_mine = { te_pa_wage_building = { JOBS = 7000 } } }
+			if = { limit = { has_building = building_coal_mine } b:building_coal_mine = { te_pa_wage_building = { JOBS = 7000 } } }
+			if = { limit = { has_building = building_carnegie_homestead_mill } b:building_carnegie_homestead_mill = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_vale }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_iron_mine } b:building_iron_mine = { te_pa_wage_building = { JOBS = 7000 } } }
+			if = { limit = { has_building = building_nickel_cobalt_mine } b:building_nickel_cobalt_mine = { te_pa_wage_building = { JOBS = 7000 } } }
+			if = { limit = { has_building = building_manganese_mine } b:building_manganese_mine = { te_pa_wage_building = { JOBS = 7000 } } }
+			if = { limit = { has_building = building_bauxite_mine } b:building_bauxite_mine = { te_pa_wage_building = { JOBS = 7000 } } }
+			if = { limit = { has_building = building_copper_mine } b:building_copper_mine = { te_pa_wage_building = { JOBS = 7000 } } }
+			if = { limit = { has_building = building_potash_mine } b:building_potash_mine = { te_pa_wage_building = { JOBS = 7000 } } }
+			if = { limit = { has_building = building_ocean_mine } b:building_ocean_mine = { te_pa_wage_building = { JOBS = 1000 } } }
+			if = { limit = { has_building = building_steel_mill } b:building_steel_mill = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_vale_carajas_mine } b:building_vale_carajas_mine = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_van_vlissingen_en_dudok_van_heel }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_motor_industry } b:building_motor_industry = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_tooling_workshop } b:building_tooling_workshop = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_shipyard } b:building_shipyard = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_van_vlissingen_oostenburg_works } b:building_van_vlissingen_oostenburg_works = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_verizon }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_network_infrastructure } b:building_network_infrastructure = { te_pa_wage_building = { JOBS = 500 } } }
+			if = { limit = { has_building = building_electrics_industry } b:building_electrics_industry = { te_pa_wage_building = { JOBS = 4500 } } }
+			if = { limit = { has_building = building_verizon_building } b:building_verizon_building = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_vodka_monopoly }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_food_industry } b:building_food_industry = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_vineyard } b:building_vineyard = { te_pa_wage_building = { JOBS = 7000 } } }
+			if = { limit = { has_building = building_vodka_monopoly_warehouse } b:building_vodka_monopoly_warehouse = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_volkswagen }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_automotive_industry } b:building_automotive_industry = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_motor_industry } b:building_motor_industry = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_highway } b:building_highway = { te_pa_wage_building = { JOBS = 1500 } } }
+			if = { limit = { has_building = building_volkswagen_autostadt } b:building_volkswagen_autostadt = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_wadia_shipbuilders }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_shipyard } b:building_shipyard = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_artillery_foundry } b:building_artillery_foundry = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_wadia_bombay_dockyard } b:building_wadia_bombay_dockyard = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_west_ural_petroleum }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_oil_rig } b:building_oil_rig = { te_pa_wage_building = { JOBS = 7000 } } }
+			if = { limit = { has_building = building_west_ural_oil_depot } b:building_west_ural_oil_depot = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_white_star_line }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_port } b:building_port = { te_pa_wage_building = { JOBS = 100 } } }
+			if = { limit = { has_building = building_white_star_albion_house } b:building_white_star_albion_house = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_william_cramp }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_shipyard } b:building_shipyard = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_motor_industry } b:building_motor_industry = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_cramp_philadelphia_shipyard } b:building_cramp_philadelphia_shipyard = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_william_sandford }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_steel_mill } b:building_steel_mill = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_sandford_newcastle_natal_ironworks } b:building_sandford_newcastle_natal_ironworks = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_witkowitzer_bergbau_und_huttengewerkschaft }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_coal_mine } b:building_coal_mine = { te_pa_wage_building = { JOBS = 7000 } } }
+			if = { limit = { has_building = building_iron_mine } b:building_iron_mine = { te_pa_wage_building = { JOBS = 7000 } } }
+			if = { limit = { has_building = building_witkowitzer_ostrava_ironworks } b:building_witkowitzer_ostrava_ironworks = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_yasuda }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_sulfur_mine } b:building_sulfur_mine = { te_pa_wage_building = { JOBS = 7000 } } }
+			if = { limit = { has_building = building_railway } b:building_railway = { te_pa_wage_building = { JOBS = 1000 } } }
+			if = { limit = { has_building = building_port } b:building_port = { te_pa_wage_building = { JOBS = 100 } } }
+			if = { limit = { has_building = building_yasuda_atosanupuri_mine } b:building_yasuda_atosanupuri_mine = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_ynchausti_y_compania }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_food_industry } b:building_food_industry = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_port } b:building_port = { te_pa_wage_building = { JOBS = 100 } } }
+			if = { limit = { has_building = building_sugar_plantation } b:building_sugar_plantation = { te_pa_wage_building = { JOBS = 12000 } } }
+			if = { limit = { has_building = building_ynchausti_manila_trading_house } b:building_ynchausti_manila_trading_house = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_yoyodyne_propulsion }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_aerospace_industry } b:building_aerospace_industry = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_antimatter_engine } b:building_antimatter_engine = { te_pa_wage_building = { JOBS = 1000 } } }
+			if = { limit = { has_building = building_yoyodyne_propulsion_hq } b:building_yoyodyne_propulsion_hq = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
+	}
+	else_if = {
+		limit = { is_company_type = company_type:company_zastava }
+		var:te_pa_seat ?= {
+			if = { limit = { has_building = building_arms_industry } b:building_arms_industry = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_munition_plant } b:building_munition_plant = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_zastava_kragujevac_arsenal } b:building_zastava_kragujevac_arsenal = { te_pa_wage_building = { JOBS = 2000 } } }
+		}
 	}
 }

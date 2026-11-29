@@ -340,6 +340,13 @@ class MonetaryRuleSwitchTest(unittest.TestCase):
             self.assertIn(f'debug_log = "TE_SELF_CHECK {verdict} mon_rule_switch_treaties', text)
 
 
+# Private Actors' pledges to firms and the firms' backing at the next election, kept across a rule-off on purpose (the
+# owner, 2026-11-29); te_pa_resume gives their month stamps back the months the rule was off.
+KEPT_ACROSS_RULE_OFF = {"te_pa_pl_kind", "te_pa_pl_law", "te_pa_pl_good", "te_pa_pl_level", "te_pa_pl_dir",
+                        "te_pa_pl_until", "te_pa_pl_begun", "te_pa_pl_speed_month", "te_pa_pl_reminded",
+                        "te_pa_pl_set_month", "te_pa_pl_back", "te_pa_pl_back_until"}
+
+
 class PrivateActorsTeardownTest(unittest.TestCase):
     """te_pa_monthly with the rule off: te_pa_teardown once, nothing else (te_pa_core_effects.txt)."""
 
@@ -390,17 +397,29 @@ class PrivateActorsTeardownTest(unittest.TestCase):
         view = politics["te_pa_pol_view_clear"]
         self.assertIn("destroy_container", keys(view))
 
-    def test_the_teardown_takes_the_petition_and_the_pledges(self):
-        # Task 5b: the petition's record (the move itself is the actions' teardown's), and every firm's pledge, its
-        # backing at the next election and its ask, so no pledge falls due unwatched while the rule is off
+    def test_the_teardown_takes_the_petition_and_keeps_the_pledges(self):
+        # Task 5b: the petition's record and every firm's ask go (the move itself is the actions' teardown's). The
+        # government's pledges and the firms' backing at the next election are deliberately kept (the owner,
+        # 2026-11-29: off pauses, on resumes), and te_pa_resume gives back the months the rule was off.
         politics = top("common/scripted_effects/te_pa_politics_effects.txt")
         teardown = politics["te_pa_politics_teardown"]
-        self.assertLessEqual({"te_pa_pt_close", "te_pa_pledge_drop", "te_pa_move_ask_clear", "te_pa_tf_clear"},
-                             keys(teardown))
+        self.assertLessEqual({"te_pa_pt_close", "te_pa_move_ask_clear", "te_pa_tf_clear"}, keys(teardown))
+        self.assertNotIn("te_pa_pledge_drop", keys(teardown))
+        removed = {n.value for n in walk(teardown.children) if n.key in ("VAR", "remove_variable")}
+        self.assertFalse(removed & KEPT_ACROSS_RULE_OFF, "a pledge is kept while the rule is off")
+        # A firm disbanded still drops its pledge, and the drop names the kind.
         dropped = {n.value for n in walk(politics["te_pa_pledge_drop"].children) if n.key == "VAR"}
-        self.assertIn("te_pa_pl_kind", dropped)
+        self.assertLessEqual({"te_pa_pl_kind", "te_pa_pl_until"}, dropped)
+        self.assertIn("te_pa_pledge_drop", keys(politics["te_pa_politics_clear"]))
         closed = {n.value for n in walk(politics["te_pa_pt_close"].children) if n.key == "VAR"}
         self.assertLessEqual({"te_pa_pt_firm", "te_pa_pt_for", "te_pa_pt_against"}, closed)
+        # The month the rule went off is recorded once, and the resume walks the politics section's kept state.
+        core = top("common/scripted_effects/te_pa_core_effects.txt")
+        self.assertIn(("name", "te_pa_off_month"), pairs(walk(core["te_pa_teardown"].children)))
+        self.assertIn("te_pa_politics_resume", keys(core["te_pa_resume"]))
+        shifted = {n.value for n in walk(politics["te_pa_politics_resume"].children) if n.key == "VAR"}
+        self.assertEqual(shifted, {"te_pa_pl_until", "te_pa_pl_set_month", "te_pa_pl_speed_month",
+                                   "te_pa_pl_back_until"})
 
     def test_the_teardown_takes_the_laboratories(self):
         # Task 7: every firm type's laboratory modifier (generated, one a type) comes off the country; the strengths
