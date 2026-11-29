@@ -437,7 +437,10 @@ te_pa_pt_ask_output_tariff = {
 }
 
 # A law it could move to that favors it (te_pa_gen_law_pick's best), not the one being enacted (that one it speeds
-# and backs its side on, § 8.2).
+# and backs its side on, § 8.2), and while a law is being enacted, one it favors more than that one: with ties drawn,
+# its best may be another law of the same stance, and a pledge for it would compete with the enactment the firm itself
+# backs (a reviewer's finding, 2026-11-29). Both stances are the same pick's (te_pa_g_law_best, te_pa_g_law_enacting:
+# 0 for a law the table doesn't sign); with nothing being enacted the test is not read.
 te_pa_pt_ask_law = {
 	te_pa_v_law_best > 0
 	has_variable = te_pa_g_law_best_law
@@ -447,6 +450,10 @@ te_pa_pt_ask_law = {
 			te_pa_enacting_law_firm >= var:te_pa_g_law_best_law
 			te_pa_enacting_law_firm <= var:te_pa_g_law_best_law
 		}
+	}
+	trigger_if = {
+		limit = { owner = { enacting_any_law = yes } }
+		te_pa_v_law_enacting < te_pa_v_law_best
 	}
 }
 

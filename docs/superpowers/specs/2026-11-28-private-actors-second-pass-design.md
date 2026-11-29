@@ -168,8 +168,15 @@ with other factors". Market Power, 0 to 1 and shown as 0 to 100, is read at each
 | **Hold**: its share of what its market consumes | The firm's owned levels of its building types (from its headquarters, § 6.4) over every level of those types in its whole market, times one minus imports over consumption of its main output good (`market_goods_imports`, `market_goods_consumption`) | More companies in a sector; a customs union; imports |
 | **Reach**: its freedom from the world price, the largest of three | | |
 | · Protection | The import tariff on its good, as the system reads it today (`te_pa_v_out_tariff`): none 0, low ⅓, high ⅔, maximum 1; 1 under a closed trade policy; 0 where the policy lets none collect | Tariffs, trade policy |
-| · World share | Its market's production of the good over the world's (`market_goods_production`, summed over `every_market` once a year into a global cache a good), full at a quarter of the world's | The size of the country's industry |
-| · Trade advantage | Its relative export advantage in the good (`relative_export_advantage`, state goods at the market capital), 0 at −0.3 or below and 1 at 0 or above | Whatever moves the engine's Trade Advantage: trade centers, interests, trade privileges |
+| · World share | Its market's production of the good over the world's (`market_goods_production`, summed over `every_market` once a year into a global cache a good), read as its square root (**owner**, 2026-11-29: 1% reads 0.1, a quarter 0.5, all of it 1; it was full at a quarter, mine) | The size of the country's industry |
+| · Trade advantage | Its relative export advantage in the good (`relative_export_advantage`, state goods at the market capital), 0 at −0.3 or below and 1 at 0 or above; from 2026-11-29 0 at −0.10 and 1 at +0.20, par a third (the coordinator's provisional ends, for the **owner**'s "full should be rare") | Whatever moves the engine's Trade Advantage: trade centers, interests, trade privileges |
+
+**The world share is a square root** (**owner**, 2026-11-29: "I do wonder if the World Share maybe should be
+nonlinear, with 100 at 100% of global supply, and maybe 50 at 25% of supply - so maybe something like sqrt(global
+supply) * 100?"). The designer's line read a quarter of the world's production as full, so a mid-sized producer had
+most of its Reach from this part; the root reads that quarter as half. In the owner's 1926 game it took their
+Kouppas's Market Power from 0.48 to 0.33 and their steel firm's from 0.69 to 0.40, and left alone those whose Reach
+came from the trade advantage or a tariff.
 
 **A good that cannot be traded has no world price to take** (**mine**, found while building): for a firm whose main
 output is local or untradeable (electricity, services, transportation: 34 of 326 company types) Reach is 1, so its
@@ -188,7 +195,7 @@ Hold, as the owner chose; what frees a firm from the world price is read from th
 advantage, which is the owner's own test with protection added.
 
 Market Power replaces `te_pa_share` wherever share stood for power over a market: Dominance's pressure
-(Power × 125), the cartel's forming line (0.5; 0.4 with a patent pool) and its end 0.05 below it, the cartel's ceiling,
+(Power × 125; × 100 from 2026-11-29, when the owner asked for a tweak and accepted this one), the cartel's forming line (0.5; 0.4 with a patent pool) and its end 0.05 below it, the cartel's ceiling,
 the threshold notice (now "Market Power 40"), the AI government's target test, and Boldness's term (§ 6.7). The
 firm's weight in the economy (`te_pa_funds_level_share`: relief's 5%, the relief line's size) is another reading
 and does not change.
@@ -440,6 +447,23 @@ annotated sheets.
 - **Standing** gains two sources a player can see: its anchor falls by a fifth of its cartel's strength (the public
   pays the cartel's prices) and by 10 for a harsh company town, and rises by 5 for a mild one. The foundation's
   term is unchanged.
+- **Standing's four more sources** (**owner**, 2026-11-29: "All four sound good! Price is a nice idea."; the sizes
+  are first guesses). The overnight run left 43% of firms at exactly 50, since only a cartel or a company town moved
+  the neutral value. Each is its own term, written to the firm and its row:
+  - *the political climate*, ±10: in the home country the clout of the interest groups friendly to business (the
+    Industrialists, the Petite Bourgeoisie, and any other group led by a market liberal) less that of those hostile
+    to it (the Trade Unions, and any other group led by a socialist), ×20; a marginalized group counts nothing;
+  - *employment*, 0 to +10: its building types' levels in its seat state over that state's building levels, full
+    at a quarter;
+  - *wages*, ±5: the wage share at its works, 1 less profit over value added (`earnings` × its staff, against
+    `weekly_profit` × 52), 0 at a half, +5 at three quarters, −5 at a quarter; the owner: "We'll have to see how good
+    the wage proxy is", so it ships with the `wage_share` self-check and a fallback of 0;
+  - *the price of its good*, −10 to +5: its main output's price against base, −10 at 40% or more above, +5 at 20%
+    or more below; a local good counts at its seat's price, since people pay for dear electricity too.
+- **Grievance fades** (**owner**, 2026-11-29: "I might say X%/year, so if you accumulate a ton of grievance, it isn't stuck at high boldness for many decades - a generation or two should be enough to wipe the slate clean, more or less"). Each year at its turn, before anything that turn reads it, a
+  firm's Grievance loses 5% of itself (`te_pa_griev_fade`, a first guess, the coordinator's, for the owner's X): half
+  is gone in about 14 years, a quarter is left after a generation of 27, under a tenth after two. It becomes a
+  fraction; a remainder under 0.05 becomes 0, and a rescue's point never takes it below 0.
 - **The ledger** stops filling with routine money: a firm's new patronage or campaign line replaces its last line
   of the same verb (the size summed over the year) instead of adding one.
 - **Trouble's line** for the petition for protection stays at 60. A concession without a basis (+30) and a closed
@@ -543,7 +567,7 @@ hand-edited.
 
 ## 11. Calls made by the designer, for the owner to check
 
-1. Market Power's scales: world share full at a quarter of the world's production, trade advantage from −0.3 to 0,
+1. Market Power's scales: world share full at a quarter of the world's production (the owner made it a square root, 2026-11-29), trade advantage from −0.3 to 0 (−0.10 to +0.20 from 2026-11-29, provisional, the owner asking that full be rare),
    the tariff's thirds (§ 6.2). The owner approved Hold × Reach and Reach's three parts.
 2. Buying: a reserve of one year's upkeep, at most three points a holding a quarter, the goal's holding first
    (§ 6.3).

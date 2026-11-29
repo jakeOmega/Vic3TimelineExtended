@@ -28,11 +28,15 @@
 #      (an effect that saves scope:te_pa_move_nom_target if the move has a target, then calls
 #      te_pa_move_nominate = { KIND = <token> }), placed in the goal's te_pa_act_<g> list where it fits.
 #   3. Its three answers, company scope (the petitioner; scope:te_pa_home its country, scope:te_pa_mv_target the
-#      target): te_pa_answer_<token>_grant, _stand, _refuse. The frame logs the line and gives the refusal's Grievance.
+#      target): te_pa_answer_<token>_grant, _stand, _refuse. The frame logs the line and gives the refusal's Grievance;
+#      the kind's _refuse costs the firm Connections (custom_tooltip te_pa_move_refuse_conn_tt around te_pa_conn_set =
+#      { TO = te_pa_conn_after_refuse WHY = ev }), unless its refusal is an outcome of its own (RefusalTest's list).
 #   4. Its end event (the player's): the kind's text, four options calling te_pa_move_grant, _stand and _refuse with
 #      te_pa_move_why 0, and the default, te_pa_move_default (the posture decides). Each checks te_pa_on.
-#   5. Its AI weight block: te_pa_ai_lean_<token> (company scope, signed, positive toward Grant) and
-#      te_pa_ai_why_<token> (the code of its largest term), read by te_pa_move_ai_answer.
+#   5. Its AI weight block: te_pa_ai_lean_<token> (company scope, signed, positive toward Grant),
+#      te_pa_ai_why_<token> (the code of its largest term) and te_pa_ai_withhold_<token> (0, or the reason's code
+#      while an AI government won't grant it whatever the weights say; so far only a law its government doesn't
+#      favor), read by te_pa_move_ai_answer.
 #   6. Its lines: a branch for its code in te_pa_ledger_kind and te_pa_row_move_kind (te_pa_custom_loc.txt), so the
 #      ledger, the row, the notice and the alerts name it.
 #   7. (A kind that asks for a named thing: Task 5b's law or tariff.) Its declaring effect writes the ask onto the
@@ -384,7 +388,10 @@ te_pa_move_clear = {
 # ---------------------------------------------------------------------------
 # Company scope, the petitioner (scope:te_pa_home its country, scope:te_pa_mv_target the move's target if it has
 # one). KIND the kind's token. The caller sets te_pa_move_why on the firm first (0 for a player's own answer). Each
-# runs the kind's answer, logs it and copies the row. Only a refusal is a ruling against the firm: Grievance +1.
+# runs the kind's answer, logs it and copies the row. Only a refusal is a ruling against the firm: Grievance +1 here,
+# and in each kind's own refusal the Connections it costs (te_pa_move_refuse_conn through te_pa_conn_after_refuse and
+# te_pa_move_refuse_conn_tt, the owner's rule of 2026-11-29; protection's Forbid costs its own 30, and relief's Let it
+# fail is an outcome of its own). A new kind's _refuse calls the same two.
 
 te_pa_move_grant = {
 	te_pa_answer_$KIND$_grant = yes
@@ -428,15 +435,27 @@ te_pa_move_default = {
 # Company scope. An AI government's answer (§ 12.1), read off one axis: the posture's place (Favored 1, Tolerated 0,
 # Restrained -1) plus the kind's lean (te_pa_ai_lean_<kind>, positive toward Grant). The reason on the ledger entry is
 # the posture where the answer is its default, and otherwise the kind's largest term (te_pa_ai_why_<kind>), so the
-# player can read why an AI country answered as it did (§ 12.2 rule 1).
+# player can read why an AI country answered as it did (§ 12.2 rule 1). A Grant the kind withholds
+# (te_pa_ai_withhold_<kind> above 0: a law the government doesn't favor, a designer's call of 2026-11-29, or one its
+# own ai_will_do rules out now) is Stand aside instead, for the reason that value names. This is the AI's choice of answer only: a player's answers, and what
+# a pledge costs when it is broken, are the same for every government.
 te_pa_move_ai_answer = {
 	set_variable = { name = te_pa_ai_lean value = te_pa_ai_lean_posture }
 	change_variable = { name = te_pa_ai_lean add = te_pa_ai_lean_$KIND$ }
 	if = {
-		limit = { var:te_pa_ai_lean >= te_pa_ai_grant_line }
+		limit = {
+			var:te_pa_ai_lean >= te_pa_ai_grant_line
+			te_pa_ai_withhold_$KIND$ <= 0
+		}
 		te_pa_move_ai_why = { KIND = $KIND$ SHAPE = 1 }
 		remove_variable = te_pa_ai_lean
 		te_pa_move_grant = { KIND = $KIND$ }
+	}
+	else_if = {
+		limit = { var:te_pa_ai_lean >= te_pa_ai_grant_line }
+		set_variable = { name = te_pa_move_why value = te_pa_ai_withhold_$KIND$ }
+		remove_variable = te_pa_ai_lean
+		te_pa_move_stand = { KIND = $KIND$ }
 	}
 	else_if = {
 		limit = { var:te_pa_ai_lean <= te_pa_ai_refuse_line }

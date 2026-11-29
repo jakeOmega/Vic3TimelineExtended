@@ -91,8 +91,9 @@ te_pa_banking_boom = {
 	banking_cycle_is_expansion_or_boom = yes
 }
 
-# Country scope. A trade policy that protects the home market: everything but Free Trade (vanilla's six; § 8.1's
-# first bullet reads trade policy from the market, not from the law table).
+# Country scope. A trade policy in force that protects the home market: everything but Free Trade (vanilla's six;
+# § 8.1's first bullet reads trade policy from the market, not from the law table). One being enacted is read by
+# the law pick for the policies a firm may ask for, and by te_pa_gen_trade_enacting_closed for the rest.
 te_pa_trade_protective = {
 	OR = {
 		has_law = law_type:law_protectionism
@@ -100,16 +101,6 @@ te_pa_trade_protective = {
 		has_law = law_type:law_isolationism
 		has_law = law_type:law_canton_system
 		has_law = law_type:law_sakoku
-	}
-}
-
-te_pa_trade_enacting_protective = {
-	OR = {
-		is_enacting_law = law_type:law_protectionism
-		is_enacting_law = law_type:law_mercantilism
-		is_enacting_law = law_type:law_isolationism
-		is_enacting_law = law_type:law_canton_system
-		is_enacting_law = law_type:law_sakoku
 	}
 }
 
@@ -163,7 +154,8 @@ te_pa_can_set_posture = {
 # ---------------------------------------------------------------------------
 # The generated numbers after a mod update (Review A's 4): te_pa_gen_version, the generator's stable number for the
 # lists it numbers (company types, goods, technologies, laws, building types, interest groups). A firm, a country and
-# a state keep the version their numbers were written under (te_pa_g_ver, te_pa_gen_ver, te_pa_st_gen_ver).
+# a state keep the version their numbers were written under (te_pa_g_ver, te_pa_gen_ver, te_pa_st_gen_ver). One the
+# present numbering strictly extends (laws appended, nothing renumbered) is te_pa_gen_ver_compatible, generated.
 # ---------------------------------------------------------------------------
 
 # Any scope. The variable VAR holds no version, or another than te_pa_gen_version: the numbers it marks may name
@@ -178,13 +170,16 @@ te_pa_gen_ver_stale = {
 	}
 }
 
-# Any scope. VAR holds a version, and another than te_pa_gen_version (unset is not old: nothing was written under one).
+# Any scope. VAR holds a version, another than te_pa_gen_version and not one the present numbering strictly extends
+# (unset is not old: nothing was written under one; a compatible one, the generated te_pa_gen_ver_compatible, names
+# the same things now).
 te_pa_gen_ver_old = {
 	has_variable = $VAR$
 	OR = {
 		var:$VAR$ < te_pa_gen_version
 		var:$VAR$ > te_pa_gen_version
 	}
+	NOT = { te_pa_gen_ver_compatible = { VAR = $VAR$ } }
 }
 
 # The global VAR holds no version, or another than te_pa_gen_version.

@@ -34,8 +34,9 @@ te_pa_gen_post_colony_growth = 0.25
 # building types and interest groups this file numbers. A mod update that renumbers any of them changes it;
 # the firms, the countries and the states keep the one their numbers were written under (te_pa_g_ver,
 # te_pa_gen_ver, te_pa_st_gen_ver), and a stale one is re-derived or lapses (te_pa_gen_ver_check,
-# te_pa_gen_ver_state, te_pa_core_effects.txt).
-te_pa_gen_version = 77877
+# te_pa_gen_ver_state, te_pa_core_effects.txt), but for one the present numbering strictly extends
+# (te_pa_gen_ver_compatible: private_actors_config.COMPATIBLE_VERSIONS), which is only re-stamped.
+te_pa_gen_version = 44548
 
 # Each good a sector reads: the home market's price over base, less 1, signed, built from both clamped
 # halves (scripting_best_practices.md § "Is it signed below base price?"). te_pa_gen_price_<good> is
@@ -305,8 +306,22 @@ te_pa_gen_campaign_share = {
 	max = 1
 }
 
+# Scope: a country. Its trade policy's place on the firm's protection axis (private_actors_config.
+# TRADE_POLICIES, the owner's of 2026-11-29): 0 the freest, 3 a policy closed to trade; 0 with none listed.
+# A trade policy's stance for a firm is its protection stance signed by the move from this place.
+te_pa_gen_trade_pos = {
+	value = 0
+	if = { limit = { has_law = law_type:law_free_trade } value = 0 }
+	else_if = { limit = { has_law = law_type:law_protectionism } value = 2 }
+	else_if = { limit = { has_law = law_type:law_mercantilism } value = 1 }
+	else_if = { limit = { has_law = law_type:law_isolationism } value = 3 }
+	else_if = { limit = { has_law = law_type:law_canton_system } value = 3 }
+	else_if = { limit = { has_law = law_type:law_sakoku } value = 3 }
+}
+
 # Scope: a company. Its stance on each covered law, -2 (burdens it) to +2 (favors it): § 8.1's table
-# (private_actors_config.LAW_TABLE), summed over its sector and clamped. A law with no terms reads 0.
+# (private_actors_config.LAW_TABLE), summed over its sector and clamped, then the trade policies a firm may
+# ask for (TRADE_POLICIES), its protection stance signed by the move. A law with no terms reads 0.
 
 # 1. law_traditionalism (lawgroup_economic_system): Investment pool efficiency -50% for capitalists,
 # shopkeepers and four more classes, and +25% self-investment: the money that builds industry stays home. The
@@ -812,6 +827,43 @@ te_pa_gen_stance_law_publicly_funded_elections = {
 	max = 2
 }
 
+# 54. law_free_trade (lawgroup_trade_policy): No import or export tariff, trade advantage +25%; its
+# description: "the free exchange of goods must not be impeded". The freest: an exporter's, or a firm that
+# imports its inputs.
+te_pa_gen_stance_law_free_trade = {
+	value = 0
+	if = { limit = { owner = { te_pa_gen_trade_pos > 0 } } subtract = te_pa_trade_stance_value }
+	min = -2
+	max = 2
+}
+
+# 55. law_protectionism (lawgroup_trade_policy): Import and export tariffs +50%; its description: "our
+# industries must be protected from the depredations of foreign market actors". The most shielding of the open
+# policies: a firm whose output the market imports.
+te_pa_gen_stance_law_protectionism = {
+	value = 0
+	if = { limit = { owner = { te_pa_gen_trade_pos < 2 } } add = te_pa_trade_stance_value }
+	else_if = { limit = { owner = { te_pa_gen_trade_pos > 2 } } subtract = te_pa_trade_stance_value }
+	min = -2
+	max = 2
+}
+
+# 56. law_mercantilism (lawgroup_trade_policy): Import tariff +50% and import advantage -25%, but export
+# tariff only +20% and export advantage +25%; its description: "an export-focused economy". It shields the
+# home market as much as Protectionism and favors its exporters, so it sits between Free Trade and
+# Protectionism. A candidate only from a closed policy (a reviewer's finding and the coordinator's call,
+# 2026-11-29): vanilla's AI enacts it from neither open policy (its ai_will_do: NOR Protectionism, Free
+# Trade), so an AI government that took up a petition for it there broke the pledge every time; and from an
+# open policy it tied with the other open one at every move, so the draw made a firm's ask a coin toss between
+# two different policies.
+te_pa_gen_stance_law_mercantilism = {
+	value = 0
+	if = { limit = { owner = { te_pa_gen_trade_pos < 1 } } add = te_pa_trade_stance_value }
+	else_if = { limit = { owner = { te_pa_gen_trade_pos > 1 } } subtract = te_pa_trade_stance_value }
+	min = -2
+	max = 2
+}
+
 # Scope: a company. Its stance on the law the home country is enacting; 0 when none, or not covered.
 te_pa_gen_stance_enacting = {
 	value = 0
@@ -865,6 +917,9 @@ te_pa_gen_stance_enacting = {
 		else_if = { limit = { owner = { is_enacting_law = law_type:law_unregulated_donations } } value = te_pa_gen_stance_law_unregulated_donations }
 		else_if = { limit = { owner = { is_enacting_law = law_type:law_donation_limits } } value = te_pa_gen_stance_law_donation_limits }
 		else_if = { limit = { owner = { is_enacting_law = law_type:law_publicly_funded_elections } } value = te_pa_gen_stance_law_publicly_funded_elections }
+		else_if = { limit = { owner = { is_enacting_law = law_type:law_free_trade } } value = te_pa_gen_stance_law_free_trade }
+		else_if = { limit = { owner = { is_enacting_law = law_type:law_protectionism } } value = te_pa_gen_stance_law_protectionism }
+		else_if = { limit = { owner = { is_enacting_law = law_type:law_mercantilism } } value = te_pa_gen_stance_law_mercantilism }
 	}
 }
 
@@ -921,6 +976,18 @@ te_pa_gen_stance_in_force_worst = {
 	else_if = { limit = { owner = { has_law = law_type:law_publicly_funded_elections } } max = te_pa_gen_stance_law_publicly_funded_elections }
 }
 
+# Scope: a company, inside te_pa_gen_law_pick. The chance, in percent, that the law just found tied at the best
+# stance takes the best's place: one in the count of tied laws found so far (te_pa_g_law_best_ties, this one
+# counted), so the n-th replaces the pick 1 time in n and every tied law ends up named as often (a reservoir
+# draw). A named script value is the proven form for random's chance (covert_op_roll_chance).
+te_pa_gen_law_tie_chance = {
+	value = 100
+	if = {
+		limit = { has_variable = te_pa_g_law_best_ties var:te_pa_g_law_best_ties > 1 }
+		divide = var:te_pa_g_law_best_ties
+	}
+}
+
 # Scope: a company. The most positive of its stances on the covered laws the home country could move to
 # (te_pa_gen_law_open_<law>); 0 when none favors it.
 te_pa_gen_stance_best_available = {
@@ -973,6 +1040,9 @@ te_pa_gen_stance_best_available = {
 	if = { limit = { te_pa_gen_stance_law_unregulated_donations > 0 owner = { te_pa_gen_law_open_law_unregulated_donations = yes } } min = te_pa_gen_stance_law_unregulated_donations }
 	if = { limit = { te_pa_gen_stance_law_donation_limits > 0 owner = { te_pa_gen_law_open_law_donation_limits = yes } } min = te_pa_gen_stance_law_donation_limits }
 	if = { limit = { te_pa_gen_stance_law_publicly_funded_elections > 0 owner = { te_pa_gen_law_open_law_publicly_funded_elections = yes } } min = te_pa_gen_stance_law_publicly_funded_elections }
+	if = { limit = { te_pa_gen_stance_law_free_trade > 0 owner = { te_pa_gen_law_open_law_free_trade = yes } } min = te_pa_gen_stance_law_free_trade }
+	if = { limit = { te_pa_gen_stance_law_protectionism > 0 owner = { te_pa_gen_law_open_law_protectionism = yes } } min = te_pa_gen_stance_law_protectionism }
+	if = { limit = { te_pa_gen_stance_law_mercantilism > 0 owner = { te_pa_gen_law_open_law_mercantilism = yes } } min = te_pa_gen_stance_law_mercantilism }
 }
 
 # Scope: a company. Its executive's temperament on each axis (§ 5.3; private_actors_config.TRAIT_TEMPERAMENT
@@ -13431,6 +13501,9 @@ te_pa_gen_enacting_law_index = {
 		else_if = { limit = { is_enacting_law = law_type:law_unregulated_donations } value = 51 }
 		else_if = { limit = { is_enacting_law = law_type:law_donation_limits } value = 52 }
 		else_if = { limit = { is_enacting_law = law_type:law_publicly_funded_elections } value = 53 }
+		else_if = { limit = { is_enacting_law = law_type:law_free_trade } value = 54 }
+		else_if = { limit = { is_enacting_law = law_type:law_protectionism } value = 55 }
+		else_if = { limit = { is_enacting_law = law_type:law_mercantilism } value = 56 }
 	}
 }
 
@@ -16098,6 +16171,27 @@ te_pa_gen_ig_stake_stance = {
 		else_if = { limit = { law_stance = { law = law_type:law_publicly_funded_elections value < disapprove } } value = -2 }
 		else_if = { limit = { law_stance = { law = law_type:law_publicly_funded_elections value < neutral } } value = -1 }
 	}
+	if = {
+		limit = { scope:te_pa_stake_firm ?= { var:te_pa_stake_law ?= 54 } }
+		if = { limit = { law_stance = { law = law_type:law_free_trade value > approve } } value = 2 }
+		else_if = { limit = { law_stance = { law = law_type:law_free_trade value > neutral } } value = 1 }
+		else_if = { limit = { law_stance = { law = law_type:law_free_trade value < disapprove } } value = -2 }
+		else_if = { limit = { law_stance = { law = law_type:law_free_trade value < neutral } } value = -1 }
+	}
+	if = {
+		limit = { scope:te_pa_stake_firm ?= { var:te_pa_stake_law ?= 55 } }
+		if = { limit = { law_stance = { law = law_type:law_protectionism value > approve } } value = 2 }
+		else_if = { limit = { law_stance = { law = law_type:law_protectionism value > neutral } } value = 1 }
+		else_if = { limit = { law_stance = { law = law_type:law_protectionism value < disapprove } } value = -2 }
+		else_if = { limit = { law_stance = { law = law_type:law_protectionism value < neutral } } value = -1 }
+	}
+	if = {
+		limit = { scope:te_pa_stake_firm ?= { var:te_pa_stake_law ?= 56 } }
+		if = { limit = { law_stance = { law = law_type:law_mercantilism value > approve } } value = 2 }
+		else_if = { limit = { law_stance = { law = law_type:law_mercantilism value > neutral } } value = 1 }
+		else_if = { limit = { law_stance = { law = law_type:law_mercantilism value < disapprove } } value = -2 }
+		else_if = { limit = { law_stance = { law = law_type:law_mercantilism value < neutral } } value = -1 }
+	}
 }
 
 # Scope: an interest group. Its type's number (the groups by key, from 1), 0 for none listed.
@@ -16820,6 +16914,9 @@ te_pa_gen_law_index_law_no_campaign_finance_laws = 50
 te_pa_gen_law_index_law_unregulated_donations = 51
 te_pa_gen_law_index_law_donation_limits = 52
 te_pa_gen_law_index_law_publicly_funded_elections = 53
+te_pa_gen_law_index_law_free_trade = 54
+te_pa_gen_law_index_law_protectionism = 55
+te_pa_gen_law_index_law_mercantilism = 56
 
 # Scope: a company. Its stance (-2 to 2) on the law its country's petition is about (the owner's
 # te_pa_pt_law, the law table's number): who stands for and against a petition for a law; 0 with none.
@@ -16878,6 +16975,9 @@ te_pa_gen_stance_petition = {
 	else_if = { limit = { owner = { var:te_pa_pt_law ?= 51 } } value = te_pa_gen_stance_law_unregulated_donations }
 	else_if = { limit = { owner = { var:te_pa_pt_law ?= 52 } } value = te_pa_gen_stance_law_donation_limits }
 	else_if = { limit = { owner = { var:te_pa_pt_law ?= 53 } } value = te_pa_gen_stance_law_publicly_funded_elections }
+	else_if = { limit = { owner = { var:te_pa_pt_law ?= 54 } } value = te_pa_gen_stance_law_free_trade }
+	else_if = { limit = { owner = { var:te_pa_pt_law ?= 55 } } value = te_pa_gen_stance_law_protectionism }
+	else_if = { limit = { owner = { var:te_pa_pt_law ?= 56 } } value = te_pa_gen_stance_law_mercantilism }
 }
 
 # Scope: an interest group. Its stance on the law its country's petition is about (the owner's te_pa_pt_law),
@@ -17254,6 +17354,27 @@ te_pa_gen_ig_petition_stance = {
 		else_if = { limit = { law_stance = { law = law_type:law_publicly_funded_elections value > neutral } } value = 1 }
 		else_if = { limit = { law_stance = { law = law_type:law_publicly_funded_elections value < disapprove } } value = -2 }
 		else_if = { limit = { law_stance = { law = law_type:law_publicly_funded_elections value < neutral } } value = -1 }
+	}
+	if = {
+		limit = { owner ?= { var:te_pa_pt_law ?= 54 } }
+		if = { limit = { law_stance = { law = law_type:law_free_trade value > approve } } value = 2 }
+		else_if = { limit = { law_stance = { law = law_type:law_free_trade value > neutral } } value = 1 }
+		else_if = { limit = { law_stance = { law = law_type:law_free_trade value < disapprove } } value = -2 }
+		else_if = { limit = { law_stance = { law = law_type:law_free_trade value < neutral } } value = -1 }
+	}
+	if = {
+		limit = { owner ?= { var:te_pa_pt_law ?= 55 } }
+		if = { limit = { law_stance = { law = law_type:law_protectionism value > approve } } value = 2 }
+		else_if = { limit = { law_stance = { law = law_type:law_protectionism value > neutral } } value = 1 }
+		else_if = { limit = { law_stance = { law = law_type:law_protectionism value < disapprove } } value = -2 }
+		else_if = { limit = { law_stance = { law = law_type:law_protectionism value < neutral } } value = -1 }
+	}
+	if = {
+		limit = { owner ?= { var:te_pa_pt_law ?= 56 } }
+		if = { limit = { law_stance = { law = law_type:law_mercantilism value > approve } } value = 2 }
+		else_if = { limit = { law_stance = { law = law_type:law_mercantilism value > neutral } } value = 1 }
+		else_if = { limit = { law_stance = { law = law_type:law_mercantilism value < disapprove } } value = -2 }
+		else_if = { limit = { law_stance = { law = law_type:law_mercantilism value < neutral } } value = -1 }
 	}
 }
 
@@ -17633,4 +17754,435 @@ te_pa_gen_research_now = {
 	else_if = { limit = { is_researching_technology = wireless_internet NOT = { has_technology_researched = wireless_internet } has_technology_researched = world_wide_web has_technology_researched = personal_computers } value = 367 }
 	else_if = { limit = { is_researching_technology = world_wide_web NOT = { has_technology_researched = world_wide_web } has_technology_researched = fiber_optics has_technology_researched = computer_networks } value = 368 }
 	else_if = { limit = { is_researching_technology = zeppelins NOT = { has_technology_researched = zeppelins } has_technology_researched = steel_frame_buildings } value = 369 }
+}
+
+# Standing's resting level (second pass § 6.7; the owner's four sources, 2026-11-29). The terms are hand-written
+# (te_pa_sn_<term>_value, te_pa_core_values.txt); these are the readings only the data can write.
+#   te_pa_gen_seat_own_levels  company scope: its seat's levels of its type's building types
+#                              (te_pa_gen_seat_levels_<type>), the employment term's share over the seat's levels
+#   te_pa_gen_out_price_now    company scope: its main output's price over base, less 1, signed (0.4 = 40% above):
+#                              the home market's (te_pa_gen_firm_price_<good>) for a good with a market price, the
+#                              seat's own price (state goods, as the power grid reads Electricity) for a local one;
+#                              0 with no output read (te_pa_g_out_good, the turn's te_pa_gen_assess)
+#   te_pa_gen_wage_walk        an effect, company scope (scope:te_pa_wg_firm saved, the turn): each building at its
+#                              seat of its type's building types that employ anyone, with the type's jobs a level (the
+#                              base methods' level_scaled employment, Plan.jobs) passed as JOBS to the hand-written
+#                              te_pa_wage_building (building scope)
+#   te_pa_gen_ig_business_friendly, _hostile  interest group scope (te_pa_gen_triggers.txt): the political climate's
+#                              two sides, by type (private_actors_config.IG_BUSINESS) and else by the leader's
+#                              ideology (IDEOLOGY_BUSINESS)
+te_pa_gen_seat_own_levels = {
+	value = 0
+	if = { limit = { is_company_type = company_type:company_a_markwald_and_company } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_a_markwald_and_company } }
+	else_if = { limit = { is_company_type = company_type:company_airbus } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_airbus } }
+	else_if = { limit = { is_company_type = company_type:company_ajinomoto } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_ajinomoto } }
+	else_if = { limit = { is_company_type = company_type:company_aker_mek } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_aker_mek } }
+	else_if = { limit = { is_company_type = company_type:company_alibaba } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_alibaba } }
+	else_if = { limit = { is_company_type = company_type:company_allatini_mills } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_allatini_mills } }
+	else_if = { limit = { is_company_type = company_type:company_altos_hornos_de_vizcaya } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_altos_hornos_de_vizcaya } }
+	else_if = { limit = { is_company_type = company_type:company_amazon } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_amazon } }
+	else_if = { limit = { is_company_type = company_type:company_anglo_persian_oil } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_anglo_persian_oil } }
+	else_if = { limit = { is_company_type = company_type:company_anglo_sicilian_sulphur_company } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_anglo_sicilian_sulphur_company } }
+	else_if = { limit = { is_company_type = company_type:company_ansaldo } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_ansaldo } }
+	else_if = { limit = { is_company_type = company_type:company_ap_moller } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_ap_moller } }
+	else_if = { limit = { is_company_type = company_type:company_apple } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_apple } }
+	else_if = { limit = { is_company_type = company_type:company_argentinian_wine } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_argentinian_wine } }
+	else_if = { limit = { is_company_type = company_type:company_armstrong_whitworth } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_armstrong_whitworth } }
+	else_if = { limit = { is_company_type = company_type:company_asml } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_asml } }
+	else_if = { limit = { is_company_type = company_type:company_assam_company } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_assam_company } }
+	else_if = { limit = { is_company_type = company_type:company_axiom_space } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_axiom_space } }
+	else_if = { limit = { is_company_type = company_type:company_b_grimm } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_b_grimm } }
+	else_if = { limit = { is_company_type = company_type:company_bacardi } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_bacardi } }
+	else_if = { limit = { is_company_type = company_type:company_bae_systems } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_bae_systems } }
+	else_if = { limit = { is_company_type = company_type:company_basf } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_basf } }
+	else_if = { limit = { is_company_type = company_type:company_basic_advanced_materials } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_basic_advanced_materials } }
+	else_if = { limit = { is_company_type = company_type:company_basic_aerospace } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_basic_aerospace } }
+	else_if = { limit = { is_company_type = company_type:company_basic_agriculture_1 } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_basic_agriculture_1 } }
+	else_if = { limit = { is_company_type = company_type:company_basic_agriculture_2 } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_basic_agriculture_2 } }
+	else_if = { limit = { is_company_type = company_type:company_basic_autarky } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_basic_autarky } }
+	else_if = { limit = { is_company_type = company_type:company_basic_biotechnology } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_basic_biotechnology } }
+	else_if = { limit = { is_company_type = company_type:company_basic_chemicals } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_basic_chemicals } }
+	else_if = { limit = { is_company_type = company_type:company_basic_colonial_plantations_1 } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_basic_colonial_plantations_1 } }
+	else_if = { limit = { is_company_type = company_type:company_basic_colonial_plantations_2 } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_basic_colonial_plantations_2 } }
+	else_if = { limit = { is_company_type = company_type:company_basic_electrics } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_basic_electrics } }
+	else_if = { limit = { is_company_type = company_type:company_basic_electronics } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_basic_electronics } }
+	else_if = { limit = { is_company_type = company_type:company_basic_entertainment } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_basic_entertainment } }
+	else_if = { limit = { is_company_type = company_type:company_basic_fabrics } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_basic_fabrics } }
+	else_if = { limit = { is_company_type = company_type:company_basic_fishing } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_basic_fishing } }
+	else_if = { limit = { is_company_type = company_type:company_basic_food } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_basic_food } }
+	else_if = { limit = { is_company_type = company_type:company_basic_forestry } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_basic_forestry } }
+	else_if = { limit = { is_company_type = company_type:company_basic_gold_mining } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_basic_gold_mining } }
+	else_if = { limit = { is_company_type = company_type:company_basic_home_goods } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_basic_home_goods } }
+	else_if = { limit = { is_company_type = company_type:company_basic_metal_mining } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_basic_metal_mining } }
+	else_if = { limit = { is_company_type = company_type:company_basic_metalworks } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_basic_metalworks } }
+	else_if = { limit = { is_company_type = company_type:company_basic_mineral_mining } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_basic_mineral_mining } }
+	else_if = { limit = { is_company_type = company_type:company_basic_motors } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_basic_motors } }
+	else_if = { limit = { is_company_type = company_type:company_basic_munitions } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_basic_munitions } }
+	else_if = { limit = { is_company_type = company_type:company_basic_oil } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_basic_oil } }
+	else_if = { limit = { is_company_type = company_type:company_basic_paper } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_basic_paper } }
+	else_if = { limit = { is_company_type = company_type:company_basic_power } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_basic_power } }
+	else_if = { limit = { is_company_type = company_type:company_basic_shipyards } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_basic_shipyards } }
+	else_if = { limit = { is_company_type = company_type:company_basic_silk_and_dye } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_basic_silk_and_dye } }
+	else_if = { limit = { is_company_type = company_type:company_basic_software } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_basic_software } }
+	else_if = { limit = { is_company_type = company_type:company_basic_steel } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_basic_steel } }
+	else_if = { limit = { is_company_type = company_type:company_basic_synthetics } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_basic_synthetics } }
+	else_if = { limit = { is_company_type = company_type:company_basic_textiles } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_basic_textiles } }
+	else_if = { limit = { is_company_type = company_type:company_basic_weapons } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_basic_weapons } }
+	else_if = { limit = { is_company_type = company_type:company_basic_wine_and_fruit } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_basic_wine_and_fruit } }
+	else_if = { limit = { is_company_type = company_type:company_basileiades } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_basileiades } }
+	else_if = { limit = { is_company_type = company_type:company_bayer } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_bayer } }
+	else_if = { limit = { is_company_type = company_type:company_bengal_coal_company } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_bengal_coal_company } }
+	else_if = { limit = { is_company_type = company_type:company_bgi } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_bgi } }
+	else_if = { limit = { is_company_type = company_type:company_bhp_group } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_bhp_group } }
+	else_if = { limit = { is_company_type = company_type:company_biocon } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_biocon } }
+	else_if = { limit = { is_company_type = company_type:company_biontech } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_biontech } }
+	else_if = { limit = { is_company_type = company_type:company_blackberry } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_blackberry } }
+	else_if = { limit = { is_company_type = company_type:company_boeing } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_boeing } }
+	else_if = { limit = { is_company_type = company_type:company_bolckow_vaughan } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_bolckow_vaughan } }
+	else_if = { limit = { is_company_type = company_type:company_bombay_burmah_trading_corporation } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_bombay_burmah_trading_corporation } }
+	else_if = { limit = { is_company_type = company_type:company_bombay_dyeing_company } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_bombay_dyeing_company } }
+	else_if = { limit = { is_company_type = company_type:company_boston_dynamics } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_boston_dynamics } }
+	else_if = { limit = { is_company_type = company_type:company_bp } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_bp } }
+	else_if = { limit = { is_company_type = company_type:company_branobel } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_branobel } }
+	else_if = { limit = { is_company_type = company_type:company_broken_hill_proprietary_company } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_broken_hill_proprietary_company } }
+	else_if = { limit = { is_company_type = company_type:company_bunge_born } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_bunge_born } }
+	else_if = { limit = { is_company_type = company_type:company_bytedance } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_bytedance } }
+	else_if = { limit = { is_company_type = company_type:company_calcutta_electric } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_calcutta_electric } }
+	else_if = { limit = { is_company_type = company_type:company_caribbean_petroleum } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_caribbean_petroleum } }
+	else_if = { limit = { is_company_type = company_type:company_catl } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_catl } }
+	else_if = { limit = { is_company_type = company_type:company_ccci } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_ccci } }
+	else_if = { limit = { is_company_type = company_type:company_cfr } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_cfr } }
+	else_if = { limit = { is_company_type = company_type:company_cgv } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_cgv } }
+	else_if = { limit = { is_company_type = company_type:company_chr_hansens } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_chr_hansens } }
+	else_if = { limit = { is_company_type = company_type:company_cochlear } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_cochlear } }
+	else_if = { limit = { is_company_type = company_type:company_colt_firearms } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_colt_firearms } }
+	else_if = { limit = { is_company_type = company_type:company_compania_sansinena_de_carnes_congeladas } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_compania_sansinena_de_carnes_congeladas } }
+	else_if = { limit = { is_company_type = company_type:company_construction_power_bloc } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_construction_power_bloc } }
+	else_if = { limit = { is_company_type = company_type:company_cordoba_railway } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_cordoba_railway } }
+	else_if = { limit = { is_company_type = company_type:company_csfa } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_csfa } }
+	else_if = { limit = { is_company_type = company_type:company_da_afghan_nassaji_sherkat } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_da_afghan_nassaji_sherkat } }
+	else_if = { limit = { is_company_type = company_type:company_dassault_aviation } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_dassault_aviation } }
+	else_if = { limit = { is_company_type = company_type:company_david_sassoon } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_david_sassoon } }
+	else_if = { limit = { is_company_type = company_type:company_de_beers } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_de_beers } }
+	else_if = { limit = { is_company_type = company_type:company_disney } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_disney } }
+	else_if = { limit = { is_company_type = company_type:company_dmc } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_dmc } }
+	else_if = { limit = { is_company_type = company_type:company_dobrush_paper } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_dobrush_paper } }
+	else_if = { limit = { is_company_type = company_type:company_douro_wine_company } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_douro_wine_company } }
+	else_if = { limit = { is_company_type = company_type:company_dupont } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_dupont } }
+	else_if = { limit = { is_company_type = company_type:company_duro_y_compania } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_duro_y_compania } }
+	else_if = { limit = { is_company_type = company_type:company_east_india_company } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_east_india_company } }
+	else_if = { limit = { is_company_type = company_type:company_eea } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_eea } }
+	else_if = { limit = { is_company_type = company_type:company_egyptian_rail } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_egyptian_rail } }
+	else_if = { limit = { is_company_type = company_type:company_el_aguila } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_el_aguila } }
+	else_if = { limit = { is_company_type = company_type:company_electricidad_de_caracas } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_electricidad_de_caracas } }
+	else_if = { limit = { is_company_type = company_type:company_elso_budapesti_gozmalom } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_elso_budapesti_gozmalom } }
+	else_if = { limit = { is_company_type = company_type:company_eni } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_eni } }
+	else_if = { limit = { is_company_type = company_type:company_ericsson } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_ericsson } }
+	else_if = { limit = { is_company_type = company_type:company_erste_brunner } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_erste_brunner } }
+	else_if = { limit = { is_company_type = company_type:company_espana_industrial } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_espana_industrial } }
+	else_if = { limit = { is_company_type = company_type:company_estaleiro_maua } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_estaleiro_maua } }
+	else_if = { limit = { is_company_type = company_type:company_estanifera_llallagua } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_estanifera_llallagua } }
+	else_if = { limit = { is_company_type = company_type:company_famae } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_famae } }
+	else_if = { limit = { is_company_type = company_type:company_fanuc } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_fanuc } }
+	else_if = { limit = { is_company_type = company_type:company_fcm } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_fcm } }
+	else_if = { limit = { is_company_type = company_type:company_ferranti_ltd } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_ferranti_ltd } }
+	else_if = { limit = { is_company_type = company_type:company_ferrari } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_ferrari } }
+	else_if = { limit = { is_company_type = company_type:company_fiat } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_fiat } }
+	else_if = { limit = { is_company_type = company_type:company_fiskars } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_fiskars } }
+	else_if = { limit = { is_company_type = company_type:company_foochow_arsenal } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_foochow_arsenal } }
+	else_if = { limit = { is_company_type = company_type:company_ford_motor } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_ford_motor } }
+	else_if = { limit = { is_company_type = company_type:company_franco_belge } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_franco_belge } }
+	else_if = { limit = { is_company_type = company_type:company_fundicao_ipanema } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_fundicao_ipanema } }
+	else_if = { limit = { is_company_type = company_type:company_fundidora_monterrey } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_fundidora_monterrey } }
+	else_if = { limit = { is_company_type = company_type:company_galician_carpathian_oil } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_galician_carpathian_oil } }
+	else_if = { limit = { is_company_type = company_type:company_gazprom } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_gazprom } }
+	else_if = { limit = { is_company_type = company_type:company_gebruder_thonet } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_gebruder_thonet } }
+	else_if = { limit = { is_company_type = company_type:company_genentech } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_genentech } }
+	else_if = { limit = { is_company_type = company_type:company_general_electric } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_general_electric } }
+	else_if = { limit = { is_company_type = company_type:company_getzner_mutter } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_getzner_mutter } }
+	else_if = { limit = { is_company_type = company_type:company_google } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_google } }
+	else_if = { limit = { is_company_type = company_type:company_gotaverken } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_gotaverken } }
+	else_if = { limit = { is_company_type = company_type:company_gran_azucarera } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_gran_azucarera } }
+	else_if = { limit = { is_company_type = company_type:company_great_indian_railway } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_great_indian_railway } }
+	else_if = { limit = { is_company_type = company_type:company_grodno_tobacco } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_grodno_tobacco } }
+	else_if = { limit = { is_company_type = company_type:company_guinness } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_guinness } }
+	else_if = { limit = { is_company_type = company_type:company_guthrie } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_guthrie } }
+	else_if = { limit = { is_company_type = company_type:company_gwr } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_gwr } }
+	else_if = { limit = { is_company_type = company_type:company_hanka_precision } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_hanka_precision } }
+	else_if = { limit = { is_company_type = company_type:company_hanseong_jeongi_hoesa } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_hanseong_jeongi_hoesa } }
+	else_if = { limit = { is_company_type = company_type:company_hanyang_arsenal } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_hanyang_arsenal } }
+	else_if = { limit = { is_company_type = company_type:company_hbc } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_hbc } }
+	else_if = { limit = { is_company_type = company_type:company_hispano_suiza } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_hispano_suiza } }
+	else_if = { limit = { is_company_type = company_type:company_hp } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_hp } }
+	else_if = { limit = { is_company_type = company_type:company_huawei } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_huawei } }
+	else_if = { limit = { is_company_type = company_type:company_hyundai } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_hyundai } }
+	else_if = { limit = { is_company_type = company_type:company_ig_farben } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_ig_farben } }
+	else_if = { limit = { is_company_type = company_type:company_ikea } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_ikea } }
+	else_if = { limit = { is_company_type = company_type:company_ilva } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_ilva } }
+	else_if = { limit = { is_company_type = company_type:company_imperial_arsenal } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_imperial_arsenal } }
+	else_if = { limit = { is_company_type = company_type:company_imperial_ethiopian_railways } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_imperial_ethiopian_railways } }
+	else_if = { limit = { is_company_type = company_type:company_imperial_tobacco } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_imperial_tobacco } }
+	else_if = { limit = { is_company_type = company_type:company_infosys } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_infosys } }
+	else_if = { limit = { is_company_type = company_type:company_infrastructure } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_infrastructure } }
+	else_if = { limit = { is_company_type = company_type:company_ingen } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_ingen } }
+	else_if = { limit = { is_company_type = company_type:company_ingolstadt_electrical_company } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_ingolstadt_electrical_company } }
+	else_if = { limit = { is_company_type = company_type:company_intel } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_intel } }
+	else_if = { limit = { is_company_type = company_type:company_iranian_state_railway } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_iranian_state_railway } }
+	else_if = { limit = { is_company_type = company_type:company_izhevsk_arms_plant } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_izhevsk_arms_plant } }
+	else_if = { limit = { is_company_type = company_type:company_j_p_coats } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_j_p_coats } }
+	else_if = { limit = { is_company_type = company_type:company_jakub_klein } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_jakub_klein } }
+	else_if = { limit = { is_company_type = company_type:company_jardine_matheson } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_jardine_matheson } }
+	else_if = { limit = { is_company_type = company_type:company_jiangnan_weaving_bureaus } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_jiangnan_weaving_bureaus } }
+	else_if = { limit = { is_company_type = company_type:company_jingdezhen } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_jingdezhen } }
+	else_if = { limit = { is_company_type = company_type:company_john_brown } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_john_brown } }
+	else_if = { limit = { is_company_type = company_type:company_john_cockerill } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_john_cockerill } }
+	else_if = { limit = { is_company_type = company_type:company_john_holt } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_john_holt } }
+	else_if = { limit = { is_company_type = company_type:company_john_hughes } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_john_hughes } }
+	else_if = { limit = { is_company_type = company_type:company_jsr } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_jsr } }
+	else_if = { limit = { is_company_type = company_type:company_jsw_steel } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_jsw_steel } }
+	else_if = { limit = { is_company_type = company_type:company_kablin } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_kablin } }
+	else_if = { limit = { is_company_type = company_type:company_kaiping_mining } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_kaiping_mining } }
+	else_if = { limit = { is_company_type = company_type:company_kharitonenko_and_son } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_kharitonenko_and_son } }
+	else_if = { limit = { is_company_type = company_type:company_kinkozan_sobei } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_kinkozan_sobei } }
+	else_if = { limit = { is_company_type = company_type:company_kirgizian_mining_company } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_kirgizian_mining_company } }
+	else_if = { limit = { is_company_type = company_type:company_klanicko_drustvo } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_klanicko_drustvo } }
+	else_if = { limit = { is_company_type = company_type:company_konigliche_porzellan_manufaktur_meissen } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_konigliche_porzellan_manufaktur_meissen } }
+	else_if = { limit = { is_company_type = company_type:company_kouppas } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_kouppas } }
+	else_if = { limit = { is_company_type = company_type:company_kreenholmi_manufaktuur } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_kreenholmi_manufaktuur } }
+	else_if = { limit = { is_company_type = company_type:company_krupp } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_krupp } }
+	else_if = { limit = { is_company_type = company_type:company_la_rosada } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_la_rosada } }
+	else_if = { limit = { is_company_type = company_type:company_lanfang_kongsi } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_lanfang_kongsi } }
+	else_if = { limit = { is_company_type = company_type:company_lee_wilson } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_lee_wilson } }
+	else_if = { limit = { is_company_type = company_type:company_lilpop } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_lilpop } }
+	else_if = { limit = { is_company_type = company_type:company_lkab } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_lkab } }
+	else_if = { limit = { is_company_type = company_type:company_lockheed_martin } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_lockheed_martin } }
+	else_if = { limit = { is_company_type = company_type:company_ludwig_moser_and_sons } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_ludwig_moser_and_sons } }
+	else_if = { limit = { is_company_type = company_type:company_madura_mills } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_madura_mills } }
+	else_if = { limit = { is_company_type = company_type:company_maison_worth } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_maison_worth } }
+	else_if = { limit = { is_company_type = company_type:company_malaxa } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_malaxa } }
+	else_if = { limit = { is_company_type = company_type:company_manfred_weiss } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_manfred_weiss } }
+	else_if = { limit = { is_company_type = company_type:company_mantero_seta } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_mantero_seta } }
+	else_if = { limit = { is_company_type = company_type:company_mantetsu } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_mantetsu } }
+	else_if = { limit = { is_company_type = company_type:company_maple_and_co } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_maple_and_co } }
+	else_if = { limit = { is_company_type = company_type:company_maschinenfabrik_oerlikon } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_maschinenfabrik_oerlikon } }
+	else_if = { limit = { is_company_type = company_type:company_maslosoyuz } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_maslosoyuz } }
+	else_if = { limit = { is_company_type = company_type:company_massey_harris } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_massey_harris } }
+	else_if = { limit = { is_company_type = company_type:company_mate_gavrilovic } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_mate_gavrilovic } }
+	else_if = { limit = { is_company_type = company_type:company_mav } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_mav } }
+	else_if = { limit = { is_company_type = company_type:company_megastructure_consortium } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_megastructure_consortium } }
+	else_if = { limit = { is_company_type = company_type:company_michelin } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_michelin } }
+	else_if = { limit = { is_company_type = company_type:company_microsoft } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_microsoft } }
+	else_if = { limit = { is_company_type = company_type:company_mines_anzin } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_mines_anzin } }
+	else_if = { limit = { is_company_type = company_type:company_misr } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_misr } }
+	else_if = { limit = { is_company_type = company_type:company_mitsubishi } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_mitsubishi } }
+	else_if = { limit = { is_company_type = company_type:company_mitsui } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_mitsui } }
+	else_if = { limit = { is_company_type = company_type:company_monsanto } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_monsanto } }
+	else_if = { limit = { is_company_type = company_type:company_moscow_irrigation_company } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_moscow_irrigation_company } }
+	else_if = { limit = { is_company_type = company_type:company_mozambique_company } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_mozambique_company } }
+	else_if = { limit = { is_company_type = company_type:company_nam_dinh } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_nam_dinh } }
+	else_if = { limit = { is_company_type = company_type:company_national_iranian_oil } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_national_iranian_oil } }
+	else_if = { limit = { is_company_type = company_type:company_nederlandse_petroleum } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_nederlandse_petroleum } }
+	else_if = { limit = { is_company_type = company_type:company_netflix } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_netflix } }
+	else_if = { limit = { is_company_type = company_type:company_neurovault } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_neurovault } }
+	else_if = { limit = { is_company_type = company_type:company_nhm } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_nhm } }
+	else_if = { limit = { is_company_type = company_type:company_nicolas_portalis } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_nicolas_portalis } }
+	else_if = { limit = { is_company_type = company_type:company_nintendo } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_nintendo } }
+	else_if = { limit = { is_company_type = company_type:company_noda_shoyu } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_noda_shoyu } }
+	else_if = { limit = { is_company_type = company_type:company_nokia } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_nokia } }
+	else_if = { limit = { is_company_type = company_type:company_norsk_hydro } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_norsk_hydro } }
+	else_if = { limit = { is_company_type = company_type:company_novo_nordisk } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_novo_nordisk } }
+	else_if = { limit = { is_company_type = company_type:company_nvidia } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_nvidia } }
+	else_if = { limit = { is_company_type = company_type:company_oesterreichisch_alpine_montangesellschaft } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_oesterreichisch_alpine_montangesellschaft } }
+	else_if = { limit = { is_company_type = company_type:company_oevg } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_oevg } }
+	else_if = { limit = { is_company_type = company_type:company_office_cherifien_des_phosphates } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_office_cherifien_des_phosphates } }
+	else_if = { limit = { is_company_type = company_type:company_ong_lung_sheng_tea_company } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_ong_lung_sheng_tea_company } }
+	else_if = { limit = { is_company_type = company_type:company_openai } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_openai } }
+	else_if = { limit = { is_company_type = company_type:company_opium_export_monopoly } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_opium_export_monopoly } }
+	else_if = { limit = { is_company_type = company_type:company_oracle } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_oracle } }
+	else_if = { limit = { is_company_type = company_type:company_orient_express } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_orient_express } }
+	else_if = { limit = { is_company_type = company_type:company_oriental_consolidated_mining } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_oriental_consolidated_mining } }
+	else_if = { limit = { is_company_type = company_type:company_oriental_development_company } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_oriental_development_company } }
+	else_if = { limit = { is_company_type = company_type:company_ottoman_tobacco_regie } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_ottoman_tobacco_regie } }
+	else_if = { limit = { is_company_type = company_type:company_panama_company } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_panama_company } }
+	else_if = { limit = { is_company_type = company_type:company_paradox } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_paradox } }
+	else_if = { limit = { is_company_type = company_type:company_pedro_domecq } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_pedro_domecq } }
+	else_if = { limit = { is_company_type = company_type:company_pernambuco_textiles } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_pernambuco_textiles } }
+	else_if = { limit = { is_company_type = company_type:company_perskhlopok } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_perskhlopok } }
+	else_if = { limit = { is_company_type = company_type:company_persshelk } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_persshelk } }
+	else_if = { limit = { is_company_type = company_type:company_peruvian_amazon } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_peruvian_amazon } }
+	else_if = { limit = { is_company_type = company_type:company_petrobras } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_petrobras } }
+	else_if = { limit = { is_company_type = company_type:company_pfizer } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_pfizer } }
+	else_if = { limit = { is_company_type = company_type:company_philips } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_philips } }
+	else_if = { limit = { is_company_type = company_type:company_pirelli } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_pirelli } }
+	else_if = { limit = { is_company_type = company_type:company_poznanski_cotton_products } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_poznanski_cotton_products } }
+	else_if = { limit = { is_company_type = company_type:company_prussian_state_railways } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_prussian_state_railways } }
+	else_if = { limit = { is_company_type = company_type:company_putilov_company } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_putilov_company } }
+	else_if = { limit = { is_company_type = company_type:company_ralli_brothers } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_ralli_brothers } }
+	else_if = { limit = { is_company_type = company_type:company_ramirez } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_ramirez } }
+	else_if = { limit = { is_company_type = company_type:company_rejoovenesense } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_rejoovenesense } }
+	else_if = { limit = { is_company_type = company_type:company_rekal } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_rekal } }
+	else_if = { limit = { is_company_type = company_type:company_reliance } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_reliance } }
+	else_if = { limit = { is_company_type = company_type:company_renault } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_renault } }
+	else_if = { limit = { is_company_type = company_type:company_resita_works } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_resita_works } }
+	else_if = { limit = { is_company_type = company_type:company_rheinmetall } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_rheinmetall } }
+	else_if = { limit = { is_company_type = company_type:company_ricordi } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_ricordi } }
+	else_if = { limit = { is_company_type = company_type:company_roche } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_roche } }
+	else_if = { limit = { is_company_type = company_type:company_rodriguez_arguelles_y_cia } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_rodriguez_arguelles_y_cia } }
+	else_if = { limit = { is_company_type = company_type:company_rolls_royce } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_rolls_royce } }
+	else_if = { limit = { is_company_type = company_type:company_romanian_star } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_romanian_star } }
+	else_if = { limit = { is_company_type = company_type:company_rosatom } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_rosatom } }
+	else_if = { limit = { is_company_type = company_type:company_roscosmos } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_roscosmos } }
+	else_if = { limit = { is_company_type = company_type:company_rosen_association } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_rosen_association } }
+	else_if = { limit = { is_company_type = company_type:company_rossi } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_rossi } }
+	else_if = { limit = { is_company_type = company_type:company_russian_american_company } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_russian_american_company } }
+	else_if = { limit = { is_company_type = company_type:company_russo-baltic_wagon_factory } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_russo-baltic_wagon_factory } }
+	else_if = { limit = { is_company_type = company_type:company_saint_etienne } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_saint_etienne } }
+	else_if = { limit = { is_company_type = company_type:company_samsung } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_samsung } }
+	else_if = { limit = { is_company_type = company_type:company_san_miguel } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_san_miguel } }
+	else_if = { limit = { is_company_type = company_type:company_sao_paulo_railway } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_sao_paulo_railway } }
+	else_if = { limit = { is_company_type = company_type:company_sap } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_sap } }
+	else_if = { limit = { is_company_type = company_type:company_saudi_aramco } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_saudi_aramco } }
+	else_if = { limit = { is_company_type = company_type:company_savva_morozov } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_savva_morozov } }
+	else_if = { limit = { is_company_type = company_type:company_schichau } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_schichau } }
+	else_if = { limit = { is_company_type = company_type:company_schneider_creusot } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_schneider_creusot } }
+	else_if = { limit = { is_company_type = company_type:company_secn } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_secn } }
+	else_if = { limit = { is_company_type = company_type:company_shell } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_shell } }
+	else_if = { limit = { is_company_type = company_type:company_sherkat_shemali } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_sherkat_shemali } }
+	else_if = { limit = { is_company_type = company_type:company_sherkate_eslamiya } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_sherkate_eslamiya } }
+	else_if = { limit = { is_company_type = company_type:company_shopify } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_shopify } }
+	else_if = { limit = { is_company_type = company_type:company_siam_electrical_company_limited } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_siam_electrical_company_limited } }
+	else_if = { limit = { is_company_type = company_type:company_sibur } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_sibur } }
+	else_if = { limit = { is_company_type = company_type:company_siemens_and_halske } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_siemens_and_halske } }
+	else_if = { limit = { is_company_type = company_type:company_skoda } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_skoda } }
+	else_if = { limit = { is_company_type = company_type:company_societe_francaise_charbonnages_du_tonkin } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_societe_francaise_charbonnages_du_tonkin } }
+	else_if = { limit = { is_company_type = company_type:company_societe_mokta_el_hadid } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_societe_mokta_el_hadid } }
+	else_if = { limit = { is_company_type = company_type:company_softbank } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_softbank } }
+	else_if = { limit = { is_company_type = company_type:company_sony } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_sony } }
+	else_if = { limit = { is_company_type = company_type:company_spacex } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_spacex } }
+	else_if = { limit = { is_company_type = company_type:company_stabilimento_tecnico_di_fiume } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_stabilimento_tecnico_di_fiume } }
+	else_if = { limit = { is_company_type = company_type:company_standard_oil } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_standard_oil } }
+	else_if = { limit = { is_company_type = company_type:company_steel_brothers } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_steel_brothers } }
+	else_if = { limit = { is_company_type = company_type:company_stt } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_stt } }
+	else_if = { limit = { is_company_type = company_type:company_sudamericana_de_vapores } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_sudamericana_de_vapores } }
+	else_if = { limit = { is_company_type = company_type:company_suez_company } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_suez_company } }
+	else_if = { limit = { is_company_type = company_type:company_sumitomo } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_sumitomo } }
+	else_if = { limit = { is_company_type = company_type:company_sunhwaguk } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_sunhwaguk } }
+	else_if = { limit = { is_company_type = company_type:company_tashkent_railroad } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_tashkent_railroad } }
+	else_if = { limit = { is_company_type = company_type:company_tata } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_tata } }
+	else_if = { limit = { is_company_type = company_type:company_tencent } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_tencent } }
+	else_if = { limit = { is_company_type = company_type:company_tessier_ashpool } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_tessier_ashpool } }
+	else_if = { limit = { is_company_type = company_type:company_thyssen } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_thyssen } }
+	else_if = { limit = { is_company_type = company_type:company_tokyo_electric_light_company } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_tokyo_electric_light_company } }
+	else_if = { limit = { is_company_type = company_type:company_toyota } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_toyota } }
+	else_if = { limit = { is_company_type = company_type:company_trubia } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_trubia } }
+	else_if = { limit = { is_company_type = company_type:company_tsmc } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_tsmc } }
+	else_if = { limit = { is_company_type = company_type:company_turkish_petroleum } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_turkish_petroleum } }
+	else_if = { limit = { is_company_type = company_type:company_tycho_manufacturing } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_tycho_manufacturing } }
+	else_if = { limit = { is_company_type = company_type:company_uniao_fabril } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_uniao_fabril } }
+	else_if = { limit = { is_company_type = company_type:company_united_fruit } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_united_fruit } }
+	else_if = { limit = { is_company_type = company_type:company_united_tobacco_factories } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_united_tobacco_factories } }
+	else_if = { limit = { is_company_type = company_type:company_universal } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_universal } }
+	else_if = { limit = { is_company_type = company_type:company_ursus } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_ursus } }
+	else_if = { limit = { is_company_type = company_type:company_us_steel } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_us_steel } }
+	else_if = { limit = { is_company_type = company_type:company_vale } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_vale } }
+	else_if = { limit = { is_company_type = company_type:company_van_vlissingen_en_dudok_van_heel } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_van_vlissingen_en_dudok_van_heel } }
+	else_if = { limit = { is_company_type = company_type:company_verizon } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_verizon } }
+	else_if = { limit = { is_company_type = company_type:company_vodka_monopoly } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_vodka_monopoly } }
+	else_if = { limit = { is_company_type = company_type:company_volkswagen } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_volkswagen } }
+	else_if = { limit = { is_company_type = company_type:company_wadia_shipbuilders } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_wadia_shipbuilders } }
+	else_if = { limit = { is_company_type = company_type:company_west_ural_petroleum } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_west_ural_petroleum } }
+	else_if = { limit = { is_company_type = company_type:company_white_star_line } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_white_star_line } }
+	else_if = { limit = { is_company_type = company_type:company_william_cramp } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_william_cramp } }
+	else_if = { limit = { is_company_type = company_type:company_william_sandford } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_william_sandford } }
+	else_if = { limit = { is_company_type = company_type:company_witkowitzer_bergbau_und_huttengewerkschaft } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_witkowitzer_bergbau_und_huttengewerkschaft } }
+	else_if = { limit = { is_company_type = company_type:company_yasuda } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_yasuda } }
+	else_if = { limit = { is_company_type = company_type:company_ynchausti_y_compania } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_ynchausti_y_compania } }
+	else_if = { limit = { is_company_type = company_type:company_yoyodyne_propulsion } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_yoyodyne_propulsion } }
+	else_if = { limit = { is_company_type = company_type:company_zastava } var:te_pa_seat ?= { add = te_pa_gen_seat_levels_company_zastava } }
+}
+
+te_pa_gen_out_price_now = {
+	value = 0
+	if = { limit = { var:te_pa_g_out_good ?= 1 } add = te_pa_gen_firm_price_advanced_materials }
+	else_if = { limit = { var:te_pa_g_out_good ?= 2 } add = te_pa_gen_firm_price_aeroplanes }
+	else_if = { limit = { var:te_pa_g_out_good ?= 3 } add = te_pa_gen_firm_price_ammunition }
+	else_if = { limit = { var:te_pa_g_out_good ?= 4 } add = te_pa_gen_firm_price_artillery }
+	else_if = { limit = { var:te_pa_g_out_good ?= 5 } add = te_pa_gen_firm_price_automobiles }
+	else_if = { limit = { var:te_pa_g_out_good ?= 6 } add = te_pa_gen_firm_price_clippers }
+	else_if = { limit = { var:te_pa_g_out_good ?= 7 } add = te_pa_gen_firm_price_clothes }
+	else_if = { limit = { var:te_pa_g_out_good ?= 8 } add = te_pa_gen_firm_price_coal }
+	else_if = { limit = { var:te_pa_g_out_good ?= 11 } add = te_pa_gen_firm_price_consumer_appliances }
+	else_if = { limit = { var:te_pa_g_out_good ?= 12 } add = te_pa_gen_firm_price_copper }
+	else_if = {
+		limit = { var:te_pa_g_out_good ?= 13 }
+		var:te_pa_seat ?= {
+			sg:digital_access ?= {
+				add = { value = state_goods_pricier min = 0 }
+				subtract = { value = state_goods_cheaper min = 0 }
+			}
+		}
+	}
+	else_if = { limit = { var:te_pa_g_out_good ?= 14 } add = te_pa_gen_firm_price_digital_assets }
+	else_if = { limit = { var:te_pa_g_out_good ?= 15 } add = te_pa_gen_firm_price_dye }
+	else_if = {
+		limit = { var:te_pa_g_out_good ?= 16 }
+		var:te_pa_seat ?= {
+			sg:electricity ?= {
+				add = { value = state_goods_pricier min = 0 }
+				subtract = { value = state_goods_cheaper min = 0 }
+			}
+		}
+	}
+	else_if = { limit = { var:te_pa_g_out_good ?= 17 } add = te_pa_gen_firm_price_electronic_components }
+	else_if = { limit = { var:te_pa_g_out_good ?= 18 } add = te_pa_gen_firm_price_engines }
+	else_if = { limit = { var:te_pa_g_out_good ?= 19 } add = te_pa_gen_firm_price_explosives }
+	else_if = { limit = { var:te_pa_g_out_good ?= 20 } add = te_pa_gen_firm_price_fabric }
+	else_if = { limit = { var:te_pa_g_out_good ?= 21 } add = te_pa_gen_firm_price_fertilizer }
+	else_if = { limit = { var:te_pa_g_out_good ?= 22 } add = te_pa_gen_firm_price_fine_art }
+	else_if = { limit = { var:te_pa_g_out_good ?= 24 } add = te_pa_gen_firm_price_fruit }
+	else_if = { limit = { var:te_pa_g_out_good ?= 25 } add = te_pa_gen_firm_price_furniture }
+	else_if = { limit = { var:te_pa_g_out_good ?= 26 } add = te_pa_gen_firm_price_glass }
+	else_if = { limit = { var:te_pa_g_out_good ?= 27 } add = te_pa_gen_firm_price_gold }
+	else_if = { limit = { var:te_pa_g_out_good ?= 28 } add = te_pa_gen_firm_price_grain }
+	else_if = { limit = { var:te_pa_g_out_good ?= 30 } add = te_pa_gen_firm_price_groceries }
+	else_if = { limit = { var:te_pa_g_out_good ?= 32 } add = te_pa_gen_firm_price_iron }
+	else_if = { limit = { var:te_pa_g_out_good ?= 34 } add = te_pa_gen_firm_price_launch_capacity }
+	else_if = { limit = { var:te_pa_g_out_good ?= 41 } add = te_pa_gen_firm_price_meat }
+	else_if = { limit = { var:te_pa_g_out_good ?= 42 } add = te_pa_gen_firm_price_merchant_marine }
+	else_if = { limit = { var:te_pa_g_out_good ?= 44 } add = te_pa_gen_firm_price_oil }
+	else_if = { limit = { var:te_pa_g_out_good ?= 45 } add = te_pa_gen_firm_price_opium }
+	else_if = { limit = { var:te_pa_g_out_good ?= 46 } add = te_pa_gen_firm_price_paper }
+	else_if = { limit = { var:te_pa_g_out_good ?= 48 } add = te_pa_gen_firm_price_radios }
+	else_if = { limit = { var:te_pa_g_out_good ?= 49 } add = te_pa_gen_firm_price_robotics }
+	else_if = { limit = { var:te_pa_g_out_good ?= 50 } add = te_pa_gen_firm_price_rubber }
+	else_if = {
+		limit = { var:te_pa_g_out_good ?= 51 }
+		var:te_pa_seat ?= {
+			sg:services ?= {
+				add = { value = state_goods_pricier min = 0 }
+				subtract = { value = state_goods_cheaper min = 0 }
+			}
+		}
+	}
+	else_if = { limit = { var:te_pa_g_out_good ?= 52 } add = te_pa_gen_firm_price_silk }
+	else_if = { limit = { var:te_pa_g_out_good ?= 53 } add = te_pa_gen_firm_price_small_arms }
+	else_if = { limit = { var:te_pa_g_out_good ?= 55 } add = te_pa_gen_firm_price_steel }
+	else_if = { limit = { var:te_pa_g_out_good ?= 56 } add = te_pa_gen_firm_price_sugar }
+	else_if = { limit = { var:te_pa_g_out_good ?= 57 } add = te_pa_gen_firm_price_sulfur }
+	else_if = { limit = { var:te_pa_g_out_good ?= 59 } add = te_pa_gen_firm_price_tea }
+	else_if = { limit = { var:te_pa_g_out_good ?= 61 } add = te_pa_gen_firm_price_telephones }
+	else_if = { limit = { var:te_pa_g_out_good ?= 62 } add = te_pa_gen_firm_price_tobacco }
+	else_if = { limit = { var:te_pa_g_out_good ?= 63 } add = te_pa_gen_firm_price_tools }
+	else_if = { limit = { var:te_pa_g_out_good ?= 64 } add = te_pa_gen_firm_price_tourism }
+	else_if = {
+		limit = { var:te_pa_g_out_good ?= 65 }
+		var:te_pa_seat ?= {
+			sg:transportation ?= {
+				add = { value = state_goods_pricier min = 0 }
+				subtract = { value = state_goods_cheaper min = 0 }
+			}
+		}
+	}
+	else_if = { limit = { var:te_pa_g_out_good ?= 66 } add = te_pa_gen_firm_price_wine }
+	else_if = { limit = { var:te_pa_g_out_good ?= 67 } add = te_pa_gen_firm_price_wood }
 }

@@ -14,8 +14,8 @@ to 30, and the `cartel_rents` self-check). Task 4b adds declared moves, the trus
 and the top-bar alerts (items 31 to 44, and the `charter_monopoly` self-check). Task 5a adds politics at home: sides on
 the law being enacted, stall and speed, campaign money and patronage, the press and the Politics section (items 45 to
 58, and the `law_progress` and `momentum_from_pulse` self-checks). Task 5b adds tariffs read per good, the petition for
-a law or a tariff with its sides, and the government's pledge (items 59 to 72, and the `ai_keeps_enactment` and
-`tariff_from_script` self-checks). Task 7 adds technology: research, the laboratory and espionage (items 73 to
+a law or a tariff with its sides, and the government's pledge (items 59 to 72, and the `ai_keeps_enactment`, retired
+2026-11-29, and `tariff_from_script` self-checks). Task 7 adds technology: research, the laboratory and espionage (items 73 to
 82, and the `firm_research` self-check). Task 6 adds the workforce: welfare and strikebreaking, the company town, the
 state's labor actions, the petition for a labor law and the tie to vanilla's Strike entry (items 83 to 100, and the
 `state_throughput_reach` and `strike_read` self-checks). Task 8 adds relief: retrenchment, the petition for relief, the
@@ -30,7 +30,13 @@ state's actions) add items 150 to 160. The second pass's rules track adds Market
 the scales and the row's figures (items 173 to 175) and two fixes from the smoke run (items 176 and 177, and
 `firm_research` rewritten). Its window track adds the petition box and the one-line row (items 178 to 182, and the
 `petition_answered_early` self-check), the Private Actors window (items 183 to 192) and the state card (items 193 to
-200, and the `state_card_list` self-check); the polish after the first look in game adds items 201 to 205.
+200, and the `state_card_list` self-check); the polish after the first look in game adds items 201 to 205, and the
+goals as concepts items 206 to 208. The owner's additions of 2026-11-29 add the four sources of Standing (items 209 to
+212, and the `wage_share` self-check), a pledge kept while the rule is off (item 213) and the firm's page's
+Standing breakdown (item 214), the roster's two views (item 215), the goal's chance, the refusals' cost and Reach's
+readings (items 216 to 220), Grievance's fade (item 221), trade policies as laws a firm asks for and the draw among
+equally favored laws (items 222 and 223), the cartel suit's odds and the pressure on the court (items 224 to 231), the system's terms as
+concepts (item 232), and what the two reviews of the branch changed (items 233 to 240).
 
 ## Self-checks
 
@@ -54,7 +60,8 @@ turn-time checks wait for 20 firms, so the first lines come within a few months 
 | `petition_answered_early` (spec § 7 fact 5) | armed at the first petition answered from the tab's petition box (`te_pa_move_answer_now`, before its clear), with the month it was answered and the month it would have ended; read at that country's first monthly pulse after the old deadline | `ended=0 gap=1 open=0`: no end event fired after the answer, the gap began at the answer's month (`te_pa_move_last`), and no move is under way: an answer run from a scripted GUI leaves the frame sound | `ended=1`: an end came after the answer, so the scripted GUI's clear did not hold and the event at the old deadline fired too; `gap=0`: the gap did not begin at the answer; `open=1`: the move is under way again. A clear since that was not an end (the rule switched off and on) moves the gap's start and disarms the check, which then waits for the next early answer | the buttons set the answer and the event at the end applies it: they set a country variable for the shape, `te_pa_move_end` reads it in place of the event, and the box says the answer is given and lands at the end |
 | `law_progress` (probe 10) | armed at the first firm's speed (`te_pa_do_speed`), just before its `add_law_progress`; read at the country's next monthly pulse | `same=1` with the phase the same or later, or `passed=1`: progress added from a pulse leaves the enactment sound; `with_setback=1` says a firm set the same law back within the year too (probe 10's second question). The checkpoint's bar itself has no script read: item 47 watches it | `same=1` with an earlier phase: the progress set the enactment back; `same=0 passed=0`: the enactment ended unpassed (broken, or a failure the engine rolled: read the law panel's history) | a timed `country_law_enactment_success_add` modifier in place of `add_law_progress`, as vanilla's strike events use |
 | `momentum_from_pulse` (probe 9) | armed at the first campaign money that buys momentum (`te_pa_campaign_spend`, in a campaign); the party's momentum read just before, at once after, and at the country's next monthly pulse | `momentum` rose by half the amount or more at once: `add_momentum` from a pulse moves the party's momentum; `in_government` says whether it was a governing party (probe 9's "for any party") | no rise at once: if `month` rose by the amount, the effect waits for a tick and works (move the OK to the month's read); if not, it does nothing from a pulse | patronage everywhere: `te_pa_cm_momentum_form` = `always = no` |
-| `ai_keeps_enactment` (probe 13) | armed when an AI government that took up a firm's petition for a law starts enacting it from script (`te_pa_pledge_start`, `start_enactment`, while it enacts nothing); read three months later | `same=1` (still enacting it) or `passed=1`: an AI country keeps an enactment script started; `now=1` says the enactment began at once | `now=0`: `start_enactment` started nothing; `now=1 same=0 passed=0`: the AI dropped it at its review (or it failed on its own: read the law panel's history) | the AI's pledge is only the head start: take `start_enactment` out of `te_pa_pledge_start`, and the free speed (and the kept line) comes when the AI enacts the law by itself |
+| `wage_share` (Standing's wage term, the owner's, 2026-11-29) | at a firm's turn, the first building of its types at its seat that the triggers say is half staffed or more, profitable and earning (`occupancy >= 0.5`, `weekly_profit > 0`, `earnings > 0`) and not subsidized (`te_pa_wage_building`, the generated `te_pa_gen_wage_walk`) | the share (1 less `profit` over `value_added`, a year each, before the clamp) is strictly between 0 and 1: the engine's `earnings` (annual earnings per employee) is before wages, and `occupancy`, `earnings` and `weekly_profit` read as values in a building's scope the way `level` does. The line logs `level`, `occupancy`, `earnings`, `weekly_profit`, `jobs` (the type's base methods' jobs a level), `value_added` (earnings × level × occupancy × jobs), `profit` (weekly profit × 52) and `share`; judge by hand whether the share is plausible (a half to nine tenths) | `occupancy=0.00`, `earnings=0.00` or `weekly_profit=0.00` (each read above 0 by its trigger): that read does not work as a value; `share` at or below 0: `earnings` is after wages (the profit is all the value added or more), or `jobs` is far below the building's staff (a building on a later method than the base one: compare its panel's employees with level × occupancy × jobs); `share=1.000`: the profit read 0; `share=-1.000`: the value added read 0 | the wage term reads 0 (`te_pa_sn_wage_value` returns 0, or `te_pa_wage_read` stops writing `te_pa_wage_share`) and the other three stand |
+| `ai_keeps_enactment` (probe 13), retired 2026-11-29 | was armed when an AI government that took up a firm's petition for a law started enacting it from script; read three months later | `same=1` (still enacting it) or `passed=1`: an AI country keeps an enactment script started | **Found** in the overnight run of 2026-11-28: `TE_SELF_CHECK BROKEN ai_keeps_enactment now=1 same=0 passed=0 country=USA`. The enactment began at once and three months later the law was neither being enacted nor in force; checkpoints come about 100 days apart, so the AI cancelled it | **Applied** on the owner's word (2026-11-29), and the check retired, since nothing arms it: script starts no enactment for an AI government (`te_pa_pledge_start` and the generated `te_pa_gen_law_start` removed). The pledge is otherwise unchanged: the free speed and the kept line come if and when the AI enacts the law of its own accord, and the pledge breaks at the same deadline when it does not (item 69) |
 | `tariff_from_script` (probe 14) | armed at the first pledged tariff (`te_pa_pt_take_tariff`), just after `set_import_tariff_level`; read at the country's next monthly pulse, before any pledge's re-assert | `month` at `want`, or beyond it the way the firm asked (`ask` 2 a higher tariff, 3 a lower one), which the pledge counts as kept: the tariff set from script took and held a month (`now` says whether it read at once; `ai` whose government it was). Until 2026-11-29 the check asked for `want` itself, so a government that moved further the firm's way read BROKEN | `now` off `want`: the set was refused (the 3-month cooldown, the trade policy or a treaty: read the market panel); `now` on and `month` short of it: the government or the trade policy moved it back. 2026-11-29 run (rules build 40b6b24fb, before `ask` was printed): `want=0 now=0 month=1 ai=1 country=RUS`, 1869 | the pledge is the player's to keep by hand (the event's tooltip says "set it to …" in place of setting it), and the monthly check reads the level and counts a lapse as a refusal (built) |
 | `firm_research` (Task 7) | a research grant (`te_pa_gen_research_era_<N>`), read just before and just after it; a grant that crosses no threshold over progress already there, or completes the technology, concludes nothing and the check waits for the next | `scale=points`: a threshold of 10 or more holds after the grant and not before, or three quarters of the grant after and a quarter not before: `add_technology_progress` from a firm's turn lands at once, and `has_technology_progress`'s `progress >= Y` is in its points. `scale=share`: more of the thresholds below 10 hold after than before (`share_ladder` b->a, of 0.001, 0.01, 0.1, 0.5, 1) and none of 10 or more (`points_ladder`, of 10, 100, 1000, 10000): it lands, and Y is a share of the technology's cost | `landed=no`: nothing holds before or after, at 0.001 either: the grant did not land (`debug.log` or `error.log`: "You need to acquire the technology"), or its progress cannot be read in the effect that adds it, or the trigger's form does not load (`error.log` at startup); the technology panel's bar tells which. `threshold_ignored`: it holds at 1,000,000 before a grant | the firm's research as a timed `country_weekly_innovation_mult` modifier on the home country, sized to the grant, in place of `add_technology_progress`; a scale of share needs no fallback, only the check's reading |
 | `state_throughput_reach` (probe 12) | armed in the state pulse just before a harsh company town's modifier is first applied in a state (the town at strength 10 or more, the state holding a building of the firm's main type); read at that state's next monthly pulse | `here` rose by `want` (the town's throughput at its strength, to 0.002), and where another of the owner's states holds the same building (`other_has=1`) `other` did not move: a state modifier's `building_<type>_throughput_add` reaches that state's buildings of the type and no others | `here` off by `want`: the state line doesn't reach the state's buildings, or the multiplier (`var:te_pa_st_town_mult`) didn't resolve against the state; `other` moved too: the line reaches the type's buildings elsewhere (or another modifier moved it that month: read the numbers) | the harsh town pays its firm Funds and gives no throughput: drop the throughput lines from `te_pa_town_harsh_<type>` (`gen_private_actors.py`) and add a quarter's Funds in `te_pa_town_quarter`. Task 8's relief lift at the seat rests on the same probe |
@@ -366,9 +373,13 @@ python3 scripts/analysis/ai_probe_report.py report <run folder>/fixture_debug.lo
     it at no cost ("… speeds <law> at no cost, on the government's pledge"), once a year while it is enacted. Let a
     second pledge run out unbegun: it breaks.
 69. **An AI government's pledge.** Over a decade, find an AI country that took up a law petition ("has its petition
-    taken up: the government pledges …" with a reason): if it was enacting nothing, it starts the law at once (the
-    `ai_keeps_enactment` line says whether it keeps it). An AI tariff pledge stays put for five years: the monthly
-    check sets it again if the AI moves it.
+    taken up: the government pledges …" with a reason). Since 2026-11-29 script starts nothing, and an AI government
+    takes up a law only while its governing groups' stance on it is above 0: one whose groups don't favor the law
+    stands aside "(the governing groups' stance on what it asks)", even for a Favored firm. Count how many law
+    pledges end kept ("… keep its pledge on <law>") and how many broken ("… break its pledge to enact <law>"): the
+    first run's two were a Favored firm's default and neither was kept, so say whether more are kept now, and whether
+    AI governments still take up enough laws to be worth a firm's asking. An AI tariff pledge stays put for five
+    years: the monthly check sets it again if the AI moves it.
 70. **Refuse.** The petitioner loses 10 Connections and gains 1 Grievance; each firm on the other side gains 5; the
     firm does not ask again for five years. Stand aside: nothing changes, the same wait.
 71. **The backing.** At the next election campaign after a Take it up, the firm gives campaign money to the governing
@@ -730,7 +741,7 @@ python3 scripts/analysis/ai_probe_report.py report <run folder>/fixture_debug.lo
     monopoly, no Connections and no Petty Bourgeoisie modifier. A Favored firm's default and an AI government's answer
     do the same.
 153. **The backers' cost holds.** Bring Suit against a firm at Standing 80: its executive's group shows "State Action
-    Against Its Firm" at −3 approval (a rung of half points), and a month later still about −3, decaying slowly, not 0.
+    Against Its Firm" at −3 approval (a rung of whole points), and a month later still about −3, decaying slowly, not 0.
 154. **Favoring a firm costs its rivals.** Favor one of two firms of ours that share a main building type: at each
     quarter the other's Standing falls by 2 (on its row), down toward 30 over a few years, and stops falling once the
     first is Tolerated again. A firm in another sector is untouched.
@@ -996,3 +1007,176 @@ country's state. The look found the five fixes items 201 to 205 check (screensho
     firms hold then. The in-game setup that runs every firm's turn by console (`verify_window/pa_window_setup.txt` on
     D:) does not refresh the overview: end it with `te_pa_ov_refresh = yes`, or the two boxes read the old build's
     figures until the month passes.
+
+### Second pass: four more sources of Standing (the owner's, 2026-11-29)
+
+The overnight run of 2026-11-28 left 43% of firms at a Standing of exactly 50, since only a cartel or a company town
+moved the neutral value. Four terms now move it, each its own figure on the row (`te_pa_r_sn_<term>`), first guesses:
+the political climate (±10), employment at its seat (0 to +10), the wage share at its works (±5) and the price of its
+good (−10 to +5).
+
+209. **Fewer firms rest at 50.** After ten years with the rule on, the save scan's "firms with Standing exactly 50"
+    is well under the run's 43%, and the neutral values (`te_pa_r_stand_anchor` where Standing sits below the
+    foundation's floor) spread from about 35 to 65. Say whether any term dominates: one country's firms all at the
+    climate's cap, every big employer at +10, every firm at the price's −10.
+210. **The terms add up and read sense.** For a few firms read the row's six terms (`te_pa_r_sn_cartel`, `_town`,
+    `_climate`, `_employ`, `_wage`, `_price`): 50 plus them, held to 0–100, is the neutral value. The climate is
+    positive where the Industrialists and the Petite Bourgeoisie hold more clout than the Trade Unions and any group
+    led by a socialist, negative the other way, and moves when a group is marginalized; employment is high for a firm
+    whose types are a large share of its seat state's buildings (a mining town) and near 0 in a big mixed state; the
+    price term turns negative when its good is dear (electricity in a short state counts: its seat's own price).
+211. **The wage share is plausible.** `te_pa_r_wage_share` reads between about a half and nine tenths for most firms
+    with staffed works at their seat, lower in a sector known for its margins, and 0 (with a wage term of 0) for a
+    firm with no such building. Read the `wage_share` self-check's line first (§ Self-checks); if the shares cluster at
+    0 or 1 the formula's reads are wrong in kind and the term should be switched off by its fallback.
+212. **A secret cartel still moves nothing.** As item 175: with a secret cartel, `te_pa_r_sn_cartel` reads 0, and
+    falls by a fifth of its strength once exposed; the other five terms are the same either way.
+
+### Second pass: a pledge kept while the rule is off (the owner, 2026-11-29)
+
+213. **A pledge survives a rule-off.** With a law pledge a few months old, note its months left on the firm's row and
+    its `te_pa_pl_until`, switch the rule off for a year or two (past the deadline), then on. At the first month back
+    the pledge is still there, `te_pa_pl_until` is later by the months off (`te_pa_off_month` and `te_pa_off_gap` are
+    gone from the country), the row shows the same months left as at the switch, and no "breaks its pledge" line
+    (54, 55) is written that month. Off and on in the same month moves nothing. A tariff pledge's re-assert and a
+    law pledge's yearly free speed wait the same months they had left.
+
+### Second pass: the firm's page shows what moves Standing (2026-11-29)
+
+214. **The page's Standing breakdown adds up to "Drifting To", and each hover reads sense.** On a few firms' pages
+    (one with a known cartel, one with a company town, one with a foundation stronger than its resting level) the
+    Currencies section shows under Standing's bar the Base (50), then Political Climate, Employment, Wages, Price of
+    Its Good, Cartel and Company Town, each signed, green for a rise and red for a fall (say how a 0 prints),
+    then Drifting To. Without a foundation holding it up, 50 plus the six is Drifting To, give or take a tenth for
+    the figures' cut; with one, the Foundation line shows its strength and Drifting To lies between the sum and it.
+    Each line's hover says what the term reads and its size: Wages gives the share ("63% of what its works earn goes
+    to wages", or that there was nothing to read), Employment the firm's share of its works' state's levels,
+    Cartel its known cartel's strength, Foundation its strength and the 2 a year. A firm before its first quarter on
+    this build shows "Not read yet" over the terms and its Drifting To row under it, nothing out of place. The
+    column runs about eight lines longer: scroll it to Goals and say whether it reads too long beside the holdings.
+
+### The roster's two views (the owner, 2026-11-29)
+
+215. **Compact and Expanded.** (a) *Switching.* At the right of the Firms heading, beside the count, two buttons read
+    Compact and Expanded, the one in force greyed; Compact is in force on a fresh launch. Click Expanded: the list
+    becomes a card a firm, and Compact's button lights. Close the window, reopen it, and switch to full screen: the
+    view holds in both layouts and in another country's Private Actors tab in National Info, which shows the same
+    buttons. Compact draws exactly the one-line rows as before. (b) *What a card shows.* On a firm like Eastern Thrace
+    Fabrics: its icon (hover for the company, click to open it) and its name on one line, the petition mark and the
+    arrow at the right; under the name its goal (hover the word for the goal's concept, the cell for the reading),
+    Market Power and Boldness with the page's hovers; the reading behind the goal on its own line ("Market Power: its
+    Market Power is 85."), the keyword a concept link; Funds, Connections and Standing as long bars with their figures
+    (Funds in money, abbreviated from 1,000; Standing "55 → 62" while it drifts a point or more, and its figure alone
+    at rest), each with the compact bar's hover; and its holdings as chips with their names and strength over their
+    ceiling ("91/85" in red for a cartel above its ceiling, "60/60" plain for a press at its ceiling, "Concessions 2").
+    Say whether the card reads too tall: it is 210 high, about four firms to the screenshot's full screen against
+    seventeen compact. (c) *No holdings.* A firm with none reads "No Holdings", and its hover lists what a holding is.
+    A secret cartel draws no chip. (d) *A long name.* "United Eastern Thrace Paper Producers" reads whole at 17; a
+    longer one shrinks toward 12 and then elides, with the whole name on its hover. A law reason naming one of the
+    five longest laws (the labor ministries) may elide its reading's third line, the whole reading on the hover. (e)
+    *Twenty firms.* On a late save with twenty firms or more, scroll the expanded list in the window and full screen:
+    note any hitch against the compact list (its rows out of view should cost nothing), and that each card's bars and
+    chips sit at the same height as its neighbors'. (f) *Before a firm's first turn.* On a save from before the second
+    pass, a firm not yet read shows "Not read yet." where Market Power and Boldness go, its chips' strength without a
+    ceiling, and Standing without a drift, nothing out of place.
+
+### Second pass: Dominance, chance, refusals and Reach (the owner, 2026-11-29)
+
+216. **Size the Trade Advantage ends.** On a save made a year or more after this build, run
+    `scripts/analysis/pa_save_scan.py` and read its two new lines: the raw trade advantage's spread (min, p10, p25,
+    p50, p75, p90, p95, max) with the counts of firms at or above +0.2 and at or below −0.1, and the raw world
+    share's spread. Move `te_pa_reach_adv_lo` and `te_pa_reach_adv_hi` so that few firms read full (the owner: "full
+    should be rare - it implies a lot of market power"), keeping par below a half.
+217. **The two hovers print the firm's own reading.** Hover a firm's Trade Advantage and World Share before its first
+    turn on this build: both say "Now: not read yet." After its turn: "Now: +x% against par" (signed and colored) and
+    "Now: x.x% of the world's supply". The ends read −10% and +20%, and par 33%. A quarter of the world's supply
+    reads 50% of the World Share part.
+218. **Chance in the goal's score.** A goal's hover on the firm's page shows "Chance this turn: ±x.x" only for a goal
+    with any pressure, never more than 5 either way, and the bar is not cut short at its right end. Over ten years no
+    firm goes back and forth between two goals year after year.
+219. **A refusal's cost.** Refuse a petition for a charter and one for a suit: each hover gives the Connections line
+    and the Grievance line with what each means, the firm loses 10 Connections and gains a point of Grievance, and
+    Stand Aside does neither.
+220. **Dominance is held by fewer firms.** After ten years on this build, the save scan's "firms seeking Dominance" is
+    well under a half of the firms, and no other goal is held by more than about four firms in ten. Say which goal is
+    the most common.
+221. **Grievance fades.** Refuse two petitions from one firm, or take any two rulings against it, and note its
+    Grievance on its page (2.0) and the Grievance term of its Boldness (+16). After its next turn it reads 1.9 and the
+    term +15, and the page's Grievance hover and the Boldness bar's hover give the fade as 5% a year. A firm that never
+    had one reads "None". Rescue a firm whose Grievance has faded below one: it reads "None" after, never a negative
+    figure.
+222. **A firm asks for a trade policy.** Under Protectionism, find a firm whose market exports its output (its page's
+    trade readings) seeking A Friendly Law: once Free Trade favors it more than any law of its sector, its reason
+    names Free Trade and its petition asks for it, the firms whose output the market imports stand against it and the
+    exporters for it, and the end event names Free Trade. Take it up: the pledge is kept when Free Trade is enacted
+    within two years. Under Free Trade a firm whose output the market imports asks for Protectionism. No firm asks
+    for Isolationism, the Canton System or Sakoku. While Mercantilism is enacted from Protectionism, exporters back
+    the side for it; enacted from Free Trade, against it.
+223. **Equally favored laws are drawn.** On a save a year or more after this build, the roster's reasons show A
+    Friendly Law's firms naming laws of several groups (labor associations, antitrust, economic
+    system, children's rights, labor rights, trade), not the same two or three. A firm names the same law in its
+    reason, its petition and its hover for the whole year between its turns, and a petition under way keeps its
+    law after the firm's next turn.
+
+### Second pass: the cartel suit's odds and pressing the court (the owner, 2026-11-29)
+
+224. **The suit's odds before.** Under an antitrust law that forbids it, hover Bring Suit on a known cartel at Judicial
+    Independence 50 (say strength 76, Connections 26): "Our chance as things stand: 59%", with Base 50, the case's
+    strength +13, the firm's influence −4, our pressure +0 and "up to +20 more", then the line on Judicial
+    Independence at 50%. Say whether the whole hover reads too long.
+225. **The case's card.** After suing, the cartel's card shows "Our Chance in Court: 59%" and three buttons, No
+    Pressure grayed. Click Pressure on the day you sue: it grays, and Pressure on the Courts appears among the
+    country's modifiers at 100 authority. A month on, "Our pressure so far" reads about +1 and the up-to line has
+    shrunk. Clicked a day later instead, it reads +0 after the first month and counts from the next. Heavy Pressure
+    is grayed, with the free-authority line, while authority is short.
+226. **Pressure counts by the months kept, each at its lowest level.** Switch Heavy Pressure on during the eleventh
+    month and hold it: the chance rises by about a twelfth of the level's full figure. Switched on during the last
+    month, it adds nothing. Set Heavy Pressure the day before a monthly pulse and No Pressure the day after, for three
+    months: "Our pressure so far" stays at +0.
+227. **The verdict.** At the verdict the modifier goes, the buttons go, and the ledger's chance is the card's last
+    figure (less a regulator captured in secret, which the card never counted).
+228. **No "−0".** Bring Suit against a firm at Standing 31 to 33: the hover says the move costs no approval, and no
+    "−0 Interest Group Approval" line appears. Then watch the group's approval panel over the five years: as State
+    Action Against Its Firm decays below half a point, note whether the panel prints "−0" again.
+229. **The rule off, and the cartel lost mid-case.** Switch the rule off mid-case with Pressure on: the modifier goes;
+    switch it on: it is back within a month, the months to the verdict are what they were when the rule went off, and
+    the tally carries on. Grant the cartel a charter mid-case with Heavy Pressure on: within a month the cost is gone.
+230. **A suit petition's Grant.** Its hover gives the chance as a number with the same terms.
+231. **An AI government presses.** In an observer or probe run, an AI government with a suit running carries Pressure
+    on the Courts at a level its free authority affords, and drops it when in deficit.
+232. **The terms as concepts.** Hover each term where a label names it: Funds, Connections and Standing (the expanded
+    row's three cells and the page's three meters), Market Power (the overview box, the expanded row, the page's
+    heading and Hold and Reach under it), Boldness (the expanded row and the page's heading), Grievance (its line under
+    the goals and Boldness's term), a holding card's Strength, Ceiling, Next Point and Upkeep, the posture line, the
+    petition box's heading, the Abroad rows' strength and Trouble, the concession card, and the state card's Strength
+    and Trouble. Each shows its concept, its figures read live (a ceiling of 40, Grievance's fade of 5%, a Restrained
+    firm's point every 5 years). The hovers around them now give only the firm's figures: the currencies' "N of 100",
+    Market Power's parts, Boldness's total and ladder, what Grievance adds to Boldness, each ceiling's own terms. Note,
+    as in item 206, what the game shows where the link sits in a textbox with a hover of its own (the posture line,
+    the petition box's heading, Grievance's line, the Abroad rows, a card's Strength and Ceiling, the concession
+    card's lines): the word's concept, the hover, or both. And check the three that sit inside a hover (the compact
+    bars, the chips, the view buttons): locking the tooltip should let the link open its concept.
+
+### Second pass: what the reviews of 2026-11-29 changed
+
+233. **Mercantilism only from a closed policy.** Under Protectionism no firm asks for Mercantilism; exporters ask for
+    Free Trade. Under Isolationism or one of its variants, Mercantilism can be asked for.
+234. **An AI stands aside from a law it would not enact.** An AI country's ledger shows a petition "left unanswered (a
+    law its government would not enact now)": Child Labor Allowed without a Market Liberal ruler, say, or the Guild
+    System after Corporatism.
+235. **Forced market opening.** In a country that lost an Open Market war, no firm names a trade policy for five
+    years, and Take it up on one already under way says it is no longer a law the country could move to.
+236. **No petition for a law liked no more than the one being enacted.** While a law is being enacted, no firm
+    petitions for another it favors exactly as much.
+237. **An update keeps petitions and pledges.** Load a save from before 2026-11-29: after the first month, petitions
+    and pledges under way are still there, and the reasons and ledger lines still name their laws, not "a law".
+238. **Several rises while paused.** With 250 free authority, pause and set Heavy Pressure on one suit: another
+    suit's Pressure and Heavy Pressure gray, and the line reads 50 free, counting today's changes. Note whether the
+    Authority figure in the top bar changed before unpausing (it answers whether the engine counts a cost the same
+    day).
+239. **An AI's pressure.** An AI government at Judicial Independence 99 or more carries no Pressure on the Courts. One
+    with two pressed suits carries one copy of the modifier, whose figure is their sum, in the month one of them
+    reaches its verdict too.
+240. **The rule back on resumes the state's actions.** Switch the rule off with a suit running, an inquiry under way
+    and a firm barred from re-forming its cartel; wait a year; switch it on: each has as many months left as when
+    the rule went off.

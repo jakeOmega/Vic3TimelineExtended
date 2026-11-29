@@ -276,17 +276,20 @@ te_pa_labor_case_begin = {
 	te_pa_row_sync = yes
 }
 
-# Company scope, the month its labor case ends (te_pa_case_monthly). The mark goes first. The court rules at the case's
-# chance (te_pa_case_chance_value): won by the government, the firm may hire no men for ten years and its harsh town is
-# broken (73, then 71); lost, it can't be sued for ten years (74). A player hears it in a notice.
+# Company scope, the month its labor case ends (te_pa_case_monthly). The mark goes first; the labor case's own mark
+# after the roll, which it keeps out of a cartel suit's terms (te_pa_case_is_suit: no case's strength or pressure).
+# The court rules at the case's chance (te_pa_case_chance_value): won by the government, the firm may hire no men for
+# ten years and its harsh town is broken (73, then 71); lost, it can't be sued for ten years (74). A player hears it
+# in a notice.
 te_pa_labor_case_verdict = {
 	remove_variable = te_pa_case_end
-	te_pa_drop = { VAR = te_pa_case_labor }
 	set_variable = { name = te_pa_case_last value = 0 }
 	random = {
 		chance = te_pa_case_chance_value
 		set_variable = { name = te_pa_case_last value = 1 }
 	}
+	te_pa_drop = { VAR = te_pa_case_labor }
+	te_pa_case_press_end = yes
 	save_scope_as = te_pa_l_actor
 	if = {
 		limit = { var:te_pa_case_last ?= 1 }

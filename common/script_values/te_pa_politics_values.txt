@@ -711,8 +711,10 @@ te_pa_pol_campaign_value = { value = 0 if = { limit = { has_variable = te_pa_pol
 # Who may ask: the goal's score and the Connections (§ 8.4).
 te_pa_pt_score = 70
 te_pa_pt_conn = 40
-# A refusal (§ 8.4): the petitioner's Connections lost, and each firm on the other side's gain.
-te_pa_pt_refuse_conn = 10
+# A refusal (§ 8.4): the petitioner's Connections lost, every kind's refusal's since 2026-11-29 (te_pa_move_refuse_conn,
+# te_pa_moves_values.txt: this name reads it for the readers of the law's figure, a pledge broken among them), and each
+# firm on the other side's gain.
+te_pa_pt_refuse_conn = { value = te_pa_move_refuse_conn }
 te_pa_pt_other_conn = 5
 # The other side, during the countdown: a firm for or against the petition spends once, Connections a point of its
 # stance (5 or 10), if it holds at least te_pa_pt_side_conn.
@@ -859,11 +861,10 @@ te_pa_pt_count_against_live = {
 	}
 }
 
-# Company scope. A refusal: the petitioner's Connections, and each firm's on the other side.
+# Company scope. A refusal: the petitioner's Connections (every kind's, te_pa_conn_after_refuse; a pledge broken counts
+# as a refusal and reads it here), and each firm's on the other side.
 te_pa_conn_after_pt_refuse = {
-	value = te_pa_v_conn
-	subtract = te_pa_pt_refuse_conn
-	min = 0
+	value = te_pa_conn_after_refuse
 }
 te_pa_conn_after_pt_other = {
 	value = te_pa_v_conn
@@ -1076,6 +1077,35 @@ te_pa_ai_why_law = {
 	if = {
 		limit = { te_pa_ai_pt_conn_size > te_pa_ai_pt_stance_size }
 		value = 6
+	}
+}
+# An AI government takes up a petition for a law only when it favors the law (a designer's call, 2026-11-29): the groups in
+# its government's stance on it (te_pa_ai_pt_stance_value, the lean's own term) above 0. Script starts no enactment
+# for a pledge and nothing else moves an AI toward the law it pledged, so a law it took up against its government
+# came to a broken pledge (the first run's two AI law grants still in the ledgers, both a Favored firm's default:
+# neither kept). Where the weights say Grant and the stance is 0 or below, it stands aside, for that stance
+# (te_pa_move_why 5). Nor does it take up a law its own ai_will_do rules out now (a reviewer's finding and the
+# coordinator's call, 2026-11-29: an AI never enacts such a law, so the pledge would break every time; the generated
+# te_pa_gen_law_n_ai_rules_out, private_actors_config.AI_WILL_DO_MIRROR): it stands aside for that (te_pa_move_why
+# 17), where the stance alone would not have held it back. A tariff ask (2, 3) is set at the answer, and is answered
+# as the weights say.
+te_pa_ai_withhold_law = {
+	value = 0
+	if = {
+		limit = {
+			owner = { te_pa_pt_asks_law = yes }
+			te_pa_ai_pt_stance_value <= 0
+		}
+		value = 5
+	}
+	else_if = {
+		limit = {
+			owner = {
+				te_pa_pt_asks_law = yes
+				te_pa_gen_law_n_ai_rules_out = { VAR = te_pa_pt_law }
+			}
+		}
+		value = 17
 	}
 }
 

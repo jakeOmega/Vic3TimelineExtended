@@ -17,6 +17,15 @@ te_pa_charter_resented = {
 	interest_group_approval_add = -2
 }
 
+# On a country, from te_pa_press_refresh only (te_pa_actions_effects.txt): the government presses the courts in its
+# cartel suits, at a multiplier of all the authority its running suits are pressed with (Pressure 100, Heavy Pressure
+# 200 a suit; te_pa_actions_values.txt). A positive cost (CLAUDE.md's rule), paid for as long as it presses. One
+# modifier for every suit, named for no firm; the cartel's card shows each case's level.
+te_pa_suit_pressure = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	country_authority_cost_add = 1
+}
+
 # On a state, from the state pulse only (te_pa_wf_state_monthly, te_pa_workforce_effects.txt): a firm has hired men
 # to break its workers' strike at its seat, or the government has sent troops (§ 9.2, § 9.4), for a year. On
 # vanilla's strike_suppression pattern (its radicals line; not its turmoil mortality, which the census leaves to the

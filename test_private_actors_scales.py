@@ -6,8 +6,10 @@ What is pinned here:
 
 - Boldness for the ladder is nine named terms in points (te_pa_bd_<term>_value), signed, summed and then held to
   0-100; each is written to the firm as te_pa_bd_<term> and copied to its row; the share term is Market Power × 20;
-- Standing's anchor falls by a fifth of the cartel as the state knows it (a secret cartel moves nothing), by 10 for
-  a harsh company town, and rises by 5 for a mild one; the anchor in force is written each quarter;
+- Standing's neutral value is 50 plus six named terms, each held to its size and reading only what the state knows:
+  a fifth of the cartel as the state knows it off (a secret cartel moves nothing), 10 off for a harsh company town
+  and 5 on for a mild one, and the owner's four of 2026-11-29 (the political climate ±10, employment 0 to +10, the
+  wage share ±5, the price of its good -10 to +5); the terms and the anchor in force are written each quarter;
 - Connections and Standing change only through two effects (te_pa_conn_set, te_pa_stand_set) outside the quarter's
   drift and the record's start, and their year's tallies move at the turn and reach the row;
 - a firm's new campaign or patronage line rewrites its newest line of that verb, known flag and group;
@@ -147,37 +149,152 @@ class BoldnessTermsTest(unittest.TestCase):
             self.assertNotIn("te_pa_v_share", values[f"te_pa_bd_{t}_value"], t)
 
 
-class StandingAnchorTest(unittest.TestCase):
-    """§ 6.7: two sources of Standing a player can see."""
+SN_TERMS = ("cartel", "town", "climate", "employ", "wage", "price")
 
-    def test_standing_anchor_reads_the_cartel_as_known(self):
+
+class StandingAnchorTest(unittest.TestCase):
+    """§ 6.7, and the owner's four sources of 2026-11-29 (the political climate, employment, wages, the price of its
+    good): the neutral value is 50 plus six named terms, each held to its size, each reading only what the state
+    knows, each written to the firm before the anchor and copied to its row."""
+
+    def test_the_sizes(self):
         v = parse(CORE_VALUES)
-        self.assertEqual(number(v, "te_pa_stand_neutral"), 50)
-        self.assertEqual(number(v, "te_pa_stand_cartel_part"), 0.2)
-        self.assertEqual(number(v, "te_pa_stand_town_harsh"), -10)
-        self.assertEqual(number(v, "te_pa_stand_town_mild"), 5)
+        expect = {
+            "te_pa_stand_neutral": 50, "te_pa_stand_cartel_part": 0.2, "te_pa_stand_town_harsh": -10,
+            "te_pa_stand_town_mild": 5,
+            "te_pa_sn_climate_per": 20, "te_pa_sn_climate_max": 10,
+            "te_pa_sn_employ_full": 0.25, "te_pa_sn_employ_max": 10,
+            "te_pa_sn_wage_mid": 0.5, "te_pa_sn_wage_span": 0.25, "te_pa_sn_wage_max": 5,
+            "te_pa_sn_price_dear": 0.4, "te_pa_sn_price_dear_pts": 10,
+            "te_pa_sn_price_cheap": 0.2, "te_pa_sn_price_cheap_pts": 5,
+        }
+        for name, want in expect.items():
+            with self.subTest(value=name):
+                self.assertEqual(number(v, name), want)
+
+    def test_the_neutral_value_is_the_sum_of_its_terms(self):
         values = all_values()
         neutral = values["te_pa_stand_neutral_now"]
-        # A secret cartel moves nothing a player could trace: the cartel as the state knows it.
-        self.assertIn("te_pa_cartel_shown_value", neutral)
-        for name in ("te_pa_stand_neutral_now", "te_pa_stand_ceiling", "te_pa_stand_anchor"):
-            self.assertNotIn("te_pa_v_cartel", values[name], name)
-        self.assertIn("te_pa_stand_cartel_part", neutral)
-        self.assertIn("te_pa_stand_town_harsh", neutral)
-        self.assertIn("te_pa_stand_town_mild", neutral)
-        self.assertIn("te_pa_v_town > 0", neutral)
-        self.assertIn("var:te_pa_town_harsh ?= 1", neutral)
-        # The foundation's term is unchanged: its strength where that is higher.
+        self.assertEqual(re.findall(r"(?:value|add) = (te_pa_\w+)", neutral),
+                         ["te_pa_stand_neutral"] + [f"te_pa_v_sn_{t}" for t in SN_TERMS])
+        self.assertNotIn("subtract", neutral, "every term carries its own sign")
+        self.assertLess(neutral.index("te_pa_v_sn_price"), neutral.index("min = 0"))
+        self.assertIn("max = 100", neutral)
+        for t in SN_TERMS:
+            with self.subTest(term=t):
+                self.assertIn(f"has_variable = te_pa_sn_{t} }} value = var:te_pa_sn_{t}", values[f"te_pa_v_sn_{t}"])
+        # One writer puts each term (and the foundation's floor beside them) on the firm, at the quarter, before the
+        # anchor; the row copies each, and the wage share.
+        write = block(CORE_EFFECTS, "te_pa_stand_terms_write")
+        sync = block(CORE_EFFECTS, "te_pa_row_sync")
+        for t in (*SN_TERMS, "found"):
+            with self.subTest(term=t):
+                self.assertIn(f"set_variable = {{ name = te_pa_sn_{t} value = te_pa_sn_{t}_value }}", write)
+                self.assertIn(f"FROM = te_pa_sn_{t} TO = te_pa_r_sn_{t} }}", sync)
+        self.assertIn("FROM = te_pa_wage_share TO = te_pa_r_wage_share }", sync)
+        accrue = block(CORE_EFFECTS, "te_pa_accrue")
+        self.assertLess(accrue.index("te_pa_stand_terms_write = yes"),
+                        accrue.index("name = te_pa_stand_anchor_now value = te_pa_stand_anchor"))
+        self.assertLess(accrue.index("name = te_pa_stand_anchor_now value = te_pa_stand_anchor"),
+                        accrue.index("te_pa_stand_after_quarter"))
+        self.assertIn("FROM = te_pa_stand_anchor_now TO = te_pa_r_stand_anchor }", sync)
+        # The foundation's term is unchanged: its strength where that is higher; the row's floor is that strength.
         self.assertIn("value = te_pa_v_found", values["te_pa_stand_ceiling"])
         self.assertIn("min = te_pa_stand_neutral_now", values["te_pa_stand_ceiling"])
         self.assertIn("min = te_pa_stand_neutral_now", values["te_pa_stand_anchor"])
         self.assertIn("max = te_pa_stand_ceiling", values["te_pa_stand_anchor"])
-        # Written each quarter before the drift, and copied to the row.
-        accrue = block(CORE_EFFECTS, "te_pa_accrue")
-        self.assertLess(accrue.index("name = te_pa_stand_anchor_now value = te_pa_stand_anchor"),
-                        accrue.index("te_pa_stand_after_quarter"))
-        self.assertIn("FROM = te_pa_stand_anchor_now TO = te_pa_r_stand_anchor }", block(CORE_EFFECTS,
-                                                                                     "te_pa_row_sync"))
+        self.assertIn("value = te_pa_v_found", values["te_pa_sn_found_value"])
+
+    def test_each_term_is_held_to_its_size(self):
+        values = all_values()
+
+        def ordered(body, *parts):
+            at = [body.index(p) for p in parts]
+            self.assertEqual(at, sorted(at), parts)
+
+        cartel = values["te_pa_sn_cartel_value"]
+        ordered(cartel, "value = te_pa_cartel_shown_value", "multiply = te_pa_stand_cartel_part", "multiply = -1")
+        town = values["te_pa_sn_town_value"]
+        for needed in ("te_pa_v_town > 0", "var:te_pa_town_harsh ?= 1", "value = te_pa_stand_town_harsh",
+                       "value = te_pa_stand_town_mild"):
+            self.assertIn(needed, town)
+        climate = values["te_pa_sn_climate_value"]
+        ordered(climate, "te_pa_gen_ig_business_friendly = yes", "add = ig_clout",
+                "te_pa_gen_ig_business_hostile = yes", "subtract = ig_clout", "multiply = te_pa_sn_climate_per",
+                "min = { value = te_pa_sn_climate_max multiply = -1 }", "max = te_pa_sn_climate_max")
+        self.assertEqual(climate.count("is_marginal = no"), 2, "a marginalized group counts nothing")
+        self.assertIn("owner = {", climate)
+        employ = values["te_pa_sn_employ_value"]
+        ordered(employ, "value = te_pa_gen_seat_own_levels", "divide = { value = te_pa_sn_seat_levels min = 1 }",
+                "divide = te_pa_sn_employ_full", "min = 0", "max = 1", "multiply = te_pa_sn_employ_max")
+        seat = values["te_pa_sn_seat_levels"]
+        for needed in ("var:te_pa_seat ?= {", "every_scope_building = {", "is_subsistence_building = no",
+                       "NOT = { is_building_group = bg_company_headquarter }", "add = level"):
+            self.assertIn(needed, seat)
+        wage = values["te_pa_sn_wage_value"]
+        ordered(wage, "limit = { has_variable = te_pa_wage_share }", "value = var:te_pa_wage_share",
+                "subtract = te_pa_sn_wage_mid", "divide = te_pa_sn_wage_span", "min = -1", "max = 1",
+                "multiply = te_pa_sn_wage_max")
+        price = values["te_pa_sn_price_value"]
+        dear, cheap = price.split("else_if")
+        ordered(dear, "te_pa_gen_out_price_now > 0", "divide = te_pa_sn_price_dear", "max = 1",
+                "multiply = te_pa_sn_price_dear_pts", "multiply = -1")
+        ordered(cheap, "te_pa_gen_out_price_now < 0", "divide = te_pa_sn_price_cheap", "min = -1",
+                "multiply = te_pa_sn_price_cheap_pts", "multiply = -1")
+
+    def test_each_term_reads_only_what_the_state_knows(self):
+        values = all_values()
+        secret = re.compile(r"te_pa_v_cartel\b|var:te_pa_cartel\b|te_pa_v_reg\b|var:te_pa_reg\b|secret")
+        for t in (*SN_TERMS, "found"):
+            with self.subTest(term=t):
+                self.assertNotRegex(values[f"te_pa_sn_{t}_value"], secret)
+        for name in ("te_pa_stand_neutral_now", "te_pa_stand_ceiling", "te_pa_stand_anchor", "te_pa_sn_seat_levels",
+                     "te_pa_wage_share_value"):
+            self.assertNotRegex(values[name], secret, name)
+        # A secret cartel moves nothing: the cartel as the state knows it.
+        self.assertIn("te_pa_cartel_shown_value", values["te_pa_sn_cartel_value"])
+
+    def test_the_wage_share_is_the_owners_formula(self):
+        values = all_values()
+        share = values["te_pa_wage_share_value"]
+        for needed in ("var:te_pa_wg_va > 0", "value = 1",
+                       "subtract = { value = var:te_pa_wg_pr divide = var:te_pa_wg_va }", "min = 0", "max = 1"):
+            self.assertIn(needed, share)
+        # each building's figures reach the firm through a saved scope and a firm variable, never a saved scope value
+        # re-saved under one name across the walk
+        va = values["te_pa_wg_b_va_value"]
+        for needed in ("scope:te_pa_wg_b = { add = te_pa_wg_b_va_here }", "multiply = var:te_pa_wg_jobs"):
+            self.assertIn(needed, va)
+        self.assertIn("scope:te_pa_wg_b = { add = te_pa_wg_b_pr_here }", values["te_pa_wg_b_pr_value"])
+        for needed in ("value = earnings", "multiply = level", "multiply = occupancy"):
+            self.assertIn(needed, values["te_pa_wg_b_va_here"])
+        self.assertIn("value = weekly_profit", values["te_pa_wg_b_pr_here"])
+        self.assertIn("multiply = te_pa_weeks_a_year", values["te_pa_wg_b_pr_here"])
+        read_ = block(CORE_EFFECTS, "te_pa_wage_read")
+        self.assertLess(read_.index("name = te_pa_wg_va value = 0"), read_.index("te_pa_gen_wage_walk = yes"))
+        self.assertLess(read_.index("te_pa_gen_wage_walk = yes"),
+                        read_.index("set_variable = { name = te_pa_wage_share value = te_pa_wage_share_value }"))
+        self.assertIn("te_pa_drop = { VAR = te_pa_wage_share }", read_)
+        building = block(CORE_EFFECTS, "te_pa_wage_building")
+        for needed in ("occupancy > 0", "save_scope_as = te_pa_wg_b",
+                       "set_variable = { name = te_pa_wg_jobs value = $JOBS$ }",
+                       "change_variable = { name = te_pa_wg_va add = te_pa_wg_b_va_value }",
+                       "change_variable = { name = te_pa_wg_pr add = te_pa_wg_b_pr_value }",
+                       "te_pa_debug_wage_share = yes"):
+            self.assertIn(needed, building)
+        self.assertLess(building.index("save_scope_as = te_pa_wg_b"), building.index("name = te_pa_wg_va add"))
+        self.assertLess(building.index("name = te_pa_wg_jobs value"), building.index("name = te_pa_wg_va add"))
+        self.assertNotIn("save_scope_value_as", building)
+        self.assertIn("te_pa_drop = { VAR = te_pa_wg_jobs }", read_)
+        turn = block(CORE_EFFECTS, "te_pa_turn")
+        self.assertLess(turn.index("te_pa_read_seat = yes"), turn.index("te_pa_wage_read = yes"))
+        # The self-check: both lines, its degenerate inputs left out, its row.
+        debug = block("common/scripted_effects/te_pa_debug_effects.txt", "te_pa_debug_wage_share")
+        for needed in ("TE_SELF_CHECK OK wage_share", "TE_SELF_CHECK BROKEN wage_share", "occupancy >= 0.5",
+                       "weekly_profit > 0", "earnings > 0", "is_subsidized = no",
+                       "global_var:te_pa_sc_wg_share > 0", "global_var:te_pa_sc_wg_share < 1"):
+            self.assertIn(needed, debug)
+        self.assertIn("| `wage_share`", read("docs/testing/private-actors-playtest.md"))
 
 
 class TalliesTest(unittest.TestCase):
@@ -317,7 +434,7 @@ class SeamTest(unittest.TestCase):
             for name in names:
                 if "<h>" in name:
                     rows += [name.replace("<h>", h) for h in holdings]
-                elif re.search(r"<(src|use|term)>", name):
+                elif re.search(r"<(src|use|term|g)>", name):
                     rows += [re.sub(r"<\w+>", item, name) for item in lists]
                 else:
                     rows.append(name)
@@ -331,7 +448,8 @@ class SeamTest(unittest.TestCase):
         self.assertGreaterEqual(len(rows), 64)
         self.assertEqual(abroad, ["te_pa_ab_ceil", "te_pa_ab_price", "te_pa_ab_upk", "te_pa_ab_st"])
         for expect in ("te_pa_r_reach_world", "te_pa_r_mkt_levels", "te_pa_r_lab_st", "te_pa_r_inc_other",
-                       "te_pa_r_out_abroad", "te_pa_r_conn_ev", "te_pa_r_bd_reach", "te_pa_r_hq_state"):
+                       "te_pa_r_out_abroad", "te_pa_r_conn_ev", "te_pa_r_bd_reach", "te_pa_r_hq_state",
+                       "te_pa_r_n_inputs", "te_pa_r_n_survival"):
             self.assertIn(expect, rows)
         sync = block(CORE_EFFECTS, "te_pa_row_sync")
         for name in rows:

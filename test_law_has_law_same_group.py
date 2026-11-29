@@ -7,7 +7,10 @@ written for never ran and a country could hold Ancestral Citizenship with a Mino
 that does not fit it. Multicultural's ``on_enact`` wrapped its three in ``OR``; this one did not.
 
 ``OR``, ``NOR`` and ``NAND`` blocks may list several laws of a group, and so may ``NOT`` (several
-children read as a NOR). Every other block, ``limit`` and ``AND`` among them, may not.
+children read as a NOR) and ``calc_true_if`` (it counts how many of its children hold against its
+``amount``, so two laws of one group are two ways to add one to the count: vanilla's Command Economy
+``ai_will_do`` asks for two of Technocracy, Council Republic, Corporate State and an approving ruler, and
+the Private Actors generator mirrors it). Every other block, ``limit`` and ``AND`` among them, may not.
 
 The scan covers ``common/laws/`` and ``common/scripted_triggers/``, and reads ``has_law`` and
 ``has_law_or_variant`` alike. ``country_is_fascist`` (``common/scripted_triggers/world_war_triggers.txt``)
@@ -29,8 +32,9 @@ TRIGGERS_DIR = ROOT / "common/scripted_triggers"
 VANILLA_LAWS = ROOT / "vanilla_parsed/common/laws.json"
 CITIZENSHIP = LAWS_DIR / "modified.txt"
 
-# Blocks in which several laws of one group are fine: at least one child is enough, or none may hold.
-ANY_OF_BLOCKS = frozenset({"OR", "NOR", "NAND", "NOT"})
+# Blocks in which several laws of one group are fine: at least one child is enough, none may hold, or the block
+# counts its children (calc_true_if).
+ANY_OF_BLOCKS = frozenset({"OR", "NOR", "NAND", "NOT", "calc_true_if"})
 
 LAW_TESTS = frozenset({"has_law", "has_law_or_variant"})
 
@@ -105,7 +109,7 @@ class DetectorTest(unittest.TestCase):
         text = "limit = { has_law_or_variant = law_type:law_a has_law = law_type:law_b }"
         self.assertEqual(impossible_ands(text, self.GROUPS), [("limit", "lawgroup_x", ["law_a", "law_b"])])
 
-    def test_accepts_the_group_inside_or_nor_nand_and_not(self):
+    def test_accepts_the_group_inside_or_nor_nand_not_and_a_count(self):
         for wrapper in sorted(ANY_OF_BLOCKS):
             with self.subTest(wrapper=wrapper):
                 text = f"limit = {{ {wrapper} = {{ has_law = law_type:law_a has_law = law_type:law_b }} }}"

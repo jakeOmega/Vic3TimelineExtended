@@ -106,20 +106,67 @@ te_pa_inquiry_term = {
 }
 
 # ---------------------------------------------------------------------------
-# Bring suit (§ 6.6): a twelve-month case
+# Bring suit (§ 6.6): a twelve-month case, and pressing the court
 # ---------------------------------------------------------------------------
-# Success: 50%, plus 0.8 a point of Judicial Independence above 50 (docs/systems/mod_systems/judiciary.md), less 0.3
-# a point of the firm's Connections and of its captured regulator's strength, between 5% and 95%. Read at the
-# verdict, so what the firm builds during the case counts. Won: the cartel goes and may not re-form for ten years.
-# Lost: the firm is immune from suit for ten years.
+# The court's chance of ruling for the state, in whole percent between te_pa_case_min and te_pa_case_max, read at the
+# verdict, so what the firm builds and what the state keeps up during the case both count. Its terms:
+#   the base, te_pa_case_base;
+#   the case's strength (te_pa_case_strength_term): te_pa_suit_strength_per a point of the cartel's strength above
+#     te_pa_suit_strength_mid, and as much less a point below it;
+#   the firm's influence (te_pa_case_influence_term): te_pa_case_conn_per a point of its Connections and
+#     te_pa_case_reg_per a point of its captured regulator's strength, taken off; the figure the state is shown leaves
+#     out a regulator captured in secret (te_pa_case_influence_shown_term), the roll does not;
+#   the state's pressure (te_pa_case_press_term): te_pa_suit_press_points for each 100 authority of the average it
+#     has pressed the court with over the case's months;
+# the last two times the share of the court that can be swayed, (100 - Judicial Independence) / 100
+# (te_pa_case_sway_value; docs/systems/mod_systems/judiciary.md). Judicial Independence adds nothing of its own: at
+# 100 the verdict is the base and the case's strength alone, at 0 both influences count in full.
+#
+# The owner, 2026-11-29: "doesn't an independent judiciary also mean you cannot influence it? Maybe we should allow
+# spending authority to influence the result. Then, an independent judiciary should reduce connections impact as
+# well as your authority's impact." Their formula: 50, plus 0.5 a point of the cartel's strength, less 0.3 a point
+# of Connections times the share, plus the authority spent times the share. Two readings of it were proposed by the
+# coordinator and accepted by the owner on 2026-11-29 ("Great, thanks! I think I like your formula."): the case's
+# strength centered at 50, and pressure as three visible levels of 0, 100 and 200 authority worth 20 points for each
+# 100. Every number is a first guess: the owner's (the base, 0.5, 0.3) or the coordinator's (the mid, the levels,
+# the points).
+#
+# Only a cartel suit (te_pa_case_is_suit) has the case's strength and pressure. A labor case (Task 6) and Enforce the
+# Order's (Task 10) run on the same clock and the same chance without them: they have no cartel to prove, and no
+# card to press them from. Won: the cartel goes and may not re-form for ten years. Lost: the firm is immune from suit
+# for ten years.
 te_pa_case_months = 12
 te_pa_case_base = 50
-te_pa_case_ji_per = 0.8
 te_pa_case_conn_per = 0.3
 te_pa_case_reg_per = 0.3
 te_pa_case_min = 5
 te_pa_case_max = 95
 te_pa_case_bar_months = 120
+# The case's strength. A mid of 0 gives the owner's literal form, 0.5 for every point of strength, under which a
+# cartel at 76 adds 38 and is lost 88 times in 100 before anything else is counted, so suing would be the answer to
+# every cartel; centered (the coordinator's proposal, accepted by the owner), a strong cartel is easier to prove (63
+# at 76, 75 at 100) and a weak one harder (35 at 20).
+te_pa_suit_strength_per = 0.5
+te_pa_suit_strength_mid = 50
+# Pressing the court (the coordinator's proposal, accepted by the owner): three levels, three buttons on the cartel's
+# card while the suit runs. Pressure takes te_pa_suit_press_authority (what vanilla charges for a company charter or
+# a country monopoly, COMPANY_CHARTER_AUTHORITY_COST), Heavy Pressure te_pa_suit_press_heavy_authority, for as long
+# as it is kept (te_pa_suit_pressure, a country_authority_cost_add, te_pa_press_refresh). What counts at the verdict
+# is the level kept up over the case, not the level on the day (the owner's standing rule that a setting must not
+# reward being switched off and on): te_pa_suit_press_points for each 100 authority of the average, so Heavy
+# Pressure held throughout is +40 before the court's share, and held through the last month only buys a twelfth.
+# Each month counts at the lowest level kept through it (te_pa_case_press_floor, the review of 2026-11-29: a tally
+# of the level in force on the day of the pulse paid Heavy Pressure for a month that held it two days), so a rise
+# counts from the month after the one it is made in; a level chosen on the day the suit is brought counts from its
+# start (te_pa_case_press_fresh, a day).
+te_pa_suit_press_authority = 100
+te_pa_suit_press_heavy_authority = 200
+te_pa_suit_press_points = 20
+# An AI government presses only where it buys something: no pressure while Heavy Pressure kept from a case's start
+# would add less than this to the chance at its courts' share (te_pa_press_full_2), and never Pressure alone while
+# that would (te_pa_press_full_1), since such a level rounds to nothing in the chance printed and rolled. The
+# player's buttons say the same and stay open. A first guess, the coordinator's (review of 2026-11-29).
+te_pa_suit_press_worth = 0.5
 
 # Any scope. The month a case opened now ends, and a ten-year mark from now.
 te_pa_case_end_value = {
@@ -131,46 +178,376 @@ te_pa_case_bar_value = {
 	add = te_pa_case_bar_months
 }
 
-# Company scope (the firm sued). The chance before the regulator's term: the base, Judicial Independence, Connections.
+# Country scope. The share of its courts that can be swayed, 0 to 1: (100 - Judicial Independence) / 100, a half
+# while the country has no reading (te_pa_v_judicial_independence).
+te_pa_court_sway_value = {
+	value = 100
+	subtract = te_pa_v_judicial_independence
+	divide = 100
+	min = 0
+	max = 1
+}
+
+# Company scope (the firm sued). Its country's share (te_pa_court_sway_value).
+te_pa_case_sway_value = {
+	value = 0
+	owner = { add = te_pa_court_sway_value }
+}
+
+# Company scope. The case's strength: te_pa_suit_strength_per a point of the cartel's strength from
+# te_pa_suit_strength_mid, up or down; 0 for a labor case or Enforce the Order's. A suit needs a cartel the state
+# knows of, so the state's figure and the roll read the same strength.
+te_pa_case_strength_term = {
+	value = 0
+	if = {
+		limit = { te_pa_case_is_suit = yes }
+		value = te_pa_v_cartel
+		subtract = te_pa_suit_strength_mid
+		multiply = te_pa_suit_strength_per
+	}
+}
+
+# Company scope. The firm's influence on the court, 0 or less: its Connections and every regulator it has captured
+# (the roll's), times the share that can be swayed.
+te_pa_case_influence_term = {
+	value = te_pa_v_conn
+	multiply = te_pa_case_conn_per
+	add = {
+		value = te_pa_v_reg
+		multiply = te_pa_case_reg_per
+	}
+	multiply = te_pa_case_sway_value
+	multiply = -1
+}
+
+# Company scope. The same as the state can know it: a regulator captured in secret leaves its part out
+# (te_pa_reg_shown_value is 0 while it is secret), so a printed figure gives nothing away (§ 4.6, Review E's 6).
+te_pa_case_influence_shown_term = {
+	value = te_pa_v_conn
+	multiply = te_pa_case_conn_per
+	add = {
+		value = te_pa_reg_shown_value
+		multiply = te_pa_case_reg_per
+	}
+	multiply = te_pa_case_sway_value
+	multiply = -1
+}
+
+# Company scope. The case's level now: 0 (No Pressure, te_pa_case_press unset), 1 (Pressure) or 2 (Heavy Pressure).
+te_pa_case_press_level_value = {
+	value = 0
+	if = {
+		limit = { has_variable = te_pa_case_press }
+		value = var:te_pa_case_press
+	}
+}
+
+# Company scope. The authority the next tally credits: the lowest level held since the last one
+# (te_pa_case_press_floor, which te_pa_case_press_set lowers and te_pa_case_press_tally resets to the level then in
+# force). A case without a floor (none recorded yet) credits the level in force.
+te_pa_case_press_floor_auth_value = {
+	value = te_pa_case_press_auth_value
+	if = {
+		limit = { var:te_pa_case_press_floor ?= 0 }
+		value = 0
+	}
+	else_if = {
+		limit = { var:te_pa_case_press_floor ?= 1 }
+		value = te_pa_suit_press_authority
+	}
+	else_if = {
+		limit = { var:te_pa_case_press_floor ?= 2 }
+		value = te_pa_suit_press_heavy_authority
+	}
+}
+
+# Company scope. The most the next tally can credit if Heavy Pressure is chosen now: Heavy Pressure's authority before
+# a suit is brought or on the day it is (te_pa_case_press_fresh: a level chosen then counts from the start), and
+# otherwise no more than the floor already held this month.
+te_pa_case_press_next_auth_value = {
+	value = te_pa_suit_press_heavy_authority
+	if = {
+		limit = {
+			has_variable = te_pa_case_end
+			NOT = { has_variable = te_pa_case_press_fresh }
+		}
+		value = te_pa_case_press_floor_auth_value
+	}
+}
+
+# Company scope. The authority the firm's case is pressed with now: the level te_pa_case_press (1 Pressure,
+# 2 Heavy Pressure; unset, No Pressure).
+te_pa_case_press_auth_value = {
+	value = 0
+	if = {
+		limit = { var:te_pa_case_press ?= 1 }
+		value = te_pa_suit_press_authority
+	}
+	else_if = {
+		limit = { var:te_pa_case_press ?= 2 }
+		value = te_pa_suit_press_heavy_authority
+	}
+}
+
+# Company scope. The months still to be tallied: those left while a case runs; none at the verdict, which takes the
+# case's mark first while its tally stands (te_pa_case_verdict); all of them before a suit is brought (the Bring
+# Suit and Grant hovers' figures).
+te_pa_case_press_left_value = {
+	value = te_pa_case_months
+	if = {
+		limit = { has_variable = te_pa_case_end }
+		value = te_pa_case_left_value
+	}
+	else_if = {
+		limit = { has_variable = te_pa_case_press_n }
+		value = 0
+	}
+}
+
+# Company scope. Every month the case counts: those tallied (te_pa_case_press_n, one a month, te_pa_case_monthly)
+# and those to come, at least 1.
+te_pa_case_press_months_value = {
+	value = te_pa_case_press_left_value
+	if = {
+		limit = { has_variable = te_pa_case_press_n }
+		add = var:te_pa_case_press_n
+	}
+	min = 1
+}
+
+# Company scope. The pressure banked, in authority: the tally (te_pa_case_press_sum, each month's level added) over
+# every month the case counts, so a month not pressed counts as 0. At the verdict no month is left, and this is the
+# average over the case.
+te_pa_case_press_avg_value = {
+	value = 0
+	if = {
+		limit = { has_variable = te_pa_case_press_sum }
+		value = var:te_pa_case_press_sum
+		divide = te_pa_case_press_months_value
+	}
+}
+
+# Company scope. What Heavy Pressure kept from now to the verdict would add to that average: the next tally at most
+# what the month's floor allows (te_pa_case_press_next_auth_value), and every tally after it Heavy Pressure's.
+te_pa_case_press_more_avg_value = {
+	value = 0
+	if = {
+		limit = { te_pa_case_press_left_value > 0 }
+		value = te_pa_case_press_left_value
+		subtract = 1
+		multiply = te_pa_suit_press_heavy_authority
+		add = te_pa_case_press_next_auth_value
+		divide = te_pa_case_press_months_value
+	}
+}
+
+# Company scope. The state's pressure in points: te_pa_suit_press_points for each 100 authority of the average banked,
+# times the share that can be swayed; 0 for a case that is not a cartel suit.
+te_pa_case_press_term = {
+	value = 0
+	if = {
+		limit = { te_pa_case_is_suit = yes }
+		value = te_pa_case_press_avg_value
+		divide = 100
+		multiply = te_pa_suit_press_points
+		multiply = te_pa_case_sway_value
+	}
+}
+
+# Company scope. The most more the pressure can add: Heavy Pressure kept to the verdict, in points after the share.
+te_pa_case_press_more_term = {
+	value = 0
+	if = {
+		limit = { te_pa_case_is_suit = yes }
+		value = te_pa_case_press_more_avg_value
+		divide = 100
+		multiply = te_pa_suit_press_points
+		multiply = te_pa_case_sway_value
+	}
+}
+
+# Company scope (the firm sued). The base, the case's strength and the state's pressure: the chance before the firm's
+# influence.
 te_pa_case_chance_part = {
 	value = te_pa_case_base
-	add = {
-		value = 0
-		owner = { add = te_pa_v_judicial_independence }
-		subtract = te_pa_expose_courts_neutral
-		multiply = te_pa_case_ji_per
-	}
-	subtract = {
-		value = te_pa_v_conn
-		multiply = te_pa_case_conn_per
-	}
+	add = te_pa_case_strength_term
+	add = te_pa_case_press_term
 }
 
 # Company scope (the firm sued). The state's chance of winning, in whole percent: what the court rolls, with every
 # regulator the firm has captured, secret or known.
 te_pa_case_chance_value = {
 	value = te_pa_case_chance_part
-	subtract = {
-		value = te_pa_v_reg
-		multiply = te_pa_case_reg_per
-	}
+	add = te_pa_case_influence_term
 	min = te_pa_case_min
 	max = te_pa_case_max
 	round = yes
 }
 
 # Company scope (the firm sued). The chance as the government can know it, which the ledger's line prints (35, and
-# Task 6's 72 and Task 10's 155): a regulator captured in secret leaves its term out (te_pa_reg_shown_value is 0
-# while it is secret), so the printed figure gives nothing away (§ 4.6, Review E's 6); the tooltips say such a
-# regulator would lower it.
+# Task 6's 72 and Task 10's 155) and every hover shows: a regulator captured in secret leaves its part out; the
+# hovers say such a regulator would lower it.
 te_pa_case_chance_shown_value = {
 	value = te_pa_case_chance_part
-	subtract = {
-		value = te_pa_reg_shown_value
-		multiply = te_pa_case_reg_per
-	}
+	add = te_pa_case_influence_shown_term
 	min = te_pa_case_min
 	max = te_pa_case_max
+	round = yes
+}
+
+# Company scope. 1 while a cartel suit of the state's runs against the firm (te_pa_case_pressable), for the card's
+# line and buttons (te_pa_page_case_pressable).
+te_pa_case_pressable_value = {
+	value = 0
+	if = {
+		limit = { te_pa_case_pressable = yes }
+		value = 1
+	}
+}
+
+# Country scope. Its free authority (the authority trigger's: produced less what is used, the pressure in force
+# among it), what an AI government weighs and a rise in pressure needs.
+te_pa_free_authority = { value = authority }
+
+# Country scope. The authority all its running cartel suits are pressed with: te_pa_suit_pressure's multiplier
+# (te_pa_press_refresh).
+te_pa_press_total_value = {
+	value = 0
+	every_company = {
+		limit = { te_pa_case_pressable = yes }
+		add = te_pa_case_press_auth_value
+	}
+}
+
+# Company scope. The authority a rise to Pressure (1) or Heavy Pressure (2) adds, 0 where it is no rise.
+te_pa_case_press_need_1 = {
+	value = te_pa_suit_press_authority
+	subtract = te_pa_case_press_auth_value
+	min = 0
+}
+te_pa_case_press_need_2 = {
+	value = te_pa_suit_press_heavy_authority
+	subtract = te_pa_case_press_auth_value
+	min = 0
+}
+
+# Country scope. The pressure multiplier in force: te_pa_press_total while te_pa_suit_pressure is on the country, 0
+# otherwise (the rule's teardown removes the modifier and keeps the variable).
+te_pa_press_applied_value = {
+	value = 0
+	if = {
+		limit = {
+			has_modifier = te_pa_suit_pressure
+			has_variable = te_pa_press_total
+		}
+		value = var:te_pa_press_total
+	}
+}
+
+# Country scope. The multiplier its free authority already takes in. A change applied today may not reach the
+# authority figure until the day passes (the review of 2026-11-29: several rises while paused could overspend), so
+# for a day after a change the multiplier in force before it counts (te_pa_press_base, set by te_pa_press_refresh
+# before its first change of the day); after that, the one in force.
+te_pa_press_charged_value = {
+	value = te_pa_press_applied_value
+	if = {
+		limit = { has_variable = te_pa_press_base }
+		value = var:te_pa_press_base
+	}
+}
+
+# Country scope. Its free authority with what its suits are set to now and the authority figure may not show yet
+# taken off: what a rise must fit in, and what the rise's condition prints.
+te_pa_press_free_now = {
+	value = te_pa_free_authority
+	add = te_pa_press_charged_value
+	subtract = te_pa_press_total_value
+}
+
+# Company scope. How much free authority its country lacks for that rise, counting every level its suits are set to
+# against what its free authority already takes in (te_pa_press_free_now): 0 or less where it has enough.
+te_pa_case_press_short_1 = {
+	value = te_pa_case_press_need_1
+	subtract = {
+		value = 0
+		owner = { add = te_pa_press_free_now }
+	}
+}
+te_pa_case_press_short_2 = {
+	value = te_pa_case_press_need_2
+	subtract = {
+		value = 0
+		owner = { add = te_pa_press_free_now }
+	}
+}
+
+# Company scope, an AI government's month (te_pa_press_ai_pick): the free authority left after the suits already set
+# this month, which its country holds as te_pa_press_free while it walks them (te_pa_press_month).
+te_pa_press_free_here = {
+	value = 0
+	owner = { add = var:te_pa_press_free }
+}
+
+# Country scope, the player's: what Pressure (1) or Heavy Pressure (2) kept from a case's start to its verdict adds to
+# the chance at its courts' share, for the buttons' hovers.
+te_pa_press_full_1 = {
+	value = te_pa_suit_press_authority
+	divide = 100
+	multiply = te_pa_suit_press_points
+	multiply = te_pa_court_sway_value
+}
+te_pa_press_full_2 = {
+	value = te_pa_suit_press_heavy_authority
+	divide = 100
+	multiply = te_pa_suit_press_points
+	multiply = te_pa_court_sway_value
+}
+
+# Country scope, the player's: a suit a firm petitions for, as its Grant hover shows it (te_pa_answer_suit_grant_tt),
+# the chance and its terms as the state can know them, read live and rounded for print. The target is the end
+# event's while it is open (te_pa_suit_view, which te_pa.2 sets and drops), or the move's while the move is still
+# declared (te_pa_move_target, the petition box's early answer). No pressure is banked before a suit is brought.
+te_pa_mv_case_chance = {
+	value = 0
+	if = {
+		limit = { has_variable = te_pa_suit_view }
+		var:te_pa_suit_view ?= { add = te_pa_case_chance_shown_value }
+	}
+	else = {
+		var:te_pa_move_target ?= { add = te_pa_case_chance_shown_value }
+	}
+}
+te_pa_mv_case_strength = {
+	value = 0
+	if = {
+		limit = { has_variable = te_pa_suit_view }
+		var:te_pa_suit_view ?= { add = te_pa_case_strength_term }
+	}
+	else = {
+		var:te_pa_move_target ?= { add = te_pa_case_strength_term }
+	}
+	round = yes
+}
+te_pa_mv_case_influence = {
+	value = 0
+	if = {
+		limit = { has_variable = te_pa_suit_view }
+		var:te_pa_suit_view ?= { add = te_pa_case_influence_shown_term }
+	}
+	else = {
+		var:te_pa_move_target ?= { add = te_pa_case_influence_shown_term }
+	}
+	round = yes
+}
+te_pa_mv_case_more = {
+	value = 0
+	if = {
+		limit = { has_variable = te_pa_suit_view }
+		var:te_pa_suit_view ?= { add = te_pa_case_press_more_term }
+	}
+	else = {
+		var:te_pa_move_target ?= { add = te_pa_case_press_more_term }
+	}
 	round = yes
 }
 
