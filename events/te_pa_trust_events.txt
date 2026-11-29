@@ -100,8 +100,15 @@ te_pa.2 = {
 		exists = scope:te_pa_mv_target
 	}
 
+	# The move is cleared before this fires (te_pa_move_close), so Take it up's hover reads its target's chance
+	# through te_pa_suit_view (te_pa_mv_case_*, te_pa_actions_values.txt) while the event is open.
 	immediate = {
 		save_scope_as = te_pa_home
+		set_variable = { name = te_pa_suit_view value = scope:te_pa_mv_target }
+	}
+
+	after = {
+		te_pa_drop = { VAR = te_pa_suit_view }
 	}
 
 	option = { # Take it up

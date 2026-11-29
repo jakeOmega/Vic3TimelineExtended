@@ -124,6 +124,64 @@ te_pa_sa_suit_sgui = {
 	}
 }
 
+# Pressing the court (te_pa_actions_effects.txt, § Pressing the court): three buttons on the cartel's card while a
+# cartel suit of ours runs, No Pressure, Pressure and Heavy Pressure, the level in force grayed as the mod's other
+# mode choices are (gui_style_guide.md: a mode is chosen with visible buttons). One handler a level, the row as its
+# one saved scope, as the actions' are:
+#   is_valid  te_pa_press_can_set_row (te_pa_actions_triggers.txt): the row's firm is ours, a cartel suit of ours
+#             runs against it, the level is not the one in force; and for a rise, te_pa_press_room_row: our free
+#             authority carries what it adds
+#   effect    te_pa_cmd_press: the level and the one refresh, in a custom_tooltip that says what it costs and what it
+#             is worth, since the refresh's modifier would print the total as it stood before the click
+# None is ever the AI's: an AI government sets its level at the month (te_pa_press_month).
+te_pa_press_none_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_press_can_set_row = { LEVEL = 0 } }
+	effect = {
+		custom_tooltip = {
+			text = te_pa_press_none_does_tt
+			te_pa_cmd_press = { LEVEL = 0 }
+		}
+	}
+}
+
+te_pa_press_on_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = {
+		te_pa_press_can_set_row = { LEVEL = 1 }
+		te_pa_press_room_row = { LEVEL = 1 }
+	}
+	effect = {
+		custom_tooltip = {
+			text = te_pa_press_on_does_tt
+			te_pa_cmd_press = { LEVEL = 1 }
+		}
+	}
+}
+
+te_pa_press_heavy_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = {
+		te_pa_press_can_set_row = { LEVEL = 2 }
+		te_pa_press_room_row = { LEVEL = 2 }
+	}
+	effect = {
+		custom_tooltip = {
+			text = te_pa_press_heavy_does_tt
+			te_pa_cmd_press = { LEVEL = 2 }
+		}
+	}
+}
+
 te_pa_sa_audit_sgui = {
 	scope = country
 	saved_scopes = { te_pa_row }

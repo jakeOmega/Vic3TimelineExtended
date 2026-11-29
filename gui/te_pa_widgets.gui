@@ -1476,6 +1476,26 @@ types te_pa_widget_types
 		}
 	}
 
+	### A level of pressure on the court, three to a row in the cartel's card
+	### while a suit of ours runs: 150 + 7 + 150 + 7 + 150 = 464, the label
+	### 142 ("Heavy Pressure", the longest, 14 x 8.5 x 1.1 = 131). The one in
+	### force is grayed, as the mod's other mode choices are
+	### (te_pa_view_button). The instance gives its datacontext, enabled,
+	### onclick, tooltip and text.
+	type te_pa_press_button = button {
+		using = default_button_action
+		size = { 150 28 }
+
+		textbox = {
+			parentanchor = center
+			align = center|nobaseline
+			autoresize = yes
+			max_width = 142
+			using = te_pa_fontsize_row
+			block "press_text" {}
+		}
+	}
+
 	### ----------------------------------------------------------------------
 	### THE PRIVATE ACTORS WINDOW (the second pass, Task W2; spec § 6.6, the
 	### owner: "an Actor window, similar to the Space Race's Colony and Fleet
@@ -3561,7 +3581,9 @@ types te_pa_widget_types
 	}
 
 	### The cartel's card: its throughput cut and faster Funds, the levy on its rents while one runs, and the
-	### three actions against it (the suit, the levy or its lifting in one slot, the charter).
+	### three actions against it (the suit, the levy or its lifting in one slot, the charter). While a suit of
+	### ours runs against it (te_pa_page_case_pressable, read live): our chance as things stand on a line whose
+	### hover gives its terms, and the three levels of pressure on the court above the actions.
 	type te_pa_card_cartel = te_pa_holding_card {
 		blockoverride "card_icon" {
 			texture = "gfx/interface/icons/generic_icons/goods_shortage.dds"
@@ -3676,6 +3698,11 @@ types te_pa_widget_types
 				direction = vertical
 				ignoreinvisible = yes
 
+				te_pa_card_line = {
+					visible = "[GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_page_case_pressable'), '(CFixedPoint)0' )]"
+					tooltip = "te_pa_aw_case_odds_tt"
+					text = "te_pa_aw_case_odds"
+				}
 				flowcontainer = {
 					visible = "[Not( GetMetaPlayer.IsObserver )]"
 					direction = vertical
@@ -3683,6 +3710,40 @@ types te_pa_widget_types
 					spacing = 6
 					margin_top = 2
 
+					flowcontainer = {
+						visible = "[GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_page_case_pressable'), '(CFixedPoint)0' )]"
+						direction = horizontal
+						ignoreinvisible = yes
+						spacing = 7
+
+						te_pa_press_button = {
+							datacontext = "[GetScriptedGui('te_pa_press_none_sgui')]"
+							enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+							tooltip = "te_pa_press_none_btn_tt"
+							blockoverride "press_text" {
+								text = "te_pa_press_none_btn"
+							}
+						}
+						te_pa_press_button = {
+							datacontext = "[GetScriptedGui('te_pa_press_on_sgui')]"
+							enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+							tooltip = "te_pa_press_on_btn_tt"
+							blockoverride "press_text" {
+								text = "te_pa_press_on_btn"
+							}
+						}
+						te_pa_press_button = {
+							datacontext = "[GetScriptedGui('te_pa_press_heavy_sgui')]"
+							enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+							tooltip = "te_pa_press_heavy_btn_tt"
+							blockoverride "press_text" {
+								text = "te_pa_press_heavy_btn"
+							}
+						}
+					}
 					flowcontainer = {
 						direction = horizontal
 						ignoreinvisible = yes
