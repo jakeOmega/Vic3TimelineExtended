@@ -21,8 +21,8 @@
 #     0 while prepaid), te_pa_rl_paid_month (the month it was last settled), te_pa_rl_paid (what it has received),
 #     te_pa_rl_state (its seat at the grant, the lift's state), te_pa_rl_credit (a payment, staged)
 #   the Funds cap's raise (te_pa_funds_cap, so a relief payment takes no room from the accrual it lands for):
-#     te_pa_rl_cap_due (payments credited since the last quarter's walk), te_pa_rl_cap_raise (what the walk's accrual
-#     holds above the cap: this quarter's payment and any since the last walk, a panic's two years among them)
+#     te_pa_rl_cap_due (payments credited since the last quarter's walk), te_pa_rl_cap_raise (what the next quarter's
+#     accrual holds above the cap: this walk's payment and any since the last walk, a panic's two years among them)
 # On the country: te_pa_bold_swing (points, signed) and te_pa_bold_swing_until (§ 13: the swing and its ten-year
 #   timer), te_pa_rl_terms_firm (the firm a player's Rescue names a term for, staged for te_pa.101), te_pa_rl_amt (a
 #   payment, staged), te_pa_rm_<type> (each type's line's multiplier, generated), te_pa_rl_ev_cost (the event's quote)
@@ -164,15 +164,17 @@ te_pa_retrench_end = {
 }
 
 # ---------------------------------------------------------------------------
-# The quarter (te_pa_quarter's walk of the firms, first, so a payment is in its Funds before its holdings' upkeep)
+# The quarter (te_pa_quarter's walk of the firms, after the accrual and before the holdings' upkeep, so a payment is
+# in its Funds before that upkeep)
 # ---------------------------------------------------------------------------
 
 # Company scope (scope:te_pa_home). Its relief line: what the treasury paid since the last settlement credited, then
 # ended when its five years are out, otherwise its cost refreshed (the line's one refresh site: te_pa_gen_relief_apply,
 # removed first; nothing while a panic's payment covers it) and its lift written for the state pulse (a seat that has
 # left the country loses the lift there, te_pa_relief_lift_write, and the line pays on). The payments credited since
-# the last walk, this one's included, raise the Funds cap for this walk's accrual (te_pa_rl_cap_raise). Then a
-# retrenching firm's next cut, a quarter after its last.
+# the last walk, this one's included, raise the Funds cap for the next quarter's accrual (te_pa_rl_cap_raise), as
+# this quarter's accrual (te_pa_accrue) ran before this walk. Then a retrenching firm's next cut, a quarter after its
+# last.
 te_pa_relief_firm_quarter = {
 	te_pa_drop = { VAR = te_pa_rl_cap_raise }
 	if = {

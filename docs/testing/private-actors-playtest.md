@@ -159,7 +159,8 @@ python3 scripts/analysis/ai_probe_report.py report <run folder>/fixture_debug.lo
     first, each "<firm> <what it did>" and its hover "Recorded N months ago". After the ledger has passed 20 lines (a
     few years of a large country) the order still holds (`te_pa_ledger_view`). A dissolved firm's lines read "A
     dissolved firm …" and log nothing. Secret moves ("Author unknown: a firm …") come with Task 4.
-18. **The overview.** Prospering, Steady and Failing add up to Firms; Largest Firm names the firm with the highest
+18. **The overview.** Prospering, Steady and Failing add up to Firms; Condition's arrow points up while more firms
+    prosper than fail, down while more fail, and level when as many do each; Largest Firm names the firm with the highest
     share and its share, its name shrinking rather than ending in "..." when long; Common Goal names the goal most
     firms hold. They follow the month's pulse, so a turn's change shows on the 1st.
 19. **Verbs.** With the rule on for five years in a large 1900 country (Britain, Germany, the United States), the ledger
@@ -903,7 +904,9 @@ python3 scripts/analysis/ai_probe_report.py report <run folder>/fixture_debug.lo
 193. **Showing and hiding.** A state holding one of our firms' works, headquarters, foundation, company town or
     laboratory, a trading post or a foreign firm's concession shows a Private Actors card at the foot of its
     Overview, under the tourism card; a state with none shows no card and no gap. The lines come at the country's
-    first quarter on this build, and after Expel, Inquire and Break the Town at once (item 196).
+    first quarter on this build, and after Expel, Inquire and Break the Town at once (item 196). A firm's lines in one
+    state stand under its name once; a trading post on a colony state where its firm has another line joins them,
+    and where another firm's line or a foundation with no firm stands there too it carries its firm's name again.
 194. **Each figure against the state's breakdown.** For each kind, hover the state's own figure and compare the
     modifier's line with the card's: a foundation's education access and mortality, a mild town's radicals from
     changes in standard of living and its migration pull, a harsh town's throughput, a concession's throughput

@@ -174,8 +174,8 @@ te_pa_row_holding_rank_cn = {
 	}
 }
 
-# 1 while one of the firm's concessions its home knows of is unpaid or above its ceiling (the Abroad row's
-# te_pa_ab_st, the rules track's), and while a host has declared it will expel one (te_pa_ab_expel).
+# 1 while one of the firm's concessions its home knows of is unpaid or above its ceiling (its Abroad row's te_pa_ab_st
+# 1 or 2). A declared expulsion is te_pa_page_cn_expelled's, below.
 te_pa_page_cn_unsound = {
 	value = 0
 	if = {

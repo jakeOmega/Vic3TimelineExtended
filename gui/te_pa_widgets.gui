@@ -217,10 +217,14 @@ types te_pa_widget_types
 				alpha = 0.3
 			}
 
-			icon = {
-				size = { 44 44 }
-				parentanchor = center
-				block "icon" {}
+			### One icon, its texture the "icon" block's; the Condition box
+			### puts its three arrows here in its place.
+			block "icons" {
+				icon = {
+					size = { 44 44 }
+					parentanchor = center
+					block "icon" {}
+				}
 			}
 		}
 		textbox = {
@@ -303,10 +307,30 @@ types te_pa_widget_types
 								text = "te_pa_ov_firms_fig"
 							}
 						}
+						### Up while more firms prosper than fail, down while more
+						### fail, level otherwise (te_pa_ov_prospering and
+						### te_pa_ov_failing, the counts the box shows).
 						te_pa_ov_cell = {
 							tooltip = "te_pa_ov_cond_tt"
-							blockoverride "icon" {
-								texture = "gfx/interface/icons/generic_icons/trend_up.dds"
+							blockoverride "icons" {
+								icon = {
+									visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_tab_prospering'), Country.MakeScope.ScriptValue('te_pa_tab_failing') )]"
+									size = { 44 44 }
+									parentanchor = center
+									texture = "gfx/interface/icons/generic_icons/trend_up.dds"
+								}
+								icon = {
+									visible = "[LessThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_tab_prospering'), Country.MakeScope.ScriptValue('te_pa_tab_failing') )]"
+									size = { 44 44 }
+									parentanchor = center
+									texture = "gfx/interface/icons/generic_icons/trend_down.dds"
+								}
+								icon = {
+									visible = "[EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_tab_prospering'), Country.MakeScope.ScriptValue('te_pa_tab_failing') )]"
+									size = { 44 44 }
+									parentanchor = center
+									texture = "gfx/interface/icons/generic_icons/trend_nochange.dds"
+								}
 							}
 							blockoverride "caption" {
 								text = "te_pa_ov_cond_cap"
@@ -2252,6 +2276,9 @@ types te_pa_widget_types
 				blockoverride "values" {
 					min = 0
 					block "goal_bar" {}
+					### 100 × 1.5 + 15, the highest score: the pressure's 100 times
+					### the weight's cap (te_pa_weight_max), plus the held goal's
+					### te_pa_goal_held_bonus. It must follow both.
 					max = 165
 				}
 			}

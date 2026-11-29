@@ -1413,8 +1413,9 @@ te_pa_debug_card_arm = {
 # Country scope, the armed country's monthly pulse after the month the lines were made. OK: the state's list still holds
 # as many live lines (a container with its tag and kind) as at the arm, one or more. BROKEN: fewer, or none: the
 # containers were culled with a state as their parent, or a state's variable list did not keep them. Degenerate inputs
-# left out: a list rebuilt since (a click's refresh, a quarter), cleared (the teardown) or made by another owner's
-# refresh disarms the check, which then arms at the next refresh. Fallback (docs/testing/private-actors-playtest.md):
+# left out: a list rebuilt in a later month (a quarter), cleared (the teardown) or made by another owner's refresh
+# disarms the check here, and a click's refresh disarms it at the click (te_pa_cards_refresh_click: in the arming
+# month the month guard below can't tell its lines from the arm's); it then arms at that refresh or the next. Fallback (docs/testing/private-actors-playtest.md):
 # the card filters the owner's firm rows (te_pa_rows) by state, and a host's concessions by its Abroad rows
 # (te_pa_ab_here). Whether the state view draws the list at all is the play-test's item, which no script can read.
 te_pa_debug_card_read = {

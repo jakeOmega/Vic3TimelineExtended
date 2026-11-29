@@ -25,17 +25,18 @@ texture lines and adds a test holding each line to its file (as `UnIconsTest` do
 
 ## The tab's overview
 
-The four boxes of `te_pa_overview_panel`, each a `te_pa_ov_cell` (its `icon` block, 44 px), two to a row.
+The four boxes of `te_pa_overview_panel`, each a `te_pa_ov_cell` (its `icon` block, 44 px; the Condition box overrides its `icons` block with three), two to a row.
 
 | Box | Placeholder now | Key | Shows |
 |---|---|---|---|
 | Firms | `gfx/interface/main_hud/companies_btn.dds` | `ov_firms` | three small office buildings side by side, brick, tan and grey stone |
-| Condition | `gfx/interface/icons/generic_icons/trend_up.dds` | none yet: `ov_condition` (below) | a fixed up arrow today, whatever the box reads |
+| Condition | `gfx/interface/icons/generic_icons/trend_up.dds`, `trend_down.dds`, `trend_nochange.dds` | none yet: `ov_condition` (below) | up while more firms prosper than fail, down while more fail, level otherwise |
 | Largest Firm | `gfx/interface/icons/generic_icons/privately_owned_building_icon.dds` | `ov_largest` | one tall brick office tower over two low grey buildings |
 | Common Goal | `gfx/interface/icons/generic_icons/mandate.dds` | `ov_goal` | an archery target of tan straw, one arrow in its red center |
 
-The Condition box shows how many firms prosper and how many fail, so a fixed up arrow reads as good news when it is
-not. It gets an icon of its own like the other three, and its word and figure carry the direction.
+The Condition box shows how many firms prosper and how many fail, and its arrow follows the two counts
+(`te_pa_tab_prospering` against `te_pa_tab_failing`). It could get an icon of its own like the other three, its word
+and figure carrying the direction.
 
 ## The holdings: chips, cards and the state card
 
@@ -100,7 +101,7 @@ Keys the GUI needs that the `pa` registry does not hold yet.
 
 | Key | Slot | Subject |
 |---|---|---|
-| `ov_condition` | the overview's Condition box, 44 px, in place of the fixed `trend_up.dds` | a round brass barometer with a white face and a black needle |
+| `ov_condition` | the overview's Condition box, 44 px, in place of its three trend arrows | a round brass barometer with a white face and a black needle |
 
 ## Registered, not yet placed
 

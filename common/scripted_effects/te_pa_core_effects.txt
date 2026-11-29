@@ -668,8 +668,9 @@ te_pa_tally_move = {
 # record's start (the seam; test_private_actors_scales.py holds every other site to it). TO, a script value in the
 # firm's scope: the Connections it has after the change, held to 0-100 by that value. WHY, the year's tally the change
 # joins (te_pa_conn_<WHY>_acc, moved to _y at the turn by te_pa_tally_year): in (inflow beyond the quarter's: a
-# company town's), spent (a verb's cost: stalling, speeding, a petition's other side, the capture, the regulator's
-# points and upkeep; tallied as the sum spent) or ev (won or lost by events: wagers, a law's sides, the answers to
+# company town's), spent (a verb's cost: stalling, speeding, a petition's other side, a known regulator's points and
+# upkeep; tallied as the sum spent), secret (the regulator's capture, and its points and upkeep while the state doesn't
+# know it: the firm's own, on no row field) or ev (won or lost by events: wagers, a law's sides, the answers to
 # petitions, a charter, arbitration, a pledge broken, an exposure, a rescue; signed).
 te_pa_conn_set = {
 	set_variable = { name = te_pa_conn_new value = $TO$ }
@@ -945,6 +946,7 @@ te_pa_row_sync = {
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_lab_upk TO = te_pa_r_lab_upk }
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_lab_st TO = te_pa_r_lab_st }
 		# Task 4b: the declared move, the charter, and the state's actions under way.
+		# No GUI reads the move's fields since W1 (te_pa_r_move_*, below too): the petition box reads the move live.
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_move_shown_kind TO = te_pa_r_move_kind }
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_move_shown_months TO = te_pa_r_move_months }
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_charter TO = te_pa_r_charter }
@@ -958,7 +960,7 @@ te_pa_row_sync = {
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_side_shown TO = te_pa_r_side_spent }
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_side_sign TO = te_pa_r_side_sign }
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_campaign_open TO = te_pa_r_cm_total }
-		# Task 5b: the petition's ask on the move's line, and the government's pledge in the detail.
+		# Task 5b: the petition's ask (unread, as the move's fields above), and the government's pledge, on the firm's page.
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_move_shown_ask TO = te_pa_r_move_ask }
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_move_shown_law TO = te_pa_r_move_law }
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_move_shown_good TO = te_pa_r_move_good }

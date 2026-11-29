@@ -126,7 +126,12 @@ class RefreshTest(unittest.TestCase):
         # refresh only under its has_variable, which a tooltip's walk (it writes nothing) never passes.
         click = _txt_block(self.fx, "te_pa_cards_refresh_click")
         self.assertRegex(click, r"set_variable = te_pa_k_click\s*if = \{\s*limit = \{ has_variable = te_pa_k_click \}"
-                                r"\s*remove_variable = te_pa_k_click\s*te_pa_cards_refresh = yes")
+                                r"\s*remove_variable = te_pa_k_click\s")
+        guarded = _block_from(click, click.index("if = {"))
+        self.assertIn("te_pa_cards_refresh = yes", guarded)
+        # an armed state_card_list is disarmed before the click remakes the lines (its month guard can't tell them
+        # from the arm's), and the refresh arms it again
+        self.assertLess(guarded.index("te_pa_debug_card_disarm = yes"), guarded.index("te_pa_cards_refresh = yes"))
 
     def test_a_refresh_clears_before_it_builds(self):
         refresh = _txt_block(self.fx, "te_pa_cards_refresh")
@@ -305,7 +310,13 @@ class KindsTest(unittest.TestCase):
 
     def test_a_firms_lines_in_a_state_stand_under_one_name(self):
         made = self.kinds_made()
-        self.assertEqual({made[k]["HEAD"] for k in (1, 6, 7, 8)}, {"1"})
+        self.assertEqual({made[k]["HEAD"] for k in (1, 6, 8)}, {"1"})
+        # a trading post comes after every firm's lines, so it reads the state's list: its firm's name only once,
+        # and never over another's lines
+        self.assertEqual(made[7]["HEAD"], "te_pa_k_head_post")
+        post = _txt_block(self.sv, "te_pa_k_head_post")
+        self.assertIn("var:te_pa_k_firm ?= scope:te_pa_k_line_firm", post)
+        self.assertIn("NOT = { var:te_pa_k_firm ?= scope:te_pa_k_line_firm }", post)
         self.assertEqual(made[2]["HEAD"], "te_pa_k_head_found")
         self.assertEqual(made[3]["HEAD"], made[4]["HEAD"])
         self.assertEqual(made[3]["HEAD"], "te_pa_k_head_town")

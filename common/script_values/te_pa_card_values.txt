@@ -153,6 +153,29 @@ te_pa_k_head_lab = {
 		value = 0
 	}
 }
+# A trading post, made after every firm's lines (te_pa_cards_refresh), so another firm's lines or a foundation with no
+# firm may stand between its firm's and it: the same rule, read from the state's list itself. 0 only while the list
+# already holds a line of its firm and none of anyone else's, so the name is never drawn over another's lines.
+te_pa_k_head_post = {
+	value = 1
+	if = {
+		limit = {
+			exists = scope:te_pa_k_line_firm
+			has_variable_list = te_pa_st_cards
+			any_in_list = {
+				variable = te_pa_st_cards
+				var:te_pa_k_firm ?= scope:te_pa_k_line_firm
+			}
+			NOT = {
+				any_in_list = {
+					variable = te_pa_st_cards
+					NOT = { var:te_pa_k_firm ?= scope:te_pa_k_line_firm }
+				}
+			}
+		}
+		value = 0
+	}
+}
 
 # ---------------------------------------------------------------------------
 # The card (container scope, a line; read as ScriptContainer.MakeScope.ScriptValue('<name>'))

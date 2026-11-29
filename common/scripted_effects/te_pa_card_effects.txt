@@ -113,12 +113,22 @@ te_pa_cards_refresh = {
 
 # Country scope, a player's click (te_pa_cmd_expel, te_pa_cmd_inquire, te_pa_sa_break_town_sgui). The refresh behind a
 # click-only marker: a button's tooltip walks its effect every frame and writes nothing, so the marker is unset there
-# and the walk skips the refresh (scripting_best_practices.md, "An Option's Tooltip Walks Its Effects").
+# and the walk skips the refresh (scripting_best_practices.md, "An Option's Tooltip Walks Its Effects"). An armed
+# state_card_list check is disarmed first: its guard compares the month the lines were made, which a click in the
+# arming month leaves as it was while it remakes the lines, so the read would count the click's lines against the
+# arm's. The refresh arms it again on the lines it makes.
 te_pa_cards_refresh_click = {
 	set_variable = te_pa_k_click
 	if = {
 		limit = { has_variable = te_pa_k_click }
 		remove_variable = te_pa_k_click
+		if = {
+			limit = {
+				has_global_variable = te_pa_sc_card_armed
+				NOT = { has_global_variable = te_pa_sc_card_done }
+			}
+			te_pa_debug_card_disarm = yes
+		}
 		te_pa_cards_refresh = yes
 	}
 }
@@ -297,7 +307,7 @@ te_pa_k_post_line = {
 		limit = { exists = scope:te_pa_k_line_firm }
 		scope:te_pa_k_c = { save_scope_as = te_pa_k_line_home }
 	}
-	te_pa_k_add = { KIND = 7 STR = te_pa_k_post_str V1 = te_pa_k_post_v1 V2 = 0 TROUBLE = 0 HEAD = 1 }
+	te_pa_k_add = { KIND = 7 STR = te_pa_k_post_str V1 = te_pa_k_post_v1 V2 = 0 TROUBLE = 0 HEAD = te_pa_k_head_post }
 }
 
 # State scope, a concession slot N in a state of scope:te_pa_k_c's (the host). A foreign firm's concession here: its
