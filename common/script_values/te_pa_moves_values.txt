@@ -33,6 +33,13 @@ te_pa_move_code_law = 3
 te_pa_move_code_relief = 4
 te_pa_move_code_protection = 5
 
+# The three answers by their place on § 4.7's axis (Grant 1, Stand aside 0, Refuse -1, as te_pa_move_ai_why's SHAPE),
+# for a branch of te_pa_move_answer_now that only one shape takes (te_pa_move_shape_$SHAPE$ > 0: a Rescue's term).
+# Codes, not tuning.
+te_pa_move_shape_grant = 1
+te_pa_move_shape_stand = 0
+te_pa_move_shape_refuse = -1
+
 # Country scope. Months since the last move against this government ended (a long time while none has).
 te_pa_move_since = {
 	value = 999

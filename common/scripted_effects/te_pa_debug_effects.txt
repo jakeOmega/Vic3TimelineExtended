@@ -17,6 +17,10 @@
 #                    building of the type at its seat, fall by the cut the cartel's strength asks
 #   charter_monopoly (armed at the first charter granted, te_pa_charter_grant; read at the owner's next monthly pulse)
 #                    add_company_monopoly = bt:<its main building type> gives the company the engine's monopoly on it
+#   petition_answered_early (the second pass's W1, spec § 7 fact 5: armed at the first petition answered from its box,
+#                    te_pa_move_answer_now; read at the country's monthly pulse after the month the move would have
+#                    ended) a scripted GUI's answer leaves the frame sound: the move cleared before the answer, the gap
+#                    started at it, and no end event at the old deadline
 #   law_progress     (armed at the first speed, te_pa_do_speed, before its add_law_progress; read at the country's next
 #                    monthly pulse) probe 10: progress added from a pulse leaves the enactment sound, a firm's setback
 #                    on the same law in the same year or not
@@ -307,6 +311,8 @@ te_pa_debug_monthly = {
 	te_pa_debug_law_available = yes
 	te_pa_debug_rents_read = yes
 	te_pa_debug_charter_read = yes
+	# The second pass's W1: spec § 7 fact 5's read.
+	te_pa_debug_early_read = yes
 	# Task 6: probe 15's read of vanilla's Strike entry.
 	te_pa_debug_strike_read = yes
 }
@@ -716,6 +722,102 @@ te_pa_debug_charter_disarm = {
 	remove_global_variable = te_pa_sc_charter_armed
 	remove_global_variable = te_pa_sc_charter_firm
 	remove_global_variable = te_pa_sc_charter_month
+}
+
+# petition_answered_early (the second pass's W1; spec § 7 fact 5), armed in country scope inside te_pa_move_answer_now,
+# at the first petition a player answers from its box, before the move's clear: the country, the month, and the month
+# the move would have ended (now plus its months left). A move's end for that country after it (te_pa_move_close,
+# where the end event fires) marks te_pa_sc_early_end.
+te_pa_debug_early_arm = {
+	if = {
+		limit = {
+			NOT = { has_global_variable = te_pa_sc_early_done }
+			NOT = { has_global_variable = te_pa_sc_early_armed }
+		}
+		set_global_variable = { name = te_pa_sc_early_armed value = 1 }
+		set_global_variable = { name = te_pa_sc_early_country value = this }
+		set_global_variable = { name = te_pa_sc_early_month value = te_history_month_index }
+		set_global_variable = { name = te_pa_sc_early_due value = te_history_month_index }
+		change_global_variable = { name = te_pa_sc_early_due add = te_pa_v_move_months }
+	}
+}
+
+# Country scope, te_pa_move_close: an end after the early answer, in its country.
+te_pa_debug_early_closed = {
+	if = {
+		limit = {
+			has_global_variable = te_pa_sc_early_armed
+			this = global_var:te_pa_sc_early_country
+		}
+		set_global_variable = { name = te_pa_sc_early_end value = 1 }
+	}
+}
+
+# Country scope, the armed country's monthly pulse once the month the move would have ended has passed. OK: no end
+# since the answer, the move still cleared, and the gap started at the answer's month (te_pa_move_last). BROKEN: an
+# end fired (the scripted GUI's clear didn't hold, so the event at the old deadline came too), or the move is back
+# under way, or the gap's start is not the answer's month. Fallback (docs/testing/private-actors-playtest.md): the
+# buttons only set the answer, and the end event applies it. Degenerate inputs left out: a clear after the answer
+# that is not an end (the rule switched off and on, the teardown's clear) moves the gap's start, and disarms the check
+# for the next early answer.
+te_pa_debug_early_read = {
+	if = {
+		limit = {
+			has_global_variable = te_pa_sc_early_armed
+			NOT = { has_global_variable = te_pa_sc_early_done }
+			this = global_var:te_pa_sc_early_country
+			te_history_month_index > global_var:te_pa_sc_early_due
+		}
+		if = {
+			limit = {
+				NOT = { has_global_variable = te_pa_sc_early_end }
+				has_variable = te_pa_move_last
+				var:te_pa_move_last > global_var:te_pa_sc_early_month
+			}
+			te_pa_debug_early_disarm = yes
+		}
+		else = {
+			set_global_variable = { name = te_pa_sc_early_done value = 1 }
+			set_global_variable = { name = te_pa_sc_early_gap value = 0 }
+			if = {
+				limit = {
+					has_variable = te_pa_move_last
+					var:te_pa_move_last = global_var:te_pa_sc_early_month
+				}
+				set_global_variable = { name = te_pa_sc_early_gap value = 1 }
+			}
+			set_global_variable = { name = te_pa_sc_early_open value = 0 }
+			if = {
+				limit = { has_variable = te_pa_move_firm }
+				set_global_variable = { name = te_pa_sc_early_open value = 1 }
+			}
+			if = {
+				limit = {
+					NOT = { has_global_variable = te_pa_sc_early_end }
+					global_var:te_pa_sc_early_gap ?= 1
+					global_var:te_pa_sc_early_open ?= 0
+				}
+				debug_log = "TE_SELF_CHECK OK petition_answered_early country=[THIS.GetCountry.GetTagName] answered=[GetGlobalVariable('te_pa_sc_early_month').GetValue|0] due=[GetGlobalVariable('te_pa_sc_early_due').GetValue|0] ended=0 gap=1 open=0 (a petition answered from its box cleared the move before its answer: the gap started at the answer, and no end event came at the old deadline) date=[TimeKeeper.GetCurrentDate.GetString]"
+			}
+			else = {
+				debug_log = "TE_SELF_CHECK BROKEN petition_answered_early country=[THIS.GetCountry.GetTagName] answered=[GetGlobalVariable('te_pa_sc_early_month').GetValue|0] due=[GetGlobalVariable('te_pa_sc_early_due').GetValue|0] ended=[GetGlobalVariable('te_pa_sc_early_end').GetValue|0] gap=[GetGlobalVariable('te_pa_sc_early_gap').GetValue|0] open=[GetGlobalVariable('te_pa_sc_early_open').GetValue|0] (ended 1: an end event came after the answer, so the scripted GUI's clear did not hold; gap 0: the gap did not start at the answer; open 1: the move is under way again. Fallback in docs/testing/private-actors-playtest.md: the buttons set the answer, and the end event applies it) date=[TimeKeeper.GetCurrentDate.GetString]"
+			}
+			remove_global_variable = te_pa_sc_early_gap
+			remove_global_variable = te_pa_sc_early_open
+			te_pa_debug_early_disarm = yes
+		}
+	}
+}
+
+te_pa_debug_early_disarm = {
+	remove_global_variable = te_pa_sc_early_armed
+	remove_global_variable = te_pa_sc_early_country
+	remove_global_variable = te_pa_sc_early_month
+	remove_global_variable = te_pa_sc_early_due
+	if = {
+		limit = { has_global_variable = te_pa_sc_early_end }
+		remove_global_variable = te_pa_sc_early_end
+	}
 }
 
 # cartel_rents (probe 2), armed in company scope inside te_pa_cartel_quarter, just before a firm's cartel modifier is

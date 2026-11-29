@@ -373,8 +373,34 @@ te_pa_relief_check_share = 0.99
 # The events' figures (country scope: te_pa.100 and te_pa.101 stage them in their immediates)
 # ---------------------------------------------------------------------------
 
-# The line's cost a year, as te_pa.100 read it for the firm, and two years of it (a panic's payment at once).
-te_pa_rl_ev_cost_value = { value = 0 if = { limit = { has_variable = te_pa_rl_ev_cost } value = var:te_pa_rl_ev_cost } }
+# The line's cost a year, as te_pa.100 read it for the firm, and two years of it (a panic's payment at once). While a
+# petition for relief is still under way (the second pass's Task W1: the petition box's buttons, whose tooltips walk
+# the answer before any immediate has staged a quote, and a quote left from an earlier petition would be stale), the
+# petitioner's cost as it stands; the end and an early answer clear the move before they stage the quote, so te_pa.100
+# and te_pa.101 read their own.
+te_pa_rl_ev_cost_value = {
+	value = 0
+	if = {
+		limit = {
+			var:te_pa_move_kind ?= 4
+			has_variable = te_pa_move_firm
+		}
+		var:te_pa_move_firm = { add = te_pa_rl_year_value }
+	}
+	else_if = {
+		limit = { has_variable = te_pa_rl_ev_cost }
+		value = var:te_pa_rl_ev_cost
+	}
+}
+# Country scope, scope:te_pa_mv_firm the petitioner (te_pa_move_answer_now): its line's cost a year as it stands, the
+# quote te_pa.100's immediate stages, read without a variable set and read back in one body.
+te_pa_rl_quote_mv_value = {
+	value = 0
+	if = {
+		limit = { exists = scope:te_pa_mv_firm }
+		scope:te_pa_mv_firm = { add = te_pa_rl_year_value }
+	}
+}
 te_pa_rl_ev_prepay_value = {
 	value = te_pa_rl_ev_cost_value
 	multiply = te_pa_relief_panic_years

@@ -19,8 +19,11 @@
 # te_pa_move_hand: 1 when the player has set the firm's posture with the tab's
 # buttons at any time (te_pa_posture_hand, te_pa_cmd_set_posture), so its
 # default is the player's own standing answer; 0 while the firm still holds
-# the posture every firm starts with. A player still answers in the event;
-# the red alert says that leaving it lets a default nobody chose decide.
+# the posture every firm starts with. A player answers in the tab's petition
+# box at any point in the countdown (the second pass, Task W1:
+# te_pa_move_answer_now, which clears the move and so ends both alerts), or in
+# the event at the end; the red alert says that leaving it lets a default
+# nobody chose decide.
 #
 # Icons: placeholders, vanilla's company alert icons, until the two are
 # painted (icon_prompts.py, category `pa`; private_actors.md § Declared Moves).

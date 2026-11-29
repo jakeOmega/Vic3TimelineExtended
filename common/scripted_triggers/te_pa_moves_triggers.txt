@@ -23,3 +23,18 @@ te_pa_wait_over = {
 		te_history_month_index >= var:$VAR$
 	}
 }
+
+# Country scope, the petition box's three buttons (te_pa_move_<grant|stand|refuse>_sgui, te_pa_sguis.txt; the second
+# pass's Task W1, spec § 6.6). A move is under way, and its firm is still one of this country's (a firm gone or sold
+# lets its move lapse at the next countdown, te_pa_move_monthly). One custom_tooltip, so a grayed button says why. A
+# move answered or ended is cleared (te_pa_move_clear), so this is false at once and no petition is answered twice.
+te_pa_move_answerable = {
+	custom_tooltip = {
+		text = te_pa_move_answerable_tt
+		has_variable = te_pa_move_firm
+		var:te_pa_move_firm ?= {
+			has_variable = te_pa_init
+			owner = root
+		}
+	}
+}
