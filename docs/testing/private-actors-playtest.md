@@ -30,7 +30,9 @@ state's actions) add items 150 to 160. The second pass's rules track adds Market
 the scales and the row's figures (items 173 to 175) and two fixes from the smoke run (items 176 and 177, and
 `firm_research` rewritten). Its window track adds the petition box and the one-line row (items 178 to 182, and the
 `petition_answered_early` self-check), the Private Actors window (items 183 to 192) and the state card (items 193 to
-200, and the `state_card_list` self-check); the polish after the first look in game adds items 201 to 205.
+200, and the `state_card_list` self-check); the polish after the first look in game adds items 201 to 205, and the
+goals as concepts items 206 to 208. The owner's additions of 2026-11-29 add the four sources of Standing (items 209 to
+212, and the `wage_share` self-check) and a pledge kept while the rule is off (item 213).
 
 ## Self-checks
 
@@ -1025,7 +1027,7 @@ good (−10 to +5).
 
 ### Second pass: a pledge kept while the rule is off (the owner, 2026-11-29)
 
-182. **A pledge survives a rule-off.** With a law pledge a few months old, note its months left on the firm's row and
+213. **A pledge survives a rule-off.** With a law pledge a few months old, note its months left on the firm's row and
     its `te_pa_pl_until`, switch the rule off for a year or two (past the deadline), then on. At the first month back
     the pledge is still there, `te_pa_pl_until` is later by the months off (`te_pa_off_month` and `te_pa_off_gap` are
     gone from the country), the row shows the same months left as at the switch, and no "breaks its pledge" line
