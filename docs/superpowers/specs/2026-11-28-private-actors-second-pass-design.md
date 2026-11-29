@@ -1,6 +1,6 @@
 # Private Actors, second pass: transparency, money, concessions and balance
 
-**Status:** design, awaiting the owner's approval. Written 2026-11-28 from the owner's review of the first
+**Status:** design. The owner answered its open calls on 2026-11-28 (§ 11 marks what stays the designer's). Written 2026-11-28 from the owner's review of the first
 version (#2154) in a Byzantium game at September 1882, and the conversation that followed.
 **Builds on:** `docs/superpowers/specs/2026-11-28-actors-firms-design.md` (the first spec; its section numbers are
 cited as "spec §") and `docs/systems/mod_systems/private_actors.md` (the system as built).
@@ -97,7 +97,9 @@ first spec had these as unreachable.
 - A second ledger of who owns what. Property stays the engine's and is read, never mirrored (spec § 4.5).
 - A window that restates the Help page. Explanations stay on the Help page (`gui_style_guide.md` rule 1).
 - A figure on a button or an alert that lags its effect (`gui_style_guide.md`, "A call to action reads live").
-- Money from nowhere. Every pound a firm gains is taken from somewhere the player can see.
+- Money whose source the player cannot see. Every pound a firm gains is named on its page: kept back from the
+  pool, paid by a host or the treasury, or, for a trading post's frontier trade alone, new money labeled as such
+  (**owner**: "many things in the game already create or destroy money").
 
 ## 4. Constraints
 
@@ -138,7 +140,7 @@ Funds stops being a claim on the investment pool and becomes a balance the firm 
     as it accrues**, capped at what the pool holds. What the pool cannot give is not accrued.
   - *Cartel rents*: as today a larger retained share (up to double), from the pool: the rents are already in the
     dividends the engine paid.
-  - *Concession privileges*: paid by the host (§ 6.5).
+  - *Concession privileges*: paid by the host (§ 6.5). *Frontier trade*: a trading post's small sum, new money.
   - *The relief line* and *compensation*: treasury to firm. Their legs through the pool go.
 - **The cap** stays at five years of retained earnings at today's rate. At the cap nothing more is retained, so the
   pool keeps it.
@@ -200,15 +202,22 @@ steeply, a ceiling is set by general conditions, and attacks on a rival's holdin
   (1 + (*s* / 25)²): ×1 at 0, ×2 at 25, ×5 at 50, ×10 at 75, ×17 at 100 (**owner** saw this table). Taking a
   holding from 0 to 100 costs about five and a half times what 0 to 50 does.
 - **Buying** happens in the firm's quarter, after income: for each holding below its ceiling, in order (the holding
-  that serves its goal first, then the weakest), it buys points. Three limits (**mine**): it spends on points no
-  more than half of that quarter's income, so the rest gathers for its turn's moves (a founding, a campaign,
-  research, a concession); it keeps a reserve of one year's upkeep of everything it holds; and it buys at most
-  three points a holding a quarter.
-- **Prices are shares of the economy, not of the firm** (**mine**). A base price and a base upkeep are each a
-  fraction of the home country's yearly investment pool income, the unit campaign money already counts in
-  (`te_pa_cm_unit`). So they grow with the economy over two centuries, and a firm that is a larger part of its
-  economy can afford more: that is what makes 100 the mark of a giant. Founding costs and the routine verbs' costs
-  stay multiples of the firm's own income, as today.
+  that serves its goal first, then the weakest), it buys points. Three limits: it spends on points no more than
+  half of that quarter's income, so the rest gathers for its turn's moves (a founding, a campaign, research, a
+  concession) (**owner** agreed); it keeps a reserve of one year's upkeep of everything it holds; and it buys at
+  most three points a holding a quarter (**mine**: the reserve and the three).
+- **What its moves leave rolls over to points** (**owner**: "if they exhaust the best options for yearly moves,
+  they can roll over the rest for points"). At its yearly turn, once it has taken its moves, a firm that was not
+  short of Funds for any move open to it in everything but money may spend what it holds above the reserve on
+  points, past the half-income limit. The lists' affordability tests set the mark that says it was short.
+- **Prices follow the world economy** (**owner**). A point's base price and a holding's base upkeep are sums in
+  1836 pounds, multiplied by how many times richer the world is than in 1836: the factor Grand Monuments' grandeur
+  uses (`gm_world_gdp_1836` against `global_gdp_script_value`), cached by this system's own yearly pulse so it does
+  not wait on the Grand Monuments rule. The owner's reason for the world and not the country: a holding in a
+  one-state country covers all of it and in a hundred-state country a hundredth, yet a share of each country's
+  own income would price them alike. So a rich firm in a large economy can afford far more than a small country's
+  firm, and the steep curve keeps even that from being cheap. Founding costs and the routine verbs' costs stay
+  multiples of the firm's own income, as today.
 - **The cartel and the regulator join the rule** (**mine**). Today the cartel grows for nothing and the regulator is
   paid in Connections. The cartel's points are bought with Funds and it has an upkeep, like any holding; unpaid it
   loses 5 a year. Its rents can pay for it, and its ceiling (Market Power × 100) and the rising price bound that
@@ -232,10 +241,11 @@ ceilings sit near 40 to 60 and 100 needs a Favored firm under a friendly law):
 | Laboratory | 40, ± 20 posture, +20 under the Ministry of Science, the Intellectual Property law (+20 Strict, −20 none) |
 | Concession | 40, ± 20 posture, its legal basis (§ 6.5: +20 a subject or an investment treaty, +10 Corporate Concessions, 0 the open world), +4 a tier of the home's interest in the region |
 
-**Base prices and upkeeps** are set so that a firm whose yearly income is the 1882 snapshot's median share of its
-country's pool income can hold two holdings near 50 from income, and one near 100 only with twice that share or
-more. The builder derives the fractions from `world_firms.csv` (Funds cap ÷ 5 is a year's income; its share of
-the pool's income follows from the accrual formula) and states them in `te_pa_core_values.txt`.
+**Base prices and upkeeps** (**mine**: the target) are set from the 1882 snapshot, its incomes put back into 1836
+pounds by the world factor at that date: a firm with the snapshot's median yearly income can hold two holdings near
+30 from income, one with the upper quartile's two near 50, and 100 on any holding needs an income in the top
+twentieth. The builder derives the sums from `world_firms.csv` (Funds cap ÷ 5 is a year's income) and states them
+in `te_pa_core_values.txt`.
 
 The holding's card shows its strength as a bar with its ceiling as a line, the next point's price and its upkeep;
 the ceiling's terms are on the hover.
@@ -310,15 +320,19 @@ relief line has), sized to all the concessions in its states; each concession's 
 Abroad row. Involvement, rivalry, Trouble, the answers, Expel, the protection chain and the trading post's colony
 growth are unchanged.
 
-**What the host gets** (**mine**): nothing from the concession itself. The gain from foreign capital is the
-engine's (the jobs, wages and taxes of levels foreigners build), and the concession is the price that comes with
-it. A host keeps one because expelling costs relations with the firm's home and can bring a petition for
-protection, a play or a redress. An AI host's lean to expel (`te_pa_ex_lean_value`) gains a term for what the
-concession costs it.
+**What the host gets** (**owner**: "making the investment logic favor locations with concessions might make
+sense. So the host gains in the sense that the company is likely to invest more in their country"). The
+concession itself pays the host nothing; it draws investment to its state. Script cannot place a foreign country's
+levels (§ 10), so the draw is a state modifier on the concession's state, scaled by its strength, that the
+engine's own investment reads: first choice the construction efficiency of the building groups the firm's types
+belong to (`building_group_bg_<group>_construction_efficiency_add`), second the same groups' self-investment
+chance (**mine**: the lever; § 7, fact 7). It is on the state card with its figure. Beyond that a host keeps a
+concession because expelling costs relations with the firm's home and can bring a petition for protection, a play
+or a redress. An AI host's lean to expel (`te_pa_ex_lean_value`) gains a term for what the concession costs it.
 
-**A trading post pays its firm nothing** (**mine**): a decentralized nation has no budget to pay from, and money
-from nowhere is an anti-goal (§ 3). Its yield is its home's colony growth, Involvement and the claim a Back
-stakes; the firm's page says so.
+**A trading post pays its firm a small sum of new money** (**owner**), its frontier trade, sized well under a
+concession's privilege at the same strength and named as new money on the firm's page. Its other yields stay: its
+home's colony growth, Involvement and the claim a Back stakes.
 
 **The petition for investment rights** (**owner**: "a great idea"). A sixth kind on the declared-move frame
 (`rights`, code 6): a firm seeking Cheaper Inputs or Dominance whose best site has no basis asks its government to
@@ -452,6 +466,7 @@ section "no link leads from a company to its own headquarters' state"):
 | 4 | Can the GUI list a state's own list of script containers (`State.MakeScope.GetList`), as it lists a country's? | § 6.6, the state card | The card filters the owner's firm rows by state |
 | 5 | Do the petition's answer buttons, run from a scripted GUI, leave the frame sound (the move cleared before the answer, no event at the old deadline)? | § 6.6 | The buttons set the answer and the event at the end applies it |
 | 6 | Does debiting the investment pool each quarter for every firm show in the pool's own figures as the player expects? | § 6.1 | The debit moves to the firm's turn, once a year |
+| 7 | Does a state modifier with a building group's construction efficiency, or its self-investment chance, reach that state's buildings, and does the engine's investment then choose the state more often? | § 6.5, what the host gets | The other lever; with neither, the host's gain is the engine's alone and the card says nothing of a draw |
 
 ## 8. The tracks
 
@@ -539,10 +554,13 @@ hand-edited.
 12. Boldness, Standing and the ledger's changes (§ 6.7).
 13. The pass marks of § 9.
 14. The scanner joins the repo in the rules track (#2159).
-15. Prices and upkeeps are fractions of the home country's yearly investment pool income, not of the firm's own
-    income (§ 6.3).
-16. The cartel is bought with Funds and has an upkeep; the regulator is bought with Connections; no more than half
-    a quarter's income goes on points (§ 6.3).
-17. A concession gives its host nothing directly, and an AI host weighs its cost when deciding to expel (§ 6.5).
-18. A trading post pays its firm no Funds (§ 6.5).
-19. A run that misses § 9's marks leads to retuning, not to a held pull request (§ 9).
+15. Base prices' target: the median firm of 1882 holds two holdings near 30, the upper quartile two near 50, and
+    100 needs the top twentieth (§ 6.3). The owner set the rule (1836 pounds times the world's growth).
+16. The cartel's unpaid loss of 5 a year, the regulator's base of one Connection a point, and that retrenchment
+    never cuts the cartel's upkeep (§ 6.3). The owner agreed both join the rule.
+17. The lever that draws investment to a concession's state: a building group's construction efficiency, then its
+    self-investment chance (§ 6.5). The owner asked for the draw.
+18. A trading post's sum: well under a concession's privilege at the same strength (§ 6.5). The owner allowed new
+    money.
+19. What "short of Funds for a move" means for the roll-over to points (§ 6.3). The owner agreed a missed run
+    leads to retuning, not a held pull request, and that first-version concessions without a basis decay.
