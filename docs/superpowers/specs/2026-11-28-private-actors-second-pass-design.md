@@ -54,9 +54,9 @@ Three causes:
    levels and 4 of 4 motor industry levels: a vanilla company is its sector at home, most of all early (**owner**:
    less so late, when a country takes several companies in one sector). So Dominance scores at its cap, every firm
    forms a cartel, and the other seven goals rarely win.
-2. **Strength is a clock.** Every holding gains a fixed amount each year its upkeep is paid, and upkeep is small.
-   A press reaches 100 twelve years after founding whatever the posture; every press at 100 belongs to a firm at
-   least 17 years old.
+2. **Strength is a clock.** Every holding gains a fixed amount each year: most while a small upkeep is paid, the
+   cartel for nothing, the regulator for Connections. A press reaches 100 twelve years after founding whatever the
+   posture; every press at 100 belongs to a firm at least 17 years old.
 3. **Some lines are never reached** (Trouble 60), and some scales sit at a bound (Boldness, Standing).
 
 **In the game** (a copy of the save, `te_qa_copy_rome1882_20261128`): all four of the owner's firms read "holds
@@ -180,7 +180,7 @@ Hold, as the owner chose; what frees a firm from the world price is read from th
 advantage, which is the owner's own test with protection added.
 
 Market Power replaces `te_pa_share` wherever share stood for power over a market: Dominance's pressure
-(Power × 125), the cartel's forming line and its end margin (0.5; 0.4 with a patent pool), the cartel's ceiling,
+(Power × 125), the cartel's forming line (0.5; 0.4 with a patent pool) and its end 0.05 below it, the cartel's ceiling,
 the threshold notice (now "Market Power 40"), the AI government's target test, and Boldness's term (§ 6.7). The
 firm's weight in the economy (`te_pa_funds_level_share`: relief's 5%, the relief line's size) is another reading
 and does not change.
@@ -198,9 +198,20 @@ steeply, a ceiling is set by general conditions, and attacks on a rival's holdin
   (1 + (*s* / 25)²): ×1 at 0, ×2 at 25, ×5 at 50, ×10 at 75, ×17 at 100 (**owner** saw this table). Taking a
   holding from 0 to 100 costs about five and a half times what 0 to 50 does.
 - **Buying** happens in the firm's quarter, after income: for each holding below its ceiling, in order (the holding
-  that serves its goal first, then the weakest), it buys points while it can pay and still keep a reserve of one
-  year's upkeep of everything it holds, at most three points a holding a quarter (**mine**: the reserve and the
-  three).
+  that serves its goal first, then the weakest), it buys points. Three limits (**mine**): it spends on points no
+  more than half of that quarter's income, so the rest gathers for its turn's moves (a founding, a campaign,
+  research, a concession); it keeps a reserve of one year's upkeep of everything it holds; and it buys at most
+  three points a holding a quarter.
+- **Prices are shares of the economy, not of the firm** (**mine**). A base price and a base upkeep are each a
+  fraction of the home country's yearly investment pool income, the unit campaign money already counts in
+  (`te_pa_cm_unit`). So they grow with the economy over two centuries, and a firm that is a larger part of its
+  economy can afford more: that is what makes 100 the mark of a giant. Founding costs and the routine verbs' costs
+  stay multiples of the firm's own income, as today.
+- **The cartel and the regulator join the rule** (**mine**). Today the cartel grows for nothing and the regulator is
+  paid in Connections. The cartel's points are bought with Funds and it has an upkeep, like any holding; unpaid it
+  loses 5 a year. Its rents can pay for it, and its ceiling (Market Power × 100) and the rising price bound that
+  loop. Retrenchment never cuts its upkeep. The regulator is bought and kept with Connections on the same two
+  curves, from a base of one Connection a point.
 - **Upkeep** each quarter is the holding's base upkeep × (1 + *s* / 25): ×1 at 0 to ×5 at 100. Unpaid, a holding
   loses points at today's unpaid rate. Retrenchment (spec § 11.1) still cuts upkeep in its fixed order.
 - **A ceiling** from conditions, 0 to 100. A holding above its ceiling loses 5 a year until it is at it. Every
@@ -219,9 +230,10 @@ ceilings sit near 40 to 60 and 100 needs a Favored firm under a friendly law):
 | Laboratory | 40, ± 20 posture, +20 under the Ministry of Science, the Intellectual Property law (+20 Strict, −20 none) |
 | Concession | 40, ± 20 posture, its legal basis (§ 6.5: +20 a subject or an investment treaty, +10 Corporate Concessions, 0 the open world), +4 a tier of the home's interest in the region |
 
-**Base prices and upkeeps** are set so that a firm with the median yearly income of the 1882 snapshot can hold two
-holdings near 50 from income, and one near 100 only with twice that income or more. The builder derives them from
-`world_firms.csv` (Funds cap ÷ 5 is a year's income) and states them in `te_pa_core_values.txt`.
+**Base prices and upkeeps** are set so that a firm whose yearly income is the 1882 snapshot's median share of its
+country's pool income can hold two holdings near 50 from income, and one near 100 only with twice that share or
+more. The builder derives the fractions from `world_firms.csv` (Funds cap ÷ 5 is a year's income; its share of
+the pool's income follows from the accrual formula) and states them in `te_pa_core_values.txt`.
 
 The holding's card shows its strength as a bar with its ceiling as a line, the next point's price and its upkeep;
 the ceiling's terms are on the hover.
@@ -231,7 +243,8 @@ A holding from the first version that stands above its new ceiling wears down to
 ### 6.4 The real headquarters and real property
 
 - **The seat is the headquarters' state.** The engine makes a building type for each company type,
-  `building_company_<type>`, and script can name it (§ 7). The generator writes the lookup a type; the seat pick of
+  `building_` plus the type's key (`building_company_kouppas` for `company_kouppas`; a regional one is
+  `building_regional_company_kouppas`), and script can name it (§ 7). The generator writes the lookup a type; the seat pick of
   today is the fallback when no such building is found in the owner's states. Self-check `firm_hq` is rewritten to
   report which path found it.
 - **Owned levels by type** come from the headquarters: `num_building_assets_of_type` in the building's scope. The
@@ -294,6 +307,16 @@ one country modifier, "Concession Privileges" (`country_expenses_add`, with its 
 relief line has), sized to all the concessions in its states; each concession's share is on its card and its
 Abroad row. Involvement, rivalry, Trouble, the answers, Expel, the protection chain and the trading post's colony
 growth are unchanged.
+
+**What the host gets** (**mine**): nothing from the concession itself. The gain from foreign capital is the
+engine's (the jobs, wages and taxes of levels foreigners build), and the concession is the price that comes with
+it. A host keeps one because expelling costs relations with the firm's home and can bring a petition for
+protection, a play or a redress. An AI host's lean to expel (`te_pa_ex_lean_value`) gains a term for what the
+concession costs it.
+
+**A trading post pays its firm nothing** (**mine**): a decentralized nation has no budget to pay from, and money
+from nowhere is an anti-goal (§ 3). Its yield is its home's colony growth, Involvement and the claim a Back
+stakes; the firm's page says so.
 
 **The petition for investment rights** (**owner**: "a great idea"). A sixth kind on the declared-move frame
 (`rights`, code 6): a firm seeking Cheaper Inputs or Dominance whose best site has no basis asks its government to
@@ -408,7 +431,7 @@ section "no link leads from a company to its own headquarters' state"):
 | Fact | Evidence |
 |---|---|
 | `is_building_group = bg_company_headquarter` finds a country's headquarters | 4 found for Byzantium's 4 companies |
-| `is_building_type = building_company_kouppas` resolves and finds that company's own | found, in Stereá Elláda |
+| `is_building_type = building_company_kouppas` (`building_` + the type key `company_kouppas`) resolves and finds that company's own | found, in Stereá Elláda |
 | `num_building_assets_of_type` on a headquarters counts its levels of a type | Kouppas: 16 tooling workshops of the country's 17, 4 motor industry of 4; 33 levels in all, equal to the building's `level` |
 | An invalid building type in it is a script error in `error.log` | `building_textile_mills`: "Invalid building type" |
 | `any_scope_regional_hqs` reaches regional headquarters buildings with a state and countable assets | 12 companies, 42 buildings, 478 levels |
@@ -474,7 +497,10 @@ hand-edited.
 | Petitions for protection made | 0 | some |
 
   One run is one draw; the readings are steady counts over 88 firms, which is why they and not any one country's
-  story are the test.
+  story are the test. **A miss does not hold the pull request back from being opened** (**mine**): its body
+  carries the table under an "intended balance" heading (the repo's rule for balance changes), the builder may
+  retune any named number and run again on a later night, one run a night within the owner's grant, and a change
+  to how Market Power or the strength rule is worked out goes back to the owner. Merging is the owner's.
 - **Self-checks** for § 7's open facts, and rows in `docs/testing/private-actors-playtest.md` for what only a
   played game shows (the petition box under a real petition, the state card on a foreign concession, a basis
   ending).
@@ -511,3 +537,10 @@ hand-edited.
 12. Boldness, Standing and the ledger's changes (§ 6.7).
 13. The pass marks of § 9.
 14. The scanner joins the repo in the rules track (#2159).
+15. Prices and upkeeps are fractions of the home country's yearly investment pool income, not of the firm's own
+    income (§ 6.3).
+16. The cartel is bought with Funds and has an upkeep; the regulator is bought with Connections; no more than half
+    a quarter's income goes on points (§ 6.3).
+17. A concession gives its host nothing directly, and an AI host weighs its cost when deciding to expel (§ 6.5).
+18. A trading post pays its firm no Funds (§ 6.5).
+19. A run that misses § 9's marks leads to retuning, not to a held pull request (§ 9).
