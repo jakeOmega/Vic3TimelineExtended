@@ -214,7 +214,10 @@ class PetitionBoxTest(unittest.TestCase):
         # the player's own wording, and another country's that doesn't speak as the player
         self.assertIn("SelectLocalization( Country.IsLocalPlayer, 'te_pa_box_asks', 'te_pa_box_asks_public' )", self.box)
         for key, custom in (("te_pa_box_asks", "te_pa_box_ask_text"), ("te_pa_box_asks_public", "te_pa_box_ask_public")):
-            self.assertIn("Country.MakeScope.Var('te_pa_move_firm').GetCompany.GetName", self.loc[key])
+            # the name without its icon, beside the box's icon widget (style rule 8, "one flag per country", for a
+            # company): vanilla's GetNameNoIcon, which keeps the name's link (COMPANY_PANEL_HEADER)
+            self.assertIn("Country.MakeScope.Var('te_pa_move_firm').GetCompany.GetNameNoIcon]", self.loc[key])
+            self.assertNotIn("GetCompany.GetName]", self.loc[key])
             self.assertIn(f"Country.GetCustom('{custom}')", self.loc[key])
         public = custom_options("te_pa_box_ask_public")
         self.assertEqual(public[0][1], "te_pa_box_ask_record")
