@@ -42,7 +42,7 @@
 #   | te_pa_law_again (no new petition before this month) | te_pa_pt_spent_amt, te_pa_pt_spent_sign (what it put
 #     for or against the country's petition) | the pledge: te_pa_pl_kind (1 a law, 2 a tariff), te_pa_pl_law,
 #     te_pa_pl_good, te_pa_pl_level, te_pa_pl_dir (1 raise, -1 lower), te_pa_pl_until, te_pa_pl_begun,
-#     te_pa_pl_started, te_pa_pl_speed_month, te_pa_pl_reminded, te_pa_pl_set_month | te_pa_pl_back, te_pa_pl_back_until (it backs the
+#     te_pa_pl_speed_month, te_pa_pl_reminded, te_pa_pl_set_month | te_pa_pl_back, te_pa_pl_back_until (it backs the
 #     government at the next election) | te_pa_cm_gov (staged: this spend backs the government)
 #   on the country: the petition's record, te_pa_pt_firm, te_pa_pt_ask, te_pa_pt_law, te_pa_pt_good, te_pa_pt_level,
 #     te_pa_pt_end (its answer's month), te_pa_pt_for / _against (Connections), te_pa_pt_n_for / _against,
@@ -1522,7 +1522,9 @@ te_pa_answer_law_refuse = {
 }
 
 # Taken up, a law (ask 1 or 4): already in force, or no longer one the country could move to, nothing is pledged;
-# otherwise the pledge, and an AI government enacting nothing starts it at once.
+# otherwise the pledge. Script starts no enactment for any government (2026-11-29: an AI government cancelled the one
+# script started within three months, the ai_keeps_enactment self-check's BROKEN line), so an AI government keeps the
+# pledge only by enacting the law of its own accord before the deadline (te_pa_pledge_law_monthly).
 te_pa_pt_take_law = {
 	if = {
 		limit = { scope:te_pa_home = { te_pa_gen_law_n_in_force = { VAR = te_pa_pt_law } } }
@@ -1546,18 +1548,6 @@ te_pa_pt_take_law = {
 			te_pa_pledge_back_mark = yes
 		}
 		te_pa_pledge_back_tt = yes
-		if = {
-			limit = {
-				scope:te_pa_home = {
-					is_ai = yes
-					NOT = { enacting_any_law = yes }
-				}
-			}
-			custom_tooltip = {
-				text = te_pa_pt_ai_starts_tt
-				te_pa_pledge_start = { VAR = te_pa_pt_law }
-			}
-		}
 	}
 }
 
@@ -1615,18 +1605,6 @@ te_pa_pledge_back_mark = {
 	set_variable = { name = te_pa_pl_back_until value = te_pa_pl_back_until_value }
 }
 
-# Company scope (scope:te_pa_home its country, which holds the pledged law's number in its variable VAR: the record's
-# te_pa_pt_law at the answer, the staged te_pa_tf_law later). An AI government starts enacting the pledged law from
-# script (§ 12.1, probe 13), once a pledge, while it enacts nothing; the ai_keeps_enactment self-check is armed.
-te_pa_pledge_start = {
-	set_variable = { name = te_pa_pl_started value = 1 }
-	scope:te_pa_home = {
-		te_pa_debug_enact_arm = { VAR = $VAR$ }
-		te_pa_gen_law_start = { VAR = $VAR$ }
-		te_pa_debug_enact_after = yes
-	}
-}
-
 # ---------------------------------------------------------------------------
 # The pledge (company scope, te_pa_politics_monthly; scope:te_pa_home its country). Its law or good is staged on the
 # country (te_pa_tf_law, te_pa_tf_good, te_pa_tf_level) for the generated readers, and cleared after.
@@ -1661,10 +1639,11 @@ te_pa_pledge_monthly = {
 	te_pa_row_sync = yes
 }
 
-# A law: begun (enacted now, or in force: a line, 52, and the free speed), started by an AI government enacting
-# nothing, broken at the deadline, or a player reminded six months before it. Once begun, the firm speeds it for
-# nothing once a year (its own count) while it is enacted; when the enactment ends, passed or not, the pledge is
-# kept and done.
+# A law: begun (enacted now, or in force: a line, 52, and the free speed), broken at the deadline, or a player
+# reminded six months before it. Once begun, the firm speeds it for nothing once a year (its own count) while it is
+# enacted; when the enactment ends, passed or not, the pledge is kept and done. Script starts no enactment, for an AI
+# government either (2026-11-29, the ai_keeps_enactment self-check's fallback): the government keeps the pledge by
+# enacting the law, whoever chose to.
 te_pa_pledge_law_monthly = {
 	if = {
 		limit = { NOT = { has_variable = te_pa_pl_begun } }
@@ -1678,17 +1657,6 @@ te_pa_pledge_law_monthly = {
 			limit = { scope:te_pa_home = { te_pa_gen_law_n_in_force = { VAR = te_pa_tf_law } } }
 			te_pa_pledge_line = { VERB = 52 }
 			te_pa_pledge_drop = yes
-		}
-		else_if = {
-			limit = {
-				NOT = { has_variable = te_pa_pl_started }
-				scope:te_pa_home = {
-					is_ai = yes
-					NOT = { enacting_any_law = yes }
-					te_pa_gen_law_n_open = { VAR = te_pa_tf_law }
-				}
-			}
-			te_pa_pledge_start = { VAR = te_pa_tf_law }
 		}
 		else_if = {
 			limit = { te_history_month_index >= var:te_pa_pl_until }
@@ -1803,7 +1771,6 @@ te_pa_pledge_drop = {
 	te_pa_drop = { VAR = te_pa_pl_dir }
 	te_pa_drop = { VAR = te_pa_pl_until }
 	te_pa_drop = { VAR = te_pa_pl_begun }
-	te_pa_drop = { VAR = te_pa_pl_started }
 	te_pa_drop = { VAR = te_pa_pl_speed_month }
 	te_pa_drop = { VAR = te_pa_pl_reminded }
 	te_pa_drop = { VAR = te_pa_pl_set_month }

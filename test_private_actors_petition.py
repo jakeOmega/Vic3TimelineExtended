@@ -12,8 +12,10 @@ What is pinned here:
 - the tariffs are read (the generated readings feed Cheaper Inputs, A Protected Market and A Friendly Law, whose +10
   stand-in is gone), set only behind te_pa_tariffs_settable, which defers to the Tax Code's customs option, and set
   the way the customs sync sets one;
-- the record closes in every answer, the teardown and the clear take the petition and the pledges, and the two
-  self-checks have their play-test rows;
+- the record closes in every answer, the teardown and the clear take the petition and the pledges, and the
+  tariff's self-check has its play-test row;
+- script starts no enactment for a pledge, for an AI government either (2026-11-29: the ai_keeps_enactment
+  self-check read BROKEN, the AI cancelled the law script started), and that check is retired with its row kept;
 - a tariff ask already met at the answer sets nothing, the refusal's count is stored in the event's immediate, and a
   petition for relief reads as one in the Politics section (review B, E7, C2).
 
@@ -198,12 +200,25 @@ class PledgeTest(unittest.TestCase):
         self.assertEqual(float(values["te_pa_pl_tariff_months"][1]), 60)
         self.assertEqual(float(values["te_pa_pt_refuse_conn"][1]), 10)
         self.assertEqual(float(values["te_pa_pt_other_conn"][1]), 5)
-        # an AI government enacting nothing starts the pledged law from script, and arms probe 13
-        start = block(POLITICS_EFFECTS, "te_pa_pledge_start")
-        self.assertLess(start.index("te_pa_debug_enact_arm"), start.index("te_pa_gen_law_start"))
+
+    def test_no_enactment_is_started_from_script(self):
+        # 2026-11-29, the owner's call on the ai_keeps_enactment fallback: an AI government cancelled within three
+        # months the enactment script started for a pledge (BROKEN ... now=1 same=0 passed=0 country=USA), so script
+        # starts none. The pledge stands: kept when the law is enacted, broken at the deadline when it is not.
+        for folder in ("common", "events"):
+            for path in (ROOT / folder).rglob("te_pa_*.txt"):
+                body = path.read_text(encoding="utf-8-sig")
+                with self.subTest(path=path.name):
+                    self.assertNotIn("start_enactment", body)
+                    self.assertNotIn("te_pa_pledge_start", body)
+                    self.assertNotIn("te_pa_pl_started", body)
         take = block(POLITICS_EFFECTS, "te_pa_pt_take_law")
-        self.assertIn("is_ai = yes", take)
-        self.assertIn("NOT = { enacting_any_law = yes }", take)
+        self.assertNotIn("is_ai", take)
+        law = block(POLITICS_EFFECTS, "te_pa_pledge_law_monthly")
+        self.assertNotIn("is_ai = yes", law)
+        # begun when the law is being enacted (whoever started it), kept when in force, broken at the deadline
+        self.assertLess(law.index("te_pa_pl_law_enacting = yes"), law.index("te_pa_pledge_break = { VERB = 54 }"))
+        self.assertIn("te_pa_gen_law_n_in_force = { VAR = te_pa_tf_law }", law)
 
     def test_the_free_speed_keeps_its_own_count(self):
         speed = block(POLITICS_EFFECTS, "te_pa_pledge_speed")
@@ -336,11 +351,16 @@ class SelfCheckTest(unittest.TestCase):
     def test_the_two_probes_have_their_lines_and_rows(self):
         debug = text("common/scripted_effects/te_pa_debug_effects.txt")
         playtest = text(PLAYTEST)
-        for name in ("ai_keeps_enactment", "tariff_from_script"):
-            with self.subTest(check=name):
-                self.assertIn(f"TE_SELF_CHECK OK {name}", debug)
-                self.assertIn(f"TE_SELF_CHECK BROKEN {name}", debug)
-                self.assertIn(f"| `{name}`", playtest)
+        self.assertIn("TE_SELF_CHECK OK tariff_from_script", debug)
+        self.assertIn("TE_SELF_CHECK BROKEN tariff_from_script", debug)
+        self.assertIn("| `tariff_from_script`", playtest)
+        # probe 13 is retired (2026-11-29): nothing arms it, its row records what it found and the fallback taken
+        self.assertNotIn("ai_keeps_enactment", debug)
+        self.assertNotIn("te_pa_sc_enact", text("common/script_values/te_pa_debug_values.txt"))
+        row = next(line for line in playtest.splitlines() if line.startswith("| `ai_keeps_enactment`"))
+        for needed in ("2026-11-29", "TE_SELF_CHECK BROKEN ai_keeps_enactment now=1 same=0 passed=0 country=USA",
+                       "retired"):
+            self.assertIn(needed, row)
         # probe 14's read comes before any pledge's re-assert in the month
         monthly = block(POLITICS_EFFECTS, "te_pa_politics_monthly")
         self.assertLess(monthly.index("te_pa_debug_tariff_read"), monthly.index("te_pa_pledge_monthly"))

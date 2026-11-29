@@ -2156,13 +2156,9 @@ def render_petition_effects(plan: Plan) -> str:
         keyword = "if" if n == 0 else "else_if"
         tariff.append(f"\t{keyword} = {{ limit = {{ var:$VAR$ ?= {plan.good_index(good)} }}"
                       f" te_pa_tariff_set_good = {{ GOOD = {good} LEVEL = $LEVEL$ }} }}")
-    start = ["# Scope: a country enacting nothing (the caller checks). Starts enacting the law numbered by its variable VAR",
-             "# (the law table's number): an AI government keeping its pledge to a firm (§ 12.1, probe 13).",
-             "te_pa_gen_law_start = {"]
-    for n, law in enumerate(plan.laws):
-        keyword = "if" if n == 0 else "else_if"
-        start.append(f"\t{keyword} = {{ limit = {{ var:$VAR$ ?= {law.index} }} start_enactment = law_type:{law.key} }}")
-    return _block(tariff + ["}"]) + "\n" + _block(start + ["}"])
+    # No law is started from script (2026-11-29: an AI government cancelled the enactment script started for a pledge,
+    # the ai_keeps_enactment self-check's BROKEN line), so te_pa_gen_law_start is gone.
+    return _block(tariff + ["}"])
 
 
 def render_petition_triggers(plan: Plan) -> str:

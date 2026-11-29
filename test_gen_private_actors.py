@@ -493,11 +493,12 @@ class TariffTest(unittest.TestCase):
                 self.assertIn(f"var:$VAR$ ?= {n} }} te_pa_tariff_set_good = {{ GOOD = {good} LEVEL = $LEVEL$ }}", tariff_set)
                 self.assertIn(f"var:te_pa_tf_good ?= {n} }} value = te_pa_gen_tariff_{good} }}", by_index)
                 self.assertIn(f"var:$VAR$ ?= {n} te_bulk_tariff_barred = {{ GOOD = {good} ARTICLE = no_tariffs }}", barred)
-        start = block(self.effects, "te_pa_gen_law_start")
+        # No law is started from script any more (2026-11-29, the ai_keeps_enactment fallback).
+        self.assertNotIn("te_pa_gen_law_start", self.effects)
+        self.assertNotIn("start_enactment", self.effects)
         opened = block(self.triggers, "te_pa_gen_law_n_open")
         for law in self.plan.laws:
             with self.subTest(law=law.key):
-                self.assertIn(f"var:$VAR$ ?= {law.index} }} start_enactment = law_type:{law.key} }}", start)
                 self.assertIn(f"var:$VAR$ ?= {law.index} te_pa_gen_law_open_{law.key} = yes }}", opened)
                 self.assertIn(f"\nte_pa_gen_law_index_{law.key} = {law.index}\n", self.values)
         self.assertIn("te_pa_gen_law_index_law_trust_busting", self.values)
