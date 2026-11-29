@@ -816,7 +816,7 @@ wears down 5 a year. The ceiling starts at 40, 20 higher for a Favored firm and
 | Foundation | Higher with an executive of a reforming, humanitarian or religious bent, lower with a market-liberal or authoritarian one; 20 higher in a state where fewer than half can read |
 | Laboratory | 20 higher with a Ministry of Science and under Strict IP Protection, 20 lower under No IP Protection, Creative Commons or Open Source Innovation |
 | Company Town | A harsh one no more than 40 under Worker Protections or Right to Associate |
-| Concession | 4 higher where you have an interest in its region |
+| Concession | 20 higher on your subject, Investment Rights or your power bloc's Foreign Investment, 10 on Corporate Concessions, and 4 higher where you have an interest in its region |
 
 A secret cartel or captured regulator shows on no row or page until it is
 exposed, and its firm pays for it in secret.
@@ -900,6 +900,7 @@ unanswered waits five years before asking for the same thing again.
 | A suit against a cartel | A firm seeking Cheaper Inputs with 30 Connections, whose input a cartel your antitrust law forbids makes | Your government sues the cartel's firm at once, at no cost in approval |
 | A law or a tariff | A firm whose goal scores 70 or more, with 40 Connections (see [Petitions for a law or a tariff](#petitions-for-a-law-or-a-tariff)) | A pledge: the tariff set at once and kept five years, or the law begun within two years |
 | Relief | A failing firm with 5% of your building levels, or Favored (see [Relief for a failing firm](#relief-for-a-failing-firm)) | A tariff kept five years, or a relief line from the treasury |
+| Investment rights | A firm seeking Cheaper Inputs or Dominance whose best site abroad has no legal basis (see [Concessions abroad](#concessions-abroad)) | A pledge to hold a legal basis in that host within three years: kept, the firm's Connections rise 10 and it opens its concession at once if it has the Funds; broken, it counts as a refusal; it lapses if the state changes hands. An AI government signs Investment Rights with the host where it can |
 | Protection abroad | A firm seeking Security of Its Assets Abroad whose concession reaches Trouble 60 or faces expulsion (see [Pulled abroad](#pulled-abroad)) | Your Involvement in the region rises, and you guarantee the concession for ten years, or on a frontier stake a claim to the land and take colonization rights over its people |
 
 Your actions against a firm are buttons on its page, each on the card of the
@@ -924,9 +925,10 @@ So it pays to act while a firm's Standing is low, or after an exposure has cut
 it.
 
 AI governments answer petitions by the firm's posture, moved by the price of
-the cartel's good, their governing groups' stance on antitrust and the
-Standing of a firm they would sue; the ledger line of each answer gives the
-reason in parentheses. They also sue, levy, audit or inquire into a firm at
+the cartel's good, their governing groups' stance on antitrust, the Standing
+of a firm they would sue and, for investment rights, their rank against the
+host, a power bloc they share and their relations with it; the ledger line of
+each answer gives the reason in parentheses. They also sue, levy, audit or inquire into a firm at
 Market Power 40 or more while its good sells well above its base price, never a
 Favored one. With the game rule on, a known cartel can also bring Too Large to
 Break, the petition for National Champion Exemption, in good times as in bad,
@@ -1176,25 +1178,63 @@ weighs Survival up, so a rescue is how its owners can be paid.
 
 A firm seeking Cheaper Inputs or Dominance with Funds to spare opens a
 concession in another country, without asking you: in a state that makes its
-input or works its own trade, in a region where you have an interest or a state
-on your border, or anywhere among a decentralized nation's people. It costs a
-year of the firm's accrual, doubled for each of: no interest of yours in the
-region, a host that ranks as high as you or higher, and a host on poor terms
-with you; halved for an unrecognized host and for your subject or a partner in
-your power bloc. A state holds at most two concessions.
+input or works its own trade, in a region where you have an interest, a state
+on your border or a state with one of its regional headquarters, or anywhere
+among a decentralized nation's people. It needs a legal basis your country
+holds in the host:
+
+- the host is your subject;
+- the host has granted you Investment Rights;
+- your power bloc has Foreign Investment at tier III or higher, and the host is
+  a member of lower rank than you;
+- the host has granted you a Corporate Concessions article naming the firm;
+- you have researched Globalization, and the host is not closed to you;
+- on a frontier, you have a colonial affairs law and an interest in the region,
+  which allows a trading post.
+
+The first three also let your investors own property there. Corporate
+Concessions licenses that one firm and nothing more, for 10 of your influence
+(see [Diplomacy](09-diplomacy.md#treaty-articles-by-purpose)). A host under
+Isolationism, the Canton System, Sakoku, Command Economy or Cooperative
+Ownership, or in an embargo with you either way, takes no new concession of
+yours, and Globalization gives none there; a concession on another basis stays.
+The firm prefers a state with its own regional headquarters, then one where
+your investors own its kinds of building. It costs a year of the firm's
+accrual, doubled for each of: no interest of yours in the region, a host that
+ranks as high as you or higher, and a host on poor terms with you; halved for an
+unrecognized host and for your subject or a partner in your power bloc. A state
+holds at most two concessions.
 
 A concession starts at strength 10, and its firm buys its strength after its
 holdings at home, a point costing a third less where you hold investment rights
-in the host. At full strength it:
+in the host. For each quarter whose upkeep its firm pays, the host pays the
+firm a privilege: 75% of that upkeep, rising to 150% where your investors own
+four levels of the firm's building types in the state under one of the first
+three bases. A concession whose privilege covers its upkeep shows Pays for
+Itself: it needs none of its firm's Funds, and retrenchment never cuts it. The
+host's budget shows what it pays as one line, Concession Privileges, under
+Energy and Industry Programs in the Budget Breakdown, and its Abroad section
+gives each concession's cost a week. A trading post earns its firm Frontier
+Trade instead, new money worth half its upkeep. An unpaid quarter earns
+nothing and costs the host nothing. At full strength a concession also:
 
-- pays its firm Funds a quarter faster;
-- in a country, raises the throughput of the firm's building types in that state
-  by 10% (Krupp Concession, say, on the state);
+- in a country, raises the construction efficiency of the firm's kinds of
+  building in that state by 20%, whoever builds them (Krupp Concession, say, on
+  the state); investors favor building them there too, and an arts or
+  entertainment firm's concession draws nothing;
 - on a frontier, speeds a colony you grow in the same state region by 25%
   (Krupp Trading Post on your colony's state);
 - adds to your Involvement in its strategic region each quarter, so a firm can
   give you an interest there, and with it a tier's plays and claims, that you
   never sought.
+
+If its basis ends, as when your subject breaks free or the treaty is cancelled,
+both ledgers say so and you are told. The concession then shows No Basis: it
+is owed no privilege, draws nothing, pays no upkeep, buys no strength, loses 5
+a year and has 30 more Trouble, until a basis stands again. A firm whose best
+site has no basis may instead petition you for investment rights in that host
+(see [Petitions and the state's actions](#petitions-and-the-states-actions)),
+and the host sees it coming on an "A Move Abroad" alert.
 
 Two concessions of different countries in one state or state region are rivals.
 The stronger, by what it has spent there, its standing with the host and its
@@ -1219,8 +1259,8 @@ For a foreign concession in your states, Expel in the tab's Abroad section, or
 on the state's Private Actors card, does the same for you: after six months you decide whether to carry it out. The
 Abroad section lists the foreign concessions in your country and your firms'
 concessions abroad by host, with each one's strength, Trouble and the country
-whose flag it is under, and counts the bribes taken in your country with their
-author unknown. The Map Room's Concessions map shows the same: your firms'
+whose flag it is under, and under it its basis and privilege, and counts the
+bribes taken in your country with their author unknown. The Map Room's Concessions map shows the same: your firms'
 concessions, foreign ones in your states, other countries', and at home your
 firms' seats, company towns, laboratories and foundations.
 
