@@ -957,20 +957,21 @@ te_pa_gen_clear_good = {
 # Scope: a company. Reads one good of its sector in its owner's market: the index, the signed price over
 # base (te_pa_gen_firm_price_<good>), whether the market imports and exports it, and its import tariff level
 # (te_pa_gen_firm_tariff_<good>, Task 5b: -3 max subventions to 3 max tariffs, as set, whatever the trade
-# policy lets it collect).
+# policy lets it collect). Every read of the market is null-safe (market ?=): a country that has lost every state
+# while a war it is in runs on has none (docs/vanilla/vanilla_known_bugs.md), and reads 0 here.
 te_pa_gen_read_good = {
 	set_variable = { name = te_pa_g_$SLOT$_good value = $IDX$ }
 	set_variable = { name = te_pa_g_$SLOT$_pricier value = te_pa_gen_firm_price_$GOOD$ }
 	set_variable = { name = te_pa_g_$SLOT$_tariff value = te_pa_gen_firm_tariff_$GOOD$ }
 	if = {
-		limit = { owner = { market = { mg:$GOOD$ = { market_goods_imports > 0 } } } }
+		limit = { owner = { market ?= { mg:$GOOD$ ?= { market_goods_imports > 0 } } } }
 		set_variable = { name = te_pa_g_$SLOT$_imported value = 1 }
 	}
 	else = {
 		set_variable = { name = te_pa_g_$SLOT$_imported value = 0 }
 	}
 	if = {
-		limit = { owner = { market = { mg:$GOOD$ = { market_goods_exports > 0 } } } }
+		limit = { owner = { market ?= { mg:$GOOD$ ?= { market_goods_exports > 0 } } } }
 		set_variable = { name = te_pa_g_$SLOT$_exported value = 1 }
 	}
 	else = {
@@ -1210,18 +1211,24 @@ POWER_VALUES_PREAMBLE = """\
 #   te_pa_gen_reach_local  1 when its main output cannot be traded (local or untradeable), else 0
 # A main output that is local (no world market) or untradeable (gold) has no branch in the three before the last:
 # 0, -1, 0; it has one in the last, and the turn gives its maker a Reach of 1 (te_pa_reach_value).
+# A country that has lost every state while a war it is in runs on stays in the game with no market and no capital
+# (docs/vanilla/vanilla_known_bugs.md): te_pa_gen_mkt_levels walks every country, so it asks each for a market
+# before comparing it (the 2026-11-29 run: 190 error lines from 36 sectors' branches, every firm's turn while one
+# such country was in the game), and every other read here is null-safe (?=). test_gen_private_actors.py's
+# MarketGuardTest holds every generated read of a market or a capital to one of the two.
 """
 
 
 def render_power_values(plan: Plan) -> str:
     own = ["te_pa_gen_own_levels = {", "\tvalue = 0", "\tif = {", "\t\tlimit = { exists = scope:te_pa_hq }"]
-    mkt = ["te_pa_gen_mkt_levels = {", "\tvalue = 0", "\tif = {", "\t\tlimit = { exists = scope:te_pa_home }"]
+    mkt = ["te_pa_gen_mkt_levels = {", "\tvalue = 0", "\tif = {",
+           "\t\tlimit = { exists = scope:te_pa_home scope:te_pa_home = { exists = market } }"]
     for position, s in enumerate(plan.sectors):
         keyword = "if" if position == 0 else "else_if"
         limit = f"\t\t{keyword} = {{\n\t\t\tlimit = {{ is_company_type = company_type:{s.company} }}"
         own += [limit, "\t\t\tscope:te_pa_hq = {",
                 *(f"\t\t\t\tadd = \"num_building_assets_of_type({b})\"" for b in s.buildings), "\t\t\t}", "\t\t}"]
-        mkt += [limit, "\t\t\tevery_country = {", "\t\t\t\tlimit = { market = scope:te_pa_home.market }",
+        mkt += [limit, "\t\t\tevery_country = {", "\t\t\t\tlimit = { exists = market market = scope:te_pa_home.market }",
                 *(f"\t\t\t\tadd = \"country_has_building_type_levels(bt:{b})\"" for b in s.buildings),
                 "\t\t\t}", "\t\t}"]
     own += ["\t}", "}"]
@@ -2576,12 +2583,13 @@ def render_values(plan: Plan) -> str:
     parts.append(
         "# Each good a sector reads: the home market's price over base, less 1, signed, built from both clamped\n"
         "# halves (scripting_best_practices.md § \"Is it signed below base price?\"). te_pa_gen_price_<good> is\n"
-        "# country scope; te_pa_gen_firm_price_<good> the same from a company, through its owner.\n"
+        "# country scope; te_pa_gen_firm_price_<good> the same from a company, through its owner. 0 for a country\n"
+        "# with no market (one that has lost every state while a war it is in runs on): market ?=.\n"
     )
     for good in plan.read_goods():
         parts.append(_block([
-            f"te_pa_gen_price_up_{good} = {{ value = 0 market = {{ mg:{good} = {{ add = market_goods_pricier }} }} min = 0 }}",
-            f"te_pa_gen_price_down_{good} = {{ value = 0 market = {{ mg:{good} = {{ add = market_goods_cheaper }} }} min = 0 }}",
+            f"te_pa_gen_price_up_{good} = {{ value = 0 market ?= {{ mg:{good} ?= {{ add = market_goods_pricier }} }} min = 0 }}",
+            f"te_pa_gen_price_down_{good} = {{ value = 0 market ?= {{ mg:{good} ?= {{ add = market_goods_cheaper }} }} min = 0 }}",
             f"te_pa_gen_price_{good} = {{ value = te_pa_gen_price_up_{good} subtract = te_pa_gen_price_down_{good} }}",
             f"te_pa_gen_firm_price_{good} = {{ value = 0 owner = {{ add = te_pa_gen_price_{good} }} }}",
         ]))

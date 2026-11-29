@@ -39,250 +39,251 @@ te_pa_gen_version = 77877
 
 # Each good a sector reads: the home market's price over base, less 1, signed, built from both clamped
 # halves (scripting_best_practices.md § "Is it signed below base price?"). te_pa_gen_price_<good> is
-# country scope; te_pa_gen_firm_price_<good> the same from a company, through its owner.
+# country scope; te_pa_gen_firm_price_<good> the same from a company, through its owner. 0 for a country
+# with no market (one that has lost every state while a war it is in runs on): market ?=.
 
-te_pa_gen_price_up_advanced_materials = { value = 0 market = { mg:advanced_materials = { add = market_goods_pricier } } min = 0 }
-te_pa_gen_price_down_advanced_materials = { value = 0 market = { mg:advanced_materials = { add = market_goods_cheaper } } min = 0 }
+te_pa_gen_price_up_advanced_materials = { value = 0 market ?= { mg:advanced_materials ?= { add = market_goods_pricier } } min = 0 }
+te_pa_gen_price_down_advanced_materials = { value = 0 market ?= { mg:advanced_materials ?= { add = market_goods_cheaper } } min = 0 }
 te_pa_gen_price_advanced_materials = { value = te_pa_gen_price_up_advanced_materials subtract = te_pa_gen_price_down_advanced_materials }
 te_pa_gen_firm_price_advanced_materials = { value = 0 owner = { add = te_pa_gen_price_advanced_materials } }
 
-te_pa_gen_price_up_aeroplanes = { value = 0 market = { mg:aeroplanes = { add = market_goods_pricier } } min = 0 }
-te_pa_gen_price_down_aeroplanes = { value = 0 market = { mg:aeroplanes = { add = market_goods_cheaper } } min = 0 }
+te_pa_gen_price_up_aeroplanes = { value = 0 market ?= { mg:aeroplanes ?= { add = market_goods_pricier } } min = 0 }
+te_pa_gen_price_down_aeroplanes = { value = 0 market ?= { mg:aeroplanes ?= { add = market_goods_cheaper } } min = 0 }
 te_pa_gen_price_aeroplanes = { value = te_pa_gen_price_up_aeroplanes subtract = te_pa_gen_price_down_aeroplanes }
 te_pa_gen_firm_price_aeroplanes = { value = 0 owner = { add = te_pa_gen_price_aeroplanes } }
 
-te_pa_gen_price_up_ammunition = { value = 0 market = { mg:ammunition = { add = market_goods_pricier } } min = 0 }
-te_pa_gen_price_down_ammunition = { value = 0 market = { mg:ammunition = { add = market_goods_cheaper } } min = 0 }
+te_pa_gen_price_up_ammunition = { value = 0 market ?= { mg:ammunition ?= { add = market_goods_pricier } } min = 0 }
+te_pa_gen_price_down_ammunition = { value = 0 market ?= { mg:ammunition ?= { add = market_goods_cheaper } } min = 0 }
 te_pa_gen_price_ammunition = { value = te_pa_gen_price_up_ammunition subtract = te_pa_gen_price_down_ammunition }
 te_pa_gen_firm_price_ammunition = { value = 0 owner = { add = te_pa_gen_price_ammunition } }
 
-te_pa_gen_price_up_artillery = { value = 0 market = { mg:artillery = { add = market_goods_pricier } } min = 0 }
-te_pa_gen_price_down_artillery = { value = 0 market = { mg:artillery = { add = market_goods_cheaper } } min = 0 }
+te_pa_gen_price_up_artillery = { value = 0 market ?= { mg:artillery ?= { add = market_goods_pricier } } min = 0 }
+te_pa_gen_price_down_artillery = { value = 0 market ?= { mg:artillery ?= { add = market_goods_cheaper } } min = 0 }
 te_pa_gen_price_artillery = { value = te_pa_gen_price_up_artillery subtract = te_pa_gen_price_down_artillery }
 te_pa_gen_firm_price_artillery = { value = 0 owner = { add = te_pa_gen_price_artillery } }
 
-te_pa_gen_price_up_automobiles = { value = 0 market = { mg:automobiles = { add = market_goods_pricier } } min = 0 }
-te_pa_gen_price_down_automobiles = { value = 0 market = { mg:automobiles = { add = market_goods_cheaper } } min = 0 }
+te_pa_gen_price_up_automobiles = { value = 0 market ?= { mg:automobiles ?= { add = market_goods_pricier } } min = 0 }
+te_pa_gen_price_down_automobiles = { value = 0 market ?= { mg:automobiles ?= { add = market_goods_cheaper } } min = 0 }
 te_pa_gen_price_automobiles = { value = te_pa_gen_price_up_automobiles subtract = te_pa_gen_price_down_automobiles }
 te_pa_gen_firm_price_automobiles = { value = 0 owner = { add = te_pa_gen_price_automobiles } }
 
-te_pa_gen_price_up_clippers = { value = 0 market = { mg:clippers = { add = market_goods_pricier } } min = 0 }
-te_pa_gen_price_down_clippers = { value = 0 market = { mg:clippers = { add = market_goods_cheaper } } min = 0 }
+te_pa_gen_price_up_clippers = { value = 0 market ?= { mg:clippers ?= { add = market_goods_pricier } } min = 0 }
+te_pa_gen_price_down_clippers = { value = 0 market ?= { mg:clippers ?= { add = market_goods_cheaper } } min = 0 }
 te_pa_gen_price_clippers = { value = te_pa_gen_price_up_clippers subtract = te_pa_gen_price_down_clippers }
 te_pa_gen_firm_price_clippers = { value = 0 owner = { add = te_pa_gen_price_clippers } }
 
-te_pa_gen_price_up_clothes = { value = 0 market = { mg:clothes = { add = market_goods_pricier } } min = 0 }
-te_pa_gen_price_down_clothes = { value = 0 market = { mg:clothes = { add = market_goods_cheaper } } min = 0 }
+te_pa_gen_price_up_clothes = { value = 0 market ?= { mg:clothes ?= { add = market_goods_pricier } } min = 0 }
+te_pa_gen_price_down_clothes = { value = 0 market ?= { mg:clothes ?= { add = market_goods_cheaper } } min = 0 }
 te_pa_gen_price_clothes = { value = te_pa_gen_price_up_clothes subtract = te_pa_gen_price_down_clothes }
 te_pa_gen_firm_price_clothes = { value = 0 owner = { add = te_pa_gen_price_clothes } }
 
-te_pa_gen_price_up_coal = { value = 0 market = { mg:coal = { add = market_goods_pricier } } min = 0 }
-te_pa_gen_price_down_coal = { value = 0 market = { mg:coal = { add = market_goods_cheaper } } min = 0 }
+te_pa_gen_price_up_coal = { value = 0 market ?= { mg:coal ?= { add = market_goods_pricier } } min = 0 }
+te_pa_gen_price_down_coal = { value = 0 market ?= { mg:coal ?= { add = market_goods_cheaper } } min = 0 }
 te_pa_gen_price_coal = { value = te_pa_gen_price_up_coal subtract = te_pa_gen_price_down_coal }
 te_pa_gen_firm_price_coal = { value = 0 owner = { add = te_pa_gen_price_coal } }
 
-te_pa_gen_price_up_consumer_appliances = { value = 0 market = { mg:consumer_appliances = { add = market_goods_pricier } } min = 0 }
-te_pa_gen_price_down_consumer_appliances = { value = 0 market = { mg:consumer_appliances = { add = market_goods_cheaper } } min = 0 }
+te_pa_gen_price_up_consumer_appliances = { value = 0 market ?= { mg:consumer_appliances ?= { add = market_goods_pricier } } min = 0 }
+te_pa_gen_price_down_consumer_appliances = { value = 0 market ?= { mg:consumer_appliances ?= { add = market_goods_cheaper } } min = 0 }
 te_pa_gen_price_consumer_appliances = { value = te_pa_gen_price_up_consumer_appliances subtract = te_pa_gen_price_down_consumer_appliances }
 te_pa_gen_firm_price_consumer_appliances = { value = 0 owner = { add = te_pa_gen_price_consumer_appliances } }
 
-te_pa_gen_price_up_copper = { value = 0 market = { mg:copper = { add = market_goods_pricier } } min = 0 }
-te_pa_gen_price_down_copper = { value = 0 market = { mg:copper = { add = market_goods_cheaper } } min = 0 }
+te_pa_gen_price_up_copper = { value = 0 market ?= { mg:copper ?= { add = market_goods_pricier } } min = 0 }
+te_pa_gen_price_down_copper = { value = 0 market ?= { mg:copper ?= { add = market_goods_cheaper } } min = 0 }
 te_pa_gen_price_copper = { value = te_pa_gen_price_up_copper subtract = te_pa_gen_price_down_copper }
 te_pa_gen_firm_price_copper = { value = 0 owner = { add = te_pa_gen_price_copper } }
 
-te_pa_gen_price_up_digital_assets = { value = 0 market = { mg:digital_assets = { add = market_goods_pricier } } min = 0 }
-te_pa_gen_price_down_digital_assets = { value = 0 market = { mg:digital_assets = { add = market_goods_cheaper } } min = 0 }
+te_pa_gen_price_up_digital_assets = { value = 0 market ?= { mg:digital_assets ?= { add = market_goods_pricier } } min = 0 }
+te_pa_gen_price_down_digital_assets = { value = 0 market ?= { mg:digital_assets ?= { add = market_goods_cheaper } } min = 0 }
 te_pa_gen_price_digital_assets = { value = te_pa_gen_price_up_digital_assets subtract = te_pa_gen_price_down_digital_assets }
 te_pa_gen_firm_price_digital_assets = { value = 0 owner = { add = te_pa_gen_price_digital_assets } }
 
-te_pa_gen_price_up_dye = { value = 0 market = { mg:dye = { add = market_goods_pricier } } min = 0 }
-te_pa_gen_price_down_dye = { value = 0 market = { mg:dye = { add = market_goods_cheaper } } min = 0 }
+te_pa_gen_price_up_dye = { value = 0 market ?= { mg:dye ?= { add = market_goods_pricier } } min = 0 }
+te_pa_gen_price_down_dye = { value = 0 market ?= { mg:dye ?= { add = market_goods_cheaper } } min = 0 }
 te_pa_gen_price_dye = { value = te_pa_gen_price_up_dye subtract = te_pa_gen_price_down_dye }
 te_pa_gen_firm_price_dye = { value = 0 owner = { add = te_pa_gen_price_dye } }
 
-te_pa_gen_price_up_electronic_components = { value = 0 market = { mg:electronic_components = { add = market_goods_pricier } } min = 0 }
-te_pa_gen_price_down_electronic_components = { value = 0 market = { mg:electronic_components = { add = market_goods_cheaper } } min = 0 }
+te_pa_gen_price_up_electronic_components = { value = 0 market ?= { mg:electronic_components ?= { add = market_goods_pricier } } min = 0 }
+te_pa_gen_price_down_electronic_components = { value = 0 market ?= { mg:electronic_components ?= { add = market_goods_cheaper } } min = 0 }
 te_pa_gen_price_electronic_components = { value = te_pa_gen_price_up_electronic_components subtract = te_pa_gen_price_down_electronic_components }
 te_pa_gen_firm_price_electronic_components = { value = 0 owner = { add = te_pa_gen_price_electronic_components } }
 
-te_pa_gen_price_up_engines = { value = 0 market = { mg:engines = { add = market_goods_pricier } } min = 0 }
-te_pa_gen_price_down_engines = { value = 0 market = { mg:engines = { add = market_goods_cheaper } } min = 0 }
+te_pa_gen_price_up_engines = { value = 0 market ?= { mg:engines ?= { add = market_goods_pricier } } min = 0 }
+te_pa_gen_price_down_engines = { value = 0 market ?= { mg:engines ?= { add = market_goods_cheaper } } min = 0 }
 te_pa_gen_price_engines = { value = te_pa_gen_price_up_engines subtract = te_pa_gen_price_down_engines }
 te_pa_gen_firm_price_engines = { value = 0 owner = { add = te_pa_gen_price_engines } }
 
-te_pa_gen_price_up_explosives = { value = 0 market = { mg:explosives = { add = market_goods_pricier } } min = 0 }
-te_pa_gen_price_down_explosives = { value = 0 market = { mg:explosives = { add = market_goods_cheaper } } min = 0 }
+te_pa_gen_price_up_explosives = { value = 0 market ?= { mg:explosives ?= { add = market_goods_pricier } } min = 0 }
+te_pa_gen_price_down_explosives = { value = 0 market ?= { mg:explosives ?= { add = market_goods_cheaper } } min = 0 }
 te_pa_gen_price_explosives = { value = te_pa_gen_price_up_explosives subtract = te_pa_gen_price_down_explosives }
 te_pa_gen_firm_price_explosives = { value = 0 owner = { add = te_pa_gen_price_explosives } }
 
-te_pa_gen_price_up_fabric = { value = 0 market = { mg:fabric = { add = market_goods_pricier } } min = 0 }
-te_pa_gen_price_down_fabric = { value = 0 market = { mg:fabric = { add = market_goods_cheaper } } min = 0 }
+te_pa_gen_price_up_fabric = { value = 0 market ?= { mg:fabric ?= { add = market_goods_pricier } } min = 0 }
+te_pa_gen_price_down_fabric = { value = 0 market ?= { mg:fabric ?= { add = market_goods_cheaper } } min = 0 }
 te_pa_gen_price_fabric = { value = te_pa_gen_price_up_fabric subtract = te_pa_gen_price_down_fabric }
 te_pa_gen_firm_price_fabric = { value = 0 owner = { add = te_pa_gen_price_fabric } }
 
-te_pa_gen_price_up_fertilizer = { value = 0 market = { mg:fertilizer = { add = market_goods_pricier } } min = 0 }
-te_pa_gen_price_down_fertilizer = { value = 0 market = { mg:fertilizer = { add = market_goods_cheaper } } min = 0 }
+te_pa_gen_price_up_fertilizer = { value = 0 market ?= { mg:fertilizer ?= { add = market_goods_pricier } } min = 0 }
+te_pa_gen_price_down_fertilizer = { value = 0 market ?= { mg:fertilizer ?= { add = market_goods_cheaper } } min = 0 }
 te_pa_gen_price_fertilizer = { value = te_pa_gen_price_up_fertilizer subtract = te_pa_gen_price_down_fertilizer }
 te_pa_gen_firm_price_fertilizer = { value = 0 owner = { add = te_pa_gen_price_fertilizer } }
 
-te_pa_gen_price_up_fine_art = { value = 0 market = { mg:fine_art = { add = market_goods_pricier } } min = 0 }
-te_pa_gen_price_down_fine_art = { value = 0 market = { mg:fine_art = { add = market_goods_cheaper } } min = 0 }
+te_pa_gen_price_up_fine_art = { value = 0 market ?= { mg:fine_art ?= { add = market_goods_pricier } } min = 0 }
+te_pa_gen_price_down_fine_art = { value = 0 market ?= { mg:fine_art ?= { add = market_goods_cheaper } } min = 0 }
 te_pa_gen_price_fine_art = { value = te_pa_gen_price_up_fine_art subtract = te_pa_gen_price_down_fine_art }
 te_pa_gen_firm_price_fine_art = { value = 0 owner = { add = te_pa_gen_price_fine_art } }
 
-te_pa_gen_price_up_fruit = { value = 0 market = { mg:fruit = { add = market_goods_pricier } } min = 0 }
-te_pa_gen_price_down_fruit = { value = 0 market = { mg:fruit = { add = market_goods_cheaper } } min = 0 }
+te_pa_gen_price_up_fruit = { value = 0 market ?= { mg:fruit ?= { add = market_goods_pricier } } min = 0 }
+te_pa_gen_price_down_fruit = { value = 0 market ?= { mg:fruit ?= { add = market_goods_cheaper } } min = 0 }
 te_pa_gen_price_fruit = { value = te_pa_gen_price_up_fruit subtract = te_pa_gen_price_down_fruit }
 te_pa_gen_firm_price_fruit = { value = 0 owner = { add = te_pa_gen_price_fruit } }
 
-te_pa_gen_price_up_furniture = { value = 0 market = { mg:furniture = { add = market_goods_pricier } } min = 0 }
-te_pa_gen_price_down_furniture = { value = 0 market = { mg:furniture = { add = market_goods_cheaper } } min = 0 }
+te_pa_gen_price_up_furniture = { value = 0 market ?= { mg:furniture ?= { add = market_goods_pricier } } min = 0 }
+te_pa_gen_price_down_furniture = { value = 0 market ?= { mg:furniture ?= { add = market_goods_cheaper } } min = 0 }
 te_pa_gen_price_furniture = { value = te_pa_gen_price_up_furniture subtract = te_pa_gen_price_down_furniture }
 te_pa_gen_firm_price_furniture = { value = 0 owner = { add = te_pa_gen_price_furniture } }
 
-te_pa_gen_price_up_glass = { value = 0 market = { mg:glass = { add = market_goods_pricier } } min = 0 }
-te_pa_gen_price_down_glass = { value = 0 market = { mg:glass = { add = market_goods_cheaper } } min = 0 }
+te_pa_gen_price_up_glass = { value = 0 market ?= { mg:glass ?= { add = market_goods_pricier } } min = 0 }
+te_pa_gen_price_down_glass = { value = 0 market ?= { mg:glass ?= { add = market_goods_cheaper } } min = 0 }
 te_pa_gen_price_glass = { value = te_pa_gen_price_up_glass subtract = te_pa_gen_price_down_glass }
 te_pa_gen_firm_price_glass = { value = 0 owner = { add = te_pa_gen_price_glass } }
 
-te_pa_gen_price_up_gold = { value = 0 market = { mg:gold = { add = market_goods_pricier } } min = 0 }
-te_pa_gen_price_down_gold = { value = 0 market = { mg:gold = { add = market_goods_cheaper } } min = 0 }
+te_pa_gen_price_up_gold = { value = 0 market ?= { mg:gold ?= { add = market_goods_pricier } } min = 0 }
+te_pa_gen_price_down_gold = { value = 0 market ?= { mg:gold ?= { add = market_goods_cheaper } } min = 0 }
 te_pa_gen_price_gold = { value = te_pa_gen_price_up_gold subtract = te_pa_gen_price_down_gold }
 te_pa_gen_firm_price_gold = { value = 0 owner = { add = te_pa_gen_price_gold } }
 
-te_pa_gen_price_up_grain = { value = 0 market = { mg:grain = { add = market_goods_pricier } } min = 0 }
-te_pa_gen_price_down_grain = { value = 0 market = { mg:grain = { add = market_goods_cheaper } } min = 0 }
+te_pa_gen_price_up_grain = { value = 0 market ?= { mg:grain ?= { add = market_goods_pricier } } min = 0 }
+te_pa_gen_price_down_grain = { value = 0 market ?= { mg:grain ?= { add = market_goods_cheaper } } min = 0 }
 te_pa_gen_price_grain = { value = te_pa_gen_price_up_grain subtract = te_pa_gen_price_down_grain }
 te_pa_gen_firm_price_grain = { value = 0 owner = { add = te_pa_gen_price_grain } }
 
-te_pa_gen_price_up_groceries = { value = 0 market = { mg:groceries = { add = market_goods_pricier } } min = 0 }
-te_pa_gen_price_down_groceries = { value = 0 market = { mg:groceries = { add = market_goods_cheaper } } min = 0 }
+te_pa_gen_price_up_groceries = { value = 0 market ?= { mg:groceries ?= { add = market_goods_pricier } } min = 0 }
+te_pa_gen_price_down_groceries = { value = 0 market ?= { mg:groceries ?= { add = market_goods_cheaper } } min = 0 }
 te_pa_gen_price_groceries = { value = te_pa_gen_price_up_groceries subtract = te_pa_gen_price_down_groceries }
 te_pa_gen_firm_price_groceries = { value = 0 owner = { add = te_pa_gen_price_groceries } }
 
-te_pa_gen_price_up_hardwood = { value = 0 market = { mg:hardwood = { add = market_goods_pricier } } min = 0 }
-te_pa_gen_price_down_hardwood = { value = 0 market = { mg:hardwood = { add = market_goods_cheaper } } min = 0 }
+te_pa_gen_price_up_hardwood = { value = 0 market ?= { mg:hardwood ?= { add = market_goods_pricier } } min = 0 }
+te_pa_gen_price_down_hardwood = { value = 0 market ?= { mg:hardwood ?= { add = market_goods_cheaper } } min = 0 }
 te_pa_gen_price_hardwood = { value = te_pa_gen_price_up_hardwood subtract = te_pa_gen_price_down_hardwood }
 te_pa_gen_firm_price_hardwood = { value = 0 owner = { add = te_pa_gen_price_hardwood } }
 
-te_pa_gen_price_up_iron = { value = 0 market = { mg:iron = { add = market_goods_pricier } } min = 0 }
-te_pa_gen_price_down_iron = { value = 0 market = { mg:iron = { add = market_goods_cheaper } } min = 0 }
+te_pa_gen_price_up_iron = { value = 0 market ?= { mg:iron ?= { add = market_goods_pricier } } min = 0 }
+te_pa_gen_price_down_iron = { value = 0 market ?= { mg:iron ?= { add = market_goods_cheaper } } min = 0 }
 te_pa_gen_price_iron = { value = te_pa_gen_price_up_iron subtract = te_pa_gen_price_down_iron }
 te_pa_gen_firm_price_iron = { value = 0 owner = { add = te_pa_gen_price_iron } }
 
-te_pa_gen_price_up_launch_capacity = { value = 0 market = { mg:launch_capacity = { add = market_goods_pricier } } min = 0 }
-te_pa_gen_price_down_launch_capacity = { value = 0 market = { mg:launch_capacity = { add = market_goods_cheaper } } min = 0 }
+te_pa_gen_price_up_launch_capacity = { value = 0 market ?= { mg:launch_capacity ?= { add = market_goods_pricier } } min = 0 }
+te_pa_gen_price_down_launch_capacity = { value = 0 market ?= { mg:launch_capacity ?= { add = market_goods_cheaper } } min = 0 }
 te_pa_gen_price_launch_capacity = { value = te_pa_gen_price_up_launch_capacity subtract = te_pa_gen_price_down_launch_capacity }
 te_pa_gen_firm_price_launch_capacity = { value = 0 owner = { add = te_pa_gen_price_launch_capacity } }
 
-te_pa_gen_price_up_meat = { value = 0 market = { mg:meat = { add = market_goods_pricier } } min = 0 }
-te_pa_gen_price_down_meat = { value = 0 market = { mg:meat = { add = market_goods_cheaper } } min = 0 }
+te_pa_gen_price_up_meat = { value = 0 market ?= { mg:meat ?= { add = market_goods_pricier } } min = 0 }
+te_pa_gen_price_down_meat = { value = 0 market ?= { mg:meat ?= { add = market_goods_cheaper } } min = 0 }
 te_pa_gen_price_meat = { value = te_pa_gen_price_up_meat subtract = te_pa_gen_price_down_meat }
 te_pa_gen_firm_price_meat = { value = 0 owner = { add = te_pa_gen_price_meat } }
 
-te_pa_gen_price_up_merchant_marine = { value = 0 market = { mg:merchant_marine = { add = market_goods_pricier } } min = 0 }
-te_pa_gen_price_down_merchant_marine = { value = 0 market = { mg:merchant_marine = { add = market_goods_cheaper } } min = 0 }
+te_pa_gen_price_up_merchant_marine = { value = 0 market ?= { mg:merchant_marine ?= { add = market_goods_pricier } } min = 0 }
+te_pa_gen_price_down_merchant_marine = { value = 0 market ?= { mg:merchant_marine ?= { add = market_goods_cheaper } } min = 0 }
 te_pa_gen_price_merchant_marine = { value = te_pa_gen_price_up_merchant_marine subtract = te_pa_gen_price_down_merchant_marine }
 te_pa_gen_firm_price_merchant_marine = { value = 0 owner = { add = te_pa_gen_price_merchant_marine } }
 
-te_pa_gen_price_up_motor_ships = { value = 0 market = { mg:motor_ships = { add = market_goods_pricier } } min = 0 }
-te_pa_gen_price_down_motor_ships = { value = 0 market = { mg:motor_ships = { add = market_goods_cheaper } } min = 0 }
+te_pa_gen_price_up_motor_ships = { value = 0 market ?= { mg:motor_ships ?= { add = market_goods_pricier } } min = 0 }
+te_pa_gen_price_down_motor_ships = { value = 0 market ?= { mg:motor_ships ?= { add = market_goods_cheaper } } min = 0 }
 te_pa_gen_price_motor_ships = { value = te_pa_gen_price_up_motor_ships subtract = te_pa_gen_price_down_motor_ships }
 te_pa_gen_firm_price_motor_ships = { value = 0 owner = { add = te_pa_gen_price_motor_ships } }
 
-te_pa_gen_price_up_oil = { value = 0 market = { mg:oil = { add = market_goods_pricier } } min = 0 }
-te_pa_gen_price_down_oil = { value = 0 market = { mg:oil = { add = market_goods_cheaper } } min = 0 }
+te_pa_gen_price_up_oil = { value = 0 market ?= { mg:oil ?= { add = market_goods_pricier } } min = 0 }
+te_pa_gen_price_down_oil = { value = 0 market ?= { mg:oil ?= { add = market_goods_cheaper } } min = 0 }
 te_pa_gen_price_oil = { value = te_pa_gen_price_up_oil subtract = te_pa_gen_price_down_oil }
 te_pa_gen_firm_price_oil = { value = 0 owner = { add = te_pa_gen_price_oil } }
 
-te_pa_gen_price_up_opium = { value = 0 market = { mg:opium = { add = market_goods_pricier } } min = 0 }
-te_pa_gen_price_down_opium = { value = 0 market = { mg:opium = { add = market_goods_cheaper } } min = 0 }
+te_pa_gen_price_up_opium = { value = 0 market ?= { mg:opium ?= { add = market_goods_pricier } } min = 0 }
+te_pa_gen_price_down_opium = { value = 0 market ?= { mg:opium ?= { add = market_goods_cheaper } } min = 0 }
 te_pa_gen_price_opium = { value = te_pa_gen_price_up_opium subtract = te_pa_gen_price_down_opium }
 te_pa_gen_firm_price_opium = { value = 0 owner = { add = te_pa_gen_price_opium } }
 
-te_pa_gen_price_up_paper = { value = 0 market = { mg:paper = { add = market_goods_pricier } } min = 0 }
-te_pa_gen_price_down_paper = { value = 0 market = { mg:paper = { add = market_goods_cheaper } } min = 0 }
+te_pa_gen_price_up_paper = { value = 0 market ?= { mg:paper ?= { add = market_goods_pricier } } min = 0 }
+te_pa_gen_price_down_paper = { value = 0 market ?= { mg:paper ?= { add = market_goods_cheaper } } min = 0 }
 te_pa_gen_price_paper = { value = te_pa_gen_price_up_paper subtract = te_pa_gen_price_down_paper }
 te_pa_gen_firm_price_paper = { value = 0 owner = { add = te_pa_gen_price_paper } }
 
-te_pa_gen_price_up_radios = { value = 0 market = { mg:radios = { add = market_goods_pricier } } min = 0 }
-te_pa_gen_price_down_radios = { value = 0 market = { mg:radios = { add = market_goods_cheaper } } min = 0 }
+te_pa_gen_price_up_radios = { value = 0 market ?= { mg:radios ?= { add = market_goods_pricier } } min = 0 }
+te_pa_gen_price_down_radios = { value = 0 market ?= { mg:radios ?= { add = market_goods_cheaper } } min = 0 }
 te_pa_gen_price_radios = { value = te_pa_gen_price_up_radios subtract = te_pa_gen_price_down_radios }
 te_pa_gen_firm_price_radios = { value = 0 owner = { add = te_pa_gen_price_radios } }
 
-te_pa_gen_price_up_robotics = { value = 0 market = { mg:robotics = { add = market_goods_pricier } } min = 0 }
-te_pa_gen_price_down_robotics = { value = 0 market = { mg:robotics = { add = market_goods_cheaper } } min = 0 }
+te_pa_gen_price_up_robotics = { value = 0 market ?= { mg:robotics ?= { add = market_goods_pricier } } min = 0 }
+te_pa_gen_price_down_robotics = { value = 0 market ?= { mg:robotics ?= { add = market_goods_cheaper } } min = 0 }
 te_pa_gen_price_robotics = { value = te_pa_gen_price_up_robotics subtract = te_pa_gen_price_down_robotics }
 te_pa_gen_firm_price_robotics = { value = 0 owner = { add = te_pa_gen_price_robotics } }
 
-te_pa_gen_price_up_rubber = { value = 0 market = { mg:rubber = { add = market_goods_pricier } } min = 0 }
-te_pa_gen_price_down_rubber = { value = 0 market = { mg:rubber = { add = market_goods_cheaper } } min = 0 }
+te_pa_gen_price_up_rubber = { value = 0 market ?= { mg:rubber ?= { add = market_goods_pricier } } min = 0 }
+te_pa_gen_price_down_rubber = { value = 0 market ?= { mg:rubber ?= { add = market_goods_cheaper } } min = 0 }
 te_pa_gen_price_rubber = { value = te_pa_gen_price_up_rubber subtract = te_pa_gen_price_down_rubber }
 te_pa_gen_firm_price_rubber = { value = 0 owner = { add = te_pa_gen_price_rubber } }
 
-te_pa_gen_price_up_silk = { value = 0 market = { mg:silk = { add = market_goods_pricier } } min = 0 }
-te_pa_gen_price_down_silk = { value = 0 market = { mg:silk = { add = market_goods_cheaper } } min = 0 }
+te_pa_gen_price_up_silk = { value = 0 market ?= { mg:silk ?= { add = market_goods_pricier } } min = 0 }
+te_pa_gen_price_down_silk = { value = 0 market ?= { mg:silk ?= { add = market_goods_cheaper } } min = 0 }
 te_pa_gen_price_silk = { value = te_pa_gen_price_up_silk subtract = te_pa_gen_price_down_silk }
 te_pa_gen_firm_price_silk = { value = 0 owner = { add = te_pa_gen_price_silk } }
 
-te_pa_gen_price_up_small_arms = { value = 0 market = { mg:small_arms = { add = market_goods_pricier } } min = 0 }
-te_pa_gen_price_down_small_arms = { value = 0 market = { mg:small_arms = { add = market_goods_cheaper } } min = 0 }
+te_pa_gen_price_up_small_arms = { value = 0 market ?= { mg:small_arms ?= { add = market_goods_pricier } } min = 0 }
+te_pa_gen_price_down_small_arms = { value = 0 market ?= { mg:small_arms ?= { add = market_goods_cheaper } } min = 0 }
 te_pa_gen_price_small_arms = { value = te_pa_gen_price_up_small_arms subtract = te_pa_gen_price_down_small_arms }
 te_pa_gen_firm_price_small_arms = { value = 0 owner = { add = te_pa_gen_price_small_arms } }
 
-te_pa_gen_price_up_steel = { value = 0 market = { mg:steel = { add = market_goods_pricier } } min = 0 }
-te_pa_gen_price_down_steel = { value = 0 market = { mg:steel = { add = market_goods_cheaper } } min = 0 }
+te_pa_gen_price_up_steel = { value = 0 market ?= { mg:steel ?= { add = market_goods_pricier } } min = 0 }
+te_pa_gen_price_down_steel = { value = 0 market ?= { mg:steel ?= { add = market_goods_cheaper } } min = 0 }
 te_pa_gen_price_steel = { value = te_pa_gen_price_up_steel subtract = te_pa_gen_price_down_steel }
 te_pa_gen_firm_price_steel = { value = 0 owner = { add = te_pa_gen_price_steel } }
 
-te_pa_gen_price_up_sugar = { value = 0 market = { mg:sugar = { add = market_goods_pricier } } min = 0 }
-te_pa_gen_price_down_sugar = { value = 0 market = { mg:sugar = { add = market_goods_cheaper } } min = 0 }
+te_pa_gen_price_up_sugar = { value = 0 market ?= { mg:sugar ?= { add = market_goods_pricier } } min = 0 }
+te_pa_gen_price_down_sugar = { value = 0 market ?= { mg:sugar ?= { add = market_goods_cheaper } } min = 0 }
 te_pa_gen_price_sugar = { value = te_pa_gen_price_up_sugar subtract = te_pa_gen_price_down_sugar }
 te_pa_gen_firm_price_sugar = { value = 0 owner = { add = te_pa_gen_price_sugar } }
 
-te_pa_gen_price_up_sulfur = { value = 0 market = { mg:sulfur = { add = market_goods_pricier } } min = 0 }
-te_pa_gen_price_down_sulfur = { value = 0 market = { mg:sulfur = { add = market_goods_cheaper } } min = 0 }
+te_pa_gen_price_up_sulfur = { value = 0 market ?= { mg:sulfur ?= { add = market_goods_pricier } } min = 0 }
+te_pa_gen_price_down_sulfur = { value = 0 market ?= { mg:sulfur ?= { add = market_goods_cheaper } } min = 0 }
 te_pa_gen_price_sulfur = { value = te_pa_gen_price_up_sulfur subtract = te_pa_gen_price_down_sulfur }
 te_pa_gen_firm_price_sulfur = { value = 0 owner = { add = te_pa_gen_price_sulfur } }
 
-te_pa_gen_price_up_tea = { value = 0 market = { mg:tea = { add = market_goods_pricier } } min = 0 }
-te_pa_gen_price_down_tea = { value = 0 market = { mg:tea = { add = market_goods_cheaper } } min = 0 }
+te_pa_gen_price_up_tea = { value = 0 market ?= { mg:tea ?= { add = market_goods_pricier } } min = 0 }
+te_pa_gen_price_down_tea = { value = 0 market ?= { mg:tea ?= { add = market_goods_cheaper } } min = 0 }
 te_pa_gen_price_tea = { value = te_pa_gen_price_up_tea subtract = te_pa_gen_price_down_tea }
 te_pa_gen_firm_price_tea = { value = 0 owner = { add = te_pa_gen_price_tea } }
 
-te_pa_gen_price_up_tech_metals = { value = 0 market = { mg:tech_metals = { add = market_goods_pricier } } min = 0 }
-te_pa_gen_price_down_tech_metals = { value = 0 market = { mg:tech_metals = { add = market_goods_cheaper } } min = 0 }
+te_pa_gen_price_up_tech_metals = { value = 0 market ?= { mg:tech_metals ?= { add = market_goods_pricier } } min = 0 }
+te_pa_gen_price_down_tech_metals = { value = 0 market ?= { mg:tech_metals ?= { add = market_goods_cheaper } } min = 0 }
 te_pa_gen_price_tech_metals = { value = te_pa_gen_price_up_tech_metals subtract = te_pa_gen_price_down_tech_metals }
 te_pa_gen_firm_price_tech_metals = { value = 0 owner = { add = te_pa_gen_price_tech_metals } }
 
-te_pa_gen_price_up_telephones = { value = 0 market = { mg:telephones = { add = market_goods_pricier } } min = 0 }
-te_pa_gen_price_down_telephones = { value = 0 market = { mg:telephones = { add = market_goods_cheaper } } min = 0 }
+te_pa_gen_price_up_telephones = { value = 0 market ?= { mg:telephones ?= { add = market_goods_pricier } } min = 0 }
+te_pa_gen_price_down_telephones = { value = 0 market ?= { mg:telephones ?= { add = market_goods_cheaper } } min = 0 }
 te_pa_gen_price_telephones = { value = te_pa_gen_price_up_telephones subtract = te_pa_gen_price_down_telephones }
 te_pa_gen_firm_price_telephones = { value = 0 owner = { add = te_pa_gen_price_telephones } }
 
-te_pa_gen_price_up_tobacco = { value = 0 market = { mg:tobacco = { add = market_goods_pricier } } min = 0 }
-te_pa_gen_price_down_tobacco = { value = 0 market = { mg:tobacco = { add = market_goods_cheaper } } min = 0 }
+te_pa_gen_price_up_tobacco = { value = 0 market ?= { mg:tobacco ?= { add = market_goods_pricier } } min = 0 }
+te_pa_gen_price_down_tobacco = { value = 0 market ?= { mg:tobacco ?= { add = market_goods_cheaper } } min = 0 }
 te_pa_gen_price_tobacco = { value = te_pa_gen_price_up_tobacco subtract = te_pa_gen_price_down_tobacco }
 te_pa_gen_firm_price_tobacco = { value = 0 owner = { add = te_pa_gen_price_tobacco } }
 
-te_pa_gen_price_up_tools = { value = 0 market = { mg:tools = { add = market_goods_pricier } } min = 0 }
-te_pa_gen_price_down_tools = { value = 0 market = { mg:tools = { add = market_goods_cheaper } } min = 0 }
+te_pa_gen_price_up_tools = { value = 0 market ?= { mg:tools ?= { add = market_goods_pricier } } min = 0 }
+te_pa_gen_price_down_tools = { value = 0 market ?= { mg:tools ?= { add = market_goods_cheaper } } min = 0 }
 te_pa_gen_price_tools = { value = te_pa_gen_price_up_tools subtract = te_pa_gen_price_down_tools }
 te_pa_gen_firm_price_tools = { value = 0 owner = { add = te_pa_gen_price_tools } }
 
-te_pa_gen_price_up_tourism = { value = 0 market = { mg:tourism = { add = market_goods_pricier } } min = 0 }
-te_pa_gen_price_down_tourism = { value = 0 market = { mg:tourism = { add = market_goods_cheaper } } min = 0 }
+te_pa_gen_price_up_tourism = { value = 0 market ?= { mg:tourism ?= { add = market_goods_pricier } } min = 0 }
+te_pa_gen_price_down_tourism = { value = 0 market ?= { mg:tourism ?= { add = market_goods_cheaper } } min = 0 }
 te_pa_gen_price_tourism = { value = te_pa_gen_price_up_tourism subtract = te_pa_gen_price_down_tourism }
 te_pa_gen_firm_price_tourism = { value = 0 owner = { add = te_pa_gen_price_tourism } }
 
-te_pa_gen_price_up_wine = { value = 0 market = { mg:wine = { add = market_goods_pricier } } min = 0 }
-te_pa_gen_price_down_wine = { value = 0 market = { mg:wine = { add = market_goods_cheaper } } min = 0 }
+te_pa_gen_price_up_wine = { value = 0 market ?= { mg:wine ?= { add = market_goods_pricier } } min = 0 }
+te_pa_gen_price_down_wine = { value = 0 market ?= { mg:wine ?= { add = market_goods_cheaper } } min = 0 }
 te_pa_gen_price_wine = { value = te_pa_gen_price_up_wine subtract = te_pa_gen_price_down_wine }
 te_pa_gen_firm_price_wine = { value = 0 owner = { add = te_pa_gen_price_wine } }
 
-te_pa_gen_price_up_wood = { value = 0 market = { mg:wood = { add = market_goods_pricier } } min = 0 }
-te_pa_gen_price_down_wood = { value = 0 market = { mg:wood = { add = market_goods_cheaper } } min = 0 }
+te_pa_gen_price_up_wood = { value = 0 market ?= { mg:wood ?= { add = market_goods_pricier } } min = 0 }
+te_pa_gen_price_down_wood = { value = 0 market ?= { mg:wood ?= { add = market_goods_cheaper } } min = 0 }
 te_pa_gen_price_wood = { value = te_pa_gen_price_up_wood subtract = te_pa_gen_price_down_wood }
 te_pa_gen_firm_price_wood = { value = 0 owner = { add = te_pa_gen_price_wood } }
 
@@ -3502,6 +3503,11 @@ te_pa_gen_seat_levels_company_zastava = {
 #   te_pa_gen_reach_local  1 when its main output cannot be traded (local or untradeable), else 0
 # A main output that is local (no world market) or untradeable (gold) has no branch in the three before the last:
 # 0, -1, 0; it has one in the last, and the turn gives its maker a Reach of 1 (te_pa_reach_value).
+# A country that has lost every state while a war it is in runs on stays in the game with no market and no capital
+# (docs/vanilla/vanilla_known_bugs.md): te_pa_gen_mkt_levels walks every country, so it asks each for a market
+# before comparing it (the 2026-11-29 run: 190 error lines from 36 sectors' branches, every firm's turn while one
+# such country was in the game), and every other read here is null-safe (?=). test_gen_private_actors.py's
+# MarketGuardTest holds every generated read of a market or a capital to one of the two.
 te_pa_gen_own_levels = {
 	value = 0
 	if = {
@@ -6128,11 +6134,11 @@ te_pa_gen_own_levels = {
 te_pa_gen_mkt_levels = {
 	value = 0
 	if = {
-		limit = { exists = scope:te_pa_home }
+		limit = { exists = scope:te_pa_home scope:te_pa_home = { exists = market } }
 		if = {
 			limit = { is_company_type = company_type:company_a_markwald_and_company }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_rice_farm)"
 				add = "country_has_building_type_levels(bt:building_port)"
 				add = "country_has_building_type_levels(bt:building_markwald_bangkok_rice_mill)"
@@ -6141,7 +6147,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_airbus }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_aerospace_industry)"
 				add = "country_has_building_type_levels(bt:building_motor_industry)"
 				add = "country_has_building_type_levels(bt:building_airbus_lagardere_plant)"
@@ -6150,7 +6156,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_ajinomoto }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_food_industry)"
 				add = "country_has_building_type_levels(bt:building_synthetics_plant_sugar)"
 				add = "country_has_building_type_levels(bt:building_synthetics_plant_drinks)"
@@ -6161,7 +6167,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_aker_mek }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_shipyard)"
 				add = "country_has_building_type_levels(bt:building_motor_industry)"
 				add = "country_has_building_type_levels(bt:building_aker_oslo_shipyard)"
@@ -6170,7 +6176,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_alibaba }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_network_infrastructure)"
 				add = "country_has_building_type_levels(bt:building_software_industry)"
 				add = "country_has_building_type_levels(bt:building_alibaba_cainiao_park)"
@@ -6179,7 +6185,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_allatini_mills }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_wheat_farm)"
 				add = "country_has_building_type_levels(bt:building_rye_farm)"
 				add = "country_has_building_type_levels(bt:building_allatini_thessaloniki_flour_mill)"
@@ -6188,7 +6194,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_altos_hornos_de_vizcaya }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_steel_mill)"
 				add = "country_has_building_type_levels(bt:building_iron_mine)"
 				add = "country_has_building_type_levels(bt:building_altos_hornos_baracaldo_furnaces)"
@@ -6197,7 +6203,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_amazon }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_network_infrastructure)"
 				add = "country_has_building_type_levels(bt:building_port)"
 				add = "country_has_building_type_levels(bt:building_amazon_fulfillment_center)"
@@ -6206,7 +6212,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_anglo_persian_oil }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_oil_rig)"
 				add = "country_has_building_type_levels(bt:building_anglo_persian_abadan_refinery)"
 			}
@@ -6214,7 +6220,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_anglo_sicilian_sulphur_company }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_sulfur_mine)"
 				add = "country_has_building_type_levels(bt:building_anglo_sicilian_licata_wharf)"
 			}
@@ -6222,7 +6228,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_ansaldo }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_artillery_foundry)"
 				add = "country_has_building_type_levels(bt:building_steel_mill)"
 				add = "country_has_building_type_levels(bt:building_tooling_workshop)"
@@ -6232,7 +6238,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_ap_moller }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_shipyard)"
 				add = "country_has_building_type_levels(bt:building_ap_moller_copenhagen_wharf)"
 			}
@@ -6240,7 +6246,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_apple }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_electrics_industry_appliances)"
 				add = "country_has_building_type_levels(bt:building_software_industry)"
 				add = "country_has_building_type_levels(bt:building_electrics_industry_radio)"
@@ -6250,7 +6256,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_argentinian_wine }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_vineyard)"
 				add = "country_has_building_type_levels(bt:building_argentinian_wine_mendoza_bodega)"
 			}
@@ -6258,7 +6264,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_armstrong_whitworth }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_shipyard)"
 				add = "country_has_building_type_levels(bt:building_motor_industry)"
 				add = "country_has_building_type_levels(bt:building_munition_plant)"
@@ -6268,7 +6274,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_asml }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_tooling_workshop)"
 				add = "country_has_building_type_levels(bt:building_electronic_components_and_semiconductor_industry)"
 				add = "country_has_building_type_levels(bt:building_asml_veldhoven_campus)"
@@ -6277,7 +6283,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_assam_company }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_tea_plantation)"
 				add = "country_has_building_type_levels(bt:building_assam_company_nazira_tea_estate)"
 			}
@@ -6285,7 +6291,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_axiom_space }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_aerospace_industry)"
 				add = "country_has_building_type_levels(bt:building_tourism_industry)"
 				add = "country_has_building_type_levels(bt:building_space_mine)"
@@ -6296,7 +6302,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_b_grimm }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_rice_farm)"
 				add = "country_has_building_type_levels(bt:building_b_grimm_bangkok_warehouse)"
 			}
@@ -6304,7 +6310,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_bacardi }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_food_industry)"
 				add = "country_has_building_type_levels(bt:building_glassworks)"
 				add = "country_has_building_type_levels(bt:building_bacardi_santiago_distillery)"
@@ -6313,7 +6319,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_bae_systems }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_aerospace_industry)"
 				add = "country_has_building_type_levels(bt:building_arms_industry)"
 				add = "country_has_building_type_levels(bt:building_artillery_foundry)"
@@ -6324,7 +6330,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_basf }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_synthetics_plant)"
 				add = "country_has_building_type_levels(bt:building_chemical_plant)"
 				add = "country_has_building_type_levels(bt:building_basf_ludwigshafen_plant)"
@@ -6333,7 +6339,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_basic_advanced_materials }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_advanced_material_fabricator)"
 				add = "country_has_building_type_levels(bt:building_generic_materials_lab)"
 			}
@@ -6341,7 +6347,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_basic_aerospace }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_aerospace_industry)"
 				add = "country_has_building_type_levels(bt:building_generic_proving_grounds)"
 			}
@@ -6349,7 +6355,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_basic_agriculture_1 }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_wheat_farm)"
 				add = "country_has_building_type_levels(bt:building_rye_farm)"
 				add = "country_has_building_type_levels(bt:building_generic_granary_complex)"
@@ -6358,7 +6364,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_basic_agriculture_2 }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_rice_farm)"
 				add = "country_has_building_type_levels(bt:building_millet_farm)"
 				add = "country_has_building_type_levels(bt:building_maize_farm)"
@@ -6368,7 +6374,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_basic_autarky }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_synthetics_plant_oil)"
 				add = "country_has_building_type_levels(bt:building_synthetics_plant_rubber)"
 				add = "country_has_building_type_levels(bt:building_generic_resource_depository)"
@@ -6377,7 +6383,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_basic_biotechnology }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_synthetics_plant_sugar)"
 				add = "country_has_building_type_levels(bt:building_synthetics_plant_meat)"
 				add = "country_has_building_type_levels(bt:building_synthetics_plant_fruit)"
@@ -6389,7 +6395,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_basic_chemicals }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_chemical_plant)"
 				add = "country_has_building_type_levels(bt:building_synthetics_plant)"
 				add = "country_has_building_type_levels(bt:building_synthetics_plant_biomass)"
@@ -6399,7 +6405,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_basic_colonial_plantations_1 }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_opium_plantation)"
 				add = "country_has_building_type_levels(bt:building_tea_plantation)"
 				add = "country_has_building_type_levels(bt:building_generic_colonial_depot)"
@@ -6408,7 +6414,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_basic_colonial_plantations_2 }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_coffee_plantation)"
 				add = "country_has_building_type_levels(bt:building_sugar_plantation)"
 				add = "country_has_building_type_levels(bt:building_tobacco_plantation)"
@@ -6418,7 +6424,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_basic_electrics }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_electrics_industry)"
 				add = "country_has_building_type_levels(bt:building_electrics_industry_radio)"
 				add = "country_has_building_type_levels(bt:building_electrics_industry_appliances)"
@@ -6428,7 +6434,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_basic_electronics }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_electronic_components_and_semiconductor_industry)"
 				add = "country_has_building_type_levels(bt:building_generic_robotics_institute)"
 			}
@@ -6436,7 +6442,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_basic_entertainment }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_art_academy)"
 				add = "country_has_building_type_levels(bt:building_tourism_industry)"
 				add = "country_has_building_type_levels(bt:building_generic_media_hq)"
@@ -6445,7 +6451,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_basic_fabrics }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_cotton_plantation)"
 				add = "country_has_building_type_levels(bt:building_livestock_ranch)"
 				add = "country_has_building_type_levels(bt:building_generic_textile_depot)"
@@ -6454,7 +6460,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_basic_fishing }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_fishing_wharf)"
 				add = "country_has_building_type_levels(bt:building_whaling_station)"
 				add = "country_has_building_type_levels(bt:building_generic_fish_market)"
@@ -6463,7 +6469,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_basic_food }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_food_industry)"
 				add = "country_has_building_type_levels(bt:building_generic_cold_storage)"
 			}
@@ -6471,7 +6477,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_basic_forestry }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_logging_camp)"
 				add = "country_has_building_type_levels(bt:building_rubber_plantation)"
 				add = "country_has_building_type_levels(bt:building_generic_lumber_yard)"
@@ -6480,7 +6486,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_basic_gold_mining }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_gold_mine)"
 				add = "country_has_building_type_levels(bt:building_generic_assay_office)"
 			}
@@ -6488,7 +6494,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_basic_home_goods }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_glassworks)"
 				add = "country_has_building_type_levels(bt:building_furniture_manufactory)"
 				add = "country_has_building_type_levels(bt:building_generic_furniture_showroom)"
@@ -6497,7 +6503,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_basic_metal_mining }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_iron_mine)"
 				add = "country_has_building_type_levels(bt:building_lead_mine)"
 				add = "country_has_building_type_levels(bt:building_copper_mine)"
@@ -6514,7 +6520,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_basic_metalworks }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_tooling_workshop)"
 				add = "country_has_building_type_levels(bt:building_generic_machine_shop)"
 			}
@@ -6522,7 +6528,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_basic_mineral_mining }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_sulfur_mine)"
 				add = "country_has_building_type_levels(bt:building_coal_mine)"
 				add = "country_has_building_type_levels(bt:building_rare_earth_metals_mine)"
@@ -6537,7 +6543,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_basic_motors }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_motor_industry)"
 				add = "country_has_building_type_levels(bt:building_automotive_industry)"
 				add = "country_has_building_type_levels(bt:building_generic_motor_works)"
@@ -6546,7 +6552,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_basic_munitions }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_munition_plant)"
 				add = "country_has_building_type_levels(bt:building_explosives_factory)"
 				add = "country_has_building_type_levels(bt:building_generic_ordnance_depot)"
@@ -6555,7 +6561,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_basic_oil }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_oil_rig)"
 				add = "country_has_building_type_levels(bt:building_synthetics_plant_oil)"
 				add = "country_has_building_type_levels(bt:building_generic_tank_farm)"
@@ -6564,7 +6570,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_basic_paper }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_paper_mill)"
 				add = "country_has_building_type_levels(bt:building_generic_paper_mill_complex)"
 			}
@@ -6572,7 +6578,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_basic_power }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_power_plant)"
 				add = "country_has_building_type_levels(bt:building_hydro_plant)"
 				add = "country_has_building_type_levels(bt:building_renewable_energy_plant)"
@@ -6582,7 +6588,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_basic_shipyards }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_shipyard)"
 				add = "country_has_building_type_levels(bt:building_generic_dry_dock)"
 			}
@@ -6590,7 +6596,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_basic_silk_and_dye }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_silk_plantation)"
 				add = "country_has_building_type_levels(bt:building_dye_plantation)"
 				add = "country_has_building_type_levels(bt:building_generic_silk_exchange)"
@@ -6599,7 +6605,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_basic_software }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_software_industry)"
 				add = "country_has_building_type_levels(bt:building_generic_data_fortress)"
 			}
@@ -6607,7 +6613,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_basic_steel }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_steel_mill)"
 				add = "country_has_building_type_levels(bt:building_generic_foundry_complex)"
 			}
@@ -6615,7 +6621,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_basic_synthetics }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_synthetics_plant)"
 				add = "country_has_building_type_levels(bt:building_synthetics_plant_silk)"
 				add = "country_has_building_type_levels(bt:building_generic_dye_fiber_park)"
@@ -6624,7 +6630,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_basic_textiles }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_textile_mill)"
 				add = "country_has_building_type_levels(bt:building_generic_textile_depot)"
 			}
@@ -6632,7 +6638,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_basic_weapons }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_arms_industry)"
 				add = "country_has_building_type_levels(bt:building_artillery_foundry)"
 				add = "country_has_building_type_levels(bt:building_generic_arsenal)"
@@ -6641,7 +6647,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_basic_wine_and_fruit }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_vineyard)"
 				add = "country_has_building_type_levels(bt:building_banana_plantation)"
 				add = "country_has_building_type_levels(bt:building_generic_vintner_hall)"
@@ -6650,7 +6656,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_basileiades }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_motor_industry)"
 				add = "country_has_building_type_levels(bt:building_shipyard)"
 				add = "country_has_building_type_levels(bt:building_basileiades_piraeus_works)"
@@ -6659,7 +6665,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_bayer }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_chemical_plant)"
 				add = "country_has_building_type_levels(bt:building_synthetics_plant)"
 				add = "country_has_building_type_levels(bt:building_synthetics_plant_silk)"
@@ -6670,7 +6676,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_bengal_coal_company }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_coal_mine)"
 				add = "country_has_building_type_levels(bt:building_bengal_coal_raniganj_mine)"
 			}
@@ -6678,7 +6684,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_bgi }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_synthetics_plant_opium)"
 				add = "country_has_building_type_levels(bt:building_synthetics_plant_fruit)"
 				add = "country_has_building_type_levels(bt:building_software_industry)"
@@ -6688,7 +6694,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_bhp_group }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_iron_mine)"
 				add = "country_has_building_type_levels(bt:building_coal_mine)"
 				add = "country_has_building_type_levels(bt:building_copper_mine)"
@@ -6701,7 +6707,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_biocon }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_synthetics_plant_opium)"
 				add = "country_has_building_type_levels(bt:building_synthetics_plant_biomass)"
 				add = "country_has_building_type_levels(bt:building_chemical_plant)"
@@ -6711,7 +6717,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_biontech }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_synthetics_plant_opium)"
 				add = "country_has_building_type_levels(bt:building_chemical_plant)"
 				add = "country_has_building_type_levels(bt:building_biontech_mainz_campus)"
@@ -6720,7 +6726,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_blackberry }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_network_infrastructure)"
 				add = "country_has_building_type_levels(bt:building_electrics_industry)"
 				add = "country_has_building_type_levels(bt:building_software_industry)"
@@ -6731,7 +6737,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_boeing }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_aerospace_industry)"
 				add = "country_has_building_type_levels(bt:building_motor_industry)"
 				add = "country_has_building_type_levels(bt:building_boeing_everett_factory)"
@@ -6740,7 +6746,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_bolckow_vaughan }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_coal_mine)"
 				add = "country_has_building_type_levels(bt:building_iron_mine)"
 				add = "country_has_building_type_levels(bt:building_steel_mill)"
@@ -6750,7 +6756,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_bombay_burmah_trading_corporation }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_logging_camp)"
 				add = "country_has_building_type_levels(bt:building_rubber_plantation)"
 				add = "country_has_building_type_levels(bt:building_bombay_burmah_rangoon_timber_depot)"
@@ -6759,7 +6765,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_bombay_dyeing_company }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_textile_mill)"
 				add = "country_has_building_type_levels(bt:building_bombay_dyeing_spring_mills)"
 			}
@@ -6767,7 +6773,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_boston_dynamics }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_robotics_industry)"
 				add = "country_has_building_type_levels(bt:building_boston_dynamics_ai_institute)"
 			}
@@ -6775,7 +6781,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_bp }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_oil_rig)"
 				add = "country_has_building_type_levels(bt:building_synthetics_plant_oil)"
 				add = "country_has_building_type_levels(bt:building_bp_refinery_complex)"
@@ -6784,7 +6790,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_branobel }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_oil_rig)"
 				add = "country_has_building_type_levels(bt:building_nobel_baku_refinery)"
 			}
@@ -6792,7 +6798,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_broken_hill_proprietary_company }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_gold_mine)"
 				add = "country_has_building_type_levels(bt:building_copper_mine)"
 				add = "country_has_building_type_levels(bt:building_bhp_broken_hill_mine)"
@@ -6801,7 +6807,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_bunge_born }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_wheat_farm)"
 				add = "country_has_building_type_levels(bt:building_maize_farm)"
 				add = "country_has_building_type_levels(bt:building_food_industry)"
@@ -6811,7 +6817,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_bytedance }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_art_academy)"
 				add = "country_has_building_type_levels(bt:building_software_industry)"
 				add = "country_has_building_type_levels(bt:building_bytedance_data_fortress)"
@@ -6820,7 +6826,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_calcutta_electric }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_power_plant)"
 				add = "country_has_building_type_levels(bt:building_calcutta_electric_victoria_house)"
 			}
@@ -6828,7 +6834,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_caribbean_petroleum }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_oil_rig)"
 				add = "country_has_building_type_levels(bt:building_caribbean_petroleum_maracaibo_depot)"
 			}
@@ -6836,7 +6842,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_catl }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_advanced_material_fabricator)"
 				add = "country_has_building_type_levels(bt:building_chemical_plant)"
 				add = "country_has_building_type_levels(bt:building_catl_gigafactory)"
@@ -6845,7 +6851,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_ccci }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_rubber_plantation)"
 				add = "country_has_building_type_levels(bt:building_logging_camp)"
 				add = "country_has_building_type_levels(bt:building_iron_mine)"
@@ -6855,7 +6861,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_cfr }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_railway)"
 				add = "country_has_building_type_levels(bt:building_cfr_bucharest_railway_works)"
 			}
@@ -6863,7 +6869,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_cgv }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_vineyard)"
 				add = "country_has_building_type_levels(bt:building_cgv_haut_brion_estate)"
 			}
@@ -6871,7 +6877,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_chr_hansens }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_food_industry)"
 				add = "country_has_building_type_levels(bt:building_chemical_plant)"
 				add = "country_has_building_type_levels(bt:building_chr_hansen_copenhagen_laboratory)"
@@ -6880,7 +6886,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_cochlear }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_chemical_plant)"
 				add = "country_has_building_type_levels(bt:building_electrics_industry_appliances)"
 				add = "country_has_building_type_levels(bt:building_cochlear_global_hq)"
@@ -6889,7 +6895,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_colt_firearms }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_arms_industry)"
 				add = "country_has_building_type_levels(bt:building_colt_hartford_armory)"
 			}
@@ -6897,7 +6903,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_compania_sansinena_de_carnes_congeladas }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_livestock_ranch)"
 				add = "country_has_building_type_levels(bt:building_food_industry)"
 				add = "country_has_building_type_levels(bt:building_sansinena_avellaneda_frigorifico)"
@@ -6906,7 +6912,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_construction_power_bloc }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_construction_sector)"
 				add = "country_has_building_type_levels(bt:building_generic_industrial_zone)"
 			}
@@ -6914,7 +6920,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_cordoba_railway }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_railway)"
 				add = "country_has_building_type_levels(bt:building_cordoba_railway_alta_gracia_works)"
 			}
@@ -6922,7 +6928,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_csfa }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_sulfur_mine)"
 				add = "country_has_building_type_levels(bt:building_railway)"
 				add = "country_has_building_type_levels(bt:building_csfa_sicilian_sulfur_depot)"
@@ -6931,7 +6937,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_da_afghan_nassaji_sherkat }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_textile_mill)"
 				add = "country_has_building_type_levels(bt:building_afghan_nassaji_kabul_mills)"
 			}
@@ -6939,7 +6945,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_dassault_aviation }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_aerospace_industry)"
 				add = "country_has_building_type_levels(bt:building_arms_industry)"
 				add = "country_has_building_type_levels(bt:building_artillery_foundry)"
@@ -6949,7 +6955,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_david_sassoon }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_opium_plantation)"
 				add = "country_has_building_type_levels(bt:building_cotton_plantation)"
 				add = "country_has_building_type_levels(bt:building_sassoon_bombay_docks)"
@@ -6958,7 +6964,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_de_beers }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_gold_mine)"
 				add = "country_has_building_type_levels(bt:building_de_beers_sorting_office)"
 			}
@@ -6966,7 +6972,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_disney }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_art_academy)"
 				add = "country_has_building_type_levels(bt:building_tourism_industry)"
 				add = "country_has_building_type_levels(bt:building_disney_world)"
@@ -6975,7 +6981,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_dmc }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_textile_mill)"
 				add = "country_has_building_type_levels(bt:building_coal_mine)"
 				add = "country_has_building_type_levels(bt:building_dmc_mulhouse_mills)"
@@ -6984,14 +6990,14 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_dobrush_paper }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_paper_mill)"
 			}
 		}
 		else_if = {
 			limit = { is_company_type = company_type:company_douro_wine_company }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_vineyard)"
 				add = "country_has_building_type_levels(bt:building_food_industry)"
 				add = "country_has_building_type_levels(bt:building_douro_wine_lodge)"
@@ -7000,7 +7006,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_dupont }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_chemical_plant)"
 				add = "country_has_building_type_levels(bt:building_synthetics_plant_rubber)"
 				add = "country_has_building_type_levels(bt:building_explosives_factory)"
@@ -7010,7 +7016,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_duro_y_compania }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_coal_mine)"
 				add = "country_has_building_type_levels(bt:building_steel_mill)"
 				add = "country_has_building_type_levels(bt:building_iron_mine)"
@@ -7020,7 +7026,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_east_india_company }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_tea_plantation)"
 				add = "country_has_building_type_levels(bt:building_tobacco_plantation)"
 				add = "country_has_building_type_levels(bt:building_opium_plantation)"
@@ -7030,7 +7036,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_eea }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_power_plant)"
 				add = "country_has_building_type_levels(bt:building_eea_dock_sud_power_station)"
 			}
@@ -7038,7 +7044,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_egyptian_rail }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_railway)"
 				add = "country_has_building_type_levels(bt:building_egyptian_rail_cairo_central)"
 			}
@@ -7046,7 +7052,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_el_aguila }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_oil_rig)"
 				add = "country_has_building_type_levels(bt:building_el_aguila_tampico_refinery)"
 			}
@@ -7054,7 +7060,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_electricidad_de_caracas }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_power_plant)"
 				add = "country_has_building_type_levels(bt:building_electricidad_caracas_power_house)"
 			}
@@ -7062,7 +7068,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_elso_budapesti_gozmalom }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_wheat_farm)"
 				add = "country_has_building_type_levels(bt:building_food_industry)"
 				add = "country_has_building_type_levels(bt:building_elso_budapesti_steam_mill)"
@@ -7071,7 +7077,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_eni }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_oil_rig)"
 				add = "country_has_building_type_levels(bt:building_chemical_plant)"
 				add = "country_has_building_type_levels(bt:building_power_plant)"
@@ -7081,7 +7087,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_ericsson }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_electrics_industry)"
 				add = "country_has_building_type_levels(bt:building_ericsson_telefonplan)"
 			}
@@ -7089,7 +7095,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_erste_brunner }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_motor_industry)"
 				add = "country_has_building_type_levels(bt:building_tooling_workshop)"
 				add = "country_has_building_type_levels(bt:building_erste_brunner_maschinenwerk)"
@@ -7098,7 +7104,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_espana_industrial }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_textile_mill)"
 				add = "country_has_building_type_levels(bt:building_cotton_plantation)"
 				add = "country_has_building_type_levels(bt:building_espana_industrial_sants_mills)"
@@ -7107,7 +7113,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_estaleiro_maua }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_shipyard)"
 				add = "country_has_building_type_levels(bt:building_artillery_foundry)"
 				add = "country_has_building_type_levels(bt:building_estaleiro_maua_niteroi_dockyard)"
@@ -7116,7 +7122,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_estanifera_llallagua }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_lead_mine)"
 				add = "country_has_building_type_levels(bt:building_copper_mine)"
 				add = "country_has_building_type_levels(bt:building_estanifera_llallagua_tin_concentrator)"
@@ -7125,7 +7131,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_famae }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_arms_industry)"
 				add = "country_has_building_type_levels(bt:building_artillery_foundry)"
 				add = "country_has_building_type_levels(bt:building_munition_plant)"
@@ -7135,7 +7141,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_fanuc }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_robotics_industry)"
 				add = "country_has_building_type_levels(bt:building_tooling_workshop)"
 				add = "country_has_building_type_levels(bt:building_fanuc_forest)"
@@ -7144,7 +7150,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_fcm }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_shipyard)"
 				add = "country_has_building_type_levels(bt:building_automotive_industry)"
 				add = "country_has_building_type_levels(bt:building_fcm_la_seyne_shipyard)"
@@ -7153,7 +7159,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_ferranti_ltd }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_power_plant)"
 				add = "country_has_building_type_levels(bt:building_electrics_industry)"
 				add = "country_has_building_type_levels(bt:building_electrics_industry_radio)"
@@ -7163,7 +7169,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_ferrari }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_automotive_industry)"
 				add = "country_has_building_type_levels(bt:building_motor_industry)"
 				add = "country_has_building_type_levels(bt:building_ferrari_maranello_factory)"
@@ -7172,7 +7178,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_fiat }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_motor_industry)"
 				add = "country_has_building_type_levels(bt:building_automotive_industry)"
 				add = "country_has_building_type_levels(bt:building_fiat_lingotto_factory)"
@@ -7181,7 +7187,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_fiskars }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_tooling_workshop)"
 				add = "country_has_building_type_levels(bt:building_motor_industry)"
 				add = "country_has_building_type_levels(bt:building_iron_mine)"
@@ -7190,7 +7196,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_foochow_arsenal }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_shipyard)"
 				add = "country_has_building_type_levels(bt:building_artillery_foundry)"
 				add = "country_has_building_type_levels(bt:building_foochow_mawei_dockyard)"
@@ -7199,7 +7205,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_ford_motor }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_motor_industry)"
 				add = "country_has_building_type_levels(bt:building_automotive_industry)"
 				add = "country_has_building_type_levels(bt:building_ford_rouge_plant)"
@@ -7208,7 +7214,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_franco_belge }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_motor_industry)"
 				add = "country_has_building_type_levels(bt:building_railway)"
 				add = "country_has_building_type_levels(bt:building_franco_belge_raismes_works)"
@@ -7217,7 +7223,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_fundicao_ipanema }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_steel_mill)"
 				add = "country_has_building_type_levels(bt:building_iron_mine)"
 				add = "country_has_building_type_levels(bt:building_fundicao_ipanema_sorocaba_foundry)"
@@ -7226,7 +7232,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_fundidora_monterrey }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_steel_mill)"
 				add = "country_has_building_type_levels(bt:building_coal_mine)"
 				add = "country_has_building_type_levels(bt:building_fundidora_monterrey_blast_furnace)"
@@ -7235,7 +7241,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_galician_carpathian_oil }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_oil_rig)"
 				add = "country_has_building_type_levels(bt:building_galician_boryslaw_oil_field)"
 			}
@@ -7243,7 +7249,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_gazprom }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_oil_rig)"
 				add = "country_has_building_type_levels(bt:building_power_plant)"
 				add = "country_has_building_type_levels(bt:building_gazprom_lakhta_center)"
@@ -7252,7 +7258,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_gebruder_thonet }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_furniture_manufactory)"
 				add = "country_has_building_type_levels(bt:building_thonet_bystrice_bentwood_factory)"
 			}
@@ -7260,7 +7266,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_genentech }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_synthetics_plant_opium)"
 				add = "country_has_building_type_levels(bt:building_chemical_plant)"
 				add = "country_has_building_type_levels(bt:building_synthetics_plant_biomass)"
@@ -7270,7 +7276,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_general_electric }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_electrics_industry)"
 				add = "country_has_building_type_levels(bt:building_power_plant)"
 				add = "country_has_building_type_levels(bt:building_electrics_industry_radio)"
@@ -7281,7 +7287,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_getzner_mutter }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_textile_mill)"
 				add = "country_has_building_type_levels(bt:building_power_plant)"
 				add = "country_has_building_type_levels(bt:building_getzner_bludenz_textile_works)"
@@ -7290,7 +7296,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_google }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_network_infrastructure)"
 				add = "country_has_building_type_levels(bt:building_software_industry)"
 				add = "country_has_building_type_levels(bt:building_googleplex)"
@@ -7299,7 +7305,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_gotaverken }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_shipyard)"
 				add = "country_has_building_type_levels(bt:building_motor_industry)"
 				add = "country_has_building_type_levels(bt:building_tooling_workshop)"
@@ -7309,7 +7315,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_gran_azucarera }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_sugar_plantation)"
 				add = "country_has_building_type_levels(bt:building_logging_camp)"
 				add = "country_has_building_type_levels(bt:building_livestock_ranch)"
@@ -7319,7 +7325,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_great_indian_railway }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_railway)"
 				add = "country_has_building_type_levels(bt:building_great_indian_railway_jamalpur_works)"
 			}
@@ -7327,14 +7333,14 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_grodno_tobacco }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_tobacco_plantation)"
 			}
 		}
 		else_if = {
 			limit = { is_company_type = company_type:company_guinness }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_food_industry)"
 				add = "country_has_building_type_levels(bt:building_guinness_st_james_gate_brewery)"
 			}
@@ -7342,7 +7348,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_guthrie }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_coffee_plantation)"
 				add = "country_has_building_type_levels(bt:building_tea_plantation)"
 				add = "country_has_building_type_levels(bt:building_guthrie_singapore_agency)"
@@ -7351,7 +7357,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_gwr }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_railway)"
 				add = "country_has_building_type_levels(bt:building_gwr_swindon_works)"
 			}
@@ -7359,7 +7365,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_hanka_precision }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_electronic_components_and_semiconductor_industry)"
 				add = "country_has_building_type_levels(bt:building_software_industry)"
 				add = "country_has_building_type_levels(bt:building_nanofabrication_center)"
@@ -7369,7 +7375,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_hanseong_jeongi_hoesa }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_power_plant)"
 				add = "country_has_building_type_levels(bt:building_hanseong_jeongi_gwanghwamun_station)"
 			}
@@ -7377,7 +7383,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_hanyang_arsenal }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_arms_industry)"
 				add = "country_has_building_type_levels(bt:building_artillery_foundry)"
 				add = "country_has_building_type_levels(bt:building_munition_plant)"
@@ -7387,7 +7393,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_hbc }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_fishing_wharf)"
 				add = "country_has_building_type_levels(bt:building_logging_camp)"
 				add = "country_has_building_type_levels(bt:building_hbc_york_factory)"
@@ -7396,7 +7402,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_hispano_suiza }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_automotive_industry)"
 				add = "country_has_building_type_levels(bt:building_motor_industry)"
 				add = "country_has_building_type_levels(bt:building_hispano_suiza_barcelona_factory)"
@@ -7405,7 +7411,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_hp }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_electrics_industry_appliances)"
 				add = "country_has_building_type_levels(bt:building_electronic_components_and_semiconductor_industry)"
 				add = "country_has_building_type_levels(bt:building_hp_labs)"
@@ -7414,7 +7420,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_huawei }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_network_infrastructure)"
 				add = "country_has_building_type_levels(bt:building_electrics_industry_appliances)"
 				add = "country_has_building_type_levels(bt:building_electrics_industry)"
@@ -7424,7 +7430,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_hyundai }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_automotive_industry)"
 				add = "country_has_building_type_levels(bt:building_motor_industry)"
 				add = "country_has_building_type_levels(bt:building_shipyard)"
@@ -7434,7 +7440,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_ig_farben }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_chemical_plant)"
 				add = "country_has_building_type_levels(bt:building_synthetics_plant)"
 				add = "country_has_building_type_levels(bt:building_synthetics_plant_rubber)"
@@ -7444,7 +7450,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_ikea }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_furniture_manufactory)"
 				add = "country_has_building_type_levels(bt:building_ikea_almhult_campus)"
 			}
@@ -7452,7 +7458,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_ilva }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_steel_mill)"
 				add = "country_has_building_type_levels(bt:building_iron_mine)"
 				add = "country_has_building_type_levels(bt:building_ilva_bagnoli_steelworks)"
@@ -7461,7 +7467,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_imperial_arsenal }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_shipyard)"
 				add = "country_has_building_type_levels(bt:building_artillery_foundry)"
 				add = "country_has_building_type_levels(bt:building_imperial_arsenal_golden_horn)"
@@ -7470,7 +7476,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_imperial_ethiopian_railways }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_railway)"
 				add = "country_has_building_type_levels(bt:building_ethiopian_railway_dire_dawa_depot)"
 			}
@@ -7478,7 +7484,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_imperial_tobacco }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_tobacco_plantation)"
 				add = "country_has_building_type_levels(bt:building_imperial_tobacco_wills_factory)"
 			}
@@ -7486,7 +7492,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_infosys }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_software_industry)"
 				add = "country_has_building_type_levels(bt:building_infosys_mysore_campus)"
 			}
@@ -7494,7 +7500,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_infrastructure }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_highway)"
 				add = "country_has_building_type_levels(bt:building_airport)"
 				add = "country_has_building_type_levels(bt:building_railway)"
@@ -7505,7 +7511,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_ingen }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_tourism_industry)"
 				add = "country_has_building_type_levels(bt:building_livestock_ranch)"
 				add = "country_has_building_type_levels(bt:building_ingen_biological_preserve)"
@@ -7514,7 +7520,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_ingolstadt_electrical_company }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_power_plant)"
 				add = "country_has_building_type_levels(bt:building_ingolstadt_power_station)"
 			}
@@ -7522,7 +7528,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_intel }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_electronic_components_and_semiconductor_industry)"
 				add = "country_has_building_type_levels(bt:building_intel_ronler_acres)"
 			}
@@ -7530,7 +7536,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_iranian_state_railway }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_railway)"
 				add = "country_has_building_type_levels(bt:building_iranian_state_railway_veresk_station)"
 			}
@@ -7538,7 +7544,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_izhevsk_arms_plant }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_arms_industry)"
 				add = "country_has_building_type_levels(bt:building_munition_plant)"
 				add = "country_has_building_type_levels(bt:building_izhevsk_arms_factory)"
@@ -7547,7 +7553,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_j_p_coats }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_textile_mill)"
 				add = "country_has_building_type_levels(bt:building_coats_ferguslie_mills)"
 			}
@@ -7555,7 +7561,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_jakub_klein }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_logging_camp)"
 				add = "country_has_building_type_levels(bt:building_paper_mill)"
 				add = "country_has_building_type_levels(bt:building_klein_galician_paper_mill)"
@@ -7564,7 +7570,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_jardine_matheson }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_port)"
 				add = "country_has_building_type_levels(bt:building_trade_center)"
 				add = "country_has_building_type_levels(bt:building_jardine_princeps_house)"
@@ -7573,7 +7579,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_jiangnan_weaving_bureaus }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_silk_plantation)"
 				add = "country_has_building_type_levels(bt:building_textile_mill)"
 				add = "country_has_building_type_levels(bt:building_jiangnan_nanjing_brocade_hall)"
@@ -7582,7 +7588,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_jingdezhen }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_glassworks)"
 				add = "country_has_building_type_levels(bt:building_jingdezhen_imperial_kiln)"
 			}
@@ -7590,7 +7596,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_john_brown }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_shipyard)"
 				add = "country_has_building_type_levels(bt:building_steel_mill)"
 				add = "country_has_building_type_levels(bt:building_john_brown_clydebank_yard)"
@@ -7599,7 +7605,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_john_cockerill }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_steel_mill)"
 				add = "country_has_building_type_levels(bt:building_tooling_workshop)"
 				add = "country_has_building_type_levels(bt:building_motor_industry)"
@@ -7609,7 +7615,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_john_holt }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_rubber_plantation)"
 				add = "country_has_building_type_levels(bt:building_logging_camp)"
 				add = "country_has_building_type_levels(bt:building_port)"
@@ -7619,7 +7625,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_john_hughes }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_steel_mill)"
 				add = "country_has_building_type_levels(bt:building_coal_mine)"
 				add = "country_has_building_type_levels(bt:building_iron_mine)"
@@ -7629,7 +7635,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_jsr }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_synthetics_plant_rubber)"
 				add = "country_has_building_type_levels(bt:building_chemical_plant)"
 				add = "country_has_building_type_levels(bt:building_jsr_yokkaichi_complex)"
@@ -7638,7 +7644,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_jsw_steel }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_steel_mill)"
 				add = "country_has_building_type_levels(bt:building_jsw_vijayanagar_works)"
 			}
@@ -7646,7 +7652,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_kablin }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_paper_mill)"
 				add = "country_has_building_type_levels(bt:building_logging_camp)"
 				add = "country_has_building_type_levels(bt:building_kablin_zarate_paper_mill)"
@@ -7655,7 +7661,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_kaiping_mining }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_coal_mine)"
 				add = "country_has_building_type_levels(bt:building_railway)"
 				add = "country_has_building_type_levels(bt:building_kaiping_tangshan_colliery)"
@@ -7664,7 +7670,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_kharitonenko_and_son }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_wheat_farm)"
 				add = "country_has_building_type_levels(bt:building_rye_farm)"
 			}
@@ -7672,7 +7678,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_kinkozan_sobei }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_glassworks)"
 				add = "country_has_building_type_levels(bt:building_kinkozan_kiyomizu_kiln)"
 			}
@@ -7680,7 +7686,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_kirgizian_mining_company }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_coal_mine)"
 				add = "country_has_building_type_levels(bt:building_kirgizian_copper_smelter)"
 			}
@@ -7688,7 +7694,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_klanicko_drustvo }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_food_industry)"
 				add = "country_has_building_type_levels(bt:building_livestock_ranch)"
 				add = "country_has_building_type_levels(bt:building_klanicko_belgrade_slaughterhouse)"
@@ -7697,7 +7703,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_konigliche_porzellan_manufaktur_meissen }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_glassworks)"
 				add = "country_has_building_type_levels(bt:building_meissen_porcelain_manufactory)"
 			}
@@ -7705,7 +7711,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_kouppas }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_motor_industry)"
 				add = "country_has_building_type_levels(bt:building_tooling_workshop)"
 				add = "country_has_building_type_levels(bt:building_kouppas_piraeus_foundry)"
@@ -7714,7 +7720,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_kreenholmi_manufaktuur }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_textile_mill)"
 				add = "country_has_building_type_levels(bt:building_livestock_ranch)"
 			}
@@ -7722,7 +7728,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_krupp }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_arms_industry)"
 				add = "country_has_building_type_levels(bt:building_artillery_foundry)"
 				add = "country_has_building_type_levels(bt:building_steel_mill)"
@@ -7732,7 +7738,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_la_rosada }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_steel_mill)"
 				add = "country_has_building_type_levels(bt:building_arms_industry)"
 				add = "country_has_building_type_levels(bt:building_artillery_foundry)"
@@ -7742,7 +7748,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_lanfang_kongsi }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_gold_mine)"
 				add = "country_has_building_type_levels(bt:building_port)"
 				add = "country_has_building_type_levels(bt:building_lanfang_pontianak_kongsi_house)"
@@ -7751,7 +7757,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_lee_wilson }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_cotton_plantation)"
 				add = "country_has_building_type_levels(bt:building_logging_camp)"
 				add = "country_has_building_type_levels(bt:building_wheat_farm)"
@@ -7761,7 +7767,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_lilpop }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_steel_mill)"
 				add = "country_has_building_type_levels(bt:building_iron_mine)"
 				add = "country_has_building_type_levels(bt:building_tooling_workshop)"
@@ -7771,7 +7777,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_lkab }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_iron_mine)"
 				add = "country_has_building_type_levels(bt:building_lkab_kiruna_mine)"
 			}
@@ -7779,7 +7785,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_lockheed_martin }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_arms_industry)"
 				add = "country_has_building_type_levels(bt:building_artillery_foundry)"
 				add = "country_has_building_type_levels(bt:building_aerospace_industry)"
@@ -7789,7 +7795,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_ludwig_moser_and_sons }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_glassworks)"
 				add = "country_has_building_type_levels(bt:building_moser_karlsbad_glass_works)"
 			}
@@ -7797,7 +7803,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_madura_mills }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_textile_mill)"
 				add = "country_has_building_type_levels(bt:building_madura_mills_madurai_complex)"
 			}
@@ -7805,7 +7811,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_maison_worth }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_textile_mill)"
 				add = "country_has_building_type_levels(bt:building_worth_rue_de_la_paix_atelier)"
 			}
@@ -7813,7 +7819,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_malaxa }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_motor_industry)"
 				add = "country_has_building_type_levels(bt:building_steel_mill)"
 			}
@@ -7821,7 +7827,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_manfred_weiss }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_steel_mill)"
 				add = "country_has_building_type_levels(bt:building_munition_plant)"
 				add = "country_has_building_type_levels(bt:building_automotive_industry)"
@@ -7831,7 +7837,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_mantero_seta }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_silk_plantation)"
 				add = "country_has_building_type_levels(bt:building_textile_mill)"
 				add = "country_has_building_type_levels(bt:building_mantero_como_silk_mill)"
@@ -7840,7 +7846,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_mantetsu }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_railway)"
 				add = "country_has_building_type_levels(bt:building_coal_mine)"
 				add = "country_has_building_type_levels(bt:building_glassworks)"
@@ -7850,7 +7856,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_maple_and_co }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_furniture_manufactory)"
 				add = "country_has_building_type_levels(bt:building_maple_tottenham_court_showroom)"
 			}
@@ -7858,7 +7864,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_maschinenfabrik_oerlikon }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_motor_industry)"
 				add = "country_has_building_type_levels(bt:building_tooling_workshop)"
 				add = "country_has_building_type_levels(bt:building_mfo_oerlikon_works)"
@@ -7867,7 +7873,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_maslosoyuz }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_livestock_ranch)"
 				add = "country_has_building_type_levels(bt:building_food_industry)"
 			}
@@ -7875,7 +7881,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_massey_harris }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_motor_industry)"
 				add = "country_has_building_type_levels(bt:building_tooling_workshop)"
 				add = "country_has_building_type_levels(bt:building_massey_harris_toronto_implement_works)"
@@ -7884,7 +7890,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_mate_gavrilovic }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_food_industry)"
 				add = "country_has_building_type_levels(bt:building_gavrilovic_petrinja_meatworks)"
 			}
@@ -7892,7 +7898,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_mav }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_motor_industry)"
 				add = "country_has_building_type_levels(bt:building_tooling_workshop)"
 				add = "country_has_building_type_levels(bt:building_mav_budapest_locomotive_works)"
@@ -7901,7 +7907,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_megastructure_consortium }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_aerospace_industry)"
 				add = "country_has_building_type_levels(bt:building_advanced_material_fabricator)"
 				add = "country_has_building_type_levels(bt:building_megastructure_consortium_hq)"
@@ -7910,7 +7916,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_michelin }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_rubber_plantation)"
 				add = "country_has_building_type_levels(bt:building_synthetics_plant_rubber)"
 				add = "country_has_building_type_levels(bt:building_michelin_clermont_ferrand)"
@@ -7919,7 +7925,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_microsoft }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_software_industry)"
 				add = "country_has_building_type_levels(bt:building_microsoft_redmond_campus)"
 			}
@@ -7927,7 +7933,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_mines_anzin }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_coal_mine)"
 				add = "country_has_building_type_levels(bt:building_anzin_colliery)"
 			}
@@ -7935,7 +7941,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_misr }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_textile_mill)"
 				add = "country_has_building_type_levels(bt:building_cotton_plantation)"
 				add = "country_has_building_type_levels(bt:building_misr_mahalla_textile_complex)"
@@ -7944,7 +7950,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_mitsubishi }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_shipyard)"
 				add = "country_has_building_type_levels(bt:building_iron_mine)"
 				add = "country_has_building_type_levels(bt:building_paper_mill)"
@@ -7954,7 +7960,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_mitsui }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_textile_mill)"
 				add = "country_has_building_type_levels(bt:building_silk_plantation)"
 				add = "country_has_building_type_levels(bt:building_dye_plantation)"
@@ -7964,7 +7970,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_monsanto }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_chemical_plant)"
 				add = "country_has_building_type_levels(bt:building_maize_farm)"
 				add = "country_has_building_type_levels(bt:building_cotton_plantation)"
@@ -7976,7 +7982,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_moscow_irrigation_company }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_cotton_plantation)"
 				add = "country_has_building_type_levels(bt:building_rice_farm)"
 				add = "country_has_building_type_levels(bt:building_moscow_irrigation_cotton_depot)"
@@ -7985,7 +7991,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_mozambique_company }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_cotton_plantation)"
 				add = "country_has_building_type_levels(bt:building_tea_plantation)"
 				add = "country_has_building_type_levels(bt:building_millet_farm)"
@@ -7995,7 +8001,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_nam_dinh }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_textile_mill)"
 				add = "country_has_building_type_levels(bt:building_nam_dinh_textile_plant)"
 			}
@@ -8003,7 +8009,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_national_iranian_oil }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_oil_rig)"
 				add = "country_has_building_type_levels(bt:building_nioc_masjed_soleyman_field)"
 			}
@@ -8011,7 +8017,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_nederlandse_petroleum }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_oil_rig)"
 				add = "country_has_building_type_levels(bt:building_nederlandse_petroleum_pangkalan_depot)"
 			}
@@ -8019,7 +8025,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_netflix }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_art_academy)"
 				add = "country_has_building_type_levels(bt:building_network_infrastructure)"
 				add = "country_has_building_type_levels(bt:building_netflix_animation_studios)"
@@ -8028,7 +8034,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_neurovault }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_software_industry)"
 				add = "country_has_building_type_levels(bt:building_electronic_components_and_semiconductor_industry)"
 				add = "country_has_building_type_levels(bt:building_mind_upload_nexus)"
@@ -8038,7 +8044,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_nhm }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_coffee_plantation)"
 				add = "country_has_building_type_levels(bt:building_sugar_plantation)"
 				add = "country_has_building_type_levels(bt:building_dye_plantation)"
@@ -8048,7 +8054,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_nicolas_portalis }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_silk_plantation)"
 				add = "country_has_building_type_levels(bt:building_portalis_lyon_silk_house)"
 			}
@@ -8056,7 +8062,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_nintendo }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_art_academy)"
 				add = "country_has_building_type_levels(bt:building_electrics_industry_appliances)"
 				add = "country_has_building_type_levels(bt:building_software_industry)"
@@ -8066,7 +8072,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_noda_shoyu }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_food_industry)"
 				add = "country_has_building_type_levels(bt:building_noda_shoyu_goyogura)"
 			}
@@ -8074,7 +8080,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_nokia }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_paper_mill)"
 				add = "country_has_building_type_levels(bt:building_logging_camp)"
 				add = "country_has_building_type_levels(bt:building_power_plant)"
@@ -8085,7 +8091,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_norsk_hydro }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_chemical_plant)"
 				add = "country_has_building_type_levels(bt:building_power_plant)"
 				add = "country_has_building_type_levels(bt:building_norsk_hydro_rjukan_plant)"
@@ -8094,7 +8100,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_novo_nordisk }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_synthetics_plant_opium)"
 				add = "country_has_building_type_levels(bt:building_synthetics_plant_biomass)"
 				add = "country_has_building_type_levels(bt:building_synthetics_plant_sugar)"
@@ -8104,7 +8110,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_nvidia }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_electronic_components_and_semiconductor_industry)"
 				add = "country_has_building_type_levels(bt:building_software_industry)"
 				add = "country_has_building_type_levels(bt:building_nvidia_endeavor_campus)"
@@ -8113,7 +8119,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_oesterreichisch_alpine_montangesellschaft }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_steel_mill)"
 				add = "country_has_building_type_levels(bt:building_iron_mine)"
 				add = "country_has_building_type_levels(bt:building_alpine_donawitz_steelworks)"
@@ -8122,7 +8128,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_oevg }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_arms_industry)"
 				add = "country_has_building_type_levels(bt:building_artillery_foundry)"
 				add = "country_has_building_type_levels(bt:building_oevg_steyr_arms_works)"
@@ -8131,7 +8137,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_office_cherifien_des_phosphates }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_sulfur_mine)"
 				add = "country_has_building_type_levels(bt:building_chemical_plant)"
 				add = "country_has_building_type_levels(bt:building_ocp_khouribga_mine)"
@@ -8140,7 +8146,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_ong_lung_sheng_tea_company }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_tea_plantation)"
 				add = "country_has_building_type_levels(bt:building_ong_lung_sheng_tea_warehouse)"
 			}
@@ -8148,7 +8154,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_openai }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_software_industry)"
 				add = "country_has_building_type_levels(bt:building_openai_research_lab)"
 			}
@@ -8156,7 +8162,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_opium_export_monopoly }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_opium_plantation)"
 				add = "country_has_building_type_levels(bt:building_opium_ghazipur_factory)"
 			}
@@ -8164,7 +8170,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_oracle }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_software_industry)"
 				add = "country_has_building_type_levels(bt:building_network_infrastructure)"
 				add = "country_has_building_type_levels(bt:building_oracle_cloud_data_center)"
@@ -8173,7 +8179,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_orient_express }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_railway)"
 				add = "country_has_building_type_levels(bt:building_orient_express_sirkeci_terminal)"
 			}
@@ -8181,7 +8187,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_oriental_consolidated_mining }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_gold_mine)"
 				add = "country_has_building_type_levels(bt:building_logging_camp)"
 				add = "country_has_building_type_levels(bt:building_ocmc_unsan_gold_mines)"
@@ -8190,7 +8196,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_oriental_development_company }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_rice_farm)"
 				add = "country_has_building_type_levels(bt:building_millet_farm)"
 				add = "country_has_building_type_levels(bt:building_wheat_farm)"
@@ -8200,7 +8206,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_ottoman_tobacco_regie }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_tobacco_plantation)"
 				add = "country_has_building_type_levels(bt:building_tobacco_regie_cibali_factory)"
 			}
@@ -8208,7 +8214,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_panama_company }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_trade_center)"
 				add = "country_has_building_type_levels(bt:building_port)"
 				add = "country_has_building_type_levels(bt:building_panama_company_culebra_cut)"
@@ -8217,7 +8223,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_paradox }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_art_academy)"
 				add = "country_has_building_type_levels(bt:building_electrics_industry)"
 				add = "country_has_building_type_levels(bt:building_paradox_kvarnholmen_studio)"
@@ -8226,7 +8232,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_pedro_domecq }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_vineyard)"
 				add = "country_has_building_type_levels(bt:building_food_industry)"
 				add = "country_has_building_type_levels(bt:building_pedro_domecq_jerez_bodega)"
@@ -8235,7 +8241,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_pernambuco_textiles }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_textile_mill)"
 				add = "country_has_building_type_levels(bt:building_pernambuco_recife_cotton_mill)"
 			}
@@ -8243,7 +8249,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_perskhlopok }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_cotton_plantation)"
 				add = "country_has_building_type_levels(bt:building_perskhlopok_cotton_combines)"
 			}
@@ -8251,7 +8257,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_persshelk }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_silk_plantation)"
 				add = "country_has_building_type_levels(bt:building_persshelk_silk_reeling_house)"
 			}
@@ -8259,7 +8265,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_peruvian_amazon }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_rubber_plantation)"
 				add = "country_has_building_type_levels(bt:building_peruvian_amazon_iquitos_depot)"
 			}
@@ -8267,7 +8273,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_petrobras }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_oil_rig)"
 				add = "country_has_building_type_levels(bt:building_petrobras_cenpes_center)"
 			}
@@ -8275,7 +8281,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_pfizer }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_chemical_plant)"
 				add = "country_has_building_type_levels(bt:building_synthetics_plant_opium)"
 				add = "country_has_building_type_levels(bt:building_pfizer_rd_campus)"
@@ -8284,7 +8290,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_philips }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_electrics_industry)"
 				add = "country_has_building_type_levels(bt:building_electrics_industry_radio)"
 				add = "country_has_building_type_levels(bt:building_electrics_industry_appliances)"
@@ -8294,7 +8300,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_pirelli }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_rubber_plantation)"
 				add = "country_has_building_type_levels(bt:building_synthetics_plant_rubber)"
 				add = "country_has_building_type_levels(bt:building_pirelli_bicocca_plant)"
@@ -8303,14 +8309,14 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_poznanski_cotton_products }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_textile_mill)"
 			}
 		}
 		else_if = {
 			limit = { is_company_type = company_type:company_prussian_state_railways }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_railway)"
 				add = "country_has_building_type_levels(bt:building_prussian_railway_directorate)"
 			}
@@ -8318,7 +8324,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_putilov_company }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_motor_industry)"
 				add = "country_has_building_type_levels(bt:building_artillery_foundry)"
 				add = "country_has_building_type_levels(bt:building_shipyard)"
@@ -8328,7 +8334,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_ralli_brothers }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_rice_farm)"
 				add = "country_has_building_type_levels(bt:building_wheat_farm)"
 				add = "country_has_building_type_levels(bt:building_ralli_odessa_grain_elevator)"
@@ -8337,7 +8343,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_ramirez }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_food_industry)"
 				add = "country_has_building_type_levels(bt:building_fishing_wharf)"
 				add = "country_has_building_type_levels(bt:building_ramirez_vila_real_cannery)"
@@ -8346,7 +8352,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_rejoovenesense }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_synthetics_plant_opium)"
 				add = "country_has_building_type_levels(bt:building_synthetics_plant_biomass)"
 				add = "country_has_building_type_levels(bt:building_rejoovenesense_compound)"
@@ -8355,7 +8361,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_rekal }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_software_industry)"
 				add = "country_has_building_type_levels(bt:building_mind_upload_nexus)"
 				add = "country_has_building_type_levels(bt:building_network_infrastructure)"
@@ -8365,7 +8371,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_reliance }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_oil_rig)"
 				add = "country_has_building_type_levels(bt:building_chemical_plant)"
 				add = "country_has_building_type_levels(bt:building_network_infrastructure)"
@@ -8375,7 +8381,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_renault }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_automotive_industry)"
 				add = "country_has_building_type_levels(bt:building_motor_industry)"
 				add = "country_has_building_type_levels(bt:building_renault_billancourt_plant)"
@@ -8384,7 +8390,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_resita_works }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_iron_mine)"
 				add = "country_has_building_type_levels(bt:building_tooling_workshop)"
 				add = "country_has_building_type_levels(bt:building_steel_mill)"
@@ -8393,7 +8399,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_rheinmetall }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_artillery_foundry)"
 				add = "country_has_building_type_levels(bt:building_munition_plant)"
 				add = "country_has_building_type_levels(bt:building_explosives_factory)"
@@ -8403,7 +8409,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_ricordi }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_art_academy)"
 				add = "country_has_building_type_levels(bt:building_ricordi_galleria_vittorio_emanuele)"
 			}
@@ -8411,7 +8417,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_roche }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_chemical_plant)"
 				add = "country_has_building_type_levels(bt:building_synthetics_plant_opium)"
 				add = "country_has_building_type_levels(bt:building_roche_tower)"
@@ -8420,7 +8426,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_rodriguez_arguelles_y_cia }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_tobacco_plantation)"
 				add = "country_has_building_type_levels(bt:building_rodriguez_arguelles_havana_tobacco_house)"
 			}
@@ -8428,7 +8434,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_rolls_royce }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_automotive_industry)"
 				add = "country_has_building_type_levels(bt:building_motor_industry)"
 				add = "country_has_building_type_levels(bt:building_aerospace_industry)"
@@ -8438,7 +8444,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_romanian_star }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_oil_rig)"
 				add = "country_has_building_type_levels(bt:building_romanian_star_ploiesti_refinery)"
 			}
@@ -8446,7 +8452,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_rosatom }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_nuclear_plant)"
 				add = "country_has_building_type_levels(bt:building_power_plant)"
 				add = "country_has_building_type_levels(bt:building_advanced_material_fabricator)"
@@ -8456,7 +8462,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_roscosmos }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_aerospace_industry)"
 				add = "country_has_building_type_levels(bt:building_roscosmos_vostochny_cosmodrome)"
 			}
@@ -8464,7 +8470,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_rosen_association }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_synthetics_plant_meat)"
 				add = "country_has_building_type_levels(bt:building_synthetics_plant_biomass)"
 				add = "country_has_building_type_levels(bt:building_robotics_industry)"
@@ -8475,7 +8481,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_rossi }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_arms_industry)"
 				add = "country_has_building_type_levels(bt:building_munition_plant)"
 				add = "country_has_building_type_levels(bt:building_rossi_sao_leopoldo_arms_factory)"
@@ -8484,7 +8490,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_russian_american_company }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_logging_camp)"
 				add = "country_has_building_type_levels(bt:building_whaling_station)"
 				add = "country_has_building_type_levels(bt:building_port)"
@@ -8494,14 +8500,14 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_russo-baltic_wagon_factory }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_automotive_industry)"
 			}
 		}
 		else_if = {
 			limit = { is_company_type = company_type:company_saint_etienne }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_arms_industry)"
 				add = "country_has_building_type_levels(bt:building_artillery_foundry)"
 				add = "country_has_building_type_levels(bt:building_munition_plant)"
@@ -8511,7 +8517,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_samsung }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_electrics_industry_appliances)"
 				add = "country_has_building_type_levels(bt:building_electrics_industry_radio)"
 				add = "country_has_building_type_levels(bt:building_shipyard)"
@@ -8521,7 +8527,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_san_miguel }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_food_industry)"
 				add = "country_has_building_type_levels(bt:building_san_miguel_manila_brewery)"
 			}
@@ -8529,7 +8535,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_sao_paulo_railway }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_railway)"
 				add = "country_has_building_type_levels(bt:building_sao_paulo_railway_paranapiacaba_workshop)"
 			}
@@ -8537,7 +8543,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_sap }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_software_industry)"
 				add = "country_has_building_type_levels(bt:building_railway)"
 				add = "country_has_building_type_levels(bt:building_sap_headquarters)"
@@ -8546,7 +8552,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_saudi_aramco }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_oil_rig)"
 				add = "country_has_building_type_levels(bt:building_saudi_aramco_abqaiq_plant)"
 			}
@@ -8554,7 +8560,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_savva_morozov }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_textile_mill)"
 				add = "country_has_building_type_levels(bt:building_morozov_orekhovo_zuevo_mills)"
 			}
@@ -8562,7 +8568,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_schichau }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_motor_industry)"
 				add = "country_has_building_type_levels(bt:building_shipyard)"
 				add = "country_has_building_type_levels(bt:building_schichau_elbing_shipyard)"
@@ -8571,7 +8577,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_schneider_creusot }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_steel_mill)"
 				add = "country_has_building_type_levels(bt:building_artillery_foundry)"
 				add = "country_has_building_type_levels(bt:building_motor_industry)"
@@ -8581,7 +8587,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_secn }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_shipyard)"
 				add = "country_has_building_type_levels(bt:building_steel_mill)"
 				add = "country_has_building_type_levels(bt:building_secn_ferrol_shipyard)"
@@ -8590,7 +8596,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_shell }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_oil_rig)"
 				add = "country_has_building_type_levels(bt:building_chemical_plant)"
 				add = "country_has_building_type_levels(bt:building_synthetics_plant_rubber)"
@@ -8600,7 +8606,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_sherkat_shemali }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_cotton_plantation)"
 				add = "country_has_building_type_levels(bt:building_sherkat_shemali_cotton_gin)"
 			}
@@ -8608,7 +8614,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_sherkate_eslamiya }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_textile_mill)"
 				add = "country_has_building_type_levels(bt:building_sherkate_eslamiya_isfahan_mill)"
 			}
@@ -8616,7 +8622,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_shopify }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_software_industry)"
 				add = "country_has_building_type_levels(bt:building_network_infrastructure)"
 				add = "country_has_building_type_levels(bt:building_highway)"
@@ -8626,7 +8632,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_siam_electrical_company_limited }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_power_plant)"
 				add = "country_has_building_type_levels(bt:building_siam_electric_wat_liab_station)"
 			}
@@ -8634,7 +8640,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_sibur }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_chemical_plant)"
 				add = "country_has_building_type_levels(bt:building_synthetics_plant_rubber)"
 				add = "country_has_building_type_levels(bt:building_oil_rig)"
@@ -8644,7 +8650,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_siemens_and_halske }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_electrics_industry)"
 				add = "country_has_building_type_levels(bt:building_electrics_industry_appliances)"
 				add = "country_has_building_type_levels(bt:building_siemens_erlangen_campus)"
@@ -8653,7 +8659,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_skoda }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_steel_mill)"
 				add = "country_has_building_type_levels(bt:building_motor_industry)"
 				add = "country_has_building_type_levels(bt:building_artillery_foundry)"
@@ -8663,7 +8669,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_societe_francaise_charbonnages_du_tonkin }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_coal_mine)"
 				add = "country_has_building_type_levels(bt:building_logging_camp)"
 				add = "country_has_building_type_levels(bt:building_sfct_hon_gai_collieries)"
@@ -8672,7 +8678,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_societe_mokta_el_hadid }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_iron_mine)"
 				add = "country_has_building_type_levels(bt:building_sulfur_mine)"
 				add = "country_has_building_type_levels(bt:building_mokta_el_hadid_beni_saf_mine)"
@@ -8681,7 +8687,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_softbank }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_network_infrastructure)"
 				add = "country_has_building_type_levels(bt:building_softbank_vision_fund_hq)"
 			}
@@ -8689,7 +8695,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_sony }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_electrics_industry_appliances)"
 				add = "country_has_building_type_levels(bt:building_electronic_components_and_semiconductor_industry)"
 				add = "country_has_building_type_levels(bt:building_art_academy)"
@@ -8699,7 +8705,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_spacex }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_aerospace_industry)"
 				add = "country_has_building_type_levels(bt:building_space_mine)"
 				add = "country_has_building_type_levels(bt:building_spacex_starbase)"
@@ -8708,7 +8714,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_stabilimento_tecnico_di_fiume }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_shipyard)"
 				add = "country_has_building_type_levels(bt:building_explosives_factory)"
 				add = "country_has_building_type_levels(bt:building_stf_fiume_torpedo_works)"
@@ -8717,7 +8723,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_standard_oil }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_oil_rig)"
 				add = "country_has_building_type_levels(bt:building_railway)"
 				add = "country_has_building_type_levels(bt:building_standard_oil_refinery)"
@@ -8726,7 +8732,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_steel_brothers }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_oil_rig)"
 				add = "country_has_building_type_levels(bt:building_rice_farm)"
 				add = "country_has_building_type_levels(bt:building_steel_brothers_syriam_depot)"
@@ -8735,7 +8741,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_stt }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_shipyard)"
 				add = "country_has_building_type_levels(bt:building_artillery_foundry)"
 				add = "country_has_building_type_levels(bt:building_stt_haskoy_shipyard)"
@@ -8744,7 +8750,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_sudamericana_de_vapores }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_shipyard)"
 				add = "country_has_building_type_levels(bt:building_sudamericana_valparaiso_pier)"
 			}
@@ -8752,7 +8758,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_suez_company }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_trade_center)"
 				add = "country_has_building_type_levels(bt:building_port)"
 				add = "country_has_building_type_levels(bt:building_suez_company_ismailia_hq)"
@@ -8761,7 +8767,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_sumitomo }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_copper_mine)"
 				add = "country_has_building_type_levels(bt:building_steel_mill)"
 				add = "country_has_building_type_levels(bt:building_chemical_plant)"
@@ -8771,7 +8777,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_sunhwaguk }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_tobacco_plantation)"
 				add = "country_has_building_type_levels(bt:building_rice_farm)"
 				add = "country_has_building_type_levels(bt:building_sunhwaguk_seoul_tobacco_factory)"
@@ -8780,7 +8786,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_tashkent_railroad }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_railway)"
 				add = "country_has_building_type_levels(bt:building_tashkent_railroad_workshops)"
 			}
@@ -8788,7 +8794,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_tata }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_textile_mill)"
 				add = "country_has_building_type_levels(bt:building_steel_mill)"
 				add = "country_has_building_type_levels(bt:building_tata_jamshedpur_works)"
@@ -8797,7 +8803,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_tencent }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_software_industry)"
 				add = "country_has_building_type_levels(bt:building_art_academy)"
 				add = "country_has_building_type_levels(bt:building_network_infrastructure)"
@@ -8807,7 +8813,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_tessier_ashpool }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_software_industry)"
 				add = "country_has_building_type_levels(bt:building_network_infrastructure)"
 				add = "country_has_building_type_levels(bt:building_mind_upload_nexus)"
@@ -8817,7 +8823,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_thyssen }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_steel_mill)"
 				add = "country_has_building_type_levels(bt:building_iron_mine)"
 				add = "country_has_building_type_levels(bt:building_thyssen_steelworks)"
@@ -8826,7 +8832,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_tokyo_electric_light_company }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_power_plant)"
 				add = "country_has_building_type_levels(bt:building_tokyo_electric_asakusa_station)"
 			}
@@ -8834,7 +8840,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_toyota }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_automotive_industry)"
 				add = "country_has_building_type_levels(bt:building_robotics_industry)"
 				add = "country_has_building_type_levels(bt:building_toyota_kaikan_plant)"
@@ -8843,7 +8849,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_trubia }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_arms_industry)"
 				add = "country_has_building_type_levels(bt:building_artillery_foundry)"
 				add = "country_has_building_type_levels(bt:building_trubia_cannon_foundry)"
@@ -8852,7 +8858,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_tsmc }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_electronic_components_and_semiconductor_industry)"
 				add = "country_has_building_type_levels(bt:building_advanced_material_fabricator)"
 				add = "country_has_building_type_levels(bt:building_tsmc_fab_18)"
@@ -8861,7 +8867,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_turkish_petroleum }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_oil_rig)"
 				add = "country_has_building_type_levels(bt:building_turkish_petroleum_kirkuk_depot)"
 			}
@@ -8869,7 +8875,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_tycho_manufacturing }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_aerospace_industry)"
 				add = "country_has_building_type_levels(bt:building_space_elevator)"
 				add = "country_has_building_type_levels(bt:building_advanced_material_fabricator)"
@@ -8879,7 +8885,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_uniao_fabril }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_chemical_plant)"
 				add = "country_has_building_type_levels(bt:building_wheat_farm)"
 				add = "country_has_building_type_levels(bt:building_tobacco_plantation)"
@@ -8889,7 +8895,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_united_fruit }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_sugar_plantation)"
 				add = "country_has_building_type_levels(bt:building_banana_plantation)"
 				add = "country_has_building_type_levels(bt:building_united_fruit_great_white_fleet_terminal)"
@@ -8898,7 +8904,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_united_tobacco_factories }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_tobacco_plantation)"
 				add = "country_has_building_type_levels(bt:building_united_tobacco_moscow_plant)"
 			}
@@ -8906,7 +8912,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_universal }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_art_academy)"
 				add = "country_has_building_type_levels(bt:building_universal_studios_hollywood)"
 			}
@@ -8914,7 +8920,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_ursus }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_motor_industry)"
 				add = "country_has_building_type_levels(bt:building_ursus_warsaw_tractor_plant)"
 			}
@@ -8922,7 +8928,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_us_steel }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_steel_mill)"
 				add = "country_has_building_type_levels(bt:building_iron_mine)"
 				add = "country_has_building_type_levels(bt:building_coal_mine)"
@@ -8932,7 +8938,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_vale }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_iron_mine)"
 				add = "country_has_building_type_levels(bt:building_nickel_cobalt_mine)"
 				add = "country_has_building_type_levels(bt:building_manganese_mine)"
@@ -8947,7 +8953,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_van_vlissingen_en_dudok_van_heel }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_motor_industry)"
 				add = "country_has_building_type_levels(bt:building_tooling_workshop)"
 				add = "country_has_building_type_levels(bt:building_shipyard)"
@@ -8957,7 +8963,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_verizon }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_network_infrastructure)"
 				add = "country_has_building_type_levels(bt:building_electrics_industry)"
 				add = "country_has_building_type_levels(bt:building_verizon_building)"
@@ -8966,7 +8972,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_vodka_monopoly }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_food_industry)"
 				add = "country_has_building_type_levels(bt:building_vineyard)"
 				add = "country_has_building_type_levels(bt:building_vodka_monopoly_warehouse)"
@@ -8975,7 +8981,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_volkswagen }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_automotive_industry)"
 				add = "country_has_building_type_levels(bt:building_motor_industry)"
 				add = "country_has_building_type_levels(bt:building_highway)"
@@ -8985,7 +8991,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_wadia_shipbuilders }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_shipyard)"
 				add = "country_has_building_type_levels(bt:building_artillery_foundry)"
 				add = "country_has_building_type_levels(bt:building_wadia_bombay_dockyard)"
@@ -8994,7 +9000,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_west_ural_petroleum }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_oil_rig)"
 				add = "country_has_building_type_levels(bt:building_west_ural_oil_depot)"
 			}
@@ -9002,7 +9008,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_white_star_line }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_port)"
 				add = "country_has_building_type_levels(bt:building_white_star_albion_house)"
 			}
@@ -9010,7 +9016,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_william_cramp }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_shipyard)"
 				add = "country_has_building_type_levels(bt:building_motor_industry)"
 				add = "country_has_building_type_levels(bt:building_cramp_philadelphia_shipyard)"
@@ -9019,7 +9025,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_william_sandford }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_steel_mill)"
 				add = "country_has_building_type_levels(bt:building_sandford_newcastle_natal_ironworks)"
 			}
@@ -9027,7 +9033,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_witkowitzer_bergbau_und_huttengewerkschaft }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_coal_mine)"
 				add = "country_has_building_type_levels(bt:building_iron_mine)"
 				add = "country_has_building_type_levels(bt:building_witkowitzer_ostrava_ironworks)"
@@ -9036,7 +9042,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_yasuda }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_sulfur_mine)"
 				add = "country_has_building_type_levels(bt:building_railway)"
 				add = "country_has_building_type_levels(bt:building_port)"
@@ -9046,7 +9052,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_ynchausti_y_compania }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_food_industry)"
 				add = "country_has_building_type_levels(bt:building_port)"
 				add = "country_has_building_type_levels(bt:building_sugar_plantation)"
@@ -9056,7 +9062,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_yoyodyne_propulsion }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_aerospace_industry)"
 				add = "country_has_building_type_levels(bt:building_antimatter_engine)"
 				add = "country_has_building_type_levels(bt:building_yoyodyne_propulsion_hq)"
@@ -9065,7 +9071,7 @@ te_pa_gen_mkt_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_zastava }
 			every_country = {
-				limit = { market = scope:te_pa_home.market }
+				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_arms_industry)"
 				add = "country_has_building_type_levels(bt:building_munition_plant)"
 				add = "country_has_building_type_levels(bt:building_zastava_kragujevac_arsenal)"

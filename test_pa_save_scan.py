@@ -11,6 +11,11 @@ one container the first company's te_pa_row names (id 44, its row on the tab) by
 braces. 27 KB, with no country or state records: the tests that need a country add one built by
 test_save_country_probe.py's helper. The figures asserted below are the save's own, as the reader reads them.
 
+The plain-text reader is pinned on PLAIN_SAVE below, hand-built on 2026-11-29 in the layout of the debug-mode save of
+that night's AI game (1.15.2; 205 MB, /mnt/d/vic3te-data/pa-second-pass/run1/save/run1_1882.v3): the records it
+must read, the ones it must leave out, and the engine's own quirks (a record at column 0, `} {` between entries, a
+zero with no identity, a negative value as its 64-bit two's complement, a brace inside quotes).
+
 The table is pinned on a hand-built extract of 25 firms whose every reading is counted by hand.
 
 Run: .venv/bin/python -m pytest test_pa_save_scan.py -q
@@ -52,6 +57,149 @@ def write_v3(gamestate, date=(1882, 9, 1), name="save.v3"):
     path = Path(_DIR.name) / name
     path.write_bytes(b"SAV01030deadbeef00005ba\n" + buf.getvalue())
     return path
+
+
+def text_var(name, kind="value", identity=None, **extra):
+    """One entry of a plain-text variables block, as the engine writes it."""
+    lines = [f"\t\t\tflag={name}", "\t\t\ttick=0", "\t\t\tdata={", f"\t\t\t\ttype={kind}"]
+    lines += [f"\t\t\t\t{k}={v}" for k, v in extra.items()]
+    if identity is not None:
+        lines.append(f"\t\t\t\tidentity={identity}")
+    return "\n".join(lines + ["\t\t\t}"])
+
+
+def text_vars(*entries, lists=""):
+    """A record's `variables={ }`: its entries joined by the engine's `} {`, then any lists."""
+    body = "\n\t\t} {\n".join(entries)
+    return f"\tvariables={{\n\t\tdata={{ {{\n{body}\n\t\t}} }}\n{lists}\t}}\n"
+
+
+PLAIN_SAVE = (
+    "SAV0100c0103046000007b9\nmeta_data={\n\tgame_date=1882.9.16\n\tname=\"Belgium\"\n}\n"
+    "date=1882.9.16\n"
+    "variables={\n\tdata={ {\n"
+    + "\n\t\t} {\n".join([text_var("te_pa_world_factor", identity=266907),
+                            text_var("headlines_tech_acquired", "technology", key='"ironclad_tech"'),
+                            text_var("te_pa_sc_hq_done", "boolean", 1)])
+    + "\n\t\t} }\n}\n"
+    # a section the reader skips, with a record and a te_pa_ variable of the same shape
+    "pops={\n\tdatabase={\n0={\n" + text_vars(text_var("te_pa_init", identity=100000)) + "}\n\t}\n}\n"
+    "country_manager={\n\tdatabase={\n"
+    "26={\n\tdefinition=\"BEL\"\n\tbudget={\n\t\tweekly={ 1 2 }\n\t}\t\tmoney=5\n"
+    + text_vars(text_var("te_pa_q_in", identity=200000), text_var("te_other", identity=100000)) + "}\n"
+    "27={\n\tdefinition=\"FRA\"\n" + text_vars(text_var("te_other", identity=100000)) + "}\n"
+    "28=none\n"
+    "\t}\n}\n"
+    "states={\n\tdatabase={\n"
+    "476={\n\tcountry=26\n" + text_vars(text_var("te_pa_c1_str", identity=10000000),
+                                        text_var("te_pa_c1_trouble", identity=4000000),
+                                        text_var("te_other", identity=100000))
+    + "\tregion=\"STATE_WALLONIA\"\n}\n"
+    "477={\n\tcountry=27\n" + text_vars(text_var("te_other", identity=100000)) + "\tregion=\"STATE_ILE\"\n}\n"
+    "\t}\n}\n"
+    "companies={\n\tdatabase={\n"
+    "0={\n\tcountry=26\n\tcompany_type=company_john_cockerill\n\tstate_region=STATE_WALLONIA\n"
+    + text_vars(
+        text_var("te_pa_init", identity=100000),
+        text_var("te_pa_goal", identity=500000),
+        text_var("te_pa_funds", identity=954885704),
+        text_var("te_pa_case_left"),  # a zero: no identity
+        text_var("te_pa_posture", identity=2 ** 64 - 100000),  # -1
+        text_var("te_pa_row", "container", 36),
+        text_var("te_pa_exec", "com", 134220787),
+        text_var("te_pa_seat", "state", 476),
+        text_var("te_pa_bet_ig", "ig", 91),
+        text_var("te_pa_side_flag", "flag", flag='"industrialists"'),
+        text_var("te_pa_off", "boolean"),  # false: no identity
+        lists=("\t\tlist={ {\n\t\t\t\tname=\"te_pa_cn_rival_firms\"\n"
+               "\t\t\t\titem={\n\t\t\t\t\ttype=company\n\t\t\t\t\tidentity=34\n\t\t\t\t}\n"
+               "\t\t\t\titem={\n\t\t\t\t\ttype=company\n\t\t\t\t}\n"
+               "\t\t\t\tduration={ 1 0=0 }\n\t\t\t} }\n"))
+    + "\tname=\"a {brace} in quotes\"\n\tprosperity=41.14254\n}\n"
+    "1={\n\tcountry=27\n\tcompany_type=company_dmc\n" + text_vars(text_var("prestige_good_x", "boolean", 1)) + "}\n"
+    "2=none\n"
+    "\t}\n}\n"
+    "script_container_manager={\n\tdatabase={\n"
+    "36={\n" + text_vars(text_var("te_pa_r_firm", "company"), text_var("te_pa_r_goal", identity=500000))
+    + "\tparent={\n\t\ttype=ctry\n\t\tidentity=26\n\t}\n\ttags={ \"te_pa_row\" }\n}\n"
+    "37={\n" + text_vars(text_var("te_hist_i", identity=100000))
+    + "\tparent={\n\t\ttype=ctry\n\t\tidentity=26\n\t}\n\ttags={ \"te_hist\" }\n}\n"
+    "38={\n" + text_vars(text_var("te_pa_l_verb", identity=4400000)) + "\tparent={ type=ctry identity=27 }\n"
+    "\ttags={ \"te_pa_ledger\" }\n}\n"
+    "\t}\n}\n"
+    "ai_regional_objective_manager={\n}\n"
+)
+
+
+def write_plain(text=PLAIN_SAVE, name="plain.v3"):
+    path = Path(_DIR.name) / name
+    path.write_bytes(text.encode("utf-8"))
+    return path
+
+
+class PlainTextTests(unittest.TestCase):
+    """The plain-text reader on PLAIN_SAVE."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.data = pss.load_input(write_plain())
+
+    def test_a_plain_text_save_is_told_from_a_binary_one(self):
+        self.assertTrue(pss.is_text_save(PLAIN_SAVE.encode()[:4096]))
+        self.assertFalse(pss.is_text_save(write_v3(b"").read_bytes()[:4096]))
+        self.assertFalse(pss.is_text_save(b"meta_data={\n}\n"))  # no SAV0 line: not a save's head
+
+    def test_the_date_and_the_globals(self):
+        self.assertEqual(self.data["date"], "1882.9.16")
+        self.assertEqual(self.data["globals"], {"te_pa_world_factor": 2.66907, "te_pa_sc_hq_done": "yes"})
+        self.assertEqual(self.data["warnings"], [])
+
+    def test_a_company_reads_as_its_binary_twin(self):
+        self.assertEqual(sorted(self.data["companies"]), ["0", "1"])
+        first = self.data["companies"]["0"]
+        self.assertEqual((first["type"], first["owner"], first["tag"]), ("company_john_cockerill", 26, "BEL"))
+        v = first["vars"]
+        self.assertEqual((v["te_pa_init"], v["te_pa_goal"], v["te_pa_funds"]), (1.0, 5.0, 9548.85704))
+        self.assertEqual((v["te_pa_case_left"], v["te_pa_posture"]), (0.0, -1.0))
+        self.assertEqual((v["te_pa_row"], v["te_pa_exec"], v["te_pa_seat"], v["te_pa_bet_ig"]),
+                         ("container#36", "character#134220787", "state#476", "interest_group#91"))
+        self.assertEqual((v["te_pa_side_flag"], v["te_pa_off"]), ("flag:industrialists", "no"))
+        self.assertEqual(first["lists"], {"te_pa_cn_rival_firms": ["company#34", "company#0"]})
+        self.assertEqual(self.data["companies"]["1"]["tag"], "FRA")
+
+    def test_containers_countries_and_states_keep_only_the_system_s(self):
+        self.assertEqual(sorted(self.data["containers"]), ["36", "38"])
+        row = self.data["containers"]["36"]
+        self.assertEqual((row["tag"], row["parent"], row["parent_kind"], row["parent_tag"]),
+                         ("te_pa_row", 26, 0x333C, "BEL"))
+        self.assertEqual(row["vars"], {"te_pa_r_firm": "company#0", "te_pa_r_goal": 5.0})
+        self.assertEqual(self.data["containers"]["38"]["parent_tag"], "FRA")  # a parent block on one line
+        self.assertEqual(self.data["countries"], {"BEL": {"id": 26, "tag": "BEL", "vars": {"te_pa_q_in": 2.0},
+                                                          "lists": {}}})
+        self.assertEqual(self.data["states"], {"476": {
+            "id": 476, "region": "STATE_WALLONIA", "owner": 26, "tag": "BEL",
+            "vars": {"te_pa_c1_str": 100.0, "te_pa_c1_trouble": 40.0}, "lists": {}}})
+        self.assertEqual(self.data["n_country_blocks"], 2)
+
+    def test_the_table_reads_it(self):
+        r = dict(pss.readings(self.data, 77877))
+        self.assertEqual((r["Date"], r["World factor (global te_pa_world_factor)"]), ("1882.9.16", "2.67"))
+        self.assertEqual(r["Firms (countries with firms)"], "1 (1)")
+        self.assertEqual(r["§ 9: firms seeking Dominance"], "1 (100%)")
+        self.assertEqual(r["Concessions (at 100)"], "1 (1)")
+        self.assertEqual(r["Ledger lines (patronage 44 / campaign 43)"], "1 (1 / 0)")
+
+    def test_a_save_without_the_databases_warns_and_reads_empty(self):
+        data = pss.load_input(write_plain("SAV0100c0103046000007b9\nmeta_data={\n}\ndate=1836.1.1\n", "bare.v3"))
+        self.assertEqual((data["date"], data["companies"], data["globals"]), ("1836.1.1", {}, {}))
+        self.assertEqual(len(data["warnings"]), 4)
+        self.assertIn("no company database", " ".join(data["warnings"]))
+
+    def test_the_command_takes_one(self):
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            self.assertEqual(pss.main([str(write_plain())]), 0)
+        self.assertRegex(out.getvalue(), r"World factor \(global te_pa_world_factor\) +\| 2\.67")
 
 
 class FixtureReadTests(unittest.TestCase):
@@ -119,6 +267,12 @@ class FixtureReadTests(unittest.TestCase):
         self.assertEqual((data["countries"], data["states"], data["date"]), ({}, {}, "?"))
         self.assertTrue(any("no state database" in w for w in data["warnings"]))
         self.assertEqual(len(pss.firms(data)), 2)
+
+    def test_globals_are_read_only_at_depth_0(self):
+        self.assertEqual(pss.read_globals(self.blob), {})  # the cut's first variables block is a company's
+        head = tscp.variable_block({"te_pa_world_factor": 2.66907, "te_other": 1})
+        path = write_v3(head + self.blob, name="globals.v3")
+        self.assertEqual(pss.load_input(path)["globals"], {"te_pa_world_factor": 2.66907})
 
     def test_a_v3_save_reads_the_same_with_its_countries_and_date(self):
         country = tscp.country(26, "BEL", variables={"te_pa_q_in": 2, "other_var": 1})
@@ -311,13 +465,6 @@ class CommandTests(unittest.TestCase):
     def test_json_takes_one_input(self):
         with contextlib.redirect_stderr(io.StringIO()), self.assertRaises(SystemExit):
             pss.main([str(self.path), str(self.path), "--json", str(Path(_DIR.name) / "x.json")])
-
-    def test_a_plain_text_save_says_so(self):
-        path = Path(_DIR.name) / "plain.v3"
-        path.write_bytes(b"SAV0100\nmeta_data={\n}\n")
-        code, text = self.run_main(path)
-        self.assertEqual(code, 1)
-        self.assertIn("plain-text save", text)
 
     def test_split_label(self):
         self.assertEqual(pss.split_label("run1=/x/autosave.v3"), ("run1", Path("/x/autosave.v3")))

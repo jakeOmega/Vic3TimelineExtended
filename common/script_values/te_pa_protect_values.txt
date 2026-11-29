@@ -209,7 +209,8 @@ te_pa_ld_state_tier = {
 }
 
 # Company scope: the state's reach at the concession in question (scope:te_pa_ld_state, saved by the ladder), or at
-# its most troubled one, as negative points.
+# its most troubled one, as negative points. That state is asked to exist: a state can go between quarters (two
+# states of one region merge under one owner), and its variable then names a null state (10 lines, 2026-11-29).
 te_pa_bd_reach_value = {
 	value = 0
 	owner = { add = navy_size }
@@ -219,7 +220,10 @@ te_pa_bd_reach_value = {
 		scope:te_pa_ld_state = { add = { value = te_pa_ld_state_tier multiply = te_pa_ld_tier_points } }
 	}
 	else_if = {
-		limit = { has_variable = te_pa_cn_worst }
+		limit = {
+			has_variable = te_pa_cn_worst
+			exists = var:te_pa_cn_worst
+		}
 		var:te_pa_cn_worst = { add = { value = te_pa_ld_state_tier multiply = te_pa_ld_tier_points } }
 	}
 	multiply = -1

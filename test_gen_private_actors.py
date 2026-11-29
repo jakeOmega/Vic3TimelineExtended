@@ -374,6 +374,49 @@ class OutputsTest(unittest.TestCase):
         self.assertIn(f"var:te_pa_r_reason_good ?= {plan.good_index('coal')} }}\n\t\tlocalization_key = coal\n", good)
 
 
+class MarketGuardTest(unittest.TestCase):
+    """A country that has lost every state while a war it is in runs on stays in the game with no market and no
+    capital (docs/vanilla/vanilla_known_bugs.md). te_pa_gen_mkt_levels walked every country and compared each one's
+    market, which logged 190 lines in the 2026-11-29 run. Every generated read of a market or a capital is null-safe
+    (`market ?=`), or compares a market only after `exists = market` in the same limit, or reads a saved scope's
+    market only inside a block that asked `<scope> = { exists = market }` first."""
+
+    LINK = re.compile(r"(?<![\w:.])(market|capital|market_capital)\s*(\?=|=)")
+    CHAIN = re.compile(r"((?:scope|var):\w+)\.(market|capital|market_capital)\b")
+
+    def test_every_generated_read_is_guarded(self):
+        reads = 0
+        for rel in (gen.EFFECTS_OUT, gen.TRIGGERS_OUT, gen.VALUES_OUT):
+            text = read(rel)
+            entity, guards = None, set()
+            for n, line in enumerate(text.splitlines(), 1):
+                code = line.split("#", 1)[0]
+                top = re.match(r"^([A-Za-z_][\w$]*) = \{", code)
+                if top:
+                    entity, guards = top.group(1), set()
+                guards |= {m.group(1) for m in re.finditer(r"((?:scope|var):\w+) = \{ exists = market \}", code)}
+                where = f"{rel}:{n} ({entity})"
+                for m in self.LINK.finditer(code):
+                    reads += 1
+                    if m.group(2) == "?=":
+                        continue
+                    self.assertNotIn("{", code[m.end():m.end() + 3], f"{where}: a scope change on {m.group(1)}, not ?=")
+                    self.assertIn(f"exists = {m.group(1)}", code[:m.start()],
+                                  f"{where}: {m.group(1)} compared with no exists = {m.group(1)} before it")
+                for m in self.CHAIN.finditer(code):
+                    reads += 1
+                    self.assertIn(m.group(1), guards, f"{where}: {m.group(0)} read with no {m.group(1)} = "
+                                                      "{ exists = market } before it in the block")
+        self.assertGreater(reads, 400)  # the walk's 326 comparisons and their chains, the prices, the readers
+
+    def test_the_walk_asks_each_country_for_a_market(self):
+        mkt = block(read(gen.VALUES_OUT), "te_pa_gen_mkt_levels")
+        walks = re.findall(r"every_country = \{\s*limit = \{ ([^}]*) \}", mkt)
+        self.assertTrue(walks)
+        self.assertEqual(set(walks), {"exists = market market = scope:te_pa_home.market"})
+        self.assertIn("limit = { exists = scope:te_pa_home scope:te_pa_home = { exists = market } }", mkt)
+
+
 class VersionTest(unittest.TestCase):
     """Review A's 4: the version of the numbered lists, which saves compare to re-derive or lapse an old number."""
 

@@ -112,6 +112,30 @@ te_pa_sc_tariff_gap = {
 		if = { limit = { global_var:te_pa_sc_tariff_later < global_var:te_pa_sc_tariff_want } multiply = -1 }
 	}
 }
+# How far the month's reading falls short of the level wanted the way the firm asked (te_pa_sc_tariff_ask: 2 a higher
+# tariff, 3 a lower one): 0 at the level or beyond it that way, as the pledge counts it kept (te_pa_pt_tariff_met);
+# the gap either way for any other ask.
+te_pa_sc_tariff_short = {
+	value = te_pa_sc_tariff_gap
+	if = {
+		limit = {
+			has_global_variable = te_pa_sc_tariff_ask
+			has_global_variable = te_pa_sc_tariff_later
+			has_global_variable = te_pa_sc_tariff_want
+			OR = {
+				AND = {
+					global_var:te_pa_sc_tariff_ask ?= 2
+					global_var:te_pa_sc_tariff_later >= global_var:te_pa_sc_tariff_want
+				}
+				AND = {
+					global_var:te_pa_sc_tariff_ask ?= 3
+					global_var:te_pa_sc_tariff_later <= global_var:te_pa_sc_tariff_want
+				}
+			}
+		}
+		value = 0
+	}
+}
 
 # momentum_from_pulse (Task 5a, probe 9): the least momentum the check reads, half the amount, and the rise read at once.
 te_pa_sc_mom_min = 0.005
