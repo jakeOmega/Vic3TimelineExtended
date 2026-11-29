@@ -107,3 +107,84 @@ te_hc_pop_status_allowed = {
 te_hc_speaks_host = {
 	culture = { shares_language_trait_with_culture = scope:te_hc_host }
 }
+
+# ---- The bridges (owner, 2026-11-29) ----
+# Vanilla's ten heritage groups cut through peoples who have long lived on the
+# same land: Greeks and Turks, Hazaras and Tajiks, Han and Manchu. Across an
+# OPEN PAIR of groups, a culture that shares a homeland state the country holds
+# with one of its primary cultures is BRIDGED: its pops join the host at the
+# full rate with no Bodily Autonomy law and take no language step
+# (te_hc_convert_pop). The pairs left closed are those whose shared homelands
+# come from settlement or slavery, which the wall and the hybrids are for:
+# European with Indigenous American, African, Indigenous Oceanic and North Asian
+# (Siberia), African with Indigenous American, East Asian with Indigenous
+# Oceanic (Formosa). No other pair of groups shares a homeland state in the
+# base game, so no further line here would do anything.
+
+# Culture scope. This culture and scope:$OTHER$ stand on the two sides of the
+# line between heritage groups $A$ and $B$.
+te_hc_bridge_pair = {
+	OR = {
+		AND = {
+			has_discrimination_trait_group = heritage_group_$A$
+			scope:$OTHER$ = { has_discrimination_trait_group = heritage_group_$B$ }
+		}
+		AND = {
+			has_discrimination_trait_group = heritage_group_$B$
+			scope:$OTHER$ = { has_discrimination_trait_group = heritage_group_$A$ }
+		}
+	}
+}
+
+# Culture scope. This culture and scope:$OTHER$ are of an open pair of heritage
+# groups. Opening or closing a bridge is one line here
+# (test_assimilation_cultures_bridges.py pins the list).
+te_hc_open_pair = {
+	OR = {
+		te_hc_bridge_pair = { A = european B = middle_eastern OTHER = $OTHER$ }
+		te_hc_bridge_pair = { A = middle_eastern B = central_asian OTHER = $OTHER$ }
+		te_hc_bridge_pair = { A = african B = middle_eastern OTHER = $OTHER$ }
+		te_hc_bridge_pair = { A = east_asian B = north_asian OTHER = $OTHER$ }
+		te_hc_bridge_pair = { A = east_asian B = southeast_asian OTHER = $OTHER$ }
+		te_hc_bridge_pair = { A = east_asian B = south_asian OTHER = $OTHER$ }
+		te_hc_bridge_pair = { A = south_asian B = southeast_asian OTHER = $OTHER$ }
+		te_hc_bridge_pair = { A = middle_eastern B = south_asian OTHER = $OTHER$ }
+		te_hc_bridge_pair = { A = central_asian B = north_asian OTHER = $OTHER$ }
+	}
+}
+
+# Culture scope; reads scope:te_hc_owner. The culture is bridged in this
+# country: across an open pair from one of its primary cultures, with a state
+# the country holds that is a homeland of both. The pair is tested first, so
+# the walk of the country's states runs only for a culture that could pass. The
+# primary culture need not have people: one that merged away keeps its
+# homelands, and the pop joins the state's host either way.
+te_hc_culture_bridged = {
+	save_temporary_scope_as = te_hc_bridge_from
+	scope:te_hc_owner = {
+		any_primary_culture = {
+			save_temporary_scope_as = te_hc_bridge_to
+			scope:te_hc_bridge_from = { te_hc_open_pair = { OTHER = te_hc_bridge_to } }
+			scope:te_hc_owner = {
+				any_scope_state = {
+					save_temporary_scope_as = te_hc_shared_state
+					state_region = { is_homeland = scope:te_hc_bridge_from }
+					scope:te_hc_bridge_to = { has_homeland = scope:te_hc_shared_state }
+				}
+			}
+		}
+	}
+}
+
+# Pop scope; reads scope:te_hc_owner. The pop's culture is on the owner's list
+# of bridged cultures (te_hc_find_bridged), and the pop is not a slave: a slave
+# never joins the host. Called only where te_hc_has_bridged is 1, so the list
+# exists; the has_variable_list guard is for a caller that forgets.
+te_hc_pop_bridged = {
+	NOT = { is_pop_type = slaves }
+	culture = { save_temporary_scope_as = te_hc_bridge_from }
+	scope:te_hc_owner = {
+		has_variable_list = te_hc_bridged
+		is_target_in_variable_list = { name = te_hc_bridged target = scope:te_hc_bridge_from }
+	}
+}

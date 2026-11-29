@@ -318,8 +318,8 @@ Across Heritages game rule decides what it becomes:
 | Setting | A pop whose heritage group none of your primary cultures shares |
 |---|---|
 | Unrestricted (the default) | Joins your majority culture, as in the base game. |
-| Hybrid Cultures | Takes up your majority's language and keeps its heritage, in a hybrid culture such as Anglophone African. It joins your majority culture only under a Bodily Autonomy law that allows it. |
-| None | Stays as it is until a Bodily Autonomy law allows it to join your majority culture. No hybrid cultures form. |
+| Hybrid Cultures | Takes up your majority's language and keeps its heritage, in a hybrid culture such as Anglophone African. It joins your majority culture only under a Bodily Autonomy law that allows it, unless its people are neighbors of yours (below). |
+| None | Stays as it is until a Bodily Autonomy law allows it to join your majority culture, unless its people are neighbors of yours (below). No hybrid cultures form. |
 
 Your majority culture is worked out state by state: the primary culture of
 yours with the most people in the state, or your capital's where none of your
@@ -366,9 +366,26 @@ pop keeps its heritage group for most of a game. Slaves never join a culture of
 another heritage group; under Hybrid Cultures they take up the language and go
 no further.
 
+Neighbors need no law. The base game's heritage groups divide peoples who have
+long shared the same land, such as Greeks and Turks, so under Hybrid Cultures
+and None a pop joins your majority culture at the full yearly rate, with no
+hybrid step, when two things hold. Its heritage group and a primary culture's
+are one of nine neighboring pairs: European and Middle Eastern, African and
+Middle Eastern, Middle Eastern and Central Asian, Middle Eastern and South
+Asian, East Asian and North Asian, East Asian and Southeast Asian, East Asian
+and South Asian, South Asian and Southeast Asian, or Central Asian and North
+Asian. And you hold a state that is a homeland of both its culture and that
+primary culture. A Turkey that holds Aydin makes Turks of the Greeks in Ankara,
+and a Greece that holds Macedonia or Crete makes Greeks of the Turks in Athens,
+while a Greece with no state that is also a Turkish homeland still makes
+Greek-speaking hybrids of them. In the same way a China that holds Shengjing
+assimilates its Manchus. Pairs that meet through settlement or slavery, such
+as Europeans with the peoples of the Americas, Africa and Siberia, stay
+apart. Slaves don't cross this way either.
+
 Ancestral Citizenship closes the way while it is in force: under any setting
 and whatever your Bodily Autonomy law, no pop joins a culture of another
-heritage group. Under Hybrid Cultures pops still take up the language. Under
+heritage group, a neighbor's included. Under Hybrid Cultures pops still take up the language. Under
 Unrestricted, a country with Ancestral Citizenship assimilates only within its
 heritage group, which the base game doesn't do.
 
