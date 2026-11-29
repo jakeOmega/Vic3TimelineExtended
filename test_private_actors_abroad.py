@@ -528,7 +528,8 @@ class AbroadSectionTest(unittest.TestCase):
         self.assertIn("GetPlayer.MakeScope", button)
 
     def test_a_bribes_author_shows_nowhere(self):
-        row = block(text(EFFECTS), "te_pa_ab_row_make")
+        # the row's maker and its fields (te_pa_ab_row_fill, the state card's concession lines' too)
+        row = block(text(EFFECTS), "te_pa_ab_row_make") + block(text(EFFECTS), "te_pa_ab_row_fill")
         self.assertNotIn("bribe", row)
         loc = text("localization/english/te_miscellaneous_l_english.yml")
         self.assertIn("author unknown", re.search(r' te_pa_ab_bribes:0 "(.*)"', loc).group(1))
@@ -629,7 +630,8 @@ class ReviewDTest(unittest.TestCase):
         self.assertIn("te_pa.120.d_quiet", block(text(EVENTS), "te_pa.120"))
 
     def test_the_hosts_rows_name_neither_firm_nor_home(self):
-        row = block(self.fx, "te_pa_ab_row_make")
+        self.assertIn("te_pa_ab_row_fill = { N = $N$ }", block(self.fx, "te_pa_ab_row_make"))
+        row = block(self.fx, "te_pa_ab_row_fill")
         self.assertIn("te_pa_cn_is_quiet = { N = $N$ }", row)
         self.assertIn("name = te_pa_ab_quiet value = 1", row)
         for key in ("te_pa_ab_here_row", "te_pa_ab_row_tt"):
@@ -667,7 +669,7 @@ class ReviewDTest(unittest.TestCase):
         for part in ("var:te_pa_c$N$_str > 0", "var:te_pa_c$N$_home ?= scope:te_pa_ab_row_home_t",
                      "var:te_pa_c$N$_type >= scope:te_pa_ab_row.var:te_pa_ab_type"):
             self.assertIn(part, is_row)
-        self.assertIn("FROM = type TO = te_pa_ab_type", block(self.fx, "te_pa_ab_row_make"))
+        self.assertIn("FROM = type TO = te_pa_ab_type", block(self.fx, "te_pa_ab_row_fill"))
 
     # Ruling 7: an expulsion when the state changes hands.
     def test_an_expulsion_ends_with_the_hosts_hold_on_the_state(self):

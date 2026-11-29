@@ -842,6 +842,23 @@ te_pa_pt_count_against = {
 	}
 }
 
+# Country scope, a petition for a law or a tariff under way (te_pa_move_firm set; te_pa_pol_pt_n_other's guard): the
+# same count against the move's firm, for a tooltip that has no scope:te_pa_mv_firm (the second pass's Task W1).
+te_pa_pt_count_against_live = {
+	value = 0
+	if = {
+		limit = { has_variable = te_pa_move_firm }
+		every_company = {
+			limit = {
+				has_variable = te_pa_init
+				NOT = { this = owner.var:te_pa_move_firm }
+				te_pa_pt_stance_value < 0
+			}
+			add = 1
+		}
+	}
+}
+
 # Company scope. A refusal: the petitioner's Connections, and each firm's on the other side.
 te_pa_conn_after_pt_refuse = {
 	value = te_pa_v_conn
@@ -1069,7 +1086,23 @@ te_pa_ai_why_law = {
 te_pa_pol_has_pt = { value = 0 if = { limit = { has_variable = te_pa_pt_firm } value = 1 } }
 # 1 while the record is a petition for relief (Task 8, kind 4), whose sides no firm spends on and no AI weighs.
 te_pa_pol_pt_relief = { value = 0 if = { limit = { var:te_pa_pt_kind ?= 4 } value = 1 } }
-te_pa_pol_pt_n_other = { value = 0 if = { limit = { has_variable = te_pa_pt_n_other } value = var:te_pa_pt_n_other } }
+# The firms a refusal pays, for te_pa_pt_refuse_others_tt: as te_pa.4 counted them (te_pa_pt_n_other), or, while the
+# petition is still under way (the second pass's Task W1: the petition box's Refuse, whose tooltip a loc ScriptValue
+# renders without the answer's saved scopes), counted now against the move's firm.
+te_pa_pol_pt_n_other = {
+	value = 0
+	if = {
+		limit = { has_variable = te_pa_pt_n_other }
+		value = var:te_pa_pt_n_other
+	}
+	else_if = {
+		limit = {
+			var:te_pa_move_kind ?= 3
+			has_variable = te_pa_move_firm
+		}
+		value = te_pa_pt_count_against_live
+	}
+}
 te_pa_pol_pt_n_for = { value = 0 if = { limit = { has_variable = te_pa_pt_n_for } value = var:te_pa_pt_n_for } }
 te_pa_pol_pt_n_against = { value = 0 if = { limit = { has_variable = te_pa_pt_n_against } value = var:te_pa_pt_n_against } }
 te_pa_pol_pt_amt_for_1 = { value = 0 if = { limit = { has_variable = te_pa_pt_amt_for_1 } value = var:te_pa_pt_amt_for_1 } }

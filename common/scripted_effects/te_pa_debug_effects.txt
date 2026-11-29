@@ -24,6 +24,10 @@
 #                    building of the type at its seat, fall by the cut the cartel's strength asks
 #   charter_monopoly (armed at the first charter granted, te_pa_charter_grant; read at the owner's next monthly pulse)
 #                    add_company_monopoly = bt:<its main building type> gives the company the engine's monopoly on it
+#   petition_answered_early (the second pass's W1, spec § 7 fact 5: armed at the first petition answered from its box,
+#                    te_pa_move_answer_now; read at the country's monthly pulse after the month the move would have
+#                    ended) a scripted GUI's answer leaves the frame sound: the move cleared before the answer, the gap
+#                    started at it, and no end event at the old deadline
 #   law_progress     (armed at the first speed, te_pa_do_speed, before its add_law_progress; read at the country's next
 #                    monthly pulse) probe 10: progress added from a pulse leaves the enactment sound, a firm's setback
 #                    on the same law in the same year or not
@@ -38,6 +42,10 @@
 #                    reaches that state's building of the type and not the same type's building in another state
 #   strike_read      (Task 6: te_pa_monthly, the first country with vanilla's Strike entry active) probe 15: what script
 #                    reads of je_strike, its progress (strike_timer_var), its path and the states it strikes in
+#   state_card_list  (the second pass's W3, spec § 7 fact 4: armed at the end of a country's te_pa_cards_refresh on a
+#                    state it gave lines, read at that country's next monthly pulse) a state's own variable list of
+#                    script containers, parented to the state, still holds the card's lines a month on. Whether the
+#                    state view draws them (State.MakeScope.GetList) is the play-test's to see
 
 # Company scope, inside the turn (scope:te_pa_exec_now its executive, when it has one).
 te_pa_debug_turn = {
@@ -399,8 +407,12 @@ te_pa_debug_monthly = {
 	te_pa_debug_law_available = yes
 	te_pa_debug_rents_read = yes
 	te_pa_debug_charter_read = yes
+	# The second pass's W1: spec § 7 fact 5's read.
+	te_pa_debug_early_read = yes
 	# Task 6: probe 15's read of vanilla's Strike entry.
 	te_pa_debug_strike_read = yes
+	# The second pass's W3: spec § 7 fact 4's read.
+	te_pa_debug_card_read = yes
 }
 
 # Country scope, each monthly pulse with the rule on (te_pa_politics_monthly): Task 5a's reads.
@@ -817,6 +829,102 @@ te_pa_debug_charter_disarm = {
 	remove_global_variable = te_pa_sc_charter_armed
 	remove_global_variable = te_pa_sc_charter_firm
 	remove_global_variable = te_pa_sc_charter_month
+}
+
+# petition_answered_early (the second pass's W1; spec § 7 fact 5), armed in country scope inside te_pa_move_answer_now,
+# at the first petition a player answers from its box, before the move's clear: the country, the month, and the month
+# the move would have ended (now plus its months left). A move's end for that country after it (te_pa_move_close,
+# where the end event fires) marks te_pa_sc_early_end.
+te_pa_debug_early_arm = {
+	if = {
+		limit = {
+			NOT = { has_global_variable = te_pa_sc_early_done }
+			NOT = { has_global_variable = te_pa_sc_early_armed }
+		}
+		set_global_variable = { name = te_pa_sc_early_armed value = 1 }
+		set_global_variable = { name = te_pa_sc_early_country value = this }
+		set_global_variable = { name = te_pa_sc_early_month value = te_history_month_index }
+		set_global_variable = { name = te_pa_sc_early_due value = te_history_month_index }
+		change_global_variable = { name = te_pa_sc_early_due add = te_pa_v_move_months }
+	}
+}
+
+# Country scope, te_pa_move_close: an end after the early answer, in its country.
+te_pa_debug_early_closed = {
+	if = {
+		limit = {
+			has_global_variable = te_pa_sc_early_armed
+			this = global_var:te_pa_sc_early_country
+		}
+		set_global_variable = { name = te_pa_sc_early_end value = 1 }
+	}
+}
+
+# Country scope, the armed country's monthly pulse once the month the move would have ended has passed. OK: no end
+# since the answer, the move still cleared, and the gap started at the answer's month (te_pa_move_last). BROKEN: an
+# end fired (the scripted GUI's clear didn't hold, so the event at the old deadline came too), or the move is back
+# under way, or the gap's start is not the answer's month. Fallback (docs/testing/private-actors-playtest.md): the
+# buttons only set the answer, and the end event applies it. Degenerate inputs left out: a clear after the answer
+# that is not an end (the rule switched off and on, the teardown's clear) moves the gap's start, and disarms the check
+# for the next early answer.
+te_pa_debug_early_read = {
+	if = {
+		limit = {
+			has_global_variable = te_pa_sc_early_armed
+			NOT = { has_global_variable = te_pa_sc_early_done }
+			this = global_var:te_pa_sc_early_country
+			te_history_month_index > global_var:te_pa_sc_early_due
+		}
+		if = {
+			limit = {
+				NOT = { has_global_variable = te_pa_sc_early_end }
+				has_variable = te_pa_move_last
+				var:te_pa_move_last > global_var:te_pa_sc_early_month
+			}
+			te_pa_debug_early_disarm = yes
+		}
+		else = {
+			set_global_variable = { name = te_pa_sc_early_done value = 1 }
+			set_global_variable = { name = te_pa_sc_early_gap value = 0 }
+			if = {
+				limit = {
+					has_variable = te_pa_move_last
+					var:te_pa_move_last = global_var:te_pa_sc_early_month
+				}
+				set_global_variable = { name = te_pa_sc_early_gap value = 1 }
+			}
+			set_global_variable = { name = te_pa_sc_early_open value = 0 }
+			if = {
+				limit = { has_variable = te_pa_move_firm }
+				set_global_variable = { name = te_pa_sc_early_open value = 1 }
+			}
+			if = {
+				limit = {
+					NOT = { has_global_variable = te_pa_sc_early_end }
+					global_var:te_pa_sc_early_gap ?= 1
+					global_var:te_pa_sc_early_open ?= 0
+				}
+				debug_log = "TE_SELF_CHECK OK petition_answered_early country=[THIS.GetCountry.GetTagName] answered=[GetGlobalVariable('te_pa_sc_early_month').GetValue|0] due=[GetGlobalVariable('te_pa_sc_early_due').GetValue|0] ended=0 gap=1 open=0 (a petition answered from its box cleared the move before its answer: the gap started at the answer, and no end event came at the old deadline) date=[TimeKeeper.GetCurrentDate.GetString]"
+			}
+			else = {
+				debug_log = "TE_SELF_CHECK BROKEN petition_answered_early country=[THIS.GetCountry.GetTagName] answered=[GetGlobalVariable('te_pa_sc_early_month').GetValue|0] due=[GetGlobalVariable('te_pa_sc_early_due').GetValue|0] ended=[GetGlobalVariable('te_pa_sc_early_end').GetValue|0] gap=[GetGlobalVariable('te_pa_sc_early_gap').GetValue|0] open=[GetGlobalVariable('te_pa_sc_early_open').GetValue|0] (ended 1: an end event came after the answer, so the scripted GUI's clear did not hold; gap 0: the gap did not start at the answer; open 1: the move is under way again. Fallback in docs/testing/private-actors-playtest.md: the buttons set the answer, and the end event applies it) date=[TimeKeeper.GetCurrentDate.GetString]"
+			}
+			remove_global_variable = te_pa_sc_early_gap
+			remove_global_variable = te_pa_sc_early_open
+			te_pa_debug_early_disarm = yes
+		}
+	}
+}
+
+te_pa_debug_early_disarm = {
+	remove_global_variable = te_pa_sc_early_armed
+	remove_global_variable = te_pa_sc_early_country
+	remove_global_variable = te_pa_sc_early_month
+	remove_global_variable = te_pa_sc_early_due
+	if = {
+		limit = { has_global_variable = te_pa_sc_early_end }
+		remove_global_variable = te_pa_sc_early_end
+	}
 }
 
 # cartel_rents (probe 2), armed in company scope inside te_pa_cartel_quarter, just before a firm's cartel modifier is
@@ -1283,6 +1391,96 @@ te_pa_debug_strike_read = {
 			remove_global_variable = te_pa_sc_strike_timer
 		}
 	}
+}
+
+# state_card_list (the second pass's W3; spec § 7 fact 4), armed in state scope at the end of a country's
+# te_pa_cards_refresh (scope:te_pa_k_c), on a state that refresh gave lines: the state, the country, the month its lines
+# were made (te_pa_st_cards_q) and how many live lines its list holds now.
+te_pa_debug_card_arm = {
+	if = {
+		limit = {
+			NOT = { has_global_variable = te_pa_sc_card_done }
+			NOT = { has_global_variable = te_pa_sc_card_armed }
+			has_variable = te_pa_st_cards_q
+		}
+		set_global_variable = { name = te_pa_sc_card_armed value = 1 }
+		set_global_variable = { name = te_pa_sc_card_state value = this }
+		set_global_variable = { name = te_pa_sc_card_country value = scope:te_pa_k_c }
+		set_global_variable = { name = te_pa_sc_card_month value = var:te_pa_st_cards_q }
+		set_global_variable = { name = te_pa_sc_card_n value = 0 }
+		every_in_list = {
+			variable = te_pa_st_cards
+			limit = {
+				has_tag = te_pa_card
+				has_variable = te_pa_k_kind
+			}
+			change_global_variable = { name = te_pa_sc_card_n add = 1 }
+		}
+	}
+}
+
+# Country scope, the armed country's monthly pulse after the month the lines were made. OK: the state's list still holds
+# as many live lines (a container with its tag and kind) as at the arm, one or more. BROKEN: fewer, or none: the
+# containers were culled with a state as their parent, or a state's variable list did not keep them. Degenerate inputs
+# left out: a list rebuilt in a later month (a quarter), cleared (the teardown) or made by another owner's refresh
+# disarms the check here, and a click's refresh disarms it at the click (te_pa_cards_refresh_click: in the arming
+# month the month guard below can't tell its lines from the arm's); it then arms at that refresh or the next. Fallback (docs/testing/private-actors-playtest.md):
+# the card filters the owner's firm rows (te_pa_rows) by state, and a host's concessions by its Abroad rows
+# (te_pa_ab_here). Whether the state view draws the list at all is the play-test's item, which no script can read.
+te_pa_debug_card_read = {
+	if = {
+		limit = {
+			has_global_variable = te_pa_sc_card_armed
+			NOT = { has_global_variable = te_pa_sc_card_done }
+			this = global_var:te_pa_sc_card_country
+			te_history_month_index > global_var:te_pa_sc_card_month
+		}
+		if = {
+			limit = {
+				global_var:te_pa_sc_card_state = {
+					has_variable = te_pa_st_cards_q
+					var:te_pa_st_cards_q = global_var:te_pa_sc_card_month
+					has_variable = te_pa_st_cards_by
+					var:te_pa_st_cards_by = global_var:te_pa_sc_card_country
+				}
+			}
+			set_global_variable = { name = te_pa_sc_card_done value = 1 }
+			set_global_variable = { name = te_pa_sc_card_read value = 0 }
+			global_var:te_pa_sc_card_state = {
+				every_in_list = {
+					variable = te_pa_st_cards
+					limit = {
+						has_tag = te_pa_card
+						has_variable = te_pa_k_kind
+					}
+					change_global_variable = { name = te_pa_sc_card_read add = 1 }
+				}
+				if = {
+					limit = {
+						global_var:te_pa_sc_card_n > 0
+						global_var:te_pa_sc_card_read = global_var:te_pa_sc_card_n
+					}
+					debug_log = "TE_SELF_CHECK OK state_card_list state=[THIS.GetState.GetNameNoFormatting] owner=[THIS.GetState.GetOwner.GetTagName] lines=[GetGlobalVariable('te_pa_sc_card_n').GetValue|0] read=[GetGlobalVariable('te_pa_sc_card_read').GetValue|0] (a state's variable list of script containers parented to it holds the Private Actors card's lines a month on; whether the state view draws them is the play-test's item) date=[TimeKeeper.GetCurrentDate.GetString]"
+				}
+				else = {
+					debug_log = "TE_SELF_CHECK BROKEN state_card_list state=[THIS.GetState.GetNameNoFormatting] owner=[THIS.GetState.GetOwner.GetTagName] lines=[GetGlobalVariable('te_pa_sc_card_n').GetValue|0] read=[GetGlobalVariable('te_pa_sc_card_read').GetValue|0] (read below lines: the card's containers did not last a month on the state's list, culled with a state as their parent or dropped from the list. Fallback in docs/testing/private-actors-playtest.md: the card filters the owner's firm rows by state) date=[TimeKeeper.GetCurrentDate.GetString]"
+				}
+			}
+			remove_global_variable = te_pa_sc_card_read
+			te_pa_debug_card_disarm = yes
+		}
+		else = {
+			te_pa_debug_card_disarm = yes
+		}
+	}
+}
+
+te_pa_debug_card_disarm = {
+	remove_global_variable = te_pa_sc_card_armed
+	remove_global_variable = te_pa_sc_card_state
+	remove_global_variable = te_pa_sc_card_country
+	remove_global_variable = te_pa_sc_card_month
+	remove_global_variable = te_pa_sc_card_n
 }
 
 # strength_bought (second pass § 6.3), at te_pa_strength_buy_quarter, over the first 20 quarters of firms that hold a

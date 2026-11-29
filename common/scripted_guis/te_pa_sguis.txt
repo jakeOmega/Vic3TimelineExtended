@@ -2,7 +2,8 @@
 # PRIVATE ACTORS: the tab's scripted GUIs (gui/te_pa_widgets.gui;
 # docs/systems/mod_systems/private_actors.md § The Tab)
 # ============================================================================
-# The posture control (§ 4.7), three buttons on each firm's row of the roster:
+# The posture control (§ 4.7), three buttons on each firm (on its roster row until the second pass, Task W1, made
+# the row one line; since Task W2 in the head of the firm's page in the Private Actors window, te_pa_page_header):
 # Favored, Tolerated, Restrained. One handler a posture, each taking the row as
 # its one saved scope, te_pa_row (the row's container,
 # AddScope( 'te_pa_row', ScriptContainer.MakeScope ), the covert rows' shape:
@@ -77,8 +78,12 @@ te_pa_posture_restrained_sgui = {
 }
 
 # ============================================================================
-# The state's actions against a firm (Task 4b, § 6.6; te_pa_actions_effects.txt), buttons in the firm's detail under
-# te_own_country_only. One handler an action, each with the row as its one saved scope, as the posture's are:
+# The state's actions against a firm (Task 4b, § 6.6; te_pa_actions_effects.txt), buttons on the firm's page in the
+# Private Actors window under te_own_country_only, each under the holding it acts on (the second pass, Task W2: Bring
+# Suit, Levy on Rents, Lift the Levy and Grant a Charter on the cartel's card, Close the Press on the press's, Break
+# the Town on the company town's, Enforce the Order on the concessions'; Inquiry, Audit the Regulator, Send Troops,
+# Arbitrate and End the Relief Line in the firm's own group, te_pa_page_firm). One handler an action, each with the
+# row as its one saved scope, as the posture's are:
 #   is_valid  te_pa_sa_can_<action>_row (te_pa_actions_triggers.txt): one custom_tooltip a condition, so a grayed
 #             button says which fails, and every condition only what the state knows (§ 4.6)
 #   effect    the row's firm saved as scope:te_pa_act_firm, then what it does in a custom_tooltip (te_pa_sa_<x>_does_tt)
@@ -247,6 +252,8 @@ te_pa_sa_break_town_sgui = {
 		custom_tooltip = {
 			text = te_pa_sa_break_town_does_tt
 			te_pa_sa_break_town = yes
+			# The second pass's W3: the town's line leaves the state card at once.
+			te_pa_cards_refresh_click = yes
 		}
 		te_pa_sa_cost = { SIZE = full }
 	}
@@ -321,4 +328,37 @@ te_pa_ab_inquire_sgui = {
 			te_pa_cmd_inquire = yes
 		}
 	}
+}
+
+# The petition box (the second pass's Task W1, spec § 6.6; te_pa_petition_box in gui/te_pa_widgets.gui): Grant, Stand
+# aside and Refuse answer the country's declared move now, at any point in its countdown, as the end event's options of
+# the same shape do (te_pa_move_answer_now, te_pa_moves_effects.txt: the move cleared first, so the countdown ends and
+# no event follows; a Rescue that can name a term opens te_pa.101, as the event's does). No saved scope: the move is
+# the country's own variables, read live. One handler an answer, rooted on the player (GetPlayer, under the box's
+# te_own_country_only), never the AI's (an AI government answers at the end, by weight):
+#   is_valid  te_pa_move_answerable (te_pa_moves_triggers.txt): a move under way, its firm still the country's; false
+#             once the move is answered or ended, so a petition is answered once
+#   effect    te_pa_move_answer_now = { SHAPE = <grant|stand|refuse> }; its tooltip walk prints what the answer does now
+te_pa_move_grant_sgui = {
+	scope = country
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_move_answerable = yes }
+	effect = { te_pa_move_answer_now = { SHAPE = grant } }
+}
+
+te_pa_move_stand_sgui = {
+	scope = country
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_move_answerable = yes }
+	effect = { te_pa_move_answer_now = { SHAPE = stand } }
+}
+
+te_pa_move_refuse_sgui = {
+	scope = country
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_move_answerable = yes }
+	effect = { te_pa_move_answer_now = { SHAPE = refuse } }
 }

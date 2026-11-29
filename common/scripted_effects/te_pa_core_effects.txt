@@ -560,6 +560,9 @@ te_pa_quarter = {
 	# Task 10: the country modifiers of defiance, a broken pledge, a reversal and a play pressed; an AI government's
 	# suit against a defiant firm (te_pa_protect_effects.txt).
 	te_pa_pr_quarter = yes
+	# The second pass's W3: the state view's Private Actors card, a line a holding in this country's states, after
+	# everything above has moved them (te_pa_card_effects.txt).
+	te_pa_cards_refresh = yes
 }
 
 # Company scope, first in the quarter's walk (second pass § 6.3: income before the holdings' buying). The quarter's
@@ -675,8 +678,9 @@ te_pa_tally_move = {
 # record's start (the seam; test_private_actors_scales.py holds every other site to it). TO, a script value in the
 # firm's scope: the Connections it has after the change, held to 0-100 by that value. WHY, the year's tally the change
 # joins (te_pa_conn_<WHY>_acc, moved to _y at the turn by te_pa_tally_year): in (inflow beyond the quarter's: a
-# company town's), spent (a verb's cost: stalling, speeding, a petition's other side, the capture, the regulator's
-# points and upkeep; tallied as the sum spent) or ev (won or lost by events: wagers, a law's sides, the answers to
+# company town's), spent (a verb's cost: stalling, speeding, a petition's other side, a known regulator's points and
+# upkeep; tallied as the sum spent), secret (the regulator's capture, and its points and upkeep while the state doesn't
+# know it: the firm's own, on no row field) or ev (won or lost by events: wagers, a law's sides, the answers to
 # petitions, a charter, arbitration, a pledge broken, an exposure, a rescue; signed).
 te_pa_conn_set = {
 	set_variable = { name = te_pa_conn_new value = $TO$ }
@@ -952,6 +956,7 @@ te_pa_row_sync = {
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_lab_upk TO = te_pa_r_lab_upk }
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_lab_st TO = te_pa_r_lab_st }
 		# Task 4b: the declared move, the charter, and the state's actions under way.
+		# No GUI reads the move's fields since W1 (te_pa_r_move_*, below too): the petition box reads the move live.
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_move_shown_kind TO = te_pa_r_move_kind }
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_move_shown_months TO = te_pa_r_move_months }
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_charter TO = te_pa_r_charter }
@@ -965,7 +970,7 @@ te_pa_row_sync = {
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_side_shown TO = te_pa_r_side_spent }
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_side_sign TO = te_pa_r_side_sign }
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_campaign_open TO = te_pa_r_cm_total }
-		# Task 5b: the petition's ask on the move's line, and the government's pledge in the detail.
+		# Task 5b: the petition's ask (unread, as the move's fields above), and the government's pledge, on the firm's page.
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_move_shown_ask TO = te_pa_r_move_ask }
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_move_shown_law TO = te_pa_r_move_law }
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_move_shown_good TO = te_pa_r_move_good }
@@ -1090,15 +1095,16 @@ te_pa_rows_sweep = {
 
 # Country scope. The tab's overview, stored at the end of each monthly pulse and when a firm is cleared, since it
 # describes and asks nothing of the player (gui_style_guide.md rule 5, a call to action reads live): the firms, how
-# many are prospering and failing (by the rows' condition), the firm with the largest share of its sector and that
-# share, and the goal most firms hold (ties to the lower code) with how many hold it. Read through the guarded
-# te_pa_tab_* values (te_pa_core_values.txt).
+# many are prospering and failing (by the rows' condition), the firm with the most Market Power and its Market Power
+# (second pass § 6.2: Hold times Reach, at the firm's last turn, as its page's headline reads it; none until a firm has
+# had a turn on that build), and the goal most firms hold (ties to the lower code) with how many hold it. Read through
+# the guarded te_pa_tab_* values (te_pa_core_values.txt).
 te_pa_ov_refresh = {
 	save_scope_as = te_pa_ov_home
 	set_variable = { name = te_pa_ov_firms value = te_pa_ov_count_firms }
 	set_variable = { name = te_pa_ov_prospering value = te_pa_ov_count_prospering }
 	set_variable = { name = te_pa_ov_failing value = te_pa_ov_count_failing }
-	set_variable = { name = te_pa_ov_top_share value = 0 }
+	set_variable = { name = te_pa_ov_top_power value = 0 }
 	set_variable = { name = te_pa_ov_goal value = 0 }
 	set_variable = { name = te_pa_ov_goal_n value = 0 }
 	if = {
@@ -1110,8 +1116,12 @@ te_pa_ov_refresh = {
 		clear_saved_scope = te_pa_ov_top_row
 		ordered_in_list = {
 			variable = te_pa_rows
-			limit = { var:te_pa_r_firm ?= { has_variable = te_pa_init } }
-			order_by = te_pa_row_share_order
+			limit = {
+				var:te_pa_r_firm ?= { has_variable = te_pa_init }
+				has_variable = te_pa_r_power
+				var:te_pa_r_power > 0
+			}
+			order_by = te_pa_row_power_order
 			position = 0
 			check_range_bounds = no
 			save_scope_as = te_pa_ov_top_row
@@ -1119,7 +1129,7 @@ te_pa_ov_refresh = {
 		if = {
 			limit = { exists = scope:te_pa_ov_top_row }
 			set_variable = { name = te_pa_ov_top value = scope:te_pa_ov_top_row.var:te_pa_r_firm }
-			set_variable = { name = te_pa_ov_top_share value = scope:te_pa_ov_top_row.var:te_pa_r_share }
+			set_variable = { name = te_pa_ov_top_power value = scope:te_pa_ov_top_row.var:te_pa_r_power }
 		}
 		te_pa_ov_goal_try = { CODE = 1 }
 		te_pa_ov_goal_try = { CODE = 2 }
@@ -1212,6 +1222,8 @@ te_pa_teardown = {
 	te_pa_abroad_teardown = yes
 	# Task 10: the four country modifiers, the redress, the protector countdown, the marks of moves abroad.
 	te_pa_protect_teardown = yes
+	# The second pass's W3: every state's card lines and their index, once for the world (te_pa_card_effects.txt).
+	te_pa_cards_teardown = yes
 	if = {
 		limit = { has_variable_list = te_pa_rows }
 		every_in_list = {

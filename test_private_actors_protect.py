@@ -541,7 +541,9 @@ class RuleThreeAndFiveTest(unittest.TestCase):
     def test_a_host_can_act_on_a_firm_whose_petition_it_sees(self):
         # rule 6: the Abroad row says a petition is coming, and Expel (Task 9) and Inquire sit on the row
         self.assertIn("te_pa_ab_pet", block(EFFECTS, "te_pa_pr_row_copy"))
-        self.assertIn("te_pa_pr_row_copy = { N = $N$ }", block(ABROAD, "te_pa_ab_row_make"))
+        # the row's fields are te_pa_ab_row_fill's (the second pass's W3: the state card's concession lines take them too)
+        self.assertIn("te_pa_ab_row_fill = { N = $N$ }", block(ABROAD, "te_pa_ab_row_make"))
+        self.assertIn("te_pa_pr_row_copy = { N = $N$ }", block(ABROAD, "te_pa_ab_row_fill"))
         gui = text("gui/te_pa_widgets.gui")
         self.assertIn("te_pa_ab_inquire_button = {", gui)
         self.assertIn("te_pa_ab_expel_button = {", gui)

@@ -266,7 +266,9 @@ te_pa_do_back_side = {
 }
 
 # Company scope (scope:te_pa_home its country). The one place campaign money is spent: SIZE full or half of
-# te_pa_cm_cost_<SIZE>_value, through te_pa_spend_funds (out of the investment pool). The Electoral Finance law splits
+# te_pa_cm_cost_<SIZE>_value, through te_pa_spend_funds (from the firm's Funds alone: the pool gave that money up when
+# the firm kept it back, second pass § 6.1), its open part tallied as camp and its secret part moved to secret
+# (te_pa_spend_reclass). The Electoral Finance law splits
 # it into what goes openly and what goes in secret (te_pa_cm_open_value, _hidden_value); what it buys, in units, goes
 # to a party's momentum in a campaign or to an interest group's patronage otherwise (te_pa_cm_pick), and the firm
 # wagers on that side (te_pa_bet_place). Its secret part is at risk of exposure at its yearly roll, and named in no

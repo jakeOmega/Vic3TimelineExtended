@@ -703,11 +703,11 @@ te_pa_ov_count_failing = {
 	}
 }
 
-# Container scope, a row: the order te_pa_ov_refresh finds the largest firm by (ordered_in_list sorts the highest
-# first).
-te_pa_row_share_order = {
+# Container scope, a row: the order te_pa_ov_refresh finds the firm with the most Market Power by (ordered_in_list
+# sorts the highest first).
+te_pa_row_power_order = {
 	value = 0
-	if = { limit = { has_variable = te_pa_r_share } value = var:te_pa_r_share }
+	if = { limit = { has_variable = te_pa_r_power } value = var:te_pa_r_power }
 }
 
 # Country scope: the overview's stored figures as the tab reads them, 0 until the first monthly pulse with the rule
@@ -715,10 +715,31 @@ te_pa_row_share_order = {
 te_pa_tab_firms = { value = 0 if = { limit = { has_variable = te_pa_ov_firms } value = var:te_pa_ov_firms } }
 te_pa_tab_prospering = { value = 0 if = { limit = { has_variable = te_pa_ov_prospering } value = var:te_pa_ov_prospering } }
 te_pa_tab_failing = { value = 0 if = { limit = { has_variable = te_pa_ov_failing } value = var:te_pa_ov_failing } }
-te_pa_tab_top_share = { value = 0 if = { limit = { has_variable = te_pa_ov_top_share } value = var:te_pa_ov_top_share } }
+# The most Market Power a firm has, in points (0 to 100), as the firm's page prints it (te_pa_row_power_points).
+te_pa_tab_top_points = {
+	value = 0
+	if = { limit = { has_variable = te_pa_ov_top_power } value = var:te_pa_ov_top_power }
+	multiply = 100
+}
 te_pa_tab_goal_n = { value = 0 if = { limit = { has_variable = te_pa_ov_goal_n } value = var:te_pa_ov_goal_n } }
-# 1 while the largest firm is stored, so the overview's box reads its name only then.
-te_pa_tab_has_top = { value = 0 if = { limit = { has_variable = te_pa_ov_top } value = 1 } }
+# 1 while the firm with the most Market Power is stored with a figure that prints above 0, so the overview's box
+# reads its name only then and "None" otherwise. A save from before the box read Market Power holds te_pa_ov_top (the
+# old ranking's firm) and no te_pa_ov_top_power until the first monthly pulse on this build refreshes both
+# (te_pa_ov_refresh): the second in-game look (2026-11-29) read "Highest: 0" over a firm's name.
+te_pa_tab_has_top = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_pa_ov_top
+			has_variable = te_pa_ov_top_power
+			var:te_pa_ov_top_power >= te_pa_shown_min
+		}
+		value = 1
+	}
+}
+# The least a figure from 0 to 1 must be for the panels to print it above 0 as a whole percent (|%0) or a point of
+# 100 (×100, |0). Whether those formats round or cut is unread; 0.01 prints 1 either way.
+te_pa_shown_min = 0.01
 # The firms neither prospering nor failing.
 te_pa_tab_steady = {
 	value = te_pa_tab_firms

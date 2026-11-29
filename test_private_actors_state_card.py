@@ -1,0 +1,577 @@
+"""Private Actors, the second pass's state card (plan docs/superpowers/plans/2026-11-28-private-actors-second-pass.md,
+Task W3; spec docs/superpowers/specs/2026-11-28-private-actors-second-pass-design.md § 6.6, "The state card", and § 7
+fact 4). The owner: "(Non-secret) holdings need to be viewable from the state view and its impacts need to be clearer."
+
+What is pinned here:
+
+- te_pa_cards_refresh (country scope) runs at the quarter and after the three clicks that change a card at once
+  (Expel, Inquire, Break the Town), those behind a click-only marker; it clears the lines this country made or that
+  stand in its states, then makes a line a holding: the works and the headquarters (one line where they are one
+  state), the foundation, the company town (mild or harsh), the laboratory, the trading post, a foreign firm's
+  concession in the host's state;
+- no secret holding is a line: the refresh reads nothing a secret holding keeps (the cartel, the regulator, a secret
+  strikebreaking's owed town), and a concession kept quietly names no firm and no home ("a foreign firm");
+- every kind's two figures are its modifier's at its strength, from the same named values the modifiers and the chips'
+  hovers use, never a literal;
+- the headquarters is read once, with ?=, from te_pa_hq_state (te_pa_read_seat's, unset where a turn found none);
+- a concession's line carries the Abroad row's fields, so the Abroad row's Inquire and Expel take it as their row;
+- the GUI type te_state_pa_card: mounted once, after the tourism card; a datamodel of the state's te_pa_st_cards,
+  hidden while it is empty or the rule is off; the company's icon or the home's flag; the arrow to the Private Actors
+  window only for the player's own firm; the two buttons only on a foreign concession in the player's state; hovers
+  that read the line; cells that sum to the card's 510 and fit their longest text;
+- the teardown destroys every state's lines (test_rule_off_teardown.py's PrivateActorsTeardownTest pins its call);
+- the self-check state_card_list and its play-test row.
+
+Run: .venv/bin/python -m pytest test_private_actors_state_card.py -q
+"""
+import os
+import re
+import unittest
+
+from test_banking_layout import _all_loc, _block_from, _read, _type_body
+
+REPO = os.path.dirname(os.path.abspath(__file__))
+CARD_FX = os.path.join(REPO, "common", "scripted_effects", "te_pa_card_effects.txt")
+CARD_TR = os.path.join(REPO, "common", "scripted_triggers", "te_pa_card_triggers.txt")
+CARD_SV = os.path.join(REPO, "common", "script_values", "te_pa_card_values.txt")
+CORE_FX = os.path.join(REPO, "common", "scripted_effects", "te_pa_core_effects.txt")
+ABROAD_FX = os.path.join(REPO, "common", "scripted_effects", "te_pa_abroad_effects.txt")
+ABROAD_TR = os.path.join(REPO, "common", "scripted_triggers", "te_pa_abroad_triggers.txt")
+PROTECT_FX = os.path.join(REPO, "common", "scripted_effects", "te_pa_protect_effects.txt")
+PROTECT_TR = os.path.join(REPO, "common", "scripted_triggers", "te_pa_protect_triggers.txt")
+WORKFORCE_FX = os.path.join(REPO, "common", "scripted_effects", "te_pa_workforce_effects.txt")
+DEBUG_FX = os.path.join(REPO, "common", "scripted_effects", "te_pa_debug_effects.txt")
+SGUIS = os.path.join(REPO, "common", "scripted_guis", "te_pa_sguis.txt")
+CUSTOM_LOC = os.path.join(REPO, "common", "customizable_localization", "te_pa_custom_loc.txt")
+STATE_GUI = os.path.join(REPO, "gui", "te_state_panel_widgets.gui")
+STATES_PANEL = os.path.join(REPO, "gui", "states_panel.gui")
+PA_GUI = os.path.join(REPO, "gui", "te_pa_widgets.gui")
+PLAYTEST = os.path.join(REPO, "docs", "testing", "private-actors-playtest.md")
+
+# The kinds of a line (te_pa_k_kind), the plan's seven and the headquarters.
+KINDS = {1: "works", 2: "foundation", 3: "town_mild", 4: "town_harsh", 5: "lab", 6: "concession", 7: "post", 8: "hq"}
+
+# Each holding's figures: the named values its line's V1 and V2 come to, the multiplier the modifier is applied at and
+# its unit yield (the generated values the modifiers are written from, and the chips' hovers read).
+FIGURES = {
+    "te_pa_k_found_v1": ("te_pa_st_found_mult_value", "te_pa_gen_found_education"),
+    "te_pa_k_found_v2": ("te_pa_st_found_mult_value", "te_pa_gen_found_mortality"),
+    "te_pa_k_town_sol": ("te_pa_st_town_mult_value", "te_pa_gen_town_sol"),
+    "te_pa_k_town_migration": ("te_pa_st_town_mult_value", "te_pa_gen_town_migration"),
+    "te_pa_k_town_tp": ("te_pa_st_town_mult_value", "te_pa_gen_town_throughput"),
+    "te_pa_k_lab_research": ("te_pa_k_lab_str", "te_pa_gen_research_lab_extra"),
+    "te_pa_k_cn_v1": ("te_pa_cn_mult_value", "te_pa_gen_concession_throughput"),
+    "te_pa_k_post_v1": ("te_pa_cn_post_mult", "te_pa_gen_post_colony_growth"),
+    "te_pa_k_lift_v1": ("te_pa_st_lift_on", "te_pa_gen_relief_lift"),
+}
+
+
+def _no_comments(text):
+    return re.sub(r"#[^\n]*", "", text)
+
+
+def _txt_block(text, name):
+    m = re.search(rf"(?m)^{re.escape(name)} = \{{", text)
+    assert m, f"no {name}"
+    return _block_from(text, m.end() - 1)
+
+
+def _calls(text, name):
+    """The argument blocks of every call `name = { ... }` in text (its definition, at the line's start, is not one)."""
+    out = []
+    for m in re.finditer(rf"\b{re.escape(name)} = \{{", text):
+        if m.start() == 0 or text[m.start() - 1] == "\n":
+            continue
+        out.append(_block_from(text, m.end() - 1))
+    return out
+
+
+def _args(call):
+    return dict(re.findall(r"(\w+) = (\S+)", call[1:-1]))
+
+
+def custom_options(name):
+    """(trigger text, localization key) for each text of a customizable localization."""
+    block = _txt_block(_read(CUSTOM_LOC), name)
+    out = []
+    for m in re.finditer(r"text = \{", block):
+        inner = _block_from(block, m.end() - 1)
+        trig = re.search(r"trigger = \{", inner)
+        key = re.search(r"localization_key = (\w+)", inner).group(1)
+        body = _block_from(inner, trig.end() - 1).strip()[1:-1] if trig else ""
+        out.append((re.sub(r"\s+", " ", body).strip(), key))
+    return out
+
+
+class RefreshTest(unittest.TestCase):
+    """When the lines are rebuilt, and what a rebuild clears first."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.fx = _no_comments(_read(CARD_FX))
+
+    def test_the_quarter_refreshes_the_cards(self):
+        quarter = _txt_block(_no_comments(_read(CORE_FX)), "te_pa_quarter")
+        self.assertIn("te_pa_cards_refresh = yes", quarter)
+
+    def test_the_three_clicks_refresh_behind_a_marker(self):
+        expel = _txt_block(_no_comments(_read(ABROAD_FX)), "te_pa_cmd_expel")
+        inquire = _txt_block(_no_comments(_read(PROTECT_FX)), "te_pa_cmd_inquire")
+        town = _txt_block(_no_comments(_read(SGUIS)), "te_pa_sa_break_town_sgui")
+        for name, body in (("expel", expel), ("inquire", inquire), ("break_town", town)):
+            with self.subTest(click=name):
+                self.assertIn("te_pa_cards_refresh_click = yes", body)
+                self.assertNotIn("te_pa_cards_refresh = yes", body)
+        # The click-only marker (scripting_best_practices.md, "An Option's Tooltip Walks Its Effects"): set, then the
+        # refresh only under its has_variable, which a tooltip's walk (it writes nothing) never passes.
+        click = _txt_block(self.fx, "te_pa_cards_refresh_click")
+        self.assertRegex(click, r"set_variable = te_pa_k_click\s*if = \{\s*limit = \{ has_variable = te_pa_k_click \}"
+                                r"\s*remove_variable = te_pa_k_click\s")
+        guarded = _block_from(click, click.index("if = {"))
+        self.assertIn("te_pa_cards_refresh = yes", guarded)
+        # an armed state_card_list is disarmed before the click remakes the lines (its month guard can't tell them
+        # from the arm's), and the refresh arms it again
+        self.assertLess(guarded.index("te_pa_debug_card_disarm = yes"), guarded.index("te_pa_cards_refresh = yes"))
+
+    def test_a_refresh_clears_before_it_builds(self):
+        refresh = _txt_block(self.fx, "te_pa_cards_refresh")
+        clear = refresh.index("te_pa_cards_clear = yes")
+        for later in ("te_pa_k_firm_lines = yes", "te_pa_k_orphan_line = yes", "te_pa_k_post_line = yes",
+                      "te_pa_k_cn_line = { N = 1 }", "te_pa_k_cn_line = { N = 2 }"):
+            with self.subTest(step=later):
+                self.assertLess(clear, refresh.index(later))
+        # it clears the states it made the lines of, and any state of its own a former owner's refresh made
+        clear_body = _txt_block(self.fx, "te_pa_cards_clear")
+        self.assertIn("variable = te_pa_card_states", clear_body)
+        self.assertIn("var:te_pa_st_cards_by ?= scope:te_pa_k_c", clear_body)
+        self.assertIn("owner ?= scope:te_pa_k_c", clear_body)
+        self.assertIn("destroy_container = yes", clear_body)
+        state_clear = _txt_block(self.fx, "te_pa_k_state_clear")
+        self.assertIn("clear_variable_list = te_pa_st_cards", state_clear)
+        self.assertIn("remove_list_global_variable = { name = te_pa_card_states target = this }", state_clear)
+
+    def test_every_line_is_a_container_on_its_state(self):
+        add = _txt_block(self.fx, "te_pa_k_add")
+        self.assertIn("tags = { te_pa_card }", add)
+        self.assertIn("parent = scope:te_pa_k_st", add)
+        self.assertIn("add_to_variable_list = { name = te_pa_st_cards target = scope:te_pa_k_new }", add)
+        self.assertIn("set_variable = { name = te_pa_st_cards_by value = scope:te_pa_k_c }", add)
+        self.assertIn("add_to_global_variable_list = { name = te_pa_card_states target = this }", add)
+        # a container's saved scope is unset in a tooltip's walk (scripting_best_practices.md, containers rule 6)
+        self.assertIn("limit = { exists = scope:te_pa_k_new }", add)
+        for field in ("te_pa_k_kind", "te_pa_k_str", "te_pa_k_v1", "te_pa_k_v2", "te_pa_k_trouble", "te_pa_k_cost",
+                      "te_pa_k_head", "te_pa_k_firm", "te_pa_k_home"):
+            with self.subTest(field=field):
+                self.assertIn(f"name = {field} ", add)
+        # every staged figure is dropped again
+        for staged in sorted(set(re.findall(r"name = (te_pa_k_s_\w+)", add))):
+            with self.subTest(staged=staged):
+                self.assertIn(f"te_pa_drop = {{ VAR = {staged} }}", add)
+
+    def test_every_call_passes_the_makers_arguments(self):
+        calls = _calls(self.fx, "te_pa_k_add")
+        self.assertGreaterEqual(len(calls), 8)
+        for call in calls:
+            with self.subTest(call=call):
+                self.assertEqual(set(_args(call)), {"KIND", "STR", "V1", "V2", "TROUBLE", "HEAD"})
+
+
+class SecrecyTest(unittest.TestCase):
+    """§ 4.6: a secret holding shows nowhere under its firm's name, so none is a line."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.fx = _no_comments(_read(CARD_FX))
+        cls.sv = _no_comments(_read(CARD_SV))
+        cls.tr = _no_comments(_read(CARD_TR))
+        cls.loc = _all_loc()
+
+    def test_the_card_lists_no_secret_holding(self):
+        # The refresh reads nothing a secret holding keeps: the cartel and the regulator are the country's, on no state,
+        # and a secret strikebreaking's harsh town is owed, not built (te_pa_sb_town_owed). A row's shown copies are the
+        # tab's; the card reads the holdings on the states, which are never secret.
+        script = self.fx + self.sv + self.tr
+        for name in ("te_pa_cartel", "te_pa_reg", "te_pa_press", "te_pa_sb_", "te_pa_r_"):
+            with self.subTest(read=name):
+                self.assertNotRegex(script, rf"\b{name}(?:\b|_)" if not name.endswith("_") else rf"\b{name}")
+        # A concession kept quietly: no firm and no home on its line, as the host's Abroad row ("a foreign firm").
+        line = _txt_block(self.fx, "te_pa_k_cn_line")
+        quiet = re.search(r"limit = \{ NOT = \{ te_pa_cn_is_quiet = \{ N = \$N\$ \} \} \}", line)
+        self.assertIsNotNone(quiet, line)
+        guarded = _block_from(line, line.rindex("if = {", 0, quiet.start()))
+        self.assertIn("save_scope_as = te_pa_k_line_firm", guarded)
+        self.assertIn("save_scope_as = te_pa_k_line_home", guarded)
+        before = line[:line.index(guarded)]
+        self.assertIn("clear_saved_scope = te_pa_k_line_firm", before)
+        self.assertIn("clear_saved_scope = te_pa_k_line_home", before)
+        self.assertEqual(line.count("save_scope_as = te_pa_k_line_firm"), 1)
+        self.assertEqual(line.count("save_scope_as = te_pa_k_line_home"), 1)
+        # te_pa_k_firm and te_pa_k_home come from those scopes alone
+        add = _txt_block(self.fx, "te_pa_k_add")
+        self.assertIn("name = te_pa_k_firm value = scope:te_pa_k_line_firm", add)
+        self.assertIn("name = te_pa_k_home value = scope:te_pa_k_line_home", add)
+
+    def test_a_foreign_firm_kept_quietly_reads_as_one(self):
+        opts = custom_options("te_pa_k_head")
+        keys = [k for _, k in opts]
+        self.assertIn("te_pa_k_head_quiet", keys)
+        for key in ("te_pa_k_head_quiet", "te_pa_k_head_quiet_tt"):
+            body = self.loc[key]
+            for field in ("te_pa_k_firm", "te_pa_k_home", "te_pa_ab_firm", "te_pa_ab_home", "te_pa_ab_prot"):
+                self.assertNotIn(field, body, key)
+        # the line's own hover for a concession is the Abroad row's, which reads te_pa_ab_quiet
+        self.assertIn(("var:te_pa_k_kind ?= 6", "te_pa_ab_row_tt"), custom_options("te_pa_k_line_hover"))
+        self.assertIn("GetVariableValue('te_pa_ab_quiet')", self.loc["te_pa_ab_row_tt"])
+
+    def test_the_gui_reads_no_row_field(self):
+        card = _no_comments(_read(STATE_GUI))
+        for name in ("te_state_pa_card", "te_state_pa_line"):
+            with self.subTest(type=name):
+                self.assertNotIn("te_pa_r_", _type_body(card, name))
+
+
+class KindsTest(unittest.TestCase):
+    """Every kind has its line, its name, and its figures from the named values."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.fx = _no_comments(_read(CARD_FX))
+        cls.sv = _no_comments(_read(CARD_SV))
+        cls.tr = _no_comments(_read(CARD_TR))
+        cls.loc = _all_loc()
+
+    def kinds_made(self):
+        # each kind's first call: a firm's own lines (te_pa_k_firm_lines) before a foundation left without its firm
+        made = {}
+        for call in _calls(self.fx, "te_pa_k_add"):
+            made.setdefault(int(_args(call)["KIND"]), _args(call))
+        return made
+
+    def test_every_kind_has_its_line_and_figures(self):
+        made = self.kinds_made()
+        self.assertEqual(set(made), set(KINDS))
+        self.assertEqual((made[2]["V1"], made[2]["V2"]), ("te_pa_k_found_v1", "te_pa_k_found_v2"))
+        self.assertEqual((made[3]["V1"], made[3]["V2"]), ("te_pa_k_town_sol", "te_pa_k_town_migration"))
+        self.assertEqual((made[4]["V1"], made[4]["V2"]), ("te_pa_k_town_tp", "0"))
+        self.assertEqual((made[5]["V1"], made[5]["V2"]), ("te_pa_k_lab_tp", "te_pa_k_lab_research"))
+        self.assertEqual((made[6]["V1"], made[6]["V2"]), ("te_pa_k_cn_v1", "0"))
+        self.assertEqual(made[6]["TROUBLE"], "te_pa_v_cn_w_trouble")
+        self.assertEqual((made[7]["V1"], made[7]["V2"]), ("te_pa_k_post_v1", "0"))
+        for kind in (1, 8):
+            self.assertEqual((made[kind]["STR"], made[kind]["V1"], made[kind]["V2"]), ("0", "te_pa_k_lift_v1", "0"))
+        for kind in (2, 3, 4, 5, 7):
+            self.assertEqual(made[kind]["TROUBLE"], "0", kind)
+        # each figure is its modifier's multiplier times the unit the modifier is generated from
+        for name, (mult, unit) in FIGURES.items():
+            body = _txt_block(self.sv, name)
+            with self.subTest(value=name):
+                self.assertIn(mult, body)
+                self.assertIn(unit, body)
+                self.assertNotRegex(body, r"(?<![\w.])\d*\.\d+\b", "a literal figure")
+        # the lab's edge is the one the firm's quarter writes for its country modifier (te_pa_lab_tp_value)
+        self.assertIn("var:te_pa_lab_tp", _txt_block(self.sv, "te_pa_k_lab_tp"))
+        # a figure that lowers something the player wants lower is written negative, as its modifier applies it
+        for name in ("te_pa_k_found_v2", "te_pa_k_town_sol"):
+            self.assertIn("multiply = -1", _txt_block(self.sv, name), name)
+        # the concession's multiplier is its slot's, loaded for the line and unloaded after it
+        line = _txt_block(self.fx, "te_pa_k_cn_line")
+        self.assertLess(line.index("te_pa_cn_load = { N = $N$ }"), line.index("KIND = 6"))
+        self.assertLess(line.index("KIND = 6"), line.index("te_pa_cn_unload = yes"))
+
+    def test_each_kind_reads_the_holding_on_its_state(self):
+        lines = _txt_block(self.fx, "te_pa_k_firm_lines")
+        for var, test in (("te_pa_found_state", "var:te_pa_st_found_str > 0"),
+                          ("te_pa_town_state", "var:te_pa_st_town_str > 0"),
+                          ("te_pa_lab_state", "te_pa_v_lab > 0")):
+            with self.subTest(holding=var):
+                at = lines.index(f"var:{var} ?= {{")
+                body = _block_from(lines, at)
+                self.assertIn("owner ?= scope:te_pa_k_c", body)
+                self.assertIn(test, body)
+        self.assertIn("var:te_pa_st_town_harsh ?= 1", lines)
+        # the works are the seat unless it is the capital for want of a state with the firm's buildings
+        self.assertIn("NOT = { var:te_pa_seat_fallback ?= 1 }", lines)
+        # an orphaned foundation is one its firm stopped writing (§ 5.5: it outlasts its firm), not merely another's
+        orphan = _txt_block(self.fx, "te_pa_cards_refresh")
+        self.assertIn("te_pa_st_found_age > te_pa_found_stale_months", orphan)
+
+    def test_the_headquarters_is_read_once_and_is_one_line_with_the_works(self):
+        script = self.fx + self.sv + self.tr
+        reads = re.findall(r"var:te_pa_hq_state\s*(\S+)", script)
+        self.assertEqual(reads, ["?="])
+        lines = _txt_block(self.fx, "te_pa_k_firm_lines")
+        self.assertIn("var:te_pa_hq_state ?= { save_scope_as = te_pa_k_hq }", lines)
+        self.assertLess(lines.index("KIND = 8"), lines.index("KIND = 1"))
+        works = lines[lines.index("var:te_pa_seat ?= {"):lines.index("KIND = 1")]
+        self.assertIn("NOT = { te_pa_k_is_hq = yes }", works)
+        self.assertIn("this = scope:te_pa_k_hq", _txt_block(self.tr, "te_pa_k_is_hq"))
+        self.assertLess(_txt_block(self.tr, "te_pa_k_is_hq").index("exists = scope:te_pa_k_hq"),
+                        _txt_block(self.tr, "te_pa_k_is_hq").index("this = scope:te_pa_k_hq"))
+
+    def test_a_firms_lines_in_a_state_stand_under_one_name(self):
+        made = self.kinds_made()
+        self.assertEqual({made[k]["HEAD"] for k in (1, 6, 8)}, {"1"})
+        # a trading post comes after every firm's lines, so it reads the state's list: its firm's name only once,
+        # and never over another's lines
+        self.assertEqual(made[7]["HEAD"], "te_pa_k_head_post")
+        post = _txt_block(self.sv, "te_pa_k_head_post")
+        self.assertIn("var:te_pa_k_firm ?= scope:te_pa_k_line_firm", post)
+        self.assertIn("NOT = { var:te_pa_k_firm ?= scope:te_pa_k_line_firm }", post)
+        self.assertEqual(made[2]["HEAD"], "te_pa_k_head_found")
+        self.assertEqual(made[3]["HEAD"], made[4]["HEAD"])
+        self.assertEqual(made[3]["HEAD"], "te_pa_k_head_town")
+        self.assertEqual(made[5]["HEAD"], "te_pa_k_head_lab")
+        self.assertIn("te_pa_k_firm_marked_here", _txt_block(self.sv, "te_pa_k_head_found"))
+        town = _txt_block(self.sv, "te_pa_k_head_town")
+        lab = _txt_block(self.sv, "te_pa_k_head_lab")
+        for part in ("te_pa_k_firm_marked_here", "te_pa_k_firm_found_here"):
+            self.assertIn(part, town)
+            self.assertIn(part, lab)
+        self.assertIn("te_pa_k_firm_town_here", lab)
+        # in the order the heads assume: the works and headquarters, the foundation, the town, the laboratory
+        lines = _txt_block(self.fx, "te_pa_k_firm_lines")
+        order = [lines.index(f"KIND = {k}") for k in (8, 1, 2, 3, 5)]
+        self.assertEqual(order, sorted(order))
+
+    def test_every_kind_has_its_name_and_hovers(self):
+        for name in ("te_pa_k_head", "te_pa_k_head_hover", "te_pa_k_name", "te_pa_k_line_hover", "te_pa_k_v1_label",
+                     "te_pa_k_v1_hover", "te_pa_k_v2_label", "te_pa_k_v2_hover"):
+            with self.subTest(custom=name):
+                opts = custom_options(name)
+                for _, key in opts:
+                    self.assertIn(key, self.loc, f"{name} -> {key}")
+        named = {int(m) for t, _ in custom_options("te_pa_k_name") for m in re.findall(r"te_pa_k_kind \?= (\d)", t)}
+        self.assertEqual(named, {2, 3, 4, 5, 6, 7})
+        v1 = {int(m) for t, _ in custom_options("te_pa_k_v1_label") for m in re.findall(r"te_pa_k_kind \?= (\d)", t)}
+        self.assertEqual(v1, set(KINDS))
+        v2 = {int(m) for t, _ in custom_options("te_pa_k_v2_label") for m in re.findall(r"te_pa_k_kind \?= (\d)", t)}
+        self.assertEqual(v2, {2, 3, 5})
+        shows = _txt_block(self.sv, "te_pa_k_shows_v2")
+        self.assertEqual({int(m) for m in re.findall(r"te_pa_k_kind \?= (\d)", shows)}, {2, 3, 5})
+        # the names are the tab's and the window's, spliced or reused, never retyped
+        name_keys = {k for _, k in custom_options("te_pa_k_name")}
+        self.assertLessEqual({"te_pa_holding_found", "te_pa_holding_town", "te_pa_town_harsh_name",
+                              "te_pa_holding_lab", "te_pa_holding_concession", "te_pa_post_word"}, name_keys)
+
+
+class AbroadButtonsTest(unittest.TestCase):
+    """A concession's line is the Abroad row's for Inquire and Expel: the same scripted GUIs, the line as their row."""
+
+    def test_the_line_carries_every_row_field_the_buttons_read(self):
+        triggers = _no_comments(_read(ABROAD_TR)) + _no_comments(_read(PROTECT_TR))
+        fx = _no_comments(_read(ABROAD_FX)) + _no_comments(_read(PROTECT_FX))
+        read = set()
+        for name, source in (("te_pa_ab_can_expel_row", triggers), ("te_pa_ab_row_stands", triggers),
+                             ("te_pa_ab_slot_is_row", triggers), ("te_pa_ab_can_inquire_row", triggers),
+                             ("te_pa_cmd_expel", fx), ("te_pa_cmd_inquire", fx)):
+            read |= set(re.findall(r"var:(te_pa_ab_\w+)", _txt_block(source, name)))
+        self.assertLessEqual({"te_pa_ab_state", "te_pa_ab_n", "te_pa_ab_home", "te_pa_ab_type", "te_pa_ab_inq"}, read)
+        fill = _txt_block(_no_comments(_read(ABROAD_FX)), "te_pa_ab_row_fill")
+        copy = _txt_block(_no_comments(_read(PROTECT_FX)), "te_pa_pr_row_copy")
+        written = set(re.findall(r"name = (te_pa_ab_\w+)", fill + copy)) | set(re.findall(r"TO = (te_pa_ab_\w+)", fill))
+        self.assertEqual(read - written, set())
+        # the Abroad rows and the card's lines are filled by the one effect
+        self.assertIn("te_pa_ab_row_fill = { N = $N$ }", _txt_block(_no_comments(_read(ABROAD_FX)),
+                                                                   "te_pa_ab_row_make"))
+        line = _txt_block(_no_comments(_read(CARD_FX)), "te_pa_k_cn_line")
+        self.assertIn("save_scope_as = te_pa_ab_row_state", line)
+        self.assertIn("scope:te_pa_k_new ?= { te_pa_ab_row_fill = { N = $N$ } }", line)
+
+    def test_a_concession_listed_is_a_foreign_firms_in_the_hosts_state(self):
+        line = _txt_block(_no_comments(_read(CARD_FX)), "te_pa_k_cn_line")
+        self.assertIn("var:te_pa_c$N$_str > 0", line)
+        self.assertIn("NOT = { var:te_pa_c$N$_home ?= scope:te_pa_k_c }", line)
+        refresh = _txt_block(_no_comments(_read(CARD_FX)), "te_pa_cards_refresh")
+        walk = refresh[refresh.index("variable = te_pa_concession_states"):]
+        self.assertIn("owner ?= scope:te_pa_k_c", walk[:walk.index("te_pa_k_cn_line")])
+
+    def test_the_buttons_are_the_abroad_rows_on_our_own_soil(self):
+        line = _no_comments(_type_body(_read(STATE_GUI), "te_state_pa_line"))
+        self.assertIn("te_pa_ab_inquire_button = {", line)
+        self.assertIn("te_pa_ab_expel_button = {", line)
+        at = line.index("te_pa_ab_inquire_button = {")
+        holder = line[:at]
+        holder = holder[holder.rindex("widget = {"):]
+        self.assertIn("ObjectsEqual( State.GetOwner, GetPlayer.Self )", holder)
+        self.assertIn("Not( GetMetaPlayer.IsObserver )", holder)
+        self.assertIn("'(CFixedPoint)6'", holder)
+        for button in ("te_pa_ab_inquire_button", "te_pa_ab_expel_button"):
+            body = _type_body(_read(PA_GUI), button)
+            self.assertIn("AddScope( 'te_pa_ab_row', ScriptContainer.MakeScope )", body)
+
+
+class CardGuiTest(unittest.TestCase):
+    """te_state_pa_card: where it stands, what it lists, and who sees what."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.gui = _no_comments(_read(STATE_GUI))
+        cls.card = _type_body(cls.gui, "te_state_pa_card")
+        cls.line = _type_body(cls.gui, "te_state_pa_line")
+        cls.loc = _all_loc()
+
+    def test_the_card_is_mounted_once_in_the_state_panel(self):
+        panel = re.sub(r"\s+", " ", _no_comments(_read(STATES_PANEL)))
+        self.assertEqual(panel.count("te_state_pa_card = {}"), 1)
+        self.assertIn("te_state_tourism_card = {} te_state_pa_card = {}", panel)
+        overview = _type_body(_read(STATES_PANEL), "state_panel_overview_content")
+        self.assertIn("te_state_pa_card = {}", overview)
+
+    def test_it_lists_the_states_lines_and_hides_while_there_are_none(self):
+        self.assertIn("datamodel = \"[State.MakeScope.GetList('te_pa_st_cards')]\"", self.card)
+        visible = re.search(r'visible = "([^"]+)"', self.card).group(1)
+        self.assertIn("Not( IsDataModelEmpty( State.MakeScope.GetList('te_pa_st_cards') ) )", visible)
+        self.assertIn("GetScriptedGui('te_window_private_actors_tab_sgui').IsShown", visible)
+        self.assertIn('te_state_pa_line = { datacontext = "[Scope.GetScriptContainer]" }',
+                      re.sub(r"\s+", " ", self.card))
+
+    def test_the_firm_shows_as_its_company_or_its_flag(self):
+        self.assertIn("texture = \"[Company.GetCompanyType.GetIcon]\"", self.line)
+        self.assertIn("FancyTooltip_Company = {}", self.line)
+        self.assertIn("datacontext = \"[ScriptContainer.MakeScope.Var('te_pa_k_firm').GetCompany]\"", self.line)
+        self.assertIn("tiny_flag = {", self.line)
+        self.assertIn("datacontext = \"[ScriptContainer.MakeScope.Var('te_pa_k_home').GetCountry]\"", self.line)
+        # a company gone since the refresh draws no icon of it
+        self.assertIn("ScriptContainer.MakeScope.Var('te_pa_k_firm').GetCompany.IsValid", self.line)
+
+    def test_the_arrow_opens_the_window_on_the_players_own_firm(self):
+        at = self.line.index("te_pa_firm_open_button = {")
+        button = _block_from(self.line, at)
+        self.assertIn("datacontext = \"[ScriptContainer.MakeScope.Var('te_pa_k_firm').GetCompany]\"", button)
+        holder = self.line[:at]
+        self.assertIn("ScriptContainer.HasVariable('te_pa_k_firm')", holder[holder.rindex("size = { 24 28 }"):])
+        self.assertIn("ScriptContainer.MakeScope.Var('te_pa_k_home').GetCountry.IsLocalPlayer",
+                      holder[holder.rindex("size = { 24 28 }"):])
+        self.assertIn("Not( GetMetaPlayer.IsObserver )", holder[holder.rindex("size = { 24 28 }"):])
+        # the button is W2's: it sets the window's keys
+        opener = _type_body(_read(PA_GUI), "te_pa_firm_open_button")
+        self.assertIn("'te_pa_actor_focus', Company.GetNameNoFormatting", opener)
+        self.assertIn("'te_popup', 'pa_actor'", opener)
+
+    def test_tooltips_inside_the_card_read_the_line_only(self):
+        keys = set(re.findall(r'tooltip = "(\w+)"', self.line))
+        self.assertGreater(len(keys), 6)
+        seen = set()
+
+        def expand(key, depth=0):
+            if key in seen or depth > 6:
+                return ""
+            seen.add(key)
+            text = self.loc.get(key, "")
+            for inner in re.findall(r"\$(\w+)\$", text):
+                text += expand(inner, depth + 1)
+            for custom in re.findall(r"GetCustom\('(\w+)'\)", text):
+                for _, k in custom_options(custom) if custom.startswith("te_pa_k_") else []:
+                    text += expand(k, depth + 1)
+            return text
+
+        for key in sorted(keys):
+            with self.subTest(key=key):
+                self.assertIn(key, self.loc)
+                body = expand(key)
+                self.assertNotRegex(body, r"\[(?:State|Country)\.", f"{key} reads past its line")
+
+    def test_the_figures_read_the_line(self):
+        for field in ("te_pa_k_v1", "te_pa_k_v2", "te_pa_k_str", "te_pa_k_trouble", "te_pa_k_cost"):
+            with self.subTest(field=field):
+                self.assertTrue(field in self.line or any(field in self.loc.get(k, "")
+                                                          for k in re.findall(r'"(\w+)"', self.line)), field)
+        self.assertIn("ScriptContainer.MakeScope.ScriptValue('te_pa_k_shows_line')", self.line)
+        self.assertIn("ScriptContainer.MakeScope.ScriptValue('te_pa_k_shows_v1')", self.line)
+        self.assertIn("ScriptContainer.MakeScope.ScriptValue('te_pa_k_shows_v2')", self.line)
+        # the lab's edge is the whole country's, and the card says so
+        self.assertIn("te_pa_k_lab_note", self.line)
+        self.assertIn("whole country", self.loc["te_pa_k_lab_note"])
+
+
+class CardWidthTest(unittest.TestCase):
+    """530 outside and 510 inside, as the state view's other full-width cards (the Grand Monument's, the trophies',
+    the tourism card's), and every fixed cell fits its longest text (style guide rule 3)."""
+
+    @classmethod
+    def setUpClass(cls):
+        from test_private_actors_tab import UNITS, _Budget
+        cls.budget = type("B", (_Budget, unittest.TestCase), {"runTest": lambda self: None})()
+        cls.budget.setUpClass()
+        cls.units = UNITS
+        cls.gui = _no_comments(_read(STATE_GUI))
+        cls.card = _type_body(cls.gui, "te_state_pa_card")
+        cls.line = _type_body(cls.gui, "te_state_pa_line")
+
+    def fits(self, key, width, font="row", number="99"):
+        with self.subTest(key=key, width=width):
+            self.budget.fits(key, width, font, number)
+
+    def test_the_card_is_as_wide_as_its_neighbours(self):
+        self.assertIn("minimumsize = { 530 -1 }", self.card)
+        self.assertIn("margin = { 10 8 }", self.card)
+        self.assertIn("minimumsize = { 510 -1 }", self.card)
+        tourism = _type_body(self.gui, "te_state_gm_card")
+        self.assertIn("minimumsize = { 530 -1 }", tourism)
+
+    def test_the_header(self):
+        self.assertIn("size = { 28 28 }", self.line)
+        self.assertIn("minimumsize = { 424 28 }", self.line)
+        self.assertIn("maximumsize = { 424 -1 }", self.line)
+        self.assertIn("size = { 20 28 }", self.line)
+        self.assertIn("size = { 24 28 }", self.line)
+        self.assertEqual(28 + 6 + 424 + 4 + 20 + 4 + 24, 510)
+        # the longest firm name the header shows, with its mark, wraps rather than eliding: two lines
+        for key in ("te_pa_k_head_hq", "te_pa_k_head_works", "te_pa_k_head_quiet", "te_pa_k_head_gone"):
+            self.fits(key, 424, number="East Roman Plantations")
+
+    def test_the_holding_line(self):
+        self.assertIn("size = { 34 22 }", self.line)
+        self.assertIn("maximumsize = { 190 22 }", self.line)
+        self.assertIn("maximumsize = { 126 22 }", self.line)
+        self.assertIn("size = { 148 22 }", self.line)
+        self.assertEqual(34 + 190 + 6 + 126 + 6 + 148, 510)
+        for key in ("te_pa_holding_found", "te_pa_holding_town", "te_pa_town_harsh_name", "te_pa_holding_lab",
+                    "te_pa_holding_concession", "te_pa_post_word"):
+            self.fits(key, 190)
+        self.fits("te_pa_k_str", 126, number="100")
+
+    def test_the_figures(self):
+        # two of the window's te_pa_page_kv cells (label 136, figure 100) after the indent
+        self.assertEqual(34 + 236 + 4 + 236, 510)
+        self.assertGreaterEqual(self.line.count("te_pa_page_kv = {"), 4)
+        for name in ("te_pa_k_v1_label", "te_pa_k_v2_label"):
+            for _, key in custom_options(name):
+                self.fits(key, 136)
+        for key in ("te_pa_k_l_trouble", "te_pa_k_l_cost"):
+            self.fits(key, 136)
+        self.assertLessEqual(len("+100.0%") * self.units["row"] * 1.1, 100)
+        self.assertIn("minimumsize = { 476 -1 }", self.line)
+        self.fits("te_pa_k_lab_note", 476)
+
+    def test_the_buttons(self):
+        self.assertIn("size = { 510 26 }", self.line)
+        self.assertIn("position = { 182 0 }", self.line)
+        self.assertEqual(182 + 160 + 8 + 160, 510)
+
+
+class SelfCheckTest(unittest.TestCase):
+    """§ 7 fact 4: whether the state view lists a state's own list of script containers is unread. The check reads
+    the script half a month on; the play-test row names the fallback."""
+
+    def test_the_self_check_and_its_row(self):
+        fx = _no_comments(_read(DEBUG_FX))
+        arm = _txt_block(fx, "te_pa_debug_card_arm")
+        read = _txt_block(fx, "te_pa_debug_card_read")
+        self.assertIn("te_pa_sc_card_done", arm)
+        self.assertIn("variable = te_pa_st_cards", arm)
+        self.assertIn("variable = te_pa_st_cards", read)
+        self.assertIn("TE_SELF_CHECK OK state_card_list", read)
+        self.assertIn("TE_SELF_CHECK BROKEN state_card_list", read)
+        # a list rebuilt since the arm (a click, the quarter) is a degenerate input: disarmed, armed again later
+        self.assertIn("var:te_pa_st_cards_q", read)
+        self.assertIn("te_pa_debug_card_read = yes", _txt_block(fx, "te_pa_debug_monthly"))
+        self.assertIn("te_pa_debug_card_arm = yes", _txt_block(_no_comments(_read(CARD_FX)), "te_pa_cards_refresh"))
+        doc = _read(PLAYTEST)
+        row = next((line for line in doc.splitlines() if line.startswith("| `state_card_list`")), None)
+        self.assertIsNotNone(row, "no play-test row for state_card_list")
+        self.assertIn("te_pa_rows", row)  # the fallback: the card filters the owner's firm rows by state
+
+
+if __name__ == "__main__":
+    unittest.main()

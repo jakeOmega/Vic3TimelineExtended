@@ -1048,7 +1048,7 @@ te_pa_pp_accept = {
 			set_variable = { name = te_pa_pp_months value = te_pa_pp_countdown }
 			set_variable = { name = te_pa_pp_firm value = scope:te_pa_pq_firm_s }
 			set_variable = { name = te_pa_pp_state value = scope:te_pa_pq_state_s }
-			set_variable = { name = te_pa_pp_n value = scope:te_pa_pp_cand.var:te_pa_pq_n }
+			set_variable = { name = te_pa_pp_n value = scope:te_pa_pp_cand.var:te_pa_pq_n } # REVIEWED 2026-11-29 (tooltip_walk): in a walk (the Forbid of te_pa.140 or of the petition box's Refuse) te_pa_ld_seek's te_pa_pq_* are unwritten, so te_pa_pq_load saves no scope:te_pa_pq_home_s and the limit above stops short of this read; a request kept from before is read whole
 			set_variable = { name = te_pa_pp_prot value = scope:te_pa_pp_cand }
 			scope:te_pa_pq_firm_s = { save_scope_as = te_pa_fm_firm }
 			scope:te_pa_pq_state_s = {
@@ -1531,6 +1531,8 @@ te_pa_cmd_inquire = {
 		}
 	}
 	te_pa_ab_refresh = yes
+	# The second pass's W3: the state card's line of it at once, whose Inquire reads its te_pa_ab_inq.
+	te_pa_cards_refresh_click = yes
 }
 
 te_pa_pr_inquire = {

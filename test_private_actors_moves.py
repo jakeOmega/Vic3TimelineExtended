@@ -138,6 +138,9 @@ class FrameTest(unittest.TestCase):
             "te_pa_ld_seek": "set_variable = { name = te_pa_pq_n",
             "te_pa_pp_end": "te_pa_pp_clear = yes",
             "te_pa_rd_monthly": "remove_variable = te_pa_rd_new",
+            # The second pass's W1: a petition answered from its box clears the move before a Rescue opens its term
+            # (te_pa.101); EarlyAnswerTest pins the order in each kind's branch
+            "te_pa_move_answer_now": "te_pa_move_clear = yes",
         }
         fired = set()
         for rel in sorted((ROOT / "common/scripted_effects").glob("te_pa_*.txt")):
@@ -279,8 +282,131 @@ class KindTest(unittest.TestCase):
         self.assertIn("name = te_pa_l_why", block(MOVES_EFFECTS, "te_pa_move_log_from"))
 
 
+class EarlyAnswerTest(unittest.TestCase):
+    """The second pass, Task W1 (spec § 6.6, plan Review Focus 5): a petition answered from its box, at any point in
+    the countdown. te_pa_move_answer_now saves the firm and the target, clears the move first (as te_pa_move_close does
+    before it fires the event), and then runs, kind by kind, what the end event's option runs: the frame's answer with
+    the same kind, the same reason (0, a player's own) and what the event's immediate stages, opening the second event
+    where the option does."""
+
+    SHAPES = ("grant", "stand", "refuse")
+
+    @classmethod
+    def setUpClass(cls):
+        cls.now = block(MOVES_EFFECTS, "te_pa_move_answer_now")
+        cls.events = {}
+        for rel in EVENT_FILES:
+            cls.events.update({k: v[1] for k, v in parse(rel).items()})
+        cls.end = block(MOVES_EFFECTS, "te_pa_move_end")
+
+    def branch(self, code: int) -> str:
+        m = re.search(r"limit = \{ var:te_pa_move_kind \?= %d \}" % code, self.now)
+        self.assertIsNotNone(m, f"te_pa_move_answer_now has no branch for kind {code}")
+        start = self.now.rfind("if = {", 0, m.start())
+        depth, i = 0, self.now.index("{", start)
+        while True:
+            depth += {"{": 1, "}": -1}.get(self.now[i], 0)
+            if depth == 0:
+                return self.now[start:i + 1]
+            i += 1
+
+    def end_event(self, token: str, code: int) -> str:
+        m = re.search(r"var:te_pa_move_kind \?= %d \}\s*te_pa_move_close = \{ KIND = %s EVENT = (\S+) \}"
+                      % (code, token), self.end)
+        return m.group(1)
+
+    def test_answer_now_clears_before_it_answers(self):
+        # the firm and the target saved before anything clears them
+        saved = self.now.index("var:te_pa_move_firm = { save_scope_as = te_pa_mv_firm }")
+        self.assertLess(self.now.index("save_scope_as = te_pa_home"), saved)
+        self.assertLess(self.now.index("var:te_pa_move_target ?= { save_scope_as = te_pa_mv_target }"),
+                        self.now.index("te_pa_move_clear = yes"))
+        for token, code in kinds().items():
+            with self.subTest(kind=token):
+                body = self.branch(code)
+                cleared = body.index("te_pa_move_clear = yes")
+                answer = body.index(f"te_pa_move_$SHAPE$ = {{ KIND = {token} }}")
+                self.assertLess(cleared, answer)
+                if "trigger_event" in body:
+                    self.assertLess(cleared, body.index("trigger_event"))
+                # the reason is the player's own, as each option sets it
+                self.assertLess(body.index("set_variable = { name = te_pa_move_why value = 0 }"), answer)
+                # the same answers the end event's three options call
+                event = self.events[self.end_event(token, code)]
+                calls = {k for o in (v for k, v in items(event) if k == "option") for k, _ in walk(o)}
+                for shape in self.SHAPES:
+                    self.assertIn(f"te_pa_move_{shape}", calls)
+        # nothing answers before a clear: every frame answer in the effect sits after the first clear
+        first = self.now.index("te_pa_move_clear = yes")
+        for m in re.finditer(r"te_pa_move_(?:\$SHAPE\$|grant|stand|refuse) = \{", self.now):
+            self.assertLess(first, m.start())
+
+    def test_what_the_events_immediates_stage(self):
+        # te_pa.4 (law): the sides for the tooltips and the firms a refusal pays; Take it up and Refuse show the sides
+        law = self.branch(3)
+        self.assertIn("te_pa_pt_save_sides = yes", law)
+        self.assertIn("set_variable = { name = te_pa_pt_n_other value = te_pa_pt_count_against }", law)
+        self.assertIn("te_pa_pt_sides_tt = yes", law)
+        immediate = dict(items(self.events["te_pa.4"]))["immediate"]
+        self.assertIn("te_pa_pt_save_sides", [k for k, _ in walk(immediate)])
+        # te_pa.100 (relief): the line's cost as it stands, for its tooltips and te_pa.101's
+        relief = self.branch(4)
+        self.assertIn("set_variable = { name = te_pa_rl_ev_cost value = te_pa_rl_quote_mv_value }", relief)
+
+    def test_a_rescue_opens_its_term_as_the_option_does(self):
+        relief = self.branch(4)
+        opens = relief.index("trigger_event = { id = te_pa.101 popup = yes }")
+        self.assertLess(relief.index("scope:te_pa_mv_firm = { te_pa_relief_terms_open = yes }"), opens)
+        self.assertLess(relief.index("set_variable = { name = te_pa_rl_terms_firm value = scope:te_pa_mv_firm }"),
+                        opens)
+        self.assertIn("te_pa_move_shape_$SHAPE$ > 0", relief)    # only a Rescue names a term
+        option = text("events/te_pa_relief_events.txt")
+        option = option[option.index("name = te_pa.100.a"):option.index("name = te_pa.100.b")]
+        self.assertIn("te_pa_relief_terms_open = yes", option)
+        self.assertIn("trigger_event = { id = te_pa.101 popup = yes }", option)
+        values = parse(MOVES_VALUES)
+        self.assertEqual({s: values[f"te_pa_move_shape_{s}"][1] for s in self.SHAPES},
+                         {"grant": "1", "stand": "0", "refuse": "-1"})
+
+    def test_a_cleared_move_cannot_be_answered_again(self):
+        # the buttons need a move under way, the country's own firm's
+        sguis = parse(SGUIS)
+        answerable = block("common/scripted_triggers/te_pa_moves_triggers.txt", "te_pa_move_answerable")
+        self.assertIn("has_variable = te_pa_move_firm", answerable)
+        self.assertIn("owner = root", answerable)
+        self.assertIn("has_variable = te_pa_init", answerable)
+        for shape in self.SHAPES:
+            body = dict(items(sguis[f"te_pa_move_{shape}_sgui"][1]))
+            self.assertEqual(dict(items(body["is_valid"])), {"te_pa_move_answerable": "yes"})
+            effect = dict(items(body["effect"]))
+            self.assertEqual(list(effect), ["te_pa_move_answer_now"])
+            self.assertEqual(dict(items(effect["te_pa_move_answer_now"])), {"SHAPE": shape})
+        # the effect itself does nothing once the move is cleared (a second Execute finds none)
+        guard = self.now.index("has_variable = te_pa_move_firm")
+        self.assertLess(guard, self.now.index("save_scope_as = te_pa_home"))
+        # the clear takes the move's firm, and the countdown ends nothing without one
+        self.assertIn("VAR = te_pa_move_firm }", block(MOVES_EFFECTS, "te_pa_move_clear"))
+        monthly = block(MOVES_EFFECTS, "te_pa_move_monthly")
+        self.assertLess(monthly.index("has_variable = te_pa_move_firm"), monthly.index("te_pa_move_end = yes"))
+        self.assertNotIn("te_pa_move_close", monthly)
+
+    def test_the_self_check_has_its_lines_and_row(self):
+        debug = text("common/scripted_effects/te_pa_debug_effects.txt")
+        for verdict in ("OK", "BROKEN"):
+            self.assertIn(f"TE_SELF_CHECK {verdict} petition_answered_early", debug)
+        playtest = (ROOT / "docs/testing/private-actors-playtest.md").read_text(encoding="utf-8")
+        self.assertIn("| `petition_answered_early`", playtest)
+        # armed by the early answer before its clear (it reads the months left), marked by any end after it, read at
+        # the country's monthly pulse
+        self.assertLess(self.now.index("te_pa_debug_early_arm = yes"), self.now.index("te_pa_move_clear = yes"))
+        self.assertIn("te_pa_debug_early_closed = yes", block(MOVES_EFFECTS, "te_pa_move_close"))
+        self.assertIn("te_pa_debug_early_read = yes", block("common/scripted_effects/te_pa_debug_effects.txt",
+                                                            "te_pa_debug_monthly"))
+
+
 class StateActionsTest(unittest.TestCase):
-    # Task 8's End the Relief Line (end_relief) sits in its own row, te_pa_relief_actions, under the same guards
+    # Task 8's End the Relief Line (end_relief) sits on its own row in the firm's group on its page (te_pa_page_firm),
+    # under the same guards
     ACTIONS = ("inquiry", "suit", "audit", "levy", "lift", "charter", "close_press", "end_relief")
     # Task 5a's Close the Press costs through te_pa_sa_close_press_cost (te_pa_sa_cost, or nothing for a Restrained
     # firm's press under Censorship)
@@ -307,9 +433,17 @@ class StateActionsTest(unittest.TestCase):
                 self.assertIn(f"GetScriptedGui('{name}')", self.gui)
 
     def test_the_buttons_sit_under_the_own_country_guard(self):
-        actions = self.gui[self.gui.index("type te_pa_actions = widget {"):]
-        self.assertIn("using = te_own_country_only", actions[:200])
-        self.assertIn("Not( GetMetaPlayer.IsObserver )", actions[:400])
+        # the second pass (Task W2): on the firm's page in the Private Actors window, each under the holding it acts
+        # on or in the firm's own group, and every control the window holds under te_own_country_only
+        # (test_private_actors_window.py's WindowTest)
+        from gui_test_helpers import mod_types, unguarded_controls
+        self.assertEqual([str(f) for f in unguarded_controls({"te_pa_actor_popup"}, mod_types())], [])
+        for action in self.ACTIONS:
+            with self.subTest(action=action):
+                before = self.gui[:self.gui.index(f"GetScriptedGui('te_pa_sa_{action}_sgui')")]
+                guard = before.rindex("using = te_own_country_only")
+                self.assertGreater(guard, before.rindex("\ttype "))
+                self.assertIn("Not( GetMetaPlayer.IsObserver )", before[guard:])
 
     def test_the_costs_scale_with_standing_and_are_bounded(self):
         values = parse("common/script_values/te_pa_actions_values.txt")

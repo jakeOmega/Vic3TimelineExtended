@@ -337,7 +337,8 @@ class SeamTest(unittest.TestCase):
         for name in rows:
             with self.subTest(row=name):
                 self.assertRegex(sync, rf"(TO|name) = {name} ")
-        copy = block(ABROAD_EFFECTS, "te_pa_ab_row_make")
+        # an Abroad row's fields, and a concession's line on the state card, are filled by te_pa_ab_row_fill
+        copy = block(ABROAD_EFFECTS, "te_pa_ab_row_fill")
         for name in abroad:
             with self.subTest(row=name):
                 self.assertRegex(copy, rf"TO = {name} ")

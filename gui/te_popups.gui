@@ -60,6 +60,15 @@
 ###                      gen_space_fleets)
 ###   sr_land_<n>        fleet slot n's Marines: where its marines land and
 ###                      embark, and how many (te_sr_land_popup, likewise)
+###   pa_actor           the Private Actors window: one firm's page, with
+###                      every firm of the country listed at its left
+###                      (te_pa_actor_popup, te_pa_widgets.gui). The firm
+###                      shown is a second client-side key, te_pa_actor_focus
+###                      (its company's GetNameNoFormatting), set by the arrow
+###                      at the end of a roster row and by the window's own
+###                      list. Its content sits under the tab's scope-free
+###                      gate with the player as Country, as below; it has no
+###                      journal entry to read.
 ### --- Help pages (charts-help-national-info plan, PRs H1 and H2) --------
 ###   help_<key>         a system's Help page, te_<key>_help_popup (a
 ###                      te_ui_help_popup), in the system's widget file: its
@@ -102,6 +111,8 @@ widget = {
 	te_sr_ftarget_popup = {}
 	te_sr_xfer_popup = {}
 	te_sr_land_popup = {}
+	### The Private Actors window (the second pass, Task W2).
+	te_pa_actor_popup = {}
 
 	### --- Help pages (charts-help-national-info plan, PRs H1 and H2) ----
 	te_banking_help_popup = {}

@@ -24,7 +24,13 @@ self-check; the lift at the seat rests on Task 6's `state_throughput_reach`). Ta
 concession, rivalry, Trouble, bribes and hired force, the host's Expel, the Abroad section and the Map Room's
 Concessions map (items 117 to 134, and the `state_holds_company` and `involvement_added` self-checks; the concession's
 throughput rests on `state_throughput_reach` too). The fixes after review A (the chassis, the trust, the frame and the
-state's actions) add items 150 to 160.
+state's actions) add items 150 to 160. The second pass's rules track adds Market Power and the real headquarters
+(the `power_parts` self-check, and `firm_hq` rewritten), strength bought, kept and capped (items 161 to 166, and the
+`strength_bought` self-check), Funds as the firm's own money (items 167 to 172, and the `funds_retained` self-check),
+the scales and the row's figures (items 173 to 175) and two fixes from the smoke run (items 176 and 177, and
+`firm_research` rewritten). Its window track adds the petition box and the one-line row (items 178 to 182, and the
+`petition_answered_early` self-check), the Private Actors window (items 183 to 192) and the state card (items 193 to
+200, and the `state_card_list` self-check); the polish after the first look in game adds items 201 to 205.
 
 ## Self-checks
 
@@ -45,6 +51,7 @@ turn-time checks wait for 20 firms, so the first lines come within a few months 
 | `ledger_size` | the first "holds 40% of its sector" line (verb 11) | the entry's size equals the share it was saved from | the size didn't arrive: a saved scope value reads as nothing in `set_variable` | stage the size in a country variable for `te_pa_ledger_add`, as `un_ledger_log_add` stages its amount |
 | `cartel_rents` (probe 2) | armed when a cartel's modifier is first applied (a quarter after it forms, strength 5 or more), read at the owner's next monthly pulse | `country` falls by `want` (the cut its strength asks, to 0.002): the modifier's multiplier, `var:te_pa_cm_<type>`, resolved against the owner; and where `seat_has=1`, the seat building's own read falls by it too: a country's `building_<type>_throughput_add` reaches the type's buildings | `country` off: the multiplier didn't resolve (the wrong ROOT) or the type isn't registered, or another cartel of a building type the two share moved the sum in the same quarter (read the numbers); `seat` off with `country` right: the country line doesn't reach the buildings | a restricted production method switched in on the firm's buildings (`activate_production_method`, one per building type, in place of the throughput line; the method's switch back when the cartel ends) |
 | `charter_monopoly` | armed at the first monopoly charter granted (on a petition or from Grant a Charter), read at the owner's next monthly pulse | `held=1 any=1`: `add_company_monopoly = bt:<its main building type>` gave the company the engine's monopoly on that type, and both `company_has_building_type_monopoly` and `company_has_monopoly` read it | both 0: the effect gave nothing (or the reads fail); `held=0 any=1`: a monopoly, but not on that type, or the type read fails | the block form, `add_company_monopoly = { building_type = bt:<type> }`, in `gen_private_actors.py`'s `render_charter`; failing that, the charter rests on its lawful, permanent cartel alone (built) |
+| `petition_answered_early` (spec § 7 fact 5) | armed at the first petition answered from the tab's petition box (`te_pa_move_answer_now`, before its clear), with the month it was answered and the month it would have ended; read at that country's first monthly pulse after the old deadline | `ended=0 gap=1 open=0`: no end event fired after the answer, the gap began at the answer's month (`te_pa_move_last`), and no move is under way: an answer run from a scripted GUI leaves the frame sound | `ended=1`: an end came after the answer, so the scripted GUI's clear did not hold and the event at the old deadline fired too; `gap=0`: the gap did not begin at the answer; `open=1`: the move is under way again. A clear since that was not an end (the rule switched off and on) moves the gap's start and disarms the check, which then waits for the next early answer | the buttons set the answer and the event at the end applies it: they set a country variable for the shape, `te_pa_move_end` reads it in place of the event, and the box says the answer is given and lands at the end |
 | `law_progress` (probe 10) | armed at the first firm's speed (`te_pa_do_speed`), just before its `add_law_progress`; read at the country's next monthly pulse | `same=1` with the phase the same or later, or `passed=1`: progress added from a pulse leaves the enactment sound; `with_setback=1` says a firm set the same law back within the year too (probe 10's second question). The checkpoint's bar itself has no script read: item 47 watches it | `same=1` with an earlier phase: the progress set the enactment back; `same=0 passed=0`: the enactment ended unpassed (broken, or a failure the engine rolled: read the law panel's history) | a timed `country_law_enactment_success_add` modifier in place of `add_law_progress`, as vanilla's strike events use |
 | `momentum_from_pulse` (probe 9) | armed at the first campaign money that buys momentum (`te_pa_campaign_spend`, in a campaign); the party's momentum read just before, at once after, and at the country's next monthly pulse | `momentum` rose by half the amount or more at once: `add_momentum` from a pulse moves the party's momentum; `in_government` says whether it was a governing party (probe 9's "for any party") | no rise at once: if `month` rose by the amount, the effect waits for a tick and works (move the OK to the month's read); if not, it does nothing from a pulse | patronage everywhere: `te_pa_cm_momentum_form` = `always = no` |
 | `ai_keeps_enactment` (probe 13) | armed when an AI government that took up a firm's petition for a law starts enacting it from script (`te_pa_pledge_start`, `start_enactment`, while it enacts nothing); read three months later | `same=1` (still enacting it) or `passed=1`: an AI country keeps an enactment script started; `now=1` says the enactment began at once | `now=0`: `start_enactment` started nothing; `now=1 same=0 passed=0`: the AI dropped it at its review (or it failed on its own: read the law panel's history) | the AI's pledge is only the head start: take `start_enactment` out of `te_pa_pledge_start`, and the free speed (and the kept line) comes when the AI enacts the law by itself |
@@ -58,6 +65,7 @@ turn-time checks wait for 20 firms, so the first lines come within a few months 
 | `colonization_rights_pact` (probe 5's answer) | armed at the first colonization rights Back on the frontier creates (the host, the trading post's state, the home, whether its law has colonial affairs); read at the home's monthly pulse a month later | `pact=1 truce=1`: the home holds vanilla's `colonization_rights` pact over the host and the two-way truce its requirement reads, so `create_diplomatic_pact` makes a pact vanilla marks unselectable (`colony` says whether a colony of the home grows in the state region yet) | `pact=0`: the engine refused the pact or its requirement cancelled it at once (`truce` says whether the truce held) | built and automatic: while the home holds no rights over the host, the trading post's colony growth twice over (`te_pa_cn_post_write`); else a play of the mod's own with the `colonization_rights` war goal |
 | `play_from_script` (probe 6) | armed at the first play pressed over a lost pledge (`te_pa_rd_press`); read at the home's next monthly pulse | the home leads a play the host is party to, or is at war with it: vanilla's `dp_give_foreign_investment_rights`, `dp_open_market` or `dp_make_protectorate` started from script | no play of the home's against the host a month on: the type's `possible` (aggressive plays permitted, the interest marker investment rights requires) or the engine refused it | a play type of the mod's own for each of the three, as `dp_te_independence_war` is (not built) |
 | `involvement_taken_back` (probe 1, its negative half) | armed at the first Involvement of 2,500 or more taken back (Forbid's Comply or Stay quietly, Enforce the Order won, Compensate) where the home holds a tier in the region; read a month later | the home's tier in the region fell: a negative `add_involvement` takes Involvement back | the tier did not fall: it takes nothing back, or the home's other Involvement there holds the tier (look at the diplomatic lens's figure before and after) | take nothing back (spec § 16, probe 1); drop the add in `te_pa_pr_take_back` |
+| `state_card_list` (spec § 7 fact 4; the second pass, Task W3) | armed at the end of a country's quarterly `te_pa_cards_refresh` on the first state it gave the state card's lines, with their count and the month they were made (`te_pa_st_cards_q`); read at that country's first monthly pulse a month or more later | `lines` = `read`, one or more: the state's own variable list `te_pa_st_cards` still holds every line (a script container parented to the state, tag `te_pa_card`) a month on. Whether the state view draws them (`State.MakeScope.GetList`, as `gm_trophies_here` does) is the in-game item's, which no script can read | `read` below `lines`: the containers did not last on the state's list. A list rebuilt since (a click's refresh, the quarter), cleared (the rule off) or rebuilt by another owner disarms the check, which then arms at the next refresh | the card filters the owner's firm rows (`te_pa_rows`) by state, and a host's concessions by its Abroad rows (`te_pa_ab_here`), with no list on the state |
 
 ## An observer run (Task 11a)
 
@@ -151,9 +159,11 @@ python3 scripts/analysis/ai_probe_report.py report <run folder>/fixture_debug.lo
     first, each "<firm> <what it did>" and its hover "Recorded N months ago". After the ledger has passed 20 lines (a
     few years of a large country) the order still holds (`te_pa_ledger_view`). A dissolved firm's lines read "A
     dissolved firm …" and log nothing. Secret moves ("Author unknown: a firm …") come with Task 4.
-18. **The overview.** Prospering, Steady and Failing add up to Firms; Largest Firm names the firm with the highest
-    share and its share, its name shrinking rather than ending in "..." when long; Common Goal names the goal most
-    firms hold. They follow the month's pulse, so a turn's change shows on the 1st.
+18. **The overview.** Prospering, Steady and Failing add up to Firms; Condition's arrow points up while more firms
+    prosper than fail, down while more fail, and level when as many do each; Market Power names the firm with the
+    most Market Power and its figure ("Highest: N", the figure its page's headline gives; "None" until a firm has had
+    a turn on the second pass's build), its name shrinking rather than ending in "..." when long; Common Goal names
+    the goal most firms hold. They follow the month's pulse, so a turn's change shows on the 1st.
 19. **Verbs.** With the rule on for five years in a large 1900 country (Britain, Germany, the United States), the ledger
     shows trust lines (verbs 20 to 29). A firm seeking Dominance below half its sector queues a level of its main
     building type at its seat once a year (`te_pa_expands` counts them; the construction queue shows the private level):
@@ -744,8 +754,6 @@ python3 scripts/analysis/ai_probe_report.py report <run folder>/fixture_debug.lo
     state's `te_pa_st_gen_ver` to 1 where a foundation, a company town or a concession stands: at its next pulse the
     modifiers come off and go straight back under the same firm's name (read the state's modifiers before and after).
 
-<!-- Numbering: the second pass's Window track (branch pa-window) numbers its own new items from 161 too. Neither branch renumbers; the merge of the second renumbers its items after the first's. -->
-
 ### Second pass: strength is bought, kept and capped (Task R2)
 
 161. **A save from the first version.** Load a save with a press or a cartel at 100 that a Tolerated firm holds
@@ -823,3 +831,168 @@ python3 scripts/analysis/ai_probe_report.py report <run folder>/fixture_debug.lo
     apart (§ Self-checks): `scale=points` or `scale=share` settles the second reading and says the grant lands;
     `landed=no` leaves the first, and then the technology panel on the named technology says whether its bar moved
     by the amount (item 73). Read the line in the next run's `debug.log` and record which.
+
+### Second pass: the petition box and the roster's row (Task W1)
+
+178. **The box shows and goes.** With a firm's petition under way, the tab shows the petition box straight under the
+    overview (full screen, under it in the first column): the firm's icon and "<firm> asks for <what>", the months left
+    at the right of the heading, "Left unanswered: <the posture's default>", and Grant, Stand Aside and Refuse. With no
+    petition, no box and no gap. The firm's row carries the petition mark; no other row does.
+179. **Each answer, early.** For each kind (a charter, a suit, a law or a tariff, relief, protection), answer once with
+    each button in the countdown's first month, on copies of one save. Each button's hover gives what it does now and
+    the posture's default, as the end event's option of that shape would; the click does what that option does, the
+    ledger line is the same ("has its petition granted" and so on), the box and both alerts go at once, and no event
+    comes at the old deadline. A Rescue where we could name a term opens `te_pa.101` at once, and its choice lands as
+    from the event. The law's Grant and Refuse hovers list the firms for and against.
+180. **One answer only.** Click an answer twice quickly: one ledger line, one answer. Answer on the month the countdown
+    ends (`te_pa_move_months` 1, then click before the pulse): one answer, and no event after it.
+181. **Another country's petition.** Open another country's National Info Private Actors tab while it has a petition
+    under way: the box shows its firm, the ask and the months, with no buttons; the rows have no arrow.
+182. **The row on one line.** Each row is one line: icon, name (two lines at most, cut with an ellipsis), the goal over
+    its keyword, three short bars (Funds, Connections, Standing; each hover gives the figure and what it means), the
+    chips in two rows, the petition mark, the arrow. Hover the keyword: the concept's text. Hover the goal cell: the
+    goal, the keyword and the reading behind it ("Input Prices: Iron costs 34% more than its base price."). A firm with
+    no goal reads "No Pressing Aim" and no keyword. The arrow sets `te_pa_actor_focus` and `te_popup` (the window
+    itself is Task W2's).
+
+### Second pass: the Private Actors window (Task W2)
+
+183. **Opening it.** A roster row's arrow opens the Private Actors window on that firm: the country's firms at the
+    left (icon, name, the petition mark beside the one petitioning), the firm shown greyed there, its page at the
+    right. Click another firm: its page replaces the first. Close with the X, with Escape and with a click outside.
+    The arrow on a state card's line of our own firm opens it the same way (item 198). With no firm named (the
+    console: clear `te_pa_actor_focus`) one line asks for one; with the rule off one line says so.
+184. **The page's head.** The company's icon with vanilla's company tooltip, the name, the posture with Favor,
+    Tolerate and Restrain (the one in force grayed; a click changes it, the posture's line and the ledger follow at
+    once), the executive, the headquarters' state and, where the works stand elsewhere, the works' (one state only
+    where they are the same; the seat alone before the firm's first turn on this build), the goal and its keyword.
+    Compare the headquarters' state with vanilla's company panel.
+185. **The petition box on the firm's page.** While a firm's petition runs, its page shows the tab's box under the
+    head; no other firm's page does. Hover each part: the heading, the months, the ask, "Left unanswered", each button
+    (what it does now; the reason when grayed). Answer from the page: the box goes from the page and the tab at once,
+    both petition marks and both alerts go, and the ledger's line follows, as from the tab (item 179).
+186. **The left column, before and after a turn.** On a save from the first version, before a firm's first turn or
+    quarter on this build, Currencies' year (income, spending, Connections and Standing), Market Power's parts and
+    Boldness's terms read "Not read yet" with their bars at 0, and nothing is drawn out of place; Boldness's total
+    shows, with the ladder's three lines on its bar, each line's hover its step. Each fills at the firm's next turn
+    or quarter, Reach's largest part marked, and Boldness's terms add up to its total (item 174). The goals: eight
+    bars, the held one ticked, its pressure and weight on each hover; the position under them (the law, Grievance,
+    campaign money, a pledge, a retrenchment) as the old detail had it.
+187. **Holdings and Show All.** A firm with four holdings or more shows three cards and Show All; Show All lists the
+    rest and turns to Show Fewer, and stays open on the next firm's page. The order: bring suit against one firm's
+    cartel (or, with the console, give a concession Trouble 50 or more), and that card goes first, its status word at
+    the right saying why; the order's hover (the heading's count, the status word) gives the rule; ties go by
+    strength, then the chips' order. A firm with no holding reads "None"; a secret cartel draws no card.
+188. **The state's actions on the cards.** Each button sits on the card of the holding it acts on (Bring Suit, Levy
+    on Rents or Lift the Levy, Grant a Charter on the cartel's; Close the Press on the press's; Break the Town on the
+    company town's; Enforce the Order on the concessions'), and Inquiry, Audit the Regulator, Send Troops,
+    Arbitrate and End the Relief Line after the cards. Each grayed one says why; each click does what the old
+    detail's did, and the card shows it at once.
+189. **Property.** Open Property (it starts collapsed): the headquarters' assets, a line a building with its icon,
+    its name and state and the levels owned, vanilla's hover on each, the same buildings and levels as vanilla's
+    company panel. With Charters of Commerce each regional headquarters follows under its own heading; without the
+    DLC only the headquarters shows, and nothing logs. A company whose headquarters is not built yet reads one line.
+190. **Recent.** The firm's own lines of the ledger's last 20, newest first, each with the tab's hover; a line still
+    "Author unknown" is not among them; a firm with none reads "None".
+191. **The company icon's click.** On the page's head a click closes the window and opens vanilla's company panel
+    on the firm; on the roster row and in the petition box a click opens the company panel.
+192. **A first-open hitch.** On a late save with 20 firms or more, open the window and switch firms quickly: note
+    any hitch on the first open and on each switch (only the shown firm's page is built). With it open at speed 5,
+    the frame rate should drop no more than with the tab open.
+
+### Second pass: the state card (Task W3)
+
+193. **Showing and hiding.** A state holding one of our firms' works, headquarters, foundation, company town or
+    laboratory, a trading post or a foreign firm's concession shows a Private Actors card at the foot of its
+    Overview, under the tourism card; a state with none shows no card and no gap. The lines come at the country's
+    first quarter on this build, and after Expel, Inquire and Break the Town at once (item 196). A firm's lines in one
+    state stand under its name once; a trading post on a colony state where its firm has another line joins them,
+    and where another firm's line or a foundation with no firm stands there too it carries its firm's name again.
+194. **Each figure against the state's breakdown.** For each kind, hover the state's own figure and compare the
+    modifier's line with the card's: a foundation's education access and mortality, a mild town's radicals from
+    changes in standard of living and its migration pull, a harsh town's throughput, a concession's throughput
+    (whoever owns the buildings), a trading post's colony growth, and the relief works at the works while a relief
+    line runs. Each matches to the rounding. The laboratory's throughput matches the country's modifier, and its note
+    says so.
+195. **A quiet concession.** A foreign firm that keeps its concession in our state quietly (item 142) reads "A
+    Foreign Firm", with the concession's chip, no flag and no arrow, and its hover names no firm.
+196. **Inquire, Expel and Break the Town update the card at once.** On a foreign firm's concession in our state, the
+    card's Inquire and Expel do what the Abroad row's do, with the same hovers; after either, the line shows the
+    inquiry or the declared expulsion at once. Break the Town on a harsh company town (the firm's page): its line
+    leaves the state's card at once.
+197. **No buttons for others.** An observer sees the card with no buttons and no arrows. Another country's state
+    (open it from the map) shows its card, a foreign concession there without Inquire and Expel, and its firms'
+    lines without the arrow.
+198. **The arrow.** On our own firm's first line in a state, the arrow opens the Private Actors window on that firm
+    (item 183); closing it leaves the state view as it was.
+199. **The rule off.** Switch the rule off: every card goes at once (its gate), and the lines with the teardown.
+    Switched back on, the cards return at each country's next quarter.
+200. **Two GUI forms no mod panel had used.** (a) `GetVariableSystem.Set` with a value read at the click
+    (`'te_pa_actor_focus', Company.GetNameNoFormatting`): from the row, the window's list and the state card the
+    window opens on the firm clicked, never an empty or stale name. (b) `.IsSet` on a variable in the GUI
+    (`Country.MakeScope.Var('te_pa_move_firm').IsSet`): the petition box, its panel and both marks show while a
+    petition runs and hide when it ends, answered early or at its event, and with no petition the tab has no gap and
+    `error.log` no GUI line for them. If (a) fails: a key a firm, `Concatenate( 'te_pa_actor_', … )`, as the old
+    detail's `te_pa_firm_open_<name>` was. If (b) fails: gate on the guarded `te_pa_v_move_months` above 0.
+
+**Seen in game on 2026-11-29** (a copy of the owner's September 1882 Byzantium save, after the setup that runs each
+firm's turn and the quarter). The petition box drew under the overview with its three buttons (Peloponnese Metals
+asking for a monopoly charter, six months left, "Left unanswered: Favored, it is granted"). The roster's rows were
+one line each, the goal over its keyword. The window opened on Kouppas with real figures: Market Power 16 from Hold
+90% and Reach 18%, its cartel ended (the Recent line), its press at 98 above a ceiling of 50 and its foundation at 62
+above a ceiling of 60, each card's ceiling a line on its bar. The state card drew at the foot of Stereá Elláda's
+Overview, so the state's list of script containers is readable from the GUI (the design's § 7 fact 4 holds). Not
+seen: any hover, a button pressed, the Property section opened, Show All (Kouppas holds three holdings), another
+country's state. The look found the five fixes items 201 to 205 check (screenshots on D:,
+`vic3te-data/pa-second-pass/shots/`).
+
+### Second pass: the polish after the first look
+
+201. **The petition box draws the firm's icon once.** The box's large company icon, then "<firm> asks for <what>"
+    with the name in the company's link color and no small icon before it (`GetNameNoIcon`). Hover the name: vanilla's
+    company tooltip.
+202. **A long name in the window's list.** "East Roman Plantations Inc." reads on two lines with no "..."; the rows
+    of shorter names keep the list's height. Give a firm a long name (a save with a dynamic name of 40 letters or
+    more, or rename a company where the game allows it): its row grows to three or four lines and its neighbours move
+    down, nothing overlaps, and the hover gives the name whole. A single word wider than the line (an Austrian game's
+    "Erste Brünner Maschinenfabriks-Gesellschaft") may still elide that word: note whether the game breaks it at the
+    hyphen. If the row does not grow (the `container` with `resizeparent`, vanilla's `add_wargoal_type_item` form),
+    fall back to a fixed 212 × 46 with `fontsize_min = 12`, as vanilla's window headers shrink.
+203. **Signs and colors.** On each card and each state card line, every effect figure carries its sign and is green
+    when it is good for the country and red when bad: a foundation's "+6%" education and "-3%" mortality, both
+    green, on its card and its state's line alike; a cartel's throughput ("-N%") and the Funds its rents add ("+N%"),
+    both red; the captured regulator's cut to its cartel's exposure ("-N%") red; the press's own exposure "-29" red, its rivals' "+29" green, its campaign
+    money "+24%" in the plain figure color; a town's throughput, radicals and migration pull green, its Connections
+    plain; a laboratory's research and throughput green; a concession's throughput, a trading post's colony growth
+    and the relief works green on the state card. The state card's "+" comes from the `=` format flag: if it prints
+    no "+", the figure's sign is missing but its color holds.
+204. **Points Bought.** Under Spending Last Year the first line reads "Points Bought", and its hover what the firm
+    paid for new points of strength.
+205. **The Concessions card.** A firm with one concession: the card's head says "Above Ceiling" (or Unpaid,
+    Troubled, Contested) at the right; no "Strongest" bar and no summary line; the concession's row gives its state
+    and Trouble, its strength on a bar with its ceiling as a line (hover: what raises the ceiling), the ceiling, the
+    next point and the upkeep, and no status line of its own. A firm with two or more: the "Strongest" bar with "N
+    abroad", "Most Troubled: <state>, N Trouble", then each row, each with its own Above Ceiling or Unpaid in red. An
+    expulsion declared shows its red line on its row either way. The overview's Market Power box (item 18) names
+    Kouppas with "Highest: 16" on the 1882 save.
+
+### Second pass: the goals as concepts, and the second look's two leftovers (2026-11-29)
+
+206. **The goals as concepts.** Hover a goal's name in each of its four places: the roster row's goal cell (over its
+    keyword), the firm page's header ("Goal: ... Why: ..."), each of the page's eight goal bars, and the overview's
+    Common Goal box. Each shows the goal's concept: its full name as the heading ("Security of Its Assets Abroad",
+    even where the label reads "Security Abroad") and its three parts, each reason keyword in it a link of its own.
+    The cell or row around the word keeps its own hover: on the row, beside the words, the goal, the keyword and the
+    reading; on a bar, the pressure and weight; on the box, the count. Note what the game does where a link sits
+    inside a widget with a hover of its own (the keyword's case, item 182, also unseen): the word's concept, the
+    widget's hover, or both. If the widget's hover always wins, the goal's name and the keyword lose their concepts
+    there, and the fallback is a plain name with the concept named in the widget's hover. The goal and the keyword
+    now both print in the link color: note whether the row's two lines still read apart.
+207. **Reach's mark at 0.** A firm whose Reach reads 0% (East Roman Plantations Inc. on the 1882 save: Market Power 0,
+    Reach 0%) shows no mark beside any part; a firm whose Reach reads 1% or more marks its largest part.
+208. **The overview's Market Power box on an older save.** Load a save from before the box read Market Power, look
+    before the first month passes: the box reads "Highest: 0" over "None", not over a firm's name. After the first
+    monthly pulse it names the firm with the most Market Power and its figure, and Common Goal counts the goals the
+    firms hold then. The in-game setup that runs every firm's turn by console (`verify_window/pa_window_setup.txt` on
+    D:) does not refresh the overview: end it with `te_pa_ov_refresh = yes`, or the two boxes read the old build's
+    figures until the month passes.
