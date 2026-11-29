@@ -1103,3 +1103,10 @@ good (−10 to +5).
     term +15, and the page's Grievance hover and the Boldness bar's hover give the fade as 5% a year. A firm that never
     had one reads "None". Rescue a firm whose Grievance has faded below one: it reads "None" after, never a negative
     figure.
+222. **A firm asks for a trade policy.** Under Protectionism, find a firm whose market exports its output (its page's
+    trade readings) seeking A Friendly Law: once Free Trade favors it more than any law of its sector, its reason
+    names Free Trade and its petition asks for it, the firms whose output the market imports stand against it and the
+    exporters for it, and the end event names Free Trade. Take it up: the pledge is kept when Free Trade is enacted
+    within two years. Under Free Trade a firm whose output the market imports asks for Protectionism. No firm asks
+    for Isolationism, the Canton System or Sakoku. While Mercantilism is enacted from Protectionism, exporters back
+    the side for it; enacted from Free Trade, against it.

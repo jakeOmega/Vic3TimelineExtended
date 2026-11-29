@@ -35,7 +35,7 @@ te_pa_gen_post_colony_growth = 0.25
 # the firms, the countries and the states keep the one their numbers were written under (te_pa_g_ver,
 # te_pa_gen_ver, te_pa_st_gen_ver), and a stale one is re-derived or lapses (te_pa_gen_ver_check,
 # te_pa_gen_ver_state, te_pa_core_effects.txt).
-te_pa_gen_version = 77877
+te_pa_gen_version = 44548
 
 # Each good a sector reads: the home market's price over base, less 1, signed, built from both clamped
 # halves (scripting_best_practices.md § "Is it signed below base price?"). te_pa_gen_price_<good> is
@@ -305,8 +305,22 @@ te_pa_gen_campaign_share = {
 	max = 1
 }
 
+# Scope: a country. Its trade policy's place on the firm's protection axis (private_actors_config.
+# TRADE_POLICIES, the owner's of 2026-11-29): 0 the freest, 3 a policy closed to trade; 0 with none listed.
+# A trade policy's stance for a firm is its protection stance signed by the move from this place.
+te_pa_gen_trade_pos = {
+	value = 0
+	if = { limit = { has_law = law_type:law_free_trade } value = 0 }
+	else_if = { limit = { has_law = law_type:law_protectionism } value = 2 }
+	else_if = { limit = { has_law = law_type:law_mercantilism } value = 1 }
+	else_if = { limit = { has_law = law_type:law_isolationism } value = 3 }
+	else_if = { limit = { has_law = law_type:law_canton_system } value = 3 }
+	else_if = { limit = { has_law = law_type:law_sakoku } value = 3 }
+}
+
 # Scope: a company. Its stance on each covered law, -2 (burdens it) to +2 (favors it): § 8.1's table
-# (private_actors_config.LAW_TABLE), summed over its sector and clamped. A law with no terms reads 0.
+# (private_actors_config.LAW_TABLE), summed over its sector and clamped, then the trade policies a firm may
+# ask for (TRADE_POLICIES), its protection stance signed by the move. A law with no terms reads 0.
 
 # 1. law_traditionalism (lawgroup_economic_system): Investment pool efficiency -50% for capitalists,
 # shopkeepers and four more classes, and +25% self-investment: the money that builds industry stays home. The
@@ -812,6 +826,39 @@ te_pa_gen_stance_law_publicly_funded_elections = {
 	max = 2
 }
 
+# 54. law_free_trade (lawgroup_trade_policy): No import or export tariff, trade advantage +25%; its
+# description: "the free exchange of goods must not be impeded". The freest: an exporter's, or a firm that
+# imports its inputs.
+te_pa_gen_stance_law_free_trade = {
+	value = 0
+	if = { limit = { owner = { te_pa_gen_trade_pos > 0 } } subtract = te_pa_trade_stance_value }
+	min = -2
+	max = 2
+}
+
+# 55. law_protectionism (lawgroup_trade_policy): Import and export tariffs +50%; its description: "our
+# industries must be protected from the depredations of foreign market actors". The most shielding of the open
+# policies: a firm whose output the market imports.
+te_pa_gen_stance_law_protectionism = {
+	value = 0
+	if = { limit = { owner = { te_pa_gen_trade_pos < 2 } } add = te_pa_trade_stance_value }
+	else_if = { limit = { owner = { te_pa_gen_trade_pos > 2 } } subtract = te_pa_trade_stance_value }
+	min = -2
+	max = 2
+}
+
+# 56. law_mercantilism (lawgroup_trade_policy): Import tariff +50% and import advantage -25%, but export
+# tariff only +20% and export advantage +25%; its description: "an export-focused economy". It shields the
+# home market as much as Protectionism and favors its exporters, so it sits between Free Trade and
+# Protectionism.
+te_pa_gen_stance_law_mercantilism = {
+	value = 0
+	if = { limit = { owner = { te_pa_gen_trade_pos < 1 } } add = te_pa_trade_stance_value }
+	else_if = { limit = { owner = { te_pa_gen_trade_pos > 1 } } subtract = te_pa_trade_stance_value }
+	min = -2
+	max = 2
+}
+
 # Scope: a company. Its stance on the law the home country is enacting; 0 when none, or not covered.
 te_pa_gen_stance_enacting = {
 	value = 0
@@ -865,6 +912,9 @@ te_pa_gen_stance_enacting = {
 		else_if = { limit = { owner = { is_enacting_law = law_type:law_unregulated_donations } } value = te_pa_gen_stance_law_unregulated_donations }
 		else_if = { limit = { owner = { is_enacting_law = law_type:law_donation_limits } } value = te_pa_gen_stance_law_donation_limits }
 		else_if = { limit = { owner = { is_enacting_law = law_type:law_publicly_funded_elections } } value = te_pa_gen_stance_law_publicly_funded_elections }
+		else_if = { limit = { owner = { is_enacting_law = law_type:law_free_trade } } value = te_pa_gen_stance_law_free_trade }
+		else_if = { limit = { owner = { is_enacting_law = law_type:law_protectionism } } value = te_pa_gen_stance_law_protectionism }
+		else_if = { limit = { owner = { is_enacting_law = law_type:law_mercantilism } } value = te_pa_gen_stance_law_mercantilism }
 	}
 }
 
@@ -973,6 +1023,9 @@ te_pa_gen_stance_best_available = {
 	if = { limit = { te_pa_gen_stance_law_unregulated_donations > 0 owner = { te_pa_gen_law_open_law_unregulated_donations = yes } } min = te_pa_gen_stance_law_unregulated_donations }
 	if = { limit = { te_pa_gen_stance_law_donation_limits > 0 owner = { te_pa_gen_law_open_law_donation_limits = yes } } min = te_pa_gen_stance_law_donation_limits }
 	if = { limit = { te_pa_gen_stance_law_publicly_funded_elections > 0 owner = { te_pa_gen_law_open_law_publicly_funded_elections = yes } } min = te_pa_gen_stance_law_publicly_funded_elections }
+	if = { limit = { te_pa_gen_stance_law_free_trade > 0 owner = { te_pa_gen_law_open_law_free_trade = yes } } min = te_pa_gen_stance_law_free_trade }
+	if = { limit = { te_pa_gen_stance_law_protectionism > 0 owner = { te_pa_gen_law_open_law_protectionism = yes } } min = te_pa_gen_stance_law_protectionism }
+	if = { limit = { te_pa_gen_stance_law_mercantilism > 0 owner = { te_pa_gen_law_open_law_mercantilism = yes } } min = te_pa_gen_stance_law_mercantilism }
 }
 
 # Scope: a company. Its executive's temperament on each axis (§ 5.3; private_actors_config.TRAIT_TEMPERAMENT
@@ -13431,6 +13484,9 @@ te_pa_gen_enacting_law_index = {
 		else_if = { limit = { is_enacting_law = law_type:law_unregulated_donations } value = 51 }
 		else_if = { limit = { is_enacting_law = law_type:law_donation_limits } value = 52 }
 		else_if = { limit = { is_enacting_law = law_type:law_publicly_funded_elections } value = 53 }
+		else_if = { limit = { is_enacting_law = law_type:law_free_trade } value = 54 }
+		else_if = { limit = { is_enacting_law = law_type:law_protectionism } value = 55 }
+		else_if = { limit = { is_enacting_law = law_type:law_mercantilism } value = 56 }
 	}
 }
 
@@ -16098,6 +16154,27 @@ te_pa_gen_ig_stake_stance = {
 		else_if = { limit = { law_stance = { law = law_type:law_publicly_funded_elections value < disapprove } } value = -2 }
 		else_if = { limit = { law_stance = { law = law_type:law_publicly_funded_elections value < neutral } } value = -1 }
 	}
+	if = {
+		limit = { scope:te_pa_stake_firm ?= { var:te_pa_stake_law ?= 54 } }
+		if = { limit = { law_stance = { law = law_type:law_free_trade value > approve } } value = 2 }
+		else_if = { limit = { law_stance = { law = law_type:law_free_trade value > neutral } } value = 1 }
+		else_if = { limit = { law_stance = { law = law_type:law_free_trade value < disapprove } } value = -2 }
+		else_if = { limit = { law_stance = { law = law_type:law_free_trade value < neutral } } value = -1 }
+	}
+	if = {
+		limit = { scope:te_pa_stake_firm ?= { var:te_pa_stake_law ?= 55 } }
+		if = { limit = { law_stance = { law = law_type:law_protectionism value > approve } } value = 2 }
+		else_if = { limit = { law_stance = { law = law_type:law_protectionism value > neutral } } value = 1 }
+		else_if = { limit = { law_stance = { law = law_type:law_protectionism value < disapprove } } value = -2 }
+		else_if = { limit = { law_stance = { law = law_type:law_protectionism value < neutral } } value = -1 }
+	}
+	if = {
+		limit = { scope:te_pa_stake_firm ?= { var:te_pa_stake_law ?= 56 } }
+		if = { limit = { law_stance = { law = law_type:law_mercantilism value > approve } } value = 2 }
+		else_if = { limit = { law_stance = { law = law_type:law_mercantilism value > neutral } } value = 1 }
+		else_if = { limit = { law_stance = { law = law_type:law_mercantilism value < disapprove } } value = -2 }
+		else_if = { limit = { law_stance = { law = law_type:law_mercantilism value < neutral } } value = -1 }
+	}
 }
 
 # Scope: an interest group. Its type's number (the groups by key, from 1), 0 for none listed.
@@ -16820,6 +16897,9 @@ te_pa_gen_law_index_law_no_campaign_finance_laws = 50
 te_pa_gen_law_index_law_unregulated_donations = 51
 te_pa_gen_law_index_law_donation_limits = 52
 te_pa_gen_law_index_law_publicly_funded_elections = 53
+te_pa_gen_law_index_law_free_trade = 54
+te_pa_gen_law_index_law_protectionism = 55
+te_pa_gen_law_index_law_mercantilism = 56
 
 # Scope: a company. Its stance (-2 to 2) on the law its country's petition is about (the owner's
 # te_pa_pt_law, the law table's number): who stands for and against a petition for a law; 0 with none.
@@ -16878,6 +16958,9 @@ te_pa_gen_stance_petition = {
 	else_if = { limit = { owner = { var:te_pa_pt_law ?= 51 } } value = te_pa_gen_stance_law_unregulated_donations }
 	else_if = { limit = { owner = { var:te_pa_pt_law ?= 52 } } value = te_pa_gen_stance_law_donation_limits }
 	else_if = { limit = { owner = { var:te_pa_pt_law ?= 53 } } value = te_pa_gen_stance_law_publicly_funded_elections }
+	else_if = { limit = { owner = { var:te_pa_pt_law ?= 54 } } value = te_pa_gen_stance_law_free_trade }
+	else_if = { limit = { owner = { var:te_pa_pt_law ?= 55 } } value = te_pa_gen_stance_law_protectionism }
+	else_if = { limit = { owner = { var:te_pa_pt_law ?= 56 } } value = te_pa_gen_stance_law_mercantilism }
 }
 
 # Scope: an interest group. Its stance on the law its country's petition is about (the owner's te_pa_pt_law),
@@ -17254,6 +17337,27 @@ te_pa_gen_ig_petition_stance = {
 		else_if = { limit = { law_stance = { law = law_type:law_publicly_funded_elections value > neutral } } value = 1 }
 		else_if = { limit = { law_stance = { law = law_type:law_publicly_funded_elections value < disapprove } } value = -2 }
 		else_if = { limit = { law_stance = { law = law_type:law_publicly_funded_elections value < neutral } } value = -1 }
+	}
+	if = {
+		limit = { owner ?= { var:te_pa_pt_law ?= 54 } }
+		if = { limit = { law_stance = { law = law_type:law_free_trade value > approve } } value = 2 }
+		else_if = { limit = { law_stance = { law = law_type:law_free_trade value > neutral } } value = 1 }
+		else_if = { limit = { law_stance = { law = law_type:law_free_trade value < disapprove } } value = -2 }
+		else_if = { limit = { law_stance = { law = law_type:law_free_trade value < neutral } } value = -1 }
+	}
+	if = {
+		limit = { owner ?= { var:te_pa_pt_law ?= 55 } }
+		if = { limit = { law_stance = { law = law_type:law_protectionism value > approve } } value = 2 }
+		else_if = { limit = { law_stance = { law = law_type:law_protectionism value > neutral } } value = 1 }
+		else_if = { limit = { law_stance = { law = law_type:law_protectionism value < disapprove } } value = -2 }
+		else_if = { limit = { law_stance = { law = law_type:law_protectionism value < neutral } } value = -1 }
+	}
+	if = {
+		limit = { owner ?= { var:te_pa_pt_law ?= 56 } }
+		if = { limit = { law_stance = { law = law_type:law_mercantilism value > approve } } value = 2 }
+		else_if = { limit = { law_stance = { law = law_type:law_mercantilism value > neutral } } value = 1 }
+		else_if = { limit = { law_stance = { law = law_type:law_mercantilism value < disapprove } } value = -2 }
+		else_if = { limit = { law_stance = { law = law_type:law_mercantilism value < neutral } } value = -1 }
 	}
 }
 

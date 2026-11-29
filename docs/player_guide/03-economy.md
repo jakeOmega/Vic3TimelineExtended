@@ -1003,14 +1003,16 @@ you for what would serve that goal:
 |---|---|
 | Cheaper Inputs | An import tariff one level lower on an input your market imports, or Antitrust Enforcement when a cartel your antitrust law allows sells it an input |
 | A Protected Market | An import tariff one level higher on its output while your market imports it, under a trade policy that collects tariffs |
-| A Friendly Law | The law you could enact that would favor it most |
+| A Friendly Law | The law you could enact that would favor it most. A trade policy counts: Free Trade for a firm whose market exports its output or imports its inputs, Protectionism for one whose output your market imports, never Isolationism or its variants. A law of its sector wins a tie |
 | Labor Peace | The labor law you could enact that would favor it most |
 
 Under the Tax Code's customs option your tariffs are legislated, so no firm
 asks for one. While the petition runs, the other firms that stand to gain or
 lose spend Connections on it, once each: 5 or 10, by how much it weighs on
 them. Makers of a good stand against a lower tariff on it and buyers against a
-higher one; for a law, the firms its sector favors or burdens. The Politics
+higher one; for a law, the firms its sector favors or burdens; for a trade
+policy, the firms by what your market imports and exports of what they make
+and buy. The Politics
 section shows the petition, each side's total and the three firms that put in
 most, and the event names them.
 
