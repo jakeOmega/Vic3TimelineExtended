@@ -327,7 +327,7 @@ te_pa_cn_expel_on = {
 # ---------------------------------------------------------------------------
 
 # Opening a concession (§ 7.1), opportunistic (te_pa_act, after the goal's verb): a firm seeking Cheaper Inputs or
-# Dominance, with room for another, not retrenching, private ownership standing at home, the wait since its last
+# Dominance, with room for another (fewer than two on a legal basis: te_pa_v_cn_based_n), not retrenching, private ownership standing at home, the wait since its last
 # look over, and funds to spare for the cheapest site. The search is the effect's (te_pa_do_open_concession).
 # te_pa_can_open_concession in everything but money (second pass § 6.3: te_pa_note_short marks the turn short of Funds when this
 # holds and te_pa_can_open_concession does not).
@@ -336,7 +336,7 @@ te_pa_can_open_concession_but_money = {
 		var:te_pa_goal ?= 1
 		var:te_pa_goal ?= 5
 	}
-	te_pa_v_cn_n < te_pa_cn_max_firm
+	te_pa_v_cn_based_n < te_pa_cn_max_firm
 	te_pa_retrenching = no
 	owner = { te_pa_private_ownership_ended = no }
 	te_pa_wait_over = { VAR = te_pa_cn_again }

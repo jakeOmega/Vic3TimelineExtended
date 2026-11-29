@@ -51,10 +51,14 @@
 #   it still pays for out of its Funds: retrenchment's to cut), te_pa_cn_yield (their strengths over 100: Boldness's
 #   term), te_pa_cn_top (the strongest), te_pa_cn_press (Security of Its Assets Abroad's pressure), te_pa_cn_worst
 #   (the state of the most troubled), te_pa_cn_worst_n (its slot), te_pa_cn_worst_trouble, te_pa_cn_rivals (rivalries)
-#   and the list te_pa_cn_rival_firms (te_pa_rival_firm reads it), te_pa_cn_again (no new look before this month).
+#   and the list te_pa_cn_rival_firms (te_pa_rival_firm reads it), te_pa_cn_again (no new look before this month),
+#   te_pa_cn_based_n (those on a legal basis: the cap of two counts these, te_pa_v_cn_based_n).
 #   Its ask (second pass § 6.5, the Concessions track's C2; the petition for investment rights reads it): te_pa_cn_ask
-#   the state, te_pa_cn_ask_host its owner then, the best site its last search found with no legal basis, kept only
-#   when it ranked above the best site with one (or there was none); dropped by a search that found none such.
+#   the state, te_pa_cn_ask_host its owner then. First the strongest of its own concessions whose basis has ended, in a
+#   host that could grant one, written by its quarter (te_pa_cn_held_ask_write) with te_pa_cn_ask_held 1, which its
+#   search leaves alone; otherwise the best site its last search found with no legal basis, kept only when it ranked
+#   above the best site with one (or there was none), and dropped by a search that found none such. Its quarter's walk
+#   stages te_pa_cn_hask_best (the strongest such so far) and drops it.
 # On a state, for one search's walk only: te_pa_cn_rhq_of (the firm with a regional headquarters there).
 # On a host country, its expulsion (§ 7.3), a countdown of its own: te_pa_ex_state, te_pa_ex_n, te_pa_ex_months,
 #   te_pa_ex_firm, te_pa_ex_home, te_pa_ex_why, te_pa_ex_again (the year's gap). The Abroad section's rows: the
@@ -94,9 +98,11 @@ te_pa_do_open_concession = {
 	set_variable = { name = te_pa_cn_ask_best value = 0 }
 	te_pa_gen_cn_search = yes
 	# Second pass § 6.5: its ask, the best site with no legal basis, kept only where it ranks above the best site with
-	# one or there is none (plan P9); the firm still opens where it can.
+	# one or there is none (plan P9); the firm still opens where it can. An ask its quarter wrote for a concession of
+	# its own whose basis has ended (te_pa_cn_ask_held) comes ahead of any new site, and stays.
 	if = {
 		limit = {
+			NOT = { var:te_pa_cn_ask_held ?= 1 }
 			exists = scope:te_pa_cn_ask_pick
 			OR = {
 				NOT = { exists = scope:te_pa_cn_pick }
@@ -106,7 +112,8 @@ te_pa_do_open_concession = {
 		set_variable = { name = te_pa_cn_ask value = scope:te_pa_cn_ask_pick }
 		set_variable = { name = te_pa_cn_ask_host value = scope:te_pa_cn_ask_pick.owner }
 	}
-	else = {
+	else_if = {
+		limit = { NOT = { var:te_pa_cn_ask_held ?= 1 } }
 		te_pa_drop = { VAR = te_pa_cn_ask }
 		te_pa_drop = { VAR = te_pa_cn_ask_host }
 	}
@@ -248,6 +255,18 @@ te_pa_cn_open = {
 		te_pa_cn_write_new = { N = 2 }
 		set_variable = { name = te_pa_cn_log_size value = scope:te_pa_cn_firm.var:te_pa_cn_open_paid }
 		te_pa_cn_log_both = { N = 2 VERB = 120 KNOWN = 1 }
+	}
+	# It opens on a basis (the search's pick, or a pledge kept): one more toward the cap of two. A firm whose quarter
+	# has not tallied them yet starts from every concession it holds (te_pa_v_cn_based_n).
+	if = {
+		limit = { var:te_pa_cn_basis_now > 0 }
+		scope:te_pa_cn_firm = {
+			if = {
+				limit = { NOT = { has_variable = te_pa_cn_based_n } }
+				set_variable = { name = te_pa_cn_based_n value = te_pa_v_cn_based_n }
+			}
+			change_variable = { name = te_pa_cn_based_n add = 1 }
+		}
 	}
 	remove_variable = te_pa_cn_basis_now
 	if = {
@@ -613,8 +632,8 @@ te_pa_cn_log_home = {
 # ---------------------------------------------------------------------------
 
 # Company scope. A firm with concessions walks the index for its slots (te_pa_cn_slot_quarter), its tallies made again
-# from what it finds, and its rivals' list (te_pa_cn_rival_firms) with them. A firm with none does nothing but leave
-# the map its marks.
+# from what it finds, and its rivals' list (te_pa_cn_rival_firms) with them; then its ask, from a concession whose basis
+# has ended (te_pa_cn_held_ask_write). A firm with none does nothing but leave the map its marks.
 te_pa_abroad_firm_quarter = {
 	te_pa_cn_map_marks = yes
 	if = {
@@ -622,6 +641,7 @@ te_pa_abroad_firm_quarter = {
 		save_scope_as = te_pa_cn_firm
 		te_pa_cn_index_check = yes
 		set_variable = { name = te_pa_cn_n value = 0 }
+		set_variable = { name = te_pa_cn_based_n value = 0 }
 		set_variable = { name = te_pa_cn_shown_n value = 0 }
 		set_variable = { name = te_pa_cn_paid_n value = 0 }
 		set_variable = { name = te_pa_cn_upk_sum value = 0 }
@@ -637,6 +657,8 @@ te_pa_abroad_firm_quarter = {
 			limit = { has_variable_list = te_pa_cn_rival_firms }
 			clear_variable_list = te_pa_cn_rival_firms
 		}
+		set_variable = { name = te_pa_cn_hask_best value = 0 }
+		clear_saved_scope = te_pa_cn_hask_pick
 		if = {
 			limit = { has_global_variable_list = te_pa_concession_states }
 			every_in_global_list = {
@@ -652,6 +674,7 @@ te_pa_abroad_firm_quarter = {
 				}
 			}
 		}
+		te_pa_cn_held_ask_write = yes
 		if = {
 			limit = { var:te_pa_cn_worst_trouble < 0 }
 			set_variable = { name = te_pa_cn_worst_trouble value = 0 }
@@ -766,6 +789,7 @@ te_pa_cn_slot_quarter = {
 		}
 		else = {
 			te_pa_cn_tally = { N = $N$ }
+			te_pa_cn_held_ask_try = { N = $N$ }
 			# A frontier concession kept quietly speeds no colony of its home's: its trading post would name the firm on
 			# the home's own state (te_pa_post_<type>), so it lapses as a closed one's does.
 			if = {
@@ -917,8 +941,8 @@ te_pa_cn_basis_read = {
 }
 
 # State scope, the slot loaded (scope:te_pa_cn_firm, scope:te_pa_cn_state). Its firm's tallies for the quarter. A slot
-# kept quietly (te_pa_cn_is_quiet) counts only in the firm's own reckoning: te_pa_cn_n (its cap of two, its quarter's
-# walk, its clear at a disband), its yield and its upkeep's count; not in what its home sees on the firm's row
+# kept quietly (te_pa_cn_is_quiet) counts only in the firm's own reckoning: te_pa_cn_n (its quarter's walk, its clear
+# at a disband) and te_pa_cn_based_n (its cap of two, where it stands on a basis), its yield and its upkeep's count; not in what its home sees on the firm's row
 # (te_pa_cn_shown_n, the strongest, the most troubled) nor in what its turn answers (the most troubled, the goal's
 # pressure), so nothing at home names it and the firm takes no routine answer for it.
 te_pa_cn_tally = {
@@ -927,6 +951,12 @@ te_pa_cn_tally = {
 	set_variable = { name = te_pa_cn_tally_yield value = { value = var:te_pa_c$N$_str divide = te_pa_cn_max } }
 	scope:te_pa_cn_firm = {
 		change_variable = { name = te_pa_cn_n add = 1 }
+		# The cap of two counts those on a legal basis this quarter alone (te_pa_v_cn_based_n): one whose basis has ended
+		# pays and buys nothing and wears down, so it keeps its firm from no new site and no petition for rights.
+		if = {
+			limit = { scope:te_pa_cn_tally_state = { te_pa_cn_has_basis = { N = $N$ } } }
+			change_variable = { name = te_pa_cn_based_n add = 1 }
+		}
 		# Task 10: a concession under a protector's flag yields to the protector, not the firm (§ 7.5).
 		if = {
 			limit = { NOT = { scope:te_pa_cn_tally_state = { var:te_pa_c$N$_flag ?= 1 } } }
@@ -972,6 +1002,47 @@ te_pa_cn_tally = {
 	}
 	remove_variable = te_pa_cn_tally_press
 	remove_variable = te_pa_cn_tally_yield
+}
+
+# State scope, slot N after its quarter's save, standing (scope:te_pa_cn_firm, scope:te_pa_home). A concession whose
+# basis has ended asks first (the reviewers', 2026-11-29): with no basis this quarter (its saved te_pa_c<N>_basis), in
+# a host that could grant one (te_pa_cn_ask_ok: a country, not closed to the home), not kept quietly, and not ordered
+# out (its last petition for protection answered Forbid, te_pa_c<N>_answer -1: its government wants it gone, so the
+# firm asks it for nothing there). The strongest such is scope:te_pa_cn_hask_pick (te_pa_cn_hask_best on the firm).
+te_pa_cn_held_ask_try = {
+	if = {
+		limit = {
+			var:te_pa_c$N$_basis ?= 0
+			te_pa_cn_ask_ok = yes
+			NOT = { te_pa_cn_is_quiet = { N = $N$ } }
+			NOT = { var:te_pa_c$N$_answer ?= -1 }
+			var:te_pa_c$N$_str > scope:te_pa_cn_firm.var:te_pa_cn_hask_best
+		}
+		save_scope_as = te_pa_cn_hask_pick
+		scope:te_pa_cn_firm = { set_variable = { name = te_pa_cn_hask_best value = scope:te_pa_cn_hask_pick.var:te_pa_c$N$_str } }
+	}
+}
+
+# Company scope, the end of its quarter's walk. Its ask (te_pa_cn_ask, te_pa_cn_ask_host) is the strongest of its
+# concessions whose basis has ended (te_pa_cn_held_ask_try), ahead of any new site its search finds, so a petition for
+# investment rights can name the place it most wants a basis in (the search excludes a state it holds already, so only
+# this can); te_pa_cn_ask_held 1 marks it, and the search leaves it alone. With none such left, an ask its quarter
+# wrote goes (the basis back, or the concession closed), and the next search writes a new one.
+te_pa_cn_held_ask_write = {
+	if = {
+		limit = { exists = scope:te_pa_cn_hask_pick }
+		set_variable = { name = te_pa_cn_ask value = scope:te_pa_cn_hask_pick }
+		set_variable = { name = te_pa_cn_ask_host value = scope:te_pa_cn_hask_pick.owner }
+		set_variable = { name = te_pa_cn_ask_held value = 1 }
+	}
+	else_if = {
+		limit = { var:te_pa_cn_ask_held ?= 1 }
+		te_pa_drop = { VAR = te_pa_cn_ask }
+		te_pa_drop = { VAR = te_pa_cn_ask_host }
+		te_pa_drop = { VAR = te_pa_cn_ask_held }
+	}
+	te_pa_drop = { VAR = te_pa_cn_hask_best }
+	clear_saved_scope = te_pa_cn_hask_pick
 }
 
 # ---------------------------------------------------------------------------
@@ -1212,6 +1283,7 @@ te_pa_cn_close = {
 # Company scope. A firm with no concession left: its tallies go.
 te_pa_cn_drop_firm = {
 	te_pa_drop = { VAR = te_pa_cn_n }
+	te_pa_drop = { VAR = te_pa_cn_based_n }
 	te_pa_drop = { VAR = te_pa_cn_shown_n }
 	te_pa_drop = { VAR = te_pa_cn_paid_n }
 	te_pa_drop = { VAR = te_pa_cn_yield }
@@ -2371,6 +2443,7 @@ te_pa_abroad_clear = {
 	te_pa_drop = { VAR = te_pa_cn_again }
 	te_pa_drop = { VAR = te_pa_cn_ask }
 	te_pa_drop = { VAR = te_pa_cn_ask_host }
+	te_pa_drop = { VAR = te_pa_cn_ask_held }
 }
 
 # ---------------------------------------------------------------------------

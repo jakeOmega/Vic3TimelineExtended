@@ -28,6 +28,15 @@
 # ---------------------------------------------------------------------------
 
 te_pa_v_cn_n = { value = 0 if = { limit = { has_variable = te_pa_cn_n } value = var:te_pa_cn_n } }
+# Its concessions on a legal basis (te_pa_cn_based_n, its quarter's tally): the cap of two counts these alone
+# (te_pa_cn_max_firm), so a concession whose basis has ended, wearing down for the eight or so years it takes, keeps its
+# firm from neither a new site nor a petition for rights. A firm whose quarter has not tallied them yet (a save from
+# before the tally) counts every concession it holds.
+te_pa_v_cn_based_n = {
+	value = 0
+	if = { limit = { has_variable = te_pa_cn_based_n } value = var:te_pa_cn_based_n }
+	else_if = { limit = { has_variable = te_pa_cn_n } value = var:te_pa_cn_n }
+}
 te_pa_v_cn_press = { value = 0 if = { limit = { has_variable = te_pa_cn_press } value = var:te_pa_cn_press } }
 te_pa_v_cn_yield = { value = 0 if = { limit = { has_variable = te_pa_cn_yield } value = var:te_pa_cn_yield } }
 # The yield of the concessions its home sees (none kept quietly): the row's Boldness reads it (te_pa_bd_cn_shown_value).
@@ -46,7 +55,8 @@ te_pa_v_cn_w_inv = { value = 0 if = { limit = { has_variable = te_pa_cn_w_inv } 
 # Opening (§ 7.1): the cost, by the soft caps
 # ---------------------------------------------------------------------------
 
-# A firm may hold this many concessions (two slots a state, any number of states: a bound on the walk).
+# A firm may hold this many concessions on a legal basis (te_pa_v_cn_based_n; two slots a state, any number of states:
+# a bound on the walk). One whose basis has ended doesn't count: it pays and buys nothing, and wears down.
 te_pa_cn_max_firm = 2
 # A firm that opened one (or found no site) looks again no sooner than this.
 te_pa_cn_again_months = 24

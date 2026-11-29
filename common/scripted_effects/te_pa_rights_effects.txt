@@ -29,8 +29,9 @@
 # The petition (kind rights, code 6): the declaring verb
 # ---------------------------------------------------------------------------
 
-# Company scope, the turn (scope:te_pa_firm, scope:te_pa_home), after te_pa_can_declare_rights. Its ask is read again:
-# C2's search refreshes it only when it looks, so it may be two years old. A basis there now (the search after this
+# Company scope, the turn (scope:te_pa_firm, scope:te_pa_home), after te_pa_can_declare_rights. Its ask (the strongest
+# of its concessions whose basis has ended, from its quarter, or else its search's best site with no basis) is read
+# again: C2's search refreshes it only when it looks, so it may be two years old. A basis there now (the search after this
 # list opens where one stands), or the state in another country's hands than when the search ranked it, makes the ask
 # stale: it goes, and the firm nominates nothing this turn. Otherwise the ask's state is the move's target.
 te_pa_do_declare_rights = {
@@ -55,6 +56,7 @@ te_pa_do_declare_rights = {
 	else = {
 		te_pa_drop = { VAR = te_pa_cn_ask }
 		te_pa_drop = { VAR = te_pa_cn_ask_host }
+		te_pa_drop = { VAR = te_pa_cn_ask_held }
 	}
 	scope:te_pa_rp_ask_state ?= { te_pa_drop = { VAR = te_pa_cn_basis_now } }
 }
@@ -271,30 +273,37 @@ te_pa_rights_keep = {
 	te_pa_rights_open = yes
 }
 
-# Company scope, as te_pa_rights_keep. P20: the right is granted, not money. The wait since its last look goes, so a
-# firm that cannot open here now looks again at its next turn; it opens now, as its search would (the cost through
-# te_pa_spend_funds by the soft caps, with Funds to spare, the wait set again), where it could open a concession at all,
-# the state still takes one of its (te_pa_cn_site_ok) and the host is not closed to the home.
+# Company scope, as te_pa_rights_keep. P20: the right is granted, not money. Where the firm holds a concession in the
+# state already (its ask was one whose basis had ended, te_pa_cn_held_ask_write), nothing opens: no second concession
+# in one state, and its wait since its last look stands; the concession's next quarter reads the basis (line 161 in
+# both ledgers), so it pays its upkeep, buys points, is paid privilege and draws again, and counts toward the cap of
+# two once more. Otherwise the wait goes, so a firm that cannot open here now looks again at its next turn, and it
+# opens now, as its search would (the cost through te_pa_spend_funds by the soft caps, with Funds to spare, the wait
+# set again), where it could open a concession at all, the state still takes one of its (te_pa_cn_site_ok) and the
+# host is not closed to the home.
 te_pa_rights_open = {
-	te_pa_drop = { VAR = te_pa_cn_again }
 	clear_saved_scope = te_pa_cn_pick
 	scope:te_pa_rp_st = { save_scope_as = te_pa_cn_pick }
 	if = {
-		limit = {
-			te_pa_can_open_concession = yes
-			scope:te_pa_cn_pick = {
-				te_pa_cn_site_ok = yes
-				owner = { NOT = { te_pa_cn_host_closed = { HOME = scope:te_pa_home } } }
-			}
-			te_pa_v_funds >= te_pa_cn_open_need_value
-		}
-		te_pa_spend_funds = { AMOUNT = te_pa_cn_open_cost_value USE = abroad }
+		limit = { NOT = { scope:te_pa_cn_pick = { te_pa_cn_holds_firm = yes } } }
+		te_pa_drop = { VAR = te_pa_cn_again }
 		if = {
-			limit = { var:te_pa_spent ?= 1 }
-			set_variable = { name = te_pa_cn_again value = te_pa_cn_again_until }
-			set_variable = { name = te_pa_cn_open_paid value = var:te_pa_spend_amt }
-			scope:te_pa_cn_pick = { te_pa_cn_open = yes }
-			remove_variable = te_pa_cn_open_paid
+			limit = {
+				te_pa_can_open_concession = yes
+				scope:te_pa_cn_pick = {
+					te_pa_cn_site_ok = yes
+					owner = { NOT = { te_pa_cn_host_closed = { HOME = scope:te_pa_home } } }
+				}
+				te_pa_v_funds >= te_pa_cn_open_need_value
+			}
+			te_pa_spend_funds = { AMOUNT = te_pa_cn_open_cost_value USE = abroad }
+			if = {
+				limit = { var:te_pa_spent ?= 1 }
+				set_variable = { name = te_pa_cn_again value = te_pa_cn_again_until }
+				set_variable = { name = te_pa_cn_open_paid value = var:te_pa_spend_amt }
+				scope:te_pa_cn_pick = { te_pa_cn_open = yes }
+				remove_variable = te_pa_cn_open_paid
+			}
 		}
 	}
 	clear_saved_scope = te_pa_cn_pick
@@ -328,6 +337,7 @@ te_pa_rights_done = {
 	te_pa_rp_drop = yes
 	te_pa_drop = { VAR = te_pa_cn_ask }
 	te_pa_drop = { VAR = te_pa_cn_ask_host }
+	te_pa_drop = { VAR = te_pa_cn_ask_held }
 }
 
 # Company scope. The pledge's variables go.

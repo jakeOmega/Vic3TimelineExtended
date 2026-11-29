@@ -155,6 +155,105 @@ class AskTest(unittest.TestCase):
         self.assertEqual(listed, {"te_pa_act_inputs", "te_pa_act_dominance"})
 
 
+ABROAD_EFFECTS = "common/scripted_effects/te_pa_abroad_effects.txt"
+ABROAD_TRIGGERS = "common/scripted_triggers/te_pa_abroad_triggers.txt"
+ABROAD_VALUES = "common/script_values/te_pa_abroad_values.txt"
+
+
+class NoBasisTest(unittest.TestCase):
+    """A concession with no legal basis must not lock its firm out (the reviewers', 2026-11-29). The cap of two
+    counted every concession, so a firm whose two read No Basis (any save from before this track, a subject broken
+    free, a treaty ended) could neither search nor petition for the eight or so years they take to wear down; and the
+    search skips a state the firm holds, so its ask could never name the place it most wants a basis in."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.abroad = text(ABROAD_EFFECTS)
+        cls.triggers = text(ABROAD_TRIGGERS)
+        cls.values = parse(ABROAD_VALUES)
+        cls.effects = text(RIGHTS_EFFECTS)
+
+    def test_the_cap_counts_the_concessions_on_a_basis(self):
+        room = block(self.triggers, "te_pa_can_open_concession_but_money")
+        self.assertIn("te_pa_v_cn_based_n < te_pa_cn_max_firm", room)
+        self.assertNotIn("te_pa_v_cn_n", room)
+        based = [(k, v) for k, _o, v in items(self.values["te_pa_v_cn_based_n"][1])]
+        self.assertEqual(based[0], ("value", "0"))
+        # the tally's count, or every concession where the quarter has not tallied them yet
+        self.assertEqual(get(get(self.values["te_pa_v_cn_based_n"][1], "if"), "value"), "var:te_pa_cn_based_n")
+        self.assertEqual(get(get(self.values["te_pa_v_cn_based_n"][1], "else_if"), "value"), "var:te_pa_cn_n")
+        # the quarter tallies it anew, under the slot's basis this quarter (saved before the tally)
+        quarter = block(self.abroad, "te_pa_abroad_firm_quarter")
+        self.assertLess(quarter.index("set_variable = { name = te_pa_cn_based_n value = 0 }"),
+                        quarter.index("every_in_global_list"))
+        tally = block(self.abroad, "te_pa_cn_tally")
+        self.assertRegex(tally, r"limit = \{ scope:te_pa_cn_tally_state = \{ te_pa_cn_has_basis = \{ N = \$N\$ \} \} \}"
+                                r"\s*change_variable = \{ name = te_pa_cn_based_n add = 1 \}")
+        slot = block(self.abroad, "te_pa_cn_slot_quarter")
+        self.assertLess(slot.index("te_pa_cn_save = { N = $N$ }"), slot.index("te_pa_cn_tally = { N = $N$ }"))
+        # an opening counts at once, on its basis; the firm's clear drops it
+        opened = block(self.abroad, "te_pa_cn_open")
+        self.assertRegex(opened, r"limit = \{ var:te_pa_cn_basis_now > 0 \}\s*scope:te_pa_cn_firm = \{")
+        self.assertIn("change_variable = { name = te_pa_cn_based_n add = 1 }", opened)
+        self.assertLess(opened.index("te_pa_cn_based_n add = 1"), opened.index("remove_variable = te_pa_cn_basis_now"))
+        self.assertIn("te_pa_drop = { VAR = te_pa_cn_based_n }", block(self.abroad, "te_pa_cn_drop_firm"))
+
+    def test_a_concession_with_no_basis_is_the_firms_ask(self):
+        slot = block(self.abroad, "te_pa_cn_slot_quarter")
+        self.assertLess(slot.index("te_pa_cn_tally = { N = $N$ }"), slot.index("te_pa_cn_held_ask_try = { N = $N$ }"))
+        try_ = block(self.abroad, "te_pa_cn_held_ask_try")
+        limit = try_[try_.index("limit = {"):try_.index("save_scope_as")]
+        for needed in ("var:te_pa_c$N$_basis ?= 0", "te_pa_cn_ask_ok = yes", "NOT = { te_pa_cn_is_quiet = { N = $N$ } }",
+                       "NOT = { var:te_pa_c$N$_answer ?= -1 }",
+                       "var:te_pa_c$N$_str > scope:te_pa_cn_firm.var:te_pa_cn_hask_best"):
+            self.assertIn(needed, limit)
+        # the strongest, once the walk is done; staged before it, dropped after
+        quarter = block(self.abroad, "te_pa_abroad_firm_quarter")
+        walk = quarter.index("every_in_global_list")
+        self.assertLess(quarter.index("set_variable = { name = te_pa_cn_hask_best value = 0 }"), walk)
+        self.assertLess(quarter.index("clear_saved_scope = te_pa_cn_hask_pick"), walk)
+        self.assertLess(walk, quarter.index("te_pa_cn_held_ask_write = yes"))
+        self.assertLess(quarter.index("te_pa_cn_held_ask_write = yes"), quarter.index("te_pa_cn_drop_firm = yes"))
+        write = block(self.abroad, "te_pa_cn_held_ask_write")
+        for line in ("set_variable = { name = te_pa_cn_ask value = scope:te_pa_cn_hask_pick }",
+                     "set_variable = { name = te_pa_cn_ask_host value = scope:te_pa_cn_hask_pick.owner }",
+                     "set_variable = { name = te_pa_cn_ask_held value = 1 }"):
+            self.assertIn(line, write)
+        # none such left: an ask the quarter wrote goes, and only that one
+        gone = write[write.index("else_if = {"):]
+        self.assertIn("limit = { var:te_pa_cn_ask_held ?= 1 }", gone)
+        for var in ("te_pa_cn_ask", "te_pa_cn_ask_host", "te_pa_cn_ask_held"):
+            self.assertIn(f"te_pa_drop = {{ VAR = {var} }}", gone)
+        self.assertIn("te_pa_drop = { VAR = te_pa_cn_hask_best }", write)
+
+    def test_the_search_leaves_a_held_ask_alone(self):
+        search = block(self.abroad, "te_pa_do_open_concession")
+        start = search.index("te_pa_gen_cn_search = yes")
+        ask = search[start:search.index("remove_variable = te_pa_cn_best")]
+        sets = ask.index("set_variable = { name = te_pa_cn_ask value = scope:te_pa_cn_ask_pick }")
+        drops = ask.index("te_pa_drop = { VAR = te_pa_cn_ask }")
+        self.assertIn("NOT = { var:te_pa_cn_ask_held ?= 1 }", ask[:sets])
+        self.assertIn("limit = { NOT = { var:te_pa_cn_ask_held ?= 1 } }", ask[sets:drops])
+        self.assertNotRegex(ask, r"\n\telse = \{", "no branch writes over a held ask")
+
+    def test_the_held_ask_goes_with_the_ask(self):
+        for name, path in (("te_pa_rights_done", RIGHTS_EFFECTS), ("te_pa_do_declare_rights", RIGHTS_EFFECTS),
+                           ("te_pa_abroad_clear", ABROAD_EFFECTS)):
+            with self.subTest(effect=name):
+                self.assertIn("te_pa_drop = { VAR = te_pa_cn_ask_held }", block(text(path), name))
+
+    def test_a_kept_pledge_opens_no_second_concession_in_a_state(self):
+        opened = block(self.effects, "te_pa_rights_open")
+        guard = opened.index("limit = { NOT = { scope:te_pa_cn_pick = { te_pa_cn_holds_firm = yes } } }")
+        # the wait goes, and the opening is tried, only where the firm holds nothing there
+        self.assertLess(guard, opened.index("te_pa_drop = { VAR = te_pa_cn_again }"))
+        self.assertLess(guard, opened.index("te_pa_cn_open = yes"))
+        self.assertLess(opened.index("scope:te_pa_rp_st = { save_scope_as = te_pa_cn_pick }"), guard)
+        # and te_pa_cn_site_ok, the opening's own test, never takes a state the firm holds
+        site = block(self.triggers, "te_pa_cn_site_ok")
+        self.assertIn("NOT = { te_pa_cn_holds_firm = yes }", site)
+
+
 class GrantTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

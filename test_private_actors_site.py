@@ -84,6 +84,8 @@ def truth(limit, env: dict) -> bool:
             ok = any(truth({k: (o, v)}, env) for k, o, v in items(value))
         elif key.startswith("var:") and op == ">" and value.startswith("var:"):
             ok = env[key[4:]] > env[value[4:]]
+        elif key.startswith("var:") and op == "?=":
+            ok = key[4:] in env and env[key[4:]] == float(value)
         else:
             raise AssertionError(f"unmodeled trigger {key}")
         if not ok:
@@ -267,7 +269,10 @@ class AskTest(unittest.TestCase):
         self.assertEqual(len(keeps), 1)
         keep = keeps[0]
         limit = get(keep, "limit")
+        # an ask its quarter wrote for a concession of its own whose basis has ended (te_pa_cn_ask_held) is left
+        # alone (NoBasisTest in test_private_actors_rights.py)
         self.assertEqual(limit, {
+            "NOT": ("=", {"var:te_pa_cn_ask_held": ("?=", "1")}),
             "exists": ("=", "scope:te_pa_cn_ask_pick"),
             "OR": ("=", {"NOT": ("=", {"exists": ("=", "scope:te_pa_cn_pick")}),
                          "var:te_pa_cn_ask_best": (">", "var:te_pa_cn_best")}),
@@ -275,14 +280,17 @@ class AskTest(unittest.TestCase):
         sets = {get(v, "name"): get(v, "value") for k, _o, v in items(keep) if k == "set_variable"}
         self.assertEqual(sets, {"te_pa_cn_ask": "scope:te_pa_cn_ask_pick",
                                 "te_pa_cn_ask_host": "scope:te_pa_cn_ask_pick.owner"})
-        # else both go
-        branch_else = do[do.index("else = {", keep_at):]
+        # else both go, but a held ask
+        branch_else = do[do.index("else_if = {", keep_at):]
         branch_else = inner(branch_else, 0)
+        self.assertIn("limit = { NOT = { var:te_pa_cn_ask_held ?= 1 } }", branch_else)
         self.assertIn("te_pa_drop = { VAR = te_pa_cn_ask }", branch_else)
         self.assertIn("te_pa_drop = { VAR = te_pa_cn_ask_host }", branch_else)
-        # P9's table: kept above the best site, or with no site at all; never without an ask
+        # P9's table: kept above the best site, or with no site at all; never without an ask; never over a held ask
         cases = [
             ({}, False),
+            ({"te_pa_cn_ask_held": 1, "scope:te_pa_cn_ask_pick": 1, "te_pa_cn_ask_best": 1500, "te_pa_cn_best": 0},
+             False),
             ({"scope:te_pa_cn_ask_pick": 1, "te_pa_cn_ask_best": 1500, "te_pa_cn_best": 0}, True),
             ({"scope:te_pa_cn_ask_pick": 1, "scope:te_pa_cn_pick": 1, "te_pa_cn_ask_best": 3050, "te_pa_cn_best": 1100},
              True),
