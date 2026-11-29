@@ -260,7 +260,7 @@ te_pa_rd_ai_presses = {
 	army_size >= scope:te_pa_rd_host_now.army_size
 	infamy < infamy_threshold:notorious
 	scope:te_pa_rd_host_now = {
-		NOT = { te_treaty_parties_have_military_ties = { OTHER = scope:te_pa_rd_home_now } }
+		NOT = { te_pa_military_ties = { OTHER = scope:te_pa_rd_home_now } }
 		NOT = { is_in_same_power_bloc = scope:te_pa_rd_home_now }
 		NOT = { is_subject_of = scope:te_pa_rd_home_now }
 	}
@@ -368,9 +368,26 @@ te_pa_pp_ev_stands = {
 # § 12.2 rule 3 (country scope): an ally (alliance or defensive pact) or a rival of OTHER, either way
 # ---------------------------------------------------------------------------
 
+# Country scope. An alliance or a defensive pact in force with OTHER. The mod's shared reading,
+# te_treaty_parties_have_military_ties (misc_triggers.txt), is written for a treaty article's can_ratify and reads
+# scope:treaty, the draft being ratified; called from a pulse it logged "Undefined event target 'treaty'" for every
+# treaty that binds the two, and read no ties (seen in game, 2026-11-29: 60 errors in 95 days, from the notices a
+# petition for investment rights sends). This one reads the treaties in force and nothing else.
+te_pa_military_ties = {
+	any_scope_treaty = {
+		binds = $OTHER$
+		any_scope_article = {
+			OR = {
+				has_type = alliance
+				has_type = defensive_pact
+			}
+		}
+	}
+}
+
 te_pa_fm_tied = {
 	OR = {
-		te_treaty_parties_have_military_ties = { OTHER = $OTHER$ }
+		te_pa_military_ties = { OTHER = $OTHER$ }
 		has_diplomatic_pact = { who = $OTHER$ type = rivalry }
 		$OTHER$ = { has_diplomatic_pact = { who = prev type = rivalry } }
 	}

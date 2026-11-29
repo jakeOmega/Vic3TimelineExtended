@@ -250,6 +250,23 @@ class SettlementTest(unittest.TestCase):
         self.assertEqual(len(calls), 6)
         self.assertTrue(all(int(pos) == int(n) - 1 for _, pos, n in calls))
 
+    def test_a_petition_s_place_past_its_end_takes_no_firm(self):
+        # Seen in game, 2026-11-29 (a copy of the owner's 1936 save, 95 days): the same "Given position was bigger
+        # than the list" at te_pa_pt_top_one, the top three firms behind each side of a petition. It gets the guard
+        # te_pa_side_top_one has: the place is taken only when that many firms have spent on that side.
+        one = parse(POLITICS_EFFECTS)["te_pa_pt_top_one"][1]
+        guard = next(v for k, v in items(one) if k == "if" and "ordered_company" in dict(items(v)))
+        count = dict(items(dict(items(guard))["limit"]))["any_company"]
+        ordered = dict(items(guard))["ordered_company"]
+        conditions = [kv for kv in items(count) if kv[0] != "count"]
+        self.assertEqual(conditions, list(items(dict(items(ordered))["limit"])))
+        self.assertIn(("count", "$N$"), list(items(count)))
+        self.assertNotIn("ordered_company", [k for k, _ in items(one)])
+        calls = re.findall(r"te_pa_pt_top_one = \{ SIDE = (\w+) SIGN = -?1 POS = (\d) N = (\d) \}",
+                           block(POLITICS_EFFECTS, "te_pa_pt_top"))
+        self.assertEqual(len(calls), 6)
+        self.assertTrue(all(int(pos) == int(n) - 1 for _, pos, n in calls))
+
     def test_the_check_runs_at_the_turn_and_the_quarter(self):
         self.assertEqual(callers("te_pa_sides_check"), {"te_pa_politics_turn", "te_pa_politics_quarter_start"})
         self.assertEqual(callers("te_pa_politics_turn"), {"te_pa_turn"})

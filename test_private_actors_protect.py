@@ -161,6 +161,33 @@ class KindTest(unittest.TestCase):
             self.assertIn(f"localization_key = te_pa_why_{code}", reasons)
 
 
+class MilitaryTiesTest(unittest.TestCase):
+    """The system reads an alliance or a defensive pact in force through a trigger of its own. The mod's shared one,
+    te_treaty_parties_have_military_ties, is written for a treaty article's can_ratify and reads scope:treaty, the
+    draft being ratified: called from a pulse it logged "Undefined event target 'treaty'" for every treaty binding
+    the two countries and read no ties (seen in game on 2026-11-29: 60 errors in 95 days, from the notices a petition
+    for investment rights sends to the countries concerned)."""
+
+    def test_no_private_actors_file_calls_the_ratifying_trigger(self):
+        for path in sorted((ROOT / "common").rglob("te_pa_*.txt")):
+            code = "\n".join(line.split("#", 1)[0] for line in path.read_text(encoding="utf-8-sig").splitlines())
+            self.assertNotIn("te_treaty_parties_have_military_ties", code, path.name)
+
+    def test_the_systems_own_reads_treaties_in_force_only(self):
+        ties = parse(TRIGGERS)["te_pa_military_ties"][1]
+        self.assertNotIn("scope:treaty", str(ties))
+        treaty = dict(items(ties))["any_scope_treaty"]
+        self.assertEqual(dict(items(treaty))["binds"], "$OTHER$")
+        kinds = {v for k, v in items(dict(items(dict(items(treaty))["any_scope_article"]))["OR"]) if k == "has_type"}
+        self.assertEqual(kinds, {"alliance", "defensive_pact"})
+
+    def test_its_callers_pass_the_other_country(self):
+        used = 0
+        for rel in (TRIGGERS, VALUES):
+            used += len(re.findall(r"te_pa_military_ties = \{ OTHER = [^ }]+ \}", text(rel)))
+        self.assertEqual(used, 4)
+
+
 class AnswersTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -519,7 +546,7 @@ class RuleThreeAndFiveTest(unittest.TestCase):
         for other in ("scope:te_pa_fm_home", "scope:te_pa_fm_host", "scope:te_pa_fm_third"):
             self.assertIn(f"te_pa_fm_tied = {{ OTHER = {other} }}", mark)
         tied = block(TRIGGERS, "te_pa_fm_tied")
-        self.assertIn("te_treaty_parties_have_military_ties", tied)
+        self.assertIn("te_pa_military_ties", tied)
         self.assertIn("type = rivalry", tied)
         self.assertIn("te_pa_fm_mark_all = { KIND = 5 }", block(EFFECTS, "te_pa_pr_mark_declared"))
         self.assertIn("te_pa_fm_mark_all = { KIND = 6 }", block(EFFECTS, "te_pa_pp_accept"))

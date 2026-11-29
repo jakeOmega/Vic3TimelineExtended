@@ -3568,6 +3568,10 @@ Invoke-RestMethod "http://localhost:8950/unlocalized?mod_only=false"
 3. Run `python organize_loc.py` to sort and categorize all keys
 4. Verify with another `/unlocalized` call
 
+## A trigger written for a treaty article reads `scope:treaty`: call it from a pulse and it logs and reads false
+
+`te_treaty_parties_have_military_ties` (`misc_triggers.txt`) is written for an article's `can_ratify`: inside its `any_scope_treaty` it reads `scope:treaty`, the draft being ratified, to skip the treaty being renegotiated. Private Actors called it from the monthly pulse (the notices a move abroad sends to the allies and rivals of the countries concerned, an AI home's choice to press a play, two weights). Outside a ratification there is no `scope:treaty`: every treaty binding the two countries logged `Undefined event target 'treaty'` with `Invalid left side during comparison 'amended_treaty'`, the `OR` held for neither branch, and the trigger read no ties at all. Seen in game on 2026-11-29: 60 script errors in 95 days on a 1936 save, once petitions for investment rights began sending those notices; nothing had exercised the call before. A system that needs "an alliance or defensive pact in force" from a pulse or an event reads `any_scope_treaty = { binds = <other> any_scope_article = { OR = { has_type = alliance has_type = defensive_pact } } }` in a trigger of its own (`te_pa_military_ties`). Before reusing any shared trigger, read its header for the scope it expects: one that names `scope:treaty`, `scope:article`, `scope:source_country` or `scope:target_country` belongs to treaty script.
+
 ## Treaty Article Cross-Article Exclusion: `any_scope_treaty` Misses the Draft
 
 When a treaty article must reject **another article in the same draft** (e.g. nuclear program aid and a nuclear program freeze in one treaty are nonsense), the trigger must reach the **in-construction draft**, not just in-force treaties.
