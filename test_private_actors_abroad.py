@@ -103,6 +103,25 @@ def gui_type(source: str, name: str) -> str:
         i += 1
 
 
+def tops(source: str) -> dict:
+    """{name: its text} for every top-level `name = …` of a file, in one pass (a number's text is empty). Braces in
+    comments and strings are not counted: they are masked, the text kept."""
+    masked = re.sub(r'"[^"\n]*"|#[^\n]*', lambda m: " " * len(m.group(0)), source)
+    out, depth, start, name = {}, 0, 0, None
+    for m in re.finditer(r"^(\w+) = |[{}]", masked, re.M):
+        if m.group(1) and depth == 0:
+            name, start = m.group(1), m.start()
+            if masked[m.end()] != "{":
+                out[name] = ""
+        elif m.group(0) == "{":
+            depth += 1
+        elif m.group(0) == "}":
+            depth -= 1
+            if depth == 0 and name:
+                out[name] = source[start:m.end()]
+    return out
+
+
 def callers(effects: dict, name: str) -> set:
     return {top for top, (_op, body) in effects.items() if any(k == name for k, _ in walk(body))}
 
@@ -390,6 +409,49 @@ class ExpelTest(unittest.TestCase):
         self.assertIn("NOT = { has_variable = te_pa_ex_months }", slot)
         self.assertIn("te_pa_wait_over = { VAR = te_pa_ex_again }", slot)
         self.assertIn("is_ai = yes", block(text(EFFECTS), "te_pa_ex_ai_quarter"))
+
+    def test_every_reader_of_the_lean_saves_every_scope_it_reads(self):
+        # The 2026-11-29 run: an AI host weighed two concessions whose home was gone for four quarters, and the lean
+        # read scope:te_pa_ex_chome unset (40 lines at te_pa_abroad_values.txt). Every scope the lean's value tree
+        # reads (through the script values and scripted triggers it names) is saved by every effect that reads the
+        # lean or a part of it, in its own body or the loader it calls before the read.
+        named = {}
+        for folder in ("common/script_values", "common/scripted_triggers"):
+            for path in sorted((ROOT / folder).glob("te_pa_*.txt")):
+                named.update(tops(text(path.relative_to(ROOT))))
+        lean, todo = set(), ["te_pa_ex_lean_value"]
+        while todo:
+            name = todo.pop()
+            if name not in lean:
+                lean.add(name)
+                todo += [t for t in re.findall(r"\b(te_pa_\w+)\b", named[name]) if t in named and t not in lean]
+        scopes = {s for name in lean for s in re.findall(r"scope:(\w+)", named[name])}
+        self.assertEqual(scopes, {"te_pa_cn_host", "te_pa_ex_chome", "te_pa_cn_firm"})
+        parts = {n for n in lean if n.startswith("te_pa_ex_")}
+        effects = {}
+        for path in sorted((ROOT / "common/scripted_effects").glob("te_pa_*.txt")):
+            effects.update(tops(text(path.relative_to(ROOT))))
+        read = re.compile(r"\b(" + "|".join(sorted(parts)) + r")\b")
+        readers = {name for name, body in effects.items() if read.search(body)}
+        self.assertEqual(readers, {"te_pa_ex_lean_now_write", "te_pa_ex_weigh", "te_pa_ex_declare_ai"})
+        loader = effects.get("te_pa_ex_lean_load", "")
+        for reader in readers:
+            body = effects[reader]
+            before = body[:read.search(body).start()]
+            saved = set(re.findall(r"save_scope_as = (\w+)", before))
+            if "te_pa_ex_lean_load = { N = $N$ }" in before:
+                saved |= set(re.findall(r"save_scope_as = (\w+)", loader))
+            self.assertLessEqual(scopes, saved, reader)
+        # The loader never leaves a home or a firm from another slot; a term that reads the home asks it exists;
+        # the weighing passes over a slot whose home is gone.
+        for scope in ("te_pa_ex_chome", "te_pa_cn_firm"):
+            self.assertIn(f"clear_saved_scope = {scope}", loader, "te_pa_ex_lean_load clears the slot's home and firm")
+            self.assertLess(loader.index(f"clear_saved_scope = {scope}"), loader.index(f"save_scope_as = {scope}"))
+        for name in lean:
+            for line in named[name].splitlines():
+                if "scope:te_pa_ex_chome" in line:
+                    self.assertTrue(line.split("scope:te_pa_ex_chome")[0].rstrip().endswith("exists ="), (name, line))
+        self.assertIn("exists = var:te_pa_c$N$_home", effects["te_pa_ex_weigh"])
 
 
 class LedgerAndChecksTest(unittest.TestCase):

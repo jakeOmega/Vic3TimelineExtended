@@ -1365,13 +1365,24 @@ te_pa_ex_ai_answer = {
 	scope:te_pa_ex_ev_state = { te_pa_drop = { VAR = te_pa_ex_lean_now } }
 }
 
-# State scope, slot N of the expulsion's state. How far its host leans to expel it now, onto te_pa_ex_lean_now.
-te_pa_ex_lean_now_write = {
+# State scope, slot N: the scopes te_pa_ex_lean_value and its parts read, and the slot loaded (te_pa_cn_unload after).
+# scope:te_pa_cn_state the state, scope:te_pa_cn_host its owner, scope:te_pa_ex_chome the concession's home and
+# scope:te_pa_cn_firm its firm, each unset when gone: a slot's home or firm can be gone while the slot stands, since
+# a slot nobody writes decays by itself (te_pa_cn_stale), so neither is left over from another slot or another call.
+# Every reader of the lean loads through here (test_private_actors_abroad.py, ExpelTest).
+te_pa_ex_lean_load = {
 	save_scope_as = te_pa_cn_state
 	owner = { save_scope_as = te_pa_cn_host }
+	clear_saved_scope = te_pa_ex_chome
+	clear_saved_scope = te_pa_cn_firm
 	var:te_pa_c$N$_home ?= { save_scope_as = te_pa_ex_chome }
 	var:te_pa_c$N$_firm ?= { save_scope_as = te_pa_cn_firm }
 	te_pa_cn_load = { N = $N$ }
+}
+
+# State scope, slot N of the expulsion's state. How far its host leans to expel it now, onto te_pa_ex_lean_now.
+te_pa_ex_lean_now_write = {
+	te_pa_ex_lean_load = { N = $N$ }
 	set_variable = { name = te_pa_ex_lean_now value = 0 }
 	if = {
 		limit = { exists = scope:te_pa_ex_chome }
@@ -1493,19 +1504,19 @@ te_pa_ex_ai_quarter = {
 	}
 }
 
-# State scope (scope:te_pa_ex_host). Slot N, a foreign firm's still standing and not yet under an expulsion, weighed.
+# State scope (scope:te_pa_ex_host, its owner). Slot N, a foreign firm's still standing and not yet under an
+# expulsion, weighed. A slot whose home is gone is no one's to expel: unwritten, it decays by itself (te_pa_cn_stale).
+# The 2026-11-29 run weighed two such slots for four quarters, their home's scope unset (40 error lines).
 te_pa_ex_weigh = {
 	if = {
 		limit = {
 			has_variable = te_pa_c$N$_str
 			var:te_pa_c$N$_str > 0
+			has_variable = te_pa_c$N$_home
+			exists = var:te_pa_c$N$_home
 			NOT = { var:te_pa_c$N$_home ?= scope:te_pa_ex_host }
 		}
-		save_scope_as = te_pa_cn_state
-		scope:te_pa_ex_host = { save_scope_as = te_pa_cn_host }
-		var:te_pa_c$N$_home ?= { save_scope_as = te_pa_ex_chome }
-		var:te_pa_c$N$_firm ?= { save_scope_as = te_pa_cn_firm }
-		te_pa_cn_load = { N = $N$ }
+		te_pa_ex_lean_load = { N = $N$ }
 		set_variable = { name = te_pa_ex_try value = te_pa_ex_lean_value }
 		if = {
 			limit = { var:te_pa_ex_try > scope:te_pa_ex_host.var:te_pa_ex_best }
@@ -1520,11 +1531,7 @@ te_pa_ex_weigh = {
 
 # State scope, the AI host's pick, slot N. Declared with the largest part of its lean as the reason.
 te_pa_ex_declare_ai = {
-	save_scope_as = te_pa_cn_state
-	owner = { save_scope_as = te_pa_cn_host }
-	var:te_pa_c$N$_home ?= { save_scope_as = te_pa_ex_chome }
-	var:te_pa_c$N$_firm ?= { save_scope_as = te_pa_cn_firm }
-	te_pa_cn_load = { N = $N$ }
+	te_pa_ex_lean_load = { N = $N$ }
 	if = {
 		limit = {
 			te_pa_ex_law_part >= te_pa_ex_trouble_part

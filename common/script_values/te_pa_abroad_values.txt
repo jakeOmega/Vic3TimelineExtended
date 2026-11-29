@@ -567,8 +567,9 @@ te_pa_ex_months_left = {
 	if = { limit = { has_variable = te_pa_ex_months } value = var:te_pa_ex_months }
 }
 
-# State scope, the loaded slot (scope:te_pa_cn_host the host, scope:te_pa_ex_chome the concession's home: the host's
-# own pulse holds scope:te_pa_home). How far an AI host leans to expel it, and its parts.
+# State scope, the loaded slot (te_pa_ex_lean_load: scope:te_pa_cn_host the host, scope:te_pa_ex_chome the
+# concession's home, scope:te_pa_cn_firm its firm, the last two unset when gone). How far an AI host leans to expel
+# it, and its parts; a term that reads the home is 0 without one.
 te_pa_ex_trouble_part = {
 	value = te_pa_v_cn_w_trouble
 	subtract = te_pa_ex_trouble_from
@@ -580,7 +581,7 @@ te_pa_ex_law_part = {
 }
 te_pa_ex_gov_part = {
 	value = 0
-	if = { limit = { scope:te_pa_cn_host = { scope:te_pa_ex_chome.relations:this <= relations_threshold:poor } } value = te_pa_ex_gov_term }
+	if = { limit = { exists = scope:te_pa_ex_chome scope:te_pa_cn_host = { scope:te_pa_ex_chome.relations:this <= relations_threshold:poor } } value = te_pa_ex_gov_term }
 }
 te_pa_ex_firm_part = {
 	value = 0
@@ -588,7 +589,7 @@ te_pa_ex_firm_part = {
 }
 te_pa_ex_rank_part = {
 	value = 0
-	if = { limit = { scope:te_pa_ex_chome = { country_rank > scope:te_pa_cn_host.country_rank } } value = te_pa_ex_rank_term }
+	if = { limit = { exists = scope:te_pa_ex_chome scope:te_pa_ex_chome = { country_rank > scope:te_pa_cn_host.country_rank } } value = te_pa_ex_rank_term }
 }
 te_pa_ex_lean_value = {
 	value = te_pa_ex_trouble_part
