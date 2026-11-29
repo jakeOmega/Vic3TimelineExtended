@@ -26,12 +26,13 @@ te_pa_move_again_until = {
 # Kind codes (te_pa_move_kind, te_pa_l_kind), one a kind of petition, and the token its pieces are named by
 # (te_pa_move_code_<token>). 1 and 2 are Task 4b's; 3 law (Task 5b: a law or a tariff, te_pa_politics_effects.txt),
 # 4 relief (Task 8: a tariff or a relief line, te_pa_relief_effects.txt), 5 protection (Task 10: a concession abroad,
-# te_pa_protect_effects.txt).
+# te_pa_protect_effects.txt), 6 rights (the Concessions track's C5: investment rights abroad, te_pa_rights_effects.txt).
 te_pa_move_code_charter = 1
 te_pa_move_code_suit = 2
 te_pa_move_code_law = 3
 te_pa_move_code_relief = 4
 te_pa_move_code_protection = 5
+te_pa_move_code_rights = 6
 
 # The three answers by their place on § 4.7's axis (Grant 1, Stand aside 0, Refuse -1, as te_pa_move_ai_why's SHAPE),
 # for a branch of te_pa_move_answer_now that only one shape takes (te_pa_move_shape_$SHAPE$ > 0: a Rescue's term).
@@ -141,5 +142,10 @@ te_pa_ai_lean_posture = {
 #   13 its pacts with the host (Task 10)                               14 its ruler's ideology (Task 10)
 #   15 the firm's executive's interest group in government (Task 10)
 #   16 moot: granted, but what it asked for no longer stood (a charter's cartel ended or banned, a suit's cartel no
-#      longer suable), so nothing changed; its line is te_pa_ledger_move's te_pa_ledger_move_31_moot
-# Later tasks add theirs from 17.
+#      longer suable, a state for rights no longer a foreign country's), so nothing changed; its line is
+#      te_pa_ledger_move's te_pa_ledger_move_31_moot
+#   17 the state's rank against the host (the Concessions track's C5, rights)
+#   18 a power bloc shared with the host (C5)
+#   19 its relations with the host (C5)
+#   20 the firm's executive's interest group in government (C5)
+# Later tasks add theirs from 21.

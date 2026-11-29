@@ -47,7 +47,9 @@ PLAYTEST = "docs/testing/private-actors-playtest.md"
 # The effects that change another country, or a country's standing with another (§ 12.2 rules 1 and 2).
 FOREIGN = {"change_relations", "create_incident", "create_diplomatic_play", "change_infamy", "add_involvement",
            "add_momentum", "add_claim", "te_pa_gen_pat_add", "set_state_owner", "annex", "create_diplomatic_pact",
-           "create_bidirectional_truce", "create_unidirectional_truce"}
+           "create_bidirectional_truce", "create_unidirectional_truce",
+           # the Concessions track's C5: an AI home's government signs the rights it pledged (te_pa_rights_ai_treaty)
+           "create_treaty"}
 # The one ledger writer (plan § Storage).
 LEDGER = "te_pa_ledger_add"
 # Effects with a foreign effect that write no line of their own, each with where the player sees it.

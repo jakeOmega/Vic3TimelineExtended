@@ -127,6 +127,9 @@ te_pa_monthly = {
 		te_pa_move_settle = yes
 		# Task 5a: an election a month past its end is settled; the tab's campaign flag (te_pa_politics_effects.txt).
 		te_pa_politics_monthly = yes
+		# The Concessions track's C5: a petition for investment rights told to those it concerns, and the pledges of
+		# rights kept, broken or lapsed (te_pa_rights_effects.txt).
+		te_pa_rights_monthly = yes
 		# Task 8: a petition for relief opens Task 5b's record; the Boldness swing's expiry (te_pa_relief_effects.txt).
 		te_pa_relief_monthly = yes
 		# Task 9: an expulsion this country declared against a foreign concession counts down (te_pa_abroad_effects.txt).
@@ -1222,6 +1225,8 @@ te_pa_teardown = {
 	te_pa_abroad_teardown = yes
 	# Task 10: the four country modifiers, the redress, the protector countdown, the marks of moves abroad.
 	te_pa_protect_teardown = yes
+	# The Concessions track's C5: the pledges of investment rights lapse with the rule (te_pa_rights_effects.txt).
+	te_pa_rights_teardown = yes
 	# The second pass's W3: every state's card lines and their index, once for the world (te_pa_card_effects.txt).
 	te_pa_cards_teardown = yes
 	if = {
@@ -1291,6 +1296,8 @@ te_pa_clear_firm = {
 	te_pa_abroad_clear = yes
 	# Task 10: its defiance, a protector countdown or a redress of its (te_pa_protect_effects.txt).
 	te_pa_protect_clear = yes
+	# The Concessions track's C5: its pledge of investment rights and its wait (te_pa_rights_effects.txt).
+	te_pa_rights_clear = yes
 	# Second pass § 6.1: its Funds are its own money, kept back from the investment pool; when it is wound up they go
 	# back to the pool (its owners), a relief line's last settlement among them, so none is lost with the firm.
 	save_scope_as = te_pa_wound_firm

@@ -222,7 +222,8 @@ class PetitionBoxTest(unittest.TestCase):
             self.assertIn(f"Country.GetCustom('{custom}')", self.loc[key])
         public = custom_options("te_pa_box_ask_public")
         self.assertEqual(public[0][1], "te_pa_box_ask_record")
-        self.assertEqual([k for _, k in public[1:]], [f"te_pa_move_kind_{n}" for n in range(1, 6)] +
+        # every kind's name, the Concessions track's rights (6) among them
+        self.assertEqual([k for _, k in public[1:]], [f"te_pa_move_kind_{n}" for n in range(1, 7)] +
                          ["te_pa_move_kind_unknown"])
         # a law, a tariff or relief in the record's wording (it names the law, the good and the level), while the
         # record is this move's; the frame's wording for the rest

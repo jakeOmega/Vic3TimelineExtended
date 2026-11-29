@@ -117,8 +117,9 @@ te_pa_act = {
 
 # Cheaper Inputs (§ 6.3): a buyer of a known cartel's good petitions the state to sue it (a declared move, Task 4b);
 # failing that, it petitions for a lower tariff on its input or, a buyer of a lawful cartel's good, for Antitrust
-# Enforcement (§ 8.4, § 6.3's other form, Task 5b); a buyer of a secret cartel's good pays to expose it; where a
-# tariff taxes its imported inputs, campaign money for the side that would lift it (Task 5a, § 8.3). A concession
+# Enforcement (§ 8.4, § 6.3's other form, Task 5b); failing that, for investment rights where its best site abroad has
+# no legal basis (second pass § 6.5, the Concessions track's C5); a buyer of a secret cartel's good pays to expose it;
+# where a tariff taxes its imported inputs, campaign money for the side that would lift it (Task 5a, § 8.3). A concession
 # where the good is made is te_pa_act's opportunistic check (Task 9, § 7.1).
 te_pa_act_inputs = {
 	# Second pass § 6.3: its paid moves open to it but for money mark the turn short of Funds (te_pa_strength_rollover).
@@ -131,6 +132,12 @@ te_pa_act_inputs = {
 	else_if = {
 		limit = { te_pa_can_declare_law = yes }
 		te_pa_do_declare_law = yes
+	}
+	# The Concessions track's C5: its best site abroad has no legal basis, so it petitions for investment rights there
+	# (te_pa_rights_effects.txt).
+	else_if = {
+		limit = { te_pa_can_declare_rights = yes }
+		te_pa_do_declare_rights = yes
 	}
 	else_if = {
 		limit = { te_pa_can_press_cartel = yes }
@@ -195,6 +202,11 @@ te_pa_act_dominance = {
 	else_if = {
 		limit = { te_pa_can_declare_charter = yes }
 		te_pa_do_declare_charter = yes
+	}
+	# The Concessions track's C5: the petition for investment rights abroad, as under Cheaper Inputs.
+	else_if = {
+		limit = { te_pa_can_declare_rights = yes }
+		te_pa_do_declare_rights = yes
 	}
 	else_if = {
 		limit = { te_pa_can_form_cartel = yes }

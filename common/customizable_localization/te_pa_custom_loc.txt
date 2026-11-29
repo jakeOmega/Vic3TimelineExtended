@@ -535,6 +535,24 @@ te_pa_ledger_line = {
 		trigger = { var:te_pa_l_verb ?= 161 }
 		localization_key = te_pa_ledger_verb_161
 	}
+	# C5: a pledge of investment rights kept, broken or lapsed, and the treaty an AI government signed for it
+	# (te_pa_rights_effects.txt).
+	text = {
+		trigger = { var:te_pa_l_verb ?= 162 }
+		localization_key = te_pa_ledger_verb_162
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 163 }
+		localization_key = te_pa_ledger_verb_163
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 164 }
+		localization_key = te_pa_ledger_verb_164
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 165 }
+		localization_key = te_pa_ledger_verb_165
+	}
 	text = {
 		localization_key = te_pa_ledger_verb_unknown
 	}
@@ -776,6 +794,10 @@ te_pa_box_ask_public = {
 	text = {
 		trigger = { var:te_pa_move_kind ?= 5 }
 		localization_key = te_pa_move_kind_5
+	}
+	text = {
+		trigger = { var:te_pa_move_kind ?= 6 }
+		localization_key = te_pa_move_kind_6
 	}
 	text = {
 		localization_key = te_pa_move_kind_unknown
@@ -1427,6 +1449,35 @@ te_pa_ledger_move = {
 		}
 		localization_key = te_pa_ledger_move_33_5
 	}
+	# The Concessions track's C5, rights (kind 6): the state is the move's target (te_pa_l_target)
+	text = {
+		trigger = {
+			var:te_pa_l_verb ?= 30
+			var:te_pa_l_kind ?= 6
+		}
+		localization_key = te_pa_ledger_move_30_6
+	}
+	text = {
+		trigger = {
+			var:te_pa_l_verb ?= 31
+			var:te_pa_l_kind ?= 6
+		}
+		localization_key = te_pa_ledger_move_31_6
+	}
+	text = {
+		trigger = {
+			var:te_pa_l_verb ?= 32
+			var:te_pa_l_kind ?= 6
+		}
+		localization_key = te_pa_ledger_move_32_6
+	}
+	text = {
+		trigger = {
+			var:te_pa_l_verb ?= 33
+			var:te_pa_l_kind ?= 6
+		}
+		localization_key = te_pa_ledger_move_33_6
+	}
 	text = {
 		localization_key = te_pa_ledger_move_unknown
 	}
@@ -1496,6 +1547,23 @@ te_pa_ledger_why = {
 	text = {
 		trigger = { var:te_pa_l_why ?= 15 }
 		localization_key = te_pa_why_15
+	}
+	# C5's petition for investment rights (te_pa_ai_why_rights)
+	text = {
+		trigger = { var:te_pa_l_why ?= 17 }
+		localization_key = te_pa_why_17
+	}
+	text = {
+		trigger = { var:te_pa_l_why ?= 18 }
+		localization_key = te_pa_why_18
+	}
+	text = {
+		trigger = { var:te_pa_l_why ?= 19 }
+		localization_key = te_pa_why_19
+	}
+	text = {
+		trigger = { var:te_pa_l_why ?= 20 }
+		localization_key = te_pa_why_20
 	}
 	text = {
 		localization_key = te_pa_why_none
@@ -1576,6 +1644,11 @@ te_pa_row_move_kind = {
 	text = {
 		trigger = { var:te_pa_r_move_kind ?= 5 }
 		localization_key = te_pa_move_kind_5
+	}
+	# The Concessions track's C5, rights (kind 6)
+	text = {
+		trigger = { var:te_pa_r_move_kind ?= 6 }
+		localization_key = te_pa_move_kind_6
 	}
 	text = {
 		localization_key = te_pa_move_kind_unknown
@@ -1666,6 +1739,11 @@ te_pa_move_kind_now = {
 	text = {
 		trigger = { var:te_pa_move_kind ?= 5 }
 		localization_key = te_pa_move_kind_5
+	}
+	# The Concessions track's C5, rights (kind 6)
+	text = {
+		trigger = { var:te_pa_move_kind ?= 6 }
+		localization_key = te_pa_move_kind_6
 	}
 	text = {
 		localization_key = te_pa_move_kind_unknown
@@ -1953,9 +2031,10 @@ te_pa_ledger_ex_why = {
 }
 
 # Task 10 (§ 12.2 rule 3): the move abroad the shown country is told of (its te_pa_fm_kind), for the top-bar alert
-# te_pa_move_abroad and the notice te_pa_foreign_move: a firm's petition for protection, its turn to a protector, or a
-# host's declared expulsion (Task 9's te_pa_ex_declare), by what the shown country is to it (the protector asked, the
-# home that answers, the host that declared, or a country concerned).
+# te_pa_move_abroad and the notice te_pa_foreign_move: a firm's petition for protection, its turn to a protector, a
+# host's declared expulsion (Task 9's te_pa_ex_declare), or a firm's petition for investment rights (8, the
+# Concessions track's C5), by what the shown country is to it (the protector asked, the home that answers, the host that
+# declared or is asked about, or a country concerned).
 te_pa_fm_kind_now = {
 	type = country
 	random_valid = no
@@ -1994,6 +2073,19 @@ te_pa_fm_kind_now = {
 			var:te_pa_fm_prot ?= this
 		}
 		localization_key = te_pa_fm_text_6_prot
+	}
+	# The Concessions track's C5: a foreign firm's petition for investment rights in the host (kind 8,
+	# te_pa_rights_mark_declared), told to the host and to the countries it concerns
+	text = {
+		trigger = {
+			var:te_pa_fm_kind ?= 8
+			var:te_pa_fm_state ?= { owner ?= prev }
+		}
+		localization_key = te_pa_fm_text_8_host
+	}
+	text = {
+		trigger = { var:te_pa_fm_kind ?= 8 }
+		localization_key = te_pa_fm_text_8
 	}
 	text = {
 		localization_key = te_pa_fm_text_6

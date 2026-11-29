@@ -1,0 +1,163 @@
+﻿# Private Actors, the petition for investment rights: the numbers (docs/systems/mod_systems/private_actors.md; second
+# pass spec § 6.5, "The petition for investment rights", and § 11 call 8; the Concessions track's plan, Task C5). The
+# effects are te_pa_rights_effects.txt's, the triggers te_pa_rights_triggers.txt's. Every number is a first guess.
+
+# ---------------------------------------------------------------------------
+# The pledge (§ 6.5: Grant is a pledge, kept or broken as a law pledge is)
+# ---------------------------------------------------------------------------
+
+# Years the government has to hold a legal basis in the host (§ 11 call 8).
+te_pa_rp_years = 3
+# A player's government is reminded this many months before the deadline.
+te_pa_rp_due_months = 6
+# Kept: the firm gains this many Connections (the law pledge's kept line pays none; a basis abroad is worth more to it
+# than the speed a kept law pledge gives).
+te_pa_rp_kept_conn = 10
+# The binding years of the treaty an AI government signs for a pledge (te_pa_rights_ai_treaty writes the literal, as
+# create_treaty needs; test_private_actors_rights.py holds the two equal). Vanilla's default binding period.
+te_pa_rp_treaty_years = 5
+
+# Any scope. The month a pledge given now falls due.
+te_pa_rp_until_value = {
+	value = te_pa_rp_years
+	multiply = te_pa_months_a_year
+	add = te_history_month_index
+}
+
+# Company scope. Months left to its pledge's deadline, 0 for none.
+te_pa_rp_left_value = {
+	value = 0
+	if = {
+		limit = { has_variable = te_pa_rp_until }
+		value = var:te_pa_rp_until
+		subtract = te_history_month_index
+		min = 0
+	}
+}
+
+# Company scope. Its Connections once a pledge is kept.
+te_pa_conn_after_rp_kept = {
+	value = te_pa_v_conn
+	add = te_pa_rp_kept_conn
+	max = 100
+}
+
+# ---------------------------------------------------------------------------
+# An AI government's answer (§ 12.1 of the first spec): the posture's default, shifted by its rank against the host,
+# a power bloc they share, its relations with the host and the executive's interest group
+# ---------------------------------------------------------------------------
+# Company scope (the petitioner; scope:te_pa_mv_target the state it would open in, its owner the host; scope:te_pa_home
+# its country). Each read of the host is null-safe: the state may have gone. The frame adds the sum to the posture's
+# place (te_pa_move_ai_answer): at half a step it grants, at half a step against it refuses.
+
+# Rank: half a step toward Grant where the state outranks the host (it can press for the treaty), half a step away
+# otherwise.
+te_pa_ai_rp_rank_step = 0.5
+# A power bloc shared with the host: half a step toward Grant (the treaty is a member's to ask of a member).
+te_pa_ai_rp_bloc_step = 0.5
+# Relations: a quarter step toward Grant at cordial or better, half a step away at poor or worse.
+te_pa_ai_rp_cordial_step = 0.25
+te_pa_ai_rp_poor_step = -0.5
+# The firm's executive's interest group in government: a quarter step toward Grant.
+te_pa_ai_rp_ig_step = 0.25
+
+te_pa_ai_rp_rank = {
+	value = te_pa_ai_rp_rank_step
+	multiply = -1
+	if = {
+		limit = { scope:te_pa_mv_target ?= { owner ?= { country_rank < scope:te_pa_home.country_rank } } }
+		value = te_pa_ai_rp_rank_step
+	}
+}
+te_pa_ai_rp_bloc = {
+	value = 0
+	if = {
+		limit = { scope:te_pa_mv_target ?= { owner ?= { is_in_same_power_bloc = scope:te_pa_home } } }
+		value = te_pa_ai_rp_bloc_step
+	}
+}
+te_pa_ai_rp_rel = {
+	value = 0
+	if = {
+		limit = { scope:te_pa_mv_target ?= { owner ?= { scope:te_pa_home.relations:this >= relations_threshold:cordial } } }
+		value = te_pa_ai_rp_cordial_step
+	}
+	else_if = {
+		limit = { scope:te_pa_mv_target ?= { owner ?= { scope:te_pa_home.relations:this <= relations_threshold:poor } } }
+		value = te_pa_ai_rp_poor_step
+	}
+}
+te_pa_ai_rp_ig = {
+	value = 0
+	if = {
+		limit = { var:te_pa_ig_gov ?= 1 }
+		value = te_pa_ai_rp_ig_step
+	}
+}
+te_pa_ai_lean_rights = {
+	value = te_pa_ai_rp_rank
+	add = te_pa_ai_rp_bloc
+	add = te_pa_ai_rp_rel
+	add = te_pa_ai_rp_ig
+}
+
+# The reason on the ledger (te_pa_moves_values.txt's codes): 17 the state's rank against the host, 18 a power bloc
+# shared with it, 19 relations with it, 20 the executive's interest group in government. The term that pointed the
+# answer the way it went: toward Grant (a lean of 0 or more) the largest term, away from it the most negative (only rank
+# and relations can be). The rank's term is never 0, so the reason is never a term that said nothing. A lean of 0
+# leaves the posture's default, whose reason is the posture's (te_pa_move_ai_why), so this is read only when the lean
+# moved the answer.
+te_pa_ai_why_rights = {
+	value = 20
+	if = {
+		limit = {
+			te_pa_ai_lean_rights >= 0
+			te_pa_ai_rp_rank >= te_pa_ai_rp_bloc
+			te_pa_ai_rp_rank >= te_pa_ai_rp_rel
+			te_pa_ai_rp_rank >= te_pa_ai_rp_ig
+		}
+		value = 17
+	}
+	else_if = {
+		limit = {
+			te_pa_ai_lean_rights >= 0
+			te_pa_ai_rp_bloc >= te_pa_ai_rp_rel
+			te_pa_ai_rp_bloc >= te_pa_ai_rp_ig
+		}
+		value = 18
+	}
+	else_if = {
+		limit = {
+			te_pa_ai_lean_rights >= 0
+			te_pa_ai_rp_rel >= te_pa_ai_rp_ig
+		}
+		value = 19
+	}
+	else_if = {
+		limit = {
+			te_pa_ai_lean_rights < 0
+			te_pa_ai_rp_rank <= te_pa_ai_rp_rel
+		}
+		value = 17
+	}
+	else_if = {
+		limit = { te_pa_ai_lean_rights < 0 }
+		value = 19
+	}
+}
+
+# ---------------------------------------------------------------------------
+# The self-check rights_treaty (te_pa_rights_effects.txt)
+# ---------------------------------------------------------------------------
+
+# Read this many months after the first treaty an AI government signed for a pledge.
+te_pa_sc_rt_months = 1
+# Months since rights_treaty was armed.
+te_pa_sc_rt_since = {
+	value = 0
+	if = {
+		limit = { has_global_variable = te_pa_sc_rt_month }
+		value = te_history_month_index
+		subtract = global_var:te_pa_sc_rt_month
+	}
+}

@@ -192,9 +192,9 @@ class KindTest(unittest.TestCase):
         cls.end = block(MOVES_EFFECTS, "te_pa_move_end")
 
     def test_the_kinds_built_so_far(self):
-        # Task 4b's two, Task 5b's petition for a law or a tariff (3), Task 8's for relief (4) and Task 10's for
-        # protection abroad (5)
-        self.assertEqual(kinds(), {"charter": 1, "suit": 2, "law": 3, "relief": 4, "protection": 5})
+        # Task 4b's two, Task 5b's petition for a law or a tariff (3), Task 8's for relief (4), Task 10's for
+        # protection abroad (5) and the Concessions track's for investment rights abroad (6, Task C5)
+        self.assertEqual(kinds(), {"charter": 1, "suit": 2, "law": 3, "relief": 4, "protection": 5, "rights": 6})
 
     def test_each_kind_has_its_pieces(self):
         for token, code in kinds().items():

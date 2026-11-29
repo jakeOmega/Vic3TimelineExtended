@@ -1,0 +1,528 @@
+"""Private Actors, concessions: the petition for investment rights (spec
+docs/superpowers/specs/2026-11-28-private-actors-second-pass-design.md § 6.5, "The petition for investment rights",
+and § 7 fact 2; plan docs/superpowers/plans/2026-11-29-private-actors-concessions.md Task C5).
+
+What is pinned here:
+
+- kind rights is code 6 on the declared-move frame: its end event te_pa.160, its place in the AI probe's PA_KINDS,
+  and its declaring verb after the law's in Cheaper Inputs' list and after the charter's in Dominance's;
+- the firm asks only for its ask (C2's te_pa_cn_ask): a foreign country's state whose host could grant a basis, with
+  no pledge running and the wait since a refusal over; the ask is read again before the nomination (it may be two
+  years old), and a stale one is dropped;
+- Grant is a pledge of three years (te_pa_rp_state, _host, _until), kept at once where a basis already stands (the
+  moot grant), and nothing where the state is no longer a foreign country's; its one read of the staged basis is
+  guarded, so the option's and the box's tooltip walks read nothing they set;
+- the pledge is kept (any basis there, P18: line 162, Connections, the opening at once or at the next turn, P20),
+  broken at its deadline (163, counted as a refusal, P21) or lapses when the state changes hands (164), in that
+  order, and every ending drops the four te_pa_rp_ variables and the ask;
+- an AI home's government makes the treaty from script behind a can_create_treaty identical to it (P22), binding
+  for te_pa_rp_treaty_years, line 165 and the self-check rights_treaty in the same block; never a player's;
+- an AI government's lean (rank, bloc, relations, the executive's group) and its reasons 17-20, each with its line;
+- the lines 162-165 in the custom loc and the probe's PA_LEDGER; the host told of the petition (§ 12.2 rule 3, a
+  move abroad's mark, kind 8 of te_pa_fm_kind); the teardown and the firm's clear take the pledge.
+
+Run: .venv/bin/python -m pytest test_private_actors_rights.py -q
+"""
+
+import re
+import unittest
+
+from test_private_actors_basis import ROOT, block, chain, gen_ai_probe, get, holds, items, parse, te_pa, text, walk
+
+RIGHTS_EFFECTS = "common/scripted_effects/te_pa_rights_effects.txt"
+RIGHTS_TRIGGERS = "common/scripted_triggers/te_pa_rights_triggers.txt"
+RIGHTS_VALUES = "common/script_values/te_pa_rights_values.txt"
+MOVES_EFFECTS = "common/scripted_effects/te_pa_moves_effects.txt"
+MOVES_VALUES = "common/script_values/te_pa_moves_values.txt"
+TRUST_EFFECTS = "common/scripted_effects/te_pa_trust_effects.txt"
+CORE_EFFECTS = "common/scripted_effects/te_pa_core_effects.txt"
+CUSTOM_LOC = "common/customizable_localization/te_pa_custom_loc.txt"
+MESSAGES = "common/messages/te_pa_messages.txt"
+EVENTS = "events/te_pa_abroad_events.txt"
+PLAYTEST = "docs/testing/private-actors-playtest.md"
+PLEDGE = ["te_pa_rp_state", "te_pa_rp_host", "te_pa_rp_until", "te_pa_rp_reminded"]
+
+
+def loc_keys() -> dict:
+    out = {}
+    for path in (ROOT / "localization" / "english").glob("*.yml"):
+        for line in path.read_text(encoding="utf-8-sig").splitlines():
+            m = re.match(r"\s*([\w.]+):\d*\s+\"(.*)\"\s*(#.*)?$", line)
+            if m:
+                out[m.group(1)] = m.group(2)
+    return out
+
+
+def custom_branches(custom: dict, key: str, var: str) -> dict:
+    """A custom loc's text branches keyed by the value its trigger reads for var ('fallback' for none)."""
+    out = {}
+    for k, _op, value in items(custom[key][1]):
+        if k != "text":
+            continue
+        body = {kk: vv for kk, _o, vv in items(value)}
+        trigger = {kk: vv for kk, _o, vv in items(body["trigger"])} if "trigger" in body else {}
+        out.setdefault(trigger.get(var, "fallback"), body["localization_key"])
+    return out
+
+
+class KindTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.moves = text(MOVES_EFFECTS)
+        cls.values = parse(MOVES_VALUES)
+
+    def test_rights_is_kind_6_with_its_end_event(self):
+        self.assertEqual(self.values["te_pa_move_code_rights"][1], "6")
+        end = block(self.moves, "te_pa_move_end")
+        self.assertRegex(end, r"var:te_pa_move_kind \?= 6 \}\s*te_pa_move_close = \{ KIND = rights EVENT = te_pa\.160 \}")
+        self.assertEqual(gen_ai_probe.PA_KINDS[5], "rights")
+        self.assertEqual(len(gen_ai_probe.PA_KINDS), 6)
+
+    def test_the_early_answer_takes_protections_form(self):
+        now = block(self.moves, "te_pa_move_answer_now")
+        start = now.index("var:te_pa_move_kind ?= 6")
+        branch = now[start:now.index("else = {", start)]
+        clear = branch.index("te_pa_move_clear = yes")
+        self.assertLess(clear, branch.index("te_pa_row_sync = yes"))
+        self.assertLess(branch.index("set_variable = { name = te_pa_move_why value = 0 }"),
+                        branch.index("te_pa_move_$SHAPE$ = { KIND = rights }"))
+        self.assertLess(clear, branch.index("te_pa_move_$SHAPE$ = { KIND = rights }"))
+
+    def test_the_reasons_17_to_20_are_listed(self):
+        listing = text(MOVES_VALUES)
+        for code in (17, 18, 19, 20):
+            self.assertRegex(listing, rf"#\s+{code} ")
+
+
+class AskTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.triggers = parse(RIGHTS_TRIGGERS)
+        cls.effects = text(RIGHTS_EFFECTS)
+
+    def test_rights_asks_for_the_ask(self):
+        body = self.triggers["te_pa_can_declare_rights"][1]
+        parts = [(k, o, v) for k, o, v in items(body)]
+        self.assertEqual(parts[0], ("te_pa_move_open", "=", "yes"))
+        flat = {(k, v) for k, _o, v in parts if isinstance(v, str)}
+        self.assertIn(("te_pa_can_open_concession_but_money", "yes"), flat)
+        self.assertIn(("has_variable", "te_pa_cn_ask"), flat)
+        nots = [v for k, _o, v in parts if k == "NOT"]
+        self.assertIn([("has_variable", "te_pa_rp_state")], [[(k, v) for k, _o, v in items(n)] for n in nots])
+        self.assertIn(("te_pa_wait_over", "=", {"VAR": ("=", "te_pa_rights_again")}),
+                      [(k, o, v) for k, o, v in parts if k == "te_pa_wait_over"])
+        ask = get(body, "var:te_pa_cn_ask")
+        ask_parts = [(k, v) for k, _o, v in items(ask)]
+        self.assertEqual(ask_parts[0], ("exists", "owner"))
+        self.assertIn(("NOT", {"owner": ("=", "scope:te_pa_home")}), ask_parts)
+        self.assertIn(("te_pa_cn_ask_ok", "yes"), ask_parts)
+        # the ask is read null-safe
+        self.assertRegex(text(RIGHTS_TRIGGERS), r"var:te_pa_cn_ask \?= \{")
+
+    def test_the_ask_is_read_again_before_the_nomination(self):
+        declare = block(self.effects, "te_pa_do_declare_rights")
+        # the firm is the basis write's scope:te_pa_cn_firm, saved before the write
+        self.assertLess(declare.index("save_scope_as = te_pa_cn_firm"), declare.index("te_pa_cn_basis_write = yes"))
+        nominate = declare.index("te_pa_move_nominate = { KIND = rights }")
+        self.assertLess(declare.index("te_pa_cn_basis_write = yes"), nominate)
+        self.assertLess(declare.index("save_scope_as = te_pa_move_nom_target"), nominate)
+        # only where it still has no basis and its state is still its host's
+        self.assertIn("var:te_pa_cn_basis_now ?= 0", declare)
+        self.assertIn("owner ?= scope:te_pa_rp_ask_host", declare)
+        # a stale ask goes (a basis there: the search after the list opens there; the state changed hands)
+        stale = declare[declare.index("else = {"):]
+        self.assertIn("te_pa_drop = { VAR = te_pa_cn_ask }", stale)
+        self.assertIn("te_pa_drop = { VAR = te_pa_cn_ask_host }", stale)
+        self.assertGreater(declare.rindex("te_pa_drop = { VAR = te_pa_cn_basis_now }"), nominate)
+        self.assertIn("te_pa_move_ask_clear = yes", declare)
+
+    def test_rights_sits_in_both_lists(self):
+        trust = text(TRUST_EFFECTS)
+        inputs = block(trust, "te_pa_act_inputs")
+        self.assertLess(inputs.index("te_pa_do_declare_law = yes"), inputs.index("te_pa_do_declare_rights = yes"))
+        self.assertLess(inputs.index("te_pa_do_declare_rights = yes"), inputs.index("te_pa_do_press_cartel = yes"))
+        dominance = block(trust, "te_pa_act_dominance")
+        self.assertLess(dominance.index("te_pa_do_declare_charter = yes"),
+                        dominance.index("te_pa_do_declare_rights = yes"))
+        self.assertLess(dominance.index("te_pa_do_declare_rights = yes"), dominance.index("te_pa_do_form_cartel = yes"))
+        effects = te_pa("common/scripted_effects")
+        listed = {name for name, (_op, body) in effects.items() if name.startswith("te_pa_act_")
+                  and any(k == "te_pa_do_declare_rights" for k, _o, _v in walk(body))}
+        self.assertEqual(listed, {"te_pa_act_inputs", "te_pa_act_dominance"})
+
+
+class GrantTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.effects = text(RIGHTS_EFFECTS)
+        cls.parsed = parse(RIGHTS_EFFECTS)
+        cls.values = parse(RIGHTS_VALUES)
+
+    def test_grant_is_a_pledge(self):
+        grant = block(self.effects, "te_pa_answer_rights_grant")
+        body = self.parsed["te_pa_answer_rights_grant"][1]
+        # the state and its host saved, and the basis read there, before any branch
+        self.assertLess(grant.index("save_scope_as = te_pa_rp_st"), grant.index("te_pa_cn_basis_write = yes"))
+        self.assertLess(grant.index("save_scope_as = te_pa_rp_host_now"), grant.index("te_pa_cn_basis_write = yes"))
+        self.assertLess(grant.index("save_scope_as = te_pa_cn_firm"), grant.index("te_pa_cn_basis_write = yes"))
+        self.assertLess(grant.index("te_pa_cn_basis_write = yes"), grant.index("if = {"))
+        branches = chain(body)
+        self.assertEqual(len(branches), 2, "a moot grant, a grant that keeps at once, else the pledge")
+        moot, stands = branches
+        # no foreign country's state any more: nothing pledged, the moot reason
+        self.assertEqual(get(moot[0], "te_pa_rp_host_ok"), "no")
+        self.assertIn(("set_variable", {"name": ("=", "te_pa_move_why"), "value": ("=", "16")}),
+                      [(k, v) for k, _o, v in walk(moot[1])])
+        # a basis already there: kept at once, read behind its has_variable guard (the tooltip walk writes nothing)
+        st = get(stands[0], "scope:te_pa_rp_st")
+        self.assertEqual([(k, o, v) for k, o, v in items(st)],
+                         [("has_variable", "=", "te_pa_cn_basis_now"), ("var:te_pa_cn_basis_now", ">", "0")])
+        self.assertIn("te_pa_rights_keep", [k for k, _o, _v in walk(stands[1])])
+        # otherwise the pledge, three years on, in its tooltip
+        rest = grant[grant.index("\n\telse = {"):]
+        self.assertIn("text = te_pa_rp_pledge_tt", rest)
+        for name, value in (("te_pa_rp_state", "scope:te_pa_rp_st"), ("te_pa_rp_host", "scope:te_pa_rp_host_now"),
+                            ("te_pa_rp_until", "te_pa_rp_until_value")):
+            self.assertIn(f"set_variable = {{ name = {name} value = {value} }}", rest)
+        self.assertLess(rest.index("text = te_pa_rp_pledge_tt"), rest.index("name = te_pa_rp_state"))
+        self.assertEqual(self.values["te_pa_rp_years"][1], "3")
+        until = [(k, v) for k, _o, v in items(self.values["te_pa_rp_until_value"][1])]
+        self.assertEqual(until, [("value", "te_pa_rp_years"), ("multiply", "te_pa_months_a_year"),
+                                 ("add", "te_history_month_index")])
+        # the staged code goes, whichever branch ran
+        self.assertGreater(grant.rindex("te_pa_drop = { VAR = te_pa_cn_basis_now }"), grant.index("\n\telse = {"))
+
+    def test_the_host_must_still_be_a_foreign_country(self):
+        ok = [(k, v) for k, _o, v in items(parse(RIGHTS_TRIGGERS)["te_pa_rp_host_ok"][1])]
+        self.assertEqual(ok[0], ("exists", "scope:te_pa_rp_host_now"))
+        self.assertIn(("NOT", {"this": ("=", "scope:te_pa_home")}),
+                      [(k, v) for k, _o, v in items(get(parse(RIGHTS_TRIGGERS)["te_pa_rp_host_ok"][1],
+                                                         "scope:te_pa_rp_host_now"))])
+
+    def test_stand_and_refuse_only_wait(self):
+        for shape in ("stand", "refuse"):
+            with self.subTest(shape=shape):
+                body = block(self.effects, f"te_pa_answer_rights_{shape}")
+                self.assertRegex(body, r"custom_tooltip = \{\s*text = te_pa_answer_wait_tt\s*set_variable = \{ name = "
+                                       r"te_pa_rights_again value = te_pa_move_again_until \}")
+                self.assertNotIn("te_pa_griev", body)
+                self.assertNotIn("te_pa_rp_", body.replace("te_pa_rp_stand_tt", "").replace("te_pa_rp_refuse_tt", ""))
+
+
+class PledgeTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.effects = text(RIGHTS_EFFECTS)
+        cls.parsed = parse(RIGHTS_EFFECTS)
+        cls.values = parse(RIGHTS_VALUES)
+
+    def test_the_month_walks_the_pledges(self):
+        monthly = block(self.effects, "te_pa_rights_monthly")
+        self.assertRegex(monthly, r"every_company = \{\s*limit = \{\s*has_variable = te_pa_rp_state\s*owner = root\s*\}"
+                                  r"\s*te_pa_rights_pledge_monthly = yes")
+        core = text(CORE_EFFECTS)
+        pulse = block(core, "te_pa_monthly")
+        self.assertLess(pulse.index("te_pa_politics_monthly = yes"), pulse.index("te_pa_rights_monthly = yes"))
+        self.assertLess(pulse.index("te_pa_move_settle = yes"), pulse.index("te_pa_rights_monthly = yes"))
+
+    def test_the_pledge_is_kept_broken_or_lapses(self):
+        month = block(self.effects, "te_pa_rights_pledge_monthly")
+        # lapse first, then keep, then break, then the reminder
+        lapse = month.index("te_pa_rights_lapse = yes")
+        keep = month.index("te_pa_rights_keep = yes")
+        brk = month.index("te_pa_rights_break = yes")
+        remind = month.index("post_notification = te_pa_rights_due")
+        self.assertLess(lapse, keep)
+        self.assertLess(keep, brk)
+        self.assertLess(brk, remind)
+        self.assertIn("te_pa_rp_stands = no", month[:lapse])
+        # the keep reads the basis fresh: any basis (P18)
+        self.assertLess(month.index("te_pa_cn_basis_write = yes"), keep)
+        self.assertIn("var:te_pa_cn_basis_now > 0", month[month.index("te_pa_cn_basis_write = yes"):keep])
+        self.assertIn("te_history_month_index >= var:te_pa_rp_until", month[keep:brk])
+        self.assertIn("set_variable = { name = te_pa_rp_reminded value = 1 }", month[brk:])
+        self.assertIn("is_ai = no", month[brk:])
+        self.assertIn("te_pa_rp_left_value <= te_pa_rp_due_months", month[brk:])
+        stands = [(k, v) for k, _o, v in items(parse(RIGHTS_TRIGGERS)["te_pa_rp_stands"][1])]
+        self.assertEqual(stands[:2], [("exists", "scope:te_pa_rp_st"), ("exists", "scope:te_pa_rp_host_now")])
+        self.assertEqual(stands[2], ("scope:te_pa_rp_st", {"owner": ("?=", "scope:te_pa_rp_host_now")}))
+
+    def test_every_ending_drops_the_pledge_and_the_ask(self):
+        done = block(self.effects, "te_pa_rights_done")
+        self.assertIn("te_pa_rp_drop = yes", done)
+        for var in ("te_pa_cn_ask", "te_pa_cn_ask_host"):
+            self.assertIn(f"te_pa_drop = {{ VAR = {var} }}", done)
+        drop = block(self.effects, "te_pa_rp_drop")
+        self.assertEqual(re.findall(r"te_pa_drop = \{ VAR = (\w+) \}", drop), PLEDGE)
+        for name, verb in (("te_pa_rights_keep", 162), ("te_pa_rights_break", 163), ("te_pa_rights_lapse", 164)):
+            with self.subTest(ending=name):
+                body = block(self.effects, name)
+                # the pledge goes first, so an ending runs once a pledge
+                self.assertLess(body.index("te_pa_rights_done = yes"), body.index(f"VERB = {verb}"))
+
+    def test_kept_writes_its_line_pays_and_opens(self):
+        keep = block(self.effects, "te_pa_rights_keep")
+        self.assertIn("te_pa_rights_line = { VERB = 162 }", keep)
+        self.assertIn("te_pa_conn_set = { TO = te_pa_conn_after_rp_kept WHY = ev }", keep)
+        self.assertIn("te_pa_rights_open = yes", keep)
+        self.assertEqual(self.values["te_pa_rp_kept_conn"][1], "10")
+        after = [(k, v) for k, _o, v in items(self.values["te_pa_conn_after_rp_kept"][1])]
+        self.assertEqual(after, [("value", "te_pa_v_conn"), ("add", "te_pa_rp_kept_conn"), ("max", "100")])
+        opened = block(self.effects, "te_pa_rights_open")
+        # P20: the wait since its last look goes, so a firm that cannot open now looks at its next turn
+        drop = opened.index("te_pa_drop = { VAR = te_pa_cn_again }")
+        self.assertLess(drop, opened.index("te_pa_can_open_concession = yes"))
+        self.assertIn("te_pa_cn_site_ok = yes", opened)
+        self.assertIn("te_pa_cn_host_closed = { HOME = scope:te_pa_home }", opened)
+        self.assertIn("te_pa_v_funds >= te_pa_cn_open_need_value", opened)
+        spend = opened.index("te_pa_spend_funds = { AMOUNT = te_pa_cn_open_cost_value USE = abroad }")
+        self.assertLess(spend, opened.index("te_pa_cn_open = yes"))
+        self.assertLess(opened.index("set_variable = { name = te_pa_cn_open_paid value = var:te_pa_spend_amt }"),
+                        opened.index("te_pa_cn_open = yes"))
+        self.assertIn("set_variable = { name = te_pa_cn_again value = te_pa_cn_again_until }", opened[spend:])
+        self.assertIn("scope:te_pa_rp_st = { save_scope_as = te_pa_cn_pick }", opened)
+
+    def test_broken_counts_as_a_refusal(self):
+        brk = block(self.effects, "te_pa_rights_break")
+        self.assertIn("change_variable = { name = te_pa_griev add = 1 }", brk)
+        self.assertIn("te_pa_conn_set = { TO = te_pa_conn_after_pt_refuse WHY = ev }", brk)
+        self.assertIn("te_pa_rights_line = { VERB = 163 }", brk)
+        self.assertIn("post_notification = te_pa_rights_broken", brk)
+        self.assertIn("set_variable = { name = te_pa_rights_again value = te_pa_move_again_until }", brk)
+        self.assertIn("is_ai = no", brk[:brk.index("post_notification")])
+        lapse = block(self.effects, "te_pa_rights_lapse")
+        self.assertNotIn("te_pa_griev", lapse)
+        self.assertIn("te_pa_rights_line = { VERB = 164 }", lapse)
+
+    def test_the_messages_exist(self):
+        messages = parse(MESSAGES)
+        loc = loc_keys()
+        for name in ("te_pa_rights_due", "te_pa_rights_broken"):
+            self.assertIn(name, messages)
+            for part in ("name", "desc", "tooltip"):
+                self.assertIn(f"notification_{name}_{part}", loc)
+
+
+class TreatyTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.parsed = parse(RIGHTS_EFFECTS)
+        cls.effects = text(RIGHTS_EFFECTS)
+        cls.values = parse(RIGHTS_VALUES)
+
+    def test_the_ai_treaty_is_guarded(self):
+        body = self.parsed["te_pa_rights_ai_treaty"][1]
+        branch = get(body, "if")
+        guard = get(get(branch, "limit"), "can_create_treaty")
+        made = get(branch, "create_treaty")
+        self.assertEqual(guard, made, "keep the create_treaty identical to the can_create_treaty above it")
+        fields = {k: v for k, _o, v in items(made)}
+        self.assertEqual(fields["first_country"], "scope:te_pa_rp_host_now")
+        self.assertEqual(fields["second_country"], "scope:te_pa_home")
+        self.assertEqual(fields["is_draft"], "no")
+        self.assertEqual(get(fields["binding_period"], "years"), self.values["te_pa_rp_treaty_years"][1])
+        self.assertEqual(self.values["te_pa_rp_treaty_years"][1], "5")
+        articles = fields["articles_to_create"]
+        self.assertEqual(len(articles) if isinstance(articles, list) else 1, 1, "one article")
+        art = {k: v for k, _o, v in items(articles)}
+        self.assertEqual(art, {"article": "foreign_investment_rights", "source_country": "scope:te_pa_rp_host_now",
+                               "target_country": "scope:te_pa_home"})
+        # the line and the self-check's arming in the same block, after the treaty
+        whole = block(self.effects, "te_pa_rights_ai_treaty")
+        self.assertLess(whole.index("create_treaty = {"), whole.index("te_pa_rights_line = { VERB = 165 }"))
+        self.assertLess(whole.index("create_treaty = {"), whole.index("te_pa_debug_rt_arm = yes"))
+        self.assertIn("# Keep identical to the can_create_treaty above.", whole)
+
+    def test_the_treaty_is_for_an_ai_home_only(self):
+        callers = set()
+        for rel in sorted((ROOT / "common").rglob("*.txt")) + sorted((ROOT / "events").glob("*.txt")):
+            body = rel.read_text(encoding="utf-8-sig")
+            if "te_pa_rights_ai_treaty = yes" in body:
+                callers.add(rel.name)
+        self.assertEqual(callers, {"te_pa_rights_effects.txt"})
+        grant = block(self.effects, "te_pa_answer_rights_grant")
+        call = grant.index("te_pa_rights_ai_treaty = yes")
+        self.assertRegex(grant[:call], r"limit = \{ scope:te_pa_home = \{ is_ai = yes \} \}\s*$")
+        self.assertEqual(self.effects.count("te_pa_rights_ai_treaty = yes"), 1)
+
+
+class LeanTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.values = parse(RIGHTS_VALUES)
+        cls.text = text(RIGHTS_VALUES)
+
+    def test_the_ai_lean_terms(self):
+        lean = [(k, v) for k, _o, v in items(self.values["te_pa_ai_lean_rights"][1])]
+        self.assertEqual(lean, [("value", "te_pa_ai_rp_rank"), ("add", "te_pa_ai_rp_bloc"),
+                                ("add", "te_pa_ai_rp_rel"), ("add", "te_pa_ai_rp_ig")])
+        sizes = {name: float(self.values[name][1]) for name in
+                 ("te_pa_ai_rp_rank_step", "te_pa_ai_rp_bloc_step", "te_pa_ai_rp_cordial_step",
+                  "te_pa_ai_rp_poor_step", "te_pa_ai_rp_ig_step")}
+        self.assertEqual(sizes, {"te_pa_ai_rp_rank_step": 0.5, "te_pa_ai_rp_bloc_step": 0.5,
+                                 "te_pa_ai_rp_cordial_step": 0.25, "te_pa_ai_rp_poor_step": -0.5,
+                                 "te_pa_ai_rp_ig_step": 0.25})
+        rank = block(self.text, "te_pa_ai_rp_rank")
+        self.assertIn("country_rank < scope:te_pa_home.country_rank", rank)
+        self.assertIn("multiply = -1", rank)
+        self.assertIn("is_in_same_power_bloc = scope:te_pa_home", block(self.text, "te_pa_ai_rp_bloc"))
+        rel = block(self.text, "te_pa_ai_rp_rel")
+        self.assertIn("scope:te_pa_home.relations:this >= relations_threshold:cordial", rel)
+        self.assertIn("scope:te_pa_home.relations:this <= relations_threshold:poor", rel)
+        self.assertIn("var:te_pa_ig_gov ?= 1", block(self.text, "te_pa_ai_rp_ig"))
+        # every read of the host is null-safe: the state may have gone
+        for name in ("te_pa_ai_rp_rank", "te_pa_ai_rp_bloc", "te_pa_ai_rp_rel"):
+            self.assertIn("scope:te_pa_mv_target ?= { owner ?= {", block(self.text, name))
+
+    def test_the_reason_is_the_term_that_pointed_the_answer(self):
+        why = block(self.text, "te_pa_ai_why_rights")
+        self.assertEqual(sorted(set(re.findall(r"value = (\d+)", why))), ["17", "18", "19", "20"])
+        # toward Grant the largest positive term, away the most negative
+        self.assertIn("te_pa_ai_lean_rights >= 0", why)
+        self.assertIn("te_pa_ai_lean_rights < 0", why)
+
+
+class LinesTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.custom = parse(CUSTOM_LOC)
+        cls.loc = loc_keys()
+
+    def test_rights_has_its_lines(self):
+        lines = custom_branches(self.custom, "te_pa_ledger_line", "var:te_pa_l_verb")
+        tiers = {162: "outcome", 163: "outcome", 164: "state", 165: "outcome"}
+        for code, tier in tiers.items():
+            with self.subTest(code=code):
+                self.assertEqual(lines.get(str(code)), f"te_pa_ledger_verb_{code}")
+                self.assertIn(f"te_pa_ledger_verb_{code}", self.loc)
+                self.assertEqual(gen_ai_probe.PA_LEDGER[code][0], tier)
+        whys = custom_branches(self.custom, "te_pa_ledger_why", "var:te_pa_l_why")
+        for code in (17, 18, 19, 20):
+            with self.subTest(why=code):
+                self.assertEqual(whys.get(str(code)), f"te_pa_why_{code}")
+                self.assertIn(f"te_pa_why_{code}", self.loc)
+
+    def test_the_kind_is_named_wherever_the_others_are(self):
+        for key, var in (("te_pa_row_move_kind", "var:te_pa_r_move_kind"), ("te_pa_move_kind_now", "var:te_pa_move_kind"),
+                         ("te_pa_box_ask_public", "var:te_pa_move_kind")):
+            with self.subTest(custom=key):
+                branches = custom_branches(self.custom, key, var)
+                self.assertIn("6", branches)
+                self.assertIn(branches["6"], self.loc)
+        for verb in (30, 31, 32, 33):
+            self.assertIn(f"te_pa_ledger_move_{verb}_6", self.loc)
+
+    def test_the_pledge_tooltip_gives_its_years_and_its_bases(self):
+        tip = self.loc["te_pa_rp_pledge_tt"]
+        self.assertIn("ScriptValue('te_pa_rp_years')", tip)
+        self.assertIn("ScriptValue('te_pa_rp_kept_conn')", tip)
+        self.assertIn("refusal", tip)
+        self.assertIn("te_pa_mv_target", tip)
+
+
+class HostToldTest(unittest.TestCase):
+    """§ 12.2 rule 3, as the petition for protection: a declared move abroad is shown to those it concerns. A
+    government pressed to seek rights in a country is something that country should see coming (a deviation the plan
+    did not list; the move abroad's mark takes kind 8, since 6 and 7 are a protector's countdown and an expulsion)."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.effects = text(RIGHTS_EFFECTS)
+        cls.custom = parse(CUSTOM_LOC)
+        cls.loc = loc_keys()
+
+    def test_the_host_is_told_once_a_move(self):
+        mark = block(self.effects, "te_pa_rights_mark_declared")
+        self.assertIn("var:te_pa_move_kind ?= 6", mark)
+        self.assertIn("te_pa_fm_mark_all = { KIND = 8 }", mark)
+        self.assertLess(mark.index("set_variable = { name = te_pa_rights_marked value = 1 }"),
+                        mark.index("te_pa_fm_mark_all"))
+        self.assertIn("remove_variable = te_pa_rights_marked", mark)
+        monthly = block(self.effects, "te_pa_rights_monthly")
+        self.assertLess(monthly.index("te_pa_rights_mark_declared = yes"), monthly.index("every_company"))
+
+    def test_the_mark_has_its_text(self):
+        fm = self.custom["te_pa_fm_kind_now"][1]
+        keys = []
+        for k, _o, v in items(fm):
+            if k == "text":
+                body = {kk: vv for kk, _oo, vv in items(v)}
+                keys.append((body.get("trigger"), body["localization_key"]))
+        named = [key for trig, key in keys if trig and get(trig, "var:te_pa_fm_kind") == "8"]
+        self.assertEqual(named, ["te_pa_fm_text_8_host", "te_pa_fm_text_8"])
+        # both before the fallback, which is the protector's countdown's
+        self.assertIsNone(keys[-1][0])
+        for key in named:
+            self.assertIn(key, self.loc)
+
+
+class EventTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.events = parse(EVENTS)
+        cls.loc = loc_keys()
+
+    def test_the_end_event_names_the_firm_the_host_and_the_state(self):
+        event = self.events["te_pa.160"][1]
+        image = get(event, "event_image")
+        # te_pa.4's picture, reused: the system's other petition to its own government
+        self.assertIn(("video", "europenorthamerica_capitalists_meeting"),
+                      [(k, v.strip('"')) for k, _o, v in items(image)])
+        trigger = [(k, v) for k, _o, v in items(get(event, "trigger"))]
+        self.assertEqual(trigger[0], ("te_pa_on", "yes"))
+        self.assertLessEqual({("exists", "scope:te_pa_mv_firm"), ("exists", "scope:te_pa_mv_target")}, set(trigger))
+        desc = self.loc["te_pa.160.d"]
+        for part in ("SCOPE.sCompany('te_pa_mv_firm')", "SCOPE.sState('te_pa_mv_target').GetName",
+                     "SCOPE.sState('te_pa_mv_target').GetOwner.GetName"):
+            self.assertIn(part, desc)
+        for suffix in ("t", "d", "d_ours", "f", "a", "b", "c", "e"):
+            self.assertIn(f"te_pa.160.{suffix}", self.loc)
+
+
+class TeardownTest(unittest.TestCase):
+    def test_the_rule_off_and_the_clear_take_the_pledge(self):
+        core = text(CORE_EFFECTS)
+        self.assertIn("te_pa_rights_teardown = yes", block(core, "te_pa_teardown"))
+        self.assertIn("te_pa_rights_clear = yes", block(core, "te_pa_clear_firm"))
+        effects = text(RIGHTS_EFFECTS)
+        teardown = block(effects, "te_pa_rights_teardown")
+        self.assertIn("te_pa_rp_drop = yes", teardown)
+        self.assertIn("te_pa_drop = { VAR = te_pa_rights_marked }", teardown)
+        # the ask is C2's and stays with the rule off
+        self.assertNotIn("te_pa_cn_ask", teardown)
+        clear = block(effects, "te_pa_rights_clear")
+        self.assertIn("te_pa_rp_drop = yes", clear)
+        self.assertIn("te_pa_drop = { VAR = te_pa_rights_again }", clear)
+
+
+class SelfCheckTest(unittest.TestCase):
+    def test_rights_treaty_has_its_lines_and_row(self):
+        effects = text(RIGHTS_EFFECTS)
+        for verdict in ("OK", "BROKEN"):
+            self.assertIn(f"TE_SELF_CHECK {verdict} rights_treaty", effects)
+        read = block(effects, "te_pa_debug_rt_read")
+        self.assertIn("has_type = foreign_investment_rights", read)
+        self.assertIn("source_country = scope:te_pa_sc_rt_host_now", read)
+        self.assertIn("target_country = scope:te_pa_sc_rt_home_now", read)
+        self.assertIn("te_pa_debug_rt_read = yes", block(effects, "te_pa_rights_monthly"))
+        arm = block(effects, "te_pa_debug_rt_arm")
+        self.assertIn("NOT = { has_global_variable = te_pa_sc_rt_done }", arm)
+        playtest = (ROOT / PLAYTEST).read_text(encoding="utf-8")
+        self.assertIn("| `rights_treaty`", playtest)
+
+
+class WalkTest(unittest.TestCase):
+    """R4: an effect a tooltip walks reads back nothing it staged in the same walk. Grant's one read of the basis it
+    stages is behind has_variable, so the walk (which writes nothing) takes the pledge's branch."""
+
+    def test_the_walk_reads_no_staged_basis(self):
+        body = parse(RIGHTS_EFFECTS)["te_pa_answer_rights_grant"][1]
+        stands = chain(body)[1][0]
+        with_nothing = holds(get(stands, "scope:te_pa_rp_st"), {})
+        self.assertFalse(with_nothing)
+        self.assertTrue(holds(get(stands, "scope:te_pa_rp_st"), {"te_pa_cn_basis_now": 2}))
+        self.assertFalse(holds(get(stands, "scope:te_pa_rp_st"), {"te_pa_cn_basis_now": 0}))
+
+
+if __name__ == "__main__":
+    unittest.main()
