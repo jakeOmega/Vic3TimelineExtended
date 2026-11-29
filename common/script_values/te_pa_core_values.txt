@@ -13,6 +13,13 @@ te_pa_turn_months = 12
 # The quarterly step comes every this many monthly pulses (te_pa_q_in, a country variable).
 te_pa_quarter_months = 3
 te_pa_quarters_a_year = 4
+# Country scope, the first pulse with the rule on after a teardown (te_pa_monthly): the months the rule was off, since
+# te_pa_teardown recorded te_pa_off_month; 0 when it went off and came back in the same month, and never less.
+te_pa_off_gap_value = {
+	value = te_history_month_index
+	subtract = var:te_pa_off_month
+	min = 0
+}
 # The goal already held gets this on a 0-100 score when re-scored (§ 4.2, § 5.2a), so goals don't flap.
 te_pa_goal_held_bonus = 15
 

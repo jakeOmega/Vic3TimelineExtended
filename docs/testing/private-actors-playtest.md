@@ -1022,3 +1022,12 @@ good (−10 to +5).
     0 or 1 the formula's reads are wrong in kind and the term should be switched off by its fallback.
 212. **A secret cartel still moves nothing.** As item 175: with a secret cartel, `te_pa_r_sn_cartel` reads 0, and
     falls by a fifth of its strength once exposed; the other five terms are the same either way.
+
+### Second pass: a pledge kept while the rule is off (the owner, 2026-11-29)
+
+182. **A pledge survives a rule-off.** With a law pledge a few months old, note its months left on the firm's row and
+    its `te_pa_pl_until`, switch the rule off for a year or two (past the deadline), then on. At the first month back
+    the pledge is still there, `te_pa_pl_until` is later by the months off (`te_pa_off_month` and `te_pa_off_gap` are
+    gone from the country), the row shows the same months left as at the switch, and no "breaks its pledge" line
+    (54, 55) is written that month. Off and on in the same month moves nothing. A tariff pledge's re-assert and a
+    law pledge's yearly free speed wait the same months they had left.

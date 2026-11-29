@@ -1118,8 +1118,9 @@ te_pa_politics_quarter = {
 # Country scope, te_pa_teardown (the rule switched off). Every group's patronage modifier off; the Politics section's
 # rows and the presses' list go; an election awaiting its settlement is let go, and with it this campaign's records
 # (each party's money, momentum and notice: te_pa_gen_campaign_clear) and every firm's wager on it (FORM 1), so none
-# is read against a later election. The patronage totals, the sides and the firms' other records stay, so switching
-# the rule back on re-applies the modifiers at the next quarter.
+# is read against a later election. The patronage totals, the sides, the pledges and the firms' other records stay,
+# so switching the rule back on re-applies the modifiers at the next quarter and resumes the pledges where they were
+# (te_pa_politics_resume).
 te_pa_politics_teardown = {
 	te_pa_gen_patronage_remove_all = yes
 	te_pa_pol_view_clear = yes
@@ -1137,23 +1138,39 @@ te_pa_politics_teardown = {
 		te_pa_drop = { VAR = te_pa_bet_out }
 		te_pa_drop = { VAR = te_pa_bet_until }
 	}
-	# Task 5b: the petition's record (the move itself is te_pa_actions_teardown's) and the government's pledges, which
-	# lapse with the rule rather than fall due unwatched while it is off; a tariff a pledge set stays at its level.
+	# Task 5b: the petition's record and every firm's ask go with the rule (a petition awaiting its answer is a declared
+	# move, whose variables are the alerts' conditions; the move itself is te_pa_actions_teardown's). The government's
+	# pledges and the firms' backing at the next election are kept (the owner, 2026-11-29: the rule off pauses, on
+	# resumes): te_pa_teardown records the month (te_pa_off_month) and te_pa_politics_resume gives the months back, so
+	# no deadline runs while the rule is off. A tariff a pledge set stays at its level. A firm disbanded still drops its
+	# pledge (te_pa_politics_clear).
 	te_pa_pt_close = yes
+	every_company = {
+		limit = { has_variable = te_pa_move_ask }
+		te_pa_move_ask_clear = yes
+	}
+	te_pa_tf_clear = yes
+}
+
+# Country scope, te_pa_resume (the rule on again after a teardown; scope:te_pa_home saved, te_pa_off_gap the months it
+# was off). Every firm's pledge and backing, kept across the rule-off, gets those months back, so its months left are
+# what they were when the rule went off: each pledge variable that holds a month index (its deadline, the month its
+# tariff was set, which opens the re-assert's month, the month of its last free speed, and the backing's deadline)
+# moves on by the gap. Its marks and kinds (te_pa_pl_kind, _law, _good, _level, _dir, _begun, _reminded, te_pa_pl_back)
+# stay as they are.
+te_pa_politics_resume = {
 	every_company = {
 		limit = {
 			OR = {
 				has_variable = te_pa_pl_kind
 				has_variable = te_pa_pl_back
-				has_variable = te_pa_move_ask
 			}
 		}
-		te_pa_pledge_drop = yes
-		te_pa_drop = { VAR = te_pa_pl_back }
-		te_pa_drop = { VAR = te_pa_pl_back_until }
-		te_pa_move_ask_clear = yes
+		te_pa_month_shift = { VAR = te_pa_pl_until }
+		te_pa_month_shift = { VAR = te_pa_pl_set_month }
+		te_pa_month_shift = { VAR = te_pa_pl_speed_month }
+		te_pa_month_shift = { VAR = te_pa_pl_back_until }
 	}
-	te_pa_tf_clear = yes
 }
 
 # Company scope, te_pa_clear_firm (the company disbanded; scope:te_pa_home its country): its press, its sides, its

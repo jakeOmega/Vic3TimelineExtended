@@ -12,8 +12,10 @@ What is pinned here:
 - the tariffs are read (the generated readings feed Cheaper Inputs, A Protected Market and A Friendly Law, whose +10
   stand-in is gone), set only behind te_pa_tariffs_settable, which defers to the Tax Code's customs option, and set
   the way the customs sync sets one;
-- the record closes in every answer, the teardown and the clear take the petition and the pledges, and the
-  tariff's self-check has its play-test row;
+- the record closes in every answer, the teardown and the clear take the petition, the clear takes the pledges, and
+  the tariff's self-check has its play-test row;
+- a pledge is kept while the rule is off (2026-11-29): the teardown records the month once and takes no pledge
+  variable, and the first pulse back shifts each month-stamped one by the months off, before anything reads a pledge;
 - script starts no enactment for a pledge, for an AI government either (2026-11-29: the ai_keeps_enactment
   self-check read BROKEN, the AI cancelled the law script started), and that check is retired with its row kept;
 - a tariff ask already met at the answer sets nothing, the refusal's count is stored in the event's immediate, and a
@@ -37,6 +39,8 @@ POLITICS_VALUES = "common/script_values/te_pa_politics_values.txt"
 GOALS_VALUES = "common/script_values/te_pa_goals_values.txt"
 MOVES_EFFECTS = "common/scripted_effects/te_pa_moves_effects.txt"
 MOVES_VALUES = "common/script_values/te_pa_moves_values.txt"
+CORE_EFFECTS = "common/scripted_effects/te_pa_core_effects.txt"
+CORE_VALUES = "common/script_values/te_pa_core_values.txt"
 CUSTOM_LOC = "common/customizable_localization/te_pa_custom_loc.txt"
 EVENTS = "events/te_pa_politics_events.txt"
 PLAYTEST = "docs/testing/private-actors-playtest.md"
@@ -236,6 +240,122 @@ class PledgeTest(unittest.TestCase):
         refuse = block(POLITICS_EFFECTS, "te_pa_answer_law_refuse")
         self.assertIn("te_pa_conn_after_pt_refuse", refuse)
         self.assertIn("te_pa_conn_after_pt_other", refuse)
+
+
+# The pledge's and the backing's variables, deliberately kept across a rule-off (the owner, 2026-11-29: "let's keep
+# for now"); the month-stamped ones among them get the months the rule was off back when it comes on again.
+PLEDGE_KEPT = {"te_pa_pl_kind", "te_pa_pl_law", "te_pa_pl_good", "te_pa_pl_level", "te_pa_pl_dir", "te_pa_pl_until",
+               "te_pa_pl_begun", "te_pa_pl_speed_month", "te_pa_pl_reminded", "te_pa_pl_set_month", "te_pa_pl_back",
+               "te_pa_pl_back_until"}
+PLEDGE_MONTHS = {"te_pa_pl_until", "te_pa_pl_set_month", "te_pa_pl_speed_month", "te_pa_pl_back_until"}
+
+
+class PledgeKeptTest(unittest.TestCase):
+    """A pledge is kept while the rule is off (2026-11-29): the teardown records the month and takes nothing of a
+    pledge or a backing; the first pulse back shifts each month-stamped pledge variable by the months off, before
+    anything reads a pledge."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.effects = te_pa("common/scripted_effects")
+
+    def reach(self, start: str) -> set:
+        seen, todo = set(), [start]
+        while todo:
+            name = todo.pop()
+            if name in seen or name not in self.effects:
+                continue
+            seen.add(name)
+            todo.extend(k for k, _ in walk(self.effects[name][1]) if k in self.effects)
+        return seen
+
+    def test_the_teardown_keeps_every_pledge_variable(self):
+        reached = self.reach("te_pa_teardown")
+        self.assertIn("te_pa_politics_teardown", reached)
+        self.assertNotIn("te_pa_pledge_drop", reached)
+        gone = set()
+        for name in reached:
+            gone |= {v for k, v in walk(self.effects[name][1]) if k in ("VAR", "remove_variable")}
+        self.assertFalse(gone & PLEDGE_KEPT, "kept: te_pa_pl_kind, te_pa_pl_until and the rest of the pledge")
+        # the ask and the petition's record still go; a firm disbanded still drops its pledge and its backing
+        teardown = block(POLITICS_EFFECTS, "te_pa_politics_teardown")
+        self.assertIn("te_pa_pt_close = yes", teardown)
+        self.assertIn("te_pa_move_ask_clear = yes", teardown)
+        clear = block(POLITICS_EFFECTS, "te_pa_politics_clear")
+        for line in ("te_pa_pledge_drop = yes", "te_pa_drop = { VAR = te_pa_pl_back }",
+                     "te_pa_drop = { VAR = te_pa_pl_back_until }"):
+            self.assertIn(line, clear)
+
+    def test_the_resume_shifts_every_month_stamp_and_nothing_else(self):
+        # what script stamps with a month index: set to te_history_month_index, or to a value that starts from it
+        values = te_pa("common/script_values")
+        from_month = {name for name, (_op, body) in values.items()
+                      if isinstance(body, (dict, list)) and dict(items(body)).get("value") == "te_history_month_index"}
+        stamped = set()
+        for _name, (_op, body) in self.effects.items():
+            for k, v in walk(body):
+                if k == "set_variable" and isinstance(v, (dict, list)):
+                    sv = dict(items(v))
+                    if str(sv.get("name", "")).startswith("te_pa_pl_") and (
+                            sv.get("value") == "te_history_month_index" or sv.get("value") in from_month):
+                        stamped.add(sv["name"])
+        self.assertEqual(stamped, PLEDGE_MONTHS)
+        resume = self.effects["te_pa_politics_resume"][1]
+        shifted = {dict(items(v))["VAR"] for k, v in walk(resume) if k == "te_pa_month_shift"}
+        self.assertEqual(shifted, PLEDGE_MONTHS)
+        self.assertLessEqual(PLEDGE_MONTHS, PLEDGE_KEPT)
+        body = block(POLITICS_EFFECTS, "te_pa_politics_resume")
+        self.assertNotIn("set_variable", body)
+        self.assertNotIn("te_pa_drop", body)
+        self.assertRegex(body, r"has_variable = te_pa_pl_kind\s*has_variable = te_pa_pl_back\s*\}")
+        # the helper adds the country's gap to a variable the firm holds, nothing to one it lacks
+        shift = block(CORE_EFFECTS, "te_pa_month_shift")
+        self.assertIn("limit = { has_variable = $VAR$ }", shift)
+        self.assertIn("change_variable = { name = $VAR$ add = scope:te_pa_home.var:te_pa_off_gap }", shift)
+        core = text(CORE_EFFECTS)
+        for name in ("te_pa_resume", "te_pa_month_shift"):
+            header = core[:core.index(f"\n{name} = {{")]
+            header = header[header.rindex("\n}") if "\n}" in header else 0:]
+            with self.subTest(header=name):
+                self.assertIn("te_pa_<section>_resume", header)
+        resume_top = block(CORE_EFFECTS, "te_pa_resume")
+        self.assertLess(resume_top.index("save_scope_as = te_pa_home"), resume_top.index("te_pa_politics_resume = yes"))
+
+    def test_the_gap_is_the_months_off_and_zero_in_the_same_month(self):
+        gap = block(CORE_VALUES, "te_pa_off_gap_value")
+        self.assertIn("value = te_history_month_index", gap)
+        self.assertIn("subtract = var:te_pa_off_month", gap)
+        self.assertIn("min = 0", gap)
+        # off and on again in the same month: the index less itself, 0; never a negative shift
+
+    def test_the_month_off_is_recorded_once(self):
+        teardown = block(CORE_EFFECTS, "te_pa_teardown")
+        self.assertRegex(teardown, r"limit = \{ NOT = \{ has_variable = te_pa_off_month \} \}\s*"
+                                   r"set_variable = \{ name = te_pa_off_month value = te_history_month_index \}")
+        self.assertEqual(text(CORE_EFFECTS).count("name = te_pa_off_month value"), 1)
+        # te_pa_teardown itself runs once a rule-off: behind te_pa_q_in, which it removes
+        monthly = block(CORE_EFFECTS, "te_pa_monthly")
+        off = monthly[:monthly.index("else_if")]
+        self.assertRegex(off, r"has_variable = te_pa_q_in \}\s*te_pa_teardown = yes")
+
+    def test_the_resume_runs_before_anything_reads_a_pledge(self):
+        monthly = block(CORE_EFFECTS, "te_pa_monthly")
+        on = monthly[monthly.index("else_if"):]
+        resume = on.index("te_pa_resume = yes")
+        self.assertLess(on.index("save_scope_as = te_pa_home"), resume)
+        self.assertLess(on.index("set_variable = { name = te_pa_off_gap value = te_pa_off_gap_value }"), resume)
+        for later in ("te_pa_gen_ver_check = yes", "te_pa_rows_check = yes", "te_pa_turn = yes",
+                      "te_pa_quarter = yes", "te_pa_politics_monthly = yes", "te_pa_relief_monthly = yes"):
+            with self.subTest(later=later):
+                self.assertLess(resume, on.index(later))
+        self.assertLess(resume, on.index("remove_variable = te_pa_off_month"))
+        self.assertLess(resume, on.index("remove_variable = te_pa_off_gap"))
+        # te_pa_pledge_monthly is reached only through te_pa_politics_monthly, which comes after the resume
+        callers = {name for name, (_op, body) in self.effects.items()
+                   if any(k == "te_pa_pledge_monthly" for k, _ in walk(body))}
+        self.assertEqual(callers, {"te_pa_politics_monthly"})
+        self.assertEqual({name for name, (_op, body) in self.effects.items()
+                          if any(k == "te_pa_resume" for k, _ in walk(body))}, {"te_pa_monthly"})
 
 
 class TariffTest(unittest.TestCase):
