@@ -2727,6 +2727,20 @@ types te_pa_widget_types
 	### (te_pa_card_kv, two to a row), its next point and upkeep (0 until its
 	### first quarter on this build: one line says so), its lines, its buttons. A
 	### card a holding derives from it (te_pa_card_<h>).
+	###
+	### AN EFFECT'S FIGURE carries its sign, and its color says what it does to
+	### the country whose page it is (style rule 5: green good, red bad,
+	### whatever the direction; the row's #v where it is neither). Each
+	### te_pa_row_* yield is a size, 0 or more, so the sign is written:
+	### "#G -[...|%0]#!" for a foundation's lower mortality, "#R -[...|%0]#!"
+	### for a cartel's cut to throughput. Red: the cartel's cut and the rents
+	### it adds to the firm's Funds, the captured regulator's cut to its
+	### cartel's exposure, the press's cut to its own firm's (the state wants
+	### secrets found). Green: the press's push on its rivals' exposure, a
+	### town's throughput, radicals and migration pull, a laboratory's research
+	### and throughput, a foundation's education and mortality. Neither: what
+	### only the firm gains, the press's campaign money and a town's
+	### Connections. test_private_actors_window.py's SignTest holds the table.
 	type te_pa_holding_card = flowcontainer {
 		direction = vertical
 		ignoreinvisible = yes
@@ -2856,10 +2870,10 @@ types te_pa_widget_types
 						tooltip = "te_pa_aw_cartel_cut_tt"
 					}
 					blockoverride "kv_label" {
-						text = "te_pa_aw_l_cartel_cut"
+						text = "te_pa_aw_l_throughput"
 					}
 					blockoverride "kv_value" {
-						raw_text = "[ScriptContainer.MakeScope.ScriptValue('te_pa_row_cartel_cut')|%0]"
+						raw_text = "#R -[ScriptContainer.MakeScope.ScriptValue('te_pa_row_cartel_cut')|%0]#!"
 					}
 				}
 				te_pa_card_kv = {
@@ -2870,7 +2884,7 @@ types te_pa_widget_types
 						text = "te_pa_aw_l_cartel_funds"
 					}
 					blockoverride "kv_value" {
-						raw_text = "[ScriptContainer.MakeScope.ScriptValue('te_pa_row_cartel_funds')|+%0]"
+						raw_text = "#R +[ScriptContainer.MakeScope.ScriptValue('te_pa_row_cartel_funds')|%0]#!"
 					}
 				}
 			}
@@ -3040,7 +3054,7 @@ types te_pa_widget_types
 						text = "te_pa_aw_l_reg_cut"
 					}
 					blockoverride "kv_value" {
-						raw_text = "[ScriptContainer.MakeScope.ScriptValue('te_pa_row_reg_cut')|%0]"
+						raw_text = "#R -[ScriptContainer.MakeScope.ScriptValue('te_pa_row_reg_cut')|%0]#!"
 					}
 				}
 			}
@@ -3134,7 +3148,7 @@ types te_pa_widget_types
 						text = "te_pa_aw_l_press_cut"
 					}
 					blockoverride "kv_value" {
-						raw_text = "[ScriptContainer.MakeScope.ScriptValue('te_pa_row_press_cut')|0]"
+						raw_text = "#R -[ScriptContainer.MakeScope.ScriptValue('te_pa_row_press_cut')|0]#!"
 					}
 				}
 				te_pa_card_kv = {
@@ -3145,7 +3159,7 @@ types te_pa_widget_types
 						text = "te_pa_aw_l_press_push"
 					}
 					blockoverride "kv_value" {
-						raw_text = "[ScriptContainer.MakeScope.ScriptValue('te_pa_row_press_push')|+0]"
+						raw_text = "#G +[ScriptContainer.MakeScope.ScriptValue('te_pa_row_press_push')|0]#!"
 					}
 				}
 			}
@@ -3162,7 +3176,7 @@ types te_pa_widget_types
 						text = "te_pa_aw_l_press_cm"
 					}
 					blockoverride "kv_value" {
-						raw_text = "[ScriptContainer.MakeScope.ScriptValue('te_pa_row_press_cm')|+%0]"
+						raw_text = "+[ScriptContainer.MakeScope.ScriptValue('te_pa_row_press_cm')|%0]"
 					}
 				}
 			}
@@ -3288,7 +3302,7 @@ types te_pa_widget_types
 						text = "te_pa_aw_l_throughput"
 					}
 					blockoverride "kv_value" {
-						raw_text = "[ScriptContainer.MakeScope.ScriptValue('te_pa_row_town_tp')|+%0]"
+						raw_text = "#G +[ScriptContainer.MakeScope.ScriptValue('te_pa_row_town_tp')|%0]#!"
 					}
 				}
 				te_pa_card_kv = {
@@ -3299,7 +3313,7 @@ types te_pa_widget_types
 						text = "te_pa_aw_l_town_conn"
 					}
 					blockoverride "kv_value" {
-						raw_text = "[ScriptContainer.MakeScope.ScriptValue('te_pa_row_town_conn')|1]"
+						raw_text = "+[ScriptContainer.MakeScope.ScriptValue('te_pa_row_town_conn')|1]"
 					}
 				}
 			}
@@ -3322,7 +3336,7 @@ types te_pa_widget_types
 							text = "te_pa_aw_l_town_sol"
 						}
 						blockoverride "kv_value" {
-							raw_text = "[ScriptContainer.MakeScope.ScriptValue('te_pa_row_town_sol')|%0]"
+							raw_text = "#G -[ScriptContainer.MakeScope.ScriptValue('te_pa_row_town_sol')|%0]#!"
 						}
 					}
 					te_pa_card_kv = {
@@ -3333,7 +3347,7 @@ types te_pa_widget_types
 							text = "te_pa_aw_l_town_migration"
 						}
 						blockoverride "kv_value" {
-							raw_text = "[ScriptContainer.MakeScope.ScriptValue('te_pa_row_town_migration')|+%0]"
+							raw_text = "#G +[ScriptContainer.MakeScope.ScriptValue('te_pa_row_town_migration')|%0]#!"
 						}
 					}
 				}
@@ -3350,7 +3364,7 @@ types te_pa_widget_types
 							text = "te_pa_aw_l_town_conn"
 						}
 						blockoverride "kv_value" {
-							raw_text = "[ScriptContainer.MakeScope.ScriptValue('te_pa_row_town_conn')|1]"
+							raw_text = "+[ScriptContainer.MakeScope.ScriptValue('te_pa_row_town_conn')|1]"
 						}
 					}
 				}
@@ -3481,7 +3495,7 @@ types te_pa_widget_types
 						text = "te_pa_aw_l_lab_research"
 					}
 					blockoverride "kv_value" {
-						raw_text = "[ScriptContainer.MakeScope.ScriptValue('te_pa_row_lab_research')|+%0]"
+						raw_text = "#G +[ScriptContainer.MakeScope.ScriptValue('te_pa_row_lab_research')|%0]#!"
 					}
 				}
 				te_pa_card_kv = {
@@ -3492,7 +3506,7 @@ types te_pa_widget_types
 						text = "te_pa_aw_l_throughput"
 					}
 					blockoverride "kv_value" {
-						raw_text = "[ScriptContainer.MakeScope.ScriptValue('te_pa_row_lab_tp')|+%0]"
+						raw_text = "#G +[ScriptContainer.MakeScope.ScriptValue('te_pa_row_lab_tp')|%0]#!"
 					}
 				}
 			}
@@ -3591,7 +3605,7 @@ types te_pa_widget_types
 						text = "te_pa_aw_l_found_education"
 					}
 					blockoverride "kv_value" {
-						raw_text = "[ScriptContainer.MakeScope.ScriptValue('te_pa_row_found_education')|+%0]"
+						raw_text = "#G +[ScriptContainer.MakeScope.ScriptValue('te_pa_row_found_education')|%0]#!"
 					}
 				}
 				te_pa_card_kv = {
@@ -3602,7 +3616,7 @@ types te_pa_widget_types
 						text = "te_pa_aw_l_found_mortality"
 					}
 					blockoverride "kv_value" {
-						raw_text = "[ScriptContainer.MakeScope.ScriptValue('te_pa_row_found_mortality')|%0]"
+						raw_text = "#G -[ScriptContainer.MakeScope.ScriptValue('te_pa_row_found_mortality')|%0]#!"
 					}
 				}
 			}

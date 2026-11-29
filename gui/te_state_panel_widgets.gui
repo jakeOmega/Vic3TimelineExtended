@@ -1244,7 +1244,14 @@ types te_state_panel_widget_types
 	### 6, strength 126, 6, bar 148 = 510.
 	### FIGURES: indent 34 and two te_pa_page_kv cells (label 136, figure 100):
 	### 34 + 236 + 4 + 236 = 510. A concession's second is its Trouble, and its
-	### cost a week on a line of its own while it is above 0.
+	### cost a week on a line of its own while it is above 0. Every figure the
+	### card shows is good for the state's owner (style rule 5: green good, red
+	### bad, whatever the direction): education access, lower mortality, fewer
+	### radicals from a mild town, migration pull, throughput (a harsh town's, a
+	### laboratory's, a concession's in its host's state, the relief works'),
+	### research and colony growth. So both are green, signed by the "="
+	### format: a figure that lowers what the state wants lower (mortality,
+	### radicals) is stored negative (te_pa_card_values.txt) and reads "-5%".
 	### BUTTONS, a foreign firm's concession in the player's own state: the
 	### Abroad row's Inquire and Expel, the line as their te_pa_ab_row;
 	### 182 + 160 + 8 + 160 = 510, Expel at the right as on the Abroad row.
@@ -1441,7 +1448,7 @@ types te_state_panel_widget_types
 					text = "[ScriptContainer.GetCustom('te_pa_k_v1_label')]"
 				}
 				blockoverride "kv_value" {
-					raw_text = "#G [ScriptContainer.GetVariableValue('te_pa_k_v1')|+%0]#!"
+					raw_text = "#G [ScriptContainer.GetVariableValue('te_pa_k_v1')|=%0]#!"
 				}
 			}
 			widget = {
@@ -1456,7 +1463,7 @@ types te_state_panel_widget_types
 					text = "[ScriptContainer.GetCustom('te_pa_k_v2_label')]"
 				}
 				blockoverride "kv_value" {
-					raw_text = "#G [ScriptContainer.GetVariableValue('te_pa_k_v2')|+%0]#!"
+					raw_text = "#G [ScriptContainer.GetVariableValue('te_pa_k_v2')|=%0]#!"
 				}
 			}
 			te_pa_page_kv = {

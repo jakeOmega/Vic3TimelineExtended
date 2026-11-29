@@ -583,8 +583,8 @@ class WindowTest(unittest.TestCase):
 
 # The widest figure each format prints in a fixed cell: money (|D0) to a million, a percentage to 100, a signed
 # Boldness term to 40, a strength or a score to its top.
-FIGURES = {"D0": "999,999", "%0": "100%", "+%0": "+100%", "0": "165", "+0": "+40", "1": "99.9", "+1": "+99.9",
-           "2": "1.50"}
+FIGURES = {"D0": "999,999", "%0": "100%", "+%0": "+100%", "=%0": "+100%", "0": "165", "+0": "+40", "1": "99.9",
+           "+1": "+99.9", "2": "1.50"}
 
 # The longest company names the game can show (2026-11-29, from vanilla 1.15.2's localization and its dynamic name
 # patterns, common/dynamic_company_names/00_dynamic_company_names.txt, with the mod's tags and dynamic country names):
@@ -624,6 +624,75 @@ def _mod_company_names(loc):
     return names
 
 
+# Each holding card's effect figures (style rule 5: green good for the country whose page it is, red bad, whatever
+# the direction; neither keeps the row's #v): the yield, the sign written before it, its color code ("" for neither)
+# and its format. Every te_pa_row_* yield is a size, 0 or more, so the sign is written, not printed.
+SIGNS = {
+    "te_pa_row_cartel_cut": ("-", "#R", "%0"),         # the cartel's cut to throughput across the country
+    "te_pa_row_cartel_funds": ("+", "#R", "%0"),       # the rents it adds to the firm's Funds
+    "te_pa_row_reg_cut": ("-", "#R", "%0"),            # the regulator's cut to its cartel's exposure
+    "te_pa_row_press_cut": ("-", "#R", "0"),           # the press's cut to its own firm's exposure
+    "te_pa_row_press_push": ("+", "#G", "0"),          # its push on its rivals' exposure
+    "te_pa_row_press_cm": ("+", "", "%0"),             # its campaign money: the firm's, neither
+    "te_pa_row_town_tp": ("+", "#G", "%0"),            # a harsh town's throughput
+    "te_pa_row_town_conn": ("+", "", "1"),             # a town's Connections: the firm's, neither
+    "te_pa_row_town_sol": ("-", "#G", "%0"),           # a mild town's radicals and loyalists from SoL changes
+    "te_pa_row_town_migration": ("+", "#G", "%0"),     # a mild town's migration pull
+    "te_pa_row_lab_research": ("+", "#G", "%0"),       # a laboratory's research
+    "te_pa_row_lab_tp": ("+", "#G", "%0"),             # its throughput across the country
+    "te_pa_row_found_education": ("+", "#G", "%0"),    # a foundation's education access
+    "te_pa_row_found_mortality": ("-", "#G", "%0"),    # its lower mortality
+}
+
+
+class SignTest(unittest.TestCase):
+    """The first look in game (2026-11-29): "Education 6%" green and "Mortality 3%" white on the card, "-3%" red on
+    the state card, both good for the player. Every effect figure carries its sign and the color of what it does to
+    the country whose page or state it is on."""
+
+    @classmethod
+    def setUpClass(cls):
+        # comments kept: a figure's color code starts with "#", which _no_comments would cut
+        cls.gui = _read(GUI)
+        cls.state = _read(os.path.join(REPO, "gui", "te_state_panel_widgets.gui"))
+
+    def test_every_card_figure_is_signed_and_colored(self):
+        cards = "\n".join(_type_body(self.gui, f"te_pa_card_{h}") for h in CARDS)
+        shown = set(re.findall(r"ScriptValue\('(te_pa_row_\w+)'\)\|", cards))
+        self.assertEqual(shown, set(SIGNS))
+        for name, (sign, color, fmt) in SIGNS.items():
+            with self.subTest(figure=name):
+                body = f"{sign}[ScriptContainer.MakeScope.ScriptValue('{name}')|{fmt}]"
+                want = f"{color} {body}#!" if color else body
+                raws = re.findall(rf'raw_text = "([^"]*\b{name}\b[^"]*)"', cards)
+                self.assertTrue(raws, name)
+                for raw in raws:
+                    self.assertEqual(raw, want)
+
+    def test_each_yield_is_a_size(self):
+        """The sign is written, so each yield must be 0 or more: its strength times positive unit yields."""
+        values = "\n".join(_read(os.path.join(REPO, "common", "script_values", f)) for f in (
+            "te_pa_trust_values.txt", "te_pa_workforce_values.txt", "te_pa_politics_values.txt",
+            "te_pa_tech_values.txt"))
+        for name in SIGNS:
+            with self.subTest(figure=name):
+                block = _no_comments(_txt_block(values, name))
+                self.assertNotIn("-1", block)
+                self.assertNotRegex(block, r"subtract")
+
+    def test_the_state_card_is_green_and_signed(self):
+        """Every figure the state card shows is good for the state's owner, so both are green, signed by the format
+        (te_pa_card_values.txt stores what lowers what the state wants lower negative)."""
+        line = _type_body(self.state, "te_state_pa_line")
+        for v in ("v1", "v2"):
+            with self.subTest(figure=v):
+                self.assertIn(f"raw_text = \"#G [ScriptContainer.GetVariableValue('te_pa_k_{v}')|=%0]#!\"", line)
+        self.assertNotIn("|+%0]", line)
+        card_values = _no_comments(_read(os.path.join(REPO, "common", "script_values", "te_pa_card_values.txt")))
+        for name in ("te_pa_k_found_v2", "te_pa_k_town_sol"):
+            self.assertIn("multiply = -1", _txt_block(card_values, name))
+
+
 class WindowWidthTest(unittest.TestCase):
     """Every fixed cell on the window fits its longest text (style guide rule 3), and each row of cells sums to its
     column: 480 a column, 464 inside a card."""
@@ -644,6 +713,7 @@ class WindowWidthTest(unittest.TestCase):
         """A raw_text figure: its unit and the widest its format prints."""
         shown = re.sub(r"\[[^\[\]]*\|([^\]]+)\]", lambda m: FIGURES[m.group(1)], raw)
         shown = re.sub(r"@\w+!", "£", shown)
+        shown = re.sub(r"#[A-Za-z]+ ", "", shown).replace("#!", "")      # a color code prints nothing
         need = len(shown) * self.units["row"] * 1.1
         with self.subTest(raw=raw):
             self.assertLessEqual(need, width, f"{raw!r} shows {shown!r}: {need:.0f} in {width}")
@@ -732,10 +802,13 @@ class WindowWidthTest(unittest.TestCase):
         self.assertEqual(2 * 236 + 8, 480)
         self.assertEqual(2 * 228 + 8, 464)
         labels = self.cells("kv_label")
-        self.assertGreater(len(labels), 30)
+        self.assertGreaterEqual(len(labels), 30)
         for key in labels:
             self.fits(key, 136)
-        for raw in sorted(set(re.findall(r'blockoverride "kv_value" \{\s*raw_text = "([^"]+)"', self.gui))):
+        # the figures from the file as it stands: a color code starts with "#", which _no_comments would cut
+        raws = sorted(set(re.findall(r'blockoverride "kv_value" \{\s*raw_text = "([^"]+)"', _read(GUI))))
+        self.assertGreater(len(raws), 30)
+        for raw in raws:
             self.raw_fits(raw, 92)
 
     def test_the_meters_and_bars(self):
