@@ -12,7 +12,6 @@ te_pa_v_reg = { value = 0 if = { limit = { has_variable = te_pa_reg } value = va
 te_pa_v_found = { value = 0 if = { limit = { has_variable = te_pa_found } value = var:te_pa_found } }
 # Task 7's laboratory, unset until it builds one
 te_pa_v_lab = { value = 0 if = { limit = { has_variable = te_pa_lab } value = var:te_pa_lab } }
-te_pa_v_patern = { value = 0 if = { limit = { has_variable = te_pa_patern } value = var:te_pa_patern } }
 te_pa_v_expose_push = { value = 0 if = { limit = { has_variable = te_pa_expose_push } value = var:te_pa_expose_push } }
 
 # ---------------------------------------------------------------------------
