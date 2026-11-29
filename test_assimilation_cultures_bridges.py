@@ -11,8 +11,9 @@ The pairs left closed are the ones whose shared homelands come from settlement o
 two lists to the base game: every pair of groups with a shared homeland state in vanilla's start is in one of them,
 so a patch that adds a pair gets a decision.
 
-The repair is the console event te_debug_hc.1: it joins the pops of two hybrids (Greek-speaking Middle Eastern,
-Oghuz-speaking European) to their state's host, whole.
+The repair (TEMPORARY) joins the pops of two hybrids (Greek-speaking Middle Eastern, Oghuz-speaking European) to
+their state's host, whole. It runs once a game from the monthly pulse and shows each player the notice
+te_debug_hc.2; te_debug_hc.1 runs it again from the console.
 
 The script runs through test_assimilation_cultures_pass.py's interpreter, over stub worlds.
 
@@ -31,6 +32,7 @@ from test_assimilation_cultures_pass import (
 
 DEBUG_EFFECTS = ROOT / "common/scripted_effects/te_debug_hc_effects.txt"
 DEBUG_EVENTS = ROOT / "events/te_debug_hc_events.txt"
+DEBUG_ON_ACTIONS = ROOT / "common/on_actions/te_debug_hc_on_actions.txt"
 LIST = "te_hc_bridged"
 
 
@@ -400,26 +402,57 @@ class RepairTest(unittest.TestCase):
         self.assertNotIn("has_game_rule", text + code(DEBUG_EVENTS))
         self.assertNotIn("te_hc_mode", text)
 
-    def test_the_event_is_hidden_console_only_and_runs_every_country(self):
+    def test_the_repair_runs_once_a_game_from_the_monthly_pulse(self):
+        hook = tp.words(code(DEBUG_ON_ACTIONS))
+        self.assertIn("on_monthly_pulse = { on_actions = { te_hc_debug_fix_on_action } }", hook)
+        self.assertIn("te_hc_debug_fix_on_action = { effect = { te_hc_debug_fix_once = yes } }", hook)
+        once = tp.words(top_level(DEBUG_EFFECTS)["te_hc_debug_fix_once"][1])
+        # Everything sits behind the latch, and the latch is set before the work and the notice.
+        self.assertTrue(once.startswith("if = { limit = { NOT = { has_global_variable = te_hc_fix_done } }"), once)
+        order = [once.index(part) for part in (
+            "set_global_variable = { name = te_hc_fix_done value = yes }", "te_hc_debug_fix_world = yes",
+            "every_country = { limit = { is_player = yes } trigger_event = { id = te_debug_hc.2 popup = yes } }")]
+        self.assertEqual(order, sorted(order))
+        self.assertEqual(once.count("if ="), 1)
+        # Nothing else sets or clears the latch.
+        self.assertEqual(code(DEBUG_EFFECTS).count("te_hc_fix_done"), 2)
+
+    def test_the_world_repair_counts_then_runs_every_country_then_logs(self):
+        world = tp.words(top_level(DEBUG_EFFECTS)["te_hc_debug_fix_world"][1])
+        order = [world.index(part) for part in ("set_global_variable = { name = te_hc_fix_pops value = 0 }",
+                                               "every_country = { te_hc_debug_fix_country = yes }",
+                                               "debug_log = \"TE_HC_FIX")]
+        self.assertEqual(order, sorted(order))
+        # The count stays: the notice prints it.
+        self.assertNotIn("remove_global_variable", code(DEBUG_EFFECTS) + code(DEBUG_EVENTS))
+        country = top_level(DEBUG_EFFECTS)["te_hc_debug_fix_country"][1]
+        self.assertEqual(country.count("change_global_variable = { name = te_hc_fix_pops add = 1 }"), 1)
+
+    def test_the_console_event_and_the_notice(self):
         text = read(DEBUG_EVENTS)
         self.assertRegex(text, r"(?m)^namespace = te_debug_hc$")
         self.assertRegex(text, r"(?m)^te_debug_hc\.1 = \{ # REVIEWED \d{4}-\d{2}-\d{2}: console-only")
-        body = tp.words(code(DEBUG_EVENTS))
-        self.assertIn("hidden = yes", body)
-        self.assertIn("every_country = { te_hc_debug_fix_country = yes }", body)
-        self.assertIn("TE_HC_FIX", text)
-        # Nothing in the mod fires it.
+        events = top_level(DEBUG_EVENTS)
+        console, notice = tp.words(events["te_debug_hc.1"][1]), tp.words(events["te_debug_hc.2"][1])
+        self.assertIn("hidden = yes", console)
+        self.assertIn("immediate = { te_hc_debug_fix_world = yes trigger_event = { id = te_debug_hc.2 popup = yes } }",
+                      console)
+        # The notice: visible, with a picture, no trigger (it is fired undelayed) and nothing that runs script.
+        self.assertNotIn("hidden", notice)
+        self.assertIn("event_image", notice)
+        for word in ("trigger =", "immediate", "te_hc_"):
+            self.assertNotIn(word, notice)
+        loc = read(ROOT / "localization/english/te_events_l_english.yml")
+        for suffix in ("t", "d", "f", "a"):
+            self.assertIn(f"te_debug_hc.2.{suffix}", notice)
+            self.assertRegex(loc, rf"(?m)^ te_debug_hc\.2\.{suffix}:0 \"")
+        self.assertIn("GetGlobalVariable('te_hc_fix_pops')", loc)
+        # Only the repair's own files fire these events.
+        own = {DEBUG_EVENTS, DEBUG_EFFECTS}
         for root in ("common", "events"):
             for path in sorted((ROOT / root).rglob("*.txt")):
-                if path != DEBUG_EVENTS:
+                if path not in own:
                     self.assertNotIn("te_debug_hc.", code(path), path)
-
-    def test_the_counter_is_set_before_and_removed_after(self):
-        body = tp.words(code(DEBUG_EVENTS))
-        order = [body.index(part) for part in ("set_global_variable = { name = te_hc_fix_pops value = 0 }",
-                                               "every_country", "debug_log", "remove_global_variable = te_hc_fix_pops")]
-        self.assertEqual(order, sorted(order))
-        self.assertEqual(len(re.findall(r"te_hc_fix_pops", code(DEBUG_EFFECTS))), 1)
 
 
 if __name__ == "__main__":

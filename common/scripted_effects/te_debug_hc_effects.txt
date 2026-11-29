@@ -1,6 +1,6 @@
 ﻿# ============================================================================
-# ASSIMILATION CULTURES: the one-time repair behind `event te_debug_hc.1`
-# (events/te_debug_hc_events.txt; TEMPORARY, 2026-11-29)
+# ASSIMILATION CULTURES: the one-time repair for a game from before the bridges
+# (events/te_debug_hc_events.txt has what it is and what to remove; TEMPORARY, 2026-11-29)
 # ============================================================================
 # Before the bridges, a game on Hybrid Cultures sent a Turk under a Greek host
 # into the Greek-speaking hybrid of the Middle Eastern group, and a Greek under
@@ -17,8 +17,35 @@
 # host speaks the hybrid's language and is of the group across the line. It
 # asks for no shared homeland: the repair is for the pops already made.
 
-# Country scope. Reads the global te_hc_fix_pops (the event sets it to 0),
-# which counts the pops converted.
+# No scope: the global monthly pulse (te_hc_debug_fix_on_action). Once a game,
+# behind the global te_hc_fix_done, which is set before the work: the repair,
+# then the notice te_debug_hc.2 for each player.
+te_hc_debug_fix_once = {
+	if = {
+		limit = {
+			NOT = { has_global_variable = te_hc_fix_done }
+		}
+		set_global_variable = { name = te_hc_fix_done value = yes }
+		te_hc_debug_fix_world = yes
+		every_country = {
+			limit = { is_player = yes }
+			trigger_event = { id = te_debug_hc.2 popup = yes }
+		}
+	}
+}
+
+# Any scope. The repair in every country. It leaves the number of pops
+# converted in the global te_hc_fix_pops, which the notice prints.
+te_hc_debug_fix_world = {
+	set_global_variable = { name = te_hc_fix_pops value = 0 }
+	every_country = {
+		te_hc_debug_fix_country = yes
+	}
+	debug_log = "TE_HC_FIX bridge hybrids joined their host: pops=[GetGlobalVariable('te_hc_fix_pops').GetValue|0] date=[TimeKeeper.GetCurrentDate.GetString]"
+}
+
+# Country scope. Adds each pop it converts to the global te_hc_fix_pops, which
+# te_hc_debug_fix_world sets to 0 first.
 te_hc_debug_fix_country = {
 	if = {
 		limit = {

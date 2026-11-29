@@ -1,0 +1,17 @@
+﻿# ============================================================================
+# ASSIMILATION CULTURES: the one-time repair's hook
+# (events/te_debug_hc_events.txt has what it is and what to remove; TEMPORARY, 2026-11-29)
+# ============================================================================
+# The global monthly pulse, scope none. te_hc_debug_fix_once does its work on
+# the first pulse of a game, or of the load that brought this build, and
+# nothing after.
+
+on_monthly_pulse = {
+	on_actions = { te_hc_debug_fix_on_action }
+}
+
+te_hc_debug_fix_on_action = {
+	effect = {
+		te_hc_debug_fix_once = yes
+	}
+}
