@@ -255,7 +255,7 @@ class PledgeTest(unittest.TestCase):
 
 
 class AIGrantTest(unittest.TestCase):
-    """An AI government takes up a petition for a law only when it favors the law (the owner, 2026-11-29). Script
+    """An AI government takes up a petition for a law only when it favors the law (a designer's call, 2026-11-29). Script
     starts no enactment for a pledge, and nothing else moves an AI toward the law it pledged, so an AI's Grant of a
     law its government didn't favor came to a broken pledge: in the first run both of the AI law grants still in the
     ledgers were a Favored firm's default (reason 1), and neither was kept. The test belongs in the AI's own choice

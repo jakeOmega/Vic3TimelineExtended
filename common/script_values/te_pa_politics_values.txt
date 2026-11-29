@@ -1078,7 +1078,7 @@ te_pa_ai_why_law = {
 		value = 6
 	}
 }
-# An AI government takes up a petition for a law only when it favors the law (the owner, 2026-11-29): the groups in
+# An AI government takes up a petition for a law only when it favors the law (a designer's call, 2026-11-29): the groups in
 # its government's stance on it (te_pa_ai_pt_stance_value, the lean's own term) above 0. Script starts no enactment
 # for a pledge and nothing else moves an AI toward the law it pledged, so a law it took up against its government
 # came to a broken pledge (the first run's two AI law grants still in the ledgers, both a Favored firm's default:
