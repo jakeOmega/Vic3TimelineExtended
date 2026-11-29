@@ -799,20 +799,34 @@ te_pa_sides_top = {
 	set_variable = { name = te_pa_side_n_against value = te_pa_side_count_against }
 }
 
+# Place N (position POS, N - 1) is taken only when the side has N firms: a position past the end of the list takes
+# its last firm again and logs "Given position was bigger than the list" (scripting_best_practices.md, "ordered_scope_state
+# position = N + check_range_bounds = no Clamps Out-of-Range"), which showed a side of two firms with its second
+# firm in third place too (4 lines in the 2026-11-29 run). The count reads the ordered list's own conditions.
 te_pa_side_top_one = {
 	te_pa_drop = { VAR = te_pa_side_top_$SIDE$_$N$ }
 	te_pa_drop = { VAR = te_pa_side_amt_$SIDE$_$N$ }
 	clear_saved_scope = te_pa_side_pick
-	ordered_company = {
+	if = {
 		limit = {
-			te_pa_side_on_current = yes
-			var:te_pa_side_sign ?= $SIGN$
-			te_pa_v_side_spent > 0
+			any_company = {
+				te_pa_side_on_current = yes
+				var:te_pa_side_sign ?= $SIGN$
+				te_pa_v_side_spent > 0
+				count >= $N$
+			}
 		}
-		order_by = te_pa_side_rank_order
-		position = $POS$
-		check_range_bounds = no
-		save_scope_as = te_pa_side_pick
+		ordered_company = {
+			limit = {
+				te_pa_side_on_current = yes
+				var:te_pa_side_sign ?= $SIGN$
+				te_pa_v_side_spent > 0
+			}
+			order_by = te_pa_side_rank_order
+			position = $POS$
+			check_range_bounds = no
+			save_scope_as = te_pa_side_pick
+		}
 	}
 	if = {
 		limit = { exists = scope:te_pa_side_pick }

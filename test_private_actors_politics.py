@@ -232,6 +232,24 @@ class SettlementTest(unittest.TestCase):
         opener = [b for b in branches if b is not guarded[0]][0]
         self.assertIn(("NOT", {"has_variable": ("=", "te_pa_side_law")}), list(items(dict(items(opener))["limit"])))
 
+    def test_a_side_s_place_past_its_end_takes_no_firm(self):
+        # 2026-11-29: "Given position was bigger than the list" at the ordered list, 4 lines; a position past the end
+        # takes the last firm again, so the third place showed the second firm. The place is taken only when the
+        # side has that many firms, counted on the ordered list's own conditions, and each call's place is N - 1.
+        one = parse(POLITICS_EFFECTS)["te_pa_side_top_one"][1]
+        guard = next(v for k, v in items(one) if k == "if")
+        count = dict(items(dict(items(guard))["limit"]))["any_company"]
+        ordered = dict(items(guard))["ordered_company"]
+        conditions = [kv for kv in items(count) if kv[0] != "count"]
+        self.assertEqual(conditions, list(items(dict(items(ordered))["limit"])))
+        self.assertIn(("count", "$N$"), list(items(count)))
+        self.assertIn(">=", str(count))
+        self.assertNotIn("ordered_company", [k for k, _ in items(one)])
+        calls = re.findall(r"te_pa_side_top_one = \{ SIDE = (\w+) SIGN = -?1 POS = (\d) N = (\d) \}",
+                           block(POLITICS_EFFECTS, "te_pa_sides_top"))
+        self.assertEqual(len(calls), 6)
+        self.assertTrue(all(int(pos) == int(n) - 1 for _, pos, n in calls))
+
     def test_the_check_runs_at_the_turn_and_the_quarter(self):
         self.assertEqual(callers("te_pa_sides_check"), {"te_pa_politics_turn", "te_pa_politics_quarter_start"})
         self.assertEqual(callers("te_pa_politics_turn"), {"te_pa_turn"})
