@@ -325,6 +325,9 @@ times a multiple by what stands behind it (**mine**: the multiples): 0.75 with n
 home investors' levels of the firm's building types in that state to 1.5 at four levels or more, where a basis for
 real investment exists. So a concession with property behind it earns somewhat more than it costs, and one that is
 only a licence (Corporate Concessions, the open world) costs a little to keep. Without a basis it pays nothing.
+It is paid, and its host charged, only for a quarter whose upkeep was paid, the two settling together, so a
+concession whose privilege covers its upkeep keeps itself with no Funds and is never the one retrenchment cuts, while
+one its firm stops paying for pays nothing.
 The host's side is one country modifier, "Concession Privileges" (`country_expenses_add`, with its Budget
 Breakdown mirror as the relief line has), sized to all the concessions in its states; each concession's share is
 on its card and its Abroad row. Involvement, rivalry, Trouble, the answers, Expel, the protection chain and the

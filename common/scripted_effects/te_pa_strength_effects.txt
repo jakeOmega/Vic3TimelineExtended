@@ -25,7 +25,8 @@
 #   te_pa_cn_upk_sum  its concessions' upkeep this quarter (their steps, for the reserve)
 #   te_pa_st_bought_q  1 when it bought a point in Funds this quarter (the strength_bought self-check)
 # On a concession's state, slot N: te_pa_c<N>_ceil, _price, _upk, _st, the same four; its _st also reads 3, no legal
-#   basis this quarter (second pass § 6.5: no upkeep, no points, the unpaid rate's decay).
+#   basis this quarter (second pass § 6.5: no upkeep, no points, the unpaid rate's decay); and _sf, 1 where its
+#   privilege or frontier trade covers its upkeep (te_pa_cn_strength_step).
 # The row copies them (te_pa_row_sync; the Abroad row te_pa_ab_*): a secret cartel's or regulator's as 0.
 
 # ---------------------------------------------------------------------------
@@ -310,10 +311,18 @@ te_pa_strength_rollover = {
 # (te_pa_cn_basis_read, before this step; a first-version slot without one included) is not deleted, but it is billed
 # no upkeep (plan P7: it decays anyway, and upkeep would buy nothing), loses points at the unpaid rate, buys none, and
 # reads te_pa_c<N>_st 3; its Trouble carries te_pa_cn_t_no_basis.
+# The upkeep and the quarter's privilege or frontier trade (te_pa_cn_pay_write, before this step, at the same strength)
+# settle together (§ 6.5, "What it yields"): where its Funds cover the upkeep less what the concession pays it
+# (te_pa_cn_settle_need_value, staged as te_pa_cn_need), its firm is paid (te_pa_cn_pay) and then spends the whole
+# upkeep, so both are recorded whole; otherwise, or where its upkeep is 0 (retrenchment cut it), nothing is paid, the
+# slot writes its privilege and trade 0 (its host is charged nothing for it, te_pa_cn_host_add) and it decays at the
+# unpaid rate. te_pa_c<N>_sf reads 1 where the pay covers the upkeep, so it keeps itself with no Funds at all:
+# retrenchment passes it over (te_pa_cn_weak_try, te_pa_cn_tally's te_pa_cn_paid_n).
 te_pa_cn_strength_step = {
 	set_variable = { name = te_pa_c$N$_ceil value = te_pa_cn_ceiling_value }
 	set_variable = { name = te_pa_st_s value = te_pa_v_cn_w_str }
 	set_variable = { name = te_pa_c$N$_st value = 0 }
+	set_variable = { name = te_pa_c$N$_sf value = 0 }
 	if = {
 		limit = { var:te_pa_cn_w_basis ?= 0 }
 		set_variable = { name = te_pa_c$N$_upk value = 0 }
@@ -323,6 +332,7 @@ te_pa_cn_strength_step = {
 	else = {
 		set_variable = { name = te_pa_c$N$_upk value = te_pa_cn_upkeep_value }
 		set_variable = { name = te_pa_st_amt value = var:te_pa_c$N$_upk }
+		set_variable = { name = te_pa_cn_need value = te_pa_cn_settle_need_value }
 		scope:te_pa_cn_firm = {
 			set_variable = { name = te_pa_st_amt value = scope:te_pa_cn_state.var:te_pa_st_amt }
 			if = {
@@ -330,15 +340,35 @@ te_pa_cn_strength_step = {
 				set_variable = { name = te_pa_cn_upk_sum value = 0 }
 			}
 			change_variable = { name = te_pa_cn_upk_sum add = te_pa_v_st_amt }
-			# Second pass: a concession kept quietly pays as a secret spend.
-			if = {
-				limit = { scope:te_pa_cn_state = { te_pa_cn_is_quiet = { N = $N$ } } }
-				te_pa_spend_funds = { AMOUNT = te_pa_v_st_amt USE = secret }
+			set_variable = { name = te_pa_spent value = 0 }
+		}
+		# Paid only for a quarter whose upkeep is paid: the pay first, so a concession that pays for itself needs no
+		# Funds, then the whole upkeep.
+		if = {
+			limit = {
+				var:te_pa_c$N$_upk > 0
+				scope:te_pa_cn_firm = { te_pa_v_funds >= scope:te_pa_cn_state.var:te_pa_cn_need }
 			}
-			else = {
-				te_pa_spend_funds = { AMOUNT = te_pa_v_st_amt USE = upkeep }
+			te_pa_cn_pay = { N = $N$ }
+			scope:te_pa_cn_firm = {
+				# Second pass: a concession kept quietly pays as a secret spend.
+				if = {
+					limit = { scope:te_pa_cn_state = { te_pa_cn_is_quiet = { N = $N$ } } }
+					te_pa_spend_funds = { AMOUNT = te_pa_v_st_amt USE = secret }
+				}
+				else = {
+					te_pa_spend_funds = { AMOUNT = te_pa_v_st_amt USE = upkeep }
+				}
 			}
 		}
+		if = {
+			limit = {
+				var:te_pa_c$N$_upk > 0
+				var:te_pa_cn_need <= 0
+			}
+			set_variable = { name = te_pa_c$N$_sf value = 1 }
+		}
+		remove_variable = te_pa_cn_need
 		if = {
 			limit = { scope:te_pa_cn_firm = { var:te_pa_spent ?= 1 } }
 			set_variable = { name = te_pa_cn_w_spent value = { value = te_pa_v_cn_w_spent add = scope:te_pa_cn_firm.var:te_pa_spend_amt } }
@@ -346,6 +376,8 @@ te_pa_cn_strength_step = {
 		else = {
 			set_variable = { name = te_pa_cn_w_str value = te_pa_cn_str_after_decay }
 			set_variable = { name = te_pa_c$N$_st value = 1 }
+			set_variable = { name = te_pa_cn_w_pw value = 0 }
+			set_variable = { name = te_pa_cn_w_tw value = 0 }
 		}
 	}
 	set_variable = { name = te_pa_st_s value = te_pa_v_cn_w_str }

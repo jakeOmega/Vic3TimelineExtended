@@ -17,7 +17,11 @@ What is pinned here:
   Energy and Industry Programs (P12), taken by the teardown (Review Focus 5);
 - the old multiplier on retained earnings is gone (te_pa_cn_funds_factor and its parts); te_pa_cn_yield stays;
 - an AI host's lean to expel counts what the concession costs it, reason 5;
-- the self-check cn_privilege_cost has its play-test row.
+- the self-check cn_privilege_cost has its play-test row;
+- privilege and trade are paid, and the host charged, only for a quarter whose upkeep was paid (the correction of
+  2026-11-29): the quarter is priced before its upkeep is charged, the two settle together (the firm needs Funds only
+  for the upkeep less what the concession pays it), retrenchment leaves a concession that pays for itself alone, and
+  income and spending are still recorded whole.
 
 Run: .venv/bin/python -m pytest test_private_actors_privilege.py -q
 """
@@ -33,6 +37,7 @@ sys.path.insert(0, str(ROOT))
 from scripts.generators import gen_budget_breakdown  # noqa: E402
 
 STRENGTH_VALUES = "common/script_values/te_pa_strength_values.txt"
+STRENGTH_EFFECTS = "common/scripted_effects/te_pa_strength_effects.txt"
 CORE_VALUES = "common/script_values/te_pa_core_values.txt"
 CORE_EFFECTS = "common/scripted_effects/te_pa_core_effects.txt"
 TRUST_EFFECTS = "common/scripted_effects/te_pa_trust_effects.txt"
@@ -254,13 +259,9 @@ class PayTest(unittest.TestCase):
         cls.values = all_values()
 
     def test_privilege_is_paid_as_concessions_income(self):
-        quarter = block(self.effects, "te_pa_cn_slot_quarter")
-        tally = quarter.index("te_pa_cn_tally = { N = $N$ }")
-        pay = quarter.index("te_pa_cn_pay = { N = $N$ }")
-        self.assertLess(tally, pay)
-        self.assertEqual(quarter.count("te_pa_cn_pay = { N = $N$ }"), 1)
-        # in the branch where the tally runs: the concession still stands after its quarter
-        self.assertLess(quarter.rindex("else = {", 0, tally), tally)
+        # paid once a quarter, from the strength step that charges its upkeep (PaidQuarterTest)
+        step = block(text(STRENGTH_EFFECTS), "te_pa_cn_strength_step")
+        self.assertEqual(step.count("te_pa_cn_pay = { N = $N$ }"), 1)
         body = block(self.effects, "te_pa_cn_pay")
         firm = body.index("scope:te_pa_cn_firm = {")
         income = body.index("te_pa_income = { AMOUNT = te_pa_cn_priv_paid_value SRC = conc }")
@@ -437,6 +438,139 @@ class ExpelTest(unittest.TestCase):
             self.assertEqual(len(hit), 1, container)
             self.assertEqual(hit[0]["localization_key"], key)
             self.assertRegex(loc, rf'\n {key}:0 "[^"]+"')
+
+
+class PaidQuarterTest(unittest.TestCase):
+    """A concession pays its firm privilege (a trading post its frontier trade), and its host is charged, only for a
+    quarter whose upkeep was paid; the two settle together, so one whose privilege covers its upkeep keeps itself
+    (the correction of 2026-11-29: a firm that has stopped keeping a concession up collects nothing from it)."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.values = all_values()
+        cls.effects = text(EFFECTS)
+        cls.step = block(text(STRENGTH_EFFECTS), "te_pa_cn_strength_step")
+        cls.quarter = block(cls.effects, "te_pa_cn_slot_quarter")
+
+    def at(self, name, env):
+        return Model(self.values, env).value(name)
+
+    def priced(self, code, levels=0, kind=1, s=50):
+        """The quarter as pay_write prices it and the step charges it: upkeep, privilege and trade a week, and what
+        the firm needs in Funds to keep it."""
+        env = slot(code, kind=kind, s=s, levels=levels)
+        upk = self.at("te_pa_cn_upkeep_gross_value", env)
+        pw = self.at("te_pa_cn_priv_week_value", env)
+        tw = self.at("te_pa_cn_trade_week_value", env)
+        need = self.at("te_pa_cn_settle_need_value", {"te_pa_st_amt": upk, "te_pa_cn_w_pw": pw, "te_pa_cn_w_tw": tw})
+        return upk, pw, tw, need
+
+    def test_the_quarter_is_priced_before_its_upkeep_is_charged(self):
+        order = [self.quarter.index(x) for x in ("te_pa_cn_basis_read = { N = $N$ }", "te_pa_cn_pay_write = { N = $N$ }",
+                                                 "te_pa_cn_strength_step = { N = $N$ }", "te_pa_cn_save = { N = $N$ }")]
+        self.assertEqual(order, sorted(order))
+        self.assertNotIn("te_pa_cn_pay = { N = $N$ }", self.quarter)
+        # the step: what the firm needs staged, the pay before the spend, under the test that it can settle
+        need = self.step.index("name = te_pa_cn_need value = te_pa_cn_settle_need_value")
+        pay = self.step.index("te_pa_cn_pay = { N = $N$ }")
+        spend = self.step.index("te_pa_spend_funds = { AMOUNT = te_pa_v_st_amt USE = upkeep }")
+        self.assertLess(need, pay)
+        self.assertLess(pay, spend)
+        limit = self.step[self.step.rindex("limit = {", 0, pay):pay]
+        self.assertIn("var:te_pa_c$N$_upk > 0", limit)
+        self.assertIn("scope:te_pa_cn_firm = { te_pa_v_funds >= scope:te_pa_cn_state.var:te_pa_cn_need }", limit)
+        self.assertIn("remove_variable = te_pa_cn_need", self.step)
+        # the step is the pay's one caller
+        calls = [p.name for p in sorted((ROOT / "common").rglob("*.txt"))
+                 if "te_pa_cn_pay = { N = $N$ }" in p.read_text(encoding="utf-8-sig")]
+        self.assertEqual(calls, ["te_pa_strength_effects.txt"])
+        # pay_write prices it at the strength the quarter starts at, the one the step charges the upkeep at
+        write = block(self.effects, "te_pa_cn_pay_write")
+        self.assertIn("set_variable = { name = te_pa_st_s value = te_pa_v_cn_w_str }", write)
+        self.assertIn("set_variable = { name = te_pa_st_s value = te_pa_v_cn_w_str }",
+                      self.step[:self.step.index("te_pa_cn_upkeep_value")])
+
+    def test_an_unpaid_quarter_pays_nothing(self):
+        # the spend failed (no Funds for its share, or retrenchment's upkeep of 0): no pay was made, and the slot
+        # writes its privilege and trade 0, so its host is charged nothing at its refresh
+        spent = self.step.index("limit = { scope:te_pa_cn_firm = { var:te_pa_spent ?= 1 } }")
+        unpaid = self.step[self.step.index("else = {", spent):]
+        unpaid = unpaid[:unpaid.index("}\n\t}") + 1]
+        for line in ("set_variable = { name = te_pa_cn_w_str value = te_pa_cn_str_after_decay }",
+                     "set_variable = { name = te_pa_c$N$_st value = 1 }",
+                     "set_variable = { name = te_pa_cn_w_pw value = 0 }",
+                     "set_variable = { name = te_pa_cn_w_tw value = 0 }"):
+            with self.subTest(line=line):
+                self.assertIn(line, unpaid)
+        self.assertIn("var:te_pa_c$N$_pw > 0", block(self.effects, "te_pa_cn_host_add"))
+        # a cut concession's upkeep is 0 (te_pa_cn_upkeep_value), which the pay's test refuses before it pays
+        upkeep = block(text(VALUES), "te_pa_cn_upkeep_value")
+        self.assertIn("var:te_pa_cn_w_unpaid ?= 1", upkeep)
+        # a licence at the base multiple with no Funds: it needs a quarter of its upkeep, so nothing is paid
+        upk, _pw, _tw, need = self.priced(4, levels=4)
+        self.assertAlmostEqual(need, upk * 0.25)
+        self.assertGreater(need, 0, "Funds at 0 are below it: the pay's test fails, and so the quarter is unpaid")
+        # the cn_privilege_cost self-check arms on the host's sum of what its slots pay, so never on an unpaid one
+        self.assertIn("var:te_pa_cn_priv_wk >= 1", block(self.effects, "te_pa_cn_priv_debug_arm"))
+
+    def test_a_concession_that_covers_its_upkeep_keeps_itself(self):
+        weeks = self.at("te_pa_cn_weeks_quarter", {})
+        for s in (25, 50, 100):
+            with self.subTest(s=s):
+                upk, pw, tw, need = self.priced(1, levels=4, s=s)
+                # four owned levels: privilege at 1.5 times its upkeep, so Funds at 0 pay for it
+                self.assertLessEqual(need, 0)
+                self.assertGreaterEqual(0 + pw * weeks + tw * weeks, upk)
+                self.assertAlmostEqual(need, upk - pw * weeks)
+        # a trading post at half its upkeep needs the other half in Funds, a licence at 0.75 the other quarter: with
+        # that much in hand, the pay made first leaves the whole upkeep to spend
+        weeks = self.at("te_pa_cn_weeks_quarter", {})
+        for code, kind, share in ((6, 2, 0.5), (5, 1, 0.75), (1, 1, 0.75)):
+            with self.subTest(code=code):
+                upk, pw, tw, need = self.priced(code, kind=kind)
+                self.assertAlmostEqual((pw + tw) * weeks, upk * share)
+                self.assertAlmostEqual(need + (pw + tw) * weeks, upk)
+                self.assertGreater(need, 0)
+        # the mark retrenchment reads: 1 only where the quarter's pay covers the upkeep
+        top = self.step[:self.step.index("limit = { var:te_pa_cn_w_basis ?= 0 }")]
+        self.assertIn("set_variable = { name = te_pa_c$N$_sf value = 0 }", top)
+        mark = self.step.index("set_variable = { name = te_pa_c$N$_sf value = 1 }")
+        limit = self.step[self.step.rindex("limit = {", 0, mark):mark]
+        self.assertIn("var:te_pa_c$N$_upk > 0", limit)
+        self.assertIn("var:te_pa_cn_need <= 0", limit)
+
+    def test_retrenchment_leaves_a_self_funding_concession_alone(self):
+        weak = block(self.effects, "te_pa_cn_weak_try")
+        test = weak[:weak.index("save_scope_as = te_pa_cn_weak")]
+        self.assertIn("NOT = { var:te_pa_c$N$_sf ?= 1 }", test)
+        # a costly one can still be taken: the weakest of those it pays for out of its Funds
+        self.assertIn("var:te_pa_c$N$_str < scope:te_pa_cn_firm.var:te_pa_cn_best", test)
+        self.assertIn("NOT = { var:te_pa_c$N$_unpaid ?= 1 }", test)
+        # nor counted as one the hook may cut (te_pa_retrench_has_concession reads the count)
+        tally = block(self.effects, "te_pa_cn_tally")
+        paid = tally[tally.rindex("limit = {", 0, tally.index("name = te_pa_cn_paid_n add = 1")):]
+        paid = paid[:paid.index("change_variable")]
+        self.assertIn("NOT = { scope:te_pa_cn_tally_state = { var:te_pa_c$N$_sf ?= 1 } }", paid)
+        # the mark rides the slot: dropped with it and named in the header
+        self.assertIn("te_pa_drop = { VAR = te_pa_c$N$_sf }", block(self.effects, "te_pa_cn_slot_drop"))
+        self.assertIn("te_pa_c<N>_sf", self.effects[:self.effects.index("te_pa_do_open_concession = {")])
+
+    def test_income_and_spending_stay_gross(self):
+        pay = block(self.effects, "te_pa_cn_pay")
+        self.assertIn("te_pa_income = { AMOUNT = te_pa_cn_priv_paid_value SRC = conc }", pay)
+        self.assertIn("te_pa_income = { AMOUNT = te_pa_cn_trade_paid_value SRC = trade }", pay)
+        # the whole upkeep is spent: the staged amount is the slot's upkeep, never netted against the pay
+        self.assertIn("set_variable = { name = te_pa_st_amt value = var:te_pa_c$N$_upk }", self.step)
+        self.assertIn("te_pa_spend_funds = { AMOUNT = te_pa_v_st_amt USE = upkeep }", self.step)
+        self.assertIn("te_pa_spend_funds = { AMOUNT = te_pa_v_st_amt USE = secret }", self.step)
+        self.assertEqual(set(re.findall(r"te_pa_spend_funds = \{ AMOUNT = (\S+)", self.step)), {"te_pa_v_st_amt"})
+        self.assertNotIn("name = te_pa_st_amt value = te_pa_cn_settle_need_value", self.step)
+        # what the firm needs is the upkeep less the same products the pay credits (thirteen weeks of each)
+        env = {"te_pa_st_amt": 40, "te_pa_cn_w_pw": 2, "te_pa_cn_w_tw": 1}
+        self.assertAlmostEqual(self.at("te_pa_cn_settle_need_value", env), 40 - 2 * 13 - 1 * 13)
+        self.assertAlmostEqual(self.at("te_pa_cn_settle_need_value", {"te_pa_st_amt": 40}), 40)
+        need = block(text(VALUES), "te_pa_cn_settle_need_value")
+        self.assertEqual(need.count("multiply = te_pa_cn_weeks_quarter"), 2)
 
 
 class SelfCheckTest(unittest.TestCase):

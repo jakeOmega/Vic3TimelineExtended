@@ -380,10 +380,13 @@ class TiesTest(unittest.TestCase):
 
     def test_the_funds_are_the_hosts_privilege(self):
         # The Concessions track's C3: no longer a larger share kept back from the home's pool, but privilege the host
-        # pays at the concession's quarter (test_private_actors_privilege.py).
+        # pays at the concession's quarter, from its strength step where its upkeep is paid
+        # (test_private_actors_privilege.py).
         core = text("common/script_values/te_pa_core_values.txt")
         self.assertNotIn("te_pa_cn_funds_factor", block(core, "te_pa_funds_year"))
-        self.assertIn("te_pa_cn_pay = { N = $N$ }", block(text(EFFECTS), "te_pa_cn_slot_quarter"))
+        self.assertIn("te_pa_cn_strength_step = { N = $N$ }", block(text(EFFECTS), "te_pa_cn_slot_quarter"))
+        self.assertIn("te_pa_cn_pay = { N = $N$ }",
+                      block(text("common/scripted_effects/te_pa_strength_effects.txt"), "te_pa_cn_strength_step"))
 
     def test_involvement_each_quarter(self):
         body = block(text(EFFECTS), "te_pa_cn_involve")

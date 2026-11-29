@@ -34,8 +34,11 @@
 #                         its input's maker (Cheaper Inputs), as the search looked for it; unset (a slot the first
 #                         version made) reads 1 (te_pa_gen_cn_came_levels)
 #   te_pa_c<N>_pw         its privilege a week (C3: te_pa_cn_priv_week_value), what its host pays and its firm is paid
-#                         thirteen weeks of at its quarter; 0 without a basis, on the frontier or under a flag
-#   te_pa_c<N>_tw         its frontier trade a week (C3: te_pa_cn_trade_week_value), a trading post's new money
+#                         thirteen weeks of at its quarter; 0 without a basis, on the frontier or under a flag, and
+#                         for a quarter whose upkeep went unpaid (te_pa_cn_strength_step)
+#   te_pa_c<N>_tw         its frontier trade a week (C3: te_pa_cn_trade_week_value), a trading post's new money; 0 for
+#                         a quarter whose upkeep went unpaid
+#   te_pa_c<N>_sf         1: its privilege or trade covers its upkeep, so it keeps itself (retrenchment passes it over)
 # On the state, for the state pulse: te_pa_st_cn_mult1, _mult2 (each slot's modifier multiplier: its draw, C4). The
 # global list te_pa_concession_states indexes every state with a slot (rebuilt from the states when missing:
 # te_pa_cn_index_check; cleared by the teardown). A quarter loads a slot into the state's work variables (te_pa_cn_w_*,
@@ -45,10 +48,10 @@
 # trading post); the global list te_pa_post_states indexes them.
 # On the firm (company variables, written by its quarter; unset while it holds none): te_pa_cn_n (its concessions),
 #   te_pa_cn_shown_n (those its home sees: all but one kept quietly, Task 10; its row's count), te_pa_cn_paid_n (those
-#   it still pays for), te_pa_cn_yield (their strengths over 100: Boldness's term), te_pa_cn_top (the
-#   strongest), te_pa_cn_press (Security of Its Assets Abroad's pressure), te_pa_cn_worst (the state of the most
-#   troubled), te_pa_cn_worst_n (its slot), te_pa_cn_worst_trouble, te_pa_cn_rivals (rivalries) and the list
-#   te_pa_cn_rival_firms (te_pa_rival_firm reads it), te_pa_cn_again (no new look before this month).
+#   it still pays for out of its Funds: retrenchment's to cut), te_pa_cn_yield (their strengths over 100: Boldness's
+#   term), te_pa_cn_top (the strongest), te_pa_cn_press (Security of Its Assets Abroad's pressure), te_pa_cn_worst
+#   (the state of the most troubled), te_pa_cn_worst_n (its slot), te_pa_cn_worst_trouble, te_pa_cn_rivals (rivalries)
+#   and the list te_pa_cn_rival_firms (te_pa_rival_firm reads it), te_pa_cn_again (no new look before this month).
 #   Its ask (second pass § 6.5, the Concessions track's C2; the petition for investment rights reads it): te_pa_cn_ask
 #   the state, te_pa_cn_ask_host its owner then, the best site its last search found with no legal basis, kept only
 #   when it ranked above the best site with one (or there was none); dropped by a search that found none such.
@@ -698,15 +701,16 @@ te_pa_cn_index_check = {
 #   - it ends when its state is no longer another country's (the home took it, or it has no owner);
 #   - its record kept current (a revolution's winner continues the firm's home), its kind read from its host, and its
 #     legal basis read again (second pass § 6.5, te_pa_cn_basis_read: never the opening's or last quarter's trusted);
+#   - its privilege a week, or a trading post's frontier trade (the Concessions track's C3, te_pa_cn_pay_write), at the
+#     strength it starts the quarter at;
 #   - the strength step (second pass § 6.3, te_pa_cn_strength_step): its ceiling, upkeep through te_pa_spend_funds
-#     (unpaid, it decays), a wear above its ceiling, and its points bought from what is left of its firm's quarter's
+#     settled with the quarter's privilege or trade (te_pa_cn_pay: paid only where the upkeep is; unpaid, it pays
+#     nothing and decays), a wear above its ceiling, and its points bought from what is left of its firm's quarter's
 #     budget (cheaper under investment rights, § 7.6);
 #   - its rival (§ 7.2) and its Trouble (§ 7.3), which wears it down above 50; its Standing with the host drifts back;
 #   - Involvement in its region by its strength (§ 7.1, probe 1: involvement_added);
-#   - its privilege a week, or a trading post's frontier trade (the Concessions track's C3, te_pa_cn_pay_write);
-#   - at 0 it is abandoned; otherwise it counts in the firm's tallies, its firm is paid the quarter's privilege or
-#     trade (te_pa_cn_pay), and a frontier concession writes its trading post onto the home's colony state in the
-#     region.
+#   - at 0 it is abandoned; otherwise it counts in the firm's tallies, and a frontier concession writes its trading
+#     post onto the home's colony state in the region.
 te_pa_cn_slot_quarter = {
 	save_scope_as = te_pa_cn_state
 	te_pa_debug_shc_read = { N = $N$ }
@@ -747,7 +751,12 @@ te_pa_cn_slot_quarter = {
 		}
 		# Second pass § 6.5: its legal basis this quarter, which its ceiling (and the Concessions track's later steps) read.
 		te_pa_cn_basis_read = { N = $N$ }
-		# Second pass § 6.3: its ceiling, upkeep, wear above the ceiling and points (te_pa_strength_effects.txt).
+		# The Concessions track's C3: its privilege (or a trading post's frontier trade) a week, from this quarter's
+		# basis at the strength it starts at, the one its upkeep is charged at; saved with the slot for its host's
+		# refresh, and 0 again where the step finds its upkeep unpaid.
+		te_pa_cn_pay_write = { N = $N$ }
+		# Second pass § 6.3: its ceiling, upkeep settled with its pay, wear above the ceiling and points
+		# (te_pa_strength_effects.txt).
 		te_pa_cn_strength_step = { N = $N$ }
 		te_pa_cn_rivalry = { N = $N$ M = $M$ }
 		set_variable = { name = te_pa_cn_w_trouble value = te_pa_cn_trouble_value }
@@ -755,9 +764,6 @@ te_pa_cn_slot_quarter = {
 		set_variable = { name = te_pa_cn_w_stand value = te_pa_cn_stand_after_quarter }
 		set_variable = { name = te_pa_cn_w_spent value = te_pa_cn_spent_after_quarter }
 		te_pa_cn_involve = { N = $N$ }
-		# The Concessions track's C3: its privilege (or a trading post's frontier trade) a week, from this quarter's
-		# basis and strength, saved with the slot for its host's refresh.
-		te_pa_cn_pay_write = { N = $N$ }
 		te_pa_cn_save = { N = $N$ }
 		if = {
 			limit = { var:te_pa_c$N$_str <= 0 }
@@ -765,7 +771,6 @@ te_pa_cn_slot_quarter = {
 		}
 		else = {
 			te_pa_cn_tally = { N = $N$ }
-			te_pa_cn_pay = { N = $N$ }
 			# A frontier concession kept quietly speeds no colony of its home's: its trading post would name the firm on
 			# the home's own state (te_pa_post_<type>), so it lapses as a closed one's does.
 			if = {
@@ -928,12 +933,13 @@ te_pa_cn_tally = {
 			limit = { NOT = { scope:te_pa_cn_tally_state = { var:te_pa_c$N$_flag ?= 1 } } }
 			change_variable = { name = te_pa_cn_yield add = scope:te_pa_cn_tally_state.var:te_pa_cn_tally_yield }
 		}
-		# Second pass § 6.5: one with no legal basis pays no upkeep (te_pa_cn_strength_step), so retrenchment has
-		# nothing there to cut.
+		# Second pass § 6.5: one with no legal basis pays no upkeep (te_pa_cn_strength_step), and one whose privilege
+		# covers its upkeep costs its Funds nothing, so retrenchment has nothing there to cut.
 		if = {
 			limit = {
 				NOT = { scope:te_pa_cn_tally_state = { var:te_pa_c$N$_unpaid ?= 1 } }
 				NOT = { scope:te_pa_cn_tally_state = { var:te_pa_c$N$_basis ?= 0 } }
+				NOT = { scope:te_pa_cn_tally_state = { var:te_pa_c$N$_sf ?= 1 } }
 			}
 			change_variable = { name = te_pa_cn_paid_n add = 1 }
 		}
@@ -975,7 +981,8 @@ te_pa_cn_tally = {
 # ---------------------------------------------------------------------------
 
 # State scope, slot N loaded at its quarter (scope:te_pa_cn_firm, scope:te_pa_home; its basis read this quarter into
-# te_pa_cn_w_basis, its strength after the step). What it is paid a week, onto the work variables saved with the slot:
+# te_pa_cn_w_basis, its strength before the step: the one its upkeep is charged at). What it is paid a week, onto the
+# work variables saved with the slot, which the step sets to 0 again where the quarter's upkeep goes unpaid:
 # its privilege (te_pa_cn_w_pw, te_pa_cn_priv_week_value: its upkeep at its strength times a multiple by the home
 # investors' levels of the firm's building types here, read under a basis for real investment only, codes 1-3) and a
 # trading post's frontier trade (te_pa_cn_w_tw), none for one kept quietly. Reads the quarter's own basis, never the
@@ -1003,7 +1010,8 @@ te_pa_cn_pay_write = {
 	te_pa_drop = { VAR = te_pa_st_s }
 }
 
-# State scope, slot N loaded, standing after its quarter (scope:te_pa_cn_firm). Its firm is paid the quarter's
+# State scope, slot N loaded, from its strength step where the quarter's upkeep is paid (scope:te_pa_cn_firm), before
+# the upkeep is spent, so a concession that pays for itself needs no Funds. Its firm is paid the quarter's
 # privilege, thirteen weeks of what its host is charged a week (plan P11: the host's charge follows from its own
 # quarter's sum, up to a quarter apart), as concessions income; a trading post's frontier trade as its own source,
 # new money (P15). The privilege of a concession kept quietly joins te_pa_inc_conc_hid_acc too, so the firm's row
@@ -1506,6 +1514,7 @@ te_pa_cn_slot_drop = {
 	te_pa_drop = { VAR = te_pa_c$N$_price }
 	te_pa_drop = { VAR = te_pa_c$N$_upk }
 	te_pa_drop = { VAR = te_pa_c$N$_st }
+	te_pa_drop = { VAR = te_pa_c$N$_sf }
 	te_pa_drop = { VAR = te_pa_c$N$_protector }
 	te_pa_drop = { VAR = te_pa_c$N$_str }
 	te_pa_drop = { VAR = te_pa_c$N$_trouble }
@@ -2108,8 +2117,9 @@ te_pa_ab_clear = {
 # Retrenchment's cut (Task 8's hook), a failing firm's Let it fail, decolonization (§ 7.6)
 # ---------------------------------------------------------------------------
 
-# Company scope, te_pa_retrench_concession (Task 8, § 11.1's last cut). Its weakest concession it still pays for is
-# marked unpaid: its upkeep (te_pa_cn_upkeep_value) reads 0 while the firm retrenches, so it decays unpaid.
+# Company scope, te_pa_retrench_concession (Task 8, § 11.1's last cut). Its weakest concession it still pays for out of
+# its Funds is marked unpaid: its upkeep (te_pa_cn_upkeep_value) reads 0 while the firm retrenches, so it pays nothing
+# and decays unpaid. One that pays for itself is left alone (te_pa_cn_weak_try).
 te_pa_cn_cut_weakest = {
 	save_scope_as = te_pa_cn_firm
 	owner = { save_scope_as = te_pa_home }
@@ -2141,13 +2151,15 @@ te_pa_cn_cut_weakest = {
 }
 
 # State scope. Slot N, the firm's and still paid, becomes the weakest so far. One with no legal basis pays no upkeep
-# (second pass § 6.5), so it is not the one to cut; a first-version slot not yet read still pays.
+# (second pass § 6.5), and one whose privilege or trade covers its upkeep (te_pa_c<N>_sf, its last quarter's) costs its
+# Funds nothing, so neither is the one to cut; a first-version slot not yet read still pays.
 te_pa_cn_weak_try = {
 	if = {
 		limit = {
 			te_pa_cn_slot_of = { N = $N$ }
 			NOT = { var:te_pa_c$N$_unpaid ?= 1 }
 			NOT = { var:te_pa_c$N$_basis ?= 0 }
+			NOT = { var:te_pa_c$N$_sf ?= 1 }
 			var:te_pa_c$N$_str < scope:te_pa_cn_firm.var:te_pa_cn_best
 		}
 		if = {

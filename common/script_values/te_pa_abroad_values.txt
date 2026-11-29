@@ -16,6 +16,12 @@
 #   median income), one with none costs it 15, and a trading post 30; the host pays 45 to 90 a quarter for one at 50,
 #   3.46 to 6.92 a week on its budget. The first target, a tenth of the firm's retained earnings (about 71 a year for
 #   the median firm), was a third of the upkeep, so a concession would have cost most firms Funds.
+# Privilege and trade are paid, and the host charged, only for a quarter whose upkeep was paid, and the two settle
+# together (te_pa_cn_strength_step, te_pa_cn_settle_need_value): the firm needs Funds only for the upkeep less the
+# pay. So the concession at 50 with four levels keeps itself with no Funds at all, and retrenchment never cuts it; a
+# licence alone needs 15 a quarter, a trading post 30. Unpaid (retrenchment's cut, or Funds short of that), it pays
+# nothing, charges its host nothing and wears down at the unpaid rate. Both sides stay whole in the books: the pay as
+# income (conc, trade), the upkeep as spending.
 
 # ---------------------------------------------------------------------------
 # Readers: a record variable, 0 while unset
@@ -473,6 +479,27 @@ te_pa_cn_trade_paid_value = {
 		limit = { scope:te_pa_cn_state ?= { has_variable = te_pa_cn_w_tw } }
 		value = scope:te_pa_cn_state.var:te_pa_cn_w_tw
 		multiply = te_pa_cn_weeks_quarter
+	}
+}
+
+# State scope, the slot loaded in its strength step, its upkeep staged (te_pa_st_amt). What its firm needs in Funds to
+# keep it this quarter: the upkeep less the quarter's privilege and trade, the same thirteen weeks te_pa_cn_pay credits.
+# At 0 or below it pays for itself.
+te_pa_cn_settle_need_value = {
+	value = te_pa_v_st_amt
+	if = {
+		limit = { has_variable = te_pa_cn_w_pw }
+		subtract = {
+			value = var:te_pa_cn_w_pw
+			multiply = te_pa_cn_weeks_quarter
+		}
+	}
+	if = {
+		limit = { has_variable = te_pa_cn_w_tw }
+		subtract = {
+			value = var:te_pa_cn_w_tw
+			multiply = te_pa_cn_weeks_quarter
+		}
 	}
 }
 
