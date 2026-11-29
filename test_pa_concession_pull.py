@@ -24,7 +24,6 @@ pulse writes where a concession draws. What is pinned here:
 Run: .venv/bin/python -m pytest test_pa_concession_pull.py -q
 """
 
-import os
 import re
 import sys
 import unittest

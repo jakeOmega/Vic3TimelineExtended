@@ -218,6 +218,9 @@ def entries(plan, vanilla: dict, mod_blocks: dict) -> list[Entry]:
         owner = "vanilla" if building in vanilla and not defined and not valued else "mod"
         if owner == "vanilla":
             field = pa._body(vanilla, building).get("ai_value")
+            if isinstance(field, list):
+                raise ValueError(f"{building}: vanilla gives it {len(field)} ai_value fields; decide which the "
+                                 "engine reads before restating it")
         else:
             field = next((raw_field(b, "ai_value") for _f, d, b in reversed(blocks)
                           if raw_field(b, "ai_value") is not None), None)
