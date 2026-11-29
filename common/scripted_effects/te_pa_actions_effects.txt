@@ -609,6 +609,31 @@ te_pa_actions_teardown = {
 	te_pa_drop = { VAR = te_pa_sa_ai_done }
 }
 
+# Country scope, te_pa_resume (the rule on again after a teardown; scope:te_pa_home saved, te_pa_off_gap the months it
+# was off). Off pauses and on resumes (the owner's rule for game rules): every month index the state's actions and the
+# answers to petitions keep, which the teardown leaves with the record, moves on by the gap, so each wait and each
+# case has the months left it had when the rule went off. On the firm: a case's end (a cartel suit's, a labor case's
+# and Enforce the Order's share te_pa_case_end), an inquiry's end, the wait before another audit, the immunity from
+# suit and the bar on a cartel a case leaves, and the waits before a firm refused or left unanswered asks again for a
+# charter, a suit or a law (te_pa_move_again_until). On the country: the month the last move ended, which opens the
+# twelve-month gap (te_pa_move_last). A case's level, floor and tally are counts, not months: the month between the
+# last tally and the teardown, paid for in full because the cost stays until the teardown's pulse, is tallied at the
+# first pulse back, and the months off are neither paid nor tallied.
+te_pa_actions_resume = {
+	te_pa_month_shift = { VAR = te_pa_move_last }
+	every_company = {
+		limit = { has_variable = te_pa_init }
+		te_pa_month_shift = { VAR = te_pa_case_end }
+		te_pa_month_shift = { VAR = te_pa_inquiry_until }
+		te_pa_month_shift = { VAR = te_pa_audit_again }
+		te_pa_month_shift = { VAR = te_pa_suit_immune_until }
+		te_pa_month_shift = { VAR = te_pa_cartel_barred_until }
+		te_pa_month_shift = { VAR = te_pa_charter_again }
+		te_pa_month_shift = { VAR = te_pa_suit_again }
+		te_pa_month_shift = { VAR = te_pa_law_again }
+	}
+}
+
 # Company scope, the firm being cleared (te_pa_trust_clear; scope:te_pa_home its country): its marks go, and a move it
 # declared, or stands as a candidate for, lapses. So does a move against it: a buyers' suit whose cartel's firm is
 # dissolved lapses with its own line (18, te_pa_move_lapse), which answers its line 30, and a candidate that named it

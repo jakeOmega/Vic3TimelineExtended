@@ -435,6 +435,8 @@ class PrivateActorsTeardownTest(unittest.TestCase):
         dropped = {n.value for n in walk(teardown.children) if n.key in ("VAR", "remove_variable")}
         self.assertFalse(dropped & {"te_pa_case_press", "te_pa_case_press_sum", "te_pa_case_press_n",
                                     "te_pa_case_press_floor", "te_pa_case_end"})
+        # and the rule back on gives a running case its months back (te_pa_actions_resume)
+        self.assertIn("te_pa_actions_resume", keys(self.effects["te_pa_resume"]))
         refresh = actions["te_pa_press_refresh"]
         self.assertIn(("te_pa_on", "yes"), pairs(walk(refresh.children)))
         self.assertIn("te_pa_press_refresh", keys(actions["te_pa_press_month"]))

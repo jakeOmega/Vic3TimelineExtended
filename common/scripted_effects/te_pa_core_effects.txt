@@ -1422,6 +1422,9 @@ te_pa_resume = {
 	save_scope_as = te_pa_home
 	# Task 5b: the government's pledges and the firms' backing at the next election (te_pa_politics_effects.txt).
 	te_pa_politics_resume = yes
+	# Task 4b: the state's actions' marks, a case's end among them, and the waits after a petition's answer
+	# (te_pa_actions_effects.txt).
+	te_pa_actions_resume = yes
 }
 
 # Company scope (scope:te_pa_home its country, which holds te_pa_off_gap: te_pa_resume). The month index the firm's

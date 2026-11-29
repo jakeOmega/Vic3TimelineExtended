@@ -840,6 +840,69 @@ class PressureTest(unittest.TestCase):
         self.assertIn("te_pa_case_begin = yes", block(ACTIONS_EFFECTS, "te_pa_sa_suit"))
 
 
+class ResumeTest(unittest.TestCase):
+    """Review of 2026-11-29: the rule back on resumed only the pledges (te_pa_resume), so a case whose months ran out
+    while the rule was off was ruled on the first pulse back. Off pauses and on resumes: every month index the
+    state's actions and the answers to petitions keep moves on by the months off (te_pa_actions_resume)."""
+
+    ON_FIRM = {"te_pa_case_end", "te_pa_inquiry_until", "te_pa_audit_again", "te_pa_suit_immune_until",
+               "te_pa_cartel_barred_until", "te_pa_charter_again", "te_pa_suit_again", "te_pa_law_again"}
+    ON_COUNTRY = {"te_pa_move_last"}
+
+    @staticmethod
+    def month_values():
+        """The script values that stamp a month: they start from the month index or add it."""
+        out = {"te_history_month_index"}
+        for path in sorted((ROOT / "common/script_values").glob("te_pa_*.txt")):
+            body = no_comments(path.read_text(encoding="utf-8-sig"))
+            for m in re.finditer(r"(?m)^(te_pa_\w+) = \{(.*?)^\}", body, re.S):
+                if re.search(r"(?m)^\t(?:value|add) = te_history_month_index$", m.group(2)):
+                    out.add(m.group(1))
+        return out
+
+    def test_every_month_stamp_of_the_actions_and_the_answers_is_shifted(self):
+        months = self.month_values()
+        stamped = set()
+        for rel in (ACTIONS_EFFECTS, "common/scripted_effects/te_pa_moves_effects.txt"):
+            for name, value in re.findall(r"set_variable = \{ name = (\w+) value = (\w+)", no_comments(text(rel))):
+                if value in months:
+                    stamped.add(name)
+        # a petition's answer: the firm waits te_pa_move_again_until before asking again for a charter, a suit or a law
+        for rel in ("common/scripted_effects/te_pa_trust_effects.txt", "common/scripted_effects/te_pa_politics_effects.txt"):
+            stamped |= {n for n in re.findall(r"set_variable = \{ name = (\w+) value = te_pa_move_again_until \}",
+                                              no_comments(text(rel)))
+                        if n in ("te_pa_charter_again", "te_pa_suit_again", "te_pa_law_again")}
+        self.assertEqual(stamped - {"te_pa_suit_view"}, self.ON_FIRM | self.ON_COUNTRY)
+        body = no_comments(block(ACTIONS_EFFECTS, "te_pa_actions_resume"))
+        firms = body[body.index("every_company"):]
+        self.assertEqual(set(re.findall(r"te_pa_month_shift = \{ VAR = (\w+) \}", firms)), self.ON_FIRM)
+        self.assertEqual(set(re.findall(r"te_pa_month_shift = \{ VAR = (\w+) \}", body[:body.index("every_company")])),
+                         self.ON_COUNTRY)
+        for word in ("set_variable", "te_pa_drop", "remove_variable", "te_pa_case_press"):
+            self.assertNotIn(word, body)
+        self.assertIn("te_pa_actions_resume = yes",
+                      no_comments(block("common/scripted_effects/te_pa_core_effects.txt", "te_pa_resume")))
+
+    def test_a_case_resumes_with_the_months_it_had(self):
+        # off at month 15 with 5 months left, back at month 22: 5 months left, its level, floor and tally as they were
+        e = Engine(te_history_month_index=22)
+        f = firm(te_pa_init=1, te_pa_case_end=20, te_pa_case_press=2, te_pa_case_press_floor=2,
+                 te_pa_case_press_sum=800, te_pa_case_press_n=4, te_pa_suit_immune_until=100)
+        c = country(50, firms=[f])
+        c.vars.update(te_pa_off_gap=7, te_pa_move_last=10)
+        e.saved["te_pa_home"] = c
+        e.run(e.EFFECTS["te_pa_actions_resume"], c)
+        self.assertEqual(f.vars["te_pa_case_end"], 27.0)
+        self.assertEqual(e.ev("te_pa_case_left_value", f), 5.0)
+        self.assertEqual(f.vars["te_pa_suit_immune_until"], 107.0)
+        self.assertEqual(c.vars["te_pa_move_last"], 17.0)
+        for var, kept in (("te_pa_case_press", 2), ("te_pa_case_press_floor", 2), ("te_pa_case_press_sum", 800),
+                          ("te_pa_case_press_n", 4)):
+            self.assertEqual(f.vars[var], kept)
+        # a firm without the marks gains none
+        self.assertNotIn("te_pa_inquiry_until", f.vars)
+
+
 class HoverTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
