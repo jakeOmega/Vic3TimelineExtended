@@ -144,6 +144,11 @@ class Engine:
         self.overrides = {"te_pa_cartel_lawful": 0, "te_pa_cartel_immune": 0, **values}
         self.saved = {}
         self.modifiers = {}
+        # every add_modifier run, in order: two in one effect are two copies, since a remove cannot see an add made
+        # earlier in the same effect (scripting_best_practices.md)
+        self.adds = []
+        # the scope `this = root` compares with, where a test gives one
+        self.root = None
 
     # values -----------------------------------------------------------------
     def ev(self, arg, s):
@@ -229,6 +234,10 @@ class Engine:
             return self.trig(arg, s.owner)
         if key == "always":
             return arg == "yes"
+        if key == "this" and arg == "root":
+            return s is self.root
+        if key == "has_modifier":
+            return (id(s), arg) in self.modifiers
         if key.startswith("var:") and op == "?=":
             return key[4:] in s.vars and float(s.vars[key[4:]]) == self.ev(arg, s)
         if op == "=" and arg in ("yes", "no"):
@@ -296,8 +305,11 @@ class Engine:
                         self.run([p for p in arg if p[0] != "limit"], c)
             elif key == "remove_modifier":
                 self.modifiers.pop((id(s), arg), None)
+            elif key == "remove_modifier_if_exists_effect":
+                self.modifiers.pop((id(s), args["MODIFIER"]), None)
             elif key == "add_modifier":
                 self.modifiers[(id(s), args["name"])] = self.ev(args.get("multiplier", "1"), s)
+                self.adds.append((id(s), args["name"]))
             elif key.startswith("scope:"):
                 self.run(arg, self.saved[key[6:]])
             elif arg == "yes" and key in self.EFFECTS:
@@ -458,28 +470,99 @@ class PressureTest(unittest.TestCase):
         """One month of a running case: te_pa_case_monthly's tally (the verdict's dispatch is not run here)."""
         e.run(e.EFFECTS["te_pa_case_press_tally"], f)
 
+    def set_level(self, e, f, level):
+        e.run(e.substitute(e.EFFECTS["te_pa_case_press_set"], {"LEVEL": str(level)}), f)
+
     def test_pressure_is_the_average_over_the_cases_months(self):
+        # Heavy Pressure from the start (chosen the day the suit was brought), or held through the last month only
+        # (chosen during the eleventh, which counts at its own lowest level): the whole case's average, or a twelfth.
         for last_only, want in ((True, 200 / 12), (False, 200.0)):
             e = Engine(te_history_month_index=0)
-            f = firm(76, 0, te_pa_case_end=12, te_pa_case_press_sum=0, te_pa_case_press_n=0)
+            f = firm(76, 0, te_pa_case_end=12, te_pa_case_press_sum=0, te_pa_case_press_n=0,
+                     te_pa_case_press_floor=0, te_pa_case_press_fresh=1)
             c = country(0, firms=[f])
+            if not last_only:
+                self.set_level(e, f, 2)
+            del f.vars["te_pa_case_press_fresh"]    # the day passes
             for m in range(1, 13):
                 e.overrides["te_history_month_index"] = m
-                if m == 12 or not last_only:
-                    f.vars["te_pa_case_press"] = 2
                 self.month(e, f)
+                if m == 10 and last_only:
+                    self.set_level(e, f, 2)
             del f.vars["te_pa_case_end"]     # the verdict takes the mark first
             with self.subTest(last_only=last_only):
                 self.assertAlmostEqual(e.ev("te_pa_case_press_avg_value", f), want)
                 self.assertAlmostEqual(e.ev("te_pa_case_press_term", f), want / 100 * 20)
             self.assertIs(f.owner, c)
 
+    def test_a_month_counts_at_the_lowest_level_held_through_it(self):
+        """Review of 2026-11-29: Heavy Pressure set the day before the pulse and dropped the day after, every month,
+        was tallied as Heavy held throughout while it cost two days a month. Each month now credits the lowest level
+        held since the last tally (te_pa_case_press_floor)."""
+        def case(*months):
+            e = Engine(te_history_month_index=0)
+            f = firm(76, 0, te_pa_case_end=12, te_pa_case_press_sum=0, te_pa_case_press_n=0, te_pa_case_press_floor=0)
+            country(0, firms=[f])
+            for m, (before, after) in enumerate(months, 1):
+                e.overrides["te_history_month_index"] = m
+                if before is not None:
+                    self.set_level(e, f, before)
+                self.month(e, f)
+                if after is not None:
+                    self.set_level(e, f, after)
+            return f.vars["te_pa_case_press_sum"]
+        # Heavy the day before each pulse, none the day after: nothing credited
+        self.assertEqual(case((2, 0), (2, 0), (2, 0)), 0.0)
+        # Heavy chosen just after the first tally, so during the second month, and held: the second month counts at
+        # the none it began with, the third and fourth at Heavy
+        self.assertEqual(case((None, 2), (None, None), (None, None), (None, None)), 400.0)
+        # the same, lowered to Pressure during the fourth month: that month counts at Pressure
+        self.assertEqual(case((None, 2), (None, None), (None, None), (1, None)), 300.0)
+        # Pressure chosen during the second month, raised to Heavy during the third: the second counts at none, the
+        # third at Pressure, the fourth at Heavy
+        self.assertEqual(case((None, 1), (None, None), (2, None), (None, None)), 0.0 + 0.0 + 100.0 + 200.0)
+        tally = no_comments(block(ACTIONS_EFFECTS, "te_pa_case_press_tally"))
+        self.assertIn("add = te_pa_case_press_floor_auth_value", tally)
+        self.assertNotIn("add = te_pa_case_press_auth_value", tally)
+        self.assertLess(tally.index("te_pa_case_press_floor_auth_value"),
+                        tally.index("name = te_pa_case_press_floor value = te_pa_case_press_level_value"))
+
+    def test_a_level_chosen_the_day_the_suit_is_brought_counts_from_its_start(self):
+        """The suit opens at No Pressure with a floor of 0 and a day's mark (te_pa_case_press_fresh): a level chosen
+        that day is held from the start, so the first month counts at it; chosen later, from the next tally."""
+        begin = no_comments(block(ACTIONS_EFFECTS, "te_pa_case_begin"))
+        self.assertIn("set_variable = { name = te_pa_case_press_floor value = 0 }", begin)
+        self.assertIn("set_variable = { name = te_pa_case_press_fresh value = 1 days = 1 }", begin)
+        for fresh, want in ((True, 200.0), (False, 0.0)):
+            e = Engine(te_history_month_index=0)
+            f = firm(76, 0, te_pa_case_end=12, te_pa_case_press_sum=0, te_pa_case_press_n=0, te_pa_case_press_floor=0,
+                     **({"te_pa_case_press_fresh": 1} if fresh else {}))
+            country(0, firms=[f])
+            self.set_level(e, f, 2)
+            f.vars.pop("te_pa_case_press_fresh", None)
+            e.overrides["te_history_month_index"] = 1
+            self.month(e, f)
+            with self.subTest(fresh=fresh):
+                self.assertEqual(f.vars["te_pa_case_press_sum"], want)
+        # the hovers that explain pressure say both
+        loc, _ = long_tooltip_audit.load_mod_loc(ROOT)
+        for key in ("te_pa_press_on_does_tt", "te_pa_press_heavy_does_tt"):
+            with self.subTest(key=key):
+                self.assertIn("Each month counts at the lowest level held through it", loc[key].value)
+                self.assertIn("if chosen the day the suit is brought", loc[key].value)
+        self.assertIn("each month at the lowest level held through it", loc["te_pa_press_none_does_tt"].value)
+        self.assertIn("A month counts at the lowest pressure held through it", loc["te_pa_aw_case_odds_tt"].value)
+
     def test_the_figure_banked_and_what_more_could_add(self):
         e = Engine(te_history_month_index=6)
         f = firm(76, 0, te_pa_case_end=12, te_pa_case_press_sum=600, te_pa_case_press_n=6)  # Pressure six months
         country(0, firms=[f])
         self.assertAlmostEqual(e.ev("te_pa_case_press_avg_value", f), 50.0)
-        self.assertAlmostEqual(e.ev("te_pa_case_press_more_term", f), 200 * 6 / 12 / 100 * 20)
+        # dropped to none this month: the next tally credits nothing whatever is chosen now, the five after it Heavy
+        self.assertAlmostEqual(e.ev("te_pa_case_press_more_term", f), 200 * 5 / 12 / 100 * 20)
+        # Pressure held through this month so far: the next tally can credit that much, not Heavy
+        f.vars.update(te_pa_case_press=1, te_pa_case_press_floor=1)
+        self.assertAlmostEqual(e.ev("te_pa_case_press_more_term", f), (100 + 200 * 5) / 12 / 100 * 20)
         # before the suit: nothing banked, up to Heavy Pressure's full points more
         fresh = firm(76, 0)
         country(0, firms=[fresh])
@@ -525,10 +608,13 @@ class PressureTest(unittest.TestCase):
                 sites += [path.name for _ in re.finditer(r"add_modifier = \{\s*name = te_pa_suit_pressure\b", body)]
         self.assertEqual(sites, ["te_pa_actions_effects.txt"])
         refresh = no_comments(block(ACTIONS_EFFECTS, "te_pa_press_refresh"))
+        remove = "remove_modifier_if_exists_effect = { MODIFIER = te_pa_suit_pressure }"
         self.assertIn("add_modifier = { name = te_pa_suit_pressure multiplier = var:te_pa_press_total }", refresh)
         self.assertLess(refresh.index("set_variable = { name = te_pa_press_total value = te_pa_press_total_value }"),
-                        refresh.index("remove_modifier = te_pa_suit_pressure"))
-        self.assertLess(refresh.index("remove_modifier = te_pa_suit_pressure"), refresh.index("add_modifier"))
+                        refresh.index(remove))
+        self.assertLess(refresh.index(remove), refresh.index("add_modifier"))
+        # no bare removal: one on a country without the modifier logs a line a call, every month
+        self.assertNotIn("remove_modifier = te_pa_suit_pressure", no_comments(text(ACTIONS_EFFECTS)))
         self.assertIn("this = root", refresh)   # a multiplier resolves against ROOT
         self.assertNotIn("remove_variable = te_pa_press_total", text(ACTIONS_EFFECTS))
         modifier = no_comments(block(MODIFIERS, "te_pa_suit_pressure"))
@@ -564,10 +650,70 @@ class PressureTest(unittest.TestCase):
         self.assertIn("te_pa_press_refresh = yes", block(ACTIONS_EFFECTS, "te_pa_cmd_press"))
         self.assertIn("te_pa_press_refresh = yes", block(ACTIONS_EFFECTS, "te_pa_press_month"))
         self.assertIn("te_pa_press_refresh = yes", block(ACTIONS_EFFECTS, "te_pa_case_press_end"))
-        self.assertIn("remove_modifier = te_pa_suit_pressure", block(ACTIONS_EFFECTS, "te_pa_actions_teardown"))
-        core = text("common/scripted_effects/te_pa_core_effects.txt")
-        monthly = core[core.index("\nte_pa_monthly = {"):core.index("\n}", core.index("\nte_pa_monthly = {"))]
+        self.assertIn("remove_modifier_if_exists_effect = { MODIFIER = te_pa_suit_pressure }",
+                      block(ACTIONS_EFFECTS, "te_pa_actions_teardown"))
+        monthly = self.monthly()
         self.assertLess(monthly.index("te_pa_quarter = yes"), monthly.index("te_pa_press_month = yes"))
+
+    @staticmethod
+    def monthly():
+        core = no_comments(text("common/scripted_effects/te_pa_core_effects.txt"))
+        start = core.index("\nte_pa_monthly = {")
+        return core[start:core.index("\n}", start)]
+
+    def test_the_pulse_applies_one_copy(self):
+        """Review of 2026-11-29: a case's end inside the monthly pulse refreshed the modifier, and te_pa_press_month
+        refreshed it again in the same effect; the second remove cannot see the first add, so a country with two
+        suits, one at its verdict and the other pressed, kept two copies. The pulse marks itself
+        (te_pa_press_in_pulse) and refreshes once, at its end."""
+        monthly = self.monthly()
+        mark = monthly.index("set_variable = { name = te_pa_press_in_pulse value = 1 }")
+        self.assertLess(mark, monthly.index("te_pa_case_monthly = yes"))
+        self.assertLess(mark, monthly.index("te_pa_quarter = yes"))
+        self.assertEqual(monthly.count("te_pa_press_month = yes"), 1)
+        after = monthly[monthly.index("te_pa_press_month = yes"):]
+        self.assertTrue(after.split("\n", 1)[1].strip().startswith("remove_variable = te_pa_press_in_pulse"))
+        end = no_comments(block(ACTIONS_EFFECTS, "te_pa_case_press_end"))
+        self.assertRegex(end, r"limit = \{ NOT = \{ has_variable = te_pa_press_in_pulse \} \}\s*te_pa_press_refresh = yes")
+        # the pulse in the evaluator: two pressed suits, one ruled on in the walk, then the month's step
+        for in_pulse, adds in ((True, 1), (False, 2)):
+            e = Engine(te_history_month_index=10)
+            ending = firm(te_pa_case_press=2, te_pa_case_press_sum=400, te_pa_case_press_n=2, te_pa_case_press_floor=2)
+            other = firm(te_pa_case_end=20, te_pa_case_press=1, te_pa_case_press_floor=1)
+            c = country(50, authority=500, firms=[ending, other])
+            e.root = c
+            e.overrides.update(te_pa_on=1, is_ai=0)
+            e.saved["te_pa_home"] = c
+            if in_pulse:
+                c.vars["te_pa_press_in_pulse"] = 1
+            e.run(e.EFFECTS["te_pa_case_press_end"], ending)
+            e.run(e.EFFECTS["te_pa_press_month"], c)
+            with self.subTest(in_pulse=in_pulse):
+                self.assertEqual(len(e.adds), adds)
+                self.assertEqual(e.modifiers, {(id(c), "te_pa_suit_pressure"): 100.0})
+        # the other callers run one refresh in an effect of their own: the button, and a firm cleared
+        self.assertEqual(no_comments(block(ACTIONS_EFFECTS, "te_pa_cmd_press")).count("te_pa_press_refresh"), 1)
+        self.assertEqual(no_comments(block(ACTIONS_EFFECTS, "te_pa_actions_clear")).count("te_pa_case_press_end"), 1)
+        # nothing happens where ROOT is not the country (a treaty article's removal): the month's refresh corrects it
+        e = Engine()
+        f = firm(te_pa_case_end=20, te_pa_case_press=2)
+        c = country(50, firms=[f])
+        e.overrides["te_pa_on"] = 1
+        e.modifiers[(id(c), "te_pa_suit_pressure")] = 300.0
+        c.vars["te_pa_press_total"] = 300.0
+        e.run(e.EFFECTS["te_pa_press_refresh"], c)          # e.root is None: not this country
+        self.assertEqual(e.modifiers, {(id(c), "te_pa_suit_pressure"): 300.0})
+        self.assertEqual(c.vars["te_pa_press_total"], 300.0)
+
+    def test_the_press_step_runs_after_every_step_that_can_open_or_close_a_case(self):
+        """Review of 2026-11-29: te_pa_press_month ran before te_pa_move_monthly, so a suit an AI government granted
+        from a petition went unpressed for its first month."""
+        monthly = self.monthly()
+        press = monthly.index("te_pa_press_month = yes")
+        for step in ("te_pa_case_monthly = yes", "te_pa_quarter = yes", "te_pa_move_monthly = yes",
+                     "te_pa_move_settle = yes", "te_pa_relief_monthly = yes", "te_pa_pr_monthly = yes"):
+            with self.subTest(step=step):
+                self.assertLess(monthly.index(step), press)
 
     def test_every_way_a_case_ends_clears_its_pressure(self):
         end = no_comments(block(ACTIONS_EFFECTS, "te_pa_case_press_end"))
@@ -599,14 +745,46 @@ class PressureTest(unittest.TestCase):
         self.assertIn("te_pa_drop = { VAR = te_pa_case_press }", begin)
         self.assertLess(begin.index("te_pa_case_press_n value = 0"), begin.index("te_pa_case_chance_shown_value"))
 
-    def ai_month(self, authority, levels):
+    def ai_month(self, authority, levels, ji=50, firms_out=None):
         """An AI government's month over its running suits at these levels, with this much free authority."""
         e = Engine()
         firms = [firm(te_pa_case_end=10, **({"te_pa_case_press": lv} if lv else {})) for lv in levels]
-        c = country(50, authority=authority, firms=firms)
+        c = country(ji, authority=authority, firms=firms)
         e.overrides.update(is_ai=1, te_pa_on=0)
         e.run(e.EFFECTS["te_pa_press_month"], c)
+        if firms_out is not None:
+            firms_out.extend(firms)
         return [int(f.vars.get("te_pa_case_press", 0)) for f in firms]
+
+    def test_the_ai_presses_only_where_a_level_buys_something(self):
+        """Review of 2026-11-29: at Judicial Independence 100 an AI government spent up to 200 authority a suit for
+        +0. A level buys nothing while Heavy Pressure kept from the start would add less than
+        te_pa_suit_press_worth (half a point) at its courts' share."""
+        self.assertEqual(Engine().VALUES["te_pa_suit_press_worth"], "0.5")
+        for ji, authority, levels, want in (
+                (100, 500, [0], [0]), (100, 500, [2], [0]), (99, 500, [1], [0]),   # Heavy: 0.4 points, none
+                (98, 500, [0], [2]),                    # Heavy 0.8 points: worth it, and affordable
+                (98, 150, [0], [0]), (98, 50, [1], [0]),    # Pressure alone 0.4 points: never Pressure alone
+                (98, 150, [1], [2]),                    # at Pressure, Heavy is 100 more: affordable
+                (90, 150, [0], [1]),                    # Pressure 2 points
+                (50, 500, [0], [2])):
+            with self.subTest(ji=ji, authority=authority, levels=levels):
+                self.assertEqual(self.ai_month(authority, levels, ji=ji), want)
+        # the player's buttons say it and stay open
+        sguis = text(SGUIS)
+        for name, n in (("te_pa_press_on_sgui", 1), ("te_pa_press_heavy_sgui", 2)):
+            body = no_comments(block(SGUIS, name))
+            with self.subTest(sgui=name):
+                self.assertRegex(body, r"limit = \{ te_pa_press_full_%d < te_pa_suit_press_worth \}\s*"
+                                       r"custom_tooltip = te_pa_press_buys_nothing_tt" % n)
+                is_valid = body[body.index("is_valid"):body.index("effect")]
+                self.assertNotIn("te_pa_suit_press_worth", is_valid)
+        self.assertIn("te_pa_press_buys_nothing_tt", sguis)
+
+    def test_a_level_the_ai_chooses_at_the_pulse_counts_for_the_month_it_is_held(self):
+        firms = []
+        self.assertEqual(self.ai_month(250, [0], firms_out=firms), [2])
+        self.assertEqual(firms[0].vars["te_pa_case_press_floor"], 2.0)
 
     def test_the_ai_presses_only_what_its_authority_carries(self):
         for authority, levels, want in (
@@ -621,10 +799,108 @@ class PressureTest(unittest.TestCase):
         self.assertIn("te_pa_free_authority", month)
         self.assertRegex(text(ACTIONS_VALUES), r"(?m)^te_pa_free_authority = \{ value = authority \}$")
 
+    def test_a_rise_counts_what_todays_changes_still_owe(self):
+        """Review of 2026-11-29: the rise's condition read `authority`, which may not count a change's cost until the
+        day passes, so a paused player could raise several suits past what they had. For a day after a change the
+        multiplier in force before it is what the free figure takes in (te_pa_press_base)."""
+        e = Engine()
+        a, b = firm(te_pa_case_end=20), firm(te_pa_case_end=20)
+        c = country(50, authority=300, firms=[a, b])     # 300 free, as the figure shows before any change
+        e.root = c
+        e.overrides["te_pa_on"] = 1
+        def rise(f, level):
+            self.set_level(e, f, level)
+            e.run(e.EFFECTS["te_pa_press_refresh"], c)
+        def room(f, level):
+            return e.one(f"te_pa_case_press_affordable_{level}", "=", "yes", f)
+        self.assertTrue(room(a, 2))
+        rise(a, 2)                                         # paused: the figure still shows 300 free
+        self.assertEqual(c.vars["te_pa_press_base"], 0.0)
+        self.assertEqual(e.ev("te_pa_press_free_now", c), 100.0)
+        self.assertFalse(room(b, 2))                       # 200 more would overspend
+        self.assertTrue(room(b, 1))                        # 100 more fits
+        rise(b, 1)
+        self.assertFalse(room(b, 2))
+        # lowering one and raising another nets out
+        rise(a, 0)
+        self.assertTrue(room(b, 2))
+        # the day passes: the figure takes in the change, and the multiplier in force is what counts
+        del c.vars["te_pa_press_base"]
+        c.values["te_pa_free_authority"] = 200.0           # 300 less the 100 now in force
+        self.assertEqual(e.ev("te_pa_press_free_now", c), 200.0)
+        self.assertTrue(room(b, 2))
+        # the condition prints the figure counting today's changes
+        loc, _ = long_tooltip_audit.load_mod_loc(ROOT)
+        self.assertIn("ScriptValue('te_pa_press_free_now')", loc["te_pa_press_room_tt"].value)
+        self.assertIn("counting today's changes", loc["te_pa_press_room_tt"].value)
+
     def test_a_suit_brought_by_a_petition_is_the_same_suit(self):
         grant = block("common/scripted_effects/te_pa_trust_effects.txt", "te_pa_answer_suit_grant")
         self.assertIn("te_pa_case_begin = yes", grant)
         self.assertIn("te_pa_case_begin = yes", block(ACTIONS_EFFECTS, "te_pa_sa_suit"))
+
+
+class ResumeTest(unittest.TestCase):
+    """Review of 2026-11-29: the rule back on resumed only the pledges (te_pa_resume), so a case whose months ran out
+    while the rule was off was ruled on the first pulse back. Off pauses and on resumes: every month index the
+    state's actions and the answers to petitions keep moves on by the months off (te_pa_actions_resume)."""
+
+    ON_FIRM = {"te_pa_case_end", "te_pa_inquiry_until", "te_pa_audit_again", "te_pa_suit_immune_until",
+               "te_pa_cartel_barred_until", "te_pa_charter_again", "te_pa_suit_again", "te_pa_law_again"}
+    ON_COUNTRY = {"te_pa_move_last"}
+
+    @staticmethod
+    def month_values():
+        """The script values that stamp a month: they start from the month index or add it."""
+        out = {"te_history_month_index"}
+        for path in sorted((ROOT / "common/script_values").glob("te_pa_*.txt")):
+            body = no_comments(path.read_text(encoding="utf-8-sig"))
+            for m in re.finditer(r"(?m)^(te_pa_\w+) = \{(.*?)^\}", body, re.S):
+                if re.search(r"(?m)^\t(?:value|add) = te_history_month_index$", m.group(2)):
+                    out.add(m.group(1))
+        return out
+
+    def test_every_month_stamp_of_the_actions_and_the_answers_is_shifted(self):
+        months = self.month_values()
+        stamped = set()
+        for rel in (ACTIONS_EFFECTS, "common/scripted_effects/te_pa_moves_effects.txt"):
+            for name, value in re.findall(r"set_variable = \{ name = (\w+) value = (\w+)", no_comments(text(rel))):
+                if value in months:
+                    stamped.add(name)
+        # a petition's answer: the firm waits te_pa_move_again_until before asking again for a charter, a suit or a law
+        for rel in ("common/scripted_effects/te_pa_trust_effects.txt", "common/scripted_effects/te_pa_politics_effects.txt"):
+            stamped |= {n for n in re.findall(r"set_variable = \{ name = (\w+) value = te_pa_move_again_until \}",
+                                              no_comments(text(rel)))
+                        if n in ("te_pa_charter_again", "te_pa_suit_again", "te_pa_law_again")}
+        self.assertEqual(stamped - {"te_pa_suit_view"}, self.ON_FIRM | self.ON_COUNTRY)
+        body = no_comments(block(ACTIONS_EFFECTS, "te_pa_actions_resume"))
+        firms = body[body.index("every_company"):]
+        self.assertEqual(set(re.findall(r"te_pa_month_shift = \{ VAR = (\w+) \}", firms)), self.ON_FIRM)
+        self.assertEqual(set(re.findall(r"te_pa_month_shift = \{ VAR = (\w+) \}", body[:body.index("every_company")])),
+                         self.ON_COUNTRY)
+        for word in ("set_variable", "te_pa_drop", "remove_variable", "te_pa_case_press"):
+            self.assertNotIn(word, body)
+        self.assertIn("te_pa_actions_resume = yes",
+                      no_comments(block("common/scripted_effects/te_pa_core_effects.txt", "te_pa_resume")))
+
+    def test_a_case_resumes_with_the_months_it_had(self):
+        # off at month 15 with 5 months left, back at month 22: 5 months left, its level, floor and tally as they were
+        e = Engine(te_history_month_index=22)
+        f = firm(te_pa_init=1, te_pa_case_end=20, te_pa_case_press=2, te_pa_case_press_floor=2,
+                 te_pa_case_press_sum=800, te_pa_case_press_n=4, te_pa_suit_immune_until=100)
+        c = country(50, firms=[f])
+        c.vars.update(te_pa_off_gap=7, te_pa_move_last=10)
+        e.saved["te_pa_home"] = c
+        e.run(e.EFFECTS["te_pa_actions_resume"], c)
+        self.assertEqual(f.vars["te_pa_case_end"], 27.0)
+        self.assertEqual(e.ev("te_pa_case_left_value", f), 5.0)
+        self.assertEqual(f.vars["te_pa_suit_immune_until"], 107.0)
+        self.assertEqual(c.vars["te_pa_move_last"], 17.0)
+        for var, kept in (("te_pa_case_press", 2), ("te_pa_case_press_floor", 2), ("te_pa_case_press_sum", 800),
+                          ("te_pa_case_press_n", 4)):
+            self.assertEqual(f.vars[var], kept)
+        # a firm without the marks gains none
+        self.assertNotIn("te_pa_inquiry_until", f.vars)
 
 
 class HoverTest(unittest.TestCase):

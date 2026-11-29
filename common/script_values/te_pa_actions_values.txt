@@ -154,10 +154,19 @@ te_pa_suit_strength_mid = 50
 # as it is kept (te_pa_suit_pressure, a country_authority_cost_add, te_pa_press_refresh). What counts at the verdict
 # is the level kept up over the case, not the level on the day (the owner's standing rule that a setting must not
 # reward being switched off and on): te_pa_suit_press_points for each 100 authority of the average, so Heavy
-# Pressure held throughout is +40 before the court's share, and switching it on for the last month buys a twelfth.
+# Pressure held throughout is +40 before the court's share, and held through the last month only buys a twelfth.
+# Each month counts at the lowest level kept through it (te_pa_case_press_floor, the review of 2026-11-29: a tally
+# of the level in force on the day of the pulse paid Heavy Pressure for a month that held it two days), so a rise
+# counts from the month after the one it is made in; a level chosen on the day the suit is brought counts from its
+# start (te_pa_case_press_fresh, a day).
 te_pa_suit_press_authority = 100
 te_pa_suit_press_heavy_authority = 200
 te_pa_suit_press_points = 20
+# An AI government presses only where it buys something: no pressure while Heavy Pressure kept from a case's start
+# would add less than this to the chance at its courts' share (te_pa_press_full_2), and never Pressure alone while
+# that would (te_pa_press_full_1), since such a level rounds to nothing in the chance printed and rolled. The
+# player's buttons say the same and stay open. A first guess, the coordinator's (review of 2026-11-29).
+te_pa_suit_press_worth = 0.5
 
 # Any scope. The month a case opened now ends, and a ten-year mark from now.
 te_pa_case_end_value = {
@@ -224,6 +233,48 @@ te_pa_case_influence_shown_term = {
 	multiply = -1
 }
 
+# Company scope. The case's level now: 0 (No Pressure, te_pa_case_press unset), 1 (Pressure) or 2 (Heavy Pressure).
+te_pa_case_press_level_value = {
+	value = 0
+	if = {
+		limit = { has_variable = te_pa_case_press }
+		value = var:te_pa_case_press
+	}
+}
+
+# Company scope. The authority the next tally credits: the lowest level held since the last one
+# (te_pa_case_press_floor, which te_pa_case_press_set lowers and te_pa_case_press_tally resets to the level then in
+# force). A case without a floor (none recorded yet) credits the level in force.
+te_pa_case_press_floor_auth_value = {
+	value = te_pa_case_press_auth_value
+	if = {
+		limit = { var:te_pa_case_press_floor ?= 0 }
+		value = 0
+	}
+	else_if = {
+		limit = { var:te_pa_case_press_floor ?= 1 }
+		value = te_pa_suit_press_authority
+	}
+	else_if = {
+		limit = { var:te_pa_case_press_floor ?= 2 }
+		value = te_pa_suit_press_heavy_authority
+	}
+}
+
+# Company scope. The most the next tally can credit if Heavy Pressure is chosen now: Heavy Pressure's authority before
+# a suit is brought or on the day it is (te_pa_case_press_fresh: a level chosen then counts from the start), and
+# otherwise no more than the floor already held this month.
+te_pa_case_press_next_auth_value = {
+	value = te_pa_suit_press_heavy_authority
+	if = {
+		limit = {
+			has_variable = te_pa_case_end
+			NOT = { has_variable = te_pa_case_press_fresh }
+		}
+		value = te_pa_case_press_floor_auth_value
+	}
+}
+
 # Company scope. The authority the firm's case is pressed with now: the level te_pa_case_press (1 Pressure,
 # 2 Heavy Pressure; unset, No Pressure).
 te_pa_case_press_auth_value = {
@@ -276,11 +327,18 @@ te_pa_case_press_avg_value = {
 	}
 }
 
-# Company scope. What Heavy Pressure kept from now to the verdict would add to that average.
+# Company scope. What Heavy Pressure kept from now to the verdict would add to that average: the next tally at most
+# what the month's floor allows (te_pa_case_press_next_auth_value), and every tally after it Heavy Pressure's.
 te_pa_case_press_more_avg_value = {
-	value = te_pa_suit_press_heavy_authority
-	multiply = te_pa_case_press_left_value
-	divide = te_pa_case_press_months_value
+	value = 0
+	if = {
+		limit = { te_pa_case_press_left_value > 0 }
+		value = te_pa_case_press_left_value
+		subtract = 1
+		multiply = te_pa_suit_press_heavy_authority
+		add = te_pa_case_press_next_auth_value
+		divide = te_pa_case_press_months_value
+	}
 }
 
 # Company scope. The state's pressure in points: te_pa_suit_press_points for each 100 authority of the average banked,
@@ -373,19 +431,53 @@ te_pa_case_press_need_2 = {
 	min = 0
 }
 
-# Company scope. How much free authority its country lacks for that rise: 0 or less where it has enough.
+# Country scope. The pressure multiplier in force: te_pa_press_total while te_pa_suit_pressure is on the country, 0
+# otherwise (the rule's teardown removes the modifier and keeps the variable).
+te_pa_press_applied_value = {
+	value = 0
+	if = {
+		limit = {
+			has_modifier = te_pa_suit_pressure
+			has_variable = te_pa_press_total
+		}
+		value = var:te_pa_press_total
+	}
+}
+
+# Country scope. The multiplier its free authority already takes in. A change applied today may not reach the
+# authority figure until the day passes (the review of 2026-11-29: several rises while paused could overspend), so
+# for a day after a change the multiplier in force before it counts (te_pa_press_base, set by te_pa_press_refresh
+# before its first change of the day); after that, the one in force.
+te_pa_press_charged_value = {
+	value = te_pa_press_applied_value
+	if = {
+		limit = { has_variable = te_pa_press_base }
+		value = var:te_pa_press_base
+	}
+}
+
+# Country scope. Its free authority with what its suits are set to now and the authority figure may not show yet
+# taken off: what a rise must fit in, and what the rise's condition prints.
+te_pa_press_free_now = {
+	value = te_pa_free_authority
+	add = te_pa_press_charged_value
+	subtract = te_pa_press_total_value
+}
+
+# Company scope. How much free authority its country lacks for that rise, counting every level its suits are set to
+# against what its free authority already takes in (te_pa_press_free_now): 0 or less where it has enough.
 te_pa_case_press_short_1 = {
 	value = te_pa_case_press_need_1
 	subtract = {
 		value = 0
-		owner = { add = te_pa_free_authority }
+		owner = { add = te_pa_press_free_now }
 	}
 }
 te_pa_case_press_short_2 = {
 	value = te_pa_case_press_need_2
 	subtract = {
 		value = 0
-		owner = { add = te_pa_free_authority }
+		owner = { add = te_pa_press_free_now }
 	}
 }
 
