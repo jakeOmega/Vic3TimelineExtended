@@ -176,7 +176,7 @@ te_pa_cn_tier_step = 1000
 # it has a regional headquarters (3: te_pa_cn_search_sites marks their states for the walk), then one where its home's
 # investors own levels of its building types (2: te_pa_gen_cn_owned_levels), then one that answers its goal as before
 # (1: every candidate does, by the search's limit). A headquarters' read only loses a preference if it is wrong (plan
-# P10: no self-check; play-test 203).
+# P10: no self-check; play-test 217).
 te_pa_cn_site_tier = {
 	value = 1
 	if = {
