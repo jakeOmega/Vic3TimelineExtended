@@ -3270,9 +3270,11 @@ ICONS: dict[str, dict[str, dict]] = {
                             "seed": 2,
                             "now": f"{_GI}/diplomatic_treaties_articles_icons/foreign_investment_agreement_treaties.dds"},
         # The furs say trade; the first idea's canoe composed wide and shrank the cabin. Not called a trading post,
-        # which would get a sign. Its concession's chip until now.
-        "hold_post": {"subject": "a small log cabin with a sloping bark roof, a wooden barrel and a bundle of brown "
-                                 "furs stacked beside its door", "seed": 1,
+        # which would get a sign. Its concession's chip until now. Fox furs hung on a rail: "a bundle of brown furs"
+        # drew a log pile (raws hold_post_r1) and "a heap of brown animal pelts" leaves or a pine cone (hold_post_v2).
+        "hold_post": {"subject": "a small log cabin with a sloping bark roof, a wooden barrel by its door and four "
+                                 "shaggy reddish-brown fox furs with long bushy tails hanging from a short wooden rail "
+                                 "beside it", "seed": 0,
                       "now": f"{_GI}/diplomatic_treaties_articles_icons/foreign_investment_agreement_treaties.dds"},
         # Wide with a short tower, not a tall front: a tall thin building is a sliver in a square icon.
         "hold_hq": {"subject": "a stately grey stone office building three storeys high with a short square clock "
@@ -3300,9 +3302,12 @@ ICONS: dict[str, dict[str, dict]] = {
         "goal_abroad": {"subject": "a sturdy dark green iron strongbox with brass corners and a heavy padlock, a small "
                                    "steamship with a dark blue hull and one red funnel behind it", "seed": 3,
                         "now": f"{_GI}/generic_icons/declared_interest.dds"},
-        # A gavel, not the first idea's law book: a book cover gets a title.
-        "goal_law": {"subject": "a polished dark wooden judge's gavel with a brass band lying on its round wooden "
-                                "sound block", "seed": 2, "now": f"{_GI}/generic_icons/legitimacy.dds"},
+        # A gavel, not the first idea's law book: a book cover gets a title. "Nothing else on the block": the first
+        # subject's pick laid a gold ring on it (raws goal_law_r1). s2's cast shadow, opaque after the cut-out, was
+        # whitened out of the raw (untouched copy ~/flux_runs/originals/pa__goal_law_v2__s2.png).
+        "goal_law": {"subject": "a dark wooden judge's gavel with a brass band resting diagonally on a round wooden "
+                                "sound block, nothing else on the block", "seed": 2,
+                     "now": f"{_GI}/generic_icons/legitimacy.dds"},
         "goal_dominance": {"subject": "a gold crown with red jewels resting on top of a large thick grey iron "
                                       "cogwheel", "seed": 0, "now": f"{_GI}/generic_icons/prestige.dds"},
         # The cap alone with its sprig: the first idea's cap, hammer and branch are specks at 32 px, and a hammer
@@ -3350,8 +3355,11 @@ ICONS: dict[str, dict[str, dict]] = {
         "move_pending": {"subject": "a rolled parchment petition tied with a red ribbon and sealed with a red wax seal, "
                                     "lying on a small closed brass-bound ledger", "seed": 3,
                          "now": f"{_GI}/alert_icons/can_establish_company.dds"},
-        "move_due": {"subject": "a rolled parchment petition tied with a red ribbon and sealed with a red wax seal, "
-                                "standing against a small brass hourglass with its sand almost run out", "seed": 0,
+        # The two kept apart: "standing against" merged the petition into the upper bulb (raws move_due_r1). Tan, aged
+        # parchment: the cut-out drops pale cream. No seed drew the sand almost all run out; s1 has it about half.
+        "move_due": {"subject": "a chunky brass hourglass with dark wooden ends and amber sand almost all run into its "
+                                "lower bulb, a rolled tan aged-parchment petition tied with a red ribbon and a plain "
+                                "red wax seal lying across its foot, the two separate", "seed": 1,
                      "now": f"{_GI}/alert_icons/company_losing_prosperity.dds"},
         "move_abroad": {"subject": "a rolled parchment petition tied with a red ribbon and sealed with a red wax seal, "
                                    "lying in front of a small steamship with a dark blue hull and one red funnel",
