@@ -14925,7 +14925,8 @@ te_pa_gen_tech_cache = {
 # comes from (the table's order, from 1; 0 none), for the reason line and te_pa_row_reason_law:
 #   te_pa_g_law_worst, _worst_law        the law in force that burdens the sector most (stance <= 0)
 #   te_pa_g_law_best, _best_law          the law it could move to that favors it most (stance >= 0;
-#                                        te_pa_gen_law_open_<law>)
+#                                        te_pa_gen_law_open_<law>); among laws tied at that stance, one drawn
+#                                        fairly (te_pa_g_law_best_ties, the count, gone after the pick)
 #   te_pa_g_law_enacting, _enacting_law  the law the home country is enacting, when covered
 # The stances read the firm's own record too (te_pa_share, te_pa_posture, te_pa_lab, te_pa_campaign_total),
 # so run it after the turn has written those.
@@ -14934,6 +14935,7 @@ te_pa_gen_law_pick = {
 	set_variable = { name = te_pa_g_law_worst_law value = 0 }
 	set_variable = { name = te_pa_g_law_best value = 0 }
 	set_variable = { name = te_pa_g_law_best_law value = 0 }
+	set_variable = { name = te_pa_g_law_best_ties value = 0 }
 	set_variable = { name = te_pa_g_law_enacting value = 0 }
 	set_variable = { name = te_pa_g_law_enacting_law value = 0 }
 	te_pa_gen_law_pick_in_force = { LAW = law_traditionalism N = 1 }
@@ -15035,6 +15037,7 @@ te_pa_gen_law_pick = {
 	te_pa_gen_law_pick_open = { LAW = law_free_trade N = 54 }
 	te_pa_gen_law_pick_open = { LAW = law_protectionism N = 55 }
 	te_pa_gen_law_pick_open = { LAW = law_mercantilism N = 56 }
+	remove_variable = te_pa_g_law_best_ties
 	if = {
 		limit = { owner = { enacting_any_law = yes } }
 		te_pa_gen_law_pick_enacting = { LAW = law_traditionalism N = 1 }
@@ -15104,7 +15107,11 @@ te_pa_gen_law_pick_in_force = {
 }
 
 # Scope: a company. One covered law the home country could move to: kept when it favors the sector more than
-# the best so far.
+# the best so far; one that favors it as much as the best so far (above 0) takes the best's place with a chance of
+# one in the count of such laws found (te_pa_gen_law_tie_chance), a reservoir draw, so each of the tied laws is
+# named as often as another (the owner, 2026-11-29: the law goal "sufficiently dynamic", and "a bit of randomness
+# ... enough to occasionally be the difference between close options"). The stance kept, and so the goal's
+# pressure, is the same whichever law carries it.
 te_pa_gen_law_pick_open = {
 	if = {
 		limit = {
@@ -15113,6 +15120,19 @@ te_pa_gen_law_pick_open = {
 		}
 		set_variable = { name = te_pa_g_law_best value = te_pa_gen_stance_$LAW$ }
 		set_variable = { name = te_pa_g_law_best_law value = $N$ }
+		set_variable = { name = te_pa_g_law_best_ties value = 1 }
+	}
+	else_if = {
+		limit = {
+			var:te_pa_g_law_best > 0
+			te_pa_gen_stance_$LAW$ >= var:te_pa_g_law_best
+			owner = { te_pa_gen_law_open_$LAW$ = yes }
+		}
+		change_variable = { name = te_pa_g_law_best_ties add = 1 }
+		random = {
+			chance = te_pa_gen_law_tie_chance
+			set_variable = { name = te_pa_g_law_best_law value = $N$ }
+		}
 	}
 }
 

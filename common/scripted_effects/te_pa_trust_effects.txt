@@ -910,9 +910,15 @@ te_pa_state_monthly = {
 #   - a concession slot's is its te_pa_c<N>_firm; with none its number goes, and it decays as an unwritten slot;
 #   - a trading post's number comes from its concession at its home's next quarter (te_pa_cn_post_write), and until
 #     then it has none.
-# The families' refreshes below re-add each modifier in the same pulse. Review C's 7 (the lift) is the same fix.
+# The families' refreshes below re-add each modifier in the same pulse. Review C's 7 (the lift) is the same fix. A
+# version the present numbering strictly extends (te_pa_gen_ver_compatible: laws appended, no type renumbered) is
+# only re-stamped: every number on the state names the same firm type now.
 te_pa_gen_ver_state = {
 	if = {
+		limit = { te_pa_gen_ver_compatible = { VAR = te_pa_st_gen_ver } }
+		set_variable = { name = te_pa_st_gen_ver value = te_pa_gen_version }
+	}
+	else_if = {
 		limit = {
 			OR = {
 				has_variable = te_pa_st_found_type

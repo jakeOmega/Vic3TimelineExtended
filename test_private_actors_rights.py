@@ -12,7 +12,7 @@ What is pinned here:
 - Grant is a pledge of three years (te_pa_rp_state, _host, _until), kept at once where a basis already stands, and
   nothing where the state is no longer a foreign country's; it reads the basis as a trigger after saving only scopes,
   so the option's and the box's tooltip walks read nothing they set and show what the click does;
-- an AI government withholds a Grant it could not keep (reason 21): no basis there and no treaty it could make now;
+- an AI government withholds a Grant it could not keep (reason 22): no basis there and no treaty it could make now;
 - a concession with no basis counts toward no cap, and is its firm's ask first; a kept pledge opens no second
   concession in a state;
 - the pledge is kept (any basis there, P18: line 162, Connections, the opening at once or at the next turn, P20),
@@ -20,7 +20,7 @@ What is pinned here:
   order, and every ending drops the four te_pa_rp_ variables and the ask;
 - an AI home's government makes the treaty from script behind a can_create_treaty identical to it (P22), binding
   for te_pa_rp_treaty_years, line 165 and the self-check rights_treaty in the same block; never a player's;
-- an AI government's lean (rank, bloc, relations, the executive's group) and its reasons 17-20, each with its line;
+- an AI government's lean (rank, bloc, relations, the executive's group) and its reasons 18-21, each with its line;
 - the lines 162-165 in the custom loc and the probe's PA_LEDGER; the host told of the petition (§ 12.2 rule 3, a
   move abroad's mark, kind 8 of te_pa_fm_kind); the firm's clear takes the pledge;
 - the rule off keeps the pledge and the ask it rests on (the owner, 2026-11-29: "let's keep for now"), as a law
@@ -95,9 +95,10 @@ class KindTest(unittest.TestCase):
                         branch.index("te_pa_move_$SHAPE$ = { KIND = rights }"))
         self.assertLess(clear, branch.index("te_pa_move_$SHAPE$ = { KIND = rights }"))
 
-    def test_the_reasons_17_to_20_are_listed(self):
+    def test_the_reasons_18_to_21_are_listed(self):
+        # 17 is the law's withholding (the Standing branch, merged first), so rights' four start at 18
         listing = text(MOVES_VALUES)
-        for code in (17, 18, 19, 20):
+        for code in (18, 19, 20, 21):
             self.assertRegex(listing, rf"#\s+{code} ")
 
 
@@ -534,7 +535,7 @@ class WithholdTest(unittest.TestCase):
     """An AI that cannot deliver does not promise (the reviewers', 2026-11-29). te_pa_ai_withhold_rights was 0, so an
     AI home took up a petition whenever its lean said so, tried the treaty once and, where the engine refused it, held
     a pledge that broke three years on (Grievance, Connections, the five years' wait). Now its Grant is Stand aside,
-    reason 21, unless a basis stands there already or it could make the treaty now."""
+    reason 22, unless a basis stands there already or it could make the treaty now."""
 
     @classmethod
     def setUpClass(cls):
@@ -542,7 +543,7 @@ class WithholdTest(unittest.TestCase):
         cls.effects = text(RIGHTS_EFFECTS)
         cls.moves = text(MOVES_EFFECTS)
 
-    def test_the_withholding_names_reason_21_where_it_cannot_deliver(self):
+    def test_the_withholding_names_reason_22_where_it_cannot_deliver(self):
         body = self.values["te_pa_ai_withhold_rights"][1]
         self.assertEqual(list(items(body))[0], ("value", "=", "0"))
         branch = get(body, "if")
@@ -551,12 +552,12 @@ class WithholdTest(unittest.TestCase):
             ("NOT", {"scope:te_pa_rp_st": ("=", {"te_pa_cn_basis_any": ("=", "yes")})}),
             ("te_pa_rp_treaty_ok", "no"),
         ])
-        self.assertEqual(get(branch, "value"), "21")
+        self.assertEqual(get(branch, "value"), "22")
         # the moves file keeps the four kinds that withhold nothing, not this one
         self.assertNotRegex(text(MOVES_VALUES), r"(?m)^te_pa_ai_withhold_rights = ")
         listing = text(MOVES_VALUES)
-        self.assertRegex(listing, r"#\s+21 no investment rights treaty it could sign with the host now")
-        self.assertIn("Later tasks add theirs from 22.", listing)
+        self.assertRegex(listing, r"#\s+22 no investment rights treaty it could sign with the host now")
+        self.assertIn("Later tasks add theirs from 23.", listing)
 
     def test_the_answer_saves_what_the_withholding_reads_first(self):
         answer = block(self.moves, "te_pa_move_ai_answer")
@@ -576,9 +577,9 @@ class WithholdTest(unittest.TestCase):
 
     def test_reason_21_has_its_words(self):
         loc = loc_keys()
-        self.assertEqual(loc["te_pa_why_21"], " (no investment rights treaty it could sign with the host now)")
+        self.assertEqual(loc["te_pa_why_22"], " (no investment rights treaty it could sign with the host now)")
         whys = custom_branches(parse(CUSTOM_LOC), "te_pa_ledger_why", "var:te_pa_l_why")
-        self.assertEqual(whys.get("21"), "te_pa_why_21")
+        self.assertEqual(whys.get("22"), "te_pa_why_22")
 
     def test_the_treaty_is_for_an_ai_home_only(self):
         callers = set()
@@ -627,7 +628,7 @@ class LeanTest(unittest.TestCase):
 
     def test_the_reason_is_the_term_that_pointed_the_answer(self):
         why = block(self.text, "te_pa_ai_why_rights")
-        self.assertEqual(sorted(set(re.findall(r"value = (\d+)", why))), ["17", "18", "19", "20"])
+        self.assertEqual(sorted(set(re.findall(r"value = (\d+)", why))), ["18", "19", "20", "21"])
         # toward Grant the largest positive term, away the most negative
         self.assertIn("te_pa_ai_lean_rights >= 0", why)
         self.assertIn("te_pa_ai_lean_rights < 0", why)
@@ -648,7 +649,7 @@ class LinesTest(unittest.TestCase):
                 self.assertIn(f"te_pa_ledger_verb_{code}", self.loc)
                 self.assertEqual(gen_ai_probe.PA_LEDGER[code][0], tier)
         whys = custom_branches(self.custom, "te_pa_ledger_why", "var:te_pa_l_why")
-        for code in (17, 18, 19, 20):
+        for code in (18, 19, 20, 21):
             with self.subTest(why=code):
                 self.assertEqual(whys.get(str(code)), f"te_pa_why_{code}")
                 self.assertIn(f"te_pa_why_{code}", self.loc)

@@ -538,7 +538,7 @@ class CardWidthTest(unittest.TestCase):
         for name in ("te_pa_k_v1_label", "te_pa_k_v2_label"):
             for _, key in custom_options(name):
                 self.fits(key, 136)
-        for key in ("te_pa_k_l_trouble", "te_pa_k_l_cost"):
+        for key in ("te_pa_link_trouble", "te_pa_k_l_cost"):
             self.fits(key, 136)
         self.assertLessEqual(len("+100.0%") * self.units["row"] * 1.1, 100)
         self.assertIn("minimumsize = { 476 -1 }", self.line)
@@ -618,9 +618,10 @@ class ConcessionLineTest(unittest.TestCase):
 
     def test_trouble_and_cost_stand_on_their_own_row(self):
         figures = _block_from(self.line, self.line.rindex("flowcontainer = {", 0, self.line.index("te_pa_k_shows_v1")))
-        self.assertNotIn("te_pa_k_l_trouble", figures)
+        # Trouble's label prints its concept's link (te_pa_link_trouble, the Standing branch's TermLinkTest)
+        self.assertNotIn("te_pa_link_trouble", figures)
         self.assertNotIn("te_pa_k_l_cost", figures)
-        at = self.line.index('text = "te_pa_k_l_trouble"')
+        at = self.line.index('text = "te_pa_link_trouble"')
         row = _block_from(self.line, self.line.rindex("flowcontainer = {", 0, at))
         self.assertIn("EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_k_kind'), '(CFixedPoint)6' )", row)
         self.assertIn('text = "te_pa_k_l_cost"', row)

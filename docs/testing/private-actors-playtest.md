@@ -34,10 +34,12 @@ the scales and the row's figures (items 173 to 175) and two fixes from the smoke
 goals as concepts items 206 to 208. The owner's additions of 2026-11-29 add the four sources of Standing (items 209 to
 212, and the `wage_share` self-check), a pledge kept while the rule is off (item 213) and the firm's page's
 Standing breakdown (item 214), the roster's two views (item 215), the goal's chance, the refusals' cost and Reach's
-readings (items 216 to 220). The concessions track adds the legal bases, privilege and the host's Concession
-Privileges, frontier trade, the draw of investment, the petition for investment rights and Corporate Concessions
-(items 250 to 264, and the `rights_treaty`, `cn_privilege_cost`, `concession_draw` and `cc_names_firm` self-checks);
-the review's fixes to it add items 265 to 271.
+readings (items 216 to 220), Grievance's fade (item 221), trade policies as laws a firm asks for and the draw among
+equally favored laws (items 222 and 223), the cartel suit's odds and the pressure on the court (items 224 to 231), the system's terms as
+concepts (item 232), and what the two reviews of the branch changed (items 233 to 240). The concessions track adds the
+legal bases, privilege and the host's Concession Privileges, frontier trade, the draw of investment, the petition for
+investment rights and Corporate Concessions (items 250 to 264, and the `rights_treaty`, `cn_privilege_cost`,
+`concession_draw` and `cc_names_firm` self-checks); the review's fixes to it add items 265 to 271.
 
 ## Self-checks
 
@@ -1118,6 +1120,74 @@ good (−10 to +5).
     within two years. Under Free Trade a firm whose output the market imports asks for Protectionism. No firm asks
     for Isolationism, the Canton System or Sakoku. While Mercantilism is enacted from Protectionism, exporters back
     the side for it; enacted from Free Trade, against it.
+223. **Equally favored laws are drawn.** On a save a year or more after this build, the roster's reasons show A
+    Friendly Law's firms naming laws of several groups (labor associations, antitrust, economic
+    system, children's rights, labor rights, trade), not the same two or three. A firm names the same law in its
+    reason, its petition and its hover for the whole year between its turns, and a petition under way keeps its
+    law after the firm's next turn.
+
+### Second pass: the cartel suit's odds and pressing the court (the owner, 2026-11-29)
+
+224. **The suit's odds before.** Under an antitrust law that forbids it, hover Bring Suit on a known cartel at Judicial
+    Independence 50 (say strength 76, Connections 26): "Our chance as things stand: 59%", with Base 50, the case's
+    strength +13, the firm's influence −4, our pressure +0 and "up to +20 more", then the line on Judicial
+    Independence at 50%. Say whether the whole hover reads too long.
+225. **The case's card.** After suing, the cartel's card shows "Our Chance in Court: 59%" and three buttons, No
+    Pressure grayed. Click Pressure on the day you sue: it grays, and Pressure on the Courts appears among the
+    country's modifiers at 100 authority. A month on, "Our pressure so far" reads about +1 and the up-to line has
+    shrunk. Clicked a day later instead, it reads +0 after the first month and counts from the next. Heavy Pressure
+    is grayed, with the free-authority line, while authority is short.
+226. **Pressure counts by the months kept, each at its lowest level.** Switch Heavy Pressure on during the eleventh
+    month and hold it: the chance rises by about a twelfth of the level's full figure. Switched on during the last
+    month, it adds nothing. Set Heavy Pressure the day before a monthly pulse and No Pressure the day after, for three
+    months: "Our pressure so far" stays at +0.
+227. **The verdict.** At the verdict the modifier goes, the buttons go, and the ledger's chance is the card's last
+    figure (less a regulator captured in secret, which the card never counted).
+228. **No "−0".** Bring Suit against a firm at Standing 31 to 33: the hover says the move costs no approval, and no
+    "−0 Interest Group Approval" line appears. Then watch the group's approval panel over the five years: as State
+    Action Against Its Firm decays below half a point, note whether the panel prints "−0" again.
+229. **The rule off, and the cartel lost mid-case.** Switch the rule off mid-case with Pressure on: the modifier goes;
+    switch it on: it is back within a month, the months to the verdict are what they were when the rule went off, and
+    the tally carries on. Grant the cartel a charter mid-case with Heavy Pressure on: within a month the cost is gone.
+230. **A suit petition's Grant.** Its hover gives the chance as a number with the same terms.
+231. **An AI government presses.** In an observer or probe run, an AI government with a suit running carries Pressure
+    on the Courts at a level its free authority affords, and drops it when in deficit.
+232. **The terms as concepts.** Hover each term where a label names it: Funds, Connections and Standing (the expanded
+    row's three cells and the page's three meters), Market Power (the overview box, the expanded row, the page's
+    heading and Hold and Reach under it), Boldness (the expanded row and the page's heading), Grievance (its line under
+    the goals and Boldness's term), a holding card's Strength, Ceiling, Next Point and Upkeep, the posture line, the
+    petition box's heading, the Abroad rows' strength and Trouble, the concession card, and the state card's Strength
+    and Trouble. Each shows its concept, its figures read live (a ceiling of 40, Grievance's fade of 5%, a Restrained
+    firm's point every 5 years). The hovers around them now give only the firm's figures: the currencies' "N of 100",
+    Market Power's parts, Boldness's total and ladder, what Grievance adds to Boldness, each ceiling's own terms. Note,
+    as in item 206, what the game shows where the link sits in a textbox with a hover of its own (the posture line,
+    the petition box's heading, Grievance's line, the Abroad rows, a card's Strength and Ceiling, the concession
+    card's lines): the word's concept, the hover, or both. And check the three that sit inside a hover (the compact
+    bars, the chips, the view buttons): locking the tooltip should let the link open its concept.
+
+### Second pass: what the reviews of 2026-11-29 changed
+
+233. **Mercantilism only from a closed policy.** Under Protectionism no firm asks for Mercantilism; exporters ask for
+    Free Trade. Under Isolationism or one of its variants, Mercantilism can be asked for.
+234. **An AI stands aside from a law it would not enact.** An AI country's ledger shows a petition "left unanswered (a
+    law its government would not enact now)": Child Labor Allowed without a Market Liberal ruler, say, or the Guild
+    System after Corporatism.
+235. **Forced market opening.** In a country that lost an Open Market war, no firm names a trade policy for five
+    years, and Take it up on one already under way says it is no longer a law the country could move to.
+236. **No petition for a law liked no more than the one being enacted.** While a law is being enacted, no firm
+    petitions for another it favors exactly as much.
+237. **An update keeps petitions and pledges.** Load a save from before 2026-11-29: after the first month, petitions
+    and pledges under way are still there, and the reasons and ledger lines still name their laws, not "a law".
+238. **Several rises while paused.** With 250 free authority, pause and set Heavy Pressure on one suit: another
+    suit's Pressure and Heavy Pressure gray, and the line reads 50 free, counting today's changes. Note whether the
+    Authority figure in the top bar changed before unpausing (it answers whether the engine counts a cost the same
+    day).
+239. **An AI's pressure.** An AI government at Judicial Independence 99 or more carries no Pressure on the Courts. One
+    with two pressed suits carries one copy of the modifier, whose figure is their sum, in the month one of them
+    reaches its verdict too.
+240. **The rule back on resumes the state's actions.** Switch the rule off with a suit running, an inquiry under way
+    and a firm barred from re-forming its cartel; wait a year; switch it on: each has as many months left as when
+    the rule went off.
 
 ### Second pass: concessions (the Concessions track, Tasks C1 to C7)
 

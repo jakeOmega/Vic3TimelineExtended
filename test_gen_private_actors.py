@@ -4,6 +4,8 @@ synthetic type end to end, and the script audits over the generated files.
 Run: .venv/bin/python test_gen_private_actors.py
 """
 
+import collections
+import json
 import re
 import shutil
 import sys
@@ -40,6 +42,34 @@ def state():
 
 def read(rel: Path) -> str:
     return (ROOT / rel).read_text(encoding="utf-8-sig")
+
+
+def plain(value):
+    """A parsed value with tuples as lists, as the vanilla snapshot's JSON holds them."""
+    return json.loads(json.dumps(value))
+
+
+def parsed_trigger(text: str):
+    """A trigger written as script, parsed and normalized as the merged data's blocks are."""
+    from paradox_file_parser import ParadoxFileParser
+
+    parser = ParadoxFileParser()
+    parsed = parser._normalize_fully(parser.parse_object(parser.tokenize("{ x = { " + text + " } }"))[0])
+    return plain(gen._unwrap(parsed["x"]))
+
+
+class mock_compatible:
+    """private_actors_config.COMPATIBLE_VERSIONS replaced for a block."""
+
+    def __init__(self, entries):
+        self.entries = entries
+
+    def __enter__(self):
+        self.saved = cfg.COMPATIBLE_VERSIONS
+        cfg.COMPATIBLE_VERSIONS = self.entries
+
+    def __exit__(self, *exc):
+        cfg.COMPATIBLE_VERSIONS = self.saved
 
 
 def block(text: str, name: str) -> str:
@@ -195,6 +225,61 @@ class LawTableTest(unittest.TestCase):
     def test_can_enact_is_mirrored(self):
         gated = {law for rows in cfg.LAW_TABLE.values() for law in rows if self.data.law_has_can_enact(law)}
         self.assertEqual(gated, set(cfg.CAN_ENACT_MIRROR))
+
+    def test_a_groups_gate_is_read_from_the_data_into_each_open_reading(self):
+        """A reviewer's finding, 2026-11-29: lawgroup_trade_policy has change_allowed_trigger = { NOT = {
+        has_modifier = forced_market_opening } }, five years after a lost Open Market war, the first covered group
+        with a gate of its own; the open-law readings mirrored each law's can_enact but not its group's gate. The
+        generator now writes any group's gate from the merged data (Data.group_gate, written back by _script) into
+        each of its laws' te_pa_gen_law_open_<law>; it round-trips to the data's block, and the trade candidates carry
+        the forced market opening's."""
+        triggers = read(gen.TRIGGERS_OUT)
+        gated = set()
+        for law in gen.law_catalog(self.data):
+            gate = self.data.group_gate(law.group)
+            body = block(triggers, f"te_pa_gen_law_open_{law.key}")
+            with self.subTest(law=law.key):
+                if gate is None:
+                    self.assertEqual(law.gate, "")
+                    continue
+                gated.add(law.group)
+                self.assertEqual(parsed_trigger(law.gate), plain(gate))
+                self.assertIn(f"\n\t{law.gate}\n", body)
+        self.assertIn(cfg.TRADE_POLICY_GROUP, gated)
+        for key in (k for k, p in cfg.TRADE_POLICIES.items() if p.candidate):
+            self.assertIn("\n\tNOT = { has_modifier = forced_market_opening }\n",
+                          block(triggers, f"te_pa_gen_law_open_{key}"))
+        # the writer keeps every shape the catalog's triggers use (repeated keys, nested blocks, comparisons)
+        for key in cfg.AI_WILL_DO_MIRROR:
+            body = gen._unwrap(gen._body(self.data.laws, key)["ai_will_do"])
+            self.assertEqual(parsed_trigger(gen._script(body)), plain(body), key)
+
+    def test_ai_will_do_is_mirrored_as_written(self):
+        """An AI country enacts no law whose ai_will_do is false, so an AI government's answer reads each catalog
+        law's (a reviewer's finding for Mercantilism, the coordinator's call for every law, 2026-11-29). Each mirror
+        parses to the law's ai_will_do in the merged data, so a vanilla patch that changes, adds or drops one fails
+        here until private_actors_config.AI_WILL_DO_MIRROR is brought level."""
+        catalog = [law.key for law in gen.law_catalog(self.data)]
+        willing = {key for key in catalog if "ai_will_do" in gen._body(self.data.laws, key)}
+        self.assertEqual(willing, set(cfg.AI_WILL_DO_MIRROR))
+        self.assertIn("law_mercantilism", willing)
+        for key in sorted(willing):
+            with self.subTest(law=key):
+                self.assertEqual(parsed_trigger(cfg.AI_WILL_DO_MIRROR[key]),
+                                 plain(gen._unwrap(gen._body(self.data.laws, key)["ai_will_do"])))
+        # each is a gate (a trigger), not a weight: a weight would be a script value's steps
+        for key in willing:
+            body = gen._unwrap(gen._body(self.data.laws, key)["ai_will_do"])
+            self.assertFalse({"value", "factor", "add", "multiply"} & set(body), key)
+        # the generated triggers, and the dispatch an AI government's answer reads, name every one by its number
+        triggers = read(gen.TRIGGERS_OUT)
+        rules_out = block(triggers, "te_pa_gen_law_n_ai_rules_out")
+        by_key = {law.key: law.index for law in gen.law_catalog(self.data)}
+        for key, mirror in cfg.AI_WILL_DO_MIRROR.items():
+            with self.subTest(generated=key):
+                self.assertEqual(block(triggers, f"te_pa_gen_law_ai_will_{key}").strip(), mirror)
+                self.assertIn(f"AND = {{ var:$VAR$ ?= {by_key[key]} te_pa_gen_law_ai_will_{key} = no }}", rules_out)
+        self.assertEqual(len(re.findall(r"var:\$VAR\$ \?= \d+", rules_out)), len(cfg.AI_WILL_DO_MIRROR))
 
     def test_collectivization_groups_match_the_laws(self):
         sets = gen.law_sets(self.data)
@@ -532,6 +617,44 @@ class VersionTest(unittest.TestCase):
             with self.subTest(changed=field):
                 self.assertNotEqual(dataclasses.replace(plan, **{field: value}).version(), base)
 
+    def test_each_compatible_version_is_a_strict_prefix_of_the_numbering(self):
+        """An update that only appends laws must not lapse a save's petitions and pledges (a reviewer's finding,
+        2026-11-29: 77877 to 44548 when laws 54 to 56 were appended dropped them all, against the owner's word that a
+        pledge is kept even while the rule is off). A listed version, with the count of laws it numbered, is one the
+        present lists hash to with the laws cut to that count: every other list the version covers (company types,
+        goods, sector and researchable technologies, building types, interest groups) unchanged, the laws appended."""
+        import dataclasses
+
+        plan = gen.build_plan(state())
+        self.assertEqual(cfg.COMPATIBLE_VERSIONS, {77877: 53})
+        self.assertEqual([law.key for law in plan.laws[53:]], ["law_free_trade", "law_protectionism", "law_mercantilism"])
+        for version, count in cfg.COMPATIBLE_VERSIONS.items():
+            with self.subTest(version=version):
+                self.assertTrue(0 < count < len(plan.laws))
+                self.assertNotEqual(version, plan.version())
+                self.assertEqual(dataclasses.replace(plan, laws=plan.laws[:count]).version(), version)
+        self.assertEqual(plan.compatible_versions(), [77877])
+        # the generator writes no entry that is not (a wrong count, an unknown version, the present one, or another
+        # list changed under it), so a save stamped with one gets the full treatment
+        bad = {
+            "a wrong count": {77877: 52},
+            "an unknown version": {12345: 53},
+            "the present version": {plan.version(): len(plan.laws)},
+        }
+        for why, entries in bad.items():
+            with self.subTest(left_out=why), mock_compatible(entries):
+                self.assertEqual(plan.compatible_versions(), [])
+                self.assertIn("var:$VAR$ ?= 0", gen.render_version_trigger(plan))
+        moved = dataclasses.replace(plan, goods=["aaa_new_good", *plan.goods])
+        self.assertEqual(moved.compatible_versions(), [])
+
+    def test_the_generated_check_names_exactly_the_compatible_versions(self):
+        trigger = block(read(gen.TRIGGERS_OUT), "te_pa_gen_ver_compatible")
+        listed = [int(v) for v in re.findall(r"var:\$VAR\$ \?= (\d+)", trigger)]
+        self.assertEqual(listed, sorted(cfg.COMPATIBLE_VERSIONS))
+        self.assertNotIn(gen.build_plan(state()).version(), listed)
+        self.assertNotRegex(trigger, r"[<>]", "an exact match: any other stored version is not compatible")
+
 
 class TariffTest(unittest.TestCase):
     """Task 5b: every good a sector reads has its import tariff reading, the slot readings carry it, and the
@@ -650,16 +773,23 @@ class TradePolicyTest(unittest.TestCase):
         self.assertIn("max = 2", body)
         return value
 
-    def best(self, place, protection):
-        """The pick among the candidates: the highest stance above 0, the first of equals (te_pa_gen_law_pick_open)."""
-        top, top_s = None, 0
-        for law in self.plan.laws:
-            if law.group != cfg.TRADE_POLICY_GROUP or cfg.TRADE_POLICIES[law.key].protection == place:
-                continue
-            s = self.stance(law.key, place, protection)
-            if s > top_s:
-                top, top_s = law.key, s
-        return top, top_s
+    def opens_under(self, law, in_force):
+        """Whether the generated open-law trigger lets `law` open with the policy `in_force` (its OR of policies in
+        force, where it has one; the law itself in force never opens)."""
+        body = block(self.triggers, f"te_pa_gen_law_open_{law}")
+        if law == in_force:
+            return False
+        held = re.search(r"\n\tOR = \{((?: has_law = law_type:\w+)+) \}\n", body)
+        return held is None or in_force in re.findall(r"law_type:(\w+)", held.group(1))
+
+    def best(self, place, protection, in_force=None):
+        """The candidates the pick draws among: those open (te_pa_gen_law_open_<law>) at the highest stance above 0
+        (te_pa_gen_law_pick_open). `in_force` the policy at `place`, by default the first listed there."""
+        in_force = in_force or next(k for k, p in cfg.TRADE_POLICIES.items() if p.protection == place)
+        stances = {law.key: self.stance(law.key, place, protection) for law in self.plan.laws
+                   if law.group == cfg.TRADE_POLICY_GROUP and self.opens_under(law.key, in_force)}
+        top = max([0, *stances.values()])
+        return ({k for k, s in stances.items() if s == top} if top > 0 else set()), top
 
     def test_an_exporter_asks_for_a_freer_policy_and_an_import_competing_firm_a_more_protective_one(self):
         place = {k: p.protection for k, p in cfg.TRADE_POLICIES.items()}
@@ -668,13 +798,18 @@ class TradePolicyTest(unittest.TestCase):
             for protection in (-2, -1, 1, 2):
                 self.assertEqual(self.stance(key, place[key], protection), 0)
         exporter, domestic = -1, 1  # an exported output; an output the market imports
-        self.assertEqual(self.best(place["law_protectionism"], exporter), ("law_free_trade", 1))
-        self.assertEqual(self.best(place["law_mercantilism"], exporter), ("law_free_trade", 1))
-        self.assertEqual(self.best(place["law_isolationism"], exporter), ("law_free_trade", 1))
-        self.assertEqual(self.best(place["law_free_trade"], domestic), ("law_protectionism", 1))
-        self.assertEqual(self.best(place["law_mercantilism"], domestic), ("law_protectionism", 1))
-        self.assertEqual(self.best(place["law_free_trade"], exporter), (None, 0))
-        self.assertEqual(self.best(place["law_protectionism"], domestic), (None, 0))
+        # an exporter: a freer policy; a firm whose output the market imports: a more protective one. Mercantilism is
+        # open only from a closed policy (vanilla's AI enacts it from neither open one), so from an open policy each
+        # firm has one trade policy to ask for, and from a closed one an exporter draws among the three.
+        self.assertEqual(self.best(place["law_protectionism"], exporter), ({"law_free_trade"}, 1))
+        self.assertEqual(self.best(place["law_mercantilism"], exporter), ({"law_free_trade"}, 1))
+        for closed in ("law_isolationism", "law_canton_system", "law_sakoku"):
+            self.assertEqual(self.best(place[closed], exporter, closed), (set(self.candidates), 1), closed)
+            self.assertEqual(self.best(place[closed], domestic, closed), (set(), 0), closed)
+        self.assertEqual(self.best(place["law_free_trade"], domestic), ({"law_protectionism"}, 1))
+        self.assertEqual(self.best(place["law_mercantilism"], domestic), ({"law_protectionism"}, 1))
+        self.assertEqual(self.best(place["law_free_trade"], exporter), (set(), 0))
+        self.assertEqual(self.best(place["law_protectionism"], domestic), (set(), 0))
         self.assertEqual(self.stance("law_mercantilism", place["law_protectionism"], exporter), 1)
         self.assertEqual(self.stance("law_mercantilism", place["law_free_trade"], exporter), -1)
         # the policy in force, read by its place
@@ -683,6 +818,26 @@ class TradePolicyTest(unittest.TestCase):
             self.assertIn(f"has_law = law_type:{key} }} value = {policy.protection} }}", trade_pos)
         # the stance reads this turn's readings, not last turn's te_pa_trade
         self.assertIn("te_pa_trade_stance_value = {", read(Path("common/script_values/te_pa_goals_values.txt")))
+
+    def test_mercantilism_opens_only_from_a_closed_policy(self):
+        """A reviewer's finding and the coordinator's call, 2026-11-29: vanilla's law_mercantilism has
+        ai_will_do = { NOR = { has_law_or_variant = law_type:law_protectionism  has_law_or_variant =
+        law_type:law_free_trade } }, so an AI government that took up a petition for it from an open policy broke the
+        pledge every time; for every country it is a candidate only from a closed policy."""
+        closed = [k for k, p in cfg.TRADE_POLICIES.items() if not p.candidate]
+        self.assertEqual(sorted(closed), ["law_canton_system", "law_isolationism", "law_sakoku"])
+        self.assertTrue(cfg.TRADE_POLICIES["law_mercantilism"].only_from_closed)
+        self.assertEqual([k for k, p in cfg.TRADE_POLICIES.items() if p.only_from_closed], ["law_mercantilism"])
+        opened = block(self.triggers, "te_pa_gen_law_open_law_mercantilism")
+        self.assertIn("\tOR = {" + "".join(f" has_law = law_type:{k}" for k in closed) + " }\n", opened)
+        for key in ("law_free_trade", "law_protectionism"):
+            self.assertNotIn("has_law = law_type:law_isolationism", block(self.triggers, f"te_pa_gen_law_open_{key}"))
+        for in_force in cfg.TRADE_POLICIES:
+            self.assertEqual(self.opens_under("law_mercantilism", in_force), in_force in closed, in_force)
+        # vanilla's AI rule it follows, read from the merged data
+        self.assertEqual(plain(gen._unwrap(gen._body(self.data.laws, "law_mercantilism")["ai_will_do"])),
+                         parsed_trigger("NOR = { has_law_or_variant = law_type:law_protectionism "
+                                        "has_law_or_variant = law_type:law_free_trade }"))
 
     def test_they_join_the_picks_but_the_in_force_one(self):
         pick = block(self.effects, "te_pa_gen_law_pick")
@@ -735,6 +890,95 @@ class TradePolicyTest(unittest.TestCase):
         self.assertEqual(sorted(re.findall(r"law_type:(\w+)", closed)),
                          sorted(k for k, p in cfg.TRADE_POLICIES.items() if not p.candidate))
         self.assertNotIn("te_pa_trade_enacting_protective", read(Path("common/scripted_triggers/te_pa_core_triggers.txt")))
+
+
+class LawDrawTest(unittest.TestCase):
+    """Among the laws a firm could move to that share its best stance, the one it names is a fair draw (the owner's
+    "sufficiently dynamic" law goal and "a bit of randomness", 2026-11-29): a reservoir draw as te_pa_gen_law_pick
+    walks the laws, the n-th tied law taking the pick with a chance of 1 in n, once a turn. The stance, and so the
+    goal's pressure, is the same whichever law carries it."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.effects = read(gen.EFFECTS_OUT)
+        cls.values = read(gen.VALUES_OUT)
+        cls.helper = block(cls.effects, "te_pa_gen_law_pick_open")
+        cls.pick = block(cls.effects, "te_pa_gen_law_pick")
+        cls.plan = gen.build_plan(state())
+
+    def test_the_helper_keeps_a_higher_stance_and_draws_among_equal_ones(self):
+        higher, _, tie = self.helper.partition("else_if = {")
+        self.assertIn("te_pa_gen_stance_$LAW$ > var:te_pa_g_law_best", higher)
+        self.assertIn("set_variable = { name = te_pa_g_law_best value = te_pa_gen_stance_$LAW$ }", higher)
+        self.assertIn("set_variable = { name = te_pa_g_law_best_ties value = 1 }", higher)
+        self.assertNotIn("random", higher)
+        self.assertIn("var:te_pa_g_law_best > 0", tie)
+        self.assertIn("te_pa_gen_stance_$LAW$ >= var:te_pa_g_law_best", tie)
+        self.assertIn("owner = { te_pa_gen_law_open_$LAW$ = yes }", tie)
+        self.assertLess(tie.index("change_variable = { name = te_pa_g_law_best_ties add = 1 }"),
+                        tie.index("chance = te_pa_gen_law_tie_chance"))
+        self.assertIn("set_variable = { name = te_pa_g_law_best_law value = $N$ }", tie)
+        # a tie never moves the stance kept, so the pressure (te_pa_v_law_best x te_pa_p_law_open_per) is unchanged
+        self.assertNotIn("name = te_pa_g_law_best value", tie)
+        chance = [line.strip() for line in block(self.values, "te_pa_gen_law_tie_chance").strip().splitlines()]
+        self.assertEqual(chance, ["value = 100", "if = {",
+                                  "limit = { has_variable = te_pa_g_law_best_ties var:te_pa_g_law_best_ties > 1 }",
+                                  "divide = var:te_pa_g_law_best_ties", "}"])
+
+    @staticmethod
+    def walk(stances, rng):
+        """The generated pick over stances (a law's index -> its stance, every law open), rolled with rng."""
+        best, best_law, ties = 0, 0, 0
+        for n, s in stances:
+            if s > best:
+                best, best_law, ties = s, n, 1
+            elif best > 0 and s >= best:
+                ties += 1
+                if rng.random() * 100 < 100 / ties:
+                    best_law = n
+        return best, best_law
+
+    def test_each_tied_law_can_be_named_and_a_higher_one_always_is(self):
+        import random
+        rng = random.Random(11)
+        named = collections.Counter(self.walk([(3, 2), (20, 1), (54, 2)], rng)[1] for _ in range(4000))
+        self.assertEqual(set(named), {3, 54}, "both laws at the best stance are named, the lower one never")
+        self.assertAlmostEqual(named[3] / 4000, 0.5, delta=0.04)
+        for _ in range(200):
+            self.assertEqual(self.walk([(3, 1), (20, 2), (54, 1)], rng), (2, 20))
+        # nothing at a stance of 0 is a favor to draw among
+        self.assertEqual(self.walk([(3, 0), (20, 0)], rng), (0, 0))
+
+    def test_the_reservoirs_chances_are_one_in_the_count(self):
+        from fractions import Fraction
+        most = len([law for law in self.plan.laws if law.row.terms])
+        for n in range(1, most + 1):
+            with self.subTest(ties=n):
+                chance = [Fraction(100, k) / 100 for k in range(1, n + 1)]  # te_pa_gen_law_tie_chance at each count
+                for k in range(1, n + 1):
+                    kept = chance[k - 1]
+                    for j in range(k + 1, n + 1):
+                        kept *= 1 - chance[j - 1]
+                    self.assertEqual(kept, Fraction(1, n))
+
+    def test_the_draw_is_in_one_place_once_a_turn(self):
+        self.assertEqual(self.helper.count("random = {"), 1)
+        self.assertNotIn("random", self.pick)
+        lines = [line.strip() for line in self.pick.strip().splitlines()]
+        self.assertIn("set_variable = { name = te_pa_g_law_best_ties value = 0 }", lines[:8])
+        opens = [i for i, line in enumerate(lines) if line.startswith("te_pa_gen_law_pick_open = ")]
+        self.assertEqual(lines[opens[-1] + 1], "remove_variable = te_pa_g_law_best_ties")
+        # te_pa_gen_law_pick runs at the turn, and again only when the generator's version changes (te_pa_gen_ver_firm)
+        callers = []
+        for path in sorted((ROOT / "common").rglob("te_pa_*.txt")):
+            if "_gen_" in path.name:
+                continue
+            text = path.read_text(encoding="utf-8-sig")
+            for m in re.finditer(r"^(\w+) = \{", text, re.M):
+                body = block(text, m.group(1))
+                if re.search(r"\bte_pa_gen_law_pick = yes", body):
+                    callers.append(m.group(1))
+        self.assertEqual(sorted(callers), ["te_pa_gen_ver_firm", "te_pa_turn"])
 
 
 SYNTHETIC = {

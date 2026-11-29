@@ -1487,7 +1487,7 @@ types te_state_panel_widget_types
 					tooltip = "te_pa_k_trouble_tt"
 				}
 				blockoverride "kv_label" {
-					text = "te_pa_k_l_trouble"
+					text = "te_pa_link_trouble"
 				}
 				blockoverride "kv_value" {
 					raw_text = "[ScriptContainer.GetVariableValue('te_pa_k_trouble')|0]"

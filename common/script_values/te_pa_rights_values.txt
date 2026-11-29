@@ -101,14 +101,14 @@ te_pa_ai_lean_rights = {
 	add = te_pa_ai_rp_ig
 }
 
-# The reason on the ledger (te_pa_moves_values.txt's codes): 17 the state's rank against the host, 18 a power bloc
-# shared with it, 19 relations with it, 20 the executive's interest group in government. The term that pointed the
+# The reason on the ledger (te_pa_moves_values.txt's codes): 18 the state's rank against the host, 19 a power bloc
+# shared with it, 20 relations with it, 21 the executive's interest group in government. The term that pointed the
 # answer the way it went: toward Grant (a lean of 0 or more) the largest term, away from it the most negative (only rank
 # and relations can be). The rank's term is never 0, so the reason is never a term that said nothing. A lean of 0
 # leaves the posture's default, whose reason is the posture's (te_pa_move_ai_why), so this is read only when the lean
 # moved the answer.
 te_pa_ai_why_rights = {
-	value = 20
+	value = 21
 	if = {
 		limit = {
 			te_pa_ai_lean_rights >= 0
@@ -116,7 +116,7 @@ te_pa_ai_why_rights = {
 			te_pa_ai_rp_rank >= te_pa_ai_rp_rel
 			te_pa_ai_rp_rank >= te_pa_ai_rp_ig
 		}
-		value = 17
+		value = 18
 	}
 	else_if = {
 		limit = {
@@ -124,25 +124,25 @@ te_pa_ai_why_rights = {
 			te_pa_ai_rp_bloc >= te_pa_ai_rp_rel
 			te_pa_ai_rp_bloc >= te_pa_ai_rp_ig
 		}
-		value = 18
+		value = 19
 	}
 	else_if = {
 		limit = {
 			te_pa_ai_lean_rights >= 0
 			te_pa_ai_rp_rel >= te_pa_ai_rp_ig
 		}
-		value = 19
+		value = 20
 	}
 	else_if = {
 		limit = {
 			te_pa_ai_lean_rights < 0
 			te_pa_ai_rp_rank <= te_pa_ai_rp_rel
 		}
-		value = 17
+		value = 18
 	}
 	else_if = {
 		limit = { te_pa_ai_lean_rights < 0 }
-		value = 19
+		value = 20
 	}
 }
 
@@ -151,7 +151,7 @@ te_pa_ai_why_rights = {
 # already (kept at once: te_pa_cn_basis_any), or it can make the investment rights treaty itself (te_pa_rp_treaty_ok:
 # an AI host, not closed to it, not at war with it, and the engine's can_create_treaty). Otherwise (a player's host,
 # who negotiates its own treaties; a host closed to it; a war between them; a treaty the engine would refuse) the Grant
-# the weights say is Stand aside, for reason 21 (te_pa_move_why: no treaty it could sign there now), and the firm waits
+# the weights say is Stand aside, for reason 22 (te_pa_move_why: no treaty it could sign there now), and the firm waits
 # its five years rather than hold a pledge that breaks. A state no longer a foreign country's (te_pa_rp_host_ok no)
 # makes any Grant moot, so it withholds nothing. Reads the scopes te_pa_rights_ai_scopes saved just before
 # (te_pa_move_ai_stage), in te_pa_move_ai_answer alone.
@@ -163,7 +163,7 @@ te_pa_ai_withhold_rights = {
 			NOT = { scope:te_pa_rp_st = { te_pa_cn_basis_any = yes } }
 			te_pa_rp_treaty_ok = no
 		}
-		value = 21
+		value = 22
 	}
 }
 

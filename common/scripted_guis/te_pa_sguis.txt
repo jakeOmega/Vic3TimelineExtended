@@ -162,6 +162,11 @@ te_pa_press_on_sgui = {
 			text = te_pa_press_on_does_tt
 			te_pa_cmd_press = { LEVEL = 1 }
 		}
+		# Said, not grayed: a player may press for reasons of their own (te_pa_suit_press_worth).
+		if = {
+			limit = { te_pa_press_full_1 < te_pa_suit_press_worth }
+			custom_tooltip = te_pa_press_buys_nothing_tt
+		}
 	}
 }
 
@@ -178,6 +183,11 @@ te_pa_press_heavy_sgui = {
 		custom_tooltip = {
 			text = te_pa_press_heavy_does_tt
 			te_pa_cmd_press = { LEVEL = 2 }
+		}
+		# Said, not grayed: a player may press for reasons of their own (te_pa_suit_press_worth).
+		if = {
+			limit = { te_pa_press_full_2 < te_pa_suit_press_worth }
+			custom_tooltip = te_pa_press_buys_nothing_tt
 		}
 	}
 }

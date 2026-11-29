@@ -152,7 +152,7 @@ te_pa_ai_withhold_suit = 0
 te_pa_ai_withhold_relief = 0
 te_pa_ai_withhold_protection = 0
 
-# Why an answer was given (te_pa_move_why, onto the ledger entry as te_pa_l_why; te_pa_move_why_text names it):
+# Why an answer was given (te_pa_move_why, onto the ledger entry as te_pa_l_why; te_pa_ledger_why names it):
 #   0 the player's own answer (nothing more is said)    1 the posture's default
 #   2 the price the cartel holds up                     3 the government's stance on the antitrust laws
 #   4 the Standing of the firm a suit would be brought against
@@ -168,10 +168,12 @@ te_pa_ai_withhold_protection = 0
 #   16 moot: granted, but what it asked for no longer stood (a charter's cartel ended or banned, a suit's cartel no
 #      longer suable, a state for rights no longer a foreign country's), so nothing changed; its line is
 #      te_pa_ledger_move's te_pa_ledger_move_31_moot
-#   17 the state's rank against the host (the Concessions track's C5, rights)
-#   18 a power bloc shared with the host (C5)
-#   19 its relations with the host (C5)
-#   20 the firm's executive's interest group in government (C5)
-#   21 no investment rights treaty it could sign with the host now, and no basis there: an AI government's Grant of
+#   17 a law the government's own rule for enacting it (its ai_will_do) rules out now, so an AI government stood
+#      aside (te_pa_ai_withhold_law)
+#   18 the state's rank against the host (the Concessions track's C5, rights)
+#   19 a power bloc shared with the host (C5)
+#   20 its relations with the host (C5)
+#   21 the firm's executive's interest group in government (C5)
+#   22 no investment rights treaty it could sign with the host now, and no basis there: an AI government's Grant of
 #      rights withheld (te_pa_ai_withhold_rights)
-# Later tasks add theirs from 22.
+# Later tasks add theirs from 23. No two reasons share a code (test_private_actors_moves.py's ReasonCodeTest).

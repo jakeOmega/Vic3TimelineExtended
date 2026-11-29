@@ -278,7 +278,8 @@ class TextTest(unittest.TestCase):
 
     def test_the_funds_texts_say_what_funds_are(self):
         loc = "".join(p.read_text(encoding="utf-8-sig") for p in (ROOT / "localization/english").glob("*.yml"))
-        for key in ("te_pa_how_currencies", "te_pa_row_funds_tt"):
+        # the hover on the firm's Funds gives its own figures; the term's concept says what Funds are
+        for key in ("te_pa_how_currencies", "concept_te_pa_funds_desc"):
             line = re.search(rf"^ {key}:\d* \"(.*)\"$", loc, re.M).group(1)
             self.assertIn("own money", line, key)
             self.assertIn("kept back", line, key)

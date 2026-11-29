@@ -1292,7 +1292,7 @@ types te_pa_widget_types
 						max_width = 114
 						align = left|nobaseline
 						using = te_pa_fontsize_row
-						text = "te_pa_aw_power"
+						text = "te_pa_link_power"
 					}
 					textbox = {
 						parentanchor = right|vcenter
@@ -1314,7 +1314,7 @@ types te_pa_widget_types
 						max_width = 76
 						align = left|nobaseline
 						using = te_pa_fontsize_row
-						text = "te_pa_aw_bold"
+						text = "te_pa_link_bold"
 					}
 					textbox = {
 						parentanchor = right|vcenter
@@ -1374,7 +1374,7 @@ types te_pa_widget_types
 					tooltip = "te_pa_row_bar_funds_tt"
 				}
 				blockoverride "cur_label" {
-					text = "te_pa_rx_l_funds"
+					text = "te_pa_link_funds"
 				}
 				blockoverride "cur_figure" {
 					text = "[SelectLocalization( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_funds'), '(CFixedPoint)999' ), 'te_pa_rx_funds', 'te_pa_rx_funds_small' )]"
@@ -1390,7 +1390,7 @@ types te_pa_widget_types
 					tooltip = "te_pa_row_bar_conn_tt"
 				}
 				blockoverride "cur_label" {
-					text = "te_pa_rx_l_conn"
+					text = "te_pa_link_conn"
 				}
 				blockoverride "cur_figure" {
 					text = "te_pa_rx_conn"
@@ -1406,7 +1406,7 @@ types te_pa_widget_types
 					tooltip = "te_pa_row_bar_stand_tt"
 				}
 				blockoverride "cur_label" {
-					text = "te_pa_rx_l_stand"
+					text = "te_pa_link_stand"
 				}
 				blockoverride "cur_figure" {
 					text = "[SelectLocalization( GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_page_stand_drifts'), '(CFixedPoint)0' ), 'te_pa_rx_stand_drift', 'te_pa_rx_stand' )]"
@@ -2688,7 +2688,7 @@ types te_pa_widget_types
 
 		te_pa_heading = {
 			blockoverride "heading_text" {
-				text = "te_pa_aw_power"
+				text = "te_pa_link_power"
 			}
 		}
 		te_pa_line = {
@@ -2827,7 +2827,7 @@ types te_pa_widget_types
 
 		te_pa_heading = {
 			blockoverride "heading_text" {
-				text = "te_pa_aw_bold"
+				text = "te_pa_link_bold"
 			}
 		}
 		te_pa_note = {
@@ -2889,7 +2889,7 @@ types te_pa_widget_types
 			te_pa_page_signed_row = {
 				tooltip = "te_pa_aw_bd_griev_tt"
 				blockoverride "bar_label" {
-					text = "te_pa_aw_l_bd_griev"
+					text = "te_pa_link_griev"
 				}
 				blockoverride "bar_left" {
 					value = "[FixedPointToFloat( Min_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_bd_griev'), '(CFixedPoint)0' ) )]"

@@ -1593,11 +1593,12 @@ te_pa_ledger_why = {
 		trigger = { var:te_pa_l_why ?= 15 }
 		localization_key = te_pa_why_15
 	}
-	# C5's petition for investment rights (te_pa_ai_why_rights)
+	# A law its government's ai_will_do rules out (te_pa_ai_withhold_law)
 	text = {
 		trigger = { var:te_pa_l_why ?= 17 }
 		localization_key = te_pa_why_17
 	}
+	# C5's petition for investment rights (te_pa_ai_why_rights 18 to 21, te_pa_ai_withhold_rights 22)
 	text = {
 		trigger = { var:te_pa_l_why ?= 18 }
 		localization_key = te_pa_why_18
@@ -1613,6 +1614,10 @@ te_pa_ledger_why = {
 	text = {
 		trigger = { var:te_pa_l_why ?= 21 }
 		localization_key = te_pa_why_21
+	}
+	text = {
+		trigger = { var:te_pa_l_why ?= 22 }
+		localization_key = te_pa_why_22
 	}
 	text = {
 		localization_key = te_pa_why_none

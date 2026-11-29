@@ -35,7 +35,8 @@ te_pa_gen_concession_pull = 2000
 # building types and interest groups this file numbers. A mod update that renumbers any of them changes it;
 # the firms, the countries and the states keep the one their numbers were written under (te_pa_g_ver,
 # te_pa_gen_ver, te_pa_st_gen_ver), and a stale one is re-derived or lapses (te_pa_gen_ver_check,
-# te_pa_gen_ver_state, te_pa_core_effects.txt).
+# te_pa_gen_ver_state, te_pa_core_effects.txt), but for one the present numbering strictly extends
+# (te_pa_gen_ver_compatible: private_actors_config.COMPATIBLE_VERSIONS), which is only re-stamped.
 te_pa_gen_version = 44548
 
 # Each good a sector reads: the home market's price over base, less 1, signed, built from both clamped
@@ -851,7 +852,11 @@ te_pa_gen_stance_law_protectionism = {
 # 56. law_mercantilism (lawgroup_trade_policy): Import tariff +50% and import advantage -25%, but export
 # tariff only +20% and export advantage +25%; its description: "an export-focused economy". It shields the
 # home market as much as Protectionism and favors its exporters, so it sits between Free Trade and
-# Protectionism.
+# Protectionism. A candidate only from a closed policy (a reviewer's finding and the coordinator's call,
+# 2026-11-29): vanilla's AI enacts it from neither open policy (its ai_will_do: NOR Protectionism, Free
+# Trade), so an AI government that took up a petition for it there broke the pledge every time; and from an
+# open policy it tied with the other open one at every move, so the draw made a firm's ask a coin toss between
+# two different policies.
 te_pa_gen_stance_law_mercantilism = {
 	value = 0
 	if = { limit = { owner = { te_pa_gen_trade_pos < 1 } } add = te_pa_trade_stance_value }
@@ -970,6 +975,18 @@ te_pa_gen_stance_in_force_worst = {
 	if = { limit = { owner = { has_law = law_type:law_unregulated_donations } } max = te_pa_gen_stance_law_unregulated_donations }
 	else_if = { limit = { owner = { has_law = law_type:law_donation_limits } } max = te_pa_gen_stance_law_donation_limits }
 	else_if = { limit = { owner = { has_law = law_type:law_publicly_funded_elections } } max = te_pa_gen_stance_law_publicly_funded_elections }
+}
+
+# Scope: a company, inside te_pa_gen_law_pick. The chance, in percent, that the law just found tied at the best
+# stance takes the best's place: one in the count of tied laws found so far (te_pa_g_law_best_ties, this one
+# counted), so the n-th replaces the pick 1 time in n and every tied law ends up named as often (a reservoir
+# draw). A named script value is the proven form for random's chance (covert_op_roll_chance).
+te_pa_gen_law_tie_chance = {
+	value = 100
+	if = {
+		limit = { has_variable = te_pa_g_law_best_ties var:te_pa_g_law_best_ties > 1 }
+		divide = var:te_pa_g_law_best_ties
+	}
 }
 
 # Scope: a company. The most positive of its stances on the covered laws the home country could move to
