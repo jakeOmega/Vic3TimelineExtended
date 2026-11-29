@@ -456,6 +456,16 @@ te_pa_party_side_value = {
 	}
 }
 
+# Party scope. The clout of its members that are in government: te_pa_cm_pick_gov's order, the government's side in
+# a campaign being the active party whose governing members hold most clout (te_fptp_values.txt's shape).
+te_pa_party_gov_clout = {
+	value = 0
+	every_member = {
+		limit = { is_in_government = yes }
+		add = ig_clout
+	}
+}
+
 # Party scope. Its momentum now (the momentum_from_pulse self-check's read).
 te_pa_party_momentum = { value = momentum }
 
