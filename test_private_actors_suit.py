@@ -139,7 +139,9 @@ class Engine:
             cls.VALUES = definitions("common/script_values")
             cls.TRIGGERS = definitions("common/scripted_triggers")
             cls.EFFECTS = definitions("common/scripted_effects")
-        self.overrides = values
+        # The cartel's law and the exemption are not modeled: lawful and shielded read no unless a test says so
+        # (by name here, or on a firm's own values).
+        self.overrides = {"te_pa_cartel_lawful": 0, "te_pa_cartel_immune": 0, **values}
         self.saved = {}
         self.modifiers = {}
 
@@ -318,7 +320,7 @@ def country(ji=None, authority=0.0, firms=()):
 
 def firm(cartel=76.0, conn=26.0, reg=0.0, reg_known=1, month=0, **vars):
     f = Scope("company", **vars)
-    f.vars.update(te_pa_cartel=cartel, te_pa_conn=conn)
+    f.vars.update(te_pa_cartel=cartel, te_pa_cartel_known=1, te_pa_conn=conn)
     if reg:
         f.vars.update(te_pa_reg=reg, te_pa_reg_known=reg_known)
     return f
@@ -490,6 +492,30 @@ class PressureTest(unittest.TestCase):
         for verdict in ("te_pa_labor_case_verdict = yes", "te_pa_pr_defy_verdict = yes", "te_pa_case_verdict = yes"):
             self.assertLess(tally, monthly.index(verdict))
         self.assertIn("te_pa_case_pressable = yes", monthly[:tally])
+
+    def test_a_case_with_nothing_to_rule_on_is_not_pressed(self):
+        """A cartel ended, made lawful or shielded by National Champion Exemption during the case leaves the verdict
+        nothing to rule on (te_pa_case_verdict, dismissed): the case is no longer pressed, so it costs nothing and
+        tallies nothing, since the cartel's card, which holds the buttons, may be gone with the cartel."""
+        for why, make in (("running", lambda f: None),
+                          ("cartel ended", lambda f: f.vars.update(te_pa_cartel=0)),
+                          ("made lawful", lambda f: f.values.update(te_pa_cartel_lawful=1)),
+                          ("shielded", lambda f: f.values.update(te_pa_cartel_immune=1))):
+            e = Engine()
+            f = firm(te_pa_case_end=10, te_pa_case_press=2)
+            make(f)
+            c = country(50, authority=500, firms=[f])
+            running = why == "running"
+            with self.subTest(why=why):
+                self.assertEqual(e.one("te_pa_case_pressable", "=", "yes", f), running)
+                self.assertEqual(e.ev("te_pa_press_total_value", c), 200.0 if running else 0.0)
+        pressable = no_comments(block(ACTIONS_TRIGGERS, "te_pa_case_pressable"))
+        for call in ("te_pa_holds_known_cartel = yes", "te_pa_cartel_lawful = no", "te_pa_cartel_immune = no"):
+            self.assertIn(call, pressable)
+        # the verdict's own test of the same three, so the two cannot drift apart
+        verdict = no_comments(block(ACTIONS_EFFECTS, "te_pa_case_verdict"))
+        for call in ("te_pa_holds_known_cartel = yes", "te_pa_cartel_lawful = no", "te_pa_cartel_immune = no"):
+            self.assertIn(call, verdict)
 
     def test_the_modifier_is_the_sum_over_running_suits_from_one_refresh_site(self):
         sites = []

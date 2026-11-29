@@ -29,11 +29,17 @@ te_pa_case_is_suit = {
 	NOT = { var:te_pa_case_defy ?= 1 }
 }
 
-# A cartel suit of the state's runs against the firm: what the pressure buttons press, the month's tally counts
-# (te_pa_case_press_tally) and the authority modifier charges for (te_pa_press_total_value).
+# A cartel suit of the state's runs against the firm, with something to rule on: what the pressure buttons press, the
+# month's tally counts (te_pa_case_press_tally) and the authority modifier charges for (te_pa_press_total_value). A
+# cartel that has ended, been made lawful or been shielded by National Champion Exemption since leaves the verdict
+# nothing to rule on (te_pa_case_verdict tests the same three), so the case stops costing and tallying at once: the
+# cartel's card, which holds the buttons, may be gone with the cartel.
 te_pa_case_pressable = {
 	has_variable = te_pa_case_end
 	te_pa_case_is_suit = yes
+	te_pa_holds_known_cartel = yes
+	te_pa_cartel_lawful = no
+	te_pa_cartel_immune = no
 }
 
 # The case's level of pressure is 0 (No Pressure, unset), 1 (Pressure) or 2 (Heavy Pressure).
