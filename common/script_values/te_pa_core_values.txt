@@ -235,6 +235,7 @@ te_pa_v_reach_adv = { value = 0 if = { limit = { has_variable = te_pa_reach_adv 
 te_pa_v_own_levels = { value = 0 if = { limit = { has_variable = te_pa_own_levels } value = var:te_pa_own_levels } }
 te_pa_v_mkt_levels = { value = 0 if = { limit = { has_variable = te_pa_mkt_levels } value = var:te_pa_mkt_levels } }
 te_pa_v_imp_share = { value = 0 if = { limit = { has_variable = te_pa_imp_share } value = var:te_pa_imp_share } }
+te_pa_v_reach_local = { value = 0 if = { limit = { has_variable = te_pa_reach_local } value = var:te_pa_reach_local } }
 
 # Company scope. Hold's first factor: its owned levels over its market's levels of its building types, at most 1 (the
 # ladder, its fallback, counts levels abroad and in extension types, so it can pass the market's).
@@ -285,11 +286,18 @@ te_pa_reach_adv_value = {
 	max = 1
 }
 
-# Company scope. Reach: the largest of its three parts (min = raises the value to each).
+# Company scope. Reach: the largest of its three parts (min = raises the value to each). A firm whose main output
+# cannot be traded (te_pa_reach_local 1: electricity, services, transportation, gold) has no world price to take, so
+# its Reach is 1 and its parts are not read (§ 6.2): its Power is its Hold, the natural monopoly Regulated Utilities
+# exists for.
 te_pa_reach_value = {
 	value = te_pa_v_reach_tariff
 	min = te_pa_v_reach_world
 	min = te_pa_v_reach_adv
+	if = {
+		limit = { te_pa_v_reach_local >= 1 }
+		value = 1
+	}
 	min = 0
 	max = 1
 }

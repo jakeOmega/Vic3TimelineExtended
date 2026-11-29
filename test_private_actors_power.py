@@ -8,9 +8,11 @@ What is pinned here:
   counts its owned levels there by exactly the type's building types (``num_building_assets_of_type``);
 - Market Power is Hold x Reach: Hold the owned levels over the market's (at most 1) times one minus the import share,
   Reach the largest of its three parts (the tariff, the world share, the trade advantage), each 0 to 1;
-- a firm whose headquarters is not found falls back on the levels ladder and its seat is not the headquarters' state,
-  and no divide in the power values can divide by zero (plan Review Focus 1);
-- a good nobody makes, trades or consumes reads 0 (or -1 for the advantage) with every read guarded (Review Focus 2);
+- the seat stays the levels pick (where the firm's works are), and the headquarters' state is recorded beside it;
+- a firm whose headquarters is not found falls back on the levels ladder and records no headquarters' state, and no
+  divide in the power values can divide by zero (plan Review Focus 1);
+- a firm whose main output cannot be traded has a Reach of 1; a tradeable good nobody makes or consumes reads 0 (or -1
+  for the advantage) with every read guarded (Review Focus 2);
 - every reader that stood for power over a market reads ``te_pa_v_power``, never ``te_pa_v_share``;
 - the yearly pulse writes the world's production cache and the world factor, and the first monthly pulse with the
   rule on fills both once;
@@ -47,13 +49,13 @@ SEAM = {
     "te_pa_reach_tariff": "te_pa_r_reach_tariff", "te_pa_reach_world": "te_pa_r_reach_world",
     "te_pa_reach_adv": "te_pa_r_reach_adv", "te_pa_own_levels": "te_pa_r_own_levels",
     "te_pa_mkt_levels": "te_pa_r_mkt_levels", "te_pa_imp_share": "te_pa_r_imp_share",
-    "te_pa_seat_hq": "te_pa_r_seat_hq",
+    "te_pa_seat_hq": "te_pa_r_seat_hq", "te_pa_reach_local": "te_pa_r_reach_local",
 }
 # The hand-written power values, whose every divide must floor its divisor.
 POWER_VALUES = ("te_pa_hold_own_ratio", "te_pa_hold_value", "te_pa_reach_tariff_value", "te_pa_reach_world_value",
                 "te_pa_reach_adv_value", "te_pa_reach_value", "te_pa_power_value")
 GENERATED_POWER_VALUES = ("te_pa_gen_own_levels", "te_pa_gen_mkt_levels", "te_pa_gen_world_share",
-                          "te_pa_gen_export_adv", "te_pa_gen_imp_share")
+                          "te_pa_gen_export_adv", "te_pa_gen_imp_share", "te_pa_gen_reach_local")
 
 
 def read(rel) -> str:
@@ -216,13 +218,30 @@ class HeadquartersTest(unittest.TestCase):
                 self.assertEqual(sorted(re.findall(r"country_has_building_type_levels\(bt:(\w+)\)", branch)),
                                  sorted(s.buildings))
 
-    def test_the_seat_prefers_the_headquarters_state(self):
+    def test_the_seat_stays_with_the_works_and_records_the_headquarters(self):
+        """§ 6.4 as changed while building: the seat is the first version's pick (the home state with most levels of
+        its types, kept while it stays in the country), and the headquarters' state is recorded beside it."""
         seat = block(read(CORE_EFFECTS), "te_pa_read_seat")
-        hq = seat.index("exists = scope:te_pa_hq")
+        first = seat.index("te_pa_seat_kept = no")
+        self.assertLess(first, seat.index("te_pa_gen_seat_pick = yes"))
+        self.assertIn("set_variable = { name = te_pa_seat value = scope:te_pa_seat_pick }", seat)
+        self.assertNotIn("te_pa_seat value = scope:te_pa_hq", seat)
+        # the seat is picked before the headquarters is read, and never from it
+        hq = seat.index("exists = scope:te_pa_hq }")
+        self.assertLess(seat.index("te_pa_gen_seat_pick = yes"), hq)
         self.assertIn("scope:te_pa_hq = {", seat[hq:])
-        self.assertIn("set_variable = { name = te_pa_seat_hq value = 1 }", seat)
+        self.assertIn("set_variable = { name = te_pa_hq_state value = scope:te_pa_hq_state_now }", seat)
+        self.assertIn("te_pa_drop = { VAR = te_pa_hq_state }", seat)
         self.assertIn("set_variable = { name = te_pa_seat_hq value = 0 }", seat)
-        self.assertLess(hq, seat.index("te_pa_gen_seat_pick = yes"), "the levels pick is the fallback")
+        one = seat.index("set_variable = { name = te_pa_seat_hq value = 1 }")
+        self.assertIn("var:te_pa_seat = scope:te_pa_hq_state_now", seat[seat.rfind("limit", 0, one):one])
+        # the last turn's headquarters state is where the lookup looks first
+        power = block(read(CORE_EFFECTS), "te_pa_read_power")
+        self.assertIn("var:te_pa_hq_state = { save_scope_as = te_pa_hq_seat }", power)
+        self.assertNotIn("var:te_pa_seat = { save_scope_as = te_pa_hq_seat }", power)
+        # the row carries the headquarters' state
+        sync = block(read(CORE_EFFECTS), "te_pa_row_sync")
+        self.assertIn("te_pa_copy_scope = { FIRM = te_pa_sync_firm FROM = te_pa_hq_state TO = te_pa_r_hq_state }", sync)
         # the turn reads the headquarters before the seat
         turn = block(read(CORE_EFFECTS), "te_pa_turn")
         self.assertLess(turn.index("te_pa_gen_assess = yes"), turn.index("te_pa_read_power = yes"))
@@ -333,9 +352,12 @@ class PowerTest(unittest.TestCase):
         fallback = inner(rest, rest.index("else = {"))
         self.assertIn("set_variable = { name = te_pa_own_levels value = te_pa_v_levels }", fallback)
         seat = block(read(CORE_EFFECTS), "te_pa_read_seat")
-        no_hq = seat[seat.index("else = {"):]
-        self.assertIn("set_variable = { name = te_pa_seat_hq value = 0 }", no_hq)
-        self.assertIn("te_pa_gen_seat_pick = yes", no_hq)
+        found = seat.index("limit = { exists = scope:te_pa_hq_state_now }")
+        no_hq = seat[found:]
+        self.assertIn("te_pa_drop = { VAR = te_pa_hq_state }", no_hq[no_hq.index("else = {"):])
+        # seat_hq is 0 unless the headquarters was found and is the seat
+        self.assertLess(seat.index("set_variable = { name = te_pa_seat_hq value = 0 }"),
+                        seat.index("set_variable = { name = te_pa_seat_hq value = 1 }"))
         # Every divide in the power values, hand-written and generated, floors its divisor.
         bodies = {name: self.values[name][1] for name in POWER_VALUES}
         gen_values = parse(gen.VALUES_OUT)
@@ -353,9 +375,9 @@ class PowerTest(unittest.TestCase):
         self.assertGreaterEqual(divides, 5)
 
     def test_untraded_good_reads_zero_not_error(self):
-        """Review Focus 2: a good nobody makes, trades or consumes (gold, a service, a new good) reads 0 for its
-        import and world share and -1 for its advantage, each read guarded, and none of them reads a local or an
-        untradeable good."""
+        """Review Focus 2: a tradeable good nobody makes or consumes (a new good early on) reads 0 for its import and
+        world share and -1 for its advantage, each read guarded; none of them reads a local or an untradeable good,
+        whose maker's Reach is 1 instead (test_an_untradeable_output_has_full_reach)."""
         values = read(gen.VALUES_OUT)
         goods = plan().reach_goods()
         self.assertTrue(goods)
@@ -384,6 +406,39 @@ class PowerTest(unittest.TestCase):
         for g in goods:
             self.assertIn(f"has_global_variable = te_pa_wp_{g} global_var:te_pa_wp_{g} > 0", world)
             self.assertIn(f"divide = {{ value = global_var:te_pa_wp_{g} min = 1 }}", world)
+
+
+    def test_an_untradeable_output_has_full_reach(self):
+        """§ 6.2 as changed while building: a firm whose main output is local or untradeable (electricity, services,
+        transportation, gold) has no world price to take: te_pa_reach_local 1, Reach 1, its three parts not read."""
+        values = read(gen.VALUES_OUT)
+        local = plan().local_outputs()
+        self.assertTrue(local)
+        self.assertIn("gold", local)
+        self.assertTrue({s.output for s in plan().sectors if s.output_local} <= set(local))
+        self.assertFalse(set(local) & set(plan().reach_goods()))
+        self.assertEqual(set(local) | set(plan().reach_goods()), {s.output for s in plan().sectors if s.output})
+        body = block(values, "te_pa_gen_reach_local")
+        self.assertTrue(body.strip().startswith("value = 0"))
+        named = set(re.findall(r"var:te_pa_g_out_good \?= (\d+) \} value = 1", body))
+        self.assertEqual(named, {str(plan().good_index(g)) for g in local})
+        # The turn writes it before Reach, and with it the three parts are not read.
+        at = self.read_power.index("set_variable = { name = te_pa_reach_local value = te_pa_gen_reach_local }")
+        self.assertLess(at, self.read_power.index("name = te_pa_reach value = "))
+        m = re.search(r"if = \{\n\t\tlimit = \{ var:te_pa_reach_local \?= 1 \}\n", self.read_power)
+        self.assertIsNotNone(m)
+        local_branch = inner(self.read_power, m.start())
+        for part in ("te_pa_reach_tariff", "te_pa_reach_world", "te_pa_reach_adv"):
+            self.assertIn(f"set_variable = {{ name = {part} value = 0 }}", local_branch)
+            self.assertNotIn(f"{part}_value", local_branch)
+        # Reach is 1 for it, after the largest of the parts.
+        reach = self.ops("te_pa_reach_value")
+        branch = dict(items(dict(reach)["if"]))
+        self.assertIn("te_pa_v_reach_local", str(branch["limit"]))
+        self.assertEqual(branch["value"], "1")
+        keys = [k for k, _ in reach]
+        self.assertLess(keys.index("if"), len(keys) - 2)
+        self.assertGreater(keys.index("if"), 2)
 
 
 class ReadersTest(unittest.TestCase):
@@ -511,9 +566,11 @@ class SelfChecksTest(unittest.TestCase):
         self.assertIn("TE_SELF_CHECK BROKEN power_parts", power)
         self.assertIn("te_pa_debug_power = yes", block(read(CORE_EFFECTS), "te_pa_read_power"))
         seat = block(debug, "te_pa_debug_seat")
-        for word in ("by_hq=", "by_levels=", "capital="):
+        for word in ("found=", "hq_is_seat=", "capital="):
             self.assertIn(word, seat)
         self.assertNotIn("hq_link=none", seat)
+        self.assertNotIn("by_hq=", seat)
+        self.assertIn("has_variable = te_pa_hq_state", seat)
         playtest = read(PLAYTEST)
         for name in ("power_parts", "firm_hq"):
             self.assertIn(f"| `{name}`", playtest)

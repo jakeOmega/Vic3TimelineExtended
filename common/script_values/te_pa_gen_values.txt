@@ -3499,7 +3499,9 @@ te_pa_gen_seat_levels_company_zastava = {
 #   te_pa_gen_world_share  its market's production of its main output over the world's (te_pa_wp_<good>), 0 to 1
 #   te_pa_gen_export_adv   its main output's relative export advantage at its home country's capital, -1 with none
 #   te_pa_gen_imp_share    its market's imports of its main output over its consumption, 0 to 1
-# A main output that is local (no world market) or untradeable (gold) has no branch in the last three: 0, -1, 0.
+#   te_pa_gen_reach_local  1 when its main output cannot be traded (local or untradeable), else 0
+# A main output that is local (no world market) or untradeable (gold) has no branch in the three before the last:
+# 0, -1, 0; it has one in the last, and the turn gives its maker a Reach of 1 (te_pa_reach_value).
 te_pa_gen_own_levels = {
 	value = 0
 	if = {
@@ -10078,6 +10080,15 @@ te_pa_gen_imp_share = {
 	}
 	min = 0
 	max = 1
+}
+
+te_pa_gen_reach_local = {
+	value = 0
+	if = { limit = { var:te_pa_g_out_good ?= 13 } value = 1 }  # digital_access
+	else_if = { limit = { var:te_pa_g_out_good ?= 16 } value = 1 }  # electricity
+	else_if = { limit = { var:te_pa_g_out_good ?= 27 } value = 1 }  # gold
+	else_if = { limit = { var:te_pa_g_out_good ?= 51 } value = 1 }  # services
+	else_if = { limit = { var:te_pa_g_out_good ?= 65 } value = 1 }  # transportation
 }
 
 # Scope: a company. The cartel_rents self-check's reads (te_pa_debug_effects.txt, probe 2): its owner's sum of

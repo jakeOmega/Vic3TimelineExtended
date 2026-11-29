@@ -15,12 +15,13 @@ hand-set table in ``private_actors_config.py`` (§ 8.1's law table, the sector f
   - ``te_pa_gen_law_pick`` (company scope): the stances on the covered laws in force, open and being enacted,
     with each one's index, into ``te_pa_g_law_*`` (for the reason line).
   - ``te_pa_gen_law_selfcheck`` (country scope): the tally behind a self-check of the open-law reading.
-  - ``te_pa_gen_seat_pick`` (company scope): the seat's fallback (§ 4.5), the incorporated home state with the most
-    levels of its building types, saved as ``scope:te_pa_seat_pick``, for a firm whose headquarters is not found.
+  - ``te_pa_gen_seat_pick`` (company scope): the seat (§ 4.5), the incorporated home state with the most levels of
+    its building types, saved as ``scope:te_pa_seat_pick``.
   - Market Power (second pass, docs/superpowers/specs/2026-11-28-private-actors-second-pass-design.md §§ 6.2, 6.4):
     ``te_pa_gen_hq_find`` (company scope): the firm's own headquarters, the building type the engine makes for its
     company type (``building_`` + the type key, ``building_company_kouppas``), saved as ``scope:te_pa_hq``: looked
-    for in ``scope:te_pa_hq_seat`` (its seat, when the caller saves it) and then in every building of its home
+    for in ``scope:te_pa_hq_seat`` (the state the last turn found it in, when the caller saves it) and then in
+    every building of its home
     country; and ``te_pa_gen_world_prod_cache`` (no scope, once a year): the world's production of each good a
     sector's Reach reads (``Plan.reach_goods``), summed over every market into the global ``te_pa_wp_<good>``.
   - helpers ``te_pa_gen_clear_good``, ``te_pa_gen_read_good``, ``te_pa_gen_tech_check``,
@@ -38,7 +39,8 @@ hand-set table in ``private_actors_config.py`` (§ 8.1's law table, the sector f
   ``te_pa_gen_seat_levels_<company type>`` (state scope), the order the seat is picked by; and Market Power's
   readings (company scope): ``te_pa_gen_own_levels`` (the levels its headquarters owns of its building types,
   ``num_building_assets_of_type``), ``te_pa_gen_mkt_levels`` (those types' levels in every country of its home
-  market), and, by its main output, ``te_pa_gen_world_share``, ``te_pa_gen_export_adv`` and ``te_pa_gen_imp_share``.
+  market), and, by its main output, ``te_pa_gen_world_share``, ``te_pa_gen_export_adv``, ``te_pa_gen_imp_share`` and
+  ``te_pa_gen_reach_local`` (1 for an output that cannot be traded, ``Plan.local_outputs``).
 * ``common/customizable_localization/te_pa_gen_custom_loc.txt``: a good's or a law's name from its index, read
   from a script container (``NAME_LOCS``).
 * The trust and the foundation (plan Task 4; spec §§ 5.5, 6.1): one modifier a firm type each, since a modifier
@@ -715,6 +717,12 @@ class Plan:
         import share and a world share of 0 and an advantage of -1 (Review Focus 2), so its Reach is the tariff's."""
         return sorted({s.output for s in self.sectors if s.output and not s.output_local} - self.untradeable)
 
+    def local_outputs(self) -> list[str]:
+        """The sectors' main outputs that cannot be traded (second pass § 6.2): local (electricity, services,
+        transportation) or untradeable (gold), the complement of ``reach_goods`` among the outputs. A firm that makes
+        one has no world price to take, so its Reach is 1 (``te_pa_gen_reach_local``)."""
+        return sorted({s.output for s in self.sectors if s.output} - set(self.reach_goods()))
+
     def read_goods(self) -> list[str]:
         """The goods some sector reads a price of: its inputs and its main output when not local."""
         used = set()
@@ -1133,10 +1141,11 @@ def render_law_selfcheck(plan: Plan) -> str:
 
 
 SEAT_PREAMBLE = """\
-# Scope: a company, from the turn when its headquarters is not found (te_pa_gen_hq_find) and the firm has no seat or
-# its seat has left the country (te_pa_core_effects.txt). The seat's fallback (§ 4.5): the incorporated home state
-# with the most levels of its type's building types, saved as scope:te_pa_seat_pick (unset when no incorporated home
-# state holds one; the turn falls back on the capital). te_pa_gen_seat_levels_<type> is the order.
+# Scope: a company, from the turn when the firm has no seat or its seat has left the country (te_pa_core_effects.txt).
+# The seat (§ 4.5; second pass § 6.4: it stays where the firm's works are, the headquarters recorded beside it): the
+# incorporated home state with the most levels of its type's building types, saved as scope:te_pa_seat_pick (unset
+# when no incorporated home state holds one; the turn falls back on the capital). te_pa_gen_seat_levels_<type> is the
+# order.
 """
 
 HQ_PREAMBLE = """\
@@ -1144,10 +1153,10 @@ HQ_PREAMBLE = """\
 # headquarters, saved as scope:te_pa_hq: the engine makes a building type for each company type, building_ + the
 # type's key (building_company_kouppas for company_kouppas, read in game on 1.15.2), whose building owns the
 # company's levels (num_building_assets_of_type, te_pa_gen_own_levels). Looked for first in scope:te_pa_hq_seat, the
-# firm's seat while it stays in the country (where the last turn found it, a few buildings), then in every building
-# of its home country. Unset when none is found: a company before its building exists, a headquarters in a state
-# that has left the country, or a type this file does not know; the turn then falls back on the levels ladder and
-# the levels pick of the seat.
+# state the last turn found it in while that state stays in the country (te_pa_hq_state, a few buildings), then in
+# every building of its home country. Unset when none is found: a company before its building exists, a headquarters
+# in a state that has left the country, or a type this file does not know; the turn then falls back on the levels
+# ladder and records no headquarters' state. The seat is the levels pick either way (te_pa_gen_seat_pick).
 """
 
 WORLD_PREAMBLE = """\
@@ -1198,7 +1207,9 @@ POWER_VALUES_PREAMBLE = """\
 #   te_pa_gen_world_share  its market's production of its main output over the world's (te_pa_wp_<good>), 0 to 1
 #   te_pa_gen_export_adv   its main output's relative export advantage at its home country's capital, -1 with none
 #   te_pa_gen_imp_share    its market's imports of its main output over its consumption, 0 to 1
-# A main output that is local (no world market) or untradeable (gold) has no branch in the last three: 0, -1, 0.
+#   te_pa_gen_reach_local  1 when its main output cannot be traded (local or untradeable), else 0
+# A main output that is local (no world market) or untradeable (gold) has no branch in the three before the last:
+# 0, -1, 0; it has one in the last, and the turn gives its maker a Reach of 1 (te_pa_reach_value).
 """
 
 
@@ -1253,7 +1264,12 @@ def render_power_values(plan: Plan) -> str:
     world += ["\tmin = 0", "\tmax = 1", "}"]
     adv += ["\tmin = -1", "\tmax = 1", "}"]
     imports += ["\tmin = 0", "\tmax = 1", "}"]
-    return POWER_VALUES_PREAMBLE + "\n".join(_block(part) for part in (own, mkt, world, adv, imports))
+    local = ["te_pa_gen_reach_local = {", "\tvalue = 0"]
+    for position, g in enumerate(plan.local_outputs()):
+        keyword = "if" if position == 0 else "else_if"
+        local.append(f"\t{keyword} = {{ limit = {{ var:te_pa_g_out_good ?= {plan.good_index(g)} }} value = 1 }}  # {g}")
+    local.append("}")
+    return POWER_VALUES_PREAMBLE + "\n".join(_block(part) for part in (own, mkt, world, adv, imports, local))
 
 
 def render_seat_pick(plan: Plan, name: str = "te_pa_gen_seat_pick", save_as: str = "te_pa_seat_pick",
