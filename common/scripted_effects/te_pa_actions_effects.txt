@@ -14,7 +14,12 @@
 #   te_pa_case_end        the month its case ends, while one runs  te_pa_case_last     the last verdict, 1 won by the state
 #   te_pa_suit_immune_until  no suit before this month (it won)   te_pa_cartel_barred_until  no cartel before it (it lost)
 #   te_pa_levy            1 while the state levies its rents        te_pa_audit_found   an audit's finding, staged
-# On the country: te_pa_levy_take (a quarter's levy, staged), te_pa_sa_ai_done (an AI government acted this quarter).
+#   te_pa_case_press      a cartel suit's pressure, 1 or 2 (unset: none)  te_pa_case_press_sum, _n  its tally: the
+#                         authority pressed each month, summed, and the months counted
+# On the country: te_pa_levy_take (a quarter's levy, staged), te_pa_sa_ai_done (an AI government acted this quarter),
+# te_pa_press_total (the authority its suits are pressed with, te_pa_suit_pressure's multiplier, kept), te_pa_press_free
+# (an AI government's free authority while it sets its pressure, staged), te_pa_suit_view (the target of the suit
+# petition's end event while it is open, for its Grant hover).
 #
 # Ledger verbs 34-39 (Task 4b's block, after the frame's 30-33), each a predicate after the firm's name:
 #   34 is placed under inquiry                   35 is taken to court over its cartel (size: the state's chance)
@@ -30,9 +35,15 @@
 # Country scope (ROOT), scope:te_pa_act_firm the firm. SIZE full or half. Above te_pa_sa_cost_line, its executive's
 # interest group loses approval for five years and its seat's pops radicalize, both in proportion to its Standing;
 # below it the action wins loyalists at the seat. A newer cost replaces an older one on the same group, so a run of
-# actions costs no more than the largest.
+# actions costs no more than the largest. The approval is whole points (te_pa_sa_backers_apply); where it rounds to
+# none, at or under the line or a little above it, no modifier is applied and our own line says the move costs no
+# approval (the engine would print a half point as "-0").
 te_pa_sa_cost = {
 	custom_tooltip = te_pa_sa_cost_tt
+	if = {
+		limit = { te_pa_sa_backers_$SIZE$ < 0.5 }
+		custom_tooltip = te_pa_sa_no_approval_tt
+	}
 	scope:te_pa_act_firm ?= {
 		if = {
 			limit = { te_pa_v_stand > te_pa_sa_cost_line }
@@ -58,43 +69,28 @@ te_pa_sa_cost = {
 }
 
 # Interest group scope, the firm's executive's group (scope:te_pa_act_firm the firm). Its five-year approval cost,
-# te_pa_sa_backers at the size its Standing asks (te_pa_sa_backers_<SIZE>, 0 to 4), rounded to the nearest half point
-# on a ladder of literal multipliers. A timed modifier's multiplier is read again after it is applied, when the saved
-# scope the size reads is gone and would read as 0 (scripting_best_practices.md, "A Timed Modifier's multiplier Must
-# Not Read a Saved Scope"); a literal stays what it was. Under a quarter point, nothing is added.
+# te_pa_sa_backers at the size its Standing asks (te_pa_sa_backers_<SIZE>, 0 to 4), rounded to whole points on a
+# ladder of literal multipliers. A timed modifier's multiplier is read again after it is applied, when the saved scope
+# the size reads is gone and would read as 0 (scripting_best_practices.md, "A Timed Modifier's multiplier Must Not
+# Read a Saved Scope"); a literal stays what it was. Under half a point nothing is added (te_pa_sa_cost says so): a
+# modifier of half a point printed as "-0 Interest Group Approval" (the owner's screenshot, 2026-11-29).
 te_pa_sa_backers_apply = {
 	hidden_effect = { remove_modifier = te_pa_sa_backers }
 	if = {
-		limit = { te_pa_sa_backers_$SIZE$ >= 3.75 }
+		limit = { te_pa_sa_backers_$SIZE$ >= 3.5 }
 		add_modifier = { name = te_pa_sa_backers days = normal_modifier_time multiplier = 4 is_decaying = yes }
 	}
 	else_if = {
-		limit = { te_pa_sa_backers_$SIZE$ >= 3.25 }
-		add_modifier = { name = te_pa_sa_backers days = normal_modifier_time multiplier = 3.5 is_decaying = yes }
-	}
-	else_if = {
-		limit = { te_pa_sa_backers_$SIZE$ >= 2.75 }
+		limit = { te_pa_sa_backers_$SIZE$ >= 2.5 }
 		add_modifier = { name = te_pa_sa_backers days = normal_modifier_time multiplier = 3 is_decaying = yes }
 	}
 	else_if = {
-		limit = { te_pa_sa_backers_$SIZE$ >= 2.25 }
-		add_modifier = { name = te_pa_sa_backers days = normal_modifier_time multiplier = 2.5 is_decaying = yes }
-	}
-	else_if = {
-		limit = { te_pa_sa_backers_$SIZE$ >= 1.75 }
+		limit = { te_pa_sa_backers_$SIZE$ >= 1.5 }
 		add_modifier = { name = te_pa_sa_backers days = normal_modifier_time multiplier = 2 is_decaying = yes }
 	}
 	else_if = {
-		limit = { te_pa_sa_backers_$SIZE$ >= 1.25 }
-		add_modifier = { name = te_pa_sa_backers days = normal_modifier_time multiplier = 1.5 is_decaying = yes }
-	}
-	else_if = {
-		limit = { te_pa_sa_backers_$SIZE$ >= 0.75 }
+		limit = { te_pa_sa_backers_$SIZE$ >= 0.5 }
 		add_modifier = { name = te_pa_sa_backers days = normal_modifier_time multiplier = 1 is_decaying = yes }
-	}
-	else_if = {
-		limit = { te_pa_sa_backers_$SIZE$ >= 0.25 }
-		add_modifier = { name = te_pa_sa_backers days = normal_modifier_time multiplier = 0.5 is_decaying = yes }
 	}
 }
 
@@ -209,9 +205,14 @@ te_pa_sa_charter = {
 
 # A case opens: it ends in te_pa_case_months (checked monthly, te_pa_case_monthly), logged with the state's chance
 # of winning as it stands and as the state can know it (verb 35, the cartel's good; te_pa_case_chance_shown_value,
-# which leaves out a regulator captured in secret: the verdict rolls with it).
+# which leaves out a regulator captured in secret: the verdict rolls with it). It opens at No Pressure with an empty
+# tally; the cartel's card then shows the three levels (te_pa_press_<level>_sgui), and an AI government sets its own
+# at the month's end (te_pa_press_month).
 te_pa_case_begin = {
 	set_variable = { name = te_pa_case_end value = te_pa_case_end_value }
+	te_pa_drop = { VAR = te_pa_case_press }
+	set_variable = { name = te_pa_case_press_sum value = 0 }
+	set_variable = { name = te_pa_case_press_n value = 0 }
 	save_scope_as = te_pa_l_actor
 	save_scope_value_as = { name = te_pa_l_size value = te_pa_case_chance_shown_value }
 	scope:te_pa_home = { te_pa_ledger_add = { VERB = 35 KNOWN = 1 } }
@@ -219,8 +220,13 @@ te_pa_case_begin = {
 	te_pa_row_sync = yes
 }
 
-# Monthly, from te_pa_monthly's walk of the firms, while a case runs: the row's months left, and the verdict when due.
+# Monthly, from te_pa_monthly's walk of the firms, while a case runs: a cartel suit's pressure tallied for the month,
+# then the row's months left, and the verdict when due, which reads the tally.
 te_pa_case_monthly = {
+	if = {
+		limit = { te_pa_case_pressable = yes }
+		te_pa_case_press_tally = yes
+	}
 	# Task 6: a case over the men it hired against its workers has its own verdict (te_pa_labor_case_verdict,
 	# te_pa_workforce_effects.txt).
 	if = {
@@ -248,10 +254,12 @@ te_pa_case_monthly = {
 }
 
 # The verdict. The case's mark goes first: the verdict's effects reach what the firm's turn reads, and its event comes
-# last. A cartel that has ended meanwhile, or that a charter or a new law has made lawful, leaves nothing to rule on; one National Champion Exemption now shields is
-# dismissed, as a loss. Otherwise the court rules at te_pa_case_chance_value: won, the cartel goes and is barred for
-# ten years (verb 36, then the cartel's own end, 22); lost, the firm is immune from suit for ten years (verb 37). A
-# player hears the verdict in an event (te_pa.3).
+# last. A cartel that has ended meanwhile, or that a charter or a new law has made lawful, leaves nothing to rule on;
+# one National Champion Exemption now shields is dismissed, as a loss. Otherwise the court rules at
+# te_pa_case_chance_value, whose pressure is the average over the case's tally: won, the cartel goes and is barred for
+# ten years (verb 36, then the cartel's own end, 22); lost, the firm is immune from suit for ten years (verb 37). The
+# case's pressure ends after the roll, or at once with nothing to rule on (te_pa_case_press_end). A player hears the
+# verdict in an event (te_pa.3).
 te_pa_case_verdict = {
 	remove_variable = te_pa_case_end
 	if = {
@@ -267,6 +275,7 @@ te_pa_case_verdict = {
 				set_variable = { name = te_pa_case_last value = 1 }
 			}
 		}
+		te_pa_case_press_end = yes
 		save_scope_as = te_pa_l_actor
 		if = {
 			limit = { var:te_pa_case_last ?= 1 }
@@ -291,8 +300,133 @@ te_pa_case_verdict = {
 		}
 	}
 	else = {
+		te_pa_case_press_end = yes
 		te_pa_row_sync = yes
 	}
+}
+
+# ---------------------------------------------------------------------------
+# Pressing the court (a cartel suit's three levels; te_pa_actions_values.txt § Bring suit)
+# ---------------------------------------------------------------------------
+
+# Company scope, a cartel suit's month (te_pa_case_monthly, before any verdict): the level in force joins the tally,
+# its authority (te_pa_case_press_auth_value) added to te_pa_case_press_sum and the month to te_pa_case_press_n. The
+# verdict reads the average (te_pa_case_press_avg_value), so a level counts for the months it was kept.
+te_pa_case_press_tally = {
+	if = {
+		limit = { NOT = { has_variable = te_pa_case_press_sum } }
+		set_variable = { name = te_pa_case_press_sum value = 0 }
+	}
+	if = {
+		limit = { NOT = { has_variable = te_pa_case_press_n } }
+		set_variable = { name = te_pa_case_press_n value = 0 }
+	}
+	change_variable = { name = te_pa_case_press_sum add = te_pa_case_press_auth_value }
+	change_variable = { name = te_pa_case_press_n add = 1 }
+}
+
+# Company scope. The case's level: LEVEL 0 (No Pressure, the variable unset), 1 (Pressure) or 2 (Heavy Pressure).
+te_pa_case_press_set = {
+	set_variable = { name = te_pa_case_press value = $LEVEL$ }
+	if = {
+		limit = { var:te_pa_case_press ?= 0 }
+		remove_variable = te_pa_case_press
+	}
+}
+
+# Country scope (ROOT, the player's), scope:te_pa_row the cartel's row: a pressure button (te_pa_press_<level>_sgui).
+# The level set on the row's firm, then the one refresh.
+te_pa_cmd_press = {
+	scope:te_pa_row ?= {
+		var:te_pa_r_firm ?= { te_pa_case_press_set = { LEVEL = $LEVEL$ } }
+	}
+	te_pa_press_refresh = yes
+}
+
+# Country scope. The one refresh site of te_pa_suit_pressure (dynamic_modifier_pattern.md): the authority all its
+# running cartel suits are pressed with (te_pa_press_total_value) is stored as the multiplier (te_pa_press_total,
+# never removed, since a multiplier is read again after it is applied), the modifier removed, and added again while
+# the rule is on and something is pressed. A multiplier resolves against ROOT, so the add needs ROOT to be this
+# country: its month (te_pa_press_month), its button (te_pa_cmd_press) and a case's end in its month's walk are; a
+# firm removed by a treaty article (te_pa_clear_before_removal) is not, and there the modifier waits for the month.
+# Called where a level changes, a case ends or a firm goes, and every month (te_pa_press_month); the rule switched
+# off removes it (te_pa_actions_teardown), and its month puts it back once the rule is on again.
+te_pa_press_refresh = {
+	set_variable = { name = te_pa_press_total value = te_pa_press_total_value }
+	remove_modifier = te_pa_suit_pressure
+	if = {
+		limit = {
+			te_pa_on = yes
+			te_pa_press_total_value > 0
+			has_variable = te_pa_press_total
+			this = root
+		}
+		add_modifier = { name = te_pa_suit_pressure multiplier = var:te_pa_press_total }
+	}
+}
+
+# Company scope (scope:te_pa_home its country), any way a case ends: a verdict of any kind, or the firm cleared
+# (te_pa_actions_clear). Its pressure and tally go, and its country's cost is refreshed.
+te_pa_case_press_end = {
+	if = {
+		limit = {
+			OR = {
+				has_variable = te_pa_case_press
+				has_variable = te_pa_case_press_sum
+				has_variable = te_pa_case_press_n
+			}
+		}
+		te_pa_drop = { VAR = te_pa_case_press }
+		te_pa_drop = { VAR = te_pa_case_press_sum }
+		te_pa_drop = { VAR = te_pa_case_press_n }
+		scope:te_pa_home ?= { te_pa_press_refresh = yes }
+	}
+}
+
+# Country scope, the month (te_pa_monthly, after the quarter, so a suit an AI government brought this quarter is
+# pressed from the start). An AI government sets the pressure on each of its running cartel suits by the player's
+# rules and costs (§ 12.1; no outcome reads is_ai): the highest level its free authority carries without going into
+# deficit, one level less while it is in deficit, walking the suits with the authority each change takes or frees
+# (te_pa_press_free) so two suits never count the same authority. Then the one refresh, for every country.
+te_pa_press_month = {
+	if = {
+		limit = { is_ai = yes }
+		set_variable = { name = te_pa_press_free value = te_pa_free_authority }
+		every_company = {
+			limit = { te_pa_case_pressable = yes }
+			te_pa_press_ai_pick = yes
+		}
+		remove_variable = te_pa_press_free
+	}
+	te_pa_press_refresh = yes
+}
+
+# Company scope, a running cartel suit of an AI government's (te_pa_press_month; its country holds te_pa_press_free).
+te_pa_press_ai_pick = {
+	save_scope_as = te_pa_press_firm
+	set_variable = { name = te_pa_press_was value = te_pa_case_press_auth_value }
+	if = {
+		limit = { te_pa_press_free_here < 0 }
+		if = {
+			limit = { var:te_pa_case_press ?= 2 }
+			te_pa_case_press_set = { LEVEL = 1 }
+		}
+		else = {
+			te_pa_case_press_set = { LEVEL = 0 }
+		}
+	}
+	else_if = {
+		limit = { te_pa_case_press_need_2 <= te_pa_press_free_here }
+		te_pa_case_press_set = { LEVEL = 2 }
+	}
+	else_if = {
+		limit = { te_pa_case_press_need_1 <= te_pa_press_free_here }
+		te_pa_case_press_set = { LEVEL = 1 }
+	}
+	# What the change freed (negative where it took more): back into the month's free authority.
+	change_variable = { name = te_pa_press_was subtract = te_pa_case_press_auth_value }
+	owner = { change_variable = { name = te_pa_press_free add = scope:te_pa_press_firm.var:te_pa_press_was } }
+	remove_variable = te_pa_press_was
 }
 
 # ---------------------------------------------------------------------------
@@ -394,6 +528,10 @@ te_pa_actions_teardown = {
 		remove_modifier = te_pa_sa_backers
 		remove_modifier = te_pa_charter_resented
 	}
+	# The suits' pressure: its authority cost goes, the levels and tallies stay with the cases, and the month puts
+	# the cost back once the rule is on again (te_pa_press_month).
+	remove_modifier = te_pa_suit_pressure
+	te_pa_drop = { VAR = te_pa_suit_view }
 	if = {
 		limit = { has_variable = te_pa_move_firm }
 		te_pa_move_clear = yes
@@ -411,6 +549,7 @@ te_pa_actions_teardown = {
 te_pa_actions_clear = {
 	te_pa_drop = { VAR = te_pa_inquiry_until }
 	te_pa_drop = { VAR = te_pa_case_end }
+	te_pa_case_press_end = yes
 	te_pa_drop = { VAR = te_pa_case_last }
 	te_pa_drop = { VAR = te_pa_suit_immune_until }
 	te_pa_drop = { VAR = te_pa_cartel_barred_until }
@@ -427,6 +566,14 @@ te_pa_actions_clear = {
 				var:te_pa_move_firm = scope:te_pa_cleared_firm
 			}
 			te_pa_move_clear = yes
+		}
+		# The suit petition's end event, open on this firm: its Grant hover's target goes.
+		if = {
+			limit = {
+				has_variable = te_pa_suit_view
+				var:te_pa_suit_view = scope:te_pa_cleared_firm
+			}
+			remove_variable = te_pa_suit_view
 		}
 		if = {
 			limit = {

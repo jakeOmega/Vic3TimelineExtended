@@ -214,7 +214,8 @@ class PledgeTest(unittest.TestCase):
         values = parse(POLITICS_VALUES)
         self.assertEqual(float(values["te_pa_pl_law_months"][1]), 24)
         self.assertEqual(float(values["te_pa_pl_tariff_months"][1]), 60)
-        self.assertEqual(float(values["te_pa_pt_refuse_conn"][1]), 10)
+        # the refusal's Connections are every kind's since 2026-11-29 (test_private_actors_moves.py's RefusalTest)
+        self.assertEqual(text(POLITICS_VALUES).count("te_pa_pt_refuse_conn = { value = te_pa_move_refuse_conn }"), 1)
         self.assertEqual(float(values["te_pa_pt_other_conn"][1]), 5)
 
     def test_no_enactment_is_started_from_script(self):
@@ -250,7 +251,7 @@ class PledgeTest(unittest.TestCase):
                 self.assertIn("hidden_effect = { scope:te_pa_home = { te_pa_pt_close = yes } }", body)
                 self.assertNotIn("te_pa_griev", body)  # the frame's refusal gives Grievance
         refuse = block(POLITICS_EFFECTS, "te_pa_answer_law_refuse")
-        self.assertIn("te_pa_conn_after_pt_refuse", refuse)
+        self.assertIn("te_pa_conn_set = { TO = te_pa_conn_after_refuse WHY = ev }", refuse)
         self.assertIn("te_pa_conn_after_pt_other", refuse)
 
 
@@ -342,7 +343,7 @@ class AIGrantTest(unittest.TestCase):
         self.assertNotIn("te_pa_conn", notice)
         after = block(POLITICS_VALUES, "te_pa_conn_after_pt_refuse")
         self.assertNotIn("is_ai", after)
-        self.assertIn("te_pa_pt_refuse_conn", after)
+        self.assertIn("te_pa_conn_after_refuse", after)     # every kind's refusal's (te_pa_moves_values.txt)
         self.assertNotRegex(text(POLITICS_VALUES), r"(?m)^te_pa_pt_refuse_conn_ai\b")
         # the deadline's break is the same branch for both; the one is_ai there is the player's reminder, after it
         law = block(POLITICS_EFFECTS, "te_pa_pledge_law_monthly")

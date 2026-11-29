@@ -20,6 +20,53 @@ te_pa_sa_suable = {
 	te_pa_wait_over = { VAR = te_pa_suit_immune_until }
 }
 
+# A case against the firm is a cartel suit (§ 6.6's Bring Suit, or a petition granted): not a labor case (Task 6,
+# te_pa_case_labor) nor Enforce the Order's (Task 10, te_pa_case_defy). Each of those keeps its mark until its roll
+# is made. With no case at all, a suit about to be brought: the Bring Suit and Grant hovers' figures read the case's
+# strength and the pressure it could have.
+te_pa_case_is_suit = {
+	NOT = { var:te_pa_case_labor ?= 1 }
+	NOT = { var:te_pa_case_defy ?= 1 }
+}
+
+# A cartel suit of the state's runs against the firm, with something to rule on: what the pressure buttons press, the
+# month's tally counts (te_pa_case_press_tally) and the authority modifier charges for (te_pa_press_total_value). A
+# cartel that has ended, been made lawful or been shielded by National Champion Exemption since leaves the verdict
+# nothing to rule on (te_pa_case_verdict tests the same three), so the case stops costing and tallying at once: the
+# cartel's card, which holds the buttons, may be gone with the cartel.
+te_pa_case_pressable = {
+	has_variable = te_pa_case_end
+	te_pa_case_is_suit = yes
+	te_pa_holds_known_cartel = yes
+	te_pa_cartel_lawful = no
+	te_pa_cartel_immune = no
+}
+
+# The case's level of pressure is 0 (No Pressure, unset), 1 (Pressure) or 2 (Heavy Pressure).
+te_pa_case_press_at_0 = {
+	NOT = { has_variable = te_pa_case_press }
+}
+te_pa_case_press_at_1 = {
+	var:te_pa_case_press ?= 1
+}
+te_pa_case_press_at_2 = {
+	var:te_pa_case_press ?= 2
+}
+
+# Its country's free authority carries a rise to the level (1 or 2), or the level is no rise.
+te_pa_case_press_affordable_1 = {
+	OR = {
+		te_pa_case_press_need_1 <= 0
+		te_pa_case_press_short_1 <= 0
+	}
+}
+te_pa_case_press_affordable_2 = {
+	OR = {
+		te_pa_case_press_need_2 <= 0
+		te_pa_case_press_short_2 <= 0
+	}
+}
+
 # The regulator can be audited over the firm: the antitrust law has a regulator, and a year has passed since the
 # last audit. Whether the firm has captured it is what the audit is for, so that is not asked.
 te_pa_sa_can_audit = {
@@ -91,6 +138,29 @@ te_pa_sa_can_sue_row = {
 	custom_tooltip = {
 		text = te_pa_sa_not_immune_tt
 		scope:te_pa_row ?= { var:te_pa_r_firm ?= { te_pa_wait_over = { VAR = te_pa_suit_immune_until } } }
+	}
+}
+
+# The pressure buttons (te_pa_press_<level>_sgui): LEVEL 0, 1 or 2 can be set on the row's firm's case. The row's
+# firm is ours, a cartel suit of ours runs against it, and the level is not the one in force, which grays that
+# level's button (the "you are here" of the mod's other mode choices).
+te_pa_press_can_set_row = {
+	te_pa_sa_row_ours = yes
+	custom_tooltip = {
+		text = te_pa_press_case_tt
+		scope:te_pa_row ?= { var:te_pa_r_firm ?= { te_pa_case_pressable = yes } }
+	}
+	custom_tooltip = {
+		text = te_pa_press_in_force_tt
+		scope:te_pa_row ?= { var:te_pa_r_firm ?= { NOT = { te_pa_case_press_at_$LEVEL$ = yes } } }
+	}
+}
+
+# A rise to LEVEL 1 or 2: our free authority carries what it adds. A fall needs none.
+te_pa_press_room_row = {
+	custom_tooltip = {
+		text = te_pa_press_room_tt
+		scope:te_pa_row ?= { var:te_pa_r_firm ?= { te_pa_case_press_affordable_$LEVEL$ = yes } }
 	}
 }
 

@@ -12,6 +12,8 @@ plan's Task 1). Everything the data can say is derived there. This file holds on
   term's comment says what in the law (its modifiers, its ``on_activate``, the system that reads it) the sign
   rests on. These are first readings, checked against the laws' modifiers on 2026-11-28 (vanilla 1.15.2 and
   the mod as merged).
+* ``TRADE_POLICIES``: every trade policy on the firm's protection axis, and which a firm may ask for (the owner,
+  2026-11-29); the candidates join the law table's laws, numbered after them.
 * The numbers: each becomes a named script value in ``common/script_values/te_pa_gen_values.txt``.
 * ``TRAIT_TEMPERAMENT`` and ``IDEOLOGY_TEMPERAMENT`` (with their neutral lists): § 5.3's temperament, what each
   personality trait and character ideology an executive can hold says about the firm, on four axes.
@@ -20,7 +22,7 @@ plan's Task 1). Everything the data can say is derived there. This file holds on
 
 ``test_gen_private_actors.py`` holds the table to the laws: every law of a covered group has a row (terms or a
 reason), so a law added later fails the test until it is signed here; and the temperament tables to the traits and
-ideologies, the same way.
+ideologies, the same way; and TRADE_POLICIES to the trade policies.
 """
 
 from __future__ import annotations
@@ -339,6 +341,13 @@ def campaign(weight: float) -> Term:
     return Term("campaign", weight)
 
 
+def trade(protection: int) -> Term:
+    """The firm's protection stance (te_pa_trade_stance_value, -2 to 2), signed by the move to a trade policy at
+    `protection` on TRADE_POLICIES' axis from the one in force: + toward more protection, - toward less, 0 for the
+    policy in force itself."""
+    return Term("trade", 1, protection)
+
+
 def row(*terms: Term, why: str) -> Row:
     return Row(tuple(terms), why)
 
@@ -350,7 +359,11 @@ def none(why: str) -> Row:
 # Groups § 8.1 leaves out on purpose, with the reason; the test reads these so a covered group is never dropped
 # by accident.
 EXCLUDED_LAW_GROUPS = {
-    "lawgroup_trade_policy": "Read from the market (§ 8.1's first bullet): Task 2's hand-written values.",
+    "lawgroup_trade_policy": (
+        "Read from the market (§ 8.1's first bullet): the policy in force and one being enacted closed to trade are "
+        "Task 2's hand-written burden values; the policies a firm may ask for are TRADE_POLICIES' candidates, whose "
+        "stance is the firm's protection stance signed by the move (the owner, 2026-11-29), numbered after the table."
+    ),
 }
 
 # The labor laws (Task 6, § 9): the groups whose laws a firm seeking Labor Peace petitions for (§ 8.4: "Labor peace
@@ -666,6 +679,60 @@ LAW_TABLE = {
             why="Political strength from wealth -25%: private campaign money counts for least.",
         ),
     },
+}
+
+# ---------------------------------------------------------------------------
+# The trade policies a firm may ask for (the owner, 2026-11-29, on A Friendly Law becoming the most common goal: "I
+# think this is fine as long as the law can be sufficiently dynamic - labor laws sometimes, but also economic laws
+# (e.g. interventionism -> laisse faire), anti-monopoly laws, trade laws (free trade for exporters, protectionism for
+# industry serving domestic markets), etc.")
+# ---------------------------------------------------------------------------
+
+TRADE_POLICY_GROUP = "lawgroup_trade_policy"
+
+
+@dataclass(frozen=True)
+class TradePolicy:
+    protection: int    # its place on the firm's protection axis: 0 the freest; higher shields home industry more
+    candidate: bool    # a firm may ask for it (a closed policy, which would end the firm's own trade, never)
+    why: str           # what in the law's effects and loc the place rests on
+
+
+# Every law of lawgroup_trade_policy in the merged data (vanilla's six; the mod adds or renames none), placed on one
+# axis, how far the policy shields the home market's industry from the world, read from its modifiers (1.15.2) and
+# its description. A candidate's stance for a firm is the firm's protection stance (+1 an output the market imports,
+# -1 an output it exports, -0.5 an input it imports, -2 to 2), signed by the move from the policy in force: + toward
+# a higher place, - toward a lower one. The candidates are numbered after the law table, in this order (54, 55, 56
+# when the table holds 53 laws), and the law pick keeps the first of equal stances, so an exporter offered two
+# freer policies asks for Free Trade and a firm whose output the market imports offered two more protective ones
+# asks for Protectionism. test_gen_private_actors.py holds this to the data, as it holds the law table.
+TRADE_POLICIES = {
+    "law_free_trade": TradePolicy(0, True, (
+        "No import or export tariff, trade advantage +25%; its description: \"the free exchange of goods must not be "
+        "impeded\". The freest: an exporter's, or a firm that imports its inputs."
+    )),
+    "law_protectionism": TradePolicy(2, True, (
+        "Import and export tariffs +50%; its description: \"our industries must be protected from the depredations of "
+        "foreign market actors\". The most shielding of the open policies: a firm whose output the market imports."
+    )),
+    "law_mercantilism": TradePolicy(1, True, (
+        "Import tariff +50% and import advantage -25%, but export tariff only +20% and export advantage +25%; its "
+        "description: \"an export-focused economy\". It shields the home market as much as Protectionism and "
+        "favors its exporters, so it sits between Free Trade and Protectionism."
+    )),
+    "law_isolationism": TradePolicy(3, False, (
+        "Disallows trade (country_disallow_trade_bool): a firm never asks for a policy that would end its own trade. "
+        "In force or being enacted it is read as a protective burden (te_pa_trade_burden_value, "
+        "te_pa_trade_enacting_burden_value), and from it every open policy is a freer move."
+    )),
+    "law_canton_system": TradePolicy(3, False, (
+        "Isolationism's variant (its description), trade only through one coastal state "
+        "(country_disallow_trade_outside_canton_bool, trade capacity -25%): never asked for, read as Isolationism."
+    )),
+    "law_sakoku": TradePolicy(3, False, (
+        "Isolationism's variant (its description), trade only through a few ports "
+        "(country_disallow_trade_outside_kyushu_bool, trade capacity -75%): never asked for, read as Isolationism."
+    )),
 }
 
 # The open-law reading (could the country move to this law?) is `law_is_available` on the country's law

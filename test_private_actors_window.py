@@ -19,6 +19,11 @@ What is pinned here:
 - the roster's row is one line: no detail mounted under it, no Show Details, the petition mark read live, and the
   arrow that sets the window's client-side keys (te_pa_actor_focus, te_popup);
 - the tab draws the box straight under the overview, narrow and full screen;
+- the roster's two views (the owner, 2026-11-29): Compact, the one-line row, and Expanded, a card a firm with longer
+  bars, Market Power and Boldness, the reading behind its goal and each holding by name with its strength over its
+  ceiling; two buttons at the right of the Firms heading set the client-side key te_pa_roster_view, each view's list
+  is gated at the list, the expanded one a fixedgridbox of fixed rows, and the expanded row reads only the row's copy
+  and keeps every hover the compact row has (RosterViewTest);
 - the window (Task W2): instanced in te_popups on te_popup = pa_actor, the firms on buttons at the left and the shown
   firm's page at the right, built only while it is the one shown; every Abroad row field the page reads is written
   (its te_pa_r_ fields are test_private_actors.py's RowsTest's); its hovers read the row; its buttons are the player's own, each state action under the holding it
@@ -809,8 +814,8 @@ class StandingBreakdownTest(unittest.TestCase):
         self.assertIn("multiply = te_pa_sn_employ_full", share)
 
 # The widest figure each format prints in a fixed cell: money (|D0) to a million, a percentage to 100, a signed
-# Boldness term to 40, a strength or a score to its top.
-FIGURES = {"D0": "999,999", "%0": "100%", "+%0": "+100%", "=%0": "+100%", "0": "165", "+0": "+40", "1": "99.9",
+# Boldness term to 40, a strength or a score to its top (100 x 1.5, the held goal's 15 and a chance of 5).
+FIGURES = {"D0": "999,999", "%0": "100%", "+%0": "+100%", "=%0": "+100%", "0": "170", "+0": "+40", "1": "99.9",
            "+1": "+99.9", "2": "1.50"}
 
 # The longest company names the game can show (2026-11-29, from vanilla 1.15.2's localization and its dynamic name
@@ -1516,6 +1521,393 @@ class ConcessionSurfacesTest(unittest.TestCase):
                 text = budget.shown("te_pa_aw_cn_basis").replace("99", budget.shown(f"te_pa_basis_{word}"))
                 self.assertLessEqual(len(text) * UNITS["row"] * 1.1, 300, text)
         budget.fits("te_pa_aw_cn_sf", 156, "row")
+
+
+# --- The roster's two views (the owner, 2026-11-29) ---------------------------------------------------------------
+
+# The expanded row's types: the row, its currency cell, its chips' lines and a chip.
+EXPANDED = ("te_pa_firm_row_expanded", "te_pa_rx_currency", "te_pa_rx_chips", "te_pa_rx_chip")
+VIEW_KEY = "te_pa_roster_view"
+# Each holding's compact chip and the expanded chip in its place: the strength the row copies, as the state knows it.
+CHIP_FIELDS = {"cartel": "te_pa_r_cartel", "reg": "te_pa_r_reg", "press": "te_pa_r_press", "town": "te_pa_r_town",
+               "lab": "te_pa_r_lab", "found": "te_pa_r_found", "concession": "te_pa_r_cn_n"}
+# The expanded chips' three lines, each grouped so its widest chips fit the 472 inside the row.
+CHIP_LINES = (("cartel", "press", "concession"), ("reg", "town"), ("lab", "found"))
+ROW_H = 210
+
+
+def _instances(body, type_name):
+    """The body of each instance of a type in a block, in order."""
+    return [_block_from(body, m.end() - 1) for m in re.finditer(rf"\b{type_name} = \{{", body)]
+
+
+def _head(block):
+    """A block's own properties: its text up to its first child block (a vector's braces are on its line)."""
+    m = re.search(r'(?:\b\w+ = |blockoverride "\w+" )\{[ \t]*\n', block[1:])
+    return block[:m.start() + 1] if m else block
+
+
+def _names_of(custom):
+    """The names a generated customizable localization prints (te_pa_gen_custom_loc.txt), splices resolved."""
+    loc = _all_loc()
+    text = _read(os.path.join(REPO, "common", "customizable_localization", "te_pa_gen_custom_loc.txt"))
+    block = _txt_block(text, custom)
+    out = []
+    for key in re.findall(r"localization_key = (\w+)", block):
+        out.append(re.sub(r"\$(\w+)\$", lambda m: loc.get(m.group(1), m.group(0)), loc[key]))
+    return out
+
+
+def _code(text):
+    """GUI markup without its comments, keeping a `#` inside a string (a raw_text's "#R ...#!")."""
+    out = []
+    for line in text.split("\n"):
+        quoted = False
+        for i, ch in enumerate(line):
+            if ch == '"':
+                quoted = not quoted
+            elif ch == "#" and not quoted:
+                line = line[:i]
+                break
+        out.append(line)
+    return "\n".join(out)
+
+
+class RosterViewTest(unittest.TestCase):
+    """The roster in two views (the owner, 2026-11-29: "a compressed view (same as current) and an expanded view
+    (larger height per actor, allowing for larger views of the 3 bars and the holdings)"): two buttons at the right of
+    the Firms heading set the client-side key te_pa_roster_view, and each view's list is built only while it is the
+    one chosen. The compact row is the one-line row RowTest holds."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.raw = _code(_read(GUI))
+        cls.gui = _no_comments(_read(GUI))
+        cls.loc = _all_loc()
+        cls.roster = _type_body(cls.gui, "te_pa_roster_panel")
+        cls.row = _type_body(cls.raw, "te_pa_firm_row_expanded")
+        cls.bodies = "\n".join(_type_body(cls.raw, t) for t in EXPANDED)
+
+    def test_the_heading_has_the_two_buttons(self):
+        self.assertIn("te_pa_roster_heading = {}", self.roster)
+        self.assertNotIn("te_pa_heading = {", self.roster)
+        head = _type_body(self.gui, "te_pa_roster_heading")
+        self.assertIn('text = "te_pa_roster_header"', head)
+        self.assertIn('text = "te_pa_roster_count"', head)
+        buttons = _instances(head, "te_pa_view_button")
+        self.assertEqual(len(buttons), 2)
+        compact, expanded = buttons
+        # each sets the key; the one in force is greyed, as the charts' range buttons are
+        self.assertIn(f"onclick = \"[GetVariableSystem.Set( '{VIEW_KEY}', 'compact' )]\"", compact)
+        self.assertIn(f"enabled = \"[GetVariableSystem.HasValue( '{VIEW_KEY}', 'expanded' )]\"", compact)
+        self.assertIn(f"onclick = \"[GetVariableSystem.Set( '{VIEW_KEY}', 'expanded' )]\"", expanded)
+        self.assertIn(f"enabled = \"[Not( GetVariableSystem.HasValue( '{VIEW_KEY}', 'expanded' ) )]\"", expanded)
+        for button, view in ((compact, "compact"), (expanded, "expanded")):
+            with self.subTest(view=view):
+                self.assertIn(f'text = "te_pa_roster_view_{view}"', button)
+                self.assertIn(f'tooltip = "te_pa_roster_view_{view}_tt"', button)
+                self.assertEqual(self.loc[f"te_pa_roster_view_{view}"], view.capitalize())
+                self.assertIn(f"$te_pa_roster_view_{view}$", self.loc[f"te_pa_roster_view_{view}_tt"])
+        # a view's button opens nothing and runs no scripted GUI: another country's tab shows it too
+        self.assertNotIn("ScriptedGui", head)
+        self.assertNotIn("te_own_country_only", head)
+
+    def test_each_list_is_gated_at_the_list(self):
+        """The compact list while the key is unset or compact, the expanded while it is expanded, each gated on the
+        container that holds its datamodel, so the view not chosen builds no row; neither row reads the key."""
+        lists = [_block_from(self.roster, m.end() - 1) for m in re.finditer(r"\bflowcontainer = \{", self.roster)]
+        compact = [b for b in lists if "te_pa_firm_row = {" in b]
+        expanded = [b for b in lists if "te_pa_firm_row_expanded = {" in b]
+        self.assertEqual(len(compact), 1)
+        self.assertEqual(len(expanded), 1)
+        self.assertIn(f"visible = \"[Not( GetVariableSystem.HasValue( '{VIEW_KEY}', 'expanded' ) )]\"",
+                      _head(compact[0]))
+        self.assertIn("datamodel = \"[Country.MakeScope.GetList('te_pa_rows')]\"", _head(compact[0]))
+        self.assertIn(f"visible = \"[GetVariableSystem.HasValue( '{VIEW_KEY}', 'expanded' )]\"", _head(expanded[0]))
+        self.assertNotIn("te_pa_firm_row = {", expanded[0])
+        self.assertNotIn("te_pa_firm_row_expanded", compact[0])
+        for name in ("te_pa_firm_row",) + EXPANDED:
+            with self.subTest(type=name):
+                self.assertNotIn(VIEW_KEY, _type_body(self.gui, name))
+
+    def test_the_expanded_list_is_a_fixed_grid(self):
+        """A fixedgridbox of fixed rows, as vanilla's long lists are: the rows scrolled out of view are skipped
+        (gotcha #54), and the list's values are worked out ten times a second at most."""
+        at = self.roster.index("te_pa_firm_row_expanded = {")
+        grid_at = self.roster.rindex("fixedgridbox = {", 0, at)
+        grid = _block_from(self.roster, self.roster.index("{", grid_at))
+        self.assertIn("te_pa_firm_row_expanded = {", grid)
+        self.assertIn("datamodel = \"[Country.MakeScope.GetList('te_pa_rows')]\"", grid)
+        self.assertIn("max_update_rate = 10", grid)
+        self.assertIn("addcolumn = 480", grid)
+        self.assertIn(f"addrow = {ROW_H + 6}", grid)
+        self.assertRegex(grid, r"te_pa_firm_row_expanded = \{\s*datacontext = \"\[Scope\.GetScriptContainer\]\"")
+        self.assertIn(f"size = {{ 480 {ROW_H} }}", self.row[:200])
+
+    def test_the_expanded_row_reads_only_what_the_sync_writes(self):
+        """Every te_pa_r_ field the expanded row reads, in its markup and in the loc it shows, is one te_pa_row_sync
+        writes on the row; every value it reads is the row's (the window's and the tab's readers)."""
+        sync = _txt_block(_read(CORE_EFFECTS), "te_pa_row_sync")
+        written = set(re.findall(r"\bTO = (te_pa_r_\w+)", sync)) | set(re.findall(r"name = (te_pa_r_\w+)", sync))
+        text = self.bodies + "\n" + _loc_closure(self.loc, _keys_shown(self.bodies))
+        read = set(re.findall(r"\b(te_pa_r_\w+)", text))
+        for name in ("te_pa_r_funds", "te_pa_r_conn", "te_pa_r_stand", "te_pa_r_stand_anchor", "te_pa_r_cartel_ceil",
+                     "te_pa_r_cartel_st", "te_pa_r_cn_n", "te_pa_r_ladder_bold"):
+            self.assertIn(name, read)      # guard the parse
+        for name in sorted(read):
+            with self.subTest(field=name):
+                self.assertIn(name, written)
+        values = _read(WINDOW_VALUES) + _read(CORE_VALUES)
+        for name in sorted(set(re.findall(r"ScriptValue\('(\w+)'\)", self.bodies))):
+            with self.subTest(value=name):
+                self.assertRegex(values, rf"(?m)^{name} = ")
+                self.assertTrue(name.startswith(("te_pa_page_", "te_pa_row_")), name)
+
+    def test_it_keeps_every_hover_of_the_compact_row(self):
+        for hover in ("FancyTooltip_Company = {}", 'tooltip = "te_pa_row_goal_kw_tt"', 'tooltip = "te_pa_row_petition_tt"',
+                      'tooltip = "te_pa_row_bar_funds_tt"', 'tooltip = "te_pa_row_bar_conn_tt"',
+                      'tooltip = "te_pa_row_bar_stand_tt"', "te_pa_firm_open_button = {"):
+            with self.subTest(hover=hover):
+                self.assertIn(hover, self.bodies)
+        # the petition mark read live, and the arrow under the own-country guard, as the compact row's
+        self.assertIn("ObjectsEqual( Country.MakeScope.Var('te_pa_move_firm').GetCompany.Self, "
+                      "ScriptContainer.MakeScope.Var('te_pa_r_firm').GetCompany.Self )", self.row)
+        arrow_at = self.row.index("te_pa_firm_open_button = {")
+        self.assertIn("using = te_own_country_only", self.row[self.row.rindex("widget = {", 0, arrow_at):arrow_at])
+        self.assertIn("OpenCompanyPanel( Company.Self )", self.row)
+        # the name whole on its hover, as the window's list gives it
+        self.assertIn('tooltip = "te_pa_aw_switch_tt"', self.row)
+
+    def test_every_chip_has_its_compact_chips_hover(self):
+        """A chip in place of each compact chip: shown on the same test (the strength the row copies, 0 while the
+        state doesn't know of it), with the same hover; no chip the compact row doesn't have."""
+        compact = _type_body(self.gui, "te_pa_holding_chips")
+        chips = _instances(_type_body(self.gui, "te_pa_rx_chips"), "te_pa_rx_chip")
+        self.assertEqual(len(chips), len(CHIP_FIELDS))
+        self.assertEqual(len(_instances(compact, "te_pa_holding_chip")), len(CHIP_FIELDS))
+        for h, field in CHIP_FIELDS.items():
+            shown = f"visible = \"[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('{field}'), '(CFixedPoint)0' )]\""
+            hover = f'tooltip = "te_pa_chip_{h}_tt"'
+            with self.subTest(holding=h):
+                ours = [c for c in chips if hover in c]
+                self.assertEqual(len(ours), 1)
+                self.assertIn(shown, _head(ours[0]))
+                theirs = [c for c in _instances(compact, "te_pa_holding_chip") if hover in c]
+                self.assertIn(shown, theirs[0])
+        # each line in its order, shown while one of its chips is
+        lines = _type_body(self.gui, "te_pa_rx_chips")
+        self.assertEqual(lines.count('visible = "[Or( GreaterThan_CFixedPoint('), len(CHIP_LINES))
+        order = [re.search(r'tooltip = "te_pa_chip_(\w+)_tt"', c).group(1) for c in chips]
+        self.assertEqual(tuple(order), tuple(h for line in CHIP_LINES for h in line))
+
+    def test_a_chips_figure_is_its_strength_over_its_ceiling(self):
+        """Strength over ceiling ("91/85"), red while the holding stands above its ceiling or went unpaid last quarter
+        (te_pa_r_<h>_st, as a card's status); the strength alone while no ceiling is read (a firm before its first
+        quarter on this build); the concessions their count."""
+        chips = _instances(_type_body(self.raw, "te_pa_rx_chips"), "te_pa_rx_chip")
+        for h in ("cartel", "reg", "press", "town", "lab", "found"):
+            chip = next(c for c in chips if f'tooltip = "te_pa_chip_{h}_tt"' in c)
+            st = f"ScriptContainer.GetVariableValue('te_pa_r_{h}_st')"
+            ceil = f"ScriptContainer.GetVariableValue('te_pa_r_{h}_ceil')"
+            strength = f"[ScriptContainer.GetVariableValue('te_pa_r_{h}')|0]"
+            with self.subTest(holding=h):
+                self.assertIn(f'text = "te_pa_holding_{h}"', chip)
+                boxes = _instances(chip, "textbox")
+                alarm = [b for b in boxes if f"GreaterThan_CFixedPoint( {st}, '(CFixedPoint)0' )" in _head(b)
+                         and "And(" not in _head(b)]
+                self.assertEqual(len(alarm), 1)
+                self.assertIn(f'raw_text = "#R {strength}/[{ceil}|0]#!"', alarm[0])
+                plain = [b for b in boxes if f"EqualTo_CFixedPoint( {st}, '(CFixedPoint)0' )" in _head(b)]
+                self.assertEqual(len(plain), 2)
+                self.assertIn(f'raw_text = "#v {strength}/[{ceil}|0]#!"', plain[0])
+                self.assertIn(f"GreaterThan_CFixedPoint( {ceil}, '(CFixedPoint)0' )", _head(plain[0]))
+                self.assertIn(f'raw_text = "#v {strength}#!"', plain[1])
+                self.assertIn(f"Not( GreaterThan_CFixedPoint( {ceil}, '(CFixedPoint)0' ) )", _head(plain[1]))
+        cn = next(c for c in chips if 'tooltip = "te_pa_chip_concession_tt"' in c)
+        self.assertIn('text = "te_pa_aw_holding_cn"', cn)
+        self.assertIn("raw_text = \"#v [ScriptContainer.GetVariableValue('te_pa_r_cn_n')|0]#!\"", cn)
+        # a firm with none reads No Holdings, on the row's own count
+        self.assertIn("ScriptValue('te_pa_row_holdings_count'), '(CFixedPoint)0' ) )]\"", self.row)
+        self.assertIn('text = "te_pa_rx_no_holdings"', self.row)
+        self.assertEqual(self.loc["te_pa_rx_no_holdings"], "No Holdings")
+
+    def test_the_currencies_and_the_figures(self):
+        """The three currencies, each its label and figure over a bar of 152 (the compact's 40); Standing also where
+        it drifts to while that is read and a point or more away; Market Power and Boldness on the head, or "Not read
+        yet" before the firm's first turn on this build, as the page says over Market Power's parts."""
+        cells = _instances(self.row, "te_pa_rx_currency")
+        self.assertEqual(len(cells), 3)
+        for cell, (label, field, top) in zip(cells, (("funds", "te_pa_r_funds_fill", "1"),
+                                                      ("conn", "te_pa_r_conn", "100"),
+                                                      ("stand", "te_pa_r_stand", "100"))):
+            with self.subTest(currency=label):
+                self.assertIn(f'text = "te_pa_rx_l_{label}"', cell)
+                self.assertIn(f"value = \"[FixedPointToFloat( ScriptContainer.GetVariableValue('{field}') )]\"", cell)
+                self.assertIn(f"max = {top}", cell)
+        self.assertIn("'te_pa_rx_funds', 'te_pa_rx_funds_small'", cells[0])
+        self.assertIn("ScriptValue('te_pa_page_stand_drifts')", cells[2])
+        self.assertIn("'te_pa_rx_stand_drift', 'te_pa_rx_stand'", cells[2])
+        self.assertIn("|K]", self.loc["te_pa_rx_funds"])
+        self.assertIn("te_pa_r_stand_anchor", self.loc["te_pa_rx_stand_drift"])
+        drifts = _no_comments(_txt_block(_read(WINDOW_VALUES), "te_pa_page_stand_drifts"))
+        for line in ("has_variable = te_pa_r_stand_anchor", "var:te_pa_r_stand_anchor > 0",
+                     "te_pa_page_stand_gap >= 1", "te_pa_page_stand_gap <= -1"):
+            self.assertIn(line, drifts)
+        cur = _type_body(self.gui, "te_pa_rx_currency")
+        self.assertIn("size = { 152 32 }", cur)
+        self.assertIn("size = { 152 8 }", cur)
+        self.assertGreaterEqual(152, 2 * 40)
+        # Market Power and Boldness, read; else Not read yet
+        read = "GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_page_power_read'), '(CFixedPoint)0' )"
+        self.assertIn(f'visible = "[{read}]"', self.row)
+        self.assertIn(f'visible = "[Not( {read} )]"', self.row)
+        self.assertIn('text = "te_pa_aw_not_read"', self.row)
+        for label, hover in (("te_pa_aw_power", "te_pa_det_share_tt"), ("te_pa_aw_bold", "te_pa_det_bold_tt")):
+            self.assertIn(f'text = "{label}"', self.row)
+            self.assertIn(f'tooltip = "{hover}"', self.row)
+        self.assertIn("ScriptValue('te_pa_row_power_points')|0]", self.row)
+        self.assertIn("GetVariableValue('te_pa_r_ladder_bold')|0]", self.row)
+
+    def test_the_goal_and_its_reading(self):
+        """The goal's concept link under the name, and the reading behind it on its own two lines: the reason's
+        keyword (a concept link) and its sentence, the compact goal cell's hover (te_pa_row_goal_why), each cell
+        with that hover and no hover on the words' textboxes (the keyword's shape)."""
+        self.assertIn("text = \"[ScriptContainer.GetCustom('te_pa_row_goal_short')]\"", self.row)
+        self.assertIn("text = \"[ScriptContainer.GetCustom('te_pa_row_goal_why')]\"", self.row)
+        for word in ("te_pa_row_goal_short", "te_pa_row_goal_why"):
+            at = self.row.index(f"GetCustom('{word}')")
+            cell = _block_from(self.row, self.row.index("{", self.row.rindex("widget = {", 0, at)))
+            with self.subTest(cell=word):
+                self.assertIn('tooltip = "te_pa_row_goal_kw_tt"', _head(cell))
+                for box in _instances(cell, "textbox"):
+                    self.assertNotIn("tooltip", box)
+
+    def test_the_width_budget(self):
+        """Every cell fits its longest text in the 480 of both layouts (the window's column and the full screen's
+        are 520 with 480 inside), and each line of cells sums to the 472 inside the row's margins."""
+        from test_private_actors_tab import UNITS, _Budget
+        budget = type("B", (_Budget, unittest.TestCase), {"runTest": lambda self: None})()
+        budget.setUpClass()
+        per = UNITS["row"] * 1.1
+        row = self.row
+        # the head: the icon 36 at 4, the name 380 at 46, the mark 18 at 430, the arrow 24 at 452; under the name
+        # the goal 156 at 46 and Market Power and Boldness 146 + 8 + 110 at 208
+        for x, w in ((4, 36), (46, 380), (430, 18), (452, 24)):
+            self.assertRegex(row, rf"position = \{{ {x} [34] \}}\s*size = \{{ {w} ")
+        self.assertLessEqual(46 + 380, 430)
+        self.assertLessEqual(452 + 24, 476)
+        self.assertIn("position = { 46 26 }\n\t\t\tsize = { 156 22 }", row)
+        self.assertIn("position = { 208 26 }\n\t\t\tsize = { 264 22 }", row)
+        self.assertEqual(146 + 8 + 110, 264)
+        self.assertLessEqual(208 + 264, 476)
+        self.assertIn("size = { 146 22 }", row)
+        self.assertIn("size = { 110 22 }", row)
+        for g in GOALS:
+            budget.fits(f"te_pa_goal_link_short_{g}", 156, "row")
+        budget.fits("te_pa_goal_0", 156, "row")
+        budget.fits("te_pa_aw_power", 114, "row")
+        budget.fits("te_pa_aw_bold", 76, "row")
+        self.assertLessEqual(3 * per, 30)                 # a figure to 100
+        budget.fits("te_pa_aw_not_read", 264, "row")
+        # the name: one line of 380, at 17 down to 12 before it elides; most names fit at 17, and the whole name is
+        # on its hover
+        self.assertIn("fontsize_min = 12", row)
+        self.assertLessEqual(len("United Eastern Thrace Paper Producers") * per, 380)
+        # the reading: two lines of 472 for every reason, with any good the game names and any law of 30 letters or
+        # fewer; the few longer laws (the two labor ministries, two banking laws, the guilds) may take a third line
+        # on a law reason, which elides, the whole reading on the cell's hover
+        per_line = 472 / per
+        goods = _names_of("te_pa_row_reason_good")
+        laws = _names_of("te_pa_row_reason_law")
+        self.assertGreater(len(goods), 50)
+        self.assertGreater(len(laws), 40)
+        self.assertLessEqual(len([law for law in laws if len(law) > 30]), 5)
+        for code in sorted(reason_codes()):
+            kw = next(name for key, (name, codes) in KEYWORDS.items() if code in codes)
+            raw = self.loc[f"te_pa_reason_{code}"]
+            names = goods if "reason_good" in raw else [law for law in laws if len(law) <= 30] if "reason_law" in raw \
+                else [""]
+            for name in names:
+                text = raw.replace("[ScriptContainer.GetCustom('te_pa_row_reason_good')]", name)
+                text = text.replace("[ScriptContainer.GetCustom('te_pa_row_reason_law')]", name)
+                text = re.sub(r"\[[^\[\]]*\]", "100%", text)
+                lines = _wrap(f"{kw}: {text}.", per_line)
+                if len(lines) > 2:
+                    with self.subTest(code=code, name=name):
+                        self.fail(lines)
+        self.assertIn("maximumsize = { 472 44 }", row)
+        reading = _block_from(row, row.index("{", row.rindex("textbox = {", 0, row.index("te_pa_row_goal_why"))))
+        self.assertIn("elide = right", reading)
+        self.assertIn("ScriptContainer.GetCustom('te_pa_row_goal_why')", self.loc["te_pa_row_goal_kw_tt"])
+        # the currencies: three cells of 152 with 8 between; each label and figure side by side within its cell
+        self.assertEqual(3 * 152 + 2 * 8, 472)
+        for x in (0, 160, 320):
+            self.assertIn(f"position = {{ {x} 0 }}", row)
+        cur = _type_body(self.gui, "te_pa_rx_currency")
+        self.assertIn("max_width = 108", cur)
+        self.assertIn("max_width = 76", cur)
+        for label in ("funds", "conn", "stand"):
+            budget.fits(f"te_pa_rx_l_{label}", 108, "row")
+        budget.fits("te_pa_rx_funds", 76, "row", "999.9M")
+        budget.fits("te_pa_rx_funds_small", 76, "row", "999")
+        budget.fits("te_pa_rx_conn", 76, "row", "100")
+        # the drift shows only a point or more away, so its two figures never both print 100: "100 → 99" at most
+        self.assertLessEqual(len("100 → 99") * per, 76)
+        for label, figure in (("Funds", "£999.9M"), ("Connections", "100"), ("Standing", "100 → 99")):
+            with self.subTest(cell=label):
+                self.assertLessEqual((len(label) + len(figure)) * per, 152)
+        # the holdings: three lines of chips in the 472, each chip its icon 20, 3, its name, 3, its figure
+        chips_type = _type_body(self.gui, "te_pa_rx_chip")
+        self.assertIn("size = { 20 20 }", chips_type)
+        self.assertIn("spacing = 3", chips_type)
+        self.assertIn("max_width = 170", chips_type)
+        figure = _block_from(self.gui, self.gui.index("{", self.gui.index("template te_pa_rx_chip_figure")))
+        self.assertIn("max_width = 66", figure)
+        self.assertGreaterEqual(_type_body(self.raw, "te_pa_rx_chips").count("using = te_pa_rx_chip_figure"), 19)
+        self.assertLessEqual(len("100/100") * per, 66)
+        lines = _type_body(self.gui, "te_pa_rx_chips")
+        self.assertIn("spacing = 8", lines)
+        names = {h: budget.shown(f"te_pa_holding_{h}") for h in ("cartel", "reg", "press", "town", "lab", "found")}
+        names["concession"] = budget.shown("te_pa_aw_holding_cn")
+        figures = {h: "100/100" for h in names}
+        figures["concession"] = "165"
+        for line in CHIP_LINES:
+            need = sum(20 + 3 + len(names[h]) * per + 3 + len(figures[h]) * per for h in line) + 8 * (len(line) - 1)
+            with self.subTest(line=line):
+                self.assertLessEqual(need, 472, f"{line}: {need:.0f}")
+        for h, name in names.items():
+            with self.subTest(name=name):
+                self.assertLessEqual(len(name) * per, 170)
+        # the lines: three of 22 with 2 between in the region of 70, from 136 to the row's 4 under them
+        self.assertIn("position = { 4 136 }\n\t\t\tsize = { 472 70 }", row)
+        self.assertEqual(136 + 3 * 22 + 2 * 2 + 4, ROW_H)
+        # the heading: "Firms" at the left, the count in its slot of 92 at 204, the buttons 88 + 4 + 88 at 300
+        head = _type_body(self.gui, "te_pa_roster_heading")
+        self.assertIn("position = { 204 0 }", head)
+        self.assertIn("size = { 92 30 }", head)
+        self.assertIn("position = { 300 3 }", head)
+        self.assertEqual(300 + 88 + 4 + 88, 480)
+        button = _type_body(self.gui, "te_pa_view_button")
+        self.assertIn("size = { 88 24 }", button)
+        self.assertIn("max_width = 80", button)
+        for view in ("compact", "expanded"):
+            budget.fits(f"te_pa_roster_view_{view}", 80, "row")
+        budget.fits("te_pa_roster_header", 200, "heading")
+        budget.fits("te_pa_roster_count", 92, "row")
+
+    def test_the_new_texts_are_plain_and_neutral(self):
+        """Another country's tab shows the same rows: no "we", "our" or "us", no em dash, and each hover under the
+        long-tooltip audit's 500."""
+        keys = ["te_pa_roster_view_compact", "te_pa_roster_view_expanded", "te_pa_roster_view_compact_tt",
+                "te_pa_roster_view_expanded_tt", "te_pa_rx_l_funds", "te_pa_rx_l_conn", "te_pa_rx_l_stand",
+                "te_pa_rx_funds", "te_pa_rx_funds_small", "te_pa_rx_conn", "te_pa_rx_stand", "te_pa_rx_stand_drift",
+                "te_pa_rx_no_holdings"]
+        for key in keys:
+            with self.subTest(key=key):
+                text = _loc_closure(self.loc, {key})
+                self.assertNotRegex(text, r"(?i)\b(we|our|us)\b")
+                self.assertNotIn("—", text)
+                self.assertLess(len(text), 500)
 
 
 if __name__ == "__main__":

@@ -33,7 +33,8 @@ the scales and the row's figures (items 173 to 175) and two fixes from the smoke
 200, and the `state_card_list` self-check); the polish after the first look in game adds items 201 to 205, and the
 goals as concepts items 206 to 208. The owner's additions of 2026-11-29 add the four sources of Standing (items 209 to
 212, and the `wage_share` self-check), a pledge kept while the rule is off (item 213) and the firm's page's
-Standing breakdown (item 214). The concessions track adds the legal bases, privilege and the host's Concession
+Standing breakdown (item 214), the roster's two views (item 215), the goal's chance, the refusals' cost and Reach's
+readings (items 216 to 220). The concessions track adds the legal bases, privilege and the host's Concession
 Privileges, frontier trade, the draw of investment, the petition for investment rights and Corporate Concessions
 (items 240 to 254, and the `rights_treaty`, `cn_privilege_cost`, `concession_draw` and `cc_names_firm` self-checks).
 
@@ -745,7 +746,7 @@ python3 scripts/analysis/ai_probe_report.py report <run folder>/fixture_debug.lo
     monopoly, no Connections and no Petty Bourgeoisie modifier. A Favored firm's default and an AI government's answer
     do the same.
 153. **The backers' cost holds.** Bring Suit against a firm at Standing 80: its executive's group shows "State Action
-    Against Its Firm" at −3 approval (a rung of half points), and a month later still about −3, decaying slowly, not 0.
+    Against Its Firm" at −3 approval (a rung of whole points), and a month later still about −3, decaying slowly, not 0.
 154. **Favoring a firm costs its rivals.** Favor one of two firms of ours that share a main building type: at each
     quarter the other's Standing falls by 2 (on its row), down toward 30 over a few years, and stops falling once the
     first is Tolerated again. A firm in another sector is untouched.
@@ -1058,6 +1059,64 @@ good (−10 to +5).
     Cartel its known cartel's strength, Foundation its strength and the 2 a year. A firm before its first quarter on
     this build shows "Not read yet" over the terms and its Drifting To row under it, nothing out of place. The
     column runs about eight lines longer: scroll it to Goals and say whether it reads too long beside the holdings.
+
+### The roster's two views (the owner, 2026-11-29)
+
+215. **Compact and Expanded.** (a) *Switching.* At the right of the Firms heading, beside the count, two buttons read
+    Compact and Expanded, the one in force greyed; Compact is in force on a fresh launch. Click Expanded: the list
+    becomes a card a firm, and Compact's button lights. Close the window, reopen it, and switch to full screen: the
+    view holds in both layouts and in another country's Private Actors tab in National Info, which shows the same
+    buttons. Compact draws exactly the one-line rows as before. (b) *What a card shows.* On a firm like Eastern Thrace
+    Fabrics: its icon (hover for the company, click to open it) and its name on one line, the petition mark and the
+    arrow at the right; under the name its goal (hover the word for the goal's concept, the cell for the reading),
+    Market Power and Boldness with the page's hovers; the reading behind the goal on its own line ("Market Power: its
+    Market Power is 85."), the keyword a concept link; Funds, Connections and Standing as long bars with their figures
+    (Funds in money, abbreviated from 1,000; Standing "55 → 62" while it drifts a point or more, and its figure alone
+    at rest), each with the compact bar's hover; and its holdings as chips with their names and strength over their
+    ceiling ("91/85" in red for a cartel above its ceiling, "60/60" plain for a press at its ceiling, "Concessions 2").
+    Say whether the card reads too tall: it is 210 high, about four firms to the screenshot's full screen against
+    seventeen compact. (c) *No holdings.* A firm with none reads "No Holdings", and its hover lists what a holding is.
+    A secret cartel draws no chip. (d) *A long name.* "United Eastern Thrace Paper Producers" reads whole at 17; a
+    longer one shrinks toward 12 and then elides, with the whole name on its hover. A law reason naming one of the
+    five longest laws (the labor ministries) may elide its reading's third line, the whole reading on the hover. (e)
+    *Twenty firms.* On a late save with twenty firms or more, scroll the expanded list in the window and full screen:
+    note any hitch against the compact list (its rows out of view should cost nothing), and that each card's bars and
+    chips sit at the same height as its neighbors'. (f) *Before a firm's first turn.* On a save from before the second
+    pass, a firm not yet read shows "Not read yet." where Market Power and Boldness go, its chips' strength without a
+    ceiling, and Standing without a drift, nothing out of place.
+
+### Second pass: Dominance, chance, refusals and Reach (the owner, 2026-11-29)
+
+216. **Size the Trade Advantage ends.** On a save made a year or more after this build, run
+    `scripts/analysis/pa_save_scan.py` and read its two new lines: the raw trade advantage's spread (min, p10, p25,
+    p50, p75, p90, p95, max) with the counts of firms at or above +0.2 and at or below −0.1, and the raw world
+    share's spread. Move `te_pa_reach_adv_lo` and `te_pa_reach_adv_hi` so that few firms read full (the owner: "full
+    should be rare - it implies a lot of market power"), keeping par below a half.
+217. **The two hovers print the firm's own reading.** Hover a firm's Trade Advantage and World Share before its first
+    turn on this build: both say "Now: not read yet." After its turn: "Now: +x% against par" (signed and colored) and
+    "Now: x.x% of the world's supply". The ends read −10% and +20%, and par 33%. A quarter of the world's supply
+    reads 50% of the World Share part.
+218. **Chance in the goal's score.** A goal's hover on the firm's page shows "Chance this turn: ±x.x" only for a goal
+    with any pressure, never more than 5 either way, and the bar is not cut short at its right end. Over ten years no
+    firm goes back and forth between two goals year after year.
+219. **A refusal's cost.** Refuse a petition for a charter and one for a suit: each hover gives the Connections line
+    and the Grievance line with what each means, the firm loses 10 Connections and gains a point of Grievance, and
+    Stand Aside does neither.
+220. **Dominance is held by fewer firms.** After ten years on this build, the save scan's "firms seeking Dominance" is
+    well under a half of the firms, and no other goal is held by more than about four firms in ten. Say which goal is
+    the most common.
+221. **Grievance fades.** Refuse two petitions from one firm, or take any two rulings against it, and note its
+    Grievance on its page (2.0) and the Grievance term of its Boldness (+16). After its next turn it reads 1.9 and the
+    term +15, and the page's Grievance hover and the Boldness bar's hover give the fade as 5% a year. A firm that never
+    had one reads "None". Rescue a firm whose Grievance has faded below one: it reads "None" after, never a negative
+    figure.
+222. **A firm asks for a trade policy.** Under Protectionism, find a firm whose market exports its output (its page's
+    trade readings) seeking A Friendly Law: once Free Trade favors it more than any law of its sector, its reason
+    names Free Trade and its petition asks for it, the firms whose output the market imports stand against it and the
+    exporters for it, and the end event names Free Trade. Take it up: the pledge is kept when Free Trade is enacted
+    within two years. Under Free Trade a firm whose output the market imports asks for Protectionism. No firm asks
+    for Isolationism, the Canton System or Sakoku. While Mercantilism is enacted from Protectionism, exporters back
+    the side for it; enacted from Free Trade, against it.
 
 ### Second pass: concessions (the Concessions track, Tasks C1 to C7)
 

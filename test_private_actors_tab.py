@@ -346,8 +346,17 @@ class StructureTest(unittest.TestCase):
                 self.assertIn(f'text = "te_pa_goal_link_short_{g}"', goals)
                 self.assertIn(f"GetVariableValue('te_pa_r_s_{g}')", goals)
                 tip = self.loc[f"te_pa_aw_goal_{n}_tt"] + self.loc[f"te_pa_aw_goal_{n}_fig"]
-                for kind in ("p", "w", "s"):
+                for kind in ("p", "w", "s", "n"):
                     self.assertIn(f"GetVariableValue('te_pa_r_{kind}_{g}')", tip)
+                # this turn's chance (the owner's randomness of 2026-11-29): its own line under the figures, signed
+                # and colored as the page's other signed figures, and none while it is 0 or unread (the row's copy is
+                # 0 then); the figures line alone in its place, so no loc value starts with a line break (rule 8)
+                self.assertIn(f"SelectLocalization( Not( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue("
+                              f"'te_pa_r_n_{g}'), '(CFixedPoint)0' ) ), 'te_pa_aw_goal_{n}_chance', "
+                              f"'te_pa_aw_goal_{n}_fig' )", self.loc[f"te_pa_aw_goal_{n}_tt"])
+                self.assertEqual(self.loc[f"te_pa_aw_goal_{n}_chance"],
+                                 f"$te_pa_aw_goal_{n}_fig$\\nChance this turn: "
+                                 f"[ScriptContainer.GetVariableValue('te_pa_r_n_{g}')|+1]")
 
     def test_a_rows_hovers_read_the_row_alone(self):
         """A tooltip inside a datamodel item renders with the item's datacontext only (gotcha #24): each hover
@@ -355,7 +364,9 @@ class StructureTest(unittest.TestCase):
         GetPlayer under the guard, never the tab's Country."""
         # (the firm's page in the window, the second pass's Task W2: test_private_actors_window.py's WindowTest)
         types = ("te_pa_firm_row", "te_pa_goal_held_icon", "te_pa_holding_chips", "te_pa_currency",
-                 "te_pa_ledger_row", "te_pa_row_bar", "te_pa_firm_open_button")
+                 "te_pa_ledger_row", "te_pa_row_bar", "te_pa_firm_open_button",
+                 # the roster's expanded view (test_private_actors_window.py's RosterViewTest)
+                 "te_pa_firm_row_expanded", "te_pa_rx_currency", "te_pa_rx_chips", "te_pa_rx_chip")
         seen = set()
         for name in types:
             body = _type_body(self.gui, name)
@@ -383,7 +394,9 @@ class StructureTest(unittest.TestCase):
                                                                   "te_pa_move_firm", "te_pa_pt_firm",
                                                                   "te_pa_actor_focus",
                                                                   # W2: the window's two client-side flags
-                                                                  "te_pa_holdings_all_open", "te_pa_property_open"}
+                                                                  "te_pa_holdings_all_open", "te_pa_property_open",
+                                                                  # the roster's view (Compact or Expanded)
+                                                                  "te_pa_roster_view"}
         keys = {k for k in keys if not k.startswith(("te_pa_r_", "te_pa_l_", "te_pa_tab_", "te_pa_row_holdings"))
                 and not k.endswith("_sgui")}
         # Task 5a's Politics section: the guarded readers it calls (te_pa_pol_*, te_pa_politics_values.txt), its list

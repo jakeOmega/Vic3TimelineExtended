@@ -7,7 +7,9 @@
 # view of it: a secret holding's strength is 0 on the row (te_pa_cartel_shown_value), so it ranks 0 and draws no card.
 # Four values read the country's lists the page shows already, each line of them public: its concessions abroad
 # (te_pa_ab_out, a concession kept quietly left out) and its ledger lines (te_pa_ledger_view, a line still secret left
-# out). Nothing here is stored; the page reads each while it is shown.
+# out). The cartel suit's (te_pa_page_case_*) read the row's firm itself, since a chance the player acts on is read
+# live (gui_style_guide.md), and only its values as the state can know them. Nothing here is stored; the page reads
+# each while it is shown.
 #
 # Names: te_pa_row_holding_rank_<h> (the plan's), every other te_pa_page_. The te_pa_row_*_points and te_pa_v_* values
 # are the rules' (te_pa_core_values.txt and the rest); none of those names is defined here.
@@ -477,6 +479,48 @@ te_pa_page_holding_pos_cn = {
 }
 
 # ---------------------------------------------------------------------------
+# The cartel's suit (te_pa_card_cartel): its chance and terms as the state can know them, for Bring Suit's hover and
+# the card's line while the case runs, read live from the row's firm (te_pa_actions_values.txt § Bring suit), never
+# from a stored copy, and the terms rounded for print, so a "-0" never shows. A regulator captured in secret is in
+# none of them (te_pa_case_chance_shown_value, te_pa_case_influence_shown_term).
+# ---------------------------------------------------------------------------
+
+te_pa_page_case_chance = {
+	value = 0
+	var:te_pa_r_firm ?= { add = te_pa_case_chance_shown_value }
+}
+te_pa_page_case_strength = {
+	value = 0
+	var:te_pa_r_firm ?= { add = te_pa_case_strength_term }
+	round = yes
+}
+te_pa_page_case_influence = {
+	value = 0
+	var:te_pa_r_firm ?= { add = te_pa_case_influence_shown_term }
+	round = yes
+}
+te_pa_page_case_press = {
+	value = 0
+	var:te_pa_r_firm ?= { add = te_pa_case_press_term }
+	round = yes
+}
+te_pa_page_case_more = {
+	value = 0
+	var:te_pa_r_firm ?= { add = te_pa_case_press_more_term }
+	round = yes
+}
+# The share of the court either side can sway, 0 to 1, for the Judicial Independence line.
+te_pa_page_case_sway = {
+	value = 0
+	var:te_pa_r_firm ?= { add = te_pa_case_sway_value }
+}
+# 1 while a cartel suit of the state's runs against the row's firm: the card's line and the three pressure buttons.
+te_pa_page_case_pressable = {
+	value = 0
+	var:te_pa_r_firm ?= { add = te_pa_case_pressable_value }
+}
+
+# ---------------------------------------------------------------------------
 # What each section reads to say "Not read yet": 1 once any of its figures is other than 0. A field the second pass
 # added reads 0 until a firm's first turn or quarter on this build (a save's firms from the first version).
 # ---------------------------------------------------------------------------
@@ -613,6 +657,34 @@ te_pa_page_sn_lift = {
 		limit = { has_variable = te_pa_r_stand_anchor }
 		value = var:te_pa_r_stand_anchor
 		subtract = te_pa_page_sn_rest
+	}
+}
+
+# The roster's expanded row (te_pa_firm_row_expanded): how far the anchor Standing drifts to stands from Standing, and
+# 1 while the anchor has been read (a firm before its first quarter on this build has none) and stands a point or more
+# away, when the row prints "55 → 62"; else it prints Standing alone. A point or more, so the two figures, each cut
+# toward zero, never both print 100 and the cell's widest is "100 → 99".
+te_pa_page_stand_gap = {
+	value = 0
+	if = {
+		limit = { has_variable = te_pa_r_stand_anchor has_variable = te_pa_r_stand }
+		value = var:te_pa_r_stand_anchor
+		subtract = var:te_pa_r_stand
+	}
+}
+
+te_pa_page_stand_drifts = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_pa_r_stand_anchor
+			var:te_pa_r_stand_anchor > 0
+			OR = {
+				te_pa_page_stand_gap >= 1
+				te_pa_page_stand_gap <= -1
+			}
+		}
+		value = 1
 	}
 }
 

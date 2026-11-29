@@ -28,7 +28,9 @@
 #      (an effect that saves scope:te_pa_move_nom_target if the move has a target, then calls
 #      te_pa_move_nominate = { KIND = <token> }), placed in the goal's te_pa_act_<g> list where it fits.
 #   3. Its three answers, company scope (the petitioner; scope:te_pa_home its country, scope:te_pa_mv_target the
-#      target): te_pa_answer_<token>_grant, _stand, _refuse. The frame logs the line and gives the refusal's Grievance.
+#      target): te_pa_answer_<token>_grant, _stand, _refuse. The frame logs the line and gives the refusal's Grievance;
+#      the kind's _refuse costs the firm Connections (custom_tooltip te_pa_move_refuse_conn_tt around te_pa_conn_set =
+#      { TO = te_pa_conn_after_refuse WHY = ev }), unless its refusal is an outcome of its own (RefusalTest's list).
 #   4. Its end event (the player's): the kind's text, four options calling te_pa_move_grant, _stand and _refuse with
 #      te_pa_move_why 0, and the default, te_pa_move_default (the posture decides). Each checks te_pa_on.
 #   5. Its AI weight block: te_pa_ai_lean_<token> (company scope, signed, positive toward Grant),
@@ -400,7 +402,10 @@ te_pa_move_clear = {
 # ---------------------------------------------------------------------------
 # Company scope, the petitioner (scope:te_pa_home its country, scope:te_pa_mv_target the move's target if it has
 # one). KIND the kind's token. The caller sets te_pa_move_why on the firm first (0 for a player's own answer). Each
-# runs the kind's answer, logs it and copies the row. Only a refusal is a ruling against the firm: Grievance +1.
+# runs the kind's answer, logs it and copies the row. Only a refusal is a ruling against the firm: Grievance +1 here,
+# and in each kind's own refusal the Connections it costs (te_pa_move_refuse_conn through te_pa_conn_after_refuse and
+# te_pa_move_refuse_conn_tt, the owner's rule of 2026-11-29; protection's Forbid costs its own 30, and relief's Let it
+# fail is an outcome of its own). A new kind's _refuse calls the same two.
 
 te_pa_move_grant = {
 	te_pa_answer_$KIND$_grant = yes

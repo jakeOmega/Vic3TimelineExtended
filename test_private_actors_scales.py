@@ -434,7 +434,7 @@ class SeamTest(unittest.TestCase):
             for name in names:
                 if "<h>" in name:
                     rows += [name.replace("<h>", h) for h in holdings]
-                elif re.search(r"<(src|use|term)>", name):
+                elif re.search(r"<(src|use|term|g)>", name):
                     rows += [re.sub(r"<\w+>", item, name) for item in lists]
                 else:
                     rows.append(name)
@@ -448,7 +448,8 @@ class SeamTest(unittest.TestCase):
         self.assertGreaterEqual(len(rows), 64)
         self.assertEqual(abroad, ["te_pa_ab_ceil", "te_pa_ab_price", "te_pa_ab_upk", "te_pa_ab_st"])
         for expect in ("te_pa_r_reach_world", "te_pa_r_mkt_levels", "te_pa_r_lab_st", "te_pa_r_inc_other",
-                       "te_pa_r_out_abroad", "te_pa_r_conn_ev", "te_pa_r_bd_reach", "te_pa_r_hq_state"):
+                       "te_pa_r_out_abroad", "te_pa_r_conn_ev", "te_pa_r_bd_reach", "te_pa_r_hq_state",
+                       "te_pa_r_n_inputs", "te_pa_r_n_survival"):
             self.assertIn(expect, rows)
         sync = block(CORE_EFFECTS, "te_pa_row_sync")
         for name in rows:

@@ -15032,6 +15032,9 @@ te_pa_gen_law_pick = {
 	te_pa_gen_law_pick_open = { LAW = law_unregulated_donations N = 51 }
 	te_pa_gen_law_pick_open = { LAW = law_donation_limits N = 52 }
 	te_pa_gen_law_pick_open = { LAW = law_publicly_funded_elections N = 53 }
+	te_pa_gen_law_pick_open = { LAW = law_free_trade N = 54 }
+	te_pa_gen_law_pick_open = { LAW = law_protectionism N = 55 }
+	te_pa_gen_law_pick_open = { LAW = law_mercantilism N = 56 }
 	if = {
 		limit = { owner = { enacting_any_law = yes } }
 		te_pa_gen_law_pick_enacting = { LAW = law_traditionalism N = 1 }
@@ -15082,6 +15085,9 @@ te_pa_gen_law_pick = {
 		te_pa_gen_law_pick_enacting = { LAW = law_unregulated_donations N = 51 }
 		te_pa_gen_law_pick_enacting = { LAW = law_donation_limits N = 52 }
 		te_pa_gen_law_pick_enacting = { LAW = law_publicly_funded_elections N = 53 }
+		te_pa_gen_law_pick_enacting = { LAW = law_free_trade N = 54 }
+		te_pa_gen_law_pick_enacting = { LAW = law_protectionism N = 55 }
+		te_pa_gen_law_pick_enacting = { LAW = law_mercantilism N = 56 }
 	}
 }
 
@@ -15455,6 +15461,39 @@ te_pa_gen_law_selfcheck = {
 		change_variable = { name = te_pa_sc_law_open add = 1 }
 		if = {
 			limit = { NOT = { has_technology_researched = keynesian_economics } }
+			change_variable = { name = te_pa_sc_law_open_untech add = 1 }
+		}
+	}
+	if = {
+		limit = {
+			NOT = { has_law = law_type:law_free_trade }
+			any_law = { type = law_type:law_free_trade law_is_available = yes }
+		}
+		change_variable = { name = te_pa_sc_law_open add = 1 }
+		if = {
+			limit = { NOT = { has_technology_researched = international_trade } }
+			change_variable = { name = te_pa_sc_law_open_untech add = 1 }
+		}
+	}
+	if = {
+		limit = {
+			NOT = { has_law = law_type:law_protectionism }
+			any_law = { type = law_type:law_protectionism law_is_available = yes }
+		}
+		change_variable = { name = te_pa_sc_law_open add = 1 }
+		if = {
+			limit = { NOT = { has_technology_researched = stock_exchange } }
+			change_variable = { name = te_pa_sc_law_open_untech add = 1 }
+		}
+	}
+	if = {
+		limit = {
+			NOT = { has_law = law_type:law_mercantilism }
+			any_law = { type = law_type:law_mercantilism law_is_available = yes }
+		}
+		change_variable = { name = te_pa_sc_law_open add = 1 }
+		if = {
+			limit = { NOT = { has_technology_researched = international_trade } }
 			change_variable = { name = te_pa_sc_law_open_untech add = 1 }
 		}
 	}

@@ -377,6 +377,24 @@ te_pa_gen_law_open_law_publicly_funded_elections = {
 	has_technology_researched = keynesian_economics
 }
 
+te_pa_gen_law_open_law_free_trade = {
+	NOT = { has_law = law_type:law_free_trade }
+	any_law = { type = law_type:law_free_trade law_is_available = yes }
+	has_technology_researched = international_trade
+}
+
+te_pa_gen_law_open_law_protectionism = {
+	NOT = { has_law = law_type:law_protectionism }
+	any_law = { type = law_type:law_protectionism law_is_available = yes }
+	has_technology_researched = stock_exchange
+}
+
+te_pa_gen_law_open_law_mercantilism = {
+	NOT = { has_law = law_type:law_mercantilism }
+	any_law = { type = law_type:law_mercantilism law_is_available = yes }
+	has_technology_researched = international_trade
+}
+
 # Scope: a country. It is enacting a law of a covered group (any of the group's laws in the law table).
 
 te_pa_gen_enacting_lawgroup_economic_system = {
@@ -484,6 +502,17 @@ te_pa_gen_enacting_lawgroup_electoral_finance = {
 		is_enacting_law = law_type:law_unregulated_donations
 		is_enacting_law = law_type:law_donation_limits
 		is_enacting_law = law_type:law_publicly_funded_elections
+	}
+}
+
+# Scope: a country. It is enacting a trade policy no firm asks for, one closed to trade
+# (private_actors_config.TRADE_POLICIES): te_pa_trade_enacting_burden_value's case. The policies a firm
+# may ask for are in the law pick, so their enactment is read there, once.
+te_pa_gen_trade_enacting_closed = {
+	OR = {
+		is_enacting_law = law_type:law_isolationism
+		is_enacting_law = law_type:law_canton_system
+		is_enacting_law = law_type:law_sakoku
 	}
 }
 
@@ -7441,6 +7470,9 @@ te_pa_gen_law_n_in_force = {
 		AND = { var:$VAR$ ?= 51 has_law = law_type:law_unregulated_donations }
 		AND = { var:$VAR$ ?= 52 has_law = law_type:law_donation_limits }
 		AND = { var:$VAR$ ?= 53 has_law = law_type:law_publicly_funded_elections }
+		AND = { var:$VAR$ ?= 54 has_law = law_type:law_free_trade }
+		AND = { var:$VAR$ ?= 55 has_law = law_type:law_protectionism }
+		AND = { var:$VAR$ ?= 56 has_law = law_type:law_mercantilism }
 	}
 }
 
@@ -7561,6 +7593,9 @@ te_pa_gen_law_n_open = {
 		AND = { var:$VAR$ ?= 51 te_pa_gen_law_open_law_unregulated_donations = yes }
 		AND = { var:$VAR$ ?= 52 te_pa_gen_law_open_law_donation_limits = yes }
 		AND = { var:$VAR$ ?= 53 te_pa_gen_law_open_law_publicly_funded_elections = yes }
+		AND = { var:$VAR$ ?= 54 te_pa_gen_law_open_law_free_trade = yes }
+		AND = { var:$VAR$ ?= 55 te_pa_gen_law_open_law_protectionism = yes }
+		AND = { var:$VAR$ ?= 56 te_pa_gen_law_open_law_mercantilism = yes }
 	}
 }
 

@@ -230,6 +230,10 @@ KEEP_IN_LIST = {
                   "while its concession stands, a broken pledge for five years, a reversal for two, a play's reduced "
                   "infamy for two), each standing for a firm's concession the ledger names; the Private Actors tab's "
                   "detail and ledger show the cause, and All Modifiers the modifier",
+    "te_pa_suit_pressure": "Private Actors: the authority the government spends pressing the courts in its running "
+                           "cartel suits, one modifier for all of them that the system's own refresh adds and removes "
+                           "as levels change and cases end; the cartel's card on each firm's page shows the case's "
+                           "level and chance, and All Modifiers the modifier",
     "sr_orbital_superiority": "a wartime edge from holding Earth orbit, refreshed monthly with the fleets there: it "
                               "belongs beside the anti-satellite strike's timed te_orbital_network_disrupted in "
                               "All Modifiers",

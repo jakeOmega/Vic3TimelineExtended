@@ -91,8 +91,9 @@ te_pa_banking_boom = {
 	banking_cycle_is_expansion_or_boom = yes
 }
 
-# Country scope. A trade policy that protects the home market: everything but Free Trade (vanilla's six; § 8.1's
-# first bullet reads trade policy from the market, not from the law table).
+# Country scope. A trade policy in force that protects the home market: everything but Free Trade (vanilla's six;
+# § 8.1's first bullet reads trade policy from the market, not from the law table). One being enacted is read by
+# the law pick for the policies a firm may ask for, and by te_pa_gen_trade_enacting_closed for the rest.
 te_pa_trade_protective = {
 	OR = {
 		has_law = law_type:law_protectionism
@@ -100,16 +101,6 @@ te_pa_trade_protective = {
 		has_law = law_type:law_isolationism
 		has_law = law_type:law_canton_system
 		has_law = law_type:law_sakoku
-	}
-}
-
-te_pa_trade_enacting_protective = {
-	OR = {
-		is_enacting_law = law_type:law_protectionism
-		is_enacting_law = law_type:law_mercantilism
-		is_enacting_law = law_type:law_isolationism
-		is_enacting_law = law_type:law_canton_system
-		is_enacting_law = law_type:law_sakoku
 	}
 }
 

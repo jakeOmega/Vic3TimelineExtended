@@ -502,6 +502,18 @@ te_pa_row_reason_law = {
 		localization_key = law_publicly_funded_elections
 	}
 	text = {
+		trigger = { var:te_pa_r_reason_law ?= 54 }
+		localization_key = law_free_trade
+	}
+	text = {
+		trigger = { var:te_pa_r_reason_law ?= 55 }
+		localization_key = law_protectionism
+	}
+	text = {
+		trigger = { var:te_pa_r_reason_law ?= 56 }
+		localization_key = law_mercantilism
+	}
+	text = {
 		localization_key = te_pa_law_unknown
 	}
 }
@@ -721,6 +733,18 @@ te_pa_row_enacting_law = {
 	text = {
 		trigger = { var:te_pa_r_enacting_law ?= 53 }
 		localization_key = law_publicly_funded_elections
+	}
+	text = {
+		trigger = { var:te_pa_r_enacting_law ?= 54 }
+		localization_key = law_free_trade
+	}
+	text = {
+		trigger = { var:te_pa_r_enacting_law ?= 55 }
+		localization_key = law_protectionism
+	}
+	text = {
+		trigger = { var:te_pa_r_enacting_law ?= 56 }
+		localization_key = law_mercantilism
 	}
 	text = {
 		localization_key = te_pa_law_unknown
@@ -1221,6 +1245,18 @@ te_pa_ledger_law = {
 		localization_key = law_publicly_funded_elections
 	}
 	text = {
+		trigger = { var:te_pa_l_law ?= 54 }
+		localization_key = law_free_trade
+	}
+	text = {
+		trigger = { var:te_pa_l_law ?= 55 }
+		localization_key = law_protectionism
+	}
+	text = {
+		trigger = { var:te_pa_l_law ?= 56 }
+		localization_key = law_mercantilism
+	}
+	text = {
 		localization_key = te_pa_law_unknown
 	}
 }
@@ -1524,6 +1560,18 @@ te_pa_pol_side_law = {
 		localization_key = law_publicly_funded_elections
 	}
 	text = {
+		trigger = { var:te_pa_side_law ?= 54 }
+		localization_key = law_free_trade
+	}
+	text = {
+		trigger = { var:te_pa_side_law ?= 55 }
+		localization_key = law_protectionism
+	}
+	text = {
+		trigger = { var:te_pa_side_law ?= 56 }
+		localization_key = law_mercantilism
+	}
+	text = {
 		localization_key = te_pa_law_unknown
 	}
 }
@@ -1743,6 +1791,18 @@ te_pa_row_move_law = {
 	text = {
 		trigger = { var:te_pa_r_move_law ?= 53 }
 		localization_key = law_publicly_funded_elections
+	}
+	text = {
+		trigger = { var:te_pa_r_move_law ?= 54 }
+		localization_key = law_free_trade
+	}
+	text = {
+		trigger = { var:te_pa_r_move_law ?= 55 }
+		localization_key = law_protectionism
+	}
+	text = {
+		trigger = { var:te_pa_r_move_law ?= 56 }
+		localization_key = law_mercantilism
 	}
 	text = {
 		localization_key = te_pa_law_unknown
@@ -2243,6 +2303,18 @@ te_pa_pt_law_name = {
 		localization_key = law_publicly_funded_elections
 	}
 	text = {
+		trigger = { var:te_pa_pt_law ?= 54 }
+		localization_key = law_free_trade
+	}
+	text = {
+		trigger = { var:te_pa_pt_law ?= 55 }
+		localization_key = law_protectionism
+	}
+	text = {
+		trigger = { var:te_pa_pt_law ?= 56 }
+		localization_key = law_mercantilism
+	}
+	text = {
 		localization_key = te_pa_law_unknown
 	}
 }
@@ -2739,6 +2811,18 @@ te_pa_row_pl_law = {
 	text = {
 		trigger = { var:te_pa_r_pl_law ?= 53 }
 		localization_key = law_publicly_funded_elections
+	}
+	text = {
+		trigger = { var:te_pa_r_pl_law ?= 54 }
+		localization_key = law_free_trade
+	}
+	text = {
+		trigger = { var:te_pa_r_pl_law ?= 55 }
+		localization_key = law_protectionism
+	}
+	text = {
+		trigger = { var:te_pa_r_pl_law ?= 56 }
+		localization_key = law_mercantilism
 	}
 	text = {
 		localization_key = te_pa_law_unknown

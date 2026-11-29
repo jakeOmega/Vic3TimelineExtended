@@ -129,6 +129,9 @@ te_pa_monthly = {
 			set_variable = { name = te_pa_q_in value = te_pa_quarter_months }
 			te_pa_quarter = yes
 		}
+		# Task 4b: the cartel suits' pressure, an AI government's level for each and the authority they cost
+		# (te_pa_actions_effects.txt), after the quarter so a suit brought there is pressed from its start.
+		te_pa_press_month = yes
 		# The declared move (te_pa_moves_effects.txt): a month off the move under way, then the month's best candidate
 		# declares, so a new move starts its six months next month.
 		te_pa_move_monthly = yes
@@ -157,23 +160,25 @@ te_pa_monthly = {
 # ---------------------------------------------------------------------------
 
 # Company scope, inside te_pa_monthly (scope:te_pa_home its country). A new firm's record: its first turn 1 to 12
-# months away, so turns spread over the year; starting currencies; its row. Logged (verb 12) only in a country the
+# months away, each month as likely as another (a random_list's key is its entry's weight, so every key is 1: with
+# the keys 1 to 12 a first turn fell in the twelfth month twelve times as often as in the first), so turns spread
+# over the year; starting currencies; its row. Logged (verb 12) only in a country the
 # system has already run in, so a game's or a rule's first month doesn't fill the ledger with them.
 te_pa_make_record = {
 	set_variable = { name = te_pa_init value = 1 }
 	random_list = {
 		1 = { set_variable = { name = te_pa_turn_in value = 1 } }
-		2 = { set_variable = { name = te_pa_turn_in value = 2 } }
-		3 = { set_variable = { name = te_pa_turn_in value = 3 } }
-		4 = { set_variable = { name = te_pa_turn_in value = 4 } }
-		5 = { set_variable = { name = te_pa_turn_in value = 5 } }
-		6 = { set_variable = { name = te_pa_turn_in value = 6 } }
-		7 = { set_variable = { name = te_pa_turn_in value = 7 } }
-		8 = { set_variable = { name = te_pa_turn_in value = 8 } }
-		9 = { set_variable = { name = te_pa_turn_in value = 9 } }
-		10 = { set_variable = { name = te_pa_turn_in value = 10 } }
-		11 = { set_variable = { name = te_pa_turn_in value = 11 } }
-		12 = { set_variable = { name = te_pa_turn_in value = 12 } }
+		1 = { set_variable = { name = te_pa_turn_in value = 2 } }
+		1 = { set_variable = { name = te_pa_turn_in value = 3 } }
+		1 = { set_variable = { name = te_pa_turn_in value = 4 } }
+		1 = { set_variable = { name = te_pa_turn_in value = 5 } }
+		1 = { set_variable = { name = te_pa_turn_in value = 6 } }
+		1 = { set_variable = { name = te_pa_turn_in value = 7 } }
+		1 = { set_variable = { name = te_pa_turn_in value = 8 } }
+		1 = { set_variable = { name = te_pa_turn_in value = 9 } }
+		1 = { set_variable = { name = te_pa_turn_in value = 10 } }
+		1 = { set_variable = { name = te_pa_turn_in value = 11 } }
+		1 = { set_variable = { name = te_pa_turn_in value = 12 } }
 	}
 	set_variable = { name = te_pa_turns value = 0 }
 	set_variable = { name = te_pa_age_q value = 0 }
@@ -224,6 +229,8 @@ te_pa_make_record = {
 # Company scope, inside te_pa_monthly (scope:te_pa_home saved there).
 te_pa_turn = {
 	save_scope_as = te_pa_firm
+	# The year's fade of Grievance, first, so everything this turn reads (Boldness, a rescue's terms) reads it faded.
+	te_pa_griev_fade_year = yes
 	te_pa_gen_assess = yes
 	te_pa_read_position = yes
 	# Second pass: the headquarters and Market Power (before the seat, which records the headquarters' state beside it,
@@ -255,6 +262,33 @@ te_pa_turn = {
 	# the figures the row shows (te_pa_tally_year).
 	te_pa_tally_year = yes
 	te_pa_row_sync = yes
+}
+
+# Company scope, the first step of its turn (once a year). Its Grievance fades by te_pa_griev_fade of itself (the
+# owner, 2026-11-29: "a generation or two should be enough to wipe the slate clean, more or less"), and a remainder
+# under te_pa_griev_floor becomes 0.
+te_pa_griev_fade_year = {
+	if = {
+		limit = {
+			has_variable = te_pa_griev
+			NOT = { var:te_pa_griev = 0 }
+		}
+		change_variable = { name = te_pa_griev multiply = te_pa_griev_keep }
+		te_pa_griev_tidy = yes
+	}
+}
+
+# Company scope. Grievance held at 0 or more, a remainder under te_pa_griev_floor made 0: after the year's fade, and
+# after a rescue clears a point of a firm with less than one.
+te_pa_griev_tidy = {
+	if = {
+		limit = {
+			has_variable = te_pa_griev
+			var:te_pa_griev < te_pa_griev_floor
+			NOT = { var:te_pa_griev = 0 }
+		}
+		set_variable = { name = te_pa_griev value = 0 }
+	}
 }
 
 # Its size, share and condition (§ 5.1, § 5.4), and the home country's Banking Cycle phase.
@@ -303,11 +337,26 @@ te_pa_read_power = {
 		set_variable = { name = te_pa_reach_tariff value = 0 }
 		set_variable = { name = te_pa_reach_world value = 0 }
 		set_variable = { name = te_pa_reach_adv value = 0 }
+		te_pa_drop = { VAR = te_pa_world_share }
+		te_pa_drop = { VAR = te_pa_export_adv }
 	}
 	else = {
 		set_variable = { name = te_pa_reach_tariff value = te_pa_reach_tariff_value }
+		# The world share part is the square root of the share (the owner, 2026-11-29): its market's share of the world's
+		# production of its main output, kept on the firm, and its root, held to 0-1 (te_pa_reach_world_value).
+		set_variable = { name = te_pa_world_share value = te_pa_gen_world_share }
+		te_set_sqrt = { IN = var:te_pa_world_share OUT = te_pa_reach_world }
 		set_variable = { name = te_pa_reach_world value = te_pa_reach_world_value }
 		set_variable = { name = te_pa_reach_adv value = te_pa_reach_adv_value }
+		# The raw relative export advantage beside the part, for the hover and the save scan that will size the part's
+		# ends (the coordinator's provisional scale, 2026-11-29); none kept where the generator read none (its -1).
+		if = {
+			limit = { te_pa_gen_export_adv > -1 }
+			set_variable = { name = te_pa_export_adv value = te_pa_gen_export_adv }
+		}
+		else = {
+			te_pa_drop = { VAR = te_pa_export_adv }
+		}
 	}
 	set_variable = { name = te_pa_reach value = te_pa_reach_value }
 	set_variable = { name = te_pa_power value = te_pa_power_value }
@@ -966,6 +1015,10 @@ te_pa_row_sync = {
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_reach_tariff TO = te_pa_r_reach_tariff }
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_reach_world TO = te_pa_r_reach_world }
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_reach_adv TO = te_pa_r_reach_adv }
+		# The raw readings behind two of Reach's parts, unset on the row while the firm has none, so a hover can say
+		# "not read yet" (the coordinator's, 2026-11-29: the save scan sizes the trade advantage's ends from them).
+		te_pa_copy_scope = { FIRM = te_pa_sync_firm FROM = te_pa_world_share TO = te_pa_r_world_share }
+		te_pa_copy_scope = { FIRM = te_pa_sync_firm FROM = te_pa_export_adv TO = te_pa_r_export_adv }
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_own_levels TO = te_pa_r_own_levels }
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_mkt_levels TO = te_pa_r_mkt_levels }
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_imp_share TO = te_pa_r_imp_share }
@@ -981,27 +1034,35 @@ te_pa_row_sync = {
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_p_inputs TO = te_pa_r_p_inputs }
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_w_inputs TO = te_pa_r_w_inputs }
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_s_inputs TO = te_pa_r_s_inputs }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_n_inputs TO = te_pa_r_n_inputs }
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_p_market TO = te_pa_r_p_market }
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_w_market TO = te_pa_r_w_market }
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_s_market TO = te_pa_r_s_market }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_n_market TO = te_pa_r_n_market }
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_p_abroad TO = te_pa_r_p_abroad }
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_w_abroad TO = te_pa_r_w_abroad }
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_s_abroad TO = te_pa_r_s_abroad }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_n_abroad TO = te_pa_r_n_abroad }
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_p_law TO = te_pa_r_p_law }
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_w_law TO = te_pa_r_w_law }
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_s_law TO = te_pa_r_s_law }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_n_law TO = te_pa_r_n_law }
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_p_dominance TO = te_pa_r_p_dominance }
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_w_dominance TO = te_pa_r_w_dominance }
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_s_dominance TO = te_pa_r_s_dominance }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_n_dominance TO = te_pa_r_n_dominance }
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_p_labor TO = te_pa_r_p_labor }
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_w_labor TO = te_pa_r_w_labor }
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_s_labor TO = te_pa_r_s_labor }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_n_labor TO = te_pa_r_n_labor }
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_p_tech TO = te_pa_r_p_tech }
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_w_tech TO = te_pa_r_w_tech }
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_s_tech TO = te_pa_r_s_tech }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_n_tech TO = te_pa_r_n_tech }
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_p_survival TO = te_pa_r_p_survival }
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_w_survival TO = te_pa_r_w_survival }
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_s_survival TO = te_pa_r_s_survival }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_n_survival TO = te_pa_r_n_survival }
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_g_law_enacting TO = te_pa_r_stance_enacting }
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_g_law_enacting_law TO = te_pa_r_enacting_law }
 		# Holdings' strengths, 0 until the tasks that build them (Tasks 4 to 9) set their variables. The cartel's and
@@ -1127,7 +1188,8 @@ te_pa_bd_write = {
 	set_variable = { name = te_pa_ladder_bold_shown value = te_pa_ladder_bold_shown_value }
 }
 
-# Container scope. A scope from a firm's record (scope:<FIRM>) onto the container, or none while the firm has none.
+# Container scope. A scope from a firm's record (scope:<FIRM>) onto the container, or none while the firm has none;
+# also a figure a hover must tell from 0 while unread (te_pa_r_world_share, te_pa_r_export_adv).
 te_pa_copy_scope = {
 	if = {
 		limit = { scope:$FIRM$ = { has_variable = $FROM$ } }

@@ -401,6 +401,32 @@ class ReadingsTests(unittest.TestCase):
         self.assertEqual(self.r["Income over the last turn-year, of firms with any"], "400 / 400 / 400 / 400 / 400")
         self.assertEqual(self.r["Firms that bought points over the last turn-year"], "1 (4%)")
 
+    def test_the_raw_readings_show_only_where_a_save_holds_them(self):
+        # the hand-built save predates them: neither line
+        self.assertFalse([k for k in self.r if "raw" in k])
+        data = hand_built()
+        companies = sorted(data["companies"].values(), key=lambda c: c["id"])
+        advs = (-0.58, -0.3, -0.1, -0.05, 0.0, 0.05, 0.1, 0.19, 0.2, 0.25)
+        for c, x in zip(companies, advs):
+            c["vars"]["te_pa_export_adv"] = x
+            c["vars"]["te_pa_world_share"] = abs(x) / 2
+        r = dict(pss.readings(data, 77877, ends=(-0.1, 0.2)))
+        adv = r["  trade advantage, raw: min / p10 / p25 / p50 / p75 / p90 / p95 / max; full / nothing"]
+        self.assertEqual(adv, "-0.58 / -0.3 / -0.1 / 0.05 / 0.19 / 0.2 / 0.25 / 0.25; "
+                              "2 (20%) at +0.2 or more / 3 (30%) at -0.1 or less")
+        self.assertTrue(r["  world share, raw: min / p10 / p25 / p50 / p75 / p90 / p95 / max"].startswith("0 / "))
+        # beside a save without them, the line still shows, in its place, '-' where it is missing
+        text = pss.readings_table([("old", self.data), ("new", data)], 77877)
+        labels = [line.split("|")[0].strip() for line in text.splitlines()]
+        row = next(line for line in text.splitlines() if "trade advantage, raw" in line)
+        self.assertEqual([c.strip() for c in row.split("|")][1], "-")
+        self.assertEqual(labels.index("untradeable output (Reach 1)") + 1, labels.index(
+            "trade advantage, raw: min / p10 / p25 / p50 / p75 / p90 / p95 / max; full / nothing"))
+
+    def test_the_checkout_gives_the_trade_advantage_ends(self):
+        self.assertEqual(pss.adv_ends(), (-0.1, 0.2))
+        self.assertEqual(pss.adv_ends(Path("/nonexistent")), pss.ADV_ENDS_DEFAULT)
+
     def test_concessions_and_the_ledger(self):
         self.assertEqual(self.r["Concessions (at 100)"], "3 (1)")
         self.assertEqual(self.r["Concessions at Trouble 60 or more"], "1")
