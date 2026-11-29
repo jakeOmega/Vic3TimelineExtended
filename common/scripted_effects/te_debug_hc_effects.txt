@@ -1,0 +1,78 @@
+﻿# ============================================================================
+# ASSIMILATION CULTURES: the one-time repair behind `event te_debug_hc.1`
+# (events/te_debug_hc_events.txt; TEMPORARY, 2026-11-29)
+# ============================================================================
+# Before the bridges, a game on Hybrid Cultures sent a Turk under a Greek host
+# into the Greek-speaking hybrid of the Middle Eastern group, and a Greek under
+# a Turkish host into the Oghuz-speaking hybrid of the European group. A hybrid
+# has no homeland, so the bridge never finds those pops. This joins them to
+# their state's host, whole.
+#
+# Two hybrids only (owner, 2026-11-29), found by trait so that no culture is
+# named: the language of Greek with the Middle Eastern diaspora heritage, and
+# the Oghuz language with the European one. A hybrid does not record what its
+# people were, so every pop of the two is taken, a former Arab or Serb with the
+# former Turk or Greek. As the bridge: never a slave pop, never under
+# Ancestral Citizenship, incorporated states only, and only where the state's
+# host speaks the hybrid's language and is of the group across the line. It
+# asks for no shared homeland: the repair is for the pops already made.
+
+# Country scope. Reads the global te_hc_fix_pops (the event sets it to 0),
+# which counts the pops converted.
+te_hc_debug_fix_country = {
+	if = {
+		limit = {
+			NOT = { modifier:country_cross_heritage_assimilation_blocked_bool = yes }
+			any_scope_state = { is_incorporated = yes }
+		}
+		save_temporary_scope_as = te_hc_owner
+		# What te_hc_pick_host reads.
+		set_local_variable = { name = te_hc_capital_known value = 0 }
+		set_local_variable = { name = te_hc_has_capital_host value = 0 }
+		every_scope_state = {
+			limit = {
+				is_incorporated = yes
+				any_scope_culture = {
+					OR = {
+						AND = {
+							has_discrimination_trait = language_greek
+							has_discrimination_trait = heritage_hc_middle_eastern
+						}
+						AND = {
+							has_discrimination_trait = language_oghuz
+							has_discrimination_trait = heritage_hc_european
+						}
+					}
+				}
+			}
+			save_temporary_scope_as = te_hc_state
+			set_local_variable = { name = te_hc_has_host value = 0 }
+			te_hc_pick_host = yes
+			if = {
+				limit = { local_var:te_hc_has_host = 1 }
+				every_scope_pop = {
+					limit = {
+						NOT = { is_pop_type = slaves }
+						culture = {
+							shares_language_trait_with_culture = scope:te_hc_host
+							OR = {
+								AND = {
+									has_discrimination_trait = language_greek
+									has_discrimination_trait = heritage_hc_middle_eastern
+									scope:te_hc_host = { has_discrimination_trait_group = heritage_group_european }
+								}
+								AND = {
+									has_discrimination_trait = language_oghuz
+									has_discrimination_trait = heritage_hc_european
+									scope:te_hc_host = { has_discrimination_trait_group = heritage_group_middle_eastern }
+								}
+							}
+						}
+					}
+					change_global_variable = { name = te_hc_fix_pops add = 1 }
+					change_pop_culture = { target = scope:te_hc_host value = 1 }
+				}
+			}
+		}
+	}
+}

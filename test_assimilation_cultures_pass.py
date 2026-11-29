@@ -23,8 +23,9 @@ this state or a state the owner holds that is also a primary culture's homeland.
 
 The script can't run offline, so a small interpreter (`Interp`) runs it over a stub world of countries, states,
 pops and cultures. It models if/else_if/else and trigger_if, limits with AND/OR/NOT/NOR/NAND, local variables,
-saved scopes, the scope links and scope iterators the pass needs, script values, and scripted effects and triggers
-with $ARG$ substitution, and it records each change_pop_culture. Anything else raises NotModeled naming it, so a
+saved scopes, a scope's variable lists, the scope links and scope iterators the pass needs, script values, and
+scripted effects and triggers with $ARG$ substitution, and it records each change_pop_culture. Anything else raises
+NotModeled naming it, so a
 script that does something these tests don't model fails rather than passing untested; an error the interpreter can
 see (a read of an unset local or of a scope never saved, a call whose arguments don't match its callee) raises
 ScriptBug. Helpers other tasks own, or that are tested on their own, are stood in for where named: te_hcg_save_targets
@@ -422,6 +423,7 @@ class Interp:
         self.value_overrides = dict(values or {})
         self.locals = dict(locals_ or {})
         self.saved = dict(saved or {})
+        self.lists = {}         # (entity, list name) -> the entities on that entity's variable list
         self.conversions = []   # (pop, target token, the scope it named, value token)
         self.calls = []         # (effect name, scope) for every te_hc_ or te_hcg_ effect run or stood in for
         self.walks = []         # (iterator, scope walked, effects running, scope stack)
@@ -505,6 +507,18 @@ class Interp:
             self.saved.pop(n.value, None)
         elif k == "change_pop_culture":
             self.change_pop_culture(n, stack)
+        elif k == "add_to_variable_list":
+            name, target = (n.child("name"), n.child("target")) if n.children else (None, None)
+            if name is None or target is None or len(n.children) != 2:
+                raise NotModeled(f"add_to_variable_list in a form other than {{ name = X target = scope:Y }}: {n!r}")
+            members = self.lists.setdefault((cur, name.value), [])
+            item = self.resolve(target.value, stack, reading=True)
+            if item not in members:
+                members.append(item)
+        elif k == "clear_variable_list":
+            if (cur, n.value) not in self.lists:
+                raise ScriptBug(f"clear_variable_list = {n.value} on a {self.ent(cur).kind} with no such list")
+            del self.lists[(cur, n.value)]
         elif k in ("debug_log", "debug_log_scopes") and n.children is None:
             pass
         elif k in ("set_global_variable", "change_global_variable", "remove_global_variable"):
@@ -644,6 +658,15 @@ class Interp:
             return n.value in self.locals
         if k == "has_global_variable":
             return True
+        if k == "has_variable_list":
+            return (stack[-1], n.value) in self.lists
+        if k == "is_target_in_variable_list":
+            name, target = (n.child("name"), n.child("target")) if n.children else (None, None)
+            if name is None or target is None or len(n.children) != 2:
+                raise NotModeled(f"is_target_in_variable_list in a form other than {{ name = X target = scope:Y }}: {n!r}")
+            if (stack[-1], name.value) not in self.lists:
+                raise ScriptBug(f"is_target_in_variable_list reads {name.value}, a list the {self.ent(stack[-1]).kind} lacks")
+            return self.resolve(target.value, stack, reading=True) in self.lists[(stack[-1], name.value)]
         if k == "switch":
             case = self.switch_case(n, stack)
             return True if case is None else self.holds(case, stack)
@@ -1020,7 +1043,8 @@ def country_modifiers(blocked=0, cross=0.0, allowed=STATUSES, mults=None):
 def pass_locals(mode=1, blocked=0, cross=0.0):
     """The country locals the brief has te_hc_yearly_country set, for a helper run on its own."""
     can = 0 if (blocked and mode in (2, 3)) or (mode == 3 and cross == 0) else 1
-    return {"te_hc_mode": mode, "te_hc_cross": cross, "te_hc_blocked": blocked, "te_hc_can": can}
+    return {"te_hc_mode": mode, "te_hc_cross": cross, "te_hc_blocked": blocked, "te_hc_can": can,
+            "te_hc_has_bridged": 0}
 
 
 def expected(mode, speaks, targets, local, blocked, slave, cross, group, host=True):

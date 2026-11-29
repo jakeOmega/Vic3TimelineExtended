@@ -1,0 +1,30 @@
+﻿namespace = te_debug_hc
+
+# ============================================================================
+# ASSIMILATION CULTURES: console event `event te_debug_hc.1`
+# (docs/systems/mod_systems/assimilation_cultures.md, "The Bridges")
+# ============================================================================
+# TEMPORARY (2026-11-29): a one-time repair for a game played on Hybrid
+# Cultures before the bridges existed. There, Turks under a Greek host became
+# Greek Middle Eastern and Greeks under a Turkish host Turkic European, at the
+# rate at which the bridge would have made them Greek and Turkish. Run once
+# from the console, it finishes that step in every country: see
+# te_hc_debug_fix_country (common/scripted_effects/te_debug_hc_effects.txt).
+# It writes one TE_HC_FIX line to debug.log with the number of pops converted.
+# Running it again converts whatever such pops have appeared since. Remove this
+# file and the effects file with it once no such save is left.
+#
+# Hidden and console-only: nothing in the mod fires it.
+
+te_debug_hc.1 = { # REVIEWED 2026-11-29: console-only (`event te_debug_hc.1`); never fired by script on purpose
+	type = country_event
+	hidden = yes
+	immediate = {
+		set_global_variable = { name = te_hc_fix_pops value = 0 }
+		every_country = {
+			te_hc_debug_fix_country = yes
+		}
+		debug_log = "TE_HC_FIX bridge hybrids joined their host: pops=[GetGlobalVariable('te_hc_fix_pops').GetValue|0] date=[TimeKeeper.GetCurrentDate.GetString]"
+		remove_global_variable = te_hc_fix_pops
+	}
+}

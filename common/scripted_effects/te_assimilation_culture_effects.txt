@@ -26,6 +26,15 @@
 # country whose laws block it (country_cross_heritage_assimilation_blocked_bool,
 # Ancestral Citizenship); the language step runs for both.
 #
+# THE BRIDGES come before the table under Hybrid Cultures and None: a pop of a
+# BRIDGED culture joins the host at the rate, with no law and no language step.
+# A culture is bridged where it stands across an open pair of heritage groups
+# from a primary culture of the country (te_hc_open_pair: European and Middle
+# Eastern, and eight more) and the country holds a state that is a homeland of
+# both: Greeks under a Turkey that holds Aydin, Manchus under a China that holds
+# Shengjing. Never a slave pop, and never under the block. Under Unrestricted
+# every pop already joins the host at the rate, so no list is made.
+#
 # Locals, all set in te_hc_yearly_country unless a helper's header says so; a
 # local lasts the whole effect across scope changes:
 #   te_hc_mode            1, 2 or 3, above
@@ -36,6 +45,9 @@
 #   te_hc_any_shared      1 where some culture of another heritage group with people in the
 #                         country shares a homeland the country holds with a primary culture
 #                         (Hybrid Cultures only)
+#   te_hc_has_bridged     1 where the country has a bridged culture this pass: the country's
+#                         variable list te_hc_bridged then holds them (te_hc_find_bridged),
+#                         and it is cleared before the pass ends, so nothing is kept
 #   te_hc_capital_known   1 once te_hc_find_capital_host has run this pass
 #   te_hc_has_capital_host   1 where it found one
 #   te_hc_has_host, te_hc_has_targets, te_hc_has_local_<group>   per state, reset
@@ -47,8 +59,9 @@
 #   te_hc_best, te_hc_cnt, te_hc_here, te_hc_done   working values of the helpers
 # Temporary scopes: te_hc_owner (country), te_hc_state, te_hc_host,
 # te_hc_capital, te_hc_capital_host, te_hc_cand, te_hc_shared_state,
-# te_hc_l_<group> (a local culture), and te_hc_t_<group> (a hybrid; saved by the
-# generated te_hcg_save_targets).
+# te_hc_bridge_from and te_hc_bridge_to (a culture and the primary culture it is
+# tested against), te_hc_l_<group> (a local culture), and te_hc_t_<group> (a
+# hybrid; saved by the generated te_hcg_save_targets).
 #
 # No culture is named in this file: traits and saved scopes only
 # (test_assimilation_cultures_pass.py).
@@ -78,6 +91,17 @@ te_hc_yearly_country = {
 		}
 		set_local_variable = { name = te_hc_capital_known value = 0 }
 		set_local_variable = { name = te_hc_has_capital_host value = 0 }
+		# The bridges: the cultures whose pops join the host with no law. Not under
+		# Unrestricted, where every pop does, nor under the block, where none does.
+		set_local_variable = { name = te_hc_has_bridged value = 0 }
+		te_hc_clear_bridged = yes
+		if = {
+			limit = {
+				NOT = { local_var:te_hc_mode = 2 }
+				local_var:te_hc_blocked = 0
+			}
+			te_hc_find_bridged = yes
+		}
 		# Hybrid Cultures: is there a culture that could be a local culture by a shared
 		# homeland? One with people in the country, of another heritage group than every
 		# primary culture, with a homeland in a state the country holds that is also a
@@ -108,8 +132,9 @@ te_hc_yearly_country = {
 			set_local_variable = { name = te_hc_any_shared value = 1 }
 		}
 		# Where nothing can convert, no state is walked: Unrestricted under a block, and
-		# None under a block or with no crossing share (every country before the Bodily
-		# Autonomy laws). Hybrid Cultures always has the language step.
+		# None under a block or with neither a crossing share (every country before the
+		# Bodily Autonomy laws) nor a bridged culture. Hybrid Cultures always has the
+		# language step.
 		set_local_variable = { name = te_hc_can value = 1 }
 		if = {
 			limit = {
@@ -123,7 +148,10 @@ te_hc_yearly_country = {
 				local_var:te_hc_mode = 3
 				OR = {
 					local_var:te_hc_blocked = 1
-					local_var:te_hc_cross <= 0
+					AND = {
+						local_var:te_hc_cross <= 0
+						local_var:te_hc_has_bridged = 0
+					}
 				}
 			}
 			set_local_variable = { name = te_hc_can value = 0 }
@@ -138,6 +166,43 @@ te_hc_yearly_country = {
 				te_hc_state_pass = yes
 			}
 		}
+		# The list lasts one pass: the system keeps no state.
+		te_hc_clear_bridged = yes
+	}
+}
+
+# ---- The bridges ----
+
+# Country scope. Empties the list of bridged cultures, where there is one.
+te_hc_clear_bridged = {
+	if = {
+		limit = { has_variable_list = te_hc_bridged }
+		clear_variable_list = te_hc_bridged
+	}
+}
+
+# Country scope; reads scope:te_hc_owner (this country). Lists the bridged
+# cultures in the country's variable list te_hc_bridged and sets
+# te_hc_has_bridged: every culture with people in the country, of another
+# heritage group than every primary culture, that te_hc_culture_bridged passes
+# (an open pair with a primary culture, and a homeland state the country holds
+# that is that primary culture's too). One walk of the country's cultures a
+# year; the walk of its states runs only for a culture across an open pair from
+# a primary culture, so most countries never reach it. A variable list of
+# cultures is vanilla's own form (aus_integrated_cultures,
+# spain_accepted_cultures).
+te_hc_find_bridged = {
+	every_scope_culture = {
+		limit = {
+			NOT = { shares_heritage_trait_group_with_any_primary_culture = scope:te_hc_owner }
+			te_hc_culture_lives_in_country = yes
+			te_hc_culture_bridged = yes
+		}
+		save_temporary_scope_as = te_hc_bridge_from
+		scope:te_hc_owner = {
+			add_to_variable_list = { name = te_hc_bridged target = scope:te_hc_bridge_from }
+		}
+		set_local_variable = { name = te_hc_has_bridged value = 1 }
 	}
 }
 
@@ -355,9 +420,9 @@ te_hc_keep_local = {
 
 # ---- The conversion ----
 
-# Pop scope: a pop that passed te_hc_pop_taken. The table at the head of this
-# file. te_hc_done is 1 once the pop has taken the language step, so that it
-# does not also take the heritage step in the same year.
+# Pop scope: a pop that passed te_hc_pop_taken. The bridge, then the table at
+# the head of this file. te_hc_done is 1 once the pop has crossed a bridge or
+# taken the language step, so that it takes no other step in the same year.
 te_hc_convert_pop = {
 	# TEMPORARY self-check hc_rate_inputs (te_assimilation_culture_selfcheck_effects.txt; delete after the play-test).
 	te_hc_chk_rate_inputs = yes
@@ -366,8 +431,20 @@ te_hc_convert_pop = {
 	# all radicals) converts nobody, and change_pop_culture is not called with 0.
 	if = {
 		limit = { te_hc_pop_rate > 0 }
+		# A bridged culture's pop joins the host at the rate, whatever the crossing
+		# share, and takes no language step. te_hc_has_bridged is 0 under
+		# Unrestricted and under the block.
 		if = {
 			limit = {
+				local_var:te_hc_has_bridged = 1
+				te_hc_pop_bridged = yes
+			}
+			change_pop_culture = { target = scope:te_hc_host value = te_hc_pop_step }
+			set_local_variable = { name = te_hc_done value = 1 }
+		}
+		if = {
+			limit = {
+				local_var:te_hc_done = 0
 				local_var:te_hc_mode = 1
 				NOT = { te_hc_speaks_host = yes }
 			}
