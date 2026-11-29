@@ -152,8 +152,10 @@ class InterconnectorBuildingTest(unittest.TestCase):
         self.assertRegex(base, r"\bstate_building_grid_hvdc_interconnector_max_level_add = 1\b")
         self.assertRegex(_read(TYPES), r"(?m)^state_building_grid_hvdc_interconnector_max_level_add = \{")
 
-    def test_unlocked_by_clean_energy_technologies(self):
-        self.assertEqual(_sub(self.building, "unlocking_technologies").split(), ["clean_energy_technologies"])
+    def test_unlocked_by_transistors(self):
+        # Era 7, with the Electronic Components its method uses: the first undersea HVDC
+        # links are 1950s and 1960s (Gotland 1954, the Cross-Channel link 1961).
+        self.assertEqual(_sub(self.building, "unlocking_technologies").split(), ["transistors"])
 
     def test_one_method_group_and_maintenance(self):
         groups = _sub(self.building, "production_method_groups").split()
@@ -175,6 +177,9 @@ class InterconnectorBuildingTest(unittest.TestCase):
         self.assertRegex(self.building, r"\bai_value = 0\b")
         ai = _code(_top_level(_read(EFFECTS), "te_grid_ai_interconnectors_effect"))
         self.assertIn("start_building_construction = building_grid_hvdc_interconnector", ai)
+        # The pass waits for the building's own technology, no later one.
+        tech = _sub(self.building, "unlocking_technologies").split()[0]
+        self.assertIn(f"has_technology_researched = {tech}", ai)
 
     def test_has_a_panel_background_and_an_icon(self):
         self.assertRegex(self.building, r'background = "gfx/interface/icons/building_icons/backgrounds/\w+\.dds"')
@@ -920,11 +925,11 @@ class AITest(unittest.TestCase):
         self.assertIn("te_grid_ai_partner_end = { ANY = $ANY$ }", _sub(near, "any_neighbouring_state"))
         sea = _sub(_sub(near, "OR"), "AND")
         self.assertIn("is_coastal = yes", sea)
-        self.assertIn("owner = { has_technology_researched = clean_energy_technologies }", sea)
+        self.assertIn("owner = { has_technology_researched = transistors }", sea)
         self.assertIn("te_grid_ai_partner_end = { ANY = $ANY$ }", _sub(sea, "any_sea_node_adjacent_state"))
         # The interconnector's own technology.
         hvdc = _code(_top_level(_read(BUILDING), "building_grid_hvdc_interconnector"))
-        self.assertIn("clean_energy_technologies", _sub(hvdc, "unlocking_technologies"))
+        self.assertIn("transistors", _sub(hvdc, "unlocking_technologies"))
 
     def test_ai_builds_no_station_that_would_be_a_grid_of_one(self):
         # A one-state country with power plants and no agreement built a station that could
@@ -941,7 +946,7 @@ class AITest(unittest.TestCase):
         # Its own states in another market area, once a cable can reach them.
         overseas = _sub(_sub(use, "OR"), "AND")
         self.assertIn("is_coastal = yes", overseas)
-        self.assertIn("has_technology_researched = clean_energy_technologies", overseas)
+        self.assertIn("has_technology_researched = transistors", overseas)
         self.assertIn("NOT = { is_in_same_market_area = scope:te_grid_ai_lone }", overseas)
 
     def test_a_grid_that_brings_power_counts_as_power_in_the_market_area(self):
