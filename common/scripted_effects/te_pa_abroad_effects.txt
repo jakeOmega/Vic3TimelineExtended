@@ -1652,54 +1652,59 @@ te_pa_ab_row_make = {
 	}
 	if = {
 		limit = { exists = scope:te_pa_ab_row_new }
-		scope:te_pa_ab_row_new = {
-			set_variable = { name = te_pa_ab_state value = scope:te_pa_ab_row_state }
-			set_variable = { name = te_pa_ab_n value = $N$ }
-			te_pa_ab_copy = { N = $N$ FROM = firm TO = te_pa_ab_firm }
-			te_pa_ab_copy = { N = $N$ FROM = home TO = te_pa_ab_home }
-			te_pa_ab_copy = { N = $N$ FROM = protector TO = te_pa_ab_prot }
-			te_pa_ab_copy = { N = $N$ FROM = str TO = te_pa_ab_str }
-			te_pa_ab_copy = { N = $N$ FROM = trouble TO = te_pa_ab_trouble }
-			te_pa_ab_copy = { N = $N$ FROM = kind TO = te_pa_ab_kind }
-			# The firm's type with its home name the concession for a click's re-reading (te_pa_ab_row_stands).
-			te_pa_ab_copy = { N = $N$ FROM = type TO = te_pa_ab_type }
-			# Task 10: kept quietly (te_pa_cn_is_quiet), the row names no firm and no home ("a foreign firm"): the
-			# section is public (National Info), and the secret is the home government's.
-			set_variable = { name = te_pa_ab_quiet value = 0 }
-			if = {
-				limit = { scope:te_pa_ab_row_state = { te_pa_cn_is_quiet = { N = $N$ } } }
-				set_variable = { name = te_pa_ab_quiet value = 1 }
-			}
-			set_variable = { name = te_pa_ab_host value = scope:te_pa_ab_row_state.owner }
-			set_variable = { name = te_pa_ab_rival value = 0 }
-			if = {
-				limit = {
-					scope:te_pa_ab_row_state = {
-						has_variable = te_pa_c$N$_rival
-						var:te_pa_c$N$_rival > 0
-					}
-				}
-				set_variable = { name = te_pa_ab_rival value = 1 }
-			}
-			set_variable = { name = te_pa_ab_force value = 0 }
-			if = {
-				limit = { scope:te_pa_ab_row_state = { te_pa_cn_w_open = { VAR = te_pa_c$N$_force } } }
-				set_variable = { name = te_pa_ab_force value = 1 }
-			}
-			set_variable = { name = te_pa_ab_expel value = 0 }
-			if = {
-				limit = { scope:te_pa_ab_row_state = { var:te_pa_c$N$_expel ?= 1 } }
-				set_variable = { name = te_pa_ab_expel value = 1 }
-			}
-			# Task 10: the pledge, defiance, the flag, an inquiry, the Involvement it has built, and its firm's petition
-			# for protection under way (§ 12.2 rules 3 and 6: a host that sees a petition coming can act on the firm).
-			te_pa_pr_row_copy = { N = $N$ }
-		}
+		scope:te_pa_ab_row_new = { te_pa_ab_row_fill = { N = $N$ } }
 		scope:te_pa_ab_home = {
 			add_to_variable_list = { name = $LIST$ target = scope:te_pa_ab_row_new }
 			change_variable = { name = $LIST$_count add = 1 }
 		}
 	}
+}
+
+# Container scope, a row (scope:te_pa_ab_row_state its state). Slot N's fields onto the row: an Abroad row's
+# (te_pa_ab_row_make), and a concession's line on the state card (te_pa_k_cn_line, te_pa_card_effects.txt), whose
+# Inquire and Expel are the Abroad row's scripted GUIs with the line as their te_pa_ab_row.
+te_pa_ab_row_fill = {
+	set_variable = { name = te_pa_ab_state value = scope:te_pa_ab_row_state }
+	set_variable = { name = te_pa_ab_n value = $N$ }
+	te_pa_ab_copy = { N = $N$ FROM = firm TO = te_pa_ab_firm }
+	te_pa_ab_copy = { N = $N$ FROM = home TO = te_pa_ab_home }
+	te_pa_ab_copy = { N = $N$ FROM = protector TO = te_pa_ab_prot }
+	te_pa_ab_copy = { N = $N$ FROM = str TO = te_pa_ab_str }
+	te_pa_ab_copy = { N = $N$ FROM = trouble TO = te_pa_ab_trouble }
+	te_pa_ab_copy = { N = $N$ FROM = kind TO = te_pa_ab_kind }
+	# The firm's type with its home name the concession for a click's re-reading (te_pa_ab_row_stands).
+	te_pa_ab_copy = { N = $N$ FROM = type TO = te_pa_ab_type }
+	# Task 10: kept quietly (te_pa_cn_is_quiet), the row names no firm and no home ("a foreign firm"): the
+	# section is public (National Info), and the secret is the home government's.
+	set_variable = { name = te_pa_ab_quiet value = 0 }
+	if = {
+		limit = { scope:te_pa_ab_row_state = { te_pa_cn_is_quiet = { N = $N$ } } }
+		set_variable = { name = te_pa_ab_quiet value = 1 }
+	}
+	set_variable = { name = te_pa_ab_host value = scope:te_pa_ab_row_state.owner }
+	set_variable = { name = te_pa_ab_rival value = 0 }
+	if = {
+		limit = {
+			scope:te_pa_ab_row_state = {
+				has_variable = te_pa_c$N$_rival
+				var:te_pa_c$N$_rival > 0
+			}
+		}
+		set_variable = { name = te_pa_ab_rival value = 1 }
+	}
+	set_variable = { name = te_pa_ab_force value = 0 }
+	if = {
+		limit = { scope:te_pa_ab_row_state = { te_pa_cn_w_open = { VAR = te_pa_c$N$_force } } }
+		set_variable = { name = te_pa_ab_force value = 1 }
+	}
+	set_variable = { name = te_pa_ab_expel value = 0 }
+	if = {
+		limit = { scope:te_pa_ab_row_state = { var:te_pa_c$N$_expel ?= 1 } }
+		set_variable = { name = te_pa_ab_expel value = 1 }
+	}
+	# Task 10: the pledge, defiance, the flag, an inquiry, the Involvement it has built, and its firm's petition
+	# for protection under way (§ 12.2 rules 3 and 6: a host that sees a petition coming can act on the firm).
+	te_pa_pr_row_copy = { N = $N$ }
 }
 
 # Container scope, a row (scope:te_pa_ab_row_state its state). Slot N's te_pa_c<N>_<FROM> onto the row as TO.
