@@ -313,13 +313,16 @@ te_pa_p_law_value = {
 
 # ---------------------------------------------------------------------------
 # 5. Dominance: its Market Power (second pass § 6.2, te_pa_v_power: the share until its first turn on that build),
-# 0.4 reading 50 and 0.8 the full 100, and (Task 9, § 5.2) a
+# 0.5 reading 50 and 1 the full 100, and (Task 9, § 5.2) a
 # rival country's firm in the same region: te_pa_p_dom_rival while one of its concessions has a rival (te_pa_cn_rivals,
 # its quarter's count). 0 where no verb can serve it (§ 5.2a): Command Economy, Cooperative Ownership, or the Command or
 # Cooperative Economy antitrust law.
 # ---------------------------------------------------------------------------
 
-te_pa_p_dom_scale = 125
+# A first guess, the coordinator's, which the owner accepted on 2026-11-29 ("I like that tweak") after reading their 1926
+# game: "I think dominance might be a bit overrepresented still." 125 read Market Power 0.4 as 50 and took half that
+# save's firms to Dominance; at 100 a fresh choice there takes about 37%.
+te_pa_p_dom_scale = 100
 te_pa_p_dom_rival_term = 20
 
 te_pa_p_dom_power = {
@@ -482,7 +485,9 @@ te_pa_w_abroad_attach = -0.2
 te_pa_w_abroad_boom = 0.2
 te_pa_w_law_ig_gov = 0.2
 te_pa_w_law_failing = 0.1
-te_pa_w_dom_prosperous = 0.3
+# A first guess, the coordinator's, accepted by the owner on 2026-11-29 with te_pa_p_dom_scale (was 0.3): a
+# prosperous firm weighs Dominance a little more, no longer as much as a bold one does.
+te_pa_w_dom_prosperous = 0.15
 te_pa_w_dom_bold = 0.3
 te_pa_w_dom_boom = 0.2
 te_pa_w_dom_slump = -0.2

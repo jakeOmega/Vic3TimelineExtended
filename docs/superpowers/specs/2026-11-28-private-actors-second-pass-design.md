@@ -188,7 +188,7 @@ Hold, as the owner chose; what frees a firm from the world price is read from th
 advantage, which is the owner's own test with protection added.
 
 Market Power replaces `te_pa_share` wherever share stood for power over a market: Dominance's pressure
-(Power × 125), the cartel's forming line (0.5; 0.4 with a patent pool) and its end 0.05 below it, the cartel's ceiling,
+(Power × 125; × 100 from 2026-11-29, when the owner asked for a tweak and accepted this one), the cartel's forming line (0.5; 0.4 with a patent pool) and its end 0.05 below it, the cartel's ceiling,
 the threshold notice (now "Market Power 40"), the AI government's target test, and Boldness's term (§ 6.7). The
 firm's weight in the economy (`te_pa_funds_level_share`: relief's 5%, the relief line's size) is another reading
 and does not change.

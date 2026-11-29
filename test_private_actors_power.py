@@ -473,7 +473,7 @@ class ReadersTest(unittest.TestCase):
         at = reason.index("name = te_pa_reason value = 51")
         self.assertIn("set_variable = { name = te_pa_reason_val value = te_pa_v_power }", reason[at:at + 200])
         self.assertIn("te_pa_p_dom_rival > te_pa_p_dom_power", reason)
-        # Dominance's pressure is Market Power x 125.
+        # Dominance's pressure is Market Power x te_pa_p_dom_scale (100: test_private_actors.py pins it).
         dom = list(items(parse("common/script_values/te_pa_goals_values.txt")["te_pa_p_dom_power"][1]))
         self.assertEqual(dom, [("value", "te_pa_v_power"), ("multiply", "te_pa_p_dom_scale")])
         # The antitrust laws' big and small firm (the notice's line) read it too.

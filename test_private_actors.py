@@ -117,6 +117,17 @@ class PressureAndWeightTest(unittest.TestCase):
         self.assertIn("company_prosperity", [k for k, _ in conditions])
         self.assertIn("te_pa_prosperity_change", [k for k, _ in conditions])
 
+    def test_dominance_is_chosen_a_little_less(self):
+        # The owner, 2026-11-29: "I think dominance might be a bit overrepresented still. I don't think it needs a
+        # huge rebalance, but a tweak may be nice." The coordinator's sizes, which the owner accepted: Market Power 0.5
+        # reads 50 and 1 the full 100 (125 read 0.4 as 50), and a prosperous firm's weight on it +0.15 (was 0.3).
+        self.assertEqual(number(self.values, "te_pa_p_dom_scale"), 100)
+        self.assertEqual(number(self.values, "te_pa_w_dom_prosperous"), 0.15)
+        self.assertEqual(list(items(self.values["te_pa_p_dom_power"][1])),
+                         [("value", "te_pa_v_power"), ("multiply", "te_pa_p_dom_scale")])
+        # a prosperous firm still weighs it no more than a fully bold one does
+        self.assertLess(number(self.values, "te_pa_w_dom_prosperous"), number(self.values, "te_pa_w_dom_bold"))
+
     def test_dominance_reads_0_where_no_verb_serves_it(self):
         ops = list(items(self.values["te_pa_p_dominance_value"][1]))
         branch = next(val for key, val in ops if key == "if")
