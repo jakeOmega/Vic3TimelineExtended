@@ -285,6 +285,9 @@ class LadderTest(unittest.TestCase):
                      "te_pa_bd_attach_value", "te_pa_bd_cn_value", "te_pa_bd_reach_value", "min = 0", "max = 100"):
             self.assertIn(term, bold)
         self.assertIn("navy_size", block(VALUES, "te_pa_bd_reach_value"))
+        # 2026-11-29: the most troubled concession's state had gone (a null state, 10 lines); it is asked to exist
+        self.assertRegex(block(VALUES, "te_pa_bd_reach_value"),
+                         r"has_variable = te_pa_cn_worst\s+exists = var:te_pa_cn_worst")
         self.assertIn("gold_reserves", block(VALUES, "te_pa_bd_funds_value"))
         self.assertIn("te_pa_v_attach", block(VALUES, "te_pa_bd_attach_value"))
         # Task 8's Boldness reads the same figure, and the swing is in it
