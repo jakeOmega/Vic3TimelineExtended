@@ -1141,10 +1141,11 @@ te_pa_debug_strike_read = {
 # strength_bought (second pass § 6.3), at te_pa_strength_buy_quarter, over the first 20 quarters of firms that hold a
 # holding paid in Funds: how many bought a point that quarter (bought), how many had a holding unpaid (unpaid) or above
 # its ceiling (over), with the world factor and the first such firm's budget, reserve, Funds and the price of its
-# first holding's next point. OK: some bought and not every one went unpaid. BROKEN, bought=0: the price outruns half
-# the quarter's income everywhere (the fallback: lower te_pa_strength_base_price toward the first-run calibration in
-# te_pa_strength_values.txt's header, or count = te_pa_buy_points_quarter reads 0: write the three steps as literals);
-# unpaid=all: the upkeep outruns income (lower te_pa_strength_base_upkeep).
+# first holding's next point. OK: some bought (a point or part of one) and not every one went unpaid. BROKEN, bought=0:
+# no firm held Funds above its reserve of a year's upkeep, or had income to spend, or count = te_pa_buy_points_quarter
+# reads 0 (the fallbacks: lower te_pa_strength_base_upkeep toward the first-run calibration in
+# te_pa_strength_values.txt's header; write the three steps as literals); unpaid=all: the upkeep outruns income (lower
+# te_pa_strength_base_upkeep).
 te_pa_debug_strength = {
 	if = {
 		limit = {
@@ -1208,7 +1209,7 @@ te_pa_debug_strength = {
 				debug_log = "TE_SELF_CHECK OK strength_bought quarters=[GetGlobalVariable('te_pa_sc_st_n').GetValue|0] bought=[GetGlobalVariable('te_pa_sc_st_bought').GetValue|0] unpaid=[GetGlobalVariable('te_pa_sc_st_unpaid').GetValue|0] over=[GetGlobalVariable('te_pa_sc_st_over').GetValue|0] world_factor=[GetGlobalVariable('te_pa_world_factor').GetValue|2] first: budget=[GetGlobalVariable('te_pa_sc_st_budget').GetValue|0] reserve=[GetGlobalVariable('te_pa_sc_st_reserve').GetValue|0] funds=[GetGlobalVariable('te_pa_sc_st_funds').GetValue|0] price=[GetGlobalVariable('te_pa_sc_st_price').GetValue|0] (firms buy points from half their income at the world's prices) date=[TimeKeeper.GetCurrentDate.GetString]"
 			}
 			else = {
-				debug_log = "TE_SELF_CHECK BROKEN strength_bought quarters=[GetGlobalVariable('te_pa_sc_st_n').GetValue|0] bought=[GetGlobalVariable('te_pa_sc_st_bought').GetValue|0] unpaid=[GetGlobalVariable('te_pa_sc_st_unpaid').GetValue|0] over=[GetGlobalVariable('te_pa_sc_st_over').GetValue|0] world_factor=[GetGlobalVariable('te_pa_world_factor').GetValue|2] first: budget=[GetGlobalVariable('te_pa_sc_st_budget').GetValue|0] reserve=[GetGlobalVariable('te_pa_sc_st_reserve').GetValue|0] funds=[GetGlobalVariable('te_pa_sc_st_funds').GetValue|0] price=[GetGlobalVariable('te_pa_sc_st_price').GetValue|0] (bought=0: prices outrun half the income, lower te_pa_strength_base_price, or the while count reads 0; unpaid=all: lower te_pa_strength_base_upkeep) date=[TimeKeeper.GetCurrentDate.GetString]"
+				debug_log = "TE_SELF_CHECK BROKEN strength_bought quarters=[GetGlobalVariable('te_pa_sc_st_n').GetValue|0] bought=[GetGlobalVariable('te_pa_sc_st_bought').GetValue|0] unpaid=[GetGlobalVariable('te_pa_sc_st_unpaid').GetValue|0] over=[GetGlobalVariable('te_pa_sc_st_over').GetValue|0] world_factor=[GetGlobalVariable('te_pa_world_factor').GetValue|2] first: budget=[GetGlobalVariable('te_pa_sc_st_budget').GetValue|0] reserve=[GetGlobalVariable('te_pa_sc_st_reserve').GetValue|0] funds=[GetGlobalVariable('te_pa_sc_st_funds').GetValue|0] price=[GetGlobalVariable('te_pa_sc_st_price').GetValue|0] (bought=0: no Funds above the reserve or the while count reads 0, lower te_pa_strength_base_upkeep; unpaid=all: lower te_pa_strength_base_upkeep) date=[TimeKeeper.GetCurrentDate.GetString]"
 			}
 			remove_global_variable = te_pa_sc_st_n
 			remove_global_variable = te_pa_sc_st_bought
