@@ -11832,6 +11832,8 @@
  te_pa_stance_none:0 "indifferent"
  te_pa_strikebreak:0 "Strikebreakers"
  te_pa_strikebreak_desc:0 "Men hired by a firm, or troops sent by the government, have broken a strike here. For a year the workers' movements radicalize fewer of them."
+ te_pa_suit_pressure:0 "Pressure on the Courts"
+ te_pa_suit_pressure_desc:0 "The government presses the courts in its suits against cartels, at a cost in authority for as long as it does."
  te_pa_system_name:0 "Private Actors"
  te_pa_tab_header:0 "$te_pa_system_name$"
  te_pa_tech_unknown:0 "a technology"

@@ -619,12 +619,19 @@ class ReviewFixesTest(unittest.TestCase):
 
     def test_the_printed_chance_leaves_a_secret_regulator_out(self):
         # E6: the ledger's chance and the roll differ only by a regulator the state can't see.
+        # The firm's influence is the term that differs (the owner's new chance, 2026-11-29:
+        # test_private_actors_suit.py's ChanceTest evaluates both).
         values = text("common/script_values/te_pa_actions_values.txt")
         shown = block("common/script_values/te_pa_actions_values.txt", "te_pa_case_chance_shown_value")
         rolled = block("common/script_values/te_pa_actions_values.txt", "te_pa_case_chance_value")
-        self.assertIn("value = te_pa_reg_shown_value", shown)
-        self.assertNotIn("te_pa_v_reg", shown)
-        self.assertIn("value = te_pa_v_reg", rolled)
+        self.assertIn("add = te_pa_case_influence_shown_term", shown)
+        self.assertNotIn("te_pa_case_influence_term", shown)
+        self.assertIn("add = te_pa_case_influence_term", rolled)
+        shown_term = block("common/script_values/te_pa_actions_values.txt", "te_pa_case_influence_shown_term")
+        rolled_term = block("common/script_values/te_pa_actions_values.txt", "te_pa_case_influence_term")
+        self.assertIn("value = te_pa_reg_shown_value", shown_term)
+        self.assertNotIn("te_pa_v_reg", shown_term)
+        self.assertIn("value = te_pa_v_reg", rolled_term)
         self.assertIn("te_pa_case_chance_part", values)
         self.assertIn("value = te_pa_case_chance_shown_value", block(ACTIONS_EFFECTS, "te_pa_case_begin"))
         self.assertIn("chance = te_pa_case_chance_value", block(ACTIONS_EFFECTS, "te_pa_case_verdict"))

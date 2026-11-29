@@ -421,6 +421,23 @@ class PrivateActorsTeardownTest(unittest.TestCase):
         self.assertEqual(shifted, {"te_pa_pl_until", "te_pa_pl_set_month", "te_pa_pl_speed_month",
                                    "te_pa_pl_back_until"})
 
+    def test_the_teardown_takes_the_suits_pressure(self):
+        # A cartel suit's pressure on the court (the owner, 2026-11-29): its authority cost comes off the country,
+        # and the Grant hover's pointer at a suit petition's target; each case's level and tally stay with its
+        # record (off pauses, on resumes), and the month's refresh puts the cost back once the rule is on again.
+        self.assertIn("te_pa_actions_teardown", keys(self.effects["te_pa_teardown"]))
+        actions = top("common/scripted_effects/te_pa_actions_effects.txt")
+        teardown = actions["te_pa_actions_teardown"]
+        self.assertIn(("remove_modifier", "te_pa_suit_pressure"), pairs(walk(teardown.children)))
+        self.assertIn(("VAR", "te_pa_suit_view"), pairs(walk(teardown.children)))
+        dropped = {n.value for n in walk(teardown.children) if n.key in ("VAR", "remove_variable")}
+        self.assertFalse(dropped & {"te_pa_case_press", "te_pa_case_press_sum", "te_pa_case_press_n"})
+        refresh = actions["te_pa_press_refresh"]
+        self.assertIn(("te_pa_on", "yes"), pairs(walk(refresh.children)))
+        self.assertIn("te_pa_press_refresh", keys(actions["te_pa_press_month"]))
+        monthly = self.effects["te_pa_monthly"]
+        self.assertIn("te_pa_press_month", {n.key for n in walk(monthly.children)})
+
     def test_the_teardown_takes_the_laboratories(self):
         # Task 7: every firm type's laboratory modifier (generated, one a type) comes off the country; the strengths
         # stay on the records (te_pa_lab), so the quarter re-applies them when the rule is back

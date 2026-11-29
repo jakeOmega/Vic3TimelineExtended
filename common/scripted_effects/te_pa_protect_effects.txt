@@ -623,13 +623,12 @@ te_pa_pr_enforce_begin = {
 	te_pa_row_sync = yes
 }
 
-# Company scope, the case's verdict (te_pa_case_monthly dispatches it; the case's mark goes first). Won: the defiant
-# concession closes (its Involvement taken back) and every holding keeps half its strength (156, both); lost: the
-# defiance stands and the firm is immune from suit for ten years (157). A concession that has closed meanwhile leaves
-# nothing to rule on.
+# Company scope, the case's verdict (te_pa_case_monthly dispatches it; the case's mark goes first, its own mark after
+# the roll, which it keeps out of a cartel suit's terms: te_pa_case_is_suit). Won: the defiant concession closes (its
+# Involvement taken back) and every holding keeps half its strength (156, both); lost: the defiance stands and the
+# firm is immune from suit for ten years (157). A concession that has closed meanwhile leaves nothing to rule on.
 te_pa_pr_defy_verdict = {
 	remove_variable = te_pa_case_end
-	te_pa_drop = { VAR = te_pa_case_defy }
 	save_scope_as = te_pa_cn_firm
 	if = {
 		limit = { te_pa_pr_defying = yes }
@@ -661,6 +660,8 @@ te_pa_pr_defy_verdict = {
 			scope:te_pa_home = { te_pa_ledger_add = { VERB = 157 KNOWN = 1 } }
 		}
 	}
+	te_pa_drop = { VAR = te_pa_case_defy }
+	te_pa_case_press_end = yes
 	te_pa_row_sync = yes
 }
 
