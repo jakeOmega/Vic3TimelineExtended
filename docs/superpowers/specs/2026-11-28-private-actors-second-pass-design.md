@@ -156,16 +156,28 @@ A balance held under the first version carries over as it is.
 ### 6.2 Market Power replaces sector share (**owner**: the structure; the formula is **mine**)
 
 The owner's test: a firm with a low trade advantage and a small share of the world market for its good is a price
-taker. Market Power, 0 to 1 and shown as 0 to 100, is read at each firm's turn from three parts, each 0 to 1:
+taker. The owner also took "its share of its market, cut by how much the market imports" as the base, "combined
+with other factors". Market Power, 0 to 1 and shown as 0 to 100, is read at each firm's turn:
+
+**Power = Hold × Reach.**
 
 | Part | Reading | The player's lever |
 |---|---|---|
-| **Hold** | The firm's owned levels of its building types (from its headquarters, § 6.4) over every level of those types in its whole market | More companies in a sector; a customs union |
-| **Shelter** | One minus imports over consumption of its main output good in its market (`market_goods_imports`, `market_goods_consumption`); 1 for a good nobody consumes or that cannot be traded | Tariffs, trade policy |
-| **Pull** | The larger of its market's share of world exports of the good (`market_goods_export_share`) and its export advantage in the good, scaled to 0–1 (`relative_export_advantage`, read at the market capital; scale to be read in game first, § 7) | Trade centers, interests, trade privileges: whatever moves the engine's Trade Advantage |
+| **Hold**: its share of what its market consumes | The firm's owned levels of its building types (from its headquarters, § 6.4) over every level of those types in its whole market, times one minus imports over consumption of its main output good (`market_goods_imports`, `market_goods_consumption`) | More companies in a sector; a customs union; imports |
+| **Reach**: its freedom from the world price, the largest of three | | |
+| · Protection | The import tariff on its good, as the system reads it today (`te_pa_v_out_tariff`): none 0, low ⅓, high ⅔, maximum 1; 1 under a closed trade policy; 0 where the policy lets none collect | Tariffs, trade policy |
+| · World share | Its market's production of the good over the world's (`market_goods_production`, summed over `every_market` once a year into a global cache a good), full at a quarter of the world's | The size of the country's industry |
+| · Trade advantage | Its relative export advantage in the good (`relative_export_advantage`, state goods at the market capital), 0 at −0.3 or below and 1 at 0 or above | Whatever moves the engine's Trade Advantage: trade centers, interests, trade privileges |
 
-**Power = Hold × (Shelter + (1 − Shelter) × Pull).** A firm fixes prices at home as far as it is sheltered, and
-where it is not, as far as it is the world market. Low Shelter with low Pull is the owner's price taker.
+Low on all three is the owner's price taker: an open market, a small producer, no edge in trade. A firm behind a
+tariff wall, a world-scale producer, or the holder of the world's best advantage in its good can fix prices.
+
+**Why Reach and not observed imports alone** (a change from what the owner was told in conversation, where the
+second part was "Shelter", one minus the import share). Read in the owner's 1882 game (§ 7), Byzantium imports no
+fabric, tools or grain at all, and 19% of its iron: world trade in the game is thin, so nearly every market would
+read as fully sheltered and Power would equal Hold, which is the saturated share of § 2 again. Imports still cut
+Hold, as the owner chose; what frees a firm from the world price is read from the tariff, the world share and the
+advantage, which is the owner's own test with protection added.
 
 Market Power replaces `te_pa_share` wherever share stood for power over a market: Dominance's pressure
 (Power × 125), the cartel's forming line and its end margin (0.5; 0.4 with a patent pool), the cartel's ceiling,
@@ -173,7 +185,9 @@ the threshold notice (now "Market Power 40"), the AI government's target test, a
 firm's weight in the economy (`te_pa_funds_level_share`: relief's 5%, the relief line's size) is another reading
 and does not change.
 
-Reason 51 becomes the keyword **Market Power**; its tooltip and the window show the three parts as bars.
+Reason 51 becomes the keyword **Market Power**; its tooltip and the window show Hold and Reach's three parts as
+bars. A firm that seeks A Protected Market and wins its tariff raises its own Reach, so protection first and
+dominance after is a path the system now has.
 
 ### 6.3 Strength is bought, kept and capped (**owner**)
 
@@ -316,7 +330,7 @@ left, one a button, with a mark on a firm whose petition is under way; the shown
 │                │   source, spending by use     Press 100 · exposure −30
 │                │  Connections 26 · why         Foundation 64 · Stereá Elláda →
 │                │  Standing 55 · why            [Show All]
-│                │ Market Power 62, three bars   Property: levels by type and state
+│                │ Market Power 62, its parts    Property: levels by type and state
 │                │ Boldness 74, a bar per term   State actions, grouped by holding
 │                │ Goals, eight bars             Recent: this firm's ledger lines
 └────────────────┴──────────────────────────────────────────────────────────┘
@@ -400,12 +414,14 @@ section "no link leads from a company to its own headquarters' state"):
 | `any_scope_regional_hqs` reaches regional headquarters buildings with a state and countable assets | 12 companies, 42 buildings, 478 levels |
 | `levels_owned_by_country` reads a foreign building's levels owned by a country's investors | Byzantium: 32 levels in 17 buildings in 9 states |
 | The GUI lists a headquarters' assets | vanilla's `company_hq_assets_item` (`Company.GetBuilding`, `Company.GetRegionalHQs`, `Building.GetBuildingAssets`) |
+| `export_advantage` and `relative_export_advantage` read per good at a capital's state goods; `market_goods_*` per good at the market (run `20261129T062301Z`) | 16 country-goods read. Export advantage 103 to 271. Relative export advantage −0.58 to +0.19: Russia grain +0.19, Britain tools −0.11, Byzantium fabric −0.11, tools −0.32, iron −0.58 |
+| World trade is thin | Byzantium: imports 0 of fabric, tools and grain, 165 of 880 iron consumed; exports 90 of 2,203 fabric and 315 of 1,488 tools produced. Britain holds 89% of world tool exports with 1,833 of 8,985 produced |
 
 **To read in game before the piece that rests on each** (each ships with its self-check and fallback):
 
 | # | Question | Needed for | Fallback |
 |---|---|---|---|
-| 1 | The scale of `relative_export_advantage` and `export_advantage`, and whether the market capital's state goods is the right place to read them | § 6.2 Pull | Pull is the world export share alone |
+| 1 | What `relative_export_advantage` is relative to (the best in the world, or a mean), and whether −0.3 to 0 is the right span for "an edge in trade" across goods and eras | § 6.2 Reach | Trade advantage leaves Reach; protection and world share remain |
 | 2 | Does `create_treaty` from script make an in-force investment-rights or Corporate Concessions treaty between two AI countries, and does the host need to accept? | § 6.5, an AI's pledge | An AI grants only where it holds leverage or rank, and the article is made directly; or the AI never grants this kind |
 | 3 | Does a treaty article with a `company` input show and work in the treaty window once visible? | § 6.5, Corporate Concessions | The basis is given by a button on the Abroad section instead |
 | 4 | Can the GUI list a state's own list of script containers (`State.MakeScope.GetList`), as it lists a country's? | § 6.6, the state card | The card filters the owner's firm rows by state |
@@ -427,7 +443,7 @@ last. Each is its own pull request to `main`.
 
 **The seam between Rules and Window.** The window reads the firm's row container, as the tab does. The rules track
 adds to `te_pa_row_sync`, and the window reads, these (names the builder may adjust, the list fixed before either
-track writes code): Market Power and its three parts; for each holding its ceiling, next point's price, upkeep and
+track writes code): Market Power with Hold and Reach's three parts; for each holding its ceiling, next point's price, upkeep and
 whether it is above its ceiling or unpaid; Funds income a year by source and spending a year by use; what moved
 Connections and Standing over the last year; each Boldness term. A figure the window shows that only describes is
 read from the row; the petition box, its buttons and its marks read the country's move variables live.
@@ -466,8 +482,8 @@ hand-edited.
 ## 10. Deferred
 
 - **Attacks on a rival's holding** (**owner**: record it as a future task). A verb for each kind of holding, the
-  AI's use of it and its ledger lines. The ceiling's "pressure from rivals" term is its slot. Filed as an issue
-  when this document merges and listed in `private_actors.md`'s later work.
+  AI's use of it and its ledger lines. The ceiling's "pressure from rivals" term is its slot. Issue #2160; the
+  rules track lists it in `private_actors.md`'s later work.
 - **A concession that brings real investment**: whether script can place a country's or a company's levels in a
   foreign state (`create_building` with ownership at run time) is unread. `start_privately_funded_building_
   construction` cannot: its levels are the state owner's.
@@ -477,8 +493,8 @@ hand-edited.
 
 ## 11. Calls made by the designer, for the owner to check
 
-1. Market Power's formula: Hold × (Shelter + (1 − Shelter) × Pull), and Pull as the larger of world export share
-   and scaled export advantage (§ 6.2).
+1. Market Power's formula: Hold × Reach, with Reach the largest of protection, world share and trade advantage,
+   and their scales. It differs from the "Shelter" form described in conversation; § 6.2 says why.
 2. Buying: a reserve of one year's upkeep, at most three points a holding a quarter, the goal's holding first
    (§ 6.3).
 3. Every ceiling's terms and sizes (§ 6.3's table), and 5 a year down to a lowered ceiling.
