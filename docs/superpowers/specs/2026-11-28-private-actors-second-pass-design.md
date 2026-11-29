@@ -153,7 +153,7 @@ Funds stops being a claim on the investment pool and becomes a balance the firm 
 
 A balance held under the first version carries over as it is.
 
-### 6.2 Market Power replaces sector share (**owner**: the structure; the formula is **mine**)
+### 6.2 Market Power replaces sector share (**owner**: the structure, and Reach's three parts; the scales are **mine**)
 
 The owner's test: a firm with a low trade advantage and a small share of the world market for its good is a price
 taker. The owner also took "its share of its market, cut by how much the market imports" as the base, "combined
@@ -173,9 +173,11 @@ Low on all three is the owner's price taker: an open market, a small producer, n
 tariff wall, a world-scale producer, or the holder of the world's best advantage in its good can fix prices.
 
 **Why Reach and not observed imports alone** (a change from what the owner was told in conversation, where the
-second part was "Shelter", one minus the import share). Read in the owner's 1882 game (§ 7), Byzantium imports no
-fabric, tools or grain at all, and 19% of its iron: world trade in the game is thin, so nearly every market would
-read as fully sheltered and Power would equal Hold, which is the saturated share of § 2 again. Imports still cut
+second part was "Shelter", one minus the import share; the owner has since seen Reach's three parts and approved
+them). Read in the owner's 1882 game (§ 7), Byzantium imports no fabric, tools or grain at all, and 19% of its
+iron: world trade is thin early (**owner**: "true early-game and less so later"), so nearly every market would
+read as fully sheltered and Power would equal Hold, which is the saturated share of § 2 again. Later in a game
+the import cut on Hold does more of the work. Imports still cut
 Hold, as the owner chose; what frees a firm from the world price is read from the tariff, the world share and the
 advantage, which is the owner's own test with protection added.
 
@@ -519,8 +521,8 @@ hand-edited.
 
 ## 11. Calls made by the designer, for the owner to check
 
-1. Market Power's formula: Hold × Reach, with Reach the largest of protection, world share and trade advantage,
-   and their scales. It differs from the "Shelter" form described in conversation; § 6.2 says why.
+1. Market Power's scales: world share full at a quarter of the world's production, trade advantage from −0.3 to 0,
+   the tariff's thirds (§ 6.2). The owner approved Hold × Reach and Reach's three parts.
 2. Buying: a reserve of one year's upkeep, at most three points a holding a quarter, the goal's holding first
    (§ 6.3).
 3. Every ceiling's terms and sizes (§ 6.3's table), and 5 a year down to a lowered ceiling.
