@@ -489,6 +489,18 @@ class PrivateActorsTeardownTest(unittest.TestCase):
             self.assertIn(("clear_global_variable_list", name), found)
         self.assertLessEqual({"te_pa_gen_cn_remove_all", "te_pa_gen_post_remove_all", "te_pa_ex_clear",
                               "te_pa_ab_clear"}, keys(teardown))
+        # the concession's pull on the investment AI (te_pa_pull_<group>, gen_pa_concession_pull.py) goes with the
+        # modifiers, in the same walk of the states; the rule back on, the state pulse writes it again
+        walked = next(n for n in walk(teardown.children)
+                      if n.key == "every_in_global_list" and ("variable", "te_pa_concession_states") in pairs(n.children))
+        self.assertLessEqual({"te_pa_gen_cn_remove_all", "te_pa_gen_cn_pull_clear"}, keys(walked))
+        pull = top("common/scripted_effects/te_pa_gen_pull_effects.txt")["te_pa_gen_cn_pull_clear"]
+        dropped = {n.value for n in walk(pull.children) if n.key == "VAR"}
+        self.assertTrue(dropped)
+        self.assertTrue(all(name.startswith("te_pa_pull_bg_") for name in dropped))
+        written = {f"te_pa_pull_{n.value}" for n in walk(top("common/scripted_effects/te_pa_gen_pull_effects.txt")
+                                                         ["te_pa_gen_cn_pull_add"].children) if n.key == "G"}
+        self.assertLessEqual(written, dropped)
         self.assertIn(("set_global_variable", None), found)
         removed_vars = {n.value for n in walk(teardown.children) if n.key == "VAR"}
         self.assertFalse({v for v in removed_vars if v.startswith("te_pa_c1_") or v.startswith("te_pa_c2_")})
