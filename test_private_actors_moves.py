@@ -405,7 +405,8 @@ class EarlyAnswerTest(unittest.TestCase):
 
 
 class StateActionsTest(unittest.TestCase):
-    # Task 8's End the Relief Line (end_relief) sits in its own row, te_pa_relief_actions, under the same guards
+    # Task 8's End the Relief Line (end_relief) sits on its own row in the firm's group on its page (te_pa_page_firm),
+    # under the same guards
     ACTIONS = ("inquiry", "suit", "audit", "levy", "lift", "charter", "close_press", "end_relief")
     # Task 5a's Close the Press costs through te_pa_sa_close_press_cost (te_pa_sa_cost, or nothing for a Restrained
     # firm's press under Censorship)
@@ -432,9 +433,17 @@ class StateActionsTest(unittest.TestCase):
                 self.assertIn(f"GetScriptedGui('{name}')", self.gui)
 
     def test_the_buttons_sit_under_the_own_country_guard(self):
-        actions = self.gui[self.gui.index("type te_pa_actions = widget {"):]
-        self.assertIn("using = te_own_country_only", actions[:200])
-        self.assertIn("Not( GetMetaPlayer.IsObserver )", actions[:400])
+        # the second pass (Task W2): on the firm's page in the Private Actors window, each under the holding it acts
+        # on or in the firm's own group, and every control the window holds under te_own_country_only
+        # (test_private_actors_window.py's WindowTest)
+        from gui_test_helpers import mod_types, unguarded_controls
+        self.assertEqual([str(f) for f in unguarded_controls({"te_pa_actor_popup"}, mod_types())], [])
+        for action in self.ACTIONS:
+            with self.subTest(action=action):
+                before = self.gui[:self.gui.index(f"GetScriptedGui('te_pa_sa_{action}_sgui')")]
+                guard = before.rindex("using = te_own_country_only")
+                self.assertGreater(guard, before.rindex("\ttype "))
+                self.assertIn("Not( GetMetaPlayer.IsObserver )", before[guard:])
 
     def test_the_costs_scale_with_standing_and_are_bounded(self):
         values = parse("common/script_values/te_pa_actions_values.txt")

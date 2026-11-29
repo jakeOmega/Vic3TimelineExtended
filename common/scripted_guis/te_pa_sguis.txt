@@ -3,7 +3,7 @@
 # docs/systems/mod_systems/private_actors.md § The Tab)
 # ============================================================================
 # The posture control (§ 4.7), three buttons on each firm (on its roster row until the second pass, Task W1, made
-# the row one line; Task W2 puts them on the firm's page in its window):
+# the row one line; since Task W2 in the head of the firm's page in the Private Actors window, te_pa_page_header):
 # Favored, Tolerated, Restrained. One handler a posture, each taking the row as
 # its one saved scope, te_pa_row (the row's container,
 # AddScope( 'te_pa_row', ScriptContainer.MakeScope ), the covert rows' shape:
@@ -78,8 +78,12 @@ te_pa_posture_restrained_sgui = {
 }
 
 # ============================================================================
-# The state's actions against a firm (Task 4b, § 6.6; te_pa_actions_effects.txt), buttons in the firm's detail under
-# te_own_country_only. One handler an action, each with the row as its one saved scope, as the posture's are:
+# The state's actions against a firm (Task 4b, § 6.6; te_pa_actions_effects.txt), buttons on the firm's page in the
+# Private Actors window under te_own_country_only, each under the holding it acts on (the second pass, Task W2: Bring
+# Suit, Levy on Rents, Lift the Levy and Grant a Charter on the cartel's card, Close the Press on the press's, Break
+# the Town on the company town's, Enforce the Order on the concessions'; Inquiry, Audit the Regulator, Send Troops,
+# Arbitrate and End the Relief Line in the firm's own group, te_pa_page_firm). One handler an action, each with the
+# row as its one saved scope, as the posture's are:
 #   is_valid  te_pa_sa_can_<action>_row (te_pa_actions_triggers.txt): one custom_tooltip a condition, so a grayed
 #             button says which fails, and every condition only what the state knows (§ 4.6)
 #   effect    the row's firm saved as scope:te_pa_act_firm, then what it does in a custom_tooltip (te_pa_sa_<x>_does_tt)

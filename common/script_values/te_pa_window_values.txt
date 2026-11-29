@@ -1,0 +1,556 @@
+﻿# ============================================================================
+# PRIVATE ACTORS: the firm's page in the Private Actors window (gui/te_pa_widgets.gui, te_pa_actor_page; the second
+# pass's Task W2, spec docs/superpowers/specs/2026-11-28-private-actors-second-pass-design.md § 6.6)
+# ============================================================================
+# Container scope, a firm's row (an entry of the country list te_pa_rows), each read from the page as
+# ScriptContainer.MakeScope.ScriptValue('<name>'). Every read is the row's own copy of its firm, which is the state's
+# view of it: a secret holding's strength is 0 on the row (te_pa_cartel_shown_value), so it ranks 0 and draws no card.
+# Four values read the country's lists the page shows already, each line of them public: its concessions abroad
+# (te_pa_ab_out, a concession kept quietly left out) and its ledger lines (te_pa_ledger_view, a line still secret left
+# out). Nothing here is stored; the page reads each while it is shown.
+#
+# Names: te_pa_row_holding_rank_<h> (the plan's), every other te_pa_page_. The rules track (pa-rules) defines the
+# te_pa_row_*_points and te_pa_v_* values; none of those names is used here.
+#
+# THE HOLDINGS' ORDER (§ 6.6; the owner: "the most important (high trouble, important, etc.) at the top with a 'Show
+# All' type expand view"). A GUI cannot sort a fixed set of cards, so each holding gets a place, 1 to 7
+# (te_pa_page_holding_pos_<h>), and the page draws seven slots, each drawing the card whose place it is: the first
+# three always, the rest under Show All. A place is one plus the number of holdings that come before it: a higher rank
+# first, then the stronger (to a tenth of a point), then the chips' fixed order (cartel, regulator, press, company
+# town, laboratory, foundation, concessions). A key a holding carries all three as one number, rank, then strength in
+# tenths, then its order digit, so no two holdings' keys are equal and the places are 1 to N exactly. A holding the
+# firm does not hold (or holds in secret) has rank 0 and no place.
+#
+# The rank, te_pa_row_holding_rank_<h>, in § 6.6's order:
+#   4  under a suit, an expulsion or a state action: the cartel while the firm is in court over it or its rents are
+#      levied; the company town while a labor case runs (won, a harsh town is broken up); the concessions while the
+#      firm defies its government over one, has turned to a protector, or a host has declared it will expel one. A
+#      case is read from the row: a labor case is te_pa_r_case_labor, the one against a defiant firm runs while it
+#      defies (te_pa_r_defy; the two cases can't overlap, each needs none open), any other is the cartel's.
+#   3  Trouble at te_pa_page_trouble_line or more: the concessions' most troubled (te_pa_r_cn_trouble)
+#   2  unpaid at its last quarter or above its ceiling (te_pa_r_<h>_st 1 or 2; the concessions', any of them)
+#   1  held
+#   0  not held, or held in secret
+# ============================================================================
+
+# § 6.6: "Trouble 50 or more". A first guess beside the petition for protection's line of 60.
+te_pa_page_trouble_line = 50
+
+# The key's parts: strength in tenths (times ten, floored), times ten again to leave the last digit to the order;
+# the rank a step above the largest of those (100 x 10 x 10 + 7). Not tunables: they only keep the parts apart.
+te_pa_page_key_tenths = 10
+te_pa_page_key_rank = 100000
+te_pa_page_order_cartel = 7
+te_pa_page_order_reg = 6
+te_pa_page_order_press = 5
+te_pa_page_order_town = 4
+te_pa_page_order_lab = 3
+te_pa_page_order_found = 2
+te_pa_page_order_cn = 1
+
+# ---------------------------------------------------------------------------
+# The ranks
+# ---------------------------------------------------------------------------
+
+te_pa_row_holding_rank_cartel = {
+	value = 0
+	if = {
+		limit = { has_variable = te_pa_r_cartel var:te_pa_r_cartel > 0 }
+		value = 1
+		if = {
+			limit = { has_variable = te_pa_r_cartel_st var:te_pa_r_cartel_st >= 1 }
+			value = 2
+		}
+		if = {
+			limit = {
+				OR = {
+					AND = {
+						has_variable = te_pa_r_case
+						var:te_pa_r_case > 0
+						NOT = { var:te_pa_r_case_labor ?= 1 }
+						NOT = { var:te_pa_r_defy ?= 1 }
+					}
+					var:te_pa_r_levy ?= 1
+				}
+			}
+			value = 4
+		}
+	}
+}
+
+te_pa_row_holding_rank_reg = {
+	value = 0
+	if = {
+		limit = { has_variable = te_pa_r_reg var:te_pa_r_reg > 0 }
+		value = 1
+		if = {
+			limit = { has_variable = te_pa_r_reg_st var:te_pa_r_reg_st >= 1 }
+			value = 2
+		}
+	}
+}
+
+te_pa_row_holding_rank_press = {
+	value = 0
+	if = {
+		limit = { has_variable = te_pa_r_press var:te_pa_r_press > 0 }
+		value = 1
+		if = {
+			limit = { has_variable = te_pa_r_press_st var:te_pa_r_press_st >= 1 }
+			value = 2
+		}
+	}
+}
+
+te_pa_row_holding_rank_town = {
+	value = 0
+	if = {
+		limit = { has_variable = te_pa_r_town var:te_pa_r_town > 0 }
+		value = 1
+		if = {
+			limit = { has_variable = te_pa_r_town_st var:te_pa_r_town_st >= 1 }
+			value = 2
+		}
+		if = {
+			limit = {
+				has_variable = te_pa_r_case
+				var:te_pa_r_case > 0
+				var:te_pa_r_case_labor ?= 1
+			}
+			value = 4
+		}
+	}
+}
+
+te_pa_row_holding_rank_lab = {
+	value = 0
+	if = {
+		limit = { has_variable = te_pa_r_lab var:te_pa_r_lab > 0 }
+		value = 1
+		if = {
+			limit = { has_variable = te_pa_r_lab_st var:te_pa_r_lab_st >= 1 }
+			value = 2
+		}
+	}
+}
+
+te_pa_row_holding_rank_found = {
+	value = 0
+	if = {
+		limit = { has_variable = te_pa_r_found var:te_pa_r_found > 0 }
+		value = 1
+		if = {
+			limit = { has_variable = te_pa_r_found_st var:te_pa_r_found_st >= 1 }
+			value = 2
+		}
+	}
+}
+
+# The concessions, one card for them all (as their chip is): the count its home sees (te_pa_r_cn_n leaves out one kept
+# quietly), the most troubled one's Trouble, and each one's own figures from the country's Abroad rows.
+te_pa_row_holding_rank_cn = {
+	value = 0
+	if = {
+		limit = { has_variable = te_pa_r_cn_n var:te_pa_r_cn_n > 0 }
+		value = 1
+		if = {
+			limit = { te_pa_page_cn_unsound > 0 }
+			value = 2
+		}
+		if = {
+			limit = { has_variable = te_pa_r_cn_trouble var:te_pa_r_cn_trouble >= te_pa_page_trouble_line }
+			value = 3
+		}
+		if = {
+			limit = {
+				OR = {
+					var:te_pa_r_defy ?= 1
+					AND = { has_variable = te_pa_r_pp_months var:te_pa_r_pp_months > 0 }
+					te_pa_page_cn_expelled > 0
+				}
+			}
+			value = 4
+		}
+	}
+}
+
+# 1 while one of the firm's concessions its home knows of is unpaid or above its ceiling (the Abroad row's
+# te_pa_ab_st, the rules track's), and while a host has declared it will expel one (te_pa_ab_expel).
+te_pa_page_cn_unsound = {
+	value = 0
+	if = {
+		limit = {
+			var:te_pa_r_firm ?= {
+				owner = {
+					has_variable_list = te_pa_ab_out
+					any_in_list = {
+						variable = te_pa_ab_out
+						var:te_pa_ab_firm ?= root.var:te_pa_r_firm
+						var:te_pa_ab_quiet ?= 0
+						OR = {
+							var:te_pa_ab_st ?= 1
+							var:te_pa_ab_st ?= 2
+						}
+					}
+				}
+			}
+		}
+		value = 1
+	}
+}
+te_pa_page_cn_expelled = {
+	value = 0
+	if = {
+		limit = {
+			var:te_pa_r_firm ?= {
+				owner = {
+					has_variable_list = te_pa_ab_out
+					any_in_list = {
+						variable = te_pa_ab_out
+						var:te_pa_ab_firm ?= root.var:te_pa_r_firm
+						var:te_pa_ab_quiet ?= 0
+						var:te_pa_ab_expel ?= 1
+					}
+				}
+			}
+		}
+		value = 1
+	}
+}
+
+# ---------------------------------------------------------------------------
+# The keys and the places
+# ---------------------------------------------------------------------------
+
+te_pa_page_holding_key_cartel = {
+	value = 0
+	if = { limit = { has_variable = te_pa_r_cartel } value = var:te_pa_r_cartel }
+	multiply = te_pa_page_key_tenths
+	floor = yes
+	multiply = te_pa_page_key_tenths
+	add = te_pa_page_order_cartel
+	add = { value = te_pa_row_holding_rank_cartel multiply = te_pa_page_key_rank }
+}
+te_pa_page_holding_key_reg = {
+	value = 0
+	if = { limit = { has_variable = te_pa_r_reg } value = var:te_pa_r_reg }
+	multiply = te_pa_page_key_tenths
+	floor = yes
+	multiply = te_pa_page_key_tenths
+	add = te_pa_page_order_reg
+	add = { value = te_pa_row_holding_rank_reg multiply = te_pa_page_key_rank }
+}
+te_pa_page_holding_key_press = {
+	value = 0
+	if = { limit = { has_variable = te_pa_r_press } value = var:te_pa_r_press }
+	multiply = te_pa_page_key_tenths
+	floor = yes
+	multiply = te_pa_page_key_tenths
+	add = te_pa_page_order_press
+	add = { value = te_pa_row_holding_rank_press multiply = te_pa_page_key_rank }
+}
+te_pa_page_holding_key_town = {
+	value = 0
+	if = { limit = { has_variable = te_pa_r_town } value = var:te_pa_r_town }
+	multiply = te_pa_page_key_tenths
+	floor = yes
+	multiply = te_pa_page_key_tenths
+	add = te_pa_page_order_town
+	add = { value = te_pa_row_holding_rank_town multiply = te_pa_page_key_rank }
+}
+te_pa_page_holding_key_lab = {
+	value = 0
+	if = { limit = { has_variable = te_pa_r_lab } value = var:te_pa_r_lab }
+	multiply = te_pa_page_key_tenths
+	floor = yes
+	multiply = te_pa_page_key_tenths
+	add = te_pa_page_order_lab
+	add = { value = te_pa_row_holding_rank_lab multiply = te_pa_page_key_rank }
+}
+te_pa_page_holding_key_found = {
+	value = 0
+	if = { limit = { has_variable = te_pa_r_found } value = var:te_pa_r_found }
+	multiply = te_pa_page_key_tenths
+	floor = yes
+	multiply = te_pa_page_key_tenths
+	add = te_pa_page_order_found
+	add = { value = te_pa_row_holding_rank_found multiply = te_pa_page_key_rank }
+}
+# The concessions' strength is the strongest one's.
+te_pa_page_holding_key_cn = {
+	value = 0
+	if = { limit = { has_variable = te_pa_r_cn_top } value = var:te_pa_r_cn_top }
+	multiply = te_pa_page_key_tenths
+	floor = yes
+	multiply = te_pa_page_key_tenths
+	add = te_pa_page_order_cn
+	add = { value = te_pa_row_holding_rank_cn multiply = te_pa_page_key_rank }
+}
+
+te_pa_page_holding_pos_cartel = {
+	value = 0
+	if = {
+		limit = { te_pa_row_holding_rank_cartel > 0 }
+		value = 1
+		if = { limit = { te_pa_page_holding_key_reg > te_pa_page_holding_key_cartel } add = 1 }
+		if = { limit = { te_pa_page_holding_key_press > te_pa_page_holding_key_cartel } add = 1 }
+		if = { limit = { te_pa_page_holding_key_town > te_pa_page_holding_key_cartel } add = 1 }
+		if = { limit = { te_pa_page_holding_key_lab > te_pa_page_holding_key_cartel } add = 1 }
+		if = { limit = { te_pa_page_holding_key_found > te_pa_page_holding_key_cartel } add = 1 }
+		if = { limit = { te_pa_page_holding_key_cn > te_pa_page_holding_key_cartel } add = 1 }
+	}
+}
+te_pa_page_holding_pos_reg = {
+	value = 0
+	if = {
+		limit = { te_pa_row_holding_rank_reg > 0 }
+		value = 1
+		if = { limit = { te_pa_page_holding_key_cartel > te_pa_page_holding_key_reg } add = 1 }
+		if = { limit = { te_pa_page_holding_key_press > te_pa_page_holding_key_reg } add = 1 }
+		if = { limit = { te_pa_page_holding_key_town > te_pa_page_holding_key_reg } add = 1 }
+		if = { limit = { te_pa_page_holding_key_lab > te_pa_page_holding_key_reg } add = 1 }
+		if = { limit = { te_pa_page_holding_key_found > te_pa_page_holding_key_reg } add = 1 }
+		if = { limit = { te_pa_page_holding_key_cn > te_pa_page_holding_key_reg } add = 1 }
+	}
+}
+te_pa_page_holding_pos_press = {
+	value = 0
+	if = {
+		limit = { te_pa_row_holding_rank_press > 0 }
+		value = 1
+		if = { limit = { te_pa_page_holding_key_cartel > te_pa_page_holding_key_press } add = 1 }
+		if = { limit = { te_pa_page_holding_key_reg > te_pa_page_holding_key_press } add = 1 }
+		if = { limit = { te_pa_page_holding_key_town > te_pa_page_holding_key_press } add = 1 }
+		if = { limit = { te_pa_page_holding_key_lab > te_pa_page_holding_key_press } add = 1 }
+		if = { limit = { te_pa_page_holding_key_found > te_pa_page_holding_key_press } add = 1 }
+		if = { limit = { te_pa_page_holding_key_cn > te_pa_page_holding_key_press } add = 1 }
+	}
+}
+te_pa_page_holding_pos_town = {
+	value = 0
+	if = {
+		limit = { te_pa_row_holding_rank_town > 0 }
+		value = 1
+		if = { limit = { te_pa_page_holding_key_cartel > te_pa_page_holding_key_town } add = 1 }
+		if = { limit = { te_pa_page_holding_key_reg > te_pa_page_holding_key_town } add = 1 }
+		if = { limit = { te_pa_page_holding_key_press > te_pa_page_holding_key_town } add = 1 }
+		if = { limit = { te_pa_page_holding_key_lab > te_pa_page_holding_key_town } add = 1 }
+		if = { limit = { te_pa_page_holding_key_found > te_pa_page_holding_key_town } add = 1 }
+		if = { limit = { te_pa_page_holding_key_cn > te_pa_page_holding_key_town } add = 1 }
+	}
+}
+te_pa_page_holding_pos_lab = {
+	value = 0
+	if = {
+		limit = { te_pa_row_holding_rank_lab > 0 }
+		value = 1
+		if = { limit = { te_pa_page_holding_key_cartel > te_pa_page_holding_key_lab } add = 1 }
+		if = { limit = { te_pa_page_holding_key_reg > te_pa_page_holding_key_lab } add = 1 }
+		if = { limit = { te_pa_page_holding_key_press > te_pa_page_holding_key_lab } add = 1 }
+		if = { limit = { te_pa_page_holding_key_town > te_pa_page_holding_key_lab } add = 1 }
+		if = { limit = { te_pa_page_holding_key_found > te_pa_page_holding_key_lab } add = 1 }
+		if = { limit = { te_pa_page_holding_key_cn > te_pa_page_holding_key_lab } add = 1 }
+	}
+}
+te_pa_page_holding_pos_found = {
+	value = 0
+	if = {
+		limit = { te_pa_row_holding_rank_found > 0 }
+		value = 1
+		if = { limit = { te_pa_page_holding_key_cartel > te_pa_page_holding_key_found } add = 1 }
+		if = { limit = { te_pa_page_holding_key_reg > te_pa_page_holding_key_found } add = 1 }
+		if = { limit = { te_pa_page_holding_key_press > te_pa_page_holding_key_found } add = 1 }
+		if = { limit = { te_pa_page_holding_key_town > te_pa_page_holding_key_found } add = 1 }
+		if = { limit = { te_pa_page_holding_key_lab > te_pa_page_holding_key_found } add = 1 }
+		if = { limit = { te_pa_page_holding_key_cn > te_pa_page_holding_key_found } add = 1 }
+	}
+}
+te_pa_page_holding_pos_cn = {
+	value = 0
+	if = {
+		limit = { te_pa_row_holding_rank_cn > 0 }
+		value = 1
+		if = { limit = { te_pa_page_holding_key_cartel > te_pa_page_holding_key_cn } add = 1 }
+		if = { limit = { te_pa_page_holding_key_reg > te_pa_page_holding_key_cn } add = 1 }
+		if = { limit = { te_pa_page_holding_key_press > te_pa_page_holding_key_cn } add = 1 }
+		if = { limit = { te_pa_page_holding_key_town > te_pa_page_holding_key_cn } add = 1 }
+		if = { limit = { te_pa_page_holding_key_lab > te_pa_page_holding_key_cn } add = 1 }
+		if = { limit = { te_pa_page_holding_key_found > te_pa_page_holding_key_cn } add = 1 }
+	}
+}
+
+# ---------------------------------------------------------------------------
+# What each section reads to say "Not read yet": 1 once any of its figures is other than 0. A field the rules track
+# adds reads 0 until a firm's first turn or quarter on its build (and on this branch alone, always).
+# ---------------------------------------------------------------------------
+
+te_pa_page_power_read = {
+	value = 0
+	if = {
+		limit = {
+			OR = {
+				AND = { has_variable = te_pa_r_hold var:te_pa_r_hold > 0 }
+				AND = { has_variable = te_pa_r_reach var:te_pa_r_reach > 0 }
+				var:te_pa_r_reach_local ?= 1
+			}
+		}
+		value = 1
+	}
+}
+
+te_pa_page_bold_read = {
+	value = 0
+	if = {
+		limit = {
+			OR = {
+				AND = { has_variable = te_pa_r_bd_base NOT = { var:te_pa_r_bd_base = 0 } }
+				AND = { has_variable = te_pa_r_bd_temper NOT = { var:te_pa_r_bd_temper = 0 } }
+				AND = { has_variable = te_pa_r_bd_swing NOT = { var:te_pa_r_bd_swing = 0 } }
+				AND = { has_variable = te_pa_r_bd_griev NOT = { var:te_pa_r_bd_griev = 0 } }
+				AND = { has_variable = te_pa_r_bd_power NOT = { var:te_pa_r_bd_power = 0 } }
+				AND = { has_variable = te_pa_r_bd_funds NOT = { var:te_pa_r_bd_funds = 0 } }
+				AND = { has_variable = te_pa_r_bd_attach NOT = { var:te_pa_r_bd_attach = 0 } }
+				AND = { has_variable = te_pa_r_bd_cn NOT = { var:te_pa_r_bd_cn = 0 } }
+				AND = { has_variable = te_pa_r_bd_reach NOT = { var:te_pa_r_bd_reach = 0 } }
+			}
+		}
+		value = 1
+	}
+}
+
+# Funds' year: what came in and what went out.
+te_pa_page_funds_read = {
+	value = 0
+	if = {
+		limit = {
+			OR = {
+				AND = { has_variable = te_pa_r_inc_ret var:te_pa_r_inc_ret > 0 }
+				AND = { has_variable = te_pa_r_inc_rent var:te_pa_r_inc_rent > 0 }
+				AND = { has_variable = te_pa_r_inc_conc var:te_pa_r_inc_conc > 0 }
+				AND = { has_variable = te_pa_r_inc_relief var:te_pa_r_inc_relief > 0 }
+				AND = { has_variable = te_pa_r_inc_other var:te_pa_r_inc_other > 0 }
+				AND = { has_variable = te_pa_r_out_points var:te_pa_r_out_points > 0 }
+				AND = { has_variable = te_pa_r_out_upkeep var:te_pa_r_out_upkeep > 0 }
+				AND = { has_variable = te_pa_r_out_found var:te_pa_r_out_found > 0 }
+				AND = { has_variable = te_pa_r_out_camp var:te_pa_r_out_camp > 0 }
+				AND = { has_variable = te_pa_r_out_tech var:te_pa_r_out_tech > 0 }
+				AND = { has_variable = te_pa_r_out_labor var:te_pa_r_out_labor > 0 }
+				AND = { has_variable = te_pa_r_out_abroad var:te_pa_r_out_abroad > 0 }
+				AND = { has_variable = te_pa_r_out_other var:te_pa_r_out_other > 0 }
+			}
+		}
+		value = 1
+	}
+}
+
+te_pa_page_conn_read = {
+	value = 0
+	if = {
+		limit = {
+			OR = {
+				AND = { has_variable = te_pa_r_conn_in var:te_pa_r_conn_in > 0 }
+				AND = { has_variable = te_pa_r_conn_out var:te_pa_r_conn_out > 0 }
+				AND = { has_variable = te_pa_r_conn_spent var:te_pa_r_conn_spent > 0 }
+				AND = { has_variable = te_pa_r_conn_ev NOT = { var:te_pa_r_conn_ev = 0 } }
+			}
+		}
+		value = 1
+	}
+}
+
+te_pa_page_stand_read = {
+	value = 0
+	if = {
+		limit = {
+			OR = {
+				AND = { has_variable = te_pa_r_stand_anchor var:te_pa_r_stand_anchor > 0 }
+				AND = { has_variable = te_pa_r_stand_ev NOT = { var:te_pa_r_stand_ev = 0 } }
+			}
+		}
+		value = 1
+	}
+}
+
+# Reach's largest part, marked on the page: 1 while the part named is at least each of the other two.
+te_pa_page_reach_tariff_top = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_pa_r_reach_tariff
+			var:te_pa_r_reach_tariff > 0
+			var:te_pa_r_reach_tariff >= te_pa_page_reach_world
+			var:te_pa_r_reach_tariff >= te_pa_page_reach_adv
+		}
+		value = 1
+	}
+}
+te_pa_page_reach_world_top = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_pa_r_reach_world
+			var:te_pa_r_reach_world > 0
+			var:te_pa_r_reach_world >= te_pa_page_reach_tariff
+			var:te_pa_r_reach_world >= te_pa_page_reach_adv
+		}
+		value = 1
+	}
+}
+te_pa_page_reach_adv_top = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_pa_r_reach_adv
+			var:te_pa_r_reach_adv > 0
+			var:te_pa_r_reach_adv >= te_pa_page_reach_tariff
+			var:te_pa_r_reach_adv >= te_pa_page_reach_world
+		}
+		value = 1
+	}
+}
+te_pa_page_reach_tariff = { value = 0 if = { limit = { has_variable = te_pa_r_reach_tariff } value = var:te_pa_r_reach_tariff } }
+te_pa_page_reach_world = { value = 0 if = { limit = { has_variable = te_pa_r_reach_world } value = var:te_pa_r_reach_world } }
+te_pa_page_reach_adv = { value = 0 if = { limit = { has_variable = te_pa_r_reach_adv } value = var:te_pa_r_reach_adv } }
+
+# How many of the ledger's lines (te_pa_ledger_view, its last 20) are this firm's and known: the Recent section says
+# "None" while this is 0. A line still secret names no author, so it is not counted.
+te_pa_page_recent_n = {
+	value = 0
+	if = {
+		limit = { var:te_pa_r_firm ?= { owner = { has_variable_list = te_pa_ledger_view } } }
+		var:te_pa_r_firm = {
+			owner = {
+				every_in_list = {
+					variable = te_pa_ledger_view
+					limit = {
+						var:te_pa_l_known ?= 1
+						NOT = { has_variable = te_pa_l_gone }
+						var:te_pa_l_actor ?= root.var:te_pa_r_firm
+					}
+					add = 1
+				}
+			}
+		}
+	}
+}
+
+# How many of its concessions abroad the Abroad rows list (te_pa_ab_out), its home's view: the concessions' card lists
+# them while this is above 0.
+te_pa_page_cn_rows = {
+	value = 0
+	if = {
+		limit = { var:te_pa_r_firm ?= { owner = { has_variable_list = te_pa_ab_out } } }
+		var:te_pa_r_firm = {
+			owner = {
+				every_in_list = {
+					variable = te_pa_ab_out
+					limit = {
+						var:te_pa_ab_firm ?= root.var:te_pa_r_firm
+						var:te_pa_ab_quiet ?= 0
+					}
+					add = 1
+				}
+			}
+		}
+	}
+}

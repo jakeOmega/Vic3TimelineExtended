@@ -1,6 +1,6 @@
 """Private Actors, the second pass's window track (plan docs/superpowers/plans/2026-11-28-private-actors-second-pass.md,
-Task W1; spec docs/superpowers/specs/2026-11-28-private-actors-second-pass-design.md § 6.6): the reasons as keywords,
-the petition box, and the roster's row on one line.
+Tasks W1 and W2; spec docs/superpowers/specs/2026-11-28-private-actors-second-pass-design.md § 6.6): the reasons as
+keywords, the petition box, the roster's row on one line, and the Private Actors window, a page a firm.
 
 What is pinned here:
 
@@ -12,7 +12,11 @@ What is pinned here:
   scripted GUIs that answer now, under the own-country guard, each with its reasons and its effect on hover;
 - the roster's row is one line: no detail mounted under it, no Show Details, the petition mark read live, and the
   arrow that sets the window's client-side keys (te_pa_actor_focus, te_popup);
-- the tab draws the box straight under the overview, narrow and full screen.
+- the tab draws the box straight under the overview, narrow and full screen;
+- the window (Task W2): instanced in te_popups on te_popup = pa_actor, the firms on buttons at the left and the shown
+  firm's page at the right, built only while it is the one shown; every row field the page reads is the row's today or
+  the plan's seam; its hovers read the row; its buttons are the player's own, each state action under the holding it
+  acts on; the holdings in their order with the first three shown and the rest under Show All; nothing secret shown.
 
 The frame's half (the early answer clears the move before it answers, and a cleared move can't be answered again) is
 test_private_actors_moves.py's EarlyAnswerTest.
@@ -285,6 +289,518 @@ class RowTest(unittest.TestCase):
         for key in ("te_pa_row_bar_funds_tt", "te_pa_row_bar_conn_tt", "te_pa_row_bar_stand_tt"):
             self.assertIn(f'"{key}"', self.row)
             self.assertIn(key, self.loc)
+
+
+
+# --- The window (Task W2) ----------------------------------------------------------------------------------------
+
+POPUPS = os.path.join(REPO, "gui", "te_popups.gui")
+PLAN = os.path.join(REPO, "docs", "superpowers", "plans", "2026-11-28-private-actors-second-pass.md")
+CORE_EFFECTS = os.path.join(REPO, "common", "scripted_effects", "te_pa_core_effects.txt")
+ABROAD_EFFECTS = os.path.join(REPO, "common", "scripted_effects", "te_pa_abroad_effects.txt")
+WINDOW_VALUES = os.path.join(REPO, "common", "script_values", "te_pa_window_values.txt")
+GUI_PATH = "gui/te_pa_widgets.gui"
+# A card a holding, in the chips' order, the fixed order the holdings' ties fall back on.
+CARDS = ("cartel", "reg", "press", "town", "lab", "found", "cn")
+LEFT = ["te_pa_page_header", "te_pa_page_petition", "te_pa_page_currencies", "te_pa_page_power",
+        "te_pa_page_boldness", "te_pa_page_goals"]
+RIGHT = ["te_pa_page_holdings", "te_pa_page_property", "te_pa_page_recent"]
+# Where each of the state's actions sits (spec § 6.6, "grouped under the holding each acts on"): the card of the
+# holding it acts on, or the firm's own group for an action on the firm. An Inquiry and an Audit look for what the
+# state cannot see (a secret holding draws no card), and the workforce's two act on the firm's workers at its seat.
+ACTION_HOME = {
+    "te_pa_card_cartel": ("suit", "levy", "lift", "charter"),
+    "te_pa_card_press": ("close_press",),
+    "te_pa_card_town": ("break_town",),
+    "te_pa_card_cn": ("enforce",),
+    "te_pa_page_firm": ("inquiry", "audit", "troops", "arbitrate", "end_relief"),
+}
+POSTURES = ("favored", "tolerated", "restrained")
+FOCUS = "GetVariableSystem.HasValue( 'te_pa_actor_focus', ScriptContainer.MakeScope.Var('te_pa_r_firm').GetCompany.GetNameNoFormatting )"
+
+
+def _page_types():
+    """The window's types in this file: every type te_pa_actor_popup draws, all the way down."""
+    from gui_test_helpers import mod_types, type_closure
+    types = mod_types()
+    return {n: types[n] for n in type_closure({"te_pa_actor_popup"}, types) if types[n].path == GUI_PATH}
+
+
+def _keys_shown(text):
+    """The loc keys a body shows: a text's or a tooltip's key, and each key named in a SelectLocalization."""
+    keys = set(re.findall(r'\b(?:text|tooltip) = "(\w+)"', text))
+    keys |= set(re.findall(r"'(te_pa_\w+)'", text))
+    return keys
+
+
+def _loc_closure(loc, keys, depth=8):
+    """Each key's value, and those of the keys its value splices ($k$) or names ('te_pa_k'), transitively."""
+    out, todo, seen = [], list(keys), set()
+    while todo:
+        k = todo.pop()
+        if k in seen or k not in loc:
+            continue
+        seen.add(k)
+        v = loc[k]
+        out.append(v)
+        todo += re.findall(r"\$(\w+)\$", v) + re.findall(r"'(te_pa_\w+)'", v)
+    return "\n".join(out)
+
+
+def seam_fields():
+    """Every row name in the plan's seam table, with its shorthand expanded: `<h>` over the holdings the table's head
+    names, another `<x>` over the backticked words of its row's meaning, and a `_tail` after a full name as that
+    name's stem (to any underscore) plus the tail."""
+    seam = _read(PLAN)
+    seam = seam[seam.index("### The seam"):seam.index("## Review Focus")]
+    holdings = re.findall(r"`(\w+)`", re.search(r"Holdings `<h>`: ([^\n]*)", seam).group(1))
+    names = set()
+    for line in seam.splitlines():
+        cells = [c.strip() for c in line.strip().strip("|").split("|")]
+        if len(cells) != 3 or "`te_pa_r_" not in cells[1]:
+            continue
+        copies = re.findall(r"`([\w<>]+)`", cells[1])
+        words = re.findall(r"`(\w+)`", cells[2])
+        for copy in copies:
+            if copy.startswith("_"):
+                first = copies[0]
+                cands = {first[:i] + copy for i, ch in enumerate(first) if ch == "_" and i >= len("te_pa_r")}
+            else:
+                cands = {copy}
+            for cand in cands:
+                m = re.search(r"<(\w+)>", cand)
+                if m:
+                    for w in (holdings if m.group(1) == "h" else words):
+                        names.add(cand.replace(m.group(0), w))
+                else:
+                    names.add(cand)
+    return names
+
+
+def row_fields():
+    """The row names te_pa_row_sync writes on this branch."""
+    sync = _txt_block(_read(CORE_EFFECTS), "te_pa_row_sync")
+    return set(re.findall(r"\bTO = (te_pa_r_\w+)", sync)) | set(re.findall(r"name = (te_pa_r_\w+)", sync))
+
+
+class WindowTest(unittest.TestCase):
+    """§ 6.6: the Private Actors window, on the Colonies window's plan."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.gui = _no_comments(_read(GUI))
+        cls.loc = _all_loc()
+        cls.types = _page_types()
+
+    def test_the_window_is_instanced_in_te_popups(self):
+        popups = _read(POPUPS)
+        root = popups[popups.index('name = "te_popups"'):]
+        self.assertEqual(_no_comments(root).count("te_pa_actor_popup = {}"), 1)
+        # the header lists the value it opens on
+        self.assertRegex(popups[:popups.index('name = "te_popups"')], r"###\s+pa_actor\s")
+        self.assertRegex(self.gui, r"type te_pa_actor_popup = te_ui_popup \{")
+        popup = _type_body(self.gui, "te_pa_actor_popup")
+        self.assertRegex(popup, r'blockoverride "popup_visible" \{\s*visible = '
+                                r'"\[GetVariableSystem\.HasValue\(\'te_popup\', \'pa_actor\'\)\]"\s*\}')
+        self.assertRegex(popup, r'blockoverride "popup_size" \{\s*size = \{ 1320 860 \}')
+        # the tab's scope-free gate and the player as Country on the body's parent; a line when the rule is off
+        gate = "GetScriptedGui('te_window_private_actors_tab_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )"
+        at = popup.index(f'visible = "[{gate}]"')
+        parent = _block_from(popup, popup.rindex("{", 0, at))
+        self.assertIn('datacontext = "[GetPlayer]"', parent)
+        self.assertIn("te_pa_actor_popup_body = {}", parent)
+        self.assertIn(f'visible = "[Not( {gate} )]"', popup)
+        self.assertIn('text = "te_pa_aw_off"', popup)
+
+    def test_the_firms_at_the_left(self):
+        body = _type_body(self.gui, "te_pa_actor_popup_body")
+        self.assertIn("datamodel = \"[Country.MakeScope.GetList('te_pa_rows')]\"", body)
+        self.assertRegex(body, r"te_pa_actor_switch_row = \{\s*datacontext = \"\[Scope\.GetScriptContainer\]\"")
+        row = _type_body(self.gui, "te_pa_actor_switch_row")
+        self.assertIn("size = { 212 40 }", row)
+        self.assertIn(f'enabled = "[Not( {FOCUS} )]"', row)
+        self.assertIn("onclick = \"[GetVariableSystem.Set( 'te_pa_actor_focus', "
+                      "ScriptContainer.MakeScope.Var('te_pa_r_firm').GetCompany.GetNameNoFormatting )]\"", row)
+        # the petition mark, read live from the country's move, as the roster's row reads it
+        self.assertIn('visible = "[Country.MakeScope.Var(\'te_pa_move_firm\').IsSet]"', row)
+        self.assertIn("ObjectsEqual( Country.MakeScope.Var('te_pa_move_firm').GetCompany.Self, "
+                      "ScriptContainer.MakeScope.Var('te_pa_r_firm').GetCompany.Self )", row)
+        self.assertNotIn("te_pa_r_move_kind", row)
+
+    def test_a_page_is_built_only_while_it_is_shown(self):
+        """Every row's page would be read every frame otherwise: the page sits under its row's item, shown only
+        while the window's focus names its firm."""
+        body = _type_body(self.gui, "te_pa_actor_popup_body")
+        at = body.index("te_pa_actor_page = {}")
+        item = _block_from(body, body.rindex("{", 0, at))
+        self.assertIn('datacontext = "[Scope.GetScriptContainer]"', item)
+        self.assertIn(f'visible = "[{FOCUS}]"', item)
+        self.assertEqual(self.gui.count("te_pa_actor_page = {}"), 1)
+
+    def test_the_sections_in_order(self):
+        page = _type_body(self.gui, "te_pa_actor_page")
+        sections = re.findall(r"(te_pa_page_\w+) = \{\}", page)
+        self.assertEqual(sections, LEFT + RIGHT)
+        self.assertIn("te_pa_page_firm = {}", _type_body(self.gui, "te_pa_page_holdings"))
+
+    def test_the_petition_box_is_on_its_firms_page_only(self):
+        box = _type_body(self.gui, "te_pa_page_petition")
+        self.assertIn('visible = "[Country.MakeScope.Var(\'te_pa_move_firm\').IsSet]"', box)
+        inner = box[box.index("ObjectsEqual("):]
+        self.assertTrue(inner.startswith("ObjectsEqual( Country.MakeScope.Var('te_pa_move_firm').GetCompany.Self, "
+                                         "ScriptContainer.MakeScope.Var('te_pa_r_firm').GetCompany.Self )"))
+        # its hovers read the country: the player, set inside the row's item
+        self.assertIn('datacontext = "[GetPlayer]"', box)
+        self.assertIn("te_pa_petition_box = {}", box)
+        self.assertEqual(sum(t.body.count("te_pa_petition_box = {}") for t in self.types.values()), 1)
+
+    def test_every_seam_field_the_page_reads_exists_in_this_plan(self):
+        """Each te_pa_r_ name the page reads, in its markup, the loc it shows and the window's values, is a row
+        field te_pa_row_sync writes today or a row name in the plan's seam."""
+        seam, rows = seam_fields(), row_fields()
+        for name in ("te_pa_r_power", "te_pa_r_reach_adv", "te_pa_r_mkt_levels", "te_pa_r_lab_ceil",
+                     "te_pa_r_inc_rent", "te_pa_r_out_abroad", "te_pa_r_conn_ev", "te_pa_r_bd_reach",
+                     "te_pa_r_stand_anchor", "te_pa_r_seat_hq"):
+            self.assertIn(name, seam)      # guard the parse
+        bodies = "\n".join(t.body for t in self.types.values())
+        text = bodies + "\n" + _read(WINDOW_VALUES) + "\n" + _loc_closure(self.loc, _keys_shown(bodies))
+        read = set(re.findall(r"\b(te_pa_r_\w+)", text))
+        self.assertGreater(len(read), 60)
+        for name in sorted(read):
+            with self.subTest(field=name):
+                self.assertTrue(name in rows or name in seam, f"{name}: neither a row field nor in the seam")
+        # the Abroad rows' fields likewise: written there today, or named in the seam's sentence on them
+        seam_text = _read(PLAN)[_read(PLAN).index("### The seam"):_read(PLAN).index("## Review Focus")]
+        abroad = set(re.findall(r"\bTO = (te_pa_ab_\w+)", _read(ABROAD_EFFECTS)))
+        abroad |= set(re.findall(r"name = (te_pa_ab_\w+)", _read(ABROAD_EFFECTS)))
+        for name in sorted(set(re.findall(r"\b(te_pa_ab_(?!out\b|here\b|row\b)\w+)", text))):
+            with self.subTest(field=name):
+                self.assertTrue(name in abroad or f"`{name}`" in seam_text, name)
+
+    def test_tooltips_inside_the_page_read_the_row_only(self):
+        """A hover inside a datamodel item renders with the item's datacontext alone (gotcha #24): the page's read
+        its row, the company, a state or a building reached from it, a ledger line or a scripted GUI, never the
+        shown Country. The petition box, whose hovers read the move, sits under a datacontext of its own
+        (te_pa_page_petition) and has its own test; the window's frame and its list's heading are outside the items
+        (their items are te_pa_actor_switch_row and the page), so they may read Country."""
+        seen = set()
+        for name, td in sorted(self.types.items()):
+            if name in ("te_pa_petition_box", "te_pa_box_button", "te_pa_actor_popup", "te_pa_actor_popup_body"):
+                continue
+            for key in re.findall(r'\btooltip = "(\w+)"', td.body) + re.findall(
+                    r'\btooltip = "\[SelectLocalization\(([^"]*)\)\]"', td.body):
+                for k in re.findall(r"'?(\w+)'?", key) if "(" in key or "," in key else [key]:
+                    if not (k.startswith(("te_", "PROPERTY_", "COMPANY_")) and k in self.loc):
+                        continue
+                    seen.add(k)
+                    with self.subTest(type=name, key=k):
+                        text = _loc_closure(self.loc, {k})
+                        self.assertNotRegex(text, r"(?<![\w.])(Country|JournalEntry)\.")
+        self.assertGreater(len(seen), 40)
+
+    def test_page_buttons_are_own_country_only(self):
+        """Every control the window holds sits under te_own_country_only (and the observer test), as a public tab's
+        do; the arrow that opens it is the player's (test_te_system_tab_bodies.py's GuardTest)."""
+        from gui_test_helpers import mod_types, unguarded_controls
+        self.assertEqual([str(f) for f in unguarded_controls({"te_pa_actor_popup"}, mod_types())], [])
+        bodies = "\n".join(t.body for t in self.types.values())
+        sguis = re.findall(r"GetScriptedGui\('(\w+)'\)", bodies)
+        for posture in POSTURES:
+            self.assertEqual(sguis.count(f"te_pa_posture_{posture}_sgui"), 1, posture)
+        for shape in SHAPES:
+            self.assertIn(f"te_pa_move_{shape}_sgui", sguis)
+        for home, actions in ACTION_HOME.items():
+            body = _type_body(self.gui, home)
+            for action in actions:
+                with self.subTest(action=action, home=home):
+                    self.assertEqual(sguis.count(f"te_pa_sa_{action}_sgui"), 1)
+                    self.assertIn(f"GetScriptedGui('te_pa_sa_{action}_sgui')", body)
+                    at = body.index(f"GetScriptedGui('te_pa_sa_{action}_sgui')")
+                    self.assertIn("using = te_own_country_only", body[:at])
+                    self.assertIn("visible = \"[Not( GetMetaPlayer.IsObserver )]\"", body[:at])
+        # every action the state has is on the page
+        every = set(re.findall(r"(?m)^(te_pa_sa_\w+_sgui) = \{", _read(SGUIS)))
+        self.assertEqual({f"te_pa_sa_{a}_sgui" for acts in ACTION_HOME.values() for a in acts}, every)
+        # the posture's three in the header, beside the posture
+        header = _type_body(self.gui, "te_pa_page_header")
+        for posture in POSTURES:
+            self.assertIn(f"GetScriptedGui('te_pa_posture_{posture}_sgui')", header)
+            self.assertIn(f"te_pa_posture_{posture}_btn_tt", header)
+        self.assertIn('text = "te_pa_row_posture"', header)
+
+    def test_holdings_show_three_then_all(self):
+        """§ 6.6: the holdings that matter most first, three shown and the rest under Show All. A GUI cannot sort,
+        so each holding has a place, 1 to 7 (te_pa_page_holding_pos_<h>), and the section draws seven slots, each
+        holding every card under a test that its place is the slot's: slot k draws the k-th card exactly."""
+        hold = _type_body(self.gui, "te_pa_page_holdings")
+        count = "ScriptContainer.MakeScope.ScriptValue('te_pa_row_holdings_count')"
+        flag = "[GetVariableSystem.Exists('te_pa_holdings_all_open')]"
+        rest = hold.index(f'visible = "{flag}"')
+        rest_block = _block_from(hold, hold.rindex("{", 0, rest))
+        found = set()
+        for k in range(1, 8):
+            m = re.search(rf"visible = \"\[GreaterThanOrEqualTo_CFixedPoint\( {re.escape(count)}, "
+                          rf"'\(CFixedPoint\){k}' \)\]\"", hold)
+            self.assertIsNotNone(m, f"no slot {k}")
+            slot = _block_from(hold, hold.rindex("{", 0, m.start()))
+            self.assertEqual(slot in rest_block, k > 3, f"slot {k}")
+            for card, h, n in re.findall(r"te_pa_card_(\w+) = \{\s*visible = \"\[EqualTo_CFixedPoint\( ScriptContainer"
+                                         r"\.MakeScope\.ScriptValue\('te_pa_page_holding_pos_(\w+)'\), "
+                                         r"'\(CFixedPoint\)(\d)' \)\]\"\s*\}", slot):
+                self.assertEqual((h, int(n)), (card, k))
+                found.add((h, k))
+            self.assertEqual(slot.count("te_pa_card_"), len(CARDS))
+        self.assertEqual(found, {(h, k) for h in CARDS for k in range(1, 8)})
+        # Show All, centred under the cards, while more than three are held
+        at = hold.index("GetVariableSystem.Toggle('te_pa_holdings_all_open')")
+        shown = hold.rindex("visible", 0, at)
+        row = _block_from(hold, hold.rindex("{", 0, shown))
+        self.assertIn(f"[GreaterThan_CFixedPoint( {count}, '(CFixedPoint)3' )]", hold[shown:at])
+        self.assertGreater(hold.index("te_pa_page_firm = {}"), at)
+        self.assertIn("parentanchor = center", row)
+        self.assertIn("SelectLocalization( Not( GetVariableSystem.Exists('te_pa_holdings_all_open') ), "
+                      "'te_pa_aw_show_all', 'te_pa_aw_show_fewer' )", row)
+        for h in CARDS:
+            self.assertRegex(self.gui, rf"type te_pa_card_{h} = te_pa_holding_card \{{")
+
+    def test_the_order_is_rank_then_strength_then_the_chips(self):
+        values = _read(WINDOW_VALUES)
+        for h in CARDS:
+            with self.subTest(holding=h):
+                rank = _no_comments(_txt_block(values, f"te_pa_row_holding_rank_{h}"))
+                held = "te_pa_r_cn_n" if h == "cn" else f"te_pa_r_{h}"
+                # 0 unless held as the state knows it (a secret holding's strength is 0 on the row)
+                first = re.search(r"limit = \{([^{}]*)\}", rank).group(1)
+                self.assertIn(f"var:{held} > 0", first)
+                levels = [int(v) for v in re.findall(r"\bvalue = (\d)\b", rank)]
+                self.assertEqual(levels, [0, 1, 2, 3, 4] if h == "cn" else
+                                 [0, 1, 2, 4] if h in ("cartel", "town") else [0, 1, 2])
+                key = _no_comments(_txt_block(values, f"te_pa_page_holding_key_{h}"))
+                self.assertIn(f"te_pa_row_holding_rank_{h}", key)
+                self.assertIn(f"te_pa_page_order_{h}", key)
+                self.assertIn("floor = yes", key)
+                pos = _no_comments(_txt_block(values, f"te_pa_page_holding_pos_{h}"))
+                others = [g for g in CARDS if g != h]
+                self.assertEqual(re.findall(r"te_pa_page_holding_key_(\w+) > te_pa_page_holding_key_" + h, pos), others)
+        # the parts of a key cannot meet: the rank's step is above the strength's (tenths, times ten) and the order's
+        consts = {m.group(1): float(m.group(2)) for m in re.finditer(r"(?m)^(te_pa_page_\w+) = ([\d.]+)", values)}
+        orders = sorted(consts[f"te_pa_page_order_{h}"] for h in CARDS)
+        self.assertEqual(orders, list(range(1, 8)))
+        self.assertGreater(consts["te_pa_page_key_rank"], 100 * consts["te_pa_page_key_tenths"] ** 2 + max(orders))
+        self.assertGreater(consts["te_pa_page_key_tenths"], max(orders))
+
+    def test_nothing_secret_is_shown(self):
+        """§ 4.6: a secret holding draws no card (its rank is 0), a concession kept quietly and a ledger line still
+        secret are left out, and the counts read the same tests."""
+        recent = _type_body(self.gui, "te_pa_page_recent")
+        self.assertIn("GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_l_known'), '(CFixedPoint)0' )",
+                      recent)
+        cn = _type_body(self.gui, "te_pa_card_cn")
+        self.assertIn("EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_ab_quiet'), '(CFixedPoint)0' )", cn)
+        values = _no_comments(_read(WINDOW_VALUES))
+        self.assertIn("var:te_pa_l_known ?= 1", _txt_block(values, "te_pa_page_recent_n"))
+        for name in ("te_pa_page_cn_unsound", "te_pa_page_cn_expelled"):
+            self.assertIn("var:te_pa_ab_quiet ?= 0", _txt_block(values, name))
+        # no new name collides with the rules track's
+        for name in re.findall(r"(?m)^(te_pa_\w+) = ", values):
+            with self.subTest(value=name):
+                self.assertTrue(name.startswith(("te_pa_page_", "te_pa_row_holding_rank_")), name)
+
+    def test_property_is_the_engines_list(self):
+        """§ 6.4: GUI alone, what the headquarters and each regional headquarters own (vanilla's
+        company_hq_assets_item), nothing stored."""
+        prop = _type_body(self.gui, "te_pa_page_property")
+        self.assertIn('datacontext = "[ScriptContainer.MakeScope.Var(\'te_pa_r_firm\').GetCompany]"', prop)
+        self.assertIn('datacontext = "[Company.GetBuilding]"', prop)
+        self.assertIn('datamodel = "[Company.GetRegionalHQs]"', prop)
+        assets = _type_body(self.gui, "te_pa_page_hq_assets")
+        self.assertIn('datamodel = "[Building.GetBuildingAssets]"', assets)
+        self.assertIn("PROPERTY_SHARE_ENTRY_LABEL", assets)
+        self.assertNotIn("ScriptValue(", prop + assets)
+        # collapsed, as vanilla's list is (it can run to dozens of buildings); its flag named for its default
+        self.assertIn("GetVariableSystem.Toggle('te_pa_property_open')", prop)
+        self.assertIn('visible = "[GetVariableSystem.Exists(\'te_pa_property_open\')]"', prop)
+
+
+
+# The widest figure each format prints in a fixed cell: money (|D0) to a million, a percentage to 100, a signed
+# Boldness term to 40, a strength or a score to its top.
+FIGURES = {"D0": "999,999", "%0": "100%", "+%0": "+100%", "0": "165", "+0": "+40", "1": "99.9", "+1": "+99.9",
+           "2": "1.50"}
+
+
+class WindowWidthTest(unittest.TestCase):
+    """Every fixed cell on the window fits its longest text (style guide rule 3), and each row of cells sums to its
+    column: 480 a column, 464 inside a card."""
+
+    @classmethod
+    def setUpClass(cls):
+        from test_private_actors_tab import UNITS, _Budget
+        cls.budget = type("B", (_Budget, unittest.TestCase), {"runTest": lambda self: None})()
+        cls.budget.setUpClass()
+        cls.units = UNITS
+        cls.gui = _no_comments(_read(GUI))
+
+    def fits(self, key, width, font="row", number="99"):
+        with self.subTest(key=key, width=width):
+            self.budget.fits(key, width, font, number)
+
+    def raw_fits(self, raw, width):
+        """A raw_text figure: its unit and the widest its format prints."""
+        shown = re.sub(r"\[[^\[\]]*\|([^\]]+)\]", lambda m: FIGURES[m.group(1)], raw)
+        shown = re.sub(r"@\w+!", "£", shown)
+        need = len(shown) * self.units["row"] * 1.1
+        with self.subTest(raw=raw):
+            self.assertLessEqual(need, width, f"{raw!r} shows {shown!r}: {need:.0f} in {width}")
+
+    def cells(self, block):
+        """Each text key a blockoverride of that name gives, over the window's types."""
+        return sorted(set(re.findall(rf'blockoverride "{block}" \{{\s*(?:tooltip = "\w+"\s*)?text = "(\w+)"',
+                                     self.gui)))
+
+    def test_the_window_holds_its_columns(self):
+        popup = _type_body(self.gui, "te_pa_actor_popup")
+        self.assertIn("size = { 1320 860 }", popup)
+        body = _type_body(self.gui, "te_pa_actor_popup_body")
+        self.assertIn("spacing = 14", body)
+        self.assertIn("minimumsize = { 212 -1 }", body)
+        self.assertIn("minimumsize = { 976 -1 }", body)
+        page = _type_body(self.gui, "te_pa_actor_page")
+        self.assertIn("spacing = 16", page)
+        self.assertEqual(page.count("minimumsize = { 480 -1 }"), 2)
+        self.assertEqual(480 + 16 + 480, 976)
+        # the window's margins (2 x 35), the list's (2 x 10) and the scrollbar, as the Colonies window allows them
+        self.assertLessEqual(212 + 14 + 976 + 70 + 20 + 24, 1320)
+
+    def test_the_firms_list(self):
+        row = _type_body(self.gui, "te_pa_actor_switch_row")
+        self.assertIn("size = { 212 40 }", row)
+        self.assertIn("position = { 4 0 }", row)
+        self.assertIn("size = { 182 40 }", row)
+        self.assertIn("position = { 32 0 }", row)
+        self.assertIn("maximumsize = { 150 40 }", row)
+        self.assertIn("position = { 190 0 }", row)
+        self.assertIn("size = { 18 40 }", row)
+        self.assertLessEqual(4 + 182, 190)
+        self.assertLessEqual(190 + 18, 212)
+        self.fits("te_pa_roster_header", 130, "heading")
+        self.fits("te_pa_roster_count", 74)
+
+    def test_the_header(self):
+        head = _type_body(self.gui, "te_pa_page_header")
+        self.assertIn("maximumsize = { 192 28 }", head)
+        self.assertIn("size = { 284 28 }", head)
+        self.assertEqual(head.count("size = { 92 28 }"), 3)
+        self.assertEqual(head.count("max_width = 84"), 3)
+        self.assertEqual(192 + 4 + 284, 480)
+        self.assertEqual(3 * 92 + 2 * 4, 284)
+        for posture in POSTURES:
+            self.fits(f"te_pa_posture_{posture}_btn", 84)
+        for posture in ("Favored", "Tolerated", "Restrained"):
+            with self.subTest(posture=posture):
+                self.assertLessEqual(len(f"Posture: {posture}") * self.units["row"] * 1.1, 192)
+        self.assertIn("maximumsize = { 432 44 }", head)
+        self.assertEqual(40 + 8 + 432, 480)
+        self.fits("te_pa_row_exec_none", 480)
+        self.fits("te_pa_det_seat_none", 480)
+
+    def test_the_cells(self):
+        for name, label, value, width in (("te_pa_page_kv", 136, 100, 236), ("te_pa_card_kv", 136, 92, 228)):
+            body = _type_body(self.gui, name)
+            with self.subTest(cell=name):
+                self.assertIn(f"size = {{ {width} 22 }}", body)
+                self.assertIn(f"max_width = {label}", body)
+                self.assertIn(f"max_width = {value}", body)
+                self.assertEqual(label + value, width)
+        self.assertEqual(2 * 236 + 8, 480)
+        self.assertEqual(2 * 228 + 8, 464)
+        labels = self.cells("kv_label")
+        self.assertGreater(len(labels), 30)
+        for key in labels:
+            self.fits(key, 136)
+        for raw in sorted(set(re.findall(r'blockoverride "kv_value" \{\s*raw_text = "([^"]+)"', self.gui))):
+            self.raw_fits(raw, 92)
+
+    def test_the_meters_and_bars(self):
+        meter = _type_body(self.gui, "te_pa_page_meter")
+        self.assertIn("maximumsize = { 192 22 }", meter)
+        self.assertIn("size = { 280 22 }", meter)
+        self.assertEqual(192 + 8 + 280, 480)
+        self.fits("te_pa_aw_funds", 192, number="9,999,999")
+        self.fits("te_pa_row_conn", 192, number="100")
+        self.fits("te_pa_row_stand", 192, number="100")
+        for name in ("te_pa_page_bar_row", "te_pa_page_signed_row"):
+            body = _type_body(self.gui, name)
+            with self.subTest(row=name):
+                self.assertIn("maximumsize = { 150 22 }", body)
+                self.assertIn("size = { 260 22 }", body)
+                self.assertIn("58", body)
+        self.assertEqual(150 + 6 + 260 + 6 + 58, 480)
+        for key in self.cells("bar_label"):
+            self.fits(key, 150)
+        # a percentage and the largest part's flag, 18, share the figure's 58
+        self.assertLessEqual(len("100%") * self.units["row"] * 1.1 + 18, 58)
+        self.assertLessEqual(len("+40") * self.units["row"] * 1.1, 58)
+        goal = _type_body(self.gui, "te_pa_page_goal_row")
+        self.assertIn("size = { 20 22 }", goal)
+        self.assertIn("maximumsize = { 150 22 }", goal)
+        self.assertIn("size = { 240 22 }", goal)
+        self.assertIn("maximumsize = { 58 22 }", goal)
+        self.assertEqual(20 + 150 + 240 + 58 + 3 * 4, 480)
+        for n in range(1, 9):
+            self.fits(f"te_pa_goal_short_{n}", 150)
+        self.fits("te_pa_det_score_head", 180)
+        for key in ("te_pa_aw_income", "te_pa_aw_spending"):
+            self.fits(key, 236)
+
+    def test_the_card(self):
+        card = _type_body(self.gui, "te_pa_holding_card")
+        self.assertIn("margin = { 8 6 }", card)
+        self.assertIn("minimumsize = { 480 -1 }", card)
+        self.assertIn("size = { 464 28 }", card)
+        self.assertIn("max_width = 280", card)
+        self.assertIn("max_width = 150", card)
+        self.assertLessEqual(24 + 6 + 280 + 150, 464)
+        self.assertIn("maximumsize = { 130 22 }", card)
+        self.assertIn("size = { 200 22 }", card)
+        self.assertIn("maximumsize = { 122 22 }", card)
+        self.assertEqual(130 + 6 + 200 + 6 + 122, 464)
+        line = _type_body(self.gui, "te_pa_card_line")
+        self.assertIn("maximumsize = { 464 -1 }", line)
+        for h in CARDS:
+            body = _type_body(self.gui, f"te_pa_card_{h}")
+            name = re.search(r'blockoverride "card_name" \{\s*tooltip = "\w+"\s*text = "(\w+)"', body).group(1)
+            self.fits(name, 280, "heading")
+            strength = re.search(r'blockoverride "card_strength_text" \{\s*tooltip = "\w+"\s*text = "(\w+)"', body)
+            self.fits(strength.group(1), 130, number="100")
+            ceiling = re.search(r'blockoverride "card_ceiling_text" \{[^{}]*text = "(\w+)"', body)
+            self.fits(ceiling.group(1), 122, number="100")
+        for key in ("te_pa_aw_status_action", "te_pa_aw_status_trouble", "te_pa_aw_status_above",
+                    "te_pa_aw_status_unpaid"):
+            self.fits(key, 150)
+
+    def test_the_buttons(self):
+        for name, width, text in (("te_pa_card_button", 228, 220), ("te_pa_action_button", 236, 228)):
+            body = _type_body(self.gui, name)
+            with self.subTest(button=name):
+                self.assertIn(f"size = {{ {width} 28 }}", body)
+                self.assertIn(f"max_width = {text}", body)
+            for action in re.findall(rf"{name} = \{{[^{{}}]*?GetScriptedGui\('te_pa_sa_(\w+)_sgui'\)", self.gui):
+                self.fits(f"te_pa_sa_{action}_btn", text)
+        self.assertEqual(2 * 228 + 8, 464)
+        self.assertEqual(2 * 236 + 8, 480)
+        for key in ("te_pa_aw_show_all", "te_pa_aw_show_fewer"):
+            self.fits(key, 148)
+
+    def test_the_property_line(self):
+        assets = _type_body(self.gui, "te_pa_page_hq_assets")
+        self.assertIn("size = { 480 28 }", assets)
+        self.assertIn("size = { 26 26 }", assets)
+        self.assertIn("maximumsize = { 348 26 }", assets)
+        self.assertIn("maximumsize = { 94 26 }", assets)
+        self.assertEqual(26 + 6 + 348 + 6 + 94, 480)
+        prop = _type_body(self.gui, "te_pa_page_property")
+        self.assertIn("size = { 480 38 }", prop)
 
 
 if __name__ == "__main__":
