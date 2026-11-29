@@ -33,7 +33,7 @@ the scales and the row's figures (items 173 to 175) and two fixes from the smoke
 200, and the `state_card_list` self-check); the polish after the first look in game adds items 201 to 205, and the
 goals as concepts items 206 to 208. The owner's additions of 2026-11-29 add the four sources of Standing (items 209 to
 212, and the `wage_share` self-check), a pledge kept while the rule is off (item 213) and the firm's page's
-Standing breakdown (item 214).
+Standing breakdown (item 214), and the roster's two views (item 215).
 
 ## Self-checks
 
@@ -1051,3 +1051,28 @@ good (−10 to +5).
     Cartel its known cartel's strength, Foundation its strength and the 2 a year. A firm before its first quarter on
     this build shows "Not read yet" over the terms and its Drifting To row under it, nothing out of place. The
     column runs about eight lines longer: scroll it to Goals and say whether it reads too long beside the holdings.
+
+### The roster's two views (the owner, 2026-11-29)
+
+215. **Compact and Expanded.** (a) *Switching.* At the right of the Firms heading, beside the count, two buttons read
+    Compact and Expanded, the one in force greyed; Compact is in force on a fresh launch. Click Expanded: the list
+    becomes a card a firm, and Compact's button lights. Close the window, reopen it, and switch to full screen: the
+    view holds in both layouts and in another country's Private Actors tab in National Info, which shows the same
+    buttons. Compact draws exactly the one-line rows as before. (b) *What a card shows.* On a firm like Eastern Thrace
+    Fabrics: its icon (hover for the company, click to open it) and its name on one line, the petition mark and the
+    arrow at the right; under the name its goal (hover the word for the goal's concept, the cell for the reading),
+    Market Power and Boldness with the page's hovers; the reading behind the goal on its own line ("Market Power: its
+    Market Power is 85."), the keyword a concept link; Funds, Connections and Standing as long bars with their figures
+    (Funds in money, abbreviated from 1,000; Standing "55 → 62" while it drifts a point or more, and its figure alone
+    at rest), each with the compact bar's hover; and its holdings as chips with their names and strength over their
+    ceiling ("91/85" in red for a cartel above its ceiling, "60/60" plain for a press at its ceiling, "Concessions 2").
+    Say whether the card reads too tall: it is 210 high, about four firms to the screenshot's full screen against
+    seventeen compact. (c) *No holdings.* A firm with none reads "No Holdings", and its hover lists what a holding is.
+    A secret cartel draws no chip. (d) *A long name.* "United Eastern Thrace Paper Producers" reads whole at 17; a
+    longer one shrinks toward 12 and then elides, with the whole name on its hover. A law reason naming one of the
+    five longest laws (the labor ministries) may elide its reading's third line, the whole reading on the hover. (e)
+    *Twenty firms.* On a late save with twenty firms or more, scroll the expanded list in the window and full screen:
+    note any hitch against the compact list (its rows out of view should cost nothing), and that each card's bars and
+    chips sit at the same height as its neighbors'. (f) *Before a firm's first turn.* On a save from before the second
+    pass, a firm not yet read shows "Not read yet." where Market Power and Boldness go, its chips' strength without a
+    ceiling, and Standing without a drift, nothing out of place.

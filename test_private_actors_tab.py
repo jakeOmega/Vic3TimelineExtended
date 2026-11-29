@@ -364,7 +364,9 @@ class StructureTest(unittest.TestCase):
         GetPlayer under the guard, never the tab's Country."""
         # (the firm's page in the window, the second pass's Task W2: test_private_actors_window.py's WindowTest)
         types = ("te_pa_firm_row", "te_pa_goal_held_icon", "te_pa_holding_chips", "te_pa_currency",
-                 "te_pa_ledger_row", "te_pa_row_bar", "te_pa_firm_open_button")
+                 "te_pa_ledger_row", "te_pa_row_bar", "te_pa_firm_open_button",
+                 # the roster's expanded view (test_private_actors_window.py's RosterViewTest)
+                 "te_pa_firm_row_expanded", "te_pa_rx_currency", "te_pa_rx_chips", "te_pa_rx_chip")
         seen = set()
         for name in types:
             body = _type_body(self.gui, name)
@@ -392,7 +394,9 @@ class StructureTest(unittest.TestCase):
                                                                   "te_pa_move_firm", "te_pa_pt_firm",
                                                                   "te_pa_actor_focus",
                                                                   # W2: the window's two client-side flags
-                                                                  "te_pa_holdings_all_open", "te_pa_property_open"}
+                                                                  "te_pa_holdings_all_open", "te_pa_property_open",
+                                                                  # the roster's view (Compact or Expanded)
+                                                                  "te_pa_roster_view"}
         keys = {k for k in keys if not k.startswith(("te_pa_r_", "te_pa_l_", "te_pa_tab_", "te_pa_row_holdings"))
                 and not k.endswith("_sgui")}
         # Task 5a's Politics section: the guarded readers it calls (te_pa_pol_*, te_pa_politics_values.txt), its list
