@@ -678,8 +678,10 @@ views on workers, kindly or harsh, toward labor peace. So does how the firm is
 doing: a failing firm weighs Survival up,
 a prosperous one Dominance. The score is pressure times weight, and the goal a
 firm already holds gets 15 more, so a goal changes only when another clearly
-outscores it. The firm's row on the tab names its goal and the reading behind
-it ("Why: Coal costs 40% more than its base price").
+outscores it. The firm's row on the tab names its goal and, under it, a
+keyword for the reason, such as Input Prices: hover the keyword for what the
+reason means, and the goal for the reading behind it ("Input Prices: Iron costs
+34% more than its base price").
 
 Each firm keeps three currencies. Funds are its claim on your investment pool,
 a tenth a year of its estimated dividends, capped at five years' worth; none
@@ -703,13 +705,31 @@ Global Warming. With the game rule off the tab is not shown.
 
 The overview counts your firms, how many are prospering and failing, the firm
 with the largest share of its sector and that share, and the goal most of your
-firms pursue. Under it, Firms lists one row per firm: its company's icon (hover
-for the company, click to open it), its name and an arrow for its condition;
-its executive (hover for the temperament read from them) and its goal; Why, the
-reading behind the goal; Funds, Connections and Standing, each a bar; and its
-posture. Show Details opens the firm's eight goals with their pressure, weight
-and score, the law being enacted and the firm's stance on it, its seat, its
-share of its sector and its Grievance.
+firms pursue. While one of your firms has a petition under way, the petition
+box sits under the overview (see [Petitions and the state's
+actions](#petitions-and-the-states-actions)). Under it, Firms lists one line per
+firm: its company's icon (hover for the company, click to open it), its name,
+its goal over the keyword for its reason, Funds, Connections and Standing as
+short bars, an icon for each holding you know of, a mark while it has a petition
+under way, and an arrow that opens its page in the Private Actors window.
+
+The Private Actors window lists your firms at the left; click one to show its
+page. The page has the firm's posture and the buttons that set it, its executive
+and seat, its goal, the petition box while its petition runs, its three
+currencies, its Boldness, its eight goals with their pressure, weight and score,
+the law being enacted and its stance on it, its Grievance, its holdings, your
+actions against it, the buildings it owns and its recent lines in the ledger.
+Each holding is a card with its strength and what it does in figures. The cards
+come most pressing first: a holding in court, under a levy or facing expulsion,
+then a concession whose Trouble is 50 or more, then the rest by strength. Three
+show at a time, and Show All lists the rest. The window opens on your own firms
+only.
+
+At the foot of a state's Overview, a Private Actors card lists what the firms
+hold in that state: a line for each holding, with its strength and its effect on the state in
+figures, a foreign firm's concession with its Trouble, and for your own firm an
+arrow to its page. A secret holding is not listed. The lines are brought up to
+date each quarter.
 
 The Ledger, collapsed until you open it, lists the last 20 things your firms
 did, newest first: a new goal and why, a new executive, a firm failing or
@@ -718,15 +738,15 @@ posture, the trust's moves, its political money and its press, its research,
 laboratory and thefts, its workers' welfare, strikes broken and company towns,
 its concessions abroad and their rivals, bribes and expulsions, petitions and
 how they were answered, and your actions against a firm. A secret move's line reads "Author
-unknown: a firm …" until it is exposed. National Info shows another country's tab, all of it but the posture
-buttons. The "?" in the header opens How Private Actors Work.
+unknown: a firm …" until it is exposed. National Info shows another country's tab, all of it but the petition
+box's buttons and the arrows to the window. The "?" in the header opens How Private Actors Work.
 
-<!-- screenshot: the Private Actors tab with a firm's details open -->
+<!-- screenshot: the Private Actors window on one firm's page, its holdings' cards in view -->
 
 ### Posture toward a firm
 
-Each firm's row has three buttons, Favor, Tolerate and Restrain, which set your
-posture toward it. The posture in force is grayed, and a change goes in the
+Three buttons at the head of each firm's page in the Private Actors window,
+Favor, Tolerate and Restrain, set your posture toward it. The posture in force is grayed, and a change goes in the
 ledger.
 
 | Posture | What it does |
@@ -795,19 +815,23 @@ lowest. The state gets education access and lower mortality, up to +10% and
 −5% at strength 100, and the firm gains 2 Standing a year up to the
 foundation's strength. The foundation grows 5 a year while its upkeep is paid
 and decays 5 a year when it isn't, as it does once its firm is gone. Each
-holding you know of shows as an icon on the firm's row, and its hover gives its
-strength and what it does.
+holding you know of shows as an icon on the firm's row, whose hover gives its
+strength and what it does, and as a card on the firm's page.
 
 ### Petitions and the state's actions
 
-A firm's largest moves are petitions to you: it asks in the open, your Firms
-row shows "Petition" with the months left, a notification announces it, and a
-yellow alert sits on the top bar until you answer six months later in an event.
-You grant it, stand aside or refuse it. If you let the event lapse, the firm's
+A firm's largest moves are petitions to you: it asks in the open, a
+notification announces it, its row on the tab carries a mark, and a yellow
+alert sits on the top bar until the petition is answered. The petition box,
+under the tab's overview and on the firm's page, says who asks for what, the
+months left and what the firm's posture will answer if you leave it. You grant
+it, stand aside or refuse it: at any time before its deadline with the box's
+Grant, Stand Aside and Refuse, which settle it at once, or in the event that
+comes six months after the petition. If you let the event lapse, the firm's
 posture answers for you, and the alert turns red two months before the end
 while the firm still has the posture it started with, since that answer is then
-one you never chose; setting any posture with the row's buttons turns it back
-to yellow. Only a refusal raises the firm's Grievance. One petition runs at a
+one you never chose; setting any posture on the firm's page turns it back to
+yellow. Only a refusal raises the firm's Grievance. One petition runs at a
 time, and none comes within a year of the last; a firm you refused or left
 unanswered waits five years before asking for the same thing again.
 
@@ -819,8 +843,9 @@ unanswered waits five years before asking for the same thing again.
 | Relief | A failing firm with 5% of your building levels, or Favored (see [Relief for a failing firm](#relief-for-a-failing-firm)) | A tariff kept five years, or a relief line from the treasury |
 | Protection abroad | A firm seeking Security of Its Assets Abroad whose concession reaches Trouble 60 or faces expulsion (see [Pulled abroad](#pulled-abroad)) | Your Involvement in the region rises, and you guarantee the concession for ten years, or on a frontier stake a claim to the land and take colonization rights over its people |
 
-Show Details on one of your firms opens State Actions, a row of buttons; a
-grayed one says what it lacks, and each says on hover what it does and costs.
+Your actions against a firm are buttons on its page, each on the card of the
+holding it acts on and the rest after the cards; a grayed one says what it
+lacks, and each says on hover what it does and costs.
 
 | Action | Needs | Does |
 |---|---|---|
@@ -924,8 +949,8 @@ Taking it up is a pledge. A tariff is set at once and must stay there for five
 years, unless you have already moved it as far as the firm asked, when nothing
 is set or pledged; a law must be in force or being enacted within two years,
 and while you enact it the firm speeds it once a year at no cost. At the next election
-campaign the firm puts money behind your governing party. The firm's details
-show the pledge and the time left, and a notification reminds you six months
+campaign the firm puts money behind your governing party. The firm's page
+shows the pledge and the time left, and a notification reminds you six months
 before a law's deadline. A pledge broken (the law not begun in time, the tariff
 moved back, or a trade policy under which a raised tariff no longer collects)
 counts as a refusal. Refusing costs the firm 10 Connections and a point of
@@ -1015,7 +1040,8 @@ strength 100, in proportion below:
 Five years of welfare turn a harsh town mild, and one broken strike turns a mild
 town harsh. Each shows under its company's name in the state's modifiers.
 
-A firm's State Actions, under Show Details, hold three more for its workers:
+A firm's page holds three more actions for its workers, Break the Town on the
+company town's card:
 
 | Action | Needs | Does |
 |---|---|---|
@@ -1040,7 +1066,7 @@ Firms never start a strike of their own.
 
 A firm whose goal is Survival retrenches: it stops paying for what it can live
 without, in a fixed order, one a quarter: its press, its foundation, its
-laboratory, its weakest concession. Each decays while unpaid, the ledger says so, and its detail shows
+laboratory, its weakest concession. Each decays while unpaid, the ledger says so, and its page shows
 how far it has cut. It founds nothing new meanwhile. Once Survival is no longer
 its goal it pays again, and what is left grows back.
 
@@ -1067,7 +1093,7 @@ seat get 10% more throughput (Krupp Relief Works on that state) and an AI
 country never drops the company for failing. In a banking panic the first two years are paid
 at once. The line ends after five years, or as soon as Survival is no longer the
 firm's goal, and the rest is never paid. End the Relief Line on the firm's
-detail stops it sooner, which lets the firm fail at half strength: its holdings
+page stops it sooner, which lets the firm fail at half strength: its holdings
 keep three quarters of their strength, its Grievance rises by 1, it may not ask
 again for five years, and your firms grow less bold by half as much as at a
 Let it fail. It costs you as the other state actions do, at half.
@@ -1127,8 +1153,8 @@ countries.
 
 A host may declare it will expel a concession, six months in the open; your
 firm's country is told, and the expulsion costs the host 20 relations with you.
-For a foreign concession in your states, Expel in the tab's Abroad section does
-the same for you: after six months you decide whether to carry it out. The
+For a foreign concession in your states, Expel in the tab's Abroad section, or
+on the state's Private Actors card, does the same for you: after six months you decide whether to carry it out. The
 Abroad section lists the foreign concessions in your country and your firms'
 concessions abroad by host, with each one's strength, Trouble and the country
 whose flag it is under, and counts the bribes taken in your country with their
@@ -1174,14 +1200,14 @@ grows bolder toward you and loses 5 Connections. A second pledged concession
 lost within those two years shares the same deadline.
 
 **Boldness.** A forbidden firm's answer follows its Boldness, 0 to 100, which
-its detail in the tab shows: higher with a bold executive, Grievance, a large
+its page in the Private Actors window shows: higher with a bold executive, Grievance, a large
 share of its sector and Funds large against your treasury; lower with an
 executive attached to home, most of its assets at home, a large navy of yours
 and a strong interest of yours in the concession's region. Most firms comply.
 From 30, a firm may keep the concession open at half strength in secret, until
 your own scrutiny exposes it and embarrasses you with the host. From 55, it may
 defy you openly: you pay authority for as long as the concession stands, every
-firm grows bolder for ten years, and Enforce the Order on its row takes it to
+firm grows bolder for ten years, and Enforce the Order on its concessions' card takes it to
 court for a year (won, the concession closes and its holdings halve). From 75,
 it may ask another country with an interest in the region to take the
 concession under its flag; if that country agrees, you have six months, shown
@@ -1196,7 +1222,8 @@ host's group least hostile to foreign property: patronage, or momentum for its
 party in an election. Both ledgers show it with the author unknown. The host's
 counterintelligence may expose it, and then the concession's Trouble rises, your
 relations with the host fall and the host may expel it at half the usual cost.
-For a foreign concession in your states, Inquire in the Abroad section opens a
+For a foreign concession in your states, Inquire in the Abroad section, or on
+the state's card, opens a
 year's inquiry into its firm's money.
 
 ## Tariffs for all goods at once
