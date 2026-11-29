@@ -166,4 +166,6 @@ te_pa_ai_withhold_protection = 0
 #   15 the firm's executive's interest group in government (Task 10)
 #   16 moot: granted, but what it asked for no longer stood (a charter's cartel ended or banned, a suit's cartel no
 #      longer suable), so nothing changed; its line is te_pa_ledger_move's te_pa_ledger_move_31_moot
-# Later tasks add theirs from 17.
+#   17 a law the government's own rule for enacting it (its ai_will_do) rules out now, so an AI government stood
+#      aside (te_pa_ai_withhold_law)
+# Later tasks add theirs from 18.

@@ -53,6 +53,10 @@ te_pa_monthly = {
 			exists = market
 		}
 		save_scope_as = te_pa_home
+		# The cartel suits' pressure is refreshed once this pulse, at its end (te_pa_press_month): a case that ends
+		# before then leaves its refresh to it (te_pa_case_press_end), since a second remove-and-add in one effect
+		# would leave two copies of the modifier.
+		set_variable = { name = te_pa_press_in_pulse value = 1 }
 		# The rule is on again after a teardown (te_pa_off_month, the month it went off): what is month-stamped and
 		# kept across a rule-off gets the months back (te_pa_off_gap, at least 0) before anything reads it this pulse,
 		# so a pledge whose deadline passed while the rule was off is not broken on the first day back (te_pa_resume).
@@ -129,9 +133,6 @@ te_pa_monthly = {
 			set_variable = { name = te_pa_q_in value = te_pa_quarter_months }
 			te_pa_quarter = yes
 		}
-		# Task 4b: the cartel suits' pressure, an AI government's level for each and the authority they cost
-		# (te_pa_actions_effects.txt), after the quarter so a suit brought there is pressed from its start.
-		te_pa_press_month = yes
 		# The declared move (te_pa_moves_effects.txt): a month off the move under way, then the month's best candidate
 		# declares, so a new move starts its six months next month.
 		te_pa_move_monthly = yes
@@ -147,6 +148,12 @@ te_pa_monthly = {
 		# Task 10: a petition for protection told to those it concerns, the protector's countdown, the redress of a
 		# pledge, the marks of moves abroad (te_pa_protect_effects.txt).
 		te_pa_pr_monthly = yes
+		# Task 4b: the cartel suits' pressure, an AI government's level for each and the authority they cost
+		# (te_pa_actions_effects.txt): last of the steps that can open or close a case (the walk's verdicts, the
+		# quarter's suits, a petition granted when the moves settle), so an AI government presses a suit from the
+		# month it opens, and the pulse's one refresh.
+		te_pa_press_month = yes
+		remove_variable = te_pa_press_in_pulse
 		te_pa_ov_refresh = yes
 		te_pa_debug_monthly = yes
 	}
@@ -1415,6 +1422,9 @@ te_pa_resume = {
 	save_scope_as = te_pa_home
 	# Task 5b: the government's pledges and the firms' backing at the next election (te_pa_politics_effects.txt).
 	te_pa_politics_resume = yes
+	# Task 4b: the state's actions' marks, a case's end among them, and the waits after a petition's answer
+	# (te_pa_actions_effects.txt).
+	te_pa_actions_resume = yes
 }
 
 # Company scope (scope:te_pa_home its country, which holds te_pa_off_gap: te_pa_resume). The month index the firm's
@@ -1515,7 +1525,9 @@ te_pa_clear_firm = {
 # holds then names another thing. te_pa_gen_version changes with any list; a firm (te_pa_g_ver, written by
 # te_pa_gen_assess), its country (te_pa_gen_ver) and a state holding a firm's type (te_pa_st_gen_ver,
 # te_pa_gen_ver_state in te_pa_trust_effects.txt) keep the one their numbers were written under. A stale one is
-# re-derived where it can be and lapses, at no cost, where it can't.
+# re-derived where it can be and lapses, at no cost, where it can't; one the present numbering strictly extends (the
+# generated te_pa_gen_ver_compatible, private_actors_config.COMPATIBLE_VERSIONS: laws appended, no number moved) is
+# re-stamped, and its firms assessed afresh, with nothing lapsed.
 
 # Company scope. A firm whose readings predate the current version is assessed again (its type's number, its main
 # building type's, its goods and technologies), and its law picks with it, so whatever writes from it writes current
@@ -1538,8 +1550,19 @@ te_pa_gen_ver_firm = {
 #   - the country's marks of the last stalled and sped law (Task 5a), and the sides' law: renumbered while a law is
 #     being enacted (the sides are on it), dropped with the sides otherwise;
 #   - the ledger's names of goods, laws and technologies, which read "a good", "a law", "a technology" after.
+# A version the present numbering strictly extends (te_pa_gen_ver_compatible) names the same things by the same
+# numbers, so the country is re-stamped and every firm assessed afresh, its law picks with it (its best law may be one
+# the update added), and nothing lapses: the petition, the pledges, the reasons and the ledger run on.
 te_pa_gen_ver_check = {
 	if = {
+		limit = { te_pa_gen_ver_compatible = { VAR = te_pa_gen_ver } }
+		set_variable = { name = te_pa_gen_ver value = te_pa_gen_version }
+		every_company = {
+			limit = { has_variable = te_pa_init }
+			te_pa_gen_ver_firm = yes
+		}
+	}
+	else_if = {
 		limit = { te_pa_gen_ver_stale = { VAR = te_pa_gen_ver } }
 		set_variable = { name = te_pa_gen_ver value = te_pa_gen_version }
 		if = {

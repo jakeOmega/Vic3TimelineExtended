@@ -1534,6 +1534,10 @@ te_pa_ledger_why = {
 		localization_key = te_pa_why_15
 	}
 	text = {
+		trigger = { var:te_pa_l_why ?= 17 }
+		localization_key = te_pa_why_17
+	}
+	text = {
 		localization_key = te_pa_why_none
 	}
 }

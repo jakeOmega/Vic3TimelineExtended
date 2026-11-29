@@ -35,8 +35,8 @@ goals as concepts items 206 to 208. The owner's additions of 2026-11-29 add the 
 212, and the `wage_share` self-check), a pledge kept while the rule is off (item 213) and the firm's page's
 Standing breakdown (item 214), the roster's two views (item 215), the goal's chance, the refusals' cost and Reach's
 readings (items 216 to 220), Grievance's fade (item 221), trade policies as laws a firm asks for and the draw among
-equally favored laws (items 222 and 223), and the cartel suit's odds and the pressure on the court (items 224 to 231), and the system's terms as
-concepts (item 232).
+equally favored laws (items 222 and 223), the cartel suit's odds and the pressure on the court (items 224 to 231), the system's terms as
+concepts (item 232), and what the two reviews of the branch changed (items 233 to 240).
 
 ## Self-checks
 
@@ -1125,18 +1125,22 @@ good (−10 to +5).
     strength +13, the firm's influence −4, our pressure +0 and "up to +20 more", then the line on Judicial
     Independence at 50%. Say whether the whole hover reads too long.
 225. **The case's card.** After suing, the cartel's card shows "Our Chance in Court: 59%" and three buttons, No
-    Pressure grayed. Click Pressure: it grays, and Pressure on the Courts appears among the country's modifiers at 100
-    authority. A month on, "Our pressure so far" reads about +1 and the up-to line has shrunk. Heavy Pressure is
-    grayed, with the free-authority line, while authority is short.
-226. **Pressure counts by the months kept.** Press only in the case's last month: the chance rises by about a twelfth
-    of what the hover gives for the level kept from the start.
+    Pressure grayed. Click Pressure on the day you sue: it grays, and Pressure on the Courts appears among the
+    country's modifiers at 100 authority. A month on, "Our pressure so far" reads about +1 and the up-to line has
+    shrunk. Clicked a day later instead, it reads +0 after the first month and counts from the next. Heavy Pressure
+    is grayed, with the free-authority line, while authority is short.
+226. **Pressure counts by the months kept, each at its lowest level.** Switch Heavy Pressure on during the eleventh
+    month and hold it: the chance rises by about a twelfth of the level's full figure. Switched on during the last
+    month, it adds nothing. Set Heavy Pressure the day before a monthly pulse and No Pressure the day after, for three
+    months: "Our pressure so far" stays at +0.
 227. **The verdict.** At the verdict the modifier goes, the buttons go, and the ledger's chance is the card's last
     figure (less a regulator captured in secret, which the card never counted).
 228. **No "−0".** Bring Suit against a firm at Standing 31 to 33: the hover says the move costs no approval, and no
-    "−0 Interest Group Approval" line appears.
+    "−0 Interest Group Approval" line appears. Then watch the group's approval panel over the five years: as State
+    Action Against Its Firm decays below half a point, note whether the panel prints "−0" again.
 229. **The rule off, and the cartel lost mid-case.** Switch the rule off mid-case with Pressure on: the modifier goes;
-    switch it on: it is back within a month and the tally carries on. Grant the cartel a charter mid-case with Heavy
-    Pressure on: within a month the cost is gone.
+    switch it on: it is back within a month, the months to the verdict are what they were when the rule went off, and
+    the tally carries on. Grant the cartel a charter mid-case with Heavy Pressure on: within a month the cost is gone.
 230. **A suit petition's Grant.** Its hover gives the chance as a number with the same terms.
 231. **An AI government presses.** In an observer or probe run, an AI government with a suit running carries Pressure
     on the Courts at a level its free authority affords, and drops it when in deficit.
@@ -1152,3 +1156,27 @@ good (−10 to +5).
     the petition box's heading, Grievance's line, the Abroad rows, a card's Strength and Ceiling, the concession
     card's lines): the word's concept, the hover, or both. And check the three that sit inside a hover (the compact
     bars, the chips, the view buttons): locking the tooltip should let the link open its concept.
+
+### Second pass: what the reviews of 2026-11-29 changed
+
+233. **Mercantilism only from a closed policy.** Under Protectionism no firm asks for Mercantilism; exporters ask for
+    Free Trade. Under Isolationism or one of its variants, Mercantilism can be asked for.
+234. **An AI stands aside from a law it would not enact.** An AI country's ledger shows a petition "left unanswered (a
+    law its government would not enact now)": Child Labor Allowed without a Market Liberal ruler, say, or the Guild
+    System after Corporatism.
+235. **Forced market opening.** In a country that lost an Open Market war, no firm names a trade policy for five
+    years, and Take it up on one already under way says it is no longer a law the country could move to.
+236. **No petition for a law liked no more than the one being enacted.** While a law is being enacted, no firm
+    petitions for another it favors exactly as much.
+237. **An update keeps petitions and pledges.** Load a save from before 2026-11-29: after the first month, petitions
+    and pledges under way are still there, and the reasons and ledger lines still name their laws, not "a law".
+238. **Several rises while paused.** With 250 free authority, pause and set Heavy Pressure on one suit: another
+    suit's Pressure and Heavy Pressure gray, and the line reads 50 free, counting today's changes. Note whether the
+    Authority figure in the top bar changed before unpausing (it answers whether the engine counts a cost the same
+    day).
+239. **An AI's pressure.** An AI government at Judicial Independence 99 or more carries no Pressure on the Courts. One
+    with two pressed suits carries one copy of the modifier, whose figure is their sum, in the month one of them
+    reaches its verdict too.
+240. **The rule back on resumes the state's actions.** Switch the rule off with a suit running, an inquiry under way
+    and a firm barred from re-forming its cartel; wait a year; switch it on: each has as many months left as when
+    the rule went off.

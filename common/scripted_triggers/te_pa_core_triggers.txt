@@ -154,7 +154,8 @@ te_pa_can_set_posture = {
 # ---------------------------------------------------------------------------
 # The generated numbers after a mod update (Review A's 4): te_pa_gen_version, the generator's stable number for the
 # lists it numbers (company types, goods, technologies, laws, building types, interest groups). A firm, a country and
-# a state keep the version their numbers were written under (te_pa_g_ver, te_pa_gen_ver, te_pa_st_gen_ver).
+# a state keep the version their numbers were written under (te_pa_g_ver, te_pa_gen_ver, te_pa_st_gen_ver). One the
+# present numbering strictly extends (laws appended, nothing renumbered) is te_pa_gen_ver_compatible, generated.
 # ---------------------------------------------------------------------------
 
 # Any scope. The variable VAR holds no version, or another than te_pa_gen_version: the numbers it marks may name
@@ -169,13 +170,16 @@ te_pa_gen_ver_stale = {
 	}
 }
 
-# Any scope. VAR holds a version, and another than te_pa_gen_version (unset is not old: nothing was written under one).
+# Any scope. VAR holds a version, another than te_pa_gen_version and not one the present numbering strictly extends
+# (unset is not old: nothing was written under one; a compatible one, the generated te_pa_gen_ver_compatible, names
+# the same things now).
 te_pa_gen_ver_old = {
 	has_variable = $VAR$
 	OR = {
 		var:$VAR$ < te_pa_gen_version
 		var:$VAR$ > te_pa_gen_version
 	}
+	NOT = { te_pa_gen_ver_compatible = { VAR = $VAR$ } }
 }
 
 # The global VAR holds no version, or another than te_pa_gen_version.

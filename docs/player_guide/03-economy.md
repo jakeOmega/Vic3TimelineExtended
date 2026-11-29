@@ -941,8 +941,10 @@ While a suit runs, the cartel's card shows your chance in court and three
 buttons: No Pressure, Pressure and Heavy Pressure. Pressure costs 100 authority
 and Heavy Pressure 200 for as long as you keep it up, and what counts at the
 verdict is the pressure kept up over the whole case: Heavy Pressure from the
-start adds up to 40 to your chance, but switched on for the last month only a
-twelfth of that. The more independent your courts, the less either side can
+start adds up to 40 to your chance, but held through the last month only a
+twelfth of that. Each month counts at the lowest level you held through it, so
+a rise counts from the next month; a level you choose the day you sue counts
+from the start. The more independent your courts, the less either side can
 sway them: at Judicial Independence 100 neither the firm's Connections nor your
 pressure counts, at 0 both count in full. Bring Suit's hover gives the chance
 and each term before you sue.
@@ -952,7 +954,8 @@ the cartel's good, their governing groups' stance on antitrust and the
 Standing of a firm they would sue; the ledger line of each answer gives the
 reason in parentheses. They also sue, levy, audit or inquire into a firm at
 Market Power 40 or more while its good sells well above its base price, never a
-Favored one. They press their suits as hard as their free authority allows.
+Favored one. They press their suits as hard as their free authority allows,
+and not at all where the courts cannot be swayed.
 With the game rule on, a known cartel can also bring Too Large to
 Break, the petition for National Champion Exemption, in good times as in bad,
 naming the firm with the largest one.
@@ -1018,7 +1021,7 @@ you for what would serve that goal:
 |---|---|
 | Cheaper Inputs | An import tariff one level lower on an input your market imports, or Antitrust Enforcement when a cartel your antitrust law allows sells it an input |
 | A Protected Market | An import tariff one level higher on its output while your market imports it, under a trade policy that collects tariffs |
-| A Friendly Law | The law you could enact that would favor it most, drawn at its turn among those that favor it as much. A trade policy counts: a freer one (Free Trade or Mercantilism) for a firm whose market exports its output or imports its inputs, a more protective one (Protectionism or Mercantilism) for one whose output your market imports, never Isolationism or its variants |
+| A Friendly Law | The law you could enact that would favor it most, drawn at its turn among those that favor it as much. A trade policy counts: Free Trade for a firm whose market exports its output or imports its inputs, Protectionism for one whose output your market imports, and under Isolationism or its variants any of Free Trade, Mercantilism and Protectionism for an exporter. No firm asks for Isolationism or its variants, or for any trade policy while forced market opening holds. While a law is being enacted, a firm asks only for one it favors more |
 | Labor Peace | The labor law you could enact that would favor it most |
 
 Under the Tax Code's customs option your tariffs are legislated, so no firm
@@ -1046,8 +1049,10 @@ nothing. Either way, the firm waits five years before asking again.
 AI governments answer by the firm's posture, moved by their governing groups'
 stance on the law or on free trade and by the Connections each side spent. An
 AI government takes up a law only when its governing groups favor it, and
-stands aside otherwise, whatever the firm's posture. It keeps the pledge only
-if it chooses to enact that law within the two years; nothing makes it.
+stands aside otherwise, whatever the firm's posture. Nor does it take up a law
+it would never enact as things stand, such as Mercantilism while it holds
+Protectionism or Free Trade. It keeps the pledge only if it chooses to enact
+that law within the two years; nothing makes it.
 
 ### Technology
 

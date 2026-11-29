@@ -113,6 +113,7 @@ Its outputs feed none of its inputs, so the live ModState is safe to read.
 from __future__ import annotations
 
 import argparse
+import dataclasses
 import re
 import zlib
 import sys
@@ -277,6 +278,39 @@ def _has_key_deep(value, key: str) -> bool:
     return False
 
 
+_OPERATORS = ("=", "?=", "<", ">", "<=", ">=", "!=", "==")
+
+
+def _is_entry(value) -> bool:
+    """One parsed `operator value` pair (a key's single entry), not a list of a repeated key's entries."""
+    return isinstance(value, (tuple, list)) and len(value) == 2 and isinstance(value[0], str) \
+        and value[0] in _OPERATORS
+
+
+def _script(block) -> str:
+    """A parsed trigger block written back as one line of script: each key's entries in order, a repeated key's
+    in the order the parse kept them (the parse groups a repeated key's entries at its first place, which a
+    trigger's implicit AND does not mind). Raises on a shape it can't write."""
+    block = _unwrap(block)
+    if not isinstance(block, dict):
+        raise ValueError(f"not a trigger block: {block!r}")
+    parts = []
+    for key, value in block.items():
+        for op, item in ([value] if _is_entry(value) else list(value)):
+            if not (isinstance(op, str) and op in _OPERATORS):
+                raise ValueError(f"cannot write {key}: {value!r}")
+            parts.append(f"{key} {op} {_script_item(item)}")
+    return " ".join(parts)
+
+
+def _script_item(item) -> str:
+    if isinstance(item, dict):
+        return "{ " + _script(item) + " }"
+    if isinstance(item, (tuple, list)):
+        return "{ " + " ".join(_script_item(x) for x in item) + " }"
+    return str(item)
+
+
 def _fmt(number: float) -> str:
     if float(number).is_integer():
         return str(int(number))
@@ -317,6 +351,7 @@ class Data:
     character_traits: dict = None
     ideologies: dict = None
     interest_groups: dict = None
+    law_groups: dict = None
 
     @classmethod
     def from_state(cls, mod_state) -> "Data":
@@ -324,7 +359,7 @@ class Data:
             return mod_state.get_data(kind) or {}
         return cls(get("Company Types"), get("Buildings"), get("PM Groups"), get("PMs"), get("Goods"),
                    get("Technologies"), get("Laws"), get("Building Groups"), get("Pop Needs"),
-                   get("Character Traits"), get("Ideologies"), get("Interest Groups"))
+                   get("Character Traits"), get("Ideologies"), get("Interest Groups"), get("Law Groups"))
 
     def personality_traits(self) -> list[str]:
         """Every trait of type personality, by key (§ 5.3 reads only these)."""
@@ -396,6 +431,13 @@ class Data:
 
     def law_has_can_enact(self, law: str) -> bool:
         return "can_enact" in _body(self.laws, law)
+
+    def group_gate(self, group: str):
+        """The law group's change_allowed_trigger (parsed; None without one): while it is false no law of the
+        group can be enacted, whatever the law's own can_enact says (vanilla's trade policy group: no change under
+        forced_market_opening)."""
+        gate = _body(self.law_groups or {}, group).get("change_allowed_trigger")
+        return _unwrap(gate) if gate is not None else None
 
 
 @dataclass(frozen=True)
@@ -563,22 +605,28 @@ class Law:
     row: object  # cfg.Row
     techs: tuple[str, ...]
     can_enact: bool
+    gate: str = ""  # its group's change_allowed_trigger written as script (_script), "" when the group has none
 
 
 def law_catalog(data: Data) -> list[Law]:
     """The covered laws that exist, in the table's order, numbered from 1; then the trade policies a firm may ask
     for (cfg.TRADE_POLICIES' candidates, the owner's of 2026-11-29), numbered after them, so no number a save holds
     moves. A candidate's one term is its protection stance signed by the move (cfg.trade)."""
+    def gate(group):
+        found = data.group_gate(group)
+        return _script(found) if found is not None else ""
+
     laws = []
     for group, rows in cfg.LAW_TABLE.items():
         for key, row in rows.items():
             if key in data.laws:
-                laws.append(Law(key, group, len(laws) + 1, row, tuple(data.law_techs(key)), data.law_has_can_enact(key)))
+                laws.append(Law(key, group, len(laws) + 1, row, tuple(data.law_techs(key)), data.law_has_can_enact(key),
+                                gate(group)))
     for key, policy in cfg.TRADE_POLICIES.items():
         if policy.candidate and key in data.laws:
             row = cfg.row(cfg.trade(policy.protection), why=policy.why)
             laws.append(Law(key, cfg.TRADE_POLICY_GROUP, len(laws) + 1, row, tuple(data.law_techs(key)),
-                            data.law_has_can_enact(key)))
+                            data.law_has_can_enact(key), gate(cfg.TRADE_POLICY_GROUP)))
     return laws
 
 
@@ -654,6 +702,17 @@ class Plan:
         )
         text = "\n--\n".join("\n".join(items) for items in lists)
         return zlib.crc32(text.encode("utf-8")) % 90000 + 10000
+
+    def compatible_versions(self) -> list[int]:
+        """The earlier versions the present numbering strictly extends (cfg.COMPATIBLE_VERSIONS: each with the count
+        of laws it numbered), each checked: the present lists with the laws cut to that count hash to it, so every
+        other list is unchanged and the laws were only appended to. An entry that is not is left out, so a save
+        stamped with it is treated as any other old version (the safe side); test_gen_private_actors.py fails on such
+        an entry in the mod's own tree, so it is dropped from the config too."""
+        current = self.version()
+        return sorted(version for version, count in cfg.COMPATIBLE_VERSIONS.items()
+                      if 0 < count < len(self.laws) and version != current
+                      and dataclasses.replace(self, laws=self.laws[:count]).version() == version)
 
     def input_maker(self, sector) -> str:
         """The building type a Cheaper Inputs concession looks for (Task 9, § 7.1: "a state ... that makes its input
@@ -2308,7 +2367,35 @@ def render_petition_triggers(plan: Plan) -> str:
               "te_pa_gen_law_n_open = {", "\tOR = {"]
     for law in plan.laws:
         opened.append(f"\t\tAND = {{ var:$VAR$ ?= {law.index} te_pa_gen_law_open_{law.key} = yes }}")
-    return _block(barred + ["\t}", "}"]) + "\n" + _block(opened + ["\t}", "}"])
+    return "\n".join([_block(barred + ["\t}", "}"]), _block(opened + ["\t}", "}"]), render_ai_will_do(plan)])
+
+
+def render_ai_will_do(plan: Plan) -> str:
+    """Each catalog law's ai_will_do (private_actors_config.AI_WILL_DO_MIRROR) as a country trigger, and the dispatch
+    by number an AI government's answer reads (te_pa_ai_withhold_law)."""
+    mirrored = [law for law in plan.laws if law.key in cfg.AI_WILL_DO_MIRROR]
+    out = [
+        "# Scope: a country. The law's own rule for when an AI country enacts it (its ai_will_do, mirrored as written",
+        "# in private_actors_config.AI_WILL_DO_MIRROR; vanilla's AI enacts no law whose ai_will_do is false). One for",
+        "# each law of the catalog that has one.",
+    ]
+    for law in mirrored:
+        out += ["", f"# {law.index}. {law.key}", f"te_pa_gen_law_ai_will_{law.key} = {{",
+                f"\t{cfg.AI_WILL_DO_MIRROR[law.key]}", "}"]
+    rules_out = [
+        "# Scope: a country. The law numbered by its variable VAR is one its ai_will_do rules out now",
+        "# (te_pa_gen_law_ai_will_<law> false): an AI government stands aside from a petition for it",
+        "# (te_pa_ai_withhold_law, reason 17). A law with no ai_will_do is never ruled out here.",
+        "te_pa_gen_law_n_ai_rules_out = {",
+    ]
+    if mirrored:
+        rules_out.append("\tOR = {")
+        rules_out += [f"\t\tAND = {{ var:$VAR$ ?= {law.index} te_pa_gen_law_ai_will_{law.key} = no }}"
+                      for law in mirrored]
+        rules_out.append("\t}")
+    else:
+        rules_out.append("\tvar:$VAR$ ?= 0  # no law of the catalog has an ai_will_do: no number is 0")
+    return _block(out) + "\n" + _block(rules_out + ["}"])
 # Technology (plan Task 7; te_pa_tech_effects.txt is their caller)
 # ---------------------------------------------------------------------------
 
@@ -2634,8 +2721,29 @@ def render_effects(plan: Plan) -> str:
     ])
 
 
+def render_version_trigger(plan: Plan) -> str:
+    """te_pa_gen_ver_compatible: a mark holds a version the present one strictly extends."""
+    lines = [
+        "# Any scope. The variable VAR holds an earlier version the present numbering strictly extends",
+        "# (private_actors_config.COMPATIBLE_VERSIONS, each checked by the generator: the present lists with the laws",
+        "# cut to the count it numbered hash to it), so every number written under it names the same thing now: the",
+        "# mark is re-stamped and its firms assessed afresh, with nothing lapsed (te_pa_gen_ver_check,",
+        "# te_pa_gen_ver_state, te_pa_gen_ver_old). False when VAR is unset or holds any other version.",
+        "te_pa_gen_ver_compatible = {",
+    ]
+    versions = plan.compatible_versions()
+    if versions:
+        lines.append("\tOR = {")
+        lines += [f"\t\tvar:$VAR$ ?= {version}  # {cfg.COMPATIBLE_VERSIONS[version]} laws numbered" for version in versions]
+        lines.append("\t}")
+    else:
+        lines.append("\tvar:$VAR$ ?= 0  # none listed: a version is five digits, so 0 never matches")
+    return _block(lines + ["}"])
+
+
 def render_triggers(plan: Plan) -> str:
     parts = [HEADER]
+    parts.append(render_version_trigger(plan))
     parts.append("# Scope: a company. Its sector has the feature (the flag te_pa_gen_assess wrote).\n")
     for name, feature in cfg.FEATURES.items():
         parts.append(_block(_comment(f"{name}: {feature.why}") + [f"te_pa_gen_is_{name} = {{ var:te_pa_g_f_{name} ?= 1 }}"]))
@@ -2646,8 +2754,12 @@ def render_triggers(plan: Plan) -> str:
     parts.append(
         "# Scope: a country. It could move to the law: not in force, available on the country's law object\n"
         "# (law_is_available), its one unlocking technology held where it has one, and its can_enact met where it\n"
-        "# has one (private_actors_config.CAN_ENACT_MIRROR). te_pa_gen_law_selfcheck checks the first reading.\n"
+        "# has one (private_actors_config.CAN_ENACT_MIRROR). te_pa_gen_law_selfcheck checks the first reading. Its\n"
+        "# group's change_allowed_trigger where the group has one, read from the merged data (the trade policies':\n"
+        "# no change under forced_market_opening, a lost Open Market war's five years). A trade policy open only\n"
+        "# from a closed one (TRADE_POLICIES' only_from_closed: Mercantilism) also needs a closed policy in force.\n"
     )
+    closed_policies = [key for key, policy in cfg.TRADE_POLICIES.items() if not policy.candidate]
     for law in plan.laws:
         lines = [
             f"te_pa_gen_law_open_{law.key} = {{",
@@ -2658,6 +2770,10 @@ def render_triggers(plan: Plan) -> str:
             lines.append(f"\thas_technology_researched = {law.techs[0]}")
         if law.key in cfg.CAN_ENACT_MIRROR:
             lines.append(f"\t{cfg.CAN_ENACT_MIRROR[law.key]}")
+        if law.gate:
+            lines.append(f"\t{law.gate}")
+        if law.group == cfg.TRADE_POLICY_GROUP and cfg.TRADE_POLICIES[law.key].only_from_closed:
+            lines.append("\tOR = {" + "".join(f" has_law = law_type:{key}" for key in closed_policies) + " }")
         lines.append("}")
         parts.append(_block(lines))
     parts.append(render_enacting_groups(plan))
@@ -2728,7 +2844,8 @@ def render_values(plan: Plan) -> str:
         "# building types and interest groups this file numbers. A mod update that renumbers any of them changes it;\n"
         "# the firms, the countries and the states keep the one their numbers were written under (te_pa_g_ver,\n"
         "# te_pa_gen_ver, te_pa_st_gen_ver), and a stale one is re-derived or lapses (te_pa_gen_ver_check,\n"
-        "# te_pa_gen_ver_state, te_pa_core_effects.txt).\n"
+        "# te_pa_gen_ver_state, te_pa_core_effects.txt), but for one the present numbering strictly extends\n"
+        "# (te_pa_gen_ver_compatible: private_actors_config.COMPATIBLE_VERSIONS), which is only re-stamped.\n"
         f"te_pa_gen_version = {plan.version()}\n"
     )
     parts.append(

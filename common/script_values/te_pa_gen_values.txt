@@ -34,7 +34,8 @@ te_pa_gen_post_colony_growth = 0.25
 # building types and interest groups this file numbers. A mod update that renumbers any of them changes it;
 # the firms, the countries and the states keep the one their numbers were written under (te_pa_g_ver,
 # te_pa_gen_ver, te_pa_st_gen_ver), and a stale one is re-derived or lapses (te_pa_gen_ver_check,
-# te_pa_gen_ver_state, te_pa_core_effects.txt).
+# te_pa_gen_ver_state, te_pa_core_effects.txt), but for one the present numbering strictly extends
+# (te_pa_gen_ver_compatible: private_actors_config.COMPATIBLE_VERSIONS), which is only re-stamped.
 te_pa_gen_version = 44548
 
 # Each good a sector reads: the home market's price over base, less 1, signed, built from both clamped
@@ -850,7 +851,11 @@ te_pa_gen_stance_law_protectionism = {
 # 56. law_mercantilism (lawgroup_trade_policy): Import tariff +50% and import advantage -25%, but export
 # tariff only +20% and export advantage +25%; its description: "an export-focused economy". It shields the
 # home market as much as Protectionism and favors its exporters, so it sits between Free Trade and
-# Protectionism.
+# Protectionism. A candidate only from a closed policy (a reviewer's finding and the coordinator's call,
+# 2026-11-29): vanilla's AI enacts it from neither open policy (its ai_will_do: NOR Protectionism, Free
+# Trade), so an AI government that took up a petition for it there broke the pledge every time; and from an
+# open policy it tied with the other open one at every move, so the draw made a firm's ask a coin toss between
+# two different policies.
 te_pa_gen_stance_law_mercantilism = {
 	value = 0
 	if = { limit = { owner = { te_pa_gen_trade_pos < 1 } } add = te_pa_trade_stance_value }
