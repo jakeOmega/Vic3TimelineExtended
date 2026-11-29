@@ -44,9 +44,15 @@ Nuclear Plant's bg_clean_power). Two slots that pull one group add up.
 
 The order of a block's statements: the parse keeps the order of each key's entries and the order in which keys first
 appear, but not how entries of two keys interleave. Where that loses something in a script value's steps (an
-``else_if`` chain beside later ``if``s), ``ORDER_HINTS`` gives the order, read from the game file; without one the
-generator stops and names the block. ``test_pa_concession_pull.py`` checks each hint against the parse's counts, and,
-where the game files are on disk, every re-emitted body against vanilla's file in order.
+``else_if`` chain beside later ``if``s), in a trigger's ``trigger_if`` / ``trigger_else_if`` / ``trigger_else`` (each
+``trigger_else`` belongs to the ``trigger_if`` before it), or in a trigger that saves a scope, the generator stops and
+names the block, unless ``ORDER_FINGERPRINTS`` holds the order, read from the game file. A fingerprint is each
+top-level statement of the body in order, its key and a digest of the statement as parsed (``statement_digest``), as
+written from the game files when its order was read; ``ORDER_HINTS`` is its keys. The generator compares it with the
+parse, key by key in each key's own order (as far as the parse keeps order), so a vanilla patch that changes or
+reorders the hinted statements, even one that keeps their counts, stops it with a message to re-read the hint.
+``test_pa_concession_pull.py`` checks each fingerprint against the snapshot's parse, and, where the game files are on
+disk, against vanilla's file in order, and every re-emitted body against vanilla's file in order.
 
 The switches (``private_actors_config.py``): ``NUMBERS["concession_pull"]`` at 0 writes every body with no pull line,
 the named values at 0 and the state writing nothing, so two builds for timing the investment pass differ in the pull
@@ -62,6 +68,8 @@ mod's building files but its own, and vanilla's half of the ModState, so its out
 from __future__ import annotations
 
 import argparse
+import hashlib
+import json
 import sys
 from collections import Counter
 from dataclasses import dataclass
@@ -96,13 +104,35 @@ OTHER_BASE_DEFINE = ("NAI", "GOVERNMENT_BUILDING_BASE_VALUE")
 # Directives that leave a building's own definition in place (an INJECT lands on it); any other is the mod's own.
 INJECT_DIRECTIVES = ("INJECT", "TRY_INJECT")
 
-# The order of a script value's top-level steps where the parse loses it, read from the game file
-# (game/common/buildings/11_private_infrastructure.txt, 1.15.2). Railway: its first if (the Trans-Siberian
-# Railway) carries the five else_ifs (Meiji, Trans-Continental, Canadian Pacific, Metternich, Portugal), and the
-# seven ifs after them stand alone; emitted from the parse, the else_ifs would follow the last if.
-ORDER_HINTS = {
-    "building_railway": ("value", "if") + ("else_if",) * 5 + ("if",) * 7,
+# The order of a script value's top-level steps where the parse loses it, read from the game file, as a fingerprint:
+# each statement's key and its digest (statement_digest), in the file's order. Railway (game/common/buildings/
+# 11_private_infrastructure.txt, 1.15.2): its first if (the Trans-Siberian Railway) carries the five else_ifs (Meiji,
+# Trans-Continental, Canadian Pacific, Metternich, Portugal), and the seven ifs after them stand alone; emitted from
+# the parse, the else_ifs would follow the last if. A patch that changes any of these statements fails the
+# generator's check (check_fingerprint) and the test against the snapshot: re-read the order from the game file and
+# write the fingerprint anew (fingerprint_of_source).
+ORDER_FINGERPRINTS = {
+    "building_railway": (
+        ("value", "9ee860c0034b"),
+        ("if", "257a92c8fc8b"),        # the Trans-Siberian Railway
+        ("else_if", "d5c80bbdfdcd"),   # Meiji
+        ("else_if", "1b0aa04c1953"),   # Trans-Continental
+        ("else_if", "c8222c5d256c"),   # Canadian Pacific
+        ("else_if", "f8ad54525364"),   # Metternich
+        ("else_if", "1b8a8900442a"),   # Portugal
+        ("if", "6eaca64be6d4"),        # Manchuria
+        ("if", "5b9927ead9bd"),        # Japan
+        ("if", "0792567207aa"),        # a five-year plan
+        ("if", "c5d18050451b"),        # the Tsar's heir
+        ("if", "7b8bcf5d72e6"),        # unshakable autocracy
+        ("if", "d951de10a475"),        # develop the capital
+        ("if", "8c93db556717"),        # the railway state's scope
+    ),
 }
+# The hints the emitter reads: each fingerprint's keys.
+ORDER_HINTS = {building: tuple(key for key, _digest in fp) for building, fp in ORDER_FINGERPRINTS.items()}
+# The trigger keys whose statements pair with the one before them: an order the parse loses among them is refused.
+PAIRED_TRIGGERS = ("trigger_if", "trigger_else_if", "trigger_else")
 
 # The walk audit's review tag, on each iterator a re-emitted vanilla body walks (building_gate_walk_audit).
 WALK_REVIEW = ("# REVIEWED 2026-11-29: vanilla's own walk, restated unchanged by gen_pa_concession_pull.py (the "
@@ -248,31 +278,74 @@ def _items(entry):
     return [entry]
 
 
-def ordered(block: dict, where: str, steps: bool, hint=None) -> list[tuple[str, tuple]]:
+def _plain(value):
+    """A parsed value with tuples as lists, for a digest that reads a parse from the game file and one from the
+    snapshot alike."""
+    if isinstance(value, (tuple, list)):
+        return [_plain(v) for v in value]
+    if isinstance(value, dict):
+        return {k: _plain(v) for k, v in value.items()}
+    return value
+
+
+def statement_digest(op: str, value) -> str:
+    """A short digest of one statement as parsed (its operator and its normalized value)."""
+    return hashlib.sha1(json.dumps(_plain([op, value]), separators=(",", ":")).encode()).hexdigest()[:12]
+
+
+def fingerprint_of_source(raw_block) -> tuple[tuple[str, str], ...]:
+    """A block's fingerprint from the game file's raw parse, whose statements come in source order: each
+    statement's key and digest (its value normalized as the snapshot's parse holds it)."""
+    parser = _parser()
+    out = []
+    for key, op, value in raw_entries(raw_block):
+        norm = parser._normalize_data(value) if isinstance(value, (dict, list)) else value
+        out.append((key, statement_digest(op, norm)))
+    return tuple(out)
+
+
+def check_fingerprint(block: dict, where: str, fingerprint) -> None:
+    """The parse's statements against a fingerprint, key by key in each key's own order (all the parse keeps):
+    OrderLost on any difference, a changed statement or a reordering among one key's entries included."""
+    want: dict[str, list[str]] = {}
+    for key, digest in fingerprint:
+        want.setdefault(key, []).append(digest)
+    have = {key: [statement_digest(op, value) for op, value in _items(entry)] for key, entry in block.items()}
+    if have != want:
+        changed = sorted(k for k in set(have) | set(want) if have.get(k) != want.get(k))
+        raise OrderLost(f"{where}: its statements ({', '.join(changed)}) differ from the fingerprint taken when its "
+                        "order was read from the game file; re-read the block's order there and write its "
+                        "fingerprint anew in ORDER_FINGERPRINTS (fingerprint_of_source)")
+
+
+def ordered(block: dict, where: str, steps: bool, hint=None, fingerprint=None) -> list[tuple[str, tuple]]:
     """The block's (key, (op, value)) in source order. Exact when at most one key repeats and it is the block's
-    last; otherwise the hint gives the order, or, in a script value's steps or a trigger that saves a scope, the
-    block is refused (OrderLost)."""
+    last; otherwise the hint gives the order (and the fingerprint, where there is one, must match the parse), or, in a
+    script value's steps, a trigger that saves a scope or a trigger with paired trigger_if / trigger_else statements,
+    the block is refused (OrderLost)."""
     pairs = [(key, _items(entry)) for key, entry in block.items()]
     if hint is not None:
         have = Counter({key: len(items) for key, items in pairs})
         if Counter(hint) != have:
             raise OrderLost(f"{where}: the order hint {list(hint)} no longer fits the parse's statements "
-                            f"{dict(have)}; read the block's order from the game file and update ORDER_HINTS")
+                            f"{dict(have)}; read the block's order from the game file and update ORDER_FINGERPRINTS")
+        if fingerprint is not None:
+            check_fingerprint(block, where, fingerprint)
         queues = {key: list(items) for key, items in pairs}
         return [(key, queues[key].pop(0)) for key in hint]
     repeated = [key for key, items in pairs if len(items) > 1]
     lost = repeated and (len(repeated) > 1 or repeated[0] != pairs[-1][0])
-    if lost and (steps or any(key.startswith("save_") for key, _ in pairs)):
+    if lost and (steps or any(key.startswith("save_") or key in PAIRED_TRIGGERS for key, _ in pairs)):
         raise OrderLost(f"{where}: the parse can't give back the order of {[k for k, _ in pairs]} (repeated: "
-                        f"{repeated}); read it from the game file and add it to ORDER_HINTS")
+                        f"{repeated}); read it from the game file and add it to ORDER_FINGERPRINTS")
     return [(key, item) for key, items in pairs for item in items]
 
 
-def emit(block: dict, depth: int, where: str, steps: bool = True, hint=None) -> list[str]:
+def emit(block: dict, depth: int, where: str, steps: bool = True, hint=None, fingerprint=None) -> list[str]:
     """A parsed block's lines at `depth` tabs. `steps`: a script value's steps (outside any `limit`)."""
     lines = []
     tabs = "\t" * depth
-    for key, (op, value) in ordered(block, where, steps, hint):
+    for key, (op, value) in ordered(block, where, steps, hint, fingerprint):
         inner_steps = steps and key != "limit"
         walk = ITERATOR_RE.match(key) and key not in NOT_ITERATORS
         if isinstance(value, str):
@@ -347,7 +420,8 @@ def render_injects(plan, items: list[Entry], vanilla: dict, base: str) -> str:
             body = field[1]
             if "value" not in body:
                 lines.append("\t\tvalue = 0  # vanilla's field opens with no value line")
-            lines += emit(body, 2, f"{e.building}/ai_value", True, ORDER_HINTS.get(e.building))
+            lines += emit(body, 2, f"{e.building}/ai_value", True, ORDER_HINTS.get(e.building),
+                          ORDER_FINGERPRINTS.get(e.building))
         if pull_on():
             lines.append(f"\t\t{pull_line(e.group)}")
         lines += ["\t}", "}"]

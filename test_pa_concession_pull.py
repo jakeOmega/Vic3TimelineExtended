@@ -219,6 +219,17 @@ class OrderOfStatements(unittest.TestCase):
         with self.assertRaises(gen.OrderLost):
             gen.emit(normalized("limit = { save_temporary_scope_as = s OR = { a = 1 } OR = { b = 1 } c = 2 }"), 0,
                      "probe")
+        # nor the pairs of a trigger_if and the trigger_else after it: the parse would set both trigger_ifs first
+        with self.assertRaises(gen.OrderLost):
+            gen.emit(normalized("limit = { trigger_if = { limit = { a = 1 } b = 1 } trigger_else = { c = 1 } "
+                                "trigger_if = { limit = { d = 1 } e = 1 } }"), 0, "probe")
+        with self.assertRaises(gen.OrderLost):
+            gen.emit(normalized("limit = { trigger_if = { limit = { a = 1 } b = 1 } trigger_else_if = { limit = { c = 1 } "
+                                "d = 1 } x = 1 trigger_if = { limit = { e = 1 } f = 1 } trigger_else = { g = 1 } }"),
+                     0, "probe")
+        # one trigger_if repeated last, with nothing between to pair: exact, and emitted
+        gen.emit(normalized("limit = { a = 1 trigger_if = { limit = { b = 1 } c = 1 } trigger_if = { limit = { d = 1 } "
+                            "e = 1 } }"), 0, "probe")
 
     def test_a_hint_must_fit_the_parse(self):
         body = normalized("value = 1 if = { a = 1 } else_if = { b = 1 } if = { c = 1 }")
@@ -229,12 +240,35 @@ class OrderOfStatements(unittest.TestCase):
 
     def test_every_hint_fits_vanillas_parse(self):
         b, _state = build()
+        self.assertEqual(set(gen.ORDER_HINTS), set(gen.ORDER_FINGERPRINTS))
         for building, hint in gen.ORDER_HINTS.items():
             with self.subTest(building=building):
                 body = pa._body(b.vanilla, building)["ai_value"][1]
                 self.assertEqual(Counter(hint), Counter({k: len(entries_of(v)) for k, v in body.items()}),
                                  f"{building}'s ai_value changed shape: read its order from the game file and update "
-                                 "ORDER_HINTS")
+                                 "ORDER_FINGERPRINTS")
+                # each hint is its fingerprint's keys, and the fingerprint matches the snapshot's parse statement for
+                # statement, as far as the parse keeps order (each key's own entries)
+                self.assertEqual(hint, tuple(k for k, _d in gen.ORDER_FINGERPRINTS[building]))
+                gen.check_fingerprint(body, building, gen.ORDER_FINGERPRINTS[building])
+
+    def test_a_changed_hinted_body_fails_even_with_its_counts(self):
+        """A vanilla patch that reorders the hinted statements, or changes one, but keeps their counts passed the
+        count check; the fingerprint stops it with a message to re-read the hint."""
+        b, _state = build()
+        body = pa._body(b.vanilla, "building_railway")["ai_value"][1]
+        fp = gen.ORDER_FINGERPRINTS["building_railway"]
+        ifs = list(entries_of(body["if"]))
+        swapped = dict(body)
+        swapped["if"] = [ifs[1], ifs[0]] + ifs[2:]
+        for changed in (swapped, {**body, "value": ("=", "1999")}):
+            with self.subTest(changed=sorted(k for k in body if changed[k] != body[k])):
+                with self.assertRaisesRegex(gen.OrderLost, "re-read the block's order"):
+                    gen.check_fingerprint(changed, "building_railway", fp)
+                with self.assertRaises(gen.OrderLost):
+                    gen.emit(changed, 2, "building_railway/ai_value", True, gen.ORDER_HINTS["building_railway"], fp)
+        # the counts alone would have let the swap through
+        gen.emit(swapped, 2, "probe", True, gen.ORDER_HINTS["building_railway"])
 
     def test_against_the_game_files_in_order(self):
         """Where the game is on disk: each restated body, statement for statement, is vanilla's file's."""
@@ -257,6 +291,16 @@ class OrderOfStatements(unittest.TestCase):
 
         def _flat(v):
             return isinstance(v, list) and all(isinstance(x, str) for x in v)
+
+        # each fingerprint is the game file's, statement for statement in its order
+        raw = {}
+        for path in sorted(folder.glob("*.txt")):
+            for key, _op, value in gen.raw_entries(gen.parse_text(path.read_text(encoding="utf-8-sig"))):
+                raw[key] = value
+        for building, fp in gen.ORDER_FINGERPRINTS.items():
+            with self.subTest(fingerprint=building):
+                ai = next(v for k, _o, v in gen.raw_entries(raw[building]) if k == "ai_value")
+                self.assertEqual(gen.fingerprint_of_source(ai), fp, f"{building}: re-read its order from the game file")
 
         b, _state = build()
         for building, body in ours.items():
