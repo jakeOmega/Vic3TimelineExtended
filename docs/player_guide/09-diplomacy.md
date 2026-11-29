@@ -628,7 +628,12 @@ fascism, the African Empire as a monarchy, and a theocracy or technate
 otherwise. Some names follow the ruler's culture or the country that formed it:
 the Empire of the Great Qing for a China with a Manchu monarch, the Ottoman or
 Safavid Caliphate, or Pax Americana for a United Earth formed by the United
-States. For the base game's Country Names on Map rule, which labels countries
+States. Byzantium takes the names its own emperors used: the Empire of the
+Romans under a Basileus, the Politeia of the Romans as a republic, the
+Patriarchate of New Rome under the Ecumenical Patriarch. A monarchy that loses
+Constantinople becomes the 1204 successor state of its capital, such as the
+Empire of Nicaea or the Despotate of the Morea, and one that holds both
+Constantinople and Rome becomes the Roman Empire. For the base game's Country Names on Map rule, which labels countries
 by their formal names, India is the Union of India, Indonesia the State of
 Indonesia, China the State of China, Intermarium the Intermarium Federation and
 Dar-Al-Islam the Union of Dar-Al-Islam; the other unions keep their names.

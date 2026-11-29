@@ -1,0 +1,276 @@
+﻿# Byzantium's (BYZ) ruler titles, matching its dynamic names
+# (common/dynamic_country_names/te_vanilla_country_names.txt) through the
+# conditions both read (common/scripted_triggers/te_byzantium_name_triggers.txt).
+#
+# A government type carries only the ruler and heir titles, the succession and
+# the two change hooks (scripting_best_practices.md § "Government Types: No
+# Modifiers, First Match Wins"). The engine takes the first type whose
+# `possible` holds, in load order, and vanilla's and the mod's files load as one
+# ASCII-ordered list (§ "Load Order"). This file's name sorts after vanilla's
+# 00_chiefdoms.txt and before every other vanilla file in the folder
+# (01_monarchies.txt, 01_regencies.txt, 01_social_monarchies.txt,
+# 02_presidential_republics.txt, 03_parliamentary_republics.txt,
+# 04_theocracies.txt), so these types come ahead of vanilla's generic ones.
+# Within the file the most specific type comes first, and each also excludes
+# the cases of the types above it, so the result doesn't hang on the order.
+#
+# Every type requires the main BYZ tag. Hereditary types skip a regency
+# (has_gov_regency), which keeps vanilla's regency types: a Regent rules, and
+# the heir's title is vanilla's.
+#
+#   Despotate                Despot / Despoina                 the three despotates
+#   Sultanate                Sultan / Sultana                  Sultanate of Rum
+#   Basileia                 Basileus / Basilissa, heir Caesar / Caesarissa
+#                            any other Monarchy, except a Catholic or Muslim one
+#                            (vanilla's Emperor for the Latin Empire)
+#   Social Monarchy,         Basileus / Basilissa              Social Monarchy, as
+#   Fascist State                                              vanilla keeps its
+#                                                              titled monarchs' titles
+#   Ecumenical Patriarchate  Ecumenical Patriarch              Orthodox theocracy
+#   Latin Patriarchate       Latin Patriarch                   Catholic theocracy
+#   Caliphate                Caliph                            Muslim theocracy
+#   Logothesion              Grand Logothete                   technocratic republic
+# Every other government (a plain republic, council republic, Corporate State,
+# Neocameralism, Collective Governance) keeps vanilla's or the mod's titles.
+
+gov_te_byz_despotate = {
+	transfer_of_power = hereditary
+
+	male_ruler = "RULER_TITLE_TE_DESPOT"
+	female_ruler = "RULER_TITLE_TE_DESPOINA"
+
+	male_heir = "RULER_TITLE_PRINCE"
+	female_heir = "RULER_TITLE_PRINCESS"
+
+	possible = {
+		c:BYZ ?= this
+		country_has_monarchy_law = yes
+		te_byz_despot_ruler = yes
+		has_gov_regency = no
+	}
+
+	on_government_type_change = {
+		change_to_hereditary = yes
+	}
+	on_post_government_type_change = {
+		post_change_to_hereditary = yes
+	}
+}
+
+gov_te_byz_sultanate = {
+	transfer_of_power = hereditary
+
+	male_ruler = "RULER_TITLE_SULTAN"
+	female_ruler = "RULER_TITLE_SULTANA"
+
+	male_heir = "RULER_TITLE_IMPERIAL_PRINCE"
+	female_heir = "RULER_TITLE_PRINCESS"
+
+	possible = {
+		c:BYZ ?= this
+		has_law = law_type:law_monarchy
+		te_byz_sultanate_of_rum_name = yes
+		te_byz_despot_ruler = no
+		has_gov_regency = no
+	}
+
+	on_government_type_change = {
+		change_to_hereditary = yes
+	}
+	on_post_government_type_change = {
+		post_change_to_hereditary = yes
+	}
+}
+
+gov_te_byz_basileia = {
+	transfer_of_power = hereditary
+
+	male_ruler = "RULER_TITLE_TE_BASILEUS"
+	female_ruler = "RULER_TITLE_TE_BASILISSA"
+
+	male_heir = "RULER_TITLE_TE_CAESAR"
+	female_heir = "RULER_TITLE_TE_CAESARISSA"
+
+	possible = {
+		c:BYZ ?= this
+		has_law = law_type:law_monarchy
+		te_byz_despot_ruler = no
+		te_byz_catholic = no
+		te_byz_muslim = no
+		has_gov_regency = no
+	}
+
+	on_government_type_change = {
+		change_to_hereditary = yes
+	}
+	on_post_government_type_change = {
+		post_change_to_hereditary = yes
+	}
+}
+
+# Social Monarchy: vanilla's three variants (01_social_monarchies.txt,
+# gov_social_monarchy_empire_absolutist / _fascist / plain), with the Basileus.
+gov_te_byz_social_basileia_absolutist = {
+	transfer_of_power = hereditary
+
+	male_ruler = "RULER_TITLE_TE_BASILEUS"
+	female_ruler = "RULER_TITLE_TE_BASILISSA"
+
+	male_heir = "RULER_TITLE_TE_CAESAR"
+	female_heir = "RULER_TITLE_TE_CAESARISSA"
+
+	possible = {
+		c:BYZ ?= this
+		has_law = law_type:law_social_monarchy
+		coa_absolute_monarchy_trigger = yes
+		te_byz_despot_ruler = no
+		te_byz_catholic = no
+		te_byz_muslim = no
+		has_gov_regency = no
+	}
+
+	on_government_type_change = {
+		change_to_hereditary = yes
+	}
+	on_post_government_type_change = {
+		post_change_to_hereditary = yes
+	}
+}
+
+gov_te_byz_social_basileia_fascist = {
+	transfer_of_power = hereditary
+
+	male_ruler = "RULER_TITLE_TE_BASILEUS"
+	female_ruler = "RULER_TITLE_TE_BASILISSA"
+
+	male_heir = "RULER_TITLE_TE_CAESAR"
+	female_heir = "RULER_TITLE_TE_CAESARISSA"
+
+	possible = {
+		c:BYZ ?= this
+		has_law = law_type:law_social_monarchy
+		coa_fascist_trigger = yes
+		coa_absolute_monarchy_trigger = no
+		te_byz_despot_ruler = no
+		te_byz_catholic = no
+		te_byz_muslim = no
+		has_gov_regency = no
+	}
+
+	on_government_type_change = {
+		change_to_hereditary = yes
+	}
+	on_post_government_type_change = {
+		post_change_to_hereditary = yes
+	}
+}
+
+gov_te_byz_social_basileia = {
+	transfer_of_power = hereditary
+
+	male_ruler = "RULER_TITLE_TE_BASILEUS"
+	female_ruler = "RULER_TITLE_TE_BASILISSA"
+
+	male_heir = "RULER_TITLE_TE_CAESAR"
+	female_heir = "RULER_TITLE_TE_CAESARISSA"
+
+	possible = {
+		c:BYZ ?= this
+		has_law = law_type:law_social_monarchy
+		coa_fascist_trigger = no
+		coa_absolute_monarchy_trigger = no
+		te_byz_despot_ruler = no
+		te_byz_catholic = no
+		te_byz_muslim = no
+		has_gov_regency = no
+	}
+
+	on_government_type_change = {
+		change_to_hereditary = yes
+	}
+	on_post_government_type_change = {
+		post_change_to_hereditary = yes
+	}
+}
+
+gov_te_byz_ecumenical_patriarchate = {
+	transfer_of_power = dictatorial
+
+	male_ruler = "RULER_TITLE_TE_ECUMENICAL_PATRIARCH"
+	female_ruler = "RULER_TITLE_TE_ECUMENICAL_PATRIARCH"
+
+	possible = {
+		c:BYZ ?= this
+		has_law_or_variant = law_type:law_theocracy
+		country_has_state_religion = rel:orthodox
+	}
+
+	on_government_type_change = {
+		change_to_dictatorial = yes
+	}
+	on_post_government_type_change = {
+		post_change_to_dictatorial = yes
+	}
+}
+
+gov_te_byz_latin_patriarchate = {
+	transfer_of_power = dictatorial
+
+	male_ruler = "RULER_TITLE_TE_LATIN_PATRIARCH"
+	female_ruler = "RULER_TITLE_TE_LATIN_PATRIARCH"
+
+	possible = {
+		c:BYZ ?= this
+		has_law_or_variant = law_type:law_theocracy
+		te_byz_catholic = yes
+	}
+
+	on_government_type_change = {
+		change_to_dictatorial = yes
+	}
+	on_post_government_type_change = {
+		post_change_to_dictatorial = yes
+	}
+}
+
+gov_te_byz_caliphate = {
+	transfer_of_power = dictatorial
+
+	male_ruler = "RULER_TITLE_CALIPH"
+	female_ruler = "RULER_TITLE_CALIPH"
+
+	possible = {
+		c:BYZ ?= this
+		has_law_or_variant = law_type:law_theocracy
+		te_byz_muslim = yes
+	}
+
+	on_government_type_change = {
+		change_to_dictatorial = yes
+	}
+	on_post_government_type_change = {
+		post_change_to_dictatorial = yes
+	}
+}
+
+# Vanilla's technates (gov_technate_presidential, gov_technate_parliamentary)
+# are dictatorial for both republics, so one type covers them.
+gov_te_byz_logothesion = {
+	transfer_of_power = dictatorial
+
+	male_ruler = "RULER_TITLE_TE_GRAND_LOGOTHETE"
+	female_ruler = "RULER_TITLE_TE_GRAND_LOGOTHETE"
+
+	possible = {
+		c:BYZ ?= this
+		te_byz_elected_republic = yes
+		has_law_or_variant = law_type:law_technocracy
+	}
+
+	on_government_type_change = {
+		change_to_dictatorial = yes
+	}
+	on_post_government_type_change = {
+		post_change_to_dictatorial = yes
+	}
+}
