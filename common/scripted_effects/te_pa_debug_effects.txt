@@ -30,8 +30,9 @@
 #   momentum_from_pulse (armed at the first campaign money that buys momentum, te_pa_campaign_spend; read in the same
 #                    effect and at the country's next monthly pulse) probe 9: add_momentum from a pulse moves the
 #                    party's momentum, whatever the party
-#   firm_research    (Task 7: armed and read inside the first research grant, te_pa_gen_research_era_<N>) a firm's
-#                    add_technology_progress from a pulse moves the technology's progress by about its amount
+#   firm_research    (Task 7: armed and read inside a research grant, te_pa_gen_research_era_<N>, until one
+#                    concludes) whether a firm's add_technology_progress lands at once, and whether
+#                    has_technology_progress reads points or a share of the cost (a ladder of thresholds before and after)
 #   state_throughput_reach (Task 6: armed in the state pulse before a harsh company town's modifier is first applied,
 #                    read at that state's next pulse) probe 12: a state modifier's building_<type>_throughput_add
 #                    reaches that state's building of the type and not the same type's building in another state
@@ -949,20 +950,41 @@ te_pa_debug_ledger_size = {
 	}
 }
 
-# firm_research (Task 7), in the generated research ladder (te_pa_gen_research_era_<N>), around the first grant whose
-# technology reads less than a quarter of the grant's progress before it (LOW; a technology already further on is the
-# degenerate case, left out). After the grant, OK: the technology reads at least three quarters of it (HIT), so the
-# progress moved by at least half the amount (AMT) and landed on that technology. BROKEN: it didn't; read error.log for
-# has_technology_progress (an unread trigger here, whose form is { technology progress } as add_technology_progress's)
-# and the technology panel for the bar. Fallback: the firm's research as a timed country_weekly_innovation_mult modifier
-# on its home country, sized to the grant, in place of add_technology_progress.
+# firm_research (Task 7), in the generated research ladder (te_pa_gen_research_era_<N>), around a firm's research
+# grant: TECH the technology, LOW a quarter of the grant (the arm), AMT the grant and HIT three quarters of it (the
+# read), in the points add_technology_progress takes. has_technology_progress compares its progress (triggers.log:
+# traits <, <=, =, !=, >, >=, so `progress = Y` is an equality, which the first version read and no grant meets: BROKEN
+# in the second pass's smoke run, May 1836, bessemer_process, 500), and vanilla's loc prints its Y as a percentage
+# (TRIGGER_HAS_TECHNOLOGY_PROGRESS, $NUM|%$), so Y may be a share of the technology's cost and not points. So the check
+# reads, just before and just after the grant, with >=, a ladder that tells the two scales apart
+# (te_pa_debug_research_ladder: 0.001, 0.01, 0.1, 0.5 and 1, which a share can reach; 10, 100, 1000 and 10000, which
+# only points can; 1000000, which no technology's progress reaches before a grant on either scale before era 12), and
+# LOW before, HIT and AMT after, in points. One line:
+#   OK scale=points: a threshold of 10 or more holds after the grant and not before, or HIT after and LOW not before:
+#     the grant lands at once and Y is in add_technology_progress's points.
+#   OK scale=share: more thresholds below 10 hold after than before, and none of 10 or more: the grant lands at once
+#     and Y is a share of the cost (1 = researched).
+#   BROKEN landed=no: nothing holds before or after, not even 0.001: the grant didn't land (debug.log and error.log:
+#     "You need to acquire the technology"), or it can't be read in the effect that adds it, or the trigger's form
+#     doesn't load (error.log at startup); the technology panel tells which. Fallback: a timed
+#     country_weekly_innovation_mult modifier on the home country, sized to the grant.
+#   BROKEN threshold_ignored: 1000000 holds before the grant: the trigger holds whatever its threshold.
+# Degenerate inputs are left out, not concluded, and the check waits for the next grant: progress there before that
+# the grant moves past no threshold, and a grant that completes the technology (which then has no progress to read).
 te_pa_debug_research_arm = {
 	if = {
-		limit = {
-			NOT = { has_global_variable = te_pa_sc_research_done }
-			owner = { NOT = { has_technology_progress = { technology = $TECH$ progress = $LOW$ } } }
-		}
+		limit = { NOT = { has_global_variable = te_pa_sc_research_done } }
 		set_variable = { name = te_pa_sc_research_armed value = 1 }
+		owner = {
+			te_pa_debug_research_ladder = { TECH = $TECH$ WHEN = before }
+			if = {
+				limit = { has_technology_progress = { technology = $TECH$ progress >= $LOW$ } }
+				set_global_variable = { name = te_pa_sc_rs_low value = 1 }
+			}
+			else = {
+				set_global_variable = { name = te_pa_sc_rs_low value = 0 }
+			}
+		}
 	}
 }
 
@@ -970,15 +992,129 @@ te_pa_debug_research_read = {
 	if = {
 		limit = { has_variable = te_pa_sc_research_armed }
 		remove_variable = te_pa_sc_research_armed
-		set_global_variable = { name = te_pa_sc_research_done value = 1 }
+		owner = {
+			te_pa_debug_research_ladder = { TECH = $TECH$ WHEN = after }
+			set_global_variable = { name = te_pa_sc_rs_hit value = 0 }
+			set_global_variable = { name = te_pa_sc_rs_amt value = 0 }
+			set_global_variable = { name = te_pa_sc_rs_completed value = 0 }
+			if = {
+				limit = { has_technology_progress = { technology = $TECH$ progress >= $HIT$ } }
+				set_global_variable = { name = te_pa_sc_rs_hit value = 1 }
+			}
+			if = {
+				limit = { has_technology_progress = { technology = $TECH$ progress >= $AMT$ } }
+				set_global_variable = { name = te_pa_sc_rs_amt value = 1 }
+			}
+			if = {
+				limit = { has_technology_researched = $TECH$ }
+				set_global_variable = { name = te_pa_sc_rs_completed value = 1 }
+			}
+		}
 		if = {
-			limit = { owner = { has_technology_progress = { technology = $TECH$ progress = $HIT$ } } }
-			debug_log = "TE_SELF_CHECK OK firm_research tech=$TECH$ amount=$AMT$ after>=$HIT$ (add_technology_progress from a pulse moves the technology by its amount) date=[TimeKeeper.GetCurrentDate.GetString]"
+			limit = { global_var:te_pa_sc_rs_top_before ?= 1 }
+			set_global_variable = { name = te_pa_sc_research_done value = 1 }
+			debug_log = "TE_SELF_CHECK BROKEN firm_research tech=$TECH$ amount=$AMT$ threshold_ignored share_ladder=[GetGlobalVariable('te_pa_sc_rs_sh_before').GetValue|0]->[GetGlobalVariable('te_pa_sc_rs_sh_after').GetValue|0] points_ladder=[GetGlobalVariable('te_pa_sc_rs_pt_before').GetValue|0]->[GetGlobalVariable('te_pa_sc_rs_pt_after').GetValue|0] (has_technology_progress holds at 1000000 before a grant: it ignores its threshold. Fallback: a timed country_weekly_innovation_mult modifier sized to the grant) date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
-		else = {
-			debug_log = "TE_SELF_CHECK BROKEN firm_research tech=$TECH$ amount=$AMT$ after<$HIT$ (the grant didn't land, or has_technology_progress's form is wrong: read error.log and the technology panel. Fallback: a timed country_weekly_innovation_mult modifier sized to the grant) date=[TimeKeeper.GetCurrentDate.GetString]"
+		# A grant that completed the technology leaves no progress to read: degenerate, wait for the next grant.
+		else_if = {
+			limit = { global_var:te_pa_sc_rs_completed ?= 0 }
+			if = {
+				limit = {
+					OR = {
+						global_var:te_pa_sc_rs_pt_after > global_var:te_pa_sc_rs_pt_before
+						AND = {
+							global_var:te_pa_sc_rs_low ?= 0
+							global_var:te_pa_sc_rs_hit ?= 1
+						}
+					}
+				}
+				set_global_variable = { name = te_pa_sc_research_done value = 1 }
+				debug_log = "TE_SELF_CHECK OK firm_research tech=$TECH$ amount=$AMT$ scale=points share_ladder=[GetGlobalVariable('te_pa_sc_rs_sh_before').GetValue|0]->[GetGlobalVariable('te_pa_sc_rs_sh_after').GetValue|0] points_ladder=[GetGlobalVariable('te_pa_sc_rs_pt_before').GetValue|0]->[GetGlobalVariable('te_pa_sc_rs_pt_after').GetValue|0] quarter_before=[GetGlobalVariable('te_pa_sc_rs_low').GetValue|0] three_quarters_after=[GetGlobalVariable('te_pa_sc_rs_hit').GetValue|0] full_after=[GetGlobalVariable('te_pa_sc_rs_amt').GetValue|0] (add_technology_progress from a firm's turn lands at once, and has_technology_progress reads its progress >= Y with Y in its points) date=[TimeKeeper.GetCurrentDate.GetString]"
+			}
+			else_if = {
+				limit = {
+					global_var:te_pa_sc_rs_sh_after > global_var:te_pa_sc_rs_sh_before
+					global_var:te_pa_sc_rs_pt_after ?= 0
+				}
+				set_global_variable = { name = te_pa_sc_research_done value = 1 }
+				debug_log = "TE_SELF_CHECK OK firm_research tech=$TECH$ amount=$AMT$ scale=share share_ladder=[GetGlobalVariable('te_pa_sc_rs_sh_before').GetValue|0]->[GetGlobalVariable('te_pa_sc_rs_sh_after').GetValue|0] points_ladder=[GetGlobalVariable('te_pa_sc_rs_pt_before').GetValue|0]->[GetGlobalVariable('te_pa_sc_rs_pt_after').GetValue|0] (add_technology_progress from a firm's turn lands at once, and has_technology_progress reads its progress >= Y with Y as a share of the technology's cost, 1 researched) date=[TimeKeeper.GetCurrentDate.GetString]"
+			}
+			else_if = {
+				limit = {
+					global_var:te_pa_sc_rs_sh_before ?= 0
+					global_var:te_pa_sc_rs_sh_after ?= 0
+					global_var:te_pa_sc_rs_pt_after ?= 0
+				}
+				set_global_variable = { name = te_pa_sc_research_done value = 1 }
+				debug_log = "TE_SELF_CHECK BROKEN firm_research tech=$TECH$ amount=$AMT$ landed=no share_ladder=0->0 points_ladder=0->0 (has_technology_progress holds at 0.001 neither before nor after the grant: the grant didn't land (debug.log or error.log: You need to acquire the technology), or its progress can't be read in the effect that adds it, or the trigger's form doesn't load (error.log at startup); the technology panel tells which. Fallback: a timed country_weekly_innovation_mult modifier sized to the grant) date=[TimeKeeper.GetCurrentDate.GetString]"
+			}
+			# Otherwise degenerate: progress was there before and the grant crossed no threshold. Wait for the next
+			# grant.
 		}
-		debug_log_scopes = yes
+		if = {
+			limit = { has_global_variable = te_pa_sc_research_done }
+			debug_log_scopes = yes
+		}
+		remove_global_variable = te_pa_sc_rs_low
+		remove_global_variable = te_pa_sc_rs_hit
+		remove_global_variable = te_pa_sc_rs_amt
+		remove_global_variable = te_pa_sc_rs_completed
+		remove_global_variable = te_pa_sc_rs_sh_before
+		remove_global_variable = te_pa_sc_rs_pt_before
+		remove_global_variable = te_pa_sc_rs_top_before
+		remove_global_variable = te_pa_sc_rs_sh_after
+		remove_global_variable = te_pa_sc_rs_pt_after
+		remove_global_variable = te_pa_sc_rs_top_after
+	}
+}
+
+# Country scope (the firm's home), inside the firm_research check: of the thresholds a share of a technology's cost
+# can reach (0.001, 0.01, 0.1, 0.5, 1) and of those only points can (10, 100, 1000, 10000), how many
+# has_technology_progress holds at for $TECH$ (te_pa_sc_rs_sh_$WHEN$, 0-5, and te_pa_sc_rs_pt_$WHEN$, 0-4: the lowest
+# N of each, the trigger being a comparison), and whether it holds at 1000000 (te_pa_sc_rs_top_$WHEN$).
+te_pa_debug_research_ladder = {
+	set_global_variable = { name = te_pa_sc_rs_sh_$WHEN$ value = 0 }
+	set_global_variable = { name = te_pa_sc_rs_pt_$WHEN$ value = 0 }
+	set_global_variable = { name = te_pa_sc_rs_top_$WHEN$ value = 0 }
+	if = {
+		limit = { has_technology_progress = { technology = $TECH$ progress >= 0.001 } }
+		change_global_variable = { name = te_pa_sc_rs_sh_$WHEN$ add = 1 }
+	}
+	if = {
+		limit = { has_technology_progress = { technology = $TECH$ progress >= 0.01 } }
+		change_global_variable = { name = te_pa_sc_rs_sh_$WHEN$ add = 1 }
+	}
+	if = {
+		limit = { has_technology_progress = { technology = $TECH$ progress >= 0.1 } }
+		change_global_variable = { name = te_pa_sc_rs_sh_$WHEN$ add = 1 }
+	}
+	if = {
+		limit = { has_technology_progress = { technology = $TECH$ progress >= 0.5 } }
+		change_global_variable = { name = te_pa_sc_rs_sh_$WHEN$ add = 1 }
+	}
+	if = {
+		limit = { has_technology_progress = { technology = $TECH$ progress >= 1 } }
+		change_global_variable = { name = te_pa_sc_rs_sh_$WHEN$ add = 1 }
+	}
+	if = {
+		limit = { has_technology_progress = { technology = $TECH$ progress >= 10 } }
+		change_global_variable = { name = te_pa_sc_rs_pt_$WHEN$ add = 1 }
+	}
+	if = {
+		limit = { has_technology_progress = { technology = $TECH$ progress >= 100 } }
+		change_global_variable = { name = te_pa_sc_rs_pt_$WHEN$ add = 1 }
+	}
+	if = {
+		limit = { has_technology_progress = { technology = $TECH$ progress >= 1000 } }
+		change_global_variable = { name = te_pa_sc_rs_pt_$WHEN$ add = 1 }
+	}
+	if = {
+		limit = { has_technology_progress = { technology = $TECH$ progress >= 10000 } }
+		change_global_variable = { name = te_pa_sc_rs_pt_$WHEN$ add = 1 }
+	}
+	if = {
+		limit = { has_technology_progress = { technology = $TECH$ progress >= 1000000 } }
+		set_global_variable = { name = te_pa_sc_rs_top_$WHEN$ value = 1 }
 	}
 }
 

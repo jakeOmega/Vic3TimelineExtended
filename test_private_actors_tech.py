@@ -416,6 +416,27 @@ class ChecksTest(unittest.TestCase):
         self.assertIn("TE_SELF_CHECK OK firm_research", debug)
         self.assertIn("TE_SELF_CHECK BROKEN firm_research", debug)
 
+    def test_the_research_check_reads_a_ladder_with_a_comparison(self):
+        """has_technology_progress compares its progress (traits <, <=, =, !=, >, >=), so `progress = Y` is an
+        equality no grant meets: the first version's check logged BROKEN on that (smoke run, 2026-11-28). The check
+        reads with >=, before and after the grant, thresholds a share of the cost can reach and thresholds only points
+        can, so its one line says whether the grant landed and on which scale."""
+        debug = (ROOT / "common/scripted_effects/te_pa_debug_effects.txt").read_text(encoding="utf-8-sig")
+        reads = re.findall(r"has_technology_progress = \{ technology = \$TECH\$ progress (\S+) (\S+) \}", debug)
+        self.assertTrue(reads)
+        self.assertEqual({op for op, _ in reads}, {">="})
+        thresholds = {value for _, value in reads}
+        for value in ("0.001", "0.01", "0.1", "0.5", "1", "10", "100", "1000", "10000", "1000000",
+                      "$LOW$", "$HIT$", "$AMT$"):
+            self.assertIn(value, thresholds)
+        for when in ("before", "after"):
+            self.assertIn(f"te_pa_debug_research_ladder = {{ TECH = $TECH$ WHEN = {when} }}", debug)
+        for verdict in ("OK firm_research tech=$TECH$ amount=$AMT$ scale=points",
+                        "OK firm_research tech=$TECH$ amount=$AMT$ scale=share",
+                        "BROKEN firm_research tech=$TECH$ amount=$AMT$ landed=no",
+                        "BROKEN firm_research tech=$TECH$ amount=$AMT$ threshold_ignored"):
+            self.assertIn(f"TE_SELF_CHECK {verdict}", debug)
+
     def test_the_generator_is_current(self):
         self.assertEqual(gen.main(["--check"]), 0)
 
