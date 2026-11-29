@@ -26,7 +26,7 @@ import re
 import sys
 import unittest
 
-from test_private_actors_basis import EFFECTS, ROOT, VALUES, block, get, items, parse, parse_text, text, walk
+from test_private_actors_basis import EFFECTS, ROOT, VALUES, block, get, items, parse, text, walk
 
 sys.path.insert(0, str(ROOT))
 
