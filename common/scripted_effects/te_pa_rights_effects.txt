@@ -14,7 +14,8 @@
 #   the pledge (P19: apart from a law pledge's te_pa_pl_*, since a firm may hold both): te_pa_rp_state (the state it
 #     would open in), te_pa_rp_host (its owner when the pledge was given), te_pa_rp_until (the month it falls due),
 #     te_pa_rp_reminded (1 once a player's government has been reminded) | te_pa_rights_again (no new petition for
-#     rights before this month: a refusal's, a Stand aside's or a broken pledge's five years)
+#     rights before this month: a refusal's, a Stand aside's or a broken pledge's five years). The pledge is kept while
+#     the rule is off, its deadline moved on by the months it was off (te_pa_rights_teardown, te_pa_rights_resume).
 # On the country: te_pa_rights_marked (its petition for rights under way has told those it concerns, § 12.2 rule 3).
 #
 # Ledger verbs (the Concessions track's 160-179; C5's 162-165), in the home's ledger, the state the line's target:
@@ -367,14 +368,26 @@ te_pa_rights_mark_declared = {
 # The rule off and the firm cleared
 # ---------------------------------------------------------------------------
 
-# Country scope, te_pa_teardown (the rule switched off). The pledges lapse with the rule, as the law pledges do
-# (te_pa_politics_teardown), rather than fall due unwatched while it is off; the ask is C2's and stays, so the rule
-# back on resumes from the firms' searches.
+# Country scope, te_pa_teardown (the rule switched off). Only the mark of a petition for rights under way goes: the
+# petition is a declared move, which goes with the rule (te_pa_actions_teardown). The pledges are kept, as the law
+# pledges are (te_pa_politics_teardown; the owner, 2026-11-29: "let's keep for now"), with the ask each rests on (C2's
+# te_pa_cn_ask and te_pa_cn_ask_host, which the teardown never touched): te_pa_teardown records the month the rule went
+# off and te_pa_rights_resume gives the months back, so no deadline runs while the rule is off. The five years' wait
+# before a firm asks again (te_pa_rights_again) runs on, as the law's own wait does.
 te_pa_rights_teardown = {
 	te_pa_drop = { VAR = te_pa_rights_marked }
+}
+
+# Country scope, te_pa_resume (the rule on again after a teardown; scope:te_pa_home saved, te_pa_off_gap the months it
+# was off), under the politics line and before te_pa_rights_monthly reads a pledge. Every firm's pledge of rights,
+# kept across the rule-off, gets those months back, so its months left are what they were when the rule went off: its
+# deadline (te_pa_rp_until) is the one pledge variable that holds a month index. Its state, its host and its reminder
+# (te_pa_rp_state, _host, _reminded) stay as they are. A state that changed hands while the rule was off lapses the
+# pledge at the first month back, as it would have then.
+te_pa_rights_resume = {
 	every_company = {
 		limit = { has_variable = te_pa_rp_state }
-		te_pa_rp_drop = yes
+		te_pa_month_shift = { VAR = te_pa_rp_until }
 	}
 }
 

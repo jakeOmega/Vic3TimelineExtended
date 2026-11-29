@@ -270,7 +270,9 @@ firms' `te_pa_goal`, `te_pa_funds`, `te_pa_cartel`, `te_pa_found`,
    petition's record (`te_pa_pt_firm` and the rest of `te_pa_pt_*`) is gone, and no firm holds an ask
    (`te_pa_move_ask`). A firm the government pledged to keeps its pledge (`te_pa_pl_kind`, `te_pa_pl_until`) and its
    backing at the next election (`te_pa_pl_back`), and the country holds `te_pa_off_month`, the month the rule went
-   off. A tariff a pledge set stays at its level. No "<company> Laboratory" is on any
+   off. A firm the government pledged investment rights keeps that pledge too (`te_pa_rp_state`, `te_pa_rp_until`)
+   and the ask it rests on (`te_pa_cn_ask`); a petition for rights awaiting its answer is gone with the other
+   declared moves, and the country's `te_pa_rights_marked` with it. A tariff a pledge set stays at its level. No "<company> Laboratory" is on any
    country. No "<company> Company Town" of either kind and no "Strikebreakers" is on any state, and no interest group
    holds "Troops Sent Against Strikers", "Strike Put Down" or "Blood at a Favored Firm’s Gates". No "<company> Relief
    Line" is on any country, so the Budget breakdown's Energy and Industry Programs row loses it, and no "<company>
@@ -303,8 +305,10 @@ firms' `te_pa_goal`, `te_pa_funds`, `te_pa_cartel`, `te_pa_found`,
    A pledge resumes where it stood (2026-11-29): at the first month back `te_pa_off_month` is gone, each pledge's
    `te_pa_pl_until` (and `te_pa_pl_set_month`, `te_pa_pl_speed_month`, `te_pa_pl_back_until` where held) is later by
    the months the rule was off, so its months left on the row are what they were at the switch, and none is broken
-   that month for a deadline that passed while the rule was off. A firm may petition again once the twelve months
-   have passed.
+   that month for a deadline that passed while the rule was off. A pledge of investment rights the same way: its
+   `te_pa_rp_until` is later by the months off, and it is kept at the first month back if a legal basis stands
+   in its host by then, or lapses if the state changed hands. A firm refused rights waits its five years as
+   though the rule had stayed on. A firm may petition again once the twelve months have passed.
    A relief line comes back at the next quarter if its five years are not out (they kept running while the rule was
    off, and the months off credit the firm nothing), its lift at the next state pulse after that; a firm still
    seeking Survival begins retrenching again at its next turn. The concessions' and trading posts' modifiers are back at

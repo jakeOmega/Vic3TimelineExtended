@@ -19,7 +19,11 @@ What is pinned here:
   for te_pa_rp_treaty_years, line 165 and the self-check rights_treaty in the same block; never a player's;
 - an AI government's lean (rank, bloc, relations, the executive's group) and its reasons 17-20, each with its line;
 - the lines 162-165 in the custom loc and the probe's PA_LEDGER; the host told of the petition (§ 12.2 rule 3, a
-  move abroad's mark, kind 8 of te_pa_fm_kind); the teardown and the firm's clear take the pledge.
+  move abroad's mark, kind 8 of te_pa_fm_kind); the firm's clear takes the pledge;
+- the rule off keeps the pledge and the ask it rests on (the owner, 2026-11-29: "let's keep for now"), as a law
+  pledge is kept: the teardown drops neither, and the first pulse back (te_pa_rights_resume, from te_pa_resume)
+  gives the pledge's month stamps the months the rule was off, before te_pa_rights_monthly reads a pledge; a
+  petition awaiting its answer goes with the rule, and the five years' wait runs on.
 
 Run: .venv/bin/python -m pytest test_private_actors_rights.py -q
 """
@@ -479,20 +483,98 @@ class EventTest(unittest.TestCase):
             self.assertIn(f"te_pa.160.{suffix}", self.loc)
 
 
+# What the rule off keeps of a rights pledge (the owner, 2026-11-29: "let's keep for now"): the pledge's four variables
+# and the ask it rests on (C2's), and the months stamped among them, which the first pulse back shifts.
+RIGHTS_KEPT = set(PLEDGE) | {"te_pa_cn_ask", "te_pa_cn_ask_host"}
+RIGHTS_MONTHS = {"te_pa_rp_until"}
+
+
 class TeardownTest(unittest.TestCase):
-    def test_the_rule_off_and_the_clear_take_the_pledge(self):
+    def test_the_clear_takes_the_pledge(self):
         core = text(CORE_EFFECTS)
         self.assertIn("te_pa_rights_teardown = yes", block(core, "te_pa_teardown"))
         self.assertIn("te_pa_rights_clear = yes", block(core, "te_pa_clear_firm"))
         effects = text(RIGHTS_EFFECTS)
-        teardown = block(effects, "te_pa_rights_teardown")
-        self.assertIn("te_pa_rp_drop = yes", teardown)
-        self.assertIn("te_pa_drop = { VAR = te_pa_rights_marked }", teardown)
-        # the ask is C2's and stays with the rule off
-        self.assertNotIn("te_pa_cn_ask", teardown)
         clear = block(effects, "te_pa_rights_clear")
         self.assertIn("te_pa_rp_drop = yes", clear)
         self.assertIn("te_pa_drop = { VAR = te_pa_rights_again }", clear)
+
+
+class RightsKeptTest(unittest.TestCase):
+    """The rule off keeps a rights pledge as it keeps a law pledge (PledgeKeptTest in test_private_actors_petition.py):
+    the teardown takes the petition's mark and nothing of the pledge or its ask; the first pulse back shifts each
+    month-stamped pledge variable by the months off, before the month reads a pledge; the wait runs on."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.effects = te_pa("common/scripted_effects")
+
+    def reach(self, start: str) -> set:
+        seen, todo = set(), [start]
+        while todo:
+            name = todo.pop()
+            if name in seen or name not in self.effects:
+                continue
+            seen.add(name)
+            todo.extend(k for k, _op, _v in walk(self.effects[name][1]) if k in self.effects)
+        return seen
+
+    def test_the_teardown_keeps_the_pledge_and_its_ask(self):
+        reached = self.reach("te_pa_teardown")
+        self.assertIn("te_pa_rights_teardown", reached)
+        self.assertNotIn("te_pa_rp_drop", reached)
+        self.assertNotIn("te_pa_rights_done", reached)
+        gone = set()
+        for name in reached:
+            gone |= {v for k, _op, v in walk(self.effects[name][1]) if k in ("VAR", "remove_variable")}
+        self.assertFalse(gone & RIGHTS_KEPT, "kept: the pledge's four variables and the ask")
+        # the five years' wait runs on, as the law's own wait does
+        self.assertNotIn("te_pa_rights_again", gone)
+        teardown = block(text(RIGHTS_EFFECTS), "te_pa_rights_teardown")
+        # the petition's mark goes: a petition awaiting its answer is a declared move, which goes with the rule
+        self.assertIn("te_pa_drop = { VAR = te_pa_rights_marked }", teardown)
+        self.assertNotIn("every_company", teardown)
+        self.assertIn("te_pa_move_clear", self.reach("te_pa_actions_teardown"))
+
+    def test_the_resume_shifts_every_month_stamp_and_nothing_else(self):
+        # what script stamps with a month index: te_history_month_index itself, or a value that adds to it
+        values = te_pa("common/script_values")
+        from_month = {name for name, (_op, body) in values.items()
+                      if any(k in ("value", "add") and v == "te_history_month_index" for k, _o, v in items(body))}
+        self.assertIn("te_pa_rp_until_value", from_month)
+        stamped = set()
+        for _name, (_op, body) in self.effects.items():
+            for k, _op2, v in walk(body):
+                if k == "set_variable" and isinstance(v, (dict, list)):
+                    sv = {kk: vv for kk, _o, vv in items(v)}
+                    if str(sv.get("name", "")).startswith("te_pa_rp_") and (
+                            sv.get("value") == "te_history_month_index" or sv.get("value") in from_month):
+                        stamped.add(sv["name"])
+        self.assertEqual(stamped, RIGHTS_MONTHS)
+        resume = self.effects["te_pa_rights_resume"][1]
+        shifted = {dict((kk, vv) for kk, _o, vv in items(v))["VAR"] for k, _op, v in walk(resume)
+                   if k == "te_pa_month_shift"}
+        self.assertEqual(shifted, RIGHTS_MONTHS)
+        self.assertLessEqual(RIGHTS_MONTHS, RIGHTS_KEPT)
+        body = block(text(RIGHTS_EFFECTS), "te_pa_rights_resume")
+        self.assertNotIn("set_variable", body)
+        self.assertNotIn("te_pa_drop", body)
+        self.assertIn("limit = { has_variable = te_pa_rp_state }", body)
+
+    def test_the_resume_runs_under_the_politics_line_before_the_month(self):
+        resume = block(text(CORE_EFFECTS), "te_pa_resume")
+        self.assertLess(resume.index("save_scope_as = te_pa_home"), resume.index("te_pa_rights_resume = yes"))
+        self.assertLess(resume.index("te_pa_politics_resume = yes"), resume.index("te_pa_rights_resume = yes"))
+        callers = {name for name, (_op, body) in self.effects.items()
+                   if any(k == "te_pa_rights_resume" for k, _o, _v in walk(body))}
+        self.assertEqual(callers, {"te_pa_resume"})
+        monthly = block(text(CORE_EFFECTS), "te_pa_monthly")
+        on = monthly[monthly.index("else_if"):]
+        self.assertLess(on.index("te_pa_resume = yes"), on.index("te_pa_rights_monthly = yes"))
+        # the pledge is read only by the month, which comes after the resume
+        readers = {name for name, (_op, body) in self.effects.items()
+                   if any(k == "te_pa_rights_pledge_monthly" for k, _o, _v in walk(body))}
+        self.assertEqual(readers, {"te_pa_rights_monthly"})
 
 
 class SelfCheckTest(unittest.TestCase):
