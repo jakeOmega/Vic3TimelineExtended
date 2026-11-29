@@ -1228,7 +1228,7 @@ nothing and costs the host nothing. At full strength a concession also:
   give you an interest there, and with it a tier's plays and claims, that you
   never sought.
 
-If its basis ends, as when your subject breaks free or the treaty is cancelled,
+If its basis ends, as when your subject breaks free or the treaty is canceled,
 both ledgers say so and you are told. The concession then shows No Basis: it
 is owed no privilege, draws nothing, pays no upkeep, buys no strength, loses 5
 a year and has 30 more Trouble, until a basis stands again. A firm whose best
