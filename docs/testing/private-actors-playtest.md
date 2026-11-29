@@ -24,7 +24,9 @@ self-check; the lift at the seat rests on Task 6's `state_throughput_reach`). Ta
 concession, rivalry, Trouble, bribes and hired force, the host's Expel, the Abroad section and the Map Room's
 Concessions map (items 117 to 134, and the `state_holds_company` and `involvement_added` self-checks; the concession's
 throughput rests on `state_throughput_reach` too). The fixes after review A (the chassis, the trust, the frame and the
-state's actions) add items 150 to 160.
+state's actions) add items 150 to 160. The second pass's window track adds the petition box and the one-line row
+(items 161 to 165, and the `petition_answered_early` self-check), the Private Actors window (items 166 to 175) and
+the state card (items 176 to 183, and the `state_card_list` self-check).
 
 ## Self-checks
 
@@ -743,6 +745,9 @@ python3 scripts/analysis/ai_probe_report.py report <run folder>/fixture_debug.lo
     state's `te_pa_st_gen_ver` to 1 where a foundation, a company town or a concession stands: at its next pulse the
     modifiers come off and go straight back under the same firm's name (read the state's modifiers before and after).
 
+<!-- Numbering: items 161 to 183 below are the window track's (branch pa-window); the rules track (pa-rules) numbers
+     its own second-pass items 161 to 172 too. Both merge into this file: renumber one set then, not before. -->
+
 ### The petition box and the roster's row (the second pass, Task W1)
 
 161. **The box shows and goes.** With a firm's petition under way, the tab shows the petition box straight under the
@@ -765,3 +770,78 @@ python3 scripts/analysis/ai_probe_report.py report <run folder>/fixture_debug.lo
     goal, the keyword and the reading behind it ("Input Prices: Iron costs 34% more than its base price."). A firm with
     no goal reads "No Pressing Aim" and no keyword. The arrow sets `te_pa_actor_focus` and `te_popup` (the window
     itself is Task W2's).
+
+### The Private Actors window (the second pass, Task W2)
+
+166. **Opening it.** A roster row's arrow opens the Private Actors window on that firm: the country's firms at the
+    left (icon, name, the petition mark beside the one petitioning), the firm shown greyed there, its page at the
+    right. Click another firm: its page replaces the first. Close with the X, with Escape and with a click outside.
+    The arrow on a state card's line of our own firm opens it the same way (item 181). With no firm named (the
+    console: clear `te_pa_actor_focus`) one line asks for one; with the rule off one line says so.
+167. **The page's head.** The company's icon with vanilla's company tooltip, the name, the posture with Favor,
+    Tolerate and Restrain (the one in force grayed; a click changes it, the posture's line and the ledger follow at
+    once), the executive, the seat (the headquarters' line waits for the rules track), the goal and its keyword.
+168. **The petition box on the firm's page.** While a firm's petition runs, its page shows the tab's box under the
+    head; no other firm's page does. Hover each part: the heading, the months, the ask, "Left unanswered", each button
+    (what it does now; the reason when grayed). Answer from the page: the box goes from the page and the tab at once,
+    both petition marks and both alerts go, and the ledger's line follows, as from the tab (item 162).
+169. **The left column at 0.** On this branch alone, Currencies' year (income, spending, Connections and Standing),
+    Market Power's parts and Boldness's terms read "Not read yet" with their bars at 0, and nothing is drawn out of
+    place; Boldness's total shows, with the ladder's three lines on its bar, each line's hover its step. Once the rules
+    branch is in, each fills at the firm's next turn or quarter, Reach's largest part marked. The goals: eight bars,
+    the held one ticked, its pressure and weight on each hover; the position under them (the law, Grievance, campaign
+    money, a pledge, a retrenchment) as the old detail had it.
+170. **Holdings and Show All.** A firm with four holdings or more shows three cards and Show All; Show All lists the
+    rest and turns to Show Fewer, and stays open on the next firm's page. The order: bring suit against one firm's
+    cartel (or, with the console, give a concession Trouble 50 or more), and that card goes first, its status word at
+    the right saying why; the order's hover (the heading's count, the status word) gives the rule; ties go by
+    strength, then the chips' order. A firm with no holding reads "None"; a secret cartel draws no card.
+171. **The state's actions on the cards.** Each button sits on the card of the holding it acts on (Bring Suit, Levy
+    on Rents or Lift the Levy, Grant a Charter on the cartel's; Close the Press on the press's; Break the Town on the
+    company town's; Enforce the Order on the concessions'), and Inquiry, Audit the Regulator, Send Troops,
+    Arbitrate and End the Relief Line after the cards. Each grayed one says why; each click does what the old
+    detail's did, and the card shows it at once.
+172. **Property.** Open Property (it starts collapsed): the headquarters' assets, a line a building with its icon,
+    its name and state and the levels owned, vanilla's hover on each, the same buildings and levels as vanilla's
+    company panel. With Charters of Commerce each regional headquarters follows under its own heading; without the
+    DLC only the headquarters shows, and nothing logs. A company whose headquarters is not built yet reads one line.
+173. **Recent.** The firm's own lines of the ledger's last 20, newest first, each with the tab's hover; a line still
+    "Author unknown" is not among them; a firm with none reads "None".
+174. **The company icon's click.** On the page's head a click closes the window and opens vanilla's company panel
+    on the firm; on the roster row and in the petition box a click opens the company panel.
+175. **A first-open hitch.** On a late save with 20 firms or more, open the window and switch firms quickly: note
+    any hitch on the first open and on each switch (only the shown firm's page is built). With it open at speed 5,
+    the frame rate should drop no more than with the tab open.
+
+### The state card (the second pass, Task W3)
+
+176. **Showing and hiding.** A state holding one of our firms' works, headquarters, foundation, company town or
+    laboratory, a trading post or a foreign firm's concession shows a Private Actors card at the foot of its
+    Overview, under the tourism card; a state with none shows no card and no gap. The lines come at the country's
+    first quarter on this build, and after Expel, Inquire and Break the Town at once (item 179).
+177. **Each figure against the state's breakdown.** For each kind, hover the state's own figure and compare the
+    modifier's line with the card's: a foundation's education access and mortality, a mild town's radicals from
+    changes in standard of living and its migration pull, a harsh town's throughput, a concession's throughput
+    (whoever owns the buildings), a trading post's colony growth, and the relief works at the works while a relief
+    line runs. Each matches to the rounding. The laboratory's throughput matches the country's modifier, and its note
+    says so.
+178. **A quiet concession.** A foreign firm that keeps its concession in our state quietly (item 142) reads "A
+    Foreign Firm", with the concession's chip, no flag and no arrow, and its hover names no firm.
+179. **Inquire, Expel and Break the Town update the card at once.** On a foreign firm's concession in our state, the
+    card's Inquire and Expel do what the Abroad row's do, with the same hovers; after either, the line shows the
+    inquiry or the declared expulsion at once. Break the Town on a harsh company town (the firm's page): its line
+    leaves the state's card at once.
+180. **No buttons for others.** An observer sees the card with no buttons and no arrows. Another country's state
+    (open it from the map) shows its card, a foreign concession there without Inquire and Expel, and its firms'
+    lines without the arrow.
+181. **The arrow.** On our own firm's first line in a state, the arrow opens the Private Actors window on that firm
+    (item 166); closing it leaves the state view as it was.
+182. **The rule off.** Switch the rule off: every card goes at once (its gate), and the lines with the teardown.
+    Switched back on, the cards return at each country's next quarter.
+183. **Two GUI forms no mod panel had used.** (a) `GetVariableSystem.Set` with a value read at the click
+    (`'te_pa_actor_focus', Company.GetNameNoFormatting`): from the row, the window's list and the state card the
+    window opens on the firm clicked, never an empty or stale name. (b) `.IsSet` on a variable in the GUI
+    (`Country.MakeScope.Var('te_pa_move_firm').IsSet`): the petition box, its panel and both marks show while a
+    petition runs and hide when it ends, answered early or at its event, and with no petition the tab has no gap and
+    `error.log` no GUI line for them. If (a) fails: a key a firm, `Concatenate( 'te_pa_actor_', … )`, as the old
+    detail's `te_pa_firm_open_<name>` was. If (b) fails: gate on the guarded `te_pa_v_move_months` above 0.
