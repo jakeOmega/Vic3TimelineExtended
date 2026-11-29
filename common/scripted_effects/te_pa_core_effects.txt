@@ -32,7 +32,11 @@
 # ---------------------------------------------------------------------------
 
 # Country scope. Rule off: the teardown, once (te_pa_q_in marks a country the system has run in, and the teardown
-# removes it). Rule on: records, turns, the quarter.
+# removes it). Rule on: records, turns, the quarter, in a country that holds a state. One that has lost every state
+# while a war it is in runs on stays in the game with no market and no capital, or a capital that is the state it
+# lost (docs/vanilla/vanilla_known_bugs.md; scripting_best_practices.md § "Guard Scope References in Triggers"):
+# nothing here runs for it, so its firms take no turn and no quarter step, and the counters (the turns', the
+# quarter's, a move's) wait where they are until it holds a state again. test_private_actors.py pins the guard.
 te_pa_monthly = {
 	if = {
 		limit = { te_pa_on = no }
@@ -41,7 +45,11 @@ te_pa_monthly = {
 			te_pa_teardown = yes
 		}
 	}
-	else = {
+	else_if = {
+		limit = {
+			is_country_alive = yes
+			exists = market
+		}
 		save_scope_as = te_pa_home
 		# The rule is on again: the next teardown walks the foundations' states afresh (te_pa_trust_teardown).
 		if = {

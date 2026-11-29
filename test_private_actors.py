@@ -233,6 +233,25 @@ class RuleTest(unittest.TestCase):
         inner = dict(items(first["if"]))
         self.assertEqual([k for k in inner if k != "limit"], ["te_pa_teardown"])
 
+    def test_a_country_with_no_state_takes_no_step(self):
+        # The 2026-11-29 run: a country that lost every state while its war ran on stays in the game with no market
+        # and no capital (docs/vanilla/vanilla_known_bugs.md). The rule-on branch asks for a state and a market
+        # first, and the turn and the quarter are called from nowhere else, so its firms take neither.
+        monthly = list(items(parse(CORE)["te_pa_monthly"][1]))
+        self.assertEqual([k for k, _ in monthly], ["if", "else_if"])
+        branch = list(items(monthly[1][1]))
+        self.assertEqual(branch[0][0], "limit")
+        self.assertEqual(list(items(branch[0][1])), [("is_country_alive", "yes"), ("exists", "market")])
+        text = block(CORE, "te_pa_monthly")
+        guarded = text[text.index("else_if = {"):]
+        for call in ("te_pa_turn = yes", "te_pa_quarter = yes"):
+            self.assertIn(call, guarded)
+            callers = [(path.name, n) for path in sorted((ROOT / "common").rglob("*.txt")) + sorted(
+                (ROOT / "events").rglob("*.txt"))
+                for n, line in enumerate(path.read_text(encoding="utf-8-sig").splitlines(), 1)
+                if line.strip() == call]
+            self.assertEqual(len(callers), 1, (call, callers))
+
 
 class RowsTest(unittest.TestCase):
     @classmethod
