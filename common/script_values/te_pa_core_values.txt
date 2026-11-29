@@ -722,8 +722,24 @@ te_pa_tab_top_points = {
 	multiply = 100
 }
 te_pa_tab_goal_n = { value = 0 if = { limit = { has_variable = te_pa_ov_goal_n } value = var:te_pa_ov_goal_n } }
-# 1 while the firm with the most Market Power is stored, so the overview's box reads its name only then.
-te_pa_tab_has_top = { value = 0 if = { limit = { has_variable = te_pa_ov_top } value = 1 } }
+# 1 while the firm with the most Market Power is stored with a figure that prints above 0, so the overview's box
+# reads its name only then and "None" otherwise. A save from before the box read Market Power holds te_pa_ov_top (the
+# old ranking's firm) and no te_pa_ov_top_power until the first monthly pulse on this build refreshes both
+# (te_pa_ov_refresh): the second in-game look (2026-11-29) read "Highest: 0" over a firm's name.
+te_pa_tab_has_top = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_pa_ov_top
+			has_variable = te_pa_ov_top_power
+			var:te_pa_ov_top_power >= te_pa_shown_min
+		}
+		value = 1
+	}
+}
+# The least a figure from 0 to 1 must be for the panels to print it above 0 as a whole percent (|%0) or a point of
+# 100 (×100, |0). Whether those formats round or cut is unread; 0.01 prints 1 either way.
+te_pa_shown_min = 0.01
 # The firms neither prospering nor failing.
 te_pa_tab_steady = {
 	value = te_pa_tab_firms

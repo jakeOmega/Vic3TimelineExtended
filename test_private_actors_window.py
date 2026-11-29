@@ -10,6 +10,9 @@ What is pinned here:
 - every goal has its game concept (2026-11-29), its name spliced from the goal's own, its _desc short enough for a
   hover and linking the keywords of its own reasons, and every place that labels a goal (the row, the page's header
   and goal bars, the overview's Common Goal box) prints the link;
+- the second in-game look's two leftovers: Reach's largest part is marked only while Reach prints above 0%, and the
+  overview's Market Power box names a firm only while its stored figure prints above 0 (te_pa_tab_has_top), with the
+  overview stored at the end of the pulse that runs the version check;
 - the petition box reads the country's move live (te_pa_move_firm and the frame's other variables, the firm's posture
   through the company), never a row's copy, shows only while a move is under way, and its three buttons are the
   scripted GUIs that answer now, under the own-country guard, each with its reasons and its effect on hover;
@@ -63,6 +66,8 @@ SHAPES = ("grant", "stand", "refuse")
 # The eight goals in code order (te_pa_goal 1-8), each a game concept concept_te_pa_goal_<g> (the owner, 2026-11-29:
 # "could (should?) the goals also be concepts?").
 GOALS = ("inputs", "market", "abroad", "law", "dominance", "labor", "tech", "survival")
+CORE_EFFECTS = os.path.join(REPO, "common", "scripted_effects", "te_pa_core_effects.txt")
+CORE_VALUES = os.path.join(REPO, "common", "script_values", "te_pa_core_values.txt")
 
 
 def _no_comments(text):
@@ -1049,6 +1054,45 @@ class WindowWidthTest(unittest.TestCase):
         self.assertEqual(26 + 6 + 348 + 6 + 94, 480)
         prop = _type_body(self.gui, "te_pa_page_property")
         self.assertIn("size = { 480 38 }", prop)
+
+
+class SecondLookTest(unittest.TestCase):
+    """The second in-game look's two leftovers (2026-11-29): Reach's mark on a part of 0%, and the overview's Market
+    Power box reading "Highest: 0" over a firm's name on a save from before it read Market Power."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.window = _read(WINDOW_VALUES)
+        cls.core = _read(CORE_VALUES)
+        cls.gui = _no_comments(_read(GUI))
+
+    def test_the_shown_floor(self):
+        self.assertRegex(self.core, r"(?m)^te_pa_shown_min = 0\.01$")
+
+    def test_reachs_mark_waits_for_a_reach_above_0(self):
+        for part in ("tariff", "world", "adv"):
+            with self.subTest(part=part):
+                body = _txt_block(self.window, f"te_pa_page_reach_{part}_top")
+                self.assertIn("var:te_pa_r_reach >= te_pa_shown_min", body)
+                self.assertIn(f"var:te_pa_r_reach_{part} > 0", body)
+                self.assertIn(f"ScriptValue('te_pa_page_reach_{part}_top')", self.gui)
+
+    def test_the_market_power_box_names_a_firm_only_with_its_figure(self):
+        body = _txt_block(self.core, "te_pa_tab_has_top")
+        for line in ("has_variable = te_pa_ov_top", "has_variable = te_pa_ov_top_power",
+                     "var:te_pa_ov_top_power >= te_pa_shown_min"):
+            self.assertIn(line, body)
+        # the box's figure and its hover both read it
+        self.assertIn("ScriptValue('te_pa_tab_has_top')", _type_body(self.gui, "te_pa_overview_panel"))
+        self.assertIn("ScriptValue('te_pa_tab_has_top')", _all_loc()["te_pa_ov_top_tt"])
+
+    def test_the_overview_is_stored_after_the_version_check(self):
+        """te_pa_monthly runs the version check first and stores the overview last, after the turns and the quarter,
+        so the pulse that re-reads a save's firms after an update leaves the overview right."""
+        monthly = _no_comments(_txt_block(_read(CORE_EFFECTS), "te_pa_monthly"))
+        at = monthly.index("te_pa_ov_refresh = yes")
+        for earlier in ("te_pa_gen_ver_check = yes", "te_pa_turn = yes", "te_pa_quarter = yes"):
+            self.assertLess(monthly.index(earlier), at, earlier)
 
 
 if __name__ == "__main__":

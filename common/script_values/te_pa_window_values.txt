@@ -529,11 +529,15 @@ te_pa_page_stand_read = {
 	}
 }
 
-# Reach's largest part, marked on the page: 1 while the part named is at least each of the other two.
+# Reach's largest part, marked on the page: 1 while the part named is at least each of the other two, and only while
+# Reach prints above 0% (te_pa_shown_min): the second in-game look (2026-11-29) saw the mark on a World Share of 0%
+# beside a Reach of 0%, both a sliver above 0.
 te_pa_page_reach_tariff_top = {
 	value = 0
 	if = {
 		limit = {
+			has_variable = te_pa_r_reach
+			var:te_pa_r_reach >= te_pa_shown_min
 			has_variable = te_pa_r_reach_tariff
 			var:te_pa_r_reach_tariff > 0
 			var:te_pa_r_reach_tariff >= te_pa_page_reach_world
@@ -546,6 +550,8 @@ te_pa_page_reach_world_top = {
 	value = 0
 	if = {
 		limit = {
+			has_variable = te_pa_r_reach
+			var:te_pa_r_reach >= te_pa_shown_min
 			has_variable = te_pa_r_reach_world
 			var:te_pa_r_reach_world > 0
 			var:te_pa_r_reach_world >= te_pa_page_reach_tariff
@@ -558,6 +564,8 @@ te_pa_page_reach_adv_top = {
 	value = 0
 	if = {
 		limit = {
+			has_variable = te_pa_r_reach
+			var:te_pa_r_reach >= te_pa_shown_min
 			has_variable = te_pa_r_reach_adv
 			var:te_pa_r_reach_adv > 0
 			var:te_pa_r_reach_adv >= te_pa_page_reach_tariff
