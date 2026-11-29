@@ -20,6 +20,8 @@
 #
 #   Despotate                Despot / Despoina                 the three despotates
 #   Sultanate                Sultan / Sultana                  Sultanate of Rum
+#   (these two take Social Monarchy too, under their own government name;
+#   vanilla has no Sultan or Despot type for a Social Monarchy BYZ to fall to)
 #   Basileia                 Basileus / Basilissa, heir Caesar / Caesarissa
 #                            any other Monarchy, except a Catholic or Muslim one
 #                            (vanilla's Emperor for the Latin Empire)
@@ -68,7 +70,7 @@ gov_te_byz_sultanate = {
 
 	possible = {
 		c:BYZ ?= this
-		has_law = law_type:law_monarchy
+		country_has_monarchy_law = yes # Monarchy or Social Monarchy, as the name's coa_monarchy_trigger
 		te_byz_sultanate_of_rum_name = yes
 		te_byz_despot_ruler = no
 		has_gov_regency = no

@@ -146,8 +146,11 @@ REPLACE:USA = {
 
 # Byzantium. An INJECT, not a REPLACE: vanilla's block has one entry, Empire of
 # the Hellenes (priority 1: a monarchy Russia created, tsarpoints_events.7),
-# and it stays. The conditions live in te_byzantium_name_triggers.txt, which
-# the ruler titles (00_te_byzantium_government_types.txt) read too.
+# and it stays. Place outranks it, by design: Russia's Byzantium that loses the
+# City takes a successor state's name where its capital has one, and one that
+# goes independent and takes Rome becomes the Roman Empire. The conditions live
+# in te_byzantium_name_triggers.txt, which the ruler titles
+# (00_te_byzantium_government_types.txt) read too.
 #
 # Priorities, highest first:
 #   4  Roman Empire (adjective "Roman"): a monarchy holding Rome and the City
@@ -183,8 +186,8 @@ INJECT:BYZ = {
 			scope:actor ?= {
 				te_byz_successor_empire_name = yes
 				OR = {
-					capital = { state_region = s:STATE_HUDAVENDIGAR }
-					capital = { state_region = s:STATE_AYDIN }
+					capital ?= { state_region = s:STATE_HUDAVENDIGAR }
+					capital ?= { state_region = s:STATE_AYDIN }
 				}
 			}
 		}
@@ -197,7 +200,7 @@ INJECT:BYZ = {
 		trigger = {
 			scope:actor ?= {
 				te_byz_successor_empire_name = yes
-				capital = { state_region = s:STATE_TRABZON }
+				capital ?= { state_region = s:STATE_TRABZON }
 			}
 		}
 	}
@@ -209,7 +212,7 @@ INJECT:BYZ = {
 		trigger = {
 			scope:actor ?= {
 				te_byz_successor_empire_name = yes
-				capital = { state_region = s:STATE_MACEDONIA }
+				capital ?= { state_region = s:STATE_MACEDONIA }
 			}
 		}
 	}
@@ -221,7 +224,7 @@ INJECT:BYZ = {
 		trigger = {
 			scope:actor ?= {
 				te_byz_successor_despotate_name = yes
-				capital = { state_region = s:STATE_PELOPONNESE }
+				capital ?= { state_region = s:STATE_PELOPONNESE }
 			}
 		}
 	}
@@ -234,8 +237,8 @@ INJECT:BYZ = {
 			scope:actor ?= {
 				te_byz_successor_despotate_name = yes
 				OR = {
-					capital = { state_region = s:STATE_THESSALIA }
-					capital = { state_region = s:STATE_ALBANIA }
+					capital ?= { state_region = s:STATE_THESSALIA }
+					capital ?= { state_region = s:STATE_ALBANIA }
 				}
 			}
 		}
