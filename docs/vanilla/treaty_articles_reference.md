@@ -169,7 +169,7 @@ Rights for one named company (Private Actors second pass, 2026-11-29; the owner:
 |---|---|
 | **Kind** | `directed` |
 | **Required Inputs** | `company`: a firm of the target with a Private Actors record |
-| **Cost** | 100, paid by the target (`maintenance_paid_by = target_country`) |
+| **Cost** | 10 (a first guess), paid by the target (`maintenance_paid_by = target_country`): under investment rights' 25, so three firms' licenses cost more than the general right |
 | **Flags** | `can_be_enforced`, `can_be_renegotiated`, `hostile` |
 | **Usage Limit** | `once_per_side_with_same_inputs`: one article a firm |
 | **Involvement** | 1,000, the source local |
@@ -224,11 +224,12 @@ non_fulfillment = {
 The article leaves the designer. One in force stays: nothing reads it while the rule is off, and the firm's concessions read it again when the rule comes back on (off pauses, on resumes). Its target pays its upkeep meanwhile, and either side may withdraw.
 
 ### AI Design
-The block written before the revival, kept as it was:
-- `article_ai_usage = { request }`; `evaluation_chance` 0.05, +0.1 for a great power, +0.05 under Laissez-Faire or Interventionism.
+A wide gate weighted for the AI, no locks (the owner's rule for diplomacy). Every figure is a first guess.
+- `article_ai_usage = { request }`; `evaluation_chance` (ROOT only) 0.05, +0.1 for a great power, +0.05 under Laissez-Faire or Interventionism.
+- `company_input_filter` (ROOT the source, `scope:other_country` the target, `scope:input` the candidate): the AI names only a firm that seeks or holds a concession in the source (`te_pa_cc_firm_wants_in`: its last search's ask, `te_pa_cn_ask_host`, is the source, or a slot of the source's states holds it), and only where its country cannot already invest there (`te_pa_cc_home_invests`: bases 1–3). Both triggers are in `common/scripted_triggers/te_pa_rights_triggers.txt` and read the temporary scopes `te_pa_home`, `te_pa_cn_bhost` and `te_pa_cn_firm`, as the concession's own basis triggers do.
 - The source's acceptance: −60, −20 with Trade Unions in government, +15 with Industrialists, −30 when domineering or belligerent toward the target.
-- The target's: +15, +15 when domineering toward the source, +10 with Industrialists in government, +10 under Laissez-Faire, −20 when genial or cooperative toward it; −1000 outside Laissez-Faire and Interventionism.
-- No `proposal_weight` or `wargoal_score_multiplier` (a `# REVIEWED … (ai_demand_weight)` tag says why): the AI may ask for it where it already holds a stronger basis, or name a firm that will not open there.
+- The target's: +15; −20 outside Laissez-Faire and Interventionism (`AI_NOT_CAPITALIST_ECONOMY`, a tilt in place of the old lock: private ownership, the legal gate, is in `possible`); +15 when domineering toward the source, +10 with Industrialists in government, +10 under Laissez-Faire, −20 when genial or cooperative toward it. Then −100 where its country can already invest in the source (`AI_CC_INVESTS_ALREADY`); otherwise, once the company is set, +20 when the firm seeks or holds a concession there (`AI_CC_FIRM_WANTS_IN`) and −50 when it does neither (`AI_CC_FIRM_STAYS_OUT`).
+- No `proposal_weight` or `wargoal_score_multiplier` (a `# REVIEWED … (ai_demand_weight)` tag says why): the filter and the score carry the worth test. A war goal pressing it is not weighted.
 
 An AI government that takes up a firm's petition for rights signs investment rights, not this article (`te_pa_rights_ai_treaty`).
 

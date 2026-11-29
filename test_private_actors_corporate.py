@@ -14,6 +14,13 @@ What is pinned here:
   paying, its flags (hostile, enforceable, renegotiable), its usage limit, its freeze, its AI block and its war goal;
 - its text says what it does now, and the pledge of rights (C5's tooltip and event) names it as one way to keep the
   pledge, its name spliced from the article's own key;
+- it costs 10, a first guess under vanilla's 25 for investment rights: a license for one firm costs less than the
+  right for all of a country's investors, and three firms' licenses more;
+- the AI weighs it and locks nothing: the receiving side's old -1000 outside Laissez-Faire and Interventionism is a
+  -20 tilt (private ownership, the legal gate, is in possible), no term is +-1000, and the receiving side scores it
+  down hard where its country can already invest in the granting country (a subject, an investment rights treaty, a
+  bloc: C1's bases 1-3), up where the named firm seeks or holds a concession there and down where it does neither;
+  its company filter has the AI name only such a firm, and only where no stronger basis holds;
 - the docs no longer call it hidden;
 - the self-check cc_names_firm, run from the end of te_pa_rights_monthly (P25): found by the article's type and a
   party alone, it reads the very basis trigger (te_pa_cn_b_cc) for the firm the article names and for a company no
@@ -30,6 +37,7 @@ from test_private_actors_rights import loc_keys
 
 ARTICLE = "common/treaty_articles/104_corporate_concessions.txt"
 RIGHTS_EFFECTS = "common/scripted_effects/te_pa_rights_effects.txt"
+RIGHTS_TRIGGERS = "common/scripted_triggers/te_pa_rights_triggers.txt"
 TRIGGERS = "common/scripted_triggers/te_pa_abroad_triggers.txt"
 RIGHT_CLICK = "gui/right_click_menu.gui"
 PLAYTEST = "docs/testing/private-actors-playtest.md"
@@ -129,7 +137,9 @@ class ArticleTest(unittest.TestCase):
         for gone in ("source_modifier", "target_modifier", "mutual_modifier"):
             self.assertNotIn(gone, keys)
         kept = {k: v for k, _o, v in items(self.article) if not isinstance(v, (dict, list))}
-        self.assertEqual(kept["cost"], "100")
+        # a first guess (the coordinator, 2026-11-29), said so beside it: under investment rights' 25
+        self.assertEqual(kept["cost"], "10")
+        self.assertRegex(self.source, r"cost = 10 *# *First guess")
         self.assertEqual(kept["maintenance_paid_by"], "target_country")
         self.assertEqual(kept["usage_limit"], "once_per_side_with_same_inputs")
         self.assertEqual(kept["kind"], "directed")
@@ -150,6 +160,79 @@ class ArticleTest(unittest.TestCase):
         self.assertGreaterEqual(tag.group(1), "2026-11-29")
         for stale in ("hidden", "WIP", "prestige", "construction efficiency"):
             self.assertNotIn(stale, tag.group(2))
+
+
+class AiTest(unittest.TestCase):
+    """The AI block: a wide gate weighted for the AI (the owner's rule for diplomacy), and no asking where the article
+    buys nothing."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.source = text(ARTICLE)
+        cls.ai = block(cls.source.replace("\tai = {", "ai = {"), "ai")
+        cls.score = block(cls.ai.replace("\t\tinherent_accept_score = {", "inherent_accept_score = {"),
+                          "inherent_accept_score")
+        cls.receiving = cls.score[cls.score.index("\t\telse = {"):]
+        cls.triggers = text(RIGHTS_TRIGGERS)
+        cls.loc = loc_keys()
+
+    def test_no_term_is_a_lock(self):
+        self.assertNotRegex(self.source, r"value = -?1000\b")
+        self.assertNotIn("-1000", self.source)
+
+    def test_outside_a_capitalist_economy_is_a_tilt(self):
+        m = re.search(r"if = \{\s*limit = \{\s*NOR = \{\s*has_law = law_type:law_laissez_faire\s*"
+                      r"has_law = law_type:law_interventionism\s*\}\s*\}\s*add = \{\s*"
+                      r"desc = \"AI_NOT_CAPITALIST_ECONOMY\"\s*value = (-?\d+)\s*\}\s*\}\s*(\S+)", self.receiving)
+        self.assertIsNotNone(m)
+        self.assertEqual(m.group(1), "-20")
+        # the other terms follow it, not an else of it: they apply under every economic law
+        self.assertNotEqual(m.group(2), "else")
+        self.assertIn("from not having a capitalist economy", self.loc["AI_NOT_CAPITALIST_ECONOMY"])
+        # private ownership stays the legal gate, in possible
+        self.assertIn("has_law = law_type:law_command_economy", block(self.source, "corporate_concessions"))
+
+    def test_the_receiving_side_reads_the_bases_on_the_two_parties(self):
+        for line in ("scope:target_country = { save_temporary_scope_as = te_pa_home }",
+                     "scope:source_country = { save_temporary_scope_as = te_pa_cn_bhost }"):
+            self.assertIn(line, self.receiving)
+        invests = block(self.triggers, "te_pa_cc_home_invests")
+        for basis in ("te_pa_cn_b_subject = yes", "te_pa_cn_b_treaty = yes", "te_pa_cn_b_bloc = yes"):
+            self.assertIn(basis, invests)
+        self.assertNotIn("te_pa_cn_b_open", invests)
+
+    def test_no_asking_where_it_buys_nothing(self):
+        m = re.search(r"if = \{\s*limit = \{ te_pa_cc_home_invests = yes \}\s*add = \{\s*desc = \"(\w+)\"\s*"
+                      r"value = (-?\d+)", self.receiving)
+        self.assertIsNotNone(m)
+        self.assertLessEqual(int(m.group(2)), -100)
+        # the firm's terms read the article's company, once it is set, and only where no stronger basis holds
+        rest = self.receiving[m.end():]
+        self.assertRegex(rest, r"^\s*\}\s*\}\s*else_if = \{\s*limit = \{ exists = scope:article\.input_company \}")
+        self.assertIn("scope:article.input_company = { save_temporary_scope_as = te_pa_cn_firm }", rest)
+        firm = re.search(r"if = \{\s*limit = \{ te_pa_cc_firm_wants_in = yes \}\s*add = \{\s*desc = \"(\w+)\"\s*"
+                         r"value = (-?\d+)\s*\}\s*\}\s*else = \{\s*add = \{\s*desc = \"(\w+)\"\s*value = (-?\d+)", rest)
+        self.assertIsNotNone(firm)
+        self.assertGreater(int(firm.group(2)), 0)
+        self.assertLess(int(firm.group(4)), 0)
+        for key in (m.group(1), firm.group(1), firm.group(3)):
+            with self.subTest(key=key):
+                self.assertIn(key, self.loc)
+                self.assertTrue(self.loc[key].startswith("from "))
+        # the firm wants in: its last search's ask is in the granting country, or it holds a concession there
+        wants = block(self.triggers, "te_pa_cc_firm_wants_in")
+        self.assertIn("scope:te_pa_cn_firm = { var:te_pa_cn_ask_host ?= scope:te_pa_cn_bhost }", wants)
+        self.assertIn("scope:te_pa_cn_bhost = { any_scope_state = { te_pa_cn_holds_firm = yes } }", wants)
+
+    def test_the_ai_names_a_firm_that_wants_in(self):
+        filt = block(self.ai.replace("\t\tcompany_input_filter = {", "company_input_filter = {"), "company_input_filter")
+        # root is the source in an input filter, scope:other_country the target, scope:input the candidate firm
+        for line in ("scope:input = { save_temporary_scope_as = te_pa_cn_firm }",
+                     "scope:other_country = { save_temporary_scope_as = te_pa_home }",
+                     "root = { save_temporary_scope_as = te_pa_cn_bhost }",
+                     "NOT = { te_pa_cc_home_invests = yes }", "te_pa_cc_firm_wants_in = yes"):
+            self.assertIn(line, filt)
+        self.assertLess(filt.index("save_temporary_scope_as = te_pa_cn_bhost"), filt.index("te_pa_cc_home_invests"))
 
 
 class TextTest(unittest.TestCase):
@@ -198,6 +281,13 @@ class DocsTest(unittest.TestCase):
         self.assertNotIn("always = no", section)
         for needed in ("te_pa_on", "company_valid_trigger", "te_pa_init", "te_pa_cn_b_cc", "te_pa_cn_host_closed"):
             self.assertIn(needed, section)
+        # the cost is 10 wherever a doc states it
+        self.assertIn("| **Cost** | 10 (a first guess)", section)
+        self.assertNotRegex(section, r"\b100, paid by")
+        cc = treaties[treaties.index("### Corporate Concessions"):treaties.index("### Privatization")]
+        self.assertIn("cost 10", cc)
+        self.assertNotIn("cost 100", cc)
+        self.assertNotIn("-1000", section.replace("−", "-"))
         # the old country-wide designs are gone from the section
         for gone in ("country_company_throughput_bonus_add", "Option D"):
             self.assertNotIn(gone, section)
