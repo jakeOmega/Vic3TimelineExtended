@@ -723,9 +723,12 @@ types te_pa_widget_types
 			}
 		}
 
-		### The goal (te_pa_goal_short_<n>) over its reason's keyword, a
-		### concept link (te_pa_reason_keyword); the hover gives the goal,
-		### the keyword and the reading behind it (te_pa_reason_text).
+		### The goal over its reason's keyword, each a concept link: the
+		### goal's (te_pa_row_goal_short: concept_te_pa_goal_<g> under its
+		### short name, 2026-11-29) and the reason's (te_pa_reason_keyword).
+		### Each word's hover is its concept, as the keyword's has been; the
+		### cell's own, around them, gives the goal, the keyword and the
+		### reading behind it (te_pa_reason_text).
 		widget = {
 			position = { 166 0 }
 			size = { 150 44 }
@@ -1544,7 +1547,8 @@ types te_pa_widget_types
 			tooltip = "te_pa_det_seat_tt"
 			text = "[SelectLocalization( ScriptContainer.HasVariable('te_pa_r_seat'), 'te_pa_det_seat', 'te_pa_det_seat_none' )]"
 		}
-		### Its goal, and the reason's keyword (a game concept) while it has one.
+		### Its goal and the reason's keyword while it has one, each a game
+		### concept's link (te_pa_goal_link, te_pa_reason_keyword).
 		te_pa_line = {
 			tooltip = "te_pa_row_goal_kw_tt"
 			text = "[SelectLocalization( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_goal'), '(CFixedPoint)0' ), 'te_pa_aw_goal', 'te_pa_aw_goal_none' )]"
@@ -2257,7 +2261,8 @@ types te_pa_widget_types
 		}
 	}
 
-	### A goal's row: the held mark 20, 4, its short name 150, 4, its score as a
+	### A goal's row: the held mark 20, 4, its short name 150 (the goal's
+	### concept link, te_pa_goal_link_short_<g>), 4, its score as a
 	### bar 240, 4, the score 58: 480. A score is the pressure (0 to 100) times
 	### the weight (te_pa_weight_min to te_pa_weight_max, 0.5 to 1.5), and
 	### te_pa_goal_held_bonus (15) more for the held goal: the bar's 165. The
@@ -2310,9 +2315,10 @@ types te_pa_widget_types
 	}
 
 	### The eight goals (§ 6.6): each its score as a bar, the held one ticked,
-	### its pressure and weight on its hover. Then the firm's position: the law
-	### being enacted and its stance, its Grievance, its campaign money, a
-	### pledge and a retrenchment while either runs.
+	### its name a concept link, its pressure and weight on its row's hover.
+	### Then the firm's position: the law being enacted and its stance, its
+	### Grievance, its campaign money, a pledge and a retrenchment while either
+	### runs.
 	type te_pa_page_goals = flowcontainer {
 		direction = vertical
 		ignoreinvisible = yes
@@ -2333,7 +2339,7 @@ types te_pa_widget_types
 				visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_goal'), '(CFixedPoint)1' )]"
 			}
 			blockoverride "goal_name" {
-				text = "te_pa_goal_short_1"
+				text = "te_pa_goal_link_short_inputs"
 			}
 			blockoverride "goal_bar" {
 				value = "[FixedPointToFloat( ScriptContainer.GetVariableValue('te_pa_r_s_inputs') )]"
@@ -2348,7 +2354,7 @@ types te_pa_widget_types
 				visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_goal'), '(CFixedPoint)2' )]"
 			}
 			blockoverride "goal_name" {
-				text = "te_pa_goal_short_2"
+				text = "te_pa_goal_link_short_market"
 			}
 			blockoverride "goal_bar" {
 				value = "[FixedPointToFloat( ScriptContainer.GetVariableValue('te_pa_r_s_market') )]"
@@ -2363,7 +2369,7 @@ types te_pa_widget_types
 				visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_goal'), '(CFixedPoint)3' )]"
 			}
 			blockoverride "goal_name" {
-				text = "te_pa_goal_short_3"
+				text = "te_pa_goal_link_short_abroad"
 			}
 			blockoverride "goal_bar" {
 				value = "[FixedPointToFloat( ScriptContainer.GetVariableValue('te_pa_r_s_abroad') )]"
@@ -2378,7 +2384,7 @@ types te_pa_widget_types
 				visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_goal'), '(CFixedPoint)4' )]"
 			}
 			blockoverride "goal_name" {
-				text = "te_pa_goal_short_4"
+				text = "te_pa_goal_link_short_law"
 			}
 			blockoverride "goal_bar" {
 				value = "[FixedPointToFloat( ScriptContainer.GetVariableValue('te_pa_r_s_law') )]"
@@ -2393,7 +2399,7 @@ types te_pa_widget_types
 				visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_goal'), '(CFixedPoint)5' )]"
 			}
 			blockoverride "goal_name" {
-				text = "te_pa_goal_short_5"
+				text = "te_pa_goal_link_short_dominance"
 			}
 			blockoverride "goal_bar" {
 				value = "[FixedPointToFloat( ScriptContainer.GetVariableValue('te_pa_r_s_dominance') )]"
@@ -2408,7 +2414,7 @@ types te_pa_widget_types
 				visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_goal'), '(CFixedPoint)6' )]"
 			}
 			blockoverride "goal_name" {
-				text = "te_pa_goal_short_6"
+				text = "te_pa_goal_link_short_labor"
 			}
 			blockoverride "goal_bar" {
 				value = "[FixedPointToFloat( ScriptContainer.GetVariableValue('te_pa_r_s_labor') )]"
@@ -2423,7 +2429,7 @@ types te_pa_widget_types
 				visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_goal'), '(CFixedPoint)7' )]"
 			}
 			blockoverride "goal_name" {
-				text = "te_pa_goal_short_7"
+				text = "te_pa_goal_link_short_tech"
 			}
 			blockoverride "goal_bar" {
 				value = "[FixedPointToFloat( ScriptContainer.GetVariableValue('te_pa_r_s_tech') )]"
@@ -2438,7 +2444,7 @@ types te_pa_widget_types
 				visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_goal'), '(CFixedPoint)8' )]"
 			}
 			blockoverride "goal_name" {
-				text = "te_pa_goal_short_8"
+				text = "te_pa_goal_link_short_survival"
 			}
 			blockoverride "goal_bar" {
 				value = "[FixedPointToFloat( ScriptContainer.GetVariableValue('te_pa_r_s_survival') )]"

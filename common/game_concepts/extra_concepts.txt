@@ -383,3 +383,17 @@ concept_te_pa_reason_tech_gap = {}
 concept_te_pa_reason_failing = {}
 concept_te_pa_reason_slump = {}
 concept_te_pa_reason_ownership_law = {}
+
+# Private Actors: the eight goals as concepts (the owner, 2026-11-29: "could (should?) the goals also be concepts?";
+# gui_style_guide.md rule 3). Each name is the goal's own (te_pa_goal_<n>, spliced); the roster's row, the firm's page
+# (its header and its goal bars) and the overview's Common Goal box show the link (te_pa_goal_link_<g> and
+# te_pa_goal_link_short_<g>, through te_pa_custom_loc.txt's te_pa_goal_link, te_pa_row_goal_short and
+# te_pa_ov_goal_short). The keys are the goals' own in script, in code order (te_pa_act_<g>, te_pa_p_<g>_value).
+concept_te_pa_goal_inputs = {}
+concept_te_pa_goal_market = {}
+concept_te_pa_goal_abroad = {}
+concept_te_pa_goal_law = {}
+concept_te_pa_goal_dominance = {}
+concept_te_pa_goal_labor = {}
+concept_te_pa_goal_tech = {}
+concept_te_pa_goal_survival = {}

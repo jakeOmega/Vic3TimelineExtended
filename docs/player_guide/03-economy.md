@@ -679,9 +679,10 @@ doing: a failing firm weighs Survival up,
 a prosperous one Dominance. The score is pressure times weight, and the goal a
 firm already holds gets 15 more, so a goal changes only when another clearly
 outscores it. The firm's row on the tab names its goal and, under it, a
-keyword for the reason, such as Input Prices: hover the keyword for what the
-reason means, and the goal for the reading behind it ("Input Prices: Iron costs
-34% more than its base price").
+keyword for the reason, such as Input Prices: hover the goal for what the firm
+wants and what it does about it, the keyword for what the reason means, and the
+cell beside them for the reading behind it ("Input Prices: Iron costs 34% more
+than its base price").
 
 Each firm keeps three currencies. Funds are the firm's own money: each quarter
 it keeps back a tenth a year of its estimated dividends, and your investment

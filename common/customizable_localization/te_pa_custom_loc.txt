@@ -822,42 +822,43 @@ te_pa_row_goal_why = {
 	}
 }
 
-# A row's goal (te_pa_r_goal) by its short name, for the roster's one line (the second pass, Task W1); No Pressing
-# Aim when it holds none.
+# A row's goal (te_pa_r_goal) by its short name, for the roster's one line (the second pass, Task W1), as its game
+# concept's link (concept_te_pa_goal_<g>, te_pa_goal_link_short_<g>: the short name on the concept, 2026-11-29); No
+# Pressing Aim, plain, when it holds none.
 te_pa_row_goal_short = {
 	type = container
 	random_valid = no
 	text = {
 		trigger = { var:te_pa_r_goal ?= 1 }
-		localization_key = te_pa_goal_short_1
+		localization_key = te_pa_goal_link_short_inputs
 	}
 	text = {
 		trigger = { var:te_pa_r_goal ?= 2 }
-		localization_key = te_pa_goal_short_2
+		localization_key = te_pa_goal_link_short_market
 	}
 	text = {
 		trigger = { var:te_pa_r_goal ?= 3 }
-		localization_key = te_pa_goal_short_3
+		localization_key = te_pa_goal_link_short_abroad
 	}
 	text = {
 		trigger = { var:te_pa_r_goal ?= 4 }
-		localization_key = te_pa_goal_short_4
+		localization_key = te_pa_goal_link_short_law
 	}
 	text = {
 		trigger = { var:te_pa_r_goal ?= 5 }
-		localization_key = te_pa_goal_short_5
+		localization_key = te_pa_goal_link_short_dominance
 	}
 	text = {
 		trigger = { var:te_pa_r_goal ?= 6 }
-		localization_key = te_pa_goal_short_6
+		localization_key = te_pa_goal_link_short_labor
 	}
 	text = {
 		trigger = { var:te_pa_r_goal ?= 7 }
-		localization_key = te_pa_goal_short_7
+		localization_key = te_pa_goal_link_short_tech
 	}
 	text = {
 		trigger = { var:te_pa_r_goal ?= 8 }
-		localization_key = te_pa_goal_short_8
+		localization_key = te_pa_goal_link_short_survival
 	}
 	text = {
 		localization_key = te_pa_goal_0
@@ -899,6 +900,49 @@ te_pa_goal_name = {
 	text = {
 		trigger = { var:te_pa_r_goal ?= 8 }
 		localization_key = te_pa_goal_8
+	}
+	text = {
+		localization_key = te_pa_goal_0
+	}
+}
+
+# A row's goal (te_pa_r_goal) by name as its game concept's link (concept_te_pa_goal_<g>, whose name is the goal's
+# te_pa_goal_<n>; 2026-11-29), for the firm's page's header (te_pa_aw_goal); No Pressing Aim, plain, when it holds
+# none. te_pa_goal_name stays for the hovers' headings.
+te_pa_goal_link = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { var:te_pa_r_goal ?= 1 }
+		localization_key = te_pa_goal_link_inputs
+	}
+	text = {
+		trigger = { var:te_pa_r_goal ?= 2 }
+		localization_key = te_pa_goal_link_market
+	}
+	text = {
+		trigger = { var:te_pa_r_goal ?= 3 }
+		localization_key = te_pa_goal_link_abroad
+	}
+	text = {
+		trigger = { var:te_pa_r_goal ?= 4 }
+		localization_key = te_pa_goal_link_law
+	}
+	text = {
+		trigger = { var:te_pa_r_goal ?= 5 }
+		localization_key = te_pa_goal_link_dominance
+	}
+	text = {
+		trigger = { var:te_pa_r_goal ?= 6 }
+		localization_key = te_pa_goal_link_labor
+	}
+	text = {
+		trigger = { var:te_pa_r_goal ?= 7 }
+		localization_key = te_pa_goal_link_tech
+	}
+	text = {
+		trigger = { var:te_pa_r_goal ?= 8 }
+		localization_key = te_pa_goal_link_survival
 	}
 	text = {
 		localization_key = te_pa_goal_0
@@ -1022,41 +1066,42 @@ te_pa_ov_goal_name = {
 	}
 }
 
-# The overview's goal by its short name, for the box (a goal's full name runs past its 154): te_pa_ov_goal.
+# The overview's goal by its short name, for the box (a goal's full name runs past its 154): te_pa_ov_goal. The
+# goal's concept link (te_pa_goal_link_short_<g>, 2026-11-29); No Pressing Aim, plain, for none.
 te_pa_ov_goal_short = {
 	type = country
 	random_valid = no
 	text = {
 		trigger = { var:te_pa_ov_goal ?= 1 }
-		localization_key = te_pa_goal_short_1
+		localization_key = te_pa_goal_link_short_inputs
 	}
 	text = {
 		trigger = { var:te_pa_ov_goal ?= 2 }
-		localization_key = te_pa_goal_short_2
+		localization_key = te_pa_goal_link_short_market
 	}
 	text = {
 		trigger = { var:te_pa_ov_goal ?= 3 }
-		localization_key = te_pa_goal_short_3
+		localization_key = te_pa_goal_link_short_abroad
 	}
 	text = {
 		trigger = { var:te_pa_ov_goal ?= 4 }
-		localization_key = te_pa_goal_short_4
+		localization_key = te_pa_goal_link_short_law
 	}
 	text = {
 		trigger = { var:te_pa_ov_goal ?= 5 }
-		localization_key = te_pa_goal_short_5
+		localization_key = te_pa_goal_link_short_dominance
 	}
 	text = {
 		trigger = { var:te_pa_ov_goal ?= 6 }
-		localization_key = te_pa_goal_short_6
+		localization_key = te_pa_goal_link_short_labor
 	}
 	text = {
 		trigger = { var:te_pa_ov_goal ?= 7 }
-		localization_key = te_pa_goal_short_7
+		localization_key = te_pa_goal_link_short_tech
 	}
 	text = {
 		trigger = { var:te_pa_ov_goal ?= 8 }
-		localization_key = te_pa_goal_short_8
+		localization_key = te_pa_goal_link_short_survival
 	}
 	text = {
 		localization_key = te_pa_goal_0

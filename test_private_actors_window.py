@@ -7,6 +7,12 @@ What is pinned here:
 - every reason code in te_pa_goals_effects.txt's header has its keyword: a game concept with a name of one or two
   words and a _desc, reached through te_pa_reason_keyword (the row's custom loc), the sixteen of § 6.6, each on the
   codes § 6.6 gives it;
+- every goal has its game concept (2026-11-29), its name spliced from the goal's own, its _desc short enough for a
+  hover and linking the keywords of its own reasons, and every place that labels a goal (the row, the page's header
+  and goal bars, the overview's Common Goal box) prints the link;
+- the second in-game look's two leftovers: Reach's largest part is marked only while Reach prints above 0%, and the
+  overview's Market Power box names a firm only while its stored figure prints above 0 (te_pa_tab_has_top), with the
+  overview stored at the end of the pulse that runs the version check;
 - the petition box reads the country's move live (te_pa_move_firm and the frame's other variables, the firm's posture
   through the company), never a row's copy, shows only while a move is under way, and its three buttons are the
   scripted GUIs that answer now, under the own-country guard, each with its reasons and its effect on hover;
@@ -57,6 +63,11 @@ KEYWORDS = {
     "ownership_law": ("Ownership Law", (84,)),
 }
 SHAPES = ("grant", "stand", "refuse")
+# The eight goals in code order (te_pa_goal 1-8), each a game concept concept_te_pa_goal_<g> (the owner, 2026-11-29:
+# "could (should?) the goals also be concepts?").
+GOALS = ("inputs", "market", "abroad", "law", "dominance", "labor", "tech", "survival")
+CORE_EFFECTS = os.path.join(REPO, "common", "scripted_effects", "te_pa_core_effects.txt")
+CORE_VALUES = os.path.join(REPO, "common", "script_values", "te_pa_core_values.txt")
 
 
 def _no_comments(text):
@@ -153,6 +164,88 @@ class KeywordTest(unittest.TestCase):
         self.assertRegex(row, r"visible = \"\[GreaterThan_CFixedPoint\( ScriptContainer\.GetVariableValue\('te_pa_r_goal'\), "
                               r"'\(CFixedPoint\)0' \)\]\"\s*(?:\w+ = [^\n]+\s*)*text = \"\[ScriptContainer\.GetCustom"
                               r"\('te_pa_reason_keyword'\)\]\"")
+
+
+class GoalConceptTest(unittest.TestCase):
+    """The goals as concepts (the owner, 2026-11-29; gui_style_guide.md rule 3: a game term in a label is a concept)."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.loc = _all_loc()
+        cls.concepts = set(re.findall(r"(?m)^(concept_\w+) = \{", _read(CONCEPTS)))
+        cls.gui = _no_comments(_read(GUI))
+
+    def rendered(self, value, depth=0):
+        """What a hover prints: splices and concept links by their names, formatting out."""
+        self.assertLess(depth, 6)
+        value = re.sub(r"\$(\w+)(?:\|[^$]*)?\$", lambda m: self.rendered(self.loc[m.group(1)], depth + 1), value)
+        value = re.sub(r"\[Concept\('\w+',\s*'([^']*)'\)\]", lambda m: m.group(1), value)
+        value = re.sub(r"\[(concept_\w+)\]", lambda m: self.rendered(self.loc[m.group(1)], depth + 1), value)
+        return re.sub(r"#\w+ ", "", value).replace("#!", "")
+
+    def test_every_goal_has_a_concept(self):
+        ours = {c for c in self.concepts if c.startswith("concept_te_pa_goal_")}
+        self.assertEqual(ours, {f"concept_te_pa_goal_{g}" for g in GOALS})
+        keywords = {key: codes for key, (_, codes) in KEYWORDS.items()}
+        for n, g in enumerate(GOALS, 1):
+            concept = f"concept_te_pa_goal_{g}"
+            with self.subTest(goal=g):
+                # the name is the goal's own, written once
+                self.assertEqual(self.loc[concept], f"$te_pa_goal_{n}$")
+                desc = self.loc[f"{concept}_desc"]
+                words = len(self.rendered(desc).split())
+                self.assertGreaterEqual(words, 40, "the rule, enough to plan around (loc_style_guide.md)")
+                self.assertLessEqual(len(self.rendered(desc)), 500, "long_tooltip_audit's limit, names rendered")
+                self.assertNotIn("\u2014", desc)
+                # every concept it links exists, and it links the keyword of each of its own reasons (the codes
+                # whose tens digit is the goal's)
+                for linked in re.findall(r"\[(concept_\w+)\]|\[Concept\('(\w+)'", desc):
+                    name = linked[0] or linked[1]
+                    self.assertIn(name, self.loc, name)
+                for key, codes in keywords.items():
+                    if any(code // 10 == n for code in codes):
+                        self.assertIn(f"[concept_te_pa_reason_{key}]", desc, key)
+
+    def test_the_links(self):
+        for n, g in enumerate(GOALS, 1):
+            with self.subTest(goal=g):
+                self.assertEqual(self.loc[f"te_pa_goal_link_{g}"], f"[concept_te_pa_goal_{g}]")
+                self.assertEqual(self.loc[f"te_pa_goal_link_short_{g}"],
+                                 f"[Concept('concept_te_pa_goal_{g}','$te_pa_goal_short_{n}|q$')]")
+
+    def test_every_label_prints_the_link(self):
+        # the row's goal cell, the page's header and the overview's Common Goal box, through their custom loc
+        for name, var, link in (("te_pa_row_goal_short", "te_pa_r_goal", "te_pa_goal_link_short_"),
+                                ("te_pa_goal_link", "te_pa_r_goal", "te_pa_goal_link_"),
+                                ("te_pa_ov_goal_short", "te_pa_ov_goal", "te_pa_goal_link_short_")):
+            options = custom_options(name)
+            with self.subTest(custom=name):
+                self.assertEqual(options[:8], [(f"var:{var} ?= {n}", f"{link}{g}") for n, g in enumerate(GOALS, 1)])
+                self.assertEqual(options[8:], [("", "te_pa_goal_0")])
+        row = _type_body(self.gui, "te_pa_firm_row")
+        self.assertIn("text = \"[ScriptContainer.GetCustom('te_pa_row_goal_short')]\"", row)
+        self.assertIn("ScriptContainer.GetCustom('te_pa_goal_link')", self.loc["te_pa_aw_goal"])
+        self.assertIn("'te_pa_aw_goal'", _type_body(self.gui, "te_pa_page_header"))
+        self.assertEqual(self.loc["te_pa_ov_goal_word"], "[Country.GetCustom('te_pa_ov_goal_short')]")
+        self.assertIn("'te_pa_ov_goal_word'", _type_body(self.gui, "te_pa_overview_panel"))
+        goals = _type_body(self.gui, "te_pa_page_goals")
+        for g in GOALS:
+            self.assertIn(f'text = "te_pa_goal_link_short_{g}"', goals)
+        # no label prints a goal's plain name any more; the hovers' headings keep it
+        self.assertNotRegex(self.gui, r'text = "te_pa_goal_(?:short_)?[1-8]"')
+        self.assertNotIn("te_pa_goal_name", self.loc["te_pa_aw_goal"])
+        self.assertIn("te_pa_goal_name", self.loc["te_pa_row_goal_kw_tt"])
+
+    def test_a_link_in_a_cell_with_a_hover_is_the_keywords_shape(self):
+        """The goal's link sits in a cell whose own hover gives the reading, as the keyword's does: no hover on the
+        word's textbox, the cell's on the widget around it."""
+        row = _type_body(self.gui, "te_pa_firm_row")
+        at = row.rindex("widget = {", 0, row.index("position = { 166 0 }"))
+        cell = _block_from(row, row.index("{", at))
+        self.assertIn('tooltip = "te_pa_row_goal_kw_tt"', cell)
+        for m in re.finditer(r"textbox = \{", cell):
+            box = _block_from(cell, m.end() - 1)
+            self.assertNotIn("tooltip", box)
 
 
 class PetitionBoxTest(unittest.TestCase):
@@ -908,8 +1001,8 @@ class WindowWidthTest(unittest.TestCase):
         self.assertIn("size = { 240 22 }", goal)
         self.assertIn("maximumsize = { 58 22 }", goal)
         self.assertEqual(20 + 150 + 240 + 58 + 3 * 4, 480)
-        for n in range(1, 9):
-            self.fits(f"te_pa_goal_short_{n}", 150)
+        for g in GOALS:
+            self.fits(f"te_pa_goal_link_short_{g}", 150)     # the goal's concept link, under its short name
         self.fits("te_pa_det_score_head", 180)
         for key in ("te_pa_aw_income", "te_pa_aw_spending"):
             self.fits(key, 236)
@@ -962,6 +1055,45 @@ class WindowWidthTest(unittest.TestCase):
         self.assertEqual(26 + 6 + 348 + 6 + 94, 480)
         prop = _type_body(self.gui, "te_pa_page_property")
         self.assertIn("size = { 480 38 }", prop)
+
+
+class SecondLookTest(unittest.TestCase):
+    """The second in-game look's two leftovers (2026-11-29): Reach's mark on a part of 0%, and the overview's Market
+    Power box reading "Highest: 0" over a firm's name on a save from before it read Market Power."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.window = _read(WINDOW_VALUES)
+        cls.core = _read(CORE_VALUES)
+        cls.gui = _no_comments(_read(GUI))
+
+    def test_the_shown_floor(self):
+        self.assertRegex(self.core, r"(?m)^te_pa_shown_min = 0\.01$")
+
+    def test_reachs_mark_waits_for_a_reach_above_0(self):
+        for part in ("tariff", "world", "adv"):
+            with self.subTest(part=part):
+                body = _txt_block(self.window, f"te_pa_page_reach_{part}_top")
+                self.assertIn("var:te_pa_r_reach >= te_pa_shown_min", body)
+                self.assertIn(f"var:te_pa_r_reach_{part} > 0", body)
+                self.assertIn(f"ScriptValue('te_pa_page_reach_{part}_top')", self.gui)
+
+    def test_the_market_power_box_names_a_firm_only_with_its_figure(self):
+        body = _txt_block(self.core, "te_pa_tab_has_top")
+        for line in ("has_variable = te_pa_ov_top", "has_variable = te_pa_ov_top_power",
+                     "var:te_pa_ov_top_power >= te_pa_shown_min"):
+            self.assertIn(line, body)
+        # the box's figure and its hover both read it
+        self.assertIn("ScriptValue('te_pa_tab_has_top')", _type_body(self.gui, "te_pa_overview_panel"))
+        self.assertIn("ScriptValue('te_pa_tab_has_top')", _all_loc()["te_pa_ov_top_tt"])
+
+    def test_the_overview_is_stored_after_the_version_check(self):
+        """te_pa_monthly runs the version check first and stores the overview last, after the turns and the quarter,
+        so the pulse that re-reads a save's firms after an update leaves the overview right."""
+        monthly = _no_comments(_txt_block(_read(CORE_EFFECTS), "te_pa_monthly"))
+        at = monthly.index("te_pa_ov_refresh = yes")
+        for earlier in ("te_pa_gen_ver_check = yes", "te_pa_turn = yes", "te_pa_quarter = yes"):
+            self.assertLess(monthly.index(earlier), at, earlier)
 
 
 if __name__ == "__main__":

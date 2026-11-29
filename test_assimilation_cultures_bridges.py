@@ -21,7 +21,6 @@ Run: python3 -m pytest test_assimilation_cultures_bridges.py
 """
 
 import itertools
-import re
 import unittest
 
 import test_assimilation_cultures_pass as tp

@@ -977,3 +977,24 @@ country's state. The look found the five fixes items 201 to 205 check (screensho
     abroad", "Most Troubled: <state>, N Trouble", then each row, each with its own Above Ceiling or Unpaid in red. An
     expulsion declared shows its red line on its row either way. The overview's Market Power box (item 18) names
     Kouppas with "Highest: 16" on the 1882 save.
+
+### Second pass: the goals as concepts, and the second look's two leftovers (2026-11-29)
+
+206. **The goals as concepts.** Hover a goal's name in each of its four places: the roster row's goal cell (over its
+    keyword), the firm page's header ("Goal: ... Why: ..."), each of the page's eight goal bars, and the overview's
+    Common Goal box. Each shows the goal's concept: its full name as the heading ("Security of Its Assets Abroad",
+    even where the label reads "Security Abroad") and its three parts, each reason keyword in it a link of its own.
+    The cell or row around the word keeps its own hover: on the row, beside the words, the goal, the keyword and the
+    reading; on a bar, the pressure and weight; on the box, the count. Note what the game does where a link sits
+    inside a widget with a hover of its own (the keyword's case, item 182, also unseen): the word's concept, the
+    widget's hover, or both. If the widget's hover always wins, the goal's name and the keyword lose their concepts
+    there, and the fallback is a plain name with the concept named in the widget's hover. The goal and the keyword
+    now both print in the link color: note whether the row's two lines still read apart.
+207. **Reach's mark at 0.** A firm whose Reach reads 0% (East Roman Plantations Inc. on the 1882 save: Market Power 0,
+    Reach 0%) shows no mark beside any part; a firm whose Reach reads 1% or more marks its largest part.
+208. **The overview's Market Power box on an older save.** Load a save from before the box read Market Power, look
+    before the first month passes: the box reads "Highest: 0" over "None", not over a firm's name. After the first
+    monthly pulse it names the firm with the most Market Power and its figure, and Common Goal counts the goals the
+    firms hold then. The in-game setup that runs every firm's turn by console (`verify_window/pa_window_setup.txt` on
+    D:) does not refresh the overview: end it with `te_pa_ov_refresh = yes`, or the two boxes read the old build's
+    figures until the month passes.
