@@ -88,7 +88,9 @@ name beside it. Window reads only the row names. Holdings `<h>`: `cartel`, `reg`
 | `te_pa_conn_in_y`, `te_pa_conn_out_y`, `te_pa_conn_spent_y`, `te_pa_conn_ev_y` | `te_pa_r_conn_in`, `_conn_out`, `_conn_spent`, `_conn_ev` | Connections over that year: inflow, fading, spent on verbs, won or lost by events (wagers, answers) |
 | `te_pa_stand_anchor_now`, `te_pa_stand_ev_y` | `te_pa_r_stand_anchor`, `te_pa_r_stand_ev` | where Standing is drifting to, and what events moved it that year |
 | `te_pa_bd_<term>` | `te_pa_r_bd_<term>` | each Boldness term in points, signed: `base`, `temper`, `swing`, `griev`, `power`, `funds`, `attach`, `cn`, `reach` (they sum to `te_pa_r_ladder_bold` before its clamp) |
-| `te_pa_seat_hq` | `te_pa_r_seat_hq` | 1 when the seat is the real headquarters' state, 0 on the fallback pick |
+| `te_pa_hq_state` | `te_pa_r_hq_state` | the real headquarters' state (a state scope), unset when none was found |
+| `te_pa_seat_hq` | `te_pa_r_seat_hq` | 1 when the seat (the works' state, the first version's pick) is also the headquarters' state |
+| `te_pa_reach_local` | `te_pa_r_reach_local` | 1 when its main output cannot be traded: Reach is 1 and its three parts are not read |
 
 A concession's four figures live on its state slot (`te_pa_c<N>_ceil`, `_price`, `_upk`, `_st`) and are copied to
 its Abroad row as `te_pa_ab_ceil`, `te_pa_ab_price`, `te_pa_ab_upk`, `te_pa_ab_st`.
