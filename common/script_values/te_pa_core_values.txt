@@ -258,10 +258,15 @@ te_pa_share_value = {
 # laws' big and small firm. The firm's weight in the economy (te_pa_funds_level_share) is another reading.
 # ---------------------------------------------------------------------------
 
-# A first guess (§ 6.2): the trade advantage counts 0 at a relative export advantage of -0.3 or below and in full at 0
-# or above (read in the owner's 1882 game from -0.58, Byzantium's iron, to +0.19, Russia's grain).
-te_pa_reach_adv_lo = -0.3
-te_pa_reach_adv_hi = 0
+# The trade advantage counts 0 at a relative export advantage of te_pa_reach_adv_lo or below and in full at
+# te_pa_reach_adv_hi or above, in proportion between, so par (0) reads a third (te_pa_reach_adv_at_par) and half needs
+# +0.05. The owner's aim, 2026-11-29: "I'm also thinking we may want an offset (50 requires more than par). My
+# thinking is that full should be rare - it implies a lot of market power." The designer's -0.3 to 0 read 26 of the 160
+# firms of the owner's 1926 game full. The largest value read in the owner's 1882 game was +0.19 (Russia's grain), the
+# smallest -0.58 (Byzantium's iron). Provisional first guesses, the coordinator's of 2026-11-29, to be sized against a
+# save once the raw reading is stored (te_pa_export_adv, which pa_save_scan.py reports).
+te_pa_reach_adv_lo = -0.10
+te_pa_reach_adv_hi = 0.20
 # A first guess (§ 6.2): a level of import tariff on its good is a third of the protection part (low a third, high two
 # thirds, maximum all of it), a level the system reads only while the trade policy lets a tariff collect.
 te_pa_reach_tariff_step = 0.3334
@@ -327,6 +332,15 @@ te_pa_reach_world_value = {
 # (te_pa_gen_export_adv, -1 for a good not read), 0 at te_pa_reach_adv_lo and below, 1 at te_pa_reach_adv_hi and above.
 te_pa_reach_adv_value = {
 	value = te_pa_gen_export_adv
+	subtract = te_pa_reach_adv_lo
+	divide = { value = te_pa_reach_adv_hi subtract = te_pa_reach_adv_lo min = 0.01 }
+	min = 0
+	max = 1
+}
+
+# Any scope. What a relative export advantage of exactly par (0) reads on the trade advantage part (the hover's).
+te_pa_reach_adv_at_par = {
+	value = 0
 	subtract = te_pa_reach_adv_lo
 	divide = { value = te_pa_reach_adv_hi subtract = te_pa_reach_adv_lo min = 0.01 }
 	min = 0

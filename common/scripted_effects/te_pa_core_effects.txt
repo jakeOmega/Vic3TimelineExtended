@@ -301,6 +301,7 @@ te_pa_read_power = {
 		set_variable = { name = te_pa_reach_world value = 0 }
 		set_variable = { name = te_pa_reach_adv value = 0 }
 		te_pa_drop = { VAR = te_pa_world_share }
+		te_pa_drop = { VAR = te_pa_export_adv }
 	}
 	else = {
 		set_variable = { name = te_pa_reach_tariff value = te_pa_reach_tariff_value }
@@ -310,6 +311,15 @@ te_pa_read_power = {
 		te_set_sqrt = { IN = var:te_pa_world_share OUT = te_pa_reach_world }
 		set_variable = { name = te_pa_reach_world value = te_pa_reach_world_value }
 		set_variable = { name = te_pa_reach_adv value = te_pa_reach_adv_value }
+		# The raw relative export advantage beside the part, for the hover and the save scan that will size the part's
+		# ends (the coordinator's provisional scale, 2026-11-29); none kept where the generator read none (its -1).
+		if = {
+			limit = { te_pa_gen_export_adv > -1 }
+			set_variable = { name = te_pa_export_adv value = te_pa_gen_export_adv }
+		}
+		else = {
+			te_pa_drop = { VAR = te_pa_export_adv }
+		}
 	}
 	set_variable = { name = te_pa_reach value = te_pa_reach_value }
 	set_variable = { name = te_pa_power value = te_pa_power_value }
@@ -968,6 +978,10 @@ te_pa_row_sync = {
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_reach_tariff TO = te_pa_r_reach_tariff }
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_reach_world TO = te_pa_r_reach_world }
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_reach_adv TO = te_pa_r_reach_adv }
+		# The raw readings behind two of Reach's parts, unset on the row while the firm has none, so a hover can say
+		# "not read yet" (the coordinator's, 2026-11-29: the save scan sizes the trade advantage's ends from them).
+		te_pa_copy_scope = { FIRM = te_pa_sync_firm FROM = te_pa_world_share TO = te_pa_r_world_share }
+		te_pa_copy_scope = { FIRM = te_pa_sync_firm FROM = te_pa_export_adv TO = te_pa_r_export_adv }
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_own_levels TO = te_pa_r_own_levels }
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_mkt_levels TO = te_pa_r_mkt_levels }
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_imp_share TO = te_pa_r_imp_share }
@@ -1132,7 +1146,8 @@ te_pa_bd_write = {
 	set_variable = { name = te_pa_ladder_bold_shown value = te_pa_ladder_bold_shown_value }
 }
 
-# Container scope. A scope from a firm's record (scope:<FIRM>) onto the container, or none while the firm has none.
+# Container scope. A scope from a firm's record (scope:<FIRM>) onto the container, or none while the firm has none;
+# also a figure a hover must tell from 0 while unread (te_pa_r_world_share, te_pa_r_export_adv).
 te_pa_copy_scope = {
 	if = {
 		limit = { scope:$FIRM$ = { has_variable = $FROM$ } }

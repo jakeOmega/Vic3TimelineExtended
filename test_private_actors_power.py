@@ -268,7 +268,7 @@ class PowerTest(unittest.TestCase):
         self.assertIn(("max", "1"), ops, name)
 
     def test_the_named_first_guesses(self):
-        for name, number in (("te_pa_reach_adv_lo", -0.3), ("te_pa_reach_adv_hi", 0),
+        for name, number in (("te_pa_reach_adv_lo", -0.10), ("te_pa_reach_adv_hi", 0.20),
                              ("te_pa_reach_tariff_step", 0.3334), ("te_pa_reach_closed", 1)):
             with self.subTest(name=name):
                 self.assertEqual(float(self.values[name][1]), number)
@@ -347,6 +347,57 @@ class PowerTest(unittest.TestCase):
         sqrt = block(read("common/scripted_effects/te_math_effects.txt"), "te_set_sqrt")
         self.assertIn("set_variable = { name = $OUT$ value = te_sqrt }", sqrt)
         self.assertIn("te_sqrt = {", read("common/script_values/te_math_generated.txt"))
+
+    def test_trade_advantage_reads_full_only_rarely(self):
+        """The owner, 2026-11-29: "I'm also thinking we may want an offset (50 requires more than par). My thinking is
+        that full should be rare - it implies a lot of market power." The coordinator's provisional ends: nothing at
+        -0.10, a third at par, half at +0.05, full at +0.20; sized later against a save from the raw reading."""
+        lo, hi = float(self.values["te_pa_reach_adv_lo"][1]), float(self.values["te_pa_reach_adv_hi"][1])
+        self.assertLess(lo, 0)
+        self.assertGreater(hi, 0, "par must read less than full")
+        self.assertAlmostEqual((0 - lo) / (hi - lo), 1 / 3)
+        self.assertAlmostEqual(lo + (hi - lo) / 2, 0.05)
+        above = self.text[:self.text.index("\nte_pa_reach_adv_lo = ")]
+        self.assertIn("full should be rare", above[-1200:])
+        self.assertIn("Provisional", above[-1200:])
+        par = self.ops("te_pa_reach_adv_at_par")
+        self.assertEqual(par[:2], [("value", "0"), ("subtract", "te_pa_reach_adv_lo")])
+        self.clamped("te_pa_reach_adv_at_par")
+
+    def test_the_raw_readings_are_kept_for_the_hovers_and_the_scan(self):
+        # the trade advantage only where the generator read one (its -1 is none), the world share for a tradeable good;
+        # neither for a local good; the row copies each, unset while the firm has none
+        adv = self.read_power.index("set_variable = { name = te_pa_export_adv value = te_pa_gen_export_adv }")
+        guard = self.read_power.rindex("limit = { te_pa_gen_export_adv > -1 }", 0, adv)
+        self.assertLess(self.read_power.index("name = te_pa_reach_adv value = te_pa_reach_adv_value"), guard)
+        self.assertIn("te_pa_drop = { VAR = te_pa_export_adv }", self.read_power[adv:])
+        at = self.read_power.index("limit = { var:te_pa_reach_local ?= 1 }")
+        local = self.read_power[at:self.read_power.index("else = {", at)]
+        for var in ("te_pa_world_share", "te_pa_export_adv"):
+            self.assertIn(f"te_pa_drop = {{ VAR = {var} }}", local)
+        sync = block(read(CORE_EFFECTS), "te_pa_row_sync")
+        for var in ("te_pa_world_share", "te_pa_export_adv"):
+            self.assertIn(f"te_pa_copy_scope = {{ FIRM = te_pa_sync_firm FROM = {var} TO = te_pa_r_{var[6:]} }}", sync)
+
+    def test_the_two_hovers_print_the_firms_own_reading(self):
+        loc = read("localization/english/te_miscellaneous_l_english.yml")
+
+        def line(key):
+            m = re.search(rf'^ {key}:0 "(.*)"', loc, re.M)
+            self.assertIsNotNone(m, key)
+            return m.group(1)
+
+        adv = line("te_pa_aw_reach_adv_tt")
+        for name in ("te_pa_reach_adv_lo", "te_pa_reach_adv_hi", "te_pa_reach_adv_at_par"):
+            self.assertIn(f"ScriptValue('{name}')", adv)
+        self.assertIn("[SelectLocalization( ScriptContainer.HasVariable('te_pa_r_export_adv'), 'te_pa_aw_reach_adv_now', "
+                      "'te_pa_aw_reach_now_unread' )]", adv)
+        self.assertIn("GetVariableValue('te_pa_r_export_adv')|+%0]", line("te_pa_aw_reach_adv_now"))
+        world = line("te_pa_aw_reach_world_tt")
+        self.assertIn("[SelectLocalization( ScriptContainer.HasVariable('te_pa_r_world_share'), "
+                      "'te_pa_aw_reach_world_now', 'te_pa_aw_reach_now_unread' )]", world)
+        self.assertIn("GetVariableValue('te_pa_r_world_share')|%1]", line("te_pa_aw_reach_world_now"))
+        self.assertEqual(line("te_pa_aw_reach_now_unread"), "Now: not read yet.")
 
     def test_the_reader_falls_back_on_the_share(self):
         ops = self.ops("te_pa_v_power")

@@ -169,7 +169,7 @@ with other factors". Market Power, 0 to 1 and shown as 0 to 100, is read at each
 | **Reach**: its freedom from the world price, the largest of three | | |
 | · Protection | The import tariff on its good, as the system reads it today (`te_pa_v_out_tariff`): none 0, low ⅓, high ⅔, maximum 1; 1 under a closed trade policy; 0 where the policy lets none collect | Tariffs, trade policy |
 | · World share | Its market's production of the good over the world's (`market_goods_production`, summed over `every_market` once a year into a global cache a good), read as its square root (**owner**, 2026-11-29: 1% reads 0.1, a quarter 0.5, all of it 1; it was full at a quarter, mine) | The size of the country's industry |
-| · Trade advantage | Its relative export advantage in the good (`relative_export_advantage`, state goods at the market capital), 0 at −0.3 or below and 1 at 0 or above | Whatever moves the engine's Trade Advantage: trade centers, interests, trade privileges |
+| · Trade advantage | Its relative export advantage in the good (`relative_export_advantage`, state goods at the market capital), 0 at −0.3 or below and 1 at 0 or above; from 2026-11-29 0 at −0.10 and 1 at +0.20, par a third (the coordinator's provisional ends, for the **owner**'s "full should be rare") | Whatever moves the engine's Trade Advantage: trade centers, interests, trade privileges |
 
 **The world share is a square root** (**owner**, 2026-11-29: "I do wonder if the World Share maybe should be
 nonlinear, with 100 at 100% of global supply, and maybe 50 at 25% of supply - so maybe something like sqrt(global
@@ -563,7 +563,7 @@ hand-edited.
 
 ## 11. Calls made by the designer, for the owner to check
 
-1. Market Power's scales: world share full at a quarter of the world's production (the owner made it a square root, 2026-11-29), trade advantage from −0.3 to 0,
+1. Market Power's scales: world share full at a quarter of the world's production (the owner made it a square root, 2026-11-29), trade advantage from −0.3 to 0 (−0.10 to +0.20 from 2026-11-29, provisional, the owner asking that full be rare),
    the tariff's thirds (§ 6.2). The owner approved Hold × Reach and Reach's three parts.
 2. Buying: a reserve of one year's upkeep, at most three points a holding a quarter, the goal's holding first
    (§ 6.3).

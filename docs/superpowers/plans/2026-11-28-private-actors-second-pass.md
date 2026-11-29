@@ -78,6 +78,7 @@ name beside it. Window reads only the row names. Holdings `<h>`: `cartel`, `reg`
 | `te_pa_power` | `te_pa_r_power` | Market Power, 0–1 (§ 6.2) |
 | `te_pa_hold`, `te_pa_reach` | `te_pa_r_hold`, `te_pa_r_reach` | its two factors, 0–1 |
 | `te_pa_reach_tariff`, `te_pa_reach_world`, `te_pa_reach_adv` | `te_pa_r_reach_tariff`, `_world`, `_adv` | Reach's three parts, 0–1; Reach is the largest |
+| `te_pa_world_share`, `te_pa_export_adv` | `te_pa_r_world_share`, `te_pa_r_export_adv` | the raw readings behind two of Reach's parts (added 2026-11-29): its market's share of the world's production of its main output, 0–1 (the part is its square root), and its home's relative export advantage in it, par 0 (unset where the generator read none); unset on the row until the firm's first turn on this build, so the hovers say "not read yet" |
 | `te_pa_own_levels`, `te_pa_mkt_levels`, `te_pa_imp_share` | `te_pa_r_own_levels`, `_mkt_levels`, `_imp_share` | owned levels of its types, the market's levels of them, imports over consumption of its good |
 | `te_pa_<h>_ceil` | `te_pa_r_<h>_ceil` | the holding's ceiling, 0–100 (§ 6.3) |
 | `te_pa_<h>_price` | `te_pa_r_<h>_price` | the next point's price (pounds; Connections for `reg`) |
