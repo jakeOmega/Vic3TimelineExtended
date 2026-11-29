@@ -348,13 +348,15 @@ class StructureTest(unittest.TestCase):
                 tip = self.loc[f"te_pa_aw_goal_{n}_tt"] + self.loc[f"te_pa_aw_goal_{n}_fig"]
                 for kind in ("p", "w", "s", "n"):
                     self.assertIn(f"GetVariableValue('te_pa_r_{kind}_{g}')", tip)
-                # this turn's chance (the owner's randomness of 2026-11-29): its own line, signed and colored as the
-                # page's other signed figures, and nothing while it is 0 or unread (the row's copy is 0 then)
+                # this turn's chance (the owner's randomness of 2026-11-29): its own line under the figures, signed
+                # and colored as the page's other signed figures, and none while it is 0 or unread (the row's copy is
+                # 0 then); the figures line alone in its place, so no loc value starts with a line break (rule 8)
                 self.assertIn(f"SelectLocalization( Not( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue("
-                              f"'te_pa_r_n_{g}'), '(CFixedPoint)0' ) ), 'te_pa_aw_goal_{n}_chance', 'te_pa_empty' )",
-                              self.loc[f"te_pa_aw_goal_{n}_tt"])
+                              f"'te_pa_r_n_{g}'), '(CFixedPoint)0' ) ), 'te_pa_aw_goal_{n}_chance', "
+                              f"'te_pa_aw_goal_{n}_fig' )", self.loc[f"te_pa_aw_goal_{n}_tt"])
                 self.assertEqual(self.loc[f"te_pa_aw_goal_{n}_chance"],
-                                 f"\\nChance this turn: [ScriptContainer.GetVariableValue('te_pa_r_n_{g}')|+1]")
+                                 f"$te_pa_aw_goal_{n}_fig$\\nChance this turn: "
+                                 f"[ScriptContainer.GetVariableValue('te_pa_r_n_{g}')|+1]")
 
     def test_a_rows_hovers_read_the_row_alone(self):
         """A tooltip inside a datamodel item renders with the item's datacontext only (gotcha #24): each hover
