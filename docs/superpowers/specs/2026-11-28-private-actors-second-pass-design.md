@@ -171,6 +171,10 @@ with other factors". Market Power, 0 to 1 and shown as 0 to 100, is read at each
 | · World share | Its market's production of the good over the world's (`market_goods_production`, summed over `every_market` once a year into a global cache a good), full at a quarter of the world's | The size of the country's industry |
 | · Trade advantage | Its relative export advantage in the good (`relative_export_advantage`, state goods at the market capital), 0 at −0.3 or below and 1 at 0 or above | Whatever moves the engine's Trade Advantage: trade centers, interests, trade privileges |
 
+**A good that cannot be traded has no world price to take** (**mine**, found while building): for a firm whose main
+output is local or untradeable (electricity, services, transportation: 34 of 326 company types) Reach is 1, so its
+Power is its Hold. A utility is the natural monopoly the Regulated Utilities law exists for.
+
 Low on all three is the owner's price taker: an open market, a small producer, no edge in trade. A firm behind a
 tariff wall, a world-scale producer, or the holder of the world's best advantage in its good can fix prices.
 
@@ -254,11 +258,14 @@ A holding from the first version that stands above its new ceiling wears down to
 
 ### 6.4 The real headquarters and real property
 
-- **The seat is the headquarters' state.** The engine makes a building type for each company type,
-  `building_` plus the type's key (`building_company_kouppas` for `company_kouppas`; a regional one is
-  `building_regional_company_kouppas`), and script can name it (§ 7). The generator writes the lookup a type; the seat pick of
-  today is the fallback when no such building is found in the owner's states. Self-check `firm_hq` is rewritten to
-  report which path found it.
+- **The real headquarters is read and shown; the seat stays where the firm's works are** (**mine**, changed while
+  building). The engine makes a building type for each company type, `building_` plus the type's key
+  (`building_company_kouppas` for `company_kouppas`; a regional one is `building_regional_company_kouppas`), and
+  script can name it (§ 7), so the firm records its headquarters' state and the window and the state card show it.
+  The seat, where its company town, laboratory, foundation, expansion, labor readings and relief works sit, stays
+  the home state with the most levels of its building types, as in the first version: a headquarters often stands
+  in the capital, away from the mines or mills, and a seat moved there would put a mining firm's company town and
+  its expansion in a state with no mine. Where the two are one state the page says so once.
 - **Owned levels by type** come from the headquarters: `num_building_assets_of_type` in the building's scope. The
   generator writes Hold's numerator from them. An invalid building type name is a logged script error, so a
   generated name the game does not know is seen in `error.log`.
