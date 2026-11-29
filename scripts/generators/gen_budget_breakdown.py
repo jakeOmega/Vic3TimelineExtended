@@ -91,6 +91,9 @@ SOURCES = {
             # A firm's relief line, paid by the treasury to the company (Private
             # Actors, private_actors.md § Relief), named "<company> Relief Line".
             *_private_actors_relief_lines(),
+            # What a host pays the foreign firms' concessions in its states
+            # (Private Actors, the Concessions track's C3), one line for all.
+            "te_pa_cn_host_privileges",
         )),
     },
     "income": {

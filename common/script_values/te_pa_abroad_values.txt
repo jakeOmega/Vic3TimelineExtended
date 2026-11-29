@@ -3,6 +3,19 @@
 # te_pa_abroad_triggers.txt's. A concession lives on the state it sits in, in one of two slots (te_pa_c<N>_*); its
 # quarter loads a slot into the state's work variables (te_pa_cn_w_*) and saves it back, so one set of values serves
 # both slots (a script value takes no argument). State scope reads the work variables; company scope the firm.
+#
+# Privilege (second pass § 6.5, "What it yields"; the Concessions track's C3, sized on the owner's word of 2026-11-29,
+# "Agreed - size against upkeep"): each quarter a concession's host pays, and its firm receives, the concession's own
+# upkeep that quarter at its strength times a multiple by what stands behind it. The working, in 1836 pounds (times
+# the world factor, as upkeep is), beside te_pa_strength_values.txt's medians (a median firm's income 707 a year):
+#   upkeep a quarter (te_pa_cn_upkeep_gross_value, 20 x (1 + s/25)):      at 25: 40   at 50: 60   at 100: 100
+#   privilege, no real property behind it (x 0.75: a licence alone):           30          45           75
+#   privilege, four or more owned levels behind it (x 1.5):                    60          90          150
+#   a trading post's frontier trade (x 0.5, new money):                        20          30           50
+#   So a concession at 50 with four levels earns its firm 30 a quarter over its upkeep (120 a year, a sixth of the
+#   median income), one with none costs it 15, and a trading post 30; the host pays 45 to 90 a quarter for one at 50,
+#   3.46 to 6.92 a week on its budget. The first target, a tenth of the firm's retained earnings (about 71 a year for
+#   the median firm), was a third of the upkeep, so a concession would have cost most firms Funds.
 
 # ---------------------------------------------------------------------------
 # Readers: a record variable, 0 while unset
@@ -230,10 +243,6 @@ te_pa_cn_spent_keep = 0.75
 # without end). At strength 100: 125 a quarter, to 3,000, a little above an investment-rights treaty's 2,000.
 te_pa_cn_inv_per_str = 1.25
 te_pa_cn_inv_cap_per_str = 30
-# The yield: a concession at strength 100 adds this share of a year's accrual to the firm's Funds (§ 7.1: "pays the
-# firm funds"), through te_pa_cn_funds_factor in te_pa_funds_year, as a cartel's rents do: a larger share of its
-# dividends kept back from the home's pool (second pass § 6.1, credited as conc), no money from nowhere.
-te_pa_cn_funds_full = 0.25
 
 # State scope, the slot loaded (its basis read this quarter: te_pa_cn_basis_read). The ceiling's legal-basis term
 # (§ 6.3's table, § 6.5): a subject, an investment treaty or a power bloc (codes 1-3) the most, since they license real
@@ -283,17 +292,22 @@ te_pa_cn_ceiling_value = {
 
 # State scope, the slot loaded, te_pa_st_s staged on the state: the next point's price in pounds of the day (cheaper
 # under investment rights), and the quarter's upkeep (half again for a Restrained firm; nothing once retrenchment has
-# cut it, Task 8's hook: te_pa_retrench_cuts at te_pa_retrench_concession and the slot marked unpaid).
+# cut it, Task 8's hook: te_pa_retrench_cuts at te_pa_retrench_concession and the slot marked unpaid). Its gross
+# figure, the upkeep at the strength before the posture and retrenchment, is what privilege is sized against (C3), so
+# a Restrained firm's posture does not raise what its host pays.
 te_pa_cn_price_value = {
 	value = te_pa_cn_base_price
 	multiply = te_pa_point_factor
 	multiply = te_pa_world_factor_value
 	if = { limit = { te_pa_cn_rights = yes } multiply = te_pa_cn_rights_price }
 }
-te_pa_cn_upkeep_value = {
+te_pa_cn_upkeep_gross_value = {
 	value = te_pa_cn_base_upkeep
 	multiply = te_pa_upkeep_factor
 	multiply = te_pa_world_factor_value
+}
+te_pa_cn_upkeep_value = {
+	value = te_pa_cn_upkeep_gross_value
 	if = { limit = { scope:te_pa_cn_firm = { var:te_pa_posture ?= -1 } } multiply = te_pa_cn_restrained_mult }
 	if = {
 		limit = {
@@ -355,12 +369,111 @@ te_pa_cn_inv_after = {
 	add = te_pa_cn_inv_quarter_value
 }
 
-# Company scope. The Funds a year's accrual gains from the firm's concessions: 1 plus a quarter of a year's for each
-# at full strength (te_pa_cn_yield, the sum of their strengths over 100, written by the quarter).
-te_pa_cn_funds_factor = {
-	value = te_pa_v_cn_yield
-	multiply = te_pa_cn_funds_full
-	add = 1
+# ---------------------------------------------------------------------------
+# Privilege and frontier trade (second pass § 6.5, "What it yields" and "A trading post pays"; the Concessions track,
+# C3, sized against upkeep: the working is this file's header)
+# ---------------------------------------------------------------------------
+
+# First guesses (the owner's rule, 2026-11-29; the multiples are mine): privilege a quarter is the concession's own
+# upkeep at its strength times a multiple, te_pa_cn_priv_mult_base with no real property behind it, rising linearly
+# with the home investors' levels of the firm's building types in the state to te_pa_cn_priv_mult_full at
+# te_pa_cn_priv_levels_full levels or more, where a basis licenses real investment (codes 1-3). A trading post's
+# frontier trade is its upkeep times te_pa_cn_trade_mult, new money, well under a concession's privilege.
+te_pa_cn_priv_mult_base = 0.75
+te_pa_cn_priv_mult_full = 1.5
+te_pa_cn_priv_levels_full = 4
+te_pa_cn_trade_mult = 0.5
+# A first guess: the weeks in a quarter. A slot stores its privilege and trade a week (a budget's unit); its firm is
+# paid this many weeks of them at its quarter.
+te_pa_cn_weeks_quarter = 13
+
+te_pa_cn_priv_mult_span = {
+	value = te_pa_cn_priv_mult_full
+	subtract = te_pa_cn_priv_mult_base
+}
+
+# State scope: the home investors' levels of the firm's building types in the state, as te_pa_cn_pay_write staged them
+# (te_pa_cn_lv_now, read under a basis for real investment only), 0 while unset.
+te_pa_cn_v_lv_now = { value = 0 if = { limit = { has_variable = te_pa_cn_lv_now } value = var:te_pa_cn_lv_now } }
+
+# State scope, the slot loaded. The multiple on its upkeep: the base, plus the span by its owned levels (four or more
+# count in full) under codes 1-3. Corporate Concessions and the open world license no property, so a licence alone
+# pays the base.
+te_pa_cn_priv_mult_value = {
+	value = te_pa_cn_priv_mult_base
+	if = {
+		limit = {
+			has_variable = te_pa_cn_w_basis
+			var:te_pa_cn_w_basis >= 1
+			var:te_pa_cn_w_basis <= 3
+		}
+		add = {
+			value = te_pa_cn_v_lv_now
+			divide = te_pa_cn_priv_levels_full
+			max = 1
+			min = 0
+			multiply = te_pa_cn_priv_mult_span
+		}
+	}
+}
+
+# State scope, the slot loaded this quarter (its basis read, its strength after the step, te_pa_st_s staged at it by
+# te_pa_cn_pay_write). Its privilege a week: what its host pays and its firm receives. Nothing without a basis (plan
+# P8: what the basis licensed goes with it), nothing at strength 0, nothing on the frontier (kind 2: a decentralized
+# host has no budget, and pays in trade), nothing under a protector's flag (the concession yields to the protector,
+# not the firm, as te_pa_cn_tally's yield does). A concession kept quietly is still paid for: its host knows a foreign
+# firm is there.
+te_pa_cn_priv_week_value = {
+	value = 0
+	if = {
+		limit = {
+			te_pa_v_cn_w_str > 0
+			var:te_pa_cn_w_kind ?= 1
+			has_variable = te_pa_cn_w_basis
+			var:te_pa_cn_w_basis >= 1
+			var:te_pa_cn_w_basis <= 5
+			NOT = { var:te_pa_cn_w_flag ?= 1 }
+		}
+		value = te_pa_cn_upkeep_gross_value
+		multiply = te_pa_cn_priv_mult_value
+		divide = te_pa_cn_weeks_quarter
+	}
+}
+
+# State scope, the same. A trading post's frontier trade a week (plan P15: new money, its own source): only on the
+# frontier (kind 2) under its basis (6), not under a protector's flag; one kept quietly pays none (te_pa_cn_pay_write).
+te_pa_cn_trade_week_value = {
+	value = 0
+	if = {
+		limit = {
+			te_pa_v_cn_w_str > 0
+			var:te_pa_cn_w_kind ?= 2
+			var:te_pa_cn_w_basis ?= 6
+			NOT = { var:te_pa_cn_w_flag ?= 1 }
+		}
+		value = te_pa_cn_upkeep_gross_value
+		multiply = te_pa_cn_trade_mult
+		divide = te_pa_cn_weeks_quarter
+	}
+}
+
+# Company scope, scope:te_pa_cn_state the concession's state with its slot loaded (te_pa_cn_pay). The quarter's
+# privilege and trade paid to the firm: the weekly figures the quarter wrote, thirteen weeks of each.
+te_pa_cn_priv_paid_value = {
+	value = 0
+	if = {
+		limit = { scope:te_pa_cn_state ?= { has_variable = te_pa_cn_w_pw } }
+		value = scope:te_pa_cn_state.var:te_pa_cn_w_pw
+		multiply = te_pa_cn_weeks_quarter
+	}
+}
+te_pa_cn_trade_paid_value = {
+	value = 0
+	if = {
+		limit = { scope:te_pa_cn_state ?= { has_variable = te_pa_cn_w_tw } }
+		value = scope:te_pa_cn_state.var:te_pa_cn_w_tw
+		multiply = te_pa_cn_weeks_quarter
+	}
 }
 
 # State scope. The concession modifier's multiplier for the loaded slot: its strength over 100 in a weaker country
@@ -647,6 +760,12 @@ te_pa_ex_law_term = 1
 te_pa_ex_gov_term = 0.5
 te_pa_ex_firm_term = 0.5
 te_pa_ex_rank_term = -0.5
+# First guesses (second pass § 6.5, "What the host gets": the lean gains a term for what the concession costs it; the
+# Concessions track, C3): its privilege a year over the host's GDP, times te_pa_ex_cost_per_gdp, at most
+# te_pa_ex_cost_max. A concession costing a thousandth of its host's GDP a year counts in full; most cost far less
+# (one at 50 with four levels behind it, 360 1836 pounds a year, is 0.018 against a GDP of 10 million).
+te_pa_ex_cost_per_gdp = 500
+te_pa_ex_cost_max = 0.5
 
 te_pa_ex_again_until = {
 	value = te_history_month_index
@@ -685,12 +804,32 @@ te_pa_ex_rank_part = {
 	value = 0
 	if = { limit = { exists = scope:te_pa_ex_chome scope:te_pa_ex_chome = { country_rank > scope:te_pa_cn_host.country_rank } } value = te_pa_ex_rank_term }
 }
+# The host's GDP, at least 1. What the concession costs it (its privilege a week, the slot's te_pa_cn_w_pw, a year of
+# it over that GDP), to te_pa_ex_cost_max: a concession kept quietly counts, since its host pays for it.
+te_pa_ex_host_gdp = {
+	value = 0
+	scope:te_pa_cn_host ?= { add = gdp }
+	min = 1
+}
+te_pa_ex_cost_part = {
+	value = 0
+	if = {
+		limit = { has_variable = te_pa_cn_w_pw }
+		value = var:te_pa_cn_w_pw
+		multiply = te_pa_weeks_a_year
+		divide = te_pa_ex_host_gdp
+		multiply = te_pa_ex_cost_per_gdp
+	}
+	max = te_pa_ex_cost_max
+	min = 0
+}
 te_pa_ex_lean_value = {
 	value = te_pa_ex_trouble_part
 	add = te_pa_ex_law_part
 	add = te_pa_ex_gov_part
 	add = te_pa_ex_firm_part
 	add = te_pa_ex_rank_part
+	add = te_pa_ex_cost_part
 }
 
 # ---------------------------------------------------------------------------
@@ -720,6 +859,19 @@ te_pa_sc_inv_enough = 2500
 te_pa_sc_inv_added = {
 	value = 0
 	if = { limit = { has_global_variable = te_pa_sc_inv_sum } value = global_var:te_pa_sc_inv_sum }
+}
+
+# cn_privilege_cost (plan fact 7; the Concessions track, C3): the host's Energy and Industry Programs mirror, read
+# before Concession Privileges is first applied and at the host's next month; of the weekly cost asked, this much must
+# show (a modifier's sum is read a tick late at most), as relief_line_cost asks.
+te_pa_cn_priv_mirror_read = {
+	value = modifier:country_te_budget_expense_energy_industry_add
+}
+te_pa_cn_priv_check_share = 0.99
+te_pa_cn_priv_check_line = {
+	value = global_var:te_pa_sc_cnp_want
+	multiply = te_pa_cn_priv_check_share
+	add = global_var:te_pa_sc_cnp_before
 }
 
 # ---------------------------------------------------------------------------

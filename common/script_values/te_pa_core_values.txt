@@ -389,11 +389,9 @@ te_pa_funds_year = {
 	multiply = te_pa_funds_rate
 	if = { limit = { owner = { te_pa_banking_slump = yes } } multiply = te_pa_funds_slump_mult }
 	if = { limit = { var:te_pa_cond ?= -1 } multiply = te_pa_funds_failing_mult }
-	# A cartel's rents (§ 6.1 stage 4): up to double at strength 100 (te_pa_trust_values.txt).
+	# A cartel's rents (§ 6.1 stage 4): up to double at strength 100 (te_pa_trust_values.txt). Its concessions abroad
+	# no longer raise it (the Concessions track, C3): their hosts pay their privilege at each concession's quarter.
 	multiply = te_pa_cartel_funds_factor
-	# Its concessions abroad (Task 9, § 7.1: they pay the firm funds): a quarter more for each at strength 100
-	# (te_pa_abroad_values.txt).
-	multiply = te_pa_cn_funds_factor
 	if = { limit = { owner = { te_pa_private_ownership_ended = yes } } value = 0 }
 	min = 0
 }
@@ -450,21 +448,13 @@ te_pa_retain_pool_hit = {
 te_pa_v_ret_q = { value = 0 if = { limit = { has_variable = te_pa_ret_q } value = var:te_pa_ret_q } }
 te_pa_v_rent_q = { value = 0 if = { limit = { has_variable = te_pa_rent_q } value = var:te_pa_rent_q } }
 
-# The retained sum in three parts that add up to it, for the year's tallies (te_pa_inc_<src>_acc). The concessions'
-# multiplier is read first: conc = q (cn - 1) / cn. The cartel's of what is left: rent = q / cn x (c - 1) / c. The
-# rest, q / (c cn), is the firm's retained earnings as such (ret). Both factors are 1 or more.
-te_pa_ret_conc_value = {
-	value = te_pa_v_ret_q
-	multiply = {
-		value = te_pa_cn_funds_factor
-		subtract = 1
-		divide = te_pa_cn_funds_factor
-	}
-	min = 0
-}
+# The retained sum in two parts that add up to it, for the year's tallies (te_pa_inc_<src>_acc): the cartel's,
+# rent = q (c - 1) / c, and the rest, q / c, the firm's retained earnings as such (ret); the factor is 1 or more. A
+# concession's privilege is no part of it (the Concessions track, C3): its host pays it at the concession's quarter
+# (te_pa_cn_pay, source conc), and a concession kept quietly's share joins te_pa_inc_conc_hid_acc there, so the row
+# shows it as retained earnings (te_pa_inc_ret_shown_value).
 te_pa_ret_rent_value = {
 	value = te_pa_v_ret_q
-	divide = te_pa_cn_funds_factor
 	multiply = {
 		value = te_pa_cartel_funds_factor
 		subtract = 1
@@ -472,26 +462,9 @@ te_pa_ret_rent_value = {
 	}
 	min = 0
 }
-# The part of the concessions' share that comes from concessions kept quietly (their yield over the whole yield,
-# te_pa_cn_yield_shown against te_pa_cn_yield): the row shows it as retained earnings (te_pa_inc_ret_shown_value), so
-# its page gives away no concession kept quietly; the firm's te_pa_inc_conc_y stays true.
-te_pa_ret_conc_hid_value = {
-	value = 0
-	if = {
-		limit = { te_pa_v_cn_yield > 0 }
-		value = te_pa_ret_conc_value
-		multiply = {
-			value = te_pa_v_cn_yield
-			subtract = { value = te_pa_v_cn_yield_shown max = te_pa_v_cn_yield }
-			divide = te_pa_v_cn_yield
-		}
-	}
-	min = 0
-}
 te_pa_ret_own_value = {
 	value = te_pa_v_ret_q
 	subtract = te_pa_ret_rent_value
-	subtract = te_pa_ret_conc_value
 	min = 0
 }
 

@@ -237,10 +237,12 @@ te_pa_act_dominance = {
 # Company scope. The one place a firm's Funds rise: AMOUNT, a script value in the firm's scope (pounds; a scripted
 # effect's argument is one token), is added to te_pa_funds and to the year's tally te_pa_inc_<SRC>_acc (moved to
 # te_pa_inc_<SRC>_y at the firm's turn, te_pa_tally_year). SRC names where the money came from: ret (retained
-# earnings, out of the investment pool), rent (the cartel's part of them), conc (its concessions' part), relief (the
-# treasury's relief line), other (its capital at founding, a compensation). It moves no money itself: the caller has
-# taken the sum from wherever it came. Nothing for 0 or less. The staged figure is read only once set, so a tooltip's
-# walk, which writes nothing, reads none of it.
+# earnings, out of the investment pool), rent (the cartel's part of them), conc (its concessions' privilege, paid by
+# their hosts through their budgets: the Concessions track's C3, te_pa_cn_pay), relief (the treasury's relief line),
+# other (its capital at founding, a compensation), trade (a trading post's frontier trade, new money, C3). It moves no
+# money itself: the caller has taken the sum from wherever it came (a host's privilege is charged by its Concession
+# Privileges, te_pa_cn_host_refresh; frontier trade comes from nowhere, as the design says it does). Nothing for 0 or
+# less. The staged figure is read only once set, so a tooltip's walk, which writes nothing, reads none of it.
 te_pa_income = {
 	set_variable = { name = te_pa_inc_amt value = $AMOUNT$ }
 	if = {

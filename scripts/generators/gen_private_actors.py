@@ -42,8 +42,9 @@ hand-set table in ``private_actors_config.py`` (§ 8.1's law table, the sector f
   market), and, by its main output, ``te_pa_gen_world_share``, ``te_pa_gen_export_adv``, ``te_pa_gen_imp_share`` and
   ``te_pa_gen_reach_local`` (1 for an output that cannot be traded, ``Plan.local_outputs``); and the concession's
   readings (state scope, the Concessions track's C2): ``te_pa_gen_cn_owned_levels`` (the levels the home's investors
-  own of the firm type's plain building types in the state, the site's tier and real-investment privilege) and
-  ``te_pa_gen_cn_came_levels`` (the state's levels of the building the concession came for, its flat privilege).
+  own of the firm type's plain building types in the state, the site's tier and privilege's multiple under a basis
+  for real investment) and ``te_pa_gen_cn_came_levels`` (the state's levels of the building the concession came for,
+  which the flat privilege was to read; unread since privilege was sized against upkeep, the owner, 2026-11-29).
 * ``common/customizable_localization/te_pa_gen_custom_loc.txt``: a good's or a law's name from its index, read
   from a script container (``NAME_LOCS``).
 * The trust and the foundation (plan Task 4; spec §§ 5.5, 6.1): one modifier a firm type each, since a modifier
@@ -1287,11 +1288,12 @@ CONCESSION_VALUES_PREAMBLE = """\
 # scope:te_pa_home its home saved: the search's candidate, or the concession's quarter with its slot loaded.
 #   te_pa_gen_cn_owned_levels  the levels the home country's investors own of the firm type's building types that are
 #                              not a flagship (Sector.plain) in the state ("levels_owned_by_country", in each
-#                              building): te_pa_cn_site_tier's second tier, and the privilege where a basis licenses
-#                              real investment
+#                              building): te_pa_cn_site_tier's second tier, and privilege's multiple where a basis
+#                              licenses real investment (te_pa_cn_priv_mult_value, the Concessions track's C3)
 #   te_pa_gen_cn_came_levels   the state's levels of the building type the concession came for (te_pa_cn_w_came: 2
 #                              its input's main maker, Plan.input_maker, for Cheaper Inputs; 1 or unset its main
-#                              building type, Sector.expand's first, for Dominance): the flat privilege
+#                              building type, Sector.expand's first, for Dominance): what the flat privilege was to
+#                              read; unread since privilege was sized against upkeep (the owner, 2026-11-29)
 # 0 for a firm of a type with no sector.
 """
 

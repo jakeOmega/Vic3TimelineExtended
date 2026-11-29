@@ -375,9 +375,12 @@ class TiesTest(unittest.TestCase):
         self.assertIn("te_pa_cn_rights = yes", block(text(VALUES), "te_pa_cn_price_value"))
         self.assertIn("has_type = foreign_investment_rights", block(text(TRIGGERS), "te_pa_cn_rights"))
 
-    def test_the_funds_join_the_accrual(self):
+    def test_the_funds_are_the_hosts_privilege(self):
+        # The Concessions track's C3: no longer a larger share kept back from the home's pool, but privilege the host
+        # pays at the concession's quarter (test_private_actors_privilege.py).
         core = text("common/script_values/te_pa_core_values.txt")
-        self.assertIn("multiply = te_pa_cn_funds_factor", block(core, "te_pa_funds_year"))
+        self.assertNotIn("te_pa_cn_funds_factor", block(core, "te_pa_funds_year"))
+        self.assertIn("te_pa_cn_pay = { N = $N$ }", block(text(EFFECTS), "te_pa_cn_slot_quarter"))
 
     def test_involvement_each_quarter(self):
         body = block(text(EFFECTS), "te_pa_cn_involve")
@@ -473,9 +476,10 @@ class LedgerAndChecksTest(unittest.TestCase):
 
     def test_every_self_check_has_its_row(self):
         names = set(re.findall(r"TE_SELF_CHECK (?:OK|BROKEN) (\w+)", text(EFFECTS)))
-        self.assertEqual(names, {"state_holds_company", "state_holds_company_gone", "involvement_added"})
+        self.assertEqual(names, {"state_holds_company", "state_holds_company_gone", "involvement_added",
+                                 "cn_privilege_cost"})
         rows = text(PLAYTEST)
-        for name in ("state_holds_company", "involvement_added"):
+        for name in ("state_holds_company", "involvement_added", "cn_privilege_cost"):
             self.assertRegex(rows, r"\| `" + name + r"`")
 
 

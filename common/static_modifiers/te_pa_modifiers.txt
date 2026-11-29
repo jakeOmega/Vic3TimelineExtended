@@ -73,3 +73,14 @@ te_pa_pr_redress_infamy = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
 	country_infamy_generation_mult = -0.5
 }
+
+# On a country, from te_pa_cn_host_refresh only (te_pa_abroad_effects.txt; the Concessions track, C3): Concession
+# Privileges, what the country pays the foreign firms' concessions in its states for their exemptions and exclusive
+# rights (second pass § 6.5), at a multiplier of the weekly sum. One modifier for all of them, named for no firm, so a
+# concession kept quietly is charged without being named. The Budget Breakdown lists it under Energy and Industry
+# Programs (gen_budget_breakdown.py's SOURCES), as the relief line is; the icon is the relief line's.
+te_pa_cn_host_privileges = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	country_expenses_add = 1
+	country_te_budget_expense_energy_industry_add = 1
+}

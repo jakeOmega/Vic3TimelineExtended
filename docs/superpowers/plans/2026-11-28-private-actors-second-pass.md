@@ -83,7 +83,7 @@ name beside it. Window reads only the row names. Holdings `<h>`: `cartel`, `reg`
 | `te_pa_<h>_price` | `te_pa_r_<h>_price` | the next point's price (pounds; Connections for `reg`) |
 | `te_pa_<h>_upk` | `te_pa_r_<h>_upk` | its upkeep a quarter (the same units) |
 | `te_pa_<h>_st` | `te_pa_r_<h>_st` | 0 sound, 1 unpaid last quarter, 2 above its ceiling |
-| `te_pa_inc_<src>_y` | `te_pa_r_inc_<src>` | Funds income over the firm's last turn-year, by source `ret` (retained earnings), `rent` (the cartel's part of them), `conc` (concessions), `relief`, `other` |
+| `te_pa_inc_<src>_y` | `te_pa_r_inc_<src>` | Funds income over the firm's last turn-year, by source `ret` (retained earnings), `rent` (the cartel's part of them), `conc` (concessions' privilege, paid by their hosts), `relief`, `other`, `trade` (a trading post's frontier trade, new money: the Concessions track's C3) |
 | `te_pa_out_<use>_y` | `te_pa_r_out_<use>` | Funds spent over that year, by use `points`, `upkeep`, `found` (foundings), `camp` (campaigns and patronage), `tech` (research and theft), `labor` (welfare and strikebreaking), `abroad` (bribes, hired men, opening a concession), `other` |
 | `te_pa_conn_in_y`, `te_pa_conn_out_y`, `te_pa_conn_spent_y`, `te_pa_conn_ev_y` | `te_pa_r_conn_in`, `_conn_out`, `_conn_spent`, `_conn_ev` | Connections over that year: inflow, fading, spent on verbs, won or lost by events (wagers, answers) |
 | `te_pa_stand_anchor_now`, `te_pa_stand_ev_y` | `te_pa_r_stand_anchor`, `te_pa_r_stand_ev` | where Standing is drifting to, and what events moved it that year |

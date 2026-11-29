@@ -52,7 +52,7 @@ BASES = {
 }
 # The fields a concession's slot carries that this track adds: each is loaded, saved, unloaded and dropped with the
 # slot (C2 adds `came`, C3 `pw` and `tw`).
-FIELDS = ["basis", "came"]
+FIELDS = ["basis", "came", "pw", "tw"]
 
 
 def text(rel) -> str:

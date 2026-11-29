@@ -1,9 +1,11 @@
 ﻿# Private Actors, concessions abroad (docs/systems/mod_systems/private_actors.md § Abroad; spec §§ 4.4-4.6, 7.1-7.3,
 # 7.6, 12.2, 13, 14, probes 1 and 3; plan Task 9). A firm seeking Cheaper Inputs or Dominance opens a concession in
-# another country's state, routine and needing nothing of its government; the concession grows, pays the firm Funds,
-# raises its building types' output in a weaker country or speeds its home's colony on the frontier, and builds its
-# home's Involvement in the region; two of different homes in one state or state region are rivals; Trouble rises and
-# the firm answers it (bribes, hired force) under Security of Its Assets Abroad; the host may move to expel it. Numbers
+# another country's state, routine and needing nothing of its government; the concession grows, is paid privilege by
+# its host or, on the frontier, frontier trade (the second pass's Concessions track, C3: te_pa_cn_pay, and the host's
+# Concession Privileges, te_pa_cn_host_refresh), raises its building types' output in a weaker country or speeds its
+# home's colony on the frontier, and builds its home's Involvement in the region; two of different homes in one state
+# or state region are rivals; Trouble rises and the firm answers it (bribes, hired force) under Security of Its Assets
+# Abroad; the host may move to expel it. Numbers
 # in te_pa_abroad_values.txt, triggers in te_pa_abroad_triggers.txt, the end event in events/te_pa_abroad_events.txt;
 # the two modifier families (te_pa_concession_<type>, te_pa_post_<type>), their apply and remove effects and the
 # per-type search are generated (te_pa_gen_modifiers.txt, te_pa_gen_effects.txt; gen_private_actors.py).
@@ -30,6 +32,9 @@
 #   te_pa_c<N>_came       what it came for (the Concessions track, C2): 1 its firm's main building type (Dominance), 2
 #                         its input's maker (Cheaper Inputs), as the search looked for it; unset (a slot the first
 #                         version made) reads 1 (te_pa_gen_cn_came_levels)
+#   te_pa_c<N>_pw         its privilege a week (C3: te_pa_cn_priv_week_value), what its host pays and its firm is paid
+#                         thirteen weeks of at its quarter; 0 without a basis, on the frontier or under a flag
+#   te_pa_c<N>_tw         its frontier trade a week (C3: te_pa_cn_trade_week_value), a trading post's new money
 # On the state, for the state pulse: te_pa_st_cn_mult1, _mult2 (each slot's modifier multiplier). The global list
 # te_pa_concession_states indexes every state with a slot (rebuilt from the states when missing: te_pa_cn_index_check;
 # cleared by the teardown). A quarter loads a slot into the state's work variables (te_pa_cn_w_*, te_pa_cn_load) and
@@ -38,7 +43,7 @@
 # trading post); the global list te_pa_post_states indexes them.
 # On the firm (company variables, written by its quarter; unset while it holds none): te_pa_cn_n (its concessions),
 #   te_pa_cn_shown_n (those its home sees: all but one kept quietly, Task 10; its row's count), te_pa_cn_paid_n (those
-#   it still pays for), te_pa_cn_yield (their strengths over 100: its Funds), te_pa_cn_top (the
+#   it still pays for), te_pa_cn_yield (their strengths over 100: Boldness's term), te_pa_cn_top (the
 #   strongest), te_pa_cn_press (Security of Its Assets Abroad's pressure), te_pa_cn_worst (the state of the most
 #   troubled), te_pa_cn_worst_n (its slot), te_pa_cn_worst_trouble, te_pa_cn_rivals (rivalries) and the list
 #   te_pa_cn_rival_firms (te_pa_rival_firm reads it), te_pa_cn_again (no new look before this month).
@@ -48,7 +53,9 @@
 # On a state, for one search's walk only: te_pa_cn_rhq_of (the firm with a regional headquarters there).
 # On a host country, its expulsion (§ 7.3), a countdown of its own: te_pa_ex_state, te_pa_ex_n, te_pa_ex_months,
 #   te_pa_ex_firm, te_pa_ex_home, te_pa_ex_why, te_pa_ex_again (the year's gap). The Abroad section's rows: the
-#   country lists te_pa_ab_here and te_pa_ab_out (containers, rebuilt each quarter: te_pa_ab_refresh).
+#   country lists te_pa_ab_here and te_pa_ab_out (containers, rebuilt each quarter: te_pa_ab_refresh). Its cost of the
+#   foreign concessions in its states (C3): te_pa_cn_priv_wk, the weekly sum of their te_pa_c<N>_pw at its own
+#   quarter, the multiplier of its country modifier te_pa_cn_host_privileges ("Concession Privileges").
 #
 # Ledger verbs (Task 9's 120-139), each a predicate after the firm's name, in its home's ledger and, but where marked,
 # its host's (te_pa_l_target the state; te_pa_l_country the other country the line names):
@@ -694,8 +701,10 @@ te_pa_cn_index_check = {
 #     budget (cheaper under investment rights, § 7.6);
 #   - its rival (§ 7.2) and its Trouble (§ 7.3), which wears it down above 50; its Standing with the host drifts back;
 #   - Involvement in its region by its strength (§ 7.1, probe 1: involvement_added);
-#   - at 0 it is abandoned; otherwise it counts in the firm's tallies, and a frontier concession writes its trading
-#     post onto the home's colony state in the region.
+#   - its privilege a week, or a trading post's frontier trade (the Concessions track's C3, te_pa_cn_pay_write);
+#   - at 0 it is abandoned; otherwise it counts in the firm's tallies, its firm is paid the quarter's privilege or
+#     trade (te_pa_cn_pay), and a frontier concession writes its trading post onto the home's colony state in the
+#     region.
 te_pa_cn_slot_quarter = {
 	save_scope_as = te_pa_cn_state
 	te_pa_debug_shc_read = { N = $N$ }
@@ -744,6 +753,9 @@ te_pa_cn_slot_quarter = {
 		set_variable = { name = te_pa_cn_w_stand value = te_pa_cn_stand_after_quarter }
 		set_variable = { name = te_pa_cn_w_spent value = te_pa_cn_spent_after_quarter }
 		te_pa_cn_involve = { N = $N$ }
+		# The Concessions track's C3: its privilege (or a trading post's frontier trade) a week, from this quarter's
+		# basis and strength, saved with the slot for its host's refresh.
+		te_pa_cn_pay_write = { N = $N$ }
 		te_pa_cn_save = { N = $N$ }
 		if = {
 			limit = { var:te_pa_c$N$_str <= 0 }
@@ -751,6 +763,7 @@ te_pa_cn_slot_quarter = {
 		}
 		else = {
 			te_pa_cn_tally = { N = $N$ }
+			te_pa_cn_pay = { N = $N$ }
 			# A frontier concession kept quietly speeds no colony of its home's: its trading post would name the firm on
 			# the home's own state (te_pa_post_<type>), so it lapses as a closed one's does.
 			if = {
@@ -788,6 +801,8 @@ te_pa_cn_load = {
 	# The Concessions track (second pass § 6.5).
 	te_pa_cn_w_copy = { FROM = te_pa_c$N$_basis TO = te_pa_cn_w_basis }
 	te_pa_cn_w_copy = { FROM = te_pa_c$N$_came TO = te_pa_cn_w_came }
+	te_pa_cn_w_copy = { FROM = te_pa_c$N$_pw TO = te_pa_cn_w_pw }
+	te_pa_cn_w_copy = { FROM = te_pa_c$N$_tw TO = te_pa_cn_w_tw }
 }
 
 te_pa_cn_save = {
@@ -801,6 +816,8 @@ te_pa_cn_save = {
 	te_pa_cn_w_copy = { FROM = te_pa_cn_w_rival TO = te_pa_c$N$_rival }
 	te_pa_cn_w_copy = { FROM = te_pa_cn_w_basis TO = te_pa_c$N$_basis }
 	te_pa_cn_w_copy = { FROM = te_pa_cn_w_came TO = te_pa_c$N$_came }
+	te_pa_cn_w_copy = { FROM = te_pa_cn_w_pw TO = te_pa_c$N$_pw }
+	te_pa_cn_w_copy = { FROM = te_pa_cn_w_tw TO = te_pa_c$N$_tw }
 }
 
 te_pa_cn_unload = {
@@ -823,6 +840,8 @@ te_pa_cn_unload = {
 	te_pa_drop = { VAR = te_pa_cn_w_prot }
 	te_pa_drop = { VAR = te_pa_cn_w_basis }
 	te_pa_drop = { VAR = te_pa_cn_w_came }
+	te_pa_drop = { VAR = te_pa_cn_w_pw }
+	te_pa_drop = { VAR = te_pa_cn_w_tw }
 }
 
 te_pa_cn_w_copy = {
@@ -944,6 +963,116 @@ te_pa_cn_tally = {
 	}
 	remove_variable = te_pa_cn_tally_press
 	remove_variable = te_pa_cn_tally_yield
+}
+
+# ---------------------------------------------------------------------------
+# Privilege, the host's cost and frontier trade (second pass § 6.5, "What it yields" and "A trading post pays"; the
+# Concessions track, C3, sized against upkeep on the owner's word of 2026-11-29)
+# ---------------------------------------------------------------------------
+
+# State scope, slot N loaded at its quarter (scope:te_pa_cn_firm, scope:te_pa_home; its basis read this quarter into
+# te_pa_cn_w_basis, its strength after the step). What it is paid a week, onto the work variables saved with the slot:
+# its privilege (te_pa_cn_w_pw, te_pa_cn_priv_week_value: its upkeep at its strength times a multiple by the home
+# investors' levels of the firm's building types here, read under a basis for real investment only, codes 1-3) and a
+# trading post's frontier trade (te_pa_cn_w_tw), none for one kept quietly. Reads the quarter's own basis, never the
+# saved te_pa_c<N>_basis, which still holds last quarter's until te_pa_cn_save.
+te_pa_cn_pay_write = {
+	set_variable = { name = te_pa_cn_w_pw value = 0 }
+	set_variable = { name = te_pa_cn_w_tw value = 0 }
+	set_variable = { name = te_pa_st_s value = te_pa_v_cn_w_str }
+	if = {
+		limit = {
+			var:te_pa_cn_w_kind ?= 1
+			has_variable = te_pa_cn_w_basis
+			var:te_pa_cn_w_basis >= 1
+			var:te_pa_cn_w_basis <= 3
+		}
+		set_variable = { name = te_pa_cn_lv_now value = te_pa_gen_cn_owned_levels }
+	}
+	set_variable = { name = te_pa_cn_w_pw value = te_pa_cn_priv_week_value }
+	te_pa_cn_priv_debug_seen = yes
+	te_pa_drop = { VAR = te_pa_cn_lv_now }
+	if = {
+		limit = { NOT = { te_pa_cn_is_quiet = { N = $N$ } } }
+		set_variable = { name = te_pa_cn_w_tw value = te_pa_cn_trade_week_value }
+	}
+	te_pa_drop = { VAR = te_pa_st_s }
+}
+
+# State scope, slot N loaded, standing after its quarter (scope:te_pa_cn_firm). Its firm is paid the quarter's
+# privilege, thirteen weeks of what its host is charged a week (plan P11: the host's charge follows from its own
+# quarter's sum, up to a quarter apart), as concessions income; a trading post's frontier trade as its own source,
+# new money (P15). The privilege of a concession kept quietly joins te_pa_inc_conc_hid_acc too, so the firm's row
+# shows it as plain retained earnings and gives away no concession its home believes closed; the firm's own
+# te_pa_inc_conc_y stays true. The host pays only through its budget (te_pa_cn_host_refresh): nothing here takes money
+# from anyone.
+te_pa_cn_pay = {
+	save_scope_as = te_pa_cn_state
+	scope:te_pa_cn_firm = {
+		te_pa_income = { AMOUNT = te_pa_cn_priv_paid_value SRC = conc }
+		te_pa_income = { AMOUNT = te_pa_cn_trade_paid_value SRC = trade }
+	}
+	if = {
+		limit = {
+			te_pa_cn_is_quiet = { N = $N$ }
+			has_variable = te_pa_cn_w_pw
+			var:te_pa_cn_w_pw > 0
+		}
+		scope:te_pa_cn_firm = {
+			if = {
+				limit = { NOT = { has_variable = te_pa_inc_conc_hid_acc } }
+				set_variable = { name = te_pa_inc_conc_hid_acc value = 0 }
+			}
+			change_variable = { name = te_pa_inc_conc_hid_acc add = te_pa_cn_priv_paid_value }
+		}
+	}
+}
+
+# Country scope, each country's own quarter (te_pa_quarter, after te_pa_ab_refresh; plan P11). Its Concession
+# Privileges (te_pa_cn_host_privileges: country_expenses_add = 1 and its Budget Breakdown mirror under Energy and
+# Industry Programs, P12), the one refresh site of that modifier: the weekly sum of what the foreign concessions in its
+# states were paid a week at their last quarters (te_pa_cn_host_add), the modifier removed, then added at that sum
+# while it is above 0. One kept quietly is charged too, naming no firm: the host knows a foreign firm is there, and
+# the modifier names none. The host pays only through its budget, so an empty treasury is ordinary debt.
+te_pa_cn_host_refresh = {
+	save_scope_as = te_pa_cn_payer
+	set_variable = { name = te_pa_cn_priv_wk value = 0 }
+	if = {
+		limit = { has_global_variable_list = te_pa_concession_states }
+		every_in_global_list = {
+			variable = te_pa_concession_states
+			limit = { owner ?= scope:te_pa_cn_payer }
+			te_pa_cn_host_add = { N = 1 }
+			te_pa_cn_host_add = { N = 2 }
+		}
+	}
+	te_pa_cn_priv_debug_arm = yes
+	remove_modifier = te_pa_cn_host_privileges
+	if = {
+		limit = { var:te_pa_cn_priv_wk > 0 }
+		add_modifier = { name = te_pa_cn_host_privileges multiplier = var:te_pa_cn_priv_wk }
+	}
+}
+
+# State scope, a state of scope:te_pa_cn_payer's. Slot N adds what it is paid a week: a concession standing, of another
+# home, written by its firm's quarter lately (one nobody has written for te_pa_cn_stale_months has lost its firm, which
+# is paid nothing, and decays by itself).
+te_pa_cn_host_add = {
+	if = {
+		limit = {
+			has_variable = te_pa_c$N$_pw
+			var:te_pa_c$N$_pw > 0
+			has_variable = te_pa_c$N$_str
+			var:te_pa_c$N$_str > 0
+			has_variable = te_pa_c$N$_home
+			NOT = { var:te_pa_c$N$_home ?= scope:te_pa_cn_payer }
+			te_pa_cn_age_$N$ < te_pa_cn_stale_months
+		}
+		save_scope_as = te_pa_cn_padd
+		scope:te_pa_cn_payer = {
+			change_variable = { name = te_pa_cn_priv_wk add = scope:te_pa_cn_padd.var:te_pa_c$N$_pw }
+		}
+	}
 }
 
 # State scope, the slot loaded (scope:te_pa_home). Involvement in the state's strategic region by its strength (§ 7.1:
@@ -1400,6 +1529,8 @@ te_pa_cn_slot_drop = {
 	# The Concessions track's (second pass § 6.5)
 	te_pa_drop = { VAR = te_pa_c$N$_basis }
 	te_pa_drop = { VAR = te_pa_c$N$_came }
+	te_pa_drop = { VAR = te_pa_c$N$_pw }
+	te_pa_drop = { VAR = te_pa_c$N$_tw }
 	te_pa_drop = { VAR = te_pa_st_cn_mult$N$ }
 }
 
@@ -1415,8 +1546,8 @@ te_pa_cn_slot_drop = {
 # (te_pa_ab_expel_sgui) and answers at the end in te_pa.120; an AI host declares the concession it leans hardest to
 # expel at its quarter and answers in script, its reason on the expulsion's ledger lines (te_pa_l_ex_why, its own
 # codes beside the frame's te_pa_l_why: 0 the player's decision, 1 Trouble, 2 a law hostile to foreign property, 3
-# relations, 4 a firm of its own pressing for it). Task 10's petition for protection reads the
-# slot's te_pa_c<N>_expel (§ 7.4: "or when the host declares an expulsion").
+# relations, 4 a firm of its own pressing for it, 5 what it costs the host, the Concessions track's C3). Task 10's
+# petition for protection reads the slot's te_pa_c<N>_expel (§ 7.4: "or when the host declares an expulsion").
 
 # State scope, the concession's state, slot N (WHY its reason code). Declared: the host's countdown, the slot's mark,
 # both ledgers (130), the home's player told, and, as a declared move abroad (§ 12.2 rule 3, kind 7), those it
@@ -1490,6 +1621,8 @@ te_pa_ex_monthly = {
 			}
 		}
 	}
+	# The Concessions track's C3: the self-check cn_privilege_cost, read at the host's month after it was armed.
+	te_pa_cn_priv_debug_read = yes
 }
 
 # Country scope. The end: the move's variables are cleared first (staged as scope:te_pa_ex_ev_state, _firm, _home and
@@ -1712,10 +1845,22 @@ te_pa_ex_weigh = {
 	}
 }
 
-# State scope, the AI host's pick, slot N. Declared with the largest part of its lean as the reason.
+# State scope, the AI host's pick, slot N. Declared with the largest part of its lean as the reason: what the
+# concession costs it (5, the Concessions track's C3) only where that is larger than every other part, so a tie keeps
+# the older reasons.
 te_pa_ex_declare_ai = {
 	te_pa_ex_lean_load = { N = $N$ }
 	if = {
+		limit = {
+			te_pa_ex_cost_part > te_pa_ex_law_part
+			te_pa_ex_cost_part > te_pa_ex_trouble_part
+			te_pa_ex_cost_part > te_pa_ex_gov_part
+			te_pa_ex_cost_part > te_pa_ex_firm_part
+		}
+		te_pa_cn_unload = yes
+		te_pa_ex_declare = { N = $N$ WHY = 5 }
+	}
+	else_if = {
 		limit = {
 			te_pa_ex_law_part >= te_pa_ex_trouble_part
 			te_pa_ex_law_part >= te_pa_ex_gov_part
@@ -2080,7 +2225,8 @@ te_pa_cn_nationalize_trouble = {
 # The rule off and the firm cleared
 # ---------------------------------------------------------------------------
 
-# Country scope, te_pa_teardown (the rule switched off). This country's expulsion and its Abroad rows; and, once for the
+# Country scope, te_pa_teardown (the rule switched off). This country's expulsion, its Concession Privileges and its
+# Abroad rows; and, once for the
 # world (te_pa_cn_torn, cleared by te_pa_monthly when the rule is on again), every concession modifier and trading post
 # off the states of the two indexes, which are then cleared (te_pa_cn_index_check rebuilds the concessions' when a firm
 # next counts one; a post is written again each quarter). The slots' and posts' records stay on the states, so the
@@ -2090,6 +2236,9 @@ te_pa_abroad_teardown = {
 		limit = { has_variable = te_pa_ex_months }
 		te_pa_ex_clear = yes
 	}
+	# The Concessions track's C3 (plan Review Focus 5): its Concession Privileges off its budget.
+	remove_modifier = te_pa_cn_host_privileges
+	te_pa_drop = { VAR = te_pa_cn_priv_wk }
 	te_pa_ab_clear = yes
 	te_pa_drop = { VAR = te_pa_ab_here_count }
 	te_pa_drop = { VAR = te_pa_ab_out_count }
@@ -2297,4 +2446,107 @@ te_pa_debug_inv_done = {
 	remove_global_variable = te_pa_sc_inv_home
 	remove_global_variable = te_pa_sc_inv_sum
 	remove_global_variable = te_pa_sc_inv_month
+}
+
+# cn_privilege_cost (plan fact 7; the Concessions track, C3), modelled on relief_line_cost (te_pa_relief_effects.txt):
+# does a hand-written country modifier's country_expenses_add = 1, at a multiplier held in a country variable, reach
+# the host's budget, and its mirror the Budget Breakdown's Energy and Industry Programs? Armed once a game in
+# te_pa_cn_host_refresh, before the remove and the add, at the first host whose weekly sum is a pound or more and that
+# does not hold the modifier yet (so the mirror read before holds none of it): the host, the month, the cost asked and
+# the mirror before. Read at that host's next month (te_pa_ex_monthly): OK when the mirror rose by 99% of the cost or
+# more. It logs too what pay_write saw of the owned levels the multiple reads (plan fact 5: whether
+# "levels_owned_by_country(scope:te_pa_home)" reads as a value): of = the slots under a basis for real investment
+# priced so far, owned = those with any levels, levels = the levels summed.
+te_pa_cn_priv_debug_arm = {
+	if = {
+		limit = {
+			NOT = { has_global_variable = te_pa_sc_cnp_done }
+			NOT = { has_global_variable = te_pa_sc_cnp_armed }
+			var:te_pa_cn_priv_wk >= 1
+			NOT = { has_modifier = te_pa_cn_host_privileges }
+		}
+		set_global_variable = { name = te_pa_sc_cnp_armed value = 1 }
+		set_global_variable = { name = te_pa_sc_cnp_host value = this }
+		set_global_variable = { name = te_pa_sc_cnp_month value = te_history_month_index }
+		set_global_variable = { name = te_pa_sc_cnp_want value = var:te_pa_cn_priv_wk }
+		set_global_variable = { name = te_pa_sc_cnp_before value = te_pa_cn_priv_mirror_read }
+	}
+}
+
+# State scope, te_pa_cn_pay_write, the levels staged (te_pa_cn_lv_now, set only under codes 1-3). The owned-levels
+# count the check logs, gathered until it has read.
+te_pa_cn_priv_debug_seen = {
+	if = {
+		limit = {
+			NOT = { has_global_variable = te_pa_sc_cnp_done }
+			has_variable = te_pa_cn_lv_now
+		}
+		if = {
+			limit = { NOT = { has_global_variable = te_pa_sc_cnp_of } }
+			set_global_variable = { name = te_pa_sc_cnp_of value = 0 }
+			set_global_variable = { name = te_pa_sc_cnp_owned value = 0 }
+			set_global_variable = { name = te_pa_sc_cnp_levels value = 0 }
+		}
+		change_global_variable = { name = te_pa_sc_cnp_of add = 1 }
+		change_global_variable = { name = te_pa_sc_cnp_levels add = var:te_pa_cn_lv_now }
+		if = {
+			limit = { var:te_pa_cn_lv_now > 0 }
+			change_global_variable = { name = te_pa_sc_cnp_owned add = 1 }
+		}
+	}
+}
+
+# Country scope, each month (te_pa_ex_monthly). A host gone disarms the check for the next; the armed host a month or
+# more on reads it, unless its modifier has gone meanwhile (its concessions closed, the rule off), which disarms it.
+te_pa_cn_priv_debug_read = {
+	if = {
+		limit = {
+			has_global_variable = te_pa_sc_cnp_armed
+			NOT = { has_global_variable = te_pa_sc_cnp_done }
+		}
+		if = {
+			limit = { NOT = { global_var:te_pa_sc_cnp_host ?= { is_country_alive = yes } } }
+			te_pa_cn_priv_debug_disarm = yes
+		}
+		else_if = {
+			limit = {
+				global_var:te_pa_sc_cnp_host ?= this
+				te_history_month_index > global_var:te_pa_sc_cnp_month
+			}
+			if = {
+				limit = { NOT = { has_modifier = te_pa_cn_host_privileges } }
+				te_pa_cn_priv_debug_disarm = yes
+			}
+			else = {
+				set_global_variable = { name = te_pa_sc_cnp_done value = 1 }
+				set_global_variable = { name = te_pa_sc_cnp_after value = te_pa_cn_priv_mirror_read }
+				if = {
+					limit = { NOT = { has_global_variable = te_pa_sc_cnp_of } }
+					set_global_variable = { name = te_pa_sc_cnp_of value = 0 }
+					set_global_variable = { name = te_pa_sc_cnp_owned value = 0 }
+					set_global_variable = { name = te_pa_sc_cnp_levels value = 0 }
+				}
+				if = {
+					limit = { global_var:te_pa_sc_cnp_after >= te_pa_cn_priv_check_line }
+					debug_log = "TE_SELF_CHECK OK cn_privilege_cost want=[GetGlobalVariable('te_pa_sc_cnp_want').GetValue|1] before=[GetGlobalVariable('te_pa_sc_cnp_before').GetValue|1] after=[GetGlobalVariable('te_pa_sc_cnp_after').GetValue|1] owned=[GetGlobalVariable('te_pa_sc_cnp_owned').GetValue|0] of=[GetGlobalVariable('te_pa_sc_cnp_of').GetValue|0] levels=[GetGlobalVariable('te_pa_sc_cnp_levels').GetValue|0] country=[THIS.GetCountry.GetTagName] (Concession Privileges' country_expenses_add = 1 at the multiplier var:te_pa_cn_priv_wk reaches the host's budget and its Breakdown mirror; owned above 0 says levels_owned_by_country(scope:te_pa_home) reads as a value) date=[TimeKeeper.GetCurrentDate.GetString]"
+				}
+				else = {
+					debug_log = "TE_SELF_CHECK BROKEN cn_privilege_cost want=[GetGlobalVariable('te_pa_sc_cnp_want').GetValue|1] before=[GetGlobalVariable('te_pa_sc_cnp_before').GetValue|1] after=[GetGlobalVariable('te_pa_sc_cnp_after').GetValue|1] owned=[GetGlobalVariable('te_pa_sc_cnp_owned').GetValue|0] of=[GetGlobalVariable('te_pa_sc_cnp_of').GetValue|0] levels=[GetGlobalVariable('te_pa_sc_cnp_levels').GetValue|0] country=[THIS.GetCountry.GetTagName] (after-before below want: the multiplier var:te_pa_cn_priv_wk didn't resolve against the host, or modifier: doesn't read the mirror; another Energy and Industry program ending the same month moves the sum too. Fallback: the cost charged to the treasury once a month outside the weekly budget, with an OUTSIDE_THE_BUDGET line in the Breakdown) date=[TimeKeeper.GetCurrentDate.GetString]"
+				}
+				remove_global_variable = te_pa_sc_cnp_after
+				remove_global_variable = te_pa_sc_cnp_of
+				remove_global_variable = te_pa_sc_cnp_owned
+				remove_global_variable = te_pa_sc_cnp_levels
+				te_pa_cn_priv_debug_disarm = yes
+			}
+		}
+	}
+}
+
+te_pa_cn_priv_debug_disarm = {
+	remove_global_variable = te_pa_sc_cnp_armed
+	if = { limit = { has_global_variable = te_pa_sc_cnp_host } remove_global_variable = te_pa_sc_cnp_host }
+	if = { limit = { has_global_variable = te_pa_sc_cnp_month } remove_global_variable = te_pa_sc_cnp_month }
+	if = { limit = { has_global_variable = te_pa_sc_cnp_want } remove_global_variable = te_pa_sc_cnp_want }
+	if = { limit = { has_global_variable = te_pa_sc_cnp_before } remove_global_variable = te_pa_sc_cnp_before }
 }

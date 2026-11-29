@@ -24,7 +24,7 @@
 #   te_pa_row (its row container) | te_pa_n_failing, te_pa_n_big (a notice's crossing, set until back below)
 #   te_pa_funds_fill (the tab's Funds bar, 0-1, written by te_pa_row_sync)
 #   Funds (second pass § 6.1): te_pa_ret_q, te_pa_rent_q (the quarter's retained sum and its cartel's part);
-#   te_pa_inc_<src>_acc / _y (income by source: ret, rent, conc, relief, other) and te_pa_out_<use>_acc / _y
+#   te_pa_inc_<src>_acc / _y (income by source: ret, rent, conc, relief, other, trade) and te_pa_out_<use>_acc / _y
 #   (spending by use: points, upkeep, found, camp, tech, labor, abroad, other), the year so far and the last year
 
 # ---------------------------------------------------------------------------
@@ -530,7 +530,7 @@ te_pa_quarter = {
 	every_company = {
 		limit = { has_variable = te_pa_init }
 		# Second pass § 6.3: the quarter's income first, so the holdings' buying knows half of it (te_pa_strength_effects.txt);
-		# a concession's yield joins the next quarter's.
+		# a concession's privilege is paid at its own step in te_pa_abroad_firm_quarter, after the buying at home.
 		te_pa_accrue = yes
 		te_pa_strength_quarter_start = yes
 		# Task 8: its relief line's payment and cost, its retrenchment's next cut, before the holdings' upkeep
@@ -560,6 +560,9 @@ te_pa_quarter = {
 	# (te_pa_abroad_effects.txt).
 	te_pa_ex_ai_quarter = yes
 	te_pa_ab_refresh = yes
+	# The Concessions track's C3: Concession Privileges, this country's cost of the foreign concessions in its states,
+	# from what each paid its firm a week at its last quarter (plan P11; te_pa_abroad_effects.txt).
+	te_pa_cn_host_refresh = yes
 	# Task 10: the country modifiers of defiance, a broken pledge, a reversal and a play pressed; an AI government's
 	# suit against a defiant firm (te_pa_protect_effects.txt).
 	te_pa_pr_quarter = yes
@@ -608,8 +611,9 @@ te_pa_accrue = {
 # the pool holds, 0 once private ownership has ended, never below 0), and that sum leaves the home investment pool
 # now: staged on the firm (te_pa_ret_q) and copied to the owner through the saved scope's variable, never a saved
 # scope value. At the cap, or from an empty pool, the sum is 0 and nothing is debited. The sum is credited in its
-# three parts (the cartel's rents, the concessions' share, the rest), which add up to it; te_pa_rent_q keeps the
-# cartel's part for the Levy on Rents (te_pa_levy_quarter_value). Self-check funds_retained around the debit.
+# two parts (the cartel's rents, the rest), which add up to it; te_pa_rent_q keeps the cartel's part for the Levy on
+# Rents (te_pa_levy_quarter_value). A concession's privilege is its host's, paid at the concession's quarter
+# (te_pa_cn_pay, the Concessions track's C3), never out of this pool. Self-check funds_retained around the debit.
 te_pa_retain_quarter = {
 	set_variable = { name = te_pa_ret_q value = te_pa_retain_value }
 	set_variable = { name = te_pa_rent_q value = 0 }
@@ -625,16 +629,7 @@ te_pa_retain_quarter = {
 		}
 		te_pa_debug_retain_read = yes
 		te_pa_income = { AMOUNT = te_pa_ret_rent_value SRC = rent }
-		# The concessions' share from those kept quietly, for the row (te_pa_inc_conc_hid_acc, the firm's own).
-		set_variable = { name = te_pa_conc_hid_q value = te_pa_ret_conc_hid_value }
-		te_pa_income = { AMOUNT = te_pa_ret_conc_value SRC = conc }
 		te_pa_income = { AMOUNT = te_pa_ret_own_value SRC = ret }
-		if = {
-			limit = { NOT = { has_variable = te_pa_inc_conc_hid_acc } }
-			set_variable = { name = te_pa_inc_conc_hid_acc value = 0 }
-		}
-		change_variable = { name = te_pa_inc_conc_hid_acc add = var:te_pa_conc_hid_q }
-		remove_variable = te_pa_conc_hid_q
 	}
 }
 
@@ -647,6 +642,8 @@ te_pa_tally_year = {
 	te_pa_tally_move = { K = inc_conc }
 	te_pa_tally_move = { K = inc_relief }
 	te_pa_tally_move = { K = inc_other }
+	# The Concessions track's C3: a trading post's frontier trade, new money (te_pa_cn_pay).
+	te_pa_tally_move = { K = inc_trade }
 	te_pa_tally_move = { K = out_points }
 	te_pa_tally_move = { K = out_upkeep }
 	te_pa_tally_move = { K = out_found }
@@ -853,6 +850,7 @@ te_pa_row_sync = {
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_inc_conc_shown TO = te_pa_r_inc_conc }
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_inc_relief_y TO = te_pa_r_inc_relief }
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_inc_other_y TO = te_pa_r_inc_other }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_inc_trade_y TO = te_pa_r_inc_trade }
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_out_points_y TO = te_pa_r_out_points }
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_out_upkeep_y TO = te_pa_r_out_upkeep }
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_out_found_y TO = te_pa_r_out_found }

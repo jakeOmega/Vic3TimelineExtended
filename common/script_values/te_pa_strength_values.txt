@@ -159,7 +159,8 @@ te_pa_st_after_wear = {
 # ---------------------------------------------------------------------------
 
 # The quarter's income the half-income limit reads: what the quarter's accrual kept back and credited (te_pa_ret_q,
-# its three parts together, second pass § 6.1), 0 before the firm's first quarter on this build.
+# its two parts together, second pass § 6.1), 0 before the firm's first quarter on this build. A concession's
+# privilege is paid later in the quarter, after the holdings at home have bought (te_pa_cn_pay), and is not in it.
 te_pa_st_income_quarter = {
 	value = te_pa_v_ret_q
 	min = 0
@@ -270,7 +271,7 @@ te_pa_inc_rent_shown_value = {
 	value = 0
 	if = { limit = { var:te_pa_cartel_known ?= 1 } value = te_pa_v_inc_rent_y }
 }
-# A concession kept quietly: its part of the concessions' share shows as retained earnings too.
+# A concession kept quietly: the privilege its host paid for it shows as retained earnings too (te_pa_cn_pay).
 te_pa_v_inc_conc_y = { value = 0 if = { limit = { has_variable = te_pa_inc_conc_y } value = var:te_pa_inc_conc_y } }
 te_pa_v_inc_conc_hid_y = { value = 0 if = { limit = { has_variable = te_pa_inc_conc_hid_y } value = var:te_pa_inc_conc_hid_y } }
 te_pa_inc_conc_shown_value = {

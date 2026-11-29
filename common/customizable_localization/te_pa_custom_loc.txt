@@ -2005,7 +2005,8 @@ te_pa_row_retrench = {
 
 # Task 9: an expulsion's reason on its ledger line (te_pa_l_ex_why, te_pa_abroad_effects.txt's te_pa_ex_expel): 0 the
 # player host's own decision, 1 the Trouble at the concession, 2 a law hostile to foreign property, 3 relations with
-# its home, 4 a firm of the host's own pressing for it.
+# its home, 4 a firm of the host's own pressing for it, 5 what the concession costs the host (the Concessions track,
+# C3).
 te_pa_ledger_ex_why = {
 	type = container
 	random_valid = no
@@ -2024,6 +2025,10 @@ te_pa_ledger_ex_why = {
 	text = {
 		trigger = { var:te_pa_l_ex_why ?= 4 }
 		localization_key = te_pa_ex_why_4
+	}
+	text = {
+		trigger = { var:te_pa_l_ex_why ?= 5 }
+		localization_key = te_pa_ex_why_5
 	}
 	text = {
 		localization_key = te_pa_ex_why_0
@@ -2111,6 +2116,10 @@ te_pa_ex_why_now = {
 	text = {
 		trigger = { var:te_pa_ex_why ?= 4 }
 		localization_key = te_pa_ex_why_note_4
+	}
+	text = {
+		trigger = { var:te_pa_ex_why ?= 5 }
+		localization_key = te_pa_ex_why_note_5
 	}
 	text = {
 		localization_key = te_pa_ex_why_note_0
