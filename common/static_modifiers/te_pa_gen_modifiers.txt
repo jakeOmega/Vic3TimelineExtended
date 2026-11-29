@@ -18032,7 +18032,6 @@ te_pa_post_company_a_markwald_and_company = {
 
 te_pa_concession_company_airbus = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
-	building_group_bg_high_tech_construction_efficiency_add = 0.2
 	building_group_bg_heavy_industry_construction_efficiency_add = 0.2
 }
 
@@ -18045,7 +18044,6 @@ te_pa_concession_company_ajinomoto = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
 	building_group_bg_light_industry_construction_efficiency_add = 0.2
 	building_group_bg_heavy_industry_construction_efficiency_add = 0.2
-	building_group_bg_high_tech_construction_efficiency_add = 0.2
 }
 
 te_pa_post_company_ajinomoto = {
@@ -18150,7 +18148,6 @@ te_pa_post_company_ap_moller = {
 
 te_pa_concession_company_apple = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
-	building_group_bg_high_tech_construction_efficiency_add = 0.2
 	building_group_bg_heavy_industry_construction_efficiency_add = 0.2
 }
 
@@ -18307,7 +18304,6 @@ te_pa_post_company_basic_autarky = {
 te_pa_concession_company_basic_biotechnology = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
 	building_group_bg_heavy_industry_construction_efficiency_add = 0.2
-	building_group_bg_high_tech_construction_efficiency_add = 0.2
 }
 
 te_pa_post_company_basic_biotechnology = {
@@ -18318,7 +18314,6 @@ te_pa_post_company_basic_biotechnology = {
 te_pa_concession_company_basic_chemicals = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
 	building_group_bg_heavy_industry_construction_efficiency_add = 0.2
-	building_group_bg_high_tech_construction_efficiency_add = 0.2
 }
 
 te_pa_post_company_basic_chemicals = {
@@ -18349,7 +18344,6 @@ te_pa_post_company_basic_colonial_plantations_2 = {
 te_pa_concession_company_basic_electrics = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
 	building_group_bg_heavy_industry_construction_efficiency_add = 0.2
-	building_group_bg_high_tech_construction_efficiency_add = 0.2
 }
 
 te_pa_post_company_basic_electrics = {
@@ -18512,7 +18506,6 @@ te_pa_post_company_basic_paper = {
 te_pa_concession_company_basic_power = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
 	building_group_bg_power_construction_efficiency_add = 0.2
-	building_group_bg_clean_power_construction_efficiency_add = 0.2
 }
 
 te_pa_post_company_basic_power = {
@@ -18615,7 +18608,6 @@ te_pa_post_company_basileiades = {
 te_pa_concession_company_bayer = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
 	building_group_bg_heavy_industry_construction_efficiency_add = 0.2
-	building_group_bg_high_tech_construction_efficiency_add = 0.2
 }
 
 te_pa_post_company_bayer = {
@@ -18656,7 +18648,6 @@ te_pa_post_company_bhp_group = {
 
 te_pa_concession_company_biocon = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
-	building_group_bg_high_tech_construction_efficiency_add = 0.2
 	building_group_bg_heavy_industry_construction_efficiency_add = 0.2
 }
 
@@ -18667,7 +18658,6 @@ te_pa_post_company_biocon = {
 
 te_pa_concession_company_biontech = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
-	building_group_bg_high_tech_construction_efficiency_add = 0.2
 	building_group_bg_heavy_industry_construction_efficiency_add = 0.2
 }
 
@@ -18680,7 +18670,6 @@ te_pa_concession_company_blackberry = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
 	building_group_bg_infrastructure_construction_efficiency_add = 0.2
 	building_group_bg_heavy_industry_construction_efficiency_add = 0.2
-	building_group_bg_high_tech_construction_efficiency_add = 0.2
 }
 
 te_pa_post_company_blackberry = {
@@ -18690,7 +18679,6 @@ te_pa_post_company_blackberry = {
 
 te_pa_concession_company_boeing = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
-	building_group_bg_high_tech_construction_efficiency_add = 0.2
 	building_group_bg_heavy_industry_construction_efficiency_add = 0.2
 }
 
@@ -18814,7 +18802,6 @@ te_pa_post_company_caribbean_petroleum = {
 
 te_pa_concession_company_catl = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
-	building_group_bg_high_tech_construction_efficiency_add = 0.2
 	building_group_bg_heavy_industry_construction_efficiency_add = 0.2
 }
 
@@ -18867,7 +18854,6 @@ te_pa_post_company_chr_hansens = {
 te_pa_concession_company_cochlear = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
 	building_group_bg_heavy_industry_construction_efficiency_add = 0.2
-	building_group_bg_high_tech_construction_efficiency_add = 0.2
 }
 
 te_pa_post_company_cochlear = {
@@ -19318,7 +19304,6 @@ te_pa_post_company_gebruder_thonet = {
 
 te_pa_concession_company_genentech = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
-	building_group_bg_high_tech_construction_efficiency_add = 0.2
 	building_group_bg_heavy_industry_construction_efficiency_add = 0.2
 }
 
@@ -19331,7 +19316,6 @@ te_pa_concession_company_general_electric = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
 	building_group_bg_heavy_industry_construction_efficiency_add = 0.2
 	building_group_bg_power_construction_efficiency_add = 0.2
-	building_group_bg_high_tech_construction_efficiency_add = 0.2
 }
 
 te_pa_post_company_general_electric = {
@@ -19363,7 +19347,6 @@ te_pa_post_company_google = {
 
 te_pa_concession_company_gotaverken = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
-	building_group_bg_ship_construction_construction_efficiency_add = 0.2
 	building_group_bg_heavy_industry_construction_efficiency_add = 0.2
 	building_group_bg_light_industry_construction_efficiency_add = 0.2
 }
@@ -19499,7 +19482,6 @@ te_pa_post_company_hp = {
 te_pa_concession_company_huawei = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
 	building_group_bg_infrastructure_construction_efficiency_add = 0.2
-	building_group_bg_high_tech_construction_efficiency_add = 0.2
 	building_group_bg_heavy_industry_construction_efficiency_add = 0.2
 }
 
@@ -20132,7 +20114,6 @@ te_pa_post_company_misr = {
 
 te_pa_concession_company_mitsubishi = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
-	building_group_bg_ship_construction_construction_efficiency_add = 0.2
 	building_group_bg_extraction_construction_efficiency_add = 0.2
 	building_group_bg_light_industry_construction_efficiency_add = 0.2
 }
@@ -20304,7 +20285,6 @@ te_pa_post_company_norsk_hydro = {
 
 te_pa_concession_company_novo_nordisk = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
-	building_group_bg_high_tech_construction_efficiency_add = 0.2
 	building_group_bg_heavy_industry_construction_efficiency_add = 0.2
 }
 
@@ -20520,7 +20500,6 @@ te_pa_post_company_petrobras = {
 te_pa_concession_company_pfizer = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
 	building_group_bg_heavy_industry_construction_efficiency_add = 0.2
-	building_group_bg_high_tech_construction_efficiency_add = 0.2
 }
 
 te_pa_post_company_pfizer = {
@@ -20531,7 +20510,6 @@ te_pa_post_company_pfizer = {
 te_pa_concession_company_philips = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
 	building_group_bg_heavy_industry_construction_efficiency_add = 0.2
-	building_group_bg_high_tech_construction_efficiency_add = 0.2
 }
 
 te_pa_post_company_philips = {
@@ -20681,7 +20659,6 @@ te_pa_post_company_ricordi = {
 te_pa_concession_company_roche = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
 	building_group_bg_heavy_industry_construction_efficiency_add = 0.2
-	building_group_bg_high_tech_construction_efficiency_add = 0.2
 }
 
 te_pa_post_company_roche = {
@@ -20702,7 +20679,6 @@ te_pa_post_company_rodriguez_arguelles_y_cia = {
 te_pa_concession_company_rolls_royce = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
 	building_group_bg_heavy_industry_construction_efficiency_add = 0.2
-	building_group_bg_high_tech_construction_efficiency_add = 0.2
 }
 
 te_pa_post_company_rolls_royce = {
@@ -20722,7 +20698,6 @@ te_pa_post_company_romanian_star = {
 
 te_pa_concession_company_rosatom = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
-	building_group_bg_clean_power_construction_efficiency_add = 0.2
 	building_group_bg_power_construction_efficiency_add = 0.2
 	building_group_bg_high_tech_construction_efficiency_add = 0.2
 }
@@ -20796,7 +20771,6 @@ te_pa_post_company_saint_etienne = {
 
 te_pa_concession_company_samsung = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
-	building_group_bg_high_tech_construction_efficiency_add = 0.2
 	building_group_bg_heavy_industry_construction_efficiency_add = 0.2
 	building_group_bg_ship_construction_construction_efficiency_add = 0.2
 }
@@ -20956,7 +20930,6 @@ te_pa_post_company_sibur = {
 te_pa_concession_company_siemens_and_halske = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
 	building_group_bg_heavy_industry_construction_efficiency_add = 0.2
-	building_group_bg_high_tech_construction_efficiency_add = 0.2
 }
 
 te_pa_post_company_siemens_and_halske = {
@@ -21178,7 +21151,6 @@ te_pa_post_company_tokyo_electric_light_company = {
 te_pa_concession_company_toyota = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
 	building_group_bg_heavy_industry_construction_efficiency_add = 0.2
-	building_group_bg_high_tech_construction_efficiency_add = 0.2
 }
 
 te_pa_post_company_toyota = {
@@ -21292,7 +21264,6 @@ te_pa_post_company_us_steel = {
 te_pa_concession_company_vale = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
 	building_group_bg_extraction_construction_efficiency_add = 0.2
-	building_group_bg_high_tech_construction_efficiency_add = 0.2
 	building_group_bg_heavy_industry_construction_efficiency_add = 0.2
 }
 
@@ -21305,7 +21276,6 @@ te_pa_concession_company_van_vlissingen_en_dudok_van_heel = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
 	building_group_bg_heavy_industry_construction_efficiency_add = 0.2
 	building_group_bg_light_industry_construction_efficiency_add = 0.2
-	building_group_bg_ship_construction_construction_efficiency_add = 0.2
 }
 
 te_pa_post_company_van_vlissingen_en_dudok_van_heel = {

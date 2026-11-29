@@ -721,16 +721,21 @@ class Plan:
         the Concessions track's C4): for each of its building types that is not a company flagship (Sector.plain, plan
         P17: a flagship sits under bg_private_infrastructure and bg_infrastructure, so its group would speed every
         railway and port in the state), the nearest group in its chain whose construction efficiency type
-        (DRAW_TYPE) a definition registers, each group once, in the buildings' order. The first is the one the
-        concession_draw self-check reads (te_pa_gen_cn_draw_read)."""
-        out: list[str] = []
+        (DRAW_TYPE) a definition registers, each group once, in the buildings' order. A group with an ancestor already
+        in the list goes: a building group's modifier reaches its child groups' buildings, so each building is covered
+        once, by the broadest of the type's groups (Rosatom's nuclear plants, bg_clean_power under bg_power, through
+        bg_power). The first is the one the concession_draw self-check reads (te_pa_gen_cn_draw_read)."""
+        nearest: list[str] = []
+        above: dict[str, set] = {}
         for building in sector.plain:
-            for group in (self.chains or {}).get(building, ()):
+            chain = (self.chains or {}).get(building, ())
+            for at, group in enumerate(chain):
                 if DRAW_TYPE.format(group) in self.registered:
-                    if group not in out:
-                        out.append(group)
+                    if group not in nearest:
+                        nearest.append(group)
+                        above[group] = set(chain[at + 1:])
                     break
-        return tuple(out)
+        return tuple(g for g in nearest if not above[g] & set(nearest))
 
     def drawless_types(self) -> list[str]:
         """The firm types whose concession draws nothing: no building type of theirs but a flagship reaches a group

@@ -104,6 +104,14 @@ class DrawModifierTest(unittest.TestCase):
         self.assertEqual({g for g in CE_GROUPS if DRAW.format(g) in registered}, CE_GROUPS)
         self.assertGreaterEqual(len(used), 10)
 
+    def ancestors(self, group, sector) -> set:
+        """The groups above `group` in the chain of a building of the sector that sits under it."""
+        for b in sector.plain:
+            chain = self.data.group_chain(b)
+            if group in chain:
+                return set(chain[chain.index(group) + 1:])
+        return set()
+
     def test_the_draw_groups_are_the_types_groups(self):
         registered = gen.registered_types()
 
@@ -113,11 +121,12 @@ class DrawModifierTest(unittest.TestCase):
         by = {s.company: s for s in self.plan.sectors}
         # A.P. Moller: its shipyard's nearest group is bg_ship_construction, not bg_light_industry above it; its
         # flagship wharf (bg_company_buildings, under bg_private_infrastructure and bg_infrastructure) is left out.
-        # Rosatom: the nuclear plant's bg_clean_power (not bg_power above it), the power plant's bg_power, the
-        # fabricator's bg_high_tech (not bg_heavy_industry); its flagship left out.
+        # Rosatom: the nuclear plant's bg_clean_power, the power plant's bg_power, the fabricator's bg_high_tech (not
+        # bg_heavy_industry); bg_clean_power sits under bg_power, whose line already reaches the nuclear plant, so it
+        # goes; its flagship is left out.
         expected = {
             "company_ap_moller": ("bg_ship_construction",),
-            "company_rosatom": ("bg_clean_power", "bg_power", "bg_high_tech"),
+            "company_rosatom": ("bg_power", "bg_high_tech"),
         }
         for company, groups in expected.items():
             s = by[company]
@@ -127,14 +136,43 @@ class DrawModifierTest(unittest.TestCase):
                     g = nearest(b)
                     if g and g not in worked:
                         worked.append(g)
+                worked = [g for g in worked if not self.ancestors(g, s) & set(worked)]
                 self.assertEqual(tuple(worked), groups)
                 self.assertEqual(self.plan.draw_groups(s), groups)
                 flagships = set(s.buildings) - set(s.plain)
                 self.assertTrue(flagships)
                 self.assertTrue(all("bg_infrastructure" in self.data.group_chain(b) for b in flagships))
                 self.assertNotIn("bg_infrastructure", self.plan.draw_groups(s))
-                # the ancestor of the nearest group is registered too, and still not taken
-                self.assertIn(DRAW.format(self.data.group_chain(s.plain[0])[1]), registered)
+        # the shipyard's parent group is registered too, and still not taken: the nearest group is
+        shipyard = by["company_ap_moller"].plain[0]
+        self.assertEqual(self.data.group_chain(shipyard)[:2], ["bg_ship_construction", "bg_light_industry"])
+        self.assertIn(DRAW.format("bg_light_industry"), registered)
+        # Rosatom's nuclear plant is reached once, through bg_power, its parent
+        self.assertEqual(self.data.group_chain("building_nuclear_plant"), ["bg_clean_power", "bg_power"])
+
+    def test_no_draw_group_sits_under_another(self):
+        # A building group's modifier reaches its child groups' buildings (as vanilla's
+        # building_group_bg_agriculture_throughput_add reaches every farm), so a type drawing a group and one of its
+        # ancestors would speed the child's buildings twice: each building is covered once, by the broadest group.
+        under = 0
+        for s in self.plan.sectors:
+            groups = self.plan.draw_groups(s)
+            with self.subTest(company=s.company):
+                self.assertFalse({g for g in groups if self.ancestors(g, s) & set(groups)})
+                # and every plain building is still reached by one of the type's groups, unless the type draws none
+                if groups:
+                    for b in s.plain:
+                        reached = [g for g in self.data.group_chain(b) if g in groups]
+                        if any(DRAW.format(g) in self.plan.registered for g in self.data.group_chain(b)):
+                            self.assertEqual(len(reached), 1, b)
+            # a type that had a group and its ancestor before this rule
+            nearest = []
+            for b in s.plain:
+                g = next((g for g in self.data.group_chain(b) if DRAW.format(g) in self.plan.registered), None)
+                if g and g not in nearest:
+                    nearest.append(g)
+            under += len(nearest) > len(groups)
+        self.assertEqual(under, 30)
 
     def test_types_with_no_draw_are_listed(self):
         self.assertEqual(self.plan.drawless_types(), DRAWLESS)

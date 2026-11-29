@@ -18855,7 +18855,7 @@ te_pa_gen_cn_came_levels = {
 te_pa_gen_cn_draw_read = {
 	value = 0
 	if = { limit = { global_var:te_pa_sc_cnd_type ?= 1 } value = modifier:building_group_bg_agriculture_construction_efficiency_add }  # company_a_markwald_and_company
-	else_if = { limit = { global_var:te_pa_sc_cnd_type ?= 2 } value = modifier:building_group_bg_high_tech_construction_efficiency_add }  # company_airbus
+	else_if = { limit = { global_var:te_pa_sc_cnd_type ?= 2 } value = modifier:building_group_bg_heavy_industry_construction_efficiency_add }  # company_airbus
 	else_if = { limit = { global_var:te_pa_sc_cnd_type ?= 3 } value = modifier:building_group_bg_light_industry_construction_efficiency_add }  # company_ajinomoto
 	else_if = { limit = { global_var:te_pa_sc_cnd_type ?= 4 } value = modifier:building_group_bg_ship_construction_construction_efficiency_add }  # company_aker_mek
 	else_if = { limit = { global_var:te_pa_sc_cnd_type ?= 5 } value = modifier:building_group_bg_infrastructure_construction_efficiency_add }  # company_alibaba
@@ -18866,7 +18866,7 @@ te_pa_gen_cn_draw_read = {
 	else_if = { limit = { global_var:te_pa_sc_cnd_type ?= 10 } value = modifier:building_group_bg_extraction_construction_efficiency_add }  # company_anglo_sicilian_sulphur_company
 	else_if = { limit = { global_var:te_pa_sc_cnd_type ?= 11 } value = modifier:building_group_bg_military_industry_construction_efficiency_add }  # company_ansaldo
 	else_if = { limit = { global_var:te_pa_sc_cnd_type ?= 12 } value = modifier:building_group_bg_ship_construction_construction_efficiency_add }  # company_ap_moller
-	else_if = { limit = { global_var:te_pa_sc_cnd_type ?= 13 } value = modifier:building_group_bg_high_tech_construction_efficiency_add }  # company_apple
+	else_if = { limit = { global_var:te_pa_sc_cnd_type ?= 13 } value = modifier:building_group_bg_heavy_industry_construction_efficiency_add }  # company_apple
 	else_if = { limit = { global_var:te_pa_sc_cnd_type ?= 14 } value = modifier:building_group_bg_agriculture_construction_efficiency_add }  # company_argentinian_wine
 	else_if = { limit = { global_var:te_pa_sc_cnd_type ?= 15 } value = modifier:building_group_bg_ship_construction_construction_efficiency_add }  # company_armstrong_whitworth
 	else_if = { limit = { global_var:te_pa_sc_cnd_type ?= 16 } value = modifier:building_group_bg_light_industry_construction_efficiency_add }  # company_asml
@@ -18914,10 +18914,10 @@ te_pa_gen_cn_draw_read = {
 	else_if = { limit = { global_var:te_pa_sc_cnd_type ?= 59 } value = modifier:building_group_bg_extraction_construction_efficiency_add }  # company_bengal_coal_company
 	else_if = { limit = { global_var:te_pa_sc_cnd_type ?= 60 } value = modifier:building_group_bg_high_tech_construction_efficiency_add }  # company_bgi
 	else_if = { limit = { global_var:te_pa_sc_cnd_type ?= 61 } value = modifier:building_group_bg_extraction_construction_efficiency_add }  # company_bhp_group
-	else_if = { limit = { global_var:te_pa_sc_cnd_type ?= 62 } value = modifier:building_group_bg_high_tech_construction_efficiency_add }  # company_biocon
-	else_if = { limit = { global_var:te_pa_sc_cnd_type ?= 63 } value = modifier:building_group_bg_high_tech_construction_efficiency_add }  # company_biontech
+	else_if = { limit = { global_var:te_pa_sc_cnd_type ?= 62 } value = modifier:building_group_bg_heavy_industry_construction_efficiency_add }  # company_biocon
+	else_if = { limit = { global_var:te_pa_sc_cnd_type ?= 63 } value = modifier:building_group_bg_heavy_industry_construction_efficiency_add }  # company_biontech
 	else_if = { limit = { global_var:te_pa_sc_cnd_type ?= 64 } value = modifier:building_group_bg_infrastructure_construction_efficiency_add }  # company_blackberry
-	else_if = { limit = { global_var:te_pa_sc_cnd_type ?= 65 } value = modifier:building_group_bg_high_tech_construction_efficiency_add }  # company_boeing
+	else_if = { limit = { global_var:te_pa_sc_cnd_type ?= 65 } value = modifier:building_group_bg_heavy_industry_construction_efficiency_add }  # company_boeing
 	else_if = { limit = { global_var:te_pa_sc_cnd_type ?= 66 } value = modifier:building_group_bg_extraction_construction_efficiency_add }  # company_bolckow_vaughan
 	else_if = { limit = { global_var:te_pa_sc_cnd_type ?= 67 } value = modifier:building_group_bg_extraction_construction_efficiency_add }  # company_bombay_burmah_trading_corporation
 	else_if = { limit = { global_var:te_pa_sc_cnd_type ?= 68 } value = modifier:building_group_bg_light_industry_construction_efficiency_add }  # company_bombay_dyeing_company
@@ -18929,7 +18929,7 @@ te_pa_gen_cn_draw_read = {
 	else_if = { limit = { global_var:te_pa_sc_cnd_type ?= 74 } value = modifier:building_group_bg_high_tech_construction_efficiency_add }  # company_bytedance
 	else_if = { limit = { global_var:te_pa_sc_cnd_type ?= 75 } value = modifier:building_group_bg_power_construction_efficiency_add }  # company_calcutta_electric
 	else_if = { limit = { global_var:te_pa_sc_cnd_type ?= 76 } value = modifier:building_group_bg_extraction_construction_efficiency_add }  # company_caribbean_petroleum
-	else_if = { limit = { global_var:te_pa_sc_cnd_type ?= 77 } value = modifier:building_group_bg_high_tech_construction_efficiency_add }  # company_catl
+	else_if = { limit = { global_var:te_pa_sc_cnd_type ?= 77 } value = modifier:building_group_bg_heavy_industry_construction_efficiency_add }  # company_catl
 	else_if = { limit = { global_var:te_pa_sc_cnd_type ?= 78 } value = modifier:building_group_bg_extraction_construction_efficiency_add }  # company_ccci
 	else_if = { limit = { global_var:te_pa_sc_cnd_type ?= 79 } value = modifier:building_group_bg_infrastructure_construction_efficiency_add }  # company_cfr
 	else_if = { limit = { global_var:te_pa_sc_cnd_type ?= 80 } value = modifier:building_group_bg_agriculture_construction_efficiency_add }  # company_cgv
@@ -18976,11 +18976,11 @@ te_pa_gen_cn_draw_read = {
 	else_if = { limit = { global_var:te_pa_sc_cnd_type ?= 122 } value = modifier:building_group_bg_extraction_construction_efficiency_add }  # company_galician_carpathian_oil
 	else_if = { limit = { global_var:te_pa_sc_cnd_type ?= 123 } value = modifier:building_group_bg_extraction_construction_efficiency_add }  # company_gazprom
 	else_if = { limit = { global_var:te_pa_sc_cnd_type ?= 124 } value = modifier:building_group_bg_light_industry_construction_efficiency_add }  # company_gebruder_thonet
-	else_if = { limit = { global_var:te_pa_sc_cnd_type ?= 125 } value = modifier:building_group_bg_high_tech_construction_efficiency_add }  # company_genentech
+	else_if = { limit = { global_var:te_pa_sc_cnd_type ?= 125 } value = modifier:building_group_bg_heavy_industry_construction_efficiency_add }  # company_genentech
 	else_if = { limit = { global_var:te_pa_sc_cnd_type ?= 126 } value = modifier:building_group_bg_heavy_industry_construction_efficiency_add }  # company_general_electric
 	else_if = { limit = { global_var:te_pa_sc_cnd_type ?= 127 } value = modifier:building_group_bg_light_industry_construction_efficiency_add }  # company_getzner_mutter
 	else_if = { limit = { global_var:te_pa_sc_cnd_type ?= 128 } value = modifier:building_group_bg_infrastructure_construction_efficiency_add }  # company_google
-	else_if = { limit = { global_var:te_pa_sc_cnd_type ?= 129 } value = modifier:building_group_bg_ship_construction_construction_efficiency_add }  # company_gotaverken
+	else_if = { limit = { global_var:te_pa_sc_cnd_type ?= 129 } value = modifier:building_group_bg_heavy_industry_construction_efficiency_add }  # company_gotaverken
 	else_if = { limit = { global_var:te_pa_sc_cnd_type ?= 130 } value = modifier:building_group_bg_plantations_construction_efficiency_add }  # company_gran_azucarera
 	else_if = { limit = { global_var:te_pa_sc_cnd_type ?= 131 } value = modifier:building_group_bg_infrastructure_construction_efficiency_add }  # company_great_indian_railway
 	else_if = { limit = { global_var:te_pa_sc_cnd_type ?= 132 } value = modifier:building_group_bg_plantations_construction_efficiency_add }  # company_grodno_tobacco
@@ -19053,7 +19053,7 @@ te_pa_gen_cn_draw_read = {
 	else_if = { limit = { global_var:te_pa_sc_cnd_type ?= 199 } value = modifier:building_group_bg_high_tech_construction_efficiency_add }  # company_microsoft
 	else_if = { limit = { global_var:te_pa_sc_cnd_type ?= 200 } value = modifier:building_group_bg_extraction_construction_efficiency_add }  # company_mines_anzin
 	else_if = { limit = { global_var:te_pa_sc_cnd_type ?= 201 } value = modifier:building_group_bg_light_industry_construction_efficiency_add }  # company_misr
-	else_if = { limit = { global_var:te_pa_sc_cnd_type ?= 202 } value = modifier:building_group_bg_ship_construction_construction_efficiency_add }  # company_mitsubishi
+	else_if = { limit = { global_var:te_pa_sc_cnd_type ?= 202 } value = modifier:building_group_bg_extraction_construction_efficiency_add }  # company_mitsubishi
 	else_if = { limit = { global_var:te_pa_sc_cnd_type ?= 203 } value = modifier:building_group_bg_light_industry_construction_efficiency_add }  # company_mitsui
 	else_if = { limit = { global_var:te_pa_sc_cnd_type ?= 204 } value = modifier:building_group_bg_heavy_industry_construction_efficiency_add }  # company_monsanto
 	else_if = { limit = { global_var:te_pa_sc_cnd_type ?= 205 } value = modifier:building_group_bg_plantations_construction_efficiency_add }  # company_moscow_irrigation_company
@@ -19069,7 +19069,7 @@ te_pa_gen_cn_draw_read = {
 	else_if = { limit = { global_var:te_pa_sc_cnd_type ?= 215 } value = modifier:building_group_bg_light_industry_construction_efficiency_add }  # company_noda_shoyu
 	else_if = { limit = { global_var:te_pa_sc_cnd_type ?= 216 } value = modifier:building_group_bg_light_industry_construction_efficiency_add }  # company_nokia
 	else_if = { limit = { global_var:te_pa_sc_cnd_type ?= 217 } value = modifier:building_group_bg_heavy_industry_construction_efficiency_add }  # company_norsk_hydro
-	else_if = { limit = { global_var:te_pa_sc_cnd_type ?= 218 } value = modifier:building_group_bg_high_tech_construction_efficiency_add }  # company_novo_nordisk
+	else_if = { limit = { global_var:te_pa_sc_cnd_type ?= 218 } value = modifier:building_group_bg_heavy_industry_construction_efficiency_add }  # company_novo_nordisk
 	else_if = { limit = { global_var:te_pa_sc_cnd_type ?= 219 } value = modifier:building_group_bg_high_tech_construction_efficiency_add }  # company_nvidia
 	else_if = { limit = { global_var:te_pa_sc_cnd_type ?= 220 } value = modifier:building_group_bg_heavy_industry_construction_efficiency_add }  # company_oesterreichisch_alpine_montangesellschaft
 	else_if = { limit = { global_var:te_pa_sc_cnd_type ?= 221 } value = modifier:building_group_bg_military_industry_construction_efficiency_add }  # company_oevg
@@ -19108,14 +19108,14 @@ te_pa_gen_cn_draw_read = {
 	else_if = { limit = { global_var:te_pa_sc_cnd_type ?= 255 } value = modifier:building_group_bg_plantations_construction_efficiency_add }  # company_rodriguez_arguelles_y_cia
 	else_if = { limit = { global_var:te_pa_sc_cnd_type ?= 256 } value = modifier:building_group_bg_heavy_industry_construction_efficiency_add }  # company_rolls_royce
 	else_if = { limit = { global_var:te_pa_sc_cnd_type ?= 257 } value = modifier:building_group_bg_extraction_construction_efficiency_add }  # company_romanian_star
-	else_if = { limit = { global_var:te_pa_sc_cnd_type ?= 258 } value = modifier:building_group_bg_clean_power_construction_efficiency_add }  # company_rosatom
+	else_if = { limit = { global_var:te_pa_sc_cnd_type ?= 258 } value = modifier:building_group_bg_power_construction_efficiency_add }  # company_rosatom
 	else_if = { limit = { global_var:te_pa_sc_cnd_type ?= 259 } value = modifier:building_group_bg_high_tech_construction_efficiency_add }  # company_roscosmos
 	else_if = { limit = { global_var:te_pa_sc_cnd_type ?= 260 } value = modifier:building_group_bg_high_tech_construction_efficiency_add }  # company_rosen_association
 	else_if = { limit = { global_var:te_pa_sc_cnd_type ?= 261 } value = modifier:building_group_bg_military_industry_construction_efficiency_add }  # company_rossi
 	else_if = { limit = { global_var:te_pa_sc_cnd_type ?= 262 } value = modifier:building_group_bg_extraction_construction_efficiency_add }  # company_russian_american_company
 	else_if = { limit = { global_var:te_pa_sc_cnd_type ?= 263 } value = modifier:building_group_bg_heavy_industry_construction_efficiency_add }  # company_russo-baltic_wagon_factory
 	else_if = { limit = { global_var:te_pa_sc_cnd_type ?= 264 } value = modifier:building_group_bg_military_industry_construction_efficiency_add }  # company_saint_etienne
-	else_if = { limit = { global_var:te_pa_sc_cnd_type ?= 265 } value = modifier:building_group_bg_high_tech_construction_efficiency_add }  # company_samsung
+	else_if = { limit = { global_var:te_pa_sc_cnd_type ?= 265 } value = modifier:building_group_bg_heavy_industry_construction_efficiency_add }  # company_samsung
 	else_if = { limit = { global_var:te_pa_sc_cnd_type ?= 266 } value = modifier:building_group_bg_light_industry_construction_efficiency_add }  # company_san_miguel
 	else_if = { limit = { global_var:te_pa_sc_cnd_type ?= 267 } value = modifier:building_group_bg_infrastructure_construction_efficiency_add }  # company_sao_paulo_railway
 	else_if = { limit = { global_var:te_pa_sc_cnd_type ?= 268 } value = modifier:building_group_bg_high_tech_construction_efficiency_add }  # company_sap
@@ -19181,7 +19181,7 @@ te_pa_gen_cn_draw_read = {
 te_pa_gen_cn_draw_levels = {
 	value = 0
 	if = { limit = { global_var:te_pa_sc_cnd_type ?= 1 } every_scope_building = { limit = { is_building_group = bg_agriculture } add = level } }  # company_a_markwald_and_company
-	else_if = { limit = { global_var:te_pa_sc_cnd_type ?= 2 } every_scope_building = { limit = { is_building_group = bg_high_tech } add = level } }  # company_airbus
+	else_if = { limit = { global_var:te_pa_sc_cnd_type ?= 2 } every_scope_building = { limit = { is_building_group = bg_heavy_industry } add = level } }  # company_airbus
 	else_if = { limit = { global_var:te_pa_sc_cnd_type ?= 3 } every_scope_building = { limit = { is_building_group = bg_light_industry } add = level } }  # company_ajinomoto
 	else_if = { limit = { global_var:te_pa_sc_cnd_type ?= 4 } every_scope_building = { limit = { is_building_group = bg_ship_construction } add = level } }  # company_aker_mek
 	else_if = { limit = { global_var:te_pa_sc_cnd_type ?= 5 } every_scope_building = { limit = { is_building_group = bg_infrastructure } add = level } }  # company_alibaba
@@ -19192,7 +19192,7 @@ te_pa_gen_cn_draw_levels = {
 	else_if = { limit = { global_var:te_pa_sc_cnd_type ?= 10 } every_scope_building = { limit = { is_building_group = bg_extraction } add = level } }  # company_anglo_sicilian_sulphur_company
 	else_if = { limit = { global_var:te_pa_sc_cnd_type ?= 11 } every_scope_building = { limit = { is_building_group = bg_military_industry } add = level } }  # company_ansaldo
 	else_if = { limit = { global_var:te_pa_sc_cnd_type ?= 12 } every_scope_building = { limit = { is_building_group = bg_ship_construction } add = level } }  # company_ap_moller
-	else_if = { limit = { global_var:te_pa_sc_cnd_type ?= 13 } every_scope_building = { limit = { is_building_group = bg_high_tech } add = level } }  # company_apple
+	else_if = { limit = { global_var:te_pa_sc_cnd_type ?= 13 } every_scope_building = { limit = { is_building_group = bg_heavy_industry } add = level } }  # company_apple
 	else_if = { limit = { global_var:te_pa_sc_cnd_type ?= 14 } every_scope_building = { limit = { is_building_group = bg_agriculture } add = level } }  # company_argentinian_wine
 	else_if = { limit = { global_var:te_pa_sc_cnd_type ?= 15 } every_scope_building = { limit = { is_building_group = bg_ship_construction } add = level } }  # company_armstrong_whitworth
 	else_if = { limit = { global_var:te_pa_sc_cnd_type ?= 16 } every_scope_building = { limit = { is_building_group = bg_light_industry } add = level } }  # company_asml
@@ -19240,10 +19240,10 @@ te_pa_gen_cn_draw_levels = {
 	else_if = { limit = { global_var:te_pa_sc_cnd_type ?= 59 } every_scope_building = { limit = { is_building_group = bg_extraction } add = level } }  # company_bengal_coal_company
 	else_if = { limit = { global_var:te_pa_sc_cnd_type ?= 60 } every_scope_building = { limit = { is_building_group = bg_high_tech } add = level } }  # company_bgi
 	else_if = { limit = { global_var:te_pa_sc_cnd_type ?= 61 } every_scope_building = { limit = { is_building_group = bg_extraction } add = level } }  # company_bhp_group
-	else_if = { limit = { global_var:te_pa_sc_cnd_type ?= 62 } every_scope_building = { limit = { is_building_group = bg_high_tech } add = level } }  # company_biocon
-	else_if = { limit = { global_var:te_pa_sc_cnd_type ?= 63 } every_scope_building = { limit = { is_building_group = bg_high_tech } add = level } }  # company_biontech
+	else_if = { limit = { global_var:te_pa_sc_cnd_type ?= 62 } every_scope_building = { limit = { is_building_group = bg_heavy_industry } add = level } }  # company_biocon
+	else_if = { limit = { global_var:te_pa_sc_cnd_type ?= 63 } every_scope_building = { limit = { is_building_group = bg_heavy_industry } add = level } }  # company_biontech
 	else_if = { limit = { global_var:te_pa_sc_cnd_type ?= 64 } every_scope_building = { limit = { is_building_group = bg_infrastructure } add = level } }  # company_blackberry
-	else_if = { limit = { global_var:te_pa_sc_cnd_type ?= 65 } every_scope_building = { limit = { is_building_group = bg_high_tech } add = level } }  # company_boeing
+	else_if = { limit = { global_var:te_pa_sc_cnd_type ?= 65 } every_scope_building = { limit = { is_building_group = bg_heavy_industry } add = level } }  # company_boeing
 	else_if = { limit = { global_var:te_pa_sc_cnd_type ?= 66 } every_scope_building = { limit = { is_building_group = bg_extraction } add = level } }  # company_bolckow_vaughan
 	else_if = { limit = { global_var:te_pa_sc_cnd_type ?= 67 } every_scope_building = { limit = { is_building_group = bg_extraction } add = level } }  # company_bombay_burmah_trading_corporation
 	else_if = { limit = { global_var:te_pa_sc_cnd_type ?= 68 } every_scope_building = { limit = { is_building_group = bg_light_industry } add = level } }  # company_bombay_dyeing_company
@@ -19255,7 +19255,7 @@ te_pa_gen_cn_draw_levels = {
 	else_if = { limit = { global_var:te_pa_sc_cnd_type ?= 74 } every_scope_building = { limit = { is_building_group = bg_high_tech } add = level } }  # company_bytedance
 	else_if = { limit = { global_var:te_pa_sc_cnd_type ?= 75 } every_scope_building = { limit = { is_building_group = bg_power } add = level } }  # company_calcutta_electric
 	else_if = { limit = { global_var:te_pa_sc_cnd_type ?= 76 } every_scope_building = { limit = { is_building_group = bg_extraction } add = level } }  # company_caribbean_petroleum
-	else_if = { limit = { global_var:te_pa_sc_cnd_type ?= 77 } every_scope_building = { limit = { is_building_group = bg_high_tech } add = level } }  # company_catl
+	else_if = { limit = { global_var:te_pa_sc_cnd_type ?= 77 } every_scope_building = { limit = { is_building_group = bg_heavy_industry } add = level } }  # company_catl
 	else_if = { limit = { global_var:te_pa_sc_cnd_type ?= 78 } every_scope_building = { limit = { is_building_group = bg_extraction } add = level } }  # company_ccci
 	else_if = { limit = { global_var:te_pa_sc_cnd_type ?= 79 } every_scope_building = { limit = { is_building_group = bg_infrastructure } add = level } }  # company_cfr
 	else_if = { limit = { global_var:te_pa_sc_cnd_type ?= 80 } every_scope_building = { limit = { is_building_group = bg_agriculture } add = level } }  # company_cgv
@@ -19302,11 +19302,11 @@ te_pa_gen_cn_draw_levels = {
 	else_if = { limit = { global_var:te_pa_sc_cnd_type ?= 122 } every_scope_building = { limit = { is_building_group = bg_extraction } add = level } }  # company_galician_carpathian_oil
 	else_if = { limit = { global_var:te_pa_sc_cnd_type ?= 123 } every_scope_building = { limit = { is_building_group = bg_extraction } add = level } }  # company_gazprom
 	else_if = { limit = { global_var:te_pa_sc_cnd_type ?= 124 } every_scope_building = { limit = { is_building_group = bg_light_industry } add = level } }  # company_gebruder_thonet
-	else_if = { limit = { global_var:te_pa_sc_cnd_type ?= 125 } every_scope_building = { limit = { is_building_group = bg_high_tech } add = level } }  # company_genentech
+	else_if = { limit = { global_var:te_pa_sc_cnd_type ?= 125 } every_scope_building = { limit = { is_building_group = bg_heavy_industry } add = level } }  # company_genentech
 	else_if = { limit = { global_var:te_pa_sc_cnd_type ?= 126 } every_scope_building = { limit = { is_building_group = bg_heavy_industry } add = level } }  # company_general_electric
 	else_if = { limit = { global_var:te_pa_sc_cnd_type ?= 127 } every_scope_building = { limit = { is_building_group = bg_light_industry } add = level } }  # company_getzner_mutter
 	else_if = { limit = { global_var:te_pa_sc_cnd_type ?= 128 } every_scope_building = { limit = { is_building_group = bg_infrastructure } add = level } }  # company_google
-	else_if = { limit = { global_var:te_pa_sc_cnd_type ?= 129 } every_scope_building = { limit = { is_building_group = bg_ship_construction } add = level } }  # company_gotaverken
+	else_if = { limit = { global_var:te_pa_sc_cnd_type ?= 129 } every_scope_building = { limit = { is_building_group = bg_heavy_industry } add = level } }  # company_gotaverken
 	else_if = { limit = { global_var:te_pa_sc_cnd_type ?= 130 } every_scope_building = { limit = { is_building_group = bg_plantations } add = level } }  # company_gran_azucarera
 	else_if = { limit = { global_var:te_pa_sc_cnd_type ?= 131 } every_scope_building = { limit = { is_building_group = bg_infrastructure } add = level } }  # company_great_indian_railway
 	else_if = { limit = { global_var:te_pa_sc_cnd_type ?= 132 } every_scope_building = { limit = { is_building_group = bg_plantations } add = level } }  # company_grodno_tobacco
@@ -19379,7 +19379,7 @@ te_pa_gen_cn_draw_levels = {
 	else_if = { limit = { global_var:te_pa_sc_cnd_type ?= 199 } every_scope_building = { limit = { is_building_group = bg_high_tech } add = level } }  # company_microsoft
 	else_if = { limit = { global_var:te_pa_sc_cnd_type ?= 200 } every_scope_building = { limit = { is_building_group = bg_extraction } add = level } }  # company_mines_anzin
 	else_if = { limit = { global_var:te_pa_sc_cnd_type ?= 201 } every_scope_building = { limit = { is_building_group = bg_light_industry } add = level } }  # company_misr
-	else_if = { limit = { global_var:te_pa_sc_cnd_type ?= 202 } every_scope_building = { limit = { is_building_group = bg_ship_construction } add = level } }  # company_mitsubishi
+	else_if = { limit = { global_var:te_pa_sc_cnd_type ?= 202 } every_scope_building = { limit = { is_building_group = bg_extraction } add = level } }  # company_mitsubishi
 	else_if = { limit = { global_var:te_pa_sc_cnd_type ?= 203 } every_scope_building = { limit = { is_building_group = bg_light_industry } add = level } }  # company_mitsui
 	else_if = { limit = { global_var:te_pa_sc_cnd_type ?= 204 } every_scope_building = { limit = { is_building_group = bg_heavy_industry } add = level } }  # company_monsanto
 	else_if = { limit = { global_var:te_pa_sc_cnd_type ?= 205 } every_scope_building = { limit = { is_building_group = bg_plantations } add = level } }  # company_moscow_irrigation_company
@@ -19395,7 +19395,7 @@ te_pa_gen_cn_draw_levels = {
 	else_if = { limit = { global_var:te_pa_sc_cnd_type ?= 215 } every_scope_building = { limit = { is_building_group = bg_light_industry } add = level } }  # company_noda_shoyu
 	else_if = { limit = { global_var:te_pa_sc_cnd_type ?= 216 } every_scope_building = { limit = { is_building_group = bg_light_industry } add = level } }  # company_nokia
 	else_if = { limit = { global_var:te_pa_sc_cnd_type ?= 217 } every_scope_building = { limit = { is_building_group = bg_heavy_industry } add = level } }  # company_norsk_hydro
-	else_if = { limit = { global_var:te_pa_sc_cnd_type ?= 218 } every_scope_building = { limit = { is_building_group = bg_high_tech } add = level } }  # company_novo_nordisk
+	else_if = { limit = { global_var:te_pa_sc_cnd_type ?= 218 } every_scope_building = { limit = { is_building_group = bg_heavy_industry } add = level } }  # company_novo_nordisk
 	else_if = { limit = { global_var:te_pa_sc_cnd_type ?= 219 } every_scope_building = { limit = { is_building_group = bg_high_tech } add = level } }  # company_nvidia
 	else_if = { limit = { global_var:te_pa_sc_cnd_type ?= 220 } every_scope_building = { limit = { is_building_group = bg_heavy_industry } add = level } }  # company_oesterreichisch_alpine_montangesellschaft
 	else_if = { limit = { global_var:te_pa_sc_cnd_type ?= 221 } every_scope_building = { limit = { is_building_group = bg_military_industry } add = level } }  # company_oevg
@@ -19434,14 +19434,14 @@ te_pa_gen_cn_draw_levels = {
 	else_if = { limit = { global_var:te_pa_sc_cnd_type ?= 255 } every_scope_building = { limit = { is_building_group = bg_plantations } add = level } }  # company_rodriguez_arguelles_y_cia
 	else_if = { limit = { global_var:te_pa_sc_cnd_type ?= 256 } every_scope_building = { limit = { is_building_group = bg_heavy_industry } add = level } }  # company_rolls_royce
 	else_if = { limit = { global_var:te_pa_sc_cnd_type ?= 257 } every_scope_building = { limit = { is_building_group = bg_extraction } add = level } }  # company_romanian_star
-	else_if = { limit = { global_var:te_pa_sc_cnd_type ?= 258 } every_scope_building = { limit = { is_building_group = bg_clean_power } add = level } }  # company_rosatom
+	else_if = { limit = { global_var:te_pa_sc_cnd_type ?= 258 } every_scope_building = { limit = { is_building_group = bg_power } add = level } }  # company_rosatom
 	else_if = { limit = { global_var:te_pa_sc_cnd_type ?= 259 } every_scope_building = { limit = { is_building_group = bg_high_tech } add = level } }  # company_roscosmos
 	else_if = { limit = { global_var:te_pa_sc_cnd_type ?= 260 } every_scope_building = { limit = { is_building_group = bg_high_tech } add = level } }  # company_rosen_association
 	else_if = { limit = { global_var:te_pa_sc_cnd_type ?= 261 } every_scope_building = { limit = { is_building_group = bg_military_industry } add = level } }  # company_rossi
 	else_if = { limit = { global_var:te_pa_sc_cnd_type ?= 262 } every_scope_building = { limit = { is_building_group = bg_extraction } add = level } }  # company_russian_american_company
 	else_if = { limit = { global_var:te_pa_sc_cnd_type ?= 263 } every_scope_building = { limit = { is_building_group = bg_heavy_industry } add = level } }  # company_russo-baltic_wagon_factory
 	else_if = { limit = { global_var:te_pa_sc_cnd_type ?= 264 } every_scope_building = { limit = { is_building_group = bg_military_industry } add = level } }  # company_saint_etienne
-	else_if = { limit = { global_var:te_pa_sc_cnd_type ?= 265 } every_scope_building = { limit = { is_building_group = bg_high_tech } add = level } }  # company_samsung
+	else_if = { limit = { global_var:te_pa_sc_cnd_type ?= 265 } every_scope_building = { limit = { is_building_group = bg_heavy_industry } add = level } }  # company_samsung
 	else_if = { limit = { global_var:te_pa_sc_cnd_type ?= 266 } every_scope_building = { limit = { is_building_group = bg_light_industry } add = level } }  # company_san_miguel
 	else_if = { limit = { global_var:te_pa_sc_cnd_type ?= 267 } every_scope_building = { limit = { is_building_group = bg_infrastructure } add = level } }  # company_sao_paulo_railway
 	else_if = { limit = { global_var:te_pa_sc_cnd_type ?= 268 } every_scope_building = { limit = { is_building_group = bg_high_tech } add = level } }  # company_sap
