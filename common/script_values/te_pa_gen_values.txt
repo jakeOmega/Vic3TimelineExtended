@@ -34,7 +34,8 @@ te_pa_gen_post_colony_growth = 0.25
 # building types and interest groups this file numbers. A mod update that renumbers any of them changes it;
 # the firms, the countries and the states keep the one their numbers were written under (te_pa_g_ver,
 # te_pa_gen_ver, te_pa_st_gen_ver), and a stale one is re-derived or lapses (te_pa_gen_ver_check,
-# te_pa_gen_ver_state, te_pa_core_effects.txt).
+# te_pa_gen_ver_state, te_pa_core_effects.txt), but for one the present numbering strictly extends
+# (te_pa_gen_ver_compatible: private_actors_config.COMPATIBLE_VERSIONS), which is only re-stamped.
 te_pa_gen_version = 44548
 
 # Each good a sector reads: the home market's price over base, less 1, signed, built from both clamped

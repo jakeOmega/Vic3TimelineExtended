@@ -779,6 +779,25 @@ AI_WILL_DO_MIRROR = {
 }
 
 # ---------------------------------------------------------------------------
+# The generator's earlier versions the present numbering strictly extends
+# ---------------------------------------------------------------------------
+
+# te_pa_gen_version (Plan.version) is a CRC of every list the generator numbers: the company types, the goods, the
+# sectors' technologies, the researchable technologies, the laws, the building types and the interest groups. A
+# firm, a country and a state keep the version their numbers were written under, and a stale one lapses what an old
+# number names (te_pa_gen_ver_check, te_pa_gen_ver_state). A version listed here, with the count of laws it numbered,
+# is one the present numbering strictly extends: every other list unchanged and laws only appended after that count,
+# so every number written under it names the same thing now. A mark holding one is re-stamped and its firms assessed
+# afresh, with nothing lapsed (the generated te_pa_gen_ver_compatible). The generator checks each entry (the present
+# lists, the laws cut to the count, must hash to it) and writes none that is not, so a save stamped with it gets the
+# full treatment; test_gen_private_actors.py fails on such an entry, so it is dropped here the moment anything is
+# renumbered. A reviewer found the lapse on 2026-11-29; the owner decided on 2026-11-29 that a pledge is kept even while the game rule is off;
+# losing every pledge to an update that renumbers nothing would go against that.
+COMPATIBLE_VERSIONS = {
+    77877: 53,  # laws 54 to 56 (Free Trade, Protectionism, Mercantilism) appended on 2026-11-29; 1 to 53 unchanged
+}
+
+# ---------------------------------------------------------------------------
 # Temperament (§ 5.3): what the executive's personality traits and ideology say about the firm
 # ---------------------------------------------------------------------------
 

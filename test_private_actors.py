@@ -585,6 +585,53 @@ class VersionTest(unittest.TestCase):
         self.assertEqual(stored, {"te_pa_st_found_type", "te_pa_st_town_type", "te_pa_st_lift_type",
                                   "te_pa_c$N$_type"})
 
+    def test_a_compatible_version_is_only_restamped(self):
+        """A version the present numbering strictly extends (the generated te_pa_gen_ver_compatible: laws appended,
+        no number moved; a reviewer's finding, 2026-11-29) re-stamps the country and assesses its firms afresh, with
+        none of the lapses, drops or blanking; a state is only re-stamped; any other stored version, or none, still
+        gets the full treatment."""
+        check = block(CORE, "te_pa_gen_ver_check")
+        compatible, _, rest = check.partition("\n\telse_if = {")
+        self.assertRegex(compatible, r"\n\tif = \{\s*limit = \{ te_pa_gen_ver_compatible = \{ VAR = te_pa_gen_ver \} \}")
+        self.assertIn("set_variable = { name = te_pa_gen_ver value = te_pa_gen_version }", compatible)
+        self.assertRegex(compatible, r"every_company = \{\s*limit = \{ has_variable = te_pa_init \}\s*"
+                                     r"te_pa_gen_ver_firm = yes\s*\}")
+        lapses = ("te_pa_move_lapse", "te_pa_pt_close", "te_pa_move_ask_clear", "te_pa_pledge_drop",
+                  "te_pa_gen_ver_zero", "te_pa_drop", "te_pa_sides_clear", "te_pa_row_sync")
+        for name in lapses:
+            self.assertNotIn(name, compatible, name)
+            self.assertIn(name, rest, name)
+        self.assertRegex(rest, r"^\s*limit = \{ te_pa_gen_ver_stale = \{ VAR = te_pa_gen_ver \} \}")
+        state = block("common/scripted_effects/te_pa_trust_effects.txt", "te_pa_gen_ver_state")
+        compatible, _, rest = state.partition("\n\telse_if = {")
+        self.assertEqual([line.strip() for line in compatible.strip().splitlines()[1:]], [
+            "if = {", "limit = { te_pa_gen_ver_compatible = { VAR = te_pa_st_gen_ver } }",
+            "set_variable = { name = te_pa_st_gen_ver value = te_pa_gen_version }", "}"])
+        self.assertIn("te_pa_gen_ver_stale = { VAR = te_pa_st_gen_ver }", rest)
+        self.assertIn("te_pa_gen_found_remove_all = yes", rest)
+        # the lift's writer takes no compatible mark for an old number
+        self.assertIn("NOT = { te_pa_gen_ver_compatible = { VAR = $VAR$ } }",
+                      block("common/scripted_triggers/te_pa_core_triggers.txt", "te_pa_gen_ver_old"))
+
+        # The branches as the script takes them, for a stored version read from the generated trigger.
+        generated = block("common/scripted_triggers/te_pa_gen_triggers.txt", "te_pa_gen_ver_compatible")
+        listed = {int(v) for v in re.findall(r"var:\$VAR\$ \?= (\d+)", generated)}
+        current = int(re.search(r"(?m)^te_pa_gen_version = (\d+)",
+                                (ROOT / "common/script_values/te_pa_gen_values.txt").read_text(encoding="utf-8-sig"))
+                      .group(1))
+
+        def branch(stored):
+            if stored is not None and stored in listed:
+                return "re-stamped"
+            if stored is None or stored != current:
+                return "full"
+            return "none"
+
+        self.assertEqual(branch(77877), "re-stamped")
+        self.assertEqual(branch(12345), "full", "an unknown version still lapses what it names")
+        self.assertEqual(branch(None), "full")
+        self.assertEqual(branch(current), "none")
+
     def test_the_lift_takes_an_old_number_for_its_own(self):
         relief = "common/scripted_effects/te_pa_relief_effects.txt"
         self.assertIn("te_pa_gen_ver_old = { VAR = te_pa_st_gen_ver }", block(relief, "te_pa_relief_lift_write"))

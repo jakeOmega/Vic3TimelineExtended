@@ -58,6 +58,20 @@ def parsed_trigger(text: str):
     return plain(gen._unwrap(parsed["x"]))
 
 
+class mock_compatible:
+    """private_actors_config.COMPATIBLE_VERSIONS replaced for a block."""
+
+    def __init__(self, entries):
+        self.entries = entries
+
+    def __enter__(self):
+        self.saved = cfg.COMPATIBLE_VERSIONS
+        cfg.COMPATIBLE_VERSIONS = self.entries
+
+    def __exit__(self, *exc):
+        cfg.COMPATIBLE_VERSIONS = self.saved
+
+
 def block(text: str, name: str) -> str:
     """The body of the top-level `name = { … }` block."""
     m = re.search(rf"^{re.escape(name)} = \{{", text, re.M)
@@ -602,6 +616,44 @@ class VersionTest(unittest.TestCase):
         for field, value in changes.items():
             with self.subTest(changed=field):
                 self.assertNotEqual(dataclasses.replace(plan, **{field: value}).version(), base)
+
+    def test_each_compatible_version_is_a_strict_prefix_of_the_numbering(self):
+        """An update that only appends laws must not lapse a save's petitions and pledges (a reviewer's finding,
+        2026-11-29: 77877 to 44548 when laws 54 to 56 were appended dropped them all, against the owner's word that a
+        pledge is kept even while the rule is off). A listed version, with the count of laws it numbered, is one the
+        present lists hash to with the laws cut to that count: every other list the version covers (company types,
+        goods, sector and researchable technologies, building types, interest groups) unchanged, the laws appended."""
+        import dataclasses
+
+        plan = gen.build_plan(state())
+        self.assertEqual(cfg.COMPATIBLE_VERSIONS, {77877: 53})
+        self.assertEqual([law.key for law in plan.laws[53:]], ["law_free_trade", "law_protectionism", "law_mercantilism"])
+        for version, count in cfg.COMPATIBLE_VERSIONS.items():
+            with self.subTest(version=version):
+                self.assertTrue(0 < count < len(plan.laws))
+                self.assertNotEqual(version, plan.version())
+                self.assertEqual(dataclasses.replace(plan, laws=plan.laws[:count]).version(), version)
+        self.assertEqual(plan.compatible_versions(), [77877])
+        # the generator writes no entry that is not (a wrong count, an unknown version, the present one, or another
+        # list changed under it), so a save stamped with one gets the full treatment
+        bad = {
+            "a wrong count": {77877: 52},
+            "an unknown version": {12345: 53},
+            "the present version": {plan.version(): len(plan.laws)},
+        }
+        for why, entries in bad.items():
+            with self.subTest(left_out=why), mock_compatible(entries):
+                self.assertEqual(plan.compatible_versions(), [])
+                self.assertIn("var:$VAR$ ?= 0", gen.render_version_trigger(plan))
+        moved = dataclasses.replace(plan, goods=["aaa_new_good", *plan.goods])
+        self.assertEqual(moved.compatible_versions(), [])
+
+    def test_the_generated_check_names_exactly_the_compatible_versions(self):
+        trigger = block(read(gen.TRIGGERS_OUT), "te_pa_gen_ver_compatible")
+        listed = [int(v) for v in re.findall(r"var:\$VAR\$ \?= (\d+)", trigger)]
+        self.assertEqual(listed, sorted(cfg.COMPATIBLE_VERSIONS))
+        self.assertNotIn(gen.build_plan(state()).version(), listed)
+        self.assertNotRegex(trigger, r"[<>]", "an exact match: any other stored version is not compatible")
 
 
 class TariffTest(unittest.TestCase):

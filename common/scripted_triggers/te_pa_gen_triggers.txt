@@ -2,6 +2,17 @@
 # Private Actors, the firms' sectors: docs/superpowers/specs/2026-11-28-actors-firms-design.md
 # (§ 5.1, § 8.1, § 10.1). Hand-set inputs: scripts/generators/private_actors_config.py.
 
+# Any scope. The variable VAR holds an earlier version the present numbering strictly extends
+# (private_actors_config.COMPATIBLE_VERSIONS, each checked by the generator: the present lists with the laws
+# cut to the count it numbered hash to it), so every number written under it names the same thing now: the
+# mark is re-stamped and its firms assessed afresh, with nothing lapsed (te_pa_gen_ver_check,
+# te_pa_gen_ver_state, te_pa_gen_ver_old). False when VAR is unset or holds any other version.
+te_pa_gen_ver_compatible = {
+	OR = {
+		var:$VAR$ ?= 77877  # 53 laws numbered
+	}
+}
+
 # Scope: a company. Its sector has the feature (the flag te_pa_gen_assess wrote).
 
 # fossil: The three building types the Resource Transition laws act on: their INJECTs in

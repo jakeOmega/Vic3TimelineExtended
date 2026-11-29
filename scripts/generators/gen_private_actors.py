@@ -113,6 +113,7 @@ Its outputs feed none of its inputs, so the live ModState is safe to read.
 from __future__ import annotations
 
 import argparse
+import dataclasses
 import re
 import zlib
 import sys
@@ -701,6 +702,17 @@ class Plan:
         )
         text = "\n--\n".join("\n".join(items) for items in lists)
         return zlib.crc32(text.encode("utf-8")) % 90000 + 10000
+
+    def compatible_versions(self) -> list[int]:
+        """The earlier versions the present numbering strictly extends (cfg.COMPATIBLE_VERSIONS: each with the count
+        of laws it numbered), each checked: the present lists with the laws cut to that count hash to it, so every
+        other list is unchanged and the laws were only appended to. An entry that is not is left out, so a save
+        stamped with it is treated as any other old version (the safe side); test_gen_private_actors.py fails on such
+        an entry in the mod's own tree, so it is dropped from the config too."""
+        current = self.version()
+        return sorted(version for version, count in cfg.COMPATIBLE_VERSIONS.items()
+                      if 0 < count < len(self.laws) and version != current
+                      and dataclasses.replace(self, laws=self.laws[:count]).version() == version)
 
     def input_maker(self, sector) -> str:
         """The building type a Cheaper Inputs concession looks for (Task 9, § 7.1: "a state ... that makes its input
@@ -2709,8 +2721,29 @@ def render_effects(plan: Plan) -> str:
     ])
 
 
+def render_version_trigger(plan: Plan) -> str:
+    """te_pa_gen_ver_compatible: a mark holds a version the present one strictly extends."""
+    lines = [
+        "# Any scope. The variable VAR holds an earlier version the present numbering strictly extends",
+        "# (private_actors_config.COMPATIBLE_VERSIONS, each checked by the generator: the present lists with the laws",
+        "# cut to the count it numbered hash to it), so every number written under it names the same thing now: the",
+        "# mark is re-stamped and its firms assessed afresh, with nothing lapsed (te_pa_gen_ver_check,",
+        "# te_pa_gen_ver_state, te_pa_gen_ver_old). False when VAR is unset or holds any other version.",
+        "te_pa_gen_ver_compatible = {",
+    ]
+    versions = plan.compatible_versions()
+    if versions:
+        lines.append("\tOR = {")
+        lines += [f"\t\tvar:$VAR$ ?= {version}  # {cfg.COMPATIBLE_VERSIONS[version]} laws numbered" for version in versions]
+        lines.append("\t}")
+    else:
+        lines.append("\tvar:$VAR$ ?= 0  # none listed: a version is five digits, so 0 never matches")
+    return _block(lines + ["}"])
+
+
 def render_triggers(plan: Plan) -> str:
     parts = [HEADER]
+    parts.append(render_version_trigger(plan))
     parts.append("# Scope: a company. Its sector has the feature (the flag te_pa_gen_assess wrote).\n")
     for name, feature in cfg.FEATURES.items():
         parts.append(_block(_comment(f"{name}: {feature.why}") + [f"te_pa_gen_is_{name} = {{ var:te_pa_g_f_{name} ?= 1 }}"]))
@@ -2811,7 +2844,8 @@ def render_values(plan: Plan) -> str:
         "# building types and interest groups this file numbers. A mod update that renumbers any of them changes it;\n"
         "# the firms, the countries and the states keep the one their numbers were written under (te_pa_g_ver,\n"
         "# te_pa_gen_ver, te_pa_st_gen_ver), and a stale one is re-derived or lapses (te_pa_gen_ver_check,\n"
-        "# te_pa_gen_ver_state, te_pa_core_effects.txt).\n"
+        "# te_pa_gen_ver_state, te_pa_core_effects.txt), but for one the present numbering strictly extends\n"
+        "# (te_pa_gen_ver_compatible: private_actors_config.COMPATIBLE_VERSIONS), which is only re-stamped.\n"
         f"te_pa_gen_version = {plan.version()}\n"
     )
     parts.append(

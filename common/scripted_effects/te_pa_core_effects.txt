@@ -1515,7 +1515,9 @@ te_pa_clear_firm = {
 # holds then names another thing. te_pa_gen_version changes with any list; a firm (te_pa_g_ver, written by
 # te_pa_gen_assess), its country (te_pa_gen_ver) and a state holding a firm's type (te_pa_st_gen_ver,
 # te_pa_gen_ver_state in te_pa_trust_effects.txt) keep the one their numbers were written under. A stale one is
-# re-derived where it can be and lapses, at no cost, where it can't.
+# re-derived where it can be and lapses, at no cost, where it can't; one the present numbering strictly extends (the
+# generated te_pa_gen_ver_compatible, private_actors_config.COMPATIBLE_VERSIONS: laws appended, no number moved) is
+# re-stamped, and its firms assessed afresh, with nothing lapsed.
 
 # Company scope. A firm whose readings predate the current version is assessed again (its type's number, its main
 # building type's, its goods and technologies), and its law picks with it, so whatever writes from it writes current
@@ -1538,8 +1540,19 @@ te_pa_gen_ver_firm = {
 #   - the country's marks of the last stalled and sped law (Task 5a), and the sides' law: renumbered while a law is
 #     being enacted (the sides are on it), dropped with the sides otherwise;
 #   - the ledger's names of goods, laws and technologies, which read "a good", "a law", "a technology" after.
+# A version the present numbering strictly extends (te_pa_gen_ver_compatible) names the same things by the same
+# numbers, so the country is re-stamped and every firm assessed afresh, its law picks with it (its best law may be one
+# the update added), and nothing lapses: the petition, the pledges, the reasons and the ledger run on.
 te_pa_gen_ver_check = {
 	if = {
+		limit = { te_pa_gen_ver_compatible = { VAR = te_pa_gen_ver } }
+		set_variable = { name = te_pa_gen_ver value = te_pa_gen_version }
+		every_company = {
+			limit = { has_variable = te_pa_init }
+			te_pa_gen_ver_firm = yes
+		}
+	}
+	else_if = {
 		limit = { te_pa_gen_ver_stale = { VAR = te_pa_gen_ver } }
 		set_variable = { name = te_pa_gen_ver value = te_pa_gen_version }
 		if = {
