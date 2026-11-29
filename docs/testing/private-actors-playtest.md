@@ -35,7 +35,8 @@ goals as concepts items 206 to 208. The owner's additions of 2026-11-29 add the 
 212, and the `wage_share` self-check), a pledge kept while the rule is off (item 213) and the firm's page's
 Standing breakdown (item 214), the roster's two views (item 215), the goal's chance, the refusals' cost and Reach's
 readings (items 216 to 220), Grievance's fade (item 221), trade policies as laws a firm asks for and the draw among
-equally favored laws (items 222 and 223), and the cartel suit's odds and the pressure on the court (items 224 to 231).
+equally favored laws (items 222 and 223), and the cartel suit's odds and the pressure on the court (items 224 to 231), and the system's terms as
+concepts (item 232).
 
 ## Self-checks
 
@@ -1139,3 +1140,15 @@ good (−10 to +5).
 230. **A suit petition's Grant.** Its hover gives the chance as a number with the same terms.
 231. **An AI government presses.** In an observer or probe run, an AI government with a suit running carries Pressure
     on the Courts at a level its free authority affords, and drops it when in deficit.
+232. **The terms as concepts.** Hover each term where a label names it: Funds, Connections and Standing (the expanded
+    row's three cells and the page's three meters), Market Power (the overview box, the expanded row, the page's
+    heading and Hold and Reach under it), Boldness (the expanded row and the page's heading), Grievance (its line under
+    the goals and Boldness's term), a holding card's Strength, Ceiling, Next Point and Upkeep, the posture line, the
+    petition box's heading, the Abroad rows' strength and Trouble, the concession card, and the state card's Strength
+    and Trouble. Each shows its concept, its figures read live (a ceiling of 40, Grievance's fade of 5%, a Restrained
+    firm's point every 5 years). The hovers around them now give only the firm's figures: the currencies' "N of 100",
+    Market Power's parts, Boldness's total and ladder, what Grievance adds to Boldness, each ceiling's own terms. Note,
+    as in item 206, what the game shows where the link sits in a textbox with a hover of its own (the posture line,
+    the petition box's heading, Grievance's line, the Abroad rows, a card's Strength and Ceiling, the concession
+    card's lines): the word's concept, the hover, or both. And check the three that sit inside a hover (the compact
+    bars, the chips, the view buttons): locking the tooltip should let the link open its concept.
