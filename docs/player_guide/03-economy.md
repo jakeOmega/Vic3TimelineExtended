@@ -542,8 +542,8 @@ while a grid is settling and prices are off the grid's.
 
 Three things join grids that don't touch:
 
-- With Clean Energy Technologies, you can build an HVDC Undersea
-Interconnector in a coastal state that has a station, built or queued: one
+- With Transistors, you can build an HVDC Undersea Interconnector in a
+coastal state that has a station, built or queued: one
 per state, for 400 construction. Your government pays its engineers,
 Electronic Components and Conductive Metals. It lays an undersea cable with an
 Undersea Cable Range of 1 Sea Node. Smart Grids and Quantum Materials add 1
