@@ -41,3 +41,32 @@ te_pa_rp_stands = {
 	exists = scope:te_pa_rp_host_now
 	scope:te_pa_rp_st = { owner ?= scope:te_pa_rp_host_now }
 }
+
+# ---------------------------------------------------------------------------
+# Corporate Concessions' AI (104_corporate_concessions.txt; the Concessions track, Task C6): its company filter and
+# the receiving side's score save scope:te_pa_home (the firm's home), scope:te_pa_cn_bhost (the granting country) and,
+# for the second, scope:te_pa_cn_firm (the named firm) as temporary scopes, and read these, so the article reads the
+# bases as the concession does (te_pa_abroad_triggers.txt).
+# ---------------------------------------------------------------------------
+
+# The home can already invest in the host: the host is its subject, granted it investment rights, or shares a bloc
+# that opens it (bases 1-3, which license real investment and come before Corporate Concessions in the code). An
+# article for one of its firms would then add nothing. The open world (basis 5) is not here: the article comes before
+# it, with a higher ceiling.
+te_pa_cc_home_invests = {
+	OR = {
+		te_pa_cn_b_subject = yes
+		te_pa_cn_b_treaty = yes
+		te_pa_cn_b_bloc = yes
+	}
+}
+
+# The firm wants in at the host: its last search's ask (C2's te_pa_cn_ask_host, the best site it found with no legal
+# basis) is a state of the host, or it holds a concession in one of the host's states already (te_pa_cn_holds_firm,
+# which reads scope:te_pa_cn_firm and scope:te_pa_home).
+te_pa_cc_firm_wants_in = {
+	OR = {
+		scope:te_pa_cn_firm = { var:te_pa_cn_ask_host ?= scope:te_pa_cn_bhost }
+		scope:te_pa_cn_bhost = { any_scope_state = { te_pa_cn_holds_firm = yes } }
+	}
+}

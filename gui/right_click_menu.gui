@@ -1,7 +1,7 @@
 ﻿# TE override of vanilla right_click_menu.gui (1.15.2): vanilla's file plus the treaty-article inputs
-# vanilla draws only for its own articles (a quantity for any article, #542; a company; a building type
-# and Cede Colony's colonies, #1140, #1255), each marked TE, and the taxation toggles greyed while the
-# legislated tax code sets the taxed goods (### MOD: Tax Code).
+# vanilla draws only for its own articles (a quantity for any article, #542; a company, the target's for
+# Corporate Concessions; a building type and Cede Colony's colonies, #1140, #1255), each marked TE, and the
+# taxation toggles greyed while the legislated tax code sets the taxed goods (### MOD: Tax Code).
 # Re-diff against the installed file on every vanilla patch (docs/guides/vanilla_patch_runbook.md § 5).
 types right_click_menu_types {
 	type right_click_menu_item = button {
@@ -11945,13 +11945,28 @@ types article_input_types
 		}
 
 		article_input_company_list = {
-			visible = "[PdxGuiWidget.HasContext('WarGoalDraft')]"
+			visible = "[And(PdxGuiWidget.HasContext('WarGoalDraft'), Not(ArticleDraft.HasType('corporate_concessions')))]"
 			parentanchor = hcenter
 			datamodel = "[WarGoalDraft.GetTarget.GetCompanies]"
 		}
 
 		article_input_company_list_source_only = {
-			visible = "[Not(PdxGuiWidget.HasContext('WarGoalDraft'))]"
+			visible = "[And(Not(PdxGuiWidget.HasContext('WarGoalDraft')), Not(ArticleDraft.HasType('corporate_concessions')))]"
+			parentanchor = hcenter
+			datamodel = "[ArticleDraft.GetValidCompanies]"
+		}
+
+		# Corporate Concessions (TE, Private Actors) names a company of the target, the receiving country, as vanilla's
+		# acquire_monopoly_for_company does: in a war goal the holder's (the demander), in the treaty designer the valid
+		# ones unfiltered, which its company_valid_trigger keeps to the target's firms with a record.
+		article_input_company_list = {
+			visible = "[And(PdxGuiWidget.HasContext('WarGoalDraft'), ArticleDraft.HasType('corporate_concessions'))]"
+			parentanchor = hcenter
+			datamodel = "[WarGoalDraft.GetHolder.GetCompanies]"
+		}
+
+		article_input_company_list = {
+			visible = "[And(Not(PdxGuiWidget.HasContext('WarGoalDraft')), ArticleDraft.HasType('corporate_concessions'))]"
 			parentanchor = hcenter
 			datamodel = "[ArticleDraft.GetValidCompanies]"
 		}
