@@ -71,8 +71,10 @@ class _Budget:
         v = self.loc.get(key)
         self.assertIsNotNone(v, key)
         self.assertLess(depth, 6, key)
-        v = re.sub(r"\$(\w+)\$", lambda m: self.shown(m.group(1), number, depth + 1), v)
+        v = re.sub(r"\$(\w+)(?:\|[^$]*)?\$", lambda m: self.shown(m.group(1), number, depth + 1), v)
         v = re.sub(r"\[(concept_\w+)\]", lambda m: self.shown(m.group(1), number, depth + 1), v)
+        # a concept link under other words prints the words (the goals' short names, 2026-11-29)
+        v = re.sub(r"\[Concept\('\w+',\s*'([^']*)'\)\]", lambda m: m.group(1), v)
         v = re.sub(r"\[[^\[\]]*\]", number, v)
         v = re.sub(r"@\w+!", "£", v)
         v = re.sub(r"#[A-Za-z_]+(?:;\S*)? ", "", v).replace("#!", "")
@@ -109,10 +111,10 @@ class WidthTest(_Budget, unittest.TestCase):
                 # the Market Power box's word, "Highest: N", at its top of 100 points
                 number = CURRENCY if key == "te_pa_ov_top_word" else NUMBER
                 self.fits(key, column, "overview", number)
-        # the goal's short names, which the box's word prints (te_pa_ov_goal_short)
-        for n in range(1, 9):
-            with self.subTest(goal=n):
-                self.fits(f"te_pa_goal_short_{n}", column, "overview")
+        # the goal's short names, which the box's word prints as the goal's concept link (te_pa_ov_goal_short)
+        for g in GOALS:
+            with self.subTest(goal=g):
+                self.fits(f"te_pa_goal_link_short_{g}", column, "overview")
 
     def test_the_firms_line(self):
         """The second pass's one line (spec § 6.6): icon 28, 4, the name 130 (two lines), 4, the goal and its
@@ -141,10 +143,11 @@ class WidthTest(_Budget, unittest.TestCase):
         self.assertLessEqual(3 * 8 + 2 * 3, 44)
 
     def test_the_goal_and_its_keyword(self):
-        """Two lines in a 150 cell: the goal's short name, then the reason's keyword (a concept, one or two words)."""
-        for n in range(1, 9):
-            with self.subTest(goal=n):
-                self.fits(f"te_pa_goal_short_{n}", 150, "row")
+        """Two lines in a 150 cell: the goal's short name (its concept's link), then the reason's keyword (a concept,
+        one or two words)."""
+        for g in GOALS:
+            with self.subTest(goal=g):
+                self.fits(f"te_pa_goal_link_short_{g}", 150, "row")
         self.fits("te_pa_goal_0", 150, "row")
         for m in re.finditer(r"(?m)^(concept_te_pa_reason_\w+) = \{", _read(CONCEPTS)):
             with self.subTest(keyword=m.group(1)):
@@ -340,7 +343,7 @@ class StructureTest(unittest.TestCase):
         for n, g in enumerate(GOALS, 1):
             with self.subTest(goal=g):
                 self.assertIn(f"'(CFixedPoint){n}' )]", goals)
-                self.assertIn(f'text = "te_pa_goal_short_{n}"', goals)
+                self.assertIn(f'text = "te_pa_goal_link_short_{g}"', goals)
                 self.assertIn(f"GetVariableValue('te_pa_r_s_{g}')", goals)
                 tip = self.loc[f"te_pa_aw_goal_{n}_tt"] + self.loc[f"te_pa_aw_goal_{n}_fig"]
                 for kind in ("p", "w", "s"):
