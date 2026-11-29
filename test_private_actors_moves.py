@@ -497,7 +497,7 @@ class ReviewFixesTest(unittest.TestCase):
     def test_arbitrate_copies_the_row_after_its_cost(self):
         # E8: the Connections cost is taken after the action's own sync, so the cost syncs again.
         cost = block("common/scripted_effects/te_pa_workforce_effects.txt", "te_pa_arb_cost")
-        self.assertLess(cost.index("name = te_pa_conn value = te_pa_conn_after_arb"), cost.index("te_pa_row_sync = yes"))
+        self.assertLess(cost.index("te_pa_conn_set = { TO = te_pa_conn_after_arb WHY = ev }"), cost.index("te_pa_row_sync = yes"))
 
 
 if __name__ == "__main__":

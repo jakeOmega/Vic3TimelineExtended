@@ -557,7 +557,22 @@ te_pa_quarter = {
 # year's Connections and Standing (§ 4.3), and a Restrained firm's Grievance (§ 4.7).
 te_pa_accrue = {
 	te_pa_retain_quarter = yes
-	set_variable = { name = te_pa_conn value = te_pa_conn_after_quarter }
+	# Connections' inflow and fading join the year's tallies (te_pa_conn_in_acc, te_pa_conn_out_acc); Standing's anchor
+	# in force is kept for the row before it drifts (second pass § 6.7).
+	set_variable = { name = te_pa_conn_new value = te_pa_conn_after_quarter }
+	if = {
+		limit = { NOT = { has_variable = te_pa_conn_in_acc } }
+		set_variable = { name = te_pa_conn_in_acc value = 0 }
+	}
+	if = {
+		limit = { NOT = { has_variable = te_pa_conn_out_acc } }
+		set_variable = { name = te_pa_conn_out_acc value = 0 }
+	}
+	change_variable = { name = te_pa_conn_in_acc add = te_pa_conn_in_quarter }
+	change_variable = { name = te_pa_conn_out_acc add = te_pa_conn_out_quarter }
+	set_variable = { name = te_pa_conn value = var:te_pa_conn_new }
+	remove_variable = te_pa_conn_new
+	set_variable = { name = te_pa_stand_anchor_now value = te_pa_stand_anchor }
 	set_variable = { name = te_pa_stand value = te_pa_stand_after_quarter }
 	te_pa_favored_rival_quarter = yes
 	change_variable = { name = te_pa_age_q add = 1 }
@@ -616,6 +631,12 @@ te_pa_tally_year = {
 	te_pa_tally_move = { K = out_labor }
 	te_pa_tally_move = { K = out_abroad }
 	te_pa_tally_move = { K = out_other }
+	# Second pass § 6.7: Connections in, faded, spent on verbs and moved by events, and Standing moved by events.
+	te_pa_tally_move = { K = conn_in }
+	te_pa_tally_move = { K = conn_out }
+	te_pa_tally_move = { K = conn_spent }
+	te_pa_tally_move = { K = conn_ev }
+	te_pa_tally_move = { K = stand_ev }
 }
 
 te_pa_tally_move = {
@@ -625,6 +646,39 @@ te_pa_tally_move = {
 		set_variable = { name = te_pa_$K$_y value = var:te_pa_$K$_acc }
 	}
 	set_variable = { name = te_pa_$K$_acc value = 0 }
+}
+
+# Company scope. The one writer of Connections outside the quarter's inflow and fading (te_pa_accrue) and the
+# record's start (the seam; test_private_actors_scales.py holds every other site to it). TO, a script value in the
+# firm's scope: the Connections it has after the change, held to 0-100 by that value. WHY, the year's tally the change
+# joins (te_pa_conn_<WHY>_acc, moved to _y at the turn by te_pa_tally_year): in (inflow beyond the quarter's: a
+# company town's), spent (a verb's cost: stalling, speeding, a petition's other side, the capture, the regulator's
+# points and upkeep; tallied as the sum spent) or ev (won or lost by events: wagers, a law's sides, the answers to
+# petitions, a charter, arbitration, a pledge broken, an exposure, a rescue; signed).
+te_pa_conn_set = {
+	set_variable = { name = te_pa_conn_new value = $TO$ }
+	if = {
+		limit = { NOT = { has_variable = te_pa_conn_$WHY$_acc } }
+		set_variable = { name = te_pa_conn_$WHY$_acc value = 0 }
+	}
+	change_variable = { name = te_pa_conn_$WHY$_acc add = te_pa_conn_d_$WHY$ }
+	set_variable = { name = te_pa_conn value = var:te_pa_conn_new }
+	remove_variable = te_pa_conn_new
+}
+
+# Company scope. The one writer of Standing outside the quarter's drift (te_pa_accrue) and the record's start. TO, a
+# script value in the firm's scope: the Standing it has after the change, held to 0-100 by that value. The change,
+# signed, joins the year's tally te_pa_stand_ev_acc (exposures, welfare, strikebreaking, bloodshed, hired force abroad,
+# a Favored rival's loss).
+te_pa_stand_set = {
+	set_variable = { name = te_pa_stand_new value = $TO$ }
+	if = {
+		limit = { NOT = { has_variable = te_pa_stand_ev_acc } }
+		set_variable = { name = te_pa_stand_ev_acc value = 0 }
+	}
+	change_variable = { name = te_pa_stand_ev_acc add = te_pa_stand_d_ev }
+	set_variable = { name = te_pa_stand value = var:te_pa_stand_new }
+	remove_variable = te_pa_stand_new
 }
 
 # Company scope, the quarter (te_pa_accrue). Favored's third effect (§ 4.7): while another firm of its country in its
@@ -646,8 +700,7 @@ te_pa_favored_rival_quarter = {
 				}
 			}
 		}
-		change_variable = { name = te_pa_stand subtract = te_pa_favored_rival_stand }
-		clamp_variable = { name = te_pa_stand min = 0 max = 100 }
+		te_pa_stand_set = { TO = te_pa_stand_after_favored_rival }
 	}
 }
 
@@ -774,6 +827,14 @@ te_pa_row_sync = {
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_out_other_y TO = te_pa_r_out_other }
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_conn TO = te_pa_r_conn }
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_stand TO = te_pa_r_stand }
+		# Second pass § 6.7: Connections over its last turn-year (in, faded, spent on verbs, moved by events), the anchor
+		# Standing is drifting to, and what events moved Standing that year.
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_conn_in_y TO = te_pa_r_conn_in }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_conn_out_y TO = te_pa_r_conn_out }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_conn_spent_y TO = te_pa_r_conn_spent }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_conn_ev_y TO = te_pa_r_conn_ev }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_stand_anchor_now TO = te_pa_r_stand_anchor }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_stand_ev_y TO = te_pa_r_stand_ev }
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_griev TO = te_pa_r_griev }
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_posture TO = te_pa_r_posture }
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_levels TO = te_pa_r_levels }

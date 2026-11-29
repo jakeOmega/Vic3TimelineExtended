@@ -90,7 +90,7 @@ te_pa_strength_pay_conn = {
 			te_pa_v_st_amt > 0
 			te_pa_v_conn >= te_pa_v_st_amt
 		}
-		set_variable = { name = te_pa_conn value = te_pa_conn_after_st }
+		te_pa_conn_set = { TO = te_pa_conn_after_st WHY = spent }
 	}
 	else = {
 		te_pa_strength_unpaid = { H = $H$ }
@@ -213,7 +213,7 @@ te_pa_strength_buy_conn = {
 					te_pa_v_st_amt > 0
 					te_pa_v_st_pay > 0
 				}
-				set_variable = { name = te_pa_conn value = te_pa_conn_after_st_pay }
+				te_pa_conn_set = { TO = te_pa_conn_after_st_pay WHY = spent }
 				set_variable = { name = te_pa_st_conn_budget value = { value = te_pa_v_st_conn_budget subtract = te_pa_v_st_pay } }
 				set_variable = { name = te_pa_$H$ value = te_pa_st_after_pay }
 			}

@@ -480,8 +480,12 @@ class FavoredRivalTest(unittest.TestCase):
         rival = block(CORE, "te_pa_favored_rival_quarter")
         for needed in ("NOT = { this = scope:te_pa_fr_firm }", "var:te_pa_posture ?= 1", "te_pa_v_g_main > 0",
                        "te_pa_v_g_main >= te_pa_fr_g_main", "te_pa_v_g_main <= te_pa_fr_g_main",
-                       "subtract = te_pa_favored_rival_stand", "clamp_variable = { name = te_pa_stand min = 0"):
+                       "te_pa_stand_set = { TO = te_pa_stand_after_favored_rival }"):
             self.assertIn(needed, rival)
+        # The loss, held at 0 or more (second pass: through te_pa_stand_set, so the year's tally sees it).
+        after = block(CORE_VALUES, "te_pa_stand_after_favored_rival")
+        for needed in ("subtract = te_pa_favored_rival_stand", "min = 0"):
+            self.assertIn(needed, after)
 
     def test_the_posture_says_so(self):
         loc = "".join(p.read_text(encoding="utf-8-sig") for p in (ROOT / "localization/english").glob("*.yml"))

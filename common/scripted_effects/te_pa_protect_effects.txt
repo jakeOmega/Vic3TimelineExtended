@@ -137,7 +137,7 @@ te_pa_answer_protection_refuse = {
 	custom_tooltip = te_pa_pr_forbid_tt
 	custom_tooltip = {
 		text = te_pa_pr_forbid_conn_tt
-		set_variable = { name = te_pa_conn value = te_pa_conn_after_forbid }
+		te_pa_conn_set = { TO = te_pa_conn_after_forbid WHY = ev }
 	}
 	custom_tooltip = {
 		text = te_pa_answer_wait_tt
@@ -164,7 +164,7 @@ te_pa_pr_target_load = {
 # nationalization) is a pledge lost at once: the redress opens (§ 7.4: the state acts within two years).
 te_pa_pr_back_do = {
 	te_pa_pr_target_load = yes
-	set_variable = { name = te_pa_conn value = te_pa_conn_after_back }
+	te_pa_conn_set = { TO = te_pa_conn_after_back WHY = ev }
 	set_variable = { name = te_pa_pr_again value = te_pa_pr_back_again_until }
 	if = {
 		limit = {
@@ -885,7 +885,7 @@ te_pa_rd_break = {
 	te_pa_bold_swing_add = { AMOUNT = te_pa_pr_swing_broken }
 	every_company = {
 		limit = { has_variable = te_pa_init }
-		set_variable = { name = te_pa_conn value = te_pa_conn_after_broken }
+		te_pa_conn_set = { TO = te_pa_conn_after_broken WHY = ev }
 	}
 	te_pa_rd_line = { VERB = 152 BOTH = no }
 	if = {

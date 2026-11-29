@@ -314,7 +314,7 @@ te_pa_do_hire_force = {
 	if = {
 		limit = { var:te_pa_spent ?= 1 }
 		save_scope_as = te_pa_cn_firm
-		set_variable = { name = te_pa_stand value = te_pa_stand_after_force }
+		te_pa_stand_set = { TO = te_pa_stand_after_force }
 		var:te_pa_cn_worst = {
 			save_scope_as = te_pa_cn_state
 			owner = { save_scope_as = te_pa_cn_host }

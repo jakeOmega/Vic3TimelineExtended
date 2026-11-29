@@ -380,7 +380,7 @@ class BuyingTest(unittest.TestCase):
         for name in ("te_pa_strength_pay_conn", "te_pa_strength_buy_conn"):
             body = block(self.text, name)
             with self.subTest(effect=name):
-                self.assertIn("name = te_pa_conn value = te_pa_conn_after_st", body)
+                self.assertIn("te_pa_conn_set = { TO = te_pa_conn_after_st", body)
                 self.assertNotIn("te_pa_funds", body)
                 self.assertNotIn("te_pa_spend_funds", body)
         # The capture costs Connections, and the regulator's old payment is gone.

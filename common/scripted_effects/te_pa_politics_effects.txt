@@ -195,7 +195,7 @@ te_pa_act_law = {
 # enactment a month later. Fallback, if it is BROKEN: a timed country_law_enactment_success_add modifier in its place,
 # as vanilla's strike events use.
 te_pa_do_speed = {
-	set_variable = { name = te_pa_conn value = te_pa_conn_after_speed }
+	te_pa_conn_set = { TO = te_pa_conn_after_speed WHY = spent }
 	set_variable = { name = te_pa_speed_month value = te_history_month_index }
 	scope:te_pa_home = {
 		set_variable = { name = te_pa_speed_law value = te_pa_gen_enacting_law_index }
@@ -472,10 +472,10 @@ te_pa_bet_quarter = {
 te_pa_bet_settle = {
 	if = {
 		limit = { var:te_pa_bet_ig ?= { is_in_government = yes } }
-		set_variable = { name = te_pa_conn value = te_pa_conn_after_bet_win }
+		te_pa_conn_set = { TO = te_pa_conn_after_bet_win WHY = ev }
 	}
 	else = {
-		set_variable = { name = te_pa_conn value = te_pa_conn_after_bet_lose }
+		te_pa_conn_set = { TO = te_pa_conn_after_bet_lose WHY = ev }
 	}
 	te_pa_drop = { VAR = te_pa_bet_ig }
 	te_pa_drop = { VAR = te_pa_bet_form }
@@ -717,10 +717,10 @@ te_pa_sides_settle = {
 		limit = { has_variable = te_pa_side_of }
 		if = {
 			limit = { te_pa_side_won = yes }
-			set_variable = { name = te_pa_conn value = te_pa_conn_after_side_win }
+			te_pa_conn_set = { TO = te_pa_conn_after_side_win WHY = ev }
 		}
 		else = {
-			set_variable = { name = te_pa_conn value = te_pa_conn_after_side_lose }
+			te_pa_conn_set = { TO = te_pa_conn_after_side_lose WHY = ev }
 		}
 		te_pa_drop = { VAR = te_pa_side_of }
 		te_pa_drop = { VAR = te_pa_side_sign }
@@ -962,8 +962,8 @@ te_pa_expose_cm = {
 		}
 		te_pa_drop = { VAR = te_pa_side_hidden }
 	}
-	set_variable = { name = te_pa_stand value = te_pa_stand_after_cm_exposure }
-	set_variable = { name = te_pa_conn value = te_pa_conn_after_cm_exposure }
+	te_pa_stand_set = { TO = te_pa_stand_after_cm_exposure }
+	te_pa_conn_set = { TO = te_pa_conn_after_cm_exposure WHY = ev }
 	te_pa_gen_cms_take = yes
 	te_pa_press_discredit = yes
 	te_pa_taint_found = yes
@@ -1353,7 +1353,7 @@ te_pa_pt_side_spend = {
 		limit = { te_pa_pt_stance_value < 0 }
 		set_variable = { name = te_pa_pt_spent_sign value = -1 }
 	}
-	set_variable = { name = te_pa_conn value = te_pa_conn_after_pt_spend }
+	te_pa_conn_set = { TO = te_pa_conn_after_pt_spend WHY = spent }
 	save_scope_as = te_pa_pt_spender
 	scope:te_pa_home = {
 		if = {
@@ -1478,7 +1478,7 @@ te_pa_answer_law_stand = {
 te_pa_answer_law_refuse = {
 	custom_tooltip = {
 		text = te_pa_pt_refuse_conn_tt
-		set_variable = { name = te_pa_conn value = te_pa_conn_after_pt_refuse }
+		te_pa_conn_set = { TO = te_pa_conn_after_pt_refuse WHY = ev }
 	}
 	if = {
 		limit = { scope:te_pa_home = { te_pa_pt_count_against > 0 } }
@@ -1487,7 +1487,7 @@ te_pa_answer_law_refuse = {
 			scope:te_pa_home = {
 				every_company = {
 					limit = { te_pa_pt_other_side = yes }
-					set_variable = { name = te_pa_conn value = te_pa_conn_after_pt_other }
+					te_pa_conn_set = { TO = te_pa_conn_after_pt_other WHY = ev }
 				}
 			}
 		}
@@ -1734,7 +1734,7 @@ te_pa_pledge_tariff_monthly = {
 te_pa_pledge_break = {
 	te_pa_pledge_drop = yes
 	change_variable = { name = te_pa_griev add = 1 }
-	set_variable = { name = te_pa_conn value = te_pa_conn_after_pt_refuse }
+	te_pa_conn_set = { TO = te_pa_conn_after_pt_refuse WHY = ev }
 	te_pa_pledge_line = { VERB = $VERB$ }
 	if = {
 		limit = { scope:te_pa_home = { is_ai = no } }

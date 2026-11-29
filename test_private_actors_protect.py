@@ -206,7 +206,7 @@ class AnswersTest(unittest.TestCase):
 
     def test_forbid_costs_the_firm_and_opens_the_ladder(self):
         refuse = block(EFFECTS, "te_pa_answer_protection_refuse")
-        self.assertIn("te_pa_conn value = te_pa_conn_after_forbid", refuse)
+        self.assertIn("te_pa_conn_set = { TO = te_pa_conn_after_forbid WHY = ev }", refuse)
         self.assertEqual(parse(VALUES)["te_pa_pr_forbid_conn"][1], "30")
         forbid = block(EFFECTS, "te_pa_pr_forbid_do")
         self.assertIn("name = te_pa_sa_backers", forbid)

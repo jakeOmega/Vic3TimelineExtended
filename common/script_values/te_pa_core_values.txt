@@ -71,6 +71,12 @@ te_pa_conn_decay_quarter = 0.05
 
 te_pa_stand_neutral = 50
 te_pa_stand_drift_quarter = 0.1
+# Second pass § 6.7 (first guesses): the neutral value falls by a fifth of its cartel's strength as the state knows it
+# (the public pays the cartel's prices; a secret cartel moves nothing), by 10 for a harsh company town, and rises by
+# 5 for a mild one (te_pa_stand_neutral_now).
+te_pa_stand_cartel_part = 0.2
+te_pa_stand_town_harsh = -10
+te_pa_stand_town_mild = 5
 
 # Favored's third effect (§ 4.7: "rival actors' Standing with the state falls"): while another firm of its country in
 # its sector (the same main building type, te_pa_g_main) is Favored, a firm loses this much Standing a quarter, held
@@ -513,15 +519,84 @@ te_pa_conn_after_quarter = {
 	max = 100
 }
 
-# The highest Standing it drifts down to: the neutral value, or its foundation's strength above that.
+# The year's Connections tallies (the seam; te_pa_accrue, te_pa_conn_set): the quarter's inflow, and its fading, the
+# Connections it had and the inflow less what it has now (te_pa_conn_new staged), so a clamp at 100 counts as fading
+# and the two always add up to the quarter's change.
+te_pa_conn_in_quarter = {
+	value = te_pa_conn_inflow_year
+	divide = te_pa_quarters_a_year
+}
+te_pa_conn_out_quarter = {
+	value = 0
+	if = {
+		limit = { has_variable = te_pa_conn_new }
+		value = te_pa_v_conn
+		add = te_pa_conn_in_quarter
+		subtract = var:te_pa_conn_new
+	}
+}
+# A change through te_pa_conn_set (te_pa_conn_new staged): in and ev signed, after less before; spent the sum spent,
+# before less after.
+te_pa_conn_d_in = {
+	value = 0
+	if = {
+		limit = { has_variable = te_pa_conn_new }
+		value = var:te_pa_conn_new
+		subtract = te_pa_v_conn
+	}
+}
+te_pa_conn_d_ev = {
+	value = te_pa_conn_d_in
+}
+te_pa_conn_d_spent = {
+	value = te_pa_conn_d_in
+	multiply = -1
+}
+# A change through te_pa_stand_set (te_pa_stand_new staged), signed.
+te_pa_stand_d_ev = {
+	value = 0
+	if = {
+		limit = { has_variable = te_pa_stand_new }
+		value = var:te_pa_stand_new
+		subtract = te_pa_v_stand
+	}
+}
+# Favored's third effect, the Standing it leaves (te_pa_favored_rival_quarter), held at 0 or more.
+te_pa_stand_after_favored_rival = {
+	value = te_pa_v_stand
+	subtract = te_pa_favored_rival_stand
+	min = 0
+	max = 100
+}
+
+# The neutral value in force (second pass § 6.7): 50, less a fifth of its cartel as the state knows it
+# (te_pa_cartel_shown_value: 0 while secret), less 10 for a harsh company town, plus 5 for a mild one; 0 to 100.
+te_pa_stand_neutral_now = {
+	value = te_pa_stand_neutral
+	subtract = { value = te_pa_cartel_shown_value multiply = te_pa_stand_cartel_part }
+	if = {
+		limit = { te_pa_v_town > 0 }
+		if = {
+			limit = { var:te_pa_town_harsh ?= 1 }
+			add = te_pa_stand_town_harsh
+		}
+		else = {
+			add = te_pa_stand_town_mild
+		}
+	}
+	min = 0
+	max = 100
+}
+# The highest Standing it drifts down to: the neutral value in force, or its foundation's strength above that.
 te_pa_stand_ceiling = {
 	value = te_pa_v_found
-	min = te_pa_stand_neutral
+	min = te_pa_stand_neutral_now
 }
-# Where it drifts: its Standing held between the neutral value and that ceiling.
+# Where it drifts (the anchor in force, te_pa_stand_anchor_now each quarter): its Standing held between the neutral
+# value in force and that ceiling.
 te_pa_stand_anchor = {
 	value = te_pa_v_stand
-	min = te_pa_stand_neutral
+	min = te_pa_stand_neutral_now
 	max = te_pa_stand_ceiling
 }
 te_pa_stand_after_quarter = {

@@ -468,7 +468,7 @@ te_pa_drop = {
 # Company scope, the turn. Captures the regulator: the capture's Connections now, at te_pa_reg_start, then upkeep and
 # points in Connections each quarter (te_pa_reg_quarter, te_pa_strength_buy_quarter). Secret.
 te_pa_do_capture_reg = {
-	set_variable = { name = te_pa_conn value = te_pa_conn_after_capture }
+	te_pa_conn_set = { TO = te_pa_conn_after_capture WHY = spent }
 	set_variable = { name = te_pa_reg value = te_pa_reg_start }
 	set_variable = { name = te_pa_reg_known value = 0 }
 	save_scope_as = te_pa_l_actor
@@ -511,7 +511,7 @@ te_pa_reg_quarter = {
 # with the law named (te_pa_l_law, the law table's number); the country marks the law and the month, so no other
 # firm sets it back within the year (§ 8.3: one setback a year a law from all firms together).
 te_pa_do_stall = {
-	set_variable = { name = te_pa_conn value = te_pa_conn_after_stall }
+	te_pa_conn_set = { TO = te_pa_conn_after_stall WHY = spent }
 	set_variable = { name = te_pa_stall_month value = te_history_month_index }
 	scope:te_pa_home = {
 		set_variable = { name = te_pa_stall_law value = te_pa_gen_enacting_law_index }
@@ -660,7 +660,7 @@ te_pa_expose_reg = {
 # Company scope. What an exposure costs (§ 4.3: attacks aim at a currency; § 5.5: the gift now looks like cover):
 # Standing (halved by its press, § 8.5), the foundation's taint, and its press discredited (Task 5a).
 te_pa_exposure_costs = {
-	set_variable = { name = te_pa_stand value = te_pa_stand_after_exposure }
+	te_pa_stand_set = { TO = te_pa_stand_after_exposure }
 	te_pa_press_discredit = yes
 	te_pa_taint_found = yes
 }
@@ -1089,7 +1089,7 @@ te_pa_charter_grant = {
 			set_variable = { name = te_pa_cartel_known value = 1 }
 			te_pa_ledger_reveal = { WHICH = cartel }
 		}
-		set_variable = { name = te_pa_conn value = te_pa_conn_after_charter }
+		te_pa_conn_set = { TO = te_pa_conn_after_charter WHY = ev }
 		te_pa_gen_charter_grant = yes
 		te_pa_debug_charter_arm = yes
 	}

@@ -388,7 +388,7 @@ class AnswersTest(unittest.TestCase):
 
     def test_rescue(self):
         rescue = block(RELIEF_EFFECTS, "te_pa_relief_rescue")
-        self.assertIn("set_variable = { name = te_pa_conn value = te_pa_conn_after_rescue }", rescue)
+        self.assertIn("te_pa_conn_set = { TO = te_pa_conn_after_rescue WHY = ev }", rescue)
         self.assertEqual(self.values["te_pa_relief_conn"][1], "10")
         self.assertIn("change_variable = { name = te_pa_griev add = -1 }", rescue)
         self.assertIn("limit = { te_pa_v_griev > 0 }", rescue)
