@@ -331,9 +331,10 @@ class TreatyTest(unittest.TestCase):
     def test_the_ai_treaty_is_guarded(self):
         body = self.parsed["te_pa_rights_ai_treaty"][1]
         branch = get(body, "if")
-        guard = get(get(branch, "limit"), "can_create_treaty")
+        self.assertEqual([(k, v) for k, _o, v in items(get(branch, "limit"))], [("te_pa_rp_treaty_ok", "yes")])
+        guard = get(parse(RIGHTS_TRIGGERS)["te_pa_rp_treaty_ok"][1], "can_create_treaty")
         made = get(branch, "create_treaty")
-        self.assertEqual(guard, made, "keep the create_treaty identical to the can_create_treaty above it")
+        self.assertEqual(guard, made, "keep the create_treaty identical to te_pa_rp_treaty_ok's can_create_treaty")
         fields = {k: v for k, _o, v in items(made)}
         self.assertEqual(fields["first_country"], "scope:te_pa_rp_host_now")
         self.assertEqual(fields["second_country"], "scope:te_pa_home")
@@ -349,7 +350,17 @@ class TreatyTest(unittest.TestCase):
         whole = block(self.effects, "te_pa_rights_ai_treaty")
         self.assertLess(whole.index("create_treaty = {"), whole.index("te_pa_rights_line = { VERB = 165 }"))
         self.assertLess(whole.index("create_treaty = {"), whole.index("te_pa_debug_rt_arm = yes"))
-        self.assertIn("# Keep identical to the can_create_treaty above.", whole)
+        self.assertIn("# Keep identical to the can_create_treaty in te_pa_rp_treaty_ok", whole)
+        self.assertIn("# Keep identical to the create_treaty in te_pa_rights_ai_treaty", text(RIGHTS_TRIGGERS))
+
+    def test_never_a_treaty_with_a_players_government(self):
+        # P22: a player's government negotiates its own treaties, so script never puts one in force on it, whichever
+        # side the player is: the home's Grant calls the treaty for an AI home only (below), and the guard asks the
+        # host to be an AI's before the engine's gates are read
+        ok = [(k, v) for k, _o, v in items(parse(RIGHTS_TRIGGERS)["te_pa_rp_treaty_ok"][1])]
+        self.assertEqual(ok[0], ("exists", "scope:te_pa_rp_host_now"))
+        self.assertEqual(ok[1], ("scope:te_pa_rp_host_now", {"is_ai": ("=", "yes")}))
+        self.assertEqual(ok[-1][0], "can_create_treaty", "the engine's gates read last")
 
     def test_the_treaty_is_for_an_ai_home_only(self):
         callers = set()

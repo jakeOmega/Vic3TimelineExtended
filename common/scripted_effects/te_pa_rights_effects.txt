@@ -6,8 +6,8 @@
 # years to hold any legal basis there (P18: an investment rights treaty, the host as its subject, a power bloc that
 # opens it, a Corporate Concessions article naming the firm, the open world). Kept, the firm gains Connections and opens
 # its concession at once, or at its next turn without the Funds (P20); broken, it counts as a refusal (P21). An AI
-# government that grants signs the treaty from script where the engine allows it (P22: never a player's, who
-# negotiates their own). Stand aside and Refuse are every kind's. Numbers in te_pa_rights_values.txt, triggers in
+# government that grants signs the treaty from script with an AI host where the engine allows it (P22: never a
+# player's government, home or host, which negotiates its own). Stand aside and Refuse are every kind's. Numbers in te_pa_rights_values.txt, triggers in
 # te_pa_rights_triggers.txt, the end event te_pa.160 in events/te_pa_abroad_events.txt.
 #
 # On the firm (company variables, unset while unused):
@@ -145,29 +145,16 @@ te_pa_answer_rights_refuse = {
 
 # Company scope, an AI government's Grant (scope:te_pa_home the home, scope:te_pa_rp_host_now the host, scope:te_pa_rp_st
 # the state). It signs vanilla's foreign_investment_rights, source the host and target the home, in force at once,
-# behind a can_create_treaty identical to it, so the engine's own gates decide (the article's possible and can_ratify:
-# no subject of the home, an interest in the host's capital region, no such article between them already). Whether
+# only where te_pa_rp_treaty_ok holds: the host is an AI's too (never a player's, who negotiates its own treaties) and a
+# can_create_treaty identical to it passes, so the engine's own gates decide (the article's possible and can_ratify: no
+# subject of the home, an interest in the host's capital region, no such article between them already). Whether
 # create_treaty from a pulse makes an in-force treaty between two countries without the host's acceptance is spec § 7's
 # fact 2, unread: the self-check rights_treaty arms here. Where the guard fails, the pledge stands as a player's would.
 # The binding years are a literal (te_pa_rp_treaty_years, held to it by a test), as create_treaty needs.
 te_pa_rights_ai_treaty = {
 	if = {
-		limit = {
-			can_create_treaty = {
-				first_country = scope:te_pa_rp_host_now
-				second_country = scope:te_pa_home
-				is_draft = no
-				binding_period = { years = 5 }
-				articles_to_create = {
-					{
-						article = foreign_investment_rights
-						source_country = scope:te_pa_rp_host_now
-						target_country = scope:te_pa_home
-					}
-				}
-			}
-		}
-		# Keep identical to the can_create_treaty above.
+		limit = { te_pa_rp_treaty_ok = yes }
+		# Keep identical to the can_create_treaty in te_pa_rp_treaty_ok (te_pa_rights_triggers.txt).
 		create_treaty = {
 			first_country = scope:te_pa_rp_host_now
 			second_country = scope:te_pa_home
