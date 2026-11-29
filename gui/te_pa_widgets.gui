@@ -2723,10 +2723,12 @@ types te_pa_widget_types
 	### effect in words), and at the right why it stands where it does in the
 	### order, while that is more than being held (te_pa_aw_status_*). Its
 	### strength row: the figure 130, 6, the bar 200 with the ceiling's line
-	### while one is read, 6, the ceiling 122. Then its effect in figures
-	### (te_pa_card_kv, two to a row), its next point and upkeep (0 until its
-	### first quarter on this build: one line says so), its lines, its buttons. A
-	### card a holding derives from it (te_pa_card_<h>).
+	### while one is read, 6, the ceiling 122 (a card may hide the row with
+	### "card_strength_shown": the concessions' does for a single concession,
+	### whose own row has the bar). Then its effect in figures (te_pa_card_kv,
+	### two to a row), its next point and upkeep (0 until its first quarter on
+	### this build: one line says so), its lines, its buttons. A card a holding
+	### derives from it (te_pa_card_<h>).
 	###
 	### AN EFFECT'S FIGURE carries its sign, and its color says what it does to
 	### the country whose page it is (style rule 5: green good, red bad,
@@ -2782,6 +2784,7 @@ types te_pa_widget_types
 			}
 		}
 		flowcontainer = {
+			block "card_strength_shown" {}
 			direction = horizontal
 			ignoreinvisible = yes
 			spacing = 6
@@ -3666,10 +3669,15 @@ types te_pa_widget_types
 		}
 	}
 
-	### The concessions' card, one for them all as their chip is: the strongest one's strength, how many,
-	### the most troubled, then each concession its home knows of (te_pa_ab_out, the firm's own and not kept
-	### quietly) on a line with its own figures; defiance and a protector while either runs; Enforce the
-	### Order while the firm defies its government.
+	### The concessions' card, one for them all as their chip is. Its head
+	### says why it stands where it does in the order, as every card's does:
+	### Contested, Troubled, then Above Ceiling or Unpaid while one of them is
+	### (te_pa_page_cn_above, te_pa_page_cn_unpaid). With two or more, the
+	### strongest one's strength and how many, and the most troubled; with one,
+	### neither, since its own row says it. Then each concession its home knows
+	### of (te_pa_ab_out, the firm's own and not kept quietly) with its own
+	### figures; defiance and a protector while either runs; Enforce the Order
+	### while the firm defies its government.
 	type te_pa_card_cn = te_pa_holding_card {
 		blockoverride "card_icon" {
 			texture = "gfx/interface/icons/diplomatic_treaties_articles_icons/foreign_investment_agreement_treaties.dds"
@@ -3679,7 +3687,10 @@ types te_pa_widget_types
 			text = "te_pa_aw_holding_cn"
 		}
 		blockoverride "card_status" {
-			text = "[SelectLocalization( GreaterThanOrEqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_row_holding_rank_cn'), '(CFixedPoint)4' ), 'te_pa_aw_status_action', SelectLocalization( GreaterThanOrEqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_row_holding_rank_cn'), '(CFixedPoint)3' ), 'te_pa_aw_status_trouble', 'te_pa_empty' ) )]"
+			text = "[SelectLocalization( GreaterThanOrEqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_row_holding_rank_cn'), '(CFixedPoint)4' ), 'te_pa_aw_status_action', SelectLocalization( GreaterThanOrEqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_row_holding_rank_cn'), '(CFixedPoint)3' ), 'te_pa_aw_status_trouble', SelectLocalization( GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_page_cn_above'), '(CFixedPoint)0' ), 'te_pa_aw_status_above', SelectLocalization( GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_page_cn_unpaid'), '(CFixedPoint)0' ), 'te_pa_aw_status_unpaid', 'te_pa_empty' ) ) ) )]"
+		}
+		blockoverride "card_strength_shown" {
+			visible = "[GreaterThanOrEqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_cn_n'), '(CFixedPoint)2' )]"
 		}
 		blockoverride "card_strength_text" {
 			tooltip = "te_pa_chip_concession_tt"
@@ -3694,6 +3705,7 @@ types te_pa_widget_types
 		}
 		blockoverride "card_effects" {
 			te_pa_card_line = {
+				visible = "[GreaterThanOrEqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_cn_n'), '(CFixedPoint)2' )]"
 				tooltip = "te_pa_chip_concession_tt"
 				text = "te_pa_det_concession"
 			}
@@ -3776,13 +3788,19 @@ types te_pa_widget_types
 	}
 
 	### A concession abroad on the concessions' card (an Abroad row, the
-	### datacontext): its state, strength and Trouble; its ceiling, next
-	### point and upkeep once its quarter has read them; why it is pressing
-	### (an expulsion declared, unpaid, above its ceiling). The card's list
-	### shows a row only when it names a firm and is not kept quietly, then
-	### only when the firm is the page's, on two nested tests so a row with
-	### no firm reads no company; the list has no spacing, so a hidden row
-	### takes none, and a shown one has its own margin.
+	### datacontext), laid out as a card's own rows: its state at the left and
+	### its Trouble at the right; its strength, the bar with its ceiling as a
+	### line once its quarter has read one (te_pa_page_mark, as every card's),
+	### and the ceiling; its next point and upkeep (te_pa_card_kv, "not read
+	### yet" until its quarter); and, in red, an expulsion declared, or with
+	### two or more concessions, which is unpaid or above its ceiling (with one,
+	### the card's head says it: te_pa_page_cn_row_many, the firm's count). The
+	### card's list shows a row only when it names a firm and is not kept
+	### quietly, then only when the firm is the page's, on two nested tests so
+	### a row with no firm reads no company; the list has no spacing, so a
+	### hidden row takes none, and a shown one has its own margin. 464: the
+	### name 300 and Trouble 150; 130, 6, 200, 6, 122 as the card's strength
+	### row.
 	type te_pa_card_cn_row = flowcontainer {
 		direction = vertical
 		ignoreinvisible = yes
@@ -3790,15 +3808,110 @@ types te_pa_widget_types
 		margin_bottom = 4
 		tooltip = "te_pa_aw_cn_row_tt"
 
-		te_pa_card_line = {
-			text = "te_pa_aw_cn_row"
+		widget = {
+			size = { 464 22 }
+
+			textbox = {
+				parentanchor = left|vcenter
+				autoresize = yes
+				max_width = 300
+				align = left|nobaseline
+				using = te_pa_fontsize_row
+				text = "te_pa_aw_cn_row_name"
+			}
+			textbox = {
+				parentanchor = right|vcenter
+				autoresize = yes
+				max_width = 150
+				align = right|nobaseline
+				using = te_pa_fontsize_row
+				tooltip = "te_pa_aw_cn_trouble_tt"
+				text = "te_pa_aw_cn_row_trouble"
+			}
+		}
+		flowcontainer = {
+			direction = horizontal
+			ignoreinvisible = yes
+			spacing = 6
+
+			textbox = {
+				autoresize = yes
+				minimumsize = { 130 22 }
+				maximumsize = { 130 22 }
+				align = left|nobaseline
+				using = te_pa_fontsize_row
+				text = "te_pa_aw_cn_row_str"
+			}
+			widget = {
+				size = { 200 22 }
+
+				gold_progressbar_horizontal = {
+					size = { 200 8 }
+					parentanchor = vcenter
+					blockoverride "values" {
+						min = 0
+						value = "[FixedPointToFloat( ScriptContainer.GetVariableValue('te_pa_ab_str') )]"
+						max = 100
+					}
+				}
+				te_pa_page_mark = {
+					visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_ab_ceil'), '(CFixedPoint)0' )]"
+					size = { 200 22 }
+					value = "[FixedPointToFloat( ScriptContainer.GetVariableValue('te_pa_ab_ceil') )]"
+					max = 100
+					blockoverride "mark_tooltip" {
+						tooltip = "te_pa_aw_ceil_cn_tt"
+					}
+				}
+			}
+			textbox = {
+				visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_ab_ceil'), '(CFixedPoint)0' )]"
+				autoresize = yes
+				minimumsize = { 122 22 }
+				maximumsize = { 122 22 }
+				align = right|nobaseline
+				using = te_pa_fontsize_row
+				tooltip = "te_pa_aw_ceil_cn_tt"
+				text = "te_pa_aw_cn_row_ceil"
+			}
+		}
+		flowcontainer = {
+			visible = "[Or( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_ab_price'), '(CFixedPoint)0' ), GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_ab_upk'), '(CFixedPoint)0' ) )]"
+			direction = horizontal
+			ignoreinvisible = yes
+			spacing = 8
+
+			te_pa_card_kv = {
+				blockoverride "kv_tooltip" {
+					tooltip = "te_pa_aw_price_tt"
+				}
+				blockoverride "kv_label" {
+					text = "te_pa_aw_l_point"
+				}
+				blockoverride "kv_value" {
+					raw_text = "@money![ScriptContainer.GetVariableValue('te_pa_ab_price')|D0]"
+				}
+			}
+			te_pa_card_kv = {
+				blockoverride "kv_tooltip" {
+					tooltip = "te_pa_aw_upk_tt"
+				}
+				blockoverride "kv_label" {
+					text = "te_pa_aw_l_upkeep"
+				}
+				blockoverride "kv_value" {
+					raw_text = "@money![ScriptContainer.GetVariableValue('te_pa_ab_upk')|D0]"
+				}
+			}
 		}
 		te_pa_card_line = {
-			visible = "[Or( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_ab_ceil'), '(CFixedPoint)0' ), GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_ab_upk'), '(CFixedPoint)0' ) )]"
-			text = "te_pa_aw_cn_row_money"
+			visible = "[Not( Or( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_ab_price'), '(CFixedPoint)0' ), GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_ab_upk'), '(CFixedPoint)0' ) ) )]"
+			default_format = "#lore"
+			tooltip = "te_pa_aw_not_read_tt"
+			text = "te_pa_aw_money_not_read"
 		}
 		te_pa_card_line = {
-			visible = "[Or( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_ab_expel'), '(CFixedPoint)1' ), GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_ab_st'), '(CFixedPoint)0' ) )]"
+			visible = "[Or( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_ab_expel'), '(CFixedPoint)1' ), And( GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_page_cn_row_many'), '(CFixedPoint)0' ), GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_ab_st'), '(CFixedPoint)0' ) ) )]"
 			default_format = "#R"
 			text = "[SelectLocalization( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_ab_expel'), '(CFixedPoint)1' ), 'te_pa_aw_cn_row_expel', SelectLocalization( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_ab_st'), '(CFixedPoint)2' ), 'te_pa_aw_status_above', 'te_pa_aw_status_unpaid' ) )]"
 		}

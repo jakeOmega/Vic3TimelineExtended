@@ -218,6 +218,64 @@ te_pa_page_cn_expelled = {
 	}
 }
 
+# The concessions' card's head (gui/te_pa_widgets.gui, te_pa_card_cn), after Contested and Troubled: Above Ceiling
+# while one of the firm's concessions its home knows of is above its ceiling (te_pa_ab_st 2), else Unpaid while one is
+# unpaid at its last quarter (1), as every other card's head reads its own holding.
+te_pa_page_cn_above = {
+	value = 0
+	if = {
+		limit = {
+			var:te_pa_r_firm ?= {
+				owner = {
+					has_variable_list = te_pa_ab_out
+					any_in_list = {
+						variable = te_pa_ab_out
+						var:te_pa_ab_firm ?= root.var:te_pa_r_firm
+						var:te_pa_ab_quiet ?= 0
+						var:te_pa_ab_st ?= 2
+					}
+				}
+			}
+		}
+		value = 1
+	}
+}
+te_pa_page_cn_unpaid = {
+	value = 0
+	if = {
+		limit = {
+			var:te_pa_r_firm ?= {
+				owner = {
+					has_variable_list = te_pa_ab_out
+					any_in_list = {
+						variable = te_pa_ab_out
+						var:te_pa_ab_firm ?= root.var:te_pa_r_firm
+						var:te_pa_ab_quiet ?= 0
+						var:te_pa_ab_st ?= 1
+					}
+				}
+			}
+		}
+		value = 1
+	}
+}
+
+# Container scope, an Abroad row on the concessions' card: 1 while its firm holds two or more concessions its home knows
+# of (the company's te_pa_cn_shown_n, which its row copies as te_pa_r_cn_n), so the row names its own status only when
+# the card's head cannot say whose it is.
+te_pa_page_cn_row_many = {
+	value = 0
+	if = {
+		limit = {
+			var:te_pa_ab_firm ?= {
+				has_variable = te_pa_cn_shown_n
+				var:te_pa_cn_shown_n >= 2
+			}
+		}
+		value = 1
+	}
+}
+
 # ---------------------------------------------------------------------------
 # The keys and the places
 # ---------------------------------------------------------------------------

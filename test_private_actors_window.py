@@ -557,8 +557,10 @@ class WindowTest(unittest.TestCase):
         self.assertIn("EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_ab_quiet'), '(CFixedPoint)0' )", cn)
         values = _no_comments(_read(WINDOW_VALUES))
         self.assertIn("var:te_pa_l_known ?= 1", _txt_block(values, "te_pa_page_recent_n"))
-        for name in ("te_pa_page_cn_unsound", "te_pa_page_cn_expelled"):
+        for name in ("te_pa_page_cn_unsound", "te_pa_page_cn_expelled", "te_pa_page_cn_above", "te_pa_page_cn_unpaid"):
             self.assertIn("var:te_pa_ab_quiet ?= 0", _txt_block(values, name))
+        # a row's own count is the company's te_pa_cn_shown_n, which leaves out one kept quietly (as te_pa_r_cn_n)
+        self.assertIn("var:te_pa_cn_shown_n >= 2", _txt_block(values, "te_pa_page_cn_row_many"))
         # no name of the window's values collides with the rules' (te_pa_row_*_points, te_pa_v_*)
         for name in re.findall(r"(?m)^(te_pa_\w+) = ", values):
             with self.subTest(value=name):
@@ -691,6 +693,74 @@ class SignTest(unittest.TestCase):
         card_values = _no_comments(_read(os.path.join(REPO, "common", "script_values", "te_pa_card_values.txt")))
         for name in ("te_pa_k_found_v2", "te_pa_k_town_sol"):
             self.assertIn("multiply = -1", _txt_block(card_values, name))
+
+
+class ConcessionsCardTest(unittest.TestCase):
+    """The first look in game: a firm with one concession read its summary, its row's figures and its ceiling in
+    sentences, and its status on a line of its own. The summary shows with two or more, each row has the card's own
+    strength row with its ceiling as a line, and the status word is at the card's head as every card's is."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.gui = _no_comments(_read(GUI))
+        cls.loc = _all_loc()
+        cls.card = _type_body(cls.gui, "te_pa_card_cn")
+        cls.row = _type_body(cls.gui, "te_pa_card_cn_row")
+
+    def test_two_or_more_for_the_summary(self):
+        two = "GreaterThanOrEqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_cn_n'), '(CFixedPoint)2' )"
+        shown = _block_from(self.card, self.card.index("{", self.card.index('blockoverride "card_strength_shown"')))
+        self.assertIn(f'visible = "[{two}]"', shown)
+        effects = _block_from(self.card, self.card.index("{", self.card.index('blockoverride "card_effects"')))
+        self.assertIn(f'visible = "[{two}]"', effects)
+        self.assertIn('text = "te_pa_det_concession"', effects)
+        base = _type_body(self.gui, "te_pa_holding_card")
+        self.assertIn('block "card_strength_shown" {}', base)
+
+    def test_the_status_word_is_at_the_head(self):
+        status = _block_from(self.card, self.card.index("{", self.card.index('blockoverride "card_status"')))
+        for key in ("te_pa_aw_status_action", "te_pa_aw_status_trouble", "te_pa_aw_status_above",
+                    "te_pa_aw_status_unpaid"):
+            self.assertIn(f"'{key}'", status)
+        self.assertLess(status.index("te_pa_page_cn_above"), status.index("te_pa_page_cn_unpaid"))
+        # the row names its own only with two or more (the head can't say whose it is); an expulsion always
+        many = "GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_page_cn_row_many'), '(CFixedPoint)0' )"
+        self.assertIn(many, self.row)
+        self.assertIn("'te_pa_aw_cn_row_expel'", self.row)
+
+    def test_each_row_is_a_cards_rows(self):
+        self.assertIn("value = \"[FixedPointToFloat( ScriptContainer.GetVariableValue('te_pa_ab_str') )]\"", self.row)
+        mark = _block_from(self.row, self.row.index("{", self.row.index("te_pa_page_mark = {")))
+        self.assertIn("ScriptContainer.GetVariableValue('te_pa_ab_ceil')", mark)
+        self.assertIn('tooltip = "te_pa_aw_ceil_cn_tt"', mark)
+        for key in ("te_pa_aw_cn_row_name", "te_pa_aw_cn_row_trouble", "te_pa_aw_cn_row_str", "te_pa_aw_cn_row_ceil",
+                    "te_pa_aw_l_point", "te_pa_aw_l_upkeep", "te_pa_aw_money_not_read"):
+            self.assertIn(f'text = "{key}"', self.row)
+            self.assertIn(key, self.loc)
+        self.assertIn("te_pa_ab_ceil", self.loc["te_pa_aw_ceil_cn_tt"])
+        # no sentence of figures left: the old row's two lines are gone
+        for key in ("te_pa_aw_cn_row", "te_pa_aw_cn_row_money"):
+            self.assertNotIn(f'"{key}"', self.gui)
+
+    def test_the_row_fits(self):
+        from test_private_actors_tab import UNITS, _Budget
+        budget = type("B", (_Budget, unittest.TestCase), {"runTest": lambda self: None})()
+        budget.setUpClass()
+        head = _block_from(self.row, self.row.index("{", self.row.index("widget = {")))
+        self.assertIn("size = { 464 22 }", head)
+        self.assertIn("max_width = 300", head)
+        self.assertIn("max_width = 150", head)
+        self.assertLessEqual(300 + 150, 464)
+        # a land state's name (the longest, vanilla's, is under 30 letters)
+        self.assertLessEqual(30 * UNITS["row"] * 1.1, 300)
+        budget.fits("te_pa_aw_cn_row_trouble", 150, "row", "100")
+        for need in ("minimumsize = { 130 22 }", "size = { 200 22 }", "minimumsize = { 122 22 }"):
+            self.assertIn(need, self.row)
+        self.assertEqual(130 + 6 + 200 + 6 + 122, 464)
+        budget.fits("te_pa_aw_cn_row_str", 130, "row", "100")
+        budget.fits("te_pa_aw_cn_row_ceil", 122, "row", "100")
+        # the summary is a card line, which wraps
+        self.assertIn("multiline = yes", _type_body(self.gui, "te_pa_card_line"))
 
 
 class WindowWidthTest(unittest.TestCase):
