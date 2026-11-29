@@ -9,9 +9,12 @@ What is pinned here:
 - the firm asks only for its ask (C2's te_pa_cn_ask): a foreign country's state whose host could grant a basis, with
   no pledge running and the wait since a refusal over; the ask is read again before the nomination (it may be two
   years old), and a stale one is dropped;
-- Grant is a pledge of three years (te_pa_rp_state, _host, _until), kept at once where a basis already stands (the
-  moot grant), and nothing where the state is no longer a foreign country's; its one read of the staged basis is
-  guarded, so the option's and the box's tooltip walks read nothing they set;
+- Grant is a pledge of three years (te_pa_rp_state, _host, _until), kept at once where a basis already stands, and
+  nothing where the state is no longer a foreign country's; it reads the basis as a trigger after saving only scopes,
+  so the option's and the box's tooltip walks read nothing they set and show what the click does;
+- an AI government withholds a Grant it could not keep (reason 21): no basis there and no treaty it could make now;
+- a concession with no basis counts toward no cap, and is its firm's ask first; a kept pledge opens no second
+  concession in a state;
 - the pledge is kept (any basis there, P18: line 162, Connections, the opening at once or at the next turn, P20),
   broken at its deadline (163, counted as a refusal, P21) or lapses when the state changes hands (164), in that
   order, and every ending drops the four te_pa_rp_ variables and the ask;
@@ -31,7 +34,7 @@ Run: .venv/bin/python -m pytest test_private_actors_rights.py -q
 import re
 import unittest
 
-from test_private_actors_basis import ROOT, block, chain, gen_ai_probe, get, holds, items, parse, te_pa, text, walk
+from test_private_actors_basis import ROOT, block, chain, gen_ai_probe, get, items, parse, te_pa, text, walk
 
 RIGHTS_EFFECTS = "common/scripted_effects/te_pa_rights_effects.txt"
 RIGHTS_TRIGGERS = "common/scripted_triggers/te_pa_rights_triggers.txt"
@@ -264,11 +267,16 @@ class GrantTest(unittest.TestCase):
     def test_grant_is_a_pledge(self):
         grant = block(self.effects, "te_pa_answer_rights_grant")
         body = self.parsed["te_pa_answer_rights_grant"][1]
-        # the state and its host saved, and the basis read there, before any branch
-        self.assertLess(grant.index("save_scope_as = te_pa_rp_st"), grant.index("te_pa_cn_basis_write = yes"))
-        self.assertLess(grant.index("save_scope_as = te_pa_rp_host_now"), grant.index("te_pa_cn_basis_write = yes"))
-        self.assertLess(grant.index("save_scope_as = te_pa_cn_firm"), grant.index("te_pa_cn_basis_write = yes"))
-        self.assertLess(grant.index("te_pa_cn_basis_write = yes"), grant.index("if = {"))
+        # the state and its host saved, and the scopes its bases read, before any branch
+        self.assertLess(grant.index("save_scope_as = te_pa_rp_st"), grant.index("te_pa_cn_basis_scopes = yes"))
+        self.assertLess(grant.index("save_scope_as = te_pa_rp_host_now"), grant.index("te_pa_cn_basis_scopes = yes"))
+        self.assertLess(grant.index("save_scope_as = te_pa_cn_firm"), grant.index("te_pa_cn_basis_scopes = yes"))
+        self.assertLess(grant.index("te_pa_cn_basis_scopes = yes"), grant.index("if = {"))
+        for scope in ("te_pa_cn_bstate", "te_pa_cn_bhost"):
+            self.assertLess(grant.index(f"clear_saved_scope = {scope}"), grant.index("te_pa_cn_basis_scopes = yes"))
+        # nothing staged: the walk reads the basis as the click does (WalkTest)
+        self.assertNotIn("te_pa_cn_basis_write", grant)
+        self.assertNotIn("te_pa_cn_basis_now", grant)
         branches = chain(body)
         self.assertEqual(len(branches), 2, "a moot grant, a grant that keeps at once, else the pledge")
         moot, stands = branches
@@ -276,10 +284,8 @@ class GrantTest(unittest.TestCase):
         self.assertEqual(get(moot[0], "te_pa_rp_host_ok"), "no")
         self.assertIn(("set_variable", {"name": ("=", "te_pa_move_why"), "value": ("=", "16")}),
                       [(k, v) for k, _o, v in walk(moot[1])])
-        # a basis already there: kept at once, read behind its has_variable guard (the tooltip walk writes nothing)
-        st = get(stands[0], "scope:te_pa_rp_st")
-        self.assertEqual([(k, o, v) for k, o, v in items(st)],
-                         [("has_variable", "=", "te_pa_cn_basis_now"), ("var:te_pa_cn_basis_now", ">", "0")])
+        # a basis already there: kept at once, read as a trigger
+        self.assertEqual(stands[0], {"scope:te_pa_rp_st": ("=", {"te_pa_cn_basis_any": ("=", "yes")})})
         self.assertIn("te_pa_rights_keep", [k for k, _o, _v in walk(stands[1])])
         # otherwise the pledge, three years on, in its tooltip
         rest = grant[grant.index("\n\telse = {"):]
@@ -292,8 +298,6 @@ class GrantTest(unittest.TestCase):
         until = [(k, v) for k, _o, v in items(self.values["te_pa_rp_until_value"][1])]
         self.assertEqual(until, [("value", "te_pa_rp_years"), ("multiply", "te_pa_months_a_year"),
                                  ("add", "te_history_month_index")])
-        # the staged code goes, whichever branch ran
-        self.assertGreater(grant.rindex("te_pa_drop = { VAR = te_pa_cn_basis_now }"), grant.index("\n\telse = {"))
 
     def test_the_host_must_still_be_a_foreign_country(self):
         ok = [(k, v) for k, _o, v in items(parse(RIGHTS_TRIGGERS)["te_pa_rp_host_ok"][1])]
@@ -792,16 +796,41 @@ class SelfCheckTest(unittest.TestCase):
 
 
 class WalkTest(unittest.TestCase):
-    """R4: an effect a tooltip walks reads back nothing it staged in the same walk. Grant's one read of the basis it
-    stages is behind has_variable, so the walk (which writes nothing) takes the pledge's branch."""
+    """R4: an effect a tooltip walks reads back nothing it staged in the same walk. Grant once read a basis it staged,
+    behind has_variable, so the walk (which writes no variable) always took the pledge's branch and Take it up's hover
+    promised three years where the click kept the pledge at once. It now reads the basis as a trigger after saving
+    only scopes (te_pa_cn_basis_scopes; the walk runs save_scope_as), so the hover says what the click does."""
 
-    def test_the_walk_reads_no_staged_basis(self):
-        body = parse(RIGHTS_EFFECTS)["te_pa_answer_rights_grant"][1]
-        stands = chain(body)[1][0]
-        with_nothing = holds(get(stands, "scope:te_pa_rp_st"), {})
-        self.assertFalse(with_nothing)
-        self.assertTrue(holds(get(stands, "scope:te_pa_rp_st"), {"te_pa_cn_basis_now": 2}))
-        self.assertFalse(holds(get(stands, "scope:te_pa_rp_st"), {"te_pa_cn_basis_now": 0}))
+    def test_the_walk_reads_the_basis_as_the_click_does(self):
+        effects = te_pa("common/scripted_effects")
+        triggers = te_pa("common/scripted_triggers")
+        grant = effects["te_pa_answer_rights_grant"][1]
+
+        def reach(name, seen):
+            if name in seen:
+                return
+            seen.add(name)
+            body = (effects.get(name) or triggers.get(name) or (None, None))[1]
+            if body is None:
+                return
+            for k, _o, _v in walk(body):
+                if k in effects or k in triggers:
+                    reach(k, seen)
+        # what the Grant runs before its branches and what the stands branch's limit reads: no variable written
+        before = [(k, v) for k, _o, v in items(grant) if k not in ("if", "else_if", "else")]
+        reached = set()
+        for k, v in before:
+            for kk, _o, _v in walk({k: ("=", v)}):
+                if kk in effects or kk in triggers:
+                    reach(kk, reached)
+        reach("te_pa_cn_basis_any", reached)
+        for name in reached:
+            body = (effects.get(name) or triggers.get(name))[1]
+            with self.subTest(reached=name):
+                self.assertFalse([k for k, _o, _v in walk(body) if k in ("set_variable", "change_variable")],
+                                 "nothing staged before the branch the hover shows")
+        self.assertIn("te_pa_cn_basis_scopes", reached)
+        self.assertNotIn("te_pa_cn_basis_write", reached)
 
 
 if __name__ == "__main__":
