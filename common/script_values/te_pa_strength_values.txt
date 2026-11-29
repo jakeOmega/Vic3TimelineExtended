@@ -182,7 +182,8 @@ te_pa_st_conn_budget_value = {
 }
 
 # The reserve in Funds: a year's upkeep of every holding it pays for in Funds, from the figures their steps wrote, and
-# of its concessions (their last walk's sum).
+# of what its concessions need of its Funds (their last walk's sum: each one's upkeep less its pay, at least 0, so a
+# concession that pays for itself holds back nothing).
 te_pa_st_reserve_value = {
 	value = 0
 	if = { limit = { te_pa_v_cartel > 0 } add = te_pa_v_cartel_upk }

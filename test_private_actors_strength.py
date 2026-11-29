@@ -330,6 +330,15 @@ class BuyingTest(unittest.TestCase):
             self.assertIn(f"te_pa_v_{h}_upk", str(reserve))
         self.assertIn("te_pa_v_cn_upk_sum", str(reserve))
         self.assertIn(("multiply", "te_pa_buy_reserve_years"), list(items(reserve)))
+        # a concession's part is what it needs of the firm's Funds, its upkeep less the quarter's pay and at least 0
+        # (te_pa_cn_need), never its whole upkeep: one that pays for itself holds back nothing from the points at home
+        step = block(read("common/scripted_effects/te_pa_strength_effects.txt"), "te_pa_cn_strength_step")
+        self.assertIn("change_variable = { name = te_pa_cn_upk_sum add = { value = scope:te_pa_cn_state.var:te_pa_cn_need "
+                      "min = 0 } }", step)
+        self.assertNotIn("te_pa_cn_upk_sum add = te_pa_v_st_amt", step)
+        self.assertLess(step.index("set_variable = { name = te_pa_cn_need value = te_pa_cn_settle_need_value }"),
+                        step.index("te_pa_cn_upk_sum add"))
+        self.assertLess(step.index("te_pa_cn_upk_sum add"), step.index("remove_variable = te_pa_cn_need"))
 
     def test_income_comes_before_the_holdings(self):
         walk = block(read(CORE_EFFECTS), "te_pa_quarter")
