@@ -552,6 +552,11 @@ te_pa_conn_d_spent = {
 	value = te_pa_conn_d_in
 	multiply = -1
 }
+# Connections spent on a holding the state doesn't know (the captured regulator: its capture, points and upkeep), the
+# sum spent: the firm's own tally, on no row (second pass; § 4.6). Once the regulator is known they count as spent.
+te_pa_conn_d_secret = {
+	value = te_pa_conn_d_spent
+}
 # A change through te_pa_stand_set (te_pa_stand_new staged), signed.
 te_pa_stand_d_ev = {
 	value = 0

@@ -153,7 +153,7 @@ te_pa_do_research = {
 # rolls once (te_pa_spy_expose_value, read in the target's scope). Unexposed, the lines in both ledgers name no author
 # (§ 4.6); exposed, te_pa_spy_exposed.
 te_pa_do_steal = {
-	te_pa_spend_funds = { AMOUNT = te_pa_spy_cost_value USE = tech }
+	te_pa_spend_funds = { AMOUNT = te_pa_spy_cost_value USE = secret }
 	if = {
 		limit = { var:te_pa_spent ?= 1 }
 		set_variable = { name = te_pa_sp_amt value = 0 }

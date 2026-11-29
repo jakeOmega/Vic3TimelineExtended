@@ -11,6 +11,8 @@
 te_pa_v_cn_n = { value = 0 if = { limit = { has_variable = te_pa_cn_n } value = var:te_pa_cn_n } }
 te_pa_v_cn_press = { value = 0 if = { limit = { has_variable = te_pa_cn_press } value = var:te_pa_cn_press } }
 te_pa_v_cn_yield = { value = 0 if = { limit = { has_variable = te_pa_cn_yield } value = var:te_pa_cn_yield } }
+# The yield of the concessions its home sees (none kept quietly): the row's Boldness reads it (te_pa_bd_cn_shown_value).
+te_pa_v_cn_yield_shown = { value = 0 if = { limit = { has_variable = te_pa_cn_yield_shown } value = var:te_pa_cn_yield_shown } }
 te_pa_v_cn_top = { value = 0 if = { limit = { has_variable = te_pa_cn_top } value = var:te_pa_cn_top } }
 te_pa_v_cn_worst_trouble = { value = 0 if = { limit = { has_variable = te_pa_cn_worst_trouble } value = var:te_pa_cn_worst_trouble } }
 te_pa_v_cn_rivals = { value = 0 if = { limit = { has_variable = te_pa_cn_rivals } value = var:te_pa_cn_rivals } }

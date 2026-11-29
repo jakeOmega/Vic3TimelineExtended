@@ -279,6 +279,11 @@ te_pa_campaign_spend = {
 	te_pa_spend_funds = { AMOUNT = te_pa_cm_spend_value USE = camp }
 	if = {
 		limit = { var:te_pa_spent ?= 1 }
+		# Second pass: its secret part is a secret spend, so the row's campaign money is the open part alone.
+		if = {
+			limit = { var:te_pa_cm_hidden > 0 }
+			te_pa_spend_reclass = { AMOUNT = var:te_pa_cm_hidden FROM = camp TO = secret }
+		}
 		set_variable = { name = te_pa_cm_paid value = te_pa_cm_spend_value }
 		set_variable = { name = te_pa_cm_units value = te_pa_cm_units_value }
 		set_variable = { name = te_pa_cm_mom value = te_pa_cm_momentum_value }

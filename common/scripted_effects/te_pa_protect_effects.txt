@@ -1371,7 +1371,7 @@ te_pa_pp_clear = {
 # ---------------------------------------------------------------------------
 
 te_pa_do_cm_abroad = {
-	te_pa_spend_funds = { AMOUNT = te_pa_pr_cm_cost_value USE = camp }
+	te_pa_spend_funds = { AMOUNT = te_pa_pr_cm_cost_value USE = secret }
 	if = {
 		limit = { var:te_pa_spent ?= 1 }
 		save_scope_as = te_pa_cn_firm

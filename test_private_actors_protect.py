@@ -345,7 +345,7 @@ class DefianceTest(unittest.TestCase):
 class CampaignAbroadTest(unittest.TestCase):
     def test_it_spends_only_through_the_one_spender(self):
         body = block(EFFECTS, "te_pa_do_cm_abroad")
-        self.assertIn("te_pa_spend_funds = { AMOUNT = te_pa_pr_cm_cost_value USE = camp }", body)
+        self.assertIn("te_pa_spend_funds = { AMOUNT = te_pa_pr_cm_cost_value USE = secret }", body)
         keys = {k for _n, (_op, b) in parse(EFFECTS).items() for k, _ in walk(b)}
         self.assertNotIn("te_pa_campaign_spend", keys)
         # no write of te_pa_funds in this file: Compensate credits it through te_pa_income (SpendTest's allowed list)

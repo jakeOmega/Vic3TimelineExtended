@@ -262,6 +262,20 @@ te_pa_ceiling_common = {
 # The row (company scope): a secret holding's figures as the state knows them, 0 while it is secret (§ 4.6)
 # ---------------------------------------------------------------------------
 
+# The year's Funds income as the row shows it (second pass): a cartel's rents show as plain retained earnings while
+# the cartel is not known, so its row names no cartel; the firm's te_pa_inc_rent_y stays true.
+te_pa_v_inc_ret_y = { value = 0 if = { limit = { has_variable = te_pa_inc_ret_y } value = var:te_pa_inc_ret_y } }
+te_pa_v_inc_rent_y = { value = 0 if = { limit = { has_variable = te_pa_inc_rent_y } value = var:te_pa_inc_rent_y } }
+te_pa_inc_rent_shown_value = {
+	value = 0
+	if = { limit = { var:te_pa_cartel_known ?= 1 } value = te_pa_v_inc_rent_y }
+}
+te_pa_inc_ret_shown_value = {
+	value = te_pa_v_inc_ret_y
+	add = te_pa_v_inc_rent_y
+	subtract = te_pa_inc_rent_shown_value
+}
+
 te_pa_cartel_ceil_shown_value = { value = 0 if = { limit = { var:te_pa_cartel_known ?= 1 has_variable = te_pa_cartel_ceil } value = var:te_pa_cartel_ceil } }
 te_pa_cartel_price_shown_value = { value = 0 if = { limit = { var:te_pa_cartel_known ?= 1 has_variable = te_pa_cartel_price } value = var:te_pa_cartel_price } }
 te_pa_cartel_upk_shown_value = { value = 0 if = { limit = { var:te_pa_cartel_known ?= 1 has_variable = te_pa_cartel_upk } value = var:te_pa_cartel_upk } }

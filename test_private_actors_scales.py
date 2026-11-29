@@ -101,7 +101,9 @@ class BoldnessTermsTest(unittest.TestCase):
         self.assertIn("te_pa_bd_write = yes", sync)
         self.assertNotIn("name = te_pa_ladder_bold value", sync)
         for t in TERMS:
-            self.assertIn(f"FROM = te_pa_bd_{t} TO = te_pa_r_bd_{t} }}", sync)
+            # The row's cn term is the one its home sees (test_row_tallies_keep_secrets).
+            frm = "te_pa_bd_cn_shown" if t == "cn" else f"te_pa_bd_{t}"
+            self.assertIn(f"FROM = {frm} TO = te_pa_r_bd_{t} }}", sync)
         # Every reader of the ladder's Boldness reads the one total: the rescue's terms through
         # te_pa_boldness_value, the ladder and campaign money abroad directly.
         self.assertIn("value = te_pa_ladder_bold_value", block(RELIEF_VALUES, "te_pa_boldness_value"))
@@ -207,13 +209,13 @@ class TalliesTest(unittest.TestCase):
         for path in (ROOT / "common").rglob("*.txt"):
             calls += re.findall(r"te_pa_conn_set = \{ TO = \w+ WHY = (\w+) \}", path.read_text(encoding="utf-8-sig"))
         self.assertGreaterEqual(len(calls), 20)
-        self.assertEqual(set(calls), {"in", "spent", "ev"})
+        self.assertEqual(set(calls), {"in", "spent", "ev", "secret"})
         conn_set = block(CORE_EFFECTS, "te_pa_conn_set")
         self.assertIn("change_variable = { name = te_pa_conn_$WHY$_acc add = te_pa_conn_d_$WHY$ }", conn_set)
         stand_set = block(CORE_EFFECTS, "te_pa_stand_set")
         self.assertIn("change_variable = { name = te_pa_stand_ev_acc add = te_pa_stand_d_ev }", stand_set)
         values = all_values()
-        for kind in ("in", "spent", "ev"):
+        for kind in ("in", "spent", "ev", "secret"):
             self.assertIn(f"te_pa_conn_d_{kind}", values)
 
     def test_the_quarter_tallies_inflow_and_fading(self):
@@ -339,6 +341,96 @@ class SeamTest(unittest.TestCase):
         for name in abroad:
             with self.subTest(row=name):
                 self.assertRegex(copy, rf"TO = {name} ")
+
+
+class RowSecrecyTest(unittest.TestCase):
+    """§ 4.6 on the new row fields: the firm's own variables stay true; the row copies only what the state knows."""
+
+    STRENGTH = "common/scripted_effects/te_pa_strength_effects.txt"
+    TRIGGERS = "common/scripted_triggers/te_pa_trust_triggers.txt"
+
+    def test_row_tallies_keep_secrets(self):
+        sync = block(CORE_EFFECTS, "te_pa_row_sync")
+        tally = block(CORE_EFFECTS, "te_pa_tally_year")
+        # Secret spending and a secret regulator's Connections are the firm's own tallies, on no row field.
+        for k in ("out_secret", "conn_secret"):
+            self.assertIn(f"te_pa_tally_move = {{ K = {k} }}", tally)
+            self.assertNotIn(f"te_pa_{k}", sync)
+        for folder in ("common", "gui", "localization"):
+            for path in (ROOT / folder).rglob("*"):
+                if path.suffix in (".txt", ".gui", ".yml"):
+                    body = path.read_text(encoding="utf-8-sig")
+                    self.assertNotRegex(body, r"te_pa_r_(out|conn)_secret", path.name)
+        # The spends the state doesn't know of are secret.
+        effects = {}
+        for path in (ROOT / "common/scripted_effects").glob("te_pa_*.txt"):
+            for name, _s, _e, body in blocks(path.read_text(encoding="utf-8-sig")):
+                effects[name] = body
+        for name, amount in (("te_pa_do_bribe", "te_pa_cn_bribe_cost_value"),
+                             ("te_pa_do_cm_abroad", "te_pa_pr_cm_cost_value"),
+                             ("te_pa_do_steal", "te_pa_spy_cost_value")):
+            with self.subTest(spend=name):
+                self.assertIn(f"te_pa_spend_funds = {{ AMOUNT = {amount} USE = secret }}", effects[name])
+        self.assertIn("te_pa_spend_reclass = { AMOUNT = var:te_pa_cm_hidden FROM = camp TO = secret }",
+                      effects["te_pa_campaign_spend"])
+        sb = effects["te_pa_do_strikebreak"]
+        secret_branch = sb[sb.index("te_pa_sb_secret_law = yes"):sb.index("VERB = 61 KNOWN = 0")]
+        self.assertIn("te_pa_spend_reclass = { AMOUNT = var:te_pa_spend_amt FROM = labor TO = secret }", secret_branch)
+        for name in ("te_pa_strength_pay_funds", "te_pa_strength_buy"):
+            with self.subTest(holding=name):
+                self.assertRegex(effects[name], r"limit = \{ te_pa_st_hidden = \{ H = \$H\$ \} \}\n\t+te_pa_spend_funds"
+                                                r" = \{ AMOUNT = \S+ USE = secret \}")
+        for name in ("te_pa_cn_strength_step", "te_pa_cn_strength_buy"):
+            with self.subTest(concession=name):
+                self.assertRegex(effects[name], r"limit = \{ scope:te_pa_cn_state = \{ te_pa_cn_is_quiet = \{ N = \$N\$ \} "
+                                                r"\} \}\n\t+te_pa_spend_funds = \{ AMOUNT = \S+ USE = secret \}")
+        hidden = block(self.TRIGGERS, "te_pa_st_hidden")
+        self.assertIn("te_pa_st_can_hide_$H$ = yes", hidden)
+        self.assertIn("NOT = { var:te_pa_$H$_known ?= 1 }", hidden)
+        self.assertIn("always = yes", block(self.TRIGGERS, "te_pa_st_can_hide_cartel"))
+        self.assertIn("always = yes", block(self.TRIGGERS, "te_pa_st_can_hide_reg"))
+        for h in ("press", "found", "town", "lab"):
+            self.assertIn("always = no", block(self.TRIGGERS, f"te_pa_st_can_hide_{h}"))
+        # A secret cartel's rents show as retained earnings on the row; the firm's own figure stays true.
+        values = all_values()
+        self.assertIn("FROM = te_pa_inc_rent_shown TO = te_pa_r_inc_rent }", sync)
+        self.assertIn("FROM = te_pa_inc_ret_shown TO = te_pa_r_inc_ret }", sync)
+        self.assertNotIn("FROM = te_pa_inc_rent_y TO", sync)
+        self.assertIn("var:te_pa_cartel_known ?= 1", values["te_pa_inc_rent_shown_value"])
+        ret = values["te_pa_inc_ret_shown_value"]
+        for needed in ("value = te_pa_v_inc_ret_y", "add = te_pa_v_inc_rent_y", "subtract = te_pa_inc_rent_shown_value"):
+            self.assertIn(needed, ret)
+        # The regulator's Connections never reach the row's spent while it is unknown: its capture, upkeep and points
+        # go to the secret tally, and only a known regulator's to spent.
+        self.assertIn("te_pa_conn_set = { TO = te_pa_conn_after_capture WHY = secret }", effects["te_pa_do_capture_reg"])
+        for name in ("te_pa_strength_pay_conn", "te_pa_strength_buy_conn"):
+            with self.subTest(regulator=name):
+                body = effects[name]
+                m = re.search(r"limit = \{ te_pa_st_hidden = \{ H = \$H\$ \} \}\n\t+te_pa_conn_set = \{ TO = (\w+) WHY = secret \}"
+                              r"\n\t+\}\n\t+else = \{\n\t+te_pa_conn_set = \{ TO = (\w+) WHY = spent \}", body)
+                self.assertIsNotNone(m)
+                self.assertEqual(m.group(1), m.group(2))
+                self.assertEqual(body.count("WHY = spent"), 1)
+        # Boldness on the row is Boldness as the state can know it: the cn term from the concessions its home sees,
+        # and the row's total from the row's terms.
+        cn = values["te_pa_bd_cn_shown_value"]
+        self.assertIn("te_pa_v_cn_yield_shown", cn)
+        self.assertNotIn("te_pa_v_cn_yield ", cn + " ")
+        tally_cn = effects["te_pa_cn_tally"]
+        quiet = tally_cn.index("NOT = { scope:te_pa_cn_tally_state = { te_pa_cn_is_quiet = { N = $N$ } } }")
+        self.assertGreater(tally_cn.index("change_variable = { name = te_pa_cn_yield_shown"), quiet)
+        self.assertIn("FROM = te_pa_bd_cn_shown TO = te_pa_r_bd_cn }", sync)
+        self.assertIn("FROM = te_pa_ladder_bold_shown TO = te_pa_r_ladder_bold }", sync)
+        shown = values["te_pa_ladder_bold_shown_value"]
+        self.assertEqual(re.findall(r"add = var:(te_pa_bd_\w+) \}", shown),
+                         [f"te_pa_bd_{t}" if t != "cn" else "te_pa_bd_cn_shown" for t in TERMS])
+        self.assertIn("min = 0", shown)
+        self.assertIn("max = 100", shown)
+        write = block(CORE_EFFECTS, "te_pa_bd_write")
+        self.assertLess(write.index("name = te_pa_bd_cn_shown value = te_pa_bd_cn_shown_value"),
+                        write.index("name = te_pa_ladder_bold_shown value = te_pa_ladder_bold_shown_value"))
+        self.assertLess(write.index("name = te_pa_bd_reach value"),
+                        write.index("name = te_pa_ladder_bold_shown value"))
 
 
 class DuplicateReaderTest(unittest.TestCase):

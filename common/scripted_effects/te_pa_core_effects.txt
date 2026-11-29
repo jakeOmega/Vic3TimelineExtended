@@ -637,6 +637,10 @@ te_pa_tally_year = {
 	te_pa_tally_move = { K = conn_spent }
 	te_pa_tally_move = { K = conn_ev }
 	te_pa_tally_move = { K = stand_ev }
+	# What the state doesn't know of (§ 4.6): Funds spent in secret and Connections spent on a secret regulator, the
+	# firm's own figures, copied to no row field.
+	te_pa_tally_move = { K = out_secret }
+	te_pa_tally_move = { K = conn_secret }
 }
 
 te_pa_tally_move = {
@@ -755,6 +759,10 @@ te_pa_row_sync = {
 	set_variable = { name = te_pa_reg_upk_shown value = te_pa_reg_upk_shown_value }
 	set_variable = { name = te_pa_reg_st_shown value = te_pa_reg_st_shown_value }
 	set_variable = { name = te_pa_cartel_open value = te_pa_cartel_open_value }
+	# Second pass: the year's retained earnings and rents as the state knows them (a secret cartel's rents show as
+	# retained earnings).
+	set_variable = { name = te_pa_inc_ret_shown value = te_pa_inc_ret_shown_value }
+	set_variable = { name = te_pa_inc_rent_shown value = te_pa_inc_rent_shown_value }
 	save_scope_as = te_pa_sync_firm
 	# Task 4b: its declared move as the row shows it (the country holds the move), its case's months left, and whether
 	# an inquiry is open.
@@ -812,8 +820,8 @@ te_pa_row_sync = {
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_funds TO = te_pa_r_funds }
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_funds_fill TO = te_pa_r_funds_fill }
 		# Second pass § 6.1: Funds income over its last turn-year by source, and spending by use (te_pa_tally_year).
-		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_inc_ret_y TO = te_pa_r_inc_ret }
-		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_inc_rent_y TO = te_pa_r_inc_rent }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_inc_ret_shown TO = te_pa_r_inc_ret }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_inc_rent_shown TO = te_pa_r_inc_rent }
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_inc_conc_y TO = te_pa_r_inc_conc }
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_inc_relief_y TO = te_pa_r_inc_relief }
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_inc_other_y TO = te_pa_r_inc_other }
@@ -966,8 +974,9 @@ te_pa_row_sync = {
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_cn_rivals TO = te_pa_r_cn_rivals }
 		te_pa_copy_scope = { FIRM = te_pa_sync_firm FROM = te_pa_cn_worst TO = te_pa_r_cn_worst }
 		# Task 10: Boldness, defiance (and where), a protector countdown.
-		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_ladder_bold TO = te_pa_r_ladder_bold }
-		# Second pass § 6.7: Boldness's nine terms in points, signed, which sum to it before its clamp (te_pa_bd_write).
+		# Second pass § 6.7: Boldness as the state can know it and its nine terms in points, signed, which sum to it
+		# before its clamp (te_pa_bd_write; the cn term from the concessions its home sees).
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_ladder_bold_shown TO = te_pa_r_ladder_bold }
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_bd_base TO = te_pa_r_bd_base }
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_bd_temper TO = te_pa_r_bd_temper }
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_bd_swing TO = te_pa_r_bd_swing }
@@ -975,7 +984,7 @@ te_pa_row_sync = {
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_bd_power TO = te_pa_r_bd_power }
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_bd_funds TO = te_pa_r_bd_funds }
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_bd_attach TO = te_pa_r_bd_attach }
-		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_bd_cn TO = te_pa_r_bd_cn }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_bd_cn_shown TO = te_pa_r_bd_cn }
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_bd_reach TO = te_pa_r_bd_reach }
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_pr_defy_shown TO = te_pa_r_defy }
 		te_pa_copy_scope = { FIRM = te_pa_sync_firm FROM = te_pa_pr_defy TO = te_pa_r_defy_state }
@@ -984,7 +993,9 @@ te_pa_row_sync = {
 }
 
 # Company scope (te_pa_row_sync). Boldness for the ladder and its nine terms in points (second pass § 6.7,
-# te_pa_protect_values.txt), each signed, which sum to te_pa_ladder_bold before its 0-100 clamp.
+# te_pa_protect_values.txt), each signed, which sum to te_pa_ladder_bold before its 0-100 clamp; and, for the row,
+# the cn term as its home sees it (te_pa_bd_cn_shown: no concession kept quietly) and Boldness as the state can know
+# it (te_pa_ladder_bold_shown, the row's nine terms summed), so the row's terms add up to the row's total (§ 4.6).
 te_pa_bd_write = {
 	set_variable = { name = te_pa_bd_base value = te_pa_bd_base_value }
 	set_variable = { name = te_pa_bd_temper value = te_pa_bd_temper_value }
@@ -996,6 +1007,8 @@ te_pa_bd_write = {
 	set_variable = { name = te_pa_bd_cn value = te_pa_bd_cn_value }
 	set_variable = { name = te_pa_bd_reach value = te_pa_bd_reach_value }
 	set_variable = { name = te_pa_ladder_bold value = te_pa_ladder_bold_value }
+	set_variable = { name = te_pa_bd_cn_shown value = te_pa_bd_cn_shown_value }
+	set_variable = { name = te_pa_ladder_bold_shown value = te_pa_ladder_bold_shown_value }
 }
 
 # Container scope. A scope from a firm's record (scope:<FIRM>) onto the container, or none while the firm has none.

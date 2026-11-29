@@ -155,6 +155,8 @@ te_pa_do_strikebreak = {
 			limit = { owner = { te_pa_sb_secret_law = yes } }
 			set_variable = { name = te_pa_sb_secret_until value = te_pa_sb_secret_until_value }
 			set_variable = { name = te_pa_sb_town_owed value = 1 }
+			# Second pass: a secret strikebreaking's cost is a secret spend, as its line is (§ 4.6).
+			te_pa_spend_reclass = { AMOUNT = var:te_pa_spend_amt FROM = labor TO = secret }
 			scope:te_pa_home = { te_pa_ledger_add = { VERB = 61 KNOWN = 0 } }
 		}
 		else = {

@@ -248,9 +248,12 @@ te_pa_income = {
 
 # Company scope. The one place a firm's Funds are spent (plan Review Focus 4): AMOUNT, a script value in the firm's
 # scope (pounds), comes off te_pa_funds and nothing else (second pass § 6.1: what it spends left the investment pool
-# when it was kept back). USE is what it is spent on, one of points, upkeep, found, camp, tech, labor, abroad, other:
-# the sum is added to the year's tally te_pa_out_<USE>_acc (moved to te_pa_out_<USE>_y at the firm's turn,
-# te_pa_tally_year). A firm that can't afford it spends nothing. Sets te_pa_spent 1 or 0 for the caller, and leaves
+# when it was kept back). USE is what it is spent on, one of points, upkeep, found, camp, tech, labor, abroad, other,
+# or secret: the sum is added to the year's tally te_pa_out_<USE>_acc (moved to te_pa_out_<USE>_y at the firm's turn,
+# te_pa_tally_year). secret is a spend the state doesn't know of (§ 4.6: an act the ledger logs with KNOWN 0, or a
+# holding the state doesn't know): the points and upkeep of a secret cartel or of a concession kept quietly, bribes,
+# campaign money abroad, a secret strikebreaking, a theft, and the secret part of campaign money
+# (te_pa_spend_reclass). te_pa_out_secret_y is the firm's own and reaches no row field. A firm that can't afford it spends nothing. Sets te_pa_spent 1 or 0 for the caller, and leaves
 # the sum in te_pa_spend_amt (the levy pays it to the treasury). Construction the firm starts is ordinary private
 # construction, which the pool pays for itself: not a spend.
 te_pa_spend_funds = {
@@ -271,6 +274,24 @@ te_pa_spend_funds = {
 	else = {
 		set_variable = { name = te_pa_spent value = 0 }
 	}
+}
+
+# Company scope, straight after a te_pa_spend_funds that spent (te_pa_spent 1): AMOUNT, a part of that spend, moves
+# from the year's tally of use FROM to that of TO. Campaign money's secret part (te_pa_campaign_spend), one spend with
+# an open part and a secret part, goes to secret this way.
+te_pa_spend_reclass = {
+	set_variable = { name = te_pa_reclass_amt value = $AMOUNT$ }
+	if = {
+		limit = { NOT = { has_variable = te_pa_out_$TO$_acc } }
+		set_variable = { name = te_pa_out_$TO$_acc value = 0 }
+	}
+	if = {
+		limit = { NOT = { has_variable = te_pa_out_$FROM$_acc } }
+		set_variable = { name = te_pa_out_$FROM$_acc value = 0 }
+	}
+	change_variable = { name = te_pa_out_$FROM$_acc subtract = var:te_pa_reclass_amt }
+	change_variable = { name = te_pa_out_$TO$_acc add = var:te_pa_reclass_amt }
+	remove_variable = te_pa_reclass_amt
 }
 
 # ---------------------------------------------------------------------------
@@ -468,7 +489,7 @@ te_pa_drop = {
 # Company scope, the turn. Captures the regulator: the capture's Connections now, at te_pa_reg_start, then upkeep and
 # points in Connections each quarter (te_pa_reg_quarter, te_pa_strength_buy_quarter). Secret.
 te_pa_do_capture_reg = {
-	te_pa_conn_set = { TO = te_pa_conn_after_capture WHY = spent }
+	te_pa_conn_set = { TO = te_pa_conn_after_capture WHY = secret }
 	set_variable = { name = te_pa_reg value = te_pa_reg_start }
 	set_variable = { name = te_pa_reg_known value = 0 }
 	save_scope_as = te_pa_l_actor

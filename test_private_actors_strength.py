@@ -40,7 +40,8 @@ HOLDINGS = {
     "lab": ("te_pa_tech_values.txt", "te_pa_tech_effects.txt", "te_pa_lab_quarter"),
     "town": ("te_pa_workforce_values.txt", "te_pa_workforce_effects.txt", "te_pa_town_quarter"),
 }
-USES = {"points", "upkeep", "found", "camp", "tech", "labor", "abroad", "other"}
+# secret: a spend the state doesn't know of (second pass, the row's secrecy), on no row field.
+USES = {"points", "upkeep", "found", "camp", "tech", "labor", "abroad", "other", "secret"}
 
 
 def read(rel) -> str:

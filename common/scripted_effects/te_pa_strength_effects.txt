@@ -74,7 +74,14 @@ te_pa_strength_step = {
 # Company scope, the step: the upkeep in Funds (te_pa_spend_funds, USE upkeep); unpaid, the holding loses its unpaid
 # rate. te_pa_st_s holds its strength (the upkeep's curve reads it).
 te_pa_strength_pay_funds = {
-	te_pa_spend_funds = { AMOUNT = te_pa_$H$_upkeep_value USE = upkeep }
+	# Second pass: a holding the state doesn't know (te_pa_st_hidden: a secret cartel) pays as a secret spend.
+	if = {
+		limit = { te_pa_st_hidden = { H = $H$ } }
+		te_pa_spend_funds = { AMOUNT = te_pa_$H$_upkeep_value USE = secret }
+	}
+	else = {
+		te_pa_spend_funds = { AMOUNT = te_pa_$H$_upkeep_value USE = upkeep }
+	}
 	if = {
 		limit = { NOT = { var:te_pa_spent ?= 1 } }
 		te_pa_strength_unpaid = { H = $H$ }
@@ -90,7 +97,15 @@ te_pa_strength_pay_conn = {
 			te_pa_v_st_amt > 0
 			te_pa_v_conn >= te_pa_v_st_amt
 		}
-		te_pa_conn_set = { TO = te_pa_conn_after_st WHY = spent }
+		# Second pass: the captured regulator's upkeep is a secret until it is exposed (te_pa_conn_secret_acc, the
+		# firm's own; once known it counts as spent).
+		if = {
+			limit = { te_pa_st_hidden = { H = $H$ } }
+			te_pa_conn_set = { TO = te_pa_conn_after_st WHY = secret }
+		}
+		else = {
+			te_pa_conn_set = { TO = te_pa_conn_after_st WHY = spent }
+		}
 	}
 	else = {
 		te_pa_strength_unpaid = { H = $H$ }
@@ -179,7 +194,13 @@ te_pa_strength_buy = {
 					te_pa_v_st_amt > 0
 					te_pa_v_st_pay > 0
 				}
-				te_pa_spend_funds = { AMOUNT = te_pa_v_st_pay USE = points }
+				if = {
+					limit = { te_pa_st_hidden = { H = $H$ } }
+					te_pa_spend_funds = { AMOUNT = te_pa_v_st_pay USE = secret }
+				}
+				else = {
+					te_pa_spend_funds = { AMOUNT = te_pa_v_st_pay USE = points }
+				}
 				if = {
 					limit = { var:te_pa_spent ?= 1 }
 					set_variable = { name = te_pa_st_budget value = { value = te_pa_v_st_budget subtract = te_pa_v_st_pay } }
@@ -213,7 +234,13 @@ te_pa_strength_buy_conn = {
 					te_pa_v_st_amt > 0
 					te_pa_v_st_pay > 0
 				}
-				te_pa_conn_set = { TO = te_pa_conn_after_st_pay WHY = spent }
+				if = {
+					limit = { te_pa_st_hidden = { H = $H$ } }
+					te_pa_conn_set = { TO = te_pa_conn_after_st_pay WHY = secret }
+				}
+				else = {
+					te_pa_conn_set = { TO = te_pa_conn_after_st_pay WHY = spent }
+				}
 				set_variable = { name = te_pa_st_conn_budget value = { value = te_pa_v_st_conn_budget subtract = te_pa_v_st_pay } }
 				set_variable = { name = te_pa_$H$ value = te_pa_st_after_pay }
 			}
@@ -292,7 +319,14 @@ te_pa_cn_strength_step = {
 			set_variable = { name = te_pa_cn_upk_sum value = 0 }
 		}
 		change_variable = { name = te_pa_cn_upk_sum add = te_pa_v_st_amt }
-		te_pa_spend_funds = { AMOUNT = te_pa_v_st_amt USE = upkeep }
+		# Second pass: a concession kept quietly pays as a secret spend.
+		if = {
+			limit = { scope:te_pa_cn_state = { te_pa_cn_is_quiet = { N = $N$ } } }
+			te_pa_spend_funds = { AMOUNT = te_pa_v_st_amt USE = secret }
+		}
+		else = {
+			te_pa_spend_funds = { AMOUNT = te_pa_v_st_amt USE = upkeep }
+		}
 	}
 	if = {
 		limit = { scope:te_pa_cn_firm = { var:te_pa_spent ?= 1 } }
@@ -348,7 +382,13 @@ te_pa_cn_strength_buy = {
 				te_pa_v_st_pay > 0
 			}
 			scope:te_pa_cn_firm = {
-				te_pa_spend_funds = { AMOUNT = te_pa_v_st_pay USE = points }
+				if = {
+					limit = { scope:te_pa_cn_state = { te_pa_cn_is_quiet = { N = $N$ } } }
+					te_pa_spend_funds = { AMOUNT = te_pa_v_st_pay USE = secret }
+				}
+				else = {
+					te_pa_spend_funds = { AMOUNT = te_pa_v_st_pay USE = points }
+				}
 				if = {
 					limit = { var:te_pa_spent ?= 1 }
 					set_variable = { name = te_pa_st_budget value = { value = te_pa_v_st_budget subtract = te_pa_v_st_pay } }
