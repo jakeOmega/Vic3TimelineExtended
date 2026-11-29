@@ -363,3 +363,23 @@ concept_mind_hosting = {}
 # members' debts and the rescue on terms a member's default calls
 # (docs/systems/mod_systems/power_blocs.md § "Creditors' Consortium")
 concept_consortium_guarantee = {}
+
+# Private Actors: the reasons for a firm's goal as keywords (the second pass, spec § 6.6; the owner, 2026-11-28: "one or
+# two word 'keywords' for each reason, each being a tooltippable concept"). The roster's row shows the keyword for its
+# reason code (te_pa_reason_keyword, te_pa_custom_loc.txt), and the goal cell's hover the reading behind it.
+concept_te_pa_reason_input_prices = {}
+concept_te_pa_reason_cheap_imports = {}
+concept_te_pa_reason_trouble_abroad = {}
+concept_te_pa_reason_hostile_law = {}
+concept_te_pa_reason_friendly_law = {}
+concept_te_pa_reason_no_tariff = {}
+concept_te_pa_reason_market_power = {}
+concept_te_pa_reason_rival_abroad = {}
+concept_te_pa_reason_unrest = {}
+concept_te_pa_reason_labor_law = {}
+concept_te_pa_reason_strike = {}
+concept_te_pa_reason_harsh_town = {}
+concept_te_pa_reason_tech_gap = {}
+concept_te_pa_reason_failing = {}
+concept_te_pa_reason_slump = {}
+concept_te_pa_reason_ownership_law = {}

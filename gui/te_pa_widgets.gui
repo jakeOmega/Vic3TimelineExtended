@@ -2,7 +2,9 @@
 ### near the foot of this file, composes the panels; the window mounts it from
 ### gui/te_systems_window_generated.gui, National Info from
 ### gui/te_national_info_generated.gui). An overview of four boxes, two to a
-### row; the roster, a row a firm, each opening onto its detail; the ledger,
+### row; the petition box while a firm's petition is under way (the second
+### pass, Task W1); the roster, a row a firm on one line, each with an arrow to
+### the firm's page in the Private Actors window (Task W2); the ledger,
 ### collapsed. The explanations are on the Help page (gui/te_popups.gui), which
 ### the "?" in the tab's header opens. House style:
 ### docs/guides/gui_style_guide.md. System:
@@ -26,27 +28,32 @@
 ###
 ### A TOOLTIP INSIDE A ROW renders with the row's datacontext alone
 ### (gui_modding_guide.md gotcha #24): it reads the row's ScriptContainer, or
-### the company or state a child reaches from it, never the tab's Country.
-### The posture buttons root their scripted GUIs on GetPlayer, which needs no
-### context, under the own-country guard, where the player's country is the
-### shown one.
+### the company or state a child reaches from it, never the tab's Country (a
+### widget's visible sees the whole chain, so the row's petition mark reads
+### Country there). The petition box's buttons root their scripted GUIs on
+### GetPlayer, which needs no context, under the own-country guard, where the
+### player's country is the shown one.
 ###
-### ANOTHER COUNTRY (National Info). Everything but the posture buttons, which
-### sit under te_own_country_only (Country.IsLocalPlayer): another country's
-### firms, goals, currencies, postures and ledger are public (§ 12.2 rule 4).
+### ANOTHER COUNTRY (National Info). Everything but the petition box's
+### buttons and the row's arrow (while the window it opens holds the firm's
+### buttons), which sit under te_own_country_only (Country.IsLocalPlayer):
+### another country's firms, goals, currencies, petition and ledger are public
+### (§ 12.2 rule 4).
 ###
 ### WIDTHS. A 520 column, panels with 480 inside. Rows 17, headings 20, the
 ### overview 16 (te_pa_fontsize_*, below; rule 3); test_private_actors_tab.py
 ### holds each fixed cell to its longest text.
 ###
-### THE ROSTER'S ROW, top to bottom: the firm (its company's icon, vanilla's
-### company tooltip and a click to its panel; its name, two lines at most), its
-### holdings as chips and its condition as an icon; Executive and Goal; Why
-### (the goal's reason); the three currencies as bars; its declared move;
-### the posture, with the player's three buttons; Details. Under Details, the
-### firm's detail: the eight goals' scores as a table, the law being enacted
-### and its stance, seat, share and Grievance, its holdings, and the state's
-### actions (Task 4b: what is under way, and the player's buttons).
+### THE ROSTER'S ROW, one line since the second pass (spec § 6.6): the firm's
+### company icon (vanilla's company tooltip and a click to its panel), its
+### name (two lines at most), its goal over its reason's keyword (a game
+### concept, concept_te_pa_reason_<key>, with the figure on the cell's hover),
+### the three currencies as short bars, its holdings as chips, the petition
+### mark, and the arrow to its page in the window. The firm's detail (the
+### eight goals' scores, the law being enacted and its stance, seat, share and
+### Grievance, its holdings, the posture's buttons and the state's actions,
+### te_pa_firm_detail and the types below it) is no longer mounted under the
+### row: Task W2's window is the detail, and mounts what it keeps of them.
 ### The roster is a short list (a country's companies, a dozen or two at most
 ### late in a game), so its rows stay in a flowcontainer (gotcha #54 is for
 ### lists of hundreds).
@@ -58,10 +65,12 @@
 ###     term in te_pa_row_holdings_count (te_pa_core_values.txt). The six
 ###     company holdings are in all three already, at 0 until built; Task 9's
 ###     Concession has one chip and one line for all a firm's concessions.
-###   - Task 4b's declared move is the line in te_pa_firm_row (a new kind of
-###     petition needs no GUI: te_pa_row_move_kind names it); the state's
-###     actions are te_pa_actions at the foot of te_pa_firm_detail. Tasks 5
-###     and 6 added their actions' buttons there, a te_pa_action_button each.
+###   - Task 4b's declared move is the petition box (te_pa_petition_box, the
+###     second pass; a new kind of petition needs no GUI: te_pa_move_kind_now
+###     names it, and te_pa_move_answer_now answers it) and the row's petition
+###     mark; the state's actions are te_pa_actions at the foot of
+###     te_pa_firm_detail. Tasks 5 and 6 added their actions' buttons there, a
+###     te_pa_action_button each.
 ###   - Task 5a's Politics section (te_pa_politics_panel) sits after the
 ###     roster, and in te_pa_wide_sections' third column above the ledger;
 ###     Task 9's Abroad section (te_pa_abroad_panel) after it, in both.
@@ -352,63 +361,222 @@ types te_pa_widget_types
 	}
 
 	### ----------------------------------------------------------------------
+	### The petition box (the second pass, spec § 6.6; the owner: "within the
+	### Private Actors window, it is very easy to miss. Ideally, you should be
+	### able to address the petition right there"): straight under the
+	### overview while a declared move is under way. Who asks and for what,
+	### the months left, what the posture answers if it is left alone, and the
+	### three answers, which end the countdown there and then (te_pa_move_
+	### <grant|stand|refuse>_sgui, te_pa_sguis.txt; te_pa_move_answer_now,
+	### te_pa_moves_effects.txt). Every read is the country's own variables,
+	### live (te_pa_move_firm, _kind, _months; the posture through the
+	### company), never a row's copy. Another country's panel shows its
+	### petition, which is public (§ 12.2 rule 4: a declared move is never
+	### secret), without the buttons, in words that don't speak as the player
+	### (te_pa_box_asks_public). The ask is a record's wording for a law, a
+	### tariff or relief (te_pa_box_ask_text), the frame's for the others.
+	### Firm 40, 6, the ask 434; three answers of 156 with 6 between: 480.
+	### ----------------------------------------------------------------------
+	type te_pa_box_button = button {
+		using = default_button_action
+		size = { 156 28 }
+
+		textbox = {
+			parentanchor = center
+			align = center|nobaseline
+			autoresize = yes
+			max_width = 148
+			elide = right
+			using = te_pa_fontsize_row
+			block "box_button_text" {}
+		}
+	}
+
+	type te_pa_petition_box = flowcontainer {
+		visible = "[Country.MakeScope.Var('te_pa_move_firm').IsSet]"
+		direction = vertical
+		ignoreinvisible = yes
+		spacing = 6
+		margin_bottom = 4
+
+		te_pa_heading = {
+			blockoverride "heading_text" {
+				tooltip = "te_pa_box_header_tt"
+				text = "te_pa_box_header"
+			}
+			blockoverride "heading_right" {
+				tooltip = "te_pa_box_months_tt"
+				text = "te_pa_box_months"
+			}
+		}
+
+		flowcontainer = {
+			direction = horizontal
+			spacing = 6
+
+			widget = {
+				datacontext = "[Country.MakeScope.Var('te_pa_move_firm').GetCompany]"
+				size = { 40 40 }
+				parentanchor = top
+
+				button = {
+					size = { 40 40 }
+					parentanchor = center
+					texture = "[Company.GetCompanyType.GetIcon]"
+					onclick = "[InformationPanelBar.OpenCompanyPanel( Company.Self )]"
+
+					tooltipwidget = {
+						FancyTooltip_Company = {}
+					}
+				}
+			}
+			textbox = {
+				autoresize = yes
+				multiline = yes
+				minimumsize = { 434 40 }
+				maximumsize = { 434 -1 }
+				align = left|nobaseline
+				using = te_pa_fontsize_row
+				tooltip = "te_pa_box_asks_tt"
+				text = "[SelectLocalization( Country.IsLocalPlayer, 'te_pa_box_asks', 'te_pa_box_asks_public' )]"
+			}
+		}
+
+		te_pa_line = {
+			tooltip = "te_pa_box_default_tt"
+			text = "te_pa_box_default"
+		}
+
+		### The answers: the player's own country and not an observer (they
+		### root on GetPlayer), each grayed with its reason when it can't be
+		### given, and on hover what it does now and what the posture would
+		### answer. The slot keeps its size (rule 8).
+		widget = {
+			using = te_own_country_only
+			size = { 480 30 }
+
+			flowcontainer = {
+				visible = "[Not( GetMetaPlayer.IsObserver )]"
+				direction = horizontal
+				spacing = 6
+				parentanchor = left|vcenter
+
+				te_pa_box_button = {
+					datacontext = "[GetScriptedGui('te_pa_move_grant_sgui')]"
+					enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+					onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+					tooltip = "te_pa_move_grant_btn_tt"
+					blockoverride "box_button_text" {
+						text = "te_pa_move_grant_btn"
+					}
+				}
+				te_pa_box_button = {
+					datacontext = "[GetScriptedGui('te_pa_move_stand_sgui')]"
+					enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+					onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+					tooltip = "te_pa_move_stand_btn_tt"
+					blockoverride "box_button_text" {
+						text = "te_pa_move_stand_btn"
+					}
+				}
+				te_pa_box_button = {
+					datacontext = "[GetScriptedGui('te_pa_move_refuse_sgui')]"
+					enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+					onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+					tooltip = "te_pa_move_refuse_btn_tt"
+					blockoverride "box_button_text" {
+						text = "te_pa_move_refuse_btn"
+					}
+				}
+			}
+		}
+	}
+
+	### The box as a section of the tab, under the overview: hidden, with its
+	### panel, while no petition is under way.
+	type te_pa_petition_panel = flowcontainer {
+		visible = "[Country.MakeScope.Var('te_pa_move_firm').IsSet]"
+		direction = vertical
+		parentanchor = hcenter
+		ignoreinvisible = yes
+
+		te_pa_panel = {
+			te_pa_petition_box = {}
+		}
+	}
+
+	### ----------------------------------------------------------------------
 	### The roster (rule 1: live, open): a row a firm, in the order the firms
 	### were recorded.
 	### ----------------------------------------------------------------------
 
-	### A holding's chip on the row's first line: its icon, its name and
-	### strength on hover. The instance gives its visible (its strength above
-	### 0), its icon and its hover.
+	### A holding's chip on the row: its icon, its name and strength on
+	### hover. The instance gives its visible (its strength above 0), its icon
+	### and its hover.
 	type te_pa_holding_chip = icon {
-		size = { 20 20 }
-		parentanchor = vcenter
+		size = { 16 16 }
 	}
 
 	### The row's chips, one a holding, each shown while the firm holds it, so
-	### nothing shows while it holds none. Left-aligned in a fixed slot of
-	### seven chips (152), so the condition beside it never moves (rule 8). A
-	### task that builds a holding not listed here adds one chip.
+	### nothing shows while it holds none. Two rows in the row's fixed slot of
+	### 70 (the second pass's one line): the four domestic holdings that act on
+	### the market and the state, then the three that act on people and
+	### abroad, at 16 with 2 between, left-aligned, so nothing beside them
+	### moves (rule 8). A task that builds a holding not listed here adds one
+	### chip to a row with room (four at most).
 	type te_pa_holding_chips = flowcontainer {
-		direction = horizontal
+		direction = vertical
 		ignoreinvisible = yes
 		spacing = 2
 
-		te_pa_holding_chip = {
-			visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_cartel'), '(CFixedPoint)0' )]"
-			texture = "gfx/interface/icons/generic_icons/goods_shortage.dds"
-			tooltip = "te_pa_chip_cartel_tt"
+		flowcontainer = {
+			direction = horizontal
+			ignoreinvisible = yes
+			spacing = 2
+
+			te_pa_holding_chip = {
+				visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_cartel'), '(CFixedPoint)0' )]"
+				texture = "gfx/interface/icons/generic_icons/goods_shortage.dds"
+				tooltip = "te_pa_chip_cartel_tt"
+			}
+			te_pa_holding_chip = {
+				visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_reg'), '(CFixedPoint)0' )]"
+				texture = "gfx/interface/icons/institution_icons/institution_ministry_of_consumer_protection.dds"
+				tooltip = "te_pa_chip_reg_tt"
+			}
+			te_pa_holding_chip = {
+				visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_press'), '(CFixedPoint)0' )]"
+				texture = "gfx/interface/icons/institution_icons/institution_ministry_of_propaganda.dds"
+				tooltip = "te_pa_chip_press_tt"
+			}
+			te_pa_holding_chip = {
+				visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_town'), '(CFixedPoint)0' )]"
+				texture = "gfx/interface/icons/institution_icons/institution_ministry_of_urban_planning.dds"
+				tooltip = "te_pa_chip_town_tt"
+			}
 		}
-		te_pa_holding_chip = {
-			visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_reg'), '(CFixedPoint)0' )]"
-			texture = "gfx/interface/icons/institution_icons/institution_ministry_of_consumer_protection.dds"
-			tooltip = "te_pa_chip_reg_tt"
-		}
-		te_pa_holding_chip = {
-			visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_press'), '(CFixedPoint)0' )]"
-			texture = "gfx/interface/icons/institution_icons/institution_ministry_of_propaganda.dds"
-			tooltip = "te_pa_chip_press_tt"
-		}
-		te_pa_holding_chip = {
-			visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_town'), '(CFixedPoint)0' )]"
-			texture = "gfx/interface/icons/institution_icons/institution_ministry_of_urban_planning.dds"
-			tooltip = "te_pa_chip_town_tt"
-		}
-		te_pa_holding_chip = {
-			visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_lab'), '(CFixedPoint)0' )]"
-			texture = "gfx/interface/icons/institution_icons/institution_ministry_of_science.dds"
-			tooltip = "te_pa_chip_lab_tt"
-		}
-		te_pa_holding_chip = {
-			visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_found'), '(CFixedPoint)0' )]"
-			texture = "gfx/interface/icons/diplomatic_treaties_articles_icons/education_aid.dds"
-			tooltip = "te_pa_chip_found_tt"
-		}
-		### Task 9: its concessions abroad, one chip for them all (the
-		### Abroad section lists each).
-		te_pa_holding_chip = {
-			visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_cn_n'), '(CFixedPoint)0' )]"
-			texture = "gfx/interface/icons/diplomatic_treaties_articles_icons/foreign_investment_agreement_treaties.dds"
-			tooltip = "te_pa_chip_concession_tt"
+		flowcontainer = {
+			direction = horizontal
+			ignoreinvisible = yes
+			spacing = 2
+
+			te_pa_holding_chip = {
+				visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_lab'), '(CFixedPoint)0' )]"
+				texture = "gfx/interface/icons/institution_icons/institution_ministry_of_science.dds"
+				tooltip = "te_pa_chip_lab_tt"
+			}
+			te_pa_holding_chip = {
+				visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_found'), '(CFixedPoint)0' )]"
+				texture = "gfx/interface/icons/diplomatic_treaties_articles_icons/education_aid.dds"
+				tooltip = "te_pa_chip_found_tt"
+			}
+			### Task 9: its concessions abroad, one chip for them all (the
+			### Abroad section lists each).
+			te_pa_holding_chip = {
+				visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_cn_n'), '(CFixedPoint)0' )]"
+				texture = "gfx/interface/icons/diplomatic_treaties_articles_icons/foreign_investment_agreement_treaties.dds"
+				tooltip = "te_pa_chip_concession_tt"
+			}
 		}
 	}
 
@@ -443,284 +611,208 @@ types te_pa_widget_types
 		}
 	}
 
+	### The three currencies' short bars on the row's one line (spec § 6.6):
+	### a 40 by 12 slot a bar, its hover the slot's, the bar 8 tall inside.
+	### The instance gives the hover and the bar's value and max.
+	type te_pa_row_bar = widget {
+		size = { 40 12 }
+		block "row_bar_tooltip" {}
+
+		widget = {
+			size = { 40 8 }
+			parentanchor = vcenter
+
+			gold_progressbar_horizontal = {
+				size = { 100% 100% }
+				blockoverride "values" {
+					min = 0
+					block "row_bar_values" {}
+				}
+			}
+		}
+	}
+
+	### The arrow at the end of a roster row (spec § 6.6): opens the Private
+	### Actors window on the firm. The instance gives the datacontext, a
+	### Company. Client-side keys only: te_pa_actor_focus names the firm (its
+	### company's GetNameNoFormatting, as te_pa_firm_open_ named it) and
+	### te_popup = pa_actor opens the window (te_pa_actor_popup, Task W2).
+	type te_pa_firm_open_button = button_icon_goto {
+		size = { 24 24 }
+		parentanchor = vcenter
+		tooltip = "te_pa_firm_open_tt"
+		onclick = "[GetVariableSystem.Set( 'te_pa_actor_focus', Company.GetNameNoFormatting )]"
+		onclick = "[GetVariableSystem.Set( 'te_popup', 'pa_actor' )]"
+	}
+
 	### One firm: an item of te_pa_rows, its row container the datacontext.
-	type te_pa_firm_row = flowcontainer {
-		direction = vertical
-		ignoreinvisible = yes
-		spacing = 3
-		margin = { 0 6 }
-		minimumsize = { 480 -1 }
-		maximumsize = { 480 -1 }
+	### One line (the second pass, spec § 6.6; the owner approved the sketch):
+	### the company's icon (vanilla's company tooltip, a click to its panel),
+	### its name (two lines at most), its goal over its reason's keyword (a
+	### game concept; the figure behind it on the cell's hover), the three
+	### currencies as short bars, its holdings as chips, the petition mark
+	### while its petition is under way, and the arrow to its page in the
+	### window. Icon 28, 4, name 130, 4, goal 150, 4, bars 40, 4, chips 70, 2,
+	### mark 18, 2, arrow 24: 480. The window is the detail: no Show Details,
+	### nothing under the row.
+	type te_pa_firm_row = widget {
+		size = { 480 44 }
 
 		background = {
 			using = entry_bg_simple
 		}
 
-		### The firm: its company's icon (vanilla's company tooltip, a click to
-		### its panel), its name, its chips and its condition. Icon 40, 4, name
-		### 248, 4, the chips' slot 152 (seven at 20, 2 between), 4, condition
-		### 28: 480.
 		widget = {
-			size = { 480 44 }
-
-			widget = {
-				datacontext = "[ScriptContainer.MakeScope.Var('te_pa_r_firm').GetCompany]"
-				size = { 296 44 }
-				parentanchor = left|vcenter
-
-				button = {
-					size = { 40 40 }
-					parentanchor = left|vcenter
-					texture = "[Company.GetCompanyType.GetIcon]"
-					onclick = "[InformationPanelBar.OpenCompanyPanel( Company.Self )]"
-
-					tooltipwidget = {
-						FancyTooltip_Company = {}
-					}
-				}
-				textbox = {
-					position = { 44 0 }
-					parentanchor = left|vcenter
-					autoresize = yes
-					multiline = yes
-					minimumsize = { 248 -1 }
-					maximumsize = { 248 44 }
-					align = left|nobaseline
-					using = te_pa_fontsize_row
-					default_format = "#title"
-					raw_text = "[Company.GetNameNoFormatting]"
-				}
-			}
-			te_pa_holding_chips = {
-				position = { 296 0 }
-				parentanchor = left|vcenter
-			}
-			widget = {
-				size = { 28 28 }
-				parentanchor = right|vcenter
-
-				icon = {
-					visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_cond'), '(CFixedPoint)0' )]"
-					size = { 28 28 }
-					parentanchor = center
-					texture = "gfx/interface/icons/generic_icons/trend_up.dds"
-					tooltip = "te_pa_row_cond_tt"
-				}
-				icon = {
-					visible = "[LessThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_cond'), '(CFixedPoint)0' )]"
-					size = { 28 28 }
-					parentanchor = center
-					texture = "gfx/interface/icons/generic_icons/trend_down.dds"
-					tooltip = "te_pa_row_cond_tt"
-				}
-				icon = {
-					visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_cond'), '(CFixedPoint)0' )]"
-					size = { 28 28 }
-					parentanchor = center
-					texture = "gfx/interface/icons/generic_icons/trend_nochange.dds"
-					tooltip = "te_pa_row_cond_tt"
-				}
-			}
-		}
-
-		### Executive and Goal, half a row each; the executive's temperament on
-		### hover.
-		flowcontainer = {
-			direction = horizontal
-			spacing = 8
-
-			te_pa_cell = {
-				tooltip = "te_pa_row_exec_tt"
-				text = "[SelectLocalization( ScriptContainer.HasVariable('te_pa_r_exec'), 'te_pa_row_exec', 'te_pa_row_exec_none' )]"
-			}
-			te_pa_cell = {
-				tooltip = "te_pa_row_goal_tt"
-				text = "te_pa_row_goal"
-			}
-		}
-
-		### Why it holds that goal: its reason, the readout that set it.
-		te_pa_line = {
-			visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_goal'), '(CFixedPoint)0' )]"
-			tooltip = "te_pa_row_why_tt"
-			text = "te_pa_row_why"
-		}
-
-		### The three currencies (rule 5: a bar each). Funds under 1,000 a plain
-		### number, |K above it (|K writes 0 as "0.00K").
-		flowcontainer = {
-			direction = horizontal
-			spacing = 6
-
-			te_pa_currency = {
-				blockoverride "currency_tooltip" {
-					tooltip = "te_pa_row_funds_tt"
-				}
-				blockoverride "currency_text" {
-					text = "[SelectLocalization( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_funds'), '(CFixedPoint)999' ), 'te_pa_row_funds', 'te_pa_row_funds_small' )]"
-				}
-				blockoverride "currency_bar" {
-					value = "[FixedPointToFloat( ScriptContainer.GetVariableValue('te_pa_r_funds_fill') )]"
-					max = 1
-				}
-			}
-			te_pa_currency = {
-				blockoverride "currency_tooltip" {
-					tooltip = "te_pa_row_conn_tt"
-				}
-				blockoverride "currency_text" {
-					text = "te_pa_row_conn"
-				}
-				blockoverride "currency_bar" {
-					value = "[FixedPointToFloat( ScriptContainer.GetVariableValue('te_pa_r_conn') )]"
-					max = 100
-				}
-			}
-			te_pa_currency = {
-				blockoverride "currency_tooltip" {
-					tooltip = "te_pa_row_stand_tt"
-				}
-				blockoverride "currency_text" {
-					text = "te_pa_row_stand"
-				}
-				blockoverride "currency_bar" {
-					value = "[FixedPointToFloat( ScriptContainer.GetVariableValue('te_pa_r_stand') )]"
-					max = 100
-				}
-			}
-		}
-
-		### The firm's declared move and its months left, while it has one (§ 4.6;
-		### te_pa_r_move_kind above 0: the country's te_pa_move_firm is this
-		### firm). The hover says what the end asks of us and what the posture
-		### answers if we leave it. Copied each month while it runs.
-		te_pa_line = {
-			visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_move_kind'), '(CFixedPoint)0' )]"
-			tooltip = "te_pa_row_move_tt"
-			text = "te_pa_row_move"
-		}
-
-		### The posture: its name (what it does on hover), and the player's three
-		### buttons, each graying the posture in force (its is_valid). Posture
-		### 192, 4, three buttons of 92 with 4 between: 480. The buttons' slot
-		### keeps its size (rule 8) and is hidden for another country and an
-		### observer (te_own_country_only; the observer test on the buttons'
-		### own row, since they read GetPlayer).
-		flowcontainer = {
-			direction = horizontal
-			spacing = 4
-
-			textbox = {
-				autoresize = yes
-				minimumsize = { 192 -1 }
-				maximumsize = { 192 -1 }
-				parentanchor = vcenter
-				align = left|nobaseline
-				using = te_pa_fontsize_row
-				tooltip = "te_pa_row_posture_tt"
-				text = "te_pa_row_posture"
-			}
-			widget = {
-				using = te_own_country_only
-				size = { 284 28 }
-				parentanchor = vcenter
-
-				flowcontainer = {
-					visible = "[Not( GetMetaPlayer.IsObserver )]"
-					direction = horizontal
-					spacing = 4
-
-					button = {
-						using = default_button_action
-						size = { 92 28 }
-						datacontext = "[GetScriptedGui('te_pa_posture_favored_sgui')]"
-						enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
-						onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
-						tooltip = "te_pa_posture_favored_btn_tt"
-
-						textbox = {
-							parentanchor = center
-							align = center|nobaseline
-							autoresize = yes
-							max_width = 84
-							using = te_pa_fontsize_row
-							text = "te_pa_posture_favored_btn"
-						}
-					}
-					button = {
-						using = default_button_action
-						size = { 92 28 }
-						datacontext = "[GetScriptedGui('te_pa_posture_tolerated_sgui')]"
-						enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
-						onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
-						tooltip = "te_pa_posture_tolerated_btn_tt"
-
-						textbox = {
-							parentanchor = center
-							align = center|nobaseline
-							autoresize = yes
-							max_width = 84
-							using = te_pa_fontsize_row
-							text = "te_pa_posture_tolerated_btn"
-						}
-					}
-					button = {
-						using = default_button_action
-						size = { 92 28 }
-						datacontext = "[GetScriptedGui('te_pa_posture_restrained_sgui')]"
-						enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
-						onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
-						tooltip = "te_pa_posture_restrained_btn_tt"
-
-						textbox = {
-							parentanchor = center
-							align = center|nobaseline
-							autoresize = yes
-							max_width = 84
-							using = te_pa_fontsize_row
-							text = "te_pa_posture_restrained_btn"
-						}
-					}
-				}
-			}
-		}
-
-		### Details, centred under the row (rule 6). Which firms are open is a
-		### GetVariableSystem key per firm, named for its company:
-		### te_pa_firm_open_<its name> (vanilla's Concatenate( 'show_laws_',
-		### Country.GetIDString ) shape; a company's GetNameNoFormatting is the
-		### string the Grand Monuments' naming reads it by). It changes only
-		### what this panel shows, so another country's tab has it too. Starts
-		### collapsed (_open).
-		widget = {
-			size = { 480 30 }
+			datacontext = "[ScriptContainer.MakeScope.Var('te_pa_r_firm').GetCompany]"
+			position = { 0 0 }
+			size = { 28 44 }
 
 			button = {
-				using = default_button_action
-				size = { 200 28 }
-				parentanchor = center
-				onclick = "[GetVariableSystem.Toggle( Concatenate( 'te_pa_firm_open_', ScriptContainer.MakeScope.Var('te_pa_r_firm').GetCompany.GetNameNoFormatting ) )]"
-				tooltip = "te_pa_row_details_tt"
+				size = { 28 28 }
+				parentanchor = left|vcenter
+				texture = "[Company.GetCompanyType.GetIcon]"
+				onclick = "[InformationPanelBar.OpenCompanyPanel( Company.Self )]"
+
+				tooltipwidget = {
+					FancyTooltip_Company = {}
+				}
+			}
+		}
+		widget = {
+			datacontext = "[ScriptContainer.MakeScope.Var('te_pa_r_firm').GetCompany]"
+			position = { 32 0 }
+			size = { 130 44 }
+
+			textbox = {
+				parentanchor = left|vcenter
+				autoresize = yes
+				multiline = yes
+				elide = right
+				maximumsize = { 130 44 }
+				align = left|nobaseline
+				using = te_pa_fontsize_row
+				default_format = "#title"
+				raw_text = "[Company.GetNameNoFormatting]"
+			}
+		}
+
+		### The goal (te_pa_goal_short_<n>) over its reason's keyword, a
+		### concept link (te_pa_reason_keyword); the hover gives the goal,
+		### the keyword and the reading behind it (te_pa_reason_text).
+		widget = {
+			position = { 166 0 }
+			size = { 150 44 }
+			tooltip = "te_pa_row_goal_kw_tt"
+
+			flowcontainer = {
+				direction = vertical
+				ignoreinvisible = yes
+				parentanchor = left|vcenter
 
 				textbox = {
-					parentanchor = center
-					align = center|nobaseline
 					autoresize = yes
-					max_width = 190
+					max_width = 150
+					elide = right
+					align = left|nobaseline
 					using = te_pa_fontsize_row
-					text = "[SelectLocalization( GetVariableSystem.Exists( Concatenate( 'te_pa_firm_open_', ScriptContainer.MakeScope.Var('te_pa_r_firm').GetCompany.GetNameNoFormatting ) ), 'te_pa_row_details_hide', 'te_pa_row_details_show' )]"
+					text = "[ScriptContainer.GetCustom('te_pa_row_goal_short')]"
+				}
+				textbox = {
+					visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_goal'), '(CFixedPoint)0' )]"
+					autoresize = yes
+					max_width = 150
+					elide = right
+					align = left|nobaseline
+					using = te_pa_fontsize_row
+					default_format = "#lore"
+					text = "[ScriptContainer.GetCustom('te_pa_reason_keyword')]"
 				}
 			}
 		}
 
-		### The firm's detail: built only while open, so a closed row reads none
-		### of it.
-		flowcontainer = {
-			visible = "[GetVariableSystem.Exists( Concatenate( 'te_pa_firm_open_', ScriptContainer.MakeScope.Var('te_pa_r_firm').GetCompany.GetNameNoFormatting ) )]"
-			direction = vertical
-			ignoreinvisible = yes
+		### The three currencies as short bars (rule 5), Funds, Connections and
+		### Standing top to bottom; each figure and what it means on its hover.
+		### Funds' bar is te_pa_r_funds_fill, 0 to 1 (its cap); the others 0 to
+		### 100.
+		widget = {
+			position = { 320 0 }
+			size = { 40 44 }
 
-			te_pa_firm_detail = {}
+			flowcontainer = {
+				direction = vertical
+				spacing = 2
+				parentanchor = vcenter
+
+				te_pa_row_bar = {
+					blockoverride "row_bar_tooltip" {
+						tooltip = "te_pa_row_bar_funds_tt"
+					}
+					blockoverride "row_bar_values" {
+						value = "[FixedPointToFloat( ScriptContainer.GetVariableValue('te_pa_r_funds_fill') )]"
+						max = 1
+					}
+				}
+				te_pa_row_bar = {
+					blockoverride "row_bar_tooltip" {
+						tooltip = "te_pa_row_bar_conn_tt"
+					}
+					blockoverride "row_bar_values" {
+						value = "[FixedPointToFloat( ScriptContainer.GetVariableValue('te_pa_r_conn') )]"
+						max = 100
+					}
+				}
+				te_pa_row_bar = {
+					blockoverride "row_bar_tooltip" {
+						tooltip = "te_pa_row_bar_stand_tt"
+					}
+					blockoverride "row_bar_values" {
+						value = "[FixedPointToFloat( ScriptContainer.GetVariableValue('te_pa_r_stand') )]"
+						max = 100
+					}
+				}
+			}
+		}
+
+		### Its holdings, a chip each, in two rows (te_pa_holding_chips).
+		widget = {
+			position = { 364 0 }
+			size = { 70 44 }
+
+			te_pa_holding_chips = {
+				parentanchor = left|vcenter
+			}
+		}
+
+		### The petition mark, while this firm's petition is under way: the
+		### country's move read live (te_pa_move_firm against the row's firm),
+		### never the row's copy. The outer test first, so a country with no
+		### move reads no company.
+		widget = {
+			position = { 436 0 }
+			size = { 18 44 }
+			visible = "[Country.MakeScope.Var('te_pa_move_firm').IsSet]"
+
+			icon = {
+				visible = "[ObjectsEqual( Country.MakeScope.Var('te_pa_move_firm').GetCompany.Self, ScriptContainer.MakeScope.Var('te_pa_r_firm').GetCompany.Self )]"
+				size = { 18 18 }
+				parentanchor = center
+				texture = "gfx/interface/icons/alert_icons/can_establish_company.dds"
+				tooltip = "te_pa_row_petition_tt"
+			}
+		}
+
+		### The arrow to the firm's page in the window. Under the own-country
+		### guard while the window (Task W2) holds the firm's buttons: an
+		### opener of a popup that holds controls is the player's
+		### (test_te_system_tab_bodies.py's GuardTest).
+		widget = {
+			position = { 456 0 }
+			size = { 24 44 }
+			using = te_own_country_only
+
+			te_pa_firm_open_button = {
+				datacontext = "[ScriptContainer.MakeScope.Var('te_pa_r_firm').GetCompany]"
+			}
 		}
 	}
 
@@ -1981,6 +2073,7 @@ types te_pa_widget_types
 		blockoverride "tab_content" {
 			block "te_pa_tab_layout" {
 				te_pa_overview_panel = {}
+				te_pa_petition_panel = {}
 				te_pa_roster_panel = {}
 				te_pa_politics_panel = {}
 				te_pa_abroad_panel = {}
@@ -1993,7 +2086,8 @@ types te_pa_widget_types
 	### The tab full screen (spec docs/superpowers/specs/2026-11-02-te-window-wide-mode-design.md
 	### § 7), te_pa_tab_layout's override in the window's full-screen frame: the
 	### overview, the roster, then the ledger, one to a column of a fixed 520
-	### (te_ui_columns_three), in the tab's order. The roster is the long one
+	### (te_ui_columns_three), in the tab's order; the petition box (the second
+	### pass) under the overview in column 1. The roster is the long one
 	### and has its column; Task 5a's Politics, then Task 9's Abroad, sit in
 	### column 3 above the ledger. The tab's gate stays on the frame's parent, and none
 	### of the three hides while the tab is open, so the three columns always
@@ -2001,6 +2095,7 @@ types te_pa_widget_types
 	type te_pa_wide_sections = te_ui_columns_three {
 		blockoverride "column_1" {
 			te_pa_overview_panel = {}
+			te_pa_petition_panel = {}
 		}
 
 		blockoverride "column_2" {
