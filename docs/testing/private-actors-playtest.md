@@ -49,7 +49,7 @@ turn-time checks wait for 20 firms, so the first lines come within a few months 
 | `momentum_from_pulse` (probe 9) | armed at the first campaign money that buys momentum (`te_pa_campaign_spend`, in a campaign); the party's momentum read just before, at once after, and at the country's next monthly pulse | `momentum` rose by half the amount or more at once: `add_momentum` from a pulse moves the party's momentum; `in_government` says whether it was a governing party (probe 9's "for any party") | no rise at once: if `month` rose by the amount, the effect waits for a tick and works (move the OK to the month's read); if not, it does nothing from a pulse | patronage everywhere: `te_pa_cm_momentum_form` = `always = no` |
 | `ai_keeps_enactment` (probe 13) | armed when an AI government that took up a firm's petition for a law starts enacting it from script (`te_pa_pledge_start`, `start_enactment`, while it enacts nothing); read three months later | `same=1` (still enacting it) or `passed=1`: an AI country keeps an enactment script started; `now=1` says the enactment began at once | `now=0`: `start_enactment` started nothing; `now=1 same=0 passed=0`: the AI dropped it at its review (or it failed on its own: read the law panel's history) | the AI's pledge is only the head start: take `start_enactment` out of `te_pa_pledge_start`, and the free speed (and the kept line) comes when the AI enacts the law by itself |
 | `tariff_from_script` (probe 14) | armed at the first pledged tariff (`te_pa_pt_take_tariff`), just after `set_import_tariff_level`; read at the country's next monthly pulse, before any pledge's re-assert | `month` equals `want`: the tariff set from script took and held a month (`now` says whether it read at once; `ai` whose government it was) | `now` off `want`: the set was refused (the 3-month cooldown, the trade policy or a treaty: read the market panel); `now` on and `month` off: the government changed it back | the pledge is the player's to keep by hand (the event's tooltip says "set it to …" in place of setting it), and the monthly check reads the level and counts a lapse as a refusal (built) |
-| `firm_research` (Task 7) | the first research grant (`te_pa_gen_research_era_<N>`) whose technology reads under a quarter of the grant's progress before it; read at once after it | the technology reads at least three quarters of the grant (`after>=HIT`): `add_technology_progress` from a pulse moved it by about its amount | it reads less: the grant didn't land, or `has_technology_progress` (never used in the mod before; its form is guessed as `{ technology progress }`) reads otherwise: look in `error.log` at load for it, and at the technology panel's bar | the firm's research as a timed `country_weekly_innovation_mult` modifier on the home country, sized to the grant, in place of `add_technology_progress` |
+| `firm_research` (Task 7) | a research grant (`te_pa_gen_research_era_<N>`), read just before and just after it; a grant that crosses no threshold over progress already there, or completes the technology, concludes nothing and the check waits for the next | `scale=points`: a threshold of 10 or more holds after the grant and not before, or three quarters of the grant after and a quarter not before: `add_technology_progress` from a firm's turn lands at once, and `has_technology_progress`'s `progress >= Y` is in its points. `scale=share`: more of the thresholds below 10 hold after than before (`share_ladder` b->a, of 0.001, 0.01, 0.1, 0.5, 1) and none of 10 or more (`points_ladder`, of 10, 100, 1000, 10000): it lands, and Y is a share of the technology's cost | `landed=no`: nothing holds before or after, at 0.001 either: the grant did not land (`debug.log` or `error.log`: "You need to acquire the technology"), or its progress cannot be read in the effect that adds it, or the trigger's form does not load (`error.log` at startup); the technology panel's bar tells which. `threshold_ignored`: it holds at 1,000,000 before a grant | the firm's research as a timed `country_weekly_innovation_mult` modifier on the home country, sized to the grant, in place of `add_technology_progress`; a scale of share needs no fallback, only the check's reading |
 | `state_throughput_reach` (probe 12) | armed in the state pulse just before a harsh company town's modifier is first applied in a state (the town at strength 10 or more, the state holding a building of the firm's main type); read at that state's next monthly pulse | `here` rose by `want` (the town's throughput at its strength, to 0.002), and where another of the owner's states holds the same building (`other_has=1`) `other` did not move: a state modifier's `building_<type>_throughput_add` reaches that state's buildings of the type and no others | `here` off by `want`: the state line doesn't reach the state's buildings, or the multiplier (`var:te_pa_st_town_mult`) didn't resolve against the state; `other` moved too: the line reaches the type's buildings elsewhere (or another modifier moved it that month: read the numbers) | the harsh town pays its firm Funds and gives no throughput: drop the throughput lines from `te_pa_town_harsh_<type>` (`gen_private_actors.py`) and add a quarter's Funds in `te_pa_town_quarter`. Task 8's relief lift at the seat rests on the same probe |
 | `strike_read` (probe 15) | the first monthly pulse, with the rule on, of a country where vanilla's Strike entry is active (`has_journal_entry = je_strike`) | `timer` reads (`strike_timer_var`, the entry's progress, months toward the general strike at 60), with `path` (1 the government is breaking the strike, 2 negotiating, 0 neither yet) and `struck` (incorporated states carrying a strike modifier, `state_has_strike_modifier_trigger`) | `timer=none`: the entry is active and `strike_timer_var` is not set, so vanilla keeps its progress elsewhere and the firms' answers move nothing | `has_journal_entry` alone, which Labor Peace's +30 already reads; `te_pa_strike_harden` and `_ease` read the variable first, so nothing breaks |
 | `relief_line_cost` (Task 8) | armed at the first relief line whose weekly cost is a pound or more, at the quarter, just before its modifier is applied (the owner's Energy and Industry Programs mirror read before); read at the owner's next monthly pulse | `after` is at least `before` plus 99% of `want`: `te_pa_relief_<type>`'s `country_expenses_add = 1` at the multiplier held in `var:te_pa_rm_<type>` reaches the budget, and its mirror reaches the Breakdown | `after` short: the multiplier didn't resolve against the owner, or `modifier:` doesn't read the script-only mirror (read the budget panel: a "<company> Relief Line" line under Government Expenses says which); another Energy and Industry program ending in the same month moves the sum too | the line as a monthly `add_treasury` of its cost from `te_pa_relief_firm_quarter`, outside the weekly budget, with an `OUTSIDE_THE_BUDGET` line in `gen_budget_breakdown.py` |
@@ -744,6 +744,8 @@ python3 scripts/analysis/ai_probe_report.py report <run folder>/fixture_debug.lo
     state's `te_pa_st_gen_ver` to 1 where a foundation, a company town or a concession stands: at its next pulse the
     modifiers come off and go straight back under the same firm's name (read the state's modifiers before and after).
 
+<!-- Numbering: the second pass's Window track (branch pa-window) numbers its own new items from 161 too. Neither branch renumbers; the merge of the second renumbers its items after the first's. -->
+
 ### Second pass: strength is bought, kept and capped (Task R2)
 
 161. **A save from the first version.** Load a save with a press or a cartel at 100 that a Tolerated firm holds
@@ -787,3 +789,37 @@ python3 scripts/analysis/ai_probe_report.py report <run folder>/fixture_debug.lo
     budget is unchanged.
 172. **A firm wound up.** When a firm with Funds is disbanded, its home's pool rises by what it held.
 
+### Second pass: scales, the ledger and the row's figures (Task R4)
+
+173. **Routine money replaces its line.** A firm that gives campaign money or patronage to the same group a second
+    time: its newest line for that group moves to the top of the ledger with this month's date and the two sums
+    added ("gives £… in patronage to …"), and no new line is written. A firm that patronizes two groups keeps a line
+    for each; a secret gift and an open one are separate lines. Over a few years patronage takes a few lines of a
+    country's 20, not most of them.
+174. **The year's figures add up.** At a firm's turn read, with the console, the year just ended: its Funds income
+    (`te_pa_inc_<src>_y`) less its spending (`te_pa_out_<use>_y`, `secret` included) is its Funds' change over the
+    year; its Connections' `te_pa_conn_in_y` less `_out_y` and `_spent_y` (and the firm-only `_secret_y`), plus
+    `_ev_y`, is its Connections' change; `te_pa_stand_ev_y` is what events did to its Standing, the drift toward
+    `te_pa_stand_anchor_now` apart. On the row, Boldness's nine terms (`te_pa_r_bd_<term>`) add up to
+    `te_pa_r_ladder_bold` wherever it is between 0 and 100. A firm that spends in secret shows a gap between its row's
+    income less spending and its Funds' change: say whether that gap gives a secret away.
+175. **A secret cartel shows nothing on its row.** Under Antitrust Enforcement, a firm with a secret cartel: its row's
+    cartel strength, ceiling, price, upkeep and state read 0; its rents count as retained earnings
+    (`te_pa_r_inc_rent` 0); the cartel's upkeep and points are in no spending figure; and Standing's anchor
+    (`te_pa_r_stand_anchor`) is not lowered by it. Once the cartel is exposed, all of them show from its next row sync,
+    and its anchor falls by a fifth of its strength.
+
+### Second pass: two fixes from the smoke run (Task R5)
+
+176. **The government's party in a campaign.** A firm whose petition was taken up backs the government's side at the
+    next election campaign: its momentum goes to the active party whose members in government hold the most clout
+    (`te_pa_party_gov_clout`), and `error.log` has no line naming `te_pa_party_gov_clout`. The first version had no
+    such value, so its order fell back to none.
+177. **`firm_research`: does a firm's research land?** Open since the six-month smoke run of 2026-11-28, which logged
+    `BROKEN firm_research tech=bessemer_process amount=500 after<375` in May 1836 with nothing about technology progress
+    in `error.log`. Two readings fit it: the grant from a firm's turn does not land (or cannot be read in the effect
+    that adds it), or the check misread `has_technology_progress`, whose `progress = Y` is an equality and whose Y
+    vanilla's loc prints as a percentage, so possibly a share of the cost. The check now logs one line that tells them
+    apart (§ Self-checks): `scale=points` or `scale=share` settles the second reading and says the grant lands;
+    `landed=no` leaves the first, and then the technology panel on the named technology says whether its bar moved
+    by the amount (item 73). Read the line in the next run's `debug.log` and record which.
