@@ -285,8 +285,13 @@ TERMS = {
     "basis": (None, ("te_pa_ceiling_cn_legal_rights", "te_pa_ceiling_cn_legal_cc", "te_pa_cn_t_no_basis")),
     "privilege": ("te_pa_aw_l_priv", ("te_pa_cn_priv_mult_base", "te_pa_cn_priv_mult_full", "te_pa_cn_priv_levels_full",
                                       "te_pa_cn_trade_mult")),
+    # the rights track's third pass (R3): how attainable a petition for investment rights is
+    "reach": (None, ("te_pa_rp_reach_min", "te_pa_rp_rank_lower", "te_pa_rp_rank_equal", "te_pa_rp_rank_higher",
+                     "te_pa_rp_shelter_major", "te_pa_rp_shelter_lesser", "te_pa_rp_no_interest", "te_pa_rp_reach_hard",
+                     "te_pa_rp_hard_score")),
 }
-TERM_NAMES = {"strength": "Holding Strength", "ceiling": "Ceiling", "petition": "Petition", "basis": "Legal Basis"}
+TERM_NAMES = {"strength": "Holding Strength", "ceiling": "Ceiling", "petition": "Petition", "basis": "Legal Basis",
+              "reach": "Reach"}
 # A figure a text may still write: the scale every term runs on, and the point price's curve (one point at 50
 # costs five times one at 0), which no single named value states.
 TERM_FIGURES = {"strength": {"50", "0"}}
@@ -341,8 +346,9 @@ class TermConceptTest(_TermTexts, unittest.TestCase):
     that reads its figures live and links only concepts that exist."""
 
     def test_every_term_has_a_concept(self):
+        # the reasons, the goals and the reach's words are keywords, held to their own tests
         ours = {c for c in self.concepts if c.startswith("concept_te_pa_") and
-                not c.startswith(("concept_te_pa_reason_", "concept_te_pa_goal_"))}
+                not c.startswith(("concept_te_pa_reason_", "concept_te_pa_goal_", "concept_te_pa_reach_"))}
         self.assertEqual(ours, {f"concept_te_pa_{t}" for t in TERMS})
         for term, (source, values) in TERMS.items():
             concept = f"concept_te_pa_{term}"
@@ -607,6 +613,8 @@ class PetitionBoxTest(unittest.TestCase):
         # state and its owner first, as long as the move's target is set
         self.assertEqual([k for _, k in public[1:]], [f"te_pa_move_kind_{n}" for n in range(1, 5)] +
                          ["te_pa_move_kind_5_post_public", "te_pa_move_kind_5_at_public", "te_pa_move_kind_5",
+                          # the rights track's third pass: a subject's rights named with the overlord that grants them
+                          "te_pa_move_kind_6_via_public",
                           "te_pa_move_kind_6_at_public", "te_pa_move_kind_6_in_public", "te_pa_move_kind_6",
                           "te_pa_move_kind_unknown"])
         # a law, a tariff or relief in the record's wording (it names the law, the good and the level), while the
@@ -1642,8 +1650,20 @@ class ConcessionSurfacesTest(unittest.TestCase):
                          {code: f"te_pa_basis_{word}" for code, word in BASES.items()})
         self.assertEqual(names["fallback"], "te_pa_basis_none")
         hovers = _custom_branches("te_pa_cn_basis_hover")
+        # the rights track's third pass (R1): Investment Rights from the host's top overlord names it, before the
+        # host's own
         self.assertEqual({k: v for k, v in hovers.items() if k != "fallback"},
-                         {code: f"te_pa_basis_{word}_tt" for code, word in BASES.items()})
+                         {code: f"te_pa_basis_{word}_via_tt" if code == 2 else f"te_pa_basis_{word}_tt"
+                          for code, word in BASES.items()})
+        self.assertIn("Var('te_pa_ab_via').GetCountry.GetName", self.loc["te_pa_basis_rights_via_tt"])
+        fill = _txt_block(_read(os.path.join(REPO, "common", "scripted_effects", "te_pa_abroad_effects.txt")),
+                          "te_pa_ab_row_fill")
+        via = fill[fill.index("te_pa_drop = { VAR = te_pa_ab_via }"):]
+        for needed in ("var:te_pa_ab_basis ?= 2",
+                       "NOT = { te_pa_cn_rights_own = { HOST = scope:te_pa_ab_row_state.owner HOME = scope:te_pa_ab_via_home } }",
+                       "te_pa_cn_rights_via_overlord = { HOST = scope:te_pa_ab_row_state.owner HOME = scope:te_pa_ab_via_home }",
+                       "name = te_pa_ab_via value = scope:te_pa_ab_row_state.owner.top_overlord"):
+            self.assertIn(needed, via)
         for code, word in BASES.items():
             with self.subTest(basis=word):
                 self.assertIn(f"te_pa_basis_{word}", self.loc)
@@ -1837,10 +1857,23 @@ class ConcessionSurfacesTest(unittest.TestCase):
         for field in ("te_pa_r_rp_host", "te_pa_r_rp_state", "te_pa_r_rp_left"):
             self.assertIn(field, text)
         tt = self.rendered("te_pa_row_rights_pledge_tt")
-        for name in ("Investment Rights", "Corporate Concessions", "te_pa_rp_kept_conn", "te_pa_pt_refuse_conn",
-                     "te_pa_r_rp_left"):
+        for name in ("Investment Rights", "te_pa_rp_kept_conn", "te_pa_pt_refuse_conn", "te_pa_r_rp_left"):
             self.assertIn(name, tt)
         self.assertIn("refusal", tt)
+        # the rights track's third pass (R4): the ways it could be kept, named with the grantor where the host's
+        # overlord grants its rights (te_pa_rp_row_ways), and the reach in a word on the line (te_pa_rp_row_word)
+        self.assertIn("GetCustom('te_pa_rp_row_ways')", self.loc["te_pa_row_rights_pledge_tt"])
+        for key in ("te_pa_rp_row_ways_host", "te_pa_rp_row_ways_via"):
+            ways = self.rendered(key)
+            for needed in ("investment rights treaty", "Corporate Concessions", "Subject", "Power Bloc",
+                           "Diplomatic Play"):
+                self.assertIn(needed, ways, key)
+        self.assertIn("te_pa_r_rp_grantor", self.loc["te_pa_rp_row_ways_via"])
+        self.assertIn("GetCustom('te_pa_rp_row_word')", text)
+        self.assertIn("GetCustom('te_pa_rp_row_via')", text)
+        for frm, to in (("te_pa_rp_grantor", "te_pa_r_rp_grantor"), ("te_pa_rp_shelter", "te_pa_r_rp_shelter")):
+            self.assertIn(f"te_pa_copy_scope = {{ FIRM = te_pa_sync_firm FROM = {frm} TO = {to} }}", sync)
+        self.assertIn("te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_rp_word TO = te_pa_r_rp_word }", sync)
 
     def test_the_surfaces_fit(self):
         from test_private_actors_tab import UNITS, _Budget
