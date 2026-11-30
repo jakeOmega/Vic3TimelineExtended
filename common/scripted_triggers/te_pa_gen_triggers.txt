@@ -8202,6 +8202,43 @@ te_pa_gen_pt_against = {
 	}
 }
 
+# Scope: a company. The law numbered by its variable VAR (the law table's number) is one of
+# the economic system group (lawgroup_economic_system).
+te_pa_gen_law_n_econ_system = {
+	OR = {
+		var:$VAR$ ?= 1
+		var:$VAR$ ?= 2
+		var:$VAR$ ?= 3
+		var:$VAR$ ?= 4
+		var:$VAR$ ?= 5
+		var:$VAR$ ?= 6
+		var:$VAR$ ?= 7
+		var:$VAR$ ?= 8
+	}
+}
+
+# Scope: a company. The law numbered by its variable VAR (the law table's number) is one of
+# the labor groups (private_actors_config.LABOR_LAW_GROUPS).
+te_pa_gen_law_n_labor = {
+	OR = {
+		var:$VAR$ ?= 9
+		var:$VAR$ ?= 10
+		var:$VAR$ ?= 11
+		var:$VAR$ ?= 12
+		var:$VAR$ ?= 13
+		var:$VAR$ ?= 14
+		var:$VAR$ ?= 15
+		var:$VAR$ ?= 16
+		var:$VAR$ ?= 17
+		var:$VAR$ ?= 18
+		var:$VAR$ ?= 19
+		var:$VAR$ ?= 20
+		var:$VAR$ ?= 21
+		var:$VAR$ ?= 22
+		var:$VAR$ ?= 23
+	}
+}
+
 # Scope: a political movement. Its type's pull on pops has a modifier the firms' money can move
 # (state_pop_support_<type>_mult, registered: Plan.fundable_movements), so money for or
 # against it is movement money; for any other type it goes to patronage.

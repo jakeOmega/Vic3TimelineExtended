@@ -89,6 +89,15 @@ A country-wide wait between law petitions: no firm declares a petition for a law
 - A lesson for `docs/guides/scripting_best_practices.md`: the working form of `enactment_chance_for_law` and its silent zero.
 - System doc § Politics at Home and § The Workforce; play-test items 295–309; the player guide's petition text in `03-economy.md`.
 
+### L7. Once private ownership has ended
+
+Added 2026-11-30 from the owner's question; the rule is the owner's, "for now" ("I think quiet for now makes sense"). Companies still exist under Command Economy and Cooperative Ownership (`te_pa_private_ownership_ended`), where a firm already spends no money on politics (`te_pa_cm_allowed`), but `te_pa_can_declare_law` had no such guard and the law table's −2 on both laws stayed after they passed, so a firm there sought A Friendly Law and asked for the law that would restore private ownership.
+
+- **One test**: `te_pa_camp_law_allowed = { VAR }` (`te_pa_campaign_triggers.txt`) answers "may this firm campaign or petition for this law". Both law picks read it for each law they weigh, as do a campaign's start and its going on and `te_pa_can_declare_law`'s law asks.
+- **The rule**: while private ownership has ended in its country, under either law, a firm neither campaigns nor petitions for a law of the economic system group or of the labor groups (`private_actors_config.LABOR_LAW_GROUPS`; generated families `te_pa_gen_law_n_econ_system` and `te_pa_gen_law_n_labor`). Its other asks stand: a trade policy, the tariffs, Antitrust Enforcement where it could apply. Since the picks leave those laws out, neither its goal's pressure nor its stake rests on them.
+- **No money**: the campaign's money path already refuses there, so nothing is spent and no line is written; the page's campaign line says it presses through its Connections alone.
+- A fuller model of state enterprises and cooperatives is later work.
+
 ## Left to the builder
 
 Where the campaign's state lives and is cleared; whether the chance ladder or a direct value is used (the coordinator will say); how the movement of a law is found and named in loc (a movement's name is the country's own custom loc in places: #2181's PR notes that a party has no stable name a variable can hold, and a movement may be the same; a type's name from the generator is fine); the exact widths on the page; whether `te_pa_do_back_side` (money on the law being enacted) needs any change (it should not).

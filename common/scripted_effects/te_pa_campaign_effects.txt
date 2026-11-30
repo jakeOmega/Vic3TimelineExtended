@@ -160,6 +160,7 @@ te_pa_camp_drop = {
 	te_pa_drop = { VAR = te_pa_camp_status_shown }
 	te_pa_drop = { VAR = te_pa_camp_gap_shown }
 	te_pa_drop = { VAR = te_pa_camp_months_shown }
+	te_pa_drop = { VAR = te_pa_camp_money_shown }
 }
 
 # ---------------------------------------------------------------------------
@@ -246,15 +247,17 @@ te_pa_camp_clear = {
 # Company scope, te_pa_row_sync (before it copies the row): what the page shows of its campaign that is not a variable
 # of the campaign itself, written on the firm for the row's copy (te_pa_r_camp_*, 0 while it does not campaign): what
 # holds it from a petition (te_pa_camp_status_value), the months of its country's wait left, the months it has
-# campaigned.
+# campaigned, and whether its money backs it (te_pa_camp_money_value; L7: none where private ownership has ended).
 te_pa_camp_row_sync = {
 	te_pa_drop = { VAR = te_pa_camp_status_shown }
 	te_pa_drop = { VAR = te_pa_camp_gap_shown }
 	te_pa_drop = { VAR = te_pa_camp_months_shown }
+	te_pa_drop = { VAR = te_pa_camp_money_shown }
 	if = {
 		limit = { has_variable = te_pa_camp_law }
 		set_variable = { name = te_pa_camp_status_shown value = te_pa_camp_status_value }
 		set_variable = { name = te_pa_camp_gap_shown value = te_pa_camp_gap_left_value }
 		set_variable = { name = te_pa_camp_months_shown value = te_pa_camp_months_value }
+		set_variable = { name = te_pa_camp_money_shown value = te_pa_camp_money_value }
 	}
 }

@@ -58,7 +58,8 @@ class GateTest(unittest.TestCase):
     def test_the_gate_holds_the_law_asks_only(self):
         can = block(POLITICS_TRIGGERS, "te_pa_can_declare_law")
         self.assertRegex(can, r"trigger_if = \{\s*limit = \{ te_pa_pt_would_ask_law = yes \}\s*"
-                              r"owner = \{ te_pa_pt_law_gap_over = yes \}\s*te_pa_want_ripe = yes\s*\}")
+                              r"owner = \{ te_pa_pt_law_gap_over = yes \}\s*te_pa_want_ripe = yes\s*"
+                              r"te_pa_camp_law_allowed = \{ VAR = te_pa_want_law \}\s*\}")
         would = block(CAMP_TRIGGERS, "te_pa_pt_would_ask_law")
         # A Friendly Law (ask 1) and Labor Peace (ask 5) always ask for a law; Cheaper Inputs only for Antitrust
         # Enforcement (ask 4), where te_pa_pt_pick would not take its lower input tariff (ask 3) first
@@ -263,6 +264,125 @@ class LedgerProbeTest(unittest.TestCase):
 
         for verb in (180, 181, 182):
             self.assertIn(verb, gen_ai_probe.PA_LEDGER)
+
+
+class OwnershipEndedTest(unittest.TestCase):
+    """L7, once private ownership has ended (Command Economy, Cooperative Ownership): one named trigger decides whether
+    a firm may campaign or petition for a law, and every reader reads it; the money stays off and the page says so."""
+
+    def test_the_one_trigger_and_its_branches(self):
+        allowed = block(CAMP_TRIGGERS, "te_pa_camp_law_allowed")
+        self.assertIn("The owner's rule of 2026-11-30, for now", text(CAMP_TRIGGERS))
+        # under Command Economy and Cooperative Ownership alike: neither family
+        self.assertRegex(allowed, r"trigger_if = \{\s*limit = \{ owner = \{ te_pa_private_ownership_ended = yes \} \}\s*"
+                                  r"NOT = \{ te_pa_gen_law_n_econ_system = \{ VAR = \$VAR\$ \} \}\s*"
+                                  r"NOT = \{ te_pa_gen_law_n_labor = \{ VAR = \$VAR\$ \} \}\s*\}")
+        self.assertEqual(allowed.count("trigger_if"), 1)
+        ended = block("common/scripted_triggers/te_pa_core_triggers.txt", "te_pa_private_ownership_ended")
+        for law in ("law_command_economy", "law_cooperative_ownership"):
+            self.assertIn(f"has_law = law_type:{law}", ended)
+
+    def test_the_families_are_the_groups_laws(self):
+        triggers = text(GEN_TRIGGERS)
+        in_force = dict(re.findall(r"AND = \{ var:\$VAR\$ \?= (\d+) has_law = law_type:(\w+) \}",
+                                   block(GEN_TRIGGERS, "te_pa_gen_law_n_in_force")))
+        self.assertGreater(len(in_force), 50)
+        for family, groups in (("econ_system", (cfg.ECONOMIC_SYSTEM_GROUP,)), ("labor", cfg.LABOR_LAW_GROUPS)):
+            with self.subTest(family=family):
+                members = set(re.findall(r"var:\$VAR\$ \?= (\d+)", block(GEN_TRIGGERS, f"te_pa_gen_law_n_{family}")))
+                laws = {law for group in groups for law in cfg.LAW_TABLE[group]}
+                self.assertEqual({in_force[n] for n in members}, laws)
+        self.assertIn("law_command_economy", cfg.LAW_TABLE[cfg.ECONOMIC_SYSTEM_GROUP])
+        self.assertIn("te_pa_gen_law_n_econ_system = {", triggers)
+
+    def test_every_reader_reads_it(self):
+        self.assertIn("te_pa_camp_law_allowed = { VAR = te_pa_want_law }", block(CAMP_TRIGGERS, "te_pa_camp_may_begin"))
+        self.assertIn("te_pa_camp_law_allowed = { VAR = te_pa_camp_law }", block(CAMP_TRIGGERS, "te_pa_camp_keeps"))
+        can = block(POLITICS_TRIGGERS, "te_pa_can_declare_law")
+        law_asks = can[can.index("limit = { te_pa_pt_would_ask_law = yes }"):]
+        self.assertIn("te_pa_camp_law_allowed = { VAR = te_pa_want_law }", law_asks)
+        self.assertEqual(can.count("te_pa_camp_law_allowed"), 1)  # the tariff asks are not held by it
+        for pick in ("te_pa_gen_law_pick_open", "te_pa_gen_labor_pick_open"):
+            body = block(GEN_EFFECTS, pick)
+            with self.subTest(pick=pick):
+                self.assertLess(body.index("set_variable = { name = te_pa_g_law_try value = $N$ }"), body.index("if = {"))
+                self.assertEqual(body.count("te_pa_camp_law_allowed = { VAR = te_pa_g_law_try }"), 2)
+        for pick in ("te_pa_gen_law_pick", "te_pa_gen_labor_law_pick"):
+            self.assertIn("te_pa_drop = { VAR = te_pa_g_law_try }", block(GEN_EFFECTS, pick))
+        # no other test of the question anywhere: the one trigger is the rule
+        readers = set()
+        for path in sorted((ROOT / "common").rglob("*.txt")):
+            body = path.read_text(encoding="utf-8-sig")
+            for m in re.finditer(r"te_pa_camp_law_allowed = \{ VAR = (\w+) \}", body):
+                readers.add((path.name, m.group(1)))
+        self.assertEqual(readers, {("te_pa_campaign_triggers.txt", "te_pa_want_law"),
+                                   ("te_pa_campaign_triggers.txt", "te_pa_camp_law"),
+                                   ("te_pa_politics_triggers.txt", "te_pa_want_law"),
+                                   ("te_pa_gen_effects.txt", "te_pa_g_law_try")})
+
+    def test_no_money_and_the_page_says_so(self):
+        # the money path refuses there, so the campaign's spend never runs and writes no line
+        self.assertIn("owner = { te_pa_private_ownership_ended = no }", block(POLITICS_TRIGGERS, "te_pa_cm_allowed"))
+        self.assertIn("te_pa_cm_allowed = yes", block(CAMP_TRIGGERS, "te_pa_can_law_campaign_but_money"))
+        spend = block(POLITICS_EFFECTS, "te_pa_campaign_spend")
+        self.assertLess(spend.index("var:te_pa_spent ?= 1"), spend.index("te_pa_cm_lines"))
+        money = block(CAMP_VALUES, "te_pa_camp_money_value")
+        self.assertIn("if = { limit = { owner = { te_pa_private_ownership_ended = yes } } value = 1 }", money)
+        self.assertIn("set_variable = { name = te_pa_camp_money_shown value = te_pa_camp_money_value }",
+                      block(CAMP_EFFECTS, "te_pa_camp_row_sync"))
+        loc = text("localization/english/te_miscellaneous_l_english.yml")
+        line = re.search(r"(?m)^ te_pa_aw_camp:0 \"(.*)\"$", loc).group(1)
+        self.assertIn("te_pa_camp_money_line", line)
+        owned = re.search(r"(?m)^ te_pa_camp_money_owned:0 \"(.*)\"$", loc).group(1)
+        self.assertIn("spends nothing", owned)
+        self.assertIn("alone", owned)
+        custom = text(CUSTOM_LOC)
+        self.assertRegex(custom, r"var:te_pa_r_camp_money \?= 1 \}\s*localization_key = te_pa_camp_money_owned")
+
+
+class SurfacesTest(unittest.TestCase):
+    """L5's surfaces: the page line, the petition box and te_pa.4."""
+
+    def test_the_page_line(self):
+        gui = text("gui/te_pa_widgets.gui")
+        header = gui[gui.index("type te_pa_page_header"):gui.index("type te_pa_page_petition")]
+        start = header.index("te_pa_r_camp_law")
+        line = header[start:header.index("te_pa_law_goto = {}", start)]
+        self.assertIn('text = "te_pa_aw_camp"', line)
+        self.assertIn('tooltip = "te_pa_aw_camp_tt"', line)
+        # under its goal, before the Watch line
+        self.assertLess(header.index("te_pa_row_goal_kw_tt"), start)
+        self.assertLess(start, header.index("te_pa_page_watch_n"))
+
+    def test_the_petition_box_reads_live(self):
+        gui = text("gui/te_pa_widgets.gui")
+        box = gui[gui.index("type te_pa_petition_box"):gui.index("type te_pa_petition_panel")]
+        self.assertIn("Country.MakeScope.ScriptValue('te_pa_pt_box_law_value')", box)
+        loc = text("localization/english/te_miscellaneous_l_english.yml")
+        odds = re.search(r"(?m)^ te_pa_box_odds:0 \"(.*)\"$", loc).group(1)
+        self.assertIn("Country.MakeScope.ScriptValue('te_pa_gen_pt_chance')", odds)
+        self.assertIn("te_pa_pt_risk_text", odds)
+        value = block(CAMP_VALUES, "te_pa_pt_box_law_value")
+        self.assertIn("te_pa_pt_running = yes", value)
+        self.assertIn("te_pa_pt_asks_law = yes", value)
+        self.assertIn("te_pa_pt_read = yes", block(POLITICS_EFFECTS, "te_pa_pt_monthly"))
+        self.assertIn("te_pa_pt_read = yes", block(POLITICS_EFFECTS, "te_pa_pt_open"))
+        close = block(POLITICS_EFFECTS, "te_pa_pt_close")
+        for var in ("te_pa_pt_opp_mv", "te_pa_pt_opp_mood"):
+            self.assertIn(f"te_pa_drop = {{ VAR = {var} }}", close)
+
+    def test_the_event_names_the_odds_for_a_law_only(self):
+        events = text("events/te_pa_politics_events.txt")
+        event = events[events.index("te_pa.4 = {"):]
+        immediate = event[event.index("immediate = {"):event.index("option = {")]
+        self.assertIn("te_pa_pt_read = yes", immediate)
+        loc = text("localization/english/te_events_l_english.yml")
+        for key in ("d_antitrust", "d_antitrust_sides", "d_labor", "d_labor_sides", "d_law", "d_law_sides"):
+            with self.subTest(key=key):
+                self.assertRegex(loc, rf'(?m)^ te_pa\.4\.{key}:0 ".*\\n\\n\$te_pa_ev_odds\$"$')
+        for key in ("d_raise", "d_raise_sides", "d_lower", "d_lower_sides"):
+            with self.subTest(key=key):
+                self.assertNotRegex(loc, rf'(?m)^ te_pa\.4\.{key}:0 ".*te_pa_ev_odds')
 
 
 if __name__ == "__main__":

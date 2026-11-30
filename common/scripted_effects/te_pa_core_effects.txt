@@ -1210,6 +1210,7 @@ te_pa_row_sync = {
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_camp_months_shown TO = te_pa_r_camp_months }
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_camp_opp_mv TO = te_pa_r_camp_opp_mv }
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_camp_opp_mood TO = te_pa_r_camp_opp_mood }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_camp_money_shown TO = te_pa_r_camp_money }
 		# The QoL pass's Watch line (te_pa_watch_write): the goal that may take its place and by how much it trails,
 		# its cartel's floor of Market Power while it nears it, a petition for relief coming, its most troubled
 		# concession nearing the petition for protection.

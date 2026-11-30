@@ -102,6 +102,16 @@ te_pa_camp_status_value = {
 	else_if = { limit = { te_pa_v_conn < te_pa_pt_conn } value = 4 }
 }
 
+# Company scope (the row's sync). Whether its money backs its campaign, for the page (te_pa_r_camp_money): 0 it does
+# (te_pa_cm_allowed), 1 private ownership has ended in its country (L7: it spends nothing on politics there), 2 its
+# country's law lets it spend only in secret, which its executive won't risk (Publicly Funded Elections,
+# te_pa_cm_secret_bold). It presses through its Connections alone where it spends nothing.
+te_pa_camp_money_value = {
+	value = 0
+	if = { limit = { owner = { te_pa_private_ownership_ended = yes } } value = 1 }
+	else_if = { limit = { te_pa_cm_allowed = no } value = 2 }
+}
+
 # Company scope. The months its country's wait between law petitions has left, for the page.
 te_pa_camp_gap_left_value = {
 	value = 0
@@ -110,3 +120,20 @@ te_pa_camp_gap_left_value = {
 
 # Company scope. The chance's line, in percent, for the page ("petitions at 25%").
 te_pa_pt_chance_min_pct = { value = te_pa_pt_chance_min multiply = 100 }
+
+# ---------------------------------------------------------------------------
+# The petition box and te_pa.4 (L5): a petition for a law's chance to pass is read live (te_pa_gen_pt_chance), the
+# movement against it each month (te_pa_pt_read)
+# ---------------------------------------------------------------------------
+
+# Country scope. 1 while a petition for a law is under way, for the box's line.
+te_pa_pt_box_law_value = {
+	value = 0
+	if = {
+		limit = {
+			te_pa_pt_running = yes
+			te_pa_pt_asks_law = yes
+		}
+		value = 1
+	}
+}

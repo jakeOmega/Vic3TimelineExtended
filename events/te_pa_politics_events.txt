@@ -98,6 +98,9 @@ te_pa.4 = {
 		# (te_pa_pt_refuse_others_tt prints the variable: a loc ScriptValue need not see the event's saved scopes).
 		# The record's close drops it.
 		set_variable = { name = te_pa_pt_n_other value = te_pa_pt_count_against }
+		# The third pass's laws track (L5): the movement with most support against a law asked for, read now for the
+		# description (its chance to pass is read live there, te_pa_gen_pt_chance).
+		te_pa_pt_read = yes
 	}
 
 	option = { # Take it up

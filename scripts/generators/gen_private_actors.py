@@ -1234,12 +1234,16 @@ te_pa_gen_law_pick_in_force = {
 # ... enough to occasionally be the difference between close options"). The stance kept, and so the goal's
 # pressure, is the same whichever law carries it. The law a firm campaigns for (te_pa_camp_law, the third pass's laws
 # track) is kept among those tied with it, never drawn away (te_pa_g_law_best_kept, gone after the pick), so a
-# campaign is not ended and begun again at each turn by the draw.
+# campaign is not ended and begun again at each turn by the draw. L7: a law it may not campaign or petition for in its
+# country (te_pa_camp_law_allowed, te_pa_g_law_try the law's number, gone after the pick) is left out, so neither its
+# goal's pressure nor its stake rests on it.
 te_pa_gen_law_pick_open = {
+	set_variable = { name = te_pa_g_law_try value = $N$ }
 	if = {
 		limit = {
 			te_pa_gen_stance_$LAW$ > var:te_pa_g_law_best
 			owner = { te_pa_gen_law_open_$LAW$ = yes }
+			te_pa_camp_law_allowed = { VAR = te_pa_g_law_try }
 		}
 		set_variable = { name = te_pa_g_law_best value = te_pa_gen_stance_$LAW$ }
 		set_variable = { name = te_pa_g_law_best_law value = $N$ }
@@ -1255,6 +1259,7 @@ te_pa_gen_law_pick_open = {
 			var:te_pa_g_law_best > 0
 			te_pa_gen_stance_$LAW$ >= var:te_pa_g_law_best
 			owner = { te_pa_gen_law_open_$LAW$ = yes }
+			te_pa_camp_law_allowed = { VAR = te_pa_g_law_try }
 		}
 		change_variable = { name = te_pa_g_law_best_ties add = 1 }
 		if = {
@@ -1299,6 +1304,7 @@ def render_law_pick(plan: Plan) -> str:
     lines += [f"\tte_pa_gen_law_pick_open = {{ LAW = {law.key} N = {law.index} }}" for law in signed]
     lines.append("\tremove_variable = te_pa_g_law_best_ties")
     lines.append("\tte_pa_drop = { VAR = te_pa_g_law_best_kept }")
+    lines.append("\tte_pa_drop = { VAR = te_pa_g_law_try }")
     lines += ["\tif = {", "\t\tlimit = { owner = { enacting_any_law = yes } }"]
     lines += [f"\t\tte_pa_gen_law_pick_enacting = {{ LAW = {law.key} N = {law.index} }}" for law in signed]
     lines += ["\t}", "}"]
@@ -2013,12 +2019,15 @@ LABOR_PICK_PREAMBLE = """\
 # drawn fairly (te_pa_g_labor_best_ties and te_pa_gen_labor_tie_chance, the general pick's reservoir draw), the law it
 # campaigns for (te_pa_camp_law) kept among those tied with it (te_pa_g_labor_best_kept); and the stance on the law
 # being enacted is stored beside it (te_pa_g_labor_enacting, the general pick's te_pa_g_law_enacting), so the ask
-# (te_pa_pt_ask_labor) names only a law it favors strictly more.
+# (te_pa_pt_ask_labor) names only a law it favors strictly more. L7: a law it may not campaign or petition for in its
+# country (te_pa_camp_law_allowed, te_pa_g_law_try the law's number) is left out, as in the general pick.
 te_pa_gen_labor_pick_open = {
+\tset_variable = { name = te_pa_g_law_try value = $N$ }
 \tif = {
 \t\tlimit = {
 \t\t\tte_pa_gen_stance_$LAW$ > var:te_pa_g_labor_best
 \t\t\towner = { te_pa_gen_law_open_$LAW$ = yes }
+\t\t\tte_pa_camp_law_allowed = { VAR = te_pa_g_law_try }
 \t\t\tNOT = {
 \t\t\t\towner = {
 \t\t\t\t\tany_political_movement = {
@@ -2042,6 +2051,7 @@ te_pa_gen_labor_pick_open = {
 \t\t\tvar:te_pa_g_labor_best > 0
 \t\t\tte_pa_gen_stance_$LAW$ >= var:te_pa_g_labor_best
 \t\t\towner = { te_pa_gen_law_open_$LAW$ = yes }
+\t\t\tte_pa_camp_law_allowed = { VAR = te_pa_g_law_try }
 \t\t\tNOT = {
 \t\t\t\towner = {
 \t\t\t\t\tany_political_movement = {
@@ -2077,7 +2087,8 @@ def render_labor_law_pick(plan: Plan) -> str:
              "\tset_variable = { name = te_pa_g_labor_best_ties value = 0 }",
              "\tset_variable = { name = te_pa_g_labor_enacting value = te_pa_v_law_enacting }"]
     lines += [f"\tte_pa_gen_labor_pick_open = {{ LAW = {law.key} N = {law.index} }}" for law in labor]
-    lines += ["\tremove_variable = te_pa_g_labor_best_ties", "\tte_pa_drop = { VAR = te_pa_g_labor_best_kept }"]
+    lines += ["\tremove_variable = te_pa_g_labor_best_ties", "\tte_pa_drop = { VAR = te_pa_g_labor_best_kept }",
+              "\tte_pa_drop = { VAR = te_pa_g_law_try }"]
     return _block(lines + ["}"])
 
 
@@ -2163,6 +2174,17 @@ def render_campaign_triggers(plan: Plan) -> str:
             test = ("any_political_movement = { law_enactment_stance = { law = law_type:"
                     f"{law.key} value < neutral }} $TEST$ = yes }}")
             lines.append(f"\t\tAND = {{ var:{var} ?= {law.index} {read(test)} }}")
+        parts.append(_block(lines + ["\t}", "}"]))
+    # L7 (te_pa_camp_law_allowed): the law families a firm may not campaign or petition for once private ownership
+    # has ended in its country (the owner's rule of 2026-11-30, for now), each a trigger of its own.
+    for family, laws, what in (
+            ("econ_system", [law for law in plan.laws if law.group == cfg.ECONOMIC_SYSTEM_GROUP],
+             f"the economic system group ({cfg.ECONOMIC_SYSTEM_GROUP})"),
+            ("labor", [law for law in plan.laws if law.group in cfg.LABOR_LAW_GROUPS],
+             "the labor groups (private_actors_config.LABOR_LAW_GROUPS)")):
+        lines = ["# Scope: a company. The law numbered by its variable VAR (the law table's number) is one of",
+                 f"# {what}.", f"te_pa_gen_law_n_{family} = {{", "\tOR = {"]
+        lines += [f"\t\tvar:$VAR$ ?= {law.index}" for law in laws]
         parts.append(_block(lines + ["\t}", "}"]))
     covered = ["# Scope: a political movement. Its type's pull on pops has a modifier the firms' money can move",
                f"# ({MOVEMENT_SUPPORT.format('<type>')}, registered: Plan.fundable_movements), so money for or",

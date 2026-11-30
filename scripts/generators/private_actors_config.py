@@ -701,6 +701,9 @@ LAW_TABLE = {
 # ---------------------------------------------------------------------------
 
 TRADE_POLICY_GROUP = "lawgroup_trade_policy"
+# The economic system's group: L7 of the third pass's laws track (te_pa_camp_law_allowed) reads its laws as a family
+# (te_pa_gen_law_n_econ_system) beside the labor groups' (te_pa_gen_law_n_labor).
+ECONOMIC_SYSTEM_GROUP = "lawgroup_economic_system"
 
 
 @dataclass(frozen=True)

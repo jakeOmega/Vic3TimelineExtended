@@ -292,7 +292,8 @@ class CrossLinkTest(unittest.TestCase):
         goto = gui_type(self.gui, "te_pa_law_goto")
         self.assertIn("using = te_own_country_only", goto)
         self.assertIn("InformationPanelBar.OpenPanelTab('politics', 'default')", goto)
-        self.assertEqual(self.gui.count("te_pa_law_goto = {}"), 2)
+        # the third pass's laws track: the page's campaign line names its law too
+        self.assertEqual(self.gui.count("te_pa_law_goto = {}"), 3)
 
     def test_another_countrys_firm_is_named_by_where_it_is_held(self):
         self.assertNotIn("Company.MakeScope", self.gui + self.card)

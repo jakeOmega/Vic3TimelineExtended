@@ -423,7 +423,8 @@ class StructureTest(unittest.TestCase):
         values |= set(re.findall(r"(?m)^(te_pa_\w+) = ", _read(moves)))
         # the second pass's W2: the window's readers (te_pa_window_values.txt), and the holdings' and the ladder's
         # values its cards and its Boldness read
-        for name in ("window", "trust", "tech", "protect", "core", "actions"):
+        # (the third pass's laws track: the petition box's reader, te_pa_campaign_values.txt)
+        for name in ("window", "trust", "tech", "protect", "core", "actions", "campaign"):
             path = os.path.join(REPO, "common", "script_values", f"te_pa_{name}_values.txt")
             values |= set(re.findall(r"(?m)^(te_pa_\w+) = ", _read(path)))
         # the customizable localizations the row's cells call (te_pa_row_goal_short, te_pa_reason_keyword)

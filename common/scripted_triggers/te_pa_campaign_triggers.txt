@@ -33,6 +33,23 @@ te_pa_mv_counts = {
 # The law a firm would petition for (te_pa_camp_turn's te_pa_want_pick)
 # ---------------------------------------------------------------------------
 
+# L7, once private ownership has ended. May this firm campaign or petition for the law numbered by its variable VAR
+# (the law table's number)? The one test of it: both law picks read it for each law they weigh (te_pa_gen_law_pick_open,
+# te_pa_gen_labor_pick_open, VAR = te_pa_g_law_try), and so do a campaign's start and its going on (te_pa_camp_may_begin,
+# te_pa_camp_keeps) and te_pa_can_declare_law's law asks.
+# The owner's rule of 2026-11-30, for now ("quiet for now makes sense"): in a country where private ownership has ended
+# (te_pa_private_ownership_ended: Command Economy or Cooperative Ownership alike), where a firm spends no money on
+# politics either (te_pa_cm_allowed), a firm neither campaigns nor petitions for a law of the economic system group or
+# of the labor groups; its other asks stand (a trade policy, the tariffs, Antitrust Enforcement where it could apply). A
+# fuller model of state enterprises and cooperatives is later work (private_actors.md § Later Work).
+te_pa_camp_law_allowed = {
+	trigger_if = {
+		limit = { owner = { te_pa_private_ownership_ended = yes } }
+		NOT = { te_pa_gen_law_n_econ_system = { VAR = $VAR$ } }
+		NOT = { te_pa_gen_law_n_labor = { VAR = $VAR$ } }
+	}
+}
+
 # Its goal's petition, given te_pa_pt_can_ask, is for a law (asks 1, 4 and 5), not a tariff: A Friendly Law asks for
 # a law and Labor Peace for a labor law; Cheaper Inputs for Antitrust Enforcement only where it has no lower input
 # tariff to ask for, which te_pa_pt_pick takes first.
@@ -69,6 +86,7 @@ te_pa_camp_may_begin = {
 	NOT = { has_variable = te_pa_pl_kind }
 	te_pa_wait_over = { VAR = te_pa_law_again }
 	te_pa_is_move_firm = no
+	te_pa_camp_law_allowed = { VAR = te_pa_want_law }
 }
 
 # Its campaign goes on: it would still petition for the same law with the same ask. A change of goal, of the law its
@@ -79,6 +97,7 @@ te_pa_camp_keeps = {
 	te_pa_v_want_law <= te_pa_v_camp_law
 	te_pa_v_want_ask >= te_pa_v_camp_ask
 	te_pa_v_want_ask <= te_pa_v_camp_ask
+	te_pa_camp_law_allowed = { VAR = te_pa_camp_law }
 }
 
 # Country scope, with te_pa_cl_law staged (te_pa_camp_end): the campaign's law is in force.
