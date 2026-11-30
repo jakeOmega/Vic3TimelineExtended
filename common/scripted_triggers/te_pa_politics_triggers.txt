@@ -342,6 +342,9 @@ te_pa_ledger_verb_of_cm = {
 	OR = {
 		var:te_pa_l_verb ?= 43
 		var:te_pa_l_verb ?= 44
+		# the third pass's laws track: money given to or spent against a movement (te_pa_camp_mv_lines)
+		var:te_pa_l_verb ?= 183
+		var:te_pa_l_verb ?= 184
 	}
 }
 
@@ -370,7 +373,11 @@ te_pa_tariffs_settable = {
 
 # Kind law, at its turn (scope:te_pa_firm the firm): its goal's score is 70 or more and it holds 40 Connections, it
 # holds no pledge from the government already, five years have passed since it was last refused or left unanswered,
-# and a law or a tariff would serve its goal (te_pa_pt_can_ask).
+# and a law or a tariff would serve its goal (te_pa_pt_can_ask). The third pass's laws track: a law (asks 1, 4 and 5,
+# te_pa_pt_would_ask_law) only once it is ripe, read live (L2, te_pa_want_ripe: it would probably pass and no movement
+# against it would backfire), and five years after its country last answered a petition for a law (L4); until then
+# the firm campaigns for it (te_pa_campaign_effects.txt). The tariff asks are held by neither. L7: nor a law it may not
+# campaign or petition for in its country (te_pa_camp_law_allowed: the owner's rule of 2026-11-30, for now).
 te_pa_can_declare_law = {
 	te_pa_move_open = yes
 	te_pa_goal_score_value >= te_pa_pt_score
@@ -378,6 +385,12 @@ te_pa_can_declare_law = {
 	NOT = { has_variable = te_pa_pl_kind }
 	te_pa_wait_over = { VAR = te_pa_law_again }
 	te_pa_pt_can_ask = yes
+	trigger_if = {
+		limit = { te_pa_pt_would_ask_law = yes }
+		owner = { te_pa_pt_law_gap_over = yes }
+		te_pa_want_ripe = yes
+		te_pa_camp_law_allowed = { VAR = te_pa_want_law }
+	}
 }
 
 # A law or a tariff that would serve the goal it holds (§ 8.4): Cheaper Inputs asks for a lower tariff on an input

@@ -501,6 +501,14 @@ types te_pa_widget_types
 			text = "te_pa_rp_box_reach"
 		}
 
+		### The third pass's laws track (L5): a petition for a law's chance to
+		### pass, read live, and the movement with most support against it
+		### (te_pa_pt_read, each month), so the answer can be weighed.
+		te_pa_line = {
+			visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_pt_box_law_value'), '(CFixedPoint)0' )]"
+			tooltip = "te_pa_box_odds_tt"
+			text = "te_pa_box_odds"
+		}
 		te_pa_line = {
 			tooltip = "te_pa_box_default_tt"
 			text = "te_pa_box_default"
@@ -2544,6 +2552,21 @@ types te_pa_widget_types
 		te_pa_line = {
 			tooltip = "te_pa_row_goal_kw_tt"
 			text = "[SelectLocalization( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_goal'), '(CFixedPoint)0' ), 'te_pa_aw_goal', 'te_pa_aw_goal_none' )]"
+		}
+		### The third pass's laws track (L5): its campaign for a law while it
+		### has one, the law with the Politics panel's arrow, its chance at its
+		### last turn against the line it petitions at, and what holds it; the
+		### hover names the movement with most support against the law and its
+		### mood (te_pa_r_camp_*, the row's copy: te_pa_camp_row_sync).
+		te_pa_linked_line = {
+			visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_camp_law'), '(CFixedPoint)0' )]"
+			blockoverride "linked_text" {
+				tooltip = "te_pa_aw_camp_tt"
+				text = "te_pa_aw_camp"
+			}
+			blockoverride "linked_goto" {
+				te_pa_law_goto = {}
+			}
 		}
 		### The Watch line (the QoL pass's foreshadowing): what its next turn
 		### or quarter may change, an item a line, shown only while something
@@ -6332,7 +6355,7 @@ blockoverride "link_own" {
 				}
 			}
 			te_pa_note = {
-				visible = "[IsDataModelEmpty( Country.MakeScope.GetList('te_pa_pol_view') )]"
+				visible = "[And( IsDataModelEmpty( Country.MakeScope.GetList('te_pa_pol_view') ), IsDataModelEmpty( Country.MakeScope.GetList('te_pa_mv_view') ) )]"
 				tooltip = "te_pa_pol_money_none_tt"
 				text = "te_pa_pol_money_none"
 			}
@@ -6347,6 +6370,25 @@ blockoverride "link_own" {
 						datacontext = "[Scope.GetScriptContainer]"
 						tooltip = "te_pa_pol_row_tt"
 						text = "[SelectLocalization( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_pv_cmp'), '(CFixedPoint)0' ), 'te_pa_pol_row_cmp', 'te_pa_pol_row_pat' )]"
+					}
+				}
+			}
+			### The third pass's laws track (L1): a row a movement the firms'
+			### money moves (the country list te_pa_mv_view, rebuilt with the
+			### groups' rows, te_pa_mv_view_refresh): the support it gives,
+			### signed, money for it and against it netted. A row's hover reads
+			### its container alone (gotcha #24).
+			flowcontainer = {
+				direction = vertical
+				ignoreinvisible = yes
+				spacing = 2
+				datamodel = "[Country.MakeScope.GetList('te_pa_mv_view')]"
+
+				item = {
+					te_pa_line = {
+						datacontext = "[Scope.GetScriptContainer]"
+						tooltip = "te_pa_pol_mv_row_tt"
+						text = "te_pa_pol_mv_row"
 					}
 				}
 			}

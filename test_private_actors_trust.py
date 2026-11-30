@@ -117,6 +117,9 @@ class GeneratedModifiersTest(unittest.TestCase):
         expected |= {p + s.company for s in self.sectors for p in (gen.RELIEF_PREFIX, gen.RELIEF_LIFT_PREFIX)}
         # Task 9's concessions and trading posts, a pair a firm type (test_private_actors_abroad.py)
         expected |= {p + s.company for s in self.sectors for p in (gen.CONCESSION_PREFIX, gen.POST_PREFIX)}
+        # the third pass's laws track: the movement money, one a movement type its money can move
+        # (test_private_actors_campaign.py holds them)
+        expected |= {gen.MOVEMENT_MONEY_PREFIX + m for m in plan().fundable_movements()}
         self.assertEqual(set(self.modifiers), expected, "a generated modifier for no sector")
 
     def test_cartels_carry_exactly_the_types_building_types(self):

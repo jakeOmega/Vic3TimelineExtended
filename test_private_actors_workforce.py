@@ -350,8 +350,9 @@ class VerbTest(unittest.TestCase):
     def test_the_list_order(self):
         body = self.effects["te_pa_act_labor"][1]
         order = [k for k in keys(body) if k.startswith("te_pa_do_")]
+        # the third pass's laws track: a labor law it campaigns for gets its money before its law at stake
         self.assertEqual(order, ["te_pa_do_declare_law", "te_pa_do_stall", "te_pa_do_welfare", "te_pa_do_strikebreak",
-                                 "te_pa_do_campaign"])
+                                 "te_pa_do_law_campaign", "te_pa_do_campaign"])
 
     def test_paternalism_chooses_welfare_or_strikebreaking(self):
         can = block(WF_TRIGGERS, "te_pa_can_welfare_but_money")
