@@ -42,7 +42,8 @@ investment rights and Corporate Concessions (items 250 to 264, and the `rights_t
 `concession_draw` and `cc_names_firm` self-checks); the review's fixes to it add items 265 to 271, and its two
 terms as concepts item 272. The firms in the law tooltip add items 273 to 276, and the `law_tooltip` self-check.
 The owner's notes of 2026-11-30 add a petition abroad that says where (item 277) and the Move Abroad alert kept to
-the parties (item 278).
+the parties (item 278). The third pass's Favor track adds Favor, its earns and the four requests (items 310 to 329, and
+the `favor_cartel_eased` self-check).
 
 ## Self-checks
 
@@ -84,6 +85,7 @@ turn-time checks wait for 20 firms, so the first lines come within a few months 
 | `concession_draw` **OK 2026-11-29** (the same run: wanted 0.062, the state's sum moved 0.100 to 0.162) (plan facts 2 and 8; the Concessions track, Task C4) | armed in the state pulse at the first concession that draws (a legal basis, not kept quietly, strength 10 or more, of a firm type with a draw group) whose modifier was not on the month before (a new concession, a basis regained, a quiet one exposed), in a state with no other concession, before its modifier is applied: the state's construction efficiency of the type's first draw group (`before`, `te_pa_gen_cn_draw_read`) and the state's levels in that group (`levels`); read at that state's next monthly pulse, before the re-apply. A `TE_PA_INFO concession_draw_levels` line follows twelve months after arming | `after` is at least `before` plus 99% of `want` (the multiplier last applied times `concession_draw`): `te_pa_concession_<type>`'s `building_group_<group>_construction_efficiency_add`, at the multiplier held in `var:te_pa_st_cn_mult<N>`, reaches the state's sum and `modifier:` reads it in state scope; `after` minus `before` equal to `want` says nothing else moved it. The info line's `levels` then and a year on (whoever built them) are data for the owner on whether the draw brings investment, not a verdict | `after` short: the multiplier didn't resolve against the state, a state modifier's building group field doesn't reach the state's sum, or `modifier:` doesn't read it in state scope (the state's modifiers tooltip, "<company> Concession", says which); another source of that group's construction efficiency falling in the same month moves the sum too. A slot that stops drawing before the read disarms the check for the next | no draw: `concession_draw` 0 in `private_actors_config.py` and a rerun of `gen_private_actors.py`, which writes the concession modifiers with no line; the state card hides the figure at 0 |
 | `cc_names_firm` (plan facts 3 and 4, spec § 7 fact 3; the Concessions track, Task C6) | the first monthly pulse (`te_pa_rights_monthly`, its end) of a country that is the target of an in-force Corporate Concessions article, found by the article's type and that party alone; it waits, with no line, while the named company is not a firm of that country with a record, or while no third country has a company to compare | `input=1 named=1 other=0`: the article's `input_company` resolves to a firm of the target, and the basis trigger itself (`te_pa_cn_b_cc`, the article's source as the host) holds for that firm and not for another country's company, so basis 4 licenses the named firm alone; and a firm was named at all, so the treaty window (or the AI) offered the target's companies (fact 3). Item 262 looks at the window itself | `input=0`: the company input read as nothing, or the company it named is gone (the diplomacy panel shows which); `named=0`: `input_company ?= <a company>` failed for the named firm; `other=1`: it held for a company the article does not name | the plan's: a scripted button on the host's Abroad section granting a named foreign firm the right, held in script and read as basis 4 |
 | `law_tooltip` (the firms in the law tooltip, 2026-11-29). **OK 2026-11-29** (a harness run on a copy of a 1936 save: `number=11 want=11 for=0/0 against=5/5 shown=1`, a country enacting a covered law) | the first monthly pulse, with the rule on, of a country enacting a covered law on which some firm stands (`te_pa_debug_lawtip_read`, from `te_pa_debug_politics_monthly`) | `number` = `want`, above 0: the enacting law, a law scope (`currently_enacting_law`), saved as `scope:te_pa_tip_law` as the tooltip saves the hovered law, matches the law table through `scope:te_pa_tip_law.type = law_type:<law>`; `for` and `against` each equal the Politics section's live count (`te_pa_side_count_<side>`); `shown=1`. Whether the tooltip's `Law.MakeScope` arrives as a law at all, script cannot see: item 273 | `number=0`: a saved law's type does not compare to a law type that way; counts that differ: the generated ladder misses a law (a generator bug) | `number=0`: the block's first level alone, the law being enacted from the Politics section's stored figures, a side with no spender yet shown by its count alone: `FIRMS_ANY_LAW = False` in `gen_law_effects_gui.py`, then rerun it and `organize_loc.py` |
+| `favor_cartel_eased` (the third pass's Favor, F3) | armed at the quarter, before the refresh, on the first eased cartel whose modifier holds a multiplier of 0.05 or more; read at the owner's monthly pulse a month or more on | the country's cut for the firm's type (`te_pa_gen_cartel_tp_country`) rose by the share the cartel held (`want`, its old multiplier times the cut, to 0.002): an `add_modifier` at multiplier 0 cuts nothing | the sum moved by less, or not at all: a modifier at 0 still cuts, or another cartel of the type moved the sum the same month (read the ledger) | Ease the Cartel halves the cartel's strength for its term instead of applying its modifier at 0 |
 
 ## An observer run (Task 11a)
 
@@ -1430,3 +1432,78 @@ United States under Antitrust Enforcement), the rule on, for a year or two.
     open leaves the window's right side blank, with no log line.
 286. **Our own firm from a link.** The arrow beside one of your own firms in your Politics section opens its page
     with its buttons, as the roster's arrow does.
+
+## The third pass: Favor (items 310 to 329)
+
+310. **Favor on the row and the page.** With the rule on, a firm's compact row has four short bars, the fourth Favor;
+    its hover gives Favor of 100 and the year's earned, petitions met, spent, lost and faded. The expanded card's head
+    shows "Favor N" right of the name (the name shrinks toward 12 before it elides), and the page's currencies end with
+    a Favor meter and its five figures. Every figure 0 until something earns it.
+311. **A law it wanted.** Enact a law some firms are for (the Politics section's "for" side). When it passes, each of
+    them gains 5 a point of its stance, and the ledger has one line from the largest of them ("counts X, now in force,
+    in its government's favor, one of N firms that do"). Repeal and re-enact a law of the same group within ten years:
+    no second earn.
+312. **A trade policy.** The same with a trade policy a firm is for: it still earns, though its stance reads 0 once
+    the policy is in force (the stamp taken while it was enacted).
+313. **A tariff its way.** Raise the import tariff on a firm's output (or lower one on its input) through the Tax
+    Code. At its turn a year on, still raised, it gains 5 and a line names the good. Toggle the tariff off and on
+    within ten years: no second earn. Under a trade policy that collects no tariffs, nothing.
+314. **A petition met.** Take up a petition for a law. Its answer's hover says "Favor N when the pledge is kept: twice
+    the N/2 the same law earns it unasked". Nothing changes at the answer; when the law comes into force the firm gains
+    the double and a line "counts its petition, met, in its government's favor: Favor +N". The settlement pays it
+    nothing more for that law.
+315. **The other petitions' answers.** A tariff petition's Take it up (10 at its five years held), a rescue (30 at the
+    relief line's natural end, or 30 for a rescue's tariff), Back abroad (30 at its ten years), rights (16 when the
+    basis stands), a charter (20 at once) and a buyers' suit (10 at once): each answer's hover states it. Refuse says
+    "Favor -10, never below 0"; Stand aside "no change either way".
+316. **Losses.** Break a pledge (let a law pledge's deadline pass, or End the Relief Line early): -20, the End the
+    Relief Line hover saying so first. Bring Suit, Levy on Rents, Close the Press, Send Troops or Break the Town: each
+    hover says the firm's Favor falls by 5, and it does.
+317. **Fade and Favored.** A firm at Favor 40 holds 38 a turn later. A Favored firm below 20 gains 1 a year; at 20 or
+    more, nothing.
+318. **The Favors card.** On a firm's page, after the state's actions: "Favors", its Favor, and four buttons, Ease the
+    Cartel and Stand Down, Back This Law and Back the Groups in Government, each its price and the firm's Favor on its
+    hover, greyed with a reason a condition. "Back the Groups in Government" fits its button.
+319. **Ease the Cartel.** On a firm with a known cartel and the Favor: the hover's price lines name the antitrust law
+    in force ("Under Freedom of Contract its cartel is lawful, a right it gives up: +50%"); with a charter, +100% more;
+    under Trust Busting, -25%. Click: the next quarter the cartel's throughput cut is gone from the country's
+    modifiers (the building's throughput breakdown), the card says "Its cartel eased: N months left", the cartel's
+    strength and upkeep stand, and five years later the cut returns with a line. Dissolve the cartel meanwhile: the
+    ease ends with a line, no refund. Read the `favor_cartel_eased` line in `debug.log`.
+320. **Stand Down.** Enact a law a firm is against: Stand Down costs 10 or 20 by its stance (no law named). After it,
+    the firm stalls the law no more and puts no money against it, open or secret, for this enactment; the card says
+    so. A new enactment frees it.
+321. **Back This Law.** On a firm against the law being enacted: the price grows with its stance (+200% or +300%).
+    Click: it stands down, the law gains a speed (unless a firm sped it within the year, said in the hover), and its
+    campaign money goes for the law (the Politics section's "for" side). Under Publicly Funded Elections with a
+    cautious executive the hover says "No money: ... its cautious executive will not risk for us" and the speed still
+    happens.
+322. **Back the Groups in Government, outside a campaign.** The hover says "<firm> spends £N of its own money: the
+    <group> gain political strength" and "None of it goes to the treasury", naming the largest group in government.
+    The treasury does not move; the group's patronage modifier rises; the ledger line names the group. A year before
+    it can be asked again.
+323. **Back the Groups in Government, in a campaign.** The hover names the governing party ("the <party> gain
+    momentum"); the party's momentum rises; the ledger line names the party's largest member. Note whether the group
+    and party names print in the hover (`SCOPE.gsInterestGroup('te_pa_cm_ig')`, `SCOPE.sParty('te_pa_cm_party')`): a
+    blank name means the hover's saved scopes do not reach the loc (fallback: the button's row loc reads the groups
+    from the country).
+324. **The money under each Electoral Finance law.** Under No Campaign Finance Laws or Unregulated Donations no secret
+    share and no risk line. Under Donation Limits with a bold executive past its room: "+N% ... would go in secret" and
+    the red risk line naming -5 and -10; under Publicly Funded Elections all secret, the price doubled. A cautious
+    executive under Donation Limits gives only its room, under public funding nothing: the button greys.
+325. **The scandal.** Ask for secret money, then expose it (an Inquiry, or wait for the yearly roll): the ledger says
+    "is exposed giving £N in secret campaign money at its government's request", the country takes "Money We Asked of X
+    Exposed" (-5 or -10 legitimacy for five years) and a notice. A second exposure replaces the scandal, never two.
+    Change the Electoral Finance law between the ask and the exposure: the size is the law it was asked under.
+326. **Private ownership ended.** Under Command Economy or Cooperative Ownership, Ease the Cartel and Back the Groups
+    in Government grey with one reason, "Under <law> our firms keep no money of their own"; Stand Down works; Back
+    This Law says "No money: under <law> it keeps no money of its own" and costs its base. An eased cartel's ease ends
+    with a line at the next quarter when the law arrives.
+327. **An AI government.** In an observer run, read the ledgers of AI countries: lines "backs X at its government's
+    request ... (the largest firm against the law being enacted)", "eases its cartel ... (its good costs a fifth or more
+    over its base price)", "gives patronage ... (an election campaign)", no more than one a quarter a country, none
+    soliciting secret money below 50 legitimacy.
+328. **The rule off and on.** Switch the rule off with a cartel eased and a scandal running: the scandal goes; Favor
+    and the ease stay; switched back on, the ease's months left are where they were.
+329. **Logs.** With the card open and its hovers up, `error.log` shows no line naming `te_pa_fv_`, and the answer
+    hovers raise none.

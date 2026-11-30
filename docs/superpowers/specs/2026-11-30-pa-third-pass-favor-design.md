@@ -35,7 +35,7 @@ All numbers are first guesses and named values in a new `te_pa_favor_values.txt`
 
 ### F1. The number
 
-**Favor** is a firm's variable, 0 to 100: what the government has in hand with that firm. It starts at 0 and is never negative (Grievance is the other side). It fades by `te_pa_favor_fade` (0.05) of itself a year at the firm's turn, as Grievance does, so it cannot be banked for a generation. One writer, `te_pa_favor_set = { TO WHY }`, tallies the year's changes by cause (`earned`, `petition`, `spent`, `lost`, `fade`); the row carries them; the test that holds Connections' and Standing's writes holds Favor's.
+**Favor** is a firm's variable, 0 to 100: what the government has in hand with that firm. It starts at 0 and is never negative (Grievance is the other side). It fades by `te_pa_favor_fade` (0.05) of itself a year at the firm's turn, as Grievance does, so it cannot be banked for a generation. One writer, `te_pa_favor_set = { BY WHY }` (built: a signed change, held to 0–100, since every caller knows the change and not the result), tallies the year's changes by cause (`earned`, `petition`, `spent`, `lost`, `fade`); the row carries them; the test that holds Connections' and Standing's writes holds Favor's.
 
 It is the government's with that firm, not the ruler's: it passes to whoever governs, and to a revolution's winner with the firm's other variables.
 
@@ -73,12 +73,14 @@ The price is `base × (1 + against)`, rounded, where `against` is how far the re
 | **Ease the Cartel** | For five years its cartel restricts no supply: the rents modifier is applied at 0 and its Funds accrue at the plain rate. The cartel, its strength and its upkeep stand. Needs a cartel the state knows of | 20 + its strength ÷ 2.5 (20 to 60) | +0.5 while its goal is Dominance or A Protected Market |
 | **Stand Down** | On the law now being enacted: no stall, no money against it, for this enactment | 10 | × its stance against (1 or 2); not offered to a firm that is not against the law |
 | **Back This Law** | On the law now being enacted: Stand Down, then its speed now (`add_law_progress` as `te_pa_do_speed`, outside its yearly count) and its side's campaign money | 15 | +0 for a law it is for, +1 neutral, +2 and +3 at stance −1 and −2 |
-| **Fund the Government** | One spend of its campaign money, in full, for the government: momentum for the governing party in an election campaign, otherwise patronage for the largest group in government (`te_pa_cm_gov`, as a kept pledge's backing does) | 15 | +1 while the largest group in government is one hostile to business (`te_pa_gen_ig_business_hostile`) |
-| **Invest Here** | For ten years its investment leans to one of the country's own states: the concession family's `ai_value` term for its building types, in that state. Chosen from the state's card (the state panel's Private Actors list), which names each of the country's firms that could build there | 20 | +0.5 where the state has none of its building types' resources or buildings |
+| **Back the Groups in Government** (named "Fund the Government" until the owner read that as a payment to the Treasury, 2026-11-30) | One spend of its own campaign money, in full, for the government's side: momentum for the governing party in an election campaign, otherwise patronage (political strength) for the largest group in government (`te_pa_cm_gov`, as a kept pledge's backing does). Nothing goes to the Treasury. The hover and the ledger line name the group or the party. Once a year | 15 | +1 while the largest group in government is one hostile to business (`te_pa_gen_ig_business_hostile`) |
+| **Invest Here** (not built: Later Work, below) | For ten years its investment leans to one of the country's own states: the concession family's `ai_value` term for its building types, in that state. Chosen from the state's card (the state panel's Private Actors list), which names each of the country's firms that could build there | 20 | +0.5 where the state has none of its building types' resources or buildings |
 
 Rules common to all: one request of a kind at a time a firm; a request's effect ends early, without refund, when what it rests on ends (the cartel dissolved, the enactment over, the state lost); under secrecy nothing new is revealed (Ease the Cartel needs a known cartel, and a secret stall is not stood down because the state does not know of it, though the button's effect covers an open one).
 
 This is the first set, from the owner's own list ("not to restrict throughput with their cartel or to help me pass a law or support a party or whatever"). Record in the system doc's Later Work the requests left out: wages or welfare at its works, sharing a laboratory's research, withdrawing from a concession, dropping a petition.
+
+**Invest Here was left for Later Work** (the "Left to the builder" clause). Its term is the concession pull's: `gen_pa_concession_pull.py` writes it into about ninety generated `ai_value` blocks, read from one refresh site (`te_pa_cn_state_monthly`) that clears and rewrites `te_pa_pull_<group>` only on states that hold a concession. Leaning a firm to a home state means either a new term in every one of those blocks or a share of that refresh site, neither a hook; and the state card has no list of the country's firms with buttons, a new per-state datamodel. F8's third item (the economic system law on its price: +0.5 under Laissez-Faire, −0.25 under the laws under which the state directs investment, greyed where private ownership has ended) goes with it.
 
 ### F4. An AI government
 
@@ -86,15 +88,39 @@ It earns Favor by the same events and spends it through the same effects, by wei
 
 - Back This Law (or Stand Down where it cannot afford that) on the largest firm against the law it is enacting;
 - Ease the Cartel where the cartel's good is 20% or more above its base price;
-- Fund the Government in an election campaign;
+- Back the Groups in Government in an election campaign;
 - otherwise it keeps its Favor.
 
 Each is a ledger line with its reason, as every AI answer is (§ 12.2 rule 1).
 
+### F8. The laws that bear on a request (the owner, 2026-11-30)
+
+The owner asked that requests interact with laws, naming campaign finance: "maybe it makes the campaign finance unavailable or risk exposure". The rule of thumb is thematic fit: each request reads only the law that governs the thing it touches, named in the button's hover ("under <law>: +50%"), read live, the same for a player and an AI government. All numbers are first guesses and named values.
+
+1. **The money requests and the Electoral Finance laws** (Back the Groups in Government, and the campaign-money part of Back This Law). The spend goes through the one campaign-money path, `te_pa_campaign_spend`, so the law splits it into open and secret exactly as a firm's own money: all open under No Campaign Finance Laws and Unregulated Donations; open up to the firm's yearly room under Donation Limits, the rest secret; all secret, at half effect, under Publicly Funded Elections. An executive whose Boldness is below 0 gives nothing in secret (`te_pa_cm_secret_bold`), and under Publicly Funded Elections gives nothing at all (`te_pa_cm_allowed`).
+   - `against` gains the share of the spend that would be secret (0 to 1), so an all-secret spend doubles the base for half the effect under public funding.
+   - A cautious firm will not break the law for the government: it gives only the open part. Where nothing can go openly Back the Groups in Government is greyed with that reason; Back This Law drops only its money part, its price leaves the share out, and the hover says so.
+   - The secret money a request solicited is marked on the firm (`te_pa_fv_cm_asked`, with the law it was asked under, the graver kept), and the mark fades as the secret money it rides on does (`te_pa_pat_keep` a quarter, gone below `te_pa_cm_secret_floor` or with the money).
+   - When that firm's secret campaign money is exposed (`te_pa_expose_cm`) while the mark stands, the firm's own costs and the take-back of what the money bought stand as they are; the ledger line says the money was given at the government's request (217); the government takes a five-year scandal, a country modifier of −5 legitimacy (`te_pa_fv_scandal_limits`, Donation Limits) or −10 (`te_pa_fv_scandal_public`, Publicly Funded Elections), one copy at a time, a newer replacing an older; a player gets a notice. The hover states the risk beforehand whenever part would go in secret.
+   - An AI government does not ask for secret money while its legitimacy is below `te_pa_fv_ai_legit_min` (50).
+   - Changing the law afterwards neither dodges nor doubles the scandal: the mark is on money already spent, under the law it was spent under, and one exposure clears it.
+2. **Ease the Cartel and the antitrust law.** `against` gains +0.5 where the law in force makes the cartel lawful (`te_pa_cartel_lawful`: Guilds and Chartered Monopolies, Freedom of Contract, Regulated Utilities for a cartel outside the utilities), +1 more where it holds a charter (a right it was granted; a charter makes the cartel lawful under any law, so a chartered cartel's terms are +1.5), and −0.25 where the cartel is known and unlawful (the law is already the government's side: it could sue instead), the whole multiplier never below 0.5.
+3. **Invest Here and the economic system law**: with Invest Here, Later Work.
+4. **Stand Down** reads no law.
+
+### F9. Once private ownership has ended (the owner, 2026-11-30)
+
+Companies still exist under Command Economy and Cooperative Ownership (`te_pa_private_ownership_ended`), but they keep no Funds, run no cartel, give no campaign money (`te_pa_cm_allowed` is false) and make no private investment. Stalling and speeding laws run on Connections and still work. So, while private ownership has ended in the firm's country:
+
+1. Ease the Cartel and Back the Groups in Government are greyed, each with the one reason that names the law in force: "Under <law> our firms keep no money of their own" (`te_pa_fv_owned_tt`); their other conditions are not listed.
+2. Stand Down works as designed; Back This Law does its Stand Down and its speed and drops the money part, saying so in its hover, at its base price with no secret share.
+3. Favor is still earned, lost and faded by the same rules. A request already running when the law arrives ends early without refund, by the common rule: an eased cartel ends at the next quarter (ledger 218).
+4. The AI's quarter never picks a greyed request.
+
 ### F5. Surfaces
 
 - **The roster row and the page**: Favor beside Connections and Standing, with the year's ins and outs in its hover, as theirs are. Favor is a concept (`concept_te_pa_favor` or the system's own form), linked wherever it is named.
-- **The Favors card** on the page: the buttons of F3. **The state card**: Invest Here.
+- **The Favors card** on the page: the buttons of F3. **The state card**: Invest Here (Later Work).
 - **Every petition's answers** (the end events and the petition box's early answers): the Favor at stake on each option.
 - **The ledger**: earns Favor (with the cause), calls in a favor (with the request), a request ends. Codes 200–229.
 - **The Watch line** (#2181): nothing added.
