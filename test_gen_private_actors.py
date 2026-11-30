@@ -1140,7 +1140,10 @@ class AuditsTest(unittest.TestCase):
               # Standing's wage term (2026-11-29): the building step the generated wage walk calls
               "common/scripted_effects/te_pa_core_effects.txt",
               # The trade policies' stance (2026-11-29): the firm's protection stance the generated stances read
-              "common/script_values/te_pa_goals_values.txt")
+              "common/script_values/te_pa_goals_values.txt",
+              # The third pass's Favor: the law groups' spans the generated te_pa_gen_fv_lg_* stamp, read and drop
+              "common/script_values/te_pa_favor_values.txt", "common/script_values/te_history_values.txt",
+              "common/scripted_effects/te_pa_trust_effects.txt")
 
     @classmethod
     def setUpClass(cls):

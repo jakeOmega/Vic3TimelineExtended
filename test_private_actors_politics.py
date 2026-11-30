@@ -302,7 +302,7 @@ class MoneyTest(unittest.TestCase):
         # law splits them as it splits a firm's own (test_private_actors_favor.py)
         self.assertEqual(callers("te_pa_campaign_spend"),
                          {"te_pa_do_campaign", "te_pa_do_back_side", "te_pa_pledge_back_monthly",
-                          "te_pa_fv_back_spend", "te_pa_fv_req_gov"})
+                          "te_pa_fv_back_spend_now", "te_pa_fv_req_gov"})
         # nothing else in the area touches the funds or the pool
         for rel in (POLITICS_EFFECTS,):
             body = text(rel)
