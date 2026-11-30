@@ -666,7 +666,8 @@ class AlertsTest(unittest.TestCase):
                 for key, _value in walk(valid):
                     self.assertIsNone(self.LIST_KEYS.search(key), key)
                     self.assertIn(key, {"te_pa_on", "has_variable", "OR", "var:te_pa_move_hand",
-                                        "te_pa_v_move_months"}, key)
+                                        "te_pa_v_move_months", "var:te_pa_fm_home", "var:te_pa_fm_prot",
+                                        "var:te_pa_fm_state", "owner"}, key)
                 reader = [k for k, _ in walk(values["te_pa_v_move_months"][1])]
                 self.assertFalse([k for k in reader if self.LIST_KEYS.search(k)])
 

@@ -1314,10 +1314,11 @@ weakest concession last.
 A firm whose concession reaches Trouble 60, or whose host declares it will
 expel it, petitions you for protection, six months in the open like any
 petition. A firm whose executive's interest group is in your government, or
-whom you favor, goes ahead of others asking that month. Its host, and any
-country with an interest in the region that is allied with or a rival of you
-or the host, sees an "A Move Abroad" alert for the six months, and the host's
-Abroad section says the petition is coming, beside its Expel button.
+whom you favor, goes ahead of others asking that month. Its host sees an "A
+Move Abroad" alert for the six months, and the host's Abroad section says the
+petition is coming, beside its Expel button. Any other country with an interest
+in the region that is allied with or a rival of you or the host is told in a
+notification.
 
 | Answer | You | The firm |
 |---|---|---|

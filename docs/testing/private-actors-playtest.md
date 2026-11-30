@@ -41,6 +41,8 @@ legal bases, privilege and the host's Concession Privileges, frontier trade, the
 investment rights and Corporate Concessions (items 250 to 264, and the `rights_treaty`, `cn_privilege_cost`,
 `concession_draw` and `cc_names_firm` self-checks); the review's fixes to it add items 265 to 271, and its two
 terms as concepts item 272. The firms in the law tooltip add items 273 to 276, and the `law_tooltip` self-check.
+The owner's notes of 2026-11-30 add a petition abroad that says where (item 277) and the Move Abroad alert kept to
+the parties (item 278).
 
 ## Self-checks
 
@@ -1368,3 +1370,14 @@ country with several firms in different sectors (a 1900 Germany, Britain or the 
     names), each behind a ladder of up to 51 comparisons on the law's type; an uncovered law still runs the gate's
     ladder, with no pass. If it is noticeably lower, note the two frame rates: the counts can be stored at the
     month as level 1's are, or level 2 dropped (`FIRMS_ANY_LAW = False`).
+277. **A petition abroad says where.** A firm of yours petitions for investment rights (or for protection of a
+    concession): the petition box, the yellow and red alerts and the declaration notice name the state and, while a
+    foreign country holds it, that country ("investment rights in Egypt, to open a concession in Lower Egypt";
+    "protection of its concession in X, under the government of Y"; a trading post "at X, on the frontier"). Open
+    another country's Private Actors tab while its firm petitions: its box names the place too. Note any blank name,
+    which would mean `GetPlayer` or `Country` inside the custom loc's keys does not reach the move's target.
+278. **The Move Abroad alert only for the parties.** As a country with an interest in the region that is the rival
+    or ally of a petitioning firm's home or of the host, but neither of them: the feed notice comes, and no "A Move
+    Abroad" alert sits on the top bar. As the host of the same petition: the alert stays for the six months. A mark
+    written before the change (a save from 2026-11-30 or earlier) loses its alert on a bystander at once and keeps it
+    on the host.

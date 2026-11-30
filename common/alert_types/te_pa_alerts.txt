@@ -71,6 +71,11 @@ te_pa_move_due = {
 # answer (the home: Reverse, Compensate or Let it go). The country's te_pa_fm_* mark, written when the move is
 # declared and counted down monthly (te_pa_protect_effects.txt); a separate alert rather than a wider trigger on the
 # two above, so each keeps one text. A click opens the companies panel, as the two above do.
+# Only the countries the move is between keep it on the top bar for the countdown: the home (a protector's countdown,
+# an expulsion), the protector and the state's owner (the host). A country marked only as the ally or rival of one of
+# them, with an interest in the region, is told by the feed notice and no more (the owner, 2026-11-30: the top bar
+# holds "the most important stuff", and a bystander had only this beside a front with no troops). Read from the mark
+# itself, so a mark written before this line was added clears too.
 te_pa_move_abroad = {
 	script_context = player_country
 	texture = "gfx/interface/icons/alert_icons/can_establish_company.dds"
@@ -78,6 +83,11 @@ te_pa_move_abroad = {
 	valid = {
 		te_pa_on = yes
 		has_variable = te_pa_fm_months
+		OR = {
+			var:te_pa_fm_home ?= this
+			var:te_pa_fm_prot ?= this
+			var:te_pa_fm_state ?= { owner ?= prev }
+		}
 	}
 
 	open_panel = companies
