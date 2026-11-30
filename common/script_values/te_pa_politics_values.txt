@@ -97,8 +97,9 @@ te_pa_conn_after_side_lose = {
 	min = 0
 }
 
-# Country scope (scope:te_pa_side_home): the order a side's firms are ranked by (ordered_company sorts the highest
-# first), what each has given it openly (or exposed): the ranking names the firms.
+# Company scope (the order_by of te_pa_side_top_one's ordered_company, a country's walk of its own firms): the order
+# a side's firms are ranked by (ordered_company sorts the highest first), what each has given it openly (or
+# exposed): the ranking names the firms.
 te_pa_side_rank_order = { value = te_pa_v_side_spent }
 
 # Country scope. The country's firms for and against the law being enacted (stance above or below 0, read now).
@@ -707,8 +708,9 @@ te_pa_pol_campaign_value = { value = 0 if = { limit = { has_variable = te_pa_pol
 
 # Country scope. The first level's gate: 1 while the sides are open on the law being enacted and some firm stands
 # for or against it or has put money on it, so the tooltip of the law being enacted shows the Politics section's
-# stored figures (the counts, te_pa_sides_top's, and the money); 0 otherwise, and the second level reads the law
-# live instead (the months between an enactment's start and the sides' opening at the next turn or quarter).
+# stored figures (the counts, te_pa_sides_top's, and the money; under a side no firm has put money on yet, the second
+# level's names); 0 otherwise, and the second level reads the law live instead (the weeks between an enactment's
+# start and the sides' opening at the next firm's turn or quarter).
 te_pa_tip_sides_shown = {
 	value = 0
 	if = {

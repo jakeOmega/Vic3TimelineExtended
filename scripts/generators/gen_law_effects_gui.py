@@ -33,24 +33,40 @@ such that private actor's opinions on passing laws shows there?";
 private_actors.md § Politics at Home, "The law tooltip"): in
 FancyTooltip_Law, after vanilla's movements and agitators, a Firms block that
 says which of the player's firms stand for and against the law, by what it does
-to their sectors. Only for the local player's own law, with the Private Actors
-rule on (the tab's gate, te_window_private_actors_tab_sgui, so it goes the day
-the rule is switched off), and only while some firm has a stance on it; hidden
-whole otherwise, so the tooltip is vanilla's. Two levels, each in a container
-whose cheap `visible` comes first:
+to them (te_pa_gen_stance_<law>). Only for the local player's own law, with the
+Private Actors rule on (the tab's gate, te_window_private_actors_tab_sgui, so it
+goes the day the rule is switched off), and only while some firm has a stance
+on it; hidden whole otherwise, so the tooltip is vanilla's. Two levels, each in
+a container whose cheap `visible` comes first:
   1. The law being enacted, once its sides are open (te_pa_tip_sides_shown):
      the Politics section's stored figures, the counts for and against, what
      each side has put in openly and its three largest by that money (the
      section's own te_pa_pol_<side>_<n> lines, with the player as `Country`).
-     Nothing is computed for it.
+     Most firms never spend, so under a side with no spender yet the block
+     names level 2's three instead (FIRMS_ANY_LAW; with it off, that side shows
+     its count alone).
   2. Any other law (FIRMS_ANY_LAW), and the law being enacted before its sides
      open: the hovered law handed to script as scope:te_pa_tip_law
      (AddScope( 'te_pa_tip_law', Law.MakeScope ), the market panel's form for a
      script value; whether Law.MakeScope arrives as a law is unverified in game,
      play-test item 273), read by gen_private_actors.py's te_pa_gen_tip_*: the
-     gate and each count one pass over the player's companies, the names
-     (ExecuteTooltip of te_pa_lawtip_<side>_sgui) one ordered pass, the three
-     with the most Market Power.
+     gate (te_pa_gen_tip_shown), each side's count, and its names
+     (ExecuteTooltip of te_pa_lawtip_<side>_sgui), the three with the most
+     Market Power. The trade policy in force shows nothing: a firm's stance on a
+     trade policy is on the move to it, 0 for the one in force.
+The cost each frame the tooltip is open. Level 2 on a covered law with firms
+on both sides is seven passes over the player's companies (the gate's
+any_company; for each side two every_company, its container's gate and its
+count line, and one ordered_company for its names), each behind its own ladder
+of one comparison a covered law on the law's type (51 covered laws in November
+2026). An uncovered law, with the rule on,
+still runs the gate's ladder, with no pass. Level 1 reads stored variables, and
+under a side with no spender one ordered pass and its ladder. No gate on the
+law's group goes before the ladder: the GUI's `Or` is only ever written with two
+arguments, in vanilla and the mod, so it would be eleven nested `Or`s over
+twelve Law.GetGroup.GetKey comparisons, every frame for every law, to save one
+ladder of cheap comparisons on an uncovered group, and a second list of groups to keep
+in step with private_actors_config.LAW_TABLE.
 Falling back to level 1 alone is FIRMS_ANY_LAW = False and a rerun (then
 organize_loc.py, which files the level-2 keys as unused). The change-law
 panel's selected law gets no block: its body is built every frame the panel is
@@ -79,8 +95,9 @@ FIRMS_OPEN = "### MOD: Private Actors firms"
 MOD_OPENERS = (MOD_OPEN, FIRMS_OPEN)
 MOD_CLOSE = "### END MOD ###"
 
-# The Private Actors firms block (the docstring's second change). FIRMS_ANY_LAW False drops level 2, the hovered
-# law handed to script, and leaves level 1, the law being enacted from the Politics section's stored figures.
+# The Private Actors firms block (the docstring's second change). FIRMS_ANY_LAW False drops every read that hands
+# the hovered law to script: level 2, and level 1's names under a side with no spender yet (that side then shows its
+# count alone). Level 1 stays, the law being enacted from the Politics section's stored figures.
 FIRMS_ANY_LAW = True
 FIRMS_TYPES = ("FancyTooltip_Law",)
 FIRMS_ANCHOR = "agitators_movements_endorsement_list = {"
@@ -125,6 +142,11 @@ def _textbox(text, margin, visible=None):
     return lines + [f'\ttext = "{text}"', "}"]
 
 
+def _names(side):
+    """The textbox whose text is level 2's names for a side: te_pa_lawtip_<side>_sgui's effect, printed."""
+    return f"[GetScriptedGui('te_pa_lawtip_{side}_sgui').ExecuteTooltip( {FIRMS_LAW}.End )]"
+
+
 def firms_block(any_law=None):
     """The Private Actors firms block's lines, indented from 0 (its MOD markers included)."""
     any_law = FIRMS_ANY_LAW if any_law is None else any_law
@@ -133,30 +155,38 @@ def firms_block(any_law=None):
         named = []
         for n in range(1, FIRMS_NAMED + 1):
             named += _textbox(f"te_pa_pol_{side}_{n}", 20, _above_zero(_country_value(f"te_pa_pol_amt_{side}_{n}")))
+        if any_law:
+            # no spender on the side yet: level 2's names, the law being enacted handed to script
+            named += _textbox(_names(side), 20, f"And( {_above_zero(_country_value(f'te_pa_pol_n_{side}'))}, "
+                                                f"Not( {_above_zero(_country_value(f'te_pa_pol_amt_{side}_1'))} ) )")
         level1 += [""] + _container(
             f"Or( {_above_zero(_country_value(f'te_pa_pol_n_{side}'))}, {_above_zero(_country_value(f'te_pa_pol_{side}'))} )",
             _textbox(f"te_pa_lawtip_enact_{side}", 10) + named)
-    body = [""] + _container(FIRMS_SIDES_OPEN, level1, [
+    level1_note = [
         "Level 1: the law being enacted, its sides open: the Politics section's stored figures (the counts, the",
-        "money put in openly, its three largest by it), nothing computed here."])
+        "money put in openly, its three largest by it)."]
+    level1_note += ([
+        "Under a side with no spender yet, level 2's names (one ordered pass over the player's companies and its",
+        "ladder)."] if any_law else ["A side with no spender yet shows its count alone; nothing is computed here."])
+    body = [""] + _container(FIRMS_SIDES_OPEN, level1, level1_note)
     if any_law:
         level2 = _firms_heading()
         for side in ("for", "against"):
-            names = (f"[GetScriptedGui('te_pa_lawtip_{side}_sgui').ExecuteTooltip( {FIRMS_LAW}.End )]")
             level2 += [""] + _container(_above_zero(f"{FIRMS_LAW}.ScriptValue('te_pa_gen_tip_n_{side}')"),
-                                        _textbox(f"te_pa_lawtip_{side}", 10) + _textbox(names, 20))
+                                        _textbox(f"te_pa_lawtip_{side}", 10) + _textbox(_names(side), 20))
         body += [""] + _container(f"Not( {FIRMS_SIDES_OPEN} )", _container(
             _above_zero(f"{FIRMS_LAW}.ScriptValue('te_pa_gen_tip_shown')"), level2), [
             "Level 2 (FIRMS_ANY_LAW): any other law, and the law being enacted before its sides open: the hovered",
-            "law handed to script (unverified in game: play-test item 273), its gate and each count one pass over",
-            "the player's companies, each side's names one ordered pass."])
+            "law handed to script (unverified in game: play-test item 273). Each frame: the gate's one pass over the",
+            "player's companies, then a side's gate and count line one pass each and its names one ordered pass, seven",
+            "at most, each behind a ladder of one comparison a covered law on its type (an uncovered law: one ladder)."])
     inner = _container(FIRMS_RULE, ['datacontext = "[GetPlayer]"'] + body, [
         "The Private Actors rule on (the tab's gate), with the player as Country for the Politics section's lines."])
     outer = _container("Law.GetCountry.IsLocalPlayer", inner)
     return [
-        f"{FIRMS_OPEN}: which of the player's firms stand for and against the law, by what it does to their",
-        "### sectors (te_pa_gen_stance_<law>); only for the local player's own law, and hidden whole unless some firm",
-        "### has a stance on it. Why and how: scripts/generators/gen_law_effects_gui.py.",
+        f"{FIRMS_OPEN}: which of the player's firms stand for and against the law, by what it does to them",
+        "### (te_pa_gen_stance_<law>); only for the local player's own law, and hidden whole unless some firm has a",
+        "### stance on it. Why and how: scripts/generators/gen_law_effects_gui.py.",
     ] + outer + [MOD_CLOSE]
 
 
