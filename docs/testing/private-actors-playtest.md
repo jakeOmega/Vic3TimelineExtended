@@ -40,7 +40,7 @@ concepts (item 232), and what the two reviews of the branch changed (items 233 t
 legal bases, privilege and the host's Concession Privileges, frontier trade, the draw of investment, the petition for
 investment rights and Corporate Concessions (items 250 to 264, and the `rights_treaty`, `cn_privilege_cost`,
 `concession_draw` and `cc_names_firm` self-checks); the review's fixes to it add items 265 to 271, and its two
-terms as concepts item 272.
+terms as concepts item 272. The firms in the law tooltip add items 273 to 276, and the `law_tooltip` self-check.
 
 ## Self-checks
 
@@ -81,6 +81,7 @@ turn-time checks wait for 20 firms, so the first lines come within a few months 
 | `cn_privilege_cost` **OK 2026-11-29** (a harness run on a copy of a 1936 save: wanted 30.7, the budget line moved 0.0 to 30.7, 20 of 27 levels owned) (plan fact 7, with fact 5's reading; the Concessions track, Task C3) | armed at the first host refresh (`te_pa_cn_host_refresh`, the host's quarter) whose weekly sum of its foreign concessions' privilege is a pound or more and that does not hold Concession Privileges yet, before the modifier is applied (the host's Energy and Industry Programs mirror read before); read at that host's next monthly pulse (`te_pa_ex_monthly`) | `after` is at least `before` plus 99% of `want`: `te_pa_cn_host_privileges`' `country_expenses_add = 1` at the multiplier held in `var:te_pa_cn_priv_wk` reaches the host's budget, and its mirror the Breakdown. `levels_read=yes`, `owned` of `of` (the slots under a basis for real investment priced so far, and the `levels` summed) above 0: `"levels_owned_by_country(scope:te_pa_home)"` reads as a value (fact 5). `levels_read=untested` (`owned=0`) tests nothing of fact 5, though OK still holds for the budget: look for the `TE_PA_INFO cn_privilege_cost_levels` line that follows when a slot first reads owned levels; none in a long game with many slots priced is a lead to check in a save, not proof, since the home's investors may own nothing there | `after` short: the multiplier didn't resolve against the host, or `modifier:` doesn't read the mirror (read the budget panel: a "Concession Privileges" line under Government Expenses says which); another Energy and Industry program ending in the same month moves the sum too. A host whose concessions closed before the read disarms it for the next | the cost as a monthly `add_treasury` from the host's refresh, outside the weekly budget, with an `OUTSIDE_THE_BUDGET` line in `gen_budget_breakdown.py`; for fact 5, privilege at the base multiple everywhere (the owned-levels term 0) |
 | `concession_draw` **OK 2026-11-29** (the same run: wanted 0.062, the state's sum moved 0.100 to 0.162) (plan facts 2 and 8; the Concessions track, Task C4) | armed in the state pulse at the first concession that draws (a legal basis, not kept quietly, strength 10 or more, of a firm type with a draw group) whose modifier was not on the month before (a new concession, a basis regained, a quiet one exposed), in a state with no other concession, before its modifier is applied: the state's construction efficiency of the type's first draw group (`before`, `te_pa_gen_cn_draw_read`) and the state's levels in that group (`levels`); read at that state's next monthly pulse, before the re-apply. A `TE_PA_INFO concession_draw_levels` line follows twelve months after arming | `after` is at least `before` plus 99% of `want` (the multiplier last applied times `concession_draw`): `te_pa_concession_<type>`'s `building_group_<group>_construction_efficiency_add`, at the multiplier held in `var:te_pa_st_cn_mult<N>`, reaches the state's sum and `modifier:` reads it in state scope; `after` minus `before` equal to `want` says nothing else moved it. The info line's `levels` then and a year on (whoever built them) are data for the owner on whether the draw brings investment, not a verdict | `after` short: the multiplier didn't resolve against the state, a state modifier's building group field doesn't reach the state's sum, or `modifier:` doesn't read it in state scope (the state's modifiers tooltip, "<company> Concession", says which); another source of that group's construction efficiency falling in the same month moves the sum too. A slot that stops drawing before the read disarms the check for the next | no draw: `concession_draw` 0 in `private_actors_config.py` and a rerun of `gen_private_actors.py`, which writes the concession modifiers with no line; the state card hides the figure at 0 |
 | `cc_names_firm` (plan facts 3 and 4, spec § 7 fact 3; the Concessions track, Task C6) | the first monthly pulse (`te_pa_rights_monthly`, its end) of a country that is the target of an in-force Corporate Concessions article, found by the article's type and that party alone; it waits, with no line, while the named company is not a firm of that country with a record, or while no third country has a company to compare | `input=1 named=1 other=0`: the article's `input_company` resolves to a firm of the target, and the basis trigger itself (`te_pa_cn_b_cc`, the article's source as the host) holds for that firm and not for another country's company, so basis 4 licenses the named firm alone; and a firm was named at all, so the treaty window (or the AI) offered the target's companies (fact 3). Item 262 looks at the window itself | `input=0`: the company input read as nothing, or the company it named is gone (the diplomacy panel shows which); `named=0`: `input_company ?= <a company>` failed for the named firm; `other=1`: it held for a company the article does not name | the plan's: a scripted button on the host's Abroad section granting a named foreign firm the right, held in script and read as basis 4 |
+| `law_tooltip` (the firms in the law tooltip, 2026-11-29) | the first monthly pulse, with the rule on, of a country enacting a covered law on which some firm stands (`te_pa_debug_lawtip_read`, from `te_pa_debug_politics_monthly`) | `number` = `want`, above 0: the enacting law, a law scope (`currently_enacting_law`), saved as `scope:te_pa_tip_law` as the tooltip saves the hovered law, matches the law table through `scope:te_pa_tip_law.type = law_type:<law>`; `for` and `against` each equal the Politics section's live count (`te_pa_side_count_<side>`); `shown=1`. Whether the tooltip's `Law.MakeScope` arrives as a law at all, script cannot see: item 273 | `number=0`: a saved law's type does not compare to a law type that way; counts that differ: the generated ladder misses a law (a generator bug) | `number=0`: the block's first level alone, the law being enacted from the Politics section's stored figures: `FIRMS_ANY_LAW = False` in `gen_law_effects_gui.py`, then rerun it and `organize_loc.py` |
 
 ## An observer run (Task 11a)
 
@@ -1321,3 +1322,39 @@ four lines.
     concession's figures (its pay a week and a quarter; Pays for Itself, its pay against its upkeep). As in item 232,
     note what the game shows where the link sits in a textbox with a hover of its own (the Basis line, the cells),
     and lock the basis hover to check that its heading's link opens the concept.
+
+### The firms in the law tooltip (2026-11-29)
+
+The owner asked: "Is it feasible/possible to inject into the law enactment tooltip such that private actor's opinions
+on passing laws shows there?" The player's own law tooltip (`FancyTooltip_Law`, generated by `gen_law_effects_gui.py`)
+now has a Firms block after Movements and Agitators (private_actors.md § Politics at Home, "The law tooltip"). Play a
+country with several firms in different sectors (a 1900 Germany, Britain or the United States), the rule on.
+
+273. **The hovered law reaches script.** Open the change-law panel of a covered group (Antitrust, Labor Rights, the
+    Economic System) and hover a law you are not enacting, and your law in force. After Movements and Agitators:
+    "Firms, by what it does to their sectors:", then "For: N" and "Against: N", each over up to three of your firms
+    with "(Market Power N)" beside each. A side with no firm is left out. Note `debug.log` and `error.log` while
+    hovering: no line naming `te_pa_tip_law` or `type`. Check one count: enact the law, and after the next quarter the
+    tab's Politics section gives the same number of firms on each side. **If the block never shows on any covered
+    law**, the tooltip's `AddScope( 'te_pa_tip_law', Law.MakeScope )` does not arrive in script as a law (with
+    `law_tooltip` OK, the script half is sound): set `FIRMS_ANY_LAW = False` in `gen_law_effects_gui.py`, rerun it and
+    `organize_loc.py`, and the block keeps only item 274's level. If the counts show but no names do, the scripted
+    GUI's saved scope is the part that fails: drop the names' textbox from `firms_block` and keep the counts.
+274. **The law being enacted.** Enact a covered law that splits your firms. Once its sides open (the next quarter, or
+    a firm's turn), its tooltip gives "For: N, £X put in openly" and "Against: N, £Y put in openly", and under each
+    the firms that have put most in openly with their sums: the same figures as the tab's Politics section, which now
+    counts the firms from the day the sides open rather than from the first spend. Before the sides open, the block
+    is item 273's. If the firms' lines print a raw key or nothing while the Politics section prints them, the block's
+    `datacontext = "[GetPlayer]"` does not give the lines their `Country`: give the tooltip lines keys of their own
+    that read `GetPlayer`.
+275. **Three names, most Market Power first.** On a law where four or more of your firms stand on one side, three
+    names show, ordered by the figure beside them, and the count above gives the rest. If every firm on the side is
+    listed, `max` is not honored in a tooltip's walk: name the three by position instead (three `ordered_company`
+    with `position` 0, 1 and 2, each behind `te_pa_side_top_one`'s count guard). If they are out of order,
+    `order_by` is not honored there; note it, the names alone still say who is on the side.
+276. **Hidden otherwise, and gone with the rule.** Hover a law of a group the firms ignore (Governance Principles), a
+    covered law with no terms (Restricted Child Labor), a law no firm of yours has a stance on, another country's law
+    (its National Info), and, after switching the rule off mid-game, any covered law: each tooltip is vanilla's,
+    with no blank line where the block would sit. While hovering a covered law in a large late-game country, the
+    frame rate is not noticeably lower than over an uncovered law (the counts are built each frame, one pass over
+    your firms each).

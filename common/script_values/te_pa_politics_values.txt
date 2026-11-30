@@ -699,6 +699,37 @@ te_pa_pol_amt_against_3 = { value = 0 if = { limit = { has_variable = te_pa_side
 te_pa_pol_secret_value = { value = 0 if = { limit = { has_variable = te_pa_pol_secret } value = var:te_pa_pol_secret } }
 te_pa_pol_campaign_value = { value = 0 if = { limit = { has_variable = te_pa_pol_campaign } value = var:te_pa_pol_campaign } }
 
+# ---------------------------------------------------------------------------
+# The law tooltip's firms (gui/00_te_law_effects.gui's Private Actors firms block, gen_law_effects_gui.py;
+# private_actors.md § Politics at Home, "The law tooltip"). The second level's readers, which take the hovered law,
+# are generated (te_pa_gen_tip_*, gen_private_actors.py).
+# ---------------------------------------------------------------------------
+
+# Country scope. The first level's gate: 1 while the sides are open on the law being enacted and some firm stands
+# for or against it or has put money on it, so the tooltip of the law being enacted shows the Politics section's
+# stored figures (the counts, te_pa_sides_top's, and the money); 0 otherwise, and the second level reads the law
+# live instead (the months between an enactment's start and the sides' opening at the next turn or quarter).
+te_pa_tip_sides_shown = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_pa_side_law
+			te_pa_side_law_enacting = yes
+			OR = {
+				te_pa_pol_n_for > 0
+				te_pa_pol_n_against > 0
+				te_pa_pol_for > 0
+				te_pa_pol_against > 0
+			}
+		}
+		value = 1
+	}
+}
+
+# Company scope. Its Market Power in points, 0 to 100, as the firm's page prints it: the figure beside each firm the
+# second level names (te_pa_lawtip_name), which names them by it.
+te_pa_tip_power_points = { value = te_pa_v_power multiply = 100 }
+
 
 # ---------------------------------------------------------------------------
 # The petition for a law or a tariff (Task 5b; § 8.4): kind 3 on the declared-move frame. Every number is a first

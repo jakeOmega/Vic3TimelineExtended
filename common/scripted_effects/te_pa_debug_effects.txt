@@ -48,6 +48,9 @@
 #                    state view draws them (State.MakeScope.GetList) is the play-test's to see
 #   wage_share       (te_pa_wage_building, the turn's wage walk; the owner's wage term for Standing, 2026-11-29) a
 #                    building's earnings is before wages, and occupancy, earnings and weekly_profit read as values
+#   law_tooltip      (te_pa_politics_monthly, the first country enacting a covered law some firm stands on) the law
+#                    tooltip's readers (te_pa_gen_tip_*): a law scope saved as scope:te_pa_tip_law, as the tooltip saves
+#                    the hovered one, matches the law table by its type, and the counts match the Politics section's
 
 # Company scope, inside the turn (scope:te_pa_exec_now its executive, when it has one).
 te_pa_debug_turn = {
@@ -421,6 +424,66 @@ te_pa_debug_monthly = {
 te_pa_debug_politics_monthly = {
 	te_pa_debug_progress_read = yes
 	te_pa_debug_momentum_read = yes
+	# The law tooltip's firms (2026-11-29).
+	te_pa_debug_lawtip_read = yes
+}
+
+# law_tooltip (the law tooltip's firms, gen_law_effects_gui.py's Private Actors firms block; play-test item 273).
+# Country scope, each monthly pulse with the rule on, once a game: the first country enacting a covered law on which
+# some firm stands (te_pa_gen_stance_enacting not 0; degenerate input left out: a law no firm has a stance on reads
+# 0 everywhere, so OK could not tell). Its enacting law, a law scope (currently_enacting_law), is saved as
+# scope:te_pa_tip_law, as the tooltip saves the hovered law (AddScope( 'te_pa_tip_law', Law.MakeScope )), and read
+# through the tooltip's readers. OK: its number (te_pa_gen_tip_law_index, a ladder on scope:te_pa_tip_law.type) is the
+# enacting law's (te_pa_gen_enacting_law_index), the counts for and against (te_pa_gen_tip_n_for, _against) are the
+# Politics section's (te_pa_side_count_for, _against), and the gate (te_pa_gen_tip_shown) is 1. BROKEN: number 0, a
+# saved law's type does not compare that way (fallback: the block's first level only, FIRMS_ANY_LAW = False in
+# gen_law_effects_gui.py); counts that differ, the generated ladder misses a law (a generator bug). Whether the
+# tooltip's Law.MakeScope arrives as a law at all is for the play-test: script cannot see a tooltip.
+te_pa_debug_lawtip_read = {
+	if = {
+		limit = {
+			NOT = { has_global_variable = te_pa_sc_lawtip_done }
+			te_pa_gen_enacting_law_index > 0
+			exists = currently_enacting_law
+			any_company = {
+				has_variable = te_pa_init
+				te_pa_gen_stance_enacting != 0
+			}
+		}
+		set_global_variable = { name = te_pa_sc_lawtip_done value = 1 }
+		currently_enacting_law = { save_scope_as = te_pa_tip_law }
+		set_variable = { name = te_pa_sc_lt_n value = te_pa_gen_tip_law_index }
+		set_variable = { name = te_pa_sc_lt_want value = te_pa_gen_enacting_law_index }
+		set_variable = { name = te_pa_sc_lt_for value = te_pa_gen_tip_n_for }
+		set_variable = { name = te_pa_sc_lt_for_want value = te_pa_side_count_for }
+		set_variable = { name = te_pa_sc_lt_against value = te_pa_gen_tip_n_against }
+		set_variable = { name = te_pa_sc_lt_against_want value = te_pa_side_count_against }
+		set_variable = { name = te_pa_sc_lt_shown value = te_pa_gen_tip_shown }
+		clear_saved_scope = te_pa_tip_law
+		if = {
+			limit = {
+				var:te_pa_sc_lt_n > 0
+				var:te_pa_sc_lt_n >= var:te_pa_sc_lt_want
+				var:te_pa_sc_lt_n <= var:te_pa_sc_lt_want
+				var:te_pa_sc_lt_for >= var:te_pa_sc_lt_for_want
+				var:te_pa_sc_lt_for <= var:te_pa_sc_lt_for_want
+				var:te_pa_sc_lt_against >= var:te_pa_sc_lt_against_want
+				var:te_pa_sc_lt_against <= var:te_pa_sc_lt_against_want
+				var:te_pa_sc_lt_shown >= 1
+			}
+			debug_log = "TE_SELF_CHECK OK law_tooltip number=[THIS.Var('te_pa_sc_lt_n').GetValue|0] want=[THIS.Var('te_pa_sc_lt_want').GetValue|0] for=[THIS.Var('te_pa_sc_lt_for').GetValue|0]/[THIS.Var('te_pa_sc_lt_for_want').GetValue|0] against=[THIS.Var('te_pa_sc_lt_against').GetValue|0]/[THIS.Var('te_pa_sc_lt_against_want').GetValue|0] shown=[THIS.Var('te_pa_sc_lt_shown').GetValue|0] country=[THIS.GetCountry.GetTagName] (a saved law matches the law table by its type, and the tooltip's counts are the Politics section's) date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
+		else = {
+			debug_log = "TE_SELF_CHECK BROKEN law_tooltip number=[THIS.Var('te_pa_sc_lt_n').GetValue|0] want=[THIS.Var('te_pa_sc_lt_want').GetValue|0] for=[THIS.Var('te_pa_sc_lt_for').GetValue|0]/[THIS.Var('te_pa_sc_lt_for_want').GetValue|0] against=[THIS.Var('te_pa_sc_lt_against').GetValue|0]/[THIS.Var('te_pa_sc_lt_against_want').GetValue|0] shown=[THIS.Var('te_pa_sc_lt_shown').GetValue|0] country=[THIS.GetCountry.GetTagName] (number 0: scope:te_pa_tip_law.type does not compare to a law type, so set FIRMS_ANY_LAW = False in gen_law_effects_gui.py and keep the first level; counts that differ: te_pa_gen_tip_n_* miss a law, a generator bug) date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
+		remove_variable = te_pa_sc_lt_n
+		remove_variable = te_pa_sc_lt_want
+		remove_variable = te_pa_sc_lt_for
+		remove_variable = te_pa_sc_lt_for_want
+		remove_variable = te_pa_sc_lt_against
+		remove_variable = te_pa_sc_lt_against_want
+		remove_variable = te_pa_sc_lt_shown
+	}
 }
 
 # law_progress (probe 10), armed in country scope inside te_pa_do_speed just before the first add_law_progress: the

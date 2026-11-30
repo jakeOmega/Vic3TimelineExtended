@@ -430,3 +430,30 @@ te_pa_move_refuse_sgui = {
 	is_valid = { te_pa_move_answerable = yes }
 	effect = { te_pa_move_answer_now = { SHAPE = refuse } }
 }
+
+# ----------------------------------------------------------------------------
+# The law tooltip's firms (gui/00_te_law_effects.gui's Private Actors firms block, gen_law_effects_gui.py, its
+# second level; private_actors.md § Politics at Home, "The law tooltip"): the names under each side's count, for a
+# law other than the one being enacted. Read only as
+#   GetScriptedGui('te_pa_lawtip_<for|against>_sgui').ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_tip_law', Law.MakeScope ).End )
+# so nothing here runs: the tooltip walk of the generated te_pa_gen_tip_names_<side> prints a line for each of the
+# LAW_TIP_NAMED firms with the most Market Power on that side (te_pa_lawtip_name). The hovered law is the one saved
+# scope, te_pa_tip_law (a law; whether Law.MakeScope arrives as one is play-test item 273). Not a control: no
+# button calls them, so they need no is_valid of substance and no observer test (the block they sit in is shown
+# only for the local player's own law).
+# ----------------------------------------------------------------------------
+te_pa_lawtip_for_sgui = {
+	scope = country
+	saved_scopes = { te_pa_tip_law }
+	ai_is_valid = { always = no }
+	is_valid = { always = no }
+	effect = { te_pa_gen_tip_names_for = yes }
+}
+
+te_pa_lawtip_against_sgui = {
+	scope = country
+	saved_scopes = { te_pa_tip_law }
+	ai_is_valid = { always = no }
+	is_valid = { always = no }
+	effect = { te_pa_gen_tip_names_against = yes }
+}

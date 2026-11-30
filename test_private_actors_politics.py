@@ -471,6 +471,137 @@ class PressTest(unittest.TestCase):
             self.assertNotIn("add_modifier", text(rel).replace("te_pa_gen_patronage", ""))
 
 
+class LawTooltipTest(unittest.TestCase):
+    """The law tooltip's firms (private_actors.md § Politics at Home, "The law tooltip"; the GUI block's own tests are
+    test_law_effects_gui.FirmsBlockTest): every covered law reachable through the hovered law's ladder, a law with
+    no terms shown nothing, the counts read as the Politics section reads them, the names by Market Power, the
+    first level's gate on the stored sides, the sides' counts written as they open, and the law_tooltip self-check
+    with its row."""
+
+    VALUES = "common/script_values/te_pa_gen_values.txt"
+    EFFECTS = "common/scripted_effects/te_pa_gen_effects.txt"
+
+    @classmethod
+    def setUpClass(cls):
+        cls.values = text(cls.VALUES)
+        cls.effects = text(cls.EFFECTS)
+
+    def ladder(self, body):
+        return re.findall(r"limit = \{ scope:te_pa_tip_law\.type = law_type:(\w+) \}", body)
+
+    def test_every_covered_law_is_reachable_and_numbered_as_the_enacting_one(self):
+        laws = plan().laws
+        index = block(self.VALUES, "te_pa_gen_tip_law_index")
+        enacting = block(self.VALUES, "te_pa_gen_enacting_law_index")
+        self.assertIn("exists = scope:te_pa_tip_law", index)
+        for law in laws:
+            with self.subTest(law=law.key):
+                self.assertIn(f"scope:te_pa_tip_law.type = law_type:{law.key} }} value = {law.index} }}", index)
+                self.assertIn(f"is_enacting_law = law_type:{law.key} }} value = {law.index} }}", enacting)
+        signed = [law.key for law in laws if law.row.terms]
+        self.assertGreater(len(signed), 40)
+        for name in ("te_pa_gen_tip_shown", "te_pa_gen_tip_n_for", "te_pa_gen_tip_n_against"):
+            with self.subTest(value=name):
+                self.assertEqual(self.ladder(block(self.VALUES, name)), signed)
+        for side in ("for", "against"):
+            with self.subTest(effect=side):
+                self.assertEqual(self.ladder(block(self.EFFECTS, f"te_pa_gen_tip_names_{side}")), signed)
+
+    def test_a_law_with_no_terms_shows_nothing(self):
+        unsigned = [law.key for law in plan().laws if not law.row.terms]
+        self.assertTrue(unsigned)
+        shown = block(self.VALUES, "te_pa_gen_tip_shown")
+        for key in unsigned:
+            self.assertNotIn(f"law_type:{key} }}", shown)
+
+    def test_the_counts_read_each_stance_as_the_politics_section_does(self):
+        for side, test in (("for", "> 0"), ("against", "< 0")):
+            body = block(self.VALUES, f"te_pa_gen_tip_n_{side}")
+            for law in plan().laws:
+                if law.row.terms:
+                    with self.subTest(side=side, law=law.key):
+                        self.assertIn(f"every_company = {{ limit = {{ has_variable = te_pa_init "
+                                      f"te_pa_gen_stance_{law.key} {test} }} add = 1 }}", body)
+            # the Politics section's count, which the law_tooltip self-check compares with
+            self.assertIn(f"te_pa_gen_stance_enacting {test}", block(POLITICS_VALUES, f"te_pa_side_count_{side}"))
+        shown = block(self.VALUES, "te_pa_gen_tip_shown")
+        self.assertIn("any_company = { has_variable = te_pa_init te_pa_gen_stance_law_laissez_faire != 0 }", shown)
+
+    def test_the_names_are_the_most_market_power_a_side(self):
+        for side, test in (("for", "> 0"), ("against", "< 0")):
+            body = block(self.EFFECTS, f"te_pa_gen_tip_names_{side}")
+            with self.subTest(side=side):
+                self.assertEqual(body.count("ordered_company = {"), len(self.ladder(body)))
+                self.assertEqual(body.count("order_by = te_pa_v_power"), len(self.ladder(body)))
+                self.assertEqual(body.count(f"max = {gen.cfg.LAW_TIP_NAMED}"), len(self.ladder(body)))
+                self.assertEqual(body.count("custom_tooltip_no_bullet = te_pa_lawtip_name"), len(self.ladder(body)))
+                self.assertIn(f"te_pa_gen_stance_law_laissez_faire {test} }}", body)
+                self.assertNotIn("set_variable", body)
+        self.assertEqual(gen.cfg.LAW_TIP_NAMED, 3)
+
+    def test_the_scripted_guis_only_print(self):
+        sguis = text("common/scripted_guis/te_pa_sguis.txt")
+        for side in ("for", "against"):
+            body = block("common/scripted_guis/te_pa_sguis.txt", f"te_pa_lawtip_{side}_sgui")
+            with self.subTest(side=side):
+                self.assertIn("saved_scopes = { te_pa_tip_law }", body)
+                self.assertIn("is_valid = { always = no }", body)
+                self.assertIn("ai_is_valid = { always = no }", body)
+                self.assertIn(f"effect = {{ te_pa_gen_tip_names_{side} = yes }}", body)
+        self.assertEqual(callers("te_pa_gen_tip_names_for"), {"te_pa_lawtip_for_sgui"})
+        self.assertIn("ExecuteTooltip", sguis)
+
+    def test_the_first_levels_gate_reads_the_open_sides(self):
+        gate = block(POLITICS_VALUES, "te_pa_tip_sides_shown")
+        for needle in ("has_variable = te_pa_side_law", "te_pa_side_law_enacting = yes", "te_pa_pol_n_for > 0",
+                       "te_pa_pol_n_against > 0", "te_pa_pol_for > 0", "te_pa_pol_against > 0"):
+            self.assertIn(needle, gate)
+        self.assertIn("te_pa_tip_power_points = { value = te_pa_v_power multiply = 100 }", text(POLITICS_VALUES))
+
+    def test_the_sides_open_with_their_counts(self):
+        """The counts the first level's gate reads are written the day the sides open, not only at the first spend
+        or the quarter (an enactment opened at a firm's turn read 0 firms until then)."""
+        check = parse(POLITICS_EFFECTS)["te_pa_sides_check"][1]
+        opener = [v for k, v in items(check) if k == "if" and ("te_pa_sides_settle", "yes") not in list(items(v))][0]
+        body = list(items(opener))
+        self.assertIn(("te_pa_sides_top", "yes"), body)
+        keys = [k for k, _ in body]
+        self.assertLess([i for i, (k, v) in enumerate(body) if k == "set_variable"][0], keys.index("te_pa_sides_top"))
+        top = block(POLITICS_EFFECTS, "te_pa_sides_top")
+        self.assertIn("set_variable = { name = te_pa_side_n_for value = te_pa_side_count_for }", top)
+        self.assertIn("set_variable = { name = te_pa_side_n_against value = te_pa_side_count_against }", top)
+
+    def test_the_self_check(self):
+        debug = text("common/scripted_effects/te_pa_debug_effects.txt")
+        body = block("common/scripted_effects/te_pa_debug_effects.txt", "te_pa_debug_lawtip_read")
+        self.assertIn("te_pa_debug_lawtip_read = yes", block("common/scripted_effects/te_pa_debug_effects.txt",
+                                                             "te_pa_debug_politics_monthly"))
+        self.assertIn("NOT = { has_global_variable = te_pa_sc_lawtip_done }", body)
+        self.assertIn("set_global_variable = { name = te_pa_sc_lawtip_done value = 1 }", body)
+        # the degenerate case left out: a law no firm stands on
+        self.assertIn("te_pa_gen_stance_enacting != 0", body)
+        saved = body.index("currently_enacting_law = { save_scope_as = te_pa_tip_law }")
+        cleared = body.index("clear_saved_scope = te_pa_tip_law")
+        for read in ("te_pa_gen_tip_law_index", "te_pa_gen_tip_n_for", "te_pa_gen_tip_n_against",
+                     "te_pa_gen_tip_shown", "te_pa_side_count_for", "te_pa_side_count_against"):
+            with self.subTest(read=read):
+                self.assertTrue(saved < body.index(read) < cleared)
+        for verdict in ("OK", "BROKEN"):
+            self.assertIn(f"TE_SELF_CHECK {verdict} law_tooltip", debug)
+        self.assertIn("FIRMS_ANY_LAW = False", body[body.index("TE_SELF_CHECK BROKEN"):])
+        playtest = text(PLAYTEST)
+        row = next(line for line in playtest.splitlines() if line.startswith("| `law_tooltip`"))
+        self.assertIn("FIRMS_ANY_LAW", row)
+
+    def test_the_play_test_items(self):
+        playtest = text(PLAYTEST)
+        section = playtest[playtest.index("### The firms in the law tooltip"):]
+        for n in (273, 274, 275, 276):
+            with self.subTest(item=n):
+                self.assertRegex(section, rf"(?m)^{n}\. \*\*")
+        self.assertIn("FIRMS_ANY_LAW", section)
+
+
 class LedgerAndChecksTest(unittest.TestCase):
     def test_task_5s_codes_sit_in_its_block(self):
         # Task 5a's 40-49 and Task 5b's 50-59
