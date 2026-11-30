@@ -2211,6 +2211,14 @@ def _splice(plan: Plan, key: str) -> str:
     return f"${key}$"
 
 
+def _named_elsewhere(plan: Plan, key: str) -> bool:
+    """Whether vanilla's loc or another of the mod's files already names this modifier. A modifier type the generator
+    has to register can still have a name: vanilla's loc names ``building_banana_plantation_throughput_add`` though
+    no vanilla definition registers the type, and a second definition of the key logged "Duplicate localization key"
+    at every launch (2026-11-29)."""
+    return bool(plan.loc) and plan.loc(key) is not None
+
+
 def _name(plan: Plan, text: str, figures: bool) -> str:
     """A generated modifier name's loc value. A firm's or a building's own name can read to modifier_name_audit as a
     sentence (an abbreviation, "Ltd.", before the word that follows) or run long; such a line carries the audit's
@@ -2260,6 +2268,8 @@ def loc_entries(plan: Plan) -> dict[str, str]:
         entries[f"{POST_PREFIX}{s.company}"] = _name(plan, f"{firm} $te_pa_post_word$", False)
         entries[f"{POST_PREFIX}{s.company}_desc"] = '0 "$te_pa_post_desc$"'
     for name in plan.missing_throughput_types():
+        if _named_elsewhere(plan, name):
+            continue
         building = _splice(plan, name.removesuffix("_throughput_add"))
         entries[name] = _name(plan, f"{building} [concept_throughput]", True)
         entries[f"{name}_desc"] = f'0 "A bonus or penalty to both input and output of {building} buildings"'
@@ -2267,6 +2277,8 @@ def loc_entries(plan: Plan) -> dict[str, str]:
         entries[f"{PATRONAGE_PREFIX}{ig}"] = _name(plan, f"$te_pa_patronage_word$: {_splice(plan, ig)}", False)
         entries[f"{PATRONAGE_PREFIX}{ig}_desc"] = '0 "$te_pa_patronage_desc$"'
     for name in plan.missing_pol_str_types():
+        if _named_elsewhere(plan, name):
+            continue
         group = _splice(plan, name.removeprefix("interest_group_").removesuffix("_pol_str_mult"))
         entries[name] = _name(plan, f"{group} [concept_political_strength]", True)
         entries[f"{name}_desc"] = f'0 "The political strength of the {group}"'

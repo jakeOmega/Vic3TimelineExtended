@@ -505,12 +505,14 @@ class RowSecrecyTest(unittest.TestCase):
                 self.assertRegex(effects[name], r"limit = \{ scope:te_pa_cn_state = \{ te_pa_cn_is_quiet = \{ N = \$N\$ \} "
                                                 r"\} \}\n\t+te_pa_spend_funds = \{ AMOUNT = \S+ USE = secret \}")
         hidden = block(self.TRIGGERS, "te_pa_st_hidden")
-        self.assertIn("te_pa_st_can_hide_$H$ = yes", hidden)
-        self.assertIn("NOT = { var:te_pa_$H$_known ?= 1 }", hidden)
-        self.assertIn("always = yes", block(self.TRIGGERS, "te_pa_st_can_hide_cartel"))
-        self.assertIn("always = yes", block(self.TRIGGERS, "te_pa_st_can_hide_reg"))
+        self.assertIn("te_pa_st_hidden_$H$ = yes", hidden)
+        # The mark is read by name in the two triggers that can be secret: a shared read of te_pa_$H$_known made
+        # the game note four marks nothing sets as "used but never set" at every launch (log triage, 2026-11-29).
+        self.assertNotIn("_known", hidden)
+        for h in ("cartel", "reg"):
+            self.assertIn(f"NOT = {{ var:te_pa_{h}_known ?= 1 }}", block(self.TRIGGERS, f"te_pa_st_hidden_{h}"))
         for h in ("press", "found", "town", "lab"):
-            self.assertIn("always = no", block(self.TRIGGERS, f"te_pa_st_can_hide_{h}"))
+            self.assertIn("always = no", block(self.TRIGGERS, f"te_pa_st_hidden_{h}"))
         # A secret cartel's rents show as retained earnings on the row; the firm's own figure stays true.
         values = all_values()
         self.assertIn("FROM = te_pa_inc_rent_shown TO = te_pa_r_inc_rent }", sync)

@@ -568,6 +568,26 @@ class StateActionsTest(unittest.TestCase):
                     with self.subTest(file=path.name, modifier=m.group(1).strip()[:60]):
                         self.assertTrue(mult is None or re.fullmatch(r"[\d.]+|te_pa_pr_forbid_backers", mult.group(1)))
 
+    def test_a_timed_modifier_is_never_removed_bare_where_a_hover_can_walk_it(self):
+        # The owner's game, 2026-11-29: Grant a Charter's hover walked `remove_modifier = te_pa_charter_resented` on a
+        # group that held none and logged an error each frame it was up (743 lines). A removal of a modifier the
+        # system adds with a term goes behind its test (remove_modifier_if_exists_effect) or inside a hidden_effect.
+        timed = set()
+        bodies = {path.name: path.read_text(encoding="utf-8-sig")
+                  for path in sorted((ROOT / "common/scripted_effects").glob("te_pa_*.txt"))}
+        for body in bodies.values():
+            for m in re.finditer(r"add_modifier = \{([^{}]*)\}", body):
+                if re.search(r"\b(days|months)\b|is_decaying", m.group(1)):
+                    timed.add(re.search(r"name = (\S+)", m.group(1)).group(1))
+        self.assertIn("te_pa_charter_resented", timed)
+        self.assertGreaterEqual(len(timed), 5)
+        for name, body in bodies.items():
+            for line in body.splitlines():
+                m = re.search(r"\bremove_modifier = (\S+)", line)
+                if m and m.group(1) in timed:
+                    with self.subTest(file=name, modifier=m.group(1)):
+                        self.assertIn("hidden_effect", line)
+
     def test_actions_on_a_holding_need_one_the_state_knows_of(self):
         triggers = te_pa("common/scripted_triggers")
         for name in ("te_pa_sa_suable", "te_pa_sa_can_levy", "te_pa_sa_can_charter"):

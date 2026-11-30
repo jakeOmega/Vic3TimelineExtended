@@ -221,6 +221,10 @@ class TeardownTest(unittest.TestCase):
             for key, value in walk(self.effects[name][1]):
                 if key == "remove_modifier":
                     removed.add(value)
+                elif key == "remove_modifier_if_exists_effect":
+                    # the removal behind its test (extra_effects.txt): a timed modifier's, which logs where a bare
+                    # one finds nothing to remove
+                    removed.add(dict(items(value))["MODIFIER"])
                 elif key in self.effects:
                     visit(key)
 
