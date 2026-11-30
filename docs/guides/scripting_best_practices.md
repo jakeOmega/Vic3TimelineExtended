@@ -6367,8 +6367,17 @@ opens the Journal, not an entry: vanilla never passes it a tab. `valid` is read 
 `low_expected_sol_in_state`, a walk of the player's states, ran 12,460 times in 60 game days at 446 µs a call
 (`docs/audits/late_game_performance.md`). Test the rule and variables first and walk no long list; the mod's
 module-queue alerts leave out `sr_launch_site_lost` for its walk of every building (`te_space_race_alerts.txt`).
-Unverified in game until the module-queue alerts are seen: that the engine reads a mod file in the folder beside
-vanilla's (`docs/testing/solar-colonies-playtest.md` § "Module queue alerts on the top bar").
+The engine reads a mod file in the folder beside vanilla's: the owner saw Private Actors' Move Abroad alert on the top
+bar (2026-11-30, `te_pa_alerts.txt`).
+
+A condition that needs a walk is cached by the pulse that already walks, and the alert reads the variable: the Space
+Race's rivals loop keeps the highest top of their bands (`sr_rival_hi_<m>`), and the worlds' month projects each
+colony's autonomy and keeps the first that crosses (`sr_aut_alert_refresh`), refreshed again where the player's
+answer changes it (`.94`'s `after`). `test_top_bar_alerts.py` follows every scripted trigger and script value a mod
+alert's `valid` reaches, with its arguments, and fails on an iterator (2026-11-30). A click can name a mod tab of a
+vanilla panel by the key its own tab button selects (`open_panel = military|te_nuclear`, `budget|te_banking`), since
+`InformationPanelBar.OpenPanelTab('budget', 'te_banking')` works from a widget; vanilla only ever passes its own tabs'
+keys, so this is unverified until seen (`docs/testing/top-bar-alerts-playtest.md`, with the fallback).
 
 ## `start_privately_funded_building_construction` Takes a Literal Building and No Investor, and Queues Past the Engine's 1,000
 

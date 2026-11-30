@@ -199,6 +199,12 @@ narrows the band to ±10% at strength 50 and ±5% at 75 (see [Agent
 networks](11-influence.md#agent-networks)). Hover a rival for its figures. The
 list is drawn afresh at the start of each month.
 
+While you fund a milestone nobody has completed yet and the top of a rival's
+band is above your own progress, a yellow A Rival May Lead the Race alert shows
+at the top of the screen, naming the milestone. With an open band a rival up to
+half the goal behind you can set it off; an agent network in the rival narrows
+it.
+
 Solar System Colonization's overview shows its stage (Stage: the Moon, then Stage: 2 of 5) in place
 of the first, and its bar is Next Colony, the progress toward your next colony.
 While a full bar waits for a launch window, Staged in Orbit gives the progress
@@ -1232,6 +1238,13 @@ that reaches 100 declares itself free whatever you chose; under Full Colonies yo
 marines can hold it (below). A charter stays with the colony when it changes hands;
 a garrison goes home. AI powers grant a charter, garrison while at war, and let
 a colony go only when they have no Space Program to supply it.
+
+Two alerts at the top of the screen look 18 months ahead at each colony's
+current autonomy drift: a yellow A Colony Will Demand Self-Government while one
+will reach 50 in that time, and a red A Colony Nears Independence while one will
+reach 100. Each names the colony, with its autonomy now and in 18 months. They
+assume the drift stays as it is, so a war, a lapse of contact or a garrison's
+end can bring a colony on sooner.
 
 **Holding a colony by force.** Under Full Colonies a colony that reaches 100 with
 your marines there doesn't declare at once: they hold it at 100, and its row in the

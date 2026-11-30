@@ -250,6 +250,11 @@ and white are safe, yellow and gold warn, and red marks an extreme (Panic,
 Frenzy, Freefall or Overheating momentum, Severe bubble pressure). A Boom reads
 blue.
 
+In a market economy, while the warning mark is up and none of the four
+[leaning tools](#leaning-against-a-boom) is running, a yellow Banking Crash Risk
+High alert shows at the top of the screen. It goes as soon as one of them runs,
+and a click opens the Banking tab.
+
 Before your financial cycle starts, the overview has one box in place of the
 bars, the cycle's three boxes and Budget: Cycle Phase reads Not Started, its
 third line says how many of the two conditions you meet, and its hover lists

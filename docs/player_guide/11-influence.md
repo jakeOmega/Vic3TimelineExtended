@@ -528,7 +528,9 @@ Ministry of Intelligence and Security give, then cuts it by up to four fifths,
 within a range of 0.1% to 50%. The Operations section lists the base risk, your
 Funding Stealth and your Efficiency Factor above the rows. Each operation rolls
 separately, so three at 10% give about a 27% monthly chance of a catch, but at
-most one is caught a month.
+most one is caught a month. While any of your operations against another
+country runs at 20% or more, a yellow Covert Operation at Risk alert shows at
+the top of the screen, with how many do.
 
 A caught operation goes to its target first, which can [expose it or let it
 run](#what-the-target-learns). An exposed operation ends in the Operation

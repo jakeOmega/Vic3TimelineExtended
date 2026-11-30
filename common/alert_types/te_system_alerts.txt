@@ -1,0 +1,169 @@
+﻿# ============================================================================
+# THE SYSTEMS' TOP-BAR ALERTS (the owner, 2026-11-30)
+# ============================================================================
+# The Space Race's pattern (te_space_race_alerts.txt, which holds that system's
+# own): `valid` decides whether the alert shows, `open_panel` what a click
+# opens, `type = alert` gives it a round icon of its own, `color` its rim. Text:
+# alert_<key>_name, _desc, _hint and _action, and <key>_setting_name for its
+# switch in the game's alert settings (te_notifications_l_english.yml).
+#
+# `valid` is read on drawn frames, about 200 times a game day
+# (scripting_best_practices.md § "Top-Bar Alerts Are Script in
+# `common/alert_types`"), so each reads the game rule first, then variables, a
+# journal entry's bar or modifiers, and walks no list but one: the covert
+# alert's, our own operations (iw_ops), which the operation slots keep short.
+# test_top_bar_alerts.py follows each through every trigger and value it calls
+# and fails on an iterator.
+#
+# Clicks: a tab of a vanilla panel by its key, as the tabs' own buttons select
+# it (`InformationPanel.SelectTab('te_nuclear')`) and the top bar's Banking
+# phase opens its tab (`OpenPanelTab('budget', 'te_banking')`). Vanilla passes
+# only its own tabs' keys, so a mod tab's is unverified: the play-test list
+# (docs/testing/top-bar-alerts-playtest.md) has the fallback, the panel alone.
+#
+# Icons: the panels' own, each the icon of the box or section the alert is
+# about (docs/systems/mod_systems/*.md, each system's "Alerts" line).
+# ============================================================================
+
+# ---- Colonial empire (decolonization.md) ------------------------------------
+# Colonial stability under 30 and heading down: the overview's red arrow
+# (colonial_empire_disp_trend, this month's projected change below zero). The
+# drift's display terms read their three iterating groups from the month's
+# snapshots (colonial_stability_drift_uncapped_display), so a programme raised
+# in the panel turns the arrow, and the alert, the frame after. At 0 the empire
+# collapses (je_colonial_empire's outcomes). The 30 is in the text too.
+colonial_empire_falling = {
+	script_context = player_country
+	texture = "gfx/interface/icons/colonial_empire_icons/band_crumbling.dds"
+
+	valid = {
+		has_game_rule = decolonization_enabled
+		has_journal_entry = je_colonial_empire
+		je:je_colonial_empire ?= { "scripted_bar_progress(colonial_stability_bar)" < 30 }
+		colonial_empire_disp_trend < 0
+	}
+
+	open_panel = journal
+	type = alert
+	color = red
+}
+
+# ---- Nuclear crisis (nuclear.md) --------------------------------------------
+# A crisis we are a party to, issuer or target (nd_in_crisis; the target's
+# mirror holds the id, the opponent and its role, the issuer the rest, one hop
+# away). Yellow while it is a Warning or a Confrontation with three weeks or
+# more to its deadline; red once it is Acute or the deadline is under three
+# weeks off, when the overview's crisis box turns its deadline red
+# (je_nuclear_ov_crisis_figure). The two are each other's complement. The rule
+# first: a crisis is closed only at the month's cleanup after the rule goes.
+# A country that guarantees one side holds no record and sees neither.
+nd_crisis_alert = {
+	script_context = player_country
+	texture = "gfx/interface/icons/nuclear_icons/crisis.dds"
+
+	valid = {
+		has_game_rule = nuclear_weapons_enabled
+		nd_in_crisis = yes
+		NOT = { nd_crisis_stage_at_least = { STAGE = 3 } }
+		nd_display_crisis_weeks_left >= 3
+	}
+
+	open_panel = military|te_nuclear
+	type = alert
+	color = yellow
+}
+
+nd_crisis_alert_acute = {
+	script_context = player_country
+	texture = "gfx/interface/icons/nuclear_icons/crisis.dds"
+
+	valid = {
+		has_game_rule = nuclear_weapons_enabled
+		nd_in_crisis = yes
+		OR = {
+			nd_crisis_stage_at_least = { STAGE = 3 }
+			nd_display_crisis_weeks_left < 3
+		}
+	}
+
+	open_panel = military|te_nuclear
+	type = alert
+	color = red
+}
+
+# ---- Covert warfare (covert_warfare.md) -------------------------------------
+# An operation of ours against another country at covert_alert_detect_high
+# (20) a month or more: iw_detect, which covert_op_refresh_detection keeps on
+# each operation at its launch, at every sync (the monthly pulse, a funding
+# click) and at a priority step, and which the roll and the row read. The one
+# list an alert here walks: our own operations, at most a slot each
+# (covert_ops_max_slot_cap), each a tag and a variable. Counterintelligence
+# Support is never rolled, so it is left out. A watched operation (iw_known,
+# iw_catch_pending) is not: the roll skips it, but the attacker's rows never
+# read either, and an alert that went quiet would tell the attacker what its
+# panel does not (covert_warfare.md, "Watching a caught operation").
+iw_detection_high = {
+	script_context = player_country
+	texture = "gfx/interface/icons/covert_icons/spy_caught.dds"
+
+	valid = {
+		te_covert_warfare_on = yes
+		has_variable_list = iw_ops
+		any_in_list = {
+			variable = iw_ops
+			covert_op_is_hostile = yes
+			has_variable = iw_detect
+			var:iw_detect >= covert_alert_detect_high
+		}
+	}
+
+	open_panel = military|te_covert
+	type = alert
+	color = yellow
+}
+
+# ---- Banking (banking_cycle.md) ---------------------------------------------
+# The overview's crash warning (banking_cycle_bubble_risk_high: the cycle at 90
+# or more, or 75 with momentum 3 or more; banking_dash_bubble_risk_high) in a
+# market economy with none of the four leaning tools in Prudential Regulation
+# running, so it goes the moment the player leans. A command or cooperative
+# economy has other tools and is left out. The readings move at the monthly
+# pulse; a tool switched on clears it at once.
+banking_crash_risk = {
+	script_context = player_country
+	texture = "gfx/interface/icons/banking_icons/bubble_severe.dds"
+
+	valid = {
+		te_banking_cycle_running = yes
+		banking_cycle_bubble_risk_high = yes
+		banking_is_market_economy = yes
+		banking_tool_moral_suasion_active = no
+		banking_tool_reserve_requirements_active = no
+		banking_tool_buffer_active = no
+		banking_tool_margin_req_active = no
+	}
+
+	open_panel = budget|te_banking
+	type = alert
+	color = yellow
+}
+
+# ---- Seabed licences (global_commons.md) ------------------------------------
+# Claims no Deep-Sea Mine level holds, built or queued, at te_seabed_share_min
+# (5) or more (te_seabed_alert_claims: only the basins we have coast in under
+# Build only on local claims). Next January's sharing can take them. Green, as
+# vanilla's chances to act are. As of the month's recording: levels queued
+# since count from the next.
+te_seabed_claims_unused = {
+	script_context = player_country
+	texture = "gfx/interface/icons/building_icons/building_ocean_mine.dds"
+
+	valid = {
+		te_global_commons_enabled = yes
+		te_seabed_alert_claims >= te_seabed_share_min
+	}
+
+	open_panel = construction|default
+	type = alert
+	color = green
+}

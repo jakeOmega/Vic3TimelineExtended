@@ -55,6 +55,30 @@ covert_ops_detection_floor = 0.1
 # constant so the operation row's breakdown can print it.
 covert_ops_detection_ceiling = 50
 
+# The top-bar alert iw_detection_high (common/alert_types/te_system_alerts.txt;
+# owner, 2026-11-30): an operation against another country at this monthly
+# Detection Risk or more, twice the base: about half are caught within three
+# months.
+covert_alert_detect_high = 20
+
+# The alert's text: how many of our operations against another country are at
+# covert_alert_detect_high or more. Country scope, the operator; read on hover.
+covert_alert_ops_high = {
+	value = 0
+	if = {
+		limit = { has_variable_list = iw_ops }
+		every_in_list = {
+			variable = iw_ops
+			limit = {
+				covert_op_is_hostile = yes
+				has_variable = iw_detect
+				var:iw_detect >= covert_alert_detect_high
+			}
+			add = 1
+		}
+	}
+}
+
 # Counterintelligence IC bonus per funding level above 1 (applied via iw_funding_defense modifier)
 covert_ops_funding_defense_ic_per_level = 5
 
