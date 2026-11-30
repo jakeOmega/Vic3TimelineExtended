@@ -1,6 +1,7 @@
 """The systems' top-bar alerts (the owner, 2026-11-30): common/alert_types/te_system_alerts.txt (colonial
-stability, a nuclear crisis, covert detection, a banking crash, unused seabed claims) and the space race's three in
-te_space_race_alerts.txt (a rival may lead, a colony's demand, a colony's break).
+stability, a nuclear crisis, a peacetime nuclear exchange, forces held at High Alert, covert detection, a banking crash
+and an unanswered panic, unused seabed claims) and the space race's four in te_space_race_alerts.txt (a rival may
+lead, a colony's demand, a colony's break, a hostile fleet bound for Earth).
 
 An alert's `valid` is read on drawn frames, about 200 times a game day (scripting_best_practices.md § "Top-Bar Alerts
 Are Script in `common/alert_types`"), so it must walk no list. This follows every scripted trigger and script value each
@@ -35,6 +36,11 @@ ALERTS = {
     "sr_rival_may_lead": (SPACE_ALERTS, "sr_space_race_on", "yellow", "journal"),
     "sr_colony_demand_ahead": (SPACE_ALERTS, "sr_colonies_contested_enabled", "yellow", "journal"),
     "sr_colony_break_ahead": (SPACE_ALERTS, "sr_colonies_contested_enabled", "red", "journal"),
+    # The second four (the owner, 2026-11-30, from the first PR's recommendations).
+    "sr_earth_fleet_inbound": (SPACE_ALERTS, "sr_colonies_full_enabled", "red", "journal"),
+    "banking_panic_unanswered": (SYSTEM_ALERTS, "te_banking_cycle_running", "red", "budget|te_banking"),
+    "nd_exchange_alert": (SYSTEM_ALERTS, "has_game_rule", "red", "military|te_nuclear"),
+    "nd_high_alert_held": (SYSTEM_ALERTS, "has_game_rule", "yellow", "military|te_nuclear"),
 }
 ITERATOR = re.compile(r"^(?:any|every|ordered|random)_")
 HEAD = re.compile(r"^([A-Za-z_][\w.]*) = \{", re.M)
@@ -239,6 +245,48 @@ class RivalCacheTest(unittest.TestCase):
             self.assertIn(part, t)
         valid = body(SPACE_ALERTS, "sr_rival_may_lead")["valid"]
         self.assertEqual([v["MILESTONE"][1] for k, _op, v in items(valid["OR"][1])], list(MILESTONES))
+
+
+class SecondFourTest(unittest.TestCase):
+    """The Earth fleet's cache, the banking panic's tools, the exchange and the held High Alert."""
+
+    def test_the_earth_record_is_written_each_tick_after_the_earth_alert(self):
+        effects = text("common/scripted_effects/sr_fleet_effects.txt")
+        start = effects.index("\nsr_fl_tick_alerts = {")
+        tick = effects[start:effects.index("\n}", start)]
+        self.assertLess(tick.index("sr_earth_alert_step = yes"), tick.index("sr_earth_inbound_note = yes"))
+        start = effects.index("\nsr_earth_inbound_note = {")
+        note = " ".join(effects[start:effects.index("\n}", start)].split())
+        self.assertIn("limit = { sr_loc_hostile_inbound_count_earth > 0 } set_variable = { name = sr_earth_inbound_first "
+                      "value = sr_loc_hostile_inbound_first_earth }", note)
+        self.assertIn("remove_variable = sr_earth_inbound_first", note)
+        valid = body(SPACE_ALERTS, "sr_earth_fleet_inbound")["valid"]
+        self.assertEqual(valid["var:sr_earth_inbound_first"], (">=", "sr_fl_tick_now"))
+
+    def test_the_panic_waits_on_both_crisis_tools_and_one_being_open(self):
+        valid = body(SYSTEM_ALERTS, "banking_panic_unanswered")["valid"]
+        self.assertEqual(valid["banking_cycle_is_panic"], ("=", "yes"))
+        self.assertEqual(valid["banking_tool_bank_holiday_active"], ("=", "no"))
+        self.assertEqual(valid["banking_tool_eliq_active"], ("=", "no"))
+        self.assertEqual(valid["OR"][1], {"NOT": ("=", {"has_variable": ("=", "banking_bank_holiday_cooldown")}),
+                                          "modifier:country_can_use_emergency_liquidity_bool": ("=", "yes")})
+        # The two gates the alert's OR stands for are the buttons' own.
+        possible = text("common/scripted_triggers/banking_policy_triggers.txt")
+        self.assertIn("NOT = { has_variable = banking_bank_holiday_cooldown }", possible)
+        self.assertIn("modifier:country_can_use_emergency_liquidity_bool = yes", possible)
+
+    def test_the_exchange_reads_the_record_both_sides_hold(self):
+        valid = body(SYSTEM_ALERTS, "nd_exchange_alert")["valid"]
+        self.assertEqual(valid["has_variable"], ("=", "nd_exchange_id"))
+        opened = text("common/scripted_effects/nuclear_exchange_effects.txt")
+        self.assertEqual(opened.count("set_variable = { name = nd_exchange_id value = global_var:nd_exchange_counter }"), 2)
+
+    def test_high_alert_holds_at_the_reminders_six_months(self):
+        valid = body(SYSTEM_ALERTS, "nd_high_alert_held")["valid"]
+        self.assertEqual(valid["nd_high_alert_quiet"], ("=", "yes"))
+        self.assertEqual(valid["var:nd_high_alert_quiet_months"], (">=", "6"))
+        reminder = text("common/scripted_effects/nuclear_deterrence_effects.txt")
+        self.assertIn("var:nd_high_alert_quiet_months >= 6", reminder)
 
 
 class ColonyProjectionTest(unittest.TestCase):

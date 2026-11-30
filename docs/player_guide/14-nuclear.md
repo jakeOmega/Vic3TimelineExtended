@@ -420,7 +420,8 @@ deadline puts your forces on High Alert and a counter-threat puts them on
 Heightened, so when a crisis ends with your forces above the level you had
 ordered when it opened, the outcome notice offers to stand them back down to
 it. If you keep them on High Alert, a reminder comes after six months at High
-Alert with no crisis under way.
+Alert with no crisis under way, and a yellow Forces Still on High Alert alert
+stays at the top of the screen until you order a lower readiness.
 
 ### Launch authority
 
@@ -970,8 +971,10 @@ the usual consequences, but it does not end No First Use or strike the
 No-First-Strike Pledge amendment: your government never chose to. It decides
 afterwards (see [Nuclear doctrine](#nuclear-doctrine)).
 
-After at least seven days without another launch, the next weekly review offers
-both governments "After the Exchange". If both stand down, the exchange ends
+While the exchange is open, a red Nuclear Exchange Under Way alert at the top
+of the screen names the other country, on both sides. After at least seven days
+without another launch, the next weekly review offers both governments "After
+the Exchange". If both stand down, the exchange ends
 without a conventional war and a five-year truce binds the two countries. If
 either refuses, a conventional war starts after both have answered. The
 refusing country initiates it, and either side may still answer the strike

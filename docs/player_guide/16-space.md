@@ -233,6 +233,10 @@ needs you, with the detail on hover. A word turns red when something is due:
 | Resort Room | Once you have Space Colonization: the same for your Resort Colony levels and their room, and the draw the next level would work at (see [Resort Colony room](#resort-colony-room)). |
 | Hostile Fleet | Under Full Colonies, while a fleet of a country at war with you is on its way to Earth: Earth in the weeks until the first lands, and their strength at and bound for Earth against your fleets there. Red while a landing would tip the balance: you have no fleet at Earth and it isn't blockaded already, or yours holds against what is there now but not against what is coming too. Hover it for how many are coming. |
 
+While any such fleet is on its way, a red A Hostile Fleet Bound for Earth alert
+stays at the top of the screen with the same figures, after the one-off popup or
+notice for each fleet.
+
 Below its overview, Solar System Colonization has four tabs, and the one you
 were last on stays chosen while you play:
 

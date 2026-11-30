@@ -130,3 +130,25 @@ sr_colony_break_ahead = {
 	type = alert
 	color = red
 }
+
+# A hostile fleet bound for Earth (Full Colonies; the owner, 2026-11-30): a
+# fleet of a power at war with us in flight to Earth, for as long as it is in
+# flight. The fleets are walked each tick, for players, after the Earth alert's
+# notices (sr_earth_inbound_note keeps the first landing's tick,
+# sr_earth_inbound_first); the tick test drops a record left by a tick that no
+# longer ran for us. The popup (.111) and the feed notice tell of each fleet
+# once; this stays up. The icon is the panel's warship.
+sr_earth_fleet_inbound = {
+	script_context = player_country
+	texture = "gfx/interface/icons/space_race_icons/warship.dds"
+
+	valid = {
+		sr_colonies_full_enabled = yes
+		has_variable = sr_earth_inbound_first
+		var:sr_earth_inbound_first >= sr_fl_tick_now
+	}
+
+	open_panel = journal
+	type = alert
+	color = red
+}

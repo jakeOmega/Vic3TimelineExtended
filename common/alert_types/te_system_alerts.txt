@@ -91,6 +91,48 @@ nd_crisis_alert_acute = {
 	color = red
 }
 
+# A peacetime nuclear exchange (nuclear.md; nuclear_exchange_effects.txt): an
+# accidental launch has opened one between us and a country we are at peace
+# with, either side (nd_exchange_id on both records). It lasts until both stand
+# down, or a refusal's war is under way, or two weeks after a refusal with no
+# war; the "After the Exchange" decision comes after seven quiet days.
+nd_exchange_alert = {
+	script_context = player_country
+	texture = "gfx/interface/icons/nuclear_icons/warheads.dds"
+
+	valid = {
+		has_game_rule = nuclear_weapons_enabled
+		has_variable = nd_exchange_id
+	}
+
+	open_panel = military|te_nuclear
+	type = alert
+	color = red
+}
+
+# Forces held at High Alert with no crisis under way for six months or more
+# (nd_high_alert_quiet, nd_high_alert_quiet_months, which nd_remind_high_alert
+# counts monthly for players): the same six months as the one-time notice
+# (nd_high_alert_reminder) and the weapons-accident weight
+# (nd_incident_eligible_permanent_alert). Ordering lower readiness ends it at
+# once (nd_readiness_target below 3).
+nd_high_alert_held = {
+	script_context = player_country
+	texture = "gfx/interface/icons/nuclear_icons/readiness_high_alert.dds"
+
+	valid = {
+		has_game_rule = nuclear_weapons_enabled
+		nd_is_armed = yes
+		nd_high_alert_quiet = yes
+		has_variable = nd_high_alert_quiet_months
+		var:nd_high_alert_quiet_months >= 6
+	}
+
+	open_panel = military|te_nuclear
+	type = alert
+	color = yellow
+}
+
 # ---- Covert warfare (covert_warfare.md) -------------------------------------
 # An operation of ours against another country at covert_alert_detect_high
 # (20) a month or more: iw_detect, which covert_op_refresh_detection keeps on
@@ -146,6 +188,33 @@ banking_crash_risk = {
 	open_panel = budget|te_banking
 	type = alert
 	color = yellow
+}
+
+# A panic with neither crisis tool used: the cycle under 10 in a market
+# economy, neither the Bank Holiday nor Emergency Liquidity running, and one of
+# them open to us but for points (the holiday off its cooldown, or Emergency
+# Liquidity unlocked): a few episodes a century (banking_cycle_simulation.md).
+# It goes the moment either runs. Points can be freed by lifting another tool,
+# so they do not hide it.
+banking_panic_unanswered = {
+	script_context = player_country
+	texture = "gfx/interface/icons/banking_icons/phase_panic.dds"
+
+	valid = {
+		te_banking_cycle_running = yes
+		banking_cycle_is_panic = yes
+		banking_is_market_economy = yes
+		banking_tool_bank_holiday_active = no
+		banking_tool_eliq_active = no
+		OR = {
+			NOT = { has_variable = banking_bank_holiday_cooldown }
+			modifier:country_can_use_emergency_liquidity_bool = yes
+		}
+	}
+
+	open_panel = budget|te_banking
+	type = alert
+	color = red
 }
 
 # ---- Seabed licences (global_commons.md) ------------------------------------

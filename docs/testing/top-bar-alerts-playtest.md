@@ -1,9 +1,10 @@
 # The systems' top-bar alerts: play-test
 
-Nine round alerts above the outliner (the owner, 2026-11-30): colonial stability falling, a nuclear crisis (yellow and
-red), a covert operation at risk, a banking crash risk, unused seabed claims, a rival that may lead a space race
-milestone, and a colony that will demand self-government or break away within 18 months. Six are in
-`common/alert_types/te_system_alerts.txt`, the space race's three in `te_space_race_alerts.txt`. How each is built:
+Thirteen round alerts above the outliner (the owner, 2026-11-30): colonial stability falling, a nuclear crisis (yellow
+and red), a peacetime nuclear exchange, forces held at High Alert, a covert operation at risk, a banking crash risk, a
+banking panic left unanswered, unused seabed claims, a rival that may lead a space race milestone, a colony that will
+demand self-government or break away within 18 months, and a hostile fleet bound for Earth. Nine are in
+`common/alert_types/te_system_alerts.txt`, the space race's four in `te_space_race_alerts.txt`. How each is built:
 the "Alerts" or "Top-bar alert" note in each system's file under `docs/systems/mod_systems/`. None has been seen in a
 game. Mod alert files do load: the owner saw Private Actors' Move Abroad alert on the top bar (2026-11-30).
 
@@ -13,12 +14,13 @@ is listed under the alert's setting name and hides it.
 
 ## The clicks
 
-Three alerts open a Timeline Extended tab of a vanilla panel by its key, which vanilla's alerts never do. The tabs'
+Seven alerts open a Timeline Extended tab of a vanilla panel by its key, which vanilla's alerts never do. The tabs'
 own buttons select them by the same key, and the top bar's Banking phase opens its tab with it, so it should work.
 
-1. **Nuclear.** Click the nuclear crisis alert: the Military panel opens on its **Nuclear** tab.
+1. **Nuclear.** Click a nuclear crisis alert (or the exchange or High Alert one): the Military panel opens on its
+   **Nuclear** tab.
 2. **Covert.** Click Covert Operation at Risk: the Military panel opens on its **Covert** tab.
-3. **Banking.** Click Banking Crash Risk High: the Budget panel opens on its **Banking** tab.
+3. **Banking.** Click Banking Crash Risk High (or Banking Panic): the Budget panel opens on its **Banking** tab.
 
 If a panel opens on another tab, or does not open, or `error.log` names the alert file: take the fallback, the panel
 alone (`open_panel = military`, `open_panel = budget`), and change the alert's `_action` text to match.
@@ -60,6 +62,19 @@ alone (`open_panel = military`, `open_panel = budget`), and change the alert's `
 12. **A Colony Nears Independence** (red). The same with autonomy heading for 100 (Revoke a colony's charter: it goes
     to 99): the alert names it. Under Full Colonies the hover adds that marines there can hold it. Once it is
     held by force at 100, the alert goes.
+13. **Nuclear Exchange Under Way** (red). Let an accidental launch strike a country at peace with us (or be struck by
+    one): both sides show the alert, naming the other. It stays through the seven quiet days and the decision, and goes
+    when both stand down, or once the refusal's war is under way.
+14. **Forces Still on High Alert** (yellow). Load a save at High Alert held six months or more with no crisis (the 1977
+    United States save of 2026-11-19 holds 23): within a month the notice comes once and the alert stays, with the
+    months held and crew strain. Order Heightened: the alert goes at once, before the forces step down.
+15. **Banking Panic** (red). In a market economy, let the cycle fall below 10 (a crash) with neither the Bank Holiday
+    nor Emergency Liquidity running: the alert shows with the cycle value. Declare a Bank Holiday: it goes. With the
+    holiday on its cooldown and Emergency Liquidity not yet unlocked, it does not show.
+16. **A Hostile Fleet Bound for Earth** (red). Under Full Colonies, at war with a space power, have its fleet sent to
+    Earth: within a tick the alert shows with the fleets' count, the weeks to the first landing and both strengths, the
+    Hostile Fleet cell's figures. It stays while any is in flight, whether `.111` opened or only the feed notice came,
+    and goes the tick the last lands or turns back.
 
 ## Self-checks
 

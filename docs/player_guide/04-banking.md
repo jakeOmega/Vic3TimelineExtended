@@ -438,6 +438,11 @@ pressure feeds the next boom. If you leave it open, it closes itself, refund
 included, after those 12 months. A deposit guarantee is cheap to open and costly to
 withdraw, so keep it for a lasting slump.
 
+In a Panic in a market economy, while neither the Bank Holiday nor Emergency
+Liquidity is running and one of them is open to you (the holiday off its
+cooldown, or Emergency Liquidity unlocked), a red Banking Panic alert shows at
+the top of the screen. It goes once either runs.
+
 Asset Relief Program and Bail-in Regime exclude each other. Asset Relief lifts
 the cycle twice as fast, at 2.5% of GDP and a standing cost in tax and
 bureaucracy; a bail-in costs the treasury nothing and angers the upper strata
