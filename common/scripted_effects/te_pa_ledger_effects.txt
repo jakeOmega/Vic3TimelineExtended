@@ -14,7 +14,8 @@
 # (te_pa_r_reason, te_pa_r_reason_val, te_pa_r_reason_good, te_pa_r_reason_law), so one set of reason lines
 # renders a row and a ledger entry alike (te_pa_reason_text, te_pa_custom_loc.txt). A line of the petition for
 # investment rights (kind 6's move lines, te_pa_move_log_from; the pledge's 162-165, te_pa_rights_line) also carries
-# te_pa_l_host, the host country as the line was written, which its text names.
+# te_pa_l_host, the host country as the line was written, which its text names, and where the rights were the host's
+# top overlord's to grant (the rights track's third pass) te_pa_l_grantor, that overlord.
 #
 # Lost to a revolution's winner by design (a list; spec § 13), and kept when the rule is switched off.
 #

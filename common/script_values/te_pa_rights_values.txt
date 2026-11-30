@@ -43,17 +43,139 @@ te_pa_conn_after_rp_kept = {
 }
 
 # ---------------------------------------------------------------------------
-# An AI government's answer (§ 12.1 of the first spec): the posture's default, shifted by its rank against the host,
-# a power bloc they share, its relations with the host and the executive's interest group
+# The reach (the third pass's rights track, R3): how attainable the rights are, against the grantor
+# ---------------------------------------------------------------------------
+# First guesses (the design's, 2026-11-30). The reach is a product of three terms read on the grantor (the host, or
+# for a subject with no diplomacy of its own its top overlord: te_pa_rights_triggers.txt § The grantor and the reach),
+# held to te_pa_rp_reach_min to 1. Hostility is deliberately not a term: a weak hostile country reads 1 (0.5 without an
+# interest), a major power in a great power's bloc 0.5 x 0.2 = 0.1 or less, a great power 0.25 or less.
+
+# Rank: the grantor of lower rank than the home, of its rank, of higher rank.
+te_pa_rp_rank_lower = 1
+te_pa_rp_rank_equal = 0.5
+te_pa_rp_rank_higher = 0.25
+# Shelter (a power bloc the home is not in, led by the grantor or by a country of the home's rank or above; or a great
+# power's alliance, defensive pact or guarantee): for a grantor of major power rank or above, and for a lesser one.
+te_pa_rp_shelter_major = 0.2
+te_pa_rp_shelter_lesser = 0.5
+# No interest of the home's in the grantor's capital region at the tier vanilla's article needs to be ratified.
+te_pa_rp_no_interest = 0.5
+# The least the reach reads, so a petition's rank never reaches 0.
+te_pa_rp_reach_min = 0.05
+# The floor (te_pa_rp_floor_ok): an ask whose reach is below te_pa_rp_reach_hard is declared only at a goal score of
+# te_pa_rp_hard_score or more. The scores run 0 to 100.
+te_pa_rp_reach_hard = 0.25
+te_pa_rp_hard_score = 80
+
+# Country scope, a grantor (scope:te_pa_home the home). Its three terms' product.
+te_pa_rp_reach_g = {
+	value = te_pa_rp_rank_lower
+	if = {
+		limit = { te_pa_rp_g_outranks = { HOME = scope:te_pa_home } }
+		value = te_pa_rp_rank_higher
+	}
+	else_if = {
+		limit = { te_pa_rp_g_peer = { HOME = scope:te_pa_home } }
+		value = te_pa_rp_rank_equal
+	}
+	if = {
+		limit = { te_pa_rp_g_sheltered = { HOME = scope:te_pa_home } }
+		if = {
+			limit = { country_rank >= rank_value:major_power }
+			multiply = te_pa_rp_shelter_major
+		}
+		else = {
+			multiply = te_pa_rp_shelter_lesser
+		}
+	}
+	if = {
+		limit = { te_pa_rp_g_no_interest = { HOME = scope:te_pa_home } }
+		multiply = te_pa_rp_no_interest
+	}
+}
+
+# State scope, an ask (scope:te_pa_home): the reach, read on its grantor live (its owner where it grants itself, else
+# the owner's top overlord), te_pa_rp_reach_min to 1. A state with no owner or grantor reads the least.
+te_pa_cn_ask_reach = {
+	value = 0
+	owner ?= {
+		if = {
+			limit = { te_pa_rp_grants_itself = yes }
+			add = te_pa_rp_reach_g
+		}
+		else = {
+			top_overlord ?= { add = te_pa_rp_reach_g }
+		}
+	}
+	min = te_pa_rp_reach_min
+	max = 1
+}
+
+# State scope, a candidate with no basis (scope:te_pa_home, scope:te_pa_cn_firm): the ask's order, the site's own
+# (te_pa_cn_site_order: its tier, then the cheapest) times its reach, so a sheltered major power's best site loses to
+# an ordinary site in a country within reach. The search ranks the asks by it (te_pa_cn_ask_try), and the ask is kept
+# only when it ranks above the best site with a basis (plan P9, te_pa_do_open_concession), whose reach is 1.
+te_pa_cn_ask_order = {
+	value = te_pa_cn_site_order
+	multiply = te_pa_cn_ask_reach
+}
+
+# Company scope, the turn (scope:te_pa_home): a petition for rights is nominated at its goal score times its ask's
+# reach (the frame's step 8, te_pa_move_nom_rank), so a hard ask loses the month's slot to another firm's petition.
+te_pa_rp_nom_rank_value = {
+	value = te_pa_goal_score_value
+	var:te_pa_cn_ask ?= { multiply = te_pa_cn_ask_reach }
+}
+
+# State scope, a foreign state (scope:te_pa_home): the reach's word as a code, for the firm's page (te_pa_rp_page_write;
+# te_pa_rights_triggers.txt lists the words): 1 within reach, 2 outranks us, 3 our equal, 4 sheltered by its bloc's
+# leader, 5 leads a bloc, 6 a great power's ally, 7 no interest; 0 for a state with no foreign owner.
+te_pa_rp_word_value = {
+	value = 0
+	if = {
+		limit = { te_pa_rp_word_is = { HOME = scope:te_pa_home WORD = leads } }
+		value = 5
+	}
+	else_if = {
+		limit = { te_pa_rp_word_is = { HOME = scope:te_pa_home WORD = sheltered } }
+		value = 4
+	}
+	else_if = {
+		limit = { te_pa_rp_word_is = { HOME = scope:te_pa_home WORD = pact } }
+		value = 6
+	}
+	else_if = {
+		limit = { te_pa_rp_word_is = { HOME = scope:te_pa_home WORD = outranks } }
+		value = 2
+	}
+	else_if = {
+		limit = { te_pa_rp_word_is = { HOME = scope:te_pa_home WORD = interest } }
+		value = 7
+	}
+	else_if = {
+		limit = { te_pa_rp_word_is = { HOME = scope:te_pa_home WORD = peer } }
+		value = 3
+	}
+	else_if = {
+		limit = { te_pa_rp_word_is = { HOME = scope:te_pa_home WORD = within } }
+		value = 1
+	}
+}
+
+# ---------------------------------------------------------------------------
+# An AI government's answer (§ 12.1 of the first spec): the posture's default, shifted by its rank against the
+# grantor, a power bloc they share, its relations with the grantor and the executive's interest group
 # ---------------------------------------------------------------------------
 # Company scope (the petitioner; scope:te_pa_mv_target the state it would open in, its owner the host; scope:te_pa_home
-# its country). Each read of the host is null-safe: the state may have gone. The frame adds the sum to the posture's
-# place (te_pa_move_ai_answer): at half a step it grants, at half a step against it refuses.
+# its country; scope:te_pa_rp_grantor the host's grantor, saved by te_pa_rights_ai_scopes first: te_pa_move_ai_stage).
+# The third pass (R2): each term reads the grantor, the country the treaty is with, not a puppet that cannot sign one.
+# Each read is null-safe: the state may have gone. The frame adds the sum to the posture's place
+# (te_pa_move_ai_answer): at half a step it grants, at half a step against it refuses.
 
-# Rank: half a step toward Grant where the state outranks the host (it can press for the treaty), half a step away
+# Rank: half a step toward Grant where the state outranks the grantor (it can press for the treaty), half a step away
 # otherwise.
 te_pa_ai_rp_rank_step = 0.5
-# A power bloc shared with the host: half a step toward Grant (the treaty is a member's to ask of a member).
+# A power bloc shared with the grantor: half a step toward Grant (the treaty is a member's to ask of a member).
 te_pa_ai_rp_bloc_step = 0.5
 # Relations: a quarter step toward Grant at cordial or better, half a step away at poor or worse.
 te_pa_ai_rp_cordial_step = 0.25
@@ -65,25 +187,25 @@ te_pa_ai_rp_rank = {
 	value = te_pa_ai_rp_rank_step
 	multiply = -1
 	if = {
-		limit = { scope:te_pa_mv_target ?= { owner ?= { country_rank < scope:te_pa_home.country_rank } } }
+		limit = { scope:te_pa_rp_grantor ?= { country_rank < scope:te_pa_home.country_rank } }
 		value = te_pa_ai_rp_rank_step
 	}
 }
 te_pa_ai_rp_bloc = {
 	value = 0
 	if = {
-		limit = { scope:te_pa_mv_target ?= { owner ?= { is_in_same_power_bloc = scope:te_pa_home } } }
+		limit = { scope:te_pa_rp_grantor ?= { is_in_same_power_bloc = scope:te_pa_home } }
 		value = te_pa_ai_rp_bloc_step
 	}
 }
 te_pa_ai_rp_rel = {
 	value = 0
 	if = {
-		limit = { scope:te_pa_mv_target ?= { owner ?= { scope:te_pa_home.relations:this >= relations_threshold:cordial } } }
+		limit = { scope:te_pa_rp_grantor ?= { scope:te_pa_home.relations:this >= relations_threshold:cordial } }
 		value = te_pa_ai_rp_cordial_step
 	}
 	else_if = {
-		limit = { scope:te_pa_mv_target ?= { owner ?= { scope:te_pa_home.relations:this <= relations_threshold:poor } } }
+		limit = { scope:te_pa_rp_grantor ?= { scope:te_pa_home.relations:this <= relations_threshold:poor } }
 		value = te_pa_ai_rp_poor_step
 	}
 }
@@ -149,10 +271,11 @@ te_pa_ai_why_rights = {
 # An AI that cannot deliver does not promise (the reviewers' rule for the Concessions track, 2026-11-29). An AI
 # government takes up a petition for rights only where it could keep the pledge now: a legal basis stands there
 # already (kept at once: te_pa_cn_basis_any), or it can make the investment rights treaty itself (te_pa_rp_treaty_ok:
-# an AI host, not closed to it, not at war with it, and the engine's can_create_treaty). Otherwise (a player's host,
-# who negotiates its own treaties; a host closed to it; a war between them; a treaty the engine would refuse) the Grant
-# the weights say is Stand aside, for reason 22 (te_pa_move_why: no treaty it could sign there now), and the firm waits
-# its five years rather than hold a pledge that breaks. A state no longer a foreign country's (te_pa_rp_host_ok no)
+# with the host's grantor, an AI's, neither closed to it nor at war with it, and the engine's can_create_treaty).
+# Otherwise (a player's grantor, who negotiates its own treaties; a host or grantor closed to it; a war between them; a
+# treaty the engine would refuse) the Grant the weights say is Stand aside, for reason 22 (te_pa_move_why: no treaty it
+# could sign there now), and the firm waits its five years rather than hold a pledge that breaks. A state no longer a
+# foreign country's (te_pa_rp_host_ok no)
 # makes any Grant moot, so it withholds nothing. Reads the scopes te_pa_rights_ai_scopes saved just before
 # (te_pa_move_ai_stage), in te_pa_move_ai_answer alone.
 te_pa_ai_withhold_rights = {

@@ -276,14 +276,39 @@ class BasesTest(unittest.TestCase):
     def test_the_subject_and_the_treaty(self):
         self.assertIn("scope:te_pa_cn_bhost = { is_subject_of = scope:te_pa_home }",
                       block(self.triggers, "te_pa_cn_b_subject"))
-        treaty = block(self.triggers, "te_pa_cn_b_treaty")
-        for needed in ("scope:te_pa_cn_bhost = {", "any_scope_treaty = {", "any_scope_article = {",
-                       "has_type = foreign_investment_rights", "source_country = scope:te_pa_cn_bhost",
-                       "target_country = scope:te_pa_home"):
-            self.assertIn(needed, treaty)
-        # the price's own read is kept as it was
+        # Basis 2 reads the host's own grant or, the third pass's R1, its top overlord's, through one helper that the
+        # price's read shares, so the two agree.
+        self.assertIn("te_pa_cn_rights_held = { HOST = scope:te_pa_cn_bhost HOME = scope:te_pa_home }",
+                      block(self.triggers, "te_pa_cn_b_treaty"))
+        held = block(self.triggers, "te_pa_cn_rights_held")
+        self.assertIn("te_pa_cn_rights_own = { HOST = $HOST$ HOME = $HOME$ }", held)
+        self.assertIn("te_pa_cn_rights_via_overlord = { HOST = $HOST$ HOME = $HOME$ }", held)
+        own = block(self.triggers, "te_pa_cn_rights_own")
+        for needed in ("$HOST$ = {", "any_scope_treaty = {", "any_scope_article = {",
+                       "has_type = foreign_investment_rights", "source_country = $HOST$",
+                       "target_country = $HOME$"):
+            self.assertIn(needed, own)
+        # the price's own read is the same helper
         self.assertIn("te_pa_cn_rights = yes", block(text(VALUES), "te_pa_cn_price_value"))
-        self.assertIn("source_country = scope:te_pa_cn_host", block(self.triggers, "te_pa_cn_rights"))
+        self.assertIn("te_pa_cn_rights_held = { HOST = scope:te_pa_cn_host HOME = scope:te_pa_home }",
+                      block(self.triggers, "te_pa_cn_rights"))
+
+    def test_the_overlords_grant_is_basis_two(self):
+        """R1: a subject host's top overlord's Investment Rights article, source that overlord and target the home,
+        counts as the host's own; never where the overlord is the home (that is basis 1, a subject of the home)."""
+        via = block(self.triggers, "te_pa_cn_rights_via_overlord")
+        for needed in ("$HOST$ = {", "is_subject = yes", "top_overlord ?= {", "NOT = { this = $HOME$ }",
+                       "any_scope_treaty = {", "has_type = foreign_investment_rights",
+                       "source_country = $HOST$.top_overlord", "target_country = $HOME$"):
+            self.assertIn(needed, via)
+        # every reader of "the home holds rights in this host" goes through te_pa_cn_rights_held: the basis (and so
+        # the code, its hover's row and the pledge's keep, te_pa_cn_basis_any), the price and Corporate Concessions'
+        # gate
+        self.assertIn("te_pa_cn_b_treaty = yes", block(self.triggers, "te_pa_cn_basis_any"))
+        rights_triggers = text("common/scripted_triggers/te_pa_rights_triggers.txt")
+        self.assertIn("te_pa_cn_b_treaty = yes", block(rights_triggers, "te_pa_cc_home_invests"))
+        uses = re.findall(r"has_type = foreign_investment_rights", self.triggers)
+        self.assertEqual(len(uses), 2, "only te_pa_cn_rights_own and te_pa_cn_rights_via_overlord read the article")
 
     def test_the_bloc_basis_reads_every_tier_and_rank(self):
         body = block(self.triggers, "te_pa_cn_b_bloc")

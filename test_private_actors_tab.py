@@ -403,7 +403,10 @@ class StructureTest(unittest.TestCase):
                                                                   # saved scopes, and the Politics section's firms
                                                                   # (country variables) its arrows read
                                                                   "te_pa_actor_foreign", "te_pa_view_rows",
-                                                                  "te_pa_view_cap", "te_pa_view_src", "te_pa_view_slot"}
+                                                                  "te_pa_view_cap", "te_pa_view_src", "te_pa_view_slot",
+                                                                  # the rights track's third pass: the petition box's
+                                                                  # reach line, shown for kind 6 (a country variable)
+                                                                  "te_pa_move_kind"}
         keys = {k for k in keys if not k.startswith(("te_pa_side_top_", "te_pa_pt_top_"))}
         keys = {k for k in keys if not k.startswith(("te_pa_r_", "te_pa_l_", "te_pa_tab_", "te_pa_row_holdings"))
                 and not k.endswith("_sgui")}
