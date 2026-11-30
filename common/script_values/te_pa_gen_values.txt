@@ -35822,3 +35822,46 @@ te_pa_gen_mv_n = {
 	else_if = { limit = { is_political_movement_type = movement_utilitarian } value = 44 }
 	else_if = { limit = { is_political_movement_type = movement_yugoslav_national } value = 45 }
 }
+
+# Scope: a state. The pop-support modifier (modifier:state_pop_support_<type>_mult) of the movement type
+# numbered by global_var:te_pa_sc_cmm_n, one the firms' money can move: the law_camp_mv_modifier
+# self-check's reading (te_pa_debug_effects.txt). 0 with none.
+te_pa_gen_mv_state_support = {
+	value = 0
+	if = { limit = { global_var:te_pa_sc_cmm_n ?= 1 } value = modifier:state_pop_support_movement_anarchist_mult }
+	else_if = { limit = { global_var:te_pa_sc_cmm_n ?= 3 } value = modifier:state_pop_support_movement_anti_slavery_mult }
+	else_if = { limit = { global_var:te_pa_sc_cmm_n ?= 4 } value = modifier:state_pop_support_movement_anti_war_mult }
+	else_if = { limit = { global_var:te_pa_sc_cmm_n ?= 5 } value = modifier:state_pop_support_movement_bonapartist_mult }
+	else_if = { limit = { global_var:te_pa_sc_cmm_n ?= 6 } value = modifier:state_pop_support_movement_carlist_mult }
+	else_if = { limit = { global_var:te_pa_sc_cmm_n ?= 7 } value = modifier:state_pop_support_movement_civil_rights_mult }
+	else_if = { limit = { global_var:te_pa_sc_cmm_n ?= 8 } value = modifier:state_pop_support_movement_communist_mult }
+	else_if = { limit = { global_var:te_pa_sc_cmm_n ?= 9 } value = modifier:state_pop_support_movement_corporatist_mult }
+	else_if = { limit = { global_var:te_pa_sc_cmm_n ?= 11 } value = modifier:state_pop_support_movement_cultural_majority_mult }
+	else_if = { limit = { global_var:te_pa_sc_cmm_n ?= 12 } value = modifier:state_pop_support_movement_cultural_minority_mult }
+	else_if = { limit = { global_var:te_pa_sc_cmm_n ?= 15 } value = modifier:state_pop_support_movement_fascist_mult }
+	else_if = { limit = { global_var:te_pa_sc_cmm_n ?= 16 } value = modifier:state_pop_support_movement_feminist_mult }
+	else_if = { limit = { global_var:te_pa_sc_cmm_n ?= 17 } value = modifier:state_pop_support_movement_german_national_mult }
+	else_if = { limit = { global_var:te_pa_sc_cmm_n ?= 19 } value = modifier:state_pop_support_movement_india_pan_national_mult }
+	else_if = { limit = { global_var:te_pa_sc_cmm_n ?= 20 } value = modifier:state_pop_support_movement_italian_national_mult }
+	else_if = { limit = { global_var:te_pa_sc_cmm_n ?= 21 } value = modifier:state_pop_support_movement_labor_mult }
+	else_if = { limit = { global_var:te_pa_sc_cmm_n ?= 22 } value = modifier:state_pop_support_movement_land_reform_mult }
+	else_if = { limit = { global_var:te_pa_sc_cmm_n ?= 23 } value = modifier:state_pop_support_movement_legitimist_mult }
+	else_if = { limit = { global_var:te_pa_sc_cmm_n ?= 24 } value = modifier:state_pop_support_movement_liberal_mult }
+	else_if = { limit = { global_var:te_pa_sc_cmm_n ?= 26 } value = modifier:state_pop_support_movement_miguelist_mult }
+	else_if = { limit = { global_var:te_pa_sc_cmm_n ?= 28 } value = modifier:state_pop_support_movement_modernizer_mult }
+	else_if = { limit = { global_var:te_pa_sc_cmm_n ?= 30 } value = modifier:state_pop_support_movement_nihilist_mult }
+	else_if = { limit = { global_var:te_pa_sc_cmm_n ?= 31 } value = modifier:state_pop_support_movement_orleanist_mult }
+	else_if = { limit = { global_var:te_pa_sc_cmm_n ?= 32 } value = modifier:state_pop_support_movement_positivist_mult }
+	else_if = { limit = { global_var:te_pa_sc_cmm_n ?= 33 } value = modifier:state_pop_support_movement_pro_slavery_mult }
+	else_if = { limit = { global_var:te_pa_sc_cmm_n ?= 34 } value = modifier:state_pop_support_movement_radical_mult }
+	else_if = { limit = { global_var:te_pa_sc_cmm_n ?= 35 } value = modifier:state_pop_support_movement_reactionary_mult }
+	else_if = { limit = { global_var:te_pa_sc_cmm_n ?= 36 } value = modifier:state_pop_support_movement_religious_majority_mult }
+	else_if = { limit = { global_var:te_pa_sc_cmm_n ?= 37 } value = modifier:state_pop_support_movement_religious_minority_mult }
+	else_if = { limit = { global_var:te_pa_sc_cmm_n ?= 38 } value = modifier:state_pop_support_movement_royalist_absolutist_mult }
+	else_if = { limit = { global_var:te_pa_sc_cmm_n ?= 39 } value = modifier:state_pop_support_movement_royalist_constitutional_mult }
+	else_if = { limit = { global_var:te_pa_sc_cmm_n ?= 40 } value = modifier:state_pop_support_movement_slave_revolt_mult }
+	else_if = { limit = { global_var:te_pa_sc_cmm_n ?= 41 } value = modifier:state_pop_support_movement_socialist_mult }
+	else_if = { limit = { global_var:te_pa_sc_cmm_n ?= 43 } value = modifier:state_pop_support_movement_transhumanist_mult }
+	else_if = { limit = { global_var:te_pa_sc_cmm_n ?= 44 } value = modifier:state_pop_support_movement_utilitarian_mult }
+	else_if = { limit = { global_var:te_pa_sc_cmm_n ?= 45 } value = modifier:state_pop_support_movement_yugoslav_national_mult }
+}

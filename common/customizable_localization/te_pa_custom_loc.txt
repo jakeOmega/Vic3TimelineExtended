@@ -264,6 +264,14 @@ te_pa_ledger_line = {
 		trigger = { var:te_pa_l_verb ?= 182 }
 		localization_key = te_pa_ledger_verb_182
 	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 183 }
+		localization_key = te_pa_ledger_verb_183
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 184 }
+		localization_key = te_pa_ledger_verb_184
+	}
 	# Task 6's workforce (te_pa_workforce_effects.txt lists 60-74)
 	text = {
 		trigger = { var:te_pa_l_verb ?= 60 }

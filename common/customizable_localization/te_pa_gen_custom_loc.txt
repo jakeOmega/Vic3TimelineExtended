@@ -4978,11 +4978,11 @@ te_pa_row_camp_mv = {
 	}
 	text = {
 		trigger = { var:te_pa_r_camp_opp_mv ?= 38 }
-		localization_key = movement_royalist_absolutist
+		localization_key = te_pa_mvname_movement_royalist_absolutist
 	}
 	text = {
 		trigger = { var:te_pa_r_camp_opp_mv ?= 39 }
-		localization_key = movement_royalist_constitutional
+		localization_key = te_pa_mvname_movement_royalist_constitutional
 	}
 	text = {
 		trigger = { var:te_pa_r_camp_opp_mv ?= 40 }
@@ -5167,11 +5167,11 @@ te_pa_ledger_mv = {
 	}
 	text = {
 		trigger = { var:te_pa_l_mv ?= 38 }
-		localization_key = movement_royalist_absolutist
+		localization_key = te_pa_mvname_movement_royalist_absolutist
 	}
 	text = {
 		trigger = { var:te_pa_l_mv ?= 39 }
-		localization_key = movement_royalist_constitutional
+		localization_key = te_pa_mvname_movement_royalist_constitutional
 	}
 	text = {
 		trigger = { var:te_pa_l_mv ?= 40 }
@@ -5356,11 +5356,11 @@ te_pa_pt_mv_name = {
 	}
 	text = {
 		trigger = { var:te_pa_pt_opp_mv ?= 38 }
-		localization_key = movement_royalist_absolutist
+		localization_key = te_pa_mvname_movement_royalist_absolutist
 	}
 	text = {
 		trigger = { var:te_pa_pt_opp_mv ?= 39 }
-		localization_key = movement_royalist_constitutional
+		localization_key = te_pa_mvname_movement_royalist_constitutional
 	}
 	text = {
 		trigger = { var:te_pa_pt_opp_mv ?= 40 }
@@ -5545,11 +5545,11 @@ te_pa_pv_mv_name = {
 	}
 	text = {
 		trigger = { var:te_pa_pv_mv ?= 38 }
-		localization_key = movement_royalist_absolutist
+		localization_key = te_pa_mvname_movement_royalist_absolutist
 	}
 	text = {
 		trigger = { var:te_pa_pv_mv ?= 39 }
-		localization_key = movement_royalist_constitutional
+		localization_key = te_pa_mvname_movement_royalist_constitutional
 	}
 	text = {
 		trigger = { var:te_pa_pv_mv ?= 40 }

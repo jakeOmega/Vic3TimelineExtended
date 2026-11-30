@@ -430,7 +430,9 @@ class StructureTest(unittest.TestCase):
         # the customizable localizations the row's cells call (te_pa_row_goal_short, te_pa_reason_keyword)
         custom = os.path.join(REPO, "common", "customizable_localization", "te_pa_custom_loc.txt")
         values |= set(re.findall(r"(?m)^(te_pa_\w+) = \{", _read(custom)))
-        keys = {k for k in keys - values - {"te_pa_pol_view", "te_pa_ab_here", "te_pa_ab_out", "te_pa_ab_row"}
+        # (the third pass's laws track: the Politics section's movement rows, te_pa_mv_view)
+        keys = {k for k in keys - values - {"te_pa_pol_view", "te_pa_mv_view", "te_pa_ab_here", "te_pa_ab_out",
+                                            "te_pa_ab_row"}
                 if not k.startswith(("te_pa_pv_", "te_pa_ab_state", "te_pa_ab_firm", "te_pa_ab_home", "te_pa_ab_host",
                                      "te_pa_ab_prot", "te_pa_ab_str", "te_pa_ab_trouble", "te_pa_ab_kind",
                                      "te_pa_ab_rival", "te_pa_ab_force", "te_pa_ab_expel", "te_pa_ab_n",

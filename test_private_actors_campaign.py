@@ -385,5 +385,174 @@ class SurfacesTest(unittest.TestCase):
                 self.assertNotRegex(loc, rf'(?m)^ te_pa\.4\.{key}:0 ".*te_pa_ev_odds')
 
 
+GEN_MODIFIERS = "common/static_modifiers/te_pa_gen_modifiers.txt"
+
+
+class MovementMoneyTest(unittest.TestCase):
+    """L1's movement money: one signed generated modifier a movement type, built like the patronage family."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.fields = {m: f for m, f in re.findall(r"(?m)^te_pa_mvmoney_(movement_\w+) = \{\n\ticon = \S+\n\t(\w+) = ",
+                                                  text(GEN_MODIFIERS))}
+
+    def test_every_modifier_moves_its_own_movement_by_a_registered_type(self):
+        import json
+
+        self.assertGreater(len(self.fields), 30)
+        registered = set(json.loads((ROOT / "vanilla_parsed/common/modifier_types.json").read_text(encoding="utf-8")))
+        for path in sorted((ROOT / "common/modifier_type_definitions").glob("*.txt")):
+            registered |= set(re.findall(r"(?m)^(\w+) = \{", path.read_text(encoding="utf-8-sig")))
+        cap = cfg.NUMBERS["camp_mv_cap"]
+        for movement, field in self.fields.items():
+            with self.subTest(movement=movement):
+                self.assertEqual(field, f"state_pop_support_{movement}_mult")
+                self.assertIn(field, registered)
+        for body in re.findall(r"(?m)^te_pa_mvmoney_movement_\w+ = \{([^}]*)\}", text(GEN_MODIFIERS)):
+            self.assertEqual(float(re.search(r"_mult = ([-\d.]+)", body).group(1)), cap)
+        # the movement the money can move is exactly one with a modifier, and the dispatch names each
+        fundable = set(re.findall(r"is_political_movement_type = (movement_\w+)", block(GEN_TRIGGERS, "te_pa_gen_mv_fundable")))
+        self.assertEqual(fundable, set(self.fields))
+        for name in ("te_pa_gen_mvm_add", "te_pa_gen_cmv_add"):
+            self.assertEqual(set(re.findall(r"is_political_movement_type = (movement_\w+)", block(GEN_EFFECTS, name))),
+                             fundable)
+        for name in ("te_pa_gen_mvm_quarter", "te_pa_gen_mvm_remove_all"):
+            self.assertEqual(set(re.findall(r"remove_modifier = te_pa_mvmoney_(movement_\w+)", block(GEN_EFFECTS, name))),
+                             fundable)
+        loc = text("localization/english/te_pa_generated_l_english.yml")
+        for movement in fundable:
+            self.assertIn(f" te_pa_mvmoney_{movement}:0 \"$te_pa_mvmoney_word$: $", loc)
+        self.assertNotIn("'", re.search(r'(?m)^ te_pa_mvmoney_word:0 "(.*)"$',
+                                        text("localization/english/te_miscellaneous_l_english.yml")).group(1))
+        # vanilla's royalists are named by script ("[COUNTRY.GetCustom(...)] Movement"), which neither a modifier's
+        # tooltip nor a row's container resolves: they take a generated name, their short name and "Movement"
+        custom = text("common/customizable_localization/te_pa_gen_custom_loc.txt")
+        for movement in ("movement_royalist_absolutist", "movement_royalist_constitutional"):
+            with self.subTest(movement=movement):
+                self.assertIn(f"localization_key = te_pa_mvname_{movement}", custom)
+                self.assertNotIn(f"localization_key = {movement}\n", custom)
+                self.assertIn(f' te_pa_mvname_{movement}:0 "${movement}_short$ $te_pa_mv_word$"', loc)
+
+    def test_one_signed_total_and_one_refresh_site(self):
+        effects = "\n".join(text(p) for p in sorted((ROOT / "common").rglob("*.txt"))
+                            if p.suffix == ".txt" and "scripted_effects" in str(p) or "on_actions" in str(p))
+        self.assertEqual(len(re.findall(r"add_modifier = \{ name = te_pa_mvmoney_", effects)), len(self.fields))
+        quarter = block(GEN_EFFECTS, "te_pa_gen_mvm_quarter")
+        self.assertEqual(quarter.count("add_modifier = { name = te_pa_mvmoney_"), len(self.fields))
+        # its one caller, the country's quarter, beside patronage's
+        callers = [p.name for p in sorted((ROOT / "common").rglob("*.txt")) if re.search(
+            r"(?m)^\s*te_pa_gen_mvm_quarter = yes", p.read_text(encoding="utf-8-sig"))]
+        self.assertEqual(callers, ["te_pa_politics_effects.txt"])
+        politics_quarter = block(POLITICS_EFFECTS, "te_pa_politics_quarter")
+        self.assertLess(politics_quarter.index("te_pa_gen_patronage_quarter"), politics_quarter.index("te_pa_gen_mvm_quarter"))
+        # the total changes only in its three helpers, signed: decay toward 0, gone within the floor either way,
+        # the multiplier the total over its full figure, -1 to 1
+        writes = re.findall(r"change_variable = \{ name = te_pa_mvt_\$MV\$ (\w+) = (\S+) \}", text(CAMP_EFFECTS))
+        self.assertEqual(sorted(writes), sorted([("add", "te_pa_v_cm_stage"), ("subtract", "te_pa_v_cm_stage"),
+                                                 ("multiply", "te_pa_camp_mv_keep")]))
+        q = block(CAMP_EFFECTS, "te_pa_mvm_quarter_one")
+        self.assertIn("var:te_pa_mvt_$MV$ < te_pa_camp_mv_floor", q)
+        self.assertIn("var:te_pa_mvt_$MV$ > te_pa_camp_mv_floor_neg", q)
+        self.assertIn("change_variable = { name = te_pa_mvx_$MV$ divide = te_pa_camp_mv_full_units }", q)
+        self.assertIn("clamp_variable = { name = te_pa_mvx_$MV$ max = 1 min = -1 }", q)
+        values = text(CAMP_VALUES)
+        for name, number in (("te_pa_camp_mv_full_units", "10"), ("te_pa_camp_mv_keep", "0.8"),
+                             ("te_pa_camp_mv_floor", "0.05")):
+            self.assertRegex(values, rf"(?m)^{name} = {re.escape(number)}$")
+        # signed by the side: the stage is the units times the sign
+        spend = block(CAMP_EFFECTS, "te_pa_camp_mv_spend")
+        self.assertIn("change_variable = { name = te_pa_cm_stage multiply = scope:te_pa_stake_firm.var:te_pa_cm_mv_sign }",
+                      spend)
+
+    def test_the_order_of_spends(self):
+        pick = block(POLITICS_EFFECTS, "te_pa_cm_pick")
+        self.assertIn("clear_saved_scope = te_pa_cm_mv", pick[:pick.index("if = {")])
+        momentum = pick.index("te_pa_cm_momentum_form = yes")
+        movement = pick.index("te_pa_camp_mv_pick = yes")
+        patronage = pick.index("ordered_interest_group")
+        self.assertLess(momentum, movement)
+        self.assertLess(movement, patronage)
+        self.assertRegex(pick, r"var:te_pa_cm_camp \?= 1\s*NOT = \{ exists = scope:te_pa_cm_party \}\s*"
+                               r"NOT = \{ exists = scope:te_pa_cm_ig \}\s*\}\s*te_pa_camp_mv_pick = yes")
+        self.assertIn("NOT = { exists = scope:te_pa_cm_mv }", pick[movement:patronage])
+        # only a campaign for a law's spend is staged so
+        self.assertEqual(re.findall(r"name = te_pa_cm_camp value", "\n".join(
+            p.read_text(encoding="utf-8-sig") for p in sorted((ROOT / "common").rglob("*.txt")))), ["name = te_pa_cm_camp value"])
+        law = block(CAMP_EFFECTS, "te_pa_do_law_campaign")
+        self.assertLess(law.index("name = te_pa_cm_camp value = 1"), law.index("te_pa_campaign_spend"))
+        self.assertLess(law.index("te_pa_campaign_spend"), law.index("remove_variable = te_pa_cm_camp"))
+        # the movement for the law first, then the one against it; a press alternates where both are found
+        mv = block(CAMP_EFFECTS, "te_pa_camp_mv_pick")
+        self.assertIn("te_pa_gen_want_mv_for = { TEST = te_pa_mv_money_counts SAVE = te_pa_cm_mv_for }", mv)
+        self.assertIn("te_pa_gen_want_mv_against = { TEST = te_pa_mv_money_counts SAVE = te_pa_cm_mv_against }", mv)
+        self.assertIn("te_pa_v_press > 0", mv)
+        self.assertLess(mv.index("else_if = {\n\t\tlimit = { exists = scope:te_pa_cm_mv_for }"),
+                        mv.index("else_if = {\n\t\tlimit = { exists = scope:te_pa_cm_mv_against }"))
+        counts = block(CAMP_TRIGGERS, "te_pa_mv_money_counts")
+        self.assertIn("te_pa_mv_counts = yes", counts)
+        self.assertIn("te_pa_gen_mv_fundable = yes", counts)
+        # the spend site: momentum, then a movement, then patronage, each only once the money is spent
+        site = block(POLITICS_EFFECTS, "te_pa_campaign_spend")
+        self.assertLess(site.index("var:te_pa_spent ?= 1"), site.index("te_pa_camp_mv_spend = yes"))
+        self.assertLess(site.index("exists = scope:te_pa_cm_party"), site.index("exists = scope:te_pa_cm_mv"))
+        self.assertLess(site.index("exists = scope:te_pa_cm_mv"), site.index("exists = scope:te_pa_cm_ig"))
+
+    def test_secrecy(self):
+        spend = block(CAMP_EFFECTS, "te_pa_camp_mv_spend")
+        self.assertRegex(spend, r"limit = \{ var:te_pa_cm_hidden > 0 \}\s*te_pa_gen_cmv_add = yes")
+        self.assertIn("te_pa_cm_mv_secret_units", block(CAMP_EFFECTS, "te_pa_cmv_add_one"))
+        self.assertIn("multiply = te_pa_v_cm_mv_sign", block(CAMP_VALUES, "te_pa_cm_mv_secret_units"))
+        lines = block(CAMP_EFFECTS, "te_pa_camp_mv_lines")
+        self.assertIn("KNOWN = 0 SIZE = te_pa_cm_hidden", lines)
+        self.assertIn("KNOWN = 1 SIZE = te_pa_cm_open", lines)
+        expose = block(POLITICS_EFFECTS, "te_pa_expose_cm")
+        self.assertLess(expose.index("te_pa_gen_cms_take = yes"), expose.index("te_pa_gen_cmv_take = yes"))
+        take = block(CAMP_EFFECTS, "te_pa_cmv_take_one")
+        self.assertIn("te_pa_mvm_take_one = { MV = $MV$ }", take)
+        self.assertIn("remove_variable = te_pa_cmv_$MV$", take)
+        firm_quarter = block(POLITICS_EFFECTS, "te_pa_politics_firm_quarter")
+        self.assertIn("te_pa_gen_cmv_quarter = yes", firm_quarter)
+        self.assertIn("te_pa_gen_cmv_clear = yes", firm_quarter)
+        self.assertIn("te_pa_gen_cmv_clear = yes", block(CAMP_EFFECTS, "te_pa_camp_clear"))
+
+    def test_the_ledger_lines(self):
+        import gen_ai_probe
+
+        spend = block(CAMP_EFFECTS, "te_pa_camp_mv_spend")
+        self.assertRegex(spend, r"var:te_pa_cm_mv_sign \?= 1 \}\s*te_pa_camp_mv_lines = \{ VERB = 183 \}")
+        self.assertIn("te_pa_camp_mv_lines = { VERB = 184 }", spend)
+        finder = block(CAMP_EFFECTS, "te_pa_camp_ledger_replacing")
+        for line in ("var:te_pa_l_verb ?= $VERB$", "var:te_pa_l_known ?= $KNOWN$", "var:te_pa_l_actor ?= scope:te_pa_l_actor",
+                     "var:te_pa_l_mv >= scope:te_pa_cm_mvn", "var:te_pa_l_mv <= scope:te_pa_cm_mvn"):
+            self.assertIn(line, finder)
+        self.assertIn("te_pa_ledger_add = { VERB = $VERB$ KNOWN = $KNOWN$ }", finder)
+        custom = text(CUSTOM_LOC)
+        for verb in (183, 184):
+            self.assertIn(f"localization_key = te_pa_ledger_verb_{verb}", custom)
+            self.assertIn(verb, gen_ai_probe.PA_LEDGER)
+        loc = text("localization/english/te_miscellaneous_l_english.yml")
+        for verb in (183, 184):
+            self.assertIn("te_pa_ledger_mv", re.search(rf'(?m)^ te_pa_ledger_verb_{verb}:0 "(.*)"$', loc).group(1))
+
+    def test_the_rule_off_and_the_rows(self):
+        teardown = block(POLITICS_EFFECTS, "te_pa_politics_teardown")
+        self.assertIn("te_pa_camp_teardown = yes", teardown)
+        down = block(CAMP_EFFECTS, "te_pa_camp_teardown")
+        self.assertIn("te_pa_gen_mvm_remove_all = yes", down)
+        self.assertIn("te_pa_mv_view_clear = yes", down)
+        # the totals stay, so the next quarter after the rule comes back re-applies them, as patronage's
+        self.assertNotIn("te_pa_mvt_", down)
+        refresh = block(POLITICS_EFFECTS, "te_pa_pol_refresh")
+        self.assertLess(refresh.index("te_pa_gen_pol_view_rebuild = yes"), refresh.index("te_pa_mv_view_refresh = yes"))
+        gui = text("gui/te_pa_widgets.gui")
+        self.assertIn("datamodel = \"[Country.MakeScope.GetList('te_pa_mv_view')]\"", gui)
+        self.assertIn("IsDataModelEmpty( Country.MakeScope.GetList('te_pa_mv_view') )", gui)
+        # the Nation tab's entry: All Modifiers alone, as the laboratories' (36 types, past a section's MAX_GROUP)
+        sys.path.insert(0, str(ROOT / "scripts" / "generators"))
+        import gen_nation_tab
+
+        self.assertIn("te_pa_mvmoney_*", gen_nation_tab.KEEP_IN_LIST)
+
+
 if __name__ == "__main__":
     unittest.main()

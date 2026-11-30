@@ -477,6 +477,8 @@ PA_LEDGER = {
     180: ("routine", "begins to campaign for a law"),
     181: ("routine", "ends its campaign for a law"),
     182: ("outcome", "sees the law it campaigned for in force"),
+    183: ("routine", "gives campaign money to a movement"),
+    184: ("routine", "spends campaign money against a movement"),
     # Task 6, the workforce (te_pa_workforce_effects.txt)
     60: ("routine", "pays for its workers' welfare"),
     61: ("routine", "hires men to break a strike"),

@@ -29,6 +29,13 @@ te_pa_mv_counts = {
 	political_movement_support >= te_pa_camp_mv_min
 }
 
+# A campaign's money can go to it or against it (L1): it counts, and its type has a pop-support modifier the money can
+# move (te_pa_gen_mv_fundable); a firm whose only movement has none gives patronage instead.
+te_pa_mv_money_counts = {
+	te_pa_mv_counts = yes
+	te_pa_gen_mv_fundable = yes
+}
+
 # ---------------------------------------------------------------------------
 # The law a firm would petition for (te_pa_camp_turn's te_pa_want_pick)
 # ---------------------------------------------------------------------------

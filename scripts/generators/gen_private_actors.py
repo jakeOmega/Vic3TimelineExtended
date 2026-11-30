@@ -233,6 +233,10 @@ LAW_UNKNOWN_KEY = "te_pa_law_unknown"
 IG_UNKNOWN_KEY = "te_pa_ig_unknown"
 TECH_UNKNOWN_KEY = "te_pa_tech_unknown"
 MOVEMENT_UNKNOWN_KEY = "te_pa_mv_unknown"
+# A movement type whose own name reads script (vanilla's royalists, "[COUNTRY.GetCustom(...)] Movement", which no
+# container or modifier tooltip can resolve) is named by a generated key of its own, its short name and "Movement"
+# (movement_name_key; organize_loc files them by this prefix).
+MOVEMENT_NAME_PREFIX = "te_pa_mvname_"
 STANCE_MIN, STANCE_MAX = -2, 2
 
 _INPUT_RE = re.compile(r"goods_input_(\w+)_add")
@@ -946,6 +950,10 @@ def build_plan(mod_state, root: Path = ROOT) -> Plan:
     for ig in igs:
         if not ig.startswith("ig_"):
             raise ValueError(f"{ig}: organize_loc files the patronage modifiers' names by {PATRONAGE_PREFIX}ig_")
+    for movement in data.political_movements or {}:
+        if not movement.startswith("movement_"):
+            raise ValueError(f"{movement}: organize_loc files the movement money's names by "
+                             f"{MOVEMENT_MONEY_PREFIX}movement_")
     techs = sorted({t for s in sectors for t in s.techs})
     research = research_catalog(data)
     known = {t.key for t in research}
@@ -2160,6 +2168,15 @@ def render_campaign_values(plan: Plan) -> str:
         keyword = "if" if n == 1 else "else_if"
         index.append(f"\t{keyword} = {{ limit = {{ is_political_movement_type = {movement} }} value = {n} }}")
     parts.append(_block(index + ["}"]))
+    support = ["# Scope: a state. The pop-support modifier (modifier:state_pop_support_<type>_mult) of the movement type",
+               "# numbered by global_var:te_pa_sc_cmm_n, one the firms' money can move: the law_camp_mv_modifier",
+               "# self-check's reading (te_pa_debug_effects.txt). 0 with none.",
+               "te_pa_gen_mv_state_support = {", "\tvalue = 0"]
+    for n, movement in enumerate(plan.fundable_movements()):
+        keyword = "if" if n == 0 else "else_if"
+        support.append(f"\t{keyword} = {{ limit = {{ global_var:te_pa_sc_cmm_n ?= {plan.movement_index(movement)} }}"
+                       f" value = modifier:{MOVEMENT_SUPPORT.format(movement)} }}")
+    parts.append(_block(support + ["}"]))
     return "\n".join(parts)
 
 
@@ -2351,6 +2368,15 @@ PATRONAGE_MODIFIERS_PREAMBLE = """\
 """
 
 
+MOVEMENT_MONEY_MODIFIERS_PREAMBLE = """\
+# The campaign for a law (the third pass's laws track, L1): the firms' money behind a political movement or against it,
+# one country modifier a movement type whose pop-support modifier is registered (Plan.fundable_movements). It moves
+# the movement's pull on pops in every state of the country by at most camp_mv_cap, applied with the country's signed
+# total for the movement over its full figure, -1 to 1 (te_pa_gen_mvm_quarter, from the quarter only): money for it
+# and money against it cancel. A total decays once the money stops (te_pa_campaign_effects.txt).
+"""
+
+
 def _modifier_value(number: float) -> str:
     return _fmt(number)
 
@@ -2415,6 +2441,14 @@ def render_static_modifiers(plan: Plan) -> str:
             f"{PATRONAGE_PREFIX}{ig} = {{",
             f"\ticon = {PATRONAGE_ICON}",
             f"\tinterest_group_{ig}_pol_str_mult = {_modifier_value(cfg.NUMBERS['patronage_cap'])}",
+            "}",
+        ]))
+    parts.append(MOVEMENT_MONEY_MODIFIERS_PREAMBLE)
+    for m in plan.fundable_movements():
+        parts.append(_block([
+            f"{MOVEMENT_MONEY_PREFIX}{m} = {{",
+            f"\ticon = {MOVEMENT_MONEY_ICON}",
+            f"\t{MOVEMENT_SUPPORT.format(m)} = {_modifier_value(cfg.NUMBERS['camp_mv_cap'])}",
             "}",
         ]))
     return "\n".join(parts)
@@ -2515,12 +2549,17 @@ def loc_entries(plan: Plan) -> dict[str, str]:
     for ig in plan.igs:
         entries[f"{PATRONAGE_PREFIX}{ig}"] = _name(plan, f"$te_pa_patronage_word$: {_splice(plan, ig)}", False)
         entries[f"{PATRONAGE_PREFIX}{ig}_desc"] = '0 "$te_pa_patronage_desc$"'
+    for m in plan.fundable_movements():
+        entries[f"{MOVEMENT_MONEY_PREFIX}{m}"] = _name(
+            plan, f"$te_pa_mvmoney_word$: {_splice(plan, movement_name_key(plan, m))}", False)
+        entries[f"{MOVEMENT_MONEY_PREFIX}{m}_desc"] = '0 "$te_pa_mvmoney_desc$"'
     for name in plan.missing_pol_str_types():
         if _named_elsewhere(plan, name):
             continue
         group = _splice(plan, name.removeprefix("interest_group_").removesuffix("_pol_str_mult"))
         entries[name] = _name(plan, f"{group} [concept_political_strength]", True)
         entries[f"{name}_desc"] = f'0 "The political strength of the {group}"'
+    entries.update(movement_name_entries(plan))
     # The Concessions track's C7: the draw's groups by name (te_pa_cn_draw_groups).
     for key, names in draw_groups_names(plan).items():
         entries[key] = f'0 "{names}"'
@@ -2611,6 +2650,77 @@ def render_politics_effects(plan: Plan) -> str:
             with_n=True),
     ]
     return "\n".join(parts)
+
+
+MOVEMENT_MONEY_PREAMBLE = """\
+# The campaign for a law's movement money (the third pass's laws track, L1; te_pa_campaign_effects.txt calls these).
+# One line or branch a movement type the money can move (Plan.fundable_movements; numbered as every movement is, by
+# key from 1, te_pa_gen_mv_n): the country's signed total for each (te_pa_mvt_<type>, units: money for it above 0,
+# against it below), its modifier's multiplier (te_pa_mvx_<type>, -1 to 1); on a firm, the signed units its secret
+# money bought each (te_pa_cmv_<type>), taken back on exposure. The per-type work is the hand-written helpers'
+# (te_pa_<x>_one = { MV N }); these only name every type.
+"""
+
+
+def render_movement_money_effects(plan: Plan) -> str:
+    fundable = plan.fundable_movements()
+
+    def per_type(name: str, helper: str, comment: list[str], with_n: bool = False) -> str:
+        lines = comment + [f"{name} = {{"]
+        lines += [f"\t{helper} = {{ MV = {m}" + (f" N = {plan.movement_index(m)}" if with_n else "") + " }"
+                  for m in fundable]
+        return _block(lines + ["}"])
+
+    def by_type(name: str, helper: str, comment: list[str]) -> str:
+        lines = comment + [f"{name} = {{"]
+        for n, m in enumerate(fundable):
+            keyword = "if" if n == 0 else "else_if"
+            lines += [f"\t{keyword} = {{", f"\t\tlimit = {{ scope:te_pa_cm_mv ?= {{ is_political_movement_type = {m} }} }}",
+                      f"\t\t{helper} = {{ MV = {m} }}", "\t}"]
+        return _block(lines + ["}"])
+
+    quarter = [
+        "# Scope: a country, its quarter (te_pa_politics_quarter, the movement money's one refresh site, with the country",
+        "# as ROOT, which a multiplier resolves against). Each type's total decays and its multiplier is written",
+        "# (te_pa_mvm_quarter_one), then its modifier is replaced, at that multiplier while the total holds (the",
+        "# law_camp_mv_modifier self-check armed between the two, te_pa_debug_effects.txt).",
+        "te_pa_gen_mvm_quarter = {",
+    ]
+    remove_all = ["# Scope: a country. Every type's movement money modifier off: the teardown (the rule switched off).",
+                  "te_pa_gen_mvm_remove_all = {"]
+    for m in fundable:
+        name, mult = f"{MOVEMENT_MONEY_PREFIX}{m}", f"te_pa_mvx_{m}"
+        quarter += [
+            f"\tte_pa_mvm_quarter_one = {{ MV = {m} }}",
+            f"\tremove_modifier = {name}",
+            f"\tte_pa_debug_camp_mv_arm = {{ MV = {m} N = {plan.movement_index(m)} }}",
+            "\tif = {",
+            f"\t\tlimit = {{ has_variable = {mult} }}",
+            f"\t\tadd_modifier = {{ name = {name} multiplier = var:{mult} }}",
+            "\t}",
+        ]
+        remove_all.append(f"\tremove_modifier = {name}")
+    return "\n".join([
+        _block(quarter + ["}"]),
+        _block(remove_all + ["}"]),
+        by_type("te_pa_gen_mvm_add", "te_pa_mvm_add_one", [
+            "# Scope: a country, scope:te_pa_cm_mv the movement a firm's campaign money went to or against: the money",
+            "# (staged te_pa_cm_stage, units, signed) onto its total."]),
+        by_type("te_pa_gen_cmv_add", "te_pa_cmv_add_one", [
+            "# Scope: a company, scope:te_pa_cm_mv the movement its secret money went to or against: what the spend's",
+            "# secret part bought, signed, onto the firm's record for that type (te_pa_cmv_<type>), so an exposure takes",
+            "# it back."]),
+        per_type("te_pa_gen_cmv_take", "te_pa_cmv_take_one", [
+            "# Scope: a company whose secret campaign money was exposed (scope:te_pa_home its country): what it bought",
+            "# for or against each movement off that movement's total."]),
+        per_type("te_pa_gen_cmv_quarter", "te_pa_cmv_quarter_one", [
+            "# Scope: a company, the quarter: what its secret money bought each movement fades with the total."]),
+        per_type("te_pa_gen_cmv_clear", "te_pa_cmv_clear_one", [
+            "# Scope: a company: its records of secret movement money go (the money faded below the floor, the clear)."]),
+        per_type("te_pa_gen_mv_view_rebuild", "te_pa_mv_view_one", [
+            "# Scope: a country (scope:te_pa_pv_home): the Politics section's movement rows, one a type with money on it."],
+            with_n=True),
+    ])
 
 
 def render_politics_values(plan: Plan) -> str:
@@ -3190,6 +3300,7 @@ def render_effects(plan: Plan) -> str:
         TOWN_PREAMBLE + render_town_effects(plan),
         LABOR_PICK_PREAMBLE + render_labor_law_pick(plan),
         CAMPAIGN_PREAMBLE + render_campaign_effects(plan),
+        MOVEMENT_MONEY_PREAMBLE + render_movement_money_effects(plan),
         EXPAND_PREAMBLE + render_expand(plan),
         CHARTER_PREAMBLE + render_charter(plan),
         POLITICS_PREAMBLE + render_politics_effects(plan),
@@ -3454,9 +3565,28 @@ def render_values(plan: Plan) -> str:
     return "\n".join(parts)
 
 
+def movement_name_key(plan: Plan, movement: str) -> str:
+    """The loc key that names a movement type: its own, or MOVEMENT_NAME_PREFIX's where its own reads script."""
+    text = plan.loc(movement) if plan.loc else None
+    return f"{MOVEMENT_NAME_PREFIX}{movement}" if text and "[" in text else movement
+
+
+def movement_name_entries(plan: Plan) -> dict[str, str]:
+    """The generated names of the movement types whose own name reads script: the short name and "Movement"."""
+    out = {}
+    for m in plan.movements:
+        key = movement_name_key(plan, m)
+        if key != m:
+            short = plan.loc(f"{m}_short") if plan.loc else None
+            out[key] = (f'0 "${m}_short$ $te_pa_mv_word$"' if short and "[" not in short
+                        else f'0 "${MOVEMENT_UNKNOWN_KEY}$"')
+    return out
+
+
 def render_custom_loc(plan: Plan) -> str:
     names = {"good": plan.goods, "law": [law.key for law in plan.laws], "ig": list(plan.igs),
-             "tech": [tech.key for tech in plan.research], "movement": list(plan.movements)}
+             "tech": [tech.key for tech in plan.research],
+             "movement": [movement_name_key(plan, m) for m in plan.movements]}
     unknown = {"good": GOOD_UNKNOWN_KEY, "law": LAW_UNKNOWN_KEY, "ig": IG_UNKNOWN_KEY, "tech": TECH_UNKNOWN_KEY,
                "movement": MOVEMENT_UNKNOWN_KEY}
     parts = [

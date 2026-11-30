@@ -1144,7 +1144,9 @@ class AuditsTest(unittest.TestCase):
               # The third pass's laws track: the drop helper the law picks call, and the movement test the labor
               # pick reads (te_pa_mv_lp_blocks)
               "common/scripted_effects/te_pa_trust_effects.txt",
-              "common/scripted_triggers/te_pa_campaign_triggers.txt")
+              "common/scripted_triggers/te_pa_campaign_triggers.txt",
+              # and the movement money's per-type helpers the generated dispatch calls (te_pa_<x>_one = { MV })
+              "common/scripted_effects/te_pa_campaign_effects.txt")
 
     @classmethod
     def setUpClass(cls):

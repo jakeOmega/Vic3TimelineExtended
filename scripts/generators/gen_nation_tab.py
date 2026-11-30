@@ -230,6 +230,10 @@ KEEP_IN_LIST = {
                   "while its concession stands, a broken pledge for five years, a reversal for two, a play's reduced "
                   "infamy for two), each standing for a firm's concession the ledger names; the Private Actors tab's "
                   "detail and ledger show the cause, and All Modifiers the modifier",
+    "te_pa_mvmoney_*": "Private Actors' movement money: the firms' campaign money for or against a political movement, "
+                       "one modifier a movement type (36, past a section's MAX_GROUP), each carrying its movement's pop "
+                       "attraction, which no section's rows place; the Private Actors tab's Politics section shows "
+                       "each movement's money, and All Modifiers the modifier",
     "te_pa_suit_pressure": "Private Actors: the authority the government spends pressing the courts in its running "
                            "cartel suits, one modifier for all of them that the system's own refresh adds and removes "
                            "as levels change and cases end; the cartel's card on each firm's page shows the case's "

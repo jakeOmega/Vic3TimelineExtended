@@ -50906,6 +50906,771 @@ te_pa_gen_pt_mv_against = {
 	else_if = { limit = { var:te_pa_pt_law ?= 56 } ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_mercantilism value < neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } }
 }
 
+# The campaign for a law's movement money (the third pass's laws track, L1; te_pa_campaign_effects.txt calls these).
+# One line or branch a movement type the money can move (Plan.fundable_movements; numbered as every movement is, by
+# key from 1, te_pa_gen_mv_n): the country's signed total for each (te_pa_mvt_<type>, units: money for it above 0,
+# against it below), its modifier's multiplier (te_pa_mvx_<type>, -1 to 1); on a firm, the signed units its secret
+# money bought each (te_pa_cmv_<type>), taken back on exposure. The per-type work is the hand-written helpers'
+# (te_pa_<x>_one = { MV N }); these only name every type.
+# Scope: a country, its quarter (te_pa_politics_quarter, the movement money's one refresh site, with the country
+# as ROOT, which a multiplier resolves against). Each type's total decays and its multiplier is written
+# (te_pa_mvm_quarter_one), then its modifier is replaced, at that multiplier while the total holds (the
+# law_camp_mv_modifier self-check armed between the two, te_pa_debug_effects.txt).
+te_pa_gen_mvm_quarter = {
+	te_pa_mvm_quarter_one = { MV = movement_anarchist }
+	remove_modifier = te_pa_mvmoney_movement_anarchist
+	te_pa_debug_camp_mv_arm = { MV = movement_anarchist N = 1 }
+	if = {
+		limit = { has_variable = te_pa_mvx_movement_anarchist }
+		add_modifier = { name = te_pa_mvmoney_movement_anarchist multiplier = var:te_pa_mvx_movement_anarchist }
+	}
+	te_pa_mvm_quarter_one = { MV = movement_anti_slavery }
+	remove_modifier = te_pa_mvmoney_movement_anti_slavery
+	te_pa_debug_camp_mv_arm = { MV = movement_anti_slavery N = 3 }
+	if = {
+		limit = { has_variable = te_pa_mvx_movement_anti_slavery }
+		add_modifier = { name = te_pa_mvmoney_movement_anti_slavery multiplier = var:te_pa_mvx_movement_anti_slavery }
+	}
+	te_pa_mvm_quarter_one = { MV = movement_anti_war }
+	remove_modifier = te_pa_mvmoney_movement_anti_war
+	te_pa_debug_camp_mv_arm = { MV = movement_anti_war N = 4 }
+	if = {
+		limit = { has_variable = te_pa_mvx_movement_anti_war }
+		add_modifier = { name = te_pa_mvmoney_movement_anti_war multiplier = var:te_pa_mvx_movement_anti_war }
+	}
+	te_pa_mvm_quarter_one = { MV = movement_bonapartist }
+	remove_modifier = te_pa_mvmoney_movement_bonapartist
+	te_pa_debug_camp_mv_arm = { MV = movement_bonapartist N = 5 }
+	if = {
+		limit = { has_variable = te_pa_mvx_movement_bonapartist }
+		add_modifier = { name = te_pa_mvmoney_movement_bonapartist multiplier = var:te_pa_mvx_movement_bonapartist }
+	}
+	te_pa_mvm_quarter_one = { MV = movement_carlist }
+	remove_modifier = te_pa_mvmoney_movement_carlist
+	te_pa_debug_camp_mv_arm = { MV = movement_carlist N = 6 }
+	if = {
+		limit = { has_variable = te_pa_mvx_movement_carlist }
+		add_modifier = { name = te_pa_mvmoney_movement_carlist multiplier = var:te_pa_mvx_movement_carlist }
+	}
+	te_pa_mvm_quarter_one = { MV = movement_civil_rights }
+	remove_modifier = te_pa_mvmoney_movement_civil_rights
+	te_pa_debug_camp_mv_arm = { MV = movement_civil_rights N = 7 }
+	if = {
+		limit = { has_variable = te_pa_mvx_movement_civil_rights }
+		add_modifier = { name = te_pa_mvmoney_movement_civil_rights multiplier = var:te_pa_mvx_movement_civil_rights }
+	}
+	te_pa_mvm_quarter_one = { MV = movement_communist }
+	remove_modifier = te_pa_mvmoney_movement_communist
+	te_pa_debug_camp_mv_arm = { MV = movement_communist N = 8 }
+	if = {
+		limit = { has_variable = te_pa_mvx_movement_communist }
+		add_modifier = { name = te_pa_mvmoney_movement_communist multiplier = var:te_pa_mvx_movement_communist }
+	}
+	te_pa_mvm_quarter_one = { MV = movement_corporatist }
+	remove_modifier = te_pa_mvmoney_movement_corporatist
+	te_pa_debug_camp_mv_arm = { MV = movement_corporatist N = 9 }
+	if = {
+		limit = { has_variable = te_pa_mvx_movement_corporatist }
+		add_modifier = { name = te_pa_mvmoney_movement_corporatist multiplier = var:te_pa_mvx_movement_corporatist }
+	}
+	te_pa_mvm_quarter_one = { MV = movement_cultural_majority }
+	remove_modifier = te_pa_mvmoney_movement_cultural_majority
+	te_pa_debug_camp_mv_arm = { MV = movement_cultural_majority N = 11 }
+	if = {
+		limit = { has_variable = te_pa_mvx_movement_cultural_majority }
+		add_modifier = { name = te_pa_mvmoney_movement_cultural_majority multiplier = var:te_pa_mvx_movement_cultural_majority }
+	}
+	te_pa_mvm_quarter_one = { MV = movement_cultural_minority }
+	remove_modifier = te_pa_mvmoney_movement_cultural_minority
+	te_pa_debug_camp_mv_arm = { MV = movement_cultural_minority N = 12 }
+	if = {
+		limit = { has_variable = te_pa_mvx_movement_cultural_minority }
+		add_modifier = { name = te_pa_mvmoney_movement_cultural_minority multiplier = var:te_pa_mvx_movement_cultural_minority }
+	}
+	te_pa_mvm_quarter_one = { MV = movement_fascist }
+	remove_modifier = te_pa_mvmoney_movement_fascist
+	te_pa_debug_camp_mv_arm = { MV = movement_fascist N = 15 }
+	if = {
+		limit = { has_variable = te_pa_mvx_movement_fascist }
+		add_modifier = { name = te_pa_mvmoney_movement_fascist multiplier = var:te_pa_mvx_movement_fascist }
+	}
+	te_pa_mvm_quarter_one = { MV = movement_feminist }
+	remove_modifier = te_pa_mvmoney_movement_feminist
+	te_pa_debug_camp_mv_arm = { MV = movement_feminist N = 16 }
+	if = {
+		limit = { has_variable = te_pa_mvx_movement_feminist }
+		add_modifier = { name = te_pa_mvmoney_movement_feminist multiplier = var:te_pa_mvx_movement_feminist }
+	}
+	te_pa_mvm_quarter_one = { MV = movement_german_national }
+	remove_modifier = te_pa_mvmoney_movement_german_national
+	te_pa_debug_camp_mv_arm = { MV = movement_german_national N = 17 }
+	if = {
+		limit = { has_variable = te_pa_mvx_movement_german_national }
+		add_modifier = { name = te_pa_mvmoney_movement_german_national multiplier = var:te_pa_mvx_movement_german_national }
+	}
+	te_pa_mvm_quarter_one = { MV = movement_india_pan_national }
+	remove_modifier = te_pa_mvmoney_movement_india_pan_national
+	te_pa_debug_camp_mv_arm = { MV = movement_india_pan_national N = 19 }
+	if = {
+		limit = { has_variable = te_pa_mvx_movement_india_pan_national }
+		add_modifier = { name = te_pa_mvmoney_movement_india_pan_national multiplier = var:te_pa_mvx_movement_india_pan_national }
+	}
+	te_pa_mvm_quarter_one = { MV = movement_italian_national }
+	remove_modifier = te_pa_mvmoney_movement_italian_national
+	te_pa_debug_camp_mv_arm = { MV = movement_italian_national N = 20 }
+	if = {
+		limit = { has_variable = te_pa_mvx_movement_italian_national }
+		add_modifier = { name = te_pa_mvmoney_movement_italian_national multiplier = var:te_pa_mvx_movement_italian_national }
+	}
+	te_pa_mvm_quarter_one = { MV = movement_labor }
+	remove_modifier = te_pa_mvmoney_movement_labor
+	te_pa_debug_camp_mv_arm = { MV = movement_labor N = 21 }
+	if = {
+		limit = { has_variable = te_pa_mvx_movement_labor }
+		add_modifier = { name = te_pa_mvmoney_movement_labor multiplier = var:te_pa_mvx_movement_labor }
+	}
+	te_pa_mvm_quarter_one = { MV = movement_land_reform }
+	remove_modifier = te_pa_mvmoney_movement_land_reform
+	te_pa_debug_camp_mv_arm = { MV = movement_land_reform N = 22 }
+	if = {
+		limit = { has_variable = te_pa_mvx_movement_land_reform }
+		add_modifier = { name = te_pa_mvmoney_movement_land_reform multiplier = var:te_pa_mvx_movement_land_reform }
+	}
+	te_pa_mvm_quarter_one = { MV = movement_legitimist }
+	remove_modifier = te_pa_mvmoney_movement_legitimist
+	te_pa_debug_camp_mv_arm = { MV = movement_legitimist N = 23 }
+	if = {
+		limit = { has_variable = te_pa_mvx_movement_legitimist }
+		add_modifier = { name = te_pa_mvmoney_movement_legitimist multiplier = var:te_pa_mvx_movement_legitimist }
+	}
+	te_pa_mvm_quarter_one = { MV = movement_liberal }
+	remove_modifier = te_pa_mvmoney_movement_liberal
+	te_pa_debug_camp_mv_arm = { MV = movement_liberal N = 24 }
+	if = {
+		limit = { has_variable = te_pa_mvx_movement_liberal }
+		add_modifier = { name = te_pa_mvmoney_movement_liberal multiplier = var:te_pa_mvx_movement_liberal }
+	}
+	te_pa_mvm_quarter_one = { MV = movement_miguelist }
+	remove_modifier = te_pa_mvmoney_movement_miguelist
+	te_pa_debug_camp_mv_arm = { MV = movement_miguelist N = 26 }
+	if = {
+		limit = { has_variable = te_pa_mvx_movement_miguelist }
+		add_modifier = { name = te_pa_mvmoney_movement_miguelist multiplier = var:te_pa_mvx_movement_miguelist }
+	}
+	te_pa_mvm_quarter_one = { MV = movement_modernizer }
+	remove_modifier = te_pa_mvmoney_movement_modernizer
+	te_pa_debug_camp_mv_arm = { MV = movement_modernizer N = 28 }
+	if = {
+		limit = { has_variable = te_pa_mvx_movement_modernizer }
+		add_modifier = { name = te_pa_mvmoney_movement_modernizer multiplier = var:te_pa_mvx_movement_modernizer }
+	}
+	te_pa_mvm_quarter_one = { MV = movement_nihilist }
+	remove_modifier = te_pa_mvmoney_movement_nihilist
+	te_pa_debug_camp_mv_arm = { MV = movement_nihilist N = 30 }
+	if = {
+		limit = { has_variable = te_pa_mvx_movement_nihilist }
+		add_modifier = { name = te_pa_mvmoney_movement_nihilist multiplier = var:te_pa_mvx_movement_nihilist }
+	}
+	te_pa_mvm_quarter_one = { MV = movement_orleanist }
+	remove_modifier = te_pa_mvmoney_movement_orleanist
+	te_pa_debug_camp_mv_arm = { MV = movement_orleanist N = 31 }
+	if = {
+		limit = { has_variable = te_pa_mvx_movement_orleanist }
+		add_modifier = { name = te_pa_mvmoney_movement_orleanist multiplier = var:te_pa_mvx_movement_orleanist }
+	}
+	te_pa_mvm_quarter_one = { MV = movement_positivist }
+	remove_modifier = te_pa_mvmoney_movement_positivist
+	te_pa_debug_camp_mv_arm = { MV = movement_positivist N = 32 }
+	if = {
+		limit = { has_variable = te_pa_mvx_movement_positivist }
+		add_modifier = { name = te_pa_mvmoney_movement_positivist multiplier = var:te_pa_mvx_movement_positivist }
+	}
+	te_pa_mvm_quarter_one = { MV = movement_pro_slavery }
+	remove_modifier = te_pa_mvmoney_movement_pro_slavery
+	te_pa_debug_camp_mv_arm = { MV = movement_pro_slavery N = 33 }
+	if = {
+		limit = { has_variable = te_pa_mvx_movement_pro_slavery }
+		add_modifier = { name = te_pa_mvmoney_movement_pro_slavery multiplier = var:te_pa_mvx_movement_pro_slavery }
+	}
+	te_pa_mvm_quarter_one = { MV = movement_radical }
+	remove_modifier = te_pa_mvmoney_movement_radical
+	te_pa_debug_camp_mv_arm = { MV = movement_radical N = 34 }
+	if = {
+		limit = { has_variable = te_pa_mvx_movement_radical }
+		add_modifier = { name = te_pa_mvmoney_movement_radical multiplier = var:te_pa_mvx_movement_radical }
+	}
+	te_pa_mvm_quarter_one = { MV = movement_reactionary }
+	remove_modifier = te_pa_mvmoney_movement_reactionary
+	te_pa_debug_camp_mv_arm = { MV = movement_reactionary N = 35 }
+	if = {
+		limit = { has_variable = te_pa_mvx_movement_reactionary }
+		add_modifier = { name = te_pa_mvmoney_movement_reactionary multiplier = var:te_pa_mvx_movement_reactionary }
+	}
+	te_pa_mvm_quarter_one = { MV = movement_religious_majority }
+	remove_modifier = te_pa_mvmoney_movement_religious_majority
+	te_pa_debug_camp_mv_arm = { MV = movement_religious_majority N = 36 }
+	if = {
+		limit = { has_variable = te_pa_mvx_movement_religious_majority }
+		add_modifier = { name = te_pa_mvmoney_movement_religious_majority multiplier = var:te_pa_mvx_movement_religious_majority }
+	}
+	te_pa_mvm_quarter_one = { MV = movement_religious_minority }
+	remove_modifier = te_pa_mvmoney_movement_religious_minority
+	te_pa_debug_camp_mv_arm = { MV = movement_religious_minority N = 37 }
+	if = {
+		limit = { has_variable = te_pa_mvx_movement_religious_minority }
+		add_modifier = { name = te_pa_mvmoney_movement_religious_minority multiplier = var:te_pa_mvx_movement_religious_minority }
+	}
+	te_pa_mvm_quarter_one = { MV = movement_royalist_absolutist }
+	remove_modifier = te_pa_mvmoney_movement_royalist_absolutist
+	te_pa_debug_camp_mv_arm = { MV = movement_royalist_absolutist N = 38 }
+	if = {
+		limit = { has_variable = te_pa_mvx_movement_royalist_absolutist }
+		add_modifier = { name = te_pa_mvmoney_movement_royalist_absolutist multiplier = var:te_pa_mvx_movement_royalist_absolutist }
+	}
+	te_pa_mvm_quarter_one = { MV = movement_royalist_constitutional }
+	remove_modifier = te_pa_mvmoney_movement_royalist_constitutional
+	te_pa_debug_camp_mv_arm = { MV = movement_royalist_constitutional N = 39 }
+	if = {
+		limit = { has_variable = te_pa_mvx_movement_royalist_constitutional }
+		add_modifier = { name = te_pa_mvmoney_movement_royalist_constitutional multiplier = var:te_pa_mvx_movement_royalist_constitutional }
+	}
+	te_pa_mvm_quarter_one = { MV = movement_slave_revolt }
+	remove_modifier = te_pa_mvmoney_movement_slave_revolt
+	te_pa_debug_camp_mv_arm = { MV = movement_slave_revolt N = 40 }
+	if = {
+		limit = { has_variable = te_pa_mvx_movement_slave_revolt }
+		add_modifier = { name = te_pa_mvmoney_movement_slave_revolt multiplier = var:te_pa_mvx_movement_slave_revolt }
+	}
+	te_pa_mvm_quarter_one = { MV = movement_socialist }
+	remove_modifier = te_pa_mvmoney_movement_socialist
+	te_pa_debug_camp_mv_arm = { MV = movement_socialist N = 41 }
+	if = {
+		limit = { has_variable = te_pa_mvx_movement_socialist }
+		add_modifier = { name = te_pa_mvmoney_movement_socialist multiplier = var:te_pa_mvx_movement_socialist }
+	}
+	te_pa_mvm_quarter_one = { MV = movement_transhumanist }
+	remove_modifier = te_pa_mvmoney_movement_transhumanist
+	te_pa_debug_camp_mv_arm = { MV = movement_transhumanist N = 43 }
+	if = {
+		limit = { has_variable = te_pa_mvx_movement_transhumanist }
+		add_modifier = { name = te_pa_mvmoney_movement_transhumanist multiplier = var:te_pa_mvx_movement_transhumanist }
+	}
+	te_pa_mvm_quarter_one = { MV = movement_utilitarian }
+	remove_modifier = te_pa_mvmoney_movement_utilitarian
+	te_pa_debug_camp_mv_arm = { MV = movement_utilitarian N = 44 }
+	if = {
+		limit = { has_variable = te_pa_mvx_movement_utilitarian }
+		add_modifier = { name = te_pa_mvmoney_movement_utilitarian multiplier = var:te_pa_mvx_movement_utilitarian }
+	}
+	te_pa_mvm_quarter_one = { MV = movement_yugoslav_national }
+	remove_modifier = te_pa_mvmoney_movement_yugoslav_national
+	te_pa_debug_camp_mv_arm = { MV = movement_yugoslav_national N = 45 }
+	if = {
+		limit = { has_variable = te_pa_mvx_movement_yugoslav_national }
+		add_modifier = { name = te_pa_mvmoney_movement_yugoslav_national multiplier = var:te_pa_mvx_movement_yugoslav_national }
+	}
+}
+
+# Scope: a country. Every type's movement money modifier off: the teardown (the rule switched off).
+te_pa_gen_mvm_remove_all = {
+	remove_modifier = te_pa_mvmoney_movement_anarchist
+	remove_modifier = te_pa_mvmoney_movement_anti_slavery
+	remove_modifier = te_pa_mvmoney_movement_anti_war
+	remove_modifier = te_pa_mvmoney_movement_bonapartist
+	remove_modifier = te_pa_mvmoney_movement_carlist
+	remove_modifier = te_pa_mvmoney_movement_civil_rights
+	remove_modifier = te_pa_mvmoney_movement_communist
+	remove_modifier = te_pa_mvmoney_movement_corporatist
+	remove_modifier = te_pa_mvmoney_movement_cultural_majority
+	remove_modifier = te_pa_mvmoney_movement_cultural_minority
+	remove_modifier = te_pa_mvmoney_movement_fascist
+	remove_modifier = te_pa_mvmoney_movement_feminist
+	remove_modifier = te_pa_mvmoney_movement_german_national
+	remove_modifier = te_pa_mvmoney_movement_india_pan_national
+	remove_modifier = te_pa_mvmoney_movement_italian_national
+	remove_modifier = te_pa_mvmoney_movement_labor
+	remove_modifier = te_pa_mvmoney_movement_land_reform
+	remove_modifier = te_pa_mvmoney_movement_legitimist
+	remove_modifier = te_pa_mvmoney_movement_liberal
+	remove_modifier = te_pa_mvmoney_movement_miguelist
+	remove_modifier = te_pa_mvmoney_movement_modernizer
+	remove_modifier = te_pa_mvmoney_movement_nihilist
+	remove_modifier = te_pa_mvmoney_movement_orleanist
+	remove_modifier = te_pa_mvmoney_movement_positivist
+	remove_modifier = te_pa_mvmoney_movement_pro_slavery
+	remove_modifier = te_pa_mvmoney_movement_radical
+	remove_modifier = te_pa_mvmoney_movement_reactionary
+	remove_modifier = te_pa_mvmoney_movement_religious_majority
+	remove_modifier = te_pa_mvmoney_movement_religious_minority
+	remove_modifier = te_pa_mvmoney_movement_royalist_absolutist
+	remove_modifier = te_pa_mvmoney_movement_royalist_constitutional
+	remove_modifier = te_pa_mvmoney_movement_slave_revolt
+	remove_modifier = te_pa_mvmoney_movement_socialist
+	remove_modifier = te_pa_mvmoney_movement_transhumanist
+	remove_modifier = te_pa_mvmoney_movement_utilitarian
+	remove_modifier = te_pa_mvmoney_movement_yugoslav_national
+}
+
+# Scope: a country, scope:te_pa_cm_mv the movement a firm's campaign money went to or against: the money
+# (staged te_pa_cm_stage, units, signed) onto its total.
+te_pa_gen_mvm_add = {
+	if = {
+		limit = { scope:te_pa_cm_mv ?= { is_political_movement_type = movement_anarchist } }
+		te_pa_mvm_add_one = { MV = movement_anarchist }
+	}
+	else_if = {
+		limit = { scope:te_pa_cm_mv ?= { is_political_movement_type = movement_anti_slavery } }
+		te_pa_mvm_add_one = { MV = movement_anti_slavery }
+	}
+	else_if = {
+		limit = { scope:te_pa_cm_mv ?= { is_political_movement_type = movement_anti_war } }
+		te_pa_mvm_add_one = { MV = movement_anti_war }
+	}
+	else_if = {
+		limit = { scope:te_pa_cm_mv ?= { is_political_movement_type = movement_bonapartist } }
+		te_pa_mvm_add_one = { MV = movement_bonapartist }
+	}
+	else_if = {
+		limit = { scope:te_pa_cm_mv ?= { is_political_movement_type = movement_carlist } }
+		te_pa_mvm_add_one = { MV = movement_carlist }
+	}
+	else_if = {
+		limit = { scope:te_pa_cm_mv ?= { is_political_movement_type = movement_civil_rights } }
+		te_pa_mvm_add_one = { MV = movement_civil_rights }
+	}
+	else_if = {
+		limit = { scope:te_pa_cm_mv ?= { is_political_movement_type = movement_communist } }
+		te_pa_mvm_add_one = { MV = movement_communist }
+	}
+	else_if = {
+		limit = { scope:te_pa_cm_mv ?= { is_political_movement_type = movement_corporatist } }
+		te_pa_mvm_add_one = { MV = movement_corporatist }
+	}
+	else_if = {
+		limit = { scope:te_pa_cm_mv ?= { is_political_movement_type = movement_cultural_majority } }
+		te_pa_mvm_add_one = { MV = movement_cultural_majority }
+	}
+	else_if = {
+		limit = { scope:te_pa_cm_mv ?= { is_political_movement_type = movement_cultural_minority } }
+		te_pa_mvm_add_one = { MV = movement_cultural_minority }
+	}
+	else_if = {
+		limit = { scope:te_pa_cm_mv ?= { is_political_movement_type = movement_fascist } }
+		te_pa_mvm_add_one = { MV = movement_fascist }
+	}
+	else_if = {
+		limit = { scope:te_pa_cm_mv ?= { is_political_movement_type = movement_feminist } }
+		te_pa_mvm_add_one = { MV = movement_feminist }
+	}
+	else_if = {
+		limit = { scope:te_pa_cm_mv ?= { is_political_movement_type = movement_german_national } }
+		te_pa_mvm_add_one = { MV = movement_german_national }
+	}
+	else_if = {
+		limit = { scope:te_pa_cm_mv ?= { is_political_movement_type = movement_india_pan_national } }
+		te_pa_mvm_add_one = { MV = movement_india_pan_national }
+	}
+	else_if = {
+		limit = { scope:te_pa_cm_mv ?= { is_political_movement_type = movement_italian_national } }
+		te_pa_mvm_add_one = { MV = movement_italian_national }
+	}
+	else_if = {
+		limit = { scope:te_pa_cm_mv ?= { is_political_movement_type = movement_labor } }
+		te_pa_mvm_add_one = { MV = movement_labor }
+	}
+	else_if = {
+		limit = { scope:te_pa_cm_mv ?= { is_political_movement_type = movement_land_reform } }
+		te_pa_mvm_add_one = { MV = movement_land_reform }
+	}
+	else_if = {
+		limit = { scope:te_pa_cm_mv ?= { is_political_movement_type = movement_legitimist } }
+		te_pa_mvm_add_one = { MV = movement_legitimist }
+	}
+	else_if = {
+		limit = { scope:te_pa_cm_mv ?= { is_political_movement_type = movement_liberal } }
+		te_pa_mvm_add_one = { MV = movement_liberal }
+	}
+	else_if = {
+		limit = { scope:te_pa_cm_mv ?= { is_political_movement_type = movement_miguelist } }
+		te_pa_mvm_add_one = { MV = movement_miguelist }
+	}
+	else_if = {
+		limit = { scope:te_pa_cm_mv ?= { is_political_movement_type = movement_modernizer } }
+		te_pa_mvm_add_one = { MV = movement_modernizer }
+	}
+	else_if = {
+		limit = { scope:te_pa_cm_mv ?= { is_political_movement_type = movement_nihilist } }
+		te_pa_mvm_add_one = { MV = movement_nihilist }
+	}
+	else_if = {
+		limit = { scope:te_pa_cm_mv ?= { is_political_movement_type = movement_orleanist } }
+		te_pa_mvm_add_one = { MV = movement_orleanist }
+	}
+	else_if = {
+		limit = { scope:te_pa_cm_mv ?= { is_political_movement_type = movement_positivist } }
+		te_pa_mvm_add_one = { MV = movement_positivist }
+	}
+	else_if = {
+		limit = { scope:te_pa_cm_mv ?= { is_political_movement_type = movement_pro_slavery } }
+		te_pa_mvm_add_one = { MV = movement_pro_slavery }
+	}
+	else_if = {
+		limit = { scope:te_pa_cm_mv ?= { is_political_movement_type = movement_radical } }
+		te_pa_mvm_add_one = { MV = movement_radical }
+	}
+	else_if = {
+		limit = { scope:te_pa_cm_mv ?= { is_political_movement_type = movement_reactionary } }
+		te_pa_mvm_add_one = { MV = movement_reactionary }
+	}
+	else_if = {
+		limit = { scope:te_pa_cm_mv ?= { is_political_movement_type = movement_religious_majority } }
+		te_pa_mvm_add_one = { MV = movement_religious_majority }
+	}
+	else_if = {
+		limit = { scope:te_pa_cm_mv ?= { is_political_movement_type = movement_religious_minority } }
+		te_pa_mvm_add_one = { MV = movement_religious_minority }
+	}
+	else_if = {
+		limit = { scope:te_pa_cm_mv ?= { is_political_movement_type = movement_royalist_absolutist } }
+		te_pa_mvm_add_one = { MV = movement_royalist_absolutist }
+	}
+	else_if = {
+		limit = { scope:te_pa_cm_mv ?= { is_political_movement_type = movement_royalist_constitutional } }
+		te_pa_mvm_add_one = { MV = movement_royalist_constitutional }
+	}
+	else_if = {
+		limit = { scope:te_pa_cm_mv ?= { is_political_movement_type = movement_slave_revolt } }
+		te_pa_mvm_add_one = { MV = movement_slave_revolt }
+	}
+	else_if = {
+		limit = { scope:te_pa_cm_mv ?= { is_political_movement_type = movement_socialist } }
+		te_pa_mvm_add_one = { MV = movement_socialist }
+	}
+	else_if = {
+		limit = { scope:te_pa_cm_mv ?= { is_political_movement_type = movement_transhumanist } }
+		te_pa_mvm_add_one = { MV = movement_transhumanist }
+	}
+	else_if = {
+		limit = { scope:te_pa_cm_mv ?= { is_political_movement_type = movement_utilitarian } }
+		te_pa_mvm_add_one = { MV = movement_utilitarian }
+	}
+	else_if = {
+		limit = { scope:te_pa_cm_mv ?= { is_political_movement_type = movement_yugoslav_national } }
+		te_pa_mvm_add_one = { MV = movement_yugoslav_national }
+	}
+}
+
+# Scope: a company, scope:te_pa_cm_mv the movement its secret money went to or against: what the spend's
+# secret part bought, signed, onto the firm's record for that type (te_pa_cmv_<type>), so an exposure takes
+# it back.
+te_pa_gen_cmv_add = {
+	if = {
+		limit = { scope:te_pa_cm_mv ?= { is_political_movement_type = movement_anarchist } }
+		te_pa_cmv_add_one = { MV = movement_anarchist }
+	}
+	else_if = {
+		limit = { scope:te_pa_cm_mv ?= { is_political_movement_type = movement_anti_slavery } }
+		te_pa_cmv_add_one = { MV = movement_anti_slavery }
+	}
+	else_if = {
+		limit = { scope:te_pa_cm_mv ?= { is_political_movement_type = movement_anti_war } }
+		te_pa_cmv_add_one = { MV = movement_anti_war }
+	}
+	else_if = {
+		limit = { scope:te_pa_cm_mv ?= { is_political_movement_type = movement_bonapartist } }
+		te_pa_cmv_add_one = { MV = movement_bonapartist }
+	}
+	else_if = {
+		limit = { scope:te_pa_cm_mv ?= { is_political_movement_type = movement_carlist } }
+		te_pa_cmv_add_one = { MV = movement_carlist }
+	}
+	else_if = {
+		limit = { scope:te_pa_cm_mv ?= { is_political_movement_type = movement_civil_rights } }
+		te_pa_cmv_add_one = { MV = movement_civil_rights }
+	}
+	else_if = {
+		limit = { scope:te_pa_cm_mv ?= { is_political_movement_type = movement_communist } }
+		te_pa_cmv_add_one = { MV = movement_communist }
+	}
+	else_if = {
+		limit = { scope:te_pa_cm_mv ?= { is_political_movement_type = movement_corporatist } }
+		te_pa_cmv_add_one = { MV = movement_corporatist }
+	}
+	else_if = {
+		limit = { scope:te_pa_cm_mv ?= { is_political_movement_type = movement_cultural_majority } }
+		te_pa_cmv_add_one = { MV = movement_cultural_majority }
+	}
+	else_if = {
+		limit = { scope:te_pa_cm_mv ?= { is_political_movement_type = movement_cultural_minority } }
+		te_pa_cmv_add_one = { MV = movement_cultural_minority }
+	}
+	else_if = {
+		limit = { scope:te_pa_cm_mv ?= { is_political_movement_type = movement_fascist } }
+		te_pa_cmv_add_one = { MV = movement_fascist }
+	}
+	else_if = {
+		limit = { scope:te_pa_cm_mv ?= { is_political_movement_type = movement_feminist } }
+		te_pa_cmv_add_one = { MV = movement_feminist }
+	}
+	else_if = {
+		limit = { scope:te_pa_cm_mv ?= { is_political_movement_type = movement_german_national } }
+		te_pa_cmv_add_one = { MV = movement_german_national }
+	}
+	else_if = {
+		limit = { scope:te_pa_cm_mv ?= { is_political_movement_type = movement_india_pan_national } }
+		te_pa_cmv_add_one = { MV = movement_india_pan_national }
+	}
+	else_if = {
+		limit = { scope:te_pa_cm_mv ?= { is_political_movement_type = movement_italian_national } }
+		te_pa_cmv_add_one = { MV = movement_italian_national }
+	}
+	else_if = {
+		limit = { scope:te_pa_cm_mv ?= { is_political_movement_type = movement_labor } }
+		te_pa_cmv_add_one = { MV = movement_labor }
+	}
+	else_if = {
+		limit = { scope:te_pa_cm_mv ?= { is_political_movement_type = movement_land_reform } }
+		te_pa_cmv_add_one = { MV = movement_land_reform }
+	}
+	else_if = {
+		limit = { scope:te_pa_cm_mv ?= { is_political_movement_type = movement_legitimist } }
+		te_pa_cmv_add_one = { MV = movement_legitimist }
+	}
+	else_if = {
+		limit = { scope:te_pa_cm_mv ?= { is_political_movement_type = movement_liberal } }
+		te_pa_cmv_add_one = { MV = movement_liberal }
+	}
+	else_if = {
+		limit = { scope:te_pa_cm_mv ?= { is_political_movement_type = movement_miguelist } }
+		te_pa_cmv_add_one = { MV = movement_miguelist }
+	}
+	else_if = {
+		limit = { scope:te_pa_cm_mv ?= { is_political_movement_type = movement_modernizer } }
+		te_pa_cmv_add_one = { MV = movement_modernizer }
+	}
+	else_if = {
+		limit = { scope:te_pa_cm_mv ?= { is_political_movement_type = movement_nihilist } }
+		te_pa_cmv_add_one = { MV = movement_nihilist }
+	}
+	else_if = {
+		limit = { scope:te_pa_cm_mv ?= { is_political_movement_type = movement_orleanist } }
+		te_pa_cmv_add_one = { MV = movement_orleanist }
+	}
+	else_if = {
+		limit = { scope:te_pa_cm_mv ?= { is_political_movement_type = movement_positivist } }
+		te_pa_cmv_add_one = { MV = movement_positivist }
+	}
+	else_if = {
+		limit = { scope:te_pa_cm_mv ?= { is_political_movement_type = movement_pro_slavery } }
+		te_pa_cmv_add_one = { MV = movement_pro_slavery }
+	}
+	else_if = {
+		limit = { scope:te_pa_cm_mv ?= { is_political_movement_type = movement_radical } }
+		te_pa_cmv_add_one = { MV = movement_radical }
+	}
+	else_if = {
+		limit = { scope:te_pa_cm_mv ?= { is_political_movement_type = movement_reactionary } }
+		te_pa_cmv_add_one = { MV = movement_reactionary }
+	}
+	else_if = {
+		limit = { scope:te_pa_cm_mv ?= { is_political_movement_type = movement_religious_majority } }
+		te_pa_cmv_add_one = { MV = movement_religious_majority }
+	}
+	else_if = {
+		limit = { scope:te_pa_cm_mv ?= { is_political_movement_type = movement_religious_minority } }
+		te_pa_cmv_add_one = { MV = movement_religious_minority }
+	}
+	else_if = {
+		limit = { scope:te_pa_cm_mv ?= { is_political_movement_type = movement_royalist_absolutist } }
+		te_pa_cmv_add_one = { MV = movement_royalist_absolutist }
+	}
+	else_if = {
+		limit = { scope:te_pa_cm_mv ?= { is_political_movement_type = movement_royalist_constitutional } }
+		te_pa_cmv_add_one = { MV = movement_royalist_constitutional }
+	}
+	else_if = {
+		limit = { scope:te_pa_cm_mv ?= { is_political_movement_type = movement_slave_revolt } }
+		te_pa_cmv_add_one = { MV = movement_slave_revolt }
+	}
+	else_if = {
+		limit = { scope:te_pa_cm_mv ?= { is_political_movement_type = movement_socialist } }
+		te_pa_cmv_add_one = { MV = movement_socialist }
+	}
+	else_if = {
+		limit = { scope:te_pa_cm_mv ?= { is_political_movement_type = movement_transhumanist } }
+		te_pa_cmv_add_one = { MV = movement_transhumanist }
+	}
+	else_if = {
+		limit = { scope:te_pa_cm_mv ?= { is_political_movement_type = movement_utilitarian } }
+		te_pa_cmv_add_one = { MV = movement_utilitarian }
+	}
+	else_if = {
+		limit = { scope:te_pa_cm_mv ?= { is_political_movement_type = movement_yugoslav_national } }
+		te_pa_cmv_add_one = { MV = movement_yugoslav_national }
+	}
+}
+
+# Scope: a company whose secret campaign money was exposed (scope:te_pa_home its country): what it bought
+# for or against each movement off that movement's total.
+te_pa_gen_cmv_take = {
+	te_pa_cmv_take_one = { MV = movement_anarchist }
+	te_pa_cmv_take_one = { MV = movement_anti_slavery }
+	te_pa_cmv_take_one = { MV = movement_anti_war }
+	te_pa_cmv_take_one = { MV = movement_bonapartist }
+	te_pa_cmv_take_one = { MV = movement_carlist }
+	te_pa_cmv_take_one = { MV = movement_civil_rights }
+	te_pa_cmv_take_one = { MV = movement_communist }
+	te_pa_cmv_take_one = { MV = movement_corporatist }
+	te_pa_cmv_take_one = { MV = movement_cultural_majority }
+	te_pa_cmv_take_one = { MV = movement_cultural_minority }
+	te_pa_cmv_take_one = { MV = movement_fascist }
+	te_pa_cmv_take_one = { MV = movement_feminist }
+	te_pa_cmv_take_one = { MV = movement_german_national }
+	te_pa_cmv_take_one = { MV = movement_india_pan_national }
+	te_pa_cmv_take_one = { MV = movement_italian_national }
+	te_pa_cmv_take_one = { MV = movement_labor }
+	te_pa_cmv_take_one = { MV = movement_land_reform }
+	te_pa_cmv_take_one = { MV = movement_legitimist }
+	te_pa_cmv_take_one = { MV = movement_liberal }
+	te_pa_cmv_take_one = { MV = movement_miguelist }
+	te_pa_cmv_take_one = { MV = movement_modernizer }
+	te_pa_cmv_take_one = { MV = movement_nihilist }
+	te_pa_cmv_take_one = { MV = movement_orleanist }
+	te_pa_cmv_take_one = { MV = movement_positivist }
+	te_pa_cmv_take_one = { MV = movement_pro_slavery }
+	te_pa_cmv_take_one = { MV = movement_radical }
+	te_pa_cmv_take_one = { MV = movement_reactionary }
+	te_pa_cmv_take_one = { MV = movement_religious_majority }
+	te_pa_cmv_take_one = { MV = movement_religious_minority }
+	te_pa_cmv_take_one = { MV = movement_royalist_absolutist }
+	te_pa_cmv_take_one = { MV = movement_royalist_constitutional }
+	te_pa_cmv_take_one = { MV = movement_slave_revolt }
+	te_pa_cmv_take_one = { MV = movement_socialist }
+	te_pa_cmv_take_one = { MV = movement_transhumanist }
+	te_pa_cmv_take_one = { MV = movement_utilitarian }
+	te_pa_cmv_take_one = { MV = movement_yugoslav_national }
+}
+
+# Scope: a company, the quarter: what its secret money bought each movement fades with the total.
+te_pa_gen_cmv_quarter = {
+	te_pa_cmv_quarter_one = { MV = movement_anarchist }
+	te_pa_cmv_quarter_one = { MV = movement_anti_slavery }
+	te_pa_cmv_quarter_one = { MV = movement_anti_war }
+	te_pa_cmv_quarter_one = { MV = movement_bonapartist }
+	te_pa_cmv_quarter_one = { MV = movement_carlist }
+	te_pa_cmv_quarter_one = { MV = movement_civil_rights }
+	te_pa_cmv_quarter_one = { MV = movement_communist }
+	te_pa_cmv_quarter_one = { MV = movement_corporatist }
+	te_pa_cmv_quarter_one = { MV = movement_cultural_majority }
+	te_pa_cmv_quarter_one = { MV = movement_cultural_minority }
+	te_pa_cmv_quarter_one = { MV = movement_fascist }
+	te_pa_cmv_quarter_one = { MV = movement_feminist }
+	te_pa_cmv_quarter_one = { MV = movement_german_national }
+	te_pa_cmv_quarter_one = { MV = movement_india_pan_national }
+	te_pa_cmv_quarter_one = { MV = movement_italian_national }
+	te_pa_cmv_quarter_one = { MV = movement_labor }
+	te_pa_cmv_quarter_one = { MV = movement_land_reform }
+	te_pa_cmv_quarter_one = { MV = movement_legitimist }
+	te_pa_cmv_quarter_one = { MV = movement_liberal }
+	te_pa_cmv_quarter_one = { MV = movement_miguelist }
+	te_pa_cmv_quarter_one = { MV = movement_modernizer }
+	te_pa_cmv_quarter_one = { MV = movement_nihilist }
+	te_pa_cmv_quarter_one = { MV = movement_orleanist }
+	te_pa_cmv_quarter_one = { MV = movement_positivist }
+	te_pa_cmv_quarter_one = { MV = movement_pro_slavery }
+	te_pa_cmv_quarter_one = { MV = movement_radical }
+	te_pa_cmv_quarter_one = { MV = movement_reactionary }
+	te_pa_cmv_quarter_one = { MV = movement_religious_majority }
+	te_pa_cmv_quarter_one = { MV = movement_religious_minority }
+	te_pa_cmv_quarter_one = { MV = movement_royalist_absolutist }
+	te_pa_cmv_quarter_one = { MV = movement_royalist_constitutional }
+	te_pa_cmv_quarter_one = { MV = movement_slave_revolt }
+	te_pa_cmv_quarter_one = { MV = movement_socialist }
+	te_pa_cmv_quarter_one = { MV = movement_transhumanist }
+	te_pa_cmv_quarter_one = { MV = movement_utilitarian }
+	te_pa_cmv_quarter_one = { MV = movement_yugoslav_national }
+}
+
+# Scope: a company: its records of secret movement money go (the money faded below the floor, the clear).
+te_pa_gen_cmv_clear = {
+	te_pa_cmv_clear_one = { MV = movement_anarchist }
+	te_pa_cmv_clear_one = { MV = movement_anti_slavery }
+	te_pa_cmv_clear_one = { MV = movement_anti_war }
+	te_pa_cmv_clear_one = { MV = movement_bonapartist }
+	te_pa_cmv_clear_one = { MV = movement_carlist }
+	te_pa_cmv_clear_one = { MV = movement_civil_rights }
+	te_pa_cmv_clear_one = { MV = movement_communist }
+	te_pa_cmv_clear_one = { MV = movement_corporatist }
+	te_pa_cmv_clear_one = { MV = movement_cultural_majority }
+	te_pa_cmv_clear_one = { MV = movement_cultural_minority }
+	te_pa_cmv_clear_one = { MV = movement_fascist }
+	te_pa_cmv_clear_one = { MV = movement_feminist }
+	te_pa_cmv_clear_one = { MV = movement_german_national }
+	te_pa_cmv_clear_one = { MV = movement_india_pan_national }
+	te_pa_cmv_clear_one = { MV = movement_italian_national }
+	te_pa_cmv_clear_one = { MV = movement_labor }
+	te_pa_cmv_clear_one = { MV = movement_land_reform }
+	te_pa_cmv_clear_one = { MV = movement_legitimist }
+	te_pa_cmv_clear_one = { MV = movement_liberal }
+	te_pa_cmv_clear_one = { MV = movement_miguelist }
+	te_pa_cmv_clear_one = { MV = movement_modernizer }
+	te_pa_cmv_clear_one = { MV = movement_nihilist }
+	te_pa_cmv_clear_one = { MV = movement_orleanist }
+	te_pa_cmv_clear_one = { MV = movement_positivist }
+	te_pa_cmv_clear_one = { MV = movement_pro_slavery }
+	te_pa_cmv_clear_one = { MV = movement_radical }
+	te_pa_cmv_clear_one = { MV = movement_reactionary }
+	te_pa_cmv_clear_one = { MV = movement_religious_majority }
+	te_pa_cmv_clear_one = { MV = movement_religious_minority }
+	te_pa_cmv_clear_one = { MV = movement_royalist_absolutist }
+	te_pa_cmv_clear_one = { MV = movement_royalist_constitutional }
+	te_pa_cmv_clear_one = { MV = movement_slave_revolt }
+	te_pa_cmv_clear_one = { MV = movement_socialist }
+	te_pa_cmv_clear_one = { MV = movement_transhumanist }
+	te_pa_cmv_clear_one = { MV = movement_utilitarian }
+	te_pa_cmv_clear_one = { MV = movement_yugoslav_national }
+}
+
+# Scope: a country (scope:te_pa_pv_home): the Politics section's movement rows, one a type with money on it.
+te_pa_gen_mv_view_rebuild = {
+	te_pa_mv_view_one = { MV = movement_anarchist N = 1 }
+	te_pa_mv_view_one = { MV = movement_anti_slavery N = 3 }
+	te_pa_mv_view_one = { MV = movement_anti_war N = 4 }
+	te_pa_mv_view_one = { MV = movement_bonapartist N = 5 }
+	te_pa_mv_view_one = { MV = movement_carlist N = 6 }
+	te_pa_mv_view_one = { MV = movement_civil_rights N = 7 }
+	te_pa_mv_view_one = { MV = movement_communist N = 8 }
+	te_pa_mv_view_one = { MV = movement_corporatist N = 9 }
+	te_pa_mv_view_one = { MV = movement_cultural_majority N = 11 }
+	te_pa_mv_view_one = { MV = movement_cultural_minority N = 12 }
+	te_pa_mv_view_one = { MV = movement_fascist N = 15 }
+	te_pa_mv_view_one = { MV = movement_feminist N = 16 }
+	te_pa_mv_view_one = { MV = movement_german_national N = 17 }
+	te_pa_mv_view_one = { MV = movement_india_pan_national N = 19 }
+	te_pa_mv_view_one = { MV = movement_italian_national N = 20 }
+	te_pa_mv_view_one = { MV = movement_labor N = 21 }
+	te_pa_mv_view_one = { MV = movement_land_reform N = 22 }
+	te_pa_mv_view_one = { MV = movement_legitimist N = 23 }
+	te_pa_mv_view_one = { MV = movement_liberal N = 24 }
+	te_pa_mv_view_one = { MV = movement_miguelist N = 26 }
+	te_pa_mv_view_one = { MV = movement_modernizer N = 28 }
+	te_pa_mv_view_one = { MV = movement_nihilist N = 30 }
+	te_pa_mv_view_one = { MV = movement_orleanist N = 31 }
+	te_pa_mv_view_one = { MV = movement_positivist N = 32 }
+	te_pa_mv_view_one = { MV = movement_pro_slavery N = 33 }
+	te_pa_mv_view_one = { MV = movement_radical N = 34 }
+	te_pa_mv_view_one = { MV = movement_reactionary N = 35 }
+	te_pa_mv_view_one = { MV = movement_religious_majority N = 36 }
+	te_pa_mv_view_one = { MV = movement_religious_minority N = 37 }
+	te_pa_mv_view_one = { MV = movement_royalist_absolutist N = 38 }
+	te_pa_mv_view_one = { MV = movement_royalist_constitutional N = 39 }
+	te_pa_mv_view_one = { MV = movement_slave_revolt N = 40 }
+	te_pa_mv_view_one = { MV = movement_socialist N = 41 }
+	te_pa_mv_view_one = { MV = movement_transhumanist N = 43 }
+	te_pa_mv_view_one = { MV = movement_utilitarian N = 44 }
+	te_pa_mv_view_one = { MV = movement_yugoslav_national N = 45 }
+}
+
 # Scope: a company (te_pa_do_expand, Dominance's verb below the cartel's share, § 6.1 stage 1: the firm builds in
 # its sector). Queues one private level of its main building type at its seat, or of the next of its types the
 # seat can take a level of (Sector.expand's order). start_privately_funded_building_construction takes a literal

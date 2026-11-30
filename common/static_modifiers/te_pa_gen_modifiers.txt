@@ -21465,3 +21465,189 @@ te_pa_patronage_ig_trade_unions = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
 	interest_group_ig_trade_unions_pol_str_mult = 0.2
 }
+
+# The campaign for a law (the third pass's laws track, L1): the firms' money behind a political movement or against it,
+# one country modifier a movement type whose pop-support modifier is registered (Plan.fundable_movements). It moves
+# the movement's pull on pops in every state of the country by at most camp_mv_cap, applied with the country's signed
+# total for the movement over its full figure, -1 to 1 (te_pa_gen_mvm_quarter, from the quarter only): money for it
+# and money against it cancel. A total decays once the money stops (te_pa_campaign_effects.txt).
+
+te_pa_mvmoney_movement_anarchist = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	state_pop_support_movement_anarchist_mult = 0.25
+}
+
+te_pa_mvmoney_movement_anti_slavery = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	state_pop_support_movement_anti_slavery_mult = 0.25
+}
+
+te_pa_mvmoney_movement_anti_war = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	state_pop_support_movement_anti_war_mult = 0.25
+}
+
+te_pa_mvmoney_movement_bonapartist = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	state_pop_support_movement_bonapartist_mult = 0.25
+}
+
+te_pa_mvmoney_movement_carlist = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	state_pop_support_movement_carlist_mult = 0.25
+}
+
+te_pa_mvmoney_movement_civil_rights = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	state_pop_support_movement_civil_rights_mult = 0.25
+}
+
+te_pa_mvmoney_movement_communist = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	state_pop_support_movement_communist_mult = 0.25
+}
+
+te_pa_mvmoney_movement_corporatist = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	state_pop_support_movement_corporatist_mult = 0.25
+}
+
+te_pa_mvmoney_movement_cultural_majority = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	state_pop_support_movement_cultural_majority_mult = 0.25
+}
+
+te_pa_mvmoney_movement_cultural_minority = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	state_pop_support_movement_cultural_minority_mult = 0.25
+}
+
+te_pa_mvmoney_movement_fascist = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	state_pop_support_movement_fascist_mult = 0.25
+}
+
+te_pa_mvmoney_movement_feminist = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	state_pop_support_movement_feminist_mult = 0.25
+}
+
+te_pa_mvmoney_movement_german_national = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	state_pop_support_movement_german_national_mult = 0.25
+}
+
+te_pa_mvmoney_movement_india_pan_national = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	state_pop_support_movement_india_pan_national_mult = 0.25
+}
+
+te_pa_mvmoney_movement_italian_national = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	state_pop_support_movement_italian_national_mult = 0.25
+}
+
+te_pa_mvmoney_movement_labor = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	state_pop_support_movement_labor_mult = 0.25
+}
+
+te_pa_mvmoney_movement_land_reform = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	state_pop_support_movement_land_reform_mult = 0.25
+}
+
+te_pa_mvmoney_movement_legitimist = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	state_pop_support_movement_legitimist_mult = 0.25
+}
+
+te_pa_mvmoney_movement_liberal = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	state_pop_support_movement_liberal_mult = 0.25
+}
+
+te_pa_mvmoney_movement_miguelist = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	state_pop_support_movement_miguelist_mult = 0.25
+}
+
+te_pa_mvmoney_movement_modernizer = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	state_pop_support_movement_modernizer_mult = 0.25
+}
+
+te_pa_mvmoney_movement_nihilist = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	state_pop_support_movement_nihilist_mult = 0.25
+}
+
+te_pa_mvmoney_movement_orleanist = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	state_pop_support_movement_orleanist_mult = 0.25
+}
+
+te_pa_mvmoney_movement_positivist = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	state_pop_support_movement_positivist_mult = 0.25
+}
+
+te_pa_mvmoney_movement_pro_slavery = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	state_pop_support_movement_pro_slavery_mult = 0.25
+}
+
+te_pa_mvmoney_movement_radical = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	state_pop_support_movement_radical_mult = 0.25
+}
+
+te_pa_mvmoney_movement_reactionary = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	state_pop_support_movement_reactionary_mult = 0.25
+}
+
+te_pa_mvmoney_movement_religious_majority = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	state_pop_support_movement_religious_majority_mult = 0.25
+}
+
+te_pa_mvmoney_movement_religious_minority = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	state_pop_support_movement_religious_minority_mult = 0.25
+}
+
+te_pa_mvmoney_movement_royalist_absolutist = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	state_pop_support_movement_royalist_absolutist_mult = 0.25
+}
+
+te_pa_mvmoney_movement_royalist_constitutional = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	state_pop_support_movement_royalist_constitutional_mult = 0.25
+}
+
+te_pa_mvmoney_movement_slave_revolt = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	state_pop_support_movement_slave_revolt_mult = 0.25
+}
+
+te_pa_mvmoney_movement_socialist = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	state_pop_support_movement_socialist_mult = 0.25
+}
+
+te_pa_mvmoney_movement_transhumanist = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	state_pop_support_movement_transhumanist_mult = 0.25
+}
+
+te_pa_mvmoney_movement_utilitarian = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	state_pop_support_movement_utilitarian_mult = 0.25
+}
+
+te_pa_mvmoney_movement_yugoslav_national = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	state_pop_support_movement_yugoslav_national_mult = 0.25
+}

@@ -51,6 +51,11 @@
 #   law_tooltip      (te_pa_politics_monthly, the first country enacting a covered law some firm stands on) the law
 #                    tooltip's readers (te_pa_gen_tip_*): a law scope saved as scope:te_pa_tip_law, as the tooltip saves
 #                    the hovered one, matches the law table by its type, and the counts match the Politics section's
+#   law_camp_chance  (the third pass's laws track: te_pa_camp_read, the first reading of each of the first ten campaigns)
+#                    enactment_chance_for_law = { target = ... } reads a chance: some reading above 0.05, not all equal
+#   law_camp_mv_modifier (the third pass's laws track: armed in te_pa_gen_mvm_quarter at a movement money modifier's
+#                    first application in a country, read at that country's next monthly pulse) a country modifier's
+#                    state_pop_support_<type>_mult reaches its capital's state by the modifier's value
 
 # Company scope, inside the turn (scope:te_pa_exec_now its executive, when it has one).
 te_pa_debug_turn = {
@@ -426,6 +431,8 @@ te_pa_debug_politics_monthly = {
 	te_pa_debug_momentum_read = yes
 	# The law tooltip's firms (2026-11-29).
 	te_pa_debug_lawtip_read = yes
+	# The third pass's laws track: law_camp_mv_modifier's read.
+	te_pa_debug_camp_mv_read = yes
 }
 
 # law_tooltip (the law tooltip's firms, gen_law_effects_gui.py's Private Actors firms block; play-test item 273).
@@ -1638,5 +1645,123 @@ te_pa_debug_retain_read = {
 		remove_global_variable = te_pa_sc_fr_before
 		remove_global_variable = te_pa_sc_fr_after
 		remove_global_variable = te_pa_sc_fr_fell
+	}
+}
+
+# ---------------------------------------------------------------------------
+# The third pass's laws track (te_pa_campaign_effects.txt; docs/testing/private-actors-playtest.md § Self-checks)
+# ---------------------------------------------------------------------------
+
+# law_camp_chance. Company scope, te_pa_camp_read at a campaign's first reading (te_pa_sc_cc_first, set by
+# te_pa_camp_begin while the check is open), the first ten campaigns of the game: the chance its law reads through the
+# generated ladder (te_pa_gen_want_chance, enactment_chance_for_law = { target = law_type:<law> value > N }), whose law
+# its pick found open to its country. OK: some reading is above 0.05 and the readings are not all equal (a law in force
+# or one that cannot be enacted reads 0.05, and any other key reads 0, so ten equal readings or none above 0.05 say the
+# form is not read; a campaign's law is one that does not pass yet, so many readings are low). BROKEN: fallback,
+# ripeness from interest-group stances alone (the clout of the groups in government for the law less those against,
+# as te_pa_ai_lean_law reads them).
+te_pa_debug_camp_chance = {
+	if = {
+		limit = { has_variable = te_pa_sc_cc_first }
+		remove_variable = te_pa_sc_cc_first
+		if = {
+			limit = { NOT = { has_global_variable = te_pa_sc_cc_done } }
+			if = {
+				limit = { NOT = { has_global_variable = te_pa_sc_cc_n } }
+				set_global_variable = { name = te_pa_sc_cc_n value = 0 }
+				set_global_variable = { name = te_pa_sc_cc_above value = 0 }
+				set_global_variable = { name = te_pa_sc_cc_min value = 2 }
+				set_global_variable = { name = te_pa_sc_cc_max value = -1 }
+			}
+			change_global_variable = { name = te_pa_sc_cc_n add = 1 }
+			if = {
+				limit = {
+					var:te_pa_camp_chance > 0.05
+					var:te_pa_camp_chance <= 1
+				}
+				change_global_variable = { name = te_pa_sc_cc_above add = 1 }
+			}
+			if = {
+				limit = { var:te_pa_camp_chance < global_var:te_pa_sc_cc_min }
+				set_global_variable = { name = te_pa_sc_cc_min value = var:te_pa_camp_chance }
+			}
+			if = {
+				limit = { var:te_pa_camp_chance > global_var:te_pa_sc_cc_max }
+				set_global_variable = { name = te_pa_sc_cc_max value = var:te_pa_camp_chance }
+			}
+			if = {
+				limit = { global_var:te_pa_sc_cc_n >= 10 }
+				set_global_variable = { name = te_pa_sc_cc_done value = 1 }
+				if = {
+					limit = {
+						global_var:te_pa_sc_cc_above >= 1
+						global_var:te_pa_sc_cc_max > global_var:te_pa_sc_cc_min
+					}
+					debug_log = "TE_SELF_CHECK OK law_camp_chance campaigns=[GetGlobalVariable('te_pa_sc_cc_n').GetValue|0] above=[GetGlobalVariable('te_pa_sc_cc_above').GetValue|0] min=[GetGlobalVariable('te_pa_sc_cc_min').GetValue|2] max=[GetGlobalVariable('te_pa_sc_cc_max').GetValue|2] last_law=[THIS.Var('te_pa_camp_law').GetValue|0] country=[THIS.GetCompany.GetCountry.GetTagName] (enactment_chance_for_law with target reads a law's chance) date=[TimeKeeper.GetCurrentDate.GetString]"
+				}
+				else = {
+					debug_log = "TE_SELF_CHECK BROKEN law_camp_chance campaigns=[GetGlobalVariable('te_pa_sc_cc_n').GetValue|0] above=[GetGlobalVariable('te_pa_sc_cc_above').GetValue|0] min=[GetGlobalVariable('te_pa_sc_cc_min').GetValue|2] max=[GetGlobalVariable('te_pa_sc_cc_max').GetValue|2] last_law=[THIS.Var('te_pa_camp_law').GetValue|0] country=[THIS.GetCompany.GetCountry.GetTagName] (above=0 or min=max: the ladder reads no chance; fallback, ripeness from the clout of the interest groups in government for the law less those against, as te_pa_ai_lean_law reads) date=[TimeKeeper.GetCurrentDate.GetString]"
+				}
+				remove_global_variable = te_pa_sc_cc_n
+				remove_global_variable = te_pa_sc_cc_above
+				remove_global_variable = te_pa_sc_cc_min
+				remove_global_variable = te_pa_sc_cc_max
+			}
+		}
+	}
+}
+
+# law_camp_mv_modifier. Country scope, te_pa_gen_mvm_quarter, each movement type after its old modifier is removed and
+# before the new one is added (MV the type, N its number). Armed once a game, at a type's first application in a
+# country since its total was made anew (te_pa_mvn_<type>, set by te_pa_mvm_add_one, so no copy of the modifier was on
+# the country before), with a multiplier of 0.1 or more either way (a smaller one could not be told from rounding):
+# the type, the multiplier and the capital state's reading of the type's pop-support modifier before
+# (te_pa_gen_mv_state_support). Read at the country's next monthly pulse (te_pa_debug_camp_mv_read), while the modifier
+# stands at that multiplier until the next quarter. OK: the capital's reading moved by the modifier's value times the
+# multiplier, within te_pa_sc_cmm_tolerance. BROKEN: it did not: a country modifier's state_ line does not reach the
+# country's states, or reaches them otherwise. Fallback: movement money becomes patronage for the interest group the
+# movement most influences.
+te_pa_debug_camp_mv_arm = {
+	if = {
+		limit = {
+			has_variable = te_pa_mvn_$MV$
+			has_variable = te_pa_mvx_$MV$
+			NOT = { has_global_variable = te_pa_sc_cmm_done }
+			NOT = { has_global_variable = te_pa_sc_cmm_n }
+			exists = capital
+			OR = {
+				var:te_pa_mvx_$MV$ >= 0.1
+				var:te_pa_mvx_$MV$ <= -0.1
+			}
+		}
+		set_global_variable = { name = te_pa_sc_cmm_n value = $N$ }
+		set_global_variable = { name = te_pa_sc_cmm_mult value = var:te_pa_mvx_$MV$ }
+		capital = { set_global_variable = { name = te_pa_sc_cmm_before value = te_pa_gen_mv_state_support } }
+		set_variable = { name = te_pa_sc_cmm_month value = te_history_month_index }
+	}
+	te_pa_drop = { VAR = te_pa_mvn_$MV$ }
+}
+
+te_pa_debug_camp_mv_read = {
+	if = {
+		limit = {
+			has_variable = te_pa_sc_cmm_month
+			te_history_month_index > var:te_pa_sc_cmm_month
+		}
+		remove_variable = te_pa_sc_cmm_month
+		set_global_variable = { name = te_pa_sc_cmm_done value = 1 }
+		set_global_variable = { name = te_pa_sc_cmm_after value = global_var:te_pa_sc_cmm_before }
+		capital ?= { set_global_variable = { name = te_pa_sc_cmm_after value = te_pa_gen_mv_state_support } }
+		if = {
+			limit = { te_pa_sc_cmm_gap < te_pa_sc_cmm_tolerance }
+			debug_log = "TE_SELF_CHECK OK law_camp_mv_modifier movement=[GetGlobalVariable('te_pa_sc_cmm_n').GetValue|0] multiplier=[GetGlobalVariable('te_pa_sc_cmm_mult').GetValue|2] before=[GetGlobalVariable('te_pa_sc_cmm_before').GetValue|3] after=[GetGlobalVariable('te_pa_sc_cmm_after').GetValue|3] country=[THIS.GetCountry.GetTagName] (a country modifier's pop-support line reaches its states) date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
+		else = {
+			debug_log = "TE_SELF_CHECK BROKEN law_camp_mv_modifier movement=[GetGlobalVariable('te_pa_sc_cmm_n').GetValue|0] multiplier=[GetGlobalVariable('te_pa_sc_cmm_mult').GetValue|2] before=[GetGlobalVariable('te_pa_sc_cmm_before').GetValue|3] after=[GetGlobalVariable('te_pa_sc_cmm_after').GetValue|3] country=[THIS.GetCountry.GetTagName] (after=before: the country modifier's state line does not reach the state; fallback, movement money becomes patronage for the interest group the movement most influences) date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
+		remove_global_variable = te_pa_sc_cmm_n
+		remove_global_variable = te_pa_sc_cmm_mult
+		remove_global_variable = te_pa_sc_cmm_before
+		remove_global_variable = te_pa_sc_cmm_after
 	}
 }
