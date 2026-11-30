@@ -829,9 +829,11 @@ class Plan:
     def fundable_movements(self) -> list[str]:
         """The movement types the firms' money can move (the third pass's laws track, L1): those whose pop-support
         modifier, ``state_pop_support_movement_<type>_mult``, a definition registers (vanilla registers it for 33 of
-        its movements, the mod for three of its four, movement_modifier_types.txt). Money for a movement of any other
-        type goes to patronage, as a firm's money did before."""
-        return [m for m in self.movements if MOVEMENT_SUPPORT.format(m) in self.registered]
+        its movements, the mod for three of its four, movement_modifier_types.txt), less the cultural and religious
+        movements (private_actors_config.MOVEMENT_MONEY_EXCLUDED, the owner's rule: no mechanic that targets a culture
+        or a religion). Money for a movement of any other type goes to patronage, as a firm's money did before."""
+        return [m for m in self.movements
+                if MOVEMENT_SUPPORT.format(m) in self.registered and m not in cfg.MOVEMENT_MONEY_EXCLUDED]
 
     def draw_groups(self, sector) -> tuple[str, ...]:
         """The building groups a concession of the type draws investment to (second pass § 6.5, "What the host gets";
@@ -1223,12 +1225,17 @@ LAW_PICK_PREAMBLE = """\
 """
 
 LAW_HELPERS = """\
-# Scope: a company. One covered law in force: kept when it burdens the sector more than the worst so far.
+# Scope: a company. One covered law in force: kept when it burdens the sector more than the worst so far. L7: a law
+# it may not campaign or petition for in its country (te_pa_camp_law_allowed, te_pa_g_law_try the law's number) is
+# left out, as in the open pick, so once private ownership has ended neither the goal's pressure nor its stake rests
+# on an economic system or labor law in force that it may do nothing about.
 te_pa_gen_law_pick_in_force = {
+	set_variable = { name = te_pa_g_law_try value = $N$ }
 	if = {
 		limit = {
 			owner = { has_law = law_type:$LAW$ }
 			te_pa_gen_stance_$LAW$ < var:te_pa_g_law_worst
+			te_pa_camp_law_allowed = { VAR = te_pa_g_law_try }
 		}
 		set_variable = { name = te_pa_g_law_worst value = te_pa_gen_stance_$LAW$ }
 		set_variable = { name = te_pa_g_law_worst_law value = $N$ }
@@ -2109,59 +2116,52 @@ CAMPAIGN_PREAMBLE = """\
 # The campaign for a law (the third pass's laws track; te_pa_campaign_effects.txt, _triggers.txt and _values.txt call
 # these). A firm that would petition for a law (asks 1, 4 and 5) campaigns for it while it is not ripe, and petitions
 # once the law would probably pass and no strong, angry movement stands against it. Each reading takes one law by its
-# number in the law table, from one of two places: a firm's te_pa_want_law (company scope, its home read through owner:
-# the law it would petition for, written at its turn by te_pa_camp_turn) or its country's te_pa_pt_law (country scope:
-# the petition under way, for the petition box and te_pa.4). A law the table signs for no firm has no branch.
+# number in the law table, from one of three places: a firm's te_pa_want_law (company scope, its home read through
+# owner: the law it would petition for, written at its turn by te_pa_camp_turn: ripeness), its te_pa_camp_law (the
+# same: its campaign's law, the readings for its page and its money, which an enactment can hold apart from the law it
+# would petition for now) or its country's te_pa_pt_law (country scope: the petition under way, for the petition box
+# and te_pa.4). A law the table signs for no firm has no branch.
 #
-# The chance (te_pa_gen_<want|pt>_chance): enactment_chance_for_law = { target = law_type:<law> value > N }, the form
-# read in game on 2026-11-30 (Free Trade 0.24, Right to Associate 0.30 in 1836 Britain; any other key for the law is
-# accepted silently and reads 0, so every comparison here names target and test_gen_private_actors.py holds that). The
-# value is the highest step of private_actors_config.CHANCE_STEP the chance passes, 0 to 1, by a binary search of five
-# comparisons (each step's line a thousandth below it, as the comparison is strict); a law in force or one that cannot
-# be enacted reads its 0.05.
+# The chances (te_pa_gen_<want|pt>_chance, the chance an enactment advances at a checkpoint, and
+# te_pa_gen_<want|pt>_stall, the chance it stalls; 0 to 1): the quoted call forms "enactment_chance_for_law(law_type:
+# <law>)" and "stall_chance_for_law(law_type:<law>)" in country scope, which store the exact number (read in game on
+# 2026-11-30, 1836 Britain: Free Trade 0.246 and 0.356, Census Voting 0.305 and 0.098; vanilla's own estimate of a
+# law's chance, law_estimated_pass_chance in negotiation_values.txt, is the first less the second). The block form
+# takes target = law_type:<law>; any other key is accepted silently and reads 0, so test_private_actors_campaign.py
+# holds every read here to these two forms. A law in force or one that cannot be enacted reads 0.05 to advance.
 # The movements (te_pa_gen_<want|pt>_against = { TEST }, te_pa_gen_<want|pt>_mv_<for|against> = { TEST SAVE }): a
 # political movement of the country whose stance on the law, against the law in force in its group
 # (law_enactment_stance), is below neutral (against) or above it (for), and which passes the movement trigger TEST.
 """
 
 
-def _chance_tree(law: str, lo: int, hi: int, depth: int, read) -> list[str]:
-    """The binary search over the chance's steps lo..hi (step k is k x CHANCE_STEP), knowing the chance has passed step
-    lo (or lo is 0). One comparison a level; a leaf is the step's value."""
-    tab = "\t" * depth
-    if lo == hi:
-        return [f"{tab}value = {_fmt(round(lo * cfg.CHANCE_STEP, 3))}"]
-    mid = (lo + hi + 1) // 2
-    line = _fmt(round(mid * cfg.CHANCE_STEP - 0.001, 3))
-    test = read(f"enactment_chance_for_law = {{ target = law_type:{law} value > {line} }}")
-    return ([f"{tab}if = {{", f"{tab}\tlimit = {{ {test} }}"] + _chance_tree(law, mid, hi, depth + 1, read)
-            + [f"{tab}}}", f"{tab}else = {{"] + _chance_tree(law, lo, mid - 1, depth + 1, read) + [f"{tab}}}"])
-
-
-def chance_steps() -> int:
-    return round(1 / cfg.CHANCE_STEP)
-
-
 _CAMPAIGN_SOURCES = (
     # (name part, the variable holding the law's number, the scope's word, how a country trigger is read from it)
     ("want", "te_pa_want_law", "a company, its home read through owner", lambda t: f"owner = {{ {t} }}"),
+    ("camp", "te_pa_camp_law", "a company, its home read through owner", lambda t: f"owner = {{ {t} }}"),
     ("pt", "te_pa_pt_law", "a country", lambda t: t),
 )
+
+
+# The movement picks generated (te_pa_gen_<part>_mv_<side>): te_pa_camp_mv_pick and te_pa_camp_read read the
+# campaign's law, te_pa_pt_read the petition's; ripeness needs only the trigger (te_pa_gen_want_against).
+_CAMPAIGN_MOVEMENT_PICKS = {("camp", "for"), ("camp", "against"), ("pt", "against")}
 
 
 def render_campaign_values(plan: Plan) -> str:
     signed = [law for law in plan.laws if _signed(law)]
     parts = []
     for part, var, scope, read in _CAMPAIGN_SOURCES:
-        lines = [f"# Scope: {scope}. The chance that the law numbered by {var} would pass if enacted now, as the highest",
-                 f"# step of {_fmt(cfg.CHANCE_STEP)} it passes (0 to 1); 0 with no law or one the table signs for no firm.",
-                 f"te_pa_gen_{part}_chance = {{", "\tvalue = 0"]
-        for n, law in enumerate(signed):
-            keyword = "if" if n == 0 else "else_if"
-            lines += [f"\t{keyword} = {{", f"\t\tlimit = {{ var:{var} ?= {law.index} }}"]
-            lines += _chance_tree(law.key, 0, chance_steps(), 2, read)
-            lines.append("\t}")
-        parts.append(_block(lines + ["}"]))
+        for name, trigger, what in (("chance", "enactment_chance_for_law", "advances (its enactment chance)"),
+                                    ("stall", "stall_chance_for_law", "stalls (its stall chance)")):
+            lines = [f"# Scope: {scope}. The chance that an enactment of the law numbered by {var} {what}",
+                     "# at a checkpoint now, 0 to 1; 0 with no law or one the table signs for no firm.",
+                     f"te_pa_gen_{part}_{name} = {{", "\tvalue = 0"]
+            for n, law in enumerate(signed):
+                keyword = "if" if n == 0 else "else_if"
+                add = read(f'add = "{trigger}(law_type:{law.key})"')
+                lines.append(f"\t{keyword} = {{ limit = {{ var:{var} ?= {law.index} }} {add} }}")
+            parts.append(_block(lines + ["}"]))
     index = ["# Scope: a political movement. Its type's number (the types by key, from 1: the movement NameLocs), 0 for",
              "# none listed.", "te_pa_gen_mv_n = {", "\tvalue = 0"]
     for n, movement in enumerate(plan.movements, 1):
@@ -2223,6 +2223,9 @@ def render_campaign_effects(plan: Plan) -> str:
     parts = []
     for part, var, scope, read in _CAMPAIGN_SOURCES:
         for side, cmp in (("for", ">"), ("against", "<")):
+            # only the pairs a caller reads: a campaign's money and page (camp), the petition box (pt, against)
+            if (part, side) not in _CAMPAIGN_MOVEMENT_PICKS:
+                continue
             lines = [f"# Scope: {scope}. The movement with the most support that stands {side} the law numbered by",
                      f"# {var} (law_enactment_stance {cmp} neutral) and passes the movement trigger TEST, saved as",
                      "# scope:SAVE (cleared first, so none leaves it unset).",

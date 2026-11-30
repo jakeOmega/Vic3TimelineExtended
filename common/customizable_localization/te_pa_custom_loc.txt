@@ -2999,6 +2999,26 @@ te_pa_camp_status_text = {
 		localization_key = te_pa_camp_status_4
 	}
 	text = {
+		trigger = { var:te_pa_r_camp_status ?= 6 }
+		localization_key = te_pa_camp_status_6
+	}
+	text = {
+		trigger = { var:te_pa_r_camp_status ?= 7 }
+		localization_key = te_pa_camp_status_7
+	}
+	text = {
+		trigger = { var:te_pa_r_camp_status ?= 8 }
+		localization_key = te_pa_camp_status_8
+	}
+	text = {
+		trigger = { var:te_pa_r_camp_status ?= 9 }
+		localization_key = te_pa_camp_status_9
+	}
+	text = {
+		trigger = { var:te_pa_r_camp_status ?= 10 }
+		localization_key = te_pa_camp_status_10
+	}
+	text = {
 		localization_key = te_pa_camp_status_5
 	}
 }

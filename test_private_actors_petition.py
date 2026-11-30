@@ -1,4 +1,4 @@
-﻿"""Private Actors, the petition for a law or a tariff and the tariffs (docs/systems/mod_systems/private_actors.md
+"""Private Actors, the petition for a law or a tariff and the tariffs (docs/systems/mod_systems/private_actors.md
 § Politics at Home; plan Task 5b).
 
 What is pinned here:

@@ -1021,7 +1021,7 @@ law, or to its executive's interest group when no side does:
 | When | The money buys |
 |---|---|
 | During an election campaign | Momentum for the party whose interest groups stand best on the firm's law. You get one notification a campaign when the firms together have bought one party more than a medium election event would |
-| At other times, from a firm campaigning for a law (see [Petitions for a law or a tariff](#petitions-for-a-law-or-a-tariff)) | Support for the political movement with most support that stands for the law, or against the one that stands against it: up to 25% more or less pull on pops in every state, fading over about three years once the money stops, with money for and against a movement canceling out. It shows as Money from Firms in your country's modifiers. With no such movement, patronage |
+| At other times, from a firm campaigning for a law (see [Petitions for a law or a tariff](#petitions-for-a-law-or-a-tariff)) | Support for the political movement with most support that stands for the law, or against the one that stands against it: up to 25% more or less pull on pops in every state (no firm funds an insurrectionary movement, and none funds or works against a cultural or religious movement), fading over about three years once the money stops, with money for and against a movement canceling out. It shows as Money from Firms in your country's modifiers. With no such movement, patronage |
 | At any other time, or without elections | Patronage: political strength for the interest group that stands best on its law, up to +20%, fading over about three years once the money stops. It shows as Patronage from Firms in your country's modifiers |
 
 If the party it backed is in government after the election, or the group it
@@ -1064,14 +1064,17 @@ you for what would serve that goal:
 | A Friendly Law | The law you could enact that would favor it most, drawn at its turn among those that favor it as much. A trade policy counts: Free Trade for a firm whose market exports its output or imports its inputs, Protectionism for one whose output your market imports, and under Isolationism or its variants any of Free Trade, Mercantilism and Protectionism for an exporter. No firm asks for Isolationism or its variants, or for any trade policy while forced market opening holds. While a law is being enacted, a firm asks only for one it favors more |
 | Labor Peace | The labor law you could enact that would favor it most, leaving out any that a political movement with 5% support or more opposes. While a law is being enacted, a firm asks only for one it favors more |
 
-A firm asks for a law only once it would probably pass: its chance of success
-is 25% or more, and no political movement that opposes it has 10% support and
-25% activism, or is insurrectionary, since enacting a law such a movement
-opposes drives its activism up. Your country also hears only one petition for a
-law every five years, whichever firm asks and however you answer. Neither holds
-a tariff. Until then the firm campaigns for the law: its page shows
-"Campaigning for" the law with its chance, the 25% it waits for and what holds
-it, and its campaign money goes to the law (see the campaign money table above).
+A firm asks for a law only once it would probably pass: an enactment begun now
+would have a 25% chance or more to advance at each checkpoint, at least 10
+points more than its chance to stall, and no political movement that opposes it
+has 10% support and 25% activism, or is insurrectionary, since enacting a law
+such a movement opposes drives its activism up. Your country also hears only one
+petition for a law every five years, whichever firm asks and however you answer;
+a petition that lapses does not count. Neither holds a tariff. Until then the
+firm campaigns for the law: its page shows "Campaigning for" the law with its
+chances to advance and to stall and what holds it, and its campaign money goes
+to the law (see the campaign money table above). While you enact its law, or
+another law it favors as much, the campaign waits on the enactment.
 Once private ownership has ended, under Command Economy or Cooperative
 Ownership, firms spend no money on politics, and none campaigns or petitions
 for an economic system or a labor law.

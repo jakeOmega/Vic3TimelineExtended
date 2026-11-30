@@ -21512,16 +21512,6 @@ te_pa_mvmoney_movement_corporatist = {
 	state_pop_support_movement_corporatist_mult = 0.25
 }
 
-te_pa_mvmoney_movement_cultural_majority = {
-	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
-	state_pop_support_movement_cultural_majority_mult = 0.25
-}
-
-te_pa_mvmoney_movement_cultural_minority = {
-	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
-	state_pop_support_movement_cultural_minority_mult = 0.25
-}
-
 te_pa_mvmoney_movement_fascist = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
 	state_pop_support_movement_fascist_mult = 0.25
@@ -21605,16 +21595,6 @@ te_pa_mvmoney_movement_radical = {
 te_pa_mvmoney_movement_reactionary = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
 	state_pop_support_movement_reactionary_mult = 0.25
-}
-
-te_pa_mvmoney_movement_religious_majority = {
-	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
-	state_pop_support_movement_religious_majority_mult = 0.25
-}
-
-te_pa_mvmoney_movement_religious_minority = {
-	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
-	state_pop_support_movement_religious_minority_mult = 0.25
 }
 
 te_pa_mvmoney_movement_royalist_absolutist = {

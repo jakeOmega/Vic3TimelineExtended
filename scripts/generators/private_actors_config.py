@@ -132,11 +132,17 @@ NUMBERS = {
     "camp_mv_cap": 0.25,
 }
 
-# The campaign for a law (L2): the enactment chance has no script value the mod has seen stored, so it is read as a
-# ladder of comparisons (enactment_chance_for_law = { target = law_type:<law> value > N }, the form read in game on
-# 2026-11-30) in steps of this size from 0 to 1, a binary search of five comparisons a reading; the surfaces show the
-# step reached ("about 20%").
-CHANCE_STEP = 0.05
+# The campaign for a law (the third pass's laws track, L1): the movement types whose movement money is left out, for
+# and against, though their pop-support modifier is registered. The owner's standing rule: no mechanic that targets a
+# culture or a religion, so no firm's money moves a movement of a culture's or a religion's own (a minority's rights,
+# a majority's supremacy). The page and the petition box still name such a movement where it opposes a law, and it
+# still blocks a petition (te_pa_mv_backfires) and Labor Peace's law (te_pa_mv_lp_blocks).
+MOVEMENT_MONEY_EXCLUDED = (
+    "movement_cultural_majority",
+    "movement_cultural_minority",
+    "movement_religious_majority",
+    "movement_religious_minority",
+)
 
 # The concession's pull on vanilla's buildings (gen_pa_concession_pull.py): False writes its INJECT file with no
 # INJECT in it, the fallback if the engine turns out to sum an INJECTed ai_value with vanilla's field rather than

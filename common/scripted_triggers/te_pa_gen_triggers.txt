@@ -8073,16 +8073,19 @@ te_pa_gen_ig_business_hostile = {
 # The campaign for a law (the third pass's laws track; te_pa_campaign_effects.txt, _triggers.txt and _values.txt call
 # these). A firm that would petition for a law (asks 1, 4 and 5) campaigns for it while it is not ripe, and petitions
 # once the law would probably pass and no strong, angry movement stands against it. Each reading takes one law by its
-# number in the law table, from one of two places: a firm's te_pa_want_law (company scope, its home read through owner:
-# the law it would petition for, written at its turn by te_pa_camp_turn) or its country's te_pa_pt_law (country scope:
-# the petition under way, for the petition box and te_pa.4). A law the table signs for no firm has no branch.
+# number in the law table, from one of three places: a firm's te_pa_want_law (company scope, its home read through
+# owner: the law it would petition for, written at its turn by te_pa_camp_turn: ripeness), its te_pa_camp_law (the
+# same: its campaign's law, the readings for its page and its money, which an enactment can hold apart from the law it
+# would petition for now) or its country's te_pa_pt_law (country scope: the petition under way, for the petition box
+# and te_pa.4). A law the table signs for no firm has no branch.
 #
-# The chance (te_pa_gen_<want|pt>_chance): enactment_chance_for_law = { target = law_type:<law> value > N }, the form
-# read in game on 2026-11-30 (Free Trade 0.24, Right to Associate 0.30 in 1836 Britain; any other key for the law is
-# accepted silently and reads 0, so every comparison here names target and test_gen_private_actors.py holds that). The
-# value is the highest step of private_actors_config.CHANCE_STEP the chance passes, 0 to 1, by a binary search of five
-# comparisons (each step's line a thousandth below it, as the comparison is strict); a law in force or one that cannot
-# be enacted reads its 0.05.
+# The chances (te_pa_gen_<want|pt>_chance, the chance an enactment advances at a checkpoint, and
+# te_pa_gen_<want|pt>_stall, the chance it stalls; 0 to 1): the quoted call forms "enactment_chance_for_law(law_type:
+# <law>)" and "stall_chance_for_law(law_type:<law>)" in country scope, which store the exact number (read in game on
+# 2026-11-30, 1836 Britain: Free Trade 0.246 and 0.356, Census Voting 0.305 and 0.098; vanilla's own estimate of a
+# law's chance, law_estimated_pass_chance in negotiation_values.txt, is the first less the second). The block form
+# takes target = law_type:<law>; any other key is accepted silently and reads 0, so test_private_actors_campaign.py
+# holds every read here to these two forms. A law in force or one that cannot be enacted reads 0.05 to advance.
 # The movements (te_pa_gen_<want|pt>_against = { TEST }, te_pa_gen_<want|pt>_mv_<for|against> = { TEST SAVE }): a
 # political movement of the country whose stance on the law, against the law in force in its group
 # (law_enactment_stance), is below neutral (against) or above it (for), and which passes the movement trigger TEST.
@@ -8141,6 +8144,64 @@ te_pa_gen_want_against = {
 		AND = { var:te_pa_want_law ?= 54 owner = { any_political_movement = { law_enactment_stance = { law = law_type:law_free_trade value < neutral } $TEST$ = yes } } }
 		AND = { var:te_pa_want_law ?= 55 owner = { any_political_movement = { law_enactment_stance = { law = law_type:law_protectionism value < neutral } $TEST$ = yes } } }
 		AND = { var:te_pa_want_law ?= 56 owner = { any_political_movement = { law_enactment_stance = { law = law_type:law_mercantilism value < neutral } $TEST$ = yes } } }
+	}
+}
+
+# Scope: a company, its home read through owner. Some political movement stands against the law numbered by te_pa_camp_law
+# (law_enactment_stance below neutral) and passes the movement trigger TEST.
+te_pa_gen_camp_against = {
+	OR = {
+		AND = { var:te_pa_camp_law ?= 1 owner = { any_political_movement = { law_enactment_stance = { law = law_type:law_traditionalism value < neutral } $TEST$ = yes } } }
+		AND = { var:te_pa_camp_law ?= 2 owner = { any_political_movement = { law_enactment_stance = { law = law_type:law_interventionism value < neutral } $TEST$ = yes } } }
+		AND = { var:te_pa_camp_law ?= 3 owner = { any_political_movement = { law_enactment_stance = { law = law_type:law_agrarianism value < neutral } $TEST$ = yes } } }
+		AND = { var:te_pa_camp_law ?= 4 owner = { any_political_movement = { law_enactment_stance = { law = law_type:law_industry_banned value < neutral } $TEST$ = yes } } }
+		AND = { var:te_pa_camp_law ?= 5 owner = { any_political_movement = { law_enactment_stance = { law = law_type:law_extraction_economy value < neutral } $TEST$ = yes } } }
+		AND = { var:te_pa_camp_law ?= 6 owner = { any_political_movement = { law_enactment_stance = { law = law_type:law_laissez_faire value < neutral } $TEST$ = yes } } }
+		AND = { var:te_pa_camp_law ?= 7 owner = { any_political_movement = { law_enactment_stance = { law = law_type:law_cooperative_ownership value < neutral } $TEST$ = yes } } }
+		AND = { var:te_pa_camp_law ?= 8 owner = { any_political_movement = { law_enactment_stance = { law = law_type:law_command_economy value < neutral } $TEST$ = yes } } }
+		AND = { var:te_pa_camp_law ?= 9 owner = { any_political_movement = { law_enactment_stance = { law = law_type:law_no_workers_rights value < neutral } $TEST$ = yes } } }
+		AND = { var:te_pa_camp_law ?= 10 owner = { any_political_movement = { law_enactment_stance = { law = law_type:law_regulatory_bodies value < neutral } $TEST$ = yes } } }
+		AND = { var:te_pa_camp_law ?= 11 owner = { any_political_movement = { law_enactment_stance = { law = law_type:law_worker_protections value < neutral } $TEST$ = yes } } }
+		AND = { var:te_pa_camp_law ?= 12 owner = { any_political_movement = { law_enactment_stance = { law = law_type:law_child_labor_allowed value < neutral } $TEST$ = yes } } }
+		AND = { var:te_pa_camp_law ?= 14 owner = { any_political_movement = { law_enactment_stance = { law = law_type:law_compulsory_primary_school value < neutral } $TEST$ = yes } } }
+		AND = { var:te_pa_camp_law ?= 15 owner = { any_political_movement = { law_enactment_stance = { law = law_type:law_guild_system value < neutral } $TEST$ = yes } } }
+		AND = { var:te_pa_camp_law ?= 16 owner = { any_political_movement = { law_enactment_stance = { law = law_type:law_combination_acts value < neutral } $TEST$ = yes } } }
+		AND = { var:te_pa_camp_law ?= 17 owner = { any_political_movement = { law_enactment_stance = { law = law_type:law_anti_strike_laws value < neutral } $TEST$ = yes } } }
+		AND = { var:te_pa_camp_law ?= 18 owner = { any_political_movement = { law_enactment_stance = { law = law_type:law_right_to_associate value < neutral } $TEST$ = yes } } }
+		AND = { var:te_pa_camp_law ?= 19 owner = { any_political_movement = { law_enactment_stance = { law = law_type:law_corporatized_unions value < neutral } $TEST$ = yes } } }
+		AND = { var:te_pa_camp_law ?= 20 owner = { any_political_movement = { law_enactment_stance = { law = law_type:law_factory_councils value < neutral } $TEST$ = yes } } }
+		AND = { var:te_pa_camp_law ?= 22 owner = { any_political_movement = { law_enactment_stance = { law = law_type:law_pro_labor_ministry_of_labor value < neutral } $TEST$ = yes } } }
+		AND = { var:te_pa_camp_law ?= 23 owner = { any_political_movement = { law_enactment_stance = { law = law_type:law_pro_capital_ministry_of_labor value < neutral } $TEST$ = yes } } }
+		AND = { var:te_pa_camp_law ?= 24 owner = { any_political_movement = { law_enactment_stance = { law = law_type:law_guilds_chartered_monopolies value < neutral } $TEST$ = yes } } }
+		AND = { var:te_pa_camp_law ?= 25 owner = { any_political_movement = { law_enactment_stance = { law = law_type:law_freedom_of_contract value < neutral } $TEST$ = yes } } }
+		AND = { var:te_pa_camp_law ?= 26 owner = { any_political_movement = { law_enactment_stance = { law = law_type:law_trust_busting value < neutral } $TEST$ = yes } } }
+		AND = { var:te_pa_camp_law ?= 27 owner = { any_political_movement = { law_enactment_stance = { law = law_type:law_regulated_utilities value < neutral } $TEST$ = yes } } }
+		AND = { var:te_pa_camp_law ?= 28 owner = { any_political_movement = { law_enactment_stance = { law = law_type:law_dirigisme value < neutral } $TEST$ = yes } } }
+		AND = { var:te_pa_camp_law ?= 29 owner = { any_political_movement = { law_enactment_stance = { law = law_type:law_command_cooperative_economy value < neutral } $TEST$ = yes } } }
+		AND = { var:te_pa_camp_law ?= 31 owner = { any_political_movement = { law_enactment_stance = { law = law_type:law_fossil_expansion_moratorium value < neutral } $TEST$ = yes } } }
+		AND = { var:te_pa_camp_law ?= 32 owner = { any_political_movement = { law_enactment_stance = { law = law_type:law_managed_fossil_phaseout value < neutral } $TEST$ = yes } } }
+		AND = { var:te_pa_camp_law ?= 33 owner = { any_political_movement = { law_enactment_stance = { law = law_type:law_unrestricted_automation value < neutral } $TEST$ = yes } } }
+		AND = { var:te_pa_camp_law ?= 34 owner = { any_political_movement = { law_enactment_stance = { law = law_type:law_robot_tax value < neutral } $TEST$ = yes } } }
+		AND = { var:te_pa_camp_law ?= 35 owner = { any_political_movement = { law_enactment_stance = { law = law_type:law_human_labor_quotas value < neutral } $TEST$ = yes } } }
+		AND = { var:te_pa_camp_law ?= 36 owner = { any_political_movement = { law_enactment_stance = { law = law_type:law_automation_dividend value < neutral } $TEST$ = yes } } }
+		AND = { var:te_pa_camp_law ?= 37 owner = { any_political_movement = { law_enactment_stance = { law = law_type:law_no_ip_protection value < neutral } $TEST$ = yes } } }
+		AND = { var:te_pa_camp_law ?= 38 owner = { any_political_movement = { law_enactment_stance = { law = law_type:law_creative_commons value < neutral } $TEST$ = yes } } }
+		AND = { var:te_pa_camp_law ?= 39 owner = { any_political_movement = { law_enactment_stance = { law = law_type:law_traditional_ip_protection value < neutral } $TEST$ = yes } } }
+		AND = { var:te_pa_camp_law ?= 40 owner = { any_political_movement = { law_enactment_stance = { law = law_type:law_strict_ip_protection value < neutral } $TEST$ = yes } } }
+		AND = { var:te_pa_camp_law ?= 41 owner = { any_political_movement = { law_enactment_stance = { law = law_type:law_open_source_innovation value < neutral } $TEST$ = yes } } }
+		AND = { var:te_pa_camp_law ?= 42 owner = { any_political_movement = { law_enactment_stance = { law = law_type:law_state_intellectual_property value < neutral } $TEST$ = yes } } }
+		AND = { var:te_pa_camp_law ?= 43 owner = { any_political_movement = { law_enactment_stance = { law = law_type:law_unregulated_banking value < neutral } $TEST$ = yes } } }
+		AND = { var:te_pa_camp_law ?= 44 owner = { any_political_movement = { law_enactment_stance = { law = law_type:law_free_mutual_banking value < neutral } $TEST$ = yes } } }
+		AND = { var:te_pa_camp_law ?= 45 owner = { any_political_movement = { law_enactment_stance = { law = law_type:law_universal_banking_light_prudence value < neutral } $TEST$ = yes } } }
+		AND = { var:te_pa_camp_law ?= 46 owner = { any_political_movement = { law_enactment_stance = { law = law_type:law_prudential_narrow_banking value < neutral } $TEST$ = yes } } }
+		AND = { var:te_pa_camp_law ?= 47 owner = { any_political_movement = { law_enactment_stance = { law = law_type:law_directed_credit_development_banks value < neutral } $TEST$ = yes } } }
+		AND = { var:te_pa_camp_law ?= 48 owner = { any_political_movement = { law_enactment_stance = { law = law_type:law_state_owned_banking value < neutral } $TEST$ = yes } } }
+		AND = { var:te_pa_camp_law ?= 51 owner = { any_political_movement = { law_enactment_stance = { law = law_type:law_unregulated_donations value < neutral } $TEST$ = yes } } }
+		AND = { var:te_pa_camp_law ?= 52 owner = { any_political_movement = { law_enactment_stance = { law = law_type:law_donation_limits value < neutral } $TEST$ = yes } } }
+		AND = { var:te_pa_camp_law ?= 53 owner = { any_political_movement = { law_enactment_stance = { law = law_type:law_publicly_funded_elections value < neutral } $TEST$ = yes } } }
+		AND = { var:te_pa_camp_law ?= 54 owner = { any_political_movement = { law_enactment_stance = { law = law_type:law_free_trade value < neutral } $TEST$ = yes } } }
+		AND = { var:te_pa_camp_law ?= 55 owner = { any_political_movement = { law_enactment_stance = { law = law_type:law_protectionism value < neutral } $TEST$ = yes } } }
+		AND = { var:te_pa_camp_law ?= 56 owner = { any_political_movement = { law_enactment_stance = { law = law_type:law_mercantilism value < neutral } $TEST$ = yes } } }
 	}
 }
 
@@ -8252,8 +8313,6 @@ te_pa_gen_mv_fundable = {
 		is_political_movement_type = movement_civil_rights
 		is_political_movement_type = movement_communist
 		is_political_movement_type = movement_corporatist
-		is_political_movement_type = movement_cultural_majority
-		is_political_movement_type = movement_cultural_minority
 		is_political_movement_type = movement_fascist
 		is_political_movement_type = movement_feminist
 		is_political_movement_type = movement_german_national
@@ -8271,8 +8330,6 @@ te_pa_gen_mv_fundable = {
 		is_political_movement_type = movement_pro_slavery
 		is_political_movement_type = movement_radical
 		is_political_movement_type = movement_reactionary
-		is_political_movement_type = movement_religious_majority
-		is_political_movement_type = movement_religious_minority
 		is_political_movement_type = movement_royalist_absolutist
 		is_political_movement_type = movement_royalist_constitutional
 		is_political_movement_type = movement_slave_revolt

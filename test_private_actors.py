@@ -1,4 +1,4 @@
-﻿"""Private Actors, the chassis (docs/systems/mod_systems/private_actors.md; plan Task 2).
+"""Private Actors, the chassis (docs/systems/mod_systems/private_actors.md; plan Task 2).
 
 What is pinned here:
 

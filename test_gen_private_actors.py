@@ -1,4 +1,4 @@
-﻿"""gen_private_actors: every company type's sector, the law table against the laws, the committed outputs, a
+"""gen_private_actors: every company type's sector, the law table against the laws, the committed outputs, a
 synthetic type end to end, and the script audits over the generated files.
 
 Run: .venv/bin/python test_gen_private_actors.py

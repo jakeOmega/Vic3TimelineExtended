@@ -1,4 +1,4 @@
-﻿"""Private Actors, politics at home (docs/systems/mod_systems/private_actors.md § Politics at Home; plan Task 5a).
+"""Private Actors, politics at home (docs/systems/mod_systems/private_actors.md § Politics at Home; plan Task 5a).
 
 What is pinned here:
 

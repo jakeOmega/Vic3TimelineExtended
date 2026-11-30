@@ -1206,10 +1206,12 @@ te_pa_row_sync = {
 		te_pa_copy_scope = { FIRM = te_pa_sync_firm FROM = te_pa_pr_defy TO = te_pa_r_defy_state }
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_pp_shown TO = te_pa_r_pp_months }
 		# The third pass's laws track: its campaign for a law (te_pa_camp_row_sync wrote the _shown figures): the law, the
-		# chance read at its last turn, what holds it from a petition, the country's wait left, the months it has
-		# campaigned, and the movement with most support against it and its mood. 0 while it does not campaign.
+		# chances to advance and to stall read at its last turn, what holds it from a petition, the country's wait left,
+		# the months it has campaigned, and the movement with most support against it and its mood. 0 while it does not
+		# campaign.
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_camp_law TO = te_pa_r_camp_law }
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_camp_chance TO = te_pa_r_camp_chance }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_camp_stall TO = te_pa_r_camp_stall }
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_camp_status_shown TO = te_pa_r_camp_status }
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_camp_gap_shown TO = te_pa_r_camp_gap }
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_camp_months_shown TO = te_pa_r_camp_months }

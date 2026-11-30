@@ -1,4 +1,4 @@
-﻿"""Private Actors, the workforce (docs/systems/mod_systems/private_actors.md § The Workforce; plan Task 6).
+"""Private Actors, the workforce (docs/systems/mod_systems/private_actors.md § The Workforce; plan Task 6).
 
 What is pinned here:
 

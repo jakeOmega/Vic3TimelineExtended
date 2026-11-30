@@ -5,9 +5,9 @@ What is pinned here:
 
 - ripeness (L2) and the country's wait (L4) gate a petition for a law (asks 1, 4 and 5) and not a tariff (asks 2 and
   3), read live in te_pa_can_declare_law;
-- every generated reading of the enactment chance names its law with ``target =``, the one key the engine reads (any
-  other is accepted and reads 0), in steps of private_actors_config.CHANCE_STEP from 0 to 1, a binary search of five
-  comparisons, and every movement reading compares law_enactment_stance with neutral;
+- every reading of the chances to advance and to stall uses a form read in game (the block form's ``target =``, any
+  other key accepted and read as 0, or the quoted call that stores the number), one branch a law from each source, and
+  ripeness reads both and the margin; every movement reading compares law_enactment_stance with neutral;
 - the campaign's state: it begins where the firm cannot petition now, ends with a line when its law or ask changes
   (182 when the law is in force), becomes the petition silently, is read at each turn, and is cleared with the firm;
 - Labor Peace leaves out a labor law a movement of 5% support opposes (L3), and #2169: the labor pick draws among ties,
@@ -111,45 +111,69 @@ class GateTest(unittest.TestCase):
         self.assertIn("te_pa_camp_resume = yes", block(CORE_EFFECTS, "te_pa_resume"))
 
 
-class ChanceLadderTest(unittest.TestCase):
-    """The generated readings: target = in every chance read (the silent-zero trap), five comparisons a reading."""
+CHANCE_TRIGGERS = ("enactment_chance_for_law", "stall_chance_for_law")
+# the forms read in game on 2026-11-30: the block form names target; the quoted call stores the number
+BLOCK_FORM = re.compile(r"^ target = law_type:law_\w+ value [<>]=? [\d.]+ $")
+QUOTED_FORM = re.compile(r'^"(?:root\.)?(?:enactment|stall)_chance_for_law\((?:law_type:law_\w+|scope:\w+)\)"$')
 
-    @classmethod
-    def setUpClass(cls):
-        cls.values = text(GEN_VALUES)
 
-    def test_every_chance_read_names_target(self):
-        script = "\n".join(re.sub(r"#[^\n]*", "", text(p)) for p in (GEN_VALUES, GEN_TRIGGERS, GEN_EFFECTS))
-        reads = re.findall(r"enactment_chance_for_law(?:_without_enactment_modifier)? = \{([^}]*)\}", script)
-        self.assertGreater(len(reads), 1000)
-        for body in reads:
-            self.assertRegex(body, r"^ target = law_type:law_\w+ value > [\d.]+ $", body)
-        # nor does any hand-written file read it another way
-        for path in sorted((ROOT / "common").rglob("te_pa_*.txt")):
+class ChanceReadTest(unittest.TestCase):
+    """The generated readings of both chances: only the forms read in game (the silent-zero trap), one branch a law."""
+
+    def test_every_chance_read_uses_a_proven_form(self):
+        n = 0
+        for path in sorted((ROOT / "common").rglob("*.txt")) + sorted((ROOT / "events").rglob("*.txt")):
             body = re.sub(r"#[^\n]*", "", path.read_text(encoding="utf-8-sig"))
-            for m in re.finditer(r"enactment_chance_for_law\w* = \{([^}]*)\}", body):
-                with self.subTest(path=path.name):
-                    self.assertIn("target = law_type:", m.group(1))
+            for trigger in CHANCE_TRIGGERS:
+                for m in re.finditer(rf"{trigger}(?:_without_enactment_modifier)?\b", body):
+                    n += 1
+                    rest = body[m.end():m.end() + 200]
+                    start = body[max(0, m.start() - 6):m.start()]
+                    with self.subTest(path=path.name, at=m.start()):
+                        if rest.startswith(" = {"):
+                            self.assertRegex(rest[4:rest.index("}")], BLOCK_FORM)
+                        else:
+                            # a quoted call: from its opening quote to its closing one
+                            q0 = body.rindex('"', 0, m.start())
+                            q1 = body.index('"', m.end())
+                            self.assertRegex(body[q0:q1 + 1], QUOTED_FORM)
+                            self.assertNotIn("\n", start)
+        self.assertGreater(n, 200)
 
-    def test_the_ladder_is_a_binary_search_of_steps(self):
-        for name in ("te_pa_gen_want_chance", "te_pa_gen_pt_chance"):
-            body = block(GEN_VALUES, name)
-            first = body[:body.index("\n\t}", body.index("if = {"))]
-            lines = sorted({float(x) for x in re.findall(r"value > ([\d.]+)", first)})
-            steps = round(1 / cfg.CHANCE_STEP)
-            self.assertEqual(len(lines), steps, name)
-            self.assertEqual(lines, [round(k * cfg.CHANCE_STEP - 0.001, 3) for k in range(1, steps + 1)])
-            leaves = sorted({float(x) for x in re.findall(r"\n\t+value = ([\d.]+)", first)})
-            self.assertEqual(leaves, [round(k * cfg.CHANCE_STEP, 3) for k in range(0, steps + 1)])
-            # nesting: no more than five comparisons on any path (21 leaves)
-            depth = max(len(m.group(1)) for m in re.finditer(r"\n(\t+)limit = \{ (?:owner = \{ )?enactment", first))
-            self.assertLessEqual(depth, 2 + 5, name)
+    def test_both_chances_one_branch_a_law_from_each_source(self):
+        signed = len(re.findall(r"if = \{ limit = \{ var:te_pa_want_law \?= \d+ \}",
+                                block(GEN_VALUES, "te_pa_gen_want_chance")))
+        self.assertGreater(signed, 40)
+        for part, var, owner in (("want", "te_pa_want_law", True), ("camp", "te_pa_camp_law", True),
+                                 ("pt", "te_pa_pt_law", False)):
+            for name, trigger in (("chance", "enactment_chance_for_law"), ("stall", "stall_chance_for_law")):
+                body = block(GEN_VALUES, f"te_pa_gen_{part}_{name}")
+                with self.subTest(part=part, name=name):
+                    branches = re.findall(rf"limit = \{{ var:{var} \?= (\d+) \}} (owner = \{{ )?add = \"{trigger}"
+                                          r"\(law_type:(law_\w+)\)\"", body)
+                    self.assertEqual(len(branches), signed)
+                    self.assertEqual(len({n for n, _o, _l in branches}), signed)
+                    self.assertTrue(all(bool(o) == owner for _n, o, _l in branches))
+                    self.assertIn("\tvalue = 0\n", body)
+        self.assertFalse(hasattr(cfg, "CHANCE_STEP"), "the ladder is gone")
 
-    def test_the_two_sources(self):
-        self.assertIn("limit = { var:te_pa_want_law ?= ", block(GEN_VALUES, "te_pa_gen_want_chance"))
-        self.assertIn("owner = { enactment_chance_for_law", block(GEN_VALUES, "te_pa_gen_want_chance"))
-        self.assertIn("limit = { var:te_pa_pt_law ?= ", block(GEN_VALUES, "te_pa_gen_pt_chance"))
-        self.assertNotIn("owner = {", block(GEN_VALUES, "te_pa_gen_pt_chance"))
+    def test_ripe_reads_both_and_the_margin(self):
+        ripe = block(CAMP_TRIGGERS, "te_pa_want_ripe")
+        self.assertIn("te_pa_gen_want_chance >= te_pa_pt_chance_min", ripe)
+        self.assertIn("te_pa_want_margin_value >= te_pa_pt_margin_min", ripe)
+        margin = block(CAMP_VALUES, "te_pa_want_margin_value")
+        self.assertIn("value = te_pa_gen_want_chance", margin)
+        self.assertIn("subtract = te_pa_gen_want_stall", margin)
+        self.assertIn("subtract = te_pa_gen_pt_stall", block(CAMP_VALUES, "te_pa_pt_margin_value"))
+        values = text(CAMP_VALUES)
+        self.assertRegex(values, r"(?m)^te_pa_pt_chance_min = 0\.25$")
+        self.assertRegex(values, r"(?m)^te_pa_pt_margin_min = 0\.1$")
+        # cached on the firm at its turn, exact, from its campaign's own law
+        read = block(CAMP_EFFECTS, "te_pa_camp_read")
+        self.assertIn("set_variable = { name = te_pa_camp_chance value = te_pa_gen_camp_chance }", read)
+        self.assertIn("set_variable = { name = te_pa_camp_stall value = te_pa_gen_camp_stall }", read)
+        self.assertIn("te_pa_drop = { VAR = te_pa_camp_stall }", block(CAMP_EFFECTS, "te_pa_camp_drop"))
+        self.assertIn("FROM = te_pa_camp_stall TO = te_pa_r_camp_stall", block(CORE_EFFECTS, "te_pa_row_sync"))
 
     def test_every_movement_read_compares_with_neutral(self):
         effects, triggers = text(GEN_EFFECTS), text(GEN_TRIGGERS)
@@ -159,10 +183,13 @@ class ChanceLadderTest(unittest.TestCase):
         against = block(GEN_TRIGGERS, "te_pa_gen_want_against")
         self.assertIn("value < neutral } $TEST$ = yes", against)
         for side, op in (("for", ">"), ("against", "<")):
-            body = block(GEN_EFFECTS, f"te_pa_gen_want_mv_{side}")
+            body = block(GEN_EFFECTS, f"te_pa_gen_camp_mv_{side}")
             self.assertIn(f"value {op} neutral }} $TEST$ = yes", body)
             self.assertIn("order_by = political_movement_support", body)
             self.assertIn("clear_saved_scope = $SAVE$", body)
+        # only the picks some caller reads are generated
+        picks = set(re.findall(r"(?m)^(te_pa_gen_\w+_mv_(?:for|against)) = \{", effects))
+        self.assertEqual(picks, {"te_pa_gen_camp_mv_for", "te_pa_gen_camp_mv_against", "te_pa_gen_pt_mv_against"})
 
 
 class CampaignStateTest(unittest.TestCase):
@@ -302,11 +329,15 @@ class OwnershipEndedTest(unittest.TestCase):
         law_asks = can[can.index("limit = { te_pa_pt_would_ask_law = yes }"):]
         self.assertIn("te_pa_camp_law_allowed = { VAR = te_pa_want_law }", law_asks)
         self.assertEqual(can.count("te_pa_camp_law_allowed"), 1)  # the tariff asks are not held by it
-        for pick in ("te_pa_gen_law_pick_open", "te_pa_gen_labor_pick_open"):
+        for pick, count in (("te_pa_gen_law_pick_open", 2), ("te_pa_gen_labor_pick_open", 2),
+                            ("te_pa_gen_law_pick_in_force", 1)):
             body = block(GEN_EFFECTS, pick)
             with self.subTest(pick=pick):
                 self.assertLess(body.index("set_variable = { name = te_pa_g_law_try value = $N$ }"), body.index("if = {"))
-                self.assertEqual(body.count("te_pa_camp_law_allowed = { VAR = te_pa_g_law_try }"), 2)
+                self.assertEqual(body.count("te_pa_camp_law_allowed = { VAR = te_pa_g_law_try }"), count)
+        # the in-force pick runs before the drop, so its try number is gone after the pick too
+        whole = block(GEN_EFFECTS, "te_pa_gen_law_pick")
+        self.assertLess(whole.rindex("te_pa_gen_law_pick_in_force = {"), whole.index("te_pa_drop = { VAR = te_pa_g_law_try }"))
         for pick in ("te_pa_gen_law_pick", "te_pa_gen_labor_law_pick"):
             self.assertIn("te_pa_drop = { VAR = te_pa_g_law_try }", block(GEN_EFFECTS, pick))
         # no other test of the question anywhere: the one trigger is the rule
@@ -434,13 +465,15 @@ class MovementMoneyTest(unittest.TestCase):
                 self.assertIn(f' te_pa_mvname_{movement}:0 "${movement}_short$ $te_pa_mv_word$"', loc)
 
     def test_one_signed_total_and_one_refresh_site(self):
-        effects = "\n".join(text(p) for p in sorted((ROOT / "common").rglob("*.txt"))
-                            if p.suffix == ".txt" and "scripted_effects" in str(p) or "on_actions" in str(p))
+        # every script file: scripted effects, on-actions, events, journal entries and the rest
+        script = sorted((ROOT / "common").rglob("*.txt")) + sorted((ROOT / "events").rglob("*.txt"))
+        self.assertTrue(any("journal_entries" in str(p) for p in script))
+        effects = "\n".join(p.read_text(encoding="utf-8-sig") for p in script)
         self.assertEqual(len(re.findall(r"add_modifier = \{ name = te_pa_mvmoney_", effects)), len(self.fields))
         quarter = block(GEN_EFFECTS, "te_pa_gen_mvm_quarter")
         self.assertEqual(quarter.count("add_modifier = { name = te_pa_mvmoney_"), len(self.fields))
         # its one caller, the country's quarter, beside patronage's
-        callers = [p.name for p in sorted((ROOT / "common").rglob("*.txt")) if re.search(
+        callers = [p.name for p in script if re.search(
             r"(?m)^\s*te_pa_gen_mvm_quarter = yes", p.read_text(encoding="utf-8-sig"))]
         self.assertEqual(callers, ["te_pa_politics_effects.txt"])
         politics_quarter = block(POLITICS_EFFECTS, "te_pa_politics_quarter")
@@ -483,8 +516,8 @@ class MovementMoneyTest(unittest.TestCase):
         self.assertLess(law.index("te_pa_campaign_spend"), law.index("remove_variable = te_pa_cm_camp"))
         # the movement for the law first, then the one against it; a press alternates where both are found
         mv = block(CAMP_EFFECTS, "te_pa_camp_mv_pick")
-        self.assertIn("te_pa_gen_want_mv_for = { TEST = te_pa_mv_money_counts SAVE = te_pa_cm_mv_for }", mv)
-        self.assertIn("te_pa_gen_want_mv_against = { TEST = te_pa_mv_money_counts SAVE = te_pa_cm_mv_against }", mv)
+        self.assertIn("te_pa_gen_camp_mv_for = { TEST = te_pa_mv_money_for SAVE = te_pa_cm_mv_for }", mv)
+        self.assertIn("te_pa_gen_camp_mv_against = { TEST = te_pa_mv_money_counts SAVE = te_pa_cm_mv_against }", mv)
         self.assertIn("te_pa_v_press > 0", mv)
         self.assertLess(mv.index("else_if = {\n\t\tlimit = { exists = scope:te_pa_cm_mv_for }"),
                         mv.index("else_if = {\n\t\tlimit = { exists = scope:te_pa_cm_mv_against }"))
@@ -547,7 +580,7 @@ class MovementMoneyTest(unittest.TestCase):
         gui = text("gui/te_pa_widgets.gui")
         self.assertIn("datamodel = \"[Country.MakeScope.GetList('te_pa_mv_view')]\"", gui)
         self.assertIn("IsDataModelEmpty( Country.MakeScope.GetList('te_pa_mv_view') )", gui)
-        # the Nation tab's entry: All Modifiers alone, as the laboratories' (36 types, past a section's MAX_GROUP)
+        # the Nation tab's entry: All Modifiers alone, as the laboratories' (32 types, at a section's MAX_GROUP)
         sys.path.insert(0, str(ROOT / "scripts" / "generators"))
         import gen_nation_tab
 
@@ -566,7 +599,7 @@ class SelfCheckTest(unittest.TestCase):
     def test_both_log_ok_and_broken_and_are_listed_with_a_fallback(self):
         debug = text(DEBUG_EFFECTS)
         table = text(PLAYTEST)
-        for name in ("law_camp_chance", "law_camp_mv_modifier"):
+        for name in ("law_camp_chance", "law_camp_chance_enacting", "law_camp_mv_modifier"):
             with self.subTest(name=name):
                 self.assertIn(f"TE_SELF_CHECK OK {name} ", debug)
                 self.assertIn(f"TE_SELF_CHECK BROKEN {name} ", debug)
@@ -587,8 +620,19 @@ class SelfCheckTest(unittest.TestCase):
         self.assertIn("global_var:te_pa_sc_cc_n >= 10", check)
         self.assertIn("var:te_pa_camp_chance > 0.05", check)
         self.assertIn("global_var:te_pa_sc_cc_max > global_var:te_pa_sc_cc_min", check)
-        for var in ("n", "above", "min", "max", "law"):
+        # both numbers: none outside 0 to 1
+        for line in ("var:te_pa_camp_chance > 1", "var:te_pa_camp_chance < 0", "var:te_pa_camp_stall > 1",
+                     "var:te_pa_camp_stall < 0", "global_var:te_pa_sc_cc_wild < 1",
+                     "global_var:te_pa_sc_cc_smax > global_var:te_pa_sc_cc_smin"):
+            self.assertIn(line, check)
+        for var in ("n", "above", "wild", "min", "max", "smin", "smax", "law"):
             self.assertIn(f"remove_global_variable = te_pa_sc_cc_{var}", check)
+        # item L's arm: readings while the country enacts another law, five, once a game
+        arm = check[check.index("law_camp_chance_enacting: any reading"):]
+        self.assertIn("owner = { enacting_any_law = yes }", arm)
+        self.assertIn("te_pa_camp_law_enacting = no", arm)
+        self.assertIn("NOT = { has_global_variable = te_pa_sc_cce_done }", arm)
+        self.assertIn("global_var:te_pa_sc_cce_n >= 5", arm)
 
     def test_the_movement_check_is_armed_between_the_remove_and_the_add_of_a_fresh_total(self):
         quarter = block(GEN_EFFECTS, "te_pa_gen_mvm_quarter")
@@ -613,6 +657,111 @@ class SelfCheckTest(unittest.TestCase):
         read = block(DEBUG_EFFECTS, "te_pa_debug_camp_mv_read")
         self.assertIn("te_history_month_index > var:te_pa_sc_cmm_month", read)
         self.assertIn("te_pa_sc_cmm_gap < te_pa_sc_cmm_tolerance", read)
+
+
+class ReviewFixesTest(unittest.TestCase):
+    """The break-it review of 2026-11-30 (items B to I and K)."""
+
+    def test_b_one_spend_a_turn_while_a_law_with_a_stance_is_enacted(self):
+        money = block(CAMP_TRIGGERS, "te_pa_can_law_campaign_but_money")
+        self.assertIn("te_pa_stake_is_enacting = no", money)
+        self.assertIn("te_pa_stake_is_enacting = no", block(POLITICS_TRIGGERS, "te_pa_can_campaign_but_money"))
+        # paused while an enactment holds the campaign
+        self.assertIn("te_pa_camp_law_enacting = no", money)
+        self.assertIn("te_pa_camp_held_by_enactment = no", money)
+        self.assertIn("te_pa_can_law_campaign_but_money = yes", block(CAMP_TRIGGERS, "te_pa_can_law_campaign"))
+
+    def test_d_an_exposure_names_the_author_of_its_movement_lines(self):
+        verbs = set(re.findall(r"var:te_pa_l_verb \?= (\d+)", block(POLITICS_TRIGGERS, "te_pa_ledger_verb_of_cm")))
+        self.assertEqual(verbs, {"43", "44", "183", "184"})
+        self.assertIn("te_pa_ledger_reveal = { WHICH = cm }", text(POLITICS_EFFECTS))
+
+    def test_e_and_f_the_page_promises_no_petition_that_cannot_come(self):
+        status = block(CAMP_VALUES, "te_pa_camp_status_value")
+        order = [int(c) for c in re.findall(r"\} value = (\d+) \}", status)]
+        self.assertEqual(order, [8, 9, 1, 2, 10, 3, 4, 6, 7])
+        self.assertIn("value = 5", status.split("\n")[2])
+        self.assertIn("te_pa_goal_score_value < te_pa_pt_score } value = 6", status)
+        self.assertIn("has_variable = te_pa_pl_kind } value = 7", status)
+        self.assertIn("te_pa_camp_margin_value < te_pa_pt_margin_min } value = 10", status)
+        # every code has its text, and the declaration's own tests on the firm are all covered before 5
+        container = block(CUSTOM_LOC, "te_pa_camp_status_text")
+        loc = text("localization/english/te_miscellaneous_l_english.yml")
+        for code in (1, 2, 3, 4, 6, 7, 8, 9, 10):
+            with self.subTest(code=code):
+                self.assertRegex(container, rf"var:te_pa_r_camp_status \?= {code} \}}\s*localization_key = "
+                                            rf"te_pa_camp_status_{code}\b")
+                self.assertRegex(loc, rf"(?m)^ te_pa_camp_status_{code}:0 ")
+        can = block(POLITICS_TRIGGERS, "te_pa_can_declare_law")
+        for test in ("te_pa_goal_score_value >= te_pa_pt_score", "te_pa_v_conn >= te_pa_pt_conn",
+                     "NOT = { has_variable = te_pa_pl_kind }"):
+            self.assertIn(test, can)
+
+    def test_f_an_enactment_holds_a_campaign_rather_than_ending_it(self):
+        keeps = block(CAMP_TRIGGERS, "te_pa_camp_keeps")
+        self.assertRegex(keeps, r"te_pa_camp_goal_asks = yes\s*OR = \{\s*te_pa_camp_law_enacting = yes\s*"
+                                r"te_pa_camp_held_by_enactment = yes")
+        enacting = block(CAMP_TRIGGERS, "te_pa_camp_law_enacting")
+        self.assertIn("te_pa_enacting_law_firm >= te_pa_v_camp_law", enacting)
+        self.assertIn("te_pa_enacting_law_firm <= te_pa_v_camp_law", enacting)
+        held = block(CAMP_TRIGGERS, "te_pa_camp_held_by_enactment")
+        self.assertIn("owner = { enacting_any_law = yes }", held)
+        self.assertIn("te_pa_camp_law_enacting = no", held)
+        for pick, best in (("law", "te_pa_v_law_best"), ("labor", "te_pa_v_labor_best")):
+            self.assertIn(f"{best} > 0", held)
+            self.assertIn(f"var:te_pa_g_{pick}_best_law >= te_pa_v_camp_law", held)
+            self.assertIn(f"var:te_pa_g_{pick}_best_law <= te_pa_v_camp_law", held)
+        # the goal and the ask still match: a change of goal ends it whatever is enacted
+        asks = set(re.findall(r"var:te_pa_camp_ask \?= (\d)\s*var:te_pa_goal \?= (\d)",
+                              block(CAMP_TRIGGERS, "te_pa_camp_goal_asks")))
+        self.assertEqual(asks, {("1", "4"), ("4", "1"), ("5", "6")})
+        # the readings for the page are its campaign's law's, not the want's
+        read = block(CAMP_EFFECTS, "te_pa_camp_read")
+        self.assertNotIn("te_pa_gen_want_", read)
+        # its law in force after the enactment: 182
+        self.assertIn("te_pa_camp_line = { VERB = 182 }", block(CAMP_EFFECTS, "te_pa_camp_end"))
+
+    def test_g_one_wording_under_publicly_funded_elections(self):
+        money = block(CAMP_VALUES, "te_pa_camp_money_value")
+        self.assertRegex(money, r"else_if = \{ limit = \{ owner = \{ te_pa_ef_public = yes \} \} value = 2 \}")
+        self.assertLess(money.index("te_pa_ef_public"), money.index("te_pa_cm_allowed = no"))
+        for name in ("te_pa_camp_money_line", "te_pa_camp_money_tt"):
+            self.assertRegex(block(CUSTOM_LOC, name), r"var:te_pa_r_camp_money \?= 2 \}\s*localization_key = "
+                                                      r"te_pa_camp_money_law")
+        law = re.search(r'(?m)^ te_pa_camp_money_law:0 "(.*)"$',
+                        text("localization/english/te_miscellaneous_l_english.yml")).group(1)
+        self.assertIn("not known", law)
+
+    def test_h_a_total_gone_at_the_floor_takes_the_secret_records_with_it(self):
+        q = block(CAMP_EFFECTS, "te_pa_mvm_quarter_one")
+        gone = q[q.index("remove_variable = te_pa_mvt_$MV$"):q.index("else = {")]
+        self.assertRegex(gone, r"every_company = \{\s*limit = \{ has_variable = te_pa_cmv_\$MV\$ \}\s*"
+                               r"remove_variable = te_pa_cmv_\$MV\$")
+
+    def test_i_who_may_be_funded(self):
+        self.assertIn("is_insurrectionary = no", block(CAMP_TRIGGERS, "te_pa_mv_money_for"))
+        self.assertIn("te_pa_gen_camp_mv_for = { TEST = te_pa_mv_money_for ", block(CAMP_EFFECTS, "te_pa_camp_mv_pick"))
+        excluded = set(cfg.MOVEMENT_MONEY_EXCLUDED)
+        self.assertEqual(excluded, {"movement_cultural_majority", "movement_cultural_minority",
+                                    "movement_religious_majority", "movement_religious_minority"})
+        fundable = set(re.findall(r"is_political_movement_type = (movement_\w+)",
+                                  block(GEN_TRIGGERS, "te_pa_gen_mv_fundable")))
+        modifiers = set(re.findall(r"(?m)^te_pa_mvmoney_(movement_\w+) = \{", text(GEN_MODIFIERS)))
+        self.assertFalse(excluded & fundable)
+        self.assertFalse(excluded & modifiers)
+        self.assertEqual(fundable, modifiers)
+        # they still count against a law: the page, the box, the backfire and Labor Peace's test read every movement
+        self.assertIn("te_pa_mv_counts", block(CAMP_EFFECTS, "te_pa_camp_read"))
+        doc = text("docs/systems/mod_systems/private_actors.md")
+        self.assertIn("MOVEMENT_MONEY_EXCLUDED", doc)
+
+    def test_k_a_lapse_starts_no_wait(self):
+        doc = text("docs/systems/mod_systems/private_actors.md")
+        self.assertIn("A petition that lapses", doc)
+        lapse = text("common/scripted_effects/te_pa_moves_effects.txt")
+        start = lapse.index("\nte_pa_move_lapse = {")
+        self.assertNotIn("te_pa_pt_law_answered", lapse[start:lapse.index("\n}", start)])
+
 
 if __name__ == "__main__":
     unittest.main()

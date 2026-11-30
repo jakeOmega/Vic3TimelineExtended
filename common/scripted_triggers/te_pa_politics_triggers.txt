@@ -342,6 +342,9 @@ te_pa_ledger_verb_of_cm = {
 	OR = {
 		var:te_pa_l_verb ?= 43
 		var:te_pa_l_verb ?= 44
+		# the third pass's laws track: money given to or spent against a movement (te_pa_camp_mv_lines)
+		var:te_pa_l_verb ?= 183
+		var:te_pa_l_verb ?= 184
 	}
 }
 

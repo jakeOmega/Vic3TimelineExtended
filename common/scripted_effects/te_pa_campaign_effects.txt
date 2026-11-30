@@ -5,13 +5,13 @@
 # law would probably pass and no strong, angry movement stands against it (te_pa_want_ripe, read live by
 # te_pa_can_declare_law); no firm of a country petitions for a law within five years of the last one's answer there.
 # Numbers in te_pa_campaign_values.txt, triggers in te_pa_campaign_triggers.txt; the readings of one law by its number
-# are generated (te_pa_gen_want_*, te_pa_gen_pt_*: gen_private_actors.py).
+# are generated (te_pa_gen_want_*, te_pa_gen_camp_*, te_pa_gen_pt_*: gen_private_actors.py).
 #
 # On the firm (company variables, unset while unused; te_pa_camp_clear drops them with the firm):
 #   te_pa_want_law, te_pa_want_ask (the law it would petition for now and the ask's code, written at each turn by
 #     te_pa_want_pick; unset when its goal asks for no law) | te_pa_camp_law, te_pa_camp_ask, te_pa_camp_month (its
-#     campaign: the law, the ask, the month it began) | te_pa_camp_chance (the enactment chance read at its last turn,
-#     a step of 0.05), te_pa_camp_blocked (1: a movement against it would backfire), te_pa_camp_opp_mv (the number of
+#     campaign: the law, the ask, the month it began) | te_pa_camp_chance, te_pa_camp_stall (the chances that an
+#     enactment of its law advances and stalls at a checkpoint, 0 to 1, read at its last turn), te_pa_camp_blocked (1: a movement against it would backfire), te_pa_camp_opp_mv (the number of
 #     the movement with most support against it, 0 none), te_pa_camp_opp_mood (that movement's mood, 0-4,
 #     te_pa_mv_mood_value)
 # On the country:
@@ -138,19 +138,21 @@ te_pa_camp_line = {
 	}
 }
 
-# Company scope. The campaign's readings, for the page (te_pa_camp_row_sync): the chance as a step of 0.05, whether a
+# Company scope. The campaign's readings of its own law (te_pa_gen_camp_*: an enactment can hold it apart from the law
+# it would petition for now), for the page (te_pa_camp_row_sync): its chances to advance and to stall, whether a
 # movement against it would backfire, and the movement with most support against it and its mood. The declaration
 # reads ripeness live (te_pa_want_ripe), not these.
 te_pa_camp_read = {
-	set_variable = { name = te_pa_camp_chance value = te_pa_gen_want_chance }
+	set_variable = { name = te_pa_camp_chance value = te_pa_gen_camp_chance }
+	set_variable = { name = te_pa_camp_stall value = te_pa_gen_camp_stall }
 	set_variable = { name = te_pa_camp_blocked value = 0 }
 	if = {
-		limit = { te_pa_gen_want_against = { TEST = te_pa_mv_backfires } }
+		limit = { te_pa_gen_camp_against = { TEST = te_pa_mv_backfires } }
 		set_variable = { name = te_pa_camp_blocked value = 1 }
 	}
 	set_variable = { name = te_pa_camp_opp_mv value = 0 }
 	set_variable = { name = te_pa_camp_opp_mood value = 0 }
-	te_pa_gen_want_mv_against = { TEST = te_pa_mv_counts SAVE = te_pa_camp_opp }
+	te_pa_gen_camp_mv_against = { TEST = te_pa_mv_counts SAVE = te_pa_camp_opp }
 	if = {
 		limit = { exists = scope:te_pa_camp_opp }
 		scope:te_pa_camp_opp = {
@@ -170,6 +172,7 @@ te_pa_camp_drop = {
 	te_pa_drop = { VAR = te_pa_camp_ask }
 	te_pa_drop = { VAR = te_pa_camp_month }
 	te_pa_drop = { VAR = te_pa_camp_chance }
+	te_pa_drop = { VAR = te_pa_camp_stall }
 	te_pa_drop = { VAR = te_pa_camp_blocked }
 	te_pa_drop = { VAR = te_pa_camp_opp_mv }
 	te_pa_drop = { VAR = te_pa_camp_opp_mood }
@@ -203,17 +206,17 @@ te_pa_do_law_campaign = {
 # Movement money (L1): where its campaign's money goes when no election campaign takes it
 # ---------------------------------------------------------------------------
 
-# Company scope, te_pa_cm_pick, a campaign's spend (te_pa_cm_camp; its law te_pa_camp_law, which is its te_pa_want_law
-# after its turn's te_pa_camp_turn, so the want readings serve). The movement its money goes to: the one with most
-# support that stands for the law and that the money can move (te_pa_mv_money_counts), else the one with most support
-# that stands against it; a firm with a press, finding both, alternates (te_pa_camp_alt: the press carries its message
+# Company scope, te_pa_cm_pick, a campaign's spend (te_pa_cm_camp; its law te_pa_camp_law, read by te_pa_gen_camp_*).
+# The movement its money goes to: the one with most support that stands for the law and that the money can move, not
+# an insurrectionary one (te_pa_mv_money_for), else the one with most support that stands against it
+# (te_pa_mv_money_counts); a firm with a press, finding both, alternates (te_pa_camp_alt: the press carries its message
 # against). Saves scope:te_pa_cm_mv and sets te_pa_cm_mv_sign (1 for, -1 against); neither where none is found, and
 # patronage follows.
 te_pa_camp_mv_pick = {
 	clear_saved_scope = te_pa_cm_mv
 	te_pa_drop = { VAR = te_pa_cm_mv_sign }
-	te_pa_gen_want_mv_for = { TEST = te_pa_mv_money_counts SAVE = te_pa_cm_mv_for }
-	te_pa_gen_want_mv_against = { TEST = te_pa_mv_money_counts SAVE = te_pa_cm_mv_against }
+	te_pa_gen_camp_mv_for = { TEST = te_pa_mv_money_for SAVE = te_pa_cm_mv_for }
+	te_pa_gen_camp_mv_against = { TEST = te_pa_mv_money_counts SAVE = te_pa_cm_mv_against }
 	if = {
 		limit = {
 			exists = scope:te_pa_cm_mv_for
@@ -347,7 +350,10 @@ te_pa_mvm_take_one = {
 }
 
 # The quarter: the total decays, gone within te_pa_camp_mv_floor of 0, and its modifier's multiplier is the total over
-# te_pa_camp_mv_full_units, -1 to 1 (the generated caller replaces the modifier right after).
+# te_pa_camp_mv_full_units, -1 to 1 (the generated caller replaces the modifier right after). A total gone takes the
+# firms' secret records for its type with it (te_pa_cmv_<type>): money for and against can cancel to nothing while a
+# firm's secret part is still large, and an exposure taking that part back later would leave a later total of the
+# opposite sign.
 te_pa_mvm_quarter_one = {
 	if = {
 		limit = { has_variable = te_pa_mvt_$MV$ }
@@ -359,6 +365,10 @@ te_pa_mvm_quarter_one = {
 			}
 			remove_variable = te_pa_mvt_$MV$
 			te_pa_drop = { VAR = te_pa_mvx_$MV$ }
+			every_company = {
+				limit = { has_variable = te_pa_cmv_$MV$ }
+				remove_variable = te_pa_cmv_$MV$
+			}
 		}
 		else = {
 			set_variable = { name = te_pa_mvx_$MV$ value = var:te_pa_mvt_$MV$ }
