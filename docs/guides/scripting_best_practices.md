@@ -6414,3 +6414,19 @@ group type, whose key is its loc (`ig_landowners`), as Private Actors' campaign 
 ## No Effect Starts a Colony: Script Gives a Claim, Involvement and Colonization Rights, or a Whole State
 
 1.15.2's effect list (`docs/engine/effects_summary.txt`, from `effects.log`) has no effect that starts colonizing a state region; colonization starts only from the colonization lens or the engine's own AI. Land moves by script only as a whole state (`set_state_owner`, which is colonization finished, not begun) or by literal province ids (`create_state`'s `owned_provinces`, `set_owner_of_provinces`), and the province iterators don't run from a state (`gm_trophy_values.txt`), so a script can't pick "one province of this state" to seed a colony. What script can do toward one: `add_claim` on the state region (state-region scope; while a claimant holds Engaged Involvement there, only claimants may colonize), `add_involvement` up to the Engaged tier colonization needs, and `state_colony_growth_speed_mult` on a colony state once one exists. Script can also give what a won native uprising gives: vanilla's `colonization_rights` diplomatic action is a one-sided pact (`is_colonization_rights = yes`; the second country grants it to the first, so the colonizer creates it) that speeds the holder's colonization of a decentralized nation's land, and it lasts while its `requirement_to_maintain` (`has_truce_with`) holds, so create the truce first: `create_bidirectional_truce = { country = X months = 120 }` then `create_diplomatic_pact = { country = X type = colonization_rights }` (literal months, as every truce in the mod). Vanilla marks the action `selectable = { always = no }`; whether `create_diplomatic_pact` makes it anyway is the self-check `colonization_rights_pact`. Private Actors' Back on the frontier (`te_pa_pr_back`, 2026-11-28) does all of this: claim, Involvement and rights.
+
+## `enactment_chance_for_law` Reads Only `target = law_type:<law>`: Any Other Key Is Accepted and Reads 0
+
+The trigger takes a law and a comparison in country scope: `enactment_chance_for_law = { target = law_type:law_free_trade
+value > 0.2 }`, the chance on a scale of 0 to 1 (read in game on 2026-11-30, 1836 Britain: Free Trade 0.24, Right to
+Associate and Census Voting 0.30, Universal Suffrage 0.18). Any other key for the law (`law =`, `type =`) loads without
+a word and reads 0, so every comparison above 0 is false: a gate on it silently never opens. A law in force, or one the
+country cannot enact, reads 0.05, not 0, so a reading of 0.05 says nothing about the chance. The quoted call form also
+compares (`"enactment_chance_for_law(law_type:law_free_trade)" > 0.2`; that form takes `>` and `<`, not `>=`). Whether
+the value can be stored in a variable is unread (the game hung on the reload that would have shown it), so a chance
+wanted as a number is a ladder of comparisons: Private Actors' campaign for a law reads a binary search of five
+comparisons over steps of 0.05, one ladder a law (`te_pa_gen_want_chance`, `gen_private_actors.py`), whose every line
+names `target` (`test_private_actors_campaign.py` holds that), with the `law_camp_chance` self-check on the readings.
+Political movements' `political_movement_support` and `political_movement_radicalism` are fractions 0 to 1 too, and a
+movement's side on a law is `law_enactment_stance = { law = law_type:<law> value < neutral }` (or `> neutral`) in
+movement scope.
