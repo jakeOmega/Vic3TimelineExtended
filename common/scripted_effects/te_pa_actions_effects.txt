@@ -582,6 +582,95 @@ te_pa_sa_ai_quarter = {
 }
 
 # ---------------------------------------------------------------------------
+# Standing orders (the QoL pass: set a policy and let the system run, principle 10)
+# ---------------------------------------------------------------------------
+# Two orders a government sets on the tab, so a large economy's yearly round of Inquiry, Audit and Bring Suit runs
+# itself. On the country: te_pa_ord_suit, the suit order's line (te_pa_ord_suit_low or _high: the state's chance in
+# court, whole percent; unset, off), and te_pa_ord_watch (1: Restrained firms are kept under oversight; unset, off).
+# The orders keep while the rule is off, as a pledge does, and a revolution's winner keeps them (variables).
+#   The suit order: each month, against every firm not Favored that a suit could be brought against (the button's own
+#     test, te_pa_sa_suable: a known cartel the law forbids, not shielded, no case under way, no immunity) whose chance
+#     as the state can know it, at no pressure, meets the line (te_pa_ord_sues). The suit starts at No Pressure, as
+#     every suit does, and the player presses the court from the cartel's card. An order that also presses is
+#     deferred (the owner, 2026-11-30): a level of pressure ties up that much of the country's authority, a capacity,
+#     for as long as it is held, so it first needs a policy on when it may be applied unasked
+#     (private_actors.md § Later Work).
+#   Standing oversight: each month, every Restrained firm without an inquiry open is placed under one
+#     (te_pa_ord_inquires), so one is always open on it, and one with a cartel the state knows of has the regulator
+#     audited whenever an audit can be made (te_pa_ord_audits). An inquiry never stacks (one is open or none), and the
+#     manual Inquiry is closed on an overseen firm (te_pa_sa_can_inquire_row), so the order and a click never both pay
+#     for the same year.
+# Each action is the button's own effect at the button's own price (te_pa_sa_cost), from ROOT the country, and its
+# ledger line (34, 35, 38) carries te_pa_l_auto, which the ledger's row prints as "by standing order". A verdict and
+# an exposure come as they do for any suit or inquiry.
+# Country scope, te_pa_monthly (ROOT the country, scope:te_pa_home saved), after the month's verdicts, the quarter and
+# the moves.
+te_pa_orders_month = {
+	if = {
+		limit = {
+			OR = {
+				has_variable = te_pa_ord_suit
+				var:te_pa_ord_watch ?= 1
+			}
+		}
+		save_scope_as = te_pa_home
+		every_company = {
+			limit = { has_variable = te_pa_init }
+			save_scope_as = te_pa_act_firm
+			if = {
+				limit = { te_pa_ord_sues = yes }
+				scope:te_pa_home = {
+					clear_saved_scope = te_pa_l_new
+					te_pa_sa_suit = yes
+					te_pa_sa_cost = { SIZE = full }
+					te_pa_ord_mark = yes
+				}
+			}
+			if = {
+				limit = { te_pa_ord_audits = yes }
+				scope:te_pa_home = {
+					clear_saved_scope = te_pa_l_new
+					te_pa_sa_audit = yes
+					te_pa_sa_cost = { SIZE = half }
+					te_pa_ord_mark = yes
+				}
+			}
+			if = {
+				limit = { te_pa_ord_inquires = yes }
+				scope:te_pa_home = {
+					clear_saved_scope = te_pa_l_new
+					te_pa_sa_inquiry = yes
+					te_pa_sa_cost = { SIZE = half }
+					te_pa_ord_mark = yes
+				}
+			}
+		}
+		clear_saved_scope = te_pa_act_firm
+	}
+}
+
+# Country scope, just after an order's action: its ledger line (the entry te_pa_ledger_add left as scope:te_pa_l_new)
+# says it came by standing order.
+te_pa_ord_mark = {
+	scope:te_pa_l_new ?= { set_variable = { name = te_pa_l_auto value = 1 } }
+}
+
+# Country scope, the order buttons (te_pa_ord_<order>_<setting>_sgui): the order set, or lifted. LINE the suit order's
+# line, the literal te_pa_ord_suit_low or _high names.
+te_pa_ord_set_suit = {
+	set_variable = { name = te_pa_ord_suit value = $LINE$ }
+}
+te_pa_ord_lift_suit = {
+	te_pa_drop = { VAR = te_pa_ord_suit }
+}
+te_pa_ord_set_watch = {
+	set_variable = { name = te_pa_ord_watch value = 1 }
+}
+te_pa_ord_lift_watch = {
+	te_pa_drop = { VAR = te_pa_ord_watch }
+}
+
+# ---------------------------------------------------------------------------
 # The teardown and the clear
 # ---------------------------------------------------------------------------
 

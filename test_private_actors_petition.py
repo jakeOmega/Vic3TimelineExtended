@@ -609,8 +609,10 @@ class AnswerReadsTest(unittest.TestCase):
         relief = "Country.MakeScope.ScriptValue('te_pa_pol_pt_relief')"
         not_relief = f"[Not( GreaterThan_CFixedPoint( {relief}, '(CFixedPoint)0' ) )]"
         is_relief = f"[GreaterThan_CFixedPoint( {relief}, '(CFixedPoint)0' )]"
-        self.assertIn(f'visible = "{not_relief}"\n\t\t\t\t\ttooltip = "te_pa_pol_pt_tt"', petition)
-        self.assertIn(f'visible = "{is_relief}"\n\t\t\t\t\ttooltip = "te_pa_pol_pt_relief_tt"', petition)
+        # the QoL pass's cross-links: each line is a te_pa_linked_line, its text and hover in "linked_text"
+        for vis, tip in ((not_relief, "te_pa_pol_pt_tt"), (is_relief, "te_pa_pol_pt_relief_tt")):
+            self.assertRegex(petition, re.escape(f'visible = "{vis}"') + r'\s*blockoverride "linked_text" \{\s*'
+                             + re.escape(f'tooltip = "{tip}"'))
         sides = petition[petition.index('text = "te_pa_pol_pt_months"'):]
         self.assertLess(sides.index(f'visible = "{not_relief}"'), sides.index('text = "te_pa_pol_pt_for"'))
 

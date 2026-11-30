@@ -652,8 +652,10 @@ class PetitionBoxTest(unittest.TestCase):
         self.assertEqual(sections[:2], ["te_pa_overview_panel", "te_pa_petition_panel"])
         wide = _type_body(self.gui, "te_pa_wide_sections")
         column = wide[wide.index('blockoverride "column_1"'):wide.index('blockoverride "column_2"')]
+        # the QoL pass's Standing Orders follow the box
         self.assertEqual(re.findall(r"(te_pa_\w+_panel) = \{\}", column), ["te_pa_overview_panel",
-                                                                           "te_pa_petition_panel"])
+                                                                           "te_pa_petition_panel",
+                                                                           "te_pa_orders_panel"])
         panel = _type_body(self.gui, "te_pa_petition_panel")
         self.assertIn("te_pa_petition_box = {}", panel)
 
@@ -805,11 +807,17 @@ class WindowTest(unittest.TestCase):
         """Every row's page would be read every frame otherwise: the page sits under its row's item, shown only
         while the window's focus names its firm."""
         body = _type_body(self.gui, "te_pa_actor_popup_body")
-        at = body.index("te_pa_actor_page = {}")
+        at = body.rindex("te_pa_actor_page = {}")
         item = _block_from(body, body.rindex("{", 0, at))
         self.assertIn('datacontext = "[Scope.GetScriptContainer]"', item)
         self.assertIn(f'visible = "[{FOCUS}]"', item)
-        self.assertEqual(self.gui.count("te_pa_actor_page = {}"), 1)
+        # the QoL pass's foreign page: the one item of our own te_pa_view_rows, so it builds one page too, and our own
+        # pages hide while it shows
+        self.assertEqual(self.gui.count("te_pa_actor_page = {}"), 2)
+        foreign = body[:body.index("te_pa_actor_page = {}")]
+        self.assertIn("datamodel = \"[GetPlayer.MakeScope.GetList('te_pa_view_rows')]\"", foreign)
+        own = body[body.index("te_pa_actor_page = {}"):at]
+        self.assertIn("visible = \"[Not( GetVariableSystem.Exists('te_pa_actor_foreign') )]\"", own)
 
     def test_the_sections_in_order(self):
         page = _type_body(self.gui, "te_pa_actor_page")
@@ -1284,17 +1292,23 @@ class ConcessionsCardTest(unittest.TestCase):
         budget.setUpClass()
         head = _block_from(self.row, self.row.index("{", self.row.index("widget = {")))
         self.assertIn("size = { 464 22 }", head)
+        # the QoL pass: the state's name, then its arrow (4 + 20); the Trouble cell gave the arrow its room
         self.assertIn("max_width = 300", head)
-        self.assertIn("max_width = 150", head)
-        self.assertLessEqual(300 + 150, 464)
+        self.assertIn("te_pa_state_goto = {", head)
+        self.assertIn("max_width = 126", head)
+        self.assertLessEqual(300 + 4 + 20 + 126, 464)
         # a land state's name (the longest, vanilla's, is under 30 letters)
         self.assertLessEqual(30 * UNITS["row"] * 1.1, 300)
-        budget.fits("te_pa_aw_cn_row_trouble", 150, "row", "100")
-        for need in ("minimumsize = { 130 22 }", "size = { 200 22 }", "minimumsize = { 122 22 }"):
+        budget.fits("te_pa_aw_cn_row_trouble", 126, "row", "100")
+        for need in ("minimumsize = { 130 22 }", "size = { 136 22 }", "minimumsize = { 122 22 }",
+                     "minimumsize = { 58 22 }"):
             self.assertIn(need, self.row)
-        self.assertEqual(130 + 6 + 200 + 6 + 122, 464)
+        # the QoL pass: the bar gave 64 to the trend, "+12/yr" at its widest
+        self.assertEqual(130 + 6 + 136 + 6 + 122 + 6 + 58, 464)
         budget.fits("te_pa_aw_cn_row_str", 130, "row", "100")
         budget.fits("te_pa_aw_cn_row_ceil", 122, "row", "100")
+        budget.fits("te_pa_aw_dy_cn", 58, "row", "-12")
+        budget.fits("te_pa_aw_dy_flat", 58, "row")
         # the summary is a card line, which wraps
         self.assertIn("multiline = yes", _type_body(self.gui, "te_pa_card_line"))
 
@@ -1474,9 +1488,14 @@ class WindowWidthTest(unittest.TestCase):
         self.assertIn("max_width = 150", card)
         self.assertLessEqual(24 + 6 + 280 + 150, 464)
         self.assertIn("maximumsize = { 130 22 }", card)
-        self.assertIn("size = { 200 22 }", card)
+        self.assertIn("size = { 136 22 }", card)
         self.assertIn("maximumsize = { 122 22 }", card)
-        self.assertEqual(130 + 6 + 200 + 6 + 122, 464)
+        self.assertIn("maximumsize = { 58 22 }", card)
+        # the QoL pass's trend beside the ceiling: the bar gave it 64
+        self.assertEqual(130 + 6 + 136 + 6 + 122 + 6 + 58, 464)
+        self.fits("te_pa_aw_dy_flat", 58)
+        for h in HOLDINGS:
+            self.fits(f"te_pa_aw_dy_{h}", 58, number="-12")
         line = _type_body(self.gui, "te_pa_card_line")
         self.assertIn("maximumsize = { 464 -1 }", line)
         for h in CARDS:
@@ -1802,7 +1821,9 @@ class ConcessionSurfacesTest(unittest.TestCase):
     def test_the_rights_pledge_shows_on_the_firms_page(self):
         goals = _type_body(self.gui, "te_pa_page_goals")
         at = goals.index('text = "te_pa_det_rights_pledge"')
-        line = _block_from(goals, goals.rindex("te_pa_line = {", 0, at) + len("te_pa_line = "))
+        # the QoL pass: a te_pa_linked_line, its state's arrow at its end
+        line = _block_from(goals, goals.rindex("te_pa_linked_line = {", 0, at) + len("te_pa_linked_line = "))
+        self.assertIn("Var('te_pa_r_rp_state').GetState", line)
         self.assertIn("visible = \"[ScriptContainer.HasVariable('te_pa_r_rp_state')]\"", line)
         self.assertIn('tooltip = "te_pa_row_rights_pledge_tt"', line)
         # after the law pledge's line, under the goals

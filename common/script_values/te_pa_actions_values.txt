@@ -635,3 +635,41 @@ te_pa_sa_ai_price_line = {
 	if = { limit = { var:te_pa_posture ?= -1 } value = te_pa_sa_ai_price_restrained }
 	else_if = { limit = { var:te_pa_posture ?= 1 } value = 1000 }
 }
+
+# ---------------------------------------------------------------------------
+# Standing orders (the QoL pass; te_pa_actions_effects.txt § Standing orders)
+# ---------------------------------------------------------------------------
+
+# The two lines the suit order can stand at: the state's chance in court, in whole percent, at or above which it brings
+# a suit unasked (the owner's request of 2026-11-30: "Off / >= 60% / >= 75%").
+te_pa_ord_suit_low = 60
+te_pa_ord_suit_high = 75
+
+# Company scope. The line its government's suit order stands at (te_pa_ord_suit), 0 with none.
+te_pa_ord_suit_line = {
+	value = 0
+	owner ?= {
+		if = {
+			limit = { has_variable = te_pa_ord_suit }
+			add = var:te_pa_ord_suit
+		}
+	}
+}
+
+# Country scope (the tab): the line the suit order stands at, 0 while it is off, for the panel's line.
+te_pa_ord_suit_now = {
+	value = 0
+	if = {
+		limit = { has_variable = te_pa_ord_suit }
+		value = var:te_pa_ord_suit
+	}
+}
+
+# Country scope (the tab): 1 while standing oversight is in force, 0 while it is off.
+te_pa_ord_watch_now = {
+	value = 0
+	if = {
+		limit = { var:te_pa_ord_watch ?= 1 }
+		value = 1
+	}
+}

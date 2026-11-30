@@ -208,9 +208,9 @@ class StructureTest(unittest.TestCase):
     def test_the_sections_in_order(self):
         body = _type_body(self.gui, "te_pa_tab_body")
         content = _no_comments(body[body.index('block "te_pa_tab_layout"'):])
-        # the second pass's petition box (Task W1) straight under the overview
+        # the second pass's petition box (Task W1) straight under the overview, the QoL pass's Standing Orders under it
         self.assertEqual(re.findall(r"^\t+(te_pa_\w+_panel) = \{\}", content, re.M),
-                         ["te_pa_overview_panel", "te_pa_petition_panel", "te_pa_roster_panel",
+                         ["te_pa_overview_panel", "te_pa_petition_panel", "te_pa_orders_panel", "te_pa_roster_panel",
                           "te_pa_politics_panel", "te_pa_abroad_panel", "te_pa_ledger_panel"])
         self.assertIn("GetVariableSystem.Set('te_popup', 'help_private_actors')", body)
         self.assertIn('blockoverride "tab_open_journal" {}', body)
@@ -221,7 +221,8 @@ class StructureTest(unittest.TestCase):
                                              layout=("te_pa_tab_body", "te_pa_tab_layout"))
         # in the tab's order, the roster a column of its own, Politics (Task 5a) and Abroad (Task 9) above the ledger;
         # none hides while the tab is open
-        self.assertEqual(columns, [["te_pa_overview_panel", "te_pa_petition_panel"], ["te_pa_roster_panel"],
+        self.assertEqual(columns, [["te_pa_overview_panel", "te_pa_petition_panel", "te_pa_orders_panel"],
+                                   ["te_pa_roster_panel"],
                                    ["te_pa_politics_panel", "te_pa_abroad_panel", "te_pa_ledger_panel"]])
         self.assertNotIn("_visible", _type_body(self.gui, "te_pa_wide_sections"))
 
@@ -396,7 +397,14 @@ class StructureTest(unittest.TestCase):
                                                                   # W2: the window's two client-side flags
                                                                   "te_pa_holdings_all_open", "te_pa_property_open",
                                                                   # the roster's view (Compact or Expanded)
-                                                                  "te_pa_roster_view"}
+                                                                  "te_pa_roster_view",
+                                                                  # the QoL pass's cross-links: the foreign page's
+                                                                  # client-side flag, the view's list, capital and two
+                                                                  # saved scopes, and the Politics section's firms
+                                                                  # (country variables) its arrows read
+                                                                  "te_pa_actor_foreign", "te_pa_view_rows",
+                                                                  "te_pa_view_cap", "te_pa_view_src", "te_pa_view_slot"}
+        keys = {k for k in keys if not k.startswith(("te_pa_side_top_", "te_pa_pt_top_"))}
         keys = {k for k in keys if not k.startswith(("te_pa_r_", "te_pa_l_", "te_pa_tab_", "te_pa_row_holdings"))
                 and not k.endswith("_sgui")}
         # Task 5a's Politics section: the guarded readers it calls (te_pa_pol_*, te_pa_politics_values.txt), its list
@@ -415,7 +423,7 @@ class StructureTest(unittest.TestCase):
         values |= set(re.findall(r"(?m)^(te_pa_\w+) = ", _read(moves)))
         # the second pass's W2: the window's readers (te_pa_window_values.txt), and the holdings' and the ladder's
         # values its cards and its Boldness read
-        for name in ("window", "trust", "tech", "protect", "core"):
+        for name in ("window", "trust", "tech", "protect", "core", "actions"):
             path = os.path.join(REPO, "common", "script_values", f"te_pa_{name}_values.txt")
             values |= set(re.findall(r"(?m)^(te_pa_\w+) = ", _read(path)))
         # the customizable localizations the row's cells call (te_pa_row_goal_short, te_pa_reason_keyword)
@@ -429,7 +437,9 @@ class StructureTest(unittest.TestCase):
                                      "te_pa_ab_quiet", "te_pa_ab_ceil", "te_pa_ab_price", "te_pa_ab_upk",
                                      "te_pa_ab_st",
                                      # the Concessions track's C7: its draw and whether it pays for itself
-                                     "te_pa_ab_draw", "te_pa_ab_sf"))
+                                     "te_pa_ab_draw", "te_pa_ab_sf",
+                                     # the QoL pass's holding deltas: its trend
+                                     "te_pa_ab_dy"))
                 or k in self.loc}
         self.assertGreater(len(keys), 60)
         for key in sorted(keys):

@@ -854,6 +854,48 @@ te_pa_row_goal_why = {
 # A row's goal (te_pa_r_goal) by its short name, for the roster's one line (the second pass, Task W1), as its game
 # concept's link (concept_te_pa_goal_<g>, te_pa_goal_link_short_<g>: the short name on the concept, 2026-11-29); No
 # Pressing Aim, plain, when it holds none.
+# The Watch line (the QoL pass): the goal that may take the held one's place (te_pa_r_watch_goal), as the row's goal
+# cell names a goal, its short name a link to its concept.
+te_pa_watch_goal_link = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { var:te_pa_r_watch_goal ?= 1 }
+		localization_key = te_pa_goal_link_short_inputs
+	}
+	text = {
+		trigger = { var:te_pa_r_watch_goal ?= 2 }
+		localization_key = te_pa_goal_link_short_market
+	}
+	text = {
+		trigger = { var:te_pa_r_watch_goal ?= 3 }
+		localization_key = te_pa_goal_link_short_abroad
+	}
+	text = {
+		trigger = { var:te_pa_r_watch_goal ?= 4 }
+		localization_key = te_pa_goal_link_short_law
+	}
+	text = {
+		trigger = { var:te_pa_r_watch_goal ?= 5 }
+		localization_key = te_pa_goal_link_short_dominance
+	}
+	text = {
+		trigger = { var:te_pa_r_watch_goal ?= 6 }
+		localization_key = te_pa_goal_link_short_labor
+	}
+	text = {
+		trigger = { var:te_pa_r_watch_goal ?= 7 }
+		localization_key = te_pa_goal_link_short_tech
+	}
+	text = {
+		trigger = { var:te_pa_r_watch_goal ?= 8 }
+		localization_key = te_pa_goal_link_short_survival
+	}
+	text = {
+		localization_key = te_pa_empty
+	}
+}
+
 te_pa_row_goal_short = {
 	type = container
 	random_valid = no

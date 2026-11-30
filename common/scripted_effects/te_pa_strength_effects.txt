@@ -25,7 +25,12 @@
 #   te_pa_cn_upk_sum  what its concessions need of its Funds this quarter (each step's upkeep less what the concession
 #                     is paid that quarter, at least 0: te_pa_cn_need), for the reserve
 #   te_pa_st_bought_q  1 when it bought a point in Funds this quarter (the strength_bought self-check)
-# On a concession's state, slot N: te_pa_c<N>_ceil, _price, _upk, _st, the same four; its _st also reads 3, no legal
+#   te_pa_<h>_q0     its strength at the step's start, until the quarter's buying is done (te_pa_strength_trend)
+#   te_pa_<h>_dy     its trend: the change a year at this quarter's pace, held to its ceiling and 0 (the card's
+#                    "+3/yr", the QoL pass's holding deltas; te_pa_st_dy_value)
+# On a concession's state, slot N: te_pa_c<N>_dy, its trend, and te_pa_c<N>_prev, its strength at its last quarter's
+#   end, which the next trend measures from (te_pa_cn_trend: a rival's take between two quarters counts);
+#   te_pa_c<N>_ceil, _price, _upk, _st, the same four; its _st also reads 3, no legal
 #   basis this quarter (second pass § 6.5: no upkeep, no points, the unpaid rate's decay); and _sf, 1 where its
 #   privilege or frontier trade covers its upkeep (te_pa_cn_strength_step).
 # The row copies them (te_pa_row_sync; the Abroad row te_pa_ab_*): a secret cartel's or regulator's as 0.
@@ -49,6 +54,8 @@ te_pa_strength_quarter_start = {
 # it (te_pa_<h>_st 2); and the next point's price. The holding's own quarter ends it at 0. Buying comes later in the
 # quarter (te_pa_strength_buy_quarter), once every holding has paid.
 te_pa_strength_step = {
+	# The trend (te_pa_strength_trend, after the quarter's buying) measures from here.
+	set_variable = { name = te_pa_$H$_q0 value = te_pa_v_$H$ }
 	set_variable = { name = te_pa_$H$_ceil value = te_pa_$H$_ceiling_value }
 	set_variable = { name = te_pa_st_s value = te_pa_v_$H$ }
 	set_variable = { name = te_pa_$H$_upk value = te_pa_$H$_upkeep_value }
@@ -131,7 +138,41 @@ te_pa_strength_buy_quarter = {
 		te_pa_strength_buy_order = { N = te_pa_buy_points_quarter }
 		te_pa_strength_buy_conn = { H = reg N = te_pa_buy_points_quarter }
 	}
+	te_pa_strength_trend = { H = cartel }
+	te_pa_strength_trend = { H = reg }
+	te_pa_strength_trend = { H = press }
+	te_pa_strength_trend = { H = found }
+	te_pa_strength_trend = { H = town }
+	te_pa_strength_trend = { H = lab }
 	te_pa_debug_strength = yes
+}
+
+# Company scope, te_pa_strength_buy_quarter's end, once the quarter's step and buying are done. Holding H's trend
+# (te_pa_<h>_dy): the change a year at this quarter's pace, from its strength at the step's start (te_pa_<h>_q0) to
+# now, held to its ceiling and to 0 (te_pa_st_dy_value). Only the quarter's own working counts: an exposure, an audit
+# or a failure's halving at another time moves the strength and not the trend. A holding the step did not run on
+# (none held) has no q0 and keeps no trend; one that ended this quarter lost both with its figures
+# (te_pa_strength_drop).
+te_pa_strength_trend = {
+	if = {
+		limit = { has_variable = te_pa_$H$_q0 }
+		if = {
+			limit = { te_pa_v_$H$ > 0 }
+			set_variable = { name = te_pa_st_s value = te_pa_v_$H$ }
+			set_variable = { name = te_pa_st_q0 value = var:te_pa_$H$_q0 }
+			set_variable = { name = te_pa_st_ceil value = 0 }
+			if = {
+				limit = { has_variable = te_pa_$H$_ceil }
+				set_variable = { name = te_pa_st_ceil value = var:te_pa_$H$_ceil }
+			}
+			set_variable = { name = te_pa_$H$_dy value = te_pa_st_dy_value }
+			te_pa_drop = { VAR = te_pa_st_q0 }
+		}
+		else = {
+			te_pa_drop = { VAR = te_pa_$H$_dy }
+		}
+		remove_variable = te_pa_$H$_q0
+	}
 }
 
 # Company scope. Each holding paid in Funds buys up to N points (te_pa_strength_buy), the holding that serves the
@@ -259,6 +300,8 @@ te_pa_strength_drop = {
 	te_pa_drop = { VAR = te_pa_$H$_price }
 	te_pa_drop = { VAR = te_pa_$H$_upk }
 	te_pa_drop = { VAR = te_pa_$H$_st }
+	te_pa_drop = { VAR = te_pa_$H$_q0 }
+	te_pa_drop = { VAR = te_pa_$H$_dy }
 }
 
 # ---------------------------------------------------------------------------
@@ -401,6 +444,34 @@ te_pa_cn_strength_step = {
 	te_pa_drop = { VAR = te_pa_st_s }
 	te_pa_drop = { VAR = te_pa_st_ceil }
 	te_pa_drop = { VAR = te_pa_st_amt }
+}
+
+# State scope, slot N loaded, at the slot's quarter's end (te_pa_cn_slot_quarter, after its Trouble's wear). Its trend
+# (te_pa_c<N>_dy, te_pa_st_dy_value): the change from the end of its last quarter (te_pa_c<N>_prev), so a rival's take
+# made in the rival's own quarter in between counts, or at its first quarter from this one's start
+# (te_pa_cn_w_q0); then this quarter's end as the next one's start.
+te_pa_cn_trend = {
+	set_variable = { name = te_pa_st_s value = te_pa_v_cn_w_str }
+	set_variable = { name = te_pa_st_q0 value = te_pa_v_st_s }
+	if = {
+		limit = { has_variable = te_pa_c$N$_prev }
+		set_variable = { name = te_pa_st_q0 value = var:te_pa_c$N$_prev }
+	}
+	else_if = {
+		limit = { has_variable = te_pa_cn_w_q0 }
+		set_variable = { name = te_pa_st_q0 value = var:te_pa_cn_w_q0 }
+	}
+	set_variable = { name = te_pa_st_ceil value = 0 }
+	if = {
+		limit = { has_variable = te_pa_c$N$_ceil }
+		set_variable = { name = te_pa_st_ceil value = var:te_pa_c$N$_ceil }
+	}
+	set_variable = { name = te_pa_c$N$_dy value = te_pa_st_dy_value }
+	set_variable = { name = te_pa_c$N$_prev value = te_pa_v_st_s }
+	te_pa_drop = { VAR = te_pa_st_s }
+	te_pa_drop = { VAR = te_pa_st_q0 }
+	te_pa_drop = { VAR = te_pa_st_ceil }
+	te_pa_drop = { VAR = te_pa_cn_w_q0 }
 }
 
 # Up to te_pa_buy_points_quarter points of the loaded concession, from what is left of its firm's quarter's budget and

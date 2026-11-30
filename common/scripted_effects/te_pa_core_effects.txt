@@ -151,6 +151,9 @@ te_pa_monthly = {
 		# Task 10: a petition for protection told to those it concerns, the protector's countdown, the redress of a
 		# pledge, the marks of moves abroad (te_pa_protect_effects.txt).
 		te_pa_pr_monthly = yes
+		# The QoL pass: the government's standing orders, suits brought and Restrained firms kept under oversight
+		# (te_pa_actions_effects.txt), before the pressure's month so a suit an order brings is counted from it.
+		te_pa_orders_month = yes
 		# Task 4b: the cartel suits' pressure, an AI government's level for each and the authority they cost
 		# (te_pa_actions_effects.txt): last of the steps that can open or close a case (the walk's verdicts, the
 		# quarter's suits, a petition granted when the moves settle), so an AI government presses a suit from the
@@ -916,6 +919,10 @@ te_pa_row_sync = {
 	set_variable = { name = te_pa_reg_price_shown value = te_pa_reg_price_shown_value }
 	set_variable = { name = te_pa_reg_upk_shown value = te_pa_reg_upk_shown_value }
 	set_variable = { name = te_pa_reg_st_shown value = te_pa_reg_st_shown_value }
+	# The QoL pass's holding deltas: the cartel's and the regulator's trend as the state knows them, unset while secret
+	# or not yet measured (te_pa_strength_trend), as every holding's is on the row.
+	te_pa_trend_shown = { H = cartel }
+	te_pa_trend_shown = { H = reg }
 	set_variable = { name = te_pa_cartel_open value = te_pa_cartel_open_value }
 	# Second pass: the year's retained earnings and rents as the state knows them (a secret cartel's rents show as
 	# retained earnings).
@@ -958,6 +965,8 @@ te_pa_row_sync = {
 	# Task 10: its Boldness for the ladder (§ 7.5), whether it defies the state over a concession, and the months left
 	# on its home's protector countdown while it is the firm turning to a protector.
 	te_pa_bd_write = yes
+	# The QoL pass: the Watch line's readings, what may change at its next turn (te_pa_watch_write).
+	te_pa_watch_write = yes
 	set_variable = { name = te_pa_pr_defy_shown value = 0 }
 	if = {
 		limit = { te_pa_pr_defying = yes }
@@ -1115,6 +1124,15 @@ te_pa_row_sync = {
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_lab_price TO = te_pa_r_lab_price }
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_lab_upk TO = te_pa_r_lab_upk }
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_lab_st TO = te_pa_r_lab_st }
+		# The QoL pass's holding deltas: each holding's trend, the change a year at its last quarter's pace
+		# (te_pa_strength_trend); the cartel's and the regulator's as the state knows them.
+		# Unset on the row until a quarter on this build has measured it, so the card can say "not read yet".
+		te_pa_copy_scope = { FIRM = te_pa_sync_firm FROM = te_pa_cartel_dy_shown TO = te_pa_r_cartel_dy }
+		te_pa_copy_scope = { FIRM = te_pa_sync_firm FROM = te_pa_reg_dy_shown TO = te_pa_r_reg_dy }
+		te_pa_copy_scope = { FIRM = te_pa_sync_firm FROM = te_pa_press_dy TO = te_pa_r_press_dy }
+		te_pa_copy_scope = { FIRM = te_pa_sync_firm FROM = te_pa_found_dy TO = te_pa_r_found_dy }
+		te_pa_copy_scope = { FIRM = te_pa_sync_firm FROM = te_pa_town_dy TO = te_pa_r_town_dy }
+		te_pa_copy_scope = { FIRM = te_pa_sync_firm FROM = te_pa_lab_dy TO = te_pa_r_lab_dy }
 		# Task 4b: the declared move, the charter, and the state's actions under way.
 		# No GUI reads the move's fields since W1 (te_pa_r_move_*, below too): the petition box reads the move live.
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_move_shown_kind TO = te_pa_r_move_kind }
@@ -1180,6 +1198,15 @@ te_pa_row_sync = {
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_pr_defy_shown TO = te_pa_r_defy }
 		te_pa_copy_scope = { FIRM = te_pa_sync_firm FROM = te_pa_pr_defy TO = te_pa_r_defy_state }
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_pp_shown TO = te_pa_r_pp_months }
+		# The QoL pass's Watch line (te_pa_watch_write): the goal that may take its place and by how much it trails,
+		# its cartel's floor of Market Power while it nears it, a petition for relief coming, its most troubled
+		# concession nearing the petition for protection.
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_watch_goal TO = te_pa_r_watch_goal }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_watch_goal_gap TO = te_pa_r_watch_goal_gap }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_watch_cartel TO = te_pa_r_watch_cartel }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_watch_cartel_floor TO = te_pa_r_watch_cartel_floor }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_watch_relief TO = te_pa_r_watch_relief }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_watch_cn TO = te_pa_r_watch_cn }
 	}
 }
 
@@ -1200,6 +1227,244 @@ te_pa_bd_write = {
 	set_variable = { name = te_pa_ladder_bold value = te_pa_ladder_bold_value }
 	set_variable = { name = te_pa_bd_cn_shown value = te_pa_bd_cn_shown_value }
 	set_variable = { name = te_pa_ladder_bold_shown value = te_pa_ladder_bold_shown_value }
+}
+
+# ---------------------------------------------------------------------------
+# Cross-links (the QoL pass): another country's firm, read-only in the Private Actors window (te_pa_view_firm_sgui)
+# ---------------------------------------------------------------------------
+
+# Country scope, the player's (the scripted GUI's root; scope:te_pa_view_src and scope:te_pa_view_slot saved). The firm
+# the arrow names, its row as the one item of te_pa_view_rows and its home's capital as te_pa_view_cap, which the
+# window's foreign page reads (gui/te_pa_widgets.gui, te_pa_actor_popup_body). A firm with no row, or a home with no
+# capital, keeps nothing.
+te_pa_view_keep = {
+	clear_saved_scope = te_pa_view_pick
+	clear_saved_scope = te_pa_view_row
+	clear_saved_scope = te_pa_view_cap_state
+	scope:te_pa_view_src ?= { te_pa_view_pick_firm = yes }
+	te_pa_view_clear = yes
+	scope:te_pa_view_pick ?= {
+		var:te_pa_row ?= {
+			if = {
+				limit = { has_tag = te_pa_row }
+				save_scope_as = te_pa_view_row
+			}
+		}
+		owner ?= { capital ?= { save_scope_as = te_pa_view_cap_state } }
+	}
+	if = {
+		limit = {
+			exists = scope:te_pa_view_row
+			exists = scope:te_pa_view_cap_state
+		}
+		add_to_variable_list = { name = te_pa_view_rows target = scope:te_pa_view_row }
+		set_variable = { name = te_pa_view_cap value = scope:te_pa_view_cap_state }
+	}
+}
+
+# Any scope, the container or country scope:te_pa_view_src names (te_pa_view_firm_sgui's slot table): the firm it holds
+# in slot scope:te_pa_view_slot, as scope:te_pa_view_pick.
+te_pa_view_pick_firm = {
+	if = {
+		limit = { scope:te_pa_view_slot = 1 }
+		var:te_pa_side_top_for_1 ?= { save_scope_as = te_pa_view_pick }
+	}
+	else_if = {
+		limit = { scope:te_pa_view_slot = 2 }
+		var:te_pa_side_top_for_2 ?= { save_scope_as = te_pa_view_pick }
+	}
+	else_if = {
+		limit = { scope:te_pa_view_slot = 3 }
+		var:te_pa_side_top_for_3 ?= { save_scope_as = te_pa_view_pick }
+	}
+	else_if = {
+		limit = { scope:te_pa_view_slot = 4 }
+		var:te_pa_side_top_against_1 ?= { save_scope_as = te_pa_view_pick }
+	}
+	else_if = {
+		limit = { scope:te_pa_view_slot = 5 }
+		var:te_pa_side_top_against_2 ?= { save_scope_as = te_pa_view_pick }
+	}
+	else_if = {
+		limit = { scope:te_pa_view_slot = 6 }
+		var:te_pa_side_top_against_3 ?= { save_scope_as = te_pa_view_pick }
+	}
+	else_if = {
+		limit = { scope:te_pa_view_slot = 7 }
+		var:te_pa_pt_top_for_1 ?= { save_scope_as = te_pa_view_pick }
+	}
+	else_if = {
+		limit = { scope:te_pa_view_slot = 8 }
+		var:te_pa_pt_top_for_2 ?= { save_scope_as = te_pa_view_pick }
+	}
+	else_if = {
+		limit = { scope:te_pa_view_slot = 9 }
+		var:te_pa_pt_top_for_3 ?= { save_scope_as = te_pa_view_pick }
+	}
+	else_if = {
+		limit = { scope:te_pa_view_slot = 10 }
+		var:te_pa_pt_top_against_1 ?= { save_scope_as = te_pa_view_pick }
+	}
+	else_if = {
+		limit = { scope:te_pa_view_slot = 11 }
+		var:te_pa_pt_top_against_2 ?= { save_scope_as = te_pa_view_pick }
+	}
+	else_if = {
+		limit = { scope:te_pa_view_slot = 12 }
+		var:te_pa_pt_top_against_3 ?= { save_scope_as = te_pa_view_pick }
+	}
+	else_if = {
+		limit = { scope:te_pa_view_slot = 13 }
+		var:te_pa_pt_firm ?= { save_scope_as = te_pa_view_pick }
+	}
+	else_if = {
+		limit = { scope:te_pa_view_slot = 20 }
+		var:te_pa_ab_firm ?= { save_scope_as = te_pa_view_pick }
+	}
+	else_if = {
+		limit = { scope:te_pa_view_slot = 21 }
+		var:te_pa_k_firm ?= { save_scope_as = te_pa_view_pick }
+	}
+}
+
+# Country scope. What te_pa_view_keep kept goes: before it keeps another, at the teardown, and from every country
+# viewing a firm that is cleared (te_pa_view_drop_firm), so the window's list never holds a row destroyed since.
+te_pa_view_clear = {
+	if = {
+		limit = { has_variable_list = te_pa_view_rows }
+		clear_variable_list = te_pa_view_rows
+	}
+	te_pa_drop = { VAR = te_pa_view_cap }
+}
+
+# Company scope, a firm being cleared (te_pa_clear_firm, before its row is destroyed): every country viewing its row
+# lets it go.
+te_pa_view_drop_firm = {
+	var:te_pa_row ?= { save_scope_as = te_pa_view_gone }
+	if = {
+		limit = { exists = scope:te_pa_view_gone }
+		every_country = {
+			limit = {
+				has_variable_list = te_pa_view_rows
+				is_target_in_variable_list = { name = te_pa_view_rows target = scope:te_pa_view_gone }
+			}
+			te_pa_view_clear = yes
+		}
+	}
+	clear_saved_scope = te_pa_view_gone
+}
+
+# Company scope (te_pa_row_sync). The Watch line on the firm's page (the QoL pass's foreshadowing): what is near enough
+# a line to change at its next turn or quarter, each read from what the state knows, so nothing secret is foretold (a
+# secret cartel has no floor to near, a concession kept quietly is not its most troubled, a move is foretold only once
+# its terms are the state's to see). Each 0 when it does not apply.
+#   te_pa_watch_goal      the goal that may take the held goal's place (1-8): the best other goal with a pressure,
+#                         when next turn's margin (te_pa_watch_goal_margin_value: the held goal's pressure times its
+#                         weight plus the bonus for being held, less the other's) is within what next turn's chance
+#                         alone can swing (te_pa_watch_goal_line, twice te_pa_goal_chance)
+#   te_pa_watch_goal_gap  that margin
+#   te_pa_watch_cartel    1: a cartel the state knows of, with no charter, whose Market Power is below the line a cartel
+#                         forms at, so within te_pa_cartel_end_margin of the floor it ends below
+#   te_pa_watch_cartel_floor  that floor, in points (Market Power x 100)
+#   te_pa_watch_relief    1: seeking Survival at a score of te_pa_relief_score or more for one turn of the
+#                         te_pa_relief_turns its petition for relief needs, and otherwise able to ask; 2: it would ask
+#                         now and waits for the government's next petition to be heard (te_pa_relief_wants, its own
+#                         petition not the one under way)
+#   te_pa_watch_cn        1: its most troubled concession its home sees is at te_pa_page_trouble_line or more, in the
+#                         open under its home's flag with no pledge on it, so at te_pa_pr_trouble_line it may petition
+#                         for protection while it seeks Security of Its Assets Abroad
+te_pa_watch_write = {
+	save_scope_as = te_pa_watch_firm
+	set_variable = { name = te_pa_watch_goal value = 0 }
+	set_variable = { name = te_pa_watch_goal_gap value = 0 }
+	if = {
+		limit = {
+			has_variable = te_pa_goal
+			var:te_pa_goal > 0
+		}
+		set_variable = { name = te_pa_watch_goal_s value = -1 }
+		te_pa_watch_goal_try = { G = inputs CODE = 1 }
+		te_pa_watch_goal_try = { G = market CODE = 2 }
+		te_pa_watch_goal_try = { G = abroad CODE = 3 }
+		te_pa_watch_goal_try = { G = law CODE = 4 }
+		te_pa_watch_goal_try = { G = dominance CODE = 5 }
+		te_pa_watch_goal_try = { G = labor CODE = 6 }
+		te_pa_watch_goal_try = { G = tech CODE = 7 }
+		te_pa_watch_goal_try = { G = survival CODE = 8 }
+		# Every read of what this effect sets is guarded: a button's hover walks te_pa_row_sync, applying no
+		# set_variable, and an unguarded read would log each frame it shows.
+		if = {
+			limit = {
+				has_variable = te_pa_watch_goal
+				NOT = { var:te_pa_watch_goal ?= 0 }
+				te_pa_watch_goal_margin_value <= te_pa_watch_goal_line
+			}
+			set_variable = { name = te_pa_watch_goal_gap value = te_pa_watch_goal_margin_value }
+		}
+		else = {
+			set_variable = { name = te_pa_watch_goal value = 0 }
+		}
+		te_pa_drop = { VAR = te_pa_watch_goal_s }
+	}
+	set_variable = { name = te_pa_watch_cartel value = 0 }
+	set_variable = { name = te_pa_watch_cartel_floor value = 0 }
+	if = {
+		limit = {
+			te_pa_holds_known_cartel = yes
+			NOT = { has_variable = te_pa_charter }
+			te_pa_v_power < te_pa_cartel_threshold_value
+		}
+		set_variable = { name = te_pa_watch_cartel value = 1 }
+		set_variable = { name = te_pa_watch_cartel_floor value = te_pa_watch_cartel_floor_value }
+	}
+	set_variable = { name = te_pa_watch_relief value = 0 }
+	if = {
+		limit = { te_pa_relief_wants = yes }
+		if = {
+			limit = { NOT = { owner = { var:te_pa_move_firm ?= scope:te_pa_watch_firm } } }
+			set_variable = { name = te_pa_watch_relief value = 2 }
+		}
+	}
+	else_if = {
+		limit = { te_pa_watch_relief_near = yes }
+		set_variable = { name = te_pa_watch_relief value = 1 }
+	}
+	set_variable = { name = te_pa_watch_cn value = 0 }
+	if = {
+		limit = {
+			te_pa_v_cn_worst_trouble >= te_pa_page_trouble_line
+			var:te_pa_cn_worst ?= { te_pa_watch_cn_slot_asks = yes }
+		}
+		set_variable = { name = te_pa_watch_cn value = 1 }
+	}
+}
+
+# Company scope, te_pa_watch_write: goal G (code CODE) is the best other goal so far, by pressure times weight, while it
+# has a pressure at all (a goal no verb serves stays out of the running, as te_pa_score_one has it).
+te_pa_watch_goal_try = {
+	if = {
+		limit = {
+			NOT = { var:te_pa_goal ?= $CODE$ }
+			has_variable = te_pa_p_$G$
+			var:te_pa_p_$G$ > 0
+			te_pa_watch_base_$G$ > te_pa_watch_goal_s_value
+		}
+		set_variable = { name = te_pa_watch_goal value = $CODE$ }
+		set_variable = { name = te_pa_watch_goal_s value = te_pa_watch_base_$G$ }
+	}
+}
+
+# Company scope (te_pa_row_sync). Holding H's trend as the state knows it, te_pa_<h>_dy_shown: unset while the holding
+# is secret (te_pa_<h>_known not 1: the cartel and the captured regulator) or its trend not yet measured.
+te_pa_trend_shown = {
+	te_pa_drop = { VAR = te_pa_$H$_dy_shown }
+	if = {
+		limit = {
+			var:te_pa_$H$_known ?= 1
+			has_variable = te_pa_$H$_dy
+		}
+		set_variable = { name = te_pa_$H$_dy_shown value = var:te_pa_$H$_dy }
+	}
 }
 
 # Container scope. A scope from a firm's record (scope:<FIRM>) onto the container, or none while the firm has none;
@@ -1400,6 +1665,8 @@ te_pa_teardown = {
 	te_pa_rights_teardown = yes
 	# The second pass's W3: every state's card lines and their index, once for the world (te_pa_card_effects.txt).
 	te_pa_cards_teardown = yes
+	# The QoL pass's cross-links: the foreign firm this country was viewing (its row goes with its own country's).
+	te_pa_view_clear = yes
 	if = {
 		limit = { has_variable_list = te_pa_rows }
 		every_in_list = {
@@ -1467,6 +1734,8 @@ te_pa_clear_firm = {
 		limit = { te_pa_on = yes }
 		te_pa_ledger_firm = { VERB = 13 }
 	}
+	# The QoL pass's cross-links: a country viewing its page lets the row go before it is destroyed.
+	te_pa_view_drop_firm = yes
 	if = {
 		limit = { has_variable = te_pa_row }
 		var:te_pa_row ?= {

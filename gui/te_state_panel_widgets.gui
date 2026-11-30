@@ -1355,8 +1355,10 @@ types te_state_panel_widget_types
 			widget = {
 				size = { 4 28 }
 			}
-			### The arrow, W2's: the window opens on the player's own firms
-			### only, and holds their buttons.
+			### The arrow, W2's: the window on the player's own firm, with its
+			### buttons; and since the QoL pass's cross-links, on another
+			### country's firm (a foreign firm's concession here, or another
+			### country's state's lines) read-only (te_pa_firm_view_button).
 			widget = {
 				size = { 24 28 }
 				visible = "[ScriptContainer.HasVariable('te_pa_k_firm')]"
@@ -1368,6 +1370,19 @@ types te_state_panel_widget_types
 
 					te_pa_firm_open_button = {
 						datacontext = "[ScriptContainer.MakeScope.Var('te_pa_k_firm').GetCompany]"
+					}
+				}
+				widget = {
+					size = { 24 24 }
+					parentanchor = vcenter
+					visible = "[And( And( ScriptContainer.MakeScope.Var('te_pa_k_firm').GetCompany.IsValid, ScriptContainer.HasVariable('te_pa_k_home') ), And( Not( ScriptContainer.MakeScope.Var('te_pa_k_home').GetCountry.IsLocalPlayer ), Not( GetMetaPlayer.IsObserver ) ) )]"
+
+					te_pa_firm_view_button = {
+						datacontext = "[ScriptContainer.MakeScope.Var('te_pa_k_firm').GetCompany]"
+						size = { 24 24 }
+						blockoverride "view_click" {
+							onclick = "[GetScriptedGui('te_pa_view_firm_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_view_src', ScriptContainer.MakeScope ).AddScope( 'te_pa_view_slot', MakeScopeValue( '(CFixedPoint)21' ) ).End )]"
+						}
 					}
 				}
 			}

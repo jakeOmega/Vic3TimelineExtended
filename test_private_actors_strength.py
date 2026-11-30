@@ -13,7 +13,10 @@ What is pinned here:
 - a holding above its ceiling wears down and is never zeroed by it (Review Focus 3), and the cartel reads Market
   Power through the reader that falls back on the share (Review Focus 3);
 - the turn rolls what its moves leave over to points only when no move open to it but for money was unaffordable;
-- the row copies a secret cartel's or regulator's figures as 0.
+- the row copies a secret cartel's or regulator's figures as 0;
+- the QoL pass's trend: each holding's change a year at its last quarter's pace, measured over the quarter's own step
+  and buying (a concession's from its last quarter's end, so a rival's take counts), held to the ceiling and to 0,
+  unset on the row until measured and while secret.
 
 Run: .venv/bin/python -m pytest test_private_actors_strength.py -q
 """
@@ -500,6 +503,134 @@ class RowTest(unittest.TestCase):
                 with self.subTest(holding=h, field=field):
                     self.assertIn(f"te_pa_copy_from = {{ FIRM = te_pa_sync_firm FROM = te_pa_{h}_{field} "
                                   f"TO = te_pa_r_{h}_{field} }}", sync)
+
+
+def _dy(s, q0, ceil, values):
+    """te_pa_st_dy_value worked by hand from its parsed body: the change times four, held to its bounds, rounded."""
+    env = {"te_pa_v_st_s": s, "te_pa_v_st_q0": q0, "te_pa_v_st_ceil": ceil, "te_pa_quarters_a_year": 4,
+           "te_pa_st_dy_to_ceil": ceil - s, "te_pa_st_dy_to_zero": -s}
+
+    def num(x):
+        return env[x] if x in env else float(x)
+
+    def holds(limit):
+        for key, value in items(limit):
+            a, b = num(key), num(value[1] if isinstance(value, tuple) else value)
+            if not (a > b):
+                return False
+        return True
+
+    def run(body, v):
+        took = False
+        for key, value in items(body):
+            if key == "value":
+                v = num(value)
+            elif key == "subtract":
+                v -= num(value)
+            elif key == "multiply":
+                v *= num(value)
+            elif key == "min":
+                v = max(v, num(value))
+            elif key == "max":
+                v = min(v, num(value))
+            elif key == "round":
+                v = float(round(v))
+            elif key == "if":
+                took = False
+                if holds(dict(items(value))["limit"]):
+                    v, took = run(value, v)[0], True
+            elif key == "else_if":
+                if not took and holds(dict(items(value))["limit"]):
+                    v, took = run(value, v)[0], True
+            elif key == "else":
+                if not took:
+                    v = run(value, v)[0]
+                took = False
+        return v, took
+
+    return run(values["te_pa_st_dy_value"][1], 0.0)[0]
+
+
+class TrendTest(unittest.TestCase):
+    """The QoL pass's holding deltas: the card's "+3/yr" beside the strength and the ceiling."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.text = read(STRENGTH_EFFECTS)
+        cls.values = parse(STRENGTH_VALUES)
+
+    def dy(self, s, q0, ceil):
+        return _dy(s, q0, ceil, self.values)
+
+    def test_the_pace_and_its_bounds(self):
+        # buying two points a quarter, well below the ceiling: eight a year
+        self.assertEqual(self.dy(32, 30, 60), 8)
+        # bought to the ceiling this quarter: it stays there
+        self.assertEqual(self.dy(60, 58, 60), 0)
+        # two points short of the ceiling at three a quarter: two more this year, then it stops
+        self.assertEqual(self.dy(58, 55, 60), 2)
+        # unpaid at five a year
+        self.assertEqual(self.dy(38.75, 40, 60), -5)
+        # above its ceiling, worn down: five a year, but no lower than the ceiling
+        self.assertEqual(self.dy(50.75, 52, 40), -5)
+        self.assertEqual(self.dy(41, 42.25, 40), -1)
+        # no ceiling read yet (a save's holding before its first quarter): only the floor holds it
+        self.assertEqual(self.dy(2.75, 4, 0), -3)
+        # nothing moved
+        self.assertEqual(self.dy(45, 45, 60), 0)
+
+    def test_the_step_marks_the_start_and_the_quarter_ends_it(self):
+        step = block(self.text, "te_pa_strength_step")
+        first = step.strip().splitlines()[0:3]
+        self.assertTrue(any("name = te_pa_$H$_q0 value = te_pa_v_$H$" in line for line in first), first)
+        buy = block(self.text, "te_pa_strength_buy_quarter")
+        guarded = inner(buy, buy.index("if = {"))
+        for h in HOLDINGS:
+            with self.subTest(holding=h):
+                call = f"te_pa_strength_trend = {{ H = {h} }}"
+                self.assertIn(call, buy)
+                # after the buying and outside the retrenching guard: a retrenching firm's holdings decay, and say so
+                self.assertNotIn(call, guarded)
+                self.assertGreater(buy.index(call), buy.index("te_pa_strength_buy_conn"))
+        trend = block(self.text, "te_pa_strength_trend")
+        self.assertIn("name = te_pa_$H$_dy value = te_pa_st_dy_value", trend)
+        self.assertIn("remove_variable = te_pa_$H$_q0", trend)
+        drop = block(self.text, "te_pa_strength_drop")
+        for field in ("q0", "dy"):
+            self.assertIn(f"te_pa_drop = {{ VAR = te_pa_$H$_{field} }}", drop)
+
+    def test_a_concession_measures_from_its_last_quarter(self):
+        trend = block(self.text, "te_pa_cn_trend")
+        self.assertIn("var:te_pa_c$N$_prev", trend)
+        self.assertIn("name = te_pa_c$N$_dy value = te_pa_st_dy_value", trend)
+        self.assertIn("name = te_pa_c$N$_prev value = te_pa_v_st_s", trend)
+        abroad = read(ABROAD_EFFECTS)
+        quarter = block(abroad, "te_pa_cn_slot_quarter")
+        # its start is the quarter's first reading, its trend taken after the wear and the save
+        self.assertLess(quarter.index("te_pa_cn_load"), quarter.index("name = te_pa_cn_w_q0"))
+        self.assertLess(quarter.index("te_pa_cn_save = { N = $N$ }"), quarter.index("te_pa_cn_trend = { N = $N$ }"))
+        self.assertLess(quarter.index("te_pa_cn_str_after_wear"), quarter.index("te_pa_cn_trend = { N = $N$ }"))
+        drop = block(abroad, "te_pa_cn_slot_drop")
+        for field in ("dy", "prev"):
+            self.assertIn(f"te_pa_drop = {{ VAR = te_pa_c$N$_{field} }}", drop)
+        self.assertIn("te_pa_drop = { VAR = te_pa_cn_w_q0 }", block(abroad, "te_pa_cn_unload"))
+        fill = block(abroad, "te_pa_ab_row_fill")
+        self.assertIn("te_pa_ab_copy = { N = $N$ FROM = dy TO = te_pa_ab_dy }", fill)
+
+    def test_the_row_holds_it_unset_until_measured_and_while_secret(self):
+        sync = block(read(CORE_EFFECTS), "te_pa_row_sync")
+        for h in ("cartel", "reg"):
+            with self.subTest(holding=h):
+                self.assertIn(f"te_pa_trend_shown = {{ H = {h} }}", sync)
+                self.assertIn(f"te_pa_copy_scope = {{ FIRM = te_pa_sync_firm FROM = te_pa_{h}_dy_shown "
+                              f"TO = te_pa_r_{h}_dy }}", sync)
+        for h in ("press", "found", "town", "lab"):
+            with self.subTest(holding=h):
+                self.assertIn(f"te_pa_copy_scope = {{ FIRM = te_pa_sync_firm FROM = te_pa_{h}_dy TO = te_pa_r_{h}_dy }}",
+                              sync)
+        shown = block(read(CORE_EFFECTS), "te_pa_trend_shown")
+        self.assertIn("var:te_pa_$H$_known ?= 1", shown)
+        self.assertIn("te_pa_drop = { VAR = te_pa_$H$_dy_shown }", shown)
 
 
 if __name__ == "__main__":

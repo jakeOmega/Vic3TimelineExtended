@@ -1381,3 +1381,52 @@ country with several firms in different sectors (a 1900 Germany, Britain or the 
     Abroad" alert sits on the top bar. As the host of the same petition: the alert stays for the six months. A mark
     written before the change (a save from 2026-11-30 or earlier) loses its alert on a bystander at once and keeps it
     on the host.
+
+### The QoL pass: trends, the Watch line, standing orders and cross-links (2026-11-30)
+
+Holding trends on the cards, a Watch line on the firm's page, the tab's Standing Orders and arrows to states, laws
+and firms (private_actors.md § Strength's "The trend", § The Window's "The Watch line" and "Cross-links", § The State's
+Actions' "Standing orders"). Play a country with several firms and a cartel the law forbids (a 1900 Germany or the
+United States under Antitrust Enforcement), the rule on, for a year or two.
+
+279. **The trend beside the ceiling.** On a firm's page, each holding card's strength row reads "Strength N", the bar,
+    "Ceiling N" and at its right a trend: "+N/yr" while it buys points, "-5/yr" while it is unpaid or above its
+    ceiling, "Steady" at its ceiling. A card in its first quarter on this build shows no trend. Check one figure: a
+    holding at 30 under a ceiling of 60 that reads "+8/yr" is near 32 a quarter later. A concession's row on the
+    concessions' card reads the same, and a concession losing to a rival reads its rival's take in its trend. The
+    hover explains it. Note any cell that spills past the card's edge.
+280. **The Watch line.** On a page whose firm is near a line: "Watch" and a line an item. Look for at least one of: a
+    goal trailing by 10 or less ("trails its goal ... by N"), its next turn often changing the goal; a cartel the
+    state knows of whose Market Power has fallen below 50 ("Its cartel ends below Market Power 45, and the firm is at
+    47"), which ends a quarter after it falls below 45; a failing firm one turn from its petition for relief; a
+    concession at Trouble 50 or more. A secret cartel never shows. A page with nothing near a line shows no Watch.
+    The goal and concept links open on hover as the goal cell's do.
+281. **Bring Suits on a standing order.** Set Bring Suits to At 60% on the tab's Standing Orders panel (the button
+    in force grays). Within a month, every firm that is not Favored with a known cartel the law forbids, whose Bring
+    Suit hover gives 60% or more, is in court: the cartel's card shows the case at No Pressure, the ledger's line
+    ends "by standing order", and the backers' approval and the seat's radicals move as Bring Suit's would. A
+    Favored firm, one shielded by National Champion Exemption and one immune after winning are left alone. Off stops
+    new suits and leaves running ones.
+282. **Oversight on a standing order.** Restrain two firms and set Oversight to On. Within a month each is under
+    inquiry (the page's "under way" line), each with a ledger line "by standing order"; one with a known cartel under
+    a law with a regulator is audited too. Its Inquiry button grays with "It is not under standing oversight". A
+    year later each inquiry is renewed in the month it ends. Tolerate one: its Inquiry button opens again.
+283. **An arrow to a state.** On a page, click the arrow beside the headquarters, the works, a foundation's,
+    laboratory's or company town's "In X", or a concession's state: the window closes, the state's panel opens and
+    the map moves to the state. The same from an Abroad row on the tab, where the tab stays open. Note which panel
+    tab the state panel opens on.
+284. **An arrow to the laws.** Beside "Enacting:" in the tab's Politics section and the page's law being enacted:
+    the Politics panel opens (its default tab). Note whether it shows the law being enacted; if not, the panel's
+    laws tab name is the follow-up. Another country's tab in National Info shows no law arrow.
+285. **Another country's firm, read-only.** On your own tab's Abroad section, click the arrow beside a foreign
+    firm's concession in one of your states: the Private Actors window opens on that firm, with a line "A firm of X,
+    read-only" over its page, its figures, holdings and Watch line, and no posture buttons, no action buttons and no
+    petition box. Its concessions' card lists its own country's concessions. Click one of your own firms at the left:
+    your firm's page returns, with its buttons. The same from a foreign concession's line on your state's card, and
+    from a firm's line on another country's state's card. Another country's tab in National Info shows no arrow beside
+    any firm. Note `error.log` and `debug.log` while the page
+    shows: a line naming `te_pa_view_cap` or `te_pa_view_rows` would mean the stored capital's country or the list
+    does not reach the window (fallback: open the company's own panel instead). A firm dissolved while its page is
+    open leaves the window's right side blank, with no log line.
+286. **Our own firm from a link.** The arrow beside one of your own firms in your Politics section opens its page
+    with its buttons, as the roster's arrow does.
