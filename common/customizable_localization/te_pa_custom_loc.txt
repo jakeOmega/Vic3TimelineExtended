@@ -791,9 +791,38 @@ te_pa_box_ask_public = {
 		trigger = { var:te_pa_move_kind ?= 4 }
 		localization_key = te_pa_move_kind_4
 	}
+	# Kinds 5 and 6 name the state and its owner, as te_pa_move_kind_now's do, read through the shown country
+	text = {
+		trigger = {
+			var:te_pa_move_kind ?= 5
+			var:te_pa_move_target ?= { owner ?= { is_country_type = decentralized } }
+		}
+		localization_key = te_pa_move_kind_5_post_public
+	}
+	text = {
+		trigger = {
+			var:te_pa_move_kind ?= 5
+			var:te_pa_move_target ?= { NOT = { owner = root } }
+		}
+		localization_key = te_pa_move_kind_5_at_public
+	}
 	text = {
 		trigger = { var:te_pa_move_kind ?= 5 }
 		localization_key = te_pa_move_kind_5
+	}
+	text = {
+		trigger = {
+			var:te_pa_move_kind ?= 6
+			var:te_pa_move_target ?= { NOT = { owner = root } }
+		}
+		localization_key = te_pa_move_kind_6_at_public
+	}
+	text = {
+		trigger = {
+			var:te_pa_move_kind ?= 6
+			has_variable = te_pa_move_target
+		}
+		localization_key = te_pa_move_kind_6_in_public
 	}
 	text = {
 		trigger = { var:te_pa_move_kind ?= 6 }
@@ -1790,11 +1819,43 @@ te_pa_move_kind_now = {
 		}
 		localization_key = te_pa_move_kind_5_frontier_favored
 	}
+	# Kinds 5 and 6 name the state and its owner (te_pa_move_target, a state), so the player need not look the
+	# petition up in the ledger. Every caller is the player's own country (GetPlayer, or the box's Country while it
+	# is the local player's: te_pa_box_asks), so these keys read through GetPlayer; te_pa_box_ask_public has its own.
+	text = {
+		trigger = {
+			var:te_pa_move_kind ?= 5
+			var:te_pa_move_target ?= { owner ?= { is_country_type = decentralized } }
+		}
+		localization_key = te_pa_move_kind_5_post
+	}
+	text = {
+		trigger = {
+			var:te_pa_move_kind ?= 5
+			var:te_pa_move_target ?= { NOT = { owner = root } }
+		}
+		localization_key = te_pa_move_kind_5_at
+	}
 	text = {
 		trigger = { var:te_pa_move_kind ?= 5 }
 		localization_key = te_pa_move_kind_5
 	}
-	# The Concessions track's C5, rights (kind 6)
+	# The Concessions track's C5, rights (kind 6): the host and the state while the state is a foreign country's,
+	# the state alone once it is ours (the end event's te_pa.160.d_ours: nothing to pledge)
+	text = {
+		trigger = {
+			var:te_pa_move_kind ?= 6
+			var:te_pa_move_target ?= { NOT = { owner = root } }
+		}
+		localization_key = te_pa_move_kind_6_at
+	}
+	text = {
+		trigger = {
+			var:te_pa_move_kind ?= 6
+			has_variable = te_pa_move_target
+		}
+		localization_key = te_pa_move_kind_6_in
+	}
 	text = {
 		trigger = { var:te_pa_move_kind ?= 6 }
 		localization_key = te_pa_move_kind_6

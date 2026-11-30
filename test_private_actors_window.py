@@ -603,9 +603,12 @@ class PetitionBoxTest(unittest.TestCase):
             self.assertIn(f"Country.GetCustom('{custom}')", self.loc[key])
         public = custom_options("te_pa_box_ask_public")
         self.assertEqual(public[0][1], "te_pa_box_ask_record")
-        # every kind's name, the Concessions track's rights (6) among them
-        self.assertEqual([k for _, k in public[1:]], [f"te_pa_move_kind_{n}" for n in range(1, 7)] +
-                         ["te_pa_move_kind_unknown"])
+        # every kind's name, the Concessions track's rights (6) among them; protection (5) and rights (6) name the
+        # state and its owner first, as long as the move's target is set
+        self.assertEqual([k for _, k in public[1:]], [f"te_pa_move_kind_{n}" for n in range(1, 5)] +
+                         ["te_pa_move_kind_5_post_public", "te_pa_move_kind_5_at_public", "te_pa_move_kind_5",
+                          "te_pa_move_kind_6_at_public", "te_pa_move_kind_6_in_public", "te_pa_move_kind_6",
+                          "te_pa_move_kind_unknown"])
         # a law, a tariff or relief in the record's wording (it names the law, the good and the level), while the
         # record is this move's; the frame's wording for the rest
         ask = custom_options("te_pa_box_ask_text")
@@ -618,6 +621,29 @@ class PetitionBoxTest(unittest.TestCase):
         self.assertEqual(self.loc["te_pa_box_ask_record"], "[Country.GetCustom('te_pa_pol_pt_ask_text')]")
         self.assertIn("Country.GetCustom('te_pa_move_default_now')", self.loc["te_pa_box_default"])
         self.assertIn("Country.MakeScope.ScriptValue('te_pa_v_move_months')", self.loc["te_pa_box_months"])
+
+    def test_a_petition_abroad_says_where(self):
+        # The owner, 2026-11-30: a petition for rights read only "investment rights abroad", so the player had to find
+        # the state in the ledger. Protection (5) and rights (6) name the state, and the owner where it is a country's,
+        # from the move's target (a state), in the player's wording (box, alerts, notice: all the player's own
+        # country, so GetPlayer) and in another country's (its panel: Country).
+        target = "MakeScope.Var('te_pa_move_target').GetState"
+        for custom, root, suffix in (("te_pa_move_kind_now", "GetPlayer", ""), ("te_pa_box_ask_public", "Country",
+                                                                               "_public")):
+            with self.subTest(custom=custom):
+                options = dict((k, t) for t, k in custom_options(custom))
+                for key, owner in ((f"te_pa_move_kind_5_post{suffix}", False), (f"te_pa_move_kind_5_at{suffix}", True),
+                                   (f"te_pa_move_kind_6_at{suffix}", True), (f"te_pa_move_kind_6_in{suffix}", False)):
+                    self.assertIn(key, options)
+                    self.assertIn("te_pa_move_target", options[key])
+                    self.assertIn(f"[{root}.{target}.GetName]", self.loc[key])
+                    self.assertEqual(f"[{root}.{target}.GetOwner.GetName]" in self.loc[key], owner, key)
+                    self.assertNotIn("abroad", self.loc[key])
+                # the owner is named only while it is another country's
+                for key in (f"te_pa_move_kind_5_at{suffix}", f"te_pa_move_kind_6_at{suffix}"):
+                    self.assertIn("NOT = { owner = root }", options[key])
+        favored = self.loc["te_pa_move_kind_5_frontier_favored"]
+        self.assertIn(f"[GetPlayer.{target}.GetName]", favored)
 
     def test_the_tab_draws_it_under_the_overview(self):
         body = _type_body(self.gui, "te_pa_tab_body")

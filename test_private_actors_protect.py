@@ -552,7 +552,15 @@ class RuleThreeAndFiveTest(unittest.TestCase):
         self.assertIn("te_pa_fm_mark_all = { KIND = 6 }", block(EFFECTS, "te_pa_pp_accept"))
         alerts = parse("common/alert_types/te_pa_alerts.txt")
         valid = dict(items(dict(items(alerts["te_pa_move_abroad"][1]))["valid"]))
-        self.assertEqual(valid, {"te_pa_on": "yes", "has_variable": "te_pa_fm_months"})
+        self.assertEqual(valid["te_pa_on"], "yes")
+        self.assertEqual(valid["has_variable"], "te_pa_fm_months")
+        # the top bar only for the countries the move is between (the home, the protector, the host); a bystander,
+        # the ally or rival of one with an interest in the region, has the feed notice alone (the owner, 2026-11-30)
+        party = dict(items(valid["OR"]))
+        self.assertEqual(party["var:te_pa_fm_home"], "this")
+        self.assertEqual(party["var:te_pa_fm_prot"], "this")
+        self.assertEqual(dict(items(party["var:te_pa_fm_state"])), {"owner": "prev"})
+        self.assertIn("post_notification = te_pa_foreign_move", block(EFFECTS, "te_pa_fm_mark_one"))
         self.assertIn("te_pa_fm_monthly = yes", block(EFFECTS, "te_pa_pr_monthly"))
         self.assertIn("te_pa_fm_clear = yes", block(EFFECTS, "te_pa_protect_teardown"))
 
