@@ -278,16 +278,16 @@ te_pa_share_value = {
 # ---------------------------------------------------------------------------
 
 # The trade advantage counts 0 at a relative export advantage of te_pa_reach_adv_lo or below and in full at
-# te_pa_reach_adv_hi or above, in proportion between, so par (0) reads a third (te_pa_reach_adv_at_par) and half needs
-# +0.05. The owner's aim, 2026-11-29: "I'm also thinking we may want an offset (50 requires more than par). My
+# te_pa_reach_adv_hi or above, in proportion between, so par (0) reads a quarter (te_pa_reach_adv_at_par) and half
+# needs +0.10. The owner's aim, 2026-11-29: "I'm also thinking we may want an offset (50 requires more than par). My
 # thinking is that full should be rare - it implies a lot of market power." The designer's -0.3 to 0 read 26 of the 160
 # firms of the owner's 1926 game full. The largest value read in the owner's 1882 game was +0.19 (Russia's grain), the
-# smallest -0.58 (Byzantium's iron). The ends are the coordinator's of 2026-11-29, read against a game the same day:
-# a year on from the owner's 1936 save, the 170 firms with a reading (te_pa_export_adv) ran from -1.00 to +0.88,
-# median -0.50, ninth decile +0.08, and at these ends 9 read full, 19 a half or more and 134 nothing. An upper end of
-# +0.30 would leave 5 full. Provisional still: one game and one year, so a first guess until a long run says otherwise.
+# smallest -0.58 (Byzantium's iron). Read against a game the same day, a year on from the owner's 1936 save: the 170
+# firms with a reading (te_pa_export_adv) ran from -1.00 to +0.88, median -0.50, ninth decile +0.08. The coordinator's
+# first upper end, +0.20, left 9 of them full and 19 at a half or more; shown that, the owner: "Sure, let's bump to
+# 30%", which leaves 5 full and 14 at a half or more, with 134 reading nothing. The lower end is still a first guess.
 te_pa_reach_adv_lo = -0.10
-te_pa_reach_adv_hi = 0.20
+te_pa_reach_adv_hi = 0.30
 # A first guess (§ 6.2): a level of import tariff on its good is a third of the protection part (low a third, high two
 # thirds, maximum all of it), a level the system reads only while the trade policy lets a tariff collect.
 te_pa_reach_tariff_step = 0.3334
