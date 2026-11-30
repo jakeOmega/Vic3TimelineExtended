@@ -335,6 +335,12 @@ add `-k 60` for a run that ignores the first signal. On 2026-11-28 a background 
 the out-of-memory killer and then waited at zero CPU. The Bash call's own 40-minute limit was its only bound, and half
 an hour went by before the owner asked.
 
+In the 4-core cloud container a full preflight can outrun `timeout 1500`. On 2026-11-30 two runs on an idle machine
+were cut off in the test step (exit 124), while a bare `timeout 1500 .venv/bin/python -m pytest -n auto test_*.py`
+finished the suite in 12 minutes, with one worker lost to the memory limit (its file passed alone). There, run
+`preflight.py --quick` and the suite on its own: together they are the full gate. Never run the audits beside the
+suite: the two together hit the container's memory limit.
+
 A project hook holds agents to this. `.claude/settings.json` registers `.claude/hooks/bash_timeout.py` (standard
 library only, run by the system `python3`) as a `PreToolUse` hook on Bash. It refuses a command that runs one of these
 with no `timeout` in the same simple command, and its reason names the ceiling to give: `pytest`, `python -m pytest`,
