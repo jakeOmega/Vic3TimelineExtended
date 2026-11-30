@@ -554,5 +554,65 @@ class MovementMoneyTest(unittest.TestCase):
         self.assertIn("te_pa_mvmoney_*", gen_nation_tab.KEEP_IN_LIST)
 
 
+
+DEBUG_EFFECTS = "common/scripted_effects/te_pa_debug_effects.txt"
+PLAYTEST = "docs/testing/private-actors-playtest.md"
+
+
+class SelfCheckTest(unittest.TestCase):
+    """L6's two self-checks: each logs OK and BROKEN once a game, is listed with its fallback, and is hooked where the
+    reading it tests happens."""
+
+    def test_both_log_ok_and_broken_and_are_listed_with_a_fallback(self):
+        debug = text(DEBUG_EFFECTS)
+        table = text(PLAYTEST)
+        for name in ("law_camp_chance", "law_camp_mv_modifier"):
+            with self.subTest(name=name):
+                self.assertIn(f"TE_SELF_CHECK OK {name} ", debug)
+                self.assertIn(f"TE_SELF_CHECK BROKEN {name} ", debug)
+                self.assertRegex(debug, rf"(?m)^#   {name}\b")  # the header's list
+                row = re.search(rf"(?m)^\| `{name}`.*\|$", table)
+                self.assertIsNotNone(row, f"{name} has no row in the play-test list's Self-checks table")
+                self.assertEqual(row.group(0).count(" | "), 4, "Line, When, OK, BROKEN and Fallback")
+
+    def test_the_chance_check_reads_each_campaigns_first_reading_once(self):
+        begin = block(CAMP_EFFECTS, "te_pa_camp_begin")
+        self.assertRegex(begin, r"limit = \{ NOT = \{ has_global_variable = te_pa_sc_cc_done \} \}\s*"
+                                r"set_variable = \{ name = te_pa_sc_cc_first value = 1 \}")
+        self.assertIn("te_pa_drop = { VAR = te_pa_sc_cc_first }", block(CAMP_EFFECTS, "te_pa_camp_drop"))
+        read = block(CAMP_EFFECTS, "te_pa_camp_read")
+        self.assertTrue(read.rstrip().endswith("te_pa_debug_camp_chance = yes"), "after the chance is stored")
+        check = block(DEBUG_EFFECTS, "te_pa_debug_camp_chance")
+        self.assertRegex(check, r"limit = \{ has_variable = te_pa_sc_cc_first \}\s*remove_variable = te_pa_sc_cc_first")
+        self.assertIn("global_var:te_pa_sc_cc_n >= 10", check)
+        self.assertIn("var:te_pa_camp_chance > 0.05", check)
+        self.assertIn("global_var:te_pa_sc_cc_max > global_var:te_pa_sc_cc_min", check)
+        for var in ("n", "above", "min", "max", "law"):
+            self.assertIn(f"remove_global_variable = te_pa_sc_cc_{var}", check)
+
+    def test_the_movement_check_is_armed_between_the_remove_and_the_add_of_a_fresh_total(self):
+        quarter = block(GEN_EFFECTS, "te_pa_gen_mvm_quarter")
+        arms = re.findall(r"remove_modifier = te_pa_mvmoney_(movement_\w+)\n\t"
+                          r"te_pa_debug_camp_mv_arm = \{ MV = (movement_\w+) N = (\d+) \}\n\t"
+                          r"if = \{\n\t\tlimit = \{ has_variable = te_pa_mvx_(movement_\w+) \}\n\t\t"
+                          r"add_modifier = \{ name = te_pa_mvmoney_(movement_\w+) ", quarter)
+        self.assertGreater(len(arms), 30)
+        self.assertEqual(len(arms), quarter.count("remove_modifier = "))
+        support = block(GEN_VALUES, "te_pa_gen_mv_state_support")
+        for removed, armed, n, held, added in arms:
+            with self.subTest(movement=removed):
+                self.assertEqual({removed, armed, held, added}, {removed})
+                self.assertIn(f"global_var:te_pa_sc_cmm_n ?= {n} }} value = modifier:state_pop_support_{removed}_mult",
+                              support)
+        # a fresh total marks the type, and the arm always drops the mark
+        self.assertIn("te_pa_mvn_$MV$", block(CAMP_EFFECTS, "te_pa_mvm_add_one"))
+        arm = block(DEBUG_EFFECTS, "te_pa_debug_camp_mv_arm")
+        self.assertTrue(arm.rstrip().endswith("te_pa_drop = { VAR = te_pa_mvn_$MV$ }"))
+        self.assertIn("NOT = { has_global_variable = te_pa_sc_cmm_done }", arm)
+        self.assertIn("te_pa_debug_camp_mv_read = yes", block(DEBUG_EFFECTS, "te_pa_debug_politics_monthly"))
+        read = block(DEBUG_EFFECTS, "te_pa_debug_camp_mv_read")
+        self.assertIn("te_history_month_index > var:te_pa_sc_cmm_month", read)
+        self.assertIn("te_pa_sc_cmm_gap < te_pa_sc_cmm_tolerance", read)
+
 if __name__ == "__main__":
     unittest.main()
