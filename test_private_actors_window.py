@@ -1011,11 +1011,12 @@ class StandingBreakdownTest(unittest.TestCase):
         self.assertIn("raw_text = \"[ScriptContainer.MakeScope.ScriptValue('te_pa_stand_neutral')|0]\"", self.stand)
 
     def test_each_term_is_signed_and_colored(self):
-        """|+ prints the sign and colors the figure: green for a rise, red for a fall. The base and the floor are
-        levels, not terms, and keep the row's #v."""
+        """|+= colors the figure (the +: green for a rise, red for a fall) and prints a rise's plus (the =); |+ alone
+        colored it and printed no plus (seen in game, 2026-11-29). The base and the floor are levels, not terms, and
+        keep the row's #v."""
         for t in SN_TERMS:
             with self.subTest(term=t):
-                self.assertIn(f"raw_text = \"[ScriptContainer.GetVariableValue('te_pa_r_sn_{t}')|+1]\"", self.stand)
+                self.assertIn(f"raw_text = \"[ScriptContainer.GetVariableValue('te_pa_r_sn_{t}')|+=1]\"", self.stand)
         self.assertIn("raw_text = \"[ScriptContainer.GetVariableValue('te_pa_r_sn_found')|0]\"", self.stand)
         self.assertIn('default_format = "#v"', _type_body(self.raw, "te_pa_page_term"))
 
@@ -1095,7 +1096,7 @@ class StandingBreakdownTest(unittest.TestCase):
 # The widest figure each format prints in a fixed cell: money (|D0) to a million, a percentage to 100, a signed
 # Boldness term to 40, a strength or a score to its top (100 x 1.5, the held goal's 15 and a chance of 5).
 FIGURES = {"D0": "999,999", "%0": "100%", "+%0": "+100%", "=%0": "+100%", "0": "170", "+0": "+40", "1": "99.9",
-           "+1": "+99.9", "2": "1.50"}
+           "+1": "+99.9", "+=1": "+99.9", "2": "1.50"}
 
 # The longest company names the game can show (2026-11-29, from vanilla 1.15.2's localization and its dynamic name
 # patterns, common/dynamic_company_names/00_dynamic_company_names.txt, with the mod's tags and dynamic country names):

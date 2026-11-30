@@ -2572,7 +2572,7 @@ types te_pa_widget_types
 						text = "te_pa_aw_l_sn_climate"
 					}
 					blockoverride "term_value" {
-						raw_text = "[ScriptContainer.GetVariableValue('te_pa_r_sn_climate')|+1]"
+						raw_text = "[ScriptContainer.GetVariableValue('te_pa_r_sn_climate')|+=1]"
 					}
 				}
 				te_pa_page_term = {
@@ -2583,7 +2583,7 @@ types te_pa_widget_types
 						text = "te_pa_aw_l_sn_employ"
 					}
 					blockoverride "term_value" {
-						raw_text = "[ScriptContainer.GetVariableValue('te_pa_r_sn_employ')|+1]"
+						raw_text = "[ScriptContainer.GetVariableValue('te_pa_r_sn_employ')|+=1]"
 					}
 				}
 				te_pa_page_term = {
@@ -2594,7 +2594,7 @@ types te_pa_widget_types
 						text = "te_pa_aw_l_sn_wage"
 					}
 					blockoverride "term_value" {
-						raw_text = "[ScriptContainer.GetVariableValue('te_pa_r_sn_wage')|+1]"
+						raw_text = "[ScriptContainer.GetVariableValue('te_pa_r_sn_wage')|+=1]"
 					}
 				}
 				te_pa_page_term = {
@@ -2605,7 +2605,7 @@ types te_pa_widget_types
 						text = "te_pa_aw_l_sn_price"
 					}
 					blockoverride "term_value" {
-						raw_text = "[ScriptContainer.GetVariableValue('te_pa_r_sn_price')|+1]"
+						raw_text = "[ScriptContainer.GetVariableValue('te_pa_r_sn_price')|+=1]"
 					}
 				}
 				te_pa_page_term = {
@@ -2616,7 +2616,7 @@ types te_pa_widget_types
 						text = "te_pa_aw_l_sn_cartel"
 					}
 					blockoverride "term_value" {
-						raw_text = "[ScriptContainer.GetVariableValue('te_pa_r_sn_cartel')|+1]"
+						raw_text = "[ScriptContainer.GetVariableValue('te_pa_r_sn_cartel')|+=1]"
 					}
 				}
 				te_pa_page_term = {
@@ -2627,7 +2627,7 @@ types te_pa_widget_types
 						text = "te_pa_aw_l_sn_town"
 					}
 					blockoverride "term_value" {
-						raw_text = "[ScriptContainer.GetVariableValue('te_pa_r_sn_town')|+1]"
+						raw_text = "[ScriptContainer.GetVariableValue('te_pa_r_sn_town')|+=1]"
 					}
 				}
 				te_pa_page_term = {
