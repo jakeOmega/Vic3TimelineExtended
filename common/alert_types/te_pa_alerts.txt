@@ -36,8 +36,9 @@
 # stays as the fallback: an observer's click, and every click if the name
 # never matches in game (docs/testing/private-actors-playtest.md, item 330).
 # Each `_action` text names where the click leads, since the tooltip prints it
-# after "Click to open the"; a renamed alert keeps its click only if the GUI's
-# name key follows (test_alert_clicks.py).
+# after "Click to open the". A new alert here needs its name in one of those
+# buttons, and a renamed one keeps its click only if the GUI's name key
+# follows (test_alert_clicks.py fails otherwise).
 # ============================================================================
 
 te_pa_move_pending = {

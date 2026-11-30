@@ -242,7 +242,9 @@ class ClickTest(unittest.TestCase):
         named = [n for click in CLICKS for n in self.names(click)]
         self.assertEqual(len(named), len(set(named)))
         pa = set(parse_text(PA_ALERTS.read_text(encoding="utf-8-sig")))
-        self.assertEqual(pa, set(named) & pa)
+        self.assertFalse(pa - set(named),
+                         "a Private Actors alert with no click: name it in a button's visible in "
+                         "gui/00_te_alert_clicks.gui (and in CLICKS here), and write its _action as where it leads")
 
     def test_each_named_alert_is_a_round_alert_with_a_fallback_panel(self):
         for click in CLICKS:
