@@ -1692,20 +1692,22 @@ te_pa_debug_camp_chance = {
 			if = {
 				limit = { global_var:te_pa_sc_cc_n >= 10 }
 				set_global_variable = { name = te_pa_sc_cc_done value = 1 }
+				set_global_variable = { name = te_pa_sc_cc_law value = var:te_pa_camp_law }
 				if = {
 					limit = {
 						global_var:te_pa_sc_cc_above >= 1
 						global_var:te_pa_sc_cc_max > global_var:te_pa_sc_cc_min
 					}
-					debug_log = "TE_SELF_CHECK OK law_camp_chance campaigns=[GetGlobalVariable('te_pa_sc_cc_n').GetValue|0] above=[GetGlobalVariable('te_pa_sc_cc_above').GetValue|0] min=[GetGlobalVariable('te_pa_sc_cc_min').GetValue|2] max=[GetGlobalVariable('te_pa_sc_cc_max').GetValue|2] last_law=[THIS.Var('te_pa_camp_law').GetValue|0] country=[THIS.GetCompany.GetCountry.GetTagName] (enactment_chance_for_law with target reads a law's chance) date=[TimeKeeper.GetCurrentDate.GetString]"
+					debug_log = "TE_SELF_CHECK OK law_camp_chance campaigns=[GetGlobalVariable('te_pa_sc_cc_n').GetValue|0] above=[GetGlobalVariable('te_pa_sc_cc_above').GetValue|0] min=[GetGlobalVariable('te_pa_sc_cc_min').GetValue|2] max=[GetGlobalVariable('te_pa_sc_cc_max').GetValue|2] last_law=[GetGlobalVariable('te_pa_sc_cc_law').GetValue|0] (enactment_chance_for_law with target reads a law's chance) date=[TimeKeeper.GetCurrentDate.GetString]"
 				}
 				else = {
-					debug_log = "TE_SELF_CHECK BROKEN law_camp_chance campaigns=[GetGlobalVariable('te_pa_sc_cc_n').GetValue|0] above=[GetGlobalVariable('te_pa_sc_cc_above').GetValue|0] min=[GetGlobalVariable('te_pa_sc_cc_min').GetValue|2] max=[GetGlobalVariable('te_pa_sc_cc_max').GetValue|2] last_law=[THIS.Var('te_pa_camp_law').GetValue|0] country=[THIS.GetCompany.GetCountry.GetTagName] (above=0 or min=max: the ladder reads no chance; fallback, ripeness from the clout of the interest groups in government for the law less those against, as te_pa_ai_lean_law reads) date=[TimeKeeper.GetCurrentDate.GetString]"
+					debug_log = "TE_SELF_CHECK BROKEN law_camp_chance campaigns=[GetGlobalVariable('te_pa_sc_cc_n').GetValue|0] above=[GetGlobalVariable('te_pa_sc_cc_above').GetValue|0] min=[GetGlobalVariable('te_pa_sc_cc_min').GetValue|2] max=[GetGlobalVariable('te_pa_sc_cc_max').GetValue|2] last_law=[GetGlobalVariable('te_pa_sc_cc_law').GetValue|0] (above=0 or min=max: the ladder reads no chance; fallback, ripeness from the clout of the interest groups in government for the law less those against, as te_pa_ai_lean_law reads) date=[TimeKeeper.GetCurrentDate.GetString]"
 				}
 				remove_global_variable = te_pa_sc_cc_n
 				remove_global_variable = te_pa_sc_cc_above
 				remove_global_variable = te_pa_sc_cc_min
 				remove_global_variable = te_pa_sc_cc_max
+				remove_global_variable = te_pa_sc_cc_law
 			}
 		}
 	}
