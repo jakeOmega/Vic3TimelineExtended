@@ -490,6 +490,17 @@ types te_pa_widget_types
 			}
 		}
 
+		### The rights track's third pass (R4): a petition for investment
+		### rights (kind 6) says how attainable the rights are, in a word read
+		### live against the country that grants them (te_pa_rp_box_word), and
+		### on hover who grants and every way the petition could be met
+		### (te_pa_rp_box_ways). One row of the box's 480; no other kind shows it.
+		te_pa_line = {
+			visible = "[EqualTo_CFixedPoint( Country.MakeScope.Var('te_pa_move_kind').GetValue, '(CFixedPoint)6' )]"
+			tooltip = "te_pa_rp_box_reach_tt"
+			text = "te_pa_rp_box_reach"
+		}
+
 		te_pa_line = {
 			tooltip = "te_pa_box_default_tt"
 			text = "te_pa_box_default"

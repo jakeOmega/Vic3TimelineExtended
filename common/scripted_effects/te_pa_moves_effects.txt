@@ -559,7 +559,9 @@ te_pa_move_log_from = {
 			scope:te_pa_l_new = { set_variable = { name = te_pa_l_why value = scope:te_pa_mv_entry_firm.var:te_pa_move_why } }
 		}
 		# A petition for investment rights (kind 6) keeps its host, the state's owner as the line is written
-		# (te_pa_l_host), so an old line names the country it was about once the state changes hands.
+		# (te_pa_l_host), so an old line names the country it was about once the state changes hands; and where the
+		# rights are its overlord's to grant (the rights track's third pass, R2: te_pa_rp_grantor_save), that grantor
+		# too (te_pa_l_grantor), whom the line names as the one asked.
 		if = {
 			limit = {
 				scope:te_pa_l_new = {
@@ -569,6 +571,11 @@ te_pa_move_log_from = {
 				exists = scope:te_pa_mv_target.owner
 			}
 			scope:te_pa_l_new = { set_variable = { name = te_pa_l_host value = scope:te_pa_mv_target.owner } }
+			scope:te_pa_mv_target = { te_pa_rp_grantor_save = yes }
+			if = {
+				limit = { scope:te_pa_rp_grantor ?= { NOT = { this = scope:te_pa_mv_target.owner } } }
+				scope:te_pa_l_new = { set_variable = { name = te_pa_l_grantor value = scope:te_pa_rp_grantor } }
+			}
 		}
 		if = {
 			limit = { exists = scope:te_pa_mv_target }

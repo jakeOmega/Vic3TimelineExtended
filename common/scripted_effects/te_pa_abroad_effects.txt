@@ -191,9 +191,11 @@ te_pa_cn_search_sites = {
 # opens only where its home holds a legal basis (te_pa_cn_basis_write), and never in a host closed to it, whatever the
 # basis (te_pa_cn_host_closed: the opening of a new concession under any basis). A candidate with no basis whose host
 # could grant one (te_pa_cn_ask_ok) is ranked for the firm's ask instead (te_pa_cn_ask_try). The basis is the state's
-# for this candidate alone, removed here.
+# for this candidate alone, removed here. The third pass's self-check rights_overlord_basis reads the basis just written
+# (te_pa_debug_rob_check, te_pa_rights_effects.txt; once a game).
 te_pa_cn_site_weigh = {
 	te_pa_cn_basis_write = yes
+	te_pa_debug_rob_check = yes
 	if = {
 		limit = {
 			var:te_pa_cn_basis_now > 0
@@ -223,10 +225,11 @@ te_pa_cn_site_try = {
 	remove_variable = te_pa_cn_try
 }
 
-# State scope, a candidate with no basis whose host could grant one, ranked as a site is: the firm's ask when it ranks
-# above the best so far (te_pa_cn_ask_best on the firm, the state scope:te_pa_cn_ask_pick).
+# State scope, a candidate with no basis whose host could grant one, ranked as a site is but for its reach (the third
+# pass's R3: te_pa_cn_ask_order, the site's order times how attainable the rights are, te_pa_rights_values.txt): the
+# firm's ask when it ranks above the best so far (te_pa_cn_ask_best on the firm, the state scope:te_pa_cn_ask_pick).
 te_pa_cn_ask_try = {
-	set_variable = { name = te_pa_cn_try value = te_pa_cn_site_order }
+	set_variable = { name = te_pa_cn_try value = te_pa_cn_ask_order }
 	if = {
 		limit = { var:te_pa_cn_try > scope:te_pa_cn_firm.var:te_pa_cn_ask_best }
 		save_scope_as = te_pa_cn_ask_pick
@@ -921,9 +924,11 @@ te_pa_cn_basis_scopes = {
 # a line in both ledgers, as its opening's line 120 is (plan P6): 160 when it has none now but had one, or had none
 # recorded (a slot the first version made gets its one line at its first quarter); 161 when it had none and has one
 # now. A change from one basis to another writes nothing. On a loss its home's player is told (P5), unless the slot is
-# kept quietly (its home believes it closed).
+# kept quietly (its home believes it closed). The third pass's self-check rights_overlord_basis reads the basis just
+# written (te_pa_debug_rob_check, te_pa_rights_effects.txt; once a game).
 te_pa_cn_basis_read = {
 	te_pa_cn_basis_write = yes
+	te_pa_debug_rob_check = yes
 	if = {
 		limit = {
 			var:te_pa_cn_basis_now <= 0
@@ -2208,6 +2213,24 @@ te_pa_ab_row_fill = {
 		}
 	}
 	set_variable = { name = te_pa_ab_host value = scope:te_pa_ab_row_state.owner }
+	# The rights track's third pass (R1): basis 2 granted by the host's top overlord, not by the host itself, names that
+	# overlord in the basis's hover (te_pa_ab_via; te_pa_cn_basis_hover).
+	te_pa_drop = { VAR = te_pa_ab_via }
+	if = {
+		limit = { var:te_pa_ab_basis ?= 2 }
+		clear_saved_scope = te_pa_ab_via_home
+		var:te_pa_ab_home ?= { save_scope_as = te_pa_ab_via_home }
+		if = {
+			limit = {
+				exists = scope:te_pa_ab_via_home
+				exists = scope:te_pa_ab_row_state.owner
+				NOT = { te_pa_cn_rights_own = { HOST = scope:te_pa_ab_row_state.owner HOME = scope:te_pa_ab_via_home } }
+				te_pa_cn_rights_via_overlord = { HOST = scope:te_pa_ab_row_state.owner HOME = scope:te_pa_ab_via_home }
+			}
+			set_variable = { name = te_pa_ab_via value = scope:te_pa_ab_row_state.owner.top_overlord }
+		}
+		clear_saved_scope = te_pa_ab_via_home
+	}
 	set_variable = { name = te_pa_ab_rival value = 0 }
 	if = {
 		limit = {

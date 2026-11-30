@@ -126,11 +126,15 @@ class SiteOrderTest(unittest.TestCase):
                 self.assertGreater(order(tier + 1, dearest), order(tier, cheapest))
         # within a tier, the cheaper first, as before
         self.assertGreater(order(1, 1), order(1, 2))
-        # the order is read by the two tries alone
+        # the order is read by the site's try, and the ask's try reads it times the ask's reach (the rights track's
+        # third pass, R3: te_pa_cn_ask_order)
         effects = te_pa("common/scripted_effects")
         self.assertEqual({top for top, (_op, body) in effects.items()
                           if any(v == "te_pa_cn_site_order" for _k, _o, v in walk(body))},
-                         {"te_pa_cn_site_try", "te_pa_cn_ask_try"})
+                         {"te_pa_cn_site_try"})
+        self.assertEqual({top for top, (_op, body) in effects.items()
+                          if any(v == "te_pa_cn_ask_order" for _k, _o, v in walk(body))},
+                         {"te_pa_cn_ask_try"})
 
     def test_the_tier_reads_hq_then_levels_then_goal(self):
         _op, body = self.values["te_pa_cn_site_tier"]
@@ -230,6 +234,9 @@ class AskTest(unittest.TestCase):
         self.assertIn("NOT = { is_country_type = decentralized }", ok)
         self.assertIn("NOT = { te_pa_cn_host_closed = { HOME = scope:te_pa_home } }", ok)
         self.assertIn("owner = {", ok)
+        # the rights track's third pass (R2): and its grantor (the owner, or the top overlord that grants a puppet's
+        # rights) could grant them: not the home, not closed to it
+        self.assertIn("te_pa_rp_grantor_open = yes", ok)
         _op, weigh = self.effects["te_pa_cn_site_weigh"]
         branches = chain(weigh)
         self.assertEqual(len(branches), 2)
@@ -245,7 +252,7 @@ class AskTest(unittest.TestCase):
         self.assertLess(body.index("te_pa_cn_ask_try = yes"), body.index("remove_variable = te_pa_cn_basis_now"))
         # ranked as a site is, into its own best
         ask = block(self.text, "te_pa_cn_ask_try")
-        for needed in ("set_variable = { name = te_pa_cn_try value = te_pa_cn_site_order }",
+        for needed in ("set_variable = { name = te_pa_cn_try value = te_pa_cn_ask_order }",
                        "var:te_pa_cn_try > scope:te_pa_cn_firm.var:te_pa_cn_ask_best",
                        "save_scope_as = te_pa_cn_ask_pick",
                        "name = te_pa_cn_ask_best value = scope:te_pa_cn_ask_pick.var:te_pa_cn_try",
@@ -306,6 +313,23 @@ class AskTest(unittest.TestCase):
         opening = do[do.rindex("if = {", 0, do.index("te_pa_cn_open = yes")):]
         self.assertIn("scope:te_pa_cn_pick = { te_pa_cn_open = yes }", opening)
         self.assertNotIn("ask", do[do.index("exists = scope:te_pa_cn_pick\n"):])
+
+    def test_the_ask_ranks_by_its_reach(self):
+        """The rights track's third pass (R3): among the sites with no basis, the order is the site's own times how
+        attainable the rights are (te_pa_cn_ask_reach), so a sheltered major power's best site loses to an ordinary
+        site within reach; and the P9 keep compares that product with the best site's order (a basis's reach is 1)."""
+        rights = text("common/script_values/te_pa_rights_values.txt")
+        order = block(rights, "te_pa_cn_ask_order")
+        self.assertIn("value = te_pa_cn_site_order", order)
+        self.assertIn("multiply = te_pa_cn_ask_reach", order)
+        self.assertIn("set_variable = { name = te_pa_cn_try value = te_pa_cn_ask_order }",
+                      block(self.text, "te_pa_cn_ask_try"))
+        self.assertIn("set_variable = { name = te_pa_cn_try value = te_pa_cn_site_order }",
+                      block(self.text, "te_pa_cn_site_try"))
+        # the dearest tier-1 site within reach (100 / the dearest factor, at least 12.5) outranks the cheapest tier-3
+        # site of a major power a great power's bloc shelters (reach 0.1: 0.5 x 0.2)
+        step = number(parse(VALUES), "te_pa_cn_tier_step")
+        self.assertGreater(1 * step + 12.5, (3 * step + 400) * 0.5 * 0.2)
 
     def test_the_ask_goes_with_its_firm(self):
         clear = block(self.text, "te_pa_abroad_clear")

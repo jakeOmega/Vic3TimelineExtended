@@ -549,6 +549,14 @@ te_pa_ledger_line = {
 		trigger = { var:te_pa_l_verb ?= 164 }
 		localization_key = te_pa_ledger_verb_164
 	}
+	# The rights track's third pass: the treaty signed with the host's overlord, which grants its rights
+	text = {
+		trigger = {
+			var:te_pa_l_verb ?= 165
+			has_variable = te_pa_l_grantor
+		}
+		localization_key = te_pa_ledger_verb_165_via
+	}
 	text = {
 		trigger = { var:te_pa_l_verb ?= 165 }
 		localization_key = te_pa_ledger_verb_165
@@ -871,6 +879,14 @@ te_pa_box_ask_public = {
 	text = {
 		trigger = { var:te_pa_move_kind ?= 5 }
 		localization_key = te_pa_move_kind_5
+	}
+	# The rights track's third pass (R2): a subject's rights its overlord grants, named as the one asked
+	text = {
+		trigger = {
+			var:te_pa_move_kind ?= 6
+			te_pa_rp_via_at = { STATE = var:te_pa_move_target }
+		}
+		localization_key = te_pa_move_kind_6_via_public
 	}
 	text = {
 		trigger = {
@@ -1627,7 +1643,16 @@ te_pa_ledger_move = {
 		}
 		localization_key = te_pa_ledger_move_33_5
 	}
-	# The Concessions track's C5, rights (kind 6): the state is the move's target (te_pa_l_target)
+	# The Concessions track's C5, rights (kind 6): the state is the move's target (te_pa_l_target); the rights track's
+	# third pass names the overlord asked where it grants the host's rights (te_pa_l_grantor)
+	text = {
+		trigger = {
+			var:te_pa_l_verb ?= 30
+			var:te_pa_l_kind ?= 6
+			has_variable = te_pa_l_grantor
+		}
+		localization_key = te_pa_ledger_move_30_6_via
+	}
 	text = {
 		trigger = {
 			var:te_pa_l_verb ?= 30
@@ -1963,6 +1988,14 @@ te_pa_move_kind_now = {
 	}
 	# The Concessions track's C5, rights (kind 6): the host and the state while the state is a foreign country's,
 	# the state alone once it is ours (the end event's te_pa.160.d_ours: nothing to pledge)
+	# The rights track's third pass (R2): a subject's rights its overlord grants, named as the one asked
+	text = {
+		trigger = {
+			var:te_pa_move_kind ?= 6
+			te_pa_rp_via_at = { STATE = var:te_pa_move_target }
+		}
+		localization_key = te_pa_move_kind_6_via
+	}
 	text = {
 		trigger = {
 			var:te_pa_move_kind ?= 6
@@ -2316,7 +2349,30 @@ te_pa_fm_kind_now = {
 		localization_key = te_pa_fm_text_6_prot
 	}
 	# The Concessions track's C5: a foreign firm's petition for investment rights in the host (kind 8,
-	# te_pa_rights_mark_declared), told to the host and to the countries it concerns
+	# te_pa_rights_mark_declared), told to the host and to the countries it concerns. The rights track's third pass:
+	# where the host's overlord grants its rights, the overlord is the mark's te_pa_fm_prot, told as the one asked
+	text = {
+		trigger = {
+			var:te_pa_fm_kind ?= 8
+			var:te_pa_fm_prot ?= this
+		}
+		localization_key = te_pa_fm_text_8_grantor
+	}
+	text = {
+		trigger = {
+			var:te_pa_fm_kind ?= 8
+			has_variable = te_pa_fm_prot
+			var:te_pa_fm_state ?= { owner ?= prev }
+		}
+		localization_key = te_pa_fm_text_8_host_via
+	}
+	text = {
+		trigger = {
+			var:te_pa_fm_kind ?= 8
+			has_variable = te_pa_fm_prot
+		}
+		localization_key = te_pa_fm_text_8_via
+	}
 	text = {
 		trigger = {
 			var:te_pa_fm_kind ?= 8
@@ -2685,6 +2741,14 @@ te_pa_cn_basis_hover = {
 		trigger = { var:te_pa_ab_basis ?= 1 }
 		localization_key = te_pa_basis_subject_tt
 	}
+	# The rights track's third pass (R1): granted by the host's top overlord (te_pa_ab_via, the row's)
+	text = {
+		trigger = {
+			var:te_pa_ab_basis ?= 2
+			has_variable = te_pa_ab_via
+		}
+		localization_key = te_pa_basis_rights_via_tt
+	}
 	text = {
 		trigger = { var:te_pa_ab_basis ?= 2 }
 		localization_key = te_pa_basis_rights_tt
@@ -2805,5 +2869,164 @@ te_pa_cn_pay_out = {
 	}
 	text = {
 		localization_key = te_pa_cn_pay_out_none
+	}
+}
+
+# ---------------------------------------------------------------------------
+# The petition for investment rights: who grants, the ways and the reach (the rights track's third pass, R4;
+# te_pa_rights_triggers.txt § The grantor and the reach). The petition box's reads are live, on the country's own move
+# (te_pa_move_target), with root the home; the firm's page reads the pledge's monthly copy on its row
+# (te_pa_r_rp_word, te_pa_r_rp_grantor, te_pa_r_rp_shelter: te_pa_rp_page_write). The words are concept keywords, as
+# the reasons are, and the hardest obstacle shows first (te_pa_rp_word_is's order).
+# ---------------------------------------------------------------------------
+
+# The petition box's reach word (type country: the box's Country).
+te_pa_rp_box_word = {
+	type = country
+	random_valid = no
+	text = {
+		trigger = { te_pa_rp_word_at = { STATE = var:te_pa_move_target WORD = leads } }
+		localization_key = te_pa_rp_word_leads
+	}
+	text = {
+		trigger = {
+			te_pa_rp_via_at = { STATE = var:te_pa_move_target }
+			te_pa_rp_word_at = { STATE = var:te_pa_move_target WORD = sheltered }
+		}
+		localization_key = te_pa_rp_box_sheltered_via
+	}
+	text = {
+		trigger = { te_pa_rp_word_at = { STATE = var:te_pa_move_target WORD = sheltered } }
+		localization_key = te_pa_rp_box_sheltered
+	}
+	text = {
+		trigger = { te_pa_rp_word_at = { STATE = var:te_pa_move_target WORD = pact } }
+		localization_key = te_pa_rp_word_pact
+	}
+	text = {
+		trigger = { te_pa_rp_word_at = { STATE = var:te_pa_move_target WORD = outranks } }
+		localization_key = te_pa_rp_word_outranks
+	}
+	text = {
+		trigger = {
+			te_pa_rp_via_at = { STATE = var:te_pa_move_target }
+			te_pa_rp_word_at = { STATE = var:te_pa_move_target WORD = interest }
+		}
+		localization_key = te_pa_rp_box_interest_via
+	}
+	text = {
+		trigger = { te_pa_rp_word_at = { STATE = var:te_pa_move_target WORD = interest } }
+		localization_key = te_pa_rp_box_interest
+	}
+	text = {
+		trigger = { te_pa_rp_word_at = { STATE = var:te_pa_move_target WORD = peer } }
+		localization_key = te_pa_rp_word_peer
+	}
+	text = {
+		trigger = { te_pa_rp_word_at = { STATE = var:te_pa_move_target WORD = within } }
+		localization_key = te_pa_rp_word_within
+	}
+	text = {
+		localization_key = te_pa_rp_word_none
+	}
+}
+
+# The petition box's hover on the reach: who grants and how the petition could be met.
+te_pa_rp_box_ways = {
+	type = country
+	random_valid = no
+	text = {
+		trigger = { te_pa_rp_via_at = { STATE = var:te_pa_move_target } }
+		localization_key = te_pa_rp_box_ways_via_tt
+	}
+	text = {
+		trigger = {
+			var:te_pa_move_target ?= {
+				exists = owner
+				NOT = { owner = root }
+			}
+		}
+		localization_key = te_pa_rp_box_ways_host_tt
+	}
+	text = {
+		localization_key = te_pa_rp_box_ways_none_tt
+	}
+}
+
+# The firm's page's pledge line: the reach's word as the pledge last read it (te_pa_rp_word_value's codes).
+te_pa_rp_row_word = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { var:te_pa_r_rp_word ?= 1 }
+		localization_key = te_pa_rp_word_within
+	}
+	text = {
+		trigger = { var:te_pa_r_rp_word ?= 2 }
+		localization_key = te_pa_rp_word_outranks
+	}
+	text = {
+		trigger = { var:te_pa_r_rp_word ?= 3 }
+		localization_key = te_pa_rp_word_peer
+	}
+	text = {
+		trigger = {
+			var:te_pa_r_rp_word ?= 4
+			has_variable = te_pa_r_rp_shelter
+		}
+		localization_key = te_pa_rp_row_sheltered
+	}
+	text = {
+		trigger = { var:te_pa_r_rp_word ?= 4 }
+		localization_key = te_pa_rp_word_sheltered
+	}
+	text = {
+		trigger = { var:te_pa_r_rp_word ?= 5 }
+		localization_key = te_pa_rp_word_leads
+	}
+	text = {
+		trigger = { var:te_pa_r_rp_word ?= 6 }
+		localization_key = te_pa_rp_word_pact
+	}
+	text = {
+		trigger = {
+			var:te_pa_r_rp_word ?= 7
+			has_variable = te_pa_r_rp_grantor
+		}
+		localization_key = te_pa_rp_row_interest
+	}
+	text = {
+		trigger = { var:te_pa_r_rp_word ?= 7 }
+		localization_key = te_pa_rp_word_no_interest
+	}
+	text = {
+		localization_key = te_pa_rp_word_none
+	}
+}
+
+# The pledge line on the firm's page: ", through its overlord <grantor>" where the grantor is not the host, nothing
+# otherwise.
+te_pa_rp_row_via = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { te_pa_rp_row_is_via = yes }
+		localization_key = te_pa_rp_row_via_text
+	}
+	text = {
+		localization_key = te_pa_empty
+	}
+}
+
+# The pledge's hover on the firm's page: the ways it could be kept, with the grantor.
+te_pa_rp_row_ways = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { te_pa_rp_row_is_via = yes }
+		localization_key = te_pa_rp_row_ways_via
+	}
+	text = {
+		localization_key = te_pa_rp_row_ways_host
 	}
 }

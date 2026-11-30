@@ -1173,6 +1173,11 @@ te_pa_row_sync = {
 		te_pa_copy_scope = { FIRM = te_pa_sync_firm FROM = te_pa_rp_state TO = te_pa_r_rp_state }
 		te_pa_copy_scope = { FIRM = te_pa_sync_firm FROM = te_pa_rp_host TO = te_pa_r_rp_host }
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_rp_left TO = te_pa_r_rp_left }
+		# The rights track's third pass (R4): who grants, the reach's word and a bloc's sheltering leader, as the
+		# pledge last wrote them (te_pa_rp_page_write), for the pledge line on the firm's page.
+		te_pa_copy_scope = { FIRM = te_pa_sync_firm FROM = te_pa_rp_grantor TO = te_pa_r_rp_grantor }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_rp_word TO = te_pa_r_rp_word }
+		te_pa_copy_scope = { FIRM = te_pa_sync_firm FROM = te_pa_rp_shelter TO = te_pa_r_rp_shelter }
 		te_pa_copy_scope = { FIRM = te_pa_sync_firm FROM = te_pa_seat TO = te_pa_r_seat }
 		te_pa_copy_scope = { FIRM = te_pa_sync_firm FROM = te_pa_exec TO = te_pa_r_exec }
 		# Task 7: the throughput edge its laboratory gives now (its hover; 0 under a law that gives none) and its state.
