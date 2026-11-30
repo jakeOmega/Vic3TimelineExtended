@@ -104,10 +104,12 @@ te_pa_sn_climate_max = 10
 # ownership buildings left out), full at a quarter of the state: 0 to +10.
 te_pa_sn_employ_full = 0.25
 te_pa_sn_employ_max = 10
-# Wages: the wage share at its works (te_pa_wage_share, measured at its turn, te_pa_wage_read): 0 at a share of half,
-# +5 at three quarters or more, -5 at a quarter or less, linear between. With no reading it is 0.
-te_pa_sn_wage_mid = 0.5
-te_pa_sn_wage_span = 0.25
+# Wages: the wage share at its works (te_pa_wage_share, measured at its turn, te_pa_wage_read): 0 at a share of 45%,
+# +5 at 85% or more, -5 at 5% or less, linear between. With no reading it is 0. Sized against the 183 firms with a
+# reading in a 1936 save (2026-11-29): the median share 0.44, the quartiles 0.30 and 0.61, a tenth above 0.80. The
+# first figures (0 at a half, the ends a quarter either way) left 55 of them at an end, 30 at -5.
+te_pa_sn_wage_mid = 0.45
+te_pa_sn_wage_span = 0.4
 te_pa_sn_wage_max = 5
 # Price of its good: its main output's price over base (te_pa_gen_out_price_now): -10 at 40% or more above base, +5 at
 # 20% or more below, linear between, 0 at base. A local good counts at its seat's price (people pay for dear

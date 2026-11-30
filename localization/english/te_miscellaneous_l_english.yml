@@ -11126,7 +11126,7 @@
  te_pa_aw_sn_town_tt:0 "#b Company Town#!\nA harsh company town costs 10 points, and a mild one is worth 5."
  te_pa_aw_sn_wage_none:0 "Its works had nothing to read at its last turn, so wages count for nothing."
  te_pa_aw_sn_wage_share:0 "#v [ScriptContainer.GetVariableValue('te_pa_r_wage_share')|%0]#! of what its works earn goes to wages."
- te_pa_aw_sn_wage_tt:0 "#b Wages#!\n[SelectLocalization( Or( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_wage_share'), '(CFixedPoint)0' ), Not( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_sn_wage'), '(CFixedPoint)0' ) ) ), 'te_pa_aw_sn_wage_share', 'te_pa_aw_sn_wage_none' )] Half in wages counts for nothing, three quarters or more is worth 5 points, and a quarter or less costs 5."
+ te_pa_aw_sn_wage_tt:0 "#b Wages#!\n[SelectLocalization( Or( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_wage_share'), '(CFixedPoint)0' ), Not( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_sn_wage'), '(CFixedPoint)0' ) ) ), 'te_pa_aw_sn_wage_share', 'te_pa_aw_sn_wage_none' )] A share of 45% counts for nothing, 85% or more is worth 5 points, and 5% or less costs 5."
  te_pa_aw_spending:0 "Spending Last Year"
  te_pa_aw_spending_tt:0 "#b Spending#!\nWhat the firm is known to have spent from its Funds over the year to its last turn, by use."
  te_pa_aw_stand_anchor_tt:0 "#b Where Standing Drifts#!\nIts Standing moves a tenth of the way here each quarter. This is its resting level, the base and the terms above held between 0 and 100, unless a foundation stronger than that holds Standing up: then Standing between the two stays where it is, and Standing above the foundation's strength drifts down to it."

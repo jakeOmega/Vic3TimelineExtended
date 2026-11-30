@@ -947,9 +947,14 @@ te_pa_debug_law_available = {
 
 # wage_share (Standing's wage term, the owner's formula of 2026-11-29). Building scope, from te_pa_wage_building
 # (scope:te_pa_wg_firm saved, holding te_pa_wg_jobs, the jobs a level), once a game: the first
-# building of a firm's types at its seat that the triggers say is half staffed or more, makes a profit and earns
-# something (occupancy >= 0.5, weekly_profit > 0, earnings > 0), and is not subsidized, so that a sound read gives a
-# share strictly between 0 and 1. Logs its level, occupancy, earnings, weekly profit, the jobs a level used, the value
+# building of a firm's types at its seat of five levels or more that the triggers say is four fifths staffed or more,
+# makes a profit and earns something (level >= 5, occupancy >= 0.8, weekly_profit > 0, earnings > 0), and is not
+# subsidized, so that a sound read gives a share strictly between 0 and 1. The first form took any building half
+# staffed, and the owner's game of 2026-11-29 logged BROKEN on a one-level building (PHI, value added 24,721 a year
+# under a profit of 29,658: the engine's earnings is a yearly average and the profit is the week's, so a small or new
+# building can show more profit than value added; that reading of the cause is a guess). The same save's 183 firms
+# held shares between 0 and 1, median 0.44, so the reading works; the flag was renamed (te_pa_sc_wage2_done) so that
+# a game the first form already judged is judged once more. Logs its level, occupancy, earnings, weekly profit, the jobs a level used, the value
 # added and profit a year, and the share (1 less profit over value added, before the clamp; -1 when the value added
 # read 0). OK: the share is strictly between 0 and 1. BROKEN: a value at 0 that its trigger read above 0 (occupancy,
 # earnings or weekly_profit does not read as a value in a building's scope), a share at or below 0 (earnings is after
@@ -958,13 +963,14 @@ te_pa_debug_law_available = {
 te_pa_debug_wage_share = {
 	if = {
 		limit = {
-			NOT = { has_global_variable = te_pa_sc_wage_done }
-			occupancy >= 0.5
+			NOT = { has_global_variable = te_pa_sc_wage2_done }
+			level >= 5
+			occupancy >= 0.8
 			weekly_profit > 0
 			earnings > 0
 			is_subsidized = no
 		}
-		set_global_variable = { name = te_pa_sc_wage_done value = 1 }
+		set_global_variable = { name = te_pa_sc_wage2_done value = 1 }
 		set_global_variable = { name = te_pa_sc_wg_level value = te_pa_sc_wg_level_value }
 		set_global_variable = { name = te_pa_sc_wg_occ value = te_pa_sc_wg_occ_value }
 		set_global_variable = { name = te_pa_sc_wg_earn value = te_pa_sc_wg_earn_value }

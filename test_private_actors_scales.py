@@ -164,7 +164,7 @@ class StandingAnchorTest(unittest.TestCase):
             "te_pa_stand_town_mild": 5,
             "te_pa_sn_climate_per": 20, "te_pa_sn_climate_max": 10,
             "te_pa_sn_employ_full": 0.25, "te_pa_sn_employ_max": 10,
-            "te_pa_sn_wage_mid": 0.5, "te_pa_sn_wage_span": 0.25, "te_pa_sn_wage_max": 5,
+            "te_pa_sn_wage_mid": 0.45, "te_pa_sn_wage_span": 0.4, "te_pa_sn_wage_max": 5,
             "te_pa_sn_price_dear": 0.4, "te_pa_sn_price_dear_pts": 10,
             "te_pa_sn_price_cheap": 0.2, "te_pa_sn_price_cheap_pts": 5,
         }
@@ -290,7 +290,8 @@ class StandingAnchorTest(unittest.TestCase):
         self.assertLess(turn.index("te_pa_read_seat = yes"), turn.index("te_pa_wage_read = yes"))
         # The self-check: both lines, its degenerate inputs left out, its row.
         debug = block("common/scripted_effects/te_pa_debug_effects.txt", "te_pa_debug_wage_share")
-        for needed in ("TE_SELF_CHECK OK wage_share", "TE_SELF_CHECK BROKEN wage_share", "occupancy >= 0.5",
+        for needed in ("TE_SELF_CHECK OK wage_share", "TE_SELF_CHECK BROKEN wage_share", "level >= 5", "occupancy >= 0.8",
+                       "has_global_variable = te_pa_sc_wage2_done",
                        "weekly_profit > 0", "earnings > 0", "is_subsidized = no",
                        "global_var:te_pa_sc_wg_share > 0", "global_var:te_pa_sc_wg_share < 1"):
             self.assertIn(needed, debug)
