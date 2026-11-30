@@ -2048,8 +2048,11 @@ class RosterViewTest(unittest.TestCase):
                      "te_pa_page_stand_gap >= 1", "te_pa_page_stand_gap <= -1"):
             self.assertIn(line, drifts)
         cur = _type_body(self.gui, "te_pa_rx_currency")
-        self.assertIn("size = { 152 32 }", cur)
-        self.assertIn("size = { 152 8 }", cur)
+        # the bar 16 thick under its 22 of label, 2 between (the owner, 2026-11-29: "I'd use the empty space to make
+        # the bars thicker actually"; 8 before)
+        self.assertIn("size = { 152 40 }", cur)
+        self.assertIn("position = { 0 24 }\n\t\t\tsize = { 152 16 }", cur)
+        self.assertEqual(22 + 2 + 16, 40)
         self.assertGreaterEqual(152, 2 * 40)
         # Market Power and Boldness, read; else Not read yet
         read = "GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_page_power_read'), '(CFixedPoint)0' )"
@@ -2172,9 +2175,13 @@ class RosterViewTest(unittest.TestCase):
         for h, name in names.items():
             with self.subTest(name=name):
                 self.assertLessEqual(len(name) * per, 170)
-        # the lines: three of 22 with 2 between in the region of 70, from 136 to the row's 4 under them
-        self.assertIn("position = { 4 136 }\n\t\t\tsize = { 472 70 }", row)
-        self.assertEqual(136 + 3 * 22 + 2 * 2 + 4, ROW_H)
+        # the lines: three of 22 with 2 between in the region of 70, from 138 to the row's 2 under them
+        self.assertIn("position = { 4 138 }\n\t\t\tsize = { 472 70 }", row)
+        self.assertEqual(138 + 3 * 22 + 2 * 2 + 2, ROW_H)
+        # the card's four parts, 2 apart: the head, the reading, the currencies with their thicker bars, the holdings
+        self.assertIn("position = { 4 50 }\n\t\t\tsize = { 472 44 }", row)
+        self.assertIn("position = { 4 96 }\n\t\t\tsize = { 472 40 }", row)
+        self.assertEqual(4 + 44 + 2 + 44 + 2 + 40 + 2 + 70 + 2, ROW_H)
         # the heading: "Firms" at the left, the count in its slot of 92 at 204, the buttons 88 + 4 + 88 at 300
         head = _type_body(self.gui, "te_pa_roster_heading")
         self.assertIn("position = { 204 0 }", head)

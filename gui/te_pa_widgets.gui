@@ -881,10 +881,13 @@ types te_pa_widget_types
 
 	### A currency on the expanded row: its label at the left and its figure at
 	### the right (label 108, figure 76, the widest pair 150: "Standing" and
-	### "100 → 99"), over a bar of 152, nearly four times the compact row's 40.
-	### The instance gives the hover (the compact bar's) and the blocks.
+	### "100 → 99"), over a bar of 152, nearly four times the compact row's 40,
+	### and 16 thick, twice its first 8 (the owner, 2026-11-29, of the card's
+	### spare room: "I'd use the empty space to make the bars thicker
+	### actually"). The instance gives the hover (the compact bar's) and the
+	### blocks.
 	type te_pa_rx_currency = widget {
-		size = { 152 32 }
+		size = { 152 40 }
 		block "cur_tooltip" {}
 
 		widget = {
@@ -909,7 +912,7 @@ types te_pa_widget_types
 		}
 		widget = {
 			position = { 0 24 }
-			size = { 152 8 }
+			size = { 152 16 }
 
 			gold_progressbar_horizontal = {
 				size = { 100% 100% }
@@ -1175,15 +1178,18 @@ types te_pa_widget_types
 	###          (24) at the right; under the name the goal's concept link
 	###          (156) and Market Power and Boldness (146 + 8 + 110, the page's
 	###          hovers), or "Not read yet" before its first turn on this build.
-	###   y 52   the reading behind the goal, two lines of 472: the reason's
+	###   y 50   the reading behind the goal, two lines of 472: the reason's
 	###          keyword (a concept link) and its sentence, te_pa_row_goal_why,
 	###          the reading the compact row's goal cell gives on hover.
-	###   y 100  Funds, Connections and Standing (te_pa_rx_currency, 152 a cell
+	###   y 96   Funds, Connections and Standing (te_pa_rx_currency, 152 a cell
 	###          with 8 between), each hover the compact bar's; Standing also
 	###          where it drifts to while that is read and a point or more away
 	###          (te_pa_page_stand_drifts).
-	###   y 136  the holdings (te_pa_rx_chips), three lines of 22 with 2 between,
+	###   y 138  the holdings (te_pa_rx_chips), three lines of 22 with 2 between,
 	###          or "No Holdings".
+	### The four parts stand 2 apart and 2 from the card's foot (4 before the
+	### bars doubled), so the card keeps its 210: 4 + 44 + 2 + 44 + 2 + 40 + 2 +
+	### 70 + 2.
 	type te_pa_firm_row_expanded = widget {
 		size = { 480 210 }
 
@@ -1347,7 +1353,7 @@ types te_pa_widget_types
 		### ministries, two banking laws, the guilds) may elide on its third
 		### line, the whole reading on the cell's hover.
 		widget = {
-			position = { 4 52 }
+			position = { 4 50 }
 			size = { 472 44 }
 			tooltip = "te_pa_row_goal_kw_tt"
 
@@ -1365,8 +1371,8 @@ types te_pa_widget_types
 		### to its cap; the money abbreviated from 1,000, gotcha #50), then
 		### Connections and Standing, 0 to 100.
 		widget = {
-			position = { 4 100 }
-			size = { 472 32 }
+			position = { 4 96 }
+			size = { 472 40 }
 
 			te_pa_rx_currency = {
 				position = { 0 0 }
@@ -1419,7 +1425,7 @@ types te_pa_widget_types
 		}
 		### The holdings, a chip each, or No Holdings on the row's own count.
 		widget = {
-			position = { 4 136 }
+			position = { 4 138 }
 			size = { 472 70 }
 
 			textbox = {

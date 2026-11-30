@@ -1075,7 +1075,7 @@ good (−10 to +5).
     Fabrics: its icon (hover for the company, click to open it) and its name on one line, the petition mark and the
     arrow at the right; under the name its goal (hover the word for the goal's concept, the cell for the reading),
     Market Power and Boldness with the page's hovers; the reading behind the goal on its own line ("Market Power: its
-    Market Power is 85."), the keyword a concept link; Funds, Connections and Standing as long bars with their figures
+    Market Power is 85."), the keyword a concept link; Funds, Connections and Standing as long bars, 16 thick since 2026-11-29 (they should read as bars and the card's parts, now 2 apart, should not crowd), with their figures
     (Funds in money, abbreviated from 1,000; Standing "55 → 62" while it drifts a point or more, and its figure alone
     at rest), each with the compact bar's hover; and its holdings as chips with their names and strength over their
     ceiling ("91/85" in red for a cartel above its ceiling, "60/60" plain for a press at its ceiling, "Concessions 2").
