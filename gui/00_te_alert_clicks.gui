@@ -1,0 +1,93 @@
+﻿### Timeline Extended: where a click on one of the mod's top-bar alerts leads
+### (issue #2179).
+###
+### WHY. A round alert's click opens what its alert type's `open_panel` names
+### (common/alert_types/), and that reaches only the engine's own panels. The
+### Private Actors window and the Timeline Extended window are mod windows,
+### shown on client-side keys (te_popup, com_open_window), which no
+### `open_panel` value sets.
+###
+### HOW. Vanilla draws each round alert inline in its `topfrontend` type
+### (game/gui/topfrontend.gui, 1.15.2): a 70 square button whose onclick is
+### PopupManager.OpenAlert, and inside it a 63 square icon that draws the
+### alert's picture through the type `alert_icon`, three instances, one or two
+### shown. That small type is redefined here, vanilla's four lines and one
+### marked block: invisible buttons over the picture, one a destination, each
+### shown only for the mod alerts it serves, matched by name
+### (EqualTo_string( Alert.GetName, Localize( 'alert_<key>_name' ) ): both
+### sides are the same key in the player's language). Over every other alert
+### they are hidden and vanilla's button takes the click; if the names never
+### match in game, ours are hidden too and the alert opens its `open_panel`
+### as before, which is why each alert type keeps one.
+###
+### WHY A 00_ FILE. A type's name is global, and the engine keeps the first
+### definition it reads and logs each later one in gui.log as "Type 'X'
+### already registered at '<file>'"; a 00_ mod file is read before vanilla's
+### (gotcha #30 in docs/guides/gui_modding_guide.md). Vanilla's file stays
+### vanilla's.
+###
+### COMPATIBILITY. One vanilla type of four lines. The Community Mod
+### Framework redefines the whole `topfrontend` type (00_com_topfrontend.gui,
+### to set com_alert_action on a click) and instances `alert_icon` unchanged,
+### so these clicks hold under it; so does any replacement of topfrontend.gui
+### that keeps the three instances. The buttons cover the 63 square picture,
+### so a click on the alert's outer ring, the last few pixels of its 70,
+### still reaches vanilla's button.
+###
+### ADDING AN ALERT. Its name in the button for where it should lead (one
+### line), and its `_action` text, which the alert's tooltip prints after
+### "Click to open the".
+###
+### test_alert_clicks.py holds alert_icon to vanilla's (the fixture
+### test_fixtures/vanilla_gui/topfrontend.gui, itself held to the install) and
+### each button to its alerts and to the opener it copies. Unverified in game:
+### docs/testing/private-actors-playtest.md, items 330 to 334.
+
+types te_alert_clicks {
+	type alert_icon = icon {
+		parentanchor = center
+		size = { 100% 100% }
+		texture = "[Alert.GetTexture]"
+
+		### MOD: Alert clicks: a mod alert's click leads to the mod's own window (the types below)
+		te_alert_click_pa_firm = {}
+		te_alert_click_pa_tab = {}
+		### END MOD ###
+	}
+
+	### What every button here keeps of vanilla's: the picture's hover
+	### (Alert.GetToolTip, below it), the click sound, and a right click that
+	### hides the alert. No texture: vanilla's button shows through.
+	type te_alert_click = button {
+		size = { 100% 100% }
+		tooltip = "[Alert.GetToolTip]"
+		using = tooltip_below
+		using = current_situation_button_sound
+		onrightclick = "[Alert.MarkAsHidden]"
+	}
+
+	### A Firm's Petition and A Petition Falls Due: the Private Actors window on
+	### the petitioning firm's page, which holds the petition box, as the
+	### roster's arrow opens it (te_pa_firm_open_button, gui/te_pa_widgets.gui):
+	### the firm is the country's te_pa_move_firm, which both alerts' `valid`
+	### require. Not for an observer, who has no GetPlayer and for whom the
+	### window never shows: vanilla's button stays.
+	type te_alert_click_pa_firm = te_alert_click {
+		visible = "[And( Not( GetMetaPlayer.IsObserver ), Or( EqualTo_string( Alert.GetName, Localize( 'alert_te_pa_move_pending_name' ) ), EqualTo_string( Alert.GetName, Localize( 'alert_te_pa_move_due_name' ) ) ) )]"
+		onclick = "[GetVariableSystem.Clear( 'te_pa_actor_foreign' )]"
+		onclick = "[GetVariableSystem.Set( 'te_pa_actor_focus', GetPlayer.MakeScope.Var('te_pa_move_firm').GetCompany.GetNameNoFormatting )]"
+		onclick = "[GetVariableSystem.Set( 'te_popup', 'pa_actor' )]"
+	}
+
+	### A Move Abroad: the Private Actors tab of the Timeline Extended window,
+	### whose Abroad section lists the concession and the move. Its firm may be
+	### another country's, and the window lists only ours (private_actors.md
+	### § The Window). As the state view's links open a tab: the tab, then the
+	### window; a popup open over it closes first.
+	type te_alert_click_pa_tab = te_alert_click {
+		visible = "[And( Not( GetMetaPlayer.IsObserver ), EqualTo_string( Alert.GetName, Localize( 'alert_te_pa_move_abroad_name' ) ) )]"
+		onclick = "[GetVariableSystem.Clear( 'te_popup' )]"
+		onclick = "[GetVariableSystem.Set( 'te_systems_window_tab', 'private_actors' )]"
+		onclick = "[GetVariableSystem.Set( 'com_open_window', 'te_systems_window' )]"
+	}
+}

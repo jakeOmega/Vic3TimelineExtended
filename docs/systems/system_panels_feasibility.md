@@ -205,7 +205,7 @@ CMF's contributing guide asks files to be named by whether they must overwrite o
 - *First-loaded wins*, with files interleaved alphabetically across vanilla and mods: `com_gui_sidebar.gui` sorts before `information_panel_bar.gui`.
 - *Mod files load after vanilla and the last definition wins.*
 
-This mod never redefines a vanilla type from a differently named file, so its own logs say nothing either way.
+This mod has since redefined vanilla types from `00_te_*` files (`gui_modding_guide.md` gotcha #30, which has what `gui.log` shows): the mod's `00_` file was read before vanilla's, and its definition won. Between two mods it is still untested.
 
 ### 7.4 Collisions with this mod today (with or without adopting CMF)
 
@@ -221,6 +221,7 @@ This mod never redefines a vanilla type from a differently named file, so its ow
 
   Whichever reading of §7.3 holds, one side's changes to each type are dropped without a log line. If CMF's win, this mod loses among others its one-line `journal_entry_panel` change, so the banking bars would draw twice. CMF also redefines `society_panel` and `information_panel_bar`, the exact types a Society tab or a sidebar button would change.
 - **Any mod that replaces `topbar.gui`:** since the Banking top-bar readings (2026-09-30), this mod replaces vanilla's `topbar.gui` in full, to put the Banking phase after MONEY. Top bars are a common target for UI mods, and the playset order keeps one file. If the other mod's wins, the phase icon is gone and nothing else of this mod's breaks; if this mod's wins, the other mod's top bar changes are dropped. The mod's changes are two lines, `te_banking_topbar_readings = {}` and the bar's declared width (765 in place of 705, so the alerts beside the bar move right: `gui_modding_guide.md` gotcha #34), so a compatibility patch is those two lines in the other mod's copy. CMF does not replace the file; whether `topbar` is among its 29 redefined types (§7.3) was not checked.
+- **The top-bar alerts' clicks (#2179):** the mod redefines vanilla's `alert_icon` (`00_te_alert_clicks.gui`, four lines and a marked block) to lay buttons over its own alerts' pictures, so a Private Actors alert opens the mod's window. CMF redefines the whole `topfrontend` type (`00_com_topfrontend.gui`, to set `com_alert_action` on a click) but instances `alert_icon` unchanged, so the two don't collide, and the same holds under any mod that replaces `topfrontend.gui` and keeps the item's three `alert_icon` instances. Replacing `topfrontend.gui` in full, or redefining `topfrontend`, would have collided with CMF; not seen in a CMF game.
 - **CMF + this mod, script:** CMF's `REPLACE_OR_CREATE:` covers ten vanilla laws. This mod `INJECT:`s into eight of them (all but `law_no_schools` and `law_private_schools`), from five files. Tracked in #557. Directives don't apply in plain file order: every `*_OR_CREATE` applies before any INJECT, even when vanilla defines the key (`scripting_best_practices.md` § Load Order (probed 2026-10-26), facts 7–8, read in game for #1185). So all five files' INJECTs land on CMF's bodies, `colonial_empire_law_injections.txt` included, though it sorts before `com_*`. `GET /external-mod-overlap` reports `both_merge` for all eight laws. The tool says so from probed rules, but nobody has read it in a CMF game. **[untested in play]**
 
 ### 7.5 Should this mod use CMF?
