@@ -147,7 +147,8 @@ te_pa_cn_basis_lost = {
 
 # The Concessions track's C5 (second pass § 6.5; te_pa_rights_pledge_monthly, te_pa_rights_effects.txt): a pledge of
 # investment rights to one of our firms, scope:te_pa_note_firm the firm and scope:te_pa_note_state the state it would
-# open in. Its reminder, te_pa_rp_due_months before the deadline with no basis there yet.
+# open in, and (the third pass) scope:te_pa_note_grantor the country the treaty would be with, the host or the overlord
+# that grants its rights. Its reminder, te_pa_rp_due_months before the deadline with no basis there yet.
 te_pa_rights_due = {
 	type = country
 	texture = "gfx/interface/icons/notification_icons/journal.dds"
