@@ -1066,3 +1066,10 @@ NAME_LOCS = (
     # technology (Task 7): the technology a ledger line's research or theft went to
     NameLoc("te_pa_ledger_tech", "tech", "te_pa_l_tech"),
 )
+
+# The law tooltip's firms (gen_law_effects_gui.py's Private Actors firms block; private_actors.md § Politics at
+# Home, "The law tooltip"): for a law other than the one being enacted, each side names this many of the player's
+# firms, those with the most Market Power, and counts the rest. Three, as the Politics section names a side's three
+# largest for the law being enacted. A literal in the generated ordered_company's max (GW's emitter list is the
+# mod's precedent for max in a tooltip walk).
+LAW_TIP_NAMED = 3

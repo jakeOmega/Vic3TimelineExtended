@@ -20391,6 +20391,720 @@ te_pa_gen_ig_n = {
 	else_if = { limit = { is_interest_group_type = ig_trade_unions } value = 8 }
 }
 
+# The law tooltip's firms (gui/00_te_law_effects.gui's Private Actors firms block, gen_law_effects_gui.py; its
+# second level, a law other than the one being enacted). The hovered law arrives as scope:te_pa_tip_law, a law of
+# the player's country (the tooltip's AddScope( 'te_pa_tip_law', Law.MakeScope ), unverified in game: play-test
+# item 273; the law_tooltip self-check saves currently_enacting_law the same way), matched to the law table by its
+# type (scope:te_pa_tip_law.type = law_type:<law>, vanilla's form for a saved law). Each reader is one ladder on the
+# type, at most one comparison a law, then at most one pass over the country's companies; nothing walks another
+# country. A law with no terms has no branch, so it reads 0 and the block stays hidden. Each reader's outer limit
+# also asks for the scope's type (exists = scope:te_pa_tip_law.type, the link every rung reads, vanilla's
+# exists-on-a-link form): a scope that arrives as something other than a law stops there, at most one error.log line
+# an evaluation (play-test item 273) where each rung would log one.
+# Scope: any, with scope:te_pa_tip_law a law: the law table's number of its type (te_pa_gen_enacting_law_index's
+# numbering, signed or not), 0 while unset or not covered: the law_tooltip self-check's read.
+te_pa_gen_tip_law_index = {
+	value = 0
+	if = {
+		limit = { exists = scope:te_pa_tip_law exists = scope:te_pa_tip_law.type }
+		if = { limit = { scope:te_pa_tip_law.type = law_type:law_traditionalism } value = 1 }
+		else_if = { limit = { scope:te_pa_tip_law.type = law_type:law_interventionism } value = 2 }
+		else_if = { limit = { scope:te_pa_tip_law.type = law_type:law_agrarianism } value = 3 }
+		else_if = { limit = { scope:te_pa_tip_law.type = law_type:law_industry_banned } value = 4 }
+		else_if = { limit = { scope:te_pa_tip_law.type = law_type:law_extraction_economy } value = 5 }
+		else_if = { limit = { scope:te_pa_tip_law.type = law_type:law_laissez_faire } value = 6 }
+		else_if = { limit = { scope:te_pa_tip_law.type = law_type:law_cooperative_ownership } value = 7 }
+		else_if = { limit = { scope:te_pa_tip_law.type = law_type:law_command_economy } value = 8 }
+		else_if = { limit = { scope:te_pa_tip_law.type = law_type:law_no_workers_rights } value = 9 }
+		else_if = { limit = { scope:te_pa_tip_law.type = law_type:law_regulatory_bodies } value = 10 }
+		else_if = { limit = { scope:te_pa_tip_law.type = law_type:law_worker_protections } value = 11 }
+		else_if = { limit = { scope:te_pa_tip_law.type = law_type:law_child_labor_allowed } value = 12 }
+		else_if = { limit = { scope:te_pa_tip_law.type = law_type:law_restricted_child_labor } value = 13 }
+		else_if = { limit = { scope:te_pa_tip_law.type = law_type:law_compulsory_primary_school } value = 14 }
+		else_if = { limit = { scope:te_pa_tip_law.type = law_type:law_guild_system } value = 15 }
+		else_if = { limit = { scope:te_pa_tip_law.type = law_type:law_combination_acts } value = 16 }
+		else_if = { limit = { scope:te_pa_tip_law.type = law_type:law_anti_strike_laws } value = 17 }
+		else_if = { limit = { scope:te_pa_tip_law.type = law_type:law_right_to_associate } value = 18 }
+		else_if = { limit = { scope:te_pa_tip_law.type = law_type:law_corporatized_unions } value = 19 }
+		else_if = { limit = { scope:te_pa_tip_law.type = law_type:law_factory_councils } value = 20 }
+		else_if = { limit = { scope:te_pa_tip_law.type = law_type:law_no_ministry_of_labor } value = 21 }
+		else_if = { limit = { scope:te_pa_tip_law.type = law_type:law_pro_labor_ministry_of_labor } value = 22 }
+		else_if = { limit = { scope:te_pa_tip_law.type = law_type:law_pro_capital_ministry_of_labor } value = 23 }
+		else_if = { limit = { scope:te_pa_tip_law.type = law_type:law_guilds_chartered_monopolies } value = 24 }
+		else_if = { limit = { scope:te_pa_tip_law.type = law_type:law_freedom_of_contract } value = 25 }
+		else_if = { limit = { scope:te_pa_tip_law.type = law_type:law_trust_busting } value = 26 }
+		else_if = { limit = { scope:te_pa_tip_law.type = law_type:law_regulated_utilities } value = 27 }
+		else_if = { limit = { scope:te_pa_tip_law.type = law_type:law_dirigisme } value = 28 }
+		else_if = { limit = { scope:te_pa_tip_law.type = law_type:law_command_cooperative_economy } value = 29 }
+		else_if = { limit = { scope:te_pa_tip_law.type = law_type:law_unrestricted_extraction } value = 30 }
+		else_if = { limit = { scope:te_pa_tip_law.type = law_type:law_fossil_expansion_moratorium } value = 31 }
+		else_if = { limit = { scope:te_pa_tip_law.type = law_type:law_managed_fossil_phaseout } value = 32 }
+		else_if = { limit = { scope:te_pa_tip_law.type = law_type:law_unrestricted_automation } value = 33 }
+		else_if = { limit = { scope:te_pa_tip_law.type = law_type:law_robot_tax } value = 34 }
+		else_if = { limit = { scope:te_pa_tip_law.type = law_type:law_human_labor_quotas } value = 35 }
+		else_if = { limit = { scope:te_pa_tip_law.type = law_type:law_automation_dividend } value = 36 }
+		else_if = { limit = { scope:te_pa_tip_law.type = law_type:law_no_ip_protection } value = 37 }
+		else_if = { limit = { scope:te_pa_tip_law.type = law_type:law_creative_commons } value = 38 }
+		else_if = { limit = { scope:te_pa_tip_law.type = law_type:law_traditional_ip_protection } value = 39 }
+		else_if = { limit = { scope:te_pa_tip_law.type = law_type:law_strict_ip_protection } value = 40 }
+		else_if = { limit = { scope:te_pa_tip_law.type = law_type:law_open_source_innovation } value = 41 }
+		else_if = { limit = { scope:te_pa_tip_law.type = law_type:law_state_intellectual_property } value = 42 }
+		else_if = { limit = { scope:te_pa_tip_law.type = law_type:law_unregulated_banking } value = 43 }
+		else_if = { limit = { scope:te_pa_tip_law.type = law_type:law_free_mutual_banking } value = 44 }
+		else_if = { limit = { scope:te_pa_tip_law.type = law_type:law_universal_banking_light_prudence } value = 45 }
+		else_if = { limit = { scope:te_pa_tip_law.type = law_type:law_prudential_narrow_banking } value = 46 }
+		else_if = { limit = { scope:te_pa_tip_law.type = law_type:law_directed_credit_development_banks } value = 47 }
+		else_if = { limit = { scope:te_pa_tip_law.type = law_type:law_state_owned_banking } value = 48 }
+		else_if = { limit = { scope:te_pa_tip_law.type = law_type:law_central_bank_independence } value = 49 }
+		else_if = { limit = { scope:te_pa_tip_law.type = law_type:law_no_campaign_finance_laws } value = 50 }
+		else_if = { limit = { scope:te_pa_tip_law.type = law_type:law_unregulated_donations } value = 51 }
+		else_if = { limit = { scope:te_pa_tip_law.type = law_type:law_donation_limits } value = 52 }
+		else_if = { limit = { scope:te_pa_tip_law.type = law_type:law_publicly_funded_elections } value = 53 }
+		else_if = { limit = { scope:te_pa_tip_law.type = law_type:law_free_trade } value = 54 }
+		else_if = { limit = { scope:te_pa_tip_law.type = law_type:law_protectionism } value = 55 }
+		else_if = { limit = { scope:te_pa_tip_law.type = law_type:law_mercantilism } value = 56 }
+	}
+}
+
+# Scope: a country, with scope:te_pa_tip_law a law of it: 1 while one of its firms has a stance on it (above or
+# below 0, read now), the block's gate; any_company stops at the first.
+te_pa_gen_tip_shown = {
+	value = 0
+	if = {
+		limit = { exists = scope:te_pa_tip_law exists = scope:te_pa_tip_law.type }
+		if = {
+			limit = { scope:te_pa_tip_law.type = law_type:law_traditionalism }
+			if = { limit = { any_company = { has_variable = te_pa_init te_pa_gen_stance_law_traditionalism != 0 } } value = 1 }
+		}
+		else_if = {
+			limit = { scope:te_pa_tip_law.type = law_type:law_interventionism }
+			if = { limit = { any_company = { has_variable = te_pa_init te_pa_gen_stance_law_interventionism != 0 } } value = 1 }
+		}
+		else_if = {
+			limit = { scope:te_pa_tip_law.type = law_type:law_agrarianism }
+			if = { limit = { any_company = { has_variable = te_pa_init te_pa_gen_stance_law_agrarianism != 0 } } value = 1 }
+		}
+		else_if = {
+			limit = { scope:te_pa_tip_law.type = law_type:law_industry_banned }
+			if = { limit = { any_company = { has_variable = te_pa_init te_pa_gen_stance_law_industry_banned != 0 } } value = 1 }
+		}
+		else_if = {
+			limit = { scope:te_pa_tip_law.type = law_type:law_extraction_economy }
+			if = { limit = { any_company = { has_variable = te_pa_init te_pa_gen_stance_law_extraction_economy != 0 } } value = 1 }
+		}
+		else_if = {
+			limit = { scope:te_pa_tip_law.type = law_type:law_laissez_faire }
+			if = { limit = { any_company = { has_variable = te_pa_init te_pa_gen_stance_law_laissez_faire != 0 } } value = 1 }
+		}
+		else_if = {
+			limit = { scope:te_pa_tip_law.type = law_type:law_cooperative_ownership }
+			if = { limit = { any_company = { has_variable = te_pa_init te_pa_gen_stance_law_cooperative_ownership != 0 } } value = 1 }
+		}
+		else_if = {
+			limit = { scope:te_pa_tip_law.type = law_type:law_command_economy }
+			if = { limit = { any_company = { has_variable = te_pa_init te_pa_gen_stance_law_command_economy != 0 } } value = 1 }
+		}
+		else_if = {
+			limit = { scope:te_pa_tip_law.type = law_type:law_no_workers_rights }
+			if = { limit = { any_company = { has_variable = te_pa_init te_pa_gen_stance_law_no_workers_rights != 0 } } value = 1 }
+		}
+		else_if = {
+			limit = { scope:te_pa_tip_law.type = law_type:law_regulatory_bodies }
+			if = { limit = { any_company = { has_variable = te_pa_init te_pa_gen_stance_law_regulatory_bodies != 0 } } value = 1 }
+		}
+		else_if = {
+			limit = { scope:te_pa_tip_law.type = law_type:law_worker_protections }
+			if = { limit = { any_company = { has_variable = te_pa_init te_pa_gen_stance_law_worker_protections != 0 } } value = 1 }
+		}
+		else_if = {
+			limit = { scope:te_pa_tip_law.type = law_type:law_child_labor_allowed }
+			if = { limit = { any_company = { has_variable = te_pa_init te_pa_gen_stance_law_child_labor_allowed != 0 } } value = 1 }
+		}
+		else_if = {
+			limit = { scope:te_pa_tip_law.type = law_type:law_compulsory_primary_school }
+			if = { limit = { any_company = { has_variable = te_pa_init te_pa_gen_stance_law_compulsory_primary_school != 0 } } value = 1 }
+		}
+		else_if = {
+			limit = { scope:te_pa_tip_law.type = law_type:law_guild_system }
+			if = { limit = { any_company = { has_variable = te_pa_init te_pa_gen_stance_law_guild_system != 0 } } value = 1 }
+		}
+		else_if = {
+			limit = { scope:te_pa_tip_law.type = law_type:law_combination_acts }
+			if = { limit = { any_company = { has_variable = te_pa_init te_pa_gen_stance_law_combination_acts != 0 } } value = 1 }
+		}
+		else_if = {
+			limit = { scope:te_pa_tip_law.type = law_type:law_anti_strike_laws }
+			if = { limit = { any_company = { has_variable = te_pa_init te_pa_gen_stance_law_anti_strike_laws != 0 } } value = 1 }
+		}
+		else_if = {
+			limit = { scope:te_pa_tip_law.type = law_type:law_right_to_associate }
+			if = { limit = { any_company = { has_variable = te_pa_init te_pa_gen_stance_law_right_to_associate != 0 } } value = 1 }
+		}
+		else_if = {
+			limit = { scope:te_pa_tip_law.type = law_type:law_corporatized_unions }
+			if = { limit = { any_company = { has_variable = te_pa_init te_pa_gen_stance_law_corporatized_unions != 0 } } value = 1 }
+		}
+		else_if = {
+			limit = { scope:te_pa_tip_law.type = law_type:law_factory_councils }
+			if = { limit = { any_company = { has_variable = te_pa_init te_pa_gen_stance_law_factory_councils != 0 } } value = 1 }
+		}
+		else_if = {
+			limit = { scope:te_pa_tip_law.type = law_type:law_pro_labor_ministry_of_labor }
+			if = { limit = { any_company = { has_variable = te_pa_init te_pa_gen_stance_law_pro_labor_ministry_of_labor != 0 } } value = 1 }
+		}
+		else_if = {
+			limit = { scope:te_pa_tip_law.type = law_type:law_pro_capital_ministry_of_labor }
+			if = { limit = { any_company = { has_variable = te_pa_init te_pa_gen_stance_law_pro_capital_ministry_of_labor != 0 } } value = 1 }
+		}
+		else_if = {
+			limit = { scope:te_pa_tip_law.type = law_type:law_guilds_chartered_monopolies }
+			if = { limit = { any_company = { has_variable = te_pa_init te_pa_gen_stance_law_guilds_chartered_monopolies != 0 } } value = 1 }
+		}
+		else_if = {
+			limit = { scope:te_pa_tip_law.type = law_type:law_freedom_of_contract }
+			if = { limit = { any_company = { has_variable = te_pa_init te_pa_gen_stance_law_freedom_of_contract != 0 } } value = 1 }
+		}
+		else_if = {
+			limit = { scope:te_pa_tip_law.type = law_type:law_trust_busting }
+			if = { limit = { any_company = { has_variable = te_pa_init te_pa_gen_stance_law_trust_busting != 0 } } value = 1 }
+		}
+		else_if = {
+			limit = { scope:te_pa_tip_law.type = law_type:law_regulated_utilities }
+			if = { limit = { any_company = { has_variable = te_pa_init te_pa_gen_stance_law_regulated_utilities != 0 } } value = 1 }
+		}
+		else_if = {
+			limit = { scope:te_pa_tip_law.type = law_type:law_dirigisme }
+			if = { limit = { any_company = { has_variable = te_pa_init te_pa_gen_stance_law_dirigisme != 0 } } value = 1 }
+		}
+		else_if = {
+			limit = { scope:te_pa_tip_law.type = law_type:law_command_cooperative_economy }
+			if = { limit = { any_company = { has_variable = te_pa_init te_pa_gen_stance_law_command_cooperative_economy != 0 } } value = 1 }
+		}
+		else_if = {
+			limit = { scope:te_pa_tip_law.type = law_type:law_fossil_expansion_moratorium }
+			if = { limit = { any_company = { has_variable = te_pa_init te_pa_gen_stance_law_fossil_expansion_moratorium != 0 } } value = 1 }
+		}
+		else_if = {
+			limit = { scope:te_pa_tip_law.type = law_type:law_managed_fossil_phaseout }
+			if = { limit = { any_company = { has_variable = te_pa_init te_pa_gen_stance_law_managed_fossil_phaseout != 0 } } value = 1 }
+		}
+		else_if = {
+			limit = { scope:te_pa_tip_law.type = law_type:law_unrestricted_automation }
+			if = { limit = { any_company = { has_variable = te_pa_init te_pa_gen_stance_law_unrestricted_automation != 0 } } value = 1 }
+		}
+		else_if = {
+			limit = { scope:te_pa_tip_law.type = law_type:law_robot_tax }
+			if = { limit = { any_company = { has_variable = te_pa_init te_pa_gen_stance_law_robot_tax != 0 } } value = 1 }
+		}
+		else_if = {
+			limit = { scope:te_pa_tip_law.type = law_type:law_human_labor_quotas }
+			if = { limit = { any_company = { has_variable = te_pa_init te_pa_gen_stance_law_human_labor_quotas != 0 } } value = 1 }
+		}
+		else_if = {
+			limit = { scope:te_pa_tip_law.type = law_type:law_automation_dividend }
+			if = { limit = { any_company = { has_variable = te_pa_init te_pa_gen_stance_law_automation_dividend != 0 } } value = 1 }
+		}
+		else_if = {
+			limit = { scope:te_pa_tip_law.type = law_type:law_no_ip_protection }
+			if = { limit = { any_company = { has_variable = te_pa_init te_pa_gen_stance_law_no_ip_protection != 0 } } value = 1 }
+		}
+		else_if = {
+			limit = { scope:te_pa_tip_law.type = law_type:law_creative_commons }
+			if = { limit = { any_company = { has_variable = te_pa_init te_pa_gen_stance_law_creative_commons != 0 } } value = 1 }
+		}
+		else_if = {
+			limit = { scope:te_pa_tip_law.type = law_type:law_traditional_ip_protection }
+			if = { limit = { any_company = { has_variable = te_pa_init te_pa_gen_stance_law_traditional_ip_protection != 0 } } value = 1 }
+		}
+		else_if = {
+			limit = { scope:te_pa_tip_law.type = law_type:law_strict_ip_protection }
+			if = { limit = { any_company = { has_variable = te_pa_init te_pa_gen_stance_law_strict_ip_protection != 0 } } value = 1 }
+		}
+		else_if = {
+			limit = { scope:te_pa_tip_law.type = law_type:law_open_source_innovation }
+			if = { limit = { any_company = { has_variable = te_pa_init te_pa_gen_stance_law_open_source_innovation != 0 } } value = 1 }
+		}
+		else_if = {
+			limit = { scope:te_pa_tip_law.type = law_type:law_state_intellectual_property }
+			if = { limit = { any_company = { has_variable = te_pa_init te_pa_gen_stance_law_state_intellectual_property != 0 } } value = 1 }
+		}
+		else_if = {
+			limit = { scope:te_pa_tip_law.type = law_type:law_unregulated_banking }
+			if = { limit = { any_company = { has_variable = te_pa_init te_pa_gen_stance_law_unregulated_banking != 0 } } value = 1 }
+		}
+		else_if = {
+			limit = { scope:te_pa_tip_law.type = law_type:law_free_mutual_banking }
+			if = { limit = { any_company = { has_variable = te_pa_init te_pa_gen_stance_law_free_mutual_banking != 0 } } value = 1 }
+		}
+		else_if = {
+			limit = { scope:te_pa_tip_law.type = law_type:law_universal_banking_light_prudence }
+			if = { limit = { any_company = { has_variable = te_pa_init te_pa_gen_stance_law_universal_banking_light_prudence != 0 } } value = 1 }
+		}
+		else_if = {
+			limit = { scope:te_pa_tip_law.type = law_type:law_prudential_narrow_banking }
+			if = { limit = { any_company = { has_variable = te_pa_init te_pa_gen_stance_law_prudential_narrow_banking != 0 } } value = 1 }
+		}
+		else_if = {
+			limit = { scope:te_pa_tip_law.type = law_type:law_directed_credit_development_banks }
+			if = { limit = { any_company = { has_variable = te_pa_init te_pa_gen_stance_law_directed_credit_development_banks != 0 } } value = 1 }
+		}
+		else_if = {
+			limit = { scope:te_pa_tip_law.type = law_type:law_state_owned_banking }
+			if = { limit = { any_company = { has_variable = te_pa_init te_pa_gen_stance_law_state_owned_banking != 0 } } value = 1 }
+		}
+		else_if = {
+			limit = { scope:te_pa_tip_law.type = law_type:law_unregulated_donations }
+			if = { limit = { any_company = { has_variable = te_pa_init te_pa_gen_stance_law_unregulated_donations != 0 } } value = 1 }
+		}
+		else_if = {
+			limit = { scope:te_pa_tip_law.type = law_type:law_donation_limits }
+			if = { limit = { any_company = { has_variable = te_pa_init te_pa_gen_stance_law_donation_limits != 0 } } value = 1 }
+		}
+		else_if = {
+			limit = { scope:te_pa_tip_law.type = law_type:law_publicly_funded_elections }
+			if = { limit = { any_company = { has_variable = te_pa_init te_pa_gen_stance_law_publicly_funded_elections != 0 } } value = 1 }
+		}
+		else_if = {
+			limit = { scope:te_pa_tip_law.type = law_type:law_free_trade }
+			if = { limit = { any_company = { has_variable = te_pa_init te_pa_gen_stance_law_free_trade != 0 } } value = 1 }
+		}
+		else_if = {
+			limit = { scope:te_pa_tip_law.type = law_type:law_protectionism }
+			if = { limit = { any_company = { has_variable = te_pa_init te_pa_gen_stance_law_protectionism != 0 } } value = 1 }
+		}
+		else_if = {
+			limit = { scope:te_pa_tip_law.type = law_type:law_mercantilism }
+			if = { limit = { any_company = { has_variable = te_pa_init te_pa_gen_stance_law_mercantilism != 0 } } value = 1 }
+		}
+	}
+}
+
+# Scope: a country, with scope:te_pa_tip_law a law of it: how many of its firms stand for it (a stance
+# > 0, read now), one pass over its companies.
+te_pa_gen_tip_n_for = {
+	value = 0
+	if = {
+		limit = { exists = scope:te_pa_tip_law exists = scope:te_pa_tip_law.type }
+		if = {
+			limit = { scope:te_pa_tip_law.type = law_type:law_traditionalism }
+			every_company = { limit = { has_variable = te_pa_init te_pa_gen_stance_law_traditionalism > 0 } add = 1 }
+		}
+		else_if = {
+			limit = { scope:te_pa_tip_law.type = law_type:law_interventionism }
+			every_company = { limit = { has_variable = te_pa_init te_pa_gen_stance_law_interventionism > 0 } add = 1 }
+		}
+		else_if = {
+			limit = { scope:te_pa_tip_law.type = law_type:law_agrarianism }
+			every_company = { limit = { has_variable = te_pa_init te_pa_gen_stance_law_agrarianism > 0 } add = 1 }
+		}
+		else_if = {
+			limit = { scope:te_pa_tip_law.type = law_type:law_industry_banned }
+			every_company = { limit = { has_variable = te_pa_init te_pa_gen_stance_law_industry_banned > 0 } add = 1 }
+		}
+		else_if = {
+			limit = { scope:te_pa_tip_law.type = law_type:law_extraction_economy }
+			every_company = { limit = { has_variable = te_pa_init te_pa_gen_stance_law_extraction_economy > 0 } add = 1 }
+		}
+		else_if = {
+			limit = { scope:te_pa_tip_law.type = law_type:law_laissez_faire }
+			every_company = { limit = { has_variable = te_pa_init te_pa_gen_stance_law_laissez_faire > 0 } add = 1 }
+		}
+		else_if = {
+			limit = { scope:te_pa_tip_law.type = law_type:law_cooperative_ownership }
+			every_company = { limit = { has_variable = te_pa_init te_pa_gen_stance_law_cooperative_ownership > 0 } add = 1 }
+		}
+		else_if = {
+			limit = { scope:te_pa_tip_law.type = law_type:law_command_economy }
+			every_company = { limit = { has_variable = te_pa_init te_pa_gen_stance_law_command_economy > 0 } add = 1 }
+		}
+		else_if = {
+			limit = { scope:te_pa_tip_law.type = law_type:law_no_workers_rights }
+			every_company = { limit = { has_variable = te_pa_init te_pa_gen_stance_law_no_workers_rights > 0 } add = 1 }
+		}
+		else_if = {
+			limit = { scope:te_pa_tip_law.type = law_type:law_regulatory_bodies }
+			every_company = { limit = { has_variable = te_pa_init te_pa_gen_stance_law_regulatory_bodies > 0 } add = 1 }
+		}
+		else_if = {
+			limit = { scope:te_pa_tip_law.type = law_type:law_worker_protections }
+			every_company = { limit = { has_variable = te_pa_init te_pa_gen_stance_law_worker_protections > 0 } add = 1 }
+		}
+		else_if = {
+			limit = { scope:te_pa_tip_law.type = law_type:law_child_labor_allowed }
+			every_company = { limit = { has_variable = te_pa_init te_pa_gen_stance_law_child_labor_allowed > 0 } add = 1 }
+		}
+		else_if = {
+			limit = { scope:te_pa_tip_law.type = law_type:law_compulsory_primary_school }
+			every_company = { limit = { has_variable = te_pa_init te_pa_gen_stance_law_compulsory_primary_school > 0 } add = 1 }
+		}
+		else_if = {
+			limit = { scope:te_pa_tip_law.type = law_type:law_guild_system }
+			every_company = { limit = { has_variable = te_pa_init te_pa_gen_stance_law_guild_system > 0 } add = 1 }
+		}
+		else_if = {
+			limit = { scope:te_pa_tip_law.type = law_type:law_combination_acts }
+			every_company = { limit = { has_variable = te_pa_init te_pa_gen_stance_law_combination_acts > 0 } add = 1 }
+		}
+		else_if = {
+			limit = { scope:te_pa_tip_law.type = law_type:law_anti_strike_laws }
+			every_company = { limit = { has_variable = te_pa_init te_pa_gen_stance_law_anti_strike_laws > 0 } add = 1 }
+		}
+		else_if = {
+			limit = { scope:te_pa_tip_law.type = law_type:law_right_to_associate }
+			every_company = { limit = { has_variable = te_pa_init te_pa_gen_stance_law_right_to_associate > 0 } add = 1 }
+		}
+		else_if = {
+			limit = { scope:te_pa_tip_law.type = law_type:law_corporatized_unions }
+			every_company = { limit = { has_variable = te_pa_init te_pa_gen_stance_law_corporatized_unions > 0 } add = 1 }
+		}
+		else_if = {
+			limit = { scope:te_pa_tip_law.type = law_type:law_factory_councils }
+			every_company = { limit = { has_variable = te_pa_init te_pa_gen_stance_law_factory_councils > 0 } add = 1 }
+		}
+		else_if = {
+			limit = { scope:te_pa_tip_law.type = law_type:law_pro_labor_ministry_of_labor }
+			every_company = { limit = { has_variable = te_pa_init te_pa_gen_stance_law_pro_labor_ministry_of_labor > 0 } add = 1 }
+		}
+		else_if = {
+			limit = { scope:te_pa_tip_law.type = law_type:law_pro_capital_ministry_of_labor }
+			every_company = { limit = { has_variable = te_pa_init te_pa_gen_stance_law_pro_capital_ministry_of_labor > 0 } add = 1 }
+		}
+		else_if = {
+			limit = { scope:te_pa_tip_law.type = law_type:law_guilds_chartered_monopolies }
+			every_company = { limit = { has_variable = te_pa_init te_pa_gen_stance_law_guilds_chartered_monopolies > 0 } add = 1 }
+		}
+		else_if = {
+			limit = { scope:te_pa_tip_law.type = law_type:law_freedom_of_contract }
+			every_company = { limit = { has_variable = te_pa_init te_pa_gen_stance_law_freedom_of_contract > 0 } add = 1 }
+		}
+		else_if = {
+			limit = { scope:te_pa_tip_law.type = law_type:law_trust_busting }
+			every_company = { limit = { has_variable = te_pa_init te_pa_gen_stance_law_trust_busting > 0 } add = 1 }
+		}
+		else_if = {
+			limit = { scope:te_pa_tip_law.type = law_type:law_regulated_utilities }
+			every_company = { limit = { has_variable = te_pa_init te_pa_gen_stance_law_regulated_utilities > 0 } add = 1 }
+		}
+		else_if = {
+			limit = { scope:te_pa_tip_law.type = law_type:law_dirigisme }
+			every_company = { limit = { has_variable = te_pa_init te_pa_gen_stance_law_dirigisme > 0 } add = 1 }
+		}
+		else_if = {
+			limit = { scope:te_pa_tip_law.type = law_type:law_command_cooperative_economy }
+			every_company = { limit = { has_variable = te_pa_init te_pa_gen_stance_law_command_cooperative_economy > 0 } add = 1 }
+		}
+		else_if = {
+			limit = { scope:te_pa_tip_law.type = law_type:law_fossil_expansion_moratorium }
+			every_company = { limit = { has_variable = te_pa_init te_pa_gen_stance_law_fossil_expansion_moratorium > 0 } add = 1 }
+		}
+		else_if = {
+			limit = { scope:te_pa_tip_law.type = law_type:law_managed_fossil_phaseout }
+			every_company = { limit = { has_variable = te_pa_init te_pa_gen_stance_law_managed_fossil_phaseout > 0 } add = 1 }
+		}
+		else_if = {
+			limit = { scope:te_pa_tip_law.type = law_type:law_unrestricted_automation }
+			every_company = { limit = { has_variable = te_pa_init te_pa_gen_stance_law_unrestricted_automation > 0 } add = 1 }
+		}
+		else_if = {
+			limit = { scope:te_pa_tip_law.type = law_type:law_robot_tax }
+			every_company = { limit = { has_variable = te_pa_init te_pa_gen_stance_law_robot_tax > 0 } add = 1 }
+		}
+		else_if = {
+			limit = { scope:te_pa_tip_law.type = law_type:law_human_labor_quotas }
+			every_company = { limit = { has_variable = te_pa_init te_pa_gen_stance_law_human_labor_quotas > 0 } add = 1 }
+		}
+		else_if = {
+			limit = { scope:te_pa_tip_law.type = law_type:law_automation_dividend }
+			every_company = { limit = { has_variable = te_pa_init te_pa_gen_stance_law_automation_dividend > 0 } add = 1 }
+		}
+		else_if = {
+			limit = { scope:te_pa_tip_law.type = law_type:law_no_ip_protection }
+			every_company = { limit = { has_variable = te_pa_init te_pa_gen_stance_law_no_ip_protection > 0 } add = 1 }
+		}
+		else_if = {
+			limit = { scope:te_pa_tip_law.type = law_type:law_creative_commons }
+			every_company = { limit = { has_variable = te_pa_init te_pa_gen_stance_law_creative_commons > 0 } add = 1 }
+		}
+		else_if = {
+			limit = { scope:te_pa_tip_law.type = law_type:law_traditional_ip_protection }
+			every_company = { limit = { has_variable = te_pa_init te_pa_gen_stance_law_traditional_ip_protection > 0 } add = 1 }
+		}
+		else_if = {
+			limit = { scope:te_pa_tip_law.type = law_type:law_strict_ip_protection }
+			every_company = { limit = { has_variable = te_pa_init te_pa_gen_stance_law_strict_ip_protection > 0 } add = 1 }
+		}
+		else_if = {
+			limit = { scope:te_pa_tip_law.type = law_type:law_open_source_innovation }
+			every_company = { limit = { has_variable = te_pa_init te_pa_gen_stance_law_open_source_innovation > 0 } add = 1 }
+		}
+		else_if = {
+			limit = { scope:te_pa_tip_law.type = law_type:law_state_intellectual_property }
+			every_company = { limit = { has_variable = te_pa_init te_pa_gen_stance_law_state_intellectual_property > 0 } add = 1 }
+		}
+		else_if = {
+			limit = { scope:te_pa_tip_law.type = law_type:law_unregulated_banking }
+			every_company = { limit = { has_variable = te_pa_init te_pa_gen_stance_law_unregulated_banking > 0 } add = 1 }
+		}
+		else_if = {
+			limit = { scope:te_pa_tip_law.type = law_type:law_free_mutual_banking }
+			every_company = { limit = { has_variable = te_pa_init te_pa_gen_stance_law_free_mutual_banking > 0 } add = 1 }
+		}
+		else_if = {
+			limit = { scope:te_pa_tip_law.type = law_type:law_universal_banking_light_prudence }
+			every_company = { limit = { has_variable = te_pa_init te_pa_gen_stance_law_universal_banking_light_prudence > 0 } add = 1 }
+		}
+		else_if = {
+			limit = { scope:te_pa_tip_law.type = law_type:law_prudential_narrow_banking }
+			every_company = { limit = { has_variable = te_pa_init te_pa_gen_stance_law_prudential_narrow_banking > 0 } add = 1 }
+		}
+		else_if = {
+			limit = { scope:te_pa_tip_law.type = law_type:law_directed_credit_development_banks }
+			every_company = { limit = { has_variable = te_pa_init te_pa_gen_stance_law_directed_credit_development_banks > 0 } add = 1 }
+		}
+		else_if = {
+			limit = { scope:te_pa_tip_law.type = law_type:law_state_owned_banking }
+			every_company = { limit = { has_variable = te_pa_init te_pa_gen_stance_law_state_owned_banking > 0 } add = 1 }
+		}
+		else_if = {
+			limit = { scope:te_pa_tip_law.type = law_type:law_unregulated_donations }
+			every_company = { limit = { has_variable = te_pa_init te_pa_gen_stance_law_unregulated_donations > 0 } add = 1 }
+		}
+		else_if = {
+			limit = { scope:te_pa_tip_law.type = law_type:law_donation_limits }
+			every_company = { limit = { has_variable = te_pa_init te_pa_gen_stance_law_donation_limits > 0 } add = 1 }
+		}
+		else_if = {
+			limit = { scope:te_pa_tip_law.type = law_type:law_publicly_funded_elections }
+			every_company = { limit = { has_variable = te_pa_init te_pa_gen_stance_law_publicly_funded_elections > 0 } add = 1 }
+		}
+		else_if = {
+			limit = { scope:te_pa_tip_law.type = law_type:law_free_trade }
+			every_company = { limit = { has_variable = te_pa_init te_pa_gen_stance_law_free_trade > 0 } add = 1 }
+		}
+		else_if = {
+			limit = { scope:te_pa_tip_law.type = law_type:law_protectionism }
+			every_company = { limit = { has_variable = te_pa_init te_pa_gen_stance_law_protectionism > 0 } add = 1 }
+		}
+		else_if = {
+			limit = { scope:te_pa_tip_law.type = law_type:law_mercantilism }
+			every_company = { limit = { has_variable = te_pa_init te_pa_gen_stance_law_mercantilism > 0 } add = 1 }
+		}
+	}
+}
+
+# Scope: a country, with scope:te_pa_tip_law a law of it: how many of its firms stand against it (a stance
+# < 0, read now), one pass over its companies.
+te_pa_gen_tip_n_against = {
+	value = 0
+	if = {
+		limit = { exists = scope:te_pa_tip_law exists = scope:te_pa_tip_law.type }
+		if = {
+			limit = { scope:te_pa_tip_law.type = law_type:law_traditionalism }
+			every_company = { limit = { has_variable = te_pa_init te_pa_gen_stance_law_traditionalism < 0 } add = 1 }
+		}
+		else_if = {
+			limit = { scope:te_pa_tip_law.type = law_type:law_interventionism }
+			every_company = { limit = { has_variable = te_pa_init te_pa_gen_stance_law_interventionism < 0 } add = 1 }
+		}
+		else_if = {
+			limit = { scope:te_pa_tip_law.type = law_type:law_agrarianism }
+			every_company = { limit = { has_variable = te_pa_init te_pa_gen_stance_law_agrarianism < 0 } add = 1 }
+		}
+		else_if = {
+			limit = { scope:te_pa_tip_law.type = law_type:law_industry_banned }
+			every_company = { limit = { has_variable = te_pa_init te_pa_gen_stance_law_industry_banned < 0 } add = 1 }
+		}
+		else_if = {
+			limit = { scope:te_pa_tip_law.type = law_type:law_extraction_economy }
+			every_company = { limit = { has_variable = te_pa_init te_pa_gen_stance_law_extraction_economy < 0 } add = 1 }
+		}
+		else_if = {
+			limit = { scope:te_pa_tip_law.type = law_type:law_laissez_faire }
+			every_company = { limit = { has_variable = te_pa_init te_pa_gen_stance_law_laissez_faire < 0 } add = 1 }
+		}
+		else_if = {
+			limit = { scope:te_pa_tip_law.type = law_type:law_cooperative_ownership }
+			every_company = { limit = { has_variable = te_pa_init te_pa_gen_stance_law_cooperative_ownership < 0 } add = 1 }
+		}
+		else_if = {
+			limit = { scope:te_pa_tip_law.type = law_type:law_command_economy }
+			every_company = { limit = { has_variable = te_pa_init te_pa_gen_stance_law_command_economy < 0 } add = 1 }
+		}
+		else_if = {
+			limit = { scope:te_pa_tip_law.type = law_type:law_no_workers_rights }
+			every_company = { limit = { has_variable = te_pa_init te_pa_gen_stance_law_no_workers_rights < 0 } add = 1 }
+		}
+		else_if = {
+			limit = { scope:te_pa_tip_law.type = law_type:law_regulatory_bodies }
+			every_company = { limit = { has_variable = te_pa_init te_pa_gen_stance_law_regulatory_bodies < 0 } add = 1 }
+		}
+		else_if = {
+			limit = { scope:te_pa_tip_law.type = law_type:law_worker_protections }
+			every_company = { limit = { has_variable = te_pa_init te_pa_gen_stance_law_worker_protections < 0 } add = 1 }
+		}
+		else_if = {
+			limit = { scope:te_pa_tip_law.type = law_type:law_child_labor_allowed }
+			every_company = { limit = { has_variable = te_pa_init te_pa_gen_stance_law_child_labor_allowed < 0 } add = 1 }
+		}
+		else_if = {
+			limit = { scope:te_pa_tip_law.type = law_type:law_compulsory_primary_school }
+			every_company = { limit = { has_variable = te_pa_init te_pa_gen_stance_law_compulsory_primary_school < 0 } add = 1 }
+		}
+		else_if = {
+			limit = { scope:te_pa_tip_law.type = law_type:law_guild_system }
+			every_company = { limit = { has_variable = te_pa_init te_pa_gen_stance_law_guild_system < 0 } add = 1 }
+		}
+		else_if = {
+			limit = { scope:te_pa_tip_law.type = law_type:law_combination_acts }
+			every_company = { limit = { has_variable = te_pa_init te_pa_gen_stance_law_combination_acts < 0 } add = 1 }
+		}
+		else_if = {
+			limit = { scope:te_pa_tip_law.type = law_type:law_anti_strike_laws }
+			every_company = { limit = { has_variable = te_pa_init te_pa_gen_stance_law_anti_strike_laws < 0 } add = 1 }
+		}
+		else_if = {
+			limit = { scope:te_pa_tip_law.type = law_type:law_right_to_associate }
+			every_company = { limit = { has_variable = te_pa_init te_pa_gen_stance_law_right_to_associate < 0 } add = 1 }
+		}
+		else_if = {
+			limit = { scope:te_pa_tip_law.type = law_type:law_corporatized_unions }
+			every_company = { limit = { has_variable = te_pa_init te_pa_gen_stance_law_corporatized_unions < 0 } add = 1 }
+		}
+		else_if = {
+			limit = { scope:te_pa_tip_law.type = law_type:law_factory_councils }
+			every_company = { limit = { has_variable = te_pa_init te_pa_gen_stance_law_factory_councils < 0 } add = 1 }
+		}
+		else_if = {
+			limit = { scope:te_pa_tip_law.type = law_type:law_pro_labor_ministry_of_labor }
+			every_company = { limit = { has_variable = te_pa_init te_pa_gen_stance_law_pro_labor_ministry_of_labor < 0 } add = 1 }
+		}
+		else_if = {
+			limit = { scope:te_pa_tip_law.type = law_type:law_pro_capital_ministry_of_labor }
+			every_company = { limit = { has_variable = te_pa_init te_pa_gen_stance_law_pro_capital_ministry_of_labor < 0 } add = 1 }
+		}
+		else_if = {
+			limit = { scope:te_pa_tip_law.type = law_type:law_guilds_chartered_monopolies }
+			every_company = { limit = { has_variable = te_pa_init te_pa_gen_stance_law_guilds_chartered_monopolies < 0 } add = 1 }
+		}
+		else_if = {
+			limit = { scope:te_pa_tip_law.type = law_type:law_freedom_of_contract }
+			every_company = { limit = { has_variable = te_pa_init te_pa_gen_stance_law_freedom_of_contract < 0 } add = 1 }
+		}
+		else_if = {
+			limit = { scope:te_pa_tip_law.type = law_type:law_trust_busting }
+			every_company = { limit = { has_variable = te_pa_init te_pa_gen_stance_law_trust_busting < 0 } add = 1 }
+		}
+		else_if = {
+			limit = { scope:te_pa_tip_law.type = law_type:law_regulated_utilities }
+			every_company = { limit = { has_variable = te_pa_init te_pa_gen_stance_law_regulated_utilities < 0 } add = 1 }
+		}
+		else_if = {
+			limit = { scope:te_pa_tip_law.type = law_type:law_dirigisme }
+			every_company = { limit = { has_variable = te_pa_init te_pa_gen_stance_law_dirigisme < 0 } add = 1 }
+		}
+		else_if = {
+			limit = { scope:te_pa_tip_law.type = law_type:law_command_cooperative_economy }
+			every_company = { limit = { has_variable = te_pa_init te_pa_gen_stance_law_command_cooperative_economy < 0 } add = 1 }
+		}
+		else_if = {
+			limit = { scope:te_pa_tip_law.type = law_type:law_fossil_expansion_moratorium }
+			every_company = { limit = { has_variable = te_pa_init te_pa_gen_stance_law_fossil_expansion_moratorium < 0 } add = 1 }
+		}
+		else_if = {
+			limit = { scope:te_pa_tip_law.type = law_type:law_managed_fossil_phaseout }
+			every_company = { limit = { has_variable = te_pa_init te_pa_gen_stance_law_managed_fossil_phaseout < 0 } add = 1 }
+		}
+		else_if = {
+			limit = { scope:te_pa_tip_law.type = law_type:law_unrestricted_automation }
+			every_company = { limit = { has_variable = te_pa_init te_pa_gen_stance_law_unrestricted_automation < 0 } add = 1 }
+		}
+		else_if = {
+			limit = { scope:te_pa_tip_law.type = law_type:law_robot_tax }
+			every_company = { limit = { has_variable = te_pa_init te_pa_gen_stance_law_robot_tax < 0 } add = 1 }
+		}
+		else_if = {
+			limit = { scope:te_pa_tip_law.type = law_type:law_human_labor_quotas }
+			every_company = { limit = { has_variable = te_pa_init te_pa_gen_stance_law_human_labor_quotas < 0 } add = 1 }
+		}
+		else_if = {
+			limit = { scope:te_pa_tip_law.type = law_type:law_automation_dividend }
+			every_company = { limit = { has_variable = te_pa_init te_pa_gen_stance_law_automation_dividend < 0 } add = 1 }
+		}
+		else_if = {
+			limit = { scope:te_pa_tip_law.type = law_type:law_no_ip_protection }
+			every_company = { limit = { has_variable = te_pa_init te_pa_gen_stance_law_no_ip_protection < 0 } add = 1 }
+		}
+		else_if = {
+			limit = { scope:te_pa_tip_law.type = law_type:law_creative_commons }
+			every_company = { limit = { has_variable = te_pa_init te_pa_gen_stance_law_creative_commons < 0 } add = 1 }
+		}
+		else_if = {
+			limit = { scope:te_pa_tip_law.type = law_type:law_traditional_ip_protection }
+			every_company = { limit = { has_variable = te_pa_init te_pa_gen_stance_law_traditional_ip_protection < 0 } add = 1 }
+		}
+		else_if = {
+			limit = { scope:te_pa_tip_law.type = law_type:law_strict_ip_protection }
+			every_company = { limit = { has_variable = te_pa_init te_pa_gen_stance_law_strict_ip_protection < 0 } add = 1 }
+		}
+		else_if = {
+			limit = { scope:te_pa_tip_law.type = law_type:law_open_source_innovation }
+			every_company = { limit = { has_variable = te_pa_init te_pa_gen_stance_law_open_source_innovation < 0 } add = 1 }
+		}
+		else_if = {
+			limit = { scope:te_pa_tip_law.type = law_type:law_state_intellectual_property }
+			every_company = { limit = { has_variable = te_pa_init te_pa_gen_stance_law_state_intellectual_property < 0 } add = 1 }
+		}
+		else_if = {
+			limit = { scope:te_pa_tip_law.type = law_type:law_unregulated_banking }
+			every_company = { limit = { has_variable = te_pa_init te_pa_gen_stance_law_unregulated_banking < 0 } add = 1 }
+		}
+		else_if = {
+			limit = { scope:te_pa_tip_law.type = law_type:law_free_mutual_banking }
+			every_company = { limit = { has_variable = te_pa_init te_pa_gen_stance_law_free_mutual_banking < 0 } add = 1 }
+		}
+		else_if = {
+			limit = { scope:te_pa_tip_law.type = law_type:law_universal_banking_light_prudence }
+			every_company = { limit = { has_variable = te_pa_init te_pa_gen_stance_law_universal_banking_light_prudence < 0 } add = 1 }
+		}
+		else_if = {
+			limit = { scope:te_pa_tip_law.type = law_type:law_prudential_narrow_banking }
+			every_company = { limit = { has_variable = te_pa_init te_pa_gen_stance_law_prudential_narrow_banking < 0 } add = 1 }
+		}
+		else_if = {
+			limit = { scope:te_pa_tip_law.type = law_type:law_directed_credit_development_banks }
+			every_company = { limit = { has_variable = te_pa_init te_pa_gen_stance_law_directed_credit_development_banks < 0 } add = 1 }
+		}
+		else_if = {
+			limit = { scope:te_pa_tip_law.type = law_type:law_state_owned_banking }
+			every_company = { limit = { has_variable = te_pa_init te_pa_gen_stance_law_state_owned_banking < 0 } add = 1 }
+		}
+		else_if = {
+			limit = { scope:te_pa_tip_law.type = law_type:law_unregulated_donations }
+			every_company = { limit = { has_variable = te_pa_init te_pa_gen_stance_law_unregulated_donations < 0 } add = 1 }
+		}
+		else_if = {
+			limit = { scope:te_pa_tip_law.type = law_type:law_donation_limits }
+			every_company = { limit = { has_variable = te_pa_init te_pa_gen_stance_law_donation_limits < 0 } add = 1 }
+		}
+		else_if = {
+			limit = { scope:te_pa_tip_law.type = law_type:law_publicly_funded_elections }
+			every_company = { limit = { has_variable = te_pa_init te_pa_gen_stance_law_publicly_funded_elections < 0 } add = 1 }
+		}
+		else_if = {
+			limit = { scope:te_pa_tip_law.type = law_type:law_free_trade }
+			every_company = { limit = { has_variable = te_pa_init te_pa_gen_stance_law_free_trade < 0 } add = 1 }
+		}
+		else_if = {
+			limit = { scope:te_pa_tip_law.type = law_type:law_protectionism }
+			every_company = { limit = { has_variable = te_pa_init te_pa_gen_stance_law_protectionism < 0 } add = 1 }
+		}
+		else_if = {
+			limit = { scope:te_pa_tip_law.type = law_type:law_mercantilism }
+			every_company = { limit = { has_variable = te_pa_init te_pa_gen_stance_law_mercantilism < 0 } add = 1 }
+		}
+	}
+}
+
 # The petition for a law or a tariff (Task 5b; te_pa_politics_effects.txt calls these). A tariff is one good's
 # import level in the market, read through the capital's state goods as the Tax Code's customs reads it, and set
 # as its customs sync sets one (set_import_tariff_level, in the hand-written te_pa_tariff_set_good, behind

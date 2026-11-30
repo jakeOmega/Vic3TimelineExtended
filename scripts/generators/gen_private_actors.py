@@ -56,6 +56,12 @@ hand-set table in ``private_actors_config.py`` (§ 8.1's law table, the sector f
   output's price over base, the seat's own for a local good); the effect ``te_pa_gen_wage_walk`` (its seat's
   buildings of its types, each with its type's jobs a level, ``Plan.jobs``); and the interest-group triggers
   ``te_pa_gen_ig_business_friendly`` / ``_hostile`` (``IG_BUSINESS`` and ``IDEOLOGY_BUSINESS``).
+* The law tooltip's firms (``gen_law_effects_gui.py``'s Private Actors firms block, for a law other than the one
+  being enacted), each reading the hovered law as ``scope:te_pa_tip_law`` through one ladder on its type: the values
+  ``te_pa_gen_tip_law_index`` (its number), ``te_pa_gen_tip_shown`` (country scope: one of the firms has a stance on
+  it) and ``te_pa_gen_tip_n_for`` / ``_against`` (how many stand for and against it), and the effects
+  ``te_pa_gen_tip_names_for`` / ``_against`` (a ``te_pa_lawtip_name`` line for each of the ``LAW_TIP_NAMED`` with
+  the most Market Power, walked only by ``ExecuteTooltip``).
 * ``common/customizable_localization/te_pa_gen_custom_loc.txt``: a good's or a law's name from its index, read
   from a script container (``NAME_LOCS``); and ``te_pa_cn_draw_groups`` (container scope, an Abroad row or a
   concession's state card line): the building groups a firm type's concession draws investment to, by the row's
@@ -2400,6 +2406,89 @@ def render_politics_values(plan: Plan) -> str:
     return _block(stance + ["}"]) + "\n" + _block(index + ["}"])
 
 
+# ---------------------------------------------------------------------------
+# The law tooltip's firms (gen_law_effects_gui.py's Private Actors firms block; private_actors.md § Politics at
+# Home, "The law tooltip")
+# ---------------------------------------------------------------------------
+
+TIP_SCOPE = "te_pa_tip_law"
+
+TIP_PREAMBLE = """\
+# The law tooltip's firms (gui/00_te_law_effects.gui's Private Actors firms block, gen_law_effects_gui.py; its
+# second level, a law other than the one being enacted). The hovered law arrives as scope:te_pa_tip_law, a law of
+# the player's country (the tooltip's AddScope( 'te_pa_tip_law', Law.MakeScope ), unverified in game: play-test
+# item 273; the law_tooltip self-check saves currently_enacting_law the same way), matched to the law table by its
+# type (scope:te_pa_tip_law.type = law_type:<law>, vanilla's form for a saved law). Each reader is one ladder on the
+# type, at most one comparison a law, then at most one pass over the country's companies; nothing walks another
+# country. A law with no terms has no branch, so it reads 0 and the block stays hidden. Each reader's outer limit
+# also asks for the scope's type (exists = scope:te_pa_tip_law.type, the link every rung reads, vanilla's
+# exists-on-a-link form): a scope that arrives as something other than a law stops there, at most one error.log line
+# an evaluation (play-test item 273) where each rung would log one.
+"""
+
+TIP_GUARD = f"limit = {{ exists = scope:{TIP_SCOPE} exists = scope:{TIP_SCOPE}.type }}"
+
+
+def _tip_ladder(laws, branch, indent="\t\t") -> list[str]:
+    """One `if`/`else_if` a law on scope:te_pa_tip_law's type, each holding branch(law)'s lines."""
+    lines = []
+    for position, law in enumerate(laws):
+        keyword = "if" if position == 0 else "else_if"
+        lines += [f"{indent}{keyword} = {{", f"{indent}\tlimit = {{ scope:{TIP_SCOPE}.type = law_type:{law.key} }}"]
+        lines += [f"{indent}\t{line}" for line in branch(law)]
+        lines.append(f"{indent}}}")
+    return lines
+
+
+def render_tip_values(plan: Plan) -> str:
+    signed = [law for law in plan.laws if _signed(law)]
+    index = ["# Scope: any, with scope:te_pa_tip_law a law: the law table's number of its type (te_pa_gen_enacting_law_index's",
+             "# numbering, signed or not), 0 while unset or not covered: the law_tooltip self-check's read.",
+             "te_pa_gen_tip_law_index = {", "\tvalue = 0", "\tif = {", f"\t\t{TIP_GUARD}"]
+    for position, law in enumerate(plan.laws):
+        keyword = "if" if position == 0 else "else_if"
+        index.append(f"\t\t{keyword} = {{ limit = {{ scope:{TIP_SCOPE}.type = law_type:{law.key} }} value = {law.index} }}")
+    index += ["\t}", "}"]
+    shown = ["# Scope: a country, with scope:te_pa_tip_law a law of it: 1 while one of its firms has a stance on it (above or",
+             "# below 0, read now), the block's gate; any_company stops at the first.",
+             "te_pa_gen_tip_shown = {", "\tvalue = 0", "\tif = {", f"\t\t{TIP_GUARD}"]
+    shown += _tip_ladder(signed, lambda law: [
+        f"if = {{ limit = {{ any_company = {{ has_variable = te_pa_init te_pa_gen_stance_{law.key} != 0 }} }} value = 1 }}"])
+    shown += ["\t}", "}"]
+    parts = [TIP_PREAMBLE + _block(index), _block(shown)]
+    for side, test in (("for", "> 0"), ("against", "< 0")):
+        count = [f"# Scope: a country, with scope:te_pa_tip_law a law of it: how many of its firms stand {side} it (a stance",
+                 f"# {test}, read now), one pass over its companies.",
+                 f"te_pa_gen_tip_n_{side} = {{", "\tvalue = 0", "\tif = {", f"\t\t{TIP_GUARD}"]
+        count += _tip_ladder(signed, lambda law, test=test: [
+            f"every_company = {{ limit = {{ has_variable = te_pa_init te_pa_gen_stance_{law.key} {test} }} add = 1 }}"])
+        count += ["\t}", "}"]
+        parts.append(_block(count))
+    return "\n".join(parts)
+
+
+def render_tip_effects(plan: Plan) -> str:
+    signed = [law for law in plan.laws if _signed(law)]
+    parts = [TIP_PREAMBLE]
+    for side, test in (("for", "> 0"), ("against", "< 0")):
+        lines = [f"# Scope: a country, with scope:te_pa_tip_law a law of it (te_pa_lawtip_{side}_sgui, read only through",
+                 f"# ExecuteTooltip, so it changes nothing): a line (te_pa_lawtip_name) for each of the {cfg.LAW_TIP_NAMED} of",
+                 f"# its firms with the most Market Power that stand {side} it, the most first.",
+                 f"te_pa_gen_tip_names_{side} = {{", "\tif = {", f"\t\t{TIP_GUARD}"]
+        lines += _tip_ladder(signed, lambda law, test=test: [
+            "ordered_company = {",
+            f"\tlimit = {{ has_variable = te_pa_init te_pa_gen_stance_{law.key} {test} }}",
+            "\torder_by = te_pa_v_power",
+            f"\tmax = {cfg.LAW_TIP_NAMED}",
+            "\tcheck_range_bounds = no",
+            "\tcustom_tooltip_no_bullet = te_pa_lawtip_name",
+            "}",
+        ])
+        lines += ["\t}", "}"]
+        parts.append(_block(lines))
+    return "\n".join(parts)
+
+
 def render_politics_triggers(plan: Plan) -> str:
     lines = [
         "# Scope: a country. The law numbered by its variable VAR (the law table's number) is in force: the enactment",
@@ -2870,6 +2959,7 @@ def render_effects(plan: Plan) -> str:
         EXPAND_PREAMBLE + render_expand(plan),
         CHARTER_PREAMBLE + render_charter(plan),
         POLITICS_PREAMBLE + render_politics_effects(plan),
+        render_tip_effects(plan),
         PETITION_PREAMBLE + render_petition_effects(plan),
         TECH_PREAMBLE + render_research(plan),
         LAB_PREAMBLE + render_lab_effects(plan),
@@ -3109,6 +3199,7 @@ def render_values(plan: Plan) -> str:
     parts.append(render_trust_values(plan))
     parts.append(render_town_reads(plan)[1])
     parts.append(render_politics_values(plan))
+    parts.append(render_tip_values(plan))
     parts.append(PETITION_PREAMBLE + render_tariff_values(plan))
     parts.append(render_petition_values(plan))
     parts.append(render_research_values(plan))
