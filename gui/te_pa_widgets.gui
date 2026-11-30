@@ -2515,7 +2515,7 @@ types te_pa_widget_types
 						text = "te_pa_aw_l_events"
 					}
 					blockoverride "kv_value" {
-						raw_text = "[ScriptContainer.GetVariableValue('te_pa_r_conn_ev')|+1]"
+						raw_text = "[ScriptContainer.GetVariableValue('te_pa_r_conn_ev')|+=1]"
 					}
 				}
 			}
@@ -2572,7 +2572,7 @@ types te_pa_widget_types
 						text = "te_pa_aw_l_sn_climate"
 					}
 					blockoverride "term_value" {
-						raw_text = "[ScriptContainer.GetVariableValue('te_pa_r_sn_climate')|+1]"
+						raw_text = "[ScriptContainer.GetVariableValue('te_pa_r_sn_climate')|+=1]"
 					}
 				}
 				te_pa_page_term = {
@@ -2583,7 +2583,7 @@ types te_pa_widget_types
 						text = "te_pa_aw_l_sn_employ"
 					}
 					blockoverride "term_value" {
-						raw_text = "[ScriptContainer.GetVariableValue('te_pa_r_sn_employ')|+1]"
+						raw_text = "[ScriptContainer.GetVariableValue('te_pa_r_sn_employ')|+=1]"
 					}
 				}
 				te_pa_page_term = {
@@ -2594,7 +2594,7 @@ types te_pa_widget_types
 						text = "te_pa_aw_l_sn_wage"
 					}
 					blockoverride "term_value" {
-						raw_text = "[ScriptContainer.GetVariableValue('te_pa_r_sn_wage')|+1]"
+						raw_text = "[ScriptContainer.GetVariableValue('te_pa_r_sn_wage')|+=1]"
 					}
 				}
 				te_pa_page_term = {
@@ -2605,7 +2605,7 @@ types te_pa_widget_types
 						text = "te_pa_aw_l_sn_price"
 					}
 					blockoverride "term_value" {
-						raw_text = "[ScriptContainer.GetVariableValue('te_pa_r_sn_price')|+1]"
+						raw_text = "[ScriptContainer.GetVariableValue('te_pa_r_sn_price')|+=1]"
 					}
 				}
 				te_pa_page_term = {
@@ -2616,7 +2616,7 @@ types te_pa_widget_types
 						text = "te_pa_aw_l_sn_cartel"
 					}
 					blockoverride "term_value" {
-						raw_text = "[ScriptContainer.GetVariableValue('te_pa_r_sn_cartel')|+1]"
+						raw_text = "[ScriptContainer.GetVariableValue('te_pa_r_sn_cartel')|+=1]"
 					}
 				}
 				te_pa_page_term = {
@@ -2627,7 +2627,7 @@ types te_pa_widget_types
 						text = "te_pa_aw_l_sn_town"
 					}
 					blockoverride "term_value" {
-						raw_text = "[ScriptContainer.GetVariableValue('te_pa_r_sn_town')|+1]"
+						raw_text = "[ScriptContainer.GetVariableValue('te_pa_r_sn_town')|+=1]"
 					}
 				}
 				te_pa_page_term = {
@@ -2667,7 +2667,7 @@ types te_pa_widget_types
 						text = "te_pa_aw_l_events"
 					}
 					blockoverride "kv_value" {
-						raw_text = "[ScriptContainer.GetVariableValue('te_pa_r_stand_ev')|+0]"
+						raw_text = "[ScriptContainer.GetVariableValue('te_pa_r_stand_ev')|+=0]"
 					}
 				}
 			}
@@ -2853,7 +2853,7 @@ types te_pa_widget_types
 					value = "[FixedPointToFloat( Max_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_bd_base'), '(CFixedPoint)0' ) )]"
 				}
 				blockoverride "bar_value" {
-					text = "[ScriptContainer.GetVariableValue('te_pa_r_bd_base')|+0]"
+					text = "[ScriptContainer.GetVariableValue('te_pa_r_bd_base')|+=0]"
 				}
 			}
 			te_pa_page_signed_row = {
@@ -2868,7 +2868,7 @@ types te_pa_widget_types
 					value = "[FixedPointToFloat( Max_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_bd_temper'), '(CFixedPoint)0' ) )]"
 				}
 				blockoverride "bar_value" {
-					text = "[ScriptContainer.GetVariableValue('te_pa_r_bd_temper')|+0]"
+					text = "[ScriptContainer.GetVariableValue('te_pa_r_bd_temper')|+=0]"
 				}
 			}
 			te_pa_page_signed_row = {
@@ -2883,7 +2883,7 @@ types te_pa_widget_types
 					value = "[FixedPointToFloat( Max_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_bd_swing'), '(CFixedPoint)0' ) )]"
 				}
 				blockoverride "bar_value" {
-					text = "[ScriptContainer.GetVariableValue('te_pa_r_bd_swing')|+0]"
+					text = "[ScriptContainer.GetVariableValue('te_pa_r_bd_swing')|+=0]"
 				}
 			}
 			te_pa_page_signed_row = {
@@ -2898,7 +2898,7 @@ types te_pa_widget_types
 					value = "[FixedPointToFloat( Max_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_bd_griev'), '(CFixedPoint)0' ) )]"
 				}
 				blockoverride "bar_value" {
-					text = "[ScriptContainer.GetVariableValue('te_pa_r_bd_griev')|+0]"
+					text = "[ScriptContainer.GetVariableValue('te_pa_r_bd_griev')|+=0]"
 				}
 			}
 			te_pa_page_signed_row = {
@@ -2913,7 +2913,7 @@ types te_pa_widget_types
 					value = "[FixedPointToFloat( Max_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_bd_power'), '(CFixedPoint)0' ) )]"
 				}
 				blockoverride "bar_value" {
-					text = "[ScriptContainer.GetVariableValue('te_pa_r_bd_power')|+0]"
+					text = "[ScriptContainer.GetVariableValue('te_pa_r_bd_power')|+=0]"
 				}
 			}
 			te_pa_page_signed_row = {
@@ -2928,7 +2928,7 @@ types te_pa_widget_types
 					value = "[FixedPointToFloat( Max_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_bd_funds'), '(CFixedPoint)0' ) )]"
 				}
 				blockoverride "bar_value" {
-					text = "[ScriptContainer.GetVariableValue('te_pa_r_bd_funds')|+0]"
+					text = "[ScriptContainer.GetVariableValue('te_pa_r_bd_funds')|+=0]"
 				}
 			}
 			te_pa_page_signed_row = {
@@ -2943,7 +2943,7 @@ types te_pa_widget_types
 					value = "[FixedPointToFloat( Max_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_bd_attach'), '(CFixedPoint)0' ) )]"
 				}
 				blockoverride "bar_value" {
-					text = "[ScriptContainer.GetVariableValue('te_pa_r_bd_attach')|+0]"
+					text = "[ScriptContainer.GetVariableValue('te_pa_r_bd_attach')|+=0]"
 				}
 			}
 			te_pa_page_signed_row = {
@@ -2958,7 +2958,7 @@ types te_pa_widget_types
 					value = "[FixedPointToFloat( Max_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_bd_cn'), '(CFixedPoint)0' ) )]"
 				}
 				blockoverride "bar_value" {
-					text = "[ScriptContainer.GetVariableValue('te_pa_r_bd_cn')|+0]"
+					text = "[ScriptContainer.GetVariableValue('te_pa_r_bd_cn')|+=0]"
 				}
 			}
 			te_pa_page_signed_row = {
@@ -2973,7 +2973,7 @@ types te_pa_widget_types
 					value = "[FixedPointToFloat( Max_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_bd_reach'), '(CFixedPoint)0' ) )]"
 				}
 				blockoverride "bar_value" {
-					text = "[ScriptContainer.GetVariableValue('te_pa_r_bd_reach')|+0]"
+					text = "[ScriptContainer.GetVariableValue('te_pa_r_bd_reach')|+=0]"
 				}
 			}
 		}

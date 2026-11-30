@@ -558,7 +558,8 @@ class StateActionsTest(unittest.TestCase):
         self.assertEqual(float(rungs[0]), float(parse("common/script_values/te_pa_actions_values.txt")
                                                    ["te_pa_sa_backers_max"][1]))
         self.assertEqual(len(re.findall(r"te_pa_sa_backers_\$SIZE\$ >= ", ladder)), len(rungs))
-        self.assertLess(ladder.index("remove_modifier = te_pa_sa_backers"), ladder.index("add_modifier"))
+        self.assertLess(ladder.index("remove_modifier_if_exists_effect = { MODIFIER = te_pa_sa_backers }"),
+                        ladder.index("add_modifier"))
         # No timed te_pa_ modifier anywhere reads a saved scope through its multiplier.
         for path in sorted((ROOT / "common/scripted_effects").glob("te_pa_*.txt")):
             body = path.read_text(encoding="utf-8-sig")
@@ -567,6 +568,54 @@ class StateActionsTest(unittest.TestCase):
                     mult = re.search(r"multiplier = (\S+)", m.group(1))
                     with self.subTest(file=path.name, modifier=m.group(1).strip()[:60]):
                         self.assertTrue(mult is None or re.fullmatch(r"[\d.]+|te_pa_pr_forbid_backers", mult.group(1)))
+
+    def test_a_timed_modifier_is_never_removed_bare(self):
+        # The owner's game, 2026-11-29: Grant a Charter's hover walked `remove_modifier = te_pa_charter_resented` on a
+        # group that held none and logged an error each frame it was up (743 lines). Every removal of a modifier the
+        # system adds with a term goes behind its test (remove_modifier_if_exists_effect), a hidden one too: a
+        # hidden_effect hides the line and still runs.
+        def code(text):
+            out = []
+            for line in text.splitlines():
+                quoted = False
+                for i, ch in enumerate(line):
+                    if ch == '"':
+                        quoted = not quoted
+                    elif ch == "#" and not quoted:
+                        line = line[:i]
+                        break
+                out.append(line)
+            return "\n".join(out)
+
+        def braced(text, start):
+            depth = 0
+            for i in range(start, len(text)):
+                depth += {"{": 1, "}": -1}.get(text[i], 0)
+                if depth == 0:
+                    return text[start:i + 1]
+            return text[start:]
+
+        paths = [path for folder in ("common/scripted_effects", "common/scripted_guis", "common/on_actions",
+                                     "common/journal_entries", "events")
+                 for path in sorted((ROOT / folder).glob("te_pa*.txt"))]
+        bodies = {str(path.relative_to(ROOT)): code(path.read_text(encoding="utf-8-sig")) for path in paths}
+        self.assertGreater(len(bodies), 15)
+        timed = set()
+        for body in bodies.values():
+            for m in re.finditer(r"\badd_modifier = \{", body):
+                added = braced(body, m.end() - 1)
+                if re.search(r"\b(days|weeks|months|years) = |\bis_decaying\b", added):
+                    timed.add(re.search(r"\bname = (\S+)", added).group(1))
+        self.assertEqual(timed, {"te_pa_charter_resented", "te_pa_sa_backers", "te_pa_troops_unions",
+                                 "te_pa_troops_industrialists", "te_pa_bloodshed_blame"})
+        guarded = 0
+        for name, body in bodies.items():
+            for m in re.finditer(r"\bremove_modifier = (\S+)", body):
+                with self.subTest(file=name, modifier=m.group(1)):
+                    self.assertNotIn(m.group(1), timed)
+            guarded += len(re.findall(r"remove_modifier_if_exists_effect = \{ MODIFIER = (?:%s) \}" % "|".join(timed),
+                                      body))
+        self.assertGreaterEqual(guarded, 10)
 
     def test_actions_on_a_holding_need_one_the_state_knows_of(self):
         triggers = te_pa("common/scripted_triggers")

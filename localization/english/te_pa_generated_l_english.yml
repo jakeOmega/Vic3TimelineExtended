@@ -52,8 +52,6 @@
  building_bacardi_santiago_distillery_throughput_add_desc:0 "A bonus or penalty to both input and output of $building_bacardi_santiago_distillery$ buildings"
  building_bae_samlesbury_aerodrome_throughput_add:0 "$building_bae_samlesbury_aerodrome$ [concept_throughput]"
  building_bae_samlesbury_aerodrome_throughput_add_desc:0 "A bonus or penalty to both input and output of $building_bae_samlesbury_aerodrome$ buildings"
- building_banana_plantation_throughput_add:0 "$building_banana_plantation$ [concept_throughput]"
- building_banana_plantation_throughput_add_desc:0 "A bonus or penalty to both input and output of $building_banana_plantation$ buildings"
  building_basf_ludwigshafen_plant_throughput_add:0 "$building_basf_ludwigshafen_plant$ [concept_throughput]"
  building_basf_ludwigshafen_plant_throughput_add_desc:0 "A bonus or penalty to both input and output of $building_basf_ludwigshafen_plant$ buildings"
  building_basileiades_piraeus_works_throughput_add:0 "$building_basileiades_piraeus_works$ [concept_throughput]"

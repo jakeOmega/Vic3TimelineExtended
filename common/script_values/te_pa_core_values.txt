@@ -104,10 +104,12 @@ te_pa_sn_climate_max = 10
 # ownership buildings left out), full at a quarter of the state: 0 to +10.
 te_pa_sn_employ_full = 0.25
 te_pa_sn_employ_max = 10
-# Wages: the wage share at its works (te_pa_wage_share, measured at its turn, te_pa_wage_read): 0 at a share of half,
-# +5 at three quarters or more, -5 at a quarter or less, linear between. With no reading it is 0.
-te_pa_sn_wage_mid = 0.5
-te_pa_sn_wage_span = 0.25
+# Wages: the wage share at its works (te_pa_wage_share, measured at its turn, te_pa_wage_read): 0 at a share of 45%,
+# +5 at 85% or more, -5 at 5% or less, linear between. With no reading it is 0. Sized against the 183 firms with a
+# reading in a 1936 save (2026-11-29): the median share 0.44, the quartiles 0.30 and 0.61, a tenth above 0.80. The
+# first figures (0 at a half, the ends a quarter either way) left 55 of them at an end, 30 at -5.
+te_pa_sn_wage_mid = 0.45
+te_pa_sn_wage_span = 0.4
 te_pa_sn_wage_max = 5
 # Price of its good: its main output's price over base (te_pa_gen_out_price_now): -10 at 40% or more above base, +5 at
 # 20% or more below, linear between, 0 at base. A local good counts at its seat's price (people pay for dear
@@ -280,8 +282,10 @@ te_pa_share_value = {
 # +0.05. The owner's aim, 2026-11-29: "I'm also thinking we may want an offset (50 requires more than par). My
 # thinking is that full should be rare - it implies a lot of market power." The designer's -0.3 to 0 read 26 of the 160
 # firms of the owner's 1926 game full. The largest value read in the owner's 1882 game was +0.19 (Russia's grain), the
-# smallest -0.58 (Byzantium's iron). Provisional first guesses, the coordinator's of 2026-11-29, to be sized against a
-# save once the raw reading is stored (te_pa_export_adv, which pa_save_scan.py reports).
+# smallest -0.58 (Byzantium's iron). The ends are the coordinator's of 2026-11-29, read against a game the same day:
+# a year on from the owner's 1936 save, the 170 firms with a reading (te_pa_export_adv) ran from -1.00 to +0.88,
+# median -0.50, ninth decile +0.08, and at these ends 9 read full, 19 a half or more and 134 nothing. An upper end of
+# +0.30 would leave 5 full. Provisional still: one game and one year, so a first guess until a long run says otherwise.
 te_pa_reach_adv_lo = -0.10
 te_pa_reach_adv_hi = 0.20
 # A first guess (§ 6.2): a level of import tariff on its good is a third of the protection part (low a third, high two
@@ -728,8 +732,8 @@ te_pa_sn_seat_levels = {
 		}
 	}
 }
-# Wages: the share its turn measured (te_pa_wage_share) less a half, over a quarter, held to 1 either way, x 5; 0 with
-# no reading (no staffed building of its types at its seat, or no value added there).
+# Wages: the share its turn measured (te_pa_wage_share) less te_pa_sn_wage_mid (45%), over te_pa_sn_wage_span (40%),
+# held to 1 either way, x 5; 0 with no reading (no staffed building of its types at its seat, or no value added there).
 te_pa_sn_wage_value = {
 	value = 0
 	if = {

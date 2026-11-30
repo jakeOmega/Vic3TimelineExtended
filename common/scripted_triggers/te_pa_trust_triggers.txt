@@ -25,19 +25,20 @@ te_pa_cartel_utility = {
 # any other (Antitrust Enforcement, Regulated Utilities in its own sectors, Dirigiste Policy for a firm not Favored)
 # a cartel is illegal and forms in secret.
 # Holding H (cartel, reg, press, found, town, lab) is one the state doesn't know (second pass; § 4.6): a cartel or a
-# captured regulator not known (te_pa_<H>_known unset or 0). Only those two can be secret (te_pa_st_can_hide_<H>).
+# captured regulator not known (te_pa_<H>_known unset or 0). Only those two can be secret, and only their triggers read
+# the mark: one shared read of te_pa_$H$_known had the game note at every launch that te_pa_press_known,
+# te_pa_found_known, te_pa_town_known and te_pa_lab_known are "used but never set" (log triage, 2026-11-29).
 # Its upkeep and points are then secret spends (te_pa_spend_funds' USE secret; the regulator's Connections tally
 # secret), so the row's tallies give nothing away.
 te_pa_st_hidden = {
-	te_pa_st_can_hide_$H$ = yes
-	NOT = { var:te_pa_$H$_known ?= 1 }
+	te_pa_st_hidden_$H$ = yes
 }
-te_pa_st_can_hide_cartel = { always = yes }
-te_pa_st_can_hide_reg = { always = yes }
-te_pa_st_can_hide_press = { always = no }
-te_pa_st_can_hide_found = { always = no }
-te_pa_st_can_hide_town = { always = no }
-te_pa_st_can_hide_lab = { always = no }
+te_pa_st_hidden_cartel = { NOT = { var:te_pa_cartel_known ?= 1 } }
+te_pa_st_hidden_reg = { NOT = { var:te_pa_reg_known ?= 1 } }
+te_pa_st_hidden_press = { always = no }
+te_pa_st_hidden_found = { always = no }
+te_pa_st_hidden_town = { always = no }
+te_pa_st_hidden_lab = { always = no }
 
 te_pa_cartel_lawful = {
 	te_pa_cartel_banned = no

@@ -164,7 +164,7 @@ class StandingAnchorTest(unittest.TestCase):
             "te_pa_stand_town_mild": 5,
             "te_pa_sn_climate_per": 20, "te_pa_sn_climate_max": 10,
             "te_pa_sn_employ_full": 0.25, "te_pa_sn_employ_max": 10,
-            "te_pa_sn_wage_mid": 0.5, "te_pa_sn_wage_span": 0.25, "te_pa_sn_wage_max": 5,
+            "te_pa_sn_wage_mid": 0.45, "te_pa_sn_wage_span": 0.4, "te_pa_sn_wage_max": 5,
             "te_pa_sn_price_dear": 0.4, "te_pa_sn_price_dear_pts": 10,
             "te_pa_sn_price_cheap": 0.2, "te_pa_sn_price_cheap_pts": 5,
         }
@@ -290,7 +290,8 @@ class StandingAnchorTest(unittest.TestCase):
         self.assertLess(turn.index("te_pa_read_seat = yes"), turn.index("te_pa_wage_read = yes"))
         # The self-check: both lines, its degenerate inputs left out, its row.
         debug = block("common/scripted_effects/te_pa_debug_effects.txt", "te_pa_debug_wage_share")
-        for needed in ("TE_SELF_CHECK OK wage_share", "TE_SELF_CHECK BROKEN wage_share", "occupancy >= 0.5",
+        for needed in ("TE_SELF_CHECK OK wage_share", "TE_SELF_CHECK BROKEN wage_share", "level >= 5", "occupancy >= 0.8",
+                       "has_global_variable = te_pa_sc_wage2_done",
                        "weekly_profit > 0", "earnings > 0", "is_subsidized = no",
                        "global_var:te_pa_sc_wg_share > 0", "global_var:te_pa_sc_wg_share < 1"):
             self.assertIn(needed, debug)
@@ -504,12 +505,14 @@ class RowSecrecyTest(unittest.TestCase):
                 self.assertRegex(effects[name], r"limit = \{ scope:te_pa_cn_state = \{ te_pa_cn_is_quiet = \{ N = \$N\$ \} "
                                                 r"\} \}\n\t+te_pa_spend_funds = \{ AMOUNT = \S+ USE = secret \}")
         hidden = block(self.TRIGGERS, "te_pa_st_hidden")
-        self.assertIn("te_pa_st_can_hide_$H$ = yes", hidden)
-        self.assertIn("NOT = { var:te_pa_$H$_known ?= 1 }", hidden)
-        self.assertIn("always = yes", block(self.TRIGGERS, "te_pa_st_can_hide_cartel"))
-        self.assertIn("always = yes", block(self.TRIGGERS, "te_pa_st_can_hide_reg"))
+        self.assertIn("te_pa_st_hidden_$H$ = yes", hidden)
+        # The mark is read by name in the two triggers that can be secret: a shared read of te_pa_$H$_known made
+        # the game note four marks nothing sets as "used but never set" at every launch (log triage, 2026-11-29).
+        self.assertNotIn("_known", hidden)
+        for h in ("cartel", "reg"):
+            self.assertIn(f"NOT = {{ var:te_pa_{h}_known ?= 1 }}", block(self.TRIGGERS, f"te_pa_st_hidden_{h}"))
         for h in ("press", "found", "town", "lab"):
-            self.assertIn("always = no", block(self.TRIGGERS, f"te_pa_st_can_hide_{h}"))
+            self.assertIn("always = no", block(self.TRIGGERS, f"te_pa_st_hidden_{h}"))
         # A secret cartel's rents show as retained earnings on the row; the firm's own figure stays true.
         values = all_values()
         self.assertIn("FROM = te_pa_inc_rent_shown TO = te_pa_r_inc_rent }", sync)

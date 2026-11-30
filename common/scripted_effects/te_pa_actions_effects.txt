@@ -78,7 +78,7 @@ te_pa_sa_cost = {
 # Read a Saved Scope"); a literal stays what it was. Under half a point nothing is added (te_pa_sa_cost says so): a
 # modifier of half a point printed as "-0 Interest Group Approval" (the owner's screenshot, 2026-11-29).
 te_pa_sa_backers_apply = {
-	hidden_effect = { remove_modifier = te_pa_sa_backers }
+	hidden_effect = { remove_modifier_if_exists_effect = { MODIFIER = te_pa_sa_backers } }
 	if = {
 		limit = { te_pa_sa_backers_$SIZE$ >= 3.5 }
 		add_modifier = { name = te_pa_sa_backers days = normal_modifier_time multiplier = 4 is_decaying = yes }

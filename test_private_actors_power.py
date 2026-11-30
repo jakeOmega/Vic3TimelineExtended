@@ -351,7 +351,8 @@ class PowerTest(unittest.TestCase):
     def test_trade_advantage_reads_full_only_rarely(self):
         """The owner, 2026-11-29: "I'm also thinking we may want an offset (50 requires more than par). My thinking is
         that full should be rare - it implies a lot of market power." The coordinator's provisional ends: nothing at
-        -0.10, a third at par, half at +0.05, full at +0.20; sized later against a save from the raw reading."""
+        -0.10, a third at par, half at +0.05, full at +0.20. Read against a game on 2026-11-29 (a year on from the
+        owner's 1936 save, 170 firms with a raw reading): 9 full, 19 a half or more; the comment keeps the figures."""
         lo, hi = float(self.values["te_pa_reach_adv_lo"][1]), float(self.values["te_pa_reach_adv_hi"][1])
         self.assertLess(lo, 0)
         self.assertGreater(hi, 0, "par must read less than full")

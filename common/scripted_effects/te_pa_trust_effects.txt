@@ -1150,11 +1150,12 @@ te_pa_charter_grant = {
 
 # Company scope. The price of a charter: small proprietors resent a chartered monopoly (the Petty Bourgeoisie's
 # approval, -2 for five years, the latest charter's replacing an earlier one's). The goods' price is the cartel's,
-# which goes on.
+# which goes on. The old copy goes behind its test: a bare remove_modifier logs an error where there is none, and the
+# hover of Grant a Charter walks this each frame it is up (743 lines in one afternoon's play, 2026-11-29).
 te_pa_charter_cost = {
 	owner = {
 		ig:ig_petty_bourgeoisie ?= {
-			remove_modifier = te_pa_charter_resented
+			remove_modifier_if_exists_effect = { MODIFIER = te_pa_charter_resented }
 			add_modifier = { name = te_pa_charter_resented days = normal_modifier_time is_decaying = yes }
 		}
 	}

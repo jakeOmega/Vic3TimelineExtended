@@ -291,7 +291,7 @@ te_pa_pr_forbid_do = {
 	te_pa_pr_target_load = yes
 	executive ?= {
 		interest_group ?= {
-			remove_modifier = te_pa_sa_backers
+			remove_modifier_if_exists_effect = { MODIFIER = te_pa_sa_backers }
 			add_modifier = {
 				name = te_pa_sa_backers
 				days = normal_modifier_time
