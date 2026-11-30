@@ -930,7 +930,7 @@ unanswered waits five years before asking for the same thing again.
 | A suit against a cartel | A firm seeking Cheaper Inputs with 30 Connections, whose input a cartel your antitrust law forbids makes | Your government sues the cartel's firm at once, at no cost in approval |
 | A law or a tariff | A firm whose goal scores 70 or more, with 40 Connections; a law only once it would probably pass (see [Petitions for a law or a tariff](#petitions-for-a-law-or-a-tariff)) | A pledge: the tariff set at once and kept five years, or the law begun within two years |
 | Relief | A failing firm with 5% of your building levels, or Favored (see [Relief for a failing firm](#relief-for-a-failing-firm)) | A tariff kept five years, or a relief line from the treasury |
-| Investment rights | A firm seeking Cheaper Inputs or Dominance whose best site abroad has no legal basis (see [Concessions abroad](#concessions-abroad)) | A pledge to hold a legal basis in that host within three years: kept, the firm's Connections rise 10 and it opens its concession at once if it has the Funds; broken, it counts as a refusal; it lapses if the state changes hands. An AI government takes it up only where it can sign Investment Rights with the host itself, which it then does: never with a player's country |
+| Investment rights | A firm seeking Cheaper Inputs or Dominance whose best site abroad has no legal basis (see [Concessions abroad](#concessions-abroad)) | A pledge to hold a legal basis in that host within three years: kept, the firm's Connections rise 10 and it opens its concession at once if it has the Funds; broken, it counts as a refusal; it lapses if the state changes hands. An AI government takes it up only where it can sign Investment Rights with the host itself, or with the overlord that grants a puppet's rights, which it then does: never with a player's country |
 | Protection abroad | A firm seeking Security of Its Assets Abroad whose concession reaches Trouble 60 or faces expulsion (see [Pulled abroad](#pulled-abroad)) | Your Involvement in the region rises, and you guarantee the concession for ten years, or on a frontier stake a claim to the land and take colonization rights over its people |
 
 Your actions against a firm are buttons on its page, each on the card of the
@@ -983,7 +983,7 @@ and each term before you sue.
 AI governments answer petitions by the firm's posture, moved by the price of
 the cartel's good, their governing groups' stance on antitrust, the Standing
 of a firm they would sue and, for investment rights, their rank against the
-host, a power bloc they share and their relations with it; the ledger line of
+country that grants them, a power bloc they share and their relations with it; the ledger line of
 each answer gives the reason in parentheses. They also sue, levy, audit or inquire into a firm at
 Market Power 40 or more while its good sells well above its base price, never a
 Favored one. They press their suits as hard as their free authority allows,
@@ -1266,7 +1266,8 @@ among a decentralized nation's people. It needs a legal basis your country
 holds in the host:
 
 - the host is your subject;
-- the host has granted you Investment Rights;
+- the host, or the overlord of a host that is its subject, has granted you
+  Investment Rights;
 - your power bloc has Foreign Investment at tier III or higher, and the host is
   a member of lower rank than you;
 - the host has granted you a Corporate Concessions article naming the firm;
@@ -1318,7 +1319,14 @@ a basis stands again. Its firm may still open a concession elsewhere, and it
 asks first to restore the one it holds: a firm whose concession has lost its
 basis, or whose best site has none, may petition you for investment rights in
 that host (see [Petitions and the state's actions](#petitions-and-the-states-actions)),
-and the host sees it coming on an "A Move Abroad" alert.
+and the host sees it coming on an "A Move Abroad" alert. A subject that cannot
+sign treaties itself, such as a puppet, has its rights granted by its overlord,
+whose grant covers it, so the petition asks the overlord. A firm asks first
+where the rights are within reach: a country below your rank, sheltered by no
+other power bloc or great power, whose capital's region holds your interest.
+It asks a great power or a sheltered major power only when its goal scores 80
+or more, or to restore a concession it holds. The petition box gives the reach
+in a word and, on hover, who grants and the ways to meet the petition.
 
 Two concessions of different countries in one state or state region are rivals.
 The stronger, by what it has spent there, its standing with the host and its
