@@ -352,6 +352,18 @@ entry, in no country's journal.
   private: no `nd_is_armed`, no arsenal (in multiplayer another player can see the viewer's map), and an unarmed
   viewer's map looks like an armed one's. The walk is the deterrent's weekly one, once, for one country. Unverified
   (play-test check 36): the live adjacency in a paint, the stripes on small coasts and the four colors' look.
+  **State by state, with the reason on hover (2026-11-30, the owner's ask).** The deterrent's reach became a list of
+  states (`nd_reach_states`; nuclear.md § Range), so the map's is too: `te_jmap_reach_bombers` reads
+  `te_jmap_rch_states` and the viewer's adjacency to the state itself (`nd_base_adjacent_to_state`), and a neighbor's
+  far colonies are no longer orange. After each build `te_jmap_store_reach_why` stores on each listed state why it is
+  there (`te_jmap_rch_why` 1 to 6: next to the viewer, in its strategic region, next to a direct subject, in a
+  subject's region, next to a host of its weapons, in a host's region; `te_jmap_rch_via`, the subject or host), the
+  region walks done there, monthly, so no paint makes them; the last build's reasons come off first
+  (`te_jmap_reach_why_clear`). The hover reads them through `te_jmap_reach_why`, only on a state of this viewer's list,
+  so a reason another player's build left is never read; a state a war brought next to the viewer since the build says
+  so live (`te_jmap_reach_next_to_viewer`). The hovers name the state's strategic region
+  (`GetStateRegion.GetStrategicRegion.GetNameNoFormatting`) and the subject or host (`Var('te_jmap_rch_via')`, the one
+  variable a reach hover reads: the map's own, and public).
 - **Picks are scripted GUIs on a page widget, not scripted buttons.** The engine locks a scripted button for a country
   not involved in its entry ("Countries that are not involved in the Journal Entry may not take this action"), and
   nobody is involved in the Map Room. So `te_jmap_pick_<map>_sgui`

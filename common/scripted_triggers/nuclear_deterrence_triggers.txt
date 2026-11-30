@@ -852,24 +852,27 @@ nd_icbm_force_declared_reads = {
 }
 
 # REACH (rework spec §7; nd_reach_refresh). State scope: can $COUNTRY$ strike
-# this state? ICBMs reach every state; bombers the countries in its nd_reach;
+# this state? ICBMs reach every state; bombers the states in its
+# nd_reach_states (per state since 2026-11-30: a country next to us, or with a
+# state in one of our regions, is no longer in reach to its farthest colony);
 # missile submarines every coastal state (nd_fields_missile_submarines, which
-# needs a coast of our own). Our own strategic adjacency is also read live
-# (final review): the list is weekly, and a war begun mid-week brings its
-# war-goal adjacency at once.
+# needs a coast of our own). Our own strategic adjacency to the state is also
+# read live (final review): the list is weekly, and a war begun mid-week
+# brings its war-goal adjacency at once. Never our own states.
 nd_state_in_reach_of = {
 	OR = {
 		$COUNTRY$ = { nd_fields_icbms = yes }
 		AND = {
 			exists = owner
-			owner = { save_temporary_scope_as = nd_reach_owner }
+			NOT = { owner = $COUNTRY$ }
+			save_temporary_scope_as = nd_reach_state
 			$COUNTRY$ = {
 				OR = {
-					has_strategic_adjacency = scope:nd_reach_owner
 					AND = {
-						has_variable_list = nd_reach
-						is_target_in_variable_list = { name = nd_reach target = scope:nd_reach_owner }
+						has_variable_list = nd_reach_states
+						is_target_in_variable_list = { name = nd_reach_states target = scope:nd_reach_state }
 					}
+					nd_base_adjacent_to_state = { STATE = scope:nd_reach_state }
 				}
 			}
 		}
@@ -881,20 +884,98 @@ nd_state_in_reach_of = {
 }
 
 # Country scope (the attacker): can we strike any state of $TARGET$? The same
-# three branches as nd_state_in_reach_of over its states, without walking them
-# all: the list holds countries, and only the coast is per state.
+# three branches as nd_state_in_reach_of, without walking every state for the
+# list: nd_reach holds the owners of the states in nd_reach_states, so a
+# country is in it when one of its states is. The live read walks the states
+# of a country strategically adjacent to us (as the build does), so a war
+# begun mid-week counts here exactly where a state picker finds a target.
 nd_reaches_country = {
 	OR = {
 		nd_fields_icbms = yes
-		has_strategic_adjacency = $TARGET$
 		AND = {
 			has_variable_list = nd_reach
 			is_target_in_variable_list = { name = nd_reach target = $TARGET$ }
 		}
 		AND = {
+			has_strategic_adjacency = $TARGET$
+			OR = {
+				NOT = { nd_state_adjacency_reads = yes }
+				AND = {
+					save_temporary_scope_as = nd_rc_self
+					$TARGET$ = {
+						any_scope_state = {
+							save_temporary_scope_as = nd_rc_state
+							scope:nd_rc_self = { has_strategic_adjacency = scope:nd_rc_state }
+						}
+					}
+				}
+			}
+		}
+		AND = {
 			nd_fields_missile_submarines = yes
 			$TARGET$ = { any_scope_state = { is_coastal = yes } }
 		}
+	}
+}
+
+# Country scope (a base of our bombers: us, a direct subject of ours or a host
+# of our weapons): is the state $STATE$ strategically adjacent to it? The
+# state form of has_strategic_adjacency, which vanilla's
+# ai_state_ambition_overlord_gift reads: a border, a coast across the sea,
+# military access or a war goal, per state. Unprobed: the self-check
+# nd_reach_state_adjacency (nd_reach_build) measures it once a game. If it
+# reads BROKEN, nd_state_adjacency_reads goes to always = no and this asks
+# about the state's owner instead, the whole country, as before 2026-11-30
+# (the regions stay per state).
+nd_base_adjacent_to_state = {
+	OR = {
+		AND = {
+			nd_state_adjacency_reads = yes
+			has_strategic_adjacency = $STATE$
+		}
+		AND = {
+			NOT = { nd_state_adjacency_reads = yes }
+			$STATE$ = {
+				exists = owner
+				owner = { save_temporary_scope_as = nd_bas_owner }
+			}
+			has_strategic_adjacency = scope:nd_bas_owner
+		}
+	}
+}
+
+# Any scope: does has_strategic_adjacency read a single state (self-check
+# nd_reach_state_adjacency)? If the line reads BROKEN, change this to
+# always = no: bomber reach by adjacency then takes the neighbor's whole
+# country again (nd_base_adjacent_to_state, nd_reaches_country).
+nd_state_adjacency_reads = {
+	always = yes
+}
+
+# Country scope (a candidate), scope:nd_reach_self the attacker: the test pair
+# of nd_reach_state_adjacency_self_check. A land neighbor at peace with us and
+# no subject or overlord of ours, with eight states or more, one on our land
+# border and one off it, so "some but not all adjacent" is the expected read.
+# The cheap tests first: any_country runs this at every build until the check
+# is done.
+nd_reach_state_adj_check_pair = {
+	NOT = { THIS = scope:nd_reach_self }
+	save_temporary_scope_as = nd_rsa_cand
+	scope:nd_reach_self = {
+		has_strategic_land_adjacency = scope:nd_rsa_cand
+		NOT = { has_war_with = scope:nd_rsa_cand }
+		NOT = { has_subject_relation_with = scope:nd_rsa_cand }
+	}
+	any_scope_state = {
+		count >= 8
+	}
+	any_scope_state = {
+		save_temporary_scope_as = nd_rsa_cand_state
+		scope:nd_reach_self = { is_land_adjacent_to_state = scope:nd_rsa_cand_state }
+	}
+	any_scope_state = {
+		save_temporary_scope_as = nd_rsa_cand_state
+		scope:nd_reach_self = { NOT = { is_land_adjacent_to_state = scope:nd_rsa_cand_state } }
 	}
 }
 

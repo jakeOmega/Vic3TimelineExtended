@@ -308,19 +308,25 @@ section](#salvos-and-the-strike-section)), with its parts on hover.
 
 ### Range and Nuclear Basing
 
-Until you field ICBMs, your weapons go only as far as your bombers fly. That is every country next to you by land or sea, next
-to one of your direct subjects or next to a country that hosts your weapons, and
-every country with a state in a strategic region where you, a subject or a host
-holds one. Missile submarines at sea add every coastal state while you hold a
+Until you field ICBMs, your weapons go only as far as your bombers fly, and
+reach is counted state by state. Your bombers reach every state next to you by
+land or sea, next to one of your direct subjects or next to a country that
+hosts your weapons, and every state in a strategic region where you, a subject
+or a host holds one. A large neighbor can be only partly in reach: its far
+provinces and its colonies are out of reach unless one of these rules covers
+them.
+Missile submarines at sea add every coastal state while you hold a
 coast of your own; without one they stay fielded and return to service when you
 regain a coast. A war goal
-between you and a country puts it in reach, so range matters most in peacetime
-crises and against your enemies' distant allies. No strike, salvo or answer can
+between you and a country counts as being next to it, so a war can bring its
+states into reach; range matters most in peacetime crises and against your
+enemies' distant allies. No strike, salvo or answer can
 hit a state out of reach, a Leadership salvo needs the capital in reach, and a
-threat against a country you can't reach is a bluff. The Forces section's Reach
-row counts the countries in reach and lists them on hover; with ICBMs fielded
-it reads Every country. The Map Room's [Nuclear Reach](01-introduction.md)
-map shows the same reach state by state, each leg in its own color.
+threat against a country with no state in reach is a bluff. The Forces
+section's Reach row counts the countries with a state in reach and lists them
+on hover; with ICBMs fielded it reads Every country. The Map Room's
+[Nuclear Reach](01-introduction.md) map shows the same reach state by state,
+each leg in its own color, and a state's hover says why your bombers reach it.
 
 In a game saved before the delivery projects, every country that had
 researched Intercontinental Ballistic Missiles keeps its missiles as fielded,

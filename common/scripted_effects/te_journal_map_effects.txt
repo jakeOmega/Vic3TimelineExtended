@@ -372,8 +372,10 @@ te_jmap_note_viewer = {
 
 # The Nuclear Reach map's figures (90; te_journal_map_triggers.txt): what the viewer's nuclear weapons reach, by the
 # leg that carries them. The bombers' reach is the nuclear deterrent's own rule, built by its own helpers
-# (nd_reach_reset, nd_reach_build: nuclear_deterrence_effects.txt) into a list of the map's, te_jmap_rch, with
-# counters of its own (te_jmap_rch_count ...), so the panel's nd_reach_count is untouched. The deterrent's nd_reach
+# (nd_reach_reset, nd_reach_build: nuclear_deterrence_effects.txt) into lists of the map's, te_jmap_rch_states (the
+# states, which the paint reads) and te_jmap_rch (their owners), with counters of its own (te_jmap_rch_count ...), so
+# the panel's nd_reach_count is untouched. Each state in it carries the reason it is there, for the hover
+# (te_jmap_store_reach_why), taken off before the next build. The deterrent's nd_reach
 # exists only for an armed country without ICBMs; the map's list is built for any viewer, so it still shows the
 # bombers' reach beside the missiles' and where they would fly before the first warhead, and changes nothing a strike
 # can hit. The other two legs are flags, whether the viewer fields them (the delivery triggers, which the world can
@@ -382,31 +384,173 @@ te_jmap_note_viewer = {
 # nobody else; up to a month old, though the paint reads the viewer's strategic adjacency live, as a strike does, so a
 # war's reach shows at once.
 te_jmap_store_reach = {
-	nd_reach_reset = { LIST = te_jmap_rch }
-	nd_reach_build = { LIST = te_jmap_rch }
+	# The click-only marker: an option's or a pick's tooltip walks this while 90 is the pick, writing nothing, and
+	# the walk can't resolve the scopes the build and the reasons save inside their iterators, so it stops here
+	# (scripting_best_practices.md § "An Option's Tooltip Walks Its Effects").
+	set_variable = te_jmap_rch_running
 	if = {
-		limit = { nd_fields_missile_submarines = yes }
-		set_variable = te_jmap_rch_subs
+		limit = { has_variable = te_jmap_rch_running }
+		remove_variable = te_jmap_rch_running
+		save_scope_as = te_jmap_rch_viewer
+		if = {
+			limit = { has_variable_list = te_jmap_rch_states }
+			every_in_list = {
+				variable = te_jmap_rch_states
+				te_jmap_reach_why_clear = yes
+			}
+		}
+		nd_reach_reset = { LIST = te_jmap_rch }
+		nd_reach_build = { LIST = te_jmap_rch }
+		te_jmap_store_reach_why = yes
+		if = {
+			limit = { nd_fields_missile_submarines = yes }
+			set_variable = te_jmap_rch_subs
+		}
+		else_if = {
+			limit = { has_variable = te_jmap_rch_subs }
+			remove_variable = te_jmap_rch_subs
+		}
+		if = {
+			limit = { nd_fields_icbms = yes }
+			set_variable = te_jmap_rch_icbms
+		}
+		else_if = {
+			limit = { has_variable = te_jmap_rch_icbms }
+			remove_variable = te_jmap_rch_icbms
+		}
+		if = {
+			limit = { any_scope_state = { is_coastal = yes } }
+			set_variable = te_jmap_rch_coast
+		}
+		else_if = {
+			limit = { has_variable = te_jmap_rch_coast }
+			remove_variable = te_jmap_rch_coast
+		}
 	}
-	else_if = {
-		limit = { has_variable = te_jmap_rch_subs }
-		remove_variable = te_jmap_rch_subs
+}
+
+# State scope: the hover's reason off a state of the last build.
+te_jmap_reach_why_clear = {
+	if = {
+		limit = { has_variable = te_jmap_rch_why }
+		remove_variable = te_jmap_rch_why
 	}
 	if = {
-		limit = { nd_fields_icbms = yes }
-		set_variable = te_jmap_rch_icbms
+		limit = { has_variable = te_jmap_rch_via }
+		remove_variable = te_jmap_rch_via
 	}
-	else_if = {
-		limit = { has_variable = te_jmap_rch_icbms }
-		remove_variable = te_jmap_rch_icbms
-	}
+}
+
+# Viewer scope, scope:te_jmap_rch_viewer, after the build: the reason each state in the bombers' reach is there, for the
+# hover (te_jmap_reach_why, te_journal_map_triggers.txt), in the build's order: the viewer before a direct subject
+# before a host, a neighbor before a region-mate. te_jmap_rch_why on the state: 1 next to the viewer, 2 in a strategic
+# region where it holds a state, 3 next to a subject, 4 in a subject's region, 5 next to a host of its weapons, 6 in a
+# host's region; te_jmap_rch_via, the subject or host for 3 to 6. Where two subjects or hosts give the same reason, the
+# hover names one of them. The region walks run here, monthly, so no paint makes them.
+te_jmap_store_reach_why = {
 	if = {
-		limit = { any_scope_state = { is_coastal = yes } }
-		set_variable = te_jmap_rch_coast
-	}
-	else_if = {
-		limit = { has_variable = te_jmap_rch_coast }
-		remove_variable = te_jmap_rch_coast
+		limit = { has_variable_list = te_jmap_rch_states }
+		every_in_list = {
+			variable = te_jmap_rch_states
+			save_scope_as = te_jmap_rch_st
+			te_jmap_reach_why_clear = yes
+			if = {
+				limit = {
+					scope:te_jmap_rch_viewer = { nd_base_adjacent_to_state = { STATE = scope:te_jmap_rch_st } }
+				}
+				set_variable = { name = te_jmap_rch_why value = 1 }
+			}
+			else_if = {
+				limit = {
+					region ?= {
+						any_scope_state = {
+							owner ?= { this = scope:te_jmap_rch_viewer }
+						}
+					}
+				}
+				set_variable = { name = te_jmap_rch_why value = 2 }
+			}
+			else_if = {
+				limit = {
+					scope:te_jmap_rch_viewer = {
+						any_direct_subject = { nd_base_adjacent_to_state = { STATE = scope:te_jmap_rch_st } }
+					}
+				}
+				scope:te_jmap_rch_viewer = {
+					every_direct_subject = {
+						limit = { nd_base_adjacent_to_state = { STATE = scope:te_jmap_rch_st } }
+						save_scope_as = te_jmap_rch_base
+					}
+				}
+				set_variable = { name = te_jmap_rch_why value = 3 }
+				set_variable = { name = te_jmap_rch_via value = scope:te_jmap_rch_base }
+			}
+			else_if = {
+				limit = {
+					region ?= {
+						any_scope_state = {
+							owner ?= { is_direct_subject_of = scope:te_jmap_rch_viewer }
+						}
+					}
+				}
+				region = {
+					every_scope_state = {
+						limit = {
+							owner ?= { is_direct_subject_of = scope:te_jmap_rch_viewer }
+						}
+						owner = { save_scope_as = te_jmap_rch_base }
+					}
+				}
+				set_variable = { name = te_jmap_rch_why value = 4 }
+				set_variable = { name = te_jmap_rch_via value = scope:te_jmap_rch_base }
+			}
+			else_if = {
+				limit = {
+					scope:te_jmap_rch_viewer = {
+						any_scope_treaty = {
+							any_scope_article = {
+								has_type = nuclear_basing
+								source_country = scope:te_jmap_rch_viewer
+								target_country = { nd_base_adjacent_to_state = { STATE = scope:te_jmap_rch_st } }
+							}
+						}
+					}
+				}
+				scope:te_jmap_rch_viewer = {
+					every_scope_treaty = {
+						every_scope_article = {
+							limit = {
+								has_type = nuclear_basing
+								source_country = scope:te_jmap_rch_viewer
+								target_country = { nd_base_adjacent_to_state = { STATE = scope:te_jmap_rch_st } }
+							}
+							target_country = { save_scope_as = te_jmap_rch_base }
+						}
+					}
+				}
+				set_variable = { name = te_jmap_rch_why value = 5 }
+				set_variable = { name = te_jmap_rch_via value = scope:te_jmap_rch_base }
+			}
+			else_if = {
+				limit = {
+					region ?= {
+						any_scope_state = {
+							owner ?= { nd_hosts_weapons_of = { GUEST = scope:te_jmap_rch_viewer } }
+						}
+					}
+				}
+				region = {
+					every_scope_state = {
+						limit = {
+							owner ?= { nd_hosts_weapons_of = { GUEST = scope:te_jmap_rch_viewer } }
+						}
+						owner = { save_scope_as = te_jmap_rch_base }
+					}
+				}
+				set_variable = { name = te_jmap_rch_why value = 6 }
+				set_variable = { name = te_jmap_rch_via value = scope:te_jmap_rch_base }
+			}
+		}
 	}
 }
 

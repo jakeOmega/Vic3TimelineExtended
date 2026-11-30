@@ -3580,6 +3580,59 @@ je_te_map_room = {
 			}
 			custom_tooltip_no_bullet = te_jmap_tt_reach_you
 		}
+		# The bombers' reach says why (2026-11-30), from the reason stored with the list (te_jmap_reach_why): next to
+		# the viewer, in one of its strategic regions, or brought in by a direct subject or a host of its weapons, named;
+		# then a state a war brought next to the viewer since the build, read live; the last branch for one with neither.
+		else_if = {
+			limit = {
+				te_jmap_selector = 90
+				te_jmap_reach_why = { WHY = 1 }
+			}
+			custom_tooltip_no_bullet = te_jmap_tt_reach_bombers_next
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 90
+				te_jmap_reach_why = { WHY = 2 }
+			}
+			custom_tooltip_no_bullet = te_jmap_tt_reach_bombers_region
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 90
+				te_jmap_reach_why = { WHY = 3 }
+			}
+			custom_tooltip_no_bullet = te_jmap_tt_reach_bombers_subject_next
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 90
+				te_jmap_reach_why = { WHY = 4 }
+			}
+			custom_tooltip_no_bullet = te_jmap_tt_reach_bombers_subject_region
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 90
+				te_jmap_reach_why = { WHY = 5 }
+			}
+			custom_tooltip_no_bullet = te_jmap_tt_reach_bombers_host_next
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 90
+				te_jmap_reach_why = { WHY = 6 }
+			}
+			custom_tooltip_no_bullet = te_jmap_tt_reach_bombers_host_region
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 90
+				te_jmap_reach_bombers = yes
+				te_jmap_reach_next_to_viewer = yes
+			}
+			custom_tooltip_no_bullet = te_jmap_tt_reach_bombers_next
+		}
 		else_if = {
 			limit = {
 				te_jmap_selector = 90
