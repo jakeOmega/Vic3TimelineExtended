@@ -689,7 +689,8 @@ te_pa_pol_view_clear = {
 # Sides (§ 8.2), country scope
 # ---------------------------------------------------------------------------
 
-# The sides' law has ended: settle them. A covered law is being enacted and no sides are open: open them on it.
+# The sides' law has ended: settle them. A covered law is being enacted and no sides are open: open them on it,
+# with the counts of its firms for and against.
 te_pa_sides_check = {
 	if = {
 		limit = {
@@ -706,6 +707,9 @@ te_pa_sides_check = {
 		set_variable = { name = te_pa_side_law value = te_pa_gen_enacting_law_index }
 		set_variable = { name = te_pa_side_for value = 0 }
 		set_variable = { name = te_pa_side_against value = 0 }
+		# The counts for and against from the day the sides open, not only from the first spend or the quarter's
+		# ranking: the Politics section and the law tooltip (te_pa_tip_sides_shown) read them.
+		te_pa_sides_top = yes
 	}
 }
 

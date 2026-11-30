@@ -1,12 +1,14 @@
 """gui/00_te_law_effects.gui (scripts/generators/gen_law_effects_gui.py):
 vanilla's law tooltips and change-law panel, with a taxation law's effects
-text, which prices its revenue at every tax level, behind a hover."""
+text, which prices its revenue at every tax level, behind a hover, and the
+Private Actors firms block in the player's own law tooltip (FirmsBlockTest)."""
 from __future__ import annotations
 
 from pathlib import Path
 import re
 import sys
 import unittest
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / "scripts" / "generators"))
@@ -40,7 +42,7 @@ def _unmod(lines):
     """The lines with every MOD block taken out, stripped of indentation."""
     out, inside = [], False
     for line in lines:
-        if line.strip().startswith(gen.MOD_OPEN):
+        if line.strip().startswith(gen.MOD_OPENERS):
             inside = True
         elif line.strip() == gen.MOD_CLOSE:
             inside = False
@@ -59,12 +61,15 @@ class GeneratedFileTest(unittest.TestCase):
                          "run python3 scripts/generators/gen_law_effects_gui.py")
 
     def test_only_marked_blocks_differ_from_vanilla(self):
-        mod = _read(gen.OUT).split("\n")
-        for fixture, _, types in gen.SOURCES:
-            vanilla = _read(gen.FIXTURES / fixture).split("\n")
-            for name, *_ in types:
-                with self.subTest(type=name):
-                    self.assertEqual(_unmod(_type(mod, name)), [line.strip() for line in _type(vanilla, name)])
+        """The committed file, and the generator's output with the firms block's switch each way."""
+        outputs = {"committed": _read(gen.OUT).split("\n")}
+        outputs.update({f"FIRMS_ANY_LAW={flag}": _generated(flag) for flag in (True, False)})
+        for label, mod in outputs.items():
+            for fixture, _, types in gen.SOURCES:
+                vanilla = _read(gen.FIXTURES / fixture).split("\n")
+                for name, *_ in types:
+                    with self.subTest(output=label, type=name):
+                        self.assertEqual(_unmod(_type(mod, name)), [line.strip() for line in _type(vanilla, name)])
 
     def test_every_effects_text_is_hidden_for_a_taxation_law(self):
         """Each GetEffectDesc and GetDeltaEffectDesc call sits in a container
@@ -160,6 +165,271 @@ class LocalizationTest(unittest.TestCase):
                 self.assertTrue(loc[label])
 
 
+def _generated(any_law):
+    """The generator's output with FIRMS_ANY_LAW set to any_law, whatever the switch now says, as lines."""
+    with mock.patch.object(gen, "FIRMS_ANY_LAW", any_law):
+        return gen.generated_gui().split("\n")
+
+
+def _children(block, i):
+    """The direct children's lines of the widget opened at block[i] (its own `{` line excluded)."""
+    depth, out = 0, []
+    for line in block[i:]:
+        if depth == 1:
+            out.append(line)
+        depth += line.count("{") - line.count("}")
+        if depth <= 0:
+            break
+    return out
+
+
+def _blocks(lines):
+    """Each `### MOD: Private Actors firms` block's lines, stripped, markers included."""
+    out, current = [], None
+    for line in lines:
+        if line.strip().startswith(gen.FIRMS_OPEN):
+            current = []
+        if current is not None:
+            current.append(line.strip())
+            if line.strip() == gen.MOD_CLOSE:
+                out.append(current)
+                current = None
+    return out
+
+
+def _containers(block):
+    """For each line of a block, the `visible` tests of the containers it sits in, outermost first (the line's own
+    widget's included when the line is that widget's `visible`)."""
+    stack, out = [], []
+    for line in block:
+        if line.startswith('visible = "') and stack:
+            stack[-1] = line
+        out.append([v for v in stack if v])
+        for _ in range(line.count("{") - line.count("}")):
+            stack.append(None)
+        for _ in range(line.count("}") - line.count("{")):
+            stack.pop()
+    return out
+
+
+def _sgui_blocks():
+    text = _read(ROOT / "common" / "scripted_guis" / "te_pa_sguis.txt")
+    return {m.group(1): m.group(2) for m in re.finditer(r"(?ms)^(te_pa_lawtip_\w+_sgui) = \{(.*?)^\}", text)}
+
+
+class FirmsBlockTest(unittest.TestCase):
+    """The Private Actors firms block (the generator's docstring, its second change): in the player's own law
+    tooltip only, after the movements and before the divider; its cheap gates outermost; level 1 from the Politics
+    section's stored figures, with level 2's names under a side with no spender yet; level 2 behind FIRMS_ANY_LAW,
+    every read of the hovered law behind its own gate. Each test reads the generator's output with the switch each
+    way (FLAGS), so none depends on what the switch now says; GeneratedFileTest holds the committed file to it."""
+
+    FLAGS = (True, False)
+
+    @classmethod
+    def setUpClass(cls):
+        cls.lines = {flag: _generated(flag) for flag in cls.FLAGS}
+        cls.blocks = {flag: _blocks(cls.lines[flag]) for flag in cls.FLAGS}
+
+    def each(self):
+        """(switch, output lines, firms blocks) for each value of the switch; each loop's body runs in a subTest."""
+        return [(flag, self.lines[flag], self.blocks[flag]) for flag in self.FLAGS]
+
+    def test_only_the_players_own_law_tooltip_has_it(self):
+        self.assertEqual(gen.FIRMS_TYPES, ("FancyTooltip_Law",))
+        for flag, lines, blocks in self.each():
+            with self.subTest(FIRMS_ANY_LAW=flag):
+                self.assertEqual(len(blocks), 1)
+                start, end = gen.type_span(lines, "FancyTooltip_Law")
+                at = next(i for i, line in enumerate(lines) if line.strip().startswith(gen.FIRMS_OPEN))
+                self.assertTrue(start < at < end)
+
+    def test_it_sits_after_the_movements_and_before_the_divider(self):
+        for flag, lines, _blocks_ in self.each():
+            with self.subTest(FIRMS_ANY_LAW=flag):
+                start, end = gen.type_span(lines, "FancyTooltip_Law")
+                body = [line.strip() for line in lines[start:end + 1]]
+                opened = next(i for i, line in enumerate(body) if line.startswith(gen.FIRMS_OPEN))
+                closed = next(i for i in range(opened, len(body)) if body[i] == gen.MOD_CLOSE)
+                before = [line for line in body[:opened] if line]
+                self.assertEqual(before[-3:], [gen.FIRMS_ANCHOR, "margin_left = 10", "}"])
+                self.assertEqual(next(line for line in body[closed + 1:] if line), gen.FIRMS_AFTER)
+
+    def test_the_cheap_gates_come_first(self):
+        """The local player's own law, then the rule (the tab's gate), then each level's: every read of the player
+        sits inside the first two, and every read of the hovered law (AddScope) inside level 2's own gate, which
+        reads only whether some firm has a stance, or inside level 1's names gate, a side with no spender yet."""
+        own = 'visible = "[Law.GetCountry.IsLocalPlayer]"'
+        rule = f'visible = "[{gen.FIRMS_RULE}]"'
+        shown = (f'visible = "[GreaterThan_CFixedPoint( {gen.FIRMS_LAW}.ScriptValue(\'te_pa_gen_tip_shown\'), '
+                 "'(CFixedPoint)0' )]\"")
+        level1 = f'visible = "[{gen.FIRMS_SIDES_OPEN}]"'
+        level2 = f'visible = "[Not( {gen.FIRMS_SIDES_OPEN} )]"'
+        unspent = {side: (f'visible = "[And( GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue(\'te_pa_pol_n_{side}\'), '
+                          "'(CFixedPoint)0' ), Not( GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue("
+                          f"'te_pa_pol_amt_{side}_1'), '(CFixedPoint)0' ) ) )]\"")
+                   for side in ("for", "against")}
+        for flag, _lines, blocks in self.each():
+            with self.subTest(FIRMS_ANY_LAW=flag):
+                block = blocks[0]
+                self.assertEqual([line for line in block if line.startswith('visible = "')][:2], [own, rule])
+                self.assertIn('datacontext = "[GetPlayer]"', block)
+                hands = 0
+                for line, around in zip(block, _containers(block)):
+                    if "GetPlayer" in line or "Country." in line or "ScriptValue(" in line:
+                        with self.subTest(line=line):
+                            self.assertGreaterEqual(len(around), 1)
+                            self.assertEqual(around[0], own)
+                            if line not in (own, rule):
+                                self.assertEqual(around[1], rule)
+                    if "AddScope(" in line and line != shown:
+                        hands += 1
+                        with self.subTest(line=line):
+                            if level2 in around:
+                                self.assertIn(shown, around)
+                            else:
+                                self.assertIn(level1, around)
+                                side = re.search(r"te_pa_lawtip_(for|against)_sgui", line).group(1)
+                                self.assertIn(unspent[side], around)
+                # level 2's two side gates and two names, and level 1's two names: none with the switch off
+                self.assertEqual(hands, 6 if flag else 0)
+
+    def test_every_line_sits_inside_a_levels_gate(self):
+        """Whatever the block prints sits inside level 1's gate or level 2's, so neither level's lines show while
+        the other's do, and nothing shows when neither is open."""
+        gates = (f'visible = "[{gen.FIRMS_SIDES_OPEN}]"', f'visible = "[Not( {gen.FIRMS_SIDES_OPEN} )]"')
+        for flag, _lines, blocks in self.each():
+            with self.subTest(FIRMS_ANY_LAW=flag):
+                block = blocks[0]
+                printed = 0
+                for line, around in zip(block, _containers(block)):
+                    if line.startswith(("custom_tooltip_", "text = ")):
+                        printed += 1
+                        with self.subTest(line=line):
+                            self.assertEqual(sum(gate in around for gate in gates), 1)
+                self.assertGreater(printed, 10)
+
+    def test_every_container_collapses(self):
+        """Every flowcontainer of the block has ignoreinvisible = yes (a hidden child takes no room, so a hidden
+        block leaves no blank line), and the block holds no widget of any other kind that could keep room."""
+        for flag, _lines, blocks in self.each():
+            with self.subTest(FIRMS_ANY_LAW=flag):
+                block = blocks[0]
+                kinds = {line.split(" = {")[0] for line in block if line.endswith("= {")}
+                self.assertEqual(kinds, {"flowcontainer", "custom_tooltip_textbox"})
+                containers = [i for i, line in enumerate(block) if line == "flowcontainer = {"]
+                self.assertGreaterEqual(len(containers), 5)
+                for i in containers:
+                    with self.subTest(at=i):
+                        children = _children(block, i)
+                        self.assertIn("ignoreinvisible = yes", children)
+                        self.assertTrue(any(line.startswith('visible = "') for line in children))
+
+    def test_level_1_reads_the_politics_sections_figures(self):
+        """The law being enacted, its sides open: the counts and money te_pa_pol_* store and the section's own lines
+        for its three largest; under a side with no spender yet, level 2's names with the switch on (the law being
+        enacted handed to script), the count alone with it off."""
+        widgets = _read(ROOT / "gui" / "te_pa_widgets.gui")
+        panel = widgets[widgets.index("type te_pa_politics_panel = "):]
+        for flag in self.FLAGS:
+            block = gen.firms_block(any_law=flag)
+            level1 = block[:next((i for i, line in enumerate(block) if f"Not( {gen.FIRMS_SIDES_OPEN} )" in line),
+                                 len(block))]
+            joined = "\n".join(level1)
+            self.assertIn(gen.FIRMS_SIDES_OPEN, joined)
+            self.assertNotIn("te_pa_gen_tip", joined)
+            for side in ("for", "against"):
+                with self.subTest(FIRMS_ANY_LAW=flag, side=side):
+                    for n in range(1, gen.FIRMS_NAMED + 1):
+                        self.assertIn(f'text = "te_pa_pol_{side}_{n}"', joined)
+                        self.assertIn(f"ScriptValue('te_pa_pol_amt_{side}_{n}')", joined)
+                        # the very lines the Politics section shows
+                        self.assertIn(f'text = "te_pa_pol_{side}_{n}"', panel)
+                    self.assertIn(f'text = "te_pa_lawtip_enact_{side}"', joined)
+                    names = f'text = "{gen._names(side)}"'
+                    if flag:
+                        at = [line.strip() for line in level1].index(names)
+                        self.assertIn(f"Not( GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_pol_amt_{side}_1')",
+                                      level1[at - 1])
+                        self.assertIn(f"ScriptValue('te_pa_pol_n_{side}')", level1[at - 1])
+                    else:
+                        self.assertNotIn(names, joined)
+            if not flag:
+                self.assertNotIn("AddScope", joined)
+
+    def test_the_fallback_switch(self):
+        """FIRMS_ANY_LAW False is level 1 alone: no hovered law handed to script, no scripted GUI, level 1 kept;
+        the block's default follows the switch, and the generator's output with it."""
+        on, off = "\n".join(self.lines[True]), "\n".join(self.lines[False])
+        for needle in ("Law.MakeScope", "te_pa_tip_law", "te_pa_gen_tip_", "te_pa_lawtip_for_sgui",
+                       "te_pa_lawtip_against_sgui", 'text = "te_pa_lawtip_for"', f"Not( {gen.FIRMS_SIDES_OPEN} )"):
+            with self.subTest(needle=needle):
+                self.assertIn(needle, on)
+                self.assertNotIn(needle, off)
+        def widgets(any_law):
+            return {line for line in gen.firms_block(any_law=any_law) if not line.strip().startswith("###")}
+        self.assertTrue(widgets(False) <= widgets(True))
+        for flag in self.FLAGS:
+            with self.subTest(FIRMS_ANY_LAW=flag), mock.patch.object(gen, "FIRMS_ANY_LAW", flag):
+                self.assertEqual(gen.firms_block(), gen.firms_block(any_law=flag))
+        # outside the block, the two outputs are the same file
+        self.assertEqual(_unmod(self.lines[True]), _unmod(self.lines[False]))
+
+    def test_its_keys_values_and_scripted_guis_exist(self):
+        loc = _loc()
+        values = {}
+        for path in (ROOT / "common" / "script_values").glob("te_pa_*.txt"):
+            values.update(dict.fromkeys(re.findall(r"(?m)^(\w+) = ", _read(path))))
+        sguis = _sgui_blocks()
+        for flag, _lines, blocks in self.each():
+            with self.subTest(FIRMS_ANY_LAW=flag):
+                block = "\n".join(blocks[0])
+                for key in re.findall(r'text = "(\w+)"', block):
+                    with self.subTest(key=key):
+                        self.assertTrue(loc.get(key), key)
+                for key in loc:
+                    if key.startswith("te_pa_lawtip"):
+                        block += "\n" + loc[key]
+                for name in set(re.findall(r"ScriptValue\('(\w+)'\)", block)):
+                    with self.subTest(value=name):
+                        self.assertIn(name, values)
+                for name in set(re.findall(r"GetScriptedGui\('(te_pa_lawtip_\w+_sgui)'\)", block)):
+                    with self.subTest(sgui=name):
+                        self.assertIn("saved_scopes = { te_pa_tip_law }", sguis[name])
+
+    def test_the_side_lines(self):
+        """Level 2's lines read the hovered law's counts and the names' line its firm's name and Market Power (the
+        names' order), the label spliced; level 1's the stored counts and money. American, #b-free, no [b]."""
+        loc = _loc()
+        for side in ("for", "against"):
+            with self.subTest(side=side):
+                self.assertIn(f"{gen.FIRMS_LAW}.ScriptValue('te_pa_gen_tip_n_{side}')", loc[f"te_pa_lawtip_{side}"])
+                self.assertIn(f"ScriptValue('te_pa_pol_n_{side}')", loc[f"te_pa_lawtip_enact_{side}"])
+                self.assertIn(f"ScriptValue('te_pa_pol_{side}')", loc[f"te_pa_lawtip_enact_{side}"])
+        name = loc["te_pa_lawtip_name"]
+        self.assertIn("[THIS.GetCompany.GetNameNoFormatting]", name)
+        self.assertIn("$te_pa_aw_power$", name)
+        self.assertIn("THIS.ScriptValue('te_pa_tip_power_points')", name)
+        # the header says what the stances weigh: what the law does to the firms, not only to their sectors
+        self.assertEqual(loc["te_pa_lawtip_header"], "Your firms, by what it does to them:")
+        for key, value in loc.items():
+            if key.startswith("te_pa_lawtip"):
+                self.assertNotIn("[b]", value)
+
+    def test_the_politics_sections_counts_agree_with_their_noun(self):
+        """The Politics section's side lines say "1 firm", not "1 firms": the noun picked by the count, from two
+        word keys, the line's figures written once."""
+        loc = _loc()
+        self.assertEqual((loc["te_pa_word_firm"], loc["te_pa_word_firms"]), ("firm", "firms"))
+        for key, count in (("te_pa_pol_for", "te_pa_pol_n_for"), ("te_pa_pol_against", "te_pa_pol_n_against"),
+                           ("te_pa_pol_pt_for", "te_pa_pol_pt_n_for"),
+                           ("te_pa_pol_pt_against", "te_pa_pol_pt_n_against")):
+            with self.subTest(key=key):
+                self.assertIn(f"[SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('{count}'), "
+                              "'(CFixedPoint)1' ), 'te_pa_word_firm', 'te_pa_word_firms' )]", loc[key])
+                self.assertNotRegex(loc[key], r"#! firms\b")
+
+
 class DriftTest(unittest.TestCase):
     """generated_gui() raises, naming what moved, when a vanilla patch moves
     the effects widgets, rather than writing a wrong file."""
@@ -184,6 +454,14 @@ class DriftTest(unittest.TestCase):
         old = '\t\t\t\ttext = "[Law.GetLawType.GetEffectDesc(Country.Self)]"'
         self.assertIn("FancyTooltip_LawWithCountryContext",
                       self._raises(old, old.replace("Country.Self", "GetPlayer.Self")))
+
+    def test_a_moved_movements_list_raises(self):
+        old = "\t\t\tagitators_movements_endorsement_list = {\n\t\t\t\tmargin_left = 10\n\t\t\t}\n"
+        self.assertIn("movements and agitators list", self._raises(old, ""))
+
+    def test_a_moved_divider_raises(self):
+        old = "\t\t\t\tmargin_left = 10\n\t\t\t}\n\n\t\t\ttooltip_divider = {}\n"
+        self.assertIn("divider", self._raises(old, old.replace("tooltip_divider = {}", "widget = { size = { 1 1 } }")))
 
     def test_a_missing_type_raises(self):
         self.assertIn("FancyTooltip_LawWithCountryContext",

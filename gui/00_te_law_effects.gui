@@ -2,7 +2,7 @@
 ### Vanilla's law tooltips (gui/custom_tooltip.gui) and change-law panel
 ### (gui/politics_panel_change_law.gui), redefined from this file (gui_modding_guide.md
 ### gotcha #30). Copied from test_fixtures/vanilla_gui/; only the `### MOD: Tax law effects`
-### blocks differ. Why: scripts/generators/gen_law_effects_gui.py.
+### and `### MOD: Private Actors firms` blocks differ. Why: scripts/generators/gen_law_effects_gui.py.
 
 @tooltip_max_width = 550 #copied from tooltip.gui
 @law_sides_width = 420
@@ -255,6 +255,147 @@ types te_law_effects_tooltips
 				margin_left = 10
 			}
 
+			### MOD: Private Actors firms: which of the player's firms stand for and against the law, by what it does to them
+			### (te_pa_gen_stance_<law>); only for the local player's own law, and hidden whole unless some firm has a
+			### stance on it. Why and how: scripts/generators/gen_law_effects_gui.py.
+			flowcontainer = {
+				direction = vertical
+				ignoreinvisible = yes
+				visible = "[Law.GetCountry.IsLocalPlayer]"
+				### The Private Actors rule on (the tab's gate), with the player as Country for the Politics section's lines.
+				flowcontainer = {
+					direction = vertical
+					ignoreinvisible = yes
+					visible = "[GetScriptedGui('te_window_private_actors_tab_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+					datacontext = "[GetPlayer]"
+
+					### Level 1: the law being enacted, its sides open: the Politics section's stored figures (the counts, the
+					### money put in openly, its three largest by it).
+					### Under a side with no spender yet, level 2's names (one ordered pass over the player's companies and its
+					### ladder).
+					flowcontainer = {
+						direction = vertical
+						ignoreinvisible = yes
+						visible = "[And( Law.IsBeingEnacted, GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_tip_sides_shown'), '(CFixedPoint)0' ) )]"
+						custom_tooltip_newline = {}
+
+						custom_tooltip_textbox = {
+							default_format = "#title"
+							text = "te_pa_lawtip_header"
+						}
+
+						flowcontainer = {
+							direction = vertical
+							ignoreinvisible = yes
+							visible = "[Or( GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_pol_n_for'), '(CFixedPoint)0' ), GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_pol_for'), '(CFixedPoint)0' ) )]"
+							custom_tooltip_textbox = {
+								margin_left = 10
+								text = "te_pa_lawtip_enact_for"
+							}
+							custom_tooltip_textbox = {
+								margin_left = 20
+								visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_pol_amt_for_1'), '(CFixedPoint)0' )]"
+								text = "te_pa_pol_for_1"
+							}
+							custom_tooltip_textbox = {
+								margin_left = 20
+								visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_pol_amt_for_2'), '(CFixedPoint)0' )]"
+								text = "te_pa_pol_for_2"
+							}
+							custom_tooltip_textbox = {
+								margin_left = 20
+								visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_pol_amt_for_3'), '(CFixedPoint)0' )]"
+								text = "te_pa_pol_for_3"
+							}
+							custom_tooltip_textbox = {
+								margin_left = 20
+								visible = "[And( GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_pol_n_for'), '(CFixedPoint)0' ), Not( GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_pol_amt_for_1'), '(CFixedPoint)0' ) ) )]"
+								text = "[GetScriptedGui('te_pa_lawtip_for_sgui').ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_tip_law', Law.MakeScope ).End )]"
+							}
+						}
+
+						flowcontainer = {
+							direction = vertical
+							ignoreinvisible = yes
+							visible = "[Or( GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_pol_n_against'), '(CFixedPoint)0' ), GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_pol_against'), '(CFixedPoint)0' ) )]"
+							custom_tooltip_textbox = {
+								margin_left = 10
+								text = "te_pa_lawtip_enact_against"
+							}
+							custom_tooltip_textbox = {
+								margin_left = 20
+								visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_pol_amt_against_1'), '(CFixedPoint)0' )]"
+								text = "te_pa_pol_against_1"
+							}
+							custom_tooltip_textbox = {
+								margin_left = 20
+								visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_pol_amt_against_2'), '(CFixedPoint)0' )]"
+								text = "te_pa_pol_against_2"
+							}
+							custom_tooltip_textbox = {
+								margin_left = 20
+								visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_pol_amt_against_3'), '(CFixedPoint)0' )]"
+								text = "te_pa_pol_against_3"
+							}
+							custom_tooltip_textbox = {
+								margin_left = 20
+								visible = "[And( GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_pol_n_against'), '(CFixedPoint)0' ), Not( GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_pol_amt_against_1'), '(CFixedPoint)0' ) ) )]"
+								text = "[GetScriptedGui('te_pa_lawtip_against_sgui').ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_tip_law', Law.MakeScope ).End )]"
+							}
+						}
+					}
+
+					### Level 2 (FIRMS_ANY_LAW): any other law, and the law being enacted before its sides open: the hovered
+					### law handed to script (unverified in game: play-test item 273). Each frame: the gate's one pass over the
+					### player's companies, then a side's gate and count line one pass each and its names one ordered pass, seven
+					### at most, each behind a ladder of one comparison a covered law on its type (an uncovered law: one ladder).
+					flowcontainer = {
+						direction = vertical
+						ignoreinvisible = yes
+						visible = "[Not( And( Law.IsBeingEnacted, GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_tip_sides_shown'), '(CFixedPoint)0' ) ) )]"
+						flowcontainer = {
+							direction = vertical
+							ignoreinvisible = yes
+							visible = "[GreaterThan_CFixedPoint( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_tip_law', Law.MakeScope ).ScriptValue('te_pa_gen_tip_shown'), '(CFixedPoint)0' )]"
+							custom_tooltip_newline = {}
+
+							custom_tooltip_textbox = {
+								default_format = "#title"
+								text = "te_pa_lawtip_header"
+							}
+
+							flowcontainer = {
+								direction = vertical
+								ignoreinvisible = yes
+								visible = "[GreaterThan_CFixedPoint( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_tip_law', Law.MakeScope ).ScriptValue('te_pa_gen_tip_n_for'), '(CFixedPoint)0' )]"
+								custom_tooltip_textbox = {
+									margin_left = 10
+									text = "te_pa_lawtip_for"
+								}
+								custom_tooltip_textbox = {
+									margin_left = 20
+									text = "[GetScriptedGui('te_pa_lawtip_for_sgui').ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_tip_law', Law.MakeScope ).End )]"
+								}
+							}
+
+							flowcontainer = {
+								direction = vertical
+								ignoreinvisible = yes
+								visible = "[GreaterThan_CFixedPoint( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_tip_law', Law.MakeScope ).ScriptValue('te_pa_gen_tip_n_against'), '(CFixedPoint)0' )]"
+								custom_tooltip_textbox = {
+									margin_left = 10
+									text = "te_pa_lawtip_against"
+								}
+								custom_tooltip_textbox = {
+									margin_left = 20
+									text = "[GetScriptedGui('te_pa_lawtip_against_sgui').ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_tip_law', Law.MakeScope ).End )]"
+								}
+							}
+						}
+					}
+				}
+			}
+			### END MOD ###
 			tooltip_divider = {}
 
 			custom_tooltip_textbox = {
