@@ -3655,6 +3655,18 @@
   "165": [
    "outcome",
    "has its government sign an investment treaty for it"
+  ],
+  "180": [
+   "routine",
+   "begins to campaign for a law"
+  ],
+  "181": [
+   "routine",
+   "ends its campaign for a law"
+  ],
+  "182": [
+   "outcome",
+   "sees the law it campaigned for in force"
   ]
  }
 }

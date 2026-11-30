@@ -1,4 +1,4 @@
-"""Private Actors, the petition for a law or a tariff and the tariffs (docs/systems/mod_systems/private_actors.md
+﻿"""Private Actors, the petition for a law or a tariff and the tariffs (docs/systems/mod_systems/private_actors.md
 § Politics at Home; plan Task 5b).
 
 What is pinned here:
@@ -174,6 +174,26 @@ class AskTest(unittest.TestCase):
             self.assertIn(f"{name} = {{ value = 0 if = {{ limit = {{ has_variable = {var} }} value = var:{var} }} }}",
                           goals)
 
+    def test_a_labor_law_is_asked_for_only_above_the_one_being_enacted(self):
+        """Issue #2169, the same gap for Labor Peace's labor law (ask 5): the labor pick stores its stance on the law
+        being enacted (te_pa_g_labor_enacting, the general pick's), and the ask names only a law it favors strictly
+        more while a law is being enacted."""
+        ask = block("common/scripted_triggers/te_pa_workforce_triggers.txt", "te_pa_pt_ask_labor")
+        self.assertRegex(ask, r"trigger_if = \{\s*limit = \{ owner = \{ enacting_any_law = yes \} \}\s*"
+                              r"te_pa_v_labor_enacting < te_pa_v_labor_best\s*\}")
+        self.assertIn("te_pa_enacting_law_firm >= var:te_pa_g_labor_best_law", ask)
+        self.assertIn("te_pa_v_labor_best > 0", ask)
+        values = text("common/script_values/te_pa_workforce_values.txt")
+        for name, var in (("te_pa_v_labor_enacting", "te_pa_g_labor_enacting"),
+                          ("te_pa_v_labor_best", "te_pa_g_labor_best")):
+            self.assertIn(f"{name} = {{ value = 0 if = {{ limit = {{ has_variable = {var} }} value = var:{var} }} }}",
+                          values)
+        pick = text("common/scripted_effects/te_pa_gen_effects.txt")
+        self.assertIn("set_variable = { name = te_pa_g_labor_enacting value = te_pa_v_law_enacting }", pick)
+        # a firm that stops seeking Labor Peace, or is cleared, drops it with the pick
+        wf = text("common/scripted_effects/te_pa_workforce_effects.txt")
+        self.assertEqual(wf.count("te_pa_drop = { VAR = te_pa_g_labor_enacting }"), 2)
+
     def test_each_ask_writes_its_law_or_its_good_and_level(self):
         pick = block(POLITICS_EFFECTS, "te_pa_pt_pick")
         parts = re.split(r"name = te_pa_move_ask value = ", pick)[1:]
@@ -265,7 +285,10 @@ class PledgeTest(unittest.TestCase):
         for shape in ("grant", "stand", "refuse"):
             body = block(POLITICS_EFFECTS, f"te_pa_answer_law_{shape}")
             with self.subTest(shape=shape):
-                self.assertIn("hidden_effect = { scope:te_pa_home = { te_pa_pt_close = yes } }", body)
+                # the third pass's laws track: the answer starts the country's wait between law petitions first
+                # (te_pa_pt_law_answered, which reads the record's ask), then the record closes
+                self.assertRegex(body, r"hidden_effect = \{\s*scope:te_pa_home = \{\s*te_pa_pt_law_answered = yes\s*"
+                                       r"te_pa_pt_close = yes\s*\}\s*\}")
                 self.assertNotIn("te_pa_griev", body)  # the frame's refusal gives Grievance
         refuse = block(POLITICS_EFFECTS, "te_pa_answer_law_refuse")
         self.assertIn("te_pa_conn_set = { TO = te_pa_conn_after_refuse WHY = ev }", refuse)

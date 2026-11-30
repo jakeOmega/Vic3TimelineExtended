@@ -167,6 +167,7 @@ te_pa_stake_pick = {
 # its law at stake.
 te_pa_act_law = {
 	# Second pass § 6.3: its paid moves open to it but for money mark the turn short of Funds (te_pa_strength_rollover).
+	te_pa_note_short = { VERB = law_campaign }
 	te_pa_note_short = { VERB = campaign }
 	if = {
 		limit = { te_pa_can_stall = yes }
@@ -179,6 +180,11 @@ te_pa_act_law = {
 	else_if = {
 		limit = { te_pa_can_declare_law = yes }
 		te_pa_do_declare_law = yes
+	}
+	# The third pass's laws track: while its law is not ripe it campaigns for it (te_pa_campaign_effects.txt).
+	else_if = {
+		limit = { te_pa_can_law_campaign = yes }
+		te_pa_do_law_campaign = yes
 	}
 	else_if = {
 		limit = { te_pa_can_campaign = yes }
@@ -1228,6 +1234,8 @@ te_pa_politics_clear = {
 	te_pa_pledge_drop = yes
 	te_pa_drop = { VAR = te_pa_pl_back }
 	te_pa_drop = { VAR = te_pa_pl_back_until }
+	# The third pass's laws track: its campaign for a law (te_pa_campaign_effects.txt).
+	te_pa_camp_clear = yes
 }
 
 # ---------------------------------------------------------------------------
@@ -1343,6 +1351,8 @@ te_pa_pt_monthly = {
 	}
 	if = {
 		limit = { te_pa_pt_running = yes }
+		# The third pass's laws track: the movement against the petition's law, again each month (te_pa_pt_read).
+		te_pa_pt_read = yes
 		clear_saved_scope = te_pa_pt_petitioner
 		var:te_pa_pt_firm = { save_scope_as = te_pa_pt_petitioner }
 		every_company = {
@@ -1386,6 +1396,10 @@ te_pa_pt_open = {
 	set_variable = { name = te_pa_pt_against value = 0 }
 	set_variable = { name = te_pa_pt_n_for value = 0 }
 	set_variable = { name = te_pa_pt_n_against value = 0 }
+	# The third pass's laws track (te_pa_campaign_effects.txt): the petitioner's campaign becomes the petition, and the
+	# movement against the law is read for the petition box.
+	scope:te_pa_pt_new = { te_pa_camp_to_petition = yes }
+	te_pa_pt_read = yes
 }
 
 # Company scope (scope:te_pa_home its country, scope:te_pa_pt_petitioner the petitioner). A firm for or against the
@@ -1494,6 +1508,8 @@ te_pa_pt_close = {
 	te_pa_drop = { VAR = te_pa_pt_amt_against_1 }
 	te_pa_drop = { VAR = te_pa_pt_amt_against_2 }
 	te_pa_drop = { VAR = te_pa_pt_amt_against_3 }
+	te_pa_drop = { VAR = te_pa_pt_opp_mv }
+	te_pa_drop = { VAR = te_pa_pt_opp_mood }
 	every_company = {
 		limit = { has_variable = te_pa_pt_spent_amt }
 		remove_variable = te_pa_pt_spent_amt
@@ -1518,7 +1534,12 @@ te_pa_answer_law_grant = {
 	else = {
 		te_pa_pt_take_tariff = yes
 	}
-	hidden_effect = { scope:te_pa_home = { te_pa_pt_close = yes } }
+	hidden_effect = {
+		scope:te_pa_home = {
+			te_pa_pt_law_answered = yes
+			te_pa_pt_close = yes
+		}
+	}
 }
 
 # Stood aside: nothing changes, and the firm waits five years before it asks again.
@@ -1527,7 +1548,12 @@ te_pa_answer_law_stand = {
 		text = te_pa_answer_wait_tt
 		set_variable = { name = te_pa_law_again value = te_pa_move_again_until }
 	}
-	hidden_effect = { scope:te_pa_home = { te_pa_pt_close = yes } }
+	hidden_effect = {
+		scope:te_pa_home = {
+			te_pa_pt_law_answered = yes
+			te_pa_pt_close = yes
+		}
+	}
 }
 
 # Refused (§ 8.4): Connections -10, as every kind's refusal costs (te_pa_move_refuse_conn; the frame adds Grievance +1),
@@ -1553,7 +1579,12 @@ te_pa_answer_law_refuse = {
 		text = te_pa_answer_wait_tt
 		set_variable = { name = te_pa_law_again value = te_pa_move_again_until }
 	}
-	hidden_effect = { scope:te_pa_home = { te_pa_pt_close = yes } }
+	hidden_effect = {
+		scope:te_pa_home = {
+			te_pa_pt_law_answered = yes
+			te_pa_pt_close = yes
+		}
+	}
 }
 
 # Taken up, a law (ask 1 or 4): already in force, or no longer one the country could move to, nothing is pledged;

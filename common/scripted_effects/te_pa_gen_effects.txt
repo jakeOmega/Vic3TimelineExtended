@@ -15038,6 +15038,7 @@ te_pa_gen_law_pick = {
 	te_pa_gen_law_pick_open = { LAW = law_protectionism N = 55 }
 	te_pa_gen_law_pick_open = { LAW = law_mercantilism N = 56 }
 	remove_variable = te_pa_g_law_best_ties
+	te_pa_drop = { VAR = te_pa_g_law_best_kept }
 	if = {
 		limit = { owner = { enacting_any_law = yes } }
 		te_pa_gen_law_pick_enacting = { LAW = law_traditionalism N = 1 }
@@ -15111,7 +15112,9 @@ te_pa_gen_law_pick_in_force = {
 # one in the count of such laws found (te_pa_gen_law_tie_chance), a reservoir draw, so each of the tied laws is
 # named as often as another (the owner, 2026-11-29: the law goal "sufficiently dynamic", and "a bit of randomness
 # ... enough to occasionally be the difference between close options"). The stance kept, and so the goal's
-# pressure, is the same whichever law carries it.
+# pressure, is the same whichever law carries it. The law a firm campaigns for (te_pa_camp_law, the third pass's laws
+# track) is kept among those tied with it, never drawn away (te_pa_g_law_best_kept, gone after the pick), so a
+# campaign is not ended and begun again at each turn by the draw.
 te_pa_gen_law_pick_open = {
 	if = {
 		limit = {
@@ -15121,6 +15124,11 @@ te_pa_gen_law_pick_open = {
 		set_variable = { name = te_pa_g_law_best value = te_pa_gen_stance_$LAW$ }
 		set_variable = { name = te_pa_g_law_best_law value = $N$ }
 		set_variable = { name = te_pa_g_law_best_ties value = 1 }
+		te_pa_drop = { VAR = te_pa_g_law_best_kept }
+		if = {
+			limit = { var:te_pa_camp_law ?= $N$ }
+			set_variable = { name = te_pa_g_law_best_kept value = 1 }
+		}
 	}
 	else_if = {
 		limit = {
@@ -15129,9 +15137,17 @@ te_pa_gen_law_pick_open = {
 			owner = { te_pa_gen_law_open_$LAW$ = yes }
 		}
 		change_variable = { name = te_pa_g_law_best_ties add = 1 }
-		random = {
-			chance = te_pa_gen_law_tie_chance
+		if = {
+			limit = { var:te_pa_camp_law ?= $N$ }
 			set_variable = { name = te_pa_g_law_best_law value = $N$ }
+			set_variable = { name = te_pa_g_law_best_kept value = 1 }
+		}
+		else_if = {
+			limit = { NOT = { has_variable = te_pa_g_law_best_kept } }
+			random = {
+				chance = te_pa_gen_law_tie_chance
+				set_variable = { name = te_pa_g_law_best_law value = $N$ }
+			}
 		}
 	}
 }
@@ -50550,19 +50566,70 @@ te_pa_gen_town_remove_all = {
 # (private_actors_config.LABOR_LAW_GROUPS; te_pa_gen_law_open_<law>): te_pa_g_labor_best, its stance (0 when
 # none favors it), and te_pa_g_labor_best_law, its index in the law table (0 none). Labor Peace petitions for it
 # (ask 5, te_pa_pt_ask_labor). Run after te_pa_gen_law_pick, which the stances' record readings share.
+# The third pass's laws track (L3): a law some political movement stands against (law_enactment_stance below neutral,
+# against the law in force) with support at or above te_pa_lp_mv_support is left out (te_pa_mv_lp_blocks): Labor
+# Peace wants no law that would rouse a movement against it. Issue #2169: among laws tied at the best stance one is
+# drawn fairly (te_pa_g_labor_best_ties and te_pa_gen_labor_tie_chance, the general pick's reservoir draw), the law it
+# campaigns for (te_pa_camp_law) kept among those tied with it (te_pa_g_labor_best_kept); and the stance on the law
+# being enacted is stored beside it (te_pa_g_labor_enacting, the general pick's te_pa_g_law_enacting), so the ask
+# (te_pa_pt_ask_labor) names only a law it favors strictly more.
 te_pa_gen_labor_pick_open = {
 	if = {
 		limit = {
 			te_pa_gen_stance_$LAW$ > var:te_pa_g_labor_best
 			owner = { te_pa_gen_law_open_$LAW$ = yes }
+			NOT = {
+				owner = {
+					any_political_movement = {
+						law_enactment_stance = { law = law_type:$LAW$ value < neutral }
+						te_pa_mv_lp_blocks = yes
+					}
+				}
+			}
 		}
 		set_variable = { name = te_pa_g_labor_best value = te_pa_gen_stance_$LAW$ }
 		set_variable = { name = te_pa_g_labor_best_law value = $N$ }
+		set_variable = { name = te_pa_g_labor_best_ties value = 1 }
+		te_pa_drop = { VAR = te_pa_g_labor_best_kept }
+		if = {
+			limit = { var:te_pa_camp_law ?= $N$ }
+			set_variable = { name = te_pa_g_labor_best_kept value = 1 }
+		}
+	}
+	else_if = {
+		limit = {
+			var:te_pa_g_labor_best > 0
+			te_pa_gen_stance_$LAW$ >= var:te_pa_g_labor_best
+			owner = { te_pa_gen_law_open_$LAW$ = yes }
+			NOT = {
+				owner = {
+					any_political_movement = {
+						law_enactment_stance = { law = law_type:$LAW$ value < neutral }
+						te_pa_mv_lp_blocks = yes
+					}
+				}
+			}
+		}
+		change_variable = { name = te_pa_g_labor_best_ties add = 1 }
+		if = {
+			limit = { var:te_pa_camp_law ?= $N$ }
+			set_variable = { name = te_pa_g_labor_best_law value = $N$ }
+			set_variable = { name = te_pa_g_labor_best_kept value = 1 }
+		}
+		else_if = {
+			limit = { NOT = { has_variable = te_pa_g_labor_best_kept } }
+			random = {
+				chance = te_pa_gen_labor_tie_chance
+				set_variable = { name = te_pa_g_labor_best_law value = $N$ }
+			}
+		}
 	}
 }
 te_pa_gen_labor_law_pick = {
 	set_variable = { name = te_pa_g_labor_best value = 0 }
 	set_variable = { name = te_pa_g_labor_best_law value = 0 }
+	set_variable = { name = te_pa_g_labor_best_ties value = 0 }
+	set_variable = { name = te_pa_g_labor_enacting value = te_pa_v_law_enacting }
 	te_pa_gen_labor_pick_open = { LAW = law_no_workers_rights N = 9 }
 	te_pa_gen_labor_pick_open = { LAW = law_regulatory_bodies N = 10 }
 	te_pa_gen_labor_pick_open = { LAW = law_worker_protections N = 11 }
@@ -50576,6 +50643,256 @@ te_pa_gen_labor_law_pick = {
 	te_pa_gen_labor_pick_open = { LAW = law_factory_councils N = 20 }
 	te_pa_gen_labor_pick_open = { LAW = law_pro_labor_ministry_of_labor N = 22 }
 	te_pa_gen_labor_pick_open = { LAW = law_pro_capital_ministry_of_labor N = 23 }
+	remove_variable = te_pa_g_labor_best_ties
+	te_pa_drop = { VAR = te_pa_g_labor_best_kept }
+}
+
+# The campaign for a law (the third pass's laws track; te_pa_campaign_effects.txt, _triggers.txt and _values.txt call
+# these). A firm that would petition for a law (asks 1, 4 and 5) campaigns for it while it is not ripe, and petitions
+# once the law would probably pass and no strong, angry movement stands against it. Each reading takes one law by its
+# number in the law table, from one of two places: a firm's te_pa_want_law (company scope, its home read through owner:
+# the law it would petition for, written at its turn by te_pa_camp_turn) or its country's te_pa_pt_law (country scope:
+# the petition under way, for the petition box and te_pa.4). A law the table signs for no firm has no branch.
+#
+# The chance (te_pa_gen_<want|pt>_chance): enactment_chance_for_law = { target = law_type:<law> value > N }, the form
+# read in game on 2026-11-30 (Free Trade 0.24, Right to Associate 0.30 in 1836 Britain; any other key for the law is
+# accepted silently and reads 0, so every comparison here names target and test_gen_private_actors.py holds that). The
+# value is the highest step of private_actors_config.CHANCE_STEP the chance passes, 0 to 1, by a binary search of five
+# comparisons (each step's line a thousandth below it, as the comparison is strict); a law in force or one that cannot
+# be enacted reads its 0.05.
+# The movements (te_pa_gen_<want|pt>_against = { TEST }, te_pa_gen_<want|pt>_mv_<for|against> = { TEST SAVE }): a
+# political movement of the country whose stance on the law, against the law in force in its group
+# (law_enactment_stance), is below neutral (against) or above it (for), and which passes the movement trigger TEST.
+# Scope: a company, its home read through owner. The movement with the most support that stands for the law numbered by
+# te_pa_want_law (law_enactment_stance > neutral) and passes the movement trigger TEST, saved as
+# scope:SAVE (cleared first, so none leaves it unset).
+te_pa_gen_want_mv_for = {
+	clear_saved_scope = $SAVE$
+	if = { limit = { var:te_pa_want_law ?= 1 } owner = { ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_traditionalism value > neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } } }
+	else_if = { limit = { var:te_pa_want_law ?= 2 } owner = { ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_interventionism value > neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } } }
+	else_if = { limit = { var:te_pa_want_law ?= 3 } owner = { ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_agrarianism value > neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } } }
+	else_if = { limit = { var:te_pa_want_law ?= 4 } owner = { ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_industry_banned value > neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } } }
+	else_if = { limit = { var:te_pa_want_law ?= 5 } owner = { ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_extraction_economy value > neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } } }
+	else_if = { limit = { var:te_pa_want_law ?= 6 } owner = { ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_laissez_faire value > neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } } }
+	else_if = { limit = { var:te_pa_want_law ?= 7 } owner = { ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_cooperative_ownership value > neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } } }
+	else_if = { limit = { var:te_pa_want_law ?= 8 } owner = { ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_command_economy value > neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } } }
+	else_if = { limit = { var:te_pa_want_law ?= 9 } owner = { ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_no_workers_rights value > neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } } }
+	else_if = { limit = { var:te_pa_want_law ?= 10 } owner = { ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_regulatory_bodies value > neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } } }
+	else_if = { limit = { var:te_pa_want_law ?= 11 } owner = { ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_worker_protections value > neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } } }
+	else_if = { limit = { var:te_pa_want_law ?= 12 } owner = { ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_child_labor_allowed value > neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } } }
+	else_if = { limit = { var:te_pa_want_law ?= 14 } owner = { ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_compulsory_primary_school value > neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } } }
+	else_if = { limit = { var:te_pa_want_law ?= 15 } owner = { ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_guild_system value > neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } } }
+	else_if = { limit = { var:te_pa_want_law ?= 16 } owner = { ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_combination_acts value > neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } } }
+	else_if = { limit = { var:te_pa_want_law ?= 17 } owner = { ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_anti_strike_laws value > neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } } }
+	else_if = { limit = { var:te_pa_want_law ?= 18 } owner = { ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_right_to_associate value > neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } } }
+	else_if = { limit = { var:te_pa_want_law ?= 19 } owner = { ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_corporatized_unions value > neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } } }
+	else_if = { limit = { var:te_pa_want_law ?= 20 } owner = { ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_factory_councils value > neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } } }
+	else_if = { limit = { var:te_pa_want_law ?= 22 } owner = { ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_pro_labor_ministry_of_labor value > neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } } }
+	else_if = { limit = { var:te_pa_want_law ?= 23 } owner = { ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_pro_capital_ministry_of_labor value > neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } } }
+	else_if = { limit = { var:te_pa_want_law ?= 24 } owner = { ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_guilds_chartered_monopolies value > neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } } }
+	else_if = { limit = { var:te_pa_want_law ?= 25 } owner = { ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_freedom_of_contract value > neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } } }
+	else_if = { limit = { var:te_pa_want_law ?= 26 } owner = { ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_trust_busting value > neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } } }
+	else_if = { limit = { var:te_pa_want_law ?= 27 } owner = { ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_regulated_utilities value > neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } } }
+	else_if = { limit = { var:te_pa_want_law ?= 28 } owner = { ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_dirigisme value > neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } } }
+	else_if = { limit = { var:te_pa_want_law ?= 29 } owner = { ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_command_cooperative_economy value > neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } } }
+	else_if = { limit = { var:te_pa_want_law ?= 31 } owner = { ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_fossil_expansion_moratorium value > neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } } }
+	else_if = { limit = { var:te_pa_want_law ?= 32 } owner = { ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_managed_fossil_phaseout value > neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } } }
+	else_if = { limit = { var:te_pa_want_law ?= 33 } owner = { ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_unrestricted_automation value > neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } } }
+	else_if = { limit = { var:te_pa_want_law ?= 34 } owner = { ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_robot_tax value > neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } } }
+	else_if = { limit = { var:te_pa_want_law ?= 35 } owner = { ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_human_labor_quotas value > neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } } }
+	else_if = { limit = { var:te_pa_want_law ?= 36 } owner = { ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_automation_dividend value > neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } } }
+	else_if = { limit = { var:te_pa_want_law ?= 37 } owner = { ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_no_ip_protection value > neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } } }
+	else_if = { limit = { var:te_pa_want_law ?= 38 } owner = { ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_creative_commons value > neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } } }
+	else_if = { limit = { var:te_pa_want_law ?= 39 } owner = { ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_traditional_ip_protection value > neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } } }
+	else_if = { limit = { var:te_pa_want_law ?= 40 } owner = { ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_strict_ip_protection value > neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } } }
+	else_if = { limit = { var:te_pa_want_law ?= 41 } owner = { ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_open_source_innovation value > neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } } }
+	else_if = { limit = { var:te_pa_want_law ?= 42 } owner = { ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_state_intellectual_property value > neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } } }
+	else_if = { limit = { var:te_pa_want_law ?= 43 } owner = { ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_unregulated_banking value > neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } } }
+	else_if = { limit = { var:te_pa_want_law ?= 44 } owner = { ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_free_mutual_banking value > neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } } }
+	else_if = { limit = { var:te_pa_want_law ?= 45 } owner = { ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_universal_banking_light_prudence value > neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } } }
+	else_if = { limit = { var:te_pa_want_law ?= 46 } owner = { ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_prudential_narrow_banking value > neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } } }
+	else_if = { limit = { var:te_pa_want_law ?= 47 } owner = { ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_directed_credit_development_banks value > neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } } }
+	else_if = { limit = { var:te_pa_want_law ?= 48 } owner = { ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_state_owned_banking value > neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } } }
+	else_if = { limit = { var:te_pa_want_law ?= 51 } owner = { ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_unregulated_donations value > neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } } }
+	else_if = { limit = { var:te_pa_want_law ?= 52 } owner = { ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_donation_limits value > neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } } }
+	else_if = { limit = { var:te_pa_want_law ?= 53 } owner = { ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_publicly_funded_elections value > neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } } }
+	else_if = { limit = { var:te_pa_want_law ?= 54 } owner = { ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_free_trade value > neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } } }
+	else_if = { limit = { var:te_pa_want_law ?= 55 } owner = { ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_protectionism value > neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } } }
+	else_if = { limit = { var:te_pa_want_law ?= 56 } owner = { ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_mercantilism value > neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } } }
+}
+
+# Scope: a company, its home read through owner. The movement with the most support that stands against the law numbered by
+# te_pa_want_law (law_enactment_stance < neutral) and passes the movement trigger TEST, saved as
+# scope:SAVE (cleared first, so none leaves it unset).
+te_pa_gen_want_mv_against = {
+	clear_saved_scope = $SAVE$
+	if = { limit = { var:te_pa_want_law ?= 1 } owner = { ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_traditionalism value < neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } } }
+	else_if = { limit = { var:te_pa_want_law ?= 2 } owner = { ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_interventionism value < neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } } }
+	else_if = { limit = { var:te_pa_want_law ?= 3 } owner = { ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_agrarianism value < neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } } }
+	else_if = { limit = { var:te_pa_want_law ?= 4 } owner = { ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_industry_banned value < neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } } }
+	else_if = { limit = { var:te_pa_want_law ?= 5 } owner = { ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_extraction_economy value < neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } } }
+	else_if = { limit = { var:te_pa_want_law ?= 6 } owner = { ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_laissez_faire value < neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } } }
+	else_if = { limit = { var:te_pa_want_law ?= 7 } owner = { ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_cooperative_ownership value < neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } } }
+	else_if = { limit = { var:te_pa_want_law ?= 8 } owner = { ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_command_economy value < neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } } }
+	else_if = { limit = { var:te_pa_want_law ?= 9 } owner = { ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_no_workers_rights value < neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } } }
+	else_if = { limit = { var:te_pa_want_law ?= 10 } owner = { ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_regulatory_bodies value < neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } } }
+	else_if = { limit = { var:te_pa_want_law ?= 11 } owner = { ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_worker_protections value < neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } } }
+	else_if = { limit = { var:te_pa_want_law ?= 12 } owner = { ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_child_labor_allowed value < neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } } }
+	else_if = { limit = { var:te_pa_want_law ?= 14 } owner = { ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_compulsory_primary_school value < neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } } }
+	else_if = { limit = { var:te_pa_want_law ?= 15 } owner = { ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_guild_system value < neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } } }
+	else_if = { limit = { var:te_pa_want_law ?= 16 } owner = { ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_combination_acts value < neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } } }
+	else_if = { limit = { var:te_pa_want_law ?= 17 } owner = { ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_anti_strike_laws value < neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } } }
+	else_if = { limit = { var:te_pa_want_law ?= 18 } owner = { ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_right_to_associate value < neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } } }
+	else_if = { limit = { var:te_pa_want_law ?= 19 } owner = { ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_corporatized_unions value < neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } } }
+	else_if = { limit = { var:te_pa_want_law ?= 20 } owner = { ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_factory_councils value < neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } } }
+	else_if = { limit = { var:te_pa_want_law ?= 22 } owner = { ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_pro_labor_ministry_of_labor value < neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } } }
+	else_if = { limit = { var:te_pa_want_law ?= 23 } owner = { ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_pro_capital_ministry_of_labor value < neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } } }
+	else_if = { limit = { var:te_pa_want_law ?= 24 } owner = { ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_guilds_chartered_monopolies value < neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } } }
+	else_if = { limit = { var:te_pa_want_law ?= 25 } owner = { ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_freedom_of_contract value < neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } } }
+	else_if = { limit = { var:te_pa_want_law ?= 26 } owner = { ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_trust_busting value < neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } } }
+	else_if = { limit = { var:te_pa_want_law ?= 27 } owner = { ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_regulated_utilities value < neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } } }
+	else_if = { limit = { var:te_pa_want_law ?= 28 } owner = { ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_dirigisme value < neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } } }
+	else_if = { limit = { var:te_pa_want_law ?= 29 } owner = { ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_command_cooperative_economy value < neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } } }
+	else_if = { limit = { var:te_pa_want_law ?= 31 } owner = { ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_fossil_expansion_moratorium value < neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } } }
+	else_if = { limit = { var:te_pa_want_law ?= 32 } owner = { ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_managed_fossil_phaseout value < neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } } }
+	else_if = { limit = { var:te_pa_want_law ?= 33 } owner = { ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_unrestricted_automation value < neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } } }
+	else_if = { limit = { var:te_pa_want_law ?= 34 } owner = { ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_robot_tax value < neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } } }
+	else_if = { limit = { var:te_pa_want_law ?= 35 } owner = { ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_human_labor_quotas value < neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } } }
+	else_if = { limit = { var:te_pa_want_law ?= 36 } owner = { ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_automation_dividend value < neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } } }
+	else_if = { limit = { var:te_pa_want_law ?= 37 } owner = { ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_no_ip_protection value < neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } } }
+	else_if = { limit = { var:te_pa_want_law ?= 38 } owner = { ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_creative_commons value < neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } } }
+	else_if = { limit = { var:te_pa_want_law ?= 39 } owner = { ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_traditional_ip_protection value < neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } } }
+	else_if = { limit = { var:te_pa_want_law ?= 40 } owner = { ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_strict_ip_protection value < neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } } }
+	else_if = { limit = { var:te_pa_want_law ?= 41 } owner = { ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_open_source_innovation value < neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } } }
+	else_if = { limit = { var:te_pa_want_law ?= 42 } owner = { ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_state_intellectual_property value < neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } } }
+	else_if = { limit = { var:te_pa_want_law ?= 43 } owner = { ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_unregulated_banking value < neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } } }
+	else_if = { limit = { var:te_pa_want_law ?= 44 } owner = { ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_free_mutual_banking value < neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } } }
+	else_if = { limit = { var:te_pa_want_law ?= 45 } owner = { ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_universal_banking_light_prudence value < neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } } }
+	else_if = { limit = { var:te_pa_want_law ?= 46 } owner = { ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_prudential_narrow_banking value < neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } } }
+	else_if = { limit = { var:te_pa_want_law ?= 47 } owner = { ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_directed_credit_development_banks value < neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } } }
+	else_if = { limit = { var:te_pa_want_law ?= 48 } owner = { ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_state_owned_banking value < neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } } }
+	else_if = { limit = { var:te_pa_want_law ?= 51 } owner = { ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_unregulated_donations value < neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } } }
+	else_if = { limit = { var:te_pa_want_law ?= 52 } owner = { ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_donation_limits value < neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } } }
+	else_if = { limit = { var:te_pa_want_law ?= 53 } owner = { ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_publicly_funded_elections value < neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } } }
+	else_if = { limit = { var:te_pa_want_law ?= 54 } owner = { ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_free_trade value < neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } } }
+	else_if = { limit = { var:te_pa_want_law ?= 55 } owner = { ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_protectionism value < neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } } }
+	else_if = { limit = { var:te_pa_want_law ?= 56 } owner = { ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_mercantilism value < neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } } }
+}
+
+# Scope: a country. The movement with the most support that stands for the law numbered by
+# te_pa_pt_law (law_enactment_stance > neutral) and passes the movement trigger TEST, saved as
+# scope:SAVE (cleared first, so none leaves it unset).
+te_pa_gen_pt_mv_for = {
+	clear_saved_scope = $SAVE$
+	if = { limit = { var:te_pa_pt_law ?= 1 } ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_traditionalism value > neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } }
+	else_if = { limit = { var:te_pa_pt_law ?= 2 } ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_interventionism value > neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } }
+	else_if = { limit = { var:te_pa_pt_law ?= 3 } ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_agrarianism value > neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } }
+	else_if = { limit = { var:te_pa_pt_law ?= 4 } ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_industry_banned value > neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } }
+	else_if = { limit = { var:te_pa_pt_law ?= 5 } ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_extraction_economy value > neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } }
+	else_if = { limit = { var:te_pa_pt_law ?= 6 } ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_laissez_faire value > neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } }
+	else_if = { limit = { var:te_pa_pt_law ?= 7 } ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_cooperative_ownership value > neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } }
+	else_if = { limit = { var:te_pa_pt_law ?= 8 } ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_command_economy value > neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } }
+	else_if = { limit = { var:te_pa_pt_law ?= 9 } ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_no_workers_rights value > neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } }
+	else_if = { limit = { var:te_pa_pt_law ?= 10 } ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_regulatory_bodies value > neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } }
+	else_if = { limit = { var:te_pa_pt_law ?= 11 } ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_worker_protections value > neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } }
+	else_if = { limit = { var:te_pa_pt_law ?= 12 } ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_child_labor_allowed value > neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } }
+	else_if = { limit = { var:te_pa_pt_law ?= 14 } ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_compulsory_primary_school value > neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } }
+	else_if = { limit = { var:te_pa_pt_law ?= 15 } ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_guild_system value > neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } }
+	else_if = { limit = { var:te_pa_pt_law ?= 16 } ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_combination_acts value > neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } }
+	else_if = { limit = { var:te_pa_pt_law ?= 17 } ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_anti_strike_laws value > neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } }
+	else_if = { limit = { var:te_pa_pt_law ?= 18 } ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_right_to_associate value > neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } }
+	else_if = { limit = { var:te_pa_pt_law ?= 19 } ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_corporatized_unions value > neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } }
+	else_if = { limit = { var:te_pa_pt_law ?= 20 } ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_factory_councils value > neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } }
+	else_if = { limit = { var:te_pa_pt_law ?= 22 } ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_pro_labor_ministry_of_labor value > neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } }
+	else_if = { limit = { var:te_pa_pt_law ?= 23 } ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_pro_capital_ministry_of_labor value > neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } }
+	else_if = { limit = { var:te_pa_pt_law ?= 24 } ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_guilds_chartered_monopolies value > neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } }
+	else_if = { limit = { var:te_pa_pt_law ?= 25 } ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_freedom_of_contract value > neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } }
+	else_if = { limit = { var:te_pa_pt_law ?= 26 } ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_trust_busting value > neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } }
+	else_if = { limit = { var:te_pa_pt_law ?= 27 } ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_regulated_utilities value > neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } }
+	else_if = { limit = { var:te_pa_pt_law ?= 28 } ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_dirigisme value > neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } }
+	else_if = { limit = { var:te_pa_pt_law ?= 29 } ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_command_cooperative_economy value > neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } }
+	else_if = { limit = { var:te_pa_pt_law ?= 31 } ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_fossil_expansion_moratorium value > neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } }
+	else_if = { limit = { var:te_pa_pt_law ?= 32 } ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_managed_fossil_phaseout value > neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } }
+	else_if = { limit = { var:te_pa_pt_law ?= 33 } ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_unrestricted_automation value > neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } }
+	else_if = { limit = { var:te_pa_pt_law ?= 34 } ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_robot_tax value > neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } }
+	else_if = { limit = { var:te_pa_pt_law ?= 35 } ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_human_labor_quotas value > neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } }
+	else_if = { limit = { var:te_pa_pt_law ?= 36 } ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_automation_dividend value > neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } }
+	else_if = { limit = { var:te_pa_pt_law ?= 37 } ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_no_ip_protection value > neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } }
+	else_if = { limit = { var:te_pa_pt_law ?= 38 } ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_creative_commons value > neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } }
+	else_if = { limit = { var:te_pa_pt_law ?= 39 } ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_traditional_ip_protection value > neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } }
+	else_if = { limit = { var:te_pa_pt_law ?= 40 } ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_strict_ip_protection value > neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } }
+	else_if = { limit = { var:te_pa_pt_law ?= 41 } ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_open_source_innovation value > neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } }
+	else_if = { limit = { var:te_pa_pt_law ?= 42 } ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_state_intellectual_property value > neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } }
+	else_if = { limit = { var:te_pa_pt_law ?= 43 } ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_unregulated_banking value > neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } }
+	else_if = { limit = { var:te_pa_pt_law ?= 44 } ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_free_mutual_banking value > neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } }
+	else_if = { limit = { var:te_pa_pt_law ?= 45 } ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_universal_banking_light_prudence value > neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } }
+	else_if = { limit = { var:te_pa_pt_law ?= 46 } ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_prudential_narrow_banking value > neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } }
+	else_if = { limit = { var:te_pa_pt_law ?= 47 } ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_directed_credit_development_banks value > neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } }
+	else_if = { limit = { var:te_pa_pt_law ?= 48 } ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_state_owned_banking value > neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } }
+	else_if = { limit = { var:te_pa_pt_law ?= 51 } ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_unregulated_donations value > neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } }
+	else_if = { limit = { var:te_pa_pt_law ?= 52 } ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_donation_limits value > neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } }
+	else_if = { limit = { var:te_pa_pt_law ?= 53 } ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_publicly_funded_elections value > neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } }
+	else_if = { limit = { var:te_pa_pt_law ?= 54 } ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_free_trade value > neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } }
+	else_if = { limit = { var:te_pa_pt_law ?= 55 } ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_protectionism value > neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } }
+	else_if = { limit = { var:te_pa_pt_law ?= 56 } ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_mercantilism value > neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } }
+}
+
+# Scope: a country. The movement with the most support that stands against the law numbered by
+# te_pa_pt_law (law_enactment_stance < neutral) and passes the movement trigger TEST, saved as
+# scope:SAVE (cleared first, so none leaves it unset).
+te_pa_gen_pt_mv_against = {
+	clear_saved_scope = $SAVE$
+	if = { limit = { var:te_pa_pt_law ?= 1 } ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_traditionalism value < neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } }
+	else_if = { limit = { var:te_pa_pt_law ?= 2 } ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_interventionism value < neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } }
+	else_if = { limit = { var:te_pa_pt_law ?= 3 } ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_agrarianism value < neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } }
+	else_if = { limit = { var:te_pa_pt_law ?= 4 } ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_industry_banned value < neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } }
+	else_if = { limit = { var:te_pa_pt_law ?= 5 } ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_extraction_economy value < neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } }
+	else_if = { limit = { var:te_pa_pt_law ?= 6 } ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_laissez_faire value < neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } }
+	else_if = { limit = { var:te_pa_pt_law ?= 7 } ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_cooperative_ownership value < neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } }
+	else_if = { limit = { var:te_pa_pt_law ?= 8 } ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_command_economy value < neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } }
+	else_if = { limit = { var:te_pa_pt_law ?= 9 } ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_no_workers_rights value < neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } }
+	else_if = { limit = { var:te_pa_pt_law ?= 10 } ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_regulatory_bodies value < neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } }
+	else_if = { limit = { var:te_pa_pt_law ?= 11 } ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_worker_protections value < neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } }
+	else_if = { limit = { var:te_pa_pt_law ?= 12 } ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_child_labor_allowed value < neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } }
+	else_if = { limit = { var:te_pa_pt_law ?= 14 } ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_compulsory_primary_school value < neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } }
+	else_if = { limit = { var:te_pa_pt_law ?= 15 } ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_guild_system value < neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } }
+	else_if = { limit = { var:te_pa_pt_law ?= 16 } ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_combination_acts value < neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } }
+	else_if = { limit = { var:te_pa_pt_law ?= 17 } ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_anti_strike_laws value < neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } }
+	else_if = { limit = { var:te_pa_pt_law ?= 18 } ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_right_to_associate value < neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } }
+	else_if = { limit = { var:te_pa_pt_law ?= 19 } ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_corporatized_unions value < neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } }
+	else_if = { limit = { var:te_pa_pt_law ?= 20 } ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_factory_councils value < neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } }
+	else_if = { limit = { var:te_pa_pt_law ?= 22 } ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_pro_labor_ministry_of_labor value < neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } }
+	else_if = { limit = { var:te_pa_pt_law ?= 23 } ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_pro_capital_ministry_of_labor value < neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } }
+	else_if = { limit = { var:te_pa_pt_law ?= 24 } ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_guilds_chartered_monopolies value < neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } }
+	else_if = { limit = { var:te_pa_pt_law ?= 25 } ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_freedom_of_contract value < neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } }
+	else_if = { limit = { var:te_pa_pt_law ?= 26 } ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_trust_busting value < neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } }
+	else_if = { limit = { var:te_pa_pt_law ?= 27 } ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_regulated_utilities value < neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } }
+	else_if = { limit = { var:te_pa_pt_law ?= 28 } ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_dirigisme value < neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } }
+	else_if = { limit = { var:te_pa_pt_law ?= 29 } ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_command_cooperative_economy value < neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } }
+	else_if = { limit = { var:te_pa_pt_law ?= 31 } ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_fossil_expansion_moratorium value < neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } }
+	else_if = { limit = { var:te_pa_pt_law ?= 32 } ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_managed_fossil_phaseout value < neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } }
+	else_if = { limit = { var:te_pa_pt_law ?= 33 } ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_unrestricted_automation value < neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } }
+	else_if = { limit = { var:te_pa_pt_law ?= 34 } ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_robot_tax value < neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } }
+	else_if = { limit = { var:te_pa_pt_law ?= 35 } ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_human_labor_quotas value < neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } }
+	else_if = { limit = { var:te_pa_pt_law ?= 36 } ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_automation_dividend value < neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } }
+	else_if = { limit = { var:te_pa_pt_law ?= 37 } ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_no_ip_protection value < neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } }
+	else_if = { limit = { var:te_pa_pt_law ?= 38 } ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_creative_commons value < neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } }
+	else_if = { limit = { var:te_pa_pt_law ?= 39 } ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_traditional_ip_protection value < neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } }
+	else_if = { limit = { var:te_pa_pt_law ?= 40 } ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_strict_ip_protection value < neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } }
+	else_if = { limit = { var:te_pa_pt_law ?= 41 } ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_open_source_innovation value < neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } }
+	else_if = { limit = { var:te_pa_pt_law ?= 42 } ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_state_intellectual_property value < neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } }
+	else_if = { limit = { var:te_pa_pt_law ?= 43 } ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_unregulated_banking value < neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } }
+	else_if = { limit = { var:te_pa_pt_law ?= 44 } ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_free_mutual_banking value < neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } }
+	else_if = { limit = { var:te_pa_pt_law ?= 45 } ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_universal_banking_light_prudence value < neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } }
+	else_if = { limit = { var:te_pa_pt_law ?= 46 } ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_prudential_narrow_banking value < neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } }
+	else_if = { limit = { var:te_pa_pt_law ?= 47 } ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_directed_credit_development_banks value < neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } }
+	else_if = { limit = { var:te_pa_pt_law ?= 48 } ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_state_owned_banking value < neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } }
+	else_if = { limit = { var:te_pa_pt_law ?= 51 } ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_unregulated_donations value < neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } }
+	else_if = { limit = { var:te_pa_pt_law ?= 52 } ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_donation_limits value < neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } }
+	else_if = { limit = { var:te_pa_pt_law ?= 53 } ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_publicly_funded_elections value < neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } }
+	else_if = { limit = { var:te_pa_pt_law ?= 54 } ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_free_trade value < neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } }
+	else_if = { limit = { var:te_pa_pt_law ?= 55 } ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_protectionism value < neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } }
+	else_if = { limit = { var:te_pa_pt_law ?= 56 } ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_mercantilism value < neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } }
 }
 
 # Scope: a company (te_pa_do_expand, Dominance's verb below the cartel's share, § 6.1 stage 1: the firm builds in

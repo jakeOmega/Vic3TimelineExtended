@@ -251,6 +251,19 @@ te_pa_ledger_line = {
 		trigger = { var:te_pa_l_verb ?= 57 }
 		localization_key = te_pa_ledger_verb_57
 	}
+	# The third pass's laws track (te_pa_campaign_effects.txt lists 180-199): the campaign for a law.
+	text = {
+		trigger = { var:te_pa_l_verb ?= 180 }
+		localization_key = te_pa_ledger_verb_180
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 181 }
+		localization_key = te_pa_ledger_verb_181
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 182 }
+		localization_key = te_pa_ledger_verb_182
+	}
 	# Task 6's workforce (te_pa_workforce_effects.txt lists 60-74)
 	text = {
 		trigger = { var:te_pa_l_verb ?= 60 }

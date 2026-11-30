@@ -472,6 +472,11 @@ PA_LEDGER = {
     55: ("outcome", "the government breaks its pledge on a tariff"),
     56: ("outcome", "speeds a law at no cost, on the government's pledge"),
     57: ("outcome", "the pledge on a tariff lapses"),
+    # The third pass's laws track, the campaign for a law (te_pa_campaign_effects.txt; 180-199): its start and end are the
+    # goal's routine (the turn decides them), the law in force an outcome.
+    180: ("routine", "begins to campaign for a law"),
+    181: ("routine", "ends its campaign for a law"),
+    182: ("outcome", "sees the law it campaigned for in force"),
     # Task 6, the workforce (te_pa_workforce_effects.txt)
     60: ("routine", "pays for its workers' welfare"),
     61: ("routine", "hires men to break a strike"),

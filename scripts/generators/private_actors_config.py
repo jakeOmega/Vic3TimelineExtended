@@ -124,7 +124,19 @@ NUMBERS = {
     # wants and +4000 for a state's first power plant. At 0 every ai_value is written with no pull line and the state
     # writes nothing: the build to time the investment pass against.
     "concession_pull": 2000,
+    # The campaign for a law (the third pass's laws track, docs/superpowers/specs/2026-11-30-pa-third-pass-laws-design.md
+    # L1): the firms' money behind a political movement, or against it, moves its pull on pops in every state of the
+    # country by this much at its full total (te_pa_camp_mv_full_units; the generated te_pa_mvmoney_<movement>, one
+    # signed modifier a movement type, applied with the signed total over its full figure, -1 to 1). The design's
+    # first guess: a quarter, as a law of the Labour Associations group moves the labor movement by 5 to 10.
+    "camp_mv_cap": 0.25,
 }
+
+# The campaign for a law (L2): the enactment chance has no script value the mod has seen stored, so it is read as a
+# ladder of comparisons (enactment_chance_for_law = { target = law_type:<law> value > N }, the form read in game on
+# 2026-11-30) in steps of this size from 0 to 1, a binary search of five comparisons a reading; the surfaces show the
+# step reached ("about 20%").
+CHANCE_STEP = 0.05
 
 # The concession's pull on vanilla's buildings (gen_pa_concession_pull.py): False writes its INJECT file with no
 # INJECT in it, the fallback if the engine turns out to sum an INJECTed ai_value with vanilla's field rather than
@@ -1032,8 +1044,9 @@ IDEOLOGY_BUSINESS = {
 @dataclass(frozen=True)
 class NameLoc:
     key: str        # the customizable localization's key
-    kind: str       # "good", "law", "ig" (an interest group type, numbered by key from 1) or "tech" (a
-                    # researchable technology, numbered by key from 1: Plan.research)
+    kind: str       # "good", "law", "ig" (an interest group type, numbered by key from 1), "tech" (a
+                    # researchable technology, numbered by key from 1: Plan.research) or "movement" (a political
+                    # movement type, numbered by key from 1: Plan.movements)
     variable: str   # the variable holding the index
     scope: str = "container"  # the custom loc's type: a script container's variable, or a country's
 
@@ -1065,6 +1078,14 @@ NAME_LOCS = (
     NameLoc("te_pa_row_pl_good", "good", "te_pa_r_pl_good"),
     # technology (Task 7): the technology a ledger line's research or theft went to
     NameLoc("te_pa_ledger_tech", "tech", "te_pa_l_tech"),
+    # the campaign for a law (the third pass's laws track): the law a firm campaigns for and the movement that stands
+    # most against it, on its row (the page's line); the movement a ledger line's money went to or against; the
+    # movement against a petition's law (the petition box, te_pa.4); the Politics section's movement rows
+    NameLoc("te_pa_row_camp_law", "law", "te_pa_r_camp_law"),
+    NameLoc("te_pa_row_camp_mv", "movement", "te_pa_r_camp_opp_mv"),
+    NameLoc("te_pa_ledger_mv", "movement", "te_pa_l_mv"),
+    NameLoc("te_pa_pt_mv_name", "movement", "te_pa_pt_opp_mv", "country"),
+    NameLoc("te_pa_pv_mv_name", "movement", "te_pa_pv_mv"),
 )
 
 # The law tooltip's firms (gen_law_effects_gui.py's Private Actors firms block; private_actors.md § Politics at

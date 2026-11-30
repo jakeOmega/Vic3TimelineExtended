@@ -1,4 +1,4 @@
-"""Private Actors, the chassis (docs/systems/mod_systems/private_actors.md; plan Task 2).
+﻿"""Private Actors, the chassis (docs/systems/mod_systems/private_actors.md; plan Task 2).
 
 What is pinned here:
 
@@ -480,8 +480,9 @@ class LedgerTest(unittest.TestCase):
         lines = self.lines("te_pa_ledger_line", "te_pa_l_verb")
         for verb in sorted(verbs):
             with self.subTest(verb=verb):
-                # plan § Storage: codes run 1-159; the second pass's Concessions track adds 160-179
-                self.assertLessEqual(verb, 179, "codes run 1-179")
+                # plan § Storage: codes run 1-159; the second pass's Concessions track adds 160-179; the third pass's
+                # laws track 180-199 (the campaign for a law, te_pa_campaign_effects.txt)
+                self.assertLessEqual(verb, 199, "codes run 1-199")
                 self.assertIn(str(verb), lines)
                 self.assertIn(lines[str(verb)], self.loc)
         self.assertIn(lines["fallback"], self.loc)

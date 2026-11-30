@@ -967,6 +967,8 @@ te_pa_row_sync = {
 	te_pa_bd_write = yes
 	# The QoL pass: the Watch line's readings, what may change at its next turn (te_pa_watch_write).
 	te_pa_watch_write = yes
+	# The third pass's laws track: its campaign for a law, on the row (te_pa_campaign_effects.txt).
+	te_pa_camp_row_sync = yes
 	set_variable = { name = te_pa_pr_defy_shown value = 0 }
 	if = {
 		limit = { te_pa_pr_defying = yes }
@@ -1198,6 +1200,16 @@ te_pa_row_sync = {
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_pr_defy_shown TO = te_pa_r_defy }
 		te_pa_copy_scope = { FIRM = te_pa_sync_firm FROM = te_pa_pr_defy TO = te_pa_r_defy_state }
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_pp_shown TO = te_pa_r_pp_months }
+		# The third pass's laws track: its campaign for a law (te_pa_camp_row_sync wrote the _shown figures): the law, the
+		# chance read at its last turn, what holds it from a petition, the country's wait left, the months it has
+		# campaigned, and the movement with most support against it and its mood. 0 while it does not campaign.
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_camp_law TO = te_pa_r_camp_law }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_camp_chance TO = te_pa_r_camp_chance }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_camp_status_shown TO = te_pa_r_camp_status }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_camp_gap_shown TO = te_pa_r_camp_gap }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_camp_months_shown TO = te_pa_r_camp_months }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_camp_opp_mv TO = te_pa_r_camp_opp_mv }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_camp_opp_mood TO = te_pa_r_camp_opp_mood }
 		# The QoL pass's Watch line (te_pa_watch_write): the goal that may take its place and by how much it trails,
 		# its cartel's floor of Market Power while it nears it, a petition for relief coming, its most troubled
 		# concession nearing the petition for protection.
@@ -1711,6 +1723,9 @@ te_pa_resume = {
 	te_pa_actions_resume = yes
 	# The Concessions track's C5: the government's pledges of investment rights (te_pa_rights_effects.txt).
 	te_pa_rights_resume = yes
+	# The third pass's laws track: the country's wait between law petitions, and each campaign's start
+	# (te_pa_campaign_effects.txt).
+	te_pa_camp_resume = yes
 }
 
 # Company scope (scope:te_pa_home its country, which holds te_pa_off_gap: te_pa_resume). The month index the firm's

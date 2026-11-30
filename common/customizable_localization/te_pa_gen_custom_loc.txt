@@ -2,11 +2,11 @@
 # Private Actors, the firms' sectors: docs/superpowers/specs/2026-11-28-actors-firms-design.md
 # (§ 5.1, § 8.1, § 10.1). Hand-set inputs: scripts/generators/private_actors_config.py.
 
-# A good's, a law's, an interest group's or a technology's name from the index a firm's readings carry, read
-# from a script container that holds a copy, or from a country (private_actors_config.NAME_LOCS):
-# [ScriptContainer.GetCustom('<key>')], [Country.GetCustom('<key>')]. Goods, interest groups and technologies
-# (every researchable one) are numbered by key from 1, laws in the law table's order from 1; a name key is the
-# good's, law's, group's or technology's own.
+# A good's, a law's, an interest group's, a technology's or a political movement's name from the index a firm's
+# readings carry, read from a script container that holds a copy, or from a country
+# (private_actors_config.NAME_LOCS): [ScriptContainer.GetCustom('<key>')], [Country.GetCustom('<key>')]. Goods,
+# interest groups, technologies (every researchable one) and movement types are numbered by key from 1, laws
+# in the law table's order from 1; a name key is the good's, law's, group's, technology's or movement's own.
 
 # good from var:te_pa_r_reason_good
 te_pa_row_reason_good = {
@@ -4588,6 +4588,995 @@ te_pa_ledger_tech = {
 	}
 	text = {
 		localization_key = te_pa_tech_unknown
+	}
+}
+
+# law from var:te_pa_r_camp_law
+te_pa_row_camp_law = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { var:te_pa_r_camp_law ?= 1 }
+		localization_key = law_traditionalism
+	}
+	text = {
+		trigger = { var:te_pa_r_camp_law ?= 2 }
+		localization_key = law_interventionism
+	}
+	text = {
+		trigger = { var:te_pa_r_camp_law ?= 3 }
+		localization_key = law_agrarianism
+	}
+	text = {
+		trigger = { var:te_pa_r_camp_law ?= 4 }
+		localization_key = law_industry_banned
+	}
+	text = {
+		trigger = { var:te_pa_r_camp_law ?= 5 }
+		localization_key = law_extraction_economy
+	}
+	text = {
+		trigger = { var:te_pa_r_camp_law ?= 6 }
+		localization_key = law_laissez_faire
+	}
+	text = {
+		trigger = { var:te_pa_r_camp_law ?= 7 }
+		localization_key = law_cooperative_ownership
+	}
+	text = {
+		trigger = { var:te_pa_r_camp_law ?= 8 }
+		localization_key = law_command_economy
+	}
+	text = {
+		trigger = { var:te_pa_r_camp_law ?= 9 }
+		localization_key = law_no_workers_rights
+	}
+	text = {
+		trigger = { var:te_pa_r_camp_law ?= 10 }
+		localization_key = law_regulatory_bodies
+	}
+	text = {
+		trigger = { var:te_pa_r_camp_law ?= 11 }
+		localization_key = law_worker_protections
+	}
+	text = {
+		trigger = { var:te_pa_r_camp_law ?= 12 }
+		localization_key = law_child_labor_allowed
+	}
+	text = {
+		trigger = { var:te_pa_r_camp_law ?= 13 }
+		localization_key = law_restricted_child_labor
+	}
+	text = {
+		trigger = { var:te_pa_r_camp_law ?= 14 }
+		localization_key = law_compulsory_primary_school
+	}
+	text = {
+		trigger = { var:te_pa_r_camp_law ?= 15 }
+		localization_key = law_guild_system
+	}
+	text = {
+		trigger = { var:te_pa_r_camp_law ?= 16 }
+		localization_key = law_combination_acts
+	}
+	text = {
+		trigger = { var:te_pa_r_camp_law ?= 17 }
+		localization_key = law_anti_strike_laws
+	}
+	text = {
+		trigger = { var:te_pa_r_camp_law ?= 18 }
+		localization_key = law_right_to_associate
+	}
+	text = {
+		trigger = { var:te_pa_r_camp_law ?= 19 }
+		localization_key = law_corporatized_unions
+	}
+	text = {
+		trigger = { var:te_pa_r_camp_law ?= 20 }
+		localization_key = law_factory_councils
+	}
+	text = {
+		trigger = { var:te_pa_r_camp_law ?= 21 }
+		localization_key = law_no_ministry_of_labor
+	}
+	text = {
+		trigger = { var:te_pa_r_camp_law ?= 22 }
+		localization_key = law_pro_labor_ministry_of_labor
+	}
+	text = {
+		trigger = { var:te_pa_r_camp_law ?= 23 }
+		localization_key = law_pro_capital_ministry_of_labor
+	}
+	text = {
+		trigger = { var:te_pa_r_camp_law ?= 24 }
+		localization_key = law_guilds_chartered_monopolies
+	}
+	text = {
+		trigger = { var:te_pa_r_camp_law ?= 25 }
+		localization_key = law_freedom_of_contract
+	}
+	text = {
+		trigger = { var:te_pa_r_camp_law ?= 26 }
+		localization_key = law_trust_busting
+	}
+	text = {
+		trigger = { var:te_pa_r_camp_law ?= 27 }
+		localization_key = law_regulated_utilities
+	}
+	text = {
+		trigger = { var:te_pa_r_camp_law ?= 28 }
+		localization_key = law_dirigisme
+	}
+	text = {
+		trigger = { var:te_pa_r_camp_law ?= 29 }
+		localization_key = law_command_cooperative_economy
+	}
+	text = {
+		trigger = { var:te_pa_r_camp_law ?= 30 }
+		localization_key = law_unrestricted_extraction
+	}
+	text = {
+		trigger = { var:te_pa_r_camp_law ?= 31 }
+		localization_key = law_fossil_expansion_moratorium
+	}
+	text = {
+		trigger = { var:te_pa_r_camp_law ?= 32 }
+		localization_key = law_managed_fossil_phaseout
+	}
+	text = {
+		trigger = { var:te_pa_r_camp_law ?= 33 }
+		localization_key = law_unrestricted_automation
+	}
+	text = {
+		trigger = { var:te_pa_r_camp_law ?= 34 }
+		localization_key = law_robot_tax
+	}
+	text = {
+		trigger = { var:te_pa_r_camp_law ?= 35 }
+		localization_key = law_human_labor_quotas
+	}
+	text = {
+		trigger = { var:te_pa_r_camp_law ?= 36 }
+		localization_key = law_automation_dividend
+	}
+	text = {
+		trigger = { var:te_pa_r_camp_law ?= 37 }
+		localization_key = law_no_ip_protection
+	}
+	text = {
+		trigger = { var:te_pa_r_camp_law ?= 38 }
+		localization_key = law_creative_commons
+	}
+	text = {
+		trigger = { var:te_pa_r_camp_law ?= 39 }
+		localization_key = law_traditional_ip_protection
+	}
+	text = {
+		trigger = { var:te_pa_r_camp_law ?= 40 }
+		localization_key = law_strict_ip_protection
+	}
+	text = {
+		trigger = { var:te_pa_r_camp_law ?= 41 }
+		localization_key = law_open_source_innovation
+	}
+	text = {
+		trigger = { var:te_pa_r_camp_law ?= 42 }
+		localization_key = law_state_intellectual_property
+	}
+	text = {
+		trigger = { var:te_pa_r_camp_law ?= 43 }
+		localization_key = law_unregulated_banking
+	}
+	text = {
+		trigger = { var:te_pa_r_camp_law ?= 44 }
+		localization_key = law_free_mutual_banking
+	}
+	text = {
+		trigger = { var:te_pa_r_camp_law ?= 45 }
+		localization_key = law_universal_banking_light_prudence
+	}
+	text = {
+		trigger = { var:te_pa_r_camp_law ?= 46 }
+		localization_key = law_prudential_narrow_banking
+	}
+	text = {
+		trigger = { var:te_pa_r_camp_law ?= 47 }
+		localization_key = law_directed_credit_development_banks
+	}
+	text = {
+		trigger = { var:te_pa_r_camp_law ?= 48 }
+		localization_key = law_state_owned_banking
+	}
+	text = {
+		trigger = { var:te_pa_r_camp_law ?= 49 }
+		localization_key = law_central_bank_independence
+	}
+	text = {
+		trigger = { var:te_pa_r_camp_law ?= 50 }
+		localization_key = law_no_campaign_finance_laws
+	}
+	text = {
+		trigger = { var:te_pa_r_camp_law ?= 51 }
+		localization_key = law_unregulated_donations
+	}
+	text = {
+		trigger = { var:te_pa_r_camp_law ?= 52 }
+		localization_key = law_donation_limits
+	}
+	text = {
+		trigger = { var:te_pa_r_camp_law ?= 53 }
+		localization_key = law_publicly_funded_elections
+	}
+	text = {
+		trigger = { var:te_pa_r_camp_law ?= 54 }
+		localization_key = law_free_trade
+	}
+	text = {
+		trigger = { var:te_pa_r_camp_law ?= 55 }
+		localization_key = law_protectionism
+	}
+	text = {
+		trigger = { var:te_pa_r_camp_law ?= 56 }
+		localization_key = law_mercantilism
+	}
+	text = {
+		localization_key = te_pa_law_unknown
+	}
+}
+
+# movement from var:te_pa_r_camp_opp_mv
+te_pa_row_camp_mv = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { var:te_pa_r_camp_opp_mv ?= 1 }
+		localization_key = movement_anarchist
+	}
+	text = {
+		trigger = { var:te_pa_r_camp_opp_mv ?= 2 }
+		localization_key = movement_anti_communist
+	}
+	text = {
+		trigger = { var:te_pa_r_camp_opp_mv ?= 3 }
+		localization_key = movement_anti_slavery
+	}
+	text = {
+		trigger = { var:te_pa_r_camp_opp_mv ?= 4 }
+		localization_key = movement_anti_war
+	}
+	text = {
+		trigger = { var:te_pa_r_camp_opp_mv ?= 5 }
+		localization_key = movement_bonapartist
+	}
+	text = {
+		trigger = { var:te_pa_r_camp_opp_mv ?= 6 }
+		localization_key = movement_carlist
+	}
+	text = {
+		trigger = { var:te_pa_r_camp_opp_mv ?= 7 }
+		localization_key = movement_civil_rights
+	}
+	text = {
+		trigger = { var:te_pa_r_camp_opp_mv ?= 8 }
+		localization_key = movement_communist
+	}
+	text = {
+		trigger = { var:te_pa_r_camp_opp_mv ?= 9 }
+		localization_key = movement_corporatist
+	}
+	text = {
+		trigger = { var:te_pa_r_camp_opp_mv ?= 10 }
+		localization_key = movement_cossack
+	}
+	text = {
+		trigger = { var:te_pa_r_camp_opp_mv ?= 11 }
+		localization_key = movement_cultural_majority
+	}
+	text = {
+		trigger = { var:te_pa_r_camp_opp_mv ?= 12 }
+		localization_key = movement_cultural_minority
+	}
+	text = {
+		trigger = { var:te_pa_r_camp_opp_mv ?= 13 }
+		localization_key = movement_dominican_national
+	}
+	text = {
+		trigger = { var:te_pa_r_camp_opp_mv ?= 14 }
+		localization_key = movement_environmental
+	}
+	text = {
+		trigger = { var:te_pa_r_camp_opp_mv ?= 15 }
+		localization_key = movement_fascist
+	}
+	text = {
+		trigger = { var:te_pa_r_camp_opp_mv ?= 16 }
+		localization_key = movement_feminist
+	}
+	text = {
+		trigger = { var:te_pa_r_camp_opp_mv ?= 17 }
+		localization_key = movement_german_national
+	}
+	text = {
+		trigger = { var:te_pa_r_camp_opp_mv ?= 18 }
+		localization_key = movement_hindu_nationalist
+	}
+	text = {
+		trigger = { var:te_pa_r_camp_opp_mv ?= 19 }
+		localization_key = movement_india_pan_national
+	}
+	text = {
+		trigger = { var:te_pa_r_camp_opp_mv ?= 20 }
+		localization_key = movement_italian_national
+	}
+	text = {
+		trigger = { var:te_pa_r_camp_opp_mv ?= 21 }
+		localization_key = movement_labor
+	}
+	text = {
+		trigger = { var:te_pa_r_camp_opp_mv ?= 22 }
+		localization_key = movement_land_reform
+	}
+	text = {
+		trigger = { var:te_pa_r_camp_opp_mv ?= 23 }
+		localization_key = movement_legitimist
+	}
+	text = {
+		trigger = { var:te_pa_r_camp_opp_mv ?= 24 }
+		localization_key = movement_liberal
+	}
+	text = {
+		trigger = { var:te_pa_r_camp_opp_mv ?= 25 }
+		localization_key = movement_meiji_restorationist
+	}
+	text = {
+		trigger = { var:te_pa_r_camp_opp_mv ?= 26 }
+		localization_key = movement_miguelist
+	}
+	text = {
+		trigger = { var:te_pa_r_camp_opp_mv ?= 27 }
+		localization_key = movement_minority_rights
+	}
+	text = {
+		trigger = { var:te_pa_r_camp_opp_mv ?= 28 }
+		localization_key = movement_modernizer
+	}
+	text = {
+		trigger = { var:te_pa_r_camp_opp_mv ?= 29 }
+		localization_key = movement_muslim_nationalist
+	}
+	text = {
+		trigger = { var:te_pa_r_camp_opp_mv ?= 30 }
+		localization_key = movement_nihilist
+	}
+	text = {
+		trigger = { var:te_pa_r_camp_opp_mv ?= 31 }
+		localization_key = movement_orleanist
+	}
+	text = {
+		trigger = { var:te_pa_r_camp_opp_mv ?= 32 }
+		localization_key = movement_positivist
+	}
+	text = {
+		trigger = { var:te_pa_r_camp_opp_mv ?= 33 }
+		localization_key = movement_pro_slavery
+	}
+	text = {
+		trigger = { var:te_pa_r_camp_opp_mv ?= 34 }
+		localization_key = movement_radical
+	}
+	text = {
+		trigger = { var:te_pa_r_camp_opp_mv ?= 35 }
+		localization_key = movement_reactionary
+	}
+	text = {
+		trigger = { var:te_pa_r_camp_opp_mv ?= 36 }
+		localization_key = movement_religious_majority
+	}
+	text = {
+		trigger = { var:te_pa_r_camp_opp_mv ?= 37 }
+		localization_key = movement_religious_minority
+	}
+	text = {
+		trigger = { var:te_pa_r_camp_opp_mv ?= 38 }
+		localization_key = movement_royalist_absolutist
+	}
+	text = {
+		trigger = { var:te_pa_r_camp_opp_mv ?= 39 }
+		localization_key = movement_royalist_constitutional
+	}
+	text = {
+		trigger = { var:te_pa_r_camp_opp_mv ?= 40 }
+		localization_key = movement_slave_revolt
+	}
+	text = {
+		trigger = { var:te_pa_r_camp_opp_mv ?= 41 }
+		localization_key = movement_socialist
+	}
+	text = {
+		trigger = { var:te_pa_r_camp_opp_mv ?= 42 }
+		localization_key = movement_tokugawa_loyalist
+	}
+	text = {
+		trigger = { var:te_pa_r_camp_opp_mv ?= 43 }
+		localization_key = movement_transhumanist
+	}
+	text = {
+		trigger = { var:te_pa_r_camp_opp_mv ?= 44 }
+		localization_key = movement_utilitarian
+	}
+	text = {
+		trigger = { var:te_pa_r_camp_opp_mv ?= 45 }
+		localization_key = movement_yugoslav_national
+	}
+	text = {
+		localization_key = te_pa_mv_unknown
+	}
+}
+
+# movement from var:te_pa_l_mv
+te_pa_ledger_mv = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { var:te_pa_l_mv ?= 1 }
+		localization_key = movement_anarchist
+	}
+	text = {
+		trigger = { var:te_pa_l_mv ?= 2 }
+		localization_key = movement_anti_communist
+	}
+	text = {
+		trigger = { var:te_pa_l_mv ?= 3 }
+		localization_key = movement_anti_slavery
+	}
+	text = {
+		trigger = { var:te_pa_l_mv ?= 4 }
+		localization_key = movement_anti_war
+	}
+	text = {
+		trigger = { var:te_pa_l_mv ?= 5 }
+		localization_key = movement_bonapartist
+	}
+	text = {
+		trigger = { var:te_pa_l_mv ?= 6 }
+		localization_key = movement_carlist
+	}
+	text = {
+		trigger = { var:te_pa_l_mv ?= 7 }
+		localization_key = movement_civil_rights
+	}
+	text = {
+		trigger = { var:te_pa_l_mv ?= 8 }
+		localization_key = movement_communist
+	}
+	text = {
+		trigger = { var:te_pa_l_mv ?= 9 }
+		localization_key = movement_corporatist
+	}
+	text = {
+		trigger = { var:te_pa_l_mv ?= 10 }
+		localization_key = movement_cossack
+	}
+	text = {
+		trigger = { var:te_pa_l_mv ?= 11 }
+		localization_key = movement_cultural_majority
+	}
+	text = {
+		trigger = { var:te_pa_l_mv ?= 12 }
+		localization_key = movement_cultural_minority
+	}
+	text = {
+		trigger = { var:te_pa_l_mv ?= 13 }
+		localization_key = movement_dominican_national
+	}
+	text = {
+		trigger = { var:te_pa_l_mv ?= 14 }
+		localization_key = movement_environmental
+	}
+	text = {
+		trigger = { var:te_pa_l_mv ?= 15 }
+		localization_key = movement_fascist
+	}
+	text = {
+		trigger = { var:te_pa_l_mv ?= 16 }
+		localization_key = movement_feminist
+	}
+	text = {
+		trigger = { var:te_pa_l_mv ?= 17 }
+		localization_key = movement_german_national
+	}
+	text = {
+		trigger = { var:te_pa_l_mv ?= 18 }
+		localization_key = movement_hindu_nationalist
+	}
+	text = {
+		trigger = { var:te_pa_l_mv ?= 19 }
+		localization_key = movement_india_pan_national
+	}
+	text = {
+		trigger = { var:te_pa_l_mv ?= 20 }
+		localization_key = movement_italian_national
+	}
+	text = {
+		trigger = { var:te_pa_l_mv ?= 21 }
+		localization_key = movement_labor
+	}
+	text = {
+		trigger = { var:te_pa_l_mv ?= 22 }
+		localization_key = movement_land_reform
+	}
+	text = {
+		trigger = { var:te_pa_l_mv ?= 23 }
+		localization_key = movement_legitimist
+	}
+	text = {
+		trigger = { var:te_pa_l_mv ?= 24 }
+		localization_key = movement_liberal
+	}
+	text = {
+		trigger = { var:te_pa_l_mv ?= 25 }
+		localization_key = movement_meiji_restorationist
+	}
+	text = {
+		trigger = { var:te_pa_l_mv ?= 26 }
+		localization_key = movement_miguelist
+	}
+	text = {
+		trigger = { var:te_pa_l_mv ?= 27 }
+		localization_key = movement_minority_rights
+	}
+	text = {
+		trigger = { var:te_pa_l_mv ?= 28 }
+		localization_key = movement_modernizer
+	}
+	text = {
+		trigger = { var:te_pa_l_mv ?= 29 }
+		localization_key = movement_muslim_nationalist
+	}
+	text = {
+		trigger = { var:te_pa_l_mv ?= 30 }
+		localization_key = movement_nihilist
+	}
+	text = {
+		trigger = { var:te_pa_l_mv ?= 31 }
+		localization_key = movement_orleanist
+	}
+	text = {
+		trigger = { var:te_pa_l_mv ?= 32 }
+		localization_key = movement_positivist
+	}
+	text = {
+		trigger = { var:te_pa_l_mv ?= 33 }
+		localization_key = movement_pro_slavery
+	}
+	text = {
+		trigger = { var:te_pa_l_mv ?= 34 }
+		localization_key = movement_radical
+	}
+	text = {
+		trigger = { var:te_pa_l_mv ?= 35 }
+		localization_key = movement_reactionary
+	}
+	text = {
+		trigger = { var:te_pa_l_mv ?= 36 }
+		localization_key = movement_religious_majority
+	}
+	text = {
+		trigger = { var:te_pa_l_mv ?= 37 }
+		localization_key = movement_religious_minority
+	}
+	text = {
+		trigger = { var:te_pa_l_mv ?= 38 }
+		localization_key = movement_royalist_absolutist
+	}
+	text = {
+		trigger = { var:te_pa_l_mv ?= 39 }
+		localization_key = movement_royalist_constitutional
+	}
+	text = {
+		trigger = { var:te_pa_l_mv ?= 40 }
+		localization_key = movement_slave_revolt
+	}
+	text = {
+		trigger = { var:te_pa_l_mv ?= 41 }
+		localization_key = movement_socialist
+	}
+	text = {
+		trigger = { var:te_pa_l_mv ?= 42 }
+		localization_key = movement_tokugawa_loyalist
+	}
+	text = {
+		trigger = { var:te_pa_l_mv ?= 43 }
+		localization_key = movement_transhumanist
+	}
+	text = {
+		trigger = { var:te_pa_l_mv ?= 44 }
+		localization_key = movement_utilitarian
+	}
+	text = {
+		trigger = { var:te_pa_l_mv ?= 45 }
+		localization_key = movement_yugoslav_national
+	}
+	text = {
+		localization_key = te_pa_mv_unknown
+	}
+}
+
+# movement from var:te_pa_pt_opp_mv
+te_pa_pt_mv_name = {
+	type = country
+	random_valid = no
+	text = {
+		trigger = { var:te_pa_pt_opp_mv ?= 1 }
+		localization_key = movement_anarchist
+	}
+	text = {
+		trigger = { var:te_pa_pt_opp_mv ?= 2 }
+		localization_key = movement_anti_communist
+	}
+	text = {
+		trigger = { var:te_pa_pt_opp_mv ?= 3 }
+		localization_key = movement_anti_slavery
+	}
+	text = {
+		trigger = { var:te_pa_pt_opp_mv ?= 4 }
+		localization_key = movement_anti_war
+	}
+	text = {
+		trigger = { var:te_pa_pt_opp_mv ?= 5 }
+		localization_key = movement_bonapartist
+	}
+	text = {
+		trigger = { var:te_pa_pt_opp_mv ?= 6 }
+		localization_key = movement_carlist
+	}
+	text = {
+		trigger = { var:te_pa_pt_opp_mv ?= 7 }
+		localization_key = movement_civil_rights
+	}
+	text = {
+		trigger = { var:te_pa_pt_opp_mv ?= 8 }
+		localization_key = movement_communist
+	}
+	text = {
+		trigger = { var:te_pa_pt_opp_mv ?= 9 }
+		localization_key = movement_corporatist
+	}
+	text = {
+		trigger = { var:te_pa_pt_opp_mv ?= 10 }
+		localization_key = movement_cossack
+	}
+	text = {
+		trigger = { var:te_pa_pt_opp_mv ?= 11 }
+		localization_key = movement_cultural_majority
+	}
+	text = {
+		trigger = { var:te_pa_pt_opp_mv ?= 12 }
+		localization_key = movement_cultural_minority
+	}
+	text = {
+		trigger = { var:te_pa_pt_opp_mv ?= 13 }
+		localization_key = movement_dominican_national
+	}
+	text = {
+		trigger = { var:te_pa_pt_opp_mv ?= 14 }
+		localization_key = movement_environmental
+	}
+	text = {
+		trigger = { var:te_pa_pt_opp_mv ?= 15 }
+		localization_key = movement_fascist
+	}
+	text = {
+		trigger = { var:te_pa_pt_opp_mv ?= 16 }
+		localization_key = movement_feminist
+	}
+	text = {
+		trigger = { var:te_pa_pt_opp_mv ?= 17 }
+		localization_key = movement_german_national
+	}
+	text = {
+		trigger = { var:te_pa_pt_opp_mv ?= 18 }
+		localization_key = movement_hindu_nationalist
+	}
+	text = {
+		trigger = { var:te_pa_pt_opp_mv ?= 19 }
+		localization_key = movement_india_pan_national
+	}
+	text = {
+		trigger = { var:te_pa_pt_opp_mv ?= 20 }
+		localization_key = movement_italian_national
+	}
+	text = {
+		trigger = { var:te_pa_pt_opp_mv ?= 21 }
+		localization_key = movement_labor
+	}
+	text = {
+		trigger = { var:te_pa_pt_opp_mv ?= 22 }
+		localization_key = movement_land_reform
+	}
+	text = {
+		trigger = { var:te_pa_pt_opp_mv ?= 23 }
+		localization_key = movement_legitimist
+	}
+	text = {
+		trigger = { var:te_pa_pt_opp_mv ?= 24 }
+		localization_key = movement_liberal
+	}
+	text = {
+		trigger = { var:te_pa_pt_opp_mv ?= 25 }
+		localization_key = movement_meiji_restorationist
+	}
+	text = {
+		trigger = { var:te_pa_pt_opp_mv ?= 26 }
+		localization_key = movement_miguelist
+	}
+	text = {
+		trigger = { var:te_pa_pt_opp_mv ?= 27 }
+		localization_key = movement_minority_rights
+	}
+	text = {
+		trigger = { var:te_pa_pt_opp_mv ?= 28 }
+		localization_key = movement_modernizer
+	}
+	text = {
+		trigger = { var:te_pa_pt_opp_mv ?= 29 }
+		localization_key = movement_muslim_nationalist
+	}
+	text = {
+		trigger = { var:te_pa_pt_opp_mv ?= 30 }
+		localization_key = movement_nihilist
+	}
+	text = {
+		trigger = { var:te_pa_pt_opp_mv ?= 31 }
+		localization_key = movement_orleanist
+	}
+	text = {
+		trigger = { var:te_pa_pt_opp_mv ?= 32 }
+		localization_key = movement_positivist
+	}
+	text = {
+		trigger = { var:te_pa_pt_opp_mv ?= 33 }
+		localization_key = movement_pro_slavery
+	}
+	text = {
+		trigger = { var:te_pa_pt_opp_mv ?= 34 }
+		localization_key = movement_radical
+	}
+	text = {
+		trigger = { var:te_pa_pt_opp_mv ?= 35 }
+		localization_key = movement_reactionary
+	}
+	text = {
+		trigger = { var:te_pa_pt_opp_mv ?= 36 }
+		localization_key = movement_religious_majority
+	}
+	text = {
+		trigger = { var:te_pa_pt_opp_mv ?= 37 }
+		localization_key = movement_religious_minority
+	}
+	text = {
+		trigger = { var:te_pa_pt_opp_mv ?= 38 }
+		localization_key = movement_royalist_absolutist
+	}
+	text = {
+		trigger = { var:te_pa_pt_opp_mv ?= 39 }
+		localization_key = movement_royalist_constitutional
+	}
+	text = {
+		trigger = { var:te_pa_pt_opp_mv ?= 40 }
+		localization_key = movement_slave_revolt
+	}
+	text = {
+		trigger = { var:te_pa_pt_opp_mv ?= 41 }
+		localization_key = movement_socialist
+	}
+	text = {
+		trigger = { var:te_pa_pt_opp_mv ?= 42 }
+		localization_key = movement_tokugawa_loyalist
+	}
+	text = {
+		trigger = { var:te_pa_pt_opp_mv ?= 43 }
+		localization_key = movement_transhumanist
+	}
+	text = {
+		trigger = { var:te_pa_pt_opp_mv ?= 44 }
+		localization_key = movement_utilitarian
+	}
+	text = {
+		trigger = { var:te_pa_pt_opp_mv ?= 45 }
+		localization_key = movement_yugoslav_national
+	}
+	text = {
+		localization_key = te_pa_mv_unknown
+	}
+}
+
+# movement from var:te_pa_pv_mv
+te_pa_pv_mv_name = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { var:te_pa_pv_mv ?= 1 }
+		localization_key = movement_anarchist
+	}
+	text = {
+		trigger = { var:te_pa_pv_mv ?= 2 }
+		localization_key = movement_anti_communist
+	}
+	text = {
+		trigger = { var:te_pa_pv_mv ?= 3 }
+		localization_key = movement_anti_slavery
+	}
+	text = {
+		trigger = { var:te_pa_pv_mv ?= 4 }
+		localization_key = movement_anti_war
+	}
+	text = {
+		trigger = { var:te_pa_pv_mv ?= 5 }
+		localization_key = movement_bonapartist
+	}
+	text = {
+		trigger = { var:te_pa_pv_mv ?= 6 }
+		localization_key = movement_carlist
+	}
+	text = {
+		trigger = { var:te_pa_pv_mv ?= 7 }
+		localization_key = movement_civil_rights
+	}
+	text = {
+		trigger = { var:te_pa_pv_mv ?= 8 }
+		localization_key = movement_communist
+	}
+	text = {
+		trigger = { var:te_pa_pv_mv ?= 9 }
+		localization_key = movement_corporatist
+	}
+	text = {
+		trigger = { var:te_pa_pv_mv ?= 10 }
+		localization_key = movement_cossack
+	}
+	text = {
+		trigger = { var:te_pa_pv_mv ?= 11 }
+		localization_key = movement_cultural_majority
+	}
+	text = {
+		trigger = { var:te_pa_pv_mv ?= 12 }
+		localization_key = movement_cultural_minority
+	}
+	text = {
+		trigger = { var:te_pa_pv_mv ?= 13 }
+		localization_key = movement_dominican_national
+	}
+	text = {
+		trigger = { var:te_pa_pv_mv ?= 14 }
+		localization_key = movement_environmental
+	}
+	text = {
+		trigger = { var:te_pa_pv_mv ?= 15 }
+		localization_key = movement_fascist
+	}
+	text = {
+		trigger = { var:te_pa_pv_mv ?= 16 }
+		localization_key = movement_feminist
+	}
+	text = {
+		trigger = { var:te_pa_pv_mv ?= 17 }
+		localization_key = movement_german_national
+	}
+	text = {
+		trigger = { var:te_pa_pv_mv ?= 18 }
+		localization_key = movement_hindu_nationalist
+	}
+	text = {
+		trigger = { var:te_pa_pv_mv ?= 19 }
+		localization_key = movement_india_pan_national
+	}
+	text = {
+		trigger = { var:te_pa_pv_mv ?= 20 }
+		localization_key = movement_italian_national
+	}
+	text = {
+		trigger = { var:te_pa_pv_mv ?= 21 }
+		localization_key = movement_labor
+	}
+	text = {
+		trigger = { var:te_pa_pv_mv ?= 22 }
+		localization_key = movement_land_reform
+	}
+	text = {
+		trigger = { var:te_pa_pv_mv ?= 23 }
+		localization_key = movement_legitimist
+	}
+	text = {
+		trigger = { var:te_pa_pv_mv ?= 24 }
+		localization_key = movement_liberal
+	}
+	text = {
+		trigger = { var:te_pa_pv_mv ?= 25 }
+		localization_key = movement_meiji_restorationist
+	}
+	text = {
+		trigger = { var:te_pa_pv_mv ?= 26 }
+		localization_key = movement_miguelist
+	}
+	text = {
+		trigger = { var:te_pa_pv_mv ?= 27 }
+		localization_key = movement_minority_rights
+	}
+	text = {
+		trigger = { var:te_pa_pv_mv ?= 28 }
+		localization_key = movement_modernizer
+	}
+	text = {
+		trigger = { var:te_pa_pv_mv ?= 29 }
+		localization_key = movement_muslim_nationalist
+	}
+	text = {
+		trigger = { var:te_pa_pv_mv ?= 30 }
+		localization_key = movement_nihilist
+	}
+	text = {
+		trigger = { var:te_pa_pv_mv ?= 31 }
+		localization_key = movement_orleanist
+	}
+	text = {
+		trigger = { var:te_pa_pv_mv ?= 32 }
+		localization_key = movement_positivist
+	}
+	text = {
+		trigger = { var:te_pa_pv_mv ?= 33 }
+		localization_key = movement_pro_slavery
+	}
+	text = {
+		trigger = { var:te_pa_pv_mv ?= 34 }
+		localization_key = movement_radical
+	}
+	text = {
+		trigger = { var:te_pa_pv_mv ?= 35 }
+		localization_key = movement_reactionary
+	}
+	text = {
+		trigger = { var:te_pa_pv_mv ?= 36 }
+		localization_key = movement_religious_majority
+	}
+	text = {
+		trigger = { var:te_pa_pv_mv ?= 37 }
+		localization_key = movement_religious_minority
+	}
+	text = {
+		trigger = { var:te_pa_pv_mv ?= 38 }
+		localization_key = movement_royalist_absolutist
+	}
+	text = {
+		trigger = { var:te_pa_pv_mv ?= 39 }
+		localization_key = movement_royalist_constitutional
+	}
+	text = {
+		trigger = { var:te_pa_pv_mv ?= 40 }
+		localization_key = movement_slave_revolt
+	}
+	text = {
+		trigger = { var:te_pa_pv_mv ?= 41 }
+		localization_key = movement_socialist
+	}
+	text = {
+		trigger = { var:te_pa_pv_mv ?= 42 }
+		localization_key = movement_tokugawa_loyalist
+	}
+	text = {
+		trigger = { var:te_pa_pv_mv ?= 43 }
+		localization_key = movement_transhumanist
+	}
+	text = {
+		trigger = { var:te_pa_pv_mv ?= 44 }
+		localization_key = movement_utilitarian
+	}
+	text = {
+		trigger = { var:te_pa_pv_mv ?= 45 }
+		localization_key = movement_yugoslav_national
+	}
+	text = {
+		localization_key = te_pa_mv_unknown
 	}
 }
 
