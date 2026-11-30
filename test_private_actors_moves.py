@@ -606,8 +606,10 @@ class StateActionsTest(unittest.TestCase):
                 added = braced(body, m.end() - 1)
                 if re.search(r"\b(days|weeks|months|years) = |\bis_decaying\b", added):
                     timed.add(re.search(r"\bname = (\S+)", added).group(1))
+        # the third pass's Favor adds the scandal of secret money asked for (te_pa_fv_scandal_clear guards both)
         self.assertEqual(timed, {"te_pa_charter_resented", "te_pa_sa_backers", "te_pa_troops_unions",
-                                 "te_pa_troops_industrialists", "te_pa_bloodshed_blame"})
+                                 "te_pa_troops_industrialists", "te_pa_bloodshed_blame", "te_pa_fv_scandal_limits",
+                                 "te_pa_fv_scandal_public"})
         guarded = 0
         for name, body in bodies.items():
             for m in re.finditer(r"\bremove_modifier = (\S+)", body):
@@ -842,7 +844,10 @@ class ReasonCodeTest(unittest.TestCase):
     def test_the_list_names_each_code_once_in_order(self):
         doubled = sorted({c for c in self.listed if self.listed.count(c) > 1})
         self.assertEqual(doubled, [], "a code listed twice")
-        self.assertEqual(self.listed, list(range(self.next_free)), "the codes run 0 up, and the next free follows")
+        # the codes run 0 up, and the next free follows; the third pass's Favor keeps its own block, 200 up
+        self.assertEqual([c for c in self.listed if c < 200], list(range(self.next_free)),
+                         "the codes run 0 up, and the next free follows")
+        self.assertEqual([c for c in self.listed if c >= 200], [200, 201, 202, 203], "the Favor's block")
 
     def test_each_code_has_words_of_its_own(self):
         codes = [c for c, _key in self.branches if c is not None]

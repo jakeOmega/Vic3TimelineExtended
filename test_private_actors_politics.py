@@ -298,8 +298,11 @@ class MoneyTest(unittest.TestCase):
         self.assertLess(spend.index("te_pa_spend_funds"), spend.index("var:te_pa_spent ?= 1"))
         self.assertLess(spend.index("var:te_pa_spent ?= 1"), spend.index("add_momentum"))
         # Task 5b: a firm whose petition the government took up backs its side at the next election
+        # The third pass's Favor (F8): its two money requests spend through the one path, so the Electoral Finance
+        # law splits them as it splits a firm's own (test_private_actors_favor.py)
         self.assertEqual(callers("te_pa_campaign_spend"),
-                         {"te_pa_do_campaign", "te_pa_do_back_side", "te_pa_pledge_back_monthly"})
+                         {"te_pa_do_campaign", "te_pa_do_back_side", "te_pa_pledge_back_monthly",
+                          "te_pa_fv_back_spend", "te_pa_fv_req_gov"})
         # nothing else in the area touches the funds or the pool
         for rel in (POLITICS_EFFECTS,):
             body = text(rel)

@@ -119,6 +119,7 @@ te_pa_pr_nat_petition = {
 te_pa_answer_protection_grant = {
 	custom_tooltip = te_pa_pr_back_tt
 	custom_tooltip = te_pa_pr_back_conn_tt
+	te_pa_fv_back_pledge = yes
 	hidden_effect = { te_pa_pr_back_do = yes }
 }
 
@@ -873,6 +874,7 @@ te_pa_rd_press = {
 
 # The state acted, of its own accord or by the play pressed here: its word kept, the line said.
 te_pa_rd_kept = {
+	te_pa_fv_rd_kept = yes
 	te_pa_rd_line = { VERB = 151 BOTH = yes }
 	te_pa_rd_note = yes
 	te_pa_rd_clear = yes
@@ -888,6 +890,7 @@ te_pa_rd_break = {
 		limit = { has_variable = te_pa_init }
 		te_pa_conn_set = { TO = te_pa_conn_after_broken WHY = ev }
 	}
+	te_pa_fv_rd_broken = yes
 	te_pa_rd_line = { VERB = 152 BOTH = no }
 	if = {
 		limit = { is_ai = no }

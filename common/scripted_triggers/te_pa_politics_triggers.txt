@@ -94,6 +94,8 @@ te_pa_can_stall = {
 		te_pa_law_setback_open = yes
 		enactment_setback_count < max_setbacks_minus_one
 	}
+	# The third pass's Favor: not a firm that has stood down on it at its government's request (te_pa_favor_triggers.txt).
+	te_pa_fv_may_oppose = yes
 }
 
 # The quarter's stall (te_pa_trust_quarter): a cartel firm defends its cartel whatever its goal (§ 6.4), so a law
@@ -174,6 +176,8 @@ te_pa_can_back_side_but_money = {
 		}
 	}
 	te_pa_cm_allowed = yes
+	# The third pass's Favor: no money against it from a firm that has stood down (te_pa_favor_triggers.txt).
+	te_pa_fv_side_free = yes
 }
 
 te_pa_can_back_side = {

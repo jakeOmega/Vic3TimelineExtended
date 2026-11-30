@@ -62,6 +62,9 @@ hand-set table in ``private_actors_config.py`` (§ 8.1's law table, the sector f
   it) and ``te_pa_gen_tip_n_for`` / ``_against`` (how many stand for and against it), and the effects
   ``te_pa_gen_tip_names_for`` / ``_against`` (a ``te_pa_lawtip_name`` line for each of the ``LAW_TIP_NAMED`` with
   the most Market Power, walked only by ``ExecuteTooltip``).
+* Favor (the third pass, ``render_favor``): ``te_pa_gen_fv_law_group`` (country scope, the law group's number of the
+  law its ``te_pa_fv_law`` numbers), and for a firm's once-per-group span the effects ``te_pa_gen_fv_lg_stamp``,
+  ``_clear`` and ``_shift`` and the trigger ``te_pa_gen_fv_lg_recent`` (each reading the staged ``te_pa_fv_g``).
 * ``common/customizable_localization/te_pa_gen_custom_loc.txt``: a good's or a law's name from its index, read
   from a script container (``NAME_LOCS``); and ``te_pa_cn_draw_groups`` (container scope, an Abroad row or a
   concession's state card line): the building groups a firm type's concession draws investment to, by the row's
@@ -2938,6 +2941,63 @@ def render_research_values(plan: Plan) -> str:
     return _block(lines + ["}"])
 
 
+# ---------------------------------------------------------------------------
+# Favor (the third pass's Favor track; te_pa_favor_effects.txt calls these)
+# ---------------------------------------------------------------------------
+
+FAVOR_PREAMBLE = """\
+# Favor (the third pass; docs/systems/mod_systems/private_actors.md § Favor; te_pa_favor_effects.txt calls these). A
+# law pays a firm Favor once per law group in te_pa_favor_again_years: the groups are numbered from 1 in the law
+# table's order (the trade policies' group among them), and a firm keeps the month it last earned for each group
+# (te_pa_fv_lg_<n>). The caller stages the group's number on the firm as te_pa_fv_g.
+"""
+
+
+def favor_groups(plan: Plan) -> list[str]:
+    """The covered law groups, in the order their first law appears in the law table, numbered from 1."""
+    groups: list[str] = []
+    for law in plan.laws:
+        if law.group not in groups:
+            groups.append(law.group)
+    return groups
+
+
+def render_favor(plan: Plan) -> tuple[str, str, str]:
+    """Favor's generated readers: (values, effects, triggers)."""
+    groups = favor_groups(plan)
+    value = ["# Scope: a country. The number of the law group of the law its te_pa_fv_law numbers (the law table's",
+             "# number, staged by the caller); 0 for none.",
+             "te_pa_gen_fv_law_group = {", "\tvalue = 0"]
+    for n, group in enumerate(groups, start=1):
+        keyword = "if" if n == 1 else "else_if"
+        tests = " ".join(f"var:te_pa_fv_law ?= {law.index}" for law in plan.laws if law.group == group)
+        value.append(f"\t{keyword} = {{ limit = {{ OR = {{ {tests} }} }} value = {n} }}  # {group}")
+    value.append("}")
+    stamp = ["# Scope: a company, its te_pa_fv_g staged. The month it earned Favor for a law of that group.",
+             "te_pa_gen_fv_lg_stamp = {"]
+    for n in range(1, len(groups) + 1):
+        keyword = "if" if n == 1 else "else_if"
+        stamp.append(f"\t{keyword} = {{ limit = {{ var:te_pa_fv_g ?= {n} }}"
+                     f" set_variable = {{ name = te_pa_fv_lg_{n} value = te_history_month_index }} }}")
+    stamp.append("}")
+    clear = ["# Scope: a company. Every group's month goes (the firm's clear).", "te_pa_gen_fv_lg_clear = {"]
+    clear += [f"\tte_pa_drop = {{ VAR = te_pa_fv_lg_{n} }}" for n in range(1, len(groups) + 1)]
+    clear.append("}")
+    shift = ["# Scope: a company (scope:te_pa_home holding te_pa_off_gap). Every group's month moves on by the months",
+             "# the rule was off (te_pa_favor_resume).", "te_pa_gen_fv_lg_shift = {"]
+    shift += [f"\tte_pa_month_shift = {{ VAR = te_pa_fv_lg_{n} }}" for n in range(1, len(groups) + 1)]
+    shift.append("}")
+    recent = ["# Scope: a company, its te_pa_fv_g staged. It earned Favor for a law of that group within",
+              "# te_pa_favor_again_years (te_pa_fv_again_cut, the month that span began).",
+              "te_pa_gen_fv_lg_recent = {", "\tOR = {"]
+    recent += [f"\t\tAND = {{ var:te_pa_fv_g ?= {n} has_variable = te_pa_fv_lg_{n} var:te_pa_fv_lg_{n} > te_pa_fv_again_cut }}"
+               for n in range(1, len(groups) + 1)]
+    recent += ["\t}", "}"]
+    return (FAVOR_PREAMBLE + _block(value),
+            FAVOR_PREAMBLE + "\n".join([_block(stamp), _block(clear), _block(shift)]),
+            FAVOR_PREAMBLE + _block(recent))
+
+
 def render_effects(plan: Plan) -> str:
     return "\n".join([
         HEADER + EFFECTS_PREAMBLE,
@@ -2967,6 +3027,7 @@ def render_effects(plan: Plan) -> str:
         LIFT_PREAMBLE + render_lift_effects(plan),
         CONCESSION_PREFIX_DOC + render_concession_effects(plan),
         render_wage_walk(plan),
+        render_favor(plan)[1],
     ])
 
 
@@ -3041,6 +3102,7 @@ def render_triggers(plan: Plan) -> str:
     parts.append(render_politics_triggers(plan))
     parts.append(PETITION_PREAMBLE + render_petition_triggers(plan))
     parts.append(render_business_triggers(plan))
+    parts.append(render_favor(plan)[2])
     return "\n".join(parts)
 
 
@@ -3204,6 +3266,7 @@ def render_values(plan: Plan) -> str:
     parts.append(render_petition_values(plan))
     parts.append(render_research_values(plan))
     parts.append(render_standing_values(plan))
+    parts.append(render_favor(plan)[0])
     return "\n".join(parts)
 
 

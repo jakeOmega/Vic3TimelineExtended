@@ -710,6 +710,8 @@ te_pa_sides_check = {
 		# The counts for and against from the day the sides open, not only from the first spend or the quarter's
 		# ranking: the Politics section and the law tooltip (te_pa_tip_sides_shown) read them.
 		te_pa_sides_top = yes
+		# The third pass's Favor: every firm's stance stamped while the law is enacted (te_pa_favor_effects.txt).
+		te_pa_fv_sides_open = yes
 	}
 }
 
@@ -727,6 +729,8 @@ te_pa_sides_settle = {
 	}
 	set_variable = { name = te_pa_side_done value = var:te_pa_side_law }
 	remove_variable = te_pa_side_law
+	# The third pass's Favor: a law passed pays the firms that stood for it (te_pa_favor_effects.txt).
+	te_pa_fv_law_settled = yes
 	every_company = {
 		limit = { has_variable = te_pa_side_of }
 		if = {
@@ -966,6 +970,8 @@ te_pa_presses_rebuild = {
 # Elections, Connections) for it, what the money bought each group is taken back from that group's patronage, its
 # press is discredited and its foundation tainted (§ 5.5, as every exposure's costs, te_pa_exposure_costs).
 te_pa_expose_cm = {
+	# The third pass's Favor (F8): money its government asked for lands on the government too (te_pa_favor_effects.txt).
+	te_pa_fv_cm_exposed = yes
 	te_pa_ledger_reveal = { WHICH = cm }
 	save_scope_as = te_pa_l_actor
 	save_scope_value_as = { name = te_pa_l_size value = te_pa_v_cm_secret }
@@ -1008,6 +1014,7 @@ te_pa_sa_close_press = {
 	save_scope_as = te_pa_home
 	scope:te_pa_act_firm ?= {
 		te_pa_press_end = { VERB = 49 }
+		te_pa_fv_hostile = yes
 		te_pa_row_sync = yes
 	}
 }
@@ -1583,6 +1590,7 @@ te_pa_pt_take_law = {
 			te_pa_pledge_back_mark = yes
 		}
 		te_pa_pledge_back_tt = yes
+		te_pa_fv_pledge_law = yes
 	}
 }
 
@@ -1619,6 +1627,7 @@ te_pa_pt_take_tariff = {
 			scope:te_pa_home = { te_pa_debug_tariff_arm = yes }
 		}
 		te_pa_pledge_back_tt = yes
+		te_pa_fv_pledge_tariff = yes
 	}
 	else = {
 		custom_tooltip = te_pa_pt_tariff_moot_tt
@@ -1691,6 +1700,7 @@ te_pa_pledge_law_monthly = {
 		else_if = {
 			limit = { scope:te_pa_home = { te_pa_gen_law_n_in_force = { VAR = te_pa_tf_law } } }
 			te_pa_pledge_line = { VERB = 52 }
+			te_pa_fv_pledge_kept = yes
 			te_pa_pledge_drop = yes
 		}
 		else_if = {
@@ -1716,6 +1726,7 @@ te_pa_pledge_law_monthly = {
 		}
 	}
 	else = {
+		te_pa_fv_pledge_kept = yes
 		te_pa_pledge_drop = yes
 	}
 }
@@ -1740,6 +1751,7 @@ te_pa_pledge_tariff_monthly = {
 			}
 		}
 		te_pa_pledge_line = { VERB = 53 }
+		te_pa_fv_pledge_kept = yes
 		te_pa_pledge_drop = yes
 	}
 	else_if = {
@@ -1760,6 +1772,7 @@ te_pa_pledge_break = {
 	te_pa_pledge_drop = yes
 	change_variable = { name = te_pa_griev add = 1 }
 	te_pa_conn_set = { TO = te_pa_conn_after_pt_refuse WHY = ev }
+	te_pa_fv_pledge_broken = yes
 	te_pa_pledge_line = { VERB = $VERB$ }
 	if = {
 		limit = { scope:te_pa_home = { is_ai = no } }
@@ -1809,6 +1822,7 @@ te_pa_pledge_drop = {
 	te_pa_drop = { VAR = te_pa_pl_speed_month }
 	te_pa_drop = { VAR = te_pa_pl_reminded }
 	te_pa_drop = { VAR = te_pa_pl_set_month }
+	te_pa_drop = { VAR = te_pa_fv_pl_pts }
 }
 
 # Country scope. The pledge's staging goes.

@@ -1065,6 +1065,7 @@ te_pa_answer_charter_grant = {
 		limit = { te_pa_charter_grantable = yes }
 		te_pa_charter_grant = yes
 		te_pa_charter_cost = yes
+		te_pa_fv_charter = { HOW = asked }
 	}
 	else = {
 		custom_tooltip = te_pa_answer_charter_moot_tt
@@ -1098,6 +1099,7 @@ te_pa_answer_charter_refuse = {
 te_pa_answer_suit_grant = {
 	if = {
 		limit = { scope:te_pa_mv_target ?= { te_pa_sa_suable = yes } }
+		te_pa_fv_suit_asked = yes
 		custom_tooltip = {
 			text = te_pa_answer_suit_grant_tt
 			scope:te_pa_mv_target = { te_pa_case_begin = yes }

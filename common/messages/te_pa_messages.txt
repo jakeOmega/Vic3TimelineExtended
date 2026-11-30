@@ -162,3 +162,12 @@ te_pa_rights_broken = {
 	notification_type = feed
 	color = bad
 }
+
+# The third pass's Favor (F8; te_pa_fv_cm_exposed, te_pa_favor_effects.txt): secret campaign money one of our firms
+# gave at our request has been exposed, and the scandal is ours too; scope:te_pa_note_firm the firm.
+te_pa_fv_scandal = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/journal.dds"
+	notification_type = feed
+	color = bad
+}

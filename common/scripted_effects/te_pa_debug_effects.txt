@@ -51,6 +51,9 @@
 #   law_tooltip      (te_pa_politics_monthly, the first country enacting a covered law some firm stands on) the law
 #                    tooltip's readers (te_pa_gen_tip_*): a law scope saved as scope:te_pa_tip_law, as the tooltip saves
 #                    the hovered one, matches the law table by its type, and the counts match the Politics section's
+#   favor_cartel_eased (the third pass's Favor, te_pa_favor_effects.txt: armed at the quarter before the first eased
+#                    cartel's refresh at multiplier 0, read at the owner's monthly pulse a month on) the country's cut
+#                    for the firm's type rises by the share the cartel held: an add_modifier at multiplier 0 cuts nothing
 
 # Company scope, inside the turn (scope:te_pa_exec_now its executive, when it has one).
 te_pa_debug_turn = {
@@ -418,6 +421,8 @@ te_pa_debug_monthly = {
 	te_pa_debug_strike_read = yes
 	# The second pass's W3: spec § 7 fact 4's read.
 	te_pa_debug_card_read = yes
+	# The third pass's Favor: favor_cartel_eased's read (te_pa_favor_effects.txt).
+	te_pa_fv_debug_read = yes
 }
 
 # Country scope, each monthly pulse with the rule on (te_pa_politics_monthly): Task 5a's reads.

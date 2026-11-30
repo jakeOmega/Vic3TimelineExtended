@@ -266,6 +266,8 @@ te_pa_turn = {
 	te_pa_relief_turn = yes
 	# Task 5a: the country's sides checked, and the firm's law at stake read, before it acts (te_pa_politics_effects.txt).
 	te_pa_politics_turn = yes
+	# The third pass's Favor: the year's fade, Favored's point, a tariff moved its way (te_pa_favor_effects.txt).
+	te_pa_fv_turn = yes
 	# Second pass § 6.3: the lists mark a move open to it but for money (te_pa_note_short); what its moves leave rolls
 	# over to points when no such move was (te_pa_strength_effects.txt).
 	te_pa_short_clear = yes
@@ -614,6 +616,8 @@ te_pa_quarter = {
 		# Task 8: its relief line's payment and cost, its retrenchment's next cut, before the holdings' upkeep
 		# (te_pa_relief_effects.txt).
 		te_pa_relief_firm_quarter = yes
+		# The third pass's Favor: an eased cartel's term read before its refresh (te_pa_favor_effects.txt).
+		te_pa_fv_firm_quarter = yes
 		te_pa_trust_quarter = yes
 		te_pa_politics_firm_quarter = yes
 		# Task 7: its laboratory's step and modifier (te_pa_tech_effects.txt).
@@ -630,6 +634,8 @@ te_pa_quarter = {
 	te_pa_rows_sweep = yes
 	# An AI government's action against a cartel whose price passes its line (§ 12.1).
 	te_pa_sa_ai_quarter = yes
+	# The third pass's Favor: an AI government's request, one a quarter (te_pa_favor_effects.txt).
+	te_pa_fv_ai_quarter = yes
 	# Task 5a: the sides ranked, the patronage modifiers' refresh, the Politics section, an AI government's press.
 	te_pa_politics_quarter = yes
 	# Task 6: an AI government's labor action where a firm's seat is in turmoil (te_pa_workforce_effects.txt).
@@ -800,6 +806,8 @@ te_pa_tally_year = {
 	te_pa_tally_move = { K = out_secret }
 	te_pa_tally_move = { K = inc_conc_hid }
 	te_pa_tally_move = { K = conn_secret }
+	# The third pass's Favor: earned, at a petition's keep, spent, lost and faded (te_pa_favor_effects.txt).
+	te_pa_fv_tally_year = yes
 }
 
 te_pa_tally_move = {
@@ -1207,6 +1215,18 @@ te_pa_row_sync = {
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_watch_cartel_floor TO = te_pa_r_watch_cartel_floor }
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_watch_relief TO = te_pa_r_watch_relief }
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_watch_cn TO = te_pa_r_watch_cn }
+		# The third pass's Favor (te_pa_favor_effects.txt): Favor, the year's changes by cause, and the requests'
+		# terms (an eased cartel's end, the law stood down on or backed, the next Back the Groups in Government).
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_fv TO = te_pa_r_fv }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_fv_earned_y TO = te_pa_r_fv_earned }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_fv_petition_y TO = te_pa_r_fv_petition }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_fv_spent_y TO = te_pa_r_fv_spent }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_fv_lost_y TO = te_pa_r_fv_lost }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_fv_fade_y TO = te_pa_r_fv_fade }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_fv_ease_until TO = te_pa_r_fv_ease_until }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_fv_down_law TO = te_pa_r_fv_down_law }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_fv_back_law TO = te_pa_r_fv_back_law }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_fv_gov_again TO = te_pa_r_fv_gov_again }
 	}
 }
 
@@ -1663,6 +1683,9 @@ te_pa_teardown = {
 	te_pa_protect_teardown = yes
 	# The Concessions track's C5: a petition for rights' mark (te_pa_rights_effects.txt); its pledges are kept.
 	te_pa_rights_teardown = yes
+	# The third pass's Favor: the scandal of secret money asked for (te_pa_favor_effects.txt); Favor and its terms are
+	# kept.
+	te_pa_fv_teardown = yes
 	# The second pass's W3: every state's card lines and their index, once for the world (te_pa_card_effects.txt).
 	te_pa_cards_teardown = yes
 	# The QoL pass's cross-links: the foreign firm this country was viewing (its row goes with its own country's).
@@ -1711,6 +1734,8 @@ te_pa_resume = {
 	te_pa_actions_resume = yes
 	# The Concessions track's C5: the government's pledges of investment rights (te_pa_rights_effects.txt).
 	te_pa_rights_resume = yes
+	# The third pass's Favor: the requests' terms and waits, and the spans against farming (te_pa_favor_effects.txt).
+	te_pa_favor_resume = yes
 }
 
 # Company scope (scope:te_pa_home its country, which holds te_pa_off_gap: te_pa_resume). The month index the firm's
@@ -1756,6 +1781,8 @@ te_pa_clear_firm = {
 	te_pa_trust_clear = yes
 	# Task 5a: its press, its side, its money and its wager (te_pa_politics_effects.txt).
 	te_pa_politics_clear = yes
+	# The third pass's Favor: its Favor and every record of it (te_pa_favor_effects.txt).
+	te_pa_favor_clear = yes
 	# Task 7: its laboratory's modifier and its laboratory and research records (te_pa_tech_effects.txt).
 	te_pa_tech_clear = yes
 	# Task 6: its company town (which goes with it) and its labor marks (te_pa_workforce_effects.txt).

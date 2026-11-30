@@ -797,15 +797,16 @@ types te_pa_widget_types
 		}
 	}
 
-	### The three currencies' short bars on the row's one line (spec § 6.6):
-	### a 40 by 12 slot a bar, its hover the slot's, the bar 8 tall inside.
-	### The instance gives the hover and the bar's value and max.
+	### The currencies' short bars on the row's one line (spec § 6.6; the
+	### third pass's Favor made them four): a 40 by 10 slot a bar, its hover
+	### the slot's, the bar 7 tall inside. The instance gives the hover and
+	### the bar's value and max.
 	type te_pa_row_bar = widget {
-		size = { 40 12 }
+		size = { 40 10 }
 		block "row_bar_tooltip" {}
 
 		widget = {
-			size = { 40 8 }
+			size = { 40 7 }
 			parentanchor = vcenter
 
 			gold_progressbar_horizontal = {
@@ -1043,8 +1044,8 @@ types te_pa_widget_types
 			}
 		}
 
-		### The three currencies as short bars (rule 5), Funds, Connections and
-		### Standing top to bottom; each figure and what it means on its hover.
+		### The currencies as short bars (rule 5), Funds, Connections, Standing
+		### and Favor top to bottom; each figure and what it means on its hover.
 		### Funds' bar is te_pa_r_funds_fill, 0 to 1 (its cap); the others 0 to
 		### 100.
 		widget = {
@@ -1053,7 +1054,7 @@ types te_pa_widget_types
 
 			flowcontainer = {
 				direction = vertical
-				spacing = 2
+				spacing = 1
 				parentanchor = vcenter
 
 				te_pa_row_bar = {
@@ -1080,6 +1081,15 @@ types te_pa_widget_types
 					}
 					blockoverride "row_bar_values" {
 						value = "[FixedPointToFloat( ScriptContainer.GetVariableValue('te_pa_r_stand') )]"
+						max = 100
+					}
+				}
+				te_pa_row_bar = {
+					blockoverride "row_bar_tooltip" {
+						tooltip = "te_pa_row_bar_fv_tt"
+					}
+					blockoverride "row_bar_values" {
+						value = "[FixedPointToFloat( ScriptContainer.GetVariableValue('te_pa_r_fv') )]"
 						max = 100
 					}
 				}
@@ -1481,17 +1491,33 @@ types te_pa_widget_types
 		widget = {
 			datacontext = "[ScriptContainer.MakeScope.Var('te_pa_r_firm').GetCompany]"
 			position = { 46 4 }
-			size = { 380 22 }
+			size = { 290 22 }
 			tooltip = "te_pa_aw_switch_tt"
 
 			textbox = {
-				size = { 380 22 }
+				size = { 290 22 }
 				fontsize_min = 12
 				elide = right
 				align = left|nobaseline
 				using = te_pa_fontsize_row
 				default_format = "#title"
 				raw_text = "[Company.GetNameNoFormatting]"
+			}
+		}
+		### The third pass's Favor: what the government has in hand with the
+		### firm, its label the concept's link, the year's changes on its hover.
+		widget = {
+			position = { 340 4 }
+			size = { 86 22 }
+			tooltip = "te_pa_row_fv_tt"
+
+			textbox = {
+				parentanchor = right|vcenter
+				autoresize = yes
+				max_width = 86
+				align = right|nobaseline
+				using = te_pa_fontsize_row
+				text = "te_pa_rx_fv_cell"
 			}
 		}
 		### The petition mark, as the compact row's: the country's move read
@@ -3052,6 +3078,99 @@ types te_pa_widget_types
 				}
 			}
 		}
+
+		### The third pass's Favor (te_pa_favor_effects.txt): what the government
+		### has in hand with the firm, 0 to 100, and the year's changes by cause
+		### to its last turn.
+		te_pa_page_meter = {
+			tooltip = "te_pa_row_fv_tt"
+			blockoverride "meter_text" {
+				text = "te_pa_row_fv"
+			}
+			blockoverride "meter_values" {
+				value = "[FixedPointToFloat( ScriptContainer.GetVariableValue('te_pa_r_fv') )]"
+				max = 100
+			}
+		}
+		flowcontainer = {
+			direction = vertical
+			ignoreinvisible = yes
+			spacing = 1
+
+			flowcontainer = {
+				direction = horizontal
+				ignoreinvisible = yes
+				spacing = 8
+
+				te_pa_page_kv = {
+					blockoverride "kv_tooltip" {
+						tooltip = "te_pa_aw_fv_earned_tt"
+					}
+					blockoverride "kv_label" {
+						text = "te_pa_aw_l_fv_earned"
+					}
+					blockoverride "kv_value" {
+						raw_text = "[ScriptContainer.GetVariableValue('te_pa_r_fv_earned')|+=0]"
+					}
+				}
+				te_pa_page_kv = {
+					blockoverride "kv_tooltip" {
+						tooltip = "te_pa_aw_fv_petition_tt"
+					}
+					blockoverride "kv_label" {
+						text = "te_pa_aw_l_fv_petition"
+					}
+					blockoverride "kv_value" {
+						raw_text = "[ScriptContainer.GetVariableValue('te_pa_r_fv_petition')|+=0]"
+					}
+				}
+			}
+			flowcontainer = {
+				direction = horizontal
+				ignoreinvisible = yes
+				spacing = 8
+
+				te_pa_page_kv = {
+					blockoverride "kv_tooltip" {
+						tooltip = "te_pa_aw_fv_spent_tt"
+					}
+					blockoverride "kv_label" {
+						text = "te_pa_aw_l_fv_spent"
+					}
+					blockoverride "kv_value" {
+						raw_text = "[ScriptContainer.GetVariableValue('te_pa_r_fv_spent')|0]"
+					}
+				}
+				te_pa_page_kv = {
+					blockoverride "kv_tooltip" {
+						tooltip = "te_pa_aw_fv_lost_tt"
+					}
+					blockoverride "kv_label" {
+						text = "te_pa_aw_l_fv_lost"
+					}
+					blockoverride "kv_value" {
+						raw_text = "[ScriptContainer.GetVariableValue('te_pa_r_fv_lost')|0]"
+					}
+				}
+			}
+			flowcontainer = {
+				direction = horizontal
+				ignoreinvisible = yes
+				spacing = 8
+
+				te_pa_page_kv = {
+					blockoverride "kv_tooltip" {
+						tooltip = "te_pa_aw_fv_fade_tt"
+					}
+					blockoverride "kv_label" {
+						text = "te_pa_aw_l_fv_fade"
+					}
+					blockoverride "kv_value" {
+						raw_text = "[ScriptContainer.GetVariableValue('te_pa_r_fv_fade')|1]"
+					}
+				}
+			}
+		}
 	}
 
 	### Market Power (§ 6.2): the headline (te_pa_det_share, its points,
@@ -3885,6 +4004,7 @@ types te_pa_widget_types
 			}
 		}
 		te_pa_page_firm = {}
+		te_pa_page_favors = {}
 	}
 
 	### A holding's card (§ 6.3: "its strength as a bar with its ceiling as a
@@ -5290,6 +5410,106 @@ types te_pa_widget_types
 			visible = "[Or( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_ab_expel'), '(CFixedPoint)1' ), And( GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_page_cn_row_many'), '(CFixedPoint)0' ), GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_ab_st'), '(CFixedPoint)0' ) ) )]"
 			default_format = "#R"
 			text = "[SelectLocalization( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_ab_expel'), '(CFixedPoint)1' ), 'te_pa_aw_cn_row_expel', SelectLocalization( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_ab_st'), '(CFixedPoint)2' ), 'te_pa_aw_status_above', SelectLocalization( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_ab_st'), '(CFixedPoint)3' ), 'te_pa_aw_status_no_basis', 'te_pa_aw_status_unpaid' ) ) )]"
+		}
+	}
+
+	### The third pass's Favor (te_pa_favor_effects.txt, F3 and F5): calling in
+	### a favor, after the state's actions on the firm. What it holds, the
+	### requests in force, then the four requests, Ease the Cartel and Stand
+	### Down, Back This Law and Back the Groups in Government, each its price
+	### and the firm's Favor on its hover, and grayed with its reasons. Under
+	### te_own_country_only and the observer test, rooted on the player with
+	### the row as te_pa_row, as the state's actions are.
+	type te_pa_page_favors = flowcontainer {
+		direction = vertical
+		ignoreinvisible = yes
+		spacing = 4
+
+		te_pa_subheader = {
+			blockoverride "subheader_text" {
+				text = "te_pa_fv_card_sub"
+			}
+		}
+		te_pa_line = {
+			tooltip = "te_pa_row_fv_tt"
+			text = "te_pa_aw_favor"
+		}
+		te_pa_line = {
+			visible = "[GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_fv_row_ease_left'), '(CFixedPoint)0' )]"
+			tooltip = "te_pa_fv_card_eased_tt"
+			text = "te_pa_fv_card_eased"
+		}
+		te_pa_line = {
+			visible = "[And( GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_fv_row_down'), '(CFixedPoint)0' ), Not( GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_fv_row_back'), '(CFixedPoint)0' ) ) )]"
+			tooltip = "te_pa_fv_card_down_tt"
+			text = "te_pa_fv_card_down"
+		}
+		te_pa_line = {
+			visible = "[GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_fv_row_back'), '(CFixedPoint)0' )]"
+			tooltip = "te_pa_fv_card_back_tt"
+			text = "te_pa_fv_card_back"
+		}
+		flowcontainer = {
+			using = te_own_country_only
+			direction = vertical
+			ignoreinvisible = yes
+
+			flowcontainer = {
+				visible = "[Not( GetMetaPlayer.IsObserver )]"
+				direction = vertical
+				ignoreinvisible = yes
+				spacing = 6
+				margin_top = 2
+
+				flowcontainer = {
+					direction = horizontal
+					ignoreinvisible = yes
+					spacing = 8
+
+					te_pa_action_button = {
+						datacontext = "[GetScriptedGui('te_pa_fv_ease_sgui')]"
+						enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+						onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+						tooltip = "te_pa_fv_ease_btn_tt"
+						blockoverride "action_text" {
+							text = "te_pa_fv_ease_btn"
+						}
+					}
+					te_pa_action_button = {
+						datacontext = "[GetScriptedGui('te_pa_fv_down_sgui')]"
+						enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+						onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+						tooltip = "te_pa_fv_down_btn_tt"
+						blockoverride "action_text" {
+							text = "te_pa_fv_down_btn"
+						}
+					}
+				}
+				flowcontainer = {
+					direction = horizontal
+					ignoreinvisible = yes
+					spacing = 8
+
+					te_pa_action_button = {
+						datacontext = "[GetScriptedGui('te_pa_fv_back_sgui')]"
+						enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+						onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+						tooltip = "te_pa_fv_back_btn_tt"
+						blockoverride "action_text" {
+							text = "te_pa_fv_back_btn"
+						}
+					}
+					te_pa_action_button = {
+						datacontext = "[GetScriptedGui('te_pa_fv_gov_sgui')]"
+						enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+						onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+						tooltip = "te_pa_fv_gov_btn_tt"
+						blockoverride "action_text" {
+							text = "te_pa_fv_gov_btn"
+						}
+					}
+				}
+			}
 		}
 	}
 

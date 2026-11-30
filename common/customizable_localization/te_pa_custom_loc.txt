@@ -553,6 +553,68 @@ te_pa_ledger_line = {
 		trigger = { var:te_pa_l_verb ?= 165 }
 		localization_key = te_pa_ledger_verb_165
 	}
+	# The third pass's Favor (te_pa_favor_effects.txt; 200-229): Favor earned by its cause, a petition met, a favor
+	# called in by its request, a request's end, and secret money asked for exposed.
+	text = {
+		trigger = { var:te_pa_l_verb ?= 200 }
+		localization_key = te_pa_ledger_verb_200
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 201 }
+		localization_key = te_pa_ledger_verb_201
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 202 }
+		localization_key = te_pa_ledger_verb_202
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 203 }
+		localization_key = te_pa_ledger_verb_203
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 204 }
+		localization_key = te_pa_ledger_verb_204
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 205 }
+		localization_key = te_pa_ledger_verb_205
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 210 }
+		localization_key = te_pa_ledger_verb_210
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 211 }
+		localization_key = te_pa_ledger_verb_211
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 212 }
+		localization_key = te_pa_ledger_verb_212
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 213 }
+		localization_key = te_pa_ledger_verb_213
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 214 }
+		localization_key = te_pa_ledger_verb_214
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 215 }
+		localization_key = te_pa_ledger_verb_215
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 216 }
+		localization_key = te_pa_ledger_verb_216
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 217 }
+		localization_key = te_pa_ledger_verb_217
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 218 }
+		localization_key = te_pa_ledger_verb_218
+	}
 	text = {
 		localization_key = te_pa_ledger_verb_unknown
 	}
@@ -1689,6 +1751,23 @@ te_pa_ledger_why = {
 	text = {
 		trigger = { var:te_pa_l_why ?= 22 }
 		localization_key = te_pa_why_22
+	}
+	# The third pass's Favor: an AI government's request (te_pa_fv_ai_quarter, te_pa_fv_why 200 to 203)
+	text = {
+		trigger = { var:te_pa_l_why ?= 200 }
+		localization_key = te_pa_why_200
+	}
+	text = {
+		trigger = { var:te_pa_l_why ?= 201 }
+		localization_key = te_pa_why_201
+	}
+	text = {
+		trigger = { var:te_pa_l_why ?= 202 }
+		localization_key = te_pa_why_202
+	}
+	text = {
+		trigger = { var:te_pa_l_why ?= 203 }
+		localization_key = te_pa_why_203
 	}
 	text = {
 		localization_key = te_pa_why_none

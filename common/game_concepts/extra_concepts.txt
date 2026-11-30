@@ -418,3 +418,5 @@ concept_te_pa_petition = {}
 # Privilege (named from te_pa_aw_l_priv, which the labels that name it print as te_pa_link_privilege).
 concept_te_pa_basis = {}
 concept_te_pa_privilege = {}
+# The third pass's Favor: what the government has in hand with a firm (te_pa_favor_effects.txt).
+concept_te_pa_favor = {}

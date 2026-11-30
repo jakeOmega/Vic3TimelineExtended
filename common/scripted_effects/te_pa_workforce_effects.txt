@@ -613,6 +613,7 @@ te_pa_sa_troops = {
 		save_scope_as = te_pa_l_actor
 		var:te_pa_seat ?= { save_scope_as = te_pa_l_target }
 		scope:te_pa_home = { te_pa_ledger_add = { VERB = 69 KNOWN = 1 } }
+		te_pa_fv_hostile = yes
 		te_pa_row_sync = yes
 	}
 	te_pa_strike_harden = yes
@@ -682,6 +683,7 @@ te_pa_sa_break_town = {
 				text = te_pa_move_griev_tt
 				change_variable = { name = te_pa_griev add = 1 }
 			}
+			te_pa_fv_hostile = yes
 		}
 		te_pa_row_sync = yes
 	}
