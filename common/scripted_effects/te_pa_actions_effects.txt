@@ -591,9 +591,10 @@ te_pa_sa_ai_quarter = {
 #   The suit order: each month, against every firm not Favored that a suit could be brought against (the button's own
 #     test, te_pa_sa_suable: a known cartel the law forbids, not shielded, no case under way, no immunity) whose chance
 #     as the state can know it, at no pressure, meets the line (te_pa_ord_sues). The suit starts at No Pressure, as
-#     every suit does; pressing the court stays the player's choice on the cartel's card, since a level of pressure
-#     ties up that much of the country's authority, a capacity, for as long as it is held, and an order should not
-#     commit it unasked.
+#     every suit does, and the player presses the court from the cartel's card. An order that also presses is
+#     deferred (the owner, 2026-11-30): a level of pressure ties up that much of the country's authority, a capacity,
+#     for as long as it is held, so it first needs a policy on when it may be applied unasked
+#     (private_actors.md § Later Work).
 #   Standing oversight: each month, every Restrained firm without an inquiry open is placed under one
 #     (te_pa_ord_inquires), so one is always open on it, and one with a cartel the state knows of has the regulator
 #     audited whenever an audit can be made (te_pa_ord_audits). An inquiry never stacks (one is open or none), and the
