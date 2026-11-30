@@ -268,7 +268,8 @@ class PowerTest(unittest.TestCase):
         self.assertIn(("max", "1"), ops, name)
 
     def test_the_named_first_guesses(self):
-        for name, number in (("te_pa_reach_adv_lo", -0.10), ("te_pa_reach_adv_hi", 0.20),
+        # te_pa_reach_adv_hi is no first guess: the owner set it against a game's readings (the test below)
+        for name, number in (("te_pa_reach_adv_lo", -0.10),
                              ("te_pa_reach_tariff_step", 0.3334), ("te_pa_reach_closed", 1)):
             with self.subTest(name=name):
                 self.assertEqual(float(self.values[name][1]), number)
@@ -350,17 +351,21 @@ class PowerTest(unittest.TestCase):
 
     def test_trade_advantage_reads_full_only_rarely(self):
         """The owner, 2026-11-29: "I'm also thinking we may want an offset (50 requires more than par). My thinking is
-        that full should be rare - it implies a lot of market power." The coordinator's provisional ends: nothing at
-        -0.10, a third at par, half at +0.05, full at +0.20. Read against a game on 2026-11-29 (a year on from the
-        owner's 1936 save, 170 firms with a raw reading): 9 full, 19 a half or more; the comment keeps the figures."""
+        that full should be rare - it implies a lot of market power." The coordinator's first ends: nothing at -0.10,
+        a third at par, half at +0.05, full at +0.20. Read against a game on 2026-11-29 (a year on from the owner's 1936
+        save, 170 firms with a raw reading) that left 9 full and 19 at a half or more, and the owner, shown it: "Sure,
+        let's bump to 30%". So nothing at -0.10, a quarter at par, half at +0.10, full at +0.30: 5 full, 14 a half or
+        more."""
         lo, hi = float(self.values["te_pa_reach_adv_lo"][1]), float(self.values["te_pa_reach_adv_hi"][1])
         self.assertLess(lo, 0)
         self.assertGreater(hi, 0, "par must read less than full")
-        self.assertAlmostEqual((0 - lo) / (hi - lo), 1 / 3)
-        self.assertAlmostEqual(lo + (hi - lo) / 2, 0.05)
+        self.assertEqual((lo, hi), (-0.10, 0.30))
+        self.assertAlmostEqual((0 - lo) / (hi - lo), 1 / 4)
+        self.assertAlmostEqual(lo + (hi - lo) / 2, 0.10)
         above = self.text[:self.text.index("\nte_pa_reach_adv_lo = ")]
         self.assertIn("full should be rare", above[-1200:])
-        self.assertIn("Provisional", above[-1200:])
+        self.assertIn("bump to", above[-1200:])
+        self.assertIn("The lower end is still a first guess", above[-1200:])
         par = self.ops("te_pa_reach_adv_at_par")
         self.assertEqual(par[:2], [("value", "0"), ("subtract", "te_pa_reach_adv_lo")])
         self.clamped("te_pa_reach_adv_at_par")

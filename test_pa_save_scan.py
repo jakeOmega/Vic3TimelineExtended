@@ -424,7 +424,7 @@ class ReadingsTests(unittest.TestCase):
             "trade advantage, raw: min / p10 / p25 / p50 / p75 / p90 / p95 / max; full / nothing"))
 
     def test_the_checkout_gives_the_trade_advantage_ends(self):
-        self.assertEqual(pss.adv_ends(), (-0.1, 0.2))
+        self.assertEqual(pss.adv_ends(), (-0.1, 0.3))
         self.assertEqual(pss.adv_ends(Path("/nonexistent")), pss.ADV_ENDS_DEFAULT)
 
     def test_concessions_and_the_ledger(self):

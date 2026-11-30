@@ -1094,9 +1094,11 @@ good (−10 to +5).
 
 216. **Size the Trade Advantage ends.** On a save made a year or more after this build, run
     `scripts/analysis/pa_save_scan.py` and read its two new lines: the raw trade advantage's spread (min, p10, p25,
-    p50, p75, p90, p95, max) with the counts of firms at or above +0.2 and at or below −0.1, and the raw world
+    p50, p75, p90, p95, max) with the counts of firms at or above the upper end and at or below the lower (the scan reads the two from the checkout), and the raw world
     share's spread. Move `te_pa_reach_adv_lo` and `te_pa_reach_adv_hi` so that few firms read full (the owner: "full
-    should be rare - it implies a lot of market power"), keeping par below a half.
+    should be rare - it implies a lot of market power"), keeping par below a half. **Done once, 2026-11-29**, from a
+    harness run a year on from a 1936 save (170 firms with a reading: 9 full at +0.20, so the owner set +0.30, which
+    leaves 5); read it again after a long run, the lower end above all, which is still a first guess.
 217. **The two hovers print the firm's own reading.** Hover a firm's Trade Advantage and World Share before its first
     turn on this build: both say "Now: not read yet." After its turn: "Now: +x% against par" (signed and colored) and
     "Now: x.x% of the world's supply". The ends read −10% and +20%, and par 33%. A quarter of the world's supply
