@@ -90,6 +90,19 @@ te_pa_fv_pts_basis = {
 	value = te_pa_favor_basis
 	multiply = te_pa_favor_petition_mult
 }
+# Company scope (scope:te_pa_rp_host_now). What a kept petition for rights pays: the double, less the unasked earn
+# where this host's basis paid it already (a basis pays once a host: 16 in all, review finding 2).
+te_pa_fv_pts_basis_due = {
+	value = te_pa_fv_pts_basis
+	if = {
+		limit = {
+			exists = scope:te_pa_rp_host_now
+			has_variable_list = te_pa_fv_hosts
+			is_target_in_variable_list = { name = te_pa_fv_hosts target = scope:te_pa_rp_host_now }
+		}
+		subtract = te_pa_favor_basis
+	}
+}
 te_pa_fv_pts_charter = {
 	value = te_pa_favor_charter
 	multiply = te_pa_favor_petition_mult
@@ -134,6 +147,9 @@ te_pa_fv_by_hostile = { value = te_pa_favor_hostile multiply = -1 }
 # F3 and F8, the requests: price = base x (1 + against), against its goal or stance, the law that governs what it
 # touches (F8) and a tenth a point of Grievance; never below te_pa_fv_mult_floor of the base. Rounded.
 # ---------------------------------------------------------------------------
+# Each price is held to Favor's most (te_pa_favor_max, 100), Grievance's tenths included, so a request is never one
+# no Favor could buy (a chartered cartel above about strength 50, or a firm with Grievance, priced above it); the
+# hover says when the hold is what it pays (te_pa_fv_cap_tt). The coordinator's call, review finding 8.
 
 te_pa_fv_griev_step = 0.1
 te_pa_fv_mult_floor = 0.5
@@ -145,7 +161,10 @@ te_pa_fv_ease_years = 5
 # Against: its goal is Dominance or A Protected Market.
 te_pa_fv_ease_goal = 0.5
 # F8, the antitrust law: lawful under it (the cartel is its right), more with a charter (a right granted), less where
-# the cartel is known and unlawful (the law is already the government's: it could sue instead).
+# the cartel is known and unlawful (the law is already the government's: it could sue instead). Under Dirigiste
+# Policy it is priced as lawful whatever the posture (te_pa_fv_ease_priced_lawful: the posture buttons are free and
+# instant, so a cartel lawful only while Favored would be eased at the unlawful price and Favored again; review,
+# finding 4).
 te_pa_fv_ease_lawful = 0.5
 te_pa_fv_ease_charter = 1
 te_pa_fv_ease_unlawful = -0.25
@@ -166,7 +185,7 @@ te_pa_fv_ease_against = {
 		add = te_pa_fv_ease_goal
 	}
 	if = {
-		limit = { te_pa_cartel_lawful = yes }
+		limit = { te_pa_fv_ease_priced_lawful = yes }
 		add = te_pa_fv_ease_lawful
 	}
 	else = {
@@ -178,12 +197,16 @@ te_pa_fv_ease_against = {
 	}
 	add = te_pa_fv_griev_against
 }
-te_pa_fv_price_ease = {
+te_pa_fv_price_ease_full = {
 	value = te_pa_fv_ease_against
 	add = 1
 	min = te_pa_fv_mult_floor
 	multiply = te_pa_fv_ease_base_value
 	round = yes
+}
+te_pa_fv_price_ease = {
+	value = te_pa_fv_price_ease_full
+	max = te_pa_favor_max
 }
 # The modifier's multiplier while eased (te_pa_cartel_mult_value), and the Funds' plain rate (te_pa_cartel_funds_factor).
 te_pa_fv_cartel_keep = {
@@ -208,21 +231,38 @@ te_pa_fv_ease_left = {
 	min = 0
 }
 
+# Review, finding 5: the stance Stand Down and Back This Law price, the one opposition test's (te_pa_fv_opposes): its
+# own on the law being enacted, or at most -2 where its cartel is at stake (it would stall and spend in full to defend
+# the cartel whatever its stance, te_pa_can_stall, te_pa_back_side_full), so a cartel defender is priced as the most
+# opposed firm.
+te_pa_fv_cartel_stance = -2
+te_pa_fv_stance_read = {
+	value = te_pa_gen_stance_enacting
+	if = {
+		limit = { te_pa_fv_cartel_at_stake = yes }
+		max = te_pa_fv_cartel_stance
+	}
+}
+
 # Stand Down: base 10, times its stance against (1 or 2).
 te_pa_fv_down_base = 10
 te_pa_fv_down_against = {
-	value = te_pa_gen_stance_enacting
+	value = te_pa_fv_stance_read
 	multiply = -1
 	subtract = 1
 	min = 0
 	add = te_pa_fv_griev_against
 }
-te_pa_fv_price_down = {
+te_pa_fv_price_down_full = {
 	value = te_pa_fv_down_against
 	add = 1
 	min = te_pa_fv_mult_floor
 	multiply = te_pa_fv_down_base
 	round = yes
+}
+te_pa_fv_price_down = {
+	value = te_pa_fv_price_down_full
+	max = te_pa_favor_max
 }
 
 # Back This Law: base 15; +0 for a law it is for, +1 neutral, +2 and +3 at stance -1 and -2; F8, the share of its
@@ -232,8 +272,8 @@ te_pa_fv_back_neutral = 1
 te_pa_fv_back_against = {
 	value = 0
 	if = {
-		limit = { te_pa_gen_stance_enacting <= 0 }
-		value = te_pa_gen_stance_enacting
+		limit = { te_pa_fv_stance_read <= 0 }
+		value = te_pa_fv_stance_read
 		multiply = -1
 		add = te_pa_fv_back_neutral
 	}
@@ -243,12 +283,16 @@ te_pa_fv_back_against = {
 	}
 	add = te_pa_fv_griev_against
 }
-te_pa_fv_price_back = {
+te_pa_fv_price_back_full = {
 	value = te_pa_fv_back_against
 	add = 1
 	min = te_pa_fv_mult_floor
 	multiply = te_pa_fv_back_base
 	round = yes
+}
+te_pa_fv_price_back = {
+	value = te_pa_fv_price_back_full
+	max = te_pa_favor_max
 }
 
 # Back the Groups in Government: base 15; +1 while the largest group in government is hostile to business; F8, the
@@ -279,12 +323,16 @@ te_pa_fv_gov_against = {
 	add = te_pa_fv_cm_secret_share
 	add = te_pa_fv_griev_against
 }
-te_pa_fv_price_gov = {
+te_pa_fv_price_gov_full = {
 	value = te_pa_fv_gov_against
 	add = 1
 	min = te_pa_fv_mult_floor
 	multiply = te_pa_fv_gov_base
 	round = yes
+}
+te_pa_fv_price_gov = {
+	value = te_pa_fv_price_gov_full
+	max = te_pa_favor_max
 }
 te_pa_fv_gov_again_value = {
 	value = te_history_month_index
@@ -370,8 +418,9 @@ te_pa_fv_cm_law_now = {
 # F4, an AI government
 # ---------------------------------------------------------------------------
 
-# Ease the Cartel where its good costs this much over its base price, in percent (te_pa_v_out_pricier).
-te_pa_fv_ai_ease_price = 20
+# Ease the Cartel where its good costs this much over its base price, as a fraction (te_pa_v_out_pricier: 0.2 is 20%
+# above it), the scale of the AI's own suit lines (te_pa_sa_ai_price_restrained 0.15, _tolerated 0.3).
+te_pa_fv_ai_ease_price = 0.2
 # No request that would solicit secret money while its legitimacy is below this.
 te_pa_fv_ai_legit_min = 50
 
@@ -521,3 +570,9 @@ te_pa_fv_row_back = { value = 0 var:te_pa_r_firm ?= { if = { limit = { te_pa_fv_
 # test_private_actors_favor.py holds them alike).
 te_pa_fv_k_scandal_limits = 5
 te_pa_fv_k_scandal_public = 10
+# Its term, in months (vanilla's normal_modifier_time, 1825 days, as it was), and the end month an exposure sets.
+te_pa_fv_scandal_months = 60
+te_pa_fv_scandal_until_value = {
+	value = te_history_month_index
+	add = te_pa_fv_scandal_months
+}

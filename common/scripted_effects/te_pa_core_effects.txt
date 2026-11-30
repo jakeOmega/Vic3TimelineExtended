@@ -144,6 +144,8 @@ te_pa_monthly = {
 		# The Concessions track's C5: a petition for investment rights told to those it concerns, and the pledges of
 		# rights kept, broken or lapsed (te_pa_rights_effects.txt).
 		te_pa_rights_monthly = yes
+		# The third pass's Favor: the scandal of secret money asked for, its one refresh (te_pa_favor_effects.txt).
+		te_pa_fv_monthly = yes
 		# Task 8: a petition for relief opens Task 5b's record; the Boldness swing's expiry (te_pa_relief_effects.txt).
 		te_pa_relief_monthly = yes
 		# Task 9: an expulsion this country declared against a foreign concession counts down (te_pa_abroad_effects.txt).

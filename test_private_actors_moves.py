@@ -606,10 +606,9 @@ class StateActionsTest(unittest.TestCase):
                 added = braced(body, m.end() - 1)
                 if re.search(r"\b(days|weeks|months|years) = |\bis_decaying\b", added):
                     timed.add(re.search(r"\bname = (\S+)", added).group(1))
-        # the third pass's Favor adds the scandal of secret money asked for (te_pa_fv_scandal_clear guards both)
+        # the third pass's Favor's scandal is untimed, its end month a variable (the dynamic-modifier pattern)
         self.assertEqual(timed, {"te_pa_charter_resented", "te_pa_sa_backers", "te_pa_troops_unions",
-                                 "te_pa_troops_industrialists", "te_pa_bloodshed_blame", "te_pa_fv_scandal_limits",
-                                 "te_pa_fv_scandal_public"})
+                                 "te_pa_troops_industrialists", "te_pa_bloodshed_blame"})
         guarded = 0
         for name, body in bodies.items():
             for m in re.finditer(r"\bremove_modifier = (\S+)", body):

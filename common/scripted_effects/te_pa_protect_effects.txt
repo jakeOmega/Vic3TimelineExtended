@@ -120,7 +120,7 @@ te_pa_answer_protection_grant = {
 	custom_tooltip = te_pa_pr_back_tt
 	custom_tooltip = te_pa_pr_back_conn_tt
 	te_pa_fv_back_pledge = yes
-	hidden_effect = { te_pa_pr_back_do = yes }
+	hidden_effect = { te_pa_pr_back_do = yes te_pa_fv_back_record = yes }
 }
 
 # Stand aside: nothing; the firm carries on at its own risk with its own answers, and waits five years to ask again.
@@ -720,6 +720,7 @@ te_pa_pr_lost = {
 		save_scope_as = te_pa_rd_state_new
 		clear_saved_scope = te_pa_rd_firm_new
 		var:te_pa_c$N$_firm ?= { save_scope_as = te_pa_rd_firm_new }
+		var:te_pa_c$N$_firm ?= { te_pa_fv_back_lost = yes }
 		$CAUSE$ = { save_scope_as = te_pa_rd_host_new }
 		remove_variable = te_pa_c$N$_pledge
 		var:te_pa_c$N$_home = { te_pa_rd_open = yes }

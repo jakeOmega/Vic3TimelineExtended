@@ -140,3 +140,18 @@ Favor and the terms of requests are kept while the `te_private_actors` rule is o
 ## Left to the builder
 
 The names of everything; how "a law the firm is for comes into force" is read at the sides' settlement without walking every firm twice; how last turn's tariff level is kept; where the Favors card fits in the page's two 480 columns and how the state card lists the firms for Invest Here; whether Stand Down and Back This Law share one mark; the loc. If Invest Here cannot be built cleanly on the state card, build the other four, say why, and leave it for Later Work.
+
+## The independent review's fixes (2026-11-30)
+
+As built after the review of PR #2185, each with its test in `test_private_actors_favor.py`:
+
+1. The AI eases at `te_pa_fv_ai_ease_price` 0.2: `te_pa_v_out_pricier` is a fraction, the scale of the AI's suit lines (0.15, 0.3).
+2. A basis pays 16 at most: no unasked 8 while the firm's own petition for rights is before the government, and a host that paid the 8 pays only the rest at a later petition's keep.
+3. Back abroad pays only for the protection system's own pledge kept: its ten years with the concession still under it, or the redress kept for every loss joined to it; nothing where the Back attached none.
+4. Under Dirigiste Policy Ease prices the cartel as lawful whatever the posture.
+5. Stand Down and Back This Law read one opposition test, the politics' own (stance below 0, or its cartel threatened by the law, priced as stance −2); Back This Law is greyed where neither its money, its speed nor a stand-down would change anything.
+6. The scandal is the dynamic-modifier pattern's: untimed, its end month and kind in country variables, one monthly refresh; the rule off keeps the variables and the resume moves the end month on.
+7. A cautious firm whose open room under Donation Limits is used up is told so, not that its Funds fall short.
+8. Every price is held to Favor's most, 100 (the coordinator's call), and the hover says when.
+9. A suit's line names one of its own buyers (a variable list cleared after each suit).
+10. Ease's hover says its term runs five years from the click; the secret term says it adds its share.

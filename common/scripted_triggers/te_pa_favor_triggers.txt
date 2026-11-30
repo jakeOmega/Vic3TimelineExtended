@@ -95,14 +95,37 @@ te_pa_fv_ease_open = {
 # Stand Down: a covered law being enacted that it is against, not stood down on already.
 te_pa_fv_down_open = {
 	te_pa_fv_enacting_n > 0
-	te_pa_gen_stance_enacting < 0
+	te_pa_fv_opposes = yes
 	te_pa_fv_stood_down = no
 }
 
-# Back This Law: a covered law being enacted that it does not back already.
+# Review, finding 5: the one opposition test Stand Down and Back This Law read, the politics' own (te_pa_can_stall):
+# against the law (its stance below 0), or its cartel threatened by it, which it defends whatever its stance.
+te_pa_fv_opposes = {
+	OR = {
+		te_pa_gen_stance_enacting < 0
+		te_pa_fv_cartel_at_stake = yes
+	}
+}
+te_pa_fv_cartel_at_stake = {
+	te_pa_v_cartel > 0
+	te_pa_law_threatens_cartel = yes
+}
+
+# Back This Law: a covered law being enacted that it does not back already, and the request would do something: its
+# money goes, or its speed, or it would oppose the law (Back stands it down). Review, finding 5: a firm for the law
+# whose money and speed cannot go would be paid for nothing.
 te_pa_fv_back_open = {
 	te_pa_fv_enacting_n > 0
 	te_pa_fv_backs_law = no
+	te_pa_fv_back_does_some = yes
+}
+te_pa_fv_back_does_some = {
+	OR = {
+		te_pa_fv_back_money_goes = yes
+		te_pa_fv_back_speed_goes = yes
+		te_pa_fv_opposes = yes
+	}
 }
 
 # Back This Law's money part goes (F8): the law lets it spend at all (te_pa_cm_allowed: a cautious executive gives
@@ -193,7 +216,7 @@ te_pa_fv_can_down_row = {
 	}
 	custom_tooltip = {
 		text = te_pa_fv_against_tt
-		scope:te_pa_row ?= { var:te_pa_r_firm ?= { te_pa_gen_stance_enacting < 0 } }
+		scope:te_pa_row ?= { var:te_pa_r_firm ?= { te_pa_fv_opposes = yes } }
 	}
 	custom_tooltip = {
 		text = te_pa_fv_down_already_tt
@@ -216,6 +239,10 @@ te_pa_fv_can_back_row = {
 		scope:te_pa_row ?= { var:te_pa_r_firm ?= { te_pa_fv_backs_law = no } }
 	}
 	custom_tooltip = {
+		text = te_pa_fv_back_nothing_tt
+		scope:te_pa_row ?= { var:te_pa_r_firm ?= { te_pa_fv_back_does_some = yes } }
+	}
+	custom_tooltip = {
 		text = te_pa_fv_affords_tt
 		scope:te_pa_row ?= { var:te_pa_r_firm ?= { te_pa_fv_affords = { PRICE = te_pa_fv_price_back } } }
 	}
@@ -229,6 +256,11 @@ te_pa_fv_can_gov_row = {
 		limit = { te_pa_private_ownership_ended = no }
 		custom_tooltip = {
 			text = te_pa_fv_gov_money_tt
+			scope:te_pa_row ?= { var:te_pa_r_firm ?= { te_pa_cm_allowed = yes } }
+		}
+		# Review, finding 7: under Donation Limits a cautious firm whose open room is used up has nothing to give.
+		custom_tooltip = {
+			text = te_pa_fv_gov_room_tt
 			scope:te_pa_row ?= { var:te_pa_r_firm ?= { te_pa_fv_gov_money_ok = yes } }
 		}
 		custom_tooltip = {
@@ -288,5 +320,54 @@ te_pa_fv_ai_gov_ok = {
 	trigger_if = {
 		limit = { te_pa_fv_cm_some_secret = yes }
 		owner = { te_pa_fv_ai_secret_ok = yes }
+	}
+}
+
+# Company scope. Its own petition for investment rights is before its government (the home's move under way, kind 6,
+# te_pa_moves_effects.txt), so the basis it asks for pays at the answer, not as an unasked earn (te_pa_fv_basis_check).
+te_pa_fv_rights_asked = {
+	owner = {
+		var:te_pa_move_kind ?= 6
+		has_variable = te_pa_move_firm
+		var:te_pa_move_firm = prev
+	}
+}
+
+# Company scope (scope:te_pa_fv_firm, its quarter). Back abroad's concession still its own, under the protection
+# system's own pledge (a country's te_pa_c<N>_pledge, which a loss removes, te_pa_pr_lost; the frontier's
+# te_pa_c<N>_back): the pledge has run its term kept.
+te_pa_fv_back_holds = {
+	var:te_pa_fv_bk_state ?= {
+		OR = {
+			AND = {
+				has_variable = te_pa_c1_str
+				var:te_pa_c1_firm ?= scope:te_pa_fv_firm
+				OR = {
+					has_variable = te_pa_c1_pledge
+					has_variable = te_pa_c1_back
+				}
+			}
+			AND = {
+				has_variable = te_pa_c2_str
+				var:te_pa_c2_firm ?= scope:te_pa_fv_firm
+				OR = {
+					has_variable = te_pa_c2_pledge
+					has_variable = te_pa_c2_back
+				}
+			}
+		}
+	}
+}
+
+# Company scope. Ease the Cartel prices its cartel as lawful (te_pa_fv_ease_against): lawful now (te_pa_cartel_lawful),
+# or under Dirigiste Policy whatever its posture, since there the state's own choice of whom to favor makes it lawful
+# and that choice is free and instant (review, finding 4).
+te_pa_fv_ease_priced_lawful = {
+	OR = {
+		te_pa_cartel_lawful = yes
+		AND = {
+			te_pa_cartel_banned = no
+			owner = { has_law = law_type:law_dirigisme }
+		}
 	}
 }

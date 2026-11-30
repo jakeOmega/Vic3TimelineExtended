@@ -1502,7 +1502,11 @@ puppet), the Private Actors rule on, for two or three years.
 315. **The other petitions' answers.** A tariff petition's Take it up (10 at its five years held), a rescue (30 at the
     relief line's natural end, or 30 for a rescue's tariff), Back abroad (30 at its ten years), rights (16 when the
     basis stands), a charter (20 at once) and a buyers' suit (10 at once): each answer's hover states it. Refuse says
-    "Favor -10, never below 0"; Stand aside "no change either way".
+    "Favor -10, never below 0"; Stand aside "no change either way". The review's fixes: Back abroad over a concession
+    lost meanwhile pays nothing at ten years, only when the redress is kept (broken, -20 and nothing else); a Back
+    whose concession was already gone, with no redress, records nothing. A firm whose rights petition is before you
+    when the basis appears gets no unasked 8: Grant then pays 16, never 24. With a standing order suing two cartels in
+    one month, each suit's line names a buyer of its own good.
 316. **Losses.** Break a pledge (let a law pledge's deadline pass, or End the Relief Line early): -20, the End the
     Relief Line hover saying so first. Bring Suit, Levy on Rents, Close the Press, Send Troops or Break the Town: each
     hover says the firm's Favor falls by 5, and it does.
@@ -1513,18 +1517,25 @@ puppet), the Private Actors rule on, for two or three years.
     hover, greyed with a reason a condition. "Back the Groups in Government" fits its button.
 319. **Ease the Cartel.** On a firm with a known cartel and the Favor: the hover's price lines name the antitrust law
     in force ("Under Freedom of Contract its cartel is lawful, a right it gives up: +50%"); with a charter, +100% more;
-    under Trust Busting, -25%. Click: the next quarter the cartel's throughput cut is gone from the country's
+    under Trust Busting, -25%. Under Dirigiste Policy a firm not Favored is priced as lawful too ("whatever posture we
+    give it"), so switching its posture does not change the price. A chartered cartel near full strength costs 100,
+    the hover saying the price is held to Favor's most. Click: the next quarter the cartel's throughput cut is gone from the country's
     modifiers (the building's throughput breakdown), the card says "Its cartel eased: N months left", the cartel's
     strength and upkeep stand, and five years later the cut returns with a line. Dissolve the cartel meanwhile: the
     ease ends with a line, no refund. Read the `favor_cartel_eased` line in `debug.log`.
-320. **Stand Down.** Enact a law a firm is against: Stand Down costs 10 or 20 by its stance (no law named). After it,
+320. **Stand Down.** Enact a law a firm is against: Stand Down costs 10 or 20 by its stance (no law named); a cartel
+    firm that favors a law threatening its cartel is offered it too, at 20, the hover saying its cartel is threatened.
+    After it,
     the firm stalls the law no more and puts no money against it, open or secret, for this enactment; the card says
     so. A new enactment frees it.
 321. **Back This Law.** On a firm against the law being enacted: the price grows with its stance (+200% or +300%).
     Click: it stands down, the law gains a speed (unless a firm sped it within the year, said in the hover), and its
     campaign money goes for the law (the Politics section's "for" side). Under Publicly Funded Elections with a
     cautious executive the hover says "No money: ... its cautious executive will not risk for us" and the speed still
-    happens.
+    happens. Under Donation Limits with a cautious executive whose room is used up: "No money: ... its room to give
+    openly is used up", not the Funds line. A firm for the law whose money and speed cannot go: the button greys
+    ("Backing the law would do something"). With part of the money secret, the price line says "+N%" with N the
+    secret share.
 322. **Back the Groups in Government, outside a campaign.** The hover says "<firm> spends £N of its own money: the
     <group> gain political strength" and "None of it goes to the treasury", naming the largest group in government.
     The treasury does not move; the group's patronage modifier rises; the ledger line names the group. A year before
@@ -1549,8 +1560,15 @@ puppet), the Private Actors rule on, for two or three years.
 327. **An AI government.** In an observer run, read the ledgers of AI countries: lines "backs X at its government's
     request ... (the largest firm against the law being enacted)", "eases its cartel ... (its good costs a fifth or more
     over its base price)", "gives patronage ... (an election campaign)", no more than one a quarter a country, none
-    soliciting secret money below 50 legitimacy.
-328. **The rule off and on.** Switch the rule off with a cartel eased and a scandal running: the scandal goes; Favor
-    and the ease stay; switched back on, the ease's months left are where they were.
+    soliciting secret money below 50 legitimacy. Ease lines do appear (the line was 20 on a fraction's scale until the
+    review: the AI never eased). Two watch items for the owner's judgment (the review's, 2026-11-30): an AI government
+    whose executive's group governs can afford Back the Groups in Government at 15 in nearly every campaign, a steady
+    boost to incumbents (count the 202 lines a campaign and whether the governing party wins more often than in a run
+    without the system); and its Stand Down or Back This Law at 10 to 20 will often take the largest opposing firm out
+    of each AI enactment (count the 200 and 203 lines against the enactments, and whether stalls by large firms fall
+    away).
+328. **The rule off and on.** Switch the rule off with a cartel eased and a scandal running: the scandal's modifier
+    goes; Favor and the ease stay; switched back on, the ease's months left are where they were and the scandal is
+    back at the next month for the months it had left. A revolution's winner takes the scandal at its next month too.
 329. **Logs.** With the card open and its hovers up, `error.log` shows no line naming `te_pa_fv_`, and the answer
     hovers raise none.
