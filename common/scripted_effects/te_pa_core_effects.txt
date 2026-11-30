@@ -1391,9 +1391,12 @@ te_pa_watch_write = {
 		te_pa_watch_goal_try = { G = labor CODE = 6 }
 		te_pa_watch_goal_try = { G = tech CODE = 7 }
 		te_pa_watch_goal_try = { G = survival CODE = 8 }
+		# Every read of what this effect sets is guarded: a button's hover walks te_pa_row_sync, applying no
+		# set_variable, and an unguarded read would log each frame it shows.
 		if = {
 			limit = {
-				var:te_pa_watch_goal > 0
+				has_variable = te_pa_watch_goal
+				NOT = { var:te_pa_watch_goal ?= 0 }
 				te_pa_watch_goal_margin_value <= te_pa_watch_goal_line
 			}
 			set_variable = { name = te_pa_watch_goal_gap value = te_pa_watch_goal_margin_value }
@@ -1401,7 +1404,7 @@ te_pa_watch_write = {
 		else = {
 			set_variable = { name = te_pa_watch_goal value = 0 }
 		}
-		remove_variable = te_pa_watch_goal_s
+		te_pa_drop = { VAR = te_pa_watch_goal_s }
 	}
 	set_variable = { name = te_pa_watch_cartel value = 0 }
 	set_variable = { name = te_pa_watch_cartel_floor value = 0 }
@@ -1444,7 +1447,7 @@ te_pa_watch_goal_try = {
 			NOT = { var:te_pa_goal ?= $CODE$ }
 			has_variable = te_pa_p_$G$
 			var:te_pa_p_$G$ > 0
-			te_pa_watch_base_$G$ > var:te_pa_watch_goal_s
+			te_pa_watch_base_$G$ > te_pa_watch_goal_s_value
 		}
 		set_variable = { name = te_pa_watch_goal value = $CODE$ }
 		set_variable = { name = te_pa_watch_goal_s value = te_pa_watch_base_$G$ }

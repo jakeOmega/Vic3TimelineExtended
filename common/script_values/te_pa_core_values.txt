@@ -432,6 +432,9 @@ te_pa_watch_held_score = {
 		add = te_pa_goal_held_bonus
 	}
 }
+# The best other goal's so far (te_pa_watch_goal_try), -1 before the first: guarded, as a hover's walk of the row sync
+# applies no set_variable.
+te_pa_watch_goal_s_value = { value = -1 if = { limit = { has_variable = te_pa_watch_goal_s } value = var:te_pa_watch_goal_s } }
 # How far the best other goal (staged as te_pa_watch_goal_s) trails the held one at its next turn, before the chance.
 te_pa_watch_goal_margin_value = {
 	value = te_pa_watch_held_score
