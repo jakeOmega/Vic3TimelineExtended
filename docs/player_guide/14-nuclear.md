@@ -39,7 +39,7 @@ button, are only on your own.
 The overview is a grid of boxes, two to a row. Each box has an icon, a caption,
 the reading in a word and one figure beneath it; hover a box for the detail.
 
-- While you are in a crisis, the first box is the crisis: its stage, and the weeks to its deadline, red from two weeks out.
+- While you are in a crisis, the first box is the crisis: its stage, and the weeks to its deadline, red from two weeks out. An alert at the top of the screen shows for as long as the crisis lasts, on either side of it: yellow, then red once the crisis is Acute or two weeks from its deadline. A click opens this tab.
 - The program's state (Unfunded, Developing, Producing, Frozen, At Ceiling, Dismantling, No Program, Renounced or Disarmed; hover it for the program's status) and when its next warhead comes; your warheads, with the world's estimate beneath.
 - While you hold warheads, your posture. Doctrine and launch authority each say when they can next change. Readiness says where it is moving or, when it is not, what your deterrent costs a week.
 - Your credibility, once you have a record: Doubted, Steady or Trusted, and the figure out of 100.
@@ -420,7 +420,8 @@ deadline puts your forces on High Alert and a counter-threat puts them on
 Heightened, so when a crisis ends with your forces above the level you had
 ordered when it opened, the outcome notice offers to stand them back down to
 it. If you keep them on High Alert, a reminder comes after six months at High
-Alert with no crisis under way.
+Alert with no crisis under way, and a yellow Forces Still on High Alert alert
+stays at the top of the screen until you order a lower readiness.
 
 ### Launch authority
 
@@ -970,8 +971,10 @@ the usual consequences, but it does not end No First Use or strike the
 No-First-Strike Pledge amendment: your government never chose to. It decides
 afterwards (see [Nuclear doctrine](#nuclear-doctrine)).
 
-After at least seven days without another launch, the next weekly review offers
-both governments "After the Exchange". If both stand down, the exchange ends
+While the exchange is open, a red Nuclear Exchange Under Way alert at the top
+of the screen names the other country, on both sides. After at least seven days
+without another launch, the next weekly review offers both governments "After
+the Exchange". If both stand down, the exchange ends
 without a conventional war and a five-year truce binds the two countries. If
 either refuses, a conventional war starts after both have answered. The
 refusing country initiates it, and either side may still answer the strike

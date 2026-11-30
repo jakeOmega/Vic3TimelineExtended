@@ -445,6 +445,12 @@ at a normal pace never pays it, whoever queued the level. Under the Regulated
 regime a party's fee goes to the same place as its royalties; anyone else's is
 simply an expense. The Budget Breakdown lists it under United Nations.
 
+While you hold five claims or more that no level holds, a green Unused Seabed
+Claims alert shows at the top of the screen, with what next January can take
+back. With Build only on local claims ticked it counts only the basins where
+you have coast. It reads the month's recording, so levels you queue now take
+it down next month.
+
 You can Relinquish a basin's claims from your own row in that basin's list of
 claimants: they are gone at once, so Sponsor Contractors' influence falls with
 them, and the next sharing divides them among the other claimants. You claim

@@ -58662,6 +58662,1021 @@ sr_ov_list_restless = {
 	}
 }
 
+# ===== The top-bar alerts on colony autonomy (te_space_race_alerts.txt) =====
+# Country scope, a player: sr_aut_alert_ask_site / _break_site, the first colony
+# of ours, in the panel's order, whose autonomy reaches sr_aut_ask_level /
+# sr_aut_break_level within sr_aut_alert_months at today's pressure
+# (sr_site_aut_ahead_<key>), and sr_aut_alert_ask_n / _break_n how many.
+sr_aut_alert_refresh = {
+	if = { limit = { has_variable = sr_aut_alert_ask_site } remove_variable = sr_aut_alert_ask_site }
+	if = { limit = { has_variable = sr_aut_alert_ask_n } remove_variable = sr_aut_alert_ask_n }
+	if = { limit = { has_variable = sr_aut_alert_break_site } remove_variable = sr_aut_alert_break_site }
+	if = { limit = { has_variable = sr_aut_alert_break_n } remove_variable = sr_aut_alert_break_n }
+	if = {
+		limit = { sr_colonies_contested_enabled = yes }
+		if = {
+			limit = { global_var:sr_site_holder_shackleton ?= this sr_site_peopled_shackleton = yes }
+			if = {
+				limit = { NOT = { has_global_variable = sr_site_aut_asked_shackleton } sr_site_aut_ahead_shackleton >= sr_aut_ask_level }
+				if = {
+					limit = { has_variable = sr_aut_alert_ask_n }
+					change_variable = { name = sr_aut_alert_ask_n add = 1 }
+				}
+				else = {
+					set_variable = { name = sr_aut_alert_ask_site value = 35 }
+					set_variable = { name = sr_aut_alert_ask_n value = 1 }
+				}
+			}
+			if = {
+				limit = { NOT = { has_global_variable = sr_site_resisting_shackleton } sr_site_aut_ahead_shackleton >= sr_aut_break_level }
+				if = {
+					limit = { has_variable = sr_aut_alert_break_n }
+					change_variable = { name = sr_aut_alert_break_n add = 1 }
+				}
+				else = {
+					set_variable = { name = sr_aut_alert_break_site value = 35 }
+					set_variable = { name = sr_aut_alert_break_n value = 1 }
+				}
+			}
+		}
+		if = {
+			limit = { global_var:sr_site_holder_peary ?= this sr_site_peopled_peary = yes }
+			if = {
+				limit = { NOT = { has_global_variable = sr_site_aut_asked_peary } sr_site_aut_ahead_peary >= sr_aut_ask_level }
+				if = {
+					limit = { has_variable = sr_aut_alert_ask_n }
+					change_variable = { name = sr_aut_alert_ask_n add = 1 }
+				}
+				else = {
+					set_variable = { name = sr_aut_alert_ask_site value = 36 }
+					set_variable = { name = sr_aut_alert_ask_n value = 1 }
+				}
+			}
+			if = {
+				limit = { NOT = { has_global_variable = sr_site_resisting_peary } sr_site_aut_ahead_peary >= sr_aut_break_level }
+				if = {
+					limit = { has_variable = sr_aut_alert_break_n }
+					change_variable = { name = sr_aut_alert_break_n add = 1 }
+				}
+				else = {
+					set_variable = { name = sr_aut_alert_break_site value = 36 }
+					set_variable = { name = sr_aut_alert_break_n value = 1 }
+				}
+			}
+		}
+		if = {
+			limit = { global_var:sr_site_holder_tranquility ?= this sr_site_peopled_tranquility = yes }
+			if = {
+				limit = { NOT = { has_global_variable = sr_site_aut_asked_tranquility } sr_site_aut_ahead_tranquility >= sr_aut_ask_level }
+				if = {
+					limit = { has_variable = sr_aut_alert_ask_n }
+					change_variable = { name = sr_aut_alert_ask_n add = 1 }
+				}
+				else = {
+					set_variable = { name = sr_aut_alert_ask_site value = 37 }
+					set_variable = { name = sr_aut_alert_ask_n value = 1 }
+				}
+			}
+			if = {
+				limit = { NOT = { has_global_variable = sr_site_resisting_tranquility } sr_site_aut_ahead_tranquility >= sr_aut_break_level }
+				if = {
+					limit = { has_variable = sr_aut_alert_break_n }
+					change_variable = { name = sr_aut_alert_break_n add = 1 }
+				}
+				else = {
+					set_variable = { name = sr_aut_alert_break_site value = 37 }
+					set_variable = { name = sr_aut_alert_break_n value = 1 }
+				}
+			}
+		}
+		if = {
+			limit = { global_var:sr_site_holder_marius_hills ?= this sr_site_peopled_marius_hills = yes }
+			if = {
+				limit = { NOT = { has_global_variable = sr_site_aut_asked_marius_hills } sr_site_aut_ahead_marius_hills >= sr_aut_ask_level }
+				if = {
+					limit = { has_variable = sr_aut_alert_ask_n }
+					change_variable = { name = sr_aut_alert_ask_n add = 1 }
+				}
+				else = {
+					set_variable = { name = sr_aut_alert_ask_site value = 38 }
+					set_variable = { name = sr_aut_alert_ask_n value = 1 }
+				}
+			}
+			if = {
+				limit = { NOT = { has_global_variable = sr_site_resisting_marius_hills } sr_site_aut_ahead_marius_hills >= sr_aut_break_level }
+				if = {
+					limit = { has_variable = sr_aut_alert_break_n }
+					change_variable = { name = sr_aut_alert_break_n add = 1 }
+				}
+				else = {
+					set_variable = { name = sr_aut_alert_break_site value = 38 }
+					set_variable = { name = sr_aut_alert_break_n value = 1 }
+				}
+			}
+		}
+		if = {
+			limit = { global_var:sr_site_holder_daedalus ?= this sr_site_peopled_daedalus = yes }
+			if = {
+				limit = { NOT = { has_global_variable = sr_site_aut_asked_daedalus } sr_site_aut_ahead_daedalus >= sr_aut_ask_level }
+				if = {
+					limit = { has_variable = sr_aut_alert_ask_n }
+					change_variable = { name = sr_aut_alert_ask_n add = 1 }
+				}
+				else = {
+					set_variable = { name = sr_aut_alert_ask_site value = 39 }
+					set_variable = { name = sr_aut_alert_ask_n value = 1 }
+				}
+			}
+			if = {
+				limit = { NOT = { has_global_variable = sr_site_resisting_daedalus } sr_site_aut_ahead_daedalus >= sr_aut_break_level }
+				if = {
+					limit = { has_variable = sr_aut_alert_break_n }
+					change_variable = { name = sr_aut_alert_break_n add = 1 }
+				}
+				else = {
+					set_variable = { name = sr_aut_alert_break_site value = 39 }
+					set_variable = { name = sr_aut_alert_break_n value = 1 }
+				}
+			}
+		}
+		if = {
+			limit = { global_var:sr_site_holder_imbrium ?= this sr_site_peopled_imbrium = yes }
+			if = {
+				limit = { NOT = { has_global_variable = sr_site_aut_asked_imbrium } sr_site_aut_ahead_imbrium >= sr_aut_ask_level }
+				if = {
+					limit = { has_variable = sr_aut_alert_ask_n }
+					change_variable = { name = sr_aut_alert_ask_n add = 1 }
+				}
+				else = {
+					set_variable = { name = sr_aut_alert_ask_site value = 40 }
+					set_variable = { name = sr_aut_alert_ask_n value = 1 }
+				}
+			}
+			if = {
+				limit = { NOT = { has_global_variable = sr_site_resisting_imbrium } sr_site_aut_ahead_imbrium >= sr_aut_break_level }
+				if = {
+					limit = { has_variable = sr_aut_alert_break_n }
+					change_variable = { name = sr_aut_alert_break_n add = 1 }
+				}
+				else = {
+					set_variable = { name = sr_aut_alert_break_site value = 40 }
+					set_variable = { name = sr_aut_alert_break_n value = 1 }
+				}
+			}
+		}
+		if = {
+			limit = { global_var:sr_site_holder_venus ?= this sr_site_peopled_venus = yes }
+			if = {
+				limit = { NOT = { has_global_variable = sr_site_aut_asked_venus } sr_site_aut_ahead_venus >= sr_aut_ask_level }
+				if = {
+					limit = { has_variable = sr_aut_alert_ask_n }
+					change_variable = { name = sr_aut_alert_ask_n add = 1 }
+				}
+				else = {
+					set_variable = { name = sr_aut_alert_ask_site value = 17 }
+					set_variable = { name = sr_aut_alert_ask_n value = 1 }
+				}
+			}
+			if = {
+				limit = { NOT = { has_global_variable = sr_site_resisting_venus } sr_site_aut_ahead_venus >= sr_aut_break_level }
+				if = {
+					limit = { has_variable = sr_aut_alert_break_n }
+					change_variable = { name = sr_aut_alert_break_n add = 1 }
+				}
+				else = {
+					set_variable = { name = sr_aut_alert_break_site value = 17 }
+					set_variable = { name = sr_aut_alert_break_n value = 1 }
+				}
+			}
+		}
+		if = {
+			limit = { global_var:sr_site_holder_mercury ?= this sr_site_peopled_mercury = yes }
+			if = {
+				limit = { NOT = { has_global_variable = sr_site_aut_asked_mercury } sr_site_aut_ahead_mercury >= sr_aut_ask_level }
+				if = {
+					limit = { has_variable = sr_aut_alert_ask_n }
+					change_variable = { name = sr_aut_alert_ask_n add = 1 }
+				}
+				else = {
+					set_variable = { name = sr_aut_alert_ask_site value = 18 }
+					set_variable = { name = sr_aut_alert_ask_n value = 1 }
+				}
+			}
+			if = {
+				limit = { NOT = { has_global_variable = sr_site_resisting_mercury } sr_site_aut_ahead_mercury >= sr_aut_break_level }
+				if = {
+					limit = { has_variable = sr_aut_alert_break_n }
+					change_variable = { name = sr_aut_alert_break_n add = 1 }
+				}
+				else = {
+					set_variable = { name = sr_aut_alert_break_site value = 18 }
+					set_variable = { name = sr_aut_alert_break_n value = 1 }
+				}
+			}
+		}
+		if = {
+			limit = { global_var:sr_site_holder_valles_marineris ?= this sr_site_peopled_valles_marineris = yes }
+			if = {
+				limit = { NOT = { has_global_variable = sr_site_aut_asked_valles_marineris } sr_site_aut_ahead_valles_marineris >= sr_aut_ask_level }
+				if = {
+					limit = { has_variable = sr_aut_alert_ask_n }
+					change_variable = { name = sr_aut_alert_ask_n add = 1 }
+				}
+				else = {
+					set_variable = { name = sr_aut_alert_ask_site value = 1 }
+					set_variable = { name = sr_aut_alert_ask_n value = 1 }
+				}
+			}
+			if = {
+				limit = { NOT = { has_global_variable = sr_site_resisting_valles_marineris } sr_site_aut_ahead_valles_marineris >= sr_aut_break_level }
+				if = {
+					limit = { has_variable = sr_aut_alert_break_n }
+					change_variable = { name = sr_aut_alert_break_n add = 1 }
+				}
+				else = {
+					set_variable = { name = sr_aut_alert_break_site value = 1 }
+					set_variable = { name = sr_aut_alert_break_n value = 1 }
+				}
+			}
+		}
+		if = {
+			limit = { global_var:sr_site_holder_olympus_mons ?= this sr_site_peopled_olympus_mons = yes }
+			if = {
+				limit = { NOT = { has_global_variable = sr_site_aut_asked_olympus_mons } sr_site_aut_ahead_olympus_mons >= sr_aut_ask_level }
+				if = {
+					limit = { has_variable = sr_aut_alert_ask_n }
+					change_variable = { name = sr_aut_alert_ask_n add = 1 }
+				}
+				else = {
+					set_variable = { name = sr_aut_alert_ask_site value = 2 }
+					set_variable = { name = sr_aut_alert_ask_n value = 1 }
+				}
+			}
+			if = {
+				limit = { NOT = { has_global_variable = sr_site_resisting_olympus_mons } sr_site_aut_ahead_olympus_mons >= sr_aut_break_level }
+				if = {
+					limit = { has_variable = sr_aut_alert_break_n }
+					change_variable = { name = sr_aut_alert_break_n add = 1 }
+				}
+				else = {
+					set_variable = { name = sr_aut_alert_break_site value = 2 }
+					set_variable = { name = sr_aut_alert_break_n value = 1 }
+				}
+			}
+		}
+		if = {
+			limit = { global_var:sr_site_holder_hellas_planitia ?= this sr_site_peopled_hellas_planitia = yes }
+			if = {
+				limit = { NOT = { has_global_variable = sr_site_aut_asked_hellas_planitia } sr_site_aut_ahead_hellas_planitia >= sr_aut_ask_level }
+				if = {
+					limit = { has_variable = sr_aut_alert_ask_n }
+					change_variable = { name = sr_aut_alert_ask_n add = 1 }
+				}
+				else = {
+					set_variable = { name = sr_aut_alert_ask_site value = 3 }
+					set_variable = { name = sr_aut_alert_ask_n value = 1 }
+				}
+			}
+			if = {
+				limit = { NOT = { has_global_variable = sr_site_resisting_hellas_planitia } sr_site_aut_ahead_hellas_planitia >= sr_aut_break_level }
+				if = {
+					limit = { has_variable = sr_aut_alert_break_n }
+					change_variable = { name = sr_aut_alert_break_n add = 1 }
+				}
+				else = {
+					set_variable = { name = sr_aut_alert_break_site value = 3 }
+					set_variable = { name = sr_aut_alert_break_n value = 1 }
+				}
+			}
+		}
+		if = {
+			limit = { global_var:sr_site_holder_utopia_planitia ?= this sr_site_peopled_utopia_planitia = yes }
+			if = {
+				limit = { NOT = { has_global_variable = sr_site_aut_asked_utopia_planitia } sr_site_aut_ahead_utopia_planitia >= sr_aut_ask_level }
+				if = {
+					limit = { has_variable = sr_aut_alert_ask_n }
+					change_variable = { name = sr_aut_alert_ask_n add = 1 }
+				}
+				else = {
+					set_variable = { name = sr_aut_alert_ask_site value = 4 }
+					set_variable = { name = sr_aut_alert_ask_n value = 1 }
+				}
+			}
+			if = {
+				limit = { NOT = { has_global_variable = sr_site_resisting_utopia_planitia } sr_site_aut_ahead_utopia_planitia >= sr_aut_break_level }
+				if = {
+					limit = { has_variable = sr_aut_alert_break_n }
+					change_variable = { name = sr_aut_alert_break_n add = 1 }
+				}
+				else = {
+					set_variable = { name = sr_aut_alert_break_site value = 4 }
+					set_variable = { name = sr_aut_alert_break_n value = 1 }
+				}
+			}
+		}
+		if = {
+			limit = { global_var:sr_site_holder_arcadia_planitia ?= this sr_site_peopled_arcadia_planitia = yes }
+			if = {
+				limit = { NOT = { has_global_variable = sr_site_aut_asked_arcadia_planitia } sr_site_aut_ahead_arcadia_planitia >= sr_aut_ask_level }
+				if = {
+					limit = { has_variable = sr_aut_alert_ask_n }
+					change_variable = { name = sr_aut_alert_ask_n add = 1 }
+				}
+				else = {
+					set_variable = { name = sr_aut_alert_ask_site value = 5 }
+					set_variable = { name = sr_aut_alert_ask_n value = 1 }
+				}
+			}
+			if = {
+				limit = { NOT = { has_global_variable = sr_site_resisting_arcadia_planitia } sr_site_aut_ahead_arcadia_planitia >= sr_aut_break_level }
+				if = {
+					limit = { has_variable = sr_aut_alert_break_n }
+					change_variable = { name = sr_aut_alert_break_n add = 1 }
+				}
+				else = {
+					set_variable = { name = sr_aut_alert_break_site value = 5 }
+					set_variable = { name = sr_aut_alert_break_n value = 1 }
+				}
+			}
+		}
+		if = {
+			limit = { global_var:sr_site_holder_ceres ?= this sr_site_peopled_ceres = yes }
+			if = {
+				limit = { NOT = { has_global_variable = sr_site_aut_asked_ceres } sr_site_aut_ahead_ceres >= sr_aut_ask_level }
+				if = {
+					limit = { has_variable = sr_aut_alert_ask_n }
+					change_variable = { name = sr_aut_alert_ask_n add = 1 }
+				}
+				else = {
+					set_variable = { name = sr_aut_alert_ask_site value = 6 }
+					set_variable = { name = sr_aut_alert_ask_n value = 1 }
+				}
+			}
+			if = {
+				limit = { NOT = { has_global_variable = sr_site_resisting_ceres } sr_site_aut_ahead_ceres >= sr_aut_break_level }
+				if = {
+					limit = { has_variable = sr_aut_alert_break_n }
+					change_variable = { name = sr_aut_alert_break_n add = 1 }
+				}
+				else = {
+					set_variable = { name = sr_aut_alert_break_site value = 6 }
+					set_variable = { name = sr_aut_alert_break_n value = 1 }
+				}
+			}
+		}
+		if = {
+			limit = { global_var:sr_site_holder_vesta ?= this sr_site_peopled_vesta = yes }
+			if = {
+				limit = { NOT = { has_global_variable = sr_site_aut_asked_vesta } sr_site_aut_ahead_vesta >= sr_aut_ask_level }
+				if = {
+					limit = { has_variable = sr_aut_alert_ask_n }
+					change_variable = { name = sr_aut_alert_ask_n add = 1 }
+				}
+				else = {
+					set_variable = { name = sr_aut_alert_ask_site value = 7 }
+					set_variable = { name = sr_aut_alert_ask_n value = 1 }
+				}
+			}
+			if = {
+				limit = { NOT = { has_global_variable = sr_site_resisting_vesta } sr_site_aut_ahead_vesta >= sr_aut_break_level }
+				if = {
+					limit = { has_variable = sr_aut_alert_break_n }
+					change_variable = { name = sr_aut_alert_break_n add = 1 }
+				}
+				else = {
+					set_variable = { name = sr_aut_alert_break_site value = 7 }
+					set_variable = { name = sr_aut_alert_break_n value = 1 }
+				}
+			}
+		}
+		if = {
+			limit = { global_var:sr_site_holder_psyche ?= this sr_site_peopled_psyche = yes }
+			if = {
+				limit = { NOT = { has_global_variable = sr_site_aut_asked_psyche } sr_site_aut_ahead_psyche >= sr_aut_ask_level }
+				if = {
+					limit = { has_variable = sr_aut_alert_ask_n }
+					change_variable = { name = sr_aut_alert_ask_n add = 1 }
+				}
+				else = {
+					set_variable = { name = sr_aut_alert_ask_site value = 8 }
+					set_variable = { name = sr_aut_alert_ask_n value = 1 }
+				}
+			}
+			if = {
+				limit = { NOT = { has_global_variable = sr_site_resisting_psyche } sr_site_aut_ahead_psyche >= sr_aut_break_level }
+				if = {
+					limit = { has_variable = sr_aut_alert_break_n }
+					change_variable = { name = sr_aut_alert_break_n add = 1 }
+				}
+				else = {
+					set_variable = { name = sr_aut_alert_break_site value = 8 }
+					set_variable = { name = sr_aut_alert_break_n value = 1 }
+				}
+			}
+		}
+		if = {
+			limit = { global_var:sr_site_holder_pallas ?= this sr_site_peopled_pallas = yes }
+			if = {
+				limit = { NOT = { has_global_variable = sr_site_aut_asked_pallas } sr_site_aut_ahead_pallas >= sr_aut_ask_level }
+				if = {
+					limit = { has_variable = sr_aut_alert_ask_n }
+					change_variable = { name = sr_aut_alert_ask_n add = 1 }
+				}
+				else = {
+					set_variable = { name = sr_aut_alert_ask_site value = 9 }
+					set_variable = { name = sr_aut_alert_ask_n value = 1 }
+				}
+			}
+			if = {
+				limit = { NOT = { has_global_variable = sr_site_resisting_pallas } sr_site_aut_ahead_pallas >= sr_aut_break_level }
+				if = {
+					limit = { has_variable = sr_aut_alert_break_n }
+					change_variable = { name = sr_aut_alert_break_n add = 1 }
+				}
+				else = {
+					set_variable = { name = sr_aut_alert_break_site value = 9 }
+					set_variable = { name = sr_aut_alert_break_n value = 1 }
+				}
+			}
+		}
+		if = {
+			limit = { global_var:sr_site_holder_hygiea ?= this sr_site_peopled_hygiea = yes }
+			if = {
+				limit = { NOT = { has_global_variable = sr_site_aut_asked_hygiea } sr_site_aut_ahead_hygiea >= sr_aut_ask_level }
+				if = {
+					limit = { has_variable = sr_aut_alert_ask_n }
+					change_variable = { name = sr_aut_alert_ask_n add = 1 }
+				}
+				else = {
+					set_variable = { name = sr_aut_alert_ask_site value = 10 }
+					set_variable = { name = sr_aut_alert_ask_n value = 1 }
+				}
+			}
+			if = {
+				limit = { NOT = { has_global_variable = sr_site_resisting_hygiea } sr_site_aut_ahead_hygiea >= sr_aut_break_level }
+				if = {
+					limit = { has_variable = sr_aut_alert_break_n }
+					change_variable = { name = sr_aut_alert_break_n add = 1 }
+				}
+				else = {
+					set_variable = { name = sr_aut_alert_break_site value = 10 }
+					set_variable = { name = sr_aut_alert_break_n value = 1 }
+				}
+			}
+		}
+		if = {
+			limit = { global_var:sr_site_holder_io ?= this sr_site_peopled_io = yes }
+			if = {
+				limit = { NOT = { has_global_variable = sr_site_aut_asked_io } sr_site_aut_ahead_io >= sr_aut_ask_level }
+				if = {
+					limit = { has_variable = sr_aut_alert_ask_n }
+					change_variable = { name = sr_aut_alert_ask_n add = 1 }
+				}
+				else = {
+					set_variable = { name = sr_aut_alert_ask_site value = 11 }
+					set_variable = { name = sr_aut_alert_ask_n value = 1 }
+				}
+			}
+			if = {
+				limit = { NOT = { has_global_variable = sr_site_resisting_io } sr_site_aut_ahead_io >= sr_aut_break_level }
+				if = {
+					limit = { has_variable = sr_aut_alert_break_n }
+					change_variable = { name = sr_aut_alert_break_n add = 1 }
+				}
+				else = {
+					set_variable = { name = sr_aut_alert_break_site value = 11 }
+					set_variable = { name = sr_aut_alert_break_n value = 1 }
+				}
+			}
+		}
+		if = {
+			limit = { global_var:sr_site_holder_europa ?= this sr_site_peopled_europa = yes }
+			if = {
+				limit = { NOT = { has_global_variable = sr_site_aut_asked_europa } sr_site_aut_ahead_europa >= sr_aut_ask_level }
+				if = {
+					limit = { has_variable = sr_aut_alert_ask_n }
+					change_variable = { name = sr_aut_alert_ask_n add = 1 }
+				}
+				else = {
+					set_variable = { name = sr_aut_alert_ask_site value = 12 }
+					set_variable = { name = sr_aut_alert_ask_n value = 1 }
+				}
+			}
+			if = {
+				limit = { NOT = { has_global_variable = sr_site_resisting_europa } sr_site_aut_ahead_europa >= sr_aut_break_level }
+				if = {
+					limit = { has_variable = sr_aut_alert_break_n }
+					change_variable = { name = sr_aut_alert_break_n add = 1 }
+				}
+				else = {
+					set_variable = { name = sr_aut_alert_break_site value = 12 }
+					set_variable = { name = sr_aut_alert_break_n value = 1 }
+				}
+			}
+		}
+		if = {
+			limit = { global_var:sr_site_holder_ganymede ?= this sr_site_peopled_ganymede = yes }
+			if = {
+				limit = { NOT = { has_global_variable = sr_site_aut_asked_ganymede } sr_site_aut_ahead_ganymede >= sr_aut_ask_level }
+				if = {
+					limit = { has_variable = sr_aut_alert_ask_n }
+					change_variable = { name = sr_aut_alert_ask_n add = 1 }
+				}
+				else = {
+					set_variable = { name = sr_aut_alert_ask_site value = 13 }
+					set_variable = { name = sr_aut_alert_ask_n value = 1 }
+				}
+			}
+			if = {
+				limit = { NOT = { has_global_variable = sr_site_resisting_ganymede } sr_site_aut_ahead_ganymede >= sr_aut_break_level }
+				if = {
+					limit = { has_variable = sr_aut_alert_break_n }
+					change_variable = { name = sr_aut_alert_break_n add = 1 }
+				}
+				else = {
+					set_variable = { name = sr_aut_alert_break_site value = 13 }
+					set_variable = { name = sr_aut_alert_break_n value = 1 }
+				}
+			}
+		}
+		if = {
+			limit = { global_var:sr_site_holder_callisto ?= this sr_site_peopled_callisto = yes }
+			if = {
+				limit = { NOT = { has_global_variable = sr_site_aut_asked_callisto } sr_site_aut_ahead_callisto >= sr_aut_ask_level }
+				if = {
+					limit = { has_variable = sr_aut_alert_ask_n }
+					change_variable = { name = sr_aut_alert_ask_n add = 1 }
+				}
+				else = {
+					set_variable = { name = sr_aut_alert_ask_site value = 14 }
+					set_variable = { name = sr_aut_alert_ask_n value = 1 }
+				}
+			}
+			if = {
+				limit = { NOT = { has_global_variable = sr_site_resisting_callisto } sr_site_aut_ahead_callisto >= sr_aut_break_level }
+				if = {
+					limit = { has_variable = sr_aut_alert_break_n }
+					change_variable = { name = sr_aut_alert_break_n add = 1 }
+				}
+				else = {
+					set_variable = { name = sr_aut_alert_break_site value = 14 }
+					set_variable = { name = sr_aut_alert_break_n value = 1 }
+				}
+			}
+		}
+		if = {
+			limit = { global_var:sr_site_holder_himalia ?= this sr_site_peopled_himalia = yes }
+			if = {
+				limit = { NOT = { has_global_variable = sr_site_aut_asked_himalia } sr_site_aut_ahead_himalia >= sr_aut_ask_level }
+				if = {
+					limit = { has_variable = sr_aut_alert_ask_n }
+					change_variable = { name = sr_aut_alert_ask_n add = 1 }
+				}
+				else = {
+					set_variable = { name = sr_aut_alert_ask_site value = 15 }
+					set_variable = { name = sr_aut_alert_ask_n value = 1 }
+				}
+			}
+			if = {
+				limit = { NOT = { has_global_variable = sr_site_resisting_himalia } sr_site_aut_ahead_himalia >= sr_aut_break_level }
+				if = {
+					limit = { has_variable = sr_aut_alert_break_n }
+					change_variable = { name = sr_aut_alert_break_n add = 1 }
+				}
+				else = {
+					set_variable = { name = sr_aut_alert_break_site value = 15 }
+					set_variable = { name = sr_aut_alert_break_n value = 1 }
+				}
+			}
+		}
+		if = {
+			limit = { global_var:sr_site_holder_amalthea ?= this sr_site_peopled_amalthea = yes }
+			if = {
+				limit = { NOT = { has_global_variable = sr_site_aut_asked_amalthea } sr_site_aut_ahead_amalthea >= sr_aut_ask_level }
+				if = {
+					limit = { has_variable = sr_aut_alert_ask_n }
+					change_variable = { name = sr_aut_alert_ask_n add = 1 }
+				}
+				else = {
+					set_variable = { name = sr_aut_alert_ask_site value = 16 }
+					set_variable = { name = sr_aut_alert_ask_n value = 1 }
+				}
+			}
+			if = {
+				limit = { NOT = { has_global_variable = sr_site_resisting_amalthea } sr_site_aut_ahead_amalthea >= sr_aut_break_level }
+				if = {
+					limit = { has_variable = sr_aut_alert_break_n }
+					change_variable = { name = sr_aut_alert_break_n add = 1 }
+				}
+				else = {
+					set_variable = { name = sr_aut_alert_break_site value = 16 }
+					set_variable = { name = sr_aut_alert_break_n value = 1 }
+				}
+			}
+		}
+		if = {
+			limit = { global_var:sr_site_holder_titan ?= this sr_site_peopled_titan = yes }
+			if = {
+				limit = { NOT = { has_global_variable = sr_site_aut_asked_titan } sr_site_aut_ahead_titan >= sr_aut_ask_level }
+				if = {
+					limit = { has_variable = sr_aut_alert_ask_n }
+					change_variable = { name = sr_aut_alert_ask_n add = 1 }
+				}
+				else = {
+					set_variable = { name = sr_aut_alert_ask_site value = 19 }
+					set_variable = { name = sr_aut_alert_ask_n value = 1 }
+				}
+			}
+			if = {
+				limit = { NOT = { has_global_variable = sr_site_resisting_titan } sr_site_aut_ahead_titan >= sr_aut_break_level }
+				if = {
+					limit = { has_variable = sr_aut_alert_break_n }
+					change_variable = { name = sr_aut_alert_break_n add = 1 }
+				}
+				else = {
+					set_variable = { name = sr_aut_alert_break_site value = 19 }
+					set_variable = { name = sr_aut_alert_break_n value = 1 }
+				}
+			}
+		}
+		if = {
+			limit = { global_var:sr_site_holder_enceladus ?= this sr_site_peopled_enceladus = yes }
+			if = {
+				limit = { NOT = { has_global_variable = sr_site_aut_asked_enceladus } sr_site_aut_ahead_enceladus >= sr_aut_ask_level }
+				if = {
+					limit = { has_variable = sr_aut_alert_ask_n }
+					change_variable = { name = sr_aut_alert_ask_n add = 1 }
+				}
+				else = {
+					set_variable = { name = sr_aut_alert_ask_site value = 20 }
+					set_variable = { name = sr_aut_alert_ask_n value = 1 }
+				}
+			}
+			if = {
+				limit = { NOT = { has_global_variable = sr_site_resisting_enceladus } sr_site_aut_ahead_enceladus >= sr_aut_break_level }
+				if = {
+					limit = { has_variable = sr_aut_alert_break_n }
+					change_variable = { name = sr_aut_alert_break_n add = 1 }
+				}
+				else = {
+					set_variable = { name = sr_aut_alert_break_site value = 20 }
+					set_variable = { name = sr_aut_alert_break_n value = 1 }
+				}
+			}
+		}
+		if = {
+			limit = { global_var:sr_site_holder_rhea ?= this sr_site_peopled_rhea = yes }
+			if = {
+				limit = { NOT = { has_global_variable = sr_site_aut_asked_rhea } sr_site_aut_ahead_rhea >= sr_aut_ask_level }
+				if = {
+					limit = { has_variable = sr_aut_alert_ask_n }
+					change_variable = { name = sr_aut_alert_ask_n add = 1 }
+				}
+				else = {
+					set_variable = { name = sr_aut_alert_ask_site value = 21 }
+					set_variable = { name = sr_aut_alert_ask_n value = 1 }
+				}
+			}
+			if = {
+				limit = { NOT = { has_global_variable = sr_site_resisting_rhea } sr_site_aut_ahead_rhea >= sr_aut_break_level }
+				if = {
+					limit = { has_variable = sr_aut_alert_break_n }
+					change_variable = { name = sr_aut_alert_break_n add = 1 }
+				}
+				else = {
+					set_variable = { name = sr_aut_alert_break_site value = 21 }
+					set_variable = { name = sr_aut_alert_break_n value = 1 }
+				}
+			}
+		}
+		if = {
+			limit = { global_var:sr_site_holder_mimas ?= this sr_site_peopled_mimas = yes }
+			if = {
+				limit = { NOT = { has_global_variable = sr_site_aut_asked_mimas } sr_site_aut_ahead_mimas >= sr_aut_ask_level }
+				if = {
+					limit = { has_variable = sr_aut_alert_ask_n }
+					change_variable = { name = sr_aut_alert_ask_n add = 1 }
+				}
+				else = {
+					set_variable = { name = sr_aut_alert_ask_site value = 22 }
+					set_variable = { name = sr_aut_alert_ask_n value = 1 }
+				}
+			}
+			if = {
+				limit = { NOT = { has_global_variable = sr_site_resisting_mimas } sr_site_aut_ahead_mimas >= sr_aut_break_level }
+				if = {
+					limit = { has_variable = sr_aut_alert_break_n }
+					change_variable = { name = sr_aut_alert_break_n add = 1 }
+				}
+				else = {
+					set_variable = { name = sr_aut_alert_break_site value = 22 }
+					set_variable = { name = sr_aut_alert_break_n value = 1 }
+				}
+			}
+		}
+		if = {
+			limit = { global_var:sr_site_holder_iapetus ?= this sr_site_peopled_iapetus = yes }
+			if = {
+				limit = { NOT = { has_global_variable = sr_site_aut_asked_iapetus } sr_site_aut_ahead_iapetus >= sr_aut_ask_level }
+				if = {
+					limit = { has_variable = sr_aut_alert_ask_n }
+					change_variable = { name = sr_aut_alert_ask_n add = 1 }
+				}
+				else = {
+					set_variable = { name = sr_aut_alert_ask_site value = 23 }
+					set_variable = { name = sr_aut_alert_ask_n value = 1 }
+				}
+			}
+			if = {
+				limit = { NOT = { has_global_variable = sr_site_resisting_iapetus } sr_site_aut_ahead_iapetus >= sr_aut_break_level }
+				if = {
+					limit = { has_variable = sr_aut_alert_break_n }
+					change_variable = { name = sr_aut_alert_break_n add = 1 }
+				}
+				else = {
+					set_variable = { name = sr_aut_alert_break_site value = 23 }
+					set_variable = { name = sr_aut_alert_break_n value = 1 }
+				}
+			}
+		}
+		if = {
+			limit = { global_var:sr_site_holder_titania ?= this sr_site_peopled_titania = yes }
+			if = {
+				limit = { NOT = { has_global_variable = sr_site_aut_asked_titania } sr_site_aut_ahead_titania >= sr_aut_ask_level }
+				if = {
+					limit = { has_variable = sr_aut_alert_ask_n }
+					change_variable = { name = sr_aut_alert_ask_n add = 1 }
+				}
+				else = {
+					set_variable = { name = sr_aut_alert_ask_site value = 24 }
+					set_variable = { name = sr_aut_alert_ask_n value = 1 }
+				}
+			}
+			if = {
+				limit = { NOT = { has_global_variable = sr_site_resisting_titania } sr_site_aut_ahead_titania >= sr_aut_break_level }
+				if = {
+					limit = { has_variable = sr_aut_alert_break_n }
+					change_variable = { name = sr_aut_alert_break_n add = 1 }
+				}
+				else = {
+					set_variable = { name = sr_aut_alert_break_site value = 24 }
+					set_variable = { name = sr_aut_alert_break_n value = 1 }
+				}
+			}
+		}
+		if = {
+			limit = { global_var:sr_site_holder_oberon ?= this sr_site_peopled_oberon = yes }
+			if = {
+				limit = { NOT = { has_global_variable = sr_site_aut_asked_oberon } sr_site_aut_ahead_oberon >= sr_aut_ask_level }
+				if = {
+					limit = { has_variable = sr_aut_alert_ask_n }
+					change_variable = { name = sr_aut_alert_ask_n add = 1 }
+				}
+				else = {
+					set_variable = { name = sr_aut_alert_ask_site value = 25 }
+					set_variable = { name = sr_aut_alert_ask_n value = 1 }
+				}
+			}
+			if = {
+				limit = { NOT = { has_global_variable = sr_site_resisting_oberon } sr_site_aut_ahead_oberon >= sr_aut_break_level }
+				if = {
+					limit = { has_variable = sr_aut_alert_break_n }
+					change_variable = { name = sr_aut_alert_break_n add = 1 }
+				}
+				else = {
+					set_variable = { name = sr_aut_alert_break_site value = 25 }
+					set_variable = { name = sr_aut_alert_break_n value = 1 }
+				}
+			}
+		}
+		if = {
+			limit = { global_var:sr_site_holder_miranda ?= this sr_site_peopled_miranda = yes }
+			if = {
+				limit = { NOT = { has_global_variable = sr_site_aut_asked_miranda } sr_site_aut_ahead_miranda >= sr_aut_ask_level }
+				if = {
+					limit = { has_variable = sr_aut_alert_ask_n }
+					change_variable = { name = sr_aut_alert_ask_n add = 1 }
+				}
+				else = {
+					set_variable = { name = sr_aut_alert_ask_site value = 26 }
+					set_variable = { name = sr_aut_alert_ask_n value = 1 }
+				}
+			}
+			if = {
+				limit = { NOT = { has_global_variable = sr_site_resisting_miranda } sr_site_aut_ahead_miranda >= sr_aut_break_level }
+				if = {
+					limit = { has_variable = sr_aut_alert_break_n }
+					change_variable = { name = sr_aut_alert_break_n add = 1 }
+				}
+				else = {
+					set_variable = { name = sr_aut_alert_break_site value = 26 }
+					set_variable = { name = sr_aut_alert_break_n value = 1 }
+				}
+			}
+		}
+		if = {
+			limit = { global_var:sr_site_holder_ariel ?= this sr_site_peopled_ariel = yes }
+			if = {
+				limit = { NOT = { has_global_variable = sr_site_aut_asked_ariel } sr_site_aut_ahead_ariel >= sr_aut_ask_level }
+				if = {
+					limit = { has_variable = sr_aut_alert_ask_n }
+					change_variable = { name = sr_aut_alert_ask_n add = 1 }
+				}
+				else = {
+					set_variable = { name = sr_aut_alert_ask_site value = 27 }
+					set_variable = { name = sr_aut_alert_ask_n value = 1 }
+				}
+			}
+			if = {
+				limit = { NOT = { has_global_variable = sr_site_resisting_ariel } sr_site_aut_ahead_ariel >= sr_aut_break_level }
+				if = {
+					limit = { has_variable = sr_aut_alert_break_n }
+					change_variable = { name = sr_aut_alert_break_n add = 1 }
+				}
+				else = {
+					set_variable = { name = sr_aut_alert_break_site value = 27 }
+					set_variable = { name = sr_aut_alert_break_n value = 1 }
+				}
+			}
+		}
+		if = {
+			limit = { global_var:sr_site_holder_triton ?= this sr_site_peopled_triton = yes }
+			if = {
+				limit = { NOT = { has_global_variable = sr_site_aut_asked_triton } sr_site_aut_ahead_triton >= sr_aut_ask_level }
+				if = {
+					limit = { has_variable = sr_aut_alert_ask_n }
+					change_variable = { name = sr_aut_alert_ask_n add = 1 }
+				}
+				else = {
+					set_variable = { name = sr_aut_alert_ask_site value = 28 }
+					set_variable = { name = sr_aut_alert_ask_n value = 1 }
+				}
+			}
+			if = {
+				limit = { NOT = { has_global_variable = sr_site_resisting_triton } sr_site_aut_ahead_triton >= sr_aut_break_level }
+				if = {
+					limit = { has_variable = sr_aut_alert_break_n }
+					change_variable = { name = sr_aut_alert_break_n add = 1 }
+				}
+				else = {
+					set_variable = { name = sr_aut_alert_break_site value = 28 }
+					set_variable = { name = sr_aut_alert_break_n value = 1 }
+				}
+			}
+		}
+		if = {
+			limit = { global_var:sr_site_holder_proteus ?= this sr_site_peopled_proteus = yes }
+			if = {
+				limit = { NOT = { has_global_variable = sr_site_aut_asked_proteus } sr_site_aut_ahead_proteus >= sr_aut_ask_level }
+				if = {
+					limit = { has_variable = sr_aut_alert_ask_n }
+					change_variable = { name = sr_aut_alert_ask_n add = 1 }
+				}
+				else = {
+					set_variable = { name = sr_aut_alert_ask_site value = 29 }
+					set_variable = { name = sr_aut_alert_ask_n value = 1 }
+				}
+			}
+			if = {
+				limit = { NOT = { has_global_variable = sr_site_resisting_proteus } sr_site_aut_ahead_proteus >= sr_aut_break_level }
+				if = {
+					limit = { has_variable = sr_aut_alert_break_n }
+					change_variable = { name = sr_aut_alert_break_n add = 1 }
+				}
+				else = {
+					set_variable = { name = sr_aut_alert_break_site value = 29 }
+					set_variable = { name = sr_aut_alert_break_n value = 1 }
+				}
+			}
+		}
+		if = {
+			limit = { global_var:sr_site_holder_pluto ?= this sr_site_peopled_pluto = yes }
+			if = {
+				limit = { NOT = { has_global_variable = sr_site_aut_asked_pluto } sr_site_aut_ahead_pluto >= sr_aut_ask_level }
+				if = {
+					limit = { has_variable = sr_aut_alert_ask_n }
+					change_variable = { name = sr_aut_alert_ask_n add = 1 }
+				}
+				else = {
+					set_variable = { name = sr_aut_alert_ask_site value = 30 }
+					set_variable = { name = sr_aut_alert_ask_n value = 1 }
+				}
+			}
+			if = {
+				limit = { NOT = { has_global_variable = sr_site_resisting_pluto } sr_site_aut_ahead_pluto >= sr_aut_break_level }
+				if = {
+					limit = { has_variable = sr_aut_alert_break_n }
+					change_variable = { name = sr_aut_alert_break_n add = 1 }
+				}
+				else = {
+					set_variable = { name = sr_aut_alert_break_site value = 30 }
+					set_variable = { name = sr_aut_alert_break_n value = 1 }
+				}
+			}
+		}
+		if = {
+			limit = { global_var:sr_site_holder_eris ?= this sr_site_peopled_eris = yes }
+			if = {
+				limit = { NOT = { has_global_variable = sr_site_aut_asked_eris } sr_site_aut_ahead_eris >= sr_aut_ask_level }
+				if = {
+					limit = { has_variable = sr_aut_alert_ask_n }
+					change_variable = { name = sr_aut_alert_ask_n add = 1 }
+				}
+				else = {
+					set_variable = { name = sr_aut_alert_ask_site value = 31 }
+					set_variable = { name = sr_aut_alert_ask_n value = 1 }
+				}
+			}
+			if = {
+				limit = { NOT = { has_global_variable = sr_site_resisting_eris } sr_site_aut_ahead_eris >= sr_aut_break_level }
+				if = {
+					limit = { has_variable = sr_aut_alert_break_n }
+					change_variable = { name = sr_aut_alert_break_n add = 1 }
+				}
+				else = {
+					set_variable = { name = sr_aut_alert_break_site value = 31 }
+					set_variable = { name = sr_aut_alert_break_n value = 1 }
+				}
+			}
+		}
+		if = {
+			limit = { global_var:sr_site_holder_makemake ?= this sr_site_peopled_makemake = yes }
+			if = {
+				limit = { NOT = { has_global_variable = sr_site_aut_asked_makemake } sr_site_aut_ahead_makemake >= sr_aut_ask_level }
+				if = {
+					limit = { has_variable = sr_aut_alert_ask_n }
+					change_variable = { name = sr_aut_alert_ask_n add = 1 }
+				}
+				else = {
+					set_variable = { name = sr_aut_alert_ask_site value = 32 }
+					set_variable = { name = sr_aut_alert_ask_n value = 1 }
+				}
+			}
+			if = {
+				limit = { NOT = { has_global_variable = sr_site_resisting_makemake } sr_site_aut_ahead_makemake >= sr_aut_break_level }
+				if = {
+					limit = { has_variable = sr_aut_alert_break_n }
+					change_variable = { name = sr_aut_alert_break_n add = 1 }
+				}
+				else = {
+					set_variable = { name = sr_aut_alert_break_site value = 32 }
+					set_variable = { name = sr_aut_alert_break_n value = 1 }
+				}
+			}
+		}
+		if = {
+			limit = { global_var:sr_site_holder_haumea ?= this sr_site_peopled_haumea = yes }
+			if = {
+				limit = { NOT = { has_global_variable = sr_site_aut_asked_haumea } sr_site_aut_ahead_haumea >= sr_aut_ask_level }
+				if = {
+					limit = { has_variable = sr_aut_alert_ask_n }
+					change_variable = { name = sr_aut_alert_ask_n add = 1 }
+				}
+				else = {
+					set_variable = { name = sr_aut_alert_ask_site value = 33 }
+					set_variable = { name = sr_aut_alert_ask_n value = 1 }
+				}
+			}
+			if = {
+				limit = { NOT = { has_global_variable = sr_site_resisting_haumea } sr_site_aut_ahead_haumea >= sr_aut_break_level }
+				if = {
+					limit = { has_variable = sr_aut_alert_break_n }
+					change_variable = { name = sr_aut_alert_break_n add = 1 }
+				}
+				else = {
+					set_variable = { name = sr_aut_alert_break_site value = 33 }
+					set_variable = { name = sr_aut_alert_break_n value = 1 }
+				}
+			}
+		}
+		if = {
+			limit = { global_var:sr_site_holder_sedna ?= this sr_site_peopled_sedna = yes }
+			if = {
+				limit = { NOT = { has_global_variable = sr_site_aut_asked_sedna } sr_site_aut_ahead_sedna >= sr_aut_ask_level }
+				if = {
+					limit = { has_variable = sr_aut_alert_ask_n }
+					change_variable = { name = sr_aut_alert_ask_n add = 1 }
+				}
+				else = {
+					set_variable = { name = sr_aut_alert_ask_site value = 34 }
+					set_variable = { name = sr_aut_alert_ask_n value = 1 }
+				}
+			}
+			if = {
+				limit = { NOT = { has_global_variable = sr_site_resisting_sedna } sr_site_aut_ahead_sedna >= sr_aut_break_level }
+				if = {
+					limit = { has_variable = sr_aut_alert_break_n }
+					change_variable = { name = sr_aut_alert_break_n add = 1 }
+				}
+				else = {
+					set_variable = { name = sr_aut_alert_break_site value = 34 }
+					set_variable = { name = sr_aut_alert_break_n value = 1 }
+				}
+			}
+		}
+	}
+}
+
 # ===== Terraforming becomes the world's (the owner, 2026-11-28) =====
 # Once a save, before the worlds' month (sr_sites_global_monthly): each site's own
 # record from before (sr_site_terra_done_<key>, 1.3.0 to 1.4.0) goes into its world's,
