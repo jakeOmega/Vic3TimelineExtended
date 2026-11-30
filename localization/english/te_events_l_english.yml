@@ -5937,14 +5937,6 @@
  te_debug_gw.1.t:0 "Climate Test Console"
 
 #
-# TE_DEBUG_HC
-#
- te_debug_hc.2.a:0 "Close."
- te_debug_hc.2.d:0 "#lore A one-time repair for a game begun before neighboring peoples could assimilate into each other. It will not run again in this game.#!\n\nAcross the world, #b [GetGlobalVariable('te_hc_fix_pops').GetValue|0]#! pops of the $hc_greek_middle_eastern$ and $hc_oghuz_european$ cultures have joined the majority culture of their state."
- te_debug_hc.2.f:0 "From now on, Greeks and Turks assimilate into each other directly wherever a country holds a state that is a homeland of both."
- te_debug_hc.2.t:0 "Assimilation Repair Complete"
-
-#
 # TE_DEBUG_LAUNCH_WINDOWS
 #
  te_debug_launch_windows.1.a:0 "Stage two and a half colony fleets in orbit"
