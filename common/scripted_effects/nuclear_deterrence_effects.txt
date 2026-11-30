@@ -2822,26 +2822,32 @@ nd_record_nuclear_use = {
 }
 
 # ----------------------------------------------------------------------------
-# REACH (rework spec §7) — who an armed country without ICBMs can strike.
-# nd_reach, a list of countries on the attacker, rebuilt from scratch every
-# week (nd_weekly_update) and a day after a Nuclear Basing article starts or
-# ends (nuclear_weapon_events.32): every country strategically adjacent to us,
-# a direct subject of ours or a host of our weapons (land and sea-coast
-# neighbors and war-goal adjacency; military access too, per the engine's
-# docs), and every owner of a state in a
-# strategic region where we, a subject or a host holds a state. Delivery
-# comes from the arsenal, not the technology: any armed country has bombers.
-# With ICBMs the list is gone and nothing reads it; submarines' coasts are
-# per state (nd_state_in_reach_of). Built by effects alone: the region half
-# is the unprobed one (TE_SELF_CHECK nd_reach).
+# REACH (rework spec §7) — what an armed country without ICBMs can strike.
+# Per state since 2026-11-30 (the owner's ask: one subject in South America
+# had put the whole of the Americas in a Mediterranean country's reach, every
+# state of each country next to it or sharing its region). nd_reach_states, a list of
+# states on the attacker, rebuilt from scratch every week (nd_weekly_update)
+# and a day after a Nuclear Basing article starts or ends
+# (nuclear_weapon_events.32): every state strategically adjacent to us, a
+# direct subject of ours or a host of our weapons (a border, a coast across
+# the sea, military access or a war goal: nd_base_adjacent_to_state), and
+# every state in a strategic region where we, a subject or a host holds a
+# state. Beside it nd_reach, the owners of those states, which
+# nd_reaches_country and the Reach row read. Delivery comes from the arsenal,
+# not the technology: any armed country has bombers. With ICBMs the lists are
+# gone and nothing reads them; submarines' coasts are per state
+# (nd_state_in_reach_of). Built by effects alone: the region half and the
+# state form of adjacency are unprobed (TE_SELF_CHECK nd_reach,
+# nd_reach_state_adjacency).
 #
 # The list is named by $LIST$ in the four helpers below (nd_reach_reset,
 # nd_reach_build, nd_reach_add_from, nd_reach_add), so the Map Room's Nuclear
 # Reach map (te_jmap_store_reach, te_journal_map_effects.txt) builds the same
-# bomber reach into a list of its own, te_jmap_rch, for its viewer, whatever
-# that country's arsenal or delivery: a second list, so the map never
-# changes what a strike can hit. Each list keeps its own counters
-# ($LIST$_count, $LIST$_adjacency_added, $LIST$_region_added).
+# bomber reach into lists of its own, te_jmap_rch and te_jmap_rch_states, for
+# its viewer, whatever that country's arsenal or delivery: second lists, so
+# the map never changes what a strike can hit. Each pair keeps its own
+# counters ($LIST$_count, countries; $LIST$_adjacency_added and
+# $LIST$_region_added, states).
 # ----------------------------------------------------------------------------
 nd_reach_refresh = {
 	save_scope_as = nd_reach_self
@@ -2878,10 +2884,10 @@ nd_reach_refresh = {
 					has_variable_list = nd_reach
 					is_target_in_variable_list = { name = nd_reach target = scope:nd_reach_chk_country }
 				}
-				debug_log = "TE_SELF_CHECK OK nd_reach count=[THIS.Var('nd_reach_count').GetValue|0] adjacency=[THIS.Var('nd_reach_adjacency_added').GetValue|0] regions=[THIS.Var('nd_reach_region_added').GetValue|0] (a strategically adjacent country is in reach)"
+				debug_log = "TE_SELF_CHECK OK nd_reach count=[THIS.Var('nd_reach_count').GetValue|0] adjacency=[THIS.Var('nd_reach_adjacency_added').GetValue|0] regions=[THIS.Var('nd_reach_region_added').GetValue|0] (a strategically adjacent country has a state in reach; count is countries, adjacency and regions are states)"
 			}
 			else = {
-				debug_log = "TE_SELF_CHECK BROKEN nd_reach count=[THIS.Var('nd_reach_count').GetValue|0] adjacency=[THIS.Var('nd_reach_adjacency_added').GetValue|0] regions=[THIS.Var('nd_reach_region_added').GetValue|0] (a strategically adjacent country is missing from the list; see docs/testing/nuclear-playtest.md)"
+				debug_log = "TE_SELF_CHECK BROKEN nd_reach count=[THIS.Var('nd_reach_count').GetValue|0] adjacency=[THIS.Var('nd_reach_adjacency_added').GetValue|0] regions=[THIS.Var('nd_reach_region_added').GetValue|0] (a strategically adjacent country has no state in reach; count is countries, adjacency and regions are states; see docs/testing/nuclear-playtest.md)"
 			}
 		}
 	}
@@ -3043,22 +3049,26 @@ nd_based_near_refresh = {
 	}
 }
 
-# Attacker scope: empty the list $LIST$ and zero its counters, before a build
-# or in place of one (a country nd_reach_refresh builds no list for still
-# reads a count of 0).
+# Attacker scope: empty the lists $LIST$ (countries) and $LIST$_states and
+# zero their counters, before a build or in place of one (a country
+# nd_reach_refresh builds no list for still reads a count of 0).
 nd_reach_reset = {
 	if = {
 		limit = { has_variable_list = $LIST$ }
 		clear_variable_list = $LIST$
+	}
+	if = {
+		limit = { has_variable_list = $LIST$_states }
+		clear_variable_list = $LIST$_states
 	}
 	set_variable = { name = $LIST$_count value = 0 }
 	set_variable = { name = $LIST$_adjacency_added value = 0 }
 	set_variable = { name = $LIST$_region_added value = 0 }
 }
 
-# Attacker scope: build the bomber reach into $LIST$, from us, each direct
-# subject and each host of our weapons (a Nuclear Basing article we are the
-# source of). Run nd_reach_reset on the same list first.
+# Attacker scope: build the bomber reach into $LIST$_states and $LIST$, from
+# us, each direct subject and each host of our weapons (a Nuclear Basing
+# article we are the source of). Run nd_reach_reset on the same list first.
 nd_reach_build = {
 	save_scope_as = nd_reach_self
 	nd_reach_add_from = { LIST = $LIST$ }
@@ -3072,10 +3082,15 @@ nd_reach_build = {
 			target_country = { nd_reach_add_from = { LIST = $LIST$ } }
 		}
 	}
+	nd_reach_state_adjacency_self_check = yes
 }
 
 # A base country's scope (us, a subject, a host); scope:nd_reach_self is the
-# attacker whose list $LIST$ grows.
+# attacker whose lists grow. Adjacency: each state strategically adjacent to
+# the base, looked for among the countries strategically adjacent to it (the
+# country test first, so the walk is of a few neighbors' states, not the
+# world's). Regions: each state in a strategic region where the base holds
+# one. Never the attacker's own states.
 nd_reach_add_from = {
 	save_scope_as = nd_reach_base
 	every_country = {
@@ -3084,8 +3099,14 @@ nd_reach_add_from = {
 			save_temporary_scope_as = nd_reach_cand
 			scope:nd_reach_base = { has_strategic_adjacency = scope:nd_reach_cand }
 		}
-		save_scope_as = nd_reach_new
-		scope:nd_reach_self = { nd_reach_add = { LIST = $LIST$ KIND = adjacency } }
+		every_scope_state = {
+			limit = {
+				save_temporary_scope_as = nd_reach_cand_state
+				scope:nd_reach_base = { nd_base_adjacent_to_state = { STATE = scope:nd_reach_cand_state } }
+			}
+			save_scope_as = nd_reach_new_state
+			scope:nd_reach_self = { nd_reach_add = { LIST = $LIST$ KIND = adjacency } }
+		}
 	}
 	every_country_strategic_region = {
 		every_scope_state = {
@@ -3093,25 +3114,112 @@ nd_reach_add_from = {
 				exists = owner
 				NOT = { owner = scope:nd_reach_self }
 			}
-			owner = { save_scope_as = nd_reach_new }
+			save_scope_as = nd_reach_new_state
 			scope:nd_reach_self = { nd_reach_add = { LIST = $LIST$ KIND = region } }
 		}
 	}
 }
 
-# Attacker scope: scope:nd_reach_new joins $LIST$ once. $KIND$ names the
-# half that added it, for the self-check.
+# Attacker scope: scope:nd_reach_new_state joins $LIST$_states once, and its
+# owner joins $LIST$ once. $KIND$ names the half that added the state, for
+# the self-check.
 nd_reach_add = {
 	if = {
 		limit = {
 			OR = {
-				NOT = { has_variable_list = $LIST$ }
-				NOT = { is_target_in_variable_list = { name = $LIST$ target = scope:nd_reach_new } }
+				NOT = { has_variable_list = $LIST$_states }
+				NOT = { is_target_in_variable_list = { name = $LIST$_states target = scope:nd_reach_new_state } }
 			}
 		}
-		add_to_variable_list = { name = $LIST$ target = scope:nd_reach_new }
-		change_variable = { name = $LIST$_count add = 1 }
+		add_to_variable_list = { name = $LIST$_states target = scope:nd_reach_new_state }
 		change_variable = { name = $LIST$_$KIND$_added add = 1 }
+		scope:nd_reach_new_state = {
+			owner = { save_scope_as = nd_reach_new }
+		}
+		if = {
+			limit = {
+				OR = {
+					NOT = { has_variable_list = $LIST$ }
+					NOT = { is_target_in_variable_list = { name = $LIST$ target = scope:nd_reach_new } }
+				}
+			}
+			add_to_variable_list = { name = $LIST$ target = scope:nd_reach_new }
+			change_variable = { name = $LIST$_count add = 1 }
+		}
+	}
+}
+
+# Attacker scope, after a build (TE_SELF_CHECK nd_reach_state_adjacency, once
+# a game): does has_strategic_adjacency read a single state, as
+# nd_base_adjacent_to_state needs? The test pair is a land neighbor of ours
+# with eight states or more, at peace with us and no subject or overlord of
+# ours (war goals and the subject tie could make every state read adjacent),
+# with a state off our border. Counted: its states adjacent to us
+# (adjacent=), those on our land border (is_land_adjacent_to_state,
+# border=), and all its states (states=). OK when some but not all read
+# adjacent. BROKEN when none do (the state form reads nothing: no neighbor's
+# state would be in reach but by region) or all do (it reads the owner:
+# adjacency is whole countries again, as before 2026-11-30). The fallback is
+# nd_state_adjacency_reads (nuclear_deterrence_triggers.txt).
+nd_reach_state_adjacency_self_check = {
+	# The click-only marker: a tooltip walk that reaches a build (an option's, a
+	# treaty's, a Map Room button's) writes nothing, so it stops here, before
+	# the scope saved in random_country and the counts below, which it
+	# couldn't resolve (scripting_best_practices.md § "An Option's Tooltip
+	# Walks Its Effects").
+	set_variable = nd_rsa_running
+	if = {
+		limit = { has_variable = nd_rsa_running }
+		remove_variable = nd_rsa_running
+		if = {
+			limit = {
+				NOT = { has_global_variable = nd_reach_state_adj_check_done }
+				nd_state_adjacency_reads = yes
+				any_country = { nd_reach_state_adj_check_pair = yes }
+			}
+			set_global_variable = nd_reach_state_adj_check_done
+			random_country = {
+				limit = { nd_reach_state_adj_check_pair = yes }
+				save_scope_as = nd_rsa_neighbor
+			}
+			set_variable = { name = nd_rsa_adjacent value = 0 }
+			set_variable = { name = nd_rsa_border value = 0 }
+			set_variable = { name = nd_rsa_states value = 0 }
+			scope:nd_rsa_neighbor = {
+				every_scope_state = {
+					save_scope_as = nd_rsa_state
+					scope:nd_reach_self = {
+						change_variable = { name = nd_rsa_states add = 1 }
+						if = {
+							limit = { has_strategic_adjacency = scope:nd_rsa_state }
+							change_variable = { name = nd_rsa_adjacent add = 1 }
+						}
+						if = {
+							limit = { is_land_adjacent_to_state = scope:nd_rsa_state }
+							change_variable = { name = nd_rsa_border add = 1 }
+						}
+					}
+				}
+			}
+			if = {
+				limit = {
+					var:nd_rsa_adjacent ?= 0
+				}
+				debug_log = "TE_SELF_CHECK BROKEN nd_reach_state_adjacency country=[THIS.GetCountry.GetNameNoFormatting] neighbor=[SCOPE.sCountry('nd_rsa_neighbor').GetNameNoFormatting] adjacent=[THIS.Var('nd_rsa_adjacent').GetValue|0] border=[THIS.Var('nd_rsa_border').GetValue|0] states=[THIS.Var('nd_rsa_states').GetValue|0] (has_strategic_adjacency reads no state of a land neighbor; set nd_state_adjacency_reads to always = no: docs/testing/nuclear-playtest.md)"
+			}
+			else_if = {
+				limit = {
+					var:nd_rsa_adjacent >= var:nd_rsa_states
+				}
+				debug_log = "TE_SELF_CHECK BROKEN nd_reach_state_adjacency country=[THIS.GetCountry.GetNameNoFormatting] neighbor=[SCOPE.sCountry('nd_rsa_neighbor').GetNameNoFormatting] adjacent=[THIS.Var('nd_rsa_adjacent').GetValue|0] border=[THIS.Var('nd_rsa_border').GetValue|0] states=[THIS.Var('nd_rsa_states').GetValue|0] (has_strategic_adjacency reads every state of a land neighbor, so it asks about the owner; set nd_state_adjacency_reads to always = no: docs/testing/nuclear-playtest.md)"
+			}
+			else = {
+				debug_log = "TE_SELF_CHECK OK nd_reach_state_adjacency country=[THIS.GetCountry.GetNameNoFormatting] neighbor=[SCOPE.sCountry('nd_rsa_neighbor').GetNameNoFormatting] adjacent=[THIS.Var('nd_rsa_adjacent').GetValue|0] border=[THIS.Var('nd_rsa_border').GetValue|0] states=[THIS.Var('nd_rsa_states').GetValue|0] (has_strategic_adjacency reads some states of a land neighbor, not all)"
+			}
+			remove_variable = nd_rsa_adjacent
+			remove_variable = nd_rsa_border
+			remove_variable = nd_rsa_states
+		}
 	}
 }
 

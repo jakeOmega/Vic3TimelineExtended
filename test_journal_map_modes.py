@@ -2665,15 +2665,25 @@ class NuclearReachMapTest(_RoomBranches, unittest.TestCase):
             ("", 'value = "te_jmap_none"'),
         ])
         hover = [(" ".join(limit.split()[3:]), body) for limit, body in self.of(self.hover, self.SEL)]
-        self.assertEqual(hover[:5], [
+        # the bombers' reach says why (2026-11-30): the reason stored with the list, then a war's adjacency since
+        # the build, read live, then a state with neither
+        self.assertEqual(hover[:12], [
             ("te_jmap_owner_is_viewer = yes", "custom_tooltip_no_bullet = te_jmap_tt_reach_you"),
+            ("te_jmap_reach_why = { WHY = 1 }", "custom_tooltip_no_bullet = te_jmap_tt_reach_bombers_next"),
+            ("te_jmap_reach_why = { WHY = 2 }", "custom_tooltip_no_bullet = te_jmap_tt_reach_bombers_region"),
+            ("te_jmap_reach_why = { WHY = 3 }", "custom_tooltip_no_bullet = te_jmap_tt_reach_bombers_subject_next"),
+            ("te_jmap_reach_why = { WHY = 4 }", "custom_tooltip_no_bullet = te_jmap_tt_reach_bombers_subject_region"),
+            ("te_jmap_reach_why = { WHY = 5 }", "custom_tooltip_no_bullet = te_jmap_tt_reach_bombers_host_next"),
+            ("te_jmap_reach_why = { WHY = 6 }", "custom_tooltip_no_bullet = te_jmap_tt_reach_bombers_host_region"),
+            ("te_jmap_reach_bombers = yes te_jmap_reach_next_to_viewer = yes",
+             "custom_tooltip_no_bullet = te_jmap_tt_reach_bombers_next"),
             ("te_jmap_reach_bombers = yes", "custom_tooltip_no_bullet = te_jmap_tt_reach_bombers"),
             ("te_jmap_reach_subs = yes", "custom_tooltip_no_bullet = te_jmap_tt_reach_subs"),
             ("te_jmap_reach_icbms = yes", "custom_tooltip_no_bullet = te_jmap_tt_reach_icbms"),
             ("", "custom_tooltip_no_bullet = te_jmap_tt_reach_none"),
         ])
         # the second line: the submarines over the bombers (the stripes), or what would reach a state out of reach
-        self.assertEqual(hover[5:], [
+        self.assertEqual(hover[12:], [
             ("te_jmap_in_area = yes te_jmap_reach_bombers = yes te_jmap_reach_subs = yes",
              "custom_tooltip_no_bullet = te_jmap_tt_reach_also_subs"),
             ("te_jmap_in_area = yes te_jmap_reach_out = yes te_jmap_reach_subs_would = yes",
@@ -2686,11 +2696,15 @@ class NuclearReachMapTest(_RoomBranches, unittest.TestCase):
             self.assertIn(f"NOT = {{ {leg} = yes }}", out)
 
     def test_the_bombers_reach_is_the_list_or_adjacency_now(self):
-        # the list a month old at most, the viewer's own strategic adjacency live, as nd_state_in_reach_of reads it
+        # the list a month old at most, the viewer's own strategic adjacency live, as nd_state_in_reach_of reads it:
+        # state by state since 2026-11-30, so a neighbor's farthest colony is not orange
         body = " ".join(block(self.triggers, "te_jmap_reach_bombers").split())
         self.assertIn("NOT = { this = scope:te_jmap_reach_owner }", body)
-        self.assertIn("has_strategic_adjacency = scope:te_jmap_reach_owner", body)
-        self.assertIn("is_target_in_variable_list = { name = te_jmap_rch target = scope:te_jmap_reach_owner }", body)
+        self.assertIn("nd_base_adjacent_to_state = { STATE = scope:te_jmap_reach_state }", body)
+        self.assertIn("is_target_in_variable_list = { name = te_jmap_rch_states target = scope:te_jmap_reach_state }",
+                      body)
+        self.assertNotIn("has_strategic_adjacency = scope:te_jmap_reach_owner", body)
+        self.assertNotIn("name = te_jmap_rch target", body)
         self.assertIn("is_coastal = yes", block(self.triggers, "te_jmap_reach_subs"))
         self.assertIn("has_variable = te_jmap_rch_subs", block(self.triggers, "te_jmap_reach_subs"))
         self.assertIn("has_variable = te_jmap_rch_icbms", block(self.triggers, "te_jmap_reach_icbms"))
@@ -2699,8 +2713,9 @@ class NuclearReachMapTest(_RoomBranches, unittest.TestCase):
         # a paint runs per state as the game runs: the legs are flags the store set, not the delivery triggers (the
         # submarines' walks the viewer's states for a coast); and nuclear.md's privacy rule, as for Nuclear Weapons
         names = [n for n in re.findall(r"^(te_jmap_reach_\w+)\s*=\s*\{", self.triggers, re.M)]
-        self.assertEqual(sorted(names), ["te_jmap_reach_bombers", "te_jmap_reach_icbms", "te_jmap_reach_out",
-                                         "te_jmap_reach_subs", "te_jmap_reach_subs_would"])
+        self.assertEqual(sorted(names), ["te_jmap_reach_bombers", "te_jmap_reach_icbms", "te_jmap_reach_next_to_viewer",
+                                         "te_jmap_reach_out", "te_jmap_reach_subs", "te_jmap_reach_subs_would",
+                                         "te_jmap_reach_why"])
         for name in names:
             body = block(self.triggers, name)
             for word in self.SECRET + ("nd_fields_icbms", "nd_fields_missile_submarines", "any_scope_state"):
@@ -2708,12 +2723,20 @@ class NuclearReachMapTest(_RoomBranches, unittest.TestCase):
         for key, text in loc_values().items():
             if key.startswith("te_jmap_tt_reach_") or key.startswith("te_jmap_pick_nuclear_reach"):
                 self.assertNotIn("ScriptValue(", text, key)
-                self.assertNotIn("Var(", text, key)
+                # the one variable: the subject or host the map's own store named (te_jmap_store_reach_why), public
+                self.assertNotIn("Var(", text.replace("Var('te_jmap_rch_via')", ""), key)
 
     def test_the_store_is_the_deterrent_s_builder_on_a_list_of_the_map_s(self):
         store = " ".join(block(self.effects, "te_jmap_store_reach").split())
-        self.assertTrue(store.startswith("nd_reach_reset = { LIST = te_jmap_rch } nd_reach_build = { LIST = te_jmap_rch }"),
-                        store)
+        # the last build's reasons off its states before the lists are emptied, the reasons of this one after it
+        # behind the click-only marker: an option's tooltip walks this while 90 is the pick, and the walk can't
+        # resolve the scopes the build saves inside its iterators
+        self.assertTrue(store.startswith(
+            "set_variable = te_jmap_rch_running if = { limit = { has_variable = te_jmap_rch_running } "
+            "remove_variable = te_jmap_rch_running "
+            "save_scope_as = te_jmap_rch_viewer if = { limit = { has_variable_list = te_jmap_rch_states } every_in_list"
+            " = { variable = te_jmap_rch_states te_jmap_reach_why_clear = yes } } nd_reach_reset = { LIST = te_jmap_rch "
+            "} nd_reach_build = { LIST = te_jmap_rch } te_jmap_store_reach_why = yes"), store)
         # the legs from the delivery triggers, never the technologies, and the viewer's own coast
         for flag, test in (("te_jmap_rch_subs", "nd_fields_missile_submarines = yes"),
                            ("te_jmap_rch_icbms", "nd_fields_icbms = yes"),
@@ -2722,6 +2745,39 @@ class NuclearReachMapTest(_RoomBranches, unittest.TestCase):
                           f"has_variable = {flag} }} remove_variable = {flag} }}", store)
         self.assertNotIn("has_technology_researched", store)
         self.assertNotIn("nd_is_armed", store, "the bombers' reach shows before the first warhead too")
+
+    def test_the_hover_s_reasons_follow_the_build(self):
+        # 2026-11-30, the owner's ask: each state in the bombers' reach says why, in the build's order (the viewer
+        # before a subject before a host, a neighbor before a region-mate), naming the subject or host
+        why = " ".join(block(self.effects, "te_jmap_store_reach_why").split())
+        self.assertIn("every_in_list = { variable = te_jmap_rch_states save_scope_as = te_jmap_rch_st "
+                      "te_jmap_reach_why_clear = yes", why)
+        tests = ["scope:te_jmap_rch_viewer = { nd_base_adjacent_to_state = { STATE = scope:te_jmap_rch_st } }",
+                 "owner ?= { this = scope:te_jmap_rch_viewer }",
+                 "any_direct_subject = { nd_base_adjacent_to_state = { STATE = scope:te_jmap_rch_st } }",
+                 "owner ?= { is_direct_subject_of = scope:te_jmap_rch_viewer }",
+                 "target_country = { nd_base_adjacent_to_state = { STATE = scope:te_jmap_rch_st } }",
+                 "owner ?= { nd_hosts_weapons_of = { GUEST = scope:te_jmap_rch_viewer } }"]
+        at = [why.index(t) for t in tests]
+        self.assertEqual(at, sorted(at))
+        for n in range(1, 7):
+            self.assertEqual(why.count(f"set_variable = {{ name = te_jmap_rch_why value = {n} }}"), 1, n)
+        self.assertEqual(why.count("set_variable = { name = te_jmap_rch_via value = scope:te_jmap_rch_base }"), 4)
+        clear = " ".join(block(self.effects, "te_jmap_reach_why_clear").split())
+        for var in ("te_jmap_rch_why", "te_jmap_rch_via"):
+            self.assertIn(f"if = {{ limit = {{ has_variable = {var} }} remove_variable = {var} }}", clear)
+        # read only on a state of this viewer's list, so another player's build can't speak through it
+        read_why = " ".join(block(self.triggers, "te_jmap_reach_why").split())
+        self.assertIn("var:te_jmap_rch_why ?= $WHY$", read_why)
+        self.assertIn("is_target_in_variable_list = { name = te_jmap_rch_states target = scope:te_jmap_reach_state }",
+                      read_why)
+        texts = loc_values()
+        for key in ("te_jmap_tt_reach_bombers_subject_next", "te_jmap_tt_reach_bombers_subject_region",
+                    "te_jmap_tt_reach_bombers_host_next", "te_jmap_tt_reach_bombers_host_region"):
+            self.assertIn("[THIS.GetState.Var('te_jmap_rch_via').GetCountry.GetName]", texts[key], key)
+        for key in ("te_jmap_tt_reach_bombers_region", "te_jmap_tt_reach_bombers_subject_region",
+                    "te_jmap_tt_reach_bombers_host_region", "te_jmap_tt_reach_none"):
+            self.assertIn("[THIS.GetState.GetStateRegion.GetStrategicRegion.GetNameNoFormatting]", texts[key], key)
 
     def test_the_reach_follows_the_viewer_while_it_is_the_pick(self):
         # built on whoever becomes the viewer: every pick and option, the window's button and a player's month all

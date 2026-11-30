@@ -1411,9 +1411,12 @@ class TestReviewFixes2b(unittest.TestCase):
                       squash(block(strip_comments(read(DETERRENCE_TRIGGERS)), "nd_is_armed")))
 
     def test_the_bomber_texts_name_a_subjects_and_a_hosts_neighbors(self):
+        # per state since 2026-11-30: the states next to a subject or a host, and every state in a shared region
         for key in ("je_nuclear_ov_delivery_tt_theirs", "nuclear_program_power_leg_bombers_tt"):
             with self.subTest(key=key):
-                self.assertIn("neighbors of a subject or a host of", self.loc[key])
+                self.assertIn("subjects or to a host of", self.loc[key])
+                self.assertIn("the states next to", self.loc[key])
+                self.assertIn("every state in a strategic region", self.loc[key])
 
     def test_the_exposure_line_describes_the_cut(self):
         desc = self.loc["country_nd_exposure_mult_desc"]

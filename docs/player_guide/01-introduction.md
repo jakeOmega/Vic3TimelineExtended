@@ -121,8 +121,11 @@ whose independence you guarantee. Nuclear Reach shows where your weapons can
 strike, by what carries them there: your own states blue, your bombers' reach
 orange, the coasts only your missile submarines reach green, and what only
 your ICBMs reach pink, with the rest pale. Green stripes mark a coast both your
-bombers and your submarines reach, and a pale state's hover says what would
-reach it. Before your first warhead the orange shows where your bombers would
+bombers and your submarines reach. An orange state's hover says why your
+bombers reach it: it is next to you, it lies in a strategic region where you
+hold a state, or it is next to or shares a region with a subject or a host of
+your weapons, named. A pale state's hover says what would reach it. Before your
+first warhead the orange shows where your bombers would
 fly. Your bombers' reach is worked out when you pick the map and each month
 after, and a war that brings a country into reach shows at once. Agent Networks
 shades each country by your network there. Power Grids colors each grid,
