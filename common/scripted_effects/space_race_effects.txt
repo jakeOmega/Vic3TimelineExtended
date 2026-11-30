@@ -1018,7 +1018,12 @@ sr_rivals_estimate_refresh_base = {
 	if = {
 		limit = { has_variable = sr_active_$MILESTONE$ }
 		save_scope_as = sr_rivals_viewer
+		set_variable = { name = sr_rival_hi_$MILESTONE$ value = 0 }
 		# 1. Each rival's offset: drawn if it has none, again a year after.
+		# Then the top of its band as the Rivals row draws it, in progress
+		# points, if the highest yet: sr_rival_hi_<m>, the top-bar alert
+		# sr_rival_may_lead's (te_space_race_alerts.txt), which compares it with
+		# our progress on drawn frames and so cannot walk the rivals itself.
 		every_country = {
 			limit = { sr_is_rival = { MILESTONE = $MILESTONE$ } }
 			if = {
@@ -1028,6 +1033,13 @@ sr_rivals_estimate_refresh_base = {
 			else_if = {
 				limit = { var:sr_fuzz_until_$MILESTONE$ <= te_history_month_index }
 				sr_roll_rival_fuzz = { MILESTONE = $MILESTONE$ }
+			}
+			save_scope_as = sr_rival
+			scope:sr_rivals_viewer = {
+				if = {
+					limit = { var:sr_rival_hi_$MILESTONE$ < sr_rival_hi_points_$MILESTONE$ }
+					set_variable = { name = sr_rival_hi_$MILESTONE$ value = sr_rival_hi_points_$MILESTONE$ }
+				}
 			}
 		}
 		# 2. Every rival's capital, by the open estimate, furthest first. 40 is
@@ -1090,9 +1102,11 @@ sr_own_fuzz_refresh = {
 	sr_power_fuzz_base = { MILESTONE = solar_colonization }
 }
 
-# The viewer's snapshot for a milestone: the list. Scope: the viewer.
+# The viewer's snapshot for a milestone: the list, and the top of the rivals'
+# bands. Scope: the viewer.
 sr_clear_rival_slots = {
 	if = { limit = { has_variable_list = sr_rivals_list_$MILESTONE$ } clear_variable_list = sr_rivals_list_$MILESTONE$ }
+	if = { limit = { has_variable = sr_rival_hi_$MILESTONE$ } remove_variable = sr_rival_hi_$MILESTONE$ }
 }
 
 # --- Display-only: the Space Powers standings --------------------------------

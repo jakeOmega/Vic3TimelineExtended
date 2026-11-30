@@ -175,7 +175,8 @@ three also raise your colonial subjects' liberty desire.
 
 Why Stability Is Moving shows the projected change for the month and where it
 comes from, in the rows below. Hover the bar itself for every term with its
-current value.
+current value. While the bar is below 30 and the projected change is below
+zero, a red Colonial Stability Falling alert shows at the top of the screen.
 
 | Row | What it contains |
 |---|---|

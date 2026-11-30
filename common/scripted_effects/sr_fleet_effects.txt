@@ -646,6 +646,23 @@ sr_fl_tick_alerts = {
 			}
 		}
 		sr_earth_alert_step = yes
+		sr_earth_inbound_note = yes
+	}
+}
+
+# Country scope, a player, each tick after its Earth alert: the tick the first
+# fleet of a power at war with us in flight to Earth lands
+# (sr_loc_hostile_inbound_first_earth), or nothing with none. The top-bar alert
+# sr_earth_fleet_inbound (te_space_race_alerts.txt) reads it, since an alert's
+# `valid` runs on drawn frames and cannot walk the fleet powers.
+sr_earth_inbound_note = {
+	if = {
+		limit = { sr_loc_hostile_inbound_count_earth > 0 }
+		set_variable = { name = sr_earth_inbound_first value = sr_loc_hostile_inbound_first_earth }
+	}
+	else_if = {
+		limit = { has_variable = sr_earth_inbound_first }
+		remove_variable = sr_earth_inbound_first
 	}
 }
 

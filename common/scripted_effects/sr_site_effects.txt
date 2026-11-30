@@ -201,11 +201,14 @@ sr_site_clear_heir_notice = {
 	if = { limit = { has_variable = sr_site_heir_notice_queued } remove_variable = sr_site_heir_notice_queued }
 }
 
-# Every player's Solar System rows, after a transfer.
+# Every player's Solar System rows, after a transfer, and the colonies the
+# top-bar autonomy alerts name (sr_aut_alert_refresh, sr_sites_generated.txt).
+# Also at the end of the worlds' month (sr_sites_global_monthly).
 sr_sites_refresh_players = {
 	every_country = {
 		limit = { is_player = yes }
 		sr_sites_refresh_snapshot = yes
+		sr_aut_alert_refresh = yes
 	}
 }
 

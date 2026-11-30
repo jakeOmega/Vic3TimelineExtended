@@ -4819,6 +4819,9 @@ space_race_events.94 = {
 
 	after = {
 		sr_site_clear_event_var = { VAR = sr_aut_site }
+		# The top-bar alerts on colony autonomy, now the answer is in (a cut, a
+		# garrison, or the colony gone), not at the month's end.
+		sr_aut_alert_refresh = yes
 	}
 }
 

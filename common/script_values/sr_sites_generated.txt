@@ -16435,6 +16435,17 @@ sr_site_aut_drift_valles_marineris = {
 	value = sr_site_aut_pressure_valles_marineris
 	subtract = { value = sr_site_autonomy_value_valles_marineris multiply = sr_aut_settle_rate }
 }
+# Its autonomy in sr_aut_alert_months at today's pressure, for the top-bar alerts
+# (sr_aut_alert_refresh): the drift's step, a(n+1) = a(n) x (1 - settle) + pressure,
+# taken that many months at once, where a settles at T = pressure / settle:
+# T + (a - T) x sr_aut_alert_decay. Unclamped, so a value past 100 is one that
+# reaches it within the months.
+sr_site_aut_ahead_valles_marineris = {
+	value = sr_site_autonomy_value_valles_marineris
+	subtract = { value = sr_site_aut_pressure_valles_marineris divide = sr_aut_settle_rate }
+	multiply = sr_aut_alert_decay
+	add = { value = sr_site_aut_pressure_valles_marineris divide = sr_aut_settle_rate }
+}
 # The points a month it builds its own modules with (design § 4.3).
 sr_site_self_rate_valles_marineris = {
 	value = sr_site_autonomy_value_valles_marineris
@@ -16496,6 +16507,17 @@ sr_site_aut_pressure_olympus_mons = {
 sr_site_aut_drift_olympus_mons = {
 	value = sr_site_aut_pressure_olympus_mons
 	subtract = { value = sr_site_autonomy_value_olympus_mons multiply = sr_aut_settle_rate }
+}
+# Its autonomy in sr_aut_alert_months at today's pressure, for the top-bar alerts
+# (sr_aut_alert_refresh): the drift's step, a(n+1) = a(n) x (1 - settle) + pressure,
+# taken that many months at once, where a settles at T = pressure / settle:
+# T + (a - T) x sr_aut_alert_decay. Unclamped, so a value past 100 is one that
+# reaches it within the months.
+sr_site_aut_ahead_olympus_mons = {
+	value = sr_site_autonomy_value_olympus_mons
+	subtract = { value = sr_site_aut_pressure_olympus_mons divide = sr_aut_settle_rate }
+	multiply = sr_aut_alert_decay
+	add = { value = sr_site_aut_pressure_olympus_mons divide = sr_aut_settle_rate }
 }
 # The points a month it builds its own modules with (design § 4.3).
 sr_site_self_rate_olympus_mons = {
@@ -16559,6 +16581,17 @@ sr_site_aut_drift_hellas_planitia = {
 	value = sr_site_aut_pressure_hellas_planitia
 	subtract = { value = sr_site_autonomy_value_hellas_planitia multiply = sr_aut_settle_rate }
 }
+# Its autonomy in sr_aut_alert_months at today's pressure, for the top-bar alerts
+# (sr_aut_alert_refresh): the drift's step, a(n+1) = a(n) x (1 - settle) + pressure,
+# taken that many months at once, where a settles at T = pressure / settle:
+# T + (a - T) x sr_aut_alert_decay. Unclamped, so a value past 100 is one that
+# reaches it within the months.
+sr_site_aut_ahead_hellas_planitia = {
+	value = sr_site_autonomy_value_hellas_planitia
+	subtract = { value = sr_site_aut_pressure_hellas_planitia divide = sr_aut_settle_rate }
+	multiply = sr_aut_alert_decay
+	add = { value = sr_site_aut_pressure_hellas_planitia divide = sr_aut_settle_rate }
+}
 # The points a month it builds its own modules with (design § 4.3).
 sr_site_self_rate_hellas_planitia = {
 	value = sr_site_autonomy_value_hellas_planitia
@@ -16620,6 +16653,17 @@ sr_site_aut_pressure_utopia_planitia = {
 sr_site_aut_drift_utopia_planitia = {
 	value = sr_site_aut_pressure_utopia_planitia
 	subtract = { value = sr_site_autonomy_value_utopia_planitia multiply = sr_aut_settle_rate }
+}
+# Its autonomy in sr_aut_alert_months at today's pressure, for the top-bar alerts
+# (sr_aut_alert_refresh): the drift's step, a(n+1) = a(n) x (1 - settle) + pressure,
+# taken that many months at once, where a settles at T = pressure / settle:
+# T + (a - T) x sr_aut_alert_decay. Unclamped, so a value past 100 is one that
+# reaches it within the months.
+sr_site_aut_ahead_utopia_planitia = {
+	value = sr_site_autonomy_value_utopia_planitia
+	subtract = { value = sr_site_aut_pressure_utopia_planitia divide = sr_aut_settle_rate }
+	multiply = sr_aut_alert_decay
+	add = { value = sr_site_aut_pressure_utopia_planitia divide = sr_aut_settle_rate }
 }
 # The points a month it builds its own modules with (design § 4.3).
 sr_site_self_rate_utopia_planitia = {
@@ -16683,6 +16727,17 @@ sr_site_aut_drift_arcadia_planitia = {
 	value = sr_site_aut_pressure_arcadia_planitia
 	subtract = { value = sr_site_autonomy_value_arcadia_planitia multiply = sr_aut_settle_rate }
 }
+# Its autonomy in sr_aut_alert_months at today's pressure, for the top-bar alerts
+# (sr_aut_alert_refresh): the drift's step, a(n+1) = a(n) x (1 - settle) + pressure,
+# taken that many months at once, where a settles at T = pressure / settle:
+# T + (a - T) x sr_aut_alert_decay. Unclamped, so a value past 100 is one that
+# reaches it within the months.
+sr_site_aut_ahead_arcadia_planitia = {
+	value = sr_site_autonomy_value_arcadia_planitia
+	subtract = { value = sr_site_aut_pressure_arcadia_planitia divide = sr_aut_settle_rate }
+	multiply = sr_aut_alert_decay
+	add = { value = sr_site_aut_pressure_arcadia_planitia divide = sr_aut_settle_rate }
+}
 # The points a month it builds its own modules with (design § 4.3).
 sr_site_self_rate_arcadia_planitia = {
 	value = sr_site_autonomy_value_arcadia_planitia
@@ -16744,6 +16799,17 @@ sr_site_aut_pressure_ceres = {
 sr_site_aut_drift_ceres = {
 	value = sr_site_aut_pressure_ceres
 	subtract = { value = sr_site_autonomy_value_ceres multiply = sr_aut_settle_rate }
+}
+# Its autonomy in sr_aut_alert_months at today's pressure, for the top-bar alerts
+# (sr_aut_alert_refresh): the drift's step, a(n+1) = a(n) x (1 - settle) + pressure,
+# taken that many months at once, where a settles at T = pressure / settle:
+# T + (a - T) x sr_aut_alert_decay. Unclamped, so a value past 100 is one that
+# reaches it within the months.
+sr_site_aut_ahead_ceres = {
+	value = sr_site_autonomy_value_ceres
+	subtract = { value = sr_site_aut_pressure_ceres divide = sr_aut_settle_rate }
+	multiply = sr_aut_alert_decay
+	add = { value = sr_site_aut_pressure_ceres divide = sr_aut_settle_rate }
 }
 # The points a month it builds its own modules with (design § 4.3).
 sr_site_self_rate_ceres = {
@@ -16807,6 +16873,17 @@ sr_site_aut_drift_vesta = {
 	value = sr_site_aut_pressure_vesta
 	subtract = { value = sr_site_autonomy_value_vesta multiply = sr_aut_settle_rate }
 }
+# Its autonomy in sr_aut_alert_months at today's pressure, for the top-bar alerts
+# (sr_aut_alert_refresh): the drift's step, a(n+1) = a(n) x (1 - settle) + pressure,
+# taken that many months at once, where a settles at T = pressure / settle:
+# T + (a - T) x sr_aut_alert_decay. Unclamped, so a value past 100 is one that
+# reaches it within the months.
+sr_site_aut_ahead_vesta = {
+	value = sr_site_autonomy_value_vesta
+	subtract = { value = sr_site_aut_pressure_vesta divide = sr_aut_settle_rate }
+	multiply = sr_aut_alert_decay
+	add = { value = sr_site_aut_pressure_vesta divide = sr_aut_settle_rate }
+}
 # The points a month it builds its own modules with (design § 4.3).
 sr_site_self_rate_vesta = {
 	value = sr_site_autonomy_value_vesta
@@ -16868,6 +16945,17 @@ sr_site_aut_pressure_psyche = {
 sr_site_aut_drift_psyche = {
 	value = sr_site_aut_pressure_psyche
 	subtract = { value = sr_site_autonomy_value_psyche multiply = sr_aut_settle_rate }
+}
+# Its autonomy in sr_aut_alert_months at today's pressure, for the top-bar alerts
+# (sr_aut_alert_refresh): the drift's step, a(n+1) = a(n) x (1 - settle) + pressure,
+# taken that many months at once, where a settles at T = pressure / settle:
+# T + (a - T) x sr_aut_alert_decay. Unclamped, so a value past 100 is one that
+# reaches it within the months.
+sr_site_aut_ahead_psyche = {
+	value = sr_site_autonomy_value_psyche
+	subtract = { value = sr_site_aut_pressure_psyche divide = sr_aut_settle_rate }
+	multiply = sr_aut_alert_decay
+	add = { value = sr_site_aut_pressure_psyche divide = sr_aut_settle_rate }
 }
 # The points a month it builds its own modules with (design § 4.3).
 sr_site_self_rate_psyche = {
@@ -16931,6 +17019,17 @@ sr_site_aut_drift_pallas = {
 	value = sr_site_aut_pressure_pallas
 	subtract = { value = sr_site_autonomy_value_pallas multiply = sr_aut_settle_rate }
 }
+# Its autonomy in sr_aut_alert_months at today's pressure, for the top-bar alerts
+# (sr_aut_alert_refresh): the drift's step, a(n+1) = a(n) x (1 - settle) + pressure,
+# taken that many months at once, where a settles at T = pressure / settle:
+# T + (a - T) x sr_aut_alert_decay. Unclamped, so a value past 100 is one that
+# reaches it within the months.
+sr_site_aut_ahead_pallas = {
+	value = sr_site_autonomy_value_pallas
+	subtract = { value = sr_site_aut_pressure_pallas divide = sr_aut_settle_rate }
+	multiply = sr_aut_alert_decay
+	add = { value = sr_site_aut_pressure_pallas divide = sr_aut_settle_rate }
+}
 # The points a month it builds its own modules with (design § 4.3).
 sr_site_self_rate_pallas = {
 	value = sr_site_autonomy_value_pallas
@@ -16992,6 +17091,17 @@ sr_site_aut_pressure_hygiea = {
 sr_site_aut_drift_hygiea = {
 	value = sr_site_aut_pressure_hygiea
 	subtract = { value = sr_site_autonomy_value_hygiea multiply = sr_aut_settle_rate }
+}
+# Its autonomy in sr_aut_alert_months at today's pressure, for the top-bar alerts
+# (sr_aut_alert_refresh): the drift's step, a(n+1) = a(n) x (1 - settle) + pressure,
+# taken that many months at once, where a settles at T = pressure / settle:
+# T + (a - T) x sr_aut_alert_decay. Unclamped, so a value past 100 is one that
+# reaches it within the months.
+sr_site_aut_ahead_hygiea = {
+	value = sr_site_autonomy_value_hygiea
+	subtract = { value = sr_site_aut_pressure_hygiea divide = sr_aut_settle_rate }
+	multiply = sr_aut_alert_decay
+	add = { value = sr_site_aut_pressure_hygiea divide = sr_aut_settle_rate }
 }
 # The points a month it builds its own modules with (design § 4.3).
 sr_site_self_rate_hygiea = {
@@ -17055,6 +17165,17 @@ sr_site_aut_drift_io = {
 	value = sr_site_aut_pressure_io
 	subtract = { value = sr_site_autonomy_value_io multiply = sr_aut_settle_rate }
 }
+# Its autonomy in sr_aut_alert_months at today's pressure, for the top-bar alerts
+# (sr_aut_alert_refresh): the drift's step, a(n+1) = a(n) x (1 - settle) + pressure,
+# taken that many months at once, where a settles at T = pressure / settle:
+# T + (a - T) x sr_aut_alert_decay. Unclamped, so a value past 100 is one that
+# reaches it within the months.
+sr_site_aut_ahead_io = {
+	value = sr_site_autonomy_value_io
+	subtract = { value = sr_site_aut_pressure_io divide = sr_aut_settle_rate }
+	multiply = sr_aut_alert_decay
+	add = { value = sr_site_aut_pressure_io divide = sr_aut_settle_rate }
+}
 # The points a month it builds its own modules with (design § 4.3).
 sr_site_self_rate_io = {
 	value = sr_site_autonomy_value_io
@@ -17116,6 +17237,17 @@ sr_site_aut_pressure_europa = {
 sr_site_aut_drift_europa = {
 	value = sr_site_aut_pressure_europa
 	subtract = { value = sr_site_autonomy_value_europa multiply = sr_aut_settle_rate }
+}
+# Its autonomy in sr_aut_alert_months at today's pressure, for the top-bar alerts
+# (sr_aut_alert_refresh): the drift's step, a(n+1) = a(n) x (1 - settle) + pressure,
+# taken that many months at once, where a settles at T = pressure / settle:
+# T + (a - T) x sr_aut_alert_decay. Unclamped, so a value past 100 is one that
+# reaches it within the months.
+sr_site_aut_ahead_europa = {
+	value = sr_site_autonomy_value_europa
+	subtract = { value = sr_site_aut_pressure_europa divide = sr_aut_settle_rate }
+	multiply = sr_aut_alert_decay
+	add = { value = sr_site_aut_pressure_europa divide = sr_aut_settle_rate }
 }
 # The points a month it builds its own modules with (design § 4.3).
 sr_site_self_rate_europa = {
@@ -17179,6 +17311,17 @@ sr_site_aut_drift_ganymede = {
 	value = sr_site_aut_pressure_ganymede
 	subtract = { value = sr_site_autonomy_value_ganymede multiply = sr_aut_settle_rate }
 }
+# Its autonomy in sr_aut_alert_months at today's pressure, for the top-bar alerts
+# (sr_aut_alert_refresh): the drift's step, a(n+1) = a(n) x (1 - settle) + pressure,
+# taken that many months at once, where a settles at T = pressure / settle:
+# T + (a - T) x sr_aut_alert_decay. Unclamped, so a value past 100 is one that
+# reaches it within the months.
+sr_site_aut_ahead_ganymede = {
+	value = sr_site_autonomy_value_ganymede
+	subtract = { value = sr_site_aut_pressure_ganymede divide = sr_aut_settle_rate }
+	multiply = sr_aut_alert_decay
+	add = { value = sr_site_aut_pressure_ganymede divide = sr_aut_settle_rate }
+}
 # The points a month it builds its own modules with (design § 4.3).
 sr_site_self_rate_ganymede = {
 	value = sr_site_autonomy_value_ganymede
@@ -17240,6 +17383,17 @@ sr_site_aut_pressure_callisto = {
 sr_site_aut_drift_callisto = {
 	value = sr_site_aut_pressure_callisto
 	subtract = { value = sr_site_autonomy_value_callisto multiply = sr_aut_settle_rate }
+}
+# Its autonomy in sr_aut_alert_months at today's pressure, for the top-bar alerts
+# (sr_aut_alert_refresh): the drift's step, a(n+1) = a(n) x (1 - settle) + pressure,
+# taken that many months at once, where a settles at T = pressure / settle:
+# T + (a - T) x sr_aut_alert_decay. Unclamped, so a value past 100 is one that
+# reaches it within the months.
+sr_site_aut_ahead_callisto = {
+	value = sr_site_autonomy_value_callisto
+	subtract = { value = sr_site_aut_pressure_callisto divide = sr_aut_settle_rate }
+	multiply = sr_aut_alert_decay
+	add = { value = sr_site_aut_pressure_callisto divide = sr_aut_settle_rate }
 }
 # The points a month it builds its own modules with (design § 4.3).
 sr_site_self_rate_callisto = {
@@ -17303,6 +17457,17 @@ sr_site_aut_drift_himalia = {
 	value = sr_site_aut_pressure_himalia
 	subtract = { value = sr_site_autonomy_value_himalia multiply = sr_aut_settle_rate }
 }
+# Its autonomy in sr_aut_alert_months at today's pressure, for the top-bar alerts
+# (sr_aut_alert_refresh): the drift's step, a(n+1) = a(n) x (1 - settle) + pressure,
+# taken that many months at once, where a settles at T = pressure / settle:
+# T + (a - T) x sr_aut_alert_decay. Unclamped, so a value past 100 is one that
+# reaches it within the months.
+sr_site_aut_ahead_himalia = {
+	value = sr_site_autonomy_value_himalia
+	subtract = { value = sr_site_aut_pressure_himalia divide = sr_aut_settle_rate }
+	multiply = sr_aut_alert_decay
+	add = { value = sr_site_aut_pressure_himalia divide = sr_aut_settle_rate }
+}
 # The points a month it builds its own modules with (design § 4.3).
 sr_site_self_rate_himalia = {
 	value = sr_site_autonomy_value_himalia
@@ -17364,6 +17529,17 @@ sr_site_aut_pressure_amalthea = {
 sr_site_aut_drift_amalthea = {
 	value = sr_site_aut_pressure_amalthea
 	subtract = { value = sr_site_autonomy_value_amalthea multiply = sr_aut_settle_rate }
+}
+# Its autonomy in sr_aut_alert_months at today's pressure, for the top-bar alerts
+# (sr_aut_alert_refresh): the drift's step, a(n+1) = a(n) x (1 - settle) + pressure,
+# taken that many months at once, where a settles at T = pressure / settle:
+# T + (a - T) x sr_aut_alert_decay. Unclamped, so a value past 100 is one that
+# reaches it within the months.
+sr_site_aut_ahead_amalthea = {
+	value = sr_site_autonomy_value_amalthea
+	subtract = { value = sr_site_aut_pressure_amalthea divide = sr_aut_settle_rate }
+	multiply = sr_aut_alert_decay
+	add = { value = sr_site_aut_pressure_amalthea divide = sr_aut_settle_rate }
 }
 # The points a month it builds its own modules with (design § 4.3).
 sr_site_self_rate_amalthea = {
@@ -17427,6 +17603,17 @@ sr_site_aut_drift_venus = {
 	value = sr_site_aut_pressure_venus
 	subtract = { value = sr_site_autonomy_value_venus multiply = sr_aut_settle_rate }
 }
+# Its autonomy in sr_aut_alert_months at today's pressure, for the top-bar alerts
+# (sr_aut_alert_refresh): the drift's step, a(n+1) = a(n) x (1 - settle) + pressure,
+# taken that many months at once, where a settles at T = pressure / settle:
+# T + (a - T) x sr_aut_alert_decay. Unclamped, so a value past 100 is one that
+# reaches it within the months.
+sr_site_aut_ahead_venus = {
+	value = sr_site_autonomy_value_venus
+	subtract = { value = sr_site_aut_pressure_venus divide = sr_aut_settle_rate }
+	multiply = sr_aut_alert_decay
+	add = { value = sr_site_aut_pressure_venus divide = sr_aut_settle_rate }
+}
 # The points a month it builds its own modules with (design § 4.3).
 sr_site_self_rate_venus = {
 	value = sr_site_autonomy_value_venus
@@ -17488,6 +17675,17 @@ sr_site_aut_pressure_mercury = {
 sr_site_aut_drift_mercury = {
 	value = sr_site_aut_pressure_mercury
 	subtract = { value = sr_site_autonomy_value_mercury multiply = sr_aut_settle_rate }
+}
+# Its autonomy in sr_aut_alert_months at today's pressure, for the top-bar alerts
+# (sr_aut_alert_refresh): the drift's step, a(n+1) = a(n) x (1 - settle) + pressure,
+# taken that many months at once, where a settles at T = pressure / settle:
+# T + (a - T) x sr_aut_alert_decay. Unclamped, so a value past 100 is one that
+# reaches it within the months.
+sr_site_aut_ahead_mercury = {
+	value = sr_site_autonomy_value_mercury
+	subtract = { value = sr_site_aut_pressure_mercury divide = sr_aut_settle_rate }
+	multiply = sr_aut_alert_decay
+	add = { value = sr_site_aut_pressure_mercury divide = sr_aut_settle_rate }
 }
 # The points a month it builds its own modules with (design § 4.3).
 sr_site_self_rate_mercury = {
@@ -17551,6 +17749,17 @@ sr_site_aut_drift_titan = {
 	value = sr_site_aut_pressure_titan
 	subtract = { value = sr_site_autonomy_value_titan multiply = sr_aut_settle_rate }
 }
+# Its autonomy in sr_aut_alert_months at today's pressure, for the top-bar alerts
+# (sr_aut_alert_refresh): the drift's step, a(n+1) = a(n) x (1 - settle) + pressure,
+# taken that many months at once, where a settles at T = pressure / settle:
+# T + (a - T) x sr_aut_alert_decay. Unclamped, so a value past 100 is one that
+# reaches it within the months.
+sr_site_aut_ahead_titan = {
+	value = sr_site_autonomy_value_titan
+	subtract = { value = sr_site_aut_pressure_titan divide = sr_aut_settle_rate }
+	multiply = sr_aut_alert_decay
+	add = { value = sr_site_aut_pressure_titan divide = sr_aut_settle_rate }
+}
 # The points a month it builds its own modules with (design § 4.3).
 sr_site_self_rate_titan = {
 	value = sr_site_autonomy_value_titan
@@ -17612,6 +17821,17 @@ sr_site_aut_pressure_enceladus = {
 sr_site_aut_drift_enceladus = {
 	value = sr_site_aut_pressure_enceladus
 	subtract = { value = sr_site_autonomy_value_enceladus multiply = sr_aut_settle_rate }
+}
+# Its autonomy in sr_aut_alert_months at today's pressure, for the top-bar alerts
+# (sr_aut_alert_refresh): the drift's step, a(n+1) = a(n) x (1 - settle) + pressure,
+# taken that many months at once, where a settles at T = pressure / settle:
+# T + (a - T) x sr_aut_alert_decay. Unclamped, so a value past 100 is one that
+# reaches it within the months.
+sr_site_aut_ahead_enceladus = {
+	value = sr_site_autonomy_value_enceladus
+	subtract = { value = sr_site_aut_pressure_enceladus divide = sr_aut_settle_rate }
+	multiply = sr_aut_alert_decay
+	add = { value = sr_site_aut_pressure_enceladus divide = sr_aut_settle_rate }
 }
 # The points a month it builds its own modules with (design § 4.3).
 sr_site_self_rate_enceladus = {
@@ -17675,6 +17895,17 @@ sr_site_aut_drift_rhea = {
 	value = sr_site_aut_pressure_rhea
 	subtract = { value = sr_site_autonomy_value_rhea multiply = sr_aut_settle_rate }
 }
+# Its autonomy in sr_aut_alert_months at today's pressure, for the top-bar alerts
+# (sr_aut_alert_refresh): the drift's step, a(n+1) = a(n) x (1 - settle) + pressure,
+# taken that many months at once, where a settles at T = pressure / settle:
+# T + (a - T) x sr_aut_alert_decay. Unclamped, so a value past 100 is one that
+# reaches it within the months.
+sr_site_aut_ahead_rhea = {
+	value = sr_site_autonomy_value_rhea
+	subtract = { value = sr_site_aut_pressure_rhea divide = sr_aut_settle_rate }
+	multiply = sr_aut_alert_decay
+	add = { value = sr_site_aut_pressure_rhea divide = sr_aut_settle_rate }
+}
 # The points a month it builds its own modules with (design § 4.3).
 sr_site_self_rate_rhea = {
 	value = sr_site_autonomy_value_rhea
@@ -17736,6 +17967,17 @@ sr_site_aut_pressure_mimas = {
 sr_site_aut_drift_mimas = {
 	value = sr_site_aut_pressure_mimas
 	subtract = { value = sr_site_autonomy_value_mimas multiply = sr_aut_settle_rate }
+}
+# Its autonomy in sr_aut_alert_months at today's pressure, for the top-bar alerts
+# (sr_aut_alert_refresh): the drift's step, a(n+1) = a(n) x (1 - settle) + pressure,
+# taken that many months at once, where a settles at T = pressure / settle:
+# T + (a - T) x sr_aut_alert_decay. Unclamped, so a value past 100 is one that
+# reaches it within the months.
+sr_site_aut_ahead_mimas = {
+	value = sr_site_autonomy_value_mimas
+	subtract = { value = sr_site_aut_pressure_mimas divide = sr_aut_settle_rate }
+	multiply = sr_aut_alert_decay
+	add = { value = sr_site_aut_pressure_mimas divide = sr_aut_settle_rate }
 }
 # The points a month it builds its own modules with (design § 4.3).
 sr_site_self_rate_mimas = {
@@ -17799,6 +18041,17 @@ sr_site_aut_drift_iapetus = {
 	value = sr_site_aut_pressure_iapetus
 	subtract = { value = sr_site_autonomy_value_iapetus multiply = sr_aut_settle_rate }
 }
+# Its autonomy in sr_aut_alert_months at today's pressure, for the top-bar alerts
+# (sr_aut_alert_refresh): the drift's step, a(n+1) = a(n) x (1 - settle) + pressure,
+# taken that many months at once, where a settles at T = pressure / settle:
+# T + (a - T) x sr_aut_alert_decay. Unclamped, so a value past 100 is one that
+# reaches it within the months.
+sr_site_aut_ahead_iapetus = {
+	value = sr_site_autonomy_value_iapetus
+	subtract = { value = sr_site_aut_pressure_iapetus divide = sr_aut_settle_rate }
+	multiply = sr_aut_alert_decay
+	add = { value = sr_site_aut_pressure_iapetus divide = sr_aut_settle_rate }
+}
 # The points a month it builds its own modules with (design § 4.3).
 sr_site_self_rate_iapetus = {
 	value = sr_site_autonomy_value_iapetus
@@ -17860,6 +18113,17 @@ sr_site_aut_pressure_titania = {
 sr_site_aut_drift_titania = {
 	value = sr_site_aut_pressure_titania
 	subtract = { value = sr_site_autonomy_value_titania multiply = sr_aut_settle_rate }
+}
+# Its autonomy in sr_aut_alert_months at today's pressure, for the top-bar alerts
+# (sr_aut_alert_refresh): the drift's step, a(n+1) = a(n) x (1 - settle) + pressure,
+# taken that many months at once, where a settles at T = pressure / settle:
+# T + (a - T) x sr_aut_alert_decay. Unclamped, so a value past 100 is one that
+# reaches it within the months.
+sr_site_aut_ahead_titania = {
+	value = sr_site_autonomy_value_titania
+	subtract = { value = sr_site_aut_pressure_titania divide = sr_aut_settle_rate }
+	multiply = sr_aut_alert_decay
+	add = { value = sr_site_aut_pressure_titania divide = sr_aut_settle_rate }
 }
 # The points a month it builds its own modules with (design § 4.3).
 sr_site_self_rate_titania = {
@@ -17923,6 +18187,17 @@ sr_site_aut_drift_oberon = {
 	value = sr_site_aut_pressure_oberon
 	subtract = { value = sr_site_autonomy_value_oberon multiply = sr_aut_settle_rate }
 }
+# Its autonomy in sr_aut_alert_months at today's pressure, for the top-bar alerts
+# (sr_aut_alert_refresh): the drift's step, a(n+1) = a(n) x (1 - settle) + pressure,
+# taken that many months at once, where a settles at T = pressure / settle:
+# T + (a - T) x sr_aut_alert_decay. Unclamped, so a value past 100 is one that
+# reaches it within the months.
+sr_site_aut_ahead_oberon = {
+	value = sr_site_autonomy_value_oberon
+	subtract = { value = sr_site_aut_pressure_oberon divide = sr_aut_settle_rate }
+	multiply = sr_aut_alert_decay
+	add = { value = sr_site_aut_pressure_oberon divide = sr_aut_settle_rate }
+}
 # The points a month it builds its own modules with (design § 4.3).
 sr_site_self_rate_oberon = {
 	value = sr_site_autonomy_value_oberon
@@ -17984,6 +18259,17 @@ sr_site_aut_pressure_miranda = {
 sr_site_aut_drift_miranda = {
 	value = sr_site_aut_pressure_miranda
 	subtract = { value = sr_site_autonomy_value_miranda multiply = sr_aut_settle_rate }
+}
+# Its autonomy in sr_aut_alert_months at today's pressure, for the top-bar alerts
+# (sr_aut_alert_refresh): the drift's step, a(n+1) = a(n) x (1 - settle) + pressure,
+# taken that many months at once, where a settles at T = pressure / settle:
+# T + (a - T) x sr_aut_alert_decay. Unclamped, so a value past 100 is one that
+# reaches it within the months.
+sr_site_aut_ahead_miranda = {
+	value = sr_site_autonomy_value_miranda
+	subtract = { value = sr_site_aut_pressure_miranda divide = sr_aut_settle_rate }
+	multiply = sr_aut_alert_decay
+	add = { value = sr_site_aut_pressure_miranda divide = sr_aut_settle_rate }
 }
 # The points a month it builds its own modules with (design § 4.3).
 sr_site_self_rate_miranda = {
@@ -18047,6 +18333,17 @@ sr_site_aut_drift_ariel = {
 	value = sr_site_aut_pressure_ariel
 	subtract = { value = sr_site_autonomy_value_ariel multiply = sr_aut_settle_rate }
 }
+# Its autonomy in sr_aut_alert_months at today's pressure, for the top-bar alerts
+# (sr_aut_alert_refresh): the drift's step, a(n+1) = a(n) x (1 - settle) + pressure,
+# taken that many months at once, where a settles at T = pressure / settle:
+# T + (a - T) x sr_aut_alert_decay. Unclamped, so a value past 100 is one that
+# reaches it within the months.
+sr_site_aut_ahead_ariel = {
+	value = sr_site_autonomy_value_ariel
+	subtract = { value = sr_site_aut_pressure_ariel divide = sr_aut_settle_rate }
+	multiply = sr_aut_alert_decay
+	add = { value = sr_site_aut_pressure_ariel divide = sr_aut_settle_rate }
+}
 # The points a month it builds its own modules with (design § 4.3).
 sr_site_self_rate_ariel = {
 	value = sr_site_autonomy_value_ariel
@@ -18108,6 +18405,17 @@ sr_site_aut_pressure_triton = {
 sr_site_aut_drift_triton = {
 	value = sr_site_aut_pressure_triton
 	subtract = { value = sr_site_autonomy_value_triton multiply = sr_aut_settle_rate }
+}
+# Its autonomy in sr_aut_alert_months at today's pressure, for the top-bar alerts
+# (sr_aut_alert_refresh): the drift's step, a(n+1) = a(n) x (1 - settle) + pressure,
+# taken that many months at once, where a settles at T = pressure / settle:
+# T + (a - T) x sr_aut_alert_decay. Unclamped, so a value past 100 is one that
+# reaches it within the months.
+sr_site_aut_ahead_triton = {
+	value = sr_site_autonomy_value_triton
+	subtract = { value = sr_site_aut_pressure_triton divide = sr_aut_settle_rate }
+	multiply = sr_aut_alert_decay
+	add = { value = sr_site_aut_pressure_triton divide = sr_aut_settle_rate }
 }
 # The points a month it builds its own modules with (design § 4.3).
 sr_site_self_rate_triton = {
@@ -18171,6 +18479,17 @@ sr_site_aut_drift_proteus = {
 	value = sr_site_aut_pressure_proteus
 	subtract = { value = sr_site_autonomy_value_proteus multiply = sr_aut_settle_rate }
 }
+# Its autonomy in sr_aut_alert_months at today's pressure, for the top-bar alerts
+# (sr_aut_alert_refresh): the drift's step, a(n+1) = a(n) x (1 - settle) + pressure,
+# taken that many months at once, where a settles at T = pressure / settle:
+# T + (a - T) x sr_aut_alert_decay. Unclamped, so a value past 100 is one that
+# reaches it within the months.
+sr_site_aut_ahead_proteus = {
+	value = sr_site_autonomy_value_proteus
+	subtract = { value = sr_site_aut_pressure_proteus divide = sr_aut_settle_rate }
+	multiply = sr_aut_alert_decay
+	add = { value = sr_site_aut_pressure_proteus divide = sr_aut_settle_rate }
+}
 # The points a month it builds its own modules with (design § 4.3).
 sr_site_self_rate_proteus = {
 	value = sr_site_autonomy_value_proteus
@@ -18232,6 +18551,17 @@ sr_site_aut_pressure_pluto = {
 sr_site_aut_drift_pluto = {
 	value = sr_site_aut_pressure_pluto
 	subtract = { value = sr_site_autonomy_value_pluto multiply = sr_aut_settle_rate }
+}
+# Its autonomy in sr_aut_alert_months at today's pressure, for the top-bar alerts
+# (sr_aut_alert_refresh): the drift's step, a(n+1) = a(n) x (1 - settle) + pressure,
+# taken that many months at once, where a settles at T = pressure / settle:
+# T + (a - T) x sr_aut_alert_decay. Unclamped, so a value past 100 is one that
+# reaches it within the months.
+sr_site_aut_ahead_pluto = {
+	value = sr_site_autonomy_value_pluto
+	subtract = { value = sr_site_aut_pressure_pluto divide = sr_aut_settle_rate }
+	multiply = sr_aut_alert_decay
+	add = { value = sr_site_aut_pressure_pluto divide = sr_aut_settle_rate }
 }
 # The points a month it builds its own modules with (design § 4.3).
 sr_site_self_rate_pluto = {
@@ -18295,6 +18625,17 @@ sr_site_aut_drift_eris = {
 	value = sr_site_aut_pressure_eris
 	subtract = { value = sr_site_autonomy_value_eris multiply = sr_aut_settle_rate }
 }
+# Its autonomy in sr_aut_alert_months at today's pressure, for the top-bar alerts
+# (sr_aut_alert_refresh): the drift's step, a(n+1) = a(n) x (1 - settle) + pressure,
+# taken that many months at once, where a settles at T = pressure / settle:
+# T + (a - T) x sr_aut_alert_decay. Unclamped, so a value past 100 is one that
+# reaches it within the months.
+sr_site_aut_ahead_eris = {
+	value = sr_site_autonomy_value_eris
+	subtract = { value = sr_site_aut_pressure_eris divide = sr_aut_settle_rate }
+	multiply = sr_aut_alert_decay
+	add = { value = sr_site_aut_pressure_eris divide = sr_aut_settle_rate }
+}
 # The points a month it builds its own modules with (design § 4.3).
 sr_site_self_rate_eris = {
 	value = sr_site_autonomy_value_eris
@@ -18356,6 +18697,17 @@ sr_site_aut_pressure_makemake = {
 sr_site_aut_drift_makemake = {
 	value = sr_site_aut_pressure_makemake
 	subtract = { value = sr_site_autonomy_value_makemake multiply = sr_aut_settle_rate }
+}
+# Its autonomy in sr_aut_alert_months at today's pressure, for the top-bar alerts
+# (sr_aut_alert_refresh): the drift's step, a(n+1) = a(n) x (1 - settle) + pressure,
+# taken that many months at once, where a settles at T = pressure / settle:
+# T + (a - T) x sr_aut_alert_decay. Unclamped, so a value past 100 is one that
+# reaches it within the months.
+sr_site_aut_ahead_makemake = {
+	value = sr_site_autonomy_value_makemake
+	subtract = { value = sr_site_aut_pressure_makemake divide = sr_aut_settle_rate }
+	multiply = sr_aut_alert_decay
+	add = { value = sr_site_aut_pressure_makemake divide = sr_aut_settle_rate }
 }
 # The points a month it builds its own modules with (design § 4.3).
 sr_site_self_rate_makemake = {
@@ -18419,6 +18771,17 @@ sr_site_aut_drift_haumea = {
 	value = sr_site_aut_pressure_haumea
 	subtract = { value = sr_site_autonomy_value_haumea multiply = sr_aut_settle_rate }
 }
+# Its autonomy in sr_aut_alert_months at today's pressure, for the top-bar alerts
+# (sr_aut_alert_refresh): the drift's step, a(n+1) = a(n) x (1 - settle) + pressure,
+# taken that many months at once, where a settles at T = pressure / settle:
+# T + (a - T) x sr_aut_alert_decay. Unclamped, so a value past 100 is one that
+# reaches it within the months.
+sr_site_aut_ahead_haumea = {
+	value = sr_site_autonomy_value_haumea
+	subtract = { value = sr_site_aut_pressure_haumea divide = sr_aut_settle_rate }
+	multiply = sr_aut_alert_decay
+	add = { value = sr_site_aut_pressure_haumea divide = sr_aut_settle_rate }
+}
 # The points a month it builds its own modules with (design § 4.3).
 sr_site_self_rate_haumea = {
 	value = sr_site_autonomy_value_haumea
@@ -18480,6 +18843,17 @@ sr_site_aut_pressure_sedna = {
 sr_site_aut_drift_sedna = {
 	value = sr_site_aut_pressure_sedna
 	subtract = { value = sr_site_autonomy_value_sedna multiply = sr_aut_settle_rate }
+}
+# Its autonomy in sr_aut_alert_months at today's pressure, for the top-bar alerts
+# (sr_aut_alert_refresh): the drift's step, a(n+1) = a(n) x (1 - settle) + pressure,
+# taken that many months at once, where a settles at T = pressure / settle:
+# T + (a - T) x sr_aut_alert_decay. Unclamped, so a value past 100 is one that
+# reaches it within the months.
+sr_site_aut_ahead_sedna = {
+	value = sr_site_autonomy_value_sedna
+	subtract = { value = sr_site_aut_pressure_sedna divide = sr_aut_settle_rate }
+	multiply = sr_aut_alert_decay
+	add = { value = sr_site_aut_pressure_sedna divide = sr_aut_settle_rate }
 }
 # The points a month it builds its own modules with (design § 4.3).
 sr_site_self_rate_sedna = {
@@ -18543,6 +18917,17 @@ sr_site_aut_drift_shackleton = {
 	value = sr_site_aut_pressure_shackleton
 	subtract = { value = sr_site_autonomy_value_shackleton multiply = sr_aut_settle_rate }
 }
+# Its autonomy in sr_aut_alert_months at today's pressure, for the top-bar alerts
+# (sr_aut_alert_refresh): the drift's step, a(n+1) = a(n) x (1 - settle) + pressure,
+# taken that many months at once, where a settles at T = pressure / settle:
+# T + (a - T) x sr_aut_alert_decay. Unclamped, so a value past 100 is one that
+# reaches it within the months.
+sr_site_aut_ahead_shackleton = {
+	value = sr_site_autonomy_value_shackleton
+	subtract = { value = sr_site_aut_pressure_shackleton divide = sr_aut_settle_rate }
+	multiply = sr_aut_alert_decay
+	add = { value = sr_site_aut_pressure_shackleton divide = sr_aut_settle_rate }
+}
 # The points a month it builds its own modules with (design § 4.3).
 sr_site_self_rate_shackleton = {
 	value = sr_site_autonomy_value_shackleton
@@ -18604,6 +18989,17 @@ sr_site_aut_pressure_peary = {
 sr_site_aut_drift_peary = {
 	value = sr_site_aut_pressure_peary
 	subtract = { value = sr_site_autonomy_value_peary multiply = sr_aut_settle_rate }
+}
+# Its autonomy in sr_aut_alert_months at today's pressure, for the top-bar alerts
+# (sr_aut_alert_refresh): the drift's step, a(n+1) = a(n) x (1 - settle) + pressure,
+# taken that many months at once, where a settles at T = pressure / settle:
+# T + (a - T) x sr_aut_alert_decay. Unclamped, so a value past 100 is one that
+# reaches it within the months.
+sr_site_aut_ahead_peary = {
+	value = sr_site_autonomy_value_peary
+	subtract = { value = sr_site_aut_pressure_peary divide = sr_aut_settle_rate }
+	multiply = sr_aut_alert_decay
+	add = { value = sr_site_aut_pressure_peary divide = sr_aut_settle_rate }
 }
 # The points a month it builds its own modules with (design § 4.3).
 sr_site_self_rate_peary = {
@@ -18667,6 +19063,17 @@ sr_site_aut_drift_tranquility = {
 	value = sr_site_aut_pressure_tranquility
 	subtract = { value = sr_site_autonomy_value_tranquility multiply = sr_aut_settle_rate }
 }
+# Its autonomy in sr_aut_alert_months at today's pressure, for the top-bar alerts
+# (sr_aut_alert_refresh): the drift's step, a(n+1) = a(n) x (1 - settle) + pressure,
+# taken that many months at once, where a settles at T = pressure / settle:
+# T + (a - T) x sr_aut_alert_decay. Unclamped, so a value past 100 is one that
+# reaches it within the months.
+sr_site_aut_ahead_tranquility = {
+	value = sr_site_autonomy_value_tranquility
+	subtract = { value = sr_site_aut_pressure_tranquility divide = sr_aut_settle_rate }
+	multiply = sr_aut_alert_decay
+	add = { value = sr_site_aut_pressure_tranquility divide = sr_aut_settle_rate }
+}
 # The points a month it builds its own modules with (design § 4.3).
 sr_site_self_rate_tranquility = {
 	value = sr_site_autonomy_value_tranquility
@@ -18728,6 +19135,17 @@ sr_site_aut_pressure_marius_hills = {
 sr_site_aut_drift_marius_hills = {
 	value = sr_site_aut_pressure_marius_hills
 	subtract = { value = sr_site_autonomy_value_marius_hills multiply = sr_aut_settle_rate }
+}
+# Its autonomy in sr_aut_alert_months at today's pressure, for the top-bar alerts
+# (sr_aut_alert_refresh): the drift's step, a(n+1) = a(n) x (1 - settle) + pressure,
+# taken that many months at once, where a settles at T = pressure / settle:
+# T + (a - T) x sr_aut_alert_decay. Unclamped, so a value past 100 is one that
+# reaches it within the months.
+sr_site_aut_ahead_marius_hills = {
+	value = sr_site_autonomy_value_marius_hills
+	subtract = { value = sr_site_aut_pressure_marius_hills divide = sr_aut_settle_rate }
+	multiply = sr_aut_alert_decay
+	add = { value = sr_site_aut_pressure_marius_hills divide = sr_aut_settle_rate }
 }
 # The points a month it builds its own modules with (design § 4.3).
 sr_site_self_rate_marius_hills = {
@@ -18791,6 +19209,17 @@ sr_site_aut_drift_daedalus = {
 	value = sr_site_aut_pressure_daedalus
 	subtract = { value = sr_site_autonomy_value_daedalus multiply = sr_aut_settle_rate }
 }
+# Its autonomy in sr_aut_alert_months at today's pressure, for the top-bar alerts
+# (sr_aut_alert_refresh): the drift's step, a(n+1) = a(n) x (1 - settle) + pressure,
+# taken that many months at once, where a settles at T = pressure / settle:
+# T + (a - T) x sr_aut_alert_decay. Unclamped, so a value past 100 is one that
+# reaches it within the months.
+sr_site_aut_ahead_daedalus = {
+	value = sr_site_autonomy_value_daedalus
+	subtract = { value = sr_site_aut_pressure_daedalus divide = sr_aut_settle_rate }
+	multiply = sr_aut_alert_decay
+	add = { value = sr_site_aut_pressure_daedalus divide = sr_aut_settle_rate }
+}
 # The points a month it builds its own modules with (design § 4.3).
 sr_site_self_rate_daedalus = {
 	value = sr_site_autonomy_value_daedalus
@@ -18852,6 +19281,17 @@ sr_site_aut_pressure_imbrium = {
 sr_site_aut_drift_imbrium = {
 	value = sr_site_aut_pressure_imbrium
 	subtract = { value = sr_site_autonomy_value_imbrium multiply = sr_aut_settle_rate }
+}
+# Its autonomy in sr_aut_alert_months at today's pressure, for the top-bar alerts
+# (sr_aut_alert_refresh): the drift's step, a(n+1) = a(n) x (1 - settle) + pressure,
+# taken that many months at once, where a settles at T = pressure / settle:
+# T + (a - T) x sr_aut_alert_decay. Unclamped, so a value past 100 is one that
+# reaches it within the months.
+sr_site_aut_ahead_imbrium = {
+	value = sr_site_autonomy_value_imbrium
+	subtract = { value = sr_site_aut_pressure_imbrium divide = sr_aut_settle_rate }
+	multiply = sr_aut_alert_decay
+	add = { value = sr_site_aut_pressure_imbrium divide = sr_aut_settle_rate }
 }
 # The points a month it builds its own modules with (design § 4.3).
 sr_site_self_rate_imbrium = {

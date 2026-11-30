@@ -250,6 +250,11 @@ and white are safe, yellow and gold warn, and red marks an extreme (Panic,
 Frenzy, Freefall or Overheating momentum, Severe bubble pressure). A Boom reads
 blue.
 
+In a market economy, while the warning mark is up and none of the four
+[leaning tools](#leaning-against-a-boom) is running, a yellow Banking Crash Risk
+High alert shows at the top of the screen. It goes as soon as one of them runs,
+and a click opens the Banking tab.
+
 Before your financial cycle starts, the overview has one box in place of the
 bars, the cycle's three boxes and Budget: Cycle Phase reads Not Started, its
 third line says how many of the two conditions you meet, and its hover lists
@@ -432,6 +437,11 @@ of its cost back, so close it once you are out of the slump, before its bubble
 pressure feeds the next boom. If you leave it open, it closes itself, refund
 included, after those 12 months. A deposit guarantee is cheap to open and costly to
 withdraw, so keep it for a lasting slump.
+
+In a Panic in a market economy, while neither the Bank Holiday nor Emergency
+Liquidity is running and one of them is open to you (the holiday off its
+cooldown, or Emergency Liquidity unlocked), a red Banking Panic alert shows at
+the top of the screen. It goes once either runs.
 
 Asset Relief Program and Bail-in Regime exclude each other. Asset Relief lifts
 the cycle twice as fast, at 2.5% of GDP and a standing cost in tax and

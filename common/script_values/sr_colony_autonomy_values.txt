@@ -36,6 +36,14 @@ sr_aut_chartered = { value = -0.4 }
 # pressure, sr_site_aut_pressure_<key>) equals it: at 100 x the pressure. Two
 # thirds of the way there in about eight years.
 sr_aut_settle_rate = { value = 0.01 }
+# The top-bar alerts on colony autonomy (te_space_race_alerts.txt; owner,
+# 2026-11-30) look this many months ahead at today's pressure
+# (sr_site_aut_ahead_<key>). The decay is what settling leaves of the gap to
+# where autonomy settles over those months, (1 - sr_aut_settle_rate) ^ 18; script
+# has no power, so it is written out, and test_top_bar_alerts.py holds the
+# two to the rate.
+sr_aut_alert_months = { value = 18 }
+sr_aut_alert_decay = { value = 0.8345 }
 # An Administration's staffed level at the colony (colony management design § 7).
 sr_aut_per_admin_level = { value = -0.15 }
 

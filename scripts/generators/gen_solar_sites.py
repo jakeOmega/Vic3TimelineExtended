@@ -1924,8 +1924,57 @@ def render_effects() -> str:
               *render_repoint(), "", *render_snapshot(), "", *render_cede_apply(), "", *render_debug(),
               "", *render_fleet_effects(), "", *render_population_effects(), "", *render_module_effects(),
               "", *render_dismantle_effects(), "", *render_autonomy_effects(), "", *render_overview_effects(),
-              "", *render_terra_migration()]
+              "", *render_autonomy_alert_effects(), "", *render_terra_migration()]
     return "\n".join(parts) + "\n"
+
+
+# The two top-bar alerts' kinds (te_space_race_alerts.txt; owner, 2026-11-30):
+# (kind, the autonomy it is reached at, the world's own condition beside it).
+# A demand for self-government (space_race_events.94) waits out the world's
+# five-year cooldown; a world held at the break level by force is already there.
+AUTONOMY_ALERTS = (("ask", "sr_aut_ask_level", "NOT = {{ has_global_variable = sr_site_aut_asked_{k} }}"),
+                   ("break", "sr_aut_break_level", "NOT = {{ has_global_variable = sr_site_resisting_{k} }}"))
+
+
+def render_autonomy_alert_effects() -> list[str]:
+    """Country scope, a player (sr_sites_refresh_players, after the worlds' month,
+    and space_race_events.94's after): which of its colonies' autonomy reaches
+    the demand or the break level within sr_aut_alert_months at today's
+    pressure (sr_site_aut_ahead_<key>), for the top-bar alerts
+    sr_colony_demand_ahead and sr_colony_break_ahead, whose `valid` is read on
+    drawn frames and so cannot walk the worlds. sr_aut_alert_<kind>_site is the
+    first in the panel's order, which the alert names; sr_aut_alert_<kind>_n
+    how many."""
+    out = ["# ===== The top-bar alerts on colony autonomy (te_space_race_alerts.txt) =====",
+           "# Country scope, a player: sr_aut_alert_ask_site / _break_site, the first colony",
+           "# of ours, in the panel's order, whose autonomy reaches sr_aut_ask_level /",
+           "# sr_aut_break_level within sr_aut_alert_months at today's pressure",
+           "# (sr_site_aut_ahead_<key>), and sr_aut_alert_ask_n / _break_n how many.",
+           "sr_aut_alert_refresh = {"]
+    for kind, _level, _cond in AUTONOMY_ALERTS:
+        for var in (f"sr_aut_alert_{kind}_site", f"sr_aut_alert_{kind}_n"):
+            out.append(f"\tif = {{ limit = {{ has_variable = {var} }} remove_variable = {var} }}")
+    out += ["\tif = {", "\t\tlimit = { sr_colonies_contested_enabled = yes }"]
+    for site in panel_order():
+        k = site.key
+        out += ["\t\tif = {",
+                f"\t\t\tlimit = {{ global_var:sr_site_holder_{k} ?= this sr_site_peopled_{k} = yes }}"]
+        for kind, level, cond in AUTONOMY_ALERTS:
+            site_var, n_var = f"sr_aut_alert_{kind}_site", f"sr_aut_alert_{kind}_n"
+            out += ["\t\t\tif = {",
+                    f"\t\t\t\tlimit = {{ {cond.format(k=k)} sr_site_aut_ahead_{k} >= {level} }}",
+                    "\t\t\t\tif = {",
+                    f"\t\t\t\t\tlimit = {{ has_variable = {n_var} }}",
+                    f"\t\t\t\t\tchange_variable = {{ name = {n_var} add = 1 }}",
+                    "\t\t\t\t}",
+                    "\t\t\t\telse = {",
+                    f"\t\t\t\t\tset_variable = {{ name = {site_var} value = {site.index} }}",
+                    f"\t\t\t\t\tset_variable = {{ name = {n_var} value = 1 }}",
+                    "\t\t\t\t}",
+                    "\t\t\t}"]
+        out.append("\t\t}")
+    out += ["\t}", "}"]
+    return out
 
 
 def render_terra_migration() -> list[str]:
@@ -4262,6 +4311,17 @@ def render_autonomy_values() -> list[str]:
                 f"\tvalue = sr_site_aut_pressure_{k}",
                 f"\tsubtract = {{ value = sr_site_autonomy_value_{k} multiply = sr_aut_settle_rate }}",
                 "}",
+                "# Its autonomy in sr_aut_alert_months at today's pressure, for the top-bar alerts",
+                "# (sr_aut_alert_refresh): the drift's step, a(n+1) = a(n) x (1 - settle) + pressure,",
+                "# taken that many months at once, where a settles at T = pressure / settle:",
+                "# T + (a - T) x sr_aut_alert_decay. Unclamped, so a value past 100 is one that",
+                "# reaches it within the months.",
+                f"sr_site_aut_ahead_{k} = {{",
+                f"\tvalue = sr_site_autonomy_value_{k}",
+                f"\tsubtract = {{ value = sr_site_aut_pressure_{k} divide = sr_aut_settle_rate }}",
+                "\tmultiply = sr_aut_alert_decay",
+                f"\tadd = {{ value = sr_site_aut_pressure_{k} divide = sr_aut_settle_rate }}",
+                "}",
                 "# The points a month it builds its own modules with (design § 4.3).",
                 f"sr_site_self_rate_{k} = {{",
                 f"\tvalue = sr_site_autonomy_value_{k}",
@@ -4697,6 +4757,21 @@ def render_autonomy_display() -> list[str]:
             "sr_disp_aut_destroyed = {", "\tvalue = 0",
             "\tif = { limit = { has_variable = sr_destroyed_colony_until var:sr_destroyed_colony_until > te_history_month_index } value = 1 }",
             "}"]
+    out += ["",
+            "# The top-bar alerts on colony autonomy (te_space_race_alerts.txt): the colony each",
+            "# names (sr_aut_alert_<kind>_site, sr_aut_alert_refresh's), its autonomy now and in",
+            "# sr_aut_alert_months at today's pressure, whole; and how many more there are."]
+    for kind, _level, _cond in AUTONOMY_ALERTS:
+        site_var = f"sr_aut_alert_{kind}_site"
+        for fig, src, clamp in (("now", "sr_site_autonomy_value_{k}", []),
+                                ("ahead", "sr_site_aut_ahead_{k}", ["\tmin = 0", "\tmax = sr_aut_break_level"])):
+            out += [f"sr_aut_alert_{kind}_{fig} = {{", "\tvalue = 0", "\tif = {",
+                    f"\t\tlimit = {{ has_variable = {site_var} }}",
+                    *["\t" + line for line in _index_chain(f"var:{site_var}", "value = " + src)],
+                    "\t}", *clamp, "\tfloor = yes", "}"]
+        out += [f"sr_aut_alert_{kind}_more = {{", "\tvalue = 0",
+                f"\tif = {{ limit = {{ has_variable = sr_aut_alert_{kind}_n }} value = var:sr_aut_alert_{kind}_n subtract = 1 }}",
+                "\tmin = 0", "}"]
     out += ["", "# The free colonies, for the section's empty note.",
             "sr_disp_free_count = {", "\tvalue = 0"]
     out += [f"\tif = {{ limit = {{ has_global_variable = sr_site_free_{s.key} }} add = 1 }}" for s in SITES]
@@ -5099,7 +5174,9 @@ def render_custom_loc() -> str:
              ("sr_seized_free_site_name", "sr_seized_free_site"),
              ("sr_garrison_lapsed_site_name", "sr_garrison_lapsed_site"),
              # A colony held at the break level by force (space_race_events.114).
-             ("sr_rising_site_name", "sr_rising_site")]
+             ("sr_rising_site_name", "sr_rising_site"),
+             # The top-bar alerts on colony autonomy (te_space_race_alerts.txt).
+             *[(f"sr_aut_alert_{kind}_name", f"sr_aut_alert_{kind}_site") for kind, _l, _c in AUTONOMY_ALERTS]]
     for name, var in names:
         out += [f"{name} = {{", "\ttype = country", "\trandom_valid = no", ""]
         for site in SITES:
