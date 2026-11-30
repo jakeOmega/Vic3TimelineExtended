@@ -714,7 +714,7 @@ price, the largest of three: the import tariff on its good (a third a level,
 and all of it under a closed trade policy), the square root of your market's
 share of the world's production of the good (a hundredth reads a tenth, a
 quarter half, all of it in full), and your country's advantage in exporting the
-good (nothing at 10% below par, a third at par, all of it at 20% above). A good that can't be traded, such as electricity or services, gives
+good (nothing at 10% below par, a quarter at par, all of it at 30% above). A good that can't be traded, such as electricity or services, gives
 full reach, so a utility's Market Power is its hold. The firm's page in the
 Private Actors window shows the parts. Dominance, the cartel, an AI government's
 actions against a firm and its Boldness all read it. You get a notification when one of your firms starts failing or

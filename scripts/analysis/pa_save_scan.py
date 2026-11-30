@@ -98,7 +98,7 @@ GEN_VALUES = REPO / "common" / "script_values" / "te_pa_gen_values.txt"
 CORE_VALUES = REPO / "common" / "script_values" / "te_pa_core_values.txt"
 # The trade advantage part's ends when the checkout's values cannot be read (te_pa_reach_adv_lo, _hi: the coordinator's
 # provisional scale of 2026-11-29, which the raw reading's spread below is for sizing).
-ADV_ENDS_DEFAULT = (-0.10, 0.20)
+ADV_ENDS_DEFAULT = (-0.10, 0.30)
 
 KEY_COMPANY_DB, KEY_COMPANY_TYPE = 0x5C81, 0x5C80
 KEY_CONTAINER_DB, KEY_CONTAINER_TAG, KEY_PARENT = 0x6553, 0x01CF, 0x0087
