@@ -473,10 +473,11 @@ class PressTest(unittest.TestCase):
 
 class LawTooltipTest(unittest.TestCase):
     """The law tooltip's firms (private_actors.md § Politics at Home, "The law tooltip"; the GUI block's own tests are
-    test_law_effects_gui.FirmsBlockTest): every covered law reachable through the hovered law's ladder, a law with
-    no terms shown nothing, the counts read as the Politics section reads them, the names by Market Power, the
-    first level's gate on the stored sides, the sides' counts written as they open, and the law_tooltip self-check
-    with its row."""
+    test_law_effects_gui.FirmsBlockTest): every covered law reachable through the hovered law's ladder, each rung
+    reading its own law's stance, every reader behind the scope-type guard, a law with no terms shown nothing, the
+    counts read as the Politics section reads them, the names by Market Power, the first level's gate on the stored
+    sides, the sides' counts written as they open, and the law_tooltip self-check (each read paired with the
+    Politics section's figure, every variable removed) with its row."""
 
     VALUES = "common/script_values/te_pa_gen_values.txt"
     EFFECTS = "common/scripted_effects/te_pa_gen_effects.txt"
@@ -488,6 +489,21 @@ class LawTooltipTest(unittest.TestCase):
 
     def ladder(self, body):
         return re.findall(r"limit = \{ scope:te_pa_tip_law\.type = law_type:(\w+) \}", body)
+
+    def rungs(self, rel, name):
+        """A reader's outer limit (its guard) and its rungs in order, (law, rung body) each, from the parse."""
+        outer = [v for k, v in items(parse(rel)[name][1]) if k == "if"]
+        self.assertEqual(len(outer), 1, name)
+        guard, rungs = None, []
+        for key, value in items(outer[0]):
+            if key == "limit":
+                guard = list(items(value))
+            elif key in ("if", "else_if"):
+                limit = [v for k, v in items(value) if k == "limit"][0]
+                rungs.append((dict(items(limit))["scope:te_pa_tip_law.type"].removeprefix("law_type:"), value))
+            else:
+                self.fail(f"{name}: {key} beside its rungs")
+        return guard, rungs
 
     def test_every_covered_law_is_reachable_and_numbered_as_the_enacting_one(self):
         laws = plan().laws
@@ -506,6 +522,50 @@ class LawTooltipTest(unittest.TestCase):
         for side in ("for", "against"):
             with self.subTest(effect=side):
                 self.assertEqual(self.ladder(block(self.EFFECTS, f"te_pa_gen_tip_names_{side}")), signed)
+
+    def test_each_rung_reads_the_stance_of_its_own_law(self):
+        """A rung's limit names a law and its body reads that law's stance and no other's: a ladder shifted by one
+        would show every law's firms as the next law's."""
+        signed = [law.key for law in plan().laws if law.row.terms]
+        readers = [(self.VALUES, "te_pa_gen_tip_shown"), (self.VALUES, "te_pa_gen_tip_n_for"),
+                   (self.VALUES, "te_pa_gen_tip_n_against"), (self.EFFECTS, "te_pa_gen_tip_names_for"),
+                   (self.EFFECTS, "te_pa_gen_tip_names_against")]
+        for rel, name in readers:
+            _guard, rungs = self.rungs(rel, name)
+            with self.subTest(reader=name):
+                self.assertEqual([law for law, _ in rungs], signed)
+            for law, body in rungs:
+                with self.subTest(reader=name, law=law):
+                    reads = {k.removeprefix("te_pa_gen_stance_") for k, _ in walk(body) if k.startswith("te_pa_gen_stance_")}
+                    self.assertEqual(reads, {law})
+        index = {law.key: law.index for law in plan().laws}
+        _guard, rungs = self.rungs(self.VALUES, "te_pa_gen_tip_law_index")
+        self.assertEqual([law for law, _ in rungs], [law.key for law in plan().laws])
+        for law, body in rungs:
+            with self.subTest(index=law):
+                self.assertEqual(dict(items(body))["value"], str(index[law]))
+
+    def test_a_scope_of_the_wrong_type_stops_at_the_guard(self):
+        """Every reader's outer limit asks first that the scope exists and then that its type link resolves, the link
+        every rung reads, so a scope that is not a law logs at most once an evaluation, not once a rung."""
+        readers = [(self.VALUES, n) for n in ("te_pa_gen_tip_law_index", "te_pa_gen_tip_shown", "te_pa_gen_tip_n_for",
+                                              "te_pa_gen_tip_n_against")]
+        readers += [(self.EFFECTS, f"te_pa_gen_tip_names_{side}") for side in ("for", "against")]
+        for rel, name in readers:
+            with self.subTest(reader=name):
+                guard, rungs = self.rungs(rel, name)
+                self.assertEqual(guard, [("exists", "scope:te_pa_tip_law"), ("exists", "scope:te_pa_tip_law.type")])
+                self.assertTrue(rungs)
+        # no read of the hovered law anywhere but inside a guarded reader
+        for rel in (self.VALUES, self.EFFECTS):
+            for top, (_op, value) in parse(rel).items():
+                if "scope:te_pa_tip_law" in str(value):
+                    with self.subTest(top=top):
+                        self.assertIn((rel, top), readers)
+        playtest = text(PLAYTEST)
+        item = playtest[playtest.index("273. **"):playtest.index("274. **")]
+        self.assertIn("exists = scope:te_pa_tip_law.type", item)
+        self.assertIn("error.log", item)
 
     def test_a_law_with_no_terms_shows_nothing(self):
         unsigned = [law.key for law in plan().laws if not law.row.terms]
@@ -588,6 +648,39 @@ class LawTooltipTest(unittest.TestCase):
                 self.assertTrue(saved < body.index(read) < cleared)
         for verdict in ("OK", "BROKEN"):
             self.assertIn(f"TE_SELF_CHECK {verdict} law_tooltip", debug)
+        # what each staged variable holds, each tooltip read paired with the Politics section's own figure
+        outer = dict(items(parse("common/scripted_effects/te_pa_debug_effects.txt")["te_pa_debug_lawtip_read"][1]))["if"]
+        steps = list(items(outer))
+        staged = {dict(items(v))["name"]: dict(items(v))["value"] for k, v in steps if k == "set_variable"}
+        self.assertEqual(staged, {
+            "te_pa_sc_lt_n": "te_pa_gen_tip_law_index", "te_pa_sc_lt_want": "te_pa_gen_enacting_law_index",
+            "te_pa_sc_lt_for": "te_pa_gen_tip_n_for", "te_pa_sc_lt_for_want": "te_pa_side_count_for",
+            "te_pa_sc_lt_against": "te_pa_gen_tip_n_against", "te_pa_sc_lt_against_want": "te_pa_side_count_against",
+            "te_pa_sc_lt_shown": "te_pa_gen_tip_shown"})
+        verdict = [v for k, v in steps if k == "if"]
+        self.assertEqual(len(verdict), 1)
+        ok = list(items(dict(items(verdict[0]))["limit"]))
+        tests = {(k, v) for k, v in ok}
+        for got, want in (("n", "want"), ("for", "for_want"), ("against", "against_want")):
+            with self.subTest(pair=got):
+                # equal, in both directions (a script value comparison has no ==)
+                self.assertTrue(any(k == f"var:te_pa_sc_lt_{got}" and v == f"var:te_pa_sc_lt_{want}" for k, v in tests))
+        raw = block("common/scripted_effects/te_pa_debug_effects.txt", "te_pa_debug_lawtip_read")
+        for got, want in (("n", "want"), ("for", "for_want"), ("against", "against_want")):
+            self.assertIn(f"var:te_pa_sc_lt_{got} >= var:te_pa_sc_lt_{want}", raw)
+            self.assertIn(f"var:te_pa_sc_lt_{got} <= var:te_pa_sc_lt_{want}", raw)
+        self.assertIn("var:te_pa_sc_lt_n > 0", raw)
+        self.assertIn("var:te_pa_sc_lt_shown >= 1", raw)
+        # every staged variable removed, after both verdicts' lines; each printed by both
+        keys = [k for k, _ in steps]
+        removed = [v for k, v in steps if k == "remove_variable"]
+        self.assertEqual(sorted(removed), sorted(staged))
+        self.assertTrue(all(i > keys.index("else") for i, k in enumerate(keys) if k == "remove_variable"))
+        self.assertLess(keys.index("clear_saved_scope"), keys.index("if"))
+        for line in (l for l in raw.splitlines() if "TE_SELF_CHECK" in l):
+            for name in staged:
+                with self.subTest(printed=name, line=line[:40]):
+                    self.assertIn(f"THIS.Var('{name}').GetValue", line)
         self.assertIn("FIRMS_ANY_LAW = False", body[body.index("TE_SELF_CHECK BROKEN"):])
         playtest = text(PLAYTEST)
         row = next(line for line in playtest.splitlines() if line.startswith("| `law_tooltip`"))

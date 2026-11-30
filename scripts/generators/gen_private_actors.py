@@ -2420,8 +2420,13 @@ TIP_PREAMBLE = """\
 # item 273; the law_tooltip self-check saves currently_enacting_law the same way), matched to the law table by its
 # type (scope:te_pa_tip_law.type = law_type:<law>, vanilla's form for a saved law). Each reader is one ladder on the
 # type, at most one comparison a law, then at most one pass over the country's companies; nothing walks another
-# country. A law with no terms has no branch, so it reads 0 and the block stays hidden.
+# country. A law with no terms has no branch, so it reads 0 and the block stays hidden. Each reader's outer limit
+# also asks for the scope's type (exists = scope:te_pa_tip_law.type, the link every rung reads, vanilla's
+# exists-on-a-link form): a scope that arrives as something other than a law stops there, at most one error.log line
+# an evaluation (play-test item 273) where each rung would log one.
 """
+
+TIP_GUARD = f"limit = {{ exists = scope:{TIP_SCOPE} exists = scope:{TIP_SCOPE}.type }}"
 
 
 def _tip_ladder(laws, branch, indent="\t\t") -> list[str]:
@@ -2439,14 +2444,14 @@ def render_tip_values(plan: Plan) -> str:
     signed = [law for law in plan.laws if _signed(law)]
     index = ["# Scope: any, with scope:te_pa_tip_law a law: the law table's number of its type (te_pa_gen_enacting_law_index's",
              "# numbering, signed or not), 0 while unset or not covered: the law_tooltip self-check's read.",
-             "te_pa_gen_tip_law_index = {", "\tvalue = 0", "\tif = {", f"\t\tlimit = {{ exists = scope:{TIP_SCOPE} }}"]
+             "te_pa_gen_tip_law_index = {", "\tvalue = 0", "\tif = {", f"\t\t{TIP_GUARD}"]
     for position, law in enumerate(plan.laws):
         keyword = "if" if position == 0 else "else_if"
         index.append(f"\t\t{keyword} = {{ limit = {{ scope:{TIP_SCOPE}.type = law_type:{law.key} }} value = {law.index} }}")
     index += ["\t}", "}"]
     shown = ["# Scope: a country, with scope:te_pa_tip_law a law of it: 1 while one of its firms has a stance on it (above or",
              "# below 0, read now), the block's gate; any_company stops at the first.",
-             "te_pa_gen_tip_shown = {", "\tvalue = 0", "\tif = {", f"\t\tlimit = {{ exists = scope:{TIP_SCOPE} }}"]
+             "te_pa_gen_tip_shown = {", "\tvalue = 0", "\tif = {", f"\t\t{TIP_GUARD}"]
     shown += _tip_ladder(signed, lambda law: [
         f"if = {{ limit = {{ any_company = {{ has_variable = te_pa_init te_pa_gen_stance_{law.key} != 0 }} }} value = 1 }}"])
     shown += ["\t}", "}"]
@@ -2454,7 +2459,7 @@ def render_tip_values(plan: Plan) -> str:
     for side, test in (("for", "> 0"), ("against", "< 0")):
         count = [f"# Scope: a country, with scope:te_pa_tip_law a law of it: how many of its firms stand {side} it (a stance",
                  f"# {test}, read now), one pass over its companies.",
-                 f"te_pa_gen_tip_n_{side} = {{", "\tvalue = 0", "\tif = {", f"\t\tlimit = {{ exists = scope:{TIP_SCOPE} }}"]
+                 f"te_pa_gen_tip_n_{side} = {{", "\tvalue = 0", "\tif = {", f"\t\t{TIP_GUARD}"]
         count += _tip_ladder(signed, lambda law, test=test: [
             f"every_company = {{ limit = {{ has_variable = te_pa_init te_pa_gen_stance_{law.key} {test} }} add = 1 }}"])
         count += ["\t}", "}"]
@@ -2469,7 +2474,7 @@ def render_tip_effects(plan: Plan) -> str:
         lines = [f"# Scope: a country, with scope:te_pa_tip_law a law of it (te_pa_lawtip_{side}_sgui, read only through",
                  f"# ExecuteTooltip, so it changes nothing): a line (te_pa_lawtip_name) for each of the {cfg.LAW_TIP_NAMED} of",
                  f"# its firms with the most Market Power that stand {side} it, the most first.",
-                 f"te_pa_gen_tip_names_{side} = {{", "\tif = {", f"\t\tlimit = {{ exists = scope:{TIP_SCOPE} }}"]
+                 f"te_pa_gen_tip_names_{side} = {{", "\tif = {", f"\t\t{TIP_GUARD}"]
         lines += _tip_ladder(signed, lambda law, test=test: [
             "ordered_company = {",
             f"\tlimit = {{ has_variable = te_pa_init te_pa_gen_stance_{law.key} {test} }}",
