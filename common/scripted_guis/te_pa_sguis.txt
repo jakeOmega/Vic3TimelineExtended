@@ -457,3 +457,126 @@ te_pa_lawtip_against_sgui = {
 	is_valid = { always = no }
 	effect = { te_pa_gen_tip_names_against = yes }
 }
+
+# ============================================================================
+# Standing orders (the QoL pass; te_pa_actions_effects.txt § Standing orders): on the tab's Standing Orders panel,
+# under te_own_country_only and the observer test, rooted on the player. The suit order is Off, At 60% or At 75%
+# (literals, as a ?= reads a number: te_pa_ord_suit_low and _high in te_pa_actions_values.txt name them for the hovers,
+# and test_private_actors_orders.py holds the two equal);
+# standing oversight Off or On; the setting in force grayed (the mode choice's "you are here"). Each says in a
+# custom_tooltip what the order does, since a set_variable renders nothing. None is ever the AI's: an AI government
+# acts from te_pa_sa_ai_quarter.
+# ============================================================================
+
+te_pa_ord_suit_off_sgui = {
+	scope = country
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = {
+		custom_tooltip = {
+			text = te_pa_ord_in_force_tt
+			has_variable = te_pa_ord_suit
+		}
+	}
+	effect = {
+		custom_tooltip = {
+			text = te_pa_ord_suit_off_does_tt
+			te_pa_ord_lift_suit = yes
+		}
+	}
+}
+
+te_pa_ord_suit_low_sgui = {
+	scope = country
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = {
+		custom_tooltip = {
+			text = te_pa_ord_in_force_tt
+			NOT = { var:te_pa_ord_suit ?= 60 }
+		}
+	}
+	effect = {
+		custom_tooltip = {
+			text = te_pa_ord_suit_low_does_tt
+			te_pa_ord_set_suit = { LINE = 60 }
+		}
+	}
+}
+
+te_pa_ord_suit_high_sgui = {
+	scope = country
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = {
+		custom_tooltip = {
+			text = te_pa_ord_in_force_tt
+			NOT = { var:te_pa_ord_suit ?= 75 }
+		}
+	}
+	effect = {
+		custom_tooltip = {
+			text = te_pa_ord_suit_high_does_tt
+			te_pa_ord_set_suit = { LINE = 75 }
+		}
+	}
+}
+
+te_pa_ord_watch_off_sgui = {
+	scope = country
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = {
+		custom_tooltip = {
+			text = te_pa_ord_in_force_tt
+			var:te_pa_ord_watch ?= 1
+		}
+	}
+	effect = {
+		custom_tooltip = {
+			text = te_pa_ord_watch_off_does_tt
+			te_pa_ord_lift_watch = yes
+		}
+	}
+}
+
+te_pa_ord_watch_on_sgui = {
+	scope = country
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = {
+		custom_tooltip = {
+			text = te_pa_ord_in_force_tt
+			NOT = { var:te_pa_ord_watch ?= 1 }
+		}
+	}
+	effect = {
+		custom_tooltip = {
+			text = te_pa_ord_watch_on_does_tt
+			te_pa_ord_set_watch = yes
+		}
+	}
+}
+
+# ============================================================================
+# Cross-links (the QoL pass): another country's firm opened in the Private Actors window, read-only. The arrow beside
+# its name (te_pa_firm_view_button) passes where the firm is named, never the company itself (Company.MakeScope is
+# unproven in GUI): te_pa_view_src, the container or country holding it, and te_pa_view_slot, which of its variables
+# (te_pa_view_pick_firm's table: 1-6 the Politics section's largest firms on each side of the law, 7-12 the
+# petition's, 13 the petitioner, 20 an Abroad row's firm, 21 a state card line's). te_pa_view_keep keeps that firm's
+# row as the one item of our own country's list te_pa_view_rows and its home's capital as te_pa_view_cap; the window's
+# foreign page shows the row under that country (te_pa_view_cap's state's country, the stored-capital route of
+# gui_modding_guide.md gotcha #15), so every control on it (te_own_country_only) stays hidden. Nothing else changes.
+# Never the AI's.
+# ============================================================================
+
+te_pa_view_firm_sgui = {
+	scope = country
+	saved_scopes = { te_pa_view_src te_pa_view_slot }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { exists = scope:te_pa_view_src }
+	effect = {
+		te_pa_view_keep = yes
+	}
+}

@@ -805,3 +805,16 @@ te_pa_page_cn_rows = {
 		}
 	}
 }
+
+# ---------------------------------------------------------------------------
+# The Watch line (the QoL pass's foreshadowing): how many of its items the row holds (te_pa_watch_write), so the
+# header shows the line only while something is near a line.
+# ---------------------------------------------------------------------------
+te_pa_page_watch_n = {
+	value = 0
+	if = { limit = { has_variable = te_pa_r_watch_goal var:te_pa_r_watch_goal > 0 } add = 1 }
+	if = { limit = { var:te_pa_r_watch_cartel ?= 1 } add = 1 }
+	if = { limit = { var:te_pa_r_watch_relief ?= 1 } add = 1 }
+	if = { limit = { var:te_pa_r_watch_relief ?= 2 } add = 1 }
+	if = { limit = { var:te_pa_r_watch_cn ?= 1 } add = 1 }
+}

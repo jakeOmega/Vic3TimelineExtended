@@ -554,6 +554,144 @@ types te_pa_widget_types
 	}
 
 	### ----------------------------------------------------------------------
+	### Standing Orders (the QoL pass; te_pa_actions_effects.txt § Standing
+	### orders): the government's two standing policies toward its firms, set
+	### once and run each month, so a large economy's yearly round of suits,
+	### inquiries and audits runs itself (principle 10). A row an order, 480 x
+	### 30: its name and the setting in force at the left (188), then its
+	### buttons at the right, the setting in force grayed (the mode choice's
+	### "you are here"), own country only and not for an observer; another
+	### country's tab shows the words alone. Each button's hover gives why it
+	### is grayed and what it does (te_pa_ord_<x>_btn_tt: IsValidTooltip then
+	### ExecuteTooltip, as the state's actions' hovers are).
+	### ----------------------------------------------------------------------
+	type te_pa_ord_button = button {
+		using = default_button_action
+		size = { 92 28 }
+
+		textbox = {
+			parentanchor = center
+			align = center|nobaseline
+			autoresize = yes
+			max_width = 84
+			using = te_pa_fontsize_row
+			block "ord_text" {}
+		}
+	}
+
+	type te_pa_orders_panel = flowcontainer {
+		direction = vertical
+		parentanchor = hcenter
+		ignoreinvisible = yes
+
+		te_pa_panel = {
+			te_pa_heading = {
+				blockoverride "heading_text" {
+					tooltip = "te_pa_ord_tt"
+					text = "te_pa_ord_header"
+				}
+			}
+			widget = {
+				size = { 480 32 }
+
+				textbox = {
+					parentanchor = left|vcenter
+					autoresize = yes
+					max_width = 188
+					align = left|nobaseline
+					using = te_pa_fontsize_row
+					tooltip = "te_pa_ord_suit_tt"
+					text = "[SelectLocalization( GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_ord_suit_now'), '(CFixedPoint)0' ), 'te_pa_ord_suit_at', 'te_pa_ord_suit_off' )]"
+				}
+				flowcontainer = {
+					using = te_own_country_only
+					parentanchor = right|vcenter
+					direction = horizontal
+					ignoreinvisible = yes
+
+					flowcontainer = {
+						visible = "[Not( GetMetaPlayer.IsObserver )]"
+						direction = horizontal
+						spacing = 4
+
+						te_pa_ord_button = {
+							datacontext = "[GetScriptedGui('te_pa_ord_suit_off_sgui')]"
+							enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+							tooltip = "te_pa_ord_suit_off_btn_tt"
+							blockoverride "ord_text" {
+								text = "te_pa_ord_btn_off"
+							}
+						}
+						te_pa_ord_button = {
+							datacontext = "[GetScriptedGui('te_pa_ord_suit_low_sgui')]"
+							enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+							tooltip = "te_pa_ord_suit_low_btn_tt"
+							blockoverride "ord_text" {
+								text = "te_pa_ord_btn_low"
+							}
+						}
+						te_pa_ord_button = {
+							datacontext = "[GetScriptedGui('te_pa_ord_suit_high_sgui')]"
+							enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+							tooltip = "te_pa_ord_suit_high_btn_tt"
+							blockoverride "ord_text" {
+								text = "te_pa_ord_btn_high"
+							}
+						}
+					}
+				}
+			}
+			widget = {
+				size = { 480 32 }
+
+				textbox = {
+					parentanchor = left|vcenter
+					autoresize = yes
+					max_width = 188
+					align = left|nobaseline
+					using = te_pa_fontsize_row
+					tooltip = "te_pa_ord_watch_tt"
+					text = "[SelectLocalization( GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_ord_watch_now'), '(CFixedPoint)0' ), 'te_pa_ord_watch_on', 'te_pa_ord_watch_off' )]"
+				}
+				flowcontainer = {
+					using = te_own_country_only
+					parentanchor = right|vcenter
+					direction = horizontal
+					ignoreinvisible = yes
+
+					flowcontainer = {
+						visible = "[Not( GetMetaPlayer.IsObserver )]"
+						direction = horizontal
+						spacing = 4
+
+						te_pa_ord_button = {
+							datacontext = "[GetScriptedGui('te_pa_ord_watch_off_sgui')]"
+							enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+							tooltip = "te_pa_ord_watch_off_btn_tt"
+							blockoverride "ord_text" {
+								text = "te_pa_ord_btn_off"
+							}
+						}
+						te_pa_ord_button = {
+							datacontext = "[GetScriptedGui('te_pa_ord_watch_on_sgui')]"
+							enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+							tooltip = "te_pa_ord_watch_on_btn_tt"
+							blockoverride "ord_text" {
+								text = "te_pa_ord_btn_on"
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+
+	### ----------------------------------------------------------------------
 	### The roster (rule 1: live, open): a row a firm, in the order the firms
 	### were recorded.
 	### ----------------------------------------------------------------------
@@ -689,8 +827,123 @@ types te_pa_widget_types
 		size = { 24 24 }
 		parentanchor = vcenter
 		tooltip = "te_pa_firm_open_tt"
+		onclick = "[GetVariableSystem.Clear( 'te_pa_actor_foreign' )]"
 		onclick = "[GetVariableSystem.Set( 'te_pa_actor_focus', Company.GetNameNoFormatting )]"
 		onclick = "[GetVariableSystem.Set( 'te_popup', 'pa_actor' )]"
+	}
+
+	### ----------------------------------------------------------------------
+	### Cross-links (the QoL pass): a state, a firm or the laws a line names,
+	### a click away, each on vanilla's goto arrow (button_icon_goto, as
+	### te_pa_firm_open_button), 20 square, beside what it names. Each clears
+	### te_popup first, so from the Private Actors window it closes the window
+	### as the header's company icon does; elsewhere it closes nothing open.
+	### ----------------------------------------------------------------------
+
+	### A state: its panel opened and the map moved to it. The instance gives
+	### the State as its datacontext.
+	type te_pa_state_goto = button_icon_goto {
+		size = { 20 20 }
+		parentanchor = vcenter
+		tooltip = "te_pa_state_goto_tt"
+		onclick = "[GetVariableSystem.Clear('te_popup')]"
+		onclick = "[InformationPanelBar.OpenStatePanel( State.AccessSelf )]"
+		onclick = "[State.ZoomToCapital]"
+	}
+
+	### Another country's firm: its page in the window, read-only. The click
+	### keeps the firm's row on our own country (te_pa_view_firm_sgui, given
+	### where the firm is named: the instance's "view_click" passes the
+	### container or country that holds it and the slot, te_pa_view_pick_firm's
+	### table; never the company's own scope, which is unproven) and opens the window
+	### on the foreign page (te_pa_actor_foreign), whose every control hides
+	### under that country's datacontext (te_own_country_only). The instance
+	### gives the Company as its datacontext, for the focus and the hover.
+	type te_pa_firm_view_button = button_icon_goto {
+		size = { 20 20 }
+		parentanchor = vcenter
+		tooltip = "te_pa_firm_view_tt"
+		block "view_click" {}
+		onclick = "[GetVariableSystem.Set( 'te_pa_actor_foreign', 'yes' )]"
+		onclick = "[GetVariableSystem.Set( 'te_pa_actor_focus', Company.GetNameNoFormatting )]"
+		onclick = "[GetVariableSystem.Set( 'te_popup', 'pa_actor' )]"
+	}
+
+	### A firm, ours or another country's, in a 20 square: our own opens its
+	### page (te_pa_firm_open_button), another's its page read-only. Not for an
+	### observer. The instance gives the Company as its datacontext, under a
+	### parent that tests the variable holding it is set; in "link_own" and
+	### "link_foreign" the visible that says whose firm it is, from what the
+	### line already holds (its Country, or the row's home), not the company's
+	### own country, which is unproven in GUI; and in "view_click" the view's
+	### onclick (te_pa_firm_view_button).
+	type te_pa_firm_link = widget {
+		size = { 20 20 }
+		parentanchor = vcenter
+
+		widget = {
+			size = { 20 20 }
+			visible = "[And( Company.IsValid, Not( GetMetaPlayer.IsObserver ) )]"
+
+			te_pa_firm_open_button = {
+				block "link_own" {}
+				size = { 20 20 }
+			}
+			te_pa_firm_view_button = {
+				block "link_foreign" {}
+				block "view_click" {}
+			}
+		}
+	}
+
+	### The laws: the Politics panel opened, our own country only (another's
+	### laws are its own). The system keeps a law as its number in a generated
+	### table, never as a law the GUI could open alone, so the arrow opens the
+	### panel rather than the one law.
+	type te_pa_law_goto = button_icon_goto {
+		using = te_own_country_only
+		size = { 20 20 }
+		parentanchor = vcenter
+		tooltip = "te_pa_law_goto_tt"
+		onclick = "[GetVariableSystem.Clear('te_popup')]"
+		onclick = "[InformationPanelBar.OpenPanelTab('politics', 'default')]"
+	}
+
+	### A line with an arrow at its end: the text 456, 4, the arrow 20 (the
+	### instance puts it in "linked_goto"). In a card, "linked_width" makes it
+	### 440 of the card's 464.
+	type te_pa_linked_line = flowcontainer {
+		direction = horizontal
+		ignoreinvisible = yes
+		spacing = 4
+
+		textbox = {
+			autoresize = yes
+			multiline = yes
+			block "linked_width" {
+				minimumsize = { 456 -1 }
+				maximumsize = { 456 -1 }
+			}
+			align = left|nobaseline
+			using = te_pa_fontsize_row
+			block "linked_text" {}
+		}
+		block "linked_goto" {}
+	}
+
+	### A row of arrows under a list's row, at its right: its state, its
+	### firm (the Abroad section's rows).
+	type te_pa_links_row = widget {
+		size = { 480 22 }
+
+		flowcontainer = {
+			parentanchor = right|vcenter
+			direction = horizontal
+			ignoreinvisible = yes
+			spacing = 6
+
+			block "links" {}
+		}
 	}
 
 	### One firm: an item of te_pa_rows, its row container the datacontext.
@@ -1650,7 +1903,47 @@ types te_pa_widget_types
 				visible = "[Not( GetVariableSystem.Exists('te_pa_actor_focus') )]"
 				text = "te_pa_aw_pick"
 			}
+			### The QoL pass's cross-links: another country's firm, read-only
+			### (te_pa_firm_view_button). Its row is the one item of our own
+			### te_pa_view_rows, and its page sits under its own country's
+			### datacontext (its capital's, te_pa_view_cap, gotcha #15's stored
+			### capital), so every control on it (te_own_country_only) hides and
+			### its concessions read its country's lists. Our own pages hide
+			### meanwhile.
 			flowcontainer = {
+				visible = "[And( GetVariableSystem.Exists('te_pa_actor_foreign'), GetPlayer.MakeScope.Var('te_pa_view_cap').IsSet )]"
+				direction = vertical
+				ignoreinvisible = yes
+
+				flowcontainer = {
+					datacontext = "[GetPlayer.MakeScope.Var('te_pa_view_cap').GetState.GetCountry]"
+					direction = vertical
+					ignoreinvisible = yes
+					spacing = 6
+
+					te_pa_note = {
+						tooltip = "te_pa_aw_foreign_tt"
+						text = "te_pa_aw_foreign"
+					}
+					flowcontainer = {
+						datamodel = "[GetPlayer.MakeScope.GetList('te_pa_view_rows')]"
+						direction = vertical
+						ignoreinvisible = yes
+
+						item = {
+							flowcontainer = {
+								datacontext = "[Scope.GetScriptContainer]"
+								direction = vertical
+								ignoreinvisible = yes
+
+								te_pa_actor_page = {}
+							}
+						}
+					}
+				}
+			}
+			flowcontainer = {
+				visible = "[Not( GetVariableSystem.Exists('te_pa_actor_foreign') )]"
 				datamodel = "[Country.MakeScope.GetList('te_pa_rows')]"
 				direction = vertical
 				ignoreinvisible = yes
@@ -1687,6 +1980,7 @@ types te_pa_widget_types
 	type te_pa_actor_switch_row = button {
 		using = clean_button
 		enabled = "[Not( GetVariableSystem.HasValue( 'te_pa_actor_focus', ScriptContainer.MakeScope.Var('te_pa_r_firm').GetCompany.GetNameNoFormatting ) )]"
+		onclick = "[GetVariableSystem.Clear( 'te_pa_actor_foreign' )]"
 		onclick = "[GetVariableSystem.Set( 'te_pa_actor_focus', ScriptContainer.MakeScope.Var('te_pa_r_firm').GetCompany.GetNameNoFormatting )]"
 		tooltip = "te_pa_aw_switch_tt"
 
@@ -2176,26 +2470,97 @@ types te_pa_widget_types
 			ignoreinvisible = yes
 			spacing = 8
 
-			te_pa_cell = {
-				tooltip = "te_pa_aw_hq_tt"
-				text = "te_pa_aw_hq"
+			flowcontainer = {
+				direction = horizontal
+				ignoreinvisible = yes
+				spacing = 4
+
+				te_pa_cell = {
+					minimumsize = { 212 -1 }
+					maximumsize = { 212 -1 }
+					tooltip = "te_pa_aw_hq_tt"
+					text = "te_pa_aw_hq"
+				}
+				te_pa_state_goto = {
+					datacontext = "[ScriptContainer.MakeScope.Var('te_pa_r_hq_state').GetState]"
+				}
 			}
-			te_pa_cell = {
+			flowcontainer = {
 				visible = "[And( ScriptContainer.HasVariable('te_pa_r_seat'), EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_seat_hq'), '(CFixedPoint)0' ) )]"
-				tooltip = "te_pa_aw_works_tt"
-				text = "te_pa_aw_works"
+				direction = horizontal
+				ignoreinvisible = yes
+				spacing = 4
+
+				te_pa_cell = {
+					minimumsize = { 212 -1 }
+					maximumsize = { 212 -1 }
+					tooltip = "te_pa_aw_works_tt"
+					text = "te_pa_aw_works"
+				}
+				te_pa_state_goto = {
+					datacontext = "[ScriptContainer.MakeScope.Var('te_pa_r_seat').GetState]"
+				}
 			}
 		}
 		te_pa_line = {
-			visible = "[Not( ScriptContainer.HasVariable('te_pa_r_hq_state') )]"
+			visible = "[And( Not( ScriptContainer.HasVariable('te_pa_r_hq_state') ), Not( ScriptContainer.HasVariable('te_pa_r_seat') ) )]"
 			tooltip = "te_pa_det_seat_tt"
-			text = "[SelectLocalization( ScriptContainer.HasVariable('te_pa_r_seat'), 'te_pa_det_seat', 'te_pa_det_seat_none' )]"
+			text = "te_pa_det_seat_none"
+		}
+		te_pa_linked_line = {
+			visible = "[And( Not( ScriptContainer.HasVariable('te_pa_r_hq_state') ), ScriptContainer.HasVariable('te_pa_r_seat') )]"
+			blockoverride "linked_text" {
+				tooltip = "te_pa_det_seat_tt"
+				text = "te_pa_det_seat"
+			}
+			blockoverride "linked_goto" {
+				te_pa_state_goto = {
+					datacontext = "[ScriptContainer.MakeScope.Var('te_pa_r_seat').GetState]"
+				}
+			}
 		}
 		### Its goal and the reason's keyword while it has one, each a game
 		### concept's link (te_pa_goal_link, te_pa_reason_keyword).
 		te_pa_line = {
 			tooltip = "te_pa_row_goal_kw_tt"
 			text = "[SelectLocalization( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_goal'), '(CFixedPoint)0' ), 'te_pa_aw_goal', 'te_pa_aw_goal_none' )]"
+		}
+		### The Watch line (the QoL pass's foreshadowing): what its next turn
+		### or quarter may change, an item a line, shown only while something
+		### is near a line (te_pa_page_watch_n). Every item is the row's copy
+		### of what the state knows (te_pa_watch_write), so nothing secret is
+		### foretold.
+		flowcontainer = {
+			visible = "[GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_page_watch_n'), '(CFixedPoint)0' )]"
+			direction = vertical
+			ignoreinvisible = yes
+			spacing = 2
+			margin_top = 2
+
+			te_pa_line = {
+				tooltip = "te_pa_watch_tt"
+				text = "te_pa_watch_head"
+			}
+			te_pa_line = {
+				visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_watch_goal'), '(CFixedPoint)0' )]"
+				tooltip = "te_pa_watch_goal_tt"
+				text = "[SelectLocalization( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_watch_goal_gap'), '(CFixedPoint)0' ), 'te_pa_watch_goal', 'te_pa_watch_goal_ahead' )]"
+			}
+			te_pa_line = {
+				visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_watch_cartel'), '(CFixedPoint)0' )]"
+				tooltip = "te_pa_watch_cartel_tt"
+				text = "te_pa_watch_cartel"
+			}
+			te_pa_line = {
+				visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_watch_relief'), '(CFixedPoint)0' )]"
+				tooltip = "te_pa_watch_relief_tt"
+				text = "[SelectLocalization( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_watch_relief'), '(CFixedPoint)2' ), 'te_pa_watch_relief_wait', 'te_pa_watch_relief_near' )]"
+			}
+			te_pa_line = {
+				visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_watch_cn'), '(CFixedPoint)0' )]"
+				tooltip = "te_pa_watch_cn_tt"
+				text = "te_pa_watch_cn"
+			}
 		}
 	}
 
@@ -3226,8 +3591,19 @@ types te_pa_widget_types
 			}
 		}
 		te_pa_line = {
+			visible = "[Not( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_enacting_law'), '(CFixedPoint)0' ) )]"
 			tooltip = "te_pa_det_enacting_tt"
-			text = "[SelectLocalization( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_enacting_law'), '(CFixedPoint)0' ), 'te_pa_det_enacting', 'te_pa_det_enacting_none' )]"
+			text = "te_pa_det_enacting_none"
+		}
+		te_pa_linked_line = {
+			visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_enacting_law'), '(CFixedPoint)0' )]"
+			blockoverride "linked_text" {
+				tooltip = "te_pa_det_enacting_tt"
+				text = "te_pa_det_enacting"
+			}
+			blockoverride "linked_goto" {
+				te_pa_law_goto = {}
+			}
 		}
 		te_pa_line = {
 			tooltip = "te_pa_det_griev_tt"
@@ -3242,10 +3618,17 @@ types te_pa_widget_types
 			tooltip = "te_pa_row_pledge_tt"
 			text = "te_pa_det_pledge"
 		}
-		te_pa_line = {
+		te_pa_linked_line = {
 			visible = "[ScriptContainer.HasVariable('te_pa_r_rp_state')]"
-			tooltip = "te_pa_row_rights_pledge_tt"
-			text = "te_pa_det_rights_pledge"
+			blockoverride "linked_text" {
+				tooltip = "te_pa_row_rights_pledge_tt"
+				text = "te_pa_det_rights_pledge"
+			}
+			blockoverride "linked_goto" {
+				te_pa_state_goto = {
+					datacontext = "[ScriptContainer.MakeScope.Var('te_pa_r_rp_state').GetState]"
+				}
+			}
 		}
 		te_pa_line = {
 			visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_retrench'), '(CFixedPoint)0' )]"
@@ -3577,10 +3960,10 @@ types te_pa_widget_types
 				block "card_strength_text" {}
 			}
 			widget = {
-				size = { 200 22 }
+				size = { 136 22 }
 
 				gold_progressbar_horizontal = {
-					size = { 200 8 }
+					size = { 136 8 }
 					parentanchor = vcenter
 					blockoverride "values" {
 						min = 0
@@ -3597,6 +3980,14 @@ types te_pa_widget_types
 				align = right|nobaseline
 				using = te_pa_fontsize_row
 				block "card_ceiling_text" {}
+			}
+			textbox = {
+				autoresize = yes
+				minimumsize = { 58 22 }
+				maximumsize = { 58 22 }
+				align = right|nobaseline
+				using = te_pa_fontsize_row
+				block "card_trend_text" {}
 			}
 		}
 		block "card_effects" {}
@@ -3630,7 +4021,7 @@ types te_pa_widget_types
 		blockoverride "card_ceiling_mark" {
 			te_pa_page_mark = {
 				visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_cartel_ceil'), '(CFixedPoint)0' )]"
-				size = { 200 22 }
+				size = { 136 22 }
 				value = "[FixedPointToFloat( ScriptContainer.GetVariableValue('te_pa_r_cartel_ceil') )]"
 				max = 100
 				blockoverride "mark_tooltip" {
@@ -3642,6 +4033,11 @@ types te_pa_widget_types
 			visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_cartel_ceil'), '(CFixedPoint)0' )]"
 			tooltip = "te_pa_aw_ceil_cartel_tt"
 			text = "te_pa_aw_ceil_cartel"
+		}
+		blockoverride "card_trend_text" {
+			visible = "[ScriptContainer.HasVariable('te_pa_r_cartel_dy')]"
+			tooltip = "te_pa_aw_dy_tt"
+			text = "[SelectLocalization( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_cartel_dy'), '(CFixedPoint)0' ), 'te_pa_aw_dy_flat', 'te_pa_aw_dy_cartel' )]"
 		}
 		blockoverride "card_effects" {
 			flowcontainer = {
@@ -3850,7 +4246,7 @@ types te_pa_widget_types
 		blockoverride "card_ceiling_mark" {
 			te_pa_page_mark = {
 				visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_reg_ceil'), '(CFixedPoint)0' )]"
-				size = { 200 22 }
+				size = { 136 22 }
 				value = "[FixedPointToFloat( ScriptContainer.GetVariableValue('te_pa_r_reg_ceil') )]"
 				max = 100
 				blockoverride "mark_tooltip" {
@@ -3862,6 +4258,11 @@ types te_pa_widget_types
 			visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_reg_ceil'), '(CFixedPoint)0' )]"
 			tooltip = "te_pa_aw_ceil_reg_tt"
 			text = "te_pa_aw_ceil_reg"
+		}
+		blockoverride "card_trend_text" {
+			visible = "[ScriptContainer.HasVariable('te_pa_r_reg_dy')]"
+			tooltip = "te_pa_aw_dy_tt"
+			text = "[SelectLocalization( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_reg_dy'), '(CFixedPoint)0' ), 'te_pa_aw_dy_flat', 'te_pa_aw_dy_reg' )]"
 		}
 		blockoverride "card_effects" {
 			flowcontainer = {
@@ -3944,7 +4345,7 @@ types te_pa_widget_types
 		blockoverride "card_ceiling_mark" {
 			te_pa_page_mark = {
 				visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_press_ceil'), '(CFixedPoint)0' )]"
-				size = { 200 22 }
+				size = { 136 22 }
 				value = "[FixedPointToFloat( ScriptContainer.GetVariableValue('te_pa_r_press_ceil') )]"
 				max = 100
 				blockoverride "mark_tooltip" {
@@ -3956,6 +4357,11 @@ types te_pa_widget_types
 			visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_press_ceil'), '(CFixedPoint)0' )]"
 			tooltip = "te_pa_aw_ceil_press_tt"
 			text = "te_pa_aw_ceil_press"
+		}
+		blockoverride "card_trend_text" {
+			visible = "[ScriptContainer.HasVariable('te_pa_r_press_dy')]"
+			tooltip = "te_pa_aw_dy_tt"
+			text = "[SelectLocalization( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_press_dy'), '(CFixedPoint)0' ), 'te_pa_aw_dy_flat', 'te_pa_aw_dy_press' )]"
 		}
 		blockoverride "card_effects" {
 			flowcontainer = {
@@ -4097,7 +4503,7 @@ types te_pa_widget_types
 		blockoverride "card_ceiling_mark" {
 			te_pa_page_mark = {
 				visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_town_ceil'), '(CFixedPoint)0' )]"
-				size = { 200 22 }
+				size = { 136 22 }
 				value = "[FixedPointToFloat( ScriptContainer.GetVariableValue('te_pa_r_town_ceil') )]"
 				max = 100
 				blockoverride "mark_tooltip" {
@@ -4109,6 +4515,11 @@ types te_pa_widget_types
 			visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_town_ceil'), '(CFixedPoint)0' )]"
 			tooltip = "te_pa_aw_ceil_town_tt"
 			text = "te_pa_aw_ceil_town"
+		}
+		blockoverride "card_trend_text" {
+			visible = "[ScriptContainer.HasVariable('te_pa_r_town_dy')]"
+			tooltip = "te_pa_aw_dy_tt"
+			text = "[SelectLocalization( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_town_dy'), '(CFixedPoint)0' ), 'te_pa_aw_dy_flat', 'te_pa_aw_dy_town' )]"
 		}
 		blockoverride "card_effects" {
 			flowcontainer = {
@@ -4231,9 +4642,25 @@ types te_pa_widget_types
 			}
 		}
 		blockoverride "card_lines" {
-			te_pa_card_line = {
-				tooltip = "te_pa_chip_town_tt"
-				text = "te_pa_det_town"
+			te_pa_linked_line = {
+				blockoverride "linked_width" {
+					minimumsize = { 440 -1 }
+					maximumsize = { 440 -1 }
+				}
+				blockoverride "linked_text" {
+					tooltip = "te_pa_chip_town_tt"
+					text = "te_pa_det_town"
+				}
+				blockoverride "linked_goto" {
+					widget = {
+						size = { 20 20 }
+						visible = "[ScriptContainer.HasVariable('te_pa_r_town_state')]"
+
+						te_pa_state_goto = {
+							datacontext = "[ScriptContainer.MakeScope.Var('te_pa_r_town_state').GetState]"
+						}
+					}
+				}
 			}
 		}
 		blockoverride "card_actions" {
@@ -4291,7 +4718,7 @@ types te_pa_widget_types
 		blockoverride "card_ceiling_mark" {
 			te_pa_page_mark = {
 				visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_lab_ceil'), '(CFixedPoint)0' )]"
-				size = { 200 22 }
+				size = { 136 22 }
 				value = "[FixedPointToFloat( ScriptContainer.GetVariableValue('te_pa_r_lab_ceil') )]"
 				max = 100
 				blockoverride "mark_tooltip" {
@@ -4303,6 +4730,11 @@ types te_pa_widget_types
 			visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_lab_ceil'), '(CFixedPoint)0' )]"
 			tooltip = "te_pa_aw_ceil_lab_tt"
 			text = "te_pa_aw_ceil_lab"
+		}
+		blockoverride "card_trend_text" {
+			visible = "[ScriptContainer.HasVariable('te_pa_r_lab_dy')]"
+			tooltip = "te_pa_aw_dy_tt"
+			text = "[SelectLocalization( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_lab_dy'), '(CFixedPoint)0' ), 'te_pa_aw_dy_flat', 'te_pa_aw_dy_lab' )]"
 		}
 		blockoverride "card_effects" {
 			flowcontainer = {
@@ -4372,9 +4804,25 @@ types te_pa_widget_types
 			}
 		}
 		blockoverride "card_lines" {
-			te_pa_card_line = {
-				tooltip = "te_pa_chip_lab_tt"
-				text = "te_pa_aw_where_lab"
+			te_pa_linked_line = {
+				blockoverride "linked_width" {
+					minimumsize = { 440 -1 }
+					maximumsize = { 440 -1 }
+				}
+				blockoverride "linked_text" {
+					tooltip = "te_pa_chip_lab_tt"
+					text = "te_pa_aw_where_lab"
+				}
+				blockoverride "linked_goto" {
+					widget = {
+						size = { 20 20 }
+						visible = "[ScriptContainer.HasVariable('te_pa_r_lab_state')]"
+
+						te_pa_state_goto = {
+							datacontext = "[ScriptContainer.MakeScope.Var('te_pa_r_lab_state').GetState]"
+						}
+					}
+				}
 			}
 		}
 	}
@@ -4401,7 +4849,7 @@ types te_pa_widget_types
 		blockoverride "card_ceiling_mark" {
 			te_pa_page_mark = {
 				visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_found_ceil'), '(CFixedPoint)0' )]"
-				size = { 200 22 }
+				size = { 136 22 }
 				value = "[FixedPointToFloat( ScriptContainer.GetVariableValue('te_pa_r_found_ceil') )]"
 				max = 100
 				blockoverride "mark_tooltip" {
@@ -4413,6 +4861,11 @@ types te_pa_widget_types
 			visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_found_ceil'), '(CFixedPoint)0' )]"
 			tooltip = "te_pa_aw_ceil_found_tt"
 			text = "te_pa_aw_ceil_found"
+		}
+		blockoverride "card_trend_text" {
+			visible = "[ScriptContainer.HasVariable('te_pa_r_found_dy')]"
+			tooltip = "te_pa_aw_dy_tt"
+			text = "[SelectLocalization( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_found_dy'), '(CFixedPoint)0' ), 'te_pa_aw_dy_flat', 'te_pa_aw_dy_found' )]"
 		}
 		blockoverride "card_effects" {
 			flowcontainer = {
@@ -4482,9 +4935,25 @@ types te_pa_widget_types
 			}
 		}
 		blockoverride "card_lines" {
-			te_pa_card_line = {
-				tooltip = "te_pa_chip_found_tt"
-				text = "te_pa_aw_where_found"
+			te_pa_linked_line = {
+				blockoverride "linked_width" {
+					minimumsize = { 440 -1 }
+					maximumsize = { 440 -1 }
+				}
+				blockoverride "linked_text" {
+					tooltip = "te_pa_chip_found_tt"
+					text = "te_pa_aw_where_found"
+				}
+				blockoverride "linked_goto" {
+					widget = {
+						size = { 20 20 }
+						visible = "[ScriptContainer.HasVariable('te_pa_r_found_state')]"
+
+						te_pa_state_goto = {
+							datacontext = "[ScriptContainer.MakeScope.Var('te_pa_r_found_state').GetState]"
+						}
+					}
+				}
 			}
 		}
 	}
@@ -4636,18 +5105,27 @@ types te_pa_widget_types
 		widget = {
 			size = { 464 22 }
 
-			textbox = {
+			flowcontainer = {
 				parentanchor = left|vcenter
-				autoresize = yes
-				max_width = 300
-				align = left|nobaseline
-				using = te_pa_fontsize_row
-				text = "te_pa_aw_cn_row_name"
+				direction = horizontal
+				ignoreinvisible = yes
+				spacing = 4
+
+				textbox = {
+					autoresize = yes
+					max_width = 300
+					align = left|nobaseline
+					using = te_pa_fontsize_row
+					text = "te_pa_aw_cn_row_name"
+				}
+				te_pa_state_goto = {
+					datacontext = "[ScriptContainer.MakeScope.Var('te_pa_ab_state').GetState]"
+				}
 			}
 			textbox = {
 				parentanchor = right|vcenter
 				autoresize = yes
-				max_width = 150
+				max_width = 126
 				align = right|nobaseline
 				using = te_pa_fontsize_row
 				tooltip = "te_pa_aw_cn_trouble_tt"
@@ -4668,10 +5146,10 @@ types te_pa_widget_types
 				text = "te_pa_aw_cn_row_str"
 			}
 			widget = {
-				size = { 200 22 }
+				size = { 136 22 }
 
 				gold_progressbar_horizontal = {
-					size = { 200 8 }
+					size = { 136 8 }
 					parentanchor = vcenter
 					blockoverride "values" {
 						min = 0
@@ -4681,7 +5159,7 @@ types te_pa_widget_types
 				}
 				te_pa_page_mark = {
 					visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_ab_ceil'), '(CFixedPoint)0' )]"
-					size = { 200 22 }
+					size = { 136 22 }
 					value = "[FixedPointToFloat( ScriptContainer.GetVariableValue('te_pa_ab_ceil') )]"
 					max = 100
 					blockoverride "mark_tooltip" {
@@ -4698,6 +5176,16 @@ types te_pa_widget_types
 				using = te_pa_fontsize_row
 				tooltip = "te_pa_aw_ceil_cn_tt"
 				text = "te_pa_aw_cn_row_ceil"
+			}
+			textbox = {
+				visible = "[And( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_ab_ceil'), '(CFixedPoint)0' ), ScriptContainer.HasVariable('te_pa_ab_dy') )]"
+				autoresize = yes
+				minimumsize = { 58 22 }
+				maximumsize = { 58 22 }
+				align = right|nobaseline
+				using = te_pa_fontsize_row
+				tooltip = "te_pa_aw_dy_cn_tt"
+				text = "[SelectLocalization( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_ab_dy'), '(CFixedPoint)0' ), 'te_pa_aw_dy_flat', 'te_pa_aw_dy_cn' )]"
 			}
 		}
 		flowcontainer = {
@@ -5333,9 +5821,14 @@ types te_pa_widget_types
 				ignoreinvisible = yes
 				spacing = 2
 
-				te_pa_line = {
-					tooltip = "te_pa_pol_law_tt"
-					text = "te_pa_pol_law"
+				te_pa_linked_line = {
+					blockoverride "linked_text" {
+						tooltip = "te_pa_pol_law_tt"
+						text = "te_pa_pol_law"
+					}
+					blockoverride "linked_goto" {
+						te_pa_law_goto = {}
+					}
 				}
 				### For and against, a column each (236 + 8 + 236 = 480), each
 				### side's sum over its three largest firms.
@@ -5352,17 +5845,92 @@ types te_pa_widget_types
 							tooltip = "te_pa_pol_for_tt"
 							text = "te_pa_pol_for"
 						}
-						te_pa_cell = {
+						flowcontainer = {
 							visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_pol_amt_for_1'), '(CFixedPoint)0' )]"
-							text = "te_pa_pol_for_1"
+							direction = horizontal
+							ignoreinvisible = yes
+							spacing = 4
+
+							te_pa_cell = {
+								minimumsize = { 212 -1 }
+								maximumsize = { 212 -1 }
+								text = "te_pa_pol_for_1"
+							}
+							widget = {
+								size = { 20 20 }
+								visible = "[Country.MakeScope.Var('te_pa_side_top_for_1').IsSet]"
+
+								te_pa_firm_link = {
+									datacontext = "[Country.MakeScope.Var('te_pa_side_top_for_1').GetCompany]"
+blockoverride "link_own" {
+										visible = "[Country.IsLocalPlayer]"
+									}
+									blockoverride "link_foreign" {
+										visible = "[Not( Country.IsLocalPlayer )]"
+									}
+									blockoverride "view_click" {
+										onclick = "[GetScriptedGui('te_pa_view_firm_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_view_src', Country.MakeScope ).AddScope( 'te_pa_view_slot', MakeScopeValue( '(CFixedPoint)1' ) ).End )]"
+									}
+								}
+							}
 						}
-						te_pa_cell = {
+						flowcontainer = {
 							visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_pol_amt_for_2'), '(CFixedPoint)0' )]"
-							text = "te_pa_pol_for_2"
+							direction = horizontal
+							ignoreinvisible = yes
+							spacing = 4
+
+							te_pa_cell = {
+								minimumsize = { 212 -1 }
+								maximumsize = { 212 -1 }
+								text = "te_pa_pol_for_2"
+							}
+							widget = {
+								size = { 20 20 }
+								visible = "[Country.MakeScope.Var('te_pa_side_top_for_2').IsSet]"
+
+								te_pa_firm_link = {
+									datacontext = "[Country.MakeScope.Var('te_pa_side_top_for_2').GetCompany]"
+blockoverride "link_own" {
+										visible = "[Country.IsLocalPlayer]"
+									}
+									blockoverride "link_foreign" {
+										visible = "[Not( Country.IsLocalPlayer )]"
+									}
+									blockoverride "view_click" {
+										onclick = "[GetScriptedGui('te_pa_view_firm_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_view_src', Country.MakeScope ).AddScope( 'te_pa_view_slot', MakeScopeValue( '(CFixedPoint)2' ) ).End )]"
+									}
+								}
+							}
 						}
-						te_pa_cell = {
+						flowcontainer = {
 							visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_pol_amt_for_3'), '(CFixedPoint)0' )]"
-							text = "te_pa_pol_for_3"
+							direction = horizontal
+							ignoreinvisible = yes
+							spacing = 4
+
+							te_pa_cell = {
+								minimumsize = { 212 -1 }
+								maximumsize = { 212 -1 }
+								text = "te_pa_pol_for_3"
+							}
+							widget = {
+								size = { 20 20 }
+								visible = "[Country.MakeScope.Var('te_pa_side_top_for_3').IsSet]"
+
+								te_pa_firm_link = {
+									datacontext = "[Country.MakeScope.Var('te_pa_side_top_for_3').GetCompany]"
+blockoverride "link_own" {
+										visible = "[Country.IsLocalPlayer]"
+									}
+									blockoverride "link_foreign" {
+										visible = "[Not( Country.IsLocalPlayer )]"
+									}
+									blockoverride "view_click" {
+										onclick = "[GetScriptedGui('te_pa_view_firm_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_view_src', Country.MakeScope ).AddScope( 'te_pa_view_slot', MakeScopeValue( '(CFixedPoint)3' ) ).End )]"
+									}
+								}
+							}
 						}
 					}
 					flowcontainer = {
@@ -5374,17 +5942,92 @@ types te_pa_widget_types
 							tooltip = "te_pa_pol_against_tt"
 							text = "te_pa_pol_against"
 						}
-						te_pa_cell = {
+						flowcontainer = {
 							visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_pol_amt_against_1'), '(CFixedPoint)0' )]"
-							text = "te_pa_pol_against_1"
+							direction = horizontal
+							ignoreinvisible = yes
+							spacing = 4
+
+							te_pa_cell = {
+								minimumsize = { 212 -1 }
+								maximumsize = { 212 -1 }
+								text = "te_pa_pol_against_1"
+							}
+							widget = {
+								size = { 20 20 }
+								visible = "[Country.MakeScope.Var('te_pa_side_top_against_1').IsSet]"
+
+								te_pa_firm_link = {
+									datacontext = "[Country.MakeScope.Var('te_pa_side_top_against_1').GetCompany]"
+blockoverride "link_own" {
+										visible = "[Country.IsLocalPlayer]"
+									}
+									blockoverride "link_foreign" {
+										visible = "[Not( Country.IsLocalPlayer )]"
+									}
+									blockoverride "view_click" {
+										onclick = "[GetScriptedGui('te_pa_view_firm_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_view_src', Country.MakeScope ).AddScope( 'te_pa_view_slot', MakeScopeValue( '(CFixedPoint)4' ) ).End )]"
+									}
+								}
+							}
 						}
-						te_pa_cell = {
+						flowcontainer = {
 							visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_pol_amt_against_2'), '(CFixedPoint)0' )]"
-							text = "te_pa_pol_against_2"
+							direction = horizontal
+							ignoreinvisible = yes
+							spacing = 4
+
+							te_pa_cell = {
+								minimumsize = { 212 -1 }
+								maximumsize = { 212 -1 }
+								text = "te_pa_pol_against_2"
+							}
+							widget = {
+								size = { 20 20 }
+								visible = "[Country.MakeScope.Var('te_pa_side_top_against_2').IsSet]"
+
+								te_pa_firm_link = {
+									datacontext = "[Country.MakeScope.Var('te_pa_side_top_against_2').GetCompany]"
+blockoverride "link_own" {
+										visible = "[Country.IsLocalPlayer]"
+									}
+									blockoverride "link_foreign" {
+										visible = "[Not( Country.IsLocalPlayer )]"
+									}
+									blockoverride "view_click" {
+										onclick = "[GetScriptedGui('te_pa_view_firm_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_view_src', Country.MakeScope ).AddScope( 'te_pa_view_slot', MakeScopeValue( '(CFixedPoint)5' ) ).End )]"
+									}
+								}
+							}
 						}
-						te_pa_cell = {
+						flowcontainer = {
 							visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_pol_amt_against_3'), '(CFixedPoint)0' )]"
-							text = "te_pa_pol_against_3"
+							direction = horizontal
+							ignoreinvisible = yes
+							spacing = 4
+
+							te_pa_cell = {
+								minimumsize = { 212 -1 }
+								maximumsize = { 212 -1 }
+								text = "te_pa_pol_against_3"
+							}
+							widget = {
+								size = { 20 20 }
+								visible = "[Country.MakeScope.Var('te_pa_side_top_against_3').IsSet]"
+
+								te_pa_firm_link = {
+									datacontext = "[Country.MakeScope.Var('te_pa_side_top_against_3').GetCompany]"
+blockoverride "link_own" {
+										visible = "[Country.IsLocalPlayer]"
+									}
+									blockoverride "link_foreign" {
+										visible = "[Not( Country.IsLocalPlayer )]"
+									}
+									blockoverride "view_click" {
+										onclick = "[GetScriptedGui('te_pa_view_firm_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_view_src', Country.MakeScope ).AddScope( 'te_pa_view_slot', MakeScopeValue( '(CFixedPoint)6' ) ).End )]"
+									}
+								}
+							}
 						}
 					}
 				}
@@ -5408,15 +6051,57 @@ types te_pa_widget_types
 						text = "te_pa_pol_pt_sub"
 					}
 				}
-				te_pa_line = {
+				te_pa_linked_line = {
 					visible = "[Not( GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_pol_pt_relief'), '(CFixedPoint)0' ) )]"
-					tooltip = "te_pa_pol_pt_tt"
-					text = "te_pa_pol_pt"
+					blockoverride "linked_text" {
+						tooltip = "te_pa_pol_pt_tt"
+						text = "te_pa_pol_pt"
+					}
+					blockoverride "linked_goto" {
+						widget = {
+							size = { 20 20 }
+							visible = "[Country.MakeScope.Var('te_pa_pt_firm').IsSet]"
+
+							te_pa_firm_link = {
+								datacontext = "[Country.MakeScope.Var('te_pa_pt_firm').GetCompany]"
+blockoverride "link_own" {
+									visible = "[Country.IsLocalPlayer]"
+								}
+								blockoverride "link_foreign" {
+									visible = "[Not( Country.IsLocalPlayer )]"
+								}
+								blockoverride "view_click" {
+									onclick = "[GetScriptedGui('te_pa_view_firm_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_view_src', Country.MakeScope ).AddScope( 'te_pa_view_slot', MakeScopeValue( '(CFixedPoint)13' ) ).End )]"
+								}
+							}
+						}
+					}
 				}
-				te_pa_line = {
+				te_pa_linked_line = {
 					visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_pol_pt_relief'), '(CFixedPoint)0' )]"
-					tooltip = "te_pa_pol_pt_relief_tt"
-					text = "te_pa_pol_pt"
+					blockoverride "linked_text" {
+						tooltip = "te_pa_pol_pt_relief_tt"
+						text = "te_pa_pol_pt"
+					}
+					blockoverride "linked_goto" {
+						widget = {
+							size = { 20 20 }
+							visible = "[Country.MakeScope.Var('te_pa_pt_firm').IsSet]"
+
+							te_pa_firm_link = {
+								datacontext = "[Country.MakeScope.Var('te_pa_pt_firm').GetCompany]"
+blockoverride "link_own" {
+									visible = "[Country.IsLocalPlayer]"
+								}
+								blockoverride "link_foreign" {
+									visible = "[Not( Country.IsLocalPlayer )]"
+								}
+								blockoverride "view_click" {
+									onclick = "[GetScriptedGui('te_pa_view_firm_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_view_src', Country.MakeScope ).AddScope( 'te_pa_view_slot', MakeScopeValue( '(CFixedPoint)13' ) ).End )]"
+								}
+							}
+						}
+					}
 				}
 				te_pa_line = {
 					visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_pol_pt_months_value'), '(CFixedPoint)0' )]"
@@ -5435,17 +6120,92 @@ types te_pa_widget_types
 						te_pa_cell = {
 							text = "te_pa_pol_pt_for"
 						}
-						te_pa_cell = {
+						flowcontainer = {
 							visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_pol_pt_amt_for_1'), '(CFixedPoint)0' )]"
-							text = "te_pa_pol_pt_for_1"
+							direction = horizontal
+							ignoreinvisible = yes
+							spacing = 4
+
+							te_pa_cell = {
+								minimumsize = { 212 -1 }
+								maximumsize = { 212 -1 }
+								text = "te_pa_pol_pt_for_1"
+							}
+							widget = {
+								size = { 20 20 }
+								visible = "[Country.MakeScope.Var('te_pa_pt_top_for_1').IsSet]"
+
+								te_pa_firm_link = {
+									datacontext = "[Country.MakeScope.Var('te_pa_pt_top_for_1').GetCompany]"
+blockoverride "link_own" {
+										visible = "[Country.IsLocalPlayer]"
+									}
+									blockoverride "link_foreign" {
+										visible = "[Not( Country.IsLocalPlayer )]"
+									}
+									blockoverride "view_click" {
+										onclick = "[GetScriptedGui('te_pa_view_firm_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_view_src', Country.MakeScope ).AddScope( 'te_pa_view_slot', MakeScopeValue( '(CFixedPoint)7' ) ).End )]"
+									}
+								}
+							}
 						}
-						te_pa_cell = {
+						flowcontainer = {
 							visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_pol_pt_amt_for_2'), '(CFixedPoint)0' )]"
-							text = "te_pa_pol_pt_for_2"
+							direction = horizontal
+							ignoreinvisible = yes
+							spacing = 4
+
+							te_pa_cell = {
+								minimumsize = { 212 -1 }
+								maximumsize = { 212 -1 }
+								text = "te_pa_pol_pt_for_2"
+							}
+							widget = {
+								size = { 20 20 }
+								visible = "[Country.MakeScope.Var('te_pa_pt_top_for_2').IsSet]"
+
+								te_pa_firm_link = {
+									datacontext = "[Country.MakeScope.Var('te_pa_pt_top_for_2').GetCompany]"
+blockoverride "link_own" {
+										visible = "[Country.IsLocalPlayer]"
+									}
+									blockoverride "link_foreign" {
+										visible = "[Not( Country.IsLocalPlayer )]"
+									}
+									blockoverride "view_click" {
+										onclick = "[GetScriptedGui('te_pa_view_firm_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_view_src', Country.MakeScope ).AddScope( 'te_pa_view_slot', MakeScopeValue( '(CFixedPoint)8' ) ).End )]"
+									}
+								}
+							}
 						}
-						te_pa_cell = {
+						flowcontainer = {
 							visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_pol_pt_amt_for_3'), '(CFixedPoint)0' )]"
-							text = "te_pa_pol_pt_for_3"
+							direction = horizontal
+							ignoreinvisible = yes
+							spacing = 4
+
+							te_pa_cell = {
+								minimumsize = { 212 -1 }
+								maximumsize = { 212 -1 }
+								text = "te_pa_pol_pt_for_3"
+							}
+							widget = {
+								size = { 20 20 }
+								visible = "[Country.MakeScope.Var('te_pa_pt_top_for_3').IsSet]"
+
+								te_pa_firm_link = {
+									datacontext = "[Country.MakeScope.Var('te_pa_pt_top_for_3').GetCompany]"
+blockoverride "link_own" {
+										visible = "[Country.IsLocalPlayer]"
+									}
+									blockoverride "link_foreign" {
+										visible = "[Not( Country.IsLocalPlayer )]"
+									}
+									blockoverride "view_click" {
+										onclick = "[GetScriptedGui('te_pa_view_firm_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_view_src', Country.MakeScope ).AddScope( 'te_pa_view_slot', MakeScopeValue( '(CFixedPoint)9' ) ).End )]"
+									}
+								}
+							}
 						}
 					}
 					flowcontainer = {
@@ -5456,17 +6216,92 @@ types te_pa_widget_types
 						te_pa_cell = {
 							text = "te_pa_pol_pt_against"
 						}
-						te_pa_cell = {
+						flowcontainer = {
 							visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_pol_pt_amt_against_1'), '(CFixedPoint)0' )]"
-							text = "te_pa_pol_pt_against_1"
+							direction = horizontal
+							ignoreinvisible = yes
+							spacing = 4
+
+							te_pa_cell = {
+								minimumsize = { 212 -1 }
+								maximumsize = { 212 -1 }
+								text = "te_pa_pol_pt_against_1"
+							}
+							widget = {
+								size = { 20 20 }
+								visible = "[Country.MakeScope.Var('te_pa_pt_top_against_1').IsSet]"
+
+								te_pa_firm_link = {
+									datacontext = "[Country.MakeScope.Var('te_pa_pt_top_against_1').GetCompany]"
+blockoverride "link_own" {
+										visible = "[Country.IsLocalPlayer]"
+									}
+									blockoverride "link_foreign" {
+										visible = "[Not( Country.IsLocalPlayer )]"
+									}
+									blockoverride "view_click" {
+										onclick = "[GetScriptedGui('te_pa_view_firm_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_view_src', Country.MakeScope ).AddScope( 'te_pa_view_slot', MakeScopeValue( '(CFixedPoint)10' ) ).End )]"
+									}
+								}
+							}
 						}
-						te_pa_cell = {
+						flowcontainer = {
 							visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_pol_pt_amt_against_2'), '(CFixedPoint)0' )]"
-							text = "te_pa_pol_pt_against_2"
+							direction = horizontal
+							ignoreinvisible = yes
+							spacing = 4
+
+							te_pa_cell = {
+								minimumsize = { 212 -1 }
+								maximumsize = { 212 -1 }
+								text = "te_pa_pol_pt_against_2"
+							}
+							widget = {
+								size = { 20 20 }
+								visible = "[Country.MakeScope.Var('te_pa_pt_top_against_2').IsSet]"
+
+								te_pa_firm_link = {
+									datacontext = "[Country.MakeScope.Var('te_pa_pt_top_against_2').GetCompany]"
+blockoverride "link_own" {
+										visible = "[Country.IsLocalPlayer]"
+									}
+									blockoverride "link_foreign" {
+										visible = "[Not( Country.IsLocalPlayer )]"
+									}
+									blockoverride "view_click" {
+										onclick = "[GetScriptedGui('te_pa_view_firm_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_view_src', Country.MakeScope ).AddScope( 'te_pa_view_slot', MakeScopeValue( '(CFixedPoint)11' ) ).End )]"
+									}
+								}
+							}
 						}
-						te_pa_cell = {
+						flowcontainer = {
 							visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_pol_pt_amt_against_3'), '(CFixedPoint)0' )]"
-							text = "te_pa_pol_pt_against_3"
+							direction = horizontal
+							ignoreinvisible = yes
+							spacing = 4
+
+							te_pa_cell = {
+								minimumsize = { 212 -1 }
+								maximumsize = { 212 -1 }
+								text = "te_pa_pol_pt_against_3"
+							}
+							widget = {
+								size = { 20 20 }
+								visible = "[Country.MakeScope.Var('te_pa_pt_top_against_3').IsSet]"
+
+								te_pa_firm_link = {
+									datacontext = "[Country.MakeScope.Var('te_pa_pt_top_against_3').GetCompany]"
+blockoverride "link_own" {
+										visible = "[Country.IsLocalPlayer]"
+									}
+									blockoverride "link_foreign" {
+										visible = "[Not( Country.IsLocalPlayer )]"
+									}
+									blockoverride "view_click" {
+										onclick = "[GetScriptedGui('te_pa_view_firm_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_view_src', Country.MakeScope ).AddScope( 'te_pa_view_slot', MakeScopeValue( '(CFixedPoint)12' ) ).End )]"
+									}
+								}
+							}
 						}
 					}
 				}
@@ -5603,6 +6438,30 @@ types te_pa_widget_types
 							tooltip = "te_pa_ab_line2_tt"
 							text = "te_pa_ab_here_line2"
 						}
+						te_pa_links_row = {
+							blockoverride "links" {
+								te_pa_state_goto = {
+									datacontext = "[ScriptContainer.MakeScope.Var('te_pa_ab_state').GetState]"
+								}
+								widget = {
+									size = { 20 20 }
+									visible = "[ScriptContainer.HasVariable('te_pa_ab_firm')]"
+
+									te_pa_firm_link = {
+										datacontext = "[ScriptContainer.MakeScope.Var('te_pa_ab_firm').GetCompany]"
+blockoverride "link_own" {
+											visible = "[ScriptContainer.MakeScope.Var('te_pa_ab_home').GetCountry.IsLocalPlayer]"
+										}
+										blockoverride "link_foreign" {
+											visible = "[Not( ScriptContainer.MakeScope.Var('te_pa_ab_home').GetCountry.IsLocalPlayer )]"
+										}
+										blockoverride "view_click" {
+											onclick = "[GetScriptedGui('te_pa_view_firm_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_view_src', ScriptContainer.MakeScope ).AddScope( 'te_pa_view_slot', MakeScopeValue( '(CFixedPoint)20' ) ).End )]"
+										}
+									}
+								}
+							}
+						}
 						widget = {
 							using = te_own_country_only
 							size = { 480 26 }
@@ -5651,6 +6510,30 @@ types te_pa_widget_types
 						te_pa_line = {
 							tooltip = "te_pa_ab_line2_tt"
 							text = "te_pa_ab_out_line2"
+						}
+						te_pa_links_row = {
+							blockoverride "links" {
+								te_pa_state_goto = {
+									datacontext = "[ScriptContainer.MakeScope.Var('te_pa_ab_state').GetState]"
+								}
+								widget = {
+									size = { 20 20 }
+									visible = "[ScriptContainer.HasVariable('te_pa_ab_firm')]"
+
+									te_pa_firm_link = {
+										datacontext = "[ScriptContainer.MakeScope.Var('te_pa_ab_firm').GetCompany]"
+blockoverride "link_own" {
+											visible = "[Country.IsLocalPlayer]"
+										}
+										blockoverride "link_foreign" {
+											visible = "[Not( Country.IsLocalPlayer )]"
+										}
+										blockoverride "view_click" {
+											onclick = "[GetScriptedGui('te_pa_view_firm_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_view_src', ScriptContainer.MakeScope ).AddScope( 'te_pa_view_slot', MakeScopeValue( '(CFixedPoint)20' ) ).End )]"
+										}
+									}
+								}
+							}
 						}
 					}
 				}
@@ -5878,6 +6761,7 @@ types te_pa_widget_types
 			block "te_pa_tab_layout" {
 				te_pa_overview_panel = {}
 				te_pa_petition_panel = {}
+				te_pa_orders_panel = {}
 				te_pa_roster_panel = {}
 				te_pa_politics_panel = {}
 				te_pa_abroad_panel = {}
@@ -5900,6 +6784,7 @@ types te_pa_widget_types
 		blockoverride "column_1" {
 			te_pa_overview_panel = {}
 			te_pa_petition_panel = {}
+			te_pa_orders_panel = {}
 		}
 
 		blockoverride "column_2" {

@@ -729,7 +729,9 @@ The overview counts your firms, how many are prospering and failing, the firm
 with the most Market Power and its Market Power, and the goal most of your
 firms pursue. While one of your firms has a petition under way, the petition
 box sits under the overview (see [Petitions and the state's
-actions](#petitions-and-the-states-actions)). Under it, Firms lists one line per
+actions](#petitions-and-the-states-actions)). Under it, Standing Orders holds
+the two policies that act on your firms each month without a click (also under
+that heading). Then Firms lists one line per
 firm: its company's icon (hover for the company, click to open it), its name,
 its goal over the keyword for its reason, Funds, Connections and Standing as
 short bars, an icon for each holding you know of, a mark while it has a petition
@@ -753,21 +755,34 @@ its resting level term by term and the level it drifts to), its Market Power
 with its parts, its Boldness term by term, its eight goals with their pressure,
 weight and score, the law being enacted and its stance on it, its Grievance,
 its holdings, your actions against it, the buildings it owns and its recent
-lines in the ledger. Its seat, where its laboratory and company town go, is
+lines in the ledger. A Watch line under its goal warns of what its next turn
+may bring: another goal close enough to take its goal's place, its cartel near
+the Market Power it ends below, a petition for relief coming, or a concession
+nearing Trouble 60, where the firm may petition you for protection. It names
+nothing the government doesn't know of. Its seat, where its laboratory and company town go, is
 the state with most of its buildings, which need not be where its headquarters
 stands; the page names one state when the two are the same. Each
-holding is a card with its strength against its ceiling, the next point's price,
-its upkeep and what it does in figures, green where it helps your country and red
-where it harms it. The cards come most pressing first: a
+holding is a card with its strength against its ceiling, where the strength is
+heading (its change over a year at its last quarter's pace, such as "+3/yr",
+"-5/yr" while it wears down above its ceiling, or "Steady"), the next point's
+price, its upkeep and what it does in figures, green where it helps your country
+and red where it harms it. The cards come most pressing first: a
 holding in court, under a levy or facing expulsion, then a concession whose
 Trouble is 50 or more, then a holding left unpaid or above its ceiling, then the
-rest by strength. Three show at a time, and Show All lists the rest. The window
-opens on your own firms only.
+rest by strength. Three show at a time, and Show All lists the rest.
+
+An arrow beside a state's name, on the page, the cards and the Abroad section,
+opens that state and moves the map to it; one beside the law being enacted
+opens the Politics panel. An arrow beside a firm's name in the Politics
+section, the Abroad section or a state's card opens its page: your own firm's
+with its buttons, another country's read-only, as its government sees it and
+with none of the buttons.
 
 At the foot of a state's Overview, a Private Actors card lists what the firms
 hold in that state: your firms' headquarters and works there, a line for each
 holding with its strength and its effect on the state in figures, a foreign
-firm's concession with its Trouble, and for your own firm an arrow to its page.
+firm's concession with its Trouble, and an arrow to the firm's page, read-only
+for another country's firm.
 A secret holding is not listed. The lines are brought up to date each quarter.
 
 The Ledger, collapsed until you open it, lists the last 20 things your firms
@@ -778,8 +793,9 @@ raised as the firm pays again) and its press, its research,
 laboratory and thefts, its workers' welfare, strikes broken and company towns,
 its concessions abroad and their rivals, bribes and expulsions, petitions and
 how they were answered, and your actions against a firm. A secret move's line reads "Author
-unknown: a firm …" until it is exposed. National Info shows another country's tab, all of it but the petition
-box's buttons and the arrows to the window. The "?" in the header opens How Private Actors Work.
+unknown: a firm …" until it is exposed. A line your Standing Orders caused ends
+"by standing order". National Info shows another country's tab, all of it but the
+petition box's and Standing Orders' buttons. The "?" in the header opens How Private Actors Work.
 
 <!-- screenshot: the Private Actors window on one firm's page, its holdings' cards in view -->
 
@@ -937,6 +953,20 @@ an Inquiry or an audit costs half. A firm with Standing under 30 is unpopular
 enough that moving against it costs no approval and wins loyalists in its seat.
 So it pays to act while a firm's Standing is low, or after an exposure has cut
 it.
+
+Standing Orders, on the tab, carry two of these out every month so you don't
+have to. Each costs what its button costs, each line it adds to the ledger says
+it came by standing order, and the verdicts and exposures come as usual.
+
+| Order | Settings | What it does |
+|---|---|---|
+| Bring Suits | Off, At 60%, At 75% | Sues every firm that isn't Favored and holds a cartel you know of that your law forbids, once your chance in court reaches the setting. It skips a firm National Champion Exemption covers, one already in court and one still immune after winning. The suit starts at No Pressure; press the court yourself |
+| Oversight | Off, On | Keeps an inquiry open on every Restrained firm, and audits the regulator over each with a cartel you know of whenever an audit can be made. Inquiry on those firms is closed meanwhile, since the order keeps one open |
+
+Bring Suits at 75% sues only the cases you will very likely win; at 60% it
+also sues the closer ones, and loses more of them. Oversight suits a country
+that restrains many firms: each stays under inquiry, at an Inquiry's cost once a
+year.
 
 While a suit runs, the cartel's card shows your chance in court and three
 buttons: No Pressure, Pressure and Heavy Pressure. Pressure costs 100 authority

@@ -295,3 +295,49 @@ te_pa_reg_ceil_shown_value = { value = 0 if = { limit = { var:te_pa_reg_known ?=
 te_pa_reg_price_shown_value = { value = 0 if = { limit = { var:te_pa_reg_known ?= 1 has_variable = te_pa_reg_price } value = var:te_pa_reg_price } }
 te_pa_reg_upk_shown_value = { value = 0 if = { limit = { var:te_pa_reg_known ?= 1 has_variable = te_pa_reg_upk } value = var:te_pa_reg_upk } }
 te_pa_reg_st_shown_value = { value = 0 if = { limit = { var:te_pa_reg_known ?= 1 has_variable = te_pa_reg_st } value = var:te_pa_reg_st } }
+
+# ---------------------------------------------------------------------------
+# The trend (the QoL pass's holding deltas): where a holding is heading, a year at this quarter's pace
+# ---------------------------------------------------------------------------
+
+# Any scope (a firm, or a concession's state with its slot staged): the strength at the quarter's start, staged as
+# te_pa_st_q0 by te_pa_strength_trend and te_pa_cn_trend.
+te_pa_v_st_q0 = { value = 0 if = { limit = { has_variable = te_pa_st_q0 } value = var:te_pa_st_q0 } }
+
+# Any scope, te_pa_st_s (the strength now), te_pa_st_q0 and te_pa_st_ceil staged. The change a year at this quarter's
+# pace, whole points: the quarter's change (its upkeep paid or not, the wear above its ceiling, the points it bought,
+# and for a concession its rival's take and Trouble's wear) times four, held to what that pace can reach in a year:
+# below its ceiling it climbs no higher than the ceiling and falls no lower than 0; above it, the wear stops at the
+# ceiling (a quarter that ends above the ceiling started there, so its change is the wear, never a rise). A holding
+# that bought its way to the ceiling this quarter reads 0: it stays there. With no ceiling read
+# (0: a save's holding before its first quarter on this build) only the floor holds it.
+te_pa_st_dy_value = {
+	value = te_pa_v_st_s
+	subtract = te_pa_v_st_q0
+	multiply = te_pa_quarters_a_year
+	if = {
+		limit = {
+			te_pa_v_st_ceil > 0
+			te_pa_v_st_s > te_pa_v_st_ceil
+		}
+		min = te_pa_st_dy_to_ceil
+	}
+	else_if = {
+		limit = { te_pa_v_st_ceil > 0 }
+		max = te_pa_st_dy_to_ceil
+		min = te_pa_st_dy_to_zero
+	}
+	else = {
+		min = te_pa_st_dy_to_zero
+	}
+	round = yes
+}
+# The distance to the ceiling (negative above it) and to 0, for te_pa_st_dy_value's bounds.
+te_pa_st_dy_to_ceil = {
+	value = te_pa_v_st_ceil
+	subtract = te_pa_v_st_s
+}
+te_pa_st_dy_to_zero = {
+	value = te_pa_v_st_s
+	multiply = -1
+}

@@ -396,6 +396,62 @@ te_pa_power_value = {
 # reason's figure te_pa_r_reason_val for reason 51, a ledger line's te_pa_l_size for verb 11), and the threshold
 # notice's line (any scope).
 te_pa_row_power_points = { value = 0 if = { limit = { has_variable = te_pa_r_power } value = var:te_pa_r_power } multiply = 100 }
+
+# ---------------------------------------------------------------------------
+# The Watch line (the QoL pass's foreshadowing; te_pa_watch_write, te_pa_core_effects.txt). Company scope.
+# ---------------------------------------------------------------------------
+
+# Goal G's score at its next turn before that turn's chance: its pressure times its weight (te_pa_score_one), 0 with no
+# pressure.
+te_pa_watch_base_inputs = { value = 0 if = { limit = { has_variable = te_pa_p_inputs has_variable = te_pa_w_inputs } value = var:te_pa_p_inputs multiply = var:te_pa_w_inputs } }
+te_pa_watch_base_market = { value = 0 if = { limit = { has_variable = te_pa_p_market has_variable = te_pa_w_market } value = var:te_pa_p_market multiply = var:te_pa_w_market } }
+te_pa_watch_base_abroad = { value = 0 if = { limit = { has_variable = te_pa_p_abroad has_variable = te_pa_w_abroad } value = var:te_pa_p_abroad multiply = var:te_pa_w_abroad } }
+te_pa_watch_base_law = { value = 0 if = { limit = { has_variable = te_pa_p_law has_variable = te_pa_w_law } value = var:te_pa_p_law multiply = var:te_pa_w_law } }
+te_pa_watch_base_dominance = { value = 0 if = { limit = { has_variable = te_pa_p_dominance has_variable = te_pa_w_dominance } value = var:te_pa_p_dominance multiply = var:te_pa_w_dominance } }
+te_pa_watch_base_labor = { value = 0 if = { limit = { has_variable = te_pa_p_labor has_variable = te_pa_w_labor } value = var:te_pa_p_labor multiply = var:te_pa_w_labor } }
+te_pa_watch_base_tech = { value = 0 if = { limit = { has_variable = te_pa_p_tech has_variable = te_pa_w_tech } value = var:te_pa_p_tech multiply = var:te_pa_w_tech } }
+te_pa_watch_base_survival = { value = 0 if = { limit = { has_variable = te_pa_p_survival has_variable = te_pa_w_survival } value = var:te_pa_p_survival multiply = var:te_pa_w_survival } }
+
+# The held goal's (te_pa_watch_held_base), and with the bonus it keeps for being held while it has a pressure
+# (te_pa_goal_held_bonus: te_pa_watch_held_score).
+te_pa_watch_held_base = {
+	value = 0
+	if = { limit = { var:te_pa_goal ?= 1 } value = te_pa_watch_base_inputs }
+	else_if = { limit = { var:te_pa_goal ?= 2 } value = te_pa_watch_base_market }
+	else_if = { limit = { var:te_pa_goal ?= 3 } value = te_pa_watch_base_abroad }
+	else_if = { limit = { var:te_pa_goal ?= 4 } value = te_pa_watch_base_law }
+	else_if = { limit = { var:te_pa_goal ?= 5 } value = te_pa_watch_base_dominance }
+	else_if = { limit = { var:te_pa_goal ?= 6 } value = te_pa_watch_base_labor }
+	else_if = { limit = { var:te_pa_goal ?= 7 } value = te_pa_watch_base_tech }
+	else_if = { limit = { var:te_pa_goal ?= 8 } value = te_pa_watch_base_survival }
+}
+te_pa_watch_held_score = {
+	value = te_pa_watch_held_base
+	if = {
+		limit = { te_pa_watch_held_base > 0 }
+		add = te_pa_goal_held_bonus
+	}
+}
+# How far the best other goal (staged as te_pa_watch_goal_s) trails the held one at its next turn, before the chance.
+te_pa_watch_goal_margin_value = {
+	value = te_pa_watch_held_score
+	if = {
+		limit = { has_variable = te_pa_watch_goal_s }
+		subtract = var:te_pa_watch_goal_s
+	}
+}
+# A margin within what next turn's chance alone can swing (each goal's roll is te_pa_goal_chance either way) is
+# watched: the goal may change at that turn.
+te_pa_watch_goal_line = { value = te_pa_goal_chance multiply = 2 }
+# The floor of Market Power its cartel ends below (te_pa_cartel_end_value), in points.
+te_pa_watch_cartel_floor_value = { value = te_pa_cartel_end_value multiply = 100 }
+# Container scope, a row: the line its firm's cartel formed at (te_pa_cartel_threshold_value), in points, for the
+# Watch line's hover (as the page's te_pa_page_case_* read the row's firm).
+te_pa_watch_cartel_line_points = {
+	value = 0
+	var:te_pa_r_firm ?= { add = te_pa_cartel_threshold_value }
+	multiply = 100
+}
 te_pa_row_reason_points = { value = 0 if = { limit = { has_variable = te_pa_r_reason_val } value = var:te_pa_r_reason_val } multiply = 100 }
 te_pa_ledger_size_points = { value = 0 if = { limit = { has_variable = te_pa_l_size } value = var:te_pa_l_size } multiply = 100 }
 te_pa_big_power_points = { value = te_pa_gen_big_share multiply = 100 }

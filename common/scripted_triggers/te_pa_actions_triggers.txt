@@ -115,6 +115,12 @@ te_pa_sa_can_inquire_row = {
 		text = te_pa_sa_no_inquiry_tt
 		scope:te_pa_row ?= { var:te_pa_r_firm ?= { te_pa_sa_under_inquiry = no } }
 	}
+	# The QoL pass: a firm under standing oversight has its inquiry from the order, which keeps one open (subsumed,
+	# so the order and a click never both pay for the same year).
+	custom_tooltip = {
+		text = te_pa_sa_not_overseen_tt
+		scope:te_pa_row ?= { var:te_pa_r_firm ?= { te_pa_ord_oversees = no } }
+	}
 }
 
 te_pa_sa_can_sue_row = {
@@ -243,4 +249,41 @@ te_pa_sa_ai_target = {
 		}
 		te_pa_sa_under_inquiry = no
 	}
+}
+
+# ---------------------------------------------------------------------------
+# Standing orders (the QoL pass; te_pa_actions_effects.txt § Standing orders): set on the tab, run each month by
+# te_pa_orders_month. Company scope, the firm; its owner holds the orders. Each order acts only where the button it
+# stands for could, through the same tests, so the waits and immunities hold.
+# ---------------------------------------------------------------------------
+
+# Its government keeps Restrained firms under standing oversight, and it is Restrained.
+te_pa_ord_oversees = {
+	owner = { var:te_pa_ord_watch ?= 1 }
+	var:te_pa_posture ?= -1
+}
+
+# The suit order brings a suit against it now: the order stands (a chance line above 0), the firm is not Favored, a
+# suit can be brought (te_pa_sa_suable: a cartel the state knows of that the law forbids, not shielded, no case under
+# way, no immunity from one it won), and the state's chance as it can know it, at no pressure, meets the line.
+te_pa_ord_sues = {
+	owner = { has_variable = te_pa_ord_suit }
+	NOT = { var:te_pa_posture ?= 1 }
+	te_pa_sa_suable = yes
+	te_pa_case_chance_shown_value >= te_pa_ord_suit_line
+}
+
+# Standing oversight opens an inquiry into it now: it is overseen and none is open.
+te_pa_ord_inquires = {
+	te_pa_ord_oversees = yes
+	te_pa_sa_under_inquiry = no
+}
+
+# Standing oversight audits the regulator over it now: it is overseen, it holds a cartel the state knows of (only a
+# cartel's firm captures a regulator, and the state names only what it can see), and an audit can be made
+# (te_pa_sa_can_audit: a law with a regulator, a year since the last).
+te_pa_ord_audits = {
+	te_pa_ord_oversees = yes
+	te_pa_holds_known_cartel = yes
+	te_pa_sa_can_audit = yes
 }

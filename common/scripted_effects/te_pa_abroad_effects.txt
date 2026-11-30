@@ -733,6 +733,8 @@ te_pa_cn_slot_quarter = {
 	save_scope_as = te_pa_cn_state
 	te_pa_debug_shc_read = { N = $N$ }
 	te_pa_cn_load = { N = $N$ }
+	# The trend's start at a slot's first quarter (te_pa_cn_trend; later quarters measure from the last one's end).
+	set_variable = { name = te_pa_cn_w_q0 value = te_pa_v_cn_w_str }
 	if = {
 		limit = {
 			OR = {
@@ -784,6 +786,8 @@ te_pa_cn_slot_quarter = {
 		set_variable = { name = te_pa_cn_w_spent value = te_pa_cn_spent_after_quarter }
 		te_pa_cn_involve = { N = $N$ }
 		te_pa_cn_save = { N = $N$ }
+		# The QoL pass's holding deltas: where it is heading, a year at this quarter's pace (te_pa_strength_effects.txt).
+		te_pa_cn_trend = { N = $N$ }
 		if = {
 			limit = { var:te_pa_c$N$_str <= 0 }
 			te_pa_cn_close = { N = $N$ VERB = 121 }
@@ -872,6 +876,8 @@ te_pa_cn_unload = {
 	te_pa_drop = { VAR = te_pa_cn_w_tw }
 	# The Concessions track's C4: the state card's staged test (te_pa_k_cn_line).
 	te_pa_drop = { VAR = te_pa_cn_w_draws }
+	# The trend's start (te_pa_cn_trend drops it; a slot closed in its quarter leaves it here).
+	te_pa_drop = { VAR = te_pa_cn_w_q0 }
 }
 
 te_pa_cn_w_copy = {
@@ -1603,6 +1609,8 @@ te_pa_cn_clear_dead = {
 te_pa_cn_slot_drop = {
 	te_pa_drop = { VAR = te_pa_c$N$_firm }
 	te_pa_drop = { VAR = te_pa_c$N$_home }
+	te_pa_drop = { VAR = te_pa_c$N$_dy }
+	te_pa_drop = { VAR = te_pa_c$N$_prev }
 	te_pa_drop = { VAR = te_pa_c$N$_ceil }
 	te_pa_drop = { VAR = te_pa_c$N$_price }
 	te_pa_drop = { VAR = te_pa_c$N$_upk }
@@ -2137,6 +2145,9 @@ te_pa_ab_row_fill = {
 	te_pa_ab_copy = { N = $N$ FROM = price TO = te_pa_ab_price }
 	te_pa_ab_copy = { N = $N$ FROM = upk TO = te_pa_ab_upk }
 	te_pa_ab_copy = { N = $N$ FROM = st TO = te_pa_ab_st }
+	# The QoL pass: its trend, the change a year at its last quarter's pace (te_pa_cn_trend), unset before its first.
+	te_pa_drop = { VAR = te_pa_ab_dy }
+	te_pa_ab_copy = { N = $N$ FROM = dy TO = te_pa_ab_dy }
 	te_pa_ab_copy = { N = $N$ FROM = trouble TO = te_pa_ab_trouble }
 	te_pa_ab_copy = { N = $N$ FROM = kind TO = te_pa_ab_kind }
 	# The firm's type with its home name the concession for a click's re-reading (te_pa_ab_row_stands).
