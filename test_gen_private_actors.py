@@ -1135,6 +1135,8 @@ class AuditsTest(unittest.TestCase):
               "common/scripted_effects/te_pa_debug_effects.txt",
               # Task 9: the concession's site search the generated per-type search calls
               "common/scripted_effects/te_pa_abroad_effects.txt",
+              # and the site's test the generated per-type te_pa_gen_cn_site_has calls (a kept pledge's opening)
+              "common/scripted_triggers/te_pa_abroad_triggers.txt",
               # Standing's wage term (2026-11-29): the building step the generated wage walk calls
               "common/scripted_effects/te_pa_core_effects.txt",
               # The trade policies' stance (2026-11-29): the firm's protection stance the generated stances read

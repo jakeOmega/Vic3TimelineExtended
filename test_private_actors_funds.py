@@ -9,8 +9,9 @@ What is pinned here:
   debited at the cap (Review Focus 4);
 - spending lowers Funds and touches nothing else; every pound a firm gains goes through te_pa_income, which names its
   source, and only it, the spend and the record's start write te_pa_funds;
-- the retained sum is credited in three parts (retained earnings, the cartel's rents, the concessions' share) that
-  add up to it, and the half-income limit on buying reads what was credited;
+- the retained sum is credited in two parts (retained earnings, the cartel's rents) that add up to it, and the
+  half-income limit on buying reads what was credited; a concession's privilege is the host's, paid at its quarter
+  (the Concessions track, C3: test_private_actors_privilege.py);
 - the relief line and a compensation pay the firm from the treasury, with no leg through the pool;
 - the Levy on Rents moves half the rents the cartel added from the firm to the treasury;
 - the year's tallies move to their _y copies at the firm's turn and onto the row;
@@ -37,7 +38,7 @@ STRENGTH_VALUES = "common/script_values/te_pa_strength_values.txt"
 DEBUG_EFFECTS = "common/scripted_effects/te_pa_debug_effects.txt"
 PLAYTEST = "docs/testing/private-actors-playtest.md"
 
-SOURCES = ("ret", "rent", "conc", "relief", "other")
+SOURCES = ("ret", "rent", "conc", "relief", "other", "trade")
 USES = ("points", "upkeep", "found", "camp", "tech", "labor", "abroad", "other")
 
 
@@ -180,26 +181,24 @@ class RetainTest(unittest.TestCase):
         self.assertEqual(hit["multiply"], "-1")
         self.assertEqual(hit["max"], "0")
         self.assertIn("investment_pool", str(hit["min"]))
-        # credited after the debit, the same sum in three parts
+        # credited after the debit, the same sum in two parts (the concessions' multiplier went with C3)
         credits = re.findall(r"te_pa_income = \{ AMOUNT = (\S+) SRC = (\w+) \}", retain)
-        self.assertEqual(credits, [("te_pa_ret_rent_value", "rent"), ("te_pa_ret_conc_value", "conc"),
-                                   ("te_pa_ret_own_value", "ret")])
+        self.assertEqual(credits, [("te_pa_ret_rent_value", "rent"), ("te_pa_ret_own_value", "ret")])
         self.assertLess(debit, retain.index("te_pa_income = {"))
 
-    def test_the_three_parts_add_up_to_the_sum(self):
+    def test_the_two_parts_add_up_to_the_sum(self):
         own = code(block(CORE_VALUES, "te_pa_ret_own_value"))
         self.assertIn("value = te_pa_v_ret_q", own)
         self.assertIn("subtract = te_pa_ret_rent_value", own)
-        self.assertIn("subtract = te_pa_ret_conc_value", own)
-        self.assertIn("te_pa_cartel_funds_factor", block(CORE_VALUES, "te_pa_ret_rent_value"))
-        self.assertIn("te_pa_cn_funds_factor", block(CORE_VALUES, "te_pa_ret_conc_value"))
-        # the arithmetic: conc = q (cn-1)/cn, rent = q (c-1)/(c cn), own = the rest = q / (c cn)
+        self.assertNotIn("conc", own)
+        rent = code(block(CORE_VALUES, "te_pa_ret_rent_value"))
+        self.assertIn("te_pa_cartel_funds_factor", rent)
+        self.assertNotIn("divide", rent.split("multiply", 1)[0])
+        # the arithmetic: rent = q (c-1)/c, own = the rest = q / c
         for c in (1.0, 1.3, 2.0):
-            for cn in (1.0, 1.25, 1.5):
-                q = 100.0
-                conc = q * (cn - 1) / cn
-                rent = q / cn * (c - 1) / c
-                self.assertAlmostEqual(q - rent - conc, q / (c * cn))
+            q = 100.0
+            rent = q * (c - 1) / c
+            self.assertAlmostEqual(q - rent, q / c)
 
     def test_buying_reads_what_was_credited(self):
         income = code(block(STRENGTH_VALUES, "te_pa_st_income_quarter"))

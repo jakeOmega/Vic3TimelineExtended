@@ -325,14 +325,20 @@ investors own levels).
 
 **What it yields.** The throughput bonus on buildings it does not own goes, and so does its multiplier on the
 firm's retained earnings. In their place, **privilege**: each quarter the host pays and the firm receives a sum
-scaled by the concession's strength and by what stands behind it: the home investors' levels of the firm's
-building types in that state where a basis for real investment exists, a smaller flat rate on the state's levels
-of the building it came for where none does (**mine**: the two rates, first guesses the builder sets from the
-snapshot so that a concession at 50 is worth about a tenth of its firm's retained earnings). The host's side is
-one country modifier, "Concession Privileges" (`country_expenses_add`, with its Budget Breakdown mirror as the
-relief line has), sized to all the concessions in its states; each concession's share is on its card and its
-Abroad row. Involvement, rivalry, Trouble, the answers, Expel, the protection chain and the trading post's colony
-growth are unchanged.
+**sized against the concession's own upkeep** (**owner**, 2026-11-29: "Agreed - size against upkeep"; the first
+target, a tenth of the firm's retained earnings, came to about a third of the upkeep the strength rules set, so a
+concession would have lost most firms money). The sum is the concession's upkeep that quarter at its strength,
+times a multiple by what stands behind it (**mine**: the multiples): 0.75 with no real property, rising with the
+home investors' levels of the firm's building types in that state to 1.5 at four levels or more, where a basis for
+real investment exists. So a concession with property behind it earns somewhat more than it costs, and one that is
+only a licence (Corporate Concessions, the open world) costs a little to keep. Without a basis it pays nothing.
+It is paid, and its host charged, only for a quarter whose upkeep was paid, the two settling together, so a
+concession whose privilege covers its upkeep keeps itself with no Funds and is never the one retrenchment cuts, while
+one its firm stops paying for pays nothing.
+The host's side is one country modifier, "Concession Privileges" (`country_expenses_add`, with its Budget
+Breakdown mirror as the relief line has), sized to all the concessions in its states; each concession's share is
+on its card and its Abroad row. Involvement, rivalry, Trouble, the answers, Expel, the protection chain and the
+trading post's colony growth are unchanged.
 
 **What the host gets** (**owner**: "making the investment logic favor locations with concessions might make
 sense. So the host gains in the sense that the company is likely to invest more in their country"). The
@@ -343,6 +349,23 @@ belong to (`building_group_bg_<group>_construction_efficiency_add`), second the 
 chance (**mine**: the lever; § 7, fact 7). It is on the state card with its figure. Beyond that a host keeps a
 concession because expelling costs relations with the firm's home and can bring a petition for protection, a play
 or a redress. An AI host's lean to expel (`te_pa_ex_lean_value`) gains a term for what the concession costs it.
+
+**The pull on the investment AI** (**owner**, 2026-11-29). The construction bonus pulls only weakly (the
+Concessions track's C4, reading vanilla's investment logic): where to build is decided by predicted profit and a base
+value, and cost barely enters. A building type's `ai_value`, a script value
+the engine evaluates in the state the building would stand in, is that base value, for the government's construction
+and for private and foreign investors alike. The owner: "I do prefer not to overwrite vanilla when we can avoid it,
+especially for large sections (there are real maintainability and compatibility tradeoffs doing so) but I think it
+may be worth it here, if we can do it in a way that will be relatively easy to handle vanilla updates for. For
+example, could we read/parse the vanilla ai value section, add our section, and write that automatically, so a patch
+just requires running the script again? ... I think we can exclude [company unique buildings], as they can only be
+built by the government and privatized. I would lean towards doing all though, for consistency, and then measuring
+the impact." So every building type a firm's sector runs but the flagships (93) ends its `ai_value` with its building
+group's pull, which the state pulse writes where a concession draws: its modifier multiplier times 2000 at strength
+100 (**mine**: the size, two of the engine's base values). Vanilla's buildings get theirs from a generated INJECT that
+restates vanilla's field from the parse, so a patch is a rerun; the mod's own definitions name it.
+`docs/systems/mod_systems/ai.md` § "Building `ai_value`" has the rule and the two engine facts it rests on, unread in
+game. The construction bonus stays beside it.
 
 **A trading post pays its firm a small sum of new money** (**owner**), its frontier trade, sized well under a
 concession's privilege at the same strength and named as new money on the firm's page. Its other yields stay: its
@@ -575,8 +598,8 @@ hand-edited.
 4. The frontier's gate: a colonial affairs law and a declared interest (§ 6.5).
 5. A concession whose basis ends decays and carries +30 Trouble, and concessions from the first version with no
    basis start in that state (§ 6.5).
-6. Privilege's size: about a tenth of the firm's retained earnings for a concession at 50, larger where real
-   property stands behind it; the host's cost as one budget line (§ 6.5).
+6. Privilege's two multiples of upkeep, 0.75 and 1.5 at four owned levels; the host's cost as one budget line
+   (§ 6.5). The owner set the rule (sized against upkeep).
 7. Corporate Concessions loses its country-wide modifiers (§ 6.5).
 8. The pledge for investment rights runs three years (§ 6.5).
 9. The keywords' wording, three holdings before Show All, and their order (§ 6.6).

@@ -82,6 +82,7 @@ REPLACE:building_synthetics_plant = {
 			}
 			add = 2500
 		}
+		add = te_pa_gen_ai_pull_building_synthetics_plant  # a concession's pull in this state (gen_pa_concession_pull.py)
 	}
 
 	possible = {
@@ -145,6 +146,7 @@ REPLACE:building_electrics_industry = {
 			}
 			add = 2500
 		}
+		add = te_pa_gen_ai_pull_building_electrics_industry  # a concession's pull in this state (gen_pa_concession_pull.py)
 	}
 
 	possible = {
@@ -208,6 +210,7 @@ INJECT:building_power_plant = {
 			}
 			add = 2500
 		}
+		add = te_pa_gen_ai_pull_building_power_plant  # a concession's pull in this state (gen_pa_concession_pull.py)
 	}
 }
 
@@ -248,6 +251,7 @@ REPLACE:building_automotive_industry = {
 			}
 			add = 2500
 		}
+		add = te_pa_gen_ai_pull_building_automotive_industry  # a concession's pull in this state (gen_pa_concession_pull.py)
 	}
 
 	possible = {
@@ -411,6 +415,13 @@ REPLACE_OR_CREATE:building_space_elevator = {
 	}
 	ownership_type = self
 	background = "gfx/interface/icons/building_icons/backgrounds/building_panel_bg_monuments.dds"
+
+	# Private Actors (second pass § 6.5): the engine's base, and a concession's pull in this state
+	# (gen_pa_concession_pull.py)
+	ai_value = {
+		value = te_pa_gen_ai_base_value
+		add = te_pa_gen_ai_pull_building_space_elevator
+	}
 }
 
 REPLACE_OR_CREATE:building_space_mine = {
@@ -446,6 +457,13 @@ REPLACE_OR_CREATE:building_space_mine = {
 	}
 	ownership_type = self
 	background = "gfx/interface/icons/building_icons/backgrounds/building_panel_bg_monuments.dds"
+
+	# Private Actors (second pass § 6.5): the engine's base, and a concession's pull in this state
+	# (gen_pa_concession_pull.py)
+	ai_value = {
+		value = te_pa_gen_ai_base_value
+		add = te_pa_gen_ai_pull_building_space_mine
+	}
 }
 
 # The Resort Colony (#1948, docs/superpowers/specs/2026-11-21-resort-colony-building-design.md):
@@ -484,6 +502,13 @@ REPLACE_OR_CREATE:building_space_resort = {
 	}
 	ownership_type = self
 	background = "gfx/interface/icons/building_icons/backgrounds/building_panel_bg_monuments.dds"
+
+	# Private Actors (second pass § 6.5): the engine's base, and a concession's pull in this state
+	# (gen_pa_concession_pull.py)
+	ai_value = {
+		value = te_pa_gen_ai_base_value
+		add = te_pa_gen_ai_pull_building_space_resort
+	}
 }
 
 INJECT:building_university = {
@@ -1072,6 +1097,13 @@ REPLACE_OR_CREATE:building_mind_upload_nexus = {
 	}
 	ownership_type = self
 	background = "gfx/interface/icons/building_icons/backgrounds/building_panel_bg_monuments.dds"
+
+	# Private Actors (second pass § 6.5): the engine's base, and a concession's pull in this state
+	# (gen_pa_concession_pull.py)
+	ai_value = {
+		value = te_pa_gen_ai_base_value
+		add = te_pa_gen_ai_pull_building_mind_upload_nexus
+	}
 }
 #==================================================
 # Antimatter Facility Buildings
@@ -1291,6 +1323,13 @@ REPLACE_OR_CREATE:building_nanofabrication_center = {
 	}
 	ownership_type = self
 	background = "gfx/interface/icons/building_icons/backgrounds/building_panel_bg_monuments.dds"
+
+	# Private Actors (second pass § 6.5): the engine's base, and a concession's pull in this state
+	# (gen_pa_concession_pull.py)
+	ai_value = {
+		value = te_pa_gen_ai_base_value
+		add = te_pa_gen_ai_pull_building_nanofabrication_center
+	}
 }
 
 #==================================================

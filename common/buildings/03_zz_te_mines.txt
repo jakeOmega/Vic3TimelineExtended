@@ -40,6 +40,13 @@ building_manganese_mine = {
 
 	ownership_type = self
 	background = "gfx/interface/icons/building_icons/backgrounds/building_panel_bg_monuments.dds"
+
+	# Private Actors (second pass § 6.5): the engine's base, and a concession's pull in this state
+	# (gen_pa_concession_pull.py)
+	ai_value = {
+		value = te_pa_gen_ai_base_value
+		add = te_pa_gen_ai_pull_building_manganese_mine
+	}
 }
 
 building_chromium_mine = {
@@ -71,6 +78,13 @@ building_chromium_mine = {
 
 	ownership_type = self
 	background = "gfx/interface/icons/building_icons/backgrounds/building_panel_bg_monuments.dds"
+
+	# Private Actors (second pass § 6.5): the engine's base, and a concession's pull in this state
+	# (gen_pa_concession_pull.py)
+	ai_value = {
+		value = te_pa_gen_ai_base_value
+		add = te_pa_gen_ai_pull_building_chromium_mine
+	}
 }
 
 building_specialty_alloy_metal_mine = {
@@ -102,6 +116,13 @@ building_specialty_alloy_metal_mine = {
 
 	ownership_type = self
 	background = "gfx/interface/icons/building_icons/backgrounds/building_panel_bg_monuments.dds"
+
+	# Private Actors (second pass § 6.5): the engine's base, and a concession's pull in this state
+	# (gen_pa_concession_pull.py)
+	ai_value = {
+		value = te_pa_gen_ai_base_value
+		add = te_pa_gen_ai_pull_building_specialty_alloy_metal_mine
+	}
 }
 
 building_bauxite_mine = {
@@ -133,6 +154,13 @@ building_bauxite_mine = {
 
 	ownership_type = self
 	background = "gfx/interface/icons/building_icons/backgrounds/building_panel_bg_monuments.dds"
+
+	# Private Actors (second pass § 6.5): the engine's base, and a concession's pull in this state
+	# (gen_pa_concession_pull.py)
+	ai_value = {
+		value = te_pa_gen_ai_base_value
+		add = te_pa_gen_ai_pull_building_bauxite_mine
+	}
 }
 
 building_precious_minor_base_metal_mine = {
@@ -164,6 +192,13 @@ building_precious_minor_base_metal_mine = {
 
 	ownership_type = self
 	background = "gfx/interface/icons/building_icons/backgrounds/building_panel_bg_monuments.dds"
+
+	# Private Actors (second pass § 6.5): the engine's base, and a concession's pull in this state
+	# (gen_pa_concession_pull.py)
+	ai_value = {
+		value = te_pa_gen_ai_base_value
+		add = te_pa_gen_ai_pull_building_precious_minor_base_metal_mine
+	}
 }
 
 building_nickel_cobalt_mine = {
@@ -195,6 +230,13 @@ building_nickel_cobalt_mine = {
 
 	ownership_type = self
 	background = "gfx/interface/icons/building_icons/backgrounds/building_panel_bg_monuments.dds"
+
+	# Private Actors (second pass § 6.5): the engine's base, and a concession's pull in this state
+	# (gen_pa_concession_pull.py)
+	ai_value = {
+		value = te_pa_gen_ai_base_value
+		add = te_pa_gen_ai_pull_building_nickel_cobalt_mine
+	}
 }
 
 building_lithium_mine = {
@@ -226,6 +268,13 @@ building_lithium_mine = {
 
 	ownership_type = self
 	background = "gfx/interface/icons/building_icons/backgrounds/building_panel_bg_monuments.dds"
+
+	# Private Actors (second pass § 6.5): the engine's base, and a concession's pull in this state
+	# (gen_pa_concession_pull.py)
+	ai_value = {
+		value = te_pa_gen_ai_base_value
+		add = te_pa_gen_ai_pull_building_lithium_mine
+	}
 }
 
 building_rare_earth_metals_mine = {
@@ -257,6 +306,13 @@ building_rare_earth_metals_mine = {
 
 	ownership_type = self
 	background = "gfx/interface/icons/building_icons/backgrounds/building_panel_bg_monuments.dds"
+
+	# Private Actors (second pass § 6.5): the engine's base, and a concession's pull in this state
+	# (gen_pa_concession_pull.py)
+	ai_value = {
+		value = te_pa_gen_ai_base_value
+		add = te_pa_gen_ai_pull_building_rare_earth_metals_mine
+	}
 }
 
 building_platinum_group_metals_mine = {
@@ -288,6 +344,13 @@ building_platinum_group_metals_mine = {
 
 	ownership_type = self
 	background = "gfx/interface/icons/building_icons/backgrounds/building_panel_bg_monuments.dds"
+
+	# Private Actors (second pass § 6.5): the engine's base, and a concession's pull in this state
+	# (gen_pa_concession_pull.py)
+	ai_value = {
+		value = te_pa_gen_ai_base_value
+		add = te_pa_gen_ai_pull_building_platinum_group_metals_mine
+	}
 }
 
 building_graphite_mine = {
@@ -319,6 +382,13 @@ building_graphite_mine = {
 
 	ownership_type = self
 	background = "gfx/interface/icons/building_icons/backgrounds/building_panel_bg_monuments.dds"
+
+	# Private Actors (second pass § 6.5): the engine's base, and a concession's pull in this state
+	# (gen_pa_concession_pull.py)
+	ai_value = {
+		value = te_pa_gen_ai_base_value
+		add = te_pa_gen_ai_pull_building_graphite_mine
+	}
 }
 
 building_phosphate_mine = {
@@ -350,6 +420,13 @@ building_phosphate_mine = {
 
 	ownership_type = self
 	background = "gfx/interface/icons/building_icons/backgrounds/building_panel_bg_monuments.dds"
+
+	# Private Actors (second pass § 6.5): the engine's base, and a concession's pull in this state
+	# (gen_pa_concession_pull.py)
+	ai_value = {
+		value = te_pa_gen_ai_base_value
+		add = te_pa_gen_ai_pull_building_phosphate_mine
+	}
 }
 
 building_potash_mine = {
@@ -381,6 +458,13 @@ building_potash_mine = {
 
 	ownership_type = self
 	background = "gfx/interface/icons/building_icons/backgrounds/building_panel_bg_monuments.dds"
+
+	# Private Actors (second pass § 6.5): the engine's base, and a concession's pull in this state
+	# (gen_pa_concession_pull.py)
+	ai_value = {
+		value = te_pa_gen_ai_base_value
+		add = te_pa_gen_ai_pull_building_potash_mine
+	}
 }
 
 building_industrial_mineral_salt_mine = {
@@ -412,6 +496,13 @@ building_industrial_mineral_salt_mine = {
 
 	ownership_type = self
 	background = "gfx/interface/icons/building_icons/backgrounds/building_panel_bg_monuments.dds"
+
+	# Private Actors (second pass § 6.5): the engine's base, and a concession's pull in this state
+	# (gen_pa_concession_pull.py)
+	ai_value = {
+		value = te_pa_gen_ai_base_value
+		add = te_pa_gen_ai_pull_building_industrial_mineral_salt_mine
+	}
 }
 
 building_ocean_mine = {
@@ -459,4 +550,11 @@ building_ocean_mine = {
 	}
 	ownership_type = self
 	background = "gfx/interface/icons/building_icons/backgrounds/building_panel_bg_monuments.dds"
+
+	# Private Actors (second pass § 6.5): the engine's base, and a concession's pull in this state
+	# (gen_pa_concession_pull.py)
+	ai_value = {
+		value = te_pa_gen_ai_base_value
+		add = te_pa_gen_ai_pull_building_ocean_mine
+	}
 }

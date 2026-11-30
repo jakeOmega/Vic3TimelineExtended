@@ -526,6 +526,33 @@ te_pa_ledger_line = {
 		trigger = { var:te_pa_l_verb ?= 159 }
 		localization_key = te_pa_ledger_verb_159
 	}
+	# The second pass's Concessions track (te_pa_abroad_effects.txt): a concession's legal basis lost and regained.
+	text = {
+		trigger = { var:te_pa_l_verb ?= 160 }
+		localization_key = te_pa_ledger_verb_160
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 161 }
+		localization_key = te_pa_ledger_verb_161
+	}
+	# C5: a pledge of investment rights kept, broken or lapsed, and the treaty an AI government signed for it
+	# (te_pa_rights_effects.txt).
+	text = {
+		trigger = { var:te_pa_l_verb ?= 162 }
+		localization_key = te_pa_ledger_verb_162
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 163 }
+		localization_key = te_pa_ledger_verb_163
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 164 }
+		localization_key = te_pa_ledger_verb_164
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 165 }
+		localization_key = te_pa_ledger_verb_165
+	}
 	text = {
 		localization_key = te_pa_ledger_verb_unknown
 	}
@@ -767,6 +794,10 @@ te_pa_box_ask_public = {
 	text = {
 		trigger = { var:te_pa_move_kind ?= 5 }
 		localization_key = te_pa_move_kind_5
+	}
+	text = {
+		trigger = { var:te_pa_move_kind ?= 6 }
+		localization_key = te_pa_move_kind_6
 	}
 	text = {
 		localization_key = te_pa_move_kind_unknown
@@ -1463,6 +1494,35 @@ te_pa_ledger_move = {
 		}
 		localization_key = te_pa_ledger_move_33_5
 	}
+	# The Concessions track's C5, rights (kind 6): the state is the move's target (te_pa_l_target)
+	text = {
+		trigger = {
+			var:te_pa_l_verb ?= 30
+			var:te_pa_l_kind ?= 6
+		}
+		localization_key = te_pa_ledger_move_30_6
+	}
+	text = {
+		trigger = {
+			var:te_pa_l_verb ?= 31
+			var:te_pa_l_kind ?= 6
+		}
+		localization_key = te_pa_ledger_move_31_6
+	}
+	text = {
+		trigger = {
+			var:te_pa_l_verb ?= 32
+			var:te_pa_l_kind ?= 6
+		}
+		localization_key = te_pa_ledger_move_32_6
+	}
+	text = {
+		trigger = {
+			var:te_pa_l_verb ?= 33
+			var:te_pa_l_kind ?= 6
+		}
+		localization_key = te_pa_ledger_move_33_6
+	}
 	text = {
 		localization_key = te_pa_ledger_move_unknown
 	}
@@ -1533,9 +1593,31 @@ te_pa_ledger_why = {
 		trigger = { var:te_pa_l_why ?= 15 }
 		localization_key = te_pa_why_15
 	}
+	# A law its government's ai_will_do rules out (te_pa_ai_withhold_law)
 	text = {
 		trigger = { var:te_pa_l_why ?= 17 }
 		localization_key = te_pa_why_17
+	}
+	# C5's petition for investment rights (te_pa_ai_why_rights 18 to 21, te_pa_ai_withhold_rights 22)
+	text = {
+		trigger = { var:te_pa_l_why ?= 18 }
+		localization_key = te_pa_why_18
+	}
+	text = {
+		trigger = { var:te_pa_l_why ?= 19 }
+		localization_key = te_pa_why_19
+	}
+	text = {
+		trigger = { var:te_pa_l_why ?= 20 }
+		localization_key = te_pa_why_20
+	}
+	text = {
+		trigger = { var:te_pa_l_why ?= 21 }
+		localization_key = te_pa_why_21
+	}
+	text = {
+		trigger = { var:te_pa_l_why ?= 22 }
+		localization_key = te_pa_why_22
 	}
 	text = {
 		localization_key = te_pa_why_none
@@ -1616,6 +1698,11 @@ te_pa_row_move_kind = {
 	text = {
 		trigger = { var:te_pa_r_move_kind ?= 5 }
 		localization_key = te_pa_move_kind_5
+	}
+	# The Concessions track's C5, rights (kind 6)
+	text = {
+		trigger = { var:te_pa_r_move_kind ?= 6 }
+		localization_key = te_pa_move_kind_6
 	}
 	text = {
 		localization_key = te_pa_move_kind_unknown
@@ -1706,6 +1793,11 @@ te_pa_move_kind_now = {
 	text = {
 		trigger = { var:te_pa_move_kind ?= 5 }
 		localization_key = te_pa_move_kind_5
+	}
+	# The Concessions track's C5, rights (kind 6)
+	text = {
+		trigger = { var:te_pa_move_kind ?= 6 }
+		localization_key = te_pa_move_kind_6
 	}
 	text = {
 		localization_key = te_pa_move_kind_unknown
@@ -1967,7 +2059,8 @@ te_pa_row_retrench = {
 
 # Task 9: an expulsion's reason on its ledger line (te_pa_l_ex_why, te_pa_abroad_effects.txt's te_pa_ex_expel): 0 the
 # player host's own decision, 1 the Trouble at the concession, 2 a law hostile to foreign property, 3 relations with
-# its home, 4 a firm of the host's own pressing for it.
+# its home, 4 a firm of the host's own pressing for it, 5 what the concession costs the host (the Concessions track,
+# C3).
 te_pa_ledger_ex_why = {
 	type = container
 	random_valid = no
@@ -1988,14 +2081,19 @@ te_pa_ledger_ex_why = {
 		localization_key = te_pa_ex_why_4
 	}
 	text = {
+		trigger = { var:te_pa_l_ex_why ?= 5 }
+		localization_key = te_pa_ex_why_5
+	}
+	text = {
 		localization_key = te_pa_ex_why_0
 	}
 }
 
 # Task 10 (§ 12.2 rule 3): the move abroad the shown country is told of (its te_pa_fm_kind), for the top-bar alert
-# te_pa_move_abroad and the notice te_pa_foreign_move: a firm's petition for protection, its turn to a protector, or a
-# host's declared expulsion (Task 9's te_pa_ex_declare), by what the shown country is to it (the protector asked, the
-# home that answers, the host that declared, or a country concerned).
+# te_pa_move_abroad and the notice te_pa_foreign_move: a firm's petition for protection, its turn to a protector, a
+# host's declared expulsion (Task 9's te_pa_ex_declare), or a firm's petition for investment rights (8, the
+# Concessions track's C5), by what the shown country is to it (the protector asked, the home that answers, the host that
+# declared or is asked about, or a country concerned).
 te_pa_fm_kind_now = {
 	type = country
 	random_valid = no
@@ -2035,6 +2133,19 @@ te_pa_fm_kind_now = {
 		}
 		localization_key = te_pa_fm_text_6_prot
 	}
+	# The Concessions track's C5: a foreign firm's petition for investment rights in the host (kind 8,
+	# te_pa_rights_mark_declared), told to the host and to the countries it concerns
+	text = {
+		trigger = {
+			var:te_pa_fm_kind ?= 8
+			var:te_pa_fm_state ?= { owner ?= prev }
+		}
+		localization_key = te_pa_fm_text_8_host
+	}
+	text = {
+		trigger = { var:te_pa_fm_kind ?= 8 }
+		localization_key = te_pa_fm_text_8
+	}
 	text = {
 		localization_key = te_pa_fm_text_6
 	}
@@ -2059,6 +2170,10 @@ te_pa_ex_why_now = {
 	text = {
 		trigger = { var:te_pa_ex_why ?= 4 }
 		localization_key = te_pa_ex_why_note_4
+	}
+	text = {
+		trigger = { var:te_pa_ex_why ?= 5 }
+		localization_key = te_pa_ex_why_note_5
 	}
 	text = {
 		localization_key = te_pa_ex_why_note_0
@@ -2224,10 +2339,15 @@ te_pa_k_v1_label = {
 			OR = {
 				var:te_pa_k_kind ?= 4
 				var:te_pa_k_kind ?= 5
-				var:te_pa_k_kind ?= 6
 			}
 		}
 		localization_key = te_pa_aw_l_throughput
+	}
+	# The Concessions track's C7: a concession's figure is the draw of investment (C4), the construction efficiency of
+	# its firm's building groups in the state.
+	text = {
+		trigger = { var:te_pa_k_kind ?= 6 }
+		localization_key = te_pa_aw_l_draw
 	}
 	text = {
 		trigger = { var:te_pa_k_kind ?= 7 }
@@ -2267,7 +2387,7 @@ te_pa_k_v1_hover = {
 	}
 	text = {
 		trigger = { var:te_pa_k_kind ?= 6 }
-		localization_key = te_pa_k_cn_tp_tt
+		localization_key = te_pa_cn_draw_tt
 	}
 	text = {
 		trigger = { var:te_pa_k_kind ?= 7 }
@@ -2315,5 +2435,193 @@ te_pa_k_v2_hover = {
 	}
 	text = {
 		localization_key = te_pa_empty
+	}
+}
+
+# ---------------------------------------------------------------------------
+# A concession's legal basis, privilege and frontier trade on the surfaces (the Concessions track's C7): an Abroad row
+# (te_pa_ab_row_fill), which the window's concession card and a concession's state card line carry too. te_pa_ab_basis
+# is the slot's te_pa_cn_basis_code (0 none, 1 subject, 2 investment rights, 3 power bloc, 4 Corporate Concessions,
+# 5 the open world, 6 the frontier), -1 on a row kept quietly (plan P24: it would say what right the firm stands on);
+# te_pa_ab_st 1 unpaid, 3 no basis; te_pa_ab_pw its privilege a week, te_pa_ab_tw a trading post's trade a week.
+# ---------------------------------------------------------------------------
+
+# The basis by name.
+te_pa_cn_basis_name = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { var:te_pa_ab_basis ?= -1 }
+		localization_key = te_pa_basis_hidden
+	}
+	text = {
+		trigger = { var:te_pa_ab_basis ?= 0 }
+		localization_key = te_pa_basis_none
+	}
+	text = {
+		trigger = { var:te_pa_ab_basis ?= 1 }
+		localization_key = te_pa_basis_subject
+	}
+	text = {
+		trigger = { var:te_pa_ab_basis ?= 2 }
+		localization_key = te_pa_basis_rights
+	}
+	text = {
+		trigger = { var:te_pa_ab_basis ?= 3 }
+		localization_key = te_pa_basis_bloc
+	}
+	text = {
+		trigger = { var:te_pa_ab_basis ?= 4 }
+		localization_key = te_pa_basis_cc
+	}
+	text = {
+		trigger = { var:te_pa_ab_basis ?= 5 }
+		localization_key = te_pa_basis_open
+	}
+	text = {
+		trigger = { var:te_pa_ab_basis ?= 6 }
+		localization_key = te_pa_basis_frontier
+	}
+	text = {
+		localization_key = te_pa_basis_none
+	}
+}
+
+# The basis's hover: what it is, and for none what would give one.
+te_pa_cn_basis_hover = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { var:te_pa_ab_basis ?= -1 }
+		localization_key = te_pa_basis_hidden_tt
+	}
+	text = {
+		trigger = { var:te_pa_ab_basis ?= 0 }
+		localization_key = te_pa_basis_none_tt
+	}
+	text = {
+		trigger = { var:te_pa_ab_basis ?= 1 }
+		localization_key = te_pa_basis_subject_tt
+	}
+	text = {
+		trigger = { var:te_pa_ab_basis ?= 2 }
+		localization_key = te_pa_basis_rights_tt
+	}
+	text = {
+		trigger = { var:te_pa_ab_basis ?= 3 }
+		localization_key = te_pa_basis_bloc_tt
+	}
+	text = {
+		trigger = { var:te_pa_ab_basis ?= 4 }
+		localization_key = te_pa_basis_cc_tt
+	}
+	text = {
+		trigger = { var:te_pa_ab_basis ?= 5 }
+		localization_key = te_pa_basis_open_tt
+	}
+	text = {
+		trigger = { var:te_pa_ab_basis ?= 6 }
+		localization_key = te_pa_basis_frontier_tt
+	}
+	text = {
+		localization_key = te_pa_basis_none_tt
+	}
+}
+
+# The row's hover's line on it: the basis and what it adds to the ceiling.
+te_pa_cn_basis_line = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { var:te_pa_ab_basis ?= -1 }
+		localization_key = te_pa_cn_basis_line_hidden
+	}
+	text = {
+		trigger = { var:te_pa_ab_basis ?= 0 }
+		localization_key = te_pa_cn_basis_line_none
+	}
+	text = {
+		localization_key = te_pa_cn_basis_line_some
+	}
+}
+
+# The privilege's or the trade's hover, on the firm's card and the host's state card: no basis, unpaid, under a
+# protector's flag (te_pa_ab_flag: neither is owed), a trading post's trade, or the privilege.
+te_pa_cn_pay_hover = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { var:te_pa_ab_st ?= 3 }
+		localization_key = te_pa_basis_none_tt
+	}
+	text = {
+		trigger = { var:te_pa_ab_st ?= 1 }
+		localization_key = te_pa_cn_unpaid_tt
+	}
+	text = {
+		trigger = { var:te_pa_ab_flag ?= 1 }
+		localization_key = te_pa_cn_flag_pay_tt
+	}
+	text = {
+		trigger = { var:te_pa_ab_kind ?= 2 }
+		localization_key = te_pa_cn_trade_tt
+	}
+	text = {
+		localization_key = te_pa_cn_priv_tt
+	}
+}
+
+# The host's Abroad row (Foreign Concessions Here): what the concession costs it.
+te_pa_cn_pay_here = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { var:te_pa_ab_st ?= 3 }
+		localization_key = te_pa_cn_pay_here_no_basis
+	}
+	text = {
+		trigger = { var:te_pa_ab_st ?= 1 }
+		localization_key = te_pa_cn_pay_here_unpaid
+	}
+	text = {
+		trigger = {
+			has_variable = te_pa_ab_pw
+			var:te_pa_ab_pw > 0
+		}
+		localization_key = te_pa_cn_pay_here_cost
+	}
+	text = {
+		localization_key = te_pa_cn_pay_here_none
+	}
+}
+
+# The home's Abroad row (This Country's Concessions Abroad): what the concession pays its firm.
+te_pa_cn_pay_out = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { var:te_pa_ab_st ?= 3 }
+		localization_key = te_pa_cn_pay_out_no_basis
+	}
+	text = {
+		trigger = { var:te_pa_ab_st ?= 1 }
+		localization_key = te_pa_cn_pay_out_unpaid
+	}
+	text = {
+		trigger = {
+			has_variable = te_pa_ab_tw
+			var:te_pa_ab_tw > 0
+		}
+		localization_key = te_pa_cn_pay_out_trade
+	}
+	text = {
+		trigger = {
+			has_variable = te_pa_ab_pw
+			var:te_pa_ab_pw > 0
+		}
+		localization_key = te_pa_cn_pay_out_priv
+	}
+	text = {
+		localization_key = te_pa_cn_pay_out_none
 	}
 }

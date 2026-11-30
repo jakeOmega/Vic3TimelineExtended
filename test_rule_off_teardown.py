@@ -341,10 +341,13 @@ class MonetaryRuleSwitchTest(unittest.TestCase):
 
 
 # Private Actors' pledges to firms and the firms' backing at the next election, kept across a rule-off on purpose (the
-# owner, 2026-11-29); te_pa_resume gives their month stamps back the months the rule was off.
+# owner, 2026-11-29); te_pa_resume gives their month stamps back the months the rule was off. The pledges of
+# investment rights too, with the ask they rest on (the owner, 2026-11-29: "let's keep for now").
 KEPT_ACROSS_RULE_OFF = {"te_pa_pl_kind", "te_pa_pl_law", "te_pa_pl_good", "te_pa_pl_level", "te_pa_pl_dir",
                         "te_pa_pl_until", "te_pa_pl_begun", "te_pa_pl_speed_month", "te_pa_pl_reminded",
-                        "te_pa_pl_set_month", "te_pa_pl_back", "te_pa_pl_back_until"}
+                        "te_pa_pl_set_month", "te_pa_pl_back", "te_pa_pl_back_until",
+                        "te_pa_rp_state", "te_pa_rp_host", "te_pa_rp_until", "te_pa_rp_reminded",
+                        "te_pa_cn_ask", "te_pa_cn_ask_host"}
 
 
 class PrivateActorsTeardownTest(unittest.TestCase):
@@ -421,6 +424,22 @@ class PrivateActorsTeardownTest(unittest.TestCase):
         self.assertEqual(shifted, {"te_pa_pl_until", "te_pa_pl_set_month", "te_pa_pl_speed_month",
                                    "te_pa_pl_back_until"})
 
+    def test_the_teardown_keeps_the_rights_pledges(self):
+        # The Concessions track's C5: a pledge of investment rights and the ask it rests on are kept as a law pledge
+        # is (the owner, 2026-11-29); the petition's mark goes with the declared move, and te_pa_resume shifts the
+        # pledge's deadline (te_pa_rights_resume).
+        self.assertIn("te_pa_rights_teardown", keys(self.effects["te_pa_teardown"]))
+        rights = top("common/scripted_effects/te_pa_rights_effects.txt")
+        teardown = rights["te_pa_rights_teardown"]
+        removed = {n.value for n in walk(teardown.children) if n.key in ("VAR", "remove_variable")}
+        self.assertEqual(removed, {"te_pa_rights_marked"})
+        self.assertFalse(removed & KEPT_ACROSS_RULE_OFF, "a rights pledge is kept while the rule is off")
+        self.assertNotIn("te_pa_rp_drop", keys(teardown))
+        core = top("common/scripted_effects/te_pa_core_effects.txt")
+        self.assertIn("te_pa_rights_resume", keys(core["te_pa_resume"]))
+        shifted = {n.value for n in walk(rights["te_pa_rights_resume"].children) if n.key == "VAR"}
+        self.assertEqual(shifted, {"te_pa_rp_until"})
+
     def test_the_teardown_takes_the_suits_pressure(self):
         # A cartel suit's pressure on the court (the owner, 2026-11-29): its authority cost comes off the country,
         # and the Grant hover's pointer at a suit petition's target; each case's level and tally stay with its
@@ -492,6 +511,18 @@ class PrivateActorsTeardownTest(unittest.TestCase):
             self.assertIn(("clear_global_variable_list", name), found)
         self.assertLessEqual({"te_pa_gen_cn_remove_all", "te_pa_gen_post_remove_all", "te_pa_ex_clear",
                               "te_pa_ab_clear"}, keys(teardown))
+        # the concession's pull on the investment AI (te_pa_pull_<group>, gen_pa_concession_pull.py) goes with the
+        # modifiers, in the same walk of the states; the rule back on, the state pulse writes it again
+        walked = next(n for n in walk(teardown.children)
+                      if n.key == "every_in_global_list" and ("variable", "te_pa_concession_states") in pairs(n.children))
+        self.assertLessEqual({"te_pa_gen_cn_remove_all", "te_pa_gen_cn_pull_clear"}, keys(walked))
+        pull = top("common/scripted_effects/te_pa_gen_pull_effects.txt")["te_pa_gen_cn_pull_clear"]
+        dropped = {n.value for n in walk(pull.children) if n.key == "VAR"}
+        self.assertTrue(dropped)
+        self.assertTrue(all(name.startswith("te_pa_pull_bg_") for name in dropped))
+        written = {f"te_pa_pull_{n.value}" for n in walk(top("common/scripted_effects/te_pa_gen_pull_effects.txt")
+                                                         ["te_pa_gen_cn_pull_add"].children) if n.key == "G"}
+        self.assertLessEqual(written, dropped)
         self.assertIn(("set_global_variable", None), found)
         removed_vars = {n.value for n in walk(teardown.children) if n.key == "VAR"}
         self.assertFalse({v for v in removed_vars if v.startswith("te_pa_c1_") or v.startswith("te_pa_c2_")})

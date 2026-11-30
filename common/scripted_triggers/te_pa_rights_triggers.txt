@@ -1,0 +1,103 @@
+﻿# Private Actors, the petition for investment rights: the triggers (docs/systems/mod_systems/private_actors.md; second
+# pass spec § 6.5, "The petition for investment rights"; the Concessions track's plan, Task C5). The effects are
+# te_pa_rights_effects.txt's, the numbers te_pa_rights_values.txt's.
+
+# Kind rights (code 6), at the firm's turn (scope:te_pa_firm the firm, scope:te_pa_home its country), in Cheaper Inputs'
+# list after the law's and in Dominance's after the charter's: the frame's slot is open, the firm could open a
+# concession but for money (its goal, room, not retrenching, private ownership at home, the wait since its last look
+# over), its last search kept an ask (te_pa_cn_ask: the best site it found with no legal basis, C2), it holds no pledge
+# of rights already, the wait since a refusal is over, and the ask is still a foreign country's state whose host could
+# grant a basis (te_pa_cn_ask_ok: a country, not closed to the home). The ask may be two years old: the declaring
+# effect reads its basis and its host again before it nominates.
+te_pa_can_declare_rights = {
+	te_pa_move_open = yes
+	te_pa_can_open_concession_but_money = yes
+	has_variable = te_pa_cn_ask
+	NOT = { has_variable = te_pa_rp_state }
+	te_pa_wait_over = { VAR = te_pa_rights_again }
+	var:te_pa_cn_ask ?= {
+		exists = owner
+		NOT = { owner = scope:te_pa_home }
+		te_pa_cn_ask_ok = yes
+	}
+}
+
+# Company scope (scope:te_pa_home; scope:te_pa_rp_host_now the state's owner now, saved by the caller). The state is
+# still a foreign country's that could grant a basis: owned, not by the home, not by a decentralized nation (plan P23:
+# the frontier's basis is the home's own law). Grant pledges nothing otherwise.
+te_pa_rp_host_ok = {
+	exists = scope:te_pa_rp_host_now
+	scope:te_pa_rp_host_now = {
+		NOT = { this = scope:te_pa_home }
+		NOT = { is_country_type = decentralized }
+	}
+}
+
+# Company scope, a firm holding a pledge (scope:te_pa_rp_st its state and scope:te_pa_rp_host_now the host it was
+# given about, both saved from the pledge by te_pa_rights_pledge_monthly). The state is still the host's: otherwise the
+# pledge lapses (line 164). Each child is read only once the one before it holds.
+te_pa_rp_stands = {
+	exists = scope:te_pa_rp_st
+	exists = scope:te_pa_rp_host_now
+	scope:te_pa_rp_st = { owner ?= scope:te_pa_rp_host_now }
+}
+
+# Company scope (scope:te_pa_home the firm's home, an AI's; scope:te_pa_rp_host_now the host). The home's government can
+# make the investment rights treaty for a pledge itself, from script (P22): the host is an AI's too, since a player's
+# government is never bound by script (it negotiates its own treaties: an AI home whose firm asks for rights in a
+# player's state signs nothing); the host is not closed to the home (te_pa_cn_host_closed: a basis there would open
+# nothing) nor at war with it; and the engine would make the treaty (a can_create_treaty identical to
+# te_pa_rights_ai_treaty's create_treaty, so the engine's own gates decide: the article's possible and can_ratify, no
+# subject of the home, an interest in the host's capital region, no such article between them already). The AI's
+# answer (te_pa_ai_withhold_rights), its Grant and each month of its pledge (te_pa_rights_pledge_monthly) read it.
+te_pa_rp_treaty_ok = {
+	exists = scope:te_pa_rp_host_now
+	scope:te_pa_rp_host_now = {
+		is_ai = yes
+		NOT = { te_pa_cn_host_closed = { HOME = scope:te_pa_home } }
+		NOT = { has_war_with = scope:te_pa_home }
+	}
+	# Keep identical to the create_treaty in te_pa_rights_ai_treaty (te_pa_rights_effects.txt).
+	can_create_treaty = {
+		first_country = scope:te_pa_rp_host_now
+		second_country = scope:te_pa_home
+		is_draft = no
+		binding_period = { years = 5 }
+		articles_to_create = {
+			{
+				article = foreign_investment_rights
+				source_country = scope:te_pa_rp_host_now
+				target_country = scope:te_pa_home
+			}
+		}
+	}
+}
+
+# ---------------------------------------------------------------------------
+# Corporate Concessions' AI (104_corporate_concessions.txt; the Concessions track, Task C6): its company filter and
+# the receiving side's score save scope:te_pa_home (the firm's home), scope:te_pa_cn_bhost (the granting country) and,
+# for the second, scope:te_pa_cn_firm (the named firm) as temporary scopes, and read these, so the article reads the
+# bases as the concession does (te_pa_abroad_triggers.txt).
+# ---------------------------------------------------------------------------
+
+# The home can already invest in the host: the host is its subject, granted it investment rights, or shares a bloc
+# that opens it (bases 1-3, which license real investment and come before Corporate Concessions in the code). An
+# article for one of its firms would then add nothing. The open world (basis 5) is not here: the article comes before
+# it, with a higher ceiling.
+te_pa_cc_home_invests = {
+	OR = {
+		te_pa_cn_b_subject = yes
+		te_pa_cn_b_treaty = yes
+		te_pa_cn_b_bloc = yes
+	}
+}
+
+# The firm wants in at the host: its last search's ask (C2's te_pa_cn_ask_host, the best site it found with no legal
+# basis) is a state of the host, or it holds a concession in one of the host's states already (te_pa_cn_holds_firm,
+# which reads scope:te_pa_cn_firm and scope:te_pa_home).
+te_pa_cc_firm_wants_in = {
+	OR = {
+		scope:te_pa_cn_firm = { var:te_pa_cn_ask_host ?= scope:te_pa_cn_bhost }
+		scope:te_pa_cn_bhost = { any_scope_state = { te_pa_cn_holds_firm = yes } }
+	}
+}

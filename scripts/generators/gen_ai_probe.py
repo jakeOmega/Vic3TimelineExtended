@@ -398,8 +398,9 @@ PA_GOALS = ["inputs", "market", "abroad", "law", "dominance", "labor", "tech", "
 PA_CONDITIONS = [("prospering", 1), ("steady", 0), ("failing", -1)]
 # Survival's pressure passes this only when prosperity is low and falling (§ 5.2a): it interrupts, and does not linger.
 PA_SURVIVAL_LINE = 80
-# The declared moves' kinds (te_pa_move_code_<token>, te_pa_moves_values.txt), 1-based. Protection is Task 10's.
-PA_KINDS = ["charter", "suit", "law", "relief", "protection"]
+# The declared moves' kinds (te_pa_move_code_<token>, te_pa_moves_values.txt), 1-based. Protection is Task 10's;
+# rights (investment rights abroad) the second pass's Concessions track's C5.
+PA_KINDS = ["charter", "suit", "law", "relief", "protection", "rights"]
 # The tiers a ledger line is counted under (§ 4.6's three, split as the report reads them), 1-based in the order the
 # report prints them: a firm's routine verb (on its turn, from its goal's list, or the Survival chain's retrenchment);
 # an opportunistic one, a holding founded when it can whatever its goal (a foundation endowed, a press or a laboratory
@@ -546,6 +547,16 @@ PA_LEDGER = {
     157: ("outcome", "wins its case: its defiance stands"),
     158: ("routine", "is matched by a foreign government's election interference (the host's line)"),
     159: ("state", "is the subject of the host's inquiry into foreign money"),
+    # The second pass's Concessions track (te_pa_abroad_effects.txt; 160-179). A line written to both ledgers counts in
+    # each.
+    160: ("outcome", "loses the legal basis for its concession"),
+    161: ("outcome", "regains a legal basis for its concession"),
+    # C5, the petition for investment rights (te_pa_rights_effects.txt): its pledge's endings and the treaty an AI
+    # government signs for it, in the home's ledger only.
+    162: ("outcome", "has its government obtain the rights it asked for"),
+    163: ("outcome", "is let down: its government did not obtain the rights it pledged"),
+    164: ("state", "loses its pledge of rights: the state changed hands"),
+    165: ("outcome", "has its government sign an investment treaty for it"),
 }
 # The counters Z2 prints (te_aip_n_pa_<name>), flows since the country's last report: one a tier, the lines of a code
 # PA_LEDGER lacks, and the secret lines (KNOWN 0) among all of them.

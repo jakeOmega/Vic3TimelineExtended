@@ -40,19 +40,23 @@ its figure.
 
 ### Choosing a company or state for an article
 
-Nine articles ask you to name something. Seize Company and Disband Company take a
-company. Minority Protection, Free Port Concession, Religious Mission Rights,
-Demilitarized Zone, Surrender a Monument, Excavation Concession and Excavation
-Permit take a state. When you add one to a draft, the article shows
-a button with its current choice; click it to pick from a list.
+Ten articles ask you to name something. Seize Company, Disband Company and
+Corporate Concessions take a company. Minority Protection, Free Port
+Concession, Religious Mission Rights, Demilitarized Zone, Surrender a Monument,
+Excavation Concession and Excavation Permit take a state. When you add one to a
+draft, the article shows a button with its current choice; click it to pick
+from a list.
 
-The state or company always belongs to the conceding country, so only a
-country that owns at least one company can be asked for Seize Company or
-Disband Company. Free Port Concession needs a coastal state, and a demilitarized
-zone can't be the capital. A country can concede each of the four state
+The state or company belongs to the conceding country, so only a country
+that owns at least one company can be asked for Seize Company or Disband
+Company; Corporate Concessions instead names a firm of the receiving country,
+the one it licenses. Free Port Concession needs a coastal state, and a
+demilitarized zone can't be the capital. A country can concede each of the four state
 articles to the same partner only once at a time, across all their treaties, so
 a second demilitarized zone against the same country waits until the first
-ends. The company articles can be repeated for different companies.
+ends. The company articles can be repeated for different companies, and a
+Corporate Concessions article breaks once the firm it names is gone or belongs
+to another country.
 
 The four state articles act on the state itself, and only while the conceding
 country owns it under a treaty in force. They end with the treaty, and they
@@ -149,6 +153,7 @@ The remaining articles belong to systems with chapters of their own.
 | Lease Pacific, Atlantic, Indian, Arctic and Southern Seabed Claims | Global Commons | [The extended timeline](02-timeline.md#leasing-seabed-claims) |
 | Cede Colony | Space Race set to Simple Colonies or Full Colonies | [The space race](16-space.md#ceding-a-colony) |
 | Grid Interconnection Agreement | None | [Economy and construction](03-economy.md#power-grids) |
+| Corporate Concessions | Private Actors | [Economy and construction](03-economy.md#concessions-abroad) |
 
 ### Treaty article events
 

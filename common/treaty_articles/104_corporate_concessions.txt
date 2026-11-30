@@ -1,19 +1,29 @@
 ﻿# =================================================================
 # TREATY ARTICLE: corporate_concessions
-# Forces a country to give preferential regulatory treatment to
-# corporate interests, boosting company throughput at the expense of
-# general industrial output and political stability.
-# Historical: East India Company, United Fruit, Belgian Congo
-# concessions, modern Special Economic Zones.
+# Rights for one named company: the source (the granting country)
+# licenses a company of the target (the receiving country) to hold
+# concessions in its states, where vanilla's investment rights open the
+# source to all of the target's investors. Historical: the East India
+# Company, United Fruit, the Congo concessions, modern Special Economic
+# Zones.
 #
-# The company input selects a target company for diplomatic flavor
-# and usage_limit tracking. The mechanical effects are country-wide
-# (engine has no per-company modifier).
+# Private Actors (docs/systems/mod_systems/private_actors.md; second
+# pass spec § 6.5, "Corporate Concessions, revived"; the Concessions
+# track's plan, Task C6). The article does nothing itself: the firm's
+# concessions read it as their legal basis 4 (te_pa_cn_b_cc: in force,
+# source the host, target the home, input_company the firm), which pays
+# privilege at a license's rate and adds te_pa_ceiling_cn_legal_cc to
+# their ceiling, the host paying on its budget. Its country-wide
+# modifiers went (spec § 11 call 7): the privilege is the concession's
+# own now. Visible only while the rule is on; an article in force when
+# the rule is switched off stays, and is read again when it comes back.
 # =================================================================
 corporate_concessions = {
 	icon = "gfx/interface/icons/diplomatic_treaties_articles_icons/corporate_concessions.dds"
 	kind = directed
-	cost = 100
+	# A license for one firm costs less than investment rights for all of a country's investors (vanilla's 25), and
+	# three firms' licenses more, so the general right stays the better buy for a country with many firms.
+	cost = 10 # First guess (the coordinator, 2026-11-29; it cost 100 while hidden).
 	max_target_involvement = 1000
 	target_involvement_applies_to = source_country
 
@@ -35,21 +45,15 @@ corporate_concessions = {
 		corporate_charters
 	}
 
-	source_modifier = {
-		country_company_throughput_bonus_add = 0.25
-		state_radicals_from_political_movements_mult = 0.25
-		country_authority_cost_add = 200
-	}
-
-	target_modifier = {
-		country_prestige_mult = 0.03
-		country_company_construction_efficiency_bonus_add = 0.1
-	}
+	# No source_modifier or target_modifier: what it grants is the named firm's concession (te_pa_cn_b_cc).
 
 	visible = {
-		always = no # WIP
+		te_pa_on = yes
 	}
 
+	# ROOT the source (the granting country), scope:other_country the target, whose firm it names: as vanilla's
+	# acquire_monopoly_for_company asks its target to own a company, the target must have a firm with a Private Actors
+	# record to name.
 	possible = {
 		has_diplomatic_relevance = scope:other_country
 		NOT = { is_country_type = decentralized }
@@ -58,6 +62,27 @@ corporate_concessions = {
 			NOR = {
 				has_law = law_type:law_command_economy
 				has_law = law_type:law_cooperative_ownership
+			}
+			any_company = { has_variable = te_pa_init }
+		}
+	}
+
+	# The license outlives no firm: an article in force breaks at the next update once the company it names is gone or no
+	# longer the receiving country's (sold or seized abroad, its home annexed), so the receiving side stops paying for a
+	# license nobody holds. Vanilla's own form for an input that goes (14_treaty_port.txt: scope:article.input_state),
+	# read only in force (scope:is_treaty_active), since company_valid_trigger holds the draft to the target's firms.
+	# Not tied to the rule: an article stays in force while the rule is off, as the other bases do.
+	requirement_to_maintain = {
+		trigger = {
+			custom_tooltip = {
+				text = te_pa_cc_firm_stands_tt
+				trigger_if = {
+					limit = { exists = scope:is_treaty_active }
+					scope:article.input_company ?= { owner = scope:article.target_country }
+				}
+				trigger_else = {
+					always = yes
+				}
 			}
 		}
 	}
@@ -75,28 +100,65 @@ corporate_concessions = {
 				}
 			}
 		}
+		# A host closed to the firm's home (a closed trade policy, no private ownership, an embargo either way) licenses
+		# none of its firms: closure forbids an opening under any basis (spec § 6.5, "Closed"). One already in force
+		# stands, as the other bases do (plan P4), so this is not a requirement_to_maintain.
+		custom_tooltip = {
+			text = te_pa_cc_host_open_tt
+			scope:source_country = { NOT = { te_pa_cn_host_closed = { HOME = scope:target_country } } }
+		}
 	}
 
+	# A condition that holds means the source is in breach (vanilla's treaty_articles.md, "conditions"; its law_commitment
+	# writes the bad state, as 106_religious_mission_rights.txt does): here, private ownership has ended in the granting
+	# country, so the license it gave can't be honored. No max_consecutive_contraventions: vanilla's default 0 freezes
+	# the article at the first month in breach, which suits a law that ends private ownership (it does not lapse within
+	# a month, as an enactment under way does for law_commitment's 6). The freeze lifts once private ownership returns.
 	non_fulfillment = {
 		consequences = freeze
 		conditions = {
 			monthly = {
 				scope:article = {
-					source_country = {
-						NOR = {
-							has_law = law_type:law_command_economy
-							has_law = law_type:law_cooperative_ownership
-						}
-					}
+					source_country = { te_pa_private_ownership_ended = yes }
 				}
 			}
 		}
 	}
 
+	# A firm of the target (the receiving country, the firm's home) with a Private Actors record. ROOT is the source in
+	# a valid trigger and scope:other_country the target; with no partner bound there is no firm to name.
+	company_valid_trigger = {
+		exists = scope:other_country
+		scope:input = {
+			owner = scope:other_country
+			has_variable = te_pa_init
+		}
+	}
+
 	ai = {
-		# REVIEWED 2026-11-08 (ai_demand_weight): no proposal_weight or wargoal_score_multiplier. The article is hidden (visible is always = no while it is WIP), and the demander's gain (prestige, company construction efficiency) is the same whoever concedes.
+		# REVIEWED 2026-11-29 (ai_demand_weight): no proposal_weight or wargoal_score_multiplier. What the article is worth to the demander turns on its firm and the conceder together, and both are read where the article's company is in scope: company_input_filter has the AI name only a firm that seeks or holds a concession in the conceder, and only where its country cannot already invest there, and the receiving side's inherent_accept_score scores the same two things with a desc each. A war goal pressing it is not weighted.
 		treaty_categories = { other }
 		article_ai_usage = { request }
+
+		# The firm the AI names (ROOT the source, the granting country; scope:other_country the target, the firm's home;
+		# scope:input the candidate): one that wants in there, its last search's ask a state of the source or a concession
+		# of its there already (te_pa_cc_firm_wants_in), and only where its country holds no basis for real investment in
+		# the source (a subject, investment rights, a bloc: te_pa_cc_home_invests), which would count instead of this
+		# article. Private Actors' basis triggers read these saved scopes (te_pa_abroad_triggers.txt).
+		company_input_filter = { # REVIEWED 2026-11-29: an AI input filter vanilla documents (game/common/treaty_articles/treaty_articles.md, "AI filter trigger blocks"), which no vanilla article uses, so the catalog lacks it
+			scope:input = { save_temporary_scope_as = te_pa_cn_firm }
+			scope:other_country = { save_temporary_scope_as = te_pa_home }
+			root = { save_temporary_scope_as = te_pa_cn_bhost }
+			NOT = { te_pa_cc_home_invests = yes }
+			te_pa_cc_firm_wants_in = yes
+		}
+
+		# A license is worth to a receiving AI what one article scores, and a second little more: stacking licenses for
+		# several of its firms buys no more acceptance for the rest of a treaty than vanilla's monopoly article allows
+		# (its 50). One article on the usual terms (15 base, +20 the firm wants in, +10 Laissez-Faire) scores 45, under
+		# the cap; only one with every term in its favor (Industrialists, domineering) is trimmed. A first guess (the
+		# reviewers', 2026-11-29).
+		combined_acceptance_cap_max = 50
 
 		evaluation_chance = {
 			# Root-only proposal frequency; partner preferences belong in acceptance.
@@ -168,9 +230,18 @@ corporate_concessions = {
 					}
 				}
 			}
-			# Target (imperial power) wants this
+			# Target (the firm's home) wants this
 			else = {
-				# Non-capitalist countries have no use for corporate concessions
+				# Private Actors' basis triggers read these (te_pa_abroad_triggers.txt): the firm's home and the host.
+				scope:target_country = { save_temporary_scope_as = te_pa_home }
+				scope:source_country = { save_temporary_scope_as = te_pa_cn_bhost }
+				add = {
+					desc = "DIPLOMATIC_ACCEPTANCE_BASE"
+					value = 15
+				}
+				# Outside Laissez-Faire and Interventionism a government values a license for its firms less: a tilt, not a
+				# lock (the owner's rule for diplomacy). Private ownership, the legal gate, is in possible. First guess -20
+				# (the coordinator, 2026-11-29), in place of the old lock.
 				if = {
 					limit = {
 						NOR = {
@@ -180,56 +251,78 @@ corporate_concessions = {
 					}
 					add = {
 						desc = "AI_NOT_CAPITALIST_ECONOMY"
-						value = -1000
+						value = -20
 					}
 				}
-				else = {
+				if = {
+					limit = {
+						has_attitude = { who = scope:source_country attitude = domineering }
+					}
 					add = {
-						desc = "DIPLOMATIC_ACCEPTANCE_BASE"
+						desc = "AI_DOMINEERING_ATTITUDE"
 						value = 15
 					}
-					if = {
-						limit = {
-							has_attitude = { who = scope:source_country attitude = domineering }
-						}
-						add = {
-							desc = "AI_DOMINEERING_ATTITUDE"
-							value = 15
-						}
-					}
-					# Industrialists in target benefit from concessions
-					if = {
-						limit = {
-							ig:ig_industrialists = {
-								is_in_government = yes
-							}
-						}
-						add = {
-							desc = "AI_INDUSTRIALISTS_IN_GOVERNMENT"
-							value = 10
+				}
+				# Industrialists in target benefit from concessions
+				if = {
+					limit = {
+						ig:ig_industrialists = {
+							is_in_government = yes
 						}
 					}
-					# Laissez faire: ideologically aligned
-					if = {
-						limit = {
-							has_law = law_type:law_laissez_faire
-						}
-						add = {
-							desc = "AI_LAISSEZ_FAIRE_ECONOMY"
-							value = 10
+					add = {
+						desc = "AI_INDUSTRIALISTS_IN_GOVERNMENT"
+						value = 10
+					}
+				}
+				# Laissez faire: ideologically aligned
+				if = {
+					limit = {
+						has_law = law_type:law_laissez_faire
+					}
+					add = {
+						desc = "AI_LAISSEZ_FAIRE_ECONOMY"
+						value = 10
+					}
+				}
+				# Friendly nations don't impose
+				if = {
+					limit = {
+						OR = {
+							has_attitude = { who = scope:source_country attitude = genial }
+							has_attitude = { who = scope:source_country attitude = cooperative }
 						}
 					}
-					# Friendly nations don't impose
+					add = {
+						desc = "AI_FRIENDLY_ATTITUDE"
+						value = -20
+					}
+				}
+				# Where its country can already invest in the source (a subject, investment rights, a bloc), that basis
+				# counts instead and the article buys nothing: more than every term above (first guess -100). Otherwise,
+				# once the company is set, the firm it names: up where it seeks or holds a concession there, down where it
+				# does neither, so the article names the firm that wants in (first guesses +20 and -50).
+				if = {
+					limit = { te_pa_cc_home_invests = yes }
+					add = {
+						desc = "AI_CC_INVESTS_ALREADY"
+						value = -100
+					}
+				}
+				else_if = {
+					limit = { exists = scope:article.input_company }
+					scope:article.input_company = { save_temporary_scope_as = te_pa_cn_firm }
 					if = {
-						limit = {
-							OR = {
-								has_attitude = { who = scope:source_country attitude = genial }
-								has_attitude = { who = scope:source_country attitude = cooperative }
-							}
-						}
+						limit = { te_pa_cc_firm_wants_in = yes }
 						add = {
-							desc = "AI_FRIENDLY_ATTITUDE"
-							value = -20
+							desc = "AI_CC_FIRM_WANTS_IN"
+							value = 20
+						}
+					}
+					else = {
+						add = {
+							desc = "AI_CC_FIRM_STAYS_OUT"
+							value = -50
 						}
 					}
 				}

@@ -151,7 +151,8 @@ class OpeningTest(unittest.TestCase):
         cost = block(text(VALUES), "te_pa_cn_open_cost_value")
         self.assertIn("value = te_pa_cn_open_base", cost)
         self.assertIn("scope:te_pa_cn_pick = { multiply = te_pa_cn_site_factor }", cost)
-        # the search takes the cheapest site it reaches
+        # the search takes the cheapest site it reaches within a tier (second pass § 6.5's preference ranks the tiers
+        # first: test_private_actors_site.py)
         self.assertIn("divide = te_pa_cn_site_factor", block(text(VALUES), "te_pa_cn_site_order"))
 
     def test_the_cost_is_spent_through_the_one_spender(self):
@@ -183,7 +184,7 @@ class OpeningTest(unittest.TestCase):
         self.assertRegex(act, r"limit = \{ te_pa_can_open_concession = yes \}\s*te_pa_do_open_concession = yes")
         # second pass § 6.3: its conditions but money in its twin (te_pa_note_short), the money in the trigger
         trigger = block(text(TRIGGERS), "te_pa_can_open_concession_but_money") + block(text(TRIGGERS), "te_pa_can_open_concession")
-        for needed in ("var:te_pa_goal ?= 1", "var:te_pa_goal ?= 5", "te_pa_v_cn_n < te_pa_cn_max_firm",
+        for needed in ("var:te_pa_goal ?= 1", "var:te_pa_goal ?= 5", "te_pa_v_cn_based_n < te_pa_cn_max_firm",
                        "te_pa_retrenching = no", "te_pa_v_funds >= te_pa_cn_spare_value"):
             self.assertIn(needed, trigger)
 
@@ -193,6 +194,12 @@ class OpeningTest(unittest.TestCase):
         self.assertIn("every_scope_held_interest_marker", body)
         self.assertIn("every_neighbouring_state", body)
         self.assertNotRegex(body, r"\bevery_(state|country)\b")
+        # second pass § 6.5: every candidate a walk reaches is weighed by its legal basis before it is priced: the home's
+        # two walks, and the firm's own regional headquarters (a few states; their marks rank the site, Task C2)
+        self.assertEqual(body.count("te_pa_cn_site_weigh = yes"), 3)
+        self.assertEqual(len(re.findall(r"scope:te_pa_cn_firm = \{\s*every_scope_regional_hqs = \{", body)), 2)
+        self.assertNotIn("te_pa_cn_site_try", body)
+        self.assertIn("te_pa_cn_site_try = yes", block(text(EFFECTS), "te_pa_cn_site_weigh"))
         generated = block(text(gen.EFFECTS_OUT), "te_pa_gen_cn_search")
         self.assertGreater(generated.count("te_pa_cn_search_sites = { MAIN = building_"), 300)
         self.assertEqual(callers(self.effects | parse(gen.EFFECTS_OUT), "te_pa_gen_cn_search"),
@@ -204,7 +211,10 @@ class SlotsTest(unittest.TestCase):
         script = "".join(text(p) for p in (EFFECTS, TRIGGERS, VALUES))
         self.assertEqual(set(re.findall(r"te_pa_c(\d)_", script)) - {"$"}, {"1", "2"})
         self.assertNotRegex(script, r"te_pa_c[3-9]_")
-        self.assertIn("te_pa_cn_free_slot = yes", block(text(TRIGGERS), "te_pa_cn_site_ok"))
+        site_ok = block(text(TRIGGERS), "te_pa_cn_site_ok")
+        self.assertIn("te_pa_cn_free_slot = yes", site_ok)
+        # the legal basis is the search's own test (te_pa_cn_site_weigh), read once a candidate passes this
+        self.assertNotIn("basis", site_ok.split("\n", 1)[1])
         free = block(text(TRIGGERS), "te_pa_cn_free_slot")
         self.assertIn("NOT = { has_variable = te_pa_c1_str }", free)
         self.assertIn("NOT = { has_variable = te_pa_c2_str }", free)
@@ -245,15 +255,18 @@ class ModifierTest(unittest.TestCase):
         cls.modifiers = parse(gen.STATIC_MODIFIERS_OUT)
         cls.generated = parse(gen.EFFECTS_OUT)
         cls.effects = te_pa("common/scripted_effects")
-        cls.sectors = gen.build_plan(gen.load_state()).sectors
+        cls.plan = gen.build_plan(gen.load_state())
+        cls.sectors = cls.plan.sectors
 
     def test_every_type_has_its_pair(self):
-        tp = gen.cfg.NUMBERS["concession_throughput"]
+        # the Concessions track's C4: the draw of investment, one construction efficiency line a draw group
+        # (test_private_actors_draw.py), in place of the throughput of the type's building types
+        draw = gen.cfg.NUMBERS["concession_draw"]
         for s in self.sectors:
             with self.subTest(company=s.company):
                 fields = {k: v for k, v in items(self.modifiers[gen.CONCESSION_PREFIX + s.company][1]) if k != "icon"}
-                self.assertEqual(set(fields), {f"{b}_throughput_add" for b in s.buildings})
-                self.assertTrue(all(float(v) == tp for v in fields.values()))
+                self.assertEqual(set(fields), {gen.DRAW_TYPE.format(g) for g in self.plan.draw_groups(s)})
+                self.assertTrue(all(float(v) == draw for v in fields.values()))
                 post = {k: v for k, v in items(self.modifiers[gen.POST_PREFIX + s.company][1]) if k != "icon"}
                 self.assertEqual(post, {"state_colony_growth_speed_mult": str(gen.cfg.NUMBERS["post_colony_growth"])})
 
@@ -365,9 +378,15 @@ class TiesTest(unittest.TestCase):
         self.assertIn("te_pa_cn_rights = yes", block(text(VALUES), "te_pa_cn_price_value"))
         self.assertIn("has_type = foreign_investment_rights", block(text(TRIGGERS), "te_pa_cn_rights"))
 
-    def test_the_funds_join_the_accrual(self):
+    def test_the_funds_are_the_hosts_privilege(self):
+        # The Concessions track's C3: no longer a larger share kept back from the home's pool, but privilege the host
+        # pays at the concession's quarter, from its strength step where its upkeep is paid
+        # (test_private_actors_privilege.py).
         core = text("common/script_values/te_pa_core_values.txt")
-        self.assertIn("multiply = te_pa_cn_funds_factor", block(core, "te_pa_funds_year"))
+        self.assertNotIn("te_pa_cn_funds_factor", block(core, "te_pa_funds_year"))
+        self.assertIn("te_pa_cn_strength_step = { N = $N$ }", block(text(EFFECTS), "te_pa_cn_slot_quarter"))
+        self.assertIn("te_pa_cn_pay = { N = $N$ }",
+                      block(text("common/scripted_effects/te_pa_strength_effects.txt"), "te_pa_cn_strength_step"))
 
     def test_involvement_each_quarter(self):
         body = block(text(EFFECTS), "te_pa_cn_involve")
@@ -456,15 +475,17 @@ class ExpelTest(unittest.TestCase):
 
 class LedgerAndChecksTest(unittest.TestCase):
     def test_the_codes_sit_in_task_9s_block(self):
+        # Task 9's block, and the second pass's Concessions track's (160-179: a legal basis lost and regained)
         codes = {int(c) for c in re.findall(r"VERB = (\d+)", text(EFFECTS))}
         self.assertTrue(codes)
-        self.assertTrue(all(120 <= c <= 139 for c in codes), sorted(codes))
+        self.assertTrue(all(120 <= c <= 139 or 160 <= c <= 179 for c in codes), sorted(codes))
 
     def test_every_self_check_has_its_row(self):
         names = set(re.findall(r"TE_SELF_CHECK (?:OK|BROKEN) (\w+)", text(EFFECTS)))
-        self.assertEqual(names, {"state_holds_company", "state_holds_company_gone", "involvement_added"})
+        self.assertEqual(names, {"state_holds_company", "state_holds_company_gone", "involvement_added",
+                                 "cn_privilege_cost", "concession_draw"})
         rows = text(PLAYTEST)
-        for name in ("state_holds_company", "involvement_added"):
+        for name in ("state_holds_company", "involvement_added", "cn_privilege_cost", "concession_draw"):
             self.assertRegex(rows, r"\| `" + name + r"`")
 
 
@@ -596,8 +617,10 @@ class ReviewDTest(unittest.TestCase):
         self.assertIn("NOT = { te_pa_cn_is_quiet = { N = $N$ } }",
                       block(text("common/scripted_triggers/te_journal_map_triggers.txt"), "te_jmap_pa_ours_slot"))
         self.assertIn("NOT = { te_pa_cn_is_quiet = { N = $N$ } }", block(self.fx, "te_pa_cn_involve"))
-        # the state modifier names the company: a quiet slot's multiplier is 0, so the apply removes it
-        self.assertIn("NOT = { te_pa_cn_is_quiet = { N = $N$ } }", block(self.fx, "te_pa_cn_mult_write"))
+        # the state modifier names the company: a quiet slot's multiplier is 0, so the apply removes it (the
+        # Concessions track's C4: the test is te_pa_cn_draws, which a basis needs too)
+        self.assertIn("te_pa_cn_draws = { N = $N$ }", block(self.fx, "te_pa_cn_mult_write"))
+        self.assertIn("NOT = { te_pa_cn_is_quiet = { N = $N$ } }", block(self.tr, "te_pa_cn_draws"))
         self.assertIn("te_pa_cn_involve = { N = $N$ }", block(self.fx, "te_pa_cn_slot_quarter"))
         self.assertIn("NOT = { te_pa_cn_is_quiet = { N = $N$ } }", block(self.tr, "te_pa_ab_out_of"))
 

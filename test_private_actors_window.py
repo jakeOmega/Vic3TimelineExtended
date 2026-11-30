@@ -27,7 +27,11 @@ What is pinned here:
 - the window (Task W2): instanced in te_popups on te_popup = pa_actor, the firms on buttons at the left and the shown
   firm's page at the right, built only while it is the one shown; every Abroad row field the page reads is written
   (its te_pa_r_ fields are test_private_actors.py's RowsTest's); its hovers read the row; its buttons are the player's own, each state action under the holding it
-  acts on; the holdings in their order with the first three shown and the rest under Show All; nothing secret shown.
+  acts on; the holdings in their order with the first three shown and the rest under Show All; nothing secret shown;
+- the Concessions track's C7 (ConcessionSurfacesTest): a concession's legal basis by name and hover (hidden on a row
+  kept quietly), No Basis as its own status, its privilege a quarter (Unpaid in words), a trading post's frontier trade
+  as new money (on the card, the Abroad rows and a Funds line), Pays for Itself, the draw of investment while it
+  draws, the Abroad rows' second line, and the pledge of investment rights under the law pledge.
 
 The frame's half (the early answer clears the move before it answers, and a cleared move can't be answered again) is
 test_private_actors_moves.py's EarlyAnswerTest.
@@ -277,8 +281,12 @@ TERMS = {
     "posture": ("te_pa_how_sub_posture", ("te_pa_ceiling_posture",)),
     "petition": (None, ("te_pa_move_gap", "te_pa_move_countdown", "te_pa_move_refuse_conn", "te_pa_pl_law_months",
                         "te_pa_pl_tariff_months")),
+    # the Concessions track's two (the coordinator, 2026-11-29: "the concessions branch would add two more")
+    "basis": (None, ("te_pa_ceiling_cn_legal_rights", "te_pa_ceiling_cn_legal_cc", "te_pa_cn_t_no_basis")),
+    "privilege": ("te_pa_aw_l_priv", ("te_pa_cn_priv_mult_base", "te_pa_cn_priv_mult_full", "te_pa_cn_priv_levels_full",
+                                      "te_pa_cn_trade_mult")),
 }
-TERM_NAMES = {"strength": "Holding Strength", "ceiling": "Ceiling", "petition": "Petition"}
+TERM_NAMES = {"strength": "Holding Strength", "ceiling": "Ceiling", "petition": "Petition", "basis": "Legal Basis"}
 # A figure a text may still write: the scale every term runs on, and the point price's curve (one point at 50
 # costs five times one at 0), which no single named value states.
 TERM_FIGURES = {"strength": {"50", "0"}}
@@ -377,7 +385,8 @@ class TermConceptTest(_TermTexts, unittest.TestCase):
 
 # The labels' links, for the labels whose plain key is a concept's name (a label can't print its own concept).
 TERM_LINKS = {"funds": "funds", "conn": "connections", "stand": "standing", "power": "market_power",
-              "bold": "boldness", "griev": "grievance", "trouble": "trouble"}
+              "bold": "boldness", "griev": "grievance", "trouble": "trouble", "privilege": "privilege"}
+BASIS_HOVERS = ("none", "hidden", "subject", "rights", "bloc", "cc", "open", "frontier")
 HOLDINGS = ("cartel", "reg", "press", "town", "lab", "found")
 # Every label that names a term, by its key, and the terms it prints as their concepts (gui_style_guide.md rule 3).
 TERM_SURFACES = {
@@ -414,6 +423,21 @@ TERM_SURFACES = {
     **{f"te_pa_aw_str_{h}": ("strength",) for h in HOLDINGS},
     **{f"te_pa_aw_ceil_{h}": ("ceiling",) for h in HOLDINGS},
     **{f"te_pa_chip_{h}_tt": ("strength",) for h in HOLDINGS},
+    # Legal Basis: the card's and the Abroad rows' "Basis:" lines, the row hover's no-basis line, the basis hovers'
+    # headings (picked by te_pa_cn_basis_hover)
+    "te_pa_aw_cn_basis": ("basis",),
+    "te_pa_ab_here_line2": ("basis",),
+    "te_pa_ab_out_line2": ("basis",),
+    "te_pa_cn_basis_line_none": ("basis",),
+    **{f"te_pa_basis_{b}_tt": ("basis",) for b in BASIS_HOVERS},
+    # Privilege: the card's cell (te_pa_link_privilege or Frontier Trade), Pays for Itself, the state card's cost,
+    # the Funds section's two income lines, and the Abroad rows' privilege figure
+    "te_pa_aw_l_trade": ("privilege",),
+    "te_pa_aw_cn_sf": ("privilege",),
+    "te_pa_k_l_cost": ("privilege",),
+    "te_pa_aw_l_conc": ("privilege",),
+    "te_pa_cn_pay_here_cost": ("privilege",),
+    "te_pa_cn_pay_out_priv": ("privilege",),
 }
 # The hovers cut to the firm's own figures once a concept said the rest, each by a phrase of the rule it gave.
 TERM_CUTS = {
@@ -437,6 +461,20 @@ TERM_CUTS = {
     "te_pa_k_trouble_tt": "above 50",
     "te_pa_k_str_tt": "How far the holding",
     **{f"te_pa_aw_ceil_{h}_tt": "te_pa_aw_ceil_tail" for h in HOLDINGS + ("cn",)},
+    # the concessions' hovers once Legal Basis and Privilege said the rule
+    "te_pa_cn_priv_tt": "rising to",
+    "te_pa_cn_trade_tt": "its upkeep times",
+    "te_pa_cn_sf_tt": "retrenchment",
+    "te_pa_aw_inc_trade_tt": "no government",
+    "te_pa_cn_unpaid_tt": "loses strength",
+    "te_pa_cn_basis_line_none": "loses strength",
+    "te_pa_basis_none_tt": "A basis would come from",
+    "te_pa_basis_subject_tt": "may own property",
+    "te_pa_basis_rights_tt": "may own property",
+    "te_pa_basis_bloc_tt": "may own property",
+    "te_pa_basis_cc_tt": "not property",
+    "te_pa_basis_open_tt": "licenses no property",
+    "te_pa_basis_frontier_tt": "trading post",
 }
 
 class TermLinkTest(_TermTexts, unittest.TestCase):
@@ -467,12 +505,19 @@ class TermLinkTest(_TermTexts, unittest.TestCase):
         for plain in ("te_pa_rx_l_funds", "te_pa_rx_l_conn", "te_pa_rx_l_stand", "te_pa_aw_power", "te_pa_aw_bold",
                       "te_pa_aw_l_bd_griev", "te_pa_k_l_trouble"):
             self.assertNotIn(f'text = "{plain}"', self.gui + state, plain)
-        # each place the term stands is in the window or on the state card, or a text one of them picks
+        # each place the term stands is in the window or on the state card, or a text one of them picks (by a
+        # splice or a custom loc's branch)
         everything = self.gui + state
         picked = "\n".join(v for k, v in self.loc.items() if k.startswith("te_pa_"))
+        custom = _read(os.path.join(REPO, "common", "customizable_localization", "te_pa_custom_loc.txt"))
         for key in TERM_SURFACES:
             with self.subTest(shown=key):
-                self.assertTrue(f'"{key}"' in everything or f"'{key}'" in picked, key)
+                self.assertTrue(f'"{key}"' in everything or f"'{key}'" in picked
+                                or re.search(rf"localization_key = {key}\b", custom), key)
+        # the concession card's privilege cell prints the link key, Frontier Trade for a trading post
+        row = _type_body(self.gui, "te_pa_card_cn_row")
+        self.assertIn("'te_pa_aw_l_trade', 'te_pa_link_privilege' )]", row)
+        self.assertNotIn("'te_pa_aw_l_priv'", self.gui)
 
     def test_a_term_is_linked_once_a_text(self):
         keys = list(TERM_SURFACES) + [f"concept_te_pa_{t}_desc" for t in TERMS]
@@ -558,7 +603,8 @@ class PetitionBoxTest(unittest.TestCase):
             self.assertIn(f"Country.GetCustom('{custom}')", self.loc[key])
         public = custom_options("te_pa_box_ask_public")
         self.assertEqual(public[0][1], "te_pa_box_ask_record")
-        self.assertEqual([k for _, k in public[1:]], [f"te_pa_move_kind_{n}" for n in range(1, 6)] +
+        # every kind's name, the Concessions track's rights (6) among them
+        self.assertEqual([k for _, k in public[1:]], [f"te_pa_move_kind_{n}" for n in range(1, 7)] +
                          ["te_pa_move_kind_unknown"])
         # a law, a tariff or relief in the record's wording (it names the law, the good and the level), while the
         # record is this move's; the frame's wording for the rest
@@ -1479,6 +1525,294 @@ class SecondLookTest(unittest.TestCase):
         at = monthly.index("te_pa_ov_refresh = yes")
         for earlier in ("te_pa_gen_ver_check = yes", "te_pa_turn = yes", "te_pa_quarter = yes"):
             self.assertLess(monthly.index(earlier), at, earlier)
+
+
+# The Concessions track's C7 (plan docs/superpowers/plans/2026-11-29-private-actors-concessions.md; spec § 6.5): the
+# legal basis by code (te_pa_cn_basis_code; -1 on a row kept quietly, P24), each with its name and its hover.
+BASES = {-1: "hidden", 0: "none", 1: "subject", 2: "rights", 3: "bloc", 4: "cc", 5: "open", 6: "frontier"}
+CN_TRIGGERS = os.path.join(REPO, "common", "scripted_triggers", "te_pa_abroad_triggers.txt")
+
+
+def _custom_branches(name):
+    """A custom loc's branches keyed by the number its first trigger compares, 'fallback' for none."""
+    out = {}
+    for trig, key in custom_options(name):
+        m = re.search(r"\?= (-?\d+)", trig)
+        out.setdefault(int(m.group(1)) if m else "fallback", key)
+    return out
+
+
+class ConcessionSurfacesTest(unittest.TestCase):
+    """What the concessions track built shows where a player reads a concession: its legal basis, a concession with
+    none, its privilege and its host's cost, a trading post's frontier trade (new money), the draw of investment, a
+    concession that pays for itself, and the pledge of investment rights on the firm's page."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.gui = _no_comments(_read(GUI))
+        cls.loc = _all_loc()
+        cls.fx = _no_comments(_read(ABROAD_EFFECTS))
+        cls.fill = _txt_block(cls.fx, "te_pa_ab_row_fill")
+        cls.card = _type_body(cls.gui, "te_pa_card_cn")
+        cls.row = _type_body(cls.gui, "te_pa_card_cn_row")
+        cls.abroad = _type_body(cls.gui, "te_pa_abroad_panel")
+        cls.values = _no_comments(_read(WINDOW_VALUES))
+
+    def rendered(self, key, depth=0):
+        """A key's text with its splices resolved (vanilla's names included), data and formatting left in."""
+        self.assertLess(depth, 6, key)
+        v = self.loc[key]
+        v = re.sub(r"\[(concept_\w+)\]",
+                   lambda m: self.rendered(m.group(1), depth + 1) if m.group(1) in self.loc else m.group(0), v)
+        return re.sub(r"\$(\w+)(?:\|[^$]*)?\$",
+                      lambda m: self.rendered(m.group(1), depth + 1) if m.group(1) in self.loc else m.group(0), v)
+
+    def test_the_row_carries_the_basis_privilege_trade_and_draw(self):
+        for field in ("basis", "pw", "tw", "sf"):
+            with self.subTest(field=field):
+                # each set to 0 first, so a row from a slot the first version made reads 0, then the slot's own
+                self.assertIn(f"set_variable = {{ name = te_pa_ab_{field} value = 0 }}", self.fill)
+                self.assertIn(f"te_pa_ab_copy = {{ N = $N$ FROM = {field} TO = te_pa_ab_{field} }}", self.fill)
+                self.assertLess(self.fill.index(f"name = te_pa_ab_{field} value = 0"),
+                                self.fill.index(f"FROM = {field} TO = te_pa_ab_{field}"))
+        # the ceiling's legal term, from the rules' own value read against the row's basis
+        self.assertIn("set_variable = { name = te_pa_cn_w_basis value = var:te_pa_ab_basis }", self.fill)
+        self.assertIn("set_variable = { name = te_pa_ab_legal value = te_pa_cn_legal_value }", self.fill)
+        self.assertIn("te_pa_drop = { VAR = te_pa_cn_w_basis }", self.fill)
+        self.assertLess(self.fill.index("te_pa_ab_legal value = te_pa_cn_legal_value"),
+                        self.fill.index("te_pa_drop = { VAR = te_pa_cn_w_basis }"))
+        # the draw: only while the slot draws (te_pa_cn_draws), in a country, of a type that draws for some group;
+        # the slot's strength over 100 times the unit, as the state pulse applies it
+        draw = self.fill[self.fill.index("name = te_pa_ab_draw value = 0"):]
+        self.assertIn("te_pa_cn_draws = { N = $N$ }", draw)
+        self.assertIn("var:te_pa_c$N$_kind ?= 1", draw)
+        self.assertIn("NOT = { te_pa_gen_cn_type_drawless = { VAR = te_pa_c$N$_type } }", draw)
+        self.assertRegex(draw, r"value = scope:te_pa_ab_row_state\.var:te_pa_c\$N\$_str\s+divide = te_pa_cn_max\s+"
+                               r"multiply = te_pa_gen_concession_draw")
+
+    def test_the_basis_has_a_name_per_code(self):
+        names = _custom_branches("te_pa_cn_basis_name")
+        self.assertEqual({k: v for k, v in names.items() if k != "fallback"},
+                         {code: f"te_pa_basis_{word}" for code, word in BASES.items()})
+        self.assertEqual(names["fallback"], "te_pa_basis_none")
+        hovers = _custom_branches("te_pa_cn_basis_hover")
+        self.assertEqual({k: v for k, v in hovers.items() if k != "fallback"},
+                         {code: f"te_pa_basis_{word}_tt" for code, word in BASES.items()})
+        for code, word in BASES.items():
+            with self.subTest(basis=word):
+                self.assertIn(f"te_pa_basis_{word}", self.loc)
+                tt = self.loc[f"te_pa_basis_{word}_tt"]
+                self.assertNotIn("—", tt)
+        # the names are the game's own where it has them, spliced, never retyped
+        for word, key in (("subject", "concept_subject"), ("rights", "foreign_investment_rights"),
+                          ("bloc", "concept_power_bloc"), ("cc", "corporate_concessions"), ("open", "globalization")):
+            self.assertEqual(self.loc[f"te_pa_basis_{word}"], f"${key}$", word)
+        # the line on the firm's card names it, and the ceiling's legal term is in the row's hover
+        self.assertIn("GetCustom('te_pa_cn_basis_name')", self.loc["te_pa_aw_cn_basis"])
+        self.assertIn('text = "te_pa_aw_cn_basis"', self.row)
+        self.assertIn('tooltip = "te_pa_cn_basis_tt"', self.row)
+        self.assertIn("GetCustom('te_pa_cn_basis_hover')", self.loc["te_pa_cn_basis_tt"])
+        # the row's hover: a line by code, the ceiling's legal term with any basis
+        lines = _custom_branches("te_pa_cn_basis_line")
+        self.assertEqual(set(lines), {-1, 0, "fallback"})
+        self.assertIn("te_pa_ab_legal", self.loc[lines["fallback"]])
+        self.assertIn("GetCustom('te_pa_cn_basis_name')", self.loc[lines["fallback"]])
+        for key in ("te_pa_ab_row_named_tt", "te_pa_ab_row_quiet_tt"):
+            self.assertIn("GetCustom('te_pa_cn_basis_line')", self.loc[key], key)
+        # the Abroad section's rows each say it on a second line
+        for line in ("te_pa_ab_here_line2", "te_pa_ab_out_line2"):
+            self.assertIn(f'text = "{line}"', self.abroad)
+            self.assertIn("GetCustom('te_pa_cn_basis_name')", self.loc[line])
+
+    def test_a_concession_without_a_basis_says_so(self):
+        # its status word, at the card's head and on its row, apart from Unpaid
+        self.assertEqual(self.loc["te_pa_aw_status_no_basis"], "No Basis")
+        status = _block_from(self.card, self.card.index("{", self.card.index('blockoverride "card_status"')))
+        self.assertIn("'te_pa_aw_status_no_basis'", status)
+        self.assertLess(status.index("te_pa_page_cn_no_basis"), status.index("te_pa_page_cn_above"))
+        no_basis = _txt_block(self.values, "te_pa_page_cn_no_basis")
+        self.assertIn("var:te_pa_ab_st ?= 3", no_basis)
+        self.assertIn("var:te_pa_ab_quiet ?= 0", no_basis)
+        unsound = _txt_block(self.values, "te_pa_page_cn_unsound")
+        self.assertIn("var:te_pa_ab_st ?= 3", unsound)
+        # the row's red line (with two or more, as Unpaid's) says No Basis, not Unpaid
+        at = self.row.index("'te_pa_aw_status_no_basis'")
+        line = _block_from(self.row, self.row.rindex("te_pa_card_line = {", 0, at) + len("te_pa_card_line = "))
+        self.assertIn("EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_ab_st'), '(CFixedPoint)3' ), "
+                      "'te_pa_aw_status_no_basis'", line)
+        # its basis line says None, and its hover its own Trouble; what would give one is the Legal Basis concept's,
+        # linked in the hover's heading, by the game's own names
+        self.assertEqual(_custom_branches("te_pa_cn_basis_hover")[0], "te_pa_basis_none_tt")
+        tt = self.rendered("te_pa_basis_none_tt")
+        self.assertIn("te_pa_cn_t_no_basis", tt)
+        self.assertIn("[concept_te_pa_basis]", self.loc["te_pa_basis_none_tt"])
+        rule = self.rendered("concept_te_pa_basis_desc")
+        for name in ("Investment Rights", "Corporate Concessions", "Subject", "Power Bloc", "Globalization"):
+            self.assertIn(name, rule)
+        self.assertIn("te_pa_cn_t_no_basis", rule)
+        # no figure for what it is not paid: the yield row hides
+        yields = _block_from(self.row, self.row.rindex("flowcontainer = {", 0, self.row.index("te_pa_cn_pay_tt"))
+                             + len("flowcontainer = "))
+        self.assertIn("Not( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_ab_st'), '(CFixedPoint)3' ) )",
+                      yields)
+
+    def test_the_card_shows_the_privilege(self):
+        pay = _txt_block(self.values, "te_pa_page_cn_pay_q")
+        self.assertIn("var:te_pa_ab_pw", pay)
+        self.assertIn("var:te_pa_ab_tw", pay)
+        self.assertIn("multiply = te_pa_cn_weeks_quarter", pay)
+        self.assertIn("'te_pa_link_privilege'", self.row)
+        self.assertIn("'te_pa_aw_l_trade'", self.row)
+        self.assertIn("'te_pa_aw_cn_pay_value'", self.row)
+        self.assertIn("ScriptValue('te_pa_page_cn_pay_q')|D0", self.loc["te_pa_aw_cn_pay_value"])
+        # unpaid: the word, never a bare 0
+        self.assertIn("'te_pa_aw_cn_unpaid_value'", self.row)
+        value = self.row[self.row.index("'te_pa_aw_cn_unpaid_value'") - 300:self.row.index("'te_pa_aw_cn_unpaid_value'")]
+        self.assertIn("EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_ab_st'), '(CFixedPoint)1' )", value)
+        self.assertIn("Unpaid", self.rendered("te_pa_aw_cn_unpaid_value"))
+        # the hover: this concession's pay; how it is sized, from the live values, and what the firm needs Funds for,
+        # are the Privilege concept's
+        branches = _custom_branches("te_pa_cn_pay_hover")
+        self.assertIn("te_pa_cn_priv_tt", branches.values())
+        priv = self.loc["te_pa_cn_priv_tt"]
+        for name in ("te_pa_page_cn_pay_q", "te_pa_ab_pw"):
+            self.assertIn(f"ScriptValue('{name}')" if not name.startswith("te_pa_ab_") else f"('{name}')", priv, name)
+        self.assertIn("$te_pa_cn_host_privileges$", priv)
+        rule = self.loc["concept_te_pa_privilege_desc"]
+        for name in ("te_pa_cn_priv_mult_base", "te_pa_cn_priv_mult_full", "te_pa_cn_priv_levels_full",
+                     "te_pa_cn_trade_mult"):
+            self.assertIn(f"ScriptValue('{name}')", rule, name)
+        for words in ("upkeep", "$te_pa_cn_host_privileges$", "[concept_te_pa_funds] only for the rest"):
+            self.assertIn(words, rule)
+        self.assertIn("te_pa_cn_unpaid_tt", branches.values())
+        # the host's Abroad row shows the privilege as its cost, a week, as its budget does
+        self.assertIn("te_pa_ab_pw", self.loc["te_pa_cn_pay_here_cost"])
+        self.assertIn("a week", self.loc["te_pa_cn_pay_here_cost"])
+        self.assertIn("GetCustom('te_pa_cn_pay_here')", self.loc["te_pa_ab_here_line2"])
+        self.assertIn("GetCustom('te_pa_cn_pay_out')", self.loc["te_pa_ab_out_line2"])
+        here = [k for _, k in custom_options("te_pa_cn_pay_here")]
+        out = [k for _, k in custom_options("te_pa_cn_pay_out")]
+        self.assertIn("te_pa_cn_pay_here_unpaid", here)
+        self.assertIn("te_pa_cn_pay_out_unpaid", out)
+        self.assertIn("te_pa_cn_pay_out_priv", out)
+        self.assertIn("te_pa_cn_pay_out_trade", out)
+
+    def test_a_concession_that_pays_for_itself_says_so(self):
+        at = self.row.index('text = "te_pa_aw_cn_sf"')
+        box = _block_from(self.row, self.row.rindex("textbox = {", 0, at) + len("textbox = "))
+        self.assertIn("EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_ab_sf'), '(CFixedPoint)1' )", box)
+        self.assertIn('tooltip = "te_pa_cn_sf_tt"', box)
+        self.assertEqual(self.loc["te_pa_aw_cn_sf"], "[Concept('concept_te_pa_privilege','Pays for Itself')]")
+        # the hover: its own pay and upkeep; what it means, the concept
+        tt = self.loc["te_pa_cn_sf_tt"]
+        self.assertIn("ScriptValue('te_pa_page_cn_pay_q')", tt)
+        self.assertIn("GetVariableValue('te_pa_ab_upk')", tt)
+        rule = self.loc["concept_te_pa_privilege_desc"]
+        self.assertIn("Pays for Itself", rule)
+        self.assertIn("retrenchment", rule)
+
+    def test_frontier_trade_is_named_new_money(self):
+        currencies = _type_body(self.gui, "te_pa_page_currencies")
+        self.assertIn('tooltip = "te_pa_aw_inc_trade_tt"', currencies)
+        self.assertIn('text = "te_pa_aw_l_trade"', currencies)
+        self.assertIn("ScriptContainer.GetVariableValue('te_pa_r_inc_trade')|D0", currencies)
+        self.assertIn("new money", self.loc["concept_te_pa_privilege_desc"])
+        self.assertEqual(self.loc["te_pa_aw_l_trade"], "[Concept('concept_te_pa_privilege','Frontier Trade')]")
+        # after the concessions' privilege, and the funds section reads it as income
+        self.assertLess(currencies.index("te_pa_r_inc_conc"), currencies.index("te_pa_r_inc_trade"))
+        self.assertIn("AND = { has_variable = te_pa_r_inc_trade var:te_pa_r_inc_trade > 0 }",
+                      _txt_block(self.values, "te_pa_page_funds_read"))
+        # a trading post's own figure on its Abroad row: new money too, and on the card its week's and quarter's
+        self.assertIn("new money", self.loc["te_pa_cn_pay_out_trade"])
+        self.assertIn("GetVariableValue('te_pa_ab_tw')", self.loc["te_pa_cn_trade_tt"])
+
+    def test_a_quiet_concession_hides_its_basis(self):
+        at = self.fill.index("limit = { var:te_pa_ab_quiet ?= 1 }")
+        hide = _block_from(self.fill, self.fill.rindex("if = {", 0, at))
+        self.assertIn("set_variable = { name = te_pa_ab_basis value = -1 }", hide)
+        # its legal term goes with it (it would say what kind of basis stands)
+        self.assertIn("set_variable = { name = te_pa_ab_legal value = 0 }", hide)
+        # after the quiet mark is written, and after the basis and its legal term are read
+        self.assertLess(self.fill.index("name = te_pa_ab_quiet value = 1"), at)
+        self.assertLess(self.fill.index("FROM = basis TO = te_pa_ab_basis"), at)
+        self.assertLess(self.fill.index("te_pa_ab_legal value = te_pa_cn_legal_value"), at)
+        # its host still sees its cost: the privilege is copied whatever the row
+        self.assertNotIn("te_pa_ab_pw", hide)
+        self.assertIn("FROM = pw TO = te_pa_ab_pw", self.fill)
+        for key in ("te_pa_basis_hidden", "te_pa_basis_hidden_tt", "te_pa_cn_basis_line_hidden"):
+            for field in ("te_pa_ab_firm", "te_pa_ab_home", "te_pa_ab_prot", "te_pa_k_firm", "te_pa_k_home"):
+                self.assertNotIn(field, self.loc[key], key)
+        self.assertEqual(_custom_branches("te_pa_cn_basis_line")[-1], "te_pa_cn_basis_line_hidden")
+        # no draw either: te_pa_cn_draws reads the quiet mark
+        self.assertIn("NOT = { te_pa_cn_is_quiet = { N = $N$ } }",
+                      _txt_block(_no_comments(_read(CN_TRIGGERS)), "te_pa_cn_draws"))
+
+    def test_the_draw_on_the_card(self):
+        at = self.row.index('tooltip = "te_pa_cn_draw_tt"')
+        cell = _block_from(self.row, self.row.rindex("te_pa_card_kv = {", 0, at) + len("te_pa_card_kv = "))
+        self.assertIn("GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_ab_draw'), '(CFixedPoint)0' )",
+                      cell)
+        self.assertIn("raw_text = \"#G [ScriptContainer.GetVariableValue('te_pa_ab_draw')|=%0]#!\"", _type_body(
+            _read(GUI), "te_pa_card_cn_row"))
+        self.assertIn('text = "te_pa_aw_l_draw"', cell)
+        tt = self.loc["te_pa_cn_draw_tt"]
+        self.assertIn("GetCustom('te_pa_cn_draw_groups')", tt)
+        self.assertIn("ScriptValue('te_pa_gen_concession_draw')", tt)
+        self.assertIn("construction", tt.lower())
+
+    def test_the_old_yields_are_gone_from_the_text(self):
+        for key in ("te_pa_ab_header_tt", "te_pa_aw_cn_row_tt", "te_pa_chip_concession_tt", "te_pa_ab_line_country",
+                    "te_pa_ab_line_frontier"):
+            with self.subTest(key=key):
+                text = self.loc[key]
+                self.assertNotIn("output", text)
+                self.assertNotIn("throughput", text)
+                self.assertNotIn("pays the firm Funds", text)
+                self.assertNotIn("pays its firm Funds", text)
+        self.assertIn("privilege", self.loc["te_pa_chip_concession_tt"])
+        self.assertIn("privilege", self.loc["te_pa_ab_header_tt"])
+
+    def test_the_rights_pledge_shows_on_the_firms_page(self):
+        goals = _type_body(self.gui, "te_pa_page_goals")
+        at = goals.index('text = "te_pa_det_rights_pledge"')
+        line = _block_from(goals, goals.rindex("te_pa_line = {", 0, at) + len("te_pa_line = "))
+        self.assertIn("visible = \"[ScriptContainer.HasVariable('te_pa_r_rp_state')]\"", line)
+        self.assertIn('tooltip = "te_pa_row_rights_pledge_tt"', line)
+        # after the law pledge's line, under the goals
+        self.assertLess(goals.index('text = "te_pa_det_pledge"'), at)
+        sync = _no_comments(_txt_block(_read(CORE_EFFECTS), "te_pa_row_sync"))
+        for frm, to in (("te_pa_rp_state", "te_pa_r_rp_state"), ("te_pa_rp_host", "te_pa_r_rp_host")):
+            self.assertIn(f"te_pa_copy_scope = {{ FIRM = te_pa_sync_firm FROM = {frm} TO = {to} }}", sync)
+        self.assertIn("te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_rp_left TO = te_pa_r_rp_left }", sync)
+        self.assertIn("set_variable = { name = te_pa_rp_left value = te_pa_rp_left_value }", sync)
+        text = self.loc["te_pa_det_rights_pledge"]
+        for field in ("te_pa_r_rp_host", "te_pa_r_rp_state", "te_pa_r_rp_left"):
+            self.assertIn(field, text)
+        tt = self.rendered("te_pa_row_rights_pledge_tt")
+        for name in ("Investment Rights", "Corporate Concessions", "te_pa_rp_kept_conn", "te_pa_pt_refuse_conn",
+                     "te_pa_r_rp_left"):
+            self.assertIn(name, tt)
+        self.assertIn("refusal", tt)
+
+    def test_the_surfaces_fit(self):
+        from test_private_actors_tab import UNITS, _Budget
+        budget = type("B", (_Budget, unittest.TestCase), {"runTest": lambda self: None})()
+        budget.setUpClass()
+        for key in ("te_pa_aw_l_priv", "te_pa_link_privilege", "te_pa_aw_l_trade", "te_pa_aw_l_draw"):
+            budget.fits(key, 136, "row")
+        for key in ("te_pa_aw_cn_unpaid_value", "te_pa_aw_cn_pay_none"):
+            budget.fits(key, 92, "row")
+        budget.fits("te_pa_aw_cn_pay_value", 92, "row", "999,999")
+        budget.fits("te_pa_aw_status_no_basis", 150, "row")
+        # the basis line: the name 300 and the mark 156, with 8 between
+        self.assertIn("maximumsize = { 300 22 }", self.row)
+        self.assertIn("maximumsize = { 156 22 }", self.row)
+        self.assertEqual(300 + 8 + 156, 464)
+        for word in BASES.values():
+            with self.subTest(basis=word):
+                text = budget.shown("te_pa_aw_cn_basis").replace("99", budget.shown(f"te_pa_basis_{word}"))
+                self.assertLessEqual(len(text) * UNITS["row"] * 1.1, 300, text)
+        budget.fits("te_pa_aw_cn_sf", 156, "row")
 
 
 # --- The roster's two views (the owner, 2026-11-29) ---------------------------------------------------------------

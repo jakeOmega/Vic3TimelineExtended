@@ -1243,13 +1243,15 @@ types te_state_panel_widget_types
 	### HOLDING, every kind but the works and headquarters: indent 34, name 190,
 	### 6, strength 126, 6, bar 148 = 510.
 	### FIGURES: indent 34 and two te_pa_page_kv cells (label 136, figure 100):
-	### 34 + 236 + 4 + 236 = 510. A concession's second is its Trouble, and its
-	### cost a week on a line of its own while it is above 0. Every figure the
-	### card shows is good for the state's owner (style rule 5: green good, red
-	### bad, whatever the direction): education access, lower mortality, fewer
-	### radicals from a mild town, migration pull, throughput (a harsh town's, a
-	### laboratory's, a concession's in its host's state, the relief works'),
-	### research and colony growth. So both are green, signed by the "="
+	### 34 + 236 + 4 + 236 = 510. A concession's figure is the draw of
+	### investment (construction efficiency for its firm's building groups,
+	### shown only while it draws), its Trouble and its cost a week a row of
+	### their own (the Concessions track's C7). Every figure the card shows is
+	### good for the state's owner (style rule 5: green good, red bad, whatever
+	### the direction): education access, lower mortality, fewer radicals from
+	### a mild town, migration pull, throughput (a harsh town's, a laboratory's,
+	### the relief works'), a concession's construction efficiency, research
+	### and colony growth. So both are green, signed by the "="
 	### format: a figure that lowers what the state wants lower (mortality,
 	### radicals) is stored negative (te_pa_card_values.txt) and reads "-5%".
 	### BUTTONS, a foreign firm's concession in the player's own state: the
@@ -1466,8 +1468,21 @@ types te_state_panel_widget_types
 					raw_text = "#G [ScriptContainer.GetVariableValue('te_pa_k_v2')|=%0]#!"
 				}
 			}
+		}
+
+		### A concession's Trouble and its cost to its host a week (its
+		### privilege, the Concessions track's C3), on a row of their own so the
+		### figures' row holds the draw and room for a second effect: Unpaid or
+		### No Basis where the cost is 0 for that reason, None otherwise at 0.
+		flowcontainer = {
+			visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_k_kind'), '(CFixedPoint)6' )]"
+			direction = horizontal
+			ignoreinvisible = yes
+
+			widget = {
+				size = { 34 22 }
+			}
 			te_pa_page_kv = {
-				visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_k_kind'), '(CFixedPoint)6' )]"
 				blockoverride "kv_tooltip" {
 					tooltip = "te_pa_k_trouble_tt"
 				}
@@ -1478,16 +1493,8 @@ types te_state_panel_widget_types
 					raw_text = "[ScriptContainer.GetVariableValue('te_pa_k_trouble')|0]"
 				}
 			}
-		}
-
-		### A concession's cost to its host, while the Concessions track
-		### writes one (0 until then).
-		flowcontainer = {
-			visible = "[And( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_k_kind'), '(CFixedPoint)6' ), GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_k_cost'), '(CFixedPoint)0' ) )]"
-			direction = horizontal
-
 			widget = {
-				size = { 34 22 }
+				size = { 4 22 }
 			}
 			te_pa_page_kv = {
 				blockoverride "kv_tooltip" {
@@ -1497,7 +1504,7 @@ types te_state_panel_widget_types
 					text = "te_pa_k_l_cost"
 				}
 				blockoverride "kv_value" {
-					raw_text = "@money![ScriptContainer.GetVariableValue('te_pa_k_cost')|D0]"
+					text = "[SelectLocalization( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_ab_st'), '(CFixedPoint)3' ), 'te_pa_k_cost_no_basis', SelectLocalization( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_ab_st'), '(CFixedPoint)1' ), 'te_pa_k_cost_unpaid', SelectLocalization( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_k_cost'), '(CFixedPoint)0' ), 'te_pa_k_cost_value', 'te_pa_aw_cn_pay_none' ) ) )]"
 				}
 			}
 		}

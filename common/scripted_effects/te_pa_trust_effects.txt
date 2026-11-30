@@ -117,8 +117,9 @@ te_pa_act = {
 
 # Cheaper Inputs (§ 6.3): a buyer of a known cartel's good petitions the state to sue it (a declared move, Task 4b);
 # failing that, it petitions for a lower tariff on its input or, a buyer of a lawful cartel's good, for Antitrust
-# Enforcement (§ 8.4, § 6.3's other form, Task 5b); a buyer of a secret cartel's good pays to expose it; where a
-# tariff taxes its imported inputs, campaign money for the side that would lift it (Task 5a, § 8.3). A concession
+# Enforcement (§ 8.4, § 6.3's other form, Task 5b); failing that, for investment rights where its best site abroad has
+# no legal basis (second pass § 6.5, the Concessions track's C5); a buyer of a secret cartel's good pays to expose it;
+# where a tariff taxes its imported inputs, campaign money for the side that would lift it (Task 5a, § 8.3). A concession
 # where the good is made is te_pa_act's opportunistic check (Task 9, § 7.1).
 te_pa_act_inputs = {
 	# Second pass § 6.3: its paid moves open to it but for money mark the turn short of Funds (te_pa_strength_rollover).
@@ -131,6 +132,12 @@ te_pa_act_inputs = {
 	else_if = {
 		limit = { te_pa_can_declare_law = yes }
 		te_pa_do_declare_law = yes
+	}
+	# The Concessions track's C5: its best site abroad has no legal basis, so it petitions for investment rights there
+	# (te_pa_rights_effects.txt).
+	else_if = {
+		limit = { te_pa_can_declare_rights = yes }
+		te_pa_do_declare_rights = yes
 	}
 	else_if = {
 		limit = { te_pa_can_press_cartel = yes }
@@ -196,6 +203,11 @@ te_pa_act_dominance = {
 		limit = { te_pa_can_declare_charter = yes }
 		te_pa_do_declare_charter = yes
 	}
+	# The Concessions track's C5: the petition for investment rights abroad, as under Cheaper Inputs.
+	else_if = {
+		limit = { te_pa_can_declare_rights = yes }
+		te_pa_do_declare_rights = yes
+	}
 	else_if = {
 		limit = { te_pa_can_form_cartel = yes }
 		te_pa_do_form_cartel = yes
@@ -225,10 +237,12 @@ te_pa_act_dominance = {
 # Company scope. The one place a firm's Funds rise: AMOUNT, a script value in the firm's scope (pounds; a scripted
 # effect's argument is one token), is added to te_pa_funds and to the year's tally te_pa_inc_<SRC>_acc (moved to
 # te_pa_inc_<SRC>_y at the firm's turn, te_pa_tally_year). SRC names where the money came from: ret (retained
-# earnings, out of the investment pool), rent (the cartel's part of them), conc (its concessions' part), relief (the
-# treasury's relief line), other (its capital at founding, a compensation). It moves no money itself: the caller has
-# taken the sum from wherever it came. Nothing for 0 or less. The staged figure is read only once set, so a tooltip's
-# walk, which writes nothing, reads none of it.
+# earnings, out of the investment pool), rent (the cartel's part of them), conc (its concessions' privilege, paid by
+# their hosts through their budgets: the Concessions track's C3, te_pa_cn_pay), relief (the treasury's relief line),
+# other (its capital at founding, a compensation), trade (a trading post's frontier trade, new money, C3). It moves no
+# money itself: the caller has taken the sum from wherever it came (a host's privilege is charged by its Concession
+# Privileges, te_pa_cn_host_refresh; frontier trade comes from nowhere, as the design says it does). Nothing for 0 or
+# less. The staged figure is read only once set, so a tooltip's walk, which writes nothing, reads none of it.
 te_pa_income = {
 	set_variable = { name = te_pa_inc_amt value = $AMOUNT$ }
 	if = {
@@ -922,6 +936,7 @@ te_pa_gen_ver_state = {
 		te_pa_gen_town_remove_all = yes
 		te_pa_gen_lift_remove_all = yes
 		te_pa_gen_cn_remove_all = yes
+		te_pa_gen_cn_pull_clear = yes
 		te_pa_gen_post_remove_all = yes
 		if = {
 			limit = { has_variable = te_pa_st_found_type }

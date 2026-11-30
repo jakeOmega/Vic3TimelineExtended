@@ -60,7 +60,7 @@ FIGURES = {
     "te_pa_k_town_migration": ("te_pa_st_town_mult_value", "te_pa_gen_town_migration"),
     "te_pa_k_town_tp": ("te_pa_st_town_mult_value", "te_pa_gen_town_throughput"),
     "te_pa_k_lab_research": ("te_pa_k_lab_str", "te_pa_gen_research_lab_extra"),
-    "te_pa_k_cn_v1": ("te_pa_cn_mult_value", "te_pa_gen_concession_throughput"),
+    "te_pa_k_cn_v1": ("te_pa_cn_mult_value", "te_pa_gen_concession_draw"),
     "te_pa_k_post_v1": ("te_pa_cn_post_mult", "te_pa_gen_post_colony_growth"),
     "te_pa_k_lift_v1": ("te_pa_st_lift_on", "te_pa_gen_relief_lift"),
 }
@@ -571,6 +571,76 @@ class SelfCheckTest(unittest.TestCase):
         row = next((line for line in doc.splitlines() if line.startswith("| `state_card_list`")), None)
         self.assertIsNotNone(row, "no play-test row for state_card_list")
         self.assertIn("te_pa_rows", row)  # the fallback: the card filters the owner's firm rows by state
+
+
+class ConcessionLineTest(unittest.TestCase):
+    """The Concessions track's C7: a foreign firm's concession on its host's state card. Its figure is the draw of
+    investment (C4), under a label and hover of its own; a firm type that draws for no building group, and a slot
+    that does not draw, show none. Its Trouble and its cost a week (the slot's privilege, C3) stand on a row of their
+    own, so a second figure could sit beside the draw; an unpaid concession and one with no legal basis say so in a
+    word where the cost would be 0."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.fx = _no_comments(_read(CARD_FX))
+        cls.sv = _no_comments(_read(CARD_SV))
+        cls.gui = _no_comments(_read(STATE_GUI))
+        cls.line = _type_body(cls.gui, "te_state_pa_line")
+        cls.loc = _all_loc()
+
+    def test_the_draw_has_its_own_label_and_hover(self):
+        labels = custom_options("te_pa_k_v1_label")
+        self.assertIn(("var:te_pa_k_kind ?= 6", "te_pa_aw_l_draw"), labels)
+        throughput = [t for t, k in labels if k == "te_pa_aw_l_throughput"]
+        self.assertEqual(len(throughput), 1)
+        self.assertNotIn("te_pa_k_kind ?= 6", throughput[0])
+        self.assertIn(("var:te_pa_k_kind ?= 6", "te_pa_cn_draw_tt"), custom_options("te_pa_k_v1_hover"))
+        self.assertNotIn("te_pa_k_cn_tp_tt", self.loc)
+        self.assertEqual(self.loc["te_pa_aw_l_draw"], "Construction")
+
+    def test_no_draw_figure_for_a_slot_that_draws_nothing(self):
+        line = _txt_block(self.fx, "te_pa_k_cn_line")
+        staged = _block_from(line, line.rindex("if = {", 0, line.index("name = te_pa_cn_w_draws value = 1")))
+        self.assertIn("te_pa_cn_draws = { N = $N$ }", staged)
+        self.assertIn("NOT = { te_pa_gen_cn_type_drawless = { VAR = te_pa_c$N$_type } }", staged)
+        shows = _txt_block(self.sv, "te_pa_k_shows_v1")
+        self.assertIn("var:te_pa_k_kind ?= 6", shows)
+        # a concession shows its figure only above 0; the other kinds as before
+        self.assertLess(shows.index("var:te_pa_k_kind ?= 6"), shows.index("var:te_pa_k_v1 > 0"))
+
+    def test_the_cost_is_the_slots_privilege(self):
+        line = _txt_block(self.fx, "te_pa_k_cn_line")
+        fill = line.index("scope:te_pa_k_new ?= { te_pa_ab_row_fill = { N = $N$ } }")
+        cost = line.index("scope:te_pa_k_new ?= { set_variable = { name = te_pa_k_cost value = var:te_pa_ab_pw } }")
+        self.assertLess(fill, cost)
+        self.assertNotIn("te_pa_k_cost", _txt_block(self.fx, "te_pa_k_add").replace(
+            "set_variable = { name = te_pa_k_cost value = 0 }", ""))
+
+    def test_trouble_and_cost_stand_on_their_own_row(self):
+        figures = _block_from(self.line, self.line.rindex("flowcontainer = {", 0, self.line.index("te_pa_k_shows_v1")))
+        # Trouble's label prints its concept's link (te_pa_link_trouble, the Standing branch's TermLinkTest)
+        self.assertNotIn("te_pa_link_trouble", figures)
+        self.assertNotIn("te_pa_k_l_cost", figures)
+        at = self.line.index('text = "te_pa_link_trouble"')
+        row = _block_from(self.line, self.line.rindex("flowcontainer = {", 0, at))
+        self.assertIn("EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_k_kind'), '(CFixedPoint)6' )", row)
+        self.assertIn('text = "te_pa_k_l_cost"', row)
+        self.assertEqual(row.count("te_pa_page_kv = {"), 2)
+        # the cost cell says Unpaid or No Basis where the cost is 0 for that reason, and None otherwise at 0
+        for key in ("'te_pa_k_cost_unpaid'", "'te_pa_k_cost_no_basis'", "'te_pa_k_cost_value'", "'te_pa_aw_cn_pay_none'"):
+            self.assertIn(key, row)
+        self.assertIn("ScriptContainer.GetVariableValue('te_pa_k_cost')|1", self.loc["te_pa_k_cost_value"])
+        self.assertIn('tooltip = "te_pa_k_cost_tt"', row)
+        self.assertIn("GetCustom('te_pa_cn_pay_hover')", self.loc["te_pa_k_cost_tt"])
+
+    def test_the_new_cells_fit(self):
+        from test_private_actors_tab import _Budget
+        budget = type("B", (_Budget, unittest.TestCase), {"runTest": lambda self: None})()
+        budget.setUpClass()
+        for key in ("te_pa_k_cost_unpaid", "te_pa_k_cost_no_basis", "te_pa_aw_cn_pay_none"):
+            budget.fits(key, 100, "row")
+        budget.fits("te_pa_k_cost_value", 100, "row", "9,999.9")
+        budget.fits("te_pa_aw_l_draw", 136, "row")
 
 
 if __name__ == "__main__":

@@ -21,7 +21,7 @@
 #   30 declares a petition of its kind          31 the state grants it
 #   32 the state stands aside                   33 the state refuses it (Grievance +1: the one ruling against it)
 #
-# ADDING A KIND OF PETITION (Tasks 5, 8, 10). Pick its token and code, then:
+# ADDING A KIND OF PETITION (Tasks 5, 8, 10; the Concessions track's C5, rights). Pick its token and code, then:
 #   1. te_pa_move_code_<token> = <code> in te_pa_moves_values.txt, and one line in te_pa_move_end below:
 #        else_if = { limit = { var:te_pa_move_kind ?= <code> } te_pa_move_close = { KIND = <token> EVENT = <id> } }
 #   2. te_pa_can_declare_<token> (a trigger that starts with te_pa_move_open = yes) and te_pa_do_declare_<token>
@@ -211,6 +211,10 @@ te_pa_move_end = {
 		limit = { var:te_pa_move_kind ?= 5 }
 		te_pa_move_close = { KIND = protection EVENT = te_pa.140 }
 	}
+	else_if = {
+		limit = { var:te_pa_move_kind ?= 6 }
+		te_pa_move_close = { KIND = rights EVENT = te_pa.160 }
+	}
 	else = {
 		te_pa_move_clear = yes
 	}
@@ -245,7 +249,8 @@ te_pa_move_close = {
 # stand or refuse. A move under way is answered now as its end event's option of that shape answers it: the firm and
 # the target saved (scope:te_pa_mv_firm, scope:te_pa_mv_target) and the country as scope:te_pa_home (the event's
 # immediate saves it), the move cleared first, then a branch a kind, each its event's (te_pa_move_end names them):
-#   charter, suit, protection  te_pa.1, .2, .140: the frame's answer of the kind, the reason 0 (a player's own)
+#   charter, suit, protection, te_pa.1, .2, .140, .160: the frame's answer of the kind, the reason 0 (a player's own;
+#   rights                     rights' Grant reads the basis it stages behind has_variable, so the walk reads nothing)
 #   law                        te_pa.4: its immediate's two (the three largest each side saved, for the tooltip of Take
 #                              it up and Refuse; the firms a refusal pays, te_pa_pt_n_other), then the answer, which
 #                              closes the record (te_pa_answer_law_*)
@@ -344,6 +349,15 @@ te_pa_move_answer_now = {
 				te_pa_move_$SHAPE$ = { KIND = protection }
 			}
 		}
+		else_if = {
+			limit = { var:te_pa_move_kind ?= 6 }
+			te_pa_move_clear = yes
+			scope:te_pa_mv_firm = {
+				hidden_effect = { te_pa_row_sync = yes }
+				hidden_effect = { set_variable = { name = te_pa_move_why value = 0 } }
+				te_pa_move_$SHAPE$ = { KIND = rights }
+			}
+		}
 		else = {
 			te_pa_move_clear = yes
 			scope:te_pa_mv_firm = { hidden_effect = { te_pa_row_sync = yes } }
@@ -437,9 +451,11 @@ te_pa_move_default = {
 # the posture where the answer is its default, and otherwise the kind's largest term (te_pa_ai_why_<kind>), so the
 # player can read why an AI country answered as it did (§ 12.2 rule 1). A Grant the kind withholds
 # (te_pa_ai_withhold_<kind> above 0: a law the government doesn't favor, a designer's call of 2026-11-29, or one its
-# own ai_will_do rules out now) is Stand aside instead, for the reason that value names. This is the AI's choice of answer only: a player's answers, and what
-# a pledge costs when it is broken, are the same for every government.
+# own ai_will_do rules out now) is Stand aside instead, for the reason that value names. This is the AI's choice of
+# answer only: a player's answers, and what a pledge costs when it is broken, are the same for every government. A
+# kind whose withholding reads saved scopes has them saved first (te_pa_move_ai_stage).
 te_pa_move_ai_answer = {
+	te_pa_move_ai_stage = { KIND = $KIND$ }
 	set_variable = { name = te_pa_ai_lean value = te_pa_ai_lean_posture }
 	change_variable = { name = te_pa_ai_lean add = te_pa_ai_lean_$KIND$ }
 	if = {
@@ -467,6 +483,20 @@ te_pa_move_ai_answer = {
 		te_pa_move_ai_why = { KIND = $KIND$ SHAPE = 0 }
 		remove_variable = te_pa_ai_lean
 		te_pa_move_stand = { KIND = $KIND$ }
+	}
+}
+
+# Company scope, the petitioner (scope:te_pa_home, scope:te_pa_mv_target), first in te_pa_move_ai_answer. What a kind's
+# withholding reads that a script value can't save for itself: for rights, the state, its host and the scopes its legal
+# bases read (te_pa_rights_ai_scopes), so te_pa_ai_withhold_rights can ask whether the government could keep a pledge
+# now. Saves scopes only; the other kinds' withholdings read nothing saved.
+te_pa_move_ai_stage = {
+	if = {
+		limit = {
+			te_pa_move_code_$KIND$ >= te_pa_move_code_rights
+			te_pa_move_code_$KIND$ <= te_pa_move_code_rights
+		}
+		te_pa_rights_ai_scopes = yes
 	}
 }
 
@@ -523,6 +553,18 @@ te_pa_move_log_from = {
 		if = {
 			limit = { scope:te_pa_mv_entry_firm = { has_variable = te_pa_move_why } }
 			scope:te_pa_l_new = { set_variable = { name = te_pa_l_why value = scope:te_pa_mv_entry_firm.var:te_pa_move_why } }
+		}
+		# A petition for investment rights (kind 6) keeps its host, the state's owner as the line is written
+		# (te_pa_l_host), so an old line names the country it was about once the state changes hands.
+		if = {
+			limit = {
+				scope:te_pa_l_new = {
+					var:te_pa_l_kind >= te_pa_move_code_rights
+					var:te_pa_l_kind <= te_pa_move_code_rights
+				}
+				exists = scope:te_pa_mv_target.owner
+			}
+			scope:te_pa_l_new = { set_variable = { name = te_pa_l_host value = scope:te_pa_mv_target.owner } }
 		}
 		if = {
 			limit = { exists = scope:te_pa_mv_target }

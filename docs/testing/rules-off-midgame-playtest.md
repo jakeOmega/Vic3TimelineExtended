@@ -270,13 +270,16 @@ firms' `te_pa_goal`, `te_pa_funds`, `te_pa_cartel`, `te_pa_found`,
    petition's record (`te_pa_pt_firm` and the rest of `te_pa_pt_*`) is gone, and no firm holds an ask
    (`te_pa_move_ask`). A firm the government pledged to keeps its pledge (`te_pa_pl_kind`, `te_pa_pl_until`) and its
    backing at the next election (`te_pa_pl_back`), and the country holds `te_pa_off_month`, the month the rule went
-   off. A tariff a pledge set stays at its level. No "<company> Laboratory" is on any
+   off. A firm the government pledged investment rights keeps that pledge too (`te_pa_rp_state`, `te_pa_rp_until`)
+   and the ask it rests on (`te_pa_cn_ask`); a petition for rights awaiting its answer is gone with the other
+   declared moves, and the country's `te_pa_rights_marked` with it. A tariff a pledge set stays at its level. No "<company> Laboratory" is on any
    country. No "<company> Company Town" of either kind and no "Strikebreakers" is on any state, and no interest group
    holds "Troops Sent Against Strikers", "Strike Put Down" or "Blood at a Favored Firm’s Gates". No "<company> Relief
    Line" is on any country, so the Budget breakdown's Energy and Industry Programs row loses it, and no "<company>
    Relief Works" is on any state; no firm holds `te_pa_retrench` or a standing nomination for relief
    (`te_pa_rl_stand`), and a relief line's `te_pa_rl_weekly` reads 0. No
-   "<company> Concession" and no "<company> Trading Post" is on any state, the global lists `te_pa_concession_states`
+   "<company> Concession" and no "<company> Trading Post" is on any state, no "Concession Privileges" is on any country
+   (so the Budget breakdown's Energy and Industry Programs row loses it too), the global lists `te_pa_concession_states`
    and `te_pa_post_states` are gone, the host's expulsion (`te_pa_ex_months` and the rest of `te_pa_ex_*`) is gone, and
    the Abroad section's rows (`te_pa_ab_here`, `te_pa_ab_out`) are gone. The Map Room's Concessions pick leaves the
    page, and the seat and laboratory marks (`te_pa_st_seat`, `te_pa_st_lab`) lapse within a hundred days. No country
@@ -303,12 +306,15 @@ firms' `te_pa_goal`, `te_pa_funds`, `te_pa_cartel`, `te_pa_found`,
    A pledge resumes where it stood (2026-11-29): at the first month back `te_pa_off_month` is gone, each pledge's
    `te_pa_pl_until` (and `te_pa_pl_set_month`, `te_pa_pl_speed_month`, `te_pa_pl_back_until` where held) is later by
    the months the rule was off, so its months left on the row are what they were at the switch, and none is broken
-   that month for a deadline that passed while the rule was off. A firm may petition again once the twelve months
-   have passed.
+   that month for a deadline that passed while the rule was off. A pledge of investment rights the same way: its
+   `te_pa_rp_until` is later by the months off, and it is kept at the first month back if a legal basis stands
+   in its host by then, or lapses if the state changed hands. A firm refused rights waits its five years as
+   though the rule had stayed on. A firm may petition again once the twelve months have passed.
    A relief line comes back at the next quarter if its five years are not out (they kept running while the rule was
    off, and the months off credit the firm nothing), its lift at the next state pulse after that; a firm still
    seeking Survival begins retrenching again at its next turn. The concessions' and trading posts' modifiers are back at
-   the next state pulse; `te_pa_concession_states` is rebuilt at the first quarter of a firm that holds one, and the
+   the next state pulse, and a host's Concession Privileges at its first quarter after each concession's firm has had
+   its own; `te_pa_concession_states` is rebuilt at the first quarter of a firm that holds one, and the
    expulsion that was under way counts as ended (the host may declare again after a year). A defiance that still
    stands puts "Defiant Firm Abroad" back at the next quarter, and a pledge or a protector's flag holds as it was; a
    redress, a protector's countdown and the marks of moves abroad do not come back (the concession stays as it was).

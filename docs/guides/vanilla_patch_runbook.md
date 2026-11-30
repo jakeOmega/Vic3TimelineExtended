@@ -207,6 +207,7 @@ python3 apply_ideologies.py                          # common/ideologies/modifie
 python3 ig_feminism.py                               # common/interest_groups/zz_te_ig_female_chance.txt
 python3 scripts/generators/gen_ig_attraction.py      # common/interest_groups/zz_te_ig_attraction.txt (fails loudly on a new standard-of-living read in the Petty Bourgeoisie's pop_weight)
 python3 scripts/generators/gen_party_join_weights.py  # common/parties/zz_te_party_join_weights.txt (fails loudly if a party's join_weight loses its size chain)
+python3 scripts/generators/gen_pa_concession_pull.py  # common/buildings/zz_te_pa_ai_value_injects.txt: vanilla's firm buildings' ai_value restated with a concession's pull (stops on a block whose statement order the parse loses: read it from the game file into ORDER_HINTS)
 python3 pop_needs_curves.py                          # common/buy_packages/00_buy_packages.txt
 python3 resources.py                                 # map_data/state_regions/*.txt
 python3 scripts/generators/gen_formable_regions.py   # common/geographic_regions/te_formable_regions_generated.txt

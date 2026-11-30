@@ -524,10 +524,11 @@ class RowSecrecyTest(unittest.TestCase):
         self.assertIn("FROM = te_pa_inc_conc_shown TO = te_pa_r_inc_conc }", sync)
         self.assertIn("te_pa_tally_move = { K = inc_conc_hid }", tally)
         self.assertNotIn("te_pa_inc_conc_hid", sync)
-        self.assertIn("te_pa_v_cn_yield_shown", values["te_pa_ret_conc_hid_value"])
-        retain = block(CORE_EFFECTS, "te_pa_retain_quarter")
-        self.assertLess(retain.index("name = te_pa_conc_hid_q value = te_pa_ret_conc_hid_value"),
-                        retain.index("te_pa_income = { AMOUNT = te_pa_ret_conc_value SRC = conc }"))
+        # The Concessions track's C3: the concessions' share is the privilege its hosts pay, and a quiet slot's sum
+        # joins the hidden tally where it is paid (te_pa_cn_pay, test_private_actors_privilege.py).
+        pay = effects["te_pa_cn_pay"]
+        self.assertLess(pay.index("te_pa_cn_is_quiet = { N = $N$ }"),
+                        pay.index("change_variable = { name = te_pa_inc_conc_hid_acc add = te_pa_cn_priv_paid_value }"))
         # The regulator's Connections never reach the row's spent while it is unknown: its capture, upkeep and points
         # go to the secret tally, and only a known regulator's to spent.
         self.assertIn("te_pa_conn_set = { TO = te_pa_conn_after_capture WHY = secret }", effects["te_pa_do_capture_reg"])

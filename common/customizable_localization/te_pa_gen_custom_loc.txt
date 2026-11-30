@@ -4590,3 +4590,664 @@ te_pa_ledger_tech = {
 		localization_key = te_pa_tech_unknown
 	}
 }
+
+# The building groups a firm type's concession draws investment to (Plan.draw_groups), by an Abroad row's
+# or a concession line's te_pa_ab_type (the type's number): one key a set of groups.
+te_pa_cn_draw_groups = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = {
+			OR = {
+				var:te_pa_ab_type ?= 6
+				var:te_pa_ab_type ?= 14
+				var:te_pa_ab_type ?= 19
+				var:te_pa_ab_type ?= 25
+				var:te_pa_ab_type ?= 26
+				var:te_pa_ab_type ?= 80
+				var:te_pa_ab_type ?= 170
+				var:te_pa_ab_type ?= 229
+				var:te_pa_ab_type ?= 245
+			}
+		}
+		localization_key = te_pa_cn_groups_agriculture
+	}
+	text = {
+		trigger = {
+			OR = {
+				var:te_pa_ab_type ?= 289
+			}
+		}
+		localization_key = te_pa_cn_groups_agriculture_extraction
+	}
+	text = {
+		trigger = {
+			OR = {
+				var:te_pa_ab_type ?= 180
+			}
+		}
+		localization_key = te_pa_cn_groups_agriculture_extraction_plantations
+	}
+	text = {
+		trigger = {
+			OR = {
+				var:te_pa_ab_type ?= 204
+				var:te_pa_ab_type ?= 306
+			}
+		}
+		localization_key = te_pa_cn_groups_agriculture_heavy_industry_plantations
+	}
+	text = {
+		trigger = {
+			OR = {
+				var:te_pa_ab_type ?= 1
+			}
+		}
+		localization_key = te_pa_cn_groups_agriculture_infrastructure
+	}
+	text = {
+		trigger = {
+			OR = {
+				var:te_pa_ab_type ?= 73
+				var:te_pa_ab_type ?= 95
+				var:te_pa_ab_type ?= 103
+				var:te_pa_ab_type ?= 233
+				var:te_pa_ab_type ?= 315
+			}
+		}
+		localization_key = te_pa_cn_groups_agriculture_light_industry
+	}
+	text = {
+		trigger = {
+			OR = {
+				var:te_pa_ab_type ?= 56
+				var:te_pa_ab_type ?= 205
+				var:te_pa_ab_type ?= 206
+				var:te_pa_ab_type ?= 294
+			}
+		}
+		localization_key = te_pa_cn_groups_agriculture_plantations
+	}
+	text = {
+		trigger = {
+			OR = {
+				var:te_pa_ab_type ?= 9
+				var:te_pa_ab_type ?= 10
+				var:te_pa_ab_type ?= 36
+				var:te_pa_ab_type ?= 38
+				var:te_pa_ab_type ?= 39
+				var:te_pa_ab_type ?= 41
+				var:te_pa_ab_type ?= 43
+				var:te_pa_ab_type ?= 59
+				var:te_pa_ab_type ?= 67
+				var:te_pa_ab_type ?= 71
+				var:te_pa_ab_type ?= 72
+				var:te_pa_ab_type ?= 76
+				var:te_pa_ab_type ?= 78
+				var:te_pa_ab_type ?= 91
+				var:te_pa_ab_type ?= 101
+				var:te_pa_ab_type ?= 109
+				var:te_pa_ab_type ?= 122
+				var:te_pa_ab_type ?= 139
+				var:te_pa_ab_type ?= 172
+				var:te_pa_ab_type ?= 182
+				var:te_pa_ab_type ?= 200
+				var:te_pa_ab_type ?= 208
+				var:te_pa_ab_type ?= 209
+				var:te_pa_ab_type ?= 228
+				var:te_pa_ab_type ?= 237
+				var:te_pa_ab_type ?= 238
+				var:te_pa_ab_type ?= 257
+				var:te_pa_ab_type ?= 269
+				var:te_pa_ab_type ?= 282
+				var:te_pa_ab_type ?= 283
+				var:te_pa_ab_type ?= 304
+				var:te_pa_ab_type ?= 318
+				var:te_pa_ab_type ?= 322
+			}
+		}
+		localization_key = te_pa_cn_groups_extraction
+	}
+	text = {
+		trigger = {
+			OR = {
+				var:te_pa_ab_type ?= 7
+				var:te_pa_ab_type ?= 46
+				var:te_pa_ab_type ?= 66
+				var:te_pa_ab_type ?= 70
+				var:te_pa_ab_type ?= 97
+				var:te_pa_ab_type ?= 120
+				var:te_pa_ab_type ?= 121
+				var:te_pa_ab_type ?= 146
+				var:te_pa_ab_type ?= 165
+				var:te_pa_ab_type ?= 198
+				var:te_pa_ab_type ?= 220
+				var:te_pa_ab_type ?= 222
+				var:te_pa_ab_type ?= 241
+				var:te_pa_ab_type ?= 274
+				var:te_pa_ab_type ?= 279
+				var:te_pa_ab_type ?= 293
+				var:te_pa_ab_type ?= 299
+				var:te_pa_ab_type ?= 311
+				var:te_pa_ab_type ?= 312
+			}
+		}
+		localization_key = te_pa_cn_groups_extraction_heavy_industry
+	}
+	text = {
+		trigger = {
+			OR = {
+				var:te_pa_ab_type ?= 249
+			}
+		}
+		localization_key = te_pa_cn_groups_extraction_heavy_industry_infrastructure
+	}
+	text = {
+		trigger = {
+			OR = {
+				var:te_pa_ab_type ?= 116
+				var:te_pa_ab_type ?= 181
+				var:te_pa_ab_type ?= 251
+			}
+		}
+		localization_key = te_pa_cn_groups_extraction_heavy_industry_light_industry
+	}
+	text = {
+		trigger = {
+			OR = {
+				var:te_pa_ab_type ?= 104
+			}
+		}
+		localization_key = te_pa_cn_groups_extraction_heavy_industry_power
+	}
+	text = {
+		trigger = {
+			OR = {
+				var:te_pa_ab_type ?= 61
+			}
+		}
+		localization_key = te_pa_cn_groups_extraction_high_tech
+	}
+	text = {
+		trigger = {
+			OR = {
+				var:te_pa_ab_type ?= 216
+			}
+		}
+		localization_key = te_pa_cn_groups_extraction_high_tech_light_industry_power
+	}
+	text = {
+		trigger = {
+			OR = {
+				var:te_pa_ab_type ?= 87
+				var:te_pa_ab_type ?= 164
+				var:te_pa_ab_type ?= 169
+				var:te_pa_ab_type ?= 179
+				var:te_pa_ab_type ?= 262
+				var:te_pa_ab_type ?= 288
+				var:te_pa_ab_type ?= 323
+			}
+		}
+		localization_key = te_pa_cn_groups_extraction_infrastructure
+	}
+	text = {
+		trigger = {
+			OR = {
+				var:te_pa_ab_type ?= 190
+			}
+		}
+		localization_key = te_pa_cn_groups_extraction_infrastructure_light_industry
+	}
+	text = {
+		trigger = {
+			OR = {
+				var:te_pa_ab_type ?= 93
+				var:te_pa_ab_type ?= 158
+				var:te_pa_ab_type ?= 168
+				var:te_pa_ab_type ?= 202
+				var:te_pa_ab_type ?= 246
+			}
+		}
+		localization_key = te_pa_cn_groups_extraction_light_industry
+	}
+	text = {
+		trigger = {
+			OR = {
+				var:te_pa_ab_type ?= 130
+			}
+		}
+		localization_key = te_pa_cn_groups_extraction_plantations_ranching
+	}
+	text = {
+		trigger = {
+			OR = {
+				var:te_pa_ab_type ?= 123
+			}
+		}
+		localization_key = te_pa_cn_groups_extraction_power
+	}
+	text = {
+		trigger = {
+			OR = {
+				var:te_pa_ab_type ?= 2
+				var:te_pa_ab_type ?= 13
+				var:te_pa_ab_type ?= 22
+				var:te_pa_ab_type ?= 27
+				var:te_pa_ab_type ?= 28
+				var:te_pa_ab_type ?= 29
+				var:te_pa_ab_type ?= 32
+				var:te_pa_ab_type ?= 44
+				var:te_pa_ab_type ?= 52
+				var:te_pa_ab_type ?= 53
+				var:te_pa_ab_type ?= 58
+				var:te_pa_ab_type ?= 62
+				var:te_pa_ab_type ?= 63
+				var:te_pa_ab_type ?= 65
+				var:te_pa_ab_type ?= 77
+				var:te_pa_ab_type ?= 82
+				var:te_pa_ab_type ?= 85
+				var:te_pa_ab_type ?= 96
+				var:te_pa_ab_type ?= 105
+				var:te_pa_ab_type ?= 114
+				var:te_pa_ab_type ?= 115
+				var:te_pa_ab_type ?= 118
+				var:te_pa_ab_type ?= 125
+				var:te_pa_ab_type ?= 140
+				var:te_pa_ab_type ?= 144
+				var:te_pa_ab_type ?= 166
+				var:te_pa_ab_type ?= 167
+				var:te_pa_ab_type ?= 187
+				var:te_pa_ab_type ?= 218
+				var:te_pa_ab_type ?= 232
+				var:te_pa_ab_type ?= 239
+				var:te_pa_ab_type ?= 240
+				var:te_pa_ab_type ?= 250
+				var:te_pa_ab_type ?= 254
+				var:te_pa_ab_type ?= 256
+				var:te_pa_ab_type ?= 263
+				var:te_pa_ab_type ?= 280
+				var:te_pa_ab_type ?= 301
+				var:te_pa_ab_type ?= 310
+				var:te_pa_ab_type ?= 321
+			}
+		}
+		localization_key = te_pa_cn_groups_heavy_industry
+	}
+	text = {
+		trigger = {
+			OR = {
+				var:te_pa_ab_type ?= 64
+				var:te_pa_ab_type ?= 119
+				var:te_pa_ab_type ?= 142
+				var:te_pa_ab_type ?= 314
+				var:te_pa_ab_type ?= 316
+			}
+		}
+		localization_key = te_pa_cn_groups_heavy_industry_infrastructure
+	}
+	text = {
+		trigger = {
+			OR = {
+				var:te_pa_ab_type ?= 3
+				var:te_pa_ab_type ?= 81
+				var:te_pa_ab_type ?= 106
+				var:te_pa_ab_type ?= 129
+				var:te_pa_ab_type ?= 163
+				var:te_pa_ab_type ?= 175
+				var:te_pa_ab_type ?= 192
+				var:te_pa_ab_type ?= 194
+				var:te_pa_ab_type ?= 196
+				var:te_pa_ab_type ?= 296
+				var:te_pa_ab_type ?= 313
+			}
+		}
+		localization_key = te_pa_cn_groups_heavy_industry_light_industry
+	}
+	text = {
+		trigger = {
+			OR = {
+				var:te_pa_ab_type ?= 11
+			}
+		}
+		localization_key = te_pa_cn_groups_heavy_industry_light_industry_military_industry
+	}
+	text = {
+		trigger = {
+			OR = {
+				var:te_pa_ab_type ?= 45
+				var:te_pa_ab_type ?= 177
+				var:te_pa_ab_type ?= 178
+				var:te_pa_ab_type ?= 188
+				var:te_pa_ab_type ?= 252
+				var:te_pa_ab_type ?= 272
+				var:te_pa_ab_type ?= 281
+			}
+		}
+		localization_key = te_pa_cn_groups_heavy_industry_military_industry
+	}
+	text = {
+		trigger = {
+			OR = {
+				var:te_pa_ab_type ?= 15
+				var:te_pa_ab_type ?= 244
+			}
+		}
+		localization_key = te_pa_cn_groups_heavy_industry_military_industry_ship_construction
+	}
+	text = {
+		trigger = {
+			OR = {
+				var:te_pa_ab_type ?= 113
+				var:te_pa_ab_type ?= 126
+				var:te_pa_ab_type ?= 217
+			}
+		}
+		localization_key = te_pa_cn_groups_heavy_industry_power
+	}
+	text = {
+		trigger = {
+			OR = {
+				var:te_pa_ab_type ?= 4
+				var:te_pa_ab_type ?= 57
+				var:te_pa_ab_type ?= 112
+				var:te_pa_ab_type ?= 143
+				var:te_pa_ab_type ?= 162
+				var:te_pa_ab_type ?= 265
+				var:te_pa_ab_type ?= 271
+				var:te_pa_ab_type ?= 273
+				var:te_pa_ab_type ?= 287
+				var:te_pa_ab_type ?= 320
+			}
+		}
+		localization_key = te_pa_cn_groups_heavy_industry_ship_construction
+	}
+	text = {
+		trigger = {
+			OR = {
+				var:te_pa_ab_type ?= 18
+				var:te_pa_ab_type ?= 23
+				var:te_pa_ab_type ?= 24
+				var:te_pa_ab_type ?= 33
+				var:te_pa_ab_type ?= 51
+				var:te_pa_ab_type ?= 60
+				var:te_pa_ab_type ?= 69
+				var:te_pa_ab_type ?= 74
+				var:te_pa_ab_type ?= 141
+				var:te_pa_ab_type ?= 150
+				var:te_pa_ab_type ?= 154
+				var:te_pa_ab_type ?= 197
+				var:te_pa_ab_type ?= 199
+				var:te_pa_ab_type ?= 214
+				var:te_pa_ab_type ?= 219
+				var:te_pa_ab_type ?= 224
+				var:te_pa_ab_type ?= 247
+				var:te_pa_ab_type ?= 259
+				var:te_pa_ab_type ?= 285
+				var:te_pa_ab_type ?= 286
+				var:te_pa_ab_type ?= 303
+				var:te_pa_ab_type ?= 325
+			}
+		}
+		localization_key = te_pa_cn_groups_high_tech
+	}
+	text = {
+		trigger = {
+			OR = {
+				var:te_pa_ab_type ?= 5
+				var:te_pa_ab_type ?= 128
+				var:te_pa_ab_type ?= 136
+				var:te_pa_ab_type ?= 211
+				var:te_pa_ab_type ?= 226
+				var:te_pa_ab_type ?= 248
+				var:te_pa_ab_type ?= 268
+				var:te_pa_ab_type ?= 277
+				var:te_pa_ab_type ?= 297
+				var:te_pa_ab_type ?= 298
+				var:te_pa_ab_type ?= 305
+			}
+		}
+		localization_key = te_pa_cn_groups_high_tech_infrastructure
+	}
+	text = {
+		trigger = {
+			OR = {
+				var:te_pa_ab_type ?= 16
+				var:te_pa_ab_type ?= 111
+			}
+		}
+		localization_key = te_pa_cn_groups_high_tech_light_industry
+	}
+	text = {
+		trigger = {
+			OR = {
+				var:te_pa_ab_type ?= 89
+				var:te_pa_ab_type ?= 183
+			}
+		}
+		localization_key = te_pa_cn_groups_high_tech_military_industry
+	}
+	text = {
+		trigger = {
+			OR = {
+				var:te_pa_ab_type ?= 21
+			}
+		}
+		localization_key = te_pa_cn_groups_high_tech_military_industry_ship_construction
+	}
+	text = {
+		trigger = {
+			OR = {
+				var:te_pa_ab_type ?= 258
+			}
+		}
+		localization_key = te_pa_cn_groups_high_tech_power
+	}
+	text = {
+		trigger = {
+			OR = {
+				var:te_pa_ab_type ?= 260
+			}
+		}
+		localization_key = te_pa_cn_groups_high_tech_ranching
+	}
+	text = {
+		trigger = {
+			OR = {
+				var:te_pa_ab_type ?= 8
+				var:te_pa_ab_type ?= 79
+				var:te_pa_ab_type ?= 86
+				var:te_pa_ab_type ?= 100
+				var:te_pa_ab_type ?= 131
+				var:te_pa_ab_type ?= 135
+				var:te_pa_ab_type ?= 148
+				var:te_pa_ab_type ?= 151
+				var:te_pa_ab_type ?= 155
+				var:te_pa_ab_type ?= 159
+				var:te_pa_ab_type ?= 210
+				var:te_pa_ab_type ?= 227
+				var:te_pa_ab_type ?= 231
+				var:te_pa_ab_type ?= 243
+				var:te_pa_ab_type ?= 267
+				var:te_pa_ab_type ?= 284
+				var:te_pa_ab_type ?= 292
+				var:te_pa_ab_type ?= 295
+				var:te_pa_ab_type ?= 319
+			}
+		}
+		localization_key = te_pa_cn_groups_infrastructure
+	}
+	text = {
+		trigger = {
+			OR = {
+				var:te_pa_ab_type ?= 324
+			}
+		}
+		localization_key = te_pa_cn_groups_infrastructure_light_industry_plantations
+	}
+	text = {
+		trigger = {
+			OR = {
+				var:te_pa_ab_type ?= 20
+				var:te_pa_ab_type ?= 37
+				var:te_pa_ab_type ?= 40
+				var:te_pa_ab_type ?= 42
+				var:te_pa_ab_type ?= 47
+				var:te_pa_ab_type ?= 54
+				var:te_pa_ab_type ?= 68
+				var:te_pa_ab_type ?= 88
+				var:te_pa_ab_type ?= 94
+				var:te_pa_ab_type ?= 124
+				var:te_pa_ab_type ?= 133
+				var:te_pa_ab_type ?= 145
+				var:te_pa_ab_type ?= 157
+				var:te_pa_ab_type ?= 161
+				var:te_pa_ab_type ?= 171
+				var:te_pa_ab_type ?= 174
+				var:te_pa_ab_type ?= 184
+				var:te_pa_ab_type ?= 185
+				var:te_pa_ab_type ?= 186
+				var:te_pa_ab_type ?= 191
+				var:te_pa_ab_type ?= 195
+				var:te_pa_ab_type ?= 207
+				var:te_pa_ab_type ?= 215
+				var:te_pa_ab_type ?= 234
+				var:te_pa_ab_type ?= 242
+				var:te_pa_ab_type ?= 266
+				var:te_pa_ab_type ?= 270
+				var:te_pa_ab_type ?= 276
+			}
+		}
+		localization_key = te_pa_cn_groups_light_industry
+	}
+	text = {
+		trigger = {
+			OR = {
+				var:te_pa_ab_type ?= 107
+				var:te_pa_ab_type ?= 160
+				var:te_pa_ab_type ?= 189
+				var:te_pa_ab_type ?= 201
+				var:te_pa_ab_type ?= 203
+			}
+		}
+		localization_key = te_pa_cn_groups_light_industry_plantations
+	}
+	text = {
+		trigger = {
+			OR = {
+				var:te_pa_ab_type ?= 127
+			}
+		}
+		localization_key = te_pa_cn_groups_light_industry_power
+	}
+	text = {
+		trigger = {
+			OR = {
+				var:te_pa_ab_type ?= 84
+				var:te_pa_ab_type ?= 173
+				var:te_pa_ab_type ?= 176
+				var:te_pa_ab_type ?= 193
+			}
+		}
+		localization_key = te_pa_cn_groups_light_industry_ranching
+	}
+	text = {
+		trigger = {
+			OR = {
+				var:te_pa_ab_type ?= 55
+				var:te_pa_ab_type ?= 83
+				var:te_pa_ab_type ?= 110
+				var:te_pa_ab_type ?= 138
+				var:te_pa_ab_type ?= 156
+				var:te_pa_ab_type ?= 221
+				var:te_pa_ab_type ?= 261
+				var:te_pa_ab_type ?= 264
+				var:te_pa_ab_type ?= 302
+				var:te_pa_ab_type ?= 326
+			}
+		}
+		localization_key = te_pa_cn_groups_military_industry
+	}
+	text = {
+		trigger = {
+			OR = {
+				var:te_pa_ab_type ?= 108
+				var:te_pa_ab_type ?= 117
+				var:te_pa_ab_type ?= 147
+				var:te_pa_ab_type ?= 290
+				var:te_pa_ab_type ?= 317
+			}
+		}
+		localization_key = te_pa_cn_groups_military_industry_ship_construction
+	}
+	text = {
+		trigger = {
+			OR = {
+				var:te_pa_ab_type ?= 17
+				var:te_pa_ab_type ?= 30
+				var:te_pa_ab_type ?= 31
+				var:te_pa_ab_type ?= 50
+				var:te_pa_ab_type ?= 90
+				var:te_pa_ab_type ?= 98
+				var:te_pa_ab_type ?= 132
+				var:te_pa_ab_type ?= 134
+				var:te_pa_ab_type ?= 149
+				var:te_pa_ab_type ?= 212
+				var:te_pa_ab_type ?= 213
+				var:te_pa_ab_type ?= 223
+				var:te_pa_ab_type ?= 225
+				var:te_pa_ab_type ?= 230
+				var:te_pa_ab_type ?= 235
+				var:te_pa_ab_type ?= 236
+				var:te_pa_ab_type ?= 255
+				var:te_pa_ab_type ?= 275
+				var:te_pa_ab_type ?= 307
+				var:te_pa_ab_type ?= 308
+			}
+		}
+		localization_key = te_pa_cn_groups_plantations
+	}
+	text = {
+		trigger = {
+			OR = {
+				var:te_pa_ab_type ?= 35
+			}
+		}
+		localization_key = te_pa_cn_groups_plantations_ranching
+	}
+	text = {
+		trigger = {
+			OR = {
+				var:te_pa_ab_type ?= 48
+				var:te_pa_ab_type ?= 75
+				var:te_pa_ab_type ?= 99
+				var:te_pa_ab_type ?= 102
+				var:te_pa_ab_type ?= 137
+				var:te_pa_ab_type ?= 153
+				var:te_pa_ab_type ?= 278
+				var:te_pa_ab_type ?= 300
+			}
+		}
+		localization_key = te_pa_cn_groups_power
+	}
+	text = {
+		trigger = {
+			OR = {
+				var:te_pa_ab_type ?= 152
+			}
+		}
+		localization_key = te_pa_cn_groups_ranching
+	}
+	text = {
+		trigger = {
+			OR = {
+				var:te_pa_ab_type ?= 12
+				var:te_pa_ab_type ?= 49
+				var:te_pa_ab_type ?= 291
+			}
+		}
+		localization_key = te_pa_cn_groups_ship_construction
+	}
+	text = {
+		localization_key = te_pa_cn_draw_groups_none
+	}
+}

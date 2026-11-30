@@ -427,7 +427,9 @@ class StructureTest(unittest.TestCase):
                                      "te_pa_ab_rival", "te_pa_ab_force", "te_pa_ab_expel", "te_pa_ab_n",
                                      # W2: a concession's row on its card (te_pa_ab_quiet, and the rules track's four)
                                      "te_pa_ab_quiet", "te_pa_ab_ceil", "te_pa_ab_price", "te_pa_ab_upk",
-                                     "te_pa_ab_st"))
+                                     "te_pa_ab_st",
+                                     # the Concessions track's C7: its draw and whether it pays for itself
+                                     "te_pa_ab_draw", "te_pa_ab_sf"))
                 or k in self.loc}
         self.assertGreater(len(keys), 60)
         for key in sorted(keys):

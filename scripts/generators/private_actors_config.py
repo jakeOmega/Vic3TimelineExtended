@@ -104,14 +104,32 @@ NUMBERS = {
     # modifier from the state pulse). The one piece of the relief line the owner has not ruled on (§ 18 open 2): set
     # it to 0 and the generator writes the family empty, or drop it in te_pa_relief_state_monthly.
     "relief_lift": 0.1,
-    # Concessions abroad (Task 9, § 7.1): a concession at strength 100 in a weaker country raises the throughput of
-    # each of its firm type's building types in that one state (te_pa_concession_<type>, a state modifier from the
-    # state pulse, as the harsh town's; probe 12 is the same question), and a trading post on the frontier speeds a
-    # colony its home country grows in the same state region (te_pa_post_<type>, state_colony_growth_speed_mult on
-    # that colony's state). First guesses: the harsh town's throughput, and a quarter faster colony growth.
-    "concession_throughput": 0.1,
+    # Concessions abroad (Task 9, § 7.1; the second pass's § 6.5, "What the host gets", and its Concessions track's
+    # C4): a concession at strength 100 under a legal basis draws investment to its state, the construction
+    # efficiency of each building group its firm type works in raised by concession_draw there
+    # (te_pa_concession_<type>, a state modifier from the state pulse; gen_private_actors.Plan.draw_groups), in
+    # proportion below 100 and none without a basis. It no longer raises the throughput of buildings it does not own.
+    # A first guess: +20% at full strength, the size of vanilla's unincorporated-state penalty to infrastructure and
+    # extraction the other way (-20%), twice the mod's directed credit (+10% country-wide). At 0 the generator writes
+    # the family with no lines and the card shows no figure (the concession_draw self-check's fallback). A trading
+    # post on the frontier speeds a colony its home country grows in the same state region (te_pa_post_<type>,
+    # state_colony_growth_speed_mult on that colony's state): a quarter faster, a first guess.
+    "concession_draw": 0.2,
     "post_colony_growth": 0.25,
+    # A concession's pull on the investment AI (second pass § 6.5, "What the host gets"; the owner, 2026-11-29:
+    # "making the investment logic favor locations with concessions might make sense"): at strength 100 under a legal
+    # basis, the ai_value of each firm building type in its state gains this much, for each building group its firm
+    # type draws to (te_pa_pull_<group>, te_pa_cn_pull_full; gen_pa_concession_pull.py), in proportion below 100. A
+    # first guess: two of the engine's base values (1000), between vanilla's +2500 for a building a five-year plan
+    # wants and +4000 for a state's first power plant. At 0 every ai_value is written with no pull line and the state
+    # writes nothing: the build to time the investment pass against.
+    "concession_pull": 2000,
 }
+
+# The concession's pull on vanilla's buildings (gen_pa_concession_pull.py): False writes its INJECT file with no
+# INJECT in it, the fallback if the engine turns out to sum an INJECTed ai_value with vanilla's field rather than
+# replace it (docs/testing/private-actors-playtest.md). The mod's own buildings keep their pull either way.
+CONCESSION_PULL_VANILLA = True
 
 # Concessions abroad (Task 9, § 7.1): a good whose main maker by gen_private_actors.goods_producers' rule (most of a
 # building's output value, then the earliest open) is not where a firm would look for it. Hardwood is a by-product of

@@ -47,6 +47,7 @@ building_synthetics_plant_silk = {
 			}
 			add = 2500
 		}
+		add = te_pa_gen_ai_pull_building_synthetics_plant_silk  # a concession's pull in this state (gen_pa_concession_pull.py)
 	}
 
 	possible = {
@@ -93,6 +94,7 @@ building_synthetics_plant_oil = {
 			}
 			add = 2500
 		}
+		add = te_pa_gen_ai_pull_building_synthetics_plant_oil  # a concession's pull in this state (gen_pa_concession_pull.py)
 	}
 
 	possible = {
@@ -138,6 +140,7 @@ building_synthetics_plant_rubber = {
 			}
 			add = 2500
 		}
+		add = te_pa_gen_ai_pull_building_synthetics_plant_rubber  # a concession's pull in this state (gen_pa_concession_pull.py)
 	}
 
 	possible = {
@@ -273,6 +276,7 @@ building_synthetics_plant_sugar = {
 			}
 			add = 2500
 		}
+		add = te_pa_gen_ai_pull_building_synthetics_plant_sugar  # a concession's pull in this state (gen_pa_concession_pull.py)
 	}
 
 	possible = {
@@ -318,6 +322,7 @@ building_synthetics_plant_drinks = {
 			}
 			add = 2500
 		}
+		add = te_pa_gen_ai_pull_building_synthetics_plant_drinks  # a concession's pull in this state (gen_pa_concession_pull.py)
 	}
 
 	possible = {
@@ -365,6 +370,13 @@ building_synthetics_plant_opium = {
 	}
 	ownership_type = self
 	background = "gfx/interface/icons/building_icons/backgrounds/building_panel_bg_monuments.dds"
+
+	# Private Actors (second pass § 6.5): the engine's base, and a concession's pull in this state
+	# (gen_pa_concession_pull.py)
+	ai_value = {
+		value = te_pa_gen_ai_base_value
+		add = te_pa_gen_ai_pull_building_synthetics_plant_opium
+	}
 }
 
 building_synthetics_plant_meat = {
@@ -390,6 +402,13 @@ building_synthetics_plant_meat = {
 	}
 	ownership_type = self
 	background = "gfx/interface/icons/building_icons/backgrounds/building_panel_bg_monuments.dds"
+
+	# Private Actors (second pass § 6.5): the engine's base, and a concession's pull in this state
+	# (gen_pa_concession_pull.py)
+	ai_value = {
+		value = te_pa_gen_ai_base_value
+		add = te_pa_gen_ai_pull_building_synthetics_plant_meat
+	}
 }
 
 building_synthetics_plant_fruit = {
@@ -416,6 +435,13 @@ building_synthetics_plant_fruit = {
 	}
 	ownership_type = self
 	background = "gfx/interface/icons/building_icons/backgrounds/building_panel_bg_monuments.dds"
+
+	# Private Actors (second pass § 6.5): the engine's base, and a concession's pull in this state
+	# (gen_pa_concession_pull.py)
+	ai_value = {
+		value = te_pa_gen_ai_base_value
+		add = te_pa_gen_ai_pull_building_synthetics_plant_fruit
+	}
 }
 
 building_synthetics_plant_biomass = {
@@ -441,6 +467,13 @@ building_synthetics_plant_biomass = {
 	}
 	ownership_type = self
 	background = "gfx/interface/icons/building_icons/backgrounds/building_panel_bg_monuments.dds"
+
+	# Private Actors (second pass § 6.5): the engine's base, and a concession's pull in this state
+	# (gen_pa_concession_pull.py)
+	ai_value = {
+		value = te_pa_gen_ai_base_value
+		add = te_pa_gen_ai_pull_building_synthetics_plant_biomass
+	}
 }
 
 building_electrics_industry_radio = {
@@ -479,6 +512,7 @@ building_electrics_industry_radio = {
 			}
 			add = 2500
 		}
+		add = te_pa_gen_ai_pull_building_electrics_industry_radio  # a concession's pull in this state (gen_pa_concession_pull.py)
 	}
 
 	possible = {
@@ -511,6 +545,13 @@ building_electrics_industry_appliances = {
 	}
 	ownership_type = self
 	background = "gfx/interface/icons/building_icons/backgrounds/building_panel_bg_monuments.dds"
+
+	# Private Actors (second pass § 6.5): the engine's base, and a concession's pull in this state
+	# (gen_pa_concession_pull.py)
+	ai_value = {
+		value = te_pa_gen_ai_base_value
+		add = te_pa_gen_ai_pull_building_electrics_industry_appliances
+	}
 }
 
 building_electronic_components_and_semiconductor_industry = {
@@ -536,6 +577,13 @@ building_electronic_components_and_semiconductor_industry = {
 	}
 	ownership_type = self
 	background = "gfx/interface/icons/building_icons/backgrounds/building_panel_bg_monuments.dds"
+
+	# Private Actors (second pass § 6.5): the engine's base, and a concession's pull in this state
+	# (gen_pa_concession_pull.py)
+	ai_value = {
+		value = te_pa_gen_ai_base_value
+		add = te_pa_gen_ai_pull_building_electronic_components_and_semiconductor_industry
+	}
 }
 
 building_software_industry = {
@@ -557,6 +605,13 @@ building_software_industry = {
 	required_construction = construction_cost_very_high
 	ownership_type = self
 	background = "gfx/interface/icons/building_icons/backgrounds/building_panel_bg_monuments.dds"
+
+	# Private Actors (second pass § 6.5): the engine's base, and a concession's pull in this state
+	# (gen_pa_concession_pull.py)
+	ai_value = {
+		value = te_pa_gen_ai_base_value
+		add = te_pa_gen_ai_pull_building_software_industry
+	}
 }
 
 building_robotics_industry = {
@@ -582,6 +637,13 @@ building_robotics_industry = {
 	}
 	ownership_type = self
 	background = "gfx/interface/icons/building_icons/backgrounds/building_panel_bg_monuments.dds"
+
+	# Private Actors (second pass § 6.5): the engine's base, and a concession's pull in this state
+	# (gen_pa_concession_pull.py)
+	ai_value = {
+		value = te_pa_gen_ai_base_value
+		add = te_pa_gen_ai_pull_building_robotics_industry
+	}
 }
 
 building_advanced_material_fabricator = {
@@ -608,6 +670,13 @@ building_advanced_material_fabricator = {
 	}
 	ownership_type = self
 	background = "gfx/interface/icons/building_icons/backgrounds/building_panel_bg_monuments.dds"
+
+	# Private Actors (second pass § 6.5): the engine's base, and a concession's pull in this state
+	# (gen_pa_concession_pull.py)
+	ai_value = {
+		value = te_pa_gen_ai_base_value
+		add = te_pa_gen_ai_pull_building_advanced_material_fabricator
+	}
 }
 
 building_aerospace_industry = {
@@ -631,4 +700,11 @@ building_aerospace_industry = {
 	required_construction = construction_cost_mega_high
 	ownership_type = self
 	background = "gfx/interface/icons/building_icons/backgrounds/building_panel_bg_monuments.dds"
+
+	# Private Actors (second pass § 6.5): the engine's base, and a concession's pull in this state
+	# (gen_pa_concession_pull.py)
+	ai_value = {
+		value = te_pa_gen_ai_base_value
+		add = te_pa_gen_ai_pull_building_aerospace_industry
+	}
 }

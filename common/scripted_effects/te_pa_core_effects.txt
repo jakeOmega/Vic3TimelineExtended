@@ -24,7 +24,7 @@
 #   te_pa_row (its row container) | te_pa_n_failing, te_pa_n_big (a notice's crossing, set until back below)
 #   te_pa_funds_fill (the tab's Funds bar, 0-1, written by te_pa_row_sync)
 #   Funds (second pass § 6.1): te_pa_ret_q, te_pa_rent_q (the quarter's retained sum and its cartel's part);
-#   te_pa_inc_<src>_acc / _y (income by source: ret, rent, conc, relief, other) and te_pa_out_<use>_acc / _y
+#   te_pa_inc_<src>_acc / _y (income by source: ret, rent, conc, relief, other, trade) and te_pa_out_<use>_acc / _y
 #   (spending by use: points, upkeep, found, camp, tech, labor, abroad, other), the year so far and the last year
 
 # ---------------------------------------------------------------------------
@@ -141,6 +141,9 @@ te_pa_monthly = {
 		te_pa_move_settle = yes
 		# Task 5a: an election a month past its end is settled; the tab's campaign flag (te_pa_politics_effects.txt).
 		te_pa_politics_monthly = yes
+		# The Concessions track's C5: a petition for investment rights told to those it concerns, and the pledges of
+		# rights kept, broken or lapsed (te_pa_rights_effects.txt).
+		te_pa_rights_monthly = yes
 		# Task 8: a petition for relief opens Task 5b's record; the Boldness swing's expiry (te_pa_relief_effects.txt).
 		te_pa_relief_monthly = yes
 		# Task 9: an expulsion this country declared against a foreign concession counts down (te_pa_abroad_effects.txt).
@@ -156,6 +159,13 @@ te_pa_monthly = {
 		remove_variable = te_pa_press_in_pulse
 		te_pa_ov_refresh = yes
 		te_pa_debug_monthly = yes
+	}
+	# The Concessions track's C3: a country with no market (it has lost every state) runs no quarter, so its Concession
+	# Privileges' one refresh site (te_pa_cn_host_refresh) never comes again: the charge goes here, in the same guard.
+	else_if = {
+		limit = { has_modifier = te_pa_cn_host_privileges }
+		remove_modifier = te_pa_cn_host_privileges
+		te_pa_drop = { VAR = te_pa_cn_priv_wk }
 	}
 }
 
@@ -595,7 +605,7 @@ te_pa_quarter = {
 	every_company = {
 		limit = { has_variable = te_pa_init }
 		# Second pass § 6.3: the quarter's income first, so the holdings' buying knows half of it (te_pa_strength_effects.txt);
-		# a concession's yield joins the next quarter's.
+		# a concession's privilege is paid at its own step in te_pa_abroad_firm_quarter, after the buying at home.
 		te_pa_accrue = yes
 		te_pa_strength_quarter_start = yes
 		# Task 8: its relief line's payment and cost, its retrenchment's next cut, before the holdings' upkeep
@@ -625,6 +635,9 @@ te_pa_quarter = {
 	# (te_pa_abroad_effects.txt).
 	te_pa_ex_ai_quarter = yes
 	te_pa_ab_refresh = yes
+	# The Concessions track's C3: Concession Privileges, this country's cost of the foreign concessions in its states,
+	# from what each paid its firm a week at its last quarter (plan P11; te_pa_abroad_effects.txt).
+	te_pa_cn_host_refresh = yes
 	# Task 10: the country modifiers of defiance, a broken pledge, a reversal and a play pressed; an AI government's
 	# suit against a defiant firm (te_pa_protect_effects.txt).
 	te_pa_pr_quarter = yes
@@ -732,8 +745,9 @@ te_pa_wage_building = {
 # the pool holds, 0 once private ownership has ended, never below 0), and that sum leaves the home investment pool
 # now: staged on the firm (te_pa_ret_q) and copied to the owner through the saved scope's variable, never a saved
 # scope value. At the cap, or from an empty pool, the sum is 0 and nothing is debited. The sum is credited in its
-# three parts (the cartel's rents, the concessions' share, the rest), which add up to it; te_pa_rent_q keeps the
-# cartel's part for the Levy on Rents (te_pa_levy_quarter_value). Self-check funds_retained around the debit.
+# two parts (the cartel's rents, the rest), which add up to it; te_pa_rent_q keeps the cartel's part for the Levy on
+# Rents (te_pa_levy_quarter_value). A concession's privilege is its host's, paid at the concession's quarter
+# (te_pa_cn_pay, the Concessions track's C3), never out of this pool. Self-check funds_retained around the debit.
 te_pa_retain_quarter = {
 	set_variable = { name = te_pa_ret_q value = te_pa_retain_value }
 	set_variable = { name = te_pa_rent_q value = 0 }
@@ -749,16 +763,7 @@ te_pa_retain_quarter = {
 		}
 		te_pa_debug_retain_read = yes
 		te_pa_income = { AMOUNT = te_pa_ret_rent_value SRC = rent }
-		# The concessions' share from those kept quietly, for the row (te_pa_inc_conc_hid_acc, the firm's own).
-		set_variable = { name = te_pa_conc_hid_q value = te_pa_ret_conc_hid_value }
-		te_pa_income = { AMOUNT = te_pa_ret_conc_value SRC = conc }
 		te_pa_income = { AMOUNT = te_pa_ret_own_value SRC = ret }
-		if = {
-			limit = { NOT = { has_variable = te_pa_inc_conc_hid_acc } }
-			set_variable = { name = te_pa_inc_conc_hid_acc value = 0 }
-		}
-		change_variable = { name = te_pa_inc_conc_hid_acc add = var:te_pa_conc_hid_q }
-		remove_variable = te_pa_conc_hid_q
 	}
 }
 
@@ -771,6 +776,8 @@ te_pa_tally_year = {
 	te_pa_tally_move = { K = inc_conc }
 	te_pa_tally_move = { K = inc_relief }
 	te_pa_tally_move = { K = inc_other }
+	# The Concessions track's C3: a trading post's frontier trade, new money (te_pa_cn_pay).
+	te_pa_tally_move = { K = inc_trade }
 	te_pa_tally_move = { K = out_points }
 	te_pa_tally_move = { K = out_upkeep }
 	te_pa_tally_move = { K = out_found }
@@ -941,6 +948,8 @@ te_pa_row_sync = {
 	set_variable = { name = te_pa_move_shown_good value = te_pa_move_shown_good_value }
 	set_variable = { name = te_pa_move_shown_level value = te_pa_move_shown_level_value }
 	set_variable = { name = te_pa_pl_left value = te_pa_pl_left_value }
+	# The Concessions track's C7: the months left on a pledge of investment rights (te_pa_rights_effects.txt).
+	set_variable = { name = te_pa_rp_left value = te_pa_rp_left_value }
 	# Task 8: its relief line (months left, its weekly cost, what it has received) and its retrenchment's stage.
 	set_variable = { name = te_pa_rl_left value = te_pa_rl_left_value }
 	set_variable = { name = te_pa_rl_weekly_shown value = te_pa_rl_weekly_shown_value }
@@ -977,6 +986,7 @@ te_pa_row_sync = {
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_inc_conc_shown TO = te_pa_r_inc_conc }
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_inc_relief_y TO = te_pa_r_inc_relief }
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_inc_other_y TO = te_pa_r_inc_other }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_inc_trade_y TO = te_pa_r_inc_trade }
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_out_points_y TO = te_pa_r_out_points }
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_out_upkeep_y TO = te_pa_r_out_upkeep }
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_out_found_y TO = te_pa_r_out_found }
@@ -1132,6 +1142,11 @@ te_pa_row_sync = {
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_pl_dir TO = te_pa_r_pl_dir }
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_pl_begun TO = te_pa_r_pl_begun }
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_pl_left TO = te_pa_r_pl_left }
+		# The Concessions track's C7: a pledge of investment rights (C5), the state it is for, its host and the months
+		# left, on the firm's page under the law pledge (a firm may hold both).
+		te_pa_copy_scope = { FIRM = te_pa_sync_firm FROM = te_pa_rp_state TO = te_pa_r_rp_state }
+		te_pa_copy_scope = { FIRM = te_pa_sync_firm FROM = te_pa_rp_host TO = te_pa_r_rp_host }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_rp_left TO = te_pa_r_rp_left }
 		te_pa_copy_scope = { FIRM = te_pa_sync_firm FROM = te_pa_seat TO = te_pa_r_seat }
 		te_pa_copy_scope = { FIRM = te_pa_sync_firm FROM = te_pa_exec TO = te_pa_r_exec }
 		# Task 7: the throughput edge its laboratory gives now (its hover; 0 under a law that gives none) and its state.
@@ -1381,6 +1396,8 @@ te_pa_teardown = {
 	te_pa_abroad_teardown = yes
 	# Task 10: the four country modifiers, the redress, the protector countdown, the marks of moves abroad.
 	te_pa_protect_teardown = yes
+	# The Concessions track's C5: a petition for rights' mark (te_pa_rights_effects.txt); its pledges are kept.
+	te_pa_rights_teardown = yes
 	# The second pass's W3: every state's card lines and their index, once for the world (te_pa_card_effects.txt).
 	te_pa_cards_teardown = yes
 	if = {
@@ -1425,13 +1442,15 @@ te_pa_resume = {
 	# Task 4b: the state's actions' marks, a case's end among them, and the waits after a petition's answer
 	# (te_pa_actions_effects.txt).
 	te_pa_actions_resume = yes
+	# The Concessions track's C5: the government's pledges of investment rights (te_pa_rights_effects.txt).
+	te_pa_rights_resume = yes
 }
 
 # Company scope (scope:te_pa_home its country, which holds te_pa_off_gap: te_pa_resume). The month index the firm's
 # variable VAR holds moves on by the months the rule was off; nothing while it holds none. The seam for every section
 # that keeps month-stamped state across a rule-off (a deadline, a wait, the month of a last use): it adds its own
-# te_pa_<section>_resume = yes line to te_pa_resume, and that effect calls this once a variable (the concessions'
-# te_pa_rp_* on their branch, for one).
+# te_pa_<section>_resume = yes line to te_pa_resume, and that effect calls this once a variable (te_pa_rights_resume's
+# te_pa_rp_until, for one).
 te_pa_month_shift = {
 	if = {
 		limit = { has_variable = $VAR$ }
@@ -1476,6 +1495,8 @@ te_pa_clear_firm = {
 	te_pa_abroad_clear = yes
 	# Task 10: its defiance, a protector countdown or a redress of its (te_pa_protect_effects.txt).
 	te_pa_protect_clear = yes
+	# The Concessions track's C5: its pledge of investment rights and its wait (te_pa_rights_effects.txt).
+	te_pa_rights_clear = yes
 	# Second pass § 6.1: its Funds are its own money, kept back from the investment pool; when it is wound up they go
 	# back to the pool (its owners), a relief line's last settlement among them, so none is lost with the firm.
 	save_scope_as = te_pa_wound_firm

@@ -278,9 +278,9 @@ class KindTest(unittest.TestCase):
         cls.end = block(MOVES_EFFECTS, "te_pa_move_end")
 
     def test_the_kinds_built_so_far(self):
-        # Task 4b's two, Task 5b's petition for a law or a tariff (3), Task 8's for relief (4) and Task 10's for
-        # protection abroad (5)
-        self.assertEqual(kinds(), {"charter": 1, "suit": 2, "law": 3, "relief": 4, "protection": 5})
+        # Task 4b's two, Task 5b's petition for a law or a tariff (3), Task 8's for relief (4), Task 10's for
+        # protection abroad (5) and the Concessions track's for investment rights abroad (6, Task C5)
+        self.assertEqual(kinds(), {"charter": 1, "suit": 2, "law": 3, "relief": 4, "protection": 5, "rights": 6})
 
     def test_each_kind_has_its_pieces(self):
         for token, code in kinds().items():
@@ -730,6 +730,97 @@ class ReviewFixesTest(unittest.TestCase):
         # E8: the Connections cost is taken after the action's own sync, so the cost syncs again.
         cost = block("common/scripted_effects/te_pa_workforce_effects.txt", "te_pa_arb_cost")
         self.assertLess(cost.index("te_pa_conn_set = { TO = te_pa_conn_after_arb WHY = ev }"), cost.index("te_pa_row_sync = yes"))
+
+
+
+def _system(path: Path) -> str:
+    """The system a file belongs to: te_pa_relief_values.txt and te_pa_relief_effects.txt are both relief's."""
+    return re.sub(r"_(values|effects|events)$", "", path.stem[len("te_pa_"):])
+
+
+class ReasonCodeTest(unittest.TestCase):
+    """No two reasons share a code. The Standing branch and the Concessions branch both took 17 on 2026-11-29 (a law
+    its government would not enact now; the state's rank against the host), and nothing failed until the merge; the
+    rights petition's moved up by one. One code, one meaning: the code list in te_pa_moves_values.txt names each code
+    once and in order, te_pa_ledger_why turns each into words of its own, and every value or effect that writes a code
+    (te_pa_ai_why_<kind>, te_pa_ai_withhold_<kind>, a literal te_pa_move_why) is one system's, but for the frame's 0
+    and 1 and the moot 16 that several kinds share by design."""
+
+    SHARED = {0, 1, 16}
+    # Codes with no words of their own: 0 says nothing, and 16's line is te_pa_ledger_move_31_moot.
+    WORDLESS = {0, 16}
+    # One reason in two kinds' terms, two codes by design: the executive's interest group in government, the
+    # protection petition's (15) and the rights petition's (21).
+    SAME_WORDS = ({15, 21},)
+
+    @classmethod
+    def setUpClass(cls):
+        values = text(MOVES_VALUES)
+        start = values.index("# Why an answer was given")
+        end = values.index("# Later tasks add theirs from", start)
+        cls.listed = [int(c) for c in re.findall(r"(?:^#\s+|\s{2,})(\d+) (?=[a-z])", values[start:end], re.M)]
+        cls.next_free = int(re.search(r"# Later tasks add theirs from (\d+)\.", values[end:]).group(1))
+        why = next(v for k, v in items(parse(CUSTOM_LOC)) if k == "te_pa_ledger_why")
+        cls.branches = []
+        for k, v in items(why):
+            if k != "text":
+                continue
+            body = dict(items(v))
+            code = None
+            if "trigger" in body:
+                code = int(dict(items(body["trigger"]))["var:te_pa_l_why"])
+            cls.branches.append((code, body["localization_key"]))
+        cls.loc = {}
+        for path in sorted((ROOT / "localization" / "english").glob("*.yml")):
+            for m in re.finditer(r'(?m)^ (te_pa_why_\w+):0 "(.*)"$', path.read_text(encoding="utf-8-sig")):
+                cls.loc[m.group(1)] = m.group(2)
+        # who writes each code: the kinds' script values, and the effects and events that set one outright
+        cls.writers = {}
+        for path in sorted((ROOT / "common" / "script_values").glob("te_pa_*.txt")):
+            for name, body in items(parse(path.relative_to(ROOT))):
+                if not re.fullmatch(r"te_pa_ai_(why|withhold)_\w+", name):
+                    continue
+                found = [body] if not isinstance(body, (dict, list)) else [v for k, v in walk(body) if k == "value"]
+                for v in found:
+                    if isinstance(v, str) and v.isdigit():
+                        cls.writers.setdefault(int(v), set()).add((_system(path), name))
+        for folder in ("common/scripted_effects", "events"):
+            for path in sorted((ROOT / folder).glob("te_pa_*.txt")):
+                for m in re.finditer(r"name = te_pa_move_why value = (\d+)\b", path.read_text(encoding="utf-8-sig")):
+                    cls.writers.setdefault(int(m.group(1)), set()).add((_system(path), path.name))
+
+    def test_the_list_names_each_code_once_in_order(self):
+        doubled = sorted({c for c in self.listed if self.listed.count(c) > 1})
+        self.assertEqual(doubled, [], "a code listed twice")
+        self.assertEqual(self.listed, list(range(self.next_free)), "the codes run 0 up, and the next free follows")
+
+    def test_each_code_has_words_of_its_own(self):
+        codes = [c for c, _key in self.branches if c is not None]
+        self.assertEqual(sorted({c for c in codes if codes.count(c) > 1}), [], "two branches for one code")
+        self.assertEqual(self.branches[-1][0], None, "the fallback last")
+        for code, key in self.branches:
+            if code is not None:
+                self.assertEqual(key, f"te_pa_why_{code}")
+        self.assertEqual(set(codes), set(self.listed) - self.WORDLESS)
+        by_text = {}
+        for c in codes:
+            by_text.setdefault(self.loc[f"te_pa_why_{c}"], set()).add(c)
+        same = [shared for shared in by_text.values() if len(shared) > 1]
+        self.assertEqual(sorted(map(sorted, same)), sorted(map(sorted, self.SAME_WORDS)), "two codes with the same words")
+
+    def test_each_code_is_one_systems(self):
+        self.assertTrue(self.writers)
+        self.assertLessEqual(set(self.writers), set(self.listed), "a code written that the list does not name")
+        for code, who in sorted(self.writers.items()):
+            if code in self.SHARED:
+                continue
+            with self.subTest(code=code):
+                self.assertEqual(len({system for system, _name in who}), 1, sorted(who))
+        # the rights petition's and the law's withholding stay apart, as the merge left them
+        self.assertEqual({s for s, _n in self.writers[17]}, {"politics"})
+        self.assertEqual({s for s, _n in self.writers[22]}, {"rights"})
+        for code in (18, 19, 20, 21):
+            self.assertEqual({s for s, _n in self.writers[code]}, {"rights"}, code)
 
 
 if __name__ == "__main__":

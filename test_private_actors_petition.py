@@ -333,9 +333,10 @@ class AIGrantTest(unittest.TestCase):
         self.assertRegex(withheld, r"else_if = \{\s*limit = \{ var:te_pa_ai_lean >= te_pa_ai_grant_line \}")
         self.assertIn("set_variable = { name = te_pa_move_why value = te_pa_ai_withhold_$KIND$ }", withheld)
         self.assertNotIn("te_pa_move_refuse", withheld)
-        # every kind has its value; only the law's withholds anything
+        # every kind has its value; the law's and rights' withhold (rights': WithholdTest in
+        # test_private_actors_rights.py), the others nothing
         values = te_pa("common/script_values")
-        for token in ("charter", "suit", "law", "relief", "protection"):
+        for token in ("charter", "suit", "law", "relief", "protection", "rights"):
             with self.subTest(kind=token):
                 self.assertIn(f"te_pa_ai_withhold_{token}", values)
         for token in ("charter", "suit", "relief", "protection"):

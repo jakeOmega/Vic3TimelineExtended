@@ -29,7 +29,11 @@ hand-set table in ``private_actors_config.py`` (§ 8.1's law table, the sector f
 * ``common/scripted_triggers/te_pa_gen_triggers.txt``: ``te_pa_gen_is_<feature>`` (company scope, reads the
   flag ``te_pa_gen_assess`` wrote), ``te_pa_gen_excluded_type`` (a type that is not a firm) and
   ``te_pa_gen_law_open_<law>`` (country scope: the country could move to the law), and
-  ``te_pa_gen_enacting_<lawgroup>`` (country scope: it is enacting a law of a covered group).
+  ``te_pa_gen_enacting_<lawgroup>`` (country scope: it is enacting a law of a covered group), and
+  ``te_pa_gen_cn_drawless`` (the firm type the concession_draw self-check names has no draw group), and
+  ``te_pa_gen_cn_type_drawless = { VAR }`` (any scope holding a firm type's number in ``VAR``: that type draws
+  nothing; the Concessions track's C7, for the surfaces), and ``te_pa_gen_cn_site_has`` (state scope: the state
+  still answers the firm's goal with its type's buildings, the search's test, for a kept pledge's opening).
 * ``common/script_values/te_pa_gen_values.txt``: the config's numbers (``te_pa_gen_<name>``); each good's
   signed price reading (``te_pa_gen_price_<good>``, country scope, and ``te_pa_gen_firm_price_<good>``, company
   scope through its owner); the staffing band and campaign share; ``te_pa_gen_stance_<law>`` for every covered
@@ -40,14 +44,23 @@ hand-set table in ``private_actors_config.py`` (§ 8.1's law table, the sector f
   readings (company scope): ``te_pa_gen_own_levels`` (the levels its headquarters owns of its building types,
   ``num_building_assets_of_type``), ``te_pa_gen_mkt_levels`` (those types' levels in every country of its home
   market), and, by its main output, ``te_pa_gen_world_share``, ``te_pa_gen_export_adv``, ``te_pa_gen_imp_share`` and
-  ``te_pa_gen_reach_local`` (1 for an output that cannot be traded, ``Plan.local_outputs``).
+  ``te_pa_gen_reach_local`` (1 for an output that cannot be traded, ``Plan.local_outputs``); and the concession's
+  readings (state scope, the Concessions track's C2): ``te_pa_gen_cn_owned_levels`` (the levels the home's investors
+  own of the firm type's plain building types in the state, the site's tier and privilege's multiple under a basis
+  for real investment); and
+  the draw's reads for its self-check (state scope, the Concessions track's C4): ``te_pa_gen_cn_draw_read`` (the
+  state's construction efficiency of the type's first draw group, ``Plan.draw_groups``) and
+  ``te_pa_gen_cn_draw_levels`` (the state's levels in that group).
 * Standing's resting level (second pass § 6.7, the owner's four sources of 2026-11-29): the values
   ``te_pa_gen_seat_own_levels`` (its seat's levels of its building types) and ``te_pa_gen_out_price_now`` (its main
   output's price over base, the seat's own for a local good); the effect ``te_pa_gen_wage_walk`` (its seat's
   buildings of its types, each with its type's jobs a level, ``Plan.jobs``); and the interest-group triggers
   ``te_pa_gen_ig_business_friendly`` / ``_hostile`` (``IG_BUSINESS`` and ``IDEOLOGY_BUSINESS``).
 * ``common/customizable_localization/te_pa_gen_custom_loc.txt``: a good's or a law's name from its index, read
-  from a script container (``NAME_LOCS``).
+  from a script container (``NAME_LOCS``); and ``te_pa_cn_draw_groups`` (container scope, an Abroad row or a
+  concession's state card line): the building groups a firm type's concession draws investment to, by the row's
+  ``te_pa_ab_type``, one generated loc key a set of groups (``te_pa_cn_groups_<groups>``, the groups' own names
+  spliced), the hand-written ``te_pa_cn_draw_groups_none`` for a type with none (the Concessions track's C7).
 * The trust and the foundation (plan Task 4; spec §§ 5.5, 6.1): one modifier a firm type each, since a modifier
   names its holding's firm and carries the throughput lines of the firm's own building types.
   - ``common/static_modifiers/te_pa_gen_modifiers.txt``: ``te_pa_cartel_<type>`` (open or exposed, "<company>
@@ -180,13 +193,21 @@ RELIEF_MULT_PREFIX = "te_pa_rm_"
 RELIEF_ICON = "gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds"
 RELIEF_LIFT_ICON = "gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds"
 RELIEF_BUDGET_MIRROR = "country_te_budget_expense_energy_industry_add"
-# Concessions abroad (Task 9): the concession in a weaker country, one state modifier a firm type (the throughput of its
-# building types in that state), and the trading post on the frontier, one a firm type (a colony's growth in the same
+# Concessions abroad (Task 9): the concession in another country, one state modifier a firm type (since the second
+# pass's Concessions track, C4, the draw of investment: the construction efficiency of the building groups its type works
+# in, DRAW_TYPE, in that state), and the trading post on the frontier, one a firm type (a colony's growth in the same
 # state region). organize_loc files their names by these prefixes, which the type's key, company_<name>, completes.
 CONCESSION_PREFIX = "te_pa_concession_"
 POST_PREFIX = "te_pa_post_"
 CONCESSION_ICON = "gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds"
 POST_ICON = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+# The draw's modifier type for a building group (Plan.draw_groups): vanilla generates one for each group that sets
+# construction_efficiency_modifier = yes, the mod registers its own four (mod_entity_modifier_types.txt).
+DRAW_TYPE = "building_group_{}_construction_efficiency_add"
+# The draw's groups by name on the surfaces (the Concessions track's C7): the custom loc, and its generated keys' prefix
+# (organize_loc's PA_GENERATED_PREFIXES files them; the fallback, te_pa_cn_draw_groups_none, is hand-written).
+DRAW_GROUPS_CUSTOM = "te_pa_cn_draw_groups"
+DRAW_GROUPS_PREFIX = "te_pa_cn_groups_"
 
 HEADER = (
     "# AUTO-GENERATED by scripts/generators/gen_private_actors.py - do not edit manually.\n"
@@ -686,6 +707,9 @@ class Plan:
     # Task 9: each good's main maker, the building type (not a flagship) whose base methods make the most of it a
     # level (good -> building), where a concession for Cheaper Inputs looks for its input
     producers: dict = None
+    # The Concessions track's C4: each sector building's chain of building groups, its own first, then each parent
+    # (Data.group_chain), which the draw of investment reads (draw_groups)
+    chains: dict = None
     # Standing's wage term (the owner's, 2026-11-29): each sector building type's jobs a level, the level_scaled
     # employment of its base methods (Building.jobs, which Sector.jobs averages), rounded
     jobs: dict = None
@@ -774,6 +798,32 @@ class Plan:
 
     def ig_index(self, ig: str) -> int:
         return self.igs.index(ig) + 1
+
+    def draw_groups(self, sector) -> tuple[str, ...]:
+        """The building groups a concession of the type draws investment to (second pass § 6.5, "What the host gets";
+        the Concessions track's C4): for each of its building types that is not a company flagship (Sector.plain, plan
+        P17: a flagship sits under bg_private_infrastructure and bg_infrastructure, so its group would speed every
+        railway and port in the state), the nearest group in its chain whose construction efficiency type
+        (DRAW_TYPE) a definition registers, each group once, in the buildings' order. A group with an ancestor already
+        in the list goes: a building group's modifier reaches its child groups' buildings, so each building is covered
+        once, by the broadest of the type's groups (Rosatom's nuclear plants, bg_clean_power under bg_power, through
+        bg_power). The first is the one the concession_draw self-check reads (te_pa_gen_cn_draw_read)."""
+        nearest: list[str] = []
+        above: dict[str, set] = {}
+        for building in sector.plain:
+            chain = (self.chains or {}).get(building, ())
+            for at, group in enumerate(chain):
+                if DRAW_TYPE.format(group) in self.registered:
+                    if group not in nearest:
+                        nearest.append(group)
+                        above[group] = set(chain[at + 1:])
+                    break
+        return tuple(g for g in nearest if not above[g] & set(nearest))
+
+    def drawless_types(self) -> list[str]:
+        """The firm types whose concession draws nothing: no building type of theirs but a flagship reaches a group
+        with a construction efficiency type (today the arts firms, whose buildings sit under bg_urban_facilities)."""
+        return [s.company for s in self.sectors if not self.draw_groups(s)]
 
     def missing_pol_str_types(self) -> list[str]:
         """``interest_group_<ig>_pol_str_mult`` for each interest group type no definition registers (vanilla
@@ -884,7 +934,7 @@ def build_plan(mod_state, root: Path = ROOT) -> Plan:
                 tuple(data.personality_traits()), tuple(data.character_ideologies()), registered_types(root),
                 entity_loc(root), igs, research, era_costs, buildings,
                 untradeable=frozenset(g for g in data.goods if _unwrap(_body(data.goods, g).get("tradeable")) == "no"),
-                producers=goods_producers(data),
+                producers=goods_producers(data), chains={b: tuple(data.group_chain(b)) for b in buildings},
                 jobs={b: round(read_building(data, b).jobs) for b in buildings})
 
 
@@ -1377,6 +1427,94 @@ def render_power_values(plan: Plan) -> str:
         local.append(f"\t{keyword} = {{ limit = {{ var:te_pa_g_out_good ?= {plan.good_index(g)} }} value = 1 }}  # {g}")
     local.append("}")
     return POWER_VALUES_PREAMBLE + "\n".join(_block(part) for part in (own, mkt, world, adv, imports, local))
+
+
+CONCESSION_VALUES_PREAMBLE = """\
+# Concessions abroad (second pass § 6.5; the Concessions track's C2). State scope, scope:te_pa_cn_firm the firm and
+# scope:te_pa_home its home saved: the search's candidate, or the concession's quarter with its slot loaded.
+#   te_pa_gen_cn_owned_levels  the levels the home country's investors own of the firm type's building types that are
+#                              not a flagship (Sector.plain) in the state ("levels_owned_by_country", in each
+#                              building): te_pa_cn_site_tier's second tier, and privilege's multiple where a basis
+#                              licenses real investment (te_pa_cn_priv_mult_value, the Concessions track's C3)
+# 0 for a firm of a type with no sector.
+"""
+
+
+def render_concession_values(plan: Plan) -> str:
+    owned = ["te_pa_gen_cn_owned_levels = {", "\tvalue = 0"]
+    for position, s in enumerate(plan.sectors):
+        keyword = "if" if position == 0 else "else_if"
+        if len(s.plain) == 1:
+            which = [f"\t\t\tlimit = {{ is_building_type = {s.plain[0]} }}"]
+        else:
+            which = ["\t\t\tlimit = {", "\t\t\t\tOR = {", *(f"\t\t\t\t\tis_building_type = {b}" for b in s.plain),
+                     "\t\t\t\t}", "\t\t\t}"]
+        owned += [f"\t{keyword} = {{",
+                  f"\t\tlimit = {{ scope:te_pa_cn_firm = {{ is_company_type = company_type:{s.company} }} }}",
+                  "\t\tevery_scope_building = {", *which,
+                  "\t\t\tadd = \"levels_owned_by_country(scope:te_pa_home)\"", "\t\t}", "\t}"]
+    return CONCESSION_VALUES_PREAMBLE + _block(owned + ["}"]) + "\n" + render_draw_reads(plan)
+
+
+DRAW_VALUES_PREAMBLE = """\
+# The draw of investment (second pass § 6.5, "What the host gets"; the Concessions track's C4), for the concession_draw
+# self-check (te_pa_cn_draw_debug_arm and _read, te_pa_abroad_effects.txt). State scope, the firm type numbered by the
+# global te_pa_sc_cnd_type; 0 for a type with no draw group (Plan.drawless_types, te_pa_gen_cn_drawless):
+#   te_pa_gen_cn_draw_read    the state's construction efficiency of the type's first draw group (Plan.draw_groups):
+#                             modifier:building_group_<group>_construction_efficiency_add, every source's sum
+#   te_pa_gen_cn_draw_levels  the state's levels of buildings in that group, whoever owns them
+"""
+
+
+def render_draw_reads(plan: Plan) -> str:
+    read = ["te_pa_gen_cn_draw_read = {", "\tvalue = 0"]
+    levels = ["te_pa_gen_cn_draw_levels = {", "\tvalue = 0"]
+    first = True
+    for position, s in enumerate(plan.sectors, 1):
+        groups = plan.draw_groups(s)
+        if not groups:
+            continue
+        keyword = "if" if first else "else_if"
+        first = False
+        limit = f"limit = {{ global_var:te_pa_sc_cnd_type ?= {position} }}"
+        read.append(f"\t{keyword} = {{ {limit} value = modifier:{DRAW_TYPE.format(groups[0])} }}  # {s.company}")
+        levels.append(f"\t{keyword} = {{ {limit} every_scope_building = {{ limit = {{ is_building_group = {groups[0]} }}"
+                      f" add = level }} }}  # {s.company}")
+    return DRAW_VALUES_PREAMBLE + _block(read + ["}"]) + "\n" + _block(levels + ["}"])
+
+
+def render_drawless_trigger(plan: Plan) -> str:
+    drawless = set(plan.drawless_types())
+    numbers = [f"\t\tglobal_var:te_pa_sc_cnd_type ?= {n}  # {s.company}"
+               for n, s in enumerate(plan.sectors, 1) if s.company in drawless]
+    lines = ["# Any scope. The firm type numbered by the global te_pa_sc_cnd_type draws nothing (Plan.drawless_types: its",
+             "# concession's modifier carries no construction efficiency line), so the concession_draw self-check passes it",
+             "# by (the Concessions track's C4).",
+             "te_pa_gen_cn_drawless = {"]
+    lines += ["\tOR = {", *numbers, "\t}"] if numbers else ["\talways = no"]
+    on_var = [f"\t\tvar:$VAR$ ?= {n}  # {s.company}" for n, s in enumerate(plan.sectors, 1) if s.company in drawless]
+    lines += ["}", "",
+              "# Any scope holding a firm type's number in the variable VAR (a slot's te_pa_c<N>_type, an Abroad row's",
+              "# te_pa_ab_type): that type draws nothing, so the surfaces show no draw for it (the Concessions track's C7).",
+              "te_pa_gen_cn_type_drawless = {"]
+    lines += ["\tOR = {", *on_var, "\t}"] if on_var else ["\talways = no"]
+    return _block(lines + ["}"])
+
+
+def render_site_has_trigger(plan: Plan) -> str:
+    """te_pa_gen_cn_site_has: the search's te_pa_cn_site_has for the firm's own type, its MAIN and IN as
+    te_pa_gen_cn_search passes them, so an opening outside the search (a kept pledge's, te_pa_rights_open) reads the
+    site again with the firm's type's buildings."""
+    cases = [f"\t\tAND = {{ scope:te_pa_cn_firm = {{ var:te_pa_g_type ?= {n} }} "
+             f"te_pa_cn_site_has = {{ MAIN = {s.expand[0]} IN = {plan.input_maker(s)} }} }}"
+             for n, s in enumerate(plan.sectors, 1)]
+    lines = ["# State scope (scope:te_pa_cn_firm the firm, its type numbered te_pa_g_type, scope:te_pa_home its country). The",
+             "# state still answers the firm's goal with its type's buildings, as the search reads it (te_pa_cn_site_has with",
+             "# te_pa_gen_cn_search's MAIN and IN): a kept pledge's opening reads it again (te_pa_rights_open), since the ask",
+             "# it was given about may be years old. A frontier state passes whatever the type, as in the search.",
+             "te_pa_gen_cn_site_has = {"]
+    lines += ["\tOR = {", *cases, "\t}"] if cases else ["\talways = no"]
+    return _block(lines + ["}"])
 
 
 STANDING_PREAMBLE = """\
@@ -1957,9 +2095,12 @@ RELIEF_MODIFIERS_PREAMBLE = """\
 
 CONCESSION_MODIFIERS_PREAMBLE = """\
 # Concessions abroad (Task 9, spec § 7.1), a pair a firm type, state modifiers at strength 100 from the state pulse
-# only. te_pa_concession_<type> sits in the state of a weaker country the concession is in: the throughput of each of
-# the firm's building types there (te_pa_gen_cn_apply). te_pa_post_<type> sits on the home country's colony state in
-# the state region of a trading post on the frontier: its colony grows faster (te_pa_gen_post_apply).
+# only. te_pa_concession_<type> sits in the state of another country the concession is in, while it stands under a
+# legal basis: the draw of investment (second pass § 6.5, "What the host gets"; its Concessions track's C4), the
+# construction efficiency of each building group the firm type works in (Plan.draw_groups) raised there, so that
+# state is a better place to build them (te_pa_gen_cn_apply). A type with no such group carries no line
+# (Plan.drawless_types). te_pa_post_<type> sits on the home country's colony state in the state region of a trading
+# post on the frontier: its colony grows faster (te_pa_gen_post_apply).
 """
 
 
@@ -2021,9 +2162,11 @@ def render_static_modifiers(plan: Plan) -> str:
                              "}"]))
     parts.append(CONCESSION_MODIFIERS_PREAMBLE)
     for s in plan.sectors:
-        tp = _modifier_value(cfg.NUMBERS["concession_throughput"])
+        draw = _modifier_value(cfg.NUMBERS["concession_draw"])
         parts.append(_block([f"{CONCESSION_PREFIX}{s.company} = {{", f"\ticon = {CONCESSION_ICON}",
-                             *(f"\t{b}_throughput_add = {tp}" for b in s.buildings), "}"]))
+                             *(f"\t{DRAW_TYPE.format(g)} = {draw}" for g in plan.draw_groups(s)
+                               if cfg.NUMBERS["concession_draw"]),
+                             "}"]))
         parts.append(_block([f"{POST_PREFIX}{s.company} = {{", f"\ticon = {POST_ICON}",
                              f"\tstate_colony_growth_speed_mult = {_modifier_value(cfg.NUMBERS['post_colony_growth'])}",
                              "}"]))
@@ -2127,6 +2270,9 @@ def loc_entries(plan: Plan) -> dict[str, str]:
         group = _splice(plan, name.removeprefix("interest_group_").removesuffix("_pol_str_mult"))
         entries[name] = _name(plan, f"{group} [concept_political_strength]", True)
         entries[f"{name}_desc"] = f'0 "The political strength of the {group}"'
+    # The Concessions track's C7: the draw's groups by name (te_pa_cn_draw_groups).
+    for key, names in draw_groups_names(plan).items():
+        entries[key] = f'0 "{names}"'
     return entries
 
 
@@ -2605,8 +2751,9 @@ CONCESSION_PREFIX_DOC = """\
 # Concessions abroad (Task 9, spec § 7.1; te_pa_abroad_effects.txt calls these). A state holds at most two concessions,
 # slots 1 and 2, each with its firm type's number (te_pa_c<N>_type, te_pa_g_type). Scope: a state, from the state pulse
 # (te_pa_cn_state_monthly: ROOT is the state, which an add_modifier's multiplier resolves against). te_pa_gen_cn_apply
-# replaces slot N's concession modifier (te_pa_concession_<type>, "<company> Concession": the throughput of each of its
-# building types in the state) at te_pa_st_cn_mult<N>, while that is above 0; takes it off otherwise. The pulse runs
+# replaces slot N's concession modifier (te_pa_concession_<type>, "<company> Concession": the construction efficiency
+# of its type's building groups in the state, the draw of investment) at te_pa_st_cn_mult<N>, while that is above 0
+# (a slot under a legal basis and not kept quietly, te_pa_cn_mult_write); takes it off otherwise. The pulse runs
 # slot 2 before slot 1 and folds slot 2's multiplier into slot 1's when the two are one type, so a same-named add
 # never stacks. te_pa_gen_post_apply does the same for a trading post's colony growth on the home country's colony
 # state in the region (te_pa_post_<type>, "<company> Trading Post", te_pa_st_post_type at te_pa_st_post_mult).
@@ -2787,6 +2934,8 @@ def render_triggers(plan: Plan) -> str:
     parts.append(render_trust_triggers(plan))
     parts.append(render_charter_trigger(plan))
     parts.append(render_town_reads(plan)[0])
+    parts.append(render_drawless_trigger(plan))
+    parts.append(render_site_has_trigger(plan))
     parts.append(render_politics_triggers(plan))
     parts.append(PETITION_PREAMBLE + render_petition_triggers(plan))
     parts.append(render_business_triggers(plan))
@@ -2944,6 +3093,7 @@ def render_values(plan: Plan) -> str:
     parts.append(render_temperament(plan))
     parts.append(render_seat_values(plan))
     parts.append(render_power_values(plan))
+    parts.append(render_concession_values(plan))
     parts.append(render_trust_values(plan))
     parts.append(render_town_reads(plan)[1])
     parts.append(render_politics_values(plan))
@@ -2978,7 +3128,39 @@ def render_custom_loc(plan: Plan) -> str:
             ]
         lines += ["\ttext = {", f"\t\tlocalization_key = {unknown[entry.kind]}", "\t}", "}"]
         parts.append(_block(lines))
+    parts.append(render_draw_groups_custom(plan))
     return "\n".join(parts)
+
+
+def draw_groups_key(groups) -> str:
+    """The generated loc key naming a set of draw groups (sorted by key, so a set is one key in any order)."""
+    return DRAW_GROUPS_PREFIX + "_".join(g.removeprefix("bg_") for g in sorted(groups))
+
+
+def draw_groups_names(plan: Plan) -> dict[str, str]:
+    """Each set of draw groups some firm type has: its key, and the groups' own names spliced, "A, B and C"."""
+    out = {}
+    for s in plan.sectors:
+        groups = sorted(plan.draw_groups(s))
+        if groups:
+            names = [f"${g}$" for g in groups]
+            out[draw_groups_key(groups)] = names[0] if len(names) == 1 else ", ".join(names[:-1]) + " and " + names[-1]
+    return out
+
+
+def render_draw_groups_custom(plan: Plan) -> str:
+    by_key: dict[str, list[int]] = {}
+    for n, s in enumerate(plan.sectors, 1):
+        if plan.draw_groups(s):
+            by_key.setdefault(draw_groups_key(plan.draw_groups(s)), []).append(n)
+    lines = ["# The building groups a firm type's concession draws investment to (Plan.draw_groups), by an Abroad row's",
+             "# or a concession line's te_pa_ab_type (the type's number): one key a set of groups.",
+             f"{DRAW_GROUPS_CUSTOM} = {{", "\ttype = container", "\trandom_valid = no"]
+    for key, numbers in sorted(by_key.items()):
+        lines += ["\ttext = {", "\t\ttrigger = {", "\t\t\tOR = {", *(f"\t\t\t\tvar:te_pa_ab_type ?= {n}" for n in numbers),
+                  "\t\t\t}", "\t\t}", f"\t\tlocalization_key = {key}", "\t}"]
+    lines += ["\ttext = {", "\t\tlocalization_key = te_pa_cn_draw_groups_none", "\t}", "}"]
+    return _block(lines)
 
 
 def plan_outputs(mod_state, root: Path = ROOT) -> dict[Path, str]:

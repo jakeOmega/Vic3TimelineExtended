@@ -1,5 +1,6 @@
 ﻿# Private Actors, concessions abroad: the triggers (docs/systems/mod_systems/private_actors.md § Abroad; spec §§ 7.1-7.3,
-# 7.6; plan Task 9). The effects are te_pa_abroad_effects.txt's, the numbers te_pa_abroad_values.txt's.
+# 7.6; plan Task 9). The effects are te_pa_abroad_effects.txt's, the numbers te_pa_abroad_values.txt's. The legal bases
+# and closure (second pass § 6.5, the Concessions track's Task C1) are their own section below.
 
 # ---------------------------------------------------------------------------
 # A state's slots (state scope)
@@ -47,6 +48,24 @@ te_pa_cn_holds_firm = {
 	}
 }
 
+# Slot N stands on a legal basis (second pass § 6.5): the code its quarter read (te_pa_cn_basis_read), above 0. A slot
+# from the first version has none recorded until its first quarter, and reads as without one. What the basis licensed
+# goes with it: the Concessions track's privilege and draw read this.
+te_pa_cn_has_basis = {
+	has_variable = te_pa_c$N$_basis
+	var:te_pa_c$N$_basis > 0
+}
+
+# Slot N draws investment to its state (second pass § 6.5, "What the host gets"; the Concessions track's C4): it stands,
+# on a legal basis (plan P8: what the basis licensed goes with it), and is not kept quietly (its modifier names the
+# firm on the host's state). The saved basis, so read outside the slot's quarter: the state pulse's multiplier
+# (te_pa_cn_mult_write), the concession_draw self-check, the state card's figure (te_pa_k_cn_line).
+te_pa_cn_draws = {
+	has_variable = te_pa_c$N$_str
+	te_pa_cn_has_basis = { N = $N$ }
+	NOT = { te_pa_cn_is_quiet = { N = $N$ } }
+}
+
 # A slot is free (§ 7.1: at most two concessions a state).
 te_pa_cn_free_slot = {
 	OR = {
@@ -84,7 +103,8 @@ te_pa_cn_w_open = {
 # ---------------------------------------------------------------------------
 
 # A state the firm may open in: another country's, with a slot free, not its own already, its owner not at war with
-# the home. Nothing else forbids a site (§ 7.1's soft caps: te_pa_cn_site_factor prices the rest).
+# the home. The search then asks for a legal basis there and a host not closed (second pass § 6.5,
+# te_pa_cn_site_weigh); § 7.1's soft caps (te_pa_cn_site_factor) price the rest.
 te_pa_cn_site_ok = {
 	exists = owner
 	NOT = { owner = scope:te_pa_home }
@@ -138,6 +158,137 @@ te_pa_cn_rights = {
 	}
 }
 
+# ---------------------------------------------------------------------------
+# The legal bases and closure (second pass § 6.5, "Where one may open" and "Closed"; the Concessions track, Task C1)
+# ---------------------------------------------------------------------------
+#
+# A concession stands on a legal basis its firm's home country holds in the host (the owner: "the company cannot invest
+# just anywhere"). Each basis is a trigger in state scope on the scopes te_pa_cn_basis_write saves:
+# scope:te_pa_cn_bstate the state, scope:te_pa_cn_bhost its owner, with scope:te_pa_home and scope:te_pa_cn_firm saved
+# by the caller. They read no other scope, so the search (which saves no host) and the quarter read them alike.
+# te_pa_cn_basis_code (te_pa_abroad_values.txt) gives the first that holds as a code, 0-6:
+#   1 the host is a subject of the home        2 the host granted the home investment rights (a treaty article)
+#   3 a power bloc opening investment to it     4 a Corporate Concessions article naming this firm
+#   5 the open world (Globalization, the host not closed)       6 the frontier (a decentralized host)
+# Codes 1-3 license real investment by the engine as well as the concession; 4 licenses that firm's concession only, 5
+# a concession; 6 a trading post.
+
+# The host is a subject of the home.
+te_pa_cn_b_subject = {
+	scope:te_pa_cn_bhost = { is_subject_of = scope:te_pa_home }
+}
+
+# The host granted the home investment rights: vanilla's foreign_investment_rights article, source the host, target the
+# home (te_pa_cn_rights's form, on the saved host; te_pa_cn_rights itself stays for the price).
+te_pa_cn_b_treaty = {
+	scope:te_pa_cn_bhost = {
+		any_scope_treaty = {
+			any_scope_article = {
+				has_type = foreign_investment_rights
+				source_country = scope:te_pa_cn_bhost
+				target_country = scope:te_pa_home
+			}
+		}
+	}
+}
+
+# The home's power bloc holds Foreign Investment III, IV or V (a tier replaces the one below and restates its rule), the
+# host is a member, and the host is of lower rank than the home: vanilla's lower-rank investment rule, read as
+# acquire_monopoly_for_company reads it.
+te_pa_cn_b_bloc = {
+	scope:te_pa_home.power_bloc ?= {
+		OR = {
+			has_principle = principle:principle_foreign_investment_3
+			has_principle = principle:principle_foreign_investment_4
+			has_principle = principle:principle_foreign_investment_5
+		}
+		any_power_bloc_member = { this = scope:te_pa_cn_bhost }
+		scope:te_pa_cn_bhost = { country_rank < scope:te_pa_home.country_rank }
+	}
+}
+
+# A Corporate Concessions article in force, source the host, target the home, naming this firm: two firms of one home
+# in one state read it apart (the concession's firm is the slot's, saved by its quarter).
+te_pa_cn_b_cc = {
+	scope:te_pa_cn_bhost = {
+		any_scope_treaty = {
+			any_scope_article = {
+				has_type = corporate_concessions
+				source_country = scope:te_pa_cn_bhost
+				target_country = scope:te_pa_home
+				input_company ?= scope:te_pa_cn_firm
+			}
+		}
+	}
+}
+
+# The open world (the owner: "allowing investment by default, if not explicitly forbidden, beyond a certain point"): the
+# home has researched Globalization, and the host is not closed to it.
+te_pa_cn_b_open = {
+	scope:te_pa_home = { has_technology_researched = globalization }
+	scope:te_pa_cn_bhost = { NOT = { te_pa_cn_host_closed = { HOME = scope:te_pa_home } } }
+}
+
+# The frontier: a decentralized host, and a home with a colonial affairs law other than No Colonial Affairs and an
+# interest in the state's strategic region (te_pa_cn_ceiling_value's interest form, on the saved state).
+te_pa_cn_b_frontier = {
+	scope:te_pa_cn_bhost = { is_country_type = decentralized }
+	scope:te_pa_home = {
+		NOT = { has_law = law_type:law_no_colonial_affairs }
+		any_scope_held_interest_marker = {
+			region ?= { any_scope_state = { this = scope:te_pa_cn_bstate } }
+		}
+	}
+}
+
+# State scope, after te_pa_cn_basis_scopes saved scope:te_pa_cn_bstate and scope:te_pa_cn_bhost (with scope:te_pa_home
+# and scope:te_pa_cn_firm saved by the caller). Any legal basis holds there: te_pa_cn_basis_code above 0, read as a
+# trigger, so a tooltip walk reads it as a click does (te_pa_answer_rights_grant's hover) and a script value can read
+# it too (te_pa_ai_withhold_rights). The code's own reading: the frontier, or a host that is no decentralized nation
+# (one has no treaties or bloc, plan P3) and any of the five others. test_private_actors_basis.py holds the two alike.
+te_pa_cn_basis_any = {
+	exists = scope:te_pa_cn_bhost
+	OR = {
+		te_pa_cn_b_frontier = yes
+		AND = {
+			scope:te_pa_cn_bhost = { NOT = { is_country_type = decentralized } }
+			OR = {
+				te_pa_cn_b_subject = yes
+				te_pa_cn_b_treaty = yes
+				te_pa_cn_b_bloc = yes
+				te_pa_cn_b_cc = yes
+				te_pa_cn_b_open = yes
+			}
+		}
+	}
+}
+
+# Country scope, the host. Closed to the firms of HOME (the owner: closed by law, "plus maybe blocking companies from
+# countries you are embargoing"; Expel stays for single firms): a trade policy closed to foreigners (Isolationism, the
+# Canton System, Sakoku), an economic system without private ownership, or an embargo between the two in either
+# direction (no is_initiator). Closure is a country's (plan P4): a decentralized nation is never closed, since its
+# frontier stands on the home's own law. It takes away the open world's basis (te_pa_cn_b_open) and the opening of a
+# new concession under any basis (te_pa_cn_site_weigh); bases 1-4 stand.
+te_pa_cn_host_closed = {
+	NOT = { is_country_type = decentralized }
+	OR = {
+		te_pa_cn_trade_closed = yes
+		te_pa_private_ownership_ended = yes
+		has_diplomatic_pact = { who = $HOME$ type = embargo }
+	}
+}
+
+# State scope, a candidate with no legal basis (scope:te_pa_home). A host that could grant the firm's home one (second
+# pass § 6.5, "The petition for investment rights"; the Concessions track's C2): a country (plan P23: a decentralized
+# nation's only basis is the frontier, which stands on the home's own law and interest), and not closed to the home,
+# which forbids an opening under any basis. The search keeps the best such site as the firm's ask (te_pa_cn_ask).
+te_pa_cn_ask_ok = {
+	owner = {
+		NOT = { is_country_type = decentralized }
+		NOT = { te_pa_cn_host_closed = { HOME = scope:te_pa_home } }
+	}
+}
+
 # State scope (scope:te_pa_cn_host, scope:te_pa_cn_firm). A firm of the host's own with A Protected Market as its goal,
 # in the concession firm's good or its main building type, presses its government to expel the foreigners (§ 7.3: the
 # host's mirror of this chain).
@@ -176,7 +327,7 @@ te_pa_cn_expel_on = {
 # ---------------------------------------------------------------------------
 
 # Opening a concession (§ 7.1), opportunistic (te_pa_act, after the goal's verb): a firm seeking Cheaper Inputs or
-# Dominance, with room for another, not retrenching, private ownership standing at home, the wait since its last
+# Dominance, with room for another (fewer than two on a legal basis: te_pa_v_cn_based_n), not retrenching, private ownership standing at home, the wait since its last
 # look over, and funds to spare for the cheapest site. The search is the effect's (te_pa_do_open_concession).
 # te_pa_can_open_concession in everything but money (second pass § 6.3: te_pa_note_short marks the turn short of Funds when this
 # holds and te_pa_can_open_concession does not).
@@ -185,7 +336,7 @@ te_pa_can_open_concession_but_money = {
 		var:te_pa_goal ?= 1
 		var:te_pa_goal ?= 5
 	}
-	te_pa_v_cn_n < te_pa_cn_max_firm
+	te_pa_v_cn_based_n < te_pa_cn_max_firm
 	te_pa_retrenching = no
 	owner = { te_pa_private_ownership_ended = no }
 	te_pa_wait_over = { VAR = te_pa_cn_again }
