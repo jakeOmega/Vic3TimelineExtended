@@ -6387,8 +6387,11 @@ alert's picture inside its button, with invisible buttons over it, each shown fo
 Actors petitions open the window on the firm's page, a move abroad the Private Actors tab (#2179). Keep the alert's
 `open_panel`: it is what a click does if the names never match, and an observer's click. Write the `_action` text as
 where the click leads, since the tooltip prints it after "Click to open the", and keep the alert's name plain words.
-Adding an alert to the hook is its name in a button's `visible` and its `_action` text; unverified in game until
-`docs/testing/private-actors-playtest.md` items 330 to 334 are seen.
+Adding an alert to the hook is its name in a button's `visible` and its `_action` text. Seen in game on 2026-11-30
+(1.15.2, QA harness run 20261130T223032Z): the names compare equal and the buttons take the click
+(`docs/testing/private-actors-playtest.md` items 330 and 331). While a popup is open, its click-outside backdrop covers
+the top bar, so a first click on an alert only closes the popup. `gui.log` held no "already registered" line for the
+redefined type: the proof is the behavior.
 
 ## `start_privately_funded_building_construction` Takes a Literal Building and No Investor, and Queues Past the Engine's 1,000
 

@@ -21,10 +21,10 @@
 ### as before, which is why each alert type keeps one.
 ###
 ### WHY A 00_ FILE. A type's name is global, and the engine keeps the first
-### definition it reads and logs each later one in gui.log as "Type 'X'
-### already registered at '<file>'"; a 00_ mod file is read before vanilla's
-### (gotcha #30 in docs/guides/gui_modding_guide.md). Vanilla's file stays
-### vanilla's.
+### definition it reads; a 00_ mod file is read before vanilla's (gotcha #30
+### in docs/guides/gui_modding_guide.md). Vanilla's file stays vanilla's. The
+### proof here is the behavior: on 1.15.2 gui.log held no "already
+### registered" line for this type (2026-11-30), though ours won.
 ###
 ### COMPATIBILITY. One vanilla type of four lines. The Community Mod
 ### Framework redefines the whole `topfrontend` type (00_com_topfrontend.gui,
@@ -38,10 +38,22 @@
 ### line), and its `_action` text, which the alert's tooltip prints after
 ### "Click to open the".
 ###
+### WHILE A POPUP IS OPEN (te_popup), its click-outside backdrop
+### (te_ui_popup, gui/te_widget_library.gui) covers the top bar on the popups
+### layer, so a first click on an alert only closes the popup, as a click
+### anywhere outside it does, and a second click reaches the alert.
+###
+### SEEN IN GAME on 2026-11-30 (1.15.2, Great Britain, QA harness run
+### 20261130T223032Z): the redefinition wins, the names compare equal, and the
+### buttons take the click: both petition alerts opened the window on the
+### firm's page, A Move Abroad the tab, with no companies panel and no log
+### line. Still to see: vanilla's alerts beside them, the right click, German,
+### the Community Mod Framework (docs/testing/private-actors-playtest.md, items
+### 332 to 334).
+###
 ### test_alert_clicks.py holds alert_icon to vanilla's (the fixture
 ### test_fixtures/vanilla_gui/topfrontend.gui, itself held to the install) and
-### each button to its alerts and to the opener it copies. Unverified in game:
-### docs/testing/private-actors-playtest.md, items 330 to 334.
+### each button to its alerts and to the opener it copies.
 
 types te_alert_clicks {
 	type alert_icon = icon {
@@ -83,10 +95,9 @@ types te_alert_clicks {
 	### whose Abroad section lists the concession and the move. Its firm may be
 	### another country's, and the window lists only ours (private_actors.md
 	### § The Window). As the state view's links open a tab: the tab, then the
-	### window; a popup open over it closes first.
+	### window. With a popup open the click never gets here (above).
 	type te_alert_click_pa_tab = te_alert_click {
 		visible = "[And( Not( GetMetaPlayer.IsObserver ), EqualTo_string( Alert.GetName, Localize( 'alert_te_pa_move_abroad_name' ) ) )]"
-		onclick = "[GetVariableSystem.Clear( 'te_popup' )]"
 		onclick = "[GetVariableSystem.Set( 'te_systems_window_tab', 'private_actors' )]"
 		onclick = "[GetVariableSystem.Set( 'com_open_window', 'te_systems_window' )]"
 	}

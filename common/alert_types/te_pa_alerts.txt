@@ -32,9 +32,10 @@
 # mod window, so gui/00_te_alert_clicks.gui lays a button over these alerts'
 # icons, matched by name (alert_<key>_name): the two petition alerts open the
 # Private Actors window on the petitioning firm's page, the move abroad the
-# Private Actors tab of the Timeline Extended window. `open_panel = companies`
-# stays as the fallback: an observer's click, and every click if the name
-# never matches in game (docs/testing/private-actors-playtest.md, item 330).
+# Private Actors tab of the Timeline Extended window (seen in game 2026-11-30,
+# docs/testing/private-actors-playtest.md items 330 and 331). `open_panel =
+# companies` stays as the fallback: an observer's click, and every click if a
+# later build's names stop matching.
 # Each `_action` text names where the click leads, since the tooltip prints it
 # after "Click to open the". A new alert here needs its name in one of those
 # buttons, and a renamed one keeps its click only if the GUI's name key

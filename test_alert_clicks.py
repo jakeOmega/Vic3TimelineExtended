@@ -11,8 +11,8 @@ test_fixtures/vanilla_gui/topfrontend.gui, held to the install where there is on
 hook rests on (the picture inside the button that opens the panel), each button to the alerts it names (alert types
 with a round icon, their name keys defined and plain text, so both sides of the comparison print the same string),
 and each destination to the opener it copies: the roster's arrow for the Private Actors window, the state view's tab
-links for the Timeline Extended window. Whether the comparison holds and the buttons take the click is for the game:
-docs/testing/private-actors-playtest.md, items 330 to 334.
+links for the Timeline Extended window. Seen in game on 2026-11-30 (QA harness run 20261130T223032Z): the comparison
+holds and the buttons take the click (docs/testing/private-actors-playtest.md, items 330 and 331; 332 to 334 open).
 """
 import difflib
 import json
@@ -300,8 +300,8 @@ class ClickTest(unittest.TestCase):
 
     def test_the_tab_click_opens_the_private_actors_tab(self):
         got = [re.sub(r"\s", "", x) for x in own_lines(self.bodies["te_alert_click_pa_tab"], "onclick")]
-        self.assertEqual(got, ["[GetVariableSystem.Clear('te_popup')]",
-                               "[GetVariableSystem.Set('te_systems_window_tab','private_actors')]",
+        # No Clear('te_popup'): an open popup's click-outside backdrop takes the click first (seen 2026-11-30).
+        self.assertEqual(got, ["[GetVariableSystem.Set('te_systems_window_tab','private_actors')]",
                                "[GetVariableSystem.Set('com_open_window','te_systems_window')]"])
         self.assertIn("private_actors", {tab.key for tab in window_gen.TABS})
         self.assertIn("GetVariableSystem.HasValue('com_open_window', 'te_systems_window')", _read(WINDOW))

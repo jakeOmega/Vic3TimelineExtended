@@ -1441,32 +1441,41 @@ played country `te_pa_move_firm` to one of its firms, `te_pa_move_kind` 1, `te_p
 `te_pa_move_hand` 1 for "A Firm's Petition" (yellow), then `te_pa_move_months` 1 and `te_pa_move_hand` 0 for "A
 Petition Falls Due" (red); and `te_pa_fm_months` 6, `te_pa_fm_kind` 5, `te_pa_fm_firm` that firm, `te_pa_fm_home`
 the country and `te_pa_fm_state` its capital for "A Move Abroad". GUI writes nothing to `debug.log`, so there is no
-self-check: these items are the check.
+self-check: these items are the check. Items 330 and 331 were seen on 2026-11-30 (vanilla 1.15.2, Great Britain,
+8 February 1836, QA harness run 20261130T223032Z, the branch's file loaded from a variant folder and the alerts
+raised by those variables), so the redefinition wins, the names compare equal and the buttons take the click.
 
-330. **A petition's alert opens the firm's page.** Click "A Firm's Petition": the Private Actors window opens on the
-    petitioning firm's page, its petition box at the top of the page's left column, and the Companies panel does not
-    open. The same for "A Petition Falls Due". If the Companies panel opens instead, item 333 says why. Fallback, if
-    the names never match: compare `Alert.GetAction` with the action text's `Localize` instead; if the buttons never
-    take the click: redefine `topfrontend` from the same file with the buttons as children of vanilla's own button,
-    which collides with the Community Mod Framework's `00_com_topfrontend.gui`.
-331. **A Move Abroad opens the tab.** Click it: the Timeline Extended window opens on the Private Actors tab, whose
-    Abroad section lists the move; the Companies panel does not open. With the Private Actors window open, the same
-    click closes it first.
+330. **A petition's alert opens the firm's page.** *Seen 2026-11-30* (run 20261130T223032Z): "A Firm's Petition"'s
+    hover ended "Click to open the Private Actors window on the firm's page", and the click opened the Private Actors
+    window on the East India Company's page with the petition box (Grant, Stand Aside, Refuse; 6 months left) and no
+    Companies panel; "A Petition Falls Due" did the same with 1 month left. If a later build opens the Companies
+    panel instead, item 333 says how to tell why. Fallbacks: if the names stop matching, compare `Alert.GetAction`
+    with the action text's `Localize`; if the buttons stop taking the click, redefine `topfrontend` from the same file
+    with the buttons as children of vanilla's own button, which collides with the Community Mod Framework's
+    `00_com_topfrontend.gui`.
+331. **A Move Abroad opens the tab.** *Seen 2026-11-30* (the same run): with no popup open, the click opened the
+    Timeline Extended window on the Private Actors tab, with no Companies panel, and the hover ended with the new
+    action text. While a popup is open (the Private Actors window, a chart, a Help page), the first click on any
+    alert only closes the popup, as a click anywhere outside it does: the popup's click-outside backdrop
+    (`te_ui_popup`) covers the top bar. A second click reaches the alert (seen twice). The same holds for the
+    petition alerts with the window open on another firm.
 332. **The rest of the alert is vanilla's.** On each of the three: the hover shows the alert's tooltip, ending "Click
     to open the Private Actors window on the firm's page" or "Click to open the Private Actors tab of the Timeline
-    Extended window"; a right click hides the alert, as on a vanilla alert; a click plays the alerts' sound. Note
-    whether the hover glow and the press animation play as on a vanilla alert beside them (the buttons sit inside
-    vanilla's, so they may not; cosmetic). A click on the alert's outermost ring, its last few pixels, opens the
-    Companies panel: expected, since the buttons cover the picture, 63 of the alert's 70. A vanilla alert ("No Active
-    Research", "Can Establish a new Company") and the mod's other alerts (Banking, the Nuclear tab, the Space Race's)
-    open their panels as before.
-333. **The logs.** `gui.log` after the launch holds `Type 'alert_icon' already registered at
-    'gui/00_te_alert_clicks.gui'` (vanilla's definition dropped, the mod's kept); `error.log` and `debug.log` hold no
-    line naming `00_te_alert_clicks.gui`, `alert_icon`, `EqualTo_string` or `Alert.`. With that line present and
-    item 330 failing, either the names did not compare equal or vanilla's button took the click. To tell which, give
-    `te_alert_click` a texture in a variant copy of the file (`texture = "gfx/interface/buttons/default_button_mousepress.dds"`
-    with `alpha = 0.5`): a square drawn over the three alerts and no other means the names match, and a click that
-    still opens the Companies panel then went to vanilla's button.
+    Extended window" (seen 2026-11-30); a right click hides the alert, as on a vanilla alert; a click plays the
+    alerts' sound. Note whether the hover glow and the press animation play as on a vanilla alert beside them (the
+    buttons sit inside vanilla's, so they may not; cosmetic). A click on the alert's outermost ring, its last few
+    pixels, opens the Companies panel: expected, since the buttons cover the picture, 63 of the alert's 70. A vanilla
+    alert ("No Active Research", "Can Establish a new Company") and the mod's other alerts (Banking, the Nuclear tab,
+    the Space Race's) open their panels as before.
+333. **The logs.** *Seen in part 2026-11-30*: `error.log` and `debug.log` held no line naming
+    `00_te_alert_clicks.gui`, `alert_icon`, `EqualTo_string`, `Alert.` or `te_pa_move_firm`. `gui.log` held no
+    "already registered" line at all (48 lines that session), though the redefinition plainly won: on 1.15.2 the
+    proof is the behavior, not that line. Still to see: the logs in a longer session with the alerts up. If item 330
+    or 331 fails on a later build, either the names did not compare equal or vanilla's button took the click. To tell
+    which, give `te_alert_click` a texture in a variant copy of the file
+    (`texture = "gfx/interface/buttons/default_button_mousepress.dds"` with `alpha = 0.5`): a square drawn over the
+    three alerts and no other means the names match, and a click that still opens the Companies panel then went to
+    vanilla's button.
 334. **Another language, and the Community Mod Framework.** In German (its translation memory gives the alerts'
     names their own words): the three clicks lead where items 330 and 331 say, since both sides of the comparison
     print the same key in the player's language. With the Community Mod Framework enabled (Workshop 3385002128),
