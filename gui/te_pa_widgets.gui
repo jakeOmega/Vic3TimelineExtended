@@ -871,7 +871,7 @@ types te_pa_widget_types
 
 	### A firm, ours or another country's, in a 20 square: our own opens its
 	### page (te_pa_firm_open_button), another's its page read-only. Not for an
-	### observer. The instance gives the Company as its datacontext, under a
+	### observer, and on our own country's tab only (below). The instance gives the Company as its datacontext, under a
 	### parent that tests the variable holding it is set; in "link_own" and
 	### "link_foreign" the visible that says whose firm it is, from what the
 	### line already holds (its Country, or the row's home), not the company's
@@ -881,17 +881,26 @@ types te_pa_widget_types
 		size = { 20 20 }
 		parentanchor = vcenter
 
+		### Our own country's tab only (the public tab's rule, test_te_system_tab_bodies.py's GuardTest: no control
+		### and no opener of a window that holds controls for another country): National Info's tab of another
+		### country draws no arrow to a firm. Our own tab's Abroad section still links a foreign firm's concession
+		### here, read-only.
 		widget = {
+			using = te_own_country_only
 			size = { 20 20 }
-			visible = "[And( Company.IsValid, Not( GetMetaPlayer.IsObserver ) )]"
 
-			te_pa_firm_open_button = {
-				block "link_own" {}
+			widget = {
 				size = { 20 20 }
-			}
-			te_pa_firm_view_button = {
-				block "link_foreign" {}
-				block "view_click" {}
+				visible = "[And( Company.IsValid, Not( GetMetaPlayer.IsObserver ) )]"
+
+				te_pa_firm_open_button = {
+					block "link_own" {}
+					size = { 20 20 }
+				}
+				te_pa_firm_view_button = {
+					block "link_foreign" {}
+					block "view_click" {}
+				}
 			}
 		}
 	}

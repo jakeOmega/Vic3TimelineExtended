@@ -1418,11 +1418,13 @@ United States under Antitrust Enforcement), the rule on, for a year or two.
 284. **An arrow to the laws.** Beside "Enacting:" in the tab's Politics section and the page's law being enacted:
     the Politics panel opens (its default tab). Note whether it shows the law being enacted; if not, the panel's
     laws tab name is the follow-up. Another country's tab in National Info shows no law arrow.
-285. **Another country's firm, read-only.** In National Info on another country's Private Actors tab, click the
-    arrow beside a firm in its Politics section or its Abroad section: the Private Actors window opens on that firm,
-    with a line "A firm of X, read-only" over its page, its figures, holdings and Watch line, and no posture buttons,
-    no action buttons and no petition box. Its concessions' card lists its own country's concessions. Click one of your own firms at the left: your firm's page returns, with its buttons. The
-    same from a foreign concession's line on your state's card. Note `error.log` and `debug.log` while the page
+285. **Another country's firm, read-only.** On your own tab's Abroad section, click the arrow beside a foreign
+    firm's concession in one of your states: the Private Actors window opens on that firm, with a line "A firm of X,
+    read-only" over its page, its figures, holdings and Watch line, and no posture buttons, no action buttons and no
+    petition box. Its concessions' card lists its own country's concessions. Click one of your own firms at the left:
+    your firm's page returns, with its buttons. The same from a foreign concession's line on your state's card, and
+    from a firm's line on another country's state's card. Another country's tab in National Info shows no arrow beside
+    any firm. Note `error.log` and `debug.log` while the page
     shows: a line naming `te_pa_view_cap` or `te_pa_view_rows` would mean the stored capital's country or the list
     does not reach the window (fallback: open the company's own panel instead). A firm dissolved while its page is
     open leaves the window's right side blank, with no log line.

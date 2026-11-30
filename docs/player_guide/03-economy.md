@@ -773,10 +773,10 @@ rest by strength. Three show at a time, and Show All lists the rest.
 
 An arrow beside a state's name, on the page, the cards and the Abroad section,
 opens that state and moves the map to it; one beside the law being enacted
-opens the Politics panel. An arrow beside a firm's name in the Politics
-section, the Abroad section or a state's card opens its page: your own firm's
-with its buttons, another country's read-only, as its government sees it and
-with none of the buttons.
+opens the Politics panel. An arrow beside a firm's name in your Politics and
+Abroad sections or on a state's card opens its page: your own firm's with its
+buttons, and a foreign firm's (one with a concession in your country)
+read-only, as its own government sees it and with none of the buttons.
 
 At the foot of a state's Overview, a Private Actors card lists what the firms
 hold in that state: your firms' headquarters and works there, a line for each
@@ -795,7 +795,7 @@ its concessions abroad and their rivals, bribes and expulsions, petitions and
 how they were answered, and your actions against a firm. A secret move's line reads "Author
 unknown: a firm …" until it is exposed. A line your Standing Orders caused ends
 "by standing order". National Info shows another country's tab, all of it but the
-petition box's and Standing Orders' buttons. The "?" in the header opens How Private Actors Work.
+petition box's and Standing Orders' buttons and the arrows to firms' pages. The "?" in the header opens How Private Actors Work.
 
 <!-- screenshot: the Private Actors window on one firm's page, its holdings' cards in view -->
 

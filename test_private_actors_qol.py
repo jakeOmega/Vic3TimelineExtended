@@ -312,6 +312,17 @@ class CrossLinkTest(unittest.TestCase):
                 self.assertEqual(table[slot], var)
                 self.assertIn(f"AddScope( 'te_pa_view_src', {source}.MakeScope )", m.group(0))
 
+    def test_a_firm_arrow_is_our_own_tabs(self):
+        """The public tab's rule (test_te_system_tab_bodies.py's GuardTest): the arrow executes a scripted GUI and
+        opens a window that holds controls, so it sits under te_own_country_only, on a widget of its own."""
+        link = no_comments(gui_type(self.gui, "te_pa_firm_link"))
+        guard = link.index("using = te_own_country_only")
+        self.assertLess(guard, link.index("te_pa_firm_open_button"))
+        self.assertLess(guard, link.index("te_pa_firm_view_button"))
+        # the guard's widget carries no visible of its own (that would replace the guard's)
+        guarded = block_at(link, link.rindex("widget = {", 0, guard) + len("widget = "))
+        self.assertNotIn("visible =", guarded.split("widget = {")[0])
+
     def test_the_view_is_kept_and_let_go(self):
         keep = no_comments(block(self.core, "te_pa_view_keep"))
         self.assertIn("add_to_variable_list = { name = te_pa_view_rows target = scope:te_pa_view_row }", keep)
