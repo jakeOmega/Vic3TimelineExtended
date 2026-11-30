@@ -623,11 +623,11 @@ te_pa_sa_troops = {
 te_pa_troops_cost = {
 	custom_tooltip = te_pa_troops_cost_tt
 	ig:ig_trade_unions ?= {
-		hidden_effect = { remove_modifier = te_pa_troops_unions }
+		hidden_effect = { remove_modifier_if_exists_effect = { MODIFIER = te_pa_troops_unions } }
 		add_modifier = { name = te_pa_troops_unions days = normal_modifier_time is_decaying = yes }
 	}
 	ig:ig_industrialists ?= {
-		hidden_effect = { remove_modifier = te_pa_troops_industrialists }
+		hidden_effect = { remove_modifier_if_exists_effect = { MODIFIER = te_pa_troops_industrialists } }
 		add_modifier = { name = te_pa_troops_industrialists days = normal_modifier_time is_decaying = yes }
 	}
 	scope:te_pa_act_firm ?= {

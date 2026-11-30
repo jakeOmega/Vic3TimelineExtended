@@ -356,7 +356,7 @@ class StructureTest(unittest.TestCase):
                               f"'te_pa_aw_goal_{n}_fig' )", self.loc[f"te_pa_aw_goal_{n}_tt"])
                 self.assertEqual(self.loc[f"te_pa_aw_goal_{n}_chance"],
                                  f"$te_pa_aw_goal_{n}_fig$\\nChance this turn: "
-                                 f"[ScriptContainer.GetVariableValue('te_pa_r_n_{g}')|+1]")
+                                 f"[ScriptContainer.GetVariableValue('te_pa_r_n_{g}')|+=1]")
 
     def test_a_rows_hovers_read_the_row_alone(self):
         """A tooltip inside a datamodel item renders with the item's datacontext only (gotcha #24): each hover

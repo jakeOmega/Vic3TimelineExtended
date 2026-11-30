@@ -730,8 +730,8 @@ te_pa_sn_seat_levels = {
 		}
 	}
 }
-# Wages: the share its turn measured (te_pa_wage_share) less a half, over a quarter, held to 1 either way, x 5; 0 with
-# no reading (no staffed building of its types at its seat, or no value added there).
+# Wages: the share its turn measured (te_pa_wage_share) less te_pa_sn_wage_mid (45%), over te_pa_sn_wage_span (40%),
+# held to 1 either way, x 5; 0 with no reading (no staffed building of its types at its seat, or no value added there).
 te_pa_sn_wage_value = {
 	value = 0
 	if = {

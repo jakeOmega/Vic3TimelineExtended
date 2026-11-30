@@ -1095,7 +1095,7 @@ class StandingBreakdownTest(unittest.TestCase):
 
 # The widest figure each format prints in a fixed cell: money (|D0) to a million, a percentage to 100, a signed
 # Boldness term to 40, a strength or a score to its top (100 x 1.5, the held goal's 15 and a chance of 5).
-FIGURES = {"D0": "999,999", "%0": "100%", "+%0": "+100%", "=%0": "+100%", "0": "170", "+0": "+40", "1": "99.9",
+FIGURES = {"D0": "999,999", "%0": "100%", "+%0": "+100%", "=%0": "+100%", "0": "170", "+0": "+40", "+=0": "+40", "1": "99.9",
            "+1": "+99.9", "+=1": "+99.9", "2": "1.50"}
 
 # The longest company names the game can show (2026-11-29, from vanilla 1.15.2's localization and its dynamic name
