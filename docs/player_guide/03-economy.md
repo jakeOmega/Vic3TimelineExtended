@@ -966,7 +966,9 @@ naming the firm with the largest one.
 
 Firms take sides on the laws their sectors weigh. While you enact one of them,
 the Politics section of the tab names the law and what the firms for and
-against it have put in, with the three that have put in most on each side. A
+against it have put in, with the three that have put in most on each side. The
+law's tooltip shows the same. Any other law's tooltip counts your firms for and
+against it and names the three with the most Market Power on each side. A
 firm whose goal is A Friendly Law puts money behind its side every year, and
 others only when the law weighs heavily on their sector, at half as much. When
 the enactment ends, every firm that paid for the winning side gains 5
