@@ -6418,3 +6418,31 @@ group type, whose key is its loc (`ig_landowners`), as Private Actors' campaign 
 ## Investment Rights from a Top Overlord Cover Its Subjects, and a Puppet Can Grant None Itself (1.15.2, Read Offline)
 
 Vanilla's `foreign_investment_rights` (`game/common/treaty_articles/07_foreign_investment_rights.txt`) shows two rules that decide who can grant a country investment rights in a subject. Its `possible`, with ROOT the granting source, refuses a subject whose top overlord has already granted the other party: `trigger_if = { limit = { is_subject = yes NOT = { is_subject_of = scope:other_country } } NOT = { scope:other_country = { any_scope_treaty = { binds = root.top_overlord any_scope_article = { has_type = foreign_investment_rights source_country = root.top_overlord } } } } }`. The overlord's grant therefore already covers the subject, as the owner reports from play: rights in Russia let him build in Iraq, Russia's puppet. Its `requirement_to_maintain` needs both parties `aggressive_diplomatic_plays_permitted = yes` (`DIPLOMATIC_PACT_REQUIREMENT_DIPLOMATIC_AUTONOMY`), so a puppet, vassal, colony, personal union or crown land holds none. A protectorate, tributary, dominion or chartered company may grant its own, unless its overlord already has. A script asking "does X hold rights in host H" must read H's own article **or** its top overlord's (source `H.top_overlord`, target X; Private Actors' `te_pa_cn_rights_held`). The party to deal with, the **grantor**, is the top overlord wherever H cannot start plays (`te_pa_rp_grantor_save`). Basis 1 needs no such change: `is_subject_of` is true of a subject-of-subject (engine docs, `triggers.log`). A firm asking a puppet's own government for rights it could never sign was the bug (the rights track's third pass, 2026-11-30). The self-check `rights_overlord_basis` tests the mod's reading (the `top_overlord ?=` scope and the `source_country = <host>.top_overlord` chain) against a walk of the overlord's treaties; that the engine's own investors build in the subject under the overlord's grant rests on the owner's report and vanilla's `possible`.
+
+## `enactment_chance_for_law` and `stall_chance_for_law` Store as Numbers by the Quoted Call; the Block Form Needs `target =`
+
+Two triggers read a law's chances in country scope, each on a scale of 0 to 1: `enactment_chance_for_law`, the chance an
+enactment of the law begun now would advance at a checkpoint (the game's Advance), and `stall_chance_for_law`, the
+chance it would stall (Stall). Vanilla's own estimate of a law's chance is the first less the second
+(`law_estimated_pass_chance`, `game/common/script_values/negotiation_values.txt`). Read in game on 2026-11-30, 1836
+Britain, advance and stall: Free Trade 0.246 and 0.356, Census Voting 0.305 and 0.098, Right to Associate 0.305 and
+0.19, Universal Suffrage 0.18 and 0.15; a law in force, or one the country cannot enact, reads 0.05 to advance (so 0.05
+says nothing about the chance), Protectionism 0.05 and 0, Command Economy 0.05 and 0.13.
+
+- **The block form compares and takes `target`:** `enactment_chance_for_law = { target = law_type:law_free_trade value
+  > 0.2 }`. Any other key for the law (`law =`, `type =`) loads without a word and reads 0, so a gate on it silently
+  never opens.
+- **The quoted call stores the exact number**, in three forms, each read in game: `set_variable = { name = x value =
+  "enactment_chance_for_law(law_type:law_free_trade)" }` (0.24576), `"root.enactment_chance_for_law(law_type:<law>)"`,
+  and with a law type saved as a scope first (`law_type:<law> = { save_scope_as = x }`),
+  `"root.enactment_chance_for_law(scope:x)"`, the form vanilla uses; `stall_chance_for_law` the same. In a script value, `add = "<the call>"`. As a
+  trigger the quoted form also compares, with `>` and `<`, not `>=` (`"enactment_chance_for_law(law_type:x)" > 0.2`).
+- **An enactment under way does not hide another law's readings:** with Census Voting being enacted, Free Trade still
+  read 0.24 and 0.35 and Right to Associate 0.30 and 0.19.
+
+Private Actors' campaign for a law reads both as numbers, one branch a law of its table (`te_pa_gen_want_chance`,
+`_stall`, `gen_private_actors.py`; `test_private_actors_campaign.py` holds every read to these forms), and a law is
+ripe for a firm's petition at an advance chance of 0.25 and a margin over stalling of 0.10, with the `law_camp_chance`
+self-check on the readings. Political movements' `political_movement_support` and `political_movement_radicalism` are
+fractions 0 to 1 too, and a movement's side on a law is `law_enactment_stance = { law = law_type:<law> value < neutral }`
+(or `> neutral`) in movement scope.

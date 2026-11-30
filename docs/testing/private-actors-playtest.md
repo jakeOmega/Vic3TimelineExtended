@@ -45,7 +45,9 @@ The owner's notes of 2026-11-30 add a petition abroad that says where (item 277)
 the parties (item 278).
 
 The third pass's rights track (2026-11-30) adds investment rights granted by an overlord, asks within reach and what
-would meet a petition (items 287 to 294, and the `rights_overlord_basis` self-check).
+would meet a petition (items 287 to 294, and the `rights_overlord_basis` self-check). The third pass's laws track adds
+the campaign for a law, its movement money and the rule once private ownership has ended (items 295 to 309, and the
+`law_camp_chance`, `law_camp_chance_enacting` and `law_camp_mv_modifier` self-checks).
 
 ## Self-checks
 
@@ -88,6 +90,9 @@ turn-time checks wait for 20 firms, so the first lines come within a few months 
 | `concession_draw` **OK 2026-11-29** (the same run: wanted 0.062, the state's sum moved 0.100 to 0.162) (plan facts 2 and 8; the Concessions track, Task C4) | armed in the state pulse at the first concession that draws (a legal basis, not kept quietly, strength 10 or more, of a firm type with a draw group) whose modifier was not on the month before (a new concession, a basis regained, a quiet one exposed), in a state with no other concession, before its modifier is applied: the state's construction efficiency of the type's first draw group (`before`, `te_pa_gen_cn_draw_read`) and the state's levels in that group (`levels`); read at that state's next monthly pulse, before the re-apply. A `TE_PA_INFO concession_draw_levels` line follows twelve months after arming | `after` is at least `before` plus 99% of `want` (the multiplier last applied times `concession_draw`): `te_pa_concession_<type>`'s `building_group_<group>_construction_efficiency_add`, at the multiplier held in `var:te_pa_st_cn_mult<N>`, reaches the state's sum and `modifier:` reads it in state scope; `after` minus `before` equal to `want` says nothing else moved it. The info line's `levels` then and a year on (whoever built them) are data for the owner on whether the draw brings investment, not a verdict | `after` short: the multiplier didn't resolve against the state, a state modifier's building group field doesn't reach the state's sum, or `modifier:` doesn't read it in state scope (the state's modifiers tooltip, "<company> Concession", says which); another source of that group's construction efficiency falling in the same month moves the sum too. A slot that stops drawing before the read disarms the check for the next | no draw: `concession_draw` 0 in `private_actors_config.py` and a rerun of `gen_private_actors.py`, which writes the concession modifiers with no line; the state card hides the figure at 0 |
 | `cc_names_firm` (plan facts 3 and 4, spec § 7 fact 3; the Concessions track, Task C6) | the first monthly pulse (`te_pa_rights_monthly`, its end) of a country that is the target of an in-force Corporate Concessions article, found by the article's type and that party alone; it waits, with no line, while the named company is not a firm of that country with a record, or while no third country has a company to compare | `input=1 named=1 other=0`: the article's `input_company` resolves to a firm of the target, and the basis trigger itself (`te_pa_cn_b_cc`, the article's source as the host) holds for that firm and not for another country's company, so basis 4 licenses the named firm alone; and a firm was named at all, so the treaty window (or the AI) offered the target's companies (fact 3). Item 262 looks at the window itself | `input=0`: the company input read as nothing, or the company it named is gone (the diplomacy panel shows which); `named=0`: `input_company ?= <a company>` failed for the named firm; `other=1`: it held for a company the article does not name | the plan's: a scripted button on the host's Abroad section granting a named foreign firm the right, held in script and read as basis 4 |
 | `law_tooltip` (the firms in the law tooltip, 2026-11-29). **OK 2026-11-29** (a harness run on a copy of a 1936 save: `number=11 want=11 for=0/0 against=5/5 shown=1`, a country enacting a covered law) | the first monthly pulse, with the rule on, of a country enacting a covered law on which some firm stands (`te_pa_debug_lawtip_read`, from `te_pa_debug_politics_monthly`) | `number` = `want`, above 0: the enacting law, a law scope (`currently_enacting_law`), saved as `scope:te_pa_tip_law` as the tooltip saves the hovered law, matches the law table through `scope:te_pa_tip_law.type = law_type:<law>`; `for` and `against` each equal the Politics section's live count (`te_pa_side_count_<side>`); `shown=1`. Whether the tooltip's `Law.MakeScope` arrives as a law at all, script cannot see: item 273 | `number=0`: a saved law's type does not compare to a law type that way; counts that differ: the generated ladder misses a law (a generator bug) | `number=0`: the block's first level alone, the law being enacted from the Politics section's stored figures, a side with no spender yet shown by its count alone: `FIRMS_ANY_LAW = False` in `gen_law_effects_gui.py`, then rerun it and `organize_loc.py` |
+| `law_camp_chance` (the third pass's laws track, 2026-11-30) | the first reading of each of the first ten campaigns for a law in the game (`te_pa_debug_camp_chance`, from `te_pa_camp_read`) | `above` 1 or more, `outside=0`, and `advance` or `stall` not one value: the quoted `"enactment_chance_for_law(law_type:<law>)"` and `"stall_chance_for_law(law_type:<law>)"` store the chances as numbers (read so in game on 2026-11-30; a campaign's law does not pass yet, so many readings are low) | `above=0`, `outside` above 0, or every reading one value: the numbers are not the chances (a law in force or one the country cannot enact reads 0.05 to advance) | the block-form ladder of comparisons (`enactment_chance_for_law = { target = law_type:<law> value > N }`, steps of 0.05) the laws track first built |
+| `law_camp_chance_enacting` (the same) | the first five readings of a campaign while its country enacts another law | `above` 1 or more: an enactment under way does not hide another law's chance (read so in game on 2026-11-30) | `above=0`: every reading during another enactment is the floor, so no law is ripe while one runs | ripeness during an enactment from the firm's last readings taken outside one |
+| `law_camp_mv_modifier` (the third pass's laws track, 2026-11-30) | armed in `te_pa_gen_mvm_quarter` at a movement money modifier's first application in a country since its total was made anew, at a multiplier of 0.1 or more either way; read at that country's next monthly pulse (`te_pa_debug_camp_mv_read`) | the capital's `modifier:state_pop_support_<type>_mult` moved by 0.25 times the multiplier, within 0.01: a country modifier's state line reaches the country's states | `after` = `before`: it does not reach them (a law enacted or the rule switched off and on in that month could also move it: read the multiplier against the state's pop attraction tooltip) | movement money becomes patronage for the interest group the movement most influences |
 
 ## An observer run (Task 11a)
 
@@ -1477,3 +1482,72 @@ puppet), the Private Actors rule on, for two or three years.
     of them: the feed notice reads "... asked its government to obtain investment rights from us for <puppet>, our
     subject ...", and the Move Abroad alert sits on your top bar for the six months. As the puppet (a second game, or
     an observer), the notice names the overlord as the one the treaty would be with.
+
+### The third pass: the campaign for a law (2026-11-30)
+
+A firm campaigns for a law until it would probably pass and would not stir unrest, and only then petitions; a country
+hears one petition for a law every five years; a Labor Peace firm leaves out a law a movement opposes; a campaign's
+money backs a movement or works against one (private_actors.md § Politics at Home, "The campaign for a law", and §
+The Workforce). Play a country with several firms in the twentieth century under a law that lets firms spend on
+politics (a 1900 United States or Germany), the rule on, for ten years or more; a technocracy too, for the movement
+money without elections; and one country under Command Economy for item 307.
+
+295. **A campaign, not a petition.** A firm seeking A Friendly Law (or Labor Peace, or Cheaper Inputs asking for
+    Antitrust Enforcement) whose law is below 25% to advance, or not 10 points likelier to advance than to stall,
+    shows, under its goal on its page, "Campaigning for <law>: N% to Advance, M% to Stall; petitions at 25%, 10 points
+    above its chance to stall." with what holds it, and the ledger reads "begins to campaign for <law>". Check both
+    figures against the law's Advance and Stall in the Politics panel's enactment preview (the page reads them at the
+    firm's last turn). The law's arrow opens the Politics panel. The hover names the movement with most support
+    against the law and its mood in vanilla's words. A law likelier to stall than to advance (Free Trade in 1836
+    Britain: 25% and 36%) says it would stall too easily.
+296. **A movement that would turn to unrest.** Where a movement against the law has 10% support or more and 25%
+    activism or more, or is insurrectionary, the page says so and no petition comes even
+    once the chance reaches 25%. Note whether the line ever shows for a movement the Politics panel shows as Passive.
+297. **The petition once ripe.** Within a turn of the chance reaching 25% (with the movement quiet, 40 Connections and
+    no other petition under way), the firm petitions; its campaign line goes without a line of its own, and the
+    petition's line follows. The petition box and the end event give "If enacted now: N% to Advance, M% to Stall" and
+    its strongest opponent with its mood; check them against the enactment preview. Answer it.
+298. **One petition for a law every five years.** After that answer, however given, no firm of the country petitions
+    for a law for five years: a campaigning firm's page says "The government heard a petition for a law within the
+    last 5 years: N months to wait." A firm seeking A Protected Market still petitions for a tariff in that time, at the
+    usual twelve months apart.
+299. **Labor Peace leaves out a law a movement opposes.** In a country with a labor movement of 5% support or more
+    against Combination Acts, a Labor Peace firm does not campaign or petition for Combination Acts; it campaigns for
+    another labor law it favors, or with none it keeps to welfare, its company town and arbitration. Where labor is
+    weak it may campaign for Combination Acts, and petitions only once ripe.
+300. **Issue #2169.** While a labor law is being enacted, a Labor Peace firm asks only for a labor law it favors more
+    than that one. Two Labor Peace firms of the same sector, with tied laws, name different laws in some games.
+301. **The campaign's lines.** The ledger reads "ends its campaign for <law>" when the goal or the law it names
+    changes, and "sees <law> in force and ends its campaign for it" when the law passes another way. Enact a
+    campaigning firm's law: its page says the campaign waits on the enactment, no "ends its campaign" line comes
+    while it runs, and the "sees <law> in force" line follows once it passes. Enact another law the firm favors as
+    much: the page says it waits while that runs, and the campaign goes on afterwards with its months unbroken.
+302. **Movement money.** Outside an election campaign, a campaigning firm with Funds gives to the movement that stands
+    for its law, or spends against the one against it: the ledger reads "gives £N to the <movement>" or "spends £N
+    against the <movement>", a firm's newer line of the same kind rewriting its older one. The tab's Politics section
+    shows a row a movement, "The <movement>: +N% support from firms' money" (signed). All Modifiers shows "Money from
+    Firms: <movement>", and a state's pop attraction for the movement in its tooltip names it. Note the figure after a
+    year of spending, and whether the movement's support has moved. No firm gives to an insurrectionary movement, and
+    no money line names a cultural or a religious movement (majority or minority): its money goes to patronage.
+303. **Money for and against cancel.** Two firms on opposite sides of a law leave the movement's row near the
+    difference of their money. A firm with a press alternates for and against where both movements are found.
+304. **Momentum first in an election campaign.** During an election campaign, a campaigning firm's money buys a
+    party's momentum, as before, and no movement line appears that year.
+305. **Secret movement money.** Under Donation Limits or Publicly Funded Elections, part of the money goes in secret:
+    the secret line names no firm. When the firm is exposed, the movement's row falls by what its secret money bought,
+    and its secret lines now name it. Under Publicly Funded Elections every campaigning firm's page reads the same on
+    money, bold executive or cautious.
+306. **The rule off and on.** Switch the rule off: the movement money modifiers go, the Politics rows go. Switch it
+    back on: they return at the next quarter, and a campaigning firm's page gives the months of the country's wait it
+    had left.
+307. **Once private ownership has ended.** Under Command Economy (and under Cooperative Ownership), no firm campaigns
+    or petitions for an economic system law or a labor law; a firm seeking A Friendly Law may campaign for another
+    law (an intellectual property or a resource transition law), its page saying "Private ownership has ended here, so
+    it spends nothing on the campaign and presses through its Connections alone.", and no money line follows.
+308. **The royalists' names.** Where a Royalist or an Absolutist movement stands against a law, the page, the
+    petition box and any money line name it "Royalist Movement" or "Absolutist Movement", not a raw key.
+309. **The self-checks.** Read `debug.log` for `TE_SELF_CHECK OK|BROKEN law_camp_chance` (after ten campaigns
+    begin), `law_camp_chance_enacting` (after five campaign readings while the country enacts another law) and
+    `law_camp_mv_modifier` (a month after the first movement money modifier); § Self-checks gives what each means and
+    the fallback. Read in game on 2026-11-30 (1836 Britain, Census Voting being enacted): Free Trade still read 0.24 to
+    advance and 0.35 to stall, Right to Associate 0.30 and 0.19, so the enacting line should read OK.

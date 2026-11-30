@@ -1140,7 +1140,13 @@ class AuditsTest(unittest.TestCase):
               # Standing's wage term (2026-11-29): the building step the generated wage walk calls
               "common/scripted_effects/te_pa_core_effects.txt",
               # The trade policies' stance (2026-11-29): the firm's protection stance the generated stances read
-              "common/script_values/te_pa_goals_values.txt")
+              "common/script_values/te_pa_goals_values.txt",
+              # The third pass's laws track: the drop helper the law picks call, and the movement test the labor
+              # pick reads (te_pa_mv_lp_blocks)
+              "common/scripted_effects/te_pa_trust_effects.txt",
+              "common/scripted_triggers/te_pa_campaign_triggers.txt",
+              # and the movement money's per-type helpers the generated dispatch calls (te_pa_<x>_one = { MV })
+              "common/scripted_effects/te_pa_campaign_effects.txt")
 
     @classmethod
     def setUpClass(cls):
