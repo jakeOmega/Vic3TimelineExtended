@@ -1701,6 +1701,50 @@ raised by those variables), so the redefinition wins, the names compare equal an
     which redefines `topfrontend` and instances `alert_icon` unchanged: the same three clicks, and its own
     `com_alert_action` hook unaffected for other alerts.
 
+### Top-bar alert clicks for the other systems (issue #2186, 2026-11-30)
+
+The same hook leads eight more alerts to the Timeline Extended window: the Space Race's six, Colonial Stability
+Falling and Unused Seabed Claims (`gui/00_te_alert_clicks.gui`; the systems' own items, how each alert is raised, are
+in `docs/testing/top-bar-alerts-playtest.md`). Each button sets the keys the destination's own buttons set, then the
+tab and the window, as item 331's does; each alert keeps its `open_panel` (the Journal; the Construction panel for
+the seabed) for a click the names don't match. The Space Race's need the window's Space Race tab open
+(`sr_in_space_race`), and all but the rival's Solar System Colonization running, so a late game: a copy of the owner's 2050 game as the
+USA holds colonies and fleets, and the 1964 copy runs the Moon race. On such a copy, variables raise each alert:
+the queue emptied with `sr_mq_remove_1` until no `sr_mq_1_site` is left, then `sr_mq_recount`, and `sr_fab_stock`
+set to 0 (empty) or far past the cap (full); `sr_aut_alert_ask_site` or `sr_aut_alert_break_site` set to a held
+colony's index (1 is Valles Marineris), with its `_n` 1; `sr_earth_inbound_first` set to a tick far ahead; every
+`sr_rival_hi_<milestone>` set far above the goals; and the bar of the Colonial Empire entry set under 30
+(`te_debug_colonial_empire.1`'s last band) where its trend is down; for the seabed, the five
+`te_seabed_unbuilt_<basin>` with one at 10, and `te_seabed_shared`. Seen nowhere yet. For each item, a click that
+opens the Journal (or the Construction panel) means the names did not match; one that opens the window on another
+tab or view means the keys did not take.
+
+335. **The module queue's alerts open Colonies' Modules view.** With a colony held, fabrication running and the queue
+    empty: "No Colony Modules Queued" (green; "Colony Module Stock Full", yellow, once the stock is full). The two
+    names are plain words now (they carried the concept's link), and each hover ends "Click to open the Modules view
+    of Colonies on the Space Race tab of the Timeline Extended window". The click opens the window on the Space Race
+    tab with Colonies on its Modules view: in the side panel on Solar System Colonization's Colonies tab, below any
+    other milestone under way (a scroll down may be needed), and full screen in Colonies' own column. With the
+    Colonies section folded beforehand, it opens unfolded.
+336. **The autonomy alerts open Colonies' Autonomy view.** "A Colony Will Demand Self-Government" and "A Colony Nears
+    Independence": the same tab and section on the Autonomy view, every colony's autonomy and drift with its charter or
+    garrison and Abandon; the colony the hover names is among the rows, not opened on its own (the Colonies window
+    can't be opened on it from the alert: `space_race.md`, the autonomy alerts).
+337. **A Hostile Fleet Bound for Earth opens Fleets.** Under Full Colonies: the tab on Solar System Colonization's
+    Fleets (side panel) with Space Fleets unfolded, under the overview's Hostile Fleet cell; full screen, the window
+    in its three columns, Fleets in the third.
+338. **A Rival May Lead the Race opens the Space Race tab**, its milestones' Rivals rows in their frames, with the
+    milestone the hover names among them.
+339. **Colonial Stability Falling opens the Colonial Empire tab**, Why Stability Is Moving on it.
+340. **Unused Seabed Claims opens the Seabed tab**, each basin's unused claims under Free. The hover's hint now says
+    the levels are queued from the Construction panel. A country that never took part in a sharing has the tab shut
+    (`te_seabed_shared`), and the window then shows Nation; that should not happen, since claims come from sharings.
+341. **The rest.** The nuclear, covert and banking alerts open their panels' mod tabs as before, with no button of
+    ours (`docs/testing/top-bar-alerts-playtest.md` items 1 to 3); a right click on any of the eight hides it; with a
+    popup open, the first click only closes it (item 331). In German, each of the eight leads where its item says; the
+    module alerts read "Keine Koloniemodule in der Warteschlange" and "Koloniemodul-Bestand voll" (their
+    translations kept, the link taken out), and their action texts show in English until the next translation pass.
+
 ### Three fixes: the rule back on, Involvement's bounds, a cartel's side (issues #2168, #2171, #2188; 2026-11-30)
 
 380. **Every wait resumes** (#2168; private_actors.md § The Rule). With a firm that stalled a law this year, a firm

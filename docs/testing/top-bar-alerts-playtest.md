@@ -25,6 +25,11 @@ own buttons select them by the same key, and the top bar's Banking phase opens i
 If a panel opens on another tab, or does not open, or `error.log` names the alert file: take the fallback, the panel
 alone (`open_panel = military`, `open_panel = budget`), and change the alert's `_action` text to match.
 
+The other six, the Space Race's, Colonial Stability Falling and Unused Seabed Claims, open the Timeline Extended window
+through buttons laid over the alert's picture (`gui/00_te_alert_clicks.gui`, issue #2186): their clicks are
+`docs/testing/private-actors-playtest.md` items 335 to 341, beside those of the Private Actors alerts and the Space
+Race's two module-queue alerts. Items 4, 9 to 12 and 16 below raise them.
+
 ## Each alert
 
 4. **Colonial Stability Falling** (red). With the Colonial Empire entry running, let the bar fall below 30 with the
