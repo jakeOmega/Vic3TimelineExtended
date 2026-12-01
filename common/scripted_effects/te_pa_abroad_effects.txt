@@ -2516,6 +2516,34 @@ te_pa_abroad_teardown = {
 	}
 }
 
+# Country scope, te_pa_resume (scope:te_pa_home saved, te_pa_off_gap the months the rule was off; issue #2168). Off
+# pauses and on resumes: a host's year between expulsions (te_pa_ex_again, the country's: the teardown's te_pa_ex_clear
+# sets it for an expulsion under way) and each firm's wait before it looks abroad again (te_pa_cn_again) move on by
+# the gap. The concessions' own months are on their states: te_pa_abroad_state_resume.
+te_pa_abroad_resume = {
+	te_pa_month_shift = { VAR = te_pa_ex_again }
+	every_company = {
+		limit = { has_variable = te_pa_cn_again }
+		te_pa_month_shift = { VAR = te_pa_cn_again }
+	}
+}
+
+# State scope, te_pa_resume_world (te_pa_off_gap_world, issue #2168). In both slots, the month its firm last wrote it
+# (_q: the state pulse decays a slot unwritten for te_pa_cn_stale_months, and the months off are no sign of a firm
+# gone, so without this a concession lost a decay step at each pulse until its firm's first quarter back) and the
+# months a bribe, hired men and nationalization's trouble hold its Trouble (_bribe, _force, _nat); a trading post's
+# freshness stamp (te_pa_st_post_q, the same decay) and its colony's speed under a pledge (te_pa_st_post_back, a copy
+# of its slot's _back, written again at the next quarter). Not here: the month the slot's Involvement tally was last
+# faded (te_pa_c<N>_inv_m, issue #2171), since the engine's decay of Involvement runs while the rule is off.
+te_pa_abroad_state_resume = {
+	te_pa_month_shift_slot = { FIELD = q }
+	te_pa_month_shift_slot = { FIELD = bribe }
+	te_pa_month_shift_slot = { FIELD = force }
+	te_pa_month_shift_slot = { FIELD = nat }
+	te_pa_month_shift_state = { VAR = te_pa_st_post_q }
+	te_pa_month_shift_state = { VAR = te_pa_st_post_back }
+}
+
 # Company scope, te_pa_clear_firm (the company disbanded; scope:te_pa_home its country). Its concessions end with it:
 # each slot reads strength 0, so the state pulse takes its modifier off and clears it (the dissolution's line, 13, says
 # why at home). Probe 3's second reading arms on the first.

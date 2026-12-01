@@ -1861,6 +1861,34 @@ te_pa_protect_teardown = {
 	te_pa_drop = { VAR = te_pa_pr_marked }
 }
 
+# Country scope, te_pa_resume (scope:te_pa_home saved, te_pa_off_gap the months the rule was off; issue #2168). Off
+# pauses and on resumes: the terms of the three costs whose modifiers the teardown took off (te_pa_pr_pb_until a
+# broken pledge's, te_pa_pr_rv_until a Reverse's, te_pa_pr_play_until a play's reduced infamy), which the next
+# quarter's refresh puts back while they hold, and each firm's wait before another petition for protection
+# (te_pa_pr_again) move on by the gap. Not here: the redress (te_pa_rd_until, te_pa_rd_pressed), which the teardown
+# drops, and the month a firm began to keep a concession quietly (te_pa_pr_quiet_since), a date its exposure's ledger
+# line carries, as an entry's te_pa_l_month is.
+te_pa_protect_resume = {
+	te_pa_month_shift = { VAR = te_pa_pr_pb_until }
+	te_pa_month_shift = { VAR = te_pa_pr_rv_until }
+	te_pa_month_shift = { VAR = te_pa_pr_play_until }
+	every_company = {
+		limit = { has_variable = te_pa_pr_again }
+		te_pa_month_shift = { VAR = te_pa_pr_again }
+	}
+}
+
+# State scope, te_pa_resume_world (te_pa_off_gap_world, issue #2168). A concession slot's Task 10 months, in both
+# slots: a pledge on the frontier (_back) and in a country (_pledge), its firm's campaign money in the host (_cm) and
+# an exposure of it (_cm_x), and the host's inquiry (_inq), so each has the months left it had when the rule went off.
+te_pa_protect_state_resume = {
+	te_pa_month_shift_slot = { FIELD = back }
+	te_pa_month_shift_slot = { FIELD = pledge }
+	te_pa_month_shift_slot = { FIELD = cm }
+	te_pa_month_shift_slot = { FIELD = cm_x }
+	te_pa_month_shift_slot = { FIELD = inq }
+}
+
 # Company scope, te_pa_clear_firm (the company disbanded; scope:te_pa_home its country). Its marks; a protector
 # countdown or a redress of its goes; the defiance's cost comes off if none other defies (its concessions end with it:
 # Task 9's te_pa_abroad_clear).

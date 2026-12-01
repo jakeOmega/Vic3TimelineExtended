@@ -57,6 +57,13 @@ te_pa_monthly = {
 		# before then leaves its refresh to it (te_pa_case_press_end), since a second remove-and-add in one effect
 		# would leave two copies of the modifier.
 		set_variable = { name = te_pa_press_in_pulse value = 1 }
+		# Issue #2168: the states' month stamps (a concession slot's, a trading post's, a foundation's, a company
+		# town's, strikebreaking's, a relief lift's) get the months back once for the world, at the first pulse of
+		# either kind with the rule on again, before any state pulse or quarter reads one (te_pa_resume_world).
+		if = {
+			limit = { has_global_variable = te_pa_off_month_world }
+			te_pa_resume_world = yes
+		}
 		# The rule is on again after a teardown (te_pa_off_month, the month it went off): what is month-stamped and
 		# kept across a rule-off gets the months back (te_pa_off_gap, at least 0) before anything reads it this pulse,
 		# so a pledge whose deadline passed while the rule was off is not broken on the first day back (te_pa_resume).
@@ -1689,6 +1696,12 @@ te_pa_teardown = {
 		limit = { NOT = { has_variable = te_pa_off_month } }
 		set_variable = { name = te_pa_off_month value = te_history_month_index }
 	}
+	# Issue #2168: the world's first teardown records the month for the states' stamps (te_pa_resume_world), once a
+	# rule-off: the first resume of either kind removes it.
+	if = {
+		limit = { NOT = { has_global_variable = te_pa_off_month_world } }
+		set_global_variable = { name = te_pa_off_month_world value = te_history_month_index }
+	}
 	# Task 8: the relief lines' costs (country) and lifts (state), the retrenchment flags (te_pa_relief_effects.txt).
 	te_pa_relief_teardown = yes
 	te_pa_trust_teardown = yes
@@ -1762,18 +1775,87 @@ te_pa_resume = {
 	# The third pass's laws track: the country's wait between law petitions, and each campaign's start
 	# (te_pa_campaign_effects.txt).
 	te_pa_camp_resume = yes
+	# Issue #2168, every other section with a wait or a term kept on the firms and the country. Task 5a's own waits
+	# (the press, a speed, a patronage wager) are te_pa_politics_resume's, above.
+	# Task 4a: a stall's wait (te_pa_trust_effects.txt).
+	te_pa_trust_resume = yes
+	# Task 6: arbitration, strikebreaking's bar and its secret's exposure (te_pa_workforce_effects.txt).
+	te_pa_workforce_resume = yes
+	# Task 7: the wait before another laboratory (te_pa_tech_effects.txt).
+	te_pa_tech_resume = yes
+	# Task 8: a relief line's term and payments, the wait before another petition, the Boldness swing
+	# (te_pa_relief_effects.txt).
+	te_pa_relief_resume = yes
+	# Task 9: the wait before a new look abroad and a host's year between expulsions (te_pa_abroad_effects.txt).
+	te_pa_abroad_resume = yes
+	# Task 10: the wait before another petition for protection and the three country costs' terms
+	# (te_pa_protect_effects.txt).
+	te_pa_protect_resume = yes
+}
+
+# Any scope: the first pulse of either kind with the rule on after a teardown (te_pa_monthly, te_pa_state_monthly),
+# once for the world: the world's first teardown recorded the month (te_pa_off_month_world), and this removes it. A
+# state's stamps are read by its own pulse, which may come before its firms' country's pulse in the month the rule is
+# back, so they move here, before anything reads one, by the months since that teardown (te_pa_off_gap_world_value),
+# never by a country's gap. Each section with month-stamped state on a state adds its te_pa_<section>_state_resume
+# line, in state scope, and that effect calls te_pa_month_shift_state (or, for a concession slot's field,
+# te_pa_month_shift_slot) once a variable. A rule switched off and on within one month has some countries torn down
+# and others not; the states then move by at most one month.
+te_pa_resume_world = {
+	set_global_variable = { name = te_pa_off_gap_world value = te_pa_off_gap_world_value }
+	every_state = {
+		limit = {
+			OR = {
+				has_variable = te_pa_c1_str
+				has_variable = te_pa_c2_str
+				has_variable = te_pa_st_post_str
+				has_variable = te_pa_st_found_str
+				has_variable = te_pa_st_town_str
+				has_variable = te_pa_st_sb_until
+				has_variable = te_pa_st_lift_type
+			}
+		}
+		# Task 4a: a foundation's freshness (te_pa_trust_effects.txt).
+		te_pa_trust_state_resume = yes
+		# Task 6: a company town's freshness and strikebreaking's end (te_pa_workforce_effects.txt).
+		te_pa_workforce_state_resume = yes
+		# Task 8: a relief lift's freshness (te_pa_relief_effects.txt).
+		te_pa_relief_state_resume = yes
+		# Task 9: a concession slot's freshness and its Trouble's waits, a trading post's (te_pa_abroad_effects.txt).
+		te_pa_abroad_state_resume = yes
+		# Task 10: a slot's pledge, campaign money, its exposure and an inquiry (te_pa_protect_effects.txt).
+		te_pa_protect_state_resume = yes
+	}
+	remove_global_variable = te_pa_off_gap_world
+	remove_global_variable = te_pa_off_month_world
 }
 
 # Company scope (scope:te_pa_home its country, which holds te_pa_off_gap: te_pa_resume). The month index the firm's
 # variable VAR holds moves on by the months the rule was off; nothing while it holds none. The seam for every section
 # that keeps month-stamped state across a rule-off (a deadline, a wait, the month of a last use): it adds its own
 # te_pa_<section>_resume = yes line to te_pa_resume, and that effect calls this once a variable (te_pa_rights_resume's
-# te_pa_rp_until, for one).
+# te_pa_rp_until, for one). A country's own variable takes it in country scope the same way (te_pa_move_last).
 te_pa_month_shift = {
 	if = {
 		limit = { has_variable = $VAR$ }
 		change_variable = { name = $VAR$ add = scope:te_pa_home.var:te_pa_off_gap }
 	}
+}
+
+# State scope, te_pa_resume_world (te_pa_off_gap_world set): the state's variable VAR moves on by the world's gap;
+# nothing while the state holds none. The state form of te_pa_month_shift (issue #2168).
+te_pa_month_shift_state = {
+	if = {
+		limit = { has_variable = $VAR$ }
+		change_variable = { name = $VAR$ add = global_var:te_pa_off_gap_world }
+	}
+}
+
+# State scope, te_pa_resume_world. A concession slot's field FIELD (te_pa_c<N>_<FIELD>, N = 1 and 2, the slots'
+# naming in te_pa_abroad_effects.txt's header) moves on by the world's gap in both slots: the slot form.
+te_pa_month_shift_slot = {
+	te_pa_month_shift_state = { VAR = te_pa_c1_$FIELD$ }
+	te_pa_month_shift_state = { VAR = te_pa_c2_$FIELD$ }
 }
 
 # Company scope, the company being disbanded (te_pa_company_disbanded, on_company_disbanded; or, just before the mod's

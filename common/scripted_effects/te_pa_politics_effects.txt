@@ -1205,7 +1205,7 @@ te_pa_politics_teardown = {
 # what they were when the rule went off: each pledge variable that holds a month index (its deadline, the month its
 # tariff was set, which opens the re-assert's month, the month of its last free speed, and the backing's deadline)
 # moves on by the gap. Its marks and kinds (te_pa_pl_kind, _law, _good, _level, _dir, _begun, _reminded, te_pa_pl_back)
-# stay as they are.
+# stay as they are. Issue #2168: the section's own waits too, in a second walk (te_pa_politics_waits_resume).
 te_pa_politics_resume = {
 	every_company = {
 		limit = {
@@ -1218,6 +1218,22 @@ te_pa_politics_resume = {
 		te_pa_month_shift = { VAR = te_pa_pl_set_month }
 		te_pa_month_shift = { VAR = te_pa_pl_speed_month }
 		te_pa_month_shift = { VAR = te_pa_pl_back_until }
+	}
+	te_pa_politics_waits_resume = yes
+}
+
+# Country scope, te_pa_politics_resume (issue #2168). Politics at home's waits move on by the gap: the country's last
+# sped law's month (te_pa_speed_law_month, one progress a year a law from all firms together); on each firm, its last
+# speed (te_pa_speed_month), the wait before another press (te_pa_press_again) and a patronage wager's term
+# (te_pa_bet_until; an election wager is let go with its campaign by the teardown). Not here: an election's
+# settlement (te_pa_elect_end) and a petition's answer month (te_pa_pt_end), which the teardown drops.
+te_pa_politics_waits_resume = {
+	te_pa_month_shift = { VAR = te_pa_speed_law_month }
+	every_company = {
+		limit = { has_variable = te_pa_init }
+		te_pa_month_shift = { VAR = te_pa_speed_month }
+		te_pa_month_shift = { VAR = te_pa_press_again }
+		te_pa_month_shift = { VAR = te_pa_bet_until }
 	}
 }
 
