@@ -6551,4 +6551,6 @@ game the build then loaded and the converted effects ran for all forty sites.
 and a reserve for other mods), `--families` lists the families whose bodies are already identical apart from the key,
 and `--check` is preflight's `effect-count` (`test_scripted_effect_budget.py` holds each figure to its source and
 re-counts vanilla wherever the game is installed). **A load that stops at the game-rules line is this until proved
-otherwise:** count first, then probe with a file of dummy effects, before reading any script.
+otherwise:** count first, then probe with a file of dummy effects, before reading any script. The QA harness counts each run
+before it launches (`game_qa/effects.py`: refused `effect_ceiling` past 8,189) and ends a load that stops there by
+itself (`game_qa/loadwatch.py`: `load_hung` once neither log has grown for 120 s after the game-rules line, #2193).
