@@ -4,12 +4,12 @@ Lessons learned from developing the Vic3TimelineExtended mod. Covers modifier va
 
 ## Placeholder-Parameterized Script Helpers (`$GOOD$`, `$TYPE$`, `$RANK$`)
 
-When several scripted effects, triggers, or script values are structurally identical and only the identifiers differ, prefer one shared helper parameterized with uppercase placeholders plus thin explicit wrappers or unrolled call sites.
+When several scripted effects, triggers, or script values are structurally identical and only the identifiers differ, prefer one shared helper parameterized with uppercase placeholders, called with literal arguments at unrolled call sites. Don't add a thin wrapper effect per identifier: every scripted effect counts against the load ceiling ("The Game Hangs on Load Once Vanilla and Its Mods Define About 8,190 Scripted Effects").
 
 ### Repo examples
 
 - `covert_op_sync` in `common/scripted_effects/covert_warfare_effects.txt` uses `$TYPE$`, `$ACTION$`, and `$DEFENSE_MOD$`.
-- `st_res_rebuild_good_flow_modifiers_effect` in `common/scripted_effects/st_res_effects.txt` uses `$GOOD$` behind explicit grain/ammunition/oil wrapper effects while keeping the hub scope bridge in the outer orchestrator.
+- `st_res_rebuild_good_flow_modifiers_effect` in `common/scripted_effects/st_res_effects.txt` uses `$GOOD$`, called once per good with `GOOD = <good>` inside the outer orchestrator's single hub scope bridge.
 - `covert_ops_type_below_cap` in `common/scripted_triggers/covert_warfare_triggers.txt` uses `$TYPE$`.
 - `ch_apply_primary_or_fallback_movement_pressure` in `common/scripted_effects/cultural_hegemony_effects.txt` uses `$PRIMARY$`, `$FALLBACK_1$`, `$FALLBACK_2$`, `$MODIFIER$`, `$FALLBACK_MODIFIER$`, `$MONTHS$`, `$DECAYING$` and `$MULT$` (the `add_modifier` multiplier: `1`, or a script value name such as `ch_model_pressure_mult`). `ch_reset_model_bucket` / `ch_add_to_model_bucket` / `ch_finish_model_bucket` in the same file substitute `$MODEL$` into global-variable **names** (`ch_ideology_$MODEL$_share`) — parameter substitution is textual, so it works inside a `name =`.
 - `generic_wonder_construction_base` in `common/scripted_effects/extra_effects.txt` uses `$WONDER$`, `$MAX_LEVEL$` and `$REBUILD$` (a `yes`/`no` read through `always = $REBUILD$`) to drive 7 wonder construction effects, with a 19-branch level-up chain for the unowned wonders and a remove-and-rebuild at level + 1 for the owned ones. See "Numeric placeholder substitution into trigger guards" below and "Building Lifecycle Effect Gotchas".
@@ -33,8 +33,8 @@ Because the substitution is textual, **an argument is read in whatever scope the
 - Use short, descriptive uppercase placeholder names such as `$GOOD$`, `$TYPE$`, or `$MODIFIER$`.
 - Document the scope contract and every parameter immediately above the shared helper.
 - Pass arguments by name at the call site: `my_effect = { GOOD = grain }`, not by position.
-- Keep thin explicit wrappers or unrolled callers when the engine does not provide a safe data-driven loop. They make the supported concrete types grep-able and easy to audit.
-- If the repeated logic includes a scope bridge, do the bridge once in the outer orchestrator and call the typed wrappers after entering the target scope. Do not duplicate the same `owner = {}` or `random_scope_building = {}` hop inside every wrapper unless each wrapper genuinely needs its own scope selection.
+- Unroll the callers when the engine does not provide a safe data-driven loop, each passing its literal arguments. That keeps the supported concrete types grep-able and easy to audit without a wrapper effect per type.
+- If the repeated logic includes a scope bridge, do the bridge once in the outer orchestrator and make the typed calls after entering the target scope. Do not duplicate the same `owner = {}` or `random_scope_building = {}` hop inside every wrapper unless each wrapper genuinely needs its own scope selection.
 
 ### Practical rule
 
