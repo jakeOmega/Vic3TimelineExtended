@@ -25,7 +25,7 @@ sys.path.insert(0, str(ROOT / "scripts" / "generators"))
 import culture_merges_config as cfg  # noqa: E402
 import gen_culture_merges as gen  # noqa: E402
 from je_multiplier_scope_audit import parse_text  # noqa: E402
-from test_culture_merge_census import block, squash, text_of  # noqa: E402
+from test_culture_merge_census import block, call_body, squash, text_of  # noqa: E402
 from test_culture_merge_entries import child, definitions  # noqa: E402
 from test_culture_merge_switch import Sim, french_world, merge_section_node  # noqa: E402
 
@@ -269,7 +269,8 @@ class GeneratedTest(unittest.TestCase):
             self.assertTrue(census.startswith(
                 "if = { limit = { NOT = { has_variable = %s } %s = yes } set_variable = { name = %s value = 1 } }"
                 % (latch, merge.gate.trigger, latch)), merge.key)
-            self.assertIn("set_variable = { name = %s value = 1 }" % latch, squash(block(self.effects, "te_cmg_start_%s" % merge.key)))
+            start = call_body(self.effects, gen.start_call(merge, cfg.MERGES))
+            self.assertIn("set_variable = { name = %s value = 1 }" % latch, squash(start))
 
     def test_a_standing_gate_guards_joining_and_conversion_and_a_milestone_neither(self):
         yearly = definitions(GEN_EFFECTS)["te_cmg_yearly_country"]
