@@ -939,7 +939,7 @@ def _loc_style_item(n: int, item: dict, date_str: str) -> list[str]:
     if detail.get("tracked_by") == "chains":
         lines.append(f"- Too many texts for an issue to list, so the issue lists these chains, each in backticks, "
                      f"and quotes a few of the texts: {', '.join(f'`{c}`' for c in chains)}")
-        lines.append(f"- Texts ({len(keys)}; the first {LOC_STYLE_SAMPLE}, {len(keys) - LOC_STYLE_SAMPLE} more):")
+        lines.append(f"- Texts ({len(keys)}; {LOC_STYLE_SAMPLE} shown, each chain in turn, {len(keys) - LOC_STYLE_SAMPLE} more):")
         texts = _spread(texts, LOC_STYLE_SAMPLE)
     else:
         lines.append(f"- Texts ({len(keys)}):")
@@ -947,6 +947,8 @@ def _loc_style_item(n: int, item: dict, date_str: str) -> list[str]:
         where = f" · {t['file']}:{t['line']}" if t.get("file") else ""
         matched = f" · \"{t['matched']}\"" if t.get("matched") else ""
         lines.append(f"  - `{t['key']}`{where}{matched}")
+    if detail.get("rule"):
+        lines.append(f"- If not real, on each listed line: `# REVIEWED {date_str} (loc_style: {detail['rule']}): <why>`")
     if detail.get("members"):
         lines.append("- If not real, the allowlist lines (fill in the why):")
         lines.append("  ```")
@@ -978,7 +980,9 @@ def render_loc_style(items: list[dict] | None, error: str | None, date_str: str)
         return lines
     if any(i.get("detail", {}).get("issues_unknown") for i in items):
         lines.append("**GitHub was not reachable when the queue was built**, so every item says `review`. Before "
-                     "opening an issue, search `gh issue list --label loc-style --state all --search <id>` for its marker.")
+                     "opening an issue, look for its marker: `gh issue list --label loc-style --state all --limit 500 "
+                     "--json number,state,body | grep <id>`, and the same for open PRs (`gh pr list --state open "
+                     "--limit 300 --json number,body`).")
         lines.append("")
     for n, item in enumerate(items, 1):
         lines.extend(_loc_style_item(n, item, date_str))
@@ -998,14 +1002,19 @@ def render_loc_style(items: list[dict] | None, error: str | None, date_str: str)
         "4. **Real, `reopen`:** the issue was closed as completed and the pattern is back. Comment with the keys "
         "that have it now, and reopen the issue.",
         "5. **Not real:**",
-        f"   - A lint item (source baseline or report-only rule): add `# REVIEWED {date_str} (loc_style): <why>` after "
-        "the closing quote of each listed line. For a baseline item, then run "
-        "`python3 scripts/analysis/check_loc_style.py --update` and commit the shorter baseline with it: `--check` "
-        "fails on a baseline line whose finding is gone.",
+        f"   - A lint item (source baseline or report-only rule): after the closing quote of each listed line, add "
+        f"`# REVIEWED {date_str} (loc_style: <rule>): <why>`, naming the item's rule as shown, so the comment excuses "
+        "that rule only and the line's other findings still stand. If the line already has a `(loc_style: …)` "
+        "comment, add the rule to its list; a bare `(loc_style)` comment already excuses everything. For a baseline "
+        "item, then run `python3 scripts/analysis/check_loc_style.py --update` and commit the shorter baseline with "
+        "it.",
         "   - A corpus item: add its allowlist lines, as shown, to `scripts/analysis/loc_corpus_allow.txt`, one per "
-        "member. The item leaves the queue only when every member is on the list.",
+        "member, tab-separated and unindented. The item leaves the queue only when every member is on the list.",
+        "   - Then run `python3 scripts/analysis/check_loc_style.py --check`; it must pass before you commit.",
         "   - Both go in this run's PR and count against the auto-fix cap. If an item needs more lines than the cap "
         "leaves, mark what fits, file by file, and say so in the run summary; the rest comes back next run.",
+        "   - In that PR body, list each not-real item with every marker shown for it. The queue reads open PRs' "
+        "markers, so the next run skips the item until the PR merges instead of judging it again.",
         "6. **`record-not-real`:** the issue was closed as not planned, so the owner ruled it not real. Record it as "
         "in step 5, so it stops coming back.",
         "",
@@ -1053,8 +1062,11 @@ def render_prompt(date_str: str, run_label: str, targets: list[dict],
         lines.append("## Targeted run")
         lines.append("")
         lines.append("This run was scoped via filters — only the matching slice was selected.")
-        lines.append("Record per-file results as normal (write this run's `findings.json` via the")
-        lines.append("helper so audited files age their staleness clock), but **do NOT update")
+        if targets:
+            lines.append("Record per-file results as normal (write this run's `findings.json` via the")
+            lines.append("helper so audited files age their staleness clock), but **do NOT update")
+        else:
+            lines.append("It selected no files, so there are no per-file results to record. **Do NOT update")
         lines.append("`docs/audits/.nightly_last_run`** on completion — a full nightly audit")
         lines.append("hasn't run today and tonight's scheduled or manual full audit should still fire.")
         lines.append("")
@@ -1212,24 +1224,32 @@ def render_prompt(date_str: str, run_label: str, targets: list[dict],
     lines.append("")
     lines.append("## Wrap-up")
     lines.append("")
-    lines.append("After all targets are audited:")
-    lines.append("")
-    lines.append("1. Record this run's per-file results **via the helper script** — it writes")
-    lines.append(f"   `docs/audits/nightly/{run_label}/findings.json` (your committed delta); never hand-edit state (#166):")
-    lines.append("   ```bash")
-    lines.append("   echo '{\"path/to/file_a.txt\": 2, \"path/to/file_b.txt\": 0}' | \\")
-    lines.append("     python3 scripts/nightly_audit_state_update.py \\")
-    lines.append(f"       --targets-json docs/audits/nightly/{run_label}/targets.json \\")
-    lines.append(f"       --findings-json - --date {date_str}")
-    lines.append("   ```")
-    lines.append(f"   The helper writes `findings.json` (a `{{path: finding_count}}` map covering every target — omit a path → 0) next to your `targets.json`, then refreshes the git-ignored `docs/audits/.nightly_coverage.json` cache. Per-file state (`audit_count`, `last_audited = {date_str}`, `recent_findings`, `partial_coverage`, {DECAY_DAYS}-day decay) is reconstructed on read by replaying every run's `findings.json` over the frozen baseline — so the *delta* is what you commit, not the aggregate.")
-    lines.append("2. **State rides in a PR. Never direct-push to `main`.**")
-    lines.append(f"   - Commit your run's dated dir — `docs/audits/nightly/{run_label}/` (`prompt.md`, `targets.json`, `findings.json`) — in your PR. That dir IS the state delta.")
-    lines.append("   - **Do NOT commit `docs/audits/.nightly_coverage.json`** (the derived cache) or `.nightly_coverage_baseline.json` (frozen). They're git-ignored / immutable; committing the cache reintroduces the merge-conflict surface this design removed.")
-    lines.append(f"   - If there are auto-fix PRs this night, the dated dir can ride in the first one; otherwise open a state-only PR titled `nightly-audit({run_label}): state bump` from branch `nightly-audit/{run_label}-state-bump`. Either way, because each PR touches only its own dated dir, concurrent nightly PRs no longer conflict — merge in any order.")
-    if with_report:
-        lines.append("3. Write `docs/audits/nightly/<date>/report.md` summarizing what was looked at, what was passed over, and counts by finding type. Include it in the PR.")
-    lines.append("")
+    if not targets:
+        lines.append("This run selected no files: skip the per-file state helper (it refuses a `targets.json` with no targets).")
+        lines.append("")
+        lines.append(f"1. Commit the run's dated dir — `docs/audits/nightly/{run_label}/` (`prompt.md`, `targets.json`) — in the run's PR: the one carrying the loc-style verdicts, or, if there is none, a PR titled `nightly-audit({run_label}): state bump` from branch `nightly-audit/{run_label}-state-bump`. Never direct-push to `main`.")
+        if with_report:
+            lines.append("2. Write `docs/audits/nightly/<date>/report.md` summarizing what was looked at and counts by finding type. Include it in the PR.")
+        lines.append("")
+    else:
+        lines.append("After all targets are audited:")
+        lines.append("")
+        lines.append("1. Record this run's per-file results **via the helper script** — it writes")
+        lines.append(f"   `docs/audits/nightly/{run_label}/findings.json` (your committed delta); never hand-edit state (#166):")
+        lines.append("   ```bash")
+        lines.append("   echo '{\"path/to/file_a.txt\": 2, \"path/to/file_b.txt\": 0}' | \\")
+        lines.append("     python3 scripts/nightly_audit_state_update.py \\")
+        lines.append(f"       --targets-json docs/audits/nightly/{run_label}/targets.json \\")
+        lines.append(f"       --findings-json - --date {date_str}")
+        lines.append("   ```")
+        lines.append(f"   The helper writes `findings.json` (a `{{path: finding_count}}` map covering every target — omit a path → 0) next to your `targets.json`, then refreshes the git-ignored `docs/audits/.nightly_coverage.json` cache. Per-file state (`audit_count`, `last_audited = {date_str}`, `recent_findings`, `partial_coverage`, {DECAY_DAYS}-day decay) is reconstructed on read by replaying every run's `findings.json` over the frozen baseline — so the *delta* is what you commit, not the aggregate.")
+        lines.append("2. **State rides in a PR. Never direct-push to `main`.**")
+        lines.append(f"   - Commit your run's dated dir — `docs/audits/nightly/{run_label}/` (`prompt.md`, `targets.json`, `findings.json`) — in your PR. That dir IS the state delta.")
+        lines.append("   - **Do NOT commit `docs/audits/.nightly_coverage.json`** (the derived cache) or `.nightly_coverage_baseline.json` (frozen). They're git-ignored / immutable; committing the cache reintroduces the merge-conflict surface this design removed.")
+        lines.append(f"   - If there are auto-fix PRs this night, the dated dir can ride in the first one; otherwise open a state-only PR titled `nightly-audit({run_label}): state bump` from branch `nightly-audit/{run_label}-state-bump`. Either way, because each PR touches only its own dated dir, concurrent nightly PRs no longer conflict — merge in any order.")
+        if with_report:
+            lines.append("3. Write `docs/audits/nightly/<date>/report.md` summarizing what was looked at, what was passed over, and counts by finding type. Include it in the PR.")
+        lines.append("")
     lines.append("## Failure handling")
     lines.append("")
     lines.append("If you cannot complete the audit for any reason — context exhaustion, tool failure, unexpected error — **before exiting**:")
