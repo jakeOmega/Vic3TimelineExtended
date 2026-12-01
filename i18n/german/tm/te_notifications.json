@@ -12,8 +12,8 @@
   "de": "Die Zeile jeder Kolonie in der Ansicht „$je_space_race_widget_cv_modules$“ des Abschnitts „$je_space_race_widget_colonies_header$“ in „$je_space_race_solar_colonization$“ hat Schaltflächen, die ein Modul ans Ende der Warteschlange anfügen."
  },
  "alert_sr_module_queue_empty_name": {
-  "en": "No [concept_sr_module]s Queued",
-  "de": "Keine [Concept('concept_sr_module','Koloniemodule')] in der Warteschlange"
+  "en": "No Colony Modules Queued",
+  "de": "Keine Koloniemodule in der Warteschlange"
  },
  "alert_sr_module_stock_full_action": {
   "en": "Journal Panel",
@@ -28,8 +28,8 @@
   "de": "Die Zeile jeder Kolonie in der Ansicht „$je_space_race_widget_cv_modules$“ des Abschnitts „$je_space_race_widget_colonies_header$“ in „$je_space_race_solar_colonization$“ hat Schaltflächen, die ein Modul ans Ende der Warteschlange anfügen. Eine Methode „$pmg_space_program_module_storage$“ in unserem Gebäude „$building_space_program$“ vergrößert den Bestand, und wenn wir dessen „$pmg_space_program_module_fabrication$“ auf „$pm_sr_fabrication_none$“ stellen, entfallen die Kosten der Methode, bis wir wieder Module wollen."
  },
  "alert_sr_module_stock_full_name": {
-  "en": "[concept_sr_module] Stock Full",
-  "de": "[concept_sr_module]-Bestand voll"
+  "en": "Colony Module Stock Full",
+  "de": "Koloniemodul-Bestand voll"
  },
  "notification_arms_race_pressure_desc": {
   "en": "[SCOPE.sCountry('arms_race_rival').GetName] is matching our military buildup, increasing pressure on our defense budget.",
