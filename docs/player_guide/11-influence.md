@@ -587,8 +587,8 @@ A notification reports the follow-up once it lands. If you would rather not be
 asked each time, the Counterintelligence section's standing order settles every
 catch for you: Ask (the event each time), Expose (every catch exposed, shoring
 up), Watch (every catch let run, with a notification, and listed under Known
-Foreign Operations), or Expose most and Watch most, which bring you the event
-only for severe operations and expose or watch the rest. The notifications sit
+Foreign Operations), or Expose most and Watch most, which open the event only
+for severe operations and expose or watch the rest. The notifications sit
 in one group, Counterintelligence, which Message Settings can mute.
 
 Exposing makes the operation public: you answer for it as described under
