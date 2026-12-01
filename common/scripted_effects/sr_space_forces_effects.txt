@@ -18,7 +18,7 @@
 # Ships destroyed, marines lost and a seizure's toll kill as many of the
 # bases' Spacers (common/pop_types/te_spacers.txt): each loss site adds its
 # people to sr_pers_dead_due (sr_pers_note_lost, sr_pers_note_people,
-# sr_site_note_garrison_dead), and the month's close kills them in the bases'
+# sr_site_note_marines_dead), and the month's close kills them in the bases'
 # states (sr_pers_kill_step), booked as the census's war dead.
 # ============================================================================
 
@@ -57,24 +57,6 @@ sr_pers_note_people = {
 			change_local_variable = { name = sr_pers_noted add = local_var:sr_pers_lost }
 		}
 	}
-}
-
-# Any scope, the world KEY as its garrison falls in an occupation or a
-# liberation (before the record is overwritten): the battalions that defended
-# it (sr_site_shared_marines_<key>: on the Moon and Mars, its holder's there
-# too, all of which the fall removes) die, and their owner keeps the figure for
-# its notice (.102, sr_occ_dead).
-sr_site_note_garrison_dead = {
-	sr_site_note_marines_dead = { KEY = $KEY$ MARINES = sr_site_shared_marines_$KEY$ NOTICE = yes }
-}
-
-# Any scope, the world KEY destroyed, before its release: only its own
-# battalions die (sr_site_marines_value_<key>). On the Moon and Mars the
-# holder's marines at its other colonies there stay in service, since the
-# release removes this world's alone (review of #2020). No .102 follows, so
-# no notice figure (the destruction has its own, .103).
-sr_site_note_destroyed_dead = {
-	sr_site_note_marines_dead = { KEY = $KEY$ MARINES = sr_site_marines_value_$KEY$ NOTICE = no }
 }
 
 # The two above: MARINES battalions of the world KEY die, at their owner's

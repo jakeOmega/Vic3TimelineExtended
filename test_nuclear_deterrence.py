@@ -3953,7 +3953,7 @@ class TestCustody(unittest.TestCase):
         self.assertIn("nd_cw_apply_split = { MODE = hold TT = nd_tt_cw_split_hold }",
                       option_body(self.ev, "nuclear_custody.1.a"))
         self.assertIn("nd_cw_pull_back = yes", option_body(self.ev, "nuclear_custody.1.b"))
-        self.assertIn("nd_cw_dismantle = yes", option_body(self.ev, "nuclear_custody.1.c"))
+        self.assertIn("nd_cw_dismantle_as = { TT = nd_tt_cw_dismantle }", option_body(self.ev, "nuclear_custody.1.c"))
         self.assertIn("default_option = yes", option_body(self.ev, "nuclear_custody.1.a"))
         self.assertIn("nd_cw_roll_split = yes", block(self.ev, "nuclear_custody.1"))
 

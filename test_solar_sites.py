@@ -1845,7 +1845,7 @@ class ModulesTest(unittest.TestCase):
         for term in ("sr_mq_any = yes", "sr_mod_fab_stock_value < sr_mod_fab_stock_fill_cap",
                      "in_default = no", "net_fixed_income > 0"):
             self.assertIn(term, fabricate)
-        self.assertIn("sr_mod_stop_fabrication = yes", review[review.index("sr_mod_activate_best_fabrication = yes"):])
+        self.assertIn("sr_mod_run_method = { PM = pm_sr_fabrication_none }", review[review.index("sr_mod_activate_best_fabrication = yes"):])
 
     def test_a_lunar_module_takes_no_shipment_slot(self):
         lunar = sorted(s.index for s in gss.LUNAR)

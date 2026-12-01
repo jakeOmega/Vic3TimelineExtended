@@ -329,13 +329,11 @@ class DisplayTests(unittest.TestCase):
         self.assertIn("covert_tradecraft_init = yes", setter)
         self.assertIn("covert_tradecraft_clamp = yes", setter)
         self.assertNotIn("iw_tradecraft_bonus", setter)
-        tick = _top_level_block(effects, "te_debug_covert_tick_tradecraft = {")
-        self.assertIn("covert_tradecraft_monthly = yes", tick)
         event = _top_level_block(_text(DEBUG_EVENTS), "te_debug_covert.3 = {")
         self.assertIn("REVIEWED", event.splitlines()[0])
         self.assertIn("te_debug_covert_set_tradecraft = { VALUE = 45 }", event)
         self.assertIn("te_debug_covert_set_tradecraft = { VALUE = 85 }", event)
-        self.assertIn("te_debug_covert_tick_tradecraft = yes", event)
+        self.assertIn("covert_tradecraft_monthly = yes", event)
 
 
 if __name__ == "__main__":
