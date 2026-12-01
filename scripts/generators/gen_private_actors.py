@@ -2321,7 +2321,10 @@ def render_campaign_effects(plan: Plan) -> str:
                 pick = ("ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:"
                         f"{law.key} value {cmp} neutral }} $TEST$ = yes }} order_by = political_movement_support"
                         " position = 0 check_range_bounds = no save_scope_as = $SAVE$ }")
-                where = f"owner = {{ {pick} }}" if part == "want" else pick
+                # ordered_political_movement is a country's: a company's pick goes through its owner (the source's own
+                # reading, `read`). The campaign's picks ran in company scope until 2026-12-01 and found no movement,
+                # with a "Wrong scope for effect: company, expected country" line each time (609 in an evening's play).
+                where = read(pick)
                 lines.append(f"\t{keyword} = {{ limit = {{ var:{var} ?= {law.index} }} {where} }}")
             parts.append(_block(lines + ["}"]))
     return "\n".join(parts)
