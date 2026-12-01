@@ -3,12 +3,13 @@
 
     .venv/bin/python scripts/ship_models/build_ship_model.py <target> [--preview] [--size N]
 
-Targets are listed in TARGETS below. For each it: fetches io_pdx_mesh at a pinned commit
-and patches it for Blender 5 (once, into the work folder); runs Blender headless on
-blender_build.py, which builds the geometry, bakes the texture atlas and exports the .mesh
-files; packs the bakes into DDS with bake_to_dds.py; copies meshes and textures into the
-target's folder under gfx/models/military/navy_modular/. ``--preview`` then renders the
-assembled ship (weapons on their locators) to PNGs in the work folder.
+A target is a module in scripts/ship_models/models/ with a row in TARGETS below
+(blender_build.py's docstring says what a module must define). For each it: fetches
+io_pdx_mesh at a pinned commit and patches it (once, into the work folder); runs Blender
+headless on blender_build.py, which builds the geometry, bakes the texture atlas and
+exports the .mesh files; packs the bakes into DDS with bake_to_dds.py; copies meshes and
+textures into the target's folder under gfx/models/military/navy_modular/. ``--preview``
+then renders the assembled ship (attachments on their locators) to PNGs in the work folder.
 
 The .asset files and the fleet entity block are written by hand and by
 scripts/generators/gen_fleet_entities.py; this script never touches them.
@@ -27,6 +28,7 @@ from __future__ import annotations
 import argparse
 import glob
 import hashlib
+import importlib
 import io
 import json
 import os
@@ -76,12 +78,15 @@ IO_PDX_PATCHES = [
      '            datastring += writeProperty("lodperc", object_xml.get("lodperc"))\n'),
 ]
 
+# target (module in models/): its atlas stem, its folder under NAVY, the .mesh files the
+# build installs, and the attachment sets it mounts (built first when missing, for the AO
+# bake). A ship's atlas is its NAME and its meshes are <NAME>_base and <NAME>_hull.
 TARGETS = {
     "weapons_modern": dict(atlas="te_naval_weapons_modern", folder="te_weapons_modern",
-                           meshes=["te_gun_naval_127", "te_ciws"], needs=None),
+                           meshes=["te_gun_naval_127", "te_ciws"], needs=[]),
     "destroyer_modern": dict(atlas="te_destroyer_modern", folder="te_destroyer_modern",
                              meshes=["te_destroyer_modern_base", "te_destroyer_modern_hull"],
-                             needs="weapons_modern"),
+                             needs=["weapons_modern"]),
 }
 
 
@@ -181,14 +186,21 @@ def build(target: str, blender: str, work: Path, vendor: Path, size: int | None)
         print(f"installed {out / (mesh + '.mesh')} ({(out / (mesh + '.mesh')).stat().st_size // 1024} KB)")
 
 
+def find_part(part: str) -> Path:
+    """The installed .mesh of an attachment, in whichever of the mod's folders holds it."""
+    hits = sorted(NAVY.glob(f"te_*/{part}.mesh"))
+    if len(hits) != 1:
+        sys.exit(f"expected one {part}.mesh under {NAVY}/te_*/, found {len(hits)}")
+    return hits[0]
+
+
 def preview(target: str, blender: str, work: Path, vendor: Path) -> None:
-    """Render the assembled ship: base, hull on root, each weapon on its locator."""
-    if target != "destroyer_modern":
-        print("--preview renders ships only")
-        return
+    """Render the assembled ship: base, hull on root, each attachment on its locator."""
     sys.path.insert(0, str(HERE / "models"))
-    import destroyer_modern as model
-    weapons = NAVY / TARGETS["weapons_modern"]["folder"]
+    model = importlib.import_module(target)
+    if hasattr(model, "BUILDERS"):
+        print("--preview renders ships only; build a ship that mounts these parts")
+        return
     ship = NAVY / TARGETS[target]["folder"]
     asset = native(ship / f"{model.NAME}.asset", blender)
     parts = [
@@ -198,8 +210,9 @@ def preview(target: str, blender: str, work: Path, vendor: Path) -> None:
              pdxmesh=f"{model.NAME}_hull_mesh", at="root"),
     ]
     for loc, part in model.MOUNTS.items():
-        parts.append(dict(mesh=native(weapons / f"{part}.mesh", blender),
-                          asset=native(weapons / "te_weapons_modern.asset", blender),
+        mesh = find_part(part)
+        (part_asset,) = mesh.parent.glob("*.asset")
+        parts.append(dict(mesh=native(mesh, blender), asset=native(part_asset, blender),
                           pdxmesh=f"{part}_mesh", at=loc))
     out = work / "preview" / target
     spec_path = work / f"preview_{target}.json"
@@ -218,9 +231,9 @@ def main() -> None:
     blender = find_blender()
     work = work_dir()
     vendor = ensure_io_pdx_mesh(work)
-    needs = TARGETS[a.target]["needs"]
-    if needs and not all((work / f"{m}.mesh").exists() for m in TARGETS[needs]["meshes"]):
-        build(needs, blender, work, vendor, None)
+    for need in TARGETS[a.target]["needs"]:
+        if not all((work / f"{m}.mesh").exists() for m in TARGETS[need]["meshes"]):
+            build(need, blender, work, vendor, None)
     build(a.target, blender, work, vendor, a.size)
     if a.preview:
         preview(a.target, blender, work, vendor)

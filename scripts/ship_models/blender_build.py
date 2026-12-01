@@ -2,12 +2,25 @@
 
     blender -b --factory-startup -P blender_build.py -- <target> <work_dir> <io_pdx_mesh parent> [texture size]
 
-target: ``weapons_modern`` (build it first: the ships bake its guns' shadows) or
-``destroyer_modern``. Writes into work_dir: the .mesh files, one PNG per bake pass
+target: a module in models/. Writes into work_dir: the .mesh files, one PNG per bake pass
 (``<atlas>_{albedo,props,masks,ao}.png``) for ``bake_to_dds.py``, and a .blend to inspect.
 Normally run through ``build_ship_model.py``, which also converts and installs the results.
+
+A module is one of two kinds, told apart by whether it has BUILDERS:
+
+- **Attachment set** (``weapons_modern``): ``NAME`` (the shared atlas), ``BUILDERS``
+  {mesh name: fn(kit) -> object}, ``PARTS`` {mesh name: muzzle position}; optional
+  ``ATLAS_SIZE`` (512), ``AO_DISTANCE`` (0.15). Each part is its own .mesh with a ``gun``
+  locator at the muzzle. Build it before the ships that mount it: they bake its shadows.
+- **Ship** (``destroyer_modern``): ``NAME``; ``build_hull(kit)``, ``build_base(kit, hull)``,
+  ``build_flag(kit)``, each -> object; ``LOCATORS`` {name: position}; ``MOUNTS``
+  {locator: attachment mesh name}; ``LOD_PERCENT`` (one switch per LOD above 0; [] for none);
+  optional ``procedural(kit)`` (painted details per category and pass), ``ATLAS_SIZE``
+  (2048), ``HULL_UV_DENSITY`` (0.6), ``AO_DISTANCE`` (0.6). It writes ``<NAME>_hull.mesh`` and
+  ``<NAME>_base.mesh`` (base, flag and their LOD 1 copies, plus the locators).
 """
 
+import importlib
 import os
 import sys
 
@@ -45,8 +58,7 @@ def bake_all(objects, stem, size, procedural=None, ao_distance=0.5):
         print("BUILD baked", name)
 
 
-def build_weapons(size):
-    import weapons_modern as W
+def build_parts(W, size):
     objects = {}
     for i, (name, fn) in enumerate(W.BUILDERS.items()):
         obj = fn(kit)
@@ -54,7 +66,7 @@ def build_weapons(size):
         objects[name] = obj
     bpy.context.view_layer.update()
     kit.unwrap_atlas(list(objects.values()))
-    bake_all(list(objects.values()), W.NAME, size, ao_distance=0.15)
+    bake_all(list(objects.values()), W.NAME, size, ao_distance=getattr(W, "AO_DISTANCE", 0.15))
     for name, obj in objects.items():
         obj.location.x = 0.0
         kit.make_exportable(obj, f"LOD_Group|LOD_0|{name}_0", W.NAME)
@@ -66,8 +78,7 @@ def build_weapons(size):
     bpy.ops.wm.save_as_mainfile(filepath=os.path.join(WORK, W.NAME + ".blend"))
 
 
-def build_destroyer(size):
-    import destroyer_modern as M
+def build_ship(M, size):
     hull = M.build_hull(kit)
     base = M.build_base(kit, hull)
     flag = M.build_flag(kit)
@@ -82,8 +93,9 @@ def build_destroyer(size):
             occluders.append(obj)
     bpy.context.view_layer.update()
 
-    kit.unwrap_atlas([hull, base], density={hull.name: 0.6})
-    bake_all([hull, base], M.NAME, size, procedural=M.procedural(kit), ao_distance=0.6)
+    kit.unwrap_atlas([hull, base], density={hull.name: getattr(M, "HULL_UV_DENSITY", 0.6)})
+    procedural = M.procedural(kit) if hasattr(M, "procedural") else None
+    bake_all([hull, base], M.NAME, size, procedural=procedural, ao_distance=getattr(M, "AO_DISTANCE", 0.6))
     for obj in occluders:
         bpy.data.objects.remove(obj)
 
@@ -93,12 +105,14 @@ def build_destroyer(size):
     flag.data.name = "LOD_Group|LOD_0|ship_flag_0"
     # LOD 1: the base without its detail faces (rails, small fittings), which only shimmer
     # once the ship is small on screen; the flag stays.
-    base1 = kit.lod_copy(base, "LOD_Group|LOD_1|ship_base_1")
-    flag1 = kit.lod_copy(flag, "LOD_Group|LOD_1|ship_flag_1", drop_detail=False)
+    lods = []
+    if M.LOD_PERCENT:
+        lods = [kit.lod_copy(base, "LOD_Group|LOD_1|ship_base_1"),
+                kit.lod_copy(flag, "LOD_Group|LOD_1|ship_flag_1", drop_detail=False)]
     kit.export(os.path.join(WORK, M.NAME + "_hull.mesh"), [hull], [], bie)
-    kit.export(os.path.join(WORK, M.NAME + "_base.mesh"), [base, flag, base1, flag1], locators, bie,
+    kit.export(os.path.join(WORK, M.NAME + "_base.mesh"), [base, flag, *lods], locators, bie,
                lodperc=M.LOD_PERCENT)
-    for obj in (hull, base, flag, base1):
+    for obj in (hull, base, flag, *lods[:1]):
         print("BUILD", obj.data.name, "verts", len(obj.data.vertices), "faces", len(obj.data.polygons),
               "tris", kit.tri_count(obj))
     bpy.ops.wm.save_as_mainfile(filepath=os.path.join(WORK, M.NAME + ".blend"))
@@ -106,10 +120,9 @@ def build_destroyer(size):
 
 os.makedirs(WORK, exist_ok=True)
 clear_scene()
-if TARGET == "weapons_modern":
-    build_weapons(SIZE or 512)
-elif TARGET == "destroyer_modern":
-    build_destroyer(SIZE or 2048)
+MODULE = importlib.import_module(TARGET)
+if hasattr(MODULE, "BUILDERS"):
+    build_parts(MODULE, SIZE or getattr(MODULE, "ATLAS_SIZE", 512))
 else:
-    raise SystemExit(f"unknown target {TARGET}")
+    build_ship(MODULE, SIZE or getattr(MODULE, "ATLAS_SIZE", 2048))
 print("BUILD DONE", TARGET)
