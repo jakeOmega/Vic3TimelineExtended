@@ -130,7 +130,7 @@ Three layers, all of which a new model needs:
   albedo samples a texel fixed it.
 - **Counting triangles**: a dump's `tri[N]` is the index count, three per triangle.
 - **Sizes**: LOD 0 is 12,808 triangles of base (about 10,700 of them rails and small fittings), 2,852 of hull and 384
-  of ensign; LOD 1's base is 3,410. Vanilla's destroyer is 10,192 + 2,048 + 1,440 (base, ensign, rigging) at LOD 0,
+  of ensign; LOD 1's base is 3,410. Vanilla's destroyer is 10,192 + 462 + 2,048 + 1,440 (base, hull, ensign, rigging) at LOD 0,
   down to 736 at LOD 4. The atlas bakes at 2048 px: 8.0 MB in four DDS files (the diffuse at 2048, properties and
   mask at 1024, normal at 512) and 1.9 MB of meshes, against vanilla's four 2048 px textures of 5.6 MB each. The
   weapons' atlas is 512 px (1.2 MB).
