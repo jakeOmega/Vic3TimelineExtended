@@ -260,6 +260,83 @@ te_pa_cn_spent_keep = 0.75
 te_pa_cn_inv_per_str = 1.25
 te_pa_cn_inv_cap_per_str = 30
 
+# Issue #2171: the engine holds an interest's Involvement between 0 and 10,000 and asserts when an add would leave
+# that range. Script reads only the tier, never the score, so the adds are held to the room the tier leaves and the
+# take-back to what could still remain. Read from vanilla 1.15.2 (common/defines/00_defines.txt, NDiplomacy;
+# common/interest_tier_types/interest_tier_types.txt), which the mod does not change:
+#   INTEREST_MAX_INVOLVEMENT = 10000, the bound;
+#   INTEREST_DECAY_SPEED = 20: what an interest above its target loses a week (below its target it grows instead, by
+#   INTEREST_GROWTH_RATIO 2% of the gap and at least INTEREST_MIN_GROWTH 10 a week), so what a concession added lifts
+#   the home above its target only until it has faded at this rate, and the slot's tally of it fades at the same rate
+#   (te_pa_cn_inv_fade);
+#   the tiers, by rank: 0 None to 100, 1 Observant to 1,000, 2 Engaged to 2,500, 3 Influential to 5,000, 4 Pervasive
+#   to 9,000, 5 Hegemonic to 10,000 (each from its lower bound, the last inclusive).
+te_pa_inv_max = 10000
+te_pa_inv_fade_week = 20
+# A month's fade: the weekly decay times 52 weeks over 12 months (86.7).
+te_pa_inv_fade_month = {
+	value = te_pa_inv_fade_week
+	multiply = 52
+	divide = 12
+}
+
+# Country scope, with scope:te_pa_inv_region a strategic region: its interest tier there, 0 None to 5 Hegemonic.
+te_pa_inv_tier = {
+	value = 0
+	if = { limit = { has_strategic_region_interest_tier = { strategic_region = scope:te_pa_inv_region value >= 5 } } value = 5 }
+	else_if = { limit = { has_strategic_region_interest_tier = { strategic_region = scope:te_pa_inv_region value >= 4 } } value = 4 }
+	else_if = { limit = { has_strategic_region_interest_tier = { strategic_region = scope:te_pa_inv_region value >= 3 } } value = 3 }
+	else_if = { limit = { has_strategic_region_interest_tier = { strategic_region = scope:te_pa_inv_region value >= 2 } } value = 2 }
+	else_if = { limit = { has_strategic_region_interest_tier = { strategic_region = scope:te_pa_inv_region value >= 1 } } value = 1 }
+}
+# Country scope (scope:te_pa_inv_region): the most Involvement its tier there can hold, and the least.
+te_pa_inv_tier_top = {
+	value = 100
+	if = { limit = { te_pa_inv_tier >= 5 } value = te_pa_inv_max }
+	else_if = { limit = { te_pa_inv_tier >= 4 } value = 9000 }
+	else_if = { limit = { te_pa_inv_tier >= 3 } value = 5000 }
+	else_if = { limit = { te_pa_inv_tier >= 2 } value = 2500 }
+	else_if = { limit = { te_pa_inv_tier >= 1 } value = 1000 }
+}
+te_pa_inv_tier_floor = {
+	value = 0
+	if = { limit = { te_pa_inv_tier >= 5 } value = 9000 }
+	else_if = { limit = { te_pa_inv_tier >= 4 } value = 5000 }
+	else_if = { limit = { te_pa_inv_tier >= 3 } value = 2500 }
+	else_if = { limit = { te_pa_inv_tier >= 2 } value = 1000 }
+	else_if = { limit = { te_pa_inv_tier >= 1 } value = 100 }
+}
+# Country scope (scope:te_pa_inv_region): the room below the bound that an add there may take whatever the score
+# within the tier, 0 at Hegemonic and 1,000 at Pervasive; an add held to it cannot pass 10,000. Several adds to one
+# home in one region within a quarter's walk share it unguarded: the tier is read again for each, and it is unknown
+# whether it moves within a walk (eight concessions at full strength would pass Pervasive's room together).
+te_pa_inv_room = {
+	value = te_pa_inv_max
+	subtract = te_pa_inv_tier_top
+	min = 0
+}
+# Any scope, with scope:te_pa_inv_to the country an add goes to and scope:te_pa_inv_region the region: that room.
+te_pa_inv_room_at = {
+	value = 0
+	scope:te_pa_inv_to ?= { add = te_pa_inv_room }
+}
+# Any scope (scope:te_pa_inv_to, scope:te_pa_inv_region): that country's tier there; and the home's (scope:te_pa_home),
+# for the fix_inv self-checks.
+te_pa_inv_tier_at = {
+	value = 0
+	scope:te_pa_inv_to ?= { add = te_pa_inv_tier }
+}
+te_pa_inv_home_tier = {
+	value = 0
+	scope:te_pa_home ?= { add = te_pa_inv_tier }
+}
+# State scope, slot N's take-back (scope:te_pa_home, scope:te_pa_inv_region): the bottom of the home's tier there, the
+# least Involvement it holds, so a take-back held to it cannot pass 0 whatever the fade has missed.
+te_pa_inv_home_floor = {
+	value = 0
+	scope:te_pa_home ?= { add = te_pa_inv_tier_floor }
+}
+
 # State scope, the slot loaded (its basis read this quarter: te_pa_cn_basis_read). The ceiling's legal-basis term
 # (§ 6.3's table, § 6.5): a subject, an investment treaty or a power bloc (codes 1-3) the most, since they license real
 # investment by the engine too; Corporate Concessions (4) less; the open world (5) nothing; the frontier (6) and no
@@ -380,9 +457,11 @@ te_pa_cn_inv_cap_value = {
 	multiply = te_pa_cn_inv_cap_per_str
 }
 
+# State scope, the slot loaded: its total added after this quarter's add, what was added (te_pa_cn_w_add, held to the
+# room the tier leaves: issue #2171).
 te_pa_cn_inv_after = {
 	value = te_pa_v_cn_w_inv
-	add = te_pa_cn_inv_quarter_value
+	add = var:te_pa_cn_w_add
 }
 
 # ---------------------------------------------------------------------------
@@ -568,6 +647,48 @@ te_pa_cn_age_2 = {
 te_pa_cn_post_age = {
 	value = te_history_month_index
 	if = { limit = { has_variable = te_pa_st_post_q } subtract = var:te_pa_st_post_q }
+}
+
+# State scope, slot 1 or 2 (issue #2171). What could still remain of what its concession added to its home: after this
+# quarter's add (te_pa_cn_w_add, staged), and faded by the engine's decay since its month (te_pa_c<N>_inv_m), at least
+# 0. Read behind has_variable guards (te_pa_cn_inv_fade).
+te_pa_cn_inv_left_after_1 = {
+	value = var:te_pa_cn_w_add
+	if = { limit = { has_variable = te_pa_c1_inv_left } add = var:te_pa_c1_inv_left }
+}
+te_pa_cn_inv_left_after_2 = {
+	value = var:te_pa_cn_w_add
+	if = { limit = { has_variable = te_pa_c2_inv_left } add = var:te_pa_c2_inv_left }
+}
+te_pa_cn_inv_left_faded_1 = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_pa_c1_inv_left
+			has_variable = te_pa_c1_inv_m
+		}
+		value = te_history_month_index
+		subtract = var:te_pa_c1_inv_m
+		multiply = te_pa_inv_fade_month
+		multiply = -1
+		add = var:te_pa_c1_inv_left
+	}
+	min = 0
+}
+te_pa_cn_inv_left_faded_2 = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_pa_c2_inv_left
+			has_variable = te_pa_c2_inv_m
+		}
+		value = te_history_month_index
+		subtract = var:te_pa_c2_inv_m
+		multiply = te_pa_inv_fade_month
+		multiply = -1
+		add = var:te_pa_c2_inv_left
+	}
+	min = 0
 }
 
 # ---------------------------------------------------------------------------
