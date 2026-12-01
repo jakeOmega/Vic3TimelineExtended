@@ -464,7 +464,7 @@ te_pa_rv_clear = {
 			every_in_list = {
 				variable = te_pa_ledger
 				limit = {
-					has_variable = te_pa_l_rv_kind
+					te_pa_rv_line_names_target = yes
 					has_variable = te_pa_l_target
 					var:te_pa_l_target = scope:te_pa_rv_gone
 				}

@@ -267,3 +267,15 @@ te_pa_rv_stirs_secretly = {
 te_pa_ledger_verb_of_rv = {
 	var:te_pa_l_verb ?= 234
 }
+
+# The ledger (container scope, an entry): a rivals' line that names its target firm, so a dissolved target reads "a
+# dissolved firm" (te_pa_l_tgone, te_pa_rv_clear): the open attacks, the stirring, its exposure.
+te_pa_rv_line_names_target = {
+	OR = {
+		var:te_pa_l_verb ?= 230
+		var:te_pa_l_verb ?= 232
+		var:te_pa_l_verb ?= 233
+		var:te_pa_l_verb ?= 234
+		var:te_pa_l_verb ?= 235
+	}
+}
