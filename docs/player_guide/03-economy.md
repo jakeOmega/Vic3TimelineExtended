@@ -666,7 +666,7 @@ from what the firm faces:
 | Cheaper Inputs | One of its two largest inputs costing more than its base price, or a tariff on one your market imports |
 | A Protected Market | Its output selling below its base price while your market imports it, or no tariff on that import |
 | Security of Its Assets Abroad | Trouble at its concessions abroad, the most troubled one's, weighed by its strength |
-| A Friendly Law | A law in force or being enacted that hurts its sector, one being enacted that helps it, a law you could enact that would help it, or your tariffs: none on its output while your market imports it, or one on an input it buys |
+| A Friendly Law | A law in force or being enacted that hurts its sector, one being enacted that helps it, a law you could enact that would help it and that someone in your government backs, or your tariffs: none on its output while your market imports it, or one on an input it buys |
 | Dominance | Its Market Power (below: 50 reads 50, 100 the full 100); 20 more while a firm of another country contests one of its concessions; nothing under Command Economy or Cooperative Ownership |
 | Labor Peace | Turmoil and radicals in its seat, the state with most of its buildings; a labor law being enacted against it; a strike; a harsh company town of its; half under Corporatized Unions |
 | A Technical Lead | Technologies its buildings use that you haven't researched; weighed at half under No IP Protection and State Intellectual Property |
@@ -1145,12 +1145,18 @@ you for what would serve that goal:
 
 | Goal | It asks for |
 |---|---|
-| Cheaper Inputs | An import tariff one level lower on an input your market imports, or Antitrust Enforcement when a cartel your antitrust law allows sells it an input |
+| Cheaper Inputs | An import tariff one level lower on an input your market imports, or Antitrust Enforcement when a cartel your antitrust law allows sells it an input and someone in your government backs the law |
 | A Protected Market | An import tariff one level higher on its output while your market imports it, under a trade policy that collects tariffs |
-| A Friendly Law | The law you could enact that would favor it most, drawn at its turn among those that favor it as much. A trade policy counts: Free Trade for a firm whose market exports its output or imports its inputs, Protectionism for one whose output your market imports, and under Isolationism or its variants any of Free Trade, Mercantilism and Protectionism for an exporter. No firm asks for Isolationism or its variants, or for any trade policy while forced market opening holds. While a law is being enacted, a firm asks only for one it favors more |
-| Labor Peace | The labor law you could enact that would favor it most, leaving out any that a political movement with 5% support or more opposes. While a law is being enacted, a firm asks only for one it favors more |
+| A Friendly Law | The law you could enact that it favors most, weighed by its chance: how much it favors the law times the law's chance to advance if you enacted it now, ties drawn at its turn. A trade policy counts: Free Trade for a firm whose market exports its output or imports its inputs, Protectionism for one whose output your market imports, and under Isolationism or its variants any of Free Trade, Mercantilism and Protectionism for an exporter. No firm asks for Isolationism or its variants, or for any trade policy while forced market opening holds. While a law is being enacted, a firm asks only for one it favors more |
+| Labor Peace | The labor law you could enact that it favors most, weighed by its chance in the same way, leaving out any that a political movement with 5% support or more opposes. While a law is being enacted, a firm asks only for one it favors more |
 
-A firm asks for a law only once it would probably pass: an enactment begun now
+A firm never names a law whose chance to advance reads 5% or less: a law nobody
+in your government backs reads only what spare authority (at most 5%) and any
+modifier to every law's chance add. It asks instead for another law it favors
+that has backing, or for none until one does. It keeps to a law it already
+campaigns or petitions for, or that you pledged to enact, while that law has
+some backing, unless another weighs a quarter more. A firm asks for a law only
+once it would probably pass: an enactment begun now
 would have a 25% chance or more to advance at each checkpoint, at least 10
 points more than its chance to stall, and no political movement that opposes it
 has 10% support and 25% activism, or is insurrectionary, since enacting a law

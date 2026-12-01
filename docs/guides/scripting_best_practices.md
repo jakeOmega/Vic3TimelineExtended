@@ -6473,8 +6473,9 @@ enactment of the law begun now would advance at a checkpoint (the game's Advance
 chance it would stall (Stall). Vanilla's own estimate of a law's chance is the first less the second
 (`law_estimated_pass_chance`, `game/common/script_values/negotiation_values.txt`). Read in game on 2026-11-30, 1836
 Britain, advance and stall: Free Trade 0.246 and 0.356, Census Voting 0.305 and 0.098, Right to Associate 0.305 and
-0.19, Universal Suffrage 0.18 and 0.15; a law in force, or one the country cannot enact, reads 0.05 to advance (so 0.05
-says nothing about the chance), Protectionism 0.05 and 0, Command Economy 0.05 and 0.13.
+0.19, Universal Suffrage 0.18 and 0.15; a law in force, or one the country cannot enact, read 0.05 to advance there,
+Protectionism 0.05 and 0, Command Economy 0.05 and 0.13. That 0.05 is no engine floor but the mod's spare-authority
+bonus, which Britain had in full (below).
 
 - **The block form compares and takes `target`:** `enactment_chance_for_law = { target = law_type:law_free_trade value
   > 0.2 }`. Any other key for the law (`law =`, `type =`) loads without a word and reads 0, so a gate on it silently
@@ -6493,6 +6494,21 @@ ripe for a firm's petition at an advance chance of 0.25 and a margin over stalli
 self-check on the readings. Political movements' `political_movement_support` and `political_movement_radicalism` are
 fractions 0 to 1 too, and a movement's side on a law is `law_enactment_stance = { law = law_type:<law> value < neutral }`
 (or `> neutral`) in movement scope.
+
+**A law with no backing reads only the country's `country_law_enactment_success_add`: 0 to 0.05 from spare
+authority.** The mod's `REPLACE:legislative_efficiency` (`common/static_modifiers/extra_modifiers.txt`) adds
+`country_law_enactment_success_add = 0.05` to vanilla's speed line, and the engine scales the modifier by spare
+authority (vanilla's comment: in full at production twice usage). So a law nobody in government backs, one in force or
+one the country cannot enact reads that share to advance: 0.05 in 1836 Britain, down to 0 with no authority to spare
+(the owner, 2026-12-01). In a 64-year AI run (save read on 2026-12-01), 8 of the 16 campaigns' laws read 0.05 or below
+to advance (two 0.05, one 0.012, five 0, three of those 0 to stall too), the rest 0.07 to 0.50. Every other source of
+the modifier should move every law's reading in its country the same way (not yet read in game): a law event's modifier
+(+0.05 to +0.25 while it lasts), a power bloc's Ideological Union headquarters (+0.1), an amendment or a ministry's or
+law event's stall modifier (−0.05 to −0.15), vanilla's `modifier_angered_minorities_with_nationalism` (−1). A rule that
+weighs laws by this chance should treat a reading at or below the bonus as no backing rather than a small chance (a campaign for such a law
+never ripens) and tie its line to the modifier's: Private Actors' law picks skip it (`te_pa_law_pick_floor`, which
+`test_gen_private_actors.py` holds equal to `legislative_efficiency`'s success line) and score the rest by side times
+chance (`te_pa_gen_try_chance`).
 
 ## The Game Hangs on Load Once Vanilla and Its Mods Define About 8,190 Scripted Effects
 

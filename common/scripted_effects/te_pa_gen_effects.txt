@@ -14924,11 +14924,21 @@ te_pa_gen_tech_cache = {
 # Scope: a company. Its stances on the covered laws (te_pa_gen_stance_<law>), with the index of the law each
 # comes from (the table's order, from 1; 0 none), for the reason line and te_pa_row_reason_law:
 #   te_pa_g_law_worst, _worst_law        the law in force that burdens the sector most (stance <= 0)
-#   te_pa_g_law_best, _best_law          the law it could move to that favors it most (its side >= 0, issue
-#                                        #2188: never one that would outlaw its cartel or take its charter;
-#                                        te_pa_gen_law_open_<law>);
-#                                        among laws tied at that side, one drawn fairly (te_pa_g_law_best_ties, the
-#                                        count, gone after the pick)
+#   te_pa_g_law_best, _best_law          the law it names: of the laws it could move to that favor it (its side > 0,
+#                                        issue #2188: never one that would outlaw its cartel or take its charter;
+#                                        te_pa_gen_law_open_<law>), the one whose side times its chance to advance if
+#                                        enacted now scores most (pa5, the owner, 2026-12-01: "the firm should aim for
+#                                        what is plausible"), a law read at or below te_pa_law_pick_floor left out;
+#                                        te_pa_g_law_best its side (0 when none is named), which the goal's pressure
+#                                        and the ask read; among laws tied at that score, one drawn fairly
+#                                        (te_pa_g_law_best_ties, the count, gone after the pick); the law a campaign,
+#                                        a petition or a pledge of the firm already names (te_pa_law_keep_value) kept
+#                                        while it is still a candidate, unless another scores te_pa_law_pick_keep
+#                                        times as much or more
+#   te_pa_g_law_best_score, _best_chance the named law's score and its chance to advance (0 when none)
+#   te_pa_g_law_cands, _floor_n          the laws that passed the tests before the chance (its side above 0, open,
+#                                        allowed), and of them those read at the floor: the law_pick_chance
+#                                        self-check's and the save scan's
 #   te_pa_g_law_enacting, _enacting_law  the law the home country is enacting, when covered: its stance (a labor
 #                                        law's pressure, te_pa_p_labor_law, where stance and side are one)
 #   te_pa_g_law_side_enacting            its side on that law (issue #2188, te_pa_gen_side_<law>), what counts it for
@@ -14941,9 +14951,14 @@ te_pa_gen_law_pick = {
 	set_variable = { name = te_pa_g_law_best value = 0 }
 	set_variable = { name = te_pa_g_law_best_law value = 0 }
 	set_variable = { name = te_pa_g_law_best_ties value = 0 }
+	set_variable = { name = te_pa_g_law_best_score value = 0 }
+	set_variable = { name = te_pa_g_law_best_chance value = 0 }
+	set_variable = { name = te_pa_g_law_cands value = 0 }
+	set_variable = { name = te_pa_g_law_floor_n value = 0 }
 	set_variable = { name = te_pa_g_law_enacting value = 0 }
 	set_variable = { name = te_pa_g_law_enacting_law value = 0 }
 	set_variable = { name = te_pa_g_law_side_enacting value = 0 }
+	set_variable = { name = te_pa_g_law_keep value = te_pa_law_keep_value }
 	te_pa_gen_law_pick_in_force = { LAW = law_traditionalism N = 1 }
 	te_pa_gen_law_pick_in_force = { LAW = law_interventionism N = 2 }
 	te_pa_gen_law_pick_in_force = { LAW = law_agrarianism N = 3 }
@@ -15043,9 +15058,25 @@ te_pa_gen_law_pick = {
 	te_pa_gen_law_pick_open = { LAW = law_free_trade N = 54 SIDE = te_pa_gen_stance_law_free_trade }
 	te_pa_gen_law_pick_open = { LAW = law_protectionism N = 55 SIDE = te_pa_gen_stance_law_protectionism }
 	te_pa_gen_law_pick_open = { LAW = law_mercantilism N = 56 SIDE = te_pa_gen_stance_law_mercantilism }
+	if = {
+		limit = {
+			has_variable = te_pa_g_law_kept_score
+			var:te_pa_g_law_best_score < te_pa_law_pick_keep_line
+		}
+		set_variable = { name = te_pa_g_law_best value = var:te_pa_g_law_kept_side }
+		set_variable = { name = te_pa_g_law_best_law value = var:te_pa_g_law_keep }
+		set_variable = { name = te_pa_g_law_best_score value = var:te_pa_g_law_kept_score }
+		set_variable = { name = te_pa_g_law_best_chance value = var:te_pa_g_law_kept_chance }
+	}
 	remove_variable = te_pa_g_law_best_ties
-	te_pa_drop = { VAR = te_pa_g_law_best_kept }
+	te_pa_drop = { VAR = te_pa_g_law_keep }
+	te_pa_drop = { VAR = te_pa_g_law_kept_score }
+	te_pa_drop = { VAR = te_pa_g_law_kept_side }
+	te_pa_drop = { VAR = te_pa_g_law_kept_chance }
 	te_pa_drop = { VAR = te_pa_g_law_try }
+	te_pa_drop = { VAR = te_pa_g_law_try_side }
+	te_pa_drop = { VAR = te_pa_g_law_try_chance }
+	te_pa_drop = { VAR = te_pa_g_law_try_score }
 	if = {
 		limit = { owner = { enacting_any_law = yes } }
 		te_pa_gen_law_pick_enacting = { LAW = law_traditionalism N = 1 SIDE = te_pa_gen_stance_law_traditionalism }
@@ -15119,54 +15150,68 @@ te_pa_gen_law_pick_in_force = {
 	}
 }
 
-# Scope: a company. One covered law the home country could move to: kept when it favors the sector more than
-# the best so far; one that favors it as much as the best so far (above 0) takes the best's place with a chance of
-# one in the count of such laws found (te_pa_gen_law_tie_chance), a reservoir draw, so each of the tied laws is
-# named as often as another (the owner, 2026-11-29: the law goal "sufficiently dynamic", and "a bit of randomness
-# ... enough to occasionally be the difference between close options"). The stance kept, and so the goal's
-# pressure, is the same whichever law carries it. The law a firm campaigns for (te_pa_camp_law, the third pass's laws
-# track) is kept among those tied with it, never drawn away (te_pa_g_law_best_kept, gone after the pick), so a
-# campaign is not ended and begun again at each turn by the draw. L7: a law it may not campaign or petition for in its
-# country (te_pa_camp_law_allowed, te_pa_g_law_try the law's number, gone after the pick) is left out, so neither its
-# goal's pressure nor its stake rests on it. Issue #2188: the law is weighed by the firm's side on it (SIDE: its stance,
-# or te_pa_gen_side_<law> where the law could outlaw a cartel or take a charter), so a firm never picks a law that
-# would outlaw its own cartel or take its charter to campaign or petition for.
+# Scope: a company. One covered law: a candidate when its side is above 0 (issue #2188: the firm's side on it, SIDE:
+# its stance, or te_pa_gen_side_<law> where the law could outlaw a cartel or take a charter, so a firm never picks a
+# law that would outlaw its own cartel or take its charter to campaign or petition for), the home country could move
+# to it, and the firm may campaign or petition for it there (L7: te_pa_camp_law_allowed, te_pa_g_law_try the law's
+# number, gone after the pick, so neither its goal's pressure nor its stake rests on a law it may not ask for). Only
+# then is its chance read (pa5, the owner, 2026-12-01: "ideally, the firm should aim for what is plausible"): the
+# chance that an enactment begun now would advance at a checkpoint (te_pa_gen_try_chance, the quoted call that stores
+# the number, as the campaign reads it), at or below te_pa_law_pick_floor (0.05: a law nobody in government backs reads
+# only the country's country_law_enactment_success_add, of which the mod's spare-authority bonus, legislative_efficiency,
+# gives at most 0.05) leaving it out, so the firm names no law with no backing. A candidate's score is its side times
+# that chance; the highest is kept, so a law at 2 with a 28% chance beats one at 1 with 30%, and one at 1 with 25%
+# beats one at 2 at the floor. One that scores as much as the best so far takes the best's place with a chance of one
+# in the count of such laws found (te_pa_gen_law_tie_chance), a reservoir draw, so each of the tied laws is named as
+# often as another (the owner, 2026-11-29: the law goal "sufficiently dynamic", and "a bit of randomness ... enough to
+# occasionally be the difference between close options"); the law drawn carries its own side, which the goal's
+# pressure reads. The law a campaign, a petition or a pledge of the firm already names (te_pa_g_law_keep, from
+# te_pa_law_keep_value) has its score kept apart (te_pa_g_law_kept_*), and te_pa_gen_law_pick names it after the walk
+# unless the best scores te_pa_law_pick_keep times as much or more: kept among tied laws as before (the third pass's
+# laws track), and now against a law a little ahead too, so a campaign is not ended and begun again each year as the
+# chances move. The counts te_pa_g_law_cands and _floor_n are the law_pick_chance self-check's.
 te_pa_gen_law_pick_open = {
 	set_variable = { name = te_pa_g_law_try value = $N$ }
+	set_variable = { name = te_pa_g_law_try_side value = $SIDE$ }
 	if = {
 		limit = {
-			$SIDE$ > var:te_pa_g_law_best
+			var:te_pa_g_law_try_side > 0
 			owner = { te_pa_gen_law_open_$LAW$ = yes }
 			te_pa_camp_law_allowed = { VAR = te_pa_g_law_try }
 		}
-		set_variable = { name = te_pa_g_law_best value = $SIDE$ }
-		set_variable = { name = te_pa_g_law_best_law value = $N$ }
-		set_variable = { name = te_pa_g_law_best_ties value = 1 }
-		te_pa_drop = { VAR = te_pa_g_law_best_kept }
+		change_variable = { name = te_pa_g_law_cands add = 1 }
+		set_variable = { name = te_pa_g_law_try_chance value = te_pa_gen_try_chance }
 		if = {
-			limit = { var:te_pa_camp_law ?= $N$ }
-			set_variable = { name = te_pa_g_law_best_kept value = 1 }
-		}
-	}
-	else_if = {
-		limit = {
-			var:te_pa_g_law_best > 0
-			$SIDE$ >= var:te_pa_g_law_best
-			owner = { te_pa_gen_law_open_$LAW$ = yes }
-			te_pa_camp_law_allowed = { VAR = te_pa_g_law_try }
-		}
-		change_variable = { name = te_pa_g_law_best_ties add = 1 }
-		if = {
-			limit = { var:te_pa_camp_law ?= $N$ }
-			set_variable = { name = te_pa_g_law_best_law value = $N$ }
-			set_variable = { name = te_pa_g_law_best_kept value = 1 }
-		}
-		else_if = {
-			limit = { NOT = { has_variable = te_pa_g_law_best_kept } }
-			random = {
-				chance = te_pa_gen_law_tie_chance
-				set_variable = { name = te_pa_g_law_best_law value = $N$ }
+			limit = { var:te_pa_g_law_try_chance > te_pa_law_pick_floor }
+			set_variable = { name = te_pa_g_law_try_score value = var:te_pa_g_law_try_side }
+			change_variable = { name = te_pa_g_law_try_score multiply = var:te_pa_g_law_try_chance }
+			if = {
+				limit = { var:te_pa_g_law_keep ?= $N$ }
+				set_variable = { name = te_pa_g_law_kept_score value = var:te_pa_g_law_try_score }
+				set_variable = { name = te_pa_g_law_kept_side value = var:te_pa_g_law_try_side }
+				set_variable = { name = te_pa_g_law_kept_chance value = var:te_pa_g_law_try_chance }
 			}
+			if = {
+				limit = { var:te_pa_g_law_try_score > var:te_pa_g_law_best_score }
+				set_variable = { name = te_pa_g_law_best value = var:te_pa_g_law_try_side }
+				set_variable = { name = te_pa_g_law_best_law value = $N$ }
+				set_variable = { name = te_pa_g_law_best_score value = var:te_pa_g_law_try_score }
+				set_variable = { name = te_pa_g_law_best_chance value = var:te_pa_g_law_try_chance }
+				set_variable = { name = te_pa_g_law_best_ties value = 1 }
+			}
+			else_if = {
+				limit = { var:te_pa_g_law_try_score >= var:te_pa_g_law_best_score }
+				change_variable = { name = te_pa_g_law_best_ties add = 1 }
+				random = {
+					chance = te_pa_gen_law_tie_chance
+					set_variable = { name = te_pa_g_law_best value = var:te_pa_g_law_try_side }
+					set_variable = { name = te_pa_g_law_best_law value = $N$ }
+					set_variable = { name = te_pa_g_law_best_chance value = var:te_pa_g_law_try_chance }
+				}
+			}
+		}
+		else = {
+			change_variable = { name = te_pa_g_law_floor_n add = 1 }
 		}
 	}
 }
@@ -50589,17 +50634,23 @@ te_pa_gen_town_remove_all = {
 # (ask 5, te_pa_pt_ask_labor). Run after te_pa_gen_law_pick, which the stances' record readings share.
 # The third pass's laws track (L3): a law some political movement stands against (law_enactment_stance below neutral,
 # against the law in force) with support at or above te_pa_lp_mv_support is left out (te_pa_mv_lp_blocks): Labor
-# Peace wants no law that would rouse a movement against it. Issue #2169: among laws tied at the best stance one is
-# drawn fairly (te_pa_g_labor_best_ties and te_pa_gen_labor_tie_chance, the general pick's reservoir draw), the law it
-# campaigns for (te_pa_camp_law) kept among those tied with it (te_pa_g_labor_best_kept); and the stance on the law
-# being enacted is stored beside it (te_pa_g_labor_enacting, the general pick's te_pa_g_law_enacting), so the ask
-# (te_pa_pt_ask_labor) names only a law it favors strictly more. L7: a law it may not campaign or petition for in its
-# country (te_pa_camp_law_allowed, te_pa_g_law_try the law's number) is left out, as in the general pick.
+# Peace wants no law that would rouse a movement against it. pa5: as in the general pick, a candidate's chance to
+# advance if enacted now is read only once the tests before it pass (te_pa_gen_try_chance), one at or below
+# te_pa_law_pick_floor is left out, and the law named is the one whose stance times that chance scores most
+# (te_pa_g_labor_best_score, _best_chance; te_pa_g_labor_best its stance, 0 when none is named). Issue #2169: among
+# laws tied at the best score one is drawn fairly (te_pa_g_labor_best_ties and te_pa_gen_labor_tie_chance, the general
+# pick's reservoir draw); the law a campaign, a petition or a pledge already names (te_pa_g_law_keep) is kept unless
+# another scores te_pa_law_pick_keep times as much or more (te_pa_gen_labor_law_pick, after the walk), so among tied
+# laws as before; and the stance on the law being enacted is stored beside it (te_pa_g_labor_enacting, the general
+# pick's te_pa_g_law_enacting), so the ask (te_pa_pt_ask_labor) names only a law it favors strictly more. L7: a law it
+# may not campaign or petition for in its country (te_pa_camp_law_allowed, te_pa_g_law_try the law's number) is left
+# out, as in the general pick.
 te_pa_gen_labor_pick_open = {
 	set_variable = { name = te_pa_g_law_try value = $N$ }
+	set_variable = { name = te_pa_g_law_try_side value = te_pa_gen_stance_$LAW$ }
 	if = {
 		limit = {
-			te_pa_gen_stance_$LAW$ > var:te_pa_g_labor_best
+			var:te_pa_g_law_try_side > 0
 			owner = { te_pa_gen_law_open_$LAW$ = yes }
 			te_pa_camp_law_allowed = { VAR = te_pa_g_law_try }
 			NOT = {
@@ -50611,41 +50662,34 @@ te_pa_gen_labor_pick_open = {
 				}
 			}
 		}
-		set_variable = { name = te_pa_g_labor_best value = te_pa_gen_stance_$LAW$ }
-		set_variable = { name = te_pa_g_labor_best_law value = $N$ }
-		set_variable = { name = te_pa_g_labor_best_ties value = 1 }
-		te_pa_drop = { VAR = te_pa_g_labor_best_kept }
+		set_variable = { name = te_pa_g_law_try_chance value = te_pa_gen_try_chance }
 		if = {
-			limit = { var:te_pa_camp_law ?= $N$ }
-			set_variable = { name = te_pa_g_labor_best_kept value = 1 }
-		}
-	}
-	else_if = {
-		limit = {
-			var:te_pa_g_labor_best > 0
-			te_pa_gen_stance_$LAW$ >= var:te_pa_g_labor_best
-			owner = { te_pa_gen_law_open_$LAW$ = yes }
-			te_pa_camp_law_allowed = { VAR = te_pa_g_law_try }
-			NOT = {
-				owner = {
-					any_political_movement = {
-						law_enactment_stance = { law = law_type:$LAW$ value < neutral }
-						te_pa_mv_lp_blocks = yes
-					}
-				}
+			limit = { var:te_pa_g_law_try_chance > te_pa_law_pick_floor }
+			set_variable = { name = te_pa_g_law_try_score value = var:te_pa_g_law_try_side }
+			change_variable = { name = te_pa_g_law_try_score multiply = var:te_pa_g_law_try_chance }
+			if = {
+				limit = { var:te_pa_g_law_keep ?= $N$ }
+				set_variable = { name = te_pa_g_law_kept_score value = var:te_pa_g_law_try_score }
+				set_variable = { name = te_pa_g_law_kept_side value = var:te_pa_g_law_try_side }
+				set_variable = { name = te_pa_g_law_kept_chance value = var:te_pa_g_law_try_chance }
 			}
-		}
-		change_variable = { name = te_pa_g_labor_best_ties add = 1 }
-		if = {
-			limit = { var:te_pa_camp_law ?= $N$ }
-			set_variable = { name = te_pa_g_labor_best_law value = $N$ }
-			set_variable = { name = te_pa_g_labor_best_kept value = 1 }
-		}
-		else_if = {
-			limit = { NOT = { has_variable = te_pa_g_labor_best_kept } }
-			random = {
-				chance = te_pa_gen_labor_tie_chance
+			if = {
+				limit = { var:te_pa_g_law_try_score > var:te_pa_g_labor_best_score }
+				set_variable = { name = te_pa_g_labor_best value = var:te_pa_g_law_try_side }
 				set_variable = { name = te_pa_g_labor_best_law value = $N$ }
+				set_variable = { name = te_pa_g_labor_best_score value = var:te_pa_g_law_try_score }
+				set_variable = { name = te_pa_g_labor_best_chance value = var:te_pa_g_law_try_chance }
+				set_variable = { name = te_pa_g_labor_best_ties value = 1 }
+			}
+			else_if = {
+				limit = { var:te_pa_g_law_try_score >= var:te_pa_g_labor_best_score }
+				change_variable = { name = te_pa_g_labor_best_ties add = 1 }
+				random = {
+					chance = te_pa_gen_labor_tie_chance
+					set_variable = { name = te_pa_g_labor_best value = var:te_pa_g_law_try_side }
+					set_variable = { name = te_pa_g_labor_best_law value = $N$ }
+					set_variable = { name = te_pa_g_labor_best_chance value = var:te_pa_g_law_try_chance }
+				}
 			}
 		}
 	}
@@ -50654,7 +50698,10 @@ te_pa_gen_labor_law_pick = {
 	set_variable = { name = te_pa_g_labor_best value = 0 }
 	set_variable = { name = te_pa_g_labor_best_law value = 0 }
 	set_variable = { name = te_pa_g_labor_best_ties value = 0 }
+	set_variable = { name = te_pa_g_labor_best_score value = 0 }
+	set_variable = { name = te_pa_g_labor_best_chance value = 0 }
 	set_variable = { name = te_pa_g_labor_enacting value = te_pa_v_law_enacting }
+	set_variable = { name = te_pa_g_law_keep value = te_pa_law_keep_value }
 	te_pa_gen_labor_pick_open = { LAW = law_no_workers_rights N = 9 }
 	te_pa_gen_labor_pick_open = { LAW = law_regulatory_bodies N = 10 }
 	te_pa_gen_labor_pick_open = { LAW = law_worker_protections N = 11 }
@@ -50668,9 +50715,25 @@ te_pa_gen_labor_law_pick = {
 	te_pa_gen_labor_pick_open = { LAW = law_factory_councils N = 20 }
 	te_pa_gen_labor_pick_open = { LAW = law_pro_labor_ministry_of_labor N = 22 }
 	te_pa_gen_labor_pick_open = { LAW = law_pro_capital_ministry_of_labor N = 23 }
+	if = {
+		limit = {
+			has_variable = te_pa_g_law_kept_score
+			var:te_pa_g_labor_best_score < te_pa_law_pick_keep_line
+		}
+		set_variable = { name = te_pa_g_labor_best value = var:te_pa_g_law_kept_side }
+		set_variable = { name = te_pa_g_labor_best_law value = var:te_pa_g_law_keep }
+		set_variable = { name = te_pa_g_labor_best_score value = var:te_pa_g_law_kept_score }
+		set_variable = { name = te_pa_g_labor_best_chance value = var:te_pa_g_law_kept_chance }
+	}
 	remove_variable = te_pa_g_labor_best_ties
-	te_pa_drop = { VAR = te_pa_g_labor_best_kept }
+	te_pa_drop = { VAR = te_pa_g_law_keep }
+	te_pa_drop = { VAR = te_pa_g_law_kept_score }
+	te_pa_drop = { VAR = te_pa_g_law_kept_side }
+	te_pa_drop = { VAR = te_pa_g_law_kept_chance }
 	te_pa_drop = { VAR = te_pa_g_law_try }
+	te_pa_drop = { VAR = te_pa_g_law_try_side }
+	te_pa_drop = { VAR = te_pa_g_law_try_chance }
+	te_pa_drop = { VAR = te_pa_g_law_try_score }
 }
 
 # The campaign for a law (the third pass's laws track; te_pa_campaign_effects.txt, _triggers.txt and _values.txt call
@@ -50688,7 +50751,9 @@ te_pa_gen_labor_law_pick = {
 # 2026-11-30, 1836 Britain: Free Trade 0.246 and 0.356, Census Voting 0.305 and 0.098; vanilla's own estimate of a
 # law's chance, law_estimated_pass_chance in negotiation_values.txt, is the first less the second). The block form
 # takes target = law_type:<law>; any other key is accepted silently and reads 0, so test_private_actors_campaign.py
-# holds every read here to these two forms. A law in force or one that cannot be enacted reads 0.05 to advance.
+# holds every read here to these two forms. A law in force or one that cannot be enacted read 0.05 to advance there:
+# not an engine floor but the mod's spare-authority bonus (legislative_efficiency, country_law_enactment_success_add
+# 0.05 in full at production twice usage), so such a law reads 0 to 0.05 by the country's spare authority.
 # The movements (te_pa_gen_<want|pt>_against = { TEST }, te_pa_gen_<want|pt>_mv_<for|against> = { TEST SAVE }): a
 # political movement of the country whose stance on the law, against the law in force in its group
 # (law_enactment_stance), is below neutral (against) or above it (for), and which passes the movement trigger TEST.
