@@ -6490,8 +6490,12 @@ went into its script before a file of dummies showed that any 68 effects would d
 on the same budget, so a mod that fills it leaves none for theirs.
 
 **The rule.** A family of effects that differ only in a key (one per site, culture, class or good) is one effect that
-takes the key as a parameter: `sr_site_sync = { SITE = luna }`, not forty `sr_site_sync_<site>`. A generator writes the
+takes the key as a parameter: `sr_site_sync = { KEY = titan }`, not forty `sr_site_sync_<site>`. A generator writes the
 parameterized form. An effect with one caller can be written out at its call.
+
+The first cut (#2199, 2026-11-30) took the Space Race's generated per-site effects from 1,492 to 892 that way, with a
+script that proved each converted body, its parameters filled in, equal to the body it replaced for every site; in
+game the build then loaded and the converted effects ran for all forty sites.
 
 `scripts/analysis/scripted_effect_budget.py` counts the mod against its budget (what loads, less vanilla, the harness
 and a reserve for other mods), `--families` lists the families whose bodies are already identical apart from the key,
