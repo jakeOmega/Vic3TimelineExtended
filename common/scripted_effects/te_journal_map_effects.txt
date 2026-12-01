@@ -290,14 +290,15 @@ te_jmap_rank_selfcheck = {
 
 # TE_SELF_CHECK range_count (docs/testing/journal-map-modes-playtest.md, check 29). Since 2026-11-14 a range's
 # measure counts its states first and takes the trim from the count, through a ladder of literal positions
-# (te_jmap_measure_at, te_journal_map_ranges_generated.txt), where it took position = 4 outright before. Once a
-# game, the first month GDP per capita has a figure in at least 20 states (every state with people has one, and
-# they differ from the first day), from the global monthly pulse: it measures GDP per capita's range the new way,
-# then takes the fifth highest and fifth lowest the old way, and compares. OK when both ends agree and the high is
-# above the low; BROKEN when they differ (the count, the trim or the ladder went wrong, and every fitted map is on
-# a wrong range or its fixed curve's ends). It runs only under the default options, the one case with an old answer
-# to compare; a game that starts with an option set waits for a month without one. The fallback, if BROKEN: have
-# te_jmap_range_<map> call te_jmap_measure_<map> = { K = 4 } outright under the default options, as it did before.
+# (te_jmap_measure_at and _family, te_journal_map_ranges_generated.txt), where it took position = 4 outright
+# before. Once a game, the first month GDP per capita has a figure in at least 20 states (every state with
+# people has one, and they differ from the first day), from the global monthly pulse: it measures GDP per
+# capita's range the new way (its family's effect, te_jmap_range_positive), then takes the fifth highest and
+# fifth lowest the old way, and compares. OK when both ends agree and the high is above the low; BROKEN when they
+# differ (the count, the trim or the ladder went wrong, and every fitted map is on a wrong range or its fixed
+# curve's ends). It runs only under the default options, the one case with an old answer to compare; a game that
+# starts with an option set waits for a month without one. The fallback, if BROKEN: have each map's range call its
+# measure with K = 4 outright under the default options, as it did before.
 te_jmap_range_selfcheck = {
 	if = {
 		limit = {
@@ -310,7 +311,7 @@ te_jmap_range_selfcheck = {
 			}
 		}
 		set_global_variable = te_jmap_range_selfcheck_done
-		te_jmap_range_gdppc = yes
+		te_jmap_range_positive = { MAP = gdppc FIGURE = gdp_per_capita }
 		ordered_state = {
 			limit = { gdp_per_capita > 0 }
 			order_by = te_jmap_gdppc_input
