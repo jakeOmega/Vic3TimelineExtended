@@ -665,7 +665,9 @@ class SelfCheckTest(unittest.TestCase):
         check = block(DEBUG_EFFECTS, "te_pa_debug_camp_chance")
         self.assertRegex(check, r"limit = \{ has_variable = te_pa_sc_cc_first \}\s*remove_variable = te_pa_sc_cc_first")
         self.assertIn("global_var:te_pa_sc_cc_n >= 10", check)
-        self.assertIn("var:te_pa_camp_chance > 0.05", check)
+        # "above" is read against the pick's floor (pa5), so the check and the pick move together
+        self.assertEqual(check.count("var:te_pa_camp_chance > te_pa_law_pick_floor"), 2)
+        self.assertNotIn("> 0.05", check)
         self.assertIn("global_var:te_pa_sc_cc_max > global_var:te_pa_sc_cc_min", check)
         # both numbers: none outside 0 to 1
         for line in ("var:te_pa_camp_chance > 1", "var:te_pa_camp_chance < 0", "var:te_pa_camp_stall > 1",
@@ -682,16 +684,17 @@ class SelfCheckTest(unittest.TestCase):
         self.assertIn("global_var:te_pa_sc_cce_n >= 5", arm)
 
     def test_an_all_floor_sample_is_degenerate_only_with_the_floor_off(self):
-        """pa5: the 2026-12-01 run's ten campaigns all read 0.05 or less (laws nobody in government backed), which is no
-        sign the chance is unread. With the pick's floor off, such a sample logs nothing and the tallies go, so the
+        """pa5: the 2026-12-01 run's ten campaigns all read 0.05 or less (laws nobody in government backed, which read 0 to
+        0.05 by their country's spare authority: legislative_efficiency), which is no sign the chance is unread. With the pick's floor off, such a sample logs nothing and the tallies go, so the
         check samples the next ten; with the floor on, no campaign begins at the floor, so it means the campaign's
         reader disagrees with the pick's."""
         check = block(DEBUG_EFFECTS, "te_pa_debug_camp_chance")
         verdict = check[check.index("global_var:te_pa_sc_cc_n >= 10"):check.index("law_camp_chance_enacting: any reading")]
         gate = verdict[verdict.index("if = {"):verdict.index("set_global_variable = { name = te_pa_sc_cc_done value = 1 }")]
         for line in ("global_var:te_pa_sc_cc_above >= 1", "global_var:te_pa_sc_cc_wild >= 1",
-                     "te_pa_gen_law_pick_by_chance >= 1", "te_pa_law_pick_floor >= 0.05"):
+                     "te_pa_gen_law_pick_by_chance >= 1"):
             self.assertIn(line, gate)
+        self.assertNotIn("0.05", gate)
         # every verdict line sits behind the gate; the tallies go whether or not a verdict was logged
         self.assertEqual(verdict.count("set_global_variable = { name = te_pa_sc_cc_done value = 1 }"), 1)
         self.assertLess(verdict.index("te_pa_sc_cc_done value = 1"), verdict.index("TE_SELF_CHECK"))

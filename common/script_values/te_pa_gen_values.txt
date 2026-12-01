@@ -1112,8 +1112,10 @@ te_pa_gen_stance_in_force_worst = {
 # LAW_PICK_BY_CHANCE, True). Scope: a company, inside te_pa_gen_law_pick_open and te_pa_gen_labor_pick_open,
 # a law that passed their tests. The chance that an enactment of the law numbered by te_pa_g_law_try, begun
 # now, would advance at a checkpoint, 0 to 1: the quoted call that stores the number, as the campaign reads
-# it (te_pa_gen_camp_chance); 0.05 for a law nobody in government backs, or one in force or that cannot be
-# enacted (read in game on 2026-11-30). 1 for every law with the switch off.
+# it (te_pa_gen_camp_chance). A law nobody in government backs, one in force or one that cannot be enacted
+# reads only the country's country_law_enactment_success_add: 0 to 0.05 from the mod's spare-authority bonus
+# (legislative_efficiency; 0.05 in 1836 Britain, read in game on 2026-11-30), more or less with another
+# source. 1 for every law with the switch off.
 te_pa_gen_try_chance = {
 	value = 0
 	if = { limit = { var:te_pa_g_law_try ?= 1 } owner = { add = "enactment_chance_for_law(law_type:law_traditionalism)" } }
@@ -23336,7 +23338,9 @@ te_pa_gen_fv_law_group = {
 # 2026-11-30, 1836 Britain: Free Trade 0.246 and 0.356, Census Voting 0.305 and 0.098; vanilla's own estimate of a
 # law's chance, law_estimated_pass_chance in negotiation_values.txt, is the first less the second). The block form
 # takes target = law_type:<law>; any other key is accepted silently and reads 0, so test_private_actors_campaign.py
-# holds every read here to these two forms. A law in force or one that cannot be enacted reads 0.05 to advance.
+# holds every read here to these two forms. A law in force or one that cannot be enacted read 0.05 to advance there:
+# not an engine floor but the mod's spare-authority bonus (legislative_efficiency, country_law_enactment_success_add
+# 0.05 in full at production twice usage), so such a law reads 0 to 0.05 by the country's spare authority.
 # The movements (te_pa_gen_<want|pt>_against = { TEST }, te_pa_gen_<want|pt>_mv_<for|against> = { TEST SAVE }): a
 # political movement of the country whose stance on the law, against the law in force in its group
 # (law_enactment_stance), is below neutral (against) or above it (for), and which passes the movement trigger TEST.

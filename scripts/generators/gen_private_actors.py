@@ -1268,8 +1268,9 @@ te_pa_gen_law_pick_in_force = {
 # number, gone after the pick, so neither its goal's pressure nor its stake rests on a law it may not ask for). Only
 # then is its chance read (pa5, the owner, 2026-12-01: "ideally, the firm should aim for what is plausible"): the
 # chance that an enactment begun now would advance at a checkpoint (te_pa_gen_try_chance, the quoted call that stores
-# the number, as the campaign reads it), at or below te_pa_law_pick_floor (the 0.05 the engine gives a law nobody in
-# government backs) leaving it out, so the firm names no law with no backing. A candidate's score is its side times
+# the number, as the campaign reads it), at or below te_pa_law_pick_floor (0.05: a law nobody in government backs reads
+# only the country's country_law_enactment_success_add, of which the mod's spare-authority bonus, legislative_efficiency,
+# gives at most 0.05) leaving it out, so the firm names no law with no backing. A candidate's score is its side times
 # that chance; the highest is kept, so a law at 2 with a 28% chance beats one at 1 with 30%, and one at 1 with 25%
 # beats one at 2 at the floor. One that scores as much as the best so far takes the best's place with a chance of one
 # in the count of such laws found (te_pa_gen_law_tie_chance), a reservoir draw, so each of the tied laws is named as
@@ -2247,8 +2248,10 @@ def render_pick_chance_values(plan: Plan) -> str:
             f"# LAW_PICK_BY_CHANCE, {on}). Scope: a company, inside te_pa_gen_law_pick_open and te_pa_gen_labor_pick_open,",
             "# a law that passed their tests. The chance that an enactment of the law numbered by te_pa_g_law_try, begun",
             "# now, would advance at a checkpoint, 0 to 1: the quoted call that stores the number, as the campaign reads",
-            "# it (te_pa_gen_camp_chance); 0.05 for a law nobody in government backs, or one in force or that cannot be",
-            "# enacted (read in game on 2026-11-30). 1 for every law with the switch off.",
+            "# it (te_pa_gen_camp_chance). A law nobody in government backs, one in force or one that cannot be enacted",
+            "# reads only the country's country_law_enactment_success_add: 0 to 0.05 from the mod's spare-authority bonus",
+            "# (legislative_efficiency; 0.05 in 1836 Britain, read in game on 2026-11-30), more or less with another",
+            "# source. 1 for every law with the switch off.",
             "te_pa_gen_try_chance = {"]
     if on:
         lines = head + ["\tvalue = 0"]
@@ -2291,7 +2294,9 @@ CAMPAIGN_PREAMBLE = """\
 # 2026-11-30, 1836 Britain: Free Trade 0.246 and 0.356, Census Voting 0.305 and 0.098; vanilla's own estimate of a
 # law's chance, law_estimated_pass_chance in negotiation_values.txt, is the first less the second). The block form
 # takes target = law_type:<law>; any other key is accepted silently and reads 0, so test_private_actors_campaign.py
-# holds every read here to these two forms. A law in force or one that cannot be enacted reads 0.05 to advance.
+# holds every read here to these two forms. A law in force or one that cannot be enacted read 0.05 to advance there:
+# not an engine floor but the mod's spare-authority bonus (legislative_efficiency, country_law_enactment_success_add
+# 0.05 in full at production twice usage), so such a law reads 0 to 0.05 by the country's spare authority.
 # The movements (te_pa_gen_<want|pt>_against = { TEST }, te_pa_gen_<want|pt>_mv_<for|against> = { TEST SAVE }): a
 # political movement of the country whose stance on the law, against the law in force in its group
 # (law_enactment_stance), is below neutral (against) or above it (for), and which passes the movement trigger TEST.

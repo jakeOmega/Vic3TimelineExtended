@@ -955,6 +955,17 @@ class LawDrawTest(unittest.TestCase):
     def test_the_kept_law_is_read_in_the_walk_and_named_after_it(self):
         self.assertRegex(self.helper, r"limit = \{ var:te_pa_g_law_keep \?= \$N\$ \}\s*"
                                       r"set_variable = \{ name = te_pa_g_law_kept_score value = var:te_pa_g_law_try_score \}")
+        # the kept law is recorded only inside the floor's branch, after its score is made: a kept law at the floor
+        # records nothing, so it is let go (the walk model's `continue`)
+        h = self.helper
+        floor_at = h.index("limit = { var:te_pa_g_law_try_chance > te_pa_law_pick_floor }")
+        score_at = h.index("change_variable = { name = te_pa_g_law_try_score multiply = var:te_pa_g_law_try_chance }")
+        kept_at = h.index("limit = { var:te_pa_g_law_keep ?= $N$ }")
+        at_floor = h.index("change_variable = { name = te_pa_g_law_floor_n add = 1 }")
+        self.assertLess(floor_at, score_at)
+        self.assertLess(score_at, kept_at)
+        self.assertLess(kept_at, at_floor)
+        self.assertEqual(h.count("te_pa_g_law_kept_score"), 1)
         lines = [line.strip() for line in self.pick.strip().splitlines()]
         self.assertIn("set_variable = { name = te_pa_g_law_keep value = te_pa_law_keep_value }", lines)
         opens = [i for i, line in enumerate(lines) if line.startswith("te_pa_gen_law_pick_open = ")]
@@ -983,6 +994,22 @@ class LawDrawTest(unittest.TestCase):
     def test_the_numbers(self):
         self.assertRegex(self.camp_values, r"(?m)^te_pa_law_pick_floor = 0\.05$")
         self.assertRegex(self.camp_values, r"(?m)^te_pa_law_pick_keep = 1\.25$")
+
+    def test_the_floor_is_the_spare_authority_bonus(self):
+        """The 0.05 a law nobody in government backs reads is no engine floor but the mod's spare-authority bonus
+        (REPLACE:legislative_efficiency's country_law_enactment_success_add, scaled by spare authority; the owner,
+        2026-12-01), so the floor moves with it: a law at or below it has nothing behind it but spare authority."""
+        mods = read(Path("common/static_modifiers/extra_modifiers.txt"))
+        body = re.search(r"(?ms)^REPLACE:legislative_efficiency = \{\n(.*?)^\}", mods)
+        self.assertIsNotNone(body, "REPLACE:legislative_efficiency in extra_modifiers.txt")
+        bonus = re.findall(r"(?m)^\s*country_law_enactment_success_add = ([-\d.]+)\s*$", body.group(1))
+        self.assertEqual(len(bonus), 1, "one success line in legislative_efficiency")
+        floor = re.search(r"(?m)^te_pa_law_pick_floor = ([-\d.]+)\s*$", self.camp_values).group(1)
+        self.assertEqual(float(floor), float(bonus[0]),
+                         "te_pa_law_pick_floor is legislative_efficiency's country_law_enactment_success_add: change both")
+        # each comment names the other
+        self.assertIn("te_pa_law_pick_floor", mods[:mods.index("REPLACE:legislative_efficiency")][-600:])
+        self.assertIn("legislative_efficiency", self.camp_values[:self.camp_values.index("te_pa_law_pick_floor = ")][-1500:])
 
     @classmethod
     def walk(cls, laws, rng, keep=0):
