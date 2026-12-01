@@ -8,8 +8,9 @@
 # turn a run's log into those answers. It changes nothing in play: no modifier, no event, no effect a player can
 # see; only debug_log lines, variables on movements and countries that nothing else reads, and te_mvp_ globals.
 #
-# The switch: every hook's trigger reads te_mv_probe_on (common/script_values/te_mv_probe_values.txt). Set it to
-# 0 to turn the whole probe off, or delete this file and te_mv_probe_values.txt (nothing else refers to them).
+# The switch: every hook's trigger reads te_mv_probe_on (common/script_values/te_mv_probe_values.txt), 0 (off)
+# since 2026-12-01, when the 1900 run had answered its questions. Set it to 1 to run the probe again, or delete this
+# file and te_mv_probe_values.txt (nothing else refers to them).
 #
 # Hooks, and their scopes (vanilla game/common/on_actions/00_code_on_actions.txt; the civil-war ones as
 # te_civil_war_on_actions.txt documents them):
