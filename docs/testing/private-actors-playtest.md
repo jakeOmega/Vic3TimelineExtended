@@ -2232,3 +2232,35 @@ console for the laws (`activate_law`) and a firm's Favor (`te_pa_fv`).
     government's Favor ledger lines (Back This Law, Ease the Cartel, Back the Groups in Government, Invest Here,
     Keep the Peace) show the discounted price as their size, and it asks Invest Here from a firm at 45 Favor or more
     as before.
+
+### pa6 S1: the actor's kind, the Funds rate by kind, a movement's readings (items 432 to 434; 2026-12-01)
+
+The chassis's first slice (`docs/superpowers/specs/2026-12-01-pa-actor-chassis-design.md` § 8, S1): `te_pa_funds_year`
+dispatches on the record's kind (`te_pa_is_ma`), a firm's rate moved word for word to `te_pa_funds_year_firm`, and
+`te_pa_ma_values.txt` holds a movement actor's readings. Nothing makes a movement actor yet and nothing a player sees
+changes. No self-check (S4 adds `ma_hooks_read`). A clean log proves nothing for a movement's path (the chassis § 7.7):
+the readings below do. The three setups are the builder's (`/home/jakef/src/.vic3te-wave/scratch/pa6/s1/setups/`,
+outside the repository): `pa6s1_eq.txt`, `pa6s1_ma.txt`, `pa6s1_clean.txt`, each given at `start`.
+
+432. **The firms' rate is unchanged (the equivalence probe, § 7.7 item 3).** On the 1900 save of the 64-year AI-only
+    run (`te_qa_fixture_4c788705a12e_d19000101`, the rule on), with this build deployed, run `pa6s1_eq` once loaded
+    and again after a monthly pulse (`enter-game`, `advance 31`). Each run logs `TE_EQ te_pa_funds_year firms=N diff=0
+    max=0` with N about 131, and `TE_EQ te_pa_funds_year nonzero=K is_ma=0 sample_new=X sample_old=X` with K above 0
+    and the two samples equal. Any `diff` above 0, `is_ma` above 0, or `nonzero=0` (a comparison of zeros) fails it.
+    Then delete `te_pa_funds_year_old` (`te_pa_core_values.txt`) in the next slice's pull request.
+433. **A hand-armed movement reads above 0.** Same session: `pa6s1_ma` arms Britain's best-supported movement that is
+    neither insurrectionary nor cultural or religious and logs one `TE_S1` line a reading. Expect `found=1`, `is_ma=1`,
+    `hosted=2` (no type is hosted on `main`), a `support` above 0, `home_gdp` Britain's GDP, `dues_year` = support x
+    GDP x 0.0025 (half that with `suppressed=1`), `funds_year` the same figure and `fy_is_dues=1`, `dues_quarter` a
+    quarter of it, `cond=0` (no last support) and `cond_grown=1` (a last support of half today's), and, with
+    `voice=1` or `3`, at least one `temper_*` line not 0 (with `voice=2` all four 0; `temper_attach` is the
+    traits' and ideology's part alone: the culture term is added by the turn, S2's as the firm's). Then `pa6s1_clean`
+    logs `cleared=1`.
+434. **For S4's soak: dues against the pops' income.** The owner's bound (2026-12-01): dues are new money "as long is
+    it is small relative to the pops total income". No script reads the pops' income; GDP is the nearest reading
+    (`te_pa_ma_values.txt`, `te_pa_ma_dues_share`). In the soak's AI probe, print each movement actor's dues a year
+    beside its country's GDP and the share, dues over GDP: 0.025% at a tenth's support, 0.25% at all of it, half while
+    suppressed. Beside the soak's save, read the pops' wage bill (`scripts/analysis/econ_save_series.py`, the
+    pops' budget's wages) for the same countries and give dues over wages: about 0.125% at a tenth's support at the
+    median wage share one game measured (a fifth of GDP), at most about 4% at all of it where wages are a sixteenth
+    of GDP. Larger than that, take it to the owner before S5 sets labor's share.
