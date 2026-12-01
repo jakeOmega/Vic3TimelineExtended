@@ -2445,23 +2445,65 @@ un_chamber_propose_row_sgui = {
 			}
 			else_if = {
 				limit = { exists = scope:op scope:op = 7 }
-				un_chamber_propose_human_rights_row = yes
+				# Universal Declaration of Human Rights.
+				un_chamber_propose_convention_row = {
+					NAME = je_un_chamber_propose_topic_human_rights
+					TOPIC = human_rights
+					BINDING = je_un_chamber_recommendatory
+					IN_FORCE = un_propose_human_rights_in_force
+					AVAILABLE = un_propose_human_rights_available
+					NO_CASE = je_un_chamber_topic_in_force
+				}
 			}
 			else_if = {
 				limit = { exists = scope:op scope:op = 8 }
-				un_chamber_propose_icc_row = yes
+				# International Criminal Court.
+				un_chamber_propose_convention_row = {
+					NAME = je_un_chamber_propose_topic_icc
+					TOPIC = icc
+					BINDING = je_un_chamber_binding_not_vetoed
+					IN_FORCE = un_propose_icc_in_force
+					AVAILABLE = un_propose_icc_available
+					NO_CASE = je_un_chamber_topic_in_force
+				}
 			}
 			else_if = {
 				limit = { exists = scope:op scope:op = 9 }
-				un_chamber_propose_npt_row = yes
+				# Nuclear Non-Proliferation Treaty.
+				un_chamber_propose_convention_row = {
+					NAME = je_un_chamber_propose_topic_npt
+					TOPIC = npt
+					BINDING = je_un_chamber_recommendatory
+					IN_FORCE = un_propose_npt_in_force
+					AVAILABLE = un_propose_npt_available
+					NO_CASE = je_un_chamber_topic_in_force
+				}
 			}
 			else_if = {
 				limit = { exists = scope:op scope:op = 10 }
-				un_chamber_propose_climate_row = yes
+				# Climate Accord.
+				# The widget hides this row under the disabled global warming rule
+				# (un_chamber_climate_rule_sgui).
+				un_chamber_propose_convention_row = {
+					NAME = je_un_chamber_propose_topic_climate
+					TOPIC = climate
+					BINDING = je_un_chamber_recommendatory
+					IN_FORCE = un_propose_climate_in_force
+					AVAILABLE = un_propose_climate_available
+					NO_CASE = je_un_chamber_topic_in_force
+				}
 			}
 			else_if = {
 				limit = { exists = scope:op scope:op = 11 }
-				un_chamber_propose_pandemic_row = yes
+				# Global Pandemic Response.
+				un_chamber_propose_convention_row = {
+					NAME = je_un_chamber_propose_topic_pandemic
+					TOPIC = pandemic
+					BINDING = je_un_chamber_recommendatory
+					IN_FORCE = un_propose_pandemic_in_force
+					AVAILABLE = un_propose_pandemic_available
+					NO_CASE = je_un_chamber_topic_in_force
+				}
 			}
 			else_if = {
 				limit = { exists = scope:op scope:op = 12 }
@@ -2469,39 +2511,117 @@ un_chamber_propose_row_sgui = {
 			}
 			else_if = {
 				limit = { exists = scope:op scope:op = 13 }
-				un_chamber_propose_heritage_row = yes
+				# Cultural Heritage Program.
+				un_chamber_propose_convention_row = {
+					NAME = je_un_chamber_propose_topic_heritage
+					TOPIC = heritage
+					BINDING = je_un_chamber_recommendatory
+					IN_FORCE = un_propose_heritage_in_force
+					AVAILABLE = un_propose_heritage_available
+					NO_CASE = je_un_chamber_topic_in_force
+				}
 			}
 			else_if = {
 				limit = { exists = scope:op scope:op = 14 }
-				un_chamber_propose_decolonization_row = yes
+				# Decolonization Resolution.
+				un_chamber_propose_convention_row = {
+					NAME = je_un_chamber_propose_topic_decolonization
+					TOPIC = decolonization
+					BINDING = je_un_chamber_recommendatory
+					IN_FORCE = un_propose_decolonization_in_force
+					AVAILABLE = un_propose_decolonization_available
+					NO_CASE = je_un_chamber_propose_no_case_decolonization
+				}
 			}
 			else_if = {
 				limit = { exists = scope:op scope:op = 15 }
-				un_chamber_propose_space_row = yes
+				# International Space Cooperation.
+				un_chamber_propose_convention_row = {
+					NAME = je_un_chamber_propose_topic_space
+					TOPIC = space
+					BINDING = je_un_chamber_recommendatory
+					IN_FORCE = un_propose_space_in_force
+					AVAILABLE = un_propose_space_available
+					NO_CASE = je_un_chamber_topic_in_force
+				}
 			}
 			else_if = {
 				limit = { exists = scope:op scope:op = 16 }
-				un_chamber_propose_law_of_sea_row = yes
+				# Convention on the Law of the Sea.
+				un_chamber_propose_convention_row = {
+					NAME = je_un_chamber_propose_topic_law_of_sea
+					TOPIC = law_of_sea
+					BINDING = je_un_chamber_recommendatory
+					IN_FORCE = un_propose_law_of_sea_in_force
+					AVAILABLE = un_propose_law_of_sea_available
+					NO_CASE = je_un_chamber_topic_in_force
+				}
 			}
 			else_if = {
 				limit = { exists = scope:op scope:op = 17 }
-				un_chamber_propose_physical_protection_row = yes
+				# Convention on the Physical Protection of Nuclear Material.
+				# The widget hides this row under the disabled nuclear weapons rule
+				# (un_chamber_nuclear_rule_sgui).
+				un_chamber_propose_convention_row = {
+					NAME = je_un_chamber_propose_topic_physical_protection
+					TOPIC = physical_protection
+					BINDING = je_un_chamber_recommendatory
+					IN_FORCE = un_propose_physical_protection_in_force
+					AVAILABLE = un_propose_physical_protection_available
+					NO_CASE = je_un_chamber_topic_in_force
+				}
 			}
 			else_if = {
 				limit = { exists = scope:op scope:op = 29 }
-				un_chamber_propose_narcotics_row = yes
+				un_chamber_propose_convention_row = {
+					NAME = je_un_chamber_propose_topic_narcotics
+					TOPIC = narcotics
+					BINDING = je_un_chamber_recommendatory
+					IN_FORCE = un_propose_narcotics_in_force
+					AVAILABLE = un_propose_narcotics_available
+					NO_CASE = je_un_chamber_topic_in_force
+				}
 			}
 			else_if = {
 				limit = { exists = scope:op scope:op = 31 }
-				un_chamber_propose_antarctic_row = yes
+				# The Antarctic Treaty (the Global Commons, §4). The row is hidden under the
+				# disabled Global Commons rule (un_chamber_global_commons_rule_sgui).
+				un_chamber_propose_convention_row = {
+					NAME = je_un_chamber_propose_topic_antarctic
+					TOPIC = antarctic
+					BINDING = je_un_chamber_recommendatory
+					IN_FORCE = un_propose_antarctic_in_force
+					AVAILABLE = un_propose_antarctic_available
+					NO_CASE = je_un_chamber_topic_in_force
+				}
 			}
 			else_if = {
 				limit = { exists = scope:op scope:op = 32 }
-				un_chamber_propose_asat_row = yes
+				# The Moratorium on Destructive Anti-Satellite Tests (the Global Commons,
+				# §6.5). The row is hidden under the disabled space race rule
+				# (un_chamber_space_race_rule_sgui).
+				un_chamber_propose_convention_row = {
+					NAME = je_un_chamber_propose_topic_asat
+					TOPIC = asat
+					BINDING = je_un_chamber_recommendatory
+					IN_FORCE = un_propose_asat_in_force
+					AVAILABLE = un_propose_asat_available
+					NO_CASE = je_un_chamber_topic_in_force
+				}
 			}
 			else_if = {
 				limit = { exists = scope:op scope:op = 33 }
-				un_chamber_propose_colony_protection_row = yes
+				# The Convention on the Settlement of Outer Space (solar colonization fleets
+				# design § 13). The row is hidden but under the Space Race rule's Full
+				# Colonies (un_chamber_colonies_full_rule_sgui).
+				un_chamber_propose_convention_row = {
+					NAME = je_un_chamber_propose_topic_colony_protection
+					TOPIC = colony_protection
+					BINDING = je_un_chamber_recommendatory
+					IN_FORCE = un_propose_colony_protection_in_force
+					AVAILABLE = un_propose_colony_protection_available
+					NO_CASE = je_un_chamber_topic_in_force
+				}
 			}
 			else_if = {
 				limit = { exists = scope:op scope:op = 18 }
