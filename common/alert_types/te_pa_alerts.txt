@@ -44,7 +44,7 @@
 
 te_pa_move_pending = {
 	script_context = player_country
-	texture = "gfx/interface/icons/alert_icons/can_establish_company.dds"
+	texture = "gfx/interface/icons/private_actors_icons/move_pending.dds"
 
 	valid = {
 		te_pa_on = yes
@@ -62,7 +62,7 @@ te_pa_move_pending = {
 
 te_pa_move_due = {
 	script_context = player_country
-	texture = "gfx/interface/icons/alert_icons/company_losing_prosperity.dds"
+	texture = "gfx/interface/icons/private_actors_icons/move_due.dds"
 
 	valid = {
 		te_pa_on = yes
@@ -90,7 +90,7 @@ te_pa_move_due = {
 # itself, so a mark written before this line was added clears too.
 te_pa_move_abroad = {
 	script_context = player_country
-	texture = "gfx/interface/icons/alert_icons/can_establish_company.dds"
+	texture = "gfx/interface/icons/private_actors_icons/move_abroad.dds"
 
 	valid = {
 		te_pa_on = yes
