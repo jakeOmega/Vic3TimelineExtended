@@ -50934,8 +50934,8 @@ te_pa_gen_pt_mv_against = {
 # The campaign for a law's movement money (the third pass's laws track, L1; te_pa_campaign_effects.txt calls these).
 # One line or branch a movement type the money can move (Plan.fundable_movements; numbered as every movement is, by
 # key from 1, te_pa_gen_mv_n): the country's signed total for each (te_pa_mvt_<type>, units: money for it above 0,
-# against it below), its modifier's multiplier (te_pa_mvx_<type>, -1 to 1); on a firm, the signed units its secret
-# money bought each (te_pa_cmv_<type>), taken back on exposure. The per-type work is the hand-written helpers'
+# against it below), its modifier's multiplier (te_pa_mvx_<type>, -against/for to 1); on a firm, the signed units its
+# secret money bought each (te_pa_cmv_<type>), taken back on exposure. The per-type work is the hand-written helpers'
 # (te_pa_<x>_one = { MV N }); these only name every type.
 # Scope: a country, its quarter (te_pa_politics_quarter, the movement money's one refresh site, with the country
 # as ROOT, which a multiplier resolves against). Each type's total decays and its multiplier is written
