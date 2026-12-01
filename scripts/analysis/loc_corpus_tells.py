@@ -109,9 +109,9 @@ def read_allowlist(path: Path = ALLOWLIST) -> dict[str, AllowEntry]:
     if not Path(path).exists():
         return out
     for line in Path(path).read_text(encoding="utf-8").splitlines():
-        if not line.strip() or line.startswith("#"):
+        if not line.strip() or line.lstrip().startswith("#"):
             continue
-        parts = (line.split("\t") + [""] * 5)[:5]
+        parts = [part.strip() for part in (line.split("\t") + [""] * 5)[:5]]
         out[parts[0]] = AllowEntry(*parts)
     return out
 

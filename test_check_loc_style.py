@@ -79,6 +79,22 @@ class ScanTests(unittest.TestCase):
         )
         self.assertEqual(found, [("ai-word", "a"), ("ai-word", "c"), ("ellipsis-end", "other_desc")])
 
+    def test_a_reviewed_comment_can_name_its_rules(self):
+        # The nightly review rules on one rule at a time: its comment must not clear the line's other findings.
+        found = self.scan(
+            ' a:0 "A robust hull - it holds." # REVIEWED 2026-12-01 (loc_style: ai-word): the class name\n'
+            ' b:0 "A robust hull - it holds." # REVIEWED 2026-12-01 (loc_style: ai-word, spaced-hyphen): both meant\n'
+            ' c:0 "A robust hull - it holds." # REVIEWED 2026-12-01 (loc_style): the whole line\n'
+        )
+        self.assertEqual(found, [("spaced-hyphen", "a")])
+
+    def test_reviewed_for(self):
+        self.assertTrue(cls.reviewed_for("# REVIEWED 2026-12-01 (loc_style): x", "ai-word"))
+        self.assertTrue(cls.reviewed_for("# REVIEWED 2026-12-01 (loc_style: vale:AiTells.Dash): x", "vale:AiTells.Dash"))
+        self.assertFalse(cls.reviewed_for("# REVIEWED 2026-12-01 (loc_style: vale:AiTells.Dash): x", "ai-word"))
+        self.assertFalse(cls.reviewed_for("# REVIEWED 2026-12-01 (loc_style: ai-word):", "ai-word"))  # no why
+        self.assertFalse(cls.reviewed_for("", "ai-word"))
+
     def test_technology_description_listing_its_unlocks(self):
         """Only a technology's own description, in the technology file, and only
         a sentence that opens on "Unlocks" (the panel lists the unlocks)."""

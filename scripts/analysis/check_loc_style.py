@@ -113,7 +113,17 @@ _SCOPED = {
                      re.compile(r"(?:^|(?<=[.!?:]\s))Unlocks\b[^.]*")),
 }
 
-_REVIEWED = re.compile(r"#\s*REVIEWED\s+\d{4}-\d{2}-\d{2}\s*\(loc_style\)\s*:\s*\S")
+_REVIEWED = re.compile(r"#\s*REVIEWED\s+\d{4}-\d{2}-\d{2}\s*\(loc_style(?::\s*([^)]*))?\)\s*:\s*\S")
+
+
+def reviewed_for(trailing: str, rule: str) -> bool:
+    """`# REVIEWED YYYY-MM-DD (loc_style): why` after a loc line excuses every finding on it; one that names
+    rules, `(loc_style: ai-word, vale:AiTells.Dash)`, excuses only those (the nightly review rules on one
+    rule at a time, and must not clear the line's other findings)."""
+    match = _REVIEWED.search(trailing)
+    if not match:
+        return False
+    return match.group(1) is None or rule in {r.strip() for r in match.group(1).split(",")}
 _HEADLINE_PREFIX = "notification_headlines_"
 # prose(), loc_files() and the key filter live in loc_corpus.py, which every style tool reads text through.
 
@@ -187,18 +197,18 @@ def scan(loc_dir=LOC_DIR, table: dict | None = None):
     gates = vale_rules_in("gate", table)
     for path in loc_files(loc_dir):
         for key, value, trailing, number in _lines(path):
-            if _REVIEWED.search(trailing):
-                continue
+            line = []
             for rule, matched in lint_value(value):
                 if rule == "ellipsis-end" and key.startswith(_HEADLINE_PREFIX):
                     continue  # a news headline trails off, as the base game's do
-                findings.append((rule, key, matched, path.name, number))
+                line.append((rule, key, matched, path.name, number))
             for rule, (name, wants_key, pattern) in _SCOPED.items():
                 match = path.name == name and wants_key(key) and pattern.search(prose(value))
                 if match:
-                    findings.append((rule, key, match.group(0).strip(), path.name, number))
+                    line.append((rule, key, match.group(0).strip(), path.name, number))
             for rule, matched in _vale_hits(gates, key, value, path.name, number, trailing):
-                findings.append((rule, key, matched, path.name, number))
+                line.append((rule, key, matched, path.name, number))
+            findings += [f for f in line if not reviewed_for(trailing, f[0])]
     return findings
 
 
@@ -237,9 +247,10 @@ def worth_a_look(keys: set, loc_dir=LOC_DIR, table: dict | None = None) -> list:
     out = []
     for path in loc_files(loc_dir):
         for key, value, trailing, number in _lines(path):
-            if key in keys and not _REVIEWED.search(trailing):
+            if key in keys:
                 for rule, matched in _vale_hits(reports, key, value, path.name, number, trailing):
-                    out.append((rule, key, matched, path.name, number))
+                    if not reviewed_for(trailing, rule):
+                        out.append((rule, key, matched, path.name, number))
     return out
 
 
@@ -324,7 +335,7 @@ def main(argv=None) -> int:
             print(f"{name}:{number}: {key}: {rule}: \"{matched}\" ({describe(rule)})")
         if fresh:
             print(f"\n{len(fresh)} new style finding(s). Rewrite the text (docs/guides/loc_style_guide.md), or if the")
-            print("use is intended add on the loc line:  # REVIEWED YYYY-MM-DD (loc_style): why")
+            print("use is intended add on the loc line:  # REVIEWED YYYY-MM-DD (loc_style: <rule>): why")
         if stale:
             print(f"\n{len(stale)} baseline line(s) no longer match a finding, for example {stale[0][1]} ({stale[0][0]}).")
             print("Run `python3 scripts/analysis/check_loc_style.py --update` and commit the baseline.")

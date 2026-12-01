@@ -90,6 +90,40 @@ class OfflineTests(unittest.TestCase):
         self.assertEqual(found["0123456789"].number, 9)
         self.assertEqual(found["0123456789"].keys, {"k1", "k2"})
 
+    def gh_returning(self, payload):
+        def ok(*a, **k):
+            return subprocess.CompletedProcess(a, 0, stdout=json.dumps(payload), stderr="")
+        return ok
+
+    def test_a_duplicate_issue_is_ignored(self):
+        # Closing one of two copies as a duplicate must not bring the item back as `reopen`.
+        m = "<!-- loc-style:0123456789 -->"
+        found = q.fetch_issues(run=self.gh_returning([
+            {"number": 12, "state": "CLOSED", "stateReason": "DUPLICATE", "body": m, "comments": []},
+            {"number": 11, "state": "OPEN", "stateReason": None, "body": m + " `k1`", "comments": []}]))
+        self.assertEqual(found["0123456789"].number, 11)
+        self.assertEqual(q.fetch_issues(run=self.gh_returning(
+            [{"number": 12, "state": "CLOSED", "stateReason": "DUPLICATE", "body": m, "comments": []}])), {})
+
+    def test_an_open_issue_wins_over_a_closed_one(self):
+        m = "<!-- loc-style:0123456789 -->"
+        for order in (1, -1):  # gh lists newest first; the answer must not depend on the order
+            found = q.fetch_issues(run=self.gh_returning([
+                {"number": 20, "state": "OPEN", "stateReason": None, "body": m, "comments": []},
+                {"number": 5, "state": "CLOSED", "stateReason": "COMPLETED", "body": m, "comments": []}][::order]))
+            self.assertEqual(found["0123456789"].number, 20)
+
+    def test_a_verdict_in_an_open_pr_is_pending(self):
+        # A "not real" verdict lives in the run's PR until it merges: the next run must not judge it again.
+        pending = q.fetch_pending(run=self.gh_returning([
+            {"number": 300, "body": "Not real: <!-- loc-style:0123456789 --> <!-- loc-style:abcdefabcd -->"},
+            {"number": 301, "body": "unrelated"}]))
+        self.assertEqual(pending, {"0123456789": 300, "abcdefabcd": 300})
+        self.assertEqual(q.fetch_pending(run=lambda *a, **k: (_ for _ in ()).throw(FileNotFoundError("gh"))), {})
+        items = [item("0123456789", ["k1"]), item("1111111111", ["k2"], members=["2222222222", "abcdefabcd"]),
+                 item("3333333333", ["k3"])]
+        self.assertEqual([i.id for i in q.build_queue(items, {}, pending)], ["3333333333"])
+
     def test_marker_parsing(self):
         self.assertEqual(q.MARKER_RE.findall("body <!-- loc-style:0123456789 --> end"), ["0123456789"])
 
@@ -128,6 +162,23 @@ class ItemTests(unittest.TestCase):
             {"id": lct.finding_id("punctuation", ": colon in a"), "detector": "punctuation", "pattern": ": colon in a"},
         ], key=lambda m: m["id"]))
         self.assertEqual(q.corpus_items([f])[0].detail["member_ids"], [m["id"] for m in members])
+
+    def test_committed_allowlist_is_well_formed(self):
+        # A malformed line is silently inert: its item would come back every night.
+        for line in lct.ALLOWLIST.read_text(encoding="utf-8").splitlines():
+            if line.strip() and not line.startswith("#"):
+                parts = line.split("\t")
+                self.assertEqual(len(parts), 5, line)
+                self.assertRegex(parts[0], r"^[0-9a-f]{10}$", line)
+                self.assertRegex(parts[3], r"^\d{4}-\d{2}-\d{2}$", line)
+
+    def test_allowlist_tolerates_stray_whitespace(self):
+        import tempfile
+        from pathlib import Path
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "allow.txt"
+            path.write_text("  0123456789\tphrase\tthe duty officer\t2026-12-01\twhy \n", encoding="utf-8")
+            self.assertEqual(list(lct.read_allowlist(path)), ["0123456789"])
 
     def test_items_locate_their_texts(self):
         # An issue lists every key with file:line; a title counts chains.

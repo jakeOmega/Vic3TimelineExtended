@@ -83,13 +83,32 @@ def fetch_issues(run=subprocess.run) -> dict[str, IssueRef] | None:
         issues = json.loads(proc.stdout or "[]")
     except ValueError:
         return None
-    out = {}
+    out: dict[str, IssueRef] = {}
     for i in issues:
+        reason = (i.get("stateReason") or "").upper() or None
+        if reason == "DUPLICATE":
+            continue  # the copy that stays carries the item
         text = "\n".join([i.get("body") or ""] + [c.get("body") or "" for c in i.get("comments") or []])
-        ref = IssueRef(i["number"], i.get("state", ""), i.get("stateReason") or None, set(KEY_RE.findall(text)))
-        for marker in MARKER_RE.findall(text):
-            out[marker] = ref
+        ref = IssueRef(i["number"], (i.get("state") or "").upper(), reason, set(KEY_RE.findall(text)))
+        for marker in set(MARKER_RE.findall(text)):
+            have = out.get(marker)
+            # An open issue wins over a closed one, then the newest: whatever order gh lists them in.
+            if have is None or (ref.state == "OPEN", ref.number) > (have.state == "OPEN", have.number):
+                out[marker] = ref
     return out
+
+
+def fetch_pending(run=subprocess.run) -> dict[str, int]:
+    """Marker id -> the open PR that carries it. A "not real" verdict (an allowlist line, REVIEWED comments)
+    lives in the nightly run's PR until it merges, and the PR body names the item's markers; the next run
+    must not judge it again meanwhile. Empty when `gh` is missing or fails."""
+    argv = ["gh", "pr", "list", "--state", "open", "--limit", "300", "--json", "number,body"]
+    try:
+        proc = run(argv, capture_output=True, text=True, timeout=120)
+        prs = json.loads(proc.stdout or "[]") if proc.returncode == 0 else []
+    except (OSError, subprocess.SubprocessError, ValueError):
+        return {}
+    return {marker: pr["number"] for pr in prs for marker in MARKER_RE.findall(pr.get("body") or "")}
 
 
 # --- items -------------------------------------------------------------------------------
@@ -132,10 +151,9 @@ def report_hits(loc_dir=lc.LOC_DIR, table: dict | None = None) -> list[tuple]:
     hits = []
     for path in lc.loc_files(loc_dir):
         for key, value, trailing, number in cls._lines(path):
-            if cls._REVIEWED.search(trailing):
-                continue
             for rule, matched in cls._vale_hits(active, key, value, path.name, number, trailing):
-                hits.append((rule, key, matched, path.name, number))
+                if not cls.reviewed_for(trailing, rule):
+                    hits.append((rule, key, matched, path.name, number))
     return hits
 
 
@@ -194,11 +212,14 @@ def tracked(item: QueueItem) -> tuple[str, list[str]]:
     return "keys", list(item.keys)
 
 
-def build_queue(items: list[QueueItem], issues: dict[str, IssueRef] | None) -> list[QueueItem]:
-    """Items with their action, less those an open issue fully covers; the categories take turns, each by
-    score."""
+def build_queue(items: list[QueueItem], issues: dict[str, IssueRef] | None,
+                pending: dict[str, int] | None = None) -> list[QueueItem]:
+    """Items with their action, less those an open issue fully covers and those an open PR's verdict
+    carries (`pending`); the categories take turns, each by score."""
     kept = []
     for item in items:
+        if pending and any(i in pending for i in item.detail.get("member_ids", [item.id])):
+            continue
         item.detail["tracked_by"], units = tracked(item)
         if issues is None:
             item.action, item.detail["issues_unknown"] = "review", True
@@ -243,10 +264,11 @@ def main(argv=None) -> int:
     if not args.skip_corpus:
         items += corpus_items(lct.run(list(texts.values()), lc.vanilla_texts(), lct.read_allowlist()), texts)
     issues = None if args.offline else fetch_issues()
+    pending = {} if args.offline else fetch_pending()
     if issues is None and not args.offline:
         print("loc_style_queue: GitHub issues unknown (gh missing, signed out or failing): every item is `review`; "
               "check for an existing issue by hand before opening one.", file=sys.stderr)
-    queue = build_queue(items, issues)
+    queue = build_queue(items, issues, pending)
     chosen = queue if args.limit == 0 else queue[:args.limit]
     if args.json:
         print(json.dumps([asdict(i) for i in chosen], indent=1, ensure_ascii=False))

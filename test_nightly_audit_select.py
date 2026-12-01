@@ -478,6 +478,20 @@ class LocStyleSectionTests(unittest.TestCase):
         self.assertIn("## Loc-style review", prompt)
         self.assertIn("No file targets", prompt)
 
+    def test_steps_scope_the_reviewed_comment_and_check_the_baseline(self):
+        text = "\n".join(nas.render_loc_style(self.ITEMS, None, "2026-12-01"))
+        self.assertIn("(loc_style: <rule>)", text)
+        self.assertIn("check_loc_style.py --check", text)
+        self.assertIn("PR body", text)  # the markers of a not-real verdict, so the next run skips it until merge
+
+    def test_a_loc_style_only_run_skips_the_state_helper(self):
+        # The helper refuses a targets.json with no targets; the prompt must not send the agent there.
+        _, prompt, _, _ = self.run_main(["--areas", "loc_style"])
+        self.assertNotIn("nightly_audit_state_update.py", prompt)
+        self.assertIn("prompt.md", prompt)
+        _, prompt, _, _ = self.run_main([])
+        self.assertIn("nightly_audit_state_update.py", prompt)
+
     def test_no_loc_style_flag(self):
         code, prompt, calls, _ = self.run_main(["--no-loc-style"])
         self.assertEqual(code, 0)

@@ -26,3 +26,4 @@ The `## Loc-style review` section of a run's prompt lists items from `scripts/an
 - Rewrite the text. An issue suggests a direction, and the rewrite is a separate task (the `event-text` skill).
 - Open one issue per text. An item is one issue, however many texts it lists.
 - Allowlist or mark REVIEWED something you judged real so that it leaves the queue.
+- Write a bare `(loc_style)` REVIEWED comment. Name the item's rule, `(loc_style: <rule>)`, so the line's other findings still count.
