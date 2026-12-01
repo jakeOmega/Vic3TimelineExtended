@@ -26208,13 +26208,24 @@
     "=",
     {
      "NOT": [
-      "=",
-      {
-       "has_variable": [
-        "=",
-        "liberalism_1_done"
-       ]
-      }
+      [
+       "=",
+       {
+        "has_variable": [
+         "=",
+         "liberalism_1_done"
+        ]
+       }
+      ],
+      [
+       "=",
+       {
+        "c:USA": [
+         "?=",
+         "this"
+        ]
+       }
+      ]
      ],
      "has_technology_researched": [
       [
@@ -38452,16 +38463,20 @@
                   }
                  ]
                 }
+               ],
+               "has_variable": [
+                "=",
+                "springtime_timer_var"
+               ],
+               "var:springtime_timer_var": [
+                ">=",
+                "12"
                ]
               }
              ]
             }
            ]
           }
-         ],
-         [
-          "=",
-          "springtime_of_the_peoples_timer_dummy_tt"
          ],
          [
           "=",
@@ -38480,39 +38495,51 @@
                 "=",
                 "yes"
                ],
-               "any_political_movement": [
+               "NOT": [
                 "=",
                 {
-                 "OR": [
+                 "any_political_movement": [
                   "=",
                   {
-                   "is_political_movement_type": [
+                   "OR": [
                     [
                      "=",
-                     "movement_yugoslav_national"
+                     {
+                      "is_political_movement_type": [
+                       [
+                        "=",
+                        "movement_yugoslav_national"
+                       ],
+                       [
+                        "=",
+                        "movement_german_national"
+                       ],
+                       [
+                        "=",
+                        "movement_italian_national"
+                       ],
+                       [
+                        "=",
+                        "movement_radical"
+                       ]
+                      ]
+                     }
                     ],
                     [
                      "=",
-                     "movement_german_national"
-                    ],
-                    [
-                     "=",
-                     "movement_italian_national"
-                    ],
-                    [
-                     "=",
-                     "movement_radical"
+                     {
+                      "political_movement_support": [
+                       ">",
+                       "0.10"
+                      ],
+                      "is_being_suppressed": [
+                       "=",
+                       "no"
+                      ]
+                     }
                     ]
                    ]
                   }
-                 ],
-                 "political_movement_support": [
-                  "<=",
-                  "0.10"
-                 ],
-                 "is_being_suppressed": [
-                  "=",
-                  "yes"
                  ]
                 }
                ],
@@ -38852,59 +38879,82 @@
              "limit": [
               "=",
               {
-               "AND": [
-                "=",
-                {
-                 "scope:radical_movement_scope": [
-                  "?=",
-                  {
-                   "political_movement_support": [
-                    "<=",
-                    "0.10"
-                   ],
-                   "is_being_suppressed": [
-                    "=",
-                    "yes"
-                   ]
-                  }
-                 ],
-                 "NOT": [
-                  "=",
-                  {
-                   "any_interest_group": [
-                    "=",
-                    {
-                     "leader": [
+               "NOT": [
+                [
+                 "=",
+                 {
+                  "any_political_movement": [
+                   "=",
+                   {
+                    "OR": [
+                     [
                       "=",
                       {
-                       "has_ideology": [
-                        "=",
-                        "ideology:ideology_radical"
+                       "is_political_movement_type": [
+                        [
+                         "=",
+                         "movement_yugoslav_national"
+                        ],
+                        [
+                         "=",
+                         "movement_german_national"
+                        ],
+                        [
+                         "=",
+                         "movement_italian_national"
+                        ],
+                        [
+                         "=",
+                         "movement_radical"
+                        ]
                        ]
                       }
                      ],
-                     "ig_counts_as_marginal": [
+                     [
                       "=",
-                      "no"
+                      {
+                       "political_movement_support": [
+                        ">",
+                        "0.10"
+                       ],
+                       "is_being_suppressed": [
+                        "=",
+                        "no"
+                       ]
+                      }
                      ]
-                    }
-                   ],
-                   "any_scope_character": [
-                    "=",
-                    {
-                     "has_ideology": [
-                      "=",
-                      "ideology:ideology_radical"
-                     ],
-                     "has_role_of_type": [
-                      "=",
-                      "agitator"
-                     ]
-                    }
-                   ]
-                  }
-                 ]
-                }
+                    ]
+                   }
+                  ]
+                 }
+                ],
+                [
+                 "=",
+                 {
+                  "any_scope_character": [
+                   "=",
+                   {
+                    "OR": [
+                     "=",
+                     {
+                      "is_interest_group_leader": [
+                       "=",
+                       "yes"
+                      ],
+                      "has_role_of_type": [
+                       "=",
+                       "agitator"
+                      ]
+                     }
+                    ],
+                    "has_ideology": [
+                     "=",
+                     "ideology:ideology_radical"
+                    ]
+                   }
+                  ]
+                 }
+                ]
                ]
               }
              ],

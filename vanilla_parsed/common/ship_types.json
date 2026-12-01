@@ -2721,11 +2721,15 @@
      ],
      "ship_carrying_capacity_add": [
       "=",
-      "1.25"
+      "2"
      ],
      "ship_marine_capacity_add": [
       "=",
       "0.4"
+     ],
+     "ship_naval_invasion_efficiency_mult": [
+      "=",
+      "0.25"
      ]
     }
    ],
@@ -2832,7 +2836,7 @@
    ],
    "modification_construction_cost": [
     "=",
-    "70"
+    "60"
    ],
    "can_be_flagship": [
     "=",
@@ -3064,7 +3068,7 @@
    ],
    "modification_construction_cost": [
     "=",
-    "60"
+    "70"
    ],
    "can_be_flagship": [
     "=",
