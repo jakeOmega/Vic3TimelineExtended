@@ -1,0 +1,109 @@
+"""`scripts/analysis/loc_style_queue.py`: what the nightly loc-style review works through."""
+import json
+import subprocess
+import unittest
+
+import scripts.analysis.loc_corpus_tells as lct
+import scripts.analysis.loc_style_queue as q
+
+
+def item(id_, keys, source="baseline", score=1.0, category="baseline", members=None):
+    detail = {"category": category}
+    if members:
+        detail["member_ids"] = members
+    return q.QueueItem(id=id_, source=source, title=id_, pattern=id_, keys=list(keys), score=score, action="review",
+                       issue=None, detail=detail)
+
+
+def issue(number, state="OPEN", reason=None, keys=()):
+    return q.IssueRef(number=number, state=state, state_reason=reason, keys=set(keys))
+
+
+class BuildQueueTests(unittest.TestCase):
+    def test_open_issue_with_all_keys_drops_item(self):
+        self.assertEqual(q.build_queue([item("a" * 10, ["k1", "k2"])], {"a" * 10: issue(5, keys={"k1", "k2", "k3"})}), [])
+
+    def test_open_issue_missing_a_key_gives_comment(self):
+        out = q.build_queue([item("a" * 10, ["k1", "k2"])], {"a" * 10: issue(5, keys={"k1"})})
+        self.assertEqual([(i.action, i.issue, i.detail["new_keys"]) for i in out], [("comment", 5, ["k2"])])
+
+    def test_closed_completed_gives_reopen(self):
+        out = q.build_queue([item("a" * 10, ["k1"])], {"a" * 10: issue(5, "CLOSED", "COMPLETED", {"k1"})})
+        self.assertEqual([(i.action, i.issue) for i in out], [("reopen", 5)])
+
+    def test_closed_not_planned_gives_record_not_real(self):
+        out = q.build_queue([item("a" * 10, ["k1"])], {"a" * 10: issue(5, "CLOSED", "NOT_PLANNED", {"k1"})})
+        self.assertEqual([(i.action, i.issue) for i in out], [("record-not-real", 5)])
+
+    def test_a_member_id_matches_an_issue(self):
+        # A corpus group whose top pattern changed is still the issue filed under an earlier member's id.
+        out = q.build_queue([item("b" * 10, ["k1"], members=["a" * 10, "b" * 10])], {"a" * 10: issue(7, keys={"k1"})})
+        self.assertEqual(out, [])
+
+    def test_no_issue_gives_review(self):
+        self.assertEqual([i.action for i in q.build_queue([item("a" * 10, ["k1"])], {})], ["review"])
+
+    def test_categories_take_turns(self):
+        # Scores are not comparable across sources: the approved register's phrases must not fill every night.
+        items = [item(f"r{i:09d}", [f"k{i}"], "corpus", 400 - i, "corpus-repetition") for i in range(4)]
+        items += [item(f"s{i:09d}", [f"s{i}"], "corpus", 10 - i, "corpus-shape") for i in range(2)]
+        items += [item(f"b{i:09d}", [f"b{i}"], "baseline", 3 - i, "baseline") for i in range(2)]
+        order = [i.detail["category"] for i in q.build_queue(items, {})]
+        self.assertEqual(order[:3], ["corpus-repetition", "corpus-shape", "baseline"])
+        self.assertEqual(sorted(order), sorted(i.detail["category"] for i in items))
+
+
+class OfflineTests(unittest.TestCase):
+    def test_gh_failure_is_offline(self):
+        def missing(*a, **k):
+            raise FileNotFoundError("gh")
+
+        def failing(*a, **k):
+            return subprocess.CompletedProcess(a, 1, stdout="", stderr="not logged in")
+
+        self.assertIsNone(q.fetch_issues(run=missing))
+        self.assertIsNone(q.fetch_issues(run=failing))
+        out = q.build_queue([item("a" * 10, ["k1"])], None)
+        self.assertEqual([(i.action, i.detail.get("issues_unknown")) for i in out], [("review", True)])
+
+    def test_fetch_reads_markers_and_keys(self):
+        payload = [{"number": 9, "state": "OPEN", "stateReason": "", "body": "x `k1` <!-- loc-style:0123456789 -->",
+                    "comments": [{"body": "also `k2`"}]}]
+
+        def ok(*a, **k):
+            return subprocess.CompletedProcess(a, 0, stdout=json.dumps(payload), stderr="")
+
+        found = q.fetch_issues(run=ok)
+        self.assertEqual(found["0123456789"].number, 9)
+        self.assertEqual(found["0123456789"].keys, {"k1", "k2"})
+
+    def test_marker_parsing(self):
+        self.assertEqual(q.MARKER_RE.findall("body <!-- loc-style:0123456789 --> end"), ["0123456789"])
+
+
+class ItemTests(unittest.TestCase):
+    def test_baseline_grouping(self):
+        items = q.baseline_items()
+        # 391 baseline lines on 2026-12-01 (309 native, 82 vendored gates) made 74 rule-and-file groups.
+        self.assertTrue(40 <= len(items) <= 100, len(items))
+        self.assertTrue(all(i.source == "baseline" and i.keys for i in items))
+        self.assertEqual(len({i.id for i in items}), len(items))
+        first = items[0].detail["texts"][0]
+        self.assertEqual(set(first), {"key", "file", "line", "matched", "text"})
+
+    def test_allowlisted_corpus_findings_left_out_and_same_keys_merged(self):
+        def finding(pattern, keys, score, detector="phrase"):
+            return lct.Finding(id=lct.finding_id(detector, pattern), detector=detector, pattern=pattern,
+                               kinds=["event_flavor"], chains=["c"], keys=keys, mod_rate=0, vanilla_rate=0, ratio=0,
+                               score=score)
+        a = finding("the duty officer", ["x.1.f", "y.1.f"], 20)
+        b = finding("the duty officer", ["x.1.f", "y.1.f"], 10, detector="opening")
+        c = finding("held its breath", ["z.1.f"], 5)
+        c.allowlisted = True
+        out = q.corpus_items([a, b, c])
+        self.assertEqual([(i.id, i.detail["category"]) for i in out], [(a.id, "corpus-repetition")])
+        self.assertEqual(out[0].detail["also"], ["opening: the duty officer"])
+
+
+if __name__ == "__main__":
+    unittest.main()
