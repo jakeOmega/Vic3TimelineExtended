@@ -5423,6 +5423,17 @@ law_neocameralism = {
 	}
 
 	can_enact = {
+		# 1.15.3: personal unions and crown lands keep a monarchy, as vanilla's
+		# republics, theocracy and chiefdom require of them.
+		trigger_if = {
+			limit = {
+				is_subject = yes
+			}
+			NOR = {
+				is_subject_type = subject_type_personal_union
+				is_subject_type = subject_type_crown_land
+			}
+		}
 		NOT = { has_government_type = gov_chartered_company }
 	}
 
@@ -5522,6 +5533,17 @@ law_direct_democracy = {
 	}
 
 	can_enact = {
+		# 1.15.3: personal unions and crown lands keep a monarchy, as vanilla's
+		# republics, theocracy and chiefdom require of them.
+		trigger_if = {
+			limit = {
+				is_subject = yes
+			}
+			NOR = {
+				is_subject_type = subject_type_personal_union
+				is_subject_type = subject_type_crown_land
+			}
+		}
 		NOT = { has_government_type = gov_chartered_company }
 	}
 
@@ -5729,6 +5751,10 @@ law_contracted_administration = {
 	# Professional Bureaucrats while this law holds (extra_pms.txt).
 	modifier = {
 		# The contracting firms' owners gain what the career service loses.
+		# 1.15.3 gives every bureaucracy law flat base strength for
+		# aristocrats and bureaucrats; this one takes the group's lowest.
+		country_aristocrats_pol_str_add = 5
+		country_bureaucrats_pol_str_add = 5
 		country_capitalists_pol_str_mult = 0.15
 		country_bureaucrats_pol_str_mult = -0.25
 		# Contracts are let and ended faster than officials are hired and
@@ -5806,6 +5832,9 @@ law_automated_bureaucracy = {
 	modifier = {
 		country_bureaucracy_investment_cost_factor_mult = -0.2
 		country_institution_size_change_speed_mult = 0.5
+		# 1.15.3's flat base strength, the bureaucracy group's lowest.
+		country_aristocrats_pol_str_add = 5
+		country_bureaucrats_pol_str_add = 5
 		country_bureaucrats_pol_str_mult = -0.25
 		country_engineers_pol_str_mult = 0.15
 		# An apparatus without discretion carries out what it is told, as the
@@ -6124,8 +6153,13 @@ law_private_military_contractors = {
 		unit_offense_mult = -0.1
 		unit_defense_mult = -0.1
 
-		# Talent flows to the private market; formal officer corps shrinks
-		country_officers_pol_str_mult = -0.2
+		# Talent flows to the private market; formal officer corps shrinks.
+		# 1.15.3 gives each army model law a flat base strength for officers
+		# and soldiers (Professional Army +25 / +1.5) in place of the old
+		# x4 / x2.5 base multipliers; +20 keeps PMC's officers at about the
+		# 84% of Professional Army's they had under -20% on that base.
+		country_officers_pol_str_add = 20
+		country_soldiers_pol_str_add = 1
 		interest_group_ig_armed_forces_pol_str_mult = -0.1
 
 		# PMC industry empowered
@@ -6194,7 +6228,7 @@ law_littoral_defense = {
 
 		# Small-craft yards favored, blue-water officer prestige diminished
 		country_shopkeepers_pol_str_mult = 0.1
-		country_officers_pol_str_mult = -0.1
+		country_officers_pol_str_mult = -0.025	# -0.1 on 1.15.2's x4 officer base; 1.15.3 dropped that base
 
 		# Coastal flagships own home waters: blockade specialist admirals
 		character_blockade_mult = 0.15

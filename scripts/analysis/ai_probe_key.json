@@ -3811,6 +3811,18 @@
   "251": [
    "state",
    "no longer keeps the peace: its firms keep no money of their own"
+  ],
+  "255": [
+   "state",
+   "loses its monopoly charter: a law forbids monopolies"
+  ],
+  "256": [
+   "state",
+   "keeps its monopoly charter ten more years under a law that forbids monopolies"
+  ],
+  "257": [
+   "outcome",
+   "loses its monopoly charter: its ten years under a law that forbids monopolies are out"
   ]
  }
 }

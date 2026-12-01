@@ -1224,6 +1224,317 @@ te_pa_save_largest_cartel = {
 }
 
 # ---------------------------------------------------------------------------
+# A law that forbids monopolies (issue #2202; the owner, 2026-12-01: "Maybe an event to choose? I think by default,
+# end, but you can grandfather for favor?"). Antitrust Enforcement and Laissez-Faire carry
+# country_forbid_monopoly_bool (private_actors_config.MONOPOLY_FORBIDDING; the generated te_pa_gen_forbids_monopoly).
+# Read in game on 2026-12-01 (vanilla 1.15.2, docs/testing/private-actors-playtest.md): the engine strips every
+# company monopoly once, within days of such a law coming into force (not the same day), and leaves te_pa_charter
+# alone; add_company_monopoly works under the law, and a monopoly added there stays (38 days read). So when one comes
+# into force in a country whose firms hold charters, its government decides once for all of them: every charter ends
+# now (te_pa_ch_end_all: te_pa.5's default, and an AI government's unless a chartered firm is Favored), or each stands
+# ten more years (te_pa_ch_keep_all). No new charter is granted while such a law is in force
+# (te_pa_charter_grantable, te_pa_can_declare_charter, te_pa_sa_can_charter_row).
+#
+# What asks for the decision is a charter standing undecided under such a law (te_pa_ch_undecided: chartered and not
+#   grandfathered), not the law's arrival: so it is asked however the law arrived (enacted, imposed, a revolution),
+#   once, since both answers leave no charter undecided; one such law replacing the other asks nothing; and a charter
+#   that arrives undecided later (with its firm, or a civil war's winner that latched nothing of the loser's) is asked
+#   about too. (Review of 2026-12-01: a latch on the law's arrival let a rebel side that had come under such a law
+#   with no charters of its own win and keep the loser's charters under it, undecided, for good.)
+# On the country: te_pa_ch_asked 1 while a player's te_pa.5 is out (set before it fires, dropped by its answer, by no
+#   such law being in force, and by a civil war's win, te_pa_repair_after_civil_war, whose loser's event dies with
+#   it), te_pa_ch_legit_until (the month grandfathering's legitimacy cost ends), te_pa_ch_law (the law's table number,
+#   staged for the lines and dropped in the same effect).
+#   te_pa_ch_laws (te_pa_gen_forbidding_law_set at its last grandfathering, for the charter_grandfathered self-check;
+#   dropped with the last such law).
+# On the firm: te_pa_ch_until, the month a grandfathered charter ends (unset for any other charter); te_pa_ch_fv_month,
+#   the month grandfathering last earned its government Favor (once in te_pa_favor_again_years).
+# Ledger verbs: 255 loses its monopoly charter: <law> forbids monopolies; 256 keeps it ten more years under <law> and
+# counts it in its government's favor (size: the Favor); 257 loses it: its ten years under <law> are out.
+# ---------------------------------------------------------------------------
+
+# Country scope, te_pa_monthly (the rule on; scope:te_pa_home): the decision, the grandfathered charters' month and
+# the legitimacy cost's one refresh site, in that order, so an AI government's choice and its cost land this pulse.
+# - A law that forbids monopolies in force, with a charter standing undecided: te_pa.5 for a player (te_pa_ch_asked set
+#   first, so nothing fires it again while it is out), the AI's choice at once. A country that sat under such a law
+#   with charters when this shipped sees it once, at its first pulse.
+# - Each grandfathered charter: the sunset dropped once no such law is in force (the country left every one, or the
+#   firm moved to a country with none: it stands as any charter, and a law that comes back is a new event); at its
+#   ten years, its end (257); otherwise, from the month after the choice (the engine's one strip comes within days of
+#   the law, so a monopoly granted at the choice may still be stripped once), the monopoly granted again where it is
+#   gone. charter_grandfathered (te_pa_debug_effects.txt's table) reads that monopoly before the grant.
+te_pa_ch_monthly = {
+	if = {
+		limit = { te_pa_gen_forbids_monopoly = yes }
+		if = {
+			limit = {
+				NOT = { has_variable = te_pa_ch_asked }
+				any_company = { te_pa_ch_undecided = yes }
+			}
+			if = {
+				limit = { is_ai = no }
+				set_variable = { name = te_pa_ch_asked value = 1 }
+				trigger_event = { id = te_pa.5 popup = yes }
+			}
+			else_if = {
+				limit = { te_pa_ch_ai_keeps = yes }
+				te_pa_ch_keep_all = yes
+			}
+			else = {
+				te_pa_ch_end_all = yes
+			}
+		}
+	}
+	else = {
+		te_pa_drop = { VAR = te_pa_ch_asked }
+		te_pa_drop = { VAR = te_pa_ch_laws }
+	}
+	if = {
+		limit = { any_company = { te_pa_ch_grandfathered = yes } }
+		set_variable = { name = te_pa_ch_law value = te_pa_gen_forbidding_law_index }
+		# charter_grandfathered: an armed firm no longer grandfathered (its sunset dropped or out, or the firm gone)
+		# disarms it, for the next to arm.
+		if = {
+			limit = {
+				has_global_variable = te_pa_sc_chg_firm
+				NOT = { global_var:te_pa_sc_chg_firm ?= { te_pa_ch_grandfathered = yes } }
+			}
+			remove_global_variable = te_pa_sc_chg_firm
+			remove_global_variable = te_pa_sc_chg_reads
+			remove_global_variable = te_pa_sc_chg_miss
+		}
+		every_company = {
+			limit = { te_pa_ch_grandfathered = yes }
+			# charter_grandfathered: the armed firm's sunset dropped or its ten years out disarms it at once, before a
+			# law that comes back can grandfather it again in a later pulse with its readings still counting.
+			if = {
+				limit = {
+					has_global_variable = te_pa_sc_chg_firm
+					this = global_var:te_pa_sc_chg_firm
+					OR = {
+						owner = { te_pa_gen_forbids_monopoly = no }
+						te_pa_wait_over = { VAR = te_pa_ch_until }
+					}
+				}
+				remove_global_variable = te_pa_sc_chg_firm
+				remove_global_variable = te_pa_sc_chg_reads
+				remove_global_variable = te_pa_sc_chg_miss
+			}
+			if = {
+				limit = { owner = { te_pa_gen_forbids_monopoly = no } }
+				remove_variable = te_pa_ch_until
+				# The chip's years left go now, not at the quarter's sync.
+				te_pa_row_sync = yes
+			}
+			else_if = {
+				limit = { te_pa_wait_over = { VAR = te_pa_ch_until } }
+				te_pa_charter_end = { VERB = 257 }
+			}
+			else_if = {
+				limit = { var:te_pa_ch_until < te_pa_ch_until_value }
+				save_scope_as = te_pa_ch_sc_firm
+				# charter_grandfathered's monthly reading of the armed firm, before this month's grant: a miss counted
+				# where its monopoly is gone. Disarmed instead, the readings void, where the window is spoilt
+				# (te_pa_ch_sc_clean: its country's laws that forbid monopolies changed since it grandfathered, or
+				# another grandfathered firm there shares its main building type); a firm grandfathered later arms it
+				# again. The verdict after te_pa_ch_sc_months readings: OK with none missed.
+				if = {
+					limit = {
+						NOT = { has_global_variable = te_pa_sc_chg_done }
+						has_global_variable = te_pa_sc_chg_firm
+						this = global_var:te_pa_sc_chg_firm
+					}
+					if = {
+						limit = { te_pa_ch_sc_clean = no }
+						remove_global_variable = te_pa_sc_chg_firm
+						remove_global_variable = te_pa_sc_chg_reads
+						remove_global_variable = te_pa_sc_chg_miss
+					}
+					else = {
+						change_global_variable = { name = te_pa_sc_chg_reads add = 1 }
+						if = {
+							limit = { te_pa_gen_charter_held = no }
+							change_global_variable = { name = te_pa_sc_chg_miss add = 1 }
+						}
+						if = {
+							limit = { global_var:te_pa_sc_chg_reads >= te_pa_ch_sc_months }
+							set_global_variable = { name = te_pa_sc_chg_done value = 1 }
+							root = {
+								if = {
+									limit = { global_var:te_pa_sc_chg_miss ?= 0 }
+									debug_log = "TE_SELF_CHECK OK charter_grandfathered readings=[GetGlobalVariable('te_pa_sc_chg_reads').GetValue|0] missed=[GetGlobalVariable('te_pa_sc_chg_miss').GetValue|0] country=[THIS.GetCountry.GetTagName] (a monopoly granted again under a law that forbids monopolies, after the engine's one strip at the law, was held at every monthly reading for that many months, with the country's laws that forbid monopolies unchanged and no other grandfathered firm there on its building type: the engine did not strip it again in that time, a yearly strip included) date=[TimeKeeper.GetCurrentDate.GetString]"
+								}
+								else = {
+									debug_log = "TE_SELF_CHECK BROKEN charter_grandfathered readings=[GetGlobalVariable('te_pa_sc_chg_reads').GetValue|0] missed=[GetGlobalVariable('te_pa_sc_chg_miss').GetValue|0] country=[THIS.GetCountry.GetTagName] (the engine took a monopoly granted under a law that forbids monopolies again, after its strip at the law, at that many of the monthly readings, with the country's laws that forbid monopolies unchanged and no other grandfathered firm there on its building type; the monthly grant puts it back, so the charter holds its monopoly for part of each month at best. Fallback: the grandfathered charter rests on the lawful, permanent cartel alone: drop the grant from te_pa_ch_keep_all and te_pa_ch_monthly) date=[TimeKeeper.GetCurrentDate.GetString]"
+								}
+							}
+							remove_global_variable = te_pa_sc_chg_firm
+							remove_global_variable = te_pa_sc_chg_reads
+							remove_global_variable = te_pa_sc_chg_miss
+						}
+					}
+				}
+				if = {
+					limit = { te_pa_gen_charter_held = no }
+					te_pa_gen_charter_grant = yes
+				}
+				# charter_grandfathered armed on the first grandfathered firm whose month after the choice has come
+				# and whose window is clean (te_pa_ch_sc_clean): its monopoly is held now, or has just been granted
+				# again, and its readings start next month.
+				if = {
+					limit = {
+						NOT = { has_global_variable = te_pa_sc_chg_done }
+						NOT = { has_global_variable = te_pa_sc_chg_firm }
+						te_pa_ch_sc_clean = yes
+					}
+					set_global_variable = { name = te_pa_sc_chg_firm value = this }
+					set_global_variable = { name = te_pa_sc_chg_reads value = 0 }
+					set_global_variable = { name = te_pa_sc_chg_miss value = 0 }
+				}
+			}
+		}
+		remove_variable = te_pa_ch_law
+	}
+	if = {
+		limit = { has_variable = te_pa_ch_legit_until }
+		remove_modifier_if_exists_effect = { MODIFIER = te_pa_ch_grandfathered }
+		if = {
+			limit = { te_pa_cn_w_open = { VAR = te_pa_ch_legit_until } }
+			add_modifier = { name = te_pa_ch_grandfathered }
+		}
+		else = {
+			remove_variable = te_pa_ch_legit_until
+		}
+	}
+}
+
+# Country scope: te_pa.5's "The law applies to all" (its default, and what a player who lets it lapse gets), and an AI
+# government's choice unless a chartered firm is Favored. Every charter undecided ends at once (te_pa_charter_end, line
+# 255 a firm); a charter already grandfathered keeps its own ten years. No Favor is lost and no Grievance added: the
+# firm fought the law already (its side on it was against, te_pa_gen_side_<law>, issue #2188).
+te_pa_ch_end_all = {
+	save_scope_as = te_pa_home
+	custom_tooltip = te_pa_ch_end_tt
+	hidden_effect = {
+		te_pa_drop = { VAR = te_pa_ch_asked }
+		set_variable = { name = te_pa_ch_law value = te_pa_gen_forbidding_law_index }
+		every_company = {
+			limit = { te_pa_ch_undecided = yes }
+			te_pa_charter_end = { VERB = 255 }
+		}
+		remove_variable = te_pa_ch_law
+	}
+}
+
+# Country scope: te_pa.5's "Existing charters stand", and an AI government's choice when a chartered firm is Favored
+# (te_pa_ch_ai_keeps). Each firm whose charter is undecided keeps it ten more years (te_pa_ch_until; te_pa_ch_monthly
+# ends it then, or drops the sunset once no law forbids monopolies; a charter already grandfathered keeps its own ten
+# years, and earns nothing again), and the monopoly the law strips is granted again now
+# (te_pa_gen_charter_grant; te_pa_ch_monthly grants it again in any later month it is gone). The government earns
+# with each the Favor of a charter granted unasked (te_pa_favor_charter, read by name; line 256), once in
+# te_pa_favor_again_years a firm (te_pa_ch_fv_month, te_pa_ch_fv_due: a law left and passed again earns nothing more;
+# the rest happens all the same), and pays twice: the
+# Petty Bourgeoisie's resentment of a new charter (te_pa_charter_cost's modifier, once for all of them: two adds in one
+# effect would leave two copies, since a remove cannot see an add made earlier in it), and, for going against the
+# spirit of the law it has just passed (the owner, 2026-12-01), legitimacy for five years (te_pa_ch_grandfathered,
+# applied by te_pa_ch_monthly's refresh from te_pa_ch_legit_until: at this pulse for an AI government, at the next for
+# a player's answer).
+te_pa_ch_keep_all = {
+	# Nothing undecided (a second te_pa.5 answered after the first, or a law gone and back while one was out): no
+	# price for nothing kept.
+	if = {
+		limit = { any_company = { te_pa_ch_undecided = yes } }
+		save_scope_as = te_pa_home
+		custom_tooltip = te_pa_ch_keep_tt
+		# The Favor, promised only for the firms that will earn it (te_pa_ch_fv_due).
+		if = {
+			limit = { te_pa_ch_fv_unpaid_value <= 0 }
+			custom_tooltip = te_pa_ch_keep_favor_tt
+		}
+		else_if = {
+			limit = { te_pa_ch_fv_paying_value > 0 }
+			custom_tooltip = te_pa_ch_keep_favor_some_tt
+		}
+		else = {
+			custom_tooltip = te_pa_ch_keep_favor_none_tt
+		}
+		hidden_effect = {
+			te_pa_drop = { VAR = te_pa_ch_asked }
+			# The laws that forbid monopolies it grandfathers under (charter_grandfathered's te_pa_ch_sc_clean). Where
+			# they changed since its last grandfathering and the self-check is armed on one of its firms, the new
+			# stamp would hide the change from that firm's next reading: disarmed here first.
+			if = {
+				limit = {
+					has_variable = te_pa_ch_laws
+					NOT = { var:te_pa_ch_laws = te_pa_gen_forbidding_law_set }
+					has_global_variable = te_pa_sc_chg_firm
+					global_var:te_pa_sc_chg_firm ?= { owner = scope:te_pa_home }
+				}
+				remove_global_variable = te_pa_sc_chg_firm
+				remove_global_variable = te_pa_sc_chg_reads
+				remove_global_variable = te_pa_sc_chg_miss
+			}
+			set_variable = { name = te_pa_ch_laws value = te_pa_gen_forbidding_law_set }
+			set_variable = { name = te_pa_ch_law value = te_pa_gen_forbidding_law_index }
+			every_company = {
+				limit = { te_pa_ch_undecided = yes }
+				set_variable = { name = te_pa_ch_until value = te_pa_ch_until_value }
+				te_pa_gen_charter_grant = yes
+				# Favor once in te_pa_favor_again_years a firm (te_pa_ch_fv_month): its line's size, 0 where none
+				# is earned, picks its wording (te_pa_ledger_line's 256).
+				clear_saved_scope = te_pa_l_size
+				if = {
+					limit = { te_pa_ch_fv_due = yes }
+					set_variable = { name = te_pa_ch_fv_month value = te_history_month_index }
+					te_pa_favor_set = { BY = te_pa_favor_charter WHY = earned }
+					save_scope_value_as = { name = te_pa_l_size value = te_pa_favor_charter }
+				}
+				te_pa_ledger_firm = { VERB = 256 }
+				if = {
+					limit = {
+						exists = scope:te_pa_l_new
+						scope:te_pa_home = { has_variable = te_pa_ch_law }
+					}
+					scope:te_pa_l_new = { set_variable = { name = te_pa_l_law value = scope:te_pa_home.var:te_pa_ch_law } }
+				}
+				te_pa_row_sync = yes
+			}
+			remove_variable = te_pa_ch_law
+		}
+		ig:ig_petty_bourgeoisie ?= {
+			remove_modifier_if_exists_effect = { MODIFIER = te_pa_charter_resented }
+			add_modifier = { name = te_pa_charter_resented days = normal_modifier_time is_decaying = yes }
+		}
+		custom_tooltip = {
+			text = te_pa_ch_legit_tt
+			set_variable = { name = te_pa_ch_legit_until value = te_pa_ch_legit_until_value }
+		}
+	}
+}
+
+# Company scope (scope:te_pa_home its country, which has its te_pa_ch_law staged): its charter ends under a law that
+# forbids monopolies, at once (VERB 255, te_pa_ch_end_all) or when its ten years are out (257, te_pa_ch_monthly). The
+# engine's monopoly is removed by script too (te_pa_gen_charter_remove, where it is still held: the engine's own strip
+# may not have come yet), and the record goes, so its cartel is from now on an unchartered one under the laws in force:
+# lawful or not by the antitrust law (te_pa_cartel_lawful: a known cartel the law forbids stays open and known, and
+# can be sued), and ended by its Market Power at the quarter like any other (te_pa_cartel_quarter). Its line names
+# the law.
+te_pa_charter_end = {
+	te_pa_gen_charter_remove = yes
+	te_pa_drop = { VAR = te_pa_charter }
+	te_pa_drop = { VAR = te_pa_ch_until }
+	te_pa_ledger_firm = { VERB = $VERB$ }
+	if = {
+		limit = {
+			exists = scope:te_pa_l_new
+			scope:te_pa_home = { has_variable = te_pa_ch_law }
+		}
+		scope:te_pa_l_new = { set_variable = { name = te_pa_l_law value = scope:te_pa_home.var:te_pa_ch_law } }
+	}
+	te_pa_row_sync = yes
+}
+
+# ---------------------------------------------------------------------------
 # The quarter, the teardown and the clear
 # ---------------------------------------------------------------------------
 
@@ -1317,5 +1628,8 @@ te_pa_trust_clear = {
 	te_pa_drop = { VAR = te_pa_charter }
 	te_pa_drop = { VAR = te_pa_charter_again }
 	te_pa_drop = { VAR = te_pa_suit_again }
+	# Issue #2202: a grandfathered charter's end month, and the month grandfathering last earned Favor.
+	te_pa_drop = { VAR = te_pa_ch_until }
+	te_pa_drop = { VAR = te_pa_ch_fv_month }
 	te_pa_actions_clear = yes
 }

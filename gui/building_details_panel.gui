@@ -3062,8 +3062,17 @@ types building_panels
 		datacontext = "[BuildingBrowserBuildingTypeItem.GetBuildingType]"
 
 		icon = {
-			visible = "[Or(BuildingType.HasCountryMonopoly, BuildingBrowserBuildingTypeItem.HasAllPrivatization)]"
+			visible = "[Or(BuildingType.HasCountryMonopoly, And(BuildingBrowserBuildingTypeItem.HasAllPrivatization, Not(BuildingBrowserBuildingTypeItem.IsAlwaysPrivatized)))]"
 			using = rotate_glow_blue
+			size = { 130% 130% }
+			alwaystransparent = yes
+			parentanchor = center
+			using = default_fade_in_out
+		}
+
+		icon = {
+			visible = "[BuildingBrowserBuildingTypeItem.IsAlwaysPrivatized]"
+			using = rotate_glow_animation_green
 			size = { 130% 130% }
 			alwaystransparent = yes
 			parentanchor = center
@@ -3722,6 +3731,7 @@ types building_panels
 		}
 
 		tooltip = "[Building.GetQueueConstructionTooltip]"
+		tooltip_enabled = "[Not(RightClickMenuManager.IsConstructionAmountMenuOpenFor( Building.Self ))]"
 
 		block "expand_button_visibility" {
 			visible = "[Building.IsPotentialQueueConstruction]"
@@ -3733,6 +3743,7 @@ types building_panels
 			size = { 100% 100% }
 
 			onclick = "[Execute( Building.QueueConstruction )]"
+			onrightclick = "[RightClickMenuManager.ToggleConstructionAmountMenu( Building.Self, PdxGuiWidget.AccessSelf )]"
 			enabled = "[IsValid( Building.QueueConstruction )]"
 		}
 
@@ -3756,6 +3767,7 @@ types building_panels
 			}
 
 			onclick = "[Execute( Building.QueueConstruction )]"
+			onrightclick = "[RightClickMenuManager.ToggleConstructionAmountMenu( Building.Self, PdxGuiWidget.AccessSelf )]"
 			enabled = "[IsValid( Building.QueueConstruction )]"
 		}
 	}
@@ -3767,7 +3779,9 @@ types building_panels
 		}
 
 		tooltip = "[Building.GetQueueMilitaryConstructionTooltip( MilitaryFormation.Self, CombatUnitType.Self )]"
+		tooltip_enabled = "[Not(RightClickMenuManager.IsConstructionAmountMenuOpenFor( Building.Self ))]"
 		onclick = "[Execute( Building.QueueMilitaryConstruction( MilitaryFormation.Self, CombatUnitType.Self ) )]"
+		onrightclick = "[RightClickMenuManager.ToggleMilitaryConstructionAmountMenu( Building.Self, MilitaryFormation.Self, CombatUnitType.Self, PdxGuiWidget.AccessSelf )]"
 		enabled = "[IsValid( Building.QueueMilitaryConstruction( MilitaryFormation.Self, CombatUnitType.Self ) )]"
 
 		block "expand_button_visibility" {
@@ -3782,6 +3796,7 @@ types building_panels
 			}
 
 			onclick = "[Execute( Building.QueueMilitaryConstruction( MilitaryFormation.Self, CombatUnitType.Self ) )]"
+			onrightclick = "[RightClickMenuManager.ToggleMilitaryConstructionAmountMenu( Building.Self, MilitaryFormation.Self, CombatUnitType.Self, PdxGuiWidget.AccessSelf )]"
 			enabled = "[IsValid( Building.QueueMilitaryConstruction( MilitaryFormation.Self, CombatUnitType.Self ) )]"
 		}
 
@@ -3805,6 +3820,7 @@ types building_panels
 			}
 
 			onclick = "[Execute( Building.QueueMilitaryConstruction( MilitaryFormation.Self, CombatUnitType.Self ) )]"
+			onrightclick = "[RightClickMenuManager.ToggleMilitaryConstructionAmountMenu( Building.Self, MilitaryFormation.Self, CombatUnitType.Self, PdxGuiWidget.AccessSelf )]"
 			enabled = "[IsValid( Building.QueueMilitaryConstruction( MilitaryFormation.Self, CombatUnitType.Self ) )]"
 		}
 	}

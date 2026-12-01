@@ -153,6 +153,9 @@ te_pa_monthly = {
 		te_pa_rights_monthly = yes
 		# The third pass's Favor: the scandal of secret money asked for, its one refresh (te_pa_favor_effects.txt).
 		te_pa_fv_monthly = yes
+		# Issue #2202: a law that forbids monopolies newly in force ends the charters or grandfathers them; the
+		# grandfathered charters' month, and grandfathering's legitimacy cost (te_pa_trust_effects.txt).
+		te_pa_ch_monthly = yes
 		# Task 8: a petition for relief opens Task 5b's record; the Boldness swing's expiry (te_pa_relief_effects.txt).
 		te_pa_relief_monthly = yes
 		# Task 9: an expulsion this country declared against a foreign concession counts down (te_pa_abroad_effects.txt).
@@ -978,6 +981,8 @@ te_pa_row_sync = {
 	set_variable = { name = te_pa_pl_left value = te_pa_pl_left_value }
 	# The Concessions track's C7: the months left on a pledge of investment rights (te_pa_rights_effects.txt).
 	set_variable = { name = te_pa_rp_left value = te_pa_rp_left_value }
+	# Issue #2202: a grandfathered charter's years left (te_pa_trust_effects.txt), 0 for any other.
+	set_variable = { name = te_pa_ch_left value = te_pa_ch_left_value }
 	# Task 8: its relief line (months left, its weekly cost, what it has received) and its retrenchment's stage.
 	set_variable = { name = te_pa_rl_left value = te_pa_rl_left_value }
 	set_variable = { name = te_pa_rl_weekly_shown value = te_pa_rl_weekly_shown_value }
@@ -1165,6 +1170,7 @@ te_pa_row_sync = {
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_move_shown_kind TO = te_pa_r_move_kind }
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_move_shown_months TO = te_pa_r_move_months }
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_charter TO = te_pa_r_charter }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_ch_left TO = te_pa_r_ch_left }
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_case_left TO = te_pa_r_case }
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_inquiry_shown TO = te_pa_r_inquiry }
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_levy TO = te_pa_r_levy }
@@ -2152,4 +2158,11 @@ te_pa_clear_before_removal = {
 # variables do move: probe 8, the firm_revolution self-check, armed here (te_pa_debug_effects.txt).
 te_pa_repair_after_civil_war = {
 	te_pa_debug_revolution_arm = yes
+	# Issue #2202: where the revolutionaries won, a player's te_pa.5 out on the loser died with it; the mark the winner
+	# inherits would keep the charters it now holds undecided under a law that forbids monopolies from being asked
+	# about again (te_pa_ch_monthly).
+	if = {
+		limit = { var:te_cw_rebels_won ?= 1 }
+		te_pa_drop = { VAR = te_pa_ch_asked }
+	}
 }

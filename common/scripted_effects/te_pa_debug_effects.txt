@@ -24,6 +24,15 @@
 #                    building of the type at its seat, fall by the cut the cartel's strength asks
 #   charter_monopoly (armed at the first charter granted, te_pa_charter_grant; read at the owner's next monthly pulse)
 #                    add_company_monopoly = bt:<its main building type> gives the company the engine's monopoly on it
+#   charter_grandfathered (issue #2202, inline in te_pa_ch_monthly, te_pa_trust_effects.txt: armed at the first
+#                    grandfathered charter's monthly walk from the month after the choice whose window is clean,
+#                    te_pa_ch_sc_clean, its monopoly held or just granted again; read at each of that firm's monthly
+#                    walks after, before the month's grant, a miss counted where the monopoly is gone; disarmed, the
+#                    readings void, if the window is spoilt (the country's laws that forbid monopolies change, another
+#                    grandfathered firm there shares its main building type) or the charter stops being grandfathered;
+#                    the verdict after te_pa_ch_sc_months readings) a monopoly granted under a law that forbids
+#                    monopolies, after the engine's one strip at the law, is not stripped again: OK none missed,
+#                    BROKEN any missed
 #   petition_answered_early (the second pass's W1, spec § 7 fact 5: armed at the first petition answered from its box,
 #                    te_pa_move_answer_now; read at the country's monthly pulse after the month the move would have
 #                    ended) a scripted GUI's answer leaves the frame sound: the move cleared before the answer, the gap
@@ -62,6 +71,9 @@
 #   law_pick_chance  (pa5: te_pa_debug_turn, inline, the first 20 firms whose law pick weighed a law past its tests)
 #                    the pick reads its laws' chances: some firm names a law above the floor, none above 1, not all
 #                    one value
+#   law_pick_factor  (pa5's close laws drawn: te_pa_debug_turn, inline, two reads at each of the first 20 firms' turns)
+#                    te_pa_law_pick_factor's fixed_range rolls within 1 plus or minus te_pa_law_pick_spread, some
+#                    below 1 and some above, and again at each read
 #   law_camp_chance_enacting (the same, the first five readings taken while the country enacts another law) an
 #                    enactment under way does not hide another law's chance: some reading above te_pa_law_pick_floor
 #   law_camp_mv_modifier (the third pass's laws track: armed in te_pa_gen_mvm_quarter at a movement money modifier's
@@ -87,6 +99,17 @@
 # chance of 0 to 1, so the floor means nothing), or every named chance one value (a constant). Fallback: private_actors_config.LAW_PICK_BY_CHANCE =
 # False and a rerun of the generator, every law weighing 1 and none at the floor (the pick by side alone). It stays
 # unarmed while the switch is off (te_pa_gen_law_pick_by_chance 0).
+#
+# law_pick_factor (pa5's close laws drawn), inline as the check above. Both law picks multiply each candidate's score
+# by te_pa_law_pick_factor (te_pa_campaign_values.txt), 1 plus vanilla's fixed_range between minus and plus
+# te_pa_law_pick_spread, the mod's first fixed_range in an effect. Its sample: the first te_pa_sc_sample firms' turns,
+# each reading the factor twice in a row as the walk reads it (a value multiplied by it), and the draw (the factor less
+# 1) kept. OK: no draw outside the spread either way, some below 0 and some above, and some firm's two reads differ.
+# BROKEN: a draw outside the spread (the factor could carry a law past one more than a tenth ahead, and the keep rule's
+# margin over the widest swing no longer holds), none below 0 or none above (the range reads 0, one bound, or a
+# negative bound as 0), or every pair equal (one roll per effect or per day, not per read: the laws of one pick would
+# share a factor and never change places). Fallback: te_pa_law_pick_spread = 0, the factor 1 with no range read, the
+# pick before the draw (#2214's). Unarmed while the spread is 0 or LAW_PICK_BY_CHANCE is off, where the factor is 1.
 te_pa_debug_turn = {
 	te_pa_debug_share = yes
 	te_pa_debug_executive = yes
@@ -158,6 +181,73 @@ te_pa_debug_turn = {
 			remove_global_variable = te_pa_sc_lpc_wild
 			remove_global_variable = te_pa_sc_lpc_min
 			remove_global_variable = te_pa_sc_lpc_max
+		}
+	}
+	if = {
+		limit = {
+			NOT = { has_global_variable = te_pa_sc_lpf_done }
+			te_pa_law_pick_spread > 0
+			te_pa_gen_law_pick_by_chance > 0
+		}
+		if = {
+			limit = { NOT = { has_global_variable = te_pa_sc_lpf_n } }
+			set_global_variable = { name = te_pa_sc_lpf_n value = 0 }
+			set_global_variable = { name = te_pa_sc_lpf_same value = 0 }
+			set_global_variable = { name = te_pa_sc_lpf_min value = 1 }
+			set_global_variable = { name = te_pa_sc_lpf_max value = -1 }
+		}
+		set_variable = { name = te_pa_sc_lpf_a value = 1 }
+		change_variable = { name = te_pa_sc_lpf_a multiply = te_pa_law_pick_factor }
+		change_variable = { name = te_pa_sc_lpf_a subtract = 1 }
+		set_variable = { name = te_pa_sc_lpf_b value = 1 }
+		change_variable = { name = te_pa_sc_lpf_b multiply = te_pa_law_pick_factor }
+		change_variable = { name = te_pa_sc_lpf_b subtract = 1 }
+		change_global_variable = { name = te_pa_sc_lpf_n add = 1 }
+		if = {
+			limit = {
+				NOT = { var:te_pa_sc_lpf_a > var:te_pa_sc_lpf_b }
+				NOT = { var:te_pa_sc_lpf_a < var:te_pa_sc_lpf_b }
+			}
+			change_global_variable = { name = te_pa_sc_lpf_same add = 1 }
+		}
+		if = {
+			limit = { var:te_pa_sc_lpf_a < global_var:te_pa_sc_lpf_min }
+			set_global_variable = { name = te_pa_sc_lpf_min value = var:te_pa_sc_lpf_a }
+		}
+		if = {
+			limit = { var:te_pa_sc_lpf_b < global_var:te_pa_sc_lpf_min }
+			set_global_variable = { name = te_pa_sc_lpf_min value = var:te_pa_sc_lpf_b }
+		}
+		if = {
+			limit = { var:te_pa_sc_lpf_a > global_var:te_pa_sc_lpf_max }
+			set_global_variable = { name = te_pa_sc_lpf_max value = var:te_pa_sc_lpf_a }
+		}
+		if = {
+			limit = { var:te_pa_sc_lpf_b > global_var:te_pa_sc_lpf_max }
+			set_global_variable = { name = te_pa_sc_lpf_max value = var:te_pa_sc_lpf_b }
+		}
+		remove_variable = te_pa_sc_lpf_a
+		remove_variable = te_pa_sc_lpf_b
+		if = {
+			limit = { global_var:te_pa_sc_lpf_n >= te_pa_sc_sample }
+			set_global_variable = { name = te_pa_sc_lpf_done value = 1 }
+			if = {
+				limit = {
+					global_var:te_pa_sc_lpf_min >= te_pa_law_pick_spread_neg
+					global_var:te_pa_sc_lpf_max <= te_pa_law_pick_spread
+					global_var:te_pa_sc_lpf_min < 0
+					global_var:te_pa_sc_lpf_max > 0
+					global_var:te_pa_sc_lpf_same < global_var:te_pa_sc_lpf_n
+				}
+				debug_log = "TE_SELF_CHECK OK law_pick_factor firms=[GetGlobalVariable('te_pa_sc_lpf_n').GetValue|0] same=[GetGlobalVariable('te_pa_sc_lpf_same').GetValue|0] draw=[GetGlobalVariable('te_pa_sc_lpf_min').GetValue|3] to [GetGlobalVariable('te_pa_sc_lpf_max').GetValue|3] (te_pa_law_pick_factor's fixed_range rolls within its spread, either way, afresh at each read) date=[TimeKeeper.GetCurrentDate.GetString]"
+			}
+			else = {
+				debug_log = "TE_SELF_CHECK BROKEN law_pick_factor firms=[GetGlobalVariable('te_pa_sc_lpf_n').GetValue|0] same=[GetGlobalVariable('te_pa_sc_lpf_same').GetValue|0] draw=[GetGlobalVariable('te_pa_sc_lpf_min').GetValue|3] to [GetGlobalVariable('te_pa_sc_lpf_max').GetValue|3] (a draw outside te_pa_law_pick_spread; none below 0 or none above: the range reads 0, one bound, or a negative bound as 0; or same=firms: one roll for several reads; fallback, te_pa_law_pick_spread = 0, the pick before the draw) date=[TimeKeeper.GetCurrentDate.GetString]"
+			}
+			remove_global_variable = te_pa_sc_lpf_n
+			remove_global_variable = te_pa_sc_lpf_same
+			remove_global_variable = te_pa_sc_lpf_min
+			remove_global_variable = te_pa_sc_lpf_max
 		}
 	}
 }
@@ -922,9 +1012,14 @@ te_pa_debug_charter_read = {
 			has_global_variable = te_pa_sc_charter_armed
 			NOT = { has_global_variable = te_pa_sc_charter_done }
 		}
+		# Issue #2202: also a charter under a law that forbids monopolies, which the engine strips within days of the
+		# law (the charter ends or is grandfathered, and charter_grandfathered reads the second case).
 		if = {
 			limit = {
-				NOT = { global_var:te_pa_sc_charter_firm ?= { has_variable = te_pa_charter } }
+				OR = {
+					NOT = { global_var:te_pa_sc_charter_firm ?= { has_variable = te_pa_charter } }
+					global_var:te_pa_sc_charter_firm ?= { owner = { te_pa_gen_forbids_monopoly = yes } }
+				}
 			}
 			te_pa_debug_charter_disarm = yes
 		}

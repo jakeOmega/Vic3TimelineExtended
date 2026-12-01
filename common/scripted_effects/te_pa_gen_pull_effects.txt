@@ -47,6 +47,8 @@ te_pa_gen_cn_pull_add = {
 	else_if = {  # company_allatini_mills
 		limit = { var:$T$ ?= 6 }
 		te_pa_gen_cn_pull_to = { G = bg_agriculture V = $V$ }
+		te_pa_gen_cn_pull_to = { G = bg_light_industry V = $V$ }
+		te_pa_gen_cn_pull_to = { G = bg_ship_construction V = $V$ }
 	}
 	else_if = {  # company_altos_hornos_de_vizcaya
 		limit = { var:$T$ ?= 7 }
@@ -461,8 +463,7 @@ te_pa_gen_cn_pull_add = {
 	else_if = {  # company_douro_wine_company
 		limit = { var:$T$ ?= 95 }
 		te_pa_gen_cn_pull_to = { G = bg_agriculture V = $V$ }
-		te_pa_gen_cn_pull_to = { G = bg_light_industry V = $V$ }
-		te_pa_gen_cn_pull_to = { G = bg_ship_construction V = $V$ }
+		te_pa_gen_cn_pull_to = { G = bg_infrastructure V = $V$ }
 	}
 	else_if = {  # company_dupont
 		limit = { var:$T$ ?= 96 }

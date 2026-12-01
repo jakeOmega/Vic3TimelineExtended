@@ -609,8 +609,8 @@ te_pa_gen_can_expand = {
 			var:te_pa_seat ?= {
 				any_scope_building = {
 					OR = {
+						is_building_type = building_food_industry
 						is_building_type = building_wheat_farm
-						is_building_type = building_rye_farm
 						is_building_type = building_allatini_thessaloniki_flour_mill
 					}
 					can_queue_building_levels = 1
@@ -1778,7 +1778,7 @@ te_pa_gen_can_expand = {
 				any_scope_building = {
 					OR = {
 						is_building_type = building_vineyard
-						is_building_type = building_food_industry
+						is_building_type = building_port
 						is_building_type = building_douro_wine_lodge
 					}
 					can_queue_building_levels = 1
@@ -2836,7 +2836,7 @@ te_pa_gen_can_expand = {
 			var:te_pa_seat ?= {
 				any_scope_building = {
 					OR = {
-						is_building_type = building_arms_industry
+						is_building_type = building_munition_plant
 						is_building_type = building_artillery_foundry
 						is_building_type = building_steel_mill
 						is_building_type = building_krupp_essen_works
@@ -4907,7 +4907,7 @@ te_pa_gen_charter_held = {
 		}
 		AND = {
 			is_company_type = company_type:company_allatini_mills
-			company_has_building_type_monopoly = bt:building_wheat_farm
+			company_has_building_type_monopoly = bt:building_food_industry
 		}
 		AND = {
 			is_company_type = company_type:company_altos_hornos_de_vizcaya
@@ -5591,7 +5591,7 @@ te_pa_gen_charter_held = {
 		}
 		AND = {
 			is_company_type = company_type:company_krupp
-			company_has_building_type_monopoly = bt:building_arms_industry
+			company_has_building_type_monopoly = bt:building_munition_plant
 		}
 		AND = {
 			is_company_type = company_type:company_la_rosada
@@ -6192,6 +6192,17 @@ te_pa_gen_charter_held = {
 	}
 }
 
+# Issue #2202. Scope: a country. A law that forbids monopolies is in force
+# (private_actors_config.MONOPOLY_FORBIDDING: country_forbid_monopoly_bool). No new charter is granted
+# while one is (te_pa_charter_grantable), and its coming into force ends or grandfathers every charter
+# (te_pa_ch_monthly).
+te_pa_gen_forbids_monopoly = {
+	OR = {
+		has_law = law_type:law_trust_busting
+		has_law = law_type:law_laissez_faire
+	}
+}
+
 # Scope: a state. It holds a building of the main building type of the firm type numbered by the global
 # te_pa_sc_tr_type (the state_throughput_reach self-check, probe 12).
 te_pa_gen_town_main_has = {
@@ -6218,7 +6229,7 @@ te_pa_gen_town_main_has = {
 		}
 		AND = {
 			global_var:te_pa_sc_tr_type ?= 6
-			has_building = building_wheat_farm
+			has_building = building_food_industry
 		}
 		AND = {
 			global_var:te_pa_sc_tr_type ?= 7
@@ -6902,7 +6913,7 @@ te_pa_gen_town_main_has = {
 		}
 		AND = {
 			global_var:te_pa_sc_tr_type ?= 177
-			has_building = building_arms_industry
+			has_building = building_munition_plant
 		}
 		AND = {
 			global_var:te_pa_sc_tr_type ?= 178
@@ -7537,7 +7548,7 @@ te_pa_gen_cn_site_has = {
 		AND = { scope:te_pa_cn_firm = { var:te_pa_g_type ?= 3 } te_pa_cn_site_has = { MAIN = building_food_industry IN = building_rice_farm } }
 		AND = { scope:te_pa_cn_firm = { var:te_pa_g_type ?= 4 } te_pa_cn_site_has = { MAIN = building_shipyard IN = building_steel_mill } }
 		AND = { scope:te_pa_cn_firm = { var:te_pa_g_type ?= 5 } te_pa_cn_site_has = { MAIN = building_network_infrastructure IN = building_electronic_components_and_semiconductor_industry } }
-		AND = { scope:te_pa_cn_firm = { var:te_pa_g_type ?= 6 } te_pa_cn_site_has = { MAIN = building_wheat_farm IN = building_sugar_plantation } }
+		AND = { scope:te_pa_cn_firm = { var:te_pa_g_type ?= 6 } te_pa_cn_site_has = { MAIN = building_food_industry IN = building_sugar_plantation } }
 		AND = { scope:te_pa_cn_firm = { var:te_pa_g_type ?= 7 } te_pa_cn_site_has = { MAIN = building_steel_mill IN = building_coal_mine } }
 		AND = { scope:te_pa_cn_firm = { var:te_pa_g_type ?= 8 } te_pa_cn_site_has = { MAIN = building_network_infrastructure IN = building_electronic_components_and_semiconductor_industry } }
 		AND = { scope:te_pa_cn_firm = { var:te_pa_g_type ?= 9 } te_pa_cn_site_has = { MAIN = building_oil_rig IN = building_coal_mine } }
@@ -7626,7 +7637,7 @@ te_pa_gen_cn_site_has = {
 		AND = { scope:te_pa_cn_firm = { var:te_pa_g_type ?= 92 } te_pa_cn_site_has = { MAIN = building_tourism_industry IN = building_paper_mill } }
 		AND = { scope:te_pa_cn_firm = { var:te_pa_g_type ?= 93 } te_pa_cn_site_has = { MAIN = building_textile_mill IN = building_cotton_plantation } }
 		AND = { scope:te_pa_cn_firm = { var:te_pa_g_type ?= 94 } te_pa_cn_site_has = { MAIN = building_paper_mill IN = building_logging_camp } }
-		AND = { scope:te_pa_cn_firm = { var:te_pa_g_type ?= 95 } te_pa_cn_site_has = { MAIN = building_vineyard IN = building_rice_farm } }
+		AND = { scope:te_pa_cn_firm = { var:te_pa_g_type ?= 95 } te_pa_cn_site_has = { MAIN = building_vineyard IN = building_banana_plantation } }
 		AND = { scope:te_pa_cn_firm = { var:te_pa_g_type ?= 96 } te_pa_cn_site_has = { MAIN = building_explosives_factory IN = building_sulfur_mine } }
 		AND = { scope:te_pa_cn_firm = { var:te_pa_g_type ?= 97 } te_pa_cn_site_has = { MAIN = building_steel_mill IN = building_steel_mill } }
 		AND = { scope:te_pa_cn_firm = { var:te_pa_g_type ?= 98 } te_pa_cn_site_has = { MAIN = building_tea_plantation IN = building_tea_plantation } }
@@ -7708,7 +7719,7 @@ te_pa_gen_cn_site_has = {
 		AND = { scope:te_pa_cn_firm = { var:te_pa_g_type ?= 174 } te_pa_cn_site_has = { MAIN = building_glassworks IN = building_logging_camp } }
 		AND = { scope:te_pa_cn_firm = { var:te_pa_g_type ?= 175 } te_pa_cn_site_has = { MAIN = building_motor_industry IN = building_steel_mill } }
 		AND = { scope:te_pa_cn_firm = { var:te_pa_g_type ?= 176 } te_pa_cn_site_has = { MAIN = building_textile_mill IN = building_textile_mill } }
-		AND = { scope:te_pa_cn_firm = { var:te_pa_g_type ?= 177 } te_pa_cn_site_has = { MAIN = building_arms_industry IN = building_iron_mine } }
+		AND = { scope:te_pa_cn_firm = { var:te_pa_g_type ?= 177 } te_pa_cn_site_has = { MAIN = building_munition_plant IN = building_iron_mine } }
 		AND = { scope:te_pa_cn_firm = { var:te_pa_g_type ?= 178 } te_pa_cn_site_has = { MAIN = building_arms_industry IN = building_iron_mine } }
 		AND = { scope:te_pa_cn_firm = { var:te_pa_g_type ?= 179 } te_pa_cn_site_has = { MAIN = building_gold_mine IN = building_tooling_workshop } }
 		AND = { scope:te_pa_cn_firm = { var:te_pa_g_type ?= 180 } te_pa_cn_site_has = { MAIN = building_cotton_plantation IN = building_tooling_workshop } }
@@ -8476,7 +8487,7 @@ te_pa_gen_fv_inv_could = {
 		AND = { scope:te_pa_fv_inv_firm = { var:te_pa_g_type ?= 3 } OR = { can_construct_building = building_food_industry can_construct_building = building_synthetics_plant_sugar can_construct_building = building_synthetics_plant_drinks can_construct_building = building_electronic_components_and_semiconductor_industry } }  # company_ajinomoto
 		AND = { scope:te_pa_fv_inv_firm = { var:te_pa_g_type ?= 4 } OR = { can_construct_building = building_shipyard can_construct_building = building_motor_industry } }  # company_aker_mek
 		AND = { scope:te_pa_fv_inv_firm = { var:te_pa_g_type ?= 5 } OR = { can_construct_building = building_network_infrastructure can_construct_building = building_software_industry } }  # company_alibaba
-		AND = { scope:te_pa_fv_inv_firm = { var:te_pa_g_type ?= 6 } OR = { can_construct_building = building_wheat_farm can_construct_building = building_rye_farm } }  # company_allatini_mills
+		AND = { scope:te_pa_fv_inv_firm = { var:te_pa_g_type ?= 6 } OR = { can_construct_building = building_wheat_farm can_construct_building = building_food_industry } }  # company_allatini_mills
 		AND = { scope:te_pa_fv_inv_firm = { var:te_pa_g_type ?= 7 } OR = { can_construct_building = building_steel_mill can_construct_building = building_iron_mine } }  # company_altos_hornos_de_vizcaya
 		AND = { scope:te_pa_fv_inv_firm = { var:te_pa_g_type ?= 8 } OR = { can_construct_building = building_network_infrastructure can_construct_building = building_port } }  # company_amazon
 		AND = { scope:te_pa_fv_inv_firm = { var:te_pa_g_type ?= 9 } OR = { can_construct_building = building_oil_rig } }  # company_anglo_persian_oil
@@ -8565,7 +8576,7 @@ te_pa_gen_fv_inv_could = {
 		AND = { scope:te_pa_fv_inv_firm = { var:te_pa_g_type ?= 92 } OR = { can_construct_building = building_art_academy can_construct_building = building_tourism_industry } }  # company_disney
 		AND = { scope:te_pa_fv_inv_firm = { var:te_pa_g_type ?= 93 } OR = { can_construct_building = building_textile_mill can_construct_building = building_coal_mine } }  # company_dmc
 		AND = { scope:te_pa_fv_inv_firm = { var:te_pa_g_type ?= 94 } OR = { can_construct_building = building_paper_mill } }  # company_dobrush_paper
-		AND = { scope:te_pa_fv_inv_firm = { var:te_pa_g_type ?= 95 } OR = { can_construct_building = building_vineyard can_construct_building = building_food_industry } }  # company_douro_wine_company
+		AND = { scope:te_pa_fv_inv_firm = { var:te_pa_g_type ?= 95 } OR = { can_construct_building = building_vineyard can_construct_building = building_port } }  # company_douro_wine_company
 		AND = { scope:te_pa_fv_inv_firm = { var:te_pa_g_type ?= 96 } OR = { can_construct_building = building_chemical_plant can_construct_building = building_synthetics_plant_rubber can_construct_building = building_explosives_factory } }  # company_dupont
 		AND = { scope:te_pa_fv_inv_firm = { var:te_pa_g_type ?= 97 } OR = { can_construct_building = building_coal_mine can_construct_building = building_steel_mill can_construct_building = building_iron_mine } }  # company_duro_y_compania
 		AND = { scope:te_pa_fv_inv_firm = { var:te_pa_g_type ?= 98 } OR = { can_construct_building = building_tea_plantation can_construct_building = building_tobacco_plantation can_construct_building = building_opium_plantation } }  # company_east_india_company
@@ -8647,7 +8658,7 @@ te_pa_gen_fv_inv_could = {
 		AND = { scope:te_pa_fv_inv_firm = { var:te_pa_g_type ?= 174 } OR = { can_construct_building = building_glassworks } }  # company_konigliche_porzellan_manufaktur_meissen
 		AND = { scope:te_pa_fv_inv_firm = { var:te_pa_g_type ?= 175 } OR = { can_construct_building = building_motor_industry can_construct_building = building_tooling_workshop } }  # company_kouppas
 		AND = { scope:te_pa_fv_inv_firm = { var:te_pa_g_type ?= 176 } OR = { can_construct_building = building_textile_mill can_construct_building = building_livestock_ranch } }  # company_kreenholmi_manufaktuur
-		AND = { scope:te_pa_fv_inv_firm = { var:te_pa_g_type ?= 177 } OR = { can_construct_building = building_arms_industry can_construct_building = building_artillery_foundry can_construct_building = building_steel_mill } }  # company_krupp
+		AND = { scope:te_pa_fv_inv_firm = { var:te_pa_g_type ?= 177 } OR = { can_construct_building = building_munition_plant can_construct_building = building_artillery_foundry can_construct_building = building_steel_mill } }  # company_krupp
 		AND = { scope:te_pa_fv_inv_firm = { var:te_pa_g_type ?= 178 } OR = { can_construct_building = building_steel_mill can_construct_building = building_arms_industry can_construct_building = building_artillery_foundry } }  # company_la_rosada
 		AND = { scope:te_pa_fv_inv_firm = { var:te_pa_g_type ?= 179 } OR = { can_construct_building = building_gold_mine can_construct_building = building_port } }  # company_lanfang_kongsi
 		AND = { scope:te_pa_fv_inv_firm = { var:te_pa_g_type ?= 180 } OR = { can_construct_building = building_cotton_plantation can_construct_building = building_logging_camp can_construct_building = building_wheat_farm } }  # company_lee_wilson
@@ -8807,7 +8818,7 @@ te_pa_gen_fv_inv_holds = {
 		AND = { scope:te_pa_fv_inv_firm = { var:te_pa_g_type ?= 3 } OR = { has_building = building_food_industry has_building = building_synthetics_plant_sugar has_building = building_synthetics_plant_drinks has_building = building_electronic_components_and_semiconductor_industry } }  # company_ajinomoto
 		AND = { scope:te_pa_fv_inv_firm = { var:te_pa_g_type ?= 4 } OR = { has_building = building_shipyard has_building = building_motor_industry } }  # company_aker_mek
 		AND = { scope:te_pa_fv_inv_firm = { var:te_pa_g_type ?= 5 } OR = { has_building = building_network_infrastructure has_building = building_software_industry } }  # company_alibaba
-		AND = { scope:te_pa_fv_inv_firm = { var:te_pa_g_type ?= 6 } OR = { has_building = building_wheat_farm has_building = building_rye_farm has_potential_resource = building_wheat_farm has_potential_resource = building_rye_farm } }  # company_allatini_mills
+		AND = { scope:te_pa_fv_inv_firm = { var:te_pa_g_type ?= 6 } OR = { has_building = building_wheat_farm has_building = building_food_industry has_potential_resource = building_wheat_farm } }  # company_allatini_mills
 		AND = { scope:te_pa_fv_inv_firm = { var:te_pa_g_type ?= 7 } OR = { has_building = building_steel_mill has_building = building_iron_mine has_potential_resource = building_iron_mine } }  # company_altos_hornos_de_vizcaya
 		AND = { scope:te_pa_fv_inv_firm = { var:te_pa_g_type ?= 8 } OR = { has_building = building_network_infrastructure has_building = building_port } }  # company_amazon
 		AND = { scope:te_pa_fv_inv_firm = { var:te_pa_g_type ?= 9 } OR = { has_building = building_oil_rig has_potential_resource = building_oil_rig } }  # company_anglo_persian_oil
@@ -8896,7 +8907,7 @@ te_pa_gen_fv_inv_holds = {
 		AND = { scope:te_pa_fv_inv_firm = { var:te_pa_g_type ?= 92 } OR = { has_building = building_art_academy has_building = building_tourism_industry } }  # company_disney
 		AND = { scope:te_pa_fv_inv_firm = { var:te_pa_g_type ?= 93 } OR = { has_building = building_textile_mill has_building = building_coal_mine has_potential_resource = building_coal_mine } }  # company_dmc
 		AND = { scope:te_pa_fv_inv_firm = { var:te_pa_g_type ?= 94 } OR = { has_building = building_paper_mill } }  # company_dobrush_paper
-		AND = { scope:te_pa_fv_inv_firm = { var:te_pa_g_type ?= 95 } OR = { has_building = building_vineyard has_building = building_food_industry has_potential_resource = building_vineyard } }  # company_douro_wine_company
+		AND = { scope:te_pa_fv_inv_firm = { var:te_pa_g_type ?= 95 } OR = { has_building = building_vineyard has_building = building_port has_potential_resource = building_vineyard } }  # company_douro_wine_company
 		AND = { scope:te_pa_fv_inv_firm = { var:te_pa_g_type ?= 96 } OR = { has_building = building_chemical_plant has_building = building_synthetics_plant_rubber has_building = building_explosives_factory } }  # company_dupont
 		AND = { scope:te_pa_fv_inv_firm = { var:te_pa_g_type ?= 97 } OR = { has_building = building_coal_mine has_building = building_steel_mill has_building = building_iron_mine has_potential_resource = building_coal_mine has_potential_resource = building_iron_mine } }  # company_duro_y_compania
 		AND = { scope:te_pa_fv_inv_firm = { var:te_pa_g_type ?= 98 } OR = { has_building = building_tea_plantation has_building = building_tobacco_plantation has_building = building_opium_plantation has_potential_resource = building_tea_plantation has_potential_resource = building_tobacco_plantation has_potential_resource = building_opium_plantation } }  # company_east_india_company
@@ -8978,7 +8989,7 @@ te_pa_gen_fv_inv_holds = {
 		AND = { scope:te_pa_fv_inv_firm = { var:te_pa_g_type ?= 174 } OR = { has_building = building_glassworks } }  # company_konigliche_porzellan_manufaktur_meissen
 		AND = { scope:te_pa_fv_inv_firm = { var:te_pa_g_type ?= 175 } OR = { has_building = building_motor_industry has_building = building_tooling_workshop } }  # company_kouppas
 		AND = { scope:te_pa_fv_inv_firm = { var:te_pa_g_type ?= 176 } OR = { has_building = building_textile_mill has_building = building_livestock_ranch has_potential_resource = building_livestock_ranch } }  # company_kreenholmi_manufaktuur
-		AND = { scope:te_pa_fv_inv_firm = { var:te_pa_g_type ?= 177 } OR = { has_building = building_arms_industry has_building = building_artillery_foundry has_building = building_steel_mill } }  # company_krupp
+		AND = { scope:te_pa_fv_inv_firm = { var:te_pa_g_type ?= 177 } OR = { has_building = building_munition_plant has_building = building_artillery_foundry has_building = building_steel_mill } }  # company_krupp
 		AND = { scope:te_pa_fv_inv_firm = { var:te_pa_g_type ?= 178 } OR = { has_building = building_steel_mill has_building = building_arms_industry has_building = building_artillery_foundry } }  # company_la_rosada
 		AND = { scope:te_pa_fv_inv_firm = { var:te_pa_g_type ?= 179 } OR = { has_building = building_gold_mine has_building = building_port has_potential_resource = building_gold_mine } }  # company_lanfang_kongsi
 		AND = { scope:te_pa_fv_inv_firm = { var:te_pa_g_type ?= 180 } OR = { has_building = building_cotton_plantation has_building = building_logging_camp has_building = building_wheat_farm has_potential_resource = building_cotton_plantation has_potential_resource = building_logging_camp has_potential_resource = building_wheat_farm } }  # company_lee_wilson
@@ -9175,11 +9186,11 @@ te_pa_gen_rv_works_antimatter_engine = {
 }
 
 te_pa_gen_rv_near_arms_industry = {
-	OR = { var:te_pa_g_type ?= 21 var:te_pa_g_type ?= 55 var:te_pa_g_type ?= 69 var:te_pa_g_type ?= 83 var:te_pa_g_type ?= 89 var:te_pa_g_type ?= 110 var:te_pa_g_type ?= 138 var:te_pa_g_type ?= 156 var:te_pa_g_type ?= 177 var:te_pa_g_type ?= 178 var:te_pa_g_type ?= 183 var:te_pa_g_type ?= 187 var:te_pa_g_type ?= 192 var:te_pa_g_type ?= 221 var:te_pa_g_type ?= 261 var:te_pa_g_type ?= 264 var:te_pa_g_type ?= 281 var:te_pa_g_type ?= 302 var:te_pa_g_type ?= 326 }
+	OR = { var:te_pa_g_type ?= 21 var:te_pa_g_type ?= 55 var:te_pa_g_type ?= 69 var:te_pa_g_type ?= 83 var:te_pa_g_type ?= 89 var:te_pa_g_type ?= 110 var:te_pa_g_type ?= 138 var:te_pa_g_type ?= 156 var:te_pa_g_type ?= 178 var:te_pa_g_type ?= 183 var:te_pa_g_type ?= 187 var:te_pa_g_type ?= 192 var:te_pa_g_type ?= 221 var:te_pa_g_type ?= 261 var:te_pa_g_type ?= 264 var:te_pa_g_type ?= 281 var:te_pa_g_type ?= 302 var:te_pa_g_type ?= 326 }
 }
 
 te_pa_gen_rv_works_arms_industry = {
-	OR = { var:te_pa_g_type ?= 21 var:te_pa_g_type ?= 55 var:te_pa_g_type ?= 83 var:te_pa_g_type ?= 89 var:te_pa_g_type ?= 110 var:te_pa_g_type ?= 138 var:te_pa_g_type ?= 156 var:te_pa_g_type ?= 177 var:te_pa_g_type ?= 178 var:te_pa_g_type ?= 183 var:te_pa_g_type ?= 221 var:te_pa_g_type ?= 261 var:te_pa_g_type ?= 264 var:te_pa_g_type ?= 302 var:te_pa_g_type ?= 326 }
+	OR = { var:te_pa_g_type ?= 21 var:te_pa_g_type ?= 55 var:te_pa_g_type ?= 83 var:te_pa_g_type ?= 89 var:te_pa_g_type ?= 110 var:te_pa_g_type ?= 138 var:te_pa_g_type ?= 156 var:te_pa_g_type ?= 178 var:te_pa_g_type ?= 183 var:te_pa_g_type ?= 221 var:te_pa_g_type ?= 261 var:te_pa_g_type ?= 264 var:te_pa_g_type ?= 302 var:te_pa_g_type ?= 326 }
 }
 
 te_pa_gen_rv_near_art_academy = {
@@ -9199,7 +9210,7 @@ te_pa_gen_rv_works_artillery_foundry = {
 }
 
 te_pa_gen_rv_near_automotive_industry = {
-	OR = { var:te_pa_g_type ?= 15 var:te_pa_g_type ?= 44 var:te_pa_g_type ?= 55 var:te_pa_g_type ?= 72 var:te_pa_g_type ?= 77 var:te_pa_g_type ?= 112 var:te_pa_g_type ?= 114 var:te_pa_g_type ?= 115 var:te_pa_g_type ?= 118 var:te_pa_g_type ?= 119 var:te_pa_g_type ?= 128 var:te_pa_g_type ?= 129 var:te_pa_g_type ?= 140 var:te_pa_g_type ?= 143 var:te_pa_g_type ?= 175 var:te_pa_g_type ?= 187 var:te_pa_g_type ?= 188 var:te_pa_g_type ?= 192 var:te_pa_g_type ?= 196 var:te_pa_g_type ?= 198 var:te_pa_g_type ?= 250 var:te_pa_g_type ?= 256 var:te_pa_g_type ?= 263 var:te_pa_g_type ?= 272 var:te_pa_g_type ?= 281 var:te_pa_g_type ?= 296 var:te_pa_g_type ?= 301 var:te_pa_g_type ?= 310 var:te_pa_g_type ?= 313 var:te_pa_g_type ?= 316 }
+	OR = { var:te_pa_g_type ?= 15 var:te_pa_g_type ?= 44 var:te_pa_g_type ?= 55 var:te_pa_g_type ?= 72 var:te_pa_g_type ?= 77 var:te_pa_g_type ?= 112 var:te_pa_g_type ?= 114 var:te_pa_g_type ?= 115 var:te_pa_g_type ?= 118 var:te_pa_g_type ?= 119 var:te_pa_g_type ?= 128 var:te_pa_g_type ?= 129 var:te_pa_g_type ?= 140 var:te_pa_g_type ?= 143 var:te_pa_g_type ?= 175 var:te_pa_g_type ?= 187 var:te_pa_g_type ?= 188 var:te_pa_g_type ?= 192 var:te_pa_g_type ?= 196 var:te_pa_g_type ?= 198 var:te_pa_g_type ?= 250 var:te_pa_g_type ?= 256 var:te_pa_g_type ?= 263 var:te_pa_g_type ?= 281 var:te_pa_g_type ?= 296 var:te_pa_g_type ?= 301 var:te_pa_g_type ?= 310 var:te_pa_g_type ?= 313 var:te_pa_g_type ?= 316 }
 }
 
 te_pa_gen_rv_works_automotive_industry = {
@@ -9279,7 +9290,7 @@ te_pa_gen_rv_works_dye_plantation = {
 }
 
 te_pa_gen_rv_near_electrics_industry = {
-	OR = { var:te_pa_g_type ?= 13 var:te_pa_g_type ?= 32 var:te_pa_g_type ?= 34 var:te_pa_g_type ?= 64 var:te_pa_g_type ?= 77 var:te_pa_g_type ?= 105 var:te_pa_g_type ?= 113 var:te_pa_g_type ?= 126 var:te_pa_g_type ?= 142 var:te_pa_g_type ?= 216 var:te_pa_g_type ?= 221 var:te_pa_g_type ?= 232 var:te_pa_g_type ?= 240 var:te_pa_g_type ?= 241 var:te_pa_g_type ?= 251 var:te_pa_g_type ?= 265 var:te_pa_g_type ?= 280 var:te_pa_g_type ?= 314 }
+	OR = { var:te_pa_g_type ?= 13 var:te_pa_g_type ?= 32 var:te_pa_g_type ?= 34 var:te_pa_g_type ?= 64 var:te_pa_g_type ?= 77 var:te_pa_g_type ?= 105 var:te_pa_g_type ?= 113 var:te_pa_g_type ?= 126 var:te_pa_g_type ?= 142 var:te_pa_g_type ?= 216 var:te_pa_g_type ?= 221 var:te_pa_g_type ?= 232 var:te_pa_g_type ?= 240 var:te_pa_g_type ?= 241 var:te_pa_g_type ?= 251 var:te_pa_g_type ?= 265 var:te_pa_g_type ?= 272 var:te_pa_g_type ?= 280 var:te_pa_g_type ?= 314 }
 }
 
 te_pa_gen_rv_works_electrics_industry = {
@@ -9331,7 +9342,7 @@ te_pa_gen_rv_near_food_industry = {
 }
 
 te_pa_gen_rv_works_food_industry = {
-	OR = { var:te_pa_g_type ?= 3 var:te_pa_g_type ?= 20 var:te_pa_g_type ?= 37 var:te_pa_g_type ?= 73 var:te_pa_g_type ?= 81 var:te_pa_g_type ?= 84 var:te_pa_g_type ?= 95 var:te_pa_g_type ?= 103 var:te_pa_g_type ?= 133 var:te_pa_g_type ?= 173 var:te_pa_g_type ?= 193 var:te_pa_g_type ?= 195 var:te_pa_g_type ?= 215 var:te_pa_g_type ?= 233 var:te_pa_g_type ?= 246 var:te_pa_g_type ?= 266 var:te_pa_g_type ?= 315 var:te_pa_g_type ?= 324 }
+	OR = { var:te_pa_g_type ?= 3 var:te_pa_g_type ?= 6 var:te_pa_g_type ?= 20 var:te_pa_g_type ?= 37 var:te_pa_g_type ?= 73 var:te_pa_g_type ?= 81 var:te_pa_g_type ?= 84 var:te_pa_g_type ?= 103 var:te_pa_g_type ?= 133 var:te_pa_g_type ?= 173 var:te_pa_g_type ?= 193 var:te_pa_g_type ?= 195 var:te_pa_g_type ?= 215 var:te_pa_g_type ?= 233 var:te_pa_g_type ?= 246 var:te_pa_g_type ?= 266 var:te_pa_g_type ?= 315 var:te_pa_g_type ?= 324 }
 }
 
 te_pa_gen_rv_near_furniture_manufactory = {
@@ -9339,7 +9350,7 @@ te_pa_gen_rv_near_furniture_manufactory = {
 }
 
 te_pa_gen_rv_near_glassworks = {
-	OR = { var:te_pa_g_type ?= 13 var:te_pa_g_type ?= 16 var:te_pa_g_type ?= 20 var:te_pa_g_type ?= 40 var:te_pa_g_type ?= 64 var:te_pa_g_type ?= 69 var:te_pa_g_type ?= 82 var:te_pa_g_type ?= 95 var:te_pa_g_type ?= 111 var:te_pa_g_type ?= 136 var:te_pa_g_type ?= 141 var:te_pa_g_type ?= 142 var:te_pa_g_type ?= 154 var:te_pa_g_type ?= 161 var:te_pa_g_type ?= 171 var:te_pa_g_type ?= 174 var:te_pa_g_type ?= 184 var:te_pa_g_type ?= 190 var:te_pa_g_type ?= 203 var:te_pa_g_type ?= 211 var:te_pa_g_type ?= 214 var:te_pa_g_type ?= 219 var:te_pa_g_type ?= 265 var:te_pa_g_type ?= 285 var:te_pa_g_type ?= 303 var:te_pa_g_type ?= 314 }
+	OR = { var:te_pa_g_type ?= 6 var:te_pa_g_type ?= 13 var:te_pa_g_type ?= 16 var:te_pa_g_type ?= 20 var:te_pa_g_type ?= 40 var:te_pa_g_type ?= 64 var:te_pa_g_type ?= 69 var:te_pa_g_type ?= 80 var:te_pa_g_type ?= 82 var:te_pa_g_type ?= 95 var:te_pa_g_type ?= 111 var:te_pa_g_type ?= 136 var:te_pa_g_type ?= 141 var:te_pa_g_type ?= 142 var:te_pa_g_type ?= 154 var:te_pa_g_type ?= 161 var:te_pa_g_type ?= 171 var:te_pa_g_type ?= 174 var:te_pa_g_type ?= 184 var:te_pa_g_type ?= 190 var:te_pa_g_type ?= 203 var:te_pa_g_type ?= 211 var:te_pa_g_type ?= 214 var:te_pa_g_type ?= 219 var:te_pa_g_type ?= 265 var:te_pa_g_type ?= 285 var:te_pa_g_type ?= 303 var:te_pa_g_type ?= 314 }
 }
 
 te_pa_gen_rv_works_glassworks = {
@@ -9427,11 +9438,11 @@ te_pa_gen_rv_works_motor_industry = {
 }
 
 te_pa_gen_rv_near_munition_plant = {
-	OR = { var:te_pa_g_type ?= 15 var:te_pa_g_type ?= 45 var:te_pa_g_type ?= 83 var:te_pa_g_type ?= 110 var:te_pa_g_type ?= 138 var:te_pa_g_type ?= 156 var:te_pa_g_type ?= 188 var:te_pa_g_type ?= 221 var:te_pa_g_type ?= 244 var:te_pa_g_type ?= 252 var:te_pa_g_type ?= 261 var:te_pa_g_type ?= 264 var:te_pa_g_type ?= 302 var:te_pa_g_type ?= 326 }
+	OR = { var:te_pa_g_type ?= 15 var:te_pa_g_type ?= 45 var:te_pa_g_type ?= 83 var:te_pa_g_type ?= 110 var:te_pa_g_type ?= 138 var:te_pa_g_type ?= 156 var:te_pa_g_type ?= 177 var:te_pa_g_type ?= 188 var:te_pa_g_type ?= 221 var:te_pa_g_type ?= 244 var:te_pa_g_type ?= 252 var:te_pa_g_type ?= 261 var:te_pa_g_type ?= 264 var:te_pa_g_type ?= 302 var:te_pa_g_type ?= 326 }
 }
 
 te_pa_gen_rv_works_munition_plant = {
-	OR = { var:te_pa_g_type ?= 15 var:te_pa_g_type ?= 45 var:te_pa_g_type ?= 110 var:te_pa_g_type ?= 138 var:te_pa_g_type ?= 156 var:te_pa_g_type ?= 188 var:te_pa_g_type ?= 252 var:te_pa_g_type ?= 261 var:te_pa_g_type ?= 264 var:te_pa_g_type ?= 326 }
+	OR = { var:te_pa_g_type ?= 15 var:te_pa_g_type ?= 45 var:te_pa_g_type ?= 110 var:te_pa_g_type ?= 138 var:te_pa_g_type ?= 156 var:te_pa_g_type ?= 177 var:te_pa_g_type ?= 188 var:te_pa_g_type ?= 252 var:te_pa_g_type ?= 261 var:te_pa_g_type ?= 264 var:te_pa_g_type ?= 326 }
 }
 
 te_pa_gen_rv_near_nanofabrication_center = {
@@ -9503,11 +9514,11 @@ te_pa_gen_rv_works_platinum_group_metals_mine = {
 }
 
 te_pa_gen_rv_near_port = {
-	OR = { var:te_pa_g_type ?= 1 var:te_pa_g_type ?= 5 var:te_pa_g_type ?= 8 var:te_pa_g_type ?= 10 var:te_pa_g_type ?= 12 var:te_pa_g_type ?= 61 var:te_pa_g_type ?= 84 var:te_pa_g_type ?= 90 var:te_pa_g_type ?= 104 var:te_pa_g_type ?= 139 var:te_pa_g_type ?= 151 var:te_pa_g_type ?= 159 var:te_pa_g_type ?= 164 var:te_pa_g_type ?= 179 var:te_pa_g_type ?= 231 var:te_pa_g_type ?= 245 var:te_pa_g_type ?= 246 var:te_pa_g_type ?= 249 var:te_pa_g_type ?= 262 var:te_pa_g_type ?= 268 var:te_pa_g_type ?= 269 var:te_pa_g_type ?= 277 var:te_pa_g_type ?= 282 var:te_pa_g_type ?= 288 var:te_pa_g_type ?= 291 var:te_pa_g_type ?= 292 var:te_pa_g_type ?= 306 var:te_pa_g_type ?= 312 var:te_pa_g_type ?= 319 var:te_pa_g_type ?= 323 var:te_pa_g_type ?= 324 }
+	OR = { var:te_pa_g_type ?= 1 var:te_pa_g_type ?= 5 var:te_pa_g_type ?= 8 var:te_pa_g_type ?= 10 var:te_pa_g_type ?= 12 var:te_pa_g_type ?= 61 var:te_pa_g_type ?= 84 var:te_pa_g_type ?= 90 var:te_pa_g_type ?= 95 var:te_pa_g_type ?= 104 var:te_pa_g_type ?= 112 var:te_pa_g_type ?= 139 var:te_pa_g_type ?= 151 var:te_pa_g_type ?= 159 var:te_pa_g_type ?= 164 var:te_pa_g_type ?= 179 var:te_pa_g_type ?= 231 var:te_pa_g_type ?= 245 var:te_pa_g_type ?= 246 var:te_pa_g_type ?= 249 var:te_pa_g_type ?= 262 var:te_pa_g_type ?= 268 var:te_pa_g_type ?= 269 var:te_pa_g_type ?= 277 var:te_pa_g_type ?= 282 var:te_pa_g_type ?= 288 var:te_pa_g_type ?= 291 var:te_pa_g_type ?= 292 var:te_pa_g_type ?= 306 var:te_pa_g_type ?= 312 var:te_pa_g_type ?= 319 var:te_pa_g_type ?= 323 var:te_pa_g_type ?= 324 }
 }
 
 te_pa_gen_rv_works_port = {
-	OR = { var:te_pa_g_type ?= 1 var:te_pa_g_type ?= 8 var:te_pa_g_type ?= 151 var:te_pa_g_type ?= 159 var:te_pa_g_type ?= 164 var:te_pa_g_type ?= 179 var:te_pa_g_type ?= 231 var:te_pa_g_type ?= 262 var:te_pa_g_type ?= 292 var:te_pa_g_type ?= 319 var:te_pa_g_type ?= 323 var:te_pa_g_type ?= 324 }
+	OR = { var:te_pa_g_type ?= 1 var:te_pa_g_type ?= 8 var:te_pa_g_type ?= 95 var:te_pa_g_type ?= 151 var:te_pa_g_type ?= 159 var:te_pa_g_type ?= 164 var:te_pa_g_type ?= 179 var:te_pa_g_type ?= 231 var:te_pa_g_type ?= 262 var:te_pa_g_type ?= 292 var:te_pa_g_type ?= 319 var:te_pa_g_type ?= 323 var:te_pa_g_type ?= 324 }
 }
 
 te_pa_gen_rv_near_potash_mine = {
@@ -9575,11 +9586,11 @@ te_pa_gen_rv_near_rye_farm = {
 }
 
 te_pa_gen_rv_works_rye_farm = {
-	OR = { var:te_pa_g_type ?= 6 var:te_pa_g_type ?= 25 var:te_pa_g_type ?= 170 }
+	OR = { var:te_pa_g_type ?= 25 var:te_pa_g_type ?= 170 }
 }
 
 te_pa_gen_rv_near_shipyard = {
-	OR = { var:te_pa_g_type ?= 4 var:te_pa_g_type ?= 12 var:te_pa_g_type ?= 15 var:te_pa_g_type ?= 21 var:te_pa_g_type ?= 36 var:te_pa_g_type ?= 49 var:te_pa_g_type ?= 57 var:te_pa_g_type ?= 108 var:te_pa_g_type ?= 112 var:te_pa_g_type ?= 117 var:te_pa_g_type ?= 129 var:te_pa_g_type ?= 143 var:te_pa_g_type ?= 147 var:te_pa_g_type ?= 162 var:te_pa_g_type ?= 164 var:te_pa_g_type ?= 202 var:te_pa_g_type ?= 231 var:te_pa_g_type ?= 244 var:te_pa_g_type ?= 265 var:te_pa_g_type ?= 271 var:te_pa_g_type ?= 272 var:te_pa_g_type ?= 273 var:te_pa_g_type ?= 287 var:te_pa_g_type ?= 290 var:te_pa_g_type ?= 291 var:te_pa_g_type ?= 292 var:te_pa_g_type ?= 306 var:te_pa_g_type ?= 313 var:te_pa_g_type ?= 317 var:te_pa_g_type ?= 319 var:te_pa_g_type ?= 320 var:te_pa_g_type ?= 324 }
+	OR = { var:te_pa_g_type ?= 4 var:te_pa_g_type ?= 12 var:te_pa_g_type ?= 15 var:te_pa_g_type ?= 21 var:te_pa_g_type ?= 36 var:te_pa_g_type ?= 49 var:te_pa_g_type ?= 57 var:te_pa_g_type ?= 108 var:te_pa_g_type ?= 112 var:te_pa_g_type ?= 117 var:te_pa_g_type ?= 129 var:te_pa_g_type ?= 143 var:te_pa_g_type ?= 147 var:te_pa_g_type ?= 162 var:te_pa_g_type ?= 164 var:te_pa_g_type ?= 202 var:te_pa_g_type ?= 231 var:te_pa_g_type ?= 244 var:te_pa_g_type ?= 265 var:te_pa_g_type ?= 271 var:te_pa_g_type ?= 273 var:te_pa_g_type ?= 287 var:te_pa_g_type ?= 290 var:te_pa_g_type ?= 291 var:te_pa_g_type ?= 292 var:te_pa_g_type ?= 306 var:te_pa_g_type ?= 313 var:te_pa_g_type ?= 317 var:te_pa_g_type ?= 319 var:te_pa_g_type ?= 320 var:te_pa_g_type ?= 324 }
 }
 
 te_pa_gen_rv_works_shipyard = {
@@ -9747,7 +9758,7 @@ te_pa_gen_rv_works_tobacco_plantation = {
 }
 
 te_pa_gen_rv_near_tooling_workshop = {
-	OR = { var:te_pa_g_type ?= 1 var:te_pa_g_type ?= 4 var:te_pa_g_type ?= 11 var:te_pa_g_type ?= 16 var:te_pa_g_type ?= 33 var:te_pa_g_type ?= 38 var:te_pa_g_type ?= 42 var:te_pa_g_type ?= 57 var:te_pa_g_type ?= 85 var:te_pa_g_type ?= 106 var:te_pa_g_type ?= 111 var:te_pa_g_type ?= 113 var:te_pa_g_type ?= 116 var:te_pa_g_type ?= 117 var:te_pa_g_type ?= 129 var:te_pa_g_type ?= 134 var:te_pa_g_type ?= 140 var:te_pa_g_type ?= 159 var:te_pa_g_type ?= 163 var:te_pa_g_type ?= 175 var:te_pa_g_type ?= 181 var:te_pa_g_type ?= 192 var:te_pa_g_type ?= 194 var:te_pa_g_type ?= 196 var:te_pa_g_type ?= 251 var:te_pa_g_type ?= 293 var:te_pa_g_type ?= 313 var:te_pa_g_type ?= 323 }
+	OR = { var:te_pa_g_type ?= 1 var:te_pa_g_type ?= 4 var:te_pa_g_type ?= 11 var:te_pa_g_type ?= 16 var:te_pa_g_type ?= 33 var:te_pa_g_type ?= 38 var:te_pa_g_type ?= 42 var:te_pa_g_type ?= 57 var:te_pa_g_type ?= 85 var:te_pa_g_type ?= 106 var:te_pa_g_type ?= 111 var:te_pa_g_type ?= 113 var:te_pa_g_type ?= 116 var:te_pa_g_type ?= 117 var:te_pa_g_type ?= 129 var:te_pa_g_type ?= 134 var:te_pa_g_type ?= 140 var:te_pa_g_type ?= 159 var:te_pa_g_type ?= 163 var:te_pa_g_type ?= 175 var:te_pa_g_type ?= 181 var:te_pa_g_type ?= 192 var:te_pa_g_type ?= 194 var:te_pa_g_type ?= 196 var:te_pa_g_type ?= 251 var:te_pa_g_type ?= 272 var:te_pa_g_type ?= 293 var:te_pa_g_type ?= 313 var:te_pa_g_type ?= 323 }
 }
 
 te_pa_gen_rv_works_tooling_workshop = {
@@ -9797,7 +9808,7 @@ te_pa_gen_rv_shares = {
 		AND = { var:te_pa_g_type ?= 3 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_food_industry = yes te_pa_gen_rv_near_synthetics_plant_sugar = yes te_pa_gen_rv_near_synthetics_plant_drinks = yes te_pa_gen_rv_near_electronic_components_and_semiconductor_industry = yes te_pa_gen_rv_works_synthetics_plant_meat = yes te_pa_gen_rv_works_synthetics_plant_opium = yes } } }  # company_ajinomoto
 		AND = { var:te_pa_g_type ?= 4 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_shipyard = yes te_pa_gen_rv_near_motor_industry = yes te_pa_gen_rv_works_tooling_workshop = yes te_pa_gen_rv_works_aerospace_industry = yes te_pa_gen_rv_works_highway = yes } } }  # company_aker_mek
 		AND = { var:te_pa_g_type ?= 5 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_network_infrastructure = yes te_pa_gen_rv_near_software_industry = yes te_pa_gen_rv_works_port = yes } } }  # company_alibaba
-		AND = { var:te_pa_g_type ?= 6 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_wheat_farm = yes te_pa_gen_rv_near_rye_farm = yes te_pa_gen_rv_works_food_industry = yes te_pa_gen_rv_works_synthetics_plant_biomass = yes } } }  # company_allatini_mills
+		AND = { var:te_pa_g_type ?= 6 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_wheat_farm = yes te_pa_gen_rv_near_food_industry = yes te_pa_gen_rv_works_rye_farm = yes te_pa_gen_rv_works_glassworks = yes te_pa_gen_rv_works_synthetics_plant_biomass = yes } } }  # company_allatini_mills
 		AND = { var:te_pa_g_type ?= 7 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_steel_mill = yes te_pa_gen_rv_near_iron_mine = yes te_pa_gen_rv_works_coal_mine = yes te_pa_gen_rv_works_advanced_material_fabricator = yes } } }  # company_altos_hornos_de_vizcaya
 		AND = { var:te_pa_g_type ?= 8 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_network_infrastructure = yes te_pa_gen_rv_near_port = yes te_pa_gen_rv_works_software_industry = yes te_pa_gen_rv_works_robotics_industry = yes } } }  # company_amazon
 		AND = { var:te_pa_g_type ?= 9 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_oil_rig = yes te_pa_gen_rv_works_power_plant = yes te_pa_gen_rv_works_synthetics_plant_oil = yes } } }  # company_anglo_persian_oil
@@ -9871,7 +9882,7 @@ te_pa_gen_rv_shares = {
 		AND = { var:te_pa_g_type ?= 77 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_advanced_material_fabricator = yes te_pa_gen_rv_near_chemical_plant = yes te_pa_gen_rv_works_electrics_industry = yes te_pa_gen_rv_works_motor_industry = yes te_pa_gen_rv_works_automotive_industry = yes te_pa_gen_rv_works_renewable_energy_plant = yes } } }  # company_catl
 		AND = { var:te_pa_g_type ?= 78 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_rubber_plantation = yes te_pa_gen_rv_near_logging_camp = yes te_pa_gen_rv_near_iron_mine = yes te_pa_gen_rv_works_railway = yes te_pa_gen_rv_works_livestock_ranch = yes te_pa_gen_rv_works_synthetics_plant_rubber = yes } } }  # company_ccci
 		AND = { var:te_pa_g_type ?= 79 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_railway = yes te_pa_gen_rv_works_motor_industry = yes te_pa_gen_rv_works_highway = yes } } }  # company_cfr
-		AND = { var:te_pa_g_type ?= 80 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_vineyard = yes te_pa_gen_rv_works_food_industry = yes te_pa_gen_rv_works_tourism_industry = yes } } }  # company_cgv
+		AND = { var:te_pa_g_type ?= 80 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_vineyard = yes te_pa_gen_rv_works_food_industry = yes te_pa_gen_rv_works_glassworks = yes te_pa_gen_rv_works_tourism_industry = yes } } }  # company_cgv
 		AND = { var:te_pa_g_type ?= 81 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_food_industry = yes te_pa_gen_rv_near_chemical_plant = yes te_pa_gen_rv_works_synthetics_plant = yes te_pa_gen_rv_works_synthetics_plant_biomass = yes } } }  # company_chr_hansens
 		AND = { var:te_pa_g_type ?= 82 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_chemical_plant = yes te_pa_gen_rv_near_electrics_industry_appliances = yes te_pa_gen_rv_works_electronic_components_and_semiconductor_industry = yes te_pa_gen_rv_works_glassworks = yes } } }  # company_cochlear
 		AND = { var:te_pa_g_type ?= 83 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_arms_industry = yes te_pa_gen_rv_works_munition_plant = yes te_pa_gen_rv_works_aerospace_industry = yes } } }  # company_colt_firearms
@@ -9886,7 +9897,7 @@ te_pa_gen_rv_shares = {
 		AND = { var:te_pa_g_type ?= 92 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_art_academy = yes te_pa_gen_rv_near_tourism_industry = yes te_pa_gen_rv_works_software_industry = yes te_pa_gen_rv_works_network_infrastructure = yes } } }  # company_disney
 		AND = { var:te_pa_g_type ?= 93 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_textile_mill = yes te_pa_gen_rv_near_coal_mine = yes te_pa_gen_rv_works_dye_plantation = yes te_pa_gen_rv_works_cotton_plantation = yes te_pa_gen_rv_works_synthetics_plant_silk = yes } } }  # company_dmc
 		AND = { var:te_pa_g_type ?= 94 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_paper_mill = yes te_pa_gen_rv_works_logging_camp = yes } } }  # company_dobrush_paper
-		AND = { var:te_pa_g_type ?= 95 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_vineyard = yes te_pa_gen_rv_near_food_industry = yes te_pa_gen_rv_works_glassworks = yes te_pa_gen_rv_works_tourism_industry = yes } } }  # company_douro_wine_company
+		AND = { var:te_pa_g_type ?= 95 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_vineyard = yes te_pa_gen_rv_near_port = yes te_pa_gen_rv_works_food_industry = yes te_pa_gen_rv_works_glassworks = yes te_pa_gen_rv_works_tourism_industry = yes } } }  # company_douro_wine_company
 		AND = { var:te_pa_g_type ?= 96 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_chemical_plant = yes te_pa_gen_rv_near_synthetics_plant_rubber = yes te_pa_gen_rv_near_explosives_factory = yes } } }  # company_dupont
 		AND = { var:te_pa_g_type ?= 97 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_coal_mine = yes te_pa_gen_rv_near_steel_mill = yes te_pa_gen_rv_near_iron_mine = yes te_pa_gen_rv_works_logging_camp = yes te_pa_gen_rv_works_advanced_material_fabricator = yes } } }  # company_duro_y_compania
 		AND = { var:te_pa_g_type ?= 98 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_tea_plantation = yes te_pa_gen_rv_near_tobacco_plantation = yes te_pa_gen_rv_near_opium_plantation = yes te_pa_gen_rv_works_silk_plantation = yes te_pa_gen_rv_works_sugar_plantation = yes } } }  # company_east_india_company
@@ -9903,7 +9914,7 @@ te_pa_gen_rv_shares = {
 		AND = { var:te_pa_g_type ?= 109 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_lead_mine = yes te_pa_gen_rv_near_copper_mine = yes te_pa_gen_rv_works_iron_mine = yes te_pa_gen_rv_works_sulfur_mine = yes te_pa_gen_rv_works_advanced_material_fabricator = yes } } }  # company_estanifera_llallagua
 		AND = { var:te_pa_g_type ?= 110 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_arms_industry = yes te_pa_gen_rv_near_artillery_foundry = yes te_pa_gen_rv_near_munition_plant = yes te_pa_gen_rv_works_explosives_factory = yes te_pa_gen_rv_works_aerospace_industry = yes } } }  # company_famae
 		AND = { var:te_pa_g_type ?= 111 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_robotics_industry = yes te_pa_gen_rv_near_tooling_workshop = yes te_pa_gen_rv_works_software_industry = yes te_pa_gen_rv_works_construction_sector = yes te_pa_gen_rv_works_glassworks = yes } } }  # company_fanuc
-		AND = { var:te_pa_g_type ?= 112 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_shipyard = yes te_pa_gen_rv_near_automotive_industry = yes te_pa_gen_rv_works_steel_mill = yes te_pa_gen_rv_works_aerospace_industry = yes } } }  # company_fcm
+		AND = { var:te_pa_g_type ?= 112 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_shipyard = yes te_pa_gen_rv_near_automotive_industry = yes te_pa_gen_rv_works_steel_mill = yes te_pa_gen_rv_works_port = yes te_pa_gen_rv_works_aerospace_industry = yes } } }  # company_fcm
 		AND = { var:te_pa_g_type ?= 113 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_power_plant = yes te_pa_gen_rv_near_electrics_industry = yes te_pa_gen_rv_near_electrics_industry_radio = yes te_pa_gen_rv_works_tooling_workshop = yes te_pa_gen_rv_works_motor_industry = yes } } }  # company_ferranti_ltd
 		AND = { var:te_pa_g_type ?= 114 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_automotive_industry = yes te_pa_gen_rv_near_motor_industry = yes te_pa_gen_rv_works_art_academy = yes } } }  # company_ferrari
 		AND = { var:te_pa_g_type ?= 115 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_motor_industry = yes te_pa_gen_rv_near_automotive_industry = yes te_pa_gen_rv_works_steel_mill = yes te_pa_gen_rv_works_highway = yes te_pa_gen_rv_works_aerospace_industry = yes } } }  # company_fiat
@@ -9968,7 +9979,7 @@ te_pa_gen_rv_shares = {
 		AND = { var:te_pa_g_type ?= 174 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_glassworks = yes te_pa_gen_rv_works_lead_mine = yes te_pa_gen_rv_works_advanced_material_fabricator = yes } } }  # company_konigliche_porzellan_manufaktur_meissen
 		AND = { var:te_pa_g_type ?= 175 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_motor_industry = yes te_pa_gen_rv_near_tooling_workshop = yes te_pa_gen_rv_works_automotive_industry = yes te_pa_gen_rv_works_highway = yes te_pa_gen_rv_works_aerospace_industry = yes te_pa_gen_rv_works_advanced_material_fabricator = yes } } }  # company_kouppas
 		AND = { var:te_pa_g_type ?= 176 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_textile_mill = yes te_pa_gen_rv_near_livestock_ranch = yes te_pa_gen_rv_works_cotton_plantation = yes te_pa_gen_rv_works_power_plant = yes } } }  # company_kreenholmi_manufaktuur
-		AND = { var:te_pa_g_type ?= 177 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_arms_industry = yes te_pa_gen_rv_near_artillery_foundry = yes te_pa_gen_rv_near_steel_mill = yes te_pa_gen_rv_works_iron_mine = yes te_pa_gen_rv_works_aerospace_industry = yes } } }  # company_krupp
+		AND = { var:te_pa_g_type ?= 177 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_munition_plant = yes te_pa_gen_rv_near_artillery_foundry = yes te_pa_gen_rv_near_steel_mill = yes te_pa_gen_rv_works_iron_mine = yes te_pa_gen_rv_works_aerospace_industry = yes } } }  # company_krupp
 		AND = { var:te_pa_g_type ?= 178 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_steel_mill = yes te_pa_gen_rv_near_arms_industry = yes te_pa_gen_rv_near_artillery_foundry = yes te_pa_gen_rv_works_iron_mine = yes te_pa_gen_rv_works_aerospace_industry = yes } } }  # company_la_rosada
 		AND = { var:te_pa_g_type ?= 179 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_gold_mine = yes te_pa_gen_rv_near_port = yes te_pa_gen_rv_works_rice_farm = yes te_pa_gen_rv_works_iron_mine = yes te_pa_gen_rv_works_advanced_material_fabricator = yes te_pa_gen_rv_works_tourism_industry = yes } } }  # company_lanfang_kongsi
 		AND = { var:te_pa_g_type ?= 180 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_cotton_plantation = yes te_pa_gen_rv_near_logging_camp = yes te_pa_gen_rv_near_wheat_farm = yes te_pa_gen_rv_works_railway = yes te_pa_gen_rv_works_synthetics_plant_silk = yes } } }  # company_lee_wilson
@@ -10063,7 +10074,7 @@ te_pa_gen_rv_shares = {
 		AND = { var:te_pa_g_type ?= 269 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_oil_rig = yes te_pa_gen_rv_works_chemical_plant = yes te_pa_gen_rv_works_port = yes } } }  # company_saudi_aramco
 		AND = { var:te_pa_g_type ?= 270 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_textile_mill = yes te_pa_gen_rv_works_cotton_plantation = yes te_pa_gen_rv_works_synthetics_plant_silk = yes } } }  # company_savva_morozov
 		AND = { var:te_pa_g_type ?= 271 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_motor_industry = yes te_pa_gen_rv_near_shipyard = yes te_pa_gen_rv_works_railway = yes te_pa_gen_rv_works_steel_mill = yes te_pa_gen_rv_works_aerospace_industry = yes } } }  # company_schichau
-		AND = { var:te_pa_g_type ?= 272 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_steel_mill = yes te_pa_gen_rv_near_artillery_foundry = yes te_pa_gen_rv_near_motor_industry = yes te_pa_gen_rv_works_automotive_industry = yes te_pa_gen_rv_works_shipyard = yes te_pa_gen_rv_works_aerospace_industry = yes te_pa_gen_rv_works_highway = yes } } }  # company_schneider_creusot
+		AND = { var:te_pa_g_type ?= 272 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_steel_mill = yes te_pa_gen_rv_near_artillery_foundry = yes te_pa_gen_rv_near_motor_industry = yes te_pa_gen_rv_works_electrics_industry = yes te_pa_gen_rv_works_tooling_workshop = yes te_pa_gen_rv_works_aerospace_industry = yes te_pa_gen_rv_works_highway = yes } } }  # company_schneider_creusot
 		AND = { var:te_pa_g_type ?= 273 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_shipyard = yes te_pa_gen_rv_near_steel_mill = yes te_pa_gen_rv_works_motor_industry = yes te_pa_gen_rv_works_artillery_foundry = yes te_pa_gen_rv_works_aerospace_industry = yes } } }  # company_secn
 		AND = { var:te_pa_g_type ?= 274 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_oil_rig = yes te_pa_gen_rv_near_chemical_plant = yes te_pa_gen_rv_near_synthetics_plant_rubber = yes } } }  # company_shell
 		AND = { var:te_pa_g_type ?= 275 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_cotton_plantation = yes te_pa_gen_rv_works_textile_mill = yes te_pa_gen_rv_works_synthetics_plant_silk = yes } } }  # company_sherkat_shemali

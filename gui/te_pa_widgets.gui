@@ -4303,6 +4303,12 @@ types te_pa_widget_types
 				tooltip = "te_pa_det_levy_tt"
 				text = "te_pa_det_levy"
 			}
+			### Issue #2202: a charter grandfathered under a law that forbids monopolies, and its years left.
+			te_pa_card_line = {
+				visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_ch_left'), '(CFixedPoint)0' )]"
+				tooltip = "te_pa_det_charter_left_tt"
+				text = "te_pa_det_charter_left"
+			}
 		}
 		blockoverride "card_actions" {
 			flowcontainer = {

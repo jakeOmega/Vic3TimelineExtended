@@ -5155,28 +5155,9 @@
            "=",
            "yes"
           ],
-          "OR": [
+          "ideology_legitimist_valid_trigger": [
            "=",
-           {
-            "is_interest_group_type": [
-             [
-              "=",
-              "ig_devout"
-             ],
-             [
-              "=",
-              "ig_rural_folk"
-             ],
-             [
-              "=",
-              "ig_petty_bourgeoisie"
-             ],
-             [
-              "=",
-              "ig_landowners"
-             ]
-            ]
-           }
+           "yes"
           ]
          }
         ]

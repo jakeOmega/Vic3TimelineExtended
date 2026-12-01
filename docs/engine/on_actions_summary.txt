@@ -1,4 +1,4 @@
-# Auto-generated from on_actions.log (engine docs 1.15.2). Do not hand-edit. Run POST /reload after the engine regenerates the source.
+# Auto-generated from on_actions.log (engine docs 1.15.3). Do not hand-edit. Run POST /reload after the engine regenerates the source.
 
 austrian_monarchy_yearly_events|country|from_code=no
 bp1_misc_yearly_events|country|from_code=no
@@ -277,6 +277,7 @@ rlit_monthly_events|country|from_code=no
 russia_yearly_events|country|from_code=no
 russian_monarchy_yearly_events|country|from_code=no
 ryukyu_rivalry_coin_toss||from_code=no
+separatist_arms_caches_remove_on_state_lost||from_code=no
 silkworm_half_yearly_events|country|from_code=no
 slavery_abolition_yearly_events|country|from_code=no
 spain_single_fire_yearly_events|country|from_code=no

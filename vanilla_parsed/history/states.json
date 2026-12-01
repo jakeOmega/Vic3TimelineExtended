@@ -11310,7 +11310,8 @@
       "xD0A0D0",
       "x4064E2",
       "xE5B909",
-      "xC58F87"
+      "xC58F87",
+      "xD67B75"
      ]
     },
     {
@@ -11318,8 +11319,7 @@
      "provinces": [
       "xD53092",
       "xC7963D",
-      "x45A37A",
-      "xD67B75"
+      "x45A37A"
      ]
     },
     {
@@ -25703,7 +25703,8 @@
    ],
    "homelands": [
     "kashmiri",
-    "tibetan"
+    "tibetan",
+    "kho"
    ],
    "claims": [
     "BIC",
@@ -34647,7 +34648,8 @@
     }
    ],
    "homelands": [
-    "pashtun"
+    "pashtun",
+    "kho"
    ],
    "claims": [
     "BIC"

@@ -696,6 +696,9 @@ te_pa_actions_teardown = {
 	# The suits' pressure: its authority cost goes, the levels, floors and tallies stay with the cases, and the month
 	# puts the cost back once the rule is on again (te_pa_press_month). One copy: the refresh applies one an effect.
 	remove_modifier_if_exists_effect = { MODIFIER = te_pa_suit_pressure }
+	# Issue #2202: grandfathering's legitimacy cost (te_pa_trust_effects.txt); its end month stays, moved on by
+	# te_pa_actions_resume, and te_pa_ch_monthly's refresh applies it again once the rule is back.
+	remove_modifier_if_exists_effect = { MODIFIER = te_pa_ch_grandfathered }
 	te_pa_drop = { VAR = te_pa_suit_view }
 	if = {
 		limit = { has_variable = te_pa_move_firm }
@@ -718,6 +721,8 @@ te_pa_actions_teardown = {
 # first pulse back, and the months off are neither paid nor tallied.
 te_pa_actions_resume = {
 	te_pa_month_shift = { VAR = te_pa_move_last }
+	# Issue #2202: grandfathering's legitimacy cost, and a grandfathered charter's ten years (te_pa_trust_effects.txt).
+	te_pa_month_shift = { VAR = te_pa_ch_legit_until }
 	every_company = {
 		limit = { has_variable = te_pa_init }
 		te_pa_month_shift = { VAR = te_pa_case_end }
@@ -728,6 +733,8 @@ te_pa_actions_resume = {
 		te_pa_month_shift = { VAR = te_pa_charter_again }
 		te_pa_month_shift = { VAR = te_pa_suit_again }
 		te_pa_month_shift = { VAR = te_pa_law_again }
+		te_pa_month_shift = { VAR = te_pa_ch_until }
+		te_pa_month_shift = { VAR = te_pa_ch_fv_month }
 	}
 }
 

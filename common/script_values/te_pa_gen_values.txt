@@ -1529,7 +1529,7 @@ te_pa_gen_seat_levels_company_alibaba = {
 te_pa_gen_seat_levels_company_allatini_mills = {
 	value = 0
 	if = { limit = { has_building = building_wheat_farm } add = b:building_wheat_farm.level }
-	if = { limit = { has_building = building_rye_farm } add = b:building_rye_farm.level }
+	if = { limit = { has_building = building_food_industry } add = b:building_food_industry.level }
 	if = { limit = { has_building = building_allatini_thessaloniki_flour_mill } add = b:building_allatini_thessaloniki_flour_mill.level }
 }
 
@@ -2163,7 +2163,7 @@ te_pa_gen_seat_levels_company_dobrush_paper = {
 te_pa_gen_seat_levels_company_douro_wine_company = {
 	value = 0
 	if = { limit = { has_building = building_vineyard } add = b:building_vineyard.level }
-	if = { limit = { has_building = building_food_industry } add = b:building_food_industry.level }
+	if = { limit = { has_building = building_port } add = b:building_port.level }
 	if = { limit = { has_building = building_douro_wine_lodge } add = b:building_douro_wine_lodge.level }
 }
 
@@ -2729,7 +2729,7 @@ te_pa_gen_seat_levels_company_kreenholmi_manufaktuur = {
 
 te_pa_gen_seat_levels_company_krupp = {
 	value = 0
-	if = { limit = { has_building = building_arms_industry } add = b:building_arms_industry.level }
+	if = { limit = { has_building = building_munition_plant } add = b:building_munition_plant.level }
 	if = { limit = { has_building = building_artillery_foundry } add = b:building_artillery_foundry.level }
 	if = { limit = { has_building = building_steel_mill } add = b:building_steel_mill.level }
 	if = { limit = { has_building = building_krupp_essen_works } add = b:building_krupp_essen_works.level }
@@ -3845,7 +3845,7 @@ te_pa_gen_own_levels = {
 			limit = { is_company_type = company_type:company_allatini_mills }
 			scope:te_pa_hq = {
 				add = "num_building_assets_of_type(building_wheat_farm)"
-				add = "num_building_assets_of_type(building_rye_farm)"
+				add = "num_building_assets_of_type(building_food_industry)"
 				add = "num_building_assets_of_type(building_allatini_thessaloniki_flour_mill)"
 			}
 		}
@@ -4568,7 +4568,7 @@ te_pa_gen_own_levels = {
 			limit = { is_company_type = company_type:company_douro_wine_company }
 			scope:te_pa_hq = {
 				add = "num_building_assets_of_type(building_vineyard)"
-				add = "num_building_assets_of_type(building_food_industry)"
+				add = "num_building_assets_of_type(building_port)"
 				add = "num_building_assets_of_type(building_douro_wine_lodge)"
 			}
 		}
@@ -5216,7 +5216,7 @@ te_pa_gen_own_levels = {
 		else_if = {
 			limit = { is_company_type = company_type:company_krupp }
 			scope:te_pa_hq = {
-				add = "num_building_assets_of_type(building_arms_industry)"
+				add = "num_building_assets_of_type(building_munition_plant)"
 				add = "num_building_assets_of_type(building_artillery_foundry)"
 				add = "num_building_assets_of_type(building_steel_mill)"
 				add = "num_building_assets_of_type(building_krupp_essen_works)"
@@ -6474,7 +6474,7 @@ te_pa_gen_mkt_levels = {
 			every_country = {
 				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_wheat_farm)"
-				add = "country_has_building_type_levels(bt:building_rye_farm)"
+				add = "country_has_building_type_levels(bt:building_food_industry)"
 				add = "country_has_building_type_levels(bt:building_allatini_thessaloniki_flour_mill)"
 			}
 		}
@@ -7286,7 +7286,7 @@ te_pa_gen_mkt_levels = {
 			every_country = {
 				limit = { exists = market market = scope:te_pa_home.market }
 				add = "country_has_building_type_levels(bt:building_vineyard)"
-				add = "country_has_building_type_levels(bt:building_food_industry)"
+				add = "country_has_building_type_levels(bt:building_port)"
 				add = "country_has_building_type_levels(bt:building_douro_wine_lodge)"
 			}
 		}
@@ -8016,7 +8016,7 @@ te_pa_gen_mkt_levels = {
 			limit = { is_company_type = company_type:company_krupp }
 			every_country = {
 				limit = { exists = market market = scope:te_pa_home.market }
-				add = "country_has_building_type_levels(bt:building_arms_industry)"
+				add = "country_has_building_type_levels(bt:building_munition_plant)"
 				add = "country_has_building_type_levels(bt:building_artillery_foundry)"
 				add = "country_has_building_type_levels(bt:building_steel_mill)"
 				add = "country_has_building_type_levels(bt:building_krupp_essen_works)"
@@ -10461,7 +10461,7 @@ te_pa_gen_cn_owned_levels = {
 			limit = {
 				OR = {
 					is_building_type = building_wheat_farm
-					is_building_type = building_rye_farm
+					is_building_type = building_food_industry
 				}
 			}
 			add = "levels_owned_by_country(scope:te_pa_home)"
@@ -11417,7 +11417,7 @@ te_pa_gen_cn_owned_levels = {
 			limit = {
 				OR = {
 					is_building_type = building_vineyard
-					is_building_type = building_food_industry
+					is_building_type = building_port
 				}
 			}
 			add = "levels_owned_by_country(scope:te_pa_home)"
@@ -12297,7 +12297,7 @@ te_pa_gen_cn_owned_levels = {
 		every_scope_building = {
 			limit = {
 				OR = {
-					is_building_type = building_arms_industry
+					is_building_type = building_munition_plant
 					is_building_type = building_artillery_foundry
 					is_building_type = building_steel_mill
 				}
@@ -14576,7 +14576,7 @@ te_pa_gen_cartel_tp_country = {
 	else_if = { limit = { is_company_type = company_type:company_ajinomoto } owner = { add = modifier:building_food_industry_throughput_add } }
 	else_if = { limit = { is_company_type = company_type:company_aker_mek } owner = { add = modifier:building_shipyard_throughput_add } }
 	else_if = { limit = { is_company_type = company_type:company_alibaba } owner = { add = modifier:building_network_infrastructure_throughput_add } }
-	else_if = { limit = { is_company_type = company_type:company_allatini_mills } owner = { add = modifier:building_wheat_farm_throughput_add } }
+	else_if = { limit = { is_company_type = company_type:company_allatini_mills } owner = { add = modifier:building_food_industry_throughput_add } }
 	else_if = { limit = { is_company_type = company_type:company_altos_hornos_de_vizcaya } owner = { add = modifier:building_steel_mill_throughput_add } }
 	else_if = { limit = { is_company_type = company_type:company_amazon } owner = { add = modifier:building_network_infrastructure_throughput_add } }
 	else_if = { limit = { is_company_type = company_type:company_anglo_persian_oil } owner = { add = modifier:building_oil_rig_throughput_add } }
@@ -14747,7 +14747,7 @@ te_pa_gen_cartel_tp_country = {
 	else_if = { limit = { is_company_type = company_type:company_konigliche_porzellan_manufaktur_meissen } owner = { add = modifier:building_glassworks_throughput_add } }
 	else_if = { limit = { is_company_type = company_type:company_kouppas } owner = { add = modifier:building_motor_industry_throughput_add } }
 	else_if = { limit = { is_company_type = company_type:company_kreenholmi_manufaktuur } owner = { add = modifier:building_textile_mill_throughput_add } }
-	else_if = { limit = { is_company_type = company_type:company_krupp } owner = { add = modifier:building_arms_industry_throughput_add } }
+	else_if = { limit = { is_company_type = company_type:company_krupp } owner = { add = modifier:building_munition_plant_throughput_add } }
 	else_if = { limit = { is_company_type = company_type:company_la_rosada } owner = { add = modifier:building_arms_industry_throughput_add } }
 	else_if = { limit = { is_company_type = company_type:company_lanfang_kongsi } owner = { add = modifier:building_gold_mine_throughput_add } }
 	else_if = { limit = { is_company_type = company_type:company_lee_wilson } owner = { add = modifier:building_cotton_plantation_throughput_add } }
@@ -14945,9 +14945,9 @@ te_pa_gen_cartel_tp_seat = {
 		limit = {
 			is_company_type = company_type:company_allatini_mills
 			has_variable = te_pa_seat
-			var:te_pa_seat = { has_building = building_wheat_farm }
+			var:te_pa_seat = { has_building = building_food_industry }
 		}
-		var:te_pa_seat = { b:building_wheat_farm = { add = modifier:building_wheat_farm_throughput_add } }
+		var:te_pa_seat = { b:building_food_industry = { add = modifier:building_food_industry_throughput_add } }
 	}
 	else_if = {
 		limit = {
@@ -16313,9 +16313,9 @@ te_pa_gen_cartel_tp_seat = {
 		limit = {
 			is_company_type = company_type:company_krupp
 			has_variable = te_pa_seat
-			var:te_pa_seat = { has_building = building_arms_industry }
+			var:te_pa_seat = { has_building = building_munition_plant }
 		}
-		var:te_pa_seat = { b:building_arms_industry = { add = modifier:building_arms_industry_throughput_add } }
+		var:te_pa_seat = { b:building_munition_plant = { add = modifier:building_munition_plant_throughput_add } }
 	}
 	else_if = {
 		limit = {
@@ -17519,7 +17519,7 @@ te_pa_gen_cartel_seat_has = {
 	else_if = { limit = { is_company_type = company_type:company_ajinomoto var:te_pa_seat ?= { has_building = building_food_industry } } value = 1 }
 	else_if = { limit = { is_company_type = company_type:company_aker_mek var:te_pa_seat ?= { has_building = building_shipyard } } value = 1 }
 	else_if = { limit = { is_company_type = company_type:company_alibaba var:te_pa_seat ?= { has_building = building_network_infrastructure } } value = 1 }
-	else_if = { limit = { is_company_type = company_type:company_allatini_mills var:te_pa_seat ?= { has_building = building_wheat_farm } } value = 1 }
+	else_if = { limit = { is_company_type = company_type:company_allatini_mills var:te_pa_seat ?= { has_building = building_food_industry } } value = 1 }
 	else_if = { limit = { is_company_type = company_type:company_altos_hornos_de_vizcaya var:te_pa_seat ?= { has_building = building_steel_mill } } value = 1 }
 	else_if = { limit = { is_company_type = company_type:company_amazon var:te_pa_seat ?= { has_building = building_network_infrastructure } } value = 1 }
 	else_if = { limit = { is_company_type = company_type:company_anglo_persian_oil var:te_pa_seat ?= { has_building = building_oil_rig } } value = 1 }
@@ -17690,7 +17690,7 @@ te_pa_gen_cartel_seat_has = {
 	else_if = { limit = { is_company_type = company_type:company_konigliche_porzellan_manufaktur_meissen var:te_pa_seat ?= { has_building = building_glassworks } } value = 1 }
 	else_if = { limit = { is_company_type = company_type:company_kouppas var:te_pa_seat ?= { has_building = building_motor_industry } } value = 1 }
 	else_if = { limit = { is_company_type = company_type:company_kreenholmi_manufaktuur var:te_pa_seat ?= { has_building = building_textile_mill } } value = 1 }
-	else_if = { limit = { is_company_type = company_type:company_krupp var:te_pa_seat ?= { has_building = building_arms_industry } } value = 1 }
+	else_if = { limit = { is_company_type = company_type:company_krupp var:te_pa_seat ?= { has_building = building_munition_plant } } value = 1 }
 	else_if = { limit = { is_company_type = company_type:company_la_rosada var:te_pa_seat ?= { has_building = building_arms_industry } } value = 1 }
 	else_if = { limit = { is_company_type = company_type:company_lanfang_kongsi var:te_pa_seat ?= { has_building = building_gold_mine } } value = 1 }
 	else_if = { limit = { is_company_type = company_type:company_lee_wilson var:te_pa_seat ?= { has_building = building_cotton_plantation } } value = 1 }
@@ -17949,9 +17949,9 @@ te_pa_gen_town_tp_read = {
 	else_if = {
 		limit = {
 			global_var:te_pa_sc_tr_type ?= 6
-			has_building = building_wheat_farm
+			has_building = building_food_industry
 		}
-		b:building_wheat_farm = { add = modifier:building_wheat_farm_throughput_add }
+		b:building_food_industry = { add = modifier:building_food_industry_throughput_add }
 	}
 	else_if = {
 		limit = {
@@ -19146,9 +19146,9 @@ te_pa_gen_town_tp_read = {
 	else_if = {
 		limit = {
 			global_var:te_pa_sc_tr_type ?= 177
-			has_building = building_arms_industry
+			has_building = building_munition_plant
 		}
-		b:building_arms_industry = { add = modifier:building_arms_industry_throughput_add }
+		b:building_munition_plant = { add = modifier:building_munition_plant_throughput_add }
 	}
 	else_if = {
 		limit = {
@@ -22491,6 +22491,24 @@ te_pa_gen_ig_petition_stance = {
 		else_if = { limit = { law_stance = { law = law_type:law_mercantilism value < disapprove } } value = -2 }
 		else_if = { limit = { law_stance = { law = law_type:law_mercantilism value < neutral } } value = -1 }
 	}
+}
+
+# Issue #2202. Scope: a country. The law table's number of the first law in force that forbids monopolies
+# (MONOPOLY_FORBIDDING's order), 0 when none: a charter's lines name it (te_pa_l_law, te_pa_ledger_law).
+te_pa_gen_forbidding_law_index = {
+	value = 0
+	if = { limit = { has_law = law_type:law_trust_busting } value = 26 }
+	else_if = { limit = { has_law = law_type:law_laissez_faire } value = 6 }
+}
+
+# Issue #2202. Scope: a country. Which laws that forbid monopolies are in force, a bit a law in
+# MONOPOLY_FORBIDDING's order (1, 2, 4, ...), 0 when none. te_pa_ch_keep_all stamps it on the country
+# (te_pa_ch_laws); the charter_grandfathered self-check reads no firm of a country where it has changed
+# since (a law joining or replacing the other strips the monopolies again: te_pa_ch_sc_clean).
+te_pa_gen_forbidding_law_set = {
+	value = 0
+	if = { limit = { has_law = law_type:law_trust_busting } add = 1 }
+	if = { limit = { has_law = law_type:law_laissez_faire } add = 2 }
 }
 
 # Scope: a country. The number of the technology it is researching (every researchable technology by key, from 1),
