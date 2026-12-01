@@ -49,20 +49,21 @@ je_world_war = {
 		NOT = { ww_resting_after_early_war = yes }
 		ww_era_reached = yes
 		country_rank >= rank_value:great_power
-		OR = {
-			# Leadup: opposing ideology great powers exist anywhere
-			any_country = {
-				country_rank >= rank_value:great_power
-				NOT = { this = ROOT }
-				ROOT = { country_has_opposed_ideology = { TARGET = prev } }
+		# Leadup: opposing ideology great powers exist anywhere, unless we are an
+		# active participant in a world war or in its post-war phase (not yet fully
+		# resolved), which open the entry by themselves. Written as a trigger_if so
+		# the activation list shows the one line that names our camp
+		# (ww_opposed_great_power_exists_tt): an inactive entry's page shows this
+		# list, never the status.
+		trigger_if = {
+			limit = {
+				NOT = { has_variable = ww_active_phase }
+				OR = {
+					NOT = { has_variable = ww_peace_concluded }
+					has_variable = ww_fully_resolved
+				}
 			}
-			# Active participant in world war
-			has_variable = ww_active_phase
-			# Post-war phase (not yet fully resolved)
-			AND = {
-				has_variable = ww_peace_concluded
-				NOT = { has_variable = ww_fully_resolved }
-			}
+			ww_opposed_great_power_exists_tt = yes
 		}
 	}
 
@@ -128,7 +129,8 @@ je_world_war = {
 		}
 		# The ideological tension the leadup statuses and the buttons'
 		# thresholds read (ww_ideological_tension, world_war_values.txt),
-		# shown until the world war is over (GUI audit JE-3).
+		# shown until the world war is over (GUI audit JE-3). Its hover
+		# (je_world_war_tension_tt) gives each term from the term values.
 		first_valid = {
 			triggered_desc = {
 				desc = je_world_war_tension_line
@@ -136,7 +138,10 @@ je_world_war = {
 			}
 		}
 		# Our ideological camp (the country_is_* buckets in
-		# world_war_triggers.txt), which decides whom we count as our opposite.
+		# world_war_triggers.txt), which decides whom we count as our opposite,
+		# and whom it opposes (country_has_opposed_ideology: under the early unlock
+		# democratic and authoritarian too, while neither side has Combined Arms).
+		# The camp's hover (je_world_war_camps_tt) gives each camp's laws.
 		first_valid = {
 			triggered_desc = {
 				desc = je_world_war_ideology_fascist
@@ -147,8 +152,24 @@ je_world_war = {
 				trigger = { country_is_communist = yes }
 			}
 			triggered_desc = {
+				desc = je_world_war_ideology_democratic_early
+				trigger = {
+					country_is_democratic = yes
+					te_world_war_early = yes
+					NOT = { has_technology_researched = combined_arms }
+				}
+			}
+			triggered_desc = {
 				desc = je_world_war_ideology_democratic
 				trigger = { country_is_democratic = yes }
+			}
+			triggered_desc = {
+				desc = je_world_war_ideology_authoritarian_early
+				trigger = {
+					country_is_authoritarian = yes
+					te_world_war_early = yes
+					NOT = { has_technology_researched = combined_arms }
+				}
 			}
 			triggered_desc = {
 				desc = je_world_war_ideology_authoritarian
@@ -157,6 +178,108 @@ je_world_war = {
 			triggered_desc = {
 				desc = je_world_war_ideology_nonaligned
 				trigger = { always = yes }
+			}
+		}
+		# What The Brink of War (world_war_events.5) still needs, before any world
+		# war of ours: each of its conditions met or not, through the scripted
+		# triggers its own trigger is made of (world_war_conditions_met), then that
+		# it comes by chance. Rank and technology aren't listed: the entry ends
+		# without them. test_world_war_legibility.py holds the list to the event.
+		first_valid = {
+			triggered_desc = {
+				desc = je_world_war_brink_header
+				trigger = { ww_brink_list_shown = yes }
+			}
+		}
+		first_valid = {
+			triggered_desc = {
+				desc = je_world_war_brink_tension_met
+				trigger = {
+					ww_brink_list_shown = yes
+					ww_brink_tension_reached = yes
+				}
+			}
+			triggered_desc = {
+				desc = je_world_war_brink_tension_unmet
+				trigger = { ww_brink_list_shown = yes }
+			}
+		}
+		first_valid = {
+			# Named while the rival the pulse stored is still our rival and still
+			# qualifies, so the tick reads live; otherwise the unnamed line.
+			triggered_desc = {
+				desc = je_world_war_brink_rival_named
+				trigger = {
+					ww_brink_list_shown = yes
+					has_variable = ww_brink_rival
+					any_rival_country = {
+						this = root.var:ww_brink_rival
+						ww_brink_rival_qualifies = yes
+					}
+				}
+			}
+			triggered_desc = {
+				desc = je_world_war_brink_rival_met
+				trigger = {
+					ww_brink_list_shown = yes
+					any_rival_country = { ww_brink_rival_qualifies = yes }
+				}
+			}
+			# An opposed great-power rival exists, but none holds the entry (it
+			# lacks the technology) or is free of a world war's peace.
+			triggered_desc = {
+				desc = je_world_war_brink_rival_not_ready
+				trigger = {
+					ww_brink_list_shown = yes
+					ww_tension_rival_term > 0
+				}
+			}
+			triggered_desc = {
+				desc = je_world_war_brink_rival_unmet
+				trigger = { ww_brink_list_shown = yes }
+			}
+		}
+		first_valid = {
+			triggered_desc = {
+				desc = je_world_war_brink_powers_met
+				trigger = {
+					ww_brink_list_shown = yes
+					ww_brink_three_great_powers = yes
+				}
+			}
+			triggered_desc = {
+				desc = je_world_war_brink_powers_unmet
+				trigger = { ww_brink_list_shown = yes }
+			}
+		}
+		first_valid = {
+			triggered_desc = {
+				desc = je_world_war_brink_clear_met
+				trigger = {
+					ww_brink_list_shown = yes
+					ww_brink_world_clear = yes
+				}
+			}
+			triggered_desc = {
+				desc = je_world_war_brink_clear_unmet
+				trigger = { ww_brink_list_shown = yes }
+			}
+		}
+		# The event's cooldown (cooldown = long_modifier_time), which only the
+		# marker the event sets shows (ww_brink_recent).
+		first_valid = {
+			triggered_desc = {
+				desc = je_world_war_brink_cooldown_unmet
+				trigger = {
+					ww_brink_list_shown = yes
+					has_variable = ww_brink_recent
+				}
+			}
+		}
+		first_valid = {
+			triggered_desc = {
+				desc = je_world_war_brink_chance
+				trigger = { ww_brink_list_shown = yes }
 			}
 		}
 	}
@@ -203,6 +326,7 @@ je_world_war = {
 			remove_variable = ww_peace_concluded
 			remove_variable = ww_peace_months
 			remove_variable = ww_fully_resolved
+			remove_variable = ww_brink_rival
 			ww_clear_outcome_latches = yes
 			# Clean up any lingering modifiers
 			if = { limit = { je:je_world_war = { has_modifier = ww_rising_tensions_modifier } } je:je_world_war = { remove_modifier = ww_rising_tensions_modifier } }
@@ -232,6 +356,7 @@ je_world_war = {
 			remove_variable = ww_peace_months
 			remove_variable = ww_fully_resolved
 			remove_variable = ww_war_began
+			remove_variable = ww_brink_rival
 			# The outcome latches (ww_fought_as_*, ww_conceded, ww_enforced_war_goal,
 			# ww_peace_terms_received) are kept on purpose: a defeated power often drops
 			# below great power before the victors' peace conference fires, and the
@@ -291,6 +416,26 @@ je_world_war = {
 					}
 				}
 				je:je_world_war = { remove_modifier = ww_rising_tensions_modifier }
+			}
+			# ---- THE BRINK OF WAR'S RIVAL, BY NAME ----
+			# The rival the entry's list of The Brink of War's conditions names
+			# (je_world_war_brink_rival_named): the largest economy among the rivals the
+			# event could pick (ww_brink_rival_qualifies). Display only: the list's tick
+			# reads the trigger live and shows the name only while it still qualifies.
+			if = {
+				limit = { has_variable = ww_brink_rival }
+				remove_variable = ww_brink_rival
+			}
+			if = {
+				limit = {
+					ww_brink_list_shown = yes
+					any_rival_country = { ww_brink_rival_qualifies = yes }
+				}
+				ordered_rival_country = {
+					limit = { ww_brink_rival_qualifies = yes }
+					order_by = gdp
+					root = { set_variable = { name = ww_brink_rival value = prev } }
+				}
 			}
 			# ---- ACTIVE WAR PHASE: Track war duration for belligerents ----
 			if = {

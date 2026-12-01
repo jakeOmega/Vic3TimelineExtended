@@ -532,10 +532,12 @@ world_war_events.5 = {
 
 	duration = 3
 
+	# The entry lists these conditions, met or not (je_world_war's status_desc reads
+	# the same scripted triggers), and the cooldown through ww_brink_recent below.
 	trigger = {
 		NOT = { has_variable = ww_active_phase }
 		world_war_conditions_met = yes
-		ww_ideological_tension >= 70
+		ww_brink_tension_reached = yes
 	}
 
 	cooldown = { days = long_modifier_time }
@@ -548,17 +550,15 @@ world_war_events.5 = {
 		# has_diplomatic_pact rivalry check can find none where any_rival_country
 		# found one (international_relations_events.5, 2026-10-17).
 		random_rival_country = {
-			limit = {
-				country_rank >= rank_value:great_power
-				has_journal_entry = je_world_war
-				NOT = { has_variable = ww_peace_concluded }
-				ROOT = { country_has_opposed_ideology = { TARGET = prev } }
-			}
+			limit = { ww_brink_rival_qualifies = yes }
 			save_scope_as = war_target
 		}
 		# Hold the outbreak for us while we decide, so no other great power opens a
 		# second world war meanwhile (world_war_conditions_met). Both options clear it.
 		set_global_variable = { name = ww_outbreak_pending days = 90 }
+		# The event's cooldown, which script can't read, for the entry's list of its
+		# conditions (je_world_war_brink_cooldown_unmet). Display only.
+		set_variable = { name = ww_brink_recent days = long_modifier_time }
 	}
 
 	# Option A: Launch the war
