@@ -14,7 +14,8 @@ About 80 s on the dev machine, including a first-time download of io_pdx_mesh. I
 (tested on 5.3): set `VIC3_BLENDER` or `blender_exe` in `paths.local.json`, or let it find `blender` on `PATH`, under
 `/mnt/*/blender*/` or in Program Files. A Windows `blender.exe` run from WSL works; the script converts paths with
 `wslpath`. Intermediate files (bakes, logs, `.blend` files to inspect, previews) go to `VIC3_SHIP_MODEL_WORK`,
-`ship_model_work_dir` in `paths.local.json`, or `.ship_model_build/` (gitignored).
+`ship_model_work_dir` in `paths.local.json`, or `.ship_model_build/` (gitignored); previews land in the work folder's
+`preview/<target>/`. A worktree has no `.venv`: use the main checkout's.
 
 The build writes the `.mesh` and `.dds` files under `gfx/models/military/navy_modular/<folder>/`; the `.asset` file
 there is hand-written. Then run `python3 scripts/generators/gen_fleet_entities.py` if the fleet block changed, and
@@ -86,9 +87,19 @@ with the stdlib alone, for the mod's meshes and vanilla's; `test_ship_models.py`
   - color mask (`texture = { ... index = 6 }`): R, G, B tint the diffuse by the country's first, second and third
     unit colors under `UNIT_COLOR`. Paint the masked area light: the shader multiplies the diffuse by the color.
   - Sides must be multiples of 4 (the `dds-dimensions` CI job).
-- **Hull UV set 2.** The hull's shader (`DYNAMIC_SHIP_SHADER`) places damage decals in the second UV set, a side
-  projection: u ≈ 0.5 − 0.1035 × (Blender y), v ≈ 0.728 − 0.1 × z on the sides and 0.31 + 0.25 × x on the deck (in the
-  game's v; Blender's is 1 − v). `destroyer_modern.build_hull` writes it.
+- **Hull UV set 2.** The hull's shader (`DYNAMIC_SHIP_SHADER`) places damage decals in the second UV set. Measure
+  the vanilla hull being replaced with `pdx_mesh_names.py --damage-uv <hull.mesh>` and copy what it finds into
+  `build_hull` (in the game's v; Blender's is 1 − v). Vanilla's hull sides are a straight side projection with one
+  scale on both axes: the destroyer's u = 0.4977 − 0.1031 × y and v = 0.7274 − 0.1031 × z (which
+  `destroyer_modern.build_hull` follows), the light cruiser's u = 0.4948 − 0.0601 × y and v = 0.6753 − 0.0601 × z,
+  with one island a whole tile over. Neither deck is a straight projection, so the destroyer's deck mapping
+  (v = 0.31 + 0.25 × x) is a guess the battle check tests.
+- **Locators turn.** A `LOCATORS` value may carry a fourth number, the yaw in degrees (0 faces the bow, 90 port,
+  180 aft). An attachment rests along its locator and its `fire_angle` counts from there: vanilla turns its aft
+  guns' locators 180° and fires them at −90, and its wing guns' 45° and 135°. `pdx_mesh_names.py` prints each
+  locator's yaw, vanilla's included. That the engine reads the exporter's quaternion as it reads vanilla's matrix is
+  unverified: the destroyer turns none, so the first model that does puts it on its play-test list. If its aft
+  mounts rest facing forward in game, fall back to yaw 0 and `fire_angle = 90` for them.
 - **The ensign.** A two-sided grid on the `standard_flag_basic` shader with `COA_TEXTURE`; UV sets 1 and 2 both run 0
   to 1 across the flag with u = 0 at the hoist, because the wave grows with UV set 2's u.
 - **Levels of detail.** Faces built while `Builder.detail` is True (rails, bollards, lettering, doors, small
@@ -118,35 +129,60 @@ and the turrets should be "a bit larger to be more visually distinct". The secon
 
 ## Adding a model
 
-One model, one PR, "Part of #2228"; ask the owner which model of the issue's table comes next.
+One model, one PR, "Part of #2228", branched from `main` (or from `ship-models-poc` while #2239 is open). Ask the
+owner which model comes next and **which ship types take it**: the issue's grouping table is a proposal, not a
+decision. So far the destroyer serves only `guided_missile_ship`; `asw_destroyer` and `pulsed_laser_escort` still
+borrow vanilla's. `stealth_battlecruiser` clones the dreadnought template, so its foam, decals and effects are a
+dreadnought's: ask before putting it on a cruiser-sized model.
 
 1. **Measure the vanilla template.** Vanilla's meshes are in the vanilla mirror (`vanilla_source_repo_path`,
    `~/src/vic3` on the dev machine) and the game install, under `game/gfx/models/military/navy_modular/<class>/`:
    `python3 scripts/ship_models/pdx_mesh_names.py <class>/*.mesh` gives each part's triangles per LOD, length and
-   height, and the locator names. Keep the new model near the template's length: the fleet block keeps the
-   template's foam, damage decals and effects. Read the template's block in vanilla's
-   `gfx/map/fleet_entities/01_fleet_entities.txt` for the slots and levels to fill.
+   height, and the locator names and yaws; `--damage-uv` on its hull gives the damage UV layout. **The template's
+   length wins over real-world scale**: the fleet block keeps the template's foam, damage decals and effects, so
+   draw the new ship at the template's length and let the metres per unit follow (the destroyer came out near 16).
+   **Budget:** LOD 0 (base, hull, flag and rigging together) within about 15% of the template's. Read the
+   template's block in vanilla's `gfx/map/fleet_entities/01_fleet_entities.txt` for the slots, levels, motion values
+   and any named `modification` blocks (`apply_model` drops those with the attaches). Its damage effects
+   (`vfx_*_damage_entity` in `gfx/models/military/navy/vfx_entities.asset`) burn at fixed heights, so keep the
+   deck near them.
 2. **Write `scripts/ship_models/models/<name>.py`.** What a module must define is in `blender_build.py`'s
    docstring; copy `destroyer_modern.py`'s layout: hull-line functions, `build_hull` with the damage UV set,
-   `build_base` ending in a detail section, `build_flag`, `procedural`. Name it `te_<class>_modern` for files.
+   `build_base` ending in a detail section, `build_flag`, `procedural`. Copy the helpers you need into the new
+   module; move one into `blender_kit.py` once a second model uses it unchanged. Names: the module
+   `<model>_modern.py` and its `NAME` `te_<model>_modern` (`cruiser_modern`, `te_cruiser_modern`), the model being
+   the issue's grouping row. The atlas stays at 2048 px, as vanilla's carrier's does.
 3. **New attachments**, if the class needs weapons the set lacks: add a builder, a muzzle position and a scale to
    `weapons_modern.py` (or a new set module with its own `TARGETS` row), and an `entity` to its `.asset`.
 4. **Add a `TARGETS` row** in `build_ship_model.py` (atlas, folder, meshes, the attachment sets it mounts).
-5. **Build with `--preview` and review the renders** (next section) until they look right.
-6. **Write the `.asset`** beside the built files, copying the destroyer's: the meshsettings names exactly as the
-   build log's `BUILD` lines print them, LOD 1's meshsettings and `lod_percentages` equal to the module's
-   `LOD_PERCENT`, and the template's sound events in the entity's states.
+5. **Write the `.asset`** in the target's folder before the first preview, which reads its texture names: copy the
+   destroyer's and rename every `te_destroyer_modern`. The meshsettings names are the build log's `BUILD` lines
+   (`LOD_Group|LOD_0|ship_base_0` and so on), LOD 1's meshsettings and `lod_percentages` match the module's
+   `LOD_PERCENT`, and the entity's states take the template's sound events.
+6. **Build with `--preview` and review the renders** (next section) until they look right. A fresh work folder
+   builds the attachment sets first; the bake is deterministic, so they come out byte for byte as committed.
 7. **Wire it**: a `MODELS` entry in `gen_fleet_entities.py` (base entity, hull per armor level, attach per locator
-   and level), the model's name on every `SHIPS` row the issue's table gives it, then run the generator.
+   and level), the model's name on the `SHIPS` rows the owner chose, then run the generator; the fleet file's diff
+   should be those blocks only.
+   - **Motion**: a modern ship is heavier than its 1900s template and carries no rigging, so it rolls and leans
+     less; the destroyer takes 0.6 and 2 against vanilla's 0.7 and 3.
+   - **Levels**: follow the template. Vanilla's destroyer adds mounts at medium and high (an empty
+     `modification = { }` at the lower levels), its light cruiser shows every mount at every level. Every level
+     shows the main guns.
+   - **Ship types that share a model but should look different** get one `MODELS` entry each, naming the same base
+     entity with different attach lists.
 8. **Check**: `test_ship_models.py` and `preflight.py --quick`.
 9. **Deploy for the owner's look.** The model touches only its folders and the fleet file, so copying those is
    enough, and it rolls nothing else back (the game folder is usually on `main`):
-   `T=$(python3 -c 'import path_constants as p; print(p.mod_deploy_target)')`, then copy
-   `gfx/models/military/navy_modular/te_<folder>/` and `gfx/map/fleet_entities/02_extra_fleet_entities.txt` into the
-   same paths under `$T`. A later deploy from `main` removes them. For anything else on the branch, use
+   `T=$(python3 -c 'import path_constants as p; print(p.mod_deploy_target)')`, then copy every
+   `gfx/models/military/navy_modular/te_*/` folder the fleet file names that `main` lacks (on a stacked branch, the
+   earlier models' too) and `gfx/map/fleet_entities/02_extra_fleet_entities.txt` into the same paths under `$T`. A
+   later deploy from `main` removes them. For anything else on the branch, use
    `docs/guides/git_workflow.md` § "Play-testing unmerged work".
-10. **Add a section** to `docs/testing/ship-models-playtest.md`, and a "Player guide" line to the PR body ("below the
-    guide's level of detail": the guide lists ship stats, not looks).
+10. **Add a section** to `docs/testing/ship-models-playtest.md` (the unlocking technologies, and anything the model
+    is first to use, such as a turned locator), and a "Player guide" line to the PR body ("below the guide's level
+    of detail": the guide lists ship stats, not looks). Record the numbers and anything that broke under "What broke,
+    and the numbers".
 
 ## Reviewing the previews
 
@@ -159,6 +195,19 @@ Read every view before asking the owner to launch the game; an in-game look cost
 - Lettering must read left to right from both sides; parts must sit on the deck (place them with the model's
   `deck_at`), not float or sink.
 - The build log's `BUILD` lines give each part's triangles; compare with step 1's budget.
+- **Beside vanilla.** `preview.py` renders whatever a JSON spec lists, with the same cameras, so the template can be
+  rendered for comparison. Copy its class folder, with the guns and funnels it mounts, from the game install
+  (`base_game_path`; the mirror has no `.dds`) into the work folder, write a spec, and run
+  `blender -b --factory-startup -P scripts/ship_models/preview.py -- spec.json` (Windows paths for a Windows
+  Blender):
+
+  ```json
+  {"out": "D:\\...\\preview\\vanilla", "io_pdx_mesh_parent": "D:\\...\\vendor",
+   "parts": [
+    {"mesh": "...\\destroyer_base.mesh", "asset": "...\\destroyer_base.asset", "pdxmesh": "destroyer_base_mesh", "base": true},
+    {"mesh": "...\\hull_destroyer.mesh", "asset": "...\\hull_destroyer.asset", "pdxmesh": "hull_destroyer_medium_mesh", "at": "root"},
+    {"mesh": "...\\gun_deckmounted_01.mesh", "asset": "...\\gun_deckmounted_01.asset", "pdxmesh": "gun_deckmounted_01_mesh", "at": "gun_deckmounted_01"}]}
+  ```
 
 ## What broke, and the numbers
 
