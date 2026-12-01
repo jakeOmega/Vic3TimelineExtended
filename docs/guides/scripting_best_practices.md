@@ -6502,9 +6502,10 @@ authority (vanilla's comment: in full at production twice usage). So a law nobod
 one the country cannot enact reads that share to advance: 0.05 in 1836 Britain, down to 0 with no authority to spare
 (the owner, 2026-12-01). In a 64-year AI run (save read on 2026-12-01), 8 of the 16 campaigns' laws read 0.05 or below
 to advance (two 0.05, one 0.012, five 0, three of those 0 to stall too), the rest 0.07 to 0.50. Every other source of
-the modifier moves every law's reading in its country with it: a law event's modifier (+0.05 to +0.25 while it lasts),
-a power bloc's Ideological Union headquarters (+0.1), an amendment (down to −0.15). A rule that weighs laws by this
-chance should treat a reading at or below the bonus as no backing rather than a small chance (a campaign for such a law
+the modifier should move every law's reading in its country the same way (not yet read in game): a law event's modifier
+(+0.05 to +0.25 while it lasts), a power bloc's Ideological Union headquarters (+0.1), an amendment or a ministry's or
+law event's stall modifier (−0.05 to −0.15), vanilla's `modifier_angered_minorities_with_nationalism` (−1). A rule that
+weighs laws by this chance should treat a reading at or below the bonus as no backing rather than a small chance (a campaign for such a law
 never ripens) and tie its line to the modifier's: Private Actors' law picks skip it (`te_pa_law_pick_floor`, which
 `test_gen_private_actors.py` holds equal to `legislative_efficiency`'s success line) and score the rest by side times
 chance (`te_pa_gen_try_chance`).

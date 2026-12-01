@@ -1149,11 +1149,13 @@ you for what would serve that goal:
 | A Friendly Law | The law you could enact that it favors most, weighed by its chance: how much it favors the law times the law's chance to advance if you enacted it now, ties drawn at its turn. A trade policy counts: Free Trade for a firm whose market exports its output or imports its inputs, Protectionism for one whose output your market imports, and under Isolationism or its variants any of Free Trade, Mercantilism and Protectionism for an exporter. No firm asks for Isolationism or its variants, or for any trade policy while forced market opening holds. While a law is being enacted, a firm asks only for one it favors more |
 | Labor Peace | The labor law you could enact that it favors most, weighed by its chance in the same way, leaving out any that a political movement with 5% support or more opposes. While a law is being enacted, a firm asks only for one it favors more |
 
-A firm never names a law whose chance to advance reads 5% or less, the chance of
-a law nobody in your government backs: it asks instead for another law it favors
-that has backing, or for none until one does. It keeps to the law it names while
-that law has some backing, unless another weighs a quarter more. A firm asks for
-a law only once it would probably pass: an enactment begun now
+A firm never names a law whose chance to advance reads 5% or less: a law nobody
+in your government backs reads only what spare authority (at most 5%) and any
+modifier to every law's chance add. It asks instead for another law it favors
+that has backing, or for none until one does. It keeps to a law it already
+campaigns or petitions for, or that you pledged to enact, while that law has
+some backing, unless another weighs a quarter more. A firm asks for a law only
+once it would probably pass: an enactment begun now
 would have a 25% chance or more to advance at each checkpoint, at least 10
 points more than its chance to stall, and no political movement that opposes it
 has 10% support and 25% activism, or is insurrectionary, since enacting a law
