@@ -8,6 +8,7 @@
    "state": "report",
    "kinds": [
     "concept_desc",
+    "entity_desc",
     "event_desc",
     "event_flavor",
     "event_option",
@@ -21,7 +22,7 @@
    ],
    "upstream_blob": "221cbacfa695d46d086996e3c5310f33057e34f6",
    "vanilla_per_1000": 0.1,
-   "mod_per_1000": 0.0,
+   "mod_per_1000": 0.2,
    "why": "A known tell; report-only until the gate PR weighs it against vanilla.",
    "decided": "2026-12-01"
   },
@@ -29,6 +30,7 @@
    "state": "off",
    "kinds": [
     "concept_desc",
+    "entity_desc",
     "event_desc",
     "event_flavor",
     "event_option",
@@ -41,15 +43,16 @@
     "tooltip"
    ],
    "upstream_blob": "347082bef5feb7b64fce980377b0916c8cb32e6a",
-   "vanilla_per_1000": 33.7,
-   "mod_per_1000": 13.5,
-   "why": "Fires on 34 of every 1,000 vanilla texts: vanilla's own register uses these adverbs.",
+   "vanilla_per_1000": 33.2,
+   "mod_per_1000": 12.8,
+   "why": "Vanilla's own register uses these adverbs often (see the vanilla rate): too noisy to report.",
    "decided": "2026-12-01"
   },
   "AiTells.Cliche": {
    "state": "report",
    "kinds": [
     "concept_desc",
+    "entity_desc",
     "event_desc",
     "event_flavor",
     "event_option",
@@ -63,7 +66,7 @@
    ],
    "upstream_blob": "5717d4bd0bff7e0ba5ca3faf05143419d5c544ed",
    "vanilla_per_1000": 0.0,
-   "mod_per_1000": 0.4,
+   "mod_per_1000": 0.3,
    "why": "A known tell; report-only until the gate PR weighs it against vanilla.",
    "decided": "2026-12-01"
   },
@@ -71,6 +74,7 @@
    "state": "off",
    "kinds": [
     "concept_desc",
+    "entity_desc",
     "event_desc",
     "event_flavor",
     "event_option",
@@ -84,7 +88,7 @@
    ],
    "upstream_blob": "c7afcb6a407aaa50c6e0f9fdf6faf9ac823a0bc5",
    "vanilla_per_1000": 0.0,
-   "mod_per_1000": 2.6,
+   "mod_per_1000": 2.2,
    "why": "Aimed at documents (code identifiers, formulas); the mod's tooltips show formulas on purpose.",
    "decided": "2026-12-01"
   },
@@ -92,6 +96,7 @@
    "state": "report",
    "kinds": [
     "concept_desc",
+    "entity_desc",
     "event_desc",
     "event_flavor",
     "event_option",
@@ -104,7 +109,7 @@
     "tooltip"
    ],
    "upstream_blob": "907047f7db6bba00cd1fb6716dfe0f365a58f72a",
-   "vanilla_per_1000": 0.5,
+   "vanilla_per_1000": 0.8,
    "mod_per_1000": 0.1,
    "why": "A known tell; report-only until the gate PR weighs it against vanilla.",
    "decided": "2026-12-01"
@@ -113,6 +118,7 @@
    "state": "report",
    "kinds": [
     "concept_desc",
+    "entity_desc",
     "event_desc",
     "event_flavor",
     "event_option",
@@ -131,15 +137,16 @@
     "(?:\\d|\\bX)\\s*[–—]\\s*(?:\\d|X\\b)"
    ],
    "upstream_blob": "78a6a21e08a132aca264fbf12292f3634d357d72",
-   "vanilla_per_1000": 9.9,
-   "mod_per_1000": 7.3,
-   "why": "The guide makes a dash rare; the mod uses twice vanilla's rate. Attributions, cut-off speech and ranges are excused.",
+   "vanilla_per_1000": 9.7,
+   "mod_per_1000": 8.7,
+   "why": "The guide makes a dash rare. Attributions, cut-off speech and ranges are excused, so what is left is a dash in running prose.",
    "decided": "2026-12-01"
   },
   "AiTells.EpigramContrast": {
    "state": "report",
    "kinds": [
     "concept_desc",
+    "entity_desc",
     "event_desc",
     "event_flavor",
     "event_option",
@@ -152,8 +159,8 @@
     "tooltip"
    ],
    "upstream_blob": "43b690453885856bd42f0bb98acf4e19901c76c0",
-   "vanilla_per_1000": 0.5,
-   "mod_per_1000": 1.8,
+   "vanilla_per_1000": 0.6,
+   "mod_per_1000": 1.5,
    "why": "A known tell; report-only until the gate PR weighs it against vanilla.",
    "decided": "2026-12-01"
   },
@@ -161,6 +168,7 @@
    "state": "off",
    "kinds": [
     "concept_desc",
+    "entity_desc",
     "event_desc",
     "event_flavor",
     "event_option",
@@ -182,6 +190,7 @@
    "state": "report",
    "kinds": [
     "concept_desc",
+    "entity_desc",
     "event_desc",
     "event_flavor",
     "event_option",
@@ -194,7 +203,7 @@
     "tooltip"
    ],
    "upstream_blob": "fa7b72735790ccd929df23219550e649e978fecc",
-   "vanilla_per_1000": 0.2,
+   "vanilla_per_1000": 0.3,
    "mod_per_1000": 0.6,
    "why": "A known tell; report-only until the gate PR weighs it against vanilla.",
    "decided": "2026-12-01"
@@ -203,6 +212,7 @@
    "state": "off",
    "kinds": [
     "concept_desc",
+    "entity_desc",
     "event_desc",
     "event_flavor",
     "event_option",
@@ -224,6 +234,7 @@
    "state": "report",
    "kinds": [
     "concept_desc",
+    "entity_desc",
     "event_desc",
     "event_flavor",
     "event_option",
@@ -236,7 +247,7 @@
     "tooltip"
    ],
    "upstream_blob": "8659b5ca73266303b929a0351b87f43059db1259",
-   "vanilla_per_1000": 1.5,
+   "vanilla_per_1000": 1.6,
    "mod_per_1000": 0.1,
    "why": "Wider than the native neg-parallel rule ('not only … but', 'it's not X, it's Y').",
    "decided": "2026-12-01"
@@ -245,6 +256,7 @@
    "state": "report",
    "kinds": [
     "concept_desc",
+    "entity_desc",
     "event_desc",
     "event_flavor",
     "event_option",
@@ -258,7 +270,7 @@
    ],
    "upstream_blob": "9ec6c608913470fa3b6f93de59262ba7681aa375",
    "vanilla_per_1000": 0.1,
-   "mod_per_1000": 1.2,
+   "mod_per_1000": 1.0,
    "why": "A known tell; report-only until the gate PR weighs it against vanilla.",
    "decided": "2026-12-01"
   },
@@ -266,6 +278,7 @@
    "state": "off",
    "kinds": [
     "concept_desc",
+    "entity_desc",
     "event_desc",
     "event_flavor",
     "event_option",
@@ -278,15 +291,16 @@
     "tooltip"
    ],
    "upstream_blob": "12df6c948b5fbacb93fb52e2feaf4ad96c6ba9f2",
-   "vanilla_per_1000": 126.7,
-   "mod_per_1000": 147.0,
-   "why": "Passive voice is ordinary in vanilla (127 per 1,000 texts).",
+   "vanilla_per_1000": 129.6,
+   "mod_per_1000": 137.4,
+   "why": "Passive voice is ordinary in vanilla's register (see the vanilla rate).",
    "decided": "2026-12-01"
   },
   "AiTells.SectionCode": {
    "state": "off",
    "kinds": [
     "concept_desc",
+    "entity_desc",
     "event_desc",
     "event_flavor",
     "event_option",
@@ -308,6 +322,7 @@
    "state": "off",
    "kinds": [
     "concept_desc",
+    "entity_desc",
     "event_desc",
     "event_flavor",
     "event_option",
@@ -329,6 +344,7 @@
    "state": "report",
    "kinds": [
     "concept_desc",
+    "entity_desc",
     "event_desc",
     "event_flavor",
     "event_option",
@@ -350,6 +366,7 @@
    "state": "off",
    "kinds": [
     "concept_desc",
+    "entity_desc",
     "event_desc",
     "event_flavor",
     "event_option",
@@ -362,8 +379,8 @@
     "tooltip"
    ],
    "upstream_blob": "ea7af35ef14633bb4d100d935bce3caaa248f9ce",
-   "vanilla_per_1000": 1.5,
-   "mod_per_1000": 1.2,
+   "vanilla_per_1000": 1.8,
+   "mod_per_1000": 1.0,
    "why": "Aimed at resumes.",
    "decided": "2026-12-01"
   },
@@ -371,6 +388,7 @@
    "state": "report",
    "kinds": [
     "concept_desc",
+    "entity_desc",
     "event_desc",
     "event_flavor",
     "event_option",
@@ -383,7 +401,7 @@
     "tooltip"
    ],
    "upstream_blob": "83e9da3581a50401733b3d694d59550ebd78d653",
-   "vanilla_per_1000": 0.0,
+   "vanilla_per_1000": 0.1,
    "mod_per_1000": 0.0,
    "why": "A known tell; report-only until the gate PR weighs it against vanilla.",
    "decided": "2026-12-01"
@@ -392,6 +410,7 @@
    "state": "report",
    "kinds": [
     "concept_desc",
+    "entity_desc",
     "event_desc",
     "event_flavor",
     "event_option",
@@ -413,6 +432,7 @@
    "state": "report",
    "kinds": [
     "concept_desc",
+    "entity_desc",
     "event_desc",
     "event_flavor",
     "event_option",
@@ -428,13 +448,14 @@
    "upstream_blob": "fe2b1980974f15df8d4798e9d8ef75ffb634e3a8",
    "vanilla_per_1000": 0.0,
    "mod_per_1000": 0.0,
-   "why": "A chatbot's own words leaking into text; quiet on both corpora, a gate candidate.",
+   "why": "A chatbot's own words leaking into text. Vale's word boundaries miss a token that ends in punctuation ('Of course!' before a space). A gate candidate.",
    "decided": "2026-12-01"
   },
   "signs-of-ai-writing.CitationArtifacts": {
    "state": "off",
    "kinds": [
     "concept_desc",
+    "entity_desc",
     "event_desc",
     "event_flavor",
     "event_option",
@@ -455,6 +476,7 @@
   "signs-of-ai-writing.ColonOveruse": {
    "state": "report",
    "kinds": [
+    "entity_desc",
     "event_desc",
     "event_flavor",
     "event_option",
@@ -475,6 +497,7 @@
    "state": "report",
    "kinds": [
     "concept_desc",
+    "entity_desc",
     "event_desc",
     "event_flavor",
     "event_option",
@@ -488,7 +511,7 @@
    ],
    "upstream_blob": "41359ac5c9cc7a686e97924982791b23b1a33485",
    "vanilla_per_1000": 0.6,
-   "mod_per_1000": 0.2,
+   "mod_per_1000": 0.3,
    "why": "A known tell; report-only until the gate PR weighs it against vanilla.",
    "decided": "2026-12-01"
   },
@@ -496,6 +519,7 @@
    "state": "report",
    "kinds": [
     "concept_desc",
+    "entity_desc",
     "event_desc",
     "event_flavor",
     "event_option",
@@ -517,6 +541,7 @@
    "state": "report",
    "kinds": [
     "concept_desc",
+    "entity_desc",
     "event_desc",
     "event_flavor",
     "event_option",
@@ -529,8 +554,8 @@
     "tooltip"
    ],
    "upstream_blob": "b7dc3daec1b646f96df6dd4c8bb91c171206fe32",
-   "vanilla_per_1000": 3.7,
-   "mod_per_1000": 0.6,
+   "vanilla_per_1000": 3.6,
+   "mod_per_1000": 0.7,
    "why": "A known tell; report-only until the gate PR weighs it against vanilla.",
    "decided": "2026-12-01"
   },
@@ -538,6 +563,7 @@
    "state": "report",
    "kinds": [
     "concept_desc",
+    "entity_desc",
     "event_desc",
     "event_flavor",
     "event_option",
@@ -560,6 +586,7 @@
    "state": "report",
    "kinds": [
     "concept_desc",
+    "entity_desc",
     "event_desc",
     "event_flavor",
     "event_option",
@@ -573,7 +600,7 @@
    ],
    "upstream_blob": "400040b0f48eec0c93d45746423f56323b08ae65",
    "vanilla_per_1000": 0.0,
-   "mod_per_1000": 0.8,
+   "mod_per_1000": 0.6,
    "why": "A known tell; report-only until the gate PR weighs it against vanilla.",
    "decided": "2026-12-01"
   },
@@ -581,6 +608,7 @@
    "state": "report",
    "kinds": [
     "concept_desc",
+    "entity_desc",
     "event_desc",
     "event_flavor",
     "event_option",
@@ -602,6 +630,7 @@
    "state": "report",
    "kinds": [
     "concept_desc",
+    "entity_desc",
     "event_desc",
     "event_flavor",
     "event_option",
@@ -614,7 +643,7 @@
     "tooltip"
    ],
    "upstream_blob": "4213707df40f2ab7662641698c5377c12f1ab95a",
-   "vanilla_per_1000": 0.3,
+   "vanilla_per_1000": 0.4,
    "mod_per_1000": 0.2,
    "why": "Wider than the native neg-parallel rule.",
    "decided": "2026-12-01"
@@ -623,6 +652,7 @@
    "state": "off",
    "kinds": [
     "concept_desc",
+    "entity_desc",
     "event_desc",
     "event_flavor",
     "event_option",
@@ -635,15 +665,16 @@
     "tooltip"
    ],
    "upstream_blob": "b664c1adfe98e13e0bed9a79411de853a599391c",
-   "vanilla_per_1000": 309.3,
-   "mod_per_1000": 335.0,
-   "why": "Passive voice is ordinary in vanilla (309 per 1,000 texts).",
+   "vanilla_per_1000": 7.6,
+   "mod_per_1000": 5.6,
+   "why": "Encyclopedic passives ('was founded', 'is considered'): vanilla uses them at least as often as the mod (see the rates), so they are not a tell here.",
    "decided": "2026-12-01"
   },
   "signs-of-ai-writing.Placeholders": {
    "state": "report",
    "kinds": [
     "concept_desc",
+    "entity_desc",
     "event_desc",
     "event_flavor",
     "event_option",
@@ -658,13 +689,14 @@
    "upstream_blob": "7130192cb3b86ea78f8cb02fcf6e4d156f937702",
    "vanilla_per_1000": 0.0,
    "mod_per_1000": 0.0,
-   "why": "Unfilled placeholders; quiet on both corpora, a gate candidate.",
+   "why": "Unfilled placeholders (Lorem ipsum, <PLACEHOLDER>, {{TEMPLATE}}). It cannot see a bracketed one: the lint reads prose, where a [bracket] is a data call. A gate candidate.",
    "decided": "2026-12-01"
   },
   "signs-of-ai-writing.ScareQuotes": {
    "state": "report",
    "kinds": [
     "concept_desc",
+    "entity_desc",
     "event_desc",
     "event_flavor",
     "event_option",
@@ -686,6 +718,7 @@
    "state": "off",
    "kinds": [
     "concept_desc",
+    "entity_desc",
     "event_desc",
     "event_flavor",
     "event_option",
@@ -698,7 +731,7 @@
     "tooltip"
    ],
    "upstream_blob": "3a03f96d26c2ee5228bdd3d8339affac1975e7f5",
-   "vanilla_per_1000": 0.0,
+   "vanilla_per_1000": 0.1,
    "mod_per_1000": 0.2,
    "why": "Aimed at web pages; the mod's tooltips name the panel's page on purpose.",
    "decided": "2026-12-01"
@@ -707,6 +740,7 @@
    "state": "report",
    "kinds": [
     "concept_desc",
+    "entity_desc",
     "event_desc",
     "event_flavor",
     "event_option",
@@ -720,7 +754,7 @@
    ],
    "upstream_blob": "b25dce42a05575ffd708253945ffa2d1367f3b6c",
    "vanilla_per_1000": 0.0,
-   "mod_per_1000": 1.0,
+   "mod_per_1000": 0.9,
    "why": "A known tell; report-only until the gate PR weighs it against vanilla.",
    "decided": "2026-12-01"
   },
@@ -728,6 +762,7 @@
    "state": "report",
    "kinds": [
     "concept_desc",
+    "entity_desc",
     "event_desc",
     "event_flavor",
     "event_option",
@@ -741,8 +776,8 @@
    ],
    "ignorecase": true,
    "upstream_blob": "52967ed891f3cac589e94512de9e023d132be272",
-   "vanilla_per_1000": 0.7,
-   "mod_per_1000": 0.1,
+   "vanilla_per_1000": 5.9,
+   "mod_per_1000": 0.2,
    "why": "A known tell; report-only until the gate PR weighs it against vanilla.",
    "decided": "2026-12-01"
   },
@@ -750,6 +785,7 @@
    "state": "report",
    "kinds": [
     "concept_desc",
+    "entity_desc",
     "event_desc",
     "event_flavor",
     "event_option",
@@ -762,7 +798,7 @@
     "tooltip"
    ],
    "upstream_blob": "0653b4da856b95fe971c7bb5113e6e0682ef974d",
-   "vanilla_per_1000": 5.1,
+   "vanilla_per_1000": 5.0,
    "mod_per_1000": 0.3,
    "why": "A known tell; report-only until the gate PR weighs it against vanilla.",
    "decided": "2026-12-01"
@@ -771,6 +807,7 @@
    "state": "off",
    "kinds": [
     "concept_desc",
+    "entity_desc",
     "event_desc",
     "event_flavor",
     "event_option",
@@ -792,6 +829,7 @@
    "state": "report",
    "kinds": [
     "concept_desc",
+    "entity_desc",
     "event_desc",
     "event_flavor",
     "event_option",
@@ -805,8 +843,8 @@
    ],
    "ignorecase": true,
    "upstream_blob": "6b8152b2e1d528fb6d3482e3edd48afaa7f7dce1",
-   "vanilla_per_1000": 1.5,
-   "mod_per_1000": 0.4,
+   "vanilla_per_1000": 2.3,
+   "mod_per_1000": 0.5,
    "why": "A known tell; report-only until the gate PR weighs it against vanilla.",
    "decided": "2026-12-01"
   }

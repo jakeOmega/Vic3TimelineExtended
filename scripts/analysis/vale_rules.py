@@ -4,8 +4,10 @@
 Supports the two rule types the packages use (docs: vale.sh/docs/checks):
 
 * `existence`: `tokens` joined as `(?:a|b)`, wrapped in word boundaries unless
-  `nonword: true`; or `raw`, concatenated verbatim. `ignorecase`, and
-  `exceptions` (a match equal to one is skipped).
+  `nonword: true`, with `raw` (concatenated verbatim) before them, or after them
+  under `append: true`, as Vale's makeRegexp builds it. `ignorecase`, and
+  `exceptions` (a match equal to one is skipped; Vale's own test is a
+  case-sensitive search, which no vendored rule depends on yet).
 * `occurrence`: `token` counted per scope unit; a hit above `max` or below `min`.
 
 Scope: `paragraph` (split on blank lines), `sentence` (loc_corpus.sentences),
@@ -104,11 +106,18 @@ def load_rule(path: Path, package: str) -> Rule | Unsupported:
     try:
         if extends == "occurrence":
             pattern = _compile(spec["token"], ignorecase)
-        elif spec.get("raw"):
-            pattern = _compile("".join(spec["raw"]), ignorecase)
         else:
-            alternation = "(?:" + "|".join(spec.get("tokens") or []) + ")"
-            pattern = _compile(alternation if spec.get("nonword") else rf"\b{alternation}\b", ignorecase)
+            # Vale's makeRegexp: the tokens inside \b(?:...)\b (or (?:...) for `nonword`, or
+            # when there are none), with `raw` before them, or after them under `append`.
+            tokens = [t for t in spec.get("tokens") or [] if str(t).strip()]
+            alternation = "(?:" + "|".join(tokens) + ")"
+            if tokens and not spec.get("nonword"):
+                alternation = rf"\b{alternation}\b"
+            raw = "".join(spec.get("raw") or [])
+            if not tokens:
+                alternation = ""
+            source = alternation + raw if spec.get("append") else raw + alternation
+            pattern = _compile(source, ignorecase)
         exceptions = None
         if spec.get("exceptions"):
             exceptions = _compile("(?:" + "|".join(spec["exceptions"]) + ")", ignorecase)

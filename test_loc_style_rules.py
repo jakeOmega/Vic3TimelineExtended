@@ -27,6 +27,11 @@ class TableTests(unittest.TestCase):
             for pattern in entry.get("exceptions", []):
                 self.assertIsNotNone(vr.re.compile(pattern), name)
 
+    def test_every_prose_kind_is_screened(self):
+        active = [e for e in self.table["rules"].values() if e["state"] != "off"]
+        screened = set().union(*(e["kinds"] for e in active))
+        self.assertEqual(sorted(lc.PROSE_KINDS - screened), [])
+
     def test_gate_rules_quiet_on_vanilla(self):
         """The CI guard: a vanilla patch or a package update that makes a gating rule noisy fails here."""
         vanilla = lc.vanilla_texts()
@@ -83,13 +88,35 @@ class CalibrationTests(unittest.TestCase):
         texts = [text("A — b."), text("C."), text("D — e.", kind="tooltip", key="x_tt")]
         self.assertEqual(vs.rate_per_1000(rule, entry, texts), 500.0)
 
-    def test_calibration_doc_is_current(self):
+    def test_calibration_is_current(self):
+        """Vanilla's rates (they move only with a snapshot rebuild) and the doc against the table."""
         table = vr.load_table()
         rules, _ = vr.load_all()
-        fresh_table, markdown = vs.calibrate(table, rules, lc.mod_texts(), lc.vanilla_texts())
-        self.assertEqual(fresh_table, table, "run: python3 scripts/analysis/vale_sync.py calibrate --write")
-        self.assertEqual(vs.CALIBRATION_DOC.read_text(encoding="utf-8"), markdown,
+        doc = vs.CALIBRATION_DOC.read_text(encoding="utf-8")
+        self.assertEqual(vs.stale_reasons(table, rules, lc.vanilla_texts(), doc), [],
                          "run: python3 scripts/analysis/vale_sync.py calibrate --write")
+
+    def test_mod_rates_never_stale_the_table(self):
+        """The mod's rates are a dated measurement: a PR that adds loc text must not go red over them."""
+        table = vr.load_table()
+        rules, _ = vr.load_all()
+        table["rules"]["AiTells.Dash"]["mod_per_1000"] += 5.0
+        vanilla = [t for t in lc.vanilla_texts() if t.kind == "event_flavor"]
+        for entry in table["rules"].values():
+            entry["kinds"] = ["event_flavor"]
+        fresh, _ = vs.calibrate(table, rules, [], vanilla)
+        for name, entry in fresh["rules"].items():
+            table["rules"][name]["vanilla_per_1000"] = entry["vanilla_per_1000"]
+        self.assertEqual(vs.stale_reasons(table, rules, vanilla, vs.render_doc(table)), [])
+
+    def test_vanilla_rate_change_is_stale(self):
+        table = vr.load_table()
+        rules, _ = vr.load_all()
+        doc = vs.render_doc(table)
+        table["rules"]["AiTells.Dash"]["vanilla_per_1000"] += 1.0
+        reasons = vs.stale_reasons(table, rules, lc.vanilla_texts(), doc)
+        self.assertTrue(any("AiTells.Dash" in r for r in reasons), reasons)
+        self.assertTrue(any("doc" in r for r in reasons), reasons)
 
 
 if __name__ == "__main__":

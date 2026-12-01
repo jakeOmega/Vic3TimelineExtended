@@ -36,7 +36,8 @@ class KindTests(unittest.TestCase):
             ("fusion_power_desc", "te_technologies_l_english.yml"): "tech_desc",
             ("railways_desc", "game/localization/english/inventions_l_english.yml"): "tech_desc",
             ("country_prestige_add_desc", "game/localization/english/modifiers_l_english.yml"): "modifier_desc",
-            ("fusion_power_desc", "te_misc_l_english.yml"): "other",
+            ("fusion_power_desc", "te_misc_l_english.yml"): "entity_desc",
+            ("pm_bessemer_process_desc", "te_production_methods_l_english.yml"): "entity_desc",
         }
         for (key, f), kind in cases.items():
             self.assertEqual(lc.kind_of(key, f), kind, key)
@@ -48,6 +49,7 @@ class KindTests(unittest.TestCase):
 
     def test_kinds_are_known(self):
         self.assertTrue(lc.PROSE_KINDS < set(lc.KINDS))
+        self.assertIn("entity_desc", lc.PROSE_KINDS)  # buildings, methods, monuments: the bulk of drafted prose
         for kind in ("event_title", "button", "name", "other"):
             self.assertNotIn(kind, lc.PROSE_KINDS)
 

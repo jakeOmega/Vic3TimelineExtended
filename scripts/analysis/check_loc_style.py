@@ -285,6 +285,8 @@ def main(argv=None) -> int:
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--check", action="store_true", help="Exit 1 on a finding the baseline lacks, or a stale baseline line.")
     mode.add_argument("--update", action="store_true", help="Rewrite the baseline. It may only shrink, unless --grow.")
+    mode.add_argument("--worth-a-look", action="store_true",
+                      help="Only the report-only rules' hits on keys this branch changed (preflight shows it as a note).")
     parser.add_argument("--grow", action="store_true", help="With --update: allow new findings into the baseline.")
     parser.add_argument("--key", help="Show the findings for keys containing this text.")
     parser.add_argument("--rule", help="Show one rule's findings (a native rule, or vale:<package>.<rule>).")
@@ -298,6 +300,9 @@ def main(argv=None) -> int:
     args = parser.parse_args(argv)
 
     table = vale_rules.load_table(args.table)
+    if args.worth_a_look:
+        _print_worth_a_look(args.base, args.loc_dir, table)
+        return 0
     findings = scan(args.loc_dir, table)
     current = {(rule, key) for rule, key, *_ in findings}
     baseline = read_baseline(args.baseline)

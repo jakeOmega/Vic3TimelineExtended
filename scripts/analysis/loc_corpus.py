@@ -34,8 +34,9 @@ VANILLA_LOC_FILES = "localization_english_files.json"
 KINDS: tuple[str, ...] = (
     "event_title", "event_desc", "event_flavor", "event_option",
     "modifier_desc", "law_desc", "tech_desc", "tooltip", "concept_desc", "je_text",
-    "notification", "button", "setting_desc", "name", "other",
+    "notification", "button", "setting_desc", "entity_desc", "name", "other",
 )
+# entity_desc: any other `*_desc`: a building's, a production method's, a monument's, a disaster's...
 # The kinds whose sentences the corpus report reads: labels and leftovers are not prose.
 PROSE_KINDS: frozenset[str] = frozenset(KINDS) - {"event_title", "button", "name", "other"}
 
@@ -127,7 +128,7 @@ def kind_of(key: str, file: str, value: str = "") -> str:
             return "tech_desc"
         if "modifier" in name:
             return "modifier_desc"
-        return "other"
+        return "entity_desc"
     if value and len(words(prose(value))) <= 4:
         return "name"
     return "other"

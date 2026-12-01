@@ -171,6 +171,16 @@ class ValeRuleTests(unittest.TestCase):
         self.assertEqual(code, 0)
         self.assertIn("worth a look: skipped", out)
 
+    def test_worth_a_look_alone_prints_only_the_section(self):
+        self.write_loc(self.BODY)
+        out = io.StringIO()
+        with redirect_stdout(out):
+            code = cls.main(["--worth-a-look", "--base", "no/such/ref", "--loc-dir", str(self.loc),
+                             "--baseline", str(self.baseline), "--table", str(self.table("report"))])
+        self.assertEqual(code, 0)
+        self.assertIn("worth a look: skipped", out.getvalue())
+        self.assertNotIn("OK:", out.getvalue())
+
     def test_ci_env_skips_worth_a_look(self):
         self.write_loc(self.BODY)
         with mock.patch.dict(os.environ, {"CI": "1"}):

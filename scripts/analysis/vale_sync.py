@@ -135,23 +135,47 @@ what the table decided, with its reason. Design:
 """
 
 
-def calibrate(table: dict, rules: dict, mod: list, vanilla: list) -> tuple[dict, str]:
-    """The table with each rule's rates recomputed, and the calibration doc."""
-    fresh = json.loads(json.dumps(table))
-    thresholds = fresh["thresholds"]
+def render_doc(table: dict) -> str:
+    """The calibration doc, from the table alone."""
+    thresholds = table["thresholds"]
     rows = []
-    for name in sorted(fresh["rules"]):
-        entry = fresh["rules"][name]
-        rule = rules.get(name)
-        if rule is not None:
-            entry["vanilla_per_1000"] = round(rate_per_1000(rule, entry, vanilla), 1)
-            entry["mod_per_1000"] = round(rate_per_1000(rule, entry, mod), 1)
+    for name in sorted(table["rules"]):
+        entry = table["rules"][name]
         kinds = "all prose" if set(entry["kinds"]) == loc_corpus.PROSE_KINDS else ", ".join(entry["kinds"]) or "none"
         rows.append(f"| `{name}` | {entry['state']} | {proposed_state(entry, thresholds)} | "
                     f"{entry.get('vanilla_per_1000', 0.0)} | {entry.get('mod_per_1000', 0.0)} | {kinds} | "
                     f"{entry.get('why', '').replace('|', '/')} |")
     head = _DOC_HEAD.format(gate=thresholds["gate_vanilla_per_1000"], ratio=thresholds["report_min_ratio"])
-    return fresh, head + "\n".join(rows) + "\n"
+    return head + "\n".join(rows) + "\n"
+
+
+def calibrate(table: dict, rules: dict, mod: list, vanilla: list) -> tuple[dict, str]:
+    """The table with each rule's rates recomputed, and the calibration doc."""
+    fresh = json.loads(json.dumps(table))
+    for name, entry in fresh["rules"].items():
+        rule = rules.get(name)
+        if rule is not None:
+            entry["vanilla_per_1000"] = round(rate_per_1000(rule, entry, vanilla), 1)
+            entry["mod_per_1000"] = round(rate_per_1000(rule, entry, mod), 1)
+    return fresh, render_doc(fresh)
+
+
+def stale_reasons(table: dict, rules: dict, vanilla: list, doc: str) -> list[str]:
+    """What `calibrate --write` would change that a test should hold: each rule's
+    vanilla rate (it moves only with a snapshot rebuild or a rule change) and
+    the doc against the table. The mod's rates are a dated measurement that
+    every PR adding loc text shifts, so they are never checked here."""
+    reasons = []
+    for name, entry in sorted(table["rules"].items()):
+        rule = rules.get(name)
+        if rule is None:
+            continue
+        rate = round(rate_per_1000(rule, entry, vanilla), 1)
+        if rate != entry.get("vanilla_per_1000"):
+            reasons.append(f"{name}: vanilla rate {rate}, table says {entry.get('vanilla_per_1000')}")
+    if doc != render_doc(table):
+        reasons.append(f"{CALIBRATION_DOC.name}: doc does not match the table")
+    return reasons
 
 
 def write_table(table: dict, path: Path = vale_rules.RULES_TABLE) -> None:

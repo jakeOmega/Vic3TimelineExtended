@@ -116,6 +116,23 @@ class SemanticsTests(unittest.TestCase):
                          "tokens: ['\\w+ly']\nexceptions: [only, early]\n")
         self.assertEqual([m.text for m in rule.find("Only early birds truly sing")], ["truly"])
 
+    def test_raw_and_tokens_concatenate(self):
+        # Vale's makeRegexp: raw first, then the tokens inside \b(?:...)\b (signs-of-ai-writing.Passive).
+        rule = self.rule("extends: existence\nmessage: x\nlevel: error\nignorecase: true\n"
+                         "raw: ['\\b(?:is|was)\\s+']\ntokens: [built, made]\n")
+        self.assertEqual(rule.find("It was a cold day."), [])
+        self.assertEqual([m.text for m in rule.find("It was built in a day.")], ["was built"])
+
+    def test_append_puts_raw_after_tokens(self):
+        rule = self.rule("extends: existence\nmessage: x\nlevel: error\nappend: true\n"
+                         "raw: ['\\s+by\\b']\ntokens: [built]\n")
+        self.assertEqual(rule.find("It was built in a day."), [])
+        self.assertEqual([m.text for m in rule.find("It was built by hand.")], ["built by"])
+
+    def test_vendored_passive_needs_its_participle(self):
+        passive = vr.load_all(STYLES)[0]["signs-of-ai-writing.Passive"]
+        self.assertEqual(passive.find("It was a cold day."), [])
+
     def test_occurrence_max(self):
         rule = self.rule("extends: occurrence\nmessage: x\nlevel: warning\nignorecase: true\nmax: 2\n"
                          "token: '\\b(?:perhaps|arguably|possibly)\\b'\n")
