@@ -28,7 +28,7 @@ te_pa_rv_supplier_cartel = {
 	te_pa_cartel_makes_buyer_input = yes
 }
 
-# 3. The other side: of the law being enacted (each firm's stance on it, the sides the Politics section counts,
+# 3. The other side: of the law being enacted (each firm's side on it (issue #2188: its stance, or against where the law would end its cartel or take its charter), the sides the Politics section counts,
 # te_pa_side_count_for and _against), or of the petition for a law or a tariff before the government (its
 # petitioner against a firm whose stance on it is below 0, or two other firms with stances of opposite signs).
 te_pa_rv_other_side = {
@@ -42,11 +42,11 @@ te_pa_rv_other_side_law = {
 	owner = { enacting_any_law = yes }
 	OR = {
 		AND = {
-			te_pa_gen_stance_enacting > 0
+			te_pa_gen_side_enacting > 0
 			te_pa_rv_ref_stance < 0
 		}
 		AND = {
-			te_pa_gen_stance_enacting < 0
+			te_pa_gen_side_enacting < 0
 			te_pa_rv_ref_stance > 0
 		}
 	}

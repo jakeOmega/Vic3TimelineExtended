@@ -136,7 +136,7 @@ te_pa_rv_ref_out = {
 }
 te_pa_rv_ref_stance = {
 	value = 0
-	scope:te_pa_firm = { add = te_pa_gen_stance_enacting }
+	scope:te_pa_firm = { add = te_pa_gen_side_enacting }
 }
 te_pa_rv_ref_pt_stance = {
 	value = 0
