@@ -13,11 +13,13 @@
 # te_pa.3      A case's verdict (te_pa_case_verdict, which has already applied it), scope:te_pa_case_firm the firm.
 #              The verdict's variable te_pa_case_last picks the description.
 # te_pa.5      Issue #2202: a law that forbids monopolies has come into force while firms hold monopoly charters
-#              (te_pa_ch_monthly, which has set its latch first). One decision for every charter: "The law applies to
-#              all" ends them (te_pa_ch_end_all, the default, so a player who lets the event lapse gets it), "Existing
-#              charters stand" keeps each ten more years at a price (te_pa_ch_keep_all). Both act on every chartered
-#              firm as it is when answered; the options name the four with the most Market Power (scope:te_pa_ch_f1 to
-#              _f4, saved in immediate) and count the rest. An AI government decides in script by the same effects.
+#              (te_pa_ch_monthly, which has set te_pa_ch_asked first). One decision for every charter undecided: "The
+#              law applies to all" ends them (te_pa_ch_end_all, the default, so a player who lets the event lapse gets
+#              it), "Existing charters stand" keeps each ten more years at a price (te_pa_ch_keep_all). Both act on
+#              every undecided charter as it is when answered (te_pa_ch_undecided); the options name the four with the
+#              most Market Power (scope:te_pa_ch_f1 to _f4, saved in immediate) and count the rest. An AI government
+#              decides in script by the same effects, and the options' AI weights give its answer, so a country whose
+#              player leaves before answering gets it too.
 #
 # Each fires undelayed from an effect that has already closed what the event reads, and checks te_pa_on.
 
@@ -230,28 +232,28 @@ te_pa.5 = {
 	immediate = {
 		save_scope_as = te_pa_home
 		ordered_company = {
-			limit = { has_variable = te_pa_charter }
+			limit = { te_pa_ch_undecided = yes }
 			order_by = te_pa_v_power
 			position = 0
 			check_range_bounds = no
 			save_scope_as = te_pa_ch_f1
 		}
 		ordered_company = {
-			limit = { has_variable = te_pa_charter }
+			limit = { te_pa_ch_undecided = yes }
 			order_by = te_pa_v_power
 			position = 1
 			check_range_bounds = no
 			save_scope_as = te_pa_ch_f2
 		}
 		ordered_company = {
-			limit = { has_variable = te_pa_charter }
+			limit = { te_pa_ch_undecided = yes }
 			order_by = te_pa_v_power
 			position = 2
 			check_range_bounds = no
 			save_scope_as = te_pa_ch_f3
 		}
 		ordered_company = {
-			limit = { has_variable = te_pa_charter }
+			limit = { te_pa_ch_undecided = yes }
 			order_by = te_pa_v_power
 			position = 3
 			check_range_bounds = no
@@ -269,7 +271,13 @@ te_pa.5 = {
 		if = { limit = { exists = scope:te_pa_ch_f4 } custom_tooltip = te_pa_ch_f4_tt }
 		if = { limit = { te_pa_ch_more_value > 0 } custom_tooltip = te_pa_ch_more_tt }
 		te_pa_ch_end_all = yes
-		ai_chance = { base = 1 }
+		ai_chance = {
+			base = 1
+			modifier = {
+				trigger = { te_pa_ch_ai_keeps = yes }
+				factor = 0
+			}
+		}
 	}
 
 	option = { # Existing charters stand

@@ -2063,10 +2063,11 @@ the other); `charter_grandfathered` and item 410 read it.
     Chartered Monopolies) enacts Laissez-Faire. At the first monthly pulse after it comes into force, "Charters Under
     the New Law" (`te_pa.5`) opens as a window: its description names Laissez-Faire and the number of chartered
     companies and the largest by name (with one charter, its one variant names that firm); each option lists the firms
-    (four at most, then "and N more") and says what happens to them. It does not open again the next month, nor when
-    Antitrust Enforcement is enacted later beside Laissez-Faire (one forbidding law joining or replacing the other).
-    A country already under such a law with charters, on a save from before the change, sees it once at its first
-    pulse.
+    (four at most, then "and N more") and says what happens to them. Left open past the next pulse, it does not open
+    a second time (the country's `te_pa_ch_asked` is 1 until it is answered); once answered it does not open again,
+    nor when Antitrust Enforcement is enacted later beside Laissez-Faire (one forbidding law joining or replacing the
+    other). A country already under such a law with charters, on a save from before the change, sees it once at its
+    first pulse.
 407. **"The law applies to all".** Every chartered firm gets a ledger line "loses its monopoly charter: Laissez-Faire
     forbids monopolies"; the Company panel shows no monopoly for it; the cartel chip's hover no longer says it is
     chartered, and reads lawful or illegal by the antitrust law. Its Favor and Grievance are unchanged. Under Antitrust
@@ -2099,7 +2100,9 @@ the other); `charter_grandfathered` and item 410 read it.
 414. **An AI government.** In an observer run (or the probe's report), an AI country with a Favored chartered firm that
     comes under Laissez-Faire or Antitrust Enforcement writes a 256 line for each of its chartered firms and takes the
     legitimacy cost; one with none Favored writes 255 lines. The probe counts 255 and 256 as the state's lines and 257
-    as an outcome, never as unknown.
+    as an outcome, never as unknown. In the QA harness, `play` another country while 406's event is open: the
+    country left behind answers as an AI government would (stand with a Favored chartered firm, else end), every
+    time.
 415. **The rule off and on.** With a grandfathered charter and the legitimacy cost running, switch the rule off: the
     modifier leaves All Modifiers at the next pulse. Switch it on a year later: it is back at the first pulse,
     `te_pa_ch_until` and the country's `te_pa_ch_legit_until` are later by the months off, and the chip's years left

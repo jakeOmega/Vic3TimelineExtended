@@ -1235,20 +1235,26 @@ te_pa_save_largest_cartel = {
 # ten more years (te_pa_ch_keep_all). No new charter is granted while such a law is in force
 # (te_pa_charter_grantable, te_pa_can_declare_charter, te_pa_sa_can_charter_row).
 #
-# On the country: te_pa_ch_forbid 1 while such a law was in force at its last pulse (the latch: a change from none to
-#   one is seen once however the law arrived, enacted, imposed or by a revolution, and one such law replacing the
-#   other is no change), te_pa_ch_legit_until (the month grandfathering's legitimacy cost ends), te_pa_ch_law (the
-#   law's table number, staged for the lines and dropped in the same effect).
+# What asks for the decision is a charter standing undecided under such a law (te_pa_ch_undecided: chartered and not
+#   grandfathered), not the law's arrival: so it is asked however the law arrived (enacted, imposed, a revolution),
+#   once, since both answers leave no charter undecided; one such law replacing the other asks nothing; and a charter
+#   that arrives undecided later (with its firm, or a civil war's winner that latched nothing of the loser's) is asked
+#   about too. (Review of 2026-12-01: a latch on the law's arrival let a rebel side that had come under such a law
+#   with no charters of its own win and keep the loser's charters under it, undecided, for good.)
+# On the country: te_pa_ch_asked 1 while a player's te_pa.5 is out (set before it fires, dropped by its answer, by no
+#   such law being in force, and by a civil war's win, te_pa_repair_after_civil_war, whose loser's event dies with
+#   it), te_pa_ch_legit_until (the month grandfathering's legitimacy cost ends), te_pa_ch_law (the law's table number,
+#   staged for the lines and dropped in the same effect).
 # On the firm: te_pa_ch_until, the month a grandfathered charter ends (unset for any other charter).
 # Ledger verbs: 255 loses its monopoly charter: <law> forbids monopolies; 256 keeps it ten more years under <law> and
 # counts it in its government's favor (size: the Favor); 257 loses it: its ten years under <law> are out.
 # ---------------------------------------------------------------------------
 
-# Country scope, te_pa_monthly (the rule on; scope:te_pa_home): the latch, the grandfathered charters' month and the
-# legitimacy cost's one refresh site, in that order, so an AI government's choice and its cost land this pulse.
-# - A law that forbids monopolies newly in force, with a charter standing: te_pa.5 for a player (the latch set first,
-#   so nothing fires it twice), the AI's choice at once. A country that sat under such a law with charters when this
-#   shipped sees it once, at its first pulse.
+# Country scope, te_pa_monthly (the rule on; scope:te_pa_home): the decision, the grandfathered charters' month and
+# the legitimacy cost's one refresh site, in that order, so an AI government's choice and its cost land this pulse.
+# - A law that forbids monopolies in force, with a charter standing undecided: te_pa.5 for a player (te_pa_ch_asked set
+#   first, so nothing fires it again while it is out), the AI's choice at once. A country that sat under such a law
+#   with charters when this shipped sees it once, at its first pulse.
 # - Each grandfathered charter: the sunset dropped once no such law is in force (the country left every one, or the
 #   firm moved to a country with none: it stands as any charter, and a law that comes back is a new event); at its
 #   ten years, its end (257); otherwise, from the month after the choice (the engine's one strip comes within days of
@@ -1258,27 +1264,27 @@ te_pa_ch_monthly = {
 	if = {
 		limit = { te_pa_gen_forbids_monopoly = yes }
 		if = {
-			limit = { NOT = { var:te_pa_ch_forbid ?= 1 } }
-			set_variable = { name = te_pa_ch_forbid value = 1 }
+			limit = {
+				NOT = { has_variable = te_pa_ch_asked }
+				any_company = { te_pa_ch_undecided = yes }
+			}
 			if = {
-				limit = { any_company = { has_variable = te_pa_charter } }
-				if = {
-					limit = { is_ai = no }
-					trigger_event = { id = te_pa.5 popup = yes }
-				}
-				else_if = {
-					limit = { te_pa_ch_ai_keeps = yes }
-					te_pa_ch_keep_all = yes
-				}
-				else = {
-					te_pa_ch_end_all = yes
-				}
+				limit = { is_ai = no }
+				set_variable = { name = te_pa_ch_asked value = 1 }
+				trigger_event = { id = te_pa.5 popup = yes }
+			}
+			else_if = {
+				limit = { te_pa_ch_ai_keeps = yes }
+				te_pa_ch_keep_all = yes
+			}
+			else = {
+				te_pa_ch_end_all = yes
 			}
 		}
 	}
 	else_if = {
-		limit = { has_variable = te_pa_ch_forbid }
-		remove_variable = te_pa_ch_forbid
+		limit = { has_variable = te_pa_ch_asked }
+		remove_variable = te_pa_ch_asked
 	}
 	if = {
 		limit = { any_company = { te_pa_ch_grandfathered = yes } }
@@ -1298,6 +1304,8 @@ te_pa_ch_monthly = {
 			if = {
 				limit = { owner = { te_pa_gen_forbids_monopoly = no } }
 				remove_variable = te_pa_ch_until
+				# The chip's years left go now, not at the quarter's sync.
+				te_pa_row_sync = yes
 			}
 			else_if = {
 				limit = { te_pa_wait_over = { VAR = te_pa_ch_until } }
@@ -1366,16 +1374,17 @@ te_pa_ch_monthly = {
 }
 
 # Country scope: te_pa.5's "The law applies to all" (its default, and what a player who lets it lapse gets), and an AI
-# government's choice unless a chartered firm is Favored. Every charter ends at once (te_pa_charter_end, line 255 a
-# firm). No Favor is lost and no Grievance added: the firm fought the law already (its side on it was against,
-# te_pa_gen_side_<law>, issue #2188).
+# government's choice unless a chartered firm is Favored. Every charter undecided ends at once (te_pa_charter_end, line
+# 255 a firm); a charter already grandfathered keeps its own ten years. No Favor is lost and no Grievance added: the
+# firm fought the law already (its side on it was against, te_pa_gen_side_<law>, issue #2188).
 te_pa_ch_end_all = {
 	save_scope_as = te_pa_home
 	custom_tooltip = te_pa_ch_end_tt
 	hidden_effect = {
+		te_pa_drop = { VAR = te_pa_ch_asked }
 		set_variable = { name = te_pa_ch_law value = te_pa_gen_forbidding_law_index }
 		every_company = {
-			limit = { has_variable = te_pa_charter }
+			limit = { te_pa_ch_undecided = yes }
 			te_pa_charter_end = { VERB = 255 }
 		}
 		remove_variable = te_pa_ch_law
@@ -1383,8 +1392,9 @@ te_pa_ch_end_all = {
 }
 
 # Country scope: te_pa.5's "Existing charters stand", and an AI government's choice when a chartered firm is Favored
-# (te_pa_ch_ai_keeps). Each chartered firm keeps its charter ten more years (te_pa_ch_until; te_pa_ch_monthly ends it
-# then, or drops the sunset once no law forbids monopolies), and the monopoly the law strips is granted again now
+# (te_pa_ch_ai_keeps). Each firm whose charter is undecided keeps it ten more years (te_pa_ch_until; te_pa_ch_monthly
+# ends it then, or drops the sunset once no law forbids monopolies; a charter already grandfathered keeps its own ten
+# years, and earns nothing again), and the monopoly the law strips is granted again now
 # (te_pa_gen_charter_grant; te_pa_ch_monthly grants it again in any later month it is gone). The government earns
 # with each the Favor of a charter granted unasked (te_pa_favor_charter, read by name; line 256), and pays twice: the
 # Petty Bourgeoisie's resentment of a new charter (te_pa_charter_cost's modifier, once for all of them: two adds in one
@@ -1393,36 +1403,42 @@ te_pa_ch_end_all = {
 # applied by te_pa_ch_monthly's refresh from te_pa_ch_legit_until: at this pulse for an AI government, at the next for
 # a player's answer).
 te_pa_ch_keep_all = {
-	save_scope_as = te_pa_home
-	custom_tooltip = te_pa_ch_keep_tt
-	custom_tooltip = te_pa_ch_keep_favor_tt
-	hidden_effect = {
-		set_variable = { name = te_pa_ch_law value = te_pa_gen_forbidding_law_index }
-		every_company = {
-			limit = { has_variable = te_pa_charter }
-			set_variable = { name = te_pa_ch_until value = te_pa_ch_until_value }
-			te_pa_gen_charter_grant = yes
-			te_pa_favor_set = { BY = te_pa_favor_charter WHY = earned }
-			save_scope_value_as = { name = te_pa_l_size value = te_pa_favor_charter }
-			te_pa_ledger_firm = { VERB = 256 }
-			if = {
-				limit = {
-					exists = scope:te_pa_l_new
-					scope:te_pa_home = { has_variable = te_pa_ch_law }
+	# Nothing undecided (a second te_pa.5 answered after the first, or a law gone and back while one was out): no
+	# price for nothing kept.
+	if = {
+		limit = { any_company = { te_pa_ch_undecided = yes } }
+		save_scope_as = te_pa_home
+		custom_tooltip = te_pa_ch_keep_tt
+		custom_tooltip = te_pa_ch_keep_favor_tt
+		hidden_effect = {
+			te_pa_drop = { VAR = te_pa_ch_asked }
+			set_variable = { name = te_pa_ch_law value = te_pa_gen_forbidding_law_index }
+			every_company = {
+				limit = { te_pa_ch_undecided = yes }
+				set_variable = { name = te_pa_ch_until value = te_pa_ch_until_value }
+				te_pa_gen_charter_grant = yes
+				te_pa_favor_set = { BY = te_pa_favor_charter WHY = earned }
+				save_scope_value_as = { name = te_pa_l_size value = te_pa_favor_charter }
+				te_pa_ledger_firm = { VERB = 256 }
+				if = {
+					limit = {
+						exists = scope:te_pa_l_new
+						scope:te_pa_home = { has_variable = te_pa_ch_law }
+					}
+					scope:te_pa_l_new = { set_variable = { name = te_pa_l_law value = scope:te_pa_home.var:te_pa_ch_law } }
 				}
-				scope:te_pa_l_new = { set_variable = { name = te_pa_l_law value = scope:te_pa_home.var:te_pa_ch_law } }
+				te_pa_row_sync = yes
 			}
-			te_pa_row_sync = yes
+			remove_variable = te_pa_ch_law
 		}
-		remove_variable = te_pa_ch_law
-	}
-	ig:ig_petty_bourgeoisie ?= {
-		remove_modifier_if_exists_effect = { MODIFIER = te_pa_charter_resented }
-		add_modifier = { name = te_pa_charter_resented days = normal_modifier_time is_decaying = yes }
-	}
-	custom_tooltip = {
-		text = te_pa_ch_legit_tt
-		set_variable = { name = te_pa_ch_legit_until value = te_pa_ch_legit_until_value }
+		ig:ig_petty_bourgeoisie ?= {
+			remove_modifier_if_exists_effect = { MODIFIER = te_pa_charter_resented }
+			add_modifier = { name = te_pa_charter_resented days = normal_modifier_time is_decaying = yes }
+		}
+		custom_tooltip = {
+			text = te_pa_ch_legit_tt
+			set_variable = { name = te_pa_ch_legit_until value = te_pa_ch_legit_until_value }
+		}
 	}
 }
 

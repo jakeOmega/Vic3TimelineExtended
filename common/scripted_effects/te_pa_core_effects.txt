@@ -2158,4 +2158,11 @@ te_pa_clear_before_removal = {
 # variables do move: probe 8, the firm_revolution self-check, armed here (te_pa_debug_effects.txt).
 te_pa_repair_after_civil_war = {
 	te_pa_debug_revolution_arm = yes
+	# Issue #2202: where the revolutionaries won, a player's te_pa.5 out on the loser died with it; the mark the winner
+	# inherits would keep the charters it now holds undecided under a law that forbids monopolies from being asked
+	# about again (te_pa_ch_monthly).
+	if = {
+		limit = { var:te_cw_rebels_won ?= 1 }
+		te_pa_drop = { VAR = te_pa_ch_asked }
+	}
 }

@@ -704,12 +704,12 @@ te_pa_ch_left_value = {
 	}
 }
 
-# Country scope. How many of its firms hold a charter (te_pa.5's description), and how many beyond the four its options
-# name (scope:te_pa_ch_f1 to _f4).
+# Country scope. How many of its firms hold a charter not yet decided on (te_pa_ch_undecided; te_pa.5's description),
+# and how many beyond the four its options name (scope:te_pa_ch_f1 to _f4).
 te_pa_ch_count_value = {
 	value = 0
 	every_company = {
-		limit = { has_variable = te_pa_charter }
+		limit = { te_pa_ch_undecided = yes }
 		add = 1
 	}
 }

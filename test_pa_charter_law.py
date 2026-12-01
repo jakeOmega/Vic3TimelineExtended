@@ -13,7 +13,8 @@ monopolies"):
 
 - the generated reads of MONOPOLY_FORBIDDING: the trigger, the law's number, its name, and the monopoly's removal (a
   branch a firm type, the charter grant's building type);
-- the detection: a latch set once, before the event or the AI's choice, and dropped when no such law is in force;
+- the detection: a charter standing undecided under such a law asks for the decision, a player's event marked out
+  before it fires (and the mark dropped by its answer, by no such law, and by a revolution's win);
 - both options' effects, the sunset and its drop, the monthly grant again, and the legitimacy cost's one refresh site;
 - no new charter under such a law (the petition, its grant, Grant a Charter and its greyed reason);
 - the AI's choice, the event's weights and default;
@@ -139,7 +140,8 @@ class GeneratedTest(unittest.TestCase):
 
 
 class DetectionTest(unittest.TestCase):
-    """te_pa_ch_monthly sees a law that forbids monopolies come into force once, however it arrived."""
+    """te_pa_ch_monthly asks for the decision while a charter stands undecided under a law that forbids monopolies,
+    however the law or the charter arrived, and once: both answers leave none undecided."""
 
     @classmethod
     def setUpClass(cls):
@@ -150,36 +152,44 @@ class DetectionTest(unittest.TestCase):
         rule_on = monthly[monthly.index("else_if"):]
         self.assertIn("te_pa_ch_monthly = yes", rule_on)
 
-    def test_the_latch_is_set_once_and_before_anything_is_decided(self):
-        body = self.body
-        latched = body.index("limit = { NOT = { var:te_pa_ch_forbid ?= 1 } }")
-        self.assertLess(body.index("limit = { te_pa_gen_forbids_monopoly = yes }"), latched)
-        latch = body.index("set_variable = { name = te_pa_ch_forbid value = 1 }")
-        self.assertLess(latched, latch)
-        for decision in ("trigger_event = { id = te_pa.5 popup = yes }", "te_pa_ch_keep_all = yes",
-                         "te_pa_ch_end_all = yes"):
-            with self.subTest(decision=decision):
-                self.assertLess(latch, body.index(decision))
-
-    def test_only_with_a_charter_standing(self):
-        body = self.body
-        self.assertLess(body.index("any_company = { has_variable = te_pa_charter }"), body.index("trigger_event"))
-
-    def test_the_latch_goes_with_the_last_such_law(self):
+    def test_an_undecided_charter_under_such_a_law_asks_unless_the_event_is_out(self):
         body = flat(self.body)
-        # the outer branch: the first such law in force, or none and the latch dropped
-        self.assertIn("} } } } else_if = { limit = { has_variable = te_pa_ch_forbid } "
-                      "remove_variable = te_pa_ch_forbid }", body)
+        self.assertIn("if = { limit = { te_pa_gen_forbids_monopoly = yes } if = { limit = { NOT = { has_variable = "
+                      "te_pa_ch_asked } any_company = { te_pa_ch_undecided = yes } }", body)
+
+    def test_undecided_is_chartered_and_not_grandfathered(self):
+        # a review of 2026-12-01: a latch on the law's arrival never asked about a charter that came later (a rebel
+        # winner that had latched with none of its own, a firm passing to the country), so the charter is what asks
+        self.assertEqual(flat(block(TRUST_TRIGGERS, "te_pa_ch_undecided")),
+                         "te_pa_ch_undecided = { has_variable = te_pa_charter NOT = { has_variable = te_pa_ch_until }")
+
+    def test_the_mark_is_set_before_the_event_fires(self):
+        body = self.body
+        self.assertLess(body.index("set_variable = { name = te_pa_ch_asked value = 1 }"),
+                        body.index("trigger_event = { id = te_pa.5 popup = yes }"))
+
+    def test_the_mark_goes_with_the_last_such_law_and_with_the_answer(self):
+        body = flat(self.body)
+        self.assertIn("else_if = { limit = { has_variable = te_pa_ch_asked } remove_variable = te_pa_ch_asked }", body)
+        for name in ("te_pa_ch_end_all", "te_pa_ch_keep_all"):
+            with self.subTest(name=name):
+                self.assertIn("te_pa_drop = { VAR = te_pa_ch_asked }", block(TRUST_EFFECTS, name))
+
+    def test_a_revolutions_winner_drops_the_mark(self):
+        # the loser's te_pa.5 died with it; the winner inherits the mark (variables merge) and would never be asked
+        body = flat(block(CORE_EFFECTS, "te_pa_repair_after_civil_war"))
+        self.assertIn("if = { limit = { var:te_cw_rebels_won ?= 1 } te_pa_drop = { VAR = te_pa_ch_asked } }", body)
 
     def test_a_player_gets_the_event_an_ai_decides_at_once(self):
         body = flat(self.body)
-        self.assertIn("if = { limit = { is_ai = no } trigger_event = { id = te_pa.5 popup = yes } } "
+        self.assertIn("if = { limit = { is_ai = no } set_variable = { name = te_pa_ch_asked value = 1 } "
+                      "trigger_event = { id = te_pa.5 popup = yes } } "
                       "else_if = { limit = { te_pa_ch_ai_keeps = yes } te_pa_ch_keep_all = yes } "
                       "else = { te_pa_ch_end_all = yes }", body)
 
     def test_the_ai_keeps_them_for_a_favored_chartered_firm(self):
         body = flat(block(TRUST_TRIGGERS, "te_pa_ch_ai_keeps"))
-        self.assertEqual(body, "te_pa_ch_ai_keeps = { any_company = { has_variable = te_pa_charter "
+        self.assertEqual(body, "te_pa_ch_ai_keeps = { any_company = { te_pa_ch_undecided = yes "
                                "var:te_pa_posture ?= 1 }")
 
 
@@ -190,7 +200,7 @@ class EndTest(unittest.TestCase):
         body = flat(block(TRUST_EFFECTS, "te_pa_ch_end_all"))
         self.assertIn("save_scope_as = te_pa_home", body)
         self.assertIn("custom_tooltip = te_pa_ch_end_tt", body)
-        self.assertIn("every_company = { limit = { has_variable = te_pa_charter } te_pa_charter_end = { VERB = 255 } }",
+        self.assertIn("every_company = { limit = { te_pa_ch_undecided = yes } te_pa_charter_end = { VERB = 255 } }",
                       body)
         # the law's number staged for the lines, and dropped in the same effect
         self.assertLess(body.index("set_variable = { name = te_pa_ch_law value = te_pa_gen_forbidding_law_index }"),
@@ -234,7 +244,7 @@ class KeepTest(unittest.TestCase):
         cls.loop = flat(cls.body[cls.body.index("every_company"):cls.body.index("remove_variable = te_pa_ch_law")])
 
     def test_each_firm(self):
-        for line in ("limit = { has_variable = te_pa_charter }",
+        for line in ("limit = { te_pa_ch_undecided = yes }",
                      "set_variable = { name = te_pa_ch_until value = te_pa_ch_until_value }",
                      "te_pa_gen_charter_grant = yes",
                      "te_pa_favor_set = { BY = te_pa_favor_charter WHY = earned }",
@@ -272,6 +282,12 @@ class KeepTest(unittest.TestCase):
             with self.subTest(key=key):
                 self.assertIn(f"custom_tooltip = {key}", self.body)
 
+    def test_no_price_with_nothing_to_keep(self):
+        # a second te_pa.5 answered after the first finds every charter decided: no legitimacy, no approval
+        body = flat(self.body)
+        self.assertTrue(body.startswith("te_pa_ch_keep_all = { if = { limit = { any_company = { "
+                                        "te_pa_ch_undecided = yes } }"), body[:120])
+
 
 class GrandfatheredMonthTest(unittest.TestCase):
     """The walk of the grandfathered charters: the sunset dropped, the end at ten years, the monopoly granted again."""
@@ -290,7 +306,7 @@ class GrandfatheredMonthTest(unittest.TestCase):
     def test_the_order(self):
         walk = flat(self.walk)
         dropped = walk.index("if = { limit = { owner = { te_pa_gen_forbids_monopoly = no } } "
-                             "remove_variable = te_pa_ch_until }")
+                             "remove_variable = te_pa_ch_until te_pa_row_sync = yes }")
         ended = walk.index("else_if = { limit = { te_pa_wait_over = { VAR = te_pa_ch_until } } "
                            "te_pa_charter_end = { VERB = 257 } }")
         later = walk.index("else_if = { limit = { var:te_pa_ch_until < te_pa_ch_until_value }")
@@ -422,11 +438,14 @@ class EventTest(unittest.TestCase):
         body = flat(self.event)
         for n in range(4):
             with self.subTest(position=n):
-                self.assertIn(f"ordered_company = {{ limit = {{ has_variable = te_pa_charter }} order_by = te_pa_v_power "
+                self.assertIn(f"ordered_company = {{ limit = {{ te_pa_ch_undecided = yes }} order_by = te_pa_v_power "
                               f"position = {n} check_range_bounds = no save_scope_as = te_pa_ch_f{n + 1} }}", body)
 
     def test_the_ai_weights_follow_the_ai_rule(self):
-        self.assertIn("ai_chance = { base = 1 }", self.end)
+        # one option at weight 0 whichever way te_pa_ch_ai_keeps reads, so a country whose player leaves before
+        # answering gets the AI's answer, not a 2-to-1 draw
+        self.assertIn("ai_chance = { base = 1 modifier = { trigger = { te_pa_ch_ai_keeps = yes } factor = 0 } }",
+                      self.end)
         self.assertIn("ai_chance = { base = 0 modifier = { trigger = { te_pa_ch_ai_keeps = yes } add = 2 } }", self.keep)
 
     def test_the_text(self):
