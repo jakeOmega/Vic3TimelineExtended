@@ -44,7 +44,9 @@ MEASURED_HANGS = 8190    # the smallest seen to hang
 HARNESS_SLOTS_AND_FIXED = 32   # game_qa's overlay: its spare setup slots, te_qa_pad and te_qa_loaded (the test holds
                                # this to game_qa.overlay)
 HARNESS_SETUPS = 18            # setups named at `start`, one effect each
-OTHER_MODS = 250               # other mods in a player's playset, and any miscount of the three figures above
+OTHER_MODS = 450               # other mods in a player's playset, and any miscount of the three figures above
+                               # (the owner, 2026-11-30: about 500 left for other mods "seems reasonable for now";
+                               # release 1.4.0 left about 870, and main had 24 the night this was measured)
 
 _STRING = re.compile(r'"[^"\n]*"')
 _COMMENT = re.compile(r"#[^\n]*")
