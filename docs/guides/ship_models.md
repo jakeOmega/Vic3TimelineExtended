@@ -1,0 +1,117 @@
+# Ship models: building the mod's own 3D ships
+
+How the mod builds 3D models for its ship types instead of borrowing vanilla's (GitHub issue #2228). The first
+model is a modern guided-missile destroyer for `ship_type_guided_missile_ship`, with a 127 mm gun and two close-in
+guns as attachments. Everything below was learned building it.
+
+## Quick start
+
+```
+.venv/bin/python scripts/ship_models/build_ship_model.py destroyer_modern --preview
+```
+
+About 50 s on the dev machine, including a first-time download of io_pdx_mesh. It needs Blender 4.2 or later
+(tested on 5.3): set `VIC3_BLENDER` or `blender_exe` in `paths.local.json`, or let it find `blender` on `PATH`, under
+`/mnt/*/blender*/` or in Program Files. A Windows `blender.exe` run from WSL works; the script converts paths with
+`wslpath`. Intermediate files (bakes, logs, `.blend` files to inspect, previews) go to `VIC3_SHIP_MODEL_WORK`,
+`ship_model_work_dir` in `paths.local.json`, or `.ship_model_build/` (gitignored).
+
+The build writes the `.mesh` and `.dds` files under `gfx/models/military/navy_modular/<folder>/`; the `.asset` file
+there is hand-written. Then run `python3 scripts/generators/gen_fleet_entities.py` if the fleet block changed, and
+`test_ship_models.py`.
+
+## How vanilla stores a ship
+
+Three layers, all of which a new model needs:
+
+1. **Fleet entity block** (`gfx/map/fleet_entities/`, syntax in vanilla's `fleet_entities.md` beside it). It ties a
+   `ship_type` to a base entity and `attach`es one entity per modification level to each named locator of the base
+   mesh: the hull on `root` for `ship_mod_slot_armor`, guns and funnels for the other slots. The ship designer, the
+   map and naval battles all draw this one definition. The mod's blocks come from `gen_fleet_entities.py`; a row of
+   its `SHIPS` table that names a `MODELS` entry gets that model's base entity, motion and attach list, and keeps the
+   vanilla template's VFX, foam locator and damage decal positions.
+2. **`.asset` file**: a `pdxmesh` names the `.mesh` file and gives each sub-mesh (`meshsettings`, by exact name) its
+   textures and shader; an `entity` names the pdxmesh and its states (sounds, and for guns the `fire` state's muzzle
+   particle on the `gun` node).
+3. **`.mesh` and `.dds` files**. The mesh is Paradox's binary format (`@@b@`). The modular ships have no skeleton
+   and no animation: a base mesh is static geometry plus named locators, and the engine rolls and pitches the whole
+   ship and turns attachments to their `fire_angle`.
+
+## The pipeline
+
+`build_ship_model.py <target>` runs these steps; each script's header has the details.
+
+1. **io_pdx_mesh** (ross-g's Blender add-on) is fetched at a pinned commit into the work folder and patched for
+   Blender 5 (see "What broke"). The repo carries no copy of it.
+2. **Blender, headless** (`blender_build.py`). The model's script in `scripts/ship_models/models/` builds the geometry
+   from measurements with the helpers in `blender_kit.py` (`prism`, `stacked_prism` for sloped and raked walls with
+   window bands, `cylinder`, `dome`, `plate` for panels on a sloped wall, and the hull's loft in the model itself).
+   Every face carries a category (`hull`, `deck`, `wall`, `glass`, `vls`, `mark`, ...) that sets its color, roughness,
+   and its country-color and night-glow masks. All parts that share an atlas are smart-projected into one UV layout
+   (the hull's islands scaled to 0.6, since plain plating needs fewer texels), and Cycles bakes four passes: albedo,
+   material properties, masks and ambient occlusion, with the ship's weapons standing on their locators so they cast
+   occlusion. The parts are then exported with io_pdx_mesh.
+3. **DDS** (`bake_to_dds.py`, the repo's `.venv`, Pillow 11.2+). Diffuse = albedo × AO (floor 0.40) × a faint
+   large-scale mottle; properties, normal and color mask in the layout below. DXT5 (DXT1 for the mask) with full mip
+   chains.
+4. **Install**: meshes and textures are copied into the target's folder.
+5. **`--preview`** (`preview.py`): imports the installed meshes, reads their textures from the `.asset`, puts each
+   weapon on its locator as the fleet block would, and renders side, top, quarter and close views with EEVEE. Read
+   these before any game launch.
+
+`pdx_mesh_names.py` lists a mesh's sub-mesh and locator names with the stdlib alone; `test_ship_models.py` uses it.
+
+## Conventions a model must follow
+
+- **Axes and scale.** In Blender: x is the beam (+x is port, as vanilla's `*_l_*` locators are), y the length with
+  the bow at −y, z up, the waterline at z = 0. io_pdx_mesh converts to the game's y-up, −z-forward space. Vanilla's
+  destroyer is 9.6 units long; keep a model near its template's size so the template's foam and damage effects fit.
+  The destroyer is drawn at about 16 m to the unit.
+- **Names.** Export sub-meshes as `LOD_Group|LOD_0|<part>_0` (the exporter takes Blender's mesh data name, which
+  `make_exportable` sets); the `.asset`'s `meshsettings name` must match exactly. io_pdx_mesh's *import* flattens `|`
+  to `_`, so a re-imported vanilla mesh needs its names put back before export.
+- **Texture names are global.** The engine finds a texture by file name across `gfx/models/`, not by folder: vanilla's
+  destroyer asset names `flag_wrinkles_diffuse.dds`, which lives in `gfx/models/utility/`. So every mod texture needs a
+  `te_` name no vanilla file has, and vanilla's flag and hull-damage textures can be named bare.
+- **Texture channels** (from `pdxmesh.shader` and `UnpackRRxGNormal`):
+  - diffuse: RGB color; alpha must stay above 0 (the shader clips at 0.001).
+  - properties (`texture_specular`): R 255 as vanilla's, G specular, B metalness, A roughness.
+  - normal: x in G, y in A (y is flipped), B is the night-light glow under `EMISSIVE_NIGHT`; flat is 128/128.
+  - color mask (`texture = { ... index = 6 }`): R, G, B tint the diffuse by the country's first, second and third
+    unit colors under `UNIT_COLOR`. Paint the masked area light: the shader multiplies the diffuse by the color.
+  - Sides must be multiples of 4 (the `dds-dimensions` CI job).
+- **Hull UV set 2.** The hull's shader (`DYNAMIC_SHIP_SHADER`) places damage decals in the second UV set, a side
+  projection: u ≈ 0.5 − 0.1035 × (Blender y), v ≈ 0.728 − 0.1 × z on the sides and 0.31 + 0.25 × x on the deck (in the
+  game's v; Blender's is 1 − v). `destroyer_modern.build_hull` writes it.
+- **The ensign.** A two-sided grid on the `standard_flag_basic` shader with `COA_TEXTURE`; UV sets 1 and 2 both run 0
+  to 1 across the flag with u = 0 at the hoist, because the wave grows with UV set 2's u.
+- **Weapons** have their barrel along −y and a `gun` locator at the muzzle, which the entity's `fire` event names.
+- **Vanilla's signal flags** (`flagship_signalflags_entity`) hang from vanilla's masts; a model of our own drops them.
+
+## Adding a model
+
+1. Write `scripts/ship_models/models/<name>.py` on the pattern of `destroyer_modern.py`: `build_hull`, `build_base`,
+   `build_flag`, `LOCATORS`, `MOUNTS`, optionally `procedural` for painted details. Add a target to `TARGETS` in
+   `build_ship_model.py` and a branch in `blender_build.py`.
+2. Build with `--preview` until the renders look right.
+3. Write the `.asset` beside the built files, copying the destroyer's.
+4. Add a `MODELS` entry and name it on the `SHIPS` rows in `gen_fleet_entities.py`; run the generator.
+5. `test_ship_models.py`, `preflight.py`, then an in-game look (`docs/testing/ship-models-playtest.md`).
+
+## What broke, and the numbers
+
+- **io_pdx_mesh 0.91 on Blender 5.3** (Python 3.13): `from imp import reload` fails (no `imp` module); the importer
+  sets `Material.shadow_method` and `blend_method`, both gone. Its export looks up each vertex with `list.index`,
+  quadratic in the vertex count: vanilla's 30,000-vertex destroyer base took minutes. `IO_PDX_PATCHES` fixes all three.
+- **N-gons**: the exporter's tangent pass (`calc_tangents`) takes tris and quads only; `make_exportable` triangulates
+  larger faces (ear clipping, for concave ones such as the breakwater).
+- **Face winding**: orienting faces by "away from the section's centre" flipped six faces at the narrow bow, where
+  the outward normal is mostly along y; they baked the deck's color. The hull loft winds by construction order instead.
+- **Round trip**: vanilla's `destroyer_base.mesh` imported and re-exported unchanged keeps every vertex, sub-mesh and
+  locator. The export drops `sfs` (a per-UV-set float pair vanilla's newer meshes carry) and the object's `lodperc`,
+  and writes locators as position + quaternion (`p`, `q`) where vanilla writes a 4×4 `tx`. 2,302 of vanilla's 3,511
+  meshes have no `sfs`, so the engine reads meshes without it.
+- **Sizes**: the destroyer is 2,062 triangles of base, 2,852 of hull and 384 of ensign (vanilla's destroyer base alone
+  is 30,576 at LOD 0); its atlas is 1024 px (4.8 MB in four DDS files) and the weapons' 512 px (1.2 MB). One LOD only.
+- **Time**: the pipeline, from a working Blender to the first in-game build, took one session; a second model of the
+  same kind should take an hour or two of measuring and preview rounds.
