@@ -718,7 +718,7 @@ class TestWiring(unittest.TestCase):
         self.assertIn("te_demog_um_nexus_refresh = yes", on.split("te_demog_um_monthly_on_action = {")[1].split("\n}")[0])
         self.assertIn("te_demog_um_monthly_on_action", on.split("on_monthly_pulse_state = {")[1].split("\n}")[0])
         nexus = text("common/on_actions/extra_on_actions.txt").split("mind_upload_nexus_on_action = {")[1].split("\n}")[0]
-        self.assertLess(nexus.index("mind_upload_nexus_construction = yes"), nexus.index("te_demog_um_nexus_refresh = yes"))
+        self.assertLess(nexus.index("generic_wonder_construction_base = { WONDER = mind_upload_nexus "), nexus.index("te_demog_um_nexus_refresh = yes"))
         # the civil war's repair (review A-C1)
         won = text("common/on_actions/te_civil_war_on_actions.txt").split("te_civil_war_on_won = {")[1].split("\n}")[0]
         self.assertIn("te_demog_um_repair_after_civil_war = yes", won)

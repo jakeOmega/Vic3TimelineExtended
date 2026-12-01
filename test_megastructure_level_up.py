@@ -10,8 +10,9 @@ level, and owned and unowned wonders disagree (seen in game, 2026-10-02):
 
 An owned wonder is therefore rebuilt at its level + 1 (remove, then build at
 that level) instead of being asked for a level, and an unowned one keeps the
-current-level-plus-one chain. Each wonder's wrapper in extra_effects.txt says
-which form it needs, and that flag must agree with the building's
+current-level-plus-one chain. Each wonder's call of
+generic_wonder_construction_base, from its on_action in extra_on_actions.txt,
+says which form it needs, and that flag must agree with the building's
 `ownership_type`.
 """
 
@@ -22,6 +23,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 EFFECTS = ROOT / "common" / "scripted_effects" / "extra_effects.txt"
 BUILDINGS = ROOT / "common" / "buildings" / "extra_buildings.txt"
+ON_ACTIONS = ROOT / "common" / "on_actions" / "extra_on_actions.txt"
 
 WONDERS = [
     "space_elevator",
@@ -78,19 +80,19 @@ def _ownership_type(wonder):
 
 
 def _rebuild_flag(wonder):
-    match = re.search(
-        rf"^{wonder}_construction\s*=\s*\{{\s*generic_wonder_construction_base"
-        rf"\s*=\s*\{{([^}}]*)\}}\s*\}}",
-        _read(EFFECTS),
-        re.M,
+    """The REBUILD its on_action passes (one call per wonder: no wrapper effect, which
+    would count against the engine's scripted-effect ceiling)."""
+    calls = re.findall(
+        rf"\bgeneric_wonder_construction_base\s*=\s*\{{([^}}]*\bWONDER\s*=\s*{wonder}\s[^}}]*)\}}",
+        _read(ON_ACTIONS),
     )
-    assert match is not None, f"{wonder}_construction wrapper not found"
-    flag = re.search(r"REBUILD\s*=\s*(\w+)", match.group(1))
+    assert len(calls) == 1, f"{wonder}: {len(calls)} construction calls"
+    flag = re.search(r"REBUILD\s*=\s*(\w+)", calls[0])
     return flag.group(1) if flag else None
 
 
 class MegastructureLevelUpTests(unittest.TestCase):
-    def test_every_wrapper_declares_its_level_up_form(self):
+    def test_every_call_declares_its_level_up_form(self):
         for wonder in WONDERS:
             with self.subTest(wonder=wonder):
                 self.assertIn(_rebuild_flag(wonder), ("yes", "no"))

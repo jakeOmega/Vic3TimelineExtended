@@ -2765,7 +2765,7 @@ Script values (`common/script_values/`) evaluate mathematical expressions with t
 - `extended_timeline_add_specified_building_level` — Creates building with correct ownership (handles subjects)
 
 **`extra_effects.txt`** — Wonder construction, private investment, bloc unity:
-- `space_elevator_construction`, `solar_collector_construction`, `orbital_battlestation_construction`, `mind_upload_nexus_construction`
+- `generic_wonder_construction_base = { WONDER = <name> MAX_LEVEL = <n> REBUILD = yes|no }`, each megaproject's monthly construction tick
 - `expand_building_private_construction`, `expand_random_building`, `queue_more_private_investment`
 
 **`banking_cycle_effects.txt`** — `banking_cycle_random_event_effect`, `banking_cycle_advance_variables` (uses `banking_random_nudge_down/up_value`), `banking_cycle_check_and_execute_crash` (uses `banking_crash_chance_multiplier_value`)
