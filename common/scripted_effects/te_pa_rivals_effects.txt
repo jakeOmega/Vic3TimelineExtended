@@ -374,8 +374,9 @@ te_pa_rv_by_shown = {
 	}
 }
 
-# Company scope, te_pa_watch_write: the Watch line's item, a holding the state knows of under pressure whose strength
-# stands within te_pa_rv_watch_line below its ceiling (one more attack would put it above and wear it down). The first
+# Company scope, te_pa_watch_write: the Watch line's item, a holding the state knows of under pressure, still
+# pressable, whose strength stands within te_pa_rv_watch_line below its ceiling (one more attack would put it above
+# and wear it down). The first
 # such holding in the card's order (cartel, press, company town, laboratory): te_pa_watch_rv 1, which (te_pa_watch_rv_h:
 # 1 cartel, 2 press, 3 town, 4 laboratory) and how far below (te_pa_watch_rv_gap).
 te_pa_rv_watch_write = {
@@ -396,6 +397,7 @@ te_pa_rv_watch_try = {
 			NOT = { te_pa_st_hidden = { H = $H$ } }
 			te_pa_v_$H$ > 0
 			te_pa_rv_cut_$H$ > 0
+			te_pa_rv_pressable = { H = $H$ }
 			has_variable = te_pa_$H$_ceil
 		}
 		set_variable = { name = te_pa_rv_w_s value = te_pa_v_$H$ }
