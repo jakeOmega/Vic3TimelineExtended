@@ -1,0 +1,24 @@
+﻿# ======================================================================
+#  PRIVATE ACTORS: the Favor price of a request to a firm
+#  (docs/systems/mod_systems/private_actors.md § Favor, "The laws' discount"; pa5, the owner, 2026-12-01: "Another idea
+#  for a modifier - favor cost for actions. Something like neocameralism could reduce the favor cost of asking firms to
+#  do stuff. I think this builds the right incentive structure for that law - you are less able to restrain companies
+#  by lawsuits, but gain more from their favor.")
+#  The court's pattern (te_pa_court_modifier_types.txt, a file of its own so each header stays true): the law carries
+#  the number, so its tooltip states it. Script reads the country's sum (te_pa_favor_values.txt, te_pa_fv_law_factor)
+#  and applies it; the engine applies nothing itself.
+# ======================================================================
+
+# How much the Favor price of every request to a firm moves under the country's laws: -0.5 is half price. It multiplies
+# what the request's own terms give, after their floor of half the base and before the rounding and the hold at Favor's
+# most, for all seven: Ease the Cartel, Stand Down, Back This Law, Back the Groups in Government, Invest Here, Keep the
+# Peace, Leave Them Be. The sum is held to te_pa_fv_law_price_min (-0.9, a guard, not a balance figure) to
+# te_pa_fv_law_price_max (1), and no price is below 1 (te_pa_fv_price_least). Neocameralism -0.5, Contracted
+# Administration -0.25, together -0.75. A lower price is good for the government that reads it.
+country_firm_favor_price_mult = {
+	color = bad
+	percent = yes
+	decimals = 0
+	script_only = yes
+	game_data = { ai_value = 0 }
+}

@@ -151,14 +151,53 @@ te_pa_fv_by_hostile = { value = te_pa_favor_hostile multiply = -1 }
 
 # ---------------------------------------------------------------------------
 # F3 and F8, the requests: price = base x (1 + against), against its goal or stance, the law that governs what it
-# touches (F8) and a tenth a point of Grievance; never below te_pa_fv_mult_floor of the base. Rounded.
+# touches (F8) and a tenth a point of Grievance; never below te_pa_fv_mult_floor of the base; then times the laws'
+# factor (pa5, te_pa_fv_law_factor, below). Rounded.
 # ---------------------------------------------------------------------------
 # Each price is held to Favor's most (te_pa_favor_max, 100), Grievance's tenths included, so a request is never one
 # no Favor could buy (a chartered cartel above about strength 50, or a firm with Grievance, priced above it); the
-# hover says when the hold is what it pays (te_pa_fv_cap_tt). The coordinator's call, review finding 8.
+# hover says when the hold is what it pays (te_pa_fv_cap_tt). The coordinator's call, review finding 8. And to at
+# least te_pa_fv_price_least (pa5), so the laws' discount never rounds a request to nothing; the hover says so where
+# it holds (te_pa_fv_cap_tt).
 
 te_pa_fv_griev_step = 0.1
 te_pa_fv_mult_floor = 0.5
+
+# pa5, the laws' discount (the owner, 2026-12-01: "Something like neocameralism could reduce the favor cost of asking
+# firms to do stuff ... you are less able to restrain companies by lawsuits, but gain more from their favor"): every
+# request's price is multiplied by te_pa_fv_law_factor, 1 plus the country's script-only country_firm_favor_price_mult
+# (te_pa_favor_modifier_types.txt; Neocameralism -0.5, Contracted Administration -0.25: together -0.75, a quarter of
+# the price), the sum held to te_pa_fv_law_price_min and te_pa_fv_law_price_max (never more than double). It comes
+# after the request's own terms and their floor, so the floor reads on the request's own terms (half its base) and a
+# law's discount is a real one on top of whatever those give. Then the rounding, then the hold to 1 and Favor's most
+# (te_pa_fv_price_<req>), whose notes (te_pa_fv_cap_tt) read the discounted price; every reader (the buttons, their
+# greyed reasons, the spend, the ledger's size, an AI government's choice) reads te_pa_fv_price_<req>, so all agree.
+# The owner, 2026-12-01, on a first draft that held the two laws together at -50%: "I might remove this - those laws
+# would in practice be paired together often. If it is overpowered, we might want other benefits cut or penalties
+# added. But Contracted Administration is currently kinda bad anyway, to be honest."
+# te_pa_fv_law_price_min is a guard, not a balance figure: it keeps a price above nothing should more carriers be
+# added. No law reaches it today (the most is -0.75).
+te_pa_fv_law_price_min = -0.9
+te_pa_fv_law_price_max = 1
+# The least any request costs, in Favor: at the guard, a base of 10 at its floor of 5 comes to 0.5, which rounding
+# could take to 0.
+te_pa_fv_price_least = 1
+# Country scope. The laws' part, -0.9 to 1.
+te_pa_fv_law_price_extra = {
+	value = modifier:country_firm_favor_price_mult
+	min = te_pa_fv_law_price_min
+	max = te_pa_fv_law_price_max
+}
+# Company scope (the firm asked). What its country's laws multiply a request's price by, 0.1 to 2.
+te_pa_fv_law_factor = {
+	value = 1
+	owner = { add = te_pa_fv_law_price_extra }
+}
+# Company scope. The laws' part, signed (the hovers' line: below 0 the price is that much less).
+te_pa_fv_law_part = {
+	value = te_pa_fv_law_factor
+	subtract = 1
+}
 
 # Ease the Cartel: five years without restricting supply. Base 20 + its strength / 2.5 (20 to 60).
 te_pa_fv_ease_base = 20
@@ -208,10 +247,12 @@ te_pa_fv_price_ease_full = {
 	add = 1
 	min = te_pa_fv_mult_floor
 	multiply = te_pa_fv_ease_base_value
+	multiply = te_pa_fv_law_factor
 	round = yes
 }
 te_pa_fv_price_ease = {
 	value = te_pa_fv_price_ease_full
+	min = te_pa_fv_price_least
 	max = te_pa_favor_max
 }
 # The modifier's multiplier while eased (te_pa_cartel_mult_value), and the Funds' plain rate (te_pa_cartel_funds_factor).
@@ -262,10 +303,12 @@ te_pa_fv_price_down_full = {
 	add = 1
 	min = te_pa_fv_mult_floor
 	multiply = te_pa_fv_down_base
+	multiply = te_pa_fv_law_factor
 	round = yes
 }
 te_pa_fv_price_down = {
 	value = te_pa_fv_price_down_full
+	min = te_pa_fv_price_least
 	max = te_pa_favor_max
 }
 
@@ -292,10 +335,12 @@ te_pa_fv_price_back_full = {
 	add = 1
 	min = te_pa_fv_mult_floor
 	multiply = te_pa_fv_back_base
+	multiply = te_pa_fv_law_factor
 	round = yes
 }
 te_pa_fv_price_back = {
 	value = te_pa_fv_price_back_full
+	min = te_pa_fv_price_least
 	max = te_pa_favor_max
 }
 
@@ -332,10 +377,12 @@ te_pa_fv_price_gov_full = {
 	add = 1
 	min = te_pa_fv_mult_floor
 	multiply = te_pa_fv_gov_base
+	multiply = te_pa_fv_law_factor
 	round = yes
 }
 te_pa_fv_price_gov = {
 	value = te_pa_fv_price_gov_full
+	min = te_pa_fv_price_least
 	max = te_pa_favor_max
 }
 te_pa_fv_gov_again_value = {
@@ -530,6 +577,10 @@ te_pa_fv_act_price_gov = { value = 0 scope:te_pa_act_firm ?= { add = te_pa_fv_pr
 te_pa_fv_act_cm_amount = { value = 0 scope:te_pa_act_firm ?= { add = te_pa_fv_cm_total_now } }
 te_pa_fv_act_cm_secret = { value = 0 scope:te_pa_act_firm ?= { add = te_pa_fv_cm_secret_share } }
 te_pa_fv_act_griev = { value = 0 scope:te_pa_act_firm ?= { add = te_pa_fv_griev_against } }
+# pa5: the laws' part of the price, as the hover's line gives it (te_pa_fv_t_law_less_tt, _more_tt): how much less, or
+# how much more, the whole price is under the firm's country's laws.
+te_pa_fv_act_law_less = { value = 0 scope:te_pa_act_firm ?= { subtract = te_pa_fv_law_part } }
+te_pa_fv_act_law_more = { value = 0 scope:te_pa_act_firm ?= { add = te_pa_fv_law_part } }
 te_pa_fv_act_ease_strength = { value = 0 scope:te_pa_act_firm ?= { add = te_pa_cartel_shown_value } }
 te_pa_fv_mv_pts_law = { value = 0 scope:te_pa_mv_firm ?= { add = te_pa_fv_pts_law } }
 te_pa_fv_mv_law_unasked = {
@@ -625,10 +676,12 @@ te_pa_fv_price_inv_full = {
 	add = 1
 	min = te_pa_fv_mult_floor
 	multiply = te_pa_fv_inv_base
+	multiply = te_pa_fv_law_factor
 	round = yes
 }
 te_pa_fv_price_inv = {
 	value = te_pa_fv_price_inv_full
+	min = te_pa_fv_price_least
 	max = te_pa_favor_max
 }
 te_pa_fv_by_inv = { value = te_pa_fv_price_inv multiply = -1 }
@@ -703,10 +756,12 @@ te_pa_fv_price_peace_full = {
 	add = 1
 	min = te_pa_fv_mult_floor
 	multiply = te_pa_fv_peace_base
+	multiply = te_pa_fv_law_factor
 	round = yes
 }
 te_pa_fv_price_peace = {
 	value = te_pa_fv_price_peace_full
+	min = te_pa_fv_price_least
 	max = te_pa_favor_max
 }
 te_pa_fv_by_peace = { value = te_pa_fv_price_peace multiply = -1 }
@@ -796,10 +851,12 @@ te_pa_fv_price_leave_full = {
 	add = 1
 	min = te_pa_fv_mult_floor
 	multiply = te_pa_fv_leave_base
+	multiply = te_pa_fv_law_factor
 	round = yes
 }
 te_pa_fv_price_leave = {
 	value = te_pa_fv_price_leave_full
+	min = te_pa_fv_price_least
 	max = te_pa_favor_max
 }
 te_pa_fv_by_leave = { value = te_pa_fv_price_leave multiply = -1 }
