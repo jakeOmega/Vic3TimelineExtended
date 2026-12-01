@@ -1,4 +1,5 @@
-"""Dump or diff per-country script state in a Victoria 3 save: variables, modifiers, journal entries, laws; states too.
+"""Dump or diff per-country script state in a Victoria 3 save: variables, modifiers, journal entries, laws; states,
+buildings, companies and script containers too.
 
 Read-only, and needs nothing but the .v3 file, except for law groups (below).
 Built for questions a save answers at once and a running game answers slowly;
@@ -18,6 +19,10 @@ Usage:
     save_country_probe.py --diff before.v3 after.v3 --states --var '^gm_(premigration|migrated)$'
     save_country_probe.py [save.v3] --buildings te_construction_market_site [--owner USA] [--json]
     save_country_probe.py --diff before.v3 after.v3 --buildings steel_mill --state STATE_RUHR
+    save_country_probe.py [save.v3] --companies --var '^te_pa_(favor|goal|camp_law)$' [--sort te_pa_favor] [--json]
+    save_country_probe.py [save.v3] --containers --owner BYZ --tag-re '^te_pa_ledger$' --var '^te_pa_l_'
+    save_country_probe.py [save.v3] --tag BYZ --var '^te_pa_ledger_view$' --expand
+    save_country_probe.py --diff before.v3 after.v3 --companies --type '^company_krupp$'
 
 With no save named, the newest in the save folder is read. A country is shown if
 it matches every filter given: --tag (repeatable), --var / --modifier (a regex; it
@@ -69,6 +74,30 @@ build with other goods reads the wrong names. Built for the triage that read
 every Construction Site by age with a scratch scanner, the third session to
 write one (#933, #1050). On a 1948 save of 16,959 buildings, one type reads in
 about 10 s and 700 MB of memory (the 275 MB gamestate is read whole).
+
+--companies reads the companies instead (#2159): each one's id, type, owner,
+variables and variable lists, a company reference shown with the type it
+resolves to and its owner (company#44(company_dmc/FRA): the mod's basic company
+types recur from country to country) and a country reference with its tag.
+--owner (a tag, repeatable), --type (a regex over company types) and --var
+narrow it; with --var a company holding none of the names is not shown. When
+--var names at most 12 variables and lists, they print as one table, a row a
+company (owner, type, id, then a column a name, `-` where the company holds
+none; a list's column ends `[]`); otherwise a block a company. Rows go by owner,
+type and id, or with --sort VAR by that variable, highest first. --containers
+reads the script containers that hold a tag the same way, each with its parent:
+--owner is the parent country, --tag-re a regex over the tag. --json writes the
+rows (script values as numbers, references resolved as printed) with the column
+names; --diff follows the ids across two saves. Both read a binary .v3, the raw
+gamestate out of one, or a plain-text save (debug mode writes these, the
+harness's AI games among them): the only modes here that read plain text, in
+about 15 s for a 205 MB save (a few seconds for a binary one). --expand, with countries,
+prints beneath each country every script container its shown variables and list
+items name, a list's in saved order: `--tag BYZ --var '^te_pa_ledger_view$'`
+is a country's Private Actors ledger, newest first. Built for Private Actors,
+which keeps a firm's record as company variables and its tab's rows, ledger and
+Abroad rows as containers on country lists; the decoders are pa_save_scan.py's,
+so the two tools read every value alike.
 
 Law groups are not in the save. They come from the `group =` of each law
 definition, read with brace depth tracked: vanilla's common/laws (the game
@@ -123,16 +152,21 @@ check_save_history_order.py).
             container#<id>, state#<id> and character#<id>: gm_shadow holds a
             container, gm_name_char a character (one of three ids it held had a
             live character record; the script guards it with `exists`, as a
-            monument's namesake can be dead). An entry with no 0x00f0 at all
-            (event names such as rubber_events.1, beside a 0x0385 integer) prints
-            flag. Other kinds print raw, 0x....:<value>.
+            monument's namesake can be dead). Kinds 0x5c7b and 0x3341 are a
+            company and an interest group (pa_save_scan.py, #2159). A reference
+            to id 0 is saved with no 0x00db, as a zero script value is (verified
+            for a company: company 0's te_pa_row names a container whose
+            te_pa_r_firm has no value), and prints <kind>#0. An entry with no
+            0x00f0 at all (event names such as rubber_events.1, beside a 0x0385
+            integer) prints flag. Other kinds print raw, 0x....:<value>.
 
   variable lists (in the same 0x0555 block, beside the variable data; worked out 2026-10-03 on a 1.14.5 save)
             0x0555 = { 0x00f0 = { ... }  0x0351 = { { 0x001b = "<name>"
                          0x0352 = { 0x00e1 = <kind> 0x00db = <id> }  ... 0x006d = { <n> ... } } ... }
                        0x0583 = { ... } }
             Items keep their saved order. Item kinds are the variables' own: 0x0360 a script container,
-            0x01b7 a state, 0x333c a country, 0x3345 a character; any other prints as `0x....#<id>`.
+            0x01b7 a state, 0x333c a country, 0x3345 a character, 0x5c7b a company, 0x3341 an interest
+            group; any other prints as `0x....#<id>`.
             0x0583 holds the maps (not decoded). A state id is the id of the state's record (below);
             a country's list of states prints `state#<id>`, and --state <id> reads one.
 
@@ -261,6 +295,18 @@ check_save_history_order.py).
             The owner is the state's (0x2840 of its record); a building keeps none
             of its own that this tool decodes (0x2fd0 = { <id> } is not decoded).
 
+  companies, script containers (#2159; read on the owner's 1882 game, a 1.15.2 save, 2026-11-28)
+            0x5c81 = { 0x05ab = { u32:<id> = { 0x2840 = u32:<owner>  0x5c80 = "<type>"  0x0555 = { ... } ... } } }
+            0x6553 = { 0x05ab = { u32:<id> = { 0x0555 = { ... }  0x0087 = { 0x00e1 = <kind>  0x00db = <id> }
+                                               0x01cf = { "<tag>" } ... } } }
+            Variables and lists laid out as a country's. Checked by round trip on that save's 88 companies:
+            each firm's te_pa_row names a container whose te_pa_r_firm names the firm back. Ids carry the
+            reuse counter in the top byte, as countries' do (company#16777268). A parent of 0x333c is a
+            country (5,142 of the save's 5,371 containers; 5 had a state, 224 none). The rest of the layout,
+            and a plain-text save's names for the same keys (companies={ database={ <id>={ country=
+            company_type= variables= } } }, script_container_manager={ database={ <id>={ variables= parent=
+            tags= } } }), in pa_save_scan.py's BINARY LAYOUT and TEXT LAYOUT; its readers are the ones used.
+
   More databases (treaty articles, treaties, technology, buildings), the
   gamestate's own date (autosaves have no meta) and the text-save names of
   their tokens: the BINARY LAYOUT of save_world_report.py.
@@ -286,8 +332,10 @@ KEY_DEF, KEY_VARS, KEY_DATA, KEY_NAME, KEY_VAL, KEY_KIND = 0x07DD, 0x0555, 0x00F
 KEY_MODS, KEY_MODLIST, KEY_MODNAME = 0x333B, 0x0D00, 0x0C1F
 # Variable lists: a sibling of the variable data, `0x0351 = { { 0x001b = "name" (0x0352 = { kind id })... 0x006d = {n} } }`.
 KEY_LIST, KEY_LIST_NAME, KEY_LIST_ITEM = 0x0351, 0x001B, 0x0352
-# Reference kinds, shared by list items and variables (a country variable keeps its own form, for the tag).
-LIST_KINDS = {0x0360: "container", 0x01B7: "state", 0x333C: "country", 0x3345: "character"}
+# Reference kinds, shared by list items and variables (a country variable keeps its own form, for the tag). A company
+# and an interest group are pa_save_scan.py's (#2159).
+LIST_KINDS = {0x0360: "container", 0x01B7: "state", 0x333C: "country", 0x3345: "character", 0x5C7B: "company",
+              0x3341: "interest_group"}
 KIND_VALUE, KIND_COUNTRY, KIND_BOOL = 0x02D2, 0x333C, 0x0500
 KIND_FLAG = KEY_NAME  # a `flag:x` value: its text sits under the name key's own token
 FLAG_TAG_HOLDER, FLAG_REVOLUTIONARY = 0x538B, 0x4386
@@ -448,8 +496,10 @@ def read_variables(items):
             out[name[1]] = round(val[1] / FIXED, 3) if val and val[0] == "int" else 0.0
         elif kind == ("tok", KIND_FLAG) and flag and flag[0] == "str":
             out[name[1]] = f"flag:{flag[1]}"
-        elif kind == ("tok", KIND_COUNTRY) and val and val[0] == "int":
-            out[name[1]] = ("country", val[1])
+        elif kind == ("tok", KIND_COUNTRY) and (val is None or val[0] == "int"):
+            out[name[1]] = ("country", val[1] if val else 0)  # a reference to id 0 is saved with no value
+        elif kind and kind[0] == "tok" and kind[1] in LIST_KINDS and val is None:
+            out[name[1]] = f"{LIST_KINDS[kind[1]]}#0"
         elif val is None:
             out[name[1]] = "flag"
         elif kind == ("tok", KIND_BOOL) and val in (("int", 0), ("int", 1)):
@@ -1047,14 +1097,20 @@ def describe(rec, tags, filters, indent="  "):
     return "\n".join(lines)
 
 
-def report(save_path, filters, groups=None):
+def report(save_path, filters, groups=None, expand=False):
+    """expand: print beneath each country the script containers its shown variables and lists name (#2159)."""
     save = Save(save_path, filters, groups)
     recs = save.select()
+    world = ScriptWorld(save_path, blob=save.blob) if expand and filters.shows("vars") else None
     print(f"{save_path}  [{save_date(save_path, save.blob)}]  {len(save.tags)} country blocks, {len(recs)} shown")
     if save.law_warning and filters.shows("laws"):
         print(f"  WARNING: {save.law_warning}")
+    for warning in world.warnings if world else ():
+        print(f"  WARNING: {warning}")
     for rec in sorted(recs.values(), key=lambda r: (r["tag"], r["id"])):
         print(describe(rec, save.tags, filters))
+        if world:
+            print("\n".join(expand_lines(rec, world)))
 
 
 def state_order(rec):
@@ -1585,6 +1641,343 @@ def diff_buildings(before, after, filters, goods=None):
     print(f"{len(wanted)} buildings compared: {changed} changed, {gone} gone, {new} new")
 
 
+# ---------------------------------------------------------------- companies and script containers (#2159)
+# The decoders are pa_save_scan.py's, which reads both databases for Private Actors' balance table, so the two tools
+# read every value alike (its BINARY LAYOUT and TEXT LAYOUT). That module imports this one, so it is imported on use.
+WORLD_KINDS = ("companies", "containers")
+WORLD_REF_RE = re.compile(r"^(company|country)#(\d+)$")
+TABLE_MAX_COLUMNS = 12  # --var naming more variables and lists than this prints a block a record, not a table
+
+
+def _pss():
+    import pa_save_scan
+
+    return pa_save_scan
+
+
+def fixed_text(x):
+    """A script value as text: its five decimals, trailing zeros dropped (12.5, 954885.704, -1, 0)."""
+    text = f"{x:.5f}".rstrip("0").rstrip(".")
+    return "0" if text in ("", "-0") else text
+
+
+def owner_text(cid, tags):
+    """`country#5(BYZ)`, `country#9(gone)`, or `none`."""
+    return "none" if cid is None else fmt_value(("country", cid), tags)
+
+
+class WorldFilters:
+    """--companies and --containers: --owner (a tag, repeatable: a company's owner, a container's parent country),
+    --type (a regex over company types), --tag-re (over container tags), --var (over variable and list names: it
+    picks what is printed, and a record holding none of them is not shown) and --sort (a variable, highest first)."""
+
+    def __init__(self, owners=(), type_re=None, tag_re=None, var=None, sort=None):
+        self.tags = set(owners)
+        self.type = re.compile(type_re) if type_re else None
+        self.tag = re.compile(tag_re) if tag_re else None
+        self.var = re.compile(var) if var else None
+        self.sort = sort
+
+    def as_dict(self):
+        return {"owner": sorted(self.tags), "type": self.type.pattern if self.type else None,
+                "tag_re": self.tag.pattern if self.tag else None, "var": self.var.pattern if self.var else None,
+                "sort": self.sort}
+
+    def trim(self, rec):
+        """A copy of the record holding only the variables and lists --var names."""
+        if not self.var:
+            return rec
+        return {**rec, "vars": {k: v for k, v in rec["vars"].items() if self.var.search(k)},
+                "lists": {k: v for k, v in rec["lists"].items() if self.var.search(k)}}
+
+    def wants(self, rec, kind):
+        owner = rec["tag"] if kind == "companies" else rec["parent_tag"]
+        if self.tags and owner not in self.tags:
+            return False
+        name, regex = (rec["type"], self.type) if kind == "companies" else (rec["tag"], self.tag)
+        if regex and not (name and regex.search(name)):
+            return False
+        trimmed = self.trim(rec)
+        return not self.var or bool(trimmed["vars"] or trimmed["lists"])
+
+
+def world_order(kind):
+    """Print order: by owner tag (a container's parent country; none last), then type or tag, then id."""
+    if kind == "companies":
+        return lambda r: (r["tag"], r["type"] or "", r["id"])
+    return lambda r: (r["parent_tag"] is None, r["parent_tag"] or "", r["tag"] or "", r["id"])
+
+
+def sort_value(value):
+    """--sort's key: a script value, highest first; anything else, or none, after them."""
+    return (0, -value) if isinstance(value, float) else (1, 0)
+
+
+class ScriptWorld:
+    """One save's companies and script containers, with its countries' tags (#2159): a binary .v3, the raw
+    `gamestate` out of one, or a plain-text save (debug mode writes these; the harness's games do).
+
+    A binary save's two databases are parsed whole (the 1882 save's 88 companies in 0.3 s, its 5,371 containers in
+    1.5 s). A plain-text one is read line by line: a company's variables only for --companies, and a container's only
+    where its tag matches. Only containers that hold a tag are read. `count` is how many of each the save holds."""
+
+    def __init__(self, path, companies=True, containers=True, tag_re=None, blob=None):
+        self.path = path
+        self.warnings, self.tags, self.companies, self.containers = [], {}, {}, {}
+        self.count = {"companies": 0, "containers": 0}
+        self.date, self.format = "?", "binary"
+        pss = _pss()
+        if blob is None:
+            with open(path, "rb") as handle:
+                head = handle.read(4096)
+            if pss.is_text_save(head):
+                self.format = "text"
+                self._read_text(companies, containers, tag_re)
+                self._finish()
+                return
+            if b"PK\x03\x04" not in head and b"meta_data={" not in head:
+                self.format = "gamestate"
+                blob = Path(path).read_bytes()
+                self.date = pss.blob_date(blob)
+            else:
+                blob = read_gamestate(path)
+                self.date = save_date(path, blob)
+        self._read_binary(blob, containers)
+        self._finish()
+
+    def _read_binary(self, blob, containers):
+        pss = _pss()
+        self.tags = {cid: tag for _, cid, tag, _ in country_headers(blob)}
+        for c in pss.read_companies(blob, self.tags, self.warnings).values():
+            self.companies[c["id"]] = {"id": c["id"], "type": c["type"], "owner": c["owner"], "tag": None,
+                                       "vars": c["vars"], "lists": c["lists"]}
+        if not containers:
+            return
+        for c in pss.read_containers(blob, self.tags, self.warnings, prefix="").values():
+            kind = c["parent_kind"]
+            label = pss.REF_KINDS.get(kind, f"0x{kind:04x}") if isinstance(kind, int) else None
+            parent = c["parent"] if c["parent"] is not None or label is None else 0  # id 0 is saved with no value
+            self.containers[c["id"]] = {"id": c["id"], "tag": c["tag"], "parent": parent, "parent_kind": label,
+                                        "parent_tag": None, "vars": c["vars"], "lists": c["lists"]}
+
+    def _read_text(self, companies, containers, tag_re):
+        pss = _pss()
+
+        def parsed(text, name):
+            return pss.text_child(pss.parse_text(text), name) if text else None
+
+        seen, kept = set(), 0
+        with open(self.path, "rb") as handle:
+            for section, rid, fields, blocks in pss.text_records(handle):
+                seen.add(section)
+                if section == "date":
+                    self.date = rid
+                elif section == "country_manager":
+                    tag = fields.get("definition", "").strip('"')
+                    if tag:
+                        self.tags[rid] = tag
+                elif section == "companies":
+                    vs, ls = pss.read_text_vars(parsed(blocks.get("variables", ""), "variables")) if companies \
+                        else ({}, {})
+                    self.companies[rid] = {"id": rid, "type": fields.get("company_type", "").strip('"') or None,
+                                           "owner": pss.text_int(fields, "country"), "tag": None, "vars": vs,
+                                           "lists": ls}
+                elif section == "script_container_manager" and containers:
+                    tag = (re.findall(r'"([^"]*)"', fields.get("tags", "")) or [None])[0]
+                    if not tag:
+                        continue
+                    kept += 1
+                    if tag_re and not tag_re.search(tag):
+                        continue
+                    parent = parsed(blocks.get("parent", ""), "parent")
+                    kind, ident = pss.text_child(parent, "type"), pss.text_child(parent, "identity")
+                    vs, ls = pss.read_text_vars(parsed(blocks.get("variables", ""), "variables"))
+                    self.containers[rid] = {"id": rid, "tag": tag, "parent": int(ident or 0) if parent else None,
+                                            "parent_kind": pss.TEXT_KINDS.get(kind, kind) if parent else None,
+                                            "parent_tag": None, "vars": vs, "lists": ls}
+        self.count["containers"] = kept
+        wanted = (("country_manager", "country"), ("companies", "company"))
+        wanted += (("script_container_manager", "script-container"),) if containers else ()
+        self.warnings += [f"no {what} database in the save; {what} not read" for key, what in wanted if key not in seen]
+
+    def _finish(self):
+        self.count["companies"] = len(self.companies)
+        if self.format != "text":
+            self.count["containers"] = len(self.containers)
+        for c in self.companies.values():
+            c["tag"] = "none" if c["owner"] is None else self.tags.get(c["owner"], "gone")
+        for c in self.containers.values():
+            if c["parent_kind"] == "country":
+                c["parent_tag"] = self.tags.get(c["parent"], "gone")
+
+    def resolved(self, value):
+        """A company reference with the type it resolves to and its owner's tag (`company#44(company_dmc/FRA)`: the
+        mod's basic company types recur from country to country), a country's with its tag, `(gone)` where the save
+        holds no such record; any other value as it is."""
+        m = WORLD_REF_RE.match(value) if isinstance(value, str) else None
+        if not m:
+            return value
+        n = int(m.group(2))
+        if m.group(1) == "country":
+            return f"{value}({self.tags.get(n, 'gone')})"
+        firm = self.companies.get(n)
+        return f"{value}({firm['type']}/{firm['tag']})" if firm else f"{value}(gone)"
+
+    def show(self, value):
+        """A value as printed: references resolved, a script value with its decimals, a list's items joined."""
+        if isinstance(value, list):
+            return " ".join(self.show(v) for v in value) or "(empty)"
+        return fixed_text(value) if isinstance(value, float) else str(self.resolved(value))
+
+    def json_record(self, rec):
+        """A record for --json: a script value a number, a reference resolved as printed, a list a list."""
+        out = {k: v for k, v in rec.items() if k not in ("vars", "lists")}
+        out["vars"] = {k: self.resolved(v) for k, v in sorted(rec["vars"].items())}
+        out["lists"] = {k: [self.resolved(x) for x in v] for k, v in sorted(rec["lists"].items())}
+        return out
+
+    def select(self, kind, filters):
+        """The records of `kind` the filters show, trimmed to what --var names, in print order (--sort first)."""
+        recs = sorted((r for r in getattr(self, kind).values() if filters.wants(r, kind)), key=world_order(kind))
+        if filters.sort:
+            recs.sort(key=lambda r: sort_value(r["vars"].get(filters.sort)))
+        return [filters.trim(r) for r in recs]
+
+
+def load_world(path, kind, filters):
+    return ScriptWorld(path, companies=kind == "companies", containers=kind == "containers", tag_re=filters.tag)
+
+
+def parent_text(rec, world):
+    if rec["parent"] is None:
+        return "none"
+    if rec["parent_kind"] == "country":
+        return owner_text(rec["parent"], world.tags)
+    return f"{rec['parent_kind'] or '?'}#{rec['parent']}"
+
+
+def world_title(rec, world, kind):
+    """`company#44 company_dmc, owner country#5(BYZ)` or `container#2 te_pa_ledger, parent country#5(BYZ)`."""
+    if kind == "companies":
+        return f"company#{rec['id']} {rec['type'] or '(no type)'}, owner {owner_text(rec['owner'], world.tags)}"
+    return f"container#{rec['id']} {rec['tag'] or '(no tag)'}, parent {parent_text(rec, world)}"
+
+
+def world_lines(rec, world, kind, indent="  "):
+    lines = [f"{indent}{world_title(rec, world, kind)}", f"{indent}  variables ({len(rec['vars'])}):"]
+    lines += [f"{indent}    {k} = {world.show(v)}" for k, v in sorted(rec["vars"].items())]
+    if rec["lists"]:
+        lines.append(f"{indent}  variable lists ({len(rec['lists'])}):")
+        lines += [f"{indent}    {k} = {world.show(v)}" for k, v in sorted(rec["lists"].items())]
+    return lines
+
+
+def world_columns(recs):
+    """(the variable names, the list names) any of the records holds, each sorted."""
+    return sorted({k for r in recs for k in r["vars"]}), sorted({k for r in recs for k in r["lists"]})
+
+
+def world_table(recs, world, kind):
+    """One row a record: owner, type, id (a container: parent, tag, id), then a column a variable and a list (its
+    name ending `[]`), `-` where the record holds none."""
+    names, lists = world_columns(recs)
+    head = ["owner", "type", "id"] if kind == "companies" else ["parent", "tag", "id"]
+    rows = []
+    for r in recs:
+        lead = [r["tag"], r["type"] or "-"] if kind == "companies" else [r["parent_tag"] or parent_text(r, world),
+                                                                          r["tag"] or "-"]
+        rows.append(lead + [r["id"]] + [world.show(r["vars"][k]) if k in r["vars"] else "-" for k in names]
+                    + [world.show(r["lists"][k]) if k in r["lists"] else "-" for k in lists])
+    return _pss().table(head + names + [f"{k}[]" for k in lists], rows)
+
+
+def report_world(save_path, kind, filters, as_json=False):
+    world = load_world(save_path, kind, filters)
+    recs = world.select(kind, filters)
+    names, lists = world_columns(recs)
+    if as_json:
+        print(json.dumps({"save": str(save_path), "format": world.format, "date": world.date, "kind": kind,
+                          "filters": filters.as_dict(), "warnings": world.warnings, "in_save": world.count[kind],
+                          "columns": names, "list_columns": lists,
+                          kind: [world.json_record(r) for r in recs]}, indent=1))
+        return
+    print(f"{save_path}  [{world.date}]  {world.count[kind]} {kind}, {len(recs)} shown")
+    for warning in world.warnings:
+        print(f"  WARNING: {warning}")
+    if filters.var and recs and len(names) + len(lists) <= TABLE_MAX_COLUMNS:
+        print(world_table(recs, world, kind))
+        return
+    for rec in recs:
+        print("\n".join(world_lines(rec, world, kind)))
+
+
+def world_changes(p, q, a, z, kind):
+    """What changed on one company or container between two saves, as lines."""
+    ch = []
+    if kind == "companies":
+        if p["type"] != q["type"]:
+            ch.append(f"type: {p['type']} -> {q['type']}")
+        if p["owner"] != q["owner"]:
+            ch.append(f"owner: {owner_text(p['owner'], a.tags)} -> {owner_text(q['owner'], z.tags)}")
+    else:
+        if p["tag"] != q["tag"]:
+            ch.append(f"tag: {p['tag']} -> {q['tag']}")
+        if (p["parent_kind"], p["parent"]) != (q["parent_kind"], q["parent"]):
+            ch.append(f"parent: {parent_text(p, a)} -> {parent_text(q, z)}")
+    for part, label in (("vars", ""), ("lists", "list ")):
+        before, after = p[part], q[part]
+        ch += [f"{label}{k}: {a.show(before[k]) if k in before else '-'} -> {z.show(after[k]) if k in after else '-'}"
+               for k in sorted(set(before) | set(after)) if before.get(k) != after.get(k)]
+    return ch
+
+
+def diff_world(before, after, kind, filters):
+    """Per id: gone, new, or what changed on it; a record is compared if it matches in either save."""
+    a, z = load_world(before, kind, filters), load_world(after, kind, filters)
+    wanted = {r["id"] for r in a.select(kind, filters)} | {r["id"] for r in z.select(kind, filters)}
+    print(f"BEFORE {before}  [{a.date}]\nAFTER  {after}  [{z.date}]\n")
+    for label, world in (("BEFORE", a), ("AFTER", z)):
+        for warning in world.warnings:
+            print(f"WARNING ({label}): {warning}\n")
+    ra, rz, order = getattr(a, kind), getattr(z, kind), world_order(kind)
+    changed = gone = new = 0
+    for rid in sorted(wanted, key=lambda i: order(rz.get(i) or ra[i])):
+        p, q = ra.get(rid), rz.get(rid)
+        if q is None:
+            gone += 1
+            print(f"== {world_title(p, a, kind)}\n   gone (no longer in the save)\n")
+        elif p is None:
+            new += 1
+            print("\n".join([f"== {world_title(q, z, kind)}", "   new:",
+                             *world_lines(filters.trim(q), z, kind, "   ")[1:]]) + "\n")
+        else:
+            ch = world_changes(filters.trim(p), filters.trim(q), a, z, kind)
+            if ch:
+                changed += 1
+                print(f"== {world_title(q, z, kind)}\n" + "\n".join(f"     {c}" for c in ch) + "\n")
+    print(f"{len(wanted)} {kind} compared: {changed} changed, {gone} gone, {new} new")
+
+
+def expand_lines(rec, world, indent="  "):
+    """--expand: each script container a country's shown variables and list items name (a list's in saved order,
+    counted from 0), with its tag, parent, variables and lists."""
+    refs = [(k, v) for k, v in sorted(rec["vars"].items()) if isinstance(v, str) and v.startswith("container#")]
+    refs += [(f"{k}[{i}]", item) for k, items in sorted(rec["lists"].items()) for i, item in enumerate(items)
+             if item.startswith("container#")]
+    if not refs:
+        return [f"{indent}  containers named above: none"]
+    lines = [f"{indent}  containers named above ({len(refs)}):"]
+    for where, ref in refs:
+        found = world.containers.get(int(ref.split("#", 1)[1])) if ref.split("#", 1)[1].isdigit() else None
+        if found is None:
+            lines.append(f"{indent}    {where} = {ref} (gone)")
+            continue
+        lines.append(f"{indent}    {where} = {world_title(found, world, 'containers')}")
+        lines += [f"{indent}      {k} = {world.show(v)}" for k, v in sorted(found["vars"].items())]
+        lines += [f"{indent}      list {k} = {world.show(v)}" for k, v in sorted(found["lists"].items())]
+    return lines
+
+
 def main(argv):
     import argparse
 
@@ -1600,26 +1993,49 @@ def main(argv):
     parser.add_argument("--law-conflicts", action="store_true",
                         help="list countries with two or more active laws in one group (--tag narrows it)")
     parser.add_argument("--states", action="store_true", help="read states instead of countries")
-    parser.add_argument("--owner", action="append", default=[], help="with --states or --buildings: owner tag (repeatable)")
+    parser.add_argument("--owner", action="append", default=[],
+                        help="with --states, --buildings or --companies: owner tag; with --containers: the parent "
+                             "country's (repeatable)")
     parser.add_argument("--state", action="append", default=[],
                         help="with --states or --buildings: a state id or region name, STATE_ optional (repeatable)")
     parser.add_argument("--buildings", action="append", default=[], metavar="TYPE",
                         help="read the buildings of this type instead (building_ optional, repeatable; #1788), with "
                              "--owner, --state, --json and --diff. Two traps: " + BUILDING_TRAPS.replace("%", "%%"))
-    parser.add_argument("--json", action="store_true", help="with --buildings: the rows as JSON")
+    parser.add_argument("--companies", action="store_true",
+                        help="read the companies instead (#2159): type, owner, variables and lists, with --owner, "
+                             "--type, --var, --sort, --json and --diff; plain-text saves too")
+    parser.add_argument("--containers", action="store_true",
+                        help="read the script containers instead (#2159): tag, parent, variables and lists, with "
+                             "--owner (the parent country), --tag-re, --var, --sort, --json and --diff; plain-text "
+                             "saves too")
+    parser.add_argument("--type", metavar="RE", help="with --companies: regex over company types")
+    parser.add_argument("--tag-re", metavar="RE", help="with --containers: regex over container tags")
+    parser.add_argument("--sort", metavar="VAR", help="with --companies or --containers: rows by this variable, "
+                                                      "highest first")
+    parser.add_argument("--expand", action="store_true",
+                        help="with countries: print each script container a shown variable or list item names")
+    parser.add_argument("--json", action="store_true",
+                        help="with --buildings, --companies or --containers: the rows as JSON")
     args = parser.parse_args(argv)
     try:
         return run_args(args, parser)
     except PlainTextSave as exc:  # a debug-mode save: say what it is, not a traceback
-        print(exc)
+        print(f"{exc}\n--companies and --containers read plain-text saves.")
         return 1
 
 
 def run_args(args, parser):
+    if args.companies or args.containers:
+        return run_world(args, parser)
+    if args.type or args.tag_re or args.sort:
+        parser.error("--type goes with --companies, --tag-re with --containers, --sort with either")
+    if args.expand and (args.buildings or args.states or args.owner or args.state or args.law_conflicts or args.diff):
+        parser.error("--expand goes with countries (--tag, --var), not with --states, --buildings, --law-conflicts "
+                     "or --diff")
     if args.buildings:
         return run_buildings(args, parser)
     if args.json:
-        parser.error("--json goes with --buildings")
+        parser.error("--json goes with --buildings, --companies or --containers")
     if args.states or args.owner or args.state:
         return run_states(args, parser)
     filters = Filters(args.tag, args.var, args.modifier, args.je, args.laws, args.law)
@@ -1637,7 +2053,33 @@ def run_args(args, parser):
     if args.law_conflicts:
         return 1 if sum(conflict_report(save, filters) for save in saves) else 0
     for save in saves:
-        report(save, filters)
+        report(save, filters, expand=args.expand)
+    return 0
+
+
+def run_world(args, parser):
+    """--companies or --containers (#2159)."""
+    if args.companies and args.containers:
+        parser.error("--companies and --containers are read one at a time")
+    kind = "companies" if args.companies else "containers"
+    own = "--type" if args.companies else "--tag-re"
+    if (args.tag or args.modifier or args.je or args.laws or args.law or args.law_conflicts or args.states
+            or args.state or args.buildings or args.expand or (args.tag_re if args.companies else args.type)):
+        parser.error(f"--{kind} takes --owner, {own}, --var, --sort, --json and --diff")
+    filters = WorldFilters(args.owner, args.type, args.tag_re, args.var, args.sort)
+    if args.diff:
+        if len(args.saves) != 2:
+            parser.error("--diff takes exactly two saves: before after")
+        if args.json or args.sort:
+            parser.error("--diff prints its changes by id as text; write each save's --json to compare tables")
+        diff_world(*args.saves, kind, filters)
+        return 0
+    saves = args.saves or find_saves()[:1]
+    if not saves:
+        print("no save found")
+        return 1
+    for save in saves:
+        report_world(save, kind, filters, args.json)
     return 0
 
 
