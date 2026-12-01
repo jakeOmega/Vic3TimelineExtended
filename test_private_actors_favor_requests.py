@@ -544,35 +544,31 @@ class ReviewFixesTest(unittest.TestCase):
 
     def test_the_could_self_check(self):
         # finding 2: favor_invest_could counts at the click, once a game, the holders and those the engine's
-        # can_construct_building reads true for
+        # can_construct_building reads true for; inline in the list's click, so the branch adds no scripted effect
         open_ = flat(block(FX, "te_pa_fv_inv_list_open"))
-        start, walk = open_.index("te_pa_fv_debug_could_start = yes"), open_.index("every_company")
-        count, verdict = open_.index("te_pa_fv_debug_could_count = yes"), open_.index("te_pa_fv_debug_could_read = yes")
-        self.assertLess(start, walk)
-        self.assertLess(walk, count)
-        self.assertLess(count, verdict)
-        # inside the click-only marker
-        self.assertLess(open_.index("limit = { has_variable = te_pa_ih_click }"), start)
-        tally = flat(block(FX, "te_pa_fv_debug_could_count"))
-        self.assertIn("scope:te_pa_fv_inv_st ?= { te_pa_gen_fv_inv_holds = yes }", tally)
-        self.assertIn("scope:te_pa_fv_inv_st ?= { te_pa_gen_fv_inv_could = yes }", tally)
-        self.assertLess(tally.index("te_pa_gen_fv_inv_holds"), tally.index("te_pa_gen_fv_inv_could"))
-        self.assertIn("set_global_variable = { name = te_pa_sc_fv_could_h value = 0 }",
-                      flat(block(FX, "te_pa_fv_debug_could_start")))
-        self.assertIn("NOT = { has_global_variable = te_pa_sc_fv_could_done }",
-                      flat(block(FX, "te_pa_fv_debug_could_start")))
-        read_ = block(FX, "te_pa_fv_debug_could_read")
-        flat_read = flat(read_)
-        self.assertIn("limit = { global_var:te_pa_sc_fv_could_c > 0 }", flat_read)
-        self.assertIn("limit = { global_var:te_pa_sc_fv_could_h >= te_pa_fv_sc_could_min }", flat_read)
-        self.assertLess(flat_read.index("te_pa_sc_fv_could_c > 0"), flat_read.index("te_pa_fv_sc_could_min"))
+        marker = open_.index("limit = { has_variable = te_pa_ih_click }")
+        start = open_.index("limit = { NOT = { has_global_variable = te_pa_sc_fv_could_done } } "
+                            "set_global_variable = { name = te_pa_sc_fv_could_h value = 0 } "
+                            "set_global_variable = { name = te_pa_sc_fv_could_c value = 0 }")
+        walk = open_.index("every_company")
+        holds = open_.index("scope:te_pa_fv_inv_st ?= { te_pa_gen_fv_inv_holds = yes } } "
+                            "change_global_variable = { name = te_pa_sc_fv_could_h add = 1 }")
+        could = open_.index("limit = { scope:te_pa_fv_inv_st ?= { te_pa_gen_fv_inv_could = yes } } "
+                            "change_global_variable = { name = te_pa_sc_fv_could_c add = 1 }")
+        ok = open_.index("limit = { global_var:te_pa_sc_fv_could_c > 0 }")
+        broken = open_.index("limit = { global_var:te_pa_sc_fv_could_h >= te_pa_fv_sc_could_min }")
+        self.assertEqual(sorted([marker, start, walk, holds, could, ok, broken]),
+                         [marker, start, walk, holds, could, ok, broken])
+        self.assertEqual(open_.count("set_global_variable = { name = te_pa_sc_fv_could_done value = 1 }"), 2)
         self.assertEqual(numbers()["te_pa_fv_sc_could_min"], 3)
+        self.assertNotIn("te_pa_fv_debug_could", read(FX))
+        body = block(FX, "te_pa_fv_inv_list_open")
         for verdict in ("TE_SELF_CHECK OK favor_invest_could", "TE_SELF_CHECK BROKEN favor_invest_could"):
-            line = read_[read_.index(verdict):]
+            line = body[body.index(verdict):]
             line = line[:line.index("\n")]
             self.assertIn("india_values.txt", line)
             self.assertIn("british_dictates.txt", line)
-        self.assertIn("Fallback:", read_[read_.index("TE_SELF_CHECK BROKEN"):])
+        self.assertIn("Fallback:", body[body.index("TE_SELF_CHECK BROKEN"):])
         self.assertIn("| `favor_invest_could` (pa4's Invest Here) |", read(PLAYTEST))
 
     def test_the_type_lists_agree(self):

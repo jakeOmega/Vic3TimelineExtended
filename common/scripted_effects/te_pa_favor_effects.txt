@@ -1606,18 +1606,48 @@ te_pa_fv_inv_end = {
 
 # Country scope (ROOT the player; scope:te_pa_fv_inv_st the state), te_pa_fv_inv_list_sgui's click. Behind a
 # click-only marker: a button's tooltip walk makes and destroys nothing.
+#
+# The self-check favor_invest_could (§ 1), inline here (no scripted effect of its own: the game's count of scripted
+# effects is near the limit it loads at): whether can_construct_building, which decides the list, the button and an AI
+# government's ask (te_pa_gen_fv_inv_could), reads true from script at all. The form is vanilla's (state scope, a
+# building type: common/script_values/india_values.txt, events/india_events/british_dictates.txt), but nothing in this
+# mod had read it before, and a false everywhere would leave Invest Here dead with no line in any log. Counted as the
+# list reads the firms: of those that already hold one of their building types in the state, or the resource one stands
+# on (te_pa_gen_fv_inv_holds), how many it reads true for (the generated reading itself, the four types that draw
+# nothing included: the question is the engine's). OK where any does; BROKEN where te_pa_fv_sc_could_min or more hold
+# and none does (one or two could all be at a resource's cap); fewer holders with none true says nothing, and the next
+# list counts again. Once a game (te_pa_sc_fv_could_done). Fallback: offer every firm that holds one of its building
+# types or its resource there (has_building, has_potential_resource: te_pa_gen_fv_inv_holds in te_pa_fv_inv_could's
+# place).
 te_pa_fv_inv_list_open = {
 	set_variable = te_pa_ih_click
 	if = {
 		limit = { has_variable = te_pa_ih_click }
 		remove_variable = te_pa_ih_click
 		te_pa_fv_inv_list_clear = yes
-		# The self-check favor_invest_could counts the firms as the list reads them (once a game, until it reads).
-		te_pa_fv_debug_could_start = yes
+		# favor_invest_could: the counts start at 0, until the check has read.
+		if = {
+			limit = { NOT = { has_global_variable = te_pa_sc_fv_could_done } }
+			set_global_variable = { name = te_pa_sc_fv_could_h value = 0 }
+			set_global_variable = { name = te_pa_sc_fv_could_c value = 0 }
+		}
 		every_company = {
 			limit = { has_variable = te_pa_init }
 			save_scope_as = te_pa_fv_inv_firm
-			te_pa_fv_debug_could_count = yes
+			# favor_invest_could: a firm holding one of its building types or its resource here, and of those, one
+			# can_construct_building reads true for.
+			if = {
+				limit = {
+					has_global_variable = te_pa_sc_fv_could_h
+					has_variable = te_pa_g_type
+					scope:te_pa_fv_inv_st ?= { te_pa_gen_fv_inv_holds = yes }
+				}
+				change_global_variable = { name = te_pa_sc_fv_could_h add = 1 }
+				if = {
+					limit = { scope:te_pa_fv_inv_st ?= { te_pa_gen_fv_inv_could = yes } }
+					change_global_variable = { name = te_pa_sc_fv_could_c add = 1 }
+				}
+			}
 			if = {
 				limit = { te_pa_fv_inv_could = yes }
 				clear_saved_scope = te_pa_ih_new
@@ -1635,7 +1665,26 @@ te_pa_fv_inv_list_open = {
 		}
 		set_variable = { name = te_pa_ih_open value = scope:te_pa_fv_inv_st }
 		scope:te_pa_fv_inv_st = { set_variable = { name = te_pa_st_ih_shown value = 1 } }
-		te_pa_fv_debug_could_read = yes
+		# favor_invest_could's verdict, once a game; the counts go either way.
+		if = {
+			limit = { has_global_variable = te_pa_sc_fv_could_h }
+			if = {
+				limit = { global_var:te_pa_sc_fv_could_c > 0 }
+				set_global_variable = { name = te_pa_sc_fv_could_done value = 1 }
+				scope:te_pa_fv_inv_st ?= {
+					debug_log = "TE_SELF_CHECK OK favor_invest_could holders=[GetGlobalVariable('te_pa_sc_fv_could_h').GetValue|0] could=[GetGlobalVariable('te_pa_sc_fv_could_c').GetValue|0] state=[THIS.GetState.GetNameNoFormatting] (can_construct_building, in the state-scope form vanilla's india_values.txt and british_dictates.txt use, reads true from script for a firm's building type in a state that holds it) date=[TimeKeeper.GetCurrentDate.GetString]"
+				}
+			}
+			else_if = {
+				limit = { global_var:te_pa_sc_fv_could_h >= te_pa_fv_sc_could_min }
+				set_global_variable = { name = te_pa_sc_fv_could_done value = 1 }
+				scope:te_pa_fv_inv_st ?= {
+					debug_log = "TE_SELF_CHECK BROKEN favor_invest_could holders=[GetGlobalVariable('te_pa_sc_fv_could_h').GetValue|0] could=[GetGlobalVariable('te_pa_sc_fv_could_c').GetValue|0] state=[THIS.GetState.GetNameNoFormatting] (can_construct_building, in the state-scope form vanilla's india_values.txt and british_dictates.txt use, reads false for every firm that holds one of its building types or its resource here, so Invest Here lists none: read the state's buildings against the firms' types. Fallback: offer every firm that holds one of its building types or its resource, te_pa_gen_fv_inv_holds in te_pa_fv_inv_could's place) date=[TimeKeeper.GetCurrentDate.GetString]"
+				}
+			}
+			remove_global_variable = te_pa_sc_fv_could_h
+			remove_global_variable = te_pa_sc_fv_could_c
+		}
 		clear_saved_scope = te_pa_fv_inv_firm
 		clear_saved_scope = te_pa_ih_new
 	}
@@ -1990,69 +2039,4 @@ te_pa_fv_debug_inv_disarm = {
 	remove_global_variable = te_pa_sc_fv_inv_firm
 	remove_global_variable = te_pa_sc_fv_inv_type
 	remove_global_variable = te_pa_sc_fv_inv_month
-}
-
-# ---------------------------------------------------------------------------
-# The self-check favor_invest_could (§ 1): whether can_construct_building, which decides the state card's list, the
-# button and an AI government's ask (te_pa_gen_fv_inv_could), reads true from script at all. The form is vanilla's
-# (state scope, a building type: common/script_values/india_values.txt, events/india_events/british_dictates.txt) but
-# nothing in this mod had read it before, and a false everywhere would leave Invest Here dead with no line in any log.
-# Read where the list is built, at the player's click (te_pa_fv_inv_list_open): of the country's firms that already
-# hold one of their building types in the state, or the resource one stands on (te_pa_gen_fv_inv_holds), how many it
-# reads true for. OK where any does; BROKEN where te_pa_fv_sc_could_min or more hold and none does (one or two could
-# all be at a resource's cap); fewer holders with none true says nothing, and the next list counts again. Fallback:
-# offer every firm that holds one of its building types or its resource there (has_building, has_potential_resource:
-# te_pa_gen_fv_inv_holds in te_pa_fv_inv_could's place).
-# ---------------------------------------------------------------------------
-
-# Country scope, te_pa_fv_inv_list_open behind its click-only marker: the counts start at 0, until the check has read.
-te_pa_fv_debug_could_start = {
-	if = {
-		limit = { NOT = { has_global_variable = te_pa_sc_fv_could_done } }
-		set_global_variable = { name = te_pa_sc_fv_could_h value = 0 }
-		set_global_variable = { name = te_pa_sc_fv_could_c value = 0 }
-	}
-}
-
-# Company scope, the list's walk of the firms (scope:te_pa_fv_inv_st the state, scope:te_pa_fv_inv_firm this firm): a
-# firm that holds one of its building types or its resource there is counted, and again where can_construct_building
-# reads true for one of them (the generated reading itself, the four types that draw nothing included: the question is
-# the engine's).
-te_pa_fv_debug_could_count = {
-	if = {
-		limit = {
-			has_global_variable = te_pa_sc_fv_could_h
-			has_variable = te_pa_g_type
-			scope:te_pa_fv_inv_st ?= { te_pa_gen_fv_inv_holds = yes }
-		}
-		change_global_variable = { name = te_pa_sc_fv_could_h add = 1 }
-		if = {
-			limit = { scope:te_pa_fv_inv_st ?= { te_pa_gen_fv_inv_could = yes } }
-			change_global_variable = { name = te_pa_sc_fv_could_c add = 1 }
-		}
-	}
-}
-
-# Country scope, te_pa_fv_inv_list_open after the walk (scope:te_pa_fv_inv_st the state): the verdict, once a game,
-# and the counts go either way.
-te_pa_fv_debug_could_read = {
-	if = {
-		limit = { has_global_variable = te_pa_sc_fv_could_h }
-		if = {
-			limit = { global_var:te_pa_sc_fv_could_c > 0 }
-			set_global_variable = { name = te_pa_sc_fv_could_done value = 1 }
-			scope:te_pa_fv_inv_st ?= {
-				debug_log = "TE_SELF_CHECK OK favor_invest_could holders=[GetGlobalVariable('te_pa_sc_fv_could_h').GetValue|0] could=[GetGlobalVariable('te_pa_sc_fv_could_c').GetValue|0] state=[THIS.GetState.GetNameNoFormatting] (can_construct_building, in the state-scope form vanilla's india_values.txt and british_dictates.txt use, reads true from script for a firm's building type in a state that holds it) date=[TimeKeeper.GetCurrentDate.GetString]"
-			}
-		}
-		else_if = {
-			limit = { global_var:te_pa_sc_fv_could_h >= te_pa_fv_sc_could_min }
-			set_global_variable = { name = te_pa_sc_fv_could_done value = 1 }
-			scope:te_pa_fv_inv_st ?= {
-				debug_log = "TE_SELF_CHECK BROKEN favor_invest_could holders=[GetGlobalVariable('te_pa_sc_fv_could_h').GetValue|0] could=[GetGlobalVariable('te_pa_sc_fv_could_c').GetValue|0] state=[THIS.GetState.GetNameNoFormatting] (can_construct_building, in the state-scope form vanilla's india_values.txt and british_dictates.txt use, reads false for every firm that holds one of its building types or its resource here, so Invest Here lists none: read the state's buildings against the firms' types. Fallback: offer every firm that holds one of its building types or its resource, te_pa_gen_fv_inv_holds in te_pa_fv_inv_could's place) date=[TimeKeeper.GetCurrentDate.GetString]"
-			}
-		}
-		remove_global_variable = te_pa_sc_fv_could_h
-		remove_global_variable = te_pa_sc_fv_could_c
-	}
 }
