@@ -272,7 +272,7 @@ questions and punctuation density, each against vanilla's rate for the same kind
 for the review queue, `--keys K…` keeps those that involve the given keys, and `--corpus` replays an older text (a
 `{key: value}` JSON or the rewrite pairs in `test_fixtures/loc_ai_tells/`, from `extract_rewrite_pairs.py`). A finding
 judged harmless goes on `scripts/analysis/loc_corpus_allow.txt` by its id and is shown marked from then on. A run takes
-about 80 s.
+about 10 s.
 `scripts/analysis/flavor_forms.py` classes each event flavor text by shape (exchange, several
 voices, one voice, quotation, scene, list, document, narration) and prints a chain's mix, with the number of its
 documents that close on "We ask ..." or "I ask ..."; `--check` fails when a form over a third of its chain gains a

@@ -158,11 +158,31 @@ VOCABULARY_KINDS = frozenset({"name", "je_text", "other"})
 MAX_NAME_WORDS = 8
 
 
-def _mod_vocabulary(mod: list[Text]) -> set[tuple[str, ...]]:
-    """The mod's own names, as content-word sequences of two words or more: each name, journal label or
-    other label of up to MAX_NAME_WORDS words that does not end like a sentence. A short option or title
-    is not a name ("Hold the line." is the kind of text the report looks for), and a one-word name
-    ("Government") is too common a word to hide by."""
+class _Vocabulary:
+    """The mod's names as content-word sequences, with every run of two words or more inside one, so that
+    a pattern is checked by set lookups: thousands of names against every text's opening otherwise cost
+    minutes."""
+
+    def __init__(self, names: set[tuple[str, ...]]):
+        self.names = names
+        self.parts = {name[i:j] for name in names for i in range(len(name)) for j in range(i + 2, len(name) + 1)}
+        self._seen: dict[str, bool] = {}
+
+    def covers(self, pattern: str) -> bool:
+        """The pattern holds a name's whole content-word sequence ("the strategic reserve again"), or its
+        two or more content words are a run inside one ("the civil rights" of "Civil Rights Movement")."""
+        if pattern not in self._seen:
+            content = tuple(_content(pattern.replace("…", "").split()))
+            runs = {content[i:j] for i in range(len(content)) for j in range(i + 2, len(content) + 1)}
+            self._seen[pattern] = bool(runs & self.names) or (len(content) >= 2 and content in self.parts)
+        return self._seen[pattern]
+
+
+def _mod_vocabulary(mod: list[Text]) -> _Vocabulary:
+    """The mod's own names: each name, journal label or other label of up to MAX_NAME_WORDS words that does
+    not end like a sentence, as its content words, when it has two or more. A short option or title is not
+    a name ("Hold the line." is the kind of text the report looks for), and a one-word name ("Government")
+    is too common a word to hide by."""
     names = set()
     for t in mod:
         if t.kind not in VOCABULARY_KINDS or len(lc.words(t.prose)) > MAX_NAME_WORDS:
@@ -172,18 +192,11 @@ def _mod_vocabulary(mod: list[Text]) -> set[tuple[str, ...]]:
         content = tuple(_content(w.lower() for w in _TOKEN.findall(lc.unescape(t.prose)) if w != lc.MARKUP_TOKEN))
         if len(content) >= 2:
             names.add(content)
-    return names
+    return _Vocabulary(names)
 
 
-def _contains(outer: tuple, inner: tuple) -> bool:
-    return any(outer[i:i + len(inner)] == inner for i in range(len(outer) - len(inner) + 1))
-
-
-def _is_vocabulary(pattern: str, names: set[tuple[str, ...]]) -> bool:
-    """The pattern holds a name's whole content-word sequence ("the strategic reserve again"), or its
-    two or more content words are a run inside one ("the civil rights" of "Civil Rights Movement")."""
-    content = tuple(_content(pattern.replace("…", "").split()))
-    return any(_contains(content, name) or (len(content) >= 2 and _contains(name, content)) for name in names)
+def _is_vocabulary(pattern: str, vocabulary: _Vocabulary) -> bool:
+    return vocabulary.covers(pattern)
 
 
 # --- the comparison every detector shares ---------------------------------------------------
