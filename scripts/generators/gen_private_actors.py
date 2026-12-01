@@ -1357,7 +1357,7 @@ def render_side_values(plan: Plan) -> str:
         if law.key in cfg.CARTEL_OUTLAWING:
             parts.append(_block([
                 f"te_pa_gen_side_{law.key} = {{", f"\tvalue = te_pa_gen_stance_{law.key}",
-                f"\tif = {{", f"\t\tlimit = {{ te_pa_gen_outlaws_cartel_{law.key} = yes }}",
+                "\tif = {", f"\t\tlimit = {{ te_pa_gen_outlaws_cartel_{law.key} = yes }}",
                 f"\t\tmax = {cfg.CARTEL_SIDE_SECRET}",
                 f"\t\tif = {{ limit = {{ var:te_pa_cartel_known ?= 1 }} max = {cfg.CARTEL_SIDE} }}",
                 "\t}", "}"]))

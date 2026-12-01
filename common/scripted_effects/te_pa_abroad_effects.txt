@@ -2539,7 +2539,7 @@ te_pa_abroad_state_resume = {
 	te_pa_month_shift_slot = { FIELD = q }
 	te_pa_month_shift_slot = { FIELD = bribe }
 	te_pa_month_shift_slot = { FIELD = force }
-	te_pa_month_shift_slot = { FIELD = nat }
+	te_pa_month_shift_slot = { FIELD = nat }  # REVIEWED 2026-11-30 (variable_init): te_pa_c<N>_nat is set by te_pa_cn_nationalize_trouble's set_variable of te_pa_c$N$_nat, and the helper shifts it only behind has_variable
 	te_pa_month_shift_state = { VAR = te_pa_st_post_q }
 	te_pa_month_shift_state = { VAR = te_pa_st_post_back }
 }
