@@ -6,7 +6,7 @@
 # sr_solar_system_trade among them, is hand-written in je_space_race.txt.
 #
 # The value's root is the owning country. A world's modifier is on while the
-# holder's <modifier>_held record names it: sr_site_sync_<key> marks it (the
+# holder's <modifier>_held record names it: sr_site_sync marks it (the
 # world's mirror, sr_sites_generated.txt) and clears it when the world goes or is
 # occupied. A specialization is at its level times the colony's staffing and the
 # charter's share (sr_site_mult_<a|b>_<key>), a discovery outcome at 1 under races

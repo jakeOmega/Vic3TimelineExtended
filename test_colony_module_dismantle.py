@@ -81,31 +81,32 @@ class DismantleRecordTests(unittest.TestCase):
         for site in gss.SITES:
             k = site.key
             with self.subTest(site=k):
-                self.assertIn(f"sr_md_month_{k} = yes", monthly)
-                step = _squash(_block(EFFECTS, f"sr_md_month_{k}"))
+                # One effect a set of module types (gss.MODULE_SHAPES), called with the key.
+                self.assertIn(gss.md_month_call(site), monthly)
+                step = _squash(gss.effect_body(EFFECTS, gss.md_month_call(site)))
                 self.assertIn(f"NOT = {{ global_var:sr_site_holder_{k} ?= this }} "
-                              f"has_global_variable = sr_site_occupier_{k} }} }} sr_md_clear_{k} = yes", step)
+                              f"has_global_variable = sr_site_occupier_{k} }} }} {gss.md_clear_call(k)}", step)
                 self.assertIn(f"limit = {{ NOT = {{ has_global_variable = sr_site_blockaded_{k} }} }}", step)
                 self.assertIn(f"change_variable = {{ name = sr_md_left_{k} subtract = 1 }}", step)
-                self.assertIn(f"sr_md_finish_{k} = yes", step)
+                self.assertIn(gss.md_finish_call(site), step)
 
     def test_leaving_the_holder_ends_it(self):
         """The unmirror (the world leaving the country, or occupied) clears the
         order, so a captured colony keeps the level that was coming down."""
         for site in gss.SITES:
             with self.subTest(site=site.key):
-                self.assertIn(f"sr_md_clear_{site.key} = yes", _block(EFFECTS, f"sr_site_unmirror_{site.key}"))
+                self.assertIn(gss.md_clear_call(site.key), _block(EFFECTS, f"sr_site_unmirror_{site.key}"))
 
     def test_a_level_comes_down_to_its_floor_and_syncs(self):
         for site in gss.SITES:
             k = site.key
-            finish = _squash(_block(EFFECTS, f"sr_md_finish_{k}"))
+            finish = _squash(gss.effect_body(EFFECTS, gss.md_finish_call(site)))
             for t in ("a", "b", *gss.generic_types(site)):
                 with self.subTest(site=k, type=t):
                     floor = f"sr_md_floor_{t}_{k}" if t in ("a", "b") else "0"
                     self.assertIn(f"var:sr_md_type_{k} = {gss.MODULE_CODES[t]} "
                                   f"{gss.level_value(t, site)} > {floor}", finish)
-            self.assertIn(f"sr_md_clear_{k} = yes sr_site_sync_{k} = yes", finish)
+            self.assertIn(f"{gss.md_clear_call(k)} {gss.sync_call(k)}", finish)
 
     def test_the_founding_specialization_keeps_its_first_level(self):
         for site in gss.SITES:

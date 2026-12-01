@@ -681,12 +681,25 @@ class AlertsTest(unittest.TestCase):
         for var in ("te_pa_move_firm", "te_pa_move_months", "te_pa_move_hand", "te_pa_move_kind"):
             self.assertIn(f"VAR = {var} }}", clear)
 
-    def test_the_icons_are_listed_as_placeholders_to_paint(self):
-        prompts = (ROOT / "scripts/image_pipeline/icon_prompts.py").read_text(encoding="utf-8")
+    def test_each_alert_has_its_own_painted_icon(self):
+        """Until 2026-11-30 the petition alert and the move abroad borrowed the picture of vanilla's free company
+        slot alert, so the top bar could not tell the three apart (the owner: "It'd be worth knowing at a glance if
+        you have a free company slot or a petition pending"). Each alert now draws the icon painted for it, named for
+        the alert. CI checks out without gfx/, so the file is held to what git tracks."""
+        import subprocess
+
+        seen = set()
         for name, (_op, body) in parse(ALERTS).items():
             texture = dict(items(body))["texture"].strip('"')
             with self.subTest(alert=name):
-                self.assertIn(f'"now": f"{{_GI}}/{texture.removeprefix("gfx/interface/icons/")}"', prompts)
+                self.assertEqual(
+                    texture, f"gfx/interface/icons/private_actors_icons/{name.removeprefix('te_pa_')}.dds")
+                tracked = subprocess.run(["git", "ls-files", "--error-unmatch", texture], cwd=ROOT,
+                                         capture_output=True).returncode == 0
+                self.assertTrue(tracked or (ROOT / texture).is_file(), f"{texture} is not in the repository")
+                self.assertNotIn(texture, seen, "two alerts share one picture")
+                seen.add(texture)
+        self.assertEqual(len(seen), 3)
 
 
 class LedgerTest(unittest.TestCase):

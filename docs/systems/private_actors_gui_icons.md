@@ -77,11 +77,11 @@ one-path change at the wiring task (`green_checkmark.dds` in the three `bar_flag
 
 Set in `common/alert_types/te_pa_alerts.txt` (§ Declared Moves), drawn at the top bar's alert size.
 
-| Alert | Placeholder now | Key | Shows |
+| Alert | Picture | Key | Shows |
 |---|---|---|---|
-| `te_pa_move_pending` (yellow): a firm's petition before the government | `gfx/interface/icons/alert_icons/can_establish_company.dds` | `move_pending` | the petition on a small closed brass-bound ledger |
-| `te_pa_move_due` (red): the petition falls due with no posture set by hand | `gfx/interface/icons/alert_icons/company_losing_prosperity.dds` | `move_due` | the petition against an hourglass almost run out |
-| `te_pa_move_abroad`: a move abroad that concerns us | `gfx/interface/icons/alert_icons/can_establish_company.dds` | `move_abroad` | the petition before a small steamship with one red funnel |
+| `te_pa_move_pending` (yellow): a firm's petition before the government | `gfx/interface/icons/private_actors_icons/move_pending.dds` (painted; until 2026-11-30 vanilla's `gfx/interface/icons/alert_icons/can_establish_company.dds`) | `move_pending` | the petition on a small closed brass-bound ledger |
+| `te_pa_move_due` (red): the petition falls due with no posture set by hand | `gfx/interface/icons/private_actors_icons/move_due.dds` (painted; until 2026-11-30 vanilla's `gfx/interface/icons/alert_icons/company_losing_prosperity.dds`) | `move_due` | the petition against an hourglass almost run out |
+| `te_pa_move_abroad`: a move abroad that concerns us | `gfx/interface/icons/private_actors_icons/move_abroad.dds` (painted; until 2026-11-30 vanilla's `gfx/interface/icons/alert_icons/can_establish_company.dds`) | `move_abroad` | the petition before a small steamship with one red funnel |
 
 ## Not placeholders
 
