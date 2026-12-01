@@ -446,26 +446,33 @@ class PriceTest(unittest.TestCase):
 
     def test_stand_down_and_back_read_one_opposition_test(self):
         # review, finding 5: against the law, or its cartel threatened by it (te_pa_can_stall's own test)
+        # issue #2188: both read the firm's side, against where the law would outlaw its cartel (te_pa_gen_side_<law>)
         opposes = flat(block(TR, "te_pa_fv_opposes"))
-        self.assertEqual(opposes, "OR = { te_pa_gen_stance_enacting < 0 te_pa_fv_cartel_at_stake = yes }")
+        self.assertEqual(opposes, "te_pa_gen_side_enacting < 0")
+        # the hovers' cartel line names only a cartel the state knows of (the second review of #2188): a secret one would
+        # be given away, and its side, the price's, is held to neutral, so the line's +300% would be wrong too
         self.assertEqual(flat(block(TR, "te_pa_fv_cartel_at_stake")),
-                         "te_pa_v_cartel > 0 te_pa_law_threatens_cartel = yes")
-        self.assertIn("OR = { te_pa_gen_stance_enacting < 0 AND = { te_pa_v_cartel > 0 "
-                      "te_pa_law_threatens_cartel = yes } }", flat(block(POLITICS_TRIGGERS, "te_pa_can_stall")))
+                         "te_pa_holds_known_cartel = yes te_pa_law_threatens_cartel = yes")
+        self.assertIn("var:te_pa_cartel_known ?= 1", flat(block(TRUST_TRIGGERS, "te_pa_holds_known_cartel")))
+        self.assertIn("te_pa_gen_side_enacting < 0", flat(block(POLITICS_TRIGGERS, "te_pa_can_stall")))
+        self.assertIn("te_pa_gen_side_enacting < 0", flat(block(TR, "te_pa_fv_side_free")))
         self.assertIn("te_pa_fv_opposes = yes", flat(block(TR, "te_pa_fv_down_open")))
         self.assertNotIn("te_pa_gen_stance_enacting", flat(block(TR, "te_pa_fv_down_open")))
         self.assertIn("text = te_pa_fv_against_tt scope:te_pa_row ?= { var:te_pa_r_firm ?= { te_pa_fv_opposes = yes } }",
                       flat(block(TR, "te_pa_fv_can_down_row")))
-        # both prices read the one stance: a cartel defender is priced as the most opposed (-2)
-        self.assertEqual(self.n["te_pa_fv_cartel_stance"], -2)
-        self.assertEqual(self.values["te_pa_fv_stance_read"], "value = te_pa_gen_stance_enacting if = { limit = { "
-                                                              "te_pa_fv_cartel_at_stake = yes } max = te_pa_fv_cartel_stance }")
+        # both prices read the one side: a cartel defender is priced as the most opposed (-2, the config's CARTEL_SIDE)
+        self.assertNotIn("te_pa_fv_cartel_stance", self.n)
+        self.assertEqual(self.values["te_pa_fv_stance_read"], "value = te_pa_gen_side_enacting")
         self.assertIn("limit = { te_pa_fv_stance_read <= 0 } value = te_pa_fv_stance_read", self.values["te_pa_fv_back_against"])
         stance_read = lambda stance, cartel: min(stance, -2) if cartel else stance
         down = lambda s: self.price(self.n["te_pa_fv_down_base"], max(-s - 1, 0))
         back = lambda s: self.price(self.n["te_pa_fv_back_base"], (-s + self.n["te_pa_fv_back_neutral"]) if s <= 0 else 0)
-        # a cartel defender at stance +1 on a law that threatens its cartel: Stand Down 20, Back This Law 60
+        # a cartel defender at stance +1 on a law that threatens its cartel: Stand Down 20, Back This Law 60, the
+        # cartel line's "two points" and "+300%" (it shows only where the side is the known cartel's -2)
         self.assertEqual((down(stance_read(1, True)), back(stance_read(1, True))), (20, 60))
+        self.assertEqual(back(stance_read(1, True)), self.price(self.n["te_pa_fv_back_base"], 3))
+        self.assertIn("+300%", self.loc["te_pa_fv_back_t_cartel_tt"])
+        self.assertIn("two points", self.loc["te_pa_fv_down_t_cartel_tt"])
         self.assertEqual((down(stance_read(-1, False)), back(stance_read(1, False))), (10, 15))
         # the hovers say so, and the AI picks among the same firms
         self.assertIn("te_pa_fv_cartel_at_stake = yes } custom_tooltip = te_pa_fv_down_t_cartel_tt",

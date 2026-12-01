@@ -20,6 +20,14 @@ te_pa_off_gap_value = {
 	subtract = var:te_pa_off_month
 	min = 0
 }
+# Any scope, the first pulse of either kind with the rule on after a teardown (te_pa_resume_world, issue #2168): the
+# months since the world's first teardown recorded te_pa_off_month_world, the gap every state's stamps move by; never
+# less than 0.
+te_pa_off_gap_world_value = {
+	value = te_history_month_index
+	subtract = global_var:te_pa_off_month_world
+	min = 0
+}
 # The goal already held gets this on a 0-100 score when re-scored (§ 4.2, § 5.2a), so goals don't flap.
 te_pa_goal_held_bonus = 15
 # Chance in the choice (the owner, 2026-11-29: "a bit of randomness to it - small compared to the real causes, but

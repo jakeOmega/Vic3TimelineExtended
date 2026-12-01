@@ -396,7 +396,9 @@ class LedgerReplaceTest(unittest.TestCase):
         for path in (ROOT / "common").rglob("*.txt"):
             if "te_pa_ledger_add_replacing = {" in path.read_text(encoding="utf-8-sig"):
                 others.append(path.name)
-        self.assertEqual(sorted(others), ["te_pa_ledger_effects.txt", "te_pa_politics_effects.txt"])
+        # Issue #2160: an attack on a rival rewrites its newest line of the same verb and target.
+        self.assertEqual(sorted(others), ["te_pa_ledger_effects.txt", "te_pa_politics_effects.txt",
+                                          "te_pa_rivals_effects.txt"])
 
 
 class SeamTest(unittest.TestCase):

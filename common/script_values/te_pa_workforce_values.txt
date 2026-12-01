@@ -153,10 +153,15 @@ te_pa_town_employ_value = {
 }
 te_pa_v_town_emp = { value = 0 if = { limit = { has_variable = te_pa_town_emp } value = var:te_pa_town_emp } }
 
-# Company scope. Its ceiling (second pass § 6.3): 40, +20 Favored / -20 Restrained, less pressure from rivals, + the
-# employment term (te_pa_v_town_emp, up to +20); a harsh town under the laws that cap it (Worker Protections, Right to
-# Associate) no more than te_pa_town_cap_law, today's cap; 0 to 100.
+# Company scope. Its ceiling (second pass § 6.3): 40, +20 Favored / -20 Restrained, + the employment term
+# (te_pa_v_town_emp, up to +20); a harsh town under the laws that cap it (Worker Protections, Right to Associate) no
+# more than te_pa_town_cap_law, today's cap; 0 to 100 (te_pa_town_ceiling_bare); less pressure from rivals (issue
+# #2160, te_pa_rv_cut_town: never below te_pa_rv_floor).
 te_pa_town_ceiling_value = {
+	value = te_pa_town_ceiling_bare
+	subtract = te_pa_rv_cut_town
+}
+te_pa_town_ceiling_bare = {
 	value = te_pa_ceiling_common
 	add = te_pa_v_town_emp
 	if = {
