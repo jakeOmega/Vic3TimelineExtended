@@ -19,12 +19,19 @@ python3 -m venv .venv && .venv/bin/pip install -q -r requirements.txt
 
 Use `.venv/bin/python` for everything below (written `$PY`). Run the tests and preflight under `timeout`, as `CLAUDE.md` says. Write scratch files under `/tmp`, never in the repository.
 
+**GitHub from a cloud session.** These limits were found by a test run on 2026-12-01:
+- `gh`'s usual commands (`gh pr list`, `gh pr create`, `gh issue create`) go through GraphQL, which cloud sessions refuse. Use the REST API through `gh api`, as the steps below do. The repository is `repos/jakeOmega/Vic3TimelineExtended`.
+- Pushing a new branch works.
+- Deleting a remote branch, by push or through the API, is refused.
+
 ## Steps
 
-1. **Last month's PR.** Run `gh pr list --state open --search "Loc AI tells: monthly sync in:title"`.
-   - If a sync PR is still open, stop: comment on it "Monthly run YYYY-MM: this PR is still open, so this month's sync was skipped; the next run after it merges catches up." Then end the run.
+1. **Last month's PR.** Run `gh api 'repos/jakeOmega/Vic3TimelineExtended/pulls?state=open&per_page=100' --jq '.[] | select(.title | startswith("Loc AI tells: monthly sync")) | .number'`.
+   - If a sync PR is still open, stop. Comment on it, if the session may (`gh api repos/jakeOmega/Vic3TimelineExtended/issues/<number>/comments -f body='…'`): "Monthly run YYYY-MM: this PR is still open, so this month's sync was skipped; the next run after it merges catches up." Then end the run.
    - The next run compares against whatever is vendored then, and reads Wikipedia from the date the manifest records, so nothing is lost by skipping.
-2. **Branch.** `git fetch origin main && git switch -c loc-ai-tells/sync-YYYY-MM origin/main`, with this month's year and month. If `origin/loc-ai-tells/sync-YYYY-MM` already exists, add `-2`, `-3` and so on.
+2. **Branch.** `git fetch origin main && git switch -c loc-ai-tells-sync-YYYY-MM origin/main`, with this month's year and month.
+   - Use a hyphen, not a slash. A branch named `loc-ai-tells` can exist, and Git can't hold both it and `loc-ai-tells/…`.
+   - If `git ls-remote origin refs/heads/loc-ai-tells-sync-YYYY-MM` finds the name taken, add `-2`, `-3` and so on.
 3. **The packages.** Run `$PY scripts/analysis/vale_sync.py update --write`. It reports, for each package:
    - The rules added, changed or removed upstream, and each added or changed rule's vanilla and mod rates with the state the numbers suggest.
    - **Added rules** enter the table as `report`, and **removed rules** leave it.
@@ -39,7 +46,12 @@ Use `.venv/bin/python` for everything below (written `$PY`). Run the tests and p
 5. **Wikipedia.** Run `$PY scripts/analysis/vale_sync.py wikipedia`.
    - It lists the page's revisions since the date in `vale_styles/packages.json` (`wikipedia_checked`), and their combined diff.
    - Read the diff for tells the packages and the native lint lack: a new word list, a new sentence shape, a new formatting habit.
-   - "No revisions" means the API answered and nothing changed. An error exits 1; go to **If something fails**.
+   - "No revisions" means the API answered and nothing changed.
+   - An error exits 1. If it says `agent proxy: no rule or network setting allows this host`, the cloud environment doesn't allow `en.wikipedia.org`:
+     - skip this step and step 8, and carry on with the rest;
+     - say so at the top of the PR body;
+     - if there will be no PR, open the failure issue (below), so that a check that can't run doesn't go silent.
+   - Any other error: go to **If something fails**.
 6. **The corpus report.** Run `$PY scripts/analysis/loc_corpus_tells.py --markdown /tmp/corpus.md` and read the top findings for habits no rule names yet. Its findings are the nightly review's to file; here, look only for a pattern a rule could catch.
 7. **Propose.** Each proposal gives its vanilla and mod rates, from the table after step 3 or a quick count over `loc_corpus.vanilla_texts()` and `loc_corpus.mod_texts()`:
    - **A state change** for a new or changed rule.
@@ -59,7 +71,7 @@ Use `.venv/bin/python` for everything below (written `$PY`). Run the tests and p
       - `test_loc_style_rules.py` names a few rules (`AiTells.Dash`, `signs-of-ai-writing.Vocabulary`).
       - When one of these fails because upstream changed, update the test to the new upstream and say why in the PR.
     - A failure your change didn't cause belongs in the PR body, not in a fix.
-11. **Commit, push, open one PR.** Commit by path (never `git add -A`), push the branch, and open a PR titled "Loc AI tells: monthly sync, YYYY-MM" that targets `main`. The body has:
+11. **Commit, push, open one PR.** Commit by path (never `git add -A`), then push the branch: `git push -u origin <branch>`. Open the PR through the REST API, with the body in a file: `gh api repos/jakeOmega/Vic3TimelineExtended/pulls -f title='Loc AI tells: monthly sync, YYYY-MM' -f head=<branch> -f base=main -F body=@/tmp/pr-body.md`. Add `-F draft=true` for a draft. The body has:
     - What moved upstream, with commits, and any unsupported or overridden rule.
     - What Wikipedia's diff added, in a sentence or two per change.
     - Each proposal with its rates.
@@ -72,6 +84,6 @@ Use `.venv/bin/python` for everything below (written `$PY`). Run the tests and p
 ## If something fails
 
 - **A command fails on the network** (`update` or `wikipedia` exits 1 naming a clone or the API): wait a minute and run it once more.
-- **It still fails, or a step can't be completed:** open an issue labeled `loc-style` and `tooling`, titled "Loc AI tells: monthly sync, YYYY-MM failed". Give the step, the command, and its last lines of output. Commit nothing.
+- **It still fails, or a step can't be completed:** open an issue titled "Loc AI tells: monthly sync, YYYY-MM failed", labeled `loc-style` and `tooling`, giving the step, the command and its last lines of output. Commit nothing. Open it through the REST API: `gh api repos/jakeOmega/Vic3TimelineExtended/issues -f title='…' -F body=@/tmp/issue.md -f 'labels[]=loc-style' -f 'labels[]=tooling'`. If the session may not open issues either, end with the same text as your final message; the run's session keeps it.
 - **The tests or preflight fail and you can't see the right fix:** open the PR as a draft, with the failures at the top of its body.
 - **The session cannot push a branch:** open the issue above instead, with the PR body and the full diff in a fenced block.
