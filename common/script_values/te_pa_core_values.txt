@@ -521,9 +521,41 @@ te_pa_funds_prosperity_factor = {
 	max = te_pa_funds_pros_max
 }
 
-# A year's accrual at today's rate: none under Command Economy or Cooperative Ownership, which take the private
-# investment it draws on (§ 8.1).
+# Any actor's scope. A year's own income at today's rate, by the actor's kind (the chassis design § 7.2): a firm's
+# retained earnings (te_pa_funds_year_firm), a movement actor's dues (te_pa_ma_dues_year, te_pa_ma_values.txt). Every
+# reader of the Funds rate reads this one: the quarter's accrual, the cap and the room under it, the starting Funds,
+# and every price sized as a year's accrual.
 te_pa_funds_year = {
+	if = {
+		limit = { te_pa_is_ma = yes }
+		value = te_pa_ma_dues_year
+	}
+	else = {
+		value = te_pa_funds_year_firm
+	}
+}
+
+# Company scope. A firm's year's accrual at today's rate: none under Command Economy or Cooperative Ownership, which
+# take the private investment it draws on (§ 8.1).
+te_pa_funds_year_firm = {
+	value = te_pa_funds_level_share
+	multiply = te_pa_pool_income_year
+	multiply = te_pa_funds_prosperity_factor
+	multiply = te_pa_funds_rate
+	if = { limit = { owner = { te_pa_banking_slump = yes } } multiply = te_pa_funds_slump_mult }
+	if = { limit = { var:te_pa_cond ?= -1 } multiply = te_pa_funds_failing_mult }
+	# A cartel's rents (§ 6.1 stage 4): up to double at strength 100 (te_pa_trust_values.txt). Its concessions abroad
+	# no longer raise it (the Concessions track, C3): their hosts pay their privilege at each concession's quarter.
+	multiply = te_pa_cartel_funds_factor
+	if = { limit = { owner = { te_pa_private_ownership_ended = yes } } value = 0 }
+	min = 0
+}
+
+# Temporary, for the in-game equivalence probe (the chassis design § 7.7 item 3): te_pa_funds_year's text as it stood
+# before the dispatch by kind, word for word. The TE_EQ harness setup reads it beside te_pa_funds_year in every firm;
+# nothing in the mod reads it. Delete it once the probe reads diff=0 (docs/testing/private-actors-playtest.md, item
+# 432).
+te_pa_funds_year_old = {
 	value = te_pa_funds_level_share
 	multiply = te_pa_pool_income_year
 	multiply = te_pa_funds_prosperity_factor
