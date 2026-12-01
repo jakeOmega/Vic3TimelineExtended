@@ -43,6 +43,8 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import time
+import urllib.error
 import urllib.parse
 import urllib.request
 from datetime import date
@@ -209,34 +211,56 @@ def update(manifest: dict, *, sources: dict[str, str] | None = None, write: bool
 
 WIKI_API = "https://en.wikipedia.org/w/api.php"
 WIKI_PAGE = "Wikipedia:Signs_of_AI_writing"
-# A generic client name: nothing that names the project or its owner goes to an outside service.
-USER_AGENT = "loc-style-sync/1.0 (python urllib)"
+# Wikimedia's User-Agent policy asks a script for contact information, and rate-limits (HTTP 429) anonymous
+# clients on shared cloud addresses. The owner approved the public repository's URL as that contact (2026-12-01);
+# nothing else about the project or its owner goes in it.
+USER_AGENT = (f"loc-style-sync/1.0 (https://github.com/jakeOmega/Vic3TimelineExtended) "
+              f"python-urllib/{sys.version_info.major}.{sys.version_info.minor}")
+WIKI_ATTEMPTS = 4       # a 429 or 503 is retried this many times in all
+WIKI_MAX_WAIT = 120     # seconds; Retry-After beyond it is capped
+WIKI_DEFAULT_WAIT = 30  # seconds, when the answer gives no Retry-After
 
 
 class WikipediaError(OSError):
     """The API answered with an error, or the page is gone: never to be read as "no revisions"."""
 
 
-def _wiki(params: dict, get) -> dict:
+def _retry_after(error: urllib.error.HTTPError) -> float:
+    try:
+        wait = float((error.headers or {}).get("Retry-After") or WIKI_DEFAULT_WAIT)
+    except (TypeError, ValueError):  # an HTTP date instead of seconds
+        wait = WIKI_DEFAULT_WAIT
+    return min(max(wait, 1.0), WIKI_MAX_WAIT)
+
+
+def _wiki(params: dict, get, sleep=time.sleep) -> dict:
     url = WIKI_API + "?" + urllib.parse.urlencode({**params, "format": "json", "formatversion": "2"})
-    with get(urllib.request.Request(url, headers={"User-Agent": USER_AGENT}), timeout=60) as response:
+    for attempt in range(1, WIKI_ATTEMPTS + 1):
         try:
-            data = json.loads(response.read().decode("utf-8"))
-        except ValueError as e:
-            raise WikipediaError(f"the API answered something that is not JSON: {e}") from e
+            with get(urllib.request.Request(url, headers={"User-Agent": USER_AGENT}), timeout=60) as response:
+                raw = response.read().decode("utf-8")
+            break
+        except urllib.error.HTTPError as e:
+            if e.code not in (429, 503) or attempt == WIKI_ATTEMPTS:
+                raise
+            sleep(_retry_after(e))  # rate-limited or busy: wait as told, then ask again
+    try:
+        data = json.loads(raw)
+    except ValueError as e:
+        raise WikipediaError(f"the API answered something that is not JSON: {e}") from e
     if "error" in data:
         err = data["error"]
         raise WikipediaError(f"the API answered {err.get('code', 'an error')}: {err.get('info', '')}")
     return data
 
 
-def wikipedia_revisions(since: str, *, get=urllib.request.urlopen) -> list[dict]:
+def wikipedia_revisions(since: str, *, get=urllib.request.urlopen, sleep=time.sleep) -> list[dict]:
     """The page's revisions since the date (YYYY-MM-DD), oldest first: [{revid, parentid, timestamp, comment}]."""
     params = {"action": "query", "prop": "revisions", "titles": WIKI_PAGE, "rvprop": "ids|timestamp|comment",
               "rvend": f"{since}T00:00:00Z", "rvlimit": 50, "redirects": 1}
     revisions = []
     for _ in range(20):  # 50 a page; a busy month is a few pages
-        data = _wiki(params, get)
+        data = _wiki(params, get, sleep)
         pages = data.get("query", {}).get("pages", [])
         if not pages or any(page.get("missing") or page.get("invalid") for page in pages):
             raise WikipediaError(f"{WIKI_PAGE} is missing (moved or deleted?)")
@@ -252,9 +276,9 @@ def wikipedia_revisions(since: str, *, get=urllib.request.urlopen) -> list[dict]
 _DIFF_CELL = re.compile(r'<td[^>]*class="diff-(lineno|deletedline|addedline|context)[^"]*"[^>]*>(.*?)</td>', re.S)
 
 
-def wikipedia_diff(from_rev: int, to_rev: int, *, get=urllib.request.urlopen) -> str:
+def wikipedia_diff(from_rev: int, to_rev: int, *, get=urllib.request.urlopen, sleep=time.sleep) -> str:
     """The diff between two revisions as plain text: "@@ Line N: @@", "- old", "+ new", "  context"."""
-    body = _wiki({"action": "compare", "fromrev": from_rev, "torev": to_rev}, get).get("compare", {}).get("body", "")
+    body = _wiki({"action": "compare", "fromrev": from_rev, "torev": to_rev}, get, sleep).get("compare", {}).get("body", "")
     lines, last_lineno = [], None
     for cls, cell in _DIFF_CELL.findall(body):
         text = html.unescape(re.sub(r"<[^>]+>", "", cell)).strip()

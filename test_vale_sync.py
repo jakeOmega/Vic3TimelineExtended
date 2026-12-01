@@ -229,7 +229,10 @@ class WikipediaTests(unittest.TestCase):
         self.assertIn("rvend=2026-12-01T00%3A00%3A00Z", url)
         self.assertIn("Signs_of_AI_writing", url)
         agent = seen[0].get_header("User-agent")
-        self.assertTrue(agent and "Vic3" not in agent and "@" not in agent)  # a generic client name
+        # Wikimedia's User-Agent policy asks for contact information; the owner approved the public repo's URL
+        # (2026-12-01), and never an email address.
+        self.assertIn("(https://github.com/jakeOmega/Vic3TimelineExtended)", agent)
+        self.assertNotIn("@", agent)
 
     def test_wikipedia_diff_as_text(self):
         body = ('<tr><td colspan="2" class="diff-lineno">Line 5:</td><td colspan="2" class="diff-lineno">Line 5:'
@@ -258,6 +261,29 @@ class WikipediaTests(unittest.TestCase):
         with self.assertRaises(vs.WikipediaError):
             vs.wikipedia_diff(1, 2, get=error)
         self.assertTrue(issubclass(vs.WikipediaError, OSError))  # the CLI reports it and exits 1
+
+    def test_a_rate_limit_is_waited_out(self):
+        # Wikipedia answers 429 to cloud requests it rate-limits; the sync waits as told and asks again.
+        import urllib.error
+        calls, waits = [], []
+
+        def get(req, timeout=None):
+            calls.append(req)
+            if len(calls) == 1:
+                raise urllib.error.HTTPError(req.full_url, 429, "Too Many Requests", {"Retry-After": "7"}, None)
+            return FakeResponse({"query": {"pages": [{"title": "x", "revisions": []}]}})
+
+        self.assertEqual(vs.wikipedia_revisions("2026-12-01", get=get, sleep=waits.append), [])
+        self.assertEqual(waits, [7])
+
+        def always(req, timeout=None):
+            raise urllib.error.HTTPError(req.full_url, 429, "Too Many Requests", {}, None)
+
+        waits.clear()
+        with self.assertRaises(OSError):
+            vs.wikipedia_revisions("2026-12-01", get=always, sleep=waits.append)
+        self.assertEqual(len(waits), vs.WIKI_ATTEMPTS - 1)
+        self.assertTrue(all(w <= vs.WIKI_MAX_WAIT for w in waits))
 
     def test_mark_checked_rejects_a_bad_date(self):
         tmp = Path(tempfile.mkdtemp())
