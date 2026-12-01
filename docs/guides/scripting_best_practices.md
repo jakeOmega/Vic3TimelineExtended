@@ -6379,19 +6379,23 @@ vanilla panel by the key its own tab button selects (`open_panel = military|te_n
 `InformationPanelBar.OpenPanelTab('budget', 'te_banking')` works from a widget; vanilla only ever passes its own tabs'
 keys, so this is unverified until seen (`docs/testing/top-bar-alerts-playtest.md`, with the fallback).
 
-`open_panel` reaches only the engine's panels and their tabs, never a mod window shown on a client-side key (the
-Private Actors window's `te_popup`, the Timeline Extended window's `com_open_window`), and a panel can't tell that an
-alert opened it. A mod window needs the GUI: `gui/00_te_alert_clicks.gui` redefines vanilla's `alert_icon`, the
-alert's picture inside its button, with invisible buttons over it, each shown for its alerts by
-`EqualTo_string( Alert.GetName, Localize( 'alert_<key>_name' ) )` (`gui_modding_guide.md` gotcha #55). The Private
-Actors petitions open the window on the firm's page, a move abroad the Private Actors tab (#2179). Keep the alert's
-`open_panel`: it is what a click does if the names never match, and an observer's click. Write the `_action` text as
-where the click leads, since the tooltip prints it after "Click to open the", and keep the alert's name plain words.
-Adding an alert to the hook is its name in a button's `visible` and its `_action` text. Seen in game on 2026-11-30
-(1.15.2, QA harness run 20261130T223032Z): the names compare equal and the buttons take the click
-(`docs/testing/private-actors-playtest.md` items 330 and 331). While a popup is open, its click-outside backdrop covers
-the top bar, so a first click on an alert only closes the popup. `gui.log` held no "already registered" line for the
-redefined type: the proof is the behavior.
+`open_panel` reaches only the engine's panels and their tabs, never a mod window shown on a client-side key (the Private
+Actors window's `te_popup`, the Timeline Extended window's `com_open_window`), and a panel can't tell that an alert
+opened it. A mod window needs the GUI: `gui/00_te_alert_clicks.gui` redefines vanilla's `alert_icon`, the alert's
+picture inside its button, with invisible buttons over it, each shown for its alerts by `EqualTo_string( Alert.GetName,
+Localize( 'alert_<key>_name' ) )` (`gui_modding_guide.md` gotcha #55). The Private Actors petitions open the window on
+the firm's page, a move abroad the Private Actors tab (#2179); the Space Race's alerts, Colonial Stability Falling and
+Unused Seabed Claims their tabs (#2186), the Space Race's on the view that answers them, by setting that view's own
+client-side keys (`sr_tab`, `sr_colony_view`, the section's fold) before the tab and the window. A click opens on one
+thing only where the GUI can write that thing's key from what the alert holds: a firm's page by its company's name, but
+not a colony's, which opens on its site's key while the alert holds the site's index. Keep the alert's `open_panel`: it
+is what a click does if the names never match, and an observer's click. Write the `_action` text as where the click
+leads, since the tooltip prints it after "Click to open the", and keep the alert's name plain words in English and in
+every translation (`test_alert_clicks.py`): the two module-queue alerts' concept links came out. Adding an alert to the
+hook is its name in a button's `visible` and its `_action` text. Seen in game on 2026-11-30 (1.15.2, QA harness run
+20261130T223032Z): the names compare equal and the buttons take the click (`docs/testing/private-actors-playtest.md`
+items 330 and 331). While a popup is open, its click-outside backdrop covers the top bar, so a first click on an alert
+only closes the popup. `gui.log` held no "already registered" line for the redefined type: the proof is the behavior.
 
 ## `start_privately_funded_building_construction` Takes a Literal Building and No Investor, and Queues Past the Engine's 1,000
 
