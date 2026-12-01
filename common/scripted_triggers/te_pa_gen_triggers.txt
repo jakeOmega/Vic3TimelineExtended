@@ -8070,6 +8070,29 @@ te_pa_gen_ig_business_hostile = {
 	}
 }
 
+# Favor (the third pass; docs/systems/mod_systems/private_actors.md § Favor; te_pa_favor_effects.txt calls these). A
+# law pays a firm Favor once per law group in te_pa_favor_again_years: the groups are numbered from 1 in the law
+# table's order (the trade policies' group among them), and a firm keeps the month it last earned for each group
+# (te_pa_fv_lg_<n>). The caller stages the group's number on the firm as te_pa_fv_g.
+# Scope: a company, its te_pa_fv_g staged. It earned Favor for a law of that group within
+# te_pa_favor_again_years (te_pa_fv_again_cut, the month that span began).
+te_pa_gen_fv_lg_recent = {
+	OR = {
+		AND = { var:te_pa_fv_g ?= 1 has_variable = te_pa_fv_lg_1 var:te_pa_fv_lg_1 > te_pa_fv_again_cut }
+		AND = { var:te_pa_fv_g ?= 2 has_variable = te_pa_fv_lg_2 var:te_pa_fv_lg_2 > te_pa_fv_again_cut }
+		AND = { var:te_pa_fv_g ?= 3 has_variable = te_pa_fv_lg_3 var:te_pa_fv_lg_3 > te_pa_fv_again_cut }
+		AND = { var:te_pa_fv_g ?= 4 has_variable = te_pa_fv_lg_4 var:te_pa_fv_lg_4 > te_pa_fv_again_cut }
+		AND = { var:te_pa_fv_g ?= 5 has_variable = te_pa_fv_lg_5 var:te_pa_fv_lg_5 > te_pa_fv_again_cut }
+		AND = { var:te_pa_fv_g ?= 6 has_variable = te_pa_fv_lg_6 var:te_pa_fv_lg_6 > te_pa_fv_again_cut }
+		AND = { var:te_pa_fv_g ?= 7 has_variable = te_pa_fv_lg_7 var:te_pa_fv_lg_7 > te_pa_fv_again_cut }
+		AND = { var:te_pa_fv_g ?= 8 has_variable = te_pa_fv_lg_8 var:te_pa_fv_lg_8 > te_pa_fv_again_cut }
+		AND = { var:te_pa_fv_g ?= 9 has_variable = te_pa_fv_lg_9 var:te_pa_fv_lg_9 > te_pa_fv_again_cut }
+		AND = { var:te_pa_fv_g ?= 10 has_variable = te_pa_fv_lg_10 var:te_pa_fv_lg_10 > te_pa_fv_again_cut }
+		AND = { var:te_pa_fv_g ?= 11 has_variable = te_pa_fv_lg_11 var:te_pa_fv_lg_11 > te_pa_fv_again_cut }
+		AND = { var:te_pa_fv_g ?= 12 has_variable = te_pa_fv_lg_12 var:te_pa_fv_lg_12 > te_pa_fv_again_cut }
+	}
+}
+
 # The campaign for a law (the third pass's laws track; te_pa_campaign_effects.txt, _triggers.txt and _values.txt call
 # these). A firm that would petition for a law (asks 1, 4 and 5) campaigns for it while it is not ripe, and petitions
 # once the law would probably pass and no strong, angry movement stands against it. Each reading takes one law by its

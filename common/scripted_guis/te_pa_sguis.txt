@@ -121,6 +121,7 @@ te_pa_sa_suit_sgui = {
 			te_pa_sa_suit = yes
 		}
 		te_pa_sa_cost = { SIZE = full }
+		te_pa_fv_hostile_act_tt = yes
 	}
 }
 
@@ -221,6 +222,7 @@ te_pa_sa_levy_sgui = {
 			te_pa_sa_levy = yes
 		}
 		te_pa_sa_cost = { SIZE = full }
+		te_pa_fv_hostile_act_tt = yes
 	}
 }
 
@@ -271,6 +273,7 @@ te_pa_sa_close_press_sgui = {
 			te_pa_sa_close_press = yes
 		}
 		te_pa_sa_close_press_cost = yes
+		te_pa_fv_hostile_act_tt = yes
 	}
 }
 
@@ -290,6 +293,7 @@ te_pa_sa_troops_sgui = {
 			te_pa_sa_troops = yes
 		}
 		te_pa_troops_cost = yes
+		te_pa_fv_hostile_act_tt = yes
 	}
 }
 
@@ -324,6 +328,7 @@ te_pa_sa_break_town_sgui = {
 			te_pa_cards_refresh_click = yes
 		}
 		te_pa_sa_cost = { SIZE = full }
+		te_pa_fv_hostile_act_tt = yes
 	}
 }
 
@@ -342,6 +347,7 @@ te_pa_sa_end_relief_sgui = {
 			te_pa_sa_end_relief = yes
 		}
 		te_pa_sa_cost = { SIZE = half }
+		te_pa_fv_broken_act_tt = yes
 	}
 }
 
@@ -578,5 +584,58 @@ te_pa_view_firm_sgui = {
 	is_valid = { exists = scope:te_pa_view_src }
 	effect = {
 		te_pa_view_keep = yes
+	}
+}
+
+# The third pass's Favor (te_pa_favor_effects.txt, F3): calling in a favor, four requests on the firm's page's Favors
+# card, the row as their one saved scope, as the state's actions'. Each is_valid gives a reason a condition (F9: the
+# money requests are greyed where private ownership has ended), and each effect gives the price in words, a line a
+# term, before what the firm does. None is the AI's: an AI government asks at its quarter (te_pa_fv_ai_quarter),
+# through the same effects.
+te_pa_fv_ease_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_fv_can_ease_row = yes }
+	effect = {
+		scope:te_pa_row = { var:te_pa_r_firm ?= { save_scope_as = te_pa_act_firm } }
+		te_pa_fv_req_ease = yes
+	}
+}
+
+te_pa_fv_down_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_fv_can_down_row = yes }
+	effect = {
+		scope:te_pa_row = { var:te_pa_r_firm ?= { save_scope_as = te_pa_act_firm } }
+		te_pa_fv_req_down = yes
+	}
+}
+
+te_pa_fv_back_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_fv_can_back_row = yes }
+	effect = {
+		scope:te_pa_row = { var:te_pa_r_firm ?= { save_scope_as = te_pa_act_firm } }
+		te_pa_fv_req_back = yes
+	}
+}
+
+te_pa_fv_gov_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_fv_can_gov_row = yes }
+	effect = {
+		scope:te_pa_row = { var:te_pa_r_firm ?= { save_scope_as = te_pa_act_firm } }
+		te_pa_fv_req_gov = yes
 	}
 }

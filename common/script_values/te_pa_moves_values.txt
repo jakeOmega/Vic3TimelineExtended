@@ -176,4 +176,10 @@ te_pa_ai_withhold_protection = 0
 #   21 the firm's executive's interest group in government (C5)
 #   22 no investment rights treaty it could sign with the host now, and no basis there: an AI government's Grant of
 #      rights withheld (te_pa_ai_withhold_rights)
+#   The third pass's Favor's block, kept apart from the run above: why an AI government called in a favor
+#   (te_pa_fv_ai_quarter, its te_pa_fv_why onto the request's ledger line)
+#   200 the largest firm against the law being enacted, asked to back it
+#   201 a cartel whose good costs a fifth or more over its base price, asked to ease it
+#   202 an election campaign, the firm asked to back the groups in government
+#   203 the largest firm against the law being enacted, asked to stand down (it could not pay to back it)
 # Later tasks add theirs from 23. No two reasons share a code (test_private_actors_moves.py's ReasonCodeTest).

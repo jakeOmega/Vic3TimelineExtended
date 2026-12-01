@@ -318,6 +318,8 @@ te_pa_relief_credit = {
 # the government ended it early): settled, its cost off the budget, its lift off its seat at the next state pulse,
 # its record gone, and the ledger gives what it received.
 te_pa_relief_end = {
+	# The third pass's Favor: 105 the rescue's pledge kept, 106 broken (te_pa_favor_effects.txt).
+	te_pa_fv_relief_end_$VERB$ = yes
 	te_pa_relief_settle = yes
 	te_pa_gen_relief_remove = yes
 	te_pa_relief_lift_off = yes
@@ -487,6 +489,7 @@ te_pa_answer_relief_refuse = {
 # starts over.
 te_pa_relief_rescue = {
 	te_pa_relief_grant_ask = yes
+	te_pa_fv_rescue_tt = yes
 	custom_tooltip = {
 		text = te_pa_relief_conn_tt
 		te_pa_conn_set = { TO = te_pa_conn_after_rescue WHY = ev }

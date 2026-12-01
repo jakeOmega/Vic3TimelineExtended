@@ -564,6 +564,23 @@ PA_LEDGER = {
     163: ("outcome", "is let down: its government did not obtain the rights it pledged"),
     164: ("state", "loses its pledge of rights: the state changed hands"),
     165: ("outcome", "has its government sign an investment treaty for it"),
+    # The third pass's Favor (te_pa_favor_effects.txt; 200-229): Favor earned by its cause and a petition met (the
+    # outcomes), a favor called in and a request's end (the state of the relation), and secret money asked for exposed.
+    200: ("outcome", "counts a law now in force in its government's favor"),
+    201: ("outcome", "counts a tariff moved its way in its government's favor"),
+    202: ("outcome", "counts a legal basis for its concession in its government's favor"),
+    203: ("outcome", "counts the charter it was granted in its government's favor"),
+    204: ("outcome", "counts a suit against its input's cartel in its government's favor"),
+    205: ("outcome", "counts its petition, met, in its government's favor"),
+    210: ("state", "eases its cartel at its government's request"),
+    211: ("state", "stands down on a law at its government's request"),
+    212: ("state", "backs a law at its government's request"),
+    213: ("state", "gives patronage to a group in government at its government's request"),
+    214: ("state", "gives to the governing party's campaign at its government's request"),
+    215: ("state", "restricts supply again: its eased cartel's term is out"),
+    216: ("state", "no longer eases its cartel: the cartel is gone"),
+    217: ("outcome", "is exposed giving secret money at its government's request"),
+    218: ("state", "no longer eases its cartel: its firms keep no money of their own"),
 }
 # The counters Z2 prints (te_aip_n_pa_<name>), flows since the country's last report: one a tier, the lines of a code
 # PA_LEDGER lacks, and the secret lines (KNOWN 0) among all of them.

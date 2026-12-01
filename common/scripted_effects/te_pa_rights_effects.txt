@@ -111,6 +111,7 @@ te_pa_answer_rights_grant = {
 		limit = { scope:te_pa_rp_st = { te_pa_cn_basis_any = yes } }
 		# The hover shows te_pa_rp_stands_tt, as the click does. The keep itself pays and opens (te_pa_rights_open
 		# stages its spend), so it runs behind the click-only marker: the walk never enters it.
+		te_pa_fv_rights_stands_tt = yes
 		custom_tooltip = {
 			text = te_pa_rp_stands_tt
 			set_variable = te_pa_rights_click
@@ -129,6 +130,7 @@ te_pa_answer_rights_grant = {
 			set_variable = { name = te_pa_rp_until value = te_pa_rp_until_value }
 			te_pa_rp_page_write = yes
 		}
+		te_pa_fv_rights_pledge_tt = yes
 		if = {
 			limit = { scope:te_pa_home = { is_ai = yes } }
 			te_pa_rights_ai_treaty = yes
@@ -338,6 +340,7 @@ te_pa_rights_keep = {
 	te_pa_rights_done = yes
 	te_pa_rights_line = { VERB = 162 }
 	te_pa_conn_set = { TO = te_pa_conn_after_rp_kept WHY = ev }
+	te_pa_fv_rights_kept = yes
 	te_pa_rights_open = yes
 }
 
@@ -385,6 +388,7 @@ te_pa_rights_break = {
 	te_pa_rights_done = yes
 	change_variable = { name = te_pa_griev add = 1 }
 	te_pa_conn_set = { TO = te_pa_conn_after_pt_refuse WHY = ev }
+	te_pa_fv_pledge_broken = yes
 	set_variable = { name = te_pa_rights_again value = te_pa_move_again_until }
 	te_pa_rights_line = { VERB = 163 }
 	if = {

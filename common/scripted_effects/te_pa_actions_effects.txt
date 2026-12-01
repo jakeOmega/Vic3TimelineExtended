@@ -177,6 +177,7 @@ te_pa_sa_levy = {
 			change_variable = { name = te_pa_griev add = 1 }
 		}
 		te_pa_ledger_firm = { VERB = 39 }
+		te_pa_fv_hostile = yes
 		te_pa_row_sync = yes
 	}
 }
@@ -197,6 +198,7 @@ te_pa_sa_charter = {
 	clear_saved_scope = te_pa_mv_target
 	scope:te_pa_act_firm ?= {
 		te_pa_charter_grant = yes
+		te_pa_fv_charter = { HOW = unasked }
 		hidden_effect = { set_variable = { name = te_pa_move_why value = 0 } }
 		te_pa_move_log = { VERB = 31 KIND = charter }
 	}
@@ -222,6 +224,8 @@ te_pa_case_begin = {
 	save_scope_value_as = { name = te_pa_l_size value = te_pa_case_chance_shown_value }
 	scope:te_pa_home = { te_pa_ledger_add = { VERB = 35 KNOWN = 1 } }
 	te_pa_ledger_note_good = yes
+	# The third pass's Favor: a hostile action, and Favor for the buyers of its good (te_pa_favor_effects.txt).
+	te_pa_fv_sued = yes
 	te_pa_row_sync = yes
 }
 

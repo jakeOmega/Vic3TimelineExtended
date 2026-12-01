@@ -733,7 +733,7 @@ actions](#petitions-and-the-states-actions)). Under it, Standing Orders holds
 the two policies that act on your firms each month without a click (also under
 that heading). Then Firms lists one line per
 firm: its company's icon (hover for the company, click to open it), its name,
-its goal over the keyword for its reason, Funds, Connections and Standing as
+its goal over the keyword for its reason, Funds, Connections, Standing and Favor as
 short bars, an icon for each holding you know of, a mark while it has a petition
 under way, and an arrow that opens its page in the Private Actors window. Two
 buttons beside the count switch the list between this Compact view and an
@@ -742,14 +742,14 @@ behind its goal in a sentence, longer bars with their figures (Standing also
 with the level it drifts to), and each holding by name with its strength over
 its ceiling, in red while it stands above its ceiling or went unpaid. On the
 tab and in the window, hover a term where a label names it (Funds, Connections,
-Standing, Market Power, Boldness, Grievance, posture, a petition, a holding's
+Standing, Favor, Market Power, Boldness, Grievance, posture, a petition, a holding's
 strength and ceiling, a concession's Trouble, legal basis and privilege) for
 what it means and the figures behind it.
 
 The Private Actors window lists your firms at the left; click one to show its
 page. The page has the firm's posture and the buttons that set it, its
 executive, its headquarters and its seat, its goal, the petition box while its
-petition runs, its three currencies with what moved each over its last year
+petition runs, its three currencies and its Favor with what moved each over its last year
 (for Funds, its income by source and its spending by use; for Standing, also
 its resting level term by term and the level it drifts to), its Market Power
 with its parts, its Boldness term by term, its eight goals with their pressure,
@@ -991,6 +991,61 @@ and not at all where the courts cannot be swayed.
 With the game rule on, a known cartel can also bring Too Large to
 Break, the petition for National Champion Exemption, in good times as in bad,
 naming the firm with the largest one.
+
+### Favor
+
+Favor is what your government has in hand with a firm, from 0 to 100. It
+starts at 0, fades by a twentieth of itself each year, and a Favored firm adds
+1 a year while it holds less than 20. A firm counts in your favor what it
+wanted, done without its asking:
+
+| What you did | Favor |
+|---|---|
+| A law it is for came into force | 5, or 10 if it is strongly for it |
+| An import tariff moved its way (up on what it sells, down on what it buys) and held to its next turn | 5 |
+| A legal basis abroad where it had a site in mind | 8 |
+| A monopoly charter granted unasked | 10 |
+| A suit against the cartel that sells it an input | 5 |
+
+A law earns once per law group in ten years, a tariff once per good and a
+charter or a suit once in ten years, so toggling a law or a tariff earns
+nothing more. Meeting a firm's own petition pays **twice** what the same thing
+earns unasked, once the pledge is kept: 10 or 20 for a law when it comes into
+force, 10 for a tariff held its five years, 30 for a rescue or a relief line
+that runs its course and for Back abroad kept ten years with the concession
+still its own (or acted on when it is lost), 16 for investment
+rights when the basis stands; a charter (20) and a suit (10) asked for pay at
+once. Each answer's tooltip says what is at stake. A refusal costs 10, a
+broken pledge 20 and each action against the firm (Bring Suit, Levy on Rents,
+Close the Press, Send Troops, Break the Town) 5, never below 0. Stand aside
+changes nothing.
+
+You spend Favor on the Favors card of a firm's page. A firm with the Favor
+does what you ask; nothing is rolled. Each request's hover gives its price
+term by term, and one more tenth for each point of the firm's Grievance; no
+price is above 100, the most Favor a firm can hold:
+
+| Request | What the firm does | Price |
+|---|---|---|
+| Ease the Cartel | For five years its cartel restricts no supply: its throughput cut is gone, though the cartel, its strength and its upkeep stand. Ends early, with no refund, if the cartel goes | 20 to 60 by the cartel's strength; more if its goal is Dominance or A Protected Market; under your antitrust law half its base again where the cartel is lawful (one and a half with a charter; under Dirigiste Policy whatever posture you give the firm), a quarter of it less where it is not |
+| Stand Down | On the law being enacted, it stalls no more and puts no money against it | 10, or 20 if it is strongly against the law or the law threatens its cartel |
+| Back This Law | Stands down, speeds the law now (unless a firm sped it this year) and puts a full spend of its campaign money behind it; grayed where none of the three would change anything | 15 for a law it is for, up to 60 for one it is strongly against or that threatens its cartel |
+| Back the Groups in Government | Spends its own campaign money for your side: political strength for the largest group in government, or momentum for the governing party during an election campaign. None of it goes to the treasury. Once a year | 15, twice that while the largest group in government is hostile to business |
+
+The money in the last two follows your Electoral Finance law, as a firm's own
+campaign money does: the part that would go in secret (past its yearly room
+under Donation Limits, all of it under Publicly Funded Elections) adds up to
+its base again. A cautious firm gives only the open part, so the button grays
+where nothing can go openly, and Back This Law then does all but the money. If
+secret money you asked for is ever exposed, the scandal is yours too: your
+legitimacy falls by 5 for five years, or 10 if you asked under Publicly Funded
+Elections, one scandal at a time; the hover warns of this beforehand. Under
+Command Economy or Cooperative Ownership your firms keep no money of their own,
+so Ease the Cartel and Back the Groups in Government are grayed; Stand Down
+and Back This Law's stand-down and speed still work. An AI government asks at
+most once a quarter: it backs a law with the largest firm against it, eases a
+cartel whose good sells a fifth over its base price, or backs its groups in a
+campaign, and asks for no secret money while its legitimacy is below 50.
 
 ### Politics at home
 

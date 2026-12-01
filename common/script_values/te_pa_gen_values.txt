@@ -23096,6 +23096,28 @@ te_pa_gen_out_price_now = {
 	else_if = { limit = { var:te_pa_g_out_good ?= 67 } add = te_pa_gen_firm_price_wood }
 }
 
+# Favor (the third pass; docs/systems/mod_systems/private_actors.md § Favor; te_pa_favor_effects.txt calls these). A
+# law pays a firm Favor once per law group in te_pa_favor_again_years: the groups are numbered from 1 in the law
+# table's order (the trade policies' group among them), and a firm keeps the month it last earned for each group
+# (te_pa_fv_lg_<n>). The caller stages the group's number on the firm as te_pa_fv_g.
+# Scope: a country. The number of the law group of the law its te_pa_fv_law numbers (the law table's
+# number, staged by the caller); 0 for none.
+te_pa_gen_fv_law_group = {
+	value = 0
+	if = { limit = { OR = { var:te_pa_fv_law ?= 1 var:te_pa_fv_law ?= 2 var:te_pa_fv_law ?= 3 var:te_pa_fv_law ?= 4 var:te_pa_fv_law ?= 5 var:te_pa_fv_law ?= 6 var:te_pa_fv_law ?= 7 var:te_pa_fv_law ?= 8 } } value = 1 }  # lawgroup_economic_system
+	else_if = { limit = { OR = { var:te_pa_fv_law ?= 9 var:te_pa_fv_law ?= 10 var:te_pa_fv_law ?= 11 } } value = 2 }  # lawgroup_labor_rights
+	else_if = { limit = { OR = { var:te_pa_fv_law ?= 12 var:te_pa_fv_law ?= 13 var:te_pa_fv_law ?= 14 } } value = 3 }  # lawgroup_childrens_rights
+	else_if = { limit = { OR = { var:te_pa_fv_law ?= 15 var:te_pa_fv_law ?= 16 var:te_pa_fv_law ?= 17 var:te_pa_fv_law ?= 18 var:te_pa_fv_law ?= 19 var:te_pa_fv_law ?= 20 } } value = 4 }  # lawgroup_labour_associations
+	else_if = { limit = { OR = { var:te_pa_fv_law ?= 21 var:te_pa_fv_law ?= 22 var:te_pa_fv_law ?= 23 } } value = 5 }  # lawgroup_ministry_of_labor
+	else_if = { limit = { OR = { var:te_pa_fv_law ?= 24 var:te_pa_fv_law ?= 25 var:te_pa_fv_law ?= 26 var:te_pa_fv_law ?= 27 var:te_pa_fv_law ?= 28 var:te_pa_fv_law ?= 29 } } value = 6 }  # lawgroup_antitrust
+	else_if = { limit = { OR = { var:te_pa_fv_law ?= 30 var:te_pa_fv_law ?= 31 var:te_pa_fv_law ?= 32 } } value = 7 }  # lawgroup_resource_transition
+	else_if = { limit = { OR = { var:te_pa_fv_law ?= 33 var:te_pa_fv_law ?= 34 var:te_pa_fv_law ?= 35 var:te_pa_fv_law ?= 36 } } value = 8 }  # lawgroup_automation_policy
+	else_if = { limit = { OR = { var:te_pa_fv_law ?= 37 var:te_pa_fv_law ?= 38 var:te_pa_fv_law ?= 39 var:te_pa_fv_law ?= 40 var:te_pa_fv_law ?= 41 var:te_pa_fv_law ?= 42 } } value = 9 }  # lawgroup_intellectual_property
+	else_if = { limit = { OR = { var:te_pa_fv_law ?= 43 var:te_pa_fv_law ?= 44 var:te_pa_fv_law ?= 45 var:te_pa_fv_law ?= 46 var:te_pa_fv_law ?= 47 var:te_pa_fv_law ?= 48 var:te_pa_fv_law ?= 49 } } value = 10 }  # lawgroup_financial_regulation
+	else_if = { limit = { OR = { var:te_pa_fv_law ?= 50 var:te_pa_fv_law ?= 51 var:te_pa_fv_law ?= 52 var:te_pa_fv_law ?= 53 } } value = 11 }  # lawgroup_electoral_finance
+	else_if = { limit = { OR = { var:te_pa_fv_law ?= 54 var:te_pa_fv_law ?= 55 var:te_pa_fv_law ?= 56 } } value = 12 }  # lawgroup_trade_policy
+}
+
 # The campaign for a law (the third pass's laws track; te_pa_campaign_effects.txt, _triggers.txt and _values.txt call
 # these). A firm that would petition for a law (asks 1, 4 and 5) campaigns for it while it is not ripe, and petitions
 # once the law would probably pass and no strong, angry movement stands against it. Each reading takes one law by its

@@ -93,3 +93,16 @@ te_pa_cn_host_privileges = {
 	country_expenses_add = 1
 	country_te_budget_expense_energy_industry_add = 1
 }
+
+# On a country, from te_pa_fv_cm_exposed (the third pass's Favor, F8; te_pa_favor_effects.txt): secret campaign money a
+# firm gave at the government's request has been exposed, and the scandal lands on the government that asked, for
+# five years. One at a time (a newer replaces an older); the graver where the money was asked under Publicly Funded
+# Elections, where any private campaign money is illegal.
+te_pa_fv_scandal_limits = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	country_legitimacy_base_add = -5
+}
+te_pa_fv_scandal_public = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	country_legitimacy_base_add = -10
+}

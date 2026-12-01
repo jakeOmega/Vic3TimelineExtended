@@ -415,6 +415,8 @@ te_pa_move_grant = {
 
 te_pa_move_stand = {
 	te_pa_answer_$KIND$_stand = yes
+	# The third pass's Favor: nothing either way (te_pa_favor_effects.txt).
+	te_pa_fv_stand_tt = yes
 	# The ledger line and the row's copy: bookkeeping, which the tab shows.
 	hidden_effect = { te_pa_move_log = { VERB = 32 KIND = $KIND$ } }
 }
@@ -425,6 +427,8 @@ te_pa_move_refuse = {
 		text = te_pa_move_griev_tt
 		change_variable = { name = te_pa_griev add = 1 }
 	}
+	# The third pass's Favor: a refusal's cost (te_pa_favor_effects.txt).
+	te_pa_fv_refused = yes
 	# The ledger line and the row's copy: bookkeeping, which the tab shows.
 	hidden_effect = { te_pa_move_log = { VERB = 33 KIND = $KIND$ } }
 }

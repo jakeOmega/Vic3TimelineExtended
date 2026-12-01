@@ -118,7 +118,7 @@ class WidthTest(_Budget, unittest.TestCase):
 
     def test_the_firms_line(self):
         """The second pass's one line (spec § 6.6): icon 28, 4, the name 130 (two lines), 4, the goal and its
-        keyword 150, 4, the three bars 40, 4, the chips 70 (two rows: four and three at 16, 2 between), 2, the
+        keyword 150, 4, the four bars 40, 4, the chips 70 (two rows: four and three at 16, 2 between), 2, the
         petition mark 18, 2, the arrow 24: 480, each slot at its place."""
         row = _type_body(self.gui, "te_pa_firm_row")
         self.assertIn("size = { 480 44 }", row)
@@ -139,8 +139,10 @@ class WidthTest(_Budget, unittest.TestCase):
         self.assertLessEqual(2 * 16 + 2, 44)
         self.assertEqual(chips.count("te_pa_holding_chip = {"), 7)
         bar = _type_body(self.gui, "te_pa_row_bar")
-        self.assertIn("size = { 40 8 }", bar)
-        self.assertLessEqual(3 * 8 + 2 * 3, 44)
+        # four bars since the third pass's Favor: a slot of 10, the bar 7 inside, 1 between
+        self.assertIn("size = { 40 10 }", bar)
+        self.assertIn("size = { 40 7 }", bar)
+        self.assertLessEqual(4 * 10 + 3 * 1, 44)
 
     def test_the_goal_and_its_keyword(self):
         """Two lines in a 150 cell: the goal's short name (its concept's link), then the reason's keyword (a concept,
@@ -426,8 +428,9 @@ class StructureTest(unittest.TestCase):
         values |= set(re.findall(r"(?m)^(te_pa_\w+) = ", _read(moves)))
         # the second pass's W2: the window's readers (te_pa_window_values.txt), and the holdings' and the ladder's
         # values its cards and its Boldness read
-        # (the third pass's laws track: the petition box's reader, te_pa_campaign_values.txt)
-        for name in ("window", "trust", "tech", "protect", "core", "actions", "campaign"):
+        # and the third pass's Favor: its card's readers (te_pa_fv_row_*); the third pass's laws track: the petition
+        # box's reader, te_pa_campaign_values.txt
+        for name in ("window", "trust", "tech", "protect", "core", "actions", "favor", "campaign"):
             path = os.path.join(REPO, "common", "script_values", f"te_pa_{name}_values.txt")
             values |= set(re.findall(r"(?m)^(te_pa_\w+) = ", _read(path)))
         # the customizable localizations the row's cells call (te_pa_row_goal_short, te_pa_reason_keyword)

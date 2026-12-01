@@ -118,6 +118,8 @@ te_pa_cartel_unpaid_quarter = { value = te_pa_cartel_unpaid_year divide = te_pa_
 te_pa_cartel_mult_value = {
 	value = te_pa_v_cartel
 	divide = 100
+	# The third pass's Favor: 0 while eased (Ease the Cartel, te_pa_favor_values.txt).
+	multiply = te_pa_fv_cartel_keep
 	min = 0
 	max = 1
 }
@@ -128,6 +130,8 @@ te_pa_cartel_funds_factor = {
 	value = te_pa_v_cartel
 	divide = 100
 	multiply = te_pa_cartel_funds_extra
+	# The third pass's Favor: the plain rate while eased (te_pa_favor_values.txt).
+	multiply = te_pa_fv_cartel_keep
 	add = 1
 }
 

@@ -42,7 +42,8 @@ investment rights and Corporate Concessions (items 250 to 264, and the `rights_t
 `concession_draw` and `cc_names_firm` self-checks); the review's fixes to it add items 265 to 271, and its two
 terms as concepts item 272. The firms in the law tooltip add items 273 to 276, and the `law_tooltip` self-check.
 The owner's notes of 2026-11-30 add a petition abroad that says where (item 277) and the Move Abroad alert kept to
-the parties (item 278).
+the parties (item 278). The third pass's Favor track adds Favor, its earns and the four requests (items 310 to 329, and
+the `favor_cartel_eased` self-check).
 
 The third pass's rights track (2026-11-30) adds investment rights granted by an overlord, asks within reach and what
 would meet a petition (items 287 to 294, and the `rights_overlord_basis` self-check). The third pass's laws track adds
@@ -93,6 +94,7 @@ turn-time checks wait for 20 firms, so the first lines come within a few months 
 | `law_camp_chance` (the third pass's laws track, 2026-11-30) | the first reading of each of the first ten campaigns for a law in the game (`te_pa_debug_camp_chance`, from `te_pa_camp_read`) | `above` 1 or more, `outside=0`, and `advance` or `stall` not one value: the quoted `"enactment_chance_for_law(law_type:<law>)"` and `"stall_chance_for_law(law_type:<law>)"` store the chances as numbers (read so in game on 2026-11-30; a campaign's law does not pass yet, so many readings are low) | `above=0`, `outside` above 0, or every reading one value: the numbers are not the chances (a law in force or one the country cannot enact reads 0.05 to advance) | the block-form ladder of comparisons (`enactment_chance_for_law = { target = law_type:<law> value > N }`, steps of 0.05) the laws track first built |
 | `law_camp_chance_enacting` (the same) | the first five readings of a campaign while its country enacts another law | `above` 1 or more: an enactment under way does not hide another law's chance (read so in game on 2026-11-30) | `above=0`: every reading during another enactment is the floor, so no law is ripe while one runs | ripeness during an enactment from the firm's last readings taken outside one |
 | `law_camp_mv_modifier` (the third pass's laws track, 2026-11-30) | armed in `te_pa_gen_mvm_quarter` at a movement money modifier's first application in a country since its total was made anew, at a multiplier of 0.1 or more either way; read at that country's next monthly pulse (`te_pa_debug_camp_mv_read`) | the capital's `modifier:state_pop_support_<type>_mult` moved by 0.25 times the multiplier, within 0.01: a country modifier's state line reaches the country's states | `after` = `before`: it does not reach them (a law enacted or the rule switched off and on in that month could also move it: read the multiplier against the state's pop attraction tooltip) | movement money becomes patronage for the interest group the movement most influences |
+| `favor_cartel_eased` (the third pass's Favor, F3) | armed at the quarter, before the refresh, on the first eased cartel whose modifier holds a multiplier of 0.05 or more; read at the owner's monthly pulse a month or more on | the country's cut for the firm's type (`te_pa_gen_cartel_tp_country`) rose by the share the cartel held (`want`, its old multiplier times the cut, to 0.002): an `add_modifier` at multiplier 0 cuts nothing | the sum moved by less, or not at all: a modifier at 0 still cuts, or another cartel of the type moved the sum the same month (read the ledger) | Ease the Cartel halves the cartel's strength for its term instead of applying its modifier at 0 |
 
 ## An observer run (Task 11a)
 
@@ -1551,6 +1553,99 @@ money without elections; and one country under Command Economy for item 307.
     `law_camp_mv_modifier` (a month after the first movement money modifier); § Self-checks gives what each means and
     the fallback. Read in game on 2026-11-30 (1836 Britain, Census Voting being enacted): Free Trade still read 0.24 to
     advance and 0.35 to stall, Right to Associate 0.30 and 0.19, so the enacting line should read OK.
+
+### The third pass: Favor (items 310 to 329)
+
+310. **Favor on the row and the page.** With the rule on, a firm's compact row has four short bars, the fourth Favor;
+    its hover gives Favor of 100 and the year's earned, petitions met, spent, lost and faded. The expanded card's head
+    shows "Favor N" right of the name (the name shrinks toward 12 before it elides), and the page's currencies end with
+    a Favor meter and its five figures. Every figure 0 until something earns it.
+311. **A law it wanted.** Enact a law some firms are for (the Politics section's "for" side). When it passes, each of
+    them gains 5 a point of its stance, and the ledger has one line from the largest of them ("counts X, now in force,
+    in its government's favor, one of N firms that do"). Repeal and re-enact a law of the same group within ten years:
+    no second earn.
+312. **A trade policy.** The same with a trade policy a firm is for: it still earns, though its stance reads 0 once
+    the policy is in force (the stamp taken while it was enacted).
+313. **A tariff its way.** Raise the import tariff on a firm's output (or lower one on its input) through the Tax
+    Code. At its turn a year on, still raised, it gains 5 and a line names the good. Toggle the tariff off and on
+    within ten years: no second earn. Under a trade policy that collects no tariffs, nothing.
+314. **A petition met.** Take up a petition for a law. Its answer's hover says "Favor N when the pledge is kept: twice
+    the N/2 the same law earns it unasked". Nothing changes at the answer; when the law comes into force the firm gains
+    the double and a line "counts its petition, met, in its government's favor: Favor +N". The settlement pays it
+    nothing more for that law.
+315. **The other petitions' answers.** A tariff petition's Take it up (10 at its five years held), a rescue (30 at the
+    relief line's natural end, or 30 for a rescue's tariff), Back abroad (30 at its ten years), rights (16 when the
+    basis stands), a charter (20 at once) and a buyers' suit (10 at once): each answer's hover states it. Refuse says
+    "Favor -10, never below 0"; Stand aside "no change either way". The review's fixes: Back abroad over a concession
+    lost meanwhile pays nothing at ten years, only when the redress is kept (broken, -20 and nothing else); a Back
+    whose concession was already gone, with no redress, records nothing. A firm whose rights petition is before you
+    when the basis appears gets no unasked 8: Grant then pays 16, never 24. With a standing order suing two cartels in
+    one month, each suit's line names a buyer of its own good.
+316. **Losses.** Break a pledge (let a law pledge's deadline pass, or End the Relief Line early): -20, the End the
+    Relief Line hover saying so first. Bring Suit, Levy on Rents, Close the Press, Send Troops or Break the Town: each
+    hover says the firm's Favor falls by 5, and it does.
+317. **Fade and Favored.** A firm at Favor 40 holds 38 a turn later. A Favored firm below 20 gains 1 a year; at 20 or
+    more, nothing.
+318. **The Favors card.** On a firm's page, after the state's actions: "Favors", its Favor, and four buttons, Ease the
+    Cartel and Stand Down, Back This Law and Back the Groups in Government, each its price and the firm's Favor on its
+    hover, greyed with a reason a condition. "Back the Groups in Government" fits its button.
+319. **Ease the Cartel.** On a firm with a known cartel and the Favor: the hover's price lines name the antitrust law
+    in force ("Under Freedom of Contract its cartel is lawful, a right it gives up: +50%"); with a charter, +100% more;
+    under Trust Busting, -25%. Under Dirigiste Policy a firm not Favored is priced as lawful too ("whatever posture we
+    give it"), so switching its posture does not change the price. A chartered cartel near full strength costs 100,
+    the hover saying the price is held to Favor's most. Click: the next quarter the cartel's throughput cut is gone from the country's
+    modifiers (the building's throughput breakdown), the card says "Its cartel eased: N months left", the cartel's
+    strength and upkeep stand, and five years later the cut returns with a line. Dissolve the cartel meanwhile: the
+    ease ends with a line, no refund. Read the `favor_cartel_eased` line in `debug.log`.
+320. **Stand Down.** Enact a law a firm is against: Stand Down costs 10 or 20 by its stance (no law named); a cartel
+    firm that favors a law threatening its cartel is offered it too, at 20, the hover saying its cartel is threatened.
+    After it,
+    the firm stalls the law no more and puts no money against it, open or secret, for this enactment; the card says
+    so. A new enactment frees it.
+321. **Back This Law.** On a firm against the law being enacted: the price grows with its stance (+200% or +300%).
+    Click: it stands down, the law gains a speed (unless a firm sped it within the year, said in the hover), and its
+    campaign money goes for the law (the Politics section's "for" side). Under Publicly Funded Elections with a
+    cautious executive the hover says "No money: ... its cautious executive will not risk for us" and the speed still
+    happens. Under Donation Limits with a cautious executive whose room is used up: "No money: ... its room to give
+    openly is used up", not the Funds line. A firm for the law whose money and speed cannot go: the button greys
+    ("Backing the law would do something"). With part of the money secret, the price line says "+N%" with N the
+    secret share.
+322. **Back the Groups in Government, outside a campaign.** The hover says "<firm> spends £N of its own money: the
+    <group> gain political strength" and "None of it goes to the treasury", naming the largest group in government.
+    The treasury does not move; the group's patronage modifier rises; the ledger line names the group. A year before
+    it can be asked again.
+323. **Back the Groups in Government, in a campaign.** The hover names the governing party ("the <party> gain
+    momentum"); the party's momentum rises; the ledger line names the party's largest member. Note whether the group
+    and party names print in the hover (`SCOPE.gsInterestGroup('te_pa_cm_ig')`, `SCOPE.sParty('te_pa_cm_party')`): a
+    blank name means the hover's saved scopes do not reach the loc (fallback: the button's row loc reads the groups
+    from the country).
+324. **The money under each Electoral Finance law.** Under No Campaign Finance Laws or Unregulated Donations no secret
+    share and no risk line. Under Donation Limits with a bold executive past its room: "+N% ... would go in secret" and
+    the red risk line naming -5 and -10; under Publicly Funded Elections all secret, the price doubled. A cautious
+    executive under Donation Limits gives only its room, under public funding nothing: the button greys.
+325. **The scandal.** Ask for secret money, then expose it (an Inquiry, or wait for the yearly roll): the ledger says
+    "is exposed giving £N in secret campaign money at its government's request", the country takes "Money We Asked of X
+    Exposed" (-5 or -10 legitimacy for five years) and a notice. A second exposure replaces the scandal, never two.
+    Change the Electoral Finance law between the ask and the exposure: the size is the law it was asked under.
+326. **Private ownership ended.** Under Command Economy or Cooperative Ownership, Ease the Cartel and Back the Groups
+    in Government grey with one reason, "Under <law> our firms keep no money of their own"; Stand Down works; Back
+    This Law says "No money: under <law> it keeps no money of its own" and costs its base. An eased cartel's ease ends
+    with a line at the next quarter when the law arrives.
+327. **An AI government.** In an observer run, read the ledgers of AI countries: lines "backs X at its government's
+    request ... (the largest firm against the law being enacted)", "eases its cartel ... (its good costs a fifth or more
+    over its base price)", "gives patronage ... (an election campaign)", no more than one a quarter a country, none
+    soliciting secret money below 50 legitimacy. Ease lines do appear (the line was 20 on a fraction's scale until the
+    review: the AI never eased). Two watch items for the owner's judgment (the review's, 2026-11-30): an AI government
+    whose executive's group governs can afford Back the Groups in Government at 15 in nearly every campaign, a steady
+    boost to incumbents (count the 202 lines a campaign and whether the governing party wins more often than in a run
+    without the system); and its Stand Down or Back This Law at 10 to 20 will often take the largest opposing firm out
+    of each AI enactment (count the 200 and 203 lines against the enactments, and whether stalls by large firms fall
+    away).
+328. **The rule off and on.** Switch the rule off with a cartel eased and a scandal running: the scandal's modifier
+    goes; Favor and the ease stay; switched back on, the ease's months left are where they were and the scandal is
+    back at the next month for the months it had left. A revolution's winner takes the scandal at its next month too.
+329. **Logs.** With the card open and its hovers up, `error.log` shows no line naming `te_pa_fv_`, and the answer
+    hovers raise none.
 
 ### Top-bar alert clicks (issue #2179, 2026-11-30)
 

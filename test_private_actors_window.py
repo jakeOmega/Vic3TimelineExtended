@@ -285,6 +285,9 @@ TERMS = {
     "basis": (None, ("te_pa_ceiling_cn_legal_rights", "te_pa_ceiling_cn_legal_cc", "te_pa_cn_t_no_basis")),
     "privilege": ("te_pa_aw_l_priv", ("te_pa_cn_priv_mult_base", "te_pa_cn_priv_mult_full", "te_pa_cn_priv_levels_full",
                                       "te_pa_cn_trade_mult")),
+    # the third pass's Favor
+    "favor": ("te_pa_rx_l_fv", ("te_pa_favor_petition_mult", "te_pa_favor_refused", "te_pa_favor_broken",
+                                "te_pa_favor_fade")),
     # the rights track's third pass (R3): how attainable a petition for investment rights is
     "reach": (None, ("te_pa_rp_reach_min", "te_pa_rp_rank_lower", "te_pa_rp_rank_equal", "te_pa_rp_rank_higher",
                      "te_pa_rp_shelter_major", "te_pa_rp_shelter_lesser", "te_pa_rp_no_interest", "te_pa_rp_reach_hard",
@@ -2167,11 +2170,13 @@ class RosterViewTest(unittest.TestCase):
         budget.setUpClass()
         per = UNITS["row"] * 1.1
         row = self.row
-        # the head: the icon 36 at 4, the name 380 at 46, the mark 18 at 430, the arrow 24 at 452; under the name
-        # the goal 156 at 46 and Market Power and Boldness 146 + 8 + 110 at 208
-        for x, w in ((4, 36), (46, 380), (430, 18), (452, 24)):
+        # the head: the icon 36 at 4, the name 290 at 46, Favor 86 at 340 (the third pass), the mark 18 at 430, the
+        # arrow 24 at 452; under the name the goal 156 at 46 and Market Power and Boldness 146 + 8 + 110 at 208
+        for x, w in ((4, 36), (46, 290), (340, 86), (430, 18), (452, 24)):
             self.assertRegex(row, rf"position = \{{ {x} [34] \}}\s*size = \{{ {w} ")
-        self.assertLessEqual(46 + 380, 430)
+        self.assertLessEqual(46 + 290, 340)
+        self.assertLessEqual(340 + 86, 430)
+        self.assertLessEqual(len("Favor 100") * per, 86)
         self.assertLessEqual(452 + 24, 476)
         self.assertIn("position = { 46 26 }\n\t\t\tsize = { 156 22 }", row)
         self.assertIn("position = { 208 26 }\n\t\t\tsize = { 264 22 }", row)
@@ -2186,10 +2191,10 @@ class RosterViewTest(unittest.TestCase):
         budget.fits("te_pa_link_bold", 76, "row")
         self.assertLessEqual(3 * per, 30)                 # a figure to 100
         budget.fits("te_pa_aw_not_read", 264, "row")
-        # the name: one line of 380, at 17 down to 12 before it elides; most names fit at 17, and the whole name is
-        # on its hover
+        # the name: one line of 290, at 17 down to 12 before it elides; most names fit at 17 (and every one at 12),
+        # and the whole name is on its hover
         self.assertIn("fontsize_min = 12", row)
-        self.assertLessEqual(len("United Eastern Thrace Paper Producers") * per, 380)
+        self.assertLessEqual(len("United Eastern Thrace Paper Producers") * per * 12 / 17, 290)
         # the reading: two lines of 472 for every reason, with any good the game names and any law of 30 letters or
         # fewer; the few longer laws (the two labor ministries, two banking laws, the guilds) may take a third line
         # on a law reason, which elides, the whole reading on the cell's hover

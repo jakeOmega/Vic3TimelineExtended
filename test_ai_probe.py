@@ -1006,7 +1006,7 @@ class PrivateActorsTest(unittest.TestCase):
     def test_the_script_table_gives_each_code_the_keys_tier(self):
         chain = block("te_aip_pa_tier_of", self.values)
         tiers = self.key["pa_tiers"]
-        for code in range(0, 201):
+        for code in range(0, 230):
             with self.subTest(code=code):
                 entry = self.key["pa_ledger"].get(str(code))
                 want = tiers.index(entry[0]) + 1 if entry else 0
