@@ -499,6 +499,14 @@ te_pa_page_case_influence = {
 	var:te_pa_r_firm ?= { add = te_pa_case_influence_shown_term }
 	round = yes
 }
+# How much more the firm's Connections count under its country's laws, 0 to 1 (the influence line's "counted N% more").
+te_pa_page_case_conn_weight = {
+	value = 0
+	var:te_pa_r_firm ?= {
+		add = te_pa_case_conn_weight_value
+		subtract = 1
+	}
+}
 # The Ministry of Consumer Protection's part of a cartel suit, and 1 where the government invests in it but the law in
 # force allows the cartel (the hover's line saying why it adds nothing).
 te_pa_page_case_ministry = {

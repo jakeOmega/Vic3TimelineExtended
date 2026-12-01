@@ -113,13 +113,15 @@ te_pa_inquiry_term = {
 #   the base, te_pa_case_base;
 #   the case's strength (te_pa_case_strength_term): te_pa_suit_strength_per a point of the cartel's strength above
 #     te_pa_suit_strength_mid, and as much less a point below it;
-#   the Ministry of Consumer Protection (te_pa_case_ministry_term): te_pa_suit_ministry_per_level a level of the
-#     state's investment in it, where the law in force forbids the firm's cartel (te_pa_cartel_lawful no);
-#   in a labor case, the Ministry of Labor (te_pa_case_labor_ministry_term): te_pa_case_labor_ministry_pro_labor a
-#     level under a Pro-Labor ministry, te_pa_case_labor_ministry_pro_capital (less) under a Pro-Capital one;
-#   the firm's influence (te_pa_case_influence_term): te_pa_case_conn_per a point of its Connections and
-#     te_pa_case_reg_per a point of its captured regulator's strength, taken off; the figure the state is shown leaves
-#     out a regulator captured in secret (te_pa_case_influence_shown_term), the roll does not;
+#   the Ministry of Consumer Protection (te_pa_case_ministry_term): the state's country_cartel_suit_chance_add, which
+#     the institution carries at 5 a level of investment, where the law in force forbids the firm's cartel
+#     (te_pa_cartel_lawful no);
+#   in a labor case, the Ministry of Labor (te_pa_case_labor_ministry_term): the state's country_labor_case_chance_add,
+#     which Pro-Labor Ministry of Labor's institution_modifier carries at 5 a level and Pro-Capital's at -5;
+#   the firm's influence (te_pa_case_influence_term): te_pa_case_conn_per a point of its Connections, counted more
+#     under the laws that carry country_firm_connections_in_court_mult (te_pa_case_conn_weight_value: up to double),
+#     and te_pa_case_reg_per a point of its captured regulator's strength, taken off; the figure the state is shown
+#     leaves out a regulator captured in secret (te_pa_case_influence_shown_term), the roll does not;
 #   the state's pressure (te_pa_case_press_term): te_pa_suit_press_points for each 100 authority of the average it
 #     has pressed the court with over the case's months;
 # the last two times the share of the court that can be swayed, (100 - Judicial Independence) / 100
@@ -146,6 +148,16 @@ te_pa_inquiry_term = {
 # nothing to do with strikebreaking, and that a labor case takes the Ministry of Labor instead, by its law: up under
 # Pro-Labor, down under Pro-Capital, the same three readings; Enforce the Order's case takes neither.
 #
+# The owner, 2026-12-01, on those sizes: "I think this is fine - if we want to reduce it, I think the right approach
+# would be to make certain laws make firm connections count for more. A government that really wants to crack down on
+# cartels and has invested in the mechanisms to do it should be able to end them usually"; and to the coordinator's
+# list of such laws, "Good - let's build it as a followup. I think it might be worth making some of these things
+# script-only modifiers, so you can see the effect from the institution." So both ministries' terms are now modifier
+# types the institution and the laws carry (te_pa_court_modifier_types.txt), and a third, carried by five laws,
+# weighs a firm's Connections more in every kind of case. Corporate State and Unregulated Donations were left out: the
+# first is collaboration between recognized class groups, labor among them, and the second buys politicians, which
+# campaign money already models (§ Politics at Home).
+#
 # Only a cartel suit (te_pa_case_is_suit) has the case's strength, the consumer ministry and pressure. A labor case
 # (Task 6) and Enforce the Order's (Task 10) run on the same clock and the same chance without them: they have no
 # cartel to prove, and no card to press them from; a labor case has the Ministry of Labor's term instead. Won: the
@@ -163,15 +175,15 @@ te_pa_case_bar_months = 120
 # at 76, 75 at 100) and a weak one harder (35 at 20).
 te_pa_suit_strength_per = 0.5
 te_pa_suit_strength_mid = 50
-# The Ministry of Consumer Protection (the owner's "something like 5% per level", 2026-12-01): points a level of the
-# state's investment in it. Its law gives two levels and seven technologies one each, so nine at most: 45 points,
-# against which the chance's ceiling, not the term, is the limit.
-te_pa_suit_ministry_per_level = 5
-# The Ministry of Labor in a labor case (the coordinator's proposal, "good!" from the owner on 2026-12-01): points a
-# level of the state's investment in it, up under Pro-Labor Ministry of Labor and down under Pro-Capital Ministry of
-# Labor. Its laws give three levels and six technologies one each, so nine at most: 45 points either way.
-te_pa_case_labor_ministry_pro_labor = 5
-te_pa_case_labor_ministry_pro_capital = -5
+# The ministries' sizes live on their carriers, one source each (the owner, 2026-12-01): 5 a level on
+# institution_ministry_of_consumer_protection's modifier (the owner's "something like 5% per level"), whose law gives
+# two levels and seven technologies one each, so nine at most: 45 points, against which the chance's ceiling, not the
+# term, is the limit; +5 and -5 a level on the Ministry of Labor laws' institution_modifier (the coordinator's
+# proposal, "good!" from the owner), whose laws give three levels and six technologies one each, so nine at most: 45
+# points either way.
+# A firm's Connections count at most this much more in court, whatever the laws carry (the coordinator's cap: never
+# more than double), and never less than in full.
+te_pa_case_conn_weight_max = 1
 # Pressing the court (the coordinator's proposal, accepted by the owner): three levels, three buttons on the cartel's
 # card while the suit runs. Pressure takes te_pa_suit_press_authority (what vanilla charges for a company charter or
 # a country monopoly, COMPANY_CHARTER_AUTHORITY_COST), Heavy Pressure te_pa_suit_press_heavy_authority, for as long
@@ -231,19 +243,21 @@ te_pa_case_strength_term = {
 	}
 }
 
-# Country scope. Its level of investment in the Ministry of Consumer Protection, 0 without the institution: the quoted
-# call form the exposure chance reads the police and Home Affairs with (te_pa_expose_state_value), which the AI
-# probe's institution fields (its I1 line) read in game (run of 2026-11-28: Great Britain's police at 5, its schools
-# at 3).
+# Country scope. Its level of investment in the Ministry of Consumer Protection and in the Ministry of Labor, 0 without
+# the institution: the quoted call form the exposure chance reads the police and Home Affairs with
+# (te_pa_expose_state_value), which the AI probe's institution fields (its I1 line) read in game (run of 2026-11-28:
+# Great Britain's police at 5, its schools at 3). Only the self-checks court_cartel_ministry and court_labor_ministry
+# read them now (te_pa_debug_monthly), against the modifier sums the terms read; they were the terms' own reads until
+# the owner's script-only modifiers (2026-12-01), and are the fallback if a sum does not scale with the level.
 te_pa_consumer_ministry_level = {
 	value = "institution_investment_level(institution_ministry_of_consumer_protection)"
 }
 
-# Company scope (the firm sued). The Ministry of Consumer Protection's part of the case: te_pa_suit_ministry_per_level
-# a level of its country's investment in it, in a cartel suit whose cartel the law in force forbids
-# (te_pa_cartel_lawful no: a chartered cartel is lawful under every law but the bans); 0 for a lawful cartel, a labor
-# case or Enforce the Order's. Part of the case, not influence: the court's share does not scale it. Nothing in it is
-# secret, so the state's figure and the roll read the same term.
+# Company scope (the firm sued). The Ministry of Consumer Protection's part of the case: its country's
+# country_cartel_suit_chance_add (the institution's 5 a level of investment), in a cartel suit whose cartel the law in
+# force forbids (te_pa_cartel_lawful no: a chartered cartel is lawful under every law but the bans); 0 for a lawful
+# cartel, a labor case or Enforce the Order's. Part of the case, not influence: the court's share does not scale it.
+# Nothing in it is secret, so the state's figure and the roll read the same term.
 te_pa_case_ministry_term = {
 	value = 0
 	if = {
@@ -251,41 +265,52 @@ te_pa_case_ministry_term = {
 			te_pa_case_is_suit = yes
 			te_pa_cartel_lawful = no
 		}
-		owner = { add = te_pa_consumer_ministry_level }
-		multiply = te_pa_suit_ministry_per_level
+		owner = { add = modifier:country_cartel_suit_chance_add }
 	}
 }
 
-# Country scope. Its level of investment in the Ministry of Labor, 0 without the institution (the same quoted form).
 te_pa_labor_ministry_level = {
 	value = "institution_investment_level(institution_ministry_of_labor)"
 }
 
+# Country scope, the two self-checks: the modifier sum less what the carrier gives at the level read (5 a level of
+# Consumer Protection; 5 a level of Labor under Pro-Labor, -5 under Pro-Capital), 0 when the institution's line
+# reaches modifier: scaled by its level. The 5 is the carriers' (test_private_actors_suit.py holds them together).
+te_pa_sc_court_cartel_gap = {
+	value = modifier:country_cartel_suit_chance_add
+	subtract = {
+		value = te_pa_consumer_ministry_level
+		multiply = 5
+	}
+}
+te_pa_sc_court_labor_gap = {
+	value = modifier:country_labor_case_chance_add
+	if = {
+		limit = { has_law = law_type:law_pro_labor_ministry_of_labor }
+		subtract = {
+			value = te_pa_labor_ministry_level
+			multiply = 5
+		}
+	}
+	else_if = {
+		limit = { has_law = law_type:law_pro_capital_ministry_of_labor }
+		add = {
+			value = te_pa_labor_ministry_level
+			multiply = 5
+		}
+	}
+}
+
 # Company scope (the firm sued). The Ministry of Labor's part of a labor case (te_pa_case_labor, Task 6: the case over
-# the men a firm hired against its workers): te_pa_case_labor_ministry_pro_labor a level of its country's investment
-# in it under a Pro-Labor ministry, whose inspectors build the case, and te_pa_case_labor_ministry_pro_capital a level
-# (less) under a Pro-Capital one, which sides with the employer; 0 with no ministry, in a cartel suit or in Enforce
-# the Order's case. Part of the case, as the consumer ministry's is: the court's share does not scale it.
+# the men a firm hired against its workers): its country's country_labor_case_chance_add, which a Pro-Labor ministry
+# carries at 5 a level (its inspectors build the case) and a Pro-Capital one at -5 (it sides with the employer); 0
+# with no ministry, in a cartel suit or in Enforce the Order's case. Part of the case, as the consumer ministry's is:
+# the court's share does not scale it.
 te_pa_case_labor_ministry_term = {
 	value = 0
 	if = {
 		limit = { var:te_pa_case_labor ?= 1 }
-		owner = {
-			if = {
-				limit = { has_law = law_type:law_pro_labor_ministry_of_labor }
-				add = {
-					value = te_pa_labor_ministry_level
-					multiply = te_pa_case_labor_ministry_pro_labor
-				}
-			}
-			else_if = {
-				limit = { has_law = law_type:law_pro_capital_ministry_of_labor }
-				add = {
-					value = te_pa_labor_ministry_level
-					multiply = te_pa_case_labor_ministry_pro_capital
-				}
-			}
-		}
+		owner = { add = modifier:country_labor_case_chance_add }
 	}
 }
 
@@ -297,17 +322,34 @@ te_pa_case_ministry_idle = {
 		limit = {
 			te_pa_case_is_suit = yes
 			te_pa_cartel_lawful = yes
-			owner = { te_pa_consumer_ministry_level > 0 }
+			owner = { modifier:country_cartel_suit_chance_add > 0 }
 		}
 		value = 1
 	}
 }
 
-# Company scope. The firm's influence on the court, 0 or less: its Connections and every regulator it has captured
-# (the roll's), times the share that can be swayed.
+# Country scope. How much more a firm's Connections count in its courts: the laws' country_firm_connections_in_court_mult
+# (Neocameralism +100%, Contracted Administration and Oligarchy +50%, Wealth Voting and Hereditary Bureaucrats +25%),
+# held to 0 to te_pa_case_conn_weight_max.
+te_pa_court_conn_extra = {
+	value = modifier:country_firm_connections_in_court_mult
+	min = 0
+	max = te_pa_case_conn_weight_max
+}
+
+# Company scope (the firm sued). What each point of its Connections weighs in court: 1, and its country's extra.
+te_pa_case_conn_weight_value = {
+	value = 1
+	owner = { add = te_pa_court_conn_extra }
+}
+
+# Company scope. The firm's influence on the court, 0 or less: its Connections, weighed by its country's laws
+# (te_pa_case_conn_weight_value), and every regulator it has captured (the roll's), times the share that can be
+# swayed. The same in all three kinds of case.
 te_pa_case_influence_term = {
 	value = te_pa_v_conn
 	multiply = te_pa_case_conn_per
+	multiply = te_pa_case_conn_weight_value
 	add = {
 		value = te_pa_v_reg
 		multiply = te_pa_case_reg_per
@@ -317,10 +359,12 @@ te_pa_case_influence_term = {
 }
 
 # Company scope. The same as the state can know it: a regulator captured in secret leaves its part out
-# (te_pa_reg_shown_value is 0 while it is secret), so a printed figure gives nothing away (§ 4.6, Review E's 6).
+# (te_pa_reg_shown_value is 0 while it is secret), so a printed figure gives nothing away (§ 4.6, Review E's 6). The
+# Connections' weight is the same in both.
 te_pa_case_influence_shown_term = {
 	value = te_pa_v_conn
 	multiply = te_pa_case_conn_per
+	multiply = te_pa_case_conn_weight_value
 	add = {
 		value = te_pa_reg_shown_value
 		multiply = te_pa_case_reg_per

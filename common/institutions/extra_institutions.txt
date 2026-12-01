@@ -269,6 +269,9 @@ institution_ministry_of_consumer_protection = {
 		state_standard_of_living_add = 0.5
 		# Drug regulation shrinks opium plantations (drugs phase 2 § 3)
 		building_opium_plantation_throughput_add = -0.1
+		# Private Actors (pa5, the owner's "something like 5% per level"): its evidence in the state's suit against a
+		# cartel the law forbids (te_pa_case_ministry_term, te_pa_actions_values.txt)
+		country_cartel_suit_chance_add = 5
 	}
 }
 

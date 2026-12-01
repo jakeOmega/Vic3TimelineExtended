@@ -67,6 +67,9 @@
 #   law_camp_mv_modifier (the third pass's laws track: armed in te_pa_gen_mvm_quarter at a movement money modifier's
 #                    first application in a country, read at that country's next monthly pulse) a country modifier's
 #                    state_pop_support_<type>_mult reaches its capital's state by the modifier's value
+#   court_cartel_ministry, court_labor_ministry (pa5: te_pa_debug_monthly, inline, the first country with the
+#                    institution at 2 levels or more) an institution's line, on its own modifier or a law's
+#                    institution_modifier, reaches the country's modifier: sum at its size a level
 
 # Company scope, inside the turn (scope:te_pa_exec_now its executive, when it has one).
 #
@@ -522,6 +525,63 @@ te_pa_debug_monthly = {
 	te_pa_fv_debug_read = yes
 	# pa4: favor_invest_pull's read (te_pa_favor_effects.txt).
 	te_pa_fv_debug_inv_read = yes
+	# pa5: court_cartel_ministry and court_labor_ministry, inline here (the scripted-effect ceiling). The court's chance
+	# reads the Ministry of Consumer Protection's and the Ministry of Labor's parts as modifier sums an institution's
+	# line carries (country_cartel_suit_chance_add on the institution, country_labor_case_chance_add on the two laws'
+	# institution_modifier), which the mod has read on the country before (colonial investment, credit standing) but
+	# never checked scales with the level there. Once a game each: the first country with the institution at 2 levels
+	# or more (at 1 a line that does not scale reads the same as one that does), and for Labor under one of the two
+	# laws. OK: the sum is the carrier's size times the level the quoted read gives (te_pa_sc_court_*_gap within
+	# 0.01). BROKEN: anything else, read 0 (the line does not reach modifier:) or 5 whatever the level (not scaled).
+	# Fallback: the terms read the level and the law as the first build did (owner = { add =
+	# te_pa_consumer_ministry_level } times 5; has_law and te_pa_labor_ministry_level times 5 or -5). A level changed
+	# within the last day may read BROKEN once (a modifier sum can lag a day): read the logged level against the save.
+	if = {
+		limit = {
+			NOT = { has_global_variable = te_pa_sc_court_cartel_done }
+			te_pa_consumer_ministry_level >= 2
+		}
+		set_global_variable = { name = te_pa_sc_court_cartel_done value = 1 }
+		set_variable = { name = te_pa_sc_court_level value = te_pa_consumer_ministry_level }
+		set_variable = { name = te_pa_sc_court_read value = modifier:country_cartel_suit_chance_add }
+		if = {
+			limit = {
+				te_pa_sc_court_cartel_gap > -0.01
+				te_pa_sc_court_cartel_gap < 0.01
+			}
+			debug_log = "TE_SELF_CHECK OK court_cartel_ministry level=[THIS.Var('te_pa_sc_court_level').GetValue|0] read=[THIS.Var('te_pa_sc_court_read').GetValue|2] country=[THIS.GetCountry.GetTagName] (the institution's line reaches modifier: at 5 a level) date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
+		else = {
+			debug_log = "TE_SELF_CHECK BROKEN court_cartel_ministry level=[THIS.Var('te_pa_sc_court_level').GetValue|0] read=[THIS.Var('te_pa_sc_court_read').GetValue|2] country=[THIS.GetCountry.GetTagName] (want 5 a level: read the level and multiply, the first build) date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
+		remove_variable = te_pa_sc_court_level
+		remove_variable = te_pa_sc_court_read
+	}
+	if = {
+		limit = {
+			NOT = { has_global_variable = te_pa_sc_court_labor_done }
+			te_pa_labor_ministry_level >= 2
+			OR = {
+				has_law = law_type:law_pro_labor_ministry_of_labor
+				has_law = law_type:law_pro_capital_ministry_of_labor
+			}
+		}
+		set_global_variable = { name = te_pa_sc_court_labor_done value = 1 }
+		set_variable = { name = te_pa_sc_court_level value = te_pa_labor_ministry_level }
+		set_variable = { name = te_pa_sc_court_read value = modifier:country_labor_case_chance_add }
+		if = {
+			limit = {
+				te_pa_sc_court_labor_gap > -0.01
+				te_pa_sc_court_labor_gap < 0.01
+			}
+			debug_log = "TE_SELF_CHECK OK court_labor_ministry level=[THIS.Var('te_pa_sc_court_level').GetValue|0] read=[THIS.Var('te_pa_sc_court_read').GetValue|2] country=[THIS.GetCountry.GetTagName] (the law's institution_modifier line reaches modifier: at 5 a level, signed by the law) date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
+		else = {
+			debug_log = "TE_SELF_CHECK BROKEN court_labor_ministry level=[THIS.Var('te_pa_sc_court_level').GetValue|0] read=[THIS.Var('te_pa_sc_court_read').GetValue|2] country=[THIS.GetCountry.GetTagName] (want 5 a level, signed by the law: read the level and the law, the first build) date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
+		remove_variable = te_pa_sc_court_level
+		remove_variable = te_pa_sc_court_read
+	}
 }
 
 # Country scope, each monthly pulse with the rule on (te_pa_politics_monthly): Task 5a's reads.
