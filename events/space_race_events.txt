@@ -4740,7 +4740,7 @@ space_race_events.93 = {
 }
 
 # <World> Demands Self-Government: a colony's autonomy has reached 50
-# (sr_site_aut_step_<key>, once in five years per world).
+# (sr_site_aut_step, once in five years per world).
 space_race_events.94 = {
 	type = country_event
 	placement = root
@@ -5008,7 +5008,7 @@ space_race_events.97 = {
 # players only). It names the first world; every other that breaks away while it
 # is open counts in sr_freed_count, so none leaves unheard (owner, 2026-11-25). The
 # text tells our colonies on the Moon or Mars rising together, once our marines
-# there could not hold them all (sr_freed_world, sr_site_declare_<key>), several
+# there could not hold them all (sr_freed_world, sr_site_declare), several
 # colonies at once, and a garrison overrun (sr_freed_marines, the battalions lost).
 space_race_events.98 = {
 	type = country_event
@@ -5065,7 +5065,7 @@ space_race_events.98 = {
 }
 
 # <World> Asks to Join Us: a free colony's ties with its supplier are full
-# (sr_site_free_step_<key>, once a year per world).
+# (sr_site_free_step, once a year per world).
 space_race_events.99 = {
 	type = country_event
 	placement = root
@@ -5615,7 +5615,7 @@ space_race_events.113 = {
 }
 
 # <World> Rises Against Us (owner, 2026-11-25): under Full Colonies a colony of ours
-# reached the break level and our marines hold it (sr_site_hold_<key>, players
+# reached the break level and our marines hold it (sr_site_hold, players
 # only, once a hold begins). Holding it costs the garrison battalions each month
 # and the anticolonial groups' approval; letting it go frees it on good terms and
 # brings our marines there home (sr_site_let_go_at).

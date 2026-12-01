@@ -221,7 +221,7 @@ sr_garrison_due_months = { value = 12 }
 # it: a battalion holds this many of its people. On the Moon and Mars our
 # marines at every colony of ours there hold all of ours there at the break
 # level together, and once they fall short all of those declare
-# (sr_site_hold_<key>, sr_sites_generated.txt). A battalion holds five times the
+# (sr_site_hold, sr_sites_generated.txt). A battalion holds five times the
 # militia a world's people field against an invader (sr_militia_people): the
 # holder keeps the domes' air, water and docks.
 sr_hold_people_per_battalion = { value = 100000 }

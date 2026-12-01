@@ -422,7 +422,7 @@ class ColonyAiTest(unittest.TestCase):
         for site in gss.SITES:
             k = site.key
             with self.subTest(site=k):
-                body = _block(self.effects, f"sr_site_self_build_{k}")
+                body = gss.effect_body(self.effects, gss.self_build_call(k))
                 limits = re.findall(r"limit = \{(.*?)\}", body, re.S)
                 hab = [lim for lim in limits if f"sr_mod_hab_used_{k}" in lim]
                 self.assertEqual(len(hab), 1)

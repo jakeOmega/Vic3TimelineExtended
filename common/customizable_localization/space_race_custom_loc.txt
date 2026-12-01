@@ -798,7 +798,7 @@ sr_race_alert_milestone = {
 
 # The top-bar alerts' optional sentences (te_space_race_alerts.txt): the other
 # milestones a rival may lead us on, the other colonies an autonomy alert
-# covers, and the hold by force under Full Colonies (sr_site_hold_<key>).
+# covers, and the hold by force under Full Colonies (sr_site_hold).
 sr_race_alert_more_line = {
 	type = country
 	random_valid = no
