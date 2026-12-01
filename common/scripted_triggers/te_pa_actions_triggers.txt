@@ -67,6 +67,18 @@ te_pa_case_press_affordable_2 = {
 	}
 }
 
+# Heavy Pressure buys something here that Pressure would not: te_pa_suit_press_worth or more at the chance, and that
+# much more than Pressure, or Pressure alone buys nothing. Not in a sure case (its chance at te_pa_case_max without
+# pressure), nor where Pressure alone takes the chance there (te_pa_case_press_buys_1, _2 and _gain_2 count no more
+# than the room left). An AI government reads it, and so does the note on the player's Heavy Pressure button.
+te_pa_case_heavy_buys = {
+	te_pa_case_press_buys_2 >= te_pa_suit_press_worth
+	OR = {
+		te_pa_case_press_gain_2 >= te_pa_suit_press_worth
+		te_pa_case_press_buys_1 < te_pa_suit_press_worth
+	}
+}
+
 # The regulator can be audited over the firm: the antitrust law has a regulator, and a year has passed since the
 # last audit. Whether the firm has captured it is what the audit is for, so that is not asked.
 te_pa_sa_can_audit = {

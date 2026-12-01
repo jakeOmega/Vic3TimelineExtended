@@ -960,7 +960,7 @@ lacks, and each says on hover what it does and costs.
 | Action | Needs | Does |
 |---|---|---|
 | Inquiry | Nothing open already | For a year, the chance its secret holdings are exposed rises 30 points |
-| Bring Suit | A cartel you know of that your antitrust law forbids, not covered by National Champion Exemption | A year-long case. The court rules for you at 50%, more for a strong cartel and less for a weak one, less for the firm's Connections and a captured regulator, and more while you press the court. Won, the cartel is broken and can't re-form for ten years; lost, the firm can't be sued for ten years |
+| Bring Suit | A cartel you know of that your antitrust law forbids, not covered by National Champion Exemption | A year-long case. The court rules for you at 50%, more for a strong cartel and less for a weak one, 5 more for each level of your Ministry of Consumer Protection, less for the firm's Connections and a captured regulator, and more while you press the court. Won, the cartel is broken and can't re-form for ten years; lost, the firm can't be sued for ten years |
 | Audit the Regulator | A law with a regulator; once a year | Usually finds and breaks a captured regulator; a miss still weakens it, unseen |
 | Levy on Rents | An open, legal cartel | Each quarter the treasury takes half of what the cartel adds to the firm's Funds, from those Funds, until you lift it; Grievance +1 |
 | Grant a Charter | Guilds and Chartered Monopolies, no law that forbids monopolies, and a cartel you know of, while the firm has no charter petition of its own running | The charter above, unasked |
@@ -1010,8 +1010,16 @@ twelfth of that. Each month counts at the lowest level you held through it, so
 a rise counts from the next month; a level you choose the day you sue counts
 from the start. The more independent your courts, the less either side can
 sway them: at Judicial Independence 100 neither the firm's Connections nor your
-pressure counts, at 0 both count in full. Bring Suit's hover gives the chance
-and each term before you sue.
+pressure counts, at 0 both count in full. Your Ministry of Consumer Protection
+counts whatever your courts, and no court rules for you above 95%: a strong
+cartel against a large ministry can be a sure case, where pressing adds
+nothing. Some laws make a firm's Connections count for more in court, in every
+kind of case: Neocameralism doubles them, Contracted Administration and
+Oligarchy add half, Wealth Voting and Hereditary Bureaucrats a quarter (a
+regional variant of one of these laws counts as that law), and together they
+never more than double. The institution's and each law's
+tooltip shows its figure, and Bring Suit's hover gives the chance and each
+term before you sue.
 
 AI governments answer petitions by the firm's posture, moved by the price of
 the cartel's good, their governing groups' stance on antitrust, the Standing
@@ -1020,7 +1028,7 @@ country that grants them, a power bloc they share and their relations with it; t
 each answer gives the reason in parentheses. They also sue, levy, audit or inquire into a firm at
 Market Power 40 or more while its good sells well above its base price, never a
 Favored one. They press their suits as hard as their free authority allows,
-and not at all where the courts cannot be swayed.
+and not at all where the courts cannot be swayed or the case is already sure.
 With the game rule on, a known cartel can also bring Too Large to
 Break, the petition for National Champion Exemption, in good times as in bad,
 naming the firm with the largest one.
@@ -1270,7 +1278,7 @@ Your Labor Associations law decides what strikebreaking is:
 | Labor Associations law | Strikebreaking |
 |---|---|
 | Guild System, Combination Acts, Anti-Strike Laws | Legal and open, at half cost |
-| Right to Associate | Illegal, so done in secret: "author unknown" until it is exposed, as a secret cartel can be, and its harsh town comes only then. Exposed, it costs 10 more Standing, and half the time the courts take the firm to court for a year; lost, it may break no strike for ten years |
+| Right to Associate | Illegal, so done in secret: "author unknown" until it is exposed, as a secret cartel can be, and its harsh town comes only then. Exposed, it costs 10 more Standing, and half the time the courts take the firm to court for a year, a case you win at 50%, less for its Connections, 5 more for each level of a Pro-Labor Ministry of Labor and 5 less for each level of a Pro-Capital one; if you win, it may break no strike for ten years |
 | Corporatized Unions | Not done, and Labor Peace weighs half |
 | Factory Councils | Not done, and no harsh town can stand |
 

@@ -111,6 +111,8 @@ turn-time checks wait for 20 firms, so the first lines come within a few months 
 | `favor_cartel_eased` (the third pass's Favor, F3) | armed at the quarter, before the refresh, on the first eased cartel whose modifier holds a multiplier of 0.05 or more; read at the owner's monthly pulse a month or more on | the country's cut for the firm's type (`te_pa_gen_cartel_tp_country`) rose by the share the cartel held (`want`, its old multiplier times the cut, to 0.002): an `add_modifier` at multiplier 0 cuts nothing | the sum moved by less, or not at all: a modifier at 0 still cuts, or another cartel of the type moved the sum the same month (read the ledger) | Ease the Cartel halves the cartel's strength for its term instead of applying its modifier at 0 |
 | `favor_invest_pull` (pa4's Invest Here) | armed at the first Invest Here in a state with no concession slot and no other firm leaning there (before its mark); read at the owner's monthly pulse two months or more on, while the state is still the owner's, one firm's and slotless (a term ended or another source there disarms it, to arm again) | `read` = `want` (1000, a concession's pull at strength 50): the state pulse writes Invest Here's pull for the firm's type's first building group | `read` below `want` (0): the pulse did not add it (the hook in `te_pa_cn_state_monthly`, the staged type, or the dispatcher's T and V) | `te_pa_fv_inv_on` 0 (`te_pa_favor_values.txt`) withdraws the request: the state card's section and the AI's use hidden, a term in force runs out |
 | `favor_invest_could` (pa4's Invest Here) | read where a state card's list is built, at the player's click (inline in `te_pa_fv_inv_list_open`): of the country's firms that hold one of their building types or its resource in the state (`te_pa_gen_fv_inv_holds`), how many `can_construct_building` reads true for (`te_pa_gen_fv_inv_could`); fewer than three holders with none true says nothing, and the next list counts again | `could` 1 or more: the trigger reads true from script, in the state-scope form vanilla uses (`common/script_values/india_values.txt`, `events/india_events/british_dictates.txt`); it does not rule out a true everywhere (item 366's landlocked state) | `could=0` with three or more holders: it reads false from script, and Invest Here lists no firm anywhere (or every holder there is at its resource's cap: read the state's buildings) | offer every firm that holds one of its building types or its resource in the state (`has_building`, `has_potential_resource`: `te_pa_gen_fv_inv_holds` in `te_pa_fv_inv_could`'s place) |
+| `court_cartel_ministry` (pa5, 2026-12-01) | the first monthly pulse, with the rule on, of a country whose Ministry of Consumer Protection stands at 2 levels or more (inline in `te_pa_debug_monthly`) | `read` is 5 times `level`: the institution's `country_cartel_suit_chance_add`, on its own `modifier`, reaches the country's `modifier:` sum scaled by its level, which the suit's chance reads | `read` 0 (the line does not reach `modifier:`) or 5 whatever the level (not scaled); a level changed the day before may read BROKEN once, so read the logged level against the save | the term reads the level by the quoted `institution_investment_level` and multiplies by 5 (`te_pa_consumer_ministry_level`, the first build of 2026-12-01) |
+| `court_labor_ministry` (pa5, 2026-12-01) | the first monthly pulse, with the rule on, of a country under Pro-Labor or Pro-Capital Ministry of Labor with the institution at 2 levels or more (inline in `te_pa_debug_monthly`) | `read` is 5 times `level` under Pro-Labor, -5 times under Pro-Capital: a law's `institution_modifier` line reaches the country's `modifier:` sum scaled by the level | anything else, as above | the term reads the law (`has_law`) and the level (`te_pa_labor_ministry_level`) and multiplies by 5 or -5, the first build |
 
 ## An observer run (Task 11a)
 
@@ -2150,3 +2152,57 @@ items 398 to 405 (`te_pa_g_law_best_law`, `te_pa_g_law_best_score`, `te_pa_g_law
 419. **The self-check.** Read `debug.log` for `TE_SELF_CHECK OK|BROKEN law_pick_factor` within a few months of
     switching the rule on (20 firms' turns): § Self-checks gives what it means and the fallback. OK's `draw` should
     spread from about -0.05 to about 0.05 and `same` be 0 or 1.
+
+### pa5: the ministries weigh on a case, and laws weigh a firm's Connections (items 420 to 427; 2026-12-01)
+
+The Ministry of Consumer Protection adds 5 a level to a cartel suit's chance where the law forbids the cartel, and the
+Ministry of Labor moves a labor case's 5 a level, up under Pro-Labor Ministry of Labor and down under Pro-Capital
+(private_actors.md § The State's Actions, "The ministries in a case"). Neither is scaled by Judicial Independence;
+both are read at the verdict; the chance stays within 5 to 95. Since the owner's follow-up the institution and the
+two laws carry the figures as script-only modifiers (`country_cartel_suit_chance_add`,
+`country_labor_case_chance_add`), which the chance reads from the country's sum (self-checks `court_cartel_ministry`
+and `court_labor_ministry`), and five laws weigh a firm's Connections in every case
+(`country_firm_connections_in_court_mult`: Neocameralism +100%, Contracted Administration and Oligarchy +50%, Wealth
+Voting and Hereditary Bureaucrats +25%, at most double in all; "Connections in court"). Use the console to set up what
+the era would not give you (`set_institution_investment_level`, the laws, a firm's `te_pa_cartel_known`).
+
+420. **The line on Bring Suit.** Under Antitrust Enforcement, with the Ministry of Consumer Protection at 4 levels,
+    hover Bring Suit on a known cartel (say strength 60, Connections 20, Judicial Independence 50): "Our chance as
+    things stand: 72%", with Base 50, the case's strength +5, "Our Ministry of Consumer Protection: +20", the firm's
+    influence -3, our pressure +0. Lower the ministry to 0: the line goes and the chance falls by 20. Bring the
+    suit: the ledger's line prints the same figure, and the card's Our Chance in Court hover has the same line.
+    Hover the institution in the Politics panel: "Chance in a Suit against a Cartel the Law Forbids: +20" (5 a
+    level), with its description. Note whether the hover now reads too long.
+421. **Lawful, and the levels counted at the verdict.** Switch to Freedom of Contract (the cartel lawful): Bring Suit
+    grays and its hover reads "Our Ministry of Consumer Protection: nothing, as our law allows this cartel". Back
+    under Antitrust Enforcement, sue, and lower the ministry's investment during the case: the card's chance falls at
+    once, and the verdict rolls at the lower figure (the ledger's verdict line, read against the card's last).
+422. **A sure case.** With the ministry at 9 levels and a cartel of strength 80 at Judicial Independence 50, the
+    chance reads 95% before any pressure; the Pressure and Heavy Pressure buttons say "With less pressure than this
+    our chance already reaches 95% ... this would add nothing to it" and stay open, the hover's "up to more" line is
+    gone, and an AI government in the same position (an observer run, or the console's AI tag) leaves the suit at No
+    Pressure. At 6 levels and Connections 26 it should take Pressure, not Heavy Pressure.
+423. **The Ministry of Labor in a labor case.** Under Right to Associate, expose a firm's secret strikebreaking until a
+    labor case opens (half the time). With Pro-Labor Ministry of Labor at 4 levels, the In Court line's hover reads
+    the chance as 50, "+20 from the government's Ministry of Labor, whose inspectors build the case", less the firm's
+    influence, and the ledger's line 72 prints that chance; under Pro-Capital at 4 levels, "-20 ... which sides with
+    the employer"; with No Ministry of Labor, neither. Switch the law during the case: the chance follows at once
+    and at the verdict. A cartel suit and Enforce the Order's case show no Ministry of Labor line. The two laws'
+    tooltips (and the institution under each) show "Chance in a Labor Case against a Strikebreaking Firm" at +5 and
+    -5 a level.
+424. **The laws show the weight.** Hover Neocameralism, Contracted Administration, Oligarchy, Wealth Voting and
+    Hereditary Bureaucrats in the law panel: each lists "Weight of Firms’ Connections in Court" at +100%, +50%, +50%,
+    +25% and +25%, in red, with its description. Corporate State and Unregulated Donations list none.
+425. **The Connections line in the breakdown.** Under Oligarchy, hover Bring Suit on a known unlawful cartel with
+    Connections 40 at Judicial Independence 50: "The firm's influence: -9, its Connections counted 50% more under our
+    laws" (0.3 x 40 x 1.5 x 0.5), and the chance 3 lower than under Autocracy (-6). Under Neocameralism and
+    Oligarchy together it reads 100%, not 150%. A suit petition's Grant hover and a labor case's In Court hover
+    say the same; with none of the five laws, no such words.
+426. **The worked case.** A cartel of strength 60, the ministry at 9 levels, Connections 60, Judicial Independence
+    50, no pressure: 91% under another government law, 82% under Neocameralism; at Judicial Independence 100, 95%
+    either way. An AI government in the Neocameralism case presses again where the room below 95% lets pressure buy
+    something.
+427. **The two self-checks.** With the rule on, a country with the Ministry of Consumer Protection at 2 levels or more
+    logs `TE_SELF_CHECK OK court_cartel_ministry level=N read=5N`, and one under Pro-Labor or Pro-Capital Ministry of
+    Labor at 2 levels or more `TE_SELF_CHECK OK court_labor_ministry` with `read` at 5 or -5 times the level. A
+    BROKEN line names the fallback (§ Self-checks).

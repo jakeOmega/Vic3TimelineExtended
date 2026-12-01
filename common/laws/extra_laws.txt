@@ -166,6 +166,8 @@ INJECT:law_anarchy = {
 INJECT:law_organic_regulation = {
 	modifier = {
 		country_cultural_pull_mult = -0.01
+		# Private Actors (pa5): Oligarchy's line, carried by its variant too (law_variant_parity)
+		country_firm_connections_in_court_mult = 0.5
 	}
 }
 INJECT:law_elder_council = {
@@ -181,6 +183,9 @@ INJECT:law_landed_voting = {
 INJECT:law_wealth_voting = {
 	modifier = {
 		country_cultural_pull_mult = -0.03
+		# Private Actors (pa5): a firm's Connections count for more in court (te_pa_case_conn_weight_value):
+		# only the wealthy vote
+		country_firm_connections_in_court_mult = 0.25
 	}
 }
 INJECT:law_technocracy = {
@@ -191,6 +196,9 @@ INJECT:law_technocracy = {
 INJECT:law_oligarchy = {
 	modifier = {
 		country_cultural_pull_mult = -0.03
+		# Private Actors (pa5): a firm's Connections count for more in court (te_pa_case_conn_weight_value):
+		# a small circle of powerful, unelected men shares the head of state's power
+		country_firm_connections_in_court_mult = 0.5
 	}
 }
 INJECT:law_autocracy = {
@@ -4658,6 +4666,9 @@ law_pro_labor_ministry_of_labor = {
 		state_labor_participation_add = 0.0035	# the census's participation input (phase 2 step 1; the design §1.7): placement and training bring the marginal into work
 		building_company_worker_dividends_add = 0.01
 		state_political_strength_from_wealth_mult = -0.05
+		# Private Actors (pa5): its inspectors build the state's labor case against a strikebreaking firm
+		# (te_pa_case_labor_ministry_term, te_pa_actions_values.txt)
+		country_labor_case_chance_add = 5
 	}
 
 	unlocking_technologies = {
@@ -4700,6 +4711,9 @@ law_pro_capital_ministry_of_labor = {
 		state_political_strength_from_wealth_mult = 0.05
 		state_radicals_from_political_movements_mult = 0.05
 		building_minimum_wage_mult = -0.05
+		# Private Actors (pa5): it sides with the employer in the state's labor case against a strikebreaking firm
+		# (te_pa_case_labor_ministry_term, te_pa_actions_values.txt)
+		country_labor_case_chance_add = -5
 	}
 
 	unlocking_technologies = {
@@ -5445,6 +5459,9 @@ law_neocameralism = {
 		state_political_strength_from_wealth_mult = 1.0
 		country_company_throughput_bonus_add = 0.1
 		building_minimum_wage_mult = -0.1
+		# Private Actors (pa5): a firm's Connections count for more in court (te_pa_case_conn_weight_value):
+		# the state is a joint-stock corporation, and its shareholders control the government
+		country_firm_connections_in_court_mult = 1
 	}
 
 	ai_will_do = {
@@ -5750,6 +5767,9 @@ law_contracted_administration = {
 		# the terms they were hired on. They are neither the ruler's own
 		# appointees (Appointed +1) nor officials with a mandate of their own
 		# (Elected -1).
+		# Private Actors (pa5): a firm's Connections count for more in court (te_pa_case_conn_weight_value):
+		# private firms carry out the state's administration under contract
+		country_firm_connections_in_court_mult = 0.5
 	}
 
 	ai_enact_weight_modifier = {

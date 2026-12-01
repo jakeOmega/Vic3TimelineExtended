@@ -66,11 +66,20 @@ INJECT:law_hereditary_bureaucrats = {
 	disallowing_laws = {
 		law_algorithmic_governance
 	}
+	modifier = {
+		# Private Actors (pa5): a firm's Connections count for more in court (te_pa_case_conn_weight_value):
+		# offices pass down in families, whose ties reach the bench
+		country_firm_connections_in_court_mult = 0.25
+	}
 }
 
 INJECT:law_crownland_diets = {
 	disallowing_laws = {
 		law_algorithmic_governance
+	}
+	modifier = {
+		# Private Actors (pa5): Hereditary Bureaucrats' line, carried by its variant too (law_variant_parity)
+		country_firm_connections_in_court_mult = 0.25
 	}
 }
 

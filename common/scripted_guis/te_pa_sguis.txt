@@ -163,10 +163,17 @@ te_pa_press_on_sgui = {
 			text = te_pa_press_on_does_tt
 			te_pa_cmd_press = { LEVEL = 1 }
 		}
-		# Said, not grayed: a player may press for reasons of their own (te_pa_suit_press_worth).
+		# Said, not grayed: a player may press for reasons of their own (te_pa_suit_press_worth). A sure case, whose
+		# chance stands at its ceiling without pressure, buys nothing either (te_pa_case_press_buys_1).
 		if = {
 			limit = { te_pa_press_full_1 < te_pa_suit_press_worth }
 			custom_tooltip = te_pa_press_buys_nothing_tt
+		}
+		else_if = {
+			limit = {
+				scope:te_pa_row ?= { var:te_pa_r_firm ?= { te_pa_case_press_buys_1 < te_pa_suit_press_worth } }
+			}
+			custom_tooltip = te_pa_press_at_ceiling_tt
 		}
 	}
 }
@@ -185,10 +192,18 @@ te_pa_press_heavy_sgui = {
 			text = te_pa_press_heavy_does_tt
 			te_pa_cmd_press = { LEVEL = 2 }
 		}
-		# Said, not grayed: a player may press for reasons of their own (te_pa_suit_press_worth).
+		# Said, not grayed: a player may press for reasons of their own (te_pa_suit_press_worth). Nor does it buy
+		# anything in a sure case, or more than Pressure where Pressure alone takes the chance to its ceiling: the
+		# test an AI government presses by (te_pa_case_heavy_buys).
 		if = {
 			limit = { te_pa_press_full_2 < te_pa_suit_press_worth }
 			custom_tooltip = te_pa_press_buys_nothing_tt
+		}
+		else_if = {
+			limit = {
+				scope:te_pa_row ?= { var:te_pa_r_firm ?= { te_pa_case_heavy_buys = no } }
+			}
+			custom_tooltip = te_pa_press_at_ceiling_tt
 		}
 	}
 }
