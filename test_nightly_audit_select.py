@@ -422,5 +422,101 @@ class AuditableLineCountTest(unittest.TestCase):
             self.assertNotIn("common/bom_only_stub.txt", rels)
 
 
+class LocStyleSectionTests(unittest.TestCase):
+    """The loc-style review section (docs/superpowers/specs/2026-12-01-loc-ai-tells-design.md § Layer 3)."""
+
+    ITEMS = [
+        {"id": "0123456789", "source": "corpus", "title": "phrase: the duty officer", "pattern": "the duty officer",
+         "keys": ["a.1.f", "b.1.f"], "score": 120.0, "action": "review", "issue": None,
+         "detail": {"category": "corpus-repetition", "member_ids": ["0123456789"]}},
+        {"id": "abcdefabcd", "source": "baseline", "title": "ai-word in te_x_l_english.yml", "pattern": "ai-word",
+         "keys": ["c_desc"], "score": 1.0, "action": "comment", "issue": 42,
+         "detail": {"category": "baseline", "new_keys": ["c_desc"]}},
+    ]
+
+    def run_main(self, argv, queue=None):
+        self.tmp = Path(tempfile.mkdtemp())
+        calls = []
+
+        def fake_queue(n):
+            calls.append(n)
+            return queue if queue is not None else (self.ITEMS, None)
+
+        import io
+        from contextlib import redirect_stdout
+        out = io.StringIO()
+        with patch.object(nas, "fetch_loc_style_queue", fake_queue), \
+                patch.object(nas.nas_state, "write_cache", lambda *a, **k: None), redirect_stdout(out):
+            code = nas.main([*argv, "--date", "2026-12-01"] + ([] if "--dry-run" in argv else ["--out-dir", str(self.tmp)]))
+        prompt = (self.tmp / "prompt.md").read_text(encoding="utf-8") if (self.tmp / "prompt.md").exists() else ""
+        return code, prompt, calls, out.getvalue()
+
+    def test_untargeted_run_has_loc_style_section(self):
+        import json
+        code, prompt, calls, _ = self.run_main([])
+        self.assertEqual(code, 0)
+        self.assertEqual(calls, [5])
+        self.assertIn("## Loc-style review", prompt)
+        self.assertLess(prompt.index("## Loc-style review"), prompt.index("## Bar for filing"))
+        for item in self.ITEMS:
+            self.assertIn(item["id"], prompt)
+        self.assertIn("<!-- loc-style:", prompt)
+        self.assertIn("loc_corpus_allow.txt", prompt)
+        targets = json.loads((self.tmp / "targets.json").read_text(encoding="utf-8"))
+        self.assertEqual(targets["loc_style_items"], ["0123456789", "abcdefabcd"])
+
+    def test_areas_loc_style_alone(self):
+        code, _, calls, out = self.run_main(["--areas", "loc_style", "--dry-run"])
+        self.assertEqual(code, 0)
+        self.assertEqual(calls, [5])
+        self.assertIn("selected=0", out)
+        self.assertIn("0123456789", out)
+
+    def test_areas_loc_style_alone_writes_a_prompt(self):
+        code, prompt, _, _ = self.run_main(["--areas", "loc_style", "--loc-style-items", "3"])
+        self.assertEqual(code, 0)
+        self.assertIn("## Loc-style review", prompt)
+        self.assertIn("No file targets", prompt)
+
+    def test_no_loc_style_flag(self):
+        code, prompt, calls, _ = self.run_main(["--no-loc-style"])
+        self.assertEqual(code, 0)
+        self.assertEqual(calls, [])
+        self.assertNotIn("## Loc-style review", prompt)
+
+    def test_a_targeted_run_without_the_area_has_no_section(self):
+        code, prompt, calls, _ = self.run_main(["--areas", "gui"])
+        self.assertEqual(code, 0)
+        self.assertEqual(calls, [])
+
+    def test_queue_failure_does_not_abort(self):
+        code, prompt, _, _ = self.run_main([], queue=(None, "No module named yaml"))
+        self.assertEqual(code, 0)
+        self.assertIn("loc-style queue unavailable: No module named yaml", prompt)
+
+    def test_a_big_item_shows_its_chains_and_a_sample(self):
+        keys = [f"k{i}" for i in range(300)]
+        big = {"id": "1111111111", "source": "corpus", "title": "punctuation: : colon", "pattern": ": colon",
+               "keys": keys, "score": 9.0, "action": "review", "issue": None,
+               "detail": {"category": "corpus-shape", "chains": ["chain_a", "chain_b"], "tracked_by": "chains",
+                          "texts": [{"key": k, "file": "f.yml", "line": 1, "chain": "chain_b" if k == "k299" else "chain_a"}
+                                    for k in keys]}}
+        text = "\n".join(nas.render_loc_style([big], None, "2026-12-01"))
+        self.assertIn("`chain_a`", text)
+        self.assertIn("`k0`", text)
+        self.assertIn("`k299`", text)  # the sample takes each chain in turn, not the first 20 by key
+        self.assertNotIn("`k298`", text)
+        self.assertIn("280 more", text)
+        self.assertIn("across 2 chains", text)
+
+    def test_fetch_reports_a_failing_queue(self):
+        import subprocess
+
+        def failing(*a, **k):
+            return subprocess.CompletedProcess(a, 1, stdout="", stderr="Traceback\nModuleNotFoundError: yaml\n")
+
+        self.assertEqual(nas.fetch_loc_style_queue(5, run=failing), (None, "ModuleNotFoundError: yaml"))
+
+
 if __name__ == "__main__":
     unittest.main()

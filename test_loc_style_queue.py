@@ -40,6 +40,19 @@ class BuildQueueTests(unittest.TestCase):
         out = q.build_queue([item("b" * 10, ["k1"], members=["a" * 10, "b" * 10])], {"a" * 10: issue(7, keys={"k1"})})
         self.assertEqual(out, [])
 
+    def test_an_item_too_big_to_list_is_tracked_by_chain(self):
+        # 1,477 texts cannot go in an issue body (GitHub stops at 65,536 characters): the issue lists the chains.
+        big = item("a" * 10, [f"k{i}" for i in range(q.KEY_LIST_CAP + 1)], "corpus", category="corpus-shape")
+        big.detail["chains"] = ["c1", "c2"]
+        self.assertEqual(q.build_queue([big], {"a" * 10: issue(5, keys={"c1", "c2", "k1"})}), [])
+        out = q.build_queue([big], {"a" * 10: issue(5, keys={"c1"})})
+        self.assertEqual([(i.action, i.detail["new_keys"], i.detail["tracked_by"]) for i in out],
+                         [("comment", ["c2"], "chains")])
+
+    def test_a_listable_item_is_tracked_by_key(self):
+        out = q.build_queue([item("a" * 10, ["k1"])], {})
+        self.assertEqual(out[0].detail["tracked_by"], "keys")
+
     def test_no_issue_gives_review(self):
         self.assertEqual([i.action for i in q.build_queue([item("a" * 10, ["k1"])], {})], ["review"])
 
@@ -103,6 +116,29 @@ class ItemTests(unittest.TestCase):
         out = q.corpus_items([a, b, c])
         self.assertEqual([(i.id, i.detail["category"]) for i in out], [(a.id, "corpus-repetition")])
         self.assertEqual(out[0].detail["also"], ["opening: the duty officer"])
+
+    def test_corpus_item_lists_each_member_for_the_allowlist(self):
+        # The review writes one allowlist line per member, so the item must name each one's detector and pattern.
+        f = lct.Finding(id=lct.finding_id("punctuation", ": colon"), detector="punctuation", pattern=": colon",
+                        kinds=["event_flavor"], chains=["a", "b"], keys=["x.1.f"], mod_rate=0, vanilla_rate=0,
+                        ratio=0, score=1, variants=[": colon in a"])
+        members = q.corpus_items([f])[0].detail["members"]
+        self.assertEqual(members, sorted([
+            {"id": lct.finding_id("punctuation", ": colon"), "detector": "punctuation", "pattern": ": colon"},
+            {"id": lct.finding_id("punctuation", ": colon in a"), "detector": "punctuation", "pattern": ": colon in a"},
+        ], key=lambda m: m["id"]))
+        self.assertEqual(q.corpus_items([f])[0].detail["member_ids"], [m["id"] for m in members])
+
+    def test_items_locate_their_texts(self):
+        # An issue lists every key with file:line; a title counts chains.
+        import scripts.analysis.loc_corpus as lc
+        t = lc.Text("x.1.f", "v", "v", "event_flavor", "x", "te_x_l_english.yml", 12, "")
+        f = lct.Finding(id="0" * 10, detector="phrase", pattern="p q r", kinds=["event_flavor"], chains=["x"],
+                        keys=["x.1.f"], mod_rate=0, vanilla_rate=0, ratio=0, score=1)
+        self.assertEqual(q.corpus_items([f], texts={"x.1.f": t})[0].detail["texts"],
+                         [{"key": "x.1.f", "file": "te_x_l_english.yml", "line": 12, "chain": "x"}])
+        lint = q.report_items(hits=[("vale:A.B", "x.1.f", "m", "te_x_l_english.yml", 12)], texts={"x.1.f": t})
+        self.assertEqual(lint[0].detail["chains"], ["x"])
 
 
 if __name__ == "__main__":

@@ -40,6 +40,9 @@ KEY_RE = re.compile(r"`([A-Za-z0-9_][A-Za-z0-9_.:\-]*)`")
 LABEL = "loc-style"
 REPETITION = frozenset({"phrase", "opening", "closing"})
 CATEGORIES = ("corpus-repetition", "corpus-shape", "baseline", "report")
+# An issue lists an item's keys up to this many; a bigger item (a punctuation rate across 1,477 texts) is tracked
+# by its chains instead, since GitHub stops an issue body at 65,536 characters.
+KEY_LIST_CAP = 100
 
 
 @dataclass
@@ -108,6 +111,7 @@ def _grouped(source: str, hits, texts: dict[str, lc.Text]) -> list[QueueItem]:
             id=lct.finding_id(source, rule + "\0" + file), source=source, title=f"{rule} in {file}", pattern=rule,
             keys=keys, score=float(len(keys)), action="review", issue=None,
             detail={"category": source, "rule": rule, "rule_says": cls.describe(rule), "file": file,
+                    "chains": sorted({texts[key].chain for key in keys if key in texts}),
                     "texts": [{"key": key, "file": file, "line": line, "matched": matched,
                                "text": texts[key].value if key in texts else ""} for key, matched, line in rows]},
         ))
@@ -139,9 +143,18 @@ def report_items(hits=None, texts=None) -> list[QueueItem]:
     return _grouped("report", report_hits() if hits is None else hits, _texts_by_key() if texts is None else texts)
 
 
-def corpus_items(findings: list[lct.Finding]) -> list[QueueItem]:
+def _members(group: list[lct.Finding]) -> list[dict]:
+    """Every pattern the item stands for, each with its own id: the review allowlists each one (an item
+    leaves the queue only when all its members are allowlisted) and puts each id's marker in an issue."""
+    members = {lct.finding_id(f.detector, p): {"detector": f.detector, "pattern": p}
+               for f in group for p in [f.pattern, *f.variants]}
+    return [{"id": i, **members[i]} for i in sorted(members)]
+
+
+def corpus_items(findings: list[lct.Finding], texts: dict[str, lc.Text] | None = None) -> list[QueueItem]:
     """The corpus report's findings, allowlisted ones left out. Findings on the same texts (an opening that
-    is also a repeated phrase) are one item, under the higher score."""
+    is also a repeated phrase) are one item, under the higher score. With `texts`, each key's file and line."""
+    texts = texts or {}
     by_keys: dict[frozenset, list[lct.Finding]] = defaultdict(list)
     for f in findings:
         if not f.allowlisted:
@@ -150,14 +163,17 @@ def corpus_items(findings: list[lct.Finding]) -> list[QueueItem]:
     for group in by_keys.values():
         group.sort(key=lambda f: (-f.score, f.detector, f.pattern))
         f = group[0]
+        members = _members(group)
         out.append(QueueItem(
             id=f.id, source="corpus", title=f"{f.detector}: {f.pattern}", pattern=f.pattern, keys=list(f.keys),
             score=f.score, action="review", issue=None,
             detail={"category": "corpus-repetition" if f.detector in REPETITION else "corpus-shape",
                     "detector": f.detector, "kinds": f.kinds, "chains": f.chains, "mod_rate": f.mod_rate,
                     "vanilla_rate": f.vanilla_rate, "ratio": f.ratio, "variants": f.variants,
-                    "member_ids": sorted({i for g in group for i in lct.member_ids(g)}),
-                    "also": [f"{g.detector}: {g.pattern}" for g in group[1:]], "examples": f.examples},
+                    "members": members, "member_ids": [m["id"] for m in members],
+                    "also": [f"{g.detector}: {g.pattern}" for g in group[1:]], "examples": f.examples,
+                    "texts": [{"key": k, "file": texts[k].file, "line": texts[k].line, "chain": texts[k].chain}
+                              for k in f.keys if k in texts]},
         ))
     return out
 
@@ -171,11 +187,19 @@ def _issue_for(item: QueueItem, issues: dict[str, IssueRef]) -> IssueRef | None:
     return None
 
 
+def tracked(item: QueueItem) -> tuple[str, list[str]]:
+    """What an issue must list to cover the item: its keys, or its chains when it has too many keys."""
+    if len(item.keys) > KEY_LIST_CAP and item.detail.get("chains"):
+        return "chains", list(item.detail["chains"])
+    return "keys", list(item.keys)
+
+
 def build_queue(items: list[QueueItem], issues: dict[str, IssueRef] | None) -> list[QueueItem]:
     """Items with their action, less those an open issue fully covers; the categories take turns, each by
     score."""
     kept = []
     for item in items:
+        item.detail["tracked_by"], units = tracked(item)
         if issues is None:
             item.action, item.detail["issues_unknown"] = "review", True
             kept.append(item)
@@ -184,7 +208,7 @@ def build_queue(items: list[QueueItem], issues: dict[str, IssueRef] | None) -> l
         if ref is None:
             item.action = "review"
         elif ref.state == "OPEN":
-            new = sorted(set(item.keys) - ref.keys)
+            new = sorted(set(units) - ref.keys)
             if not new:
                 continue
             item.action, item.issue, item.detail["new_keys"] = "comment", ref.number, new
@@ -217,7 +241,7 @@ def main(argv=None) -> int:
     texts = _texts_by_key()
     items = baseline_items(texts=texts) + report_items(texts=texts)
     if not args.skip_corpus:
-        items += corpus_items(lct.run(list(texts.values()), lc.vanilla_texts(), lct.read_allowlist()))
+        items += corpus_items(lct.run(list(texts.values()), lc.vanilla_texts(), lct.read_allowlist()), texts)
     issues = None if args.offline else fetch_issues()
     if issues is None and not args.offline:
         print("loc_style_queue: GitHub issues unknown (gh missing, signed out or failing): every item is `review`; "

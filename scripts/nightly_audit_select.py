@@ -17,6 +17,7 @@ import hashlib
 import json
 import random
 import re
+import subprocess
 import sys
 from datetime import date as Date, datetime
 from pathlib import Path
@@ -391,6 +392,16 @@ DOC_MAPPING = [(re.compile(p), docs, area) for p, docs, area in _DOC_MAPPING_RAW
 # Used to validate `--areas` CLI tokens; an unknown area is a typo, not a
 # silently empty filter.
 VALID_AREAS = sorted({area for _, _, area in _DOC_MAPPING_RAW})
+
+# The loc-style review (docs/superpowers/specs/2026-12-01-loc-ai-tells-design.md § Layer 3) is a section of its
+# own, outside the file budget and the per-file coverage state: every untargeted run appends the next items of
+# scripts/analysis/loc_style_queue.py, and `--areas loc_style` runs it alone. The queue keeps no state.
+LOC_STYLE_AREA = "loc_style"
+LOC_STYLE_ITEMS = 5
+LOC_STYLE_QUEUE = REPO_ROOT / "scripts" / "analysis" / "loc_style_queue.py"
+LOC_STYLE_TIMEOUT = 600
+LOC_STYLE_DOCS = ["docs/guides/loc_style_guide.md", "docs/audits/nightly_checklists/loc_style.md"]
+LOC_STYLE_SAMPLE = 20  # texts shown for an item tracked by chain (too many to list)
 
 
 # --------------------------------------------------------------------------- #
@@ -862,11 +873,156 @@ def _format_filter_summary(filters: dict) -> str:
     return "; ".join(parts) if parts else "no filters"
 
 
+def fetch_loc_style_queue(n: int, run=subprocess.run) -> tuple[list[dict] | None, str | None]:
+    """The loc-style queue's first n items, from loc_style_queue.py run with this interpreter (the selector
+    itself stays stdlib-only): (items, None), or (None, why) when the queue cannot be built. A failure never
+    stops the run; the prompt says the section is unavailable."""
+    argv = [sys.executable, str(LOC_STYLE_QUEUE), "--json", "--limit", str(n)]
+    try:
+        proc = run(argv, capture_output=True, text=True, timeout=LOC_STYLE_TIMEOUT, cwd=REPO_ROOT)
+    except (OSError, subprocess.SubprocessError) as e:
+        return None, f"{type(e).__name__}: {e}"
+    if proc.returncode != 0:
+        tail = [line.strip() for line in (proc.stderr or "").splitlines() if line.strip()]
+        return None, tail[-1] if tail else f"exit status {proc.returncode}"
+    try:
+        items = json.loads(proc.stdout)
+    except ValueError:
+        return None, "the queue printed no JSON"
+    return items, None
+
+
+_LOC_STYLE_CATEGORY = {
+    "corpus-repetition": "corpus report, repeated phrasing",
+    "corpus-shape": "corpus report, sentence shape or punctuation",
+    "baseline": "style lint baseline (would fail if it were new)",
+    "report": "report-only lint rule",
+}
+
+
+def _spread(texts: list[dict], n: int) -> list[dict]:
+    """n texts taking each chain in turn, so a sample of a habit across chains is not one chain's texts."""
+    by_chain: dict[str, list[dict]] = {}
+    for t in texts:
+        by_chain.setdefault(t.get("chain", ""), []).append(t)
+    lanes, out = list(by_chain.values()), []
+    while len(out) < n and any(lanes):
+        for lane in lanes:
+            if lane and len(out) < n:
+                out.append(lane.pop(0))
+    return out
+
+
+def _loc_style_item(n: int, item: dict, date_str: str) -> list[str]:
+    detail = item.get("detail", {})
+    keys = item.get("keys", [])
+    chains = detail.get("chains", [])
+    issue = f"#{item['issue']}" if item.get("issue") else "none"
+    lines = [f"### {n}. `{item['id']}`: {item['title']}", ""]
+    lines.append(f"- **Action: `{item['action']}`** · Issue: {issue} · Source: "
+                 f"{_LOC_STYLE_CATEGORY.get(detail.get('category'), item['source'])} · Score: {item['score']:.1f}")
+    lines.append(f"- Pattern: `{item['pattern']}`")
+    if detail.get("rule_says"):
+        lines.append(f"- The rule: {detail['rule_says']}")
+    if detail.get("also"):
+        lines.append(f"- Same texts, also: {'; '.join(detail['also'])}")
+    if "mod_rate" in detail:
+        lines.append(f"- {detail['mod_rate']:.1f} texts per 1,000 in the mod against {detail['vanilla_rate']:.1f} "
+                     f"in vanilla, in {len(chains)} chain(s); kinds: {', '.join(detail.get('kinds', []))}")
+    if item["action"] == "comment":
+        lines.append(f"- Keys issue #{item['issue']} lacks: {', '.join(f'`{k}`' for k in detail.get('new_keys', []))}")
+    ids = detail.get("member_ids") or [item["id"]]
+    lines.append(f"- Marker(s): {' '.join(f'`<!-- loc-style:{i} -->`' for i in ids)}")
+    plural = "chain" if len(chains) == 1 else "chains"
+    lines.append(f"- Title if filed: `Loc style: {item['pattern']} in {len(keys)} texts across {len(chains)} {plural}`")
+    texts = detail.get("texts") or [{"key": k} for k in keys]
+    if detail.get("tracked_by") == "chains":
+        lines.append(f"- Too many texts for an issue to list, so the issue lists these chains, each in backticks, "
+                     f"and quotes a few of the texts: {', '.join(f'`{c}`' for c in chains)}")
+        lines.append(f"- Texts ({len(keys)}; the first {LOC_STYLE_SAMPLE}, {len(keys) - LOC_STYLE_SAMPLE} more):")
+        texts = _spread(texts, LOC_STYLE_SAMPLE)
+    else:
+        lines.append(f"- Texts ({len(keys)}):")
+    for t in texts:
+        where = f" · {t['file']}:{t['line']}" if t.get("file") else ""
+        matched = f" · \"{t['matched']}\"" if t.get("matched") else ""
+        lines.append(f"  - `{t['key']}`{where}{matched}")
+    if detail.get("members"):
+        lines.append("- If not real, the allowlist lines (fill in the why):")
+        lines.append("  ```")
+        for m in detail["members"]:
+            lines.append(f"  {m['id']}\t{m['detector']}\t{m['pattern']}\t{date_str}\t<why>")
+        lines.append("  ```")
+    lines.append("")
+    return lines
+
+
+def render_loc_style(items: list[dict] | None, error: str | None, date_str: str) -> list[str]:
+    """The `## Loc-style review` section: tonight's queue items and the review steps."""
+    lines = ["## Loc-style review", ""]
+    if items is None:
+        lines.append(f"loc-style queue unavailable: {error}")
+        lines.append("")
+        lines.append("Skip this section and say so in the run summary. The queue keeps no state, so its items come up next run.")
+        lines.append("")
+        return lines
+    lines.append("Existing in-game text with a machine-writing habit, from the loc AI-tells screen's queue "
+                 "(`scripts/analysis/loc_style_queue.py`): a phrase, opening or closing repeated across chains, a "
+                 "sentence shape a chain leans on, or one lint rule's hits in one loc file. Read "
+                 "`docs/audits/nightly_checklists/loc_style.md` first, then work through the items in order. An item "
+                 "you don't reach comes up again next run; nothing records it.")
+    lines.append("")
+    if not items:
+        lines.append("The queue is empty tonight.")
+        lines.append("")
+        return lines
+    if any(i.get("detail", {}).get("issues_unknown") for i in items):
+        lines.append("**GitHub was not reachable when the queue was built**, so every item says `review`. Before "
+                     "opening an issue, search `gh issue list --label loc-style --state all --search <id>` for its marker.")
+        lines.append("")
+    for n, item in enumerate(items, 1):
+        lines.extend(_loc_style_item(n, item, date_str))
+    lines.extend([
+        "### The review, for each item",
+        "",
+        "1. **Read** every text it lists, in its loc file and in context, against `docs/guides/loc_style_guide.md`. "
+        "Decide whether the pattern is a real problem for these texts (the test is in the checklist).",
+        "2. **Real, `review`:** open an issue labeled `loc-style`, with the title shown. The body holds the pattern; "
+        "the guide section it breaks; every key in backticks with its `file:line` and the sentence that carries the "
+        "pattern (or, for an item that lists chains, every chain in backticks and a few quoted texts); a suggested "
+        "direction for a rewrite (no rewritten text); and every marker shown, exactly as written. The queue matches "
+        "the issue by its markers and its backticked keys or chains, so one left out of the body comes back as "
+        "`comment`.",
+        "3. **Real, `comment`:** the open issue lacks some keys (or chains). Comment with each, in backticks, the "
+        "same way.",
+        "4. **Real, `reopen`:** the issue was closed as completed and the pattern is back. Comment with the keys "
+        "that have it now, and reopen the issue.",
+        "5. **Not real:**",
+        f"   - A lint item (source baseline or report-only rule): add `# REVIEWED {date_str} (loc_style): <why>` after "
+        "the closing quote of each listed line. For a baseline item, then run "
+        "`python3 scripts/analysis/check_loc_style.py --update` and commit the shorter baseline with it: `--check` "
+        "fails on a baseline line whose finding is gone.",
+        "   - A corpus item: add its allowlist lines, as shown, to `scripts/analysis/loc_corpus_allow.txt`, one per "
+        "member. The item leaves the queue only when every member is on the list.",
+        "   - Both go in this run's PR and count against the auto-fix cap. If an item needs more lines than the cap "
+        "leaves, mark what fits, file by file, and say so in the run summary; the rest comes back next run.",
+        "6. **`record-not-real`:** the issue was closed as not planned, so the owner ruled it not real. Record it as "
+        "in step 5, so it stops coming back.",
+        "",
+        "In the run summary, list each item's id, what you did and the issue number.",
+        "",
+    ])
+    return lines
+
+
 def render_prompt(date_str: str, run_label: str, targets: list[dict],
                   drift_added: list[str], drift_orphaned: list[str],
                   with_report: bool, targeted: bool = False,
                   filters: dict | None = None,
-                  line_budget: int = LINE_BUDGET) -> str:
+                  line_budget: int = LINE_BUDGET,
+                  loc_style_items: list[dict] | None = None,
+                  loc_style_error: str | None = None) -> str:
+    with_loc_style = loc_style_items is not None or loc_style_error is not None
     # Deduplicated doc-reading list (always-read first, then per-target docs)
     doc_list: list[str] = list(ALWAYS_READ)
     used_areas: set[str] = set()
@@ -879,6 +1035,8 @@ def render_prompt(date_str: str, run_label: str, targets: list[dict],
         cl = f"docs/audits/nightly_checklists/{area}.md"
         if (REPO_ROOT / cl).exists() and cl not in doc_list:
             doc_list.append(cl)
+    if with_loc_style:
+        doc_list.extend(d for d in LOC_STYLE_DOCS if d not in doc_list)
 
     lines: list[str] = []
     if targeted:
@@ -905,6 +1063,8 @@ def render_prompt(date_str: str, run_label: str, targets: list[dict],
     lines.append("Audit the slice of mod content below for things the procedural audits *don't* catch:")
     lines.append("internal logic, mod-convention adherence, balance/coherence vs peers, localization tone.")
     lines.append("File findings as GitHub issues; fix what's trivially fixable as PRs.")
+    if with_loc_style:
+        lines.append("Then work through the loc-style review below.")
     lines.append("")
     lines.append("## Pre-audit reading (in order)")
     lines.append("")
@@ -927,8 +1087,11 @@ def render_prompt(date_str: str, run_label: str, targets: list[dict],
     lines.append("")
     lines.append("## Targets")
     lines.append("")
-    lines.append("| # | File | Lines | Area | Last audited | Count | Recent findings |")
-    lines.append("|---|---|---|---|---|---|---|")
+    if not targets:
+        lines.append("No file targets: this run is the loc-style review alone (`--areas loc_style`).")
+    else:
+        lines.append("| # | File | Lines | Area | Last audited | Count | Recent findings |")
+        lines.append("|---|---|---|---|---|---|---|")
     for i, t in enumerate(targets, 1):
         if t["line_range"]:
             lines_cell = f"{t['line_range'][0]}–{t['line_range'][1]} ({t['lines']})"
@@ -939,9 +1102,10 @@ def render_prompt(date_str: str, run_label: str, targets: list[dict],
             f"| {i} | `{t['path']}` | {lines_cell} | {t['area']} | {last} | {t['audit_count']} | {t['recent_findings']} |"
         )
     lines.append("")
-    total = sum(t["lines"] for t in targets)
-    lines.append(f"**Budget**: {total} of {line_budget} lines, {len(targets)} of {FILE_CAP} files.")
-    lines.append("")
+    if targets:
+        total = sum(t["lines"] for t in targets)
+        lines.append(f"**Budget**: {total} of {line_budget} lines, {len(targets)} of {FILE_CAP} files.")
+        lines.append("")
 
     if drift_added or drift_orphaned:
         lines.append("## Registry drift")
@@ -993,6 +1157,9 @@ def render_prompt(date_str: str, run_label: str, targets: list[dict],
         lines.append("what else you ended up needing, and any prefixes the loc heuristic didn't predict.")
         lines.append("This data refines the loc heuristic over time.")
         lines.append("")
+
+    if with_loc_style:
+        lines.extend(render_loc_style(loc_style_items, loc_style_error, date_str))
 
     lines.append("## Bar for filing")
     lines.append("")
@@ -1086,6 +1253,37 @@ def render_prompt(date_str: str, run_label: str, targets: list[dict],
 # Main
 # --------------------------------------------------------------------------- #
 
+def _shown(path: Path) -> Path:
+    """The path relative to the repo, or as given when --out-dir points outside it."""
+    try:
+        return path.relative_to(REPO_ROOT)
+    except ValueError:
+        return path
+
+
+def _select_files(state: dict, today: Date, rng: random.Random, line_budget: int, targeted: bool,
+                  areas: set[str], includes: list[str], excludes: list[str]):
+    """(targets, drift added, drift orphaned, exit status or 0): the file slice of a run."""
+    candidates = enumerate_candidates()
+    if targeted:
+        filtered = apply_filters(candidates, areas or None, includes, excludes)
+        if not filtered:
+            print(
+                f"no candidates after filters: areas={sorted(areas) if areas else []} "
+                f"include={includes} exclude={excludes}. Check for typo'd globs or "
+                f"an empty intersection.",
+                file=sys.stderr,
+            )
+            return [], [], [], 2
+        candidates = filtered
+    targets = select_targets(candidates, state, today, rng, line_budget=line_budget)
+    drift_added, drift_orphaned = detect_registry_drift()
+    if not targets:
+        print("no candidates selected; check SCAN_ROOTS and EXCLUDED_GLOBS", file=sys.stderr)
+        return [], [], [], 1
+    return targets, drift_added, drift_orphaned, 0
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Nightly mod audit target selector.")
     parser.add_argument("--dry-run", action="store_true", help="Print selection; don't write files.")
@@ -1097,7 +1295,8 @@ def main(argv: list[str] | None = None) -> int:
         "--areas",
         help=(
             "Comma-separated area names to restrict the candidate pool to "
-            f"(targeted run). Valid: {', '.join(VALID_AREAS)}."
+            f"(targeted run). Valid: {', '.join(VALID_AREAS)}, and {LOC_STYLE_AREA} for the loc-style "
+            "review (alone, it skips file selection)."
         ),
     )
     parser.add_argument(
@@ -1125,6 +1324,17 @@ def main(argv: list[str] | None = None) -> int:
         default=None,
         help=f"Override the per-run line budget (default: {LINE_BUDGET}). Tuning knob only; does not on its own make a run 'targeted'.",
     )
+    parser.add_argument(
+        "--no-loc-style",
+        action="store_true",
+        help="Leave out the loc-style review section (on by default in untargeted runs).",
+    )
+    parser.add_argument(
+        "--loc-style-items",
+        type=int,
+        default=LOC_STYLE_ITEMS,
+        help=f"How many loc-style queue items the section holds (default: {LOC_STYLE_ITEMS}).",
+    )
     args = parser.parse_args(argv)
 
     if args.date:
@@ -1140,10 +1350,10 @@ def main(argv: list[str] | None = None) -> int:
     areas: set[str] | None = None
     if args.areas:
         requested = [a.strip() for a in args.areas.split(",") if a.strip()]
-        unknown = [a for a in requested if a not in VALID_AREAS]
+        unknown = [a for a in requested if a not in VALID_AREAS and a != LOC_STYLE_AREA]
         if unknown:
             print(
-                f"--areas: unknown name(s) {unknown}. Valid: {', '.join(VALID_AREAS)}",
+                f"--areas: unknown name(s) {unknown}. Valid: {', '.join(VALID_AREAS)}, {LOC_STYLE_AREA}",
                 file=sys.stderr,
             )
             return 2
@@ -1156,8 +1366,20 @@ def main(argv: list[str] | None = None) -> int:
         print(f"--budget must be a positive integer, got {args.budget}", file=sys.stderr)
         return 2
     line_budget = args.budget if args.budget is not None else LINE_BUDGET
+    if args.loc_style_items <= 0:
+        print(f"--loc-style-items must be a positive integer, got {args.loc_style_items}", file=sys.stderr)
+        return 2
 
     targeted = bool(areas or includes or excludes)
+    # The loc-style review runs in every untargeted run and when --areas names it; named alone, it is the
+    # whole run and no files are selected.
+    file_areas = (areas - {LOC_STYLE_AREA}) if areas else set()
+    loc_style_named = bool(areas) and LOC_STYLE_AREA in areas
+    loc_style_only = loc_style_named and not (file_areas or includes or excludes)
+    with_loc_style = not args.no_loc_style and (not targeted or loc_style_named)
+    if loc_style_only and args.no_loc_style:
+        print(f"--areas {LOC_STYLE_AREA} with --no-loc-style leaves nothing to audit", file=sys.stderr)
+        return 2
     filter_slug = derive_filter_slug(areas, includes, excludes)
     filters_payload = {
         "areas": sorted(areas) if areas else [],
@@ -1171,24 +1393,15 @@ def main(argv: list[str] | None = None) -> int:
         # Keep the git-ignored cache fresh for humans/tools browsing current
         # coverage. Reflects committed deltas (tonight's findings land at wrap-up).
         nas_state.write_cache(state, STATE_FILE)
-    candidates = enumerate_candidates()
-    if targeted:
-        filtered = apply_filters(candidates, areas, includes, excludes)
-        if not filtered:
-            print(
-                f"no candidates after filters: areas={sorted(areas) if areas else []} "
-                f"include={includes} exclude={excludes}. Check for typo'd globs or "
-                f"an empty intersection.",
-                file=sys.stderr,
-            )
-            return 2
-        candidates = filtered
-    targets = select_targets(candidates, state, today, rng, line_budget=line_budget)
-    drift_added, drift_orphaned = detect_registry_drift()
-
-    if not targets:
-        print("no candidates selected; check SCAN_ROOTS and EXCLUDED_GLOBS", file=sys.stderr)
-        return 1
+    if loc_style_only:
+        targets: list[dict] = []
+        drift_added, drift_orphaned = [], []
+    else:
+        targets, drift_added, drift_orphaned, failure = _select_files(
+            state, today, rng, line_budget, targeted, file_areas, includes, excludes)
+        if failure:
+            return failure
+    loc_items, loc_error = fetch_loc_style_queue(args.loc_style_items) if with_loc_style else (None, None)
 
     total_lines = sum(t["lines"] for t in targets)
     area_counts: dict[str, int] = {}
@@ -1209,6 +1422,7 @@ def main(argv: list[str] | None = None) -> int:
     prompt_text = render_prompt(
         date_str, run_label, targets, drift_added, drift_orphaned, args.report,
         targeted=targeted, filters=filters_payload, line_budget=line_budget,
+        loc_style_items=loc_items, loc_style_error=loc_error,
     )
 
     if args.dry_run:
@@ -1222,8 +1436,16 @@ def main(argv: list[str] | None = None) -> int:
             lr = f"{t['line_range'][0]}-{t['line_range'][1]}" if t["line_range"] else "all"
             print(f"  {t['area']:<35} {t['path']:<70} lines={lr:<12} score={t['score']}")
         print()
-        print(f"[dry-run] would write: {prompt_path.relative_to(REPO_ROOT)}")
-        print(f"[dry-run] would write: {targets_path.relative_to(REPO_ROOT)}")
+        if with_loc_style:
+            if loc_items is None:
+                print(f"[dry-run] loc-style queue unavailable: {loc_error}")
+            else:
+                print(f"[dry-run] loc-style review: {len(loc_items)} item(s)")
+                for it in loc_items:
+                    print(f"  {it['action']:<16} {it['id']}  {it['title']} ({len(it['keys'])} texts)")
+            print()
+        print(f"[dry-run] would write: {_shown(prompt_path)}")
+        print(f"[dry-run] would write: {_shown(targets_path)}")
         return 0
 
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -1244,6 +1466,9 @@ def main(argv: list[str] | None = None) -> int:
                 # writing docs/audits/.nightly_last_run when true, so a partial
                 # targeted run doesn't suppress tonight's full audit.
                 "skip_nightly_marker": targeted,
+                # The loc-style review's queue ids, in order (empty when the section is off or unavailable).
+                "loc_style_items": [i["id"] for i in loc_items or []],
+                "loc_style_unavailable": loc_error,
                 "registry_drift": {
                     "in_registry_not_excluded": drift_added,
                     "excluded_globs_not_in_registry": drift_orphaned,
@@ -1271,8 +1496,8 @@ def main(argv: list[str] | None = None) -> int:
     print(f"date={date_str}  selected={len(targets)}  lines={total_lines}/{line_budget}  areas: {area_summary}{targeted_note}")
     if drift_added or drift_orphaned:
         print(f"registry drift: in-registry-not-excluded={len(drift_added)} excluded-not-in-registry={len(drift_orphaned)}")
-    print(f"prompt:  {prompt_path.relative_to(REPO_ROOT)}")
-    print(f"targets: {targets_path.relative_to(REPO_ROOT)}")
+    print(f"prompt:  {_shown(prompt_path)}")
+    print(f"targets: {_shown(targets_path)}")
     return 0
 
 
