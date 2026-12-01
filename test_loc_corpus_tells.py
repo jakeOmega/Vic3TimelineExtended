@@ -143,6 +143,116 @@ class OpeningTests(unittest.TestCase):
         self.assertEqual([f for f in lct.detect_openings(out, ref) if "general assembly" in f.pattern], [])
 
 
+LONG = "The council met in the long hall at dawn and argued over the grain tax until the candles burned low."
+
+
+def rechain(texts, kind, n, chain, value_of):
+    """The first n texts of `kind`, moved into `chain`, their values rewritten by value_of(old value, j)."""
+    out = list(texts)
+    picks = [i for i, t in enumerate(out) if t.kind == kind][:n]
+    assert len(picks) == n
+    for j, i in enumerate(picks):
+        value = value_of(out[i].value, j)
+        out[i] = replace(out[i], value=value, prose=lc.prose(value), chain=chain)
+    return out
+
+
+def by(findings, detector):
+    return [f for f in findings if f.detector == detector]
+
+
+class ClosingTests(unittest.TestCase):
+    def test_planted_kicker_closer(self):
+        mod, ref = corpora()
+        found = lct.detect_closings(plant(mod, "Nobody has yet said why.", 6, 4), ref)
+        self.assertEqual(len([f for f in by(found, "closing")
+                              if any("nobody has yet" in p for p in [f.pattern, *f.variants])]), 1, found)
+        self.assertEqual([f.pattern for f in by(found, "kicker-lead")], ["nobody"])
+
+    def test_kicker_shape_chain(self):
+        mod, ref = corpora()
+        mod = rechain(mod, "event_flavor", 10, "kicker_chain",
+                      lambda v, j: f"{LONG} {LONG} " + ("The bell rang twice." if j < 8 else LONG))
+        self.assertEqual([f.pattern for f in by(lct.detect_closings(mod, ref), "kicker-shape")], ["kicker_chain"])
+
+    def test_a_data_line_is_not_a_kicker(self):
+        stats = lc.Text("u.1.d", "x", lc.prose(f"{LONG} {LONG}\\nCost: [GetCost] [GetUnit]"), "entity_desc", "u", "f", 1, "")
+        self.assertFalse(lct.is_kicker(stats))
+        kicker = replace(stats, prose=lc.prose(f"{LONG} {LONG} The bell rang twice."))
+        self.assertTrue(lct.is_kicker(kicker))
+
+    def test_closing_examples_show_the_end(self):
+        mod, ref = corpora()
+        found = by(lct.detect_closings(plant(mod, "Nobody has yet said why.", 6, 4), ref), "closing")
+        self.assertTrue(all(e.endswith("Nobody has yet said why.") for e in found[0].examples), found[0].examples)
+
+
+class ShapeTests(unittest.TestCase):
+    def test_planted_tagline_and_triad_chain(self):
+        mod, ref = corpora()
+        mod = rechain(mod, "event_flavor", 8, "shape_chain",
+                      lambda v, j: v + " We rebuilt — stronger than ever. They shipped steel, grain and coal.")
+        found = {(f.detector, f.pattern) for f in lct.detect_shapes(mod, ref)}
+        self.assertIn(("tagline", "shape_chain"), found)
+        self.assertIn(("triad", "shape_chain"), found)
+
+    def test_title_tagline(self):
+        mod, ref = corpora()
+        titles = [lc.Text(f"tag_{j}.1.t", "Rebuild — A Nation Reborn", "Rebuild — A Nation Reborn", "event_title",
+                          "tag_chain", "f", 1, "") for j in range(6)]
+        vanilla_titles = [t for t in lc.vanilla_texts() if t.kind == "event_title"][:800]
+        found = {(f.detector, f.pattern) for f in lct.detect_shapes(mod + titles, ref + vanilla_titles)}
+        self.assertIn(("tagline", "tag_chain"), found)
+
+    def test_shape_matchers(self):
+        self.assertTrue(lct.has_triad("They shipped steel, grain and coal."))
+        self.assertFalse(lct.has_triad("They shipped steel, grain, coal and oil."), "a longer list is not a triad")
+        self.assertFalse(lct.has_triad("They shipped X, X and X."))
+        self.assertTrue(lct.has_tagline("We rebuilt — stronger than ever."))
+        self.assertFalse(lct.has_tagline("— Minister of the Interior"))
+        self.assertTrue(lct.has_contrast("It was a reckoning, not a reform."))
+        self.assertTrue(lct.has_contrast("This isn't a strike. It's a siege."))
+        self.assertFalse(lct.has_contrast("They did not come."))
+        self.assertTrue(lct.has_rhetorical_question("Who will pay for the dam? The answer came in spring."))
+        self.assertFalse(lct.has_rhetorical_question('"Who will pay?" the clerk asked.'))
+
+
+class PunctuationTests(unittest.TestCase):
+    def test_punctuation_chain(self):
+        mod, ref = corpora()
+        plain = "The town waited for the harvest to come in late."
+        dashed = "The town waited — for the harvest to come in late."
+        body = " ".join([dashed] * 3 + [plain] * 7)
+        mod = rechain(mod, "event_flavor", 8, "dash_chain", lambda v, j: body)
+        mod = rechain(mod, "event_desc", 8, "dash_chain_2", lambda v, j: body)
+        found = [f for f in lct.detect_punctuation(mod, ref) if f.pattern.startswith("—")]
+        self.assertEqual(len(found), 1, "one finding per mark, listing its chains")
+        self.assertEqual(found[0].chains, ["dash_chain", "dash_chain_2"])
+
+
+class MarkTests(unittest.TestCase):
+    def test_a_label_colon_is_not_counted(self):
+        self.assertEqual(lct.count_marks("Cost: 5. Role: Infantry. Effect: X", ":"), 0)
+        self.assertEqual(lct.count_marks("One thing mattered: the river would rise.", ":"), 1)
+        self.assertEqual(lct.count_marks("They came — all of them – at once.", "—"), 2)
+
+
+class AllDetectorTests(unittest.TestCase):
+    def test_split_half_quiet_all_detectors(self):
+        from collections import Counter
+        mod, ref = corpora(sample=3000)
+        counts = Counter(f.detector for f in lct.run(mod, ref))
+        self.assertTrue(all(n <= 3 for n in counts.values()), counts)
+
+    def test_tiny_texts_all_detectors(self):
+        tiny = [lc.Text(f"x_{i}", "Hub", "Hub", "name", f"c{i % 9}", "f", 1, "") for i in range(500)]
+        tiny += [lc.Text(f"e{i % 9}.{i}.a", "Do it.", "Do it.", "event_option", f"e{i % 9}", "f", 1, "")
+                 for i in range(500)]
+        tiny.append(lc.Text("e1.1.d", "", "", "event_desc", "e1", "f", 1, ""))
+        self.assertEqual(lct.run(tiny, tiny), [])
+        self.assertEqual(lct.run(tiny, []), [])
+
+
 class FindingTests(unittest.TestCase):
     def setUp(self):
         self.tmp = Path(tempfile.mkdtemp())

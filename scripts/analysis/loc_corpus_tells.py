@@ -17,6 +17,7 @@ and is shown marked from then on.
 from __future__ import annotations
 
 import argparse
+import functools
 import hashlib
 import json
 import math
@@ -114,10 +115,16 @@ def read_allowlist(path: Path = ALLOWLIST) -> dict[str, AllowEntry]:
 
 # --- text helpers --------------------------------------------------------------------------
 
+@functools.lru_cache(maxsize=None)
+def _sentences(prose: str) -> tuple[str, ...]:
+    """loc_corpus.sentences, once per text: every detector reads them."""
+    return tuple(lc.sentences(prose))
+
+
 def segments(text: Text) -> list[list[str]]:
     """Lowercased word runs of each sentence, broken at markup: a phrase never spans a data call."""
     out = []
-    for sentence in lc.sentences(text.prose):
+    for sentence in _sentences(text.prose):
         run: list[str] = []
         for token in _TOKEN.findall(lc.unescape(sentence)):
             if token == lc.MARKUP_TOKEN:
@@ -169,7 +176,7 @@ def _is_vocabulary(pattern: str, names: set[tuple[str, ...]]) -> bool:
 # --- the comparison every detector shares ---------------------------------------------------
 
 def _compare(detector: str, pattern: str, hits: list[int], texts: list[Text], vanilla_hits: Counter,
-             mod_totals: Counter, vanilla_totals: Counter) -> Finding:
+             mod_totals: Counter, vanilla_totals: Counter, *, tail: bool = False) -> Finding:
     """A finding for a pattern the mod texts `hits` (indices into `texts`) show, against vanilla's
     hits by kind. The ratio is the mod's hits over what vanilla's rate predicts for the same kinds."""
     # Only kinds vanilla has enough of to say what is normal there; hits in other kinds are not evidence.
@@ -188,8 +195,16 @@ def _compare(detector: str, pattern: str, hits: list[int], texts: list[Text], va
         vanilla_rate=round(1000 * van / n_van, 2) if n_van else 0.0,
         ratio=round(ratio, 1), score=round(ratio * len(chains), 1),
         p=float(f"{poisson_tail(len(hits), expected):.2g}") if hits else 1.0,
-        examples=[texts[i].prose[:240] for i in hits[:3]],
+        examples=[_example(texts[i].prose, tail) for i in hits[:3]],
     )
+
+
+def _example(prose: str, tail: bool = False) -> str:
+    """240 characters of a text: its start, or its end for a finding about how texts end."""
+    prose = prose.strip()
+    if len(prose) <= 240:
+        return prose
+    return "…" + prose[-240:] if tail else prose[:240] + "…"
 
 
 # The chance of a false alarm across a whole run: each pattern is held to FAMILY_ALPHA / (patterns tested).
@@ -345,7 +360,326 @@ def detect_openings(mod: list[Text], vanilla: list[Text], *, n=3, floor_chains=3
     return out
 
 
-DETECTORS = (detect_phrases, detect_openings)
+# --- chain-level rates ---------------------------------------------------------------------
+
+MIN_CHAIN_TEXTS = 10      # a vanilla chain counts toward the spread of chain rates from this many texts
+
+
+def _chain_rates(detector: str, mod: list[Text], vanilla: list[Text], has, *, min_ratio: float,
+                 floor: int = 3, percentile: float = 95, tail: bool = False) -> list[Finding]:
+    """Per chain: the texts for which has(text) is true, against what vanilla's rate for the same kinds
+    predicts for that chain. Flagged at `min_ratio` times the prediction, `floor` texts, a chance
+    below FAMILY_ALPHA spread over the chains tested, and a share above vanilla's `percentile` chain:
+    vanilla's own chains differ more than chance alone would make them (a file of trait blurbs, a
+    chain told in letters), so a chain must also stand out among them. The rates are texts per 1,000."""
+    v_hits, v_total = Counter(), Counter()
+    v_chain_hits, v_chain_total = Counter(), Counter()
+    for t in vanilla:
+        v_total[t.kind] += 1
+        v_chain_total[t.chain] += 1
+        if has(t):
+            v_hits[t.kind] += 1
+            v_chain_hits[t.chain] += 1
+    shares = [v_chain_hits[c] / n for c, n in v_chain_total.items() if n >= MIN_CHAIN_TEXTS]
+    spread = _percentile(shares, percentile) if len(shares) >= MIN_REFERENCE_CHAINS else 0.0
+    members: dict[str, list[Text]] = defaultdict(list)
+    for t in mod:
+        if v_total[t.kind] >= MIN_REFERENCE:
+            members[t.chain].append(t)
+    hits = {c: [t for t in ts if has(t)] for c, ts in members.items()}
+    tested = [c for c in members if len(hits[c]) >= floor]
+    out = []
+    for c in tested:
+        kinds = Counter(t.kind for t in members[c])
+        expected = sum(n * smoothed_rate(v_hits[k], v_total[k]) / 1000 for k, n in kinds.items())
+        k, n = len(hits[c]), len(members[c])
+        ratio = k / expected if expected else 0.0
+        chance = poisson_tail(k, expected)
+        if ratio < min_ratio or chance > FAMILY_ALPHA / len(tested) or k / n <= spread:
+            continue
+        out.append(Finding(
+            id=finding_id(detector, c), detector=detector, pattern=c,
+            kinds=sorted({t.kind for t in hits[c]}), chains=[c], keys=sorted(t.key for t in hits[c]),
+            mod_rate=round(1000 * k / n, 1), vanilla_rate=round(1000 * expected / n, 1),
+            ratio=round(ratio, 1), score=round(ratio, 1), p=float(f"{chance:.2g}"),
+            examples=[_example(t.prose, tail) for t in hits[c][:3]],
+        ))
+    return out
+
+
+def _sentence_texts(text: Text) -> list[str]:
+    return [lc.unescape(s).strip() for s in _sentences(text.prose) if s.strip()]
+
+
+# --- closings ------------------------------------------------------------------------------
+
+KICKER_LEADS = ("nobody", "no one", "only", "still,", "and yet", "whether", "for now")
+_LEAD = re.compile(r"^\W*(" + "|".join(re.escape(lead) for lead in KICKER_LEADS) + r")(?![\w'’])", re.I)
+
+
+def closing(text: Text) -> str | None:
+    """The final sentence's words, lowercased, when the text has more than one sentence and the
+    closing holds no markup."""
+    sentences = _sentence_texts(text)
+    if len(sentences) < 2:
+        return None
+    tokens = _TOKEN.findall(sentences[-1])
+    if not tokens or lc.MARKUP_TOKEN in tokens:
+        return None
+    return " ".join(w.lower() for w in tokens)
+
+
+def kicker_lead(text: Text) -> str | None:
+    sentences = _sentence_texts(text)
+    if len(sentences) < 2:
+        return None
+    m = _LEAD.match(sentences[-1])
+    return m.group(1).lower() if m else None
+
+
+def is_kicker(text: Text) -> bool:
+    """A final sentence of at most 8 words and at most half the text's mean sentence length, after at
+    least two longer sentences."""
+    sentences = [s for s in _sentences(text.prose) if lc.words(s)]
+    if len(sentences) < 3 or lc.MARKUP_TOKEN in _TOKEN.findall(sentences[-1]):
+        return False  # a final line of data ("Cost: [GetCost]") is not a kicker
+    lengths = [len(lc.words(s)) for s in sentences]
+    last = lengths[-1]
+    mean = sum(lengths) / len(lengths)
+    return last <= 8 and last <= mean / 2 and sum(1 for n in lengths[:-1] if n > last) >= 2
+
+
+def detect_closings(mod: list[Text], vanilla: list[Text], *, floor_chains=3, min_ratio=5.0,
+                    absent_floor=4) -> list[Finding]:
+    """`closing`: the same final sentence, or the same first three words of one, across chains.
+    `kicker-shape`: per chain, texts ending on a short kicker line. `kicker-lead`: closings that open
+    on a stock lead ("Nobody", "Still,", "For now"), as a rate."""
+    vocabulary = _mod_vocabulary(mod)
+    texts, ref = _prose(mod), _prose(vanilla)
+    mod_totals, vanilla_totals = Counter(t.kind for t in texts), Counter(t.kind for t in ref)
+
+    def patterns(t: Text) -> set[str]:
+        c = closing(t)
+        if c is None:
+            return set()
+        words = c.split(" ")
+        out = {c}
+        if len(words) > 3:
+            out.add(" ".join(words[:3]) + " …")
+        return {p for p in out if _content(p.split(" ")) and not _is_vocabulary(p, vocabulary)}
+
+    groups: dict[str, list[int]] = defaultdict(list)
+    for i, t in enumerate(texts):
+        for pattern in patterns(t):
+            groups[pattern].append(i)
+    floor = min(floor_chains, absent_floor)
+    groups = {g: idx for g, idx in groups.items() if len({texts[i].chain for i in idx}) >= floor}
+    vanilla_hits: dict[str, Counter] = defaultdict(Counter)
+    for t in ref:
+        for pattern in patterns(t) & groups.keys():
+            vanilla_hits[pattern][t.kind] += 1
+    alpha = FAMILY_ALPHA / max(1, len(groups))
+    same = []
+    for g, idx in groups.items():
+        f = _compare("closing", g, idx, texts, vanilla_hits[g], mod_totals, vanilla_totals, tail=True)
+        if _flagged(f, sum(vanilla_hits[g].values()), floor_chains, min_ratio, absent_floor, alpha):
+            same.append(f)
+    out = _group(same)
+
+    leads: dict[str, list[int]] = defaultdict(list)
+    for i, t in enumerate(texts):
+        lead = kicker_lead(t)
+        if lead:
+            leads[lead].append(i)
+    v_leads: dict[str, Counter] = defaultdict(Counter)
+    for t in ref:
+        lead = kicker_lead(t)
+        if lead:
+            v_leads[lead][t.kind] += 1
+    for lead, idx in leads.items():
+        f = _compare("kicker-lead", lead, idx, texts, v_leads[lead], mod_totals, vanilla_totals, tail=True)
+        if _flagged(f, sum(v_leads[lead].values()), floor_chains, min_ratio, absent_floor,
+                    FAMILY_ALPHA / len(KICKER_LEADS)):
+            out.append(f)
+
+    out += _chain_rates("kicker-shape", [t for t in texts if len(_sentences(t.prose)) >= 3],
+                        [t for t in ref if len(_sentences(t.prose)) >= 3], is_kicker, min_ratio=min_ratio,
+                        tail=True)
+    return out
+
+
+# --- sentence shapes -----------------------------------------------------------------------
+
+_ITEM = r"[A-Za-z][\w'’-]*(?: [A-Za-z][\w'’-]*){0,2}"
+_TRIAD = re.compile(rf"(?<![\w'’-])(?<!, )({_ITEM}), ({_ITEM}),? (?:and|or) ({_ITEM})(?=\s*[.,;:!?)\"”]|\s*$)")
+_DASH = r"(?:—|–| - )"
+_TAGLINE = re.compile(rf"^(?P<head>[^—–:]*?\w[^—–:]*?)\s*(?:{_DASH}|:(?=\s))\s*(?P<tail>[^—–:]+?)\s*[.!?]?[\"”]?$")
+_TITLE = re.compile(rf"^\s*(?P<head>[^—–:]+?)\s*(?:{_DASH}|:(?=\s))\s*(?P<tail>[^—–:]+?)\s*$")
+_RANGE = re.compile(r"\d\s*[–—-]\s*\d")
+_CONTRAST = (
+    re.compile(r"\bnot (?:[\w'’-]+ ){0,5}?[\w'’-]+, but\b", re.I),
+    re.compile(r"[\w'’-], not (?:a |an |the )?[\w'’-]+(?: [\w'’-]+){0,3}[.;!?]", re.I),
+    re.compile(r"\b(?:is|was|are|were)(?:n['’]t| not)\b[^.!?]{0,80}[.!?][\"”]?\s+(?:It|This|That|They)(?:['’]s| is| was| are| were)\b"),
+)
+_QUOTES = '"“”'
+DESCRIPTION_KINDS = frozenset({"event_desc", "modifier_desc", "law_desc", "tech_desc", "concept_desc",
+                               "setting_desc", "entity_desc"})
+
+
+def _markup_free(*items: str) -> bool:
+    return not any(lc.MARKUP_TOKEN in item.split() for item in items)
+
+
+def triads(text: str) -> int:
+    """How many "A, B and C" lists of one- to three-word items the text holds."""
+    return sum(1 for m in _TRIAD.finditer(lc.unescape(text)) if _markup_free(*m.groups()))
+
+
+def has_triad(text: str) -> bool:
+    return triads(text) > 0
+
+
+def has_tagline(text: str) -> bool:
+    """A sentence that is a clause of two words or more, a dash or colon, then one to five words."""
+    for sentence in _sentences(text):
+        sentence = lc.unescape(sentence).strip()
+        if not any(c in sentence for c in "—–:") and " - " not in sentence or _RANGE.search(sentence):
+            continue
+        m = _TAGLINE.match(sentence)
+        if m and len(lc.words(m["head"])) >= 2 and 1 <= len(lc.words(m["tail"])) <= 5 \
+                and _markup_free(m["head"], m["tail"]):
+            return True
+    return False
+
+
+def has_title_tagline(title: str) -> bool:
+    """A title in two parts across a dash or colon: "Rebuild — A Nation Reborn"."""
+    m = _TITLE.match(lc.unescape(title))
+    return bool(m and not _RANGE.search(title) and lc.words(m["head"]) and 1 <= len(lc.words(m["tail"])) <= 5
+                and _markup_free(m["head"], m["tail"]))
+
+
+def has_contrast(text: str) -> bool:
+    """"not X, but Y", "X, not Y.", "isn't X. It's Y.\""""
+    plain = lc.unescape(text)
+    return any(r.search(plain) for r in _CONTRAST)
+
+
+def has_rhetorical_question(text: str) -> bool:
+    """A sentence ending in a question mark, outside quoted speech."""
+    for sentence in _sentences(text):
+        sentence = lc.unescape(sentence).strip()
+        if sentence.endswith("?") and not any(q in sentence for q in _QUOTES):
+            return True
+    return False
+
+
+def detect_shapes(mod: list[Text], vanilla: list[Text], *, min_ratio=5.0) -> list[Finding]:
+    """Per chain, against vanilla's rate for the same kinds: `triad`, `stacked-triad` (two or more in
+    one text), `tagline` (in prose, or a two-part title), `contrast`, `rhetorical-question`
+    (descriptions only)."""
+    texts, ref = _prose(mod), _prose(vanilla)
+
+    def tagline(t: Text) -> bool:
+        return has_title_tagline(t.prose) if t.kind == "event_title" else has_tagline(t.prose)
+
+    def titled(texts_: list[Text], src: list[Text]) -> list[Text]:
+        return texts_ + [t for t in src if t.kind == "event_title"]
+
+    out = []
+    out += _chain_rates("triad", texts, ref, lambda t: has_triad(t.prose), min_ratio=min_ratio)
+    out += _chain_rates("stacked-triad", texts, ref, lambda t: triads(t.prose) >= 2, min_ratio=min_ratio)
+    out += _chain_rates("tagline", titled(texts, mod), titled(ref, vanilla), tagline, min_ratio=min_ratio)
+    out += _chain_rates("contrast", texts, ref, lambda t: has_contrast(t.prose), min_ratio=min_ratio)
+    out += _chain_rates("rhetorical-question", [t for t in texts if t.kind in DESCRIPTION_KINDS],
+                        [t for t in ref if t.kind in DESCRIPTION_KINDS],
+                        lambda t: has_rhetorical_question(t.prose), min_ratio=min_ratio)
+    return out
+
+
+# --- punctuation ---------------------------------------------------------------------------
+
+MARKS = {"—": "em dash", ":": "colon", ";": "semicolon", "!": "exclamation mark"}
+MIN_WORDS = 200          # a chain's text of one kind is measured from this many words up
+MIN_REFERENCE_CHAINS = 10
+PUNCTUATION_MARGIN = 3.0  # times vanilla's percentile, so a chain just over it is not news
+PUNCTUATION_FLOOR = 0.25  # marks per 100 words: below one in 400 words no reader notices a density
+
+
+_CLAUSE_COLON = re.compile(r":\s+[a-z\"“]")
+
+
+def count_marks(text: str, mark: str) -> int:
+    """The text's uses of `mark`. A dash counts an em dash or a spaced en dash; a colon counts only one
+    that opens a clause (a lower-case word or a quote follows), not a label's ("Cost: 5")."""
+    plain = lc.unescape(text)
+    if mark == ":":
+        return len(_CLAUSE_COLON.findall(plain))
+    return plain.count(mark) + (plain.count(" – ") if mark == "—" else 0)
+
+
+def _chain_kind_rates(texts: list[Text]) -> dict[tuple[str, str], tuple[int, dict[str, int], list[Text]]]:
+    """(chain, kind) -> (words, marks by mark, texts), for chain-kinds of MIN_WORDS words or more."""
+    words: Counter = Counter()
+    counts: dict[tuple[str, str], Counter] = defaultdict(Counter)
+    members: dict[tuple[str, str], list[Text]] = defaultdict(list)
+    for t in texts:
+        key = (t.chain, t.kind)
+        words[key] += len(lc.words(t.prose))
+        members[key].append(t)
+        for mark in MARKS:
+            counts[key][mark] += count_marks(t.prose, mark)
+    return {k: (n, counts[k], members[k]) for k, n in words.items() if n >= MIN_WORDS}
+
+
+def _percentile(values: list[float], pct: float) -> float:
+    values = sorted(values)
+    return values[min(len(values) - 1, int(round(pct / 100 * (len(values) - 1))))]
+
+
+def detect_punctuation(mod: list[Text], vanilla: list[Text], *, percentile=95) -> list[Finding]:
+    """Em dashes, colons, semicolons and exclamation marks per 100 words: a chain whose text of some
+    kind uses one, in three texts or more, at more than PUNCTUATION_MARGIN times vanilla's `percentile`
+    for that kind (and above PUNCTUATION_FLOOR). One finding per mark, listing the chains. Rates here
+    are marks per 100 words: the highest chain's, and the lowest line crossed; the ratio is the mean of
+    how far each chain is over its line."""
+    ref = _chain_kind_rates(_prose(vanilla))
+    cut: dict[tuple[str, str], float] = {}
+    for kind in {k for _, k in ref}:
+        rows = [(n, c) for (_, k), (n, c, _) in ref.items() if k == kind]
+        if len(rows) < MIN_REFERENCE_CHAINS:
+            continue
+        for mark in MARKS:
+            cut[(kind, mark)] = _percentile([100 * c[mark] / n for n, c in rows], percentile)
+    flagged: dict[str, list] = defaultdict(list)
+    for (chain, kind), (n, counts, members) in _chain_kind_rates(_prose(mod)).items():
+        for mark in MARKS:
+            if (kind, mark) not in cut:
+                continue
+            rate = 100 * counts[mark] / n
+            line = max(cut[(kind, mark)] * PUNCTUATION_MARGIN, PUNCTUATION_FLOOR)
+            users = [t for t in members if count_marks(t.prose, mark)]
+            if len(users) >= 3 and rate > line:
+                flagged[mark].append((chain, kind, rate, line, users))
+    out = []
+    for mark, rows in flagged.items():
+        # One finding per mark: the habit is the mark, and the chains are where it shows.
+        rows.sort(key=lambda r: -r[2] / r[3])
+        chains = sorted({r[0] for r in rows})
+        users = [t for *_, us in rows for t in us]
+        ratio = sum(r[2] / r[3] for r in rows) / len(rows)
+        pattern = f"{mark} {MARKS[mark]}"
+        out.append(Finding(
+            id=finding_id("punctuation", pattern), detector="punctuation", pattern=pattern,
+            kinds=sorted({r[1] for r in rows}), chains=chains, keys=sorted({t.key for t in users}),
+            mod_rate=round(max(r[2] for r in rows), 2), vanilla_rate=round(min(r[3] for r in rows), 2),
+            ratio=round(ratio, 1), score=round(ratio * len(chains), 1), p=1.0,
+            examples=[_example(t.prose) for t in users[:3]],
+        ))
+    return out
+
+
+DETECTORS = (detect_phrases, detect_openings, detect_closings, detect_shapes, detect_punctuation)
 
 
 def is_allowlisted(f: Finding, allow: dict) -> bool:
