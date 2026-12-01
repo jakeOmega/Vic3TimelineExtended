@@ -118,23 +118,21 @@ te_pa_act = {
 	# Issue #2160 (te_pa_rivals_effects.txt): pressure on a rival's holding, after its ordinary moves, once a year
 	# whatever the kind (each trigger waits on te_pa_rv_again, which the first that runs sets): Undercut the Cartel
 	# (Cheaper Inputs, Dominance, A Protected Market), Press War (A Friendly Law, or a stance of weight 2), Hire Away
-	# Its Researchers (A Technical Lead), Stir Up Its Town (Dominance, A Protected Market; secret).
-	te_pa_note_short = { VERB = undercut }
+	# Its Researchers (A Technical Lead), Stir Up Its Town (Dominance, A Protected Market; secret). None notes a
+	# shortage of Funds (te_pa_note_short): a firm presses a rival with money it has no better use for, and never saves
+	# up for it, so a move it cannot afford leaves the turn's roll-over to points as it was.
 	if = {
 		limit = { te_pa_can_undercut = yes }
 		te_pa_do_undercut = yes
 	}
-	te_pa_note_short = { VERB = press_war }
 	if = {
 		limit = { te_pa_can_press_war = yes }
 		te_pa_do_press_war = yes
 	}
-	te_pa_note_short = { VERB = hire_away }
 	if = {
 		limit = { te_pa_can_hire_away = yes }
 		te_pa_do_hire_away = yes
 	}
-	te_pa_note_short = { VERB = stir_town }
 	if = {
 		limit = { te_pa_can_stir_town = yes }
 		te_pa_do_stir_town = yes

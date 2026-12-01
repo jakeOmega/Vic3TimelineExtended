@@ -87,6 +87,16 @@ te_pa_rv_cut_cartel = { value = te_pa_rv_v_cartel max = te_pa_rv_reach_cartel mi
 te_pa_rv_cut_press = { value = te_pa_rv_v_press max = te_pa_rv_reach_press min = 0 }
 te_pa_rv_cut_town = { value = te_pa_rv_v_town max = te_pa_rv_reach_town min = 0 }
 te_pa_rv_cut_lab = { value = te_pa_rv_v_lab max = te_pa_rv_reach_lab min = 0 }
+# The cut and the ceiling one more press would leave (its step on the pressure now, held to the reach, which the cap
+# bounds): te_pa_rv_pressable pays for a press only where that ceiling stands below the holding's strength.
+te_pa_rv_cut_next_cartel = { value = te_pa_rv_v_cartel add = te_pa_rv_step max = te_pa_rv_reach_cartel min = 0 }
+te_pa_rv_cut_next_press = { value = te_pa_rv_v_press add = te_pa_rv_step max = te_pa_rv_reach_press min = 0 }
+te_pa_rv_cut_next_town = { value = te_pa_rv_v_town add = te_pa_rv_step max = te_pa_rv_reach_town min = 0 }
+te_pa_rv_cut_next_lab = { value = te_pa_rv_v_lab add = te_pa_rv_step max = te_pa_rv_reach_lab min = 0 }
+te_pa_rv_ceil_next_cartel = { value = te_pa_cartel_ceiling_bare subtract = te_pa_rv_cut_next_cartel }
+te_pa_rv_ceil_next_press = { value = te_pa_press_ceiling_bare subtract = te_pa_rv_cut_next_press }
+te_pa_rv_ceil_next_town = { value = te_pa_town_ceiling_bare subtract = te_pa_rv_cut_next_town }
+te_pa_rv_ceil_next_lab = { value = te_pa_lab_ceiling_bare subtract = te_pa_rv_cut_next_lab }
 
 # The price of an attack: a year's accrual, at least the floor (the founding cost's shape).
 te_pa_rv_cost_value = {

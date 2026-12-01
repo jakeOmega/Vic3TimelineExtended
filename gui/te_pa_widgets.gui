@@ -4225,9 +4225,9 @@ types te_pa_widget_types
 		}
 		blockoverride "card_pressure" {
 			te_pa_card_line = {
-				visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_rv_cartel_p'), '(CFixedPoint)0' )]"
+				visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_rv_cartel'), '(CFixedPoint)0' )]"
 				tooltip = "te_pa_rv_card_cartel_tt"
-				text = "[SelectLocalization( ScriptContainer.HasVariable('te_pa_r_rv_cartel_by'), 'te_pa_rv_card_cartel_named', 'te_pa_rv_card_cartel_unknown' )]"
+				text = "[SelectLocalization( And( ScriptContainer.HasVariable('te_pa_r_rv_cartel_by'), ScriptContainer.MakeScope.Var('te_pa_r_rv_cartel_by').GetCompany.IsValid ), 'te_pa_rv_card_cartel_named', 'te_pa_rv_card_cartel_unknown' )]"
 			}
 		}
 		blockoverride "card_effects" {
@@ -4556,9 +4556,9 @@ types te_pa_widget_types
 		}
 		blockoverride "card_pressure" {
 			te_pa_card_line = {
-				visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_rv_press_p'), '(CFixedPoint)0' )]"
+				visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_rv_press'), '(CFixedPoint)0' )]"
 				tooltip = "te_pa_rv_card_press_tt"
-				text = "[SelectLocalization( ScriptContainer.HasVariable('te_pa_r_rv_press_by'), 'te_pa_rv_card_press_named', 'te_pa_rv_card_press_unknown' )]"
+				text = "[SelectLocalization( And( ScriptContainer.HasVariable('te_pa_r_rv_press_by'), ScriptContainer.MakeScope.Var('te_pa_r_rv_press_by').GetCompany.IsValid ), 'te_pa_rv_card_press_named', 'te_pa_rv_card_press_unknown' )]"
 			}
 		}
 		blockoverride "card_effects" {
@@ -4721,9 +4721,9 @@ types te_pa_widget_types
 		}
 		blockoverride "card_pressure" {
 			te_pa_card_line = {
-				visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_rv_town_p'), '(CFixedPoint)0' )]"
+				visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_rv_town'), '(CFixedPoint)0' )]"
 				tooltip = "te_pa_rv_card_town_tt"
-				text = "[SelectLocalization( ScriptContainer.HasVariable('te_pa_r_rv_town_by'), 'te_pa_rv_card_town_named', 'te_pa_rv_card_town_unknown' )]"
+				text = "[SelectLocalization( And( ScriptContainer.HasVariable('te_pa_r_rv_town_by'), ScriptContainer.MakeScope.Var('te_pa_r_rv_town_by').GetCompany.IsValid ), 'te_pa_rv_card_town_named', 'te_pa_rv_card_town_unknown' )]"
 			}
 		}
 		blockoverride "card_effects" {
@@ -4943,9 +4943,9 @@ types te_pa_widget_types
 		}
 		blockoverride "card_pressure" {
 			te_pa_card_line = {
-				visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_rv_lab_p'), '(CFixedPoint)0' )]"
+				visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_rv_lab'), '(CFixedPoint)0' )]"
 				tooltip = "te_pa_rv_card_lab_tt"
-				text = "[SelectLocalization( ScriptContainer.HasVariable('te_pa_r_rv_lab_by'), 'te_pa_rv_card_lab_named', 'te_pa_rv_card_lab_unknown' )]"
+				text = "[SelectLocalization( And( ScriptContainer.HasVariable('te_pa_r_rv_lab_by'), ScriptContainer.MakeScope.Var('te_pa_r_rv_lab_by').GetCompany.IsValid ), 'te_pa_rv_card_lab_named', 'te_pa_rv_card_lab_unknown' )]"
 			}
 		}
 		blockoverride "card_effects" {

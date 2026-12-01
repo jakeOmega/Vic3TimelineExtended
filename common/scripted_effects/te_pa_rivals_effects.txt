@@ -23,10 +23,12 @@
 #   236-239 the pressure on its cartel, press, company town, laboratory has faded
 #   240 leaves its rivals be at its government's request (Favor; te_pa_favor_effects.txt)
 #   241 may press its rivals again: its five years are out
-# 230-234 rewrite the attacker's newest line of the same verb, known flag and target (te_pa_ledger_add_replacing): the
-# size is the pounds spent in all, te_pa_l_rv_p the pressure the holding carries now, te_pa_l_rv_kind the kind of
-# rival (1 a competitor, 2 its supplier's cartel, 3 the other side of the law being enacted, 4 the other side of the
-# petition) and te_pa_l_rv_goal the attacker's goal, its reason. te_pa_l_tgone marks a line whose target is dissolved.
+# 230, 232 and 233 rewrite the attacker's newest line of the same verb, known flag and target
+# (te_pa_ledger_add_replacing); the secret 231 and 234 each write a line of their own (a rewrite would link two secret
+# presses to one unknown author). The size is the pounds spent in all, te_pa_l_rv_p the pressure the holding carries
+# now, te_pa_l_rv_kind the kind of rival (1 a competitor, 2 its supplier's cartel, 3 the other side of the law being
+# enacted, 4 the other side of the petition) and te_pa_l_rv_goal the attacker's goal, its reason. te_pa_l_tgone marks a
+# line whose target is dissolved.
 
 # ---------------------------------------------------------------------------
 # The one writer
@@ -264,7 +266,15 @@ te_pa_rv_attack = {
 			scope:te_pa_rv_target = { save_scope_as = te_pa_l_target }
 		}
 		save_scope_value_as = { name = te_pa_l_size value = var:te_pa_spend_amt }
-		scope:te_pa_home = { te_pa_ledger_add_replacing = { VERB = $VERB$ KNOWN = $KNOWN$ } }
+		# An open press rewrites its newest line of the same verb and target; a secret one always writes its own, as a
+		# rewrite would tell the state that the same unknown firm struck again (and fold two cartels' lines into one).
+		if = {
+			limit = { always = $SECRET$ }
+			scope:te_pa_home = { te_pa_ledger_add = { VERB = $VERB$ KNOWN = $KNOWN$ } }
+		}
+		else = {
+			scope:te_pa_home = { te_pa_ledger_add_replacing = { VERB = $VERB$ KNOWN = $KNOWN$ } }
+		}
 		if = {
 			limit = { exists = scope:te_pa_l_new }
 			scope:te_pa_l_new = {
@@ -480,6 +490,9 @@ te_pa_rv_unname = {
 		limit = { var:te_pa_rv_$H$_by ?= scope:te_pa_rv_gone }
 		remove_variable = te_pa_rv_$H$_by
 		te_pa_drop = { VAR = te_pa_rv_$H$_by_shown }
+		# Its row too, now: the row is written again only at the firm's next quarter, and until then its card would
+		# name a company that no longer exists.
+		var:te_pa_row ?= { te_pa_drop = { VAR = te_pa_r_rv_$H$_by } }
 	}
 }
 te_pa_rv_tally_drop = {
