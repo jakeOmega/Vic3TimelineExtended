@@ -368,8 +368,9 @@ class ThePull(unittest.TestCase):
     def test_the_generated_dispatch(self):
         plan = self.b.plan
         body = block(text(gen.EFFECTS_OUT), "te_pa_gen_cn_pull_add")
-        branches = re.findall(r"(?m)^\t(?:if|else_if) = \{  # (\S+)\n\t\tlimit = \{ var:te_pa_c\$N\$_type \?= (\d+) \}\n"
-                              r"((?:\t\tte_pa_gen_cn_pull_to = \{ G = \w+ \}\n)+)\t\}", body)
+        # the type variable (T) and the pull (V) are the caller's: a concession slot's, or Favor's Invest Here's
+        branches = re.findall(r"(?m)^\t(?:if|else_if) = \{  # (\S+)\n\t\tlimit = \{ var:\$T\$ \?= (\d+) \}\n"
+                              r"((?:\t\tte_pa_gen_cn_pull_to = \{ G = \w+ V = \$V\$ \}\n)+)\t\}", body)
         self.assertEqual(len(branches), sum(1 for s in plan.sectors if self.b.pulls[s.company]))
         self.assertEqual(len(branches), len(plan.sectors) - 4)
         for company, index, calls in branches:
@@ -388,8 +389,11 @@ class ThePull(unittest.TestCase):
         self.assertEqual(read, written, "a group read and never written, or written and never read")
 
     def test_the_pull_is_one_has_variable_and_one_add(self):
+        # Favor's favor_invest_pull self-check reads the pull too (te_pa_gen_fv_inv_pull_read): not a term of any
+        # ai_value, so left out here
         lines = [line for line in (text(gen.INJECTS_OUT) + text(gen.VALUES_OUT)).splitlines()
-                 if "te_pa_pull_" in line and not line.lstrip().startswith("#")]
+                 if "te_pa_pull_" in line and not line.lstrip().startswith("#")
+                 and "te_pa_sc_fv_inv_type" not in line]
         self.assertEqual(len(lines), 44 + 46)
         for line in lines:
             with self.subTest(line=line.strip()):
@@ -427,7 +431,7 @@ class TheStatesSide(unittest.TestCase):
         limit = write[write.index("limit = {"):write.index("te_pa_cn_load")]
         self.assertIn("te_pa_cn_draws = { N = $N$ }", limit)
         mult = write.index("set_variable = { name = te_pa_st_cn_mult$N$ value = te_pa_cn_mult_value }")
-        add = write.index("te_pa_gen_cn_pull_add = { N = $N$ }")
+        add = write.index("te_pa_gen_cn_pull_add = { T = te_pa_c$N$_type V = te_pa_cn_pull_value }")
         self.assertLess(mult, add)
         self.assertLess(add, write.index("te_pa_cn_unload = yes"))
         self.assertIn("limit = { te_pa_cn_pull_value > 0 }", write[mult:add])
@@ -455,7 +459,7 @@ class TheStatesSide(unittest.TestCase):
         to = block(self.generated, "te_pa_gen_cn_pull_to")
         init = to.index("set_variable = { name = te_pa_pull_$G$ value = 0 }")
         self.assertIn("limit = { NOT = { has_variable = te_pa_pull_$G$ } }", to[:init])
-        self.assertLess(init, to.index(f"change_variable = {{ name = te_pa_pull_$G$ add = {gen.SLOT_VALUE} }}"))
+        self.assertLess(init, to.index("change_variable = { name = te_pa_pull_$G$ add = $V$ }"))
 
 
 class TheSwitches(unittest.TestCase):

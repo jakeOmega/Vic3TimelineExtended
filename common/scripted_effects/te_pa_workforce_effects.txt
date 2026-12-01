@@ -10,7 +10,8 @@
 # On the firm (company variables, unset while unused; te_pa_workforce_clear drops them with the firm):
 #   te_pa_town 0-100, te_pa_town_harsh (1 the harsh kind; unset mild), te_pa_town_state (its state, the seat at
 #     founding), te_pa_town_harsh_q (quarters it has stood harsh: Labor Peace's rise), te_pa_town_welfare_n (welfare
-#     turns while it is harsh, toward turning it mild)
+#     turns while it is harsh, toward turning it mild), te_pa_town_emp (the ceiling's employment term, its quarter's
+#     reading of its share of the seat: te_pa_town_employ_value)
 #   te_pa_arb_until (arbitration holds its Labor Peace at 0 until this month), te_pa_arb_due (1: the year's welfare
 #     arbitration ordered is paid at the next quarter), te_pa_sb_secret_until (its secret strikebreaking is open to
 #     exposure until this month), te_pa_sb_town_owed (1: a secret strikebreaking's town, founded or hardened only at
@@ -357,29 +358,36 @@ te_pa_town_from_welfare = {
 # Company scope. Strikebreaking's town, an open one's or a secret one's at its exposure (whichever comes first pays
 # the town a secret one owed: te_pa_sb_town_owed goes): a harsh one founded where it can be (65); one it holds grown,
 # and a mild one turned harsh by this one broken strike (66), except under Factory Councils, where none can stand.
+# Nothing of it while the firm keeps the peace at the government's request (Favor's Keep the Peace,
+# te_pa_fv_peace_free): an exposure in the term of a secret one from before it founds, hardens and grows no town, and
+# leaves a harsh town's count of welfare turns toward mild (te_pa_town_welfare_n) as it was; the town it owed goes
+# with the exposure all the same.
 te_pa_town_from_strikebreak = {
 	te_pa_drop = { VAR = te_pa_sb_town_owed }
 	if = {
-		limit = { te_pa_v_town > 0 }
-		te_pa_drop = { VAR = te_pa_town_welfare_n }
+		limit = { te_pa_fv_peace_free = yes }
 		if = {
+			limit = { te_pa_v_town > 0 }
+			te_pa_drop = { VAR = te_pa_town_welfare_n }
+			if = {
+				limit = {
+					NOT = { var:te_pa_town_harsh ?= 1 }
+					owner = { te_pa_no_harsh_town_law = no }
+				}
+				te_pa_town_make_harsh = yes
+				te_pa_ledger_firm = { VERB = 66 }
+			}
+			set_variable = { name = te_pa_town value = te_pa_town_after_verb }
+			te_pa_town_write_state = yes
+		}
+		else_if = {
 			limit = {
-				NOT = { var:te_pa_town_harsh ?= 1 }
+				te_pa_can_found_town = yes
 				owner = { te_pa_no_harsh_town_law = no }
 			}
 			te_pa_town_make_harsh = yes
-			te_pa_ledger_firm = { VERB = 66 }
+			te_pa_town_found = { VERB = 65 }
 		}
-		set_variable = { name = te_pa_town value = te_pa_town_after_verb }
-		te_pa_town_write_state = yes
-	}
-	else_if = {
-		limit = {
-			te_pa_can_found_town = yes
-			owner = { te_pa_no_harsh_town_law = no }
-		}
-		te_pa_town_make_harsh = yes
-		te_pa_town_found = { VERB = 65 }
 	}
 }
 
@@ -436,6 +444,19 @@ te_pa_town_quarter = {
 			te_pa_town_end = { VERB = 68 }
 		}
 		else = {
+			# The ceiling's employment term (te_pa_town_employ_value), read where the town stands at its seat; a town
+			# left behind by a seat that moved reads none. The seat is saved first and compared as a scope (the
+			# mod's settled `var:X ?= scope:Y`; a var: on the right of ?= is unverified, .claude/rules/script.md).
+			if = {
+				limit = {
+					var:te_pa_seat ?= { save_temporary_scope_as = te_pa_town_seat_t }
+					var:te_pa_town_state ?= scope:te_pa_town_seat_t
+				}
+				set_variable = { name = te_pa_town_emp value = te_pa_town_employ_value }
+			}
+			else = {
+				te_pa_drop = { VAR = te_pa_town_emp }
+			}
 			te_pa_strength_step = { H = town }
 			if = {
 				limit = { var:te_pa_town_harsh ?= 1 }
@@ -496,6 +517,7 @@ te_pa_town_end = {
 # Company scope. The town's record goes.
 te_pa_town_drop = {
 	te_pa_drop = { VAR = te_pa_town }
+	te_pa_drop = { VAR = te_pa_town_emp }
 	te_pa_drop = { VAR = te_pa_town_harsh }
 	te_pa_drop = { VAR = te_pa_town_state }
 	te_pa_drop = { VAR = te_pa_town_harsh_q }
@@ -729,6 +751,9 @@ te_pa_arb_pay = {
 te_pa_wf_ai_quarter = {
 	if = {
 		limit = { is_ai = yes }
+		# Favor's Keep the Peace (te_pa_favor_effects.txt): asked of the largest employer among these firms first,
+		# where it holds the Favor; asking takes the quarter's labor action.
+		te_pa_fv_ai_peace = yes
 		every_company = {
 			limit = { te_pa_wf_ai_target = yes }
 			if = {

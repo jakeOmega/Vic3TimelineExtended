@@ -745,7 +745,8 @@ class SurfaceTest(unittest.TestCase):
 
     def test_the_ledger_codes(self):
         fx = code(read(FX)) + code(read(FV_FX))
-        used = {int(v) for v in re.findall(r"VERB = (2[34]\d)\b", fx)}
+        # the rivals' reserved 230-244 (pa4's Favor requests hold 245-254 in the same Favor file)
+        used = {int(v) for v in re.findall(r"VERB = (2(?:3\d|4[0-4]))\b", fx)}
         self.assertEqual(used, set(range(230, 242)))
         cl = read(CUSTOM_LOC)
         for n in range(230, 242):

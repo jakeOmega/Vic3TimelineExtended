@@ -30,11 +30,15 @@ What it writes:
   scores and only the pull is generated; ``te_pa_gen_ai_base_value``, the engine's base from the defines, for a mod
   definition that had no ``ai_value`` before; ``te_pa_cn_pull_full`` (the pull at strength 100,
   ``private_actors_config.NUMBERS["concession_pull"]``) and ``te_pa_cn_pull_value`` (the loaded slot's pull).
-* ``common/scripted_effects/te_pa_gen_pull_effects.txt``: ``te_pa_gen_cn_pull_add = { N }`` (state scope, slot N
-  loaded: its pull added to each group its firm type draws to, one branch a type) with its helper
-  ``te_pa_gen_cn_pull_to = { G }``, and ``te_pa_gen_cn_pull_clear`` (every pull variable off the state).
-  ``te_pa_cn_mult_write`` adds where it writes the concession modifier's multiplier, under the same
-  ``te_pa_cn_draws``; the state pulse clears first, and the teardowns clear with the multipliers.
+* ``common/scripted_effects/te_pa_gen_pull_effects.txt``: ``te_pa_gen_cn_pull_add = { T V }`` (state scope: the pull
+  V added to each group the firm type numbered by the variable T draws to, one branch a type) with its helper
+  ``te_pa_gen_cn_pull_to = { G V }``, and ``te_pa_gen_cn_pull_clear`` (every pull variable off the state).
+  ``te_pa_cn_mult_write`` adds a loaded slot's (T its ``te_pa_c<N>_type``, V ``te_pa_cn_pull_value``) where it writes
+  the concession modifier's multiplier, under the same ``te_pa_cn_draws``; Favor's Invest Here adds the second source
+  (``te_pa_fv_inv_state_monthly``: T ``te_pa_st_ih_type``, V ``te_pa_fv_inv_pull_value``) in the same pulse, after the
+  slots; the state pulse clears first, and the teardowns clear with the multipliers.
+* ``te_pa_gen_fv_inv_pull_read`` (in the values file): the ``favor_invest_pull`` self-check's reading, the state's
+  ``te_pa_pull_<group>`` of the first group the firm type numbered by the global ``te_pa_sc_fv_inv_type`` pulls.
 
 Which group a building reads: its nearest group with a registered construction efficiency type (``Plan.chains``,
 ``DRAW_TYPE``), the rule ``Plan.draw_groups`` uses, worked out per building. A firm type's concession writes the pull
@@ -472,13 +476,41 @@ def render_values(plan, items: list[Entry], base: str) -> str:
     return "\n".join(lines) + "\n"
 
 
+def render_inv_read(plan, pulls: dict[str, tuple[str, ...]]) -> str:
+    """te_pa_gen_fv_inv_pull_read, Favor's favor_invest_pull self-check: the state's pull on the first group the firm
+    type numbered by the global te_pa_sc_fv_inv_type draws to (a type with none has no branch, and reads 0)."""
+    lines = [
+        "",
+        "# State scope, Favor's favor_invest_pull self-check (te_pa_favor_effects.txt): the state's pull on the first",
+        "# group the firm type numbered by the global te_pa_sc_fv_inv_type draws to (te_pa_gen_cn_pull_add's first",
+        "# branch line for the type), 0 where none is written or the type draws to none.",
+        "te_pa_gen_fv_inv_pull_read = {",
+        "\tvalue = 0",
+    ]
+    first = True
+    for s in plan.sectors:
+        groups = pulls.get(s.company, ())
+        if not groups:
+            continue
+        keyword = "if" if first else "else_if"
+        first = False
+        var = PULL_VAR.format(groups[0])
+        lines.append(f"\t{keyword} = {{ limit = {{ global_var:te_pa_sc_fv_inv_type ?= {plan.type_index(s.company)} "
+                     f"has_variable = {var} }} value = var:{var} }}  # {s.company}")
+    lines.append("}")
+    return "\n".join(lines) + "\n"
+
+
 EFFECTS_PREAMBLE = """\
 #
 # The concession's pull, the state's side (second pass § 6.5, "What the host gets"). State scope, ROOT the state:
-#   te_pa_gen_cn_pull_add = { N }   slot N loaded, drawing (te_pa_cn_mult_write): its pull (te_pa_cn_pull_value) added
-#                                   to te_pa_pull_<group> for each group a firm building reads that sits at or under one
-#                                   of its type's draw groups (Plan.draw_groups), so it pulls exactly the buildings its
-#                                   construction efficiency modifier reaches. A type with none has no branch.
+#   te_pa_gen_cn_pull_add = { T V } the firm type numbered by the variable T (a concession slot's te_pa_c<N>_type, in
+#                                   te_pa_cn_mult_write; Favor's Invest Here, te_pa_st_ih_type, in
+#                                   te_pa_fv_inv_state_monthly): the pull V (te_pa_cn_pull_value for a loaded slot,
+#                                   te_pa_fv_inv_pull_value) added to te_pa_pull_<group> for each group a firm building
+#                                   reads that sits at or under one of its type's draw groups (Plan.draw_groups), so it
+#                                   pulls exactly the buildings its construction efficiency modifier reaches. A type with
+#                                   none has no branch.
 #   te_pa_gen_cn_pull_clear         every te_pa_pull_<group> off the state: the state pulse before it writes, and
 #                                   wherever the concession modifiers come off (no slot left, a slot's type changed,
 #                                   the rule switched off).
@@ -495,8 +527,8 @@ def render_effects(plan, pulls: dict[str, tuple[str, ...]], reading: set[str]) -
         keyword = "if" if first else "else_if"
         first = False
         index = plan.type_index(s.company)
-        add += [f"\t{keyword} = {{  # {s.company}", f"\t\tlimit = {{ var:te_pa_c$N$_type ?= {index} }}",
-                *(f"\t\tte_pa_gen_cn_pull_to = {{ G = {g} }}" for g in groups), "\t}"]
+        add += [f"\t{keyword} = {{  # {s.company}", f"\t\tlimit = {{ var:$T$ ?= {index} }}",
+                *(f"\t\tte_pa_gen_cn_pull_to = {{ G = {g} V = $V$ }}" for g in groups), "\t}"]
     add.append("}")
     to = [
         "te_pa_gen_cn_pull_to = {",
@@ -504,7 +536,7 @@ def render_effects(plan, pulls: dict[str, tuple[str, ...]], reading: set[str]) -
         "\t\tlimit = { NOT = { has_variable = te_pa_pull_$G$ } }",
         "\t\tset_variable = { name = te_pa_pull_$G$ value = 0 }",
         "\t}",
-        f"\tchange_variable = {{ name = te_pa_pull_$G$ add = {SLOT_VALUE} }}",
+        "\tchange_variable = { name = te_pa_pull_$G$ add = $V$ }",
         "}",
     ]
     clear = ["te_pa_gen_cn_pull_clear = {"]
@@ -539,7 +571,7 @@ def plan_outputs(mod_state, root: Path = ROOT) -> dict[Path, str]:
     b = build(mod_state, root)
     return {
         INJECTS_OUT: render_injects(b.plan, b.items, b.vanilla, b.base),
-        VALUES_OUT: render_values(b.plan, b.items, b.base),
+        VALUES_OUT: render_values(b.plan, b.items, b.base) + render_inv_read(b.plan, b.pulls),
         EFFECTS_OUT: render_effects(b.plan, b.pulls, b.reading),
     }
 

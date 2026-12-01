@@ -693,6 +693,35 @@ te_pa_ledger_line = {
 		trigger = { var:te_pa_l_verb ?= 241 }
 		localization_key = te_pa_ledger_verb_241
 	}
+	# pa4's Favor requests: Invest Here (245-248) and Keep the Peace (249-251), te_pa_favor_effects.txt.
+	text = {
+		trigger = { var:te_pa_l_verb ?= 245 }
+		localization_key = te_pa_ledger_verb_245
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 246 }
+		localization_key = te_pa_ledger_verb_246
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 247 }
+		localization_key = te_pa_ledger_verb_247
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 248 }
+		localization_key = te_pa_ledger_verb_248
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 249 }
+		localization_key = te_pa_ledger_verb_249
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 250 }
+		localization_key = te_pa_ledger_verb_250
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 251 }
+		localization_key = te_pa_ledger_verb_251
+	}
 	text = {
 		localization_key = te_pa_ledger_verb_unknown
 	}
@@ -1863,6 +1892,15 @@ te_pa_ledger_why = {
 	text = {
 		trigger = { var:te_pa_l_why ?= 203 }
 		localization_key = te_pa_why_203
+	}
+	# pa4: an AI government's Invest Here (245) and Keep the Peace (246), te_pa_favor_effects.txt.
+	text = {
+		trigger = { var:te_pa_l_why ?= 245 }
+		localization_key = te_pa_why_245
+	}
+	text = {
+		trigger = { var:te_pa_l_why ?= 246 }
+		localization_key = te_pa_why_246
 	}
 	text = {
 		localization_key = te_pa_why_none

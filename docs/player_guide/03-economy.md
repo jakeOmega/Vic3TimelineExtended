@@ -842,7 +842,7 @@ wears down 5 a year. The ceiling starts at 40, 20 higher for a Favored firm and
 | Press | 20 higher under Protected Speech, 10 under Right of Assembly, 20 lower under Censorship; higher the more its law at stake weighs on its sector |
 | Foundation | Higher with an executive of a reforming, humanitarian or religious bent, lower with a market-liberal or authoritarian one; 20 higher in a state where fewer than half can read |
 | Laboratory | 20 higher with a Ministry of Science and under Strict IP Protection, 20 lower under No IP Protection, Creative Commons or Open Source Innovation |
-| Company Town | A harsh one no more than 40 under Worker Protections or Right to Associate |
+| Company Town | Up to 20 higher by the firm's share of its seat's building levels, the full 20 at half or more; a harsh one no more than 40 under Worker Protections or Right to Associate |
 | Concession | 20 higher on your subject, Investment Rights or your power bloc's Foreign Investment, 10 on Corporate Concessions, and 4 higher where you have an interest in its region |
 
 A secret cartel or captured regulator shows on no row or page until it is
@@ -1050,22 +1050,29 @@ price is above 100, the most Favor a firm can hold:
 | Stand Down | On the law being enacted, it stalls no more and puts no money against it | 10, or 20 if it is strongly against the law or the law threatens its cartel |
 | Back This Law | Stands down, speeds the law now (unless a firm sped it this year) and puts a full spend of its campaign money behind it; grayed where none of the three would change anything | 15 for a law it is for, up to 60 for one it is strongly against or that threatens its cartel |
 | Back the Groups in Government | Spends its own campaign money for your side: political strength for the largest group in government, or momentum for the governing party during an election campaign. None of it goes to the treasury. Once a year | 15, twice that while the largest group in government is hostile to business |
+| Keep the Peace | Pays a year's welfare at its works now, then for five years breaks no strike, openly or in secret, and builds no harsh company town nor turns its town harsh; a harsh town it holds stands. Grayed under Corporatized Unions or Factory Councils, where no firm breaks strikes | 15; half again if its executive leans against paternalism, half again where your Labor Associations law lets strikes be broken openly, a quarter less where only in secret or a court bars it |
+| Invest Here | Asked from a state's own card, where List the Firms shows your firms that could build there. For ten years the investors weigh its building types in that state as they would where it holds a concession. One state a firm at a time; ends early, with no refund, if the state leaves your country | 20; half again where the state has none of its buildings or the resources they need, half again under Laissez-Faire, a quarter less under Interventionism or Dirigiste Policy |
 | Leave Them Be | For five years it presses none of its rivals' holdings; pressure it has already laid fades as usual. A way to shield the firms you favor from a rival you can name. Grayed for a firm that could press no one now | 10, twice that while its goal is Dominance |
 
-The money in the last two follows your Electoral Finance law, as a firm's own
-campaign money does: the part that would go in secret (past its yearly room
-under Donation Limits, all of it under Publicly Funded Elections) adds up to
-its base again. A cautious firm gives only the open part, so the button grays
-where nothing can go openly, and Back This Law then does all but the money. If
-secret money you asked for is ever exposed, the scandal is yours too: your
-legitimacy falls by 5 for five years, or 10 if you asked under Publicly Funded
-Elections, one scandal at a time; the hover warns of this beforehand. Under
-Command Economy or Cooperative Ownership your firms keep no money of their own,
-so Ease the Cartel, Back the Groups in Government and Leave Them Be are grayed; Stand Down
-and Back This Law's stand-down and speed still work. An AI government asks at
-most once a quarter: it backs a law with the largest firm against it, eases a
-cartel whose good sells a fifth over its base price, or backs its groups in a
-campaign, and asks for no secret money while its legitimacy is below 50.
+The money in Back This Law and Back the Groups in Government follows your
+Electoral Finance law, as a firm's own campaign money does: the part that would
+go in secret (past its yearly room under Donation Limits, all of it under
+Publicly Funded Elections) adds up to its base again. A cautious firm gives only
+the open part, so the button grays where nothing can go openly, and Back This
+Law then does all but the money. If secret money you asked for is ever exposed,
+the scandal is yours too: your legitimacy falls by 5 for five years, or 10 if
+you asked under Publicly Funded Elections, one scandal at a time; the hover
+warns of this beforehand. Under Command Economy or Cooperative Ownership your
+firms keep no money of their own, so Ease the Cartel, Back the Groups in
+Government, Keep the Peace, Invest Here and Leave Them Be are grayed (and a term
+of Keep the Peace or Invest Here in force ends); Stand Down and Back This Law's
+stand-down and speed still work. An AI government asks at most once a quarter:
+it backs a law with the largest firm against it, eases a cartel whose good sells
+a fifth over its base price, or backs its groups in a campaign, and asks for no
+secret money while its legitimacy is below 50. Rarely, a year after its last
+request, it asks the firm with the most Favor (60 or more) to invest in its
+capital; and before it sends troops to a state in turmoil it asks the largest
+employer there to keep the peace.
 
 ### Politics at home
 
