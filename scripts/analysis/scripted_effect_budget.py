@@ -34,8 +34,8 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 EFFECTS_DIR = "common/scripted_effects"
 
 # What the game showed. The totals are this counter's: vanilla's effects, the mod's and the harness overlay's.
-VANILLA_VERSION = "1.15.2"
-VANILLA_EFFECTS = 1382   # game/common/scripted_effects at VANILLA_VERSION (test_scripted_effect_budget.py re-counts
+VANILLA_VERSION = "1.15.3"
+VANILLA_EFFECTS = 1383   # game/common/scripted_effects at VANILLA_VERSION (test_scripted_effect_budget.py re-counts
                          # it wherever the game is installed)
 MEASURED_LOADS = 8189    # the largest total seen to load
 MEASURED_HANGS = 8190    # the smallest seen to hang

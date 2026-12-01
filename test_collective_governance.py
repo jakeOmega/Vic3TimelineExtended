@@ -335,7 +335,10 @@ class LawTests(unittest.TestCase):
         self.assertEqual(_inner(self.body, "unlocking_technologies").split(), ["political_agitation"])
 
     def test_can_enact(self):
+        """Vanilla 1.15.3's republic gate: a personal-union or crown-land subject keeps a monarchy."""
         self.assertEqual(_norm(_inner(self.body, "can_enact")),
+                         "trigger_if = { limit = { is_subject = yes } NOR = { is_subject_type = subject_type_personal_union "
+                         "is_subject_type = subject_type_crown_land } } "
                          "NOT = { has_government_type = gov_chartered_company }")
 
     def test_base_modifiers(self):

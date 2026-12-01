@@ -1541,7 +1541,8 @@
    "allowed_laws": [
     "=",
     [
-     "law_homesteading"
+     "law_homesteading",
+     "law_peasant_proprietorship"
     ]
    ],
    "modifier": [

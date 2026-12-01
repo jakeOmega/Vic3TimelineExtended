@@ -301,7 +301,7 @@ te_pa_gen_assess = {
 	}
 	else_if = {
 		limit = { is_company_type = company_type:company_allatini_mills }
-		# wheat_farm, rye_farm, allatini_thessaloniki_flour_mill | in sugar | out grain | automatable, agriculture, consumer_good
+		# wheat_farm, food_industry, allatini_thessaloniki_flour_mill | in sugar | out groceries | automatable, manufacturing, agriculture, consumer_good, collectivizable
 		set_variable = { name = te_pa_g_known value = 1 }
 		set_variable = { name = te_pa_g_type value = 6 }
 		set_variable = {
@@ -310,31 +310,48 @@ te_pa_gen_assess = {
 				value = 0
 				owner = {
 					add = "country_has_building_type_levels(bt:building_wheat_farm)"
-					add = "country_has_building_type_levels(bt:building_rye_farm)"
+					add = "country_has_building_type_levels(bt:building_food_industry)"
 					add = "country_has_building_type_levels(bt:building_allatini_thessaloniki_flour_mill)"
 				}
 			}
 		}
 		set_variable = { name = te_pa_g_jobs value = 4000 }
-		set_variable = { name = te_pa_g_main value = 400 }
+		set_variable = { name = te_pa_g_main value = 108 }
 		te_pa_gen_read_good = { SLOT = in1 GOOD = sugar IDX = 56 }
-		te_pa_gen_read_good = { SLOT = out GOOD = grain IDX = 28 }
+		te_pa_gen_read_good = { SLOT = out GOOD = groceries IDX = 30 }
 		set_variable = { name = te_pa_g_f_automatable value = 1 }
+		set_variable = { name = te_pa_g_f_manufacturing value = 1 }
 		set_variable = { name = te_pa_g_f_agriculture value = 1 }
 		set_variable = { name = te_pa_g_f_consumer_good value = 1 }
-		set_variable = { name = te_pa_g_tech_count value = 12 }
+		set_variable = { name = te_pa_g_f_collectivizable value = 1 }
+		set_variable = { name = te_pa_g_tech_count value = 27 }
+		te_pa_gen_tech_check = { TECH = distillation N = 51 R = 111 }
+		te_pa_gen_tech_check = { TECH = baking_powder N = 23 R = 44 }
+		te_pa_gen_tech_check = { TECH = canneries N = 32 R = 61 }
 		te_pa_gen_tech_check = { TECH = fractional_distillation N = 66 R = 139 }
 		te_pa_gen_tech_check = { TECH = intensive_agriculture N = 79 R = 164 }
 		te_pa_gen_tech_check = { TECH = improved_fertilizer N = 77 R = 159 }
 		te_pa_gen_tech_check = { TECH = threshing_machine N = 158 R = 349 }
+		te_pa_gen_tech_check = { TECH = vacuum_canning N = 162 R = 359 }
 		te_pa_gen_tech_check = { TECH = mechanized_farming N = 90 R = 200 }
 		te_pa_gen_tech_check = { TECH = nitrogen_fixation N = 107 R = 240 }
 		te_pa_gen_tech_check = { TECH = compression_ignition N = 40 R = 81 }
+		te_pa_gen_tech_check = { TECH = dough_rollers N = 52 R = 112 }
+		te_pa_gen_tech_check = { TECH = modern_chemical_processes N = 95 R = 213 }
+		te_pa_gen_tech_check = { TECH = modern_management_techniques N = 96 R = 215 }
+		te_pa_gen_tech_check = { TECH = modern_materials N = 98 R = 217 }
+		te_pa_gen_tech_check = { TECH = stainless_steel_mass_production N = 145 R = 325 }
 		te_pa_gen_tech_check = { TECH = green_revolution N = 72 R = 149 }
 		te_pa_gen_tech_check = { TECH = pollution_control N = 118 R = 265 }
 		te_pa_gen_tech_check = { TECH = microprocessor N = 92 R = 204 }
+		te_pa_gen_tech_check = { TECH = biotechnology N = 27 R = 55 }
+		te_pa_gen_tech_check = { TECH = clean_energy_technologies N = 36 R = 74 }
+		te_pa_gen_tech_check = { TECH = supply_chain_management N = 152 R = 337 }
+		te_pa_gen_tech_check = { TECH = carbon_capture_and_storage N = 33 R = 62 }
 		te_pa_gen_tech_check = { TECH = autonomous_vehicles N = 22 R = 42 }
+		te_pa_gen_tech_check = { TECH = modern_material_science N = 97 R = 216 }
 		te_pa_gen_tech_check = { TECH = synthetic_biology N = 154 R = 339 }
+		te_pa_gen_tech_check = { TECH = programmable_matter N = 121 R = 275 }
 	}
 	else_if = {
 		limit = { is_company_type = company_type:company_altos_hornos_de_vizcaya }
@@ -4111,7 +4128,7 @@ te_pa_gen_assess = {
 	}
 	else_if = {
 		limit = { is_company_type = company_type:company_douro_wine_company }
-		# vineyard, food_industry, douro_wine_lodge | in grain, fruit | out wine | automatable, manufacturing, agriculture, consumer_good, collectivizable
+		# vineyard, port, douro_wine_lodge | in fruit, glass | out wine | automatable, agriculture, infrastructure, consumer_good, collectivizable
 		set_variable = { name = te_pa_g_known value = 1 }
 		set_variable = { name = te_pa_g_type value = 95 }
 		set_variable = {
@@ -4120,44 +4137,35 @@ te_pa_gen_assess = {
 				value = 0
 				owner = {
 					add = "country_has_building_type_levels(bt:building_vineyard)"
-					add = "country_has_building_type_levels(bt:building_food_industry)"
+					add = "country_has_building_type_levels(bt:building_port)"
 					add = "country_has_building_type_levels(bt:building_douro_wine_lodge)"
 				}
 			}
 		}
-		set_variable = { name = te_pa_g_jobs value = 4667 }
+		set_variable = { name = te_pa_g_jobs value = 3033 }
 		set_variable = { name = te_pa_g_main value = 394 }
-		te_pa_gen_read_good = { SLOT = in1 GOOD = grain IDX = 28 }
-		te_pa_gen_read_good = { SLOT = in2 GOOD = fruit IDX = 24 }
+		te_pa_gen_read_good = { SLOT = in1 GOOD = fruit IDX = 24 }
+		te_pa_gen_read_good = { SLOT = in2 GOOD = glass IDX = 26 }
 		te_pa_gen_read_good = { SLOT = out GOOD = wine IDX = 66 }
 		set_variable = { name = te_pa_g_f_automatable value = 1 }
-		set_variable = { name = te_pa_g_f_manufacturing value = 1 }
 		set_variable = { name = te_pa_g_f_agriculture value = 1 }
+		set_variable = { name = te_pa_g_f_infrastructure value = 1 }
 		set_variable = { name = te_pa_g_f_consumer_good value = 1 }
 		set_variable = { name = te_pa_g_f_collectivizable value = 1 }
-		set_variable = { name = te_pa_g_tech_count value = 22 }
-		te_pa_gen_tech_check = { TECH = distillation N = 51 R = 111 }
-		te_pa_gen_tech_check = { TECH = baking_powder N = 23 R = 44 }
-		te_pa_gen_tech_check = { TECH = canneries N = 32 R = 61 }
-		te_pa_gen_tech_check = { TECH = fractional_distillation N = 66 R = 139 }
+		set_variable = { name = te_pa_g_tech_count value = 13 }
 		te_pa_gen_tech_check = { TECH = railways N = 128 R = 287 }
+		te_pa_gen_tech_check = { TECH = gantry_cranes N = 68 R = 142 }
 		te_pa_gen_tech_check = { TECH = pumpjacks N = 123 R = 280 }
-		te_pa_gen_tech_check = { TECH = vacuum_canning N = 162 R = 359 }
-		te_pa_gen_tech_check = { TECH = dough_rollers N = 52 R = 112 }
-		te_pa_gen_tech_check = { TECH = modern_chemical_processes N = 95 R = 213 }
-		te_pa_gen_tech_check = { TECH = modern_management_techniques N = 96 R = 215 }
-		te_pa_gen_tech_check = { TECH = modern_materials N = 98 R = 217 }
-		te_pa_gen_tech_check = { TECH = stainless_steel_mass_production N = 145 R = 325 }
+		te_pa_gen_tech_check = { TECH = concrete_dockyards N = 43 R = 85 }
+		te_pa_gen_tech_check = { TECH = advanced_submarine_technology N = 7 R = 15 }
 		te_pa_gen_tech_check = { TECH = green_revolution N = 72 R = 149 }
+		te_pa_gen_tech_check = { TECH = pollution_control N = 118 R = 265 }
+		te_pa_gen_tech_check = { TECH = containerization N = 44 R = 88 }
 		te_pa_gen_tech_check = { TECH = microprocessor N = 92 R = 204 }
 		te_pa_gen_tech_check = { TECH = biotechnology N = 27 R = 55 }
-		te_pa_gen_tech_check = { TECH = clean_energy_technologies N = 36 R = 74 }
-		te_pa_gen_tech_check = { TECH = supply_chain_management N = 152 R = 337 }
-		te_pa_gen_tech_check = { TECH = carbon_capture_and_storage N = 33 R = 62 }
+		te_pa_gen_tech_check = { TECH = globalization N = 71 R = 148 }
 		te_pa_gen_tech_check = { TECH = autonomous_vehicles N = 22 R = 42 }
 		te_pa_gen_tech_check = { TECH = modern_material_science N = 97 R = 216 }
-		te_pa_gen_tech_check = { TECH = synthetic_biology N = 154 R = 339 }
-		te_pa_gen_tech_check = { TECH = programmable_matter N = 121 R = 275 }
 	}
 	else_if = {
 		limit = { is_company_type = company_type:company_dupont }
@@ -7854,7 +7862,7 @@ te_pa_gen_assess = {
 	}
 	else_if = {
 		limit = { is_company_type = company_type:company_krupp }
-		# arms_industry, artillery_foundry, steel_mill, krupp_essen_works | in iron, coal | out small_arms | automatable, manufacturing, collectivizable, rm_industry_banned, rm_extraction_economy
+		# munition_plant, artillery_foundry, steel_mill, krupp_essen_works | in iron, explosives | out ammunition | automatable, manufacturing, collectivizable, rm_industry_banned, rm_extraction_economy
 		set_variable = { name = te_pa_g_known value = 1 }
 		set_variable = { name = te_pa_g_type value = 177 }
 		set_variable = {
@@ -7862,7 +7870,7 @@ te_pa_gen_assess = {
 			value = {
 				value = 0
 				owner = {
-					add = "country_has_building_type_levels(bt:building_arms_industry)"
+					add = "country_has_building_type_levels(bt:building_munition_plant)"
 					add = "country_has_building_type_levels(bt:building_artillery_foundry)"
 					add = "country_has_building_type_levels(bt:building_steel_mill)"
 					add = "country_has_building_type_levels(bt:building_krupp_essen_works)"
@@ -7870,10 +7878,10 @@ te_pa_gen_assess = {
 			}
 		}
 		set_variable = { name = te_pa_g_jobs value = 4250 }
-		set_variable = { name = te_pa_g_main value = 21 }
+		set_variable = { name = te_pa_g_main value = 240 }
 		te_pa_gen_read_good = { SLOT = in1 GOOD = iron IDX = 32 }
-		te_pa_gen_read_good = { SLOT = in2 GOOD = coal IDX = 8 }
-		te_pa_gen_read_good = { SLOT = out GOOD = small_arms IDX = 53 }
+		te_pa_gen_read_good = { SLOT = in2 GOOD = explosives IDX = 19 }
+		te_pa_gen_read_good = { SLOT = out GOOD = ammunition IDX = 3 }
 		set_variable = { name = te_pa_g_f_automatable value = 1 }
 		set_variable = { name = te_pa_g_f_manufacturing value = 1 }
 		set_variable = { name = te_pa_g_f_collectivizable value = 1 }
@@ -7882,21 +7890,20 @@ te_pa_gen_assess = {
 		set_variable = { name = te_pa_g_tech_count value = 29 }
 		te_pa_gen_tech_check = { TECH = artillery N = 17 R = 35 }
 		te_pa_gen_tech_check = { TECH = bessemer_process N = 25 R = 51 }
-		te_pa_gen_tech_check = { TECH = rifling N = 132 R = 296 }
 		te_pa_gen_tech_check = { TECH = shell_gun N = 139 R = 313 }
 		te_pa_gen_tech_check = { TECH = watertube_boiler N = 167 R = 366 }
 		te_pa_gen_tech_check = { TECH = breech_loading_artillery N = 30 R = 59 }
+		te_pa_gen_tech_check = { TECH = dynamite N = 53 R = 115 }
 		te_pa_gen_tech_check = { TECH = open_hearth_process N = 110 R = 246 }
-		te_pa_gen_tech_check = { TECH = repeaters N = 130 R = 294 }
 		te_pa_gen_tech_check = { TECH = rotary_valve_engine N = 135 R = 300 }
 		te_pa_gen_tech_check = { TECH = automatic_machine_guns N = 21 R = 41 }
-		te_pa_gen_tech_check = { TECH = bolt_action_rifles N = 28 R = 56 }
 		te_pa_gen_tech_check = { TECH = conveyors N = 45 R = 90 }
 		te_pa_gen_tech_check = { TECH = electric_arc_process N = 56 R = 119 }
 		te_pa_gen_tech_check = { TECH = aluminum_mass_production N = 10 R = 19 }
 		te_pa_gen_tech_check = { TECH = rocketry N = 134 R = 298 }
 		te_pa_gen_tech_check = { TECH = semiautomatic_rifle N = 138 R = 310 }
 		te_pa_gen_tech_check = { TECH = stainless_steel_mass_production N = 145 R = 325 }
+		te_pa_gen_tech_check = { TECH = integrated_circuits N = 78 R = 163 }
 		te_pa_gen_tech_check = { TECH = pollution_control N = 118 R = 265 }
 		te_pa_gen_tech_check = { TECH = advanced_assembly_lines N = 2 R = 8 }
 		te_pa_gen_tech_check = { TECH = precision_guided_munitions N = 119 R = 272 }
@@ -7905,6 +7912,7 @@ te_pa_gen_assess = {
 		te_pa_gen_tech_check = { TECH = carbon_capture_and_storage N = 33 R = 62 }
 		te_pa_gen_tech_check = { TECH = directed_energy_weapons N = 50 R = 110 }
 		te_pa_gen_tech_check = { TECH = modern_material_science N = 97 R = 216 }
+		te_pa_gen_tech_check = { TECH = swarm_technology N = 153 R = 338 }
 		te_pa_gen_tech_check = { TECH = artificial_intelligence N = 16 R = 34 }
 		te_pa_gen_tech_check = { TECH = orbital_manufacturing N = 111 R = 247 }
 		te_pa_gen_tech_check = { TECH = aneutronic_fusion N = 11 R = 22 }
@@ -15734,7 +15742,7 @@ te_pa_gen_seat_pick = {
 					is_incorporated = yes
 					OR = {
 						has_building = building_wheat_farm
-						has_building = building_rye_farm
+						has_building = building_food_industry
 						has_building = building_allatini_thessaloniki_flour_mill
 					}
 				}
@@ -17436,7 +17444,7 @@ te_pa_gen_seat_pick = {
 					is_incorporated = yes
 					OR = {
 						has_building = building_vineyard
-						has_building = building_food_industry
+						has_building = building_port
 						has_building = building_douro_wine_lodge
 					}
 				}
@@ -18986,7 +18994,7 @@ te_pa_gen_seat_pick = {
 				limit = {
 					is_incorporated = yes
 					OR = {
-						has_building = building_arms_industry
+						has_building = building_munition_plant
 						has_building = building_artillery_foundry
 						has_building = building_steel_mill
 						has_building = building_krupp_essen_works
@@ -37694,7 +37702,7 @@ te_pa_gen_found_pick = {
 					NOT = { has_variable = te_pa_st_found_str }
 					OR = {
 						has_building = building_wheat_farm
-						has_building = building_rye_farm
+						has_building = building_food_industry
 						has_building = building_allatini_thessaloniki_flour_mill
 					}
 				}
@@ -39485,7 +39493,7 @@ te_pa_gen_found_pick = {
 					NOT = { has_variable = te_pa_st_found_str }
 					OR = {
 						has_building = building_vineyard
-						has_building = building_food_industry
+						has_building = building_port
 						has_building = building_douro_wine_lodge
 					}
 				}
@@ -41117,7 +41125,7 @@ te_pa_gen_found_pick = {
 					is_incorporated = yes
 					NOT = { has_variable = te_pa_st_found_str }
 					OR = {
-						has_building = building_arms_industry
+						has_building = building_munition_plant
 						has_building = building_artillery_foundry
 						has_building = building_steel_mill
 						has_building = building_krupp_essen_works
@@ -51757,12 +51765,12 @@ te_pa_gen_expand = {
 		limit = { is_company_type = company_type:company_allatini_mills }
 		var:te_pa_seat ?= {
 			if = {
-				limit = { any_scope_building = { is_building_type = building_wheat_farm can_queue_building_levels = 1 } }
-				start_privately_funded_building_construction = building_wheat_farm
+				limit = { any_scope_building = { is_building_type = building_food_industry can_queue_building_levels = 1 } }
+				start_privately_funded_building_construction = building_food_industry
 			}
 			else_if = {
-				limit = { any_scope_building = { is_building_type = building_rye_farm can_queue_building_levels = 1 } }
-				start_privately_funded_building_construction = building_rye_farm
+				limit = { any_scope_building = { is_building_type = building_wheat_farm can_queue_building_levels = 1 } }
+				start_privately_funded_building_construction = building_wheat_farm
 			}
 			else_if = {
 				limit = { any_scope_building = { is_building_type = building_allatini_thessaloniki_flour_mill can_queue_building_levels = 1 } }
@@ -53318,8 +53326,8 @@ te_pa_gen_expand = {
 				start_privately_funded_building_construction = building_vineyard
 			}
 			else_if = {
-				limit = { any_scope_building = { is_building_type = building_food_industry can_queue_building_levels = 1 } }
-				start_privately_funded_building_construction = building_food_industry
+				limit = { any_scope_building = { is_building_type = building_port can_queue_building_levels = 1 } }
+				start_privately_funded_building_construction = building_port
 			}
 			else_if = {
 				limit = { any_scope_building = { is_building_type = building_douro_wine_lodge can_queue_building_levels = 1 } }
@@ -54680,8 +54688,8 @@ te_pa_gen_expand = {
 		limit = { is_company_type = company_type:company_krupp }
 		var:te_pa_seat ?= {
 			if = {
-				limit = { any_scope_building = { is_building_type = building_arms_industry can_queue_building_levels = 1 } }
-				start_privately_funded_building_construction = building_arms_industry
+				limit = { any_scope_building = { is_building_type = building_munition_plant can_queue_building_levels = 1 } }
+				start_privately_funded_building_construction = building_munition_plant
 			}
 			else_if = {
 				limit = { any_scope_building = { is_building_type = building_artillery_foundry can_queue_building_levels = 1 } }
@@ -57263,7 +57271,7 @@ te_pa_gen_charter_grant = {
 	}
 	else_if = {
 		limit = { is_company_type = company_type:company_allatini_mills }
-		add_company_monopoly = bt:building_wheat_farm
+		add_company_monopoly = bt:building_food_industry
 	}
 	else_if = {
 		limit = { is_company_type = company_type:company_altos_hornos_de_vizcaya }
@@ -57947,7 +57955,7 @@ te_pa_gen_charter_grant = {
 	}
 	else_if = {
 		limit = { is_company_type = company_type:company_krupp }
-		add_company_monopoly = bt:building_arms_industry
+		add_company_monopoly = bt:building_munition_plant
 	}
 	else_if = {
 		limit = { is_company_type = company_type:company_la_rosada }
@@ -58574,8 +58582,8 @@ te_pa_gen_charter_remove = {
 		owner = { remove_monopoly = bt:building_network_infrastructure }
 	}
 	else_if = {
-		limit = { is_company_type = company_type:company_allatini_mills company_has_building_type_monopoly = bt:building_wheat_farm }
-		owner = { remove_monopoly = bt:building_wheat_farm }
+		limit = { is_company_type = company_type:company_allatini_mills company_has_building_type_monopoly = bt:building_food_industry }
+		owner = { remove_monopoly = bt:building_food_industry }
 	}
 	else_if = {
 		limit = { is_company_type = company_type:company_altos_hornos_de_vizcaya company_has_building_type_monopoly = bt:building_steel_mill }
@@ -59258,8 +59266,8 @@ te_pa_gen_charter_remove = {
 		owner = { remove_monopoly = bt:building_textile_mill }
 	}
 	else_if = {
-		limit = { is_company_type = company_type:company_krupp company_has_building_type_monopoly = bt:building_arms_industry }
-		owner = { remove_monopoly = bt:building_arms_industry }
+		limit = { is_company_type = company_type:company_krupp company_has_building_type_monopoly = bt:building_munition_plant }
+		owner = { remove_monopoly = bt:building_munition_plant }
 	}
 	else_if = {
 		limit = { is_company_type = company_type:company_la_rosada company_has_building_type_monopoly = bt:building_arms_industry }
@@ -88376,7 +88384,7 @@ te_pa_gen_cn_search = {
 	}
 	else_if = {
 		limit = { is_company_type = company_type:company_allatini_mills }
-		te_pa_cn_search_sites = { MAIN = building_wheat_farm IN = building_sugar_plantation }
+		te_pa_cn_search_sites = { MAIN = building_food_industry IN = building_sugar_plantation }
 	}
 	else_if = {
 		limit = { is_company_type = company_type:company_altos_hornos_de_vizcaya }
@@ -88732,7 +88740,7 @@ te_pa_gen_cn_search = {
 	}
 	else_if = {
 		limit = { is_company_type = company_type:company_douro_wine_company }
-		te_pa_cn_search_sites = { MAIN = building_vineyard IN = building_rice_farm }
+		te_pa_cn_search_sites = { MAIN = building_vineyard IN = building_banana_plantation }
 	}
 	else_if = {
 		limit = { is_company_type = company_type:company_dupont }
@@ -89060,7 +89068,7 @@ te_pa_gen_cn_search = {
 	}
 	else_if = {
 		limit = { is_company_type = company_type:company_krupp }
-		te_pa_cn_search_sites = { MAIN = building_arms_industry IN = building_iron_mine }
+		te_pa_cn_search_sites = { MAIN = building_munition_plant IN = building_iron_mine }
 	}
 	else_if = {
 		limit = { is_company_type = company_type:company_la_rosada }
@@ -89709,7 +89717,7 @@ te_pa_gen_wage_walk = {
 		limit = { is_company_type = company_type:company_allatini_mills }
 		var:te_pa_seat ?= {
 			if = { limit = { has_building = building_wheat_farm } b:building_wheat_farm = { te_pa_wage_building = { JOBS = 5000 } } }
-			if = { limit = { has_building = building_rye_farm } b:building_rye_farm = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_food_industry } b:building_food_industry = { te_pa_wage_building = { JOBS = 5000 } } }
 			if = { limit = { has_building = building_allatini_thessaloniki_flour_mill } b:building_allatini_thessaloniki_flour_mill = { te_pa_wage_building = { JOBS = 2000 } } }
 		}
 	}
@@ -90430,7 +90438,7 @@ te_pa_gen_wage_walk = {
 		limit = { is_company_type = company_type:company_douro_wine_company }
 		var:te_pa_seat ?= {
 			if = { limit = { has_building = building_vineyard } b:building_vineyard = { te_pa_wage_building = { JOBS = 7000 } } }
-			if = { limit = { has_building = building_food_industry } b:building_food_industry = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_port } b:building_port = { te_pa_wage_building = { JOBS = 100 } } }
 			if = { limit = { has_building = building_douro_wine_lodge } b:building_douro_wine_lodge = { te_pa_wage_building = { JOBS = 2000 } } }
 		}
 	}
@@ -91078,7 +91086,7 @@ te_pa_gen_wage_walk = {
 	else_if = {
 		limit = { is_company_type = company_type:company_krupp }
 		var:te_pa_seat ?= {
-			if = { limit = { has_building = building_arms_industry } b:building_arms_industry = { te_pa_wage_building = { JOBS = 5000 } } }
+			if = { limit = { has_building = building_munition_plant } b:building_munition_plant = { te_pa_wage_building = { JOBS = 5000 } } }
 			if = { limit = { has_building = building_artillery_foundry } b:building_artillery_foundry = { te_pa_wage_building = { JOBS = 5000 } } }
 			if = { limit = { has_building = building_steel_mill } b:building_steel_mill = { te_pa_wage_building = { JOBS = 5000 } } }
 			if = { limit = { has_building = building_krupp_essen_works } b:building_krupp_essen_works = { te_pa_wage_building = { JOBS = 2000 } } }

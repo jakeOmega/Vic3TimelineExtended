@@ -977,6 +977,7 @@
  SUMMIT_BOYCOTT_RELATIONS_TT:0 "#R -5#! relations with all [concept_great_power]s."
  SUMMIT_HOST_RELATIONS_TT:0 "#G +10#! relations with all [concept_great_power]s."
  TAB_6:0 "#header Tab 6#!"
+ TAB_7:0 "#header Tab 7#!"
  TECHNOLOGY_RESEARCHED_biohacking_and_human_augmentation:0 "Has researched $biohacking_and_human_augmentation$"
  TECHNOLOGY_RESEARCHED_civil_rights_movement:0 "Researched Civil Rights Movement"
  TECHNOLOGY_RESEARCHED_environmental_movement:0 "Has researched $environmental_movement$"

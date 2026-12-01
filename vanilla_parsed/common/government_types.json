@@ -3406,6 +3406,15 @@
      "is_domain_alliance_gov": [
       "=",
       "no"
+     ],
+     "NOT": [
+      "=",
+      {
+       "c:ETH": [
+        "?=",
+        "this"
+       ]
+      }
      ]
     }
    ],

@@ -1,7 +1,8 @@
-# Auto-generated from event_targets.log (engine docs 1.15.2). Do not hand-edit. Run POST /reload after the engine regenerates the source.
+# Auto-generated from event_targets.log (engine docs 1.15.3). Do not hand-edit. Run POST /reload after the engine regenerates the source.
 
 country|active_law|law|Scope to the scoped country's active law in the named law group (active_law:lawgroup_trade_policy)
 country|ai_army_comparison|value|Scope to comparative army strength between two countries (example:
+country|ai_become_subject_value|value|Scope to AI desire of target country to become a subject of scope country (example:
 strategic_region|ai_colonization_value|value|Scope to target country AI desire to colonize a strategic region (example:
 country|ai_gdp_comparison|value|Scope to comparative GDP between two countries (example:
 country|ai_ideological_opinion|value|Scope to AI ideological opinion of scope country on target country (example:

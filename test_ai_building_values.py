@@ -330,6 +330,7 @@ class ValueTests(unittest.TestCase):
         self.assertEqual([k for k, _ in injected], [k for k, _ in theirs])
         self.assertEqual(injected[0], theirs[0])   # value = 1000
         self.assertEqual(injected[2], theirs[2])   # the Five-Year Plan branch, unchanged
+        self.assertEqual(injected[3], theirs[3])   # 1.15.3's industry and population term, unchanged
         # The one change: vanilla's NOR on building_power_plant alone becomes the any-maker test; the bonus is vanilla's.
         self.assertEqual(theirs[1][1][0][0], "limit")
         self.assertEqual(theirs[1][1][0][1][0][0], "NOR")

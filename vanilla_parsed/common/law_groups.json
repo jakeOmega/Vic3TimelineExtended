@@ -36,14 +36,8 @@
         "=",
         {
          "is_subject_type": [
-          [
-           "=",
-           "subject_type_colony"
-          ],
-          [
-           "=",
-           "subject_type_personal_union"
-          ]
+          "=",
+          "subject_type_colony"
          ],
          "has_government_type": [
           "=",
