@@ -24,7 +24,7 @@ Outputs (each is registered in OUTPUTS and written byte for byte):
       The collection writer's per-instrument and per-good parts
       (te_tax_gen_sync_<key>, te_tax_gen_sync_goods), the initialiser's
       (te_tax_gen_init_instruments, te_tax_gen_init_goods,
-      te_tax_gen_init_schedule) and the scheduler's (te_tax_gen_sunset_<key>,
+      te_tax_gen_init_schedule) and the scheduler's (te_tax_gen_sunset,
       te_tax_gen_commence/hold_missed/apply/store_<slot>, te_tax_gen_next_month,
       te_tax_gen_history_write) and the migration's (te_tax_gen_migrate_rates,
       one branch per vanilla taxation law and native level from MIGRATION;
@@ -1615,20 +1615,30 @@ def _other(slot):
     return SLOTS[1 - SLOTS.index(slot)]
 
 
-def _sunset(instrument, inst):
-    key = instrument.key
-    en = f"te_tax_en_{key}"
-    dropped = _log("sunset_dropped", f"{key}: no successor recorded")
-    executed = _log("sunset", key)
-    deferred = _log("sunset_deferred", f"{key}: operative only since this month")
+def sunset_call(key):
+    """The scheduler's call of one instrument's sunset: te_tax_gen_sunset with the instrument's key and its
+    1-based number in INSTRUMENTS (its history line's INST)."""
+    inst = next(i for i, instrument in enumerate(INSTRUMENTS, start=1) if instrument.key == key)
+    return f"te_tax_gen_sunset = {{ KEY = {key} INST = {inst} }}"
+
+
+def _sunset():
+    en = "te_tax_en_$KEY$"
+    dropped = _log("sunset_dropped", "$KEY$: no successor recorded")
+    executed = _log("sunset", "$KEY$")
+    deferred = _log("sunset_deferred", "$KEY$: operative only since this month")
     return [
         "",
-        f"# {instrument.label}: executes the enacted value's sunset once its month has come",
-        "# (rule 2). It runs only when the value has been operative since an earlier month,",
-        "# so a package's own sunset can never share its commencement call; otherwise it",
-        "# waits for next month. A late sunset catches up. One without a successor is",
-        "# dropped, not deferred, so it cannot hold te_tax_next_month in the past.",
-        f"te_tax_gen_sunset_{key} = {{",
+        "# One instrument's sunset (KEY, and INST, its number for the history line; called as",
+        "# sunset_call writes it, one call per instrument): executes the enacted value's sunset",
+        "# once its month has come (rule 2). It runs only when the value has been operative",
+        "# since an earlier month, so a package's own sunset can never share its commencement",
+        "# call; otherwise it waits for next month. A late sunset catches up. One without a",
+        "# successor is dropped, not deferred, so it cannot hold te_tax_next_month in the past.",
+        "# One effect, not one per instrument: every scripted effect counts against the",
+        "# engine's load ceiling (scripting_best_practices.md, \"The Game Hangs on Load Once",
+        "# Vanilla and Its Mods Define About 8,190 Scripted Effects\").",
+        "te_tax_gen_sunset = {",
         "\tif = {",
         "\t\tlimit = {",
         f"\t\t\tvar:{en}_exp >= 0",
@@ -1646,7 +1656,7 @@ def _sunset(instrument, inst):
         f"\t\t\tset_variable = {{ name = {en}_exp value = -1 }}",
         f"\t\t\tset_variable = {{ name = {en}_succ value = -1 }}",
         "\t\t\tchange_variable = { name = te_tax_code_version add = 1 }",
-        f"\t\t\t{_history(KIND_SUNSET, inst=inst)}",
+        f"\t\t\t{_history(KIND_SUNSET, inst='$INST$')}",
         f"\t\t\t{executed}",
         "\t\t}",
         "\t\telse = {",
@@ -2013,8 +2023,7 @@ def _history_write():
 
 def _scheduler_effects():
     lines = []
-    for inst, instrument in enumerate(INSTRUMENTS, start=1):
-        lines += _sunset(instrument, inst)
+    lines += _sunset()
     for slot in SLOTS:
         lines += _commence(slot) + _hold_missed(slot) + _apply(slot) + _store(slot)
     return lines + _next_month() + _history_write()
@@ -3620,7 +3629,7 @@ def scripted_effects():
         "# per effect execution; a call in a later execution then changes nothing. The",
         "# removal loop never touches the enacted amendment, and the add checks only that one.",
         "# te_tax_gen_count_goods_drift: the writer's drift count of goods (te_tax_detect_drift).",
-        "# The scheduler's parts follow the syncs: te_tax_gen_sunset_<key>,",
+        "# The scheduler's parts follow the syncs: te_tax_gen_sunset (KEY, INST),",
         "# te_tax_gen_commence_<slot>, te_tax_gen_hold_missed_<slot>, te_tax_gen_apply_<slot>,",
         "# te_tax_gen_store_<slot>, te_tax_gen_next_month and te_tax_gen_history_write, called",
         "# by te_tax_schedule_effects.txt. The migration's parts follow:",

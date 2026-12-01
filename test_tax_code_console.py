@@ -139,7 +139,7 @@ class AiConsoleTest(unittest.TestCase):
         self.assertIn("TE_TAX ai_year", effect)
         body = block(read(SCHEDULE), "te_tax_process_month")
         self.assertLess(body.index("te_tax_ai_dispatch = yes"), body.index("te_tax_ai_log_year = yes"))
-        self.assertLess(body.index("te_tax_ai_log_year = yes"), body.index("te_tax_gen_sunset_wage = yes"))
+        self.assertLess(body.index("te_tax_ai_log_year = yes"), body.index("te_tax_gen_sunset = { KEY = wage INST = 1 }"))
 
 
 SCHEMA_DOC = "docs/systems/tax_code_schema.md"

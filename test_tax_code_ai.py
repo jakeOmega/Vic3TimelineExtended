@@ -518,7 +518,7 @@ class AiDispatchTest(unittest.TestCase):
         customs = body.index("te_tax_customs_revalidate = yes")
         streaks = body.index("te_tax_ai_update_streaks = yes")
         dispatch = body.index("te_tax_ai_dispatch = yes")
-        sunset = body.index("te_tax_gen_sunset_wage = yes")
+        sunset = body.index("te_tax_gen_sunset = { KEY = wage INST = 1 }")
         self.assertLess(claim, record)
         self.assertLess(record, customs)
         self.assertLess(customs, streaks)
