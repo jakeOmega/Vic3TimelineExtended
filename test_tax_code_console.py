@@ -154,7 +154,10 @@ class DebugTagIndexTest(unittest.TestCase):
         written = set()
         for folder in ("common", "events"):
             for path in sorted((ROOT / folder).rglob("*.txt")):
-                written |= set(re.findall(r'debug_log = "TE_TAX ([a-z_]+)', path.read_text(encoding="utf-8-sig")))
+                text = path.read_text(encoding="utf-8-sig")
+                written |= set(re.findall(r'debug_log = "TE_TAX ([a-z_]+)(?![$a-z_])', text))
+                # te_tax_ai_log's line names its verb from WHAT (ai_$WHAT$): each verb a caller passes is a tag
+                written |= {"ai_" + verb for verb in re.findall(r"\bte_tax_ai_log = \{ WHAT = (\w+) \}", text)}
         doc = (ROOT / SCHEMA_DOC).read_text(encoding="utf-8")
         start = doc.index("### Debug-line index")
         section = doc[start:doc.index("\n### ", start + 1)]
