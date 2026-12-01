@@ -172,9 +172,11 @@ class WriterTest(unittest.TestCase):
 class EarnTest(unittest.TestCase):
     """F2: the bases, the petition's double at the keep, the spans, the losses."""
 
-    BASES = {"te_pa_favor_petition_mult": 2, "te_pa_favor_law_point": 5, "te_pa_favor_tariff": 5,
-             "te_pa_favor_basis": 8, "te_pa_favor_charter": 10, "te_pa_favor_rescue": 15, "te_pa_favor_back": 15,
-             "te_pa_favor_suit": 5, "te_pa_favor_again_years": 10, "te_pa_favor_broken": 20,
+    # The earn table as the owner raised it on 2026-12-01 (a law 5 a point, a basis 8, a charter 10, a rescue and Back
+    # abroad 15, a broken pledge 20 until then): one major law a firm asked for pays about one major request.
+    BASES = {"te_pa_favor_petition_mult": 2, "te_pa_favor_law_point": 15, "te_pa_favor_tariff": 5,
+             "te_pa_favor_basis": 12, "te_pa_favor_charter": 15, "te_pa_favor_rescue": 20, "te_pa_favor_back": 20,
+             "te_pa_favor_suit": 5, "te_pa_favor_again_years": 10, "te_pa_favor_broken": 30,
              "te_pa_favor_refused": 10, "te_pa_favor_hostile": 5}
 
     def test_the_numbers(self):
@@ -192,10 +194,13 @@ class EarnTest(unittest.TestCase):
         law = values["te_pa_fv_pts_law"]
         self.assertIn("value = te_pa_gen_stance_petition min = 1 multiply = te_pa_favor_law_point "
                       "multiply = te_pa_favor_petition_mult", law)
-        # unasked, a law pays its stance (1 or 2) times 5: 5 or 10; asked and kept, 10 or 20
+        # unasked, a law pays its stance (1 or 2) times 15: 15 or 30; asked and kept, 30 or 60
         n = numbers()
-        self.assertEqual([s * n["te_pa_favor_law_point"] for s in (1, 2)], [5, 10])
-        self.assertEqual([s * n["te_pa_favor_law_point"] * n["te_pa_favor_petition_mult"] for s in (1, 2)], [10, 20])
+        self.assertEqual([s * n["te_pa_favor_law_point"] for s in (1, 2)], [15, 30])
+        self.assertEqual([s * n["te_pa_favor_law_point"] * n["te_pa_favor_petition_mult"] for s in (1, 2)], [30, 60])
+        # the largest single payment (a strong law asked for and kept) is below Favor's most; a payment onto a high
+        # Favor is held there by the writer
+        self.assertLess(2 * n["te_pa_favor_law_point"] * n["te_pa_favor_petition_mult"], n["te_pa_favor_max"])
 
     def test_the_double_is_recorded_at_the_answer_and_paid_only_at_the_keep(self):
         effects = {name: flat(body) for name, body in blocks(code(read(FX)))}
@@ -238,9 +243,9 @@ class EarnTest(unittest.TestCase):
         self.assertIn("is_target_in_variable_list = { name = te_pa_fv_hosts target = scope:te_pa_fv_ask_host }", basis)
         self.assertIn("add_to_variable_list = { name = te_pa_fv_hosts target = scope:te_pa_fv_ask_host }", basis)
 
-    def test_one_basis_pays_16_never_8_and_then_16(self):
+    def test_one_basis_pays_24_never_12_and_then_24(self):
         # review, finding 2: while the firm's own petition for rights is before its government, the unasked earn waits
-        # (a Grant whose basis already stands keeps at once and pays the double); a host that paid the 8 already pays
+        # (a Grant whose basis already stands keeps at once and pays the double); a host that paid the 12 already pays
         # only the rest at the keep
         basis = flat(block(FX, "te_pa_fv_basis_check"))
         self.assertIn("NOT = { has_variable = te_pa_rp_state } NOT = { te_pa_fv_rights_asked = yes }", basis)
@@ -255,7 +260,7 @@ class EarnTest(unittest.TestCase):
         self.assertTrue(due.endswith("subtract = te_pa_favor_basis }"))
         n = numbers()
         self.assertEqual(n["te_pa_favor_basis"] + (n["te_pa_favor_basis"] * n["te_pa_favor_petition_mult"]
-                                                   - n["te_pa_favor_basis"]), 16)
+                                                   - n["te_pa_favor_basis"]), 24)
 
     def test_a_suits_line_names_one_of_its_own_buyers(self):
         # review, finding 9: a temporary list lives for the whole top-level effect, so two suits in one pulse (a

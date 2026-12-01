@@ -42,17 +42,21 @@ te_pa_fv_by_fade = {
 # ---------------------------------------------------------------------------
 
 te_pa_favor_petition_mult = 2
-# A law it is for comes into force: this much a point of its stance (so 5 or 10).
-te_pa_favor_law_point = 5
+# A law it is for comes into force: this much a point of its stance (so 15 or 30; asked for and kept, 30 or 60). The
+# owner, 2026-12-01: a law is a major change, made for the whole country through a contentious process, so one law a
+# firm asked for pays about one major request (Invest Here 20 to 40, Back This Law 30 to 60). Was 5 until then: in the
+# 1900 run a firm earned about half a point a year against requests priced 10 to 60.
+te_pa_favor_law_point = 15
 # A tariff moves its way (its output's import tariff up, an input's down) and holds to its next turn.
 te_pa_favor_tariff = 5
-# A legal basis appears where it had an ask abroad.
-te_pa_favor_basis = 8
-# A charter, granted unasked (Grant a Charter).
-te_pa_favor_charter = 10
-# A rescue or a relief line (always a petition), and Back abroad (always a petition): the base the petition doubles.
-te_pa_favor_rescue = 15
-te_pa_favor_back = 15
+# A legal basis appears where it had an ask abroad (8 until 2026-12-01).
+te_pa_favor_basis = 12
+# A charter, granted unasked (Grant a Charter; 10 until 2026-12-01).
+te_pa_favor_charter = 15
+# A rescue or a relief line (always a petition), and Back abroad (always a petition): the base the petition doubles
+# (15 until 2026-12-01).
+te_pa_favor_rescue = 20
+te_pa_favor_back = 20
 # A suit brought against the cartel that sells its input, to each buyer seeking Cheaper Inputs.
 te_pa_favor_suit = 5
 # Favored: a point a year while it holds less than the cap.
@@ -91,7 +95,8 @@ te_pa_fv_pts_basis = {
 	multiply = te_pa_favor_petition_mult
 }
 # Company scope (scope:te_pa_rp_host_now). What a kept petition for rights pays: the double, less the unasked earn
-# where this host's basis paid it already (a basis pays once a host: 16 in all, review finding 2).
+# where this host's basis paid it already (a basis pays once a host: twice te_pa_favor_basis in all, 24, review
+# finding 2).
 te_pa_fv_pts_basis_due = {
 	value = te_pa_fv_pts_basis
 	if = {
@@ -135,8 +140,9 @@ te_pa_fv_law_earn = {
 	min = 0
 }
 
-# Losses, signed for te_pa_favor_set.
-te_pa_favor_broken = 20
+# Losses, signed for te_pa_favor_set. A pledge broken costs about what a small law pledge earns kept (30; 20 until
+# 2026-12-01, when the earns rose).
+te_pa_favor_broken = 30
 te_pa_favor_refused = 10
 te_pa_favor_hostile = 5
 te_pa_fv_by_broken = { value = te_pa_favor_broken multiply = -1 }
@@ -642,7 +648,9 @@ te_pa_fv_inv_pull_value = {
 	multiply = te_pa_fv_inv_pull_mult
 }
 # The AI: Invest Here only from a firm holding this much Favor, and only a year after its last request of any firm.
-te_pa_fv_ai_inv_favor = 60
+# 45 (60 until 2026-12-01: in the 1900 run no firm reached it, the highest 41): a strong law asked for and kept (60)
+# clears it with room for a few years' fade.
+te_pa_fv_ai_inv_favor = 45
 te_pa_fv_ai_calm_months = 12
 # Country scope: months since the AI government last asked any firm for anything (999 before its first).
 te_pa_fv_ai_since = {
