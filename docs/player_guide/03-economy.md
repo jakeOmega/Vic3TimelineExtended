@@ -848,10 +848,10 @@ wears down 5 a year. The ceiling starts at 40, 20 higher for a Favored firm and
 A secret cartel or captured regulator shows on no row or page until it is
 exposed, and its firm pays for it in secret.
 
-Firms also press their rivals in your country: a competitor (a firm that works
-a building type the other works or could take up under an industry charter), the
-cartel that sells them an input, or a firm on the other side of the law you are
-enacting or the petition before you. Once a year at most, a firm that isn't
+Firms also press their rivals in your country: a competitor (of two firms, one
+works a building type that the other works too or could take up under an
+industry charter), the cartel that sells them an input, or a firm on the other
+side of the law you are enacting or the petition before you. Once a year at most, a firm that isn't
 cautious or retrenching pays a year of its income (at least £1,000, keeping a
 year's upkeep in hand) to lower one rival holding's ceiling by 10, but only
 where that puts the holding above its ceiling, and only with money it has no
