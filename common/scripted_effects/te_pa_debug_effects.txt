@@ -1795,11 +1795,13 @@ te_pa_debug_camp_chance = {
 # law_camp_mv_modifier. Country scope, te_pa_gen_mvm_quarter, each movement type after its old modifier is removed and
 # before the new one is added (MV the type, N its number). Armed once a game, at a type's first application in a
 # country since its total was made anew (te_pa_mvn_<type>, set by te_pa_mvm_add_one, so no copy of the modifier was on
-# the country before), with a multiplier of 0.1 or more either way (a smaller one could not be told from rounding):
-# the type, the multiplier and the capital state's reading of the type's pop-support modifier before
-# (te_pa_gen_mv_state_support). Read at the country's next monthly pulse (te_pa_debug_camp_mv_read), while the modifier
-# stands at that multiplier until the next quarter. OK: the capital's reading moved by the modifier's value times the
-# multiplier, within te_pa_sc_cmm_tolerance. BROKEN: it did not: a country modifier's state_ line does not reach the
+# the country before), with a multiplier that moves the reading by te_pa_sc_cmm_min_move (0.025) or more either way,
+# te_pa_sc_cmm_min_mult (a smaller move could not be told from the tolerance): the type, the multiplier as applied
+# (for money against, already scaled by te_pa_camp_mv_against_scale) and the capital state's reading of the type's
+# pop-support modifier before (te_pa_gen_mv_state_support). Read at the country's next monthly pulse
+# (te_pa_debug_camp_mv_read), while the modifier stands at that multiplier until the next quarter. OK: the capital's
+# reading moved by the modifier's value (the size for) times the multiplier, within te_pa_sc_cmm_tolerance, either
+# way. BROKEN: it did not: a country modifier's state_ line does not reach the
 # country's states, or reaches them otherwise. Fallback: movement money becomes patronage for the interest group the
 # movement most influences.
 te_pa_debug_camp_mv_arm = {
@@ -1811,8 +1813,8 @@ te_pa_debug_camp_mv_arm = {
 			NOT = { has_global_variable = te_pa_sc_cmm_n }
 			exists = capital
 			OR = {
-				var:te_pa_mvx_$MV$ >= 0.1
-				var:te_pa_mvx_$MV$ <= -0.1
+				var:te_pa_mvx_$MV$ >= te_pa_sc_cmm_min_mult
+				var:te_pa_mvx_$MV$ <= te_pa_sc_cmm_min_mult_neg
 			}
 		}
 		set_global_variable = { name = te_pa_sc_cmm_n value = $N$ }

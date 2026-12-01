@@ -126,10 +126,14 @@ NUMBERS = {
     "concession_pull": 2000,
     # The campaign for a law (the third pass's laws track, docs/superpowers/specs/2026-11-30-pa-third-pass-laws-design.md
     # L1): the firms' money behind a political movement, or against it, moves its pull on pops in every state of the
-    # country by this much at its full total (te_pa_camp_mv_full_units; the generated te_pa_mvmoney_<movement>, one
-    # signed modifier a movement type, applied with the signed total over its full figure, -1 to 1). The design's
-    # first guess: a quarter, as a law of the Labour Associations group moves the labor movement by 5 to 10.
-    "camp_mv_cap": 0.25,
+    # country by at most these at its full total (te_pa_camp_mv_full_units): for it, at most +camp_mv_cap_for; against
+    # it, at most -camp_mv_cap_against. One signed modifier a movement type (the generated te_pa_mvmoney_<movement>,
+    # its value camp_mv_cap_for), applied with the signed total over its full figure: up to 1 for, and a total against
+    # scaled by against / for, so down to -1/3 at these sizes (te_pa_mvm_quarter_one, te_pa_camp_mv_against_scale). The owner,
+    # 2026-12-01: "I think the against direction should be fairly weak. The for direction can be stronger." Vanilla's
+    # own pop-support modifiers run mostly +0.10 to +0.25 and -0.05 to -0.15. Both were 0.25 (camp_mv_cap) until then.
+    "camp_mv_cap_for": 0.15,
+    "camp_mv_cap_against": 0.05,
 }
 
 # The campaign for a law (the third pass's laws track, L1): the movement types whose movement money is left out, for
