@@ -72,19 +72,14 @@ te_pa_cm_allowed = {
 # The verbs (te_pa_act's lists, te_pa_politics_effects.txt)
 # ---------------------------------------------------------------------------
 
-# Stall the law (§ 8.3; Task 4a's, widened): a law being enacted that it is against, or one that would outlaw its
-# cartel (§ 6.4); it has the Connections; a year has passed since its last stall; no firm has set this law back in
-# the last year (one setback a year a law from all firms together); and the enactment can take another setback
-# without failing outright (vanilla's guard, events/ministry_law_events.txt).
+# Stall the law (§ 8.3; Task 4a's, widened): a law being enacted that it is against (its side, issue #2188: against
+# too where the law would outlaw its cartel, § 6.4, te_pa_gen_side_<law>); it has the Connections; a year has passed
+# since its last stall; no firm has set this law back in the last year (one setback a year a law from all firms
+# together); and the enactment can take another setback without failing outright (vanilla's guard,
+# events/ministry_law_events.txt).
 te_pa_can_stall = {
 	owner = { enacting_any_law = yes }
-	OR = {
-		te_pa_gen_stance_enacting < 0
-		AND = {
-			te_pa_v_cartel > 0
-			te_pa_law_threatens_cartel = yes
-		}
-	}
+	te_pa_gen_side_enacting < 0
 	te_pa_v_conn >= te_pa_stall_conn
 	trigger_if = {
 		limit = { has_variable = te_pa_stall_month }
@@ -106,11 +101,12 @@ te_pa_can_stall_cartel = {
 	te_pa_can_stall = yes
 }
 
-# Speed the law (§ 8.3): a law being enacted that it is for; the Connections; a year since its last speed; no firm
+# Speed the law (§ 8.3): a law being enacted that it is for (its side: never one that would outlaw its cartel, issue
+# #2188); the Connections; a year since its last speed; no firm
 # has sped this law in the last year (one progress a year a law from all firms together).
 te_pa_can_speed = {
 	owner = { enacting_any_law = yes }
-	te_pa_gen_stance_enacting > 0
+	te_pa_gen_side_enacting > 0
 	te_pa_v_conn >= te_pa_speed_conn
 	trigger_if = {
 		limit = { has_variable = te_pa_speed_month }
@@ -163,9 +159,10 @@ te_pa_can_back_side_but_money = {
 		has_variable = te_pa_side_law
 		te_pa_side_law_enacting = yes
 	}
+	# Its side (issue #2188): a firm whose cartel the law would outlaw is against it, whatever its stance.
 	OR = {
-		te_pa_gen_stance_enacting > 0
-		te_pa_gen_stance_enacting < 0
+		te_pa_gen_side_enacting > 0
+		te_pa_gen_side_enacting < 0
 	}
 	OR = {
 		var:te_pa_goal ?= 4
@@ -456,8 +453,9 @@ te_pa_pt_ask_output_tariff = {
 # A law it could move to that favors it (te_pa_gen_law_pick's best), not the one being enacted (that one it speeds
 # and backs its side on, § 8.2), and while a law is being enacted, one it favors more than that one: with ties drawn,
 # its best may be another law of the same stance, and a pledge for it would compete with the enactment the firm itself
-# backs (a reviewer's finding, 2026-11-29). Both stances are the same pick's (te_pa_g_law_best, te_pa_g_law_enacting:
-# 0 for a law the table doesn't sign); with nothing being enacted the test is not read.
+# backs (a reviewer's finding, 2026-11-29). Both are the same pick's sides (te_pa_g_law_best,
+# te_pa_g_law_side_enacting: 0 for a law the table doesn't sign; a law that would outlaw its cartel at most -2, issue
+# #2188); with nothing being enacted the test is not read.
 te_pa_pt_ask_law = {
 	te_pa_v_law_best > 0
 	has_variable = te_pa_g_law_best_law
@@ -470,7 +468,7 @@ te_pa_pt_ask_law = {
 	}
 	trigger_if = {
 		limit = { owner = { enacting_any_law = yes } }
-		te_pa_v_law_enacting < te_pa_v_law_best
+		te_pa_v_side_enacting < te_pa_v_law_best
 	}
 }
 

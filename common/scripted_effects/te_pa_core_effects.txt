@@ -1098,7 +1098,8 @@ te_pa_row_sync = {
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_w_survival TO = te_pa_r_w_survival }
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_s_survival TO = te_pa_r_s_survival }
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_n_survival TO = te_pa_r_n_survival }
-		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_g_law_enacting TO = te_pa_r_stance_enacting }
+		# Its side on it (issue #2188: against a law that would outlaw its cartel), as the counts read it.
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_g_law_side_enacting TO = te_pa_r_stance_enacting }
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_g_law_enacting_law TO = te_pa_r_enacting_law }
 		# Holdings' strengths, 0 until the tasks that build them (Tasks 4 to 9) set their variables. The cartel's and
 		# the regulator's as the state knows them (0 while secret).

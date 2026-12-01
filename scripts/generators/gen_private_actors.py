@@ -1219,10 +1219,14 @@ LAW_PICK_PREAMBLE = """\
 # Scope: a company. Its stances on the covered laws (te_pa_gen_stance_<law>), with the index of the law each
 # comes from (the table's order, from 1; 0 none), for the reason line and te_pa_row_reason_law:
 #   te_pa_g_law_worst, _worst_law        the law in force that burdens the sector most (stance <= 0)
-#   te_pa_g_law_best, _best_law          the law it could move to that favors it most (stance >= 0;
-#                                        te_pa_gen_law_open_<law>); among laws tied at that stance, one drawn
-#                                        fairly (te_pa_g_law_best_ties, the count, gone after the pick)
-#   te_pa_g_law_enacting, _enacting_law  the law the home country is enacting, when covered
+#   te_pa_g_law_best, _best_law          the law it could move to that favors it most (its side >= 0, issue
+#                                        #2188: never one that would outlaw its cartel; te_pa_gen_law_open_<law>);
+#                                        among laws tied at that side, one drawn fairly (te_pa_g_law_best_ties, the
+#                                        count, gone after the pick)
+#   te_pa_g_law_enacting, _enacting_law  the law the home country is enacting, when covered: its stance (the goal's
+#                                        pressure)
+#   te_pa_g_law_side_enacting            its side on that law (issue #2188, te_pa_gen_side_<law>), what counts it for
+#                                        or against
 # The stances read the firm's own record too (te_pa_share, te_pa_posture, te_pa_lab, te_pa_campaign_total),
 # so run it after the turn has written those.
 """
@@ -1254,16 +1258,18 @@ te_pa_gen_law_pick_in_force = {
 # track) is kept among those tied with it, never drawn away (te_pa_g_law_best_kept, gone after the pick), so a
 # campaign is not ended and begun again at each turn by the draw. L7: a law it may not campaign or petition for in its
 # country (te_pa_camp_law_allowed, te_pa_g_law_try the law's number, gone after the pick) is left out, so neither its
-# goal's pressure nor its stake rests on it.
+# goal's pressure nor its stake rests on it. Issue #2188: the law is weighed by the firm's side on it (SIDE: its stance,
+# or te_pa_gen_side_<law> where the law could outlaw a cartel), so a firm never picks a law that would outlaw its own
+# cartel to campaign or petition for.
 te_pa_gen_law_pick_open = {
 	set_variable = { name = te_pa_g_law_try value = $N$ }
 	if = {
 		limit = {
-			te_pa_gen_stance_$LAW$ > var:te_pa_g_law_best
+			$SIDE$ > var:te_pa_g_law_best
 			owner = { te_pa_gen_law_open_$LAW$ = yes }
 			te_pa_camp_law_allowed = { VAR = te_pa_g_law_try }
 		}
-		set_variable = { name = te_pa_g_law_best value = te_pa_gen_stance_$LAW$ }
+		set_variable = { name = te_pa_g_law_best value = $SIDE$ }
 		set_variable = { name = te_pa_g_law_best_law value = $N$ }
 		set_variable = { name = te_pa_g_law_best_ties value = 1 }
 		te_pa_drop = { VAR = te_pa_g_law_best_kept }
@@ -1275,7 +1281,7 @@ te_pa_gen_law_pick_open = {
 	else_if = {
 		limit = {
 			var:te_pa_g_law_best > 0
-			te_pa_gen_stance_$LAW$ >= var:te_pa_g_law_best
+			$SIDE$ >= var:te_pa_g_law_best
 			owner = { te_pa_gen_law_open_$LAW$ = yes }
 			te_pa_camp_law_allowed = { VAR = te_pa_g_law_try }
 		}
@@ -1295,12 +1301,14 @@ te_pa_gen_law_pick_open = {
 	}
 }
 
-# Scope: a company. One covered law, when the home country is enacting it.
+# Scope: a company. One covered law, when the home country is enacting it: its stance (the goal's pressure) and its
+# side (SIDE, issue #2188: what its row shows, te_pa_r_stance_enacting).
 te_pa_gen_law_pick_enacting = {
 	if = {
 		limit = { owner = { is_enacting_law = law_type:$LAW$ } }
 		set_variable = { name = te_pa_g_law_enacting value = te_pa_gen_stance_$LAW$ }
 		set_variable = { name = te_pa_g_law_enacting_law value = $N$ }
+		set_variable = { name = te_pa_g_law_side_enacting value = $SIDE$ }
 	}
 }
 """
@@ -1310,21 +1318,72 @@ def _signed(law: Law) -> bool:
     return bool(law.row.terms)
 
 
+def _side(law: Law) -> str:
+    """The value a reader that counts a firm for or against the law reads (issue #2188): its side, where the law
+    could outlaw a cartel (cfg.CARTEL_OUTLAWING), else its stance."""
+    return f"te_pa_gen_side_{law.key}" if law.key in cfg.CARTEL_OUTLAWING else f"te_pa_gen_stance_{law.key}"
+
+
+def render_cartel_outlaw_triggers(plan: Plan) -> str:
+    """te_pa_gen_outlaws_cartel_<law> for each law of cfg.CARTEL_OUTLAWING, and te_pa_gen_enacting_outlaws_cartel."""
+    laws = [law for law in plan.laws if law.key in cfg.CARTEL_OUTLAWING]
+    parts = ["# Issue #2188 (private_actors_config.CARTEL_OUTLAWING). Scope: a company. It holds a cartel the law, enacted,\n"
+             "# would outlaw: one that bans every cartel, or, while the cartel is lawful, one under which it would not be.\n"]
+    for law in laws:
+        kind = cfg.CARTEL_OUTLAWING[law.key]
+        lines = _comment(f"{law.key}: {kind}") + [f"te_pa_gen_outlaws_cartel_{law.key} = {{",
+                                                  "\thas_variable = te_pa_cartel", "\tvar:te_pa_cartel > 0"]
+        lines += [f"\t{test}" for test in cfg.CARTEL_OUTLAWING_TESTS[kind]]
+        parts.append(_block(lines + ["}"]))
+    enacting = ["# Scope: a company. The law its home country is enacting would outlaw the cartel it holds (te_pa_law_threatens_cartel's",
+                "# reading, te_pa_trust_triggers.txt).",
+                "te_pa_gen_enacting_outlaws_cartel = {", "\towner = { enacting_any_law = yes }", "\tOR = {"]
+    for law in laws:
+        enacting += ["\t\tAND = {", f"\t\t\towner = {{ is_enacting_law = law_type:{law.key} }}",
+                     f"\t\t\tte_pa_gen_outlaws_cartel_{law.key} = yes", "\t\t}"]
+    parts.append(_block(enacting + ["\t}", "}"]))
+    return "\n".join(parts)
+
+
+def render_side_values(plan: Plan) -> str:
+    """te_pa_gen_side_<law> for each law of cfg.CARTEL_OUTLAWING, and te_pa_gen_side_enacting (issue #2188)."""
+    signed = [law for law in plan.laws if _signed(law)]
+    parts = ["# Issue #2188. Scope: a company. Its side on a law that could outlaw a cartel: its stance, but at most\n"
+             f"# {cfg.CARTEL_SIDE} where it holds a cartel the law would outlaw (te_pa_gen_outlaws_cartel_<law>), whatever the law\n"
+             "# table gives it. The readers that count a firm for or against a law read it (the generator's _side).\n"]
+    for law in signed:
+        if law.key in cfg.CARTEL_OUTLAWING:
+            parts.append(_block([
+                f"te_pa_gen_side_{law.key} = {{", f"\tvalue = te_pa_gen_stance_{law.key}",
+                f"\tif = {{ limit = {{ te_pa_gen_outlaws_cartel_{law.key} = yes }} max = {cfg.CARTEL_SIDE} }}", "}"]))
+    enacting = ["# Scope: a company. Its side on the law the home country is enacting (te_pa_gen_stance_enacting, its side where",
+                "# its cartel is at stake); 0 when none, or not covered.",
+                "te_pa_gen_side_enacting = {", "\tvalue = 0", "\tif = {",
+                "\t\tlimit = { owner = { enacting_any_law = yes } }"]
+    for position, law in enumerate(signed):
+        keyword = "if" if position == 0 else "else_if"
+        enacting.append(f"\t\t{keyword} = {{ limit = {{ owner = {{ is_enacting_law = law_type:{law.key} }} }}"
+                        f" value = {_side(law)} }}")
+    enacting += ["\t}", "}"]
+    parts.append(_block(enacting))
+    return "\n".join(parts)
+
+
 def render_law_pick(plan: Plan) -> str:
     signed = [law for law in plan.laws if _signed(law)]
     lines = ["te_pa_gen_law_pick = {"]
-    for name in ("worst", "worst_law", "best", "best_law", "best_ties", "enacting", "enacting_law"):
+    for name in ("worst", "worst_law", "best", "best_law", "best_ties", "enacting", "enacting_law", "side_enacting"):
         lines.append(f"\tset_variable = {{ name = te_pa_g_law_{name} value = 0 }}")
     # The trade policy in force is read by its burden (te_pa_trade_burden_value), and its own stance is 0 (no move),
     # so the in-force pick leaves the trade policies out.
     lines += [f"\tte_pa_gen_law_pick_in_force = {{ LAW = {law.key} N = {law.index} }}" for law in signed
               if law.group != cfg.TRADE_POLICY_GROUP]
-    lines += [f"\tte_pa_gen_law_pick_open = {{ LAW = {law.key} N = {law.index} }}" for law in signed]
+    lines += [f"\tte_pa_gen_law_pick_open = {{ LAW = {law.key} N = {law.index} SIDE = {_side(law)} }}" for law in signed]
     lines.append("\tremove_variable = te_pa_g_law_best_ties")
     lines.append("\tte_pa_drop = { VAR = te_pa_g_law_best_kept }")
     lines.append("\tte_pa_drop = { VAR = te_pa_g_law_try }")
     lines += ["\tif = {", "\t\tlimit = { owner = { enacting_any_law = yes } }"]
-    lines += [f"\t\tte_pa_gen_law_pick_enacting = {{ LAW = {law.key} N = {law.index} }}" for law in signed]
+    lines += [f"\t\tte_pa_gen_law_pick_enacting = {{ LAW = {law.key} N = {law.index} SIDE = {_side(law)} }}" for law in signed]
     lines += ["\t}", "}"]
     return _block(lines)
 
@@ -2802,7 +2861,7 @@ def render_tip_values(plan: Plan) -> str:
              "# below 0, read now), the block's gate; any_company stops at the first.",
              "te_pa_gen_tip_shown = {", "\tvalue = 0", "\tif = {", f"\t\t{TIP_GUARD}"]
     shown += _tip_ladder(signed, lambda law: [
-        f"if = {{ limit = {{ any_company = {{ has_variable = te_pa_init te_pa_gen_stance_{law.key} != 0 }} }} value = 1 }}"])
+        f"if = {{ limit = {{ any_company = {{ has_variable = te_pa_init {_side(law)} != 0 }} }} value = 1 }}"])
     shown += ["\t}", "}"]
     parts = [TIP_PREAMBLE + _block(index), _block(shown)]
     for side, test in (("for", "> 0"), ("against", "< 0")):
@@ -2810,7 +2869,7 @@ def render_tip_values(plan: Plan) -> str:
                  f"# {test}, read now), one pass over its companies.",
                  f"te_pa_gen_tip_n_{side} = {{", "\tvalue = 0", "\tif = {", f"\t\t{TIP_GUARD}"]
         count += _tip_ladder(signed, lambda law, test=test: [
-            f"every_company = {{ limit = {{ has_variable = te_pa_init te_pa_gen_stance_{law.key} {test} }} add = 1 }}"])
+            f"every_company = {{ limit = {{ has_variable = te_pa_init {_side(law)} {test} }} add = 1 }}"])
         count += ["\t}", "}"]
         parts.append(_block(count))
     return "\n".join(parts)
@@ -2826,7 +2885,7 @@ def render_tip_effects(plan: Plan) -> str:
                  f"te_pa_gen_tip_names_{side} = {{", "\tif = {", f"\t\t{TIP_GUARD}"]
         lines += _tip_ladder(signed, lambda law, test=test: [
             "ordered_company = {",
-            f"\tlimit = {{ has_variable = te_pa_init te_pa_gen_stance_{law.key} {test} }}",
+            f"\tlimit = {{ has_variable = te_pa_init {_side(law)} {test} }}",
             "\torder_by = te_pa_v_power",
             f"\tmax = {cfg.LAW_TIP_NAMED}",
             "\tcheck_range_bounds = no",
@@ -2914,13 +2973,14 @@ def render_petition_values(plan: Plan) -> str:
     index = ["# Each covered law's number in the law table (te_pa_stake_law, te_pa_pt_law and their kin), for the",
              "# hand-written script that names one law (the buyers' petition for Antitrust Enforcement)."]
     index += [f"te_pa_gen_law_index_{law.key} = {law.index}" for law in plan.laws]
-    stance = ["# Scope: a company. Its stance (-2 to 2) on the law its country's petition is about (the owner's",
+    stance = ["# Scope: a company. Its side (-2 to 2) on the law its country's petition is about (the owner's",
               "# te_pa_pt_law, the law table's number): who stands for and against a petition for a law; 0 with none.",
+              "# Its stance, or its side where the law could outlaw a cartel (te_pa_gen_side_<law>, issue #2188).",
               "te_pa_gen_stance_petition = {", "\tvalue = 0"]
     for n, law in enumerate(plan.laws):
         keyword = "if" if n == 0 else "else_if"
         stance.append(f"\t{keyword} = {{ limit = {{ owner = {{ var:te_pa_pt_law ?= {law.index} }} }}"
-                      f" value = te_pa_gen_stance_{law.key} }}")
+                      f" value = {_side(law) if _signed(law) else f'te_pa_gen_stance_{law.key}'} }}")
     ig = ["# Scope: an interest group. Its stance on the law its country's petition is about (the owner's te_pa_pt_law),",
           "# +2 strongly approves to -2 strongly disapproves (law_stance), for an AI government's answer; 0 with none.",
           "te_pa_gen_ig_petition_stance = {", "\tvalue = 0"]
@@ -3443,6 +3503,7 @@ def render_triggers(plan: Plan) -> str:
                if not policy.candidate]
     parts.append(_block(closed + ["\t}", "}"]))
     parts.append(render_trust_triggers(plan))
+    parts.append(render_cartel_outlaw_triggers(plan))
     parts.append(render_charter_trigger(plan))
     parts.append(render_town_reads(plan)[0])
     parts.append(render_drawless_trigger(plan))
@@ -3570,6 +3631,7 @@ def render_values(plan: Plan) -> str:
                         f" value = te_pa_gen_stance_{law.key} }}")
     enacting += ["\t}", "}"]
     parts.append(_block(enacting))
+    parts.append(render_side_values(plan))
 
     worst = ["# Scope: a company. The most negative of its stances on the covered laws in force; 0 when none burdens it.",
              "te_pa_gen_stance_in_force_worst = {", "\tvalue = 0"]

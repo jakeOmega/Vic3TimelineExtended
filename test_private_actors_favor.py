@@ -446,20 +446,20 @@ class PriceTest(unittest.TestCase):
 
     def test_stand_down_and_back_read_one_opposition_test(self):
         # review, finding 5: against the law, or its cartel threatened by it (te_pa_can_stall's own test)
+        # issue #2188: both read the firm's side, against where the law would outlaw its cartel (te_pa_gen_side_<law>)
         opposes = flat(block(TR, "te_pa_fv_opposes"))
-        self.assertEqual(opposes, "OR = { te_pa_gen_stance_enacting < 0 te_pa_fv_cartel_at_stake = yes }")
+        self.assertEqual(opposes, "te_pa_gen_side_enacting < 0")
         self.assertEqual(flat(block(TR, "te_pa_fv_cartel_at_stake")),
                          "te_pa_v_cartel > 0 te_pa_law_threatens_cartel = yes")
-        self.assertIn("OR = { te_pa_gen_stance_enacting < 0 AND = { te_pa_v_cartel > 0 "
-                      "te_pa_law_threatens_cartel = yes } }", flat(block(POLITICS_TRIGGERS, "te_pa_can_stall")))
+        self.assertIn("te_pa_gen_side_enacting < 0", flat(block(POLITICS_TRIGGERS, "te_pa_can_stall")))
+        self.assertIn("te_pa_gen_side_enacting < 0", flat(block(TR, "te_pa_fv_side_free")))
         self.assertIn("te_pa_fv_opposes = yes", flat(block(TR, "te_pa_fv_down_open")))
         self.assertNotIn("te_pa_gen_stance_enacting", flat(block(TR, "te_pa_fv_down_open")))
         self.assertIn("text = te_pa_fv_against_tt scope:te_pa_row ?= { var:te_pa_r_firm ?= { te_pa_fv_opposes = yes } }",
                       flat(block(TR, "te_pa_fv_can_down_row")))
-        # both prices read the one stance: a cartel defender is priced as the most opposed (-2)
-        self.assertEqual(self.n["te_pa_fv_cartel_stance"], -2)
-        self.assertEqual(self.values["te_pa_fv_stance_read"], "value = te_pa_gen_stance_enacting if = { limit = { "
-                                                              "te_pa_fv_cartel_at_stake = yes } max = te_pa_fv_cartel_stance }")
+        # both prices read the one side: a cartel defender is priced as the most opposed (-2, the config's CARTEL_SIDE)
+        self.assertNotIn("te_pa_fv_cartel_stance", self.n)
+        self.assertEqual(self.values["te_pa_fv_stance_read"], "value = te_pa_gen_side_enacting")
         self.assertIn("limit = { te_pa_fv_stance_read <= 0 } value = te_pa_fv_stance_read", self.values["te_pa_fv_back_against"])
         stance_read = lambda stance, cartel: min(stance, -2) if cartel else stance
         down = lambda s: self.price(self.n["te_pa_fv_down_base"], max(-s - 1, 0))

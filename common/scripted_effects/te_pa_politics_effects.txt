@@ -122,14 +122,15 @@ te_pa_stake_pick = {
 			has_variable = te_pa_g_law_enacting_law
 			var:te_pa_g_law_enacting_law > 0
 			OR = {
-				te_pa_v_law_enacting > 0
-				te_pa_v_law_enacting < 0
+				te_pa_v_side_enacting > 0
+				te_pa_v_side_enacting < 0
 			}
 		}
 		set_variable = { name = te_pa_stake_law value = var:te_pa_g_law_enacting_law }
 		set_variable = { name = te_pa_stake_sign value = 1 }
+		# Its side (issue #2188): against a law that would outlaw its cartel, whatever its stance.
 		if = {
-			limit = { te_pa_v_law_enacting < 0 }
+			limit = { te_pa_v_side_enacting < 0 }
 			set_variable = { name = te_pa_stake_sign value = -1 }
 		}
 	}
@@ -229,16 +230,18 @@ te_pa_do_campaign = {
 }
 
 # Company scope, the turn, after the goal's verb (§ 8.2). Its money on its side of the law being enacted: its stake
-# is that law, with its stance's sign; in full for a firm seeking A Friendly Law or defending its cartel, at half
-# otherwise. What it gives openly adds to its side's and is named (its country's three largest each side are ranked
-# again); what it gives in secret is held apart (te_pa_side_hidden) and counted only in the unnamed secret money
-# (te_pa_pol_secret) until its exposure (te_pa_expose_cm) adds it to the side.
+# is that law, with its side's sign (issue #2188: te_pa_gen_side_enacting, against where the law would outlaw its
+# cartel, so a small firm holding a chartered cartel spends against Antitrust Enforcement); in full for a firm
+# seeking A Friendly Law or defending its cartel, at half otherwise. What it gives openly adds to its side's and is
+# named (its country's three largest each side are ranked again); what it gives in secret is held apart
+# (te_pa_side_hidden) and counted only in the unnamed secret money (te_pa_pol_secret) until its exposure
+# (te_pa_expose_cm) adds it to the side.
 te_pa_do_back_side = {
 	set_variable = { name = te_pa_stake_law value = te_pa_enacting_law_firm }
 	set_variable = { name = te_pa_stake_trade value = 0 }
 	set_variable = { name = te_pa_stake_sign value = 1 }
 	if = {
-		limit = { te_pa_gen_stance_enacting < 0 }
+		limit = { te_pa_gen_side_enacting < 0 }
 		set_variable = { name = te_pa_stake_sign value = -1 }
 	}
 	if = {

@@ -58,10 +58,11 @@ te_pa_side_conn_lose = 5
 te_pa_side_weight_other = 2
 te_pa_side_share_other = 0.5
 
-# Company scope. Its stance on the law being enacted, whichever way it points.
+# Company scope. Its side on the law being enacted (its stance, or at most -2 where the law would outlaw its cartel:
+# issue #2188), whichever way it points.
 te_pa_side_stance_size = {
-	value = te_pa_gen_stance_enacting
-	if = { limit = { te_pa_gen_stance_enacting < 0 } multiply = -1 }
+	value = te_pa_gen_side_enacting
+	if = { limit = { te_pa_gen_side_enacting < 0 } multiply = -1 }
 }
 
 # Country scope. How far the law being enacted is from the one the sides are on (0: the same law).
@@ -102,13 +103,14 @@ te_pa_conn_after_side_lose = {
 # exposed): the ranking names the firms.
 te_pa_side_rank_order = { value = te_pa_v_side_spent }
 
-# Country scope. The country's firms for and against the law being enacted (stance above or below 0, read now).
+# Country scope. The country's firms for and against the law being enacted (side above or below 0, read now: its
+# stance, or against where the law would outlaw its cartel, issue #2188).
 te_pa_side_count_for = {
 	value = 0
 	every_company = {
 		limit = {
 			has_variable = te_pa_init
-			te_pa_gen_stance_enacting > 0
+			te_pa_gen_side_enacting > 0
 		}
 		add = 1
 	}
@@ -118,7 +120,7 @@ te_pa_side_count_against = {
 	every_company = {
 		limit = {
 			has_variable = te_pa_init
-			te_pa_gen_stance_enacting < 0
+			te_pa_gen_side_enacting < 0
 		}
 		add = 1
 	}

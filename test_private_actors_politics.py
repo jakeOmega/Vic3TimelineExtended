@@ -436,8 +436,9 @@ class VerbsTest(unittest.TestCase):
 
     def test_stall_is_widened_and_the_quarter_keeps_the_cartels(self):
         stall = block(POLITICS_TRIGGERS, "te_pa_can_stall")
-        self.assertIn("te_pa_gen_stance_enacting < 0", stall)
-        self.assertIn("te_pa_law_threatens_cartel = yes", stall)
+        # its side (issue #2188): against the law, or against it because the law would outlaw its cartel
+        self.assertIn("te_pa_gen_side_enacting < 0", stall)
+        self.assertNotIn("te_pa_gen_stance_enacting", stall)
         self.assertIn("te_pa_law_setback_open = yes", stall)
         self.assertIn("te_pa_can_stall_cartel = yes", block(TRUST_EFFECTS, "te_pa_trust_quarter"))
         self.assertNotIn("te_pa_can_stall = {", text("common/scripted_triggers/te_pa_trust_triggers.txt"))
@@ -541,7 +542,9 @@ class LawTooltipTest(unittest.TestCase):
                 self.assertEqual([law for law, _ in rungs], signed)
             for law, body in rungs:
                 with self.subTest(reader=name, law=law):
-                    reads = {k.removeprefix("te_pa_gen_stance_") for k, _ in walk(body) if k.startswith("te_pa_gen_stance_")}
+                    # its stance, or its side where the law could outlaw a cartel (issue #2188), of its own law
+                    reads = {re.sub(r"^te_pa_gen_(stance|side)_", "", k) for k, _ in walk(body)
+                             if re.match(r"te_pa_gen_(stance|side)_", k)}
                     self.assertEqual(reads, {law})
         index = {law.key: law.index for law in plan().laws}
         _guard, rungs = self.rungs(self.VALUES, "te_pa_gen_tip_law_index")
@@ -585,10 +588,12 @@ class LawTooltipTest(unittest.TestCase):
             for law in plan().laws:
                 if law.row.terms:
                     with self.subTest(side=side, law=law.key):
+                        read = (f"te_pa_gen_side_{law.key}" if law.key in gen.cfg.CARTEL_OUTLAWING
+                                else f"te_pa_gen_stance_{law.key}")
                         self.assertIn(f"every_company = {{ limit = {{ has_variable = te_pa_init "
-                                      f"te_pa_gen_stance_{law.key} {test} }} add = 1 }}", body)
-            # the Politics section's count, which the law_tooltip self-check compares with
-            self.assertIn(f"te_pa_gen_stance_enacting {test}", block(POLITICS_VALUES, f"te_pa_side_count_{side}"))
+                                      f"{read} {test} }} add = 1 }}", body)
+            # the Politics section's count, which the law_tooltip self-check compares with (the side: issue #2188)
+            self.assertIn(f"te_pa_gen_side_enacting {test}", block(POLITICS_VALUES, f"te_pa_side_count_{side}"))
         shown = block(self.VALUES, "te_pa_gen_tip_shown")
         self.assertIn("any_company = { has_variable = te_pa_init te_pa_gen_stance_law_laissez_faire != 0 }", shown)
 
@@ -644,7 +649,7 @@ class LawTooltipTest(unittest.TestCase):
         self.assertIn("NOT = { has_global_variable = te_pa_sc_lawtip_done }", body)
         self.assertIn("set_global_variable = { name = te_pa_sc_lawtip_done value = 1 }", body)
         # the degenerate case left out: a law no firm stands on
-        self.assertIn("te_pa_gen_stance_enacting != 0", body)
+        self.assertIn("te_pa_gen_side_enacting != 0", body)
         saved = body.index("currently_enacting_law = { save_scope_as = te_pa_tip_law }")
         cleared = body.index("clear_saved_scope = te_pa_tip_law")
         for read in ("te_pa_gen_tip_law_index", "te_pa_gen_tip_n_for", "te_pa_gen_tip_n_against",

@@ -185,10 +185,11 @@ te_pa_fv_firm_quarter = {
 # F2: a law it is for comes into force
 # ---------------------------------------------------------------------------
 
-# Company scope (its owner's sides open, te_pa_side_law). Its stance on the law being enacted, kept to the settlement:
-# a trade policy's reads 0 once it is in force.
+# Company scope (its owner's sides open, te_pa_side_law). Its side on the law being enacted (issue #2188: against a law
+# that would outlaw its cartel, whatever its stance), kept to the settlement: a trade policy's reads 0 once it is in
+# force.
 te_pa_fv_stamp_stance = {
-	set_variable = { name = te_pa_fv_lst value = te_pa_gen_stance_enacting }
+	set_variable = { name = te_pa_fv_lst value = te_pa_gen_side_enacting }
 	set_variable = { name = te_pa_fv_lst_law value = te_pa_side_law_now }
 }
 
@@ -906,15 +907,15 @@ te_pa_fv_back_terms_tt = {
 		custom_tooltip = te_pa_fv_back_t_cartel_tt
 	}
 	else_if = {
-		limit = { te_pa_gen_stance_enacting <= -2 }
+		limit = { te_pa_gen_side_enacting <= -2 }
 		custom_tooltip = te_pa_fv_back_t_against_2_tt
 	}
 	else_if = {
-		limit = { te_pa_gen_stance_enacting < 0 }
+		limit = { te_pa_gen_side_enacting < 0 }
 		custom_tooltip = te_pa_fv_back_t_against_1_tt
 	}
 	else_if = {
-		limit = { te_pa_gen_stance_enacting <= 0 }
+		limit = { te_pa_gen_side_enacting <= 0 }
 		custom_tooltip = te_pa_fv_back_t_neutral_tt
 	}
 	if = {

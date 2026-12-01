@@ -700,6 +700,40 @@ LAW_TABLE = {
 }
 
 # ---------------------------------------------------------------------------
+# Issue #2188: the laws that, enacted, would outlaw a cartel a firm holds (§ 6.4's stall), and for which firm. Where one
+# holds, the firm's side on that law is against it (CARTEL_SIDE), whatever LAW_TABLE gives it: a small firm reads +1
+# on Antitrust Enforcement, but one holding a chartered cartel (never ended by its Market Power, so it can be small)
+# defends the cartel. Its stance stays the table's for its goal's pressure; its side (the generated
+# te_pa_gen_side_<law>) is what every reader that counts it for or against a law reads: the sides on the law being
+# enacted, a stall and a speed, the petition's sides, the law tooltip's Firms block, the law it would campaign or
+# petition for. The kinds (te_pa_gen_outlaws_cartel_<law>, company scope, a cartel held: te_pa_cartel above 0):
+#   any        it bans every cartel (te_pa_cartel_banned);
+#   lawful     it ends one the law in force allows (te_pa_cartel_lawful: a monopoly charter keeps a cartel lawful under
+#              any antitrust law, but Antitrust Enforcement forbids monopolies, country_forbid_monopoly_bool);
+#   utility    the same, only in infrastructure and utilities (te_pa_cartel_utility);
+#   unfavored  the same, only for a firm not Favored (te_pa_posture 1).
+# te_pa_law_threatens_cartel (te_pa_trust_triggers.txt), the law being enacted, reads the same table through
+# te_pa_gen_enacting_outlaws_cartel.
+# ---------------------------------------------------------------------------
+
+CARTEL_OUTLAWING = {
+    "law_command_cooperative_economy": "any",
+    "law_command_economy": "any",
+    "law_cooperative_ownership": "any",
+    "law_trust_busting": "lawful",
+    "law_regulated_utilities": "utility",
+    "law_dirigisme": "unfavored",
+}
+CARTEL_OUTLAWING_TESTS = {
+    "any": (),
+    "lawful": ("te_pa_cartel_lawful = yes",),
+    "utility": ("te_pa_cartel_lawful = yes", "te_pa_cartel_utility = yes"),
+    "unfavored": ("te_pa_cartel_lawful = yes", "NOT = { var:te_pa_posture ?= 1 }"),
+}
+# A firm's side on a law that would outlaw its cartel: the most against.
+CARTEL_SIDE = -2
+
+# ---------------------------------------------------------------------------
 # The trade policies a firm may ask for (the owner, 2026-11-29, on A Friendly Law becoming the most common goal: "I
 # think this is fine as long as the law can be sufficiently dynamic - labor laws sometimes, but also economic laws
 # (e.g. interventionism -> laisse faire), anti-monopoly laws, trade laws (free trade for exporters, protectionism for

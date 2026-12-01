@@ -19,6 +19,9 @@ te_pa_v_out_pricier = { value = 0 if = { limit = { has_variable = te_pa_g_out_pr
 te_pa_v_tech_gap = { value = 0 if = { limit = { has_variable = te_pa_g_tech_gap } value = var:te_pa_g_tech_gap } }
 te_pa_v_law_worst = { value = 0 if = { limit = { has_variable = te_pa_g_law_worst } value = var:te_pa_g_law_worst } }
 te_pa_v_law_enacting = { value = 0 if = { limit = { has_variable = te_pa_g_law_enacting } value = var:te_pa_g_law_enacting } }
+# Its side on the law being enacted (issue #2188: its stance, or at most -2 where the law would outlaw its cartel), the
+# pick's (te_pa_gen_law_pick_enacting); what counts it for or against, where te_pa_v_law_enacting is the goal's pressure.
+te_pa_v_side_enacting = { value = 0 if = { limit = { has_variable = te_pa_g_law_side_enacting } value = var:te_pa_g_law_side_enacting } }
 te_pa_v_law_best = { value = 0 if = { limit = { has_variable = te_pa_g_law_best } value = var:te_pa_g_law_best } }
 te_pa_v_trade = { value = 0 if = { limit = { has_variable = te_pa_trade } value = var:te_pa_trade } }
 # Boldness, the executive's temperament with the country's swing after a Rescue or a Let it fail (Task 8, § 11.2,

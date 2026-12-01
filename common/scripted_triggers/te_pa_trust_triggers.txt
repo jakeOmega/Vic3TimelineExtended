@@ -87,33 +87,13 @@ te_pa_holds_known_cartel = {
 	var:te_pa_cartel_known ?= 1
 }
 
-# A law being enacted would outlaw its cartel (§ 6.4's stall): one that bans any cartel (Command or Cooperative
-# Economy, Command Economy, Cooperative Ownership), or, while the cartel is lawful, one under which it would not be.
+# A law being enacted would outlaw the cartel it holds (§ 6.4's stall): one that bans any cartel (Command or
+# Cooperative Economy, Command Economy, Cooperative Ownership), or, while the cartel is lawful, one under which it would
+# not be. Issue #2188: the table is private_actors_config.CARTEL_OUTLAWING, read here through the generated
+# te_pa_gen_enacting_outlaws_cartel, and the same table sets the firm's side on each such law
+# (te_pa_gen_side_<law>: against, whatever its stance), so the sides it counts on and the stall agree.
 te_pa_law_threatens_cartel = {
-	owner = { enacting_any_law = yes }
-	OR = {
-		owner = {
-			OR = {
-				is_enacting_law = law_type:law_command_cooperative_economy
-				is_enacting_law = law_type:law_command_economy
-				is_enacting_law = law_type:law_cooperative_ownership
-			}
-		}
-		AND = {
-			te_pa_cartel_lawful = yes
-			OR = {
-				owner = { is_enacting_law = law_type:law_trust_busting }
-				AND = {
-					owner = { is_enacting_law = law_type:law_regulated_utilities }
-					te_pa_cartel_utility = yes
-				}
-				AND = {
-					owner = { is_enacting_law = law_type:law_dirigisme }
-					NOT = { var:te_pa_posture ?= 1 }
-				}
-			}
-		}
-	}
+	te_pa_gen_enacting_outlaws_cartel = yes
 }
 
 # A Favored firm's cartel is immune from suit while the antitrust law carries National Champion Exemption (§ 6.7).
