@@ -10,8 +10,9 @@ gap), which runs at the first pulse of either kind, country or state, before any
 What is pinned here:
 
 - the sweep: every variable a te_pa_ file sets from the month index (directly, through a script value that starts from
-  it, through a helper's parameter, or copied from another stamp), and every one it compares with the month index, is
-  either moved by a resume or on NOT_MOVED, a short list with each one's reason; a stamp added later with neither fails;
+  it or sets it in an if branch, through a helper's parameter, or copied from another stamp; in a scripted effect, an
+  event, a scripted GUI or an on_action), and every one it compares with the month index, is either moved by a resume
+  or on NOT_MOVED, a short list with each one's reason; a stamp added later with neither fails;
 - NOT_MOVED holds no stale name, and each name it gives as dropped by the teardown is dropped by it;
 - each section's resume moves exactly its list (in the manner of test_private_actors_petition.PledgeKeptTest), is
   called from te_pa_resume or te_pa_resume_world, and the teardown drops none of what it moves;
@@ -145,8 +146,10 @@ class Sweep:
         self.values = load("common/script_values")
         self.effects = load("common/scripted_effects")
         self.triggers = load("common/scripted_triggers")
-        bodies = {**self.effects, **self.triggers, **load("events"), **load("common/scripted_guis"),
-                  **load("common/on_actions"), **self.values}
+        # where a variable can be set: the scripted effects, and (the second review of #2168) the events, the scripted
+        # GUIs and the on_actions, none of which sets a month stamp today but any of which could
+        self.writers = {**self.effects, **load("events"), **load("common/scripted_guis"), **load("common/on_actions")}
+        bodies = {**self.writers, **self.triggers, **self.values}
         self.stamps = self._stamp_values()
         # every call of a scripted effect or trigger with its single-token arguments
         self.calls = {}
@@ -174,7 +177,12 @@ class Sweep:
         if isinstance(first, (dict, list)) and self._is_stamp(first):
             return True
         adds = [v for k, _o, v in items(body) if k == "add" and isinstance(v, str)]
-        return any(a == MI or a in self.stamps for a in adds) and not self._relative(body)
+        if any(a == MI or a in self.stamps for a in adds) and not self._relative(body):
+            return True
+        # the month index set in a branch (value = 0 if = { limit = { ... } value = te_history_month_index add = N }):
+        # a stamp where the branch is one (the second review of #2168)
+        return any(isinstance(v, (dict, list)) and self._is_stamp(v)
+                   for k, _o, v in items(body) if k in ("if", "else_if", "else"))
 
     def _stamp_values(self) -> set:
         self.stamps = set()
@@ -211,7 +219,7 @@ class Sweep:
     def _written(self) -> set:
         written = set()
         for _round in range(4):
-            for caller, body in self.effects.items():
+            for caller, body in self.writers.items():
                 if isinstance(body, str):
                     continue
                 for key, _op, value in walk(body):
@@ -315,6 +323,23 @@ class ResumeSweepTest(unittest.TestCase):
                      "te_pa_st_post_back", "te_pa_fv_lg_1", "te_pa_suit_immune_until"):
             with self.subTest(name=name):
                 self.assertIn(name, found)
+
+    def test_the_sweep_reads_branches_and_every_writer(self):
+        # the second review of #2168: a month index set in an if branch is a stamp, one read against a stamp in a
+        # branch is not; and the writers walked are the events, the scripted GUIs and the on_actions too
+        p = ParadoxFileParser()
+
+        def body(src):
+            return p.parse_object(p.tokenize(src))[0]
+
+        self.assertTrue(self.sweep._is_stamp(body(
+            "{ value = 0 if = { limit = { always = yes } value = te_history_month_index add = 12 } }")))
+        self.assertFalse(self.sweep._is_stamp(body(
+            "{ value = 0 if = { limit = { always = yes } value = te_history_month_index subtract = var:te_pa_x } }")))
+        self.assertTrue(any(name.startswith("te_pa.") for name in self.sweep.writers))
+        for folder in ("events", "common/scripted_guis"):
+            with self.subTest(folder=folder):
+                self.assertTrue(set(load(folder)) <= set(self.sweep.writers))
 
     def test_every_stamp_is_moved_or_named_as_kept_still(self):
         missing = sorted(name for name in self.sweep.all()

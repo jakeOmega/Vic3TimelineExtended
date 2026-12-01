@@ -436,8 +436,8 @@ te_pa_ld_comply = {
 # add_involvement (probe 1's open half: involvement_taken_back reads whether the tier falls; the fallback is to take
 # nothing back). Issue #2171: not the total it added (te_pa_c<N>_inv), most of which the engine has decayed since, but
 # what could still remain of what reached the home (te_pa_c<N>_inv_left, faded first: te_pa_cn_inv_fade), and never
-# more than the bottom of the home's tier there (te_pa_inv_home_floor), so the home's Involvement cannot pass 0;
-# fix_inv_take reads the first.
+# more than the bottom of the home's tier there less 30 days' decay (te_pa_inv_home_floor: a tier that has just risen
+# is kept 30 days), so the home's Involvement cannot pass 0; fix_inv_take reads the first that shows something.
 te_pa_pr_take_back = {
 	if = {
 		limit = {
@@ -2115,8 +2115,11 @@ te_pa_debug_invb_read = {
 # te_pa_pr_back_add; scope:te_pa_inv_to, scope:te_pa_inv_region, te_pa_inv_ask staged), its tier, what was asked and
 # what the room let through; fix_inv_take at the first Involvement taken back (slot N, scope:te_pa_home,
 # scope:te_pa_inv_region, te_pa_pr_inv_back staged), the home's tier, what the concession had added in all (built: what
-# the take-back took before), what the fade left (left) and what was taken, held to the bottom of the tier. Built above
-# the top of the tier was a take-back below 0. Each logs OK with its readings: there is no BROKEN form.
+# the take-back took before), what the fade left (left) and what was taken, held to the bottom of the tier less 30
+# days' decay. Built above the top of the tier was a take-back below 0. fix_inv_take arms only on a reading that shows
+# something, the fade's tally above 0 or the home at Observant or above (the second review of #2171): with adds of 125
+# a quarter against a fade of about 260, most take-backs read left 0 at tier None, and the first of those would spend
+# the once-a-game latch on nothing. Each logs OK with its readings: there is no BROKEN form.
 te_pa_debug_fix_inv_add = {
 	if = {
 		limit = {
@@ -2136,13 +2139,19 @@ te_pa_debug_fix_inv_add = {
 
 te_pa_debug_fix_inv_take = {
 	if = {
-		limit = { NOT = { has_global_variable = te_pa_sc_fix_inv_take_done } }
+		limit = {
+			NOT = { has_global_variable = te_pa_sc_fix_inv_take_done }
+			OR = {
+				te_pa_pr_inv_left_$N$ > 0
+				te_pa_inv_home_tier >= 1
+			}
+		}
 		set_global_variable = { name = te_pa_sc_fix_inv_take_done value = 1 }
 		set_global_variable = { name = te_pa_sc_fit_tier value = te_pa_inv_home_tier }
 		set_global_variable = { name = te_pa_sc_fit_built value = var:te_pa_c$N$_inv }
 		set_global_variable = { name = te_pa_sc_fit_left value = te_pa_pr_inv_left_$N$ }
 		set_global_variable = { name = te_pa_sc_fit_taken value = var:te_pa_pr_inv_back }
-		debug_log = "TE_SELF_CHECK OK fix_inv_take tier=[GetGlobalVariable('te_pa_sc_fit_tier').GetValue|0] built=[GetGlobalVariable('te_pa_sc_fit_built').GetValue|0] left=[GetGlobalVariable('te_pa_sc_fit_left').GetValue|0] taken=[GetGlobalVariable('te_pa_sc_fit_taken').GetValue|0] (the first Involvement taken back: built is what the take-back took before issue #2171, left what the fade at 20 a week leaves of it, taken that held to the bottom of the home's tier; built above the tier's top, 100 None, 1,000 Observant, 2,500 Engaged, 5,000 Influential, 9,000 Pervasive, was a take-back below 0) date=[TimeKeeper.GetCurrentDate.GetString]"
+		debug_log = "TE_SELF_CHECK OK fix_inv_take tier=[GetGlobalVariable('te_pa_sc_fit_tier').GetValue|0] built=[GetGlobalVariable('te_pa_sc_fit_built').GetValue|0] left=[GetGlobalVariable('te_pa_sc_fit_left').GetValue|0] taken=[GetGlobalVariable('te_pa_sc_fit_taken').GetValue|0] (the first Involvement taken back: built is what the take-back took before issue #2171, left what the fade at 20 a week leaves of it, taken that held to the bottom of the home's tier less 30 days' decay, 100; built above the tier's top, 100 None, 1,000 Observant, 2,500 Engaged, 5,000 Influential, 9,000 Pervasive, was a take-back below 0) date=[TimeKeeper.GetCurrentDate.GetString]"
 		remove_global_variable = te_pa_sc_fit_tier
 		remove_global_variable = te_pa_sc_fit_built
 		remove_global_variable = te_pa_sc_fit_left

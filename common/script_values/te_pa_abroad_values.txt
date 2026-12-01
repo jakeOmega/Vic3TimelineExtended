@@ -308,8 +308,11 @@ te_pa_inv_tier_floor = {
 }
 # Country scope (scope:te_pa_inv_region): the room below the bound that an add there may take whatever the score
 # within the tier, 0 at Hegemonic and 1,000 at Pervasive; an add held to it cannot pass 10,000. Several adds to one
-# home in one region within a quarter's walk share it unguarded: the tier is read again for each, and it is unknown
-# whether it moves within a walk (eight concessions at full strength would pass Pervasive's room together).
+# home in one region share it unguarded where the tier is not read again between them (whether the engine moves the
+# tier at once on an add, or at its weekly step, is unknown): at Pervasive the score is below 9,000, so they pass
+# 10,000 only past 1,000 together, nine concessions at full strength (125 each) in one quarter's walk, or Back's step
+# (at most 1,000) and any quarter's add in the same week. No one-line hold closes that soundly, since a home may hold
+# any number of concessions in a region.
 te_pa_inv_room = {
 	value = te_pa_inv_max
 	subtract = te_pa_inv_tier_top
@@ -330,11 +333,20 @@ te_pa_inv_home_tier = {
 	value = 0
 	scope:te_pa_home ?= { add = te_pa_inv_tier }
 }
-# State scope, slot N's take-back (scope:te_pa_home, scope:te_pa_inv_region): the bottom of the home's tier there, the
-# least Involvement it holds, so a take-back held to it cannot pass 0 whatever the fade has missed.
+# The most the engine's decay can take from an interest while a tier that has just risen is kept: vanilla's
+# INTEREST_TIER_REDUCTION_GRACE_PERIOD_DAYS (30) holds five of its weekly steps of 20 where the tier rose between two.
+te_pa_inv_grace_drop = 100
+# State scope, slot N's take-back (scope:te_pa_home, scope:te_pa_inv_region): the least Involvement the home holds
+# there, so a take-back held to it cannot pass 0 whatever the fade has missed. That is the bottom of its tier less the
+# decay of the 30 days the engine keeps a tier that has just risen before it may fall (te_pa_inv_grace_drop), never
+# below 0: over them the score can sit that far below the tier's bottom (the second review of #2171: Observant's 100
+# against a score of about 65, three weeks after a concession's add lifted a home with no other presence there). So
+# nothing is taken back at Observant or None. test_pa_involvement_bounds.py works it.
 te_pa_inv_home_floor = {
 	value = 0
 	scope:te_pa_home ?= { add = te_pa_inv_tier_floor }
+	subtract = te_pa_inv_grace_drop
+	min = 0
 }
 
 # State scope, the slot loaded (its basis read this quarter: te_pa_cn_basis_read). The ceiling's legal-basis term
