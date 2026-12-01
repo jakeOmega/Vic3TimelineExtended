@@ -83,7 +83,7 @@ It reads every top-level entry of every script folder at both commits (each `com
 - **Vanilla events the mod redefines** (changed, added or removed).
 - **Files the scanner could not read cleanly**, vanilla's and the mod's. With a brace missing, the entries after it fold into the open one and are not compared, so check those files by hand.
 
-**An `INJECT:` that sets a script-value field replaces vanilla's field**, so the "read the change" under a changed `INJECT:` target is a check, not a formality: on 1.15.3 the mod's `INJECT:building_power_plant` restated `ai_value` (#1822) and vanilla's new industry term never reached the game. Compare, for each changed target, the top-level fields vanilla changed with those the mod's block sets; a `modifier` block sums and a company's building lists append, but a script-value field such as `ai_value` replaces vanilla's, and a trigger field both set needs the same look. The 1.15.3 record says how it was found.
+**An `INJECT:` that sets a script-value field replaces vanilla's field**, so the "read the change" under a changed `INJECT:` target is a check, not a formality: on 1.15.3 the mod's `INJECT:building_power_plant` restated `ai_value` (#1822) and vanilla's new industry term never reached the game. Compare, for each changed target, the top-level fields vanilla changed with those the mod's block sets; a `modifier` block sums and a company's building lists append, but a script-value field such as `ai_value` replaces vanilla's, and a trigger field both set needs the same look. The 1.15.3 record says how it was found; #2221 would have `vanilla_patch_diff.py targets` list these.
 
 What it does not see:
 

@@ -51,7 +51,7 @@ from effects, triggers, event targets, modifiers or on-actions.
   neither. The character modifier types gained `tags = { army }` or `{ navy }`; the mod defines none.
 - **Not ported: vanilla now gates the high tier of each hull's armor, guns, propulsion and range modules** behind
   a later technology (76 modules). The mod's 76 `_high` modules have no gate and come with the hull. Choosing a
-  technology for each is design work, not a breakage: an issue holds it.
+  technology for each is design work, not a breakage: #2222.
 
 ## GUI
 
