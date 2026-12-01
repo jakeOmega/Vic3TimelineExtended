@@ -1823,6 +1823,71 @@ tab or view means the keys did not take.
     module alerts read "Keine Koloniemodule in der Warteschlange" and "Koloniemodul-Bestand voll" (their
     translations kept, the link taken out), and their action texts show in English until the next translation pass.
 
+### Rivals: pressure on a rival's holding (issue #2160, items 350 to 364)
+
+Built on the offline gate alone (no self-check: nothing here rests on an unverified engine fact). Console to set a
+case up: a firm's goal, Boldness and Funds are company variables (`te_pa_goal`, `te_pa_funds`); the turn is
+`te_pa_turn` from the firm's yearly pulse.
+
+350. **An attack and its line.** In a country with two firms of one sector, one seeking Dominance with a harsh
+    company town or a cartel and Funds over a year's accrual plus a year's upkeep: at its turn the other presses it
+    (Undercut the Cartel against a known cartel). The ledger has "undercuts the cartel of <firm> in <good> for £N:
+    pressure 10 on its Ceiling (a competitor; its goal is …)", the Funds' Rivals spending shows £N, and the attacker
+    makes no second attack for a year whatever the kind. A firm that can't afford a press goes on rolling its Funds
+    into points at its turn: it never saves up for an attack.
+351. **The card.** The pressed holding's card shows "Under pressure from <firm>: Ceiling −10" under its strength
+    row; the hover gives the pressure, the fade of 5 and the cap of 30 and the pressure taken over its last year; the
+    ceiling's own hover ends "Less its rivals' pressure: −10". The ceiling mark moves down at the holding's next
+    quarter, not at once.
+352. **Wearing down, never ended.** A holding above its lowered ceiling loses 5 a year (a quarter of it each quarter)
+    and stops at the ceiling; its trend reads "-5/yr". Pressure never takes a ceiling below 10: a Restrained firm's
+    press under Censorship (bare ceiling 0 to 20) shows little or no cut, and no rival pays to press it further. Nor
+    does any rival pay to press a holding that would still sit under its lowered ceiling (a new press at strength 5
+    under a ceiling of 40): every line 230 to 234 is followed by the holding's strength above its ceiling.
+353. **The fade.** Left alone, 30 of pressure is gone in six of the target's turns (25, 20, 15, 10, 5, 0), with a
+    line "is free of its rivals' pressure on its <holding>" at the last; the card line goes with it.
+354. **Press War.** While a law is enacted that two firms with presses take opposite strong stances on (the Politics
+    section's sides), one presses the other's press: "wages a press war on the paper of <firm>". A firm whose press was
+    discredited (an exposure) in the last twelve months wages none.
+355. **Hire Away Its Researchers.** A firm seeking A Technical Lead with its own laboratory presses a competitor's
+    laboratory; without a laboratory of its own it doesn't.
+356. **A secret cartel undercut.** Against a cartel you don't know of, the line reads "Author unknown undercuts a
+    cartel in <good> whose firm is not known", with no sum; the attacker's Rivals spending doesn't rise (it is
+    secret), and no card or Watch line shows the cartel's pressure. Once that cartel is exposed, its card shows "Under
+    pressure, author unknown".
+357. **Stir Up Its Town.** A bold firm (Boldness 0.25 or more) seeking Dominance presses a competitor's harsh town in
+    secret: "Author unknown stirs up the workers of <firm>'s company town", the card "Under pressure, author unknown".
+    A mild town is never stirred. A second stirring, a year on, writes a second line rather than rewriting the first.
+    Accepted: the author can often be guessed from the competitors' goals (Dominance or A Protected Market) on their
+    rows; the design takes that as it is.
+358. **Its exposure.** With a free press and strong courts, a secret stirring is in time exposed: the 234 lines get
+    the stirrer's name, a line "is exposed stirring up the workers of <firm>'s company town", the stirrer loses 15
+    Standing (7.5 with a press) and 10 Connections, its press is discredited, and the target gains 10 Connections; the
+    card now names the stirrer.
+359. **Leave Them Be.** On a firm's Favors card, the fifth button: 10 Favor (20 while its goal is Dominance, more
+    with Grievance). After it, the card reads "Leaves its rivals be: N months left", the ledger "leaves its rivals be for
+    five years at its government's request", and the firm presses no one for five years; at their end, "may press its
+    rivals again". Grayed while in force, without the Favor, and under Command Economy or Cooperative Ownership with
+    the law named; and grayed, with the reason, on a firm that could press no one now (a cautious executive, or a goal
+    such as Labor Peace with no press and strong stance behind it). A card whose pressure has no known author
+    doesn't suggest it. An AI government never asks it.
+360. **The Watch line.** A pressed holding (one you know of) whose strength stands within 5 of its ceiling gets a
+    Watch item: "Its <holding> is under a rival's pressure, N below its Ceiling".
+361. **Dissolution.** Dissolve a firm that has pressed a rival (console `disband_company` or its last building gone):
+    the rival's card says "Under pressure, author unknown" at once (not after its next quarter) and the pressure fades
+    as before; the lines that named a dissolved target read "a dissolved firm".
+362. **The rule off and on.** Switch the rule off for two years and back on: no pressure faded or grew meanwhile,
+    the attacker's year between attacks and a discredited press's wait resume where they stood, and Leave Them Be's
+    five years run on from where they paused.
+363. **The AI.** In an observer run with the rule on, a large economy's ledger has a few attacks a decade, not one a
+    firm a year: count 230-234 lines in the probe's routine tier (`ai_probe_report.py`). Note if two firms press each
+    other year on year and either goes short of upkeep (it should not: each keeps a year's upkeep in hand). Look at the
+    holdings' strength too, not only the count of attacks: a press costs a year's accrual, so a firm that buys points
+    can rarely afford one, and pressure may seldom climb past 10; compare the large economies' mean holding strength
+    with a run on the base branch.
+364. **The logs.** No `error.log` or `debug.log` line names `te_pa_rv_`, `te_pa_ledger_rv_` or
+    `te_pa_fv_leave` (a missing scope in a card line or a ledger reason would log there).
+
 ### Three fixes: the rule back on, Involvement's bounds, a cartel's side (issues #2168, #2171, #2188; 2026-11-30)
 
 380. **Every wait resumes** (#2168; private_actors.md § The Rule). With a firm that stalled a law this year, a firm

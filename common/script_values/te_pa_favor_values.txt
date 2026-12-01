@@ -221,6 +221,8 @@ te_pa_fv_ease_until_value = {
 	multiply = 12
 	add = te_history_month_index
 }
+# The term's end month, 0 while none (te_pa_fv_eased's guarded reader).
+te_pa_fv_v_ease_until = { value = 0 if = { limit = { has_variable = te_pa_fv_ease_until } value = var:te_pa_fv_ease_until } }
 te_pa_fv_ease_left = {
 	value = 0
 	if = {
@@ -761,3 +763,52 @@ te_pa_fv_sc_inv_tolerance = 1
 # types or its resource in the state and can_construct_building reads true for none (one or two could all be at a
 # resource's cap).
 te_pa_fv_sc_could_min = 3
+
+# ---------------------------------------------------------------------------
+# Issue #2160, Leave Them Be (te_pa_rivals_effects.txt; docs/systems/mod_systems/private_actors.md § Rivals): for five
+# years the firm presses no rival. Base 10, twice that while its goal is Dominance (the goal that presses most), and a
+# tenth more a point of Grievance, as every request; at least half the base, at most Favor's most.
+# ---------------------------------------------------------------------------
+
+te_pa_fv_leave_base = 10
+te_pa_fv_leave_years = 5
+te_pa_fv_leave_goal = 1
+te_pa_fv_leave_against = {
+	value = 0
+	if = {
+		limit = { var:te_pa_goal ?= 5 }
+		add = te_pa_fv_leave_goal
+	}
+	add = te_pa_fv_griev_against
+}
+te_pa_fv_price_leave_full = {
+	value = te_pa_fv_leave_against
+	add = 1
+	min = te_pa_fv_mult_floor
+	multiply = te_pa_fv_leave_base
+	round = yes
+}
+te_pa_fv_price_leave = {
+	value = te_pa_fv_price_leave_full
+	max = te_pa_favor_max
+}
+te_pa_fv_by_leave = { value = te_pa_fv_price_leave multiply = -1 }
+te_pa_fv_leave_until_value = {
+	value = te_pa_fv_leave_years
+	multiply = 12
+	add = te_history_month_index
+}
+# The term's end month, 0 while none (te_pa_fv_leaves_be's guarded reader).
+te_pa_fv_v_leave_until = { value = 0 if = { limit = { has_variable = te_pa_fv_leave_until } value = var:te_pa_fv_leave_until } }
+te_pa_fv_act_price_leave = { value = 0 scope:te_pa_act_firm ?= { add = te_pa_fv_price_leave } }
+te_pa_fv_row_price_leave = { value = 0 var:te_pa_r_firm ?= { add = te_pa_fv_price_leave } }
+# The months left on its term, for the Favors card.
+te_pa_fv_row_leave_left = {
+	value = 0
+	if = {
+		limit = { has_variable = te_pa_r_fv_leave_until }
+		value = var:te_pa_r_fv_leave_until
+		subtract = te_history_month_index
+	}
+	min = 0
+}

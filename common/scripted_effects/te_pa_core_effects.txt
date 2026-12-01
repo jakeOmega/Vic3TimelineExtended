@@ -277,6 +277,8 @@ te_pa_turn = {
 	te_pa_politics_turn = yes
 	# The third pass's Favor: the year's fade, Favored's point, a tariff moved its way (te_pa_favor_effects.txt).
 	te_pa_fv_turn = yes
+	# Issue #2160: the pressure rivals laid on its holdings fades (te_pa_rivals_effects.txt).
+	te_pa_rv_turn = yes
 	# Second pass § 6.3: the lists mark a move open to it but for money (te_pa_note_short); what its moves leave rolls
 	# over to points when no such move was (te_pa_strength_effects.txt).
 	te_pa_short_clear = yes
@@ -804,6 +806,8 @@ te_pa_tally_year = {
 	te_pa_tally_move = { K = out_labor }
 	te_pa_tally_move = { K = out_abroad }
 	te_pa_tally_move = { K = out_other }
+	# Issue #2160: what it spent pressing its rivals openly (te_pa_rivals_effects.txt).
+	te_pa_tally_move = { K = out_rival }
 	# Second pass § 6.7: Connections in, faded, spent on verbs and moved by events, and Standing moved by events.
 	te_pa_tally_move = { K = conn_in }
 	te_pa_tally_move = { K = conn_out }
@@ -992,6 +996,8 @@ te_pa_row_sync = {
 		set_variable = { name = te_pa_pr_defy_shown value = 1 }
 	}
 	set_variable = { name = te_pa_pp_shown value = te_pa_pp_shown_value }
+	# Issue #2160: the pressure on its holdings as the state knows it (te_pa_rivals_effects.txt).
+	te_pa_rv_row_prep = yes
 	var:te_pa_row ?= {
 		set_variable = { name = te_pa_r_firm value = scope:te_pa_sync_firm }
 		# Task 8: the relief line and retrenchment, for the detail's lines and the End the Relief Line button.
@@ -1258,6 +1264,31 @@ te_pa_row_sync = {
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_fv_down_law TO = te_pa_r_fv_down_law }
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_fv_back_law TO = te_pa_r_fv_back_law }
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_fv_gov_again TO = te_pa_r_fv_gov_again }
+		# Issue #2160, pressure on a rival's holding (te_pa_rivals_effects.txt): each pressable holding's cut of its
+		# ceiling and its pressure, its author as the state knows it (unset while secret or gone) and the pressure it
+		# took over its last turn-year; what the firm spent pressing its rivals openly; the Watch line's item; and
+		# Leave Them Be's term (Favor).
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_rv_cartel_cut_shown TO = te_pa_r_rv_cartel }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_rv_cartel_p_shown TO = te_pa_r_rv_cartel_p }
+		te_pa_copy_scope = { FIRM = te_pa_sync_firm FROM = te_pa_rv_cartel_by_shown TO = te_pa_r_rv_cartel_by }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_rv_cartel_in_shown TO = te_pa_r_rv_cartel_in }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_rv_press_cut_shown TO = te_pa_r_rv_press }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_rv_press_p_shown TO = te_pa_r_rv_press_p }
+		te_pa_copy_scope = { FIRM = te_pa_sync_firm FROM = te_pa_rv_press_by_shown TO = te_pa_r_rv_press_by }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_rv_press_in_y TO = te_pa_r_rv_press_in }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_rv_town_cut_shown TO = te_pa_r_rv_town }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_rv_town_p_shown TO = te_pa_r_rv_town_p }
+		te_pa_copy_scope = { FIRM = te_pa_sync_firm FROM = te_pa_rv_town_by_shown TO = te_pa_r_rv_town_by }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_rv_town_in_y TO = te_pa_r_rv_town_in }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_rv_lab_cut_shown TO = te_pa_r_rv_lab }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_rv_lab_p_shown TO = te_pa_r_rv_lab_p }
+		te_pa_copy_scope = { FIRM = te_pa_sync_firm FROM = te_pa_rv_lab_by_shown TO = te_pa_r_rv_lab_by }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_rv_lab_in_y TO = te_pa_r_rv_lab_in }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_out_rival_y TO = te_pa_r_out_rival }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_watch_rv TO = te_pa_r_watch_rv }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_watch_rv_h TO = te_pa_r_watch_rv_h }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_watch_rv_gap TO = te_pa_r_watch_rv_gap }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_fv_leave_until TO = te_pa_r_fv_leave_until }
 		# pa4: Invest Here's state and end month, Keep the Peace's end month.
 		te_pa_copy_scope = { FIRM = te_pa_sync_firm FROM = te_pa_fv_inv_state TO = te_pa_r_fv_inv_state }
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_fv_inv_until TO = te_pa_r_fv_inv_until }
@@ -1492,6 +1523,8 @@ te_pa_watch_write = {
 		}
 		set_variable = { name = te_pa_watch_cn value = 1 }
 	}
+	# Issue #2160: a holding under a rival's pressure near its ceiling (te_pa_rivals_effects.txt).
+	te_pa_rv_watch_write = yes
 }
 
 # Company scope, te_pa_watch_write: goal G (code CODE) is the best other goal so far, by pressure times weight, while it
@@ -1784,6 +1817,8 @@ te_pa_resume = {
 	# The third pass's laws track: the country's wait between law petitions, and each campaign's start
 	# (te_pa_campaign_effects.txt).
 	te_pa_camp_resume = yes
+	# Issue #2160: a firm's year between attacks and a discredited press's wait (te_pa_rivals_effects.txt).
+	te_pa_rv_resume = yes
 	# Issue #2168, every other section with a wait or a term kept on the firms and the country. Task 5a's own waits
 	# (the press, a speed, a patronage wager) are te_pa_politics_resume's, above.
 	# Task 4a: a stall's wait (te_pa_trust_effects.txt).
@@ -1910,6 +1945,8 @@ te_pa_clear_firm = {
 	te_pa_protect_clear = yes
 	# The Concessions track's C5: its pledge of investment rights and its wait (te_pa_rights_effects.txt).
 	te_pa_rights_clear = yes
+	# Issue #2160: the pressure on its holdings, and its name on the holdings it pressed (te_pa_rivals_effects.txt).
+	te_pa_rv_clear = yes
 	# Second pass § 6.1: its Funds are its own money, kept back from the investment pool; when it is wound up they go
 	# back to the pool (its owners), a relief line's last settlement among them, so none is lost with the firm.
 	save_scope_as = te_pa_wound_firm

@@ -1,0 +1,307 @@
+﻿# Private Actors, pressure on a rival's holding (issue #2160; docs/systems/mod_systems/private_actors.md § Rivals): the
+# triggers. Company scope; at a firm's turn scope:te_pa_firm is the attacker (te_pa_turn saves it), and inside a walk
+# of its country THIS is the candidate target. Numbers: te_pa_rivals_values.txt; effects: te_pa_rivals_effects.txt.
+
+# ---------------------------------------------------------------------------
+# Who is a rival: another firm of the attacker's own country, and one of three kinds
+# ---------------------------------------------------------------------------
+
+# Another firm with a record (the walk is of the attacker's own country, so it is of the same country).
+te_pa_rv_candidate = {
+	has_variable = te_pa_init
+	NOT = { this = scope:te_pa_firm }
+}
+
+# 1. A competitor: the same main building type (te_pa_g_main), as Favored's rival Standing reads it
+# (te_pa_favored_rival_quarter). A firm whose turn has not yet read its sector has none.
+te_pa_rv_competitor = {
+	te_pa_rv_candidate = yes
+	te_pa_v_g_main > 0
+	te_pa_v_g_main >= te_pa_ref_g_main
+	te_pa_v_g_main <= te_pa_ref_g_main
+}
+
+# 2. Its supplier's cartel: a cartel, known to the state or not, that makes one of the attacker's two inputs (the
+# buyers' reading of who sells to whom, te_pa_cartel_makes_buyer_input, which takes scope:te_pa_firm as the buyer).
+te_pa_rv_supplier_cartel = {
+	te_pa_rv_candidate = yes
+	te_pa_cartel_makes_buyer_input = yes
+}
+
+# 3. The other side: of the law being enacted (each firm's side on it (issue #2188: its stance, or against where the law would end its cartel or take its charter), the sides the Politics section counts,
+# te_pa_side_count_for and _against), or of the petition for a law or a tariff before the government (its
+# petitioner against a firm whose stance on it is below 0, or two other firms with stances of opposite signs).
+te_pa_rv_other_side = {
+	OR = {
+		te_pa_rv_other_side_law = yes
+		te_pa_rv_other_side_petition = yes
+	}
+}
+te_pa_rv_other_side_law = {
+	te_pa_rv_candidate = yes
+	owner = { enacting_any_law = yes }
+	OR = {
+		AND = {
+			te_pa_gen_side_enacting > 0
+			te_pa_rv_ref_stance < 0
+		}
+		AND = {
+			te_pa_gen_side_enacting < 0
+			te_pa_rv_ref_stance > 0
+		}
+	}
+}
+te_pa_rv_other_side_petition = {
+	te_pa_rv_candidate = yes
+	owner = { te_pa_pt_running = yes }
+	OR = {
+		AND = {
+			scope:te_pa_firm = { te_pa_rv_is_petitioner = yes }
+			te_pa_pt_stance_value < 0
+		}
+		AND = {
+			te_pa_rv_is_petitioner = yes
+			te_pa_rv_ref_pt_stance < 0
+		}
+		AND = {
+			te_pa_rv_is_petitioner = no
+			scope:te_pa_firm = { te_pa_rv_is_petitioner = no }
+			OR = {
+				AND = {
+					te_pa_pt_stance_value > 0
+					te_pa_rv_ref_pt_stance < 0
+				}
+				AND = {
+					te_pa_pt_stance_value < 0
+					te_pa_rv_ref_pt_stance > 0
+				}
+			}
+		}
+	}
+}
+# It is the firm whose petition is before its government.
+te_pa_rv_is_petitioner = {
+	owner = {
+		trigger_if = {
+			limit = { has_variable = te_pa_pt_firm }
+			var:te_pa_pt_firm = prev
+		}
+		trigger_else = {
+			always = no
+		}
+	}
+}
+
+# ---------------------------------------------------------------------------
+# What every attack needs (THIS the attacker at its turn)
+# ---------------------------------------------------------------------------
+
+# It may press a rival at all this turn: Boldness at the line or above (a cautious executive does not start a fight),
+# not retrenching, private ownership standing (its Funds are its own), a year since its last attack whatever the kind,
+# and its government has not asked it to leave its rivals be (Favor's Leave Them Be, te_pa_favor_triggers.txt).
+te_pa_rv_may_press = {
+	te_pa_v_bold >= te_pa_rv_bold_min
+	te_pa_retrenching = no
+	owner = { te_pa_private_ownership_ended = no }
+	te_pa_wait_over = { VAR = te_pa_rv_again }
+	te_pa_fv_leaves_be = no
+}
+
+# Leave Them Be's button (te_pa_fv_can_leave_row, te_pa_favor_triggers.txt), each its own greyed reason: the firm could
+# press a rival at all now. Its Boldness is at the gate every verb has (te_pa_rv_may_press)...
+te_pa_rv_bold_enough = {
+	te_pa_v_bold >= te_pa_rv_bold_min
+}
+# ...and one of the verbs is its by its goal (Undercut the Cartel: Cheaper Inputs, A Protected Market, Dominance; Press
+# War: A Friendly Law; Hire Away Its Researchers: A Technical Lead; Stir Up Its Town: A Protected Market, Dominance),
+# or Press War is by its press and its stance (te_pa_rv_war_willing).
+te_pa_rv_has_rival_verb = {
+	OR = {
+		var:te_pa_goal ?= 1
+		var:te_pa_goal ?= 2
+		var:te_pa_goal ?= 4
+		var:te_pa_goal ?= 5
+		var:te_pa_goal ?= 7
+		AND = {
+			te_pa_v_press > 0
+			te_pa_rv_war_willing = yes
+		}
+	}
+}
+
+# THIS (a candidate) holding H can be pressed further, and the press would bite: its pressure is below what can still
+# lower its ceiling, the cap or its ceiling's distance above the floor (te_pa_rv_reach_<h>), and the ceiling this press
+# would leave (te_pa_rv_ceil_next_<h>) stands below the holding's strength, so it wears down. No attack is paid for at
+# the cap, at the floor, or on a holding that would still sit under its lowered ceiling (a new press at 5 under a
+# ceiling of 40).
+te_pa_rv_pressable = {
+	te_pa_rv_v_$H$ < te_pa_rv_reach_$H$
+	te_pa_v_$H$ > te_pa_rv_ceil_next_$H$
+}
+
+# THIS (a candidate) makes the good the attacker holds a cartel in: a cartel member does not undercut itself.
+te_pa_rv_own_good_cartel = {
+	scope:te_pa_firm = { te_pa_v_cartel > 0 }
+	te_pa_rv_v_out > 0
+	te_pa_rv_v_out >= te_pa_rv_ref_out
+	te_pa_rv_v_out <= te_pa_rv_ref_out
+}
+
+# ---------------------------------------------------------------------------
+# The four verbs (te_pa_act, after the goal's list: te_pa_trust_effects.txt). Each in everything but money, then the
+# money. Unlike the other paid verbs, none marks the turn short of Funds (te_pa_note_short): a firm presses a rival
+# only with money it has no better use for, so a press it cannot afford never holds back the turn's roll-over.
+# ---------------------------------------------------------------------------
+
+# Undercut the Cartel: a firm seeking Cheaper Inputs against its supplier's cartel; one seeking Dominance or A
+# Protected Market against a competitor's. The target holds a cartel the attacker does not share.
+te_pa_rv_undercut_target = {
+	te_pa_v_cartel > 0
+	te_pa_rv_pressable = { H = cartel }
+	te_pa_rv_own_good_cartel = no
+	OR = {
+		AND = {
+			scope:te_pa_firm = { var:te_pa_goal ?= 1 }
+			te_pa_rv_supplier_cartel = yes
+		}
+		AND = {
+			scope:te_pa_firm = {
+				OR = {
+					var:te_pa_goal ?= 2
+					var:te_pa_goal ?= 5
+				}
+			}
+			te_pa_rv_competitor = yes
+		}
+	}
+}
+te_pa_can_undercut_but_money = {
+	OR = {
+		var:te_pa_goal ?= 1
+		var:te_pa_goal ?= 2
+		var:te_pa_goal ?= 5
+	}
+	te_pa_rv_may_press = yes
+	owner = {
+		any_company = { te_pa_rv_undercut_target = yes }
+	}
+}
+te_pa_can_undercut = {
+	te_pa_can_undercut_but_money = yes
+	te_pa_v_funds >= te_pa_rv_need_value
+}
+
+# Press War: a firm seeking A Friendly Law, or one with a stance of weight 2 on the law being enacted or on the
+# petition before the government (or the petitioner), presses the press of a firm on the other side. Both hold a
+# press, and the attacker's has not been discredited within te_pa_rv_disc_months.
+te_pa_rv_war_willing = {
+	OR = {
+		var:te_pa_goal ?= 4
+		AND = {
+			owner = { enacting_any_law = yes }
+			te_pa_side_stance_size >= te_pa_side_weight_other
+		}
+		AND = {
+			owner = { te_pa_pt_running = yes }
+			OR = {
+				te_pa_rv_is_petitioner = yes
+				te_pa_pt_stance_size >= te_pa_side_weight_other
+			}
+		}
+	}
+}
+te_pa_rv_war_target = {
+	te_pa_v_press > 0
+	te_pa_rv_pressable = { H = press }
+	te_pa_rv_other_side = yes
+}
+te_pa_can_press_war_but_money = {
+	te_pa_v_press > 0
+	te_pa_rv_disc_since >= te_pa_rv_disc_months
+	te_pa_rv_war_willing = yes
+	te_pa_rv_may_press = yes
+	owner = {
+		any_company = { te_pa_rv_war_target = yes }
+	}
+}
+te_pa_can_press_war = {
+	te_pa_can_press_war_but_money = yes
+	te_pa_v_funds >= te_pa_rv_need_value
+}
+
+# Hire Away Its Researchers: a firm seeking A Technical Lead, with a laboratory of its own to put them in, against a
+# competitor's laboratory.
+te_pa_rv_hire_target = {
+	te_pa_v_lab > 0
+	te_pa_rv_pressable = { H = lab }
+	te_pa_rv_competitor = yes
+}
+te_pa_can_hire_away_but_money = {
+	var:te_pa_goal ?= 7
+	te_pa_v_lab > 0
+	te_pa_rv_may_press = yes
+	owner = {
+		any_company = { te_pa_rv_hire_target = yes }
+	}
+}
+te_pa_can_hire_away = {
+	te_pa_can_hire_away_but_money = yes
+	te_pa_v_funds >= te_pa_rv_need_value
+}
+
+# Stir Up Its Town: a firm seeking Dominance or A Protected Market, bold enough for a secret move, against a
+# competitor's harsh company town (a mild one gives agitators nothing to work with).
+te_pa_rv_stir_target = {
+	te_pa_holds_harsh_town = yes
+	te_pa_rv_pressable = { H = town }
+	te_pa_rv_competitor = yes
+}
+te_pa_can_stir_town_but_money = {
+	OR = {
+		var:te_pa_goal ?= 2
+		var:te_pa_goal ?= 5
+	}
+	te_pa_v_bold >= te_pa_rv_town_bold
+	te_pa_rv_may_press = yes
+	owner = {
+		any_company = { te_pa_rv_stir_target = yes }
+	}
+}
+te_pa_can_stir_town = {
+	te_pa_can_stir_town_but_money = yes
+	te_pa_v_funds >= te_pa_rv_need_value
+}
+
+# ---------------------------------------------------------------------------
+# Secrecy
+# ---------------------------------------------------------------------------
+
+# A secret stirring of this firm (THIS the stirrer, at its yearly exposure roll) still presses a town of its country.
+te_pa_rv_stirs_secretly = {
+	save_temporary_scope_as = te_pa_rv_stirrer_t
+	owner = {
+		any_company = {
+			has_variable = te_pa_init
+			te_pa_rv_v_town > 0
+			var:te_pa_rv_town_known ?= 0
+			var:te_pa_rv_town_by ?= scope:te_pa_rv_stirrer_t
+		}
+	}
+}
+
+# The ledger (container scope, an entry): which of the stirrer's lines its exposure gives their author.
+te_pa_ledger_verb_of_rv = {
+	var:te_pa_l_verb ?= 234
+}
+
+# The ledger (container scope, an entry): a rivals' line that names its target firm, so a dissolved target reads "a
+# dissolved firm" (te_pa_l_tgone, te_pa_rv_clear): the open attacks, the stirring, its exposure.
+te_pa_rv_line_names_target = {
+	OR = {
+		var:te_pa_l_verb ?= 230
+		var:te_pa_l_verb ?= 232
+		var:te_pa_l_verb ?= 233
+		var:te_pa_l_verb ?= 234
+		var:te_pa_l_verb ?= 235
+	}
+}

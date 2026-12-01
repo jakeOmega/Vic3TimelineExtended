@@ -375,7 +375,7 @@ te_pa_cn_legal_value = {
 
 # State scope, the slot loaded (scope:te_pa_cn_state, scope:te_pa_cn_firm, scope:te_pa_home). Its ceiling: 40, +20
 # Favored / -20 Restrained (its firm's posture), its legal basis, +4 where its home holds an interest in its region,
-# less pressure from rivals, 0 to 100.
+# 0 to 100. No rival's pressure (issue #2160, § Rivals): a concession has its rivalry already (§ Abroad).
 te_pa_cn_ceiling_value = {
 	value = te_pa_ceiling_base
 	add = { value = 0 scope:te_pa_cn_firm = { add = te_pa_ceiling_posture_term } }
@@ -390,7 +390,6 @@ te_pa_cn_ceiling_value = {
 		}
 		add = te_pa_ceiling_cn_interest
 	}
-	subtract = te_pa_ceiling_rivals
 	max = te_pa_cn_max
 	min = 0
 }

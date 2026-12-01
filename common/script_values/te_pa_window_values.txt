@@ -579,6 +579,8 @@ te_pa_page_funds_read = {
 				AND = { has_variable = te_pa_r_out_labor var:te_pa_r_out_labor > 0 }
 				AND = { has_variable = te_pa_r_out_abroad var:te_pa_r_out_abroad > 0 }
 				AND = { has_variable = te_pa_r_out_other var:te_pa_r_out_other > 0 }
+				# Issue #2160: pressing its rivals openly.
+				AND = { has_variable = te_pa_r_out_rival var:te_pa_r_out_rival > 0 }
 			}
 		}
 		value = 1
@@ -817,4 +819,6 @@ te_pa_page_watch_n = {
 	if = { limit = { var:te_pa_r_watch_relief ?= 1 } add = 1 }
 	if = { limit = { var:te_pa_r_watch_relief ?= 2 } add = 1 }
 	if = { limit = { var:te_pa_r_watch_cn ?= 1 } add = 1 }
+	# Issue #2160: a holding under a rival's pressure near its ceiling.
+	if = { limit = { var:te_pa_r_watch_rv ?= 1 } add = 1 }
 }

@@ -552,8 +552,13 @@ te_pa_press_stake_weight = {
 }
 
 # Company scope. Its ceiling: 40, +20 Favored / -20 Restrained, +20 Protected Speech, +10 Right of Assembly, -20
-# Censorship, + its law at stake's weight x 10, less pressure from rivals, 0 to 100.
+# Censorship, + its law at stake's weight x 10, 0 to 100 (te_pa_press_ceiling_bare); less pressure from rivals (issue
+# #2160, te_pa_rv_cut_press: never below te_pa_rv_floor).
 te_pa_press_ceiling_value = {
+	value = te_pa_press_ceiling_bare
+	subtract = te_pa_rv_cut_press
+}
+te_pa_press_ceiling_bare = {
 	value = te_pa_ceiling_common
 	if = { limit = { owner = { has_law = law_type:law_protected_speech } } add = te_pa_ceiling_press_protected }
 	else_if = { limit = { owner = { has_law = law_type:law_right_of_assembly } } add = te_pa_ceiling_press_assembly }

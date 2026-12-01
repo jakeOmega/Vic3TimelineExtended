@@ -475,8 +475,11 @@ class TownEmploymentTest(unittest.TestCase):
         value = flat(block(WF_VA, "te_pa_town_employ_value"))
         self.assertEqual(value, "value = te_pa_gen_seat_own_levels divide = { value = te_pa_sn_seat_levels min = 1 } "
                                 "divide = te_pa_town_employ_full min = 0 max = 1 multiply = te_pa_town_employ_max")
-        ceiling = flat(block(WF_VA, "te_pa_town_ceiling_value"))
-        # added before the law's cap, so a capped harsh town stays capped
+        # the ceiling is its bare ceiling less its rivals' pressure (issue #2160, te_pa_rv_cut_town); the term is added
+        # to the bare ceiling before the law's cap, so a capped harsh town stays capped
+        self.assertEqual(flat(block(WF_VA, "te_pa_town_ceiling_value")),
+                         "value = te_pa_town_ceiling_bare subtract = te_pa_rv_cut_town")
+        ceiling = flat(block(WF_VA, "te_pa_town_ceiling_bare"))
         self.assertLess(ceiling.index("add = te_pa_v_town_emp"), ceiling.index("max = te_pa_town_cap_law"))
         quarter = flat(block(WF_FX, "te_pa_town_quarter"))
         self.assertLess(quarter.index("name = te_pa_town_emp value = te_pa_town_employ_value"),

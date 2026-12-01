@@ -644,6 +644,55 @@ te_pa_ledger_line = {
 		trigger = { var:te_pa_l_verb ?= 218 }
 		localization_key = te_pa_ledger_verb_218
 	}
+	# Issue #2160, pressure on a rival's holding (te_pa_rivals_effects.txt's header).
+	text = {
+		trigger = { var:te_pa_l_verb ?= 230 }
+		localization_key = te_pa_ledger_verb_230
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 231 }
+		localization_key = te_pa_ledger_verb_231
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 232 }
+		localization_key = te_pa_ledger_verb_232
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 233 }
+		localization_key = te_pa_ledger_verb_233
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 234 }
+		localization_key = te_pa_ledger_verb_234
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 235 }
+		localization_key = te_pa_ledger_verb_235
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 236 }
+		localization_key = te_pa_ledger_verb_236
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 237 }
+		localization_key = te_pa_ledger_verb_237
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 238 }
+		localization_key = te_pa_ledger_verb_238
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 239 }
+		localization_key = te_pa_ledger_verb_239
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 240 }
+		localization_key = te_pa_ledger_verb_240
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 241 }
+		localization_key = te_pa_ledger_verb_241
+	}
 	# pa4's Favor requests: Invest Here (245-248) and Keep the Peace (249-251), te_pa_favor_effects.txt.
 	text = {
 		trigger = { var:te_pa_l_verb ?= 245 }
@@ -3284,5 +3333,82 @@ te_pa_pt_risk_text = {
 	}
 	text = {
 		localization_key = te_pa_empty
+	}
+}
+
+# Issue #2160, pressure on a rival's holding (te_pa_rivals_effects.txt): an attack's line names its target firm, or
+# "a dissolved firm" once that firm has gone (te_pa_l_tgone, set by te_pa_rv_clear), and its reason: the kind of
+# rival (te_pa_l_rv_kind) and the attacker's goal (te_pa_l_rv_goal).
+te_pa_ledger_rv_target = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { has_variable = te_pa_l_tgone }
+		localization_key = te_pa_ledger_rv_gone
+	}
+	text = {
+		localization_key = te_pa_ledger_rv_named
+	}
+}
+te_pa_ledger_rv_why = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { var:te_pa_l_rv_kind ?= 1 }
+		localization_key = te_pa_ledger_rv_why_1
+	}
+	text = {
+		trigger = { var:te_pa_l_rv_kind ?= 2 }
+		localization_key = te_pa_ledger_rv_why_2
+	}
+	text = {
+		trigger = { var:te_pa_l_rv_kind ?= 3 }
+		localization_key = te_pa_ledger_rv_why_3
+	}
+	text = {
+		trigger = { var:te_pa_l_rv_kind ?= 4 }
+		localization_key = te_pa_ledger_rv_why_4
+	}
+	text = {
+		localization_key = te_pa_empty
+	}
+}
+te_pa_ledger_rv_goal = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { var:te_pa_l_rv_goal ?= 1 }
+		localization_key = te_pa_goal_1
+	}
+	text = {
+		trigger = { var:te_pa_l_rv_goal ?= 2 }
+		localization_key = te_pa_goal_2
+	}
+	text = {
+		trigger = { var:te_pa_l_rv_goal ?= 3 }
+		localization_key = te_pa_goal_3
+	}
+	text = {
+		trigger = { var:te_pa_l_rv_goal ?= 4 }
+		localization_key = te_pa_goal_4
+	}
+	text = {
+		trigger = { var:te_pa_l_rv_goal ?= 5 }
+		localization_key = te_pa_goal_5
+	}
+	text = {
+		trigger = { var:te_pa_l_rv_goal ?= 6 }
+		localization_key = te_pa_goal_6
+	}
+	text = {
+		trigger = { var:te_pa_l_rv_goal ?= 7 }
+		localization_key = te_pa_goal_7
+	}
+	text = {
+		trigger = { var:te_pa_l_rv_goal ?= 8 }
+		localization_key = te_pa_goal_8
+	}
+	text = {
+		localization_key = te_pa_goal_0
 	}
 }
