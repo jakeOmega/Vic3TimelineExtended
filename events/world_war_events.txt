@@ -587,6 +587,43 @@ world_war_events.5 = {
 			# Other great powers are NOT auto-marked as participants.
 			# They will see the war via the JE and can choose to join
 			# through event 20 (late entry) or the join_war button.
+			# TE_SELF_CHECK ww_brink_play, once a game: does the launch open a play?
+			# Nobody has seen a world war break out. Vanilla's Contain Threat play asks
+			# that its target be a pariah, which a play created by script may or may not
+			# check, and create_diplomatic_play opens nothing while either side is
+			# committed to another play (decolonization_events.txt guards it). What both
+			# read is stored here, before the call; ww_brink_on_play_started
+			# (te_event_agency_ww_on_actions.txt) marks the play as it opens, and
+			# world_war_events.900 gives the verdict three days on. Fallbacks:
+			# docs/testing/world-war-legibility-playtest.md, Self-checks.
+			if = {
+				limit = {
+					NOT = { has_global_variable = ww_brink_selfcheck_done }
+					exists = scope:war_target
+				}
+				set_global_variable = { name = ww_brink_selfcheck_done value = yes }
+				set_global_variable = { name = ww_brink_chk_armed value = yes }
+				set_variable = { name = ww_brink_chk_target value = scope:war_target }
+				set_variable = { name = ww_brink_chk_opened value = 0 }
+				set_variable = { name = ww_brink_chk_pariah value = 0 }
+				if = {
+					limit = { scope:war_target = { infamy >= infamy_threshold:pariah } }
+					set_variable = { name = ww_brink_chk_pariah value = 1 }
+				}
+				set_variable = { name = ww_brink_chk_busy value = 0 }
+				if = {
+					limit = { ww_in_any_play = yes }
+					set_variable = { name = ww_brink_chk_busy value = 1 }
+				}
+				set_variable = { name = ww_brink_chk_target_busy value = 0 }
+				if = {
+					limit = { scope:war_target = { ww_in_any_play = yes } }
+					set_variable = { name = ww_brink_chk_target_busy value = 1 }
+				}
+				debug_log = "TE_SELF_CHECK START ww_brink_play aggressor=[THIS.GetCountry.GetTagName] target=[THIS.Var('ww_brink_chk_target').GetCountry.GetTagName] pariah=[THIS.Var('ww_brink_chk_pariah').GetValue|0] busy=[THIS.Var('ww_brink_chk_busy').GetValue|0] target_busy=[THIS.Var('ww_brink_chk_target_busy').GetValue|0] (the verdict follows in three days) date=[TimeKeeper.GetCurrentDate.GetString]"
+				debug_log_scopes = yes
+				trigger_event = { id = world_war_events.900 days = 3 }
+			}
 		}
 		# Create the diplomatic play against the rival
 		create_diplomatic_play = {
@@ -640,6 +677,73 @@ world_war_events.5 = {
 			value = small_radicals
 			strata = middle
 		}
+	}
+}
+
+# TE_SELF_CHECK ww_brink_play's verdict (world_war_events.5's launch option): runs
+# once a game, three days after the first launch, on the aggressor. OK: the launch
+# opened a play against the rival, seen as it opened (ww_brink_on_play_started),
+# or still open or become a war. BROKEN: none of the three; the START line's
+# pariah, busy and target_busy say which fallback
+# (docs/testing/world-war-legibility-playtest.md, Self-checks). NO_VERDICT: the
+# target is gone.
+world_war_events.900 = {
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		if = {
+			limit = { has_variable = ww_brink_chk_target }
+			var:ww_brink_chk_target ?= { save_scope_as = ww_brink_chk_target_scope }
+			set_variable = { name = ww_brink_chk_play value = 0 }
+			set_variable = { name = ww_brink_chk_war value = 0 }
+			if = {
+				limit = { exists = scope:ww_brink_chk_target_scope }
+				if = {
+					limit = {
+						any_diplomatic_play = {
+							initiator_is = ROOT
+							target_is = scope:ww_brink_chk_target_scope
+							is_diplomatic_play_type = dp_contain_threat
+						}
+					}
+					set_variable = { name = ww_brink_chk_play value = 1 }
+				}
+				if = {
+					limit = { has_war_with = scope:ww_brink_chk_target_scope }
+					set_variable = { name = ww_brink_chk_war value = 1 }
+				}
+				if = {
+					limit = {
+						OR = {
+							var:ww_brink_chk_opened ?= 1
+							any_diplomatic_play = {
+								initiator_is = ROOT
+								target_is = scope:ww_brink_chk_target_scope
+								is_diplomatic_play_type = dp_contain_threat
+							}
+							has_war_with = scope:ww_brink_chk_target_scope
+						}
+					}
+					debug_log = "TE_SELF_CHECK OK ww_brink_play aggressor=[THIS.GetCountry.GetTagName] target=[THIS.Var('ww_brink_chk_target').GetCountry.GetTagName] opened=[THIS.Var('ww_brink_chk_opened').GetValue|0] play=[THIS.Var('ww_brink_chk_play').GetValue|0] war=[THIS.Var('ww_brink_chk_war').GetValue|0] pariah=[THIS.Var('ww_brink_chk_pariah').GetValue|0] busy=[THIS.Var('ww_brink_chk_busy').GetValue|0] target_busy=[THIS.Var('ww_brink_chk_target_busy').GetValue|0] (The Brink of War's launch opened its play) date=[TimeKeeper.GetCurrentDate.GetString]"
+				}
+				else = {
+					debug_log = "TE_SELF_CHECK BROKEN ww_brink_play aggressor=[THIS.GetCountry.GetTagName] target=[THIS.Var('ww_brink_chk_target').GetCountry.GetTagName] opened=[THIS.Var('ww_brink_chk_opened').GetValue|0] play=[THIS.Var('ww_brink_chk_play').GetValue|0] war=[THIS.Var('ww_brink_chk_war').GetValue|0] pariah=[THIS.Var('ww_brink_chk_pariah').GetValue|0] busy=[THIS.Var('ww_brink_chk_busy').GetValue|0] target_busy=[THIS.Var('ww_brink_chk_target_busy').GetValue|0] (the launch opened no play, so a world war can't start: busy or target_busy 1 points at a side committed to another play, pariah 0 with both free at Contain Threat's pariah requirement; take the fallback in docs/testing/world-war-legibility-playtest.md, Self-checks) date=[TimeKeeper.GetCurrentDate.GetString]"
+				}
+			}
+			else = {
+				debug_log = "TE_SELF_CHECK NO_VERDICT ww_brink_play aggressor=[THIS.GetCountry.GetTagName] (the target no longer exists three days after the launch) date=[TimeKeeper.GetCurrentDate.GetString]"
+			}
+			debug_log_scopes = yes
+			remove_variable = ww_brink_chk_target
+			remove_variable = ww_brink_chk_opened
+			remove_variable = ww_brink_chk_play
+			remove_variable = ww_brink_chk_war
+			remove_variable = ww_brink_chk_pariah
+			remove_variable = ww_brink_chk_busy
+			remove_variable = ww_brink_chk_target_busy
+		}
+		remove_global_variable = ww_brink_chk_armed
 	}
 }
 

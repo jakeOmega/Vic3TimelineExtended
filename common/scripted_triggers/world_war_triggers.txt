@@ -288,6 +288,19 @@ ww_brink_three_great_powers = {
 	}
 }
 
+# Country scope: in a diplomatic play, on either side or still deciding. The
+# self-check ww_brink_play stores it for both sides of a launch
+# (world_war_events.5): create_diplomatic_play opens nothing while either is
+# committed to another play.
+ww_in_any_play = {
+	OR = {
+		is_diplomatic_play_initiator = yes
+		is_diplomatic_play_target = yes
+		is_diplomatic_play_committed_participant = yes
+		is_diplomatic_play_undecided_participant = yes
+	}
+}
+
 # Country scope: the entry lists The Brink of War's conditions. Before our own
 # world war and outside anyone's: not a belligerent, not in a war's peace.
 ww_brink_list_shown = {
