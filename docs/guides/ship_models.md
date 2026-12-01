@@ -64,7 +64,8 @@ Three layers, all of which a new model needs:
    weapon on its locator as the fleet block would, and renders side, top, quarter and close views with EEVEE. Read
    these before any game launch.
 
-`pdx_mesh_names.py` lists a mesh's sub-mesh and locator names with the stdlib alone; `test_ship_models.py` uses it.
+`pdx_mesh_names.py` lists a mesh's sub-meshes with their triangles and size, its locators and its LOD switches,
+with the stdlib alone, for the mod's meshes and vanilla's; `test_ship_models.py` uses it.
 
 ## Conventions a model must follow
 
@@ -99,15 +100,65 @@ Three layers, all of which a new model needs:
   They are drawn larger than life (`weapons_modern.SCALE`), as vanilla's are, so they read at map zoom.
 - **Vanilla's signal flags** (`flagship_signalflags_entity`) hang from vanilla's masts; a model of our own drops them.
 
+## What a finished model looks like
+
+The owner's verdicts on the destroyer set the bar (2026-12-01). The first build (blocky superstructure, radar faces,
+stacks, missile cells, about 2,000 triangles of base) was "not bad already" but "could use a little more detailing",
+and the turrets should be "a bit larger to be more visually distinct". The second pass, below, "looks great":
+
+- **Detail to vanilla's level.** Set the model beside vanilla's ship of the same class in game (the owner compared a
+  screenshot of each). Rails along every deck edge, bollards, anchors, doors, launchers and antennas of the era,
+  davits, mast yards, painted plate seams, window frames and light weathering. Most of the triangles go here, and
+  LOD 1 drops them.
+- **Weapons larger than life**, about 1.3 times, so they read at map zoom (`weapons_modern.SCALE`).
+- **Budget:** LOD 0 near vanilla's for the same class (measure it, step 1 below); the destroyer is 16,044 triangles
+  against vanilla's 14,142.
+- **Palette:** a little darker than real haze gray (`blender_kit.CATEGORIES`), so the ship sits with vanilla's under
+  the game's lighting.
+
 ## Adding a model
 
-1. Write `scripts/ship_models/models/<name>.py` on the pattern of `destroyer_modern.py`: `build_hull`, `build_base`,
-   `build_flag`, `LOCATORS`, `MOUNTS`, optionally `procedural` for painted details. Add a target to `TARGETS` in
-   `build_ship_model.py` and a branch in `blender_build.py`.
-2. Build with `--preview` until the renders look right.
-3. Write the `.asset` beside the built files, copying the destroyer's.
-4. Add a `MODELS` entry and name it on the `SHIPS` rows in `gen_fleet_entities.py`; run the generator.
-5. `test_ship_models.py`, `preflight.py`, then an in-game look (`docs/testing/ship-models-playtest.md`).
+One model, one PR, "Part of #2228"; ask the owner which model of the issue's table comes next.
+
+1. **Measure the vanilla template.** Vanilla's meshes are in the vanilla mirror (`vanilla_source_repo_path`,
+   `~/src/vic3` on the dev machine) and the game install, under `game/gfx/models/military/navy_modular/<class>/`:
+   `python3 scripts/ship_models/pdx_mesh_names.py <class>/*.mesh` gives each part's triangles per LOD, length and
+   height, and the locator names. Keep the new model near the template's length: the fleet block keeps the
+   template's foam, damage decals and effects. Read the template's block in vanilla's
+   `gfx/map/fleet_entities/01_fleet_entities.txt` for the slots and levels to fill.
+2. **Write `scripts/ship_models/models/<name>.py`.** What a module must define is in `blender_build.py`'s
+   docstring; copy `destroyer_modern.py`'s layout: hull-line functions, `build_hull` with the damage UV set,
+   `build_base` ending in a detail section, `build_flag`, `procedural`. Name it `te_<class>_modern` for files.
+3. **New attachments**, if the class needs weapons the set lacks: add a builder, a muzzle position and a scale to
+   `weapons_modern.py` (or a new set module with its own `TARGETS` row), and an `entity` to its `.asset`.
+4. **Add a `TARGETS` row** in `build_ship_model.py` (atlas, folder, meshes, the attachment sets it mounts).
+5. **Build with `--preview` and review the renders** (next section) until they look right.
+6. **Write the `.asset`** beside the built files, copying the destroyer's: the meshsettings names exactly as the
+   build log's `BUILD` lines print them, LOD 1's meshsettings and `lod_percentages` equal to the module's
+   `LOD_PERCENT`, and the template's sound events in the entity's states.
+7. **Wire it**: a `MODELS` entry in `gen_fleet_entities.py` (base entity, hull per armor level, attach per locator
+   and level), the model's name on every `SHIPS` row the issue's table gives it, then run the generator.
+8. **Check**: `test_ship_models.py` and `preflight.py --quick`.
+9. **Deploy for the owner's look.** The model touches only its folders and the fleet file, so copying those is
+   enough, and it rolls nothing else back (the game folder is usually on `main`):
+   `T=$(python3 -c 'import path_constants as p; print(p.mod_deploy_target)')`, then copy
+   `gfx/models/military/navy_modular/te_<folder>/` and `gfx/map/fleet_entities/02_extra_fleet_entities.txt` into the
+   same paths under `$T`. A later deploy from `main` removes them. For anything else on the branch, use
+   `docs/guides/git_workflow.md` § "Play-testing unmerged work".
+10. **Add a section** to `docs/testing/ship-models-playtest.md`, and a "Player guide" line to the PR body ("below the
+    guide's level of detail": the guide lists ship stats, not looks).
+
+## Reviewing the previews
+
+Read every view before asking the owner to launch the game; an in-game look costs them a launch.
+
+- `three_quarter`, `stern_quarter` and `bow` for the whole ship, `side` for proportions and the waterline, `close`
+  for the superstructure.
+- Crop and enlarge any fine painted line (Pillow: `crop`, then `resize` × 4 with `NEAREST`): a staircase means the
+  line is too thin for the texel density; widen it or give the atlas room.
+- Lettering must read left to right from both sides; parts must sit on the deck (place them with the model's
+  `deck_at`), not float or sink.
+- The build log's `BUILD` lines give each part's triangles; compare with step 1's budget.
 
 ## What broke, and the numbers
 
