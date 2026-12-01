@@ -1015,8 +1015,9 @@ counts whatever your courts, and no court rules for you above 95%: a strong
 cartel against a large ministry can be a sure case, where pressing adds
 nothing. Some laws make a firm's Connections count for more in court, in every
 kind of case: Neocameralism doubles them, Contracted Administration and
-Oligarchy add half, Wealth Voting and Hereditary Bureaucrats a quarter, and
-together they never more than double. The institution's and each law's
+Oligarchy add half, Wealth Voting and Hereditary Bureaucrats a quarter (a
+regional variant of one of these laws counts as that law), and together they
+never more than double. The institution's and each law's
 tooltip shows its figure, and Bring Suit's hover gives the chance and each
 term before you sue.
 

@@ -166,6 +166,8 @@ INJECT:law_anarchy = {
 INJECT:law_organic_regulation = {
 	modifier = {
 		country_cultural_pull_mult = -0.01
+		# Private Actors (pa5): Oligarchy's line, carried by its variant too (law_variant_parity)
+		country_firm_connections_in_court_mult = 0.5
 	}
 }
 INJECT:law_elder_council = {

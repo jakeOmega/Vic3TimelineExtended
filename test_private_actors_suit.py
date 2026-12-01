@@ -356,6 +356,8 @@ LABOR_SIZES = {law: carried("common/laws/*.txt", law, LABOR_FIELD)
 CONN_LAWS = ("law_neocameralism", "law_contracted_administration", "law_oligarchy", "law_wealth_voting",
              "law_hereditary_bureaucrats")
 CONN_WEIGHTS = {law: carried("common/laws/*.txt", law, CONN_FIELD) for law in CONN_LAWS}
+# vanilla's variants of two of them carry their parent's line (test_law_variant_parity.py holds every variant to it)
+CONN_VARIANTS = {"law_crownland_diets": "law_hereditary_bureaucrats", "law_organic_regulation": "law_oligarchy"}
 
 
 def country(ji=None, authority=0.0, firms=(), ministry=0, labor_ministry=0, laws=(), conn_mult=None):
@@ -710,6 +712,9 @@ class ConnectionsTest(unittest.TestCase):
         self.assertEqual(CONN_WEIGHTS, {"law_neocameralism": 1.0, "law_contracted_administration": 0.5,
                                         "law_oligarchy": 0.5, "law_wealth_voting": 0.25,
                                         "law_hereditary_bureaucrats": 0.25})
+        # a variant carries what its parent does
+        for variant, parent in CONN_VARIANTS.items():
+            self.assertEqual(carried("common/laws/*.txt", variant, CONN_FIELD), CONN_WEIGHTS[parent], variant)
         # considered and left out (the system doc says why)
         for law in ("law_corporate_state", "law_unregulated_donations"):
             self.assertEqual(carried("common/laws/*.txt", law, CONN_FIELD), 0.0)
