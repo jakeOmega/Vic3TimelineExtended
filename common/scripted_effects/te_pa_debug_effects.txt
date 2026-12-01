@@ -25,10 +25,14 @@
 #   charter_monopoly (armed at the first charter granted, te_pa_charter_grant; read at the owner's next monthly pulse)
 #                    add_company_monopoly = bt:<its main building type> gives the company the engine's monopoly on it
 #   charter_grandfathered (issue #2202, inline in te_pa_ch_monthly, te_pa_trust_effects.txt: armed at the first
-#                    grandfathered charter's monthly walk from the month after the choice, its monopoly held or just
-#                    granted again; read at that firm's walk two months or more on, before that month's grant) a
-#                    monopoly granted under a law that forbids monopolies, after the engine's one strip at the law,
-#                    is not stripped again: OK held, BROKEN gone
+#                    grandfathered charter's monthly walk from the month after the choice whose window is clean,
+#                    te_pa_ch_sc_clean, its monopoly held or just granted again; read at each of that firm's monthly
+#                    walks after, before the month's grant, a miss counted where the monopoly is gone; disarmed, the
+#                    readings void, if the window is spoilt (the country's laws that forbid monopolies change, another
+#                    grandfathered firm there shares its main building type) or the charter stops being grandfathered;
+#                    the verdict after te_pa_ch_sc_months readings) a monopoly granted under a law that forbids
+#                    monopolies, after the engine's one strip at the law, is not stripped again: OK none missed,
+#                    BROKEN any missed
 #   petition_answered_early (the second pass's W1, spec § 7 fact 5: armed at the first petition answered from its box,
 #                    te_pa_move_answer_now; read at the country's monthly pulse after the month the move would have
 #                    ended) a scripted GUI's answer leaves the frame sound: the move cleared before the answer, the gap

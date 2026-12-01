@@ -290,6 +290,38 @@ te_pa_ch_undecided = {
 	NOT = { has_variable = te_pa_ch_until }
 }
 
+# Issue #2202. Company scope. Letting its charter stand under a law that forbids monopolies (te_pa_ch_keep_all) earns
+# its government Favor now: never before, or not within te_pa_favor_again_years (te_pa_ch_fv_month, the month it last
+# did), the system's rule that a toggle earns once (te_pa_fv_again_cut). A second grandfathering within ten years (a
+# country that leaves such a law and comes back under one) keeps the charter at the same price but earns nothing.
+te_pa_ch_fv_due = {
+	OR = {
+		NOT = { has_variable = te_pa_ch_fv_month }
+		var:te_pa_ch_fv_month <= te_pa_fv_again_cut
+	}
+}
+
+# Issue #2202. Company scope, a grandfathered firm (scope:te_pa_ch_sc_firm the same, saved by te_pa_ch_monthly's walk):
+# the charter_grandfathered self-check may arm on it and keep reading it. Its main building type is known
+# (te_pa_g_main); its country's laws that forbid monopolies are those it grandfathered under (te_pa_ch_laws against
+# the generated te_pa_gen_forbidding_law_set: a law joining or replacing the other strips the monopolies again, which
+# would read as BROKEN); and no other grandfathered firm of the country shares its main building type (their monthly
+# grants would take the one monopoly from each other).
+te_pa_ch_sc_clean = {
+	te_pa_v_g_main > 0
+	owner = {
+		has_variable = te_pa_ch_laws
+		var:te_pa_ch_laws = te_pa_gen_forbidding_law_set
+		NOT = {
+			any_company = {
+				te_pa_ch_grandfathered = yes
+				NOT = { this = scope:te_pa_ch_sc_firm }
+				var:te_pa_g_main ?= scope:te_pa_ch_sc_firm.var:te_pa_g_main
+			}
+		}
+	}
+}
+
 # Issue #2202. Country scope, a law that forbids monopolies in force with charters standing undecided: an AI
 # government lets them stand when one of those firms is Favored (te_pa_ch_keep_all), and otherwise ends them
 # (te_pa_ch_end_all), by the same two effects a player's te_pa.5 runs. Its option weights read the same, so a country

@@ -728,6 +728,14 @@ te_pa_ledger_line = {
 		trigger = { var:te_pa_l_verb ?= 255 }
 		localization_key = te_pa_ledger_verb_255
 	}
+	# 256 with no Favor: a charter let stand the same way within te_pa_favor_again_years (te_pa_ch_fv_due), size 0.
+	text = {
+		trigger = {
+			var:te_pa_l_verb ?= 256
+			var:te_pa_l_size ?= 0
+		}
+		localization_key = te_pa_ledger_verb_256_none
+	}
 	text = {
 		trigger = { var:te_pa_l_verb ?= 256 }
 		localization_key = te_pa_ledger_verb_256

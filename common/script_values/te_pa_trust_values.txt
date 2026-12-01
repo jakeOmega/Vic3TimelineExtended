@@ -677,6 +677,10 @@ te_pa_ch_years = 10
 te_pa_ch_legit_pts = 5
 te_pa_ch_legit_years = 5
 
+# The charter_grandfathered self-check's window: monthly readings of the armed firm's monopoly before the verdict
+# (te_pa_ch_monthly), a year and a month, so a strip that comes once a year falls inside it.
+te_pa_ch_sc_months = 13
+
 # Any scope. The month a charter grandfathered now ends (te_pa_ch_until), and the month the legitimacy cost of
 # grandfathering now ends (te_pa_ch_legit_until).
 te_pa_ch_until_value = {
@@ -717,4 +721,27 @@ te_pa_ch_more_value = {
 	value = te_pa_ch_count_value
 	subtract = 4
 	min = 0
+}
+
+# Country scope (te_pa_ch_keep_all's hover): of the firms whose charters are undecided, how many earn Favor if they
+# stand (te_pa_ch_fv_due) and how many do not (let stand the same way within te_pa_favor_again_years).
+te_pa_ch_fv_paying_value = {
+	value = 0
+	every_company = {
+		limit = {
+			te_pa_ch_undecided = yes
+			te_pa_ch_fv_due = yes
+		}
+		add = 1
+	}
+}
+te_pa_ch_fv_unpaid_value = {
+	value = 0
+	every_company = {
+		limit = {
+			te_pa_ch_undecided = yes
+			te_pa_ch_fv_due = no
+		}
+		add = 1
+	}
 }

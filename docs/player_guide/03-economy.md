@@ -980,7 +980,8 @@ into force while your firms hold charters, an event asks what becomes of all of
 them at once. If the law applies to all, every charter ends now: the firm loses
 its monopoly, and its cartel answers to your antitrust law like any other. If
 existing charters stand, each lasts ten more years and earns you the Favor of a
-charter granted unasked, but the Petty Bourgeoisie lose 2 approval and you lose
+charter granted unasked (once in ten years for each firm), but the Petty
+Bourgeoisie lose 2 approval and you lose
 5 legitimacy, each for five years. Let the event lapse and the charters end. A
 charter you keep stands for good if you leave every law that forbids monopolies
 before its ten years are out. An AI government keeps its charters only when one

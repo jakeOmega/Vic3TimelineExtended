@@ -359,6 +359,9 @@ KEPT_ACROSS_RULE_OFF = {"te_pa_pl_kind", "te_pa_pl_law", "te_pa_pl_good", "te_pa
                         "te_pa_cn_again", "te_pa_pr_pb_until", "te_pa_pr_rv_until", "te_pa_pr_play_until",
                         "te_pa_pr_again", "te_pa_speed_law_month", "te_pa_speed_month", "te_pa_press_again",
                         "te_pa_rights_again",
+                        # issue #2202: a grandfathered charter's ten years, grandfathering's legitimacy cost, and the
+                        # month grandfathering last earned a firm's Favor (te_pa_actions_resume)
+                        "te_pa_ch_until", "te_pa_ch_legit_until", "te_pa_ch_fv_month",
                         # (not te_pa_bet_until: a patronage wager's is kept and moved, an election wager's goes with
                         # its campaign, te_pa_politics_teardown's te_pa_bet_form 1 walk)
                         # a state's,

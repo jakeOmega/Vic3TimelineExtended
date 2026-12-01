@@ -847,8 +847,9 @@ class ResumeTest(unittest.TestCase):
 
     ON_FIRM = {"te_pa_case_end", "te_pa_inquiry_until", "te_pa_audit_again", "te_pa_suit_immune_until",
                "te_pa_cartel_barred_until", "te_pa_charter_again", "te_pa_suit_again", "te_pa_law_again",
-               # issue #2202: a grandfathered charter's ten years (te_pa_trust_effects.txt)
-               "te_pa_ch_until"}
+               # issue #2202: a grandfathered charter's ten years, and the month grandfathering last earned its
+               # government Favor (te_pa_trust_effects.txt)
+               "te_pa_ch_until", "te_pa_ch_fv_month"}
     # issue #2202: grandfathering's legitimacy cost (te_pa_trust_effects.txt)
     ON_COUNTRY = {"te_pa_move_last", "te_pa_ch_legit_until"}
 

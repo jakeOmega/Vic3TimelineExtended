@@ -96,8 +96,8 @@ hand-set table in ``private_actors_config.py`` (§ 8.1's law table, the sector f
     ``charter_monopoly`` self-check's read).
   - Issue #2202, a law that forbids monopolies (``private_actors_config.MONOPOLY_FORBIDDING``): the effect
     ``te_pa_gen_charter_remove`` (``remove_monopoly`` on the main building type, where the company holds it), the
-    trigger ``te_pa_gen_forbids_monopoly`` and the value ``te_pa_gen_forbidding_law_index`` (country scope), and
-    the country custom loc ``te_pa_gen_forbidding_law_name``.
+    trigger ``te_pa_gen_forbids_monopoly``, the values ``te_pa_gen_forbidding_law_index`` and
+    ``te_pa_gen_forbidding_law_set`` (country scope), and the country custom loc ``te_pa_gen_forbidding_law_name``.
 * Technology (plan Task 7; spec § 10): ``add_technology_progress`` takes a literal amount, and script has no technology
   iterator and no link from a key to a technology, so every technology gets its rules here, on covert tech theft's
   pattern (``gen_covert_tech_theft.py``). Technologies are numbered by key from 1 over every researchable one
@@ -2140,6 +2140,17 @@ def render_monopoly_law_index(plan: Plan) -> str:
     return _block(lines + ["}"])
 
 
+def render_monopoly_law_set(plan: Plan) -> str:
+    lines = ["# Issue #2202. Scope: a country. Which laws that forbid monopolies are in force, a bit a law in",
+             "# MONOPOLY_FORBIDDING's order (1, 2, 4, ...), 0 when none. te_pa_ch_keep_all stamps it on the country",
+             "# (te_pa_ch_laws); the charter_grandfathered self-check reads no firm of a country where it has changed",
+             "# since (a law joining or replacing the other strips the monopolies again: te_pa_ch_sc_clean).",
+             "te_pa_gen_forbidding_law_set = {", "\tvalue = 0"]
+    for position, law in enumerate(monopoly_forbidding_laws(plan)):
+        lines.append(f"\tif = {{ limit = {{ has_law = law_type:{law.key} }} add = {2 ** position} }}")
+    return _block(lines + ["}"])
+
+
 def render_monopoly_law_name(plan: Plan) -> str:
     lines = ["# Issue #2202. The first law in force that forbids monopolies, by its own name (MONOPOLY_FORBIDDING's",
              "# order), read live from a country: [Country.GetCustom('te_pa_gen_forbidding_law_name')] (te_pa.5, the",
@@ -4002,6 +4013,7 @@ def render_values(plan: Plan) -> str:
     parts.append(PETITION_PREAMBLE + render_tariff_values(plan))
     parts.append(render_petition_values(plan))
     parts.append(render_monopoly_law_index(plan))
+    parts.append(render_monopoly_law_set(plan))
     parts.append(render_research_values(plan))
     parts.append(render_standing_values(plan))
     parts.append(render_favor(plan)[0])

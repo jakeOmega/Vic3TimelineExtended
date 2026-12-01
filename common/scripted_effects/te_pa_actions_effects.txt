@@ -730,6 +730,7 @@ te_pa_actions_resume = {
 		te_pa_month_shift = { VAR = te_pa_suit_again }
 		te_pa_month_shift = { VAR = te_pa_law_again }
 		te_pa_month_shift = { VAR = te_pa_ch_until }
+		te_pa_month_shift = { VAR = te_pa_ch_fv_month }
 	}
 }
 

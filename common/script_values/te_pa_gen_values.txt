@@ -22501,6 +22501,16 @@ te_pa_gen_forbidding_law_index = {
 	else_if = { limit = { has_law = law_type:law_laissez_faire } value = 6 }
 }
 
+# Issue #2202. Scope: a country. Which laws that forbid monopolies are in force, a bit a law in
+# MONOPOLY_FORBIDDING's order (1, 2, 4, ...), 0 when none. te_pa_ch_keep_all stamps it on the country
+# (te_pa_ch_laws); the charter_grandfathered self-check reads no firm of a country where it has changed
+# since (a law joining or replacing the other strips the monopolies again: te_pa_ch_sc_clean).
+te_pa_gen_forbidding_law_set = {
+	value = 0
+	if = { limit = { has_law = law_type:law_trust_busting } add = 1 }
+	if = { limit = { has_law = law_type:law_laissez_faire } add = 2 }
+}
+
 # Scope: a country. The number of the technology it is researching (every researchable technology by key, from 1),
 # while it lacks it and holds its prerequisites, named rather than read through can_research, as covert tech
 # theft's current-research branch is (a save can research a technology whose prerequisite came later, #1244); 0

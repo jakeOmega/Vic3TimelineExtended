@@ -170,7 +170,7 @@ class DetectionTest(unittest.TestCase):
 
     def test_the_mark_goes_with_the_last_such_law_and_with_the_answer(self):
         body = flat(self.body)
-        self.assertIn("else_if = { limit = { has_variable = te_pa_ch_asked } remove_variable = te_pa_ch_asked }", body)
+        self.assertIn("else = { te_pa_drop = { VAR = te_pa_ch_asked } te_pa_drop = { VAR = te_pa_ch_laws } }", body)
         for name in ("te_pa_ch_end_all", "te_pa_ch_keep_all"):
             with self.subTest(name=name):
                 self.assertIn("te_pa_drop = { VAR = te_pa_ch_asked }", block(TRUST_EFFECTS, name))
@@ -247,13 +247,16 @@ class KeepTest(unittest.TestCase):
         for line in ("limit = { te_pa_ch_undecided = yes }",
                      "set_variable = { name = te_pa_ch_until value = te_pa_ch_until_value }",
                      "te_pa_gen_charter_grant = yes",
-                     "te_pa_favor_set = { BY = te_pa_favor_charter WHY = earned }",
-                     "save_scope_value_as = { name = te_pa_l_size value = te_pa_favor_charter }",
                      "te_pa_ledger_firm = { VERB = 256 }",
                      "te_pa_row_sync = yes"):
             with self.subTest(line=line):
                 self.assertIn(line, self.loop)
-        self.assertLess(self.loop.index("te_pa_l_size"), self.loop.index("VERB = 256"))
+        # the Favor, its stamp and the line's size only where it is due (FavorOnceTest)
+        self.assertIn("clear_saved_scope = te_pa_l_size if = { limit = { te_pa_ch_fv_due = yes } "
+                      "set_variable = { name = te_pa_ch_fv_month value = te_history_month_index } "
+                      "te_pa_favor_set = { BY = te_pa_favor_charter WHY = earned } "
+                      "save_scope_value_as = { name = te_pa_l_size value = te_pa_favor_charter } } "
+                      "te_pa_ledger_firm = { VERB = 256 }", self.loop)
 
     def test_not_a_new_grant(self):
         # the record of a charter is kept, not granted again: no Connections, no new charter mark, no charter Favor wait
@@ -278,9 +281,13 @@ class KeepTest(unittest.TestCase):
                       "value = te_pa_ch_legit_until_value } }", outside)
 
     def test_the_tooltips_say_it(self):
-        for key in ("te_pa_ch_keep_tt", "te_pa_ch_keep_favor_tt"):
+        for key in ("te_pa_ch_keep_tt", "te_pa_ch_keep_favor_tt", "te_pa_ch_keep_favor_some_tt",
+                    "te_pa_ch_keep_favor_none_tt"):
             with self.subTest(key=key):
                 self.assertIn(f"custom_tooltip = {key}", self.body)
+
+    def test_the_country_stamps_the_laws_it_grandfathers_under(self):
+        self.assertIn("set_variable = { name = te_pa_ch_laws value = te_pa_gen_forbidding_law_set }", self.body)
 
     def test_no_price_with_nothing_to_keep(self):
         # a second te_pa.5 answered after the first finds every charter decided: no legitimacy, no approval
@@ -501,7 +508,9 @@ class RuleAndClearTest(unittest.TestCase):
 
 
 class SelfCheckTest(unittest.TestCase):
-    """charter_grandfathered: armed after a month's grant, read two months on before the grant; every global goes."""
+    """charter_grandfathered: armed after a month's grant on a firm whose window is clean; read at every monthly walk
+    of it after, before the grant, a miss counted where the monopoly is gone; the verdict after te_pa_ch_sc_months
+    readings, OK only with none missed; disarmed where the window is spoilt or the charter stops being grandfathered."""
 
     @classmethod
     def setUpClass(cls):
@@ -511,41 +520,162 @@ class SelfCheckTest(unittest.TestCase):
         cls.body = body
 
     def test_read_before_the_grant_armed_after(self):
-        read = self.later.index("te_history_month_index >= global_var:te_pa_sc_chg_due")
+        read = self.later.index("change_global_variable = { name = te_pa_sc_chg_reads add = 1 }")
         grant = self.later.index("te_pa_gen_charter_grant = yes")
         arm = self.later.index("set_global_variable = { name = te_pa_sc_chg_firm value = this }")
         self.assertLess(read, grant)
         self.assertLess(grant, arm)
 
-    def test_both_verdicts_and_the_pairs(self):
+    def test_a_miss_is_counted_and_the_verdict_waits_for_the_window(self):
+        later = flat(self.later)
+        self.assertIn("if = { limit = { te_pa_gen_charter_held = no } change_global_variable = { name = "
+                      "te_pa_sc_chg_miss add = 1 } }", later)
+        self.assertIn("limit = { global_var:te_pa_sc_chg_reads >= te_pa_ch_sc_months }", later)
+        self.assertIn("limit = { global_var:te_pa_sc_chg_miss ?= 0 }", later)
+        # a year and a month, so a yearly strip falls inside it
+        self.assertEqual(values(TRUST_VALUES)["te_pa_ch_sc_months"], "13")
+
+    def test_both_verdicts_say_what_was_read(self):
         later = self.later
-        self.assertIn('debug_log = "TE_SELF_CHECK OK charter_grandfathered', later)
-        self.assertIn('debug_log = "TE_SELF_CHECK BROKEN charter_grandfathered', later)
+        for verdict in ("OK", "BROKEN"):
+            with self.subTest(verdict=verdict):
+                line = later[later.index(f'debug_log = "TE_SELF_CHECK {verdict} charter_grandfathered'):]
+                line = line[:line.index("\n")]
+                self.assertIn("readings=[GetGlobalVariable('te_pa_sc_chg_reads').GetValue|0]", line)
+                self.assertIn("missed=[GetGlobalVariable('te_pa_sc_chg_miss').GetValue|0]", line)
+        ok = later[later.index("TE_SELF_CHECK OK charter_grandfathered"):]
+        self.assertIn("held at every monthly reading for that many months", ok[:ok.index("\n")])
         self.assertIn("Fallback:", later[later.index("BROKEN charter_grandfathered"):])
+
+    def test_every_global_goes(self):
         sets = set(re.findall(r"set_global_variable = \{ name = (te_pa_sc_chg_\w+)", self.body))
         removed = set(re.findall(r"remove_global_variable = (te_pa_sc_chg_\w+)", self.body))
         self.assertEqual(sets - {"te_pa_sc_chg_done"}, removed)
-        self.assertIn("te_pa_sc_chg_done", sets)
-        # due two months on
-        self.assertIn("change_global_variable = { name = te_pa_sc_chg_due add = 2 }", later)
+        self.assertEqual(removed, {"te_pa_sc_chg_firm", "te_pa_sc_chg_reads", "te_pa_sc_chg_miss"})
+        # every disarm takes all three
+        body = flat(self.body)
+        self.assertEqual(body.count("remove_global_variable = te_pa_sc_chg_firm remove_global_variable = "
+                                    "te_pa_sc_chg_reads remove_global_variable = te_pa_sc_chg_miss"),
+                         body.count("remove_global_variable = te_pa_sc_chg_firm"))
 
     def test_disarmed_when_the_firm_is_no_longer_grandfathered(self):
         body = flat(self.body)
         self.assertIn("if = { limit = { has_global_variable = te_pa_sc_chg_firm NOT = { global_var:te_pa_sc_chg_firm ?= "
-                      "{ te_pa_ch_grandfathered = yes } } } remove_global_variable = te_pa_sc_chg_firm "
-                      "remove_global_variable = te_pa_sc_chg_due }", body)
+                      "{ te_pa_ch_grandfathered = yes } } } remove_global_variable = te_pa_sc_chg_firm", body)
+        # and at once, in the walk, where its sunset is dropped or its ten years are out: a law back in a later
+        # pulse would grandfather it again with its readings still counting
+        self.assertIn("if = { limit = { has_global_variable = te_pa_sc_chg_firm this = global_var:te_pa_sc_chg_firm "
+                      "OR = { owner = { te_pa_gen_forbids_monopoly = no } te_pa_wait_over = { VAR = te_pa_ch_until } } "
+                      "} remove_global_variable = te_pa_sc_chg_firm", body)
+
+    def test_a_spoilt_window_disarms_and_never_arms(self):
+        later = flat(self.later)
+        self.assertIn("if = { limit = { te_pa_ch_sc_clean = no } remove_global_variable = te_pa_sc_chg_firm", later)
+        arm = later[later.index("te_pa_gen_charter_grant = yes"):]
+        self.assertIn("te_pa_ch_sc_clean = yes", arm[:arm.index("set_global_variable = { name = te_pa_sc_chg_firm")])
+        self.assertLess(later.index("save_scope_as = te_pa_ch_sc_firm"), later.index("te_pa_ch_sc_clean"))
+
+    def test_a_new_stamp_never_hides_a_change_in_the_laws(self):
+        # te_pa_ch_keep_all restamps te_pa_ch_laws: where the laws changed since, it disarms an armed firm of its
+        # country first, or that firm's next reading would count the new law's strip as a miss
+        keep = flat(block(TRUST_EFFECTS, "te_pa_ch_keep_all"))
+        disarm = keep.index("if = { limit = { has_variable = te_pa_ch_laws NOT = { var:te_pa_ch_laws = "
+                            "te_pa_gen_forbidding_law_set } has_global_variable = te_pa_sc_chg_firm "
+                            "global_var:te_pa_sc_chg_firm ?= { owner = scope:te_pa_home } } "
+                            "remove_global_variable = te_pa_sc_chg_firm remove_global_variable = te_pa_sc_chg_reads "
+                            "remove_global_variable = te_pa_sc_chg_miss }")
+        self.assertLess(disarm, keep.index("set_variable = { name = te_pa_ch_laws"))
+
+    def test_the_clean_window(self):
+        clean = flat(block(TRUST_TRIGGERS, "te_pa_ch_sc_clean"))
+        # its main building type known, the country's laws that forbid monopolies as it grandfathered under, and no
+        # other grandfathered firm there on the same main building type
+        self.assertIn("te_pa_v_g_main > 0", clean)
+        self.assertIn("owner = { has_variable = te_pa_ch_laws var:te_pa_ch_laws = te_pa_gen_forbidding_law_set", clean)
+        self.assertIn("NOT = { any_company = { te_pa_ch_grandfathered = yes NOT = { this = scope:te_pa_ch_sc_firm } "
+                      "var:te_pa_g_main ?= scope:te_pa_ch_sc_firm.var:te_pa_g_main } }", clean)
+
+    def test_the_law_set_is_a_bit_a_law(self):
+        laws = gen.monopoly_forbidding_laws(plan())
+        rendered = gen.render_monopoly_law_set(plan())
+        for position, law in enumerate(laws):
+            with self.subTest(law=law.key):
+                self.assertIn(f"if = {{ limit = {{ has_law = law_type:{law.key} }} add = {2 ** position} }}", rendered)
+        self.assertIn(rendered.strip().splitlines()[-1], text(GEN_VALUES))
+        self.assertIn("te_pa_gen_forbidding_law_set = {", text(GEN_VALUES))
 
     def test_once_a_game(self):
         flat_later = flat(self.later)
         self.assertEqual(flat_later.count("NOT = { has_global_variable = te_pa_sc_chg_done }"), 2)
+        self.assertIn("set_global_variable = { name = te_pa_sc_chg_done value = 1 }", flat_later)
 
     def test_its_row_in_the_playtest_list(self):
         playtest = (ROOT / "docs/testing/private-actors-playtest.md").read_text(encoding="utf-8")
-        self.assertIn("| `charter_grandfathered`", playtest)
+        row = playtest[playtest.index("| `charter_grandfathered`"):]
+        row = row[:row.index("\n")]
+        self.assertIn("13", row)
+        self.assertIn("missed=0", row)
 
     def test_charter_monopoly_disarms_under_such_a_law(self):
         read = flat(block(DEBUG_EFFECTS, "te_pa_debug_charter_read"))
         self.assertIn("global_var:te_pa_sc_charter_firm ?= { owner = { te_pa_gen_forbids_monopoly = yes } }", read)
+
+
+class FavorOnceTest(unittest.TestCase):
+    """Grandfathering earns its Favor once in te_pa_favor_again_years a firm; the rest of "stand" happens all the same,
+    and nothing promises Favor to a firm that will get none."""
+
+    def test_the_gate_is_the_systems_ten_years(self):
+        due = flat(block(TRUST_TRIGGERS, "te_pa_ch_fv_due"))
+        self.assertEqual(due, "te_pa_ch_fv_due = { OR = { NOT = { has_variable = te_pa_ch_fv_month } "
+                              "var:te_pa_ch_fv_month <= te_pa_fv_again_cut }")
+        cut = flat(block("common/script_values/te_pa_favor_values.txt", "te_pa_fv_again_cut"))
+        self.assertIn("te_pa_favor_again_years", cut)
+        # its own stamp, not the charter grant's
+        self.assertNotIn("te_pa_fv_charter_month", block(TRUST_EFFECTS, "te_pa_ch_keep_all"))
+
+    def test_everything_else_still_happens(self):
+        keep = flat(block(TRUST_EFFECTS, "te_pa_ch_keep_all"))
+        gate = keep.index("if = { limit = { te_pa_ch_fv_due = yes }")
+        gated = keep[gate:keep.index("te_pa_ledger_firm = { VERB = 256 }")]
+        for outside in ("set_variable = { name = te_pa_ch_until", "te_pa_gen_charter_grant = yes",
+                        "te_pa_ledger_firm = { VERB = 256 }", "te_pa_charter_resented",
+                        "name = te_pa_ch_legit_until"):
+            with self.subTest(outside=outside):
+                self.assertIn(outside, keep)
+                self.assertNotIn(outside, gated)
+
+    def test_the_hover_promises_favor_only_where_it_is_paid(self):
+        keep = flat(block(TRUST_EFFECTS, "te_pa_ch_keep_all"))
+        self.assertIn("if = { limit = { te_pa_ch_fv_unpaid_value <= 0 } custom_tooltip = te_pa_ch_keep_favor_tt } "
+                      "else_if = { limit = { te_pa_ch_fv_paying_value > 0 } custom_tooltip = "
+                      "te_pa_ch_keep_favor_some_tt } else = { custom_tooltip = te_pa_ch_keep_favor_none_tt }", keep)
+        for name, due in (("te_pa_ch_fv_paying_value", "yes"), ("te_pa_ch_fv_unpaid_value", "no")):
+            with self.subTest(name=name):
+                self.assertIn(f"limit = {{ te_pa_ch_undecided = yes te_pa_ch_fv_due = {due} }}",
+                              flat(block(TRUST_VALUES, name)))
+        strings = loc()
+        self.assertIn("te_pa_ch_fv_paying_value", strings["te_pa_ch_keep_favor_some_tt"])
+        self.assertIn("te_pa_ch_fv_unpaid_value", strings["te_pa_ch_keep_favor_some_tt"])
+        for key in ("te_pa_ch_keep_favor_some_tt", "te_pa_ch_keep_favor_none_tt"):
+            with self.subTest(key=key):
+                self.assertIn("te_pa_favor_again_years", strings[key])
+
+    def test_the_line_says_none_was_earned(self):
+        custom = text(CUSTOM)
+        variant = custom.index("localization_key = te_pa_ledger_verb_256_none")
+        self.assertIn("var:te_pa_l_size ?= 0", custom[variant - 120:variant])
+        self.assertLess(variant, custom.index("localization_key = te_pa_ledger_verb_256\n"))
+        self.assertIn("te_pa_ledger_verb_256_none", loc())
+
+    def test_the_stamp_resumes_is_cleared_and_kept_across_a_rule_off(self):
+        resume = block(ACTIONS_EFFECTS, "te_pa_actions_resume")
+        self.assertIn("te_pa_month_shift = { VAR = te_pa_ch_fv_month }", resume[resume.index("every_company"):])
+        self.assertIn("te_pa_drop = { VAR = te_pa_ch_fv_month }", block(TRUST_EFFECTS, "te_pa_trust_clear"))
+        import test_rule_off_teardown  # noqa: PLC0415
+        for name in ("te_pa_ch_fv_month", "te_pa_ch_until", "te_pa_ch_legit_until"):
+            with self.subTest(name=name):
+                self.assertIn(name, test_rule_off_teardown.KEPT_ACROSS_RULE_OFF)
 
 
 class LedgerTest(unittest.TestCase):
