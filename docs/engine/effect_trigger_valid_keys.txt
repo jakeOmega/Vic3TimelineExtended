@@ -17,6 +17,7 @@ acceptance_status_4
 acceptance_status_5
 accepted_cultural_minority_check_character_scope
 accepted_cultural_minority_selector_owner_scope_save_scope_as_minority_culture
+acquire_subject_through_treaty
 activate_building
 activate_law
 activate_production_method
@@ -194,6 +195,7 @@ ai_is_regional_objective_local_country
 ai_is_regional_objective_protect_target
 ai_is_regional_objective_state
 ai_is_regional_objective_subjugate_target
+ai_is_threatening_neighbor
 ai_military_reach_coerce
 ai_military_reach_coerce_min_shippable_strength
 ai_military_reach_conquer
@@ -8830,6 +8832,7 @@ selectable_in_lens
 selected
 self_ownership_fraction
 send_interface_message
+separatist_arms_caches_remove_on_state_lost
 sepoy_mutiny_apply_laws_effect
 sepoy_mutiny_bengal_effect_critical
 sepoy_mutiny_bengal_effect_high
@@ -9290,7 +9293,9 @@ total_urbanization
 total_used_principle_levels
 tp_bootlicker_ig_law_preference
 tp_bootlicker_ruler_law_preference
+trade_capacity_delta
 trade_center_construction_allowed
+trade_center_downsizing_allowed
 trait_generation
 trait_value
 traits
@@ -9308,7 +9313,10 @@ transition_off_of_monarchy_effects
 transition_off_of_monarchy_law_effects
 treaty_binding_period_commitment_acceptance
 treaty_categories
+treaty_overlord_infamy_gain_acceptance
 treaty_propose_chance
+treaty_subject_infamy_value
+treaty_subject_recently_acquired_days
 trigger
 trigger_else
 trigger_else_if
