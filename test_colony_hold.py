@@ -123,10 +123,12 @@ class StepTest(unittest.TestCase):
         for site in gss.SITES:
             k = site.key
             with self.subTest(site=k):
-                step = _flat(_block(EFFECTS, f"sr_site_aut_step_{k}"))
+                # A world alone on its own runs the one parameterized step, hold and
+                # declaration; one on the Moon or Mars its own, which name its world's.
+                step = _flat(gss.effect_body(EFFECTS, gss.aut_step_call(site)))
                 self.assertIn(f"if = {{ limit = {{ local_var:sr_aut_peak >= sr_aut_break_level sr_site_peopled_{k} = yes }} "
-                              f"if = {{ limit = {{ sr_site_may_hold_{k} = yes }} sr_site_hold_{k} = yes }} "
-                              f"else = {{ sr_site_declare_{k} = yes }} }}", step)
+                              f"if = {{ limit = {{ sr_site_may_hold_{k} = yes }} {gss.hold_call(site)} }} "
+                              f"else = {{ {gss.declare_call(site)} }} }}", step)
                 self.assertNotIn("sr_aut_break_away", step)
                 # The hold ends once the drift takes it under the break level.
                 self.assertTrue(step.endswith(
@@ -145,14 +147,14 @@ class StepTest(unittest.TestCase):
         for site in gss.SITES:
             k = site.key
             with self.subTest(site=k):
-                hold = _flat(_block(EFFECTS, f"sr_site_hold_{k}"))
+                hold = _flat(gss.effect_body(EFFECTS, gss.hold_call(site)))
                 self.assertTrue(hold.startswith(
                     f"set_global_variable = {{ name = sr_site_autonomy_{k} value = sr_aut_break_level }}"))
                 own = hold.index(f"sr_hold_take_marines = {{ KEY = {k} }}")
                 mates = [hold.index(f"sr_hold_take_marines = {{ KEY = {t.key} }}") for t in gss.world_mates(site)]
                 self.assertTrue(all(own < m for m in mates), "its own marines first")
                 radicals = hold.index("sr_hold_radicals = yes")
-                test = hold.index(f"limit = {{ sr_site_hold_marines_{k} < sr_site_hold_need_{k} }} sr_site_declare_{k} = yes")
+                test = hold.index(f"limit = {{ sr_site_hold_marines_{k} < sr_site_hold_need_{k} }} {gss.declare_call(site)}")
                 self.assertLess(max([own, *mates]), radicals)
                 self.assertLess(radicals, test)
                 # A player hears a hold begin, once, a day later.
@@ -164,7 +166,7 @@ class StepTest(unittest.TestCase):
         for site in gss.SITES:
             k = site.key
             with self.subTest(site=k):
-                declare = _flat(_block(EFFECTS, f"sr_site_declare_{k}"))
+                declare = _flat(gss.effect_body(EFFECTS, gss.declare_call(site)))
                 for t in gss.world_mates(site):
                     self.assertIn(f"if = {{ limit = {{ sr_site_shares = {{ A = {k} B = {t.key} }} "
                                   f"has_global_variable = sr_site_resisting_{t.key} }} "
@@ -180,8 +182,8 @@ class StepTest(unittest.TestCase):
             k = site.key
             with self.subTest(site=k):
                 self.assertIn(f"sr_site_resisting_{k}", gss.slice5_vars(site))
-                for helper in (f"sr_site_set_free_{k}", f"sr_site_transfer_{k}"):
-                    self.assertIn(f"remove_global_variable = sr_site_resisting_{k}", _block(EFFECTS, helper))
+                for helper in (f"sr_site_set_free_{k} = yes", gss.transfer_call(site, "heir")):
+                    self.assertIn(f"remove_global_variable = sr_site_resisting_{k}", gss.effect_body(EFFECTS, helper))
 
 
 class ValuesTest(unittest.TestCase):

@@ -1436,7 +1436,7 @@ sr_site_debug_occupy_at = {
 	if = {
 		limit = { has_global_variable = sr_site_occupier_$KEY$ }
 		sr_site_end_occupation_quiet = { KEY = $KEY$ }
-		sr_site_sync_$KEY$ = yes
+		sr_site_sync = { KEY = $KEY$ }
 	}
 	else_if = {
 		limit = { any_country = { has_war_with = root } }
@@ -1447,7 +1447,7 @@ sr_site_debug_occupy_at = {
 			save_temporary_scope_as = sr_debug_occupier
 		}
 		set_global_variable = { name = sr_site_occupier_$KEY$ value = scope:sr_debug_occupier }
-		sr_site_sync_$KEY$ = yes
+		sr_site_sync = { KEY = $KEY$ }
 	}
 	sr_sites_refresh_players = yes
 }

@@ -1713,7 +1713,7 @@ sr_site_occupy = {
 	set_global_variable = { name = sr_site_occupier_$KEY$ value = this }
 	set_global_variable = { name = sr_site_marines_$KEY$ value = local_var:sr_cb_landed }
 	if = { limit = { has_global_variable = sr_site_bombard_$KEY$ } remove_global_variable = sr_site_bombard_$KEY$ }
-	sr_site_sync_$KEY$ = yes
+	sr_site_sync = { KEY = $KEY$ }
 	sr_site_occupation_notice = { KEY = $KEY$ INDEX = $INDEX$ KIND = 1 }
 	sr_colony_un_on_seizure = yes
 	sr_sites_refresh_players = yes
@@ -1729,7 +1729,7 @@ sr_site_liberate = {
 	sr_site_occupation_notice = { KEY = $KEY$ INDEX = $INDEX$ KIND = 3 }
 	remove_global_variable = sr_site_occupier_$KEY$
 	set_global_variable = { name = sr_site_marines_$KEY$ value = local_var:sr_cb_landed }
-	sr_site_sync_$KEY$ = yes
+	sr_site_sync = { KEY = $KEY$ }
 	sr_sites_refresh_players = yes
 	set_global_variable = { name = sr_cb_log_world value = $INDEX$ }
 	debug_log = "TE_SR_COMBAT world [GetGlobalVariable('sr_cb_log_world').GetValue|0] liberated by [THIS.GetCountry.GetTagName]"
@@ -1749,12 +1749,12 @@ sr_site_take_free = {
 	}
 	remove_global_variable = sr_site_free_$KEY$
 	if = { limit = { has_global_variable = sr_site_suppliers_$KEY$ } remove_global_variable = sr_site_suppliers_$KEY$ }
-	sr_site_clear_ties_$KEY$ = yes
+	sr_site_clear_ties = { KEY = $KEY$ }
 	set_global_variable = { name = sr_site_holder_$KEY$ value = this }
 	set_global_variable = { name = sr_site_autonomy_$KEY$ value = sr_free_seized_autonomy }
 	set_global_variable = { name = sr_site_contact_$KEY$ value = te_history_month_index }
 	set_global_variable = { name = sr_site_marines_$KEY$ value = local_var:sr_cb_landed }
-	sr_site_sync_$KEY$ = yes
+	sr_site_sync = { KEY = $KEY$ }
 	sr_site_gained_quiet = { INDEX = $INDEX$ }
 	if = {
 		limit = { is_player = yes }
@@ -1874,7 +1874,7 @@ sr_site_end_occupation = {
 		remove_global_variable = sr_site_marines_$KEY$
 	}
 	remove_global_variable = sr_site_occupier_$KEY$
-	sr_site_sync_$KEY$ = yes
+	sr_site_sync = { KEY = $KEY$ }
 	sr_sites_refresh_players = yes
 }
 
