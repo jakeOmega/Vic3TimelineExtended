@@ -806,7 +806,8 @@ class TeardownTest(unittest.TestCase):
 class RightsKeptTest(unittest.TestCase):
     """The rule off keeps a rights pledge as it keeps a law pledge (PledgeKeptTest in test_private_actors_petition.py):
     the teardown takes the petition's mark and nothing of the pledge or its ask; the first pulse back shifts each
-    month-stamped pledge variable by the months off, before the month reads a pledge; the wait runs on."""
+    month-stamped pledge variable by the months off, before the month reads a pledge; the wait is kept and moved too
+    (issue #2168)."""
 
     @classmethod
     def setUpClass(cls):
@@ -831,7 +832,7 @@ class RightsKeptTest(unittest.TestCase):
         for name in reached:
             gone |= {v for k, _op, v in walk(self.effects[name][1]) if k in ("VAR", "remove_variable")}
         self.assertFalse(gone & RIGHTS_KEPT, "kept: the pledge's four variables and the ask")
-        # the five years' wait runs on, as the law's own wait does
+        # the five years' wait is kept, and the resume moves it (issue #2168)
         self.assertNotIn("te_pa_rights_again", gone)
         teardown = block(text(RIGHTS_EFFECTS), "te_pa_rights_teardown")
         # the petition's mark goes: a petition awaiting its answer is a declared move, which goes with the rule
@@ -857,7 +858,8 @@ class RightsKeptTest(unittest.TestCase):
         resume = self.effects["te_pa_rights_resume"][1]
         shifted = {dict((kk, vv) for kk, _o, vv in items(v))["VAR"] for k, _op, v in walk(resume)
                    if k == "te_pa_month_shift"}
-        self.assertEqual(shifted, RIGHTS_MONTHS)
+        # and, issue #2168, the wait before a firm's next ask (te_pa_rights_again: the rule off pauses it too)
+        self.assertEqual(shifted, RIGHTS_MONTHS | {"te_pa_rights_again"})
         self.assertLessEqual(RIGHTS_MONTHS, RIGHTS_KEPT)
         body = block(text(RIGHTS_EFFECTS), "te_pa_rights_resume")
         self.assertNotIn("set_variable", body)

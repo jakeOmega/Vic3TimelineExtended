@@ -53,7 +53,7 @@ te_tax_debug.2 = { # REVIEWED 2026-10-03: console-only test event (`event te_tax
 				te_tax_code_in_force = yes
 				NOT = { is_country_type = decentralized }
 			}
-			te_tax_ai_log_step = yes
+			te_tax_ai_log = { WHAT = step }
 			if = {
 				limit = { te_tax_ai_need_ended = yes }
 				set_variable = { name = te_tax_ai_noviable value = 0 }
@@ -87,7 +87,7 @@ te_tax_debug.3 = { # REVIEWED 2026-10-03: console-only test event (`event te_tax
 	immediate = {
 		if = {
 			limit = { te_tax_code_in_force = yes }
-			te_tax_ai_log_step = yes
+			te_tax_ai_log = { WHAT = step }
 			debug_log = "TE_TAX debug: AI pre-score wage=[SCOPE.ScriptValue('te_tax_ai_cost_wage')|2] div=[SCOPE.ScriptValue('te_tax_ai_cost_div')|2] land=[SCOPE.ScriptValue('te_tax_ai_cost_land')|2] head=[SCOPE.ScriptValue('te_tax_ai_cost_head')|2] cons=[SCOPE.ScriptValue('te_tax_ai_cost_cons')|2]; next initiative month=[SCOPE.ScriptValue('te_tax_ai_view_next_month')|0] emergency gate=[SCOPE.ScriptValue('te_tax_ai_emergency_gate_month')|0]; country=[THIS.GetCountry.GetNameNoFormatting]"
 		}
 	}

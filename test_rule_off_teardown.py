@@ -255,9 +255,12 @@ class MonetaryRuleSwitchTest(unittest.TestCase):
                 tools.add(name.removeprefix("cb_"))
         self.assertEqual(len(tools), 5)
         called = {n.key for n in walk(self.leave.children)}
+        # or the shared switch-off, for a tool whose switching off is the modifier alone (2026-11-30)
+        shared = {c.value for n in walk(self.leave.children) if n.key == "banking_effect_tool_off"
+                  for c in n.children if c.key == "TOOL"}
         for tool in sorted(tools):
             with self.subTest(tool=tool):
-                self.assertIn(f"banking_effect_cb_disable_{tool}", called)
+                self.assertTrue(f"banking_effect_cb_disable_{tool}" in called or f"cb_{tool}" in shared, tool)
 
     def requirement_triggers(self, rel: str, article: str) -> list[Node]:
         node = top(rel)[article]
@@ -347,7 +350,42 @@ KEPT_ACROSS_RULE_OFF = {"te_pa_pl_kind", "te_pa_pl_law", "te_pa_pl_good", "te_pa
                         "te_pa_pl_until", "te_pa_pl_begun", "te_pa_pl_speed_month", "te_pa_pl_reminded",
                         "te_pa_pl_set_month", "te_pa_pl_back", "te_pa_pl_back_until",
                         "te_pa_rp_state", "te_pa_rp_host", "te_pa_rp_until", "te_pa_rp_reminded",
-                        "te_pa_cn_ask", "te_pa_cn_ask_host"}
+                        "te_pa_cn_ask", "te_pa_cn_ask_host",
+                        # Issue #2168: every section's waits, which the rule back on resumes (te_pa_resume and
+                        # te_pa_resume_world; test_private_actors_resume.py's SECTIONS): a firm's and a country's,
+                        "te_pa_stall_month", "te_pa_stall_law_month", "te_pa_arb_until", "te_pa_sb_barred_until",
+                        "te_pa_sb_secret_until", "te_pa_lab_again", "te_pa_bold_swing_until", "te_pa_rl_until",
+                        "te_pa_rl_pay_from", "te_pa_rl_paid_month", "te_pa_relief_again", "te_pa_ex_again",
+                        "te_pa_cn_again", "te_pa_pr_pb_until", "te_pa_pr_rv_until", "te_pa_pr_play_until",
+                        "te_pa_pr_again", "te_pa_speed_law_month", "te_pa_speed_month", "te_pa_press_again",
+                        "te_pa_rights_again",
+                        # (not te_pa_bet_until: a patronage wager's is kept and moved, an election wager's goes with
+                        # its campaign, te_pa_politics_teardown's te_pa_bet_form 1 walk)
+                        # a state's,
+                        "te_pa_st_found_q", "te_pa_st_sb_until", "te_pa_st_town_q", "te_pa_st_lift_q",
+                        "te_pa_st_post_q", "te_pa_st_post_back",
+                        # and a concession slot's (te_pa_c<N>_<field>, dropped as te_pa_c$N$_<field>)
+                        *{f"te_pa_c{n}_{field}" for n in ("1", "2", "$N$")
+                          for field in ("q", "bribe", "force", "nat", "back", "pledge", "cm", "cm_x", "inq")}}
+
+
+def pa_effects() -> dict[str, Node]:
+    out: dict[str, Node] = {}
+    for path in sorted((ROOT / "common/scripted_effects").glob("te_pa_*.txt")):
+        out.update(top(str(path.relative_to(ROOT))))
+    return out
+
+
+def reached(effects: dict[str, Node], start: str) -> set[str]:
+    """The scripted effects start calls, itself included, through every te_pa_ effect it names."""
+    seen, todo = set(), [start]
+    while todo:
+        name = todo.pop()
+        if name in seen or name not in effects:
+            continue
+        seen.add(name)
+        todo += [n.key for n in walk(effects[name].children) if n.key in effects]
+    return seen
 
 
 class PrivateActorsTeardownTest(unittest.TestCase):
@@ -438,7 +476,18 @@ class PrivateActorsTeardownTest(unittest.TestCase):
         core = top("common/scripted_effects/te_pa_core_effects.txt")
         self.assertIn("te_pa_rights_resume", keys(core["te_pa_resume"]))
         shifted = {n.value for n in walk(rights["te_pa_rights_resume"].children) if n.key == "VAR"}
-        self.assertEqual(shifted, {"te_pa_rp_until"})
+        # and, issue #2168, the wait before its next ask
+        self.assertEqual(shifted, {"te_pa_rp_until", "te_pa_rights_again"})
+
+    def test_no_teardown_drops_a_kept_wait(self):
+        # Issue #2168: nothing the teardown reaches drops what the rule back on resumes, so off pauses and on resumes
+        effects = pa_effects()
+        teardown = reached(effects, "te_pa_teardown")
+        self.assertIn("te_pa_politics_teardown", teardown)
+        for name in sorted(teardown):
+            with self.subTest(effect=name):
+                dropped = {n.value for n in walk(effects[name].children) if n.key in ("VAR", "remove_variable")}
+                self.assertFalse(dropped & KEPT_ACROSS_RULE_OFF)
 
     def test_the_teardown_takes_the_suits_pressure(self):
         # A cartel suit's pressure on the court (the owner, 2026-11-29): its authority cost comes off the country,

@@ -35,7 +35,7 @@ te_pa_fv_may_oppose = {
 }
 te_pa_fv_side_free = {
 	trigger_if = {
-		limit = { te_pa_gen_stance_enacting < 0 }
+		limit = { te_pa_gen_side_enacting < 0 }
 		te_pa_fv_stood_down = no
 	}
 }
@@ -100,15 +100,16 @@ te_pa_fv_down_open = {
 }
 
 # Review, finding 5: the one opposition test Stand Down and Back This Law read, the politics' own (te_pa_can_stall):
-# against the law (its stance below 0), or its cartel threatened by it, which it defends whatever its stance.
+# against the law, its side below 0: its stance, or its cartel threatened by it, which it defends whatever its stance
+# (issue #2188, te_pa_gen_side_<law>).
 te_pa_fv_opposes = {
-	OR = {
-		te_pa_gen_stance_enacting < 0
-		te_pa_fv_cartel_at_stake = yes
-	}
+	te_pa_gen_side_enacting < 0
 }
+# Its cartel or its charter at stake, for the hovers' cartel line (te_pa_fv_req_down, te_pa_fv_back_terms_tt): a cartel
+# the state knows of (the second review of #2188: one it does not know of would be named by the line, and its side, the
+# price's, is held to neutral), which the law being enacted would outlaw or whose charter it would take.
 te_pa_fv_cartel_at_stake = {
-	te_pa_v_cartel > 0
+	te_pa_holds_known_cartel = yes
 	te_pa_law_threatens_cartel = yes
 }
 

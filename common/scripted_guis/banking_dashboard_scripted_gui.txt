@@ -280,7 +280,7 @@ banking_dash_disable_cb_open_market_ops = {
 	is_shown = { banking_tool_omo_active = yes }
 	ai_is_valid = { always = no }
 	is_valid = { banking_tool_omo_active = yes }
-	effect = { banking_effect_cb_disable_open_market_ops = yes }
+	effect = { banking_effect_tool_off = { TOOL = cb_open_market_ops MODIFIER = banking_open_market_ops } }
 }
 
 banking_dash_enable_cb_moral_suasion = {
@@ -296,7 +296,7 @@ banking_dash_disable_cb_moral_suasion = {
 	is_shown = { banking_tool_moral_suasion_active = yes }
 	ai_is_valid = { always = no }
 	is_valid = { banking_tool_moral_suasion_active = yes }
-	effect = { banking_effect_cb_disable_moral_suasion = yes }
+	effect = { banking_effect_tool_off = { TOOL = cb_moral_suasion MODIFIER = banking_moral_suasion } }
 }
 
 banking_dash_enable_cb_countercyclical_buffer = {
@@ -312,7 +312,7 @@ banking_dash_disable_cb_countercyclical_buffer = {
 	is_shown = { banking_tool_buffer_active = yes }
 	ai_is_valid = { always = no }
 	is_valid = { banking_tool_buffer_active = yes }
-	effect = { banking_effect_cb_disable_countercyclical_buffer = yes }
+	effect = { banking_effect_tool_off = { TOOL = cb_countercyclical_buffer MODIFIER = banking_countercyclical_capital_buffer } }
 }
 
 banking_dash_enable_cb_raise_margin_requirements = {
@@ -328,7 +328,7 @@ banking_dash_disable_cb_raise_margin_requirements = {
 	is_shown = { banking_tool_margin_req_active = yes }
 	ai_is_valid = { always = no }
 	is_valid = { banking_tool_margin_req_active = yes }
-	effect = { banking_effect_cb_disable_raise_margin_requirements = yes }
+	effect = { banking_effect_tool_off = { TOOL = cb_raise_margin_requirements MODIFIER = banking_raise_margin_requirements } }
 }
 
 banking_dash_enable_cb_expand_deposit_guarantee = {
@@ -360,7 +360,7 @@ banking_dash_disable_cb_directed_credit_infrastructure = {
 	is_shown = { banking_tool_directed_active = yes }
 	ai_is_valid = { always = no }
 	is_valid = { banking_tool_directed_active = yes }
-	effect = { banking_effect_cb_disable_directed_credit_infrastructure = yes }
+	effect = { banking_effect_tool_off = { TOOL = cb_directed_credit_infrastructure MODIFIER = banking_directed_credit_infrastructure } }
 }
 
 banking_dash_enable_cb_export_credit_facility = {
@@ -376,7 +376,7 @@ banking_dash_disable_cb_export_credit_facility = {
 	is_shown = { banking_tool_export_credit_active = yes }
 	ai_is_valid = { always = no }
 	is_valid = { banking_tool_export_credit_active = yes }
-	effect = { banking_effect_cb_disable_export_credit_facility = yes }
+	effect = { banking_effect_tool_off = { TOOL = cb_export_credit_facility MODIFIER = banking_export_credit_facility } }
 }
 
 banking_dash_enable_cb_capital_controls_outflow = {
@@ -424,7 +424,7 @@ banking_dash_disable_cb_asset_relief_program = {
 	is_shown = { banking_tool_asset_relief_active = yes }
 	ai_is_valid = { always = no }
 	is_valid = { banking_tool_asset_relief_active = yes }
-	effect = { banking_effect_cb_disable_asset_relief_program = yes }
+	effect = { banking_effect_tool_off = { TOOL = cb_asset_relief_program MODIFIER = banking_asset_relief_program } }
 }
 
 banking_dash_enable_cb_directed_credit_heavy_industry = {
@@ -440,7 +440,7 @@ banking_dash_disable_cb_directed_credit_heavy_industry = {
 	is_shown = { banking_tool_directed_credit_heavy_industry_active = yes }
 	ai_is_valid = { always = no }
 	is_valid = { banking_tool_directed_credit_heavy_industry_active = yes }
-	effect = { banking_effect_cb_disable_directed_credit_heavy_industry = yes }
+	effect = { banking_effect_tool_off = { TOOL = cb_directed_credit_heavy_industry MODIFIER = banking_directed_credit_heavy_industry } }
 }
 
 banking_dash_enable_cb_directed_credit_agriculture = {
@@ -456,7 +456,7 @@ banking_dash_disable_cb_directed_credit_agriculture = {
 	is_shown = { banking_tool_directed_credit_agriculture_active = yes }
 	ai_is_valid = { always = no }
 	is_valid = { banking_tool_directed_credit_agriculture_active = yes }
-	effect = { banking_effect_cb_disable_directed_credit_agriculture = yes }
+	effect = { banking_effect_tool_off = { TOOL = cb_directed_credit_agriculture MODIFIER = banking_directed_credit_agriculture } }
 }
 
 banking_dash_enable_cb_directed_credit_armaments = {
@@ -472,7 +472,7 @@ banking_dash_disable_cb_directed_credit_armaments = {
 	is_shown = { banking_tool_directed_credit_armaments_active = yes }
 	ai_is_valid = { always = no }
 	is_valid = { banking_tool_directed_credit_armaments_active = yes }
-	effect = { banking_effect_cb_disable_directed_credit_armaments = yes }
+	effect = { banking_effect_tool_off = { TOOL = cb_directed_credit_armaments MODIFIER = banking_directed_credit_armaments } }
 }
 
 banking_dash_enable_cb_directed_credit_electrification = {
@@ -488,7 +488,7 @@ banking_dash_disable_cb_directed_credit_electrification = {
 	is_shown = { banking_tool_directed_credit_electrification_active = yes }
 	ai_is_valid = { always = no }
 	is_valid = { banking_tool_directed_credit_electrification_active = yes }
-	effect = { banking_effect_cb_disable_directed_credit_electrification = yes }
+	effect = { banking_effect_tool_off = { TOOL = cb_directed_credit_electrification MODIFIER = banking_directed_credit_electrification } }
 }
 
 banking_dash_enable_cb_reserve_requirements = {
@@ -504,7 +504,7 @@ banking_dash_disable_cb_reserve_requirements = {
 	is_shown = { banking_tool_reserve_requirements_active = yes }
 	ai_is_valid = { always = no }
 	is_valid = { banking_tool_reserve_requirements_active = yes }
-	effect = { banking_effect_cb_disable_reserve_requirements = yes }
+	effect = { banking_effect_tool_off = { TOOL = cb_reserve_requirements MODIFIER = banking_reserve_requirements } }
 }
 
 banking_dash_enable_cb_bank_holiday = {
@@ -536,7 +536,7 @@ banking_dash_disable_cb_bail_in_regime = {
 	is_shown = { banking_tool_bail_in_regime_active = yes }
 	ai_is_valid = { always = no }
 	is_valid = { banking_tool_bail_in_regime_active = yes }
-	effect = { banking_effect_cb_disable_bail_in_regime = yes }
+	effect = { banking_effect_tool_off = { TOOL = cb_bail_in_regime MODIFIER = banking_bail_in_regime } }
 }
 
 banking_dash_enable_ce_plan_revision = {
@@ -552,7 +552,7 @@ banking_dash_disable_ce_plan_revision = {
 	is_shown = { banking_tool_ce_plan_revision_active = yes }
 	ai_is_valid = { always = no }
 	is_valid = { banking_tool_ce_plan_revision_active = yes }
-	effect = { banking_effect_ce_disable_plan_revision = yes }
+	effect = { banking_effect_tool_off = { TOOL = ce_plan_revision MODIFIER = planning_plan_revision } }
 }
 
 banking_dash_enable_ce_target_reduction = {
@@ -584,7 +584,7 @@ banking_dash_disable_ce_consolidation_order = {
 	is_shown = { banking_tool_ce_consolidation_active = yes }
 	ai_is_valid = { always = no }
 	is_valid = { banking_tool_ce_consolidation_active = yes }
-	effect = { banking_effect_ce_disable_consolidation_order = yes }
+	effect = { banking_effect_tool_off = { TOOL = ce_consolidation_order MODIFIER = planning_consolidation_order } }
 }
 
 banking_dash_enable_ce_emergency_allocation = {
@@ -600,7 +600,7 @@ banking_dash_disable_ce_emergency_allocation = {
 	is_shown = { banking_tool_ce_allocation_active = yes }
 	ai_is_valid = { always = no }
 	is_valid = { banking_tool_ce_allocation_active = yes }
-	effect = { banking_effect_ce_disable_emergency_allocation = yes }
+	effect = { banking_effect_tool_off = { TOOL = ce_emergency_allocation MODIFIER = planning_emergency_allocation } }
 }
 
 banking_dash_enable_ce_strategic_stockpile = {
@@ -616,7 +616,7 @@ banking_dash_disable_ce_strategic_stockpile = {
 	is_shown = { banking_tool_ce_stockpile_active = yes }
 	ai_is_valid = { always = no }
 	is_valid = { banking_tool_ce_stockpile_active = yes }
-	effect = { banking_effect_ce_disable_strategic_stockpile = yes }
+	effect = { banking_effect_tool_off = { TOOL = ce_strategic_stockpile MODIFIER = planning_strategic_stockpile } }
 }
 
 banking_dash_enable_ce_distribution_upgrade = {
@@ -632,7 +632,7 @@ banking_dash_disable_ce_distribution_upgrade = {
 	is_shown = { banking_tool_ce_distribution_active = yes }
 	ai_is_valid = { always = no }
 	is_valid = { banking_tool_ce_distribution_active = yes }
-	effect = { banking_effect_ce_disable_distribution_upgrade = yes }
+	effect = { banking_effect_tool_off = { TOOL = ce_distribution_upgrade MODIFIER = planning_distribution_upgrade } }
 }
 
 banking_dash_enable_ce_admin_campaign = {
@@ -664,7 +664,7 @@ banking_dash_disable_ce_coordination_protocol = {
 	is_shown = { banking_tool_ce_coordination_active = yes }
 	ai_is_valid = { always = no }
 	is_valid = { banking_tool_ce_coordination_active = yes }
-	effect = { banking_effect_ce_disable_coordination_protocol = yes }
+	effect = { banking_effect_tool_off = { TOOL = ce_coordination_protocol MODIFIER = planning_coordination_protocol } }
 }
 
 banking_dash_enable_ce_invest_pool_inject = {
@@ -728,7 +728,7 @@ banking_dash_disable_cw_capital_plan = {
 	is_shown = { banking_tool_cw_capital_plan_active = yes }
 	ai_is_valid = { always = no }
 	is_valid = { banking_tool_cw_capital_plan_active = yes }
-	effect = { banking_effect_cw_disable_capital_plan = yes }
+	effect = { banking_effect_tool_off = { TOOL = cw_capital_plan MODIFIER = cooperative_capital_plan } }
 }
 
 banking_dash_enable_cw_credit_expansion = {
@@ -744,7 +744,7 @@ banking_dash_disable_cw_credit_expansion = {
 	is_shown = { banking_tool_cw_credit_active = yes }
 	ai_is_valid = { always = no }
 	is_valid = { banking_tool_cw_credit_active = yes }
-	effect = { banking_effect_cw_disable_credit_expansion = yes }
+	effect = { banking_effect_tool_off = { TOOL = cw_credit_expansion MODIFIER = cooperative_credit_expansion } }
 }
 
 banking_dash_enable_cw_council_directive = {
@@ -760,7 +760,7 @@ banking_dash_disable_cw_council_directive = {
 	is_shown = { banking_tool_cw_directive_active = yes }
 	ai_is_valid = { always = no }
 	is_valid = { banking_tool_cw_directive_active = yes }
-	effect = { banking_effect_cw_disable_council_directive = yes }
+	effect = { banking_effect_tool_off = { TOOL = cw_council_directive MODIFIER = cooperative_council_directive } }
 }
 
 banking_dash_enable_cw_consumption_ceiling = {
@@ -792,7 +792,7 @@ banking_dash_disable_cw_solidarity_campaign = {
 	is_shown = { banking_tool_cw_solidarity_active = yes }
 	ai_is_valid = { always = no }
 	is_valid = { banking_tool_cw_solidarity_active = yes }
-	effect = { banking_effect_cw_disable_solidarity_campaign = yes }
+	effect = { banking_effect_tool_off = { TOOL = cw_solidarity_campaign MODIFIER = cooperative_solidarity_campaign } }
 }
 
 banking_dash_enable_cw_worker_buyout = {
@@ -808,7 +808,7 @@ banking_dash_disable_cw_worker_buyout = {
 	is_shown = { banking_tool_cw_buyout_active = yes }
 	ai_is_valid = { always = no }
 	is_valid = { banking_tool_cw_buyout_active = yes }
-	effect = { banking_effect_cw_disable_worker_buyout = yes }
+	effect = { banking_effect_tool_off = { TOOL = cw_worker_buyout MODIFIER = cooperative_worker_buyout } }
 }
 
 banking_dash_enable_cb_restrict_inflows = {
@@ -823,7 +823,7 @@ banking_dash_disable_cb_restrict_inflows = {
 	is_shown = { banking_tool_restrict_inflows_active = yes }
 	ai_is_valid = { always = no }
 	is_valid = { banking_tool_restrict_inflows_active = yes }
-	effect = { banking_effect_cb_disable_restrict_inflows = yes }
+	effect = { banking_effect_tool_off = { TOOL = cb_restrict_inflows MODIFIER = banking_restrict_inflows } }
 }
 
 banking_dash_enable_cb_sterilize_inflows = {
@@ -869,7 +869,7 @@ banking_dash_disable_cb_fx_surrender = {
 	is_shown = { banking_tool_fx_surrender_active = yes }
 	ai_is_valid = { always = no }
 	is_valid = { banking_tool_fx_surrender_active = yes }
-	effect = { banking_effect_cb_disable_fx_surrender = yes }
+	effect = { banking_effect_tool_off = { TOOL = cb_fx_surrender MODIFIER = banking_fx_surrender } }
 }
 
 banking_dash_enable_cb_emergency_import_financing = {

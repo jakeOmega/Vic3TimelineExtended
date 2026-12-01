@@ -19,6 +19,11 @@ te_pa_v_out_pricier = { value = 0 if = { limit = { has_variable = te_pa_g_out_pr
 te_pa_v_tech_gap = { value = 0 if = { limit = { has_variable = te_pa_g_tech_gap } value = var:te_pa_g_tech_gap } }
 te_pa_v_law_worst = { value = 0 if = { limit = { has_variable = te_pa_g_law_worst } value = var:te_pa_g_law_worst } }
 te_pa_v_law_enacting = { value = 0 if = { limit = { has_variable = te_pa_g_law_enacting } value = var:te_pa_g_law_enacting } }
+# Its side on the law being enacted (issue #2188: its stance, or at most -2 where the law would outlaw its cartel or take
+# its monopoly charter), the pick's (te_pa_gen_law_pick_enacting): what counts it for or against, and the goal's
+# pressure from that law and its reason (the second review of #2188, so the row never says a law it is against would
+# favor it). te_pa_v_law_enacting, the stance, is a labor law's pressure only (te_pa_p_labor_law), where the two agree.
+te_pa_v_side_enacting = { value = 0 if = { limit = { has_variable = te_pa_g_law_side_enacting } value = var:te_pa_g_law_side_enacting } }
 te_pa_v_law_best = { value = 0 if = { limit = { has_variable = te_pa_g_law_best } value = var:te_pa_g_law_best } }
 te_pa_v_trade = { value = 0 if = { limit = { has_variable = te_pa_trade } value = var:te_pa_trade } }
 # Boldness, the executive's temperament with the country's swing after a Rescue or a Let it fail (Task 8, § 11.2,
@@ -69,8 +74,8 @@ te_pa_trade_burden_value = {
 # The same for a trade policy closed to trade being enacted (Isolationism and its variants: the generated
 # te_pa_gen_trade_enacting_closed), by its stance against protection. The trade policies a firm may ask for are in
 # the law pick (private_actors_config.TRADE_POLICIES, the owner's of 2026-11-29), so their enactment is read once,
-# there, as its stance on the move (te_pa_v_law_enacting): an exporter is against Mercantilism enacted from Free
-# Trade and for it enacted from Protectionism.
+# there, as its stance on the move (te_pa_v_side_enacting, its stance for a trade policy): an exporter is against
+# Mercantilism enacted from Free Trade and for it enacted from Protectionism.
 te_pa_trade_enacting_burden_value = {
 	value = 0
 	if = { limit = { owner = { te_pa_gen_trade_enacting_closed = yes } } subtract = te_pa_v_trade }
@@ -256,18 +261,19 @@ te_pa_p_law_trade = {
 	multiply = te_pa_p_law_trade_per
 }
 
-# A law being enacted that burdens it (the law table's stance, or the trade policy's), 0-70.
+# A law being enacted that burdens it (its side on it, te_pa_v_side_enacting: the law table's stance, or against where
+# the law would outlaw its cartel or take its charter; or the trade policy's), 0-70.
 te_pa_p_law_enacting_against = {
 	value = 0
-	subtract = te_pa_v_law_enacting
+	subtract = te_pa_v_side_enacting
 	min = te_pa_trade_enacting_burden_value
 	min = 0
 	multiply = te_pa_p_law_enacting_per
 }
 
-# A law being enacted that favors it, 0-40.
+# A law being enacted that favors it (its side, as above), 0-40.
 te_pa_p_law_enacting_for = {
-	value = te_pa_v_law_enacting
+	value = te_pa_v_side_enacting
 	min = 0
 	multiply = te_pa_p_law_enacting_favor_per
 }

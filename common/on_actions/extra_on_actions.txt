@@ -59,7 +59,7 @@ te_banking_law_change_cleanup = {
 			# if a new lawgroup_monetary_policy law that does NOT grant
 			# country_can_create_unbacked_money_bool is ever introduced.
 			#
-			# It runs through banking_effect_cb_disable_open_market_ops, the same effect
+			# It runs through banking_effect_tool_off (TOOL = cb_open_market_ops), the same effect
 			# cb_disable_open_market_ops and the dashboard call, not a bare
 			# remove_modifier: the points come back either way (they are the modifier's
 			# own country_banking_intervention_max_add = -4), but only the shared effect
@@ -88,7 +88,7 @@ te_banking_law_change_cleanup = {
 						is_enacting_law = law_type:law_decentralized_cryptocurrency
 					}
 				}
-				banking_effect_cb_disable_open_market_ops = yes
+				banking_effect_tool_off = { TOOL = cb_open_market_ops MODIFIER = banking_open_market_ops }
 			}
 		}
 

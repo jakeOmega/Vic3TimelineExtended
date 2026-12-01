@@ -234,16 +234,12 @@ te_pa_fv_ease_left = {
 }
 
 # Review, finding 5: the stance Stand Down and Back This Law price, the one opposition test's (te_pa_fv_opposes): its
-# own on the law being enacted, or at most -2 where its cartel is at stake (it would stall and spend in full to defend
-# the cartel whatever its stance, te_pa_can_stall, te_pa_back_side_full), so a cartel defender is priced as the most
-# opposed firm.
-te_pa_fv_cartel_stance = -2
+# side on the law being enacted, its own stance or at most -2 where its cartel is at stake (it would stall and spend in
+# full to defend the cartel whatever its stance, te_pa_can_stall, te_pa_back_side_full), so a cartel defender is priced
+# as the most opposed firm. Issue #2188: the side is the generated one every politics reader shares
+# (te_pa_gen_side_enacting; private_actors_config.CARTEL_SIDE), no longer a copy here.
 te_pa_fv_stance_read = {
-	value = te_pa_gen_stance_enacting
-	if = {
-		limit = { te_pa_fv_cartel_at_stake = yes }
-		max = te_pa_fv_cartel_stance
-	}
+	value = te_pa_gen_side_enacting
 }
 
 # Stand Down: base 10, times its stance against (1 or 2).

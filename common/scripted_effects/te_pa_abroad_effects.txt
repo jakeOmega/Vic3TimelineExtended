@@ -20,7 +20,9 @@
 #                         identity (a country establishes a company type once)
 #   te_pa_c<N>_kind       1 in a country (informal empire), 2 in a decentralized nation (the frontier)
 #   te_pa_c<N>_stand      its Standing with the host, 0-100     te_pa_c<N>_spent  what it spent on it (fading)
-#   te_pa_c<N>_inv        the Involvement it has added (Task 10's Forbid takes it back)
+#   te_pa_c<N>_inv        the Involvement it has added in all (its cap reads it; to a protector too)
+#   te_pa_c<N>_inv_left   what of what it added to its home could still remain, faded at the engine's rate from the
+#                         month te_pa_c<N>_inv_m (issue #2171): what Task 10's Forbid takes back
 #   te_pa_c<N>_q          the month its firm last wrote it (a slot left unwritten decays in the state pulse)
 #   te_pa_c<N>_bribe, _force  the month until which a bribe, hired men, hold its Trouble down
 #   te_pa_c<N>_rival      quarters a rivalry it is winning has run    te_pa_c<N>_nat  nationalization's trouble until
@@ -1183,6 +1185,10 @@ te_pa_cn_host_add = {
 # none: its home took back what it built when it ordered it out (te_pa_pr_take_back), and an add now would have no
 # source the home could see (§ 12.2 rule 1). Nor one with no legal basis this quarter (te_pa_cn_w_basis, read before
 # it): what the basis licensed goes with it (plan P8), and a concession wearing down builds its home no presence.
+# Issue #2171, the engine's bounds (0 to 10,000; te_pa_abroad_values.txt): each add is held to the room the country's
+# tier in the region leaves below 10,000 (te_pa_cn_inv_hold: none at Hegemonic), and what of it reached its home is
+# kept apart as the take-back's tally, faded at the engine's rate before each add (te_pa_cn_inv_fade). The total added
+# (te_pa_c<N>_inv, the cap's and the Abroad row's figure) counts what was added, to the protector too.
 te_pa_cn_involve = {
 	set_variable = { name = te_pa_cn_w_add value = te_pa_cn_inv_quarter_value }
 	if = {
@@ -1202,28 +1208,68 @@ te_pa_cn_involve = {
 			}
 			# Task 10: under a protector's flag, the protector takes the Involvement it builds (§ 7.5); its line (148)
 			# named the firm when it passed, and the Abroad rows show the flag.
-			var:te_pa_cn_w_prot = {
-				add_involvement = {
-					strategic_region = scope:te_pa_cn_region
-					value = scope:te_pa_cn_state.var:te_pa_cn_w_add
+			var:te_pa_cn_w_prot = { save_scope_as = te_pa_inv_to }
+			te_pa_cn_inv_hold = yes
+			if = {
+				limit = { var:te_pa_cn_w_add > 0 }
+				var:te_pa_cn_w_prot = {
+					add_involvement = {
+						strategic_region = scope:te_pa_cn_region
+						value = scope:te_pa_cn_state.var:te_pa_cn_w_add
+					}
 				}
+				set_variable = { name = te_pa_cn_w_inv value = te_pa_cn_inv_after }
 			}
-			set_variable = { name = te_pa_cn_w_inv value = te_pa_cn_inv_after }
 		}
 		else_if = {
 			limit = { exists = scope:te_pa_cn_region }
-			te_pa_debug_inv_arm = yes
-			scope:te_pa_home = {
-				add_involvement = {
-					strategic_region = scope:te_pa_cn_region
-					value = scope:te_pa_cn_state.var:te_pa_cn_w_add
+			scope:te_pa_home = { save_scope_as = te_pa_inv_to }
+			te_pa_cn_inv_hold = yes
+			if = {
+				limit = { var:te_pa_cn_w_add > 0 }
+				te_pa_debug_inv_arm = yes
+				scope:te_pa_home = {
+					add_involvement = {
+						strategic_region = scope:te_pa_cn_region
+						value = scope:te_pa_cn_state.var:te_pa_cn_w_add
+					}
 				}
+				set_variable = { name = te_pa_cn_w_inv value = te_pa_cn_inv_after }
+				te_pa_cn_inv_fade = { N = $N$ }
+				set_variable = { name = te_pa_c$N$_inv_left value = te_pa_cn_inv_left_after_$N$ }
+				te_pa_debug_inv_read = yes
 			}
-			set_variable = { name = te_pa_cn_w_inv value = te_pa_cn_inv_after }
-			te_pa_debug_inv_read = yes
 		}
 	}
 	remove_variable = te_pa_cn_w_add
+}
+
+# State scope, the slot loaded (scope:te_pa_cn_region its region, scope:te_pa_inv_to the country the add goes to;
+# issue #2171). The quarter's add (te_pa_cn_w_add) is held to the room that country's tier there leaves below the
+# engine's 10,000 (te_pa_inv_room: 0 at Hegemonic, 1,000 at Pervasive), and fix_inv_add reads the first add made at
+# Pervasive or above.
+te_pa_cn_inv_hold = {
+	scope:te_pa_cn_region = { save_scope_as = te_pa_inv_region }
+	set_variable = { name = te_pa_inv_ask value = var:te_pa_cn_w_add }
+	set_variable = { name = te_pa_cn_w_add value = { value = var:te_pa_cn_w_add max = te_pa_inv_room_at } }
+	te_pa_debug_fix_inv_add = { ADD = te_pa_cn_w_add }
+	remove_variable = te_pa_inv_ask
+}
+
+# State scope, slot N (issue #2171). What could still remain of the Involvement the concession added to its home
+# (te_pa_c<N>_inv_left) fades by the engine's decay, te_pa_inv_fade_month for each month since it was last faded
+# (te_pa_c<N>_inv_m), never below 0. Before each add and before the take-back, so the take-back never takes more
+# than what an interest above its target has kept of the adds; one below its target keeps more, and the take-back
+# leaves it. The month is never moved on by te_pa_resume_world: the engine's decay runs while the rule is off.
+te_pa_cn_inv_fade = {
+	if = {
+		limit = {
+			has_variable = te_pa_c$N$_inv_left
+			has_variable = te_pa_c$N$_inv_m
+		}
+		set_variable = { name = te_pa_c$N$_inv_left value = te_pa_cn_inv_left_faded_$N$ }
+	}
+	set_variable = { name = te_pa_c$N$_inv_m value = te_history_month_index }
 }
 
 # State scope, the frontier concession loaded (scope:te_pa_home). Its trading post (§ 7.1: it "speeds any colony its
@@ -1632,6 +1678,9 @@ te_pa_cn_slot_drop = {
 	te_pa_drop = { VAR = te_pa_c$N$_stand }
 	te_pa_drop = { VAR = te_pa_c$N$_spent }
 	te_pa_drop = { VAR = te_pa_c$N$_inv }
+	# Issue #2171: the take-back's tally and the month it was faded.
+	te_pa_drop = { VAR = te_pa_c$N$_inv_left }
+	te_pa_drop = { VAR = te_pa_c$N$_inv_m }
 	te_pa_drop = { VAR = te_pa_c$N$_q }
 	te_pa_drop = { VAR = te_pa_c$N$_bribe }
 	te_pa_drop = { VAR = te_pa_c$N$_force }
@@ -2468,6 +2517,34 @@ te_pa_abroad_teardown = {
 			clear_global_variable_list = te_pa_post_states
 		}
 	}
+}
+
+# Country scope, te_pa_resume (scope:te_pa_home saved, te_pa_off_gap the months the rule was off; issue #2168). Off
+# pauses and on resumes: a host's year between expulsions (te_pa_ex_again, the country's: the teardown's te_pa_ex_clear
+# sets it for an expulsion under way) and each firm's wait before it looks abroad again (te_pa_cn_again) move on by
+# the gap. The concessions' own months are on their states: te_pa_abroad_state_resume.
+te_pa_abroad_resume = {
+	te_pa_month_shift = { VAR = te_pa_ex_again }
+	every_company = {
+		limit = { has_variable = te_pa_cn_again }
+		te_pa_month_shift = { VAR = te_pa_cn_again }
+	}
+}
+
+# State scope, te_pa_resume_world (te_pa_off_gap_world, issue #2168). In both slots, the month its firm last wrote it
+# (_q: the state pulse decays a slot unwritten for te_pa_cn_stale_months, and the months off are no sign of a firm
+# gone, so without this a concession lost a decay step at each pulse until its firm's first quarter back) and the
+# months a bribe, hired men and nationalization's trouble hold its Trouble (_bribe, _force, _nat); a trading post's
+# freshness stamp (te_pa_st_post_q, the same decay) and its colony's speed under a pledge (te_pa_st_post_back, a copy
+# of its slot's _back, written again at the next quarter). Not here: the month the slot's Involvement tally was last
+# faded (te_pa_c<N>_inv_m, issue #2171), since the engine's decay of Involvement runs while the rule is off.
+te_pa_abroad_state_resume = {
+	te_pa_month_shift_slot = { FIELD = q }
+	te_pa_month_shift_slot = { FIELD = bribe }
+	te_pa_month_shift_slot = { FIELD = force }
+	te_pa_month_shift_slot = { FIELD = nat }  # REVIEWED 2026-11-30 (variable_init): te_pa_c<N>_nat is set by te_pa_cn_nationalize_trouble's set_variable of te_pa_c$N$_nat, and the helper shifts it only behind has_variable
+	te_pa_month_shift_state = { VAR = te_pa_st_post_q }
+	te_pa_month_shift_state = { VAR = te_pa_st_post_back }
 }
 
 # Company scope, te_pa_clear_firm (the company disbanded; scope:te_pa_home its country). Its concessions end with it:

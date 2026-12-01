@@ -14924,10 +14924,15 @@ te_pa_gen_tech_cache = {
 # Scope: a company. Its stances on the covered laws (te_pa_gen_stance_<law>), with the index of the law each
 # comes from (the table's order, from 1; 0 none), for the reason line and te_pa_row_reason_law:
 #   te_pa_g_law_worst, _worst_law        the law in force that burdens the sector most (stance <= 0)
-#   te_pa_g_law_best, _best_law          the law it could move to that favors it most (stance >= 0;
-#                                        te_pa_gen_law_open_<law>); among laws tied at that stance, one drawn
-#                                        fairly (te_pa_g_law_best_ties, the count, gone after the pick)
-#   te_pa_g_law_enacting, _enacting_law  the law the home country is enacting, when covered
+#   te_pa_g_law_best, _best_law          the law it could move to that favors it most (its side >= 0, issue
+#                                        #2188: never one that would outlaw its cartel or take its charter;
+#                                        te_pa_gen_law_open_<law>);
+#                                        among laws tied at that side, one drawn fairly (te_pa_g_law_best_ties, the
+#                                        count, gone after the pick)
+#   te_pa_g_law_enacting, _enacting_law  the law the home country is enacting, when covered: its stance (a labor
+#                                        law's pressure, te_pa_p_labor_law, where stance and side are one)
+#   te_pa_g_law_side_enacting            its side on that law (issue #2188, te_pa_gen_side_<law>), what counts it for
+#                                        or against, and the goal's pressure from it and its reason
 # The stances read the firm's own record too (te_pa_share, te_pa_posture, te_pa_lab, te_pa_campaign_total),
 # so run it after the turn has written those.
 te_pa_gen_law_pick = {
@@ -14938,6 +14943,7 @@ te_pa_gen_law_pick = {
 	set_variable = { name = te_pa_g_law_best_ties value = 0 }
 	set_variable = { name = te_pa_g_law_enacting value = 0 }
 	set_variable = { name = te_pa_g_law_enacting_law value = 0 }
+	set_variable = { name = te_pa_g_law_side_enacting value = 0 }
 	te_pa_gen_law_pick_in_force = { LAW = law_traditionalism N = 1 }
 	te_pa_gen_law_pick_in_force = { LAW = law_interventionism N = 2 }
 	te_pa_gen_law_pick_in_force = { LAW = law_agrarianism N = 3 }
@@ -14986,113 +14992,113 @@ te_pa_gen_law_pick = {
 	te_pa_gen_law_pick_in_force = { LAW = law_unregulated_donations N = 51 }
 	te_pa_gen_law_pick_in_force = { LAW = law_donation_limits N = 52 }
 	te_pa_gen_law_pick_in_force = { LAW = law_publicly_funded_elections N = 53 }
-	te_pa_gen_law_pick_open = { LAW = law_traditionalism N = 1 }
-	te_pa_gen_law_pick_open = { LAW = law_interventionism N = 2 }
-	te_pa_gen_law_pick_open = { LAW = law_agrarianism N = 3 }
-	te_pa_gen_law_pick_open = { LAW = law_industry_banned N = 4 }
-	te_pa_gen_law_pick_open = { LAW = law_extraction_economy N = 5 }
-	te_pa_gen_law_pick_open = { LAW = law_laissez_faire N = 6 }
-	te_pa_gen_law_pick_open = { LAW = law_cooperative_ownership N = 7 }
-	te_pa_gen_law_pick_open = { LAW = law_command_economy N = 8 }
-	te_pa_gen_law_pick_open = { LAW = law_no_workers_rights N = 9 }
-	te_pa_gen_law_pick_open = { LAW = law_regulatory_bodies N = 10 }
-	te_pa_gen_law_pick_open = { LAW = law_worker_protections N = 11 }
-	te_pa_gen_law_pick_open = { LAW = law_child_labor_allowed N = 12 }
-	te_pa_gen_law_pick_open = { LAW = law_compulsory_primary_school N = 14 }
-	te_pa_gen_law_pick_open = { LAW = law_guild_system N = 15 }
-	te_pa_gen_law_pick_open = { LAW = law_combination_acts N = 16 }
-	te_pa_gen_law_pick_open = { LAW = law_anti_strike_laws N = 17 }
-	te_pa_gen_law_pick_open = { LAW = law_right_to_associate N = 18 }
-	te_pa_gen_law_pick_open = { LAW = law_corporatized_unions N = 19 }
-	te_pa_gen_law_pick_open = { LAW = law_factory_councils N = 20 }
-	te_pa_gen_law_pick_open = { LAW = law_pro_labor_ministry_of_labor N = 22 }
-	te_pa_gen_law_pick_open = { LAW = law_pro_capital_ministry_of_labor N = 23 }
-	te_pa_gen_law_pick_open = { LAW = law_guilds_chartered_monopolies N = 24 }
-	te_pa_gen_law_pick_open = { LAW = law_freedom_of_contract N = 25 }
-	te_pa_gen_law_pick_open = { LAW = law_trust_busting N = 26 }
-	te_pa_gen_law_pick_open = { LAW = law_regulated_utilities N = 27 }
-	te_pa_gen_law_pick_open = { LAW = law_dirigisme N = 28 }
-	te_pa_gen_law_pick_open = { LAW = law_command_cooperative_economy N = 29 }
-	te_pa_gen_law_pick_open = { LAW = law_fossil_expansion_moratorium N = 31 }
-	te_pa_gen_law_pick_open = { LAW = law_managed_fossil_phaseout N = 32 }
-	te_pa_gen_law_pick_open = { LAW = law_unrestricted_automation N = 33 }
-	te_pa_gen_law_pick_open = { LAW = law_robot_tax N = 34 }
-	te_pa_gen_law_pick_open = { LAW = law_human_labor_quotas N = 35 }
-	te_pa_gen_law_pick_open = { LAW = law_automation_dividend N = 36 }
-	te_pa_gen_law_pick_open = { LAW = law_no_ip_protection N = 37 }
-	te_pa_gen_law_pick_open = { LAW = law_creative_commons N = 38 }
-	te_pa_gen_law_pick_open = { LAW = law_traditional_ip_protection N = 39 }
-	te_pa_gen_law_pick_open = { LAW = law_strict_ip_protection N = 40 }
-	te_pa_gen_law_pick_open = { LAW = law_open_source_innovation N = 41 }
-	te_pa_gen_law_pick_open = { LAW = law_state_intellectual_property N = 42 }
-	te_pa_gen_law_pick_open = { LAW = law_unregulated_banking N = 43 }
-	te_pa_gen_law_pick_open = { LAW = law_free_mutual_banking N = 44 }
-	te_pa_gen_law_pick_open = { LAW = law_universal_banking_light_prudence N = 45 }
-	te_pa_gen_law_pick_open = { LAW = law_prudential_narrow_banking N = 46 }
-	te_pa_gen_law_pick_open = { LAW = law_directed_credit_development_banks N = 47 }
-	te_pa_gen_law_pick_open = { LAW = law_state_owned_banking N = 48 }
-	te_pa_gen_law_pick_open = { LAW = law_unregulated_donations N = 51 }
-	te_pa_gen_law_pick_open = { LAW = law_donation_limits N = 52 }
-	te_pa_gen_law_pick_open = { LAW = law_publicly_funded_elections N = 53 }
-	te_pa_gen_law_pick_open = { LAW = law_free_trade N = 54 }
-	te_pa_gen_law_pick_open = { LAW = law_protectionism N = 55 }
-	te_pa_gen_law_pick_open = { LAW = law_mercantilism N = 56 }
+	te_pa_gen_law_pick_open = { LAW = law_traditionalism N = 1 SIDE = te_pa_gen_stance_law_traditionalism }
+	te_pa_gen_law_pick_open = { LAW = law_interventionism N = 2 SIDE = te_pa_gen_stance_law_interventionism }
+	te_pa_gen_law_pick_open = { LAW = law_agrarianism N = 3 SIDE = te_pa_gen_stance_law_agrarianism }
+	te_pa_gen_law_pick_open = { LAW = law_industry_banned N = 4 SIDE = te_pa_gen_stance_law_industry_banned }
+	te_pa_gen_law_pick_open = { LAW = law_extraction_economy N = 5 SIDE = te_pa_gen_stance_law_extraction_economy }
+	te_pa_gen_law_pick_open = { LAW = law_laissez_faire N = 6 SIDE = te_pa_gen_side_law_laissez_faire }
+	te_pa_gen_law_pick_open = { LAW = law_cooperative_ownership N = 7 SIDE = te_pa_gen_side_law_cooperative_ownership }
+	te_pa_gen_law_pick_open = { LAW = law_command_economy N = 8 SIDE = te_pa_gen_side_law_command_economy }
+	te_pa_gen_law_pick_open = { LAW = law_no_workers_rights N = 9 SIDE = te_pa_gen_stance_law_no_workers_rights }
+	te_pa_gen_law_pick_open = { LAW = law_regulatory_bodies N = 10 SIDE = te_pa_gen_stance_law_regulatory_bodies }
+	te_pa_gen_law_pick_open = { LAW = law_worker_protections N = 11 SIDE = te_pa_gen_stance_law_worker_protections }
+	te_pa_gen_law_pick_open = { LAW = law_child_labor_allowed N = 12 SIDE = te_pa_gen_stance_law_child_labor_allowed }
+	te_pa_gen_law_pick_open = { LAW = law_compulsory_primary_school N = 14 SIDE = te_pa_gen_stance_law_compulsory_primary_school }
+	te_pa_gen_law_pick_open = { LAW = law_guild_system N = 15 SIDE = te_pa_gen_stance_law_guild_system }
+	te_pa_gen_law_pick_open = { LAW = law_combination_acts N = 16 SIDE = te_pa_gen_stance_law_combination_acts }
+	te_pa_gen_law_pick_open = { LAW = law_anti_strike_laws N = 17 SIDE = te_pa_gen_stance_law_anti_strike_laws }
+	te_pa_gen_law_pick_open = { LAW = law_right_to_associate N = 18 SIDE = te_pa_gen_stance_law_right_to_associate }
+	te_pa_gen_law_pick_open = { LAW = law_corporatized_unions N = 19 SIDE = te_pa_gen_stance_law_corporatized_unions }
+	te_pa_gen_law_pick_open = { LAW = law_factory_councils N = 20 SIDE = te_pa_gen_stance_law_factory_councils }
+	te_pa_gen_law_pick_open = { LAW = law_pro_labor_ministry_of_labor N = 22 SIDE = te_pa_gen_stance_law_pro_labor_ministry_of_labor }
+	te_pa_gen_law_pick_open = { LAW = law_pro_capital_ministry_of_labor N = 23 SIDE = te_pa_gen_stance_law_pro_capital_ministry_of_labor }
+	te_pa_gen_law_pick_open = { LAW = law_guilds_chartered_monopolies N = 24 SIDE = te_pa_gen_stance_law_guilds_chartered_monopolies }
+	te_pa_gen_law_pick_open = { LAW = law_freedom_of_contract N = 25 SIDE = te_pa_gen_stance_law_freedom_of_contract }
+	te_pa_gen_law_pick_open = { LAW = law_trust_busting N = 26 SIDE = te_pa_gen_side_law_trust_busting }
+	te_pa_gen_law_pick_open = { LAW = law_regulated_utilities N = 27 SIDE = te_pa_gen_side_law_regulated_utilities }
+	te_pa_gen_law_pick_open = { LAW = law_dirigisme N = 28 SIDE = te_pa_gen_side_law_dirigisme }
+	te_pa_gen_law_pick_open = { LAW = law_command_cooperative_economy N = 29 SIDE = te_pa_gen_side_law_command_cooperative_economy }
+	te_pa_gen_law_pick_open = { LAW = law_fossil_expansion_moratorium N = 31 SIDE = te_pa_gen_stance_law_fossil_expansion_moratorium }
+	te_pa_gen_law_pick_open = { LAW = law_managed_fossil_phaseout N = 32 SIDE = te_pa_gen_stance_law_managed_fossil_phaseout }
+	te_pa_gen_law_pick_open = { LAW = law_unrestricted_automation N = 33 SIDE = te_pa_gen_stance_law_unrestricted_automation }
+	te_pa_gen_law_pick_open = { LAW = law_robot_tax N = 34 SIDE = te_pa_gen_stance_law_robot_tax }
+	te_pa_gen_law_pick_open = { LAW = law_human_labor_quotas N = 35 SIDE = te_pa_gen_stance_law_human_labor_quotas }
+	te_pa_gen_law_pick_open = { LAW = law_automation_dividend N = 36 SIDE = te_pa_gen_stance_law_automation_dividend }
+	te_pa_gen_law_pick_open = { LAW = law_no_ip_protection N = 37 SIDE = te_pa_gen_stance_law_no_ip_protection }
+	te_pa_gen_law_pick_open = { LAW = law_creative_commons N = 38 SIDE = te_pa_gen_stance_law_creative_commons }
+	te_pa_gen_law_pick_open = { LAW = law_traditional_ip_protection N = 39 SIDE = te_pa_gen_stance_law_traditional_ip_protection }
+	te_pa_gen_law_pick_open = { LAW = law_strict_ip_protection N = 40 SIDE = te_pa_gen_stance_law_strict_ip_protection }
+	te_pa_gen_law_pick_open = { LAW = law_open_source_innovation N = 41 SIDE = te_pa_gen_stance_law_open_source_innovation }
+	te_pa_gen_law_pick_open = { LAW = law_state_intellectual_property N = 42 SIDE = te_pa_gen_stance_law_state_intellectual_property }
+	te_pa_gen_law_pick_open = { LAW = law_unregulated_banking N = 43 SIDE = te_pa_gen_stance_law_unregulated_banking }
+	te_pa_gen_law_pick_open = { LAW = law_free_mutual_banking N = 44 SIDE = te_pa_gen_stance_law_free_mutual_banking }
+	te_pa_gen_law_pick_open = { LAW = law_universal_banking_light_prudence N = 45 SIDE = te_pa_gen_stance_law_universal_banking_light_prudence }
+	te_pa_gen_law_pick_open = { LAW = law_prudential_narrow_banking N = 46 SIDE = te_pa_gen_stance_law_prudential_narrow_banking }
+	te_pa_gen_law_pick_open = { LAW = law_directed_credit_development_banks N = 47 SIDE = te_pa_gen_stance_law_directed_credit_development_banks }
+	te_pa_gen_law_pick_open = { LAW = law_state_owned_banking N = 48 SIDE = te_pa_gen_stance_law_state_owned_banking }
+	te_pa_gen_law_pick_open = { LAW = law_unregulated_donations N = 51 SIDE = te_pa_gen_stance_law_unregulated_donations }
+	te_pa_gen_law_pick_open = { LAW = law_donation_limits N = 52 SIDE = te_pa_gen_stance_law_donation_limits }
+	te_pa_gen_law_pick_open = { LAW = law_publicly_funded_elections N = 53 SIDE = te_pa_gen_stance_law_publicly_funded_elections }
+	te_pa_gen_law_pick_open = { LAW = law_free_trade N = 54 SIDE = te_pa_gen_stance_law_free_trade }
+	te_pa_gen_law_pick_open = { LAW = law_protectionism N = 55 SIDE = te_pa_gen_stance_law_protectionism }
+	te_pa_gen_law_pick_open = { LAW = law_mercantilism N = 56 SIDE = te_pa_gen_stance_law_mercantilism }
 	remove_variable = te_pa_g_law_best_ties
 	te_pa_drop = { VAR = te_pa_g_law_best_kept }
 	te_pa_drop = { VAR = te_pa_g_law_try }
 	if = {
 		limit = { owner = { enacting_any_law = yes } }
-		te_pa_gen_law_pick_enacting = { LAW = law_traditionalism N = 1 }
-		te_pa_gen_law_pick_enacting = { LAW = law_interventionism N = 2 }
-		te_pa_gen_law_pick_enacting = { LAW = law_agrarianism N = 3 }
-		te_pa_gen_law_pick_enacting = { LAW = law_industry_banned N = 4 }
-		te_pa_gen_law_pick_enacting = { LAW = law_extraction_economy N = 5 }
-		te_pa_gen_law_pick_enacting = { LAW = law_laissez_faire N = 6 }
-		te_pa_gen_law_pick_enacting = { LAW = law_cooperative_ownership N = 7 }
-		te_pa_gen_law_pick_enacting = { LAW = law_command_economy N = 8 }
-		te_pa_gen_law_pick_enacting = { LAW = law_no_workers_rights N = 9 }
-		te_pa_gen_law_pick_enacting = { LAW = law_regulatory_bodies N = 10 }
-		te_pa_gen_law_pick_enacting = { LAW = law_worker_protections N = 11 }
-		te_pa_gen_law_pick_enacting = { LAW = law_child_labor_allowed N = 12 }
-		te_pa_gen_law_pick_enacting = { LAW = law_compulsory_primary_school N = 14 }
-		te_pa_gen_law_pick_enacting = { LAW = law_guild_system N = 15 }
-		te_pa_gen_law_pick_enacting = { LAW = law_combination_acts N = 16 }
-		te_pa_gen_law_pick_enacting = { LAW = law_anti_strike_laws N = 17 }
-		te_pa_gen_law_pick_enacting = { LAW = law_right_to_associate N = 18 }
-		te_pa_gen_law_pick_enacting = { LAW = law_corporatized_unions N = 19 }
-		te_pa_gen_law_pick_enacting = { LAW = law_factory_councils N = 20 }
-		te_pa_gen_law_pick_enacting = { LAW = law_pro_labor_ministry_of_labor N = 22 }
-		te_pa_gen_law_pick_enacting = { LAW = law_pro_capital_ministry_of_labor N = 23 }
-		te_pa_gen_law_pick_enacting = { LAW = law_guilds_chartered_monopolies N = 24 }
-		te_pa_gen_law_pick_enacting = { LAW = law_freedom_of_contract N = 25 }
-		te_pa_gen_law_pick_enacting = { LAW = law_trust_busting N = 26 }
-		te_pa_gen_law_pick_enacting = { LAW = law_regulated_utilities N = 27 }
-		te_pa_gen_law_pick_enacting = { LAW = law_dirigisme N = 28 }
-		te_pa_gen_law_pick_enacting = { LAW = law_command_cooperative_economy N = 29 }
-		te_pa_gen_law_pick_enacting = { LAW = law_fossil_expansion_moratorium N = 31 }
-		te_pa_gen_law_pick_enacting = { LAW = law_managed_fossil_phaseout N = 32 }
-		te_pa_gen_law_pick_enacting = { LAW = law_unrestricted_automation N = 33 }
-		te_pa_gen_law_pick_enacting = { LAW = law_robot_tax N = 34 }
-		te_pa_gen_law_pick_enacting = { LAW = law_human_labor_quotas N = 35 }
-		te_pa_gen_law_pick_enacting = { LAW = law_automation_dividend N = 36 }
-		te_pa_gen_law_pick_enacting = { LAW = law_no_ip_protection N = 37 }
-		te_pa_gen_law_pick_enacting = { LAW = law_creative_commons N = 38 }
-		te_pa_gen_law_pick_enacting = { LAW = law_traditional_ip_protection N = 39 }
-		te_pa_gen_law_pick_enacting = { LAW = law_strict_ip_protection N = 40 }
-		te_pa_gen_law_pick_enacting = { LAW = law_open_source_innovation N = 41 }
-		te_pa_gen_law_pick_enacting = { LAW = law_state_intellectual_property N = 42 }
-		te_pa_gen_law_pick_enacting = { LAW = law_unregulated_banking N = 43 }
-		te_pa_gen_law_pick_enacting = { LAW = law_free_mutual_banking N = 44 }
-		te_pa_gen_law_pick_enacting = { LAW = law_universal_banking_light_prudence N = 45 }
-		te_pa_gen_law_pick_enacting = { LAW = law_prudential_narrow_banking N = 46 }
-		te_pa_gen_law_pick_enacting = { LAW = law_directed_credit_development_banks N = 47 }
-		te_pa_gen_law_pick_enacting = { LAW = law_state_owned_banking N = 48 }
-		te_pa_gen_law_pick_enacting = { LAW = law_unregulated_donations N = 51 }
-		te_pa_gen_law_pick_enacting = { LAW = law_donation_limits N = 52 }
-		te_pa_gen_law_pick_enacting = { LAW = law_publicly_funded_elections N = 53 }
-		te_pa_gen_law_pick_enacting = { LAW = law_free_trade N = 54 }
-		te_pa_gen_law_pick_enacting = { LAW = law_protectionism N = 55 }
-		te_pa_gen_law_pick_enacting = { LAW = law_mercantilism N = 56 }
+		te_pa_gen_law_pick_enacting = { LAW = law_traditionalism N = 1 SIDE = te_pa_gen_stance_law_traditionalism }
+		te_pa_gen_law_pick_enacting = { LAW = law_interventionism N = 2 SIDE = te_pa_gen_stance_law_interventionism }
+		te_pa_gen_law_pick_enacting = { LAW = law_agrarianism N = 3 SIDE = te_pa_gen_stance_law_agrarianism }
+		te_pa_gen_law_pick_enacting = { LAW = law_industry_banned N = 4 SIDE = te_pa_gen_stance_law_industry_banned }
+		te_pa_gen_law_pick_enacting = { LAW = law_extraction_economy N = 5 SIDE = te_pa_gen_stance_law_extraction_economy }
+		te_pa_gen_law_pick_enacting = { LAW = law_laissez_faire N = 6 SIDE = te_pa_gen_side_law_laissez_faire }
+		te_pa_gen_law_pick_enacting = { LAW = law_cooperative_ownership N = 7 SIDE = te_pa_gen_side_law_cooperative_ownership }
+		te_pa_gen_law_pick_enacting = { LAW = law_command_economy N = 8 SIDE = te_pa_gen_side_law_command_economy }
+		te_pa_gen_law_pick_enacting = { LAW = law_no_workers_rights N = 9 SIDE = te_pa_gen_stance_law_no_workers_rights }
+		te_pa_gen_law_pick_enacting = { LAW = law_regulatory_bodies N = 10 SIDE = te_pa_gen_stance_law_regulatory_bodies }
+		te_pa_gen_law_pick_enacting = { LAW = law_worker_protections N = 11 SIDE = te_pa_gen_stance_law_worker_protections }
+		te_pa_gen_law_pick_enacting = { LAW = law_child_labor_allowed N = 12 SIDE = te_pa_gen_stance_law_child_labor_allowed }
+		te_pa_gen_law_pick_enacting = { LAW = law_compulsory_primary_school N = 14 SIDE = te_pa_gen_stance_law_compulsory_primary_school }
+		te_pa_gen_law_pick_enacting = { LAW = law_guild_system N = 15 SIDE = te_pa_gen_stance_law_guild_system }
+		te_pa_gen_law_pick_enacting = { LAW = law_combination_acts N = 16 SIDE = te_pa_gen_stance_law_combination_acts }
+		te_pa_gen_law_pick_enacting = { LAW = law_anti_strike_laws N = 17 SIDE = te_pa_gen_stance_law_anti_strike_laws }
+		te_pa_gen_law_pick_enacting = { LAW = law_right_to_associate N = 18 SIDE = te_pa_gen_stance_law_right_to_associate }
+		te_pa_gen_law_pick_enacting = { LAW = law_corporatized_unions N = 19 SIDE = te_pa_gen_stance_law_corporatized_unions }
+		te_pa_gen_law_pick_enacting = { LAW = law_factory_councils N = 20 SIDE = te_pa_gen_stance_law_factory_councils }
+		te_pa_gen_law_pick_enacting = { LAW = law_pro_labor_ministry_of_labor N = 22 SIDE = te_pa_gen_stance_law_pro_labor_ministry_of_labor }
+		te_pa_gen_law_pick_enacting = { LAW = law_pro_capital_ministry_of_labor N = 23 SIDE = te_pa_gen_stance_law_pro_capital_ministry_of_labor }
+		te_pa_gen_law_pick_enacting = { LAW = law_guilds_chartered_monopolies N = 24 SIDE = te_pa_gen_stance_law_guilds_chartered_monopolies }
+		te_pa_gen_law_pick_enacting = { LAW = law_freedom_of_contract N = 25 SIDE = te_pa_gen_stance_law_freedom_of_contract }
+		te_pa_gen_law_pick_enacting = { LAW = law_trust_busting N = 26 SIDE = te_pa_gen_side_law_trust_busting }
+		te_pa_gen_law_pick_enacting = { LAW = law_regulated_utilities N = 27 SIDE = te_pa_gen_side_law_regulated_utilities }
+		te_pa_gen_law_pick_enacting = { LAW = law_dirigisme N = 28 SIDE = te_pa_gen_side_law_dirigisme }
+		te_pa_gen_law_pick_enacting = { LAW = law_command_cooperative_economy N = 29 SIDE = te_pa_gen_side_law_command_cooperative_economy }
+		te_pa_gen_law_pick_enacting = { LAW = law_fossil_expansion_moratorium N = 31 SIDE = te_pa_gen_stance_law_fossil_expansion_moratorium }
+		te_pa_gen_law_pick_enacting = { LAW = law_managed_fossil_phaseout N = 32 SIDE = te_pa_gen_stance_law_managed_fossil_phaseout }
+		te_pa_gen_law_pick_enacting = { LAW = law_unrestricted_automation N = 33 SIDE = te_pa_gen_stance_law_unrestricted_automation }
+		te_pa_gen_law_pick_enacting = { LAW = law_robot_tax N = 34 SIDE = te_pa_gen_stance_law_robot_tax }
+		te_pa_gen_law_pick_enacting = { LAW = law_human_labor_quotas N = 35 SIDE = te_pa_gen_stance_law_human_labor_quotas }
+		te_pa_gen_law_pick_enacting = { LAW = law_automation_dividend N = 36 SIDE = te_pa_gen_stance_law_automation_dividend }
+		te_pa_gen_law_pick_enacting = { LAW = law_no_ip_protection N = 37 SIDE = te_pa_gen_stance_law_no_ip_protection }
+		te_pa_gen_law_pick_enacting = { LAW = law_creative_commons N = 38 SIDE = te_pa_gen_stance_law_creative_commons }
+		te_pa_gen_law_pick_enacting = { LAW = law_traditional_ip_protection N = 39 SIDE = te_pa_gen_stance_law_traditional_ip_protection }
+		te_pa_gen_law_pick_enacting = { LAW = law_strict_ip_protection N = 40 SIDE = te_pa_gen_stance_law_strict_ip_protection }
+		te_pa_gen_law_pick_enacting = { LAW = law_open_source_innovation N = 41 SIDE = te_pa_gen_stance_law_open_source_innovation }
+		te_pa_gen_law_pick_enacting = { LAW = law_state_intellectual_property N = 42 SIDE = te_pa_gen_stance_law_state_intellectual_property }
+		te_pa_gen_law_pick_enacting = { LAW = law_unregulated_banking N = 43 SIDE = te_pa_gen_stance_law_unregulated_banking }
+		te_pa_gen_law_pick_enacting = { LAW = law_free_mutual_banking N = 44 SIDE = te_pa_gen_stance_law_free_mutual_banking }
+		te_pa_gen_law_pick_enacting = { LAW = law_universal_banking_light_prudence N = 45 SIDE = te_pa_gen_stance_law_universal_banking_light_prudence }
+		te_pa_gen_law_pick_enacting = { LAW = law_prudential_narrow_banking N = 46 SIDE = te_pa_gen_stance_law_prudential_narrow_banking }
+		te_pa_gen_law_pick_enacting = { LAW = law_directed_credit_development_banks N = 47 SIDE = te_pa_gen_stance_law_directed_credit_development_banks }
+		te_pa_gen_law_pick_enacting = { LAW = law_state_owned_banking N = 48 SIDE = te_pa_gen_stance_law_state_owned_banking }
+		te_pa_gen_law_pick_enacting = { LAW = law_unregulated_donations N = 51 SIDE = te_pa_gen_stance_law_unregulated_donations }
+		te_pa_gen_law_pick_enacting = { LAW = law_donation_limits N = 52 SIDE = te_pa_gen_stance_law_donation_limits }
+		te_pa_gen_law_pick_enacting = { LAW = law_publicly_funded_elections N = 53 SIDE = te_pa_gen_stance_law_publicly_funded_elections }
+		te_pa_gen_law_pick_enacting = { LAW = law_free_trade N = 54 SIDE = te_pa_gen_stance_law_free_trade }
+		te_pa_gen_law_pick_enacting = { LAW = law_protectionism N = 55 SIDE = te_pa_gen_stance_law_protectionism }
+		te_pa_gen_law_pick_enacting = { LAW = law_mercantilism N = 56 SIDE = te_pa_gen_stance_law_mercantilism }
 	}
 }
 
@@ -15122,16 +15128,18 @@ te_pa_gen_law_pick_in_force = {
 # track) is kept among those tied with it, never drawn away (te_pa_g_law_best_kept, gone after the pick), so a
 # campaign is not ended and begun again at each turn by the draw. L7: a law it may not campaign or petition for in its
 # country (te_pa_camp_law_allowed, te_pa_g_law_try the law's number, gone after the pick) is left out, so neither its
-# goal's pressure nor its stake rests on it.
+# goal's pressure nor its stake rests on it. Issue #2188: the law is weighed by the firm's side on it (SIDE: its stance,
+# or te_pa_gen_side_<law> where the law could outlaw a cartel or take a charter), so a firm never picks a law that
+# would outlaw its own cartel or take its charter to campaign or petition for.
 te_pa_gen_law_pick_open = {
 	set_variable = { name = te_pa_g_law_try value = $N$ }
 	if = {
 		limit = {
-			te_pa_gen_stance_$LAW$ > var:te_pa_g_law_best
+			$SIDE$ > var:te_pa_g_law_best
 			owner = { te_pa_gen_law_open_$LAW$ = yes }
 			te_pa_camp_law_allowed = { VAR = te_pa_g_law_try }
 		}
-		set_variable = { name = te_pa_g_law_best value = te_pa_gen_stance_$LAW$ }
+		set_variable = { name = te_pa_g_law_best value = $SIDE$ }
 		set_variable = { name = te_pa_g_law_best_law value = $N$ }
 		set_variable = { name = te_pa_g_law_best_ties value = 1 }
 		te_pa_drop = { VAR = te_pa_g_law_best_kept }
@@ -15143,7 +15151,7 @@ te_pa_gen_law_pick_open = {
 	else_if = {
 		limit = {
 			var:te_pa_g_law_best > 0
-			te_pa_gen_stance_$LAW$ >= var:te_pa_g_law_best
+			$SIDE$ >= var:te_pa_g_law_best
 			owner = { te_pa_gen_law_open_$LAW$ = yes }
 			te_pa_camp_law_allowed = { VAR = te_pa_g_law_try }
 		}
@@ -15163,12 +15171,14 @@ te_pa_gen_law_pick_open = {
 	}
 }
 
-# Scope: a company. One covered law, when the home country is enacting it.
+# Scope: a company. One covered law, when the home country is enacting it: its stance (a labor law's pressure) and its
+# side (SIDE, issue #2188: what its row shows, te_pa_r_stance_enacting, and the goal's pressure from it).
 te_pa_gen_law_pick_enacting = {
 	if = {
 		limit = { owner = { is_enacting_law = law_type:$LAW$ } }
 		set_variable = { name = te_pa_g_law_enacting value = te_pa_gen_stance_$LAW$ }
 		set_variable = { name = te_pa_g_law_enacting_law value = $N$ }
+		set_variable = { name = te_pa_g_law_side_enacting value = $SIDE$ }
 	}
 }
 
@@ -58750,7 +58760,7 @@ te_pa_gen_tip_names_for = {
 		else_if = {
 			limit = { scope:te_pa_tip_law.type = law_type:law_laissez_faire }
 			ordered_company = {
-				limit = { has_variable = te_pa_init te_pa_gen_stance_law_laissez_faire > 0 }
+				limit = { has_variable = te_pa_init te_pa_gen_side_law_laissez_faire > 0 }
 				order_by = te_pa_v_power
 				max = 3
 				check_range_bounds = no
@@ -58760,7 +58770,7 @@ te_pa_gen_tip_names_for = {
 		else_if = {
 			limit = { scope:te_pa_tip_law.type = law_type:law_cooperative_ownership }
 			ordered_company = {
-				limit = { has_variable = te_pa_init te_pa_gen_stance_law_cooperative_ownership > 0 }
+				limit = { has_variable = te_pa_init te_pa_gen_side_law_cooperative_ownership > 0 }
 				order_by = te_pa_v_power
 				max = 3
 				check_range_bounds = no
@@ -58770,7 +58780,7 @@ te_pa_gen_tip_names_for = {
 		else_if = {
 			limit = { scope:te_pa_tip_law.type = law_type:law_command_economy }
 			ordered_company = {
-				limit = { has_variable = te_pa_init te_pa_gen_stance_law_command_economy > 0 }
+				limit = { has_variable = te_pa_init te_pa_gen_side_law_command_economy > 0 }
 				order_by = te_pa_v_power
 				max = 3
 				check_range_bounds = no
@@ -58930,7 +58940,7 @@ te_pa_gen_tip_names_for = {
 		else_if = {
 			limit = { scope:te_pa_tip_law.type = law_type:law_trust_busting }
 			ordered_company = {
-				limit = { has_variable = te_pa_init te_pa_gen_stance_law_trust_busting > 0 }
+				limit = { has_variable = te_pa_init te_pa_gen_side_law_trust_busting > 0 }
 				order_by = te_pa_v_power
 				max = 3
 				check_range_bounds = no
@@ -58940,7 +58950,7 @@ te_pa_gen_tip_names_for = {
 		else_if = {
 			limit = { scope:te_pa_tip_law.type = law_type:law_regulated_utilities }
 			ordered_company = {
-				limit = { has_variable = te_pa_init te_pa_gen_stance_law_regulated_utilities > 0 }
+				limit = { has_variable = te_pa_init te_pa_gen_side_law_regulated_utilities > 0 }
 				order_by = te_pa_v_power
 				max = 3
 				check_range_bounds = no
@@ -58950,7 +58960,7 @@ te_pa_gen_tip_names_for = {
 		else_if = {
 			limit = { scope:te_pa_tip_law.type = law_type:law_dirigisme }
 			ordered_company = {
-				limit = { has_variable = te_pa_init te_pa_gen_stance_law_dirigisme > 0 }
+				limit = { has_variable = te_pa_init te_pa_gen_side_law_dirigisme > 0 }
 				order_by = te_pa_v_power
 				max = 3
 				check_range_bounds = no
@@ -58960,7 +58970,7 @@ te_pa_gen_tip_names_for = {
 		else_if = {
 			limit = { scope:te_pa_tip_law.type = law_type:law_command_cooperative_economy }
 			ordered_company = {
-				limit = { has_variable = te_pa_init te_pa_gen_stance_law_command_cooperative_economy > 0 }
+				limit = { has_variable = te_pa_init te_pa_gen_side_law_command_cooperative_economy > 0 }
 				order_by = te_pa_v_power
 				max = 3
 				check_range_bounds = no
@@ -59269,7 +59279,7 @@ te_pa_gen_tip_names_against = {
 		else_if = {
 			limit = { scope:te_pa_tip_law.type = law_type:law_laissez_faire }
 			ordered_company = {
-				limit = { has_variable = te_pa_init te_pa_gen_stance_law_laissez_faire < 0 }
+				limit = { has_variable = te_pa_init te_pa_gen_side_law_laissez_faire < 0 }
 				order_by = te_pa_v_power
 				max = 3
 				check_range_bounds = no
@@ -59279,7 +59289,7 @@ te_pa_gen_tip_names_against = {
 		else_if = {
 			limit = { scope:te_pa_tip_law.type = law_type:law_cooperative_ownership }
 			ordered_company = {
-				limit = { has_variable = te_pa_init te_pa_gen_stance_law_cooperative_ownership < 0 }
+				limit = { has_variable = te_pa_init te_pa_gen_side_law_cooperative_ownership < 0 }
 				order_by = te_pa_v_power
 				max = 3
 				check_range_bounds = no
@@ -59289,7 +59299,7 @@ te_pa_gen_tip_names_against = {
 		else_if = {
 			limit = { scope:te_pa_tip_law.type = law_type:law_command_economy }
 			ordered_company = {
-				limit = { has_variable = te_pa_init te_pa_gen_stance_law_command_economy < 0 }
+				limit = { has_variable = te_pa_init te_pa_gen_side_law_command_economy < 0 }
 				order_by = te_pa_v_power
 				max = 3
 				check_range_bounds = no
@@ -59449,7 +59459,7 @@ te_pa_gen_tip_names_against = {
 		else_if = {
 			limit = { scope:te_pa_tip_law.type = law_type:law_trust_busting }
 			ordered_company = {
-				limit = { has_variable = te_pa_init te_pa_gen_stance_law_trust_busting < 0 }
+				limit = { has_variable = te_pa_init te_pa_gen_side_law_trust_busting < 0 }
 				order_by = te_pa_v_power
 				max = 3
 				check_range_bounds = no
@@ -59459,7 +59469,7 @@ te_pa_gen_tip_names_against = {
 		else_if = {
 			limit = { scope:te_pa_tip_law.type = law_type:law_regulated_utilities }
 			ordered_company = {
-				limit = { has_variable = te_pa_init te_pa_gen_stance_law_regulated_utilities < 0 }
+				limit = { has_variable = te_pa_init te_pa_gen_side_law_regulated_utilities < 0 }
 				order_by = te_pa_v_power
 				max = 3
 				check_range_bounds = no
@@ -59469,7 +59479,7 @@ te_pa_gen_tip_names_against = {
 		else_if = {
 			limit = { scope:te_pa_tip_law.type = law_type:law_dirigisme }
 			ordered_company = {
-				limit = { has_variable = te_pa_init te_pa_gen_stance_law_dirigisme < 0 }
+				limit = { has_variable = te_pa_init te_pa_gen_side_law_dirigisme < 0 }
 				order_by = te_pa_v_power
 				max = 3
 				check_range_bounds = no
@@ -59479,7 +59489,7 @@ te_pa_gen_tip_names_against = {
 		else_if = {
 			limit = { scope:te_pa_tip_law.type = law_type:law_command_cooperative_economy }
 			ordered_company = {
-				limit = { has_variable = te_pa_init te_pa_gen_stance_law_command_cooperative_economy < 0 }
+				limit = { has_variable = te_pa_init te_pa_gen_side_law_command_cooperative_economy < 0 }
 				order_by = te_pa_v_power
 				max = 3
 				check_range_bounds = no

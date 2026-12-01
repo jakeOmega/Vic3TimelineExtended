@@ -33,7 +33,7 @@ sys.path.insert(0, str(ROOT / "scripts" / "generators"))
 import culture_merges_config as cfg  # noqa: E402
 import gen_culture_merges as gen  # noqa: E402
 from je_multiplier_scope_audit import parse_text  # noqa: E402
-from test_culture_merge_census import block, slot_cultures, squash, text_of, tier_of  # noqa: E402
+from test_culture_merge_census import block, call_body, slot_cultures, squash, text_of, tier_of  # noqa: E402
 from test_culture_merge_entries import World, all_english_loc_keys, child, children, definitions, entry_nodes, holds  # noqa: E402
 from test_homeland_progress import Script, obj  # noqa: E402
 
@@ -1239,7 +1239,7 @@ class ChainTest(unittest.TestCase):
         for merge in cfg.MERGES:
             key, spelled = merge.key, "has_global_variable = te_cm_switched_%s" % merge.result
             gates = [block(triggers, "te_cmg_%s_is_candidate" % key), block(triggers, "te_cmg_%s_census_wanted" % key),
-                     block(effects, "te_cmg_%s_join_ready" % key), block(effects, "te_cmg_start_%s" % key)]
+                     block(effects, "te_cmg_%s_join_ready" % key), call_body(effects, gen.start_call(merge, cfg.MERGES))]
             gates += [text_of_entry_trigger(entries["je_te_cm_%s" % key], i) for i in (0, 1)]
             gates += [block(triggers, "te_cmg_%s_%s_can_join" % (key, c)) for c in slot_cultures(merge) if c != merge.result]
             for text in gates:
@@ -1441,7 +1441,7 @@ class StartGuardTest(unittest.TestCase):
             key = merge.key
             switched = "NOT = { te_cmg_%s_result_switched = yes }" % key
             can_start = self.can_start_text(key)
-            start = squash(block(self.effects, "te_cmg_start_%s" % key))
+            start = squash(call_body(self.effects, gen.start_call(merge, cfg.MERGES)))
             invalid = squash(text_of_entry_trigger(self.entries["je_te_cm_%s" % key], 1))
             if merge in self.switchable_results:
                 self.assertIn("custom_tooltip = { text = te_cm_tt_result_not_merged_on %s }" % switched, can_start, key)
@@ -1567,7 +1567,8 @@ class StartGuardTest(unittest.TestCase):
         self.assertFalse(self.italian_world().holds([tip], this="ITA"))
         self.assertTrue(unswitched.holds([tip], this="ITA"))
         # ... and the effect does nothing: neither the state nor the primary culture changes.
-        start = definitions(GEN_EFFECTS)["te_cmg_start_italian"]
+        call = gen.start_call(cfg.merge_by_key("italian"), cfg.MERGES)
+        start = parse_text("start = {\n%s\n}" % call_body(text_of(GEN_EFFECTS), call), "start")[0][0]
         self.assertFalse(self.italian_world().holds(child(child(start, "if"), "limit").children, this="ITA"))
         self.assertTrue(unswitched.holds(child(child(start, "if"), "limit").children, this="ITA"))
 

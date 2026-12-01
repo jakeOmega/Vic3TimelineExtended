@@ -117,6 +117,20 @@ banking_tool_clear_all_pending = {
 	banking_tool_clear_pending = { MODIFIER = banking_emergency_import_financing }
 }
 
+# The Disable action of a tool whose switching off is the modifier alone (26 of the
+# 38: the market, command and cooperative economies' tools alike), called with
+# TOOL, the tool's name as its history marker has it (cb_moral_suasion), and
+# MODIFIER, its JE modifier: the marker, the modifier off, the week's mark cleared.
+# A tool whose switching off does more keeps its own banking_effect_*_disable_*.
+# One effect for all of them since 2026-11-30, when the game was found to stop
+# loading once vanilla and the mods define about 8,190 scripted effects.
+# Parameters: $TOOL$ = the tool (cb_*, ce_*, cw_*), $MODIFIER$ = its JE modifier
+banking_effect_tool_off = {
+	te_history_record_banking_marker = { MARK = off_$TOOL$ }
+	je:je_banking_cycle = { remove_modifier = $MODIFIER$ }
+	banking_tool_clear_pending = { MODIFIER = $MODIFIER$ }
+}
+
 # The "Raise Policy Rate" pair used to open this file. It is deleted
 # (monetary_policy_design.md §18): the policy rate is a country variable the
 # player or the delegated central bank sets directly, not an on/off intervention.
@@ -133,23 +147,11 @@ banking_effect_cb_open_market_ops = {
 	}
 }
 
-banking_effect_cb_disable_open_market_ops = {
-	te_history_record_banking_marker = { MARK = off_cb_open_market_ops }
-	je:je_banking_cycle = { remove_modifier = banking_open_market_ops }
-	banking_tool_clear_pending = { MODIFIER = banking_open_market_ops }
-}
-
 banking_effect_cb_moral_suasion = {
 	te_history_record_banking_marker = { MARK = on_cb_moral_suasion }
 	banking_tool_before_switch_on = { MODIFIER = banking_moral_suasion }
 	je:je_banking_cycle = { add_modifier = { name = banking_moral_suasion } }
 
-}
-
-banking_effect_cb_disable_moral_suasion = {
-	te_history_record_banking_marker = { MARK = off_cb_moral_suasion }
-	je:je_banking_cycle = { remove_modifier = banking_moral_suasion }
-	banking_tool_clear_pending = { MODIFIER = banking_moral_suasion }
 }
 
 banking_effect_cb_countercyclical_buffer = {
@@ -159,23 +161,11 @@ banking_effect_cb_countercyclical_buffer = {
 	add_radicals = { value = banking_toggle_radicals_value }
 }
 
-banking_effect_cb_disable_countercyclical_buffer = {
-	te_history_record_banking_marker = { MARK = off_cb_countercyclical_buffer }
-	je:je_banking_cycle = { remove_modifier = banking_countercyclical_capital_buffer }
-	banking_tool_clear_pending = { MODIFIER = banking_countercyclical_capital_buffer }
-}
-
 banking_effect_cb_raise_margin_requirements = {
 	te_history_record_banking_marker = { MARK = on_cb_raise_margin_requirements }
 	banking_tool_before_switch_on = { MODIFIER = banking_raise_margin_requirements }
 	je:je_banking_cycle = { add_modifier = { name = banking_raise_margin_requirements } }
 	add_radicals = { value = banking_toggle_radicals_value }
-}
-
-banking_effect_cb_disable_raise_margin_requirements = {
-	te_history_record_banking_marker = { MARK = off_cb_raise_margin_requirements }
-	je:je_banking_cycle = { remove_modifier = banking_raise_margin_requirements }
-	banking_tool_clear_pending = { MODIFIER = banking_raise_margin_requirements }
 }
 
 banking_effect_cb_expand_deposit_guarantee = {
@@ -199,23 +189,11 @@ banking_effect_cb_directed_credit_infrastructure = {
 	add_treasury = banking_toggle_treasury_cost
 }
 
-banking_effect_cb_disable_directed_credit_infrastructure = {
-	te_history_record_banking_marker = { MARK = off_cb_directed_credit_infrastructure }
-	je:je_banking_cycle = { remove_modifier = banking_directed_credit_infrastructure }
-	banking_tool_clear_pending = { MODIFIER = banking_directed_credit_infrastructure }
-}
-
 banking_effect_cb_export_credit_facility = {
 	te_history_record_banking_marker = { MARK = on_cb_export_credit_facility }
 	banking_tool_before_switch_on = { MODIFIER = banking_export_credit_facility }
 	je:je_banking_cycle = { add_modifier = { name = banking_export_credit_facility } }
 	add_treasury = banking_toggle_treasury_cost
-}
-
-banking_effect_cb_disable_export_credit_facility = {
-	te_history_record_banking_marker = { MARK = off_cb_export_credit_facility }
-	je:je_banking_cycle = { remove_modifier = banking_export_credit_facility }
-	banking_tool_clear_pending = { MODIFIER = banking_export_credit_facility }
 }
 
 banking_effect_cb_capital_controls_outflow = {
@@ -328,12 +306,6 @@ banking_effect_cb_asset_relief_program = {
 	add_radicals = { value = banking_medium_radicals_value }
 }
 
-banking_effect_cb_disable_asset_relief_program = {
-	te_history_record_banking_marker = { MARK = off_cb_asset_relief_program }
-	je:je_banking_cycle = { remove_modifier = banking_asset_relief_program }
-	banking_tool_clear_pending = { MODIFIER = banking_asset_relief_program }
-}
-
 # ---- 2026-09-23 expansion --------------------------------------------------
 # docs/superpowers/archive/specs/2026-09-23-banking-tools-expansion-design.md.
 # The four directed-credit sectors copy Infrastructure's pair above: the toggle
@@ -346,23 +318,11 @@ banking_effect_cb_directed_credit_heavy_industry = {
 	add_treasury = banking_toggle_treasury_cost
 }
 
-banking_effect_cb_disable_directed_credit_heavy_industry = {
-	te_history_record_banking_marker = { MARK = off_cb_directed_credit_heavy_industry }
-	je:je_banking_cycle = { remove_modifier = banking_directed_credit_heavy_industry }
-	banking_tool_clear_pending = { MODIFIER = banking_directed_credit_heavy_industry }
-}
-
 banking_effect_cb_directed_credit_agriculture = {
 	te_history_record_banking_marker = { MARK = on_cb_directed_credit_agriculture }
 	banking_tool_before_switch_on = { MODIFIER = banking_directed_credit_agriculture }
 	je:je_banking_cycle = { add_modifier = { name = banking_directed_credit_agriculture } }
 	add_treasury = banking_toggle_treasury_cost
-}
-
-banking_effect_cb_disable_directed_credit_agriculture = {
-	te_history_record_banking_marker = { MARK = off_cb_directed_credit_agriculture }
-	je:je_banking_cycle = { remove_modifier = banking_directed_credit_agriculture }
-	banking_tool_clear_pending = { MODIFIER = banking_directed_credit_agriculture }
 }
 
 banking_effect_cb_directed_credit_armaments = {
@@ -372,12 +332,6 @@ banking_effect_cb_directed_credit_armaments = {
 	add_treasury = banking_toggle_treasury_cost
 }
 
-banking_effect_cb_disable_directed_credit_armaments = {
-	te_history_record_banking_marker = { MARK = off_cb_directed_credit_armaments }
-	je:je_banking_cycle = { remove_modifier = banking_directed_credit_armaments }
-	banking_tool_clear_pending = { MODIFIER = banking_directed_credit_armaments }
-}
-
 banking_effect_cb_directed_credit_electrification = {
 	te_history_record_banking_marker = { MARK = on_cb_directed_credit_electrification }
 	banking_tool_before_switch_on = { MODIFIER = banking_directed_credit_electrification }
@@ -385,23 +339,11 @@ banking_effect_cb_directed_credit_electrification = {
 	add_treasury = banking_toggle_treasury_cost
 }
 
-banking_effect_cb_disable_directed_credit_electrification = {
-	te_history_record_banking_marker = { MARK = off_cb_directed_credit_electrification }
-	je:je_banking_cycle = { remove_modifier = banking_directed_credit_electrification }
-	banking_tool_clear_pending = { MODIFIER = banking_directed_credit_electrification }
-}
-
 banking_effect_cb_reserve_requirements = {
 	te_history_record_banking_marker = { MARK = on_cb_reserve_requirements }
 	banking_tool_before_switch_on = { MODIFIER = banking_reserve_requirements }
 	je:je_banking_cycle = { add_modifier = { name = banking_reserve_requirements } }
 	add_radicals = { value = banking_toggle_radicals_value }
-}
-
-banking_effect_cb_disable_reserve_requirements = {
-	te_history_record_banking_marker = { MARK = off_cb_reserve_requirements }
-	je:je_banking_cycle = { remove_modifier = banking_reserve_requirements }
-	banking_tool_clear_pending = { MODIFIER = banking_reserve_requirements }
 }
 
 # Ninety days, then the banks reopen on their own: the modifier is TIMED, so
@@ -475,23 +417,11 @@ banking_effect_cb_bail_in_regime = {
 	add_radicals = { value = banking_medium_radicals_value strata = upper }
 }
 
-banking_effect_cb_disable_bail_in_regime = {
-	te_history_record_banking_marker = { MARK = off_cb_bail_in_regime }
-	je:je_banking_cycle = { remove_modifier = banking_bail_in_regime }
-	banking_tool_clear_pending = { MODIFIER = banking_bail_in_regime }
-}
-
 banking_effect_ce_plan_revision = {
 	te_history_record_banking_marker = { MARK = on_ce_plan_revision }
 	banking_tool_before_switch_on = { MODIFIER = planning_plan_revision }
 	je:je_banking_cycle = { add_modifier = { name = planning_plan_revision } }
 	add_radicals = { value = banking_toggle_radicals_value }
-}
-
-banking_effect_ce_disable_plan_revision = {
-	te_history_record_banking_marker = { MARK = off_ce_plan_revision }
-	je:je_banking_cycle = { remove_modifier = planning_plan_revision }
-	banking_tool_clear_pending = { MODIFIER = planning_plan_revision }
 }
 
 banking_effect_ce_target_reduction = {
@@ -515,23 +445,11 @@ banking_effect_ce_consolidation_order = {
 	add_radicals = { value = banking_toggle_radicals_value }
 }
 
-banking_effect_ce_disable_consolidation_order = {
-	te_history_record_banking_marker = { MARK = off_ce_consolidation_order }
-	je:je_banking_cycle = { remove_modifier = planning_consolidation_order }
-	banking_tool_clear_pending = { MODIFIER = planning_consolidation_order }
-}
-
 banking_effect_ce_emergency_allocation = {
 	te_history_record_banking_marker = { MARK = on_ce_emergency_allocation }
 	banking_tool_before_switch_on = { MODIFIER = planning_emergency_allocation }
 	je:je_banking_cycle = { add_modifier = { name = planning_emergency_allocation } }
 	add_radicals = { value = banking_toggle_radicals_value }
-}
-
-banking_effect_ce_disable_emergency_allocation = {
-	te_history_record_banking_marker = { MARK = off_ce_emergency_allocation }
-	je:je_banking_cycle = { remove_modifier = planning_emergency_allocation }
-	banking_tool_clear_pending = { MODIFIER = planning_emergency_allocation }
 }
 
 banking_effect_ce_strategic_stockpile = {
@@ -541,23 +459,11 @@ banking_effect_ce_strategic_stockpile = {
 	add_radicals = { value = banking_toggle_radicals_value }
 }
 
-banking_effect_ce_disable_strategic_stockpile = {
-	te_history_record_banking_marker = { MARK = off_ce_strategic_stockpile }
-	je:je_banking_cycle = { remove_modifier = planning_strategic_stockpile }
-	banking_tool_clear_pending = { MODIFIER = planning_strategic_stockpile }
-}
-
 banking_effect_ce_distribution_upgrade = {
 	te_history_record_banking_marker = { MARK = on_ce_distribution_upgrade }
 	banking_tool_before_switch_on = { MODIFIER = planning_distribution_upgrade }
 	je:je_banking_cycle = { add_modifier = { name = planning_distribution_upgrade } }
 	add_radicals = { value = banking_toggle_radicals_value }
-}
-
-banking_effect_ce_disable_distribution_upgrade = {
-	te_history_record_banking_marker = { MARK = off_ce_distribution_upgrade }
-	je:je_banking_cycle = { remove_modifier = planning_distribution_upgrade }
-	banking_tool_clear_pending = { MODIFIER = planning_distribution_upgrade }
 }
 
 banking_effect_ce_admin_campaign = {
@@ -578,12 +484,6 @@ banking_effect_ce_coordination_protocol = {
 	te_history_record_banking_marker = { MARK = on_ce_coordination_protocol }
 	banking_tool_before_switch_on = { MODIFIER = planning_coordination_protocol }
 	je:je_banking_cycle = { add_modifier = { name = planning_coordination_protocol } }
-}
-
-banking_effect_ce_disable_coordination_protocol = {
-	te_history_record_banking_marker = { MARK = off_ce_coordination_protocol }
-	je:je_banking_cycle = { remove_modifier = planning_coordination_protocol }
-	banking_tool_clear_pending = { MODIFIER = planning_coordination_protocol }
 }
 
 # Each transfer rebalances the treasury-pool line at once: the cache the entry
@@ -650,12 +550,6 @@ banking_effect_cw_capital_plan = {
 	add_radicals = { value = banking_toggle_radicals_value }
 }
 
-banking_effect_cw_disable_capital_plan = {
-	te_history_record_banking_marker = { MARK = off_cw_capital_plan }
-	je:je_banking_cycle = { remove_modifier = cooperative_capital_plan }
-	banking_tool_clear_pending = { MODIFIER = cooperative_capital_plan }
-}
-
 banking_effect_cw_credit_expansion = {
 	te_history_record_banking_marker = { MARK = on_cw_credit_expansion }
 	banking_tool_before_switch_on = { MODIFIER = cooperative_credit_expansion }
@@ -663,22 +557,10 @@ banking_effect_cw_credit_expansion = {
 	add_radicals = { value = banking_toggle_radicals_value }
 }
 
-banking_effect_cw_disable_credit_expansion = {
-	te_history_record_banking_marker = { MARK = off_cw_credit_expansion }
-	je:je_banking_cycle = { remove_modifier = cooperative_credit_expansion }
-	banking_tool_clear_pending = { MODIFIER = cooperative_credit_expansion }
-}
-
 banking_effect_cw_council_directive = {
 	te_history_record_banking_marker = { MARK = on_cw_council_directive }
 	banking_tool_before_switch_on = { MODIFIER = cooperative_council_directive }
 	je:je_banking_cycle = { add_modifier = { name = cooperative_council_directive } }
-}
-
-banking_effect_cw_disable_council_directive = {
-	te_history_record_banking_marker = { MARK = off_cw_council_directive }
-	je:je_banking_cycle = { remove_modifier = cooperative_council_directive }
-	banking_tool_clear_pending = { MODIFIER = cooperative_council_directive }
 }
 
 banking_effect_cw_consumption_ceiling = {
@@ -701,23 +583,11 @@ banking_effect_cw_solidarity_campaign = {
 	je:je_banking_cycle = { add_modifier = { name = cooperative_solidarity_campaign } }
 }
 
-banking_effect_cw_disable_solidarity_campaign = {
-	te_history_record_banking_marker = { MARK = off_cw_solidarity_campaign }
-	je:je_banking_cycle = { remove_modifier = cooperative_solidarity_campaign }
-	banking_tool_clear_pending = { MODIFIER = cooperative_solidarity_campaign }
-}
-
 banking_effect_cw_worker_buyout = {
 	te_history_record_banking_marker = { MARK = on_cw_worker_buyout }
 	banking_tool_before_switch_on = { MODIFIER = cooperative_worker_buyout }
 	je:je_banking_cycle = { add_modifier = { name = cooperative_worker_buyout } }
 	add_radicals = { value = banking_toggle_radicals_value }
-}
-
-banking_effect_cw_disable_worker_buyout = {
-	te_history_record_banking_marker = { MARK = off_cw_worker_buyout }
-	je:je_banking_cycle = { remove_modifier = cooperative_worker_buyout }
-	banking_tool_clear_pending = { MODIFIER = cooperative_worker_buyout }
 }
 
 banking_effect_cb_restrict_inflows = {
@@ -728,12 +598,6 @@ banking_effect_cb_restrict_inflows = {
 	custom_tooltip = banking_nonmod_restrict_inflows_tt
 	banking_nonmod_war_end_lift_tooltip = yes
 }
-banking_effect_cb_disable_restrict_inflows = {
-	te_history_record_banking_marker = { MARK = off_cb_restrict_inflows }
-	je:je_banking_cycle = { remove_modifier = banking_restrict_inflows }
-	banking_tool_clear_pending = { MODIFIER = banking_restrict_inflows }
-}
-
 banking_effect_cb_sterilize_inflows = {
 	te_history_record_banking_marker = { MARK = on_cb_sterilize_inflows }
 	banking_tool_before_switch_on = { MODIFIER = banking_sterilize_inflows }
@@ -800,12 +664,6 @@ banking_effect_cb_fx_surrender = {
 	}
 	banking_nonmod_war_end_lift_tooltip = yes
 }
-banking_effect_cb_disable_fx_surrender = {
-	te_history_record_banking_marker = { MARK = off_cb_fx_surrender }
-	je:je_banking_cycle = { remove_modifier = banking_fx_surrender }
-	banking_tool_clear_pending = { MODIFIER = banking_fx_surrender }
-}
-
 banking_effect_cb_emergency_import_financing = {
 	te_history_record_banking_marker = { MARK = on_cb_emergency_import_financing }
 	banking_tool_before_switch_on = { MODIFIER = banking_emergency_import_financing }

@@ -1231,8 +1231,9 @@ te_pa_posture_name = {
 	}
 }
 
-# The tab (Task 3). A row's stance on the law being enacted (te_pa_r_stance_enacting, -2 to 2; Task 1's
-# te_pa_gen_stance_enacting, which can fall between whole points: the labor laws' middle steps weigh half).
+# The tab (Task 3). A row's side on the law being enacted (te_pa_r_stance_enacting, -2 to 2; Task 1's
+# te_pa_gen_stance_enacting, which can fall between whole points: the labor laws' middle steps weigh half; at most -2
+# where the law would outlaw the firm's cartel, issue #2188's te_pa_gen_side_enacting).
 te_pa_stance_name = {
 	type = container
 	random_valid = no

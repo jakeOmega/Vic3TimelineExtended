@@ -845,8 +845,9 @@ class TradePolicyTest(unittest.TestCase):
             n = self.plan.laws[[law.key for law in self.plan.laws].index(key)].index
             with self.subTest(law=key):
                 self.assertNotIn(f"te_pa_gen_law_pick_in_force = {{ LAW = {key} ", pick)
-                self.assertIn(f"te_pa_gen_law_pick_open = {{ LAW = {key} N = {n} }}", pick)
-                self.assertIn(f"te_pa_gen_law_pick_enacting = {{ LAW = {key} N = {n} }}", pick)
+                side = f"SIDE = te_pa_gen_stance_{key}"
+                self.assertIn(f"te_pa_gen_law_pick_open = {{ LAW = {key} N = {n} {side} }}", pick)
+                self.assertIn(f"te_pa_gen_law_pick_enacting = {{ LAW = {key} N = {n} {side} }}", pick)
                 self.assertIn(f"te_pa_gen_law_open_{key} = yes }} }} min = te_pa_gen_stance_{key}",
                               block(self.values, "te_pa_gen_stance_best_available"))
                 self.assertNotIn(key, block(self.values, "te_pa_gen_stance_in_force_worst"))
@@ -908,12 +909,13 @@ class LawDrawTest(unittest.TestCase):
 
     def test_the_helper_keeps_a_higher_stance_and_draws_among_equal_ones(self):
         higher, _, tie = self.helper.partition("else_if = {")
-        self.assertIn("te_pa_gen_stance_$LAW$ > var:te_pa_g_law_best", higher)
-        self.assertIn("set_variable = { name = te_pa_g_law_best value = te_pa_gen_stance_$LAW$ }", higher)
+        # the law's side (issue #2188: SIDE, its stance or te_pa_gen_side_<law> where it could outlaw a cartel)
+        self.assertIn("$SIDE$ > var:te_pa_g_law_best", higher)
+        self.assertIn("set_variable = { name = te_pa_g_law_best value = $SIDE$ }", higher)
         self.assertIn("set_variable = { name = te_pa_g_law_best_ties value = 1 }", higher)
         self.assertNotIn("random", higher)
         self.assertIn("var:te_pa_g_law_best > 0", tie)
-        self.assertIn("te_pa_gen_stance_$LAW$ >= var:te_pa_g_law_best", tie)
+        self.assertIn("$SIDE$ >= var:te_pa_g_law_best", tie)
         self.assertIn("owner = { te_pa_gen_law_open_$LAW$ = yes }", tie)
         self.assertLess(tie.index("change_variable = { name = te_pa_g_law_best_ties add = 1 }"),
                         tie.index("chance = te_pa_gen_law_tie_chance"))
@@ -1148,7 +1150,9 @@ class AuditsTest(unittest.TestCase):
               "common/scripted_effects/te_pa_trust_effects.txt",
               "common/scripted_triggers/te_pa_campaign_triggers.txt",
               # and the movement money's per-type helpers the generated dispatch calls (te_pa_<x>_one = { MV })
-              "common/scripted_effects/te_pa_campaign_effects.txt")
+              "common/scripted_effects/te_pa_campaign_effects.txt",
+              # Issue #2188: the cartel's lawful and utility tests the generated te_pa_gen_outlaws_cartel_<law> read
+              "common/scripted_triggers/te_pa_trust_triggers.txt")
 
     @classmethod
     def setUpClass(cls):

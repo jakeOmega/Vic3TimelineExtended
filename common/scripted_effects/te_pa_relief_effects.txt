@@ -724,11 +724,12 @@ te_pa_relief_nominate_standing = {
 
 # Country scope, te_pa_teardown (the rule switched off). Every firm type's relief line cost off this country (a
 # generated effect, so it reaches a modifier whose firm has gone), each line settled to now and its weekly cost set to
-# 0, so the months the rule is off credit nothing (its five years keep running); the retrenchment flags and the
-# standing nominations go (a firm still seeking Survival begins again at its next turn); the events' staged figures go;
-# and, once for the world, every lift off its state (the state pulse applies nothing with the rule off). The Boldness
-# swing (te_pa_bold_swing, _until, its timer running on) and the types' multipliers (te_pa_rm_<type>, 0 or the last
-# applied, rewritten at the quarter's apply) stay on the country (private_actors.md § The Rule).
+# 0, so the months the rule is off credit nothing (its five years wait: te_pa_relief_resume gives them back); the
+# retrenchment flags and the standing nominations go (a firm still seeking Survival begins again at its next turn);
+# the events' staged figures go; and, once for the world, every lift off its state (the state pulse applies nothing
+# with the rule off). The Boldness swing (te_pa_bold_swing, _until, whose timer waits too) and the types' multipliers
+# (te_pa_rm_<type>, 0 or the last applied, rewritten at the quarter's apply) stay on the country (private_actors.md
+# § The Rule).
 te_pa_relief_teardown = {
 	save_scope_as = te_pa_home
 	every_company = {
@@ -760,6 +761,33 @@ te_pa_relief_teardown = {
 			te_pa_gen_lift_remove_all = yes
 		}
 	}
+}
+
+# Country scope, te_pa_resume (scope:te_pa_home saved, te_pa_off_gap the months the rule was off; issue #2168). Off
+# pauses and on resumes, so each term and wait relief keeps has the months left it had when the rule went off: the
+# Boldness swing's ten years (te_pa_bold_swing_until, the country's); and on each firm a relief line's five years
+# (te_pa_rl_until), the month its weekly payments start (te_pa_rl_pay_from: a panic's two years paid at once), the
+# month it was last settled (te_pa_rl_paid_month: the teardown settled it to the month the rule went off and set the
+# weekly cost to 0, so the first settlement back credits nothing either way) and the wait before another petition for
+# relief (te_pa_relief_again). Not here: the bar on a cartel given up as a rescue's term (te_pa_cartel_barred_until),
+# which te_pa_actions_resume moves once for both its writers, and retrenchment's last cut (te_pa_retrench_month), which
+# the teardown drops with retrenchment.
+te_pa_relief_resume = {
+	te_pa_month_shift = { VAR = te_pa_bold_swing_until }
+	every_company = {
+		limit = { has_variable = te_pa_init }
+		te_pa_month_shift = { VAR = te_pa_rl_until }
+		te_pa_month_shift = { VAR = te_pa_rl_pay_from }
+		te_pa_month_shift = { VAR = te_pa_rl_paid_month }
+		te_pa_month_shift = { VAR = te_pa_relief_again }
+	}
+}
+
+# State scope, te_pa_resume_world (te_pa_off_gap_world, issue #2168). A relief lift's freshness stamp
+# (te_pa_st_lift_q): the state pulse turns off a lift no firm has written for te_pa_lift_stale_months, and the months
+# off are no sign of a firm gone, so it moves on by the world's gap and the lift waits for its line's next quarter.
+te_pa_relief_state_resume = {
+	te_pa_month_shift_state = { VAR = te_pa_st_lift_q }
 }
 
 # Company scope, te_pa_clear_firm (the company disbanded; scope:te_pa_home its country). Its line is settled (the

@@ -823,6 +823,29 @@ te_pa_workforce_teardown = {
 	te_pa_drop = { VAR = te_pa_wf_ai_done }
 }
 
+# Country scope, te_pa_resume (scope:te_pa_home saved, te_pa_off_gap the months the rule was off; issue #2168). Off
+# pauses and on resumes: an arbitration's term (te_pa_arb_until), the bar on strikebreaking a lost labor case leaves
+# (te_pa_sb_barred_until) and the months a secret strikebreaking stays open to exposure (te_pa_sb_secret_until) move
+# on by the gap, so each has the months left it had when the rule went off.
+te_pa_workforce_resume = {
+	every_company = {
+		limit = { has_variable = te_pa_init }
+		te_pa_month_shift = { VAR = te_pa_arb_until }
+		te_pa_month_shift = { VAR = te_pa_sb_barred_until }
+		te_pa_month_shift = { VAR = te_pa_sb_secret_until }
+	}
+}
+
+# State scope, te_pa_resume_world (te_pa_off_gap_world, issue #2168). Strikebreaking's end at the state
+# (te_pa_st_sb_until, the modifier the teardown took off and the state pulse adds again until then) and a company
+# town's freshness stamp (te_pa_st_town_q: the state pulse decays a town no firm has written for
+# te_pa_town_stale_months as one that has lost its firm, and the months off are no sign of that) move on by the
+# world's gap.
+te_pa_workforce_state_resume = {
+	te_pa_month_shift_state = { VAR = te_pa_st_sb_until }
+	te_pa_month_shift_state = { VAR = te_pa_st_town_q }
+}
+
 # Company scope, te_pa_clear_firm (the company disbanded; scope:te_pa_home its country). Its company town goes with it:
 # its state reads strength 0, so the state pulse takes the modifier off (the dissolution's line, 13, says why). Its
 # labor marks go.

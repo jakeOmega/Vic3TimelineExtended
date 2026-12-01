@@ -176,7 +176,7 @@ te_monetary_leave_full_system = {
 		limit = { has_journal_entry = je_banking_cycle }
 		if = {
 			limit = { banking_tool_restrict_inflows_active = yes }
-			banking_effect_cb_disable_restrict_inflows = yes
+			banking_effect_tool_off = { TOOL = cb_restrict_inflows MODIFIER = banking_restrict_inflows }
 			banking_overdraft_wait_a_pulse = yes
 		}
 		if = {
@@ -191,7 +191,7 @@ te_monetary_leave_full_system = {
 		}
 		if = {
 			limit = { banking_tool_fx_surrender_active = yes }
-			banking_effect_cb_disable_fx_surrender = yes
+			banking_effect_tool_off = { TOOL = cb_fx_surrender MODIFIER = banking_fx_surrender }
 			banking_overdraft_wait_a_pulse = yes
 		}
 		if = {
