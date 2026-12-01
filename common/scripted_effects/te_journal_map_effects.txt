@@ -382,8 +382,8 @@ te_jmap_note_viewer = {
 # can hit. The other two legs are flags, whether the viewer fields them (the delivery triggers, which the world can
 # see: nuclear.md), and the viewer's own coast decides whether the hover offers submarines for a coast out of reach.
 # Viewer scope (country), from te_jmap_note_viewer while the map is the pick, so the world's countries are walked for
-# nobody else; up to a month old, though the paint reads the viewer's strategic adjacency live, as a strike does, so a
-# war's reach shows at once.
+# nobody else; up to a month old, though the paint reads the viewer's adjacency live (nd_base_adjacent_to_state), as a
+# strike does, so a war's reach shows at once.
 te_jmap_store_reach = {
 	# The click-only marker: an option's or a pick's tooltip walks this while 90 is the pick, writing nothing, and
 	# the walk can't resolve the scopes the build and the reasons save inside their iterators, so it stops here

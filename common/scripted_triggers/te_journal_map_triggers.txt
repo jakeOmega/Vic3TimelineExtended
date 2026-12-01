@@ -294,8 +294,8 @@ te_jmap_nuke_armed = {
 # draws the bombers' reach whether or not the viewer holds a warhead.
 
 # In the viewer's bombers' reach, state by state as a strike reads it (nd_state_in_reach_of, since 2026-11-30): the
-# state is on the viewer's list (te_jmap_rch_states), or strategically adjacent to the viewer now, read live, so a war
-# begun since the list was built counts at once. The viewer's own states are not.
+# state is on the viewer's list (te_jmap_rch_states), or next to the viewer now (nd_base_adjacent_to_state), read live,
+# so a war begun since the list was built counts at once. The viewer's own states are not.
 te_jmap_reach_bombers = {
 	save_temporary_scope_as = te_jmap_reach_state
 	owner ?= { save_temporary_scope_as = te_jmap_reach_owner }
@@ -325,8 +325,9 @@ te_jmap_reach_why = {
 	}
 }
 
-# Strategically adjacent to the viewer now (a border, a coast across the sea, military access or a war goal), read
-# live: the hover's reason for a state a war brought into reach since the list was built.
+# Next to the viewer now (a border or a coast across the sea, or against an enemy in a war or play a war goal:
+# nd_base_adjacent_to_state; never military access, since 2026-12-01), read live: the hover's reason for a state a war
+# brought into reach since the list was built.
 te_jmap_reach_next_to_viewer = {
 	save_temporary_scope_as = te_jmap_reach_state
 	global_var:te_jmap_viewer ?= { nd_base_adjacent_to_state = { STATE = scope:te_jmap_reach_state } }
