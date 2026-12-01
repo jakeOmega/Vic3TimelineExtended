@@ -4,12 +4,12 @@ Lessons learned from developing the Vic3TimelineExtended mod. Covers modifier va
 
 ## Placeholder-Parameterized Script Helpers (`$GOOD$`, `$TYPE$`, `$RANK$`)
 
-When several scripted effects, triggers, or script values are structurally identical and only the identifiers differ, prefer one shared helper parameterized with uppercase placeholders plus thin explicit wrappers or unrolled call sites.
+When several scripted effects, triggers, or script values are structurally identical and only the identifiers differ, prefer one shared helper parameterized with uppercase placeholders, called with literal arguments at unrolled call sites. Don't add a thin wrapper effect per identifier: every scripted effect counts against the load ceiling ("The Game Hangs on Load Once Vanilla and Its Mods Define About 8,190 Scripted Effects").
 
 ### Repo examples
 
 - `covert_op_sync` in `common/scripted_effects/covert_warfare_effects.txt` uses `$TYPE$`, `$ACTION$`, and `$DEFENSE_MOD$`.
-- `st_res_rebuild_good_flow_modifiers_effect` in `common/scripted_effects/st_res_effects.txt` uses `$GOOD$` behind explicit grain/ammunition/oil wrapper effects while keeping the hub scope bridge in the outer orchestrator.
+- `st_res_rebuild_good_flow_modifiers_effect` in `common/scripted_effects/st_res_effects.txt` uses `$GOOD$`, called once per good with `GOOD = <good>` inside the outer orchestrator's single hub scope bridge.
 - `covert_ops_type_below_cap` in `common/scripted_triggers/covert_warfare_triggers.txt` uses `$TYPE$`.
 - `ch_apply_primary_or_fallback_movement_pressure` in `common/scripted_effects/cultural_hegemony_effects.txt` uses `$PRIMARY$`, `$FALLBACK_1$`, `$FALLBACK_2$`, `$MODIFIER$`, `$FALLBACK_MODIFIER$`, `$MONTHS$`, `$DECAYING$` and `$MULT$` (the `add_modifier` multiplier: `1`, or a script value name such as `ch_model_pressure_mult`). `ch_reset_model_bucket` / `ch_add_to_model_bucket` / `ch_finish_model_bucket` in the same file substitute `$MODEL$` into global-variable **names** (`ch_ideology_$MODEL$_share`) — parameter substitution is textual, so it works inside a `name =`.
 - `generic_wonder_construction_base` in `common/scripted_effects/extra_effects.txt` uses `$WONDER$`, `$MAX_LEVEL$` and `$REBUILD$` (a `yes`/`no` read through `always = $REBUILD$`) to drive 7 wonder construction effects, with a 19-branch level-up chain for the unowned wonders and a remove-and-rebuild at level + 1 for the owned ones. See "Numeric placeholder substitution into trigger guards" below and "Building Lifecycle Effect Gotchas".
@@ -33,8 +33,8 @@ Because the substitution is textual, **an argument is read in whatever scope the
 - Use short, descriptive uppercase placeholder names such as `$GOOD$`, `$TYPE$`, or `$MODIFIER$`.
 - Document the scope contract and every parameter immediately above the shared helper.
 - Pass arguments by name at the call site: `my_effect = { GOOD = grain }`, not by position.
-- Keep thin explicit wrappers or unrolled callers when the engine does not provide a safe data-driven loop. They make the supported concrete types grep-able and easy to audit.
-- If the repeated logic includes a scope bridge, do the bridge once in the outer orchestrator and call the typed wrappers after entering the target scope. Do not duplicate the same `owner = {}` or `random_scope_building = {}` hop inside every wrapper unless each wrapper genuinely needs its own scope selection.
+- Unroll the callers when the engine does not provide a safe data-driven loop, each passing its literal arguments. That keeps the supported concrete types grep-able and easy to audit without a wrapper effect per type.
+- If the repeated logic includes a scope bridge, do the bridge once in the outer orchestrator and make the typed calls after entering the target scope. Do not duplicate the same `owner = {}` or `random_scope_building = {}` hop inside every wrapper unless each wrapper genuinely needs its own scope selection.
 
 ### Practical rule
 
@@ -2759,13 +2759,13 @@ Script values (`common/script_values/`) evaluate mathematical expressions with t
 - `save_civil_rights_movement_scope` — Saves the active civil rights movement as `scope:civil_rights_movement`
 
 **`space_race_effects.txt`** — Space race milestone effects:
-- `sr_complete_milestone_effect`, `sr_complete_*_effect` (per-milestone), `sr_refresh_milestone_statuses`, etc.
+- `sr_complete_milestone_effect_base = { MILESTONE = <m> }` (`sr_complete_interstellar_probe_effect` for the probe), `sr_apply_milestone_reward_base = { MILESTONE = <m> }`, `sr_refresh_milestone_statuses`, etc.
 
 **`build_effects.txt`** — Building construction:
 - `extended_timeline_add_specified_building_level` — Creates building with correct ownership (handles subjects)
 
 **`extra_effects.txt`** — Wonder construction, private investment, bloc unity:
-- `space_elevator_construction`, `solar_collector_construction`, `orbital_battlestation_construction`, `mind_upload_nexus_construction`
+- `generic_wonder_construction_base = { WONDER = <name> MAX_LEVEL = <n> REBUILD = yes|no }`, each megaproject's monthly construction tick
 - `expand_building_private_construction`, `expand_random_building`, `queue_more_private_investment`
 
 **`banking_cycle_effects.txt`** — `banking_cycle_random_event_effect`, `banking_cycle_advance_variables` (uses `banking_random_nudge_down/up_value`), `banking_cycle_check_and_execute_crash` (uses `banking_crash_chance_multiplier_value`)
@@ -5861,7 +5861,7 @@ Four more engine facts from the same runs:
 
 ## `$D$ = 1` Is Not a Trigger — Branch on a Literal `yes`/`no` Flag
 
-A numeric parameter substituted into a condition gives `2 = 1`, which has nothing on its left to look up and is not a trigger (§ A trigger's left side must name a value). Writing the argument into a variable first and testing that (`set_variable = { name = x value = $D$ }` … `limit = { var:x >= 4 }`) runs correctly but **previews wrongly**: a button or option tooltip evaluates every `limit` against the current state without running the effects above it, so the `var:` still holds the old value and the preview shows the wrong branch. Have the caller pass the branch as a literal flag and test it with `always = $FLAG$`, which reads the same in the preview and in the run. One wrapper per value keeps call sites short: `nd_set_doctrine_4 = { nd_set_doctrine = { D = 4 OFFENSIVE = yes LEAVES_NFU = yes } }` (`nuclear_deterrence_effects.txt`). Comparing a variable *to* a parameter (`var:nd_doctrine = $D$`) is fine.
+A numeric parameter substituted into a condition gives `2 = 1`, which has nothing on its left to look up and is not a trigger (§ A trigger's left side must name a value). Writing the argument into a variable first and testing that (`set_variable = { name = x value = $D$ }` … `limit = { var:x >= 4 }`) runs correctly but **previews wrongly**: a button or option tooltip evaluates every `limit` against the current state without running the effects above it, so the `var:` still holds the old value and the preview shows the wrong branch. Have the caller pass the branch as a literal flag and test it with `always = $FLAG$`, which reads the same in the preview and in the run. The caller passes the flags with the value, `nd_set_doctrine = { D = 4 OFFENSIVE = yes LEAVES_NFU = yes }` (`nuclear_deterrence_effects.txt`, which tabulates each value's flags above the setters). A wrapper per value would keep call sites shorter, but every scripted effect counts against the load ceiling ("The Game Hangs on Load Once Vanilla and Its Mods Define About 8,190 Scripted Effects"), so the setters' twelve were folded into their callers on 2026-12-01. Comparing a variable *to* a parameter (`var:nd_doctrine = $D$`) is fine.
 
 ## A Per-Mille Chance: Roll Twice Rather Than Pass a Fraction to `random`
 
@@ -6520,7 +6520,12 @@ on the same budget, so a mod that fills it leaves none for theirs.
 
 **The rule.** A family of effects that differ only in a key (one per site, culture, class or good) is one effect that
 takes the key as a parameter: `sr_site_sync = { KEY = titan }`, not forty `sr_site_sync_<site>`. A generator writes the
-parameterized form. An effect with one caller can be written out at its call.
+parameterized form. An effect with one caller can be written out at its call. Nor is a *wrapper* worth its place, an
+effect whose whole body is one call of another with fixed arguments (`st_res_increase_grain_rate_effect = {
+st_res_increase_rate_base = { GOOD = grain } }`): its callers make that call themselves, the scripted GUI and the event
+option included (#2204 folded 101 such, and the solar colonies' 120 choice effects into two). Keep one that another
+effect takes by name (`nd_loose_on_each_suspect = { EFFECT = nd_loose_ask_one }`), and one reached through a name built
+from a parameter whose other values are real effects (`gm_state_offer_skins_$AXIS$`).
 
 The first cut (#2199, 2026-11-30) took the Space Race's generated per-site effects from 1,492 to 892 that way, with a
 script that proved each converted body, its parameters filled in, equal to the body it replaced for every site; in

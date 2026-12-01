@@ -957,7 +957,7 @@ space_elevator_on_action = {
 			}
 			else = {
 				space_elevator_resume_site = yes
-				space_elevator_construction = yes
+				generic_wonder_construction_base = { WONDER = space_elevator MAX_LEVEL = 20 REBUILD = yes }
 			}
 			every_scope_building = {
 				limit = {
@@ -979,7 +979,7 @@ solar_collector_on_action = {
 			limit = {
 				has_building = building_solar_collector_construction_site
 			}
-			solar_collector_construction = yes
+			generic_wonder_construction_base = { WONDER = solar_collector MAX_LEVEL = 10 REBUILD = no }
 			every_scope_building = {
 				limit = {
 					is_building_type = building_solar_collector_construction_site
@@ -3394,7 +3394,7 @@ orbital_battlestation_on_action = {
 			limit = {
 				has_building = building_orbital_battlestation_construction_site
 			}
-			orbital_battlestation_construction = yes
+			generic_wonder_construction_base = { WONDER = orbital_battlestation MAX_LEVEL = 5 REBUILD = no }
 			every_scope_building = {
 				limit = {
 					is_building_type = building_orbital_battlestation_construction_site
@@ -3415,7 +3415,7 @@ mind_upload_nexus_on_action = {
 			limit = {
 				has_building = building_mind_upload_nexus_construction_site
 			}
-			mind_upload_nexus_construction = yes
+			generic_wonder_construction_base = { WONDER = mind_upload_nexus MAX_LEVEL = 5 REBUILD = yes }
 			# demographics' uploaded minds: a level the site just added is a new building with none of the Nexus's
 			# modifiers; under Full scale it at once rather than at the next monthly refresh (te_demog_um_effects.txt)
 			if = {
@@ -3450,7 +3450,7 @@ antimatter_facility_on_action = {
 			limit = {
 				has_building = building_antimatter_facility_construction_site
 			}
-			antimatter_facility_construction = yes
+			generic_wonder_construction_base = { WONDER = antimatter_facility MAX_LEVEL = 10 REBUILD = no }
 			every_scope_building = {
 				limit = {
 					is_building_type = building_antimatter_facility_construction_site
@@ -3589,7 +3589,7 @@ nanofabrication_center_on_action = {
 			limit = {
 				has_building = building_nanofabrication_center_construction_site
 			}
-			nanofabrication_center_construction = yes
+			generic_wonder_construction_base = { WONDER = nanofabrication_center MAX_LEVEL = 10 REBUILD = yes }
 			every_scope_building = {
 				limit = {
 					is_building_type = building_nanofabrication_center_construction_site
@@ -3614,7 +3614,7 @@ consciousness_network_on_action = {
 			limit = {
 				has_building = building_consciousness_network_construction_site
 			}
-			consciousness_network_construction = yes
+			generic_wonder_construction_base = { WONDER = consciousness_network MAX_LEVEL = 10 REBUILD = no }
 			every_scope_building = {
 				limit = {
 					is_building_type = building_consciousness_network_construction_site

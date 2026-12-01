@@ -28,6 +28,8 @@ PMS = ROOT / "common" / "production_methods" / "extra_pms.txt"
 LOC = ROOT / "localization" / "english" / "te_events_l_english.yml"
 
 SITE = "building_space_elevator_construction_site"
+# The month's construction tick: the shared wonder effect, called with the Space Elevator.
+TICK = r"\bgeneric_wonder_construction_base\s*=\s*\{\s*WONDER\s*=\s*space_elevator\s"
 PAUSED = "pm_space_elevator_construction_paused"
 HALT_DAYS = 180
 # The state pulse is monthly, so the halt can be seen over up to a month late.
@@ -133,18 +135,18 @@ class ThePulseKeepsTheSitePaused(unittest.TestCase):
             halted, r"limit\s*=\s*\{\s*owner\s*=\s*\{\s*has_variable\s*=\s*space_elevator_halt\s*\}\s*\}"
         )
         self.assertRegex(halted, r"\bspace_elevator_halt_site\s*=\s*yes\b")
-        self.assertNotRegex(halted, r"\bspace_elevator_construction\s*=", "a halted site must not tick")
+        self.assertNotRegex(halted, TICK, "a halted site must not tick")
 
     def test_the_tick_runs_only_when_not_halted_after_the_resume(self):
         running = _block(self.site, r"\belse\s*=\s*\{")
         self.assertIsNotNone(running)
         resume = re.search(r"\bspace_elevator_resume_site\s*=\s*yes\b", running)
-        tick = re.search(r"\bspace_elevator_construction\s*=\s*yes\b", running)
+        tick = re.search(TICK, running)
         self.assertIsNotNone(resume)
         self.assertIsNotNone(tick)
         self.assertLess(resume.start(), tick.start())
         outside = self.site.replace(running, "")
-        self.assertNotRegex(outside, r"\bspace_elevator_construction\s*=\s*yes\b")
+        self.assertNotRegex(outside, TICK)
 
 
 class TheHelpersSwitchTheMethod(unittest.TestCase):

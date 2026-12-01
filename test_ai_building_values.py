@@ -219,6 +219,7 @@ class GovernmentBuildingTests(unittest.TestCase):
 
     def test_megaprojects_cannot_be_started_from_the_queue(self):
         effects = (ROOT / "common/scripted_effects/extra_effects.txt").read_text(encoding="utf-8-sig")
+        on_actions = (ROOT / "common/on_actions/extra_on_actions.txt").read_text(encoding="utf-8-sig")
         self.assertIn("create_building = { building = building_$WONDER$ level = 1 }", effects)
         methods = (ROOT / "common/production_methods/extra_pms.txt").read_text(encoding="utf-8-sig")
         for name in SELF_POTENTIAL:
@@ -229,7 +230,13 @@ class GovernmentBuildingTests(unittest.TestCase):
                 grants = re.findall(r"state_" + name + r"_max_level_add\s*=\s*(\S+)", methods)
                 self.assertEqual(grants, ["1"], "its only max level is the one its own method grants per level")
                 short = name.removeprefix("building_")
-                self.assertRegex(effects, r"(?m)^" + short + r"_construction\s*=\s*\{\s*generic_wonder_construction_base")
+                # raised by script alone, through the shared effect: called by the megaproject's own code in
+                # extra_on_actions.txt, or by a <wonder>_construction effect that does more than that one call (the
+                # one-call wrappers went when the scripted effects were cut back, 2026-12-01)
+                call = r"generic_wonder_construction_base\s*=\s*\{\s*WONDER\s*=\s*" + short + r"\b"
+                wrapper = r"(?m)^" + short + r"_construction\s*=\s*\{\s*generic_wonder_construction_base"
+                self.assertTrue(re.search(call, on_actions) or re.search(wrapper, effects),
+                                f"nothing calls generic_wonder_construction_base for {short}")
 
     def test_the_space_program_is_placed_by_its_decision(self):
         decisions = (ROOT / "common/decisions/extra_decisions.txt").read_text(encoding="utf-8-sig")

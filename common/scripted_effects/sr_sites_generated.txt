@@ -11006,9 +11006,12 @@ sr_site_monthly_imbrium = {
 }
 
 # ===== The choice dispatcher =====
-# sr_site_choose_<m>, an option of space_race_colony_events.1-40 or of
-# space_race_discovery_events. A specialization records the world's choice and
-# the world's sync marks <m>_held, which the entry's declaration reads
+# sr_site_choose_spec and sr_site_choose_disc, called by an option of
+# space_race_colony_events.1-40 or of space_race_discovery_events as
+# gen_solar_sites.choose_call writes it (MOD the option's modifier, KEY the
+# world, N its number; DISC the discovery and TT the outcome's tooltip). A
+# specialization records the world's choice and the world's sync marks
+# <MOD>_held, which the entry's declaration reads
 # (common/journal_entries/sr_sites_generated.txt); the option shows the modifier
 # the entry declares from then on (a new colony's founding specialization is
 # level 1, multiplier 1). A discovery outcome records the discovery's choice,
@@ -11017,1165 +11020,26 @@ sr_site_monthly_imbrium = {
 # sr_site_boon_<type>_<key>), the option's tooltip saying which, and under races
 # only, with no modules, the outcome's modifier, declared as a specialization's
 # is. ROOT = THIS is the country choosing. A world claimed under a save from
-# before the record existed gets its holder here.
-sr_site_choose_sr_colony_valles_marineris_research = {
-	show_as_tooltip = { je:je_space_race_solar_colonization ?= { add_modifier = { name = sr_colony_valles_marineris_research } } }
-	hidden_effect = {
-		set_variable = { name = sr_colony_valles_marineris_research_held value = yes }
-		if = { limit = { NOT = { has_global_variable = sr_site_holder_valles_marineris } } set_global_variable = { name = sr_site_holder_valles_marineris value = root } }
-		set_global_variable = { name = sr_site_spec_valles_marineris value = 1 }
-		sr_site_sync = { KEY = valles_marineris }
-	}
-}
-sr_site_choose_sr_colony_valles_marineris_mining = {
-	show_as_tooltip = { je:je_space_race_solar_colonization ?= { add_modifier = { name = sr_colony_valles_marineris_mining } } }
-	hidden_effect = {
-		set_variable = { name = sr_colony_valles_marineris_mining_held value = yes }
-		if = { limit = { NOT = { has_global_variable = sr_site_holder_valles_marineris } } set_global_variable = { name = sr_site_holder_valles_marineris value = root } }
-		set_global_variable = { name = sr_site_spec_valles_marineris value = 2 }
-		sr_site_sync = { KEY = valles_marineris }
-	}
-}
-sr_site_choose_sr_colony_olympus_mons_atmospheric = {
-	show_as_tooltip = { je:je_space_race_solar_colonization ?= { add_modifier = { name = sr_colony_olympus_mons_atmospheric } } }
-	hidden_effect = {
-		set_variable = { name = sr_colony_olympus_mons_atmospheric_held value = yes }
-		if = { limit = { NOT = { has_global_variable = sr_site_holder_olympus_mons } } set_global_variable = { name = sr_site_holder_olympus_mons value = root } }
-		set_global_variable = { name = sr_site_spec_olympus_mons value = 1 }
-		sr_site_sync = { KEY = olympus_mons }
-	}
-}
-sr_site_choose_sr_colony_olympus_mons_geothermal = {
-	show_as_tooltip = { je:je_space_race_solar_colonization ?= { add_modifier = { name = sr_colony_olympus_mons_geothermal } } }
-	hidden_effect = {
-		set_variable = { name = sr_colony_olympus_mons_geothermal_held value = yes }
-		if = { limit = { NOT = { has_global_variable = sr_site_holder_olympus_mons } } set_global_variable = { name = sr_site_holder_olympus_mons value = root } }
-		set_global_variable = { name = sr_site_spec_olympus_mons value = 2 }
-		sr_site_sync = { KEY = olympus_mons }
-	}
-}
-sr_site_choose_sr_discovery_olympus_tubes_a = {
-	if = { limit = { sr_colonies_contested_enabled = yes } custom_tooltip = sr_discovery_olympus_tubes_a_tt }
-	else = { show_as_tooltip = { je:je_space_race_solar_colonization ?= { add_modifier = { name = sr_discovery_olympus_tubes_a } } } }
-	hidden_effect = {
-		set_variable = { name = sr_discovery_olympus_tubes_a_held value = yes }
-		if = { limit = { NOT = { has_global_variable = sr_site_holder_olympus_mons } } set_global_variable = { name = sr_site_holder_olympus_mons value = root } }
-		set_global_variable = { name = sr_site_disc_olympus_tubes value = 1 }
-		if = { limit = { has_global_variable = sr_site_disc_olympus_tubes_pending } remove_global_variable = sr_site_disc_olympus_tubes_pending }
-		sr_site_sync = { KEY = olympus_mons }
-	}
-}
-sr_site_choose_sr_discovery_olympus_tubes_b = {
-	if = { limit = { sr_colonies_contested_enabled = yes } custom_tooltip = sr_discovery_olympus_tubes_b_tt }
-	else = { show_as_tooltip = { je:je_space_race_solar_colonization ?= { add_modifier = { name = sr_discovery_olympus_tubes_b } } } }
-	hidden_effect = {
-		set_variable = { name = sr_discovery_olympus_tubes_b_held value = yes }
-		if = { limit = { NOT = { has_global_variable = sr_site_holder_olympus_mons } } set_global_variable = { name = sr_site_holder_olympus_mons value = root } }
-		set_global_variable = { name = sr_site_disc_olympus_tubes value = 2 }
-		if = { limit = { has_global_variable = sr_site_disc_olympus_tubes_pending } remove_global_variable = sr_site_disc_olympus_tubes_pending }
-		sr_site_sync = { KEY = olympus_mons }
-	}
-}
-sr_site_choose_sr_colony_hellas_settlement = {
-	show_as_tooltip = { je:je_space_race_solar_colonization ?= { add_modifier = { name = sr_colony_hellas_settlement } } }
-	hidden_effect = {
-		set_variable = { name = sr_colony_hellas_settlement_held value = yes }
-		if = { limit = { NOT = { has_global_variable = sr_site_holder_hellas_planitia } } set_global_variable = { name = sr_site_holder_hellas_planitia value = root } }
-		set_global_variable = { name = sr_site_spec_hellas_planitia value = 1 }
-		sr_site_sync = { KEY = hellas_planitia }
-	}
-}
-sr_site_choose_sr_colony_hellas_astrobiology = {
-	show_as_tooltip = { je:je_space_race_solar_colonization ?= { add_modifier = { name = sr_colony_hellas_astrobiology } } }
-	hidden_effect = {
-		set_variable = { name = sr_colony_hellas_astrobiology_held value = yes }
-		if = { limit = { NOT = { has_global_variable = sr_site_holder_hellas_planitia } } set_global_variable = { name = sr_site_holder_hellas_planitia value = root } }
-		set_global_variable = { name = sr_site_spec_hellas_planitia value = 2 }
-		sr_site_sync = { KEY = hellas_planitia }
-	}
-}
-sr_site_choose_sr_discovery_hellas_fossils_a = {
-	if = { limit = { sr_colonies_contested_enabled = yes } custom_tooltip = sr_discovery_hellas_fossils_a_tt }
-	else = { show_as_tooltip = { je:je_space_race_solar_colonization ?= { add_modifier = { name = sr_discovery_hellas_fossils_a } } } }
-	hidden_effect = {
-		set_variable = { name = sr_discovery_hellas_fossils_a_held value = yes }
-		if = { limit = { NOT = { has_global_variable = sr_site_holder_hellas_planitia } } set_global_variable = { name = sr_site_holder_hellas_planitia value = root } }
-		set_global_variable = { name = sr_site_disc_hellas_fossils value = 1 }
-		if = { limit = { has_global_variable = sr_site_disc_hellas_fossils_pending } remove_global_variable = sr_site_disc_hellas_fossils_pending }
-		sr_site_sync = { KEY = hellas_planitia }
-	}
-}
-sr_site_choose_sr_discovery_hellas_fossils_b = {
-	if = { limit = { sr_colonies_contested_enabled = yes } custom_tooltip = sr_discovery_hellas_fossils_b_tt }
-	else = { show_as_tooltip = { je:je_space_race_solar_colonization ?= { add_modifier = { name = sr_discovery_hellas_fossils_b } } } }
-	hidden_effect = {
-		set_variable = { name = sr_discovery_hellas_fossils_b_held value = yes }
-		if = { limit = { NOT = { has_global_variable = sr_site_holder_hellas_planitia } } set_global_variable = { name = sr_site_holder_hellas_planitia value = root } }
-		set_global_variable = { name = sr_site_disc_hellas_fossils value = 2 }
-		if = { limit = { has_global_variable = sr_site_disc_hellas_fossils_pending } remove_global_variable = sr_site_disc_hellas_fossils_pending }
-		sr_site_sync = { KEY = hellas_planitia }
-	}
-}
-sr_site_choose_sr_colony_utopia_ice = {
-	show_as_tooltip = { je:je_space_race_solar_colonization ?= { add_modifier = { name = sr_colony_utopia_ice } } }
-	hidden_effect = {
-		set_variable = { name = sr_colony_utopia_ice_held value = yes }
-		if = { limit = { NOT = { has_global_variable = sr_site_holder_utopia_planitia } } set_global_variable = { name = sr_site_holder_utopia_planitia value = root } }
-		set_global_variable = { name = sr_site_spec_utopia_planitia value = 1 }
-		sr_site_sync = { KEY = utopia_planitia }
-	}
-}
-sr_site_choose_sr_colony_utopia_agriculture = {
-	show_as_tooltip = { je:je_space_race_solar_colonization ?= { add_modifier = { name = sr_colony_utopia_agriculture } } }
-	hidden_effect = {
-		set_variable = { name = sr_colony_utopia_agriculture_held value = yes }
-		if = { limit = { NOT = { has_global_variable = sr_site_holder_utopia_planitia } } set_global_variable = { name = sr_site_holder_utopia_planitia value = root } }
-		set_global_variable = { name = sr_site_spec_utopia_planitia value = 2 }
-		sr_site_sync = { KEY = utopia_planitia }
-	}
-}
-sr_site_choose_sr_discovery_utopia_glacier_a = {
-	if = { limit = { sr_colonies_contested_enabled = yes } custom_tooltip = sr_discovery_utopia_glacier_a_tt }
-	else = { show_as_tooltip = { je:je_space_race_solar_colonization ?= { add_modifier = { name = sr_discovery_utopia_glacier_a } } } }
-	hidden_effect = {
-		set_variable = { name = sr_discovery_utopia_glacier_a_held value = yes }
-		if = { limit = { NOT = { has_global_variable = sr_site_holder_utopia_planitia } } set_global_variable = { name = sr_site_holder_utopia_planitia value = root } }
-		set_global_variable = { name = sr_site_disc_utopia_glacier value = 1 }
-		if = { limit = { has_global_variable = sr_site_disc_utopia_glacier_pending } remove_global_variable = sr_site_disc_utopia_glacier_pending }
-		sr_site_sync = { KEY = utopia_planitia }
-	}
-}
-sr_site_choose_sr_discovery_utopia_glacier_b = {
-	if = { limit = { sr_colonies_contested_enabled = yes } custom_tooltip = sr_discovery_utopia_glacier_b_tt }
-	else = { show_as_tooltip = { je:je_space_race_solar_colonization ?= { add_modifier = { name = sr_discovery_utopia_glacier_b } } } }
-	hidden_effect = {
-		set_variable = { name = sr_discovery_utopia_glacier_b_held value = yes }
-		if = { limit = { NOT = { has_global_variable = sr_site_holder_utopia_planitia } } set_global_variable = { name = sr_site_holder_utopia_planitia value = root } }
-		set_global_variable = { name = sr_site_disc_utopia_glacier value = 2 }
-		if = { limit = { has_global_variable = sr_site_disc_utopia_glacier_pending } remove_global_variable = sr_site_disc_utopia_glacier_pending }
-		sr_site_sync = { KEY = utopia_planitia }
-	}
-}
-sr_site_choose_sr_colony_arcadia_civilian = {
-	show_as_tooltip = { je:je_space_race_solar_colonization ?= { add_modifier = { name = sr_colony_arcadia_civilian } } }
-	hidden_effect = {
-		set_variable = { name = sr_colony_arcadia_civilian_held value = yes }
-		if = { limit = { NOT = { has_global_variable = sr_site_holder_arcadia_planitia } } set_global_variable = { name = sr_site_holder_arcadia_planitia value = root } }
-		set_global_variable = { name = sr_site_spec_arcadia_planitia value = 1 }
-		sr_site_sync = { KEY = arcadia_planitia }
-	}
-}
-sr_site_choose_sr_colony_arcadia_military = {
-	show_as_tooltip = { je:je_space_race_solar_colonization ?= { add_modifier = { name = sr_colony_arcadia_military } } }
-	hidden_effect = {
-		set_variable = { name = sr_colony_arcadia_military_held value = yes }
-		if = { limit = { NOT = { has_global_variable = sr_site_holder_arcadia_planitia } } set_global_variable = { name = sr_site_holder_arcadia_planitia value = root } }
-		set_global_variable = { name = sr_site_spec_arcadia_planitia value = 2 }
-		sr_site_sync = { KEY = arcadia_planitia }
-	}
-}
-sr_site_choose_sr_discovery_arcadia_brines_a = {
-	if = { limit = { sr_colonies_contested_enabled = yes } custom_tooltip = sr_discovery_arcadia_brines_a_tt }
-	else = { show_as_tooltip = { je:je_space_race_solar_colonization ?= { add_modifier = { name = sr_discovery_arcadia_brines_a } } } }
-	hidden_effect = {
-		set_variable = { name = sr_discovery_arcadia_brines_a_held value = yes }
-		if = { limit = { NOT = { has_global_variable = sr_site_holder_arcadia_planitia } } set_global_variable = { name = sr_site_holder_arcadia_planitia value = root } }
-		set_global_variable = { name = sr_site_disc_arcadia_brines value = 1 }
-		if = { limit = { has_global_variable = sr_site_disc_arcadia_brines_pending } remove_global_variable = sr_site_disc_arcadia_brines_pending }
-		sr_site_sync = { KEY = arcadia_planitia }
-	}
-}
-sr_site_choose_sr_discovery_arcadia_brines_b = {
-	if = { limit = { sr_colonies_contested_enabled = yes } custom_tooltip = sr_discovery_arcadia_brines_b_tt }
-	else = { show_as_tooltip = { je:je_space_race_solar_colonization ?= { add_modifier = { name = sr_discovery_arcadia_brines_b } } } }
-	hidden_effect = {
-		set_variable = { name = sr_discovery_arcadia_brines_b_held value = yes }
-		if = { limit = { NOT = { has_global_variable = sr_site_holder_arcadia_planitia } } set_global_variable = { name = sr_site_holder_arcadia_planitia value = root } }
-		set_global_variable = { name = sr_site_disc_arcadia_brines value = 2 }
-		if = { limit = { has_global_variable = sr_site_disc_arcadia_brines_pending } remove_global_variable = sr_site_disc_arcadia_brines_pending }
-		sr_site_sync = { KEY = arcadia_planitia }
-	}
-}
-sr_site_choose_sr_colony_ceres_waystation = {
-	show_as_tooltip = { je:je_space_race_solar_colonization ?= { add_modifier = { name = sr_colony_ceres_waystation } } }
-	hidden_effect = {
-		set_variable = { name = sr_colony_ceres_waystation_held value = yes }
-		if = { limit = { NOT = { has_global_variable = sr_site_holder_ceres } } set_global_variable = { name = sr_site_holder_ceres value = root } }
-		set_global_variable = { name = sr_site_spec_ceres value = 1 }
-		sr_site_sync = { KEY = ceres }
-	}
-}
-sr_site_choose_sr_colony_ceres_observatory = {
-	show_as_tooltip = { je:je_space_race_solar_colonization ?= { add_modifier = { name = sr_colony_ceres_observatory } } }
-	hidden_effect = {
-		set_variable = { name = sr_colony_ceres_observatory_held value = yes }
-		if = { limit = { NOT = { has_global_variable = sr_site_holder_ceres } } set_global_variable = { name = sr_site_holder_ceres value = root } }
-		set_global_variable = { name = sr_site_spec_ceres value = 2 }
-		sr_site_sync = { KEY = ceres }
-	}
-}
-sr_site_choose_sr_discovery_ceres_reservoir_a = {
-	if = { limit = { sr_colonies_contested_enabled = yes } custom_tooltip = sr_discovery_ceres_reservoir_a_tt }
-	else = { show_as_tooltip = { je:je_space_race_solar_colonization ?= { add_modifier = { name = sr_discovery_ceres_reservoir_a } } } }
-	hidden_effect = {
-		set_variable = { name = sr_discovery_ceres_reservoir_a_held value = yes }
-		if = { limit = { NOT = { has_global_variable = sr_site_holder_ceres } } set_global_variable = { name = sr_site_holder_ceres value = root } }
-		set_global_variable = { name = sr_site_disc_ceres_reservoir value = 1 }
-		if = { limit = { has_global_variable = sr_site_disc_ceres_reservoir_pending } remove_global_variable = sr_site_disc_ceres_reservoir_pending }
-		sr_site_sync = { KEY = ceres }
-	}
-}
-sr_site_choose_sr_discovery_ceres_reservoir_b = {
-	if = { limit = { sr_colonies_contested_enabled = yes } custom_tooltip = sr_discovery_ceres_reservoir_b_tt }
-	else = { show_as_tooltip = { je:je_space_race_solar_colonization ?= { add_modifier = { name = sr_discovery_ceres_reservoir_b } } } }
-	hidden_effect = {
-		set_variable = { name = sr_discovery_ceres_reservoir_b_held value = yes }
-		if = { limit = { NOT = { has_global_variable = sr_site_holder_ceres } } set_global_variable = { name = sr_site_holder_ceres value = root } }
-		set_global_variable = { name = sr_site_disc_ceres_reservoir value = 2 }
-		if = { limit = { has_global_variable = sr_site_disc_ceres_reservoir_pending } remove_global_variable = sr_site_disc_ceres_reservoir_pending }
-		sr_site_sync = { KEY = ceres }
-	}
-}
-sr_site_choose_sr_colony_vesta_mining = {
-	show_as_tooltip = { je:je_space_race_solar_colonization ?= { add_modifier = { name = sr_colony_vesta_mining } } }
-	hidden_effect = {
-		set_variable = { name = sr_colony_vesta_mining_held value = yes }
-		if = { limit = { NOT = { has_global_variable = sr_site_holder_vesta } } set_global_variable = { name = sr_site_holder_vesta value = root } }
-		set_global_variable = { name = sr_site_spec_vesta value = 1 }
-		sr_site_sync = { KEY = vesta }
-	}
-}
-sr_site_choose_sr_colony_vesta_science = {
-	show_as_tooltip = { je:je_space_race_solar_colonization ?= { add_modifier = { name = sr_colony_vesta_science } } }
-	hidden_effect = {
-		set_variable = { name = sr_colony_vesta_science_held value = yes }
-		if = { limit = { NOT = { has_global_variable = sr_site_holder_vesta } } set_global_variable = { name = sr_site_holder_vesta value = root } }
-		set_global_variable = { name = sr_site_spec_vesta value = 2 }
-		sr_site_sync = { KEY = vesta }
-	}
-}
-sr_site_choose_sr_discovery_vesta_impactor_a = {
-	if = { limit = { sr_colonies_contested_enabled = yes } custom_tooltip = sr_discovery_vesta_impactor_a_tt }
-	else = { show_as_tooltip = { je:je_space_race_solar_colonization ?= { add_modifier = { name = sr_discovery_vesta_impactor_a } } } }
-	hidden_effect = {
-		set_variable = { name = sr_discovery_vesta_impactor_a_held value = yes }
-		if = { limit = { NOT = { has_global_variable = sr_site_holder_vesta } } set_global_variable = { name = sr_site_holder_vesta value = root } }
-		set_global_variable = { name = sr_site_disc_vesta_impactor value = 1 }
-		if = { limit = { has_global_variable = sr_site_disc_vesta_impactor_pending } remove_global_variable = sr_site_disc_vesta_impactor_pending }
-		sr_site_sync = { KEY = vesta }
-	}
-}
-sr_site_choose_sr_discovery_vesta_impactor_b = {
-	if = { limit = { sr_colonies_contested_enabled = yes } custom_tooltip = sr_discovery_vesta_impactor_b_tt }
-	else = { show_as_tooltip = { je:je_space_race_solar_colonization ?= { add_modifier = { name = sr_discovery_vesta_impactor_b } } } }
-	hidden_effect = {
-		set_variable = { name = sr_discovery_vesta_impactor_b_held value = yes }
-		if = { limit = { NOT = { has_global_variable = sr_site_holder_vesta } } set_global_variable = { name = sr_site_holder_vesta value = root } }
-		set_global_variable = { name = sr_site_disc_vesta_impactor value = 2 }
-		if = { limit = { has_global_variable = sr_site_disc_vesta_impactor_pending } remove_global_variable = sr_site_disc_vesta_impactor_pending }
-		sr_site_sync = { KEY = vesta }
-	}
-}
-sr_site_choose_sr_colony_psyche_industrial = {
-	show_as_tooltip = { je:je_space_race_solar_colonization ?= { add_modifier = { name = sr_colony_psyche_industrial } } }
-	hidden_effect = {
-		set_variable = { name = sr_colony_psyche_industrial_held value = yes }
-		if = { limit = { NOT = { has_global_variable = sr_site_holder_psyche } } set_global_variable = { name = sr_site_holder_psyche value = root } }
-		set_global_variable = { name = sr_site_spec_psyche value = 1 }
-		sr_site_sync = { KEY = psyche }
-	}
-}
-sr_site_choose_sr_colony_psyche_careful = {
-	show_as_tooltip = { je:je_space_race_solar_colonization ?= { add_modifier = { name = sr_colony_psyche_careful } } }
-	hidden_effect = {
-		set_variable = { name = sr_colony_psyche_careful_held value = yes }
-		if = { limit = { NOT = { has_global_variable = sr_site_holder_psyche } } set_global_variable = { name = sr_site_holder_psyche value = root } }
-		set_global_variable = { name = sr_site_spec_psyche value = 2 }
-		sr_site_sync = { KEY = psyche }
-	}
-}
-sr_site_choose_sr_discovery_psyche_metal_a = {
-	if = { limit = { sr_colonies_contested_enabled = yes } custom_tooltip = sr_discovery_psyche_metal_a_tt }
-	else = { show_as_tooltip = { je:je_space_race_solar_colonization ?= { add_modifier = { name = sr_discovery_psyche_metal_a } } } }
-	hidden_effect = {
-		set_variable = { name = sr_discovery_psyche_metal_a_held value = yes }
-		if = { limit = { NOT = { has_global_variable = sr_site_holder_psyche } } set_global_variable = { name = sr_site_holder_psyche value = root } }
-		set_global_variable = { name = sr_site_disc_psyche_metal value = 1 }
-		if = { limit = { has_global_variable = sr_site_disc_psyche_metal_pending } remove_global_variable = sr_site_disc_psyche_metal_pending }
-		sr_site_sync = { KEY = psyche }
-	}
-}
-sr_site_choose_sr_discovery_psyche_metal_b = {
-	if = { limit = { sr_colonies_contested_enabled = yes } custom_tooltip = sr_discovery_psyche_metal_b_tt }
-	else = { show_as_tooltip = { je:je_space_race_solar_colonization ?= { add_modifier = { name = sr_discovery_psyche_metal_b } } } }
-	hidden_effect = {
-		set_variable = { name = sr_discovery_psyche_metal_b_held value = yes }
-		if = { limit = { NOT = { has_global_variable = sr_site_holder_psyche } } set_global_variable = { name = sr_site_holder_psyche value = root } }
-		set_global_variable = { name = sr_site_disc_psyche_metal value = 2 }
-		if = { limit = { has_global_variable = sr_site_disc_psyche_metal_pending } remove_global_variable = sr_site_disc_psyche_metal_pending }
-		sr_site_sync = { KEY = psyche }
-	}
-}
-sr_site_choose_sr_colony_pallas_composites = {
-	show_as_tooltip = { je:je_space_race_solar_colonization ?= { add_modifier = { name = sr_colony_pallas_composites } } }
-	hidden_effect = {
-		set_variable = { name = sr_colony_pallas_composites_held value = yes }
-		if = { limit = { NOT = { has_global_variable = sr_site_holder_pallas } } set_global_variable = { name = sr_site_holder_pallas value = root } }
-		set_global_variable = { name = sr_site_spec_pallas value = 1 }
-		sr_site_sync = { KEY = pallas }
-	}
-}
-sr_site_choose_sr_colony_pallas_observatory = {
-	show_as_tooltip = { je:je_space_race_solar_colonization ?= { add_modifier = { name = sr_colony_pallas_observatory } } }
-	hidden_effect = {
-		set_variable = { name = sr_colony_pallas_observatory_held value = yes }
-		if = { limit = { NOT = { has_global_variable = sr_site_holder_pallas } } set_global_variable = { name = sr_site_holder_pallas value = root } }
-		set_global_variable = { name = sr_site_spec_pallas value = 2 }
-		sr_site_sync = { KEY = pallas }
-	}
-}
-sr_site_choose_sr_discovery_pallas_water_a = {
-	if = { limit = { sr_colonies_contested_enabled = yes } custom_tooltip = sr_discovery_pallas_water_a_tt }
-	else = { show_as_tooltip = { je:je_space_race_solar_colonization ?= { add_modifier = { name = sr_discovery_pallas_water_a } } } }
-	hidden_effect = {
-		set_variable = { name = sr_discovery_pallas_water_a_held value = yes }
-		if = { limit = { NOT = { has_global_variable = sr_site_holder_pallas } } set_global_variable = { name = sr_site_holder_pallas value = root } }
-		set_global_variable = { name = sr_site_disc_pallas_water value = 1 }
-		if = { limit = { has_global_variable = sr_site_disc_pallas_water_pending } remove_global_variable = sr_site_disc_pallas_water_pending }
-		sr_site_sync = { KEY = pallas }
-	}
-}
-sr_site_choose_sr_discovery_pallas_water_b = {
-	if = { limit = { sr_colonies_contested_enabled = yes } custom_tooltip = sr_discovery_pallas_water_b_tt }
-	else = { show_as_tooltip = { je:je_space_race_solar_colonization ?= { add_modifier = { name = sr_discovery_pallas_water_b } } } }
-	hidden_effect = {
-		set_variable = { name = sr_discovery_pallas_water_b_held value = yes }
-		if = { limit = { NOT = { has_global_variable = sr_site_holder_pallas } } set_global_variable = { name = sr_site_holder_pallas value = root } }
-		set_global_variable = { name = sr_site_disc_pallas_water value = 2 }
-		if = { limit = { has_global_variable = sr_site_disc_pallas_water_pending } remove_global_variable = sr_site_disc_pallas_water_pending }
-		sr_site_sync = { KEY = pallas }
-	}
-}
-sr_site_choose_sr_colony_hygiea_volatiles = {
-	show_as_tooltip = { je:je_space_race_solar_colonization ?= { add_modifier = { name = sr_colony_hygiea_volatiles } } }
-	hidden_effect = {
-		set_variable = { name = sr_colony_hygiea_volatiles_held value = yes }
-		if = { limit = { NOT = { has_global_variable = sr_site_holder_hygiea } } set_global_variable = { name = sr_site_holder_hygiea value = root } }
-		set_global_variable = { name = sr_site_spec_hygiea value = 1 }
-		sr_site_sync = { KEY = hygiea }
-	}
-}
-sr_site_choose_sr_colony_hygiea_automated = {
-	show_as_tooltip = { je:je_space_race_solar_colonization ?= { add_modifier = { name = sr_colony_hygiea_automated } } }
-	hidden_effect = {
-		set_variable = { name = sr_colony_hygiea_automated_held value = yes }
-		if = { limit = { NOT = { has_global_variable = sr_site_holder_hygiea } } set_global_variable = { name = sr_site_holder_hygiea value = root } }
-		set_global_variable = { name = sr_site_spec_hygiea value = 2 }
-		sr_site_sync = { KEY = hygiea }
-	}
-}
-sr_site_choose_sr_colony_io_mining = {
-	show_as_tooltip = { je:je_space_race_solar_colonization ?= { add_modifier = { name = sr_colony_io_mining } } }
-	hidden_effect = {
-		set_variable = { name = sr_colony_io_mining_held value = yes }
-		if = { limit = { NOT = { has_global_variable = sr_site_holder_io } } set_global_variable = { name = sr_site_holder_io value = root } }
-		set_global_variable = { name = sr_site_spec_io value = 1 }
-		sr_site_sync = { KEY = io }
-	}
-}
-sr_site_choose_sr_colony_io_research = {
-	show_as_tooltip = { je:je_space_race_solar_colonization ?= { add_modifier = { name = sr_colony_io_research } } }
-	hidden_effect = {
-		set_variable = { name = sr_colony_io_research_held value = yes }
-		if = { limit = { NOT = { has_global_variable = sr_site_holder_io } } set_global_variable = { name = sr_site_holder_io value = root } }
-		set_global_variable = { name = sr_site_spec_io value = 2 }
-		sr_site_sync = { KEY = io }
-	}
-}
-sr_site_choose_sr_discovery_io_roof_a = {
-	if = { limit = { sr_colonies_contested_enabled = yes } custom_tooltip = sr_discovery_io_roof_a_tt }
-	else = { show_as_tooltip = { je:je_space_race_solar_colonization ?= { add_modifier = { name = sr_discovery_io_roof_a } } } }
-	hidden_effect = {
-		set_variable = { name = sr_discovery_io_roof_a_held value = yes }
-		if = { limit = { NOT = { has_global_variable = sr_site_holder_io } } set_global_variable = { name = sr_site_holder_io value = root } }
-		set_global_variable = { name = sr_site_disc_io_roof value = 1 }
-		if = { limit = { has_global_variable = sr_site_disc_io_roof_pending } remove_global_variable = sr_site_disc_io_roof_pending }
-		sr_site_sync = { KEY = io }
-	}
-}
-sr_site_choose_sr_discovery_io_roof_b = {
-	if = { limit = { sr_colonies_contested_enabled = yes } custom_tooltip = sr_discovery_io_roof_b_tt }
-	else = { show_as_tooltip = { je:je_space_race_solar_colonization ?= { add_modifier = { name = sr_discovery_io_roof_b } } } }
-	hidden_effect = {
-		set_variable = { name = sr_discovery_io_roof_b_held value = yes }
-		if = { limit = { NOT = { has_global_variable = sr_site_holder_io } } set_global_variable = { name = sr_site_holder_io value = root } }
-		set_global_variable = { name = sr_site_disc_io_roof value = 2 }
-		if = { limit = { has_global_variable = sr_site_disc_io_roof_pending } remove_global_variable = sr_site_disc_io_roof_pending }
-		sr_site_sync = { KEY = io }
-	}
-}
-sr_site_choose_sr_colony_europa_drilling = {
-	show_as_tooltip = { je:je_space_race_solar_colonization ?= { add_modifier = { name = sr_colony_europa_drilling } } }
-	hidden_effect = {
-		set_variable = { name = sr_colony_europa_drilling_held value = yes }
-		if = { limit = { NOT = { has_global_variable = sr_site_holder_europa } } set_global_variable = { name = sr_site_holder_europa value = root } }
-		set_global_variable = { name = sr_site_spec_europa value = 1 }
-		sr_site_sync = { KEY = europa }
-	}
-}
-sr_site_choose_sr_colony_europa_surface = {
-	show_as_tooltip = { je:je_space_race_solar_colonization ?= { add_modifier = { name = sr_colony_europa_surface } } }
-	hidden_effect = {
-		set_variable = { name = sr_colony_europa_surface_held value = yes }
-		if = { limit = { NOT = { has_global_variable = sr_site_holder_europa } } set_global_variable = { name = sr_site_holder_europa value = root } }
-		set_global_variable = { name = sr_site_spec_europa value = 2 }
-		sr_site_sync = { KEY = europa }
-	}
-}
-sr_site_choose_sr_discovery_europa_life_a = {
-	if = { limit = { sr_colonies_contested_enabled = yes } custom_tooltip = sr_discovery_europa_life_a_tt }
-	else = { show_as_tooltip = { je:je_space_race_solar_colonization ?= { add_modifier = { name = sr_discovery_europa_life_a } } } }
-	hidden_effect = {
-		set_variable = { name = sr_discovery_europa_life_a_held value = yes }
-		if = { limit = { NOT = { has_global_variable = sr_site_holder_europa } } set_global_variable = { name = sr_site_holder_europa value = root } }
-		set_global_variable = { name = sr_site_disc_europa_life value = 1 }
-		if = { limit = { has_global_variable = sr_site_disc_europa_life_pending } remove_global_variable = sr_site_disc_europa_life_pending }
-		sr_site_sync = { KEY = europa }
-	}
-}
-sr_site_choose_sr_discovery_europa_life_b = {
-	if = { limit = { sr_colonies_contested_enabled = yes } custom_tooltip = sr_discovery_europa_life_b_tt }
-	else = { show_as_tooltip = { je:je_space_race_solar_colonization ?= { add_modifier = { name = sr_discovery_europa_life_b } } } }
-	hidden_effect = {
-		set_variable = { name = sr_discovery_europa_life_b_held value = yes }
-		if = { limit = { NOT = { has_global_variable = sr_site_holder_europa } } set_global_variable = { name = sr_site_holder_europa value = root } }
-		set_global_variable = { name = sr_site_disc_europa_life value = 2 }
-		if = { limit = { has_global_variable = sr_site_disc_europa_life_pending } remove_global_variable = sr_site_disc_europa_life_pending }
-		sr_site_sync = { KEY = europa }
-	}
-}
-sr_site_choose_sr_discovery_europa_vents_a = {
-	if = { limit = { sr_colonies_contested_enabled = yes } custom_tooltip = sr_discovery_europa_vents_a_tt }
-	else = { show_as_tooltip = { je:je_space_race_solar_colonization ?= { add_modifier = { name = sr_discovery_europa_vents_a } } } }
-	hidden_effect = {
-		set_variable = { name = sr_discovery_europa_vents_a_held value = yes }
-		if = { limit = { NOT = { has_global_variable = sr_site_holder_europa } } set_global_variable = { name = sr_site_holder_europa value = root } }
-		set_global_variable = { name = sr_site_disc_europa_vents value = 1 }
-		if = { limit = { has_global_variable = sr_site_disc_europa_vents_pending } remove_global_variable = sr_site_disc_europa_vents_pending }
-		sr_site_sync = { KEY = europa }
-	}
-}
-sr_site_choose_sr_discovery_europa_vents_b = {
-	if = { limit = { sr_colonies_contested_enabled = yes } custom_tooltip = sr_discovery_europa_vents_b_tt }
-	else = { show_as_tooltip = { je:je_space_race_solar_colonization ?= { add_modifier = { name = sr_discovery_europa_vents_b } } } }
-	hidden_effect = {
-		set_variable = { name = sr_discovery_europa_vents_b_held value = yes }
-		if = { limit = { NOT = { has_global_variable = sr_site_holder_europa } } set_global_variable = { name = sr_site_holder_europa value = root } }
-		set_global_variable = { name = sr_site_disc_europa_vents value = 2 }
-		if = { limit = { has_global_variable = sr_site_disc_europa_vents_pending } remove_global_variable = sr_site_disc_europa_vents_pending }
-		sr_site_sync = { KEY = europa }
-	}
-}
-sr_site_choose_sr_colony_ganymede_settlement = {
-	show_as_tooltip = { je:je_space_race_solar_colonization ?= { add_modifier = { name = sr_colony_ganymede_settlement } } }
-	hidden_effect = {
-		set_variable = { name = sr_colony_ganymede_settlement_held value = yes }
-		if = { limit = { NOT = { has_global_variable = sr_site_holder_ganymede } } set_global_variable = { name = sr_site_holder_ganymede value = root } }
-		set_global_variable = { name = sr_site_spec_ganymede value = 1 }
-		sr_site_sync = { KEY = ganymede }
-	}
-}
-sr_site_choose_sr_colony_ganymede_command = {
-	show_as_tooltip = { je:je_space_race_solar_colonization ?= { add_modifier = { name = sr_colony_ganymede_command } } }
-	hidden_effect = {
-		set_variable = { name = sr_colony_ganymede_command_held value = yes }
-		if = { limit = { NOT = { has_global_variable = sr_site_holder_ganymede } } set_global_variable = { name = sr_site_holder_ganymede value = root } }
-		set_global_variable = { name = sr_site_spec_ganymede value = 2 }
-		sr_site_sync = { KEY = ganymede }
-	}
-}
-sr_site_choose_sr_discovery_ganymede_layers_a = {
-	if = { limit = { sr_colonies_contested_enabled = yes } custom_tooltip = sr_discovery_ganymede_layers_a_tt }
-	else = { show_as_tooltip = { je:je_space_race_solar_colonization ?= { add_modifier = { name = sr_discovery_ganymede_layers_a } } } }
-	hidden_effect = {
-		set_variable = { name = sr_discovery_ganymede_layers_a_held value = yes }
-		if = { limit = { NOT = { has_global_variable = sr_site_holder_ganymede } } set_global_variable = { name = sr_site_holder_ganymede value = root } }
-		set_global_variable = { name = sr_site_disc_ganymede_layers value = 1 }
-		if = { limit = { has_global_variable = sr_site_disc_ganymede_layers_pending } remove_global_variable = sr_site_disc_ganymede_layers_pending }
-		sr_site_sync = { KEY = ganymede }
-	}
-}
-sr_site_choose_sr_discovery_ganymede_layers_b = {
-	if = { limit = { sr_colonies_contested_enabled = yes } custom_tooltip = sr_discovery_ganymede_layers_b_tt }
-	else = { show_as_tooltip = { je:je_space_race_solar_colonization ?= { add_modifier = { name = sr_discovery_ganymede_layers_b } } } }
-	hidden_effect = {
-		set_variable = { name = sr_discovery_ganymede_layers_b_held value = yes }
-		if = { limit = { NOT = { has_global_variable = sr_site_holder_ganymede } } set_global_variable = { name = sr_site_holder_ganymede value = root } }
-		set_global_variable = { name = sr_site_disc_ganymede_layers value = 2 }
-		if = { limit = { has_global_variable = sr_site_disc_ganymede_layers_pending } remove_global_variable = sr_site_disc_ganymede_layers_pending }
-		sr_site_sync = { KEY = ganymede }
-	}
-}
-sr_site_choose_sr_colony_callisto_gateway = {
-	show_as_tooltip = { je:je_space_race_solar_colonization ?= { add_modifier = { name = sr_colony_callisto_gateway } } }
-	hidden_effect = {
-		set_variable = { name = sr_colony_callisto_gateway_held value = yes }
-		if = { limit = { NOT = { has_global_variable = sr_site_holder_callisto } } set_global_variable = { name = sr_site_holder_callisto value = root } }
-		set_global_variable = { name = sr_site_spec_callisto value = 1 }
-		sr_site_sync = { KEY = callisto }
-	}
-}
-sr_site_choose_sr_colony_callisto_agricultural = {
-	show_as_tooltip = { je:je_space_race_solar_colonization ?= { add_modifier = { name = sr_colony_callisto_agricultural } } }
-	hidden_effect = {
-		set_variable = { name = sr_colony_callisto_agricultural_held value = yes }
-		if = { limit = { NOT = { has_global_variable = sr_site_holder_callisto } } set_global_variable = { name = sr_site_holder_callisto value = root } }
-		set_global_variable = { name = sr_site_spec_callisto value = 2 }
-		sr_site_sync = { KEY = callisto }
-	}
-}
-sr_site_choose_sr_discovery_callisto_archive_a = {
-	if = { limit = { sr_colonies_contested_enabled = yes } custom_tooltip = sr_discovery_callisto_archive_a_tt }
-	else = { show_as_tooltip = { je:je_space_race_solar_colonization ?= { add_modifier = { name = sr_discovery_callisto_archive_a } } } }
-	hidden_effect = {
-		set_variable = { name = sr_discovery_callisto_archive_a_held value = yes }
-		if = { limit = { NOT = { has_global_variable = sr_site_holder_callisto } } set_global_variable = { name = sr_site_holder_callisto value = root } }
-		set_global_variable = { name = sr_site_disc_callisto_archive value = 1 }
-		if = { limit = { has_global_variable = sr_site_disc_callisto_archive_pending } remove_global_variable = sr_site_disc_callisto_archive_pending }
-		sr_site_sync = { KEY = callisto }
-	}
-}
-sr_site_choose_sr_discovery_callisto_archive_b = {
-	if = { limit = { sr_colonies_contested_enabled = yes } custom_tooltip = sr_discovery_callisto_archive_b_tt }
-	else = { show_as_tooltip = { je:je_space_race_solar_colonization ?= { add_modifier = { name = sr_discovery_callisto_archive_b } } } }
-	hidden_effect = {
-		set_variable = { name = sr_discovery_callisto_archive_b_held value = yes }
-		if = { limit = { NOT = { has_global_variable = sr_site_holder_callisto } } set_global_variable = { name = sr_site_holder_callisto value = root } }
-		set_global_variable = { name = sr_site_disc_callisto_archive value = 2 }
-		if = { limit = { has_global_variable = sr_site_disc_callisto_archive_pending } remove_global_variable = sr_site_disc_callisto_archive_pending }
-		sr_site_sync = { KEY = callisto }
-	}
-}
-sr_site_choose_sr_colony_himalia_telescope = {
-	show_as_tooltip = { je:je_space_race_solar_colonization ?= { add_modifier = { name = sr_colony_himalia_telescope } } }
-	hidden_effect = {
-		set_variable = { name = sr_colony_himalia_telescope_held value = yes }
-		if = { limit = { NOT = { has_global_variable = sr_site_holder_himalia } } set_global_variable = { name = sr_site_holder_himalia value = root } }
-		set_global_variable = { name = sr_site_spec_himalia value = 1 }
-		sr_site_sync = { KEY = himalia }
-	}
-}
-sr_site_choose_sr_colony_himalia_depot = {
-	show_as_tooltip = { je:je_space_race_solar_colonization ?= { add_modifier = { name = sr_colony_himalia_depot } } }
-	hidden_effect = {
-		set_variable = { name = sr_colony_himalia_depot_held value = yes }
-		if = { limit = { NOT = { has_global_variable = sr_site_holder_himalia } } set_global_variable = { name = sr_site_holder_himalia value = root } }
-		set_global_variable = { name = sr_site_spec_himalia value = 2 }
-		sr_site_sync = { KEY = himalia }
-	}
-}
-sr_site_choose_sr_colony_amalthea_physics = {
-	show_as_tooltip = { je:je_space_race_solar_colonization ?= { add_modifier = { name = sr_colony_amalthea_physics } } }
-	hidden_effect = {
-		set_variable = { name = sr_colony_amalthea_physics_held value = yes }
-		if = { limit = { NOT = { has_global_variable = sr_site_holder_amalthea } } set_global_variable = { name = sr_site_holder_amalthea value = root } }
-		set_global_variable = { name = sr_site_spec_amalthea value = 1 }
-		sr_site_sync = { KEY = amalthea }
-	}
-}
-sr_site_choose_sr_colony_amalthea_rings = {
-	show_as_tooltip = { je:je_space_race_solar_colonization ?= { add_modifier = { name = sr_colony_amalthea_rings } } }
-	hidden_effect = {
-		set_variable = { name = sr_colony_amalthea_rings_held value = yes }
-		if = { limit = { NOT = { has_global_variable = sr_site_holder_amalthea } } set_global_variable = { name = sr_site_holder_amalthea value = root } }
-		set_global_variable = { name = sr_site_spec_amalthea value = 2 }
-		sr_site_sync = { KEY = amalthea }
-	}
-}
-sr_site_choose_sr_colony_venus_atmospheric = {
-	show_as_tooltip = { je:je_space_race_solar_colonization ?= { add_modifier = { name = sr_colony_venus_atmospheric } } }
-	hidden_effect = {
-		set_variable = { name = sr_colony_venus_atmospheric_held value = yes }
-		if = { limit = { NOT = { has_global_variable = sr_site_holder_venus } } set_global_variable = { name = sr_site_holder_venus value = root } }
-		set_global_variable = { name = sr_site_spec_venus value = 1 }
-		sr_site_sync = { KEY = venus }
-	}
-}
-sr_site_choose_sr_colony_venus_extraction = {
-	show_as_tooltip = { je:je_space_race_solar_colonization ?= { add_modifier = { name = sr_colony_venus_extraction } } }
-	hidden_effect = {
-		set_variable = { name = sr_colony_venus_extraction_held value = yes }
-		if = { limit = { NOT = { has_global_variable = sr_site_holder_venus } } set_global_variable = { name = sr_site_holder_venus value = root } }
-		set_global_variable = { name = sr_site_spec_venus value = 2 }
-		sr_site_sync = { KEY = venus }
-	}
-}
-sr_site_choose_sr_discovery_venus_waves_a = {
-	if = { limit = { sr_colonies_contested_enabled = yes } custom_tooltip = sr_discovery_venus_waves_a_tt }
-	else = { show_as_tooltip = { je:je_space_race_solar_colonization ?= { add_modifier = { name = sr_discovery_venus_waves_a } } } }
-	hidden_effect = {
-		set_variable = { name = sr_discovery_venus_waves_a_held value = yes }
-		if = { limit = { NOT = { has_global_variable = sr_site_holder_venus } } set_global_variable = { name = sr_site_holder_venus value = root } }
-		set_global_variable = { name = sr_site_disc_venus_waves value = 1 }
-		if = { limit = { has_global_variable = sr_site_disc_venus_waves_pending } remove_global_variable = sr_site_disc_venus_waves_pending }
-		sr_site_sync = { KEY = venus }
-	}
-}
-sr_site_choose_sr_discovery_venus_waves_b = {
-	if = { limit = { sr_colonies_contested_enabled = yes } custom_tooltip = sr_discovery_venus_waves_b_tt }
-	else = { show_as_tooltip = { je:je_space_race_solar_colonization ?= { add_modifier = { name = sr_discovery_venus_waves_b } } } }
-	hidden_effect = {
-		set_variable = { name = sr_discovery_venus_waves_b_held value = yes }
-		if = { limit = { NOT = { has_global_variable = sr_site_holder_venus } } set_global_variable = { name = sr_site_holder_venus value = root } }
-		set_global_variable = { name = sr_site_disc_venus_waves value = 2 }
-		if = { limit = { has_global_variable = sr_site_disc_venus_waves_pending } remove_global_variable = sr_site_disc_venus_waves_pending }
-		sr_site_sync = { KEY = venus }
-	}
-}
-sr_site_choose_sr_colony_mercury_solar = {
-	show_as_tooltip = { je:je_space_race_solar_colonization ?= { add_modifier = { name = sr_colony_mercury_solar } } }
-	hidden_effect = {
-		set_variable = { name = sr_colony_mercury_solar_held value = yes }
-		if = { limit = { NOT = { has_global_variable = sr_site_holder_mercury } } set_global_variable = { name = sr_site_holder_mercury value = root } }
-		set_global_variable = { name = sr_site_spec_mercury value = 1 }
-		sr_site_sync = { KEY = mercury }
-	}
-}
-sr_site_choose_sr_colony_mercury_ice = {
-	show_as_tooltip = { je:je_space_race_solar_colonization ?= { add_modifier = { name = sr_colony_mercury_ice } } }
-	hidden_effect = {
-		set_variable = { name = sr_colony_mercury_ice_held value = yes }
-		if = { limit = { NOT = { has_global_variable = sr_site_holder_mercury } } set_global_variable = { name = sr_site_holder_mercury value = root } }
-		set_global_variable = { name = sr_site_spec_mercury value = 2 }
-		sr_site_sync = { KEY = mercury }
-	}
-}
-sr_site_choose_sr_discovery_mercury_archive_a = {
-	if = { limit = { sr_colonies_contested_enabled = yes } custom_tooltip = sr_discovery_mercury_archive_a_tt }
-	else = { show_as_tooltip = { je:je_space_race_solar_colonization ?= { add_modifier = { name = sr_discovery_mercury_archive_a } } } }
-	hidden_effect = {
-		set_variable = { name = sr_discovery_mercury_archive_a_held value = yes }
-		if = { limit = { NOT = { has_global_variable = sr_site_holder_mercury } } set_global_variable = { name = sr_site_holder_mercury value = root } }
-		set_global_variable = { name = sr_site_disc_mercury_archive value = 1 }
-		if = { limit = { has_global_variable = sr_site_disc_mercury_archive_pending } remove_global_variable = sr_site_disc_mercury_archive_pending }
-		sr_site_sync = { KEY = mercury }
-	}
-}
-sr_site_choose_sr_discovery_mercury_archive_b = {
-	if = { limit = { sr_colonies_contested_enabled = yes } custom_tooltip = sr_discovery_mercury_archive_b_tt }
-	else = { show_as_tooltip = { je:je_space_race_solar_colonization ?= { add_modifier = { name = sr_discovery_mercury_archive_b } } } }
-	hidden_effect = {
-		set_variable = { name = sr_discovery_mercury_archive_b_held value = yes }
-		if = { limit = { NOT = { has_global_variable = sr_site_holder_mercury } } set_global_variable = { name = sr_site_holder_mercury value = root } }
-		set_global_variable = { name = sr_site_disc_mercury_archive value = 2 }
-		if = { limit = { has_global_variable = sr_site_disc_mercury_archive_pending } remove_global_variable = sr_site_disc_mercury_archive_pending }
-		sr_site_sync = { KEY = mercury }
-	}
-}
-sr_site_choose_sr_colony_titan_hydrocarbons = {
-	show_as_tooltip = { je:je_space_race_solar_colonization ?= { add_modifier = { name = sr_colony_titan_hydrocarbons } } }
-	hidden_effect = {
-		set_variable = { name = sr_colony_titan_hydrocarbons_held value = yes }
-		if = { limit = { NOT = { has_global_variable = sr_site_holder_titan } } set_global_variable = { name = sr_site_holder_titan value = root } }
-		set_global_variable = { name = sr_site_spec_titan value = 1 }
-		sr_site_sync = { KEY = titan }
-	}
-}
-sr_site_choose_sr_colony_titan_prebiotic = {
-	show_as_tooltip = { je:je_space_race_solar_colonization ?= { add_modifier = { name = sr_colony_titan_prebiotic } } }
-	hidden_effect = {
-		set_variable = { name = sr_colony_titan_prebiotic_held value = yes }
-		if = { limit = { NOT = { has_global_variable = sr_site_holder_titan } } set_global_variable = { name = sr_site_holder_titan value = root } }
-		set_global_variable = { name = sr_site_spec_titan value = 2 }
-		sr_site_sync = { KEY = titan }
-	}
-}
-sr_site_choose_sr_discovery_titan_chemistry_a = {
-	if = { limit = { sr_colonies_contested_enabled = yes } custom_tooltip = sr_discovery_titan_chemistry_a_tt }
-	else = { show_as_tooltip = { je:je_space_race_solar_colonization ?= { add_modifier = { name = sr_discovery_titan_chemistry_a } } } }
-	hidden_effect = {
-		set_variable = { name = sr_discovery_titan_chemistry_a_held value = yes }
-		if = { limit = { NOT = { has_global_variable = sr_site_holder_titan } } set_global_variable = { name = sr_site_holder_titan value = root } }
-		set_global_variable = { name = sr_site_disc_titan_chemistry value = 1 }
-		if = { limit = { has_global_variable = sr_site_disc_titan_chemistry_pending } remove_global_variable = sr_site_disc_titan_chemistry_pending }
-		sr_site_sync = { KEY = titan }
-	}
-}
-sr_site_choose_sr_discovery_titan_chemistry_b = {
-	if = { limit = { sr_colonies_contested_enabled = yes } custom_tooltip = sr_discovery_titan_chemistry_b_tt }
-	else = { show_as_tooltip = { je:je_space_race_solar_colonization ?= { add_modifier = { name = sr_discovery_titan_chemistry_b } } } }
-	hidden_effect = {
-		set_variable = { name = sr_discovery_titan_chemistry_b_held value = yes }
-		if = { limit = { NOT = { has_global_variable = sr_site_holder_titan } } set_global_variable = { name = sr_site_holder_titan value = root } }
-		set_global_variable = { name = sr_site_disc_titan_chemistry value = 2 }
-		if = { limit = { has_global_variable = sr_site_disc_titan_chemistry_pending } remove_global_variable = sr_site_disc_titan_chemistry_pending }
-		sr_site_sync = { KEY = titan }
-	}
-}
-sr_site_choose_sr_colony_enceladus_astrobiology = {
-	show_as_tooltip = { je:je_space_race_solar_colonization ?= { add_modifier = { name = sr_colony_enceladus_astrobiology } } }
-	hidden_effect = {
-		set_variable = { name = sr_colony_enceladus_astrobiology_held value = yes }
-		if = { limit = { NOT = { has_global_variable = sr_site_holder_enceladus } } set_global_variable = { name = sr_site_holder_enceladus value = root } }
-		set_global_variable = { name = sr_site_spec_enceladus value = 1 }
-		sr_site_sync = { KEY = enceladus }
-	}
-}
-sr_site_choose_sr_colony_enceladus_water = {
-	show_as_tooltip = { je:je_space_race_solar_colonization ?= { add_modifier = { name = sr_colony_enceladus_water } } }
-	hidden_effect = {
-		set_variable = { name = sr_colony_enceladus_water_held value = yes }
-		if = { limit = { NOT = { has_global_variable = sr_site_holder_enceladus } } set_global_variable = { name = sr_site_holder_enceladus value = root } }
-		set_global_variable = { name = sr_site_spec_enceladus value = 2 }
-		sr_site_sync = { KEY = enceladus }
-	}
-}
-sr_site_choose_sr_discovery_enceladus_life_a = {
-	if = { limit = { sr_colonies_contested_enabled = yes } custom_tooltip = sr_discovery_enceladus_life_a_tt }
-	else = { show_as_tooltip = { je:je_space_race_solar_colonization ?= { add_modifier = { name = sr_discovery_enceladus_life_a } } } }
-	hidden_effect = {
-		set_variable = { name = sr_discovery_enceladus_life_a_held value = yes }
-		if = { limit = { NOT = { has_global_variable = sr_site_holder_enceladus } } set_global_variable = { name = sr_site_holder_enceladus value = root } }
-		set_global_variable = { name = sr_site_disc_enceladus_life value = 1 }
-		if = { limit = { has_global_variable = sr_site_disc_enceladus_life_pending } remove_global_variable = sr_site_disc_enceladus_life_pending }
-		sr_site_sync = { KEY = enceladus }
-	}
-}
-sr_site_choose_sr_discovery_enceladus_life_b = {
-	if = { limit = { sr_colonies_contested_enabled = yes } custom_tooltip = sr_discovery_enceladus_life_b_tt }
-	else = { show_as_tooltip = { je:je_space_race_solar_colonization ?= { add_modifier = { name = sr_discovery_enceladus_life_b } } } }
-	hidden_effect = {
-		set_variable = { name = sr_discovery_enceladus_life_b_held value = yes }
-		if = { limit = { NOT = { has_global_variable = sr_site_holder_enceladus } } set_global_variable = { name = sr_site_holder_enceladus value = root } }
-		set_global_variable = { name = sr_site_disc_enceladus_life value = 2 }
-		if = { limit = { has_global_variable = sr_site_disc_enceladus_life_pending } remove_global_variable = sr_site_disc_enceladus_life_pending }
-		sr_site_sync = { KEY = enceladus }
-	}
-}
-sr_site_choose_sr_colony_rhea_propellant = {
-	show_as_tooltip = { je:je_space_race_solar_colonization ?= { add_modifier = { name = sr_colony_rhea_propellant } } }
-	hidden_effect = {
-		set_variable = { name = sr_colony_rhea_propellant_held value = yes }
-		if = { limit = { NOT = { has_global_variable = sr_site_holder_rhea } } set_global_variable = { name = sr_site_holder_rhea value = root } }
-		set_global_variable = { name = sr_site_spec_rhea value = 1 }
-		sr_site_sync = { KEY = rhea }
-	}
-}
-sr_site_choose_sr_colony_rhea_observation = {
-	show_as_tooltip = { je:je_space_race_solar_colonization ?= { add_modifier = { name = sr_colony_rhea_observation } } }
-	hidden_effect = {
-		set_variable = { name = sr_colony_rhea_observation_held value = yes }
-		if = { limit = { NOT = { has_global_variable = sr_site_holder_rhea } } set_global_variable = { name = sr_site_holder_rhea value = root } }
-		set_global_variable = { name = sr_site_spec_rhea value = 2 }
-		sr_site_sync = { KEY = rhea }
-	}
-}
-sr_site_choose_sr_colony_mimas_installation = {
-	show_as_tooltip = { je:je_space_race_solar_colonization ?= { add_modifier = { name = sr_colony_mimas_installation } } }
-	hidden_effect = {
-		set_variable = { name = sr_colony_mimas_installation_held value = yes }
-		if = { limit = { NOT = { has_global_variable = sr_site_holder_mimas } } set_global_variable = { name = sr_site_holder_mimas value = root } }
-		set_global_variable = { name = sr_site_spec_mimas value = 1 }
-		sr_site_sync = { KEY = mimas }
-	}
-}
-sr_site_choose_sr_colony_mimas_gravity = {
-	show_as_tooltip = { je:je_space_race_solar_colonization ?= { add_modifier = { name = sr_colony_mimas_gravity } } }
-	hidden_effect = {
-		set_variable = { name = sr_colony_mimas_gravity_held value = yes }
-		if = { limit = { NOT = { has_global_variable = sr_site_holder_mimas } } set_global_variable = { name = sr_site_holder_mimas value = root } }
-		set_global_variable = { name = sr_site_spec_mimas value = 2 }
-		sr_site_sync = { KEY = mimas }
-	}
-}
-sr_site_choose_sr_colony_iapetus_ridge = {
-	show_as_tooltip = { je:je_space_race_solar_colonization ?= { add_modifier = { name = sr_colony_iapetus_ridge } } }
-	hidden_effect = {
-		set_variable = { name = sr_colony_iapetus_ridge_held value = yes }
-		if = { limit = { NOT = { has_global_variable = sr_site_holder_iapetus } } set_global_variable = { name = sr_site_holder_iapetus value = root } }
-		set_global_variable = { name = sr_site_spec_iapetus value = 1 }
-		sr_site_sync = { KEY = iapetus }
-	}
-}
-sr_site_choose_sr_colony_iapetus_organics = {
-	show_as_tooltip = { je:je_space_race_solar_colonization ?= { add_modifier = { name = sr_colony_iapetus_organics } } }
-	hidden_effect = {
-		set_variable = { name = sr_colony_iapetus_organics_held value = yes }
-		if = { limit = { NOT = { has_global_variable = sr_site_holder_iapetus } } set_global_variable = { name = sr_site_holder_iapetus value = root } }
-		set_global_variable = { name = sr_site_spec_iapetus value = 2 }
-		sr_site_sync = { KEY = iapetus }
-	}
-}
-sr_site_choose_sr_colony_titania_mining = {
-	show_as_tooltip = { je:je_space_race_solar_colonization ?= { add_modifier = { name = sr_colony_titania_mining } } }
-	hidden_effect = {
-		set_variable = { name = sr_colony_titania_mining_held value = yes }
-		if = { limit = { NOT = { has_global_variable = sr_site_holder_titania } } set_global_variable = { name = sr_site_holder_titania value = root } }
-		set_global_variable = { name = sr_site_spec_titania value = 1 }
-		sr_site_sync = { KEY = titania }
-	}
-}
-sr_site_choose_sr_colony_titania_geophysics = {
-	show_as_tooltip = { je:je_space_race_solar_colonization ?= { add_modifier = { name = sr_colony_titania_geophysics } } }
-	hidden_effect = {
-		set_variable = { name = sr_colony_titania_geophysics_held value = yes }
-		if = { limit = { NOT = { has_global_variable = sr_site_holder_titania } } set_global_variable = { name = sr_site_holder_titania value = root } }
-		set_global_variable = { name = sr_site_spec_titania value = 2 }
-		sr_site_sync = { KEY = titania }
-	}
-}
-sr_site_choose_sr_discovery_titania_ocean_a = {
-	if = { limit = { sr_colonies_contested_enabled = yes } custom_tooltip = sr_discovery_titania_ocean_a_tt }
-	else = { show_as_tooltip = { je:je_space_race_solar_colonization ?= { add_modifier = { name = sr_discovery_titania_ocean_a } } } }
-	hidden_effect = {
-		set_variable = { name = sr_discovery_titania_ocean_a_held value = yes }
-		if = { limit = { NOT = { has_global_variable = sr_site_holder_titania } } set_global_variable = { name = sr_site_holder_titania value = root } }
-		set_global_variable = { name = sr_site_disc_titania_ocean value = 1 }
-		if = { limit = { has_global_variable = sr_site_disc_titania_ocean_pending } remove_global_variable = sr_site_disc_titania_ocean_pending }
-		sr_site_sync = { KEY = titania }
-	}
-}
-sr_site_choose_sr_discovery_titania_ocean_b = {
-	if = { limit = { sr_colonies_contested_enabled = yes } custom_tooltip = sr_discovery_titania_ocean_b_tt }
-	else = { show_as_tooltip = { je:je_space_race_solar_colonization ?= { add_modifier = { name = sr_discovery_titania_ocean_b } } } }
-	hidden_effect = {
-		set_variable = { name = sr_discovery_titania_ocean_b_held value = yes }
-		if = { limit = { NOT = { has_global_variable = sr_site_holder_titania } } set_global_variable = { name = sr_site_holder_titania value = root } }
-		set_global_variable = { name = sr_site_disc_titania_ocean value = 2 }
-		if = { limit = { has_global_variable = sr_site_disc_titania_ocean_pending } remove_global_variable = sr_site_disc_titania_ocean_pending }
-		sr_site_sync = { KEY = titania }
-	}
-}
-sr_site_choose_sr_colony_oberon_relay = {
-	show_as_tooltip = { je:je_space_race_solar_colonization ?= { add_modifier = { name = sr_colony_oberon_relay } } }
-	hidden_effect = {
-		set_variable = { name = sr_colony_oberon_relay_held value = yes }
-		if = { limit = { NOT = { has_global_variable = sr_site_holder_oberon } } set_global_variable = { name = sr_site_holder_oberon value = root } }
-		set_global_variable = { name = sr_site_spec_oberon value = 1 }
-		sr_site_sync = { KEY = oberon }
-	}
-}
-sr_site_choose_sr_colony_oberon_research = {
-	show_as_tooltip = { je:je_space_race_solar_colonization ?= { add_modifier = { name = sr_colony_oberon_research } } }
-	hidden_effect = {
-		set_variable = { name = sr_colony_oberon_research_held value = yes }
-		if = { limit = { NOT = { has_global_variable = sr_site_holder_oberon } } set_global_variable = { name = sr_site_holder_oberon value = root } }
-		set_global_variable = { name = sr_site_spec_oberon value = 2 }
-		sr_site_sync = { KEY = oberon }
-	}
-}
-sr_site_choose_sr_colony_miranda_rupes = {
-	show_as_tooltip = { je:je_space_race_solar_colonization ?= { add_modifier = { name = sr_colony_miranda_rupes } } }
-	hidden_effect = {
-		set_variable = { name = sr_colony_miranda_rupes_held value = yes }
-		if = { limit = { NOT = { has_global_variable = sr_site_holder_miranda } } set_global_variable = { name = sr_site_holder_miranda value = root } }
-		set_global_variable = { name = sr_site_spec_miranda value = 1 }
-		sr_site_sync = { KEY = miranda }
-	}
-}
-sr_site_choose_sr_colony_miranda_drilling = {
-	show_as_tooltip = { je:je_space_race_solar_colonization ?= { add_modifier = { name = sr_colony_miranda_drilling } } }
-	hidden_effect = {
-		set_variable = { name = sr_colony_miranda_drilling_held value = yes }
-		if = { limit = { NOT = { has_global_variable = sr_site_holder_miranda } } set_global_variable = { name = sr_site_holder_miranda value = root } }
-		set_global_variable = { name = sr_site_spec_miranda value = 2 }
-		sr_site_sync = { KEY = miranda }
-	}
-}
-sr_site_choose_sr_colony_ariel_cryovolcanic = {
-	show_as_tooltip = { je:je_space_race_solar_colonization ?= { add_modifier = { name = sr_colony_ariel_cryovolcanic } } }
-	hidden_effect = {
-		set_variable = { name = sr_colony_ariel_cryovolcanic_held value = yes }
-		if = { limit = { NOT = { has_global_variable = sr_site_holder_ariel } } set_global_variable = { name = sr_site_holder_ariel value = root } }
-		set_global_variable = { name = sr_site_spec_ariel value = 1 }
-		sr_site_sync = { KEY = ariel }
-	}
-}
-sr_site_choose_sr_colony_ariel_quarrying = {
-	show_as_tooltip = { je:je_space_race_solar_colonization ?= { add_modifier = { name = sr_colony_ariel_quarrying } } }
-	hidden_effect = {
-		set_variable = { name = sr_colony_ariel_quarrying_held value = yes }
-		if = { limit = { NOT = { has_global_variable = sr_site_holder_ariel } } set_global_variable = { name = sr_site_holder_ariel value = root } }
-		set_global_variable = { name = sr_site_spec_ariel value = 2 }
-		sr_site_sync = { KEY = ariel }
-	}
-}
-sr_site_choose_sr_colony_triton_geyser = {
-	show_as_tooltip = { je:je_space_race_solar_colonization ?= { add_modifier = { name = sr_colony_triton_geyser } } }
-	hidden_effect = {
-		set_variable = { name = sr_colony_triton_geyser_held value = yes }
-		if = { limit = { NOT = { has_global_variable = sr_site_holder_triton } } set_global_variable = { name = sr_site_holder_triton value = root } }
-		set_global_variable = { name = sr_site_spec_triton value = 1 }
-		sr_site_sync = { KEY = triton }
-	}
-}
-sr_site_choose_sr_colony_triton_gateway = {
-	show_as_tooltip = { je:je_space_race_solar_colonization ?= { add_modifier = { name = sr_colony_triton_gateway } } }
-	hidden_effect = {
-		set_variable = { name = sr_colony_triton_gateway_held value = yes }
-		if = { limit = { NOT = { has_global_variable = sr_site_holder_triton } } set_global_variable = { name = sr_site_holder_triton value = root } }
-		set_global_variable = { name = sr_site_spec_triton value = 2 }
-		sr_site_sync = { KEY = triton }
-	}
-}
-sr_site_choose_sr_discovery_triton_jet_a = {
-	if = { limit = { sr_colonies_contested_enabled = yes } custom_tooltip = sr_discovery_triton_jet_a_tt }
-	else = { show_as_tooltip = { je:je_space_race_solar_colonization ?= { add_modifier = { name = sr_discovery_triton_jet_a } } } }
-	hidden_effect = {
-		set_variable = { name = sr_discovery_triton_jet_a_held value = yes }
-		if = { limit = { NOT = { has_global_variable = sr_site_holder_triton } } set_global_variable = { name = sr_site_holder_triton value = root } }
-		set_global_variable = { name = sr_site_disc_triton_jet value = 1 }
-		if = { limit = { has_global_variable = sr_site_disc_triton_jet_pending } remove_global_variable = sr_site_disc_triton_jet_pending }
-		sr_site_sync = { KEY = triton }
-	}
-}
-sr_site_choose_sr_discovery_triton_jet_b = {
-	if = { limit = { sr_colonies_contested_enabled = yes } custom_tooltip = sr_discovery_triton_jet_b_tt }
-	else = { show_as_tooltip = { je:je_space_race_solar_colonization ?= { add_modifier = { name = sr_discovery_triton_jet_b } } } }
-	hidden_effect = {
-		set_variable = { name = sr_discovery_triton_jet_b_held value = yes }
-		if = { limit = { NOT = { has_global_variable = sr_site_holder_triton } } set_global_variable = { name = sr_site_holder_triton value = root } }
-		set_global_variable = { name = sr_site_disc_triton_jet value = 2 }
-		if = { limit = { has_global_variable = sr_site_disc_triton_jet_pending } remove_global_variable = sr_site_disc_triton_jet_pending }
-		sr_site_sync = { KEY = triton }
-	}
-}
-sr_site_choose_sr_colony_proteus_probe = {
-	show_as_tooltip = { je:je_space_race_solar_colonization ?= { add_modifier = { name = sr_colony_proteus_probe } } }
-	hidden_effect = {
-		set_variable = { name = sr_colony_proteus_probe_held value = yes }
-		if = { limit = { NOT = { has_global_variable = sr_site_holder_proteus } } set_global_variable = { name = sr_site_holder_proteus value = root } }
-		set_global_variable = { name = sr_site_spec_proteus value = 1 }
-		sr_site_sync = { KEY = proteus }
-	}
-}
-sr_site_choose_sr_colony_proteus_extraction = {
-	show_as_tooltip = { je:je_space_race_solar_colonization ?= { add_modifier = { name = sr_colony_proteus_extraction } } }
-	hidden_effect = {
-		set_variable = { name = sr_colony_proteus_extraction_held value = yes }
-		if = { limit = { NOT = { has_global_variable = sr_site_holder_proteus } } set_global_variable = { name = sr_site_holder_proteus value = root } }
-		set_global_variable = { name = sr_site_spec_proteus value = 2 }
-		sr_site_sync = { KEY = proteus }
-	}
-}
-sr_site_choose_sr_colony_pluto_research = {
-	show_as_tooltip = { je:je_space_race_solar_colonization ?= { add_modifier = { name = sr_colony_pluto_research } } }
-	hidden_effect = {
-		set_variable = { name = sr_colony_pluto_research_held value = yes }
-		if = { limit = { NOT = { has_global_variable = sr_site_holder_pluto } } set_global_variable = { name = sr_site_holder_pluto value = root } }
-		set_global_variable = { name = sr_site_spec_pluto value = 1 }
-		sr_site_sync = { KEY = pluto }
-	}
-}
-sr_site_choose_sr_colony_pluto_harvesting = {
-	show_as_tooltip = { je:je_space_race_solar_colonization ?= { add_modifier = { name = sr_colony_pluto_harvesting } } }
-	hidden_effect = {
-		set_variable = { name = sr_colony_pluto_harvesting_held value = yes }
-		if = { limit = { NOT = { has_global_variable = sr_site_holder_pluto } } set_global_variable = { name = sr_site_holder_pluto value = root } }
-		set_global_variable = { name = sr_site_spec_pluto value = 2 }
-		sr_site_sync = { KEY = pluto }
-	}
-}
-sr_site_choose_sr_discovery_pluto_antifreeze_a = {
-	if = { limit = { sr_colonies_contested_enabled = yes } custom_tooltip = sr_discovery_pluto_antifreeze_a_tt }
-	else = { show_as_tooltip = { je:je_space_race_solar_colonization ?= { add_modifier = { name = sr_discovery_pluto_antifreeze_a } } } }
-	hidden_effect = {
-		set_variable = { name = sr_discovery_pluto_antifreeze_a_held value = yes }
-		if = { limit = { NOT = { has_global_variable = sr_site_holder_pluto } } set_global_variable = { name = sr_site_holder_pluto value = root } }
-		set_global_variable = { name = sr_site_disc_pluto_antifreeze value = 1 }
-		if = { limit = { has_global_variable = sr_site_disc_pluto_antifreeze_pending } remove_global_variable = sr_site_disc_pluto_antifreeze_pending }
-		sr_site_sync = { KEY = pluto }
-	}
-}
-sr_site_choose_sr_discovery_pluto_antifreeze_b = {
-	if = { limit = { sr_colonies_contested_enabled = yes } custom_tooltip = sr_discovery_pluto_antifreeze_b_tt }
-	else = { show_as_tooltip = { je:je_space_race_solar_colonization ?= { add_modifier = { name = sr_discovery_pluto_antifreeze_b } } } }
-	hidden_effect = {
-		set_variable = { name = sr_discovery_pluto_antifreeze_b_held value = yes }
-		if = { limit = { NOT = { has_global_variable = sr_site_holder_pluto } } set_global_variable = { name = sr_site_holder_pluto value = root } }
-		set_global_variable = { name = sr_site_disc_pluto_antifreeze value = 2 }
-		if = { limit = { has_global_variable = sr_site_disc_pluto_antifreeze_pending } remove_global_variable = sr_site_disc_pluto_antifreeze_pending }
-		sr_site_sync = { KEY = pluto }
-	}
-}
-sr_site_choose_sr_colony_eris_selfsufficiency = {
-	show_as_tooltip = { je:je_space_race_solar_colonization ?= { add_modifier = { name = sr_colony_eris_selfsufficiency } } }
-	hidden_effect = {
-		set_variable = { name = sr_colony_eris_selfsufficiency_held value = yes }
-		if = { limit = { NOT = { has_global_variable = sr_site_holder_eris } } set_global_variable = { name = sr_site_holder_eris value = root } }
-		set_global_variable = { name = sr_site_spec_eris value = 1 }
-		sr_site_sync = { KEY = eris }
-	}
-}
-sr_site_choose_sr_colony_eris_monitoring = {
-	show_as_tooltip = { je:je_space_race_solar_colonization ?= { add_modifier = { name = sr_colony_eris_monitoring } } }
-	hidden_effect = {
-		set_variable = { name = sr_colony_eris_monitoring_held value = yes }
-		if = { limit = { NOT = { has_global_variable = sr_site_holder_eris } } set_global_variable = { name = sr_site_holder_eris value = root } }
-		set_global_variable = { name = sr_site_spec_eris value = 2 }
-		sr_site_sync = { KEY = eris }
-	}
-}
-sr_site_choose_sr_colony_makemake_chemistry = {
-	show_as_tooltip = { je:je_space_race_solar_colonization ?= { add_modifier = { name = sr_colony_makemake_chemistry } } }
-	hidden_effect = {
-		set_variable = { name = sr_colony_makemake_chemistry_held value = yes }
-		if = { limit = { NOT = { has_global_variable = sr_site_holder_makemake } } set_global_variable = { name = sr_site_holder_makemake value = root } }
-		set_global_variable = { name = sr_site_spec_makemake value = 1 }
-		sr_site_sync = { KEY = makemake }
-	}
-}
-sr_site_choose_sr_colony_makemake_solarwind = {
-	show_as_tooltip = { je:je_space_race_solar_colonization ?= { add_modifier = { name = sr_colony_makemake_solarwind } } }
-	hidden_effect = {
-		set_variable = { name = sr_colony_makemake_solarwind_held value = yes }
-		if = { limit = { NOT = { has_global_variable = sr_site_holder_makemake } } set_global_variable = { name = sr_site_holder_makemake value = root } }
-		set_global_variable = { name = sr_site_spec_makemake value = 2 }
-		sr_site_sync = { KEY = makemake }
-	}
-}
-sr_site_choose_sr_colony_haumea_dynamics = {
-	show_as_tooltip = { je:je_space_race_solar_colonization ?= { add_modifier = { name = sr_colony_haumea_dynamics } } }
-	hidden_effect = {
-		set_variable = { name = sr_colony_haumea_dynamics_held value = yes }
-		if = { limit = { NOT = { has_global_variable = sr_site_holder_haumea } } set_global_variable = { name = sr_site_holder_haumea value = root } }
-		set_global_variable = { name = sr_site_spec_haumea value = 1 }
-		sr_site_sync = { KEY = haumea }
-	}
-}
-sr_site_choose_sr_colony_haumea_rings = {
-	show_as_tooltip = { je:je_space_race_solar_colonization ?= { add_modifier = { name = sr_colony_haumea_rings } } }
-	hidden_effect = {
-		set_variable = { name = sr_colony_haumea_rings_held value = yes }
-		if = { limit = { NOT = { has_global_variable = sr_site_holder_haumea } } set_global_variable = { name = sr_site_holder_haumea value = root } }
-		set_global_variable = { name = sr_site_spec_haumea value = 2 }
-		sr_site_sync = { KEY = haumea }
-	}
-}
-sr_site_choose_sr_colony_sedna_outpost = {
-	show_as_tooltip = { je:je_space_race_solar_colonization ?= { add_modifier = { name = sr_colony_sedna_outpost } } }
-	hidden_effect = {
-		set_variable = { name = sr_colony_sedna_outpost_held value = yes }
-		if = { limit = { NOT = { has_global_variable = sr_site_holder_sedna } } set_global_variable = { name = sr_site_holder_sedna value = root } }
-		set_global_variable = { name = sr_site_spec_sedna value = 1 }
-		sr_site_sync = { KEY = sedna }
-	}
-}
-sr_site_choose_sr_colony_sedna_interstellar = {
-	show_as_tooltip = { je:je_space_race_solar_colonization ?= { add_modifier = { name = sr_colony_sedna_interstellar } } }
-	hidden_effect = {
-		set_variable = { name = sr_colony_sedna_interstellar_held value = yes }
-		if = { limit = { NOT = { has_global_variable = sr_site_holder_sedna } } set_global_variable = { name = sr_site_holder_sedna value = root } }
-		set_global_variable = { name = sr_site_spec_sedna value = 2 }
-		sr_site_sync = { KEY = sedna }
-	}
-}
-sr_site_choose_sr_colony_shackleton_depot = {
-	show_as_tooltip = { je:je_space_race_solar_colonization ?= { add_modifier = { name = sr_colony_shackleton_depot } } }
-	hidden_effect = {
-		set_variable = { name = sr_colony_shackleton_depot_held value = yes }
-		if = { limit = { NOT = { has_global_variable = sr_site_holder_shackleton } } set_global_variable = { name = sr_site_holder_shackleton value = root } }
-		set_global_variable = { name = sr_site_spec_shackleton value = 1 }
-		sr_site_sync = { KEY = shackleton }
-	}
-}
-sr_site_choose_sr_colony_shackleton_outpost = {
-	show_as_tooltip = { je:je_space_race_solar_colonization ?= { add_modifier = { name = sr_colony_shackleton_outpost } } }
-	hidden_effect = {
-		set_variable = { name = sr_colony_shackleton_outpost_held value = yes }
-		if = { limit = { NOT = { has_global_variable = sr_site_holder_shackleton } } set_global_variable = { name = sr_site_holder_shackleton value = root } }
-		set_global_variable = { name = sr_site_spec_shackleton value = 2 }
-		sr_site_sync = { KEY = shackleton }
-	}
-}
-sr_site_choose_sr_colony_peary_solar = {
-	show_as_tooltip = { je:je_space_race_solar_colonization ?= { add_modifier = { name = sr_colony_peary_solar } } }
-	hidden_effect = {
-		set_variable = { name = sr_colony_peary_solar_held value = yes }
-		if = { limit = { NOT = { has_global_variable = sr_site_holder_peary } } set_global_variable = { name = sr_site_holder_peary value = root } }
-		set_global_variable = { name = sr_site_spec_peary value = 1 }
-		sr_site_sync = { KEY = peary }
-	}
-}
-sr_site_choose_sr_colony_peary_observatory = {
-	show_as_tooltip = { je:je_space_race_solar_colonization ?= { add_modifier = { name = sr_colony_peary_observatory } } }
-	hidden_effect = {
-		set_variable = { name = sr_colony_peary_observatory_held value = yes }
-		if = { limit = { NOT = { has_global_variable = sr_site_holder_peary } } set_global_variable = { name = sr_site_holder_peary value = root } }
-		set_global_variable = { name = sr_site_spec_peary value = 2 }
-		sr_site_sync = { KEY = peary }
-	}
-}
-sr_site_choose_sr_colony_tranquility_heritage = {
-	show_as_tooltip = { je:je_space_race_solar_colonization ?= { add_modifier = { name = sr_colony_tranquility_heritage } } }
-	hidden_effect = {
-		set_variable = { name = sr_colony_tranquility_heritage_held value = yes }
-		if = { limit = { NOT = { has_global_variable = sr_site_holder_tranquility } } set_global_variable = { name = sr_site_holder_tranquility value = root } }
-		set_global_variable = { name = sr_site_spec_tranquility value = 1 }
-		sr_site_sync = { KEY = tranquility }
-	}
-}
-sr_site_choose_sr_colony_tranquility_helium = {
-	show_as_tooltip = { je:je_space_race_solar_colonization ?= { add_modifier = { name = sr_colony_tranquility_helium } } }
-	hidden_effect = {
-		set_variable = { name = sr_colony_tranquility_helium_held value = yes }
-		if = { limit = { NOT = { has_global_variable = sr_site_holder_tranquility } } set_global_variable = { name = sr_site_holder_tranquility value = root } }
-		set_global_variable = { name = sr_site_spec_tranquility value = 2 }
-		sr_site_sync = { KEY = tranquility }
-	}
-}
-sr_site_choose_sr_colony_marius_lavatubes = {
-	show_as_tooltip = { je:je_space_race_solar_colonization ?= { add_modifier = { name = sr_colony_marius_lavatubes } } }
-	hidden_effect = {
-		set_variable = { name = sr_colony_marius_lavatubes_held value = yes }
-		if = { limit = { NOT = { has_global_variable = sr_site_holder_marius_hills } } set_global_variable = { name = sr_site_holder_marius_hills value = root } }
-		set_global_variable = { name = sr_site_spec_marius_hills value = 1 }
-		sr_site_sync = { KEY = marius_hills }
-	}
-}
-sr_site_choose_sr_colony_marius_hardened = {
-	show_as_tooltip = { je:je_space_race_solar_colonization ?= { add_modifier = { name = sr_colony_marius_hardened } } }
-	hidden_effect = {
-		set_variable = { name = sr_colony_marius_hardened_held value = yes }
-		if = { limit = { NOT = { has_global_variable = sr_site_holder_marius_hills } } set_global_variable = { name = sr_site_holder_marius_hills value = root } }
-		set_global_variable = { name = sr_site_spec_marius_hills value = 2 }
-		sr_site_sync = { KEY = marius_hills }
-	}
-}
-sr_site_choose_sr_colony_daedalus_telescope = {
-	show_as_tooltip = { je:je_space_race_solar_colonization ?= { add_modifier = { name = sr_colony_daedalus_telescope } } }
-	hidden_effect = {
-		set_variable = { name = sr_colony_daedalus_telescope_held value = yes }
-		if = { limit = { NOT = { has_global_variable = sr_site_holder_daedalus } } set_global_variable = { name = sr_site_holder_daedalus value = root } }
-		set_global_variable = { name = sr_site_spec_daedalus value = 1 }
-		sr_site_sync = { KEY = daedalus }
-	}
-}
-sr_site_choose_sr_colony_daedalus_relay = {
-	show_as_tooltip = { je:je_space_race_solar_colonization ?= { add_modifier = { name = sr_colony_daedalus_relay } } }
-	hidden_effect = {
-		set_variable = { name = sr_colony_daedalus_relay_held value = yes }
-		if = { limit = { NOT = { has_global_variable = sr_site_holder_daedalus } } set_global_variable = { name = sr_site_holder_daedalus value = root } }
-		set_global_variable = { name = sr_site_spec_daedalus value = 2 }
-		sr_site_sync = { KEY = daedalus }
-	}
-}
-sr_site_choose_sr_colony_imbrium_massdriver = {
-	show_as_tooltip = { je:je_space_race_solar_colonization ?= { add_modifier = { name = sr_colony_imbrium_massdriver } } }
-	hidden_effect = {
-		set_variable = { name = sr_colony_imbrium_massdriver_held value = yes }
-		if = { limit = { NOT = { has_global_variable = sr_site_holder_imbrium } } set_global_variable = { name = sr_site_holder_imbrium value = root } }
-		set_global_variable = { name = sr_site_spec_imbrium value = 1 }
-		sr_site_sync = { KEY = imbrium }
-	}
-}
-sr_site_choose_sr_colony_imbrium_kreep = {
-	show_as_tooltip = { je:je_space_race_solar_colonization ?= { add_modifier = { name = sr_colony_imbrium_kreep } } }
-	hidden_effect = {
-		set_variable = { name = sr_colony_imbrium_kreep_held value = yes }
-		if = { limit = { NOT = { has_global_variable = sr_site_holder_imbrium } } set_global_variable = { name = sr_site_holder_imbrium value = root } }
-		set_global_variable = { name = sr_site_spec_imbrium value = 2 }
-		sr_site_sync = { KEY = imbrium }
+# before the record existed gets its holder here. Two effects, not one per
+# modifier: every scripted effect counts against the engine's load ceiling.
+sr_site_choose_spec = {
+	show_as_tooltip = { je:je_space_race_solar_colonization ?= { add_modifier = { name = $MOD$ } } }
+	hidden_effect = {
+		set_variable = { name = $MOD$_held value = yes }
+		if = { limit = { NOT = { has_global_variable = sr_site_holder_$KEY$ } } set_global_variable = { name = sr_site_holder_$KEY$ value = root } }
+		set_global_variable = { name = sr_site_spec_$KEY$ value = $N$ }
+		sr_site_sync = { KEY = $KEY$ }
+	}
+}
+sr_site_choose_disc = {
+	if = { limit = { sr_colonies_contested_enabled = yes } custom_tooltip = $TT$ }
+	else = { show_as_tooltip = { je:je_space_race_solar_colonization ?= { add_modifier = { name = $MOD$ } } } }
+	hidden_effect = {
+		set_variable = { name = $MOD$_held value = yes }
+		if = { limit = { NOT = { has_global_variable = sr_site_holder_$KEY$ } } set_global_variable = { name = sr_site_holder_$KEY$ value = root } }
+		set_global_variable = { name = sr_site_disc_$DISC$ value = $N$ }
+		if = { limit = { has_global_variable = sr_site_disc_$DISC$_pending } remove_global_variable = sr_site_disc_$DISC$_pending }
+		sr_site_sync = { KEY = $KEY$ }
 	}
 }
 
@@ -13781,280 +12645,280 @@ sr_sites_debug_claim_first_free = {
 		limit = { NOT = { has_global_variable = sr_colony_valles_marineris } }
 		set_global_variable = { name = sr_colony_valles_marineris value = yes }
 		set_global_variable = { name = sr_site_holder_valles_marineris value = root }
-		sr_site_choose_sr_colony_valles_marineris_research = yes
+		sr_site_choose_spec = { MOD = sr_colony_valles_marineris_research KEY = valles_marineris N = 1 }
 		sr_sites_stage_after_claim = yes
 	}
 	else_if = {
 		limit = { NOT = { has_global_variable = sr_colony_olympus_mons } }
 		set_global_variable = { name = sr_colony_olympus_mons value = yes }
 		set_global_variable = { name = sr_site_holder_olympus_mons value = root }
-		sr_site_choose_sr_colony_olympus_mons_atmospheric = yes
+		sr_site_choose_spec = { MOD = sr_colony_olympus_mons_atmospheric KEY = olympus_mons N = 1 }
 		sr_sites_stage_after_claim = yes
 	}
 	else_if = {
 		limit = { NOT = { has_global_variable = sr_colony_hellas_planitia } }
 		set_global_variable = { name = sr_colony_hellas_planitia value = yes }
 		set_global_variable = { name = sr_site_holder_hellas_planitia value = root }
-		sr_site_choose_sr_colony_hellas_settlement = yes
+		sr_site_choose_spec = { MOD = sr_colony_hellas_settlement KEY = hellas_planitia N = 1 }
 		sr_sites_stage_after_claim = yes
 	}
 	else_if = {
 		limit = { NOT = { has_global_variable = sr_colony_utopia_planitia } }
 		set_global_variable = { name = sr_colony_utopia_planitia value = yes }
 		set_global_variable = { name = sr_site_holder_utopia_planitia value = root }
-		sr_site_choose_sr_colony_utopia_ice = yes
+		sr_site_choose_spec = { MOD = sr_colony_utopia_ice KEY = utopia_planitia N = 1 }
 		sr_sites_stage_after_claim = yes
 	}
 	else_if = {
 		limit = { NOT = { has_global_variable = sr_colony_arcadia_planitia } }
 		set_global_variable = { name = sr_colony_arcadia_planitia value = yes }
 		set_global_variable = { name = sr_site_holder_arcadia_planitia value = root }
-		sr_site_choose_sr_colony_arcadia_civilian = yes
+		sr_site_choose_spec = { MOD = sr_colony_arcadia_civilian KEY = arcadia_planitia N = 1 }
 		sr_sites_stage_after_claim = yes
 	}
 	else_if = {
 		limit = { NOT = { has_global_variable = sr_colony_ceres } }
 		set_global_variable = { name = sr_colony_ceres value = yes }
 		set_global_variable = { name = sr_site_holder_ceres value = root }
-		sr_site_choose_sr_colony_ceres_waystation = yes
+		sr_site_choose_spec = { MOD = sr_colony_ceres_waystation KEY = ceres N = 1 }
 		sr_sites_stage_after_claim = yes
 	}
 	else_if = {
 		limit = { NOT = { has_global_variable = sr_colony_vesta } }
 		set_global_variable = { name = sr_colony_vesta value = yes }
 		set_global_variable = { name = sr_site_holder_vesta value = root }
-		sr_site_choose_sr_colony_vesta_mining = yes
+		sr_site_choose_spec = { MOD = sr_colony_vesta_mining KEY = vesta N = 1 }
 		sr_sites_stage_after_claim = yes
 	}
 	else_if = {
 		limit = { NOT = { has_global_variable = sr_colony_psyche } }
 		set_global_variable = { name = sr_colony_psyche value = yes }
 		set_global_variable = { name = sr_site_holder_psyche value = root }
-		sr_site_choose_sr_colony_psyche_industrial = yes
+		sr_site_choose_spec = { MOD = sr_colony_psyche_industrial KEY = psyche N = 1 }
 		sr_sites_stage_after_claim = yes
 	}
 	else_if = {
 		limit = { NOT = { has_global_variable = sr_colony_pallas } }
 		set_global_variable = { name = sr_colony_pallas value = yes }
 		set_global_variable = { name = sr_site_holder_pallas value = root }
-		sr_site_choose_sr_colony_pallas_composites = yes
+		sr_site_choose_spec = { MOD = sr_colony_pallas_composites KEY = pallas N = 1 }
 		sr_sites_stage_after_claim = yes
 	}
 	else_if = {
 		limit = { NOT = { has_global_variable = sr_colony_hygiea } }
 		set_global_variable = { name = sr_colony_hygiea value = yes }
 		set_global_variable = { name = sr_site_holder_hygiea value = root }
-		sr_site_choose_sr_colony_hygiea_volatiles = yes
+		sr_site_choose_spec = { MOD = sr_colony_hygiea_volatiles KEY = hygiea N = 1 }
 		sr_sites_stage_after_claim = yes
 	}
 	else_if = {
 		limit = { NOT = { has_global_variable = sr_colony_io } }
 		set_global_variable = { name = sr_colony_io value = yes }
 		set_global_variable = { name = sr_site_holder_io value = root }
-		sr_site_choose_sr_colony_io_mining = yes
+		sr_site_choose_spec = { MOD = sr_colony_io_mining KEY = io N = 1 }
 		sr_sites_stage_after_claim = yes
 	}
 	else_if = {
 		limit = { NOT = { has_global_variable = sr_colony_europa } }
 		set_global_variable = { name = sr_colony_europa value = yes }
 		set_global_variable = { name = sr_site_holder_europa value = root }
-		sr_site_choose_sr_colony_europa_drilling = yes
+		sr_site_choose_spec = { MOD = sr_colony_europa_drilling KEY = europa N = 1 }
 		sr_sites_stage_after_claim = yes
 	}
 	else_if = {
 		limit = { NOT = { has_global_variable = sr_colony_ganymede } }
 		set_global_variable = { name = sr_colony_ganymede value = yes }
 		set_global_variable = { name = sr_site_holder_ganymede value = root }
-		sr_site_choose_sr_colony_ganymede_settlement = yes
+		sr_site_choose_spec = { MOD = sr_colony_ganymede_settlement KEY = ganymede N = 1 }
 		sr_sites_stage_after_claim = yes
 	}
 	else_if = {
 		limit = { NOT = { has_global_variable = sr_colony_callisto } }
 		set_global_variable = { name = sr_colony_callisto value = yes }
 		set_global_variable = { name = sr_site_holder_callisto value = root }
-		sr_site_choose_sr_colony_callisto_gateway = yes
+		sr_site_choose_spec = { MOD = sr_colony_callisto_gateway KEY = callisto N = 1 }
 		sr_sites_stage_after_claim = yes
 	}
 	else_if = {
 		limit = { NOT = { has_global_variable = sr_colony_himalia } }
 		set_global_variable = { name = sr_colony_himalia value = yes }
 		set_global_variable = { name = sr_site_holder_himalia value = root }
-		sr_site_choose_sr_colony_himalia_telescope = yes
+		sr_site_choose_spec = { MOD = sr_colony_himalia_telescope KEY = himalia N = 1 }
 		sr_sites_stage_after_claim = yes
 	}
 	else_if = {
 		limit = { NOT = { has_global_variable = sr_colony_amalthea } }
 		set_global_variable = { name = sr_colony_amalthea value = yes }
 		set_global_variable = { name = sr_site_holder_amalthea value = root }
-		sr_site_choose_sr_colony_amalthea_physics = yes
+		sr_site_choose_spec = { MOD = sr_colony_amalthea_physics KEY = amalthea N = 1 }
 		sr_sites_stage_after_claim = yes
 	}
 	else_if = {
 		limit = { NOT = { has_global_variable = sr_colony_venus } }
 		set_global_variable = { name = sr_colony_venus value = yes }
 		set_global_variable = { name = sr_site_holder_venus value = root }
-		sr_site_choose_sr_colony_venus_atmospheric = yes
+		sr_site_choose_spec = { MOD = sr_colony_venus_atmospheric KEY = venus N = 1 }
 		sr_sites_stage_after_claim = yes
 	}
 	else_if = {
 		limit = { NOT = { has_global_variable = sr_colony_mercury } }
 		set_global_variable = { name = sr_colony_mercury value = yes }
 		set_global_variable = { name = sr_site_holder_mercury value = root }
-		sr_site_choose_sr_colony_mercury_solar = yes
+		sr_site_choose_spec = { MOD = sr_colony_mercury_solar KEY = mercury N = 1 }
 		sr_sites_stage_after_claim = yes
 	}
 	else_if = {
 		limit = { NOT = { has_global_variable = sr_colony_titan } }
 		set_global_variable = { name = sr_colony_titan value = yes }
 		set_global_variable = { name = sr_site_holder_titan value = root }
-		sr_site_choose_sr_colony_titan_hydrocarbons = yes
+		sr_site_choose_spec = { MOD = sr_colony_titan_hydrocarbons KEY = titan N = 1 }
 		sr_sites_stage_after_claim = yes
 	}
 	else_if = {
 		limit = { NOT = { has_global_variable = sr_colony_enceladus } }
 		set_global_variable = { name = sr_colony_enceladus value = yes }
 		set_global_variable = { name = sr_site_holder_enceladus value = root }
-		sr_site_choose_sr_colony_enceladus_astrobiology = yes
+		sr_site_choose_spec = { MOD = sr_colony_enceladus_astrobiology KEY = enceladus N = 1 }
 		sr_sites_stage_after_claim = yes
 	}
 	else_if = {
 		limit = { NOT = { has_global_variable = sr_colony_rhea } }
 		set_global_variable = { name = sr_colony_rhea value = yes }
 		set_global_variable = { name = sr_site_holder_rhea value = root }
-		sr_site_choose_sr_colony_rhea_propellant = yes
+		sr_site_choose_spec = { MOD = sr_colony_rhea_propellant KEY = rhea N = 1 }
 		sr_sites_stage_after_claim = yes
 	}
 	else_if = {
 		limit = { NOT = { has_global_variable = sr_colony_mimas } }
 		set_global_variable = { name = sr_colony_mimas value = yes }
 		set_global_variable = { name = sr_site_holder_mimas value = root }
-		sr_site_choose_sr_colony_mimas_installation = yes
+		sr_site_choose_spec = { MOD = sr_colony_mimas_installation KEY = mimas N = 1 }
 		sr_sites_stage_after_claim = yes
 	}
 	else_if = {
 		limit = { NOT = { has_global_variable = sr_colony_iapetus } }
 		set_global_variable = { name = sr_colony_iapetus value = yes }
 		set_global_variable = { name = sr_site_holder_iapetus value = root }
-		sr_site_choose_sr_colony_iapetus_ridge = yes
+		sr_site_choose_spec = { MOD = sr_colony_iapetus_ridge KEY = iapetus N = 1 }
 		sr_sites_stage_after_claim = yes
 	}
 	else_if = {
 		limit = { NOT = { has_global_variable = sr_colony_titania } }
 		set_global_variable = { name = sr_colony_titania value = yes }
 		set_global_variable = { name = sr_site_holder_titania value = root }
-		sr_site_choose_sr_colony_titania_mining = yes
+		sr_site_choose_spec = { MOD = sr_colony_titania_mining KEY = titania N = 1 }
 		sr_sites_stage_after_claim = yes
 	}
 	else_if = {
 		limit = { NOT = { has_global_variable = sr_colony_oberon } }
 		set_global_variable = { name = sr_colony_oberon value = yes }
 		set_global_variable = { name = sr_site_holder_oberon value = root }
-		sr_site_choose_sr_colony_oberon_relay = yes
+		sr_site_choose_spec = { MOD = sr_colony_oberon_relay KEY = oberon N = 1 }
 		sr_sites_stage_after_claim = yes
 	}
 	else_if = {
 		limit = { NOT = { has_global_variable = sr_colony_miranda } }
 		set_global_variable = { name = sr_colony_miranda value = yes }
 		set_global_variable = { name = sr_site_holder_miranda value = root }
-		sr_site_choose_sr_colony_miranda_rupes = yes
+		sr_site_choose_spec = { MOD = sr_colony_miranda_rupes KEY = miranda N = 1 }
 		sr_sites_stage_after_claim = yes
 	}
 	else_if = {
 		limit = { NOT = { has_global_variable = sr_colony_ariel } }
 		set_global_variable = { name = sr_colony_ariel value = yes }
 		set_global_variable = { name = sr_site_holder_ariel value = root }
-		sr_site_choose_sr_colony_ariel_cryovolcanic = yes
+		sr_site_choose_spec = { MOD = sr_colony_ariel_cryovolcanic KEY = ariel N = 1 }
 		sr_sites_stage_after_claim = yes
 	}
 	else_if = {
 		limit = { NOT = { has_global_variable = sr_colony_triton } }
 		set_global_variable = { name = sr_colony_triton value = yes }
 		set_global_variable = { name = sr_site_holder_triton value = root }
-		sr_site_choose_sr_colony_triton_geyser = yes
+		sr_site_choose_spec = { MOD = sr_colony_triton_geyser KEY = triton N = 1 }
 		sr_sites_stage_after_claim = yes
 	}
 	else_if = {
 		limit = { NOT = { has_global_variable = sr_colony_proteus } }
 		set_global_variable = { name = sr_colony_proteus value = yes }
 		set_global_variable = { name = sr_site_holder_proteus value = root }
-		sr_site_choose_sr_colony_proteus_probe = yes
+		sr_site_choose_spec = { MOD = sr_colony_proteus_probe KEY = proteus N = 1 }
 		sr_sites_stage_after_claim = yes
 	}
 	else_if = {
 		limit = { NOT = { has_global_variable = sr_colony_pluto } }
 		set_global_variable = { name = sr_colony_pluto value = yes }
 		set_global_variable = { name = sr_site_holder_pluto value = root }
-		sr_site_choose_sr_colony_pluto_research = yes
+		sr_site_choose_spec = { MOD = sr_colony_pluto_research KEY = pluto N = 1 }
 		sr_sites_stage_after_claim = yes
 	}
 	else_if = {
 		limit = { NOT = { has_global_variable = sr_colony_eris } }
 		set_global_variable = { name = sr_colony_eris value = yes }
 		set_global_variable = { name = sr_site_holder_eris value = root }
-		sr_site_choose_sr_colony_eris_selfsufficiency = yes
+		sr_site_choose_spec = { MOD = sr_colony_eris_selfsufficiency KEY = eris N = 1 }
 		sr_sites_stage_after_claim = yes
 	}
 	else_if = {
 		limit = { NOT = { has_global_variable = sr_colony_makemake } }
 		set_global_variable = { name = sr_colony_makemake value = yes }
 		set_global_variable = { name = sr_site_holder_makemake value = root }
-		sr_site_choose_sr_colony_makemake_chemistry = yes
+		sr_site_choose_spec = { MOD = sr_colony_makemake_chemistry KEY = makemake N = 1 }
 		sr_sites_stage_after_claim = yes
 	}
 	else_if = {
 		limit = { NOT = { has_global_variable = sr_colony_haumea } }
 		set_global_variable = { name = sr_colony_haumea value = yes }
 		set_global_variable = { name = sr_site_holder_haumea value = root }
-		sr_site_choose_sr_colony_haumea_dynamics = yes
+		sr_site_choose_spec = { MOD = sr_colony_haumea_dynamics KEY = haumea N = 1 }
 		sr_sites_stage_after_claim = yes
 	}
 	else_if = {
 		limit = { NOT = { has_global_variable = sr_colony_sedna } }
 		set_global_variable = { name = sr_colony_sedna value = yes }
 		set_global_variable = { name = sr_site_holder_sedna value = root }
-		sr_site_choose_sr_colony_sedna_outpost = yes
+		sr_site_choose_spec = { MOD = sr_colony_sedna_outpost KEY = sedna N = 1 }
 		sr_sites_stage_after_claim = yes
 	}
 	else_if = {
 		limit = { NOT = { has_global_variable = sr_colony_shackleton } }
 		set_global_variable = { name = sr_colony_shackleton value = yes }
 		set_global_variable = { name = sr_site_holder_shackleton value = root }
-		sr_site_choose_sr_colony_shackleton_depot = yes
+		sr_site_choose_spec = { MOD = sr_colony_shackleton_depot KEY = shackleton N = 1 }
 		sr_sites_stage_after_claim = yes
 	}
 	else_if = {
 		limit = { NOT = { has_global_variable = sr_colony_peary } }
 		set_global_variable = { name = sr_colony_peary value = yes }
 		set_global_variable = { name = sr_site_holder_peary value = root }
-		sr_site_choose_sr_colony_peary_solar = yes
+		sr_site_choose_spec = { MOD = sr_colony_peary_solar KEY = peary N = 1 }
 		sr_sites_stage_after_claim = yes
 	}
 	else_if = {
 		limit = { NOT = { has_global_variable = sr_colony_tranquility } }
 		set_global_variable = { name = sr_colony_tranquility value = yes }
 		set_global_variable = { name = sr_site_holder_tranquility value = root }
-		sr_site_choose_sr_colony_tranquility_heritage = yes
+		sr_site_choose_spec = { MOD = sr_colony_tranquility_heritage KEY = tranquility N = 1 }
 		sr_sites_stage_after_claim = yes
 	}
 	else_if = {
 		limit = { NOT = { has_global_variable = sr_colony_marius_hills } }
 		set_global_variable = { name = sr_colony_marius_hills value = yes }
 		set_global_variable = { name = sr_site_holder_marius_hills value = root }
-		sr_site_choose_sr_colony_marius_lavatubes = yes
+		sr_site_choose_spec = { MOD = sr_colony_marius_lavatubes KEY = marius_hills N = 1 }
 		sr_sites_stage_after_claim = yes
 	}
 	else_if = {
 		limit = { NOT = { has_global_variable = sr_colony_daedalus } }
 		set_global_variable = { name = sr_colony_daedalus value = yes }
 		set_global_variable = { name = sr_site_holder_daedalus value = root }
-		sr_site_choose_sr_colony_daedalus_telescope = yes
+		sr_site_choose_spec = { MOD = sr_colony_daedalus_telescope KEY = daedalus N = 1 }
 		sr_sites_stage_after_claim = yes
 	}
 	else_if = {
 		limit = { NOT = { has_global_variable = sr_colony_imbrium } }
 		set_global_variable = { name = sr_colony_imbrium value = yes }
 		set_global_variable = { name = sr_site_holder_imbrium value = root }
-		sr_site_choose_sr_colony_imbrium_massdriver = yes
+		sr_site_choose_spec = { MOD = sr_colony_imbrium_massdriver KEY = imbrium N = 1 }
 		sr_sites_stage_after_claim = yes
 	}
 }

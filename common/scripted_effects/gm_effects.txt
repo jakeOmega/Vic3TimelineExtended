@@ -882,7 +882,9 @@ gm_country_monthly = {
 	# A month off every opportunity boon (gm_commission_effects.txt), and the
 	# Homecoming (gm_trophy_effects.txt).
 	gm_tick_boons = yes
-	gm_tr_country_monthly = yes
+	# The Homecoming's month (spec §3); the journal entry declares
+	# gm_boon_homecoming while it runs (je_grand_monuments.txt).
+	gm_tick_boon = { SRC = homecoming }
 	# The open opportunity's month: completed, lapsed or run out before the
 	# refresh, which then counts its rewards.
 	gm_com_check_progress = yes
@@ -2662,11 +2664,6 @@ gm_state_vanity_backlash_for = {
 		change_variable = { name = gm_vanity_ledger add = $AMOUNT$ }
 		post_notification = gm_vanity_backlash_notice
 	}
-}
-
-# One level's (the debug event).
-gm_state_vanity_backlash = {
-	gm_state_vanity_backlash_for = { AMOUNT = 1 }
 }
 
 # ---- World wealth (Plan B) ---------------------------------------------------------

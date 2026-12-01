@@ -119,7 +119,7 @@ nuclear_custody.1 = {
 	# Dismantle them: if the rebels win, nothing of ours is left for them.
 	option = {
 		name = nuclear_custody.1.c
-		nd_cw_dismantle = yes
+		nd_cw_dismantle_as = { TT = nd_tt_cw_dismantle }
 		ai_chance = {
 			base = 0
 			modifier = {

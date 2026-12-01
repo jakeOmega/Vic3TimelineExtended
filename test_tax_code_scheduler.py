@@ -226,7 +226,7 @@ class ProcessorTest(unittest.TestCase):
         self.assertIsNotNone(skip)
         opener = skip.start() + len("if = {") - 1
         skip_body = self.body[opener + 1:close(self.body, opener)]
-        for effect in ("te_tax_gen_sunset_", "te_tax_gen_commence_", "te_tax_sync_collection", "set_variable"):
+        for effect in ("te_tax_gen_sunset", "te_tax_gen_commence_", "te_tax_sync_collection", "set_variable"):
             self.assertNotIn(effect, direct(skip_body))
         self.assertTrue(any(line.startswith("TE_TAX skip") for line in logs(skip_body)))
 
@@ -234,13 +234,13 @@ class ProcessorTest(unittest.TestCase):
         claim = self.body.find("set_variable = { name = te_tax_last_month value = var:te_tax_now }")
         self.assertGreater(claim, 0)
         self.assertEqual(self.body.count("name = te_tax_last_month"), 1)
-        for transition in ("te_tax_gen_sunset_", "te_tax_gen_commence_", "te_tax_sync_collection",
+        for transition in ("te_tax_gen_sunset", "te_tax_gen_commence_", "te_tax_sync_collection",
                            "te_tax_recompute_next_month"):
             with self.subTest(transition=transition):
                 self.assertGreater(self.body.find(transition), claim)
 
     def test_sunsets_then_commencements_in_seq_order_then_one_sync_then_next_month(self):
-        order = [self.body.find(f"te_tax_gen_sunset_{key} = yes") for key in KEYS]
+        order = [self.body.find(gen.sunset_call(key)) for key in KEYS]
         self.assertTrue(all(position > 0 for position in order))
         first_commence = self.body.find("te_tax_gen_commence_")
         self.assertGreater(first_commence, max(order))
@@ -264,7 +264,12 @@ class SunsetTest(unittest.TestCase):
         cls.text = read(GEN_EFFECTS)
 
     def sunset(self, key):
-        return block(self.text, f"te_tax_gen_sunset_{key}")
+        """te_tax_gen_sunset's body with the key's arguments filled in, as the engine does for
+        the scheduler's call (gen_tax_code.sunset_call)."""
+        body = block(self.text, "te_tax_gen_sunset")
+        for name, value in re.findall(r"(\w+) = (\w+)", gen.sunset_call(key).split("{", 1)[1]):
+            body = body.replace(f"${name}$", value)
+        return body
 
     def test_a_sunset_runs_only_after_its_operative_month(self):
         for key in KEYS:
@@ -459,7 +464,7 @@ class CommencementTest(unittest.TestCase):
     def test_commencement_runs_after_the_months_sunsets(self):
         # The captured successor is the post-sunset value.
         body = block(read(SCHEDULE), "te_tax_process_month")
-        last_sunset = max(body.find(f"te_tax_gen_sunset_{key} = yes") for key in KEYS)
+        last_sunset = max(body.find(gen.sunset_call(key)) for key in KEYS)
         self.assertGreater(body.find("te_tax_gen_commence_"), last_sunset)
 
     def test_no_public_apply_entry_point(self):
@@ -493,7 +498,7 @@ class WatchdogTest(unittest.TestCase):
     def test_watchdog_runs_sunsets_marks_missed_syncs_and_logs(self):
         body = self.defined["te_tax_watchdog_month"]
         for key in KEYS:
-            self.assertIn(f"te_tax_gen_sunset_{key} = yes", body)
+            self.assertIn(gen.sunset_call(key), body)
         for slot in SLOTS:
             self.assertIn(f"te_tax_gen_hold_missed_{slot} = yes", body)
         self.assertEqual(body.count("te_tax_sync_collection = yes"), 1)
@@ -501,12 +506,12 @@ class WatchdogTest(unittest.TestCase):
         # the 1st (country pulse before the global one) the tick is not synced twice.
         record = body.find("set_local_variable = { name = te_tax_wd_version value = var:te_tax_code_version }")
         self.assertGreater(record, 0)
-        self.assertLess(record, body.find("te_tax_gen_sunset_wage = yes"))
+        self.assertLess(record, body.find("te_tax_gen_sunset = { KEY = wage INST = 1 }"))
         synced = [nested for _, nested in branches(body) if "te_tax_sync_collection = yes" in direct(nested)]
         self.assertEqual(len(synced), 1)
         self.assertEqual(limit_of(synced[0]).strip(), "var:te_tax_code_version > local_var:te_tax_wd_version")
         self.assertGreater(body.find("te_tax_sync_collection = yes"), body.find("te_tax_gen_hold_missed_b = yes"))
-        acting = [nested for _, nested in branches(body) if "te_tax_gen_sunset_wage = yes" in direct(nested)]
+        acting = [nested for _, nested in branches(body) if "te_tax_gen_sunset = { KEY = wage INST = 1 }" in direct(nested)]
         self.assertEqual(len(acting), 1)
         for condition in ("var:te_tax_last_month < var:te_tax_now", "var:te_tax_next_month >= 0",
                           "var:te_tax_next_month <= var:te_tax_now"):
@@ -516,7 +521,7 @@ class WatchdogTest(unittest.TestCase):
     def test_processor_reaches_every_transition(self):
         reach = closure({"te_tax_process_month"}, self.defined)
         for name in ("te_tax_sync_collection", "te_tax_recompute_next_month",
-                     *(f"te_tax_gen_sunset_{key}" for key in KEYS),
+                     "te_tax_gen_sunset",
                      *(f"te_tax_gen_commence_{slot}" for slot in SLOTS),
                      *(f"te_tax_gen_apply_{slot}" for slot in SLOTS),
                      *(f"te_tax_gen_hold_missed_{slot}" for slot in SLOTS)):
@@ -760,7 +765,7 @@ class SafetyTest(unittest.TestCase):
         )
         defined = effects()
         family = ["te_tax_process_month", "te_tax_watchdog_month", "te_tax_store_package",
-                  *(f"te_tax_gen_sunset_{key}" for key in KEYS),
+                  "te_tax_gen_sunset",
                   *(f"te_tax_gen_commence_{slot}" for slot in SLOTS),
                   *(f"te_tax_gen_hold_missed_{slot}" for slot in SLOTS)]
         for name in family:
@@ -775,10 +780,14 @@ class SafetyTest(unittest.TestCase):
                             self.assertIn(DATE, line)
 
     def test_debug_lines_carry_no_parameters_or_root(self):
+        # 1.15 substitutes an argument in a quoted string's text (scripting_best_practices.md,
+        # "1.15: quoted arguments"), so te_tax_gen_sunset names its KEY there; one inside a
+        # [...] accessor has not been seen in game, so none goes there.
         for path in SCHEDULER_FILES:
             for line in re.findall(r'debug_log = "([^"]*)"', read(path)):
                 with self.subTest(path=path, line=line[:50]):
-                    self.assertNotIn("$", line)
+                    for accessor in re.findall(r"\[[^\]]*\]", line):
+                        self.assertNotIn("$", accessor)
                     self.assertNotIn("ROOT", line)
 
     def test_files_have_bom_lf_tabs_and_formatter_parity(self):
@@ -801,7 +810,7 @@ class SafetyTest(unittest.TestCase):
         self.assertIn(GEN_EFFECTS, gen.OUTPUTS)
         names = set(re.findall(r"(?m)^(\w+) = \{", read(GEN_EFFECTS)))
         for name in ("te_tax_gen_init_schedule", "te_tax_gen_next_month", "te_tax_gen_history_write",
-                     *(f"te_tax_gen_sunset_{key}" for key in KEYS),
+                     "te_tax_gen_sunset",
                      *(f"te_tax_gen_{part}_{slot}" for part in ("commence", "hold_missed", "apply", "store")
                        for slot in SLOTS)):
             with self.subTest(name=name):
