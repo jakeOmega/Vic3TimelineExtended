@@ -150,8 +150,12 @@ _ABBREVIATIONS = {"mr", "mrs", "ms", "dr", "st", "no", "vs", "etc", "e.g", "i.e"
 _END = re.compile(r"[.!?]+[\"')\]]*")
 
 
-def _unescape(text: str) -> str:
+def unescape(text: str) -> str:
+    """A loc value's escaped line breaks and quotes as the characters they stand for."""
     return text.replace("\\n", "\n").replace('\\"', '"')
+
+
+_unescape = unescape
 
 
 def _split_line(line: str) -> list[str]:
