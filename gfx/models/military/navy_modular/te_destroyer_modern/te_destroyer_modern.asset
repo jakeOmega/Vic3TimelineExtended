@@ -8,6 +8,12 @@ pdxmesh = {
 	name = "te_destroyer_modern_base_mesh"
 	file = "te_destroyer_modern_base.mesh"
 
+	# LOD 1 (the base without rails and small fittings) below 16% of the screen, as
+	# destroyer_modern.py's LOD_PERCENT and the mesh's own lodperc say.
+	lod_percentages = {
+		lod = { index = 1 percent = 16.0 }
+	}
+
 	meshsettings = {
 		name = "LOD_Group|LOD_0|ship_base_0"
 		index = 0
@@ -22,6 +28,29 @@ pdxmesh = {
 
 	meshsettings = {
 		name = "LOD_Group|LOD_0|ship_flag_0"
+		index = 0
+		texture_diffuse = "flag_wrinkles_diffuse.dds"
+		texture_normal = "flag_wrinkles_normal.dds"
+		texture_specular = "flag_wrinkles_properties.dds"
+		shader = "standard_flag_basic"
+		shader_file = "gfx/FX/pdxmesh.shader"
+		additional_shader_defines = { "COA_TEXTURE" }
+	}
+
+	meshsettings = {
+		name = "LOD_Group|LOD_1|ship_base_1"
+		index = 0
+		texture_diffuse = "te_destroyer_modern_diffuse.dds"
+		texture_normal = "te_destroyer_modern_normal.dds"
+		texture_specular = "te_destroyer_modern_properties.dds"
+		texture = { file = "te_destroyer_modern_colormask.dds" index = 6 }
+		shader = "standard"
+		additional_shader_defines = { "UNIT_COLOR" "EMISSIVE_NIGHT" }
+		shader_file = "gfx/FX/pdxmesh.shader"
+	}
+
+	meshsettings = {
+		name = "LOD_Group|LOD_1|ship_flag_1"
 		index = 0
 		texture_diffuse = "flag_wrinkles_diffuse.dds"
 		texture_normal = "flag_wrinkles_normal.dds"

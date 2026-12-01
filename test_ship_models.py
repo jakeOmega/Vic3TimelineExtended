@@ -77,6 +77,8 @@ def mod_ship_assets():
                 asset=asset,
                 file=asset.parent / field(head, "file"),
                 meshsettings={field(ms, "name"): ms for ms in top_blocks(body, "meshsettings")},
+                lod_percentages=[float(p) for _, p in sorted(
+                    (int(i), p) for i, p in re.findall(r"\bindex\s*=\s*(\d+)\s+percent\s*=\s*([\d.]+)", head))],
             )
         for body in top_blocks(text, "entity"):
             entities[field(body, "name")] = dict(
@@ -163,6 +165,17 @@ class ModelFilesTest(unittest.TestCase):
             in_mesh = set(mesh_names(pm["file"])["meshes"])
             self.assertEqual(set(pm["meshsettings"]), in_mesh,
                              f"{name}: meshsettings names must equal the mesh's sub-meshes")
+
+    def test_lod_switches_match_the_mesh(self):
+        """The .asset's lod_percentages repeat the mesh's lodperc, and every LOD the mesh has
+        below 0 gets a switch (the exporter writes lodperc from blender_kit.export's argument)."""
+        for name, pm in PDXMESHES.items():
+            names = mesh_names(pm["file"])
+            self.assertEqual(pm["lod_percentages"], names["lodperc"],
+                             f"{name}: lod_percentages must equal the mesh's lodperc")
+            levels = {int(m.group(1)) for n in names["meshes"] if (m := re.search(r"\|LOD_(\d+)\|", n))}
+            self.assertEqual(len(names["lodperc"]), max(levels, default=0),
+                             f"{name}: one LOD switch per level above LOD 0")
 
     def test_attach_locators_and_entities_exist(self):
         for key, model in GEN.MODELS.items():

@@ -26,7 +26,9 @@ from io_pdx_mesh.pdx_blender import blender_import_export as bie  # noqa: E402
 
 import blender_kit as kit  # noqa: E402
 
-PASSES = [("albedo", False, 1), ("props", True, 1), ("masks", True, 1), ("ao", True, 96)]
+# (pass, non-color data, samples): the albedo takes several samples per texel so the painted
+# lines (seams, window frames) are smoothed rather than stair-stepped.
+PASSES = [("albedo", False, 16), ("props", True, 1), ("masks", True, 1), ("ao", True, 96)]
 
 
 def clear_scene():
@@ -67,7 +69,7 @@ def build_weapons(size):
 def build_destroyer(size):
     import destroyer_modern as M
     hull = M.build_hull(kit)
-    base = M.build_base(kit)
+    base = M.build_base(kit, hull)
     flag = M.build_flag(kit)
     locators = [kit.locator(n, co) for n, co in M.LOCATORS.items()]
 
@@ -89,11 +91,16 @@ def build_destroyer(size):
     kit.make_exportable(base, "LOD_Group|LOD_0|ship_base_0", M.NAME)
     flag.data.materials.append(kit.pdx_material("te_flag", "standard_flag_basic"))
     flag.data.name = "LOD_Group|LOD_0|ship_flag_0"
+    # LOD 1: the base without its detail faces (rails, small fittings), which only shimmer
+    # once the ship is small on screen; the flag stays.
+    base1 = kit.lod_copy(base, "LOD_Group|LOD_1|ship_base_1")
+    flag1 = kit.lod_copy(flag, "LOD_Group|LOD_1|ship_flag_1", drop_detail=False)
     kit.export(os.path.join(WORK, M.NAME + "_hull.mesh"), [hull], [], bie)
-    kit.export(os.path.join(WORK, M.NAME + "_base.mesh"), [base, flag], locators, bie)
-    for obj in (hull, base, flag):
-        print("BUILD", obj.name, "verts", len(obj.data.vertices), "faces", len(obj.data.polygons),
-              "tris", sum(len(p.vertices) - 2 for p in obj.data.polygons))
+    kit.export(os.path.join(WORK, M.NAME + "_base.mesh"), [base, flag, base1, flag1], locators, bie,
+               lodperc=M.LOD_PERCENT)
+    for obj in (hull, base, flag, base1):
+        print("BUILD", obj.data.name, "verts", len(obj.data.vertices), "faces", len(obj.data.polygons),
+              "tris", kit.tri_count(obj))
     bpy.ops.wm.save_as_mainfile(filepath=os.path.join(WORK, M.NAME + ".blend"))
 
 
@@ -102,7 +109,7 @@ clear_scene()
 if TARGET == "weapons_modern":
     build_weapons(SIZE or 512)
 elif TARGET == "destroyer_modern":
-    build_destroyer(SIZE or 1024)
+    build_destroyer(SIZE or 2048)
 else:
     raise SystemExit(f"unknown target {TARGET}")
 print("BUILD DONE", TARGET)

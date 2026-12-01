@@ -32,23 +32,27 @@ def srgb(r, g, b):
     return (lin(r), lin(g), lin(b))
 
 
-# name: color (sRGB 0-255), roughness, specular, metalness, country-color mask, night glow
+# name: color (sRGB 0-255), roughness, specular, metalness, country-color mask, night glow,
+# grime (how far the position noise darkens and lightens the paint). Colors sit a little darker
+# than real haze gray so the ship matches vanilla's palette under the game's lighting.
 CATEGORIES = {
-    "hull":   dict(color=(112, 116, 119), rough=0.62, spec=0.33, metal=0.0, country=0.0, glow=0.0),
-    "deck":   dict(color=(66, 68, 70),    rough=0.88, spec=0.22, metal=0.0, country=0.0, glow=0.0),
-    "wall":   dict(color=(120, 124, 127), rough=0.60, spec=0.33, metal=0.0, country=0.0, glow=0.0),
-    "roof":   dict(color=(80, 83, 86),    rough=0.85, spec=0.25, metal=0.0, country=0.0, glow=0.0),
-    "vls":    dict(color=(64, 66, 68),    rough=0.80, spec=0.25, metal=0.0, country=0.0, glow=0.0),
-    "hatch":  dict(color=(104, 107, 110), rough=0.65, spec=0.33, metal=0.0, country=0.0, glow=0.0),
-    "panel":  dict(color=(84, 90, 97),    rough=0.50, spec=0.36, metal=0.0, country=0.0, glow=0.0),
-    "dark":   dict(color=(26, 26, 27),    rough=0.92, spec=0.10, metal=0.0, country=0.0, glow=0.0),
-    "glass":  dict(color=(22, 30, 38),    rough=0.12, spec=0.60, metal=0.0, country=0.0, glow=0.9),
-    "mast":   dict(color=(132, 136, 139), rough=0.60, spec=0.33, metal=0.0, country=0.0, glow=0.0),
-    "mark":   dict(color=(215, 215, 215), rough=0.55, spec=0.33, metal=0.0, country=1.0, glow=0.0),
-    "white":  dict(color=(208, 208, 203), rough=0.55, spec=0.33, metal=0.0, country=0.0, glow=0.0),
-    "door":   dict(color=(98, 102, 105),  rough=0.62, spec=0.33, metal=0.0, country=0.0, glow=0.0),
-    "gun":    dict(color=(122, 126, 129), rough=0.55, spec=0.36, metal=0.0, country=0.0, glow=0.0),
-    "barrel": dict(color=(90, 93, 96),    rough=0.45, spec=0.40, metal=0.3, country=0.0, glow=0.0),
+    "hull":   dict(color=(92, 96, 100),   rough=0.62, spec=0.33, metal=0.0, country=0.0, glow=0.0, grime=0.16),
+    "deck":   dict(color=(54, 56, 58),    rough=0.88, spec=0.22, metal=0.0, country=0.0, glow=0.0, grime=0.18),
+    "wall":   dict(color=(100, 104, 108), rough=0.60, spec=0.33, metal=0.0, country=0.0, glow=0.0, grime=0.12),
+    "roof":   dict(color=(66, 68, 71),    rough=0.85, spec=0.25, metal=0.0, country=0.0, glow=0.0, grime=0.16),
+    "vls":    dict(color=(52, 54, 56),    rough=0.80, spec=0.25, metal=0.0, country=0.0, glow=0.0, grime=0.12),
+    "hatch":  dict(color=(88, 91, 94),    rough=0.65, spec=0.33, metal=0.0, country=0.0, glow=0.0, grime=0.10),
+    "panel":  dict(color=(72, 78, 85),    rough=0.50, spec=0.36, metal=0.0, country=0.0, glow=0.0, grime=0.06),
+    "dark":   dict(color=(24, 24, 25),    rough=0.92, spec=0.10, metal=0.0, country=0.0, glow=0.0, grime=0.10),
+    "glass":  dict(color=(20, 28, 36),    rough=0.12, spec=0.60, metal=0.0, country=0.0, glow=0.9, grime=0.0),
+    "mast":   dict(color=(112, 116, 119), rough=0.60, spec=0.33, metal=0.0, country=0.0, glow=0.0, grime=0.08),
+    "mark":   dict(color=(215, 215, 215), rough=0.55, spec=0.33, metal=0.0, country=1.0, glow=0.0, grime=0.0),
+    "white":  dict(color=(196, 196, 191), rough=0.55, spec=0.33, metal=0.0, country=0.0, glow=0.0, grime=0.06),
+    "door":   dict(color=(82, 86, 89),    rough=0.62, spec=0.33, metal=0.0, country=0.0, glow=0.0, grime=0.10),
+    "gun":    dict(color=(104, 108, 112), rough=0.55, spec=0.36, metal=0.0, country=0.0, glow=0.0, grime=0.10),
+    "barrel": dict(color=(78, 81, 84),    rough=0.45, spec=0.40, metal=0.3, country=0.0, glow=0.0, grime=0.06),
+    "rail":   dict(color=(150, 154, 157), rough=0.55, spec=0.33, metal=0.0, country=0.0, glow=0.0, grime=0.0),
+    "orange": dict(color=(196, 92, 34),   rough=0.60, spec=0.30, metal=0.0, country=0.0, glow=0.0, grime=0.08),
 }
 CATEGORY_NAMES = list(CATEGORIES)
 
@@ -92,6 +96,8 @@ class Builder:
 
     def __init__(self):
         self.bm = bmesh.new()
+        self.detail_layer = self.bm.faces.layers.int.new("te_detail")
+        self.detail = False  # while True, new faces are marked as small detail (see unwrap_atlas)
 
     def vert(self, co):
         return self.bm.verts.new(Vector(co))
@@ -108,6 +114,8 @@ class Builder:
             return None
         f.material_index = cat(category)
         f.smooth = smooth
+        if self.detail:
+            f[self.detail_layer] = 1
         return f
 
     # -- primitives -----------------------------------------------------------------
@@ -218,6 +226,23 @@ class Builder:
             mid = (front[i].co + front[j].co) / 2 - (c + nrm * thickness)
             self.face([back[i], back[j], front[j], front[i]], rim_category or category, want=mid)
 
+    def beam(self, start, end, thickness, category):
+        """A thin square tube from start to end (rails, stanchions, davits, antennas)."""
+        self.cylinder(start, end, thickness / 2, thickness / 2, 4, category, caps=(False, False), smooth=False)
+
+    def railing(self, path, height=0.05, spacing=0.09, thickness=0.006, rails=(0.5, 1.0), category="rail"):
+        """Stanchions every `spacing` along a polyline of deck points, joined by rails at the
+        given fractions of `height`. Marked as detail."""
+        pts = resample([Vector(p) for p in path], spacing)
+        old, self.detail = self.detail, True
+        up = Vector((0, 0, height))
+        for p in pts:
+            self.beam(p - Vector((0, 0, 0.01)), p + up, thickness, category)
+        for a, c in zip(pts, pts[1:]):
+            for f in rails:
+                self.beam(a + up * f, c + up * f, thickness * 0.8, category)
+        self.detail = old
+
     def finish(self, name, merge=1e-5):
         bm = self.bm
         bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=merge)
@@ -230,6 +255,69 @@ class Builder:
         obj = bpy.data.objects.new(name, mesh)
         bpy.context.scene.collection.objects.link(obj)
         return obj
+
+
+def resample(points, spacing):
+    """Points every `spacing` along a polyline, both ends included."""
+    out = [points[0]]
+    carry = 0.0
+    for a, b in zip(points, points[1:]):
+        seg = (b - a).length
+        d = spacing - carry
+        while d <= seg:
+            out.append(a + (b - a) * (d / seg))
+            d += spacing
+        carry = seg - (d - spacing)
+    if (out[-1] - points[-1]).length > spacing * 0.3:
+        out.append(points[-1])
+    return out
+
+
+class Surface:
+    """Ray casts against a built object (the hull), to put plates and lettering on it."""
+
+    def __init__(self, obj):
+        from mathutils.bvhtree import BVHTree
+        bm = bmesh.new()
+        bm.from_mesh(obj.data)
+        bm.transform(obj.matrix_world)
+        self.tree = BVHTree.FromBMesh(bm)
+        bm.free()
+
+    def side_point(self, side, y, z):
+        """(location, normal) of the hull side at (y, z); side +1 is port (+x), -1 starboard."""
+        hit = self.tree.ray_cast(Vector((side * 3.0, y, z)), Vector((-side, 0.0, 0.0)), 10.0)
+        if hit[0] is None:
+            return None, None
+        return hit[0], hit[1]
+
+
+def text_on_hull(b, surface, text, side, y_centre, z_centre, size, category, offset=0.004):
+    """Lettering on a hull side, each vertex projected onto the hull. Reads left to right
+    from outside the ship."""
+    curve = bpy.data.curves.new("te_text", "FONT")
+    curve.body = text
+    curve.size = size
+    curve.align_x = "CENTER"
+    curve.align_y = "CENTER"
+    tmp = bpy.data.objects.new("te_text", curve)
+    bpy.context.scene.collection.objects.link(tmp)
+    bpy.context.view_layer.update()
+    mesh = tmp.evaluated_get(bpy.context.evaluated_depsgraph_get()).to_mesh()
+    right = side  # seen from port (+x) the viewer's right is +y (aft); from starboard, -y
+    verts = []
+    for v in mesh.vertices:
+        loc, nrm = surface.side_point(side, y_centre + right * v.co.x, z_centre + v.co.y)
+        verts.append(None if loc is None else b.vert(loc + nrm * offset))
+    old, b.detail = b.detail, True
+    for poly in mesh.polygons:
+        vs = [verts[i] for i in poly.vertices]
+        if None not in vs:
+            b.face(vs, category, want=(side, 0, 0))
+    b.detail = old
+    tmp.evaluated_get(bpy.context.evaluated_depsgraph_get()).to_mesh_clear()
+    bpy.data.objects.remove(tmp)
+    bpy.data.curves.remove(curve)
 
 
 def octagon(radius):
@@ -283,6 +371,8 @@ def _rewire(mat, pass_name, category, image, procedural):
         rgb = nt.nodes.new("ShaderNodeRGB")
         rgb.outputs[0].default_value = color
         socket = rgb.outputs[0]
+        if pass_name == "albedo" and spec["grime"]:
+            socket = _grime(nt, socket, spec["grime"])
         if procedural and (category, pass_name) in procedural:
             socket = procedural[(category, pass_name)](nt, socket)
         nt.links.new(socket, emit.inputs["Color"])
@@ -290,6 +380,42 @@ def _rewire(mat, pass_name, category, image, procedural):
     tex.image = image
     nt.nodes.active = tex
     tex.select = True
+
+
+def _grime(nt, color, amount):
+    """Multiply a color by large, faint blotches plus vertical streaks, from position noise."""
+    geo = nt.nodes.new("ShaderNodeNewGeometry")
+    blotch = nt.nodes.new("ShaderNodeTexNoise")
+    blotch.inputs["Scale"].default_value = 2.5
+    blotch.inputs["Detail"].default_value = 3.0
+    nt.links.new(geo.outputs["Position"], blotch.inputs["Vector"])
+    stretch = nt.nodes.new("ShaderNodeVectorMath")  # streaks: fine across, long downwards
+    stretch.operation = "MULTIPLY"
+    stretch.inputs[1].default_value = (14.0, 14.0, 0.8)
+    nt.links.new(geo.outputs["Position"], stretch.inputs[0])
+    streak = nt.nodes.new("ShaderNodeTexNoise")
+    streak.inputs["Scale"].default_value = 3.0
+    nt.links.new(stretch.outputs[0], streak.inputs["Vector"])
+    mix = nt.nodes.new("ShaderNodeMath")
+    mix.operation = "MULTIPLY_ADD"  # blotch * 0.6 + streak * 0.4 ... built in two steps
+    nt.links.new(blotch.outputs["Fac"], mix.inputs[0])
+    mix.inputs[1].default_value = 0.6
+    s2 = nt.nodes.new("ShaderNodeMath")
+    s2.operation = "MULTIPLY"
+    nt.links.new(streak.outputs["Fac"], s2.inputs[0])
+    s2.inputs[1].default_value = 0.4
+    nt.links.new(s2.outputs[0], mix.inputs[2])
+    # factor = 1 + (noise - 0.5) * 2 * amount
+    f = nt.nodes.new("ShaderNodeMath")
+    f.operation = "MULTIPLY_ADD"
+    nt.links.new(mix.outputs[0], f.inputs[0])
+    f.inputs[1].default_value = 2 * amount
+    f.inputs[2].default_value = 1 - amount
+    out = nt.nodes.new("ShaderNodeVectorMath")
+    out.operation = "SCALE"
+    nt.links.new(color, out.inputs[0])
+    nt.links.new(f.outputs[0], out.inputs["Scale"])
+    return out.outputs[0]
 
 
 def bake(objects, pass_name, image, procedural=None, samples=1, margin=16):
@@ -328,9 +454,10 @@ def save_png(image, path):
 # UVs
 # --------------------------------------------------------------------------------------
 
-def unwrap_atlas(objects, density=None, margin=0.004, angle=50.0):
+def unwrap_atlas(objects, density=None, margin=0.004, angle=50.0, detail_scale=0.15):
     """Smart-project every object into one shared UV layout (layer 0), equalise texel
-    density, scale each object's islands by density[name] (default 1), then pack."""
+    density, scale each object's islands by density[name] (default 1) and each detail
+    face (Builder.detail) by detail_scale about its own centre, then pack."""
     density = density or {}
     for o in objects:
         if not o.data.uv_layers:
@@ -348,13 +475,17 @@ def unwrap_atlas(objects, density=None, margin=0.004, angle=50.0):
     bpy.ops.uv.average_islands_scale()
     for o in objects:
         f = density.get(o.name, 1.0)
-        if f != 1.0:
-            bm = bmesh.from_edit_mesh(o.data)
-            uv = bm.loops.layers.uv[0]
-            for face in bm.faces:
+        bm = bmesh.from_edit_mesh(o.data)
+        uv = bm.loops.layers.uv[0]
+        detail = bm.faces.layers.int.get("te_detail")
+        for face in bm.faces:
+            for loop in face.loops:
+                loop[uv].uv *= f
+            if detail is not None and face[detail]:
+                centre = sum((loop[uv].uv for loop in face.loops), Vector((0, 0))) / len(face.loops)
                 for loop in face.loops:
-                    loop[uv].uv *= f
-            bmesh.update_edit_mesh(o.data)
+                    loop[uv].uv = centre + (loop[uv].uv - centre) * detail_scale
+        bmesh.update_edit_mesh(o.data)
     bpy.ops.uv.pack_islands(rotate=True, margin=margin)
     bpy.ops.object.mode_set(mode="OBJECT")
 
@@ -383,13 +514,42 @@ def make_exportable(obj, mesh_name, material_name, shader="standard"):
     obj.data.name = mesh_name
 
 
-def export(path, objects, locators, bie):
+def export(path, objects, locators, bie, lodperc=None):
+    """Write the selected objects and locators to a .mesh. lodperc: the screen-size percentages
+    (of the bounding sphere) below which LOD 1, 2 ... take over, as vanilla's meshes carry."""
+    if lodperc:
+        bpy.context.scene["pdx_lodperc"] = list(lodperc)
+    elif "pdx_lodperc" in bpy.context.scene:
+        del bpy.context.scene["pdx_lodperc"]
     bpy.ops.object.select_all(action="DESELECT")
     for o in list(objects) + list(locators):
         o.select_set(True)
     bpy.context.view_layer.objects.active = objects[0]
     bie.export_meshfile(path, exp_mesh=True, exp_skel=False, exp_locs=bool(locators), exp_selected=True)
     print("KIT exported", path, os.path.getsize(path), "bytes")
+
+
+def lod_copy(obj, name, drop_detail=True):
+    """A copy of a finished object, UVs and materials shared, without its detail faces."""
+    copy = obj.copy()
+    copy.data = obj.data.copy()
+    copy.data.name = name
+    copy.name = name
+    bpy.context.scene.collection.objects.link(copy)
+    if drop_detail:
+        bm = bmesh.new()
+        bm.from_mesh(copy.data)
+        layer = bm.faces.layers.int.get("te_detail")
+        if layer is not None:
+            bmesh.ops.delete(bm, geom=[f for f in bm.faces if f[layer]], context="FACES")
+            bmesh.ops.delete(bm, geom=[v for v in bm.verts if not v.link_faces], context="VERTS")
+        bm.to_mesh(copy.data)
+        bm.free()
+    return copy
+
+
+def tri_count(obj):
+    return sum(len(p.vertices) - 2 for p in obj.data.polygons)
 
 
 def to_matrix(co, yaw_deg=0.0):

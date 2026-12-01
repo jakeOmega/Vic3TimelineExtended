@@ -6,13 +6,16 @@
 Reads ``<stem>_{albedo,props,masks,ao}.png`` (written by ``blender_build.py``) and writes
 ``<stem>_{diffuse,properties,normal,colormask}.dds`` with full mip chains:
 
-- diffuse (DXT5): albedo darkened by ambient occlusion, a faint large-scale mottle so
-  flat paint doesn't read as plastic; alpha 255 (the shader clips at alpha 0).
+- diffuse (DXT5): albedo darkened by ambient occlusion; alpha 255 (the shader clips at
+  alpha 0). Weathering is baked into the albedo from position noise, which has no seams.
 - properties (DXT5): R 255 as vanilla's, G specular, B metalness, A roughness
   (``GetMaterialProperties( Diffuse, Normal, Properties.a, Properties.g, Properties.b )``).
 - normal (DXT5): flat. The shader unpacks x from G and y from A (``UnpackRRxGNormal``),
   so both sit at 128; B is the night-light glow (``EMISSIVE_NIGHT``), R mirrors G.
 - colormask (DXT1): R is where the country's first unit color tints the diffuse.
+
+Only the diffuse carries fine detail, so the others are capped (MAX_SIDE) below the bake's
+size; the shader samples every texture with the same UVs, so their sizes may differ.
 
 Needs Pillow >= 11.2 (DXT encoding) and numpy: run with the repo's .venv.
 """
@@ -33,7 +36,7 @@ DDPF_FOURCC = 0x4
 DDSCAPS_COMPLEX, DDSCAPS_TEXTURE, DDSCAPS_MIPMAP = 0x8, 0x1000, 0x400000
 
 AO_FLOOR = 0.40      # fully occluded texels keep this share of their albedo
-MOTTLE = 0.035       # +/- share of brightness the mottle varies by
+MAX_SIDE = {"diffuse": 4096, "properties": 1024, "colormask": 1024, "normal": 512}
 
 
 def mip_chain(im: Image.Image) -> list[Image.Image]:
@@ -52,8 +55,10 @@ def encode_level(im: Image.Image, fourcc: str) -> bytes:
     return data[128:]
 
 
-def write_dds(path: Path, rgba: np.ndarray, fourcc: str) -> None:
+def write_dds(path: Path, rgba: np.ndarray, fourcc: str, max_side: int = 4096) -> None:
     im = Image.fromarray(rgba.astype(np.uint8), "RGBA")
+    while max(im.size) > max_side:
+        im = im.resize((im.size[0] // 2, im.size[1] // 2), Image.BOX)
     if fourcc == "DXT1":
         im = im.convert("RGB")
     w, h = im.size
@@ -72,32 +77,26 @@ def load(work: Path, stem: str, name: str) -> np.ndarray:
     return np.asarray(Image.open(work / f"{stem}_{name}.png").convert("RGB"), dtype=np.float32) / 255.0
 
 
-def mottle(size: int, seed: int) -> np.ndarray:
-    rng = np.random.default_rng(seed)
-    coarse = Image.fromarray((rng.random((size // 32, size // 32)) * 255).astype(np.uint8), "L")
-    smooth = np.asarray(coarse.resize((size, size), Image.BICUBIC), dtype=np.float32) / 255.0
-    return 1.0 + (smooth - 0.5) * 2 * MOTTLE
-
-
 def main(work: Path, stem: str, out: Path) -> None:
     albedo, props, masks, ao = (load(work, stem, n) for n in ("albedo", "props", "masks", "ao"))
-    size = albedo.shape[0]
     out.mkdir(parents=True, exist_ok=True)
     full = np.full(albedo.shape[:2], 255.0)
 
-    shade = (AO_FLOOR + (1 - AO_FLOOR) * ao[..., :1]) * mottle(size, seed=len(stem))[..., None]
+    shade = AO_FLOOR + (1 - AO_FLOOR) * ao[..., :1]
     diffuse = np.clip(albedo * shade, 0, 1) * 255
-    write_dds(out / f"{stem}_diffuse.dds", np.dstack([diffuse, full]), "DXT5")
+    write_dds(out / f"{stem}_diffuse.dds", np.dstack([diffuse, full]), "DXT5", MAX_SIDE["diffuse"])
 
     rough, spec, metal = props[..., 0], props[..., 1], props[..., 2]
     write_dds(out / f"{stem}_properties.dds",
-              np.dstack([full, spec * 255, metal * 255, rough * 255]), "DXT5")
+              np.dstack([full, spec * 255, metal * 255, rough * 255]), "DXT5", MAX_SIDE["properties"])
 
     flat = np.full(albedo.shape[:2], 128.0)
-    write_dds(out / f"{stem}_normal.dds", np.dstack([flat, flat, masks[..., 1] * 255, flat]), "DXT5")
+    write_dds(out / f"{stem}_normal.dds", np.dstack([flat, flat, masks[..., 1] * 255, flat]), "DXT5",
+              MAX_SIDE["normal"])
 
     zero = np.zeros(albedo.shape[:2])
-    write_dds(out / f"{stem}_colormask.dds", np.dstack([masks[..., 0] * 255, zero, zero, full]), "DXT1")
+    write_dds(out / f"{stem}_colormask.dds", np.dstack([masks[..., 0] * 255, zero, zero, full]), "DXT1",
+              MAX_SIDE["colormask"])
 
 
 if __name__ == "__main__":

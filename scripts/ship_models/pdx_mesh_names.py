@@ -9,11 +9,13 @@ A .mesh starts with ``@@b@`` and is a flat run of two kinds of record:
     byte (``i`` int32, ``f`` float32, ``s`` string), an int32 count, then the values
     (a string is an int32 byte length and the bytes).
 Depth 1 holds ``object`` (its depth-2 children are the sub-meshes the .asset's
-``meshsettings`` name) and ``locator`` (its depth-2 children are the locators that
-fleet entity ``attach`` blocks and entity events name). Nothing else is decoded.
+``meshsettings`` name; its own ``lodperc`` property lists the LOD switches) and
+``locator`` (its depth-2 children are the locators that fleet entity ``attach`` blocks
+and entity events name). Nothing else is decoded.
 
 Used by test_ship_models.py to catch the failures the engine keeps quiet about: a
-``meshsettings`` name the mesh doesn't have, an ``attach`` on a missing locator.
+``meshsettings`` name the mesh doesn't have, an ``attach`` on a missing locator, LOD
+switches the .asset's ``lod_percentages`` don't repeat.
 """
 
 from __future__ import annotations
@@ -23,14 +25,15 @@ import sys
 from pathlib import Path
 
 
-def mesh_names(path) -> dict[str, list[str]]:
-    """{"meshes": [...], "locators": [...]} in file order."""
+def mesh_names(path) -> dict[str, list]:
+    """{"meshes": [...], "locators": [...], "lodperc": [...]} in file order."""
     data = Path(path).read_bytes()
     if data[:4] != b"@@b@":
         raise ValueError(f"{path}: not a binary Paradox asset")
     pos = 4
-    out = {"meshes": [], "locators": []}
+    out = {"meshes": [], "locators": [], "lodperc": []}
     section = None
+    depth = 0
     while pos < len(data):
         tag = data[pos:pos + 1]
         if tag == b"[":
@@ -49,11 +52,14 @@ def mesh_names(path) -> dict[str, list[str]]:
                 out["locators"].append(name)
         elif tag == b"!":
             name_len = data[pos + 1]
+            prop = data[pos + 2:pos + 2 + name_len].decode("latin-1")
             pos += 2 + name_len
             kind = data[pos:pos + 1]
             (count,) = struct.unpack_from("<i", data, pos + 1)
             pos += 5
             if kind in (b"i", b"f"):
+                if depth == 1 and section == "object" and prop == "lodperc" and kind == b"f":
+                    out["lodperc"] = [round(v, 4) for v in struct.unpack_from(f"<{count}f", data, pos)]
                 pos += 4 * count
             elif kind == b"s":
                 for _ in range(count):
@@ -72,3 +78,5 @@ if __name__ == "__main__":
         print(arg)
         print("  meshes:  ", ", ".join(names["meshes"]))
         print("  locators:", ", ".join(names["locators"]))
+        if names["lodperc"]:
+            print("  lodperc: ", names["lodperc"])

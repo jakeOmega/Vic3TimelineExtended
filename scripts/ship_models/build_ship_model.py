@@ -26,6 +26,7 @@ from __future__ import annotations
 
 import argparse
 import glob
+import hashlib
 import io
 import json
 import os
@@ -63,6 +64,16 @@ IO_PDX_PATCHES = [
      '            setattr(new_shader, _attr, "CLIP")\n'
      "        except (AttributeError, TypeError):\n"
      "            pass\n"),
+    ("pdx_blender/blender_import_export.py",  # the object's LOD switches, as vanilla's meshes carry
+     '    object_xml = Xml.SubElement(root_xml, "object")\n',
+     '    object_xml = Xml.SubElement(root_xml, "object")\n'
+     '    if bpy.context.scene.get("pdx_lodperc"):  # vic3te patch: set by blender_kit.export\n'
+     '        object_xml.set("lodperc", [float(x) for x in bpy.context.scene["pdx_lodperc"]])\n'),
+    ("pdx_data.py",  # ... and the writer, which wrote only each shape's "lod", writes it
+     "        datastring += writeObject(object_xml, current_depth)\n",
+     "        datastring += writeObject(object_xml, current_depth)\n"
+     '        if object_xml.get("lodperc") is not None:  # vic3te patch\n'
+     '            datastring += writeProperty("lodperc", object_xml.get("lodperc"))\n'),
 ]
 
 TARGETS = {
@@ -116,7 +127,8 @@ def ensure_io_pdx_mesh(work: Path) -> Path:
     parent = work / "vendor"
     pkg = parent / "io_pdx_mesh"
     stamp = pkg / ".vic3te_patched"
-    if stamp.exists() and stamp.read_text().strip() == IO_PDX_COMMIT:
+    version = IO_PDX_COMMIT + " " + hashlib.sha256(repr(IO_PDX_PATCHES).encode()).hexdigest()[:12]
+    if stamp.exists() and stamp.read_text().strip() == version:
         return parent
     if pkg.exists():
         shutil.rmtree(pkg)
@@ -139,7 +151,7 @@ def ensure_io_pdx_mesh(work: Path) -> Path:
         if text.count(old) != 1:
             sys.exit(f"io_pdx_mesh patch no longer applies to {rel}: {old.strip()[:60]!r}")
         f.write_text(text.replace(old, new), encoding="utf-8", newline="")
-    stamp.write_text(IO_PDX_COMMIT + "\n")
+    stamp.write_text(version + "\n")
     return parent
 
 

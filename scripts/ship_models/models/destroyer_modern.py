@@ -15,6 +15,9 @@ from __future__ import annotations
 import math
 
 NAME = "te_destroyer_modern"
+# Below this share of the screen (vanilla's destroyer switches its first LOD at 16) the base
+# drops its detail faces; the asset's lod_percentages must say the same.
+LOD_PERCENT = [16.0]
 LENGTH = 9.6
 Y_BOW = -4.8
 CAMBER = 0.012
@@ -178,8 +181,66 @@ def spy_panel(kit, b, plan, side, z_base, slope, zc):
     b.plate(centre, u_axis, up, kit.octagon(0.115), 0.012, "panel", rim_category="wall")
 
 
-def build_base(kit):
+def deck_edge(side, y0, y1, inset=0.012, step=0.08):
+    """Points along the main deck's edge on one side (+1 port, -1 starboard)."""
+    n = max(2, int(abs(y1 - y0) / step) + 1)
+    out = []
+    for i in range(n):
+        y = y0 + (y1 - y0) * i / (n - 1)
+        t = t_at(y)
+        out.append((side * (deck_half(t) - inset), y, deck_z(t)))
+    return out
+
+
+def wall_plate(kit, b, normal, centre, w, h, category, rim="dark", thickness=0.003):
+    """A rectangular plate (door, hatch) flat on a wall whose outward normal is `normal`."""
+    from mathutils import Vector
+    n = Vector(normal).normalized()
+    v = (Vector((0, 0, 1)) - n * n.z).normalized()
+    u = v.cross(n)
+    b.plate(Vector(centre) + n * 0.001, u, v,
+            [(-w / 2, -h / 2), (w / 2, -h / 2), (w / 2, h / 2), (-w / 2, h / 2)], thickness, category,
+            rim_category=rim)
+
+
+def hull_plate(kit, b, surface, side, y, z, outline, category, thickness=0.003, rim=None):
+    """A plate on the hull side, its axes taken from the hull's surface there."""
+    from mathutils import Vector
+    loc, n = surface.side_point(side, y, z)
+    if loc is None:
+        return
+    v = (Vector((0, 0, 1)) - n * n.z).normalized()
+    u = v.cross(n)
+    b.plate(loc + n * 0.002, u, v, outline, thickness, category, rim_category=rim)
+
+
+def bulwark(b, side, y0, y1, height):
+    """A thin wall standing on the deck edge (the bow's bulwark)."""
+    from mathutils import Vector
+    pts = [Vector(p) for p in deck_edge(side, y0, y1, inset=0.004, step=0.06)]
+    up = Vector((0, 0, height))
+    inner = Vector((-side * 0.008, 0, 0))
+    for a, c in zip(pts, pts[1:]):
+        b.face([b.vert(a), b.vert(c), b.vert(c + up), b.vert(a + up)], "hull", want=(side, 0, 0))
+        b.face([b.vert(a + inner), b.vert(c + inner), b.vert(c + inner + up), b.vert(a + inner + up)], "wall",
+               want=(-side, 0, 0))
+        b.face([b.vert(a + up), b.vert(c + up), b.vert(c + inner + up), b.vert(a + inner + up)], "wall",
+               want=(0, 0, 1))
+
+
+def harpoon_rack(b, y, side):
+    """Four canisters, 2 x 2, pointing outboard to `side` and raised 12 degrees."""
+    z0 = 0.82
+    b.box(-0.10, 0.10, y - 0.05, y + 0.05, 0.80, z0, "dark")
+    for dy in (-0.022, 0.022):
+        for dz in (0.0, 0.044):
+            b.cylinder((-side * 0.10, y + dy, z0 + 0.02 + dz), (side * 0.13, y + dy, z0 + 0.069 + dz),
+                       0.019, 0.019, 10, "gun", cap_category="dark")
+
+
+def build_base(kit, hull):
     b = kit.Builder()
+    surface = kit.Surface(hull)
 
     # forecastle: breakwater and jackstaff
     z_bw = deck_at(-3.62)
@@ -245,6 +306,114 @@ def build_base(kit):
         for k in range(5):
             y = 2.82 + k * 0.15
             b.cylinder((x, y - 0.04, 0.825), (x, y + 0.04, 0.825), 0.022, 0.022, 8, "white")
+
+    # ---- detail ----------------------------------------------------------------------
+    # Faces built while b.detail is True are small fittings: LOD 1 drops them and the atlas
+    # gives them little room (blender_kit.unwrap_atlas). Parts big enough to read from afar
+    # are built with it False.
+    from mathutils import Vector
+    b.detail = True
+
+    for side in (1, -1):
+        # bow bulwark, then lifelines along the main deck to the hangar's after face
+        bulwark(b, side, -4.74, -4.20, 0.04)
+        b.railing(deck_edge(side, -4.20, 3.60))
+        # flight-deck safety nets, sloping outboard
+        pts = [Vector(p) for p in deck_edge(side, 3.62, 4.78, inset=0.0, step=0.1)]
+        out = Vector((side * 0.06, 0, -0.015))
+        for a, c in zip(pts, pts[1:]):
+            b.face([b.vert(a), b.vert(c), b.vert(c + out), b.vert(a + out)], "dark", want=(0, 0, 1))
+        # bollards
+        for y in (-4.0, -3.0, -1.4, 0.6, 2.2, 4.2):
+            x = side * (deck_half(t_at(y)) - 0.07)
+            for dy in (-0.025, 0.025):
+                b.cylinder((x, y + dy, deck_at(y) - 0.005), (x, y + dy, deck_at(y) + 0.025), 0.011, 0.011, 8,
+                           "dark")
+        # anchor windlasses and their cables to the hawse pipes
+        zc = deck_at(-4.05)
+        b.cylinder((side * 0.07, -4.05, zc - 0.01), (side * 0.07, -4.05, zc + 0.03), 0.028, 0.024, 12, "dark")
+        b.beam((side * 0.07, -4.05, zc + 0.006), (side * 0.085, -4.42, deck_at(-4.42) + 0.006), 0.012, "dark")
+        b.cylinder((side * 0.085, -4.42, deck_at(-4.42) - 0.005), (side * 0.085, -4.42, deck_at(-4.42) + 0.004),
+                   0.016, 0.016, 10, "dark")
+        # anchor in its hawse pocket, hull number, draft marks
+        hull_plate(kit, b, surface, side, -4.18, 0.47, kit.octagon(0.04), "dark")
+        hull_plate(kit, b, surface, side, -4.18, 0.47, [(-0.006, -0.03), (0.006, -0.03), (0.006, 0.025),
+                                                        (-0.006, 0.025)], "barrel", thickness=0.007)
+        hull_plate(kit, b, surface, side, -4.18, 0.44, [(-0.026, -0.006), (0.026, -0.006), (0.026, 0.004),
+                                                        (-0.026, 0.004)], "barrel", thickness=0.007)
+        kit.text_on_hull(b, surface, "71", side, -3.72, 0.35, 0.15, "white")
+        for y in (-4.28, 4.62):
+            for z in (0.03, 0.09, 0.15, 0.21):
+                hull_plate(kit, b, surface, side, y, z, [(-0.012, -0.004), (0.012, -0.004), (0.012, 0.004),
+                                                         (-0.012, 0.004)], "white", thickness=0.002)
+        # doors on the deckhouse, hangar and bridge sides
+        for y in (-1.45, -0.35, 0.55, 1.45):
+            wall_plate(kit, b, (side, 0, 0.094), (side * 0.4516, y, 0.47), 0.05, 0.12, "door")
+        for y in (2.80, 3.45):
+            wall_plate(kit, b, (side, 0, 0.07), (side * 0.464, y, 0.47), 0.05, 0.12, "door")
+        wall_plate(kit, b, (side, 0, 0.125), (side * 0.385, -1.25, 0.78), 0.05, 0.12, "door")
+        # chaff launchers by the bridge, torpedo tubes on the after deck
+        b.detail = False
+        x = side * 0.33
+        b.box(x - 0.03, x + 0.03, -1.925, -1.875, 0.69, 0.73, "dark")
+        for dy in (-0.015, 0.0, 0.015):
+            b.cylinder((x, -1.90 + dy, 0.725), (x + side * 0.03, -1.90 + dy, 0.77), 0.008, 0.008, 6, "barrel",
+                       cap_category="dark")
+        b.cylinder((side * 0.42, 1.82, 0.39), (side * 0.42, 1.82, 0.43), 0.022, 0.018, 8, "dark")
+        for dy, dz in ((-0.015, 0.0), (0.015, 0.0), (0.0, 0.026)):
+            b.cylinder((side * 0.35, 1.86 + dy, 0.445 + dz), (side * 0.52, 1.78 + dy, 0.445 + dz), 0.012, 0.012,
+                       8, "gun", cap_category="dark")
+        # boat davits, satellite-communication domes, whip antennas
+        b.detail = True
+        for y in (0.42, 0.70):
+            b.beam((side * 0.40, y, 0.70), (side * 0.40, y, 0.86), 0.012, "rail")
+            b.beam((side * 0.40, y, 0.86), (side * 0.30, y, 0.86), 0.012, "rail")
+        x = side * 0.32
+        b.detail = False
+        b.cylinder((x, 1.12, 0.69), (x, 1.12, 0.80), 0.025, 0.022, 8, "wall")
+        b.cylinder((x, 1.12, 0.80), (x, 1.12, 0.83), 0.055, 0.055, 16, "white", caps=(True, False))
+        b.dome((x, 1.12, 0.83), 0.055, 0.05, 16, 4, "white")
+        b.detail = True
+        for (x0, y0, z0, h) in ((0.42, -0.45, 0.70, 0.42), (0.43, 1.30, 0.70, 0.36), (0.42, 3.55, 0.80, 0.34)):
+            b.beam((side * x0, y0, z0), (side * (x0 + 0.06), y0, z0 + h), 0.007, "mast")
+
+    # flight-deck safety net across the stern
+    t_end = t_at(4.78)
+    bd = deck_half(t_end)
+    a, c = Vector((-bd, 4.78, deck_z(t_end))), Vector((bd, 4.78, deck_z(t_end)))
+    out = Vector((0, 0.06, -0.015))
+    b.face([b.vert(a), b.vert(c), b.vert(c + out), b.vert(a + out)], "dark", want=(0, 0, 1))
+
+    # lifelines on the 01 level, the bridge roof and the hangar roof
+    roof = kit.inset_polygon(lvl01, 0.04)  # (0.42,-1.99) (0.42,1.66) (-0.42,1.66) (-0.42,-1.99) (-0.26,-2.27) ...
+    z = 0.70
+    for side in (1, -1):
+        b.railing([(side * roof[0][0], -0.55, z), (side * roof[0][0], roof[1][1], z), (0.0, roof[1][1], z)])
+        b.railing([(side * roof[0][0], -1.70, z), (side * roof[0][0], roof[0][1], z),
+                   (side * roof[5][0], roof[5][1], z), (0.0, roof[5][1], z)])
+    top = kit.inset_polygon(plan, slope * 0.48 + 0.015)
+    b.railing([(x, y, 1.18) for x, y in top + top[:1]], height=0.045)
+    htop = kit.inset_polygon(hangar, h_slope * 0.42 + 0.015)
+    b.railing([(x, y, 0.80) for x, y in htop + htop[:1]], height=0.045)
+
+    # between the stacks: a small deckhouse carrying two Harpoon racks
+    b.detail = False
+    b.box(-0.22, 0.22, 0.24, 0.86, 0.69, 0.80, "wall", top_category="roof", inset=0.01)
+    harpoon_rack(b, 0.40, 1)
+    harpoon_rack(b, 0.70, -1)
+
+    # mast: lower yard, navigation radar, electronic-support pods on the upper yard
+    b.box(-0.22, 0.22, -1.08, -1.058, 1.44, 1.458, "mast")
+    b.box(-0.05, 0.05, -1.27, -1.14, 1.395, 1.41, "mast", top_category="roof")
+    b.cylinder((0, -1.22, 1.41), (0, -1.22, 1.43), 0.012, 0.012, 6, "dark")
+    b.box(-0.13, 0.13, -1.232, -1.212, 1.43, 1.455, "dark")
+    for x in (-0.30, 0.30):
+        b.box(x - 0.018, x + 0.018, -1.04, -1.005, 1.715, 1.75, "white")
+    # stack exhaust pipes
+    for yc in (-0.16 + 0.035, 1.175 + 0.035):
+        for x in (-0.11, -0.05, 0.05, 0.11):
+            b.cylinder((x, yc, 1.06), (x, yc + 0.01, 1.10), 0.022, 0.022, 8, "dark")
+    b.detail = False
 
     return b.finish(NAME + "_base")
 
@@ -341,4 +510,155 @@ def procedural(nt_kit):
         mix.inputs["B"].default_value = (*nt_kit.srgb(205, 205, 198), 1.0)
         return mix.outputs["Result"]
 
-    return {("hull", "albedo"): hull_albedo, ("deck", "albedo"): deck_albedo}
+    def lines(nt, base, coord_fn, period_scale, width, shade):
+        """Darken `base` where frac(coord * period_scale + 0.5) < width (the half period keeps
+        a coordinate of 0, a flat roof's along_wall, off the line)."""
+        geo = nt.nodes.new("ShaderNodeNewGeometry")
+        sep = nt.nodes.new("ShaderNodeSeparateXYZ")
+        nt.links.new(geo.outputs["Position"], sep.inputs[0])
+        coord = coord_fn(nt, sep)
+        m = nt.nodes.new("ShaderNodeMath")
+        m.operation = "MULTIPLY_ADD"
+        nt.links.new(coord, m.inputs[0])
+        m.inputs[1].default_value = period_scale
+        m.inputs[2].default_value = 0.5
+        fr = nt.nodes.new("ShaderNodeMath")
+        fr.operation = "FRACT"
+        nt.links.new(m.outputs[0], fr.inputs[0])
+        lt = nt.nodes.new("ShaderNodeMath")
+        lt.operation = "LESS_THAN"
+        nt.links.new(fr.outputs[0], lt.inputs[0])
+        lt.inputs[1].default_value = width
+        k = nt.nodes.new("ShaderNodeMath")  # 1 - lt * (1 - shade)
+        k.operation = "MULTIPLY_ADD"
+        nt.links.new(lt.outputs[0], k.inputs[0])
+        k.inputs[1].default_value = shade - 1.0
+        k.inputs[2].default_value = 1.0
+        out = nt.nodes.new("ShaderNodeVectorMath")
+        out.operation = "SCALE"
+        nt.links.new(base, out.inputs[0])
+        nt.links.new(k.outputs[0], out.inputs["Scale"])
+        return out.outputs[0]
+
+    def axis(name):
+        return lambda nt, sep: sep.outputs[name]
+
+    def along_wall(nt, sep):
+        """Distance along a wall, whatever way it faces: position . (-ny, nx). A flat roof
+        (normal straight up) reads 0."""
+        geo = nt.nodes.new("ShaderNodeNewGeometry")
+        nrm = nt.nodes.new("ShaderNodeSeparateXYZ")
+        nt.links.new(geo.outputs["Normal"], nrm.inputs[0])
+        a = nt.nodes.new("ShaderNodeMath")
+        a.operation = "MULTIPLY"
+        nt.links.new(sep.outputs["Y"], a.inputs[0])
+        nt.links.new(nrm.outputs["X"], a.inputs[1])
+        c = nt.nodes.new("ShaderNodeMath")
+        c.operation = "MULTIPLY"
+        nt.links.new(sep.outputs["X"], c.inputs[0])
+        nt.links.new(nrm.outputs["Y"], c.inputs[1])
+        d = nt.nodes.new("ShaderNodeMath")
+        d.operation = "SUBTRACT"
+        nt.links.new(a.outputs[0], d.inputs[0])
+        nt.links.new(c.outputs[0], d.inputs[1])
+        return d.outputs[0]
+
+    def hull_detail(nt, base):
+        out = lines(nt, base, axis("Z"), 9.0, 0.035, 0.84)       # strakes
+        out = lines(nt, out, axis("Y"), 1.6, 0.010, 0.86)        # plate butts
+        geo = nt.nodes.new("ShaderNodeNewGeometry")
+        sep = nt.nodes.new("ShaderNodeSeparateXYZ")
+        nt.links.new(geo.outputs["Position"], sep.inputs[0])
+        grime = nt.nodes.new("ShaderNodeMapRange")              # sea staining above the waterline
+        nt.links.new(sep.outputs["Z"], grime.inputs["Value"])
+        grime.inputs["From Min"].default_value = 0.02
+        grime.inputs["From Max"].default_value = 0.11
+        grime.inputs["To Min"].default_value = 0.72
+        grime.inputs["To Max"].default_value = 1.0
+        sc = nt.nodes.new("ShaderNodeVectorMath")
+        sc.operation = "SCALE"
+        nt.links.new(out, sc.inputs[0])
+        nt.links.new(grime.outputs[0], sc.inputs["Scale"])
+        return hull_albedo(nt, sc.outputs[0])
+
+    def wall_detail(nt, base):
+        out = lines(nt, base, axis("Z"), 12.0, 0.03, 0.88)
+        return lines(nt, out, along_wall, 4.0, 0.012, 0.88)
+
+    def glass_detail(nt, base):
+        frame = nt.nodes.new("ShaderNodeRGB")
+        frame.outputs[0].default_value = (*nt_kit.srgb(84, 88, 92), 1.0)
+        geo = nt.nodes.new("ShaderNodeNewGeometry")
+        sep = nt.nodes.new("ShaderNodeSeparateXYZ")
+        nt.links.new(geo.outputs["Position"], sep.inputs[0])
+        d = along_wall(nt, sep)
+        m = nt.nodes.new("ShaderNodeMath")
+        m.operation = "MULTIPLY_ADD"
+        nt.links.new(d, m.inputs[0])
+        m.inputs[1].default_value = 15.0
+        m.inputs[2].default_value = 0.5
+        fr = nt.nodes.new("ShaderNodeMath")
+        fr.operation = "FRACT"
+        nt.links.new(m.outputs[0], fr.inputs[0])
+        lt = nt.nodes.new("ShaderNodeMath")
+        lt.operation = "LESS_THAN"
+        nt.links.new(fr.outputs[0], lt.inputs[0])
+        lt.inputs[1].default_value = 0.24
+        mix = nt.nodes.new("ShaderNodeMix")
+        mix.data_type = "RGBA"
+        nt.links.new(lt.outputs[0], mix.inputs["Factor"])
+        nt.links.new(base, mix.inputs["A"])
+        nt.links.new(frame.outputs[0], mix.inputs["B"])
+        return mix.outputs["Result"]
+
+    def door_detail(nt, base):
+        return lines(nt, base, axis("Z"), 70.0, 0.25, 0.86)
+
+    def deck_detail(nt, base):
+        out = deck_albedo(nt, base)
+        # tie-down points on the flight deck: dots on a grid
+        geo = nt.nodes.new("ShaderNodeNewGeometry")
+        sep = nt.nodes.new("ShaderNodeSeparateXYZ")
+        nt.links.new(geo.outputs["Position"], sep.inputs[0])
+        prod = None
+        for name in ("X", "Y"):
+            m = nt.nodes.new("ShaderNodeMath")
+            m.operation = "MULTIPLY"
+            nt.links.new(sep.outputs[name], m.inputs[0])
+            m.inputs[1].default_value = 14.0
+            fr = nt.nodes.new("ShaderNodeMath")
+            fr.operation = "FRACT"
+            nt.links.new(m.outputs[0], fr.inputs[0])
+            lt = nt.nodes.new("ShaderNodeMath")
+            lt.operation = "LESS_THAN"
+            nt.links.new(fr.outputs[0], lt.inputs[0])
+            lt.inputs[1].default_value = 0.13
+            if prod is None:
+                prod = lt.outputs[0]
+            else:
+                mm = nt.nodes.new("ShaderNodeMath")
+                mm.operation = "MULTIPLY"
+                nt.links.new(prod, mm.inputs[0])
+                nt.links.new(lt.outputs[0], mm.inputs[1])
+                prod = mm.outputs[0]
+        gate = nt.nodes.new("ShaderNodeMath")
+        gate.operation = "GREATER_THAN"
+        nt.links.new(sep.outputs["Y"], gate.inputs[0])
+        gate.inputs[1].default_value = 3.66
+        g2 = nt.nodes.new("ShaderNodeMath")
+        g2.operation = "MULTIPLY"
+        nt.links.new(prod, g2.inputs[0])
+        nt.links.new(gate.outputs[0], g2.inputs[1])
+        k = nt.nodes.new("ShaderNodeMath")
+        k.operation = "MULTIPLY_ADD"
+        nt.links.new(g2.outputs[0], k.inputs[0])
+        k.inputs[1].default_value = -0.45
+        k.inputs[2].default_value = 1.0
+        sc = nt.nodes.new("ShaderNodeVectorMath")
+        sc.operation = "SCALE"
+        nt.links.new(out, sc.inputs[0])
+        nt.links.new(k.outputs[0], sc.inputs["Scale"])
+        return sc.outputs[0]
+
+    return {("hull", "albedo"): hull_detail, ("deck", "albedo"): deck_detail, ("wall", "albedo"): wall_detail,
+            ("glass", "albedo"): glass_detail, ("door", "albedo"): door_detail}
