@@ -43,7 +43,8 @@ investment rights and Corporate Concessions (items 250 to 264, and the `rights_t
 terms as concepts item 272. The firms in the law tooltip add items 273 to 276, and the `law_tooltip` self-check.
 The owner's notes of 2026-11-30 add a petition abroad that says where (item 277) and the Move Abroad alert kept to
 the parties (item 278). The third pass's Favor track adds Favor, its earns and the four requests (items 310 to 329, and
-the `favor_cartel_eased` self-check).
+the `favor_cartel_eased` self-check). pa4 adds two more requests, Invest Here and Keep the Peace, and the company town's
+employment term (items 365 to 379, and the `favor_invest_pull` and `favor_invest_could` self-checks).
 
 The third pass's rights track (2026-11-30) adds investment rights granted by an overlord, asks within reach and what
 would meet a petition (items 287 to 294, and the `rights_overlord_basis` self-check). The third pass's laws track adds
@@ -98,6 +99,8 @@ turn-time checks wait for 20 firms, so the first lines come within a few months 
 | `law_camp_chance_enacting` (the same) | the first five readings of a campaign while its country enacts another law | `above` 1 or more: an enactment under way does not hide another law's chance (read so in game on 2026-11-30) | `above=0`: every reading during another enactment is the floor, so no law is ripe while one runs | ripeness during an enactment from the firm's last readings taken outside one |
 | `law_camp_mv_modifier` (the third pass's laws track, 2026-11-30) | armed in `te_pa_gen_mvm_quarter` at a movement money modifier's first application in a country since its total was made anew, at a multiplier of 0.1 or more either way; read at that country's next monthly pulse (`te_pa_debug_camp_mv_read`) | the capital's `modifier:state_pop_support_<type>_mult` moved by 0.25 times the multiplier, within 0.01: a country modifier's state line reaches the country's states | `after` = `before`: it does not reach them (a law enacted or the rule switched off and on in that month could also move it: read the multiplier against the state's pop attraction tooltip) | movement money becomes patronage for the interest group the movement most influences |
 | `favor_cartel_eased` (the third pass's Favor, F3) | armed at the quarter, before the refresh, on the first eased cartel whose modifier holds a multiplier of 0.05 or more; read at the owner's monthly pulse a month or more on | the country's cut for the firm's type (`te_pa_gen_cartel_tp_country`) rose by the share the cartel held (`want`, its old multiplier times the cut, to 0.002): an `add_modifier` at multiplier 0 cuts nothing | the sum moved by less, or not at all: a modifier at 0 still cuts, or another cartel of the type moved the sum the same month (read the ledger) | Ease the Cartel halves the cartel's strength for its term instead of applying its modifier at 0 |
+| `favor_invest_pull` (pa4's Invest Here) | armed at the first Invest Here in a state with no concession slot and no other firm leaning there (before its mark); read at the owner's monthly pulse two months or more on, while the state is still the owner's, one firm's and slotless (a term ended or another source there disarms it, to arm again) | `read` = `want` (1000, a concession's pull at strength 50): the state pulse writes Invest Here's pull for the firm's type's first building group | `read` below `want` (0): the pulse did not add it (the hook in `te_pa_cn_state_monthly`, the staged type, or the dispatcher's T and V) | `te_pa_fv_inv_on` 0 (`te_pa_favor_values.txt`) withdraws the request: the state card's section and the AI's use hidden, a term in force runs out |
+| `favor_invest_could` (pa4's Invest Here) | read where a state card's list is built, at the player's click (inline in `te_pa_fv_inv_list_open`): of the country's firms that hold one of their building types or its resource in the state (`te_pa_gen_fv_inv_holds`), how many `can_construct_building` reads true for (`te_pa_gen_fv_inv_could`); fewer than three holders with none true says nothing, and the next list counts again | `could` 1 or more: the trigger reads true from script, in the state-scope form vanilla uses (`common/script_values/india_values.txt`, `events/india_events/british_dictates.txt`); it does not rule out a true everywhere (item 366's landlocked state) | `could=0` with three or more holders: it reads false from script, and Invest Here lists no firm anywhere (or every holder there is at its resource's cap: read the state's buildings) | offer every firm that holds one of its building types or its resource in the state (`has_building`, `has_potential_resource`: `te_pa_gen_fv_inv_holds` in `te_pa_fv_inv_could`'s place) |
 
 ## An observer run (Task 11a)
 
@@ -1649,6 +1652,81 @@ money without elections; and one country under Command Economy for item 307.
     back at the next month for the months it had left. A revolution's winner takes the scandal at its next month too.
 329. **Logs.** With the card open and its hovers up, `error.log` shows no line naming `te_pa_fv_`, and the answer
     hovers raise none.
+
+### pa4: Invest Here, Keep the Peace and the company town's employment term (items 365 to 379)
+
+Design: `docs/superpowers/specs/2026-11-30-pa-favor-requests-design.md`; how it is built: `private_actors.md` § Favor
+and § The State Card.
+
+365. **The state card's section.** With the rule on, a state of yours shows the Private Actors card at the foot of its
+    Overview even with no holding there: "Ask a Firm to Invest Here" and "List the Firms". A foreign state's card has
+    no such section; an observer sees none.
+366. **The list.** Click "List the Firms": one line a firm of yours that could build one of its building types there
+    now (its icon, its name, its Favor, "Invest Here"); a state where none could says so. "Close the List", or listing
+    another state, takes it away. Check the lines against the state: a state with iron and no mine lists your iron
+    miner, a landlocked one lists no shipbuilder. If no state ever lists a firm, `can_construct_building` reads false
+    from script: record it (the list would read `has_building` or `has_potential_resource` instead). Read the
+    `favor_invest_could` line in `debug.log` after the first lists: OK once a list counts a firm that holds one of its
+    building types there and can build another. Then, on a large country (twenty firms or more), open a state's list
+    and leave it open for a minute at speed 5: each line's button reads its conditions and price up to ten times a
+    second, so the game should keep its speed. If it slows, record the country, the number of lines and the speed with
+    the list open and closed.
+367. **Invest Here's price.** The button's hover gives the price in its lines: 20; +50% where the state has none of
+    the firm's building types and none of the resources they stand on; +50% under Laissez-Faire, -25% under
+    Interventionism or Dirigiste Policy (each naming the law in force); Grievance; held to 100. Greyed with a reason a
+    condition: not enough Favor, its investment already leaning to a state, nothing it can build there; under Command
+    Economy or Cooperative Ownership the one reason "our firms keep no money of their own". The reasons hold no line
+    of debug text, and a firm that qualifies shows every reason met (the line's firm and state are saved bare, before
+    the reasons, as vanilla saves a scope before the reason that reads it; if a stray line shows above the reasons,
+    that save is what prints it).
+368. **The lean.** Click: the firm's Favor falls by the price, the ledger says "leans its investment to <state> for ten
+    years at its government's request, for N Favor", and the firm's Favors card says "Invests in <state> at our request:
+    120 months left". Over the next years, watch the private construction queue in that state against a like state:
+    the firm's building types should be chosen there more often. Read the `favor_invest_pull` line in `debug.log`.
+369. **Two firms, one state.** Two firms of different types leaning to one state: each type's buildings are favored. A
+    state whose concession slot the firm also holds (a home state taken from a host, before the slot's next quarter
+    closes it) adds no second pull.
+370. **Invest Here's ends.** Ten years on, a line "no longer leans its investment to <state>: the ten years are out" and
+    the card's line goes. Give the state away (a peace deal, a release): the line says the state left the country, at
+    the firm's next quarter, and the lean stopped at the state's next monthly pulse. Enact Command Economy: "keep no
+    money of their own". No Favor comes back. Ask again at once: the full price again.
+371. **Keep the Peace's button.** On the Favors card, a fifth button, "Keep the Peace": 15; +50% while the executive's
+    Paternalism (the Temperament hover) is below 0; +50% under Guild System, Combination Acts or Anti-Strike Laws,
+    -25% under Right to Associate or while a court bars the firm from strikebreaking, each naming the law in force.
+    Greyed under Corporatized Unions or Factory Councils with the law named, while an arbitration holds the firm, with
+    its Funds below a year's welfare, or with its seat not ours.
+372. **Keep the Peace's effect.** Click: the Favor falls by the price, the firm's Funds by a year's welfare (line 60 and
+    line 249 "keeps the peace at its works for five years ..."), loyalists at its seat, Standing +2, a mild company
+    town founded at its seat where no town stands or its town grown (as the hover says), and a running Strike entry
+    eased. The card says "Keeps the peace at its works at our request: 60 months left".
+373. **No strike broken.** For the five years the firm's turn breaks no strike, open or secret (no line 61 from it),
+    and, while it seeks Labor Peace, pays welfare instead where its Funds allow; it founds no harsh company town and
+    turns no mild one harsh; a harsh town it held stands (Break the Town still works on it). A secret strikebreaking
+    from before the term exposed during it founds, hardens and grows no town (no line 65 or 66, the town's strength
+    unchanged), and a harsh town's welfare turns toward mild are kept. Five years on, line 250, and strikebreaking may
+    come back.
+374. **Keep the Peace's other end.** Enact Command Economy during the term: line 251 at the next quarter.
+375. **An AI government.** In an observer run, read the AI ledgers: "leans its investment to <its capital> ... (the
+    firm with the most Favor, for the capital, a year after any other request)", rare: at most one a year a country,
+    only from a firm at 60 Favor or more; and "keeps the peace at its works ... (the largest employer in a state in
+    turmoil)" in a quarter with no Send Troops, Arbitrate or Break the Town line from that government. Note how often
+    each appears. No troops are sent to a firm keeping the peace, in any quarter of its five years (an Industrialist
+    government arbitrates it instead, if anything), and a Trade Unions government asks no firm whose harsh town it
+    means to break. Watch the capitals too: an AI government leans one firm a year at most to its capital, each for ten
+    years, so up to ten firms can lean there at once, and two of one type add their pulls. Count the firms leaning to
+    each large AI's capital at 1900 and 1950, and if several of one type stack there, compare the capital's private
+    construction with its other states'.
+376. **The company town's employment term.** A firm with a company town at its seat where it holds half the seat's
+    building levels or more: the town's ceiling hover says "its share of its seat's building levels: +20" and the
+    ceiling is 20 higher than before (60 at a Neutral posture); with a quarter of the levels, +10. A town its firm's
+    seat has moved away from reads +0. A harsh town under Worker Protections or Right to Associate stays at 40.
+377. **The rule off and on.** With Invest Here and Keep the Peace in force and a list open: switch the rule off: the
+    state's lean goes at once (no pull), the list closes; switched back on, the terms' months left are where they were,
+    the lean back at the state's next monthly pulse.
+378. **A firm gone.** Dissolve a firm with a line on an open list: the line shows nothing and logs nothing; a firm
+    leaning to a state that is dissolved: the state's lean goes at its next pulse.
+379. **Logs.** With the state card's list open and the buttons' hovers up, `error.log` shows no line naming `te_pa_fv_`,
+    `te_pa_ih_` or `te_pa_st_ih`.
 
 ### Top-bar alert clicks (issue #2179, 2026-11-30)
 

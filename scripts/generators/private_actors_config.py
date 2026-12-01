@@ -1159,3 +1159,11 @@ NAME_LOCS = (
 # largest for the law being enacted. A literal in the generated ordered_company's max (GW's emitter list is the
 # mod's precedent for max in a tooltip walk).
 LAW_TIP_NAMED = 3
+
+# Favor's Invest Here (docs/superpowers/specs/2026-11-30-pa-favor-requests-design.md § 1; te_pa_gen_fv_inv_holds): the
+# building groups whose buildings stand on a resource of the state, so that "the state has its building types'
+# resources" reads the resource there (has_potential_resource) for a building type under one of these, and its
+# buildings alone for any other. Vanilla's building groups that declare capped_by_resources = yes (extraction: mines,
+# logging, rubber, whaling, fishing, oil) or land_usage = rural (agriculture, ranching, plantations: arable land);
+# test_private_actors_favor_requests.py holds the list to vanilla's building groups.
+RESOURCE_GROUPS = ("bg_agriculture", "bg_extraction", "bg_plantations", "bg_ranching")

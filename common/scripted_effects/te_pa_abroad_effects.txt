@@ -1543,7 +1543,8 @@ te_pa_cn_rival_win = {
 # and a state with none leaves the index. The concession_draw self-check reads first, before this month's writes move
 # the sums, and arms before the writes, while the sums still hold last month's. The pull on the investment AI
 # (te_pa_pull_<group>) is cleared before the writes and added slot by slot with the multipliers, so two slots on one
-# group add up, and goes with the multipliers when no slot is left.
+# group add up, and goes with the multipliers when no slot is left. Favor's Invest Here adds its own source after the
+# slots (te_pa_fv_inv_state_monthly), so this stays the pull's one refresh site.
 te_pa_cn_state_monthly = {
 	te_pa_cn_draw_debug_read = yes
 	if = {
@@ -1588,6 +1589,8 @@ te_pa_cn_state_monthly = {
 			}
 		}
 	}
+	# Favor's Invest Here (te_pa_favor_effects.txt): the pull's second source, after the slots', from the same pulse.
+	te_pa_fv_inv_state_monthly = yes
 	if = {
 		limit = { has_variable = te_pa_st_post_str }
 		if = {
@@ -1640,7 +1643,7 @@ te_pa_cn_mult_write = {
 		set_variable = { name = te_pa_st_cn_mult$N$ value = te_pa_cn_mult_value }
 		if = {
 			limit = { te_pa_cn_pull_value > 0 }
-			te_pa_gen_cn_pull_add = { N = $N$ }
+			te_pa_gen_cn_pull_add = { T = te_pa_c$N$_type V = te_pa_cn_pull_value }
 		}
 		te_pa_cn_unload = yes
 	}

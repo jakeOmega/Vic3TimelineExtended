@@ -137,11 +137,28 @@ te_pa_town_to_mild = 5
 te_pa_town_stale_months = 6
 te_pa_town_full = 100
 
-# Company scope. Its ceiling (second pass § 6.3): 40, +20 Favored / -20 Restrained, less pressure from rivals; a harsh
-# town under the laws that cap it (Worker Protections, Right to Associate) no more than te_pa_town_cap_law, today's
-# cap; 0 to 100. (§ 6.3's "+20 where the firm employs most of the seat" waits for a reading of the seat's employment.)
+# The employment term (second pass § 6.3's "+20 where the firm employs most of the seat"; pa4 design § 3): +20 x the
+# firm's share of its seat's building levels over one half, held to 1, so half the seat's levels or more reads the
+# full +20. The share is Standing's reading (te_pa_sn_employ_value's: its building types' levels at its seat over the
+# seat's levels), written by the town's quarter (te_pa_town_emp) while its town stands at its seat.
+te_pa_town_employ_max = 20
+te_pa_town_employ_full = 0.5
+te_pa_town_employ_value = {
+	value = te_pa_gen_seat_own_levels
+	divide = { value = te_pa_sn_seat_levels min = 1 }
+	divide = te_pa_town_employ_full
+	min = 0
+	max = 1
+	multiply = te_pa_town_employ_max
+}
+te_pa_v_town_emp = { value = 0 if = { limit = { has_variable = te_pa_town_emp } value = var:te_pa_town_emp } }
+
+# Company scope. Its ceiling (second pass § 6.3): 40, +20 Favored / -20 Restrained, less pressure from rivals, + the
+# employment term (te_pa_v_town_emp, up to +20); a harsh town under the laws that cap it (Worker Protections, Right to
+# Associate) no more than te_pa_town_cap_law, today's cap; 0 to 100.
 te_pa_town_ceiling_value = {
 	value = te_pa_ceiling_common
+	add = te_pa_v_town_emp
 	if = {
 		limit = {
 			var:te_pa_town_harsh ?= 1

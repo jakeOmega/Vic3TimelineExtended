@@ -639,3 +639,59 @@ te_pa_fv_gov_sgui = {
 		te_pa_fv_req_gov = yes
 	}
 }
+
+# pa4 (docs/superpowers/specs/2026-11-30-pa-favor-requests-design.md): Keep the Peace, on the Favors card beside the
+# four above; and Invest Here, on the state's own card (gui/te_state_panel_widgets.gui), where the list of the firms
+# that could invest there is made at the player's click (te_pa_fv_inv_list_open), each line its own button with the
+# line as its saved scope. None is the AI's: an AI government asks through the same effects (te_pa_fv_ai_peace,
+# te_pa_fv_ai_inv).
+te_pa_fv_peace_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_fv_can_peace_row = yes }
+	effect = {
+		scope:te_pa_row = { var:te_pa_r_firm ?= { save_scope_as = te_pa_act_firm } }
+		te_pa_fv_req_peace = yes
+	}
+}
+
+# The state card's "List the Firms" (scope:te_pa_fv_inv_st the state): the player's own states, the request on.
+te_pa_fv_inv_list_sgui = {
+	scope = country
+	saved_scopes = { te_pa_fv_inv_st }
+	is_shown = { te_pa_fv_inv_list_shown = yes }
+	ai_is_valid = { always = no }
+	effect = {
+		custom_tooltip = te_pa_fv_inv_list_does_tt
+		te_pa_fv_inv_list_open = yes
+	}
+}
+
+# Its "Close" (the same state): the list goes.
+te_pa_fv_inv_unlist_sgui = {
+	scope = country
+	saved_scopes = { te_pa_fv_inv_st }
+	is_shown = { te_pa_fv_inv_list_shown = yes }
+	ai_is_valid = { always = no }
+	effect = {
+		te_pa_fv_inv_list_close = yes
+	}
+}
+
+# A line's Invest Here (scope:te_pa_ih_line the line: its firm and its state).
+te_pa_fv_inv_sgui = {
+	scope = country
+	saved_scopes = { te_pa_ih_line }
+	is_shown = { te_pa_on = yes te_pa_fv_inv_on > 0 }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_fv_can_inv_line = yes }
+	effect = {
+		scope:te_pa_ih_line = {
+			var:te_pa_ih_firm ?= { save_scope_as = te_pa_act_firm }
+			var:te_pa_ih_state ?= { save_scope_as = te_pa_fv_inv_st }
+		}
+		te_pa_fv_req_inv = yes
+	}
+}

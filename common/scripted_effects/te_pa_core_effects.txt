@@ -1137,6 +1137,7 @@ te_pa_row_sync = {
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_found_upk TO = te_pa_r_found_upk }
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_found_st TO = te_pa_r_found_st }
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_town_ceil TO = te_pa_r_town_ceil }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_town_emp TO = te_pa_r_town_emp }
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_town_price TO = te_pa_r_town_price }
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_town_upk TO = te_pa_r_town_upk }
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_town_st TO = te_pa_r_town_st }
@@ -1257,6 +1258,10 @@ te_pa_row_sync = {
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_fv_down_law TO = te_pa_r_fv_down_law }
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_fv_back_law TO = te_pa_r_fv_back_law }
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_fv_gov_again TO = te_pa_r_fv_gov_again }
+		# pa4: Invest Here's state and end month, Keep the Peace's end month.
+		te_pa_copy_scope = { FIRM = te_pa_sync_firm FROM = te_pa_fv_inv_state TO = te_pa_r_fv_inv_state }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_fv_inv_until TO = te_pa_r_fv_inv_until }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_fv_peace_until TO = te_pa_r_fv_peace_until }
 	}
 }
 
@@ -1722,6 +1727,8 @@ te_pa_teardown = {
 	# The third pass's Favor: the scandal of secret money asked for (te_pa_favor_effects.txt); Favor and its terms are
 	# kept.
 	te_pa_fv_teardown = yes
+	# pa4's Favor requests: Invest Here's pull off its states, and the state card's open list; their terms are kept.
+	te_pa_fv_req2_teardown = yes
 	# The second pass's W3: every state's card lines and their index, once for the world (te_pa_card_effects.txt).
 	te_pa_cards_teardown = yes
 	# The QoL pass's cross-links: the foreign firm this country was viewing (its row goes with its own country's).
@@ -1772,6 +1779,8 @@ te_pa_resume = {
 	te_pa_rights_resume = yes
 	# The third pass's Favor: the requests' terms and waits, and the spans against farming (te_pa_favor_effects.txt).
 	te_pa_favor_resume = yes
+	# pa4's Favor requests: Invest Here's and Keep the Peace's terms.
+	te_pa_fv_req2_resume = yes
 	# The third pass's laws track: the country's wait between law petitions, and each campaign's start
 	# (te_pa_campaign_effects.txt).
 	te_pa_camp_resume = yes
