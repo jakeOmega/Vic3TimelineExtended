@@ -3735,6 +3735,34 @@
   "218": [
    "state",
    "no longer eases its cartel: its firms keep no money of their own"
+  ],
+  "245": [
+   "state",
+   "leans its investment to a state at its government's request"
+  ],
+  "246": [
+   "state",
+   "no longer leans its investment to a state: the term is out"
+  ],
+  "247": [
+   "state",
+   "no longer leans its investment to a state: the state left its country"
+  ],
+  "248": [
+   "state",
+   "no longer leans its investment to a state: its firms keep no money of their own"
+  ],
+  "249": [
+   "state",
+   "keeps the peace at its works at its government's request"
+  ],
+  "250": [
+   "state",
+   "may break strikes again: its term of keeping the peace is out"
+  ],
+  "251": [
+   "state",
+   "no longer keeps the peace: its firms keep no money of their own"
   ]
  }
 }
