@@ -1020,22 +1020,22 @@ wanted, done without its asking:
 
 | What you did | Favor |
 |---|---|
-| A law it is for came into force | 5, or 10 if it is strongly for it |
+| A law it is for came into force | 15, or 30 if it is strongly for it |
 | An import tariff moved its way (up on what it sells, down on what it buys) and held to its next turn | 5 |
-| A legal basis abroad where it had a site in mind | 8 |
-| A monopoly charter granted unasked | 10 |
+| A legal basis abroad where it had a site in mind | 12 |
+| A monopoly charter granted unasked | 15 |
 | A suit against the cartel that sells it an input | 5 |
 
 A law earns once per law group in ten years, a tariff once per good and a
 charter or a suit once in ten years, so toggling a law or a tariff earns
 nothing more. Meeting a firm's own petition pays **twice** what the same thing
-earns unasked, once the pledge is kept: 10 or 20 for a law when it comes into
-force, 10 for a tariff held its five years, 30 for a rescue or a relief line
+earns unasked, once the pledge is kept: 30 or 60 for a law when it comes into
+force, 10 for a tariff held its five years, 40 for a rescue or a relief line
 that runs its course and for Back abroad kept ten years with the concession
-still its own (or acted on when it is lost), 16 for investment
-rights when the basis stands; a charter (20) and a suit (10) asked for pay at
+still its own (or acted on when it is lost), 24 for investment
+rights when the basis stands; a charter (30) and a suit (10) asked for pay at
 once. Each answer's tooltip says what is at stake. A refusal costs 10, a
-broken pledge 20 and each action against the firm (Bring Suit, Levy on Rents,
+broken pledge 30 and each action against the firm (Bring Suit, Levy on Rents,
 Close the Press, Send Troops, Break the Town) 5, never below 0. Stand aside
 changes nothing.
 
@@ -1070,7 +1070,7 @@ stand-down and speed still work. An AI government asks at most once a quarter:
 it backs a law with the largest firm against it, eases a cartel whose good sells
 a fifth over its base price, or backs its groups in a campaign, and asks for no
 secret money while its legitimacy is below 50. Rarely, a year after its last
-request, it asks the firm with the most Favor (60 or more) to invest in its
+request, it asks the firm with the most Favor (45 or more) to invest in its
 capital; and before it sends troops to a state in turmoil it asks the largest
 employer there to keep the peace.
 
@@ -1106,7 +1106,7 @@ law, or to its executive's interest group when no side does:
 | When | The money buys |
 |---|---|
 | During an election campaign | Momentum for the party whose interest groups stand best on the firm's law. You get one notification a campaign when the firms together have bought one party more than a medium election event would |
-| At other times, from a firm campaigning for a law (see [Petitions for a law or a tariff](#petitions-for-a-law-or-a-tariff)) | Support for the political movement with most support that stands for the law, or against the one that stands against it: up to 25% more or less pull on pops in every state (no firm funds an insurrectionary movement, and none funds or works against a cultural or religious movement), fading over about three years once the money stops, with money for and against a movement canceling out. It shows as Money from Firms in your country's modifiers. With no such movement, patronage |
+| At other times, from a firm campaigning for a law (see [Petitions for a law or a tariff](#petitions-for-a-law-or-a-tariff)) | Support for the political movement with most support that stands for the law, or against the one that stands against it: up to 15% more pull on pops in every state for it, or 5% less against it (no firm funds an insurrectionary movement, and none funds or works against a cultural or religious movement), fading over about three years once the money stops, with money for and against a movement canceling out. It shows as Money from Firms in your country's modifiers. With no such movement, patronage |
 | At any other time, or without elections | Patronage: political strength for the interest group that stands best on its law, up to +20%, fading over about three years once the money stops. It shows as Patronage from Firms in your country's modifiers |
 
 If the party it backed is in government after the election, or the group it
