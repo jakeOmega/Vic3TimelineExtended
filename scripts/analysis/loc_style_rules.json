@@ -5,7 +5,7 @@
  },
  "rules": {
   "AiTells.AbstractTriad": {
-   "state": "report",
+   "state": "gate",
    "kinds": [
     "concept_desc",
     "entity_desc",
@@ -23,7 +23,7 @@
    "upstream_blob": "221cbacfa695d46d086996e3c5310f33057e34f6",
    "vanilla_per_1000": 0.1,
    "mod_per_1000": 0.2,
-   "why": "A known tell; report-only until the gate PR weighs it against vanilla.",
+   "why": "Gate. Three abstract nouns in a row ('stability, continuity, and adherence'). Vanilla: two texts, one a concrete list of processes, a REVIEWED comment's case.",
    "decided": "2026-12-01"
   },
   "AiTells.Adverb": {
@@ -49,7 +49,7 @@
    "decided": "2026-12-01"
   },
   "AiTells.Cliche": {
-   "state": "report",
+   "state": "gate",
    "kinds": [
     "concept_desc",
     "entity_desc",
@@ -67,7 +67,7 @@
    "upstream_blob": "5717d4bd0bff7e0ba5ca3faf05143419d5c544ed",
    "vanilla_per_1000": 0.0,
    "mod_per_1000": 0.3,
-   "why": "A known tell; report-only until the gate PR weighs it against vanilla.",
+   "why": "Gate. Stock phrases ('game-changer', 'cutting-edge'). Vanilla: one text. 'At the end of the day' meant literally takes a REVIEWED comment.",
    "decided": "2026-12-01"
   },
   "AiTells.CodeToken": {
@@ -93,7 +93,7 @@
    "decided": "2026-12-01"
   },
   "AiTells.CopulaInflation": {
-   "state": "report",
+   "state": "gate",
    "kinds": [
     "concept_desc",
     "entity_desc",
@@ -111,7 +111,7 @@
    "upstream_blob": "907047f7db6bba00cd1fb6716dfe0f365a58f72a",
    "vanilla_per_1000": 0.8,
    "mod_per_1000": 0.1,
-   "why": "A known tell; report-only until the gate PR weighs it against vanilla.",
+   "why": "Gate. 'Serves as', 'stands as' for 'is'. Vanilla uses 'serves as a mediator' in about twenty descriptions; the mod already avoids it, and the guide asks for the plain verb.",
    "decided": "2026-12-01"
   },
   "AiTells.Dash": {
@@ -143,7 +143,7 @@
    "decided": "2026-12-01"
   },
   "AiTells.EpigramContrast": {
-   "state": "report",
+   "state": "gate",
    "kinds": [
     "concept_desc",
     "entity_desc",
@@ -161,7 +161,7 @@
    "upstream_blob": "43b690453885856bd42f0bb98acf4e19901c76c0",
    "vanilla_per_1000": 0.6,
    "mod_per_1000": 1.5,
-   "why": "A known tell; report-only until the gate PR weighs it against vanilla.",
+   "why": "Gate. 'X is A, not B' epigrams, about twice vanilla's rate in the mod. Vanilla's uses are defiant options ('ours, not theirs!'): a deliberate one takes a REVIEWED comment.",
    "decided": "2026-12-01"
   },
   "AiTells.FilePath": {
@@ -205,7 +205,7 @@
    "upstream_blob": "fa7b72735790ccd929df23219550e649e978fecc",
    "vanilla_per_1000": 0.3,
    "mod_per_1000": 0.6,
-   "why": "A known tell; report-only until the gate PR weighs it against vanilla.",
+   "why": "Report. Most hits are a causative 'make' ('Make the exemption permanent', 'make the operation public'), not a hidden verb.",
    "decided": "2026-12-01"
   },
   "AiTells.LinkText": {
@@ -231,7 +231,7 @@
    "decided": "2026-12-01"
   },
   "AiTells.NegParallel": {
-   "state": "report",
+   "state": "gate",
    "kinds": [
     "concept_desc",
     "entity_desc",
@@ -249,7 +249,7 @@
    "upstream_blob": "8659b5ca73266303b929a0351b87f43059db1259",
    "vanilla_per_1000": 1.6,
    "mod_per_1000": 0.1,
-   "why": "Wider than the native neg-parallel rule ('not only … but', 'it's not X, it's Y').",
+   "why": "Gate. 'Not only X, but Y' escalation, which the native lint already fails as 'not just X but Y'. Vanilla uses it in event descriptions; the mod almost never.",
    "decided": "2026-12-01"
   },
   "AiTells.NeverTag": {
@@ -271,7 +271,7 @@
    "upstream_blob": "9ec6c608913470fa3b6f93de59262ba7681aa375",
    "vanilla_per_1000": 0.1,
    "mod_per_1000": 1.0,
-   "why": "A known tell; report-only until the gate PR weighs it against vanilla.",
+   "why": "Report. In the mod most hits are precise mechanics in tooltips and concepts (', never below X', 'open, never exposed').",
    "decided": "2026-12-01"
   },
   "AiTells.Passive": {
@@ -341,7 +341,7 @@
    "decided": "2026-12-01"
   },
   "AiTells.VirtueHonest": {
-   "state": "report",
+   "state": "gate",
    "kinds": [
     "concept_desc",
     "entity_desc",
@@ -359,7 +359,7 @@
    "upstream_blob": "779f0b5aaad66623eea2895e989bf0074f282fef",
    "vanilla_per_1000": 0.0,
    "mod_per_1000": 0.1,
-   "why": "A known tell; report-only until the gate PR weighs it against vanilla.",
+   "why": "Gate. Claimed honesty ('the honest answer is'). Vanilla: none.",
    "decided": "2026-12-01"
   },
   "AiTells.WeakResume": {
@@ -385,7 +385,7 @@
    "decided": "2026-12-01"
   },
   "signs-of-ai-writing.AspectOveruse": {
-   "state": "report",
+   "state": "gate",
    "kinds": [
     "concept_desc",
     "entity_desc",
@@ -403,11 +403,11 @@
    "upstream_blob": "83e9da3581a50401733b3d694d59550ebd78d653",
    "vanilla_per_1000": 0.1,
    "mod_per_1000": 0.0,
-   "why": "A known tell; report-only until the gate PR weighs it against vanilla.",
+   "why": "Gate. 'Different aspects of', 'important aspects'. Vanilla: two texts; the mod: none.",
    "decided": "2026-12-01"
   },
   "signs-of-ai-writing.ChatGPTArtifacts": {
-   "state": "report",
+   "state": "gate",
    "kinds": [
     "concept_desc",
     "entity_desc",
@@ -425,11 +425,11 @@
    "upstream_blob": "883cb043be200e9baad3dd971ec62284e2520948",
    "vanilla_per_1000": 0.0,
    "mod_per_1000": 0.0,
-   "why": "Generation artifacts leaking into text; quiet on both corpora, a gate candidate.",
+   "why": "Gate. Chatbot citation artifacts. Vanilla and the mod: none; any is a pasting accident.",
    "decided": "2026-12-01"
   },
   "signs-of-ai-writing.ChatbotCommunication": {
-   "state": "report",
+   "state": "gate",
    "kinds": [
     "concept_desc",
     "entity_desc",
@@ -448,7 +448,7 @@
    "upstream_blob": "fe2b1980974f15df8d4798e9d8ef75ffb634e3a8",
    "vanilla_per_1000": 0.0,
    "mod_per_1000": 0.0,
-   "why": "A chatbot's own words leaking into text. Vale's word boundaries miss a token that ends in punctuation ('Of course!' before a space). A gate candidate.",
+   "why": "Gate. A chatbot's own words ('I hope this helps', 'Certainly!'). Vanilla and the mod: none. Its word boundaries miss a token ending in punctuation.",
    "decided": "2026-12-01"
   },
   "signs-of-ai-writing.CitationArtifacts": {
@@ -474,7 +474,7 @@
    "decided": "2026-12-01"
   },
   "signs-of-ai-writing.ColonOveruse": {
-   "state": "report",
+   "state": "gate",
    "kinds": [
     "entity_desc",
     "event_desc",
@@ -490,7 +490,7 @@
    "upstream_blob": "5176043cd6a6d94838f6dd6bfc631723f51ba685",
    "vanilla_per_1000": 0.0,
    "mod_per_1000": 0.0,
-   "why": "Colon-led lists ('…: such as'); not on tooltips and concepts, where 'Label: value' is the guide's form.",
+   "why": "Gate. Vanilla and the mod: none in the kinds it reads (tooltips and concepts are left out, where labels use colons).",
    "decided": "2026-12-01"
   },
   "signs-of-ai-writing.Enumeration": {
@@ -512,11 +512,11 @@
    "upstream_blob": "41359ac5c9cc7a686e97924982791b23b1a33485",
    "vanilla_per_1000": 0.6,
    "mod_per_1000": 0.3,
-   "why": "A known tell; report-only until the gate PR weighs it against vanilla.",
+   "why": "Report. 'One of the most' is mostly an accurate superlative here ('one of the most metal-rich bodies known').",
    "decided": "2026-12-01"
   },
   "signs-of-ai-writing.Hedging": {
-   "state": "report",
+   "state": "gate",
    "kinds": [
     "concept_desc",
     "entity_desc",
@@ -534,7 +534,7 @@
    "upstream_blob": "2336322e94c33d5ad3b443f03de7dd3c521f21d7",
    "vanilla_per_1000": 0.0,
    "mod_per_1000": 0.0,
-   "why": "A known tell; report-only until the gate PR weighs it against vanilla.",
+   "why": "Gate. Three or more hedges in one paragraph. Vanilla and the mod: none.",
    "decided": "2026-12-01"
   },
   "signs-of-ai-writing.Intensifiers": {
@@ -556,11 +556,11 @@
    "upstream_blob": "b7dc3daec1b646f96df6dd4c8bb91c171206fe32",
    "vanilla_per_1000": 3.6,
    "mod_per_1000": 0.7,
-   "why": "A known tell; report-only until the gate PR weighs it against vanilla.",
+   "why": "Report. Vanilla uses 'particularly' and 'significantly' in plain narration (86 texts); a gate would fail ordinary prose.",
    "decided": "2026-12-01"
   },
   "signs-of-ai-writing.KnowledgeCutoff": {
-   "state": "report",
+   "state": "gate",
    "kinds": [
     "concept_desc",
     "entity_desc",
@@ -579,11 +579,11 @@
    "upstream_blob": "b4118e5a44108e3abd69a9c74f0e5288cf1f71d1",
    "vanilla_per_1000": 0.0,
    "mod_per_1000": 0.0,
-   "why": "A model's knowledge-cutoff talk; quiet on both corpora, a gate candidate.",
+   "why": "Gate. 'As of my last update' and the like. Vanilla and the mod: none.",
    "decided": "2026-12-01"
   },
   "signs-of-ai-writing.Lists": {
-   "state": "report",
+   "state": "gate",
    "kinds": [
     "concept_desc",
     "entity_desc",
@@ -601,11 +601,11 @@
    "upstream_blob": "400040b0f48eec0c93d45746423f56323b08ae65",
    "vanilla_per_1000": 0.0,
    "mod_per_1000": 0.6,
-   "why": "A known tell; report-only until the gate PR weighs it against vanilla.",
+   "why": "Gate. 'First … second … third' in one paragraph. Vanilla: none. The mod: twelve, nearly all the November rewrite's enumerations ('the first wagon … the second and the third').",
    "decided": "2026-12-01"
   },
   "signs-of-ai-writing.Narrative": {
-   "state": "report",
+   "state": "gate",
    "kinds": [
     "concept_desc",
     "entity_desc",
@@ -623,11 +623,11 @@
    "upstream_blob": "0db38355ef3643d019c442eea6f9753e9be1ecaa",
    "vanilla_per_1000": 0.0,
    "mod_per_1000": 0.0,
-   "why": "A known tell; report-only until the gate PR weighs it against vanilla.",
+   "why": "Gate. Prescriptive narrative language. Vanilla and the mod: none.",
    "decided": "2026-12-01"
   },
   "signs-of-ai-writing.NegativeParallelisms": {
-   "state": "report",
+   "state": "gate",
    "kinds": [
     "concept_desc",
     "entity_desc",
@@ -645,7 +645,7 @@
    "upstream_blob": "4213707df40f2ab7662641698c5377c12f1ab95a",
    "vanilla_per_1000": 0.4,
    "mod_per_1000": 0.2,
-   "why": "Wider than the native neg-parallel rule.",
+   "why": "Gate. 'Not only', 'not merely', 'isn't just'. Vanilla: nine texts. A real quotation takes a REVIEWED comment.",
    "decided": "2026-12-01"
   },
   "signs-of-ai-writing.Passive": {
@@ -671,7 +671,7 @@
    "decided": "2026-12-01"
   },
   "signs-of-ai-writing.Placeholders": {
-   "state": "report",
+   "state": "gate",
    "kinds": [
     "concept_desc",
     "entity_desc",
@@ -689,11 +689,11 @@
    "upstream_blob": "7130192cb3b86ea78f8cb02fcf6e4d156f937702",
    "vanilla_per_1000": 0.0,
    "mod_per_1000": 0.0,
-   "why": "Unfilled placeholders (Lorem ipsum, <PLACEHOLDER>, {{TEMPLATE}}). It cannot see a bracketed one: the lint reads prose, where a [bracket] is a data call. A gate candidate.",
+   "why": "Gate. Unfilled placeholders (Lorem ipsum, <PLACEHOLDER>, {{TEMPLATE}}). Vanilla and the mod: none. It cannot see a bracketed one: the lint reads prose, where a [bracket] is a data call.",
    "decided": "2026-12-01"
   },
   "signs-of-ai-writing.ScareQuotes": {
-   "state": "report",
+   "state": "gate",
    "kinds": [
     "concept_desc",
     "entity_desc",
@@ -711,7 +711,7 @@
    "upstream_blob": "2ba59ca0bca3def12841f5adf345507cd71f3a88",
    "vanilla_per_1000": 0.0,
    "mod_per_1000": 0.0,
-   "why": "A known tell; report-only until the gate PR weighs it against vanilla.",
+   "why": "Gate. 'So-called' with quotes. Vanilla: one option; the mod: none.",
    "decided": "2026-12-01"
   },
   "signs-of-ai-writing.Signposting": {
@@ -737,7 +737,7 @@
    "decided": "2026-12-01"
   },
   "signs-of-ai-writing.StandInEndings": {
-   "state": "report",
+   "state": "gate",
    "kinds": [
     "concept_desc",
     "entity_desc",
@@ -755,7 +755,7 @@
    "upstream_blob": "b25dce42a05575ffd708253945ffa2d1367f3b6c",
    "vanilla_per_1000": 0.0,
    "mod_per_1000": 0.9,
-   "why": "A known tell; report-only until the gate PR weighs it against vanilla.",
+   "why": "Gate. A sentence ending on a stand-in ('each one.', 'of each.'). Vanilla: none. The mod: seventeen, most from the November rewrite.",
    "decided": "2026-12-01"
   },
   "signs-of-ai-writing.Symbolism": {
@@ -800,7 +800,7 @@
    "upstream_blob": "0653b4da856b95fe971c7bb5113e6e0682ef974d",
    "vanilla_per_1000": 5.0,
    "mod_per_1000": 0.3,
-   "why": "A known tell; report-only until the gate PR weighs it against vanilla.",
+   "why": "Report. Vanilla opens a sentence on 'However,' in over a hundred texts.",
    "decided": "2026-12-01"
   },
   "signs-of-ai-writing.UTMParameters": {
@@ -826,7 +826,7 @@
    "decided": "2026-12-01"
   },
   "signs-of-ai-writing.Vocabulary": {
-   "state": "report",
+   "state": "gate",
    "kinds": [
     "concept_desc",
     "entity_desc",
@@ -845,7 +845,7 @@
    "upstream_blob": "6b8152b2e1d528fb6d3482e3edd48afaa7f7dce1",
    "vanilla_per_1000": 2.3,
    "mod_per_1000": 0.5,
-   "why": "A known tell; report-only until the gate PR weighs it against vanilla.",
+   "why": "Gate. AI-typical words (tapestry, showcases, intricate, myriad, cornerstone). Vanilla uses a few in narration; a word that is meant takes a REVIEWED comment.",
    "decided": "2026-12-01"
   }
  }
