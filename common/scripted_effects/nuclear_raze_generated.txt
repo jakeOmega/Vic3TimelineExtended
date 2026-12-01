@@ -1229,11 +1229,15 @@ nd_raze_pms_building_steel_mill = {
 	nd_raze_pm_$MODE$ = { BUILDING = building_steel_mill PM = pm_electric_arc_process }
 	nd_raze_pm_$MODE$ = { BUILDING = building_steel_mill PM = pm_aluminum_substitution }
 	nd_raze_pm_$MODE$ = { BUILDING = building_steel_mill PM = pm_chromium_substitution }
+	nd_raze_pm_$MODE$ = { BUILDING = building_steel_mill PM = pm_basic_oxygen_steelmaking }
+	nd_raze_pm_$MODE$ = { BUILDING = building_steel_mill PM = pm_hydrogen_direct_reduction }
 	nd_raze_pm_$MODE$ = { BUILDING = building_steel_mill PM = pm_microgravity_alloying }
 	nd_raze_pm_$MODE$ = { BUILDING = building_steel_mill PM = pm_fusion_torch_reclamation }
 	nd_raze_pm_$MODE$ = { BUILDING = building_steel_mill PM = pm_automation_disabled }
 	nd_raze_pm_$MODE$ = { BUILDING = building_steel_mill PM = pm_watertube_boiler_building_steel_mill }
 	nd_raze_pm_$MODE$ = { BUILDING = building_steel_mill PM = pm_rotary_valve_engine_building_steel_mill }
+	nd_raze_pm_$MODE$ = { BUILDING = building_steel_mill PM = pm_continuous_casting }
+	nd_raze_pm_$MODE$ = { BUILDING = building_steel_mill PM = pm_computerized_process_control }
 	nd_raze_pm_$MODE$ = { BUILDING = building_steel_mill PM = pm_bespoke_alloys }
 	nd_raze_pm_$MODE$ = { BUILDING = building_steel_mill PM = pm_no_emissions_control }
 	nd_raze_pm_$MODE$ = { BUILDING = building_steel_mill PM = pm_basic_emissions_control }
@@ -1248,6 +1252,9 @@ nd_raze_pms_building_steel_mill = {
 	nd_raze_pm_$MODE$ = { BUILDING = building_steel_mill PM = pm_carbon_capture_1_steelmaking_process_coal30_oil0 }
 	nd_raze_pm_$MODE$ = { BUILDING = building_steel_mill PM = pm_carbon_capture_2_steelmaking_process_coal30_oil0 }
 	nd_raze_pm_$MODE$ = { BUILDING = building_steel_mill PM = pm_carbon_capture_3_steelmaking_process_coal30_oil0 }
+	nd_raze_pm_$MODE$ = { BUILDING = building_steel_mill PM = pm_carbon_capture_1_steelmaking_process_coal70_oil0 }
+	nd_raze_pm_$MODE$ = { BUILDING = building_steel_mill PM = pm_carbon_capture_2_steelmaking_process_coal70_oil0 }
+	nd_raze_pm_$MODE$ = { BUILDING = building_steel_mill PM = pm_carbon_capture_3_steelmaking_process_coal70_oil0 }
 	nd_raze_pm_$MODE$ = { BUILDING = building_steel_mill PM = pm_no_carbon_capture_automation_building_steel_mill }
 	nd_raze_pm_$MODE$ = { BUILDING = building_steel_mill PM = pm_carbon_capture_na_automation_building_steel_mill }
 	nd_raze_pm_$MODE$ = { BUILDING = building_steel_mill PM = pm_carbon_capture_1_automation_building_steel_mill_coal5_oil0 }
