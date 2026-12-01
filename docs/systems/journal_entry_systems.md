@@ -1728,6 +1728,7 @@ Models a World War lifecycle from rising tensions through active total war to po
 - **Trigger:** Combined Arms tech + Great Power + no `ww_fully_resolved` + no `ww_entry_resolved`. The technology is `ww_era_reached`: under `world_war_rule`'s early unlock also Trench Works, with democratic-against-authoritarian opposition until Combined Arms and a second entry after a war begun before it (`ww_last_war_early`, set at the outbreak; `ww_early_war_resolved`); `mod_systems/game_rules.md` § Early and late unlock
 - **3 phases:** Leadup → Active War → Post-War
 - **Leadup tension tiers:** simmering → rising (30+) → high (50+) → crisis (70+)
+- **Tension (`ww_ideological_tension`, `world_war_values.txt`):** the sum of five term values (`ww_tension_sum`), held between 0 and 100: `ww_tension_rival_term` (+20 with any opposed great power among the countries we have declared rivals), `ww_tension_opposed_term` (`ww_tension_opposed_count` × 10), `ww_tension_camp_term` (+15 fascist, +10 communist), `ww_tension_nuclear_term` (−30 with `nuclear_power`), `ww_tension_war_term` (+20 at war). The terms exist so the entry's hover can read each one (2026-12-01): split from one value, same result, read with ROOT = THIS = the country as before
 - **War duration tracking:** Months counter → years elapsed
 - **Strain escalation:** Home front strain at 2+ years, prolonged exhaustion at 4+ years
 - **Peace detection:** a belligerent that has actually fought (`ww_war_began`) and is at peace gets the peace conference event; 36-month post-war timer
@@ -1757,12 +1758,16 @@ Models a World War lifecycle from rising tensions through active total war to po
 | `ww_enforced_war_goal` | Latch: it enforced a war goal on a belligerent of the other side |
 | `ww_peace_terms_received` | Latch: a victor already sent it `.101`/`.102` |
 | `ww_outbreak_pending` (global, 90 days) | A great power is deciding `.5`; no other may open a world war meanwhile |
+| `ww_brink_rival` | Display only: the rival the status's list names, the largest economy among those `.5` could pick (`ordered_rival_country`), refreshed by the monthly pulse; the list shows it only while it still qualifies |
+| `ww_brink_recent` (`long_modifier_time` days) | Display only: set by `.5`'s `immediate` to mirror its cooldown, which script can't read; the list's ten-year line |
+| `ww_brink_chk_*`, globals `ww_brink_selfcheck_done`, `ww_brink_chk_armed` | The self-check `ww_brink_play` (below) |
 
 ### Buttons (12+)
 - **Leadup phase:** rearm, appease, lend-lease (toggle pairs)
 - **War phase:** total war economy, war propaganda, wartime rationing (toggle pairs)
 - **Late entry:** `ww_join_war_button`, shown to a human great power outside a world war that is being fought (`ww_world_war_is_being_fought`, which ignores a belligerent past its peace); it enters on the defenders' side through `ww_enter_war_on_defender_side`, the effect `.20` option a runs too, against the pair `ww_save_entry_sides` picks (an aggressor great power and a defender great power at war with it). The AI enters only through `.20`: the button carries `is_ai = no`, because its `ai_chance` was never tuned for outsiders. Until 2026-09-26 it was visible only with `ww_active_phase`, which only belligerents hold, and fired `.20`, which turns belligerents away. Lend-lease's "during a world war" branch reads the same trigger (it read our own `ww_active_phase`).
-- **Status:** below the phase line, our ideological camp (`je_world_war_ideology_*`, from the `country_is_*` buckets).
+- **Status:** below the phase line, the tension (`je_world_war_tension_line`, until the peace), whose figure's hover (`je_world_war_tension_tt`) lists each term from the term values, the sum and the clamp, typing no term's figure. Then our ideological camp (`je_world_war_ideology_*`, from the `country_is_*` buckets) and whom it opposes, with `_early` variants for a democracy or an authoritarian power under the early unlock without Combined Arms; the camp's name opens `je_world_war_camps_tt`, each camp's laws. Then, while `ww_brink_list_shown` (no `ww_active_phase`, no `ww_peace_concluded`, not a belligerent), what The Brink of War (`.5`) still needs, a tick or a cross each (`je_world_war_brink_*`): tension (`ww_brink_tension_reached`), an opposed great-power rival that holds the entry (`ww_brink_rival_qualifies`; named from `ww_brink_rival` while it still qualifies, and a third line when an opposed rival exists but none qualifies), three great powers (`ww_brink_three_great_powers`), no world war under way, in its aftermath or being decided (`ww_brink_world_clear`), the event's ten-year cooldown while `ww_brink_recent` stands, and that it then comes by chance, about 2% a month (weight 5 in the pool: 1.7% with every entry eligible, 2.4% with none but nothing). `world_war_conditions_met` and `.5`'s trigger and target are made of the same named triggers, and `test_world_war_legibility.py` fails on a condition the list lacks. The Workshop report that prompted it (2026-12-01): a communist great power fought Britain and France and saw nothing happen. Play-test: `docs/testing/world-war-legibility-playtest.md`.
+- **Activation list:** an inactive entry's page shows `possible`, never the status, so the leadup's opposition clause is one line, `ww_opposed_great_power_exists_tt`: a plain line for a democratic, communist or fascist country, and for an authoritarian or non-aligned one a line that names its camp, says no camp opposes it (or, under the early unlock without Combined Arms, only democratic), and that a one-party state is communist only with Council Republic. The OR it replaced is a `trigger_if` whose limit is "not in a world war or its post-war phase", the same truth table.
 
 ### Modifiers
 - **Leadup:** `ww_rising_tensions_modifier` (≥30 tension, non-belligerent), `ww_rearmament_modifier`, `ww_appeasement_modifier`, `ww_lend_lease_modifier`
@@ -1773,7 +1778,7 @@ Models a World War lifecycle from rising tensions through active total war to po
 
 ### Events
 - **Leadup:** `world_war_events.4` (we decide whether to issue ideological demands to a rival) → `.1` on that rival (it answers them); `.2` (border incident, only with a rival we border); `.3` (a rival great power's real diplomatic play against a smaller country in our power bloc or under our treaty protection; the first option creates a guarantee-of-independence treaty when one is possible)
-- **Outbreak:** `world_war_events.5` (launch the play against the rival, or stand down; the side variables are set only on launch)
+- **Outbreak:** `world_war_events.5` (launch the play against the rival, or stand down; the side variables are set only on launch). **Self-check `ww_brink_play`** (2026-12-01): nobody has seen a launch open its `dp_contain_threat` play, whose `possible` asks for a pariah target and which `create_diplomatic_play` doesn't open while either side is committed to another play. Once a game the launch option stores the target, whether it was a pariah and whether each side was in a play (`ww_in_any_play`), before the call; `ww_brink_on_play_started` (`on_diplomatic_play_started`, `te_event_agency_ww_on_actions.txt`) marks the play as it opens; `.900`, three days on, logs `TE_SELF_CHECK OK|BROKEN|NO_VERDICT ww_brink_play`. Fallbacks in the play-test's Self-checks table
 - **Active war:** `.10` (rally), `.11` (bombing), `.12` (resistance), `.20` (join opportunity)
 - **Prolonged:** `.30` (weariness), `.31` (stalemate on the front — 1.14 war reads `war_duration_months`, `num_significant_battles`, `has_stalled_wargoal_held_by`; one-off `add_war_war_support` ±)
 - **Post-war:** `.100` (peace conference: victor options for `ww_won_world_war`, whose harsh/just peace sends `.101`/`.102` only to belligerents of the other side with `ww_lost_world_war`, once each; loser and no-victor variants otherwise), `.103` (war crimes), `.104` (new order: not for powers that lost outright, only when someone won; neutral text for non-victors), `.105` (new rivalry with a great power that fought on our side)
@@ -1781,7 +1786,8 @@ Models a World War lifecycle from rising tensions through active total war to po
 ### Related Triggers/Values
 - `country_is_ww_belligerent`, `country_has_opposed_ideology`, `ww_world_war_is_being_fought`, `ww_entry_aggressor_candidate`, `ww_world_war_open_to_entrants`
 - `country_is_democratic`, `country_is_communist`, `country_is_fascist`, `country_is_authoritarian`
-- `ww_ideological_tension`
+- `ww_ideological_tension` and its terms (`ww_tension_*`)
+- The Brink of War's conditions: `ww_brink_tension_reached`, `ww_brink_rival_qualifies`, `ww_brink_world_clear`, `ww_brink_three_great_powers`; `ww_brink_list_shown`, `ww_opposed_great_power_exists` and its `_tt`, `ww_in_any_play`
 
 ### Completion
 Completes when `ww_fully_resolved` is set (36 months post-war). Fails if dropped below great power rank.

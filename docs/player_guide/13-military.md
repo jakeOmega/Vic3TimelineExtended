@@ -293,11 +293,12 @@ closes the entry of a great power without Combined Arms until it researches it.
 ### Ideological camps
 
 The entry sorts countries into camps by their laws, and its status shows your
-own camp on a second line (Non-Aligned when you are in none). Democratic opposes
-communist and fascist, and communist opposes fascist. Authoritarian countries,
-and those in no camp, oppose nobody, so their entry stays inactive, except under
-*Early Unlock*, where democratic and authoritarian oppose each other while
-neither has Combined Arms.
+own camp and the camps it opposes (Non-Aligned when you are in none); hover the
+camp for the laws of each. Democratic opposes communist and fascist, and
+communist opposes fascist. Authoritarian countries, and those in no camp, oppose
+nobody, so their entry stays inactive, and its list of activation conditions
+says which camp you count as. The exception is *Early Unlock*, where democratic
+and authoritarian oppose each other while neither has Combined Arms.
 
 | Camp | Laws |
 |---|---|
@@ -305,6 +306,9 @@ neither has Combined Arms.
 | Communist | Council Republic, with Command Economy or Cooperative Ownership |
 | Fascist | Corporate State with Single-Party State; or Autocracy or Single-Party State with Ancestral Citizenship; or Single-Party State with Cultural Citizenship; or Autocracy with Cultural Citizenship (the last two with the conditions below). Never under a Council Republic |
 | Authoritarian | Autocracy, Single-Party State or Oligarchy, when not communist or fascist |
+
+A one-party state with Command Economy is authoritarian, not communist, until it
+also enacts Council Republic.
 
 Cultural Citizenship is a common starting law, so it needs a condition. In a Single-Party State
 it makes a country fascist unless a left-wing group runs the government, and under Autocracy
@@ -320,7 +324,8 @@ democratic.
 Each great power has its own tension, from 0 to 100: +20 when one of your rivals
 is an opposed great power, +10 for each opposed great power, +15 if you are
 fascist, +10 if communist, +20 while you are at war, and −30 if you have nuclear
-weapons. The entry doesn't show the number; its status text names the band.
+weapons. The entry shows the number below its status text, and hovering it
+shows what each of these adds now.
 
 | Tension | Status text | What opens |
 |---|---|---|
@@ -328,7 +333,7 @@ weapons. The entry doesn't show the number; its status text names the band.
 | 30 | Tensions are rising | Begin Rearmament, the event The Strong Note, and Rising Global Tensions (+25 maneuvers in your plays, faster escalation as aggressor, +5% military goods cost, +10% prestige from army power projection) |
 | 40 | Tensions are rising | Provide Lend-Lease, the event Shots at the Frontier |
 | 50 | High tension | The event A Friend Under Pressure |
-| 70 | Crisis: war is imminent | The Brink of War event |
+| 70 | Crisis: war is imminent | The Brink of War event can come |
 
 ### Preparing for the world war
 
@@ -353,12 +358,18 @@ list](19-appendix-events.md#world-war-event-list).
 
 ### The brink of war
 
-The Brink of War fires at tension 70 when one of your rivals is an opposed great
-power that holds the entry, at least three great powers exist, and no world war
-is running. Launching makes you the aggressor and your rival the defender, and
-opens a Cut Down to Size diplomatic play against it at escalation 90. Standing
-down angers the Armed Forces and keeps the event away for ten years. The AI
-usually launches.
+The Brink of War can come once all of these hold: your tension is 70 or more, a
+great power of an opposed camp that you have declared your rival holds the entry
+too, at least three great powers exist, no world war is under way, in its
+aftermath or being decided by another great power, and ten years have passed
+since the event last came to you. Even then it is a chance each month, about 2%,
+so it can take years. Until you are in a world war, the entry lists each
+condition with a tick or a cross and names the rival that qualifies.
+
+Launching makes you the aggressor and your rival the defender, and opens a Cut
+Down to Size diplomatic play against it at escalation 90. Standing down angers
+the Armed Forces and keeps the event away for ten years. The AI usually
+launches.
 
 At launch only those two powers are belligerents; allies who join the play fight
 beside them but take no side in the entry. If the play ends without a war, the
