@@ -1,4 +1,4 @@
-"""Where a click on one of the mod's top-bar alerts leads (gui/00_te_alert_clicks.gui, issue #2179).
+"""Where a click on one of the mod's top-bar alerts leads (gui/00_te_alert_clicks.gui, issues #2179 and #2186).
 
 An alert type's `open_panel` reaches only the engine's panels, so the Private Actors alerts used to open the
 companies panel. Vanilla draws each round alert inline in its `topfrontend` type (game/gui/topfrontend.gui): a button
@@ -11,8 +11,10 @@ test_fixtures/vanilla_gui/topfrontend.gui, held to the install where there is on
 hook rests on (the picture inside the button that opens the panel), each button to the alerts it names (alert types
 with a round icon, their name keys defined and plain text, so both sides of the comparison print the same string),
 and each destination to the opener it copies: the roster's arrow for the Private Actors window, the state view's tab
-links for the Timeline Extended window. Seen in game on 2026-11-30 (QA harness run 20261130T223032Z): the comparison
-holds and the buttons take the click (docs/testing/private-actors-playtest.md, items 330 and 331; 332 to 334 open).
+links for the Timeline Extended window, and the Space Race frame's own buttons for its views. Every mod alert either has
+a click here or opens a tab of the mod's own through `open_panel`. Seen in game on 2026-11-30 (QA harness run
+20261130T223032Z): the comparison holds and the buttons take the click (docs/testing/private-actors-playtest.md, items
+330 and 331; 332 to 334 open, and 335 to 341 for #2186's).
 """
 import difflib
 import json
@@ -30,9 +32,11 @@ OURS = ROOT / "gui" / "00_te_alert_clicks.gui"
 VANILLA = ROOT / "test_fixtures" / "vanilla_gui" / "topfrontend.gui"
 PA_WIDGETS = ROOT / "gui" / "te_pa_widgets.gui"
 WINDOW = ROOT / "gui" / "te_systems_window.gui"
+SR_WIDGETS = ROOT / "gui" / "journal_entry_widgets" / "space_race_widget.gui"
 ALERT_TYPES = ROOT / "common" / "alert_types"
 PA_ALERTS = ALERT_TYPES / "te_pa_alerts.txt"
 NOTIFICATIONS = ROOT / "localization" / "english" / "te_notifications_l_english.yml"
+I18N = ROOT / "i18n"
 
 MOD_OPEN = "### MOD: Alert clicks"
 MOD_CLOSE = "### END MOD ###"
@@ -40,12 +44,39 @@ OBSERVER_FIRST = "[And( Not( GetMetaPlayer.IsObserver ), "
 NAME_TEST = re.compile(r"EqualTo_string\( Alert\.GetName, Localize\( 'alert_(\w+)_name' \) \)")
 
 # Each button and the alerts it serves (issue #2179): the petitions open the firm's page in the Private Actors
-# window; a move abroad, whose firm may be another country's, the Private Actors tab.
+# window; a move abroad, whose firm may be another country's, the Private Actors tab. Issue #2186: the Space Race's,
+# the Colonial Empire's and the seabed's, each a tab of the Timeline Extended window, the Space Race's on a view.
 CLICKS = {
     "te_alert_click_pa_firm": {"te_pa_move_pending", "te_pa_move_due"},
     "te_alert_click_pa_tab": {"te_pa_move_abroad"},
+    "te_alert_click_sr_modules": {"sr_module_queue_empty", "sr_module_stock_full"},
+    "te_alert_click_sr_autonomy": {"sr_colony_demand_ahead", "sr_colony_break_ahead"},
+    "te_alert_click_sr_fleets": {"sr_earth_fleet_inbound"},
+    "te_alert_click_sr_tab": {"sr_rival_may_lead"},
+    "te_alert_click_ce_tab": {"colonial_empire_falling"},
+    "te_alert_click_seabed_tab": {"te_seabed_claims_unused"},
 }
 FIRM = "GetPlayer.MakeScope.Var('te_pa_move_firm').GetCompany"
+
+# The Timeline Extended window's tab each tab click opens, and the keys it sets first: the Space Race frame's views,
+# each as that frame's own button sets it (space_race_widget.gui), and the section it opens if folded.
+TAB_CLICKS = {
+    "te_alert_click_pa_tab": ("private_actors", []),
+    "te_alert_click_sr_modules": ("space_race", ["Set('sr_tab','colonies')", "Set('sr_colony_view','modules')",
+                                                 "Clear('sr_panel_colonies_closed')"]),
+    "te_alert_click_sr_autonomy": ("space_race", ["Set('sr_tab','colonies')", "Set('sr_colony_view','autonomy')",
+                                                  "Clear('sr_panel_colonies_closed')"]),
+    "te_alert_click_sr_fleets": ("space_race", ["Set('sr_tab','fleets')", "Clear('sr_panel_space_fleets_closed')"]),
+    "te_alert_click_sr_tab": ("space_race", []),
+    "te_alert_click_ce_tab": ("colonial_empire", []),
+    "te_alert_click_seabed_tab": ("seabed", []),
+}
+# The mod's alerts that have no click here: each opens a tab of the mod's own on a vanilla panel through open_panel.
+OWN_TAB_PANELS = {"military|te_nuclear", "military|te_covert", "budget|te_banking"}
+
+
+def squeeze(value: str) -> str:
+    return re.sub(r"\s", "", value)
 
 
 def text(path) -> str:
@@ -246,6 +277,17 @@ class ClickTest(unittest.TestCase):
                          "a Private Actors alert with no click: name it in a button's visible in "
                          "gui/00_te_alert_clicks.gui (and in CLICKS here), and write its _action as where it leads")
 
+    def test_every_mod_alert_has_a_click_or_opens_a_tab_of_the_mods_own(self):
+        """Issue #2186: an alert that opened a vanilla panel where the mod has a window or tab for what it is about
+        opens that instead. What is left opens a mod tab of a vanilla panel through open_panel."""
+        named = {n for click in CLICKS for n in self.names(click)}
+        for name, fields in self.types.items():
+            with self.subTest(alert=name):
+                if name not in named:
+                    self.assertIn(fields.get("open_panel"), OWN_TAB_PANELS,
+                                  "an alert whose click opens a vanilla panel: lead it to the mod's own window in "
+                                  "gui/00_te_alert_clicks.gui (and CLICKS here), or to a mod tab of the panel")
+
     def test_each_named_alert_is_a_round_alert_with_a_fallback_panel(self):
         for click in CLICKS:
             for name in self.names(click):
@@ -264,6 +306,23 @@ class ClickTest(unittest.TestCase):
                     self.assertIsNotNone(value, f"alert_{name}_name is not in {NOTIFICATIONS.name}")
                     self.assertTrue(value.strip())
                     self.assertNotRegex(value, r"[\[\]$#\\@]")
+
+    def test_each_name_is_plain_in_every_translation_that_ships(self):
+        """The same holds in another language: a translation kept for the current English (i18n/<language>/tm/) is
+        plain words too. One made for older English is stale and ships the English, so it is left to the next pass."""
+        names = {f"alert_{n}_name" for click in CLICKS for n in self.names(click)}
+        memories = sorted(I18N.glob("*/tm/te_notifications.json"))
+        self.assertTrue(memories, "no translation memory for te_notifications")
+        for path in memories:
+            records = json.loads(path.read_text(encoding="utf-8"))
+            for key in sorted(names & set(records)):
+                record = records[key]
+                if record.get("en") != self.loc[key]:
+                    continue
+                for code, value in record.items():
+                    if code != "en":
+                        with self.subTest(language=path.parent.parent.name, key=key):
+                            self.assertNotRegex(value, r"[\[\]$#\\@]")
 
     def test_no_other_alert_has_one_of_these_names(self):
         """A name shared with another alert, the mod's or vanilla's, would take that alert's click too."""
@@ -306,6 +365,41 @@ class ClickTest(unittest.TestCase):
         self.assertIn("private_actors", {tab.key for tab in window_gen.TABS})
         self.assertIn("GetVariableSystem.HasValue('com_open_window', 'te_systems_window')", _read(WINDOW))
 
+    def test_each_tab_click_sets_its_views_then_the_tab_then_the_window(self):
+        """As the state view's links open a tab (the tab, then the window), after the keys of the part it lands on."""
+        self.assertEqual(set(TAB_CLICKS) | {"te_alert_click_pa_firm"}, set(CLICKS))
+        tabs = {tab.key for tab in window_gen.TABS}
+        for click, (tab, views) in TAB_CLICKS.items():
+            with self.subTest(click=click):
+                self.assertIn(tab, tabs)
+                got = [squeeze(x) for x in own_lines(self.bodies[click], "onclick")]
+                self.assertEqual(got, [f"[GetVariableSystem.{v}]" for v in views]
+                                 + [f"[GetVariableSystem.Set('te_systems_window_tab','{tab}')]",
+                                    "[GetVariableSystem.Set('com_open_window','te_systems_window')]"])
+
+    def test_the_space_race_views_are_set_as_the_frames_own_buttons_set_them(self):
+        """sr_tab and sr_colony_view as the tab buttons and the Colonies view switch set them, and a folded section
+        opened by clearing the key its header toggles: the header of the section the alert's hint names."""
+        src = _read(SR_WIDGETS)
+        flat = squeeze(_strip_comments(src))
+        headers = {"sr_panel_colonies_closed": "je_space_race_widget_colonies_header",
+                   "sr_panel_space_fleets_closed": "je_space_race_widget_space_fleets_header"}
+        for click, (_tab, views) in TAB_CLICKS.items():
+            for view in views:
+                with self.subTest(click=click, view=view):
+                    if view.startswith("Set("):
+                        self.assertIn(f'onclick="[GetVariableSystem.{view}]"', flat)
+                        continue
+                    key = re.fullmatch(r"Clear\('(\w+)'\)", view).group(1)
+                    at = src.index(f"GetVariableSystem.Toggle('{key}')")
+                    header = _block_at(src, src.rindex("te_sr_section_header = {", 0, at))
+                    self.assertIn(f'text = "{headers[key]}"', header)
+                    for name in self.names(click):
+                        hint = self.loc[f"alert_{name}_hint"]
+                        alias = re.fullmatch(r"\$(\w+)\$", hint)
+                        hint = self.loc[alias.group(1)] if alias else hint
+                        self.assertIn(f"${headers[key]}$", hint, name)
+
     def test_the_action_texts_say_where_the_click_leads(self):
         """The tooltip prints `_action` after "Click to open the" (vanilla's ALERT_TOOLTIP_FORMAT)."""
         self.assertEqual(self.loc["alert_te_pa_move_pending_action"], "$te_pa_system_name$ window on the firm's page")
@@ -316,6 +410,22 @@ class ClickTest(unittest.TestCase):
             with self.subTest(alert=name):
                 self.assertIn("firm's page", self.loc[f"alert_{name}_hint"])
                 self.assertNotIn("Companies", self.loc[f"alert_{name}_hint"])
+        window = "tab of the $te_systems_window_title$ window"
+        colonies = "view of $je_space_race_widget_colonies_header$ on the $te_window_tab_space_race$ " + window
+        expected = {
+            "sr_module_queue_empty": "$je_space_race_widget_cv_modules$ " + colonies,
+            "sr_module_stock_full": "$alert_sr_module_queue_empty_action$",
+            "sr_colony_demand_ahead": "$je_space_race_widget_cv_autonomy$ " + colonies,
+            "sr_colony_break_ahead": "$alert_sr_colony_demand_ahead_action$",
+            "sr_earth_fleet_inbound": "$je_space_race_widget_tab_fleets$ on the $te_window_tab_space_race$ " + window,
+            "sr_rival_may_lead": "$te_window_tab_space_race$ " + window,
+            "colonial_empire_falling": "$te_window_tab_colonial_empire$ " + window,
+            "te_seabed_claims_unused": "$te_window_tab_seabed$ " + window,
+        }
+        for name, action in expected.items():
+            with self.subTest(alert=name):
+                self.assertEqual(self.loc[f"alert_{name}_action"], action)
+                self.assertNotRegex(self.loc[f"alert_{name}_hint"], r"\b(Journal|Construction) Panel\b")
 
 
 if __name__ == "__main__":

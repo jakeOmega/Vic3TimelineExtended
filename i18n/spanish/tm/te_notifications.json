@@ -12,8 +12,8 @@
   "es": "La fila de cada colonia en la vista $je_space_race_widget_cv_modules$ de la sección $je_space_race_widget_colonies_header$ de $je_space_race_solar_colonization$ tiene botones que añaden un módulo al final de la cola."
  },
  "alert_sr_module_queue_empty_name": {
-  "en": "No [concept_sr_module]s Queued",
-  "es": "Sin [Concept('concept_sr_module','módulos de colonia')] en cola"
+  "en": "No Colony Modules Queued",
+  "es": "Sin módulos de colonia en cola"
  },
  "alert_sr_module_stock_full_action": {
   "en": "Journal Panel",
@@ -28,8 +28,8 @@
   "es": "La fila de cada colonia en la vista $je_space_race_widget_cv_modules$ de la sección $je_space_race_widget_colonies_header$ de $je_space_race_solar_colonization$ tiene botones que añaden un módulo al final de la cola. Un método de $pmg_space_program_module_storage$ en nuestro $building_space_program$ agranda el almacén, y cambiar su $pmg_space_program_module_fabrication$ a $pm_sr_fabrication_none$ termina el coste del método hasta que volvamos a querer módulos."
  },
  "alert_sr_module_stock_full_name": {
-  "en": "[concept_sr_module] Stock Full",
-  "es": "Almacén de [Concept('concept_sr_module','módulos de colonia')] lleno"
+  "en": "Colony Module Stock Full",
+  "es": "Almacén de módulos de colonia lleno"
  },
  "notification_arms_race_pressure_desc": {
   "en": "[SCOPE.sCountry('arms_race_rival').GetName] is matching our military buildup, increasing pressure on our defense budget.",
