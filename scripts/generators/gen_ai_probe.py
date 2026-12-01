@@ -604,6 +604,11 @@ PA_LEDGER = {
     249: ("state", "keeps the peace at its works at its government's request"),
     250: ("state", "may break strikes again: its term of keeping the peace is out"),
     251: ("state", "no longer keeps the peace: its firms keep no money of their own"),
+    # Issue #2202, a law that forbids monopolies (te_pa_trust_effects.txt; 255-257): the government's choice for its
+    # chartered firms (the state's), and a grandfathered charter's years out (an outcome).
+    255: ("state", "loses its monopoly charter: a law forbids monopolies"),
+    256: ("state", "keeps its monopoly charter ten more years under a law that forbids monopolies"),
+    257: ("outcome", "loses its monopoly charter: its ten years under a law that forbids monopolies are out"),
 }
 # The counters Z2 prints (te_aip_n_pa_<name>), flows since the country's last report: one a tier, the lines of a code
 # PA_LEDGER lacks, and the secret lines (KNOWN 0) among all of them.

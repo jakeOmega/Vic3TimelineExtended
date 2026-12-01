@@ -6645,6 +6645,12 @@
  te_pa.4.e:0 "Answer as our policy toward the firm has it."
  te_pa.4.f:0 "Remarks heard in government offices about [SCOPE.sCompany('te_pa_mv_firm').GetName]'s petition.\n\n\"Their directors have written to every office that would take a letter, and each letter asks for the answer in writing.\"\n\n\"If the government grants this, the rest of us pay for it. We have sent our own figures to say so.\"\n\n\"The company's agents and the other side's have called at the same offices all month, a day apart.\"\n\n\"The file holds the petition, the replies and two sets of figures that do not agree. Whoever answers it will have to read all of them.\""
  te_pa.4.t:0 "Asked to Take Sides"
+ te_pa.5.a:0 "The law applies to all, chartered or not."
+ te_pa.5.b:0 "Existing charters stand. The state honors what it signed."
+ te_pa.5.d:0 "[ROOT.GetCountry.GetCustom('te_pa_gen_forbidding_law_name')] is now in force, and under it no company may hold a monopoly. Our charters give one to [ROOT.GetCountry.MakeScope.ScriptValue('te_pa_ch_count_value')|0] companies, [SCOPE.sCompany('te_pa_ch_f1').GetName] the largest of them: each the sole right to build in its main line of business. Their directors ask that the charters stand for [GetPlayer.MakeScope.ScriptValue('te_pa_ch_years')|0] more years. Shopkeepers and small manufacturers, who opposed the charters from the first, want them ended now. Whether the charters fall with the law or stand is for the government to say."
+ te_pa.5.d_one:0 "[ROOT.GetCountry.GetCustom('te_pa_gen_forbidding_law_name')] is now in force, and under it no company may hold a monopoly. [SCOPE.sCompany('te_pa_ch_f1').GetName] holds one by our charter: the sole right to build in its main line of business. Its directors ask that the charter stand for [GetPlayer.MakeScope.ScriptValue('te_pa_ch_years')|0] more years. Shopkeepers and small manufacturers, who opposed the charter from the first, want it ended now. Whether the charter falls with the law or stands is for the government to say."
+ te_pa.5.f:0 "A clerk in a chartered company's head office laid the charter beside a printed copy of the new law and went through the two line by line. Where the law said that no company might hold a monopoly, he underlined it. Where the charter gave the company the sole right to build in its trade, he underlined that too, and wrote the page of the law beside it in the margin. When he had finished he put both papers in one folder, tied it, and carried it upstairs to the directors."
+ te_pa.5.t:0 "Charters Under the New Law"
 
 #
 # TE_PB_SUMMIT

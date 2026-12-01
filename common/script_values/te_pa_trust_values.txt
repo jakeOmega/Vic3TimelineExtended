@@ -664,3 +664,84 @@ te_pa_ai_suit_standing_size = {
 	value = te_pa_ai_suit_standing
 	if = { limit = { te_pa_ai_suit_standing < 0 } multiply = -1 }
 }
+
+# ---------------------------------------------------------------------------
+# A law that forbids monopolies (issue #2202; te_pa_trust_effects.txt § the same). The owner's sizes, 2026-12-01:
+# a grandfathered charter stands ten years ("The 10 years makes sense to me!"), and grandfathering costs "a small
+# (e.g. -5) legitimacy penalty, for going against the spirit of the law you just passed" (te_pa_ch_grandfathered,
+# te_pa_modifiers.txt, carries the 5; test_pa_charter_law.py holds the two to each other), for five years, the term
+# of the Petty Bourgeoisie's resentment of a charter (te_pa_charter_resented, normal_modifier_time).
+# ---------------------------------------------------------------------------
+
+te_pa_ch_years = 10
+te_pa_ch_legit_pts = 5
+te_pa_ch_legit_years = 5
+
+# The charter_grandfathered self-check's window: monthly readings of the armed firm's monopoly before the verdict
+# (te_pa_ch_monthly), a year and a month, so a strip that comes once a year falls inside it.
+te_pa_ch_sc_months = 13
+
+# Any scope. The month a charter grandfathered now ends (te_pa_ch_until), and the month the legitimacy cost of
+# grandfathering now ends (te_pa_ch_legit_until).
+te_pa_ch_until_value = {
+	value = te_pa_ch_years
+	multiply = 12
+	add = te_history_month_index
+}
+te_pa_ch_legit_until_value = {
+	value = te_pa_ch_legit_years
+	multiply = 12
+	add = te_history_month_index
+}
+
+# Company scope (te_pa_row_sync). A grandfathered charter's years left, rounded up (te_pa_r_ch_left, read by the
+# cartel's status line), 0 for any other.
+te_pa_ch_left_value = {
+	value = 0
+	if = {
+		limit = { has_variable = te_pa_ch_until }
+		value = var:te_pa_ch_until
+		subtract = te_history_month_index
+		divide = 12
+		ceiling = yes
+		min = 0
+	}
+}
+
+# Country scope. How many of its firms hold a charter not yet decided on (te_pa_ch_undecided; te_pa.5's description),
+# and how many beyond the four its options name (scope:te_pa_ch_f1 to _f4).
+te_pa_ch_count_value = {
+	value = 0
+	every_company = {
+		limit = { te_pa_ch_undecided = yes }
+		add = 1
+	}
+}
+te_pa_ch_more_value = {
+	value = te_pa_ch_count_value
+	subtract = 4
+	min = 0
+}
+
+# Country scope (te_pa_ch_keep_all's hover): of the firms whose charters are undecided, how many earn Favor if they
+# stand (te_pa_ch_fv_due) and how many do not (let stand the same way within te_pa_favor_again_years).
+te_pa_ch_fv_paying_value = {
+	value = 0
+	every_company = {
+		limit = {
+			te_pa_ch_undecided = yes
+			te_pa_ch_fv_due = yes
+		}
+		add = 1
+	}
+}
+te_pa_ch_fv_unpaid_value = {
+	value = 0
+	every_company = {
+		limit = {
+			te_pa_ch_undecided = yes
+			te_pa_ch_fv_due = no
+		}
+		add = 1
+	}
+}
