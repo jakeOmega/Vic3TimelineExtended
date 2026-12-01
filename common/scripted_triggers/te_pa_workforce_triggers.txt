@@ -72,6 +72,8 @@ te_pa_can_strikebreak_but_money = {
 		te_pa_sb_barred_law = no
 	}
 	te_pa_wait_over = { VAR = te_pa_sb_barred_until }
+	# Favor's Keep the Peace: none, open or secret, while it keeps the peace at the government's request.
+	te_pa_fv_peace_free = yes
 }
 
 te_pa_can_strikebreak = {

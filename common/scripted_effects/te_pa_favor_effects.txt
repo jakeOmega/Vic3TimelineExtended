@@ -179,6 +179,8 @@ te_pa_fv_firm_quarter = {
 		te_pa_drop = { VAR = te_pa_fv_down_law }
 		te_pa_drop = { VAR = te_pa_fv_back_law }
 	}
+	# Invest Here's and Keep the Peace's ends (pa4).
+	te_pa_fv_req2_quarter = yes
 }
 
 # ---------------------------------------------------------------------------
@@ -1165,6 +1167,8 @@ te_pa_fv_scandal_refresh = {
 # Country scope (te_pa_monthly, the rule on, after the quarter and the resume): the month's Favor upkeep of the country.
 te_pa_fv_monthly = {
 	te_pa_fv_scandal_refresh = yes
+	# pa4: the state card's Invest Here list closes once its state is no longer ours.
+	te_pa_fv_inv_list_monthly = yes
 }
 
 # Country scope. Either scandal's modifier goes (the refresh, before it re-applies one; and the teardown, which keeps
@@ -1269,6 +1273,8 @@ te_pa_fv_ai_quarter = {
 			scope:te_pa_act_firm = { set_variable = { name = te_pa_fv_why value = 202 } }
 			te_pa_fv_req_gov = yes
 		}
+		# pa4: the quarter's request stamped, or with none for a year, Invest Here at its capital (rarely).
+		te_pa_fv_ai_inv = yes
 		scope:te_pa_act_firm ?= { te_pa_drop = { VAR = te_pa_fv_why } }
 		clear_saved_scope = te_pa_act_firm
 		clear_saved_scope = te_pa_fv_ai_firm
@@ -1339,6 +1345,10 @@ te_pa_favor_clear = {
 	te_pa_fv_cm_unmark = yes
 	te_pa_drop = { VAR = te_pa_fv_paid }
 	te_pa_drop = { VAR = te_pa_fv_why }
+	# pa4: Invest Here and Keep the Peace (the state's mark goes at its next pulse, which finds no firm).
+	te_pa_drop = { VAR = te_pa_fv_inv_state }
+	te_pa_drop = { VAR = te_pa_fv_inv_until }
+	te_pa_drop = { VAR = te_pa_fv_peace_until }
 }
 
 te_pa_fv_tariff_clear = {
@@ -1421,4 +1431,555 @@ te_pa_fv_debug_disarm = {
 		limit = { has_global_variable = te_pa_sc_fv_ease_c1 }
 		remove_global_variable = te_pa_sc_fv_ease_c1
 	}
+}
+
+# ===========================================================================
+# Two more requests (docs/superpowers/specs/2026-11-30-pa-favor-requests-design.md, §§ 1 and 2; private_actors.md
+# § Favor): Invest Here, chosen from the state's own card, and Keep the Peace, from the Favors card.
+#
+# On the firm (company variables, unset while unused; te_pa_favor_clear drops them):
+#   te_pa_fv_inv_state, _inv_until  Invest Here: the state its investment leans to, and the month its ten years are out
+#   te_pa_fv_peace_until            Keep the Peace: the month its five years are out
+# On a state: te_pa_st_ih (1: a firm leans its investment here; the state pulse reads it), te_pa_st_ih_n (how many
+#   did at the last pulse), te_pa_st_ih_q (that pulse's month), te_pa_st_ih_slot (1: one of them holds a drawing
+#   concession here as well, whose pull stands for it), te_pa_st_ih_type (the walk's firm type, staged for
+#   te_pa_gen_cn_pull_add); te_pa_st_ih_rows (the state card's list of lines, below) and te_pa_st_ih_shown (1 while
+#   it is open). The global list te_pa_ih_states indexes the marked states, for the teardown.
+# On the country: te_pa_ih_open (the state whose list it last opened), te_pa_ai_fv_last (the month an AI government
+#   last asked a firm for anything).
+# A line of the state card's list (a script container, tag te_pa_fv_inv, parent its state): te_pa_ih_firm (the
+#   company), te_pa_ih_state (the state).
+#
+# Ledger verbs (the reserved 245-254):
+#   245 leans its investment to <state> for ten years at its government's request (size: the price)
+#   246 no longer leans its investment to <state>: the ten years are out
+#   247 no longer leans its investment to <state>: the state has left its country
+#   248 no longer leans its investment to <state>: its country's firms keep no money of their own
+#   249 keeps the peace at its works for five years at its government's request (size: the price)
+#   250 may break strikes again: the five years of its labor peace are out
+#   251 no longer keeps the peace at our request: its country's firms keep no money of their own
+# Why codes (an AI government's reason, te_pa_why_<n>): 245 Invest Here at its capital, 246 Keep the Peace.
+# ===========================================================================
+
+# ---------------------------------------------------------------------------
+# Invest Here (§ 1): the request (country scope, ROOT the government; scope:te_pa_act_firm the firm and
+# scope:te_pa_fv_inv_st the state: the state card's button, te_pa_fv_inv_sgui, or an AI government's quarter)
+# ---------------------------------------------------------------------------
+
+# For ten years the firm's investment leans to the state: the state pulse adds the concession family's pull for its
+# building types there (te_pa_fv_inv_state_monthly), from its next pulse. It ends early, with no refund, when the
+# state leaves the country or private ownership ends; the firm's dissolution clears it.
+te_pa_fv_req_inv = {
+	save_scope_as = te_pa_home
+	scope:te_pa_act_firm ?= {
+		save_scope_as = te_pa_fv_inv_firm
+		te_pa_fv_inv_terms_tt = yes
+		te_pa_fv_pay = { REQ = inv }
+		# The self-check arms before the state is marked: a mark already there is another firm's.
+		te_pa_fv_debug_inv_arm = yes
+		custom_tooltip = {
+			text = te_pa_fv_inv_does_tt
+			set_variable = { name = te_pa_fv_inv_state value = scope:te_pa_fv_inv_st }
+			set_variable = { name = te_pa_fv_inv_until value = te_pa_fv_inv_until_value }
+			scope:te_pa_fv_inv_st = { te_pa_fv_inv_mark = yes }
+		}
+		scope:te_pa_fv_inv_st ?= { save_scope_as = te_pa_l_target }
+		te_pa_fv_req_line = { VERB = 245 }
+		te_pa_row_sync = yes
+	}
+}
+
+# Company scope (scope:te_pa_fv_inv_st). Invest Here's price in words, a line a term that applies (the law by name).
+te_pa_fv_inv_terms_tt = {
+	custom_tooltip = te_pa_fv_inv_t_base_tt
+	if = {
+		limit = { scope:te_pa_fv_inv_st ?= { te_pa_gen_fv_inv_holds = no } }
+		custom_tooltip = te_pa_fv_inv_t_bare_tt
+	}
+	if = {
+		limit = { owner = { has_law = law_type:law_laissez_faire } }
+		custom_tooltip = te_pa_fv_inv_t_laissez_tt
+	}
+	if = {
+		limit = { owner = { has_law = law_type:law_interventionism } }
+		custom_tooltip = te_pa_fv_inv_t_interv_tt
+	}
+	else_if = {
+		limit = { owner = { has_law = law_type:law_dirigisme } }
+		custom_tooltip = te_pa_fv_inv_t_dirigiste_tt
+	}
+	te_pa_fv_griev_tt = yes
+	te_pa_fv_cap_tt = { REQ = inv }
+}
+
+# State scope. Marked for the state pulse, and into the index the teardown walks, once.
+te_pa_fv_inv_mark = {
+	set_variable = { name = te_pa_st_ih value = 1 }
+	if = {
+		limit = { NOT = { is_target_in_global_variable_list = { name = te_pa_ih_states target = this } } }
+		add_to_global_variable_list = { name = te_pa_ih_states target = this }
+	}
+}
+
+# State scope, ROOT the state (te_pa_cn_state_monthly, after the slots' writes; the rule on): the pull's second
+# source. On a state a firm leans to (te_pa_st_ih), the pull is cleared first where no slot is here (the slots' block
+# above cleared and rewrote it where one is); then each firm of its owner whose Invest Here names it and is in force
+# adds its pull (te_pa_fv_inv_pull_value) to each group its type draws to, as a slot's does (te_pa_gen_cn_pull_add),
+# but not where its own concession here draws already (the slot's pull is the firm's own). A state none leans to any
+# longer loses its mark and leaves the index: its pull went with the clear, so the term never outlives its month.
+te_pa_fv_inv_state_monthly = {
+	if = {
+		limit = { has_variable = te_pa_st_ih }
+		if = {
+			limit = {
+				NOT = { has_variable = te_pa_c1_str }
+				NOT = { has_variable = te_pa_c2_str }
+			}
+			te_pa_gen_cn_pull_clear = yes
+		}
+		save_scope_as = te_pa_ih_st
+		set_variable = { name = te_pa_st_ih_n value = 0 }
+		te_pa_drop = { VAR = te_pa_st_ih_slot }
+		owner ?= {
+			every_company = {
+				limit = {
+					has_variable = te_pa_init
+					has_variable = te_pa_fv_inv_state
+				}
+				save_scope_as = te_pa_ih_firm
+				if = {
+					limit = { te_pa_fv_inv_pulls_here = yes }
+					te_pa_gen_ver_firm = yes
+					scope:te_pa_ih_st = {
+						change_variable = { name = te_pa_st_ih_n add = 1 }
+						if = {
+							limit = { te_pa_fv_inv_own_slot_draws = yes }
+							set_variable = { name = te_pa_st_ih_slot value = 1 }
+						}
+						else = {
+							set_variable = { name = te_pa_st_ih_type value = scope:te_pa_ih_firm.var:te_pa_g_type }
+							te_pa_gen_cn_pull_add = { T = te_pa_st_ih_type V = te_pa_fv_inv_pull_value }
+							remove_variable = te_pa_st_ih_type
+						}
+					}
+				}
+			}
+		}
+		set_variable = { name = te_pa_st_ih_q value = te_history_month_index }
+		if = {
+			limit = { var:te_pa_st_ih_n ?= 0 }
+			te_pa_fv_inv_unmark = yes
+		}
+		clear_saved_scope = te_pa_ih_st
+		clear_saved_scope = te_pa_ih_firm
+	}
+}
+
+# State scope. No firm leans here any longer: the mark goes, and the state leaves the index.
+te_pa_fv_inv_unmark = {
+	te_pa_drop = { VAR = te_pa_st_ih }
+	te_pa_drop = { VAR = te_pa_st_ih_n }
+	te_pa_drop = { VAR = te_pa_st_ih_q }
+	te_pa_drop = { VAR = te_pa_st_ih_slot }
+	if = {
+		limit = { has_global_variable_list = te_pa_ih_states }
+		remove_list_global_variable = { name = te_pa_ih_states target = this }
+	}
+}
+
+# Company scope (scope:te_pa_home), the quarter (te_pa_fv_req2_quarter). Its ten years out (246), its state lost to
+# the country (247), or private ownership ended (248): the term goes, with no refund, and a line names the state. The
+# state's own pulse has already stopped adding the pull (it reads the term, the state's owner and the law itself).
+te_pa_fv_inv_end = {
+	var:te_pa_fv_inv_state ?= { save_scope_as = te_pa_l_target }
+	te_pa_drop = { VAR = te_pa_fv_inv_until }
+	te_pa_drop = { VAR = te_pa_fv_inv_state }
+	te_pa_ledger_firm = { VERB = $VERB$ }
+}
+
+# ---------------------------------------------------------------------------
+# Invest Here: the state card's list (te_state_pa_card, gui/te_state_panel_widgets.gui). A datamodel item's tooltip
+# sees only the item (gui_modding_guide.md gotcha #24), and the price reads the state, so each row is a line that
+# holds both the firm and the state: made at the player's click for the one state it is looking at, from its firms
+# that could invest there, and gone at the next click, at another state's, or with the rule.
+# ---------------------------------------------------------------------------
+
+# Country scope (ROOT the player; scope:te_pa_fv_inv_st the state), te_pa_fv_inv_list_sgui's click. Behind a
+# click-only marker: a button's tooltip walk makes and destroys nothing.
+te_pa_fv_inv_list_open = {
+	set_variable = te_pa_ih_click
+	if = {
+		limit = { has_variable = te_pa_ih_click }
+		remove_variable = te_pa_ih_click
+		te_pa_fv_inv_list_clear = yes
+		every_company = {
+			limit = { has_variable = te_pa_init }
+			save_scope_as = te_pa_fv_inv_firm
+			if = {
+				limit = { te_pa_fv_inv_could = yes }
+				clear_saved_scope = te_pa_ih_new
+				create_container = {
+					tags = { te_pa_fv_inv }
+					parent = scope:te_pa_fv_inv_st
+					save_scope_as = te_pa_ih_new
+				}
+				scope:te_pa_ih_new ?= {
+					set_variable = { name = te_pa_ih_firm value = scope:te_pa_fv_inv_firm }
+					set_variable = { name = te_pa_ih_state value = scope:te_pa_fv_inv_st }
+					scope:te_pa_fv_inv_st = { add_to_variable_list = { name = te_pa_st_ih_rows target = scope:te_pa_ih_new } }
+				}
+			}
+		}
+		set_variable = { name = te_pa_ih_open value = scope:te_pa_fv_inv_st }
+		scope:te_pa_fv_inv_st = { set_variable = { name = te_pa_st_ih_shown value = 1 } }
+		clear_saved_scope = te_pa_fv_inv_firm
+		clear_saved_scope = te_pa_ih_new
+	}
+}
+
+# Country scope, the monthly pulse (te_pa_fv_monthly): a list open on a state that has left the country goes (a line
+# whose firm is gone shows nothing: the card tests the firm, gui/te_state_panel_widgets.gui).
+te_pa_fv_inv_list_monthly = {
+	if = {
+		limit = {
+			has_variable = te_pa_ih_open
+			NOT = { var:te_pa_ih_open ?= { owner ?= root } }
+		}
+		te_pa_fv_inv_list_clear = yes
+	}
+}
+
+# Country scope, te_pa_fv_inv_unlist_sgui's click: the list closed (the click-only marker, as above).
+te_pa_fv_inv_list_close = {
+	set_variable = te_pa_ih_click
+	if = {
+		limit = { has_variable = te_pa_ih_click }
+		remove_variable = te_pa_ih_click
+		te_pa_fv_inv_list_clear = yes
+	}
+}
+
+# Country scope. The list it opened last, and any on the state saved as scope:te_pa_fv_inv_st, go: the lines onto a
+# temporary list, destroyed once both states are cleared (a list is never edited while it is walked).
+te_pa_fv_inv_list_clear = {
+	var:te_pa_ih_open ?= { te_pa_fv_inv_rows_clear = yes }
+	scope:te_pa_fv_inv_st ?= { te_pa_fv_inv_rows_clear = yes }
+	every_in_list = {
+		list = te_pa_ih_gone
+		destroy_container = yes
+	}
+	te_pa_drop = { VAR = te_pa_ih_open }
+}
+
+# State scope. Its lines onto the temporary list te_pa_ih_gone, and its list cleared.
+te_pa_fv_inv_rows_clear = {
+	te_pa_drop = { VAR = te_pa_st_ih_shown }
+	if = {
+		limit = { has_variable_list = te_pa_st_ih_rows }
+		every_in_list = {
+			variable = te_pa_st_ih_rows
+			add_to_temporary_list = te_pa_ih_gone
+		}
+		clear_variable_list = te_pa_st_ih_rows
+	}
+}
+
+# ---------------------------------------------------------------------------
+# Keep the Peace (§ 2): the request (country scope, ROOT the government; scope:te_pa_act_firm the firm: the Favors
+# card's button, te_pa_fv_peace_sgui, or an AI government's labor quarter)
+# ---------------------------------------------------------------------------
+
+# The firm pays a year's welfare at its works now (te_pa_do_welfare: its own cost through te_pa_spend_funds, line 60,
+# and welfare's yield: loyalists at its seat, Standing, a mild town, vanilla's Strike entry eased), and for five years
+# breaks no strike, in the open or in secret (te_pa_fv_peace_free in te_pa_can_strikebreak_but_money), and builds no
+# harsh company town nor turns a mild one harsh (te_pa_town_from_strikebreak); a harsh town it holds stands. Its own
+# labor turn then gives welfare in place of strikebreaking wherever it can pay (te_pa_can_welfare_but_money).
+te_pa_fv_req_peace = {
+	save_scope_as = te_pa_home
+	scope:te_pa_act_firm ?= {
+		te_pa_fv_peace_terms_tt = yes
+		te_pa_fv_pay = { REQ = peace }
+		custom_tooltip = {
+			text = te_pa_fv_peace_does_tt
+			set_variable = { name = te_pa_fv_peace_until value = te_pa_fv_peace_until_value }
+		}
+		te_pa_fv_req_line = { VERB = 249 }
+		custom_tooltip = {
+			text = te_pa_fv_peace_welfare_tt
+			te_pa_fv_peace_welfare = yes
+		}
+		te_pa_row_sync = yes
+	}
+}
+
+# Company scope (scope:te_pa_home). The welfare spend, behind a click-only marker (tooltip_walk_variable_audit): its
+# staging (te_pa_spent, te_pa_spend_amt) is read later in its walk, so the hover walks none of it
+# (te_pa_fv_peace_welfare_tt says what it does).
+te_pa_fv_peace_welfare = {
+	set_variable = te_pa_fv_click
+	if = {
+		limit = { has_variable = te_pa_fv_click }
+		remove_variable = te_pa_fv_click
+		te_pa_do_welfare = yes
+	}
+}
+
+# Company scope. Keep the Peace's price in words, a line a term that applies (the Labour Associations law by name).
+te_pa_fv_peace_terms_tt = {
+	custom_tooltip = te_pa_fv_peace_t_base_tt
+	if = {
+		limit = { te_pa_v_patern < 0 }
+		custom_tooltip = te_pa_fv_peace_t_patern_tt
+	}
+	if = {
+		limit = { te_pa_fv_peace_court_barred = yes }
+		custom_tooltip = te_pa_fv_peace_t_court_tt
+	}
+	else_if = {
+		limit = { owner = { te_pa_sb_open_law = yes } }
+		custom_tooltip = te_pa_fv_peace_t_open_tt
+	}
+	else_if = {
+		limit = { owner = { te_pa_sb_secret_law = yes } }
+		custom_tooltip = te_pa_fv_peace_t_secret_tt
+	}
+	te_pa_fv_griev_tt = yes
+	te_pa_fv_cap_tt = { REQ = peace }
+}
+
+# Company scope (scope:te_pa_home), the quarter: its five years out (250), or private ownership ended (251: no firm
+# breaks a strike then, so the term rests on nothing). No refund.
+te_pa_fv_peace_end = {
+	te_pa_drop = { VAR = te_pa_fv_peace_until }
+	te_pa_ledger_firm = { VERB = $VERB$ }
+}
+
+# ---------------------------------------------------------------------------
+# The two requests in the firm's quarter, an AI government's choice, the rule off and back on
+# ---------------------------------------------------------------------------
+
+# Company scope, the quarter's walk (te_pa_fv_firm_quarter, last; scope:te_pa_home): each term's end, early or not.
+te_pa_fv_req2_quarter = {
+	if = {
+		limit = { has_variable = te_pa_fv_inv_until }
+		if = {
+			limit = { owner = { te_pa_private_ownership_ended = yes } }
+			te_pa_fv_inv_end = { VERB = 248 }
+		}
+		else_if = {
+			limit = { NOT = { var:te_pa_fv_inv_state ?= { owner ?= scope:te_pa_home } } }
+			te_pa_fv_inv_end = { VERB = 247 }
+		}
+		else_if = {
+			limit = { te_pa_fv_investing = no }
+			te_pa_fv_inv_end = { VERB = 246 }
+		}
+		# In force: its state keeps its mark. A state pulse that ran before a resume moved the term on (or any other
+		# gap) may have dropped it, and with no mark the pulse writes nothing; this puts it back within a quarter.
+		else = {
+			var:te_pa_fv_inv_state ?= {
+				if = {
+					limit = { NOT = { has_variable = te_pa_st_ih } }
+					te_pa_fv_inv_mark = yes
+				}
+			}
+		}
+	}
+	if = {
+		limit = { has_variable = te_pa_fv_peace_until }
+		if = {
+			limit = { owner = { te_pa_private_ownership_ended = yes } }
+			te_pa_fv_peace_end = { VERB = 251 }
+		}
+		else_if = {
+			limit = { te_pa_fv_keeps_peace = no }
+			te_pa_fv_peace_end = { VERB = 250 }
+		}
+	}
+}
+
+# Country scope, an AI government's quarter (te_pa_fv_ai_quarter, after its own requests and before it clears its
+# scopes; already inside its is_ai test): a request made this quarter (scope:te_pa_act_firm) is stamped; with none, and
+# none for a year (te_pa_fv_ai_calm_months), Invest Here at its capital from the firm holding the most Favor among
+# those with te_pa_fv_ai_inv_favor or more that could invest there (te_pa_fv_ai_inv_ok), rarely by design (§ 1).
+te_pa_fv_ai_inv = {
+	if = {
+		limit = { exists = scope:te_pa_act_firm }
+		set_variable = { name = te_pa_ai_fv_last value = te_history_month_index }
+	}
+	else_if = {
+		limit = {
+			te_pa_fv_inv_on > 0
+			te_pa_fv_ai_since >= te_pa_fv_ai_calm_months
+			exists = capital
+		}
+		capital = { save_scope_as = te_pa_fv_inv_st }
+		clear_saved_scope = te_pa_fv_inv_firm
+		if = {
+			limit = {
+				any_company = {
+					has_variable = te_pa_init
+					save_temporary_scope_as = te_pa_fv_inv_firm
+					te_pa_fv_ai_inv_ok = yes
+				}
+			}
+			ordered_company = {
+				limit = {
+					has_variable = te_pa_init
+					save_temporary_scope_as = te_pa_fv_inv_firm
+					te_pa_fv_ai_inv_ok = yes
+				}
+				order_by = te_pa_v_fv
+				position = 0
+				check_range_bounds = no
+				save_scope_as = te_pa_act_firm
+			}
+			scope:te_pa_act_firm ?= { set_variable = { name = te_pa_fv_why value = 245 } }
+			te_pa_fv_req_inv = yes
+			set_variable = { name = te_pa_ai_fv_last value = te_history_month_index }
+		}
+		clear_saved_scope = te_pa_fv_inv_st
+		clear_saved_scope = te_pa_fv_inv_firm
+	}
+}
+
+# Country scope, an AI government's labor quarter (te_pa_wf_ai_quarter, before its labor action; already inside its
+# is_ai test; scope:te_pa_home the country). Before it sends troops or takes any other labor action, it asks the
+# largest employer among the firms that action would take up (te_pa_wf_ai_target: its seat in turmoil; the most of
+# its building levels at its seat) to keep the peace, where Keep the Peace is open and it holds the Favor, and not in
+# a quarter its government asked another firm for anything (te_pa_fv_ai_since). Asking takes the quarter's labor
+# action (te_pa_wf_ai_done).
+te_pa_fv_ai_peace = {
+	if = {
+		limit = {
+			te_pa_fv_ai_since > 0
+			any_company = { te_pa_fv_ai_peace_ok = yes }
+		}
+		ordered_company = {
+			limit = { te_pa_fv_ai_peace_ok = yes }
+			order_by = te_pa_gen_seat_own_levels
+			position = 0
+			check_range_bounds = no
+			save_scope_as = te_pa_act_firm
+		}
+		scope:te_pa_act_firm ?= { set_variable = { name = te_pa_fv_why value = 246 } }
+		set_variable = { name = te_pa_wf_ai_done value = 1 }
+		set_variable = { name = te_pa_ai_fv_last value = te_history_month_index }
+		te_pa_fv_req_peace = yes
+		scope:te_pa_act_firm ?= { te_pa_drop = { VAR = te_pa_fv_why } }
+		clear_saved_scope = te_pa_act_firm
+	}
+}
+
+# Country scope (te_pa_teardown, after te_pa_fv_teardown: the rule switched off): Invest Here's pull off every state the
+# index holds (the
+# concessions' teardown takes their own states'; a state with both loses both, and gets both back at its first pulse
+# with the rule on), and this country's open list. The terms and the states' marks stay, for the resume.
+te_pa_fv_req2_teardown = {
+	if = {
+		limit = { has_global_variable_list = te_pa_ih_states }
+		every_in_global_list = {
+			variable = te_pa_ih_states
+			te_pa_gen_cn_pull_clear = yes
+		}
+	}
+	te_pa_fv_inv_list_clear = yes
+}
+
+# Country scope (te_pa_resume, after te_pa_favor_resume: scope:te_pa_home, te_pa_off_gap): each term's end moves on by
+# the months off, and a term in force marks its state again.
+te_pa_fv_req2_resume = {
+	every_company = {
+		limit = { has_variable = te_pa_init }
+		te_pa_month_shift = { VAR = te_pa_fv_inv_until }
+		te_pa_month_shift = { VAR = te_pa_fv_peace_until }
+		# A state pulse earlier this month read the term before it moved on, and may have dropped the state's mark.
+		if = {
+			limit = { te_pa_fv_investing = yes }
+			var:te_pa_fv_inv_state ?= { te_pa_fv_inv_mark = yes }
+		}
+	}
+}
+
+# ---------------------------------------------------------------------------
+# The self-check favor_invest_pull (§ 1; Invest Here's own arm beside concession_draw, which reads whether the engine
+# honors the generated ai_value term at all)
+# ---------------------------------------------------------------------------
+
+# Company scope (scope:te_pa_fv_inv_st), Invest Here's request. Armed once, on a state with no concession slot and no
+# other firm leaning there, so its pull is this firm's alone: the state, the firm's type and the month.
+te_pa_fv_debug_inv_arm = {
+	if = {
+		limit = {
+			NOT = { has_global_variable = te_pa_sc_fv_inv_done }
+			NOT = { has_global_variable = te_pa_sc_fv_inv_armed }
+			has_variable = te_pa_g_type
+			scope:te_pa_fv_inv_st ?= {
+				NOT = { has_variable = te_pa_c1_str }
+				NOT = { has_variable = te_pa_c2_str }
+				NOT = { has_variable = te_pa_st_ih }
+			}
+		}
+		set_global_variable = { name = te_pa_sc_fv_inv_armed value = 1 }
+		set_global_variable = { name = te_pa_sc_fv_inv_state value = scope:te_pa_fv_inv_st }
+		set_global_variable = { name = te_pa_sc_fv_inv_firm value = this }
+		set_global_variable = { name = te_pa_sc_fv_inv_type value = var:te_pa_g_type }
+		set_global_variable = { name = te_pa_sc_fv_inv_month value = te_history_month_index }
+	}
+}
+
+# Country scope, the monthly pulse (te_pa_debug_monthly), two months or more after arming, so a state pulse has run:
+# OK, the state reads the firm's pull on its type's first group, and nothing else's (one firm leaning there, no slot);
+# BROKEN, it does not. A term ended, a state lost or another source of pull there disarms it, to arm again at the next
+# Invest Here. Fallback: te_pa_fv_inv_on 0 withdraws the request.
+te_pa_fv_debug_inv_read = {
+	if = {
+		limit = {
+			has_global_variable = te_pa_sc_fv_inv_armed
+			NOT = { has_global_variable = te_pa_sc_fv_inv_done }
+		}
+		if = {
+			limit = {
+				NOT = { global_var:te_pa_sc_fv_inv_firm ?= { te_pa_fv_investing = yes } }
+			}
+			te_pa_fv_debug_inv_disarm = yes
+		}
+		else_if = {
+			limit = {
+				global_var:te_pa_sc_fv_inv_state = { owner = root }
+				te_pa_fv_sc_inv_age >= 2
+			}
+			global_var:te_pa_sc_fv_inv_state = {
+				if = {
+					limit = {
+						var:te_pa_st_ih_n ?= 1
+						NOT = { has_variable = te_pa_c1_str }
+						NOT = { has_variable = te_pa_c2_str }
+						NOT = { has_variable = te_pa_st_ih_slot }
+					}
+					set_global_variable = { name = te_pa_sc_fv_inv_done value = 1 }
+					set_global_variable = { name = te_pa_sc_fv_inv_want value = te_pa_fv_inv_pull_value }
+					set_global_variable = { name = te_pa_sc_fv_inv_read value = te_pa_gen_fv_inv_pull_read }
+					if = {
+						limit = { te_pa_fv_sc_inv_gap < te_pa_fv_sc_inv_tolerance }
+						debug_log = "TE_SELF_CHECK OK favor_invest_pull want=[GetGlobalVariable('te_pa_sc_fv_inv_want').GetValue|0] read=[GetGlobalVariable('te_pa_sc_fv_inv_read').GetValue|0] type=[GetGlobalVariable('te_pa_sc_fv_inv_type').GetValue|0] state=[THIS.GetState.GetNameNoFormatting] (the state pulse writes Invest Here's pull for the firm's building groups) date=[TimeKeeper.GetCurrentDate.GetString]"
+					}
+					else = {
+						debug_log = "TE_SELF_CHECK BROKEN favor_invest_pull want=[GetGlobalVariable('te_pa_sc_fv_inv_want').GetValue|0] read=[GetGlobalVariable('te_pa_sc_fv_inv_read').GetValue|0] type=[GetGlobalVariable('te_pa_sc_fv_inv_type').GetValue|0] state=[THIS.GetState.GetNameNoFormatting] (the state's pull on the firm's first group is not Invest Here's: the pulse did not add it. Fallback: te_pa_fv_inv_on 0 withdraws the request) date=[TimeKeeper.GetCurrentDate.GetString]"
+					}
+					remove_global_variable = te_pa_sc_fv_inv_want
+					remove_global_variable = te_pa_sc_fv_inv_read
+				}
+			}
+			te_pa_fv_debug_inv_disarm = yes
+		}
+	}
+}
+
+te_pa_fv_debug_inv_disarm = {
+	remove_global_variable = te_pa_sc_fv_inv_armed
+	remove_global_variable = te_pa_sc_fv_inv_state
+	remove_global_variable = te_pa_sc_fv_inv_firm
+	remove_global_variable = te_pa_sc_fv_inv_type
+	remove_global_variable = te_pa_sc_fv_inv_month
 }

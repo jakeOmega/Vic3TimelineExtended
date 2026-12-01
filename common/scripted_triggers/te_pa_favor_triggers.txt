@@ -371,3 +371,210 @@ te_pa_fv_ease_priced_lawful = {
 		}
 	}
 }
+
+# ===========================================================================
+# Two more requests (docs/superpowers/specs/2026-11-30-pa-favor-requests-design.md, §§ 1 and 2): Invest Here and Keep
+# the Peace. Company scope unless noted.
+# ===========================================================================
+
+# ---------------------------------------------------------------------------
+# Invest Here. Its readers save the state as scope:te_pa_fv_inv_st and the firm as scope:te_pa_fv_inv_firm (the
+# generated te_pa_gen_fv_inv_could and _holds read the firm's type from it).
+# ---------------------------------------------------------------------------
+
+# Its investment leans to a state at the government's request: the ten years are not out. One comparison through a
+# guarded reader, so "= no" is safe.
+te_pa_fv_investing = {
+	te_pa_fv_v_inv_until > te_history_month_index
+}
+
+# Country scope. The economic system law or the antitrust law already directs investment (F8's third item): Interventionism, or Dirigiste Policy.
+te_pa_fv_inv_law_directs = {
+	OR = {
+		has_law = law_type:law_interventionism
+		has_law = law_type:law_dirigisme
+	}
+}
+
+# Its investment can be drawn to the state: a firm type whose concession draws (the four arts and entertainment types
+# draw nothing: te_pa_gen_cn_type_drawless), and one of its building types can be built there now.
+te_pa_fv_inv_could = {
+	has_variable = te_pa_g_type
+	NOT = { te_pa_gen_cn_type_drawless = { VAR = te_pa_g_type } }
+	scope:te_pa_fv_inv_st ?= { te_pa_gen_fv_inv_could = yes }
+}
+
+# Invest Here is open: its owner's private ownership stands, the state is its owner's, the firm can invest there and
+# leans nowhere at the government's request already.
+te_pa_fv_inv_open = {
+	te_pa_fv_inv_on > 0
+	owner = {
+		te_pa_private_ownership_ended = no
+		save_temporary_scope_as = te_pa_fv_inv_home
+	}
+	scope:te_pa_fv_inv_st ?= { owner ?= scope:te_pa_fv_inv_home }
+	te_pa_fv_inv_could = yes
+	te_pa_fv_investing = no
+}
+
+# Company scope, the state pulse's walk of the state's owner's firms (scope:te_pa_ih_st the state). Its Invest Here
+# leans to this state now: the term is not out and its country keeps private ownership.
+te_pa_fv_inv_pulls_here = {
+	te_pa_fv_investing = yes
+	var:te_pa_fv_inv_state ?= scope:te_pa_ih_st
+	owner = { te_pa_private_ownership_ended = no }
+}
+# State scope (scope:te_pa_ih_firm the firm). Its own concession here draws already: a home state taken from a host
+# holds the concession until the slot's next quarter closes it, and the slot's pull is the firm's own, so the pulse
+# adds Invest Here's only where this is false and the two never add up.
+te_pa_fv_inv_own_slot_draws = {
+	OR = {
+		AND = {
+			var:te_pa_c1_firm ?= scope:te_pa_ih_firm
+			te_pa_cn_draws = { N = 1 }
+		}
+		AND = {
+			var:te_pa_c2_firm ?= scope:te_pa_ih_firm
+			te_pa_cn_draws = { N = 2 }
+		}
+	}
+}
+
+# Country scope (ROOT the player), the state card's list (te_pa_fv_inv_list_sgui; scope:te_pa_fv_inv_st the state).
+# The list is shown on the player's own states while the request is on. No is_valid: which firms could invest there
+# is read once, at the click (te_pa_fv_inv_list_open), not every frame the state panel is open; a list with no line
+# says so.
+te_pa_fv_inv_list_shown = {
+	te_pa_on = yes
+	te_pa_fv_inv_on > 0
+	scope:te_pa_fv_inv_st ?= {
+		exists = owner
+		owner = root
+	}
+}
+
+# Country scope (ROOT the player), a line's button (te_pa_fv_inv_sgui; scope:te_pa_ih_line the line: te_pa_ih_firm,
+# te_pa_ih_state). The line's firm and state saved first, for the reads after them; then one custom_tooltip a
+# condition. F9: where its firms keep no money, that is the one reason given.
+te_pa_fv_can_inv_line = {
+	scope:te_pa_ih_line ?= {
+		var:te_pa_ih_firm ?= { save_temporary_scope_as = te_pa_fv_inv_firm }
+		var:te_pa_ih_state ?= { save_temporary_scope_as = te_pa_fv_inv_st }
+	}
+	custom_tooltip = {
+		text = te_pa_posture_ours_tt
+		exists = scope:te_pa_fv_inv_firm
+		scope:te_pa_fv_inv_firm = {
+			has_variable = te_pa_init
+			owner = root
+		}
+	}
+	custom_tooltip = {
+		text = te_pa_fv_inv_state_ours_tt
+		scope:te_pa_fv_inv_st ?= {
+			exists = owner
+			owner = root
+		}
+	}
+	te_pa_fv_owned_ok = yes
+	trigger_if = {
+		limit = { te_pa_private_ownership_ended = no }
+		custom_tooltip = {
+			text = te_pa_fv_inv_could_tt
+			scope:te_pa_fv_inv_firm ?= { te_pa_fv_inv_could = yes }
+		}
+		custom_tooltip = {
+			text = te_pa_fv_inv_already_tt
+			scope:te_pa_fv_inv_firm ?= { te_pa_fv_investing = no }
+		}
+		custom_tooltip = {
+			text = te_pa_fv_affords_tt
+			scope:te_pa_fv_inv_firm ?= { te_pa_fv_affords = { PRICE = te_pa_fv_price_inv } }
+		}
+	}
+}
+
+# The AI (F4; te_pa_fv_ai_inv, scope:te_pa_fv_inv_st its capital, the firm saved as scope:te_pa_fv_inv_firm): the
+# firm holds te_pa_fv_ai_inv_favor or more, the request is open and it can pay for it.
+te_pa_fv_ai_inv_ok = {
+	te_pa_v_fv >= te_pa_fv_ai_inv_favor
+	te_pa_fv_inv_open = yes
+	te_pa_fv_affords = { PRICE = te_pa_fv_price_inv }
+}
+
+# ---------------------------------------------------------------------------
+# Keep the Peace
+# ---------------------------------------------------------------------------
+
+# It keeps the peace at its works at the government's request: the five years are not out. One comparison through a
+# guarded reader, so "= no" is safe.
+te_pa_fv_keeps_peace = {
+	te_pa_fv_v_peace_until > te_history_month_index
+}
+# The workforce hooks (te_pa_workforce_triggers.txt, te_pa_workforce_effects.txt): strikebreaking, in the open or in
+# secret, and a harsh company town founded or a mild one turned harsh are open to it unless it keeps the peace.
+te_pa_fv_peace_free = {
+	te_pa_fv_keeps_peace = no
+}
+
+# A court bars it from hiring men (a labor case lost, te_pa_labor_case_verdict): its price's lesser term.
+te_pa_fv_peace_court_barred = {
+	has_variable = te_pa_sb_barred_until
+	var:te_pa_sb_barred_until > te_history_month_index
+}
+
+# Keep the Peace is open (ROOT the government): its seat is ours, the Labour Associations law lets a strike be broken
+# at all, private ownership stands, it can pay one welfare spend, no arbitration holds it already, and it keeps no
+# peace at our request already.
+te_pa_fv_peace_open = {
+	te_pa_seat_at_root = yes
+	owner = {
+		te_pa_private_ownership_ended = no
+		te_pa_sb_barred_law = no
+	}
+	te_pa_can_afford = { AMOUNT = te_pa_welfare_cost_value }
+	te_pa_arbitrated = no
+	te_pa_fv_keeps_peace = no
+}
+
+# The button (country scope, ROOT the government; scope:te_pa_row the firm's row).
+te_pa_fv_can_peace_row = {
+	te_pa_sa_row_ours = yes
+	te_pa_fv_owned_ok = yes
+	# F9: where its firms keep no money, that is the one reason given.
+	trigger_if = {
+		limit = { te_pa_private_ownership_ended = no }
+		custom_tooltip = {
+			text = te_pa_fv_peace_law_tt
+			te_pa_sb_barred_law = no
+		}
+		custom_tooltip = {
+			text = te_pa_sa_seat_ours_tt
+			scope:te_pa_row ?= { var:te_pa_r_firm ?= { te_pa_seat_at_root = yes } }
+		}
+		custom_tooltip = {
+			text = te_pa_fv_peace_funds_tt
+			scope:te_pa_row ?= { var:te_pa_r_firm ?= { te_pa_can_afford = { AMOUNT = te_pa_welfare_cost_value } } }
+		}
+		custom_tooltip = {
+			text = te_pa_sa_not_arbitrated_tt
+			scope:te_pa_row ?= { var:te_pa_r_firm ?= { te_pa_arbitrated = no } }
+		}
+		custom_tooltip = {
+			text = te_pa_fv_peace_already_tt
+			scope:te_pa_row ?= { var:te_pa_r_firm ?= { te_pa_fv_keeps_peace = no } }
+		}
+		custom_tooltip = {
+			text = te_pa_fv_affords_tt
+			scope:te_pa_row ?= { var:te_pa_r_firm ?= { te_pa_fv_affords = { PRICE = te_pa_fv_price_peace } } }
+		}
+	}
+}
+
+# The AI (F4; te_pa_fv_ai_peace, from its labor action's quarter, te_pa_wf_ai_quarter): a firm its labor action would
+# take up (te_pa_wf_ai_target: its seat in turmoil), Keep the Peace open, and it can pay for it.
+te_pa_fv_ai_peace_ok = {
+	te_pa_wf_ai_target = yes
+	te_pa_fv_peace_open = yes
+	te_pa_fv_affords = { PRICE = te_pa_fv_price_peace }
+}

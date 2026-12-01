@@ -576,3 +576,188 @@ te_pa_fv_scandal_until_value = {
 	value = te_history_month_index
 	add = te_pa_fv_scandal_months
 }
+
+# ===========================================================================
+# Two more requests (docs/superpowers/specs/2026-11-30-pa-favor-requests-design.md, §§ 1 and 2; private_actors.md
+# § Favor): Invest Here and Keep the Peace. First guesses, as above. Company scope unless noted.
+# ===========================================================================
+
+# ---------------------------------------------------------------------------
+# Invest Here: for ten years the firm's investment leans to one of its country's own states, through the concession
+# family's generated ai_value pull, written for that state from the same state pulse (te_pa_fv_inv_state_monthly).
+# Read with the state saved as scope:te_pa_fv_inv_st and the firm as scope:te_pa_fv_inv_firm.
+# ---------------------------------------------------------------------------
+
+# The switch the self-check's fallback names (favor_invest_pull): 0 withdraws the request (its buttons and the AI's
+# use hidden; a term in force runs out).
+te_pa_fv_inv_on = 1
+te_pa_fv_inv_base = 20
+te_pa_fv_inv_years = 10
+# Against: the state holds none of its building types and none of the resources they stand on (te_pa_gen_fv_inv_holds:
+# the firm would break new ground); the economic system law: Laissez-Faire (the state directs no investment, so the
+# firm gives up its own choice), and Interventionism or Dirigiste Policy (the state's directing of investment is the
+# law already: little is given up).
+te_pa_fv_inv_bare = 0.5
+te_pa_fv_inv_laissez = 0.5
+te_pa_fv_inv_directed = -0.25
+te_pa_fv_inv_against = {
+	value = 0
+	if = {
+		limit = { scope:te_pa_fv_inv_st ?= { te_pa_gen_fv_inv_holds = no } }
+		add = te_pa_fv_inv_bare
+	}
+	if = {
+		limit = { owner = { has_law = law_type:law_laissez_faire } }
+		add = te_pa_fv_inv_laissez
+	}
+	if = {
+		limit = { owner = { te_pa_fv_inv_law_directs = yes } }
+		add = te_pa_fv_inv_directed
+	}
+	add = te_pa_fv_griev_against
+}
+te_pa_fv_price_inv_full = {
+	value = te_pa_fv_inv_against
+	add = 1
+	min = te_pa_fv_mult_floor
+	multiply = te_pa_fv_inv_base
+	round = yes
+}
+te_pa_fv_price_inv = {
+	value = te_pa_fv_price_inv_full
+	max = te_pa_favor_max
+}
+te_pa_fv_by_inv = { value = te_pa_fv_price_inv multiply = -1 }
+te_pa_fv_inv_until_value = {
+	value = te_pa_fv_inv_years
+	multiply = 12
+	add = te_history_month_index
+}
+te_pa_fv_v_inv_until = { value = 0 if = { limit = { has_variable = te_pa_fv_inv_until } value = var:te_pa_fv_inv_until } }
+# State scope: the pull a firm's Invest Here adds to each group its type draws to (te_pa_gen_cn_pull_add's V): a
+# concession's at full strength (te_pa_cn_pull_full, 2000), times te_pa_fv_inv_pull_mult. A first guess, half: a
+# concession at strength 50, the middle of a Favored one's ceiling (40, +20), so "as in a concession's state" reads
+# true of a typical concession; 1000 is the engine's base value for a building (NAI PRODUCTION_BUILDING_BASE_VALUE).
+te_pa_fv_inv_pull_mult = 0.5
+te_pa_fv_inv_pull_value = {
+	value = te_pa_cn_pull_full
+	multiply = te_pa_fv_inv_pull_mult
+}
+# The AI: Invest Here only from a firm holding this much Favor, and only a year after its last request of any firm.
+te_pa_fv_ai_inv_favor = 60
+te_pa_fv_ai_calm_months = 12
+# Country scope: months since the AI government last asked any firm for anything (999 before its first).
+te_pa_fv_ai_since = {
+	value = 999
+	if = {
+		limit = { has_variable = te_pa_ai_fv_last }
+		value = te_history_month_index
+		subtract = var:te_pa_ai_fv_last
+	}
+}
+
+# ---------------------------------------------------------------------------
+# Keep the Peace: the firm pays welfare at its works now (the welfare verb's own cost and yield) and for five years
+# breaks no strike, in the open or in secret, and builds no harsh company town.
+# ---------------------------------------------------------------------------
+
+te_pa_fv_peace_base = 15
+te_pa_fv_peace_years = 5
+# Against: its executive's Paternalism below 0 (it gives up what it believes in); the Labour Associations law makes
+# strikebreaking lawful and open (it gives up a right: te_pa_sb_open_law, § The Workforce); where the law forbids it
+# (Right to Associate: only in secret) or a court bars it from hiring men (te_pa_sb_barred_until), little is given
+# up. Under Corporatized Unions or Factory Councils there is no strikebreaking at all: the request is greyed.
+te_pa_fv_peace_patern = 0.5
+te_pa_fv_peace_open = 0.5
+te_pa_fv_peace_forbidden = -0.25
+te_pa_fv_peace_against = {
+	value = 0
+	if = {
+		limit = { te_pa_v_patern < 0 }
+		add = te_pa_fv_peace_patern
+	}
+	if = {
+		limit = { te_pa_fv_peace_court_barred = yes }
+		add = te_pa_fv_peace_forbidden
+	}
+	else_if = {
+		limit = { owner = { te_pa_sb_open_law = yes } }
+		add = te_pa_fv_peace_open
+	}
+	else_if = {
+		limit = { owner = { te_pa_sb_secret_law = yes } }
+		add = te_pa_fv_peace_forbidden
+	}
+	add = te_pa_fv_griev_against
+}
+te_pa_fv_price_peace_full = {
+	value = te_pa_fv_peace_against
+	add = 1
+	min = te_pa_fv_mult_floor
+	multiply = te_pa_fv_peace_base
+	round = yes
+}
+te_pa_fv_price_peace = {
+	value = te_pa_fv_price_peace_full
+	max = te_pa_favor_max
+}
+te_pa_fv_by_peace = { value = te_pa_fv_price_peace multiply = -1 }
+te_pa_fv_peace_until_value = {
+	value = te_pa_fv_peace_years
+	multiply = 12
+	add = te_history_month_index
+}
+te_pa_fv_v_peace_until = { value = 0 if = { limit = { has_variable = te_pa_fv_peace_until } value = var:te_pa_fv_peace_until } }
+
+# ---------------------------------------------------------------------------
+# The two requests' hovers and rows (as above: a request's figures read the firm it acts on, scope:te_pa_act_firm,
+# with Invest Here's state as scope:te_pa_fv_inv_st; a button's own hover reads its row or its line, live)
+# ---------------------------------------------------------------------------
+
+te_pa_fv_act_price_inv = { value = 0 scope:te_pa_act_firm ?= { add = te_pa_fv_price_inv } }
+te_pa_fv_act_price_peace = { value = 0 scope:te_pa_act_firm ?= { add = te_pa_fv_price_peace } }
+te_pa_fv_act_welfare = { value = 0 scope:te_pa_act_firm ?= { add = te_pa_welfare_cost_value } }
+te_pa_fv_inv_months = { value = te_pa_fv_inv_years multiply = 12 }
+te_pa_fv_peace_months = { value = te_pa_fv_peace_years multiply = 12 }
+# Container scope, a firm's row (the Favors card): Keep the Peace's price live from the firm, and the months left on
+# each term from the row's copies (te_pa_row_sync).
+te_pa_fv_row_price_peace = { value = 0 var:te_pa_r_firm ?= { add = te_pa_fv_price_peace } }
+te_pa_fv_row_inv_left = {
+	value = 0
+	if = {
+		limit = { has_variable = te_pa_r_fv_inv_until }
+		value = var:te_pa_r_fv_inv_until
+		subtract = te_history_month_index
+	}
+	min = 0
+}
+te_pa_fv_row_peace_left = {
+	value = 0
+	if = {
+		limit = { has_variable = te_pa_r_fv_peace_until }
+		value = var:te_pa_r_fv_peace_until
+		subtract = te_history_month_index
+	}
+	min = 0
+}
+# Container scope, a line of the state card's Invest Here list (te_pa_ih_firm, te_pa_ih_state): the firm's Favor,
+# live. The price reads the state too, so the button's hover gives it from the request's own walk
+# (te_pa_fv_pay_inv_tt, te_pa_fv_act_price_inv).
+te_pa_fv_line_fv = { value = 0 var:te_pa_ih_firm ?= { add = te_pa_v_fv } }
+
+# The self-check favor_invest_pull: the months since arming (its read waits a month), and the pull the state should
+# read on the firm's first group (te_pa_gen_fv_inv_pull_read), to a tolerance.
+te_pa_fv_sc_inv_age = {
+	value = 0
+	if = {
+		limit = { has_global_variable = te_pa_sc_fv_inv_month }
+		value = te_history_month_index
+		subtract = global_var:te_pa_sc_fv_inv_month
+	}
+}
+te_pa_fv_sc_inv_gap = {
+	value = te_pa_gen_fv_inv_pull_read
+	subtract = te_pa_fv_inv_pull_value
+	if = { limit = { te_pa_gen_fv_inv_pull_read < te_pa_fv_inv_pull_value } multiply = -1 }
+}
+te_pa_fv_sc_inv_tolerance = 1

@@ -3344,6 +3344,42 @@ def render_favor(plan: Plan) -> tuple[str, str, str]:
             FAVOR_PREAMBLE + _block(recent))
 
 
+FAVOR_INVEST_PREAMBLE = """\
+# Favor's Invest Here (docs/superpowers/specs/2026-11-30-pa-favor-requests-design.md § 1; private_actors.md § Favor).
+# State scope, the firm saved as scope:te_pa_fv_inv_firm (its type numbered te_pa_g_type), one branch a firm type, over
+# its building types that are not a flagship (Sector.plain: the buildings its concession's pull reaches):
+#   te_pa_gen_fv_inv_could  one level of one of them can be built here now (can_construct_building): the state card
+#                           lists the firm, and the request is open
+#   te_pa_gen_fv_inv_holds  the state has one of them already, or the resource one of them stands on
+#                           (has_potential_resource, for a building under private_actors_config.RESOURCE_GROUPS); with
+#                           neither, the price's +0.5 (te_pa_fv_inv_against)
+"""
+
+
+def favor_invest_resource(plan: Plan, building: str) -> bool:
+    """Invest Here: the building stands on a resource of the state (a group of cfg.RESOURCE_GROUPS in its chain)."""
+    return bool(set((plan.chains or {}).get(building, ())) & set(cfg.RESOURCE_GROUPS))
+
+
+def render_favor_invest_triggers(plan: Plan) -> str:
+    """Invest Here's two state readings by the firm's type (FAVOR_INVEST_PREAMBLE)."""
+    could, holds = [], []
+    for s in plan.sectors:
+        if not s.plain:
+            continue
+        head = f"\t\tAND = {{ scope:te_pa_fv_inv_firm = {{ var:te_pa_g_type ?= {plan.type_index(s.company)} }} OR = {{"
+        could.append(head + "".join(f" can_construct_building = {b}" for b in s.plain) + f" }} }}  # {s.company}")
+        tests = [f" has_building = {b}" for b in s.plain]
+        tests += [f" has_potential_resource = {b}" for b in s.plain if favor_invest_resource(plan, b)]
+        holds.append(head + "".join(tests) + f" }} }}  # {s.company}")
+    out = []
+    for name, cases in (("te_pa_gen_fv_inv_could", could), ("te_pa_gen_fv_inv_holds", holds)):
+        lines = [f"{name} = {{"]
+        lines += ["\tOR = {", *cases, "\t}"] if cases else ["\talways = no"]
+        out.append(_block(lines + ["}"]))
+    return FAVOR_INVEST_PREAMBLE + "\n".join(out)
+
+
 def render_effects(plan: Plan) -> str:
     return "\n".join([
         HEADER + EFFECTS_PREAMBLE,
@@ -3452,6 +3488,7 @@ def render_triggers(plan: Plan) -> str:
     parts.append(render_business_triggers(plan))
     parts.append(render_favor(plan)[2])
     parts.append(CAMPAIGN_PREAMBLE + render_campaign_triggers(plan))
+    parts.append(render_favor_invest_triggers(plan))
     return "\n".join(parts)
 
 
