@@ -5747,9 +5747,9 @@ add_involvement = { strategic_region = sr:region_pacific_coast value = 2500 }
 ```
 
 That is vanilla's only use (a journal entry's option). `has_strategic_region_interest_tier`
-reads the tier that results. Not yet known, and to be checked in game before a design leans
-on them: whether Involvement added this way stays, decays or sits under a cap like the
-treaties' 5,000 a region, and whether a negative `value` takes it back.
+reads the tier that results. Involvement added this way is held to the engine's 0 to 10,000 and
+decays like any other (the next section). Not yet known, and to be checked in game before a
+design leans on it: whether a negative `value` takes it back (`involvement_taken_back`).
 
 No trigger or value reads the Involvement score itself (the 1.15 trigger and event-target
 lists have only `has_strategic_region_interest_tier`, `highest_overlapping_interest_tier` and
@@ -5759,6 +5759,34 @@ Actors' `involvement_added` arms where the home has no tier and waits for 2,500,
 vanilla's Texas entry gives from None (2026-11-28). The regions a country holds an interest
 in are `every_scope_held_interest_marker` (country scope) → `region` → `every_scope_state`,
 a bounded walk where "every state in the world" is too dear (the concession's site search).
+
+## `add_involvement` must keep a region's Involvement between 0 and 10,000, which script can't read: hold each add to the room the tier leaves
+
+The engine asserts when an add leaves an interest's Involvement outside 0 to
+`NDiplomacy::INTEREST_MAX_INVOLVEMENT` (10,000), and names no script location:
+`[pdx_assert.cpp:641]: Assertion failed: Value >= 0_fixed && Value <= NDefines::NDiplomacy::INTEREST_MAX_INVOLVEMENT`
+(issue #2171, three times in Private Actors' first games with concessions; what the engine does after
+it, clamp or keep, is not known). No trigger or value reads the score, only the tier
+(`has_strategic_region_interest_tier`), so script bounds an add by the tier instead
+(`interest_tier_types.txt`, by rank: None to 100, Observant to 1,000, Engaged to 2,500, Influential
+to 5,000, Pervasive to 9,000, Hegemonic to 10,000):
+
+- **Up:** add at most 10,000 less the top of the country's current tier (1,000 at Pervasive, nothing
+  at Hegemonic). The score is somewhere in its tier, so the add can't pass 10,000. Several adds to one
+  country in one region inside one effect share that room unguarded, since the tier is read again for
+  each.
+- **Down:** take back at most the bottom of the tier (the score is at least that), and at most what
+  could still remain of what you added. The engine moves every interest toward its target each week:
+  above it, down by `INTEREST_DECAY_SPEED` (20 a week, about 87 a month); below it, up by
+  `INTEREST_GROWTH_RATIO` (2% of the gap, at least `INTEREST_MIN_GROWTH` 10). So a running total of
+  your adds overstates what remains, by everything decayed since; fade the total at 20 a week from the
+  month of the last fade before each add and before the take-back.
+
+A tier falls only after `INTEREST_TIER_REDUCTION_GRACE_PERIOD_DAYS` (30), so for up to a month the tier
+can read above the score: the room it gives is then smaller than the real one (safe), but its bottom
+can sit above the score, a small residual risk the fade usually covers. Private Actors' worked example:
+`te_pa_inv_room`, `te_pa_inv_home_floor` and `te_pa_cn_inv_fade` (`te_pa_abroad_values.txt`,
+`te_pa_abroad_effects.txt`), read in game by the self-checks `fix_inv_add` and `fix_inv_take`.
 
 ## An "at least tier N" trigger must list every higher tier — extending a ladder breaks the short ones
 

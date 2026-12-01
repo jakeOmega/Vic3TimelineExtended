@@ -1049,7 +1049,8 @@ campaign, and asks for no secret money while its legitimacy is below 50.
 
 ### Politics at home
 
-Firms take sides on the laws their sectors weigh. While you enact one of them,
+Firms take sides on the laws their sectors weigh, and a firm with a cartel is
+against any law that would outlaw it, whatever its size. While you enact one of them,
 the Politics section of the tab names the law and what the firms for and
 against it have put in, with the three that have put in most on each side. A
 law's tooltip counts your firms for and against it and names the three with the
