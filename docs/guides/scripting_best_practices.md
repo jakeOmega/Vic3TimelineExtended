@@ -2759,7 +2759,7 @@ Script values (`common/script_values/`) evaluate mathematical expressions with t
 - `save_civil_rights_movement_scope` — Saves the active civil rights movement as `scope:civil_rights_movement`
 
 **`space_race_effects.txt`** — Space race milestone effects:
-- `sr_complete_milestone_effect`, `sr_complete_*_effect` (per-milestone), `sr_refresh_milestone_statuses`, etc.
+- `sr_complete_milestone_effect_base = { MILESTONE = <m> }` (`sr_complete_interstellar_probe_effect` for the probe), `sr_apply_milestone_reward_base = { MILESTONE = <m> }`, `sr_refresh_milestone_statuses`, etc.
 
 **`build_effects.txt`** — Building construction:
 - `extended_timeline_add_specified_building_level` — Creates building with correct ownership (handles subjects)

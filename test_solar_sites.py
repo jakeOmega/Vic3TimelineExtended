@@ -410,7 +410,7 @@ class FirstLunarColonyTest(unittest.TestCase):
             self.assertIn(line, body)
         # sr_was_first_moon_base, which .6's text reads, is set before the event.
         self.assertLess(body.index("sr_was_first_moon_base value = yes"), body.index("space_race_events.6"))
-        for repost in ("sr_refresh_milestone_statuses", "sr_complete_milestone_effect", "sr_apply_moon_base_reward"):
+        for repost in ("sr_refresh_milestone_statuses", "sr_complete_milestone_effect", "sr_apply_milestone_reward_base"):
             self.assertNotIn(repost, body)
 
     def test_event_6_pays_the_reward_in_its_one_option(self):
@@ -420,7 +420,7 @@ class FirstLunarColonyTest(unittest.TestCase):
         self.assertEqual(len(options), 1)
         option = _block(event, "option")
         self.assertIn("default_option = yes", option)
-        self.assertIn("sr_apply_moon_base_reward = yes", option)
+        self.assertIn("sr_apply_milestone_reward_base = { MILESTONE = moon_base }", option)
         self.assertIn('lunar_base_dome.dds', event)
         self.assertNotIn("sr_moon_base_scientific", event)
 
@@ -543,7 +543,7 @@ class LunarMoonByChoiceTest(unittest.TestCase):
         entry = _strip(_raw("common", "journal_entries", "je_space_race.txt"))
         pulse = _block(_block(entry, "je_space_race_solar_colonization"), "on_monthly_pulse")
         done = pulse[pulse.index("has_global_variable = sr_all_colonies_complete"):]
-        done = done[:done.index("sr_complete_milestone_effect = yes")]
+        done = done[:done.index("sr_refresh_milestone_statuses = yes")]
         self.assertRegex(done, r"OR = \{\s*NOT = \{ has_variable = sr_colonization_resumed \}\s*"
                                r"NOT = \{ sr_sites_lunar_open = yes \}\s*\}")
         # The record alone: the entry declares Interplanetary Trade Networks from
