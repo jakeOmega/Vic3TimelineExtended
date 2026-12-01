@@ -311,8 +311,11 @@ class MechanismTest(unittest.TestCase):
             as_h = re.sub(r"^te_pa_rv_(cartel|press|town|lab)_", "te_pa_rv_$H$_", var)
             with self.subTest(var=var):
                 self.assertTrue(f"VAR = {var} " in dropped or f"VAR = {as_h} " in dropped, var)
-        # a dissolved attacker is no longer named on the holdings it pressed, nor on the lines that name it
-        self.assertIn("remove_variable = te_pa_rv_$H$_by", flat(block(FX, "te_pa_rv_unname")))
+        # a dissolved attacker is no longer named on the holdings it pressed, nor on their rows at once (the review's
+        # finding 2: a row is written again only at its firm's next quarter), nor on the lines that name it
+        unname = flat(block(FX, "te_pa_rv_unname"))
+        self.assertIn("remove_variable = te_pa_rv_$H$_by", unname)
+        self.assertIn("var:te_pa_row ?= { te_pa_drop = { VAR = te_pa_r_rv_$H$_by } }", unname)
         self.assertIn("set_variable = { name = te_pa_l_tgone value = 1 }", clear)
         self.assertIn("has_variable = te_pa_l_tgone", flat(block(CUSTOM_LOC, "te_pa_ledger_rv_target")))
 
@@ -362,16 +365,30 @@ class VerbTest(unittest.TestCase):
         cls.script = all_script()
         cls.nums = numbers(VA)
 
-    def test_each_verb_runs_after_the_ordinary_moves_with_its_shortage_mark(self):
+    def test_each_verb_runs_after_the_ordinary_moves_and_marks_no_shortage(self):
         act = code(block(TRUST, "te_pa_act"))
         last = act.index("te_pa_do_open_concession = yes")
         for verb in VERBS:
             with self.subTest(verb=verb):
-                note = act.index(f"te_pa_note_short = {{ VERB = {verb} }}")
                 gate = act.index(f"limit = {{ te_pa_can_{verb} = yes }}")
-                self.assertLess(last, note)
-                self.assertLess(note, gate)
+                self.assertLess(last, gate)
                 self.assertLess(gate, act.index(f"te_pa_do_{verb} = yes"))
+        # The review's finding 5 (2026-11-30): a firm presses a rival only with money it has no better use for, so no
+        # rival verb marks the turn short of Funds anywhere, and nothing of the rivals' sets the mark, which would hold
+        # back the turn's roll-over to points while the firm saved up for a press.
+        effects = "\n".join(code(p.read_text(encoding="utf-8-sig"))
+                            for p in sorted((ROOT / "common/scripted_effects").glob("te_pa_*.txt")))
+        for verb in VERBS:
+            with self.subTest(verb=verb):
+                self.assertNotIn(f"te_pa_note_short = {{ VERB = {verb} }}", effects)
+        for rel in (FX, TR, VA):
+            self.assertNotIn("te_pa_short_of_funds", code(read(rel)))
+        # The roll-over still waits only on the mark and retrenchment, so a press the firm can't afford leaves it be.
+        rollover = flat(block(STRENGTH, "te_pa_strength_rollover"))
+        self.assertIn("NOT = { has_variable = te_pa_short_of_funds } te_pa_retrenching = no", rollover)
+        self.assertNotIn("te_pa_rv_", rollover)
+        turn = code(block(CORE, "te_pa_turn"))
+        self.assertLess(turn.index("te_pa_act = yes"), turn.index("te_pa_strength_rollover = yes"))
 
     def test_the_money_is_a_years_accrual_and_a_years_upkeep_kept(self):
         tr = defs(TR)
@@ -438,13 +455,41 @@ class VerbTest(unittest.TestCase):
         self.assertIn("name = te_pa_press_disc_month value = te_history_month_index",
                       flat(block(POLITICS, "te_pa_press_discredit")))
 
-    def test_no_attack_is_paid_for_where_it_would_lower_nothing(self):
-        self.assertEqual(flat(block(TR, "te_pa_rv_pressable")), "te_pa_rv_v_$H$ < te_pa_rv_reach_$H$")
-        for bare, pressure, ok in ((40, 0, True), (40, 29, True), (40, 30, False), (25, 10, True), (25, 15, False),
-                                   (10, 0, False)):
-            with self.subTest(bare=bare, pressure=pressure):
-                reach = ev("te_pa_rv_reach_press", {"te_pa_press_ceiling_bare": bare}, self.script, self.nums)
-                self.assertEqual(pressure < reach, ok)
+    def test_no_attack_is_paid_for_where_it_would_not_bite(self):
+        self.assertEqual(flat(block(TR, "te_pa_rv_pressable")),
+                         "te_pa_rv_v_$H$ < te_pa_rv_reach_$H$ te_pa_v_$H$ > te_pa_rv_ceil_next_$H$")
+        for h in HOLDINGS:
+            with self.subTest(holding=h):
+                self.assertEqual(flat(block(VA, f"te_pa_rv_ceil_next_{h}")),
+                                 f"value = te_pa_{h}_ceiling_bare subtract = te_pa_rv_cut_next_{h}")
+                self.assertEqual(flat(block(VA, f"te_pa_rv_cut_next_{h}")),
+                                 f"value = te_pa_rv_v_{h} add = te_pa_rv_step max = te_pa_rv_reach_{h} min = 0")
+
+        def pressable(bare, pressure, strength):
+            env = {"te_pa_press_ceiling_bare": bare, "te_pa_rv_v_press": pressure}
+            reach = ev("te_pa_rv_reach_press", env, self.script, self.nums)
+            after = ev("te_pa_rv_ceil_next_press", env, self.script, self.nums)
+            return pressure < reach and strength > after, after
+
+        # (bare ceiling, pressure, strength) -> pressable, and the ceiling the press would leave
+        cases = {
+            (40, 0, 60): (True, 30),    # well above: the press deepens the wear
+            (40, 0, 35): (True, 30),    # under its ceiling now, above the one the press leaves: it wears 5
+            (40, 0, 30): (False, 30),   # would sit exactly at the lowered ceiling: nothing wears
+            (40, 0, 5): (False, 30),    # the reviewer's case, a new press at 5: a year's accrual for nothing
+            (40, 25, 12): (True, 10),   # the last 5 of the reach, to the floor
+            (40, 29, 50): (True, 10),
+            (40, 30, 50): (False, 10),  # at the cap: lowers nothing
+            (25, 10, 14): (True, 10),
+            (25, 15, 50): (False, 10),  # at its reach, the floor
+            (10, 0, 50): (False, 10),   # a ceiling at the floor is never pressed
+            (5, 0, 50): (False, 5),     # nor one under it
+        }
+        for (bare, pressure, strength), want in cases.items():
+            with self.subTest(bare=bare, pressure=pressure, strength=strength):
+                self.assertEqual(pressable(bare, pressure, strength), want)
+        # The Watch line, which foretells one more press putting a holding above its ceiling, asks the same.
+        self.assertIn("te_pa_rv_pressable = { H = $H$ }", flat(block(FX, "te_pa_rv_watch_try")))
 
     def test_an_ai_government_does_nothing_new_and_no_rule_reads_is_ai(self):
         for rel in (FX, TR, VA):
@@ -468,8 +513,28 @@ class SecrecyTest(unittest.TestCase):
                       undercut)
         attack = flat(block(FX, "te_pa_rv_attack"))
         self.assertIn("set_variable = { name = te_pa_rv_$H$_known value = $KNOWN$ }", attack)
-        self.assertIn("te_pa_ledger_add_replacing = { VERB = $VERB$ KNOWN = $KNOWN$ }", attack)
         self.assertIn("limit = { always = $NAMED$ } scope:te_pa_rv_target = { save_scope_as = te_pa_l_target }", attack)
+        # The review's finding 4: a secret press writes a line of its own (a rewrite matches on the hidden author, so it
+        # would tell the state the same unknown firm struck again); an open one rewrites its newest.
+        self.assertIn("limit = { always = $SECRET$ } scope:te_pa_home = { te_pa_ledger_add = { VERB = $VERB$ KNOWN = $KNOWN$ } }"
+                      " } else = { scope:te_pa_home = { te_pa_ledger_add_replacing = { VERB = $VERB$ KNOWN = $KNOWN$ } }",
+                      attack)
+
+    def test_the_secret_lines_name_no_reason_and_no_sum(self):
+        loc = read("localization/english/te_miscellaneous_l_english.yml")
+        lines = {m.group(1): m.group(2) for m in re.finditer(r'^ (te_pa_ledger_verb_23\d):0 "(.*)"$', loc, re.M)}
+        for n in (231, 234):
+            with self.subTest(code=n):
+                text = lines[f"te_pa_ledger_verb_{n}"]
+                # the reason names the attacker's goal and the kind of rival; the sum is what it paid
+                self.assertNotIn("te_pa_ledger_rv_why", text)
+                self.assertNotIn("te_pa_l_size", text)
+                self.assertNotIn("te_pa_l_actor", text)
+        # 231 names no firm at all, neither the cartel's nor its attacker's
+        self.assertNotIn("te_pa_ledger_rv_target", lines["te_pa_ledger_verb_231"])
+        for n in (230, 232, 233):
+            with self.subTest(code=n):
+                self.assertIn("te_pa_ledger_rv_why", lines[f"te_pa_ledger_verb_{n}"])
 
     def test_the_row_shows_only_what_the_state_knows(self):
         prep = flat(block(FX, "te_pa_rv_row_prep"))
@@ -531,6 +596,20 @@ class LeaveThemBeTest(unittest.TestCase):
         for need in ("te_pa_sa_row_ours = yes", "te_pa_fv_owned_ok = yes", "text = te_pa_fv_leave_already_tt",
                      "te_pa_fv_affords = { PRICE = te_pa_fv_price_leave }"):
             self.assertIn(need, row)
+        # The review's finding 6: greyed, each with its reason, where it could press no one now (as Back This Law is
+        # where it would do nothing): Boldness under every verb's gate, or no verb by its goal nor by its press and stance.
+        for text, trig in (("te_pa_fv_leave_bold_tt", "te_pa_rv_bold_enough"),
+                           ("te_pa_fv_leave_verb_tt", "te_pa_rv_has_rival_verb")):
+            self.assertIn(f"text = {text} scope:te_pa_row ?= {{ var:te_pa_r_firm ?= {{ {trig} = yes }} }}", row)
+        self.assertEqual(flat(block(TR, "te_pa_rv_bold_enough")), "te_pa_v_bold >= te_pa_rv_bold_min")
+        self.assertIn("te_pa_v_bold >= te_pa_rv_bold_min", flat(block(TR, "te_pa_rv_may_press")))
+        verbs = flat(block(TR, "te_pa_rv_has_rival_verb"))
+        users = set()
+        for verb, (goals, _h, _code, _secret) in VERBS.items():
+            users |= set(goals or ())
+        users.add(4)  # Press War's own goal (te_pa_rv_war_willing)
+        self.assertEqual({int(g) for g in re.findall(r"var:te_pa_goal \?= (\d)", verbs)}, users)
+        self.assertIn("AND = { te_pa_v_press > 0 te_pa_rv_war_willing = yes }", verbs)
         req = flat(block(FV_FX, "te_pa_fv_req_leave"))
         self.assertLess(req.index("te_pa_fv_pay = { REQ = leave }"), req.index("name = te_pa_fv_leave_until"))
         self.assertIn("te_pa_fv_req_line = { VERB = 240 }", req)
@@ -542,13 +621,100 @@ class LeaveThemBeTest(unittest.TestCase):
         self.assertIn("GetScriptedGui('te_pa_fv_leave_sgui')", gui)
         self.assertIn("te_pa_fv_row_leave_left", gui)
 
+    def test_its_text(self):
+        loc = read("localization/english/te_miscellaneous_l_english.yml")
+        lines = dict(re.findall(r'^ (te_pa_[\w]+):0 "(.*)"$', loc, re.M))
+        # the term's years spliced from the value, never spelled
+        for key in ("te_pa_ledger_verb_240", "te_pa_ledger_verb_241", "te_pa_fv_leave_does_tt"):
+            with self.subTest(key=key):
+                self.assertIn("ScriptValue('te_pa_fv_leave_years')", lines[key])
+                self.assertNotRegex(lines[key], r"\bfive years\b")
+        # the price's one goal term said plainly: Dominance alone raises it
+        goal = lines["te_pa_fv_leave_t_goal_tt"]
+        self.assertIn("$te_pa_goal_5$", goal)
+        self.assertNotIn("hardest", goal)
+        for key in ("te_pa_fv_leave_bold_tt", "te_pa_fv_leave_verb_tt"):
+            self.assertIn(key, lines)
+        # a card's hover suggests asking the author only where the card names one
+        for h in HOLDINGS:
+            with self.subTest(holding=h):
+                tt = lines[f"te_pa_rv_card_{h}_tt"]
+                self.assertNotIn("te_pa_fv_leave_btn", tt)
+                self.assertIn(f"ScriptContainer.HasVariable('te_pa_r_rv_{h}_by'), ScriptContainer.MakeScope.Var("
+                              f"'te_pa_r_rv_{h}_by').GetCompany.IsValid ), 'te_pa_rv_card_ask_tt', 'te_pa_empty'", tt)
+        self.assertIn("$te_pa_fv_leave_btn$", lines["te_pa_rv_card_ask_tt"])
+
+
+def bare_guarded_reads(body: str) -> set:
+    """The variables a trigger's body guards with a top-level `has_variable` and also reads bare (`var:X`, not `var:X
+    ?=`): under a negation (`= no`) the guard protects nothing, as a multi-child NOT reads every child."""
+    top, depth = [], 0
+    for line in body.split("\n"):
+        if depth == 0:
+            top.append(line)
+        depth += line.count("{") - line.count("}")
+    guards = set(re.findall(r"^\s*has_variable = (\w+)", "\n".join(top), re.M))
+    return {g for g in guards if re.search(rf"\bvar:{g}\b(?!\s*\?=)", body)}
+
+
+def fast_code(text: str) -> str:
+    """Comments dropped, for the long scans (a quoted "#" in these files never sits before a comment)."""
+    return re.sub(r'#[^"\n]*$', "", text, flags=re.M)
+
+
+class GuardShapeTest(unittest.TestCase):
+    """The review's finding 1: a scripted trigger called with "= no" is a negation, and a has_variable guard beside a
+    bare read of the same variable protects nothing there (scripting_best_practices.md § "Write `NOR` or `NAND`, Never
+    a Multi-Child `NOT`"). variable_guard_audit can't see through a scripted trigger call, so this test does, for the
+    Favor and the rivals' triggers. te_pa_fv_eased and te_pa_fv_leaves_be were both of that shape."""
+
+    def test_the_check_catches_the_old_shape(self):
+        old = "\n\thas_variable = te_pa_fv_ease_until\n\tvar:te_pa_fv_ease_until > te_history_month_index\n"
+        self.assertEqual(bare_guarded_reads(old), {"te_pa_fv_ease_until"})
+        self.assertEqual(bare_guarded_reads("\n\thas_variable = x\n\tvar:x ?= 1\n"), set())
+
+    def test_no_negated_favor_or_rivals_trigger_reads_beside_its_guard(self):
+        negated = set()
+        for folder in ("common", "events"):
+            for path in sorted((ROOT / folder).rglob("te_pa_*.txt")):
+                negated |= set(re.findall(r"\b(te_pa_\w+) = no\b", fast_code(path.read_text(encoding="utf-8-sig"))))
+        checked = 0
+        for rel in (FV_TR, TR):
+            for name, body in blocks(code(read(rel))):
+                if name not in negated:
+                    continue
+                checked += 1
+                with self.subTest(trigger=name):
+                    self.assertEqual(bare_guarded_reads(body), set(), "read it through a guarded reader")
+        self.assertGreaterEqual(checked, 4)
+        for name in ("te_pa_fv_eased", "te_pa_fv_leaves_be"):
+            self.assertIn(name, negated)
+        self.assertEqual(flat(block(FV_TR, "te_pa_fv_eased")), "te_pa_fv_v_ease_until > te_history_month_index")
+        self.assertEqual(flat(block(FV_TR, "te_pa_fv_leaves_be")), "te_pa_fv_v_leave_until > te_history_month_index")
+
 
 class RuleTest(unittest.TestCase):
     def test_the_resume_moves_every_month_the_rivals_keep(self):
         self.assertIn("te_pa_rv_resume = yes", code(block(CORE, "te_pa_resume")))
-        resume = flat(block(FX, "te_pa_rv_resume"))
-        for var in ("te_pa_rv_again", "te_pa_press_disc_month"):
-            self.assertIn(f"te_pa_month_shift = {{ VAR = {var} }}", resume)
+        shifted = set(re.findall(r"te_pa_month_shift = \{ VAR = (\w+) \}",
+                                 code(block(FX, "te_pa_rv_resume")) + code(block(FV_FX, "te_pa_favor_resume"))))
+        # Every variable the rivals' effects store a month in (te_history_month_index, or a value made from it, as a
+        # "not before" month is), found in the code rather than named: the rivals' file, the press's discredit and
+        # Leave Them Be's request.
+        script = all_script()
+
+        def month_based(value: str) -> bool:
+            return value == "te_history_month_index" or "te_history_month_index" in script.get(value, "")
+
+        stored = set()
+        bodies = code(read(FX)) + block(POLITICS, "te_pa_press_discredit") + block(FV_FX, "te_pa_fv_req_leave")
+        for name, value in re.findall(r"set_variable = \{ name = (\w+) value = (\w+) \}", bodies):
+            if month_based(value):
+                stored.add(name)
+        self.assertEqual(stored, {"te_pa_rv_again", "te_pa_press_disc_month", "te_pa_fv_leave_until"})
+        for var in sorted(stored):
+            with self.subTest(var=var):
+                self.assertIn(var, shifted)
         # pressure applies no modifier, so the teardown has nothing of it to remove
         self.assertNotIn("add_modifier", code(read(FX)))
         self.assertNotIn("te_pa_rv_", code(block(CORE, "te_pa_teardown")))
@@ -560,9 +726,19 @@ class SurfaceTest(unittest.TestCase):
         self.assertIn('block "card_pressure" {}', gui)
         for h in HOLDINGS:
             with self.subTest(holding=h):
-                self.assertIn(f"te_pa_r_rv_{h}_p", gui)
-                self.assertIn(f"'te_pa_rv_card_{h}_named', 'te_pa_rv_card_{h}_unknown'", gui)
+                # shown on the cut, so never "Ceiling -0"; names its author only while that company is valid
+                self.assertIn(f"visible = \"[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_rv_{h}'), "
+                              f"'(CFixedPoint)0' )]\"", gui)
+                self.assertIn(f"[SelectLocalization( And( ScriptContainer.HasVariable('te_pa_r_rv_{h}_by'), "
+                              f"ScriptContainer.MakeScope.Var('te_pa_r_rv_{h}_by').GetCompany.IsValid ), "
+                              f"'te_pa_rv_card_{h}_named', 'te_pa_rv_card_{h}_unknown' )]", gui)
         self.assertEqual(gui.count('blockoverride "card_pressure"'), 4)
+        loc = read("localization/english/te_miscellaneous_l_english.yml")
+        self.assertIn(" te_pa_ledger_rv_named:0 \"[SelectLocalization( ScriptContainer.MakeScope.Var('te_pa_l_target')"
+                      ".GetCompany.IsValid, 'te_pa_ledger_rv_name', 'te_pa_ledger_rv_gone' )]\"", loc)
+        # the Funds section reads as read when the year's only spending was pressing a rival
+        self.assertIn("AND = { has_variable = te_pa_r_out_rival var:te_pa_r_out_rival > 0 }",
+                      flat(block(WINDOW_VALUES, "te_pa_page_funds_read")))
         self.assertIn("te_pa_r_watch_rv", flat(block(WINDOW_VALUES, "te_pa_page_watch_n")))
         self.assertIn("te_pa_rv_watch_write = yes", code(block(CORE, "te_pa_watch_write")))
         self.assertIn('text = "te_pa_watch_rv"', gui)

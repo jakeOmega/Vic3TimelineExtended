@@ -443,6 +443,10 @@ class BuyingTest(unittest.TestCase):
         self.assertIn("te_pa_v_cartel < te_pa_cartel_start", quarter)
 
 
+# Paid verbs that mark no shortage of Funds: the rivals' four (issue #2160; the review's finding 5, 2026-11-30).
+UNNOTED = {"undercut", "press_war", "hire_away", "stir_town"}
+
+
 class RolloverTest(unittest.TestCase):
     def test_rollover_waits_on_the_shortage_mark(self):
         effects = "\n".join(p.read_text(encoding="utf-8-sig") for p in common_files("scripted_effects"))
@@ -464,6 +468,11 @@ class RolloverTest(unittest.TestCase):
                     twin = block(text, f"te_pa_can_{verb}_but_money")
                     self.assertNotIn("te_pa_v_funds >=", twin)
                     self.assertNotIn("te_pa_can_afford", twin)
+                    if verb in UNNOTED:
+                        # Pressing a rival is done only with money the firm has no better use for: it never saves up
+                        # for one, so its turn's roll-over goes ahead (issue #2160, test_private_actors_rivals.py).
+                        self.assertNotIn(verb, noted)
+                        continue
                     self.assertIn(verb, noted)
                     # Each list that tries the verb notes it first.
                     for lm in re.finditer(rf"limit = \{{ te_pa_can_{verb} = yes \}}", effects):
