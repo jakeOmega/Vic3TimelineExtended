@@ -1291,12 +1291,16 @@ types te_state_panel_widget_types
 			using = te_pa_fontsize_row
 			text = "te_state_pa_inv_none"
 		}
+		### Each line's button reads its request's validity (the generated
+		### readings by firm type): the list updates ten times a second, not
+		### every frame (gotcha #54, as journal_entry.gui's lists do).
 		flowcontainer = {
 			visible = "[State.MakeScope.Var('te_pa_st_ih_shown').IsSet]"
 			datamodel = "[State.MakeScope.GetList('te_pa_st_ih_rows')]"
 			direction = vertical
 			ignoreinvisible = yes
 			spacing = 4
+			max_update_rate = 10
 
 			item = {
 				te_state_pa_inv_line = { datacontext = "[Scope.GetScriptContainer]" }
