@@ -440,7 +440,9 @@ te_pa_case_press_end = {
 # verdicts, the quarter's suits and a suit granted from a petition when the moves settle, so an AI government presses
 # a suit from the month it opens; te_pa_press_in_pulse is set until this has run). An AI government sets the pressure
 # on each of its running cartel suits by the player's rules and costs (§ 12.1; no outcome reads is_ai): none while
-# the level would buy nothing at its courts' share (te_pa_suit_press_worth), otherwise the highest level its free
+# the level would buy nothing at its courts' share (te_pa_suit_press_worth) or the chance it can know stands at its
+# ceiling without pressure (a sure case: a strong unlawful cartel and a large Ministry of Consumer Protection), no
+# Heavy Pressure where Pressure alone reaches the ceiling, otherwise the highest level its free
 # authority carries without going into deficit, one level less while it is in deficit, walking the suits with the
 # authority each change takes or frees (te_pa_press_free) so two suits never count the same authority; a level it
 # chooses here counts for the month it is then held (the floor set again). Then the one refresh, for every country.
@@ -461,10 +463,10 @@ te_pa_press_month = {
 te_pa_press_ai_pick = {
 	save_scope_as = te_pa_press_firm
 	set_variable = { name = te_pa_press_was value = te_pa_case_press_auth_value }
+	# Nothing to buy: courts that cannot be swayed, or a sure case, whose chance stands at te_pa_case_max without
+	# pressure (te_pa_case_press_buys_2: Heavy Pressure's points at the courts' share, no more than the room left).
 	if = {
-		limit = {
-			owner = { te_pa_press_full_2 < te_pa_suit_press_worth }
-		}
+		limit = { te_pa_case_press_buys_2 < te_pa_suit_press_worth }
 		te_pa_case_press_set = { LEVEL = 0 }
 	}
 	else_if = {
@@ -477,14 +479,16 @@ te_pa_press_ai_pick = {
 			te_pa_case_press_set = { LEVEL = 0 }
 		}
 	}
+	# Heavy Pressure where it buys something Pressure would not (not where Pressure alone reaches the ceiling).
 	else_if = {
-		limit = { te_pa_case_press_need_2 <= te_pa_press_free_here }
+		limit = {
+			te_pa_case_press_need_2 <= te_pa_press_free_here
+			te_pa_case_heavy_buys = yes
+		}
 		te_pa_case_press_set = { LEVEL = 2 }
 	}
 	else_if = {
-		limit = {
-			owner = { te_pa_press_full_1 < te_pa_suit_press_worth }
-		}
+		limit = { te_pa_case_press_buys_1 < te_pa_suit_press_worth }
 		te_pa_case_press_set = { LEVEL = 0 }
 	}
 	else_if = {

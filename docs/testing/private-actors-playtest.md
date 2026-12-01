@@ -2045,3 +2045,34 @@ check.
     switching the rule on, once 20 firms with a law they favor have had a turn) and `law_camp_chance` (after ten
     campaigns begin): § Self-checks gives what each means and the fallback. `law_camp_chance` should now read OK,
     every campaign's first reading above the floor (0.05, `te_pa_law_pick_floor`).
+
+### pa5: the ministries weigh on a case (items 420 to 423; 2026-12-01)
+
+The Ministry of Consumer Protection adds 5 a level to a cartel suit's chance where the law forbids the cartel, and the
+Ministry of Labor moves a labor case's 5 a level, up under Pro-Labor Ministry of Labor and down under Pro-Capital
+(private_actors.md § The State's Actions, "The ministries in a case"). Neither is scaled by Judicial Independence;
+both are read at the verdict; the chance stays within 5 to 95. Both levels are read by the quoted call the exposure
+chance's police term uses, which the AI probe read in game, so there is no self-check. Use the console to set up
+what the era would not give you (`set_institution_investment_level`, the laws, a firm's `te_pa_cartel_known`).
+
+420. **The line on Bring Suit.** Under Antitrust Enforcement, with the Ministry of Consumer Protection at 4 levels,
+    hover Bring Suit on a known cartel (say strength 60, Connections 20, Judicial Independence 50): "Our chance as
+    things stand: 72%", with Base 50, the case's strength +5, "Our Ministry of Consumer Protection: +20", the firm's
+    influence -3, our pressure +0. Lower the ministry to 0: the line goes and the chance falls by 20. Bring the
+    suit: the ledger's line prints the same figure, and the card's Our Chance in Court hover has the same line.
+    Note whether the hover now reads too long.
+421. **Lawful, and the levels counted at the verdict.** Switch to Freedom of Contract (the cartel lawful): Bring Suit
+    grays and its hover reads "Our Ministry of Consumer Protection: nothing, as our law allows this cartel". Back
+    under Antitrust Enforcement, sue, and lower the ministry's investment during the case: the card's chance falls at
+    once, and the verdict rolls at the lower figure (the ledger's verdict line, read against the card's last).
+422. **A sure case.** With the ministry at 9 levels and a cartel of strength 80 at Judicial Independence 50, the
+    chance reads 95% before any pressure; the Pressure and Heavy Pressure buttons say "With less pressure than this
+    our chance already reaches 95% ... this would add nothing to it" and stay open, the hover's "up to more" line is
+    gone, and an AI government in the same position (an observer run, or the console's AI tag) leaves the suit at No
+    Pressure. At 6 levels and Connections 26 it should take Pressure, not Heavy Pressure.
+423. **The Ministry of Labor in a labor case.** Under Right to Associate, expose a firm's secret strikebreaking until a
+    labor case opens (half the time). With Pro-Labor Ministry of Labor at 4 levels, the In Court line's hover reads
+    the chance as 50, "+20 from the government's Ministry of Labor, whose inspectors build the case", less the firm's
+    influence, and the ledger's line 72 prints that chance; under Pro-Capital at 4 levels, "-20 ... which sides with
+    the employer"; with No Ministry of Labor, neither. Switch the law during the case: the chance follows at once
+    and at the verdict. A cartel suit and Enforce the Order's case show no Ministry of Labor line.
