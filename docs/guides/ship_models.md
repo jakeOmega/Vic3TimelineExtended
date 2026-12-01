@@ -10,7 +10,7 @@ guns as attachments. Everything below was learned building it.
 .venv/bin/python scripts/ship_models/build_ship_model.py destroyer_modern --preview
 ```
 
-About 50 s on the dev machine, including a first-time download of io_pdx_mesh. It needs Blender 4.2 or later
+About 80 s on the dev machine, including a first-time download of io_pdx_mesh. It needs Blender 4.2 or later
 (tested on 5.3): set `VIC3_BLENDER` or `blender_exe` in `paths.local.json`, or let it find `blender` on `PATH`, under
 `/mnt/*/blender*/` or in Program Files. A Windows `blender.exe` run from WSL works; the script converts paths with
 `wslpath`. Intermediate files (bakes, logs, `.blend` files to inspect, previews) go to `VIC3_SHIP_MODEL_WORK`,
@@ -42,18 +42,23 @@ Three layers, all of which a new model needs:
 `build_ship_model.py <target>` runs these steps; each script's header has the details.
 
 1. **io_pdx_mesh** (ross-g's Blender add-on) is fetched at a pinned commit into the work folder and patched for
-   Blender 5 (see "What broke"). The repo carries no copy of it.
+   Blender 5 and for LOD switches (see "What broke"). The repo carries no copy of it; a changed patch list fetches it
+   again.
 2. **Blender, headless** (`blender_build.py`). The model's script in `scripts/ship_models/models/` builds the geometry
    from measurements with the helpers in `blender_kit.py` (`prism`, `stacked_prism` for sloped and raked walls with
-   window bands, `cylinder`, `dome`, `plate` for panels on a sloped wall, and the hull's loft in the model itself).
-   Every face carries a category (`hull`, `deck`, `wall`, `glass`, `vls`, `mark`, ...) that sets its color, roughness,
-   and its country-color and night-glow masks. All parts that share an atlas are smart-projected into one UV layout
-   (the hull's islands scaled to 0.6, since plain plating needs fewer texels), and Cycles bakes four passes: albedo,
-   material properties, masks and ambient occlusion, with the ship's weapons standing on their locators so they cast
-   occlusion. The parts are then exported with io_pdx_mesh.
-3. **DDS** (`bake_to_dds.py`, the repo's `.venv`, Pillow 11.2+). Diffuse = albedo × AO (floor 0.40) × a faint
-   large-scale mottle; properties, normal and color mask in the layout below. DXT5 (DXT1 for the mask) with full mip
-   chains.
+   window bands, `cylinder`, `dome`, `plate` for panels on a sloped wall, `beam` and `railing` for rails and masts,
+   `Surface` and `text_on_hull` for plates and lettering laid on the hull, and the hull's loft in the model itself).
+   Every face carries a category (`hull`, `deck`, `wall`, `glass`, `vls`, `mark`, `rail`, ...) that sets its color,
+   roughness, weathering and its country-color and night-glow masks. Weathering and painted lines (plate seams, window
+   frames, deck markings) come from position-based shader nodes, so they have no UV seams; the model's `procedural`
+   adds its own. All parts that share an atlas are smart-projected into one UV layout (the hull's islands scaled to
+   0.6, since plain plating needs fewer texels, and detail faces to 0.15), and Cycles bakes four passes: albedo (16
+   samples a texel, so thin painted lines don't stair-step), material properties, masks and ambient occlusion, with
+   the ship's weapons standing on their locators so they cast occlusion. The parts are then exported with io_pdx_mesh,
+   LOD 1 copies included.
+3. **DDS** (`bake_to_dds.py`, the repo's `.venv`, Pillow 11.2+). Diffuse = albedo × AO (floor 0.40); properties,
+   normal and color mask in the layout below, each capped below the bake's size (`MAX_SIDE`) since only the diffuse
+   carries fine detail. DXT5 (DXT1 for the mask) with full mip chains.
 4. **Install**: meshes and textures are copied into the target's folder.
 5. **`--preview`** (`preview.py`): imports the installed meshes, reads their textures from the `.asset`, puts each
    weapon on its locator as the fleet block would, and renders side, top, quarter and close views with EEVEE. Read
@@ -85,7 +90,13 @@ Three layers, all of which a new model needs:
   game's v; Blender's is 1 − v). `destroyer_modern.build_hull` writes it.
 - **The ensign.** A two-sided grid on the `standard_flag_basic` shader with `COA_TEXTURE`; UV sets 1 and 2 both run 0
   to 1 across the flag with u = 0 at the hoist, because the wave grows with UV set 2's u.
+- **Levels of detail.** Faces built while `Builder.detail` is True (rails, bollards, lettering, doors, small
+  fittings) are dropped from the LOD 1 copy that `blender_kit.lod_copy` makes, so they don't shimmer once the ship is
+  small on screen; parts that read from afar (launchers, domes, yards) are built with it False. The mesh's `lodperc`
+  (from `export(..., lodperc=)`, the model's `LOD_PERCENT`) and the `.asset`'s `lod_percentages` must agree;
+  `test_ship_models.py` checks it. Vanilla's destroyer switches at 16, 12, 8 and 4 percent of the screen.
 - **Weapons** have their barrel along −y and a `gun` locator at the muzzle, which the entity's `fire` event names.
+  They are drawn larger than life (`weapons_modern.SCALE`), as vanilla's are, so they read at map zoom.
 - **Vanilla's signal flags** (`flagship_signalflags_entity`) hang from vanilla's masts; a model of our own drops them.
 
 ## Adding a model
@@ -108,10 +119,23 @@ Three layers, all of which a new model needs:
 - **Face winding**: orienting faces by "away from the section's centre" flipped six faces at the narrow bow, where
   the outward normal is mostly along y; they baked the deck's color. The hull loft winds by construction order instead.
 - **Round trip**: vanilla's `destroyer_base.mesh` imported and re-exported unchanged keeps every vertex, sub-mesh and
-  locator. The export drops `sfs` (a per-UV-set float pair vanilla's newer meshes carry) and the object's `lodperc`,
-  and writes locators as position + quaternion (`p`, `q`) where vanilla writes a 4×4 `tx`. 2,302 of vanilla's 3,511
-  meshes have no `sfs`, so the engine reads meshes without it.
-- **Sizes**: the destroyer is 2,062 triangles of base, 2,852 of hull and 384 of ensign (vanilla's destroyer base alone
-  is 30,576 at LOD 0); its atlas is 1024 px (4.8 MB in four DDS files) and the weapons' 512 px (1.2 MB). One LOD only.
+  locator. The export drops `sfs` (a per-UV-set float pair vanilla's newer meshes carry) and writes locators as
+  position + quaternion (`p`, `q`) where vanilla writes a 4×4 `tx`. 2,302 of vanilla's 3,511 meshes have no `sfs`, so
+  the engine reads meshes without it.
+- **LOD switches**: the exporter writes each shape's `lod` from its name but never the object's `lodperc`, and its
+  writer serializes no property of the object. Two patches add both; a dump of the built mesh now shows
+  `object lodperc=[16.0]` as vanilla's shows `[16.0, 12.0, 8.0, 4.0]`.
+- **Stair-stepped lines**: a painted line one or two texels wide, on a UV island turned slightly against the
+  texture's axes, baked with one sample a texel as a staircase (the bridge's window frames). Wider panes and 16
+  albedo samples a texel fixed it.
+- **Counting triangles**: a dump's `tri[N]` is the index count, three per triangle.
+- **Sizes**: LOD 0 is 12,808 triangles of base (about 10,700 of them rails and small fittings), 2,852 of hull and 384
+  of ensign; LOD 1's base is 3,410. Vanilla's destroyer is 10,192 + 2,048 + 1,440 (base, ensign, rigging) at LOD 0,
+  down to 736 at LOD 4. The atlas bakes at 2048 px: 8.0 MB in four DDS files (the diffuse at 2048, properties and
+  mask at 1024, normal at 512) and 1.9 MB of meshes, against vanilla's four 2048 px textures of 5.6 MB each. The
+  weapons' atlas is 512 px (1.2 MB).
+- **First in-game look** (2026-12-01): drawn, textured and the right way up in the ship designer and on the map, with
+  bow foam and the country's flag, and the after close-in gun appears from the medium gun module up. The owner asked for more
+  detail and larger turrets, which the second pass added.
 - **Time**: the pipeline, from a working Blender to the first in-game build, took one session; a second model of the
   same kind should take an hour or two of measuring and preview rounds.
