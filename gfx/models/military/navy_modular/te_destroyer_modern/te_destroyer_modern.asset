@@ -1,0 +1,91 @@
+﻿# Modern guided-missile destroyer (GitHub issue #2228). Built by
+# scripts/ship_models/build_ship_model.py destroyer_modern: the .mesh and .dds files beside
+# this one are its output. The base carries the superstructure, the ensign and the weapon
+# locators (root, gun_fore, ciws_fore, ciws_aft); the hull is the armor slot's attachment.
+# Base and hull share one texture atlas. The flag and the hull damage textures are vanilla's.
+
+pdxmesh = {
+	name = "te_destroyer_modern_base_mesh"
+	file = "te_destroyer_modern_base.mesh"
+
+	meshsettings = {
+		name = "LOD_Group|LOD_0|ship_base_0"
+		index = 0
+		texture_diffuse = "te_destroyer_modern_diffuse.dds"
+		texture_normal = "te_destroyer_modern_normal.dds"
+		texture_specular = "te_destroyer_modern_properties.dds"
+		texture = { file = "te_destroyer_modern_colormask.dds" index = 6 }
+		shader = "standard"
+		additional_shader_defines = { "UNIT_COLOR" "EMISSIVE_NIGHT" }
+		shader_file = "gfx/FX/pdxmesh.shader"
+	}
+
+	meshsettings = {
+		name = "LOD_Group|LOD_0|ship_flag_0"
+		index = 0
+		texture_diffuse = "flag_wrinkles_diffuse.dds"
+		texture_normal = "flag_wrinkles_normal.dds"
+		texture_specular = "flag_wrinkles_properties.dds"
+		shader = "standard_flag_basic"
+		shader_file = "gfx/FX/pdxmesh.shader"
+		additional_shader_defines = { "COA_TEXTURE" }
+	}
+}
+
+entity = {
+	name = "te_destroyer_modern_base_entity"
+	pdxmesh = "te_destroyer_modern_base_mesh"
+
+	default_state = "move"
+
+	state = { name = "idle"
+		event = { time = 0 keep_sound = yes sound = { soundeffect = "event:/SFX/Animation/vehicles/naval/fleet/torpedo_craft/destroyer/anm_ship_destroyer_idle" } }
+	}
+
+	state = { name = "move"
+		event = { time = 0 keep_sound = yes sound = { soundeffect = "event:/SFX/Animation/vehicles/naval/fleet/torpedo_craft/destroyer/anm_ship_destroyer_moving" } }
+		event = { time = 0 trigger_once = yes keep_sound = no sound = { soundeffect = "event:/SFX/Animation/vehicles/naval/fleet/torpedo_craft/destroyer/anm_ship_destroyer_moving_start" } }
+	}
+
+	state = { name = "move_local"
+		event = { time = 0 keep_sound = yes sound = { soundeffect = "event:/SFX/Animation/vehicles/naval/fleet/torpedo_craft/destroyer/anm_ship_destroyer_moving_local" } }
+		event = { time = 0 trigger_once = yes keep_sound = no sound = { soundeffect = "event:/SFX/Animation/vehicles/naval/fleet/torpedo_craft/destroyer/anm_ship_destroyer_moving_start" } }
+	}
+
+	state = { name = "move_ship_viewer"
+		event = { time = 0 keep_sound = yes sound = { soundeffect = "event:/SFX/Animation/vehicles/naval/fleet/torpedo_craft/destroyer/anm_ship_destroyer_moving_ship_viewer" } }
+	}
+
+	state = { name = "combat"
+		event = { time = 0 keep_sound = yes sound = { soundeffect = "event:/SFX/Animation/vehicles/naval/fleet/torpedo_craft/destroyer/anm_ship_destroyer_combat" } }
+	}
+
+	state = { name = "destroyed"
+		event = { time = 0 keep_sound = yes sound = { soundeffect = "event:/SFX/Animation/vehicles/naval/fleet/torpedo_craft/destroyer/anm_ship_destroyer_destroyed" } }
+	}
+}
+
+pdxmesh = {
+	name = "te_destroyer_modern_hull_mesh"
+	file = "te_destroyer_modern_hull.mesh"
+
+	meshsettings = {
+		name = "LOD_Group|LOD_0|ship_hull_0"
+		index = 0
+		texture_diffuse = "te_destroyer_modern_diffuse.dds"
+		texture_normal = "te_destroyer_modern_normal.dds"
+		texture_specular = "te_destroyer_modern_properties.dds"
+		texture = { file = "te_destroyer_modern_colormask.dds" index = 6 }
+		texture = { file = "damage_metal.dds" index = 3 }						# Decal Texture
+		texture = { file = "hull_damage_int_metal_diffuse.dds" index = 5 }	# Interior Texture
+		shader = "standard"
+		shader_file = "gfx/FX/pdxmesh.shader"
+		additional_shader_defines = { "UNIT_COLOR" "EMISSIVE_NIGHT" "DYNAMIC_SHIP_SHADER" "SHIP_INTERIOR" }
+	}
+}
+
+# One hull serves all three armor levels.
+entity = {
+	name = "te_destroyer_modern_hull_entity"
+	pdxmesh = "te_destroyer_modern_hull_mesh"
+}

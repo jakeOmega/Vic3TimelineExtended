@@ -1,0 +1,218 @@
+#!/usr/bin/env python3
+"""Build one of the mod's ship models end to end and install it under gfx/ (issue #2228).
+
+    .venv/bin/python scripts/ship_models/build_ship_model.py <target> [--preview] [--size N]
+
+Targets are listed in TARGETS below. For each it: fetches io_pdx_mesh at a pinned commit
+and patches it for Blender 5 (once, into the work folder); runs Blender headless on
+blender_build.py, which builds the geometry, bakes the texture atlas and exports the .mesh
+files; packs the bakes into DDS with bake_to_dds.py; copies meshes and textures into the
+target's folder under gfx/models/military/navy_modular/. ``--preview`` then renders the
+assembled ship (weapons on their locators) to PNGs in the work folder.
+
+The .asset files and the fleet entity block are written by hand and by
+scripts/generators/gen_fleet_entities.py; this script never touches them.
+
+Needs Blender 4.2 or later: ``VIC3_BLENDER`` or ``blender_exe`` in paths.local.json, else
+it looks for blender on PATH and under /mnt/*/blender*/ and Program Files. A Windows
+blender.exe run from WSL works; paths are converted with wslpath. The work folder is
+``VIC3_SHIP_MODEL_WORK`` or ``ship_model_work_dir`` in paths.local.json, else
+``.ship_model_build/`` in the repo (gitignored).
+
+The pipeline, its pitfalls and how to add a model: docs/guides/ship_models.md.
+"""
+
+from __future__ import annotations
+
+import argparse
+import glob
+import io
+import json
+import os
+import shutil
+import subprocess
+import sys
+import tarfile
+import urllib.request
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+REPO = HERE.parents[1]
+NAVY = REPO / "gfx" / "models" / "military" / "navy_modular"
+
+IO_PDX_REPO = "ross-g/io_pdx_mesh"
+IO_PDX_COMMIT = "2249e35f80a1cc04ba4c2b8e4c650f36b18085db"  # master after 0.91, 2024-09-24
+# Blender 5 / Python 3.13 fixes, plus a quadratic vertex lookup that made a 30k-vertex
+# export take minutes. (file, old, new); each old must occur exactly once.
+IO_PDX_PATCHES = [
+    ("__init__.py", "from imp import reload\n", "from importlib import reload\n"),
+    ("pdx_blender/blender_import_export.py",
+     "    unique_verts = set()\n",
+     "    unique_verts = set()\n    vert_index = {}  # vic3te patch: O(1) lookup in place of export_verts.index()\n"),
+    ("pdx_blender/blender_import_export.py",
+     "                    i = export_verts.index(new_vert)\n",
+     "                    i = vert_index[new_vert]\n"),
+    ("pdx_blender/blender_import_export.py",
+     "                export_verts.append(new_vert)\n",
+     "                export_verts.append(new_vert)\n"
+     "                vert_index.setdefault(new_vert, len(export_verts) - 1)\n"),
+    ("pdx_blender/blender_import_export.py",
+     '    new_shader.shadow_method = "CLIP"\n    new_shader.blend_method = "CLIP"\n',
+     '    for _attr in ("shadow_method", "blend_method"):  # vic3te patch: gone from Material in Blender 5\n'
+     "        try:\n"
+     '            setattr(new_shader, _attr, "CLIP")\n'
+     "        except (AttributeError, TypeError):\n"
+     "            pass\n"),
+]
+
+TARGETS = {
+    "weapons_modern": dict(atlas="te_naval_weapons_modern", folder="te_weapons_modern",
+                           meshes=["te_gun_naval_127", "te_ciws"], needs=None),
+    "destroyer_modern": dict(atlas="te_destroyer_modern", folder="te_destroyer_modern",
+                             meshes=["te_destroyer_modern_base", "te_destroyer_modern_hull"],
+                             needs="weapons_modern"),
+}
+
+
+def local_paths() -> dict:
+    p = REPO / "paths.local.json"
+    if not p.exists():  # a worktree may not carry its own copy
+        main = subprocess.run(["git", "-C", str(REPO), "worktree", "list", "--porcelain"],
+                              capture_output=True, text=True).stdout.split("\n")[0].removeprefix("worktree ")
+        p = Path(main) / "paths.local.json"
+    return json.loads(p.read_text()) if p.exists() else {}
+
+
+def find_blender() -> str:
+    cfg = os.environ.get("VIC3_BLENDER") or local_paths().get("blender_exe")
+    if cfg:
+        return cfg
+    on_path = shutil.which("blender")
+    if on_path:
+        return on_path
+    found = sorted(glob.glob("/mnt/*/blender*/**/blender.exe", recursive=True)
+                   + glob.glob("/mnt/c/Program Files/Blender Foundation/*/blender.exe"))
+    if found:
+        return found[-1]
+    sys.exit("No Blender found: set VIC3_BLENDER or blender_exe in paths.local.json")
+
+
+def native(path: Path, blender: str) -> str:
+    """The path as the Blender binary will see it (Windows form for a .exe under WSL)."""
+    if blender.lower().endswith(".exe"):
+        return subprocess.run(["wslpath", "-w", str(path)], capture_output=True, text=True,
+                              check=True).stdout.strip()
+    return str(path)
+
+
+def work_dir() -> Path:
+    cfg = os.environ.get("VIC3_SHIP_MODEL_WORK") or local_paths().get("ship_model_work_dir")
+    work = Path(cfg) if cfg else REPO / ".ship_model_build"
+    work.mkdir(parents=True, exist_ok=True)
+    return work
+
+
+def ensure_io_pdx_mesh(work: Path) -> Path:
+    parent = work / "vendor"
+    pkg = parent / "io_pdx_mesh"
+    stamp = pkg / ".vic3te_patched"
+    if stamp.exists() and stamp.read_text().strip() == IO_PDX_COMMIT:
+        return parent
+    if pkg.exists():
+        shutil.rmtree(pkg)
+    url = f"https://codeload.github.com/{IO_PDX_REPO}/tar.gz/{IO_PDX_COMMIT}"
+    print("fetching", url)
+    with urllib.request.urlopen(url, timeout=60) as resp:
+        data = resp.read()
+    pkg.mkdir(parents=True)
+    with tarfile.open(fileobj=io.BytesIO(data), mode="r:gz") as tar:
+        members = []
+        for m in tar.getmembers():
+            parts = m.name.split("/", 1)
+            if len(parts) == 2 and parts[1]:
+                m.name = parts[1]
+                members.append(m)
+        tar.extractall(pkg, members=members, filter="data")
+    for rel, old, new in IO_PDX_PATCHES:
+        f = pkg / rel
+        text = f.read_text(encoding="utf-8")
+        if text.count(old) != 1:
+            sys.exit(f"io_pdx_mesh patch no longer applies to {rel}: {old.strip()[:60]!r}")
+        f.write_text(text.replace(old, new), encoding="utf-8", newline="")
+    stamp.write_text(IO_PDX_COMMIT + "\n")
+    return parent
+
+
+def run_blender(blender: str, script: Path, args: list[str], log: Path) -> None:
+    cmd = [blender, "-b", "--factory-startup", "-P", native(script, blender), "--", *args]
+    with open(log, "w", encoding="utf-8") as fh:
+        proc = subprocess.run(cmd, stdout=fh, stderr=subprocess.STDOUT, timeout=1800)
+    text = log.read_text(encoding="utf-8", errors="replace")
+    if proc.returncode != 0 or "Traceback" in text:
+        print(text[-4000:])
+        sys.exit(f"Blender failed on {script.name}; full log: {log}")
+
+
+def build(target: str, blender: str, work: Path, vendor: Path, size: int | None) -> None:
+    spec = TARGETS[target]
+    args = [target, native(work, blender), native(vendor, blender)] + ([str(size)] if size else [])
+    log = work / f"{target}.log"
+    run_blender(blender, HERE / "blender_build.py", args, log)
+    if f"BUILD DONE {target}" not in log.read_text(encoding="utf-8", errors="replace"):
+        sys.exit(f"Blender stopped before finishing {target}; see {log}")
+    sys.path.insert(0, str(HERE))
+    import bake_to_dds
+    out = NAVY / spec["folder"]
+    bake_to_dds.main(work, spec["atlas"], out)
+    for mesh in spec["meshes"]:
+        shutil.copyfile(work / f"{mesh}.mesh", out / f"{mesh}.mesh")
+        print(f"installed {out / (mesh + '.mesh')} ({(out / (mesh + '.mesh')).stat().st_size // 1024} KB)")
+
+
+def preview(target: str, blender: str, work: Path, vendor: Path) -> None:
+    """Render the assembled ship: base, hull on root, each weapon on its locator."""
+    if target != "destroyer_modern":
+        print("--preview renders ships only")
+        return
+    sys.path.insert(0, str(HERE / "models"))
+    import destroyer_modern as model
+    weapons = NAVY / TARGETS["weapons_modern"]["folder"]
+    ship = NAVY / TARGETS[target]["folder"]
+    asset = native(ship / f"{model.NAME}.asset", blender)
+    parts = [
+        dict(mesh=native(ship / f"{model.NAME}_base.mesh", blender), asset=asset,
+             pdxmesh=f"{model.NAME}_base_mesh", base=True),
+        dict(mesh=native(ship / f"{model.NAME}_hull.mesh", blender), asset=asset,
+             pdxmesh=f"{model.NAME}_hull_mesh", at="root"),
+    ]
+    for loc, part in model.MOUNTS.items():
+        parts.append(dict(mesh=native(weapons / f"{part}.mesh", blender),
+                          asset=native(weapons / "te_weapons_modern.asset", blender),
+                          pdxmesh=f"{part}_mesh", at=loc))
+    out = work / "preview" / target
+    spec_path = work / f"preview_{target}.json"
+    spec_path.write_text(json.dumps(dict(out=native(out, blender), parts=parts,
+                                         io_pdx_mesh_parent=native(vendor, blender)), indent=1))
+    run_blender(blender, HERE / "preview.py", [native(spec_path, blender)], work / f"preview_{target}.log")
+    print("previews in", out)
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("target", choices=sorted(TARGETS))
+    ap.add_argument("--preview", action="store_true", help="render the assembled ship afterwards")
+    ap.add_argument("--size", type=int, help="atlas size in pixels (default: the target's own)")
+    a = ap.parse_args()
+    blender = find_blender()
+    work = work_dir()
+    vendor = ensure_io_pdx_mesh(work)
+    needs = TARGETS[a.target]["needs"]
+    if needs and not all((work / f"{m}.mesh").exists() for m in TARGETS[needs]["meshes"]):
+        build(needs, blender, work, vendor, None)
+    build(a.target, blender, work, vendor, a.size)
+    if a.preview:
+        preview(a.target, blender, work, vendor)
+
+
+if __name__ == "__main__":
+    main()
