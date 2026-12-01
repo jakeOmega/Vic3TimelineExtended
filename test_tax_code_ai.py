@@ -127,6 +127,14 @@ LOG_VERBS = {
     "bill_rescheduled": "ai_bill_rescheduled",
 }
 LOG_REASONS = ("support", "legitimacy", "slots", "authority", "patience", "draft")
+
+
+def log_call(verb):
+    """The call that logs a verb's line: te_tax_ai_log with WHAT, one effect for every verb but the waiting one, whose
+    line names its reason too (2026-11-30: the game stops loading past about 8,190 scripted effects)."""
+    if verb == "waiting_legitimacy_native_level":
+        return f"te_tax_ai_log_{verb} = yes"
+    return f"te_tax_ai_log = {{ WHAT = {verb} }}"
 LOG_FIELDS = ("tpl", "R", "D", "G", "def", "sur")
 STAMP = ("month=[SCOPE.ScriptValue('te_history_month_index')|0] date=[TimeKeeper.GetCurrentDate.GetString] "
          "country=[THIS.GetCountry.GetNameNoFormatting]")
@@ -582,7 +590,7 @@ class AiDispatchTest(unittest.TestCase):
         promises = step.index("te_tax_ai_manage_promises = yes")
         self.assertLess(packages, promises)
         # The signals line is the console's (Task 22), no longer the step's.
-        self.assertNotIn("te_tax_ai_log_step", step)
+        self.assertNotIn("WHAT = step", step)
 
 
 class AiLogTest(unittest.TestCase):
@@ -591,8 +599,14 @@ class AiLogTest(unittest.TestCase):
         cls.text = read(AI_EFFECTS)
         cls.values = set(re.findall(r"(?m)^(\w+) = ", read(AI_VALUES)))
 
-    def lines(self, name):
-        return re.findall(r'debug_log = "([^"]*)"', block(self.text, name))
+    def lines(self, call):
+        """The lines a call logs: its effect with the arguments filled in, as the engine fills a parameterized one
+        (since 1.15 inside a quoted string too: scripting_best_practices.md, "1.15: quoted arguments")."""
+        name, _, rest = call.partition(" = ")
+        body = block(self.text, name)
+        for key, value in re.findall(r"(\w+) = (\w+)", rest.strip("{} ") if rest != "yes" else ""):
+            body = body.replace(f"${key}$", value)
+        return re.findall(r'debug_log = "([^"]*)"', body)
 
     def check(self, name, head):
         lines = self.lines(name)
@@ -606,16 +620,16 @@ class AiLogTest(unittest.TestCase):
         self.assertTrue(line.endswith(STAMP), line[-80:])
         self.assertNotIn("$", line)
 
-    def test_one_effect_per_verb(self):
+    def test_one_line_per_verb(self):
         for verb, head in LOG_VERBS.items():
             with self.subTest(verb=verb):
-                self.check(f"te_tax_ai_log_{verb}", head)
+                self.check(log_call(verb), head)
 
-    def test_one_effect_per_withdrawal_and_no_viable_reason(self):
+    def test_one_line_per_withdrawal_and_no_viable_reason(self):
         for reason in LOG_REASONS:
             for kind in ("withdrawn", "no_viable"):
                 with self.subTest(kind=kind, reason=reason):
-                    self.check(f"te_tax_ai_log_{kind}_{reason}", f"ai_{kind} reason={reason}")
+                    self.check(f"te_tax_ai_log_{kind} = {{ REASON = {reason} }}", f"ai_{kind} reason={reason}")
 
 
 class AiGateTest(unittest.TestCase):
@@ -624,7 +638,7 @@ class AiGateTest(unittest.TestCase):
         effects_text = read(AI_EFFECTS)
         for name in ("te_tax_ai_update_streaks", "te_tax_ai_dispatch", "te_tax_ai_step", "te_tax_ai_reset_bill_state",
                      "te_tax_ai_manage_packages", "te_tax_ai_manage_promises", "te_tax_ai_manage_bill",
-                     "te_tax_ai_withdraw", *(f"te_tax_ai_withdraw_{reason}" for reason in WITHDRAW_REASONS),
+                     "te_tax_ai_withdraw", "te_tax_ai_withdraw_for",
                      *INITIATIVE_EFFECTS):
             with self.subTest(name=name):
                 head = flat(block(effects_text, name))[:120]
@@ -755,9 +769,9 @@ class AiPromiseTest(unittest.TestCase):
         for slot in ("a", "b"):
             with self.subTest(slot=slot):
                 self.assertIn(f"if = {{ limit = {{ te_tax_can_package_reschedule = {{ SLOT = {slot} }} }} "
-                              f"te_tax_cmd_package_reschedule = {{ SLOT = {slot} }} te_tax_ai_log_rescheduled = yes }} "
+                              f"te_tax_cmd_package_reschedule = {{ SLOT = {slot} }} te_tax_ai_log = {{ WHAT = rescheduled }} }} "
                               f"else_if = {{ limit = {{ te_tax_can_package_release = {{ SLOT = {slot} }} }} "
-                              f"te_tax_cmd_package_release = {{ SLOT = {slot} }} te_tax_ai_log_released = yes }}", body)
+                              f"te_tax_cmd_package_release = {{ SLOT = {slot} }} te_tax_ai_log = {{ WHAT = released }} }}", body)
         self.assertLess(body.index("SLOT = a"), body.index("SLOT = b"))
 
     def test_at_risk_is_the_next_check_breaching_a_promise_in_force(self):
@@ -879,7 +893,7 @@ class AiPromiseTest(unittest.TestCase):
 
     def test_the_enactment_and_renegotiation_lines_name_the_promise_and_the_signals(self):
         views = set(re.findall(r"(?m)^(\w+) = ", read(GEN_VALUES)))
-        step = re.findall(r'debug_log = "([^"]*)"', block(self.ai, "te_tax_ai_log_step"))[0]
+        step = re.findall(r'debug_log = "([^"]*)"', block(self.ai, "te_tax_ai_log").replace("$WHAT$", "step"))[0]
         signals = step[len("TE_TAX ai_step "):]
         for family, head in (("enacted", "ai_obl_enacted"), ("renegotiated", "ai_renegotiated")):
             for o in gen.OBLIGATION_SLOTS:
@@ -1201,8 +1215,8 @@ class AiBillTest(unittest.TestCase):
 
     def test_no_viable_logs_once_per_episode(self):
         for reason in WITHDRAW_REASONS:
-            body = block(self.ai, f"te_tax_ai_withdraw_{reason}")
-            call = body.index(f"te_tax_ai_log_no_viable_{reason} = yes")
+            body = block(self.ai, "te_tax_ai_withdraw_for").replace("$REASON$", reason)
+            call = body.index(f"te_tax_ai_log_no_viable = {{ REASON = {reason} }}")
             guard = enclosing_brace(body, call)
             with self.subTest(reason=reason):
                 self.assertRegex(body[:guard].rstrip(), r"(?<!\w)if =$")
@@ -1218,7 +1232,8 @@ class AiBillTest(unittest.TestCase):
     def test_the_reset_follows_pass_force_and_withdraw(self):
         # Ruling 2: for each, the reset runs in the branch of the command, after it.
         sites = [("pass", self.manage), ("force_through", self.manage)]
-        sites += [("withdraw", block(self.ai, f"te_tax_ai_withdraw_{reason}")) for reason in WITHDRAW_REASONS]
+        sites += [("withdraw", block(self.ai, "te_tax_ai_withdraw_for").replace("$REASON$", reason))
+                  for reason in WITHDRAW_REASONS]
         for cmd, text in sites:
             at = text.index(f"te_tax_cmd_{cmd} = yes")
             brace = enclosing_brace(text, at)
@@ -1252,15 +1267,15 @@ class AiBillTest(unittest.TestCase):
             "set_variable = { name = te_tax_ai_bill_month value = te_tax_ai_now } } "
             # Its due month came during debate: next month instead, then the chain may pass it.
             "if = { limit = { te_tax_can_reschedule = yes } te_tax_cmd_reschedule = yes "
-            "te_tax_ai_log_bill_rescheduled = yes } "
+            "te_tax_ai_log = { WHAT = bill_rescheduled } } "
             f"if = {{ limit = {{ te_tax_can_pass = yes }} te_tax_gen_ai_record_marks = yes {cooldown} "
-            "te_tax_cmd_pass = yes te_tax_ai_log_passed = yes te_tax_ai_reset_bill_state = yes } "
+            "te_tax_cmd_pass = yes te_tax_ai_log = { WHAT = passed } te_tax_ai_reset_bill_state = yes } "
             "else_if = { limit = { te_tax_ai_blocked_by_native_level = yes } "
             "set_variable = { name = te_tax_ai_retry value = 1 } te_tax_ai_log_waiting_legitimacy_native_level = yes } "
             "else_if = { limit = { te_tax_ai_offer_available = yes } te_tax_gen_ai_accept_offer = yes } "
             "else_if = { limit = { te_tax_ai_emergency = yes te_tax_can_force_through = yes } "
             f"if = {{ limit = {{ te_tax_can_force_through = yes }} te_tax_gen_ai_record_marks = yes {cooldown} "
-            "te_tax_cmd_force_through = yes te_tax_ai_log_forced = yes te_tax_ai_reset_bill_state = yes } } "
+            "te_tax_cmd_force_through = yes te_tax_ai_log = { WHAT = forced } te_tax_ai_reset_bill_state = yes } } "
             "else_if = { limit = { OR = { te_tax_ai_bill_hopeless = yes te_tax_ai_bill_age >= te_tax_ai_bill_patience } } "
             "te_tax_ai_withdraw = yes } }"))
 
@@ -1370,30 +1385,30 @@ class AiBillTest(unittest.TestCase):
             "set_variable = { name = te_tax_ai_offer_count value = 0 } } "
             "change_variable = { name = te_tax_ai_offer_count add = 1 } "
             "set_variable = { name = te_tax_ai_offer_month value = te_tax_ai_now } "
-            "te_tax_ai_log_accepted = yes trigger_event = { id = te_tax.8 days = 1 } }"))
+            "te_tax_ai_log = { WHAT = accepted } trigger_event = { id = te_tax.8 days = 1 } }"))
 
     def test_the_withdrawal_reason_follows_the_rule(self):
         self.assertEqual(flat(block(self.ai, "te_tax_ai_withdraw")), (
             "if = { limit = { te_tax_code_full = yes } "
-            "if = { limit = { legitimacy < te_tax_passage_legitimacy } te_tax_ai_withdraw_legitimacy = yes } "
+            "if = { limit = { legitimacy < te_tax_passage_legitimacy } te_tax_ai_withdraw_for = { REASON = legitimacy } } "
             "else_if = { limit = { NOT = { OR = { var:te_tax_pa_on = 0 var:te_tax_pb_on = 0 } } } "
-            "te_tax_ai_withdraw_slots = yes } "
-            "else_if = { limit = { te_tax_ai_force_blocked_by_authority = yes } te_tax_ai_withdraw_authority = yes } "
-            "else_if = { limit = { te_tax_ai_bill_hopeless = yes } te_tax_ai_withdraw_support = yes } "
+            "te_tax_ai_withdraw_for = { REASON = slots } } "
+            "else_if = { limit = { te_tax_ai_force_blocked_by_authority = yes } te_tax_ai_withdraw_for = { REASON = authority } } "
+            "else_if = { limit = { te_tax_ai_bill_hopeless = yes } te_tax_ai_withdraw_for = { REASON = support } } "
             # Minor 1: patience only for a bill open that long, so a caller outside the manager
             # never logs patience for a bill that just opened.
-            "else_if = { limit = { te_tax_ai_bill_age >= te_tax_ai_bill_patience } te_tax_ai_withdraw_patience = yes } "
-            "else = { te_tax_ai_withdraw_support = yes } }"))
+            "else_if = { limit = { te_tax_ai_bill_age >= te_tax_ai_bill_patience } te_tax_ai_withdraw_for = { REASON = patience } } "
+            "else = { te_tax_ai_withdraw_for = { REASON = support } } }"))
 
     def test_each_withdrawal_closes_cools_down_logs_and_resets(self):
         for reason in WITHDRAW_REASONS:
             with self.subTest(reason=reason):
-                self.assertEqual(flat(block(self.ai, f"te_tax_ai_withdraw_{reason}")), (
+                self.assertEqual(flat(block(self.ai, "te_tax_ai_withdraw_for").replace("$REASON$", reason)), (
                     "if = { limit = { te_tax_code_full = yes } if = { limit = { te_tax_can_withdraw = yes } "
                     "te_tax_cmd_withdraw = yes "
                     "set_variable = { name = te_tax_ai_next_month value = te_tax_ai_cooldown_after_withdrawal } "
-                    f"te_tax_ai_log_withdrawn_{reason} = yes "
-                    f"if = {{ limit = {{ var:te_tax_ai_noviable = 0 }} te_tax_ai_log_no_viable_{reason} = yes }} "
+                    f"te_tax_ai_log_withdrawn = {{ REASON = {reason} }} "
+                    f"if = {{ limit = {{ var:te_tax_ai_noviable = 0 }} te_tax_ai_log_no_viable = {{ REASON = {reason} }} }} "
                     "te_tax_ai_reset_bill_state = yes set_variable = { name = te_tax_ai_noviable value = 1 } } }"))
 
     def test_the_parts_are_called_only_where_the_rules_say(self):
@@ -1404,9 +1419,10 @@ class AiBillTest(unittest.TestCase):
         for reason in WITHDRAW_REASONS:
             with self.subTest(reason=reason):
                 # support: hopeless, and the fallback.
-                self.assertEqual(callers(rf"\bte_tax_ai_withdraw_{reason} = yes"),
-                                 {"te_tax_ai_effects.txt": 2 if reason == "support" else 1})
-                self.assertIn(f"te_tax_ai_withdraw_{reason} = yes", block(self.ai, "te_tax_ai_withdraw"))
+                call = f"te_tax_ai_withdraw_for = {{ REASON = {reason} }}"
+                self.assertEqual(callers(re.escape(call)), {"te_tax_ai_effects.txt": 2 if reason == "support" else 1})
+                self.assertIn(call, block(self.ai, "te_tax_ai_withdraw"))
+        self.assertEqual(callers(r"\bte_tax_ai_withdraw_for = "), {"te_tax_ai_effects.txt": 1 + len(WITHDRAW_REASONS) + 1})
         self.assertIn("te_tax_ai_withdraw = yes", self.manage)
 
     def test_the_clout_of_a_present_non_marginal_group_or_minus_one(self):
@@ -1730,7 +1746,8 @@ class AiInitiativeTest(unittest.TestCase):
         failure = "set_variable = { name = te_tax_ai_next_month value = te_tax_ai_cooldown_after_withdrawal }"
         passed = "set_variable = { name = te_tax_ai_next_month value = te_tax_ai_cooldown_after_pass }"
         text = flat(self.ai)
-        for write, then, count in ((failure, "set_variable = { name = te_tax_ai_noviable value = 1 }", 6),
+        # the withdrawal (te_tax_ai_withdraw_for, every reason's) and a refused draft
+        for write, then, count in ((failure, "set_variable = { name = te_tax_ai_noviable value = 1 }", 2),
                                    (passed, "te_tax_ai_reset_bill_state = yes", 2)):
             found = [m.start() for m in re.finditer(re.escape(write), text)]
             self.assertEqual(len(found), count, write)
@@ -1742,11 +1759,11 @@ class AiInitiativeTest(unittest.TestCase):
         self.assertEqual(RESET["te_tax_ai_noviable"], "0")
         # Nothing else in common/ writes the cooldown (the init's guarded sentinel aside).
         self.assertEqual(callers(r"name = te_tax_ai_next_month value = te_tax_ai_cooldown"),
-                         {"te_tax_ai_effects.txt": 8})
+                         {"te_tax_ai_effects.txt": 4})
         # Plus the console's te_tax_debug.4 (Task 22), which clears the cooldown to the
         # sentinel together with the marker (test_tax_code_console.py).
         self.assertEqual(callers(r"name = te_tax_ai_next_month value"),
-                         {"te_tax_ai_effects.txt": 8, "te_tax_state_effects.txt": 1,
+                         {"te_tax_ai_effects.txt": 4, "te_tax_state_effects.txt": 1,
                           "te_tax_debug_events.txt": 1})
 
     # -- templates -----------------------------------------------------------------
@@ -1901,13 +1918,13 @@ class AiInitiativeTest(unittest.TestCase):
             "if = { limit = { te_tax_can_draft_discard = yes } te_tax_cmd_draft_discard = yes } "
             "if = { limit = { te_tax_bill_active = yes } "
             "set_variable = { name = te_tax_ai_bill_month value = te_tax_ai_now } "
-            "te_tax_ai_log_introduced = yes "
+            "te_tax_ai_log = { WHAT = introduced } "
             "if = { limit = { te_tax_ai_bill_hopeless = yes } te_tax_ai_withdraw = yes } } "
             # Refused: no bill to withdraw; the failure cooldown, a line, and the episode's one no-viable.
             "else = { "
             "set_variable = { name = te_tax_ai_next_month value = te_tax_ai_cooldown_after_withdrawal } "
-            "te_tax_ai_log_withdrawn_draft = yes "
-            "if = { limit = { var:te_tax_ai_noviable = 0 } te_tax_ai_log_no_viable_draft = yes } "
+            "te_tax_ai_log_withdrawn = { REASON = draft } "
+            "if = { limit = { var:te_tax_ai_noviable = 0 } te_tax_ai_log_no_viable = { REASON = draft } } "
             "set_variable = { name = te_tax_ai_noviable value = 1 } "
             # No bill: no template.
             "set_variable = { name = te_tax_ai_tpl value = 0 } } }"))

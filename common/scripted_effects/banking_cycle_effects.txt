@@ -1626,12 +1626,12 @@ banking_crash_check_overdrawn_interventions = {
 		}
 		else_if = {
 			limit = { banking_tool_fx_surrender_active = yes }
-			banking_effect_cb_disable_fx_surrender = yes
+			banking_effect_tool_off = { TOOL = cb_fx_surrender MODIFIER = banking_fx_surrender }
 			banking_overdraft_told = { TOOL = banking_fx_surrender }
 		}
 		else_if = {
 			limit = { banking_tool_restrict_inflows_active = yes }
-			banking_effect_cb_disable_restrict_inflows = yes
+			banking_effect_tool_off = { TOOL = cb_restrict_inflows MODIFIER = banking_restrict_inflows }
 			banking_overdraft_told = { TOOL = banking_restrict_inflows }
 		}
 		else_if = {
