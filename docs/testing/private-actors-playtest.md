@@ -1673,8 +1673,9 @@ and § The State Card.
     Interventionism or Dirigiste Policy (each naming the law in force); Grievance; held to 100. Greyed with a reason a
     condition: not enough Favor, its investment already leaning to a state, nothing it can build there; under Command
     Economy or Cooperative Ownership the one reason "our firms keep no money of their own". The reasons hold no line
-    of debug text, and a firm that qualifies shows every reason met (the line's firm and state are saved inside the
-    first two reasons: were the saves not to reach the later ones, every firm would read greyed).
+    of debug text, and a firm that qualifies shows every reason met (the line's firm and state are saved bare, before
+    the reasons, as vanilla saves a scope before the reason that reads it; if a stray line shows above the reasons,
+    that save is what prints it).
 368. **The lean.** Click: the firm's Favor falls by the price, the ledger says "leans its investment to <state> for ten
     years at its government's request, for N Favor", and the firm's Favors card says "Invests in <state> at our request:
     120 months left". Over the next years, watch the private construction queue in that state against a like state:

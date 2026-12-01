@@ -593,22 +593,22 @@ class ReviewFixesTest(unittest.TestCase):
         self.assertNotIn("global_var:te_pa_sc_fv_inv_state = {", read_)
         self.assertEqual(read_.count("global_var:te_pa_sc_fv_inv_state ?= {"), 2)
 
-    def test_the_line_saves_inside_its_reasons(self):
-        # finding 6: every top-level clause of the line's button is a reason (custom_tooltip) or a helper that gives
-        # one; the firm and the state are saved inside the first two reasons, before the reads after them
+    def test_the_line_saves_its_scopes_before_the_reasons_that_read_them(self):
+        # The review's finding 6 asked for the saves inside the first two reasons. Nothing in vanilla or in the mod
+        # saves a scope inside a custom_tooltip and reads it after the block; vanilla saves it bare, before the
+        # custom_tooltip that reads it (00_character_interactions.txt, most_desired_law). Were a save inside not to
+        # reach, every firm's button would be greyed for good, so the saves stay first and at the top level.
         line = parse(TR)["te_pa_fv_can_inv_line"][1]
         tops = [k for k, _ in items(line)]
-        self.assertEqual(tops[:2], ["custom_tooltip", "custom_tooltip"])
-        self.assertLessEqual(set(tops), {"custom_tooltip", "te_pa_fv_owned_ok", "trigger_if"})
-        first, second = [v for k, v in items(line) if k == "custom_tooltip"][:2]
-        self.assertEqual(first["text"], ("=", "te_pa_posture_ours_tt"))
-        self.assertEqual(second["text"], ("=", "te_pa_fv_inv_state_ours_tt"))
+        self.assertEqual(tops[0], "scope:te_pa_ih_line")
+        self.assertLessEqual(set(tops[1:]), {"custom_tooltip", "te_pa_fv_owned_ok", "trigger_if"})
         flat_line = flat(block(TR, "te_pa_fv_can_inv_line"))
-        firm = "scope:te_pa_ih_line ?= { var:te_pa_ih_firm ?= { save_temporary_scope_as = te_pa_fv_inv_firm } }"
-        state = "scope:te_pa_ih_line ?= { var:te_pa_ih_state ?= { save_temporary_scope_as = te_pa_fv_inv_st } }"
-        self.assertLess(flat_line.index(firm), flat_line.index("exists = scope:te_pa_fv_inv_firm"))
-        self.assertLess(flat_line.index("text = te_pa_fv_inv_state_ours_tt"), flat_line.index(state))
-        self.assertLess(flat_line.index(state), flat_line.index("scope:te_pa_fv_inv_st ?= { exists = owner"))
+        saves = ("scope:te_pa_ih_line ?= { var:te_pa_ih_firm ?= { save_temporary_scope_as = te_pa_fv_inv_firm } "
+                 "var:te_pa_ih_state ?= { save_temporary_scope_as = te_pa_fv_inv_st } }")
+        self.assertIn(saves, flat_line)
+        self.assertLess(flat_line.index(saves), flat_line.index("custom_tooltip"))
+        for reason in re.findall(r"custom_tooltip = \{[^{}]*(?:\{[^{}]*(?:\{[^{}]*\}[^{}]*)*\}[^{}]*)*\}", flat_line):
+            self.assertNotIn("save_temporary_scope_as", reason)
 
     def test_the_welfare_text_says_what_the_spend_does(self):
         # finding 7: the spend founds or grows a company town (te_pa_welfare_paid runs te_pa_town_from_welfare), and the

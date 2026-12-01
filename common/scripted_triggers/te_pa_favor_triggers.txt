@@ -455,14 +455,20 @@ te_pa_fv_inv_list_shown = {
 }
 
 # Country scope (ROOT the player), a line's button (te_pa_fv_inv_sgui; scope:te_pa_ih_line the line: te_pa_ih_firm,
-# te_pa_ih_state). One custom_tooltip a condition. The line's firm is saved inside the first and its state inside the
-# second, for the reads after them: a container trigger outside a custom_tooltip would be laid out in the greyed
-# reasons as debug text (scripting_best_practices.md § Script Containers, rule 6). F9: where its firms keep no money,
-# that is the one reason given.
+# te_pa_ih_state). One custom_tooltip a condition, after the two saves at the top (the comment inside says why they
+# are there). F9: where its firms keep no money, that is the one reason given.
 te_pa_fv_can_inv_line = {
+	# The firm and the state are saved here, bare and before the reasons that read them, as vanilla saves a scope
+	# before the custom_tooltip that reads it (common/character_interactions/00_character_interactions.txt,
+	# most_desired_law). A review asked for the saves inside the first two reasons, to keep a stray line out of the
+	# greyed hover; nothing in vanilla or in this mod saves a scope inside a custom_tooltip and reads it after, and
+	# were such a save not to reach, every firm's button would be greyed for good. The hover is play-test item 367.
+	scope:te_pa_ih_line ?= {
+		var:te_pa_ih_firm ?= { save_temporary_scope_as = te_pa_fv_inv_firm }
+		var:te_pa_ih_state ?= { save_temporary_scope_as = te_pa_fv_inv_st }
+	}
 	custom_tooltip = {
 		text = te_pa_posture_ours_tt
-		scope:te_pa_ih_line ?= { var:te_pa_ih_firm ?= { save_temporary_scope_as = te_pa_fv_inv_firm } }
 		exists = scope:te_pa_fv_inv_firm
 		scope:te_pa_fv_inv_firm = {
 			has_variable = te_pa_init
@@ -471,7 +477,6 @@ te_pa_fv_can_inv_line = {
 	}
 	custom_tooltip = {
 		text = te_pa_fv_inv_state_ours_tt
-		scope:te_pa_ih_line ?= { var:te_pa_ih_state ?= { save_temporary_scope_as = te_pa_fv_inv_st } }
 		scope:te_pa_fv_inv_st ?= {
 			exists = owner
 			owner = root
