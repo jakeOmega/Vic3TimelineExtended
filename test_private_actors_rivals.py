@@ -455,6 +455,16 @@ class CompetitorTest(unittest.TestCase):
         self.assertGreater(one_side, 0)
         self.assertGreater(both_only, 0)
 
+    def test_the_play_test_pairs(self):
+        # Items 390 and 393 name these, read from the generated file rather than the rule: the Hudson's Bay Company may
+        # extend into the food industry Arthur Guinness works; Allatini Mills and the Ottoman Tobacco Company share
+        # only the Integrated Biorefinery, an extension of both.
+        for a, t in (("company_hbc", "company_guinness"), ("company_guinness", "company_hbc")):
+            self.assertTrue(self.competes(a, t), (a, t))
+        for a, t in (("company_allatini_mills", "company_ottoman_tobacco_regie"),
+                     ("company_ottoman_tobacco_regie", "company_allatini_mills")):
+            self.assertFalse(self.competes(a, t), (a, t))
+
 
 class VerbTest(unittest.TestCase):
     """The four verbs: their users, their gates, their price, once a year."""

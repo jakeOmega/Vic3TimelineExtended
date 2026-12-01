@@ -1942,9 +1942,10 @@ it now happens, and not too often.
 
 390. **A competitor by a shared building type.** In Great Britain with the Hudson's Bay Company and Arthur Guinness Son &
     Co. both firms (the first may extend into the food industry the second works), one seeking Dominance with Funds
-    over a year's accrual plus a year's upkeep and Boldness 0 or more, the other holding a cartel above the ceiling a
-    press would leave: at the first one's turn the ledger has "undercuts the cartel of <firm> in <good> … (a
-    competitor; its goal is Dominance)". Console: set `te_pa_goal` to 5 on the attacker.
+    over a year's accrual plus a year's upkeep and Boldness 0 or more, the other holding a cartel the state knows of
+    (a secret one gets line 231, which names neither firm nor a reason) above the ceiling a press would leave: at the
+    first one's turn the ledger has "undercuts the cartel of <firm> in <good> … (a competitor; its goal is
+    Dominance)". Console: set `te_pa_goal` to 5 on the attacker.
 391. **Press War against a competitor.** The same pair, the target's cartel at the cap or gone and both holding a press,
     with no law being enacted and no petition before the government: "wages a press war on the paper of <firm> … (a
     competitor; its goal is …)". A firm whose press was discredited in the last twelve months wages none, and a firm
@@ -1954,7 +1955,9 @@ it now happens, and not too often.
     competitor on its own side of that law, the line reads "(a competitor; …)".
 393. **An extension both may take makes no rivals.** In Turkey, Allatini Mills and the Ottoman Tobacco Company (whose
     only shared building is the Integrated Biorefinery, which neither works) never press each other as competitors:
-    no line 230, 232 or 234 between them that reads "a competitor".
+    no line 230 or 232 between them that reads "a competitor", and no line 233 or 234 between them at all (Hire Away
+    Its Researchers and Stir Up Its Town press only a competitor). A 234 line shows no reason, and no author until it
+    is exposed: read the town's `te_pa_rv_town_by` on the console.
 394. **How often.** In an observer run to 1900 or later, count lines 230 to 234 by decade in the probe's routine tier
     (`ai_probe_report.py`): the aim is a few a decade across the large economies by the 1880s and 1890s, more as
     countries gain firms, where the run of 2026-12-01 had none. Note any pair that presses each other every year for

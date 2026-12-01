@@ -119,9 +119,9 @@ te_pa_act = {
 	# whatever the kind (each trigger waits on te_pa_rv_again, which the first that runs sets): Undercut the Cartel
 	# (Cheaper Inputs, Dominance, A Protected Market), Press War (A Friendly Law, or a stance of weight 2; Dominance or A
 	# Protected Market against a competitor), Hire Away Its Researchers (A Technical Lead), Stir Up Its Town (Dominance,
-	# A Protected Market; secret). None notes a
-	# shortage of Funds (te_pa_note_short): a firm presses a rival with money it has no better use for, and never saves
-	# up for it, so a move it cannot afford leaves the turn's roll-over to points as it was.
+	# A Protected Market; secret). None notes a shortage of Funds (te_pa_note_short): a firm presses a rival with money
+	# it has no better use for, and never saves up for it, so a move it cannot afford leaves the turn's roll-over to
+	# points as it was.
 	if = {
 		limit = { te_pa_can_undercut = yes }
 		te_pa_do_undercut = yes
