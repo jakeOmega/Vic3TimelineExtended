@@ -21468,9 +21468,11 @@ te_pa_patronage_ig_trade_unions = {
 
 # The campaign for a law (the third pass's laws track, L1): the firms' money behind a political movement or against it,
 # one country modifier a movement type whose pop-support modifier is registered (Plan.fundable_movements). It moves
-# the movement's pull on pops in every state of the country by at most camp_mv_cap, applied with the country's signed
-# total for the movement over its full figure, -1 to 1 (te_pa_gen_mvm_quarter, from the quarter only): money for it
-# and money against it cancel. A total decays once the money stops (te_pa_campaign_effects.txt).
+# the movement's pull on pops in every state of the country by at most camp_mv_cap_for for it and camp_mv_cap_against
+# against it: its value is the first, applied with the country's signed total for the movement over its full figure,
+# up to 1 for it and, scaled by against / for, down to -0.4 at these sizes against it (te_pa_gen_mvm_quarter, from
+# the quarter only): money for it and money against it cancel. A total decays once the money stops
+# (te_pa_campaign_effects.txt).
 
 te_pa_mvmoney_movement_anarchist = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds

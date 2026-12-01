@@ -2478,9 +2478,11 @@ PATRONAGE_MODIFIERS_PREAMBLE = """\
 MOVEMENT_MONEY_MODIFIERS_PREAMBLE = """\
 # The campaign for a law (the third pass's laws track, L1): the firms' money behind a political movement or against it,
 # one country modifier a movement type whose pop-support modifier is registered (Plan.fundable_movements). It moves
-# the movement's pull on pops in every state of the country by at most camp_mv_cap, applied with the country's signed
-# total for the movement over its full figure, -1 to 1 (te_pa_gen_mvm_quarter, from the quarter only): money for it
-# and money against it cancel. A total decays once the money stops (te_pa_campaign_effects.txt).
+# the movement's pull on pops in every state of the country by at most camp_mv_cap_for for it and camp_mv_cap_against
+# against it: its value is the first, applied with the country's signed total for the movement over its full figure,
+# up to 1 for it and, scaled by against / for, down to -0.4 at these sizes against it (te_pa_gen_mvm_quarter, from
+# the quarter only): money for it and money against it cancel. A total decays once the money stops
+# (te_pa_campaign_effects.txt).
 """
 
 
@@ -2555,7 +2557,7 @@ def render_static_modifiers(plan: Plan) -> str:
         parts.append(_block([
             f"{MOVEMENT_MONEY_PREFIX}{m} = {{",
             f"\ticon = {MOVEMENT_MONEY_ICON}",
-            f"\t{MOVEMENT_SUPPORT.format(m)} = {_modifier_value(cfg.NUMBERS['camp_mv_cap'])}",
+            f"\t{MOVEMENT_SUPPORT.format(m)} = {_modifier_value(cfg.NUMBERS['camp_mv_cap_for'])}",
             "}",
         ]))
     return "\n".join(parts)
@@ -2763,8 +2765,8 @@ MOVEMENT_MONEY_PREAMBLE = """\
 # The campaign for a law's movement money (the third pass's laws track, L1; te_pa_campaign_effects.txt calls these).
 # One line or branch a movement type the money can move (Plan.fundable_movements; numbered as every movement is, by
 # key from 1, te_pa_gen_mv_n): the country's signed total for each (te_pa_mvt_<type>, units: money for it above 0,
-# against it below), its modifier's multiplier (te_pa_mvx_<type>, -1 to 1); on a firm, the signed units its secret
-# money bought each (te_pa_cmv_<type>), taken back on exposure. The per-type work is the hand-written helpers'
+# against it below), its modifier's multiplier (te_pa_mvx_<type>, -against/for to 1); on a firm, the signed units its
+# secret money bought each (te_pa_cmv_<type>), taken back on exposure. The per-type work is the hand-written helpers'
 # (te_pa_<x>_one = { MV N }); these only name every type.
 """
 

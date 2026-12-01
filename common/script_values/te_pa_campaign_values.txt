@@ -40,14 +40,23 @@ te_pa_camp_mv_min = 0.02
 # ---------------------------------------------------------------------------
 # Movement money (L1): the firms' campaign money behind a movement that stands for the law, or against one that stands
 # against it, kept as one signed total a movement type, as patronage is kept a group (te_pa_pat_full_units, _keep,
-# _floor): the generated te_pa_mvmoney_<movement> moves the movement's pull on pops by te_pa_gen_camp_mv_cap at the
-# full total, the total keeps te_pa_camp_mv_keep of itself each quarter, and goes below te_pa_camp_mv_floor either way.
+# _floor): the generated te_pa_mvmoney_<movement> moves the movement's pull on pops by te_pa_gen_camp_mv_cap_for (its
+# value) at the full total for it, and by te_pa_gen_camp_mv_cap_against at the full total against it (the multiplier
+# of a total against scaled by te_pa_camp_mv_against_scale); the total keeps te_pa_camp_mv_keep of itself each quarter,
+# and goes below te_pa_camp_mv_floor either way.
 # ---------------------------------------------------------------------------
 
 te_pa_camp_mv_full_units = 10
 te_pa_camp_mv_keep = 0.8
 te_pa_camp_mv_floor = 0.05
 te_pa_camp_mv_floor_neg = { value = te_pa_camp_mv_floor multiply = -1 }
+# Against is weaker than for (the owner, 2026-12-01: "I think the against direction should be fairly weak. The for
+# direction can be stronger."): the multiplier of a total against the movement is scaled by against / for, so its
+# full total moves the pull by the size against (te_pa_mvm_quarter_one). Both sizes in private_actors_config.NUMBERS.
+te_pa_camp_mv_against_scale = {
+	value = te_pa_gen_camp_mv_cap_against
+	divide = te_pa_gen_camp_mv_cap_for
+}
 
 # Company scope, a movement spend (te_pa_cm_mv_sign staged): what its secret part bought, signed.
 te_pa_v_cm_mv_sign = { value = 0 if = { limit = { has_variable = te_pa_cm_mv_sign } value = var:te_pa_cm_mv_sign } }
@@ -199,13 +208,14 @@ te_pa_pt_box_law_value = {
 # modifier's signed multiplier)
 # ---------------------------------------------------------------------------
 
-# The pull on pops the firms' money gives the movement, signed (te_pa_gen_camp_mv_cap at a multiplier of 1).
+# The pull on pops the firms' money gives the movement, signed: the modifier's value (te_pa_gen_camp_mv_cap_for) times
+# its multiplier, which is already scaled for money against.
 te_pa_pv_mv_support = {
 	value = 0
 	if = {
 		limit = { has_variable = te_pa_pv_mvx }
 		value = var:te_pa_pv_mvx
-		multiply = te_pa_gen_camp_mv_cap
+		multiply = te_pa_gen_camp_mv_cap_for
 	}
 }
 
@@ -214,8 +224,9 @@ te_pa_pv_mv_support = {
 # ---------------------------------------------------------------------------
 
 # law_camp_mv_modifier: how far the capital's reading moved from what the modifier should have moved it by (the
-# modifier's value, te_pa_gen_camp_mv_cap, times its multiplier), as a non-negative number (a sign flip, not abs = yes,
-# which the trigger catalog lacks), and the gap within which it passes.
+# modifier's value, te_pa_gen_camp_mv_cap_for, times its multiplier as applied, which for money against is already
+# scaled by te_pa_camp_mv_against_scale), as a non-negative number (a sign flip, not abs = yes, which the trigger
+# catalog lacks), and the gap within which it passes.
 te_pa_sc_cmm_gap_signed = {
 	value = 0
 	if = {
@@ -226,7 +237,7 @@ te_pa_sc_cmm_gap_signed = {
 		}
 		value = global_var:te_pa_sc_cmm_after
 		subtract = global_var:te_pa_sc_cmm_before
-		subtract = { value = global_var:te_pa_sc_cmm_mult multiply = te_pa_gen_camp_mv_cap }
+		subtract = { value = global_var:te_pa_sc_cmm_mult multiply = te_pa_gen_camp_mv_cap_for }
 	}
 }
 te_pa_sc_cmm_gap = {
@@ -234,3 +245,14 @@ te_pa_sc_cmm_gap = {
 	if = { limit = { te_pa_sc_cmm_gap_signed < 0 } multiply = -1 }
 }
 te_pa_sc_cmm_tolerance = 0.01
+# The check arms only where the modifier moves the reading by this much or more either way (te_pa_debug_camp_mv_arm),
+# so that a modifier that did nothing reads BROKEN: 0.025, the smallest move the check armed at before against had a
+# size of its own (one size, 0.25, at a multiplier of 0.1). As a multiplier of the modifier's value (the size for,
+# 0.25): 0.1, reached for money for it at a tenth of the full total and for money against it at a quarter of the full
+# total (the multiplier against is scaled by te_pa_camp_mv_against_scale, 0.4).
+te_pa_sc_cmm_min_move = 0.025
+te_pa_sc_cmm_min_mult = {
+	value = te_pa_sc_cmm_min_move
+	divide = te_pa_gen_camp_mv_cap_for
+}
+te_pa_sc_cmm_min_mult_neg = { value = te_pa_sc_cmm_min_mult multiply = -1 }

@@ -446,7 +446,8 @@ class MovementMoneyTest(unittest.TestCase):
         registered = set(json.loads((ROOT / "vanilla_parsed/common/modifier_types.json").read_text(encoding="utf-8")))
         for path in sorted((ROOT / "common/modifier_type_definitions").glob("*.txt")):
             registered |= set(re.findall(r"(?m)^(\w+) = \{", path.read_text(encoding="utf-8-sig")))
-        cap = cfg.NUMBERS["camp_mv_cap"]
+        # the modifier's value is the size for it (the size against is reached through the multiplier)
+        cap = cfg.NUMBERS["camp_mv_cap_for"]
         for movement, field in self.fields.items():
             with self.subTest(movement=movement):
                 self.assertEqual(field, f"state_pop_support_{movement}_mult")
@@ -500,6 +501,25 @@ class MovementMoneyTest(unittest.TestCase):
         self.assertIn("var:te_pa_mvt_$MV$ > te_pa_camp_mv_floor_neg", q)
         self.assertIn("change_variable = { name = te_pa_mvx_$MV$ divide = te_pa_camp_mv_full_units }", q)
         self.assertIn("clamp_variable = { name = te_pa_mvx_$MV$ max = 1 min = -1 }", q)
+        # against is weaker than for (the owner, 2026-12-01): after the clamp, a multiplier below 0 is scaled by
+        # against / for, so the full total against moves the pull by the size against
+        clamp = q.index("clamp_variable = { name = te_pa_mvx_$MV$ max = 1 min = -1 }")
+        below = q.index("limit = { var:te_pa_mvx_$MV$ < 0 }")
+        scaled = q.index("change_variable = { name = te_pa_mvx_$MV$ multiply = te_pa_camp_mv_against_scale }")
+        self.assertLess(clamp, below)
+        self.assertLess(below, scaled)
+        scale = re.sub(r"\s+", " ", block(CAMP_VALUES, "te_pa_camp_mv_against_scale")).strip()
+        self.assertEqual(scale, "te_pa_camp_mv_against_scale = { value = te_pa_gen_camp_mv_cap_against "
+                                "divide = te_pa_gen_camp_mv_cap_for")
+        # the owner, 2026-12-01: +25% for (the size both had before) and -10% against
+        self.assertEqual((cfg.NUMBERS["camp_mv_cap_for"], cfg.NUMBERS["camp_mv_cap_against"]), (0.25, 0.10))
+        self.assertNotIn("camp_mv_cap", cfg.NUMBERS)
+        # the readers of the modifier's size read the size for, the modifier's value: the Politics row and the
+        # self-check (the multiplier they read is already scaled)
+        for name in ("te_pa_pv_mv_support", "te_pa_sc_cmm_gap_signed"):
+            with self.subTest(reader=name):
+                self.assertIn("te_pa_gen_camp_mv_cap_for", block(CAMP_VALUES, name))
+                self.assertNotRegex(block(CAMP_VALUES, name), r"te_pa_gen_camp_mv_cap\b(?!_)")
         values = text(CAMP_VALUES)
         for name, number in (("te_pa_camp_mv_full_units", "10"), ("te_pa_camp_mv_keep", "0.8"),
                              ("te_pa_camp_mv_floor", "0.05")):
@@ -665,6 +685,17 @@ class SelfCheckTest(unittest.TestCase):
         arm = block(DEBUG_EFFECTS, "te_pa_debug_camp_mv_arm")
         self.assertTrue(arm.rstrip().endswith("te_pa_drop = { VAR = te_pa_mvn_$MV$ }"))
         self.assertIn("NOT = { has_global_variable = te_pa_sc_cmm_done }", arm)
+        # armed where the modifier moves the reading by te_pa_sc_cmm_min_move or more either way, the multiplier as
+        # applied (money against already scaled), so a modifier that did nothing cannot read OK
+        self.assertIn("var:te_pa_mvx_$MV$ >= te_pa_sc_cmm_min_mult", arm)
+        self.assertIn("var:te_pa_mvx_$MV$ <= te_pa_sc_cmm_min_mult_neg", arm)
+        values = text(CAMP_VALUES)
+        self.assertRegex(values, r"(?m)^te_pa_sc_cmm_min_move = 0\.025$")
+        self.assertRegex(values, r"(?m)^te_pa_sc_cmm_tolerance = 0\.01$")
+        self.assertIn("value = te_pa_sc_cmm_min_move divide = te_pa_gen_camp_mv_cap_for",
+                      re.sub(r"\s+", " ", block(CAMP_VALUES, "te_pa_sc_cmm_min_mult")))
+        # money against can arm it too: its full total moves the reading by the size against, at least the move
+        self.assertGreaterEqual(cfg.NUMBERS["camp_mv_cap_against"], 0.025)
         self.assertIn("te_pa_debug_camp_mv_read = yes", block(DEBUG_EFFECTS, "te_pa_debug_politics_monthly"))
         read = block(DEBUG_EFFECTS, "te_pa_debug_camp_mv_read")
         self.assertIn("te_history_month_index > var:te_pa_sc_cmm_month", read)
