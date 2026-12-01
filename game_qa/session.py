@@ -51,8 +51,8 @@ from dataclasses import asdict, dataclass
 from pathlib import Path
 from typing import Any
 
-from game_qa import (addmod, capture_gui, fixture, gui_preview, overlay, pixels, profiling, rules, script_docs,
-                     snapshot)
+from game_qa import (addmod, capture_gui, effects, fixture, gui_preview, loadwatch, overlay, pixels, profiling,
+                     rules, script_docs, snapshot)
 from game_qa.console import (CLEAR_BACKSPACES, KEYBOARD_AWAY, LEFT_FRONT, MAX_UNRESPONSIVE_S, MENU_PROBE_COMMAND,
                              PROBE_COMMAND, UNRESPONSIVE_S, Console, ConsoleError, Reply)
 from game_qa.dap import Debugger, DebuggerError
@@ -504,6 +504,8 @@ class Session:
         self._profiler_window: dict = {"enlarged": False, "why": "the overlay has not been built"}
         self._crashes_before: set[str] | None = None     # script_docs: the crash folders there before the launch
         self._capture_files: dict[str, bytes] | None = None     # start --capture: the overlay's console, error_deer
+        self._load_watch: loadwatch.LoadWatch | None = None    # from the launch to the console's first answer (#2193)
+        self._effects: dict | None = None    # the scripted effects the run loads, counted before the launch (#2193)
 
     # ---- start
 
@@ -663,6 +665,7 @@ class Session:
             self._record("gui_from", outcome="synced", **self._gui_from_reply)
         self._record("overlay", outcome="built", setups=sorted(self._overlay.setup_events),
                      profiler_window=self._profiler_window)
+        self._check_effects(playset)
         save, made, pruned = self._the_save(save, permission, playset, busy, switch_rules or {}, date)
         self._save = save
         self._drop_fixture_lines()
@@ -725,6 +728,8 @@ class Session:
             result["add_mods"] = [asdict(mod) for mod in self._add_mods]
         if self._gui_from_reply is not None:
             result["gui_from"] = self._gui_from_reply
+        if self._effects is not None:
+            result["effects"] = self._effects
         self._record("start", outcome="ok", **result)
         return result
 
@@ -780,6 +785,7 @@ class Session:
                                "ended by the pid and start time the reply gives, if it gives them" % _why(reply),
                                reply=reply, game_may_be_up=True)
         self._proc = _proc_of(reply)
+        self._load_watch = self._new_load_watch(snap)
         self._helper.adopt(self._proc)
         self._adopted = True
         self._await_window()
@@ -791,8 +797,11 @@ class Session:
         self._error_log = LogFollower(self._paths.logs / "error.log")
         self._console = Console(self._sends, self._proc, self._paths.history,
                                 LogFollower(self._paths.logs / "debug.log"), sleep=self._sleep, clock=self._clock,
-                                probe=probe, unresponsive_s=self._unresponsive_s)
-        self._console_when_loaded()
+                                probe=probe, unresponsive_s=self._unresponsive_s, on_wait=self._check_load)
+        try:
+            self._console_when_loaded()
+        finally:
+            self._load_watch = None             # loaded (or failed): the hang point is behind, or the session stops
 
     def _check_abort(self) -> None:
         if self._abort:
@@ -1141,6 +1150,7 @@ class Session:
         except overlay.OverlayError as e:
             raise SessionError(e.code, str(e)) from e
         self._record("overlay", outcome="built", setups=[], fixture_date=fixture.dotted(date))
+        self._check_effects(playset)
         user = Path(self._paths.user_data)
         key = fixture.dated_key(self._fixture_key(playset), date)    # again: the build may have moved since the plan
         long_run = None
@@ -1150,6 +1160,8 @@ class Session:
         stem, made, pruned = self._base_fixture(user, key, permission, playset, busy, date=date,
                                                 limit_s=plan["limit_s"], long_run=long_run, facts=facts)
         result = dict(plan, key=key, save=stem, made=made, save_facts=facts)
+        if self._effects is not None:
+            result["effects"] = self._effects
         if pruned:
             result["fixtures_pruned"] = pruned
         if not made:
@@ -1480,7 +1492,8 @@ class Session:
                                 owner_confirmed_busy=busy, sleep=self._sleep, spawn_watch=spawn_watch,
                                 clock=self._clock, started=self._journaled_proc, keep_lines=keep, date=date,
                                 limit_s=limit_s, follow=follow if dated else None, long_run=long_run, facts=facts,
-                                add_mods=[mod.windows for mod in self._add_mods], mark=self._mark)
+                                add_mods=[mod.windows for mod in self._add_mods], mark=self._mark,
+                                load_watch=self._fixture_load_watch)
         except fixture.FixtureError as e:
             up = e.code == fixture.GAME_MAY_BE_UP
             self._take_fixture_run(e.snapshot or _fixture_snapshot(calls), up, e.proc, e.watch, e.restore, calls)
@@ -1500,6 +1513,13 @@ class Session:
             if self._run_logs is not None:
                 info["logs"] = dict(self._run_logs.record(), vouched=False)
             changed = e.step == "launch" and e.reply.get("refused") == fixture.ADD_MOD_CHANGED
+            hung = up and e.step == "watch" and e.reply.get("refused") == fixture.LOAD_HUNG
+            if hung:
+                self._record("load_hung", outcome="hung", snapshot=e.snapshot,
+                             **{k: v for k, v in e.reply.items() if k not in ("refused", "detail")})
+                info.update({k: e.reply[k] for k in ("last_line", "hang_point", "silent_s", "next") if k in e.reply})
+                raise SessionError(fixture.LOAD_HUNG, loadwatch.detail(e.reply, "the fresh-save run's load"),
+                                   **info) from e
             raise SessionError(fixture.ADD_MOD_CHANGED if changed else "fixture_failed", str(e), **info) from e
         except BaseException:
             launches = [reply for verb, reply, _code in calls if verb == "launch"]
@@ -1512,6 +1532,10 @@ class Session:
         self._record("fixture", outcome="made", save=made.stem, pruned=pruned,
                      **({"date": fixture.dotted(date), "facts": facts} if dated else {}))
         return made.stem, True, pruned
+
+    def _fixture_load_watch(self, snap_id: str) -> loadwatch.LoadWatch:
+        """The fresh-save run's load watch (fixture.make's `load_watch`), on the session's clock."""
+        return loadwatch.LoadWatch(self._paths.logs, self._found_logs(snap_id, tries=1), clock=self._clock)
 
     def _mark(self, snap_id: str, event: str, **fields) -> None:
         """Journal `event` in the snapshot `snap_id` (fixture.make's `mark`: a hold it asks of the run's restore)."""
@@ -1614,13 +1638,13 @@ class Session:
             return None
         return (entry.size, entry.sha256) if entry is not None else None
 
-    def _found_logs(self, snap: str) -> dict[str, tuple[int, str] | None] | None:
+    def _found_logs(self, snap: str, tries: int = FOUND_LOGS_TRIES) -> dict[str, tuple[int, str] | None] | None:
         """The (size, SHA-256) the run's snapshot recorded for each log `fixture.RunLogs` copies: the logs the
         game found at its launch. Missing entries are None. None when the snapshot's manifest could not be read
         in FOUND_LOGS_TRIES tries: the owner's earlier log then cannot be told from the run's, and the copy says
         so (`RunLogs.found_unknown`), so that no line of it is kept as the run's."""
         files = None
-        for attempt in range(FOUND_LOGS_TRIES):
+        for attempt in range(tries):
             if attempt:
                 self._sleep(FOUND_LOGS_RETRY_S)
             try:
@@ -1634,6 +1658,68 @@ class Session:
         for name in fixture.RUN_LOGS:
             entry = files.get("logs/" + name)
             out[name] = (entry.size, entry.sha256) if entry is not None else None
+        return out
+
+    def _new_load_watch(self, snap: str) -> loadwatch.LoadWatch | None:
+        """A load watch over the run's logs from its launch (game_qa.loadwatch), the logs the game found skipped by
+        the snapshot's record of them. Never raises: a watch that cannot be made leaves the load to its time limits,
+        as before #2193, and is noted."""
+        try:
+            return loadwatch.LoadWatch(self._paths.logs, self._found_logs(snap, tries=1), clock=self._clock)
+        except Exception as e:
+            self._notes.append("the load watch could not be made (%s): a hung load was left to the time limits"
+                               % _describe(e))
+            return None
+
+    def _check_load(self) -> None:
+        """Raise `load_hung` once the load watch finds the run's load stopped at the hang point; the session's stop
+        (start's own) then ends the game by its pid and start time and restores, as after any failed load."""
+        watch = self._load_watch
+        if watch is None:
+            return
+        verdict = watch.check()
+        if verdict is None:
+            return
+        self._load_watch = None
+        self._record("load_hung", outcome="hung", **verdict)
+        raise SessionError("load_hung", loadwatch.detail(verdict), **verdict)
+
+    def _check_effects(self, playset: str) -> None:
+        """Count the scripted effects the run will load (vanilla, the playset's mods, each `--add-mod` and the
+        overlay as written: game_qa.effects) and refuse `effect_ceiling` past what was measured to load, before
+        anything is launched. A count that cannot be made is noted and does not refuse: the load watch still ends a
+        load that hangs."""
+        try:
+            counted = effects.count(self._effect_sources(playset))
+        except Exception as e:
+            self._effects = {"error": "the scripted effects could not be counted: %s" % _describe(e)}
+            self._record("effects", outcome="not_counted", detail=self._effects["error"])
+            return
+        self._effects = effects.summary(counted)
+        self._record("effects", outcome="over" if counted["over"] else "ok", **counted)
+        if counted["over"]:
+            raise SessionError(effects.CODE, effects.detail(counted), effects=counted, next=effects.NEXT)
+
+    def _effect_sources(self, playset: str) -> list[tuple[str, Path | None]]:
+        """The run's mod folders in load order (`run_playset`, as `launch` writes them), each with its folder as WSL
+        names it: the deployed mod's `deploy_dir`, a `--add-mod`'s checked path, the overlay's own folder, and any
+        other mod of the owner's (`--playset current`) through `wsl_path_of`, None where that fails."""
+        overlay_windows = self._paths.overlay_windows_path
+        add_mods = [mod.windows for mod in self._add_mods]
+        known = {_folder_key(self._paths.deployed_mod_windows_path): Path(self._paths.deploy_dir),
+                 _folder_key(overlay_windows): Path(self._paths.overlay_dir)}
+        known.update((_folder_key(mod.windows), Path(mod.wsl)) for mod in self._add_mods)
+        to_wsl = self._paths.wsl_path_of or addmod.to_wsl_path
+        out: list[tuple[str, Path | None]] = []
+        for windows in run_playset(playset, self._paths.enabled_mods, self._paths.deployed_mod_windows_path,
+                                   overlay_windows, add_mods=add_mods):
+            path = known.get(_folder_key(windows))
+            if path is None:
+                try:
+                    path = Path(to_wsl(windows))
+                except Exception:
+                    path = None
+            out.append((windows, path))
         return out
 
     def _console_when_loaded(self) -> None:
@@ -1671,11 +1757,13 @@ class Session:
                 self._sleep(ENTER_RETRY_S)
                 self._check_watch()
                 self._check_abort()
+                self._check_load()
 
     def _await_window(self) -> None:
         deadline = self._clock() + WINDOW_WAIT_S
         while True:
             self._check_abort()
+            self._check_load()
             win = self._helper.window(self._proc.pid)
             if win.exists and win.responding:
                 self._record("window", outcome="ok", client=list(win.client))

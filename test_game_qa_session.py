@@ -5768,13 +5768,14 @@ class DatedFixtureTest(SessionTestCase):
         tries = []
 
         def load(path, *a, **k):
-            if Path(path).name == FIXTURE_SNAP and len(tries) < 3:
+            if Path(path).name == FIXTURE_SNAP and len(tries) < 4:
                 tries.append(path)
                 raise OSError("the backup drive did not answer")
             return real(path, *a, **k)
         with mock.patch.object(snapshot, "load", load):
             reply = self.make()
-        self.assertEqual(len(tries), 3)                                     # tried again before giving up
+        # The load watch reads it once (#2193; it is then off), the log copy three times before giving up.
+        self.assertEqual(len(tries), 4)
         self.assertTrue(reply["made"])
         self.assertTrue(reply["logs"]["found_unknown"])
         self.assertFalse(reply["lines"]["kept"])

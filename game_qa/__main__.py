@@ -13,6 +13,8 @@
     python3 -m game_qa gate --permission "asked 12:40"     # dry check: would a launch be allowed now?
     python3 -m game_qa recover                             # finish runs a dead session left
     python3 -m game_qa held                                # snapshots kept because the owner played since
+    python3 -m game_qa release <id> --owner-words "..."    # the owner judged a hold's other game: journal it and
+                                                           # change nothing (`restore <id>` then judges the rest)
     python3 -m game_qa selftest-restore                    # prove a snapshot restores, touching nothing
 
 Every launch passes `-no_crash_reporter`, and `restore` and `recover` close a crash reporter the run's own crash
@@ -46,7 +48,7 @@ from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path
 
-from game_qa import addmod, crash_reporter, fixture, gate, restore, snapshot
+from game_qa import addmod, crash_reporter, fixture, force, gate, restore, snapshot
 from game_qa import client
 
 MIN_FREE_BYTES = 2 * 1024**3
@@ -68,6 +70,9 @@ WATCH_RESUME_GAP_S = 15.0
 WATCH_FIRST_GAP_S = 120.0
 # The `watch` entries: a journal with one of them has been followed before, so a new `watch` is a resume.
 _WATCH_EVENTS = ("watching", "watch_resumed", "heartbeat", "look_failed", "other_game")
+OTHER_AGAIN = "other_game_seen_again"   # an `other_game` listed at a later look (journaled once per game)
+UNCONFIRMED = "other_game_unconfirmed"  # an `other_game` that does not hold by itself (`_unconfirmed`, #2194)
+RELEASED = "owner_released"             # `release`: the owner judged the `other_game`s and failed looks before it
 # Created in the snapshot's folder with O_EXCL by the one `launch` that may start the game; it counts as a
 # start. A claim with no `started` is a launch whose record was lost (its reply, or the journal write).
 LAUNCH_CLAIM = "launch.claim"
@@ -849,7 +854,15 @@ def cmd_watch(args) -> tuple[dict, int]:
 
     Every look that lists another Victoria 3 process records it once as
     `other_game` (pid, start time): it may be the owner's, writing the same
-    files, so `restore` and `recover` hold the run (`other_game_ran`).
+    files, so `restore` and `recover` hold the run (`other_game_ran`). A later
+    look that lists it again records `other_game_seen_again`, once. Each entry
+    of a look carries `watch` (this run of `watch`, counted in the journal) and
+    `look` (its number in that run), so that the restore can tell which look
+    saw what (`_unconfirmed`, #2194).
+
+    At each look it also notes when `error.log` or `debug.log` last changed
+    (`force.LogActivity`, the snapshot folder's LOG_ACTIVITY): `stop --force`
+    reads it to tell a stuck game from one whose logs still move (#2193).
 
     Each failed look is journaled (`look_failed`). A first `watch` journals
     `watching` with the seconds since `started`; one run on a journal some
@@ -860,7 +873,7 @@ def cmd_watch(args) -> tuple[dict, int]:
     ran, so `restore` and `recover` hold the run (`unwatched_stretch`). If an
     entry cannot be written, `watch` stops (`journal_unwritable`), recording
     no exit."""
-    _user, backups = _paths()
+    user, backups = _paths()
     snap = _find(backups, args.id)
     journal = snapshot.journal(snap)
     events = [str(e.get("event")) for e in journal]
@@ -890,10 +903,10 @@ def cmd_watch(args) -> tuple[dict, int]:
                                             "cannot be told from another game: nothing is recorded. Wait until "
                                             f"`gate` shows no game at all, then `restore {snap.id}`: it judges the "
                                             "files against the start and holds any written after it")
-        seen = {(str(e.get("pid")), str(e.get("created"))) for e in journal if e.get("event") == "other_game"}
+        looks = _Looks(snap, proc, journal, user)
         _begin_watch(snap, journal)
-        _first_look(snap, proc, seen)
-        beats = _follow(snap, proc, args.interval, seen)
+        _first_look(looks)
+        beats = _follow(looks, args.interval)
     except _Refused as refusal:
         return dict(refusal.result, id=snap.id), 2
     return {"id": snap.id, "pid": proc.pid, "created": proc.created, "heartbeats": beats, "exited": True}, 0
@@ -927,25 +940,55 @@ def _begin_watch(snap: snapshot.Snapshot, journal: list[dict]) -> None:
     _record(snap, "watch_resumed" if resumed else "watching", gap_s=gap)
 
 
-def _look(snap: snapshot.Snapshot, proc: gate.ProcId, seen: set[tuple[str, str]]) -> list[gate.ProcId] | None:
-    """The running games, or None (journaled as `look_failed`) when the look failed, or when it lists the run's
-    game's pid with a start time it could not read (that may still be the run's game). Each game in the listing
-    other than the run's is recorded as `other_game` the first time it is seen (`seen` holds the pid and start
-    time of those recorded)."""
-    try:
-        games = gate.list_games()
-    except gate.GateError as exc:
-        _record(snap, "look_failed", why=f"the process listing failed: {str(exc)[:200]}")
-        return None
-    for game in games:
-        key = (str(game.pid), str(game.created))
-        if game != proc and game != gate.ProcId(proc.pid, gate.UNKNOWN_START) and key not in seen:
-            _record(snap, "other_game", pid=game.pid, created=game.created)
-            seen.add(key)
-    if gate.ProcId(proc.pid, gate.UNKNOWN_START) in games:
-        _record(snap, "look_failed", why=f"the start time of pid {proc.pid} could not be read")
-        return None
-    return games
+class _Looks:
+    """One run of `watch`'s looks at the processes: the run's game, the other games recorded so far (`seen`, and
+    `again`, those recorded as seen again), this run's number among the journal's runs of `watch` and the number of
+    its current look, and the log activity it notes at each look."""
+
+    def __init__(self, snap: snapshot.Snapshot, proc: gate.ProcId, journal: list[dict], user: Path | None):
+        self.snap, self.proc = snap, proc
+        self.seen = {_key(e) for e in journal if e.get("event") == "other_game"}
+        self.again = {_key(e) for e in journal if e.get("event") == OTHER_AGAIN}
+        self.watch = 1 + sum(1 for e in journal if e.get("event") in ("watching", "watch_resumed"))
+        self.number = 0
+        self.activity = force.LogActivity(snap, user) if user is not None else None
+
+    def mark(self) -> dict:
+        return {"watch": self.watch, "look": self.number}
+
+    def look(self) -> list[gate.ProcId] | None:
+        """The running games, or None (journaled as `look_failed`) when the look failed, or when it lists the run's
+        game's pid with a start time it could not read (that may still be the run's game). Each game in the listing
+        other than the run's is recorded as `other_game` the first time it is seen, and as OTHER_AGAIN the first
+        time it is seen at a later look."""
+        self.number += 1
+        mark = self.mark()
+        if self.activity is not None:
+            self.activity.look()            # never raises: a record it cannot write is `stop --force`'s refusal
+        try:
+            games = gate.list_games()
+        except gate.GateError as exc:
+            _record(self.snap, "look_failed", why=f"the process listing failed: {str(exc)[:200]}", **mark)
+            return None
+        unknown_self = gate.ProcId(self.proc.pid, gate.UNKNOWN_START)
+        for game in games:
+            if game == self.proc or game == unknown_self:
+                continue
+            key = (str(game.pid), str(game.created))
+            if key not in self.seen:
+                _record(self.snap, "other_game", pid=game.pid, created=game.created, **mark)
+                self.seen.add(key)
+            elif key not in self.again:
+                _record(self.snap, OTHER_AGAIN, pid=game.pid, created=game.created, **mark)
+                self.again.add(key)
+        if unknown_self in games:
+            _record(self.snap, "look_failed", why=f"the start time of pid {self.proc.pid} could not be read", **mark)
+            return None
+        return games
+
+
+def _key(entry: dict) -> tuple[str, str]:
+    return (str(entry.get("pid")), str(entry.get("created")))
 
 
 def _cannot_look(tries: int, **fields) -> _Refused:
@@ -954,10 +997,11 @@ def _cannot_look(tries: int, **fields) -> _Refused:
                                    "where it was", **fields)
 
 
-def _first_look(snap: snapshot.Snapshot, proc: gate.ProcId, seen: set[tuple[str, str]]) -> None:
+def _first_look(looks: _Looks) -> None:
     """Check that the run's recorded game is running. Raises _Refused."""
+    proc = looks.proc
     failures = 0
-    while (games := _look(snap, proc, seen)) is None:
+    while (games := looks.look()) is None:
         failures += 1
         if failures >= WATCH_LOOK_TRIES:
             raise _cannot_look(failures, pid=proc.pid)
@@ -969,17 +1013,18 @@ def _first_look(snap: snapshot.Snapshot, proc: gate.ProcId, seen: set[tuple[str,
                        pid=proc.pid)
 
 
-def _follow(snap: snapshot.Snapshot, proc: gate.ProcId, interval: float, seen: set[tuple[str, str]]) -> int:
+def _follow(looks: _Looks, interval: float) -> int:
     """Record a heartbeat at each look that shows `proc`, and `game_exited` at the first that shows it gone;
     return the number of heartbeats. Raises _Refused, recording no exit, after WATCH_LOOK_TRIES failed looks
     in a row, or when the game is gone at a look after a failed one since the last heartbeat (`game_exited`
     would then be stamped up to WATCH_LOOK_TRIES looks late, after writes that may be the owner's)."""
+    snap, proc = looks.snap, looks.proc
     beats = 0
     failures = 0
     failed_since_beat = False
     while True:
         _sleep(interval)
-        games = _look(snap, proc, seen)
+        games = looks.look()
         if games is None:
             failures += 1
             failed_since_beat = True
@@ -994,10 +1039,10 @@ def _follow(snap: snapshot.Snapshot, proc: gate.ProcId, interval: float, seen: s
                                "so when it exited is not known and no exit is recorded: `restore` will judge the "
                                "files against the last heartbeat", pid=proc.pid, heartbeats=beats)
             break
-        _record(snap, "heartbeat")
+        _record(snap, "heartbeat", **looks.mark())
         beats += 1
         failed_since_beat = False
-    _record(snap, "game_exited")
+    _record(snap, "game_exited", **looks.mark())
     return beats
 
 
@@ -1017,9 +1062,20 @@ def cmd_restore(args) -> tuple[dict, int]:
     (`_settle_playset`); beside a game the reply says `playset_left`. Once nothing holds and right before the first
     change, a crash reporter the run's own crash left up is closed (`_judged`; the reply's `reporters_closed`, and
     `reporters_left` for one that is not the run's), and a restore refused `Permission denied` says who may hold
-    the file."""
+    the file.
+
+    With `--unless-judged` (`stop --force`'s restore, #2193), a snapshot that already has a verdict is not judged
+    again: its verdict is reported (`already_judged`), and nothing changes. The check is made under the lock, so of
+    two restores of one run at most one changes anything."""
     user, backups = _paths()
     snap = _find(backups, args.id)
+    if getattr(args, "unless_judged", False):
+        state = restore._state(snap)
+        if state in _VERDICTS:
+            return ({"restored": [], "removed": [], "held": state == "held", "reason": "already_judged",
+                     "verdict": state, "id": snap.id,
+                     "detail": f"snapshot {snap.id} already has its verdict ({state}): nothing was changed"},
+                    0 if state == "restored" else 2)
     age = _in_flight_age(snap)
     if age is not None:
         return {"held": False, "refused": "launch_in_flight", "id": snap.id,
@@ -1205,12 +1261,25 @@ def _unvouched_hold(snap: snapshot.Snapshot, notes: dict | None = None,
     the save). None when none. A run already restored is left
     as it is, as `restore.restore` leaves
     one beside a running game. For `unwatched_stretch`, `notes` gets `looks_failed`, `looks` (every look `watch`
-    journaled) and `gaps_s`, so that one failed look in thousands can be told from many."""
+    journaled) and `gaps_s`, so that one failed look in thousands can be told from many.
+
+    Two kinds of entry do not hold (#2194). An `other_game` or `look_failed` recorded before an `owner_released`
+    entry: the owner has judged them (`release`). And an `other_game` that is unconfirmed (`_unconfirmed`: no start
+    time, one look only, the run's own game's last, gone at the look that recorded its exit): `notes` gets it as
+    `other_game_unconfirmed`, and it does not hold by itself."""
     journal = snapshot.journal(snap)
-    others = [f"pid {e.get('pid')} (started {e.get('created')})" for e in journal if e.get("event") == "other_game"]
+    released = max((i for i, e in enumerate(journal) if e.get("event") == RELEASED), default=-1)
+    others, unconfirmed = [], []
+    for i, e in enumerate(journal):
+        if e.get("event") != "other_game" or i < released:
+            continue
+        text = f"pid {e.get('pid')} (started {e.get('created')})"
+        (unconfirmed if _unconfirmed(e, journal) else others).append(text)
+    if unconfirmed and notes is not None:
+        notes[UNCONFIRMED] = unconfirmed
     asked = [e for e in journal if e.get("event") == fixture.HOLD_ASKED
              and (user is None or any(_lexists(Path(user) / str(f)) for f in e.get("files") or [""]))]
-    failed = sum(1 for e in journal if e.get("event") == "look_failed")
+    failed = sum(1 for i, e in enumerate(journal) if e.get("event") == "look_failed" and i > released)
     bounds = {"watch_resumed": WATCH_RESUME_GAP_S, "watching": WATCH_FIRST_GAP_S}
     long_gaps = [e.get("gap_s") for e in journal if e.get("event") in bounds
                  and not _gap_within(e.get("gap_s"), bounds[e["event"]])]
@@ -1235,6 +1304,38 @@ def _unvouched_hold(snap: snapshot.Snapshot, notes: dict | None = None,
         looks = sum(1 for e in journal if e.get("event") in ("heartbeat", "look_failed"))
         notes.update(looks_failed=failed, looks=looks, gaps_s=long_gaps)
     return restore.Outcome([], [], True, "unwatched_stretch")
+
+
+def _unconfirmed(entry: dict, journal: list[dict]) -> bool:
+    """Whether an `other_game` entry is unconfirmed (#2194), which holds nothing by itself. All of these, read from
+    the entries `watch` numbers (`watch`, `look`):
+
+      * its start time could not be read (`created` is UNKNOWN_START): a game the owner starts can be read;
+      * it was seen at one look only: no OTHER_AGAIN for it in any run of `watch`;
+      * that look listed the run's own game (a `heartbeat` of that look, or the first look of that `watch`, which
+        goes on only with the run's game listed), and no look of that number failed;
+      * the very next look of the same `watch` recorded the run's game's exit (`game_exited`), and so listed neither.
+
+    Such a process was listed, for one look, beside the run's own game in its last moments and was gone a look later
+    (at most two of `watch`'s intervals, 20 s): what a force quit's dying game left on 2026-11-30 (snapshot
+    20261201T052214Z: pid 23400 with no start time, six seconds before the exit). A game that runs longer, that is
+    still there at the exit look, or whose start time can be read, holds as before; so does any entry from a `watch`
+    older than the numbering."""
+    if entry.get("created") != gate.UNKNOWN_START:
+        return False
+    run, number = entry.get("watch"), entry.get("look")
+    if not all(isinstance(v, int) and not isinstance(v, bool) for v in (run, number)):
+        return False
+    key = _key(entry)
+    if any(e.get("event") == OTHER_AGAIN and _key(e) == key for e in journal):
+        return False
+
+    def at(event: str, look: int) -> bool:
+        return any(e.get("event") == event and e.get("watch") == run and e.get("look") == look for e in journal)
+
+    if at("look_failed", number) or not (at("heartbeat", number) or number == 1):
+        return False
+    return at("game_exited", number + 1)
 
 
 def _gap_within(gap, bound: float) -> bool:
@@ -1374,6 +1475,69 @@ def _recover_never_started(backups: Path, user: Path) -> list[dict]:
     return runs
 
 
+@_takes_turns("release")
+def cmd_release(args) -> tuple[dict, int]:
+    """The owner has judged a held run's other game (or failed looks): journal `owner_released` with their words and
+    the hold's reason, so that the hold test passes over the `other_game` and `look_failed` entries recorded before
+    it (`_unvouched_hold`, #2194). Nothing else is changed: `restore <id>` afterwards judges everything else as ever
+    (a file changed after the recorded exit, the owner's own saves, a game running) and may hold again.
+
+    Refused, journaling nothing: with no owner's words (`no_owner_words`), while any Victoria 3 process runs or the
+    processes cannot be listed (`game_running`, `cannot_look`: the release is for a run that is over), for a
+    snapshot that is not held (`not_held`), or held for another reason than `other_game_ran` or
+    `unwatched_stretch` (`not_released_by_this`), or when there is no `other_game` or `look_failed` entry since the
+    last release to release (`nothing_to_release`)."""
+    _user, backups = _paths()
+    snap = _find(backups, args.id)
+    words = (args.owner_words or "").strip()
+    try:
+        if not words:
+            raise _Refused("no_owner_words", "--owner-words carries what the owner said, in their words and with "
+                                             "the date: only the owner judges a hold")
+        try:
+            games = gate.list_games()
+        except gate.GateError as exc:
+            raise _Refused("cannot_look", f"the game processes could not be listed ({exc}): a release is for a run "
+                                          "that is over, so nothing was journaled") from None
+        if games:
+            raise _game_running(games, "a release is for a run that is over")
+        journal = snapshot.journal(snap)
+        verdicts = [e for e in journal if e.get("event") in _VERDICTS]
+        if not verdicts or verdicts[-1].get("event") != "held":
+            raise _Refused("not_held", f"snapshot {snap.id} is not held (its verdict is "
+                                       f"{verdicts[-1].get('event') if verdicts else 'not given yet'}): nothing to "
+                                       "release")
+        reason = str(verdicts[-1].get("reason"))
+        if reason not in ("other_game_ran", "unwatched_stretch"):
+            raise _Refused("not_released_by_this", f"snapshot {snap.id} is held for {reason}, which `release` does "
+                                                   "not lift (it passes over other games and failed looks only): "
+                                                   "the owner resolves it")
+        released = max((i for i, e in enumerate(journal) if e.get("event") == RELEASED), default=-1)
+        others = [f"pid {e.get('pid')} (started {e.get('created')})" for i, e in enumerate(journal)
+                  if e.get("event") == "other_game" and i > released]
+        failed = sum(1 for i, e in enumerate(journal) if e.get("event") == "look_failed" and i > released)
+        if not others and not failed:
+            raise _Refused("nothing_to_release", f"snapshot {snap.id} has no `other_game` or `look_failed` entry "
+                                                 "since the last release: what holds it is a long gap before a "
+                                                 "`watch`, which `release` does not lift")
+        try:
+            snapshot.record(snap, RELEASED, reason=reason, words=words, other_games=others, looks_failed=failed)
+        except OSError as exc:
+            raise _Refused("journal_unwritable", f"the journal could not be written ({exc}): nothing was "
+                                                 "released") from None
+    except _Refused as refusal:
+        return dict(refusal.result, id=snap.id), 2
+    gaps = [e.get("gap_s") for e in journal if e.get("event") in ("watching", "watch_resumed")
+            and not _gap_within(e.get("gap_s"), WATCH_RESUME_GAP_S if e["event"] == "watch_resumed"
+                                else WATCH_FIRST_GAP_S)]
+    out = {"id": snap.id, "released": {"reason": reason, "other_games": others, "looks_failed": failed},
+           "words": words, "changed": "nothing but the journal's `owner_released` entry",
+           "next": f"`python3 -m game_qa restore {snap.id}` judges the rest (and may hold again)"}
+    if gaps:
+        out["still_holds"] = f"the long gaps before a `watch` ({gaps} s) still hold it as `unwatched_stretch`"
+    return out, 0
+
+
 def cmd_held(args) -> tuple[dict, int]:
     _user, backups = _paths()
     return {"held": [s.id for s in restore.held(backups)]}, 0
@@ -1446,6 +1610,8 @@ def main(argv=None) -> int:
     p.add_argument("id")
     p.add_argument("--run-logs", metavar="DIR",
                    help="copy the run's own logs here first (default: run_logs/ in the snapshot's folder)")
+    p.add_argument("--unless-judged", action="store_true",
+                   help="report a verdict the snapshot already has instead of judging it again (`stop --force`)")
     p.set_defaults(run=cmd_restore)
 
     p = sub.add_parser("launch", help="the gate's checks, then start the game for a snapshot's run and record it",
@@ -1474,6 +1640,13 @@ def main(argv=None) -> int:
     p.add_argument("id")
     p.add_argument("--interval", type=float, default=WATCH_INTERVAL_S, help="seconds between looks")
     p.set_defaults(run=cmd_watch)
+
+    p = sub.add_parser("release", help="journal the owner's judgment of a held run's other game, changing nothing "
+                                       "else; `restore <id>` then judges the rest")
+    p.add_argument("id")
+    p.add_argument("--owner-words", required=True, metavar="TEXT",
+                   help="what the owner said, in their words and with the date")
+    p.set_defaults(run=cmd_release)
 
     for name, fn, text in (("recover", cmd_recover,
                             "finish the runs a dead session left, and clear snapshots nothing was launched under; "

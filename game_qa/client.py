@@ -67,6 +67,9 @@ real wiring (its paths, `run_cli`, `spawn_watch`, the Windows helper).
                                              # when every option fired and was picked
     python3 -m game_qa stop                  # end the game, put the owner's files back, end the server (it
                                              # serves on when the stop can be run again: `stop` again)
+    python3 -m game_qa stop --force          # from a second shell: end the harness's own game when it is stuck
+                                             # (game_qa/force.py), then the same restore, by whichever of the
+                                             # session and this verb is to run it
     python3 -m game_qa status                # the server and its session
     python3 -m game_qa selfchecks [--run ID] # the verdicts of the mod's TE_SELF_CHECK lines in a run (the newest
                                              # by default), the fixture's run's included; needs no session
@@ -102,7 +105,7 @@ from collections.abc import Callable, Mapping, Sequence
 from pathlib import Path
 from typing import Any
 
-from game_qa import crash_reporter, fixture, gate, overlay, restore, server, session, snapshot
+from game_qa import crash_reporter, fixture, force, gate, overlay, restore, server, session, snapshot
 from game_qa.helper import ProcessHelper, to_windows_path
 from game_qa.report import read_steps, utc_now
 from game_qa import profiling, selfchecks
@@ -924,6 +927,8 @@ def cmd_script_docs(args) -> tuple[dict, int]:
 
 
 def cmd_stop(args) -> tuple[dict, int]:
+    if getattr(args, "force", False):
+        return cmd_force_stop()
     backups = _backup_root()
     before = server.read_info(backups)
     reply, code = call(backups, "stop", {}, STOP_TIMEOUT_S)
@@ -936,6 +941,17 @@ def cmd_stop(args) -> tuple[dict, int]:
                 break
             time.sleep(POLL_S)
     return reply, code
+
+
+def cmd_force_stop() -> tuple[dict, int]:
+    """`stop --force` (game_qa/force.py): end the harness's own game, if it is stuck, without waiting for it or the
+    session server, then see the restore run once."""
+    backups = _backup_root()
+    user = _resolve("game_user_data_path")
+    return force.force_stop(
+        backups, user, list_games=gate.list_games, new_helper=ProcessHelper, run_cli=run_cli,
+        read_info=server.read_info, server_state=server_state,
+        post_stop=lambda timeout: call(backups, "stop", {}, timeout), run_root=backups / RUNS)
 
 
 def cmd_console(args) -> tuple[dict, int]:
@@ -1334,9 +1350,15 @@ def add_verbs(sub) -> None:
     p.add_argument("--read", dest="reads", action="append", required=True, metavar="EXPR",
                    help="a trigger or value read before and after each pick (repeatable)")
     p.set_defaults(run=cmd_try_event)
-    for name, fn, text in (("stop", cmd_stop, "end the game, put the owner's files back, end the session server "
-                                              "(unless the stop can be run again: then `stop` again runs it)"),
-                           ("status", cmd_status, "the session server and its session"),
+    p = sub.add_parser("stop", help="end the game, put the owner's files back, end the session server (unless the "
+                                    "stop can be run again: then `stop` again runs it)")
+    p.add_argument("--force", action="store_true",
+                   help="end the harness's own game without waiting for it, only when it is stuck (no line in "
+                        "error.log or debug.log for %g s and, past its load, a window that does not answer), from "
+                        "a second shell while `start` or `fixture` is blocked; the restore follows, run once"
+                        % force.STUCK_S)
+    p.set_defaults(run=cmd_stop)
+    for name, fn, text in (("status", cmd_status, "the session server and its session"),
                            ("doctor", cmd_doctor, "is this machine ready for a session? (starts nothing, changes "
                                                   "nothing)"),
                            ("remove-overlay", cmd_remove_overlay, "remove the overlay folder an earlier run left, "
