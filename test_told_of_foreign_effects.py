@@ -321,7 +321,8 @@ class BankingOverdraft(unittest.TestCase):
         self.assertLess(told.index("set_variable = { name = banking_overdraft_lifted value = flag:$TOOL$ }"),
                         told.index("post_notification = banking_overdraft_lift_notice"))
         chain = block(effects, "banking_crash_check_overdrawn_interventions")
-        lifts = len(re.findall(r"remove_modifier = \w+|banking_strip_tool = \{|banking_effect_cb_disable_\w+ = yes", chain))
+        lifts = len(re.findall(r"remove_modifier = \w+|banking_strip_tool = \{|banking_effect_cb_disable_\w+ = yes"
+                               r"|banking_effect_tool_off = \{", chain))
         self.assertGreater(lifts, 45)
         self.assertEqual(chain.count("banking_overdraft_told = { TOOL = "), lifts)
         desc = KEYS["notification_banking_overdraft_lift_notice_desc"]

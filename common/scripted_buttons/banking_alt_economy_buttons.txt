@@ -53,7 +53,7 @@ ce_disable_plan_revision = {
 		if = { limit = { banking_ai_hold_ce_plan_revision = yes } multiply = 0 }
 	}
 	possible = { banking_tool_ce_plan_revision_active = yes }
-	effect = { banking_effect_ce_disable_plan_revision = yes }
+	effect = { banking_effect_tool_off = { TOOL = ce_plan_revision MODIFIER = planning_plan_revision } }
 }
 
 # ------ 2. Emergency Resource Allocation ------
@@ -94,7 +94,7 @@ ce_disable_emergency_allocation = {
 		if = { limit = { banking_ai_hold_ce_emergency_allocation = yes } multiply = 0 }
 	}
 	possible = { banking_tool_ce_allocation_active = yes }
-	effect = { banking_effect_ce_disable_emergency_allocation = yes }
+	effect = { banking_effect_tool_off = { TOOL = ce_emergency_allocation MODIFIER = planning_emergency_allocation } }
 }
 
 # ------ 3. Production Target Reduction ------
@@ -172,7 +172,7 @@ ce_disable_strategic_stockpile = {
 		if = { limit = { banking_ai_hold_ce_strategic_stockpile = yes } multiply = 0 }
 	}
 	possible = { banking_tool_ce_stockpile_active = yes }
-	effect = { banking_effect_ce_disable_strategic_stockpile = yes }
+	effect = { banking_effect_tool_off = { TOOL = ce_strategic_stockpile MODIFIER = planning_strategic_stockpile } }
 }
 
 # ------ 5. Central Distribution Upgrade ------
@@ -212,7 +212,7 @@ ce_disable_distribution_upgrade = {
 		if = { limit = { banking_ai_hold_ce_distribution_upgrade = yes } multiply = 0 }
 	}
 	possible = { banking_tool_ce_distribution_active = yes }
-	effect = { banking_effect_ce_disable_distribution_upgrade = yes }
+	effect = { banking_effect_tool_off = { TOOL = ce_distribution_upgrade MODIFIER = planning_distribution_upgrade } }
 }
 
 # ------ 6. Administrative Performance Campaign ------
@@ -286,7 +286,7 @@ ce_disable_coordination_protocol = {
 		if = { limit = { banking_cycle_is_frenzy = yes banking_tool_ce_target_cut_active = yes } add = 15 }
 	}
 	possible = { banking_tool_ce_coordination_active = yes }
-	effect = { banking_effect_ce_disable_coordination_protocol = yes }
+	effect = { banking_effect_tool_off = { TOOL = ce_coordination_protocol MODIFIER = planning_coordination_protocol } }
 }
 
 # ------ 8. Plant Consolidation Order ------
@@ -324,7 +324,7 @@ ce_disable_consolidation_order = {
 		if = { limit = { banking_ai_hold_ce_consolidation_order = yes } multiply = 0 }
 	}
 	possible = { banking_tool_ce_consolidation_active = yes }
-	effect = { banking_effect_ce_disable_consolidation_order = yes }
+	effect = { banking_effect_tool_off = { TOOL = ce_consolidation_order MODIFIER = planning_consolidation_order } }
 }
 
 # ------ 9. Capital Injection (Treasury → Investment Pool) ------
@@ -496,7 +496,7 @@ cw_disable_capital_plan = {
 		if = { limit = { banking_ai_hold_cw_capital_plan = yes } multiply = 0 }
 	}
 	possible = { banking_tool_cw_capital_plan_active = yes }
-	effect = { banking_effect_cw_disable_capital_plan = yes }
+	effect = { banking_effect_tool_off = { TOOL = cw_capital_plan MODIFIER = cooperative_capital_plan } }
 }
 
 # ------ 4. Worker Solidarity Campaign ------
@@ -533,7 +533,7 @@ cw_disable_solidarity_campaign = {
 		if = { limit = { var:bubble_pressure < 20 banking_points_low = yes } add = 20 }
 	}
 	possible = { banking_tool_cw_solidarity_active = yes }
-	effect = { banking_effect_cw_disable_solidarity_campaign = yes }
+	effect = { banking_effect_tool_off = { TOOL = cw_solidarity_campaign MODIFIER = cooperative_solidarity_campaign } }
 }
 
 # ------ 5. Cooperative Credit Union Expansion ------
@@ -576,7 +576,7 @@ cw_disable_credit_expansion = {
 		if = { limit = { banking_ai_hold_cw_credit_expansion = yes } multiply = 0 }
 	}
 	possible = { banking_tool_cw_credit_active = yes }
-	effect = { banking_effect_cw_disable_credit_expansion = yes }
+	effect = { banking_effect_tool_off = { TOOL = cw_credit_expansion MODIFIER = cooperative_credit_expansion } }
 }
 
 # ------ 6. Consumption Ceiling Resolution ------
@@ -650,7 +650,7 @@ cw_disable_council_directive = {
 		if = { limit = { var:bubble_pressure < 15 banking_points_low = yes } add = 20 }
 	}
 	possible = { banking_tool_cw_directive_active = yes }
-	effect = { banking_effect_cw_disable_council_directive = yes }
+	effect = { banking_effect_tool_off = { TOOL = cw_council_directive MODIFIER = cooperative_council_directive } }
 }
 
 # ------ 8. Worker Buyout Facilitation ------
@@ -690,5 +690,5 @@ cw_disable_worker_buyout = {
 		if = { limit = { banking_ai_hold_cw_worker_buyout = yes } multiply = 0 }
 	}
 	possible = { banking_tool_cw_buyout_active = yes }
-	effect = { banking_effect_cw_disable_worker_buyout = yes }
+	effect = { banking_effect_tool_off = { TOOL = cw_worker_buyout MODIFIER = cooperative_worker_buyout } }
 }

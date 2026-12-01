@@ -63,6 +63,10 @@ EFFECT_FILES = ("common/scripted_effects/banking_cycle_effects.txt",
                 "common/scripted_effects/extra_effects.txt")
 LEFT_OUT = {"banking_bank_holiday": "timed: it ends on its own within ninety days"}
 FAMILIES = (("banking_", "market"), ("planning_", "command"), ("cooperative_", "coop"))
+POLICY = "common/scripted_effects/banking_policy_effects.txt"
+# The switch-off of a tool whose switching off is the modifier alone, called with TOOL and MODIFIER (2026-11-30: the
+# game stops loading past about 8,190 scripted effects); a tool whose switching off does more keeps its own.
+SHARED_OFF = "banking_effect_tool_off"
 
 
 def field(body, name):
@@ -104,24 +108,37 @@ def tool_triggers():
     return out
 
 
+def shared_off_call(args):
+    """How the chain names a call of SHARED_OFF: the effect with its arguments, as script writes it."""
+    return f"{SHARED_OFF} = {{ TOOL = {field(args, 'TOOL')} MODIFIER = {field(args, 'MODIFIER')} }}"
+
+
 def disable_effects():
-    """{modifier: (effect name, off marker)} from every banking_effect_*_disable_* pair."""
-    out = {}
-    for path in ("common/scripted_effects/banking_policy_effects.txt",
-                 "common/scripted_effects/banking_external_effects.txt"):
+    """{modifier: (effect name, off marker)} from every banking_effect_*_disable_* pair, and from every call of
+    SHARED_OFF under common/ (named by the call, its body read with the call's arguments filled in)."""
+    bodies = []
+    for path in (POLICY, "common/scripted_effects/banking_external_effects.txt"):
         for name, body in parsed(path).items():
-            if not re.match(r"banking_effect_c[bew]_disable_", name):
-                continue
-            mark = modifier = None
-            for key, _, val in body:
-                if key == "te_history_record_banking_marker":
-                    mark = field(val, "MARK")
-                elif key == "je:je_banking_cycle":
-                    for k, _, v in val:
-                        if k == "remove_modifier":
-                            modifier = v
-            if modifier:
-                out[modifier] = (name, mark)
+            if re.match(r"banking_effect_c[bew]_disable_", name):
+                bodies.append((name, body))
+    shared = parsed(POLICY)[SHARED_OFF]
+    for path in sorted((ROOT / "common").rglob("*.txt")):
+        text = path.read_text(encoding="utf-8-sig")
+        for tool, modifier in re.findall(rf"\b{SHARED_OFF} = \{{ TOOL = (\w+) MODIFIER = (\w+) \}}", text):
+            args = [("TOOL", "=", tool), ("MODIFIER", "=", modifier)]
+            bodies.append((shared_off_call(args), substitute(shared, {"TOOL": tool, "MODIFIER": modifier})))
+    out = {}
+    for name, body in bodies:
+        mark = modifier = None
+        for key, _, val in body:
+            if key == "te_history_record_banking_marker":
+                mark = field(val, "MARK")
+            elif key == "je:je_banking_cycle":
+                for k, _, v in val:
+                    if k == "remove_modifier":
+                        modifier = v
+        if modifier:
+            out[modifier] = (name, mark)
     return out
 
 
@@ -153,7 +170,8 @@ def chain():
         elif action == "banking_strip_tool":
             lifted, how, mark = field(arg, "MODIFIER"), "strip", field(arg, "MARK")
         else:
-            lifted, how, mark = by_effect[action], "disable", disables[by_effect[action]][1]
+            effect = shared_off_call(arg) if action == SHARED_OFF else action
+            lifted, how, mark = by_effect[effect], "disable", disables[by_effect[effect]][1]
         assert lifted == asked_modifier, f"the branch asks for {asked_modifier} and lifts {lifted}"
         branches.append((lifted, how, mark))
     return branches

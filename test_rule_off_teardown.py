@@ -255,9 +255,12 @@ class MonetaryRuleSwitchTest(unittest.TestCase):
                 tools.add(name.removeprefix("cb_"))
         self.assertEqual(len(tools), 5)
         called = {n.key for n in walk(self.leave.children)}
+        # or the shared switch-off, for a tool whose switching off is the modifier alone (2026-11-30)
+        shared = {c.value for n in walk(self.leave.children) if n.key == "banking_effect_tool_off"
+                  for c in n.children if c.key == "TOOL"}
         for tool in sorted(tools):
             with self.subTest(tool=tool):
-                self.assertIn(f"banking_effect_cb_disable_{tool}", called)
+                self.assertTrue(f"banking_effect_cb_disable_{tool}" in called or f"cb_{tool}" in shared, tool)
 
     def requirement_triggers(self, rel: str, article: str) -> list[Node]:
         node = top(rel)[article]
