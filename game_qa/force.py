@@ -9,8 +9,7 @@ sets `_abort`, which the fixture's run and the console's load waits never look a
 has the game as its own to end. So this verb does not ask the server to end the game: it ends it itself, then hands
 the restore to whoever is to run it.
 
-The owner's limits (2026-12-01, asked whether Claude should be able to force quit a frozen game itself, and given
-these limits: "Got it - sure, let's build it"):
+The owner's go-ahead, 2026-12-01: "Got it - sure, let's build it.", within these limits of theirs:
 
   * Only the harness's own game: the process the run's snapshot journal records as `started`, listed now with that
     pid and that creation time, and proved again by a helper of its own (`adopt`, then `kill`, which compares the
@@ -22,7 +21,7 @@ these limits: "Got it - sure, let's build it"):
     open handle, at each of its looks). The game is stuck when neither has changed for STUCK_S, by that record
     and a look of this verb's own, both before and after its window probe; and, outside the run's fresh-save run
     or its load, when its window does not answer either (the helper's `window`: IsHungAppWindow, at two readings
-    PROBE_GAP_S apart). During the fresh-save run or the load the window is not asked: a loading game's window may
+    PROBE_GAP_S apart; no window at all is no answer). During the fresh-save run or the load the window is not asked: a loading game's window may
     answer or not, and its console cannot, but the silence is required all the same. Otherwise: `not_stuck`, with
     what was seen and when the log last moved; `silence_unknown` when there is no record to measure it by.
   * Always followed by the restore and the checks of a normal stop, run once. While a session server is named
@@ -34,9 +33,9 @@ these limits: "Got it - sure, let's build it"):
 
 STUCK_S is 180 s, the issue's suggestion: longer than the hang point's LOAD_HUNG_S (120 s, which the run itself
 applies, game_qa.loadwatch), since this applies anywhere in a run, and as long as the console's first-answer limit
-(session.CONSOLE_READY_S). A long tick that freezes the window and logs nothing for that long would be taken for
-stuck: the longest measured was a weekly tick of 781 s under the script profiler (2026-11-22), so on a late save
-with `profile start` on, wait it out rather than force.
+(session.CONSOLE_READY_S). A long tick that freezes the window and logs nothing for that long would pass the test: a
+weekly tick once ran 781 s under the script profiler (docs/guides/python_tools.md, `advance`), so on a late save with
+`profile start` on, wait one out rather than force it.
 """
 from __future__ import annotations
 
@@ -219,8 +218,11 @@ def force_stop(backup_root: Path, user_data: Path, *, list_games: Callable[[], l
     try:
         snap, proc, journal = _the_run(backup_root, read_info)
         seen = _the_game(proc, list_games)
+        where = phase(snap, journal, run_root)
+        saw = {"phase": where or "loaded", "stuck_after_s": STUCK_S}
+        _require_silence(silence(snap, user_data), saw)        # before any helper: a moving log ends it here
         helper = new_helper()
-        stuck = _stuck(snap, proc, journal, user_data, run_root, helper, sleep)
+        stuck = _stuck(snap, proc, where, user_data, helper, sleep, saw)
         ended = _end(snap, proc, helper, stuck)
     except Refused as refusal:
         return dict(refusal.result, outcome="refused", ended=False), 2
@@ -279,12 +281,10 @@ def _the_game(proc: ProcId, list_games) -> list[dict]:
                                  "the session" % (proc.pid, proc.created), listed=listed)
 
 
-def _stuck(snap, proc: ProcId, journal, user_data: Path, run_root: Path, helper, sleep) -> dict:
-    """What shows the game stuck, or Refused (`not_stuck`, `silence_unknown`, `mismatch`)."""
-    where = phase(snap, journal, run_root)
-    quiet = silence(snap, user_data)
-    seen = {"phase": where or "loaded", "stuck_after_s": STUCK_S, **quiet}
-    _require_silence(quiet, seen)
+def _stuck(snap, proc: ProcId, where: str | None, user_data: Path, helper, sleep, seen: dict) -> dict:
+    """What shows the game stuck, its logs already found silent (`seen`), or Refused (`not_stuck`,
+    `silence_unknown`, `mismatch`): the helper proves the process, the window is probed twice (past the load it must
+    not answer; no window at all is no answer), and the logs must still be silent after the probe."""
     try:
         helper.adopt(proc)
     except Exception as e:
@@ -298,17 +298,13 @@ def _stuck(snap, proc: ProcId, journal, user_data: Path, run_root: Path, helper,
     if where is None and answers:
         raise Refused("not_stuck", "the game's window answers (it is not hung), though its logs have not changed for "
                                    "%.0f s: an idle game logs nothing. Nothing was ended; `stop` ends it"
-                      % quiet["silent_s"], saw=seen)
-    if where is None and not (first.exists or second.exists):
-        raise Refused("not_stuck", "the game has no window to probe, so it cannot be shown not to answer: nothing "
-                                   "was ended", saw=seen)
-    again = silence(snap, user_data)
-    seen.update({k: v for k, v in again.items() if k != "logs"})
-    _require_silence(again, seen)
+                      % seen["silent_s"], saw=seen)
+    _require_silence(silence(snap, user_data), seen)
     return seen
 
 
 def _require_silence(quiet: Mapping, seen: dict) -> None:
+    seen.update({k: v for k, v in quiet.items() if k != "logs"})
     if quiet.get("silent_s") is None:
         raise Refused("silence_unknown", "how long the game's logs have been silent cannot be measured (%s), so it "
                                          "cannot be shown stuck: nothing was ended" % quiet.get("why"), saw=seen)

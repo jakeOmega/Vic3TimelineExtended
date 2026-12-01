@@ -131,6 +131,8 @@ FIXTURES_KEPT = 2
 
 WINDOW_WAIT_S = 300.0                   # from launch to a window that responds
 WINDOW_POLL_S = 1.0
+LOAD_WATCH_ENV = "VIC3_QA_LOAD_WATCH"            # "off": no load watch (#2193's live check of `stop --force`)
+EFFECT_CEILING_ENV = "VIC3_QA_EFFECT_CEILING"    # "off": count, report, never refuse (#2193's live check)
 CONSOLE_READY_S = 180.0                 # the first round trip: a save took about 2 minutes to a usable console
 LOAD_WAIT_S = 600.0                     # from the first answering window to a console that takes commands, retrying
                                         # while a late save's load keeps the window from responding (a guess, generous)
@@ -1533,8 +1535,11 @@ class Session:
                      **({"date": fixture.dotted(date), "facts": facts} if dated else {}))
         return made.stem, True, pruned
 
-    def _fixture_load_watch(self, snap_id: str) -> loadwatch.LoadWatch:
-        """The fresh-save run's load watch (fixture.make's `load_watch`), on the session's clock."""
+    def _fixture_load_watch(self, snap_id: str) -> loadwatch.LoadWatch | None:
+        """The fresh-save run's load watch (fixture.make's `load_watch`), on the session's clock; None with
+        LOAD_WATCH_ENV=off."""
+        if os.environ.get(LOAD_WATCH_ENV) == "off":
+            return None
         return loadwatch.LoadWatch(self._paths.logs, self._found_logs(snap_id, tries=1), clock=self._clock)
 
     def _mark(self, snap_id: str, event: str, **fields) -> None:
@@ -1663,7 +1668,11 @@ class Session:
     def _new_load_watch(self, snap: str) -> loadwatch.LoadWatch | None:
         """A load watch over the run's logs from its launch (game_qa.loadwatch), the logs the game found skipped by
         the snapshot's record of them. Never raises: a watch that cannot be made leaves the load to its time limits,
-        as before #2193, and is noted."""
+        as before #2193, and is noted. LOAD_WATCH_ENV=off turns it off (the live check of `stop --force` on a hung
+        load, which the watch would otherwise end first)."""
+        if os.environ.get(LOAD_WATCH_ENV) == "off":
+            self._notes.append("%s=off: no load watch, so a hung load was left to the time limits" % LOAD_WATCH_ENV)
+            return None
         try:
             return loadwatch.LoadWatch(self._paths.logs, self._found_logs(snap, tries=1), clock=self._clock)
         except Exception as e:
@@ -1688,7 +1697,8 @@ class Session:
         """Count the scripted effects the run will load (vanilla, the playset's mods, each `--add-mod` and the
         overlay as written: game_qa.effects) and refuse `effect_ceiling` past what was measured to load, before
         anything is launched. A count that cannot be made is noted and does not refuse: the load watch still ends a
-        load that hangs."""
+        load that hangs. EFFECT_CEILING_ENV=off counts and reports without refusing (the live check of the load
+        watch, which needs a run past the ceiling): the refusal only saves the time a hung load costs."""
         try:
             counted = effects.count(self._effect_sources(playset))
         except Exception as e:
@@ -1696,8 +1706,12 @@ class Session:
             self._record("effects", outcome="not_counted", detail=self._effects["error"])
             return
         self._effects = effects.summary(counted)
-        self._record("effects", outcome="over" if counted["over"] else "ok", **counted)
-        if counted["over"]:
+        off = os.environ.get(EFFECT_CEILING_ENV) == "off"
+        if off:
+            self._effects["ceiling_off"] = "%s=off: past the ceiling by %d, launched all the same" % (
+                EFFECT_CEILING_ENV, counted["over"])
+        self._record("effects", outcome="over" if counted["over"] else "ok", ceiling_off=off, **counted)
+        if counted["over"] and not off:
             raise SessionError(effects.CODE, effects.detail(counted), effects=counted, next=effects.NEXT)
 
     def _effect_sources(self, playset: str) -> list[tuple[str, Path | None]]:

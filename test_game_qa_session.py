@@ -22,7 +22,8 @@ from pathlib import Path
 from unittest import mock
 
 from game_qa import __main__ as cli
-from game_qa import dap, fakes, fixture, gate, logtail, overlay, pixels, profiling, server, session, snapshot
+from game_qa import (dap, effects, fakes, fixture, force, gate, logtail, overlay, pixels, profiling, server,
+                     session, snapshot)
 from game_qa.report import read_steps
 from game_qa.client import enabled_mods
 from game_qa.console import LEFT_FRONT, MAX_UNRESPONSIVE_S, UNRESPONSIVE_S, ConsoleError
@@ -6567,6 +6568,297 @@ class ProfilePopsTest(SessionTestCase):
         self.assertIn("logs/other", notes[0])
         self.assertIn("logs/%s from this run's `profile pops`" % self.POPS_ID, notes[0])
         self.assertEqual(session._left_behind_notes({"restored": []}), [])
+
+
+
+HANG_LINE = ("[21:13:28][gamedatabase.h:394]: Duplicated key free_construction will not be created from file: "
+             "common/game_rules/00_game_rules.txt:42\n")
+FIXTURE_TIME = dt.datetime(2026, 11, 10, 14, 55, tzinfo=dt.timezone.utc)      # the id FIXTURE_SNAP
+
+
+class LoadHangTest(SessionTestCase):
+    """#2193: a load stopped at the hang point is ended by the harness itself, once, with one restore; a slow healthy
+    load never is; a launch past the scripted-effect ceiling is refused before anything starts; and `stop --force`
+    from a second shell, while `start` is blocked, leaves the one restore to the session."""
+
+    def setUp(self):
+        super().setUp()
+        self.logs = self.user / "logs"
+        self.error_log = self.logs / "error.log"
+        self.error_log.write_text("[09:00:00][x.cpp:1]: the owner's last game\n", encoding="utf-8")
+
+    def write(self, line: str, log: str = "error.log") -> None:
+        with open(self.logs / log, "a", encoding="utf-8", newline="\n") as f:
+            f.write(line)
+
+    def a_real_snapshot(self, at=SNAP_TIME) -> snapshot.Snapshot:
+        """The run's snapshot on disk, as `snapshot` takes it: the load watch skips the logs it records."""
+        return snapshot.take(self.user, self.paths.backup_root, now=at)
+
+    def on_launch(self, then):
+        def call(argv):
+            if argv[0] == "launch":
+                then()
+        self.cli.on_call = call
+
+    def loads_frozen(self, until=None):
+        """The game's window stops answering once the session waits on it (as a loading game's does), until
+        `until` seconds of the game's clock if given."""
+        def frozen(_seconds):
+            self.game.responding = until is not None and self.game.now >= until
+        self.game.on_sleep = frozen
+
+    def test_a_session_load_stopped_at_the_hang_point_is_ended_once_and_restored_once(self):
+        self.a_real_snapshot()
+        launched = []
+        self.on_launch(lambda: (launched.append(self.game.now), self.write(HANG_LINE)))
+        self.loads_frozen()
+        error = self.session_error(self.start)
+        self.game.on_sleep = None
+        self.assertEqual(error.code, "load_hung", error.detail)
+        self.assertEqual(error.info["last_line"], HANG_LINE.strip())
+        self.assertIn("scripted_effect_budget.py", error.info["next"])
+        self.assertGreaterEqual(self.game.now - launched[0], 120)
+        self.assertLess(self.game.now - launched[0], session.LOAD_WAIT_S)       # long before the old limits
+        self.assertEqual(self.game.killed, [ProcId(PID, CREATED)])
+        self.assertEqual(self.cli.verbs.count("restore"), 1)
+        self.assertLess(self.order.index("kill"), self.order.index("cli restore"))
+        self.assertEqual(error.info["stop"]["outcome"], "restored")
+        self.assertFalse(self.paths.overlay_dir.exists())
+        steps = [s["verb"] for s in read_steps(self.paths.run_root / SNAP)]
+        self.assertIn("load_hung", steps)
+
+    def test_a_slow_healthy_load_is_not_ended(self):
+        # 2026-12-01: frozen for minutes while the log kept advancing. A line every 100 s, then the post-load lines.
+        self.a_real_snapshot()
+        self.on_launch(lambda: self.write(HANG_LINE))
+        written = [0.0]
+
+        def slow(_seconds):
+            self.game.responding = self.game.now >= 400
+            if self.game.now < 400 and self.game.now - written[-1] >= 100:
+                self.write("[x][script.cpp:1]: Adding effect after PostInitAndValidate\n", "debug.log")
+                written.append(self.game.now)
+            if self.game.now >= 400 and len(written) < 50:
+                self.write("[x][flag.cpp:1]: Flag 'te_x' is set but is never used\n")
+                written.extend([self.game.now] * 50)
+        self.game.on_sleep = slow
+        reply = self.start()
+        self.game.on_sleep = None
+        self.assertGreaterEqual(self.game.now, 400)
+        self.assertEqual(reply["snapshot"], SNAP)
+        self.assertEqual(self.game.killed, [])
+        self.assertNotIn("restore", self.cli.verbs)
+
+    def test_without_a_record_of_the_logs_found_the_old_limits_decide(self):
+        # No snapshot on disk: the owner's lines could not be told from the run's, so nothing is judged hung.
+        self.on_launch(lambda: self.write(HANG_LINE))
+        self.loads_frozen()
+        error = self.session_error(self.start)
+        self.game.on_sleep = None
+        self.assertNotEqual(error.code, "load_hung")
+        self.assertGreater(self.game.now, session.LOAD_WAIT_S - 2 * session.CONSOLE_READY_S)   # the old wait
+
+    def a_fresh_save_run(self):
+        self.fixture_save.unlink()
+        snap = self.a_real_snapshot(FIXTURE_TIME)
+        self.assertEqual(snap.id, FIXTURE_SNAP)
+        self.cli.queue("snapshot", {"id": FIXTURE_SNAP}, 0)
+        self.cli.queue("launch", {"id": FIXTURE_SNAP, "pid": FIXTURE_GAME.pid, "created": FIXTURE_GAME.created}, 0)
+        self.fixture_watch_hangs = True         # the game does not quit by itself
+        return snap
+
+    def test_a_fresh_save_run_stopped_at_the_hang_point_is_ended_once_and_restored_once(self):
+        self.a_fresh_save_run()
+        self.on_launch(lambda: self.write(HANG_LINE))
+        error = self.session_error(self.start)
+        self.assertEqual(error.code, "load_hung", error.detail)
+        self.assertIn("fresh-save run", error.detail)
+        self.assertLess(self.game.now, 200)                                    # not FIXTURE_LIMIT_S
+        self.assertEqual(error.info["last_line"], HANG_LINE.strip())
+        self.assertEqual(self.game.killed, [FIXTURE_GAME])
+        self.assertEqual(self.cli.calls.count(["restore", FIXTURE_SNAP]), 1)
+        self.assertEqual(self.cli.verbs.count("restore"), 1)
+        self.assertEqual(error.info["stop"]["outcome"], "restored")
+        self.assertNotIn("launch", self.cli.verbs[self.cli.verbs.index("restore"):])
+
+    def test_a_fresh_save_run_that_logs_past_the_hang_point_slowly_is_not_ended(self):
+        self.a_fresh_save_run()
+        self.on_launch(lambda: self.write(HANG_LINE))
+        self.fixture_watch_hangs = False
+        self.fixture_watch_code = 0
+
+        def slow(polls):
+            if polls % 45 == 0:                 # a line every 90 s of the game's clock
+                self.write("[x][script.cpp:1]: Adding effect after PostInitAndValidate\n", "debug.log")
+            return False if polls < 200 else None
+        self.on_fixture_poll = slow
+        reply = self.start()
+        self.assertTrue(reply["fixture_made"])
+        self.assertGreaterEqual(self.game.now, 390)
+        self.assertEqual(self.game.killed, [])
+
+    # -- the effect ceiling
+
+    def too_many_effects(self, root=None):
+        budget = effects.budget()
+        folder = Path(root or self.paths.deploy_dir) / "common" / "scripted_effects"
+        folder.mkdir(parents=True, exist_ok=True)
+        room = budget.MEASURED_LOADS - budget.VANILLA_EFFECTS - budget.HARNESS_SLOTS_AND_FIXED
+        (folder / "te_big.txt").write_text("".join("te_e%05d = { }\n" % n for n in range(room + 1)),
+                                           encoding="utf-8-sig")
+
+    def test_a_launch_past_the_effect_ceiling_is_refused_before_anything_starts(self):
+        self.too_many_effects()
+        error = self.session_error(self.start)
+        self.assertEqual(error.code, "effect_ceiling", error.detail)
+        self.assertEqual(error.info["effects"]["over"], 1)
+        self.assertIn("1 more than the", error.detail)
+        self.assertIn("--families", error.info["next"])
+        self.assertEqual(self.cli.verbs, ["held"])                              # no snapshot, no launch
+        self.assertFalse(self.paths.overlay_dir.exists())
+
+    def test_the_effect_count_is_in_the_reply_and_names_the_mods_it_could_not_count(self):
+        reply = self.start()
+        self.assertGreater(reply["effects"]["spare"], 0)
+        self.assertNotIn("not_counted", reply["effects"])
+        self.setUp()
+        self.paths.wsl_path_of = lambda path: (_ for _ in ()).throw(ValueError("no wslpath here"))
+        self.key = fixture.key(self.paths.game_version, [DEPLOYED_WIN, OTHER_MOD_WIN, OVERLAY_WIN],
+                               self.paths.deploy_dir, playset="current")
+        reply = self.start(playset="current", save=self.fixture_save.stem)
+        self.assertEqual([n["source"] for n in reply["effects"]["not_counted"]], [OTHER_MOD_WIN])
+        self.assertIn("could not be counted", reply["effects"]["detail"])
+
+    def test_the_live_check_switches_turn_the_refusal_and_the_watch_off(self):
+        self.too_many_effects()
+        with mock.patch.dict(os.environ, {session.EFFECT_CEILING_ENV: "off"}):
+            reply = self.start(save=self.fixture_save.stem)       # the fresh save of the build before the change
+        self.assertIn("launched all the same", reply["effects"]["ceiling_off"])
+        self.setUp()
+        self.a_real_snapshot()
+        self.on_launch(lambda: self.write(HANG_LINE))
+        self.loads_frozen()
+        with mock.patch.dict(os.environ, {session.LOAD_WATCH_ENV: "off"}):
+            error = self.session_error(self.start)
+        self.game.on_sleep = None
+        self.assertNotEqual(error.code, "load_hung")
+        self.assertTrue(any("no load watch" in n for n in error.info["stop"]["notes"]))
+
+    def test_a_fixture_past_the_ceiling_is_refused_before_its_run(self):
+        self.fixture_save.unlink()
+        self.too_many_effects()
+        error = self.session_error(self.session.make_fixture, PERMISSION, "1836.1.4")
+        self.assertEqual(error.code, "effect_ceiling")
+        self.assertEqual(self.cli.verbs, ["held"])
+
+    # -- stop --force from a second shell while start is blocked
+
+    def force_from_a_second_shell(self, when, list_games):
+        """At the first nap at or past `when` s, `stop --force` as a second shell runs it against this session's
+        game, with the session's server busy in its start (its `stop` gets no answer, as the start blocks it). Its
+        reply, and the restores it ran itself."""
+        out, own_restores = [], []
+
+        class SecondShellHelper:
+            def __init__(inner):
+                inner.closed = False
+
+            def adopt(inner, proc):
+                self.game.adopt(proc)
+
+            def window(inner, pid):
+                return self.game.window(pid)
+
+            def kill(inner, proc):
+                return self.game.kill(proc)
+
+            def close(inner):
+                inner.closed = True
+
+        def run_cli(argv):
+            own_restores.append(list(argv))
+            return {"held": False, "restored": [], "removed": [], "reason": ""}, 0
+
+        def nap(seconds):
+            if not out and self.game.now >= when:
+                with mock.patch.object(snapshot, "_drive_clock", lambda folder: SNAP_TIME + dt.timedelta(
+                        seconds=self.game.now)):
+                    out.append(force.force_stop(
+                        self.paths.backup_root, self.user, list_games=list_games, new_helper=SecondShellHelper,
+                        run_cli=run_cli, read_info=lambda root: {"pid": 1, "port": 2}, server_state=lambda info: "busy",
+                        post_stop=lambda timeout: ({"refused": "no_answer", "detail": "start is running"}, 2),
+                        sleep=lambda s: None, clock=lambda: self.game.now))
+        return out, own_restores, nap
+
+    def first_look_at_the_logs(self, snap):
+        with mock.patch.object(snapshot, "_drive_clock", lambda folder: SNAP_TIME + dt.timedelta(
+                seconds=self.game.now)):
+            force.LogActivity(snap, self.user).look()
+
+    def test_stop_force_while_a_fresh_save_run_blocks_start_leaves_the_one_restore_to_it(self):
+        snap = self.a_fresh_save_run()       # no hang line: the load watch never arms, the time limit is 900 s
+        snapshot.record(snap, "armed")
+        snapshot.record(snap, "started", pid=FIXTURE_GAME.pid, created=FIXTURE_GAME.created,
+                        args=list(fixture.fixture_args()))
+        self.first_look_at_the_logs(snap)
+        out, own_restores, nap = self.force_from_a_second_shell(
+            force.STUCK_S + 10, lambda: [] if self.game.killed else [FIXTURE_GAME])
+        self.game.on_sleep = nap
+        error = self.session_error(self.start)
+        self.game.on_sleep = None
+        reply, code = out[0]
+        self.assertEqual((reply["outcome"], reply["ended"], reply["stuck"]["phase"]),
+                         ("force_ended", True, "fresh_save_run"), reply)
+        self.assertEqual((code, reply["restore_by"], reply["verdict"]), (2, "session", None))
+        self.assertEqual(own_restores, [])                                     # never both
+        self.assertEqual(self.game.killed, [FIXTURE_GAME])                     # ended once
+        self.assertEqual(self.cli.verbs.count("restore"), 1)                   # by the blocked run itself
+        self.assertLess(self.game.now, fixture.FIXTURE_LIMIT_S)
+        self.assertEqual(error.info["stop"]["outcome"], "restored")
+        self.assertIn(force.FORCE_EVENT, [e["event"] for e in snapshot.journal(snap)])
+
+    def test_stop_force_while_a_session_load_blocks_start_leaves_the_one_restore_to_it(self):
+        snap = self.a_real_snapshot()
+        snapshot.record(snap, "armed")
+        snapshot.record(snap, "started", pid=PID, created=CREATED, args=list(session.SESSION_ARGS))
+        self.first_look_at_the_logs(snap)
+        out, own_restores, nap = self.force_from_a_second_shell(
+            force.STUCK_S + 10, lambda: [] if self.game.killed else [ProcId(PID, CREATED)])
+
+        def frozen_then_force(seconds):
+            self.game.responding = False
+            nap(seconds)
+        self.game.on_sleep = frozen_then_force
+        error = self.session_error(self.start)
+        self.game.on_sleep = None
+        reply, code = out[0]
+        self.assertEqual((reply["outcome"], reply["stuck"]["phase"], reply["restore_by"]),
+                         ("force_ended", "load", "session"), reply)
+        self.assertEqual(own_restores, [])
+        self.assertEqual(self.cli.verbs.count("restore"), 1)
+        self.assertEqual(error.info["stop"]["outcome"], "restored")
+        self.assertLess(self.game.now, session.LOAD_WAIT_S)
+
+    def test_stop_force_refuses_a_session_load_whose_log_moves(self):
+        snap = self.a_real_snapshot()
+        snapshot.record(snap, "armed")
+        snapshot.record(snap, "started", pid=PID, created=CREATED, args=list(session.SESSION_ARGS))
+        self.first_look_at_the_logs(snap)
+        out, own_restores, nap = self.force_from_a_second_shell(
+            force.STUCK_S + 10, lambda: [] if self.game.killed else [ProcId(PID, CREATED)])
+
+        def advancing(seconds):
+            self.game.responding = self.game.now > 400
+            if int(self.game.now) % 60 == 0:
+                self.write("[x][script.cpp:1]: Adding effect after PostInitAndValidate\n", "debug.log")
+            nap(seconds)
+        self.game.on_sleep = advancing
+        self.start()
+        self.game.on_sleep = None
+        reply, code = out[0]
+        self.assertEqual((code, reply["refused"], reply["ended"]), (2, "not_stuck", False), reply)
+        self.assertEqual(self.game.killed, [])
 
 
 if __name__ == "__main__":
