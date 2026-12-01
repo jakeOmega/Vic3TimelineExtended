@@ -378,7 +378,7 @@ te_pa_gen_assess = {
 		set_variable = { name = te_pa_g_f_collectivizable value = 1 }
 		set_variable = { name = te_pa_g_f_rm_industry_banned value = 1 }
 		set_variable = { name = te_pa_g_f_rm_extraction_economy value = 1 }
-		set_variable = { name = te_pa_g_tech_count value = 29 }
+		set_variable = { name = te_pa_g_tech_count value = 31 }
 		te_pa_gen_tech_check = { TECH = atmospheric_engine N = 19 R = 37 }
 		te_pa_gen_tech_check = { TECH = bessemer_process N = 25 R = 51 }
 		te_pa_gen_tech_check = { TECH = nitroglycerin N = 108 R = 241 }
@@ -397,8 +397,10 @@ te_pa_gen_assess = {
 		te_pa_gen_tech_check = { TECH = stainless_steel_mass_production N = 145 R = 325 }
 		te_pa_gen_tech_check = { TECH = mainframe_computers N = 86 R = 190 }
 		te_pa_gen_tech_check = { TECH = pollution_control N = 118 R = 265 }
+		te_pa_gen_tech_check = { TECH = prefabricated_construction N = 120 R = 274 }
 		te_pa_gen_tech_check = { TECH = transistors N = 159 R = 350 }
 		te_pa_gen_tech_check = { TECH = cellular_networks N = 34 R = 64 }
+		te_pa_gen_tech_check = { TECH = microprocessor N = 92 R = 204 }
 		te_pa_gen_tech_check = { TECH = robotics N = 133 R = 297 }
 		te_pa_gen_tech_check = { TECH = clean_energy_technologies N = 36 R = 74 }
 		te_pa_gen_tech_check = { TECH = carbon_capture_and_storage N = 33 R = 62 }
@@ -557,7 +559,7 @@ te_pa_gen_assess = {
 		set_variable = { name = te_pa_g_f_collectivizable value = 1 }
 		set_variable = { name = te_pa_g_f_rm_industry_banned value = 1 }
 		set_variable = { name = te_pa_g_f_rm_extraction_economy value = 1 }
-		set_variable = { name = te_pa_g_tech_count value = 31 }
+		set_variable = { name = te_pa_g_tech_count value = 33 }
 		te_pa_gen_tech_check = { TECH = artillery N = 17 R = 35 }
 		te_pa_gen_tech_check = { TECH = steelworking N = 150 R = 332 }
 		te_pa_gen_tech_check = { TECH = bessemer_process N = 25 R = 51 }
@@ -577,7 +579,9 @@ te_pa_gen_assess = {
 		te_pa_gen_tech_check = { TECH = stainless_steel_mass_production N = 145 R = 325 }
 		te_pa_gen_tech_check = { TECH = laser_technology N = 83 R = 182 }
 		te_pa_gen_tech_check = { TECH = pollution_control N = 118 R = 265 }
+		te_pa_gen_tech_check = { TECH = prefabricated_construction N = 120 R = 274 }
 		te_pa_gen_tech_check = { TECH = advanced_assembly_lines N = 2 R = 8 }
+		te_pa_gen_tech_check = { TECH = microprocessor N = 92 R = 204 }
 		te_pa_gen_tech_check = { TECH = precision_guided_munitions N = 119 R = 272 }
 		te_pa_gen_tech_check = { TECH = robotics N = 133 R = 297 }
 		te_pa_gen_tech_check = { TECH = clean_energy_technologies N = 36 R = 74 }
@@ -2247,15 +2251,18 @@ te_pa_gen_assess = {
 		set_variable = { name = te_pa_g_f_collectivizable value = 1 }
 		set_variable = { name = te_pa_g_f_rm_industry_banned value = 1 }
 		set_variable = { name = te_pa_g_f_rm_extraction_economy value = 1 }
-		set_variable = { name = te_pa_g_tech_count value = 14 }
+		set_variable = { name = te_pa_g_tech_count value = 17 }
 		te_pa_gen_tech_check = { TECH = bessemer_process N = 25 R = 51 }
 		te_pa_gen_tech_check = { TECH = watertube_boiler N = 167 R = 366 }
 		te_pa_gen_tech_check = { TECH = open_hearth_process N = 110 R = 246 }
 		te_pa_gen_tech_check = { TECH = rotary_valve_engine N = 135 R = 300 }
 		te_pa_gen_tech_check = { TECH = electric_arc_process N = 56 R = 119 }
 		te_pa_gen_tech_check = { TECH = aluminum_mass_production N = 10 R = 19 }
+		te_pa_gen_tech_check = { TECH = modern_tools N = 101 R = 222 }
 		te_pa_gen_tech_check = { TECH = stainless_steel_mass_production N = 145 R = 325 }
 		te_pa_gen_tech_check = { TECH = pollution_control N = 118 R = 265 }
+		te_pa_gen_tech_check = { TECH = prefabricated_construction N = 120 R = 274 }
+		te_pa_gen_tech_check = { TECH = microprocessor N = 92 R = 204 }
 		te_pa_gen_tech_check = { TECH = clean_energy_technologies N = 36 R = 74 }
 		te_pa_gen_tech_check = { TECH = carbon_capture_and_storage N = 33 R = 62 }
 		te_pa_gen_tech_check = { TECH = modern_material_science N = 97 R = 216 }
@@ -2887,7 +2894,7 @@ te_pa_gen_assess = {
 		set_variable = { name = te_pa_g_f_collectivizable value = 1 }
 		set_variable = { name = te_pa_g_f_rm_industry_banned value = 1 }
 		set_variable = { name = te_pa_g_f_rm_extraction_economy value = 1 }
-		set_variable = { name = te_pa_g_tech_count value = 29 }
+		set_variable = { name = te_pa_g_tech_count value = 31 }
 		te_pa_gen_tech_check = { TECH = atmospheric_engine N = 19 R = 37 }
 		te_pa_gen_tech_check = { TECH = bessemer_process N = 25 R = 51 }
 		te_pa_gen_tech_check = { TECH = nitroglycerin N = 108 R = 241 }
@@ -2906,8 +2913,10 @@ te_pa_gen_assess = {
 		te_pa_gen_tech_check = { TECH = stainless_steel_mass_production N = 145 R = 325 }
 		te_pa_gen_tech_check = { TECH = mainframe_computers N = 86 R = 190 }
 		te_pa_gen_tech_check = { TECH = pollution_control N = 118 R = 265 }
+		te_pa_gen_tech_check = { TECH = prefabricated_construction N = 120 R = 274 }
 		te_pa_gen_tech_check = { TECH = transistors N = 159 R = 350 }
 		te_pa_gen_tech_check = { TECH = cellular_networks N = 34 R = 64 }
+		te_pa_gen_tech_check = { TECH = microprocessor N = 92 R = 204 }
 		te_pa_gen_tech_check = { TECH = robotics N = 133 R = 297 }
 		te_pa_gen_tech_check = { TECH = clean_energy_technologies N = 36 R = 74 }
 		te_pa_gen_tech_check = { TECH = carbon_capture_and_storage N = 33 R = 62 }
@@ -4241,7 +4250,7 @@ te_pa_gen_assess = {
 		set_variable = { name = te_pa_g_f_collectivizable value = 1 }
 		set_variable = { name = te_pa_g_f_rm_industry_banned value = 1 }
 		set_variable = { name = te_pa_g_f_rm_extraction_economy value = 1 }
-		set_variable = { name = te_pa_g_tech_count value = 29 }
+		set_variable = { name = te_pa_g_tech_count value = 31 }
 		te_pa_gen_tech_check = { TECH = atmospheric_engine N = 19 R = 37 }
 		te_pa_gen_tech_check = { TECH = bessemer_process N = 25 R = 51 }
 		te_pa_gen_tech_check = { TECH = nitroglycerin N = 108 R = 241 }
@@ -4260,8 +4269,10 @@ te_pa_gen_assess = {
 		te_pa_gen_tech_check = { TECH = stainless_steel_mass_production N = 145 R = 325 }
 		te_pa_gen_tech_check = { TECH = mainframe_computers N = 86 R = 190 }
 		te_pa_gen_tech_check = { TECH = pollution_control N = 118 R = 265 }
+		te_pa_gen_tech_check = { TECH = prefabricated_construction N = 120 R = 274 }
 		te_pa_gen_tech_check = { TECH = transistors N = 159 R = 350 }
 		te_pa_gen_tech_check = { TECH = cellular_networks N = 34 R = 64 }
+		te_pa_gen_tech_check = { TECH = microprocessor N = 92 R = 204 }
 		te_pa_gen_tech_check = { TECH = robotics N = 133 R = 297 }
 		te_pa_gen_tech_check = { TECH = clean_energy_technologies N = 36 R = 74 }
 		te_pa_gen_tech_check = { TECH = carbon_capture_and_storage N = 33 R = 62 }
@@ -5321,7 +5332,7 @@ te_pa_gen_assess = {
 		set_variable = { name = te_pa_g_f_collectivizable value = 1 }
 		set_variable = { name = te_pa_g_f_rm_industry_banned value = 1 }
 		set_variable = { name = te_pa_g_f_rm_extraction_economy value = 1 }
-		set_variable = { name = te_pa_g_tech_count value = 29 }
+		set_variable = { name = te_pa_g_tech_count value = 31 }
 		te_pa_gen_tech_check = { TECH = atmospheric_engine N = 19 R = 37 }
 		te_pa_gen_tech_check = { TECH = bessemer_process N = 25 R = 51 }
 		te_pa_gen_tech_check = { TECH = nitroglycerin N = 108 R = 241 }
@@ -5340,8 +5351,10 @@ te_pa_gen_assess = {
 		te_pa_gen_tech_check = { TECH = stainless_steel_mass_production N = 145 R = 325 }
 		te_pa_gen_tech_check = { TECH = mainframe_computers N = 86 R = 190 }
 		te_pa_gen_tech_check = { TECH = pollution_control N = 118 R = 265 }
+		te_pa_gen_tech_check = { TECH = prefabricated_construction N = 120 R = 274 }
 		te_pa_gen_tech_check = { TECH = transistors N = 159 R = 350 }
 		te_pa_gen_tech_check = { TECH = cellular_networks N = 34 R = 64 }
+		te_pa_gen_tech_check = { TECH = microprocessor N = 92 R = 204 }
 		te_pa_gen_tech_check = { TECH = robotics N = 133 R = 297 }
 		te_pa_gen_tech_check = { TECH = clean_energy_technologies N = 36 R = 74 }
 		te_pa_gen_tech_check = { TECH = carbon_capture_and_storage N = 33 R = 62 }
@@ -5378,7 +5391,7 @@ te_pa_gen_assess = {
 		set_variable = { name = te_pa_g_f_collectivizable value = 1 }
 		set_variable = { name = te_pa_g_f_rm_industry_banned value = 1 }
 		set_variable = { name = te_pa_g_f_rm_extraction_economy value = 1 }
-		set_variable = { name = te_pa_g_tech_count value = 29 }
+		set_variable = { name = te_pa_g_tech_count value = 31 }
 		te_pa_gen_tech_check = { TECH = atmospheric_engine N = 19 R = 37 }
 		te_pa_gen_tech_check = { TECH = bessemer_process N = 25 R = 51 }
 		te_pa_gen_tech_check = { TECH = nitroglycerin N = 108 R = 241 }
@@ -5397,8 +5410,10 @@ te_pa_gen_assess = {
 		te_pa_gen_tech_check = { TECH = stainless_steel_mass_production N = 145 R = 325 }
 		te_pa_gen_tech_check = { TECH = mainframe_computers N = 86 R = 190 }
 		te_pa_gen_tech_check = { TECH = pollution_control N = 118 R = 265 }
+		te_pa_gen_tech_check = { TECH = prefabricated_construction N = 120 R = 274 }
 		te_pa_gen_tech_check = { TECH = transistors N = 159 R = 350 }
 		te_pa_gen_tech_check = { TECH = cellular_networks N = 34 R = 64 }
+		te_pa_gen_tech_check = { TECH = microprocessor N = 92 R = 204 }
 		te_pa_gen_tech_check = { TECH = robotics N = 133 R = 297 }
 		te_pa_gen_tech_check = { TECH = clean_energy_technologies N = 36 R = 74 }
 		te_pa_gen_tech_check = { TECH = carbon_capture_and_storage N = 33 R = 62 }
@@ -6515,7 +6530,7 @@ te_pa_gen_assess = {
 		set_variable = { name = te_pa_g_f_collectivizable value = 1 }
 		set_variable = { name = te_pa_g_f_rm_industry_banned value = 1 }
 		set_variable = { name = te_pa_g_f_rm_extraction_economy value = 1 }
-		set_variable = { name = te_pa_g_tech_count value = 29 }
+		set_variable = { name = te_pa_g_tech_count value = 31 }
 		te_pa_gen_tech_check = { TECH = atmospheric_engine N = 19 R = 37 }
 		te_pa_gen_tech_check = { TECH = bessemer_process N = 25 R = 51 }
 		te_pa_gen_tech_check = { TECH = nitroglycerin N = 108 R = 241 }
@@ -6534,8 +6549,10 @@ te_pa_gen_assess = {
 		te_pa_gen_tech_check = { TECH = stainless_steel_mass_production N = 145 R = 325 }
 		te_pa_gen_tech_check = { TECH = mainframe_computers N = 86 R = 190 }
 		te_pa_gen_tech_check = { TECH = pollution_control N = 118 R = 265 }
+		te_pa_gen_tech_check = { TECH = prefabricated_construction N = 120 R = 274 }
 		te_pa_gen_tech_check = { TECH = transistors N = 159 R = 350 }
 		te_pa_gen_tech_check = { TECH = cellular_networks N = 34 R = 64 }
+		te_pa_gen_tech_check = { TECH = microprocessor N = 92 R = 204 }
 		te_pa_gen_tech_check = { TECH = robotics N = 133 R = 297 }
 		te_pa_gen_tech_check = { TECH = clean_energy_technologies N = 36 R = 74 }
 		te_pa_gen_tech_check = { TECH = carbon_capture_and_storage N = 33 R = 62 }
@@ -7177,7 +7194,7 @@ te_pa_gen_assess = {
 		set_variable = { name = te_pa_g_f_collectivizable value = 1 }
 		set_variable = { name = te_pa_g_f_rm_industry_banned value = 1 }
 		set_variable = { name = te_pa_g_f_rm_extraction_economy value = 1 }
-		set_variable = { name = te_pa_g_tech_count value = 20 }
+		set_variable = { name = te_pa_g_tech_count value = 23 }
 		te_pa_gen_tech_check = { TECH = bessemer_process N = 25 R = 51 }
 		te_pa_gen_tech_check = { TECH = screw_frigate N = 137 R = 304 }
 		te_pa_gen_tech_check = { TECH = watertube_boiler N = 167 R = 366 }
@@ -7188,9 +7205,12 @@ te_pa_gen_assess = {
 		te_pa_gen_tech_check = { TECH = arc_welding N = 14 R = 30 }
 		te_pa_gen_tech_check = { TECH = aluminum_mass_production N = 10 R = 19 }
 		te_pa_gen_tech_check = { TECH = modern_management_techniques N = 96 R = 215 }
+		te_pa_gen_tech_check = { TECH = modern_tools N = 101 R = 222 }
 		te_pa_gen_tech_check = { TECH = stainless_steel_mass_production N = 145 R = 325 }
 		te_pa_gen_tech_check = { TECH = advanced_submarine_technology N = 7 R = 15 }
 		te_pa_gen_tech_check = { TECH = pollution_control N = 118 R = 265 }
+		te_pa_gen_tech_check = { TECH = prefabricated_construction N = 120 R = 274 }
+		te_pa_gen_tech_check = { TECH = microprocessor N = 92 R = 204 }
 		te_pa_gen_tech_check = { TECH = robotics N = 133 R = 297 }
 		te_pa_gen_tech_check = { TECH = clean_energy_technologies N = 36 R = 74 }
 		te_pa_gen_tech_check = { TECH = carbon_capture_and_storage N = 33 R = 62 }
@@ -7226,7 +7246,7 @@ te_pa_gen_assess = {
 		set_variable = { name = te_pa_g_f_collectivizable value = 1 }
 		set_variable = { name = te_pa_g_f_rm_industry_banned value = 1 }
 		set_variable = { name = te_pa_g_f_rm_extraction_economy value = 1 }
-		set_variable = { name = te_pa_g_tech_count value = 29 }
+		set_variable = { name = te_pa_g_tech_count value = 31 }
 		te_pa_gen_tech_check = { TECH = steelworking N = 150 R = 332 }
 		te_pa_gen_tech_check = { TECH = bessemer_process N = 25 R = 51 }
 		te_pa_gen_tech_check = { TECH = mechanical_tools N = 89 R = 199 }
@@ -7244,7 +7264,9 @@ te_pa_gen_assess = {
 		te_pa_gen_tech_check = { TECH = stainless_steel_mass_production N = 145 R = 325 }
 		te_pa_gen_tech_check = { TECH = laser_technology N = 83 R = 182 }
 		te_pa_gen_tech_check = { TECH = pollution_control N = 118 R = 265 }
+		te_pa_gen_tech_check = { TECH = prefabricated_construction N = 120 R = 274 }
 		te_pa_gen_tech_check = { TECH = advanced_assembly_lines N = 2 R = 8 }
+		te_pa_gen_tech_check = { TECH = microprocessor N = 92 R = 204 }
 		te_pa_gen_tech_check = { TECH = robotics N = 133 R = 297 }
 		te_pa_gen_tech_check = { TECH = clean_energy_technologies N = 36 R = 74 }
 		te_pa_gen_tech_check = { TECH = carbon_capture_and_storage N = 33 R = 62 }
@@ -7329,7 +7351,7 @@ te_pa_gen_assess = {
 		set_variable = { name = te_pa_g_f_collectivizable value = 1 }
 		set_variable = { name = te_pa_g_f_rm_industry_banned value = 1 }
 		set_variable = { name = te_pa_g_f_rm_extraction_economy value = 1 }
-		set_variable = { name = te_pa_g_tech_count value = 29 }
+		set_variable = { name = te_pa_g_tech_count value = 31 }
 		te_pa_gen_tech_check = { TECH = atmospheric_engine N = 19 R = 37 }
 		te_pa_gen_tech_check = { TECH = bessemer_process N = 25 R = 51 }
 		te_pa_gen_tech_check = { TECH = nitroglycerin N = 108 R = 241 }
@@ -7348,8 +7370,10 @@ te_pa_gen_assess = {
 		te_pa_gen_tech_check = { TECH = stainless_steel_mass_production N = 145 R = 325 }
 		te_pa_gen_tech_check = { TECH = mainframe_computers N = 86 R = 190 }
 		te_pa_gen_tech_check = { TECH = pollution_control N = 118 R = 265 }
+		te_pa_gen_tech_check = { TECH = prefabricated_construction N = 120 R = 274 }
 		te_pa_gen_tech_check = { TECH = transistors N = 159 R = 350 }
 		te_pa_gen_tech_check = { TECH = cellular_networks N = 34 R = 64 }
+		te_pa_gen_tech_check = { TECH = microprocessor N = 92 R = 204 }
 		te_pa_gen_tech_check = { TECH = robotics N = 133 R = 297 }
 		te_pa_gen_tech_check = { TECH = clean_energy_technologies N = 36 R = 74 }
 		te_pa_gen_tech_check = { TECH = carbon_capture_and_storage N = 33 R = 62 }
@@ -7428,15 +7452,18 @@ te_pa_gen_assess = {
 		set_variable = { name = te_pa_g_f_collectivizable value = 1 }
 		set_variable = { name = te_pa_g_f_rm_industry_banned value = 1 }
 		set_variable = { name = te_pa_g_f_rm_extraction_economy value = 1 }
-		set_variable = { name = te_pa_g_tech_count value = 14 }
+		set_variable = { name = te_pa_g_tech_count value = 17 }
 		te_pa_gen_tech_check = { TECH = bessemer_process N = 25 R = 51 }
 		te_pa_gen_tech_check = { TECH = watertube_boiler N = 167 R = 366 }
 		te_pa_gen_tech_check = { TECH = open_hearth_process N = 110 R = 246 }
 		te_pa_gen_tech_check = { TECH = rotary_valve_engine N = 135 R = 300 }
 		te_pa_gen_tech_check = { TECH = electric_arc_process N = 56 R = 119 }
 		te_pa_gen_tech_check = { TECH = aluminum_mass_production N = 10 R = 19 }
+		te_pa_gen_tech_check = { TECH = modern_tools N = 101 R = 222 }
 		te_pa_gen_tech_check = { TECH = stainless_steel_mass_production N = 145 R = 325 }
 		te_pa_gen_tech_check = { TECH = pollution_control N = 118 R = 265 }
+		te_pa_gen_tech_check = { TECH = prefabricated_construction N = 120 R = 274 }
+		te_pa_gen_tech_check = { TECH = microprocessor N = 92 R = 204 }
 		te_pa_gen_tech_check = { TECH = clean_energy_technologies N = 36 R = 74 }
 		te_pa_gen_tech_check = { TECH = carbon_capture_and_storage N = 33 R = 62 }
 		te_pa_gen_tech_check = { TECH = modern_material_science N = 97 R = 216 }
@@ -7887,7 +7914,7 @@ te_pa_gen_assess = {
 		set_variable = { name = te_pa_g_f_collectivizable value = 1 }
 		set_variable = { name = te_pa_g_f_rm_industry_banned value = 1 }
 		set_variable = { name = te_pa_g_f_rm_extraction_economy value = 1 }
-		set_variable = { name = te_pa_g_tech_count value = 29 }
+		set_variable = { name = te_pa_g_tech_count value = 32 }
 		te_pa_gen_tech_check = { TECH = artillery N = 17 R = 35 }
 		te_pa_gen_tech_check = { TECH = bessemer_process N = 25 R = 51 }
 		te_pa_gen_tech_check = { TECH = shell_gun N = 139 R = 313 }
@@ -7900,12 +7927,15 @@ te_pa_gen_assess = {
 		te_pa_gen_tech_check = { TECH = conveyors N = 45 R = 90 }
 		te_pa_gen_tech_check = { TECH = electric_arc_process N = 56 R = 119 }
 		te_pa_gen_tech_check = { TECH = aluminum_mass_production N = 10 R = 19 }
+		te_pa_gen_tech_check = { TECH = modern_tools N = 101 R = 222 }
 		te_pa_gen_tech_check = { TECH = rocketry N = 134 R = 298 }
 		te_pa_gen_tech_check = { TECH = semiautomatic_rifle N = 138 R = 310 }
 		te_pa_gen_tech_check = { TECH = stainless_steel_mass_production N = 145 R = 325 }
 		te_pa_gen_tech_check = { TECH = integrated_circuits N = 78 R = 163 }
 		te_pa_gen_tech_check = { TECH = pollution_control N = 118 R = 265 }
+		te_pa_gen_tech_check = { TECH = prefabricated_construction N = 120 R = 274 }
 		te_pa_gen_tech_check = { TECH = advanced_assembly_lines N = 2 R = 8 }
+		te_pa_gen_tech_check = { TECH = microprocessor N = 92 R = 204 }
 		te_pa_gen_tech_check = { TECH = precision_guided_munitions N = 119 R = 272 }
 		te_pa_gen_tech_check = { TECH = clean_energy_technologies N = 36 R = 74 }
 		te_pa_gen_tech_check = { TECH = network_centric_warfare N = 105 R = 238 }
@@ -7945,7 +7975,7 @@ te_pa_gen_assess = {
 		set_variable = { name = te_pa_g_f_collectivizable value = 1 }
 		set_variable = { name = te_pa_g_f_rm_industry_banned value = 1 }
 		set_variable = { name = te_pa_g_f_rm_extraction_economy value = 1 }
-		set_variable = { name = te_pa_g_tech_count value = 29 }
+		set_variable = { name = te_pa_g_tech_count value = 32 }
 		te_pa_gen_tech_check = { TECH = artillery N = 17 R = 35 }
 		te_pa_gen_tech_check = { TECH = bessemer_process N = 25 R = 51 }
 		te_pa_gen_tech_check = { TECH = rifling N = 132 R = 296 }
@@ -7960,11 +7990,14 @@ te_pa_gen_assess = {
 		te_pa_gen_tech_check = { TECH = conveyors N = 45 R = 90 }
 		te_pa_gen_tech_check = { TECH = electric_arc_process N = 56 R = 119 }
 		te_pa_gen_tech_check = { TECH = aluminum_mass_production N = 10 R = 19 }
+		te_pa_gen_tech_check = { TECH = modern_tools N = 101 R = 222 }
 		te_pa_gen_tech_check = { TECH = rocketry N = 134 R = 298 }
 		te_pa_gen_tech_check = { TECH = semiautomatic_rifle N = 138 R = 310 }
 		te_pa_gen_tech_check = { TECH = stainless_steel_mass_production N = 145 R = 325 }
 		te_pa_gen_tech_check = { TECH = pollution_control N = 118 R = 265 }
+		te_pa_gen_tech_check = { TECH = prefabricated_construction N = 120 R = 274 }
 		te_pa_gen_tech_check = { TECH = advanced_assembly_lines N = 2 R = 8 }
+		te_pa_gen_tech_check = { TECH = microprocessor N = 92 R = 204 }
 		te_pa_gen_tech_check = { TECH = precision_guided_munitions N = 119 R = 272 }
 		te_pa_gen_tech_check = { TECH = clean_energy_technologies N = 36 R = 74 }
 		te_pa_gen_tech_check = { TECH = network_centric_warfare N = 105 R = 238 }
@@ -8103,7 +8136,7 @@ te_pa_gen_assess = {
 		set_variable = { name = te_pa_g_f_collectivizable value = 1 }
 		set_variable = { name = te_pa_g_f_rm_industry_banned value = 1 }
 		set_variable = { name = te_pa_g_f_rm_extraction_economy value = 1 }
-		set_variable = { name = te_pa_g_tech_count value = 37 }
+		set_variable = { name = te_pa_g_tech_count value = 39 }
 		te_pa_gen_tech_check = { TECH = steelworking N = 150 R = 332 }
 		te_pa_gen_tech_check = { TECH = atmospheric_engine N = 19 R = 37 }
 		te_pa_gen_tech_check = { TECH = bessemer_process N = 25 R = 51 }
@@ -8127,9 +8160,11 @@ te_pa_gen_assess = {
 		te_pa_gen_tech_check = { TECH = laser_technology N = 83 R = 182 }
 		te_pa_gen_tech_check = { TECH = mainframe_computers N = 86 R = 190 }
 		te_pa_gen_tech_check = { TECH = pollution_control N = 118 R = 265 }
+		te_pa_gen_tech_check = { TECH = prefabricated_construction N = 120 R = 274 }
 		te_pa_gen_tech_check = { TECH = transistors N = 159 R = 350 }
 		te_pa_gen_tech_check = { TECH = advanced_assembly_lines N = 2 R = 8 }
 		te_pa_gen_tech_check = { TECH = cellular_networks N = 34 R = 64 }
+		te_pa_gen_tech_check = { TECH = microprocessor N = 92 R = 204 }
 		te_pa_gen_tech_check = { TECH = robotics N = 133 R = 297 }
 		te_pa_gen_tech_check = { TECH = clean_energy_technologies N = 36 R = 74 }
 		te_pa_gen_tech_check = { TECH = carbon_capture_and_storage N = 33 R = 62 }
@@ -8383,7 +8418,7 @@ te_pa_gen_assess = {
 		set_variable = { name = te_pa_g_f_collectivizable value = 1 }
 		set_variable = { name = te_pa_g_f_rm_industry_banned value = 1 }
 		set_variable = { name = te_pa_g_f_rm_extraction_economy value = 1 }
-		set_variable = { name = te_pa_g_tech_count value = 23 }
+		set_variable = { name = te_pa_g_tech_count value = 26 }
 		te_pa_gen_tech_check = { TECH = bessemer_process N = 25 R = 51 }
 		te_pa_gen_tech_check = { TECH = watertube_boiler N = 167 R = 366 }
 		te_pa_gen_tech_check = { TECH = open_hearth_process N = 110 R = 246 }
@@ -8394,9 +8429,12 @@ te_pa_gen_assess = {
 		te_pa_gen_tech_check = { TECH = compression_ignition N = 40 R = 81 }
 		te_pa_gen_tech_check = { TECH = aluminum_mass_production N = 10 R = 19 }
 		te_pa_gen_tech_check = { TECH = modern_automotive_technology N = 94 R = 212 }
+		te_pa_gen_tech_check = { TECH = modern_tools N = 101 R = 222 }
 		te_pa_gen_tech_check = { TECH = stainless_steel_mass_production N = 145 R = 325 }
 		te_pa_gen_tech_check = { TECH = pollution_control N = 118 R = 265 }
+		te_pa_gen_tech_check = { TECH = prefabricated_construction N = 120 R = 274 }
 		te_pa_gen_tech_check = { TECH = advanced_assembly_lines N = 2 R = 8 }
+		te_pa_gen_tech_check = { TECH = microprocessor N = 92 R = 204 }
 		te_pa_gen_tech_check = { TECH = robotics N = 133 R = 297 }
 		te_pa_gen_tech_check = { TECH = clean_energy_technologies N = 36 R = 74 }
 		te_pa_gen_tech_check = { TECH = carbon_capture_and_storage N = 33 R = 62 }
@@ -8435,7 +8473,7 @@ te_pa_gen_assess = {
 		set_variable = { name = te_pa_g_f_collectivizable value = 1 }
 		set_variable = { name = te_pa_g_f_rm_industry_banned value = 1 }
 		set_variable = { name = te_pa_g_f_rm_extraction_economy value = 1 }
-		set_variable = { name = te_pa_g_tech_count value = 30 }
+		set_variable = { name = te_pa_g_tech_count value = 33 }
 		te_pa_gen_tech_check = { TECH = bessemer_process N = 25 R = 51 }
 		te_pa_gen_tech_check = { TECH = watertube_boiler N = 167 R = 366 }
 		te_pa_gen_tech_check = { TECH = dynamite N = 53 R = 115 }
@@ -8447,12 +8485,15 @@ te_pa_gen_assess = {
 		te_pa_gen_tech_check = { TECH = mobile_armor N = 93 R = 211 }
 		te_pa_gen_tech_check = { TECH = aluminum_mass_production N = 10 R = 19 }
 		te_pa_gen_tech_check = { TECH = modern_automotive_technology N = 94 R = 212 }
+		te_pa_gen_tech_check = { TECH = modern_tools N = 101 R = 222 }
 		te_pa_gen_tech_check = { TECH = semiautomatic_rifle N = 138 R = 310 }
 		te_pa_gen_tech_check = { TECH = stainless_steel_mass_production N = 145 R = 325 }
 		te_pa_gen_tech_check = { TECH = integrated_circuits N = 78 R = 163 }
 		te_pa_gen_tech_check = { TECH = pollution_control N = 118 R = 265 }
+		te_pa_gen_tech_check = { TECH = prefabricated_construction N = 120 R = 274 }
 		te_pa_gen_tech_check = { TECH = advanced_assembly_lines N = 2 R = 8 }
 		te_pa_gen_tech_check = { TECH = advanced_materials_armor N = 4 R = 11 }
+		te_pa_gen_tech_check = { TECH = microprocessor N = 92 R = 204 }
 		te_pa_gen_tech_check = { TECH = robotics N = 133 R = 297 }
 		te_pa_gen_tech_check = { TECH = clean_energy_technologies N = 36 R = 74 }
 		te_pa_gen_tech_check = { TECH = network_centric_warfare N = 105 R = 238 }
@@ -9918,7 +9959,7 @@ te_pa_gen_assess = {
 		set_variable = { name = te_pa_g_f_collectivizable value = 1 }
 		set_variable = { name = te_pa_g_f_rm_industry_banned value = 1 }
 		set_variable = { name = te_pa_g_f_rm_extraction_economy value = 1 }
-		set_variable = { name = te_pa_g_tech_count value = 29 }
+		set_variable = { name = te_pa_g_tech_count value = 31 }
 		te_pa_gen_tech_check = { TECH = atmospheric_engine N = 19 R = 37 }
 		te_pa_gen_tech_check = { TECH = bessemer_process N = 25 R = 51 }
 		te_pa_gen_tech_check = { TECH = nitroglycerin N = 108 R = 241 }
@@ -9937,8 +9978,10 @@ te_pa_gen_assess = {
 		te_pa_gen_tech_check = { TECH = stainless_steel_mass_production N = 145 R = 325 }
 		te_pa_gen_tech_check = { TECH = mainframe_computers N = 86 R = 190 }
 		te_pa_gen_tech_check = { TECH = pollution_control N = 118 R = 265 }
+		te_pa_gen_tech_check = { TECH = prefabricated_construction N = 120 R = 274 }
 		te_pa_gen_tech_check = { TECH = transistors N = 159 R = 350 }
 		te_pa_gen_tech_check = { TECH = cellular_networks N = 34 R = 64 }
+		te_pa_gen_tech_check = { TECH = microprocessor N = 92 R = 204 }
 		te_pa_gen_tech_check = { TECH = robotics N = 133 R = 297 }
 		te_pa_gen_tech_check = { TECH = clean_energy_technologies N = 36 R = 74 }
 		te_pa_gen_tech_check = { TECH = carbon_capture_and_storage N = 33 R = 62 }
@@ -11210,7 +11253,7 @@ te_pa_gen_assess = {
 		set_variable = { name = te_pa_g_f_collectivizable value = 1 }
 		set_variable = { name = te_pa_g_f_rm_industry_banned value = 1 }
 		set_variable = { name = te_pa_g_f_rm_extraction_economy value = 1 }
-		set_variable = { name = te_pa_g_tech_count value = 37 }
+		set_variable = { name = te_pa_g_tech_count value = 39 }
 		te_pa_gen_tech_check = { TECH = steelworking N = 150 R = 332 }
 		te_pa_gen_tech_check = { TECH = atmospheric_engine N = 19 R = 37 }
 		te_pa_gen_tech_check = { TECH = bessemer_process N = 25 R = 51 }
@@ -11234,9 +11277,11 @@ te_pa_gen_assess = {
 		te_pa_gen_tech_check = { TECH = laser_technology N = 83 R = 182 }
 		te_pa_gen_tech_check = { TECH = mainframe_computers N = 86 R = 190 }
 		te_pa_gen_tech_check = { TECH = pollution_control N = 118 R = 265 }
+		te_pa_gen_tech_check = { TECH = prefabricated_construction N = 120 R = 274 }
 		te_pa_gen_tech_check = { TECH = transistors N = 159 R = 350 }
 		te_pa_gen_tech_check = { TECH = advanced_assembly_lines N = 2 R = 8 }
 		te_pa_gen_tech_check = { TECH = cellular_networks N = 34 R = 64 }
+		te_pa_gen_tech_check = { TECH = microprocessor N = 92 R = 204 }
 		te_pa_gen_tech_check = { TECH = robotics N = 133 R = 297 }
 		te_pa_gen_tech_check = { TECH = clean_energy_technologies N = 36 R = 74 }
 		te_pa_gen_tech_check = { TECH = carbon_capture_and_storage N = 33 R = 62 }
@@ -12158,7 +12203,7 @@ te_pa_gen_assess = {
 		set_variable = { name = te_pa_g_f_collectivizable value = 1 }
 		set_variable = { name = te_pa_g_f_rm_industry_banned value = 1 }
 		set_variable = { name = te_pa_g_f_rm_extraction_economy value = 1 }
-		set_variable = { name = te_pa_g_tech_count value = 30 }
+		set_variable = { name = te_pa_g_tech_count value = 33 }
 		te_pa_gen_tech_check = { TECH = artillery N = 17 R = 35 }
 		te_pa_gen_tech_check = { TECH = bessemer_process N = 25 R = 51 }
 		te_pa_gen_tech_check = { TECH = shell_gun N = 139 R = 313 }
@@ -12173,10 +12218,13 @@ te_pa_gen_assess = {
 		te_pa_gen_tech_check = { TECH = compression_ignition N = 40 R = 81 }
 		te_pa_gen_tech_check = { TECH = aluminum_mass_production N = 10 R = 19 }
 		te_pa_gen_tech_check = { TECH = modern_automotive_technology N = 94 R = 212 }
+		te_pa_gen_tech_check = { TECH = modern_tools N = 101 R = 222 }
 		te_pa_gen_tech_check = { TECH = rocketry N = 134 R = 298 }
 		te_pa_gen_tech_check = { TECH = stainless_steel_mass_production N = 145 R = 325 }
 		te_pa_gen_tech_check = { TECH = pollution_control N = 118 R = 265 }
+		te_pa_gen_tech_check = { TECH = prefabricated_construction N = 120 R = 274 }
 		te_pa_gen_tech_check = { TECH = advanced_assembly_lines N = 2 R = 8 }
+		te_pa_gen_tech_check = { TECH = microprocessor N = 92 R = 204 }
 		te_pa_gen_tech_check = { TECH = precision_guided_munitions N = 119 R = 272 }
 		te_pa_gen_tech_check = { TECH = robotics N = 133 R = 297 }
 		te_pa_gen_tech_check = { TECH = clean_energy_technologies N = 36 R = 74 }
@@ -12215,7 +12263,7 @@ te_pa_gen_assess = {
 		set_variable = { name = te_pa_g_f_collectivizable value = 1 }
 		set_variable = { name = te_pa_g_f_rm_industry_banned value = 1 }
 		set_variable = { name = te_pa_g_f_rm_extraction_economy value = 1 }
-		set_variable = { name = te_pa_g_tech_count value = 20 }
+		set_variable = { name = te_pa_g_tech_count value = 23 }
 		te_pa_gen_tech_check = { TECH = bessemer_process N = 25 R = 51 }
 		te_pa_gen_tech_check = { TECH = screw_frigate N = 137 R = 304 }
 		te_pa_gen_tech_check = { TECH = watertube_boiler N = 167 R = 366 }
@@ -12226,9 +12274,12 @@ te_pa_gen_assess = {
 		te_pa_gen_tech_check = { TECH = arc_welding N = 14 R = 30 }
 		te_pa_gen_tech_check = { TECH = aluminum_mass_production N = 10 R = 19 }
 		te_pa_gen_tech_check = { TECH = modern_management_techniques N = 96 R = 215 }
+		te_pa_gen_tech_check = { TECH = modern_tools N = 101 R = 222 }
 		te_pa_gen_tech_check = { TECH = stainless_steel_mass_production N = 145 R = 325 }
 		te_pa_gen_tech_check = { TECH = advanced_submarine_technology N = 7 R = 15 }
 		te_pa_gen_tech_check = { TECH = pollution_control N = 118 R = 265 }
+		te_pa_gen_tech_check = { TECH = prefabricated_construction N = 120 R = 274 }
+		te_pa_gen_tech_check = { TECH = microprocessor N = 92 R = 204 }
 		te_pa_gen_tech_check = { TECH = robotics N = 133 R = 297 }
 		te_pa_gen_tech_check = { TECH = clean_energy_technologies N = 36 R = 74 }
 		te_pa_gen_tech_check = { TECH = carbon_capture_and_storage N = 33 R = 62 }
@@ -12569,7 +12620,7 @@ te_pa_gen_assess = {
 		set_variable = { name = te_pa_g_f_collectivizable value = 1 }
 		set_variable = { name = te_pa_g_f_rm_industry_banned value = 1 }
 		set_variable = { name = te_pa_g_f_rm_extraction_economy value = 1 }
-		set_variable = { name = te_pa_g_tech_count value = 30 }
+		set_variable = { name = te_pa_g_tech_count value = 33 }
 		te_pa_gen_tech_check = { TECH = artillery N = 17 R = 35 }
 		te_pa_gen_tech_check = { TECH = bessemer_process N = 25 R = 51 }
 		te_pa_gen_tech_check = { TECH = shell_gun N = 139 R = 313 }
@@ -12584,10 +12635,13 @@ te_pa_gen_assess = {
 		te_pa_gen_tech_check = { TECH = compression_ignition N = 40 R = 81 }
 		te_pa_gen_tech_check = { TECH = aluminum_mass_production N = 10 R = 19 }
 		te_pa_gen_tech_check = { TECH = modern_automotive_technology N = 94 R = 212 }
+		te_pa_gen_tech_check = { TECH = modern_tools N = 101 R = 222 }
 		te_pa_gen_tech_check = { TECH = rocketry N = 134 R = 298 }
 		te_pa_gen_tech_check = { TECH = stainless_steel_mass_production N = 145 R = 325 }
 		te_pa_gen_tech_check = { TECH = pollution_control N = 118 R = 265 }
+		te_pa_gen_tech_check = { TECH = prefabricated_construction N = 120 R = 274 }
 		te_pa_gen_tech_check = { TECH = advanced_assembly_lines N = 2 R = 8 }
+		te_pa_gen_tech_check = { TECH = microprocessor N = 92 R = 204 }
 		te_pa_gen_tech_check = { TECH = precision_guided_munitions N = 119 R = 272 }
 		te_pa_gen_tech_check = { TECH = robotics N = 133 R = 297 }
 		te_pa_gen_tech_check = { TECH = clean_energy_technologies N = 36 R = 74 }
@@ -13109,7 +13163,7 @@ te_pa_gen_assess = {
 		set_variable = { name = te_pa_g_f_collectivizable value = 1 }
 		set_variable = { name = te_pa_g_f_rm_industry_banned value = 1 }
 		set_variable = { name = te_pa_g_f_rm_extraction_economy value = 1 }
-		set_variable = { name = te_pa_g_tech_count value = 36 }
+		set_variable = { name = te_pa_g_tech_count value = 38 }
 		te_pa_gen_tech_check = { TECH = atmospheric_engine N = 19 R = 37 }
 		te_pa_gen_tech_check = { TECH = bessemer_process N = 25 R = 51 }
 		te_pa_gen_tech_check = { TECH = nitroglycerin N = 108 R = 241 }
@@ -13132,8 +13186,10 @@ te_pa_gen_assess = {
 		te_pa_gen_tech_check = { TECH = mainframe_computers N = 86 R = 190 }
 		te_pa_gen_tech_check = { TECH = plastic_mass_production N = 116 R = 261 }
 		te_pa_gen_tech_check = { TECH = pollution_control N = 118 R = 265 }
+		te_pa_gen_tech_check = { TECH = prefabricated_construction N = 120 R = 274 }
 		te_pa_gen_tech_check = { TECH = transistors N = 159 R = 350 }
 		te_pa_gen_tech_check = { TECH = cellular_networks N = 34 R = 64 }
+		te_pa_gen_tech_check = { TECH = microprocessor N = 92 R = 204 }
 		te_pa_gen_tech_check = { TECH = robotics N = 133 R = 297 }
 		te_pa_gen_tech_check = { TECH = clean_energy_technologies N = 36 R = 74 }
 		te_pa_gen_tech_check = { TECH = hydraulic_fracturing N = 76 R = 156 }
@@ -13251,7 +13307,7 @@ te_pa_gen_assess = {
 		set_variable = { name = te_pa_g_f_collectivizable value = 1 }
 		set_variable = { name = te_pa_g_f_rm_industry_banned value = 1 }
 		set_variable = { name = te_pa_g_f_rm_extraction_economy value = 1 }
-		set_variable = { name = te_pa_g_tech_count value = 26 }
+		set_variable = { name = te_pa_g_tech_count value = 29 }
 		te_pa_gen_tech_check = { TECH = lathe N = 84 R = 183 }
 		te_pa_gen_tech_check = { TECH = bessemer_process N = 25 R = 51 }
 		te_pa_gen_tech_check = { TECH = mechanized_workshops N = 91 R = 201 }
@@ -13265,10 +13321,13 @@ te_pa_gen_assess = {
 		te_pa_gen_tech_check = { TECH = aluminum_mass_production N = 10 R = 19 }
 		te_pa_gen_tech_check = { TECH = marketing_research N = 87 R = 194 }
 		te_pa_gen_tech_check = { TECH = modern_chemical_processes N = 95 R = 213 }
+		te_pa_gen_tech_check = { TECH = modern_tools N = 101 R = 222 }
 		te_pa_gen_tech_check = { TECH = stainless_steel_mass_production N = 145 R = 325 }
 		te_pa_gen_tech_check = { TECH = pollution_control N = 118 R = 265 }
+		te_pa_gen_tech_check = { TECH = prefabricated_construction N = 120 R = 274 }
 		te_pa_gen_tech_check = { TECH = transistors N = 159 R = 350 }
 		te_pa_gen_tech_check = { TECH = computer_aided_design N = 41 R = 82 }
+		te_pa_gen_tech_check = { TECH = microprocessor N = 92 R = 204 }
 		te_pa_gen_tech_check = { TECH = clean_energy_technologies N = 36 R = 74 }
 		te_pa_gen_tech_check = { TECH = e-commerce N = 54 R = 116 }
 		te_pa_gen_tech_check = { TECH = additive_manufacturing N = 1 R = 5 }
@@ -13401,7 +13460,7 @@ te_pa_gen_assess = {
 		set_variable = { name = te_pa_g_f_collectivizable value = 1 }
 		set_variable = { name = te_pa_g_f_rm_industry_banned value = 1 }
 		set_variable = { name = te_pa_g_f_rm_extraction_economy value = 1 }
-		set_variable = { name = te_pa_g_tech_count value = 29 }
+		set_variable = { name = te_pa_g_tech_count value = 31 }
 		te_pa_gen_tech_check = { TECH = atmospheric_engine N = 19 R = 37 }
 		te_pa_gen_tech_check = { TECH = bessemer_process N = 25 R = 51 }
 		te_pa_gen_tech_check = { TECH = nitroglycerin N = 108 R = 241 }
@@ -13420,8 +13479,10 @@ te_pa_gen_assess = {
 		te_pa_gen_tech_check = { TECH = stainless_steel_mass_production N = 145 R = 325 }
 		te_pa_gen_tech_check = { TECH = mainframe_computers N = 86 R = 190 }
 		te_pa_gen_tech_check = { TECH = pollution_control N = 118 R = 265 }
+		te_pa_gen_tech_check = { TECH = prefabricated_construction N = 120 R = 274 }
 		te_pa_gen_tech_check = { TECH = transistors N = 159 R = 350 }
 		te_pa_gen_tech_check = { TECH = cellular_networks N = 34 R = 64 }
+		te_pa_gen_tech_check = { TECH = microprocessor N = 92 R = 204 }
 		te_pa_gen_tech_check = { TECH = robotics N = 133 R = 297 }
 		te_pa_gen_tech_check = { TECH = clean_energy_technologies N = 36 R = 74 }
 		te_pa_gen_tech_check = { TECH = carbon_capture_and_storage N = 33 R = 62 }
@@ -13916,7 +13977,7 @@ te_pa_gen_assess = {
 		set_variable = { name = te_pa_g_f_collectivizable value = 1 }
 		set_variable = { name = te_pa_g_f_rm_industry_banned value = 1 }
 		set_variable = { name = te_pa_g_f_rm_extraction_economy value = 1 }
-		set_variable = { name = te_pa_g_tech_count value = 29 }
+		set_variable = { name = te_pa_g_tech_count value = 31 }
 		te_pa_gen_tech_check = { TECH = atmospheric_engine N = 19 R = 37 }
 		te_pa_gen_tech_check = { TECH = bessemer_process N = 25 R = 51 }
 		te_pa_gen_tech_check = { TECH = nitroglycerin N = 108 R = 241 }
@@ -13935,8 +13996,10 @@ te_pa_gen_assess = {
 		te_pa_gen_tech_check = { TECH = stainless_steel_mass_production N = 145 R = 325 }
 		te_pa_gen_tech_check = { TECH = mainframe_computers N = 86 R = 190 }
 		te_pa_gen_tech_check = { TECH = pollution_control N = 118 R = 265 }
+		te_pa_gen_tech_check = { TECH = prefabricated_construction N = 120 R = 274 }
 		te_pa_gen_tech_check = { TECH = transistors N = 159 R = 350 }
 		te_pa_gen_tech_check = { TECH = cellular_networks N = 34 R = 64 }
+		te_pa_gen_tech_check = { TECH = microprocessor N = 92 R = 204 }
 		te_pa_gen_tech_check = { TECH = robotics N = 133 R = 297 }
 		te_pa_gen_tech_check = { TECH = clean_energy_technologies N = 36 R = 74 }
 		te_pa_gen_tech_check = { TECH = carbon_capture_and_storage N = 33 R = 62 }
@@ -13980,7 +14043,7 @@ te_pa_gen_assess = {
 		set_variable = { name = te_pa_g_f_collectivizable value = 1 }
 		set_variable = { name = te_pa_g_f_rm_industry_banned value = 1 }
 		set_variable = { name = te_pa_g_f_rm_extraction_economy value = 1 }
-		set_variable = { name = te_pa_g_tech_count value = 31 }
+		set_variable = { name = te_pa_g_tech_count value = 33 }
 		te_pa_gen_tech_check = { TECH = atmospheric_engine N = 19 R = 37 }
 		te_pa_gen_tech_check = { TECH = bessemer_process N = 25 R = 51 }
 		te_pa_gen_tech_check = { TECH = nitroglycerin N = 108 R = 241 }
@@ -13999,8 +14062,10 @@ te_pa_gen_assess = {
 		te_pa_gen_tech_check = { TECH = stainless_steel_mass_production N = 145 R = 325 }
 		te_pa_gen_tech_check = { TECH = mainframe_computers N = 86 R = 190 }
 		te_pa_gen_tech_check = { TECH = pollution_control N = 118 R = 265 }
+		te_pa_gen_tech_check = { TECH = prefabricated_construction N = 120 R = 274 }
 		te_pa_gen_tech_check = { TECH = transistors N = 159 R = 350 }
 		te_pa_gen_tech_check = { TECH = cellular_networks N = 34 R = 64 }
+		te_pa_gen_tech_check = { TECH = microprocessor N = 92 R = 204 }
 		te_pa_gen_tech_check = { TECH = robotics N = 133 R = 297 }
 		te_pa_gen_tech_check = { TECH = clean_energy_technologies N = 36 R = 74 }
 		te_pa_gen_tech_check = { TECH = carbon_capture_and_storage N = 33 R = 62 }
@@ -14403,15 +14468,18 @@ te_pa_gen_assess = {
 		set_variable = { name = te_pa_g_f_collectivizable value = 1 }
 		set_variable = { name = te_pa_g_f_rm_industry_banned value = 1 }
 		set_variable = { name = te_pa_g_f_rm_extraction_economy value = 1 }
-		set_variable = { name = te_pa_g_tech_count value = 14 }
+		set_variable = { name = te_pa_g_tech_count value = 17 }
 		te_pa_gen_tech_check = { TECH = bessemer_process N = 25 R = 51 }
 		te_pa_gen_tech_check = { TECH = watertube_boiler N = 167 R = 366 }
 		te_pa_gen_tech_check = { TECH = open_hearth_process N = 110 R = 246 }
 		te_pa_gen_tech_check = { TECH = rotary_valve_engine N = 135 R = 300 }
 		te_pa_gen_tech_check = { TECH = electric_arc_process N = 56 R = 119 }
 		te_pa_gen_tech_check = { TECH = aluminum_mass_production N = 10 R = 19 }
+		te_pa_gen_tech_check = { TECH = modern_tools N = 101 R = 222 }
 		te_pa_gen_tech_check = { TECH = stainless_steel_mass_production N = 145 R = 325 }
 		te_pa_gen_tech_check = { TECH = pollution_control N = 118 R = 265 }
+		te_pa_gen_tech_check = { TECH = prefabricated_construction N = 120 R = 274 }
+		te_pa_gen_tech_check = { TECH = microprocessor N = 92 R = 204 }
 		te_pa_gen_tech_check = { TECH = clean_energy_technologies N = 36 R = 74 }
 		te_pa_gen_tech_check = { TECH = carbon_capture_and_storage N = 33 R = 62 }
 		te_pa_gen_tech_check = { TECH = modern_material_science N = 97 R = 216 }
