@@ -6464,3 +6464,37 @@ ripe for a firm's petition at an advance chance of 0.25 and a margin over stalli
 self-check on the readings. Political movements' `political_movement_support` and `political_movement_radicalism` are
 fractions 0 to 1 too, and a movement's side on a law is `law_enactment_stance = { law = law_type:<law> value < neutral }`
 (or `> neutral`) in movement scope.
+
+## The Game Hangs on Load Once Vanilla and Its Mods Define About 8,190 Scripted Effects
+
+Every top-level definition under `common/scripted_effects/` is drawn from one fixed budget, shared by vanilla and every
+loaded mod. Past it the game never finishes loading: the load stops right after the log's game-rules line (`Duplicated
+key free_construction will not be created from file: common/game_rules/00_game_rules.txt`), the process is "Not
+Responding" with a few cores busy and its memory flat, and nothing is logged. A healthy load reaches the engine's
+`Flag '…' is set but is never used` lines about fifteen seconds after that line.
+
+Measured in the running game on 2026-11-30 (vanilla 1.15.2), counting `name = {` at the top level of every file in the
+folder: vanilla has 1,382, the mod had 6,783, and the QA harness's overlay added 34. A total of **8,189 loaded and
+8,190 hung**, which is 8,192 less whatever two the counter misses. What was ruled out along the way:
+
+- **It is the count, not the content.** With one 68-effect file emptied the build loaded; with every body in that file
+  blanked and the names kept it hung; with the file emptied and 58 empty dummy effects added it loaded, with 59 it
+  hung, and it made no difference whether the dummies went into that file or were appended to another.
+- **It is scripted effects only.** 900 extra scripted triggers, taking triggers past 8,192, loaded; the mod's script
+  values number 28,000.
+- **A parameterized effect counts once**, however many argument sets call it: the mod's 1,536 parameterized effects
+  were already being called with more than 22,000 distinct sets of literal arguments while it loaded.
+
+CI and the offline audits cannot see it: the merge that crossed the line (#2185) was green everywhere, and six hours
+went into its script before a file of dummies showed that any 68 effects would do the same. A player's other mods draw
+on the same budget, so a mod that fills it leaves none for theirs.
+
+**The rule.** A family of effects that differ only in a key (one per site, culture, class or good) is one effect that
+takes the key as a parameter: `sr_site_sync = { SITE = luna }`, not forty `sr_site_sync_<site>`. A generator writes the
+parameterized form. An effect with one caller can be written out at its call.
+
+`scripts/analysis/scripted_effect_budget.py` counts the mod against its budget (what loads, less vanilla, the harness
+and a reserve for other mods), `--families` lists the families whose bodies are already identical apart from the key,
+and `--check` is preflight's `effect-count` (`test_scripted_effect_budget.py` holds each figure to its source and
+re-counts vanilla wherever the game is installed). **A load that stops at the game-rules line is this until proved
+otherwise:** count first, then probe with a file of dummy effects, before reading any script.

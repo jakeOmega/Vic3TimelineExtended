@@ -365,6 +365,11 @@ CHECKS: tuple[Check, ...] = (
           check_line_endings, CRLF_DOCS,
           fix="Restore the file's line endings (`unix2dos <file>`, or redo the edit with "
               "newline=\"\" on read and write)."),
+    Check("effect-count", "content", "Scripted effects stay under the engine's load ceiling",
+          command(PY, "scripts/analysis/scripted_effect_budget.py", "--check"),
+          ("common/scripted_effects/*", "scripts/analysis/scripted_effect_budget.py", "game_qa/overlay.py"),
+          fix="Fold a family of near-copies into one parameterized effect "
+              "(`python3 scripts/analysis/scripted_effect_budget.py --families` lists them)."),
     # --- audits ---------------------------------------------------------------
     Check("audits", "audits", "The offline audits (audit_registry.py), in parallel",
           check_audits, MOD_CONTENT + PYTHON + ("docs/engine/*", "vanilla_parsed/*"),
