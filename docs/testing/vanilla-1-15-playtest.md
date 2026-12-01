@@ -658,6 +658,39 @@ unless a line names a save.
   - *Nation tab of a decentralized country*: the potential battalions figure (vanilla reads it from a new
     function). *Build list*: the trade center's capacity column.
 
+## 1.15.3 hotfix (2026-12-01)
+
+What the 1.15.3 bump (`docs/audits/vanilla_1_15_3_migration.md`) leaves for the game. Any new 1.15.3 game will do.
+
+- **Load.** As for 1.15.2: no `Unexpected token`, `Unknown modifier type` or `inject/replace to a non-existing
+  entry` line from a mod file, and no version warning for the mod.
+- **Interest group strength by law (owner call 1 of the record).** 1.15.3 gives pop types a flat "Base Political
+  Strength" by law in place of the officers' and soldiers' base multipliers. The mod's figures rest on reading
+  vanilla's own conversions (an officer's base near 7, a farmer's near 2), which no patch note states yet:
+  - Under *Private Military Contractors*, the Armed Forces' strength tooltip lists +20 base for officers and +1
+    for soldiers. In one game, the Armed Forces' clout under it should be roughly four fifths of what Professional
+    Army gives (switch with the console, wait a month). Far less means the add is worth more per pop than read.
+  - Under *Contracted Administration* or *Automated Bureaucracy*, aristocrats and bureaucrats show +5 base, and
+    bureaucrats still −25%. *Littoral Defense* shows −2.5% officers.
+- **Personal unions keep a monarchy.** A personal-union or crown-land subject sees Neocameralism and Direct
+  Democracy greyed with the subject-type condition, as vanilla's republics are.
+- **Troop ships (owner call 3).** The ship designer shows the Amphibious Assault Ship carrying 1.92 with +45%
+  naval invasion efficiency, the Marine Assault Ship 2.56 and +50%, the Expeditionary Fast Transport 0.8 and
+  +35%, the Expeditionary Sea Base 3.2 and +55%, the Orbital Support Mothership 6.4 and +75%.
+- **Market panel, seven tabs (owner call 2).** On your own market late in a game, with Global Warming and the
+  Strategic Reserve both running: Goods, Trade, Straits, Food Security, Members, Climate, Reserve. Note whether
+  any label is cut or overlaps, and whether the strip fits the panel. Each tab opens its own content, Straits
+  included. On another market: Climate shows that market (read-only), Reserve is off the strip.
+- **Merged panels.** A broken GUI merge logs nothing, so open each:
+  - *Building browser*: vanilla's bulk actions line (subsidies, privatization, auto-expand toggles for a whole
+    type) beside the mod's columns.
+  - *Building details and a state's buildings*: the construction amount menu a right click on Expand opens (vanilla
+    1.15.3 offers 25, 50 and 100 levels), and "always privatize" on a building type.
+  - *States panel*: the state's trade capacity tooltip and the construction queue's go-to button.
+  - *Right-click menus*: a country's "hand to AI" entry and the always-privatize toggles.
+- **Guide pictures.** `global_warming_tab.png` and `strategic_reserve_tab.png` show the old six-tab strip: once
+  the strip is confirmed, retake them (`game_qa capture --only global_warming_tab --only strategic_reserve_tab`).
+
 ## Infamy ported to `country_infamy_value`, and the naturalization amendment (#387, #1384)
 
 | Check | Expect | If it fails |
