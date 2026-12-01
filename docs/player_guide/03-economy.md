@@ -848,23 +848,24 @@ wears down 5 a year. The ceiling starts at 40, 20 higher for a Favored firm and
 A secret cartel or captured regulator shows on no row or page until it is
 exposed, and its firm pays for it in secret.
 
-Firms also press their rivals in your country: a competitor in the same
-sector, the cartel that sells them an input, or a firm on the other side of the
-law you are enacting or the petition before you. Once a year at most, a firm
-that isn't cautious or retrenching pays a year of its income (at least £1,000,
-keeping a year's upkeep in hand) to lower one rival holding's ceiling by 10.
-That pressure tops out at 30, fades 5 a year and never takes a ceiling below
-10, so the holding wears down 5 a year toward the lower ceiling but is never
-lost to it. The holding's card says "Under pressure from" the firm and by how
-much, and the Watch line warns when one more press would put a holding above
-its ceiling.
+Firms also press their rivals in your country: a competitor in the same sector,
+the cartel that sells them an input, or a firm on the other side of the law you
+are enacting or the petition before you. Once a year at most, a firm that isn't
+cautious or retrenching pays a year of its income (at least £1,000, keeping a
+year's upkeep in hand) to lower one rival holding's ceiling by 10, but only
+where that puts the holding above its ceiling, and only with money it has no
+other use for: it never saves up for it. That pressure tops out at 30, fades 5 a
+year and never takes a ceiling below 10, so the holding wears down 5 a year
+toward the lower ceiling but is never lost to it. The holding's card says "Under
+pressure from" the firm and by how much, and the Watch line warns when one more
+press would put a holding above its ceiling.
 
 | Move | Who makes it | What it presses |
 |---|---|---|
 | Undercut the Cartel | A firm seeking Cheaper Inputs against the cartel selling to it; one seeking Dominance or A Protected Market against a competitor's cartel | Its cartel. Against a cartel you don't know of, in secret |
 | Press War | A firm seeking A Friendly Law, or one with a strong stance on the law or petition, against the other side, both holding a press | Its press. Not while the attacker's press was discredited in the last year |
 | Hire Away Its Researchers | A firm seeking A Technical Lead with a laboratory of its own, against a competitor | Its laboratory |
-| Stir Up Its Town | A bold firm seeking Dominance or A Protected Market, against a competitor's harsh company town | Its company town, in secret. Exposed, the attacker loses 15 Standing and 10 Connections, and its target gains 10 Connections |
+| Stir Up Its Town | A bold firm seeking Dominance or A Protected Market, against a competitor's harsh company town | Its company town, in secret. Exposed, the attacker pays what any exposure costs (15 Standing, less with a press of its own; 30 strength off that press and 20 off its foundation) and 10 Connections, and its target gains 10 Connections |
 
 ### The trust and the foundation
 
@@ -1049,7 +1050,7 @@ price is above 100, the most Favor a firm can hold:
 | Stand Down | On the law being enacted, it stalls no more and puts no money against it | 10, or 20 if it is strongly against the law or the law threatens its cartel |
 | Back This Law | Stands down, speeds the law now (unless a firm sped it this year) and puts a full spend of its campaign money behind it; grayed where none of the three would change anything | 15 for a law it is for, up to 60 for one it is strongly against or that threatens its cartel |
 | Back the Groups in Government | Spends its own campaign money for your side: political strength for the largest group in government, or momentum for the governing party during an election campaign. None of it goes to the treasury. Once a year | 15, twice that while the largest group in government is hostile to business |
-| Leave Them Be | For five years it presses none of its rivals' holdings; pressure it has already laid fades as usual. A way to shield the firms you favor | 10, twice that while its goal is Dominance |
+| Leave Them Be | For five years it presses none of its rivals' holdings; pressure it has already laid fades as usual. A way to shield the firms you favor from a rival you can name. Grayed for a firm that could press no one now | 10, twice that while its goal is Dominance |
 
 The money in the last two follows your Electoral Finance law, as a firm's own
 campaign money does: the part that would go in secret (past its yearly room
