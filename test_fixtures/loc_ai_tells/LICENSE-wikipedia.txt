@@ -1,0 +1,11 @@
+wikipedia_examples.json holds example passages quoted on the Wikipedia project page
+"Wikipedia:Signs of AI writing" (https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing),
+revision 1388199657, by Wikipedia contributors (history:
+https://en.wikipedia.org/w/index.php?title=Wikipedia:Signs_of_AI_writing&action=history).
+
+The page's text is licensed under the Creative Commons Attribution-ShareAlike 4.0 International
+License (CC BY-SA 4.0): https://creativecommons.org/licenses/by-sa/4.0/
+
+Changes made: only the passages the page quotes as examples were kept, from four of its sections; wiki
+markup, links and highlighting were removed. wikipedia_examples.json is shared under the same license.
+It is a test fixture and is not part of the mod.

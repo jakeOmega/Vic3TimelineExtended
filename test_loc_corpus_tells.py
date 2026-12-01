@@ -87,14 +87,51 @@ class PhraseTests(unittest.TestCase):
         out = list(mod)
         flavor = [i for i, t in enumerate(out) if t.kind == "event_flavor"]
         for j, i in enumerate(flavor[:8]):
-            sentence = "I will tell you plainly." if j < 4 else "So I will tell you nothing."
+            sentence = "I will tell you plainly." if j < 4 else "So I will tell you plainly enough."
             value = out[i].value + " " + sentence
             out[i] = replace(out[i], value=value, prose=lc.prose(value), chain=f"grouped_{j}")
         found = [f for f in lct.detect_phrases(out, ref) if "tell you" in f.pattern
                  or any("tell you" in v for v in f.variants)]
         self.assertEqual(len(found), 1, [(f.pattern, f.variants) for f in found])
         self.assertEqual(len(found[0].keys), 8)
-        self.assertTrue(found[0].variants)
+
+    def test_group_merges_overlapping_findings(self):
+        def finding(pattern, keys, score):
+            return lct.Finding(id=lct.finding_id("phrase", pattern), detector="phrase", pattern=pattern,
+                               kinds=["event_flavor"], chains=[k.split(".")[0] for k in keys], keys=keys,
+                               mod_rate=0, vanilla_rate=0, ratio=0, score=score)
+        grouped = lct._group([finding("held its breath", ["a.1.f", "b.1.f", "c.1.f", "d.1.f"], 40),
+                              finding("the world held its breath", ["a.1.f", "b.1.f", "c.1.f"], 30),
+                              finding("the long winter", ["e.1.f", "f.1.f", "g.1.f"], 30)])
+        self.assertEqual(sorted((g.pattern, g.variants) for g in grouped),
+                         [("held its breath", ["the world held its breath"]), ("the long winter", [])])
+
+    def varied(self, mod, phrase, chain_prefix, n=6, chains=4):
+        """`phrase` ending n different sentences in `chains` chains, so only the phrase itself repeats."""
+        leads = ["Bread was sold", "Nobody slept", "The carts waited", "A fire burned", "Soldiers drilled",
+                 "Two clerks argued", "The band played", "Gulls circled"]
+        out = rechain(mod, "event_flavor", n, chain_prefix, lambda v, j: f"{v} {leads[j]} {phrase}.")
+        seen = 0
+        for i, t in enumerate(out):
+            if t.chain == chain_prefix:
+                out[i] = replace(t, chain=f"{chain_prefix}_{seen % chains}")
+                seen += 1
+        return out
+
+    def test_a_one_word_frame_is_register_not_a_habit(self):
+        mod, ref = corpora()
+        self.assertEqual(phrase_findings(lct.detect_phrases(self.varied(mod, "on the quay", "quay"), ref),
+                                         "on the quay"), [])
+        self.assertEqual(len(phrase_findings(lct.detect_phrases(self.varied(mod, "as the bells tolled", "bells"),
+                                                                ref), "bells tolled")), 1)
+
+    def test_a_phrase_no_more_overused_than_its_words_is_dropped(self):
+        mod, ref = corpora()
+        planted = self.varied(mod, "beside the harbor master", "harbor")
+        self.assertEqual(len(phrase_findings(lct.detect_phrases(planted, ref), "harbor master")), 1)
+        words = planted + [lc.Text(f"elsewhere_{j}.1.f", "x", f"The harbor froze. Every master was idle on day {j}.",
+                                   "event_flavor", f"elsewhere_{j}", "f", 1, "") for j in range(40)]
+        self.assertEqual(phrase_findings(lct.detect_phrases(words, ref), "harbor master"), [])
 
     def test_tiny_texts(self):
         tiny = [lc.Text(f"x_{i}", "Hub", "Hub", "name", f"c{i % 9}", "f", 1, "") for i in range(500)]

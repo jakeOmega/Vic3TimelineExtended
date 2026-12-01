@@ -3,6 +3,9 @@
 
     python3 scripts/analysis/loc_corpus_tells.py                 # the report, as markdown
     python3 scripts/analysis/loc_corpus_tells.py --json out.json # the findings, for the review queue
+    python3 scripts/analysis/loc_corpus_tells.py --keys KEY...    # only findings on these keys (new text)
+    python3 scripts/analysis/loc_corpus_tells.py --corpus test_fixtures/loc_ai_tells/rewrite_pairs.json
+                                                    # a replay of the text before the November rewrite
 
 Layer 2 of the loc AI-tells screen (docs/superpowers/specs/2026-12-01-loc-ai-tells-design.md).
 One text is fine; a habit shows only across many. Each detector compares the mod
@@ -223,6 +226,47 @@ def _flagged(f: Finding, vanilla_hits: int, floor_chains: int, min_ratio: float,
     return len(f.chains) >= (absent_floor if vanilla_hits == 0 else floor_chains)
 
 
+MIN_CONTENT_WORDS = 2   # a repeated phrase needs two content words: one is a frame of the register
+MIN_LIFT = 3.0          # times more overused than its most overused content word is outside it
+
+
+def _word_index(texts: list[Text]) -> dict[str, Counter]:
+    """word -> kind -> how many texts hold it."""
+    index: dict[str, Counter] = defaultdict(Counter)
+    for t in texts:
+        for w in set(lc.words(t.prose)):
+            index[w][t.kind] += 1
+    return index
+
+
+class _Words:
+    """Word counts of both corpora, for the test that a pattern is a habit of its own and not its words'.
+
+    A phrase the house repeats only because it writes in a register vanilla does not ("on the first",
+    "to the government" in a corpus of dated letters) is no more overused than its content words are.
+    The November rewrite's approved text (test_loc_ai_tells_recall.py) is full of such frames."""
+
+    def __init__(self, texts: list[Text], ref: list[Text]):
+        self.mod, self.vanilla = _word_index(texts), _word_index(ref)
+        self.mod_totals, self.vanilla_totals = Counter(t.kind for t in texts), Counter(t.kind for t in ref)
+        self.kind = {t.key: t.kind for t in texts}
+
+    def lift(self, f: Finding) -> float:
+        """The pattern's ratio over the highest ratio of its content words outside it (at least 1)."""
+        own = Counter(self.kind[k] for k in f.keys)
+        worst = 1.0
+        for w in _content(f.pattern.replace("…", "").split()):
+            hits = sum(max(0, self.mod[w][k] - own[k]) for k in f.kinds)
+            expected = sum(self.mod_totals[k] * smoothed_rate(self.vanilla[w][k], self.vanilla_totals[k]) / 1000
+                           for k in f.kinds)
+            if expected:
+                worst = max(worst, hits / expected)
+        return f.ratio / worst
+
+    def specific(self, f: Finding, min_content: int = MIN_CONTENT_WORDS) -> bool:
+        return len(_content(f.pattern.replace("…", "").split())) >= min_content and self.lift(f) >= MIN_LIFT
+
+
 def _shared_bigrams(pattern: str) -> set[tuple[str, str]]:
     words = pattern.split(" ")
     return {(a, b) for a, b in zip(words, words[1:]) if a not in STOPWORDS or b not in STOPWORDS}
@@ -312,10 +356,12 @@ def detect_phrases(mod: list[Text], vanilla: list[Text], *, n_min=3, n_max=6,
     mod_totals, vanilla_totals = Counter(t.kind for t in texts), Counter(t.kind for t in ref)
 
     alpha = FAMILY_ALPHA / len(candidates)
+    words = _Words(texts, ref)
     flagged = []
     for g, idx in candidates.items():
         f = _compare("phrase", g, sorted(idx), texts, vanilla_hits[g], mod_totals, vanilla_totals)
-        if _flagged(f, sum(vanilla_hits[g].values()), floor_chains, min_ratio, absent_floor, alpha):
+        if _flagged(f, sum(vanilla_hits[g].values()), floor_chains, min_ratio, absent_floor, alpha) \
+                and words.specific(f):
             flagged.append(f)
     # A phrase inside a longer flagged one with the same keys is the same habit: keep the longest.
     longest = []
@@ -352,10 +398,13 @@ def detect_openings(mod: list[Text], vanilla: list[Text], *, n=3, floor_chains=3
             vanilla_hits[opening][t.kind] += 1
     mod_totals, vanilla_totals = Counter(t.kind for t in texts), Counter(t.kind for t in ref)
     alpha = FAMILY_ALPHA / max(1, len(groups))
+    words = _Words(texts, ref)
     out = []
     for g, idx in groups.items():
         f = _compare("opening", g, idx, texts, vanilla_hits[g], mod_totals, vanilla_totals)
-        if _flagged(f, sum(vanilla_hits[g].values()), floor_chains, min_ratio, absent_floor, alpha):
+        # Three words seldom hold two content words ("In the dim"): an opening needs only the lift.
+        if _flagged(f, sum(vanilla_hits[g].values()), floor_chains, min_ratio, absent_floor, alpha) \
+                and words.specific(f, min_content=1):
             out.append(f)
     return out
 
@@ -479,10 +528,12 @@ def detect_closings(mod: list[Text], vanilla: list[Text], *, floor_chains=3, min
         for pattern in patterns(t) & groups.keys():
             vanilla_hits[pattern][t.kind] += 1
     alpha = FAMILY_ALPHA / max(1, len(groups))
+    words = _Words(texts, ref)
     same = []
     for g, idx in groups.items():
         f = _compare("closing", g, idx, texts, vanilla_hits[g], mod_totals, vanilla_totals, tail=True)
-        if _flagged(f, sum(vanilla_hits[g].values()), floor_chains, min_ratio, absent_floor, alpha):
+        if _flagged(f, sum(vanilla_hits[g].values()), floor_chains, min_ratio, absent_floor, alpha) \
+                and words.specific(f):
             same.append(f)
     out = _group(same)
 
@@ -724,13 +775,46 @@ def to_markdown(findings: list[Finding]) -> str:
     return "\n".join(lines) + "\n"
 
 
+def texts_from_values(values: dict[str, str], files: dict[str, str] | None = None) -> list[Text]:
+    """A corpus from {key: value}: each text's kind from its key, and its chain from its key and the
+    file named for it in `files` (an event's namespace needs no file)."""
+    files = files or {}
+    out = []
+    for key, value in values.items():
+        file = files.get(key, "corpus")
+        out.append(Text(key, value, lc.prose(value), lc.kind_of(key, file, value), lc.chain_of(key, file),
+                        file, 0, ""))
+    return out
+
+
+def read_corpus(path: Path, side: str = "before") -> list[Text]:
+    """A replay corpus: a JSON {key: value}, or a rewrite-pairs file (extract_rewrite_pairs.py), whose
+    `side` ("before" or "after") is read."""
+    data = json.loads(Path(path).read_text(encoding="utf-8"))
+    if isinstance(data, dict) and "pairs" in data:
+        return texts_from_values({p["key"]: p[side] for p in data["pairs"]},
+                                 {p["key"]: p["file"] for p in data["pairs"]})
+    return texts_from_values(data)
+
+
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--json", type=Path, help="Write the findings as JSON here.")
     parser.add_argument("--markdown", type=Path, help="Write the report here (default: print it).")
+    parser.add_argument("--keys", nargs="+", metavar="KEY",
+                        help="Only findings that involve these keys: a writer's check on new text.")
+    parser.add_argument("--corpus", type=Path,
+                        help="Read the mod side from this JSON ({key: value}, or a rewrite-pairs file) instead "
+                             "of localization/english: a replay of older text.")
+    parser.add_argument("--side", choices=("before", "after"), default="before",
+                        help="Which side of a rewrite-pairs --corpus to read (default: before).")
     args = parser.parse_args(argv)
 
-    findings = run(lc.mod_texts(), lc.vanilla_texts(), read_allowlist())
+    mod = read_corpus(args.corpus, args.side) if args.corpus else lc.mod_texts()
+    findings = run(mod, lc.vanilla_texts(), read_allowlist())
+    if args.keys:
+        wanted = set(args.keys)
+        findings = [f for f in findings if wanted & set(f.keys)]
     if args.json:
         args.json.write_text(to_json(findings), encoding="utf-8")
     report = to_markdown(findings)
