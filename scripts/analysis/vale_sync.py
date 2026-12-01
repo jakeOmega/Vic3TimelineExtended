@@ -87,12 +87,17 @@ def _copy_fixture(src: Path, dest: Path) -> None:
 def _vendor(pkg: dict, clone: Path, commit: str, out: Path) -> dict:
     """Write the package's vendored copy from a clone into `out`, replacing what was there; returns its
     SOURCE.json record."""
+    found = sorted((clone / pkg["style_dir"]).glob("*.yml"))
+    if not found:
+        # A renamed or emptied folder upstream would otherwise read as every rule removed.
+        raise ValueError(f"{pkg['name']}: no rules at {pkg['style_dir']}/ in {pkg['repo']} "
+                         f"(moved upstream? fix style_dir in {MANIFEST.name})")
     if out.exists():
         shutil.rmtree(out)
     rules = out / "rules"
     rules.mkdir(parents=True)
     files = {}
-    for rule in sorted((clone / pkg["style_dir"]).glob("*.yml")):
+    for rule in found:
         data = rule.read_bytes()
         (rules / rule.name).write_bytes(data)
         files[rule.name] = blob_sha(data)
@@ -137,15 +142,17 @@ def update(manifest: dict, *, sources: dict[str, str] | None = None, write: bool
            dest_root: Path = STYLES_DIR, table_path: Path = vale_rules.RULES_TABLE,
            staged_root: Path | None = None) -> dict:
     """What changed upstream in each package since its vendored copy, by rule (`<package>.<rule>`):
-    {package: {commit_from, commit_to, added, changed, removed, overridden_changed, other_changed}}.
-    `overridden_changed` are changed rules with local exceptions in the table. With `write`, a package
-    that changed is vendored again and the table follows: added rules enter as `report`, removed ones
-    leave, and a changed rule's `upstream_blob` moves unless it has exceptions. `sources` maps a
-    package to a clone source (a local path, for tests); `staged_root` keeps each package's new copy at
-    staged_root/<name>, so the caller can measure the new rules."""
+    {package: {commit_from, commit_to, added, changed, removed, overridden_changed, unsupported, other_changed}}.
+    `overridden_changed` are changed rules with local exceptions in the table; `unsupported` are added or
+    changed rules whose patterns Python can't compile. Every package is cloned and staged before anything is
+    written, so a failed clone leaves the repo as it was. With `write`, each package that changed is vendored
+    again and the table follows: added rules enter as `report` (an unsupported one as `off`), removed ones
+    leave, a changed rule that became unsupported goes `off`, and a changed rule's `upstream_blob` moves
+    unless it has exceptions. `sources` maps a package to a clone source (a local path, for tests);
+    `staged_root` keeps each package's new copy at staged_root/<name>, so the caller can measure the rules."""
     sources = sources or {}
     table = vale_rules.load_table(table_path)
-    report, touched = {}, False
+    report, plans = {}, []
     with tempfile.TemporaryDirectory() as tmp:
         for pkg in manifest["packages"]:
             name = pkg["name"]
@@ -166,26 +173,35 @@ def update(manifest: dict, *, sources: dict[str, str] | None = None, write: bool
             before, after = _other_files(current), _other_files(staged)
             others = sorted(k for k in set(before) | set(after) if before.get(k) != after.get(k))
             overridden = [f for f in changed if table["rules"].get(rule(f), {}).get("exceptions")]
+            unsupported = [f for f in added + changed
+                           if isinstance(vale_rules.load_rule(staged / "rules" / f, name), vale_rules.Unsupported)]
             report[name] = {"commit_from": old.get("commit"), "commit_to": commit,
                             "added": [rule(f) for f in added], "changed": [rule(f) for f in changed],
                             "removed": [rule(f) for f in removed], "overridden_changed": [rule(f) for f in overridden],
-                            "other_changed": others}
-            if not write or not (added or changed or removed or others):
-                continue
-            touched = True
+                            "unsupported": sorted(rule(f) for f in unsupported), "other_changed": others}
+            if added or changed or removed or others:
+                plans.append((staged, current, rule, added, changed, removed, overridden, unsupported, new_files))
+        if not write or not plans:
+            return report
+        for staged, current, rule, added, changed, removed, overridden, unsupported, new_files in plans:
             if current.exists():
                 shutil.rmtree(current)
             shutil.copytree(staged, current)
             for f in added:
-                table["rules"][rule(f)] = _new_entry(new_files[f])
+                if rule(f) not in table["rules"]:  # a row that outlived its SOURCE.json keeps its decision
+                    table["rules"][rule(f)] = _new_entry(new_files[f])
             for f in removed:
                 table["rules"].pop(rule(f), None)
             for f in changed:
                 if f not in overridden and rule(f) in table["rules"]:
                     table["rules"][rule(f)]["upstream_blob"] = new_files[f]
-    if touched:
-        table["rules"] = dict(sorted(table["rules"].items()))
-        write_table(table, table_path)
+            for f in unsupported:
+                table["rules"].setdefault(rule(f), _new_entry(new_files[f])).update(
+                    state="off", decided=date.today().isoformat(),
+                    why="Off. Upstream's pattern uses regex syntax Python cannot compile (vale_rules reports it "
+                        "as unsupported); taken in by the monthly sync.")
+    table["rules"] = dict(sorted(table["rules"].items()))
+    write_table(table, table_path)
     return report
 
 
@@ -197,23 +213,37 @@ WIKI_PAGE = "Wikipedia:Signs_of_AI_writing"
 USER_AGENT = "loc-style-sync/1.0 (python urllib)"
 
 
+class WikipediaError(OSError):
+    """The API answered with an error, or the page is gone: never to be read as "no revisions"."""
+
+
 def _wiki(params: dict, get) -> dict:
     url = WIKI_API + "?" + urllib.parse.urlencode({**params, "format": "json", "formatversion": "2"})
     with get(urllib.request.Request(url, headers={"User-Agent": USER_AGENT}), timeout=60) as response:
-        return json.loads(response.read().decode("utf-8"))
+        try:
+            data = json.loads(response.read().decode("utf-8"))
+        except ValueError as e:
+            raise WikipediaError(f"the API answered something that is not JSON: {e}") from e
+    if "error" in data:
+        err = data["error"]
+        raise WikipediaError(f"the API answered {err.get('code', 'an error')}: {err.get('info', '')}")
+    return data
 
 
 def wikipedia_revisions(since: str, *, get=urllib.request.urlopen) -> list[dict]:
     """The page's revisions since the date (YYYY-MM-DD), oldest first: [{revid, parentid, timestamp, comment}]."""
     params = {"action": "query", "prop": "revisions", "titles": WIKI_PAGE, "rvprop": "ids|timestamp|comment",
-              "rvend": f"{since}T00:00:00Z", "rvlimit": 50}
+              "rvend": f"{since}T00:00:00Z", "rvlimit": 50, "redirects": 1}
     revisions = []
     for _ in range(20):  # 50 a page; a busy month is a few pages
         data = _wiki(params, get)
-        for page in data.get("query", {}).get("pages", []):
+        pages = data.get("query", {}).get("pages", [])
+        if not pages or any(page.get("missing") or page.get("invalid") for page in pages):
+            raise WikipediaError(f"{WIKI_PAGE} is missing (moved or deleted?)")
+        for page in pages:
             revisions += [{k: r.get(k) for k in ("revid", "parentid", "timestamp", "comment")}
                           for r in page.get("revisions", [])]
-        if "continue" not in data:
+        if not isinstance(data.get("continue"), dict):
             break
         params = {**params, **data["continue"]}
     return sorted(revisions, key=lambda r: (r["timestamp"] or "", r["revid"] or 0))
@@ -239,7 +269,13 @@ def wikipedia_diff(from_rev: int, to_rev: int, *, get=urllib.request.urlopen) ->
 
 
 def mark_checked(day: str, revision: int, path: Path = MANIFEST) -> None:
-    """Record the Wikipedia check in the manifest, leaving the rest of the file as it is laid out."""
+    """Record the Wikipedia check in the manifest, leaving the rest of the file as it is laid out. The date
+    must be YYYY-MM-DD: `wikipedia` passes it to the API, which rejects anything else."""
+    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", day):
+        raise ValueError(f"--date must be YYYY-MM-DD, got {day!r}")
+    date.fromisoformat(day)  # a real date
+    if not isinstance(revision, int) or revision <= 0:
+        raise ValueError(f"--revision must be a positive revision id, got {revision!r}")
     text = Path(path).read_text(encoding="utf-8")
     new = json.dumps({"date": day, "revision": revision})
     text, n = re.subn(r'"wikipedia_checked": \{[^}]*\}', lambda m: f'"wikipedia_checked": {new}', text)
@@ -357,6 +393,8 @@ def _run_update(manifest: dict, write: bool) -> int:
             for kind in ("added", "changed", "removed", "other_changed"):
                 if r[kind]:
                     print(f"  {kind}: {', '.join(r[kind])}")
+            for rule in r["unsupported"]:
+                print(f"  {rule} uses regex syntax Python cannot compile: it enters the table as off.")
             for rule in r["overridden_changed"]:
                 print(f"  {rule} has local exceptions in the table: recheck them against the new rule, then set its "
                       "upstream_blob to the new SOURCE.json blob.")
@@ -433,7 +471,11 @@ def main(argv=None) -> int:
         return 0
 
     if args.command == "mark-checked":
-        mark_checked(args.date, args.revision)
+        try:
+            mark_checked(args.date, args.revision)
+        except ValueError as e:
+            print(f"mark-checked: {e}", file=sys.stderr)
+            return 2
         print(f"{MANIFEST.name}: wikipedia_checked = {args.date}, revision {args.revision}.")
         return 0
 
@@ -442,7 +484,10 @@ def main(argv=None) -> int:
         try:
             return _run_update(manifest, args.write)
         except subprocess.CalledProcessError as e:
-            print(f"update: a clone failed: {(e.stderr or '').strip() or e}", file=sys.stderr)
+            print(f"update: a clone failed, nothing written: {(e.stderr or '').strip() or e}", file=sys.stderr)
+            return 1
+        except ValueError as e:
+            print(f"update: {e}; nothing written", file=sys.stderr)
             return 1
     if args.command == "wikipedia":
         try:

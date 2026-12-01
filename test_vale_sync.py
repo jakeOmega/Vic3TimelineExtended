@@ -165,6 +165,34 @@ class UpdateTests(unittest.TestCase):
         self.assertEqual((report["added"], report["changed"], report["removed"], report["other_changed"]),
                          ([], [], [], []))
 
+    def test_a_failed_clone_writes_nothing(self):
+        # Every package is staged before any is written: a second clone failing must not leave the first
+        # package vendored without its table rows.
+        make_upstream(self.upstream, {"AiTells/New.yml": "extends: existence\ntokens: [myriad]\n"})
+        broken = {"name": "signs-of-ai-writing", "repo": "x/y", "style_dir": "s", "fixtures": [], "license": "MIT"}
+        before = self.snapshot()
+        with self.assertRaises(subprocess.CalledProcessError):
+            vs.update({"packages": [AITELLS, broken]}, write=True, dest_root=self.dest, table_path=self.table_path,
+                      sources={"AiTells": str(self.upstream), "signs-of-ai-writing": str(self.tmp / "nowhere")})
+        self.assertEqual(self.snapshot(), before)
+
+    def test_a_missing_style_dir_stops(self):
+        # A renamed upstream folder would otherwise read as every rule removed, and --write would delete them.
+        git(self.upstream, "mv", "AiTells", "styles")
+        git(self.upstream, "commit", "-q", "-m", "rename")
+        before = self.snapshot()
+        with self.assertRaises(ValueError):
+            self.run_update(write=True)
+        self.assertEqual(self.snapshot(), before)
+
+    def test_an_unsupported_rule_enters_off(self):
+        # Upstream may use regex syntax Python can't compile; the rule enters the table switched off.
+        make_upstream(self.upstream, {"AiTells/Bad.yml": "extends: existence\nraw: ['\\p{L}+ly']\n"})
+        report = self.run_update(write=True)
+        self.assertEqual(report["unsupported"], ["AiTells.Bad"])
+        table = json.loads(self.table_path.read_text(encoding="utf-8"))
+        self.assertEqual(table["rules"]["AiTells.Bad"]["state"], "off")
+
     def test_a_fixture_change_is_reported(self):
         make_upstream(self.upstream, {"tests/fixtures.jsonl": '{"id": "y"}\n'})
         self.assertEqual(self.run_update()["other_changed"], ["fixtures/fixtures.jsonl"])
@@ -215,6 +243,31 @@ class WikipediaTests(unittest.TestCase):
 
         self.assertEqual(vs.wikipedia_diff(1, 3, get=get).splitlines(),
                          ["@@ Line 5: @@", "- Words like delve & tapestry", "+ Words like delve, intricate & tapestry"])
+
+    def test_an_api_error_is_not_read_as_no_revisions(self):
+        # Read as "no revisions", an error would make every later monthly run stay silent.
+        def error(req, timeout=None):
+            return FakeResponse({"error": {"code": "badtimestamp", "info": "Invalid value"}})
+
+        def missing(req, timeout=None):
+            return FakeResponse({"query": {"pages": [{"title": "Wikipedia:Signs of AI writing", "missing": True}]}})
+
+        for get in (error, missing):
+            with self.assertRaises(vs.WikipediaError):
+                vs.wikipedia_revisions("2026-12-01", get=get)
+        with self.assertRaises(vs.WikipediaError):
+            vs.wikipedia_diff(1, 2, get=error)
+        self.assertTrue(issubclass(vs.WikipediaError, OSError))  # the CLI reports it and exits 1
+
+    def test_mark_checked_rejects_a_bad_date(self):
+        tmp = Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, tmp)
+        path = tmp / "packages.json"
+        shutil.copy(vs.MANIFEST, path)
+        for day, rev in (("01/01/2027", 5), ("2027-01-01T09:00", 5), ("2027-01-01", 0)):
+            with self.assertRaises(ValueError):
+                vs.mark_checked(day, rev, path)
+        self.assertEqual(path.read_text(encoding="utf-8"), vs.MANIFEST.read_text(encoding="utf-8"))
 
     def test_mark_checked_keeps_the_rest(self):
         tmp = Path(tempfile.mkdtemp())
