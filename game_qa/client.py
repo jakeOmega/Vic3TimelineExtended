@@ -951,7 +951,7 @@ def cmd_force_stop() -> tuple[dict, int]:
     return force.force_stop(
         backups, user, list_games=gate.list_games, new_helper=ProcessHelper, run_cli=run_cli,
         read_info=server.read_info, server_state=server_state,
-        post_stop=lambda timeout: call(backups, "stop", {}, timeout), run_root=backups / RUNS)
+        post=lambda verb, timeout: call(backups, verb, {}, timeout), run_root=backups / RUNS)
 
 
 def cmd_console(args) -> tuple[dict, int]:

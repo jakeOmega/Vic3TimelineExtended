@@ -465,13 +465,14 @@ def no_game(reply: dict) -> bool:
 
 
 def restore_retried(run_cli: RunCli, snapshot_id: str, sleep, retries: Mapping[str, float]) -> tuple[dict, int]:
-    """`restore <id>`, run again every RESTORE_RETRY_S while it refuses for a reason in `retries`, for up to that
-    reason's seconds in all; then its last (reply, exit code). A call that raises, or a reply that is not an
-    object, is a refusal that is not retried (`error`, `bad_reply`)."""
+    """`restore <id> --unless-judged`, run again every RESTORE_RETRY_S while it refuses for a reason in `retries`, for
+    up to that reason's seconds in all; then its last (reply, exit code). A call that raises, or a reply that is not
+    an object, is a refusal that is not retried (`error`, `bad_reply`). `--unless-judged`: a run another path has
+    already judged (`stop --force`'s restore, #2193) gets its verdict reported, never a second judgment."""
     waited = dict.fromkeys(retries, 0.0)
     while True:
         try:
-            reply, code = run_cli(["restore", snapshot_id])
+            reply, code = run_cli(["restore", snapshot_id, "--unless-judged"])
         except Exception as error:
             return {"held": False, "refused": "error", "detail": f"restore could not be run: {error!r}"}, 2
         if not isinstance(reply, dict):

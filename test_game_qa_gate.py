@@ -2208,6 +2208,19 @@ class CommandLineTest(unittest.TestCase):
         out, code = self.run_cli("restore", snap_id)
         self.assertEqual((code, out["reason"]), (2, "other_game_ran"))
 
+    def test_an_already_judged_hold_says_whether_the_playset_went_back(self):
+        # The session removes its overlay after a hold only when the playset is back (`_keep_overlay`).
+        taken, _ = self.run_cli("snapshot")
+        snap = self.the_snapshot()
+        snapshot.record(snap, "playset", sha256="0" * 64)
+        snapshot.record(snap, "held", reason="other_game_ran")
+        out, code = self.run_cli("restore", taken["id"], "--unless-judged")
+        self.assertEqual((code, out["held"], out["reason"]), (2, True, "already_judged"))
+        self.assertNotIn("playset_restored", out)
+        snapshot.record(snap, "playset_restored", sha256="0" * 64)
+        out, code = self.run_cli("restore", taken["id"], "--unless-judged")
+        self.assertTrue(out["playset_restored"])
+
     def test_restore_unless_judged_never_judges_a_run_again(self):
         with self.naps_clock():
             snap_id = self.launched_run()

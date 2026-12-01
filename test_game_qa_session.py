@@ -910,7 +910,7 @@ class StartTest(SessionTestCase):
         self.assertEqual(Path(status["run_dir"]), self.paths.backup_root / "runs" / SNAP)
         self.session.stop()
         self.assertEqual((self.session.status()["stopped"], self.session.status()["watch_returned"]), (True, True))
-        self.assertEqual(self.cli.calls, [["restore", SNAP]])     # status itself runs nothing
+        self.assertEqual(self.cli.calls, [["restore", SNAP, "--unless-judged"]])     # status itself runs nothing
 
 
 class ReadTest(SessionTestCase):
@@ -3533,7 +3533,7 @@ class StopTest(SessionTestCase):
         self.started()
         reply = self.session.stop()
         self.assertEqual(self.order, ["kill", "watch_returned", "cli restore", "tcp_close", "helper_close"])
-        self.assertEqual(self.cli.calls, [["restore", SNAP]])
+        self.assertEqual(self.cli.calls, [["restore", SNAP, "--unless-judged"]])
         self.assertEqual(self.cli.overlay_at_restore, [True])
         self.assertFalse(self.paths.overlay_dir.exists())
         self.assertEqual(reply["restored"], RESTORED[0]["restored"])
@@ -3556,7 +3556,7 @@ class StopTest(SessionTestCase):
         first = self.session.stop()
         second = self.session.stop()
         self.assertEqual(first, second)
-        self.assertEqual(self.cli.calls, [["restore", SNAP]])
+        self.assertEqual(self.cli.calls, [["restore", SNAP, "--unless-judged"]])
         self.assertEqual(self.game.killed, [self.game.proc])
         self.assertEqual(self.session_error(self.session.read, []).code, "stopped")
 
@@ -3924,7 +3924,7 @@ class ReusedPidStopTest(SessionTestCase):
         reply = self.session.stop()
         self.assertEqual((reply["outcome"], reply["stop_again"]), ("restored", False))
         self.assertEqual(self.order, ["kill", "watch_returned", "cli restore", "tcp_close", "helper_close"])
-        self.assertEqual(self.cli.calls, [["restore", SNAP]])
+        self.assertEqual(self.cli.calls, [["restore", SNAP, "--unless-judged"]])
         self.assertFalse(self.paths.overlay_dir.exists())
         self.assertNotIn("next", reply)
         note = next(note for note in reply["notes"] if "the game has ended" in note)
@@ -4226,7 +4226,7 @@ class FixtureGameTest(SessionTestCase):
         self.assertEqual(len(self.fixture_watches), 1)                 # watched at once
         self.assertEqual((self.game.adopted, self.game.killed), ([FIXTURE_GAME], [FIXTURE_GAME]))
         self.assertEqual(self.cli.verbs, ["held", "snapshot", "launch", "restore"])
-        self.assertEqual(self.cli.calls[-1], ["restore", FIXTURE_SNAP])
+        self.assertEqual(self.cli.calls[-1], ["restore", FIXTURE_SNAP, "--unless-judged"])
         self.assertLess(self.order.index("kill"), self.order.index("cli restore"))    # never restored beside it
         stop = error.info["stop"]
         self.assertEqual((stop["outcome"], stop["snapshot"]), ("restored", FIXTURE_SNAP))
@@ -4277,7 +4277,7 @@ class FixtureGameTest(SessionTestCase):
         self.assertEqual(error.info["game"], {"pid": FIXTURE_GAME.pid, "created": FIXTURE_GAME.created})
         self.assertEqual(self.game.killed, [FIXTURE_GAME])
         self.assertEqual(error.info["stop"]["outcome"], "restored")
-        self.assertEqual(self.cli.calls[-1], ["restore", snap])
+        self.assertEqual(self.cli.calls[-1], ["restore", snap, "--unless-judged"])
 
     def test_a_fixture_run_interrupted_while_its_game_runs_leaves_it_to_the_stop(self):
         self.cli.queue("launch", {"id": FIXTURE_SNAP, "pid": FIXTURE_GAME.pid, "created": FIXTURE_GAME.created}, 0)
@@ -6677,7 +6677,7 @@ class LoadHangTest(SessionTestCase):
         self.assertLess(self.game.now, 200)                                    # not FIXTURE_LIMIT_S
         self.assertEqual(error.info["last_line"], HANG_LINE.strip())
         self.assertEqual(self.game.killed, [FIXTURE_GAME])
-        self.assertEqual(self.cli.calls.count(["restore", FIXTURE_SNAP]), 1)
+        self.assertEqual(self.cli.calls.count(["restore", FIXTURE_SNAP, "--unless-judged"]), 1)
         self.assertEqual(self.cli.verbs.count("restore"), 1)
         self.assertEqual(error.info["stop"]["outcome"], "restored")
         self.assertNotIn("launch", self.cli.verbs[self.cli.verbs.index("restore"):])
@@ -6780,21 +6780,28 @@ class LoadHangTest(SessionTestCase):
             own_restores.append(list(argv))
             return {"held": False, "restored": [], "removed": [], "reason": ""}, 0
 
+        posts = []
+        second_shell = [0.0]                    # its own clock: it waits on a server busy until start returns
+
         def nap(seconds):
             if not out and self.game.now >= when:
                 with mock.patch.object(snapshot, "_drive_clock", lambda folder: SNAP_TIME + dt.timedelta(
                         seconds=self.game.now)):
+                    self.activity.look()        # `watch`'s latest look
                     out.append(force.force_stop(
                         self.paths.backup_root, self.user, list_games=list_games, new_helper=SecondShellHelper,
                         run_cli=run_cli, read_info=lambda root: {"pid": 1, "port": 2}, server_state=lambda info: "busy",
-                        post_stop=lambda timeout: ({"refused": "no_answer", "detail": "start is running"}, 2),
-                        sleep=lambda s: None, clock=lambda: self.game.now))
+                        post=lambda verb, timeout: posts.append(verb) or ({"refused": "no_answer"}, 2),
+                        sleep=lambda s: second_shell.__setitem__(0, second_shell[0] + s),
+                        clock=lambda: second_shell[0]))
+                self.assertEqual(posts, [])     # nothing queued behind the blocked start
         return out, own_restores, nap
 
     def first_look_at_the_logs(self, snap):
+        self.activity = force.LogActivity(snap, self.user)
         with mock.patch.object(snapshot, "_drive_clock", lambda folder: SNAP_TIME + dt.timedelta(
                 seconds=self.game.now)):
-            force.LogActivity(snap, self.user).look()
+            self.activity.look()
 
     def test_stop_force_while_a_fresh_save_run_blocks_start_leaves_the_one_restore_to_it(self):
         snap = self.a_fresh_save_run()       # no hang line: the load watch never arms, the time limit is 900 s

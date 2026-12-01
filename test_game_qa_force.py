@@ -79,8 +79,10 @@ class ForceStopTest(unittest.TestCase):
         self.cli_calls: list[list[str]] = []
         self.info = None                        # session.json
         self.state = "stale"
-        self.posts: list[float] = []
-        self.post_reply = ({"refused": "no_answer", "detail": "no answer"}, 2)
+        self.posts: list[tuple[str, float]] = []
+        self.session_run = "same"               # the run the live server's session holds ("same": this run's)
+        self.stop_reply = None                  # what a posted `stop` answers (None: the session restores)
+        self.watching = True                    # `watch` looks at every nap and just before this verb runs
         self.watch_records_exit = True          # `watch` journals the exit at the next nap after the kill
         self.on_nap = None
 
@@ -95,6 +97,8 @@ class ForceStopTest(unittest.TestCase):
             snapshot.record(self.snap, "game_exited")
         if self.on_nap is not None:
             self.on_nap()
+        if self.watching and hasattr(self, "activity"):
+            self.activity.look()
 
     def clock(self) -> float:
         return self.t
@@ -114,22 +118,29 @@ class ForceStopTest(unittest.TestCase):
         snapshot.record(self.snap, "restored", restored=RESTORED["restored"], removed=[])
         return dict(RESTORED), 0
 
-    def post_stop(self, timeout):
-        self.posts.append(timeout)
-        return self.post_reply
+    def post(self, verb, timeout):
+        self.posts.append((verb, timeout))
+        if verb == "status":
+            run = self.snap.id if self.session_run == "same" else self.session_run
+            return {"server": {"pid": 1}, "session": {"snapshot": run}}, 0
+        if self.stop_reply is not None:
+            return self.stop_reply
+        snapshot.record(self.snap, "restored", restored=[], removed=[])       # the session's own restore
+        return dict(RESTORED, outcome="restored", snapshot=self.snap.id), 0
 
     def events(self) -> list[str]:
         return [e.get("event") for e in snapshot.journal(self.snap)]
 
     def a_run(self, args=SESSION_ARGS, steps=("snapshot", "launch", "window", "console_ready"), proc=GAME):
-        """A run of the harness's: a real snapshot whose journal records `proc` as started, its run folder's steps,
-        and `watch`'s first note of the logs, made now."""
+        """A run of the harness's: a real snapshot whose journal records `proc` as started, its run folder's steps
+        (a verb, ok, or (verb, outcome)), and `watch`'s first note of the logs, made now."""
         self.snap = snapshot.take(self.user, self.backups)
         snapshot.record(self.snap, "armed")
         snapshot.record(self.snap, "started", pid=proc.pid, created=proc.created, args=list(args))
         folder = self.backups / "runs" / self.snap.id
         folder.mkdir(parents=True)
-        (folder / "steps.jsonl").write_text("".join(json.dumps({"verb": v, "outcome": "ok"}) + "\n" for v in steps))
+        steps = [(v, "ok") if isinstance(v, str) else v for v in steps]
+        (folder / "steps.jsonl").write_text("".join(json.dumps({"verb": v, "outcome": o}) + "\n" for v, o in steps))
         self.activity = force.LogActivity(self.snap, self.user)
         self.activity.look()
         return self.snap
@@ -139,9 +150,11 @@ class ForceStopTest(unittest.TestCase):
             f.write(text)
 
     def force_stop(self):
+        if self.watching and hasattr(self, "activity"):
+            self.activity.look()                # `watch`'s latest look, a moment before
         return force.force_stop(self.backups, self.user, list_games=self.list_games, new_helper=self.new_helper,
                                 run_cli=self.run_cli, read_info=lambda root: self.info,
-                                server_state=lambda info: self.state, post_stop=self.post_stop,
+                                server_state=lambda info: self.state, post=self.post,
                                 sleep=self.nap, clock=self.clock)
 
     def assert_nothing_ended(self, reply, code, refused):
@@ -217,6 +230,8 @@ class ForceStopTest(unittest.TestCase):
     def test_a_log_that_moved_since_watch_last_looked_is_not_stuck(self):
         self.a_run()
         self.t += 600
+        self.activity.look()
+        self.watching = False
         self.game_logs()                        # written since `watch`'s last look: this verb's own look sees it
         reply, code = self.force_stop()
         self.assert_nothing_ended(reply, code, "not_stuck")
@@ -232,9 +247,38 @@ class ForceStopTest(unittest.TestCase):
     def test_with_no_record_of_the_logs_the_silence_is_unknown(self):
         self.a_run()
         (self.snap.dir / force.LOG_ACTIVITY).unlink()
+        self.watching = False                   # a `watch` from before #2193 writes none
         self.t += 600
         reply, code = self.force_stop()
         self.assert_nothing_ended(reply, code, "silence_unknown")
+
+    def test_a_watch_that_stopped_looking_vouches_for_nothing(self):
+        self.a_run()
+        self.watching = False
+        self.t += 600
+        reply, code = self.force_stop()
+        self.assert_nothing_ended(reply, code, "silence_unknown")
+        self.assertIn("watch %s" % self.snap.id, reply["detail"])
+
+    def test_a_run_long_past_its_launch_is_loaded_whatever_its_steps_say(self):
+        # A lost `console_ready` step, or a fixture run of hours: the window is asked all the same.
+        for args, steps in ((SESSION_ARGS, ("snapshot", "launch", "window")), (FIXTURE_ARGS, ())):
+            with self.subTest(args=args):
+                self.setUp()
+                self.a_run(args=args, steps=steps)
+                self.t += force.LOAD_PHASE_S + 1
+                self.responding = True
+                reply, code = self.force_stop()
+                self.assert_nothing_ended(reply, code, "not_stuck")
+                self.assertEqual(reply["saw"]["phase"], "loaded")
+
+    def test_a_failed_console_step_leaves_the_run_in_its_load(self):
+        # Review finding 4: `console_ready` is recorded with its error too; only an ok one ends the load.
+        self.a_run(steps=("snapshot", "launch", "window", ("console_ready", "load_hung")))
+        self.t += force.STUCK_S + 1
+        self.responding = True                  # a loading screen that pumps its messages
+        reply, code = self.force_stop()
+        self.assertEqual((code, reply["stuck"]["phase"]), (0, "load"), reply)
 
     def test_a_loaded_game_whose_window_answers_is_not_stuck(self):
         self.a_run()
@@ -307,53 +351,94 @@ class ForceStopTest(unittest.TestCase):
 
     # -- exactly one restore
 
-    def test_with_a_session_server_the_session_restores_and_this_never_does(self):
+    def test_with_a_busy_server_the_session_restores_and_this_never_posts_or_restores(self):
+        # start is blocked: its own stop restores once it sees its game gone. Nothing is queued behind it.
         self.a_run()
         self.t += force.STUCK_S + 1
         self.info, self.state = {"pid": 1, "port": 2}, "busy"
-        stop = dict(RESTORED, outcome="restored", snapshot="x")
-        self.post_reply = (stop, 0)
+        naps = []
+
+        def the_blocked_start_finishes():
+            naps.append(1)
+            if len(naps) == 8:
+                snapshot.record(self.snap, "restored", restored=[], removed=[])
+                self.info, self.state = None, "stale"   # its stop was final: the server is gone
+        self.on_nap = the_blocked_start_finishes
         reply, code = self.force_stop()
-        self.assertEqual((code, reply["restore_by"], reply["stop"]), (0, "session", stop))
-        self.assertEqual(self.posts, [force.WAIT_S])
-        self.assertEqual(self.cli_calls, [])                    # the session's stop restored, not this
+        self.assertEqual((code, reply["restore_by"], reply["verdict"]), (0, "session", "restored"), reply)
+        self.assertEqual((self.posts, self.cli_calls), ([], []))
 
-    def test_a_session_that_finished_the_run_and_went_is_read_from_the_journal(self):
-        # The blocked start saw its game gone, stopped (restoring) and ended its server before taking this `stop`.
-        self.a_run()
-        self.t += force.STUCK_S + 1
-        self.info, self.state = {"pid": 1, "port": 2}, "busy"
-
-        def server_gone(timeout):
-            snapshot.record(self.snap, "restored", restored=[], removed=[])
-            self.info = None
-            return {"refused": "no_answer", "detail": "the connection was reset"}, 2
-        self.post_stop = server_gone
-        reply, code = self.force_stop()
-        self.assertEqual((code, reply["restore_by"], reply["verdict"]), (0, "session", "restored"))
-        self.assertEqual(self.cli_calls, [])
-
-    def test_a_session_still_busy_with_no_verdict_is_left_to_restore(self):
+    def test_a_busy_server_with_no_verdict_is_left_to_finish_the_run(self):
         self.a_run()
         self.t += force.STUCK_S + 1
         self.info, self.state = {"pid": 1, "port": 2}, "busy"
         reply, code = self.force_stop()
         self.assertEqual((code, reply["restore_by"], reply["verdict"]), (2, "session", None))
-        self.assertIn("stop", reply["next"])
+        self.assertIn("python3 -m game_qa stop", reply["next"])
+        self.assertEqual((self.posts, self.cli_calls), ([], []))
+
+    def test_a_server_that_answers_and_holds_this_run_is_asked_to_stop_once(self):
+        self.a_run()
+        self.t += force.STUCK_S + 1
+        self.info, self.state = {"pid": 1, "port": 2}, "live"
+        reply, code = self.force_stop()
+        self.assertEqual((code, reply["restore_by"], reply["verdict"]), (0, "session", "restored"), reply)
+        self.assertEqual([verb for verb, _ in self.posts], ["status", "stop"])
         self.assertEqual(self.cli_calls, [])
+
+    def test_a_stop_reply_that_finished_nothing_counts_for_nothing(self):
+        # Review finding 2: a session that never began answers {"outcome": None}; no verdict, so no exit 0.
+        self.a_run()
+        self.t += force.STUCK_S + 1
+        self.info, self.state = {"pid": 1, "port": 2}, "live"
+        self.stop_reply = ({"outcome": None, "snapshot": None}, 0)
+        reply, code = self.force_stop()
+        self.assertEqual((code, reply["verdict"]), (2, None), reply)
+        self.assertEqual([verb for verb, _ in self.posts], ["status", "stop"])           # posted once only
+        self.assertEqual(self.cli_calls, [])
+
+    def test_a_server_that_holds_another_run_or_none_leaves_the_restore_here(self):
+        for held in (None, "20261201T080000Z"):
+            with self.subTest(held=held):
+                self.setUp()
+                self.a_run()
+                self.t += force.STUCK_S + 1
+                self.info, self.state, self.session_run = {"pid": 1, "port": 2}, "live", held
+                reply, code = self.force_stop()
+                self.assertEqual((code, reply["restore_by"]), (0, "stop --force"), reply)
+                self.assertIn("server_other_run", reply)
+                self.assertEqual([verb for verb, _ in self.posts], ["status"])          # never `stop`
+                self.assertEqual(self.cli_calls, [["restore", self.snap.id, "--unless-judged"]])
 
     def test_a_server_that_died_without_a_verdict_leaves_the_restore_here(self):
         self.a_run()
         self.t += force.STUCK_S + 1
         self.info, self.state = {"pid": 1, "port": 2}, "busy"
-
-        def server_died(timeout):
-            self.state = "stale"
-            return {"refused": "no_session", "detail": "it has died"}, 2
-        self.post_stop = server_died
+        self.on_nap = lambda: setattr(self, "state", "stale")
         reply, code = self.force_stop()
         self.assertEqual((code, reply["restore_by"]), (0, "stop --force"), reply)
         self.assertIn("server_gone", reply)
+        self.assertEqual(self.cli_calls, [["restore", self.snap.id, "--unless-judged"]])
+
+    def test_a_restore_another_path_judged_first_changes_nothing_here(self):
+        self.a_run()
+        self.t += force.STUCK_S + 1
+
+        def judged_first(argv):
+            self.cli_calls.append(list(argv))
+            return {"restored": [], "removed": [], "held": False, "reason": "already_judged",
+                    "verdict": "restored"}, 0
+        self.run_cli = judged_first
+        reply, code = self.force_stop()
+        self.assertEqual((code, reply["restore_by"]), (0, "session"))
+
+    def test_a_game_gone_by_the_kill_is_reported_so_and_the_run_still_restored_once(self):
+        # Review finding 3: it exited by itself during the probe.
+        self.a_run()
+        self.t += force.STUCK_S + 1
+        self.on_nap = lambda: setattr(self, "game_up", False) if not self.kills else None
+        reply, code = self.force_stop()
+        self.assertEqual((code, reply["outcome"], reply["ended"]), (0, "already_exited", False), reply)
         self.assertEqual(self.cli_calls, [["restore", self.snap.id, "--unless-judged"]])
 
     def test_a_held_restore_is_reported_for_the_owner(self):
@@ -401,7 +486,12 @@ class LogActivityTest(unittest.TestCase):
         self.assertEqual((self.record()["since"], self.record()["moved"]),
                          ("2026-12-01T09:00:00Z", "2026-12-01T09:00:40Z"))
         self.t = 300
+        activity.look()                         # `watch` keeps looking: nothing changed
         self.assertEqual(force.silence(self.snap, self.user)["silent_s"], 260.0)
+        self.t = 300 + force.FRESH_S + 1        # and then stops
+        self.assertIsNone(force.silence(self.snap, self.user)["silent_s"])
+        self.t = 300
+        activity.look()
         with open(self.user / "logs" / "error.log", "a") as f:
             f.write("y\n")
         self.assertEqual(force.silence(self.snap, self.user)["silent_s"], 0.0)

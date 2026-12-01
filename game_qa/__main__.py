@@ -954,7 +954,9 @@ class _Looks:
         self.activity = force.LogActivity(snap, user) if user is not None else None
 
     def mark(self) -> dict:
-        return {"watch": self.watch, "look": self.number}
+        """The fields of each entry of a look: this run of `watch` by its number and its process (two run by hand at
+        once share a number, never a process), and the look."""
+        return {"watch": self.watch, "watch_pid": os.getpid(), "look": self.number}
 
     def look(self) -> list[gate.ProcId] | None:
         """The running games, or None (journaled as `look_failed`) when the look failed, or when it lists the run's
@@ -1072,8 +1074,11 @@ def cmd_restore(args) -> tuple[dict, int]:
     if getattr(args, "unless_judged", False):
         state = restore._state(snap)
         if state in _VERDICTS:
+            journal = snapshot.journal(snap)
+            writes = [i for i, e in enumerate(journal) if e.get("event") == "playset"]
+            back = bool(writes) and any(e.get("event") == "playset_restored" for e in journal[writes[-1] + 1:])
             return ({"restored": [], "removed": [], "held": state == "held", "reason": "already_judged",
-                     "verdict": state, "id": snap.id,
+                     "verdict": state, "id": snap.id, **({"playset_restored": True} if back else {}),
                      "detail": f"snapshot {snap.id} already has its verdict ({state}): nothing was changed"},
                     0 if state == "restored" else 2)
     age = _in_flight_age(snap)
@@ -1314,7 +1319,8 @@ def _unconfirmed(entry: dict, journal: list[dict]) -> bool:
       * it was seen at one look only: no OTHER_AGAIN for it in any run of `watch`;
       * that look listed the run's own game (a `heartbeat` of that look, or the first look of that `watch`, which
         goes on only with the run's game listed), and no look of that number failed;
-      * the very next look of the same `watch` recorded the run's game's exit (`game_exited`), and so listed neither.
+      * the very next look of the same `watch` (its number and its process) recorded the run's game's exit
+        (`game_exited`), and so listed neither.
 
     Such a process was listed, for one look, beside the run's own game in its last moments and was gone a look later
     (at most two of `watch`'s intervals, 20 s): what a force quit's dying game left on 2026-11-30 (snapshot
@@ -1323,15 +1329,16 @@ def _unconfirmed(entry: dict, journal: list[dict]) -> bool:
     older than the numbering."""
     if entry.get("created") != gate.UNKNOWN_START:
         return False
-    run, number = entry.get("watch"), entry.get("look")
-    if not all(isinstance(v, int) and not isinstance(v, bool) for v in (run, number)):
+    run, pid, number = entry.get("watch"), entry.get("watch_pid"), entry.get("look")
+    if not all(isinstance(v, int) and not isinstance(v, bool) for v in (run, pid, number)):
         return False
     key = _key(entry)
     if any(e.get("event") == OTHER_AGAIN and _key(e) == key for e in journal):
         return False
 
     def at(event: str, look: int) -> bool:
-        return any(e.get("event") == event and e.get("watch") == run and e.get("look") == look for e in journal)
+        return any(e.get("event") == event and e.get("watch") == run and e.get("watch_pid") == pid
+                   and e.get("look") == look for e in journal)
 
     if at("look_failed", number) or not (at("heartbeat", number) or number == 1):
         return False
