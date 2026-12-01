@@ -119,8 +119,9 @@ class InvestPriceTest(unittest.TestCase):
         self.assertTrue(against.endswith("add = te_pa_fv_griev_against"))
         full = flat(block(VA, "te_pa_fv_price_inv_full"))
         self.assertEqual(full, "value = te_pa_fv_inv_against add = 1 min = te_pa_fv_mult_floor "
-                               "multiply = te_pa_fv_inv_base round = yes")
-        self.assertEqual(flat(block(VA, "te_pa_fv_price_inv")), "value = te_pa_fv_price_inv_full max = te_pa_favor_max")
+                               "multiply = te_pa_fv_inv_base multiply = te_pa_fv_law_factor round = yes")
+        self.assertEqual(flat(block(VA, "te_pa_fv_price_inv")),
+                         "value = te_pa_fv_price_inv_full min = te_pa_fv_price_least max = te_pa_favor_max")
         # the hover's lines, one a term, the law by name
         terms = flat(block(FX, "te_pa_fv_inv_terms_tt"))
         for key in ("te_pa_fv_inv_t_base_tt", "te_pa_fv_inv_t_bare_tt", "te_pa_fv_inv_t_laissez_tt",
