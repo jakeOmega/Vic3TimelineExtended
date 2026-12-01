@@ -24,8 +24,8 @@ Outputs:
 - ``common/scripted_effects/sr_sites_generated.txt``: the founding draw and the
   stage check (``sr_launch_month`` calls the draw), and per world the sync,
   mirror, release, transfer and monthly step; the choice dispatcher
-  (``sr_site_choose_<modifier>``, an option of the founding and discovery
-  events); the revolution repoint, the panel snapshot, Cede
+  (``sr_site_choose_spec`` and ``sr_site_choose_disc``, called by an option of
+  the founding and discovery events as ``choose_call`` writes it); the revolution repoint, the panel snapshot, Cede
   Colony's apply and the console's helpers; each room building's next-day hook
   (``ROOM_BUILDINGS``, below).
 - ``common/journal_entries/sr_sites_generated.txt``: the solar colonization
@@ -832,7 +832,7 @@ def spec_modifiers(site: Site) -> tuple[str, str]:
 
 def discovery_modifiers(discovery: str) -> tuple[str, str]:
     """A discovery's two outcomes, in option order: the events'
-    sr_site_choose_<name>, the boon's tooltip (<name>_tt) under simple and full
+    choice (choose_call(<name>)), the boon's tooltip (<name>_tt) under simple and full
     colonies (DISCOVERY_BOONS), and the modifier races only declares."""
     return f"sr_discovery_{discovery}_a", f"sr_discovery_{discovery}_b"
 
@@ -914,7 +914,7 @@ def resort_tiers() -> list[Site | None]:
 
 def choices() -> list[tuple[str, Site, str, int]]:
     """Every modifier an option of the founding and discovery events grants
-    (sr_site_choose_<modifier>): (modifier, site, kind, option)."""
+    (choose_call(modifier)): (modifier, site, kind, option)."""
     out = []
     for site in SITES:
         for option, modifier in enumerate(spec_modifiers(site), start=1):
@@ -1566,11 +1566,27 @@ def _monthly(site: Site) -> list[str]:
     ]
 
 
+def choose_call(modifier: str) -> str:
+    """The call an option of the founding or discovery events makes to record its choice: sr_site_choose_spec
+    with the specialization's modifier, the world and its number among the world's specializations, or
+    sr_site_choose_disc with the outcome's modifier, the world, the discovery, the outcome's number and its
+    tooltip (passed whole, so organize_loc sees the key used)."""
+    for m, site, kind, option in choices():
+        if m == modifier:
+            if kind == "spec":
+                return _call("sr_site_choose_spec", MOD=m, KEY=site.key, N=option)
+            return _call("sr_site_choose_disc", MOD=m, KEY=site.key, DISC=kind, N=option, TT=f"{m}_tt")
+    raise KeyError(modifier)
+
+
 def render_dispatcher() -> list[str]:
     out = ["# ===== The choice dispatcher =====",
-           "# sr_site_choose_<m>, an option of space_race_colony_events.1-40 or of",
-           "# space_race_discovery_events. A specialization records the world's choice and",
-           "# the world's sync marks <m>_held, which the entry's declaration reads",
+           "# sr_site_choose_spec and sr_site_choose_disc, called by an option of",
+           "# space_race_colony_events.1-40 or of space_race_discovery_events as",
+           "# gen_solar_sites.choose_call writes it (MOD the option's modifier, KEY the",
+           "# world, N its number; DISC the discovery and TT the outcome's tooltip). A",
+           "# specialization records the world's choice and the world's sync marks",
+           "# <MOD>_held, which the entry's declaration reads",
            "# (common/journal_entries/sr_sites_generated.txt); the option shows the modifier",
            "# the entry declares from then on (a new colony's founding specialization is",
            "# level 1, multiplier 1). A discovery outcome records the discovery's choice,",
@@ -1579,27 +1595,29 @@ def render_dispatcher() -> list[str]:
            "# sr_site_boon_<type>_<key>), the option's tooltip saying which, and under races",
            "# only, with no modules, the outcome's modifier, declared as a specialization's",
            "# is. ROOT = THIS is the country choosing. A world claimed under a save from",
-           "# before the record existed gets its holder here."]
-    show_modifier = "show_as_tooltip = {{ je:je_space_race_solar_colonization ?= {{ add_modifier = {{ name = {} }} }} }}"
-    for modifier, site, kind, option in choices():
-        k = site.key
-        out.append(f"sr_site_choose_{modifier} = {{")
-        if kind == "spec":
-            out.append(f"\t{show_modifier.format(modifier)}")
-        else:
-            out += [f"\tif = {{ limit = {{ sr_colonies_contested_enabled = yes }} custom_tooltip = {modifier}_tt }}",
-                    f"\telse = {{ {show_modifier.format(modifier)} }}"]
-        out += ["\thidden_effect = {",
-                f"\t\tset_variable = {{ name = {modifier}_held value = yes }}",
-                f"\t\tif = {{ limit = {{ NOT = {{ has_global_variable = sr_site_holder_{k} }} }} "
-                f"set_global_variable = {{ name = sr_site_holder_{k} value = root }} }}"]
-        if kind == "spec":
-            out.append(f"\t\tset_global_variable = {{ name = sr_site_spec_{k} value = {option} }}")
-        else:
-            out.append(f"\t\tset_global_variable = {{ name = sr_site_disc_{kind} value = {option} }}")
-            out.append(f"\t\tif = {{ limit = {{ has_global_variable = sr_site_disc_{kind}_pending }} "
-                       f"remove_global_variable = sr_site_disc_{kind}_pending }}")
-        out += [f"\t\t{sync_call(k)}", "\t}", "}"]
+           "# before the record existed gets its holder here. Two effects, not one per",
+           "# modifier: every scripted effect counts against the engine's load ceiling."]
+    show_modifier = "show_as_tooltip = { je:je_space_race_solar_colonization ?= { add_modifier = { name = $MOD$ } } }"
+    k = KEY_ARG
+    holder = (f"\t\tif = {{ limit = {{ NOT = {{ has_global_variable = sr_site_holder_{k} }} }} "
+              f"set_global_variable = {{ name = sr_site_holder_{k} value = root }} }}")
+    out += ["sr_site_choose_spec = {",
+            f"\t{show_modifier}",
+            "\thidden_effect = {",
+            "\t\tset_variable = { name = $MOD$_held value = yes }",
+            holder,
+            f"\t\tset_global_variable = {{ name = sr_site_spec_{k} value = $N$ }}",
+            f"\t\t{sync_call(k)}", "\t}", "}"]
+    out += ["sr_site_choose_disc = {",
+            "\tif = { limit = { sr_colonies_contested_enabled = yes } custom_tooltip = $TT$ }",
+            f"\telse = {{ {show_modifier} }}",
+            "\thidden_effect = {",
+            "\t\tset_variable = { name = $MOD$_held value = yes }",
+            holder,
+            "\t\tset_global_variable = { name = sr_site_disc_$DISC$ value = $N$ }",
+            "\t\tif = { limit = { has_global_variable = sr_site_disc_$DISC$_pending } "
+            "remove_global_variable = sr_site_disc_$DISC$_pending }",
+            f"\t\t{sync_call(k)}", "\t}", "}"]
     return out
 
 
@@ -1710,7 +1728,7 @@ def render_debug() -> list[str]:
                 f"\t\tlimit = {{ NOT = {{ has_global_variable = sr_colony_{k} }} }}",
                 f"\t\tset_global_variable = {{ name = sr_colony_{k} value = yes }}",
                 f"\t\tset_global_variable = {{ name = sr_site_holder_{k} value = root }}",
-                f"\t\tsr_site_choose_{a} = yes",
+                f"\t\t{choose_call(a)}",
                 "\t\tsr_sites_stage_after_claim = yes",
                 "\t}"]
     out.append("}")

@@ -62,6 +62,11 @@ GENERATED = {
 }
 
 
+# The modifier an option of the founding or discovery events records: its call of sr_site_choose_spec or
+# sr_site_choose_disc (gen_solar_sites.choose_call) names it first, as MOD.
+CHOSEN = r"\bsr_site_choose_(?:spec|disc) = \{ MOD = (\w+) "
+
+
 class TableTest(unittest.TestCase):
     """The table is the script's own."""
 
@@ -72,8 +77,10 @@ class TableTest(unittest.TestCase):
                 start = events.index(f"space_race_colony_events.{site.event} = {{")
                 nxt = events.find("\nspace_race_colony_events.", start + 10)
                 body = events[start:nxt if nxt > 0 else len(events)]
-                granted = re.findall(r"sr_site_choose_(\w+) = yes", body)
+                granted = re.findall(CHOSEN, body)
                 self.assertEqual(tuple(granted), gss.spec_modifiers(site))
+                for modifier in granted:
+                    self.assertIn(gss.choose_call(modifier), body)
 
     def test_every_specialization_modifier_is_a_site_s(self):
         modifiers = _raw("common", "static_modifiers", "space_race_modifiers.txt")
@@ -101,7 +108,7 @@ class TableTest(unittest.TestCase):
                            _raw("common", "scripted_effects", "space_race_discovery_effects.txt"))
         self.assertEqual(sorted(seeded), sorted(rolls))
         self.assertEqual(len(seeded), len(set(seeded)))
-        outcomes = set(re.findall(r"sr_site_choose_(sr_discovery_\w+) = yes", _raw("events", "space_race_discovery_events.txt")))
+        outcomes = set(re.findall(CHOSEN, _raw("events", "space_race_discovery_events.txt")))
         table = {m for d in seeded for m in gss.discovery_modifiers(d)}
         self.assertEqual(table, outcomes)
 
@@ -195,15 +202,18 @@ class RecordTest(unittest.TestCase):
 
     def test_every_granted_modifier_has_a_dispatcher(self):
         events = _raw("events", "space_race_colony_events.txt") + _raw("events", "space_race_discovery_events.txt")
-        granted = set(re.findall(r"sr_site_choose_(\w+) = yes", events))
+        granted = set(re.findall(CHOSEN, events))
         self.assertEqual(len(granted), 120)
-        dispatched = set(re.findall(r"(?m)^sr_site_choose_(\w+) = \{", self.effects))
-        self.assertEqual(granted, dispatched)
+        # Two dispatchers, a specialization's and a discovery outcome's, not one per modifier.
+        self.assertEqual(re.findall(r"(?m)^(sr_site_choose_\w+) = \{", self.effects),
+                         ["sr_site_choose_spec", "sr_site_choose_disc"])
         self.assertNotIn("sr_grant_colony_modifier", events + _raw("common", "scripted_effects", "space_race_effects.txt"))
         discoveries = {m for s in gss.SITES for d in s.discoveries for m in gss.discovery_modifiers(d)}
         for modifier in granted:
-            body = _block(self.effects, f"sr_site_choose_{modifier}")
+            call = gss.choose_call(modifier)
+            body = gss.effect_body(self.effects, call)
             with self.subTest(modifier=modifier):
+                self.assertIn(call, events)
                 # The option's tooltip shows the modifier the entry then declares (a
                 # preview: has_modifier can't see a declared one, and nothing adds it);
                 # the record, the held mark and the sync are bookkeeping, hidden. A
