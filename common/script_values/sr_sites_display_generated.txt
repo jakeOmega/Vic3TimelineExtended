@@ -7858,7 +7858,7 @@ sr_disp_md_left_imbrium = {
 #   sr_disp_site_aut_drift_<key>  its drift a month, ours only (0 otherwise)
 #   sr_disp_site_aut_status_<key> 0 nothing, 1 chartered, 2 garrisoned, 3 both
 #   sr_disp_site_held_<key>       1 while ours and held at the break level by force
-#                                 (sr_site_hold_<key>): the status cell says so instead
+#                                 (sr_site_hold): the status cell says so instead
 #   sr_disp_hold_<fig>_<key>      a hold's figures, ours only: marines, need, loss
 #                                 (the world's) a month, months it holds, and 1 while
 #                                 it loses nothing (steady)

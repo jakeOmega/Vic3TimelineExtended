@@ -648,7 +648,7 @@ are the refresh's: give a new base a month before reading them.
 
 Owner, 2026-10-31: on a colony's page each module has a minus button that takes one level down over 12 months
 (`sr_mod_dismantle_months`), one level at a time a world (`sr_colony_dismantle_sgui`; the record is the holder's
-`sr_md_type_<key>` and `sr_md_left_<key>`, the work `sr_md_month_<key>` from `sr_mod_month`). It rests on nothing new
+`sr_md_type_<key>` and `sr_md_left_<key>`, the work `sr_md_month_at` from `sr_mod_month`). It rests on nothing new
 the engine has to prove (a variable counted down by the entry's pulse, the generated level write the landing already
 uses), so no self-check. Console: `event te_debug_space_race.4`, option *Finish every module level we are taking down
 now*; `TE_SR_MODULES <key>: a module level of type N dismantled` in `debug.log`.

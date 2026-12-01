@@ -1802,19 +1802,21 @@ def render_combat() -> list[str]:
             else:
                 out.append(f"\tsr_site_blockade_step = {{ KEY = {w.key} LOC = {k} }}")
         out += ["}", ""]
-    out += ["# The seizer's marines spent at the world (local_var:sr_cb_pay), from its slots",
-            "# closing in on it to seize, in slot order."]
-    for w in gss.SITES:
-        out += [f"sr_fl_spend_marines_{w.key} = {{"]
-        for n in range(1, SLOTS + 1):
-            out += ["\tif = {",
-                    f"\t\tlimit = {{ local_var:sr_cb_pay > 0 has_variable = {var(n, 'target')} var:{var(n, 'target')} = {w.index} "
-                    f"{var(n, 'posture_value')} = 3 NOT = {{ has_variable = {var(n, 'destroy')} }} {var(n, 'marines_value')} > 0 }}",
-                    f"\t\tset_local_variable = {{ name = sr_cb_take value = {{ value = {var(n, 'marines_value')} max = local_var:sr_cb_pay }} }}",
-                    f"\t\tchange_variable = {{ name = {var(n, 'marines')} subtract = local_var:sr_cb_take }}",
-                    "\t\tchange_local_variable = { name = sr_cb_pay subtract = local_var:sr_cb_take }",
-                    "\t}"]
-        out.append("}")
+    # The same at every world but for its index: one parameterized effect
+    # (gen_solar_sites, "Parameterized per-world effects"), called from
+    # sr_site_seize (sr_fleet_combat_effects.txt) with the world's INDEX.
+    out += ["# The seizer's marines spent at the world of index INDEX (local_var:sr_cb_pay), from",
+            "# its slots closing in on it to seize, in slot order.",
+            "sr_fl_spend_marines = {"]
+    for n in range(1, SLOTS + 1):
+        out += ["\tif = {",
+                f"\t\tlimit = {{ local_var:sr_cb_pay > 0 has_variable = {var(n, 'target')} var:{var(n, 'target')} = $INDEX$ "
+                f"{var(n, 'posture_value')} = 3 NOT = {{ has_variable = {var(n, 'destroy')} }} {var(n, 'marines_value')} > 0 }}",
+                f"\t\tset_local_variable = {{ name = sr_cb_take value = {{ value = {var(n, 'marines_value')} max = local_var:sr_cb_pay }} }}",
+                f"\t\tchange_variable = {{ name = {var(n, 'marines')} subtract = local_var:sr_cb_take }}",
+                "\t\tchange_local_variable = { name = sr_cb_pay subtract = local_var:sr_cb_take }",
+                "\t}"]
+    out.append("}")
     out += ["", "# The holder's marines that defended the world as it falls to an occupier",
             "# (sr_site_occupy, before the occupier is set): its own and, on the Moon and Mars,",
             "# those at the holder's other colonies there, which defend it (owner, 2026-11-24)."]

@@ -8454,7 +8454,7 @@ sr_life_has_colony = {
 # Per world, any scope: the world holds people enough for colony politics,
 # sr_free_colony_minimum, the size at which it could stand as a free colony. Below
 # it no autonomy builds (sr_site_aut_pressure_<key> is 0), and it neither demands
-# self-government nor breaks away (sr_site_aut_step_<key>; owner, 2026-11-12).
+# self-government nor breaks away (sr_site_aut_step; owner, 2026-11-12).
 sr_site_peopled_valles_marineris = { sr_site_pop_value_valles_marineris >= sr_free_colony_minimum }
 sr_site_peopled_olympus_mons = { sr_site_pop_value_olympus_mons >= sr_free_colony_minimum }
 sr_site_peopled_hellas_planitia = { sr_site_pop_value_hellas_planitia >= sr_free_colony_minimum }
@@ -8497,7 +8497,7 @@ sr_site_peopled_daedalus = { sr_site_pop_value_daedalus >= sr_free_colony_minimu
 sr_site_peopled_imbrium = { sr_site_pop_value_imbrium >= sr_free_colony_minimum }
 
 # Per world, holder scope: under Full Colonies our marines there, not occupied, may
-# hold the colony at the break level (sr_site_hold_<key>; owner, 2026-11-25). The
+# hold the colony at the break level (sr_site_hold; owner, 2026-11-25). The
 # hold's own test, marines against need, comes after the month's losses.
 sr_site_may_hold_valles_marineris = { sr_colonies_full_enabled = yes NOT = { has_global_variable = sr_site_occupier_valles_marineris } sr_site_hold_marines_valles_marineris > 0 }
 sr_site_may_hold_olympus_mons = { sr_colonies_full_enabled = yes NOT = { has_global_variable = sr_site_occupier_olympus_mons } sr_site_hold_marines_olympus_mons > 0 }
