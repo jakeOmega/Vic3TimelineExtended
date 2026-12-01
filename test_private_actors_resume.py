@@ -61,6 +61,9 @@ NOT_MOVED = {
     # a slot's work copies, loaded from the slot and dropped within one effect (te_pa_cn_load, te_pa_cn_unload)
     "te_pa_cn_w_bribe": "a work copy", "te_pa_cn_w_force": "a work copy", "te_pa_cn_w_nat": "a work copy",
     "te_pa_cn_w_pledge": "a work copy", "te_pa_cn_w_cm_x": "a work copy",
+    # the month of a state's last Invest Here pulse: written beside the count of firms leaning there and dropped with
+    # the mark, and read by nothing, so no wait hangs on it
+    "te_pa_st_ih_q": "a pulse's own date, read by nothing",
     **{name: "dropped by the teardown" for name in DROPPED_BY_TEARDOWN},
 }
 # A self-check's arming month (te_pa_sc_*): a once-a-game reading, not a wait.

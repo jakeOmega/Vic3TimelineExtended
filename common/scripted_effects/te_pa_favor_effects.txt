@@ -1945,6 +1945,9 @@ te_pa_fv_req2_teardown = {
 # Country scope (te_pa_resume, after te_pa_favor_resume: scope:te_pa_home, te_pa_off_gap): each term's end moves on by
 # the months off, and a term in force marks its state again.
 te_pa_fv_req2_resume = {
+	# The month an AI government last asked a firm for anything: its year between requests counts only months with the
+	# rule on (the resume sweep of issue #2168 found it unmoved when the two branches met, test_private_actors_resume.py).
+	te_pa_month_shift = { VAR = te_pa_ai_fv_last }
 	every_company = {
 		limit = { has_variable = te_pa_init }
 		te_pa_month_shift = { VAR = te_pa_fv_inv_until }
