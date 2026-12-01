@@ -216,6 +216,7 @@ python3 scripts/generators/gen_cred_monopoly_ladder.py  # common/scripted_*/te_c
 python3 pop_needs_curves.py                          # common/buy_packages/00_buy_packages.txt
 python3 resources.py                                 # map_data/state_regions/*.txt
 python3 scripts/generators/gen_formable_regions.py   # common/geographic_regions/te_formable_regions_generated.txt
+python3 scripts/generators/gen_fleet_entities.py     # gfx/map/fleet_entities/02_extra_fleet_entities.txt: the mod ship types' copies of vanilla's model blocks (missed at 1.15.0, so the copies lacked its signal flags and submarine torpedoes until 2026-12-01)
 python3 scripts/analysis/demographics_regions.py --check   # the demographics practices' strategic-region snapshot; --refresh when it says stale
 python3 scripts/generators/gen_region_area.py         # common/scripted_effects/te_region_area_generated.txt (bump VERSION if the map changed)
 python3 effect_trigger_validity_audit.py bootstrap   # docs/engine/effect_trigger_valid_keys.txt (frozen valid effect/trigger catalog)
