@@ -1,11 +1,14 @@
-"""Private Actors chassis S1: the actor's kind, the Funds rate by kind, and a movement actor's readings.
+"""Private Actors chassis S1 and S2: the actor's kind, the Funds rate by kind, a movement actor's readings, its walks,
+its turn and quarter, and its rows.
 
-The chassis design, docs/superpowers/specs/2026-12-01-pa-actor-chassis-design.md §§ 7.1, 7.2 and 8 (S1). What is pinned:
+The chassis design, docs/superpowers/specs/2026-12-01-pa-actor-chassis-design.md §§ 7.1 to 7.6 and 8 (S1, S2). What is
+pinned:
 
 - the kind: te_pa_is_ma is `var:te_pa_kind ?= 2` and the only reader of te_pa_kind, so a firm (the field unset) reads
   as no movement actor and no firm's record changes;
 - the dispatcher: te_pa_funds_year takes te_pa_ma_dues_year on a movement actor and te_pa_funds_year_firm otherwise,
-  and nothing else; te_pa_funds_year_old, kept for the in-game equivalence probe, is the firm's body word for word;
+  and nothing else (the in-game equivalence probe read the firm's path equal to the old text for every firm, 2026-12-01,
+  so S2 deleted the old text's copy);
 - dues: support x the country's GDP x te_pa_ma_dues_share, halved while suppressed, with no cap on the result. The
   owner's bound (2026-12-01): new money "as long is it is small relative to the pops total income". No script reads the
   pops' income, so the bound is held here against the wage bills one game's saves measured
@@ -14,7 +17,15 @@ The chassis design, docs/superpowers/specs/2026-12-01-pa-actor-chassis-design.md
 - a quarter's dues: a quarter of the year's (through the dispatcher), held to the room under the cap, never below 0;
 - the condition: 1 at a fifth's rise in support since the last turn, -1 under 3% and falling, 0 otherwise and 0 with
   no last support held; the last support read only through its guarded value;
-- the debug switch is 0 on main, and the sizes are named numbers.
+- the debug switch is 0 on main, and the sizes are named numbers;
+- S2's walks: beside each of the chassis's company walks (the turn's countdown, the quarter, the rows' rebuild, the
+  teardown) a walk over the country's political movements comes after it, and calls the movement actor's own turn and
+  quarter where the firm's calls its own;
+- the turn writes the record fields a firm's turn writes, from the movement's readings, and calls no firm's reading;
+  the quarter credits dues as income (new money, no pool), and writes Connections and Standing as te_pa_accrue does;
+- the rows: a movement actor's row sits on te_pa_ma_rows, never te_pa_rows; the sync copies a firm's figures under
+  te_pa_is_ma = no and a movement actor's in its own branch, with its dues; the sweep and the teardown take both lists;
+  the year's dues are tallied on a movement actor's record alone.
 
 Run: .venv/bin/python -m pytest test_pa_movement_actor.py -q
 """
@@ -34,6 +45,9 @@ CORE_TRIGGERS = "common/scripted_triggers/te_pa_core_triggers.txt"
 DESIGN = "docs/superpowers/specs/2026-12-01-pa-actor-chassis-design.md"
 PLAYTEST = "docs/testing/private-actors-playtest.md"
 SERIES = "scripts/analysis/econ_series_c480d386.json"
+MA_EFFECTS = "common/scripted_effects/te_pa_ma_effects.txt"
+CORE_EFFECTS = "common/scripted_effects/te_pa_core_effects.txt"
+FAVOR_EFFECTS = "common/scripted_effects/te_pa_favor_effects.txt"
 
 
 def text(rel) -> str:
@@ -50,6 +64,37 @@ def items(node):
         if isinstance(part, dict):
             for key, (op, value) in part.items():
                 yield key, op, value
+
+
+def block(rel: str, name: str) -> str:
+    """The body of the top-level `name = { ... }` block in the file `rel`, comments stripped."""
+    source = text(rel)
+    m = re.search(rf"^{re.escape(name)} = \{{", source, re.M)
+    assert m, f"no {name} in {rel}"
+    depth, i = 0, m.end() - 1
+    while True:
+        depth += {"{": 1, "}": -1}.get(source[i], 0)
+        if depth == 0:
+            return "\n".join(line.split("#", 1)[0] for line in source[m.end():i].splitlines())
+        i += 1
+
+
+def sub_block(body: str, opener: str, nth: int = 1) -> str:
+    """The inside of the nth `opener {` ... `}` in body (opener like 'every_political_movement =')."""
+    at = -1
+    for _ in range(nth):
+        at = body.index(opener, at + 1)
+    i = body.index("{", at)
+    depth, j = 0, i
+    while True:
+        depth += {"{": 1, "}": -1}.get(body[j], 0)
+        if depth == 0:
+            return body[i + 1:j]
+        j += 1
+
+
+def lines(body: str) -> list:
+    return [ln.strip() for ln in body.splitlines() if ln.strip()]
 
 
 def mask(source: str) -> str:
@@ -173,12 +218,9 @@ class DispatcherTest(unittest.TestCase):
             ("else", "=", {"value": ("=", "te_pa_funds_year_firm")}),
         ])
 
-    def test_the_probes_copy_is_the_firms_body(self):
-        self.assertEqual(self.core["te_pa_funds_year_old"], self.core["te_pa_funds_year_firm"])
-
-    def test_nothing_but_the_dispatcher_reads_the_firms_rate_or_the_copy(self):
+    def test_nothing_but_the_dispatcher_reads_the_firms_rate(self):
         """Every reader of a year's accrual reads te_pa_funds_year, so a movement actor's goes through the dispatcher;
-        the copy is read by nothing in the mod (the probe's setup is the harness's)."""
+        and the probe's copy of the old text is gone (S2, after the in-game probe read diff=0)."""
         uses = {"te_pa_funds_year_firm": [], "te_pa_funds_year_old": []}
         for folder in ("common", "events", "gui"):
             for path in sorted((ROOT / folder).rglob("*")):
@@ -190,7 +232,7 @@ class DispatcherTest(unittest.TestCase):
                         uses[name].append(path.name)
         self.assertEqual(sorted(uses["te_pa_funds_year_firm"]), ["te_pa_core_values.txt"] * 2,
                          "its definition and the dispatcher's else")
-        self.assertEqual(uses["te_pa_funds_year_old"], ["te_pa_core_values.txt"], "its definition only")
+        self.assertEqual(uses["te_pa_funds_year_old"], [], "deleted once the TE_EQ probe read diff=0 (item 432)")
 
 
 class DuesTest(unittest.TestCase):
@@ -299,10 +341,229 @@ class ConditionTest(unittest.TestCase):
         self.assertEqual(reads, ["te_pa_ma_values.txt"])
 
 
+class WalkTest(unittest.TestCase):
+    """§ 7.3: a sibling walk over the country's political movements after each of the chassis's company walks."""
+
+    def test_the_turns_countdown_walks_the_movements_after_the_firms(self):
+        monthly = block(CORE_EFFECTS, "te_pa_monthly")
+        firms = monthly.index("te_pa_turn = yes")
+        walk = sub_block(monthly, "every_political_movement =")
+        self.assertLess(firms, monthly.index("every_political_movement ="))
+        self.assertLess(monthly.index("every_political_movement ="), monthly.index("te_pa_quarter = yes"))
+        self.assertEqual(lines(walk), [
+            "limit = { has_variable = te_pa_turn_in }",
+            "change_variable = { name = te_pa_turn_in add = -1 }",
+            "if = {",
+            "limit = { var:te_pa_turn_in <= 0 }",
+            "set_variable = { name = te_pa_turn_in value = te_pa_turn_months }",
+            "te_pa_ma_turn = yes",
+            "}",
+        ])
+        self.assertEqual(monthly.count("every_political_movement ="), 1)
+
+    def test_the_quarter_walks_the_movements_after_the_firms_and_before_the_sweep(self):
+        quarter = block(CORE_EFFECTS, "te_pa_quarter")
+        at = quarter.index("every_political_movement =")
+        self.assertLess(quarter.index("te_pa_abroad_firm_quarter = yes"), at)
+        self.assertLess(at, quarter.index("te_pa_rows_sweep = yes"))
+        self.assertEqual(lines(sub_block(quarter, "every_political_movement =")),
+                         ["limit = { has_variable = te_pa_init }", "te_pa_ma_quarter_one = yes"])
+
+    def test_the_rows_are_rebuilt_swept_and_torn_down_on_both_lists(self):
+        check = block(CORE_EFFECTS, "te_pa_rows_check")
+        self.assertIn("NOT = { has_variable_list = te_pa_ma_rows }", check)
+        self.assertIn("any_political_movement = { has_variable = te_pa_init }", check)
+        self.assertIn("te_pa_row_sync = yes", sub_block(check, "every_political_movement ="))
+        sweep = block(CORE_EFFECTS, "te_pa_rows_sweep")
+        self.assertIn("variable = te_pa_ma_rows", sweep)
+        self.assertIn("remove_list_variable = { name = te_pa_ma_rows target = scope:te_pa_row_dead }", sweep)
+        teardown = block(CORE_EFFECTS, "te_pa_teardown")
+        self.assertIn("clear_variable_list = te_pa_ma_rows", teardown)
+        self.assertIn("remove_variable = te_pa_row", sub_block(teardown, "every_political_movement ="))
+        # the records stay, as the firms' do (the rule's off pauses, on resumes)
+        for kept in ("te_pa_init", "te_pa_turn_in", "te_pa_kind", "te_pa_funds"):
+            self.assertNotIn(f"remove_variable = {kept}\n", sub_block(teardown, "every_political_movement =") + "\n")
+
+
+class TurnTest(unittest.TestCase):
+    """§§ 7.2 and 7.5: the movement actor's own turn writes the fields a firm's turn writes, from its own readings."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.turn = block(MA_EFFECTS, "te_pa_ma_turn")
+
+    def test_it_writes_the_record_fields_a_firms_turn_writes(self):
+        written = set(re.findall(r"(?:set|change|clamp)_variable = \{ name = (\w+)", self.turn))
+        self.assertLessEqual({"te_pa_cond", "te_pa_ma_sup_last", "te_pa_exec", "te_pa_bold_t", "te_pa_force",
+                              "te_pa_patern", "te_pa_attach", "te_pa_ma_ig", "te_pa_ig_gov", "te_pa_ig_marginal",
+                              "te_pa_cycle", "te_pa_seat", "te_pa_seat_fallback", "te_pa_turns"}, written)
+        # no stored record field holds the movement's type (§ 7.1), and the record's kind is never rewritten
+        self.assertNotIn("te_pa_g_type", self.turn)
+        self.assertNotIn("te_pa_kind", self.turn)
+
+    def test_its_readings_are_its_own_and_none_a_firms(self):
+        for own in ("te_pa_ma_cond_value", "te_pa_ma_support_value", "te_pa_gen_ma_temper_bold",
+                    "te_pa_gen_ma_temper_force", "te_pa_gen_ma_temper_patern", "te_pa_gen_ma_temper_attach",
+                    "ordered_supporting_character", "ordered_influenced_interest_group"):
+            self.assertIn(own, self.turn)
+        for firms in ("te_pa_gen_assess", "te_pa_read_position", "te_pa_read_power", "te_pa_read_temperament",
+                      "te_pa_read_seat", "te_pa_wage_read", "te_pa_gen_law_pick", "te_pa_score_goals",
+                      "te_pa_choose_goal", "te_pa_act", "te_pa_relief_turn", "te_pa_politics_turn", "te_pa_rv_turn",
+                      "te_pa_expose_rolls", "te_pa_notices", "te_pa_debug_turn", "executive"):
+            self.assertNotRegex(self.turn, rf"\b{firms}\b")
+
+    def test_the_condition_is_read_before_the_last_support_is_written(self):
+        self.assertLess(self.turn.index("name = te_pa_cond value = te_pa_ma_cond_value"),
+                        self.turn.index("name = te_pa_ma_sup_last value = te_pa_ma_support_value"))
+        # a support of 0 removes the field rather than storing 0 (a variable set to 0 holds no value)
+        self.assertIn("te_pa_ma_support_value > 0", self.turn)
+        self.assertIn("te_pa_drop = { VAR = te_pa_ma_sup_last }", self.turn)
+
+    def test_attachment_adds_the_culture_term_as_the_firms(self):
+        firm = block(CORE_EFFECTS, "te_pa_read_temperament")
+        for line in ("limit = { scope:te_pa_exec_now = { culture ?= { is_primary_culture_of = scope:te_pa_home } } }",
+                     "change_variable = { name = te_pa_attach add = te_pa_attach_primary }",
+                     "change_variable = { name = te_pa_attach add = te_pa_attach_foreign }",
+                     "clamp_variable = { name = te_pa_attach max = 1 min = -1 }"):
+            with self.subTest(line=line):
+                self.assertIn(line, firm)
+                self.assertIn(line, self.turn)
+        self.assertLess(self.turn.index("value = te_pa_gen_ma_temper_attach"), self.turn.index("te_pa_attach_primary"))
+
+    def test_the_voice_falls_back_on_its_groups_leader(self):
+        voice = self.turn.index("ordered_supporting_character")
+        self.assertIn("order_by = te_pa_ma_voice_order", self.turn)
+        self.assertEqual(parse(MA_VALUES)["te_pa_ma_voice_order"][1], {"value": ("=", "popularity")})
+        fallback = self.turn.index("leader ?= { save_scope_as = te_pa_exec_now }")
+        self.assertLess(voice, fallback)
+        self.assertLess(self.turn.index("save_scope_as = te_pa_ma_ig_now"), fallback)
+        # each ordered pick is a top one that logs nothing on an empty list
+        self.assertEqual(self.turn.count("check_range_bounds = no"), 2)
+        self.assertEqual(lines(self.turn).count("max = 1"), 2)
+
+    def test_the_shared_steps_in_the_firms_order(self):
+        order = ["te_pa_griev_fade_year = yes", "te_pa_ai_posture = yes", "te_pa_fv_turn = yes",
+                 "te_pa_strength_rollover = yes", "change_variable = { name = te_pa_turns add = 1 }",
+                 "te_pa_tally_year = yes", "te_pa_row_sync = yes"]
+        at = [self.turn.index(step) for step in order]
+        self.assertEqual(at, sorted(at))
+        self.assertTrue(lines(self.turn)[-1] == "te_pa_row_sync = yes")
+        # the AI government's posture reads the group's fields, so they are written first
+        self.assertLess(self.turn.index("name = te_pa_ig_marginal"), self.turn.index("te_pa_ai_posture = yes"))
+
+    def test_favors_tariff_is_the_firms_alone(self):
+        fv = block(FAVOR_EFFECTS, "te_pa_fv_turn")
+        m = re.search(r"if = \{\s*limit = \{ te_pa_is_ma = no \}((?:.|\n)*?)\n\t\}", fv)
+        self.assertIsNotNone(m, "the tariff slots under te_pa_is_ma = no")
+        self.assertEqual(m.group(1).count("te_pa_fv_tariff_slot"), 3)
+        self.assertEqual(fv.count("te_pa_fv_tariff_slot"), 3)
+
+
+class QuarterTest(unittest.TestCase):
+    """§ 8, S2: dues as income, and Connections and Standing as te_pa_accrue writes them."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.quarter = block(MA_EFFECTS, "te_pa_ma_quarter_one")
+
+    def test_dues_are_the_quarters_income_from_no_pool(self):
+        self.assertIn("set_variable = { name = te_pa_ret_q value = te_pa_ma_dues_quarter }", self.quarter)
+        self.assertIn("te_pa_income = { AMOUNT = te_pa_v_ret_q SRC = dues }", self.quarter)
+        self.assertLess(self.quarter.index("te_pa_income ="), self.quarter.index("te_pa_strength_quarter_start = yes"))
+        self.assertNotIn("investment_pool", self.quarter)
+        self.assertNotIn("te_pa_retain_quarter", self.quarter)
+
+    def test_connections_are_accrued_as_the_firms(self):
+        accrue = lines(block(CORE_EFFECTS, "te_pa_accrue"))
+        start = accrue.index("set_variable = { name = te_pa_conn_new value = te_pa_conn_after_quarter }")
+        end = accrue.index("remove_variable = te_pa_conn_new")
+        conn = accrue[start:end + 1]
+        mine = lines(self.quarter)
+        at = mine.index(conn[0])
+        self.assertEqual(mine[at:at + len(conn)], conn)
+
+    def test_standing_drifts_to_its_anchor_with_no_terms_and_the_age_and_grievance_as_the_firms(self):
+        self.assertIn("set_variable = { name = te_pa_stand_anchor_now value = te_pa_stand_anchor }", self.quarter)
+        self.assertIn("set_variable = { name = te_pa_stand value = te_pa_stand_after_quarter }", self.quarter)
+        self.assertNotIn("te_pa_stand_terms_write", self.quarter)
+        self.assertNotIn("te_pa_favored_rival_quarter", self.quarter)
+        accrue = lines(block(CORE_EFFECTS, "te_pa_accrue"))
+        tail = accrue[accrue.index("change_variable = { name = te_pa_age_q add = 1 }"):]
+        mine = lines(self.quarter)
+        at = mine.index(tail[0])
+        self.assertEqual(mine[at:at + len(tail)], tail)
+
+    def test_the_strength_quarter_then_the_row(self):
+        at = [self.quarter.index(s) for s in ("te_pa_strength_quarter_start = yes", "te_pa_strength_buy_quarter = yes",
+                                             "te_pa_row_sync = yes")]
+        self.assertEqual(at, sorted(at))
+        self.assertTrue(lines(self.quarter)[-1] == "te_pa_row_sync = yes")
+
+
+class RowsTest(unittest.TestCase):
+    """§ 7.6: a movement actor's row sits on its own list, and the sync copies a firm's figures for a firm alone."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.make = block(CORE_EFFECTS, "te_pa_row_make")
+        cls.sync = block(CORE_EFFECTS, "te_pa_row_sync")
+
+    def test_the_list_is_the_kind(self):
+        m = re.search(r"if = \{\s*limit = \{ te_pa_is_ma = yes \}\s*(.*?)\n\t\t\}\s*else = \{\s*(.*?)\n\t\t\}",
+                      self.make, re.S)
+        self.assertIsNotNone(m)
+        self.assertIn("add_to_variable_list = { name = te_pa_ma_rows target = scope:te_pa_row_new }", m.group(1))
+        self.assertIn("add_to_variable_list = { name = te_pa_rows target = scope:te_pa_row_new }", m.group(2))
+        self.assertEqual(self.make.count("add_to_variable_list"), 2)
+
+    def test_a_firms_figures_are_copied_for_a_firm_alone(self):
+        firm_end = self.sync.index("else = {")
+        firm, movement = self.sync[:firm_end], self.sync[firm_end:]
+        self.assertEqual(firm.count("limit = { te_pa_is_ma = no }"), 2)
+        self.assertNotIn("te_pa_is_ma = yes", self.sync)
+        # Market Power and its parts, the secret holdings' figures, the concessions, the firm holdings' trend and the
+        # rivals' part: the firm's side only (§ 7.6)
+        for firms in ("te_pa_rv_row_prep", "TO = te_pa_r_power", "te_pa_cartel_shown", "TO = te_pa_r_cn_n",
+                      "te_pa_trend_shown", "TO = te_pa_r_rv_cartel", "te_pa_bd_write", "te_pa_watch_write",
+                      "TO = te_pa_r_goal"):
+            with self.subTest(firms=firms):
+                self.assertIn(firms, firm)
+                self.assertNotIn(firms, movement)
+        # the movement actor's row: its dues beside its other income, and its own figures
+        for mine in ("set_variable = { name = te_pa_r_firm value = scope:te_pa_sync_firm }",
+                     "FROM = te_pa_inc_dues_y TO = te_pa_r_inc_dues", "FROM = te_pa_funds TO = te_pa_r_funds",
+                     "FROM = te_pa_cond TO = te_pa_r_cond", "FROM = te_pa_exec TO = te_pa_r_exec",
+                     "FROM = te_pa_fv TO = te_pa_r_fv"):
+            with self.subTest(mine=mine):
+                self.assertIn(mine, movement)
+        # what precedes the gates is shared: the row made, the Funds bar's fill
+        shared = self.sync[:self.sync.index("limit = { te_pa_is_ma = no }")]
+        self.assertIn("te_pa_row_make = yes", shared)
+        self.assertIn("name = te_pa_funds_fill value = te_pa_funds_fill_value", shared)
+
+    def test_the_dues_tally_is_a_movement_actors_alone(self):
+        tally = block(CORE_EFFECTS, "te_pa_tally_year")
+        m = re.search(r"if = \{\s*limit = \{ te_pa_is_ma = yes \}\s*te_pa_tally_move = \{ K = inc_dues \}\s*\}", tally)
+        self.assertIsNotNone(m)
+        self.assertEqual(tally.count("inc_dues"), 1)
+
+    def test_nothing_but_the_rows_script_names_the_movement_rows_yet(self):
+        """S3 draws the movement actors' section; until then only the rows' script side names their list, so the Firms
+        roster and the overview read te_pa_rows alone."""
+        users = set()
+        for folder in ("common", "events", "gui"):
+            for path in sorted((ROOT / folder).rglob("*")):
+                if path.suffix in (".txt", ".gui") and path.is_file():
+                    if re.search(r"\bte_pa_ma_rows\b", mask(path.read_text(encoding="utf-8-sig", errors="replace"))):
+                        users.add(path.name)
+        self.assertEqual(users, {"te_pa_core_effects.txt"})
+
+
 class PlaytestTest(unittest.TestCase):
     def test_the_slices_in_game_checks_are_listed(self):
         source = text(PLAYTEST)
-        for item, words in ((432, "TE_EQ te_pa_funds_year"), (433, "pa6s1_ma"), (434, "pops total income")):
+        for item, words in ((432, "TE_EQ te_pa_funds_year"), (433, "pa6s1_ma"), (434, "pops total income"),
+                            (435, "pa6s2_read"), (436, "attach_raw"), (437, "on_firms=2"), (438, "te_pa_ma_rows")):
             with self.subTest(item=item):
                 m = re.search(rf"^{item}\. (.*?)(?=^\d+\. |^### |\Z)", source, re.M | re.S)
                 self.assertIsNotNone(m, item)

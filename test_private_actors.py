@@ -791,10 +791,17 @@ class GrievanceFadeTest(unittest.TestCase):
         for path in te_pa_files("common/scripted_effects", "events", "common/on_actions", generated=True):
             text = path.read_text(encoding="utf-8-sig")
             callers += [path.name for _ in re.finditer(r"\bte_pa_griev_fade_year = yes", text)]
-        self.assertEqual(callers, ["te_pa_core_effects.txt"], "once a year: the turn is its one caller")
-        # te_pa_turn itself has one caller, the monthly countdown that runs it every te_pa_turn_months
+        # The chassis S2: a movement actor's turn (te_pa_ma_turn, te_pa_ma_effects.txt) is its other caller, also first.
+        self.assertEqual(callers, ["te_pa_core_effects.txt", "te_pa_ma_effects.txt"],
+                         "once a year: the turns, a firm's and a movement actor's, are its callers")
+        ma_turn = block("common/scripted_effects/te_pa_ma_effects.txt", "te_pa_ma_turn")
+        ma_steps = [ln.strip() for ln in ma_turn.splitlines()[1:-1] if ln.strip() and not ln.strip().startswith("#")]
+        self.assertEqual(ma_steps[:2], ["save_scope_as = te_pa_firm", "te_pa_griev_fade_year = yes"])
+        # te_pa_turn itself has one caller, the monthly countdown that runs it every te_pa_turn_months, and so has
+        # te_pa_ma_turn, the same countdown's movement walk
         core = (ROOT / CORE).read_text(encoding="utf-8-sig")
         self.assertEqual(len(re.findall(r"\bte_pa_turn = yes", core)), 1)
+        self.assertEqual(len(re.findall(r"\bte_pa_ma_turn = yes", core)), 1)
         fade = block(CORE, "te_pa_griev_fade_year")
         self.assertIn("change_variable = { name = te_pa_griev multiply = te_pa_griev_keep }", fade)
         self.assertLess(fade.index("multiply = te_pa_griev_keep"), fade.index("te_pa_griev_tidy = yes"))
