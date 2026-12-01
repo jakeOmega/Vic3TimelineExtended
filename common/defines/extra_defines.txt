@@ -114,6 +114,17 @@ NPops = {
 	# 1, not 0: the engine rejects 0 at load ("Must be greater than 0", defines.cpp:167, 2026-11-01), and the
 	# define then doesn't take. Every state region has at least 2 arable land, so 1 lets them all in.
 	MASS_MIGRATION_TARGET_MIN_ARABLE_LAND = 1
+
+	# Colonization half again as fast as vanilla (Workshop report, 2026-12-01; the owner thinks colonization too
+	# slow, 2026-11-01): an AI-only run on main still held 87 decentralized states in 1899, falling about three a
+	# year, so the world was colonized in the 1930s to 1950s. Each of the four is vanilla's times 1.5, so a country's
+	# growth, its floor and cap and a colony's daily maximum keep vanilla's proportions. Growth = incorporated pops
+	# / 1,000 x this factor x Colonial Affairs' 0.1 a level: Britain (20M) at level 1 0.02 a day before, 0.03 now.
+	# docs/systems/mod_systems/ai.md § AI Institution Scores: Colonial Affairs has the table.
+	COLONIAL_GROWTH_BASE_FACTOR = 0.000015				# vanilla 0.00001
+	MIN_BASE_COLONIAL_GROWTH = 0.0075					# vanilla 0.005
+	MAX_BASE_COLONIAL_GROWTH = 0.15						# vanilla 0.1
+	MAX_COLONIAL_GROWTH = 0.03							# vanilla 0.02, a colony's daily maximum
 }
 
 NPowerBlocs = {

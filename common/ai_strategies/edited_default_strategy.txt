@@ -21,14 +21,28 @@
 		}
 	}
 	institution_scores = {
+		# Colonial Affairs does one thing, speed the growth of colonies in progress (vanilla's institution modifier),
+		# and two more where the mod adds them: Neocolonialism's dependence leverage and the Colonial Offices
+		# principle. So the AI funds it while a colony grows and lets it go once the world is colonized
+		# (docs/systems/mod_systems/ai.md § AI Institution Scores: Colonial Affairs; Workshop report, 2026-12-01).
+		# The political agendas add 50 to 150 on top (vanilla 03_political_strategies.txt, which the mod leaves
+		# alone: test_tax_code_ai.py). Whether this block replaces vanilla's institution_scores or adds to it is
+		# unread (test_tax_code_ai.py, spec §2.8); value = 10 restates vanilla's, and either reading moves each
+		# total below by 10 at most.
 		institution_colonial_affairs = {
+			value = 10
 			if = {
+				# A colony growing: each level speeds it. Before 2026-12-01 a colonizer scored 0 here, and AI
+				# colonizers held Colonial Affairs below its cap in 74% of yearly readings (1860-1899, AI-only run).
 				limit = {
-					NOT = {
-						any_scope_state = {
-							is_under_colonization = yes
-						}
+					any_scope_state = {
+						is_under_colonization = yes
 					}
+				}
+				add = 30
+			}
+			else_if = {
+				limit = {
 					NOT = {
 						power_bloc ?= {
 							has_principle_group = principle_group:principle_group_colonial_offices
@@ -36,7 +50,15 @@
 					}
 					NOT = { has_law = law_type:law_neocolonialism }
 				}
-				subtract = 10
+				# No colony growing: -10, as before 2026-12-01.
+				subtract = 20
+				# Late, with nothing to grow: Decolonization ends a country's claims on decentralized nations
+				# (tech_marker_grants_on_action, extra_on_actions.txt), and in the runs read the AI had colonized
+				# the world by about then. -150 in all, enough to cancel the largest agenda's 150.
+				if = {
+					limit = { has_technology_researched = decolonization }
+					subtract = 140
+				}
 			}
 		}
 		institution_social_security = {
