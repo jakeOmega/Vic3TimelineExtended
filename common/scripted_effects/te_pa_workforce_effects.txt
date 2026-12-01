@@ -19,7 +19,9 @@
 #     te_pa_case_labor (1 while its case, on Task 4b's case clock te_pa_case_end, is over the men it hired)
 #   te_pa_labor_years (turns running with Labor Peace as its goal: § 9.5's Automation Policy tie, the law table's
 #     CONDITIONS["labor_held"])
-#   te_pa_g_labor_best, te_pa_g_labor_best_law (te_pa_gen_labor_law_pick: the labor law it would petition for)
+#   te_pa_g_labor_best, te_pa_g_labor_best_law (te_pa_gen_labor_law_pick: the labor law it would petition for),
+#     te_pa_g_labor_best_score, te_pa_g_labor_best_chance (its stance times its chance to advance, and that chance:
+#     pa5, the pick weighs the chance)
 # On a state, for the state pulse: te_pa_st_town_str, _type (te_pa_g_type), _harsh (1 or 0), _mult, _q (the month a
 # firm last wrote it), te_pa_st_town_tp_on (a harsh town's modifier is on: the state_throughput_reach self-check arms
 # before the first); te_pa_st_sb_until (strikebreaking there until this month). The global list te_pa_wf_states
@@ -62,6 +64,8 @@ te_pa_workforce_turn = {
 		te_pa_drop = { VAR = te_pa_labor_years }
 		te_pa_drop = { VAR = te_pa_g_labor_best }
 		te_pa_drop = { VAR = te_pa_g_labor_best_law }
+		te_pa_drop = { VAR = te_pa_g_labor_best_score }
+		te_pa_drop = { VAR = te_pa_g_labor_best_chance }
 		te_pa_drop = { VAR = te_pa_g_labor_enacting }
 	}
 }

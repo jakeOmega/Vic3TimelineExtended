@@ -388,7 +388,8 @@ class AITest(unittest.TestCase):
 
     def test_invest_here_is_rare(self):
         n = numbers()
-        self.assertEqual((n["te_pa_fv_ai_inv_favor"], n["te_pa_fv_ai_calm_months"]), (60, 12))
+        # 45 since 2026-12-01 (60 before: no firm of the 1900 run reached it, the highest 41)
+        self.assertEqual((n["te_pa_fv_ai_inv_favor"], n["te_pa_fv_ai_calm_months"]), (45, 12))
         inv = flat(block(FX, "te_pa_fv_ai_inv"))
         self.assertTrue(inv.startswith("if = { limit = { exists = scope:te_pa_act_firm } set_variable = { name = "
                                        "te_pa_ai_fv_last"))

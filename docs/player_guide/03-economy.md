@@ -666,7 +666,7 @@ from what the firm faces:
 | Cheaper Inputs | One of its two largest inputs costing more than its base price, or a tariff on one your market imports |
 | A Protected Market | Its output selling below its base price while your market imports it, or no tariff on that import |
 | Security of Its Assets Abroad | Trouble at its concessions abroad, the most troubled one's, weighed by its strength |
-| A Friendly Law | A law in force or being enacted that hurts its sector, one being enacted that helps it, a law you could enact that would help it, or your tariffs: none on its output while your market imports it, or one on an input it buys |
+| A Friendly Law | A law in force or being enacted that hurts its sector, one being enacted that helps it, a law you could enact that would help it and that someone in your government backs, or your tariffs: none on its output while your market imports it, or one on an input it buys |
 | Dominance | Its Market Power (below: 50 reads 50, 100 the full 100); 20 more while a firm of another country contests one of its concessions; nothing under Command Economy or Cooperative Ownership |
 | Labor Peace | Turmoil and radicals in its seat, the state with most of its buildings; a labor law being enacted against it; a strike; a harsh company town of its; half under Corporatized Unions |
 | A Technical Lead | Technologies its buildings use that you haven't researched; weighed at half under No IP Protection and State Intellectual Property |
@@ -848,9 +848,10 @@ wears down 5 a year. The ceiling starts at 40, 20 higher for a Favored firm and
 A secret cartel or captured regulator shows on no row or page until it is
 exposed, and its firm pays for it in secret.
 
-Firms also press their rivals in your country: a competitor in the same sector,
-the cartel that sells them an input, or a firm on the other side of the law you
-are enacting or the petition before you. Once a year at most, a firm that isn't
+Firms also press their rivals in your country: a competitor (of two firms, one
+works a building type that the other works too or could take up under an
+industry charter), the cartel that sells them an input, or a firm on the other
+side of the law you are enacting or the petition before you. Once a year at most, a firm that isn't
 cautious or retrenching pays a year of its income (at least £1,000, keeping a
 year's upkeep in hand) to lower one rival holding's ceiling by 10, but only
 where that puts the holding above its ceiling, and only with money it has no
@@ -863,7 +864,7 @@ press would put a holding above its ceiling.
 | Move | Who makes it | What it presses |
 |---|---|---|
 | Undercut the Cartel | A firm seeking Cheaper Inputs against the cartel selling to it; one seeking Dominance or A Protected Market against a competitor's cartel | Its cartel. Against a cartel you don't know of, in secret |
-| Press War | A firm seeking A Friendly Law, or one with a strong stance on the law or petition, against the other side, both holding a press | Its press. Not while the attacker's press was discredited in the last year |
+| Press War | A firm seeking A Friendly Law, or one with a strong stance on the law or petition, against the other side; one seeking Dominance or A Protected Market, against a competitor. Both hold a press | Its press. Not while the attacker's press was discredited in the last year |
 | Hire Away Its Researchers | A firm seeking A Technical Lead with a laboratory of its own, against a competitor | Its laboratory |
 | Stir Up Its Town | A bold firm seeking Dominance or A Protected Market, against a competitor's harsh company town | Its company town, in secret. Exposed, the attacker pays what any exposure costs (15 Standing, less with a press of its own; 30 strength off that press and 20 off its foundation) and 10 Connections, and its target gains 10 Connections |
 
@@ -1032,22 +1033,22 @@ wanted, done without its asking:
 
 | What you did | Favor |
 |---|---|
-| A law it is for came into force | 5, or 10 if it is strongly for it |
+| A law it is for came into force | 15, or 30 if it is strongly for it |
 | An import tariff moved its way (up on what it sells, down on what it buys) and held to its next turn | 5 |
-| A legal basis abroad where it had a site in mind | 8 |
-| A monopoly charter granted unasked | 10 |
+| A legal basis abroad where it had a site in mind | 12 |
+| A monopoly charter granted unasked | 15 |
 | A suit against the cartel that sells it an input | 5 |
 
 A law earns once per law group in ten years, a tariff once per good and a
 charter or a suit once in ten years, so toggling a law or a tariff earns
 nothing more. Meeting a firm's own petition pays **twice** what the same thing
-earns unasked, once the pledge is kept: 10 or 20 for a law when it comes into
-force, 10 for a tariff held its five years, 30 for a rescue or a relief line
+earns unasked, once the pledge is kept: 30 or 60 for a law when it comes into
+force, 10 for a tariff held its five years, 40 for a rescue or a relief line
 that runs its course and for Back abroad kept ten years with the concession
-still its own (or acted on when it is lost), 16 for investment
-rights when the basis stands; a charter (20) and a suit (10) asked for pay at
+still its own (or acted on when it is lost), 24 for investment
+rights when the basis stands; a charter (30) and a suit (10) asked for pay at
 once. Each answer's tooltip says what is at stake. A refusal costs 10, a
-broken pledge 20 and each action against the firm (Bring Suit, Levy on Rents,
+broken pledge 30 and each action against the firm (Bring Suit, Levy on Rents,
 Close the Press, Send Troops, Break the Town) 5, never below 0. Stand aside
 changes nothing.
 
@@ -1082,7 +1083,7 @@ stand-down and speed still work. An AI government asks at most once a quarter:
 it backs a law with the largest firm against it, eases a cartel whose good sells
 a fifth over its base price, or backs its groups in a campaign, and asks for no
 secret money while its legitimacy is below 50. Rarely, a year after its last
-request, it asks the firm with the most Favor (60 or more) to invest in its
+request, it asks the firm with the most Favor (45 or more) to invest in its
 capital; and before it sends troops to a state in turmoil it asks the largest
 employer there to keep the peace.
 
@@ -1118,7 +1119,7 @@ law, or to its executive's interest group when no side does:
 | When | The money buys |
 |---|---|
 | During an election campaign | Momentum for the party whose interest groups stand best on the firm's law. You get one notification a campaign when the firms together have bought one party more than a medium election event would |
-| At other times, from a firm campaigning for a law (see [Petitions for a law or a tariff](#petitions-for-a-law-or-a-tariff)) | Support for the political movement with most support that stands for the law, or against the one that stands against it: up to 25% more or less pull on pops in every state (no firm funds an insurrectionary movement, and none funds or works against a cultural or religious movement), fading over about three years once the money stops, with money for and against a movement canceling out. It shows as Money from Firms in your country's modifiers. With no such movement, patronage |
+| At other times, from a firm campaigning for a law (see [Petitions for a law or a tariff](#petitions-for-a-law-or-a-tariff)) | Support for the political movement with most support that stands for the law, or against the one that stands against it: up to 25% more pull on pops in every state for it, or 10% less against it (no firm funds an insurrectionary movement, and none funds or works against a cultural or religious movement), fading over about three years once the money stops, with money for and against a movement canceling out. It shows as Money from Firms in your country's modifiers. With no such movement, patronage |
 | At any other time, or without elections | Patronage: political strength for the interest group that stands best on its law, up to +20%, fading over about three years once the money stops. It shows as Patronage from Firms in your country's modifiers |
 
 If the party it backed is in government after the election, or the group it
@@ -1156,12 +1157,18 @@ you for what would serve that goal:
 
 | Goal | It asks for |
 |---|---|
-| Cheaper Inputs | An import tariff one level lower on an input your market imports, or Antitrust Enforcement when a cartel your antitrust law allows sells it an input |
+| Cheaper Inputs | An import tariff one level lower on an input your market imports, or Antitrust Enforcement when a cartel your antitrust law allows sells it an input and someone in your government backs the law |
 | A Protected Market | An import tariff one level higher on its output while your market imports it, under a trade policy that collects tariffs |
-| A Friendly Law | The law you could enact that would favor it most, drawn at its turn among those that favor it as much. A trade policy counts: Free Trade for a firm whose market exports its output or imports its inputs, Protectionism for one whose output your market imports, and under Isolationism or its variants any of Free Trade, Mercantilism and Protectionism for an exporter. No firm asks for Isolationism or its variants, or for any trade policy while forced market opening holds. While a law is being enacted, a firm asks only for one it favors more |
-| Labor Peace | The labor law you could enact that would favor it most, leaving out any that a political movement with 5% support or more opposes. While a law is being enacted, a firm asks only for one it favors more |
+| A Friendly Law | The law you could enact that it favors most, weighed by its chance: how much it favors the law times the law's chance to advance if you enacted it now, ties drawn at its turn. A trade policy counts: Free Trade for a firm whose market exports its output or imports its inputs, Protectionism for one whose output your market imports, and under Isolationism or its variants any of Free Trade, Mercantilism and Protectionism for an exporter. No firm asks for Isolationism or its variants, or for any trade policy while forced market opening holds. While a law is being enacted, a firm asks only for one it favors more |
+| Labor Peace | The labor law you could enact that it favors most, weighed by its chance in the same way, leaving out any that a political movement with 5% support or more opposes. While a law is being enacted, a firm asks only for one it favors more |
 
-A firm asks for a law only once it would probably pass: an enactment begun now
+A firm never names a law whose chance to advance reads 5% or less: a law nobody
+in your government backs reads only what spare authority (at most 5%) and any
+modifier to every law's chance add. It asks instead for another law it favors
+that has backing, or for none until one does. It keeps to a law it already
+campaigns or petitions for, or that you pledged to enact, while that law has
+some backing, unless another weighs a quarter more. A firm asks for a law only
+once it would probably pass: an enactment begun now
 would have a 25% chance or more to advance at each checkpoint, at least 10
 points more than its chance to stall, and no political movement that opposes it
 has 10% support and 25% activism, or is insurrectionary, since enacting a law

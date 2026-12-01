@@ -2,9 +2,9 @@
 # Read by common/on_actions/te_mv_probe_on_actions.txt and docs/testing/movements-probe.md, which explains every
 # line. Nothing here or there changes play: the probe writes debug_log lines and invisible variables only.
 
-# The switch. 1: every hook of the probe runs. 0: none does, and nothing is written. Set it to 0 (or delete both
-# files) before a release that should not carry the probe.
-te_mv_probe_on = 1
+# The switch. 1: every hook of the probe runs. 0: none does, and nothing is written. Off since 2026-12-01: the 1900
+# run answered what it was built to find (docs/testing/movements-probe.md § Results). Set it to 1 for another run.
+te_mv_probe_on = 0
 
 # The movement type as a number, for a debug_log line (no tested accessor prints a type's name). Read in a
 # political movement's scope. 1 to 41 are vanilla 1.15.2's types in the order its files define them, 42 to 45 the

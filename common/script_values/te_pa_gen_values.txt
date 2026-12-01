@@ -29,7 +29,8 @@ te_pa_gen_relief_lift = 0.1
 te_pa_gen_concession_draw = 0.2
 te_pa_gen_post_colony_growth = 0.25
 te_pa_gen_concession_pull = 2000
-te_pa_gen_camp_mv_cap = 0.25
+te_pa_gen_camp_mv_cap_for = 0.25
+te_pa_gen_camp_mv_cap_against = 0.1
 
 
 # The lists' version (Plan.version): a stable number for the company types, goods, technologies, laws,
@@ -1108,8 +1109,82 @@ te_pa_gen_stance_in_force_worst = {
 	else_if = { limit = { owner = { has_law = law_type:law_publicly_funded_elections } } max = te_pa_gen_stance_law_publicly_funded_elections }
 }
 
+# pa5 (the owner, 2026-12-01: "the firm should aim for what is plausible"; private_actors_config.
+# LAW_PICK_BY_CHANCE, True). Scope: a company, inside te_pa_gen_law_pick_open and te_pa_gen_labor_pick_open,
+# a law that passed their tests. The chance that an enactment of the law numbered by te_pa_g_law_try, begun
+# now, would advance at a checkpoint, 0 to 1: the quoted call that stores the number, as the campaign reads
+# it (te_pa_gen_camp_chance). A law nobody in government backs, one in force or one that cannot be enacted
+# reads only the country's country_law_enactment_success_add: 0 to 0.05 from the mod's spare-authority bonus
+# (legislative_efficiency; 0.05 in 1836 Britain, read in game on 2026-11-30), more or less with another
+# source. 1 for every law with the switch off.
+te_pa_gen_try_chance = {
+	value = 0
+	if = { limit = { var:te_pa_g_law_try ?= 1 } owner = { add = "enactment_chance_for_law(law_type:law_traditionalism)" } }
+	else_if = { limit = { var:te_pa_g_law_try ?= 2 } owner = { add = "enactment_chance_for_law(law_type:law_interventionism)" } }
+	else_if = { limit = { var:te_pa_g_law_try ?= 3 } owner = { add = "enactment_chance_for_law(law_type:law_agrarianism)" } }
+	else_if = { limit = { var:te_pa_g_law_try ?= 4 } owner = { add = "enactment_chance_for_law(law_type:law_industry_banned)" } }
+	else_if = { limit = { var:te_pa_g_law_try ?= 5 } owner = { add = "enactment_chance_for_law(law_type:law_extraction_economy)" } }
+	else_if = { limit = { var:te_pa_g_law_try ?= 6 } owner = { add = "enactment_chance_for_law(law_type:law_laissez_faire)" } }
+	else_if = { limit = { var:te_pa_g_law_try ?= 7 } owner = { add = "enactment_chance_for_law(law_type:law_cooperative_ownership)" } }
+	else_if = { limit = { var:te_pa_g_law_try ?= 8 } owner = { add = "enactment_chance_for_law(law_type:law_command_economy)" } }
+	else_if = { limit = { var:te_pa_g_law_try ?= 9 } owner = { add = "enactment_chance_for_law(law_type:law_no_workers_rights)" } }
+	else_if = { limit = { var:te_pa_g_law_try ?= 10 } owner = { add = "enactment_chance_for_law(law_type:law_regulatory_bodies)" } }
+	else_if = { limit = { var:te_pa_g_law_try ?= 11 } owner = { add = "enactment_chance_for_law(law_type:law_worker_protections)" } }
+	else_if = { limit = { var:te_pa_g_law_try ?= 12 } owner = { add = "enactment_chance_for_law(law_type:law_child_labor_allowed)" } }
+	else_if = { limit = { var:te_pa_g_law_try ?= 14 } owner = { add = "enactment_chance_for_law(law_type:law_compulsory_primary_school)" } }
+	else_if = { limit = { var:te_pa_g_law_try ?= 15 } owner = { add = "enactment_chance_for_law(law_type:law_guild_system)" } }
+	else_if = { limit = { var:te_pa_g_law_try ?= 16 } owner = { add = "enactment_chance_for_law(law_type:law_combination_acts)" } }
+	else_if = { limit = { var:te_pa_g_law_try ?= 17 } owner = { add = "enactment_chance_for_law(law_type:law_anti_strike_laws)" } }
+	else_if = { limit = { var:te_pa_g_law_try ?= 18 } owner = { add = "enactment_chance_for_law(law_type:law_right_to_associate)" } }
+	else_if = { limit = { var:te_pa_g_law_try ?= 19 } owner = { add = "enactment_chance_for_law(law_type:law_corporatized_unions)" } }
+	else_if = { limit = { var:te_pa_g_law_try ?= 20 } owner = { add = "enactment_chance_for_law(law_type:law_factory_councils)" } }
+	else_if = { limit = { var:te_pa_g_law_try ?= 22 } owner = { add = "enactment_chance_for_law(law_type:law_pro_labor_ministry_of_labor)" } }
+	else_if = { limit = { var:te_pa_g_law_try ?= 23 } owner = { add = "enactment_chance_for_law(law_type:law_pro_capital_ministry_of_labor)" } }
+	else_if = { limit = { var:te_pa_g_law_try ?= 24 } owner = { add = "enactment_chance_for_law(law_type:law_guilds_chartered_monopolies)" } }
+	else_if = { limit = { var:te_pa_g_law_try ?= 25 } owner = { add = "enactment_chance_for_law(law_type:law_freedom_of_contract)" } }
+	else_if = { limit = { var:te_pa_g_law_try ?= 26 } owner = { add = "enactment_chance_for_law(law_type:law_trust_busting)" } }
+	else_if = { limit = { var:te_pa_g_law_try ?= 27 } owner = { add = "enactment_chance_for_law(law_type:law_regulated_utilities)" } }
+	else_if = { limit = { var:te_pa_g_law_try ?= 28 } owner = { add = "enactment_chance_for_law(law_type:law_dirigisme)" } }
+	else_if = { limit = { var:te_pa_g_law_try ?= 29 } owner = { add = "enactment_chance_for_law(law_type:law_command_cooperative_economy)" } }
+	else_if = { limit = { var:te_pa_g_law_try ?= 31 } owner = { add = "enactment_chance_for_law(law_type:law_fossil_expansion_moratorium)" } }
+	else_if = { limit = { var:te_pa_g_law_try ?= 32 } owner = { add = "enactment_chance_for_law(law_type:law_managed_fossil_phaseout)" } }
+	else_if = { limit = { var:te_pa_g_law_try ?= 33 } owner = { add = "enactment_chance_for_law(law_type:law_unrestricted_automation)" } }
+	else_if = { limit = { var:te_pa_g_law_try ?= 34 } owner = { add = "enactment_chance_for_law(law_type:law_robot_tax)" } }
+	else_if = { limit = { var:te_pa_g_law_try ?= 35 } owner = { add = "enactment_chance_for_law(law_type:law_human_labor_quotas)" } }
+	else_if = { limit = { var:te_pa_g_law_try ?= 36 } owner = { add = "enactment_chance_for_law(law_type:law_automation_dividend)" } }
+	else_if = { limit = { var:te_pa_g_law_try ?= 37 } owner = { add = "enactment_chance_for_law(law_type:law_no_ip_protection)" } }
+	else_if = { limit = { var:te_pa_g_law_try ?= 38 } owner = { add = "enactment_chance_for_law(law_type:law_creative_commons)" } }
+	else_if = { limit = { var:te_pa_g_law_try ?= 39 } owner = { add = "enactment_chance_for_law(law_type:law_traditional_ip_protection)" } }
+	else_if = { limit = { var:te_pa_g_law_try ?= 40 } owner = { add = "enactment_chance_for_law(law_type:law_strict_ip_protection)" } }
+	else_if = { limit = { var:te_pa_g_law_try ?= 41 } owner = { add = "enactment_chance_for_law(law_type:law_open_source_innovation)" } }
+	else_if = { limit = { var:te_pa_g_law_try ?= 42 } owner = { add = "enactment_chance_for_law(law_type:law_state_intellectual_property)" } }
+	else_if = { limit = { var:te_pa_g_law_try ?= 43 } owner = { add = "enactment_chance_for_law(law_type:law_unregulated_banking)" } }
+	else_if = { limit = { var:te_pa_g_law_try ?= 44 } owner = { add = "enactment_chance_for_law(law_type:law_free_mutual_banking)" } }
+	else_if = { limit = { var:te_pa_g_law_try ?= 45 } owner = { add = "enactment_chance_for_law(law_type:law_universal_banking_light_prudence)" } }
+	else_if = { limit = { var:te_pa_g_law_try ?= 46 } owner = { add = "enactment_chance_for_law(law_type:law_prudential_narrow_banking)" } }
+	else_if = { limit = { var:te_pa_g_law_try ?= 47 } owner = { add = "enactment_chance_for_law(law_type:law_directed_credit_development_banks)" } }
+	else_if = { limit = { var:te_pa_g_law_try ?= 48 } owner = { add = "enactment_chance_for_law(law_type:law_state_owned_banking)" } }
+	else_if = { limit = { var:te_pa_g_law_try ?= 51 } owner = { add = "enactment_chance_for_law(law_type:law_unregulated_donations)" } }
+	else_if = { limit = { var:te_pa_g_law_try ?= 52 } owner = { add = "enactment_chance_for_law(law_type:law_donation_limits)" } }
+	else_if = { limit = { var:te_pa_g_law_try ?= 53 } owner = { add = "enactment_chance_for_law(law_type:law_publicly_funded_elections)" } }
+	else_if = { limit = { var:te_pa_g_law_try ?= 54 } owner = { add = "enactment_chance_for_law(law_type:law_free_trade)" } }
+	else_if = { limit = { var:te_pa_g_law_try ?= 55 } owner = { add = "enactment_chance_for_law(law_type:law_protectionism)" } }
+	else_if = { limit = { var:te_pa_g_law_try ?= 56 } owner = { add = "enactment_chance_for_law(law_type:law_mercantilism)" } }
+}
+
+# Scope: a country. Ask 4's law, Antitrust Enforcement (te_pa_pt_ask_antitrust): its chance to advance if
+# enacted now, read as te_pa_gen_try_chance reads a law's. 1 with the switch off.
+te_pa_gen_antitrust_chance = {
+	value = 0
+	add = "enactment_chance_for_law(law_type:law_trust_busting)"
+}
+
+# Any scope. 1 while the law asks weigh the chance (LAW_PICK_BY_CHANCE), 0 with the switch off: the
+# law_pick_chance self-check stays unarmed then.
+te_pa_gen_law_pick_by_chance = 1
+
 # Scope: a company, inside te_pa_gen_law_pick. The chance, in percent, that the law just found tied at the best
-# stance takes the best's place: one in the count of tied laws found so far (te_pa_g_law_best_ties, this one
+# score takes the best's place: one in the count of tied laws found so far (te_pa_g_law_best_ties, this one
 # counted), so the n-th replaces the pick 1 time in n and every tied law ends up named as often (a reservoir
 # draw). A named script value is the proven form for random's chance (covert_op_roll_chance).
 te_pa_gen_law_tie_chance = {
@@ -1121,7 +1196,7 @@ te_pa_gen_law_tie_chance = {
 }
 
 # Scope: a company, inside te_pa_gen_labor_law_pick: the same draw among the labor laws tied at Labor Peace's
-# best stance (te_pa_g_labor_best_ties; issue #2169).
+# best score (te_pa_g_labor_best_ties; issue #2169).
 te_pa_gen_labor_tie_chance = {
 	value = 100
 	if = {
@@ -23272,7 +23347,9 @@ te_pa_gen_fv_law_group = {
 # 2026-11-30, 1836 Britain: Free Trade 0.246 and 0.356, Census Voting 0.305 and 0.098; vanilla's own estimate of a
 # law's chance, law_estimated_pass_chance in negotiation_values.txt, is the first less the second). The block form
 # takes target = law_type:<law>; any other key is accepted silently and reads 0, so test_private_actors_campaign.py
-# holds every read here to these two forms. A law in force or one that cannot be enacted reads 0.05 to advance.
+# holds every read here to these two forms. A law in force or one that cannot be enacted read 0.05 to advance there:
+# not an engine floor but the mod's spare-authority bonus (legislative_efficiency, country_law_enactment_success_add
+# 0.05 in full at production twice usage), so such a law reads 0 to 0.05 by the country's spare authority.
 # The movements (te_pa_gen_<want|pt>_against = { TEST }, te_pa_gen_<want|pt>_mv_<for|against> = { TEST SAVE }): a
 # political movement of the country whose stance on the law, against the law in force in its group
 # (law_enactment_stance), is below neutral (against) or above it (for), and which passes the movement trigger TEST.

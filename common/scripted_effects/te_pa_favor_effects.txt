@@ -204,7 +204,7 @@ te_pa_fv_sides_open = {
 }
 
 # Country scope, the sides settled (te_pa_sides_settle, scope:te_pa_side_home; te_pa_side_passed and te_pa_side_done
-# set, te_pa_side_law gone). The law passed: every firm of the country that stood for it (its stamp above 0) earns 5 a
+# set, te_pa_side_law gone). The law passed: every firm of the country that stood for it (its stamp above 0) earns 15 a
 # point of stance, once per law group in ten years (a toggle earns once), but a firm whose pledge names the law: its
 # pledge pays it twice that when kept (te_pa_fv_pledge_kept). One line, from the largest earner, the count its size.
 # The stamps and the requests' marks on the enactment go either way.
@@ -339,7 +339,7 @@ te_pa_fv_pledge_kept = {
 	te_pa_drop = { VAR = te_pa_fv_pl_pts }
 }
 
-# Company scope (scope:te_pa_home). A pledge broken (te_pa_pledge_break, te_pa_rights_break): Favor -20, in the walk
+# Company scope (scope:te_pa_home). A pledge broken (te_pa_pledge_break, te_pa_rights_break): Favor -30, in the walk
 # of a click as a line.
 te_pa_fv_pledge_broken = {
 	custom_tooltip = {
@@ -535,7 +535,7 @@ te_pa_fv_rescue_tt = {
 }
 
 # Company scope, Back (te_pa_answer_protection_grant): twice the base when the pledge is kept, its ten years out with
-# the concession still its own, or the state acting over it when lost meanwhile (te_pa_rd_kept); broken, -20
+# the concession still its own, or the state acting over it when lost meanwhile (te_pa_rd_kept); broken, -30
 # (te_pa_rd_break). The hover only: the record is written after the Back itself (te_pa_fv_back_record), which may
 # attach no pledge.
 te_pa_fv_back_pledge = {
@@ -590,7 +590,7 @@ te_pa_fv_back_drop = {
 }
 # Country scope, the home's redress (scope:te_pa_rd_firm_now its first loss's firm). A redress answers every loss
 # that joined it (te_pa_rd_count), so each firm whose pledge waits on it (te_pa_fv_bk_lost) is settled: kept, its
-# double; broken, -20 (the first loss's firm too, record or none). Nothing else pays a lost pledge.
+# double; broken, -30 (the first loss's firm too, record or none). Nothing else pays a lost pledge.
 te_pa_fv_rd_kept = {
 	save_scope_as = te_pa_home
 	every_company = {
@@ -620,7 +620,7 @@ te_pa_fv_rights_stands_tt = {
 	custom_tooltip = te_pa_fv_rights_stands_tt
 }
 # Kept (te_pa_rights_keep, scope:te_pa_rp_host_now the host): twice the base, and the host paid once. A host whose
-# basis had paid the unasked 8 already (a basis since lapsed and now won back on petition) pays the rest of the 16.
+# basis had paid the unasked 12 already (a basis since lapsed and now won back on petition) pays the rest of the 24.
 te_pa_fv_rights_kept = {
 	te_pa_fv_petition_paid = { PTS = te_pa_fv_pts_basis_due }
 	if = {
@@ -706,9 +706,9 @@ te_pa_fv_tariff_stamp_pledged = {
 
 # Company scope, the quarter (scope:te_pa_home). Its ask abroad (te_pa_cn_ask, its host te_pa_cn_ask_host: the site its
 # search or its quarter kept, the Concessions track's C2) now stands on a legal basis, its host still the owner, and no
-# pledge of rights was given for it (that pays twice, te_pa_fv_rights_kept): 8, once a host. Nor while its own petition
-# for investment rights is before the government (the home's move, kind 6): a Grant whose basis already stands keeps
-# at once and pays the double, so one basis pays 16, never 8 and then 16 (review, finding 2).
+# pledge of rights was given for it (that pays twice, te_pa_fv_rights_kept): 12, once a host. Nor while its own
+# petition for investment rights is before the government (the home's move, kind 6): a Grant whose basis already stands
+# keeps at once and pays the double, so one basis pays 24, never 12 and then 24 (review, finding 2).
 te_pa_fv_basis_check = {
 	if = {
 		limit = {

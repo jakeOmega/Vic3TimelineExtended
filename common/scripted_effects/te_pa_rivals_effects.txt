@@ -160,7 +160,9 @@ te_pa_do_undercut = {
 	te_pa_rv_pick_done = yes
 }
 
-# Press War: the strongest press on the other side of the law being enacted (3), or of the petition (4).
+# Press War: the strongest press on the other side of the law being enacted (3), or of the petition (4), for a firm
+# willing for either; or (pa5) of a competitor (1), for one seeking A Protected Market or Dominance. A target that is
+# both is named by the law or the petition where the attacker is willing for it.
 te_pa_do_press_war = {
 	te_pa_rv_pick_clear = yes
 	owner = {
@@ -174,10 +176,20 @@ te_pa_do_press_war = {
 	}
 	if = {
 		limit = { exists = scope:te_pa_rv_target }
-		set_variable = { name = te_pa_rv_kind value = 4 }
+		set_variable = { name = te_pa_rv_kind value = 1 }
 		if = {
-			limit = { scope:te_pa_rv_target = { te_pa_rv_other_side_law = yes } }
+			limit = {
+				te_pa_rv_war_willing = yes
+				scope:te_pa_rv_target = { te_pa_rv_other_side_law = yes }
+			}
 			set_variable = { name = te_pa_rv_kind value = 3 }
+		}
+		else_if = {
+			limit = {
+				te_pa_rv_war_willing = yes
+				scope:te_pa_rv_target = { te_pa_rv_other_side_petition = yes }
+			}
+			set_variable = { name = te_pa_rv_kind value = 4 }
 		}
 		te_pa_rv_attack = { H = press VERB = 232 KNOWN = 1 SECRET = no NAMED = yes }
 	}

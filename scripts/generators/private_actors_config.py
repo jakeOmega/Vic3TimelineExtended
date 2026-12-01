@@ -126,10 +126,16 @@ NUMBERS = {
     "concession_pull": 2000,
     # The campaign for a law (the third pass's laws track, docs/superpowers/specs/2026-11-30-pa-third-pass-laws-design.md
     # L1): the firms' money behind a political movement, or against it, moves its pull on pops in every state of the
-    # country by this much at its full total (te_pa_camp_mv_full_units; the generated te_pa_mvmoney_<movement>, one
-    # signed modifier a movement type, applied with the signed total over its full figure, -1 to 1). The design's
-    # first guess: a quarter, as a law of the Labour Associations group moves the labor movement by 5 to 10.
-    "camp_mv_cap": 0.25,
+    # country by at most these at its full total (te_pa_camp_mv_full_units): for it, at most +camp_mv_cap_for; against
+    # it, at most -camp_mv_cap_against. One signed modifier a movement type (the generated te_pa_mvmoney_<movement>,
+    # its value camp_mv_cap_for), applied with the signed total over its full figure: up to 1 for, and a total against
+    # scaled by against / for, so down to -0.4 at these sizes (te_pa_mvm_quarter_one, te_pa_camp_mv_against_scale).
+    # The owner, 2026-12-01: "I think the against direction should be fairly weak. The for direction can be
+    # stronger.", and then "maybe we resize to +25%/-10% (i.e. just scale down the against, and less than now)?" So
+    # the size for stays at the 0.25 both had until then (camp_mv_cap), and the size against is 0.10. Vanilla's own
+    # pop-support modifiers run mostly +0.10 to +0.25 and -0.05 to -0.15.
+    "camp_mv_cap_for": 0.25,
+    "camp_mv_cap_against": 0.10,
 }
 
 # The campaign for a law (the third pass's laws track, L1): the movement types whose movement money is left out, for
@@ -1159,6 +1165,15 @@ NAME_LOCS = (
 # largest for the law being enacted. A literal in the generated ordered_company's max (GW's emitter list is the
 # mod's precedent for max in a tooltip walk).
 LAW_TIP_NAMED = 3
+
+# pa5 (the owner, 2026-12-01, on firms campaigning for Combination Acts where no group in government backed it: "I
+# think so - ideally, the firm should aim for what is plausible. I'd expect they would typically aim for the closest
+# law in the direction they want"): the law picks weigh each law a firm favors by its chance to advance if enacted now
+# (te_pa_gen_try_chance, the quoted enactment_chance_for_law), skip one at or below te_pa_law_pick_floor, and ask 4
+# reads the same floor (te_pa_gen_antitrust_chance). False is the law_pick_chance self-check's fallback: every chance
+# reads 1, so every law weighs the same and none is at the floor (the pick by side alone, as before pa5); rerun the
+# generator.
+LAW_PICK_BY_CHANCE = True
 
 # Favor's Invest Here (docs/superpowers/specs/2026-11-30-pa-favor-requests-design.md § 1; te_pa_gen_fv_inv_holds): the
 # building groups whose buildings stand on a resource of the state, so that "the state has its building types'

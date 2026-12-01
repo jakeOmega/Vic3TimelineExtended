@@ -452,10 +452,11 @@ te_pa_pt_ask_output_tariff = {
 	te_pa_v_out_tariff_level < te_pa_tariff_top
 }
 
-# A law it could move to that favors it (te_pa_gen_law_pick's best), not the one being enacted (that one it speeds
+# A law it could move to that favors it (te_pa_gen_law_pick's best: since pa5 the one whose side times its chance to
+# advance scores most, none with no backing), not the one being enacted (that one it speeds
 # and backs its side on, § 8.2), and while a law is being enacted, one it favors more than that one: with ties drawn,
 # its best may be another law of the same stance, and a pledge for it would compete with the enactment the firm itself
-# backs (a reviewer's finding, 2026-11-29). Both are the same pick's sides (te_pa_g_law_best,
+# backs (a reviewer's finding, 2026-11-29). Both are the same pick's sides (te_pa_g_law_best, the named law's side,
 # te_pa_g_law_side_enacting: 0 for a law the table doesn't sign; a law that would outlaw its cartel at most -2, issue
 # #2188); with nothing being enacted the test is not read.
 te_pa_pt_ask_law = {
@@ -476,7 +477,10 @@ te_pa_pt_ask_law = {
 
 # The buyers' other petition (§ 6.3): a cartel the state knows of, lawful under the antitrust law in force and
 # holding no charter, makes one of its inputs, so it can't be sued; the country could move to Antitrust Enforcement,
-# under which it would not be lawful, and is not enacting it already. scope:te_pa_firm is the buyer.
+# under which it would not be lawful, and is not enacting it already. scope:te_pa_firm is the buyer. pa5: and the law
+# has some backing, its chance to advance if enacted now above te_pa_law_pick_floor (te_pa_gen_antitrust_chance, read
+# last, once the cheap tests have passed), so a buyer neither campaigns nor petitions for it where nobody in government
+# backs it; it is the ask's one law, so there is no score to weigh.
 te_pa_pt_ask_antitrust = {
 	owner = {
 		te_pa_gen_law_open_law_trust_busting = yes
@@ -489,6 +493,7 @@ te_pa_pt_ask_antitrust = {
 			te_pa_cartel_lawful = yes
 			NOT = { has_variable = te_pa_charter }
 		}
+		te_pa_gen_antitrust_chance > te_pa_law_pick_floor
 	}
 }
 
