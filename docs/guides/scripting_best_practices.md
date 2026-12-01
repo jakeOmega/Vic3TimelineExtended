@@ -6494,6 +6494,12 @@ self-check on the readings. Political movements' `political_movement_support` an
 fractions 0 to 1 too, and a movement's side on a law is `law_enactment_stance = { law = law_type:<law> value < neutral }`
 (or `> neutral`) in movement scope.
 
+**0.05 or less means no chance, and a law can read below it.** In a 64-year AI run (save read on 2026-12-01), 8 of the
+16 campaigns' laws read 0.05 or below to advance (two 0.05, one 0.012, five 0, three of those 0 to stall too), the rest
+0.07 to 0.50. A rule that weighs laws by this chance should treat a reading at or below 0.05 as no chance rather than a
+small one: a campaign for such a law never ripens. Private Actors' law picks skip it (`te_pa_law_pick_floor`) and score
+the rest by side times chance (`te_pa_gen_try_chance`).
+
 ## The Game Hangs on Load Once Vanilla and Its Mods Define About 8,190 Scripted Effects
 
 Every top-level definition under `common/scripted_effects/` is drawn from one fixed budget, shared by vanilla and every

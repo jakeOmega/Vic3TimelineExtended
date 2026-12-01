@@ -1160,6 +1160,15 @@ NAME_LOCS = (
 # mod's precedent for max in a tooltip walk).
 LAW_TIP_NAMED = 3
 
+# pa5 (the owner, 2026-12-01, on firms campaigning for Combination Acts where no group in government backed it: "I
+# think so - ideally, the firm should aim for what is plausible. I'd expect they would typically aim for the closest
+# law in the direction they want"): the law picks weigh each law a firm favors by its chance to advance if enacted now
+# (te_pa_gen_try_chance, the quoted enactment_chance_for_law), skip one at or below te_pa_law_pick_floor, and ask 4
+# reads the same floor (te_pa_gen_antitrust_chance). False is the law_pick_chance self-check's fallback: every chance
+# reads 1, so every law weighs the same and none is at the floor (the pick by side alone, as before pa5); rerun the
+# generator.
+LAW_PICK_BY_CHANCE = True
+
 # Favor's Invest Here (docs/superpowers/specs/2026-11-30-pa-favor-requests-design.md § 1; te_pa_gen_fv_inv_holds): the
 # building groups whose buildings stand on a resource of the state, so that "the state has its building types'
 # resources" reads the resource there (has_potential_resource) for a building type under one of these, and its

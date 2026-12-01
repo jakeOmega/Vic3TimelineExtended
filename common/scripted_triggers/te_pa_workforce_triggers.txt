@@ -135,7 +135,8 @@ te_pa_labor_troubled = {
 # The petition (§ 8.4: "Labor peace for a labor law"; ask 5, te_pa_pt_can_ask): a labor law it could move to favors it
 # (te_pa_gen_labor_law_pick's best, the Labour Associations group and the other labor groups,
 # private_actors_config.LABOR_LAW_GROUPS, leaving out a law a movement of 5% support stands against: the third pass's
-# L3), not the one being enacted (that one it speeds and backs, § 8.2), and while a law is being enacted, one it favors
+# L3; since pa5 the one whose stance times its chance to advance scores most, none with no backing), not the one being
+# enacted (that one it speeds and backs, § 8.2), and while a law is being enacted, one it favors
 # strictly more than that one (issue #2169, as te_pa_pt_ask_law: a pledge for a law it likes no more would compete
 # with the enactment it backs). Both stances are the labor pick's (te_pa_g_labor_best, te_pa_g_labor_enacting).
 te_pa_pt_ask_labor = {

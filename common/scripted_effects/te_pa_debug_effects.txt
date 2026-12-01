@@ -56,7 +56,12 @@
 #                    for the firm's type rises by the share the cartel held: an add_modifier at multiplier 0 cuts nothing
 #   law_camp_chance  (the third pass's laws track: te_pa_camp_read, the first reading of each of the first ten campaigns)
 #                    the quoted enactment_chance_for_law and stall_chance_for_law store numbers: some advance reading
-#                    above 0.05 and none above 1, every stall reading 0 to 1, not all equal
+#                    above 0.05 and none above 1, every stall reading 0 to 1, not all equal; ten readings all at the
+#                    floor are a degenerate input with the pick's floor off (no line, armed again), and with it on the
+#                    campaign's reader disagreeing with the pick's (pa5)
+#   law_pick_chance  (pa5: te_pa_debug_turn, inline, the first 20 firms whose law pick weighed a law past its tests)
+#                    the pick reads its laws' chances: some firm names a law above the floor, none above 1, not all
+#                    one value
 #   law_camp_chance_enacting (the same, the first five readings taken while the country enacts another law) an
 #                    enactment under way does not hide another law's chance: some reading above 0.05
 #   law_camp_mv_modifier (the third pass's laws track: armed in te_pa_gen_mvm_quarter at a movement money modifier's
@@ -64,10 +69,93 @@
 #                    state_pop_support_<type>_mult reaches its capital's state by the modifier's value
 
 # Company scope, inside the turn (scope:te_pa_exec_now its executive, when it has one).
+#
+# law_pick_chance (pa5), written inline here rather than as an effect of its own (the scripted-effect ceiling). Since
+# pa5 both law picks weigh each law a firm favors by its chance to advance if enacted now (te_pa_gen_try_chance, the
+# quoted "enactment_chance_for_law(law_type:<law>)" through the firm's owner) and leave out a law read at or below
+# te_pa_law_pick_floor, so a wrong reading (0 for every law, a form the engine does not read) would leave every firm
+# naming no law, campaigning for none and petitioning for none, with nothing in the log. Its sample: the first
+# te_pa_sc_sample firms whose general pick this turn weighed at least one law past the tests before the chance (its
+# side above 0, open, allowed: te_pa_g_law_cands), so a firm with no law it could ask for is left out as degenerate.
+# OK: some firm named a law (a reading above the floor), no named law's chance is above 1, and the named chances are not
+# all one value. BROKEN: no firm named one (every law twenty firms favor read at the floor, which a working reading
+# gives only where nobody in government backs any of them), a chance above 1 (not a chance of 0 to 1, so the floor
+# means nothing), or every named chance one value (a constant). Fallback: private_actors_config.LAW_PICK_BY_CHANCE =
+# False and a rerun of the generator, every law weighing 1 and none at the floor (the pick by side alone). It stays
+# unarmed while the switch is off (te_pa_gen_law_pick_by_chance 0).
 te_pa_debug_turn = {
 	te_pa_debug_share = yes
 	te_pa_debug_executive = yes
 	te_pa_debug_price = yes
+	if = {
+		limit = {
+			NOT = { has_global_variable = te_pa_sc_lpc_done }
+			te_pa_gen_law_pick_by_chance > 0
+			has_variable = te_pa_g_law_cands
+			var:te_pa_g_law_cands >= 1
+		}
+		if = {
+			limit = { NOT = { has_global_variable = te_pa_sc_lpc_n } }
+			set_global_variable = { name = te_pa_sc_lpc_n value = 0 }
+			set_global_variable = { name = te_pa_sc_lpc_named value = 0 }
+			set_global_variable = { name = te_pa_sc_lpc_laws value = 0 }
+			set_global_variable = { name = te_pa_sc_lpc_floor value = 0 }
+			set_global_variable = { name = te_pa_sc_lpc_wild value = 0 }
+			set_global_variable = { name = te_pa_sc_lpc_min value = 2 }
+			set_global_variable = { name = te_pa_sc_lpc_max value = -1 }
+		}
+		change_global_variable = { name = te_pa_sc_lpc_n add = 1 }
+		change_global_variable = { name = te_pa_sc_lpc_laws add = var:te_pa_g_law_cands }
+		if = {
+			limit = { has_variable = te_pa_g_law_floor_n }
+			change_global_variable = { name = te_pa_sc_lpc_floor add = var:te_pa_g_law_floor_n }
+		}
+		if = {
+			limit = {
+				has_variable = te_pa_g_law_best_score
+				var:te_pa_g_law_best_score > 0
+				has_variable = te_pa_g_law_best_chance
+			}
+			change_global_variable = { name = te_pa_sc_lpc_named add = 1 }
+			if = {
+				limit = { var:te_pa_g_law_best_chance > 1 }
+				change_global_variable = { name = te_pa_sc_lpc_wild add = 1 }
+			}
+			if = {
+				limit = { var:te_pa_g_law_best_chance < global_var:te_pa_sc_lpc_min }
+				set_global_variable = { name = te_pa_sc_lpc_min value = var:te_pa_g_law_best_chance }
+			}
+			if = {
+				limit = { var:te_pa_g_law_best_chance > global_var:te_pa_sc_lpc_max }
+				set_global_variable = { name = te_pa_sc_lpc_max value = var:te_pa_g_law_best_chance }
+			}
+		}
+		if = {
+			limit = { global_var:te_pa_sc_lpc_n >= te_pa_sc_sample }
+			set_global_variable = { name = te_pa_sc_lpc_done value = 1 }
+			if = {
+				limit = {
+					global_var:te_pa_sc_lpc_named >= 1
+					global_var:te_pa_sc_lpc_wild < 1
+					OR = {
+						global_var:te_pa_sc_lpc_named < 2
+						global_var:te_pa_sc_lpc_max > global_var:te_pa_sc_lpc_min
+					}
+				}
+				debug_log = "TE_SELF_CHECK OK law_pick_chance firms=[GetGlobalVariable('te_pa_sc_lpc_n').GetValue|0] named=[GetGlobalVariable('te_pa_sc_lpc_named').GetValue|0] laws=[GetGlobalVariable('te_pa_sc_lpc_laws').GetValue|0] at_floor=[GetGlobalVariable('te_pa_sc_lpc_floor').GetValue|0] outside=[GetGlobalVariable('te_pa_sc_lpc_wild').GetValue|0] named_chance=[GetGlobalVariable('te_pa_sc_lpc_min').GetValue|3]-[GetGlobalVariable('te_pa_sc_lpc_max').GetValue|3] (the law pick reads its laws' chances and names a law with backing) date=[TimeKeeper.GetCurrentDate.GetString]"
+			}
+			else = {
+				debug_log = "TE_SELF_CHECK BROKEN law_pick_chance firms=[GetGlobalVariable('te_pa_sc_lpc_n').GetValue|0] named=[GetGlobalVariable('te_pa_sc_lpc_named').GetValue|0] laws=[GetGlobalVariable('te_pa_sc_lpc_laws').GetValue|0] at_floor=[GetGlobalVariable('te_pa_sc_lpc_floor').GetValue|0] outside=[GetGlobalVariable('te_pa_sc_lpc_wild').GetValue|0] named_chance=[GetGlobalVariable('te_pa_sc_lpc_min').GetValue|3]-[GetGlobalVariable('te_pa_sc_lpc_max').GetValue|3] (named=0: every law these firms favor read at the floor; outside above 0: not a chance of 0 to 1; or every named chance one value: the pick does not read the chance; fallback, LAW_PICK_BY_CHANCE = False, the pick by side alone) date=[TimeKeeper.GetCurrentDate.GetString]"
+			}
+			remove_global_variable = te_pa_sc_lpc_n
+			remove_global_variable = te_pa_sc_lpc_named
+			remove_global_variable = te_pa_sc_lpc_laws
+			remove_global_variable = te_pa_sc_lpc_floor
+			remove_global_variable = te_pa_sc_lpc_wild
+			remove_global_variable = te_pa_sc_lpc_min
+			remove_global_variable = te_pa_sc_lpc_max
+		}
+	}
 }
 
 # firm_share: among firms whose type is known and whose sector has two levels or more at home (so a share between
@@ -1671,6 +1759,15 @@ te_pa_debug_retain_read = {
 # engine does not read gives 0, so ten equal readings or none above 0.05 say it is not read; a campaign's law is one
 # that does not pass yet, so many readings are low). BROKEN: fallback, the ladder of block-form comparisons
 # (enactment_chance_for_law = { target = law_type:<law> value > N }, steps of 0.05) the laws track first built.
+# pa5: the 64-year AI run read on 2026-12-01 logged BROKEN with every one of its ten first readings at 0.05 or less to
+# advance and its stall readings spread from 0 to 0.34, so the numbers were read: its firms campaigned for laws nobody in
+# government backed (Combination Acts most of all), a degenerate input. Since pa5 a firm names no law at or below
+# te_pa_law_pick_floor, so a campaign begins only for a law its pick read above the floor that same turn
+# (te_pa_gen_try_chance, the same quoted call as te_pa_gen_camp_chance's). Ten readings with none above 0.05 and none
+# outside 0 to 1 are therefore read two ways: with the floor off (LAW_PICK_BY_CHANCE False, or te_pa_law_pick_floor
+# below 0.05) a degenerate input, which logs nothing, and the tallies go so the check samples the next ten campaigns;
+# with it on, the campaign's reader disagreeing with the pick's, which is BROKEN. What else it catches: a reading
+# outside 0 to 1, and readings that are all one value.
 # The second arm, law_camp_chance_enacting: the first five readings at any turn of a campaign while its country enacts
 # another law (read in game on 2026-11-30: an enactment under way left Free Trade's and Right to Associate's readings
 # as they were). OK: some reading above 0.05. BROKEN: during an enactment every reading is the floor, so no law is
@@ -1729,21 +1826,42 @@ te_pa_debug_camp_chance = {
 			}
 			if = {
 				limit = { global_var:te_pa_sc_cc_n >= 10 }
-				set_global_variable = { name = te_pa_sc_cc_done value = 1 }
 				set_global_variable = { name = te_pa_sc_cc_law value = var:te_pa_camp_law }
+				# pa5: ten readings with none above 0.05 and none outside 0 to 1, with the pick's floor off, are a degenerate
+				# input: no line, and the tallies go so the check samples the next ten campaigns
 				if = {
 					limit = {
-						global_var:te_pa_sc_cc_above >= 1
-						global_var:te_pa_sc_cc_wild < 1
 						OR = {
-							global_var:te_pa_sc_cc_max > global_var:te_pa_sc_cc_min
-							global_var:te_pa_sc_cc_smax > global_var:te_pa_sc_cc_smin
+							global_var:te_pa_sc_cc_above >= 1
+							global_var:te_pa_sc_cc_wild >= 1
+							AND = {
+								te_pa_gen_law_pick_by_chance >= 1
+								te_pa_law_pick_floor >= 0.05
+							}
 						}
 					}
-					debug_log = "TE_SELF_CHECK OK law_camp_chance campaigns=[GetGlobalVariable('te_pa_sc_cc_n').GetValue|0] above=[GetGlobalVariable('te_pa_sc_cc_above').GetValue|0] outside=[GetGlobalVariable('te_pa_sc_cc_wild').GetValue|0] advance=[GetGlobalVariable('te_pa_sc_cc_min').GetValue|3]-[GetGlobalVariable('te_pa_sc_cc_max').GetValue|3] stall=[GetGlobalVariable('te_pa_sc_cc_smin').GetValue|3]-[GetGlobalVariable('te_pa_sc_cc_smax').GetValue|3] last_law=[GetGlobalVariable('te_pa_sc_cc_law').GetValue|0] (the quoted chance calls store numbers) date=[TimeKeeper.GetCurrentDate.GetString]"
-				}
-				else = {
-					debug_log = "TE_SELF_CHECK BROKEN law_camp_chance campaigns=[GetGlobalVariable('te_pa_sc_cc_n').GetValue|0] above=[GetGlobalVariable('te_pa_sc_cc_above').GetValue|0] outside=[GetGlobalVariable('te_pa_sc_cc_wild').GetValue|0] advance=[GetGlobalVariable('te_pa_sc_cc_min').GetValue|3]-[GetGlobalVariable('te_pa_sc_cc_max').GetValue|3] stall=[GetGlobalVariable('te_pa_sc_cc_smin').GetValue|3]-[GetGlobalVariable('te_pa_sc_cc_smax').GetValue|3] last_law=[GetGlobalVariable('te_pa_sc_cc_law').GetValue|0] (above=0, outside above 0, or every reading equal: the chances are not read as numbers; fallback, the block-form ladder of comparisons) date=[TimeKeeper.GetCurrentDate.GetString]"
+					set_global_variable = { name = te_pa_sc_cc_done value = 1 }
+					if = {
+						limit = {
+							global_var:te_pa_sc_cc_above < 1
+							global_var:te_pa_sc_cc_wild < 1
+						}
+						debug_log = "TE_SELF_CHECK BROKEN law_camp_chance campaigns=[GetGlobalVariable('te_pa_sc_cc_n').GetValue|0] above=0 outside=0 advance=[GetGlobalVariable('te_pa_sc_cc_min').GetValue|3]-[GetGlobalVariable('te_pa_sc_cc_max').GetValue|3] stall=[GetGlobalVariable('te_pa_sc_cc_smin').GetValue|3]-[GetGlobalVariable('te_pa_sc_cc_smax').GetValue|3] last_law=[GetGlobalVariable('te_pa_sc_cc_law').GetValue|0] (every campaign's first reading at the floor, though its pick read the law above the floor that turn: te_pa_gen_camp_chance disagrees with te_pa_gen_try_chance; a generator fault, compare the two readers) date=[TimeKeeper.GetCurrentDate.GetString]"
+					}
+					else_if = {
+						limit = {
+							global_var:te_pa_sc_cc_above >= 1
+							global_var:te_pa_sc_cc_wild < 1
+							OR = {
+								global_var:te_pa_sc_cc_max > global_var:te_pa_sc_cc_min
+								global_var:te_pa_sc_cc_smax > global_var:te_pa_sc_cc_smin
+							}
+						}
+						debug_log = "TE_SELF_CHECK OK law_camp_chance campaigns=[GetGlobalVariable('te_pa_sc_cc_n').GetValue|0] above=[GetGlobalVariable('te_pa_sc_cc_above').GetValue|0] outside=[GetGlobalVariable('te_pa_sc_cc_wild').GetValue|0] advance=[GetGlobalVariable('te_pa_sc_cc_min').GetValue|3]-[GetGlobalVariable('te_pa_sc_cc_max').GetValue|3] stall=[GetGlobalVariable('te_pa_sc_cc_smin').GetValue|3]-[GetGlobalVariable('te_pa_sc_cc_smax').GetValue|3] last_law=[GetGlobalVariable('te_pa_sc_cc_law').GetValue|0] (the quoted chance calls store numbers) date=[TimeKeeper.GetCurrentDate.GetString]"
+					}
+					else = {
+						debug_log = "TE_SELF_CHECK BROKEN law_camp_chance campaigns=[GetGlobalVariable('te_pa_sc_cc_n').GetValue|0] above=[GetGlobalVariable('te_pa_sc_cc_above').GetValue|0] outside=[GetGlobalVariable('te_pa_sc_cc_wild').GetValue|0] advance=[GetGlobalVariable('te_pa_sc_cc_min').GetValue|3]-[GetGlobalVariable('te_pa_sc_cc_max').GetValue|3] stall=[GetGlobalVariable('te_pa_sc_cc_smin').GetValue|3]-[GetGlobalVariable('te_pa_sc_cc_smax').GetValue|3] last_law=[GetGlobalVariable('te_pa_sc_cc_law').GetValue|0] (above=0, outside above 0, or every reading equal: the chances are not read as numbers; fallback, the block-form ladder of comparisons) date=[TimeKeeper.GetCurrentDate.GetString]"
+					}
 				}
 				remove_global_variable = te_pa_sc_cc_n
 				remove_global_variable = te_pa_sc_cc_above
