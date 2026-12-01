@@ -761,3 +761,7 @@ te_pa_fv_sc_inv_gap = {
 	if = { limit = { te_pa_gen_fv_inv_pull_read < te_pa_fv_inv_pull_value } multiply = -1 }
 }
 te_pa_fv_sc_inv_tolerance = 1
+# The self-check favor_invest_could: BROKEN only where this many of the country's firms hold one of their building
+# types or its resource in the state and can_construct_building reads true for none (one or two could all be at a
+# resource's cap).
+te_pa_fv_sc_could_min = 3

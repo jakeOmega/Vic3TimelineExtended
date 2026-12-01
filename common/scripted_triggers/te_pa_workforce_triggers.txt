@@ -252,13 +252,16 @@ te_pa_wf_ai_breaks = {
 }
 
 # Send Troops: the Industrialists are in government without the Trade Unions, and the action is open (its seat ours, a
-# law that lets a strike be broken, none broken there this year).
+# law that lets a strike be broken, none broken there this year). Not to a firm keeping the peace at the government's
+# request (Favor's Keep the Peace, te_pa_fv_keeps_peace), in any quarter of its term: an AI government that asked it
+# turns to arbitration instead. A player may still send troops, at the usual Favor cost (te_pa_fv_hostile).
 te_pa_wf_ai_troops = {
 	owner = {
 		ig:ig_industrialists ?= { is_in_government = yes }
 		NOT = { ig:ig_trade_unions ?= { is_in_government = yes } }
 	}
 	te_pa_sa_can_troops = yes
+	te_pa_fv_keeps_peace = no
 }
 
 # Arbitrate: no arbitration holds it already.

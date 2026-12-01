@@ -18,11 +18,13 @@ Run: .venv/bin/python -m pytest test_private_actors_favor_requests.py -q
 """
 
 import json
+import math
 import re
 import unittest
 from pathlib import Path
 
 from test_private_actors_favor import block, code, flat, loc, numbers, read
+from test_private_actors_workforce import items, parse
 
 ROOT = Path(__file__).resolve().parent
 FX = "common/scripted_effects/te_pa_favor_effects.txt"
@@ -54,6 +56,14 @@ NEW_TR = ("te_pa_fv_investing", "te_pa_fv_inv_law_directs", "te_pa_fv_inv_could"
           "te_pa_fv_peace_open", "te_pa_fv_can_peace_row", "te_pa_fv_ai_peace_ok")
 
 
+def engine_round(x: float) -> int:
+    """A script value's `round = yes` for a price (never negative): half away from zero and half up, the two readings
+    the mod's tests allow for the engine (test_tax_code_scaling_modifiers.py), agree there, so 22.5 is 23. Python's
+    round() takes a half to the even neighbor (22) and is not the engine's. The script's figures are fixed point, so a
+    sum such as 2.3 x 15 is read at six places first (as a float it is 34.4999...)."""
+    return math.floor(round(x, 6) + 0.5)
+
+
 def vanilla_laws(group: str) -> set:
     laws = json.loads((ROOT / "vanilla_parsed/common/laws.json").read_text(encoding="utf-8"))
     return {k for k, v in laws.items() if isinstance(v, list) and isinstance(v[1], dict)
@@ -74,7 +84,7 @@ class InvestPriceTest(unittest.TestCase):
 
     def price(self, against: float) -> int:
         n = self.n
-        return min(round(max(1 + against, n["te_pa_fv_mult_floor"]) * n["te_pa_fv_inv_base"]), n["te_pa_favor_max"])
+        return min(engine_round(max(1 + against, n["te_pa_fv_mult_floor"]) * n["te_pa_fv_inv_base"]), n["te_pa_favor_max"])
 
     def test_the_numbers(self):
         n = self.n
@@ -88,6 +98,11 @@ class InvestPriceTest(unittest.TestCase):
         self.assertEqual(self.price(1.0), 40)  # both
         self.assertEqual(self.price(-0.25), 15)  # Interventionism or Dirigiste Policy
         self.assertEqual(self.price(0.25), 25)  # a bare state under Interventionism
+        # two laws worked by hand (the review, 2026-11-30): Laissez-Faire, a state holding one of its buildings,
+        # Grievance 0; and Interventionism with Dirigiste Policy (one term), a bare state, Grievance 2
+        griev = n["te_pa_fv_griev_step"]
+        self.assertEqual(self.price(n["te_pa_fv_inv_laissez"]), 30)
+        self.assertEqual(self.price(n["te_pa_fv_inv_bare"] + n["te_pa_fv_inv_directed"] + 2 * griev), 29)
 
     def test_the_terms(self):
         against = flat(block(VA, "te_pa_fv_inv_against"))
@@ -148,11 +163,13 @@ class PeacePriceTest(unittest.TestCase):
         self.assertTrue(against.endswith("add = te_pa_fv_griev_against"))
 
         def price(a):
-            return round(max(1 + a, n["te_pa_fv_mult_floor"]) * n["te_pa_fv_peace_base"])
+            return engine_round(max(1 + a, n["te_pa_fv_mult_floor"]) * n["te_pa_fv_peace_base"])
         self.assertEqual(price(0.5 + 0.5), 30)  # an open law and an executive against paternalism
-        self.assertEqual(price(0.5), 22)  # 22.5 rounds to 22 or 23; either is a first guess
-        self.assertEqual(price(-0.25), 11)  # Right to Associate, or a court's bar
-        self.assertEqual(price(0.5 - 0.25), 19)
+        self.assertEqual(price(0.5), 23)  # 22.5: the engine takes a half up
+        self.assertEqual(price(-0.25), 11)  # Right to Associate, or a court's bar: 11.25
+        self.assertEqual(price(0.5 - 0.25), 19)  # 18.75
+        # Combination Acts, Paternalism below 0, Grievance 3: 34.5
+        self.assertEqual(price(n["te_pa_fv_peace_open"] + n["te_pa_fv_peace_patern"] + 3 * n["te_pa_fv_griev_step"]), 35)
 
     def test_greyed_where_no_strike_can_be_broken(self):
         row = flat(block(TR, "te_pa_fv_can_peace_row"))
@@ -331,12 +348,21 @@ class KeepThePeaceTest(unittest.TestCase):
 
     def test_no_strike_broken_and_no_harsh_town(self):
         self.assertIn("te_pa_fv_peace_free = yes", flat(block(WF_TR, "te_pa_can_strikebreak_but_money")))
-        town = block(WF_FX, "te_pa_town_from_strikebreak")
-        self.assertEqual(town.count("te_pa_fv_peace_free = yes"), 2)
+        # the review's finding 3: past the debt's drop, nothing runs in the term (no town founded, hardened or grown,
+        # and a harsh town's welfare turns kept)
+        town = parse(WF_FX)["te_pa_town_from_strikebreak"][1]
+        self.assertEqual([k for k, _ in items(town)], ["te_pa_drop", "if"])
+        self.assertEqual(dict(items(town))["te_pa_drop"], {"VAR": ("=", "te_pa_sb_town_owed")})
+        gate = dict(items(dict(items(town))["if"]))
+        self.assertEqual(gate["limit"], {"te_pa_fv_peace_free": ("=", "yes")})
+        inner = flat(block(WF_FX, "te_pa_town_from_strikebreak"))
+        inner = inner[inner.index("limit = { te_pa_fv_peace_free = yes }"):]
         for verb in ("te_pa_town_make_harsh = yes te_pa_ledger_firm = { VERB = 66 }",
-                     "te_pa_town_make_harsh = yes te_pa_town_found = { VERB = 65 }"):
-            head = flat(town)[:flat(town).index(verb)]
-            self.assertTrue(head.rstrip().endswith("te_pa_fv_peace_free = yes }"), verb)
+                     "te_pa_town_make_harsh = yes te_pa_town_found = { VERB = 65 }",
+                     "te_pa_drop = { VAR = te_pa_town_welfare_n }",
+                     "set_variable = { name = te_pa_town value = te_pa_town_after_verb }"):
+            self.assertIn(verb, inner)
+        self.assertEqual(inner.count("te_pa_fv_peace_free"), 1)
         # the strikebreaking verbs all read te_pa_can_strikebreak: the open turn and the secret one alike
         self.assertIn("te_pa_can_strikebreak_but_money = yes", flat(block(WF_TR, "te_pa_can_strikebreak")))
         # closed to strikebreaking, its turn gives welfare where it can pay
@@ -455,7 +481,10 @@ class TownEmploymentTest(unittest.TestCase):
         quarter = flat(block(WF_FX, "te_pa_town_quarter"))
         self.assertLess(quarter.index("name = te_pa_town_emp value = te_pa_town_employ_value"),
                         quarter.index("te_pa_strength_step = { H = town }"))
-        self.assertIn("limit = { var:te_pa_town_state ?= var:te_pa_seat }", quarter)
+        # the review's finding 4: the seat compared as a saved scope, the mod's settled form, not a var: on the right
+        self.assertIn("limit = { var:te_pa_seat ?= { save_temporary_scope_as = te_pa_town_seat_t } "
+                      "var:te_pa_town_state ?= scope:te_pa_town_seat_t }", quarter)
+        self.assertNotRegex(quarter, r"\?= var:")
         self.assertIn("te_pa_drop = { VAR = te_pa_town_emp }", flat(block(WF_FX, "te_pa_town_drop")))
         self.assertIn("FROM = te_pa_town_emp TO = te_pa_r_town_emp", read(CORE))
         self.assertIn("te_pa_r_town_emp", loc()["te_pa_aw_ceil_town_tt"])
@@ -488,6 +517,115 @@ class SelfCheckTest(unittest.TestCase):
         self.assertIn("te_pa_gen_cn_pull_to = { G = bg_agriculture V = $V$ }", read(GEN_PULL_FX))
         self.assertIn("`favor_invest_pull`", read(PLAYTEST))
 
+
+
+class ReviewFixesTest(unittest.TestCase):
+    """The independent review of 2026-11-30 (PR #2198): what each of its findings fixed, held by structure where the
+    parser can read it."""
+
+    def test_no_troops_to_a_firm_keeping_the_peace(self):
+        # finding 1: an AI government sends no troops to a firm keeping the peace at its request, in any quarter of the
+        # term (it arbitrates instead), and asks no firm whose harsh town it means to break
+        wf = parse(WF_TR)
+        troops = dict(items(wf["te_pa_wf_ai_troops"][1]))
+        self.assertEqual(troops["te_pa_fv_keeps_peace"], "no")
+        self.assertEqual(troops["te_pa_sa_can_troops"], "yes")
+        # the arbitration branch reads no term, so the firm is still taken up by the third branch
+        self.assertNotIn("te_pa_fv_keeps_peace", block(WF_TR, "te_pa_wf_ai_arbitrates"))
+        ok = parse(TR)["te_pa_fv_ai_peace_ok"][1]
+        self.assertEqual([k for k, _ in items(ok)][:2], ["te_pa_wf_ai_target", "te_pa_wf_ai_breaks"])
+        self.assertEqual(dict(items(ok))["te_pa_wf_ai_breaks"], "no")
+        # the player's own Send Troops reads no term: a player may still, at the usual Favor cost
+        self.assertNotIn("te_pa_fv_keeps_peace", block(WF_TR, "te_pa_sa_can_troops"))
+        self.assertNotIn("te_pa_fv_keeps_peace", block(WF_TR, "te_pa_sa_can_troops_row"))
+        item = read(PLAYTEST)
+        item = item[item.index("375. **An AI government.**"):item.index("376. ")]
+        self.assertIn("No troops are sent to a firm keeping the peace, in any quarter of its five years", flat(item))
+
+    def test_the_could_self_check(self):
+        # finding 2: favor_invest_could counts at the click, once a game, the holders and those the engine's
+        # can_construct_building reads true for
+        open_ = flat(block(FX, "te_pa_fv_inv_list_open"))
+        start, walk = open_.index("te_pa_fv_debug_could_start = yes"), open_.index("every_company")
+        count, verdict = open_.index("te_pa_fv_debug_could_count = yes"), open_.index("te_pa_fv_debug_could_read = yes")
+        self.assertLess(start, walk)
+        self.assertLess(walk, count)
+        self.assertLess(count, verdict)
+        # inside the click-only marker
+        self.assertLess(open_.index("limit = { has_variable = te_pa_ih_click }"), start)
+        tally = flat(block(FX, "te_pa_fv_debug_could_count"))
+        self.assertIn("scope:te_pa_fv_inv_st ?= { te_pa_gen_fv_inv_holds = yes }", tally)
+        self.assertIn("scope:te_pa_fv_inv_st ?= { te_pa_gen_fv_inv_could = yes }", tally)
+        self.assertLess(tally.index("te_pa_gen_fv_inv_holds"), tally.index("te_pa_gen_fv_inv_could"))
+        self.assertIn("set_global_variable = { name = te_pa_sc_fv_could_h value = 0 }",
+                      flat(block(FX, "te_pa_fv_debug_could_start")))
+        self.assertIn("NOT = { has_global_variable = te_pa_sc_fv_could_done }",
+                      flat(block(FX, "te_pa_fv_debug_could_start")))
+        read_ = block(FX, "te_pa_fv_debug_could_read")
+        flat_read = flat(read_)
+        self.assertIn("limit = { global_var:te_pa_sc_fv_could_c > 0 }", flat_read)
+        self.assertIn("limit = { global_var:te_pa_sc_fv_could_h >= te_pa_fv_sc_could_min }", flat_read)
+        self.assertLess(flat_read.index("te_pa_sc_fv_could_c > 0"), flat_read.index("te_pa_fv_sc_could_min"))
+        self.assertEqual(numbers()["te_pa_fv_sc_could_min"], 3)
+        for verdict in ("TE_SELF_CHECK OK favor_invest_could", "TE_SELF_CHECK BROKEN favor_invest_could"):
+            line = read_[read_.index(verdict):]
+            line = line[:line.index("\n")]
+            self.assertIn("india_values.txt", line)
+            self.assertIn("british_dictates.txt", line)
+        self.assertIn("Fallback:", read_[read_.index("TE_SELF_CHECK BROKEN"):])
+        self.assertIn("| `favor_invest_could` (pa4's Invest Here) |", read(PLAYTEST))
+
+    def test_the_type_lists_agree(self):
+        # finding 9: the firm types Invest Here offers (te_pa_gen_fv_inv_could), less the four that draw nothing, are
+        # exactly the types the pull reaches (te_pa_gen_cn_pull_add) and the self-check reads, so no firm pays for a
+        # pull that goes nowhere
+        could = {int(n) for n in re.findall(r"var:te_pa_g_type \?= (\d+)", block(GEN_TR, "te_pa_gen_fv_inv_could"))}
+        holds = {int(n) for n in re.findall(r"var:te_pa_g_type \?= (\d+)", block(GEN_TR, "te_pa_gen_fv_inv_holds"))}
+        drawless = {int(n) for n in re.findall(r"\?= (\d+)", block(GEN_TR, "te_pa_gen_cn_type_drawless"))}
+        pulled = {int(n) for n in re.findall(r"var:\$T\$ \?= (\d+)", block(GEN_PULL_FX, "te_pa_gen_cn_pull_add"))}
+        read_ = {int(n) for n in re.findall(r"te_pa_sc_fv_inv_type \?= (\d+)", block(GEN_PULL_VA, "te_pa_gen_fv_inv_pull_read"))}
+        self.assertGreater(len(could), 300)
+        self.assertEqual(len(drawless), 4)
+        self.assertLessEqual(drawless, could)
+        self.assertEqual(could, holds)
+        self.assertEqual(could - drawless, pulled)
+        self.assertEqual(pulled, read_)
+
+    def test_the_self_check_reads_its_state_through_a_guard(self):
+        # finding 5: a state merged away after arming is read through ?=
+        read_ = flat(block(FX, "te_pa_fv_debug_inv_read"))
+        self.assertNotIn("global_var:te_pa_sc_fv_inv_state = {", read_)
+        self.assertEqual(read_.count("global_var:te_pa_sc_fv_inv_state ?= {"), 2)
+
+    def test_the_line_saves_inside_its_reasons(self):
+        # finding 6: every top-level clause of the line's button is a reason (custom_tooltip) or a helper that gives
+        # one; the firm and the state are saved inside the first two reasons, before the reads after them
+        line = parse(TR)["te_pa_fv_can_inv_line"][1]
+        tops = [k for k, _ in items(line)]
+        self.assertEqual(tops[:2], ["custom_tooltip", "custom_tooltip"])
+        self.assertLessEqual(set(tops), {"custom_tooltip", "te_pa_fv_owned_ok", "trigger_if"})
+        first, second = [v for k, v in items(line) if k == "custom_tooltip"][:2]
+        self.assertEqual(first["text"], ("=", "te_pa_posture_ours_tt"))
+        self.assertEqual(second["text"], ("=", "te_pa_fv_inv_state_ours_tt"))
+        flat_line = flat(block(TR, "te_pa_fv_can_inv_line"))
+        firm = "scope:te_pa_ih_line ?= { var:te_pa_ih_firm ?= { save_temporary_scope_as = te_pa_fv_inv_firm } }"
+        state = "scope:te_pa_ih_line ?= { var:te_pa_ih_state ?= { save_temporary_scope_as = te_pa_fv_inv_st } }"
+        self.assertLess(flat_line.index(firm), flat_line.index("exists = scope:te_pa_fv_inv_firm"))
+        self.assertLess(flat_line.index("text = te_pa_fv_inv_state_ours_tt"), flat_line.index(state))
+        self.assertLess(flat_line.index(state), flat_line.index("scope:te_pa_fv_inv_st ?= { exists = owner"))
+
+    def test_the_welfare_text_says_what_the_spend_does(self):
+        # finding 7: the spend founds or grows a company town (te_pa_welfare_paid runs te_pa_town_from_welfare), and the
+        # welfare in place of strikebreaking is a Labor Peace firm's (only te_pa_act_labor breaks strikes or pays it)
+        self.assertIn("te_pa_town_from_welfare = yes", block(WF_FX, "te_pa_welfare_paid"))
+        strings = loc()
+        self.assertIn("company town", strings["te_pa_fv_peace_welfare_tt"])
+        does = strings["te_pa_fv_peace_does_tt"]
+        self.assertIn("[concept_te_pa_goal_labor]", does)
+        self.assertNotIn("its own turn gives its workers welfare instead", does)
+        dispatch = flat(code(read("common/scripted_effects/te_pa_trust_effects.txt")))
+        self.assertEqual(dispatch.count("te_pa_act_labor = yes"), 1)
+        self.assertTrue(dispatch[:dispatch.index("te_pa_act_labor = yes")].endswith("limit = { var:te_pa_goal ?= 6 } "))
 
 if __name__ == "__main__":
     unittest.main()

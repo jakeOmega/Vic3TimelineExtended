@@ -1239,10 +1239,12 @@ types te_state_panel_widget_types
 	### private_actors.md § Favor): on the player's own state, not to an
 	### observer, while the request is on. A line and its button, 270 + 4 +
 	### 236 = 510: "List the Firms" makes the list for this state at the click
-	### (which firms could build here is read then, not every frame), "Close
-	### the List" takes it away. The list's lines are script containers on the
+	### (which firms are listed is read then, not every frame), "Close the
+	### List" takes it away. The list's lines are script containers on the
 	### state's te_pa_st_ih_rows (te_pa_ih_firm, te_pa_ih_state), each a firm
-	### and its own button; an empty list says so.
+	### and its own button; an empty list says so. While the list is open each
+	### line's button reads its validity and its price (the firm can build
+	### here, the state's holdings) at most ten times a second.
 	type te_state_pa_inv = flowcontainer {
 		visible = "[And( And( ObjectsEqual( State.GetOwner, GetPlayer.Self ), Not( GetMetaPlayer.IsObserver ) ), GetScriptedGui('te_pa_fv_inv_list_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_fv_inv_st', State.MakeScope ).End ) )]"
 		direction = vertical

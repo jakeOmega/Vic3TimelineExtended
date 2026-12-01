@@ -441,9 +441,10 @@ te_pa_fv_inv_own_slot_draws = {
 }
 
 # Country scope (ROOT the player), the state card's list (te_pa_fv_inv_list_sgui; scope:te_pa_fv_inv_st the state).
-# The list is shown on the player's own states while the request is on. No is_valid: which firms could invest there
-# is read once, at the click (te_pa_fv_inv_list_open), not every frame the state panel is open; a list with no line
-# says so.
+# The list is shown on the player's own states while the request is on. No is_valid: which firms are listed is read
+# once, at the click (te_pa_fv_inv_list_open), not every frame the state panel is open; a list with no line says so.
+# While the list is open, each line's button reads its validity and price (te_pa_fv_can_inv_line) at most ten times a
+# second (the list's max_update_rate).
 te_pa_fv_inv_list_shown = {
 	te_pa_on = yes
 	te_pa_fv_inv_on > 0
@@ -454,15 +455,14 @@ te_pa_fv_inv_list_shown = {
 }
 
 # Country scope (ROOT the player), a line's button (te_pa_fv_inv_sgui; scope:te_pa_ih_line the line: te_pa_ih_firm,
-# te_pa_ih_state). The line's firm and state saved first, for the reads after them; then one custom_tooltip a
-# condition. F9: where its firms keep no money, that is the one reason given.
+# te_pa_ih_state). One custom_tooltip a condition. The line's firm is saved inside the first and its state inside the
+# second, for the reads after them: a container trigger outside a custom_tooltip would be laid out in the greyed
+# reasons as debug text (scripting_best_practices.md § Script Containers, rule 6). F9: where its firms keep no money,
+# that is the one reason given.
 te_pa_fv_can_inv_line = {
-	scope:te_pa_ih_line ?= {
-		var:te_pa_ih_firm ?= { save_temporary_scope_as = te_pa_fv_inv_firm }
-		var:te_pa_ih_state ?= { save_temporary_scope_as = te_pa_fv_inv_st }
-	}
 	custom_tooltip = {
 		text = te_pa_posture_ours_tt
+		scope:te_pa_ih_line ?= { var:te_pa_ih_firm ?= { save_temporary_scope_as = te_pa_fv_inv_firm } }
 		exists = scope:te_pa_fv_inv_firm
 		scope:te_pa_fv_inv_firm = {
 			has_variable = te_pa_init
@@ -471,6 +471,7 @@ te_pa_fv_can_inv_line = {
 	}
 	custom_tooltip = {
 		text = te_pa_fv_inv_state_ours_tt
+		scope:te_pa_ih_line ?= { var:te_pa_ih_state ?= { save_temporary_scope_as = te_pa_fv_inv_st } }
 		scope:te_pa_fv_inv_st ?= {
 			exists = owner
 			owner = root
@@ -572,9 +573,12 @@ te_pa_fv_can_peace_row = {
 }
 
 # The AI (F4; te_pa_fv_ai_peace, from its labor action's quarter, te_pa_wf_ai_quarter): a firm its labor action would
-# take up (te_pa_wf_ai_target: its seat in turmoil), Keep the Peace open, and it can pay for it.
+# take up (te_pa_wf_ai_target: its seat in turmoil), but not one whose harsh town it means to break (te_pa_wf_ai_breaks:
+# Keep the Peace leaves a harsh town standing, so the town would be broken a quarter later all the same), Keep the
+# Peace open, and it can pay for it.
 te_pa_fv_ai_peace_ok = {
 	te_pa_wf_ai_target = yes
+	te_pa_wf_ai_breaks = no
 	te_pa_fv_peace_open = yes
 	te_pa_fv_affords = { PRICE = te_pa_fv_price_peace }
 }
