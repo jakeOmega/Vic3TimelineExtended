@@ -5,7 +5,7 @@
 # (slice 5 of the scope, §§ 6.4-6.6). Simple and full colonies only.
 #
 # A held colony's autonomy (sr_site_autonomy_<key>, 0-100) drifts each month in
-# the world's step (sr_site_aut_step_<key>, generated); at 50 its holder is asked
+# the world's step (sr_site_aut_step, generated); at 50 its holder is asked
 # (space_race_events.94: a charter, a garrison, or let it go), at 100 it breaks
 # away. Both need sr_free_colony_minimum people, and below that no autonomy
 # builds (sr_site_peopled_<key>; owner, 2026-11-12). A free colony (sr_site_free_<key>) is a claimed world with no holder: it
@@ -22,7 +22,7 @@
 # ============================================================================
 
 # ---- Free colonies: supply and ties (design § 3) ---------------------------------
-# Country scope, from a free world's month (sr_site_free_step_<key>): THIS
+# Country scope, from a free world's month (sr_site_free_step): THIS
 # supplied it, so its ties grow; THIS did not, so they wear down, and go at 0.
 sr_free_ties_gain = {
 	set_variable = {
@@ -70,7 +70,7 @@ sr_aut_ask = {
 }
 
 # Country scope, the holder: autonomy at 100, the colony breaks away (from
-# sr_site_declare_<key>). A player hears it (space_race_events.98): the event
+# sr_site_declare). A player hears it (space_race_events.98): the event
 # names the first world, and every other that breaks away while it is open adds
 # to sr_freed_count, so none leaves unheard.
 sr_aut_break_away = {
@@ -91,7 +91,7 @@ sr_aut_break_away = {
 	}
 }
 
-# Country scope, the holder, after sr_site_declare_<key>'s break-aways, while
+# Country scope, the holder, after sr_site_declare's break-aways, while
 # the event is open: the marines lost with them (local_var:sr_freed_marines_now)
 # and, when colonies of ours on the Moon or Mars rose together
 # (local_var:sr_freed_together, the others), the world (WORLD: 1 the Moon, 2
@@ -117,7 +117,7 @@ sr_freed_note = {
 }
 
 # ---- Holding a colony by force (Full Colonies; owner, 2026-11-25) ------------------
-# The per-world hold is generated (sr_site_hold_<key>); these are its shared parts.
+# The per-world hold is generated (sr_site_hold); these are its shared parts.
 
 # Country scope, the holder: up to local_var:sr_hold_left battalions of the
 # month's losses from our marines at the world KEY, taken off sr_hold_left.

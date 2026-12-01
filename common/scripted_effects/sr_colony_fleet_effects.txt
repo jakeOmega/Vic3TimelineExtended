@@ -102,7 +102,7 @@ sr_launch_note_held = {
 }
 
 # ---- Slots ------------------------------------------------------------------------
-# Country scope, from sr_cf_dispatch_<key> with local_var:sr_cf_new_site and
+# Country scope, from sr_cf_dispatch with local_var:sr_cf_new_site and
 # local_var:sr_cf_new_arrive set: the fleet takes the first free slot (the
 # launch month checked there is one), and joins its world's inbound record.
 sr_cf_store_new = {

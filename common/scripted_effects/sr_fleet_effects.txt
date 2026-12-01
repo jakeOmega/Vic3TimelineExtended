@@ -1237,7 +1237,7 @@ sr_site_garrison_take_effect = {
 	sr_site_aut_add_at = { KEY = $KEY$ }
 }
 
-# Called from sr_site_transfer_<key> (global scope, scope:sr_site_to_<key> and,
+# Called from sr_site_transfer (global scope, scope:sr_site_to_<key> and,
 # for a treaty, scope:sr_site_from_<key> saved). Marines stay with the world
 # when the new holder is their owner's ally; otherwise they come home; a dead
 # holder's are lost. While it is occupied they are the occupier's, and stay.

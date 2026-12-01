@@ -5,7 +5,7 @@
 #
 # Every world has a global record (sr_site_holder_<key>, sr_site_spec_<key>,
 # ...), the truth. The holder's <modifier>_held variables are its projection,
-# written by sr_site_sync_<key>, and its journal entry declares each modifier
+# written by sr_site_sync, and its journal entry declares each modifier
 # the variables name (common/journal_entries/sr_sites_generated.txt). The
 # per-world blocks are generated (sr_sites_generated.txt, from
 # scripts/generators/gen_solar_sites.py); this file holds what they call.
@@ -79,7 +79,7 @@ sr_site_clear_discovery = {
 	}
 }
 
-# ===== After a transfer (sr_site_transfer_<key> = { CAUSE = ... }) =====
+# ===== After a transfer (sr_site_transfer = { KEY = <key> INDEX = <index> CAUSE = ... }) =====
 # Country scope: the receiver (sr_site_gained_<cause>) or the giver
 # (sr_site_lost_<cause>). INDEX is the world's place in gen_solar_sites.SITES,
 # which the notices' custom loc names it from.

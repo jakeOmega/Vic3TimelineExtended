@@ -1878,7 +1878,7 @@ sr_site_end_occupation = {
 	sr_sites_refresh_players = yes
 }
 
-# From sr_site_transfer_<key>: a treaty ends an occupation, so a Cede Colony
+# From sr_site_transfer: a treaty ends an occupation, so a Cede Colony
 # enforced in the peace moves the world first and it stays where the treaty
 # put it (§ 9.2); an heir takes it occupied, unless the heir is its occupier;
 # an adoption leaves it as it is.

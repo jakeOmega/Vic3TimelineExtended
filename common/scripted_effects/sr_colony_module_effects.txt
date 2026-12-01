@@ -202,7 +202,7 @@ sr_mod_queue = {
 # generated): one level of the module of code CODE at the world KEY starts to
 # come down, sr_mod_dismantle_months from now. One at a time a world; the
 # month's work, the removal and the record's end are generated
-# (sr_md_month_<key>, sr_md_finish_<key>, sr_md_clear_<key>): losing the world
+# (sr_md_month_at, sr_md_finish, sr_md_clear): losing the world
 # or its occupation ends the order, a blockade holds it.
 sr_md_start = {
 	set_variable = { name = sr_md_type_$KEY$ value = $CODE$ }
