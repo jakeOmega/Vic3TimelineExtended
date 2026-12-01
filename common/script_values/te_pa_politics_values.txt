@@ -58,10 +58,11 @@ te_pa_side_conn_lose = 5
 te_pa_side_weight_other = 2
 te_pa_side_share_other = 0.5
 
-# Company scope. Its stance on the law being enacted, whichever way it points.
+# Company scope. Its side on the law being enacted (its stance, or at most -2 where the law would outlaw its cartel:
+# issue #2188), whichever way it points.
 te_pa_side_stance_size = {
-	value = te_pa_gen_stance_enacting
-	if = { limit = { te_pa_gen_stance_enacting < 0 } multiply = -1 }
+	value = te_pa_gen_side_enacting
+	if = { limit = { te_pa_gen_side_enacting < 0 } multiply = -1 }
 }
 
 # Country scope. How far the law being enacted is from the one the sides are on (0: the same law).
@@ -102,13 +103,14 @@ te_pa_conn_after_side_lose = {
 # exposed): the ranking names the firms.
 te_pa_side_rank_order = { value = te_pa_v_side_spent }
 
-# Country scope. The country's firms for and against the law being enacted (stance above or below 0, read now).
+# Country scope. The country's firms for and against the law being enacted (side above or below 0, read now: its
+# stance, or against where the law would outlaw its cartel, issue #2188).
 te_pa_side_count_for = {
 	value = 0
 	every_company = {
 		limit = {
 			has_variable = te_pa_init
-			te_pa_gen_stance_enacting > 0
+			te_pa_gen_side_enacting > 0
 		}
 		add = 1
 	}
@@ -118,7 +120,7 @@ te_pa_side_count_against = {
 	every_company = {
 		limit = {
 			has_variable = te_pa_init
-			te_pa_gen_stance_enacting < 0
+			te_pa_gen_side_enacting < 0
 		}
 		add = 1
 	}
@@ -533,15 +535,16 @@ te_pa_ceiling_press_censorship = 20
 te_pa_ceiling_press_stake = 10
 te_pa_ceiling_press_stake_max = 2
 
-# Company scope. The weight of its law at stake, 0 to 2: the largest of its stances on the law being enacted, the
-# worst in force and the best it could move to (§ 8.1's -2 to 2), 0 with none at stake.
+# Company scope. The weight of its law at stake, 0 to 2: the largest of its side on the law being enacted (the stake's,
+# issue #2188), its stance on the worst in force and its side on the best it could move to (§ 8.1's -2 to 2), 0 with
+# none at stake.
 te_pa_press_stake_weight = {
 	value = 0
 	if = {
 		limit = { te_pa_has_stake = yes }
 		value = te_pa_v_law_best
-		min = te_pa_v_law_enacting
-		min = { value = te_pa_v_law_enacting multiply = -1 }
+		min = te_pa_v_side_enacting
+		min = { value = te_pa_v_side_enacting multiply = -1 }
 		min = { value = te_pa_v_law_worst multiply = -1 }
 	}
 	max = te_pa_ceiling_press_stake_max
@@ -549,8 +552,13 @@ te_pa_press_stake_weight = {
 }
 
 # Company scope. Its ceiling: 40, +20 Favored / -20 Restrained, +20 Protected Speech, +10 Right of Assembly, -20
-# Censorship, + its law at stake's weight x 10, less pressure from rivals, 0 to 100.
+# Censorship, + its law at stake's weight x 10, 0 to 100 (te_pa_press_ceiling_bare); less pressure from rivals (issue
+# #2160, te_pa_rv_cut_press: never below te_pa_rv_floor).
 te_pa_press_ceiling_value = {
+	value = te_pa_press_ceiling_bare
+	subtract = te_pa_rv_cut_press
+}
+te_pa_press_ceiling_bare = {
 	value = te_pa_ceiling_common
 	if = { limit = { owner = { has_law = law_type:law_protected_speech } } add = te_pa_ceiling_press_protected }
 	else_if = { limit = { owner = { has_law = law_type:law_right_of_assembly } } add = te_pa_ceiling_press_assembly }

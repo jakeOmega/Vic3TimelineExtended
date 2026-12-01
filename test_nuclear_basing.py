@@ -55,11 +55,23 @@ class TestBasingArticle(unittest.TestCase):
         # not a reach computation.
         self.assertIn("any_rival_country", ai)
         self.assertNotIn("nd_reach", ai)
+        # next to the rival by land or sea, as reach counts it: military access no longer extends reach
+        # (owner, 2026-12-01), so a host the rival is only strategically adjacent to extends nothing
+        self.assertIn("scope:target_country = { is_adjacent_to_country = scope:nd_basing_rival }", ai)
+        self.assertNotIn("has_strategic_adjacency", ai)
+
+    def test_acceptance_capped_at_ten(self):
+        # Owner, 2026-12-01: a deployment can't buy hefty concessions. Either side's welcome stops at +10, the
+        # cap last, after both branches, so the penalties still apply in full
+        score = squash(block(block(self.article, "ai"), "inherent_accept_score"))
+        self.assertTrue(score.endswith('max = { desc = "nd_ai_basing_cap" value = 10 }'), score[-120:])
+        self.assertEqual(score.count("max = {"), 1)
+        self.assertLess(score.index("else = {"), score.index("max = {"))
 
     def test_loc(self):
         for key in ("nuclear_basing", "nuclear_basing_desc", "nuclear_basing_article_short_desc",
                     "nuclear_basing_effects_desc", "nd_tt_basing_not_our_subject", "nd_ai_rival_near_host",
-                    "nd_ai_host_holds_warheads", "nd_ai_host_taboo"):
+                    "nd_ai_host_holds_warheads", "nd_ai_host_taboo", "nd_ai_basing_cap"):
             self.assertTrue(loc_value(key), key)
 
 

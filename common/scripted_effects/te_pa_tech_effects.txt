@@ -339,6 +339,16 @@ te_pa_tech_teardown = {
 	te_pa_gen_lab_remove_all = yes
 }
 
+# Country scope, te_pa_resume (scope:te_pa_home saved, te_pa_off_gap the months the rule was off; issue #2168). The wait
+# before a firm founds another laboratory (te_pa_lab_again) moves on by the gap, so it has the months left it had when
+# the rule went off.
+te_pa_tech_resume = {
+	every_company = {
+		limit = { has_variable = te_pa_lab_again }
+		te_pa_month_shift = { VAR = te_pa_lab_again }
+	}
+}
+
 # Company scope, te_pa_clear_firm (the company disbanded; scope:te_pa_home its country): its laboratory's modifier
 # comes off whenever it has a laboratory record (at 0 as well, so no modifier can outlive it), and its laboratory and
 # research records go.

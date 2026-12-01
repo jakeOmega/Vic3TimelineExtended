@@ -603,7 +603,8 @@ class TiesAndLedgerTest(unittest.TestCase):
 
     def test_every_self_check_has_its_row(self):
         names = set(re.findall(r"TE_SELF_CHECK (?:OK|BROKEN) (\w+)", text(EFFECTS)))
-        self.assertEqual(names, {"colonization_rights_pact", "play_from_script", "involvement_taken_back"})
+        self.assertEqual(names, {"colonization_rights_pact", "play_from_script", "involvement_taken_back",
+                                 "fix_inv_add", "fix_inv_take"})
         rows = text(PLAYTEST)
         for name in names:
             self.assertRegex(rows, r"\| `" + name + r"`")

@@ -312,9 +312,10 @@ Until you field ICBMs, your weapons go only as far as your bombers fly, and
 reach is counted state by state. Your bombers reach every state next to you by
 land or sea, next to one of your direct subjects or next to a country that
 hosts your weapons, and every state in a strategic region where you, a subject
-or a host holds one. A large neighbor can be only partly in reach: its far
-provinces and its colonies are out of reach unless one of these rules covers
-them.
+or a host holds one. Military access doesn't extend it: to fly from another
+country's soil, base your weapons there. A large neighbor can be only partly in
+reach: its far provinces and its colonies are out of reach unless one of these
+rules covers them.
 Missile submarines at sea add every coastal state while you hold a
 coast of your own; without one they stay fielded and return to service when you
 regain a coast. A war goal
@@ -343,7 +344,9 @@ then chooses to order your weapons out (ending the whole treaty that holds the
 article, with no penalty for breaking it even while it binds), to protest (−30 relations) or
 to say nothing (+10 relations, and −3 legitimacy fading over two and a half
 years). A country struck from a host next door may have no reach back to you,
-and then no answer at all.
+and then no answer at all. An AI country counts the article at no more than +10
+acceptance, as host or as guest, so a deployment pays for little else in a
+treaty.
 
 ## Nuclear posture
 

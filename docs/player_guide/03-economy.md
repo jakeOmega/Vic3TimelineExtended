@@ -848,6 +848,25 @@ wears down 5 a year. The ceiling starts at 40, 20 higher for a Favored firm and
 A secret cartel or captured regulator shows on no row or page until it is
 exposed, and its firm pays for it in secret.
 
+Firms also press their rivals in your country: a competitor in the same sector,
+the cartel that sells them an input, or a firm on the other side of the law you
+are enacting or the petition before you. Once a year at most, a firm that isn't
+cautious or retrenching pays a year of its income (at least £1,000, keeping a
+year's upkeep in hand) to lower one rival holding's ceiling by 10, but only
+where that puts the holding above its ceiling, and only with money it has no
+other use for: it never saves up for it. That pressure tops out at 30, fades 5 a
+year and never takes a ceiling below 10, so the holding wears down 5 a year
+toward the lower ceiling but is never lost to it. The holding's card says "Under
+pressure from" the firm and by how much, and the Watch line warns when one more
+press would put a holding above its ceiling.
+
+| Move | Who makes it | What it presses |
+|---|---|---|
+| Undercut the Cartel | A firm seeking Cheaper Inputs against the cartel selling to it; one seeking Dominance or A Protected Market against a competitor's cartel | Its cartel. Against a cartel you don't know of, in secret |
+| Press War | A firm seeking A Friendly Law, or one with a strong stance on the law or petition, against the other side, both holding a press | Its press. Not while the attacker's press was discredited in the last year |
+| Hire Away Its Researchers | A firm seeking A Technical Lead with a laboratory of its own, against a competitor | Its laboratory |
+| Stir Up Its Town | A bold firm seeking Dominance or A Protected Market, against a competitor's harsh company town | Its company town, in secret. Exposed, the attacker pays what any exposure costs (15 Standing, less with a press of its own; 30 strength off that press and 20 off its foundation) and 10 Connections, and its target gains 10 Connections |
+
 ### The trust and the foundation
 
 At its turn a firm takes one action toward its goal, the first of its list
@@ -1033,6 +1052,7 @@ price is above 100, the most Favor a firm can hold:
 | Back the Groups in Government | Spends its own campaign money for your side: political strength for the largest group in government, or momentum for the governing party during an election campaign. None of it goes to the treasury. Once a year | 15, twice that while the largest group in government is hostile to business |
 | Keep the Peace | Pays a year's welfare at its works now, then for five years breaks no strike, openly or in secret, and builds no harsh company town nor turns its town harsh; a harsh town it holds stands. Grayed under Corporatized Unions or Factory Councils, where no firm breaks strikes | 15; half again if its executive leans against paternalism, half again where your Labor Associations law lets strikes be broken openly, a quarter less where only in secret or a court bars it |
 | Invest Here | Asked from a state's own card, where List the Firms shows your firms that could build there. For ten years the investors weigh its building types in that state as they would where it holds a concession. One state a firm at a time; ends early, with no refund, if the state leaves your country | 20; half again where the state has none of its buildings or the resources they need, half again under Laissez-Faire, a quarter less under Interventionism or Dirigiste Policy |
+| Leave Them Be | For five years it presses none of its rivals' holdings; pressure it has already laid fades as usual. A way to shield the firms you favor from a rival you can name. Grayed for a firm that could press no one now | 10, twice that while its goal is Dominance |
 
 The money in Back This Law and Back the Groups in Government follows your
 Electoral Finance law, as a firm's own campaign money does: the part that would
@@ -1044,20 +1064,23 @@ the scandal is yours too: your legitimacy falls by 5 for five years, or 10 if
 you asked under Publicly Funded Elections, one scandal at a time; the hover
 warns of this beforehand. Under Command Economy or Cooperative Ownership your
 firms keep no money of their own, so Ease the Cartel, Back the Groups in
-Government, Keep the Peace and Invest Here are grayed (and a term of the last
-two in force ends); Stand Down and Back This Law's stand-down and speed still
-work. An AI government asks at most once a quarter: it backs a law with the
-largest firm against it, eases a cartel whose good sells a fifth over its base
-price, or backs its groups in a campaign, and asks for no secret money while its
-legitimacy is below 50. Rarely, a year after its last request, it asks the firm
-with the most Favor (60 or more) to invest in its capital; and before it sends
-troops to a state in turmoil it asks the largest employer there to keep the
-peace.
+Government, Keep the Peace, Invest Here and Leave Them Be are grayed (and a term
+of Keep the Peace or Invest Here in force ends); Stand Down and Back This Law's
+stand-down and speed still work. An AI government asks at most once a quarter:
+it backs a law with the largest firm against it, eases a cartel whose good sells
+a fifth over its base price, or backs its groups in a campaign, and asks for no
+secret money while its legitimacy is below 50. Rarely, a year after its last
+request, it asks the firm with the most Favor (60 or more) to invest in its
+capital; and before it sends troops to a state in turmoil it asks the largest
+employer there to keep the peace.
 
 ### Politics at home
 
-Firms take sides on the laws their sectors weigh. While you enact one of them,
-the Politics section of the tab names the law and what the firms for and
+Firms take sides on the laws their sectors weigh. A firm with a cartel you know
+of is against any law that would outlaw it, and a firm with a monopoly charter is
+against a law that forbids monopolies (Antitrust Enforcement, Laissez-Faire),
+whatever its size. The charter keeps its cartel legal under any law that doesn't
+ban cartels outright. While you enact one of them, the Politics section of the tab names the law and what the firms for and
 against it have put in, with the three that have put in most on each side. A
 law's tooltip counts your firms for and against it and names the three with the
 most Market Power on each side. Once the sides of the law you are enacting

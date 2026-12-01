@@ -3736,6 +3736,54 @@
    "state",
    "no longer eases its cartel: its firms keep no money of their own"
   ],
+  "230": [
+   "routine",
+   "undercuts a rival's known cartel"
+  ],
+  "231": [
+   "routine",
+   "undercuts a secret cartel"
+  ],
+  "232": [
+   "routine",
+   "wages a press war on a rival's paper"
+  ],
+  "233": [
+   "routine",
+   "hires away a rival's researchers"
+  ],
+  "234": [
+   "routine",
+   "stirs up a rival's company town in secret"
+  ],
+  "235": [
+   "outcome",
+   "is exposed stirring up a rival's company town"
+  ],
+  "236": [
+   "outcome",
+   "is free of its rivals' pressure on its cartel"
+  ],
+  "237": [
+   "outcome",
+   "is free of its rivals' pressure on its press"
+  ],
+  "238": [
+   "outcome",
+   "is free of its rivals' pressure on its company town"
+  ],
+  "239": [
+   "outcome",
+   "is free of its rivals' pressure on its laboratory"
+  ],
+  "240": [
+   "state",
+   "leaves its rivals be at its government's request"
+  ],
+  "241": [
+   "state",
+   "may press its rivals again: its five years are out"
+  ],
   "245": [
    "state",
    "leans its investment to a state at its government's request"

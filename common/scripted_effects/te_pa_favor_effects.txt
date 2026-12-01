@@ -187,10 +187,11 @@ te_pa_fv_firm_quarter = {
 # F2: a law it is for comes into force
 # ---------------------------------------------------------------------------
 
-# Company scope (its owner's sides open, te_pa_side_law). Its stance on the law being enacted, kept to the settlement:
-# a trade policy's reads 0 once it is in force.
+# Company scope (its owner's sides open, te_pa_side_law). Its side on the law being enacted (issue #2188: against a law
+# that would outlaw its cartel, whatever its stance), kept to the settlement: a trade policy's reads 0 once it is in
+# force.
 te_pa_fv_stamp_stance = {
-	set_variable = { name = te_pa_fv_lst value = te_pa_gen_stance_enacting }
+	set_variable = { name = te_pa_fv_lst value = te_pa_gen_side_enacting }
 	set_variable = { name = te_pa_fv_lst_law value = te_pa_side_law_now }
 }
 
@@ -908,15 +909,15 @@ te_pa_fv_back_terms_tt = {
 		custom_tooltip = te_pa_fv_back_t_cartel_tt
 	}
 	else_if = {
-		limit = { te_pa_gen_stance_enacting <= -2 }
+		limit = { te_pa_gen_side_enacting <= -2 }
 		custom_tooltip = te_pa_fv_back_t_against_2_tt
 	}
 	else_if = {
-		limit = { te_pa_gen_stance_enacting < 0 }
+		limit = { te_pa_gen_side_enacting < 0 }
 		custom_tooltip = te_pa_fv_back_t_against_1_tt
 	}
 	else_if = {
-		limit = { te_pa_gen_stance_enacting <= 0 }
+		limit = { te_pa_gen_side_enacting <= 0 }
 		custom_tooltip = te_pa_fv_back_t_neutral_tt
 	}
 	if = {
@@ -1308,6 +1309,8 @@ te_pa_favor_resume = {
 		te_pa_month_shift = { VAR = te_pa_fv_ts_in1 }
 		te_pa_month_shift = { VAR = te_pa_fv_ts_in2 }
 		te_pa_gen_fv_lg_shift = yes
+		# Issue #2160: Leave Them Be's five years.
+		te_pa_month_shift = { VAR = te_pa_fv_leave_until }
 	}
 }
 
@@ -1349,6 +1352,8 @@ te_pa_favor_clear = {
 	te_pa_drop = { VAR = te_pa_fv_inv_state }
 	te_pa_drop = { VAR = te_pa_fv_inv_until }
 	te_pa_drop = { VAR = te_pa_fv_peace_until }
+	# Issue #2160: Leave Them Be's term.
+	te_pa_drop = { VAR = te_pa_fv_leave_until }
 }
 
 te_pa_fv_tariff_clear = {
@@ -1944,6 +1949,9 @@ te_pa_fv_req2_teardown = {
 # Country scope (te_pa_resume, after te_pa_favor_resume: scope:te_pa_home, te_pa_off_gap): each term's end moves on by
 # the months off, and a term in force marks its state again.
 te_pa_fv_req2_resume = {
+	# The month an AI government last asked a firm for anything: its year between requests counts only months with the
+	# rule on (the resume sweep of issue #2168 found it unmoved when the two branches met, test_private_actors_resume.py).
+	te_pa_month_shift = { VAR = te_pa_ai_fv_last }
 	every_company = {
 		limit = { has_variable = te_pa_init }
 		te_pa_month_shift = { VAR = te_pa_fv_inv_until }
@@ -2040,3 +2048,46 @@ te_pa_fv_debug_inv_disarm = {
 	remove_global_variable = te_pa_sc_fv_inv_type
 	remove_global_variable = te_pa_sc_fv_inv_month
 }
+
+# ---------------------------------------------------------------------------
+# Issue #2160, Leave Them Be (te_pa_rivals_effects.txt; docs/systems/mod_systems/private_actors.md § Rivals). Ledger
+# verbs 240 and 241 are the rivals' (te_pa_rivals_effects.txt's header). No AI government asks it: an AI government
+# does nothing new for rivals (the design), so te_pa_fv_ai_quarter is untouched.
+# ---------------------------------------------------------------------------
+
+# A request (F3's pattern: country scope, ROOT the government, scope:te_pa_act_firm the firm). For five years it
+# presses no rival (te_pa_rv_may_press reads te_pa_fv_leaves_be). The pressure it has laid stands, fading as before.
+te_pa_fv_req_leave = {
+	save_scope_as = te_pa_home
+	scope:te_pa_act_firm ?= {
+		custom_tooltip = te_pa_fv_leave_t_base_tt
+		if = {
+			limit = { var:te_pa_goal ?= 5 }
+			custom_tooltip = te_pa_fv_leave_t_goal_tt
+		}
+		te_pa_fv_griev_tt = yes
+		te_pa_fv_cap_tt = { REQ = leave }
+		te_pa_fv_pay = { REQ = leave }
+		custom_tooltip = {
+			text = te_pa_fv_leave_does_tt
+			set_variable = { name = te_pa_fv_leave_until value = te_pa_fv_leave_until_value }
+		}
+		te_pa_fv_req_line = { VERB = 240 }
+		te_pa_row_sync = yes
+	}
+}
+
+# Company scope, the firm's turn (te_pa_rv_turn; scope:te_pa_home): its five years out, the term ends and a line says
+# it may press its rivals again (241).
+te_pa_fv_leave_turn = {
+	if = {
+		limit = {
+			has_variable = te_pa_fv_leave_until
+			te_pa_fv_leaves_be = no
+		}
+		te_pa_drop = { VAR = te_pa_fv_leave_until }
+		te_pa_ledger_firm = { VERB = 241 }
+	}
+}
+
+# Its term goes with the firm (te_pa_favor_clear) and moves on by the months the rule was off (te_pa_favor_resume).

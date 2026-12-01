@@ -481,10 +481,10 @@ class LedgerTest(unittest.TestCase):
         for verb in sorted(verbs):
             with self.subTest(verb=verb):
                 # plan § Storage: codes run 1-159; the second pass's Concessions track adds 160-179; the third pass's
-                # laws track 180-199 (the campaign for a law, te_pa_campaign_effects.txt), its Favor 200-229; pa4's
-                # Favor requests (Invest Here, Keep the Peace) 245-254
-                self.assertTrue(verb <= 199 or 200 <= verb <= 229 or 245 <= verb <= 254,
-                                f"codes run 1-229 and 245-254, not {verb}")
+                # laws track 180-199 (the campaign for a law, te_pa_campaign_effects.txt), its Favor 200-229; the
+                # rivals' pressure 230-244 (issue #2160, te_pa_rivals_effects.txt); pa4's Favor requests (Invest Here,
+                # Keep the Peace) 245-254
+                self.assertTrue(verb <= 199 or 200 <= verb <= 254, f"codes run 1-254, not {verb}")
                 self.assertIn(str(verb), lines)
                 self.assertIn(lines[str(verb)], self.loc)
         self.assertIn(lines["fallback"], self.loc)

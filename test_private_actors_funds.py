@@ -39,7 +39,8 @@ DEBUG_EFFECTS = "common/scripted_effects/te_pa_debug_effects.txt"
 PLAYTEST = "docs/testing/private-actors-playtest.md"
 
 SOURCES = ("ret", "rent", "conc", "relief", "other", "trade")
-USES = ("points", "upkeep", "found", "camp", "tech", "labor", "abroad", "other")
+# "rival": what a firm spends pressing its rivals openly (issue #2160, test_private_actors_rivals.py).
+USES = ("points", "upkeep", "found", "camp", "tech", "labor", "abroad", "other", "rival")
 
 
 def read(rel) -> str:
