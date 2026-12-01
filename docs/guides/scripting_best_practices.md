@@ -6491,7 +6491,12 @@ on the same budget, so a mod that fills it leaves none for theirs.
 
 **The rule.** A family of effects that differ only in a key (one per site, culture, class or good) is one effect that
 takes the key as a parameter: `sr_site_sync = { KEY = titan }`, not forty `sr_site_sync_<site>`. A generator writes the
-parameterized form. An effect with one caller can be written out at its call.
+parameterized form. An effect with one caller can be written out at its call. Nor is a *wrapper* worth its place, an
+effect whose whole body is one call of another with fixed arguments (`st_res_increase_grain_rate_effect = {
+st_res_increase_rate_base = { GOOD = grain } }`): its callers make that call themselves, the scripted GUI and the event
+option included (#2204 folded 101 such, and the solar colonies' 120 choice effects into two). Keep one that another
+effect takes by name (`nd_loose_on_each_suspect = { EFFECT = nd_loose_ask_one }`), and one reached through a name built
+from a parameter whose other values are real effects (`gm_state_offer_skins_$AXIS$`).
 
 The first cut (#2199, 2026-11-30) took the Space Race's generated per-site effects from 1,492 to 892 that way, with a
 script that proved each converted body, its parameters filled in, equal to the body it replaced for every site; in
