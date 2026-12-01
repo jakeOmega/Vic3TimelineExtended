@@ -14925,13 +14925,14 @@ te_pa_gen_tech_cache = {
 # comes from (the table's order, from 1; 0 none), for the reason line and te_pa_row_reason_law:
 #   te_pa_g_law_worst, _worst_law        the law in force that burdens the sector most (stance <= 0)
 #   te_pa_g_law_best, _best_law          the law it could move to that favors it most (its side >= 0, issue
-#                                        #2188: never one that would outlaw its cartel; te_pa_gen_law_open_<law>);
+#                                        #2188: never one that would outlaw its cartel or take its charter;
+#                                        te_pa_gen_law_open_<law>);
 #                                        among laws tied at that side, one drawn fairly (te_pa_g_law_best_ties, the
 #                                        count, gone after the pick)
-#   te_pa_g_law_enacting, _enacting_law  the law the home country is enacting, when covered: its stance (the goal's
-#                                        pressure)
+#   te_pa_g_law_enacting, _enacting_law  the law the home country is enacting, when covered: its stance (a labor
+#                                        law's pressure, te_pa_p_labor_law, where stance and side are one)
 #   te_pa_g_law_side_enacting            its side on that law (issue #2188, te_pa_gen_side_<law>), what counts it for
-#                                        or against
+#                                        or against, and the goal's pressure from it and its reason
 # The stances read the firm's own record too (te_pa_share, te_pa_posture, te_pa_lab, te_pa_campaign_total),
 # so run it after the turn has written those.
 te_pa_gen_law_pick = {
@@ -14996,7 +14997,7 @@ te_pa_gen_law_pick = {
 	te_pa_gen_law_pick_open = { LAW = law_agrarianism N = 3 SIDE = te_pa_gen_stance_law_agrarianism }
 	te_pa_gen_law_pick_open = { LAW = law_industry_banned N = 4 SIDE = te_pa_gen_stance_law_industry_banned }
 	te_pa_gen_law_pick_open = { LAW = law_extraction_economy N = 5 SIDE = te_pa_gen_stance_law_extraction_economy }
-	te_pa_gen_law_pick_open = { LAW = law_laissez_faire N = 6 SIDE = te_pa_gen_stance_law_laissez_faire }
+	te_pa_gen_law_pick_open = { LAW = law_laissez_faire N = 6 SIDE = te_pa_gen_side_law_laissez_faire }
 	te_pa_gen_law_pick_open = { LAW = law_cooperative_ownership N = 7 SIDE = te_pa_gen_side_law_cooperative_ownership }
 	te_pa_gen_law_pick_open = { LAW = law_command_economy N = 8 SIDE = te_pa_gen_side_law_command_economy }
 	te_pa_gen_law_pick_open = { LAW = law_no_workers_rights N = 9 SIDE = te_pa_gen_stance_law_no_workers_rights }
@@ -15052,7 +15053,7 @@ te_pa_gen_law_pick = {
 		te_pa_gen_law_pick_enacting = { LAW = law_agrarianism N = 3 SIDE = te_pa_gen_stance_law_agrarianism }
 		te_pa_gen_law_pick_enacting = { LAW = law_industry_banned N = 4 SIDE = te_pa_gen_stance_law_industry_banned }
 		te_pa_gen_law_pick_enacting = { LAW = law_extraction_economy N = 5 SIDE = te_pa_gen_stance_law_extraction_economy }
-		te_pa_gen_law_pick_enacting = { LAW = law_laissez_faire N = 6 SIDE = te_pa_gen_stance_law_laissez_faire }
+		te_pa_gen_law_pick_enacting = { LAW = law_laissez_faire N = 6 SIDE = te_pa_gen_side_law_laissez_faire }
 		te_pa_gen_law_pick_enacting = { LAW = law_cooperative_ownership N = 7 SIDE = te_pa_gen_side_law_cooperative_ownership }
 		te_pa_gen_law_pick_enacting = { LAW = law_command_economy N = 8 SIDE = te_pa_gen_side_law_command_economy }
 		te_pa_gen_law_pick_enacting = { LAW = law_no_workers_rights N = 9 SIDE = te_pa_gen_stance_law_no_workers_rights }
@@ -15128,8 +15129,8 @@ te_pa_gen_law_pick_in_force = {
 # campaign is not ended and begun again at each turn by the draw. L7: a law it may not campaign or petition for in its
 # country (te_pa_camp_law_allowed, te_pa_g_law_try the law's number, gone after the pick) is left out, so neither its
 # goal's pressure nor its stake rests on it. Issue #2188: the law is weighed by the firm's side on it (SIDE: its stance,
-# or te_pa_gen_side_<law> where the law could outlaw a cartel), so a firm never picks a law that would outlaw its own
-# cartel to campaign or petition for.
+# or te_pa_gen_side_<law> where the law could outlaw a cartel or take a charter), so a firm never picks a law that
+# would outlaw its own cartel or take its charter to campaign or petition for.
 te_pa_gen_law_pick_open = {
 	set_variable = { name = te_pa_g_law_try value = $N$ }
 	if = {
@@ -15170,8 +15171,8 @@ te_pa_gen_law_pick_open = {
 	}
 }
 
-# Scope: a company. One covered law, when the home country is enacting it: its stance (the goal's pressure) and its
-# side (SIDE, issue #2188: what its row shows, te_pa_r_stance_enacting).
+# Scope: a company. One covered law, when the home country is enacting it: its stance (a labor law's pressure) and its
+# side (SIDE, issue #2188: what its row shows, te_pa_r_stance_enacting, and the goal's pressure from it).
 te_pa_gen_law_pick_enacting = {
 	if = {
 		limit = { owner = { is_enacting_law = law_type:$LAW$ } }
@@ -58759,7 +58760,7 @@ te_pa_gen_tip_names_for = {
 		else_if = {
 			limit = { scope:te_pa_tip_law.type = law_type:law_laissez_faire }
 			ordered_company = {
-				limit = { has_variable = te_pa_init te_pa_gen_stance_law_laissez_faire > 0 }
+				limit = { has_variable = te_pa_init te_pa_gen_side_law_laissez_faire > 0 }
 				order_by = te_pa_v_power
 				max = 3
 				check_range_bounds = no
@@ -59278,7 +59279,7 @@ te_pa_gen_tip_names_against = {
 		else_if = {
 			limit = { scope:te_pa_tip_law.type = law_type:law_laissez_faire }
 			ordered_company = {
-				limit = { has_variable = te_pa_init te_pa_gen_stance_law_laissez_faire < 0 }
+				limit = { has_variable = te_pa_init te_pa_gen_side_law_laissez_faire < 0 }
 				order_by = te_pa_v_power
 				max = 3
 				check_range_bounds = no

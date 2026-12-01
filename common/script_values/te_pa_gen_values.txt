@@ -925,11 +925,21 @@ te_pa_gen_stance_enacting = {
 	}
 }
 
-# Issue #2188. Scope: a company. Its side on a law that could outlaw a cartel: its stance, but at most
-# -2 where it holds a cartel the law would outlaw (te_pa_gen_outlaws_cartel_<law>), whatever the law
+# Issue #2188. Scope: a company. Its side on a law that could outlaw a cartel or take a charter: its stance, but
+# at most -2 where it holds a cartel the law would outlaw or a charter it would take
+# (te_pa_gen_outlaws_cartel_<law>), whatever the law
 # table gives it; at most 0 while the state does not know of the cartel, since the side is shown (the
 # law's tooltip, the firm's row) and against would give it away. The readers that count a firm for or against
 # a law read it (the generator's _side).
+
+te_pa_gen_side_law_laissez_faire = {
+	value = te_pa_gen_stance_law_laissez_faire
+	if = {
+		limit = { te_pa_gen_outlaws_cartel_law_laissez_faire = yes }
+		max = 0
+		if = { limit = { var:te_pa_cartel_known ?= 1 } max = -2 }
+	}
+}
 
 te_pa_gen_side_law_cooperative_ownership = {
 	value = te_pa_gen_stance_law_cooperative_ownership
@@ -996,7 +1006,7 @@ te_pa_gen_side_enacting = {
 		else_if = { limit = { owner = { is_enacting_law = law_type:law_agrarianism } } value = te_pa_gen_stance_law_agrarianism }
 		else_if = { limit = { owner = { is_enacting_law = law_type:law_industry_banned } } value = te_pa_gen_stance_law_industry_banned }
 		else_if = { limit = { owner = { is_enacting_law = law_type:law_extraction_economy } } value = te_pa_gen_stance_law_extraction_economy }
-		else_if = { limit = { owner = { is_enacting_law = law_type:law_laissez_faire } } value = te_pa_gen_stance_law_laissez_faire }
+		else_if = { limit = { owner = { is_enacting_law = law_type:law_laissez_faire } } value = te_pa_gen_side_law_laissez_faire }
 		else_if = { limit = { owner = { is_enacting_law = law_type:law_cooperative_ownership } } value = te_pa_gen_side_law_cooperative_ownership }
 		else_if = { limit = { owner = { is_enacting_law = law_type:law_command_economy } } value = te_pa_gen_side_law_command_economy }
 		else_if = { limit = { owner = { is_enacting_law = law_type:law_no_workers_rights } } value = te_pa_gen_stance_law_no_workers_rights }
@@ -20625,7 +20635,7 @@ te_pa_gen_tip_shown = {
 		}
 		else_if = {
 			limit = { scope:te_pa_tip_law.type = law_type:law_laissez_faire }
-			if = { limit = { any_company = { has_variable = te_pa_init te_pa_gen_stance_law_laissez_faire != 0 } } value = 1 }
+			if = { limit = { any_company = { has_variable = te_pa_init te_pa_gen_side_law_laissez_faire != 0 } } value = 1 }
 		}
 		else_if = {
 			limit = { scope:te_pa_tip_law.type = law_type:law_cooperative_ownership }
@@ -20838,7 +20848,7 @@ te_pa_gen_tip_n_for = {
 		}
 		else_if = {
 			limit = { scope:te_pa_tip_law.type = law_type:law_laissez_faire }
-			every_company = { limit = { has_variable = te_pa_init te_pa_gen_stance_law_laissez_faire > 0 } add = 1 }
+			every_company = { limit = { has_variable = te_pa_init te_pa_gen_side_law_laissez_faire > 0 } add = 1 }
 		}
 		else_if = {
 			limit = { scope:te_pa_tip_law.type = law_type:law_cooperative_ownership }
@@ -21051,7 +21061,7 @@ te_pa_gen_tip_n_against = {
 		}
 		else_if = {
 			limit = { scope:te_pa_tip_law.type = law_type:law_laissez_faire }
-			every_company = { limit = { has_variable = te_pa_init te_pa_gen_stance_law_laissez_faire < 0 } add = 1 }
+			every_company = { limit = { has_variable = te_pa_init te_pa_gen_side_law_laissez_faire < 0 } add = 1 }
 		}
 		else_if = {
 			limit = { scope:te_pa_tip_law.type = law_type:law_cooperative_ownership }
@@ -21949,7 +21959,7 @@ te_pa_gen_law_index_law_mercantilism = 56
 
 # Scope: a company. Its side (-2 to 2) on the law its country's petition is about (the owner's
 # te_pa_pt_law, the law table's number): who stands for and against a petition for a law; 0 with none.
-# Its stance, or its side where the law could outlaw a cartel (te_pa_gen_side_<law>, issue #2188).
+# Its stance, or its side where the law could outlaw a cartel or take a charter (te_pa_gen_side_<law>, #2188).
 te_pa_gen_stance_petition = {
 	value = 0
 	if = { limit = { owner = { var:te_pa_pt_law ?= 1 } } value = te_pa_gen_stance_law_traditionalism }
@@ -21957,7 +21967,7 @@ te_pa_gen_stance_petition = {
 	else_if = { limit = { owner = { var:te_pa_pt_law ?= 3 } } value = te_pa_gen_stance_law_agrarianism }
 	else_if = { limit = { owner = { var:te_pa_pt_law ?= 4 } } value = te_pa_gen_stance_law_industry_banned }
 	else_if = { limit = { owner = { var:te_pa_pt_law ?= 5 } } value = te_pa_gen_stance_law_extraction_economy }
-	else_if = { limit = { owner = { var:te_pa_pt_law ?= 6 } } value = te_pa_gen_stance_law_laissez_faire }
+	else_if = { limit = { owner = { var:te_pa_pt_law ?= 6 } } value = te_pa_gen_side_law_laissez_faire }
 	else_if = { limit = { owner = { var:te_pa_pt_law ?= 7 } } value = te_pa_gen_side_law_cooperative_ownership }
 	else_if = { limit = { owner = { var:te_pa_pt_law ?= 8 } } value = te_pa_gen_side_law_command_economy }
 	else_if = { limit = { owner = { var:te_pa_pt_law ?= 9 } } value = te_pa_gen_stance_law_no_workers_rights }

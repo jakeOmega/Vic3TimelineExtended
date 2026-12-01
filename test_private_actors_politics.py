@@ -588,14 +588,17 @@ class LawTooltipTest(unittest.TestCase):
             for law in plan().laws:
                 if law.row.terms:
                     with self.subTest(side=side, law=law.key):
-                        read = (f"te_pa_gen_side_{law.key}" if law.key in gen.cfg.CARTEL_OUTLAWING
+                        read = (f"te_pa_gen_side_{law.key}" if gen.cfg.cartel_threat_kinds(law.key)
                                 else f"te_pa_gen_stance_{law.key}")
                         self.assertIn(f"every_company = {{ limit = {{ has_variable = te_pa_init "
                                       f"{read} {test} }} add = 1 }}", body)
             # the Politics section's count, which the law_tooltip self-check compares with (the side: issue #2188)
             self.assertIn(f"te_pa_gen_side_enacting {test}", block(POLITICS_VALUES, f"te_pa_side_count_{side}"))
         shown = block(self.VALUES, "te_pa_gen_tip_shown")
-        self.assertIn("any_company = { has_variable = te_pa_init te_pa_gen_stance_law_laissez_faire != 0 }", shown)
+        # a law outside the cartel tables reads its stance (Laissez-Faire, which forbids monopolies, reads a side since
+        # the second review of #2188; the side's own reads are test_pa_cartel_side.py's)
+        self.assertIn("any_company = { has_variable = te_pa_init te_pa_gen_stance_law_interventionism != 0 }", shown)
+        self.assertIn("any_company = { has_variable = te_pa_init te_pa_gen_side_law_laissez_faire != 0 }", shown)
 
     def test_the_names_are_the_most_market_power_a_side(self):
         for side, test in (("for", "> 0"), ("against", "< 0")):
@@ -605,7 +608,8 @@ class LawTooltipTest(unittest.TestCase):
                 self.assertEqual(body.count("order_by = te_pa_v_power"), len(self.ladder(body)))
                 self.assertEqual(body.count(f"max = {gen.cfg.LAW_TIP_NAMED}"), len(self.ladder(body)))
                 self.assertEqual(body.count("custom_tooltip_no_bullet = te_pa_lawtip_name"), len(self.ladder(body)))
-                self.assertIn(f"te_pa_gen_stance_law_laissez_faire {test} }}", body)
+                self.assertIn(f"te_pa_gen_stance_law_interventionism {test} }}", body)
+                self.assertIn(f"te_pa_gen_side_law_laissez_faire {test} }}", body)
                 self.assertNotIn("set_variable", body)
         self.assertEqual(gen.cfg.LAW_TIP_NAMED, 3)
 

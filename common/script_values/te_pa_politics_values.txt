@@ -535,15 +535,16 @@ te_pa_ceiling_press_censorship = 20
 te_pa_ceiling_press_stake = 10
 te_pa_ceiling_press_stake_max = 2
 
-# Company scope. The weight of its law at stake, 0 to 2: the largest of its stances on the law being enacted, the
-# worst in force and the best it could move to (§ 8.1's -2 to 2), 0 with none at stake.
+# Company scope. The weight of its law at stake, 0 to 2: the largest of its side on the law being enacted (the stake's,
+# issue #2188), its stance on the worst in force and its side on the best it could move to (§ 8.1's -2 to 2), 0 with
+# none at stake.
 te_pa_press_stake_weight = {
 	value = 0
 	if = {
 		limit = { te_pa_has_stake = yes }
 		value = te_pa_v_law_best
-		min = te_pa_v_law_enacting
-		min = { value = te_pa_v_law_enacting multiply = -1 }
+		min = te_pa_v_side_enacting
+		min = { value = te_pa_v_side_enacting multiply = -1 }
 		min = { value = te_pa_v_law_worst multiply = -1 }
 	}
 	max = te_pa_ceiling_press_stake_max

@@ -105,8 +105,11 @@ te_pa_fv_down_open = {
 te_pa_fv_opposes = {
 	te_pa_gen_side_enacting < 0
 }
+# Its cartel or its charter at stake, for the hovers' cartel line (te_pa_fv_req_down, te_pa_fv_back_terms_tt): a cartel
+# the state knows of (the second review of #2188: one it does not know of would be named by the line, and its side, the
+# price's, is held to neutral), which the law being enacted would outlaw or whose charter it would take.
 te_pa_fv_cartel_at_stake = {
-	te_pa_v_cartel > 0
+	te_pa_holds_known_cartel = yes
 	te_pa_law_threatens_cartel = yes
 }
 
