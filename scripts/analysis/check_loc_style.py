@@ -43,6 +43,7 @@ sys.path.insert(0, str(REPO_ROOT))
 sys.path.insert(0, str(REPO_ROOT / "scripts" / "analysis"))
 
 from check_player_guide_style import AI_PHRASES, AI_WORDS, _NEG_PARALLEL  # noqa: E402
+from loc_corpus import _SKIP_KEY, loc_files, prose  # noqa: E402
 from mod_state import split_loc_line  # noqa: E402
 
 LOC_DIR = REPO_ROOT / "localization" / "english"
@@ -108,23 +109,9 @@ _SCOPED = {
                      re.compile(r"(?:^|(?<=[.!?:]\s))Unlocks\b[^.]*")),
 }
 
-_MARKUP = re.compile(r"\[[^\]]*\]|\$[^$\s]*\$|@\w+!|#[A-Za-z_;:,\[\]().']+\s|#!")
 _REVIEWED = re.compile(r"#\s*REVIEWED\s+\d{4}-\d{2}-\d{2}\s*\(loc_style\)\s*:\s*\S")
-_SKIP_FILE = re.compile(r"_generated_|te_unused_|te_debug")
 _HEADLINE_PREFIX = "notification_headlines_"
-_SKIP_KEY = re.compile(r"^(?:te_debug|TE_DEBUG|te_tp_|te_tax_debug)")
-
-
-# A minus sign straight after a colour code and before a number, a data function or a spliced key
-# (`#R -[value]%#!`, the mod's negative percentages) is a sign, not a dash: dropped before the markup becomes
-# " X ", which would turn it into " X - X " for the spaced-hyphen rule (#1803).
-_SIGNED_AFTER_CODE = re.compile(r"(#[A-Za-z_;:,\[\]().']+\s)-(?=[\d\[$])")
-
-
-def prose(value: str) -> str:
-    """The value as a reader sees its words: data functions, spliced keys and
-    formatting codes replaced by a neutral token."""
-    return _MARKUP.sub(" X ", _SIGNED_AFTER_CODE.sub(r"\1", value))
+# prose(), loc_files() and the key filter live in loc_corpus.py, which every style tool reads text through.
 
 
 def lint_value(value: str) -> list:
@@ -140,10 +127,6 @@ def lint_value(value: str) -> list:
                 found.append((rule, match.group(0).strip()))
                 break
     return found
-
-
-def loc_files(loc_dir=LOC_DIR):
-    return sorted(p for p in loc_dir.glob("te_*_l_english.yml") if not _SKIP_FILE.search(p.name))
 
 
 def scan(loc_dir=LOC_DIR):
