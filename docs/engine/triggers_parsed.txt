@@ -1,4 +1,4 @@
-# Auto-generated from triggers.log (engine docs 1.15.2). Do not hand-edit. Run POST /reload after the engine regenerates the source.
+# Auto-generated from triggers.log (engine docs 1.15.3). Do not hand-edit. Run POST /reload after the engine regenerates the source.
 # Regional iterators (<any|every|random|ordered>_<type>_in_<geographic_region>) carry a fixed description: the engine dump prints unrelated script there, reshuffled on every dump.
 
 ## active_lens
@@ -8304,7 +8304,7 @@ Checks if the scoped pop has ongoing religious conversion
 ## has_or_is_contesting_state_in_state_region
 Scopes: country
 
-Check if country has a state in the state region, or is at war with a country that holds one - i.e. the region has not been settled away from it
+Check if country has a state in the state region, or opposes a country that holds one in a war or diplomatic play - i.e. the region has not been settled away from it
 **Value Type**: map_data/state_regions
 
 ## has_overlapping_interests
@@ -10837,7 +10837,7 @@ Checks if country in scope owes a obligation to event target
 ## owns_entire_or_is_contesting_state_region
 Scopes: country
 
-Check if country owns the entire region, or is at war with a country that holds a state in it - i.e. the region has not been settled away from it
+Check if country owns the entire region, or opposes a country that holds a state in it in a war or diplomatic play - i.e. the region has not been settled away from it
 **Value Type**: map_data/state_regions
 
 ## owns_entire_state_region
@@ -11838,6 +11838,11 @@ Compare a power bloc's total number of active principle levels
 power_bloc =
 {
 	total_used_principle_levels >= 10}
+
+## trade_capacity_delta
+Scopes: state
+
+Compares the unused trade capacity of a given state
 
 ## trait_value
 Scopes: character
