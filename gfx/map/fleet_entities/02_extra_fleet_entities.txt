@@ -13,8 +13,10 @@
 ### unchanged so the new ship_types render using vanilla 3D
 ### assets they reference.
 ###
-### Authoring original 3D ship art is out of scope (Paradox's
-### .mesh format is proprietary with no public exporter).
+### These clones stand in until the mod has 3D models of its
+### own (GitHub issue #2228). The .mesh files use Paradox's
+### binary asset format, which the community io_pdx_mesh
+### add-on for Blender and Maya imports and exports.
 ###################################################################
 
 
