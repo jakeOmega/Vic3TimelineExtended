@@ -323,8 +323,8 @@ class MonthTest(unittest.TestCase):
             k = site.key
             with self.subTest(site=k):
                 month = _block(EFFECTS, f"sr_site_monthly_{k}")
-                step = month.index(f"sr_site_terra_step_{k} = {{ MONTHS = 1 }}")
-                self.assertLess(step, month.index(f"sr_site_sync_{k} = yes"))
+                step = month.index(gss.terra_step_call(site, 1))
+                self.assertLess(step, month.index(gss.sync_call(k)))
                 guard = _squash(month[:step][month[:step].rindex("limit"):])
                 self.assertIn("sr_colonies_contested_enabled = yes", guard)
                 self.assertIn(f"sr_site_terra_value_{k} > 0", guard)
@@ -333,7 +333,8 @@ class MonthTest(unittest.TestCase):
         for site in TERRA:
             k, w = site.key, _w(site)
             with self.subTest(site=k):
-                step = _squash(_def(EFFECTS, f"sr_site_terra_step_{k}"))
+                # One effect for every site (KEY, WORLD, MONTHS): its body for this site, MONTHS left.
+                step = _squash(gss.effect_body(EFFECTS, f"sr_site_terra_step = {{ KEY = {k} WORLD = {w} }}"))
                 self.assertIn(f"limit = {{ sr_site_terra_rate_{k} > 0 }}", step)
                 self.assertIn(f"name = sr_world_terra_done_{w} value = {{ value = sr_site_terra_rate_{k} "
                               f"multiply = $MONTHS$ add = sr_world_terra_done_value_{w} max = sr_world_terra_full_{w} }}",
@@ -548,13 +549,13 @@ class ConsoleTest(unittest.TestCase):
         self.assertTrue(LOC["te_debug_space_race.4.i"])
         advance = _squash(_block(EFFECTS, "sr_terra_debug_advance"))
         # Every step first, then every colony's sync, so each sees its world's ten years.
-        last_step = max(advance.index(f"sr_site_terra_step_{s.key} = {{ MONTHS = 120 }}") for s in TERRA)
+        last_step = max(advance.index(gss.terra_step_call(s, 120)) for s in TERRA)
         for site in TERRA:
             k = site.key
             with self.subTest(site=k):
                 self.assertIn(f"if = {{ limit = {{ global_var:sr_site_holder_{k} ?= this }} "
-                              f"sr_site_terra_step_{k} = {{ MONTHS = 120 }} }}", advance)
-                sync = f"if = {{ limit = {{ has_global_variable = sr_colony_{k} }} sr_site_sync_{k} = yes }}"
+                              f"{gss.terra_step_call(site, 120)} }}", advance)
+                sync = f"if = {{ limit = {{ has_global_variable = sr_colony_{k} }} {gss.sync_call(k)} }}"
                 self.assertIn(sync, advance)
                 self.assertGreater(advance.index(sync), last_step)
 
