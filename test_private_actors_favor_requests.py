@@ -152,7 +152,7 @@ class PeacePriceTest(unittest.TestCase):
     def test_the_numbers_and_terms(self):
         n = numbers()
         self.assertEqual((n["te_pa_fv_peace_base"], n["te_pa_fv_peace_years"]), (15, 5))
-        self.assertEqual((n["te_pa_fv_peace_patern"], n["te_pa_fv_peace_open"], n["te_pa_fv_peace_forbidden"]),
+        self.assertEqual((n["te_pa_fv_peace_patern"], n["te_pa_fv_peace_lawful"], n["te_pa_fv_peace_forbidden"]),
                          (0.5, 0.5, -0.25))
         against = flat(block(VA, "te_pa_fv_peace_against"))
         self.assertIn("limit = { te_pa_v_patern < 0 } add = te_pa_fv_peace_patern", against)
@@ -169,7 +169,7 @@ class PeacePriceTest(unittest.TestCase):
         self.assertEqual(price(-0.25), 11)  # Right to Associate, or a court's bar: 11.25
         self.assertEqual(price(0.5 - 0.25), 19)  # 18.75
         # Combination Acts, Paternalism below 0, Grievance 3: 34.5
-        self.assertEqual(price(n["te_pa_fv_peace_open"] + n["te_pa_fv_peace_patern"] + 3 * n["te_pa_fv_griev_step"]), 35)
+        self.assertEqual(price(n["te_pa_fv_peace_lawful"] + n["te_pa_fv_peace_patern"] + 3 * n["te_pa_fv_griev_step"]), 35)
 
     def test_greyed_where_no_strike_can_be_broken(self):
         row = flat(block(TR, "te_pa_fv_can_peace_row"))

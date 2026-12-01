@@ -190,6 +190,18 @@ class ChanceReadTest(unittest.TestCase):
         # only the picks some caller reads are generated
         picks = set(re.findall(r"(?m)^(te_pa_gen_\w+_mv_(?:for|against)) = \{", effects))
         self.assertEqual(picks, {"te_pa_gen_camp_mv_for", "te_pa_gen_camp_mv_against", "te_pa_gen_pt_mv_against"})
+        # ordered_political_movement is a country's effect: a company's pick goes through its owner, and the petition
+        # box's, a country's own, runs as it is. In company scope each pick logged "Wrong scope for effect: company,
+        # expected country" and found no movement, so no campaign paid a movement or showed the one against it
+        # (609 lines in an evening's play, 2026-12-01).
+        for side in ("for", "against"):
+            body = block(GEN_EFFECTS, f"te_pa_gen_camp_mv_{side}")
+            self.assertGreater(body.count("ordered_political_movement"), 10)
+            self.assertEqual(body.count("ordered_political_movement"),
+                             body.count("owner = { ordered_political_movement"))
+        petition = block(GEN_EFFECTS, "te_pa_gen_pt_mv_against")
+        self.assertGreater(petition.count("ordered_political_movement"), 10)
+        self.assertNotIn("owner = { ordered_political_movement", petition)
 
 
 class CampaignStateTest(unittest.TestCase):
