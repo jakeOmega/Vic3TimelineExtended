@@ -1063,8 +1063,12 @@ changes nothing.
 
 You spend Favor on the Favors card of a firm's page. A firm with the Favor
 does what you ask; nothing is rolled. Each request's hover gives its price
-term by term, and one more tenth for each point of the firm's Grievance; no
-price is above 100, the most Favor a firm can hold:
+term by term, and one more tenth for each point of the firm's Grievance. Under
+Neocameralism every price is then halved, under Contracted Administration cut
+by a quarter, and under both cut to a quarter: the laws that bring firms into
+the state, and make their Connections count for more in court, make their
+favors cheaper. No price is below 1 or above 100, the most Favor a firm can
+hold:
 
 | Request | What the firm does | Price |
 |---|---|---|
