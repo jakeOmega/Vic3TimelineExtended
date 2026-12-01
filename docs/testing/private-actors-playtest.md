@@ -2206,3 +2206,29 @@ the era would not give you (`set_institution_investment_level`, the laws, a firm
     logs `TE_SELF_CHECK OK court_cartel_ministry level=N read=5N`, and one under Pro-Labor or Pro-Capital Ministry of
     Labor at 2 levels or more `TE_SELF_CHECK OK court_labor_ministry` with `read` at 5 or -5 times the level. A
     BROKEN line names the fallback (§ Self-checks).
+
+### pa5: laws that bring firms into the state make their favors cheaper (items 428 to 431; 2026-12-01)
+
+Every request's Favor price is multiplied by the laws' script-only `country_firm_favor_price_mult` (private_actors.md
+§ Favor, "The laws' discount"): Neocameralism -50%, Contracted Administration -25%, together -75%, after the request's
+own terms and their floor of half the base, before the rounding; no price below 1 or above 100. The read is the one
+the Connections weight makes (a law's line through `modifier:` on the country), so there is no self-check. Use the
+console for the laws (`activate_law`) and a firm's Favor (`te_pa_fv`).
+
+428. **The laws show it.** Hover Neocameralism and Contracted Administration in the law panel: each lists "Favor Price
+    of Requests to Firms" at -50% and -25%, in green, under its "Weight of Firms’ Connections in Court" line, with
+    the description on hover.
+429. **The prices and the line.** With no such law, note each request's price on a firm's Favors card and Invest Here
+    on a state's card. Enact Neocameralism: every price on the card is half (rounded), and each button's hover ends,
+    after Grievance, with "The whole price 50% less under our laws"; add Contracted Administration: a quarter, "75%
+    less". A firm holding less than the old price and at least the new one can now be asked (the button no longer
+    greyed for "It holds the Favor this asks"); the ledger's line for the request prints the price paid, and the
+    firm's Favor falls by that much.
+430. **The holds.** Under Contracted Administration alone, a chartered cartel at strength 100 seeking Dominance (180
+    before the law) still reads 100 with the note "held to its most"; under Neocameralism it reads 90 with no note.
+    Under both, Stand Down from a firm at stance -1 reads 3 (2.5), never 0; no line "held to its least" shows (it
+    would only below the guard).
+431. **An AI government.** In an observer run, or with the console's AI tag on a Neocameralism country, an AI
+    government's Favor ledger lines (Back This Law, Ease the Cartel, Back the Groups in Government, Invest Here,
+    Keep the Peace) show the discounted price as their size, and it asks Invest Here from a firm at 45 Favor or more
+    as before.

@@ -5462,6 +5462,9 @@ law_neocameralism = {
 		# Private Actors (pa5): a firm's Connections count for more in court (te_pa_case_conn_weight_value):
 		# the state is a joint-stock corporation, and its shareholders control the government
 		country_firm_connections_in_court_mult = 1
+		# Private Actors (pa5): every request to a firm costs less Favor (te_pa_fv_law_factor): the state is a
+		# joint-stock corporation whose shareholders control government, so the firms are asked from inside the house
+		country_firm_favor_price_mult = -0.5
 	}
 
 	ai_will_do = {
@@ -5770,6 +5773,9 @@ law_contracted_administration = {
 		# Private Actors (pa5): a firm's Connections count for more in court (te_pa_case_conn_weight_value):
 		# private firms carry out the state's administration under contract
 		country_firm_connections_in_court_mult = 0.5
+		# Private Actors (pa5): every request to a firm costs less Favor (te_pa_fv_law_factor): private firms already
+		# carry out the state's administration under contract
+		country_firm_favor_price_mult = -0.25
 	}
 
 	ai_enact_weight_modifier = {

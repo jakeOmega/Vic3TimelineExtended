@@ -375,12 +375,14 @@ class PriceTest(unittest.TestCase):
         for req, base in (("ease", "te_pa_fv_ease_base_value"), ("down", "te_pa_fv_down_base"),
                           ("back", "te_pa_fv_back_base"), ("gov", "te_pa_fv_gov_base")):
             with self.subTest(request=req):
+                # pa5: times the laws' factor after the floor, before the rounding (test_private_actors_favor_price.py)
                 self.assertEqual(self.values[f"te_pa_fv_price_{req}_full"],
                                  f"value = te_pa_fv_{req}_against add = 1 min = te_pa_fv_mult_floor "
-                                 f"multiply = {base} round = yes")
+                                 f"multiply = {base} multiply = te_pa_fv_law_factor round = yes")
                 # review, finding 8: held to Favor's most, Grievance included, and the hover says so when it holds
+                # pa5: and to at least 1, so the laws' discount never rounds a request to nothing
                 self.assertEqual(self.values[f"te_pa_fv_price_{req}"],
-                                 f"value = te_pa_fv_price_{req}_full max = te_pa_favor_max")
+                                 f"value = te_pa_fv_price_{req}_full min = te_pa_fv_price_least max = te_pa_favor_max")
                 self.assertIn("add = te_pa_fv_griev_against", self.values[f"te_pa_fv_{req}_against"])
                 self.assertEqual(self.values[f"te_pa_fv_by_{req}"], f"value = te_pa_fv_price_{req} multiply = -1")
         self.assertEqual(self.n["te_pa_fv_mult_floor"], 0.5)
@@ -507,7 +509,12 @@ class PriceTest(unittest.TestCase):
         self.assertEqual(self.price(60, n["te_pa_fv_ease_lawful"] + n["te_pa_fv_ease_charter"]), 100)
         self.assertEqual(self.price(n["te_pa_fv_back_base"], 3 + 1 + 20 * n["te_pa_fv_griev_step"]), 100)
         cap = flat(block(FX, "te_pa_fv_cap_tt"))
-        self.assertEqual(cap, "if = { limit = { te_pa_fv_price_$REQ$_full > te_pa_favor_max } "
+        # pa5: the laws' line first (test_private_actors_favor_price.py), then the holds
+        self.assertEqual(cap, "if = { limit = { te_pa_fv_law_part < 0 } custom_tooltip = te_pa_fv_t_law_less_tt } "
+                              "else_if = { limit = { te_pa_fv_law_part > 0 } custom_tooltip = te_pa_fv_t_law_more_tt } "
+                              "if = { limit = { te_pa_fv_price_$REQ$_full < te_pa_fv_price_least } "
+                              "custom_tooltip = te_pa_fv_least_tt } "
+                              "if = { limit = { te_pa_fv_price_$REQ$_full > te_pa_favor_max } "
                               "custom_tooltip = te_pa_fv_cap_tt }")
         for req, terms in (("ease", "te_pa_fv_ease_terms_tt"), ("down", "te_pa_fv_req_down"),
                            ("back", "te_pa_fv_back_terms_tt"), ("gov", "te_pa_fv_gov_terms_tt")):

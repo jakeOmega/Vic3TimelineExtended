@@ -1059,9 +1059,23 @@ te_pa_fv_gov_terms_tt = {
 	te_pa_fv_cap_tt = { REQ = gov }
 }
 
-# Company scope. Review, finding 8: where the terms above come to more than Favor's most, the price is held to it,
-# and the hover says that is what it pays.
+# Company scope. The end of every request's price in words, in the order the price is worked: the laws' part (pa5,
+# te_pa_fv_law_factor: a line only where it is not 0), then the holds: to 1 where the laws' discount would round it
+# lower (pa5, te_pa_fv_price_least), and, review finding 8, to Favor's most where the terms above come to more (the
+# hover says that is what it pays). All read the price as discounted.
 te_pa_fv_cap_tt = {
+	if = {
+		limit = { te_pa_fv_law_part < 0 }
+		custom_tooltip = te_pa_fv_t_law_less_tt
+	}
+	else_if = {
+		limit = { te_pa_fv_law_part > 0 }
+		custom_tooltip = te_pa_fv_t_law_more_tt
+	}
+	if = {
+		limit = { te_pa_fv_price_$REQ$_full < te_pa_fv_price_least }
+		custom_tooltip = te_pa_fv_least_tt
+	}
 	if = {
 		limit = { te_pa_fv_price_$REQ$_full > te_pa_favor_max }
 		custom_tooltip = te_pa_fv_cap_tt
