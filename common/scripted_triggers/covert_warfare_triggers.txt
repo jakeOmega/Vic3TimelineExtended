@@ -557,9 +557,12 @@ covert_can_watch = {
 # section (covert_catch_policy_sgui) and read where the roll hands a catch to
 # its target (covert_ops_roll_detection_all):
 #   0 or none  ask (covert_warfare.3)
-#   1          ask about severe operations only, expose the rest
+#   1          Expose most: ask about severe operations only, expose the rest
 #   2          always expose
 #   3          always watch
+#   4          Watch most: ask about severe operations only, watch the rest
+#              (2026-12-01). It turns on the operation, so the roll tests
+#              it beside this trigger rather than in it.
 # Exposures it orders shore up our counterintelligence as their follow-up.
 # Scope: the target
 covert_catch_policy_watches = {

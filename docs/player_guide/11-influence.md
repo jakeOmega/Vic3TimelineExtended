@@ -281,7 +281,7 @@ The sections below are open by default:
 | Operations | Open | A warning while funding is 0, or "No operations running" (hover it for how to launch one). Then the Detection Risk every operation shares (base risk, Funding Stealth, Efficiency Factor), and a row for each running operation: the target's flag, its icon, its name and target (hover it for what it does), its phase, its own Detection Risk (hover it for the breakdown), what its exposure would count as, the priority stepper and Stand down. |
 | Funding | Open | A line while funded with nothing running, the Level stepper, and the Funding Levels table: each level's Stealth, Capacity and weekly cost, with your level's row shaded gold. |
 | Agent Networks | Open, once you have a network | A table with a line for each network: the target's flag (hover it for the country, click it to open the country) and name, its strength with a bar and an arrow for growing or decaying, your operations there, the head start a new one would get, and what it reports (None, Partial or Full; hover it for the report). Hover the name for what the network adds to catching that country's operations. |
-| Counterintelligence | Open | Unused slots redirected, your funding bonus and your economic, military and ideological defense, each with its breakdown on hover; the standing order for caught foreign operations (Ask, Ask if severe, Expose or Watch; click to change it); then Last Caught while an exposure stands. |
+| Counterintelligence | Open | Unused slots redirected, your funding bonus and your economic, military and ideological defense, each with its breakdown on hover; the standing order for caught foreign operations (Ask, Expose most, Expose, Watch or Watch most; click to change it); then Last Caught while an exposure stands. |
 | Known Foreign Operations | Open, while you are watching an operation | A row for each foreign operation you caught and let run: its sponsor's flag and name, the operation, the months you have watched it and an Expose button. |
 
 The "?" at the right of the tab's header, and at the top of the journal entry, opens the Help page, How Covert Warfare Works. It explains operations,
@@ -585,11 +585,11 @@ The three exposures differ in what follows once the exposure is settled:
 
 A notification reports the follow-up once it lands. If you would rather not be
 asked each time, the Counterintelligence section's standing order settles every
-catch for you: Ask (the event each time), Ask if severe (the event only for the
-severe operations, the rest exposed), Expose (every catch exposed, shoring up)
-or Watch (every catch let run, with a notification, and listed under Known
-Foreign Operations). The notifications sit in one group, Counterintelligence,
-which Message Settings can mute.
+catch for you: Ask (the event each time), Expose (every catch exposed, shoring
+up), Watch (every catch let run, with a notification, and listed under Known
+Foreign Operations), or Expose most and Watch most, which bring you the event
+only for severe operations and expose or watch the rest. The notifications sit
+in one group, Counterintelligence, which Message Settings can mute.
 
 Exposing makes the operation public: you answer for it as described under
 [Detection and exposure](#detection-and-exposure), and the operation ends. It
