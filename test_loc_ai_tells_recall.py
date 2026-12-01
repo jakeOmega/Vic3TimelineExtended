@@ -93,8 +93,10 @@ class RecallTests(unittest.TestCase):
     # The spec's floor is the builder's call, "a floor against regressions, not a target". Measured on
     # 2026-12-01: 28.3% of "before" keys flagged against 15.5% of "after" (1.83x). Layer 1 (9.7% / 1.2%)
     # and the shape detectors (15.9% / 2.5%) separate the two sides several times over, and each has its
-    # own floor. The repetition detectors go the other way (6.6% / 12.5%): they flag the approved text's
-    # own repeated motifs ("the duty officer", "my working life") and its documentary register.
+    # own floor. The repetition detectors go the other way (6.7% / 13.2%): they flag the approved text's
+    # own repeated motifs ("the duty officer", "my working life") and its documentary register. The owner
+    # (2026-12-01): the rewrite is an improvement overall but not along every axis, and those motifs are
+    # mostly bad repetition. So no floor holds the repetition detectors to favor the old text.
     MIN_SEPARATION = 1.5
 
     def test_rewrite_before_flagged_more_often(self):
