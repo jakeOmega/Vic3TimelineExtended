@@ -24,11 +24,14 @@ te_jmap_measure_at is a ladder of literal positions, 0 to TRIM_MAX, each a call 
 **Families** (2026-11-30: the game hangs at load past about 8,190 scripted effects, so the Map Room keeps few).
 Maps whose measured states differ in one token alone (the figure their `where` names: `state_population > 0`,
 `has_variable = te_dg_gini`) share one parameterized effect per job: te_jmap_range_<family>,
-te_jmap_measure_<family> and te_jmap_rank_<family> (_mid on a map with a meaningful midpoint), called with MAP (the
-map), FIGURE (that token) and, for _mid, MID (the midpoint). FAMILIES lists the shapes; a map whose `where` fits none
-keeps effects of its own, te_jmap_range_<map> and the rest. A family's range reaches its measure through
-te_jmap_measure_at_family, the same ladder with the family and the figure passed on. range_call, measure_call and
-rank_call give the call that does each job for a map, wherever the generator or a test needs it.
+te_jmap_family_measure_<family> and te_jmap_rank_<family> (_mid on a map with a meaningful midpoint), called with MAP
+(the map), FIGURE (that token) and, for _mid, MID (the midpoint). FAMILIES lists the shapes; a map whose `where` fits
+none keeps effects of its own, te_jmap_range_<map> and the rest. A family's range reaches its measure through
+te_jmap_family_measure_at, the same ladder with the family and the figure passed on. The family measures are named
+apart from te_jmap_measure_<map> because both ladders call their measure by a name built from an argument
+(te_jmap_measure_$MAP$, te_jmap_family_measure_$FAMILY$), and script_argument_audit reads such a call as reaching
+every effect its name's pattern matches. range_call, measure_call and rank_call give the call that does each job for a
+map, wherever the generator or a test needs it.
 
 A map a system's own entry draws too (entry: Emissions, Grandeur) is measured twice. te_jmap_range_<map> stays the
 entry's: the whole world, the default trim, whatever the Map Room's options, each month. Its twin
@@ -595,15 +598,16 @@ def measure_call(scale):
     """The effect that takes a map's two ends at a place, as te_jmap_measure_at's ladder calls it, K aside."""
     fam = family(scale)
     if fam:
-        return _call(f"te_jmap_measure_{fam[0]}", MAP=scale["name"], FIGURE=fam[1])
+        return _call(f"te_jmap_family_measure_{fam[0]}", MAP=scale["name"], FIGURE=fam[1])
     return _call(f"te_jmap_measure_{scale['name']}")
 
 
 def measure_at_call(scale):
-    """A map's range's call of the ladder of literal positions (te_jmap_measure_at, or _family for a family's)."""
+    """A map's range's call of the ladder of literal positions (te_jmap_measure_at, or te_jmap_family_measure_at for
+    a family's)."""
     fam = family(scale)
     if fam:
-        return _call("te_jmap_measure_at_family", FAMILY=fam[0], MAP=scale["name"], FIGURE=fam[1])
+        return _call("te_jmap_family_measure_at", FAMILY=fam[0], MAP=scale["name"], FIGURE=fam[1])
     return _call("te_jmap_measure_at", MAP=scale["name"])
 
 
@@ -1369,22 +1373,23 @@ def render_effects():
     lines += _sv("te_jmap_measure_at", _measure_at("te_jmap_measure_$MAP$ = {{ K = {k} }}"))
     names = {s["name"] for s in SCALES}
     for name in FAMILIES:
-        if names & {name, name + "_mid", "at_family"}:
+        if names & {name, name + "_mid"}:
             raise ValueError(f"a map named like the family {name}'s effects: rename one")
     lines += ["", "# The same ladder for a family's range (the generator's Families): FAMILY, MAP and FIGURE passed on."]
-    lines += _sv("te_jmap_measure_at_family",
-                 _measure_at("te_jmap_measure_$FAMILY$ = {{ MAP = $MAP$ FIGURE = $FIGURE$ K = {k} }}"))
+    lines += _sv("te_jmap_family_measure_at",
+                 _measure_at("te_jmap_family_measure_$FAMILY$ = {{ MAP = $MAP$ FIGURE = $FIGURE$ K = {k} }}"))
     own = [s for s in SCALES if fitted(s) and range_name(s) == s["name"]]
     for name in FAMILIES:
         members = _family_members(own, name)
         if not members:
             continue
         stand = _family_scale(name, members)
-        at = _call("te_jmap_measure_at_family", FAMILY=name, MAP="$MAP$", FIGURE="$FIGURE$")
+        at = _call("te_jmap_family_measure_at", FAMILY=name, MAP="$MAP$", FIGURE="$FIGURE$")
         lines += [""] + _family_note(name, members, "its range") + ["# The Map Room's range, under its options."]
         lines += _sv(f"te_jmap_range_{name}", _range_body(stand, at))
         lines += ["# Its two ends: the state K places from the top, and from the bottom."]
-        lines += _sv(f"te_jmap_measure_{name}", _measure(stand, "input", "hi") + _measure(stand, "input_neg", "lo"))
+        lines += _sv(f"te_jmap_family_measure_{name}",
+                     _measure(stand, "input", "hi") + _measure(stand, "input_neg", "lo"))
     for scale in own:
         if family(scale):
             continue

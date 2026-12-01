@@ -482,10 +482,12 @@ which is what the Map Room showed before it had options.
   the engine does.
 - **Families (2026-11-30).** The game stops loading once vanilla and the mods define about 8,190 scripted effects,
   so maps whose measured states differ in one token alone share one parameterized effect per job (the generator's
-  `FAMILIES`): `te_jmap_range_<family>`, `te_jmap_measure_<family>` and `te_jmap_rank_<family>` (`_mid` on a map with
+  `FAMILIES`): `te_jmap_range_<family>`, `te_jmap_family_measure_<family>` and `te_jmap_rank_<family>` (`_mid` on a map with
   a meaningful midpoint), called with `MAP`, `FIGURE` (the one token of the map's `where`: `state_population` in
   `state_population > 0`, `te_dg_gini` in `has_variable = te_dg_gini`) and, for `_mid`, `MID`. A family's range
-  reaches its measure through `te_jmap_measure_at_family`, the same ladder passing those on. Five families hold 64 of
+  reaches its measure through `te_jmap_family_measure_at`, the same ladder passing those on (named apart from
+  `te_jmap_measure_*`: both ladders call their measure by a name built from an argument, and `script_argument_audit`
+  reads such a call as reaching every effect its name's pattern matches). Five families hold 64 of
   the 78 ranges the Map Room reads (every class map among them); a map whose `where` fits none, and each entry's own
   range, keep effects of their own, `te_jmap_range_<map>` and the rest. The generator's `range_call`, `measure_call`
   and `rank_call` name the call that does each job for a map, and the tests run each map through it.

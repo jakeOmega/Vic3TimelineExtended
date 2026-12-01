@@ -429,7 +429,7 @@ class RangesTest(unittest.TestCase):
         # te_jmap_measure_at: K = 0 .. TRIM_MAX, each taken while the trim is below the next whole number, and
         # nothing at all where no state has a figure; a family's ladder the same, passing the family's arguments on
         for name, call in (("te_jmap_measure_at", r"te_jmap_measure_\$MAP\$ = \{ K = (\d+) \}"),
-                           ("te_jmap_measure_at_family", r"te_jmap_measure_\$FAMILY\$ = \{ MAP = \$MAP\$ "
+                           ("te_jmap_family_measure_at", r"te_jmap_family_measure_\$FAMILY\$ = \{ MAP = \$MAP\$ "
                                                          r"FIGURE = \$FIGURE\$ K = (\d+) \}")):
             ladder = effect_body(self.text, name)
             calls = re.findall(r"(?:limit = \{ te_jmap_cut < (\d+) \}|else = \{)\s*" + call, ladder)

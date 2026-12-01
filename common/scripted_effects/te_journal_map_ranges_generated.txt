@@ -346,331 +346,331 @@ te_jmap_measure_at = {
 }
 
 # The same ladder for a family's range (the generator's Families): FAMILY, MAP and FIGURE passed on.
-te_jmap_measure_at_family = {
+te_jmap_family_measure_at = {
 	if = {
 		limit = { te_jmap_states > 0 }
 		if = {
 			limit = { te_jmap_cut < 1 }
-			te_jmap_measure_$FAMILY$ = { MAP = $MAP$ FIGURE = $FIGURE$ K = 0 }
+			te_jmap_family_measure_$FAMILY$ = { MAP = $MAP$ FIGURE = $FIGURE$ K = 0 }
 		}
 		else_if = {
 			limit = { te_jmap_cut < 2 }
-			te_jmap_measure_$FAMILY$ = { MAP = $MAP$ FIGURE = $FIGURE$ K = 1 }
+			te_jmap_family_measure_$FAMILY$ = { MAP = $MAP$ FIGURE = $FIGURE$ K = 1 }
 		}
 		else_if = {
 			limit = { te_jmap_cut < 3 }
-			te_jmap_measure_$FAMILY$ = { MAP = $MAP$ FIGURE = $FIGURE$ K = 2 }
+			te_jmap_family_measure_$FAMILY$ = { MAP = $MAP$ FIGURE = $FIGURE$ K = 2 }
 		}
 		else_if = {
 			limit = { te_jmap_cut < 4 }
-			te_jmap_measure_$FAMILY$ = { MAP = $MAP$ FIGURE = $FIGURE$ K = 3 }
+			te_jmap_family_measure_$FAMILY$ = { MAP = $MAP$ FIGURE = $FIGURE$ K = 3 }
 		}
 		else_if = {
 			limit = { te_jmap_cut < 5 }
-			te_jmap_measure_$FAMILY$ = { MAP = $MAP$ FIGURE = $FIGURE$ K = 4 }
+			te_jmap_family_measure_$FAMILY$ = { MAP = $MAP$ FIGURE = $FIGURE$ K = 4 }
 		}
 		else_if = {
 			limit = { te_jmap_cut < 6 }
-			te_jmap_measure_$FAMILY$ = { MAP = $MAP$ FIGURE = $FIGURE$ K = 5 }
+			te_jmap_family_measure_$FAMILY$ = { MAP = $MAP$ FIGURE = $FIGURE$ K = 5 }
 		}
 		else_if = {
 			limit = { te_jmap_cut < 7 }
-			te_jmap_measure_$FAMILY$ = { MAP = $MAP$ FIGURE = $FIGURE$ K = 6 }
+			te_jmap_family_measure_$FAMILY$ = { MAP = $MAP$ FIGURE = $FIGURE$ K = 6 }
 		}
 		else_if = {
 			limit = { te_jmap_cut < 8 }
-			te_jmap_measure_$FAMILY$ = { MAP = $MAP$ FIGURE = $FIGURE$ K = 7 }
+			te_jmap_family_measure_$FAMILY$ = { MAP = $MAP$ FIGURE = $FIGURE$ K = 7 }
 		}
 		else_if = {
 			limit = { te_jmap_cut < 9 }
-			te_jmap_measure_$FAMILY$ = { MAP = $MAP$ FIGURE = $FIGURE$ K = 8 }
+			te_jmap_family_measure_$FAMILY$ = { MAP = $MAP$ FIGURE = $FIGURE$ K = 8 }
 		}
 		else_if = {
 			limit = { te_jmap_cut < 10 }
-			te_jmap_measure_$FAMILY$ = { MAP = $MAP$ FIGURE = $FIGURE$ K = 9 }
+			te_jmap_family_measure_$FAMILY$ = { MAP = $MAP$ FIGURE = $FIGURE$ K = 9 }
 		}
 		else_if = {
 			limit = { te_jmap_cut < 11 }
-			te_jmap_measure_$FAMILY$ = { MAP = $MAP$ FIGURE = $FIGURE$ K = 10 }
+			te_jmap_family_measure_$FAMILY$ = { MAP = $MAP$ FIGURE = $FIGURE$ K = 10 }
 		}
 		else_if = {
 			limit = { te_jmap_cut < 12 }
-			te_jmap_measure_$FAMILY$ = { MAP = $MAP$ FIGURE = $FIGURE$ K = 11 }
+			te_jmap_family_measure_$FAMILY$ = { MAP = $MAP$ FIGURE = $FIGURE$ K = 11 }
 		}
 		else_if = {
 			limit = { te_jmap_cut < 13 }
-			te_jmap_measure_$FAMILY$ = { MAP = $MAP$ FIGURE = $FIGURE$ K = 12 }
+			te_jmap_family_measure_$FAMILY$ = { MAP = $MAP$ FIGURE = $FIGURE$ K = 12 }
 		}
 		else_if = {
 			limit = { te_jmap_cut < 14 }
-			te_jmap_measure_$FAMILY$ = { MAP = $MAP$ FIGURE = $FIGURE$ K = 13 }
+			te_jmap_family_measure_$FAMILY$ = { MAP = $MAP$ FIGURE = $FIGURE$ K = 13 }
 		}
 		else_if = {
 			limit = { te_jmap_cut < 15 }
-			te_jmap_measure_$FAMILY$ = { MAP = $MAP$ FIGURE = $FIGURE$ K = 14 }
+			te_jmap_family_measure_$FAMILY$ = { MAP = $MAP$ FIGURE = $FIGURE$ K = 14 }
 		}
 		else_if = {
 			limit = { te_jmap_cut < 16 }
-			te_jmap_measure_$FAMILY$ = { MAP = $MAP$ FIGURE = $FIGURE$ K = 15 }
+			te_jmap_family_measure_$FAMILY$ = { MAP = $MAP$ FIGURE = $FIGURE$ K = 15 }
 		}
 		else_if = {
 			limit = { te_jmap_cut < 17 }
-			te_jmap_measure_$FAMILY$ = { MAP = $MAP$ FIGURE = $FIGURE$ K = 16 }
+			te_jmap_family_measure_$FAMILY$ = { MAP = $MAP$ FIGURE = $FIGURE$ K = 16 }
 		}
 		else_if = {
 			limit = { te_jmap_cut < 18 }
-			te_jmap_measure_$FAMILY$ = { MAP = $MAP$ FIGURE = $FIGURE$ K = 17 }
+			te_jmap_family_measure_$FAMILY$ = { MAP = $MAP$ FIGURE = $FIGURE$ K = 17 }
 		}
 		else_if = {
 			limit = { te_jmap_cut < 19 }
-			te_jmap_measure_$FAMILY$ = { MAP = $MAP$ FIGURE = $FIGURE$ K = 18 }
+			te_jmap_family_measure_$FAMILY$ = { MAP = $MAP$ FIGURE = $FIGURE$ K = 18 }
 		}
 		else_if = {
 			limit = { te_jmap_cut < 20 }
-			te_jmap_measure_$FAMILY$ = { MAP = $MAP$ FIGURE = $FIGURE$ K = 19 }
+			te_jmap_family_measure_$FAMILY$ = { MAP = $MAP$ FIGURE = $FIGURE$ K = 19 }
 		}
 		else_if = {
 			limit = { te_jmap_cut < 21 }
-			te_jmap_measure_$FAMILY$ = { MAP = $MAP$ FIGURE = $FIGURE$ K = 20 }
+			te_jmap_family_measure_$FAMILY$ = { MAP = $MAP$ FIGURE = $FIGURE$ K = 20 }
 		}
 		else_if = {
 			limit = { te_jmap_cut < 22 }
-			te_jmap_measure_$FAMILY$ = { MAP = $MAP$ FIGURE = $FIGURE$ K = 21 }
+			te_jmap_family_measure_$FAMILY$ = { MAP = $MAP$ FIGURE = $FIGURE$ K = 21 }
 		}
 		else_if = {
 			limit = { te_jmap_cut < 23 }
-			te_jmap_measure_$FAMILY$ = { MAP = $MAP$ FIGURE = $FIGURE$ K = 22 }
+			te_jmap_family_measure_$FAMILY$ = { MAP = $MAP$ FIGURE = $FIGURE$ K = 22 }
 		}
 		else_if = {
 			limit = { te_jmap_cut < 24 }
-			te_jmap_measure_$FAMILY$ = { MAP = $MAP$ FIGURE = $FIGURE$ K = 23 }
+			te_jmap_family_measure_$FAMILY$ = { MAP = $MAP$ FIGURE = $FIGURE$ K = 23 }
 		}
 		else_if = {
 			limit = { te_jmap_cut < 25 }
-			te_jmap_measure_$FAMILY$ = { MAP = $MAP$ FIGURE = $FIGURE$ K = 24 }
+			te_jmap_family_measure_$FAMILY$ = { MAP = $MAP$ FIGURE = $FIGURE$ K = 24 }
 		}
 		else_if = {
 			limit = { te_jmap_cut < 26 }
-			te_jmap_measure_$FAMILY$ = { MAP = $MAP$ FIGURE = $FIGURE$ K = 25 }
+			te_jmap_family_measure_$FAMILY$ = { MAP = $MAP$ FIGURE = $FIGURE$ K = 25 }
 		}
 		else_if = {
 			limit = { te_jmap_cut < 27 }
-			te_jmap_measure_$FAMILY$ = { MAP = $MAP$ FIGURE = $FIGURE$ K = 26 }
+			te_jmap_family_measure_$FAMILY$ = { MAP = $MAP$ FIGURE = $FIGURE$ K = 26 }
 		}
 		else_if = {
 			limit = { te_jmap_cut < 28 }
-			te_jmap_measure_$FAMILY$ = { MAP = $MAP$ FIGURE = $FIGURE$ K = 27 }
+			te_jmap_family_measure_$FAMILY$ = { MAP = $MAP$ FIGURE = $FIGURE$ K = 27 }
 		}
 		else_if = {
 			limit = { te_jmap_cut < 29 }
-			te_jmap_measure_$FAMILY$ = { MAP = $MAP$ FIGURE = $FIGURE$ K = 28 }
+			te_jmap_family_measure_$FAMILY$ = { MAP = $MAP$ FIGURE = $FIGURE$ K = 28 }
 		}
 		else_if = {
 			limit = { te_jmap_cut < 30 }
-			te_jmap_measure_$FAMILY$ = { MAP = $MAP$ FIGURE = $FIGURE$ K = 29 }
+			te_jmap_family_measure_$FAMILY$ = { MAP = $MAP$ FIGURE = $FIGURE$ K = 29 }
 		}
 		else_if = {
 			limit = { te_jmap_cut < 31 }
-			te_jmap_measure_$FAMILY$ = { MAP = $MAP$ FIGURE = $FIGURE$ K = 30 }
+			te_jmap_family_measure_$FAMILY$ = { MAP = $MAP$ FIGURE = $FIGURE$ K = 30 }
 		}
 		else_if = {
 			limit = { te_jmap_cut < 32 }
-			te_jmap_measure_$FAMILY$ = { MAP = $MAP$ FIGURE = $FIGURE$ K = 31 }
+			te_jmap_family_measure_$FAMILY$ = { MAP = $MAP$ FIGURE = $FIGURE$ K = 31 }
 		}
 		else_if = {
 			limit = { te_jmap_cut < 33 }
-			te_jmap_measure_$FAMILY$ = { MAP = $MAP$ FIGURE = $FIGURE$ K = 32 }
+			te_jmap_family_measure_$FAMILY$ = { MAP = $MAP$ FIGURE = $FIGURE$ K = 32 }
 		}
 		else_if = {
 			limit = { te_jmap_cut < 34 }
-			te_jmap_measure_$FAMILY$ = { MAP = $MAP$ FIGURE = $FIGURE$ K = 33 }
+			te_jmap_family_measure_$FAMILY$ = { MAP = $MAP$ FIGURE = $FIGURE$ K = 33 }
 		}
 		else_if = {
 			limit = { te_jmap_cut < 35 }
-			te_jmap_measure_$FAMILY$ = { MAP = $MAP$ FIGURE = $FIGURE$ K = 34 }
+			te_jmap_family_measure_$FAMILY$ = { MAP = $MAP$ FIGURE = $FIGURE$ K = 34 }
 		}
 		else_if = {
 			limit = { te_jmap_cut < 36 }
-			te_jmap_measure_$FAMILY$ = { MAP = $MAP$ FIGURE = $FIGURE$ K = 35 }
+			te_jmap_family_measure_$FAMILY$ = { MAP = $MAP$ FIGURE = $FIGURE$ K = 35 }
 		}
 		else_if = {
 			limit = { te_jmap_cut < 37 }
-			te_jmap_measure_$FAMILY$ = { MAP = $MAP$ FIGURE = $FIGURE$ K = 36 }
+			te_jmap_family_measure_$FAMILY$ = { MAP = $MAP$ FIGURE = $FIGURE$ K = 36 }
 		}
 		else_if = {
 			limit = { te_jmap_cut < 38 }
-			te_jmap_measure_$FAMILY$ = { MAP = $MAP$ FIGURE = $FIGURE$ K = 37 }
+			te_jmap_family_measure_$FAMILY$ = { MAP = $MAP$ FIGURE = $FIGURE$ K = 37 }
 		}
 		else_if = {
 			limit = { te_jmap_cut < 39 }
-			te_jmap_measure_$FAMILY$ = { MAP = $MAP$ FIGURE = $FIGURE$ K = 38 }
+			te_jmap_family_measure_$FAMILY$ = { MAP = $MAP$ FIGURE = $FIGURE$ K = 38 }
 		}
 		else_if = {
 			limit = { te_jmap_cut < 40 }
-			te_jmap_measure_$FAMILY$ = { MAP = $MAP$ FIGURE = $FIGURE$ K = 39 }
+			te_jmap_family_measure_$FAMILY$ = { MAP = $MAP$ FIGURE = $FIGURE$ K = 39 }
 		}
 		else_if = {
 			limit = { te_jmap_cut < 41 }
-			te_jmap_measure_$FAMILY$ = { MAP = $MAP$ FIGURE = $FIGURE$ K = 40 }
+			te_jmap_family_measure_$FAMILY$ = { MAP = $MAP$ FIGURE = $FIGURE$ K = 40 }
 		}
 		else_if = {
 			limit = { te_jmap_cut < 42 }
-			te_jmap_measure_$FAMILY$ = { MAP = $MAP$ FIGURE = $FIGURE$ K = 41 }
+			te_jmap_family_measure_$FAMILY$ = { MAP = $MAP$ FIGURE = $FIGURE$ K = 41 }
 		}
 		else_if = {
 			limit = { te_jmap_cut < 43 }
-			te_jmap_measure_$FAMILY$ = { MAP = $MAP$ FIGURE = $FIGURE$ K = 42 }
+			te_jmap_family_measure_$FAMILY$ = { MAP = $MAP$ FIGURE = $FIGURE$ K = 42 }
 		}
 		else_if = {
 			limit = { te_jmap_cut < 44 }
-			te_jmap_measure_$FAMILY$ = { MAP = $MAP$ FIGURE = $FIGURE$ K = 43 }
+			te_jmap_family_measure_$FAMILY$ = { MAP = $MAP$ FIGURE = $FIGURE$ K = 43 }
 		}
 		else_if = {
 			limit = { te_jmap_cut < 45 }
-			te_jmap_measure_$FAMILY$ = { MAP = $MAP$ FIGURE = $FIGURE$ K = 44 }
+			te_jmap_family_measure_$FAMILY$ = { MAP = $MAP$ FIGURE = $FIGURE$ K = 44 }
 		}
 		else_if = {
 			limit = { te_jmap_cut < 46 }
-			te_jmap_measure_$FAMILY$ = { MAP = $MAP$ FIGURE = $FIGURE$ K = 45 }
+			te_jmap_family_measure_$FAMILY$ = { MAP = $MAP$ FIGURE = $FIGURE$ K = 45 }
 		}
 		else_if = {
 			limit = { te_jmap_cut < 47 }
-			te_jmap_measure_$FAMILY$ = { MAP = $MAP$ FIGURE = $FIGURE$ K = 46 }
+			te_jmap_family_measure_$FAMILY$ = { MAP = $MAP$ FIGURE = $FIGURE$ K = 46 }
 		}
 		else_if = {
 			limit = { te_jmap_cut < 48 }
-			te_jmap_measure_$FAMILY$ = { MAP = $MAP$ FIGURE = $FIGURE$ K = 47 }
+			te_jmap_family_measure_$FAMILY$ = { MAP = $MAP$ FIGURE = $FIGURE$ K = 47 }
 		}
 		else_if = {
 			limit = { te_jmap_cut < 49 }
-			te_jmap_measure_$FAMILY$ = { MAP = $MAP$ FIGURE = $FIGURE$ K = 48 }
+			te_jmap_family_measure_$FAMILY$ = { MAP = $MAP$ FIGURE = $FIGURE$ K = 48 }
 		}
 		else_if = {
 			limit = { te_jmap_cut < 50 }
-			te_jmap_measure_$FAMILY$ = { MAP = $MAP$ FIGURE = $FIGURE$ K = 49 }
+			te_jmap_family_measure_$FAMILY$ = { MAP = $MAP$ FIGURE = $FIGURE$ K = 49 }
 		}
 		else_if = {
 			limit = { te_jmap_cut < 51 }
-			te_jmap_measure_$FAMILY$ = { MAP = $MAP$ FIGURE = $FIGURE$ K = 50 }
+			te_jmap_family_measure_$FAMILY$ = { MAP = $MAP$ FIGURE = $FIGURE$ K = 50 }
 		}
 		else_if = {
 			limit = { te_jmap_cut < 52 }
-			te_jmap_measure_$FAMILY$ = { MAP = $MAP$ FIGURE = $FIGURE$ K = 51 }
+			te_jmap_family_measure_$FAMILY$ = { MAP = $MAP$ FIGURE = $FIGURE$ K = 51 }
 		}
 		else_if = {
 			limit = { te_jmap_cut < 53 }
-			te_jmap_measure_$FAMILY$ = { MAP = $MAP$ FIGURE = $FIGURE$ K = 52 }
+			te_jmap_family_measure_$FAMILY$ = { MAP = $MAP$ FIGURE = $FIGURE$ K = 52 }
 		}
 		else_if = {
 			limit = { te_jmap_cut < 54 }
-			te_jmap_measure_$FAMILY$ = { MAP = $MAP$ FIGURE = $FIGURE$ K = 53 }
+			te_jmap_family_measure_$FAMILY$ = { MAP = $MAP$ FIGURE = $FIGURE$ K = 53 }
 		}
 		else_if = {
 			limit = { te_jmap_cut < 55 }
-			te_jmap_measure_$FAMILY$ = { MAP = $MAP$ FIGURE = $FIGURE$ K = 54 }
+			te_jmap_family_measure_$FAMILY$ = { MAP = $MAP$ FIGURE = $FIGURE$ K = 54 }
 		}
 		else_if = {
 			limit = { te_jmap_cut < 56 }
-			te_jmap_measure_$FAMILY$ = { MAP = $MAP$ FIGURE = $FIGURE$ K = 55 }
+			te_jmap_family_measure_$FAMILY$ = { MAP = $MAP$ FIGURE = $FIGURE$ K = 55 }
 		}
 		else_if = {
 			limit = { te_jmap_cut < 57 }
-			te_jmap_measure_$FAMILY$ = { MAP = $MAP$ FIGURE = $FIGURE$ K = 56 }
+			te_jmap_family_measure_$FAMILY$ = { MAP = $MAP$ FIGURE = $FIGURE$ K = 56 }
 		}
 		else_if = {
 			limit = { te_jmap_cut < 58 }
-			te_jmap_measure_$FAMILY$ = { MAP = $MAP$ FIGURE = $FIGURE$ K = 57 }
+			te_jmap_family_measure_$FAMILY$ = { MAP = $MAP$ FIGURE = $FIGURE$ K = 57 }
 		}
 		else_if = {
 			limit = { te_jmap_cut < 59 }
-			te_jmap_measure_$FAMILY$ = { MAP = $MAP$ FIGURE = $FIGURE$ K = 58 }
+			te_jmap_family_measure_$FAMILY$ = { MAP = $MAP$ FIGURE = $FIGURE$ K = 58 }
 		}
 		else_if = {
 			limit = { te_jmap_cut < 60 }
-			te_jmap_measure_$FAMILY$ = { MAP = $MAP$ FIGURE = $FIGURE$ K = 59 }
+			te_jmap_family_measure_$FAMILY$ = { MAP = $MAP$ FIGURE = $FIGURE$ K = 59 }
 		}
 		else_if = {
 			limit = { te_jmap_cut < 61 }
-			te_jmap_measure_$FAMILY$ = { MAP = $MAP$ FIGURE = $FIGURE$ K = 60 }
+			te_jmap_family_measure_$FAMILY$ = { MAP = $MAP$ FIGURE = $FIGURE$ K = 60 }
 		}
 		else_if = {
 			limit = { te_jmap_cut < 62 }
-			te_jmap_measure_$FAMILY$ = { MAP = $MAP$ FIGURE = $FIGURE$ K = 61 }
+			te_jmap_family_measure_$FAMILY$ = { MAP = $MAP$ FIGURE = $FIGURE$ K = 61 }
 		}
 		else_if = {
 			limit = { te_jmap_cut < 63 }
-			te_jmap_measure_$FAMILY$ = { MAP = $MAP$ FIGURE = $FIGURE$ K = 62 }
+			te_jmap_family_measure_$FAMILY$ = { MAP = $MAP$ FIGURE = $FIGURE$ K = 62 }
 		}
 		else_if = {
 			limit = { te_jmap_cut < 64 }
-			te_jmap_measure_$FAMILY$ = { MAP = $MAP$ FIGURE = $FIGURE$ K = 63 }
+			te_jmap_family_measure_$FAMILY$ = { MAP = $MAP$ FIGURE = $FIGURE$ K = 63 }
 		}
 		else_if = {
 			limit = { te_jmap_cut < 65 }
-			te_jmap_measure_$FAMILY$ = { MAP = $MAP$ FIGURE = $FIGURE$ K = 64 }
+			te_jmap_family_measure_$FAMILY$ = { MAP = $MAP$ FIGURE = $FIGURE$ K = 64 }
 		}
 		else_if = {
 			limit = { te_jmap_cut < 66 }
-			te_jmap_measure_$FAMILY$ = { MAP = $MAP$ FIGURE = $FIGURE$ K = 65 }
+			te_jmap_family_measure_$FAMILY$ = { MAP = $MAP$ FIGURE = $FIGURE$ K = 65 }
 		}
 		else_if = {
 			limit = { te_jmap_cut < 67 }
-			te_jmap_measure_$FAMILY$ = { MAP = $MAP$ FIGURE = $FIGURE$ K = 66 }
+			te_jmap_family_measure_$FAMILY$ = { MAP = $MAP$ FIGURE = $FIGURE$ K = 66 }
 		}
 		else_if = {
 			limit = { te_jmap_cut < 68 }
-			te_jmap_measure_$FAMILY$ = { MAP = $MAP$ FIGURE = $FIGURE$ K = 67 }
+			te_jmap_family_measure_$FAMILY$ = { MAP = $MAP$ FIGURE = $FIGURE$ K = 67 }
 		}
 		else_if = {
 			limit = { te_jmap_cut < 69 }
-			te_jmap_measure_$FAMILY$ = { MAP = $MAP$ FIGURE = $FIGURE$ K = 68 }
+			te_jmap_family_measure_$FAMILY$ = { MAP = $MAP$ FIGURE = $FIGURE$ K = 68 }
 		}
 		else_if = {
 			limit = { te_jmap_cut < 70 }
-			te_jmap_measure_$FAMILY$ = { MAP = $MAP$ FIGURE = $FIGURE$ K = 69 }
+			te_jmap_family_measure_$FAMILY$ = { MAP = $MAP$ FIGURE = $FIGURE$ K = 69 }
 		}
 		else_if = {
 			limit = { te_jmap_cut < 71 }
-			te_jmap_measure_$FAMILY$ = { MAP = $MAP$ FIGURE = $FIGURE$ K = 70 }
+			te_jmap_family_measure_$FAMILY$ = { MAP = $MAP$ FIGURE = $FIGURE$ K = 70 }
 		}
 		else_if = {
 			limit = { te_jmap_cut < 72 }
-			te_jmap_measure_$FAMILY$ = { MAP = $MAP$ FIGURE = $FIGURE$ K = 71 }
+			te_jmap_family_measure_$FAMILY$ = { MAP = $MAP$ FIGURE = $FIGURE$ K = 71 }
 		}
 		else_if = {
 			limit = { te_jmap_cut < 73 }
-			te_jmap_measure_$FAMILY$ = { MAP = $MAP$ FIGURE = $FIGURE$ K = 72 }
+			te_jmap_family_measure_$FAMILY$ = { MAP = $MAP$ FIGURE = $FIGURE$ K = 72 }
 		}
 		else_if = {
 			limit = { te_jmap_cut < 74 }
-			te_jmap_measure_$FAMILY$ = { MAP = $MAP$ FIGURE = $FIGURE$ K = 73 }
+			te_jmap_family_measure_$FAMILY$ = { MAP = $MAP$ FIGURE = $FIGURE$ K = 73 }
 		}
 		else_if = {
 			limit = { te_jmap_cut < 75 }
-			te_jmap_measure_$FAMILY$ = { MAP = $MAP$ FIGURE = $FIGURE$ K = 74 }
+			te_jmap_family_measure_$FAMILY$ = { MAP = $MAP$ FIGURE = $FIGURE$ K = 74 }
 		}
 		else_if = {
 			limit = { te_jmap_cut < 76 }
-			te_jmap_measure_$FAMILY$ = { MAP = $MAP$ FIGURE = $FIGURE$ K = 75 }
+			te_jmap_family_measure_$FAMILY$ = { MAP = $MAP$ FIGURE = $FIGURE$ K = 75 }
 		}
 		else_if = {
 			limit = { te_jmap_cut < 77 }
-			te_jmap_measure_$FAMILY$ = { MAP = $MAP$ FIGURE = $FIGURE$ K = 76 }
+			te_jmap_family_measure_$FAMILY$ = { MAP = $MAP$ FIGURE = $FIGURE$ K = 76 }
 		}
 		else_if = {
 			limit = { te_jmap_cut < 78 }
-			te_jmap_measure_$FAMILY$ = { MAP = $MAP$ FIGURE = $FIGURE$ K = 77 }
+			te_jmap_family_measure_$FAMILY$ = { MAP = $MAP$ FIGURE = $FIGURE$ K = 77 }
 		}
 		else_if = {
 			limit = { te_jmap_cut < 79 }
-			te_jmap_measure_$FAMILY$ = { MAP = $MAP$ FIGURE = $FIGURE$ K = 78 }
+			te_jmap_family_measure_$FAMILY$ = { MAP = $MAP$ FIGURE = $FIGURE$ K = 78 }
 		}
 		else_if = {
 			limit = { te_jmap_cut < 80 }
-			te_jmap_measure_$FAMILY$ = { MAP = $MAP$ FIGURE = $FIGURE$ K = 79 }
+			te_jmap_family_measure_$FAMILY$ = { MAP = $MAP$ FIGURE = $FIGURE$ K = 79 }
 		}
 		else = {
-			te_jmap_measure_$FAMILY$ = { MAP = $MAP$ FIGURE = $FIGURE$ K = 80 }
+			te_jmap_family_measure_$FAMILY$ = { MAP = $MAP$ FIGURE = $FIGURE$ K = 80 }
 		}
 	}
 }
@@ -698,13 +698,13 @@ te_jmap_range_positive = {
 		change_global_variable = { name = te_jmap_n add = 1 }
 	}
 	set_global_variable = { name = te_jmap_k value = te_jmap_trim_count }
-	te_jmap_measure_at_family = { FAMILY = positive MAP = $MAP$ FIGURE = $FIGURE$ }
+	te_jmap_family_measure_at = { FAMILY = positive MAP = $MAP$ FIGURE = $FIGURE$ }
 	# What the Map Room's page says the map was measured over.
 	set_global_variable = { name = te_jmap_shown_n value = te_jmap_states }
 	set_global_variable = { name = te_jmap_shown_k value = te_jmap_cut }
 }
 # Its two ends: the state K places from the top, and from the bottom.
-te_jmap_measure_positive = {
+te_jmap_family_measure_positive = {
 	ordered_state = {
 		limit = { $FIGURE$ > 0 te_jmap_in_area = yes }
 		order_by = te_jmap_$MAP$_input
@@ -742,13 +742,13 @@ te_jmap_range_stored = {
 		change_global_variable = { name = te_jmap_n add = 1 }
 	}
 	set_global_variable = { name = te_jmap_k value = te_jmap_trim_count }
-	te_jmap_measure_at_family = { FAMILY = stored MAP = $MAP$ FIGURE = $FIGURE$ }
+	te_jmap_family_measure_at = { FAMILY = stored MAP = $MAP$ FIGURE = $FIGURE$ }
 	# What the Map Room's page says the map was measured over.
 	set_global_variable = { name = te_jmap_shown_n value = te_jmap_states }
 	set_global_variable = { name = te_jmap_shown_k value = te_jmap_cut }
 }
 # Its two ends: the state K places from the top, and from the bottom.
-te_jmap_measure_stored = {
+te_jmap_family_measure_stored = {
 	ordered_state = {
 		limit = { has_variable = $FIGURE$ te_jmap_in_area = yes }
 		order_by = te_jmap_$MAP$_input
@@ -791,13 +791,13 @@ te_jmap_range_stored_positive = {
 		change_global_variable = { name = te_jmap_n add = 1 }
 	}
 	set_global_variable = { name = te_jmap_k value = te_jmap_trim_count }
-	te_jmap_measure_at_family = { FAMILY = stored_positive MAP = $MAP$ FIGURE = $FIGURE$ }
+	te_jmap_family_measure_at = { FAMILY = stored_positive MAP = $MAP$ FIGURE = $FIGURE$ }
 	# What the Map Room's page says the map was measured over.
 	set_global_variable = { name = te_jmap_shown_n value = te_jmap_states }
 	set_global_variable = { name = te_jmap_shown_k value = te_jmap_cut }
 }
 # Its two ends: the state K places from the top, and from the bottom.
-te_jmap_measure_stored_positive = {
+te_jmap_family_measure_stored_positive = {
 	ordered_state = {
 		limit = { has_variable = $FIGURE$ var:$FIGURE$ > 0 te_jmap_in_area = yes }
 		order_by = te_jmap_$MAP$_input
@@ -841,13 +841,13 @@ te_jmap_range_walked = {
 		change_global_variable = { name = te_jmap_n add = 1 }
 	}
 	set_global_variable = { name = te_jmap_k value = te_jmap_trim_count }
-	te_jmap_measure_at_family = { FAMILY = walked MAP = $MAP$ FIGURE = $FIGURE$ }
+	te_jmap_family_measure_at = { FAMILY = walked MAP = $MAP$ FIGURE = $FIGURE$ }
 	# What the Map Room's page says the map was measured over.
 	set_global_variable = { name = te_jmap_shown_n value = te_jmap_states }
 	set_global_variable = { name = te_jmap_shown_k value = te_jmap_cut }
 }
 # Its two ends: the state K places from the top, and from the bottom.
-te_jmap_measure_walked = {
+te_jmap_family_measure_walked = {
 	ordered_state = {
 		limit = { has_variable = $FIGURE$ has_variable = te_dg_walk_pop var:te_dg_walk_pop > 0 te_jmap_in_area = yes }
 		order_by = te_jmap_$MAP$_input
@@ -884,13 +884,13 @@ te_jmap_range_stepped = {
 		change_global_variable = { name = te_jmap_n add = 1 }
 	}
 	set_global_variable = { name = te_jmap_k value = te_jmap_trim_count }
-	te_jmap_measure_at_family = { FAMILY = stepped MAP = $MAP$ FIGURE = $FIGURE$ }
+	te_jmap_family_measure_at = { FAMILY = stepped MAP = $MAP$ FIGURE = $FIGURE$ }
 	# What the Map Room's page says the map was measured over.
 	set_global_variable = { name = te_jmap_shown_n value = te_jmap_states }
 	set_global_variable = { name = te_jmap_shown_k value = te_jmap_cut }
 }
 # Its two ends: the state K places from the top, and from the bottom.
-te_jmap_measure_stepped = {
+te_jmap_family_measure_stepped = {
 	ordered_state = {
 		limit = { has_variable = te_dg_stepped var:te_dg_stepped > 0 has_variable = $FIGURE$ te_jmap_in_area = yes }
 		order_by = te_jmap_$MAP$_input
