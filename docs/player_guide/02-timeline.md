@@ -581,7 +581,9 @@ Steel Furniture, Molded Plywood and Plastics, Flat-Pack Furniture and
 Bio-Composite Panels, with Modern Design and Made-to-Order Furniture for luxury
 furniture; and food industries through Enzymatic Processing and Precision
 Fermentation, with Industrial Fermentation, Engineered Yeast and Molecular
-Spirits in their distilleries. A few
+Spirits in their distilleries. Steel mills move on to Basic Oxygen Steelmaking
+and Hydrogen Direct Reduction, with Continuous Casting and Computerized
+Process Control in their automation. A few
 polluting buildings get pollution-control groups
 ([Pollution-control methods](15-climate.md#pollution-control-methods)), and many get a hidden maintenance
 group used by the construction market ([Construction maintenance and
