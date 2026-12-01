@@ -722,6 +722,28 @@ te_pa_ledger_line = {
 		trigger = { var:te_pa_l_verb ?= 251 }
 		localization_key = te_pa_ledger_verb_251
 	}
+	# Issue #2202, a law that forbids monopolies: a charter ended (255), grandfathered (256), its years out (257)
+	# (te_pa_trust_effects.txt).
+	text = {
+		trigger = { var:te_pa_l_verb ?= 255 }
+		localization_key = te_pa_ledger_verb_255
+	}
+	# 256 with no Favor: a charter let stand the same way within te_pa_favor_again_years (te_pa_ch_fv_due), size 0.
+	text = {
+		trigger = {
+			var:te_pa_l_verb ?= 256
+			var:te_pa_l_size ?= 0
+		}
+		localization_key = te_pa_ledger_verb_256_none
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 256 }
+		localization_key = te_pa_ledger_verb_256
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 257 }
+		localization_key = te_pa_ledger_verb_257
+	}
 	text = {
 		localization_key = te_pa_ledger_verb_unknown
 	}
@@ -1375,11 +1397,20 @@ te_pa_posture_does = {
 }
 
 # The trust (Task 4). A row's cartel, as the state knows it (te_pa_r_cartel above 0 only once it is open or exposed):
-# chartered (te_pa_r_charter 1, Task 4b), lawful under the antitrust law in force (te_pa_r_cartel_open 1), or known
+# chartered (te_pa_r_charter 1, Task 4b), grandfathered under a law that forbids monopolies with its years left
+# (te_pa_r_ch_left above 0, issue #2202), lawful under the antitrust law in force (te_pa_r_cartel_open 1), or known
 # and illegal.
 te_pa_cartel_status = {
 	type = container
 	random_valid = no
+	text = {
+		trigger = {
+			var:te_pa_r_charter ?= 1
+			has_variable = te_pa_r_ch_left
+			var:te_pa_r_ch_left > 0
+		}
+		localization_key = te_pa_cartel_status_grandfathered
+	}
 	text = {
 		trigger = { var:te_pa_r_charter ?= 1 }
 		localization_key = te_pa_cartel_status_charter

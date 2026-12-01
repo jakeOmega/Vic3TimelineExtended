@@ -243,6 +243,10 @@ KEEP_IN_LIST = {
                            "cartel suits, one modifier for all of them that the system's own refresh adds and removes "
                            "as levels change and cases end; the cartel's card on each firm's page shows the case's "
                            "level and chance, and All Modifiers the modifier",
+    "te_pa_ch_grandfathered": "Private Actors (issue #2202): the legitimacy the government loses for five years for "
+                              "letting its firms' monopoly charters stand under a law that forbids monopolies, which "
+                              "the system's own monthly refresh adds and removes; the Private Actors ledger names the "
+                              "firms, and All Modifiers the modifier",
     "sr_orbital_superiority": "a wartime edge from holding Earth orbit, refreshed monthly with the fleets there: it "
                               "belongs beside the anti-satellite strike's timed te_orbital_network_disrupted in "
                               "All Modifiers",

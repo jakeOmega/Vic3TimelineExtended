@@ -141,6 +141,8 @@ class FrameTest(unittest.TestCase):
             # The second pass's W1: a petition answered from its box clears the move before a Rescue opens its term
             # (te_pa.101); EarlyAnswerTest pins the order in each kind's branch
             "te_pa_move_answer_now": "te_pa_move_clear = yes",
+            # Issue #2202: a charter undecided under a law that forbids monopolies; te_pa.5 marked out before it fires
+            "te_pa_ch_monthly": "set_variable = { name = te_pa_ch_asked value = 1 }",
         }
         fired = set()
         for rel in sorted((ROOT / "common/scripted_effects").glob("te_pa_*.txt")):
