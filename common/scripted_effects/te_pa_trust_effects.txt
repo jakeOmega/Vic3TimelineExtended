@@ -863,6 +863,15 @@ te_pa_found_end = {
 # quarter wrote. One no firm has written for te_pa_found_stale_months has lost its firm and decays by itself; at 0
 # its modifier goes and the state is cleared.
 te_pa_state_monthly = {
+	# Issue #2168: the rule on again after a teardown, and this the first pulse of either kind since: every state's
+	# month stamps get the months back, once for the world, before this pulse reads any (te_pa_core_effects.txt).
+	if = {
+		limit = {
+			te_pa_on = yes
+			has_global_variable = te_pa_off_month_world
+		}
+		te_pa_resume_world = yes
+	}
 	# Review A's 4: a state whose firms' type numbers predate a mod update has them re-derived first, so the refreshes
 	# below apply the right names.
 	if = {
@@ -1229,6 +1238,26 @@ te_pa_trust_teardown = {
 			te_pa_gen_found_remove_all = yes
 		}
 	}
+}
+
+# Country scope, te_pa_resume (scope:te_pa_home saved, te_pa_off_gap the months the rule was off; issue #2168). Off
+# pauses and on resumes: a firm's last stall (te_pa_stall_month, its own year's wait) and the country's last stalled
+# law's month (te_pa_stall_law_month, one setback a year a law from all firms together) move on by the gap, so each
+# wait has the months left it had when the rule went off.
+te_pa_trust_resume = {
+	te_pa_month_shift = { VAR = te_pa_stall_law_month }
+	every_company = {
+		limit = { has_variable = te_pa_stall_month }
+		te_pa_month_shift = { VAR = te_pa_stall_month }
+	}
+}
+
+# State scope, te_pa_resume_world (te_pa_off_gap_world, issue #2168). A foundation's freshness stamp (te_pa_st_found_q,
+# the month its firm last wrote it) moves on by the world's gap: the state pulse decays a foundation no firm has
+# written for te_pa_found_stale_months as one that has lost its firm, and the months off are no sign of that, so the
+# first pulses back, before its firm's quarter writes it again, leave it whole.
+te_pa_trust_state_resume = {
+	te_pa_month_shift_state = { VAR = te_pa_st_found_q }
 }
 
 # Company scope, te_pa_clear_firm (the company disbanded; scope:te_pa_home its country). Its cartel's modifier goes

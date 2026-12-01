@@ -699,8 +699,15 @@ te_pa_v_fm_months = {
 # colonization_rights_pact (probe 5's answer): read this many months after the first rights created.
 te_pa_sc_col_months = 1
 # play_from_script (probe 6) and involvement_taken_back (probe 1's negative half): read the month after.
-# involvement_taken_back arms only where the Involvement taken back is at least this much.
+# involvement_taken_back arms only where the Involvement taken back is at least this much. Issue #2171: what is taken
+# back is now what could still remain of a concession's adds, at most a quarter's add (125 at strength 100) above what
+# the fade has left, so the check arms only where much more remains than that reading allows (never, while the adds
+# are 125 a quarter against a fade of 260).
 te_pa_sc_inv_back_enough = 2500
+
+# State scope, slot 1 or 2 (issue #2171): the take-back's tally, faded (te_pa_cn_inv_fade), 0 while unset.
+te_pa_pr_inv_left_1 = { value = 0 if = { limit = { has_variable = te_pa_c1_inv_left } value = var:te_pa_c1_inv_left } }
+te_pa_pr_inv_left_2 = { value = 0 if = { limit = { has_variable = te_pa_c2_inv_left } value = var:te_pa_c2_inv_left } }
 # Months since colonization_rights_pact was armed.
 te_pa_sc_col_since = {
 	value = 0

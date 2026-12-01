@@ -302,10 +302,11 @@ te_pa_reason_law_write = {
 			te_pa_p_law_enacting_against >= te_pa_p_law_enacting_for
 			te_pa_p_law_enacting_against >= te_pa_p_law_open
 		}
+		# Its side (the second review of #2188), as te_pa_p_law_enacting_against reads it.
 		if = {
-			limit = { te_pa_v_law_enacting < 0 }
+			limit = { te_pa_v_side_enacting < 0 }
 			set_variable = { name = te_pa_reason value = 42 }
-			set_variable = { name = te_pa_reason_val value = te_pa_v_law_enacting }
+			set_variable = { name = te_pa_reason_val value = te_pa_v_side_enacting }
 			te_pa_reason_law_from = { WHICH = enacting }
 		}
 		else = {
@@ -319,7 +320,7 @@ te_pa_reason_law_write = {
 			te_pa_p_law_enacting_for >= te_pa_p_law_open
 		}
 		set_variable = { name = te_pa_reason value = 43 }
-		set_variable = { name = te_pa_reason_val value = te_pa_v_law_enacting }
+		set_variable = { name = te_pa_reason_val value = te_pa_v_side_enacting }
 		te_pa_reason_law_from = { WHICH = enacting }
 	}
 	else_if = {

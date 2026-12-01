@@ -700,6 +700,62 @@ LAW_TABLE = {
 }
 
 # ---------------------------------------------------------------------------
+# Issue #2188: the laws that, enacted, would outlaw a cartel a firm holds or take its monopoly charter (§ 6.4's stall),
+# and for which firm. Where one holds, the firm's side on that law is against it (CARTEL_SIDE), whatever LAW_TABLE
+# gives it: a small firm reads +1 on Antitrust Enforcement, but one holding a monopoly charter (its cartel never ended
+# by its Market Power, so the firm can be small) would lose the charter to it. Its side (the generated
+# te_pa_gen_side_<law>) is what every reader that counts it for or against a law reads: the sides on the law being
+# enacted, a stall and a speed, the goal's pressure from the law being enacted and its reason, the petition's sides,
+# the law tooltip's Firms block, the law it would campaign or petition for. The kinds
+# (te_pa_gen_outlaws_cartel_<law>, company scope, a cartel held: te_pa_cartel above 0):
+#   any        it bans every cartel (te_pa_cartel_banned), chartered or not;
+#   lawful     it ends an unchartered cartel the law in force allows (te_pa_cartel_lawful). A charter keeps a cartel
+#              lawful under every law but the bans (te_pa_cartel_lawful's charter clause; te_pa_cartel_quarter never
+#              ends a chartered cartel), so a chartered cartel is never this kind's: its threat is the charter's own,
+#              the monopoly kind below;
+#   utility    the same, only in infrastructure and utilities (te_pa_cartel_utility);
+#   unfavored  the same, only for a firm not Favored (te_pa_posture 1);
+#   monopoly   a law that forbids monopolies (country_forbid_monopoly_bool, MONOPOLY_FORBIDDING) takes a chartered
+#              firm's charter, which is the engine's own monopoly on its building type (add_company_monopoly,
+#              te_pa_gen_charter_grant). A law can be of two kinds (Antitrust Enforcement: lawful and monopoly).
+# te_pa_law_threatens_cartel (te_pa_trust_triggers.txt), the law being enacted, reads the same tables through
+# te_pa_gen_enacting_outlaws_cartel.
+# ---------------------------------------------------------------------------
+
+CARTEL_OUTLAWING = {
+    "law_command_cooperative_economy": "any",
+    "law_command_economy": "any",
+    "law_cooperative_ownership": "any",
+    "law_trust_busting": "lawful",
+    "law_regulated_utilities": "utility",
+    "law_dirigisme": "unfavored",
+}
+# The laws whose modifier carries country_forbid_monopoly_bool: the mod's Antitrust Enforcement (common/laws/
+# extra_laws.txt) and vanilla's Laissez-Faire. test_pa_cartel_side.py holds this to the laws that carry it, read from
+# the mod's laws and vanilla_parsed/common/laws.json, so a new one cannot be missed.
+MONOPOLY_FORBIDDING = ("law_trust_busting", "law_laissez_faire")
+CARTEL_OUTLAWING_TESTS = {
+    "any": (),
+    "lawful": ("te_pa_cartel_lawful = yes", "NOT = { has_variable = te_pa_charter }"),
+    "utility": ("te_pa_cartel_lawful = yes", "NOT = { has_variable = te_pa_charter }", "te_pa_cartel_utility = yes"),
+    "unfavored": ("te_pa_cartel_lawful = yes", "NOT = { has_variable = te_pa_charter }",
+                  "NOT = { var:te_pa_posture ?= 1 }"),
+    "monopoly": ("has_variable = te_pa_charter",),
+}
+
+
+def cartel_threat_kinds(law: str) -> tuple:
+    """The kinds under which the law, enacted, would outlaw a firm's cartel or take its charter: CARTEL_OUTLAWING's,
+    then the monopoly kind for a law of MONOPOLY_FORBIDDING; empty for any other law."""
+    kinds = (CARTEL_OUTLAWING[law],) if law in CARTEL_OUTLAWING else ()
+    return kinds + (("monopoly",) if law in MONOPOLY_FORBIDDING else ())
+# A firm's side on a law that would outlaw its cartel or take its charter: the most against, where the state knows of
+# the cartel (a chartered one always is). With a cartel the state does not know of, the firm stays out of it (at most
+# neutral): the side shows on the law's tooltip and in the firm's row, and against would give the cartel away.
+CARTEL_SIDE = -2
+CARTEL_SIDE_SECRET = 0
+
+# ---------------------------------------------------------------------------
 # The trade policies a firm may ask for (the owner, 2026-11-29, on A Friendly Law becoming the most common goal: "I
 # think this is fine as long as the law can be sufficiently dynamic - labor laws sometimes, but also economic laws
 # (e.g. interventionism -> laisse faire), anti-monopoly laws, trade laws (free trade for exporters, protectionism for

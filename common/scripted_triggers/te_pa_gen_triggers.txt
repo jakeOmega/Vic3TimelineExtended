@@ -4786,6 +4786,102 @@ te_pa_gen_can_expand = {
 	}
 }
 
+# Issue #2188 (private_actors_config.CARTEL_OUTLAWING, MONOPOLY_FORBIDDING). Scope: a company. It holds a cartel
+# the law, enacted, would outlaw (one that bans every cartel, or, while an unchartered cartel is lawful, one under
+# which it would not be) or whose monopoly charter it would take (a law that forbids monopolies).
+
+# law_laissez_faire: monopoly
+te_pa_gen_outlaws_cartel_law_laissez_faire = {
+	has_variable = te_pa_cartel
+	var:te_pa_cartel > 0
+	has_variable = te_pa_charter
+}
+
+# law_cooperative_ownership: any
+te_pa_gen_outlaws_cartel_law_cooperative_ownership = {
+	has_variable = te_pa_cartel
+	var:te_pa_cartel > 0
+}
+
+# law_command_economy: any
+te_pa_gen_outlaws_cartel_law_command_economy = {
+	has_variable = te_pa_cartel
+	var:te_pa_cartel > 0
+}
+
+# law_trust_busting: lawful, monopoly
+te_pa_gen_outlaws_cartel_law_trust_busting = {
+	has_variable = te_pa_cartel
+	var:te_pa_cartel > 0
+	OR = {
+		AND = {
+			te_pa_cartel_lawful = yes
+			NOT = { has_variable = te_pa_charter }
+		}
+		has_variable = te_pa_charter
+	}
+}
+
+# law_regulated_utilities: utility
+te_pa_gen_outlaws_cartel_law_regulated_utilities = {
+	has_variable = te_pa_cartel
+	var:te_pa_cartel > 0
+	te_pa_cartel_lawful = yes
+	NOT = { has_variable = te_pa_charter }
+	te_pa_cartel_utility = yes
+}
+
+# law_dirigisme: unfavored
+te_pa_gen_outlaws_cartel_law_dirigisme = {
+	has_variable = te_pa_cartel
+	var:te_pa_cartel > 0
+	te_pa_cartel_lawful = yes
+	NOT = { has_variable = te_pa_charter }
+	NOT = { var:te_pa_posture ?= 1 }
+}
+
+# law_command_cooperative_economy: any
+te_pa_gen_outlaws_cartel_law_command_cooperative_economy = {
+	has_variable = te_pa_cartel
+	var:te_pa_cartel > 0
+}
+
+# Scope: a company. The law its home country is enacting would outlaw the cartel it holds or take its charter
+# (te_pa_law_threatens_cartel's reading, te_pa_trust_triggers.txt).
+te_pa_gen_enacting_outlaws_cartel = {
+	owner = { enacting_any_law = yes }
+	OR = {
+		AND = {
+			owner = { is_enacting_law = law_type:law_laissez_faire }
+			te_pa_gen_outlaws_cartel_law_laissez_faire = yes
+		}
+		AND = {
+			owner = { is_enacting_law = law_type:law_cooperative_ownership }
+			te_pa_gen_outlaws_cartel_law_cooperative_ownership = yes
+		}
+		AND = {
+			owner = { is_enacting_law = law_type:law_command_economy }
+			te_pa_gen_outlaws_cartel_law_command_economy = yes
+		}
+		AND = {
+			owner = { is_enacting_law = law_type:law_trust_busting }
+			te_pa_gen_outlaws_cartel_law_trust_busting = yes
+		}
+		AND = {
+			owner = { is_enacting_law = law_type:law_regulated_utilities }
+			te_pa_gen_outlaws_cartel_law_regulated_utilities = yes
+		}
+		AND = {
+			owner = { is_enacting_law = law_type:law_dirigisme }
+			te_pa_gen_outlaws_cartel_law_dirigisme = yes
+		}
+		AND = {
+			owner = { is_enacting_law = law_type:law_command_cooperative_economy }
+			te_pa_gen_outlaws_cartel_law_command_cooperative_economy = yes
+		}
+	}
+}
+
 # Scope: a company. It holds the engine's monopoly on its main building type (te_pa_gen_charter_grant's).
 te_pa_gen_charter_held = {
 	OR = {

@@ -1056,8 +1056,11 @@ peace.
 
 ### Politics at home
 
-Firms take sides on the laws their sectors weigh. While you enact one of them,
-the Politics section of the tab names the law and what the firms for and
+Firms take sides on the laws their sectors weigh. A firm with a cartel you know
+of is against any law that would outlaw it, and a firm with a monopoly charter is
+against a law that forbids monopolies (Antitrust Enforcement, Laissez-Faire),
+whatever its size. The charter keeps its cartel legal under any law that doesn't
+ban cartels outright. While you enact one of them, the Politics section of the tab names the law and what the firms for and
 against it have put in, with the three that have put in most on each side. A
 law's tooltip counts your firms for and against it and names the three with the
 most Market Power on each side. Once the sides of the law you are enacting
