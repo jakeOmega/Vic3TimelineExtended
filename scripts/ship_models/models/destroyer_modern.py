@@ -22,7 +22,8 @@ LENGTH = 9.6
 Y_BOW = -4.8
 CAMBER = 0.012
 
-# Locators on the base mesh. root carries the hull (armor slot); the rest carry weapons.
+# Locators on the base mesh, (x, y, z) or (x, y, z, yaw degrees: 180 faces aft). root
+# carries the hull (armor slot); the rest carry weapons, all facing the bow here.
 LOCATORS = {
     "root": (0.0, 0.0, 0.0),
     "loc_figurehead": (0.0, -4.78, 0.63),

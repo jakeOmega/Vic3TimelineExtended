@@ -90,6 +90,9 @@ _CIWS = Weapon("te_ciws_entity", fire_angle=90)
 
 MODELS = {
     # gfx/models/military/navy_modular/te_destroyer_modern/ and te_weapons_modern/
+    # Motion below vanilla's destroyer (0.7, 3): a modern destroyer is several times its
+    # displacement and carries no rigging, so it rolls and leans less. Every gun level shows
+    # the main gun and the fore close-in gun; the after one comes with the medium level.
     "te_destroyer_modern": Model(
         entity="te_destroyer_modern_base_entity",
         motion_intensity=0.6,
@@ -215,8 +218,11 @@ def _render_attach(a: Attach) -> str:
 
 
 def apply_model(block: str, model: Model) -> str:
-    """Swap a cloned vanilla block onto one of the mod's own models."""
-    for start, end in reversed(_depth_one_blocks(block, "attach")):
+    """Swap a cloned vanilla block onto one of the mod's own models. The template's attach
+    blocks go, and so do its named top-level modification blocks (the light cruiser's
+    funnels), which only its attach blocks referred to."""
+    spans = _depth_one_blocks(block, "attach") + _depth_one_blocks(block, "modification")
+    for start, end in sorted(spans, reverse=True):
         block = block[:start] + block[end:]
     block = re.sub(r'^(\s*entity\s*=\s*)"[^"]*"', rf'\g<1>"{model.entity}"', block, count=1, flags=re.MULTILINE)
     block = re.sub(r"^\s*flagship_signalflags_entity\s*=.*\n", "", block, flags=re.MULTILINE)

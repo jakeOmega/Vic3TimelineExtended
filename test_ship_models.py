@@ -102,6 +102,9 @@ class ApplyModelTest(unittest.TestCase):
         "\tlocator = {\n\t\tname = loc_foam\n\t\tposition = { 0.0 0.03 0.0 }\n\t}\n"
         "\t# VFX entity for states: 'miss'\n"
         '\tvfx_entity = {\n\t\tentity = "vfx_ship_water_miss_entity"\n\t\tlocator = loc_foam\n\t}\n'
+        "\n\t# Propulsion uses the entity based on Range modification\n"
+        '\tmodification = {\n\t\tname = funnel\n\t\tslot_type = ship_mod_slot_range\n'
+        '\t\tentity = "funnel_a"\n\t}\n'
         "\n\t# Armour\n"
         '\tattach = {\n\t\tlocator = root\n\t\tslot_type = ship_mod_slot_armor\n'
         '\t\tmodification = { entity = "hull_a" }\n\t}\n'
@@ -124,6 +127,8 @@ class ApplyModelTest(unittest.TestCase):
         self.assertNotIn("signalflags", out)
         self.assertNotIn("hull_a", out)
         self.assertNotIn("gun_a", out)
+        self.assertNotIn("funnel", out)  # the named modification block and its comment go too
+        self.assertNotIn("Propulsion", out)
         self.assertNotIn("# Armour", out)
         self.assertNotIn("# Guns", out)
         self.assertIn("motion_intensity = 0.5", out)

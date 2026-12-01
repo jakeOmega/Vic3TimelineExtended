@@ -13,7 +13,7 @@ A module is one of two kinds, told apart by whether it has BUILDERS:
   ``ATLAS_SIZE`` (512), ``AO_DISTANCE`` (0.15). Each part is its own .mesh with a ``gun``
   locator at the muzzle. Build it before the ships that mount it: they bake its shadows.
 - **Ship** (``destroyer_modern``): ``NAME``; ``build_hull(kit)``, ``build_base(kit, hull)``,
-  ``build_flag(kit)``, each -> object; ``LOCATORS`` {name: position}; ``MOUNTS``
+  ``build_flag(kit)``, each -> object; ``LOCATORS`` {name: (x, y, z) or (x, y, z, yaw)}; ``MOUNTS``
   {locator: attachment mesh name}; ``LOD_PERCENT`` (one switch per LOD above 0; [] for none);
   optional ``procedural(kit)`` (painted details per category and pass), ``ATLAS_SIZE``
   (2048), ``HULL_UV_DENSITY`` (0.6), ``AO_DISTANCE`` (0.6). It writes ``<NAME>_hull.mesh`` and
@@ -21,6 +21,7 @@ A module is one of two kinds, told apart by whether it has BUILDERS:
 """
 
 import importlib
+import math
 import os
 import sys
 
@@ -82,14 +83,17 @@ def build_ship(M, size):
     hull = M.build_hull(kit)
     base = M.build_base(kit, hull)
     flag = M.build_flag(kit)
-    locators = [kit.locator(n, co) for n, co in M.LOCATORS.items()]
+    # LOCATORS values are (x, y, z) or (x, y, z, yaw in degrees); see kit.locator
+    locators = [kit.locator(n, co[:3], *co[3:]) for n, co in M.LOCATORS.items()]
 
     occluders = []
     for loc_name, part in M.MOUNTS.items():
         before = set(bpy.data.objects)
         bie.import_meshfile(os.path.join(WORK, part + ".mesh"), imp_mesh=True, imp_skel=False, imp_locs=False)
+        co = M.LOCATORS[loc_name]
         for obj in set(bpy.data.objects) - before:
-            obj.location = Vector(M.LOCATORS[loc_name])
+            obj.location = Vector(co[:3])
+            obj.rotation_euler = (0.0, 0.0, math.radians(co[3] if len(co) > 3 else 0.0))
             occluders.append(obj)
     bpy.context.view_layer.update()
 

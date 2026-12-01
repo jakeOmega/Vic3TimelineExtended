@@ -2,6 +2,7 @@
 """List the sub-meshes (with triangles and size) and locators in a Paradox binary .mesh file.
 
     python3 scripts/ship_models/pdx_mesh_names.py <file.mesh> ...
+    python3 scripts/ship_models/pdx_mesh_names.py --damage-uv <hull.mesh>
 
 Stdlib only, so it reads vanilla's meshes too: measure a vanilla template's length and
 triangle budget per LOD before modelling its replacement (docs/guides/ship_models.md).
@@ -21,23 +22,55 @@ axes: y up, z along the ship). Nothing else is decoded.
 Used by test_ship_models.py to catch the failures the engine keeps quiet about: a
 ``meshsettings`` name the mesh doesn't have, an ``attach`` on a missing locator, LOD
 switches the .asset's ``lod_percentages`` don't repeat.
+
+``--damage-uv`` fits a hull's second UV set (where the hull shader puts damage decals)
+against position, in the Blender terms the model scripts use (y along the ship, bow at -y;
+z up; v as the game reads it): on the sides (both mirror each other) u against y and v
+against z; on the deck u against y and v against x and |x|. Run it on the vanilla hull a
+model replaces. A fit with rms near 0 is a straight projection to copy into build_hull
+(vertices offset by whole units sit on another UV tile of the same projection; the light
+cruiser's sides have one such island); a large rms means vanilla's layout isn't a straight
+projection there, so the model's mapping is a guess to check in a battle.
 """
 
 from __future__ import annotations
 
+import math
 import struct
 import sys
 from pathlib import Path
 
 
+def _yaw(props: dict) -> float | None:
+    """A locator's turn about the vertical in degrees, in blender_kit.locator's terms (0 faces
+    the bow, 90 port, 180 aft), from vanilla's 4x4 ``tx`` (rows are the axes' images, the
+    bow is -z) or the exporter's quaternion ``q`` (x, y, z, w)."""
+    if "tx" in props:
+        m = props["tx"]
+        fx, fz = -m[8], -m[10]
+    elif "q" in props:
+        x, y, z, w = props["q"]
+        # the image of (0, 0, -1) under q
+        fx = -(2 * (x * z + w * y))
+        fz = -(1 - 2 * (x * x + y * y))
+    else:
+        return None
+    if abs(fx) < 1e-6 and abs(fz) < 1e-6:
+        return None
+    yaw = round(math.degrees(math.atan2(fx, -fz)), 1) % 360.0
+    return 0.0 if yaw in (0.0, 360.0) else yaw
+
+
 def mesh_names(path) -> dict:
     """{"meshes": [...], "locators": [...], "lodperc": [...], "stats": {mesh: {"tris": n,
-    "min": [x, y, z], "max": [x, y, z]}}}, names in file order."""
+    "min": [x, y, z], "max": [x, y, z]}}, "yaw": {locator: degrees or None}}, names in file
+    order."""
     data = Path(path).read_bytes()
     if data[:4] != b"@@b@":
         raise ValueError(f"{path}: not a binary Paradox asset")
     pos = 4
-    out = {"meshes": [], "locators": [], "lodperc": [], "stats": {}}
+    out = {"meshes": [], "locators": [], "lodperc": [], "stats": {}, "yaw": {}}
+    locator_props = {}
     section = shape = node = None
     depth = 0
     while pos < len(data):
@@ -60,6 +93,7 @@ def mesh_names(path) -> dict:
                 node = name
             elif depth == 2 and section == "locator":
                 out["locators"].append(name)
+                locator_props[name] = {}
         elif tag == b"!":
             name_len = data[pos + 1]
             prop = data[pos + 2:pos + 2 + name_len].decode("latin-1")
@@ -68,6 +102,8 @@ def mesh_names(path) -> dict:
             (count,) = struct.unpack_from("<i", data, pos + 1)
             pos += 5
             if kind in (b"i", b"f"):
+                if depth == 2 and section == "locator" and kind == b"f" and prop in ("tx", "q"):
+                    locator_props[out["locators"][-1]][prop] = struct.unpack_from(f"<{count}f", data, pos)
                 if depth == 1 and section == "object" and prop == "lodperc" and kind == b"f":
                     out["lodperc"] = [round(v, 4) for v in struct.unpack_from(f"<{count}f", data, pos)]
                 elif depth >= 3 and section == "object" and shape:
@@ -88,10 +124,97 @@ def mesh_names(path) -> dict:
                 raise ValueError(f"{path}: unknown property type {kind!r} at byte {pos}")
         else:
             raise ValueError(f"{path}: unexpected byte {tag!r} at {pos}")
+    out["yaw"] = {name: _yaw(props) for name, props in locator_props.items()}
     return out
 
 
+def _floats(data: bytes, pos: int, count: int) -> tuple:
+    return struct.unpack_from(f"<{count}f", data, pos)
+
+
+def damage_uv_fit(path) -> dict:
+    """Linear fits of the second UV set: {"side u ~ y": (a, b, rms, n, wrapped), ...}, each
+    value ~ a + b * coordinate (+ a whole number for the `wrapped` vertices), over the
+    side-facing and the up-facing vertices."""
+    data = Path(path).read_bytes()
+    pos, depth, node, arrays = 4, 0, None, []
+    while pos < len(data):
+        tag = data[pos:pos + 1]
+        if tag == b"[":
+            depth = 0
+            while data[pos:pos + 1] == b"[":
+                depth += 1
+                pos += 1
+            end = data.index(b"\0", pos)
+            node = data[pos:end].decode("latin-1")
+            pos = end + 1
+            if node == "mesh":
+                arrays.append({})
+        else:
+            name_len = data[pos + 1]
+            prop = data[pos + 2:pos + 2 + name_len].decode("latin-1")
+            pos += 2 + name_len
+            kind = data[pos:pos + 1]
+            (count,) = struct.unpack_from("<i", data, pos + 1)
+            pos += 5
+            if kind in (b"i", b"f"):
+                if node == "mesh" and kind == b"f" and prop in ("p", "n", "u1"):
+                    arrays[-1][prop] = _floats(data, pos, count)
+                pos += 4 * count
+            else:
+                for _ in range(count):
+                    (length,) = struct.unpack_from("<i", data, pos)
+                    pos += 4 + length
+    samples = {"side u ~ y": [], "side v ~ z": [], "deck u ~ y": [], "deck v ~ x": [], "deck v ~ |x|": []}
+    for a in arrays:
+        if not all(k in a for k in ("p", "n", "u1")):
+            continue
+        for i in range(len(a["p"]) // 3):
+            gx, gy, gz = a["p"][3 * i:3 * i + 3]
+            nx, ny, _ = a["n"][3 * i:3 * i + 3]
+            u, v = a["u1"][2 * i:2 * i + 2]
+            x, y, z = gx, gz, gy  # Blender axes
+            if abs(nx) > 0.7:
+                samples["side u ~ y"].append((y, u))
+                samples["side v ~ z"].append((z, v))
+            elif ny > 0.7:
+                samples["deck u ~ y"].append((y, u))
+                samples["deck v ~ x"].append((x, v))
+                samples["deck v ~ |x|"].append((abs(x), v))
+    def line(pts):
+        mx = sum(p[0] for p in pts) / len(pts)
+        my = sum(p[1] for p in pts) / len(pts)
+        var = sum((p[0] - mx) ** 2 for p in pts)
+        b = sum((p[0] - mx) * (p[1] - my) for p in pts) / var if var else 0.0
+        a = my - b * mx
+        return a, b, math.sqrt(sum((p[1] - (a + b * p[0])) ** 2 for p in pts) / len(pts))
+
+    fits = {}
+    for key, pts in samples.items():
+        if len(pts) < 2:
+            continue
+        a, b, rms = line(pts)
+        wrapped = 0
+        if rms >= 0.01:
+            # UVs past 1 tile: fit on the median vertex's tile, take whole units off the rest, refit
+            for _ in range(3):
+                shifts = [round(p[1] - (a + b * p[0])) for p in pts]
+                wrapped = sum(1 for k in shifts if k)
+                a, b, rms = line([(p[0], p[1] - k) for p, k in zip(pts, shifts)])
+        fits[key] = (round(a, 4), round(b, 4), round(rms, 4), len(pts), wrapped)
+    return fits
+
+
 if __name__ == "__main__":
+    if sys.argv[1:2] == ["--damage-uv"]:
+        for arg in sys.argv[2:]:
+            print(arg)
+            for key, (a, b, rms, n, wrapped) in damage_uv_fit(arg).items():
+                coord = key.split("~ ")[1]
+                note = f", {wrapped} offset by whole units" if wrapped else ""
+                flag = "" if rms < 0.01 else "   <- not a straight projection"
+                print(f"  {key:13s}: {a:+.4f} {b:+.4f} * {coord:3s} (rms {rms:.4f}, {n} vertices{note}){flag}")
+        sys.exit(0)
     for arg in sys.argv[1:]:
         names = mesh_names(arg)
         print(arg)
@@ -102,6 +225,7 @@ if __name__ == "__main__":
                 dx, dy, dz = (b - a for a, b in zip(st["min"], st["max"]))
                 size = f"  {dz:.2f} long, {dx:.2f} wide, {dy:.2f} high"
             print(f"  {mesh}: {st['tris']:,} triangles{size}")
-        print("  locators:", ", ".join(names["locators"]))
+        print("  locators:", ", ".join(
+            name + (f" (yaw {names['yaw'][name]:g})" if names["yaw"].get(name) else "") for name in names["locators"]))
         if names["lodperc"]:
             print("  lodperc: ", names["lodperc"])

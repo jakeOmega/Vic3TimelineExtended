@@ -325,11 +325,15 @@ def octagon(radius):
              radius * math.sin(math.pi / 8 + i * math.pi / 4)) for i in range(8)]
 
 
-def locator(name, co, parent=None):
+def locator(name, co, yaw_deg=0.0, parent=None):
+    """A locator at co, turned yaw_deg about the vertical: 0 faces the bow (-y), 90 port,
+    180 aft, as vanilla turns its aft and wing guns' locators. An attachment rests along
+    its locator, and its fire_angle counts from there (vanilla's aft guns fire at -90)."""
     obj = bpy.data.objects.new(name, None)
     obj.empty_display_type = "PLAIN_AXES"
     obj.empty_display_size = 0.1
     obj.location = Vector(co)
+    obj.rotation_euler = (0.0, 0.0, math.radians(yaw_deg))
     bpy.context.scene.collection.objects.link(obj)
     return obj
 
