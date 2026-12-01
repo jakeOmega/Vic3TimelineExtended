@@ -960,6 +960,8 @@ te_pa_press_end = {
 te_pa_press_discredit = {
 	if = {
 		limit = { te_pa_v_press > 0 }
+		# Issue #2160: a press discredited wages no press war for a year (te_pa_rivals_triggers.txt).
+		set_variable = { name = te_pa_press_disc_month value = te_history_month_index }
 		set_variable = { name = te_pa_press value = te_pa_press_after_discredit }
 		te_pa_ledger_firm = { VERB = 47 }
 		if = {

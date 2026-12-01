@@ -83,14 +83,18 @@ te_pa_cartel_ru_cap_now = {
 
 # Company scope. Its ceiling (second pass § 6.3): its Market Power x 100 (te_pa_v_power, its share until its first turn
 # on that build), under Regulated Utilities outside infrastructure and utilities no more than the cap the regulator
-# raises, less pressure from rivals, 0 to 100.
-te_pa_cartel_ceiling_value = {
+# raises, 0 to 100 (te_pa_cartel_ceiling_bare); less pressure from rivals (issue #2160, te_pa_rv_cut_cartel: never
+# below te_pa_rv_floor).
+te_pa_cartel_ceiling_bare = {
 	value = te_pa_v_power
 	multiply = 100
 	if = { limit = { te_pa_cartel_ru_capped = yes } max = te_pa_cartel_ru_cap_now }
-	subtract = te_pa_ceiling_rivals
 	max = 100
 	min = 0
+}
+te_pa_cartel_ceiling_value = {
+	value = te_pa_cartel_ceiling_bare
+	subtract = te_pa_rv_cut_cartel
 }
 
 # First guesses (§ 6.3; the working is te_pa_strength_values.txt's header): a point's base price and the base upkeep a

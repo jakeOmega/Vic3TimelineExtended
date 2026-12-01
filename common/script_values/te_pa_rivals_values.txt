@@ -1,0 +1,169 @@
+﻿# Private Actors, pressure on a rival's holding (issue #2160; docs/systems/mod_systems/private_actors.md § Rivals;
+# design docs/superpowers/specs/2026-11-30-pa-rival-pressure-design.md). Every number is a first guess, named here so a
+# play-test can move it; the effects are te_pa_rivals_effects.txt's, the triggers te_pa_rivals_triggers.txt's.
+#
+# Pressure is a number on one holding of one firm (te_pa_rv_<h> on the target, <h> the cartel, the press, the company
+# town or the laboratory), 0 to te_pa_rv_cap. It lowers that holding's ceiling (te_pa_rv_cut_<h>, which each of the
+# four ceilings subtracts: te_pa_<h>_ceiling_value), never below te_pa_rv_floor, so the holding wears down to it at the
+# rate every holding above its ceiling does (te_pa_over_ceiling_year, 5 a year) and is never ended by it. A rival's
+# verb adds te_pa_rv_step, never past the cap; the target's own turn takes te_pa_rv_fade off each year.
+
+# ---------------------------------------------------------------------------
+# The mechanism
+# ---------------------------------------------------------------------------
+
+# A first guess (the design): the most pressure one holding can carry.
+te_pa_rv_cap = 30
+# A first guess (the design): what one attack adds.
+te_pa_rv_step = 10
+# A first guess (the design): what the target's yearly turn takes off each holding's pressure.
+te_pa_rv_fade = 5
+# A first guess (mine): pressure takes no ceiling below this (nor a ceiling already below it any lower), so pressure
+# never ends a holding. It is what the cap leaves a Tolerated firm's base (te_pa_ceiling_base 40 less 30).
+te_pa_rv_floor = 10
+
+# ---------------------------------------------------------------------------
+# Who attacks, and what it costs
+# ---------------------------------------------------------------------------
+
+# A first guess (the design): Boldness (te_pa_v_bold, the executive's temperament and the country's swing, -1 to 1)
+# at or above this to attack at all: a cautious executive does not start a fight.
+te_pa_rv_bold_min = 0
+# A first guess (the design's 25, read on te_pa_v_bold's scale as the other secret moves' gates are, 0.25 for
+# espionage): Boldness for Stir Up Its Town, a secret move.
+te_pa_rv_town_bold = 0.25
+# A first guess (the design: the founding cost's shape): an attack's price, a year's accrual, at least this many pounds.
+te_pa_rv_cost_years = 1
+te_pa_rv_cost_floor = 1000
+# A first guess (the design): one attack a year a firm, whatever the kind.
+te_pa_rv_again_months = 12
+# A first guess (mine): a press discredited within this many months wages no war of words (te_pa_press_disc_month,
+# stamped by te_pa_press_discredit).
+te_pa_rv_disc_months = 12
+# First guesses (the design): Stir Up Its Town exposed, the attacker loses these Connections (with the exposure's own
+# costs, te_pa_exposure_costs: 15 Standing, halved by its press), and its target gains these (the state's sympathy).
+te_pa_rv_expose_conn = 10
+te_pa_rv_sympathy_conn = 10
+# A first guess (the design): the Watch line names a pressed holding whose strength stands this close below its
+# ceiling.
+te_pa_rv_watch_line = 5
+
+# ---------------------------------------------------------------------------
+# Readers (company scope; 0 while unset)
+# ---------------------------------------------------------------------------
+
+# The pressure on each holding.
+te_pa_rv_v_cartel = { value = 0 if = { limit = { has_variable = te_pa_rv_cartel } value = var:te_pa_rv_cartel } }
+te_pa_rv_v_press = { value = 0 if = { limit = { has_variable = te_pa_rv_press } value = var:te_pa_rv_press } }
+te_pa_rv_v_town = { value = 0 if = { limit = { has_variable = te_pa_rv_town } value = var:te_pa_rv_town } }
+te_pa_rv_v_lab = { value = 0 if = { limit = { has_variable = te_pa_rv_lab } value = var:te_pa_rv_lab } }
+# The writer's stage (te_pa_rv_set): the pressure before the change, and the change.
+te_pa_rv_v_old = { value = 0 if = { limit = { has_variable = te_pa_rv_old } value = var:te_pa_rv_old } }
+te_pa_rv_v_new = { value = 0 if = { limit = { has_variable = te_pa_rv_new } value = var:te_pa_rv_new } }
+te_pa_rv_d_new = {
+	value = te_pa_rv_v_new
+	subtract = te_pa_rv_v_old
+}
+# The writer's two changes, of the staged pressure: an attack's step, the turn's fade.
+te_pa_rv_after_step = {
+	value = te_pa_rv_v_old
+	add = te_pa_rv_step
+	max = te_pa_rv_cap
+}
+te_pa_rv_after_fade = {
+	value = te_pa_rv_v_old
+	subtract = te_pa_rv_fade
+	min = 0
+}
+
+# How far pressure can lower each holding's ceiling: its ceiling before pressure (te_pa_<h>_ceiling_bare) less the
+# floor, 0 to the cap; and the cut it makes now, the pressure held to that. Each holding's ceiling subtracts its own
+# cut and nothing else (te_pa_<h>_ceiling_value; test_private_actors_rivals.py).
+te_pa_rv_reach_cartel = { value = te_pa_cartel_ceiling_bare subtract = te_pa_rv_floor min = 0 max = te_pa_rv_cap }
+te_pa_rv_reach_press = { value = te_pa_press_ceiling_bare subtract = te_pa_rv_floor min = 0 max = te_pa_rv_cap }
+te_pa_rv_reach_town = { value = te_pa_town_ceiling_bare subtract = te_pa_rv_floor min = 0 max = te_pa_rv_cap }
+te_pa_rv_reach_lab = { value = te_pa_lab_ceiling_bare subtract = te_pa_rv_floor min = 0 max = te_pa_rv_cap }
+te_pa_rv_cut_cartel = { value = te_pa_rv_v_cartel max = te_pa_rv_reach_cartel min = 0 }
+te_pa_rv_cut_press = { value = te_pa_rv_v_press max = te_pa_rv_reach_press min = 0 }
+te_pa_rv_cut_town = { value = te_pa_rv_v_town max = te_pa_rv_reach_town min = 0 }
+te_pa_rv_cut_lab = { value = te_pa_rv_v_lab max = te_pa_rv_reach_lab min = 0 }
+
+# The price of an attack: a year's accrual, at least the floor (the founding cost's shape).
+te_pa_rv_cost_value = {
+	value = te_pa_funds_year
+	multiply = te_pa_rv_cost_years
+	min = te_pa_rv_cost_floor
+}
+# What the attacker must hold to attack: the price, and a year's upkeep of everything it holds left after it (the
+# buying reserve, te_pa_st_reserve_value), so two firms pressing each other never spend their holdings unpaid.
+te_pa_rv_need_value = {
+	value = te_pa_rv_cost_value
+	add = te_pa_st_reserve_value
+}
+# The month a firm may attack again (te_pa_rv_again).
+te_pa_rv_again_value = {
+	value = te_history_month_index
+	add = te_pa_rv_again_months
+}
+# Months since its press was last discredited (a large number while it never was).
+te_pa_rv_disc_since = {
+	value = 1000
+	if = {
+		limit = { has_variable = te_pa_press_disc_month }
+		value = te_history_month_index
+		subtract = var:te_pa_press_disc_month
+	}
+}
+
+# The good a firm makes (its cartel's good), 0 while unread.
+te_pa_rv_v_out = { value = 0 if = { limit = { has_variable = te_pa_g_out_good } value = var:te_pa_g_out_good } }
+
+# Company scope, inside a walk of the attacker's country (scope:te_pa_firm the attacker at its turn): the attacker's
+# figures the rival triggers compare against.
+te_pa_rv_ref_out = {
+	value = 0
+	scope:te_pa_firm = { if = { limit = { has_variable = te_pa_g_out_good } add = var:te_pa_g_out_good } }
+}
+te_pa_rv_ref_stance = {
+	value = 0
+	scope:te_pa_firm = { add = te_pa_gen_stance_enacting }
+}
+te_pa_rv_ref_pt_stance = {
+	value = 0
+	scope:te_pa_firm = { add = te_pa_pt_stance_value }
+}
+
+# The exposure roll of a secret stirring (te_pa_rv_expose_roll): the shared chance (te_pa_expose_chance_value: the
+# state, the courts, the presses' terms), rounded, as random's chance takes a whole percentage.
+te_pa_rv_expose_value = {
+	value = te_pa_expose_chance_value
+	round = yes
+	min = 0
+}
+te_pa_conn_after_rv_exposed = {
+	value = te_pa_v_conn
+	subtract = te_pa_rv_expose_conn
+	min = 0
+}
+te_pa_conn_after_rv_sympathy = {
+	value = te_pa_v_conn
+	add = te_pa_rv_sympathy_conn
+	max = 100
+}
+
+# ---------------------------------------------------------------------------
+# What the government sees (company scope, te_pa_rv_row_prep; the row copies them, te_pa_row_sync)
+# ---------------------------------------------------------------------------
+
+# Each holding's cut and pressure as the state knows them: 0 while the holding is secret (a cartel the state does not
+# know: § 4.6), so a secret holding's card, which does not draw, and the Watch line foretell nothing of it.
+te_pa_rv_cut_cartel_shown = { value = 0 if = { limit = { var:te_pa_cartel_known ?= 1 } value = te_pa_rv_cut_cartel } }
+te_pa_rv_p_cartel_shown = { value = 0 if = { limit = { var:te_pa_cartel_known ?= 1 } value = te_pa_rv_v_cartel } }
+# A holding's strength's distance below its ceiling, the Watch line's (te_pa_rv_watch_try stages the holding's
+# strength and ceiling as te_pa_rv_w_s and te_pa_rv_w_ceil).
+te_pa_rv_v_w_s = { value = 0 if = { limit = { has_variable = te_pa_rv_w_s } value = var:te_pa_rv_w_s } }
+te_pa_rv_v_w_ceil = { value = 0 if = { limit = { has_variable = te_pa_rv_w_ceil } value = var:te_pa_rv_w_ceil } }
+te_pa_rv_watch_gap_value = {
+	value = te_pa_rv_v_w_ceil
+	subtract = te_pa_rv_v_w_s
+}

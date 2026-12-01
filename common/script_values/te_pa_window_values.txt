@@ -817,4 +817,6 @@ te_pa_page_watch_n = {
 	if = { limit = { var:te_pa_r_watch_relief ?= 1 } add = 1 }
 	if = { limit = { var:te_pa_r_watch_relief ?= 2 } add = 1 }
 	if = { limit = { var:te_pa_r_watch_cn ?= 1 } add = 1 }
+	# Issue #2160: a holding under a rival's pressure near its ceiling.
+	if = { limit = { var:te_pa_r_watch_rv ?= 1 } add = 1 }
 }

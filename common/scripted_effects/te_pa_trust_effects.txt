@@ -115,6 +115,30 @@ te_pa_act = {
 		limit = { te_pa_can_open_concession = yes }
 		te_pa_do_open_concession = yes
 	}
+	# Issue #2160 (te_pa_rivals_effects.txt): pressure on a rival's holding, after its ordinary moves, once a year
+	# whatever the kind (each trigger waits on te_pa_rv_again, which the first that runs sets): Undercut the Cartel
+	# (Cheaper Inputs, Dominance, A Protected Market), Press War (A Friendly Law, or a stance of weight 2), Hire Away
+	# Its Researchers (A Technical Lead), Stir Up Its Town (Dominance, A Protected Market; secret).
+	te_pa_note_short = { VERB = undercut }
+	if = {
+		limit = { te_pa_can_undercut = yes }
+		te_pa_do_undercut = yes
+	}
+	te_pa_note_short = { VERB = press_war }
+	if = {
+		limit = { te_pa_can_press_war = yes }
+		te_pa_do_press_war = yes
+	}
+	te_pa_note_short = { VERB = hire_away }
+	if = {
+		limit = { te_pa_can_hire_away = yes }
+		te_pa_do_hire_away = yes
+	}
+	te_pa_note_short = { VERB = stir_town }
+	if = {
+		limit = { te_pa_can_stir_town = yes }
+		te_pa_do_stir_town = yes
+	}
 }
 
 # Cheaper Inputs (§ 6.3): a buyer of a known cartel's good petitions the state to sue it (a declared move, Task 4b);
@@ -678,6 +702,8 @@ te_pa_expose_rolls = {
 	}
 	# Task 10: a concession kept open against its government's orders in secret (te_pa_protect_effects.txt).
 	te_pa_pr_quiet_roll = yes
+	# Issue #2160: a company town it stirs up in secret (te_pa_rivals_effects.txt).
+	te_pa_rv_expose_roll = yes
 }
 
 # Company scope. The cartel is exposed: known, its lines get their author, a line says so (verb 23), and the firm
