@@ -1682,7 +1682,7 @@ sr_site_seize = {
 		set_local_variable = { name = sr_cb_pay value = { value = local_var:sr_cb_pay divide = sr_marine_weight_value } }
 		set_local_variable = { name = sr_cb_landed value = { value = local_var:sr_cb_landed divide = sr_marine_weight_value } }
 	}
-	sr_fl_spend_marines_$KEY$ = yes
+	sr_fl_spend_marines = { INDEX = $INDEX$ }
 	if = {
 		limit = { has_global_variable = sr_site_free_$KEY$ }
 		sr_site_take_free = { KEY = $KEY$ INDEX = $INDEX$ }

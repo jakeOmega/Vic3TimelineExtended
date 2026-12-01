@@ -5147,7 +5147,7 @@ class TrainingGroundMarinesTest(unittest.TestCase):
         self.assertLess(seize.index("subtract = local_var:sr_cb_toll"), back)
         self.assertIn("set_local_variable = { name = sr_cb_landed value = { value = local_var:sr_cb_landed "
                       "divide = sr_marine_weight_value } }", seize)
-        self.assertLess(back, seize.index("sr_fl_spend_marines_$KEY$ = yes"))
+        self.assertLess(back, seize.index("sr_fl_spend_marines = { INDEX = $INDEX$ }"))
         lost = seize[seize.index("name = sr_pers_lost"):]
         self.assertRegex(lost, r"value = local_var:sr_cb_toll\s*multiply = sr_pers_per_battalion\s*"
                                r"divide = sr_marine_training_mult")
