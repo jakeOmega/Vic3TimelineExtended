@@ -34,6 +34,8 @@ class KindTests(unittest.TestCase):
             ("sr_hub_capacity_tt", "te_sr_l_english.yml"): "tooltip",
             ("sr_hub_capacity_tooltip", "te_sr_l_english.yml"): "tooltip",
             ("fusion_power_desc", "te_technologies_l_english.yml"): "tech_desc",
+            ("railways_desc", "game/localization/english/inventions_l_english.yml"): "tech_desc",
+            ("country_prestige_add_desc", "game/localization/english/modifiers_l_english.yml"): "modifier_desc",
             ("fusion_power_desc", "te_misc_l_english.yml"): "other",
         }
         for (key, f), kind in cases.items():
@@ -108,6 +110,11 @@ class CorpusTests(unittest.TestCase):
         self.assertGreater(len(self.vanilla), 100000)
         flavor = [t for t in self.vanilla if t.kind == "event_flavor"]
         self.assertGreater(len(flavor), 2000)
+        # Every prose kind the mod has, vanilla has too, so each can be compared like with like.
+        vanilla_kinds = {t.kind for t in self.vanilla}
+        for kind in lc.PROSE_KINDS:
+            self.assertIn(kind, vanilla_kinds)
+        self.assertTrue(all(t.file.endswith("_l_english.yml") for t in self.vanilla))
         self.assertTrue(all(t.line == 0 and t.trailing == "" for t in self.vanilla[:100]))
 
 

@@ -121,7 +121,13 @@ def kind_of(key: str, file: str, value: str = "") -> str:
     if key.endswith("_tt") or key.endswith("_tooltip"):
         return "tooltip"
     if key.endswith("_desc"):
-        return "tech_desc" if "technolog" in name else "other"
+        # Vanilla keeps technology descriptions in inventions_l_english.yml and
+        # modifier descriptions (static and type) in modifiers_l_english.yml.
+        if "technolog" in name or "invention" in name:
+            return "tech_desc"
+        if "modifier" in name:
+            return "modifier_desc"
+        return "other"
     if value and len(words(prose(value))) <= 4:
         return "name"
     return "other"
@@ -224,7 +230,8 @@ def vanilla_texts(snapshot_dir: Path = VANILLA_DIR) -> list[Text]:
     files: dict[str, str] = {}
     if (snapshot_dir / VANILLA_LOC_FILES).exists():
         with open(snapshot_dir / VANILLA_LOC_FILES, encoding="utf-8") as fh:
-            files = json.load(fh)
+            # Stored inverted by vanilla_parsed.py: {file under the loc dir: [keys]}.
+            files = {key: rel for rel, keys in json.load(fh).items() for key in keys}
     texts = []
     for key, value in loc.items():
         file = files.get(key, "")

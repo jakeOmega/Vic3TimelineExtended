@@ -3,7 +3,7 @@
  "game_version": "1.15.2",
  "game_version_source": "launcher-settings.json",
  "parser_fingerprint": "514ae4d688553886",
- "built_at": "2026-11-27T19:59:20+00:00",
+ "built_at": "2026-12-01T07:59:04+00:00",
  "entity_types": {
   "Building Groups": {
    "dir": "game/common/building_groups",
@@ -354,6 +354,11 @@
  "localization": {
   "dir": "game/localization/english",
   "file": "localization_english.json",
+  "keys": 108217
+ },
+ "localization_files": {
+  "dir": "game/localization/english",
+  "file": "localization_english_files.json",
   "keys": 108217
  },
  "state_history": {
