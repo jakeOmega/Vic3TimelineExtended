@@ -286,6 +286,45 @@ te_pa_law_pick_floor = 0.05
 # A tie keeps it, as the third pass's picks kept the campaign's law among tied laws.
 te_pa_law_pick_keep = 1.25
 
+# Laws close in score are drawn (pa5; the owner, 2026-12-01, asked whether a firm should draw among laws within about
+# 10% of the best score: "Sure, if it is relatively easy"; and 2026-11-29: "a bit of randomness ... enough to
+# occasionally be the difference between close options"). Since a score is the side times the chance, two laws almost
+# never tie, so the reservoir draw among equal scores all but stopped. Each candidate's score is multiplied by
+# te_pa_law_pick_factor, 1 plus a draw between minus and plus this, rolled afresh for each law at each pick, before the
+# walk compares it: two laws whose scores are within (1 + this) / (1 - this) of each other (1.105 at 0.05) can change
+# places, more often the closer they are (even odds at equal scores, about 1 in 8 five percent apart, never 10.6% apart
+# or more). The floor is read on the chance before the factor, and the keep rule reads the scores without it (the
+# highest, te_pa_g_law_pick_top, against the kept law's, te_pa_g_law_kept_score), so the draw decides only which of the
+# close laws is named, never whether a campaign, a petition or a pledge keeps its law. te_pa_law_pick_keep stays above
+# (1 + this) / (1 - this) (test_gen_private_actors.py holds the two), so a firm that lets its law go always names one
+# scoring more than it, never one the draw lifted past it. 0 is the law_pick_factor self-check's fallback: the factor
+# reads 1, with no range read, and the pick is the one before the draw.
+te_pa_law_pick_spread = 0.05
+te_pa_law_pick_spread_neg = { value = te_pa_law_pick_spread multiply = -1 }
+
+# Company scope, inside a law pick's walk (the generated te_pa_gen_law_pick_open and te_pa_gen_labor_pick_open): 1 plus
+# a draw between minus and plus te_pa_law_pick_spread, rolled at each read (vanilla's fixed_range with named bounds, as
+# krakatoa_events.txt rolls its temperature drop; its command_values.txt rolls battle sizes with it in a script value).
+# The mod's first fixed_range in an effect: the law_pick_factor self-check reads it (te_pa_debug_turn). 1 with the spread
+# at 0, and with LAW_PICK_BY_CHANCE off (te_pa_gen_law_pick_by_chance 0), whose pick by side alone is the fallback for
+# the chance reading and stays the pick before pa5: sides come mostly in half steps, which a factor this small never
+# reorders, so it would only break exact ties, which the reservoir draw already does.
+te_pa_law_pick_factor = {
+	value = 1
+	if = {
+		limit = {
+			te_pa_law_pick_spread > 0
+			te_pa_gen_law_pick_by_chance > 0
+		}
+		add = {
+			fixed_range = {
+				min = te_pa_law_pick_spread_neg
+				max = te_pa_law_pick_spread
+			}
+		}
+	}
+}
+
 # Company scope. The law (the law table's number; 0 none) the picks keep: its campaign's (te_pa_camp_law), else the law
 # its petition asks for (te_pa_move_law, set only for a law ask and dropped at its next turn once the move has ended),
 # else its government's pledge's (te_pa_pl_law, a law pledge).
@@ -303,7 +342,8 @@ te_pa_law_keep_value = {
 }
 
 # Company scope, after a pick's walk: the score another law must reach to take the pick from the kept one
-# (te_pa_g_law_kept_score, the kept law's score this turn).
+# (te_pa_g_law_kept_score, the kept law's score this turn). Both sides of the test are scores without the draw's
+# factor: the walk's highest (te_pa_g_law_pick_top) is read against this.
 te_pa_law_pick_keep_line = {
 	value = 0
 	if = {

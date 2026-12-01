@@ -932,21 +932,29 @@ class LawDrawTest(unittest.TestCase):
         self.assertLess(h.index("change_variable = { name = te_pa_g_law_cands add = 1 }"), read_at)
 
     def test_the_helper_keeps_a_higher_score_and_draws_among_equal_ones(self):
-        higher_at = self.helper.index("limit = { var:te_pa_g_law_try_score > var:te_pa_g_law_best_score }")
-        tie_at = self.helper.index("limit = { var:te_pa_g_law_try_score >= var:te_pa_g_law_best_score }")
+        # pa5's close laws drawn: the walk compares the scores times the factor (te_pa_g_law_try_drawn) against the
+        # highest of those so far (te_pa_g_law_pick_drawn), and stores the named law's score without it
+        higher_at = self.helper.index("limit = { var:te_pa_g_law_try_drawn > var:te_pa_g_law_pick_drawn }")
+        tie_at = self.helper.index("limit = { var:te_pa_g_law_try_drawn >= var:te_pa_g_law_pick_drawn }")
         higher, tie = self.helper[higher_at:tie_at], self.helper[tie_at:]
         for name, value in (("te_pa_g_law_best", "var:te_pa_g_law_try_side"), ("te_pa_g_law_best_law", "$N$"),
                             ("te_pa_g_law_best_score", "var:te_pa_g_law_try_score"),
-                            ("te_pa_g_law_best_chance", "var:te_pa_g_law_try_chance"), ("te_pa_g_law_best_ties", "1")):
+                            ("te_pa_g_law_best_chance", "var:te_pa_g_law_try_chance"), ("te_pa_g_law_best_ties", "1"),
+                            ("te_pa_g_law_pick_drawn", "var:te_pa_g_law_try_drawn")):
             self.assertIn(f"set_variable = {{ name = {name} value = {value} }}", higher)
         self.assertNotIn("random", higher)
         self.assertLess(tie.index("change_variable = { name = te_pa_g_law_best_ties add = 1 }"),
                         tie.index("chance = te_pa_gen_law_tie_chance"))
         draw = tie[tie.index("random = {"):]
-        # the law drawn carries its own side (the goal's pressure reads it) and chance; the score is the same
-        self.assertIn("set_variable = { name = te_pa_g_law_best_law value = $N$ }", draw)
-        self.assertIn("set_variable = { name = te_pa_g_law_best value = var:te_pa_g_law_try_side }", draw)
-        self.assertNotIn("name = te_pa_g_law_best_score value", tie)
+        # the law drawn carries its own side (the goal's pressure reads it), score and chance; the drawn score it tied
+        # is the same, so te_pa_g_law_pick_drawn stays
+        for name, value in (("te_pa_g_law_best_law", "$N$"), ("te_pa_g_law_best", "var:te_pa_g_law_try_side"),
+                            ("te_pa_g_law_best_score", "var:te_pa_g_law_try_score"),
+                            ("te_pa_g_law_best_chance", "var:te_pa_g_law_try_chance")):
+            self.assertIn(f"set_variable = {{ name = {name} value = {value} }}", draw)
+        self.assertNotIn("name = te_pa_g_law_pick_drawn value", tie)
+        # no comparison reads the stored score any more: the walk's are on the drawn scores, the keep's on the top
+        self.assertNotIn("var:te_pa_g_law_best_score", self.helper)
         chance = [line.strip() for line in block(self.values, "te_pa_gen_law_tie_chance").strip().splitlines()]
         self.assertEqual(chance, ["value = 100", "if = {",
                                   "limit = { has_variable = te_pa_g_law_best_ties var:te_pa_g_law_best_ties > 1 }",
@@ -970,16 +978,22 @@ class LawDrawTest(unittest.TestCase):
         self.assertIn("set_variable = { name = te_pa_g_law_keep value = te_pa_law_keep_value }", lines)
         opens = [i for i, line in enumerate(lines) if line.startswith("te_pa_gen_law_pick_open = ")]
         after = lines[opens[-1] + 1:]
+        # the keep reads the walk's highest score without the draw's factor (pa5's close laws drawn), so the draw
+        # decides which of the close laws is named and never whether the kept law stays
         self.assertEqual(after[:4], ["if = {", "limit = {", "has_variable = te_pa_g_law_kept_score",
-                                     "var:te_pa_g_law_best_score < te_pa_law_pick_keep_line"])
+                                     "var:te_pa_g_law_pick_top < te_pa_law_pick_keep_line"])
         for name, value in (("te_pa_g_law_best", "var:te_pa_g_law_kept_side"), ("te_pa_g_law_best_law", "var:te_pa_g_law_keep"),
                             ("te_pa_g_law_best_score", "var:te_pa_g_law_kept_score"),
                             ("te_pa_g_law_best_chance", "var:te_pa_g_law_kept_chance")):
             self.assertIn(f"set_variable = {{ name = {name} value = {value} }}", after[:12])
         # every temporary of the walk goes after the pick; the persistent readings stay
         for var in ("te_pa_g_law_keep", "te_pa_g_law_kept_score", "te_pa_g_law_kept_side", "te_pa_g_law_kept_chance",
-                    "te_pa_g_law_try", "te_pa_g_law_try_side", "te_pa_g_law_try_chance", "te_pa_g_law_try_score"):
+                    "te_pa_g_law_try", "te_pa_g_law_try_side", "te_pa_g_law_try_chance", "te_pa_g_law_try_score",
+                    "te_pa_g_law_try_drawn", "te_pa_g_law_pick_drawn", "te_pa_g_law_pick_top"):
             self.assertIn(f"te_pa_drop = {{ VAR = {var} }}", lines)
+        # the two the walk compares against start at 0 before it
+        for var in ("te_pa_g_law_pick_drawn", "te_pa_g_law_pick_top"):
+            self.assertLess(lines.index(f"set_variable = {{ name = {var} value = 0 }}"), opens[0])
         for var in ("best_score", "best_chance", "cands", "floor_n"):
             self.assertIn(f"set_variable = {{ name = te_pa_g_law_{var} value = 0 }}", lines[:16])
             self.assertNotIn(f"te_pa_drop = {{ VAR = te_pa_g_law_{var} }}", lines)
@@ -994,6 +1008,55 @@ class LawDrawTest(unittest.TestCase):
     def test_the_numbers(self):
         self.assertRegex(self.camp_values, r"(?m)^te_pa_law_pick_floor = 0\.05$")
         self.assertRegex(self.camp_values, r"(?m)^te_pa_law_pick_keep = 1\.25$")
+        self.assertRegex(self.camp_values, r"(?m)^te_pa_law_pick_spread = 0\.05$")
+        self.assertEqual(self.SPREAD, float(self.number("te_pa_law_pick_spread")))
+        self.assertEqual(self.KEEP, float(self.number("te_pa_law_pick_keep")))
+
+    def number(self, name):
+        return re.search(rf"(?m)^{name} = ([-\d.]+)\s*$", self.camp_values).group(1)
+
+    def test_the_keep_margin_is_wider_than_the_draws_widest_swing(self):
+        """The coordinator's design (pa5, close laws drawn): te_pa_law_pick_keep stays above (1 + spread) / (1 - spread),
+        the most the factor can move one law's score against another's (1.05 / 0.95, about 1.105). Then a firm that
+        lets its kept law go names a law scoring more than it, never one the draw lifted past it; and a law within the
+        draw's reach of the kept one could not take its place even with the keep read on drawn scores. Read from the
+        file, so a later change to either number fails here."""
+        keep, spread = float(self.number("te_pa_law_pick_keep")), float(self.number("te_pa_law_pick_spread"))
+        self.assertGreaterEqual(spread, 0)
+        self.assertLess(spread, 1)
+        self.assertGreater(keep, (1 + spread) / (1 - spread))
+
+    def test_the_factor_is_one_plus_a_signed_draw_and_one_with_the_spread_at_0_or_the_switch_off(self):
+        factor = [line.strip() for line in block(self.camp_values, "te_pa_law_pick_factor").strip().splitlines()]
+        self.assertEqual(factor, ["value = 1", "if = {", "limit = {", "te_pa_law_pick_spread > 0",
+                                  "te_pa_gen_law_pick_by_chance > 0", "}", "add = {", "fixed_range = {",
+                                  "min = te_pa_law_pick_spread_neg", "max = te_pa_law_pick_spread", "}", "}", "}"])
+        self.assertRegex(self.camp_values,
+                         r"(?m)^te_pa_law_pick_spread_neg = \{ value = te_pa_law_pick_spread multiply = -1 \}$")
+        # beside the floor and the keep
+        at = self.camp_values.index
+        self.assertLess(at("te_pa_law_pick_floor = "), at("te_pa_law_pick_spread = "))
+        self.assertLess(at("te_pa_law_pick_keep = "), at("te_pa_law_pick_spread = "))
+
+    def test_each_helper_reads_the_factor_once_a_law_after_the_floor_and_before_its_comparisons(self):
+        for name in ("te_pa_gen_law_pick_open", "te_pa_gen_labor_pick_open"):
+            h = block(self.effects, name)
+            with self.subTest(helper=name):
+                self.assertEqual(h.count("te_pa_law_pick_factor"), 1, "one roll a law")
+                self.assertRegex(h, r"change_variable = \{ name = te_pa_g_law_try_score multiply = var:te_pa_g_law_try_chance \}\s*"
+                                    r"set_variable = \{ name = te_pa_g_law_try_drawn value = var:te_pa_g_law_try_score \}\s*"
+                                    r"change_variable = \{ name = te_pa_g_law_try_drawn multiply = te_pa_law_pick_factor \}")
+                floor_at = h.index("limit = { var:te_pa_g_law_try_chance > te_pa_law_pick_floor }")
+                factor_at = h.index("te_pa_law_pick_factor")
+                self.assertLess(floor_at, factor_at, "the floor is read on the chance before the factor")
+                for test in ("limit = { var:te_pa_g_law_try_drawn > var:te_pa_g_law_pick_drawn }",
+                             "limit = { var:te_pa_g_law_try_drawn >= var:te_pa_g_law_pick_drawn }"):
+                    self.assertLess(factor_at, h.index(test))
+                # the top and the kept score are scores without the factor
+                self.assertRegex(h, r"limit = \{ var:te_pa_g_law_try_score > var:te_pa_g_law_pick_top \}\s*"
+                                    r"set_variable = \{ name = te_pa_g_law_pick_top value = var:te_pa_g_law_try_score \}")
+                self.assertIn("set_variable = { name = te_pa_g_law_kept_score value = var:te_pa_g_law_try_score }", h)
+                self.assertNotIn("_score value = var:te_pa_g_law_try_drawn", h)
 
     def test_the_floor_is_the_spare_authority_bonus(self):
         """The 0.05 a law nobody in government backs reads is no engine floor but the mod's spare-authority bonus
@@ -1012,9 +1075,36 @@ class LawDrawTest(unittest.TestCase):
         self.assertIn("legislative_efficiency", self.camp_values[:self.camp_values.index("te_pa_law_pick_floor = ")][-1500:])
 
     @classmethod
-    def walk(cls, laws, rng, keep=0):
+    def walk(cls, laws, rng, keep=0, factors=None):
         """The generated pick over laws (a law's index, the firm's side on it, its chance; every law open and
-        allowed), rolled with rng: (the side named, the law named)."""
+        allowed), rolled with rng: (the side named, the law named). `factors` is each law's te_pa_law_pick_factor at
+        this pick, by its index (pa5's close laws drawn; a law not in it reads 1, as every law does with the spread at
+        0), given rather than rolled so a case stays deterministic: the walk compares the scores times their factors,
+        and the keep reads the highest score and the kept law's without them."""
+        factors = factors or {}
+        best, best_law, best_drawn, top, ties, kept = 0, 0, 0, 0, 0, None
+        for n, side, chance in laws:
+            if side <= 0 or chance <= cls.FLOOR:
+                continue
+            score = side * chance
+            drawn = score * factors.get(n, 1)
+            top = max(top, score)
+            if n == keep:
+                kept = (side, score)
+            if drawn > best_drawn:
+                best, best_law, best_drawn, ties = side, n, drawn, 1
+            elif drawn >= best_drawn:
+                ties += 1
+                if rng.random() * 100 < 100 / ties:
+                    best, best_law = side, n
+        if kept and top < kept[1] * cls.KEEP:
+            best, best_law = kept[0], keep
+        return best, best_law
+
+    @classmethod
+    def walk_2214(cls, laws, rng, keep=0):
+        """#2214's pick, as its LawDrawTest modelled it before the draw among close laws: the reference a spread of 0
+        must reproduce."""
         best, best_law, best_score, ties, kept = 0, 0, 0, 0, None
         for n, side, chance in laws:
             if side <= 0 or chance <= cls.FLOOR:
@@ -1031,6 +1121,79 @@ class LawDrawTest(unittest.TestCase):
         if kept and best_score < kept[1] * cls.KEEP:
             best, best_law = kept[0], keep
         return best, best_law
+
+    SPREAD = 0.05
+
+    @classmethod
+    def roll(cls, laws, rng, spread=None):
+        """Each law's factor at one pick: 1 plus a draw between minus and plus the spread (te_pa_law_pick_factor)."""
+        spread = cls.SPREAD if spread is None else spread
+        return {n: 1 + rng.uniform(-spread, spread) for n, _, _ in laws}
+
+    @staticmethod
+    def cases(rng, count):
+        """Random walks: up to eight laws, sides in half steps (some not favored), chances from a short list so scores
+        tie often, some at or below the floor; the kept law one of them or none."""
+        for _ in range(count):
+            laws = [(n, rng.choice((-1, 0, 0.5, 1, 1.5, 2)), rng.choice((0, 0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.5)))
+                    for n in rng.sample(range(1, 57), rng.randint(1, 8))]
+            yield laws, rng.choice([0] + [n for n, _, _ in laws])
+
+    def test_a_spread_of_zero_is_2214s_pick_exactly(self):
+        import random
+        cases = random.Random(5)
+        for i, (laws, keep) in enumerate(self.cases(cases, 3000)):
+            for factors in (None, {n: 1 for n, _, _ in laws}, self.roll(laws, cases, spread=0)):
+                self.assertEqual(self.walk(laws, random.Random(i), keep, factors), self.walk_2214(laws, random.Random(i), keep),
+                                 (laws, keep))
+
+    def test_close_laws_change_places_the_closer_the_more_often_and_far_ones_never(self):
+        import random
+        rng = random.Random(13)
+        # Sweden in the 1900 save: No Workers' Rights (9) read 0.1744 and Child Labor Allowed (12) 0.17355, both at
+        # side 2 for its labor-heavy firms; 0.5% apart, #2214's pick always names 9, the draw names 12 about 45% of the time
+        sweden = [(9, 2, 0.1744), (12, 2, 0.17355)]
+        self.assertEqual(self.walk(sweden, rng), (2, 9))
+        named = collections.Counter(self.walk(sweden, rng, factors=self.roll(sweden, rng))[1] for _ in range(6000))
+        self.assertAlmostEqual(named[12] / 6000, 0.45, delta=0.03)
+        # 5% apart: the lower about 1 time in 8; 10% apart: almost never; 10.6% apart (past 1.05 / 0.95): never
+        for ratio, share, delta in ((1.05, 0.131, 0.02), (1.10, 0.001, 0.003), (1.106, 0.0, 0.0)):
+            laws = [(16, 1, 0.3 * ratio), (17, 1, 0.3)]
+            named = collections.Counter(self.walk(laws, rng, factors=self.roll(laws, rng))[1] for _ in range(6000))
+            with self.subTest(ratio=ratio):
+                self.assertAlmostEqual(named[17] / 6000, share, delta=delta)
+        laws = [(16, 1, 0.3 * 1.106), (17, 1, 0.3)]
+        for _ in range(2000):
+            self.assertEqual(self.walk(laws, rng, factors=self.roll(laws, rng)), (1, 16))
+        # at the extremes the factor allows: 1.105 apart ties at most, never passes
+        extreme = {16: 1 - self.SPREAD, 17: 1 + self.SPREAD}
+        self.assertEqual(self.walk([(16, 1, 0.3 * 1.1053), (17, 1, 0.3)], rng, factors=extreme), (1, 16))
+        self.assertEqual(self.walk([(16, 1, 0.3 * 1.10), (17, 1, 0.3)], rng, factors=extreme), (1, 17))
+        # the floor is read on the chance before the factor: a law at the floor is never named, however it rolls
+        self.assertEqual(self.walk([(16, 2, 0.05), (17, 1, 0.06)], rng, factors={16: 1.05, 17: 0.95}), (1, 17))
+
+    def test_the_draw_never_decides_whether_a_kept_law_stays(self):
+        """Whether the kept law stays is the same with the factors as without (both read scores without them), and a
+        firm that lets it go names a law scoring more than it (the keep's margin over the widest swing)."""
+        import random
+        cases = random.Random(17)
+        seen = collections.Counter()
+        for i, (laws, keep) in enumerate(self.cases(cases, 6000)):
+            score = {n: side * chance for n, side, chance in laws if side > 0 and chance > self.FLOOR}
+            if keep not in score:
+                continue
+            plain = self.walk(laws, random.Random(i), keep)
+            factors = self.roll(laws, cases)
+            drawn = self.walk(laws, random.Random(i), keep, factors)
+            self.assertEqual(plain[1] == keep, drawn[1] == keep, (laws, keep, factors))
+            if drawn[1] != keep:
+                self.assertGreater(score[drawn[1]], score[keep], (laws, keep, factors))
+            seen["kept" if drawn[1] == keep else "let go"] += 1
+        self.assertGreater(min(seen.values()), 100, seen)
+        # a law 1.2 times the kept one, which the draw could lift past 1.25 times it, never takes its place
+        for _ in range(500):
+            self.assertEqual(self.walk([(16, 1, 0.30), (17, 1, 0.36)], cases, keep=16, factors={16: 0.95, 17: 1.05}),
+                             (1, 16))
 
     def test_a_plausible_law_beats_a_favored_one_with_no_backing(self):
         import random
@@ -1147,6 +1310,32 @@ class LawPickChanceTest(unittest.TestCase):
         self.assertNotIn("enactment_chance_for_law", block(off, "te_pa_gen_try_chance"))
         self.assertEqual(block(off, "te_pa_gen_antitrust_chance").strip(), "value = 1")
         self.assertRegex(off, r"(?m)^te_pa_gen_law_pick_by_chance = 0$")
+
+    def test_the_switch_off_leaves_the_draw_out_and_picks_by_side_alone(self):
+        """With LAW_PICK_BY_CHANCE off the pick is by side alone, the pick before pa5 and the fallback for the chance
+        reading; pa5's draw among close laws stays out of it: te_pa_law_pick_factor reads 1 while the switch's
+        generated constant is 0 (sides come mostly in half steps, which the factor would never reorder, so it would
+        only break exact ties, which the reservoir already draws). The walk then names the highest side, equal sides
+        drawn evenly, exactly as #2214's model with every chance 1."""
+        import random
+        camp = read(Path("common/script_values/te_pa_campaign_values.txt"))
+        factor = block(camp, "te_pa_law_pick_factor")
+        gate = factor[factor.index("limit = {"):factor.index("fixed_range")]
+        self.assertIn("te_pa_gen_law_pick_by_chance > 0", gate)
+        self.assertIn("te_pa_law_pick_spread > 0", gate)
+        self.assertNotIn("fixed_range", factor[:factor.index("if = {")])
+        # the model: every chance 1 (the switch's te_pa_gen_try_chance) and every factor 1 (the gate)
+        rng = random.Random(23)
+        laws = [(3, 1, 1), (20, 1.5, 1), (54, 1.5, 1), (16, 0.5, 1)]
+        named = collections.Counter(LawDrawTest.walk(laws, rng, factors={n: 1 for n, _, _ in laws})[1]
+                                    for _ in range(4000))
+        self.assertEqual(set(named), {20, 54})
+        self.assertAlmostEqual(named[20] / 4000, 0.5, delta=0.04)
+        cases = random.Random(29)
+        for i, (laws, keep) in enumerate(LawDrawTest.cases(cases, 1000)):
+            ones = [(n, side, 1) for n, side, _ in laws]
+            self.assertEqual(LawDrawTest.walk(ones, random.Random(i), keep, {n: 1 for n, _, _ in ones}),
+                             LawDrawTest.walk_2214(ones, random.Random(i), keep))
 
 
 SYNTHETIC = {

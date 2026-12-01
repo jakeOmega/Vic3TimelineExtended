@@ -286,7 +286,7 @@ class LaborPeaceTest(unittest.TestCase):
     def test_ties_are_drawn_and_the_campaigns_law_kept(self):
         pick = block(GEN_EFFECTS, "te_pa_gen_labor_pick_open")
         self.assertIn("chance = te_pa_gen_labor_tie_chance", pick)
-        tie = pick[pick.index("limit = { var:te_pa_g_law_try_score >= var:te_pa_g_labor_best_score }"):]
+        tie = pick[pick.index("limit = { var:te_pa_g_law_try_drawn >= var:te_pa_g_law_pick_drawn }"):]
         self.assertLess(tie.index("change_variable = { name = te_pa_g_labor_best_ties add = 1 }"),
                         tie.index("chance = te_pa_gen_labor_tie_chance"))
         self.assertIn("set_variable = { name = te_pa_g_labor_best_law value = $N$ }", tie[tie.index("random = {"):])
@@ -303,7 +303,7 @@ class LaborPeaceTest(unittest.TestCase):
             with self.subTest(pick=whole_name):
                 self.assertIn("set_variable = { name = te_pa_g_law_keep value = te_pa_law_keep_value }", whole)
                 self.assertRegex(whole, r"has_variable = te_pa_g_law_kept_score\s*"
-                                        rf"var:{prefix}_score < te_pa_law_pick_keep_line\s*\}}\s*"
+                                        r"var:te_pa_g_law_pick_top < te_pa_law_pick_keep_line\s*\}\s*"
                                         rf"set_variable = \{{ name = {prefix} value = var:te_pa_g_law_kept_side \}}\s*"
                                         rf"set_variable = \{{ name = {prefix}_law value = var:te_pa_g_law_keep \}}")
                 self.assertIn(f"remove_variable = {prefix}_ties", whole)
@@ -320,7 +320,13 @@ class LaborPeaceTest(unittest.TestCase):
         self.assertIn("limit = { var:te_pa_g_law_try_chance > te_pa_law_pick_floor }", pick)
         self.assertRegex(pick, r"set_variable = \{ name = te_pa_g_law_try_side value = te_pa_gen_stance_\$LAW\$ \}\s*if")
         self.assertIn("change_variable = { name = te_pa_g_law_try_score multiply = var:te_pa_g_law_try_chance }", pick)
-        self.assertIn("limit = { var:te_pa_g_law_try_score > var:te_pa_g_labor_best_score }", pick)
+        # pa5's close laws drawn: the walk compares the scores times te_pa_law_pick_factor, the labor pick's as the
+        # general pick's; the stored score is without it
+        self.assertIn("limit = { var:te_pa_g_law_try_drawn > var:te_pa_g_law_pick_drawn }", pick)
+        self.assertIn("set_variable = { name = te_pa_g_labor_best_score value = var:te_pa_g_law_try_score }", pick)
+        self.assertNotIn("var:te_pa_g_labor_best_score", pick)
+        self.assertIn("limit = { var:te_pa_g_law_try_score > var:te_pa_g_law_pick_top }", pick)
+        self.assertEqual(pick.count("te_pa_law_pick_factor"), 1)
         # its stance is the named law's: 0 with none, so the ask (te_pa_pt_ask_labor, te_pa_v_labor_best > 0) holds off
         whole = block(GEN_EFFECTS, "te_pa_gen_labor_law_pick")
         for name in ("best", "best_law", "best_ties", "best_score", "best_chance"):
@@ -666,7 +672,8 @@ class SelfCheckTest(unittest.TestCase):
     def test_both_log_ok_and_broken_and_are_listed_with_a_fallback(self):
         debug = text(DEBUG_EFFECTS)
         table = text(PLAYTEST)
-        for name in ("law_camp_chance", "law_camp_chance_enacting", "law_camp_mv_modifier", "law_pick_chance"):
+        for name in ("law_camp_chance", "law_camp_chance_enacting", "law_camp_mv_modifier", "law_pick_chance",
+                     "law_pick_factor"):
             with self.subTest(name=name):
                 self.assertIn(f"TE_SELF_CHECK OK {name} ", debug)
                 self.assertIn(f"TE_SELF_CHECK BROKEN {name} ", debug)
@@ -742,6 +749,41 @@ class SelfCheckTest(unittest.TestCase):
             self.assertIn(f"set_variable = {{ name = te_pa_g_law_{var} value = 0 }}", pick)
         core = block(CORE_EFFECTS, "te_pa_turn")
         self.assertLess(core.index("te_pa_gen_law_pick = yes"), core.index("te_pa_debug_turn = yes"))
+
+    def test_the_factor_check_reads_the_factor_twice_a_firm_as_the_walk_does(self):
+        """pa5's close laws drawn: te_pa_law_pick_factor is the mod's first fixed_range in an effect. The check reads it
+        twice in a row at each of te_pa_sc_sample firms' turns, multiplying a value by it as the walk does, and keeps
+        the draw (the factor less 1): OK only with no draw outside the spread either way, some below 0 and some above,
+        and some pair that differs. Unarmed where the factor is 1 by design (the spread at 0, the switch off)."""
+        turn = block(DEBUG_EFFECTS, "te_pa_debug_turn")
+        check = turn[turn.index("NOT = { has_global_variable = te_pa_sc_lpf_done }"):]
+        for line in ("te_pa_law_pick_spread > 0", "te_pa_gen_law_pick_by_chance > 0"):
+            self.assertIn(line, check[:200])
+        for read in ("a", "b"):
+            self.assertRegex(check, rf"set_variable = \{{ name = te_pa_sc_lpf_{read} value = 1 \}}\s*"
+                                    rf"change_variable = \{{ name = te_pa_sc_lpf_{read} multiply = te_pa_law_pick_factor \}}\s*"
+                                    rf"change_variable = \{{ name = te_pa_sc_lpf_{read} subtract = 1 \}}")
+            self.assertIn(f"remove_variable = te_pa_sc_lpf_{read}", check)
+        self.assertEqual(check.count("multiply = te_pa_law_pick_factor"), 2)
+        # the walk reads it the same way: a value multiplied by it
+        self.assertIn("change_variable = { name = te_pa_g_law_try_drawn multiply = te_pa_law_pick_factor }",
+                      block(GEN_EFFECTS, "te_pa_gen_law_pick_open"))
+        self.assertRegex(check, r"NOT = \{ var:te_pa_sc_lpf_a > var:te_pa_sc_lpf_b \}\s*"
+                                r"NOT = \{ var:te_pa_sc_lpf_a < var:te_pa_sc_lpf_b \}\s*\}\s*"
+                                r"change_global_variable = \{ name = te_pa_sc_lpf_same add = 1 \}")
+        self.assertIn("global_var:te_pa_sc_lpf_n >= te_pa_sc_sample", check)
+        verdict = check[check.index("global_var:te_pa_sc_lpf_n >= te_pa_sc_sample"):]
+        gate = verdict[verdict.index("limit = {", verdict.index("set_global_variable = { name = te_pa_sc_lpf_done")):
+                       verdict.index("TE_SELF_CHECK OK law_pick_factor")]
+        for line in ("global_var:te_pa_sc_lpf_min >= te_pa_law_pick_spread_neg",
+                     "global_var:te_pa_sc_lpf_max <= te_pa_law_pick_spread", "global_var:te_pa_sc_lpf_min < 0",
+                     "global_var:te_pa_sc_lpf_max > 0", "global_var:te_pa_sc_lpf_same < global_var:te_pa_sc_lpf_n"):
+            self.assertIn(line, gate)
+        self.assertIn("TE_SELF_CHECK BROKEN law_pick_factor", verdict)
+        for var in ("n", "same", "min", "max"):
+            self.assertIn(f"remove_global_variable = te_pa_sc_lpf_{var}", verdict)
+        # inline, no effect of its own (the scripted-effect ceiling)
+        self.assertNotRegex(text(DEBUG_EFFECTS), r"(?m)^te_pa_debug_law_pick\w* = \{")
 
     def test_the_movement_check_is_armed_between_the_remove_and_the_add_of_a_fresh_total(self):
         quarter = block(GEN_EFFECTS, "te_pa_gen_mvm_quarter")
