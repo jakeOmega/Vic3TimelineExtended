@@ -666,7 +666,9 @@ te_pa_fv_peace_years = 5
 # (Right to Associate: only in secret) or a court bars it from hiring men (te_pa_sb_barred_until), little is given
 # up. Under Corporatized Unions or Factory Councils there is no strikebreaking at all: the request is greyed.
 te_pa_fv_peace_patern = 0.5
-te_pa_fv_peace_open = 0.5
+# Named apart from the trigger te_pa_fv_peace_open (the request is open): a trigger and a value of one name read as
+# the value wherever a trigger is meant, and the AI's Keep the Peace failed on it every quarter (2026-12-01).
+te_pa_fv_peace_lawful = 0.5
 te_pa_fv_peace_forbidden = -0.25
 te_pa_fv_peace_against = {
 	value = 0
@@ -680,7 +682,7 @@ te_pa_fv_peace_against = {
 	}
 	else_if = {
 		limit = { owner = { te_pa_sb_open_law = yes } }
-		add = te_pa_fv_peace_open
+		add = te_pa_fv_peace_lawful
 	}
 	else_if = {
 		limit = { owner = { te_pa_sb_secret_law = yes } }
