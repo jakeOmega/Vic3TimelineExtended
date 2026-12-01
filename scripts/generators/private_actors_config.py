@@ -129,11 +129,13 @@ NUMBERS = {
     # country by at most these at its full total (te_pa_camp_mv_full_units): for it, at most +camp_mv_cap_for; against
     # it, at most -camp_mv_cap_against. One signed modifier a movement type (the generated te_pa_mvmoney_<movement>,
     # its value camp_mv_cap_for), applied with the signed total over its full figure: up to 1 for, and a total against
-    # scaled by against / for, so down to -1/3 at these sizes (te_pa_mvm_quarter_one, te_pa_camp_mv_against_scale). The owner,
-    # 2026-12-01: "I think the against direction should be fairly weak. The for direction can be stronger." Vanilla's
-    # own pop-support modifiers run mostly +0.10 to +0.25 and -0.05 to -0.15. Both were 0.25 (camp_mv_cap) until then.
-    "camp_mv_cap_for": 0.15,
-    "camp_mv_cap_against": 0.05,
+    # scaled by against / for, so down to -0.4 at these sizes (te_pa_mvm_quarter_one, te_pa_camp_mv_against_scale).
+    # The owner, 2026-12-01: "I think the against direction should be fairly weak. The for direction can be
+    # stronger.", and then "maybe we resize to +25%/-10% (i.e. just scale down the against, and less than now)?" So
+    # the size for stays at the 0.25 both had until then (camp_mv_cap), and the size against is 0.10. Vanilla's own
+    # pop-support modifiers run mostly +0.10 to +0.25 and -0.05 to -0.15.
+    "camp_mv_cap_for": 0.25,
+    "camp_mv_cap_against": 0.10,
 }
 
 # The campaign for a law (the third pass's laws track, L1): the movement types whose movement money is left out, for

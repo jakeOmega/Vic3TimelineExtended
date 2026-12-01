@@ -30,7 +30,7 @@
 # Movement money (L1), on the country (the generated te_pa_gen_mvm_* and the helpers below; one a movement type its
 # money can move, te_pa_gen_mv_fundable):
 #   te_pa_mvt_<type> (the signed total, units: money for it above 0, against it below) | te_pa_mvx_<type> (its
-#     modifier's multiplier, written at the quarter: up to 1 for, down to -1/3 against at the present sizes, the
+#     modifier's multiplier, written at the quarter: up to 1 for, down to -0.4 against at the present sizes, the
 #     modifier's value being the size for) | te_pa_mv_view (the Politics section's movement rows)
 # On a firm: te_pa_cmv_<type> (the signed units its secret money bought, taken back on exposure) | te_pa_camp_alt (a
 #   firm with a press: 1 when its last movement money went for, so the next goes against)
@@ -351,7 +351,7 @@ te_pa_mvm_take_one = {
 }
 
 # The quarter: the total decays, gone within te_pa_camp_mv_floor of 0, and its modifier's multiplier is the total over
-# te_pa_camp_mv_full_units, -1 to 1, a negative one scaled by te_pa_camp_mv_against_scale (so -1/3 to 1 at the present
+# te_pa_camp_mv_full_units, -1 to 1, a negative one scaled by te_pa_camp_mv_against_scale (so -0.4 to 1 at the present
 # sizes; the generated caller replaces the modifier right after). A total gone takes the
 # firms' secret records for its type with it (te_pa_cmv_<type>): money for and against can cancel to nothing while a
 # firm's secret part is still large, and an exposure taking that part back later would leave a later total of the

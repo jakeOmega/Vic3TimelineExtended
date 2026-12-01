@@ -29,8 +29,8 @@ te_pa_gen_relief_lift = 0.1
 te_pa_gen_concession_draw = 0.2
 te_pa_gen_post_colony_growth = 0.25
 te_pa_gen_concession_pull = 2000
-te_pa_gen_camp_mv_cap_for = 0.15
-te_pa_gen_camp_mv_cap_against = 0.05
+te_pa_gen_camp_mv_cap_for = 0.25
+te_pa_gen_camp_mv_cap_against = 0.1
 
 
 # The lists' version (Plan.version): a stable number for the company types, goods, technologies, laws,

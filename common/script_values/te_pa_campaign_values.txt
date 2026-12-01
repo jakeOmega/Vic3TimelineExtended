@@ -246,9 +246,10 @@ te_pa_sc_cmm_gap = {
 }
 te_pa_sc_cmm_tolerance = 0.01
 # The check arms only where the modifier moves the reading by this much or more either way (te_pa_debug_camp_mv_arm),
-# so that a modifier that did nothing reads BROKEN: 0.025, the smallest move the check armed at with one size of 0.25
-# (a multiplier of 0.1). As a multiplier of the modifier's value: about 0.17, reached for money for it at a sixth of
-# the full total and for money against it at half the full total (the multiplier against is scaled by a third).
+# so that a modifier that did nothing reads BROKEN: 0.025, the smallest move the check armed at before against had a
+# size of its own (one size, 0.25, at a multiplier of 0.1). As a multiplier of the modifier's value (the size for,
+# 0.25): 0.1, reached for money for it at a tenth of the full total and for money against it at a quarter of the full
+# total (the multiplier against is scaled by te_pa_camp_mv_against_scale, 0.4).
 te_pa_sc_cmm_min_move = 0.025
 te_pa_sc_cmm_min_mult = {
 	value = te_pa_sc_cmm_min_move

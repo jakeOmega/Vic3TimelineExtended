@@ -2465,7 +2465,7 @@ MOVEMENT_MONEY_MODIFIERS_PREAMBLE = """\
 # one country modifier a movement type whose pop-support modifier is registered (Plan.fundable_movements). It moves
 # the movement's pull on pops in every state of the country by at most camp_mv_cap_for for it and camp_mv_cap_against
 # against it: its value is the first, applied with the country's signed total for the movement over its full figure,
-# up to 1 for it and, scaled by against / for, down to -1/3 at these sizes against it (te_pa_gen_mvm_quarter, from
+# up to 1 for it and, scaled by against / for, down to -0.4 at these sizes against it (te_pa_gen_mvm_quarter, from
 # the quarter only): money for it and money against it cancel. A total decays once the money stops
 # (te_pa_campaign_effects.txt).
 """

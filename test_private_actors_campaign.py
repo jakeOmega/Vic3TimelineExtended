@@ -511,7 +511,8 @@ class MovementMoneyTest(unittest.TestCase):
         scale = re.sub(r"\s+", " ", block(CAMP_VALUES, "te_pa_camp_mv_against_scale")).strip()
         self.assertEqual(scale, "te_pa_camp_mv_against_scale = { value = te_pa_gen_camp_mv_cap_against "
                                 "divide = te_pa_gen_camp_mv_cap_for")
-        self.assertEqual((cfg.NUMBERS["camp_mv_cap_for"], cfg.NUMBERS["camp_mv_cap_against"]), (0.15, 0.05))
+        # the owner, 2026-12-01: +25% for (the size both had before) and -10% against
+        self.assertEqual((cfg.NUMBERS["camp_mv_cap_for"], cfg.NUMBERS["camp_mv_cap_against"]), (0.25, 0.10))
         self.assertNotIn("camp_mv_cap", cfg.NUMBERS)
         # the readers of the modifier's size read the size for, the modifier's value: the Politics row and the
         # self-check (the multiplier they read is already scaled)
