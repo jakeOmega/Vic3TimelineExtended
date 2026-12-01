@@ -9128,3 +9128,993 @@ te_pa_gen_fv_inv_holds = {
 		AND = { scope:te_pa_fv_inv_firm = { var:te_pa_g_type ?= 326 } OR = { has_building = building_arms_industry has_building = building_munition_plant } }  # company_zastava
 	}
 }
+
+# Rivals (private_actors.md § Rivals; pa5-rivals): who is a competitor (te_pa_rv_competitor). Company scope, THIS the
+# candidate and scope:te_pa_firm the attacker at its turn, each read by its type's number (te_pa_g_type, which its turn
+# writes: a firm not yet read has none and competes with no one). Two firms of a country compete where one works a
+# building type (its building_types, a flagship aside: Sector.plain) that the other works or may extend into (its
+# extension_building_types, Sector.extensions: an industry charter adds one, and no trigger reads a charter). An
+# extension both may take and neither works makes no rivals.
+#   te_pa_gen_rv_works_<building>  its type works the building
+#   te_pa_gen_rv_near_<building>   its type works it or may extend into it
+#   te_pa_gen_rv_shares            THIS and scope:te_pa_firm compete: one branch a type, over the buildings it works
+#                                  (the attacker works or may extend into one) and those it may extend into (the
+#                                  attacker works one)
+te_pa_gen_rv_near_advanced_material_fabricator = {
+	OR = { var:te_pa_g_type ?= 7 var:te_pa_g_type ?= 16 var:te_pa_g_type ?= 22 var:te_pa_g_type ?= 23 var:te_pa_g_type ?= 39 var:te_pa_g_type ?= 41 var:te_pa_g_type ?= 52 var:te_pa_g_type ?= 66 var:te_pa_g_type ?= 77 var:te_pa_g_type ?= 85 var:te_pa_g_type ?= 97 var:te_pa_g_type ?= 106 var:te_pa_g_type ?= 109 var:te_pa_g_type ?= 120 var:te_pa_g_type ?= 121 var:te_pa_g_type ?= 146 var:te_pa_g_type ?= 161 var:te_pa_g_type ?= 162 var:te_pa_g_type ?= 163 var:te_pa_g_type ?= 165 var:te_pa_g_type ?= 171 var:te_pa_g_type ?= 174 var:te_pa_g_type ?= 175 var:te_pa_g_type ?= 179 var:te_pa_g_type ?= 181 var:te_pa_g_type ?= 182 var:te_pa_g_type ?= 183 var:te_pa_g_type ?= 184 var:te_pa_g_type ?= 197 var:te_pa_g_type ?= 220 var:te_pa_g_type ?= 258 var:te_pa_g_type ?= 259 var:te_pa_g_type ?= 283 var:te_pa_g_type ?= 286 var:te_pa_g_type ?= 296 var:te_pa_g_type ?= 303 var:te_pa_g_type ?= 305 var:te_pa_g_type ?= 311 var:te_pa_g_type ?= 321 var:te_pa_g_type ?= 322 var:te_pa_g_type ?= 325 }
+}
+
+te_pa_gen_rv_works_advanced_material_fabricator = {
+	OR = { var:te_pa_g_type ?= 23 var:te_pa_g_type ?= 77 var:te_pa_g_type ?= 197 var:te_pa_g_type ?= 258 var:te_pa_g_type ?= 303 var:te_pa_g_type ?= 305 }
+}
+
+te_pa_gen_rv_near_aerospace_industry = {
+	OR = { var:te_pa_g_type ?= 2 var:te_pa_g_type ?= 4 var:te_pa_g_type ?= 11 var:te_pa_g_type ?= 15 var:te_pa_g_type ?= 18 var:te_pa_g_type ?= 21 var:te_pa_g_type ?= 24 var:te_pa_g_type ?= 45 var:te_pa_g_type ?= 49 var:te_pa_g_type ?= 55 var:te_pa_g_type ?= 57 var:te_pa_g_type ?= 65 var:te_pa_g_type ?= 83 var:te_pa_g_type ?= 89 var:te_pa_g_type ?= 106 var:te_pa_g_type ?= 108 var:te_pa_g_type ?= 110 var:te_pa_g_type ?= 112 var:te_pa_g_type ?= 115 var:te_pa_g_type ?= 117 var:te_pa_g_type ?= 129 var:te_pa_g_type ?= 138 var:te_pa_g_type ?= 140 var:te_pa_g_type ?= 147 var:te_pa_g_type ?= 156 var:te_pa_g_type ?= 162 var:te_pa_g_type ?= 175 var:te_pa_g_type ?= 177 var:te_pa_g_type ?= 178 var:te_pa_g_type ?= 183 var:te_pa_g_type ?= 188 var:te_pa_g_type ?= 192 var:te_pa_g_type ?= 197 var:te_pa_g_type ?= 202 var:te_pa_g_type ?= 221 var:te_pa_g_type ?= 244 var:te_pa_g_type ?= 252 var:te_pa_g_type ?= 256 var:te_pa_g_type ?= 259 var:te_pa_g_type ?= 261 var:te_pa_g_type ?= 264 var:te_pa_g_type ?= 271 var:te_pa_g_type ?= 272 var:te_pa_g_type ?= 273 var:te_pa_g_type ?= 281 var:te_pa_g_type ?= 286 var:te_pa_g_type ?= 287 var:te_pa_g_type ?= 290 var:te_pa_g_type ?= 302 var:te_pa_g_type ?= 305 var:te_pa_g_type ?= 313 var:te_pa_g_type ?= 317 var:te_pa_g_type ?= 320 var:te_pa_g_type ?= 325 var:te_pa_g_type ?= 326 }
+}
+
+te_pa_gen_rv_works_aerospace_industry = {
+	OR = { var:te_pa_g_type ?= 2 var:te_pa_g_type ?= 18 var:te_pa_g_type ?= 21 var:te_pa_g_type ?= 24 var:te_pa_g_type ?= 65 var:te_pa_g_type ?= 89 var:te_pa_g_type ?= 183 var:te_pa_g_type ?= 197 var:te_pa_g_type ?= 256 var:te_pa_g_type ?= 259 var:te_pa_g_type ?= 286 var:te_pa_g_type ?= 305 var:te_pa_g_type ?= 325 }
+}
+
+te_pa_gen_rv_near_airport = {
+	OR = { var:te_pa_g_type ?= 24 var:te_pa_g_type ?= 151 var:te_pa_g_type ?= 277 }
+}
+
+te_pa_gen_rv_works_airport = {
+	OR = { var:te_pa_g_type ?= 151 }
+}
+
+te_pa_gen_rv_near_antimatter_engine = {
+	OR = { var:te_pa_g_type ?= 183 var:te_pa_g_type ?= 197 var:te_pa_g_type ?= 305 var:te_pa_g_type ?= 325 }
+}
+
+te_pa_gen_rv_works_antimatter_engine = {
+	OR = { var:te_pa_g_type ?= 325 }
+}
+
+te_pa_gen_rv_near_arms_industry = {
+	OR = { var:te_pa_g_type ?= 21 var:te_pa_g_type ?= 55 var:te_pa_g_type ?= 69 var:te_pa_g_type ?= 83 var:te_pa_g_type ?= 89 var:te_pa_g_type ?= 110 var:te_pa_g_type ?= 138 var:te_pa_g_type ?= 156 var:te_pa_g_type ?= 177 var:te_pa_g_type ?= 178 var:te_pa_g_type ?= 183 var:te_pa_g_type ?= 187 var:te_pa_g_type ?= 192 var:te_pa_g_type ?= 221 var:te_pa_g_type ?= 261 var:te_pa_g_type ?= 264 var:te_pa_g_type ?= 281 var:te_pa_g_type ?= 302 var:te_pa_g_type ?= 326 }
+}
+
+te_pa_gen_rv_works_arms_industry = {
+	OR = { var:te_pa_g_type ?= 21 var:te_pa_g_type ?= 55 var:te_pa_g_type ?= 83 var:te_pa_g_type ?= 89 var:te_pa_g_type ?= 110 var:te_pa_g_type ?= 138 var:te_pa_g_type ?= 156 var:te_pa_g_type ?= 177 var:te_pa_g_type ?= 178 var:te_pa_g_type ?= 183 var:te_pa_g_type ?= 221 var:te_pa_g_type ?= 261 var:te_pa_g_type ?= 264 var:te_pa_g_type ?= 302 var:te_pa_g_type ?= 326 }
+}
+
+te_pa_gen_rv_near_art_academy = {
+	OR = { var:te_pa_g_type ?= 34 var:te_pa_g_type ?= 74 var:te_pa_g_type ?= 92 var:te_pa_g_type ?= 114 var:te_pa_g_type ?= 170 var:te_pa_g_type ?= 186 var:te_pa_g_type ?= 210 var:te_pa_g_type ?= 214 var:te_pa_g_type ?= 232 var:te_pa_g_type ?= 253 var:te_pa_g_type ?= 285 var:te_pa_g_type ?= 297 var:te_pa_g_type ?= 309 var:te_pa_g_type ?= 311 }
+}
+
+te_pa_gen_rv_works_art_academy = {
+	OR = { var:te_pa_g_type ?= 34 var:te_pa_g_type ?= 74 var:te_pa_g_type ?= 92 var:te_pa_g_type ?= 210 var:te_pa_g_type ?= 214 var:te_pa_g_type ?= 232 var:te_pa_g_type ?= 253 var:te_pa_g_type ?= 285 var:te_pa_g_type ?= 297 var:te_pa_g_type ?= 309 }
+}
+
+te_pa_gen_rv_near_artillery_foundry = {
+	OR = { var:te_pa_g_type ?= 11 var:te_pa_g_type ?= 21 var:te_pa_g_type ?= 55 var:te_pa_g_type ?= 89 var:te_pa_g_type ?= 108 var:te_pa_g_type ?= 110 var:te_pa_g_type ?= 117 var:te_pa_g_type ?= 138 var:te_pa_g_type ?= 147 var:te_pa_g_type ?= 156 var:te_pa_g_type ?= 177 var:te_pa_g_type ?= 178 var:te_pa_g_type ?= 183 var:te_pa_g_type ?= 192 var:te_pa_g_type ?= 202 var:te_pa_g_type ?= 221 var:te_pa_g_type ?= 244 var:te_pa_g_type ?= 252 var:te_pa_g_type ?= 264 var:te_pa_g_type ?= 272 var:te_pa_g_type ?= 273 var:te_pa_g_type ?= 281 var:te_pa_g_type ?= 290 var:te_pa_g_type ?= 302 var:te_pa_g_type ?= 317 var:te_pa_g_type ?= 320 var:te_pa_g_type ?= 326 }
+}
+
+te_pa_gen_rv_works_artillery_foundry = {
+	OR = { var:te_pa_g_type ?= 11 var:te_pa_g_type ?= 21 var:te_pa_g_type ?= 55 var:te_pa_g_type ?= 89 var:te_pa_g_type ?= 108 var:te_pa_g_type ?= 110 var:te_pa_g_type ?= 117 var:te_pa_g_type ?= 138 var:te_pa_g_type ?= 147 var:te_pa_g_type ?= 177 var:te_pa_g_type ?= 178 var:te_pa_g_type ?= 183 var:te_pa_g_type ?= 221 var:te_pa_g_type ?= 244 var:te_pa_g_type ?= 252 var:te_pa_g_type ?= 264 var:te_pa_g_type ?= 272 var:te_pa_g_type ?= 281 var:te_pa_g_type ?= 290 var:te_pa_g_type ?= 302 var:te_pa_g_type ?= 317 }
+}
+
+te_pa_gen_rv_near_automotive_industry = {
+	OR = { var:te_pa_g_type ?= 15 var:te_pa_g_type ?= 44 var:te_pa_g_type ?= 55 var:te_pa_g_type ?= 72 var:te_pa_g_type ?= 77 var:te_pa_g_type ?= 112 var:te_pa_g_type ?= 114 var:te_pa_g_type ?= 115 var:te_pa_g_type ?= 118 var:te_pa_g_type ?= 119 var:te_pa_g_type ?= 128 var:te_pa_g_type ?= 129 var:te_pa_g_type ?= 140 var:te_pa_g_type ?= 143 var:te_pa_g_type ?= 175 var:te_pa_g_type ?= 187 var:te_pa_g_type ?= 188 var:te_pa_g_type ?= 192 var:te_pa_g_type ?= 196 var:te_pa_g_type ?= 198 var:te_pa_g_type ?= 250 var:te_pa_g_type ?= 256 var:te_pa_g_type ?= 263 var:te_pa_g_type ?= 272 var:te_pa_g_type ?= 281 var:te_pa_g_type ?= 296 var:te_pa_g_type ?= 301 var:te_pa_g_type ?= 310 var:te_pa_g_type ?= 313 var:te_pa_g_type ?= 316 }
+}
+
+te_pa_gen_rv_works_automotive_industry = {
+	OR = { var:te_pa_g_type ?= 44 var:te_pa_g_type ?= 112 var:te_pa_g_type ?= 114 var:te_pa_g_type ?= 115 var:te_pa_g_type ?= 118 var:te_pa_g_type ?= 140 var:te_pa_g_type ?= 143 var:te_pa_g_type ?= 188 var:te_pa_g_type ?= 250 var:te_pa_g_type ?= 256 var:te_pa_g_type ?= 263 var:te_pa_g_type ?= 301 var:te_pa_g_type ?= 316 }
+}
+
+te_pa_gen_rv_near_banana_plantation = {
+	OR = { var:te_pa_g_type ?= 56 var:te_pa_g_type ?= 307 }
+}
+
+te_pa_gen_rv_near_bauxite_mine = {
+	OR = { var:te_pa_g_type ?= 41 var:te_pa_g_type ?= 61 var:te_pa_g_type ?= 312 }
+}
+
+te_pa_gen_rv_works_bauxite_mine = {
+	OR = { var:te_pa_g_type ?= 41 var:te_pa_g_type ?= 312 }
+}
+
+te_pa_gen_rv_near_chemical_plant = {
+	OR = { var:te_pa_g_type ?= 19 var:te_pa_g_type ?= 22 var:te_pa_g_type ?= 27 var:te_pa_g_type ?= 28 var:te_pa_g_type ?= 29 var:te_pa_g_type ?= 58 var:te_pa_g_type ?= 62 var:te_pa_g_type ?= 63 var:te_pa_g_type ?= 70 var:te_pa_g_type ?= 73 var:te_pa_g_type ?= 77 var:te_pa_g_type ?= 81 var:te_pa_g_type ?= 82 var:te_pa_g_type ?= 96 var:te_pa_g_type ?= 104 var:te_pa_g_type ?= 123 var:te_pa_g_type ?= 125 var:te_pa_g_type ?= 144 var:te_pa_g_type ?= 158 var:te_pa_g_type ?= 166 var:te_pa_g_type ?= 190 var:te_pa_g_type ?= 204 var:te_pa_g_type ?= 217 var:te_pa_g_type ?= 222 var:te_pa_g_type ?= 238 var:te_pa_g_type ?= 239 var:te_pa_g_type ?= 249 var:te_pa_g_type ?= 254 var:te_pa_g_type ?= 258 var:te_pa_g_type ?= 269 var:te_pa_g_type ?= 274 var:te_pa_g_type ?= 279 var:te_pa_g_type ?= 293 var:te_pa_g_type ?= 294 var:te_pa_g_type ?= 306 }
+}
+
+te_pa_gen_rv_works_chemical_plant = {
+	OR = { var:te_pa_g_type ?= 22 var:te_pa_g_type ?= 29 var:te_pa_g_type ?= 58 var:te_pa_g_type ?= 62 var:te_pa_g_type ?= 63 var:te_pa_g_type ?= 77 var:te_pa_g_type ?= 81 var:te_pa_g_type ?= 82 var:te_pa_g_type ?= 96 var:te_pa_g_type ?= 104 var:te_pa_g_type ?= 125 var:te_pa_g_type ?= 144 var:te_pa_g_type ?= 166 var:te_pa_g_type ?= 204 var:te_pa_g_type ?= 217 var:te_pa_g_type ?= 222 var:te_pa_g_type ?= 239 var:te_pa_g_type ?= 249 var:te_pa_g_type ?= 254 var:te_pa_g_type ?= 274 var:te_pa_g_type ?= 279 var:te_pa_g_type ?= 293 var:te_pa_g_type ?= 306 }
+}
+
+te_pa_gen_rv_near_chromium_mine = {
+	OR = { var:te_pa_g_type ?= 41 var:te_pa_g_type ?= 61 var:te_pa_g_type ?= 312 }
+}
+
+te_pa_gen_rv_works_chromium_mine = {
+	OR = { var:te_pa_g_type ?= 41 }
+}
+
+te_pa_gen_rv_near_coal_mine = {
+	OR = { var:te_pa_g_type ?= 7 var:te_pa_g_type ?= 41 var:te_pa_g_type ?= 43 var:te_pa_g_type ?= 46 var:te_pa_g_type ?= 52 var:te_pa_g_type ?= 59 var:te_pa_g_type ?= 61 var:te_pa_g_type ?= 66 var:te_pa_g_type ?= 75 var:te_pa_g_type ?= 86 var:te_pa_g_type ?= 93 var:te_pa_g_type ?= 97 var:te_pa_g_type ?= 99 var:te_pa_g_type ?= 102 var:te_pa_g_type ?= 120 var:te_pa_g_type ?= 121 var:te_pa_g_type ?= 122 var:te_pa_g_type ?= 135 var:te_pa_g_type ?= 146 var:te_pa_g_type ?= 165 var:te_pa_g_type ?= 167 var:te_pa_g_type ?= 169 var:te_pa_g_type ?= 172 var:te_pa_g_type ?= 190 var:te_pa_g_type ?= 200 var:te_pa_g_type ?= 202 var:te_pa_g_type ?= 203 var:te_pa_g_type ?= 232 var:te_pa_g_type ?= 262 var:te_pa_g_type ?= 282 var:te_pa_g_type ?= 293 var:te_pa_g_type ?= 299 var:te_pa_g_type ?= 311 var:te_pa_g_type ?= 321 var:te_pa_g_type ?= 322 var:te_pa_g_type ?= 323 }
+}
+
+te_pa_gen_rv_works_coal_mine = {
+	OR = { var:te_pa_g_type ?= 43 var:te_pa_g_type ?= 59 var:te_pa_g_type ?= 61 var:te_pa_g_type ?= 66 var:te_pa_g_type ?= 93 var:te_pa_g_type ?= 97 var:te_pa_g_type ?= 121 var:te_pa_g_type ?= 165 var:te_pa_g_type ?= 169 var:te_pa_g_type ?= 172 var:te_pa_g_type ?= 190 var:te_pa_g_type ?= 200 var:te_pa_g_type ?= 282 var:te_pa_g_type ?= 311 var:te_pa_g_type ?= 322 }
+}
+
+te_pa_gen_rv_near_coffee_plantation = {
+	OR = { var:te_pa_g_type ?= 31 var:te_pa_g_type ?= 134 var:te_pa_g_type ?= 212 }
+}
+
+te_pa_gen_rv_near_construction_sector = {
+	OR = { var:te_pa_g_type ?= 85 var:te_pa_g_type ?= 111 var:te_pa_g_type ?= 151 }
+}
+
+te_pa_gen_rv_works_construction_sector = {
+	OR = { var:te_pa_g_type ?= 85 }
+}
+
+te_pa_gen_rv_near_copper_mine = {
+	OR = { var:te_pa_g_type ?= 32 var:te_pa_g_type ?= 41 var:te_pa_g_type ?= 61 var:te_pa_g_type ?= 72 var:te_pa_g_type ?= 99 var:te_pa_g_type ?= 105 var:te_pa_g_type ?= 109 var:te_pa_g_type ?= 126 var:te_pa_g_type ?= 153 var:te_pa_g_type ?= 217 var:te_pa_g_type ?= 293 var:te_pa_g_type ?= 312 var:te_pa_g_type ?= 322 }
+}
+
+te_pa_gen_rv_works_copper_mine = {
+	OR = { var:te_pa_g_type ?= 41 var:te_pa_g_type ?= 61 var:te_pa_g_type ?= 72 var:te_pa_g_type ?= 109 var:te_pa_g_type ?= 293 var:te_pa_g_type ?= 312 }
+}
+
+te_pa_gen_rv_near_cotton_plantation = {
+	OR = { var:te_pa_g_type ?= 35 var:te_pa_g_type ?= 54 var:te_pa_g_type ?= 67 var:te_pa_g_type ?= 68 var:te_pa_g_type ?= 88 var:te_pa_g_type ?= 90 var:te_pa_g_type ?= 93 var:te_pa_g_type ?= 107 var:te_pa_g_type ?= 157 var:te_pa_g_type ?= 160 var:te_pa_g_type ?= 176 var:te_pa_g_type ?= 180 var:te_pa_g_type ?= 185 var:te_pa_g_type ?= 186 var:te_pa_g_type ?= 189 var:te_pa_g_type ?= 201 var:te_pa_g_type ?= 204 var:te_pa_g_type ?= 205 var:te_pa_g_type ?= 206 var:te_pa_g_type ?= 207 var:te_pa_g_type ?= 213 var:te_pa_g_type ?= 234 var:te_pa_g_type ?= 235 var:te_pa_g_type ?= 242 var:te_pa_g_type ?= 245 var:te_pa_g_type ?= 270 var:te_pa_g_type ?= 275 var:te_pa_g_type ?= 276 }
+}
+
+te_pa_gen_rv_works_cotton_plantation = {
+	OR = { var:te_pa_g_type ?= 35 var:te_pa_g_type ?= 90 var:te_pa_g_type ?= 107 var:te_pa_g_type ?= 180 var:te_pa_g_type ?= 201 var:te_pa_g_type ?= 204 var:te_pa_g_type ?= 205 var:te_pa_g_type ?= 206 var:te_pa_g_type ?= 235 var:te_pa_g_type ?= 275 }
+}
+
+te_pa_gen_rv_near_dye_plantation = {
+	OR = { var:te_pa_g_type ?= 22 var:te_pa_g_type ?= 50 var:te_pa_g_type ?= 93 var:te_pa_g_type ?= 144 var:te_pa_g_type ?= 203 var:te_pa_g_type ?= 212 }
+}
+
+te_pa_gen_rv_works_dye_plantation = {
+	OR = { var:te_pa_g_type ?= 50 var:te_pa_g_type ?= 203 var:te_pa_g_type ?= 212 }
+}
+
+te_pa_gen_rv_near_electrics_industry = {
+	OR = { var:te_pa_g_type ?= 13 var:te_pa_g_type ?= 32 var:te_pa_g_type ?= 34 var:te_pa_g_type ?= 64 var:te_pa_g_type ?= 77 var:te_pa_g_type ?= 105 var:te_pa_g_type ?= 113 var:te_pa_g_type ?= 126 var:te_pa_g_type ?= 142 var:te_pa_g_type ?= 216 var:te_pa_g_type ?= 221 var:te_pa_g_type ?= 232 var:te_pa_g_type ?= 240 var:te_pa_g_type ?= 241 var:te_pa_g_type ?= 251 var:te_pa_g_type ?= 265 var:te_pa_g_type ?= 280 var:te_pa_g_type ?= 314 }
+}
+
+te_pa_gen_rv_works_electrics_industry = {
+	OR = { var:te_pa_g_type ?= 32 var:te_pa_g_type ?= 64 var:te_pa_g_type ?= 105 var:te_pa_g_type ?= 113 var:te_pa_g_type ?= 126 var:te_pa_g_type ?= 142 var:te_pa_g_type ?= 232 var:te_pa_g_type ?= 240 var:te_pa_g_type ?= 280 var:te_pa_g_type ?= 314 }
+}
+
+te_pa_gen_rv_near_electrics_industry_appliances = {
+	OR = { var:te_pa_g_type ?= 13 var:te_pa_g_type ?= 32 var:te_pa_g_type ?= 40 var:te_pa_g_type ?= 64 var:te_pa_g_type ?= 82 var:te_pa_g_type ?= 126 var:te_pa_g_type ?= 141 var:te_pa_g_type ?= 142 var:te_pa_g_type ?= 199 var:te_pa_g_type ?= 214 var:te_pa_g_type ?= 226 var:te_pa_g_type ?= 240 var:te_pa_g_type ?= 265 var:te_pa_g_type ?= 280 var:te_pa_g_type ?= 285 var:te_pa_g_type ?= 297 var:te_pa_g_type ?= 316 }
+}
+
+te_pa_gen_rv_works_electrics_industry_appliances = {
+	OR = { var:te_pa_g_type ?= 13 var:te_pa_g_type ?= 32 var:te_pa_g_type ?= 64 var:te_pa_g_type ?= 82 var:te_pa_g_type ?= 126 var:te_pa_g_type ?= 141 var:te_pa_g_type ?= 142 var:te_pa_g_type ?= 214 var:te_pa_g_type ?= 240 var:te_pa_g_type ?= 265 var:te_pa_g_type ?= 280 var:te_pa_g_type ?= 285 }
+}
+
+te_pa_gen_rv_near_electrics_industry_radio = {
+	OR = { var:te_pa_g_type ?= 13 var:te_pa_g_type ?= 24 var:te_pa_g_type ?= 32 var:te_pa_g_type ?= 34 var:te_pa_g_type ?= 113 var:te_pa_g_type ?= 126 var:te_pa_g_type ?= 240 var:te_pa_g_type ?= 265 }
+}
+
+te_pa_gen_rv_works_electrics_industry_radio = {
+	OR = { var:te_pa_g_type ?= 13 var:te_pa_g_type ?= 32 var:te_pa_g_type ?= 113 var:te_pa_g_type ?= 126 var:te_pa_g_type ?= 240 var:te_pa_g_type ?= 265 }
+}
+
+te_pa_gen_rv_near_electronic_components_and_semiconductor_industry = {
+	OR = { var:te_pa_g_type ?= 3 var:te_pa_g_type ?= 13 var:te_pa_g_type ?= 16 var:te_pa_g_type ?= 21 var:te_pa_g_type ?= 32 var:te_pa_g_type ?= 33 var:te_pa_g_type ?= 60 var:te_pa_g_type ?= 64 var:te_pa_g_type ?= 82 var:te_pa_g_type ?= 105 var:te_pa_g_type ?= 126 var:te_pa_g_type ?= 136 var:te_pa_g_type ?= 137 var:te_pa_g_type ?= 141 var:te_pa_g_type ?= 142 var:te_pa_g_type ?= 153 var:te_pa_g_type ?= 154 var:te_pa_g_type ?= 202 var:te_pa_g_type ?= 211 var:te_pa_g_type ?= 214 var:te_pa_g_type ?= 216 var:te_pa_g_type ?= 219 var:te_pa_g_type ?= 232 var:te_pa_g_type ?= 240 var:te_pa_g_type ?= 265 var:te_pa_g_type ?= 280 var:te_pa_g_type ?= 285 var:te_pa_g_type ?= 301 var:te_pa_g_type ?= 303 }
+}
+
+te_pa_gen_rv_works_electronic_components_and_semiconductor_industry = {
+	OR = { var:te_pa_g_type ?= 3 var:te_pa_g_type ?= 16 var:te_pa_g_type ?= 33 var:te_pa_g_type ?= 136 var:te_pa_g_type ?= 141 var:te_pa_g_type ?= 154 var:te_pa_g_type ?= 211 var:te_pa_g_type ?= 219 var:te_pa_g_type ?= 285 var:te_pa_g_type ?= 303 }
+}
+
+te_pa_gen_rv_near_explosives_factory = {
+	OR = { var:te_pa_g_type ?= 45 var:te_pa_g_type ?= 58 var:te_pa_g_type ?= 96 var:te_pa_g_type ?= 110 var:te_pa_g_type ?= 138 var:te_pa_g_type ?= 147 var:te_pa_g_type ?= 244 var:te_pa_g_type ?= 252 var:te_pa_g_type ?= 261 var:te_pa_g_type ?= 264 var:te_pa_g_type ?= 287 var:te_pa_g_type ?= 302 var:te_pa_g_type ?= 317 }
+}
+
+te_pa_gen_rv_works_explosives_factory = {
+	OR = { var:te_pa_g_type ?= 45 var:te_pa_g_type ?= 96 var:te_pa_g_type ?= 252 var:te_pa_g_type ?= 287 }
+}
+
+te_pa_gen_rv_near_fishing_wharf = {
+	OR = { var:te_pa_g_type ?= 36 var:te_pa_g_type ?= 139 var:te_pa_g_type ?= 246 var:te_pa_g_type ?= 262 }
+}
+
+te_pa_gen_rv_works_fishing_wharf = {
+	OR = { var:te_pa_g_type ?= 36 var:te_pa_g_type ?= 139 var:te_pa_g_type ?= 246 }
+}
+
+te_pa_gen_rv_near_food_industry = {
+	OR = { var:te_pa_g_type ?= 3 var:te_pa_g_type ?= 6 var:te_pa_g_type ?= 20 var:te_pa_g_type ?= 28 var:te_pa_g_type ?= 37 var:te_pa_g_type ?= 73 var:te_pa_g_type ?= 80 var:te_pa_g_type ?= 81 var:te_pa_g_type ?= 84 var:te_pa_g_type ?= 95 var:te_pa_g_type ?= 103 var:te_pa_g_type ?= 133 var:te_pa_g_type ?= 139 var:te_pa_g_type ?= 173 var:te_pa_g_type ?= 190 var:te_pa_g_type ?= 193 var:te_pa_g_type ?= 195 var:te_pa_g_type ?= 203 var:te_pa_g_type ?= 215 var:te_pa_g_type ?= 218 var:te_pa_g_type ?= 223 var:te_pa_g_type ?= 229 var:te_pa_g_type ?= 233 var:te_pa_g_type ?= 246 var:te_pa_g_type ?= 266 var:te_pa_g_type ?= 294 var:te_pa_g_type ?= 306 var:te_pa_g_type ?= 315 var:te_pa_g_type ?= 324 }
+}
+
+te_pa_gen_rv_works_food_industry = {
+	OR = { var:te_pa_g_type ?= 3 var:te_pa_g_type ?= 20 var:te_pa_g_type ?= 37 var:te_pa_g_type ?= 73 var:te_pa_g_type ?= 81 var:te_pa_g_type ?= 84 var:te_pa_g_type ?= 95 var:te_pa_g_type ?= 103 var:te_pa_g_type ?= 133 var:te_pa_g_type ?= 173 var:te_pa_g_type ?= 193 var:te_pa_g_type ?= 195 var:te_pa_g_type ?= 215 var:te_pa_g_type ?= 233 var:te_pa_g_type ?= 246 var:te_pa_g_type ?= 266 var:te_pa_g_type ?= 315 var:te_pa_g_type ?= 324 }
+}
+
+te_pa_gen_rv_near_furniture_manufactory = {
+	OR = { var:te_pa_g_type ?= 40 var:te_pa_g_type ?= 124 var:te_pa_g_type ?= 145 var:te_pa_g_type ?= 191 }
+}
+
+te_pa_gen_rv_near_glassworks = {
+	OR = { var:te_pa_g_type ?= 13 var:te_pa_g_type ?= 16 var:te_pa_g_type ?= 20 var:te_pa_g_type ?= 40 var:te_pa_g_type ?= 64 var:te_pa_g_type ?= 69 var:te_pa_g_type ?= 82 var:te_pa_g_type ?= 95 var:te_pa_g_type ?= 111 var:te_pa_g_type ?= 136 var:te_pa_g_type ?= 141 var:te_pa_g_type ?= 142 var:te_pa_g_type ?= 154 var:te_pa_g_type ?= 161 var:te_pa_g_type ?= 171 var:te_pa_g_type ?= 174 var:te_pa_g_type ?= 184 var:te_pa_g_type ?= 190 var:te_pa_g_type ?= 203 var:te_pa_g_type ?= 211 var:te_pa_g_type ?= 214 var:te_pa_g_type ?= 219 var:te_pa_g_type ?= 265 var:te_pa_g_type ?= 285 var:te_pa_g_type ?= 303 var:te_pa_g_type ?= 314 }
+}
+
+te_pa_gen_rv_works_glassworks = {
+	OR = { var:te_pa_g_type ?= 20 var:te_pa_g_type ?= 40 var:te_pa_g_type ?= 161 var:te_pa_g_type ?= 171 var:te_pa_g_type ?= 174 var:te_pa_g_type ?= 184 var:te_pa_g_type ?= 190 }
+}
+
+te_pa_gen_rv_near_gold_mine = {
+	OR = { var:te_pa_g_type ?= 39 var:te_pa_g_type ?= 72 var:te_pa_g_type ?= 91 var:te_pa_g_type ?= 179 var:te_pa_g_type ?= 228 }
+}
+
+te_pa_gen_rv_near_highway = {
+	OR = { var:te_pa_g_type ?= 4 var:te_pa_g_type ?= 12 var:te_pa_g_type ?= 44 var:te_pa_g_type ?= 46 var:te_pa_g_type ?= 57 var:te_pa_g_type ?= 79 var:te_pa_g_type ?= 85 var:te_pa_g_type ?= 86 var:te_pa_g_type ?= 87 var:te_pa_g_type ?= 100 var:te_pa_g_type ?= 101 var:te_pa_g_type ?= 106 var:te_pa_g_type ?= 115 var:te_pa_g_type ?= 118 var:te_pa_g_type ?= 119 var:te_pa_g_type ?= 131 var:te_pa_g_type ?= 135 var:te_pa_g_type ?= 140 var:te_pa_g_type ?= 148 var:te_pa_g_type ?= 151 var:te_pa_g_type ?= 155 var:te_pa_g_type ?= 169 var:te_pa_g_type ?= 175 var:te_pa_g_type ?= 190 var:te_pa_g_type ?= 194 var:te_pa_g_type ?= 196 var:te_pa_g_type ?= 227 var:te_pa_g_type ?= 243 var:te_pa_g_type ?= 244 var:te_pa_g_type ?= 267 var:te_pa_g_type ?= 272 var:te_pa_g_type ?= 277 var:te_pa_g_type ?= 281 var:te_pa_g_type ?= 288 var:te_pa_g_type ?= 291 var:te_pa_g_type ?= 295 var:te_pa_g_type ?= 310 var:te_pa_g_type ?= 316 }
+}
+
+te_pa_gen_rv_works_highway = {
+	OR = { var:te_pa_g_type ?= 151 var:te_pa_g_type ?= 277 var:te_pa_g_type ?= 316 }
+}
+
+te_pa_gen_rv_near_iron_mine = {
+	OR = { var:te_pa_g_type ?= 7 var:te_pa_g_type ?= 41 var:te_pa_g_type ?= 43 var:te_pa_g_type ?= 52 var:te_pa_g_type ?= 59 var:te_pa_g_type ?= 61 var:te_pa_g_type ?= 66 var:te_pa_g_type ?= 72 var:te_pa_g_type ?= 78 var:te_pa_g_type ?= 87 var:te_pa_g_type ?= 91 var:te_pa_g_type ?= 97 var:te_pa_g_type ?= 105 var:te_pa_g_type ?= 109 var:te_pa_g_type ?= 116 var:te_pa_g_type ?= 120 var:te_pa_g_type ?= 121 var:te_pa_g_type ?= 131 var:te_pa_g_type ?= 146 var:te_pa_g_type ?= 162 var:te_pa_g_type ?= 163 var:te_pa_g_type ?= 165 var:te_pa_g_type ?= 167 var:te_pa_g_type ?= 169 var:te_pa_g_type ?= 172 var:te_pa_g_type ?= 177 var:te_pa_g_type ?= 178 var:te_pa_g_type ?= 179 var:te_pa_g_type ?= 181 var:te_pa_g_type ?= 182 var:te_pa_g_type ?= 188 var:te_pa_g_type ?= 194 var:te_pa_g_type ?= 200 var:te_pa_g_type ?= 202 var:te_pa_g_type ?= 220 var:te_pa_g_type ?= 222 var:te_pa_g_type ?= 228 var:te_pa_g_type ?= 251 var:te_pa_g_type ?= 283 var:te_pa_g_type ?= 293 var:te_pa_g_type ?= 296 var:te_pa_g_type ?= 299 var:te_pa_g_type ?= 311 var:te_pa_g_type ?= 312 var:te_pa_g_type ?= 313 var:te_pa_g_type ?= 321 var:te_pa_g_type ?= 322 }
+}
+
+te_pa_gen_rv_works_iron_mine = {
+	OR = { var:te_pa_g_type ?= 7 var:te_pa_g_type ?= 41 var:te_pa_g_type ?= 61 var:te_pa_g_type ?= 66 var:te_pa_g_type ?= 78 var:te_pa_g_type ?= 97 var:te_pa_g_type ?= 116 var:te_pa_g_type ?= 120 var:te_pa_g_type ?= 146 var:te_pa_g_type ?= 165 var:te_pa_g_type ?= 181 var:te_pa_g_type ?= 182 var:te_pa_g_type ?= 202 var:te_pa_g_type ?= 220 var:te_pa_g_type ?= 251 var:te_pa_g_type ?= 283 var:te_pa_g_type ?= 299 var:te_pa_g_type ?= 311 var:te_pa_g_type ?= 312 var:te_pa_g_type ?= 322 }
+}
+
+te_pa_gen_rv_near_lead_mine = {
+	OR = { var:te_pa_g_type ?= 39 var:te_pa_g_type ?= 40 var:te_pa_g_type ?= 41 var:te_pa_g_type ?= 66 var:te_pa_g_type ?= 109 var:te_pa_g_type ?= 161 var:te_pa_g_type ?= 169 var:te_pa_g_type ?= 174 var:te_pa_g_type ?= 184 var:te_pa_g_type ?= 228 var:te_pa_g_type ?= 283 var:te_pa_g_type ?= 322 }
+}
+
+te_pa_gen_rv_works_lead_mine = {
+	OR = { var:te_pa_g_type ?= 41 var:te_pa_g_type ?= 109 }
+}
+
+te_pa_gen_rv_near_livestock_ranch = {
+	OR = { var:te_pa_g_type ?= 14 var:te_pa_g_type ?= 35 var:te_pa_g_type ?= 37 var:te_pa_g_type ?= 78 var:te_pa_g_type ?= 84 var:te_pa_g_type ?= 116 var:te_pa_g_type ?= 130 var:te_pa_g_type ?= 152 var:te_pa_g_type ?= 153 var:te_pa_g_type ?= 173 var:te_pa_g_type ?= 176 var:te_pa_g_type ?= 193 var:te_pa_g_type ?= 195 var:te_pa_g_type ?= 233 var:te_pa_g_type ?= 234 var:te_pa_g_type ?= 260 }
+}
+
+te_pa_gen_rv_works_livestock_ranch = {
+	OR = { var:te_pa_g_type ?= 35 var:te_pa_g_type ?= 84 var:te_pa_g_type ?= 130 var:te_pa_g_type ?= 152 var:te_pa_g_type ?= 173 var:te_pa_g_type ?= 176 var:te_pa_g_type ?= 193 var:te_pa_g_type ?= 260 }
+}
+
+te_pa_gen_rv_near_logging_camp = {
+	OR = { var:te_pa_g_type ?= 1 var:te_pa_g_type ?= 12 var:te_pa_g_type ?= 17 var:te_pa_g_type ?= 38 var:te_pa_g_type ?= 40 var:te_pa_g_type ?= 47 var:te_pa_g_type ?= 49 var:te_pa_g_type ?= 67 var:te_pa_g_type ?= 78 var:te_pa_g_type ?= 94 var:te_pa_g_type ?= 97 var:te_pa_g_type ?= 103 var:te_pa_g_type ?= 108 var:te_pa_g_type ?= 124 var:te_pa_g_type ?= 129 var:te_pa_g_type ?= 130 var:te_pa_g_type ?= 134 var:te_pa_g_type ?= 139 var:te_pa_g_type ?= 145 var:te_pa_g_type ?= 158 var:te_pa_g_type ?= 164 var:te_pa_g_type ?= 168 var:te_pa_g_type ?= 170 var:te_pa_g_type ?= 171 var:te_pa_g_type ?= 173 var:te_pa_g_type ?= 180 var:te_pa_g_type ?= 191 var:te_pa_g_type ?= 206 var:te_pa_g_type ?= 216 var:te_pa_g_type ?= 228 var:te_pa_g_type ?= 237 var:te_pa_g_type ?= 255 var:te_pa_g_type ?= 262 var:te_pa_g_type ?= 267 var:te_pa_g_type ?= 282 var:te_pa_g_type ?= 289 var:te_pa_g_type ?= 291 }
+}
+
+te_pa_gen_rv_works_logging_camp = {
+	OR = { var:te_pa_g_type ?= 38 var:te_pa_g_type ?= 67 var:te_pa_g_type ?= 78 var:te_pa_g_type ?= 130 var:te_pa_g_type ?= 139 var:te_pa_g_type ?= 158 var:te_pa_g_type ?= 164 var:te_pa_g_type ?= 168 var:te_pa_g_type ?= 180 var:te_pa_g_type ?= 216 var:te_pa_g_type ?= 228 var:te_pa_g_type ?= 262 var:te_pa_g_type ?= 282 }
+}
+
+te_pa_gen_rv_near_maize_farm = {
+	OR = { var:te_pa_g_type ?= 25 var:te_pa_g_type ?= 26 var:te_pa_g_type ?= 73 var:te_pa_g_type ?= 204 var:te_pa_g_type ?= 229 var:te_pa_g_type ?= 266 }
+}
+
+te_pa_gen_rv_works_maize_farm = {
+	OR = { var:te_pa_g_type ?= 26 var:te_pa_g_type ?= 73 var:te_pa_g_type ?= 204 }
+}
+
+te_pa_gen_rv_near_manganese_mine = {
+	OR = { var:te_pa_g_type ?= 41 var:te_pa_g_type ?= 61 var:te_pa_g_type ?= 312 }
+}
+
+te_pa_gen_rv_works_manganese_mine = {
+	OR = { var:te_pa_g_type ?= 41 var:te_pa_g_type ?= 312 }
+}
+
+te_pa_gen_rv_near_millet_farm = {
+	OR = { var:te_pa_g_type ?= 26 var:te_pa_g_type ?= 206 var:te_pa_g_type ?= 229 }
+}
+
+te_pa_gen_rv_near_mind_upload_nexus = {
+	OR = { var:te_pa_g_type ?= 128 var:te_pa_g_type ?= 136 var:te_pa_g_type ?= 197 var:te_pa_g_type ?= 211 var:te_pa_g_type ?= 219 var:te_pa_g_type ?= 224 var:te_pa_g_type ?= 248 var:te_pa_g_type ?= 298 }
+}
+
+te_pa_gen_rv_works_mind_upload_nexus = {
+	OR = { var:te_pa_g_type ?= 211 var:te_pa_g_type ?= 248 var:te_pa_g_type ?= 298 }
+}
+
+te_pa_gen_rv_near_motor_industry = {
+	OR = { var:te_pa_g_type ?= 2 var:te_pa_g_type ?= 4 var:te_pa_g_type ?= 15 var:te_pa_g_type ?= 44 var:te_pa_g_type ?= 57 var:te_pa_g_type ?= 65 var:te_pa_g_type ?= 77 var:te_pa_g_type ?= 79 var:te_pa_g_type ?= 86 var:te_pa_g_type ?= 100 var:te_pa_g_type ?= 102 var:te_pa_g_type ?= 106 var:te_pa_g_type ?= 113 var:te_pa_g_type ?= 114 var:te_pa_g_type ?= 115 var:te_pa_g_type ?= 116 var:te_pa_g_type ?= 118 var:te_pa_g_type ?= 119 var:te_pa_g_type ?= 126 var:te_pa_g_type ?= 129 var:te_pa_g_type ?= 140 var:te_pa_g_type ?= 143 var:te_pa_g_type ?= 148 var:te_pa_g_type ?= 155 var:te_pa_g_type ?= 163 var:te_pa_g_type ?= 175 var:te_pa_g_type ?= 181 var:te_pa_g_type ?= 187 var:te_pa_g_type ?= 192 var:te_pa_g_type ?= 194 var:te_pa_g_type ?= 196 var:te_pa_g_type ?= 202 var:te_pa_g_type ?= 227 var:te_pa_g_type ?= 240 var:te_pa_g_type ?= 243 var:te_pa_g_type ?= 244 var:te_pa_g_type ?= 250 var:te_pa_g_type ?= 251 var:te_pa_g_type ?= 252 var:te_pa_g_type ?= 256 var:te_pa_g_type ?= 263 var:te_pa_g_type ?= 267 var:te_pa_g_type ?= 271 var:te_pa_g_type ?= 272 var:te_pa_g_type ?= 273 var:te_pa_g_type ?= 280 var:te_pa_g_type ?= 281 var:te_pa_g_type ?= 290 var:te_pa_g_type ?= 295 var:te_pa_g_type ?= 296 var:te_pa_g_type ?= 310 var:te_pa_g_type ?= 313 var:te_pa_g_type ?= 316 var:te_pa_g_type ?= 317 var:te_pa_g_type ?= 320 }
+}
+
+te_pa_gen_rv_works_motor_industry = {
+	OR = { var:te_pa_g_type ?= 2 var:te_pa_g_type ?= 4 var:te_pa_g_type ?= 15 var:te_pa_g_type ?= 44 var:te_pa_g_type ?= 57 var:te_pa_g_type ?= 65 var:te_pa_g_type ?= 106 var:te_pa_g_type ?= 114 var:te_pa_g_type ?= 115 var:te_pa_g_type ?= 116 var:te_pa_g_type ?= 118 var:te_pa_g_type ?= 119 var:te_pa_g_type ?= 129 var:te_pa_g_type ?= 140 var:te_pa_g_type ?= 143 var:te_pa_g_type ?= 163 var:te_pa_g_type ?= 175 var:te_pa_g_type ?= 187 var:te_pa_g_type ?= 192 var:te_pa_g_type ?= 194 var:te_pa_g_type ?= 196 var:te_pa_g_type ?= 244 var:te_pa_g_type ?= 250 var:te_pa_g_type ?= 256 var:te_pa_g_type ?= 271 var:te_pa_g_type ?= 272 var:te_pa_g_type ?= 281 var:te_pa_g_type ?= 310 var:te_pa_g_type ?= 313 var:te_pa_g_type ?= 316 var:te_pa_g_type ?= 320 }
+}
+
+te_pa_gen_rv_near_munition_plant = {
+	OR = { var:te_pa_g_type ?= 15 var:te_pa_g_type ?= 45 var:te_pa_g_type ?= 83 var:te_pa_g_type ?= 110 var:te_pa_g_type ?= 138 var:te_pa_g_type ?= 156 var:te_pa_g_type ?= 188 var:te_pa_g_type ?= 221 var:te_pa_g_type ?= 244 var:te_pa_g_type ?= 252 var:te_pa_g_type ?= 261 var:te_pa_g_type ?= 264 var:te_pa_g_type ?= 302 var:te_pa_g_type ?= 326 }
+}
+
+te_pa_gen_rv_works_munition_plant = {
+	OR = { var:te_pa_g_type ?= 15 var:te_pa_g_type ?= 45 var:te_pa_g_type ?= 110 var:te_pa_g_type ?= 138 var:te_pa_g_type ?= 156 var:te_pa_g_type ?= 188 var:te_pa_g_type ?= 252 var:te_pa_g_type ?= 261 var:te_pa_g_type ?= 264 var:te_pa_g_type ?= 326 }
+}
+
+te_pa_gen_rv_near_nanofabrication_center = {
+	OR = { var:te_pa_g_type ?= 16 var:te_pa_g_type ?= 136 var:te_pa_g_type ?= 197 var:te_pa_g_type ?= 211 var:te_pa_g_type ?= 248 var:te_pa_g_type ?= 305 }
+}
+
+te_pa_gen_rv_works_nanofabrication_center = {
+	OR = { var:te_pa_g_type ?= 136 }
+}
+
+te_pa_gen_rv_near_network_infrastructure = {
+	OR = { var:te_pa_g_type ?= 5 var:te_pa_g_type ?= 8 var:te_pa_g_type ?= 13 var:te_pa_g_type ?= 18 var:te_pa_g_type ?= 32 var:te_pa_g_type ?= 51 var:te_pa_g_type ?= 64 var:te_pa_g_type ?= 74 var:te_pa_g_type ?= 92 var:te_pa_g_type ?= 105 var:te_pa_g_type ?= 128 var:te_pa_g_type ?= 142 var:te_pa_g_type ?= 150 var:te_pa_g_type ?= 151 var:te_pa_g_type ?= 199 var:te_pa_g_type ?= 210 var:te_pa_g_type ?= 211 var:te_pa_g_type ?= 216 var:te_pa_g_type ?= 224 var:te_pa_g_type ?= 226 var:te_pa_g_type ?= 248 var:te_pa_g_type ?= 249 var:te_pa_g_type ?= 265 var:te_pa_g_type ?= 268 var:te_pa_g_type ?= 277 var:te_pa_g_type ?= 280 var:te_pa_g_type ?= 284 var:te_pa_g_type ?= 286 var:te_pa_g_type ?= 297 var:te_pa_g_type ?= 298 var:te_pa_g_type ?= 314 }
+}
+
+te_pa_gen_rv_works_network_infrastructure = {
+	OR = { var:te_pa_g_type ?= 5 var:te_pa_g_type ?= 8 var:te_pa_g_type ?= 64 var:te_pa_g_type ?= 128 var:te_pa_g_type ?= 142 var:te_pa_g_type ?= 210 var:te_pa_g_type ?= 226 var:te_pa_g_type ?= 248 var:te_pa_g_type ?= 249 var:te_pa_g_type ?= 277 var:te_pa_g_type ?= 284 var:te_pa_g_type ?= 297 var:te_pa_g_type ?= 298 var:te_pa_g_type ?= 314 }
+}
+
+te_pa_gen_rv_near_nickel_cobalt_mine = {
+	OR = { var:te_pa_g_type ?= 41 var:te_pa_g_type ?= 61 var:te_pa_g_type ?= 312 }
+}
+
+te_pa_gen_rv_near_nuclear_plant = {
+	OR = { var:te_pa_g_type ?= 48 var:te_pa_g_type ?= 258 }
+}
+
+te_pa_gen_rv_works_nuclear_plant = {
+	OR = { var:te_pa_g_type ?= 258 }
+}
+
+te_pa_gen_rv_near_ocean_mine = {
+	OR = { var:te_pa_g_type ?= 23 var:te_pa_g_type ?= 61 var:te_pa_g_type ?= 312 }
+}
+
+te_pa_gen_rv_works_ocean_mine = {
+	OR = { var:te_pa_g_type ?= 61 var:te_pa_g_type ?= 312 }
+}
+
+te_pa_gen_rv_near_oil_rig = {
+	OR = { var:te_pa_g_type ?= 9 var:te_pa_g_type ?= 46 var:te_pa_g_type ?= 61 var:te_pa_g_type ?= 67 var:te_pa_g_type ?= 70 var:te_pa_g_type ?= 71 var:te_pa_g_type ?= 76 var:te_pa_g_type ?= 101 var:te_pa_g_type ?= 104 var:te_pa_g_type ?= 122 var:te_pa_g_type ?= 123 var:te_pa_g_type ?= 208 var:te_pa_g_type ?= 209 var:te_pa_g_type ?= 238 var:te_pa_g_type ?= 249 var:te_pa_g_type ?= 257 var:te_pa_g_type ?= 269 var:te_pa_g_type ?= 274 var:te_pa_g_type ?= 279 var:te_pa_g_type ?= 288 var:te_pa_g_type ?= 289 var:te_pa_g_type ?= 304 var:te_pa_g_type ?= 318 }
+}
+
+te_pa_gen_rv_works_oil_rig = {
+	OR = { var:te_pa_g_type ?= 9 var:te_pa_g_type ?= 46 var:te_pa_g_type ?= 70 var:te_pa_g_type ?= 71 var:te_pa_g_type ?= 76 var:te_pa_g_type ?= 101 var:te_pa_g_type ?= 104 var:te_pa_g_type ?= 122 var:te_pa_g_type ?= 123 var:te_pa_g_type ?= 208 var:te_pa_g_type ?= 209 var:te_pa_g_type ?= 238 var:te_pa_g_type ?= 249 var:te_pa_g_type ?= 257 var:te_pa_g_type ?= 269 var:te_pa_g_type ?= 274 var:te_pa_g_type ?= 279 var:te_pa_g_type ?= 288 var:te_pa_g_type ?= 289 var:te_pa_g_type ?= 304 var:te_pa_g_type ?= 318 }
+}
+
+te_pa_gen_rv_near_opium_plantation = {
+	OR = { var:te_pa_g_type ?= 30 var:te_pa_g_type ?= 90 var:te_pa_g_type ?= 98 var:te_pa_g_type ?= 149 var:te_pa_g_type ?= 205 var:te_pa_g_type ?= 212 var:te_pa_g_type ?= 225 var:te_pa_g_type ?= 230 var:te_pa_g_type ?= 308 }
+}
+
+te_pa_gen_rv_works_opium_plantation = {
+	OR = { var:te_pa_g_type ?= 30 var:te_pa_g_type ?= 90 var:te_pa_g_type ?= 98 var:te_pa_g_type ?= 225 }
+}
+
+te_pa_gen_rv_near_paper_mill = {
+	OR = { var:te_pa_g_type ?= 47 var:te_pa_g_type ?= 94 var:te_pa_g_type ?= 158 var:te_pa_g_type ?= 168 var:te_pa_g_type ?= 202 var:te_pa_g_type ?= 216 var:te_pa_g_type ?= 232 }
+}
+
+te_pa_gen_rv_works_paper_mill = {
+	OR = { var:te_pa_g_type ?= 47 var:te_pa_g_type ?= 94 var:te_pa_g_type ?= 158 var:te_pa_g_type ?= 168 var:te_pa_g_type ?= 202 var:te_pa_g_type ?= 216 }
+}
+
+te_pa_gen_rv_near_platinum_group_metals_mine = {
+	OR = { var:te_pa_g_type ?= 43 var:te_pa_g_type ?= 61 var:te_pa_g_type ?= 312 }
+}
+
+te_pa_gen_rv_works_platinum_group_metals_mine = {
+	OR = { var:te_pa_g_type ?= 43 }
+}
+
+te_pa_gen_rv_near_port = {
+	OR = { var:te_pa_g_type ?= 1 var:te_pa_g_type ?= 5 var:te_pa_g_type ?= 8 var:te_pa_g_type ?= 10 var:te_pa_g_type ?= 12 var:te_pa_g_type ?= 61 var:te_pa_g_type ?= 84 var:te_pa_g_type ?= 90 var:te_pa_g_type ?= 104 var:te_pa_g_type ?= 139 var:te_pa_g_type ?= 151 var:te_pa_g_type ?= 159 var:te_pa_g_type ?= 164 var:te_pa_g_type ?= 179 var:te_pa_g_type ?= 231 var:te_pa_g_type ?= 245 var:te_pa_g_type ?= 246 var:te_pa_g_type ?= 249 var:te_pa_g_type ?= 262 var:te_pa_g_type ?= 268 var:te_pa_g_type ?= 269 var:te_pa_g_type ?= 277 var:te_pa_g_type ?= 282 var:te_pa_g_type ?= 288 var:te_pa_g_type ?= 291 var:te_pa_g_type ?= 292 var:te_pa_g_type ?= 306 var:te_pa_g_type ?= 312 var:te_pa_g_type ?= 319 var:te_pa_g_type ?= 323 var:te_pa_g_type ?= 324 }
+}
+
+te_pa_gen_rv_works_port = {
+	OR = { var:te_pa_g_type ?= 1 var:te_pa_g_type ?= 8 var:te_pa_g_type ?= 151 var:te_pa_g_type ?= 159 var:te_pa_g_type ?= 164 var:te_pa_g_type ?= 179 var:te_pa_g_type ?= 231 var:te_pa_g_type ?= 262 var:te_pa_g_type ?= 292 var:te_pa_g_type ?= 319 var:te_pa_g_type ?= 323 var:te_pa_g_type ?= 324 }
+}
+
+te_pa_gen_rv_near_potash_mine = {
+	OR = { var:te_pa_g_type ?= 43 var:te_pa_g_type ?= 61 var:te_pa_g_type ?= 312 }
+}
+
+te_pa_gen_rv_near_power_plant = {
+	OR = { var:te_pa_g_type ?= 9 var:te_pa_g_type ?= 11 var:te_pa_g_type ?= 48 var:te_pa_g_type ?= 71 var:te_pa_g_type ?= 75 var:te_pa_g_type ?= 76 var:te_pa_g_type ?= 99 var:te_pa_g_type ?= 101 var:te_pa_g_type ?= 102 var:te_pa_g_type ?= 104 var:te_pa_g_type ?= 106 var:te_pa_g_type ?= 113 var:te_pa_g_type ?= 122 var:te_pa_g_type ?= 123 var:te_pa_g_type ?= 126 var:te_pa_g_type ?= 127 var:te_pa_g_type ?= 137 var:te_pa_g_type ?= 153 var:te_pa_g_type ?= 176 var:te_pa_g_type ?= 208 var:te_pa_g_type ?= 209 var:te_pa_g_type ?= 216 var:te_pa_g_type ?= 217 var:te_pa_g_type ?= 240 var:te_pa_g_type ?= 257 var:te_pa_g_type ?= 258 var:te_pa_g_type ?= 278 var:te_pa_g_type ?= 282 var:te_pa_g_type ?= 300 var:te_pa_g_type ?= 304 var:te_pa_g_type ?= 318 }
+}
+
+te_pa_gen_rv_works_power_plant = {
+	OR = { var:te_pa_g_type ?= 48 var:te_pa_g_type ?= 75 var:te_pa_g_type ?= 99 var:te_pa_g_type ?= 102 var:te_pa_g_type ?= 104 var:te_pa_g_type ?= 113 var:te_pa_g_type ?= 123 var:te_pa_g_type ?= 126 var:te_pa_g_type ?= 127 var:te_pa_g_type ?= 137 var:te_pa_g_type ?= 153 var:te_pa_g_type ?= 216 var:te_pa_g_type ?= 217 var:te_pa_g_type ?= 258 var:te_pa_g_type ?= 278 var:te_pa_g_type ?= 300 }
+}
+
+te_pa_gen_rv_near_railway = {
+	OR = { var:te_pa_g_type ?= 61 var:te_pa_g_type ?= 78 var:te_pa_g_type ?= 79 var:te_pa_g_type ?= 86 var:te_pa_g_type ?= 87 var:te_pa_g_type ?= 100 var:te_pa_g_type ?= 104 var:te_pa_g_type ?= 119 var:te_pa_g_type ?= 130 var:te_pa_g_type ?= 131 var:te_pa_g_type ?= 132 var:te_pa_g_type ?= 135 var:te_pa_g_type ?= 137 var:te_pa_g_type ?= 148 var:te_pa_g_type ?= 151 var:te_pa_g_type ?= 155 var:te_pa_g_type ?= 165 var:te_pa_g_type ?= 167 var:te_pa_g_type ?= 169 var:te_pa_g_type ?= 180 var:te_pa_g_type ?= 187 var:te_pa_g_type ?= 190 var:te_pa_g_type ?= 220 var:te_pa_g_type ?= 227 var:te_pa_g_type ?= 243 var:te_pa_g_type ?= 267 var:te_pa_g_type ?= 268 var:te_pa_g_type ?= 271 var:te_pa_g_type ?= 278 var:te_pa_g_type ?= 280 var:te_pa_g_type ?= 282 var:te_pa_g_type ?= 288 var:te_pa_g_type ?= 295 var:te_pa_g_type ?= 300 var:te_pa_g_type ?= 307 var:te_pa_g_type ?= 312 var:te_pa_g_type ?= 318 var:te_pa_g_type ?= 323 }
+}
+
+te_pa_gen_rv_works_railway = {
+	OR = { var:te_pa_g_type ?= 79 var:te_pa_g_type ?= 86 var:te_pa_g_type ?= 87 var:te_pa_g_type ?= 100 var:te_pa_g_type ?= 119 var:te_pa_g_type ?= 131 var:te_pa_g_type ?= 135 var:te_pa_g_type ?= 148 var:te_pa_g_type ?= 151 var:te_pa_g_type ?= 155 var:te_pa_g_type ?= 169 var:te_pa_g_type ?= 190 var:te_pa_g_type ?= 227 var:te_pa_g_type ?= 243 var:te_pa_g_type ?= 267 var:te_pa_g_type ?= 268 var:te_pa_g_type ?= 288 var:te_pa_g_type ?= 295 var:te_pa_g_type ?= 323 }
+}
+
+te_pa_gen_rv_near_rare_earth_metals_mine = {
+	OR = { var:te_pa_g_type ?= 43 var:te_pa_g_type ?= 61 var:te_pa_g_type ?= 312 }
+}
+
+te_pa_gen_rv_works_rare_earth_metals_mine = {
+	OR = { var:te_pa_g_type ?= 43 }
+}
+
+te_pa_gen_rv_near_renewable_energy_plant = {
+	OR = { var:te_pa_g_type ?= 27 var:te_pa_g_type ?= 32 var:te_pa_g_type ?= 43 var:te_pa_g_type ?= 48 var:te_pa_g_type ?= 59 var:te_pa_g_type ?= 75 var:te_pa_g_type ?= 77 var:te_pa_g_type ?= 99 var:te_pa_g_type ?= 102 var:te_pa_g_type ?= 126 var:te_pa_g_type ?= 137 var:te_pa_g_type ?= 153 var:te_pa_g_type ?= 172 var:te_pa_g_type ?= 200 var:te_pa_g_type ?= 217 var:te_pa_g_type ?= 322 }
+}
+
+te_pa_gen_rv_works_renewable_energy_plant = {
+	OR = { var:te_pa_g_type ?= 48 }
+}
+
+te_pa_gen_rv_near_rice_farm = {
+	OR = { var:te_pa_g_type ?= 1 var:te_pa_g_type ?= 19 var:te_pa_g_type ?= 26 var:te_pa_g_type ?= 179 var:te_pa_g_type ?= 205 var:te_pa_g_type ?= 215 var:te_pa_g_type ?= 229 var:te_pa_g_type ?= 233 var:te_pa_g_type ?= 245 var:te_pa_g_type ?= 255 var:te_pa_g_type ?= 289 var:te_pa_g_type ?= 294 var:te_pa_g_type ?= 324 }
+}
+
+te_pa_gen_rv_works_rice_farm = {
+	OR = { var:te_pa_g_type ?= 1 var:te_pa_g_type ?= 19 var:te_pa_g_type ?= 26 var:te_pa_g_type ?= 205 var:te_pa_g_type ?= 229 var:te_pa_g_type ?= 245 var:te_pa_g_type ?= 289 var:te_pa_g_type ?= 294 }
+}
+
+te_pa_gen_rv_near_robotics_industry = {
+	OR = { var:te_pa_g_type ?= 8 var:te_pa_g_type ?= 33 var:te_pa_g_type ?= 69 var:te_pa_g_type ?= 111 var:te_pa_g_type ?= 128 var:te_pa_g_type ?= 136 var:te_pa_g_type ?= 141 var:te_pa_g_type ?= 143 var:te_pa_g_type ?= 154 var:te_pa_g_type ?= 211 var:te_pa_g_type ?= 219 var:te_pa_g_type ?= 224 var:te_pa_g_type ?= 260 var:te_pa_g_type ?= 284 var:te_pa_g_type ?= 301 var:te_pa_g_type ?= 303 }
+}
+
+te_pa_gen_rv_works_robotics_industry = {
+	OR = { var:te_pa_g_type ?= 69 var:te_pa_g_type ?= 111 var:te_pa_g_type ?= 260 var:te_pa_g_type ?= 301 }
+}
+
+te_pa_gen_rv_near_rubber_plantation = {
+	OR = { var:te_pa_g_type ?= 38 var:te_pa_g_type ?= 67 var:te_pa_g_type ?= 78 var:te_pa_g_type ?= 118 var:te_pa_g_type ?= 134 var:te_pa_g_type ?= 164 var:te_pa_g_type ?= 185 var:te_pa_g_type ?= 198 var:te_pa_g_type ?= 237 var:te_pa_g_type ?= 241 }
+}
+
+te_pa_gen_rv_works_rubber_plantation = {
+	OR = { var:te_pa_g_type ?= 38 var:te_pa_g_type ?= 67 var:te_pa_g_type ?= 78 var:te_pa_g_type ?= 164 var:te_pa_g_type ?= 198 var:te_pa_g_type ?= 237 var:te_pa_g_type ?= 241 }
+}
+
+te_pa_gen_rv_near_rye_farm = {
+	OR = { var:te_pa_g_type ?= 6 var:te_pa_g_type ?= 25 var:te_pa_g_type ?= 26 var:te_pa_g_type ?= 133 var:te_pa_g_type ?= 170 var:te_pa_g_type ?= 266 var:te_pa_g_type ?= 315 }
+}
+
+te_pa_gen_rv_works_rye_farm = {
+	OR = { var:te_pa_g_type ?= 6 var:te_pa_g_type ?= 25 var:te_pa_g_type ?= 170 }
+}
+
+te_pa_gen_rv_near_shipyard = {
+	OR = { var:te_pa_g_type ?= 4 var:te_pa_g_type ?= 12 var:te_pa_g_type ?= 15 var:te_pa_g_type ?= 21 var:te_pa_g_type ?= 36 var:te_pa_g_type ?= 49 var:te_pa_g_type ?= 57 var:te_pa_g_type ?= 108 var:te_pa_g_type ?= 112 var:te_pa_g_type ?= 117 var:te_pa_g_type ?= 129 var:te_pa_g_type ?= 143 var:te_pa_g_type ?= 147 var:te_pa_g_type ?= 162 var:te_pa_g_type ?= 164 var:te_pa_g_type ?= 202 var:te_pa_g_type ?= 231 var:te_pa_g_type ?= 244 var:te_pa_g_type ?= 265 var:te_pa_g_type ?= 271 var:te_pa_g_type ?= 272 var:te_pa_g_type ?= 273 var:te_pa_g_type ?= 287 var:te_pa_g_type ?= 290 var:te_pa_g_type ?= 291 var:te_pa_g_type ?= 292 var:te_pa_g_type ?= 306 var:te_pa_g_type ?= 313 var:te_pa_g_type ?= 317 var:te_pa_g_type ?= 319 var:te_pa_g_type ?= 320 var:te_pa_g_type ?= 324 }
+}
+
+te_pa_gen_rv_works_shipyard = {
+	OR = { var:te_pa_g_type ?= 4 var:te_pa_g_type ?= 12 var:te_pa_g_type ?= 15 var:te_pa_g_type ?= 21 var:te_pa_g_type ?= 49 var:te_pa_g_type ?= 57 var:te_pa_g_type ?= 108 var:te_pa_g_type ?= 112 var:te_pa_g_type ?= 117 var:te_pa_g_type ?= 129 var:te_pa_g_type ?= 143 var:te_pa_g_type ?= 147 var:te_pa_g_type ?= 162 var:te_pa_g_type ?= 202 var:te_pa_g_type ?= 244 var:te_pa_g_type ?= 265 var:te_pa_g_type ?= 271 var:te_pa_g_type ?= 273 var:te_pa_g_type ?= 287 var:te_pa_g_type ?= 290 var:te_pa_g_type ?= 291 var:te_pa_g_type ?= 313 var:te_pa_g_type ?= 317 var:te_pa_g_type ?= 320 }
+}
+
+te_pa_gen_rv_near_silk_plantation = {
+	OR = { var:te_pa_g_type ?= 50 var:te_pa_g_type ?= 54 var:te_pa_g_type ?= 98 var:te_pa_g_type ?= 107 var:te_pa_g_type ?= 160 var:te_pa_g_type ?= 189 var:te_pa_g_type ?= 201 var:te_pa_g_type ?= 203 var:te_pa_g_type ?= 207 var:te_pa_g_type ?= 213 var:te_pa_g_type ?= 236 }
+}
+
+te_pa_gen_rv_works_silk_plantation = {
+	OR = { var:te_pa_g_type ?= 50 var:te_pa_g_type ?= 160 var:te_pa_g_type ?= 189 var:te_pa_g_type ?= 203 var:te_pa_g_type ?= 213 var:te_pa_g_type ?= 236 }
+}
+
+te_pa_gen_rv_near_software_industry = {
+	OR = { var:te_pa_g_type ?= 2 var:te_pa_g_type ?= 5 var:te_pa_g_type ?= 8 var:te_pa_g_type ?= 13 var:te_pa_g_type ?= 23 var:te_pa_g_type ?= 32 var:te_pa_g_type ?= 33 var:te_pa_g_type ?= 34 var:te_pa_g_type ?= 47 var:te_pa_g_type ?= 51 var:te_pa_g_type ?= 60 var:te_pa_g_type ?= 63 var:te_pa_g_type ?= 64 var:te_pa_g_type ?= 69 var:te_pa_g_type ?= 74 var:te_pa_g_type ?= 89 var:te_pa_g_type ?= 92 var:te_pa_g_type ?= 105 var:te_pa_g_type ?= 111 var:te_pa_g_type ?= 126 var:te_pa_g_type ?= 128 var:te_pa_g_type ?= 136 var:te_pa_g_type ?= 141 var:te_pa_g_type ?= 142 var:te_pa_g_type ?= 150 var:te_pa_g_type ?= 152 var:te_pa_g_type ?= 154 var:te_pa_g_type ?= 158 var:te_pa_g_type ?= 168 var:te_pa_g_type ?= 183 var:te_pa_g_type ?= 199 var:te_pa_g_type ?= 203 var:te_pa_g_type ?= 210 var:te_pa_g_type ?= 211 var:te_pa_g_type ?= 214 var:te_pa_g_type ?= 216 var:te_pa_g_type ?= 219 var:te_pa_g_type ?= 224 var:te_pa_g_type ?= 226 var:te_pa_g_type ?= 232 var:te_pa_g_type ?= 240 var:te_pa_g_type ?= 248 var:te_pa_g_type ?= 265 var:te_pa_g_type ?= 268 var:te_pa_g_type ?= 277 var:te_pa_g_type ?= 280 var:te_pa_g_type ?= 284 var:te_pa_g_type ?= 285 var:te_pa_g_type ?= 296 var:te_pa_g_type ?= 297 var:te_pa_g_type ?= 298 var:te_pa_g_type ?= 303 var:te_pa_g_type ?= 309 var:te_pa_g_type ?= 314 }
+}
+
+te_pa_gen_rv_works_software_industry = {
+	OR = { var:te_pa_g_type ?= 5 var:te_pa_g_type ?= 13 var:te_pa_g_type ?= 51 var:te_pa_g_type ?= 60 var:te_pa_g_type ?= 64 var:te_pa_g_type ?= 74 var:te_pa_g_type ?= 128 var:te_pa_g_type ?= 136 var:te_pa_g_type ?= 150 var:te_pa_g_type ?= 199 var:te_pa_g_type ?= 211 var:te_pa_g_type ?= 214 var:te_pa_g_type ?= 216 var:te_pa_g_type ?= 219 var:te_pa_g_type ?= 224 var:te_pa_g_type ?= 226 var:te_pa_g_type ?= 248 var:te_pa_g_type ?= 268 var:te_pa_g_type ?= 277 var:te_pa_g_type ?= 297 var:te_pa_g_type ?= 298 }
+}
+
+te_pa_gen_rv_near_space_elevator = {
+	OR = { var:te_pa_g_type ?= 2 var:te_pa_g_type ?= 18 var:te_pa_g_type ?= 21 var:te_pa_g_type ?= 24 var:te_pa_g_type ?= 89 var:te_pa_g_type ?= 183 var:te_pa_g_type ?= 197 var:te_pa_g_type ?= 259 var:te_pa_g_type ?= 286 var:te_pa_g_type ?= 298 var:te_pa_g_type ?= 305 var:te_pa_g_type ?= 325 }
+}
+
+te_pa_gen_rv_works_space_elevator = {
+	OR = { var:te_pa_g_type ?= 305 }
+}
+
+te_pa_gen_rv_near_space_mine = {
+	OR = { var:te_pa_g_type ?= 2 var:te_pa_g_type ?= 18 var:te_pa_g_type ?= 21 var:te_pa_g_type ?= 24 var:te_pa_g_type ?= 89 var:te_pa_g_type ?= 183 var:te_pa_g_type ?= 259 var:te_pa_g_type ?= 286 }
+}
+
+te_pa_gen_rv_works_space_mine = {
+	OR = { var:te_pa_g_type ?= 18 var:te_pa_g_type ?= 286 }
+}
+
+te_pa_gen_rv_near_steel_mill = {
+	OR = { var:te_pa_g_type ?= 7 var:te_pa_g_type ?= 11 var:te_pa_g_type ?= 42 var:te_pa_g_type ?= 44 var:te_pa_g_type ?= 45 var:te_pa_g_type ?= 52 var:te_pa_g_type ?= 55 var:te_pa_g_type ?= 65 var:te_pa_g_type ?= 66 var:te_pa_g_type ?= 72 var:te_pa_g_type ?= 85 var:te_pa_g_type ?= 97 var:te_pa_g_type ?= 112 var:te_pa_g_type ?= 115 var:te_pa_g_type ?= 116 var:te_pa_g_type ?= 117 var:te_pa_g_type ?= 118 var:te_pa_g_type ?= 119 var:te_pa_g_type ?= 120 var:te_pa_g_type ?= 121 var:te_pa_g_type ?= 129 var:te_pa_g_type ?= 143 var:te_pa_g_type ?= 146 var:te_pa_g_type ?= 147 var:te_pa_g_type ?= 156 var:te_pa_g_type ?= 162 var:te_pa_g_type ?= 163 var:te_pa_g_type ?= 165 var:te_pa_g_type ?= 167 var:te_pa_g_type ?= 177 var:te_pa_g_type ?= 178 var:te_pa_g_type ?= 181 var:te_pa_g_type ?= 182 var:te_pa_g_type ?= 187 var:te_pa_g_type ?= 188 var:te_pa_g_type ?= 202 var:te_pa_g_type ?= 220 var:te_pa_g_type ?= 221 var:te_pa_g_type ?= 250 var:te_pa_g_type ?= 251 var:te_pa_g_type ?= 252 var:te_pa_g_type ?= 256 var:te_pa_g_type ?= 271 var:te_pa_g_type ?= 272 var:te_pa_g_type ?= 273 var:te_pa_g_type ?= 281 var:te_pa_g_type ?= 287 var:te_pa_g_type ?= 290 var:te_pa_g_type ?= 293 var:te_pa_g_type ?= 296 var:te_pa_g_type ?= 299 var:te_pa_g_type ?= 301 var:te_pa_g_type ?= 310 var:te_pa_g_type ?= 311 var:te_pa_g_type ?= 312 var:te_pa_g_type ?= 313 var:te_pa_g_type ?= 316 var:te_pa_g_type ?= 321 }
+}
+
+te_pa_gen_rv_works_steel_mill = {
+	OR = { var:te_pa_g_type ?= 7 var:te_pa_g_type ?= 11 var:te_pa_g_type ?= 52 var:te_pa_g_type ?= 66 var:te_pa_g_type ?= 97 var:te_pa_g_type ?= 120 var:te_pa_g_type ?= 121 var:te_pa_g_type ?= 146 var:te_pa_g_type ?= 162 var:te_pa_g_type ?= 163 var:te_pa_g_type ?= 165 var:te_pa_g_type ?= 167 var:te_pa_g_type ?= 177 var:te_pa_g_type ?= 178 var:te_pa_g_type ?= 181 var:te_pa_g_type ?= 187 var:te_pa_g_type ?= 188 var:te_pa_g_type ?= 220 var:te_pa_g_type ?= 251 var:te_pa_g_type ?= 272 var:te_pa_g_type ?= 273 var:te_pa_g_type ?= 281 var:te_pa_g_type ?= 293 var:te_pa_g_type ?= 296 var:te_pa_g_type ?= 299 var:te_pa_g_type ?= 311 var:te_pa_g_type ?= 312 var:te_pa_g_type ?= 321 }
+}
+
+te_pa_gen_rv_near_sugar_plantation = {
+	OR = { var:te_pa_g_type ?= 31 var:te_pa_g_type ?= 56 var:te_pa_g_type ?= 98 var:te_pa_g_type ?= 130 var:te_pa_g_type ?= 204 var:te_pa_g_type ?= 212 var:te_pa_g_type ?= 307 var:te_pa_g_type ?= 324 }
+}
+
+te_pa_gen_rv_works_sugar_plantation = {
+	OR = { var:te_pa_g_type ?= 31 var:te_pa_g_type ?= 130 var:te_pa_g_type ?= 204 var:te_pa_g_type ?= 212 var:te_pa_g_type ?= 307 var:te_pa_g_type ?= 324 }
+}
+
+te_pa_gen_rv_near_sulfur_mine = {
+	OR = { var:te_pa_g_type ?= 10 var:te_pa_g_type ?= 22 var:te_pa_g_type ?= 29 var:te_pa_g_type ?= 43 var:te_pa_g_type ?= 45 var:te_pa_g_type ?= 87 var:te_pa_g_type ?= 109 var:te_pa_g_type ?= 144 var:te_pa_g_type ?= 168 var:te_pa_g_type ?= 217 var:te_pa_g_type ?= 222 var:te_pa_g_type ?= 283 var:te_pa_g_type ?= 322 var:te_pa_g_type ?= 323 }
+}
+
+te_pa_gen_rv_works_sulfur_mine = {
+	OR = { var:te_pa_g_type ?= 10 var:te_pa_g_type ?= 43 var:te_pa_g_type ?= 87 var:te_pa_g_type ?= 222 var:te_pa_g_type ?= 283 var:te_pa_g_type ?= 323 }
+}
+
+te_pa_gen_rv_near_synthetics_plant = {
+	OR = { var:te_pa_g_type ?= 22 var:te_pa_g_type ?= 29 var:te_pa_g_type ?= 53 var:te_pa_g_type ?= 58 var:te_pa_g_type ?= 81 var:te_pa_g_type ?= 127 var:te_pa_g_type ?= 144 }
+}
+
+te_pa_gen_rv_works_synthetics_plant = {
+	OR = { var:te_pa_g_type ?= 22 var:te_pa_g_type ?= 29 var:te_pa_g_type ?= 53 var:te_pa_g_type ?= 58 var:te_pa_g_type ?= 144 }
+}
+
+te_pa_gen_rv_near_synthetics_plant_biomass = {
+	OR = { var:te_pa_g_type ?= 6 var:te_pa_g_type ?= 19 var:te_pa_g_type ?= 22 var:te_pa_g_type ?= 27 var:te_pa_g_type ?= 28 var:te_pa_g_type ?= 29 var:te_pa_g_type ?= 30 var:te_pa_g_type ?= 31 var:te_pa_g_type ?= 43 var:te_pa_g_type ?= 58 var:te_pa_g_type ?= 62 var:te_pa_g_type ?= 63 var:te_pa_g_type ?= 81 var:te_pa_g_type ?= 87 var:te_pa_g_type ?= 90 var:te_pa_g_type ?= 125 var:te_pa_g_type ?= 149 var:te_pa_g_type ?= 204 var:te_pa_g_type ?= 217 var:te_pa_g_type ?= 218 var:te_pa_g_type ?= 222 var:te_pa_g_type ?= 225 var:te_pa_g_type ?= 229 var:te_pa_g_type ?= 230 var:te_pa_g_type ?= 245 var:te_pa_g_type ?= 247 var:te_pa_g_type ?= 255 var:te_pa_g_type ?= 260 var:te_pa_g_type ?= 283 var:te_pa_g_type ?= 294 var:te_pa_g_type ?= 306 var:te_pa_g_type ?= 308 }
+}
+
+te_pa_gen_rv_works_synthetics_plant_biomass = {
+	OR = { var:te_pa_g_type ?= 28 var:te_pa_g_type ?= 29 var:te_pa_g_type ?= 58 var:te_pa_g_type ?= 62 var:te_pa_g_type ?= 125 var:te_pa_g_type ?= 218 var:te_pa_g_type ?= 247 var:te_pa_g_type ?= 260 }
+}
+
+te_pa_gen_rv_near_synthetics_plant_drinks = {
+	OR = { var:te_pa_g_type ?= 3 var:te_pa_g_type ?= 28 var:te_pa_g_type ?= 62 }
+}
+
+te_pa_gen_rv_works_synthetics_plant_drinks = {
+	OR = { var:te_pa_g_type ?= 3 var:te_pa_g_type ?= 28 }
+}
+
+te_pa_gen_rv_near_synthetics_plant_fruit = {
+	OR = { var:te_pa_g_type ?= 28 var:te_pa_g_type ?= 60 var:te_pa_g_type ?= 260 }
+}
+
+te_pa_gen_rv_works_synthetics_plant_fruit = {
+	OR = { var:te_pa_g_type ?= 28 var:te_pa_g_type ?= 60 }
+}
+
+te_pa_gen_rv_near_synthetics_plant_meat = {
+	OR = { var:te_pa_g_type ?= 3 var:te_pa_g_type ?= 28 var:te_pa_g_type ?= 37 var:te_pa_g_type ?= 73 var:te_pa_g_type ?= 84 var:te_pa_g_type ?= 103 var:te_pa_g_type ?= 133 var:te_pa_g_type ?= 152 var:te_pa_g_type ?= 173 var:te_pa_g_type ?= 195 var:te_pa_g_type ?= 260 var:te_pa_g_type ?= 266 var:te_pa_g_type ?= 315 }
+}
+
+te_pa_gen_rv_works_synthetics_plant_meat = {
+	OR = { var:te_pa_g_type ?= 28 var:te_pa_g_type ?= 260 }
+}
+
+te_pa_gen_rv_near_synthetics_plant_oil = {
+	OR = { var:te_pa_g_type ?= 9 var:te_pa_g_type ?= 27 var:te_pa_g_type ?= 28 var:te_pa_g_type ?= 46 var:te_pa_g_type ?= 53 var:te_pa_g_type ?= 70 var:te_pa_g_type ?= 71 var:te_pa_g_type ?= 76 var:te_pa_g_type ?= 101 var:te_pa_g_type ?= 122 var:te_pa_g_type ?= 208 var:te_pa_g_type ?= 209 var:te_pa_g_type ?= 257 var:te_pa_g_type ?= 288 var:te_pa_g_type ?= 289 var:te_pa_g_type ?= 304 var:te_pa_g_type ?= 318 }
+}
+
+te_pa_gen_rv_works_synthetics_plant_oil = {
+	OR = { var:te_pa_g_type ?= 27 var:te_pa_g_type ?= 46 var:te_pa_g_type ?= 70 }
+}
+
+te_pa_gen_rv_near_synthetics_plant_opium = {
+	OR = { var:te_pa_g_type ?= 3 var:te_pa_g_type ?= 60 var:te_pa_g_type ?= 62 var:te_pa_g_type ?= 63 var:te_pa_g_type ?= 125 var:te_pa_g_type ?= 218 var:te_pa_g_type ?= 239 var:te_pa_g_type ?= 247 var:te_pa_g_type ?= 254 }
+}
+
+te_pa_gen_rv_works_synthetics_plant_opium = {
+	OR = { var:te_pa_g_type ?= 60 var:te_pa_g_type ?= 62 var:te_pa_g_type ?= 63 var:te_pa_g_type ?= 125 var:te_pa_g_type ?= 218 var:te_pa_g_type ?= 239 var:te_pa_g_type ?= 247 var:te_pa_g_type ?= 254 }
+}
+
+te_pa_gen_rv_near_synthetics_plant_rubber = {
+	OR = { var:te_pa_g_type ?= 27 var:te_pa_g_type ?= 28 var:te_pa_g_type ?= 29 var:te_pa_g_type ?= 53 var:te_pa_g_type ?= 67 var:te_pa_g_type ?= 78 var:te_pa_g_type ?= 96 var:te_pa_g_type ?= 144 var:te_pa_g_type ?= 164 var:te_pa_g_type ?= 166 var:te_pa_g_type ?= 198 var:te_pa_g_type ?= 237 var:te_pa_g_type ?= 241 var:te_pa_g_type ?= 274 var:te_pa_g_type ?= 279 }
+}
+
+te_pa_gen_rv_works_synthetics_plant_rubber = {
+	OR = { var:te_pa_g_type ?= 27 var:te_pa_g_type ?= 96 var:te_pa_g_type ?= 144 var:te_pa_g_type ?= 166 var:te_pa_g_type ?= 198 var:te_pa_g_type ?= 241 var:te_pa_g_type ?= 274 var:te_pa_g_type ?= 279 }
+}
+
+te_pa_gen_rv_near_synthetics_plant_silk = {
+	OR = { var:te_pa_g_type ?= 35 var:te_pa_g_type ?= 50 var:te_pa_g_type ?= 53 var:te_pa_g_type ?= 54 var:te_pa_g_type ?= 58 var:te_pa_g_type ?= 68 var:te_pa_g_type ?= 88 var:te_pa_g_type ?= 90 var:te_pa_g_type ?= 93 var:te_pa_g_type ?= 107 var:te_pa_g_type ?= 127 var:te_pa_g_type ?= 157 var:te_pa_g_type ?= 160 var:te_pa_g_type ?= 180 var:te_pa_g_type ?= 185 var:te_pa_g_type ?= 186 var:te_pa_g_type ?= 189 var:te_pa_g_type ?= 201 var:te_pa_g_type ?= 205 var:te_pa_g_type ?= 206 var:te_pa_g_type ?= 207 var:te_pa_g_type ?= 213 var:te_pa_g_type ?= 234 var:te_pa_g_type ?= 235 var:te_pa_g_type ?= 236 var:te_pa_g_type ?= 270 var:te_pa_g_type ?= 275 var:te_pa_g_type ?= 276 }
+}
+
+te_pa_gen_rv_works_synthetics_plant_silk = {
+	OR = { var:te_pa_g_type ?= 53 var:te_pa_g_type ?= 58 }
+}
+
+te_pa_gen_rv_near_synthetics_plant_sugar = {
+	OR = { var:te_pa_g_type ?= 3 var:te_pa_g_type ?= 28 var:te_pa_g_type ?= 31 var:te_pa_g_type ?= 37 var:te_pa_g_type ?= 56 var:te_pa_g_type ?= 130 var:te_pa_g_type ?= 204 var:te_pa_g_type ?= 218 var:te_pa_g_type ?= 307 var:te_pa_g_type ?= 324 }
+}
+
+te_pa_gen_rv_works_synthetics_plant_sugar = {
+	OR = { var:te_pa_g_type ?= 3 var:te_pa_g_type ?= 28 var:te_pa_g_type ?= 204 var:te_pa_g_type ?= 218 }
+}
+
+te_pa_gen_rv_near_tea_plantation = {
+	OR = { var:te_pa_g_type ?= 17 var:te_pa_g_type ?= 30 var:te_pa_g_type ?= 31 var:te_pa_g_type ?= 67 var:te_pa_g_type ?= 98 var:te_pa_g_type ?= 134 var:te_pa_g_type ?= 203 var:te_pa_g_type ?= 206 var:te_pa_g_type ?= 212 var:te_pa_g_type ?= 223 }
+}
+
+te_pa_gen_rv_works_tea_plantation = {
+	OR = { var:te_pa_g_type ?= 17 var:te_pa_g_type ?= 30 var:te_pa_g_type ?= 98 var:te_pa_g_type ?= 134 var:te_pa_g_type ?= 206 var:te_pa_g_type ?= 223 }
+}
+
+te_pa_gen_rv_near_textile_mill = {
+	OR = { var:te_pa_g_type ?= 35 var:te_pa_g_type ?= 50 var:te_pa_g_type ?= 53 var:te_pa_g_type ?= 54 var:te_pa_g_type ?= 68 var:te_pa_g_type ?= 88 var:te_pa_g_type ?= 93 var:te_pa_g_type ?= 107 var:te_pa_g_type ?= 127 var:te_pa_g_type ?= 145 var:te_pa_g_type ?= 153 var:te_pa_g_type ?= 157 var:te_pa_g_type ?= 160 var:te_pa_g_type ?= 176 var:te_pa_g_type ?= 185 var:te_pa_g_type ?= 186 var:te_pa_g_type ?= 189 var:te_pa_g_type ?= 201 var:te_pa_g_type ?= 203 var:te_pa_g_type ?= 207 var:te_pa_g_type ?= 234 var:te_pa_g_type ?= 235 var:te_pa_g_type ?= 236 var:te_pa_g_type ?= 242 var:te_pa_g_type ?= 245 var:te_pa_g_type ?= 249 var:te_pa_g_type ?= 270 var:te_pa_g_type ?= 275 var:te_pa_g_type ?= 276 var:te_pa_g_type ?= 296 var:te_pa_g_type ?= 306 var:te_pa_g_type ?= 323 }
+}
+
+te_pa_gen_rv_works_textile_mill = {
+	OR = { var:te_pa_g_type ?= 54 var:te_pa_g_type ?= 68 var:te_pa_g_type ?= 88 var:te_pa_g_type ?= 93 var:te_pa_g_type ?= 107 var:te_pa_g_type ?= 127 var:te_pa_g_type ?= 157 var:te_pa_g_type ?= 160 var:te_pa_g_type ?= 176 var:te_pa_g_type ?= 185 var:te_pa_g_type ?= 186 var:te_pa_g_type ?= 189 var:te_pa_g_type ?= 201 var:te_pa_g_type ?= 203 var:te_pa_g_type ?= 207 var:te_pa_g_type ?= 234 var:te_pa_g_type ?= 242 var:te_pa_g_type ?= 270 var:te_pa_g_type ?= 276 var:te_pa_g_type ?= 296 }
+}
+
+te_pa_gen_rv_near_tobacco_plantation = {
+	OR = { var:te_pa_g_type ?= 30 var:te_pa_g_type ?= 31 var:te_pa_g_type ?= 98 var:te_pa_g_type ?= 132 var:te_pa_g_type ?= 149 var:te_pa_g_type ?= 212 var:te_pa_g_type ?= 225 var:te_pa_g_type ?= 230 var:te_pa_g_type ?= 255 var:te_pa_g_type ?= 294 var:te_pa_g_type ?= 306 var:te_pa_g_type ?= 308 }
+}
+
+te_pa_gen_rv_works_tobacco_plantation = {
+	OR = { var:te_pa_g_type ?= 31 var:te_pa_g_type ?= 98 var:te_pa_g_type ?= 132 var:te_pa_g_type ?= 149 var:te_pa_g_type ?= 230 var:te_pa_g_type ?= 255 var:te_pa_g_type ?= 294 var:te_pa_g_type ?= 306 var:te_pa_g_type ?= 308 }
+}
+
+te_pa_gen_rv_near_tooling_workshop = {
+	OR = { var:te_pa_g_type ?= 1 var:te_pa_g_type ?= 4 var:te_pa_g_type ?= 11 var:te_pa_g_type ?= 16 var:te_pa_g_type ?= 33 var:te_pa_g_type ?= 38 var:te_pa_g_type ?= 42 var:te_pa_g_type ?= 57 var:te_pa_g_type ?= 85 var:te_pa_g_type ?= 106 var:te_pa_g_type ?= 111 var:te_pa_g_type ?= 113 var:te_pa_g_type ?= 116 var:te_pa_g_type ?= 117 var:te_pa_g_type ?= 129 var:te_pa_g_type ?= 134 var:te_pa_g_type ?= 140 var:te_pa_g_type ?= 159 var:te_pa_g_type ?= 163 var:te_pa_g_type ?= 175 var:te_pa_g_type ?= 181 var:te_pa_g_type ?= 192 var:te_pa_g_type ?= 194 var:te_pa_g_type ?= 196 var:te_pa_g_type ?= 251 var:te_pa_g_type ?= 293 var:te_pa_g_type ?= 313 var:te_pa_g_type ?= 323 }
+}
+
+te_pa_gen_rv_works_tooling_workshop = {
+	OR = { var:te_pa_g_type ?= 11 var:te_pa_g_type ?= 16 var:te_pa_g_type ?= 42 var:te_pa_g_type ?= 106 var:te_pa_g_type ?= 111 var:te_pa_g_type ?= 116 var:te_pa_g_type ?= 129 var:te_pa_g_type ?= 163 var:te_pa_g_type ?= 175 var:te_pa_g_type ?= 181 var:te_pa_g_type ?= 192 var:te_pa_g_type ?= 194 var:te_pa_g_type ?= 196 var:te_pa_g_type ?= 251 var:te_pa_g_type ?= 313 }
+}
+
+te_pa_gen_rv_near_tourism_industry = {
+	OR = { var:te_pa_g_type ?= 12 var:te_pa_g_type ?= 14 var:te_pa_g_type ?= 17 var:te_pa_g_type ?= 18 var:te_pa_g_type ?= 20 var:te_pa_g_type ?= 30 var:te_pa_g_type ?= 31 var:te_pa_g_type ?= 34 var:te_pa_g_type ?= 36 var:te_pa_g_type ?= 56 var:te_pa_g_type ?= 80 var:te_pa_g_type ?= 92 var:te_pa_g_type ?= 95 var:te_pa_g_type ?= 124 var:te_pa_g_type ?= 133 var:te_pa_g_type ?= 139 var:te_pa_g_type ?= 152 var:te_pa_g_type ?= 164 var:te_pa_g_type ?= 179 var:te_pa_g_type ?= 191 var:te_pa_g_type ?= 206 var:te_pa_g_type ?= 223 var:te_pa_g_type ?= 227 var:te_pa_g_type ?= 231 var:te_pa_g_type ?= 233 var:te_pa_g_type ?= 247 var:te_pa_g_type ?= 253 var:te_pa_g_type ?= 262 var:te_pa_g_type ?= 266 var:te_pa_g_type ?= 291 var:te_pa_g_type ?= 292 var:te_pa_g_type ?= 309 var:te_pa_g_type ?= 315 var:te_pa_g_type ?= 324 }
+}
+
+te_pa_gen_rv_works_tourism_industry = {
+	OR = { var:te_pa_g_type ?= 18 var:te_pa_g_type ?= 34 var:te_pa_g_type ?= 92 var:te_pa_g_type ?= 152 }
+}
+
+te_pa_gen_rv_near_trade_center = {
+	OR = { var:te_pa_g_type ?= 159 var:te_pa_g_type ?= 231 var:te_pa_g_type ?= 292 }
+}
+
+te_pa_gen_rv_near_vineyard = {
+	OR = { var:te_pa_g_type ?= 14 var:te_pa_g_type ?= 20 var:te_pa_g_type ?= 56 var:te_pa_g_type ?= 80 var:te_pa_g_type ?= 95 var:te_pa_g_type ?= 215 var:te_pa_g_type ?= 233 var:te_pa_g_type ?= 253 var:te_pa_g_type ?= 315 }
+}
+
+te_pa_gen_rv_works_vineyard = {
+	OR = { var:te_pa_g_type ?= 14 var:te_pa_g_type ?= 56 var:te_pa_g_type ?= 80 var:te_pa_g_type ?= 95 var:te_pa_g_type ?= 233 var:te_pa_g_type ?= 315 }
+}
+
+te_pa_gen_rv_near_whaling_station = {
+	OR = { var:te_pa_g_type ?= 36 var:te_pa_g_type ?= 246 var:te_pa_g_type ?= 262 }
+}
+
+te_pa_gen_rv_works_whaling_station = {
+	OR = { var:te_pa_g_type ?= 36 var:te_pa_g_type ?= 262 }
+}
+
+te_pa_gen_rv_near_wheat_farm = {
+	OR = { var:te_pa_g_type ?= 6 var:te_pa_g_type ?= 25 var:te_pa_g_type ?= 37 var:te_pa_g_type ?= 73 var:te_pa_g_type ?= 103 var:te_pa_g_type ?= 133 var:te_pa_g_type ?= 170 var:te_pa_g_type ?= 173 var:te_pa_g_type ?= 180 var:te_pa_g_type ?= 193 var:te_pa_g_type ?= 204 var:te_pa_g_type ?= 205 var:te_pa_g_type ?= 229 var:te_pa_g_type ?= 245 var:te_pa_g_type ?= 266 var:te_pa_g_type ?= 306 var:te_pa_g_type ?= 315 }
+}
+
+te_pa_gen_rv_works_wheat_farm = {
+	OR = { var:te_pa_g_type ?= 6 var:te_pa_g_type ?= 25 var:te_pa_g_type ?= 73 var:te_pa_g_type ?= 103 var:te_pa_g_type ?= 170 var:te_pa_g_type ?= 180 var:te_pa_g_type ?= 229 var:te_pa_g_type ?= 245 var:te_pa_g_type ?= 306 }
+}
+
+te_pa_gen_rv_shares = {
+	OR = {
+		AND = { var:te_pa_g_type ?= 1 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_rice_farm = yes te_pa_gen_rv_near_port = yes te_pa_gen_rv_works_tooling_workshop = yes te_pa_gen_rv_works_logging_camp = yes } } }  # company_a_markwald_and_company
+		AND = { var:te_pa_g_type ?= 2 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_aerospace_industry = yes te_pa_gen_rv_near_motor_industry = yes te_pa_gen_rv_works_software_industry = yes te_pa_gen_rv_works_space_elevator = yes te_pa_gen_rv_works_space_mine = yes } } }  # company_airbus
+		AND = { var:te_pa_g_type ?= 3 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_food_industry = yes te_pa_gen_rv_near_synthetics_plant_sugar = yes te_pa_gen_rv_near_synthetics_plant_drinks = yes te_pa_gen_rv_near_electronic_components_and_semiconductor_industry = yes te_pa_gen_rv_works_synthetics_plant_meat = yes te_pa_gen_rv_works_synthetics_plant_opium = yes } } }  # company_ajinomoto
+		AND = { var:te_pa_g_type ?= 4 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_shipyard = yes te_pa_gen_rv_near_motor_industry = yes te_pa_gen_rv_works_tooling_workshop = yes te_pa_gen_rv_works_aerospace_industry = yes te_pa_gen_rv_works_highway = yes } } }  # company_aker_mek
+		AND = { var:te_pa_g_type ?= 5 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_network_infrastructure = yes te_pa_gen_rv_near_software_industry = yes te_pa_gen_rv_works_port = yes } } }  # company_alibaba
+		AND = { var:te_pa_g_type ?= 6 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_wheat_farm = yes te_pa_gen_rv_near_rye_farm = yes te_pa_gen_rv_works_food_industry = yes te_pa_gen_rv_works_synthetics_plant_biomass = yes } } }  # company_allatini_mills
+		AND = { var:te_pa_g_type ?= 7 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_steel_mill = yes te_pa_gen_rv_near_iron_mine = yes te_pa_gen_rv_works_coal_mine = yes te_pa_gen_rv_works_advanced_material_fabricator = yes } } }  # company_altos_hornos_de_vizcaya
+		AND = { var:te_pa_g_type ?= 8 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_network_infrastructure = yes te_pa_gen_rv_near_port = yes te_pa_gen_rv_works_software_industry = yes te_pa_gen_rv_works_robotics_industry = yes } } }  # company_amazon
+		AND = { var:te_pa_g_type ?= 9 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_oil_rig = yes te_pa_gen_rv_works_power_plant = yes te_pa_gen_rv_works_synthetics_plant_oil = yes } } }  # company_anglo_persian_oil
+		AND = { var:te_pa_g_type ?= 10 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_sulfur_mine = yes te_pa_gen_rv_works_port = yes } } }  # company_anglo_sicilian_sulphur_company
+		AND = { var:te_pa_g_type ?= 11 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_artillery_foundry = yes te_pa_gen_rv_near_steel_mill = yes te_pa_gen_rv_near_tooling_workshop = yes te_pa_gen_rv_works_power_plant = yes te_pa_gen_rv_works_aerospace_industry = yes } } }  # company_ansaldo
+		AND = { var:te_pa_g_type ?= 12 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_shipyard = yes te_pa_gen_rv_works_port = yes te_pa_gen_rv_works_logging_camp = yes te_pa_gen_rv_works_tourism_industry = yes te_pa_gen_rv_works_highway = yes } } }  # company_ap_moller
+		AND = { var:te_pa_g_type ?= 13 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_electrics_industry_appliances = yes te_pa_gen_rv_near_software_industry = yes te_pa_gen_rv_near_electrics_industry_radio = yes te_pa_gen_rv_works_network_infrastructure = yes te_pa_gen_rv_works_electronic_components_and_semiconductor_industry = yes te_pa_gen_rv_works_electrics_industry = yes te_pa_gen_rv_works_glassworks = yes } } }  # company_apple
+		AND = { var:te_pa_g_type ?= 14 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_vineyard = yes te_pa_gen_rv_works_livestock_ranch = yes te_pa_gen_rv_works_tourism_industry = yes } } }  # company_argentinian_wine
+		AND = { var:te_pa_g_type ?= 15 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_shipyard = yes te_pa_gen_rv_near_motor_industry = yes te_pa_gen_rv_near_munition_plant = yes te_pa_gen_rv_works_automotive_industry = yes te_pa_gen_rv_works_aerospace_industry = yes } } }  # company_armstrong_whitworth
+		AND = { var:te_pa_g_type ?= 16 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_tooling_workshop = yes te_pa_gen_rv_near_electronic_components_and_semiconductor_industry = yes te_pa_gen_rv_works_advanced_material_fabricator = yes te_pa_gen_rv_works_nanofabrication_center = yes te_pa_gen_rv_works_glassworks = yes } } }  # company_asml
+		AND = { var:te_pa_g_type ?= 17 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_tea_plantation = yes te_pa_gen_rv_works_logging_camp = yes te_pa_gen_rv_works_tourism_industry = yes } } }  # company_assam_company
+		AND = { var:te_pa_g_type ?= 18 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_aerospace_industry = yes te_pa_gen_rv_near_tourism_industry = yes te_pa_gen_rv_near_space_mine = yes te_pa_gen_rv_works_space_elevator = yes te_pa_gen_rv_works_network_infrastructure = yes } } }  # company_axiom_space
+		AND = { var:te_pa_g_type ?= 19 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_rice_farm = yes te_pa_gen_rv_works_chemical_plant = yes te_pa_gen_rv_works_synthetics_plant_biomass = yes } } }  # company_b_grimm
+		AND = { var:te_pa_g_type ?= 20 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_food_industry = yes te_pa_gen_rv_near_glassworks = yes te_pa_gen_rv_works_vineyard = yes te_pa_gen_rv_works_tourism_industry = yes } } }  # company_bacardi
+		AND = { var:te_pa_g_type ?= 21 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_aerospace_industry = yes te_pa_gen_rv_near_arms_industry = yes te_pa_gen_rv_near_artillery_foundry = yes te_pa_gen_rv_near_shipyard = yes te_pa_gen_rv_works_electronic_components_and_semiconductor_industry = yes te_pa_gen_rv_works_space_elevator = yes te_pa_gen_rv_works_space_mine = yes } } }  # company_bae_systems
+		AND = { var:te_pa_g_type ?= 22 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_synthetics_plant = yes te_pa_gen_rv_near_chemical_plant = yes te_pa_gen_rv_works_dye_plantation = yes te_pa_gen_rv_works_sulfur_mine = yes te_pa_gen_rv_works_synthetics_plant_biomass = yes te_pa_gen_rv_works_advanced_material_fabricator = yes } } }  # company_basf
+		AND = { var:te_pa_g_type ?= 23 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_advanced_material_fabricator = yes te_pa_gen_rv_works_software_industry = yes te_pa_gen_rv_works_ocean_mine = yes } } }  # company_basic_advanced_materials
+		AND = { var:te_pa_g_type ?= 24 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_aerospace_industry = yes te_pa_gen_rv_works_space_elevator = yes te_pa_gen_rv_works_space_mine = yes te_pa_gen_rv_works_electrics_industry_radio = yes te_pa_gen_rv_works_airport = yes } } }  # company_basic_aerospace
+		AND = { var:te_pa_g_type ?= 25 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_wheat_farm = yes te_pa_gen_rv_near_rye_farm = yes te_pa_gen_rv_works_maize_farm = yes } } }  # company_basic_agriculture_1
+		AND = { var:te_pa_g_type ?= 26 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_rice_farm = yes te_pa_gen_rv_near_millet_farm = yes te_pa_gen_rv_near_maize_farm = yes te_pa_gen_rv_works_rye_farm = yes } } }  # company_basic_agriculture_2
+		AND = { var:te_pa_g_type ?= 27 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_synthetics_plant_oil = yes te_pa_gen_rv_near_synthetics_plant_rubber = yes te_pa_gen_rv_works_chemical_plant = yes te_pa_gen_rv_works_synthetics_plant_biomass = yes te_pa_gen_rv_works_renewable_energy_plant = yes } } }  # company_basic_autarky
+		AND = { var:te_pa_g_type ?= 28 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_synthetics_plant_sugar = yes te_pa_gen_rv_near_synthetics_plant_meat = yes te_pa_gen_rv_near_synthetics_plant_fruit = yes te_pa_gen_rv_near_synthetics_plant_drinks = yes te_pa_gen_rv_near_synthetics_plant_biomass = yes te_pa_gen_rv_works_synthetics_plant_rubber = yes te_pa_gen_rv_works_synthetics_plant_oil = yes te_pa_gen_rv_works_chemical_plant = yes te_pa_gen_rv_works_food_industry = yes } } }  # company_basic_biotechnology
+		AND = { var:te_pa_g_type ?= 29 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_chemical_plant = yes te_pa_gen_rv_near_synthetics_plant = yes te_pa_gen_rv_near_synthetics_plant_biomass = yes te_pa_gen_rv_works_sulfur_mine = yes te_pa_gen_rv_works_synthetics_plant_rubber = yes } } }  # company_basic_chemicals
+		AND = { var:te_pa_g_type ?= 30 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_opium_plantation = yes te_pa_gen_rv_near_tea_plantation = yes te_pa_gen_rv_works_tobacco_plantation = yes te_pa_gen_rv_works_synthetics_plant_biomass = yes te_pa_gen_rv_works_tourism_industry = yes } } }  # company_basic_colonial_plantations_1
+		AND = { var:te_pa_g_type ?= 31 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_coffee_plantation = yes te_pa_gen_rv_near_sugar_plantation = yes te_pa_gen_rv_near_tobacco_plantation = yes te_pa_gen_rv_works_tea_plantation = yes te_pa_gen_rv_works_synthetics_plant_sugar = yes te_pa_gen_rv_works_synthetics_plant_biomass = yes te_pa_gen_rv_works_tourism_industry = yes } } }  # company_basic_colonial_plantations_2
+		AND = { var:te_pa_g_type ?= 32 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_electrics_industry = yes te_pa_gen_rv_near_electrics_industry_radio = yes te_pa_gen_rv_near_electrics_industry_appliances = yes te_pa_gen_rv_works_copper_mine = yes te_pa_gen_rv_works_network_infrastructure = yes te_pa_gen_rv_works_electronic_components_and_semiconductor_industry = yes te_pa_gen_rv_works_software_industry = yes te_pa_gen_rv_works_renewable_energy_plant = yes } } }  # company_basic_electrics
+		AND = { var:te_pa_g_type ?= 33 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_electronic_components_and_semiconductor_industry = yes te_pa_gen_rv_works_tooling_workshop = yes te_pa_gen_rv_works_software_industry = yes te_pa_gen_rv_works_robotics_industry = yes } } }  # company_basic_electronics
+		AND = { var:te_pa_g_type ?= 34 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_art_academy = yes te_pa_gen_rv_near_tourism_industry = yes te_pa_gen_rv_works_software_industry = yes te_pa_gen_rv_works_electrics_industry_radio = yes te_pa_gen_rv_works_electrics_industry = yes } } }  # company_basic_entertainment
+		AND = { var:te_pa_g_type ?= 35 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_cotton_plantation = yes te_pa_gen_rv_near_livestock_ranch = yes te_pa_gen_rv_works_textile_mill = yes te_pa_gen_rv_works_synthetics_plant_silk = yes } } }  # company_basic_fabrics
+		AND = { var:te_pa_g_type ?= 36 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_fishing_wharf = yes te_pa_gen_rv_near_whaling_station = yes te_pa_gen_rv_works_shipyard = yes te_pa_gen_rv_works_tourism_industry = yes } } }  # company_basic_fishing
+		AND = { var:te_pa_g_type ?= 37 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_food_industry = yes te_pa_gen_rv_works_livestock_ranch = yes te_pa_gen_rv_works_wheat_farm = yes te_pa_gen_rv_works_synthetics_plant_meat = yes te_pa_gen_rv_works_synthetics_plant_sugar = yes } } }  # company_basic_food
+		AND = { var:te_pa_g_type ?= 38 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_logging_camp = yes te_pa_gen_rv_near_rubber_plantation = yes te_pa_gen_rv_works_tooling_workshop = yes } } }  # company_basic_forestry
+		AND = { var:te_pa_g_type ?= 39 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_gold_mine = yes te_pa_gen_rv_works_lead_mine = yes te_pa_gen_rv_works_advanced_material_fabricator = yes } } }  # company_basic_gold_mining
+		AND = { var:te_pa_g_type ?= 40 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_glassworks = yes te_pa_gen_rv_near_furniture_manufactory = yes te_pa_gen_rv_works_logging_camp = yes te_pa_gen_rv_works_lead_mine = yes te_pa_gen_rv_works_electrics_industry_appliances = yes } } }  # company_basic_home_goods
+		AND = { var:te_pa_g_type ?= 41 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_iron_mine = yes te_pa_gen_rv_near_lead_mine = yes te_pa_gen_rv_near_copper_mine = yes te_pa_gen_rv_near_bauxite_mine = yes te_pa_gen_rv_near_chromium_mine = yes te_pa_gen_rv_near_manganese_mine = yes te_pa_gen_rv_near_nickel_cobalt_mine = yes te_pa_gen_rv_works_coal_mine = yes te_pa_gen_rv_works_advanced_material_fabricator = yes } } }  # company_basic_metal_mining
+		AND = { var:te_pa_g_type ?= 42 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_tooling_workshop = yes te_pa_gen_rv_works_steel_mill = yes } } }  # company_basic_metalworks
+		AND = { var:te_pa_g_type ?= 43 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_sulfur_mine = yes te_pa_gen_rv_near_coal_mine = yes te_pa_gen_rv_near_rare_earth_metals_mine = yes te_pa_gen_rv_near_platinum_group_metals_mine = yes te_pa_gen_rv_near_potash_mine = yes te_pa_gen_rv_works_iron_mine = yes te_pa_gen_rv_works_synthetics_plant_biomass = yes te_pa_gen_rv_works_renewable_energy_plant = yes } } }  # company_basic_mineral_mining
+		AND = { var:te_pa_g_type ?= 44 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_motor_industry = yes te_pa_gen_rv_near_automotive_industry = yes te_pa_gen_rv_works_steel_mill = yes te_pa_gen_rv_works_highway = yes } } }  # company_basic_motors
+		AND = { var:te_pa_g_type ?= 45 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_munition_plant = yes te_pa_gen_rv_near_explosives_factory = yes te_pa_gen_rv_works_sulfur_mine = yes te_pa_gen_rv_works_steel_mill = yes te_pa_gen_rv_works_aerospace_industry = yes } } }  # company_basic_munitions
+		AND = { var:te_pa_g_type ?= 46 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_oil_rig = yes te_pa_gen_rv_near_synthetics_plant_oil = yes te_pa_gen_rv_works_coal_mine = yes te_pa_gen_rv_works_highway = yes } } }  # company_basic_oil
+		AND = { var:te_pa_g_type ?= 47 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_paper_mill = yes te_pa_gen_rv_works_logging_camp = yes te_pa_gen_rv_works_software_industry = yes } } }  # company_basic_paper
+		AND = { var:te_pa_g_type ?= 48 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_power_plant = yes te_pa_gen_rv_near_renewable_energy_plant = yes te_pa_gen_rv_works_nuclear_plant = yes } } }  # company_basic_power
+		AND = { var:te_pa_g_type ?= 49 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_shipyard = yes te_pa_gen_rv_works_logging_camp = yes te_pa_gen_rv_works_aerospace_industry = yes } } }  # company_basic_shipyards
+		AND = { var:te_pa_g_type ?= 50 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_silk_plantation = yes te_pa_gen_rv_near_dye_plantation = yes te_pa_gen_rv_works_textile_mill = yes te_pa_gen_rv_works_synthetics_plant_silk = yes } } }  # company_basic_silk_and_dye
+		AND = { var:te_pa_g_type ?= 51 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_software_industry = yes te_pa_gen_rv_works_network_infrastructure = yes } } }  # company_basic_software
+		AND = { var:te_pa_g_type ?= 52 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_steel_mill = yes te_pa_gen_rv_works_iron_mine = yes te_pa_gen_rv_works_coal_mine = yes te_pa_gen_rv_works_advanced_material_fabricator = yes } } }  # company_basic_steel
+		AND = { var:te_pa_g_type ?= 53 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_synthetics_plant = yes te_pa_gen_rv_near_synthetics_plant_silk = yes te_pa_gen_rv_works_textile_mill = yes te_pa_gen_rv_works_synthetics_plant_oil = yes te_pa_gen_rv_works_synthetics_plant_rubber = yes } } }  # company_basic_synthetics
+		AND = { var:te_pa_g_type ?= 54 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_textile_mill = yes te_pa_gen_rv_works_cotton_plantation = yes te_pa_gen_rv_works_silk_plantation = yes te_pa_gen_rv_works_synthetics_plant_silk = yes } } }  # company_basic_textiles
+		AND = { var:te_pa_g_type ?= 55 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_arms_industry = yes te_pa_gen_rv_near_artillery_foundry = yes te_pa_gen_rv_works_automotive_industry = yes te_pa_gen_rv_works_steel_mill = yes te_pa_gen_rv_works_aerospace_industry = yes } } }  # company_basic_weapons
+		AND = { var:te_pa_g_type ?= 56 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_vineyard = yes te_pa_gen_rv_near_banana_plantation = yes te_pa_gen_rv_works_sugar_plantation = yes te_pa_gen_rv_works_tourism_industry = yes te_pa_gen_rv_works_synthetics_plant_sugar = yes } } }  # company_basic_wine_and_fruit
+		AND = { var:te_pa_g_type ?= 57 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_motor_industry = yes te_pa_gen_rv_near_shipyard = yes te_pa_gen_rv_works_tooling_workshop = yes te_pa_gen_rv_works_aerospace_industry = yes te_pa_gen_rv_works_highway = yes } } }  # company_basileiades
+		AND = { var:te_pa_g_type ?= 58 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_chemical_plant = yes te_pa_gen_rv_near_synthetics_plant = yes te_pa_gen_rv_near_synthetics_plant_silk = yes te_pa_gen_rv_near_synthetics_plant_biomass = yes te_pa_gen_rv_works_explosives_factory = yes } } }  # company_bayer
+		AND = { var:te_pa_g_type ?= 59 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_coal_mine = yes te_pa_gen_rv_works_iron_mine = yes te_pa_gen_rv_works_renewable_energy_plant = yes } } }  # company_bengal_coal_company
+		AND = { var:te_pa_g_type ?= 60 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_synthetics_plant_opium = yes te_pa_gen_rv_near_synthetics_plant_fruit = yes te_pa_gen_rv_near_software_industry = yes te_pa_gen_rv_works_electronic_components_and_semiconductor_industry = yes } } }  # company_bgi
+		AND = { var:te_pa_g_type ?= 61 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_iron_mine = yes te_pa_gen_rv_near_coal_mine = yes te_pa_gen_rv_near_copper_mine = yes te_pa_gen_rv_near_potash_mine = yes te_pa_gen_rv_near_nickel_cobalt_mine = yes te_pa_gen_rv_near_ocean_mine = yes te_pa_gen_rv_works_manganese_mine = yes te_pa_gen_rv_works_bauxite_mine = yes te_pa_gen_rv_works_rare_earth_metals_mine = yes te_pa_gen_rv_works_platinum_group_metals_mine = yes te_pa_gen_rv_works_chromium_mine = yes te_pa_gen_rv_works_railway = yes te_pa_gen_rv_works_port = yes te_pa_gen_rv_works_oil_rig = yes } } }  # company_bhp_group
+		AND = { var:te_pa_g_type ?= 62 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_synthetics_plant_opium = yes te_pa_gen_rv_near_synthetics_plant_biomass = yes te_pa_gen_rv_near_chemical_plant = yes te_pa_gen_rv_works_synthetics_plant_drinks = yes } } }  # company_biocon
+		AND = { var:te_pa_g_type ?= 63 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_synthetics_plant_opium = yes te_pa_gen_rv_near_chemical_plant = yes te_pa_gen_rv_works_synthetics_plant_biomass = yes te_pa_gen_rv_works_software_industry = yes } } }  # company_biontech
+		AND = { var:te_pa_g_type ?= 64 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_network_infrastructure = yes te_pa_gen_rv_near_electrics_industry = yes te_pa_gen_rv_near_software_industry = yes te_pa_gen_rv_near_electrics_industry_appliances = yes te_pa_gen_rv_works_electronic_components_and_semiconductor_industry = yes te_pa_gen_rv_works_glassworks = yes } } }  # company_blackberry
+		AND = { var:te_pa_g_type ?= 65 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_aerospace_industry = yes te_pa_gen_rv_near_motor_industry = yes te_pa_gen_rv_works_steel_mill = yes } } }  # company_boeing
+		AND = { var:te_pa_g_type ?= 66 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_coal_mine = yes te_pa_gen_rv_near_iron_mine = yes te_pa_gen_rv_near_steel_mill = yes te_pa_gen_rv_works_lead_mine = yes te_pa_gen_rv_works_advanced_material_fabricator = yes } } }  # company_bolckow_vaughan
+		AND = { var:te_pa_g_type ?= 67 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_logging_camp = yes te_pa_gen_rv_near_rubber_plantation = yes te_pa_gen_rv_works_tea_plantation = yes te_pa_gen_rv_works_cotton_plantation = yes te_pa_gen_rv_works_oil_rig = yes te_pa_gen_rv_works_synthetics_plant_rubber = yes } } }  # company_bombay_burmah_trading_corporation
+		AND = { var:te_pa_g_type ?= 68 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_textile_mill = yes te_pa_gen_rv_works_cotton_plantation = yes te_pa_gen_rv_works_synthetics_plant_silk = yes } } }  # company_bombay_dyeing_company
+		AND = { var:te_pa_g_type ?= 69 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_robotics_industry = yes te_pa_gen_rv_works_software_industry = yes te_pa_gen_rv_works_arms_industry = yes te_pa_gen_rv_works_glassworks = yes } } }  # company_boston_dynamics
+		AND = { var:te_pa_g_type ?= 70 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_oil_rig = yes te_pa_gen_rv_near_synthetics_plant_oil = yes te_pa_gen_rv_works_chemical_plant = yes } } }  # company_bp
+		AND = { var:te_pa_g_type ?= 71 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_oil_rig = yes te_pa_gen_rv_works_power_plant = yes te_pa_gen_rv_works_synthetics_plant_oil = yes } } }  # company_branobel
+		AND = { var:te_pa_g_type ?= 72 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_gold_mine = yes te_pa_gen_rv_near_copper_mine = yes te_pa_gen_rv_works_steel_mill = yes te_pa_gen_rv_works_automotive_industry = yes te_pa_gen_rv_works_iron_mine = yes } } }  # company_broken_hill_proprietary_company
+		AND = { var:te_pa_g_type ?= 73 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_wheat_farm = yes te_pa_gen_rv_near_maize_farm = yes te_pa_gen_rv_near_food_industry = yes te_pa_gen_rv_works_chemical_plant = yes te_pa_gen_rv_works_synthetics_plant_meat = yes } } }  # company_bunge_born
+		AND = { var:te_pa_g_type ?= 74 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_art_academy = yes te_pa_gen_rv_near_software_industry = yes te_pa_gen_rv_works_network_infrastructure = yes } } }  # company_bytedance
+		AND = { var:te_pa_g_type ?= 75 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_power_plant = yes te_pa_gen_rv_works_coal_mine = yes te_pa_gen_rv_works_renewable_energy_plant = yes } } }  # company_calcutta_electric
+		AND = { var:te_pa_g_type ?= 76 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_oil_rig = yes te_pa_gen_rv_works_power_plant = yes te_pa_gen_rv_works_synthetics_plant_oil = yes } } }  # company_caribbean_petroleum
+		AND = { var:te_pa_g_type ?= 77 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_advanced_material_fabricator = yes te_pa_gen_rv_near_chemical_plant = yes te_pa_gen_rv_works_electrics_industry = yes te_pa_gen_rv_works_motor_industry = yes te_pa_gen_rv_works_automotive_industry = yes te_pa_gen_rv_works_renewable_energy_plant = yes } } }  # company_catl
+		AND = { var:te_pa_g_type ?= 78 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_rubber_plantation = yes te_pa_gen_rv_near_logging_camp = yes te_pa_gen_rv_near_iron_mine = yes te_pa_gen_rv_works_railway = yes te_pa_gen_rv_works_livestock_ranch = yes te_pa_gen_rv_works_synthetics_plant_rubber = yes } } }  # company_ccci
+		AND = { var:te_pa_g_type ?= 79 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_railway = yes te_pa_gen_rv_works_motor_industry = yes te_pa_gen_rv_works_highway = yes } } }  # company_cfr
+		AND = { var:te_pa_g_type ?= 80 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_vineyard = yes te_pa_gen_rv_works_food_industry = yes te_pa_gen_rv_works_tourism_industry = yes } } }  # company_cgv
+		AND = { var:te_pa_g_type ?= 81 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_food_industry = yes te_pa_gen_rv_near_chemical_plant = yes te_pa_gen_rv_works_synthetics_plant = yes te_pa_gen_rv_works_synthetics_plant_biomass = yes } } }  # company_chr_hansens
+		AND = { var:te_pa_g_type ?= 82 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_chemical_plant = yes te_pa_gen_rv_near_electrics_industry_appliances = yes te_pa_gen_rv_works_electronic_components_and_semiconductor_industry = yes te_pa_gen_rv_works_glassworks = yes } } }  # company_cochlear
+		AND = { var:te_pa_g_type ?= 83 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_arms_industry = yes te_pa_gen_rv_works_munition_plant = yes te_pa_gen_rv_works_aerospace_industry = yes } } }  # company_colt_firearms
+		AND = { var:te_pa_g_type ?= 84 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_livestock_ranch = yes te_pa_gen_rv_near_food_industry = yes te_pa_gen_rv_works_port = yes te_pa_gen_rv_works_synthetics_plant_meat = yes } } }  # company_compania_sansinena_de_carnes_congeladas
+		AND = { var:te_pa_g_type ?= 85 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_construction_sector = yes te_pa_gen_rv_works_steel_mill = yes te_pa_gen_rv_works_tooling_workshop = yes te_pa_gen_rv_works_highway = yes te_pa_gen_rv_works_advanced_material_fabricator = yes } } }  # company_construction_power_bloc
+		AND = { var:te_pa_g_type ?= 86 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_railway = yes te_pa_gen_rv_works_coal_mine = yes te_pa_gen_rv_works_motor_industry = yes te_pa_gen_rv_works_highway = yes } } }  # company_cordoba_railway
+		AND = { var:te_pa_g_type ?= 87 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_sulfur_mine = yes te_pa_gen_rv_near_railway = yes te_pa_gen_rv_works_iron_mine = yes te_pa_gen_rv_works_synthetics_plant_biomass = yes te_pa_gen_rv_works_highway = yes } } }  # company_csfa
+		AND = { var:te_pa_g_type ?= 88 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_textile_mill = yes te_pa_gen_rv_works_cotton_plantation = yes te_pa_gen_rv_works_synthetics_plant_silk = yes } } }  # company_da_afghan_nassaji_sherkat
+		AND = { var:te_pa_g_type ?= 89 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_aerospace_industry = yes te_pa_gen_rv_near_arms_industry = yes te_pa_gen_rv_near_artillery_foundry = yes te_pa_gen_rv_works_software_industry = yes te_pa_gen_rv_works_space_elevator = yes te_pa_gen_rv_works_space_mine = yes } } }  # company_dassault_aviation
+		AND = { var:te_pa_g_type ?= 90 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_opium_plantation = yes te_pa_gen_rv_near_cotton_plantation = yes te_pa_gen_rv_works_port = yes te_pa_gen_rv_works_synthetics_plant_silk = yes te_pa_gen_rv_works_synthetics_plant_biomass = yes } } }  # company_david_sassoon
+		AND = { var:te_pa_g_type ?= 91 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_gold_mine = yes te_pa_gen_rv_works_iron_mine = yes } } }  # company_de_beers
+		AND = { var:te_pa_g_type ?= 92 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_art_academy = yes te_pa_gen_rv_near_tourism_industry = yes te_pa_gen_rv_works_software_industry = yes te_pa_gen_rv_works_network_infrastructure = yes } } }  # company_disney
+		AND = { var:te_pa_g_type ?= 93 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_textile_mill = yes te_pa_gen_rv_near_coal_mine = yes te_pa_gen_rv_works_dye_plantation = yes te_pa_gen_rv_works_cotton_plantation = yes te_pa_gen_rv_works_synthetics_plant_silk = yes } } }  # company_dmc
+		AND = { var:te_pa_g_type ?= 94 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_paper_mill = yes te_pa_gen_rv_works_logging_camp = yes } } }  # company_dobrush_paper
+		AND = { var:te_pa_g_type ?= 95 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_vineyard = yes te_pa_gen_rv_near_food_industry = yes te_pa_gen_rv_works_glassworks = yes te_pa_gen_rv_works_tourism_industry = yes } } }  # company_douro_wine_company
+		AND = { var:te_pa_g_type ?= 96 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_chemical_plant = yes te_pa_gen_rv_near_synthetics_plant_rubber = yes te_pa_gen_rv_near_explosives_factory = yes } } }  # company_dupont
+		AND = { var:te_pa_g_type ?= 97 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_coal_mine = yes te_pa_gen_rv_near_steel_mill = yes te_pa_gen_rv_near_iron_mine = yes te_pa_gen_rv_works_logging_camp = yes te_pa_gen_rv_works_advanced_material_fabricator = yes } } }  # company_duro_y_compania
+		AND = { var:te_pa_g_type ?= 98 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_tea_plantation = yes te_pa_gen_rv_near_tobacco_plantation = yes te_pa_gen_rv_near_opium_plantation = yes te_pa_gen_rv_works_silk_plantation = yes te_pa_gen_rv_works_sugar_plantation = yes } } }  # company_east_india_company
+		AND = { var:te_pa_g_type ?= 99 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_power_plant = yes te_pa_gen_rv_works_coal_mine = yes te_pa_gen_rv_works_copper_mine = yes te_pa_gen_rv_works_renewable_energy_plant = yes } } }  # company_eea
+		AND = { var:te_pa_g_type ?= 100 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_railway = yes te_pa_gen_rv_works_motor_industry = yes te_pa_gen_rv_works_highway = yes } } }  # company_egyptian_rail
+		AND = { var:te_pa_g_type ?= 101 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_oil_rig = yes te_pa_gen_rv_works_power_plant = yes te_pa_gen_rv_works_synthetics_plant_oil = yes te_pa_gen_rv_works_highway = yes } } }  # company_el_aguila
+		AND = { var:te_pa_g_type ?= 102 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_power_plant = yes te_pa_gen_rv_works_motor_industry = yes te_pa_gen_rv_works_coal_mine = yes te_pa_gen_rv_works_renewable_energy_plant = yes } } }  # company_electricidad_de_caracas
+		AND = { var:te_pa_g_type ?= 103 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_wheat_farm = yes te_pa_gen_rv_near_food_industry = yes te_pa_gen_rv_works_logging_camp = yes te_pa_gen_rv_works_synthetics_plant_meat = yes } } }  # company_elso_budapesti_gozmalom
+		AND = { var:te_pa_g_type ?= 104 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_oil_rig = yes te_pa_gen_rv_near_chemical_plant = yes te_pa_gen_rv_near_power_plant = yes te_pa_gen_rv_works_port = yes te_pa_gen_rv_works_railway = yes } } }  # company_eni
+		AND = { var:te_pa_g_type ?= 105 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_electrics_industry = yes te_pa_gen_rv_works_iron_mine = yes te_pa_gen_rv_works_copper_mine = yes te_pa_gen_rv_works_electronic_components_and_semiconductor_industry = yes te_pa_gen_rv_works_software_industry = yes te_pa_gen_rv_works_network_infrastructure = yes } } }  # company_ericsson
+		AND = { var:te_pa_g_type ?= 106 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_motor_industry = yes te_pa_gen_rv_near_tooling_workshop = yes te_pa_gen_rv_works_power_plant = yes te_pa_gen_rv_works_highway = yes te_pa_gen_rv_works_aerospace_industry = yes te_pa_gen_rv_works_advanced_material_fabricator = yes } } }  # company_erste_brunner
+		AND = { var:te_pa_g_type ?= 107 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_textile_mill = yes te_pa_gen_rv_near_cotton_plantation = yes te_pa_gen_rv_works_silk_plantation = yes te_pa_gen_rv_works_synthetics_plant_silk = yes } } }  # company_espana_industrial
+		AND = { var:te_pa_g_type ?= 108 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_shipyard = yes te_pa_gen_rv_near_artillery_foundry = yes te_pa_gen_rv_works_logging_camp = yes te_pa_gen_rv_works_aerospace_industry = yes } } }  # company_estaleiro_maua
+		AND = { var:te_pa_g_type ?= 109 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_lead_mine = yes te_pa_gen_rv_near_copper_mine = yes te_pa_gen_rv_works_iron_mine = yes te_pa_gen_rv_works_sulfur_mine = yes te_pa_gen_rv_works_advanced_material_fabricator = yes } } }  # company_estanifera_llallagua
+		AND = { var:te_pa_g_type ?= 110 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_arms_industry = yes te_pa_gen_rv_near_artillery_foundry = yes te_pa_gen_rv_near_munition_plant = yes te_pa_gen_rv_works_explosives_factory = yes te_pa_gen_rv_works_aerospace_industry = yes } } }  # company_famae
+		AND = { var:te_pa_g_type ?= 111 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_robotics_industry = yes te_pa_gen_rv_near_tooling_workshop = yes te_pa_gen_rv_works_software_industry = yes te_pa_gen_rv_works_construction_sector = yes te_pa_gen_rv_works_glassworks = yes } } }  # company_fanuc
+		AND = { var:te_pa_g_type ?= 112 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_shipyard = yes te_pa_gen_rv_near_automotive_industry = yes te_pa_gen_rv_works_steel_mill = yes te_pa_gen_rv_works_aerospace_industry = yes } } }  # company_fcm
+		AND = { var:te_pa_g_type ?= 113 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_power_plant = yes te_pa_gen_rv_near_electrics_industry = yes te_pa_gen_rv_near_electrics_industry_radio = yes te_pa_gen_rv_works_tooling_workshop = yes te_pa_gen_rv_works_motor_industry = yes } } }  # company_ferranti_ltd
+		AND = { var:te_pa_g_type ?= 114 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_automotive_industry = yes te_pa_gen_rv_near_motor_industry = yes te_pa_gen_rv_works_art_academy = yes } } }  # company_ferrari
+		AND = { var:te_pa_g_type ?= 115 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_motor_industry = yes te_pa_gen_rv_near_automotive_industry = yes te_pa_gen_rv_works_steel_mill = yes te_pa_gen_rv_works_highway = yes te_pa_gen_rv_works_aerospace_industry = yes } } }  # company_fiat
+		AND = { var:te_pa_g_type ?= 116 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_tooling_workshop = yes te_pa_gen_rv_near_motor_industry = yes te_pa_gen_rv_near_iron_mine = yes te_pa_gen_rv_works_steel_mill = yes te_pa_gen_rv_works_livestock_ranch = yes } } }  # company_fiskars
+		AND = { var:te_pa_g_type ?= 117 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_shipyard = yes te_pa_gen_rv_near_artillery_foundry = yes te_pa_gen_rv_works_steel_mill = yes te_pa_gen_rv_works_tooling_workshop = yes te_pa_gen_rv_works_aerospace_industry = yes } } }  # company_foochow_arsenal
+		AND = { var:te_pa_g_type ?= 118 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_motor_industry = yes te_pa_gen_rv_near_automotive_industry = yes te_pa_gen_rv_works_steel_mill = yes te_pa_gen_rv_works_rubber_plantation = yes te_pa_gen_rv_works_highway = yes } } }  # company_ford_motor
+		AND = { var:te_pa_g_type ?= 119 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_motor_industry = yes te_pa_gen_rv_near_railway = yes te_pa_gen_rv_works_steel_mill = yes te_pa_gen_rv_works_highway = yes te_pa_gen_rv_works_automotive_industry = yes } } }  # company_franco_belge
+		AND = { var:te_pa_g_type ?= 120 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_steel_mill = yes te_pa_gen_rv_near_iron_mine = yes te_pa_gen_rv_works_coal_mine = yes te_pa_gen_rv_works_advanced_material_fabricator = yes } } }  # company_fundicao_ipanema
+		AND = { var:te_pa_g_type ?= 121 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_steel_mill = yes te_pa_gen_rv_near_coal_mine = yes te_pa_gen_rv_works_iron_mine = yes te_pa_gen_rv_works_advanced_material_fabricator = yes } } }  # company_fundidora_monterrey
+		AND = { var:te_pa_g_type ?= 122 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_oil_rig = yes te_pa_gen_rv_works_power_plant = yes te_pa_gen_rv_works_coal_mine = yes te_pa_gen_rv_works_synthetics_plant_oil = yes } } }  # company_galician_carpathian_oil
+		AND = { var:te_pa_g_type ?= 123 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_oil_rig = yes te_pa_gen_rv_near_power_plant = yes te_pa_gen_rv_works_chemical_plant = yes } } }  # company_gazprom
+		AND = { var:te_pa_g_type ?= 124 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_furniture_manufactory = yes te_pa_gen_rv_works_logging_camp = yes te_pa_gen_rv_works_tourism_industry = yes } } }  # company_gebruder_thonet
+		AND = { var:te_pa_g_type ?= 125 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_synthetics_plant_opium = yes te_pa_gen_rv_near_chemical_plant = yes te_pa_gen_rv_near_synthetics_plant_biomass = yes } } }  # company_genentech
+		AND = { var:te_pa_g_type ?= 126 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_electrics_industry = yes te_pa_gen_rv_near_power_plant = yes te_pa_gen_rv_near_electrics_industry_radio = yes te_pa_gen_rv_near_electrics_industry_appliances = yes te_pa_gen_rv_works_motor_industry = yes te_pa_gen_rv_works_copper_mine = yes te_pa_gen_rv_works_electronic_components_and_semiconductor_industry = yes te_pa_gen_rv_works_renewable_energy_plant = yes te_pa_gen_rv_works_software_industry = yes } } }  # company_general_electric
+		AND = { var:te_pa_g_type ?= 127 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_textile_mill = yes te_pa_gen_rv_near_power_plant = yes te_pa_gen_rv_works_synthetics_plant = yes te_pa_gen_rv_works_synthetics_plant_silk = yes } } }  # company_getzner_mutter
+		AND = { var:te_pa_g_type ?= 128 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_network_infrastructure = yes te_pa_gen_rv_near_software_industry = yes te_pa_gen_rv_works_robotics_industry = yes te_pa_gen_rv_works_automotive_industry = yes te_pa_gen_rv_works_mind_upload_nexus = yes } } }  # company_google
+		AND = { var:te_pa_g_type ?= 129 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_shipyard = yes te_pa_gen_rv_near_motor_industry = yes te_pa_gen_rv_near_tooling_workshop = yes te_pa_gen_rv_works_logging_camp = yes te_pa_gen_rv_works_steel_mill = yes te_pa_gen_rv_works_automotive_industry = yes te_pa_gen_rv_works_aerospace_industry = yes } } }  # company_gotaverken
+		AND = { var:te_pa_g_type ?= 130 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_sugar_plantation = yes te_pa_gen_rv_near_logging_camp = yes te_pa_gen_rv_near_livestock_ranch = yes te_pa_gen_rv_works_railway = yes te_pa_gen_rv_works_synthetics_plant_sugar = yes } } }  # company_gran_azucarera
+		AND = { var:te_pa_g_type ?= 131 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_railway = yes te_pa_gen_rv_works_iron_mine = yes te_pa_gen_rv_works_highway = yes } } }  # company_great_indian_railway
+		AND = { var:te_pa_g_type ?= 132 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_tobacco_plantation = yes te_pa_gen_rv_works_railway = yes } } }  # company_grodno_tobacco
+		AND = { var:te_pa_g_type ?= 133 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_food_industry = yes te_pa_gen_rv_works_wheat_farm = yes te_pa_gen_rv_works_rye_farm = yes te_pa_gen_rv_works_tourism_industry = yes te_pa_gen_rv_works_synthetics_plant_meat = yes } } }  # company_guinness
+		AND = { var:te_pa_g_type ?= 134 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_coffee_plantation = yes te_pa_gen_rv_near_tea_plantation = yes te_pa_gen_rv_works_rubber_plantation = yes te_pa_gen_rv_works_logging_camp = yes te_pa_gen_rv_works_tooling_workshop = yes } } }  # company_guthrie
+		AND = { var:te_pa_g_type ?= 135 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_railway = yes te_pa_gen_rv_works_coal_mine = yes te_pa_gen_rv_works_highway = yes } } }  # company_gwr
+		AND = { var:te_pa_g_type ?= 136 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_electronic_components_and_semiconductor_industry = yes te_pa_gen_rv_near_software_industry = yes te_pa_gen_rv_near_nanofabrication_center = yes te_pa_gen_rv_works_mind_upload_nexus = yes te_pa_gen_rv_works_robotics_industry = yes te_pa_gen_rv_works_glassworks = yes } } }  # company_hanka_precision
+		AND = { var:te_pa_g_type ?= 137 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_power_plant = yes te_pa_gen_rv_works_railway = yes te_pa_gen_rv_works_renewable_energy_plant = yes te_pa_gen_rv_works_electronic_components_and_semiconductor_industry = yes } } }  # company_hanseong_jeongi_hoesa
+		AND = { var:te_pa_g_type ?= 138 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_arms_industry = yes te_pa_gen_rv_near_artillery_foundry = yes te_pa_gen_rv_near_munition_plant = yes te_pa_gen_rv_works_explosives_factory = yes te_pa_gen_rv_works_aerospace_industry = yes } } }  # company_hanyang_arsenal
+		AND = { var:te_pa_g_type ?= 139 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_fishing_wharf = yes te_pa_gen_rv_near_logging_camp = yes te_pa_gen_rv_works_port = yes te_pa_gen_rv_works_food_industry = yes te_pa_gen_rv_works_tourism_industry = yes } } }  # company_hbc
+		AND = { var:te_pa_g_type ?= 140 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_automotive_industry = yes te_pa_gen_rv_near_motor_industry = yes te_pa_gen_rv_works_tooling_workshop = yes te_pa_gen_rv_works_highway = yes te_pa_gen_rv_works_aerospace_industry = yes } } }  # company_hispano_suiza
+		AND = { var:te_pa_g_type ?= 141 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_electrics_industry_appliances = yes te_pa_gen_rv_near_electronic_components_and_semiconductor_industry = yes te_pa_gen_rv_works_software_industry = yes te_pa_gen_rv_works_robotics_industry = yes te_pa_gen_rv_works_glassworks = yes } } }  # company_hp
+		AND = { var:te_pa_g_type ?= 142 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_network_infrastructure = yes te_pa_gen_rv_near_electrics_industry_appliances = yes te_pa_gen_rv_near_electrics_industry = yes te_pa_gen_rv_works_electronic_components_and_semiconductor_industry = yes te_pa_gen_rv_works_software_industry = yes te_pa_gen_rv_works_glassworks = yes } } }  # company_huawei
+		AND = { var:te_pa_g_type ?= 143 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_automotive_industry = yes te_pa_gen_rv_near_motor_industry = yes te_pa_gen_rv_near_shipyard = yes te_pa_gen_rv_works_robotics_industry = yes te_pa_gen_rv_works_steel_mill = yes } } }  # company_hyundai
+		AND = { var:te_pa_g_type ?= 144 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_chemical_plant = yes te_pa_gen_rv_near_synthetics_plant = yes te_pa_gen_rv_near_synthetics_plant_rubber = yes te_pa_gen_rv_works_dye_plantation = yes te_pa_gen_rv_works_sulfur_mine = yes } } }  # company_ig_farben
+		AND = { var:te_pa_g_type ?= 145 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_furniture_manufactory = yes te_pa_gen_rv_works_logging_camp = yes te_pa_gen_rv_works_textile_mill = yes } } }  # company_ikea
+		AND = { var:te_pa_g_type ?= 146 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_steel_mill = yes te_pa_gen_rv_near_iron_mine = yes te_pa_gen_rv_works_coal_mine = yes te_pa_gen_rv_works_advanced_material_fabricator = yes } } }  # company_ilva
+		AND = { var:te_pa_g_type ?= 147 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_shipyard = yes te_pa_gen_rv_near_artillery_foundry = yes te_pa_gen_rv_works_steel_mill = yes te_pa_gen_rv_works_explosives_factory = yes te_pa_gen_rv_works_aerospace_industry = yes } } }  # company_imperial_arsenal
+		AND = { var:te_pa_g_type ?= 148 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_railway = yes te_pa_gen_rv_works_motor_industry = yes te_pa_gen_rv_works_highway = yes } } }  # company_imperial_ethiopian_railways
+		AND = { var:te_pa_g_type ?= 149 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_tobacco_plantation = yes te_pa_gen_rv_works_opium_plantation = yes te_pa_gen_rv_works_synthetics_plant_biomass = yes } } }  # company_imperial_tobacco
+		AND = { var:te_pa_g_type ?= 150 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_software_industry = yes te_pa_gen_rv_works_network_infrastructure = yes } } }  # company_infosys
+		AND = { var:te_pa_g_type ?= 151 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_highway = yes te_pa_gen_rv_near_airport = yes te_pa_gen_rv_near_railway = yes te_pa_gen_rv_near_port = yes te_pa_gen_rv_works_construction_sector = yes te_pa_gen_rv_works_network_infrastructure = yes } } }  # company_infrastructure
+		AND = { var:te_pa_g_type ?= 152 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_tourism_industry = yes te_pa_gen_rv_near_livestock_ranch = yes te_pa_gen_rv_works_synthetics_plant_meat = yes te_pa_gen_rv_works_software_industry = yes } } }  # company_ingen
+		AND = { var:te_pa_g_type ?= 153 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_power_plant = yes te_pa_gen_rv_works_textile_mill = yes te_pa_gen_rv_works_livestock_ranch = yes te_pa_gen_rv_works_copper_mine = yes te_pa_gen_rv_works_renewable_energy_plant = yes te_pa_gen_rv_works_electronic_components_and_semiconductor_industry = yes } } }  # company_ingolstadt_electrical_company
+		AND = { var:te_pa_g_type ?= 154 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_electronic_components_and_semiconductor_industry = yes te_pa_gen_rv_works_software_industry = yes te_pa_gen_rv_works_robotics_industry = yes te_pa_gen_rv_works_glassworks = yes } } }  # company_intel
+		AND = { var:te_pa_g_type ?= 155 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_railway = yes te_pa_gen_rv_works_motor_industry = yes te_pa_gen_rv_works_highway = yes } } }  # company_iranian_state_railway
+		AND = { var:te_pa_g_type ?= 156 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_arms_industry = yes te_pa_gen_rv_near_munition_plant = yes te_pa_gen_rv_works_artillery_foundry = yes te_pa_gen_rv_works_steel_mill = yes te_pa_gen_rv_works_aerospace_industry = yes } } }  # company_izhevsk_arms_plant
+		AND = { var:te_pa_g_type ?= 157 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_textile_mill = yes te_pa_gen_rv_works_cotton_plantation = yes te_pa_gen_rv_works_synthetics_plant_silk = yes } } }  # company_j_p_coats
+		AND = { var:te_pa_g_type ?= 158 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_logging_camp = yes te_pa_gen_rv_near_paper_mill = yes te_pa_gen_rv_works_chemical_plant = yes te_pa_gen_rv_works_software_industry = yes } } }  # company_jakub_klein
+		AND = { var:te_pa_g_type ?= 159 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_port = yes te_pa_gen_rv_near_trade_center = yes te_pa_gen_rv_works_tooling_workshop = yes } } }  # company_jardine_matheson
+		AND = { var:te_pa_g_type ?= 160 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_silk_plantation = yes te_pa_gen_rv_near_textile_mill = yes te_pa_gen_rv_works_cotton_plantation = yes te_pa_gen_rv_works_synthetics_plant_silk = yes } } }  # company_jiangnan_weaving_bureaus
+		AND = { var:te_pa_g_type ?= 161 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_glassworks = yes te_pa_gen_rv_works_lead_mine = yes te_pa_gen_rv_works_advanced_material_fabricator = yes } } }  # company_jingdezhen
+		AND = { var:te_pa_g_type ?= 162 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_shipyard = yes te_pa_gen_rv_near_steel_mill = yes te_pa_gen_rv_works_iron_mine = yes te_pa_gen_rv_works_aerospace_industry = yes te_pa_gen_rv_works_advanced_material_fabricator = yes } } }  # company_john_brown
+		AND = { var:te_pa_g_type ?= 163 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_steel_mill = yes te_pa_gen_rv_near_tooling_workshop = yes te_pa_gen_rv_near_motor_industry = yes te_pa_gen_rv_works_iron_mine = yes te_pa_gen_rv_works_advanced_material_fabricator = yes } } }  # company_john_cockerill
+		AND = { var:te_pa_g_type ?= 164 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_rubber_plantation = yes te_pa_gen_rv_near_logging_camp = yes te_pa_gen_rv_near_port = yes te_pa_gen_rv_works_shipyard = yes te_pa_gen_rv_works_synthetics_plant_rubber = yes te_pa_gen_rv_works_tourism_industry = yes } } }  # company_john_holt
+		AND = { var:te_pa_g_type ?= 165 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_steel_mill = yes te_pa_gen_rv_near_coal_mine = yes te_pa_gen_rv_near_iron_mine = yes te_pa_gen_rv_works_railway = yes te_pa_gen_rv_works_advanced_material_fabricator = yes } } }  # company_john_hughes
+		AND = { var:te_pa_g_type ?= 166 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_synthetics_plant_rubber = yes te_pa_gen_rv_near_chemical_plant = yes } } }  # company_jsr
+		AND = { var:te_pa_g_type ?= 167 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_steel_mill = yes te_pa_gen_rv_works_iron_mine = yes te_pa_gen_rv_works_coal_mine = yes te_pa_gen_rv_works_railway = yes } } }  # company_jsw_steel
+		AND = { var:te_pa_g_type ?= 168 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_paper_mill = yes te_pa_gen_rv_near_logging_camp = yes te_pa_gen_rv_works_sulfur_mine = yes te_pa_gen_rv_works_software_industry = yes } } }  # company_kablin
+		AND = { var:te_pa_g_type ?= 169 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_coal_mine = yes te_pa_gen_rv_near_railway = yes te_pa_gen_rv_works_iron_mine = yes te_pa_gen_rv_works_lead_mine = yes te_pa_gen_rv_works_highway = yes } } }  # company_kaiping_mining
+		AND = { var:te_pa_g_type ?= 170 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_wheat_farm = yes te_pa_gen_rv_near_rye_farm = yes te_pa_gen_rv_works_logging_camp = yes te_pa_gen_rv_works_art_academy = yes } } }  # company_kharitonenko_and_son
+		AND = { var:te_pa_g_type ?= 171 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_glassworks = yes te_pa_gen_rv_works_logging_camp = yes te_pa_gen_rv_works_advanced_material_fabricator = yes } } }  # company_kinkozan_sobei
+		AND = { var:te_pa_g_type ?= 172 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_coal_mine = yes te_pa_gen_rv_works_iron_mine = yes te_pa_gen_rv_works_renewable_energy_plant = yes } } }  # company_kirgizian_mining_company
+		AND = { var:te_pa_g_type ?= 173 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_food_industry = yes te_pa_gen_rv_near_livestock_ranch = yes te_pa_gen_rv_works_wheat_farm = yes te_pa_gen_rv_works_logging_camp = yes te_pa_gen_rv_works_synthetics_plant_meat = yes } } }  # company_klanicko_drustvo
+		AND = { var:te_pa_g_type ?= 174 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_glassworks = yes te_pa_gen_rv_works_lead_mine = yes te_pa_gen_rv_works_advanced_material_fabricator = yes } } }  # company_konigliche_porzellan_manufaktur_meissen
+		AND = { var:te_pa_g_type ?= 175 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_motor_industry = yes te_pa_gen_rv_near_tooling_workshop = yes te_pa_gen_rv_works_automotive_industry = yes te_pa_gen_rv_works_highway = yes te_pa_gen_rv_works_aerospace_industry = yes te_pa_gen_rv_works_advanced_material_fabricator = yes } } }  # company_kouppas
+		AND = { var:te_pa_g_type ?= 176 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_textile_mill = yes te_pa_gen_rv_near_livestock_ranch = yes te_pa_gen_rv_works_cotton_plantation = yes te_pa_gen_rv_works_power_plant = yes } } }  # company_kreenholmi_manufaktuur
+		AND = { var:te_pa_g_type ?= 177 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_arms_industry = yes te_pa_gen_rv_near_artillery_foundry = yes te_pa_gen_rv_near_steel_mill = yes te_pa_gen_rv_works_iron_mine = yes te_pa_gen_rv_works_aerospace_industry = yes } } }  # company_krupp
+		AND = { var:te_pa_g_type ?= 178 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_steel_mill = yes te_pa_gen_rv_near_arms_industry = yes te_pa_gen_rv_near_artillery_foundry = yes te_pa_gen_rv_works_iron_mine = yes te_pa_gen_rv_works_aerospace_industry = yes } } }  # company_la_rosada
+		AND = { var:te_pa_g_type ?= 179 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_gold_mine = yes te_pa_gen_rv_near_port = yes te_pa_gen_rv_works_rice_farm = yes te_pa_gen_rv_works_iron_mine = yes te_pa_gen_rv_works_advanced_material_fabricator = yes te_pa_gen_rv_works_tourism_industry = yes } } }  # company_lanfang_kongsi
+		AND = { var:te_pa_g_type ?= 180 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_cotton_plantation = yes te_pa_gen_rv_near_logging_camp = yes te_pa_gen_rv_near_wheat_farm = yes te_pa_gen_rv_works_railway = yes te_pa_gen_rv_works_synthetics_plant_silk = yes } } }  # company_lee_wilson
+		AND = { var:te_pa_g_type ?= 181 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_steel_mill = yes te_pa_gen_rv_near_iron_mine = yes te_pa_gen_rv_near_tooling_workshop = yes te_pa_gen_rv_works_motor_industry = yes te_pa_gen_rv_works_advanced_material_fabricator = yes } } }  # company_lilpop
+		AND = { var:te_pa_g_type ?= 182 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_iron_mine = yes te_pa_gen_rv_works_steel_mill = yes te_pa_gen_rv_works_advanced_material_fabricator = yes } } }  # company_lkab
+		AND = { var:te_pa_g_type ?= 183 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_arms_industry = yes te_pa_gen_rv_near_artillery_foundry = yes te_pa_gen_rv_near_aerospace_industry = yes te_pa_gen_rv_works_software_industry = yes te_pa_gen_rv_works_advanced_material_fabricator = yes te_pa_gen_rv_works_space_elevator = yes te_pa_gen_rv_works_space_mine = yes te_pa_gen_rv_works_antimatter_engine = yes } } }  # company_lockheed_martin
+		AND = { var:te_pa_g_type ?= 184 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_glassworks = yes te_pa_gen_rv_works_lead_mine = yes te_pa_gen_rv_works_advanced_material_fabricator = yes } } }  # company_ludwig_moser_and_sons
+		AND = { var:te_pa_g_type ?= 185 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_textile_mill = yes te_pa_gen_rv_works_rubber_plantation = yes te_pa_gen_rv_works_cotton_plantation = yes te_pa_gen_rv_works_synthetics_plant_silk = yes } } }  # company_madura_mills
+		AND = { var:te_pa_g_type ?= 186 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_textile_mill = yes te_pa_gen_rv_works_cotton_plantation = yes te_pa_gen_rv_works_art_academy = yes te_pa_gen_rv_works_synthetics_plant_silk = yes } } }  # company_maison_worth
+		AND = { var:te_pa_g_type ?= 187 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_motor_industry = yes te_pa_gen_rv_near_steel_mill = yes te_pa_gen_rv_works_automotive_industry = yes te_pa_gen_rv_works_railway = yes te_pa_gen_rv_works_arms_industry = yes } } }  # company_malaxa
+		AND = { var:te_pa_g_type ?= 188 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_steel_mill = yes te_pa_gen_rv_near_munition_plant = yes te_pa_gen_rv_near_automotive_industry = yes te_pa_gen_rv_works_iron_mine = yes te_pa_gen_rv_works_aerospace_industry = yes } } }  # company_manfred_weiss
+		AND = { var:te_pa_g_type ?= 189 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_silk_plantation = yes te_pa_gen_rv_near_textile_mill = yes te_pa_gen_rv_works_cotton_plantation = yes te_pa_gen_rv_works_synthetics_plant_silk = yes } } }  # company_mantero_seta
+		AND = { var:te_pa_g_type ?= 190 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_railway = yes te_pa_gen_rv_near_coal_mine = yes te_pa_gen_rv_near_glassworks = yes te_pa_gen_rv_works_food_industry = yes te_pa_gen_rv_works_chemical_plant = yes te_pa_gen_rv_works_highway = yes } } }  # company_mantetsu
+		AND = { var:te_pa_g_type ?= 191 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_furniture_manufactory = yes te_pa_gen_rv_works_logging_camp = yes te_pa_gen_rv_works_tourism_industry = yes } } }  # company_maple_and_co
+		AND = { var:te_pa_g_type ?= 192 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_motor_industry = yes te_pa_gen_rv_near_tooling_workshop = yes te_pa_gen_rv_works_arms_industry = yes te_pa_gen_rv_works_artillery_foundry = yes te_pa_gen_rv_works_automotive_industry = yes te_pa_gen_rv_works_aerospace_industry = yes } } }  # company_maschinenfabrik_oerlikon
+		AND = { var:te_pa_g_type ?= 193 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_livestock_ranch = yes te_pa_gen_rv_near_food_industry = yes te_pa_gen_rv_works_wheat_farm = yes } } }  # company_maslosoyuz
+		AND = { var:te_pa_g_type ?= 194 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_motor_industry = yes te_pa_gen_rv_near_tooling_workshop = yes te_pa_gen_rv_works_iron_mine = yes te_pa_gen_rv_works_highway = yes } } }  # company_massey_harris
+		AND = { var:te_pa_g_type ?= 195 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_food_industry = yes te_pa_gen_rv_works_livestock_ranch = yes te_pa_gen_rv_works_synthetics_plant_meat = yes } } }  # company_mate_gavrilovic
+		AND = { var:te_pa_g_type ?= 196 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_motor_industry = yes te_pa_gen_rv_near_tooling_workshop = yes te_pa_gen_rv_works_automotive_industry = yes te_pa_gen_rv_works_highway = yes } } }  # company_mav
+		AND = { var:te_pa_g_type ?= 197 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_aerospace_industry = yes te_pa_gen_rv_near_advanced_material_fabricator = yes te_pa_gen_rv_works_space_elevator = yes te_pa_gen_rv_works_nanofabrication_center = yes te_pa_gen_rv_works_mind_upload_nexus = yes te_pa_gen_rv_works_antimatter_engine = yes } } }  # company_megastructure_consortium
+		AND = { var:te_pa_g_type ?= 198 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_rubber_plantation = yes te_pa_gen_rv_near_synthetics_plant_rubber = yes te_pa_gen_rv_works_automotive_industry = yes } } }  # company_michelin
+		AND = { var:te_pa_g_type ?= 199 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_software_industry = yes te_pa_gen_rv_works_electrics_industry_appliances = yes te_pa_gen_rv_works_network_infrastructure = yes } } }  # company_microsoft
+		AND = { var:te_pa_g_type ?= 200 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_coal_mine = yes te_pa_gen_rv_works_iron_mine = yes te_pa_gen_rv_works_renewable_energy_plant = yes } } }  # company_mines_anzin
+		AND = { var:te_pa_g_type ?= 201 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_textile_mill = yes te_pa_gen_rv_near_cotton_plantation = yes te_pa_gen_rv_works_silk_plantation = yes te_pa_gen_rv_works_synthetics_plant_silk = yes } } }  # company_misr
+		AND = { var:te_pa_g_type ?= 202 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_shipyard = yes te_pa_gen_rv_near_iron_mine = yes te_pa_gen_rv_near_paper_mill = yes te_pa_gen_rv_works_coal_mine = yes te_pa_gen_rv_works_steel_mill = yes te_pa_gen_rv_works_motor_industry = yes te_pa_gen_rv_works_artillery_foundry = yes te_pa_gen_rv_works_aerospace_industry = yes te_pa_gen_rv_works_electronic_components_and_semiconductor_industry = yes } } }  # company_mitsubishi
+		AND = { var:te_pa_g_type ?= 203 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_textile_mill = yes te_pa_gen_rv_near_silk_plantation = yes te_pa_gen_rv_near_dye_plantation = yes te_pa_gen_rv_works_tea_plantation = yes te_pa_gen_rv_works_food_industry = yes te_pa_gen_rv_works_glassworks = yes te_pa_gen_rv_works_coal_mine = yes te_pa_gen_rv_works_software_industry = yes } } }  # company_mitsui
+		AND = { var:te_pa_g_type ?= 204 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_chemical_plant = yes te_pa_gen_rv_near_maize_farm = yes te_pa_gen_rv_near_cotton_plantation = yes te_pa_gen_rv_near_sugar_plantation = yes te_pa_gen_rv_near_synthetics_plant_sugar = yes te_pa_gen_rv_works_wheat_farm = yes te_pa_gen_rv_works_synthetics_plant_biomass = yes } } }  # company_monsanto
+		AND = { var:te_pa_g_type ?= 205 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_cotton_plantation = yes te_pa_gen_rv_near_rice_farm = yes te_pa_gen_rv_works_wheat_farm = yes te_pa_gen_rv_works_opium_plantation = yes te_pa_gen_rv_works_synthetics_plant_silk = yes } } }  # company_moscow_irrigation_company
+		AND = { var:te_pa_g_type ?= 206 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_cotton_plantation = yes te_pa_gen_rv_near_tea_plantation = yes te_pa_gen_rv_near_millet_farm = yes te_pa_gen_rv_works_logging_camp = yes te_pa_gen_rv_works_synthetics_plant_silk = yes te_pa_gen_rv_works_tourism_industry = yes } } }  # company_mozambique_company
+		AND = { var:te_pa_g_type ?= 207 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_textile_mill = yes te_pa_gen_rv_works_cotton_plantation = yes te_pa_gen_rv_works_silk_plantation = yes te_pa_gen_rv_works_synthetics_plant_silk = yes } } }  # company_nam_dinh
+		AND = { var:te_pa_g_type ?= 208 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_oil_rig = yes te_pa_gen_rv_works_power_plant = yes te_pa_gen_rv_works_synthetics_plant_oil = yes } } }  # company_national_iranian_oil
+		AND = { var:te_pa_g_type ?= 209 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_oil_rig = yes te_pa_gen_rv_works_power_plant = yes te_pa_gen_rv_works_synthetics_plant_oil = yes } } }  # company_nederlandse_petroleum
+		AND = { var:te_pa_g_type ?= 210 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_art_academy = yes te_pa_gen_rv_near_network_infrastructure = yes te_pa_gen_rv_works_software_industry = yes } } }  # company_netflix
+		AND = { var:te_pa_g_type ?= 211 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_software_industry = yes te_pa_gen_rv_near_electronic_components_and_semiconductor_industry = yes te_pa_gen_rv_near_mind_upload_nexus = yes te_pa_gen_rv_works_nanofabrication_center = yes te_pa_gen_rv_works_robotics_industry = yes te_pa_gen_rv_works_network_infrastructure = yes te_pa_gen_rv_works_glassworks = yes } } }  # company_neurovault
+		AND = { var:te_pa_g_type ?= 212 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_coffee_plantation = yes te_pa_gen_rv_near_sugar_plantation = yes te_pa_gen_rv_near_dye_plantation = yes te_pa_gen_rv_works_tobacco_plantation = yes te_pa_gen_rv_works_opium_plantation = yes te_pa_gen_rv_works_tea_plantation = yes } } }  # company_nhm
+		AND = { var:te_pa_g_type ?= 213 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_silk_plantation = yes te_pa_gen_rv_works_cotton_plantation = yes te_pa_gen_rv_works_synthetics_plant_silk = yes } } }  # company_nicolas_portalis
+		AND = { var:te_pa_g_type ?= 214 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_art_academy = yes te_pa_gen_rv_near_electrics_industry_appliances = yes te_pa_gen_rv_near_software_industry = yes te_pa_gen_rv_works_electronic_components_and_semiconductor_industry = yes te_pa_gen_rv_works_glassworks = yes } } }  # company_nintendo
+		AND = { var:te_pa_g_type ?= 215 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_food_industry = yes te_pa_gen_rv_works_rice_farm = yes te_pa_gen_rv_works_vineyard = yes } } }  # company_noda_shoyu
+		AND = { var:te_pa_g_type ?= 216 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_paper_mill = yes te_pa_gen_rv_near_logging_camp = yes te_pa_gen_rv_near_power_plant = yes te_pa_gen_rv_near_software_industry = yes te_pa_gen_rv_works_electrics_industry = yes te_pa_gen_rv_works_electronic_components_and_semiconductor_industry = yes te_pa_gen_rv_works_network_infrastructure = yes } } }  # company_nokia
+		AND = { var:te_pa_g_type ?= 217 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_chemical_plant = yes te_pa_gen_rv_near_power_plant = yes te_pa_gen_rv_works_sulfur_mine = yes te_pa_gen_rv_works_copper_mine = yes te_pa_gen_rv_works_renewable_energy_plant = yes te_pa_gen_rv_works_synthetics_plant_biomass = yes } } }  # company_norsk_hydro
+		AND = { var:te_pa_g_type ?= 218 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_synthetics_plant_opium = yes te_pa_gen_rv_near_synthetics_plant_biomass = yes te_pa_gen_rv_near_synthetics_plant_sugar = yes te_pa_gen_rv_works_food_industry = yes } } }  # company_novo_nordisk
+		AND = { var:te_pa_g_type ?= 219 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_electronic_components_and_semiconductor_industry = yes te_pa_gen_rv_near_software_industry = yes te_pa_gen_rv_works_robotics_industry = yes te_pa_gen_rv_works_mind_upload_nexus = yes te_pa_gen_rv_works_glassworks = yes } } }  # company_nvidia
+		AND = { var:te_pa_g_type ?= 220 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_steel_mill = yes te_pa_gen_rv_near_iron_mine = yes te_pa_gen_rv_works_railway = yes te_pa_gen_rv_works_advanced_material_fabricator = yes } } }  # company_oesterreichisch_alpine_montangesellschaft
+		AND = { var:te_pa_g_type ?= 221 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_arms_industry = yes te_pa_gen_rv_near_artillery_foundry = yes te_pa_gen_rv_works_steel_mill = yes te_pa_gen_rv_works_munition_plant = yes te_pa_gen_rv_works_electrics_industry = yes te_pa_gen_rv_works_aerospace_industry = yes } } }  # company_oevg
+		AND = { var:te_pa_g_type ?= 222 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_sulfur_mine = yes te_pa_gen_rv_near_chemical_plant = yes te_pa_gen_rv_works_iron_mine = yes te_pa_gen_rv_works_synthetics_plant_biomass = yes } } }  # company_office_cherifien_des_phosphates
+		AND = { var:te_pa_g_type ?= 223 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_tea_plantation = yes te_pa_gen_rv_works_food_industry = yes te_pa_gen_rv_works_tourism_industry = yes } } }  # company_ong_lung_sheng_tea_company
+		AND = { var:te_pa_g_type ?= 224 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_software_industry = yes te_pa_gen_rv_works_robotics_industry = yes te_pa_gen_rv_works_network_infrastructure = yes te_pa_gen_rv_works_mind_upload_nexus = yes } } }  # company_openai
+		AND = { var:te_pa_g_type ?= 225 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_opium_plantation = yes te_pa_gen_rv_works_tobacco_plantation = yes te_pa_gen_rv_works_synthetics_plant_biomass = yes } } }  # company_opium_export_monopoly
+		AND = { var:te_pa_g_type ?= 226 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_software_industry = yes te_pa_gen_rv_near_network_infrastructure = yes te_pa_gen_rv_works_electrics_industry_appliances = yes } } }  # company_oracle
+		AND = { var:te_pa_g_type ?= 227 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_railway = yes te_pa_gen_rv_works_motor_industry = yes te_pa_gen_rv_works_highway = yes te_pa_gen_rv_works_tourism_industry = yes } } }  # company_orient_express
+		AND = { var:te_pa_g_type ?= 228 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_gold_mine = yes te_pa_gen_rv_near_logging_camp = yes te_pa_gen_rv_works_iron_mine = yes te_pa_gen_rv_works_lead_mine = yes } } }  # company_oriental_consolidated_mining
+		AND = { var:te_pa_g_type ?= 229 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_rice_farm = yes te_pa_gen_rv_near_millet_farm = yes te_pa_gen_rv_near_wheat_farm = yes te_pa_gen_rv_works_maize_farm = yes te_pa_gen_rv_works_food_industry = yes te_pa_gen_rv_works_synthetics_plant_biomass = yes } } }  # company_oriental_development_company
+		AND = { var:te_pa_g_type ?= 230 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_tobacco_plantation = yes te_pa_gen_rv_works_opium_plantation = yes te_pa_gen_rv_works_synthetics_plant_biomass = yes } } }  # company_ottoman_tobacco_regie
+		AND = { var:te_pa_g_type ?= 231 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_trade_center = yes te_pa_gen_rv_near_port = yes te_pa_gen_rv_works_shipyard = yes te_pa_gen_rv_works_tourism_industry = yes } } }  # company_panama_company
+		AND = { var:te_pa_g_type ?= 232 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_art_academy = yes te_pa_gen_rv_near_electrics_industry = yes te_pa_gen_rv_works_coal_mine = yes te_pa_gen_rv_works_paper_mill = yes te_pa_gen_rv_works_software_industry = yes te_pa_gen_rv_works_electronic_components_and_semiconductor_industry = yes } } }  # company_paradox
+		AND = { var:te_pa_g_type ?= 233 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_vineyard = yes te_pa_gen_rv_near_food_industry = yes te_pa_gen_rv_works_rice_farm = yes te_pa_gen_rv_works_livestock_ranch = yes te_pa_gen_rv_works_tourism_industry = yes } } }  # company_pedro_domecq
+		AND = { var:te_pa_g_type ?= 234 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_textile_mill = yes te_pa_gen_rv_works_cotton_plantation = yes te_pa_gen_rv_works_livestock_ranch = yes te_pa_gen_rv_works_synthetics_plant_silk = yes } } }  # company_pernambuco_textiles
+		AND = { var:te_pa_g_type ?= 235 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_cotton_plantation = yes te_pa_gen_rv_works_textile_mill = yes te_pa_gen_rv_works_synthetics_plant_silk = yes } } }  # company_perskhlopok
+		AND = { var:te_pa_g_type ?= 236 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_silk_plantation = yes te_pa_gen_rv_works_textile_mill = yes te_pa_gen_rv_works_synthetics_plant_silk = yes } } }  # company_persshelk
+		AND = { var:te_pa_g_type ?= 237 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_rubber_plantation = yes te_pa_gen_rv_works_logging_camp = yes te_pa_gen_rv_works_synthetics_plant_rubber = yes } } }  # company_peruvian_amazon
+		AND = { var:te_pa_g_type ?= 238 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_oil_rig = yes te_pa_gen_rv_works_chemical_plant = yes } } }  # company_petrobras
+		AND = { var:te_pa_g_type ?= 239 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_chemical_plant = yes te_pa_gen_rv_near_synthetics_plant_opium = yes } } }  # company_pfizer
+		AND = { var:te_pa_g_type ?= 240 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_electrics_industry = yes te_pa_gen_rv_near_electrics_industry_radio = yes te_pa_gen_rv_near_electrics_industry_appliances = yes te_pa_gen_rv_works_power_plant = yes te_pa_gen_rv_works_motor_industry = yes te_pa_gen_rv_works_electronic_components_and_semiconductor_industry = yes te_pa_gen_rv_works_software_industry = yes } } }  # company_philips
+		AND = { var:te_pa_g_type ?= 241 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_rubber_plantation = yes te_pa_gen_rv_near_synthetics_plant_rubber = yes te_pa_gen_rv_works_electrics_industry = yes } } }  # company_pirelli
+		AND = { var:te_pa_g_type ?= 242 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_textile_mill = yes te_pa_gen_rv_works_cotton_plantation = yes } } }  # company_poznanski_cotton_products
+		AND = { var:te_pa_g_type ?= 243 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_railway = yes te_pa_gen_rv_works_motor_industry = yes te_pa_gen_rv_works_highway = yes } } }  # company_prussian_state_railways
+		AND = { var:te_pa_g_type ?= 244 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_motor_industry = yes te_pa_gen_rv_near_artillery_foundry = yes te_pa_gen_rv_near_shipyard = yes te_pa_gen_rv_works_munition_plant = yes te_pa_gen_rv_works_explosives_factory = yes te_pa_gen_rv_works_aerospace_industry = yes te_pa_gen_rv_works_highway = yes } } }  # company_putilov_company
+		AND = { var:te_pa_g_type ?= 245 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_rice_farm = yes te_pa_gen_rv_near_wheat_farm = yes te_pa_gen_rv_works_port = yes te_pa_gen_rv_works_cotton_plantation = yes te_pa_gen_rv_works_textile_mill = yes te_pa_gen_rv_works_synthetics_plant_biomass = yes } } }  # company_ralli_brothers
+		AND = { var:te_pa_g_type ?= 246 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_food_industry = yes te_pa_gen_rv_near_fishing_wharf = yes te_pa_gen_rv_works_whaling_station = yes te_pa_gen_rv_works_port = yes } } }  # company_ramirez
+		AND = { var:te_pa_g_type ?= 247 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_synthetics_plant_opium = yes te_pa_gen_rv_near_synthetics_plant_biomass = yes te_pa_gen_rv_works_tourism_industry = yes } } }  # company_rejoovenesense
+		AND = { var:te_pa_g_type ?= 248 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_software_industry = yes te_pa_gen_rv_near_mind_upload_nexus = yes te_pa_gen_rv_near_network_infrastructure = yes te_pa_gen_rv_works_nanofabrication_center = yes } } }  # company_rekal
+		AND = { var:te_pa_g_type ?= 249 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_oil_rig = yes te_pa_gen_rv_near_chemical_plant = yes te_pa_gen_rv_near_network_infrastructure = yes te_pa_gen_rv_works_textile_mill = yes te_pa_gen_rv_works_port = yes } } }  # company_reliance
+		AND = { var:te_pa_g_type ?= 250 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_automotive_industry = yes te_pa_gen_rv_near_motor_industry = yes te_pa_gen_rv_works_steel_mill = yes } } }  # company_renault
+		AND = { var:te_pa_g_type ?= 251 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_iron_mine = yes te_pa_gen_rv_near_tooling_workshop = yes te_pa_gen_rv_near_steel_mill = yes te_pa_gen_rv_works_motor_industry = yes te_pa_gen_rv_works_electrics_industry = yes } } }  # company_resita_works
+		AND = { var:te_pa_g_type ?= 252 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_artillery_foundry = yes te_pa_gen_rv_near_munition_plant = yes te_pa_gen_rv_near_explosives_factory = yes te_pa_gen_rv_works_motor_industry = yes te_pa_gen_rv_works_steel_mill = yes te_pa_gen_rv_works_aerospace_industry = yes } } }  # company_rheinmetall
+		AND = { var:te_pa_g_type ?= 253 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_art_academy = yes te_pa_gen_rv_works_vineyard = yes te_pa_gen_rv_works_tourism_industry = yes } } }  # company_ricordi
+		AND = { var:te_pa_g_type ?= 254 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_chemical_plant = yes te_pa_gen_rv_near_synthetics_plant_opium = yes } } }  # company_roche
+		AND = { var:te_pa_g_type ?= 255 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_tobacco_plantation = yes te_pa_gen_rv_works_logging_camp = yes te_pa_gen_rv_works_rice_farm = yes te_pa_gen_rv_works_synthetics_plant_biomass = yes } } }  # company_rodriguez_arguelles_y_cia
+		AND = { var:te_pa_g_type ?= 256 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_automotive_industry = yes te_pa_gen_rv_near_motor_industry = yes te_pa_gen_rv_near_aerospace_industry = yes te_pa_gen_rv_works_steel_mill = yes } } }  # company_rolls_royce
+		AND = { var:te_pa_g_type ?= 257 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_oil_rig = yes te_pa_gen_rv_works_power_plant = yes te_pa_gen_rv_works_synthetics_plant_oil = yes } } }  # company_romanian_star
+		AND = { var:te_pa_g_type ?= 258 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_nuclear_plant = yes te_pa_gen_rv_near_power_plant = yes te_pa_gen_rv_near_advanced_material_fabricator = yes te_pa_gen_rv_works_chemical_plant = yes } } }  # company_rosatom
+		AND = { var:te_pa_g_type ?= 259 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_aerospace_industry = yes te_pa_gen_rv_works_advanced_material_fabricator = yes te_pa_gen_rv_works_space_elevator = yes te_pa_gen_rv_works_space_mine = yes } } }  # company_roscosmos
+		AND = { var:te_pa_g_type ?= 260 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_synthetics_plant_meat = yes te_pa_gen_rv_near_synthetics_plant_biomass = yes te_pa_gen_rv_near_robotics_industry = yes te_pa_gen_rv_near_livestock_ranch = yes te_pa_gen_rv_works_synthetics_plant_fruit = yes } } }  # company_rosen_association
+		AND = { var:te_pa_g_type ?= 261 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_arms_industry = yes te_pa_gen_rv_near_munition_plant = yes te_pa_gen_rv_works_explosives_factory = yes te_pa_gen_rv_works_aerospace_industry = yes } } }  # company_rossi
+		AND = { var:te_pa_g_type ?= 262 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_logging_camp = yes te_pa_gen_rv_near_whaling_station = yes te_pa_gen_rv_near_port = yes te_pa_gen_rv_works_coal_mine = yes te_pa_gen_rv_works_fishing_wharf = yes te_pa_gen_rv_works_tourism_industry = yes } } }  # company_russian_american_company
+		AND = { var:te_pa_g_type ?= 263 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_automotive_industry = yes te_pa_gen_rv_works_motor_industry = yes } } }  # company_russo-baltic_wagon_factory
+		AND = { var:te_pa_g_type ?= 264 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_arms_industry = yes te_pa_gen_rv_near_artillery_foundry = yes te_pa_gen_rv_near_munition_plant = yes te_pa_gen_rv_works_explosives_factory = yes te_pa_gen_rv_works_aerospace_industry = yes } } }  # company_saint_etienne
+		AND = { var:te_pa_g_type ?= 265 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_electrics_industry_appliances = yes te_pa_gen_rv_near_electrics_industry_radio = yes te_pa_gen_rv_near_shipyard = yes te_pa_gen_rv_works_electrics_industry = yes te_pa_gen_rv_works_software_industry = yes te_pa_gen_rv_works_network_infrastructure = yes te_pa_gen_rv_works_electronic_components_and_semiconductor_industry = yes te_pa_gen_rv_works_glassworks = yes } } }  # company_samsung
+		AND = { var:te_pa_g_type ?= 266 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_food_industry = yes te_pa_gen_rv_works_wheat_farm = yes te_pa_gen_rv_works_maize_farm = yes te_pa_gen_rv_works_rye_farm = yes te_pa_gen_rv_works_tourism_industry = yes te_pa_gen_rv_works_synthetics_plant_meat = yes } } }  # company_san_miguel
+		AND = { var:te_pa_g_type ?= 267 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_railway = yes te_pa_gen_rv_works_logging_camp = yes te_pa_gen_rv_works_motor_industry = yes te_pa_gen_rv_works_highway = yes } } }  # company_sao_paulo_railway
+		AND = { var:te_pa_g_type ?= 268 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_software_industry = yes te_pa_gen_rv_near_railway = yes te_pa_gen_rv_works_network_infrastructure = yes te_pa_gen_rv_works_port = yes } } }  # company_sap
+		AND = { var:te_pa_g_type ?= 269 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_oil_rig = yes te_pa_gen_rv_works_chemical_plant = yes te_pa_gen_rv_works_port = yes } } }  # company_saudi_aramco
+		AND = { var:te_pa_g_type ?= 270 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_textile_mill = yes te_pa_gen_rv_works_cotton_plantation = yes te_pa_gen_rv_works_synthetics_plant_silk = yes } } }  # company_savva_morozov
+		AND = { var:te_pa_g_type ?= 271 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_motor_industry = yes te_pa_gen_rv_near_shipyard = yes te_pa_gen_rv_works_railway = yes te_pa_gen_rv_works_steel_mill = yes te_pa_gen_rv_works_aerospace_industry = yes } } }  # company_schichau
+		AND = { var:te_pa_g_type ?= 272 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_steel_mill = yes te_pa_gen_rv_near_artillery_foundry = yes te_pa_gen_rv_near_motor_industry = yes te_pa_gen_rv_works_automotive_industry = yes te_pa_gen_rv_works_shipyard = yes te_pa_gen_rv_works_aerospace_industry = yes te_pa_gen_rv_works_highway = yes } } }  # company_schneider_creusot
+		AND = { var:te_pa_g_type ?= 273 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_shipyard = yes te_pa_gen_rv_near_steel_mill = yes te_pa_gen_rv_works_motor_industry = yes te_pa_gen_rv_works_artillery_foundry = yes te_pa_gen_rv_works_aerospace_industry = yes } } }  # company_secn
+		AND = { var:te_pa_g_type ?= 274 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_oil_rig = yes te_pa_gen_rv_near_chemical_plant = yes te_pa_gen_rv_near_synthetics_plant_rubber = yes } } }  # company_shell
+		AND = { var:te_pa_g_type ?= 275 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_cotton_plantation = yes te_pa_gen_rv_works_textile_mill = yes te_pa_gen_rv_works_synthetics_plant_silk = yes } } }  # company_sherkat_shemali
+		AND = { var:te_pa_g_type ?= 276 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_textile_mill = yes te_pa_gen_rv_works_cotton_plantation = yes te_pa_gen_rv_works_synthetics_plant_silk = yes } } }  # company_sherkate_eslamiya
+		AND = { var:te_pa_g_type ?= 277 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_software_industry = yes te_pa_gen_rv_near_network_infrastructure = yes te_pa_gen_rv_near_highway = yes te_pa_gen_rv_works_port = yes te_pa_gen_rv_works_airport = yes } } }  # company_shopify
+		AND = { var:te_pa_g_type ?= 278 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_power_plant = yes te_pa_gen_rv_works_railway = yes } } }  # company_siam_electrical_company_limited
+		AND = { var:te_pa_g_type ?= 279 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_chemical_plant = yes te_pa_gen_rv_near_synthetics_plant_rubber = yes te_pa_gen_rv_near_oil_rig = yes } } }  # company_sibur
+		AND = { var:te_pa_g_type ?= 280 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_electrics_industry = yes te_pa_gen_rv_near_electrics_industry_appliances = yes te_pa_gen_rv_works_motor_industry = yes te_pa_gen_rv_works_railway = yes te_pa_gen_rv_works_electronic_components_and_semiconductor_industry = yes te_pa_gen_rv_works_software_industry = yes te_pa_gen_rv_works_network_infrastructure = yes } } }  # company_siemens_and_halske
+		AND = { var:te_pa_g_type ?= 281 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_steel_mill = yes te_pa_gen_rv_near_motor_industry = yes te_pa_gen_rv_near_artillery_foundry = yes te_pa_gen_rv_works_automotive_industry = yes te_pa_gen_rv_works_arms_industry = yes te_pa_gen_rv_works_aerospace_industry = yes te_pa_gen_rv_works_highway = yes } } }  # company_skoda
+		AND = { var:te_pa_g_type ?= 282 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_coal_mine = yes te_pa_gen_rv_near_logging_camp = yes te_pa_gen_rv_works_port = yes te_pa_gen_rv_works_railway = yes te_pa_gen_rv_works_power_plant = yes } } }  # company_societe_francaise_charbonnages_du_tonkin
+		AND = { var:te_pa_g_type ?= 283 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_iron_mine = yes te_pa_gen_rv_near_sulfur_mine = yes te_pa_gen_rv_works_lead_mine = yes te_pa_gen_rv_works_advanced_material_fabricator = yes te_pa_gen_rv_works_synthetics_plant_biomass = yes } } }  # company_societe_mokta_el_hadid
+		AND = { var:te_pa_g_type ?= 284 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_network_infrastructure = yes te_pa_gen_rv_works_software_industry = yes te_pa_gen_rv_works_robotics_industry = yes } } }  # company_softbank
+		AND = { var:te_pa_g_type ?= 285 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_electrics_industry_appliances = yes te_pa_gen_rv_near_electronic_components_and_semiconductor_industry = yes te_pa_gen_rv_near_art_academy = yes te_pa_gen_rv_works_software_industry = yes te_pa_gen_rv_works_glassworks = yes } } }  # company_sony
+		AND = { var:te_pa_g_type ?= 286 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_aerospace_industry = yes te_pa_gen_rv_near_space_mine = yes te_pa_gen_rv_works_network_infrastructure = yes te_pa_gen_rv_works_advanced_material_fabricator = yes te_pa_gen_rv_works_space_elevator = yes } } }  # company_spacex
+		AND = { var:te_pa_g_type ?= 287 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_shipyard = yes te_pa_gen_rv_near_explosives_factory = yes te_pa_gen_rv_works_steel_mill = yes te_pa_gen_rv_works_aerospace_industry = yes } } }  # company_stabilimento_tecnico_di_fiume
+		AND = { var:te_pa_g_type ?= 288 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_oil_rig = yes te_pa_gen_rv_near_railway = yes te_pa_gen_rv_works_port = yes te_pa_gen_rv_works_synthetics_plant_oil = yes te_pa_gen_rv_works_highway = yes } } }  # company_standard_oil
+		AND = { var:te_pa_g_type ?= 289 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_oil_rig = yes te_pa_gen_rv_near_rice_farm = yes te_pa_gen_rv_works_logging_camp = yes te_pa_gen_rv_works_synthetics_plant_oil = yes } } }  # company_steel_brothers
+		AND = { var:te_pa_g_type ?= 290 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_shipyard = yes te_pa_gen_rv_near_artillery_foundry = yes te_pa_gen_rv_works_motor_industry = yes te_pa_gen_rv_works_steel_mill = yes te_pa_gen_rv_works_aerospace_industry = yes } } }  # company_stt
+		AND = { var:te_pa_g_type ?= 291 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_shipyard = yes te_pa_gen_rv_works_port = yes te_pa_gen_rv_works_logging_camp = yes te_pa_gen_rv_works_tourism_industry = yes te_pa_gen_rv_works_highway = yes } } }  # company_sudamericana_de_vapores
+		AND = { var:te_pa_g_type ?= 292 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_trade_center = yes te_pa_gen_rv_near_port = yes te_pa_gen_rv_works_shipyard = yes te_pa_gen_rv_works_tourism_industry = yes } } }  # company_suez_company
+		AND = { var:te_pa_g_type ?= 293 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_copper_mine = yes te_pa_gen_rv_near_steel_mill = yes te_pa_gen_rv_near_chemical_plant = yes te_pa_gen_rv_works_coal_mine = yes te_pa_gen_rv_works_iron_mine = yes te_pa_gen_rv_works_tooling_workshop = yes } } }  # company_sumitomo
+		AND = { var:te_pa_g_type ?= 294 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_tobacco_plantation = yes te_pa_gen_rv_near_rice_farm = yes te_pa_gen_rv_works_food_industry = yes te_pa_gen_rv_works_chemical_plant = yes te_pa_gen_rv_works_synthetics_plant_biomass = yes } } }  # company_sunhwaguk
+		AND = { var:te_pa_g_type ?= 295 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_railway = yes te_pa_gen_rv_works_motor_industry = yes te_pa_gen_rv_works_highway = yes } } }  # company_tashkent_railroad
+		AND = { var:te_pa_g_type ?= 296 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_textile_mill = yes te_pa_gen_rv_near_steel_mill = yes te_pa_gen_rv_works_iron_mine = yes te_pa_gen_rv_works_motor_industry = yes te_pa_gen_rv_works_automotive_industry = yes te_pa_gen_rv_works_software_industry = yes te_pa_gen_rv_works_advanced_material_fabricator = yes } } }  # company_tata
+		AND = { var:te_pa_g_type ?= 297 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_software_industry = yes te_pa_gen_rv_near_art_academy = yes te_pa_gen_rv_near_network_infrastructure = yes te_pa_gen_rv_works_electrics_industry_appliances = yes } } }  # company_tencent
+		AND = { var:te_pa_g_type ?= 298 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_software_industry = yes te_pa_gen_rv_near_network_infrastructure = yes te_pa_gen_rv_near_mind_upload_nexus = yes te_pa_gen_rv_works_space_elevator = yes } } }  # company_tessier_ashpool
+		AND = { var:te_pa_g_type ?= 299 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_steel_mill = yes te_pa_gen_rv_near_iron_mine = yes te_pa_gen_rv_works_coal_mine = yes } } }  # company_thyssen
+		AND = { var:te_pa_g_type ?= 300 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_power_plant = yes te_pa_gen_rv_works_railway = yes } } }  # company_tokyo_electric_light_company
+		AND = { var:te_pa_g_type ?= 301 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_automotive_industry = yes te_pa_gen_rv_near_robotics_industry = yes te_pa_gen_rv_works_steel_mill = yes te_pa_gen_rv_works_electronic_components_and_semiconductor_industry = yes } } }  # company_toyota
+		AND = { var:te_pa_g_type ?= 302 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_arms_industry = yes te_pa_gen_rv_near_artillery_foundry = yes te_pa_gen_rv_works_munition_plant = yes te_pa_gen_rv_works_explosives_factory = yes te_pa_gen_rv_works_aerospace_industry = yes } } }  # company_trubia
+		AND = { var:te_pa_g_type ?= 303 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_electronic_components_and_semiconductor_industry = yes te_pa_gen_rv_near_advanced_material_fabricator = yes te_pa_gen_rv_works_software_industry = yes te_pa_gen_rv_works_robotics_industry = yes te_pa_gen_rv_works_glassworks = yes } } }  # company_tsmc
+		AND = { var:te_pa_g_type ?= 304 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_oil_rig = yes te_pa_gen_rv_works_power_plant = yes te_pa_gen_rv_works_synthetics_plant_oil = yes } } }  # company_turkish_petroleum
+		AND = { var:te_pa_g_type ?= 305 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_aerospace_industry = yes te_pa_gen_rv_near_space_elevator = yes te_pa_gen_rv_near_advanced_material_fabricator = yes te_pa_gen_rv_works_nanofabrication_center = yes te_pa_gen_rv_works_antimatter_engine = yes } } }  # company_tycho_manufacturing
+		AND = { var:te_pa_g_type ?= 306 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_chemical_plant = yes te_pa_gen_rv_near_wheat_farm = yes te_pa_gen_rv_near_tobacco_plantation = yes te_pa_gen_rv_works_textile_mill = yes te_pa_gen_rv_works_port = yes te_pa_gen_rv_works_shipyard = yes te_pa_gen_rv_works_food_industry = yes te_pa_gen_rv_works_synthetics_plant_biomass = yes } } }  # company_uniao_fabril
+		AND = { var:te_pa_g_type ?= 307 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_sugar_plantation = yes te_pa_gen_rv_near_banana_plantation = yes te_pa_gen_rv_works_railway = yes te_pa_gen_rv_works_synthetics_plant_sugar = yes } } }  # company_united_fruit
+		AND = { var:te_pa_g_type ?= 308 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_tobacco_plantation = yes te_pa_gen_rv_works_opium_plantation = yes te_pa_gen_rv_works_synthetics_plant_biomass = yes } } }  # company_united_tobacco_factories
+		AND = { var:te_pa_g_type ?= 309 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_art_academy = yes te_pa_gen_rv_works_software_industry = yes te_pa_gen_rv_works_tourism_industry = yes } } }  # company_universal
+		AND = { var:te_pa_g_type ?= 310 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_motor_industry = yes te_pa_gen_rv_works_automotive_industry = yes te_pa_gen_rv_works_steel_mill = yes te_pa_gen_rv_works_highway = yes } } }  # company_ursus
+		AND = { var:te_pa_g_type ?= 311 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_steel_mill = yes te_pa_gen_rv_near_iron_mine = yes te_pa_gen_rv_near_coal_mine = yes te_pa_gen_rv_works_art_academy = yes te_pa_gen_rv_works_advanced_material_fabricator = yes } } }  # company_us_steel
+		AND = { var:te_pa_g_type ?= 312 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_iron_mine = yes te_pa_gen_rv_near_nickel_cobalt_mine = yes te_pa_gen_rv_near_manganese_mine = yes te_pa_gen_rv_near_bauxite_mine = yes te_pa_gen_rv_near_copper_mine = yes te_pa_gen_rv_near_potash_mine = yes te_pa_gen_rv_near_ocean_mine = yes te_pa_gen_rv_near_steel_mill = yes te_pa_gen_rv_works_rare_earth_metals_mine = yes te_pa_gen_rv_works_platinum_group_metals_mine = yes te_pa_gen_rv_works_chromium_mine = yes te_pa_gen_rv_works_railway = yes te_pa_gen_rv_works_port = yes } } }  # company_vale
+		AND = { var:te_pa_g_type ?= 313 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_motor_industry = yes te_pa_gen_rv_near_tooling_workshop = yes te_pa_gen_rv_near_shipyard = yes te_pa_gen_rv_works_steel_mill = yes te_pa_gen_rv_works_iron_mine = yes te_pa_gen_rv_works_automotive_industry = yes te_pa_gen_rv_works_aerospace_industry = yes } } }  # company_van_vlissingen_en_dudok_van_heel
+		AND = { var:te_pa_g_type ?= 314 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_network_infrastructure = yes te_pa_gen_rv_near_electrics_industry = yes te_pa_gen_rv_works_software_industry = yes te_pa_gen_rv_works_glassworks = yes } } }  # company_verizon
+		AND = { var:te_pa_g_type ?= 315 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_food_industry = yes te_pa_gen_rv_near_vineyard = yes te_pa_gen_rv_works_wheat_farm = yes te_pa_gen_rv_works_rye_farm = yes te_pa_gen_rv_works_tourism_industry = yes te_pa_gen_rv_works_synthetics_plant_meat = yes } } }  # company_vodka_monopoly
+		AND = { var:te_pa_g_type ?= 316 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_automotive_industry = yes te_pa_gen_rv_near_motor_industry = yes te_pa_gen_rv_near_highway = yes te_pa_gen_rv_works_steel_mill = yes te_pa_gen_rv_works_electrics_industry_appliances = yes } } }  # company_volkswagen
+		AND = { var:te_pa_g_type ?= 317 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_shipyard = yes te_pa_gen_rv_near_artillery_foundry = yes te_pa_gen_rv_works_explosives_factory = yes te_pa_gen_rv_works_motor_industry = yes te_pa_gen_rv_works_aerospace_industry = yes } } }  # company_wadia_shipbuilders
+		AND = { var:te_pa_g_type ?= 318 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_oil_rig = yes te_pa_gen_rv_works_power_plant = yes te_pa_gen_rv_works_railway = yes te_pa_gen_rv_works_synthetics_plant_oil = yes } } }  # company_west_ural_petroleum
+		AND = { var:te_pa_g_type ?= 319 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_port = yes te_pa_gen_rv_works_shipyard = yes } } }  # company_white_star_line
+		AND = { var:te_pa_g_type ?= 320 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_shipyard = yes te_pa_gen_rv_near_motor_industry = yes te_pa_gen_rv_works_artillery_foundry = yes te_pa_gen_rv_works_aerospace_industry = yes } } }  # company_william_cramp
+		AND = { var:te_pa_g_type ?= 321 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_steel_mill = yes te_pa_gen_rv_works_iron_mine = yes te_pa_gen_rv_works_coal_mine = yes te_pa_gen_rv_works_advanced_material_fabricator = yes } } }  # company_william_sandford
+		AND = { var:te_pa_g_type ?= 322 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_coal_mine = yes te_pa_gen_rv_near_iron_mine = yes te_pa_gen_rv_works_lead_mine = yes te_pa_gen_rv_works_sulfur_mine = yes te_pa_gen_rv_works_copper_mine = yes te_pa_gen_rv_works_advanced_material_fabricator = yes te_pa_gen_rv_works_renewable_energy_plant = yes } } }  # company_witkowitzer_bergbau_und_huttengewerkschaft
+		AND = { var:te_pa_g_type ?= 323 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_sulfur_mine = yes te_pa_gen_rv_near_railway = yes te_pa_gen_rv_near_port = yes te_pa_gen_rv_works_tooling_workshop = yes te_pa_gen_rv_works_coal_mine = yes te_pa_gen_rv_works_textile_mill = yes } } }  # company_yasuda
+		AND = { var:te_pa_g_type ?= 324 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_food_industry = yes te_pa_gen_rv_near_port = yes te_pa_gen_rv_near_sugar_plantation = yes te_pa_gen_rv_works_shipyard = yes te_pa_gen_rv_works_rice_farm = yes te_pa_gen_rv_works_synthetics_plant_sugar = yes te_pa_gen_rv_works_tourism_industry = yes } } }  # company_ynchausti_y_compania
+		AND = { var:te_pa_g_type ?= 325 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_aerospace_industry = yes te_pa_gen_rv_near_antimatter_engine = yes te_pa_gen_rv_works_space_elevator = yes te_pa_gen_rv_works_advanced_material_fabricator = yes } } }  # company_yoyodyne_propulsion
+		AND = { var:te_pa_g_type ?= 326 scope:te_pa_firm = { OR = { te_pa_gen_rv_near_arms_industry = yes te_pa_gen_rv_near_munition_plant = yes te_pa_gen_rv_works_artillery_foundry = yes te_pa_gen_rv_works_aerospace_industry = yes } } }  # company_zastava
+	}
+}

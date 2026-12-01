@@ -65,6 +65,10 @@ hand-set table in ``private_actors_config.py`` (§ 8.1's law table, the sector f
 * Favor (the third pass, ``render_favor``): ``te_pa_gen_fv_law_group`` (country scope, the law group's number of the
   law its ``te_pa_fv_law`` numbers), and for a firm's once-per-group span the effects ``te_pa_gen_fv_lg_stamp``,
   ``_clear`` and ``_shift`` and the trigger ``te_pa_gen_fv_lg_recent`` (each reading the staged ``te_pa_fv_g``).
+* Rivals (pa5, ``render_rival_triggers``): the trigger ``te_pa_gen_rv_shares`` (company scope, the candidate, with
+  ``scope:te_pa_firm`` the attacker: their types share a building type one of them works), through
+  ``te_pa_gen_rv_works_<building>`` and ``te_pa_gen_rv_near_<building>`` (company scope: its type works it, or works
+  it or may extend into it).
 * ``common/customizable_localization/te_pa_gen_custom_loc.txt``: a good's or a law's name from its index, read
   from a script container (``NAME_LOCS``); and ``te_pa_cn_draw_groups`` (container scope, an Abroad row or a
   concession's state card line): the building groups a firm type's concession draws investment to, by the row's
@@ -115,7 +119,8 @@ hand-set table in ``private_actors_config.py`` (§ 8.1's law table, the sector f
 How the sector is read (the config says why for each hand-set part):
 
 * A type's building types are its ``building_types`` (company_building types only; ``extension_building_types``
-  are left out, as an extension needs an industry charter, one at a time, so it is not the firm's sector).
+  are left out, as an extension needs an industry charter, one at a time, so it is not the firm's sector; only the
+  rivals' competitor test reads them, ``Sector.extensions``).
 * A building's **base methods** are, in each of its method groups, the method with ``is_default = yes`` or else
   the first (vanilla and the mod list the ungated method first; ``is_default`` marks the few exceptions).
 * **Inputs**: amount x the good's base price, ``workforce_scaled`` and ``level_scaled`` inputs of the base
@@ -541,6 +546,10 @@ class Sector:
     # Its building types that are not a company flagship (a flagship's name is the company's: a secret cartel's
     # modifier reaches only these, te_pa_cartel_secret_<type>).
     plain: tuple[str, ...] = ()
+    # Its extension_building_types that are not a flagship nor one of its own building types: the buildings an
+    # industry charter could add to it. Not its sector (see the module's docstring); read only by the rivals'
+    # competitor test (render_rival_triggers).
+    extensions: tuple[str, ...] = ()
 
 
 def law_sets(data: Data) -> dict:
@@ -635,8 +644,14 @@ def build_sectors(data: Data) -> list[Sector]:
         main = sorted((b for b in plain if output and read[b].outputs.get(output, 0) > 0),
                       key=lambda b: -read[b].outputs[output])
         expand = tuple(main + [b for b in plain if b not in main] + [b for b in buildings if b not in plain])
+        extensions = []
+        for b in _names(_body(data.company_types, company).get("extension_building_types")):
+            if b.startswith("building_") and b in data.buildings and b not in buildings and b not in extensions \
+                    and not data.is_flagship(b):
+                extensions.append(b)
         sectors.append(Sector(company, tuple(buildings), inputs, output,
-                              bool(output and data.is_local(output)), jobs, techs, features, expand, tuple(plain)))
+                              bool(output and data.is_local(output)), jobs, techs, features, expand, tuple(plain),
+                              tuple(extensions)))
     return sectors
 
 
@@ -3469,6 +3484,87 @@ def render_favor_invest_triggers(plan: Plan) -> str:
     return FAVOR_INVEST_PREAMBLE + "\n".join(out)
 
 
+RIVAL_PREAMBLE = """\
+# Rivals (private_actors.md § Rivals; pa5-rivals): who is a competitor (te_pa_rv_competitor). Company scope, THIS the
+# candidate and scope:te_pa_firm the attacker at its turn, each read by its type's number (te_pa_g_type, which its turn
+# writes: a firm not yet read has none and competes with no one). Two firms of a country compete where one works a
+# building type (its building_types, a flagship aside: Sector.plain) that the other works or may extend into (its
+# extension_building_types, Sector.extensions: an industry charter adds one, and no trigger reads a charter). An
+# extension both may take and neither works makes no rivals.
+#   te_pa_gen_rv_works_<building>  its type works the building
+#   te_pa_gen_rv_near_<building>   its type works it or may extend into it
+#   te_pa_gen_rv_shares            THIS and scope:te_pa_firm compete: one branch a type, over the buildings it works
+#                                  (the attacker works or may extend into one) and those it may extend into (the
+#                                  attacker works one)
+"""
+
+
+def rival_buildings(plan: Plan) -> tuple[dict, dict]:
+    """The competitor test's two readings by building type: the firm types that work it (Sector.plain), and those
+    that work it or may extend into it (Sector.extensions too), each a sorted list of type numbers."""
+    works: dict[str, set] = {}
+    near: dict[str, set] = {}
+    for s in plan.sectors:
+        n = plan.type_index(s.company)
+        for b in s.plain:
+            works.setdefault(b, set()).add(n)
+            near.setdefault(b, set()).add(n)
+        for b in s.extensions:
+            near.setdefault(b, set()).add(n)
+    return ({b: sorted(v) for b, v in works.items()}, {b: sorted(v) for b, v in near.items()})
+
+
+def rival_terms(plan: Plan) -> dict[str, list[tuple[str, str]]]:
+    """Each firm type's tests of the attacker, ("near" or "works", building): each building it works that another
+    type works or may extend into, and each it may extend into that another type works."""
+    works, near = rival_buildings(plan)
+    out = {}
+    for s in plan.sectors:
+        n = plan.type_index(s.company)
+        terms = [("near", b) for b in s.plain if set(near.get(b, ())) - {n}]
+        terms += [("works", b) for b in s.extensions if set(works.get(b, ())) - {n}]
+        out[s.company] = terms
+    return out
+
+
+def rival_partners(plan: Plan) -> dict[str, set[str]]:
+    """The firm types each competes with, as te_pa_gen_rv_shares reads them (for the tests and the counts)."""
+    works, near = rival_buildings(plan)
+    by_index = {plan.type_index(s.company): s.company for s in plan.sectors}
+    out = {}
+    for company, terms in rival_terms(plan).items():
+        found = set()
+        for kind, b in terms:
+            found |= set((near if kind == "near" else works)[b])
+        out[company] = {by_index[m] for m in found} - {company}
+    return out
+
+
+def render_rival_triggers(plan: Plan) -> str:
+    """The competitor test (RIVAL_PREAMBLE)."""
+    works, near = rival_buildings(plan)
+    table = rival_terms(plan)
+    used: set[tuple[str, str]] = set()
+    cases = []
+    for s in plan.sectors:
+        terms = table[s.company]
+        if not terms:
+            continue
+        used |= set(terms)
+        tests = "".join(f" te_pa_gen_rv_{kind}_{b.removeprefix('building_')} = yes" for kind, b in terms)
+        cases.append(f"\t\tAND = {{ var:te_pa_g_type ?= {plan.type_index(s.company)} scope:te_pa_firm = {{ OR = {{"
+                     f"{tests} }} }} }}  # {s.company}")
+    out = []
+    for kind, b in sorted(used, key=lambda t: (t[1], t[0])):
+        numbers = (near if kind == "near" else works)[b]
+        out.append(_block([f"te_pa_gen_rv_{kind}_{b.removeprefix('building_')} = {{",
+                           "\tOR = {" + "".join(f" var:te_pa_g_type ?= {m}" for m in numbers) + " }", "}"]))
+    lines = ["te_pa_gen_rv_shares = {"]
+    lines += ["\tOR = {", *cases, "\t}"] if cases else ["\talways = no"]
+    out.append(_block(lines + ["}"]))
+    return RIVAL_PREAMBLE + "\n".join(out)
+
+
 def render_effects(plan: Plan) -> str:
     return "\n".join([
         HEADER + EFFECTS_PREAMBLE,
@@ -3579,6 +3675,7 @@ def render_triggers(plan: Plan) -> str:
     parts.append(render_favor(plan)[2])
     parts.append(CAMPAIGN_PREAMBLE + render_campaign_triggers(plan))
     parts.append(render_favor_invest_triggers(plan))
+    parts.append(render_rival_triggers(plan))
     return "\n".join(parts)
 
 

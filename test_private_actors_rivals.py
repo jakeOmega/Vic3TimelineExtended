@@ -7,6 +7,8 @@ What is pinned here:
   the fade and the floor worked from the parsed values; each pressable ceiling reads its own holding's pressure and
   nothing else's, the others none; pressure cleared with its holding and with its firm;
 - who is a rival: another firm of the attacker's own country, a competitor, its supplier's cartel or the other side;
+  a competitor (pa5) any firm whose type shares a building type with the attacker's that one of them works, checked
+  against the generator's sectors (CompetitorTest);
 - the four verbs: each a firm's own, after its ordinary moves, by its goal, at Boldness 0 (25 for the secret one),
   not retrenching, once a year whatever the kind, priced at a year's accrual (at least the floor) with a year's
   upkeep kept back, and never paid for where it would lower nothing;
@@ -51,7 +53,7 @@ CEILINGS = {
 # verb: (goals, holding, ledger code, secret)
 VERBS = {
     "undercut": ((1, 2, 5), "cartel", 230, False),
-    "press_war": (None, "press", 232, False),
+    "press_war": ((2, 5), "press", 232, False),  # and A Friendly Law and the willing, te_pa_rv_war_willing
     "hire_away": ((7,), "lab", 233, False),
     "stir_town": ((2, 5), "town", 234, True),
 }
@@ -331,9 +333,15 @@ class RivalTest(unittest.TestCase):
             self.assertIn("te_pa_rv_candidate = yes", block(TR, kind))
 
     def test_the_three_kinds(self):
-        comp = flat(block(TR, "te_pa_rv_competitor"))
-        self.assertIn("te_pa_v_g_main >= te_pa_ref_g_main te_pa_v_g_main <= te_pa_ref_g_main", comp)
-        self.assertIn("te_pa_v_g_main > 0", comp)
+        # pa5: a competitor shares a building type (the generated test, CompetitorTest), no longer the main type alone
+        self.assertEqual(flat(block(TR, "te_pa_rv_competitor")), "te_pa_rv_candidate = yes te_pa_gen_rv_shares = yes")
+        tr = defs(TR)
+        for target in ("te_pa_rv_undercut_target", "te_pa_rv_war_target", "te_pa_rv_hire_target", "te_pa_rv_stir_target"):
+            with self.subTest(target=target):
+                self.assertIn("te_pa_rv_competitor = yes", tr[target])
+                self.assertNotIn("g_main", tr[target])
+        # Favored's rival Standing still reads the same main building type (left alone: a balance change elsewhere)
+        self.assertIn("te_pa_v_g_main >= te_pa_fr_g_main", flat(block(CORE, "te_pa_favored_rival_quarter")))
         self.assertIn("te_pa_cartel_makes_buyer_input = yes", block(TR, "te_pa_rv_supplier_cartel"))
         law = flat(block(TR, "te_pa_rv_other_side_law"))
         self.assertIn("enacting_any_law = yes", law)
@@ -355,6 +363,107 @@ class RivalTest(unittest.TestCase):
                                                 "te_pa_rv_hire_target", "te_pa_rv_stir_target"]))
         self.assertNotIn("every_country", trig + fx)
         self.assertNotIn("any_country", trig)
+
+
+class CompetitorTest(unittest.TestCase):
+    """pa5: a competitor is a firm whose type shares a building type with the attacker's that one of the two works
+    (building_types, a flagship aside) and the other works or may extend into (extension_building_types too). The
+    generated te_pa_gen_rv_shares is read back into a relation on the firm types and held to that rule, worked
+    independently from the generator's sectors."""
+
+    GEN_TR = "common/scripted_triggers/te_pa_gen_triggers.txt"
+
+    @classmethod
+    def setUpClass(cls):
+        import gen_private_actors as gen
+
+        cls.gen = gen
+        state = gen.load_state(ROOT)
+        cls.plan = gen.build_plan(state, ROOT)
+        cls.data = gen.Data.from_state(state)
+        cls.number = {s.company: cls.plan.type_index(s.company) for s in cls.plan.sectors}
+        cls.sector = {s.company: s for s in cls.plan.sectors}
+        text = code(read(cls.GEN_TR))
+        sets = {}
+        for m in re.finditer(r"^te_pa_gen_rv_(works|near)_(\w+) = \{\n\tOR = \{([^{}]*)\}\n\}", text, re.M):
+            sets[(m.group(1), m.group(2))] = {int(n) for n in re.findall(r"var:te_pa_g_type \?= (\d+)", m.group(3))}
+        cls.sets = sets
+        shares = block(cls.GEN_TR, "te_pa_gen_rv_shares")
+        cls.relation = {}
+        for m in re.finditer(r"AND = \{ var:te_pa_g_type \?= (\d+) scope:te_pa_firm = \{ OR = \{([^{}]*)\} \} \}", shares):
+            found = set()
+            for kind, b in re.findall(r"te_pa_gen_rv_(works|near)_(\w+) = yes", m.group(2)):
+                found |= sets[(kind, b)]
+            cls.relation[int(m.group(1))] = found - {int(m.group(1))}
+
+    def competes(self, a: str, t: str) -> bool:
+        return self.number[t] in self.relation.get(self.number[a], set())
+
+    def rule(self, a: str, t: str) -> bool:
+        sa, st = self.sector[a], self.sector[t]
+        pa, pt = set(sa.plain), set(st.plain)
+        return bool(pa & (pt | set(st.extensions))) or bool(pt & (pa | set(sa.extensions)))
+
+    def test_the_generated_relation_is_the_rule(self):
+        self.assertGreater(len(self.relation), 300)
+        wrong = [(a, t) for a in self.number for t in self.number
+                 if a != t and self.competes(a, t) != self.rule(a, t)]
+        self.assertEqual(wrong[:5], [])
+        # symmetric: whichever firm's turn it is, the two are rivals or not alike
+        for n, partners in self.relation.items():
+            for m in partners:
+                self.assertIn(n, self.relation.get(m, set()))
+        # the generator's own reading (rival_partners, for the counts) says the same
+        partners = self.gen.rival_partners(self.plan)
+        for a, found in partners.items():
+            self.assertEqual({self.number[t] for t in found}, self.relation.get(self.number[a], set()), a)
+
+    def test_it_widens_the_main_building_type_and_skips_flagships(self):
+        main = {}
+        for s in self.plan.sectors:
+            main.setdefault(s.expand[0], []).append(s.company)
+        same_main = [(a, t) for group in main.values() for a in group for t in group if a != t]
+        self.assertTrue(same_main)
+        for a, t in same_main:
+            self.assertTrue(self.competes(a, t), (a, t))
+        # the flagships (bg_company_buildings) are left out of both lists: no per-building test is of one (vanilla's
+        # generic granary complex and textile depot each belong to two types, which share other buildings too)
+        tested = {b for _kind, b in self.sets}
+        self.assertTrue(tested)
+        self.assertFalse({b for b in tested if self.data.is_flagship(f"building_{b}")})
+        shared_flagships = [(a, t) for a in self.number for t in self.number if a < t
+                            and (set(self.sector[a].buildings) - set(self.sector[a].plain))
+                            & (set(self.sector[t].buildings) - set(self.sector[t].plain))]
+        self.assertTrue(shared_flagships)
+        for s in self.plan.sectors:
+            self.assertFalse(set(s.extensions) & set(s.buildings), s.company)
+            self.assertFalse([b for b in s.extensions if self.data.is_flagship(b)], s.company)
+
+    def test_an_extension_counts_only_against_a_type_that_works_it(self):
+        one_side = both_only = 0
+        for a in self.number:
+            for t in self.number:
+                if a == t:
+                    continue
+                sa, st = self.sector[a], self.sector[t]
+                if set(sa.extensions) & set(st.plain) and not set(sa.plain) & (set(st.plain) | set(st.extensions)):
+                    one_side += 1
+                    self.assertTrue(self.competes(a, t), (a, t))
+                if set(sa.extensions) & set(st.extensions) and not self.rule(a, t):
+                    both_only += 1
+                    self.assertFalse(self.competes(a, t), (a, t))
+        self.assertGreater(one_side, 0)
+        self.assertGreater(both_only, 0)
+
+    def test_the_play_test_pairs(self):
+        # Items 390 and 393 name these, read from the generated file rather than the rule: the Hudson's Bay Company may
+        # extend into the food industry Arthur Guinness works; Allatini Mills and the Ottoman Tobacco Company share
+        # only the Integrated Biorefinery, an extension of both.
+        for a, t in (("company_hbc", "company_guinness"), ("company_guinness", "company_hbc")):
+            self.assertTrue(self.competes(a, t), (a, t))
+        for a, t in (("company_allatini_mills", "company_ottoman_tobacco_regie"),
+                     ("company_ottoman_tobacco_regie", "company_allatini_mills")):
+            self.assertFalse(self.competes(a, t), (a, t))
 
 
 class VerbTest(unittest.TestCase):
@@ -443,7 +552,23 @@ class VerbTest(unittest.TestCase):
         war = flat(tr["te_pa_can_press_war_but_money"])
         self.assertIn("te_pa_v_press > 0", war)
         self.assertIn("te_pa_rv_disc_since >= te_pa_rv_disc_months", war)
-        self.assertIn("te_pa_rv_war_willing = yes", war)
+        self.assertIn("OR = { te_pa_rv_war_willing = yes var:te_pa_goal ?= 2 var:te_pa_goal ?= 5 }", war)
+        # pa5: each reason only for the attacker that has it, the other side for the willing and a competitor for A
+        # Protected Market and Dominance, under the same gates as before
+        target = flat(tr["te_pa_rv_war_target"])
+        self.assertIn("AND = { scope:te_pa_firm = { te_pa_rv_war_willing = yes } te_pa_rv_other_side = yes }", target)
+        self.assertIn("AND = { scope:te_pa_firm = { OR = { var:te_pa_goal ?= 2 var:te_pa_goal ?= 5 } } "
+                      "te_pa_rv_competitor = yes }", target)
+        self.assertLess(target.index("te_pa_rv_pressable = { H = press }"), target.index("OR = {"))
+        # the line's reason: the law or the petition where the attacker is willing for it, a competitor otherwise
+        do = flat(block(FX, "te_pa_do_press_war"))
+        self.assertIn("set_variable = { name = te_pa_rv_kind value = 1 } if = { limit = { te_pa_rv_war_willing = yes "
+                      "scope:te_pa_rv_target = { te_pa_rv_other_side_law = yes } } set_variable = { name = te_pa_rv_kind "
+                      "value = 3 } } else_if = { limit = { te_pa_rv_war_willing = yes scope:te_pa_rv_target = { "
+                      "te_pa_rv_other_side_petition = yes } } set_variable = { name = te_pa_rv_kind value = 4 } }", do)
+        cl = flat(block(CUSTOM_LOC, "te_pa_ledger_rv_why"))
+        for kind in (1, 3, 4):
+            self.assertIn(f"var:te_pa_l_rv_kind ?= {kind} }} localization_key = te_pa_ledger_rv_why_{kind}", cl)
         willing = flat(tr["te_pa_rv_war_willing"])
         self.assertIn("var:te_pa_goal ?= 4", willing)
         self.assertIn("te_pa_side_stance_size >= te_pa_side_weight_other", willing)
