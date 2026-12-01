@@ -153,27 +153,37 @@ def _prose(texts: list[Text]) -> list[Text]:
     return [t for t in texts if t.kind in PROSE_KINDS]
 
 
-# Kinds whose short texts name things: entity and concept names, journal labels.
-VOCABULARY_KINDS = frozenset({"name", "je_text"})
+# Kinds whose short texts name things: entity and concept names, journal labels, and other short labels.
+VOCABULARY_KINDS = frozenset({"name", "je_text", "other"})
+MAX_NAME_WORDS = 8
 
 
 def _mod_vocabulary(mod: list[Text]) -> set[tuple[str, ...]]:
-    """The mod's own names, as content-word sequences of two words or more: each `name` or journal
-    label of four words or fewer. A short option or title is not a name ("Hold the line." is the kind
-    of text the report looks for), and a one-word name ("Government") is too common a word to hide by."""
+    """The mod's own names, as content-word sequences of two words or more: each name, journal label or
+    other label of up to MAX_NAME_WORDS words that does not end like a sentence. A short option or title
+    is not a name ("Hold the line." is the kind of text the report looks for), and a one-word name
+    ("Government") is too common a word to hide by."""
     names = set()
     for t in mod:
-        if t.kind in VOCABULARY_KINDS and len(lc.words(t.prose)) <= 4:
-            content = tuple(_content(w.lower() for w in _TOKEN.findall(lc.unescape(t.prose)) if w != lc.MARKUP_TOKEN))
-            if len(content) >= 2:
-                names.add(content)
+        if t.kind not in VOCABULARY_KINDS or len(lc.words(t.prose)) > MAX_NAME_WORDS:
+            continue
+        if lc.unescape(t.prose).rstrip().endswith((".", "!", "?")):
+            continue
+        content = tuple(_content(w.lower() for w in _TOKEN.findall(lc.unescape(t.prose)) if w != lc.MARKUP_TOKEN))
+        if len(content) >= 2:
+            names.add(content)
     return names
 
 
+def _contains(outer: tuple, inner: tuple) -> bool:
+    return any(outer[i:i + len(inner)] == inner for i in range(len(outer) - len(inner) + 1))
+
+
 def _is_vocabulary(pattern: str, names: set[tuple[str, ...]]) -> bool:
-    """The pattern holds a name's whole content-word sequence."""
-    content = tuple(_content(pattern.split()))
-    return any(content[i:i + len(name)] == name for name in names for i in range(len(content) - len(name) + 1))
+    """The pattern holds a name's whole content-word sequence ("the strategic reserve again"), or its
+    two or more content words are a run inside one ("the civil rights" of "Civil Rights Movement")."""
+    content = tuple(_content(pattern.replace("…", "").split()))
+    return any(_contains(content, name) or (len(content) >= 2 and _contains(name, content)) for name in names)
 
 
 # --- the comparison every detector shares ---------------------------------------------------
@@ -456,8 +466,20 @@ def _chain_rates(detector: str, mod: list[Text], vanilla: list[Text], has, *, mi
     return out
 
 
+def _is_signature(sentence: str) -> bool:
+    return lc.unescape(sentence).lstrip().startswith(("—", "–"))
+
+
+def _body(text: Text) -> list[str]:
+    """The text's sentences without a closing signature line ("— Minister of the Interior")."""
+    sentences = [s for s in _sentences(text.prose) if s.strip()]
+    while sentences and _is_signature(sentences[-1]):
+        sentences.pop()
+    return sentences
+
+
 def _sentence_texts(text: Text) -> list[str]:
-    return [lc.unescape(s).strip() for s in _sentences(text.prose) if s.strip()]
+    return [lc.unescape(s).strip() for s in _body(text)]
 
 
 # --- closings ------------------------------------------------------------------------------
@@ -489,7 +511,7 @@ def kicker_lead(text: Text) -> str | None:
 def is_kicker(text: Text) -> bool:
     """A final sentence of at most 8 words and at most half the text's mean sentence length, after at
     least two longer sentences."""
-    sentences = [s for s in _sentences(text.prose) if lc.words(s)]
+    sentences = [s for s in _body(text) if lc.words(s)]
     if len(sentences) < 3 or lc.MARKUP_TOKEN in _TOKEN.findall(sentences[-1]):
         return False  # a final line of data ("Cost: [GetCost]") is not a kicker
     lengths = [len(lc.words(s)) for s in sentences]
@@ -532,8 +554,9 @@ def detect_closings(mod: list[Text], vanilla: list[Text], *, floor_chains=3, min
     same = []
     for g, idx in groups.items():
         f = _compare("closing", g, idx, texts, vanilla_hits[g], mod_totals, vanilla_totals, tail=True)
+        # A closing's first three words ("Nobody has yet …") seldom hold two content words, as an opening's.
         if _flagged(f, sum(vanilla_hits[g].values()), floor_chains, min_ratio, absent_floor, alpha) \
-                and words.specific(f):
+                and words.specific(f, min_content=1 if g.endswith("…") else MIN_CONTENT_WORDS):
             same.append(f)
     out = _group(same)
 
@@ -725,7 +748,7 @@ def detect_punctuation(mod: list[Text], vanilla: list[Text], *, percentile=95) -
             kinds=sorted({r[1] for r in rows}), chains=chains, keys=sorted({t.key for t in users}),
             mod_rate=round(max(r[2] for r in rows), 2), vanilla_rate=round(min(r[3] for r in rows), 2),
             ratio=round(ratio, 1), score=round(ratio * len(chains), 1), p=1.0,
-            examples=[_example(t.prose) for t in users[:3]],
+            examples=[_example(t.prose) for t in users[:3]], variants=[f"{mark} in {c}" for c in chains],
         ))
     return out
 
@@ -733,10 +756,15 @@ def detect_punctuation(mod: list[Text], vanilla: list[Text], *, percentile=95) -
 DETECTORS = (detect_phrases, detect_openings, detect_closings, detect_shapes, detect_punctuation)
 
 
+def member_ids(f: Finding) -> list[str]:
+    """The ids of the finding's pattern and of each pattern grouped under it (a phrasing, a chain)."""
+    return sorted({finding_id(f.detector, p) for p in [f.pattern, *f.variants]})
+
+
 def is_allowlisted(f: Finding, allow: dict) -> bool:
-    """A verdict on the finding or on any pattern grouped under it: the group's top pattern can change
-    as text is added, and the verdict should hold."""
-    return f.id in allow or any(finding_id(f.detector, v) in allow for v in f.variants)
+    """A verdict on every member: the review writes one line per member, so a group whose top pattern
+    changes stays allowlisted, and a new phrasing or a new chain joining it raises it again."""
+    return all(i in allow for i in member_ids(f))
 
 
 def run(mod: list[Text], vanilla: list[Text], allow: dict[str, AllowEntry] | None = None) -> list[Finding]:
@@ -788,8 +816,11 @@ def texts_from_values(values: dict[str, str], files: dict[str, str] | None = Non
 
 
 def read_corpus(path: Path, side: str = "before") -> list[Text]:
-    """A replay corpus: a JSON {key: value}, or a rewrite-pairs file (extract_rewrite_pairs.py), whose
-    `side` ("before" or "after") is read."""
+    """A replay corpus: a directory of loc files (a git snapshot of localization/english), a rewrite-pairs
+    file (extract_rewrite_pairs.py) whose `side` ("before" or "after") is read, or a JSON {key: value}.
+    A plain {key: value} names no files, so its non-event keys share one chain."""
+    if Path(path).is_dir():
+        return lc.mod_texts(Path(path))
     data = json.loads(Path(path).read_text(encoding="utf-8"))
     if isinstance(data, dict) and "pairs" in data:
         return texts_from_values({p["key"]: p[side] for p in data["pairs"]},
@@ -804,8 +835,8 @@ def main(argv=None) -> int:
     parser.add_argument("--keys", nargs="+", metavar="KEY",
                         help="Only findings that involve these keys: a writer's check on new text.")
     parser.add_argument("--corpus", type=Path,
-                        help="Read the mod side from this JSON ({key: value}, or a rewrite-pairs file) instead "
-                             "of localization/english: a replay of older text.")
+                        help="Read the mod side from this directory of loc files, rewrite-pairs file or JSON "
+                             "{key: value} instead of localization/english: a replay of older text.")
     parser.add_argument("--side", choices=("before", "after"), default="before",
                         help="Which side of a rewrite-pairs --corpus to read (default: before).")
     args = parser.parse_args(argv)
@@ -813,6 +844,10 @@ def main(argv=None) -> int:
     mod = read_corpus(args.corpus, args.side) if args.corpus else lc.mod_texts()
     findings = run(mod, lc.vanilla_texts(), read_allowlist())
     if args.keys:
+        known = {t.key for t in mod}
+        unknown = [k for k in args.keys if k not in known]
+        if unknown:
+            print("not in the corpus, so not checked: " + ", ".join(unknown), file=sys.stderr)
         wanted = set(args.keys)
         findings = [f for f in findings if wanted & set(f.keys)]
     if args.json:

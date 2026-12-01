@@ -10,7 +10,7 @@ import shutil
 import subprocess
 import tempfile
 import unittest
-from contextlib import redirect_stdout
+from contextlib import redirect_stderr, redirect_stdout
 from pathlib import Path
 
 import scripts.analysis.extract_rewrite_pairs as erp
@@ -91,9 +91,10 @@ class RecallTests(unittest.TestCase):
             by_rule, by_detector
 
     # The spec's floor is the builder's call, "a floor against regressions, not a target". Measured on
-    # 2026-12-01: 28.3% of "before" keys flagged against 15.5% of "after" (1.83x). Layer 1 and the shape
-    # detectors separate the two sides several times over; the repetition detectors flag the approved
-    # text's own repeated motifs ("the duty officer", "my working life") about as often as the old text's.
+    # 2026-12-01: 28.3% of "before" keys flagged against 15.5% of "after" (1.83x). Layer 1 (9.7% / 1.2%)
+    # and the shape detectors (15.9% / 2.5%) separate the two sides several times over, and each has its
+    # own floor. The repetition detectors go the other way (6.6% / 12.5%): they flag the approved text's
+    # own repeated motifs ("the duty officer", "my working life") and its documentary register.
     MIN_SEPARATION = 1.5
 
     def test_rewrite_before_flagged_more_often(self):
@@ -112,6 +113,7 @@ class RecallTests(unittest.TestCase):
         print("  layer 2 after: ", det_after)
         self.assertGreaterEqual(share_before, self.MIN_SEPARATION * share_after)
         self.assertGreaterEqual(len(hit_before["layer 1"]), 3 * len(hit_after["layer 1"]))
+        self.assertGreaterEqual(len(hit_before["layer 2 shapes"]), 3 * len(hit_after["layer 2 shapes"]))
 
     def test_wikipedia_examples_mostly_flagged(self):
         examples = _fixture("wikipedia_examples.json")["examples"]
@@ -144,6 +146,26 @@ class ModeTests(unittest.TestCase):
         found = json.loads(out.read_text(encoding="utf-8"))
         self.assertTrue(found)
         self.assertTrue(all("plant0.1.f" in f["keys"] for f in found), [f["pattern"] for f in found])
+
+
+class CorpusModeTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, self.tmp)
+
+    def test_corpus_directory_is_a_loc_snapshot(self):
+        (self.tmp / "te_x_l_english.yml").write_text('\ufeffl_english:\n x.1.d:0 "Old text."\n', encoding="utf-8")
+        texts = lct.read_corpus(self.tmp)
+        self.assertEqual([(t.key, t.kind) for t in texts], [("x.1.d", "event_desc")])
+
+    def test_an_unknown_key_is_named(self):
+        corpus = self.tmp / "c.json"
+        corpus.write_text(json.dumps({"a.1.d": "Some text here."}), encoding="utf-8")
+        err = io.StringIO()
+        with redirect_stdout(io.StringIO()), redirect_stderr(err):
+            lct.main(["--corpus", str(corpus), "--keys", "a.1.d", "no_such_key", "--json", str(self.tmp / "o.json")])
+        self.assertIn("no_such_key", err.getvalue())
+        self.assertNotIn("a.1.d", err.getvalue())
 
 
 if __name__ == "__main__":

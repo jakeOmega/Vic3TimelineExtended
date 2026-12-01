@@ -10,6 +10,7 @@ import scripts.analysis.loc_corpus as lc
 import scripts.analysis.loc_corpus_tells as lct
 
 PLANT = "The world held its breath."
+PARAGRAPH = "\\n\\n"  # an escaped blank line, as in a loc value
 
 
 def _vanilla_prose():
@@ -36,12 +37,13 @@ def corpora(seed=7, reference=3000, sample=1000):
 
 
 def plant(texts, sentence, n_texts, n_chains, kind="event_flavor"):
-    """Append `sentence` to n_texts texts of `kind` spread over n_chains chains (renamed so they are distinct)."""
+    """Append `sentence` as a paragraph of its own (after any signature line a text ends on) to n_texts
+    texts of `kind`, spread over n_chains chains (renamed so they are distinct)."""
     out = list(texts)
     picks = [i for i, t in enumerate(out) if t.kind == kind][:n_texts]
     for j, i in enumerate(picks):
         t = out[i]
-        value = t.value + " " + sentence
+        value = t.value + PARAGRAPH + sentence
         out[i] = replace(t, value=value, prose=lc.prose(value), chain=f"planted_chain_{j % n_chains}")
     return out
 
@@ -133,6 +135,19 @@ class PhraseTests(unittest.TestCase):
                                    "event_flavor", f"elsewhere_{j}", "f", 1, "") for j in range(40)]
         self.assertEqual(phrase_findings(lct.detect_phrases(words, ref), "harbor master"), [])
 
+    def test_part_of_a_name_is_vocabulary(self):
+        mod, ref = corpora()
+        mod = self.varied(mod, "of the civil rights", "cr")
+        mod.append(lc.Text("te_crm", "Civil Rights Movement", "Civil Rights Movement", "name", "te_x", "f", 1, ""))
+        self.assertEqual(phrase_findings(lct.detect_phrases(mod, ref), "civil rights"), [])
+
+    def test_a_long_name_is_vocabulary(self):
+        mod, ref = corpora()
+        mod = self.varied(mod, "under the convention on narcotic drugs", "nd")
+        name = "Single Convention on Narcotic Drugs"
+        mod.append(lc.Text("te_un_narcotics", name, name, "other", "te_un", "f", 1, ""))
+        self.assertEqual(phrase_findings(lct.detect_phrases(mod, ref), "narcotic drugs"), [])
+
     def test_tiny_texts(self):
         tiny = [lc.Text(f"x_{i}", "Hub", "Hub", "name", f"c{i % 9}", "f", 1, "") for i in range(500)]
         tiny += [lc.Text(f"e{i % 9}.{i}.a", "Do it.", "Do it.", "event_option", f"e{i % 9}", "f", 1, "")
@@ -218,6 +233,22 @@ class ClosingTests(unittest.TestCase):
         kicker = replace(stats, prose=lc.prose(f"{LONG} {LONG} The bell rang twice."))
         self.assertTrue(lct.is_kicker(kicker))
 
+    def test_a_signature_is_not_the_closing(self):
+        signed = lc.Text("x.1.f", "x", lc.prose(f'"{LONG} {LONG} We waited."\\n— Minister of the Interior'),
+                         "event_flavor", "x", "f", 1, "")
+        self.assertEqual(lct.closing(signed), "we waited")
+        self.assertIsNone(lct.kicker_lead(replace(signed, prose=lc.prose(f'"{LONG} {LONG}"\\n— Only a dockworker'))))
+        self.assertFalse(lct.is_kicker(replace(signed, prose=lc.prose(f"{LONG} {LONG}\\n— A clerk"))))
+
+    def test_a_stock_closing_lead_with_varied_endings(self):
+        mod, ref = corpora()
+        endings = ["said why", "come forward", "asked the price", "counted the dead", "read the letter",
+                   "paid the bill"]
+        mod = rechain(mod, "event_flavor", 6, "lead", lambda v, j: f"{v}{PARAGRAPH}Nobody has yet {endings[j]}.")
+        mod = [replace(t, chain=f"lead_{j % 4}") if t.chain == "lead" else t for j, t in enumerate(mod)]
+        found = by(lct.detect_closings(mod, ref), "closing")
+        self.assertIn("nobody has yet …", [p for f in found for p in [f.pattern, *f.variants]])
+
     def test_closing_examples_show_the_end(self):
         mod, ref = corpora()
         found = by(lct.detect_closings(plant(mod, "Nobody has yet said why.", 6, 4), ref), "closing")
@@ -264,7 +295,9 @@ class PunctuationTests(unittest.TestCase):
         mod = rechain(mod, "event_desc", 8, "dash_chain_2", lambda v, j: body)
         found = [f for f in lct.detect_punctuation(mod, ref) if f.pattern.startswith("—")]
         self.assertEqual(len(found), 1, "one finding per mark, listing its chains")
-        self.assertEqual(found[0].chains, ["dash_chain", "dash_chain_2"])
+        self.assertLessEqual({"dash_chain", "dash_chain_2"}, set(found[0].chains))
+        self.assertEqual(found[0].variants, [f"— in {c}" for c in found[0].chains],
+                         "each chain is a member, so a verdict covers only the chains it saw")
 
 
 class MarkTests(unittest.TestCase):
@@ -312,13 +345,16 @@ class FindingTests(unittest.TestCase):
         self.assertEqual(len(again), 1)
         self.assertTrue(again[0].allowlisted)
 
-    def test_a_verdict_on_any_variant_covers_the_group(self):
+    def test_a_verdict_must_cover_every_member(self):
+        # A habit that joins an allowlisted group (a new phrasing, a new chain) raises the group again.
         f = lct.Finding(id=lct.finding_id("phrase", "i will tell you"), detector="phrase", pattern="i will tell you",
                         kinds=[], chains=[], keys=[], mod_rate=0, vanilla_rate=0, ratio=0, score=0,
                         variants=["so i will tell you nothing"])
-        allow = {lct.finding_id("phrase", "so i will tell you nothing"): None}
-        self.assertTrue(lct.is_allowlisted(f, allow))
+        both = {lct.finding_id("phrase", p): None for p in ("i will tell you", "so i will tell you nothing")}
+        self.assertTrue(lct.is_allowlisted(f, both))
+        self.assertFalse(lct.is_allowlisted(f, {lct.finding_id("phrase", "i will tell you"): None}))
         self.assertFalse(lct.is_allowlisted(f, {}))
+        self.assertEqual(lct.member_ids(f), sorted(both))
 
     def test_report_round_trip(self):
         mod, ref = corpora()

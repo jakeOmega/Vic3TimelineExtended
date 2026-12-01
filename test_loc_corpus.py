@@ -68,6 +68,9 @@ class ChainTests(unittest.TestCase):
 
 
 class ProseTests(unittest.TestCase):
+    def test_a_format_code_with_digits_is_markup(self):
+        self.assertNotIn("indent", lc.prose("#indent_newline:3 The harvest failed.#!"))
+
     def test_prose_hides_markup(self):
         text = lc.prose("[ROOT.GetCountry.GetName] fell $em_key$ #b sharply#!")
         for fragment in ("GetName", "em_key", "#b", "#!"):

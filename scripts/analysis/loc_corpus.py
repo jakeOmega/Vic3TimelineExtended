@@ -55,7 +55,7 @@ class Text:
 
 # --- prose ---------------------------------------------------------------------------------
 
-_MARKUP = re.compile(r"\[[^\]]*\]|\$[^$\s]*\$|@\w+!|#[A-Za-z_;:,\[\]().']+\s|#!")
+_MARKUP = re.compile(r"\[[^\]]*\]|\$[^$\s]*\$|@\w+!|#[A-Za-z0-9_;:,\[\]().']+\s|#!")
 # A minus sign straight after a colour code and before a number, a data function or a spliced key
 # (`#R -[value]%#!`, the mod's negative percentages) is a sign, not a dash: dropped before the markup becomes
 # " X ", which would turn it into " X - X " for the spaced-hyphen rule (#1803).
