@@ -16,6 +16,7 @@ Run: .venv/bin/python test_save_country_probe.py
 
 import io
 import json
+import re
 import struct
 import sys
 import tempfile
@@ -951,6 +952,395 @@ class BuildingTests(unittest.TestCase):
                 scp.main([self.path, '--json'])
             with self.assertRaises(SystemExit):
                 scp.main(['--diff', self.path, self.path, '--buildings', 'steel_mill', '--json'])
+
+
+# ---------------------------------------------------------------- companies and script containers (#2159)
+# Laid out as pa_save_scan.py's BINARY LAYOUT records them on the owner's 1882 game (a 1.15.2 save): the company
+# database 0x5c81 and the script-container database 0x6553, each `<key> = { 0x05ab = { <id> = { ... } } }`.
+GER, SPA, GONE_OWNER = 5, 37, 999
+
+
+def ref_without_value(name, kind):
+    """A variable holding a reference to id 0, which the engine saves with no value (verified for a company)."""
+    token = {v: k for k, v in scp.LIST_KINDS.items()}[kind]
+    return OPEN + tok(scp.KEY_NAME) + EQ + string(name) + tok(scp.KEY_DATA) + EQ + OPEN + tok(scp.KEY_KIND) + EQ \
+        + tok(token) + CLOSE + CLOSE
+
+
+def var_block(variables, lists=None, raw=b''):
+    """variable_block with `raw` entries (ref_without_value) first in its data, which `variables` must open."""
+    block = variable_block(variables, lists)
+    at = block.index(tok(scp.KEY_DATA) + EQ + OPEN) + 6
+    return block[:at] + raw + block[at:]
+
+
+def company(cid, owner, ctype, variables, lists=None, raw=b''):
+    body = tok(scp.KEY_OWNER) + EQ + U32 + struct.pack('<I', owner)
+    body += tok(0x5C80) + EQ + string(ctype)
+    body += tok(0x27F8) + EQ + I32 + struct.pack('<i', 7)  # undecoded, as in real saves
+    body += var_block(variables, lists, raw)
+    return U32 + struct.pack('<I', cid) + EQ + OPEN + body + CLOSE
+
+
+def container(kid, tag, parent, variables, kind='country', lists=None, raw=b''):
+    """A script container: its variables first, then its parent (id 0 saved with no value) and its tag."""
+    body = var_block(variables, lists, raw)
+    if parent is not None:
+        token = {v: k for k, v in scp.LIST_KINDS.items()}[kind]
+        value = tok(scp.KEY_VAL) + EQ + U32 + struct.pack('<I', parent) if parent else b''
+        body += tok(0x0087) + EQ + OPEN + tok(scp.KEY_KIND) + EQ + tok(token) + value + CLOSE
+    if tag:
+        body += tok(0x01CF) + EQ + OPEN + string(tag) + CLOSE
+    return U32 + struct.pack('<I', kid) + EQ + OPEN + body + CLOSE
+
+
+def database(key, *records):
+    free = U32 + struct.pack('<I', 998) + EQ + tok(0x0165)
+    return tok(key) + EQ + OPEN + tok(scp.KEY_DATABASE) + EQ + OPEN + b''.join(records) + free + CLOSE + CLOSE
+
+
+# One world, written as a binary save and as a plain-text one: the two readers must agree on every record.
+WORLD_COUNTRIES = [(GER, 'GER'), (SPA, 'SPA')]
+WORLD_COMPANIES = [
+    # (id, owner, type, variables, lists, references to id 0)
+    (0, GER, 'company_krupp', {'te_pa_favor': 12.5, 'te_pa_goal': 5, 'te_pa_rival': ('company', 1),
+                               'te_pa_home': ('country', GER), 'te_pa_row': ('container', 2), 'te_pa_left': 0},
+     {'te_pa_cn_rival_firms': ('company', [1, 2])}, ()),
+    (1, SPA, 'company_basic_fabrics', {'te_pa_favor': -3.25, 'te_pa_goal': 4, 'te_pa_camp_law': 37}, None,
+     ('te_pa_first',)),
+    (2, GONE_OWNER, 'company_basic_fabrics', {'te_other': 1}, None, ()),
+]
+WORLD_CONTAINERS = [
+    # (id, tag, parent country, variables, references to id 0)
+    (2, 'te_pa_ledger', GER, {'te_pa_l_seq': 7, 'te_pa_l_size': 0, 'te_pa_l_verb': 44}, ('te_pa_l_actor',)),
+    (3, 'te_pa_ledger', GER, {'te_pa_l_seq': 8, 'te_pa_l_actor': ('company', 1), 'te_pa_l_verb': 30}, ()),
+    (4, 'te_pa_row', SPA, {'te_pa_r_firm': ('company', 1), 'te_pa_r_favor': -3.25}, ()),
+    (5, 'te_hist', GER, {'te_hist_i': 1836}, ()),
+    (6, None, GER, {'te_untagged': 1}, ()),
+]
+
+
+def zero_refs(names):
+    return b''.join(ref_without_value(n, 'company') for n in names)
+
+
+def binary_world(companies=WORLD_COMPANIES, containers=WORLD_CONTAINERS, date=(1882, 9, 16), lists=None):
+    return write_save(
+        [country(cid, tag, lists=(lists or {}).get(tag)) for cid, tag in WORLD_COUNTRIES],
+        records=[database(0x5C81, *(company(i, o, t, v, ls, zero_refs(z)) for i, o, t, v, ls, z in companies)),
+                 database(0x6553, *(container(i, tag, p, v, raw=zero_refs(z)) for i, tag, p, v, z in containers))],
+        date=date)
+
+
+def text_entry(name, value):
+    """One entry of a plain-text variables block: a number, a (kind, id) reference, or (kind, None) for id 0."""
+    kind, ident = ('value', round(value * scp.FIXED)) if not isinstance(value, tuple) else value
+    kind = {'country': 'ctry'}.get(kind, kind)
+    ident = None if not ident else (ident + (1 << 64) if ident < 0 else ident)
+    lines = [f'\t\t\tflag={name}', '\t\t\ttick=0', '\t\t\tdata={', f'\t\t\t\ttype={kind}']
+    lines += [f'\t\t\t\tidentity={ident}'] if ident is not None else []
+    return '\n'.join(lines + ['\t\t\t}'])
+
+
+def text_variables(variables, zeros=(), lists=None):
+    """A record's `variables={ }`: `zeros` names company references to id 0 (saved with no identity)."""
+    entries = [text_entry(k, v) for k, v in variables.items()] + [text_entry(n, ('company', None)) for n in zeros]
+    out = '\tvariables={\n\t\tdata={ {\n' + '\n\t\t} {\n'.join(entries) + '\n\t\t} }\n'
+    for name, (kind, ids) in (lists or {}).items():
+        items = ''.join('\t\t\t\titem={\n' + f'\t\t\t\t\ttype={kind}\n' + (f'\t\t\t\t\tidentity={i}\n' if i else '')
+                        + '\t\t\t\t}\n' for i in ids)
+        out += f'\t\tlist={{ {{\n\t\t\t\tname="{name}"\n{items}\t\t\t\tduration={{ 1 0=0 }}\n\t\t\t}} }}\n'
+    return out + '\t}\n'
+
+
+def text_world(name='world_text.v3'):
+    text = 'SAV0100c0103046000007b9\nmeta_data={\n\tgame_date=1882.9.16\n}\ndate=1882.9.16\n'
+    text += 'country_manager={\n\tdatabase={\n' + ''.join(
+        f'{cid}={{\n\tdefinition="{tag}"\n' + text_variables({'te_other': 1}) + '}\n' for cid, tag in WORLD_COUNTRIES)
+    text += '\t}\n}\ncompanies={\n\tdatabase={\n' + ''.join(
+        f'{i}={{\n\tcountry={o}\n\tbuilding=441\n\tcompany_type={t}\n' + text_variables(v, z, ls) + '}\n'
+        for i, o, t, v, ls, z in WORLD_COMPANIES)
+    text += '7=none\n\t}\n}\nscript_container_manager={\n\tdatabase={\n' + ''.join(
+        f'{i}={{\n' + text_variables(v, z) + f'\tparent={{\n\t\ttype=ctry\n\t\tidentity={p}\n\t}}\n'
+        + (f'\ttags={{ "{tag}" }}\n' if tag else '') + '}\n' for i, tag, p, v, z in WORLD_CONTAINERS)
+    text += '\t}\n}\n'
+    path = Path(_SAVES.name) / name
+    path.write_text(text, encoding='utf-8')
+    return path
+
+
+def run_probe(*argv):
+    out = io.StringIO()
+    with redirect_stdout(out):
+        code = scp.main([str(a) for a in argv])
+    return code, out.getvalue()
+
+
+class CompanyTests(unittest.TestCase):
+    """--companies: the company database, references resolved, the table, JSON, --sort, --diff."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.path = binary_world()
+
+    def world(self, path=None):
+        return scp.ScriptWorld(path or self.path)
+
+    def test_records_decode(self):
+        w = self.world()
+        self.assertEqual((w.format, w.date, w.warnings), ('binary', '1882.9.16', []))
+        self.assertEqual(sorted(w.companies), [0, 1, 2])
+        krupp = w.companies[0]
+        self.assertEqual((krupp['type'], krupp['owner'], krupp['tag']), ('company_krupp', GER, 'GER'))
+        self.assertEqual(krupp['vars']['te_pa_favor'], 12.5)
+        self.assertEqual(krupp['vars']['te_pa_left'], 0.0, 'a zero is saved with no value')
+        self.assertEqual(krupp['vars']['te_pa_rival'], 'company#1')
+        self.assertEqual(krupp['lists'], {'te_pa_cn_rival_firms': ['company#1', 'company#2']})
+        self.assertEqual(w.companies[1]['vars']['te_pa_first'], 'company#0', 'a reference to id 0 has no value')
+        self.assertEqual(w.companies[2]['tag'], 'gone', 'an owner with no country block')
+
+    def test_references_resolve_to_type_and_owner(self):
+        w = self.world()
+        self.assertEqual(w.show('company#1'), 'company#1(company_basic_fabrics/SPA)')
+        self.assertEqual(w.show('company#2'), 'company#2(company_basic_fabrics/gone)')
+        self.assertEqual(w.show('company#40'), 'company#40(gone)')
+        self.assertEqual(w.show('country#5'), 'country#5(GER)')
+        self.assertEqual(w.show('container#2'), 'container#2')
+        self.assertEqual(w.show(-3.25), '-3.25')
+        self.assertEqual(w.show(954885.70400), '954885.704')
+        self.assertEqual(w.show(['company#0', 'company#1']),
+                         'company#0(company_krupp/GER) company#1(company_basic_fabrics/SPA)')
+
+    def test_filters(self):
+        w = self.world()
+        ids = lambda **kw: [r['id'] for r in w.select('companies', scp.WorldFilters(**kw))]  # noqa: E731
+        self.assertEqual(ids(), [0, 1, 2], 'by owner tag (GER, SPA, gone), then type, then id')
+        self.assertEqual(ids(owners=['SPA', 'GER']), [0, 1])
+        self.assertEqual(ids(type_re='basic_'), [1, 2])
+        self.assertEqual(ids(var='^te_pa_favor$'), [0, 1], 'a company holding no matching variable is not shown')
+        self.assertEqual(ids(var='^te_pa_favor$', sort='te_pa_favor'), [0, 1])
+        self.assertEqual(ids(sort='te_pa_camp_law'), [1, 0, 2], 'highest first, then the ones without it in order')
+        rec = w.select('companies', scp.WorldFilters(var='^te_pa_(favor|cn_)'))[0]
+        self.assertEqual((rec['vars'], list(rec['lists'])), ({'te_pa_favor': 12.5}, ['te_pa_cn_rival_firms']))
+        self.assertIn('te_pa_goal', w.companies[0]['vars'], 'trimming copies the record')
+
+    def test_a_few_variables_print_as_one_table(self):
+        code, text = run_probe(self.path, '--companies', '--var', '^te_pa_(favor|goal|camp_law|rival)$')
+        self.assertEqual(code, 0)
+        lines = text.splitlines()
+        self.assertIn('3 companies, 2 shown', lines[0])
+        self.assertEqual([c.strip() for c in lines[1].split('|')],
+                         ['owner', 'type', 'id', 'te_pa_camp_law', 'te_pa_favor', 'te_pa_goal', 'te_pa_rival'])
+        self.assertEqual([c.strip() for c in lines[2].split('|')],
+                         ['GER', 'company_krupp', '0', '-', '12.5', '5', 'company#1(company_basic_fabrics/SPA)'])
+        self.assertEqual([c.strip() for c in lines[3].split('|')],
+                         ['SPA', 'company_basic_fabrics', '1', '37', '-3.25', '4', '-'])
+
+    def test_no_var_or_many_print_a_block_a_company(self):
+        code, text = run_probe(self.path, '--companies', '--owner', 'GER')
+        self.assertIn('company#0 company_krupp, owner country#5(GER)\n    variables (6):', text)
+        self.assertIn('te_pa_home = country#5(GER)', text)
+        self.assertIn('te_pa_cn_rival_firms = company#1(company_basic_fabrics/SPA) company#2(company_basic_fabrics/gone)',
+                      text)
+        wide = write_save([country(GER, 'GER')], records=[database(0x5C81, company(
+            0, GER, 'company_krupp', {f'te_x_{i:02d}': i for i in range(scp.TABLE_MAX_COLUMNS + 1)}))])
+        text = run_probe(wide, '--companies', '--var', '^te_x_')[1]
+        self.assertIn('variables (13):', text, 'more columns than a table takes')
+        self.assertNotIn(' | ', text)
+
+    def test_json(self):
+        code, text = run_probe(self.path, '--companies', '--var', '^te_pa_(favor|cn_)', '--json')
+        data = json.loads(text)
+        self.assertEqual((data['kind'], data['format'], data['date'], data['in_save']),
+                         ('companies', 'binary', '1882.9.16', 3))
+        self.assertEqual((data['columns'], data['list_columns']), (['te_pa_favor'], ['te_pa_cn_rival_firms']))
+        self.assertEqual(data['filters']['var'], '^te_pa_(favor|cn_)')
+        first = data['companies'][0]
+        self.assertEqual(first, {'id': 0, 'type': 'company_krupp', 'owner': GER, 'tag': 'GER',
+                                 'vars': {'te_pa_favor': 12.5},
+                                 'lists': {'te_pa_cn_rival_firms': ['company#1(company_basic_fabrics/SPA)',
+                                                                    'company#2(company_basic_fabrics/gone)']}})
+
+    def test_diff(self):
+        companies = [list(c) for c in WORLD_COMPANIES[:2]]
+        companies[0][3] = {**companies[0][3], 'te_pa_favor': 20}
+        companies[1][1] = GER  # taken over
+        later = binary_world([tuple(c) for c in companies] + [(9, GER, 'company_thyssen', {'te_pa_favor': 1}, None, ())])
+        code, text = run_probe('--diff', self.path, later, '--companies', '--var', '^te_pa_favor$')
+        self.assertEqual(code, 0)
+        self.assertIn('== company#0 company_krupp, owner country#5(GER)\n     te_pa_favor: 12.5 -> 20', text)
+        self.assertIn('owner: country#37(SPA) -> country#5(GER)', text)
+        self.assertIn('== company#9 company_thyssen, owner country#5(GER)\n   new:', text)
+        self.assertIn('3 companies compared: 2 changed, 0 gone, 1 new', text)
+        text = run_probe('--diff', self.path, later, '--companies')[1]
+        self.assertIn('== company#2 company_basic_fabrics, owner country#999(gone)\n   gone (no longer in the save)', text)
+        self.assertIn('4 companies compared: 2 changed, 1 gone, 1 new', text)
+
+
+class ContainerTests(unittest.TestCase):
+    """--containers: the script-container database, by parent and tag."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.path = binary_world()
+
+    def test_records_decode(self):
+        w = scp.ScriptWorld(self.path)
+        self.assertEqual(sorted(w.containers), [2, 3, 4, 5], 'a container with no tag is not read')
+        line = w.containers[2]
+        self.assertEqual((line['tag'], line['parent'], line['parent_kind'], line['parent_tag']),
+                         ('te_pa_ledger', GER, 'country', 'GER'))
+        self.assertEqual(line['vars'], {'te_pa_l_seq': 7.0, 'te_pa_l_size': 0.0, 'te_pa_l_verb': 44.0,
+                                        'te_pa_l_actor': 'company#0'})
+        self.assertEqual(w.show(line['vars']['te_pa_l_actor']), 'company#0(company_krupp/GER)')
+
+    def test_filters_and_table(self):
+        w = scp.ScriptWorld(self.path)
+        ids = lambda **kw: [r['id'] for r in w.select('containers', scp.WorldFilters(**kw))]  # noqa: E731
+        self.assertEqual(ids(), [5, 2, 3, 4], 'by parent tag, then tag, then id')
+        self.assertEqual(ids(owners=['GER'], tag_re='^te_pa_ledger$'), [2, 3])
+        self.assertEqual(ids(tag_re='^te_pa_', sort='te_pa_l_seq'), [3, 2, 4])
+        code, text = run_probe(self.path, '--containers', '--owner', 'GER', '--tag-re', 'ledger', '--var', '^te_pa_l_')
+        lines = text.splitlines()
+        self.assertIn('4 containers, 2 shown', lines[0])
+        self.assertEqual([c.strip() for c in lines[1].split('|')],
+                         ['parent', 'tag', 'id', 'te_pa_l_actor', 'te_pa_l_seq', 'te_pa_l_size', 'te_pa_l_verb'])
+        self.assertEqual([c.strip() for c in lines[2].split('|')],
+                         ['GER', 'te_pa_ledger', '2', 'company#0(company_krupp/GER)', '7', '0', '44'])
+
+    def test_blocks_json_and_diff(self):
+        text = run_probe(self.path, '--containers', '--tag-re', '^te_pa_row$')[1]
+        self.assertIn('container#4 te_pa_row, parent country#37(SPA)', text)
+        self.assertIn('te_pa_r_firm = company#1(company_basic_fabrics/SPA)', text)
+        data = json.loads(run_probe(self.path, '--containers', '--tag-re', '^te_pa_row$', '--json')[1])
+        self.assertEqual(data['containers'], [{'id': 4, 'tag': 'te_pa_row', 'parent': SPA, 'parent_kind': 'country',
+                                               'parent_tag': 'SPA', 'lists': {}, 'vars': {
+                                                   'te_pa_r_favor': -3.25,
+                                                   'te_pa_r_firm': 'company#1(company_basic_fabrics/SPA)'}}])
+        later = binary_world(containers=[WORLD_CONTAINERS[0], (8, 'te_pa_ledger', GER, {'te_pa_l_seq': 9}, ())])
+        text = run_probe('--diff', self.path, later, '--containers', '--tag-re', '^te_pa_ledger$')[1]
+        self.assertIn('== container#3 te_pa_ledger, parent country#5(GER)\n   gone', text)
+        self.assertIn('== container#8 te_pa_ledger, parent country#5(GER)\n   new:', text)
+        self.assertIn('3 containers compared: 0 changed, 1 gone, 1 new', text)
+
+    def test_a_parent_of_id_0_is_saved_with_no_value(self):
+        path = write_save([country(0, 'BEL')], records=[database(0x6553, container(1, 'te_pa_row', 0, {'x': 1}))])
+        rec = scp.ScriptWorld(path).containers[1]
+        self.assertEqual((rec['parent'], rec['parent_tag']), (0, 'BEL'))
+
+
+class PlainTextWorldTests(unittest.TestCase):
+    """A plain-text save (debug mode; the harness's games) reads as its binary twin, record for record."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.binary, cls.text = scp.ScriptWorld(binary_world()), scp.ScriptWorld(text_world())
+
+    def test_the_same_records(self):
+        self.assertEqual((self.text.format, self.text.date, self.text.warnings), ('text', '1882.9.16', []))
+        self.assertEqual(self.text.tags, self.binary.tags)
+        self.assertEqual(self.text.companies, self.binary.companies)
+        self.assertEqual(self.text.containers, self.binary.containers)
+        self.assertEqual(self.text.count, self.binary.count)
+
+    def test_the_command_reads_it(self):
+        path = text_world('cmd_text.v3')
+        code, text = run_probe(path, '--containers', '--tag-re', '^te_pa_ledger$', '--var', '^te_pa_l_seq$')
+        self.assertEqual(code, 0)
+        self.assertIn('4 containers, 2 shown', text)
+        companies = json.loads(run_probe(path, '--companies', '--json')[1])
+        self.assertEqual(companies['format'], 'text')
+        self.assertEqual(companies['companies'][0]['vars']['te_pa_rival'], 'company#1(company_basic_fabrics/SPA)')
+
+    def test_a_container_is_parsed_only_where_its_tag_matches(self):
+        w = scp.ScriptWorld(text_world('tag_text.v3'), companies=False, tag_re=re.compile('^te_pa_row$'))
+        self.assertEqual(list(w.containers), [4])
+        self.assertEqual(w.count['containers'], 4, 'the save holds four tagged containers')
+        self.assertEqual(w.companies[1]['vars'], {}, "a company's variables only for --companies")
+        self.assertEqual(w.show('company#1'), 'company#1(company_basic_fabrics/SPA)')
+
+    def test_a_save_without_the_databases_warns(self):
+        path = Path(_SAVES.name) / 'empty_text.v3'
+        path.write_text('SAV0100c0103046000007b9\nmeta_data={\n}\ndate=1900.1.1\n', encoding='utf-8')
+        w = scp.ScriptWorld(path)
+        self.assertEqual(len(w.warnings), 3)
+        self.assertIn('no company database', ' '.join(w.warnings))
+
+
+class RealBytesTests(unittest.TestCase):
+    """test_pa_save_scan.py's fixture, cut from the 1882 save: two companies and the row container company 0's
+    te_pa_row names. A raw gamestate (as unzip leaves it) reads too."""
+
+    FIXTURE = Path(__file__).resolve().parent / 'test_fixtures' / 'pa_save_scan' / 'rome1882_cut.bin'
+
+    def test_round_trip(self):
+        w = scp.ScriptWorld(self.FIXTURE)
+        self.assertEqual((w.format, sorted(w.companies), sorted(w.containers)), ('gamestate', [0, 1], [44]))
+        self.assertEqual(w.companies[0]['vars']['te_pa_row'], 'container#44')
+        self.assertEqual(w.show(w.containers[44]['vars']['te_pa_r_firm']), 'company#0(company_john_cockerill/gone)')
+        text = run_probe(self.FIXTURE, '--companies', '--var', '^te_pa_(goal|row)$')[1]
+        self.assertIn('2 companies, 2 shown', text)
+        self.assertRegex(text, r'gone +\| company_john_cockerill +\| 0 +\| 5 +\| container#44')
+
+
+class ExpandTests(unittest.TestCase):
+    """--expand: beneath a country, each script container its shown variables and list items name."""
+
+    def setUp(self):
+        self.path = binary_world(lists={'GER': {'te_pa_ledger': ('container', [3, 2, 77])}})
+
+    def test_containers_print_in_list_order(self):
+        code, text = run_probe(self.path, '--tag', 'GER', '--var', '^te_pa_ledger$', '--expand')
+        self.assertEqual(code, 0)
+        self.assertIn('    containers named above (3):\n'
+                      '      te_pa_ledger[0] = container#3 te_pa_ledger, parent country#5(GER)\n'
+                      '        te_pa_l_actor = company#1(company_basic_fabrics/SPA)\n'
+                      '        te_pa_l_seq = 8\n', text)
+        self.assertIn('      te_pa_ledger[1] = container#2 te_pa_ledger', text)
+        self.assertIn('      te_pa_ledger[2] = container#77 (gone)', text)
+        text = run_probe(self.path, '--tag', 'SPA', '--expand')[1]
+        self.assertIn('containers named above: none', text)
+
+    def test_a_country_variable_holding_a_company_or_id_0(self):
+        items = parse_vars(variable('te_pa_firm', ('company', 44)) + ref_without_value('te_pa_first', 'company')
+                           + ref_without_value('te_pa_home', 'country'))
+        self.assertEqual(scp.read_variables(items),
+                         {'te_pa_firm': 'company#44', 'te_pa_first': 'company#0', 'te_pa_home': ('country', 0)})
+
+
+def parse_vars(entries):
+    """The items of a block holding a variable block of these raw entries, as read_variables takes them."""
+    blob = tok(0x1234) + EQ + OPEN + tok(scp.KEY_VARS) + EQ + OPEN + tok(scp.KEY_DATA) + EQ + OPEN + entries \
+        + CLOSE + CLOSE + CLOSE
+    return scp.parse_block(blob, 0)[0]
+
+
+class WorldArgumentTests(unittest.TestCase):
+    """Which flags go together; a plain-text save in the country modes says what reads it."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.path = binary_world()
+
+    def test_refusals(self):
+        for argv in (('--companies', '--tag', 'GER'), ('--companies', '--tag-re', 'x'), ('--containers', '--type', 'x'),
+                     ('--companies', '--containers'), ('--companies', '--expand'), ('--type', 'x'), ('--sort', 'x'),
+                     ('--states', '--expand'), ('--companies', '--states'), ('--containers', '--laws')):
+            with self.subTest(argv=argv), redirect_stdout(io.StringIO()), unittest.mock.patch('sys.stderr', io.StringIO()):
+                with self.assertRaises(SystemExit):
+                    scp.main([self.path, *argv])
+        for argv in (('--json',), ('--sort', 'te_pa_favor')):
+            with self.subTest(argv=argv), redirect_stdout(io.StringIO()), unittest.mock.patch('sys.stderr', io.StringIO()):
+                with self.assertRaises(SystemExit):
+                    scp.main(['--diff', self.path, self.path, '--companies', *argv])
+        with redirect_stdout(io.StringIO()), unittest.mock.patch('sys.stderr', io.StringIO()):
+            with self.assertRaises(SystemExit):
+                scp.main(['--diff', self.path, self.path, '--tag', 'GER', '--expand'])
+
+    def test_a_plain_text_save_in_a_country_mode_points_at_the_flags_that_read_it(self):
+        code, text = run_probe(text_world('country_mode_text.v3'), '--tag', 'GER')
+        self.assertEqual(code, 1)
+        self.assertIn('--companies and --containers read plain-text saves', text)
 
 
 class GoodsOrderTests(unittest.TestCase):
