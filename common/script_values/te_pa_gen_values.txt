@@ -29,6 +29,7 @@ te_pa_gen_relief_lift = 0.1
 te_pa_gen_concession_draw = 0.2
 te_pa_gen_post_colony_growth = 0.25
 te_pa_gen_concession_pull = 2000
+te_pa_gen_camp_mv_cap = 0.25
 
 
 # The lists' version (Plan.version): a stable number for the company types, goods, technologies, laws,
@@ -986,6 +987,16 @@ te_pa_gen_law_tie_chance = {
 	if = {
 		limit = { has_variable = te_pa_g_law_best_ties var:te_pa_g_law_best_ties > 1 }
 		divide = var:te_pa_g_law_best_ties
+	}
+}
+
+# Scope: a company, inside te_pa_gen_labor_law_pick: the same draw among the labor laws tied at Labor Peace's
+# best stance (te_pa_g_labor_best_ties; issue #2169).
+te_pa_gen_labor_tie_chance = {
+	value = 100
+	if = {
+		limit = { has_variable = te_pa_g_labor_best_ties var:te_pa_g_labor_best_ties > 1 }
+		divide = var:te_pa_g_labor_best_ties
 	}
 }
 
@@ -23105,4 +23116,455 @@ te_pa_gen_fv_law_group = {
 	else_if = { limit = { OR = { var:te_pa_fv_law ?= 43 var:te_pa_fv_law ?= 44 var:te_pa_fv_law ?= 45 var:te_pa_fv_law ?= 46 var:te_pa_fv_law ?= 47 var:te_pa_fv_law ?= 48 var:te_pa_fv_law ?= 49 } } value = 10 }  # lawgroup_financial_regulation
 	else_if = { limit = { OR = { var:te_pa_fv_law ?= 50 var:te_pa_fv_law ?= 51 var:te_pa_fv_law ?= 52 var:te_pa_fv_law ?= 53 } } value = 11 }  # lawgroup_electoral_finance
 	else_if = { limit = { OR = { var:te_pa_fv_law ?= 54 var:te_pa_fv_law ?= 55 var:te_pa_fv_law ?= 56 } } value = 12 }  # lawgroup_trade_policy
+}
+
+# The campaign for a law (the third pass's laws track; te_pa_campaign_effects.txt, _triggers.txt and _values.txt call
+# these). A firm that would petition for a law (asks 1, 4 and 5) campaigns for it while it is not ripe, and petitions
+# once the law would probably pass and no strong, angry movement stands against it. Each reading takes one law by its
+# number in the law table, from one of three places: a firm's te_pa_want_law (company scope, its home read through
+# owner: the law it would petition for, written at its turn by te_pa_camp_turn: ripeness), its te_pa_camp_law (the
+# same: its campaign's law, the readings for its page and its money, which an enactment can hold apart from the law it
+# would petition for now) or its country's te_pa_pt_law (country scope: the petition under way, for the petition box
+# and te_pa.4). A law the table signs for no firm has no branch.
+#
+# The chances (te_pa_gen_<want|pt>_chance, the chance an enactment advances at a checkpoint, and
+# te_pa_gen_<want|pt>_stall, the chance it stalls; 0 to 1): the quoted call forms "enactment_chance_for_law(law_type:
+# <law>)" and "stall_chance_for_law(law_type:<law>)" in country scope, which store the exact number (read in game on
+# 2026-11-30, 1836 Britain: Free Trade 0.246 and 0.356, Census Voting 0.305 and 0.098; vanilla's own estimate of a
+# law's chance, law_estimated_pass_chance in negotiation_values.txt, is the first less the second). The block form
+# takes target = law_type:<law>; any other key is accepted silently and reads 0, so test_private_actors_campaign.py
+# holds every read here to these two forms. A law in force or one that cannot be enacted reads 0.05 to advance.
+# The movements (te_pa_gen_<want|pt>_against = { TEST }, te_pa_gen_<want|pt>_mv_<for|against> = { TEST SAVE }): a
+# political movement of the country whose stance on the law, against the law in force in its group
+# (law_enactment_stance), is below neutral (against) or above it (for), and which passes the movement trigger TEST.
+# Scope: a company, its home read through owner. The chance that an enactment of the law numbered by te_pa_want_law advances (its enactment chance)
+# at a checkpoint now, 0 to 1; 0 with no law or one the table signs for no firm.
+te_pa_gen_want_chance = {
+	value = 0
+	if = { limit = { var:te_pa_want_law ?= 1 } owner = { add = "enactment_chance_for_law(law_type:law_traditionalism)" } }
+	else_if = { limit = { var:te_pa_want_law ?= 2 } owner = { add = "enactment_chance_for_law(law_type:law_interventionism)" } }
+	else_if = { limit = { var:te_pa_want_law ?= 3 } owner = { add = "enactment_chance_for_law(law_type:law_agrarianism)" } }
+	else_if = { limit = { var:te_pa_want_law ?= 4 } owner = { add = "enactment_chance_for_law(law_type:law_industry_banned)" } }
+	else_if = { limit = { var:te_pa_want_law ?= 5 } owner = { add = "enactment_chance_for_law(law_type:law_extraction_economy)" } }
+	else_if = { limit = { var:te_pa_want_law ?= 6 } owner = { add = "enactment_chance_for_law(law_type:law_laissez_faire)" } }
+	else_if = { limit = { var:te_pa_want_law ?= 7 } owner = { add = "enactment_chance_for_law(law_type:law_cooperative_ownership)" } }
+	else_if = { limit = { var:te_pa_want_law ?= 8 } owner = { add = "enactment_chance_for_law(law_type:law_command_economy)" } }
+	else_if = { limit = { var:te_pa_want_law ?= 9 } owner = { add = "enactment_chance_for_law(law_type:law_no_workers_rights)" } }
+	else_if = { limit = { var:te_pa_want_law ?= 10 } owner = { add = "enactment_chance_for_law(law_type:law_regulatory_bodies)" } }
+	else_if = { limit = { var:te_pa_want_law ?= 11 } owner = { add = "enactment_chance_for_law(law_type:law_worker_protections)" } }
+	else_if = { limit = { var:te_pa_want_law ?= 12 } owner = { add = "enactment_chance_for_law(law_type:law_child_labor_allowed)" } }
+	else_if = { limit = { var:te_pa_want_law ?= 14 } owner = { add = "enactment_chance_for_law(law_type:law_compulsory_primary_school)" } }
+	else_if = { limit = { var:te_pa_want_law ?= 15 } owner = { add = "enactment_chance_for_law(law_type:law_guild_system)" } }
+	else_if = { limit = { var:te_pa_want_law ?= 16 } owner = { add = "enactment_chance_for_law(law_type:law_combination_acts)" } }
+	else_if = { limit = { var:te_pa_want_law ?= 17 } owner = { add = "enactment_chance_for_law(law_type:law_anti_strike_laws)" } }
+	else_if = { limit = { var:te_pa_want_law ?= 18 } owner = { add = "enactment_chance_for_law(law_type:law_right_to_associate)" } }
+	else_if = { limit = { var:te_pa_want_law ?= 19 } owner = { add = "enactment_chance_for_law(law_type:law_corporatized_unions)" } }
+	else_if = { limit = { var:te_pa_want_law ?= 20 } owner = { add = "enactment_chance_for_law(law_type:law_factory_councils)" } }
+	else_if = { limit = { var:te_pa_want_law ?= 22 } owner = { add = "enactment_chance_for_law(law_type:law_pro_labor_ministry_of_labor)" } }
+	else_if = { limit = { var:te_pa_want_law ?= 23 } owner = { add = "enactment_chance_for_law(law_type:law_pro_capital_ministry_of_labor)" } }
+	else_if = { limit = { var:te_pa_want_law ?= 24 } owner = { add = "enactment_chance_for_law(law_type:law_guilds_chartered_monopolies)" } }
+	else_if = { limit = { var:te_pa_want_law ?= 25 } owner = { add = "enactment_chance_for_law(law_type:law_freedom_of_contract)" } }
+	else_if = { limit = { var:te_pa_want_law ?= 26 } owner = { add = "enactment_chance_for_law(law_type:law_trust_busting)" } }
+	else_if = { limit = { var:te_pa_want_law ?= 27 } owner = { add = "enactment_chance_for_law(law_type:law_regulated_utilities)" } }
+	else_if = { limit = { var:te_pa_want_law ?= 28 } owner = { add = "enactment_chance_for_law(law_type:law_dirigisme)" } }
+	else_if = { limit = { var:te_pa_want_law ?= 29 } owner = { add = "enactment_chance_for_law(law_type:law_command_cooperative_economy)" } }
+	else_if = { limit = { var:te_pa_want_law ?= 31 } owner = { add = "enactment_chance_for_law(law_type:law_fossil_expansion_moratorium)" } }
+	else_if = { limit = { var:te_pa_want_law ?= 32 } owner = { add = "enactment_chance_for_law(law_type:law_managed_fossil_phaseout)" } }
+	else_if = { limit = { var:te_pa_want_law ?= 33 } owner = { add = "enactment_chance_for_law(law_type:law_unrestricted_automation)" } }
+	else_if = { limit = { var:te_pa_want_law ?= 34 } owner = { add = "enactment_chance_for_law(law_type:law_robot_tax)" } }
+	else_if = { limit = { var:te_pa_want_law ?= 35 } owner = { add = "enactment_chance_for_law(law_type:law_human_labor_quotas)" } }
+	else_if = { limit = { var:te_pa_want_law ?= 36 } owner = { add = "enactment_chance_for_law(law_type:law_automation_dividend)" } }
+	else_if = { limit = { var:te_pa_want_law ?= 37 } owner = { add = "enactment_chance_for_law(law_type:law_no_ip_protection)" } }
+	else_if = { limit = { var:te_pa_want_law ?= 38 } owner = { add = "enactment_chance_for_law(law_type:law_creative_commons)" } }
+	else_if = { limit = { var:te_pa_want_law ?= 39 } owner = { add = "enactment_chance_for_law(law_type:law_traditional_ip_protection)" } }
+	else_if = { limit = { var:te_pa_want_law ?= 40 } owner = { add = "enactment_chance_for_law(law_type:law_strict_ip_protection)" } }
+	else_if = { limit = { var:te_pa_want_law ?= 41 } owner = { add = "enactment_chance_for_law(law_type:law_open_source_innovation)" } }
+	else_if = { limit = { var:te_pa_want_law ?= 42 } owner = { add = "enactment_chance_for_law(law_type:law_state_intellectual_property)" } }
+	else_if = { limit = { var:te_pa_want_law ?= 43 } owner = { add = "enactment_chance_for_law(law_type:law_unregulated_banking)" } }
+	else_if = { limit = { var:te_pa_want_law ?= 44 } owner = { add = "enactment_chance_for_law(law_type:law_free_mutual_banking)" } }
+	else_if = { limit = { var:te_pa_want_law ?= 45 } owner = { add = "enactment_chance_for_law(law_type:law_universal_banking_light_prudence)" } }
+	else_if = { limit = { var:te_pa_want_law ?= 46 } owner = { add = "enactment_chance_for_law(law_type:law_prudential_narrow_banking)" } }
+	else_if = { limit = { var:te_pa_want_law ?= 47 } owner = { add = "enactment_chance_for_law(law_type:law_directed_credit_development_banks)" } }
+	else_if = { limit = { var:te_pa_want_law ?= 48 } owner = { add = "enactment_chance_for_law(law_type:law_state_owned_banking)" } }
+	else_if = { limit = { var:te_pa_want_law ?= 51 } owner = { add = "enactment_chance_for_law(law_type:law_unregulated_donations)" } }
+	else_if = { limit = { var:te_pa_want_law ?= 52 } owner = { add = "enactment_chance_for_law(law_type:law_donation_limits)" } }
+	else_if = { limit = { var:te_pa_want_law ?= 53 } owner = { add = "enactment_chance_for_law(law_type:law_publicly_funded_elections)" } }
+	else_if = { limit = { var:te_pa_want_law ?= 54 } owner = { add = "enactment_chance_for_law(law_type:law_free_trade)" } }
+	else_if = { limit = { var:te_pa_want_law ?= 55 } owner = { add = "enactment_chance_for_law(law_type:law_protectionism)" } }
+	else_if = { limit = { var:te_pa_want_law ?= 56 } owner = { add = "enactment_chance_for_law(law_type:law_mercantilism)" } }
+}
+
+# Scope: a company, its home read through owner. The chance that an enactment of the law numbered by te_pa_want_law stalls (its stall chance)
+# at a checkpoint now, 0 to 1; 0 with no law or one the table signs for no firm.
+te_pa_gen_want_stall = {
+	value = 0
+	if = { limit = { var:te_pa_want_law ?= 1 } owner = { add = "stall_chance_for_law(law_type:law_traditionalism)" } }
+	else_if = { limit = { var:te_pa_want_law ?= 2 } owner = { add = "stall_chance_for_law(law_type:law_interventionism)" } }
+	else_if = { limit = { var:te_pa_want_law ?= 3 } owner = { add = "stall_chance_for_law(law_type:law_agrarianism)" } }
+	else_if = { limit = { var:te_pa_want_law ?= 4 } owner = { add = "stall_chance_for_law(law_type:law_industry_banned)" } }
+	else_if = { limit = { var:te_pa_want_law ?= 5 } owner = { add = "stall_chance_for_law(law_type:law_extraction_economy)" } }
+	else_if = { limit = { var:te_pa_want_law ?= 6 } owner = { add = "stall_chance_for_law(law_type:law_laissez_faire)" } }
+	else_if = { limit = { var:te_pa_want_law ?= 7 } owner = { add = "stall_chance_for_law(law_type:law_cooperative_ownership)" } }
+	else_if = { limit = { var:te_pa_want_law ?= 8 } owner = { add = "stall_chance_for_law(law_type:law_command_economy)" } }
+	else_if = { limit = { var:te_pa_want_law ?= 9 } owner = { add = "stall_chance_for_law(law_type:law_no_workers_rights)" } }
+	else_if = { limit = { var:te_pa_want_law ?= 10 } owner = { add = "stall_chance_for_law(law_type:law_regulatory_bodies)" } }
+	else_if = { limit = { var:te_pa_want_law ?= 11 } owner = { add = "stall_chance_for_law(law_type:law_worker_protections)" } }
+	else_if = { limit = { var:te_pa_want_law ?= 12 } owner = { add = "stall_chance_for_law(law_type:law_child_labor_allowed)" } }
+	else_if = { limit = { var:te_pa_want_law ?= 14 } owner = { add = "stall_chance_for_law(law_type:law_compulsory_primary_school)" } }
+	else_if = { limit = { var:te_pa_want_law ?= 15 } owner = { add = "stall_chance_for_law(law_type:law_guild_system)" } }
+	else_if = { limit = { var:te_pa_want_law ?= 16 } owner = { add = "stall_chance_for_law(law_type:law_combination_acts)" } }
+	else_if = { limit = { var:te_pa_want_law ?= 17 } owner = { add = "stall_chance_for_law(law_type:law_anti_strike_laws)" } }
+	else_if = { limit = { var:te_pa_want_law ?= 18 } owner = { add = "stall_chance_for_law(law_type:law_right_to_associate)" } }
+	else_if = { limit = { var:te_pa_want_law ?= 19 } owner = { add = "stall_chance_for_law(law_type:law_corporatized_unions)" } }
+	else_if = { limit = { var:te_pa_want_law ?= 20 } owner = { add = "stall_chance_for_law(law_type:law_factory_councils)" } }
+	else_if = { limit = { var:te_pa_want_law ?= 22 } owner = { add = "stall_chance_for_law(law_type:law_pro_labor_ministry_of_labor)" } }
+	else_if = { limit = { var:te_pa_want_law ?= 23 } owner = { add = "stall_chance_for_law(law_type:law_pro_capital_ministry_of_labor)" } }
+	else_if = { limit = { var:te_pa_want_law ?= 24 } owner = { add = "stall_chance_for_law(law_type:law_guilds_chartered_monopolies)" } }
+	else_if = { limit = { var:te_pa_want_law ?= 25 } owner = { add = "stall_chance_for_law(law_type:law_freedom_of_contract)" } }
+	else_if = { limit = { var:te_pa_want_law ?= 26 } owner = { add = "stall_chance_for_law(law_type:law_trust_busting)" } }
+	else_if = { limit = { var:te_pa_want_law ?= 27 } owner = { add = "stall_chance_for_law(law_type:law_regulated_utilities)" } }
+	else_if = { limit = { var:te_pa_want_law ?= 28 } owner = { add = "stall_chance_for_law(law_type:law_dirigisme)" } }
+	else_if = { limit = { var:te_pa_want_law ?= 29 } owner = { add = "stall_chance_for_law(law_type:law_command_cooperative_economy)" } }
+	else_if = { limit = { var:te_pa_want_law ?= 31 } owner = { add = "stall_chance_for_law(law_type:law_fossil_expansion_moratorium)" } }
+	else_if = { limit = { var:te_pa_want_law ?= 32 } owner = { add = "stall_chance_for_law(law_type:law_managed_fossil_phaseout)" } }
+	else_if = { limit = { var:te_pa_want_law ?= 33 } owner = { add = "stall_chance_for_law(law_type:law_unrestricted_automation)" } }
+	else_if = { limit = { var:te_pa_want_law ?= 34 } owner = { add = "stall_chance_for_law(law_type:law_robot_tax)" } }
+	else_if = { limit = { var:te_pa_want_law ?= 35 } owner = { add = "stall_chance_for_law(law_type:law_human_labor_quotas)" } }
+	else_if = { limit = { var:te_pa_want_law ?= 36 } owner = { add = "stall_chance_for_law(law_type:law_automation_dividend)" } }
+	else_if = { limit = { var:te_pa_want_law ?= 37 } owner = { add = "stall_chance_for_law(law_type:law_no_ip_protection)" } }
+	else_if = { limit = { var:te_pa_want_law ?= 38 } owner = { add = "stall_chance_for_law(law_type:law_creative_commons)" } }
+	else_if = { limit = { var:te_pa_want_law ?= 39 } owner = { add = "stall_chance_for_law(law_type:law_traditional_ip_protection)" } }
+	else_if = { limit = { var:te_pa_want_law ?= 40 } owner = { add = "stall_chance_for_law(law_type:law_strict_ip_protection)" } }
+	else_if = { limit = { var:te_pa_want_law ?= 41 } owner = { add = "stall_chance_for_law(law_type:law_open_source_innovation)" } }
+	else_if = { limit = { var:te_pa_want_law ?= 42 } owner = { add = "stall_chance_for_law(law_type:law_state_intellectual_property)" } }
+	else_if = { limit = { var:te_pa_want_law ?= 43 } owner = { add = "stall_chance_for_law(law_type:law_unregulated_banking)" } }
+	else_if = { limit = { var:te_pa_want_law ?= 44 } owner = { add = "stall_chance_for_law(law_type:law_free_mutual_banking)" } }
+	else_if = { limit = { var:te_pa_want_law ?= 45 } owner = { add = "stall_chance_for_law(law_type:law_universal_banking_light_prudence)" } }
+	else_if = { limit = { var:te_pa_want_law ?= 46 } owner = { add = "stall_chance_for_law(law_type:law_prudential_narrow_banking)" } }
+	else_if = { limit = { var:te_pa_want_law ?= 47 } owner = { add = "stall_chance_for_law(law_type:law_directed_credit_development_banks)" } }
+	else_if = { limit = { var:te_pa_want_law ?= 48 } owner = { add = "stall_chance_for_law(law_type:law_state_owned_banking)" } }
+	else_if = { limit = { var:te_pa_want_law ?= 51 } owner = { add = "stall_chance_for_law(law_type:law_unregulated_donations)" } }
+	else_if = { limit = { var:te_pa_want_law ?= 52 } owner = { add = "stall_chance_for_law(law_type:law_donation_limits)" } }
+	else_if = { limit = { var:te_pa_want_law ?= 53 } owner = { add = "stall_chance_for_law(law_type:law_publicly_funded_elections)" } }
+	else_if = { limit = { var:te_pa_want_law ?= 54 } owner = { add = "stall_chance_for_law(law_type:law_free_trade)" } }
+	else_if = { limit = { var:te_pa_want_law ?= 55 } owner = { add = "stall_chance_for_law(law_type:law_protectionism)" } }
+	else_if = { limit = { var:te_pa_want_law ?= 56 } owner = { add = "stall_chance_for_law(law_type:law_mercantilism)" } }
+}
+
+# Scope: a company, its home read through owner. The chance that an enactment of the law numbered by te_pa_camp_law advances (its enactment chance)
+# at a checkpoint now, 0 to 1; 0 with no law or one the table signs for no firm.
+te_pa_gen_camp_chance = {
+	value = 0
+	if = { limit = { var:te_pa_camp_law ?= 1 } owner = { add = "enactment_chance_for_law(law_type:law_traditionalism)" } }
+	else_if = { limit = { var:te_pa_camp_law ?= 2 } owner = { add = "enactment_chance_for_law(law_type:law_interventionism)" } }
+	else_if = { limit = { var:te_pa_camp_law ?= 3 } owner = { add = "enactment_chance_for_law(law_type:law_agrarianism)" } }
+	else_if = { limit = { var:te_pa_camp_law ?= 4 } owner = { add = "enactment_chance_for_law(law_type:law_industry_banned)" } }
+	else_if = { limit = { var:te_pa_camp_law ?= 5 } owner = { add = "enactment_chance_for_law(law_type:law_extraction_economy)" } }
+	else_if = { limit = { var:te_pa_camp_law ?= 6 } owner = { add = "enactment_chance_for_law(law_type:law_laissez_faire)" } }
+	else_if = { limit = { var:te_pa_camp_law ?= 7 } owner = { add = "enactment_chance_for_law(law_type:law_cooperative_ownership)" } }
+	else_if = { limit = { var:te_pa_camp_law ?= 8 } owner = { add = "enactment_chance_for_law(law_type:law_command_economy)" } }
+	else_if = { limit = { var:te_pa_camp_law ?= 9 } owner = { add = "enactment_chance_for_law(law_type:law_no_workers_rights)" } }
+	else_if = { limit = { var:te_pa_camp_law ?= 10 } owner = { add = "enactment_chance_for_law(law_type:law_regulatory_bodies)" } }
+	else_if = { limit = { var:te_pa_camp_law ?= 11 } owner = { add = "enactment_chance_for_law(law_type:law_worker_protections)" } }
+	else_if = { limit = { var:te_pa_camp_law ?= 12 } owner = { add = "enactment_chance_for_law(law_type:law_child_labor_allowed)" } }
+	else_if = { limit = { var:te_pa_camp_law ?= 14 } owner = { add = "enactment_chance_for_law(law_type:law_compulsory_primary_school)" } }
+	else_if = { limit = { var:te_pa_camp_law ?= 15 } owner = { add = "enactment_chance_for_law(law_type:law_guild_system)" } }
+	else_if = { limit = { var:te_pa_camp_law ?= 16 } owner = { add = "enactment_chance_for_law(law_type:law_combination_acts)" } }
+	else_if = { limit = { var:te_pa_camp_law ?= 17 } owner = { add = "enactment_chance_for_law(law_type:law_anti_strike_laws)" } }
+	else_if = { limit = { var:te_pa_camp_law ?= 18 } owner = { add = "enactment_chance_for_law(law_type:law_right_to_associate)" } }
+	else_if = { limit = { var:te_pa_camp_law ?= 19 } owner = { add = "enactment_chance_for_law(law_type:law_corporatized_unions)" } }
+	else_if = { limit = { var:te_pa_camp_law ?= 20 } owner = { add = "enactment_chance_for_law(law_type:law_factory_councils)" } }
+	else_if = { limit = { var:te_pa_camp_law ?= 22 } owner = { add = "enactment_chance_for_law(law_type:law_pro_labor_ministry_of_labor)" } }
+	else_if = { limit = { var:te_pa_camp_law ?= 23 } owner = { add = "enactment_chance_for_law(law_type:law_pro_capital_ministry_of_labor)" } }
+	else_if = { limit = { var:te_pa_camp_law ?= 24 } owner = { add = "enactment_chance_for_law(law_type:law_guilds_chartered_monopolies)" } }
+	else_if = { limit = { var:te_pa_camp_law ?= 25 } owner = { add = "enactment_chance_for_law(law_type:law_freedom_of_contract)" } }
+	else_if = { limit = { var:te_pa_camp_law ?= 26 } owner = { add = "enactment_chance_for_law(law_type:law_trust_busting)" } }
+	else_if = { limit = { var:te_pa_camp_law ?= 27 } owner = { add = "enactment_chance_for_law(law_type:law_regulated_utilities)" } }
+	else_if = { limit = { var:te_pa_camp_law ?= 28 } owner = { add = "enactment_chance_for_law(law_type:law_dirigisme)" } }
+	else_if = { limit = { var:te_pa_camp_law ?= 29 } owner = { add = "enactment_chance_for_law(law_type:law_command_cooperative_economy)" } }
+	else_if = { limit = { var:te_pa_camp_law ?= 31 } owner = { add = "enactment_chance_for_law(law_type:law_fossil_expansion_moratorium)" } }
+	else_if = { limit = { var:te_pa_camp_law ?= 32 } owner = { add = "enactment_chance_for_law(law_type:law_managed_fossil_phaseout)" } }
+	else_if = { limit = { var:te_pa_camp_law ?= 33 } owner = { add = "enactment_chance_for_law(law_type:law_unrestricted_automation)" } }
+	else_if = { limit = { var:te_pa_camp_law ?= 34 } owner = { add = "enactment_chance_for_law(law_type:law_robot_tax)" } }
+	else_if = { limit = { var:te_pa_camp_law ?= 35 } owner = { add = "enactment_chance_for_law(law_type:law_human_labor_quotas)" } }
+	else_if = { limit = { var:te_pa_camp_law ?= 36 } owner = { add = "enactment_chance_for_law(law_type:law_automation_dividend)" } }
+	else_if = { limit = { var:te_pa_camp_law ?= 37 } owner = { add = "enactment_chance_for_law(law_type:law_no_ip_protection)" } }
+	else_if = { limit = { var:te_pa_camp_law ?= 38 } owner = { add = "enactment_chance_for_law(law_type:law_creative_commons)" } }
+	else_if = { limit = { var:te_pa_camp_law ?= 39 } owner = { add = "enactment_chance_for_law(law_type:law_traditional_ip_protection)" } }
+	else_if = { limit = { var:te_pa_camp_law ?= 40 } owner = { add = "enactment_chance_for_law(law_type:law_strict_ip_protection)" } }
+	else_if = { limit = { var:te_pa_camp_law ?= 41 } owner = { add = "enactment_chance_for_law(law_type:law_open_source_innovation)" } }
+	else_if = { limit = { var:te_pa_camp_law ?= 42 } owner = { add = "enactment_chance_for_law(law_type:law_state_intellectual_property)" } }
+	else_if = { limit = { var:te_pa_camp_law ?= 43 } owner = { add = "enactment_chance_for_law(law_type:law_unregulated_banking)" } }
+	else_if = { limit = { var:te_pa_camp_law ?= 44 } owner = { add = "enactment_chance_for_law(law_type:law_free_mutual_banking)" } }
+	else_if = { limit = { var:te_pa_camp_law ?= 45 } owner = { add = "enactment_chance_for_law(law_type:law_universal_banking_light_prudence)" } }
+	else_if = { limit = { var:te_pa_camp_law ?= 46 } owner = { add = "enactment_chance_for_law(law_type:law_prudential_narrow_banking)" } }
+	else_if = { limit = { var:te_pa_camp_law ?= 47 } owner = { add = "enactment_chance_for_law(law_type:law_directed_credit_development_banks)" } }
+	else_if = { limit = { var:te_pa_camp_law ?= 48 } owner = { add = "enactment_chance_for_law(law_type:law_state_owned_banking)" } }
+	else_if = { limit = { var:te_pa_camp_law ?= 51 } owner = { add = "enactment_chance_for_law(law_type:law_unregulated_donations)" } }
+	else_if = { limit = { var:te_pa_camp_law ?= 52 } owner = { add = "enactment_chance_for_law(law_type:law_donation_limits)" } }
+	else_if = { limit = { var:te_pa_camp_law ?= 53 } owner = { add = "enactment_chance_for_law(law_type:law_publicly_funded_elections)" } }
+	else_if = { limit = { var:te_pa_camp_law ?= 54 } owner = { add = "enactment_chance_for_law(law_type:law_free_trade)" } }
+	else_if = { limit = { var:te_pa_camp_law ?= 55 } owner = { add = "enactment_chance_for_law(law_type:law_protectionism)" } }
+	else_if = { limit = { var:te_pa_camp_law ?= 56 } owner = { add = "enactment_chance_for_law(law_type:law_mercantilism)" } }
+}
+
+# Scope: a company, its home read through owner. The chance that an enactment of the law numbered by te_pa_camp_law stalls (its stall chance)
+# at a checkpoint now, 0 to 1; 0 with no law or one the table signs for no firm.
+te_pa_gen_camp_stall = {
+	value = 0
+	if = { limit = { var:te_pa_camp_law ?= 1 } owner = { add = "stall_chance_for_law(law_type:law_traditionalism)" } }
+	else_if = { limit = { var:te_pa_camp_law ?= 2 } owner = { add = "stall_chance_for_law(law_type:law_interventionism)" } }
+	else_if = { limit = { var:te_pa_camp_law ?= 3 } owner = { add = "stall_chance_for_law(law_type:law_agrarianism)" } }
+	else_if = { limit = { var:te_pa_camp_law ?= 4 } owner = { add = "stall_chance_for_law(law_type:law_industry_banned)" } }
+	else_if = { limit = { var:te_pa_camp_law ?= 5 } owner = { add = "stall_chance_for_law(law_type:law_extraction_economy)" } }
+	else_if = { limit = { var:te_pa_camp_law ?= 6 } owner = { add = "stall_chance_for_law(law_type:law_laissez_faire)" } }
+	else_if = { limit = { var:te_pa_camp_law ?= 7 } owner = { add = "stall_chance_for_law(law_type:law_cooperative_ownership)" } }
+	else_if = { limit = { var:te_pa_camp_law ?= 8 } owner = { add = "stall_chance_for_law(law_type:law_command_economy)" } }
+	else_if = { limit = { var:te_pa_camp_law ?= 9 } owner = { add = "stall_chance_for_law(law_type:law_no_workers_rights)" } }
+	else_if = { limit = { var:te_pa_camp_law ?= 10 } owner = { add = "stall_chance_for_law(law_type:law_regulatory_bodies)" } }
+	else_if = { limit = { var:te_pa_camp_law ?= 11 } owner = { add = "stall_chance_for_law(law_type:law_worker_protections)" } }
+	else_if = { limit = { var:te_pa_camp_law ?= 12 } owner = { add = "stall_chance_for_law(law_type:law_child_labor_allowed)" } }
+	else_if = { limit = { var:te_pa_camp_law ?= 14 } owner = { add = "stall_chance_for_law(law_type:law_compulsory_primary_school)" } }
+	else_if = { limit = { var:te_pa_camp_law ?= 15 } owner = { add = "stall_chance_for_law(law_type:law_guild_system)" } }
+	else_if = { limit = { var:te_pa_camp_law ?= 16 } owner = { add = "stall_chance_for_law(law_type:law_combination_acts)" } }
+	else_if = { limit = { var:te_pa_camp_law ?= 17 } owner = { add = "stall_chance_for_law(law_type:law_anti_strike_laws)" } }
+	else_if = { limit = { var:te_pa_camp_law ?= 18 } owner = { add = "stall_chance_for_law(law_type:law_right_to_associate)" } }
+	else_if = { limit = { var:te_pa_camp_law ?= 19 } owner = { add = "stall_chance_for_law(law_type:law_corporatized_unions)" } }
+	else_if = { limit = { var:te_pa_camp_law ?= 20 } owner = { add = "stall_chance_for_law(law_type:law_factory_councils)" } }
+	else_if = { limit = { var:te_pa_camp_law ?= 22 } owner = { add = "stall_chance_for_law(law_type:law_pro_labor_ministry_of_labor)" } }
+	else_if = { limit = { var:te_pa_camp_law ?= 23 } owner = { add = "stall_chance_for_law(law_type:law_pro_capital_ministry_of_labor)" } }
+	else_if = { limit = { var:te_pa_camp_law ?= 24 } owner = { add = "stall_chance_for_law(law_type:law_guilds_chartered_monopolies)" } }
+	else_if = { limit = { var:te_pa_camp_law ?= 25 } owner = { add = "stall_chance_for_law(law_type:law_freedom_of_contract)" } }
+	else_if = { limit = { var:te_pa_camp_law ?= 26 } owner = { add = "stall_chance_for_law(law_type:law_trust_busting)" } }
+	else_if = { limit = { var:te_pa_camp_law ?= 27 } owner = { add = "stall_chance_for_law(law_type:law_regulated_utilities)" } }
+	else_if = { limit = { var:te_pa_camp_law ?= 28 } owner = { add = "stall_chance_for_law(law_type:law_dirigisme)" } }
+	else_if = { limit = { var:te_pa_camp_law ?= 29 } owner = { add = "stall_chance_for_law(law_type:law_command_cooperative_economy)" } }
+	else_if = { limit = { var:te_pa_camp_law ?= 31 } owner = { add = "stall_chance_for_law(law_type:law_fossil_expansion_moratorium)" } }
+	else_if = { limit = { var:te_pa_camp_law ?= 32 } owner = { add = "stall_chance_for_law(law_type:law_managed_fossil_phaseout)" } }
+	else_if = { limit = { var:te_pa_camp_law ?= 33 } owner = { add = "stall_chance_for_law(law_type:law_unrestricted_automation)" } }
+	else_if = { limit = { var:te_pa_camp_law ?= 34 } owner = { add = "stall_chance_for_law(law_type:law_robot_tax)" } }
+	else_if = { limit = { var:te_pa_camp_law ?= 35 } owner = { add = "stall_chance_for_law(law_type:law_human_labor_quotas)" } }
+	else_if = { limit = { var:te_pa_camp_law ?= 36 } owner = { add = "stall_chance_for_law(law_type:law_automation_dividend)" } }
+	else_if = { limit = { var:te_pa_camp_law ?= 37 } owner = { add = "stall_chance_for_law(law_type:law_no_ip_protection)" } }
+	else_if = { limit = { var:te_pa_camp_law ?= 38 } owner = { add = "stall_chance_for_law(law_type:law_creative_commons)" } }
+	else_if = { limit = { var:te_pa_camp_law ?= 39 } owner = { add = "stall_chance_for_law(law_type:law_traditional_ip_protection)" } }
+	else_if = { limit = { var:te_pa_camp_law ?= 40 } owner = { add = "stall_chance_for_law(law_type:law_strict_ip_protection)" } }
+	else_if = { limit = { var:te_pa_camp_law ?= 41 } owner = { add = "stall_chance_for_law(law_type:law_open_source_innovation)" } }
+	else_if = { limit = { var:te_pa_camp_law ?= 42 } owner = { add = "stall_chance_for_law(law_type:law_state_intellectual_property)" } }
+	else_if = { limit = { var:te_pa_camp_law ?= 43 } owner = { add = "stall_chance_for_law(law_type:law_unregulated_banking)" } }
+	else_if = { limit = { var:te_pa_camp_law ?= 44 } owner = { add = "stall_chance_for_law(law_type:law_free_mutual_banking)" } }
+	else_if = { limit = { var:te_pa_camp_law ?= 45 } owner = { add = "stall_chance_for_law(law_type:law_universal_banking_light_prudence)" } }
+	else_if = { limit = { var:te_pa_camp_law ?= 46 } owner = { add = "stall_chance_for_law(law_type:law_prudential_narrow_banking)" } }
+	else_if = { limit = { var:te_pa_camp_law ?= 47 } owner = { add = "stall_chance_for_law(law_type:law_directed_credit_development_banks)" } }
+	else_if = { limit = { var:te_pa_camp_law ?= 48 } owner = { add = "stall_chance_for_law(law_type:law_state_owned_banking)" } }
+	else_if = { limit = { var:te_pa_camp_law ?= 51 } owner = { add = "stall_chance_for_law(law_type:law_unregulated_donations)" } }
+	else_if = { limit = { var:te_pa_camp_law ?= 52 } owner = { add = "stall_chance_for_law(law_type:law_donation_limits)" } }
+	else_if = { limit = { var:te_pa_camp_law ?= 53 } owner = { add = "stall_chance_for_law(law_type:law_publicly_funded_elections)" } }
+	else_if = { limit = { var:te_pa_camp_law ?= 54 } owner = { add = "stall_chance_for_law(law_type:law_free_trade)" } }
+	else_if = { limit = { var:te_pa_camp_law ?= 55 } owner = { add = "stall_chance_for_law(law_type:law_protectionism)" } }
+	else_if = { limit = { var:te_pa_camp_law ?= 56 } owner = { add = "stall_chance_for_law(law_type:law_mercantilism)" } }
+}
+
+# Scope: a country. The chance that an enactment of the law numbered by te_pa_pt_law advances (its enactment chance)
+# at a checkpoint now, 0 to 1; 0 with no law or one the table signs for no firm.
+te_pa_gen_pt_chance = {
+	value = 0
+	if = { limit = { var:te_pa_pt_law ?= 1 } add = "enactment_chance_for_law(law_type:law_traditionalism)" }
+	else_if = { limit = { var:te_pa_pt_law ?= 2 } add = "enactment_chance_for_law(law_type:law_interventionism)" }
+	else_if = { limit = { var:te_pa_pt_law ?= 3 } add = "enactment_chance_for_law(law_type:law_agrarianism)" }
+	else_if = { limit = { var:te_pa_pt_law ?= 4 } add = "enactment_chance_for_law(law_type:law_industry_banned)" }
+	else_if = { limit = { var:te_pa_pt_law ?= 5 } add = "enactment_chance_for_law(law_type:law_extraction_economy)" }
+	else_if = { limit = { var:te_pa_pt_law ?= 6 } add = "enactment_chance_for_law(law_type:law_laissez_faire)" }
+	else_if = { limit = { var:te_pa_pt_law ?= 7 } add = "enactment_chance_for_law(law_type:law_cooperative_ownership)" }
+	else_if = { limit = { var:te_pa_pt_law ?= 8 } add = "enactment_chance_for_law(law_type:law_command_economy)" }
+	else_if = { limit = { var:te_pa_pt_law ?= 9 } add = "enactment_chance_for_law(law_type:law_no_workers_rights)" }
+	else_if = { limit = { var:te_pa_pt_law ?= 10 } add = "enactment_chance_for_law(law_type:law_regulatory_bodies)" }
+	else_if = { limit = { var:te_pa_pt_law ?= 11 } add = "enactment_chance_for_law(law_type:law_worker_protections)" }
+	else_if = { limit = { var:te_pa_pt_law ?= 12 } add = "enactment_chance_for_law(law_type:law_child_labor_allowed)" }
+	else_if = { limit = { var:te_pa_pt_law ?= 14 } add = "enactment_chance_for_law(law_type:law_compulsory_primary_school)" }
+	else_if = { limit = { var:te_pa_pt_law ?= 15 } add = "enactment_chance_for_law(law_type:law_guild_system)" }
+	else_if = { limit = { var:te_pa_pt_law ?= 16 } add = "enactment_chance_for_law(law_type:law_combination_acts)" }
+	else_if = { limit = { var:te_pa_pt_law ?= 17 } add = "enactment_chance_for_law(law_type:law_anti_strike_laws)" }
+	else_if = { limit = { var:te_pa_pt_law ?= 18 } add = "enactment_chance_for_law(law_type:law_right_to_associate)" }
+	else_if = { limit = { var:te_pa_pt_law ?= 19 } add = "enactment_chance_for_law(law_type:law_corporatized_unions)" }
+	else_if = { limit = { var:te_pa_pt_law ?= 20 } add = "enactment_chance_for_law(law_type:law_factory_councils)" }
+	else_if = { limit = { var:te_pa_pt_law ?= 22 } add = "enactment_chance_for_law(law_type:law_pro_labor_ministry_of_labor)" }
+	else_if = { limit = { var:te_pa_pt_law ?= 23 } add = "enactment_chance_for_law(law_type:law_pro_capital_ministry_of_labor)" }
+	else_if = { limit = { var:te_pa_pt_law ?= 24 } add = "enactment_chance_for_law(law_type:law_guilds_chartered_monopolies)" }
+	else_if = { limit = { var:te_pa_pt_law ?= 25 } add = "enactment_chance_for_law(law_type:law_freedom_of_contract)" }
+	else_if = { limit = { var:te_pa_pt_law ?= 26 } add = "enactment_chance_for_law(law_type:law_trust_busting)" }
+	else_if = { limit = { var:te_pa_pt_law ?= 27 } add = "enactment_chance_for_law(law_type:law_regulated_utilities)" }
+	else_if = { limit = { var:te_pa_pt_law ?= 28 } add = "enactment_chance_for_law(law_type:law_dirigisme)" }
+	else_if = { limit = { var:te_pa_pt_law ?= 29 } add = "enactment_chance_for_law(law_type:law_command_cooperative_economy)" }
+	else_if = { limit = { var:te_pa_pt_law ?= 31 } add = "enactment_chance_for_law(law_type:law_fossil_expansion_moratorium)" }
+	else_if = { limit = { var:te_pa_pt_law ?= 32 } add = "enactment_chance_for_law(law_type:law_managed_fossil_phaseout)" }
+	else_if = { limit = { var:te_pa_pt_law ?= 33 } add = "enactment_chance_for_law(law_type:law_unrestricted_automation)" }
+	else_if = { limit = { var:te_pa_pt_law ?= 34 } add = "enactment_chance_for_law(law_type:law_robot_tax)" }
+	else_if = { limit = { var:te_pa_pt_law ?= 35 } add = "enactment_chance_for_law(law_type:law_human_labor_quotas)" }
+	else_if = { limit = { var:te_pa_pt_law ?= 36 } add = "enactment_chance_for_law(law_type:law_automation_dividend)" }
+	else_if = { limit = { var:te_pa_pt_law ?= 37 } add = "enactment_chance_for_law(law_type:law_no_ip_protection)" }
+	else_if = { limit = { var:te_pa_pt_law ?= 38 } add = "enactment_chance_for_law(law_type:law_creative_commons)" }
+	else_if = { limit = { var:te_pa_pt_law ?= 39 } add = "enactment_chance_for_law(law_type:law_traditional_ip_protection)" }
+	else_if = { limit = { var:te_pa_pt_law ?= 40 } add = "enactment_chance_for_law(law_type:law_strict_ip_protection)" }
+	else_if = { limit = { var:te_pa_pt_law ?= 41 } add = "enactment_chance_for_law(law_type:law_open_source_innovation)" }
+	else_if = { limit = { var:te_pa_pt_law ?= 42 } add = "enactment_chance_for_law(law_type:law_state_intellectual_property)" }
+	else_if = { limit = { var:te_pa_pt_law ?= 43 } add = "enactment_chance_for_law(law_type:law_unregulated_banking)" }
+	else_if = { limit = { var:te_pa_pt_law ?= 44 } add = "enactment_chance_for_law(law_type:law_free_mutual_banking)" }
+	else_if = { limit = { var:te_pa_pt_law ?= 45 } add = "enactment_chance_for_law(law_type:law_universal_banking_light_prudence)" }
+	else_if = { limit = { var:te_pa_pt_law ?= 46 } add = "enactment_chance_for_law(law_type:law_prudential_narrow_banking)" }
+	else_if = { limit = { var:te_pa_pt_law ?= 47 } add = "enactment_chance_for_law(law_type:law_directed_credit_development_banks)" }
+	else_if = { limit = { var:te_pa_pt_law ?= 48 } add = "enactment_chance_for_law(law_type:law_state_owned_banking)" }
+	else_if = { limit = { var:te_pa_pt_law ?= 51 } add = "enactment_chance_for_law(law_type:law_unregulated_donations)" }
+	else_if = { limit = { var:te_pa_pt_law ?= 52 } add = "enactment_chance_for_law(law_type:law_donation_limits)" }
+	else_if = { limit = { var:te_pa_pt_law ?= 53 } add = "enactment_chance_for_law(law_type:law_publicly_funded_elections)" }
+	else_if = { limit = { var:te_pa_pt_law ?= 54 } add = "enactment_chance_for_law(law_type:law_free_trade)" }
+	else_if = { limit = { var:te_pa_pt_law ?= 55 } add = "enactment_chance_for_law(law_type:law_protectionism)" }
+	else_if = { limit = { var:te_pa_pt_law ?= 56 } add = "enactment_chance_for_law(law_type:law_mercantilism)" }
+}
+
+# Scope: a country. The chance that an enactment of the law numbered by te_pa_pt_law stalls (its stall chance)
+# at a checkpoint now, 0 to 1; 0 with no law or one the table signs for no firm.
+te_pa_gen_pt_stall = {
+	value = 0
+	if = { limit = { var:te_pa_pt_law ?= 1 } add = "stall_chance_for_law(law_type:law_traditionalism)" }
+	else_if = { limit = { var:te_pa_pt_law ?= 2 } add = "stall_chance_for_law(law_type:law_interventionism)" }
+	else_if = { limit = { var:te_pa_pt_law ?= 3 } add = "stall_chance_for_law(law_type:law_agrarianism)" }
+	else_if = { limit = { var:te_pa_pt_law ?= 4 } add = "stall_chance_for_law(law_type:law_industry_banned)" }
+	else_if = { limit = { var:te_pa_pt_law ?= 5 } add = "stall_chance_for_law(law_type:law_extraction_economy)" }
+	else_if = { limit = { var:te_pa_pt_law ?= 6 } add = "stall_chance_for_law(law_type:law_laissez_faire)" }
+	else_if = { limit = { var:te_pa_pt_law ?= 7 } add = "stall_chance_for_law(law_type:law_cooperative_ownership)" }
+	else_if = { limit = { var:te_pa_pt_law ?= 8 } add = "stall_chance_for_law(law_type:law_command_economy)" }
+	else_if = { limit = { var:te_pa_pt_law ?= 9 } add = "stall_chance_for_law(law_type:law_no_workers_rights)" }
+	else_if = { limit = { var:te_pa_pt_law ?= 10 } add = "stall_chance_for_law(law_type:law_regulatory_bodies)" }
+	else_if = { limit = { var:te_pa_pt_law ?= 11 } add = "stall_chance_for_law(law_type:law_worker_protections)" }
+	else_if = { limit = { var:te_pa_pt_law ?= 12 } add = "stall_chance_for_law(law_type:law_child_labor_allowed)" }
+	else_if = { limit = { var:te_pa_pt_law ?= 14 } add = "stall_chance_for_law(law_type:law_compulsory_primary_school)" }
+	else_if = { limit = { var:te_pa_pt_law ?= 15 } add = "stall_chance_for_law(law_type:law_guild_system)" }
+	else_if = { limit = { var:te_pa_pt_law ?= 16 } add = "stall_chance_for_law(law_type:law_combination_acts)" }
+	else_if = { limit = { var:te_pa_pt_law ?= 17 } add = "stall_chance_for_law(law_type:law_anti_strike_laws)" }
+	else_if = { limit = { var:te_pa_pt_law ?= 18 } add = "stall_chance_for_law(law_type:law_right_to_associate)" }
+	else_if = { limit = { var:te_pa_pt_law ?= 19 } add = "stall_chance_for_law(law_type:law_corporatized_unions)" }
+	else_if = { limit = { var:te_pa_pt_law ?= 20 } add = "stall_chance_for_law(law_type:law_factory_councils)" }
+	else_if = { limit = { var:te_pa_pt_law ?= 22 } add = "stall_chance_for_law(law_type:law_pro_labor_ministry_of_labor)" }
+	else_if = { limit = { var:te_pa_pt_law ?= 23 } add = "stall_chance_for_law(law_type:law_pro_capital_ministry_of_labor)" }
+	else_if = { limit = { var:te_pa_pt_law ?= 24 } add = "stall_chance_for_law(law_type:law_guilds_chartered_monopolies)" }
+	else_if = { limit = { var:te_pa_pt_law ?= 25 } add = "stall_chance_for_law(law_type:law_freedom_of_contract)" }
+	else_if = { limit = { var:te_pa_pt_law ?= 26 } add = "stall_chance_for_law(law_type:law_trust_busting)" }
+	else_if = { limit = { var:te_pa_pt_law ?= 27 } add = "stall_chance_for_law(law_type:law_regulated_utilities)" }
+	else_if = { limit = { var:te_pa_pt_law ?= 28 } add = "stall_chance_for_law(law_type:law_dirigisme)" }
+	else_if = { limit = { var:te_pa_pt_law ?= 29 } add = "stall_chance_for_law(law_type:law_command_cooperative_economy)" }
+	else_if = { limit = { var:te_pa_pt_law ?= 31 } add = "stall_chance_for_law(law_type:law_fossil_expansion_moratorium)" }
+	else_if = { limit = { var:te_pa_pt_law ?= 32 } add = "stall_chance_for_law(law_type:law_managed_fossil_phaseout)" }
+	else_if = { limit = { var:te_pa_pt_law ?= 33 } add = "stall_chance_for_law(law_type:law_unrestricted_automation)" }
+	else_if = { limit = { var:te_pa_pt_law ?= 34 } add = "stall_chance_for_law(law_type:law_robot_tax)" }
+	else_if = { limit = { var:te_pa_pt_law ?= 35 } add = "stall_chance_for_law(law_type:law_human_labor_quotas)" }
+	else_if = { limit = { var:te_pa_pt_law ?= 36 } add = "stall_chance_for_law(law_type:law_automation_dividend)" }
+	else_if = { limit = { var:te_pa_pt_law ?= 37 } add = "stall_chance_for_law(law_type:law_no_ip_protection)" }
+	else_if = { limit = { var:te_pa_pt_law ?= 38 } add = "stall_chance_for_law(law_type:law_creative_commons)" }
+	else_if = { limit = { var:te_pa_pt_law ?= 39 } add = "stall_chance_for_law(law_type:law_traditional_ip_protection)" }
+	else_if = { limit = { var:te_pa_pt_law ?= 40 } add = "stall_chance_for_law(law_type:law_strict_ip_protection)" }
+	else_if = { limit = { var:te_pa_pt_law ?= 41 } add = "stall_chance_for_law(law_type:law_open_source_innovation)" }
+	else_if = { limit = { var:te_pa_pt_law ?= 42 } add = "stall_chance_for_law(law_type:law_state_intellectual_property)" }
+	else_if = { limit = { var:te_pa_pt_law ?= 43 } add = "stall_chance_for_law(law_type:law_unregulated_banking)" }
+	else_if = { limit = { var:te_pa_pt_law ?= 44 } add = "stall_chance_for_law(law_type:law_free_mutual_banking)" }
+	else_if = { limit = { var:te_pa_pt_law ?= 45 } add = "stall_chance_for_law(law_type:law_universal_banking_light_prudence)" }
+	else_if = { limit = { var:te_pa_pt_law ?= 46 } add = "stall_chance_for_law(law_type:law_prudential_narrow_banking)" }
+	else_if = { limit = { var:te_pa_pt_law ?= 47 } add = "stall_chance_for_law(law_type:law_directed_credit_development_banks)" }
+	else_if = { limit = { var:te_pa_pt_law ?= 48 } add = "stall_chance_for_law(law_type:law_state_owned_banking)" }
+	else_if = { limit = { var:te_pa_pt_law ?= 51 } add = "stall_chance_for_law(law_type:law_unregulated_donations)" }
+	else_if = { limit = { var:te_pa_pt_law ?= 52 } add = "stall_chance_for_law(law_type:law_donation_limits)" }
+	else_if = { limit = { var:te_pa_pt_law ?= 53 } add = "stall_chance_for_law(law_type:law_publicly_funded_elections)" }
+	else_if = { limit = { var:te_pa_pt_law ?= 54 } add = "stall_chance_for_law(law_type:law_free_trade)" }
+	else_if = { limit = { var:te_pa_pt_law ?= 55 } add = "stall_chance_for_law(law_type:law_protectionism)" }
+	else_if = { limit = { var:te_pa_pt_law ?= 56 } add = "stall_chance_for_law(law_type:law_mercantilism)" }
+}
+
+# Scope: a political movement. Its type's number (the types by key, from 1: the movement NameLocs), 0 for
+# none listed.
+te_pa_gen_mv_n = {
+	value = 0
+	if = { limit = { is_political_movement_type = movement_anarchist } value = 1 }
+	else_if = { limit = { is_political_movement_type = movement_anti_communist } value = 2 }
+	else_if = { limit = { is_political_movement_type = movement_anti_slavery } value = 3 }
+	else_if = { limit = { is_political_movement_type = movement_anti_war } value = 4 }
+	else_if = { limit = { is_political_movement_type = movement_bonapartist } value = 5 }
+	else_if = { limit = { is_political_movement_type = movement_carlist } value = 6 }
+	else_if = { limit = { is_political_movement_type = movement_civil_rights } value = 7 }
+	else_if = { limit = { is_political_movement_type = movement_communist } value = 8 }
+	else_if = { limit = { is_political_movement_type = movement_corporatist } value = 9 }
+	else_if = { limit = { is_political_movement_type = movement_cossack } value = 10 }
+	else_if = { limit = { is_political_movement_type = movement_cultural_majority } value = 11 }
+	else_if = { limit = { is_political_movement_type = movement_cultural_minority } value = 12 }
+	else_if = { limit = { is_political_movement_type = movement_dominican_national } value = 13 }
+	else_if = { limit = { is_political_movement_type = movement_environmental } value = 14 }
+	else_if = { limit = { is_political_movement_type = movement_fascist } value = 15 }
+	else_if = { limit = { is_political_movement_type = movement_feminist } value = 16 }
+	else_if = { limit = { is_political_movement_type = movement_german_national } value = 17 }
+	else_if = { limit = { is_political_movement_type = movement_hindu_nationalist } value = 18 }
+	else_if = { limit = { is_political_movement_type = movement_india_pan_national } value = 19 }
+	else_if = { limit = { is_political_movement_type = movement_italian_national } value = 20 }
+	else_if = { limit = { is_political_movement_type = movement_labor } value = 21 }
+	else_if = { limit = { is_political_movement_type = movement_land_reform } value = 22 }
+	else_if = { limit = { is_political_movement_type = movement_legitimist } value = 23 }
+	else_if = { limit = { is_political_movement_type = movement_liberal } value = 24 }
+	else_if = { limit = { is_political_movement_type = movement_meiji_restorationist } value = 25 }
+	else_if = { limit = { is_political_movement_type = movement_miguelist } value = 26 }
+	else_if = { limit = { is_political_movement_type = movement_minority_rights } value = 27 }
+	else_if = { limit = { is_political_movement_type = movement_modernizer } value = 28 }
+	else_if = { limit = { is_political_movement_type = movement_muslim_nationalist } value = 29 }
+	else_if = { limit = { is_political_movement_type = movement_nihilist } value = 30 }
+	else_if = { limit = { is_political_movement_type = movement_orleanist } value = 31 }
+	else_if = { limit = { is_political_movement_type = movement_positivist } value = 32 }
+	else_if = { limit = { is_political_movement_type = movement_pro_slavery } value = 33 }
+	else_if = { limit = { is_political_movement_type = movement_radical } value = 34 }
+	else_if = { limit = { is_political_movement_type = movement_reactionary } value = 35 }
+	else_if = { limit = { is_political_movement_type = movement_religious_majority } value = 36 }
+	else_if = { limit = { is_political_movement_type = movement_religious_minority } value = 37 }
+	else_if = { limit = { is_political_movement_type = movement_royalist_absolutist } value = 38 }
+	else_if = { limit = { is_political_movement_type = movement_royalist_constitutional } value = 39 }
+	else_if = { limit = { is_political_movement_type = movement_slave_revolt } value = 40 }
+	else_if = { limit = { is_political_movement_type = movement_socialist } value = 41 }
+	else_if = { limit = { is_political_movement_type = movement_tokugawa_loyalist } value = 42 }
+	else_if = { limit = { is_political_movement_type = movement_transhumanist } value = 43 }
+	else_if = { limit = { is_political_movement_type = movement_utilitarian } value = 44 }
+	else_if = { limit = { is_political_movement_type = movement_yugoslav_national } value = 45 }
+}
+
+# Scope: a state. The pop-support modifier (modifier:state_pop_support_<type>_mult) of the movement type
+# numbered by global_var:te_pa_sc_cmm_n, one the firms' money can move: the law_camp_mv_modifier
+# self-check's reading (te_pa_debug_effects.txt). 0 with none.
+te_pa_gen_mv_state_support = {
+	value = 0
+	if = { limit = { global_var:te_pa_sc_cmm_n ?= 1 } value = modifier:state_pop_support_movement_anarchist_mult }
+	else_if = { limit = { global_var:te_pa_sc_cmm_n ?= 3 } value = modifier:state_pop_support_movement_anti_slavery_mult }
+	else_if = { limit = { global_var:te_pa_sc_cmm_n ?= 4 } value = modifier:state_pop_support_movement_anti_war_mult }
+	else_if = { limit = { global_var:te_pa_sc_cmm_n ?= 5 } value = modifier:state_pop_support_movement_bonapartist_mult }
+	else_if = { limit = { global_var:te_pa_sc_cmm_n ?= 6 } value = modifier:state_pop_support_movement_carlist_mult }
+	else_if = { limit = { global_var:te_pa_sc_cmm_n ?= 7 } value = modifier:state_pop_support_movement_civil_rights_mult }
+	else_if = { limit = { global_var:te_pa_sc_cmm_n ?= 8 } value = modifier:state_pop_support_movement_communist_mult }
+	else_if = { limit = { global_var:te_pa_sc_cmm_n ?= 9 } value = modifier:state_pop_support_movement_corporatist_mult }
+	else_if = { limit = { global_var:te_pa_sc_cmm_n ?= 15 } value = modifier:state_pop_support_movement_fascist_mult }
+	else_if = { limit = { global_var:te_pa_sc_cmm_n ?= 16 } value = modifier:state_pop_support_movement_feminist_mult }
+	else_if = { limit = { global_var:te_pa_sc_cmm_n ?= 17 } value = modifier:state_pop_support_movement_german_national_mult }
+	else_if = { limit = { global_var:te_pa_sc_cmm_n ?= 19 } value = modifier:state_pop_support_movement_india_pan_national_mult }
+	else_if = { limit = { global_var:te_pa_sc_cmm_n ?= 20 } value = modifier:state_pop_support_movement_italian_national_mult }
+	else_if = { limit = { global_var:te_pa_sc_cmm_n ?= 21 } value = modifier:state_pop_support_movement_labor_mult }
+	else_if = { limit = { global_var:te_pa_sc_cmm_n ?= 22 } value = modifier:state_pop_support_movement_land_reform_mult }
+	else_if = { limit = { global_var:te_pa_sc_cmm_n ?= 23 } value = modifier:state_pop_support_movement_legitimist_mult }
+	else_if = { limit = { global_var:te_pa_sc_cmm_n ?= 24 } value = modifier:state_pop_support_movement_liberal_mult }
+	else_if = { limit = { global_var:te_pa_sc_cmm_n ?= 26 } value = modifier:state_pop_support_movement_miguelist_mult }
+	else_if = { limit = { global_var:te_pa_sc_cmm_n ?= 28 } value = modifier:state_pop_support_movement_modernizer_mult }
+	else_if = { limit = { global_var:te_pa_sc_cmm_n ?= 30 } value = modifier:state_pop_support_movement_nihilist_mult }
+	else_if = { limit = { global_var:te_pa_sc_cmm_n ?= 31 } value = modifier:state_pop_support_movement_orleanist_mult }
+	else_if = { limit = { global_var:te_pa_sc_cmm_n ?= 32 } value = modifier:state_pop_support_movement_positivist_mult }
+	else_if = { limit = { global_var:te_pa_sc_cmm_n ?= 33 } value = modifier:state_pop_support_movement_pro_slavery_mult }
+	else_if = { limit = { global_var:te_pa_sc_cmm_n ?= 34 } value = modifier:state_pop_support_movement_radical_mult }
+	else_if = { limit = { global_var:te_pa_sc_cmm_n ?= 35 } value = modifier:state_pop_support_movement_reactionary_mult }
+	else_if = { limit = { global_var:te_pa_sc_cmm_n ?= 38 } value = modifier:state_pop_support_movement_royalist_absolutist_mult }
+	else_if = { limit = { global_var:te_pa_sc_cmm_n ?= 39 } value = modifier:state_pop_support_movement_royalist_constitutional_mult }
+	else_if = { limit = { global_var:te_pa_sc_cmm_n ?= 40 } value = modifier:state_pop_support_movement_slave_revolt_mult }
+	else_if = { limit = { global_var:te_pa_sc_cmm_n ?= 41 } value = modifier:state_pop_support_movement_socialist_mult }
+	else_if = { limit = { global_var:te_pa_sc_cmm_n ?= 43 } value = modifier:state_pop_support_movement_transhumanist_mult }
+	else_if = { limit = { global_var:te_pa_sc_cmm_n ?= 44 } value = modifier:state_pop_support_movement_utilitarian_mult }
+	else_if = { limit = { global_var:te_pa_sc_cmm_n ?= 45 } value = modifier:state_pop_support_movement_yugoslav_national_mult }
 }

@@ -13,6 +13,8 @@ te_pa_v_sb_secret_until = { value = 0 if = { limit = { has_variable = te_pa_sb_s
 te_pa_v_labor_years = { value = 0 if = { limit = { has_variable = te_pa_labor_years } value = var:te_pa_labor_years } }
 te_pa_v_p_labor = { value = 0 if = { limit = { has_variable = te_pa_p_labor } value = var:te_pa_p_labor } }
 te_pa_v_labor_best = { value = 0 if = { limit = { has_variable = te_pa_g_labor_best } value = var:te_pa_g_labor_best } }
+# Issue #2169: its stance on the law being enacted, as the labor pick stored it (te_pa_gen_labor_law_pick).
+te_pa_v_labor_enacting = { value = 0 if = { limit = { has_variable = te_pa_g_labor_enacting } value = var:te_pa_g_labor_enacting } }
 # State scope: the month a strikebreaking at the state ends.
 te_pa_v_st_sb_until = { value = 0 if = { limit = { has_variable = te_pa_st_sb_until } value = var:te_pa_st_sb_until } }
 

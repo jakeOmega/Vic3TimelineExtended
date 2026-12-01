@@ -124,7 +124,25 @@ NUMBERS = {
     # wants and +4000 for a state's first power plant. At 0 every ai_value is written with no pull line and the state
     # writes nothing: the build to time the investment pass against.
     "concession_pull": 2000,
+    # The campaign for a law (the third pass's laws track, docs/superpowers/specs/2026-11-30-pa-third-pass-laws-design.md
+    # L1): the firms' money behind a political movement, or against it, moves its pull on pops in every state of the
+    # country by this much at its full total (te_pa_camp_mv_full_units; the generated te_pa_mvmoney_<movement>, one
+    # signed modifier a movement type, applied with the signed total over its full figure, -1 to 1). The design's
+    # first guess: a quarter, as a law of the Labour Associations group moves the labor movement by 5 to 10.
+    "camp_mv_cap": 0.25,
 }
+
+# The campaign for a law (the third pass's laws track, L1): the movement types whose movement money is left out, for
+# and against, though their pop-support modifier is registered. The owner's standing rule: no mechanic that targets a
+# culture or a religion, so no firm's money moves a movement of a culture's or a religion's own (a minority's rights,
+# a majority's supremacy). The page and the petition box still name such a movement where it opposes a law, and it
+# still blocks a petition (te_pa_mv_backfires) and Labor Peace's law (te_pa_mv_lp_blocks).
+MOVEMENT_MONEY_EXCLUDED = (
+    "movement_cultural_majority",
+    "movement_cultural_minority",
+    "movement_religious_majority",
+    "movement_religious_minority",
+)
 
 # The concession's pull on vanilla's buildings (gen_pa_concession_pull.py): False writes its INJECT file with no
 # INJECT in it, the fallback if the engine turns out to sum an INJECTed ai_value with vanilla's field rather than
@@ -689,6 +707,9 @@ LAW_TABLE = {
 # ---------------------------------------------------------------------------
 
 TRADE_POLICY_GROUP = "lawgroup_trade_policy"
+# The economic system's group: L7 of the third pass's laws track (te_pa_camp_law_allowed) reads its laws as a family
+# (te_pa_gen_law_n_econ_system) beside the labor groups' (te_pa_gen_law_n_labor).
+ECONOMIC_SYSTEM_GROUP = "lawgroup_economic_system"
 
 
 @dataclass(frozen=True)
@@ -1032,8 +1053,9 @@ IDEOLOGY_BUSINESS = {
 @dataclass(frozen=True)
 class NameLoc:
     key: str        # the customizable localization's key
-    kind: str       # "good", "law", "ig" (an interest group type, numbered by key from 1) or "tech" (a
-                    # researchable technology, numbered by key from 1: Plan.research)
+    kind: str       # "good", "law", "ig" (an interest group type, numbered by key from 1), "tech" (a
+                    # researchable technology, numbered by key from 1: Plan.research) or "movement" (a political
+                    # movement type, numbered by key from 1: Plan.movements)
     variable: str   # the variable holding the index
     scope: str = "container"  # the custom loc's type: a script container's variable, or a country's
 
@@ -1065,6 +1087,14 @@ NAME_LOCS = (
     NameLoc("te_pa_row_pl_good", "good", "te_pa_r_pl_good"),
     # technology (Task 7): the technology a ledger line's research or theft went to
     NameLoc("te_pa_ledger_tech", "tech", "te_pa_l_tech"),
+    # the campaign for a law (the third pass's laws track): the law a firm campaigns for and the movement that stands
+    # most against it, on its row (the page's line); the movement a ledger line's money went to or against; the
+    # movement against a petition's law (the petition box, te_pa.4); the Politics section's movement rows
+    NameLoc("te_pa_row_camp_law", "law", "te_pa_r_camp_law"),
+    NameLoc("te_pa_row_camp_mv", "movement", "te_pa_r_camp_opp_mv"),
+    NameLoc("te_pa_ledger_mv", "movement", "te_pa_l_mv"),
+    NameLoc("te_pa_pt_mv_name", "movement", "te_pa_pt_opp_mv", "country"),
+    NameLoc("te_pa_pv_mv_name", "movement", "te_pa_pv_mv"),
 )
 
 # The law tooltip's firms (gen_law_effects_gui.py's Private Actors firms block; private_actors.md § Politics at

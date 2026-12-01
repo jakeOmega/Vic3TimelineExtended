@@ -251,6 +251,27 @@ te_pa_ledger_line = {
 		trigger = { var:te_pa_l_verb ?= 57 }
 		localization_key = te_pa_ledger_verb_57
 	}
+	# The third pass's laws track (te_pa_campaign_effects.txt lists 180-199): the campaign for a law.
+	text = {
+		trigger = { var:te_pa_l_verb ?= 180 }
+		localization_key = te_pa_ledger_verb_180
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 181 }
+		localization_key = te_pa_ledger_verb_181
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 182 }
+		localization_key = te_pa_ledger_verb_182
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 183 }
+		localization_key = te_pa_ledger_verb_183
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 184 }
+		localization_key = te_pa_ledger_verb_184
+	}
 	# Task 6's workforce (te_pa_workforce_effects.txt lists 60-74)
 	text = {
 		trigger = { var:te_pa_l_verb ?= 60 }
@@ -3028,5 +3049,201 @@ te_pa_rp_row_ways = {
 	}
 	text = {
 		localization_key = te_pa_rp_row_ways_host
+	}
+}
+
+# ---------------------------------------------------------------------------
+# The third pass's laws track (te_pa_campaign_effects.txt): the campaign for a law on the firm's page, and a petition
+# for a law's chance and opposition in the petition box and te_pa.4
+# ---------------------------------------------------------------------------
+
+# The page's campaign line: what holds it from a petition (te_pa_r_camp_status, te_pa_camp_status_value's codes).
+te_pa_camp_status_text = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { var:te_pa_r_camp_status ?= 1 }
+		localization_key = te_pa_camp_status_1
+	}
+	text = {
+		trigger = { var:te_pa_r_camp_status ?= 2 }
+		localization_key = te_pa_camp_status_2
+	}
+	text = {
+		trigger = { var:te_pa_r_camp_status ?= 3 }
+		localization_key = te_pa_camp_status_3
+	}
+	text = {
+		trigger = { var:te_pa_r_camp_status ?= 4 }
+		localization_key = te_pa_camp_status_4
+	}
+	text = {
+		trigger = { var:te_pa_r_camp_status ?= 6 }
+		localization_key = te_pa_camp_status_6
+	}
+	text = {
+		trigger = { var:te_pa_r_camp_status ?= 7 }
+		localization_key = te_pa_camp_status_7
+	}
+	text = {
+		trigger = { var:te_pa_r_camp_status ?= 8 }
+		localization_key = te_pa_camp_status_8
+	}
+	text = {
+		trigger = { var:te_pa_r_camp_status ?= 9 }
+		localization_key = te_pa_camp_status_9
+	}
+	text = {
+		trigger = { var:te_pa_r_camp_status ?= 10 }
+		localization_key = te_pa_camp_status_10
+	}
+	text = {
+		localization_key = te_pa_camp_status_5
+	}
+}
+
+# The page's line and hover: whether its money backs its campaign (te_pa_r_camp_money, te_pa_camp_money_value's codes;
+# L7: none where private ownership has ended, so the line promises no money there).
+te_pa_camp_money_line = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { var:te_pa_r_camp_money ?= 1 }
+		localization_key = te_pa_camp_money_owned
+	}
+	text = {
+		trigger = { var:te_pa_r_camp_money ?= 2 }
+		localization_key = te_pa_camp_money_law
+	}
+	text = {
+		localization_key = te_pa_empty
+	}
+}
+
+te_pa_camp_money_tt = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { var:te_pa_r_camp_money ?= 1 }
+		localization_key = te_pa_camp_money_owned
+	}
+	text = {
+		trigger = { var:te_pa_r_camp_money ?= 2 }
+		localization_key = te_pa_camp_money_law
+	}
+	text = {
+		localization_key = te_pa_camp_money_backs
+	}
+}
+
+# The page's hover: the movement with most support against its law (te_pa_r_camp_opp_mv), or none.
+te_pa_camp_opp_text = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = {
+			has_variable = te_pa_r_camp_opp_mv
+			var:te_pa_r_camp_opp_mv > 0
+		}
+		localization_key = te_pa_camp_opp
+	}
+	text = {
+		localization_key = te_pa_camp_opp_none
+	}
+}
+
+# That movement's mood (te_pa_mv_mood_value's codes), in vanilla's words.
+te_pa_camp_mood_text = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { var:te_pa_r_camp_opp_mood ?= 4 }
+		localization_key = te_pa_mv_mood_insurrectionary
+	}
+	text = {
+		trigger = { var:te_pa_r_camp_opp_mood ?= 3 }
+		localization_key = RADICALISM_MILITANT
+	}
+	text = {
+		trigger = { var:te_pa_r_camp_opp_mood ?= 2 }
+		localization_key = RADICALISM_PROTESTING
+	}
+	text = {
+		trigger = { var:te_pa_r_camp_opp_mood ?= 1 }
+		localization_key = RADICALISM_AGITATING
+	}
+	text = {
+		localization_key = RADICALISM_PASSIVE
+	}
+}
+
+# The petition box (Country the petitioned country, any country's tab) and te_pa.4 (ROOT): the movement with most support
+# against the petition's law (te_pa_pt_opp_mv, te_pa_pt_read), or none; one text each, as their words name the country
+# differently.
+te_pa_box_opp_text = {
+	type = country
+	random_valid = no
+	text = {
+		trigger = {
+			has_variable = te_pa_pt_opp_mv
+			var:te_pa_pt_opp_mv > 0
+		}
+		localization_key = te_pa_box_opp
+	}
+	text = {
+		localization_key = te_pa_box_opp_none
+	}
+}
+
+te_pa_ev_opp_text = {
+	type = country
+	random_valid = no
+	text = {
+		trigger = {
+			has_variable = te_pa_pt_opp_mv
+			var:te_pa_pt_opp_mv > 0
+		}
+		localization_key = te_pa_ev_opp
+	}
+	text = {
+		localization_key = te_pa_ev_opp_none
+	}
+}
+
+# That movement's mood.
+te_pa_pt_mood_text = {
+	type = country
+	random_valid = no
+	text = {
+		trigger = { var:te_pa_pt_opp_mood ?= 4 }
+		localization_key = te_pa_mv_mood_insurrectionary
+	}
+	text = {
+		trigger = { var:te_pa_pt_opp_mood ?= 3 }
+		localization_key = RADICALISM_MILITANT
+	}
+	text = {
+		trigger = { var:te_pa_pt_opp_mood ?= 2 }
+		localization_key = RADICALISM_PROTESTING
+	}
+	text = {
+		trigger = { var:te_pa_pt_opp_mood ?= 1 }
+		localization_key = RADICALISM_AGITATING
+	}
+	text = {
+		localization_key = RADICALISM_PASSIVE
+	}
+}
+
+# Whether a movement against the petition's law would now make passing it backfire (te_pa_mv_backfires), read live.
+te_pa_pt_risk_text = {
+	type = country
+	random_valid = no
+	text = {
+		trigger = { te_pa_gen_pt_against = { TEST = te_pa_mv_backfires } }
+		localization_key = te_pa_pt_risk
+	}
+	text = {
+		localization_key = te_pa_empty
 	}
 }

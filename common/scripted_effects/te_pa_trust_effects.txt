@@ -43,6 +43,8 @@
 te_pa_act = {
 	# Task 6 (te_pa_workforce_effects.txt): Labor Peace's count of turns held, and the labor law it would petition for.
 	te_pa_workforce_turn = yes
+	# The third pass's laws track (te_pa_campaign_effects.txt): the law it would petition for, and its campaign for it.
+	te_pa_camp_turn = yes
 	if = {
 		limit = { var:te_pa_goal ?= 1 }
 		te_pa_act_inputs = yes
@@ -124,6 +126,7 @@ te_pa_act = {
 te_pa_act_inputs = {
 	# Second pass § 6.3: its paid moves open to it but for money mark the turn short of Funds (te_pa_strength_rollover).
 	te_pa_note_short = { VERB = press_cartel }
+	te_pa_note_short = { VERB = law_campaign }
 	te_pa_note_short = { VERB = campaign }
 	if = {
 		limit = { te_pa_can_declare_suit = yes }
@@ -142,6 +145,11 @@ te_pa_act_inputs = {
 	else_if = {
 		limit = { te_pa_can_press_cartel = yes }
 		te_pa_do_press_cartel = yes
+	}
+	# The third pass's laws track: a buyer campaigning for Antitrust Enforcement puts its money behind it.
+	else_if = {
+		limit = { te_pa_can_law_campaign = yes }
+		te_pa_do_law_campaign = yes
 	}
 	else_if = {
 		limit = { te_pa_can_campaign = yes }

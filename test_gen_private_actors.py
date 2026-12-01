@@ -1143,7 +1143,12 @@ class AuditsTest(unittest.TestCase):
               "common/script_values/te_pa_goals_values.txt",
               # The third pass's Favor: the law groups' spans the generated te_pa_gen_fv_lg_* stamp, read and drop
               "common/script_values/te_pa_favor_values.txt", "common/script_values/te_history_values.txt",
-              "common/scripted_effects/te_pa_trust_effects.txt")
+              # The third pass's laws track: the drop helper the law picks call (and Favor's spans), and the movement
+              # test the labor pick reads (te_pa_mv_lp_blocks)
+              "common/scripted_effects/te_pa_trust_effects.txt",
+              "common/scripted_triggers/te_pa_campaign_triggers.txt",
+              # and the movement money's per-type helpers the generated dispatch calls (te_pa_<x>_one = { MV })
+              "common/scripted_effects/te_pa_campaign_effects.txt")
 
     @classmethod
     def setUpClass(cls):

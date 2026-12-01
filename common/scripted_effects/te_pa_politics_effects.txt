@@ -167,6 +167,7 @@ te_pa_stake_pick = {
 # its law at stake.
 te_pa_act_law = {
 	# Second pass § 6.3: its paid moves open to it but for money mark the turn short of Funds (te_pa_strength_rollover).
+	te_pa_note_short = { VERB = law_campaign }
 	te_pa_note_short = { VERB = campaign }
 	if = {
 		limit = { te_pa_can_stall = yes }
@@ -179,6 +180,11 @@ te_pa_act_law = {
 	else_if = {
 		limit = { te_pa_can_declare_law = yes }
 		te_pa_do_declare_law = yes
+	}
+	# The third pass's laws track: while its law is not ripe it campaigns for it (te_pa_campaign_effects.txt).
+	else_if = {
+		limit = { te_pa_can_law_campaign = yes }
+		te_pa_do_law_campaign = yes
 	}
 	else_if = {
 		limit = { te_pa_can_campaign = yes }
@@ -270,9 +276,9 @@ te_pa_do_back_side = {
 # the firm kept it back, second pass § 6.1), its open part tallied as camp and its secret part moved to secret
 # (te_pa_spend_reclass). The Electoral Finance law splits
 # it into what goes openly and what goes in secret (te_pa_cm_open_value, _hidden_value); what it buys, in units, goes
-# to a party's momentum in a campaign or to an interest group's patronage otherwise (te_pa_cm_pick), and the firm
-# wagers on that side (te_pa_bet_place). Its secret part is at risk of exposure at its yearly roll, and named in no
-# figure until then (te_pa_campaign_open, te_pa_side_spent: § 4.6). Sets te_pa_spent.
+# to a party's momentum in a campaign or to an interest group's patronage otherwise (te_pa_cm_pick; a campaign for a
+# law's, to a movement's support first: te_pa_camp_mv_spend), and the firm wagers on that side (te_pa_bet_place).
+# Its secret part is at risk of exposure at its yearly roll, and named in no figure until then (te_pa_campaign_open, te_pa_side_spent: § 4.6). Sets te_pa_spent.
 te_pa_campaign_spend = {
 	save_scope_as = te_pa_stake_firm
 	set_variable = { name = te_pa_cm_want value = te_pa_cm_cost_$SIZE$_value }
@@ -311,6 +317,11 @@ te_pa_campaign_spend = {
 			te_pa_bet_place = { FORM = 1 }
 			te_pa_cm_lines = { OPEN = 43 }
 		}
+		# The third pass's laws track (L1): a campaign's money for or against a movement (te_pa_campaign_effects.txt).
+		else_if = {
+			limit = { exists = scope:te_pa_cm_mv }
+			te_pa_camp_mv_spend = yes
+		}
 		else_if = {
 			limit = { exists = scope:te_pa_cm_ig }
 			scope:te_pa_home = {
@@ -344,6 +355,7 @@ te_pa_cm_pick = {
 	clear_saved_scope = te_pa_cm_party
 	clear_saved_scope = te_pa_cm_ig
 	clear_saved_scope = te_pa_cm_bet_ig
+	clear_saved_scope = te_pa_cm_mv
 	# Task 5b: a firm whose petition the government took up backs the government's side at the next election
 	# (te_pa_cm_gov staged by te_pa_pledge_back_monthly).
 	if = {
@@ -385,10 +397,22 @@ te_pa_cm_pick = {
 			clear_saved_scope = te_pa_cm_party
 		}
 	}
+	# The third pass's laws track (L1): a campaign for a law's money (te_pa_cm_camp) outside an election campaign goes
+	# to the movement for its law or against the one against it (te_pa_camp_mv_pick, te_pa_campaign_effects.txt), and
+	# to patronage only where it finds none.
+	if = {
+		limit = {
+			var:te_pa_cm_camp ?= 1
+			NOT = { exists = scope:te_pa_cm_party }
+			NOT = { exists = scope:te_pa_cm_ig }
+		}
+		te_pa_camp_mv_pick = yes
+	}
 	if = {
 		limit = {
 			NOT = { exists = scope:te_pa_cm_party }
 			NOT = { exists = scope:te_pa_cm_ig }
+			NOT = { exists = scope:te_pa_cm_mv }
 		}
 		scope:te_pa_home = {
 			if = {
@@ -656,6 +680,8 @@ te_pa_pol_refresh = {
 	save_scope_as = te_pa_pv_home
 	te_pa_pol_view_clear = yes
 	te_pa_gen_pol_view_rebuild = yes
+	# The third pass's laws track: the movement rows (te_pa_campaign_effects.txt).
+	te_pa_mv_view_refresh = yes
 	set_variable = { name = te_pa_pol_secret value = 0 }
 	every_company = {
 		limit = { te_pa_v_cm_secret > 0 }
@@ -999,6 +1025,8 @@ te_pa_expose_cm = {
 	te_pa_stand_set = { TO = te_pa_stand_after_cm_exposure }
 	te_pa_conn_set = { TO = te_pa_conn_after_cm_exposure WHY = ev }
 	te_pa_gen_cms_take = yes
+	# The third pass's laws track: and what it bought for or against each movement, off that movement's total.
+	te_pa_gen_cmv_take = yes
 	te_pa_press_discredit = yes
 	te_pa_taint_found = yes
 	te_pa_drop = { VAR = te_pa_cm_secret }
@@ -1104,10 +1132,12 @@ te_pa_politics_firm_quarter = {
 		limit = { te_pa_v_cm_secret > 0 }
 		set_variable = { name = te_pa_cm_secret value = te_pa_cm_secret_after_quarter }
 		te_pa_gen_cms_quarter = yes
+		te_pa_gen_cmv_quarter = yes
 		if = {
 			limit = { te_pa_v_cm_secret < te_pa_cm_secret_floor }
 			te_pa_drop = { VAR = te_pa_cm_secret }
 			te_pa_gen_cms_clear = yes
+			te_pa_gen_cmv_clear = yes
 		}
 	}
 	te_pa_bet_quarter = yes
@@ -1122,6 +1152,8 @@ te_pa_politics_quarter = {
 		te_pa_sides_top = yes
 	}
 	te_pa_gen_patronage_quarter = yes
+	# The third pass's laws track (L1): the movement money modifiers' one refresh site.
+	te_pa_gen_mvm_quarter = yes
 	te_pa_pol_refresh = yes
 	te_pa_politics_ai_quarter = yes
 }
@@ -1135,6 +1167,8 @@ te_pa_politics_quarter = {
 te_pa_politics_teardown = {
 	te_pa_gen_patronage_remove_all = yes
 	te_pa_pol_view_clear = yes
+	# The third pass's laws track: the movement money modifiers and rows (te_pa_campaign_effects.txt).
+	te_pa_camp_teardown = yes
 	if = {
 		limit = { has_variable_list = te_pa_presses }
 		clear_variable_list = te_pa_presses
@@ -1235,6 +1269,8 @@ te_pa_politics_clear = {
 	te_pa_pledge_drop = yes
 	te_pa_drop = { VAR = te_pa_pl_back }
 	te_pa_drop = { VAR = te_pa_pl_back_until }
+	# The third pass's laws track: its campaign for a law (te_pa_campaign_effects.txt).
+	te_pa_camp_clear = yes
 }
 
 # ---------------------------------------------------------------------------
@@ -1350,6 +1386,8 @@ te_pa_pt_monthly = {
 	}
 	if = {
 		limit = { te_pa_pt_running = yes }
+		# The third pass's laws track: the movement against the petition's law, again each month (te_pa_pt_read).
+		te_pa_pt_read = yes
 		clear_saved_scope = te_pa_pt_petitioner
 		var:te_pa_pt_firm = { save_scope_as = te_pa_pt_petitioner }
 		every_company = {
@@ -1393,6 +1431,10 @@ te_pa_pt_open = {
 	set_variable = { name = te_pa_pt_against value = 0 }
 	set_variable = { name = te_pa_pt_n_for value = 0 }
 	set_variable = { name = te_pa_pt_n_against value = 0 }
+	# The third pass's laws track (te_pa_campaign_effects.txt): the petitioner's campaign becomes the petition, and the
+	# movement against the law is read for the petition box.
+	scope:te_pa_pt_new = { te_pa_camp_to_petition = yes }
+	te_pa_pt_read = yes
 }
 
 # Company scope (scope:te_pa_home its country, scope:te_pa_pt_petitioner the petitioner). A firm for or against the
@@ -1501,6 +1543,8 @@ te_pa_pt_close = {
 	te_pa_drop = { VAR = te_pa_pt_amt_against_1 }
 	te_pa_drop = { VAR = te_pa_pt_amt_against_2 }
 	te_pa_drop = { VAR = te_pa_pt_amt_against_3 }
+	te_pa_drop = { VAR = te_pa_pt_opp_mv }
+	te_pa_drop = { VAR = te_pa_pt_opp_mood }
 	every_company = {
 		limit = { has_variable = te_pa_pt_spent_amt }
 		remove_variable = te_pa_pt_spent_amt
@@ -1525,7 +1569,12 @@ te_pa_answer_law_grant = {
 	else = {
 		te_pa_pt_take_tariff = yes
 	}
-	hidden_effect = { scope:te_pa_home = { te_pa_pt_close = yes } }
+	hidden_effect = {
+		scope:te_pa_home = {
+			te_pa_pt_law_answered = yes
+			te_pa_pt_close = yes
+		}
+	}
 }
 
 # Stood aside: nothing changes, and the firm waits five years before it asks again.
@@ -1534,7 +1583,12 @@ te_pa_answer_law_stand = {
 		text = te_pa_answer_wait_tt
 		set_variable = { name = te_pa_law_again value = te_pa_move_again_until }
 	}
-	hidden_effect = { scope:te_pa_home = { te_pa_pt_close = yes } }
+	hidden_effect = {
+		scope:te_pa_home = {
+			te_pa_pt_law_answered = yes
+			te_pa_pt_close = yes
+		}
+	}
 }
 
 # Refused (§ 8.4): Connections -10, as every kind's refusal costs (te_pa_move_refuse_conn; the frame adds Grievance +1),
@@ -1560,7 +1614,12 @@ te_pa_answer_law_refuse = {
 		text = te_pa_answer_wait_tt
 		set_variable = { name = te_pa_law_again value = te_pa_move_again_until }
 	}
-	hidden_effect = { scope:te_pa_home = { te_pa_pt_close = yes } }
+	hidden_effect = {
+		scope:te_pa_home = {
+			te_pa_pt_law_answered = yes
+			te_pa_pt_close = yes
+		}
+	}
 }
 
 # Taken up, a law (ask 1 or 4): already in force, or no longer one the country could move to, nothing is pledged;

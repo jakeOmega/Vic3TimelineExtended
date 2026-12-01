@@ -685,7 +685,11 @@ PA_GENERATED_PREFIXES = ("te_pa_cartel_company_", "te_pa_cartel_secret_company_"
                          # Task 9: the concession and the trading post
                          "te_pa_concession_company_", "te_pa_post_company_",
                          # the Concessions track's C7: the draw's building groups by name, one key a set
-                         "te_pa_cn_groups_")
+                         "te_pa_cn_groups_",
+                         # the third pass's laws track: the movement money, one a movement type (every type's key
+                         # starts movement_, which the generator asserts), and a name for a type whose own reads
+                         # script
+                         "te_pa_mvmoney_movement_", "te_pa_mvname_movement_")
 PA_GENERATED_TYPES_FILE = os.path.join("common", "modifier_type_definitions", "te_pa_gen_modifier_types.txt")
 _pa_generated_types_cache: dict = {}
 

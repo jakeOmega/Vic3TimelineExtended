@@ -2964,6 +2964,9 @@ te_aip_pa_tier_of = {
 	else_if = { limit = { te_aip_pa_verb_now >= 160 te_aip_pa_verb_now <= 163 } value = 7 }
 	else_if = { limit = { te_aip_pa_verb_now = 164 } value = 6 }
 	else_if = { limit = { te_aip_pa_verb_now = 165 } value = 7 }
+	else_if = { limit = { te_aip_pa_verb_now >= 180 te_aip_pa_verb_now <= 181 } value = 1 }
+	else_if = { limit = { te_aip_pa_verb_now = 182 } value = 7 }
+	else_if = { limit = { te_aip_pa_verb_now >= 183 te_aip_pa_verb_now <= 184 } value = 1 }
 	else_if = { limit = { te_aip_pa_verb_now >= 200 te_aip_pa_verb_now <= 205 } value = 7 }
 	else_if = { limit = { te_aip_pa_verb_now >= 210 te_aip_pa_verb_now <= 216 } value = 6 }
 	else_if = { limit = { te_aip_pa_verb_now = 217 } value = 7 }

@@ -297,12 +297,13 @@ class MoneyTest(unittest.TestCase):
         # the money's effects only once it is spent
         self.assertLess(spend.index("te_pa_spend_funds"), spend.index("var:te_pa_spent ?= 1"))
         self.assertLess(spend.index("var:te_pa_spent ?= 1"), spend.index("add_momentum"))
-        # Task 5b: a firm whose petition the government took up backs its side at the next election
-        # The third pass's Favor (F8): its two money requests spend through the one path, so the Electoral Finance
-        # law splits them as it splits a firm's own (test_private_actors_favor.py)
+        # Task 5b: a firm whose petition the government took up backs its side at the next election; the third pass's
+        # laws track: a firm's campaign for a law (te_pa_campaign_effects.txt) spends through the same site; the
+        # third pass's Favor (F8): its two money requests spend through the one path, so the Electoral Finance law
+        # splits them as it splits a firm's own (test_private_actors_favor.py)
         self.assertEqual(callers("te_pa_campaign_spend"),
                          {"te_pa_do_campaign", "te_pa_do_back_side", "te_pa_pledge_back_monthly",
-                          "te_pa_fv_back_spend_now", "te_pa_fv_req_gov"})
+                          "te_pa_do_law_campaign", "te_pa_fv_back_spend_now", "te_pa_fv_req_gov"})
         # nothing else in the area touches the funds or the pool
         for rel in (POLITICS_EFFECTS,):
             body = text(rel)
@@ -411,8 +412,9 @@ class VerbsTest(unittest.TestCase):
         return [k.removeprefix("te_pa_do_") for k, _ in walk(self.effects[name][1]) if k.startswith("te_pa_do_")]
 
     def test_a_friendly_law_list(self):
-        # Task 5b's petition for the law (a declared move) before campaign money
-        self.assertEqual(self.verbs("te_pa_act_law"), ["stall", "speed", "declare_law", "campaign"])
+        # Task 5b's petition for the law (a declared move) before campaign money; the third pass's laws track: while
+        # its law is not ripe, its campaign's money first (te_pa_do_law_campaign), the law at stake's after
+        self.assertEqual(self.verbs("te_pa_act_law"), ["stall", "speed", "declare_law", "law_campaign", "campaign"])
 
     def test_campaign_money_and_the_press_in_the_lists(self):
         self.assertEqual(self.verbs("te_pa_act_inputs")[-1], "campaign")

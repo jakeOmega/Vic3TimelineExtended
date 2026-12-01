@@ -61,6 +61,7 @@ te_pa_workforce_turn = {
 		te_pa_drop = { VAR = te_pa_labor_years }
 		te_pa_drop = { VAR = te_pa_g_labor_best }
 		te_pa_drop = { VAR = te_pa_g_labor_best_law }
+		te_pa_drop = { VAR = te_pa_g_labor_enacting }
 	}
 }
 
@@ -71,6 +72,7 @@ te_pa_act_labor = {
 	# Second pass § 6.3: its paid moves open to it but for money mark the turn short of Funds (te_pa_strength_rollover).
 	te_pa_note_short = { VERB = welfare }
 	te_pa_note_short = { VERB = strikebreak }
+	te_pa_note_short = { VERB = law_campaign }
 	te_pa_note_short = { VERB = campaign }
 	if = {
 		limit = { te_pa_can_declare_law = yes }
@@ -87,6 +89,11 @@ te_pa_act_labor = {
 	else_if = {
 		limit = { te_pa_can_strikebreak = yes }
 		te_pa_do_strikebreak = yes
+	}
+	# The third pass's laws track: a labor law it campaigns for gets its money before its law at stake does.
+	else_if = {
+		limit = { te_pa_can_law_campaign = yes }
+		te_pa_do_law_campaign = yes
 	}
 	else_if = {
 		limit = { te_pa_can_campaign = yes }
@@ -811,4 +818,5 @@ te_pa_workforce_clear = {
 	te_pa_drop = { VAR = te_pa_labor_years }
 	te_pa_drop = { VAR = te_pa_g_labor_best }
 	te_pa_drop = { VAR = te_pa_g_labor_best_law }
+	te_pa_drop = { VAR = te_pa_g_labor_enacting }
 }
