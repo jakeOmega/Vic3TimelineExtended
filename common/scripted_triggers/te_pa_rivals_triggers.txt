@@ -12,13 +12,15 @@ te_pa_rv_candidate = {
 	NOT = { this = scope:te_pa_firm }
 }
 
-# 1. A competitor: the same main building type (te_pa_g_main), as Favored's rival Standing reads it
-# (te_pa_favored_rival_quarter). A firm whose turn has not yet read its sector has none.
+# 1. A competitor: the two firms' types share a building type that one of them works and the other works or may extend
+# into (te_pa_gen_rv_shares, generated: one firm's building_types against the other's building_types and
+# extension_building_types, a flagship aside), so the two contend for levels of the same buildings. Widened in pa5
+# from the same main building type alone, which made 4 of the 142 pairs of firms of one country rivals in the 1900
+# run (private_actors.md § Rivals); Favored's rival Standing (te_pa_favored_rival_quarter) still reads the main type.
+# A firm whose turn has not yet read its type (te_pa_g_type) has none.
 te_pa_rv_competitor = {
 	te_pa_rv_candidate = yes
-	te_pa_v_g_main > 0
-	te_pa_v_g_main >= te_pa_ref_g_main
-	te_pa_v_g_main <= te_pa_ref_g_main
+	te_pa_gen_rv_shares = yes
 }
 
 # 2. Its supplier's cartel: a cartel, known to the state or not, that makes one of the attacker's two inputs (the
@@ -113,8 +115,9 @@ te_pa_rv_bold_enough = {
 	te_pa_v_bold >= te_pa_rv_bold_min
 }
 # ...and one of the verbs is its by its goal (Undercut the Cartel: Cheaper Inputs, A Protected Market, Dominance; Press
-# War: A Friendly Law; Hire Away Its Researchers: A Technical Lead; Stir Up Its Town: A Protected Market, Dominance),
-# or Press War is by its press and its stance (te_pa_rv_war_willing).
+# War: A Friendly Law, and A Protected Market or Dominance against a competitor; Hire Away Its Researchers: A Technical
+# Lead; Stir Up Its Town: A Protected Market, Dominance), or Press War is by its press and its stance
+# (te_pa_rv_war_willing).
 te_pa_rv_has_rival_verb = {
 	OR = {
 		var:te_pa_goal ?= 1
@@ -192,8 +195,9 @@ te_pa_can_undercut = {
 }
 
 # Press War: a firm seeking A Friendly Law, or one with a stance of weight 2 on the law being enacted or on the
-# petition before the government (or the petitioner), presses the press of a firm on the other side. Both hold a
-# press, and the attacker's has not been discredited within te_pa_rv_disc_months.
+# petition before the government (or the petitioner), presses the press of a firm on the other side; and (pa5) a firm
+# seeking A Protected Market or Dominance, the goals that undercut a competitor's cartel and stir up its town, presses
+# a competitor's press. Both hold a press, and the attacker's has not been discredited within te_pa_rv_disc_months.
 te_pa_rv_war_willing = {
 	OR = {
 		var:te_pa_goal ?= 4
@@ -210,15 +214,35 @@ te_pa_rv_war_willing = {
 		}
 	}
 }
+# THIS a candidate, scope:te_pa_firm the attacker: the other side to a firm willing for the law or the petition, or a
+# competitor to one seeking A Protected Market or Dominance (each reason only for the attacker that has it).
 te_pa_rv_war_target = {
 	te_pa_v_press > 0
 	te_pa_rv_pressable = { H = press }
-	te_pa_rv_other_side = yes
+	OR = {
+		AND = {
+			scope:te_pa_firm = { te_pa_rv_war_willing = yes }
+			te_pa_rv_other_side = yes
+		}
+		AND = {
+			scope:te_pa_firm = {
+				OR = {
+					var:te_pa_goal ?= 2
+					var:te_pa_goal ?= 5
+				}
+			}
+			te_pa_rv_competitor = yes
+		}
+	}
 }
 te_pa_can_press_war_but_money = {
 	te_pa_v_press > 0
 	te_pa_rv_disc_since >= te_pa_rv_disc_months
-	te_pa_rv_war_willing = yes
+	OR = {
+		te_pa_rv_war_willing = yes
+		var:te_pa_goal ?= 2
+		var:te_pa_goal ?= 5
+	}
 	te_pa_rv_may_press = yes
 	owner = {
 		any_company = { te_pa_rv_war_target = yes }

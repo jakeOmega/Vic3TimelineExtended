@@ -848,9 +848,10 @@ wears down 5 a year. The ceiling starts at 40, 20 higher for a Favored firm and
 A secret cartel or captured regulator shows on no row or page until it is
 exposed, and its firm pays for it in secret.
 
-Firms also press their rivals in your country: a competitor in the same sector,
-the cartel that sells them an input, or a firm on the other side of the law you
-are enacting or the petition before you. Once a year at most, a firm that isn't
+Firms also press their rivals in your country: a competitor (a firm that works
+a building type the other works or could take up under an industry charter), the
+cartel that sells them an input, or a firm on the other side of the law you are
+enacting or the petition before you. Once a year at most, a firm that isn't
 cautious or retrenching pays a year of its income (at least £1,000, keeping a
 year's upkeep in hand) to lower one rival holding's ceiling by 10, but only
 where that puts the holding above its ceiling, and only with money it has no
@@ -863,7 +864,7 @@ press would put a holding above its ceiling.
 | Move | Who makes it | What it presses |
 |---|---|---|
 | Undercut the Cartel | A firm seeking Cheaper Inputs against the cartel selling to it; one seeking Dominance or A Protected Market against a competitor's cartel | Its cartel. Against a cartel you don't know of, in secret |
-| Press War | A firm seeking A Friendly Law, or one with a strong stance on the law or petition, against the other side, both holding a press | Its press. Not while the attacker's press was discredited in the last year |
+| Press War | A firm seeking A Friendly Law, or one with a strong stance on the law or petition, against the other side; one seeking Dominance or A Protected Market, against a competitor. Both hold a press | Its press. Not while the attacker's press was discredited in the last year |
 | Hire Away Its Researchers | A firm seeking A Technical Lead with a laboratory of its own, against a competitor | Its laboratory |
 | Stir Up Its Town | A bold firm seeking Dominance or A Protected Market, against a competitor's harsh company town | Its company town, in secret. Exposed, the attacker pays what any exposure costs (15 Standing, less with a press of its own; 30 strength off that press and 20 off its foundation) and 10 Connections, and its target gains 10 Connections |
 
