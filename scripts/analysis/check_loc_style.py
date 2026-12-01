@@ -33,17 +33,21 @@ te_unused and developer test-bench keys. Needs no game and no server.
 from __future__ import annotations
 
 import argparse
+import os
 import re
+import subprocess
 import sys
 from collections import Counter
+from functools import lru_cache
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO_ROOT))
 sys.path.insert(0, str(REPO_ROOT / "scripts" / "analysis"))
 
+import vale_rules  # noqa: E402
 from check_player_guide_style import AI_PHRASES, AI_WORDS, _NEG_PARALLEL  # noqa: E402
-from loc_corpus import _SKIP_KEY, loc_files, prose  # noqa: E402
+from loc_corpus import _SKIP_KEY, Text, chain_of, kind_of, loc_files, prose  # noqa: E402
 from mod_state import split_loc_line  # noqa: E402
 
 LOC_DIR = REPO_ROOT / "localization" / "english"
@@ -129,27 +133,133 @@ def lint_value(value: str) -> list:
     return found
 
 
-def scan(loc_dir=LOC_DIR):
+# --- the vendored Vale rules (scripts/analysis/loc_style_rules.json) ------------------------
+# A `gate` rule is a rule like the ones above: same baseline, same # REVIEWED comment, reported
+# as `vale:<package>.<rule>`. A `report` rule never fails: --check lists its hits on the keys a
+# branch changed, as "worth a look", outside CI. Design: docs/superpowers/specs/2026-12-01-loc-ai-tells-design.md.
+
+VALE_PREFIX = "vale:"
+
+
+@lru_cache(maxsize=None)
+def _vendored() -> dict:
+    return vale_rules.load_all()[0]
+
+
+def vale_rules_in(state: str, table: dict | None = None) -> list:
+    """[(name, Rule, table entry)] of the vendored rules the table puts in `state`."""
+    table = table if table is not None else vale_rules.load_table()
+    rules = _vendored()
+    return [(name, rules[name], entry) for name, entry in sorted(table["rules"].items())
+            if entry["state"] == state and name in rules]
+
+
+def describe(rule: str) -> str:
+    if rule in RULES:
+        return RULES[rule]
+    vendored = _vendored().get(rule[len(VALE_PREFIX):])
+    message = vendored.message.replace("'%s'", "").replace("%s", "").strip() if vendored else ""
+    return f"{message} (vendored Vale rule; scripts/analysis/loc_style_rules.json)"
+
+
+def _lines(path: Path):
+    """(key, value, trailing, line number) for each loc line of a file."""
+    with open(path, encoding="utf-8-sig") as fh:
+        for number, line in enumerate(fh, 1):
+            parsed = split_loc_line(line)
+            if parsed and not _SKIP_KEY.match(parsed[0]):
+                yield (*parsed, number)
+
+
+def _vale_hits(active: list, key: str, value: str, file: str, number: int, trailing: str) -> list:
+    text = Text(key, value, prose(value), kind_of(key, file, value), chain_of(key, file), file, number, trailing)
+    out = []
+    for name, rule, entry in active:
+        hits = vale_rules.find_in_text(rule, entry, text)
+        if hits:
+            out.append((VALE_PREFIX + name, hits[0].text.strip()))
+    return out
+
+
+def scan(loc_dir=LOC_DIR, table: dict | None = None):
     """[(rule, key, matched, file name, line number)], reviewed lines left out."""
     findings = []
+    gates = vale_rules_in("gate", table)
     for path in loc_files(loc_dir):
-        with open(path, encoding="utf-8-sig") as fh:
-            for number, line in enumerate(fh, 1):
-                parsed = split_loc_line(line)
-                if not parsed:
-                    continue
-                key, value, trailing = parsed
-                if _SKIP_KEY.match(key) or _REVIEWED.search(trailing):
-                    continue
-                for rule, matched in lint_value(value):
-                    if rule == "ellipsis-end" and key.startswith(_HEADLINE_PREFIX):
-                        continue  # a news headline trails off, as the base game's do
-                    findings.append((rule, key, matched, path.name, number))
-                for rule, (name, wants_key, pattern) in _SCOPED.items():
-                    match = path.name == name and wants_key(key) and pattern.search(prose(value))
-                    if match:
-                        findings.append((rule, key, match.group(0).strip(), path.name, number))
+        for key, value, trailing, number in _lines(path):
+            if _REVIEWED.search(trailing):
+                continue
+            for rule, matched in lint_value(value):
+                if rule == "ellipsis-end" and key.startswith(_HEADLINE_PREFIX):
+                    continue  # a news headline trails off, as the base game's do
+                findings.append((rule, key, matched, path.name, number))
+            for rule, (name, wants_key, pattern) in _SCOPED.items():
+                match = path.name == name and wants_key(key) and pattern.search(prose(value))
+                if match:
+                    findings.append((rule, key, match.group(0).strip(), path.name, number))
+            for rule, matched in _vale_hits(gates, key, value, path.name, number, trailing):
+                findings.append((rule, key, matched, path.name, number))
     return findings
+
+
+def _git(cwd, *args) -> str | None:
+    try:
+        done = subprocess.run(["git", *args], cwd=cwd, capture_output=True, text=True, encoding="utf-8")
+    except OSError:
+        return None
+    return done.stdout if done.returncode == 0 else None
+
+
+def changed_keys(base: str = "origin/main", loc_dir=LOC_DIR) -> set | None:
+    """Keys whose value differs from the merge base with `base` (a new key counts),
+    read from the working tree. None when there is no git or no merge base."""
+    top = _git(loc_dir, "rev-parse", "--show-toplevel")
+    merge_base = _git(loc_dir, "merge-base", "HEAD", base) if top else None
+    if not merge_base:
+        return None
+    top, merge_base = Path(top.strip()).resolve(), merge_base.strip()
+    changed = set()
+    for path in loc_files(loc_dir):
+        rel = path.resolve().relative_to(top).as_posix()
+        old_text = _git(top, "show", f"{merge_base}:{rel}") or ""
+        old = {}
+        for line in old_text.splitlines():
+            parsed = split_loc_line(line)
+            if parsed:
+                old[parsed[0]] = parsed[1]
+        changed |= {key for key, value, _, _ in _lines(path) if old.get(key) != value}
+    return changed
+
+
+def worth_a_look(keys: set, loc_dir=LOC_DIR, table: dict | None = None) -> list:
+    """The `report` rules' hits on these keys: (rule, key, matched, file, line)."""
+    reports = vale_rules_in("report", table)
+    out = []
+    for path in loc_files(loc_dir):
+        for key, value, trailing, number in _lines(path):
+            if key in keys and not _REVIEWED.search(trailing):
+                for rule, matched in _vale_hits(reports, key, value, path.name, number, trailing):
+                    out.append((rule, key, matched, path.name, number))
+    return out
+
+
+def _print_worth_a_look(base: str, loc_dir, table: dict | None) -> None:
+    """Never changes the exit code: these rules only ask for a second look."""
+    try:
+        keys = changed_keys(base, loc_dir)
+        if keys is None:
+            print(f"\nworth a look: skipped (no merge base with {base}; fetch it to see report-only hits)")
+            return
+        hits = worth_a_look(keys, loc_dir, table)
+    except Exception as err:  # a note, never a failure
+        print(f"\nworth a look: skipped ({type(err).__name__}: {err})")
+        return
+    if not hits:
+        return
+    print(f"\nworth a look ({len(hits)}): report-only rules on text this branch changed. Not a failure;")
+    print("rewrite where the guide agrees, or leave it.")
+    for rule, key, matched, name, number in hits:
+        print(f"  {name}:{number}: {key}: {rule}: \"{matched}\"")
 
 
 def read_baseline(path=BASELINE) -> set:
@@ -177,12 +287,20 @@ def main(argv=None) -> int:
     mode.add_argument("--update", action="store_true", help="Rewrite the baseline. It may only shrink, unless --grow.")
     parser.add_argument("--grow", action="store_true", help="With --update: allow new findings into the baseline.")
     parser.add_argument("--key", help="Show the findings for keys containing this text.")
-    parser.add_argument("--rule", choices=sorted(RULES), help="Show one rule's findings.")
+    parser.add_argument("--rule", help="Show one rule's findings (a native rule, or vale:<package>.<rule>).")
+    parser.add_argument("--base", default="origin/main",
+                        help="With --check: the ref whose merge base 'worth a look' compares with.")
+    parser.add_argument("--no-worth-a-look", action="store_true",
+                        help="With --check: leave out the report-only section (CI leaves it out anyway).")
+    parser.add_argument("--loc-dir", type=Path, default=LOC_DIR, help=argparse.SUPPRESS)
+    parser.add_argument("--baseline", type=Path, default=BASELINE, help=argparse.SUPPRESS)
+    parser.add_argument("--table", type=Path, default=vale_rules.RULES_TABLE, help=argparse.SUPPRESS)
     args = parser.parse_args(argv)
 
-    findings = scan()
+    table = vale_rules.load_table(args.table)
+    findings = scan(args.loc_dir, table)
     current = {(rule, key) for rule, key, *_ in findings}
-    baseline = read_baseline()
+    baseline = read_baseline(args.baseline)
 
     if args.update:
         new = current - baseline
@@ -190,7 +308,7 @@ def main(argv=None) -> int:
             print(f"{len(new)} finding(s) are not in the baseline; --update only shrinks it. Fix them, or review")
             print("them on their loc lines. (--grow admits them: for a new rule, or a first baseline.)")
             return 1
-        write_baseline(current)
+        write_baseline(current, args.baseline)
         print(f"Baseline: {len(current)} line(s) ({len(baseline - current)} removed, {len(new)} added).")
         return 0
 
@@ -198,17 +316,18 @@ def main(argv=None) -> int:
         fresh = [f for f in findings if (f[0], f[1]) not in baseline]
         stale = sorted(baseline - current)
         for rule, key, matched, name, number in fresh:
-            print(f"{name}:{number}: {key}: {rule}: \"{matched}\" ({RULES[rule]})")
+            print(f"{name}:{number}: {key}: {rule}: \"{matched}\" ({describe(rule)})")
         if fresh:
             print(f"\n{len(fresh)} new style finding(s). Rewrite the text (docs/guides/loc_style_guide.md), or if the")
             print("use is intended add on the loc line:  # REVIEWED YYYY-MM-DD (loc_style): why")
         if stale:
             print(f"\n{len(stale)} baseline line(s) no longer match a finding, for example {stale[0][1]} ({stale[0][0]}).")
             print("Run `python3 scripts/analysis/check_loc_style.py --update` and commit the baseline.")
-        if fresh or stale:
-            return 1
-        print(f"OK: no new style findings ({len(current)} older ones in the baseline).")
-        return 0
+        if not (fresh or stale):
+            print(f"OK: no new style findings ({len(current)} older ones in the baseline).")
+        if not args.no_worth_a_look and not os.environ.get("CI"):
+            _print_worth_a_look(args.base, args.loc_dir, table)
+        return 1 if (fresh or stale) else 0
 
     shown = [f for f in findings
              if (not args.key or args.key in f[1]) and (not args.rule or args.rule == f[0])]
@@ -216,9 +335,8 @@ def main(argv=None) -> int:
         print(f"{name}:{number}: {key}: {rule}: \"{matched}\"")
     counts = Counter(f[0] for f in shown)
     print()
-    for rule in RULES:
-        if counts.get(rule):
-            print(f"{counts[rule]:5}  {rule}: {RULES[rule]}")
+    for rule in sorted(counts, key=lambda r: (r not in RULES, list(RULES).index(r) if r in RULES else r)):
+        print(f"{counts[rule]:5}  {rule}: {describe(rule)}")
     print(f"{len(shown):5}  total, in {len({f[1] for f in shown})} keys")
     return 0
 

@@ -257,7 +257,16 @@ committed baseline, so the mod's older text passes and only new text is judged. 
 (`--check`, `--update`, `--rule`, `--key`) flags stock metaphors, verdict words, the player-guide lint's inflated
 words and phrases, ` - ` as a dash and a text ending in an ellipsis or `\n`; its baseline is
 `scripts/analysis/loc_style_baseline.txt` (`rule<TAB>key`), and a baseline line whose finding is gone also fails, so
-the file only shrinks. `scripts/analysis/flavor_forms.py` classes each event flavor text by shape (exchange, several
+the file only shrinks. It also runs the vendored Vale packages of AI-writing tells
+(`scripts/analysis/vale_styles/`, loaded by `vale_rules.py`): `scripts/analysis/loc_style_rules.json` puts each rule
+at `gate` (reported as `vale:<package>.<rule>`, on the same baseline and `# REVIEWED` comment), `report` (never
+fails: `--check` lists its hits on the keys the branch changed since its merge base with `origin/main`, as "worth a
+look", outside CI) or `off`, with the kinds of text it applies to and any local exceptions.
+`scripts/analysis/vale_sync.py` vendors the packages (`fetch`) and measures every rule on vanilla and the mod
+(`calibrate --write`, into the table and `docs/audits/loc_ai_tells_calibration.md`). All of them read text through
+`scripts/analysis/loc_corpus.py`, which gives each loc value its prose, its kind (the style guide's rows) and its
+chain (an event's namespace, else its file), for the mod and for vanilla's committed snapshot.
+`scripts/analysis/flavor_forms.py` classes each event flavor text by shape (exchange, several
 voices, one voice, quotation, scene, list, document, narration) and prints a chain's mix, with the number of its
 documents that close on "We ask ..." or "I ask ..."; `--check` fails when a form over a third of its chain gains a
 text (`flavor_forms_baseline.json`). Several voices are told from an exchange by their heading line ("Remarks heard
