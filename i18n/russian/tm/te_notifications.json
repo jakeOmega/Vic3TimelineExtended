@@ -12,8 +12,8 @@
   "ru": "В строке каждой колонии в виде «$je_space_race_widget_cv_modules$» раздела «$je_space_race_widget_colonies_header$» записи «$je_space_race_solar_colonization$» есть кнопки, добавляющие модуль в конец очереди."
  },
  "alert_sr_module_queue_empty_name": {
-  "en": "No [concept_sr_module]s Queued",
-  "ru": "Нет [Concept('concept_sr_module','колониальных модулей')] в очереди"
+  "en": "No Colony Modules Queued",
+  "ru": "Нет колониальных модулей в очереди"
  },
  "alert_sr_module_stock_full_action": {
   "en": "Journal Panel",
@@ -28,8 +28,8 @@
   "ru": "В строке каждой колонии в виде «$je_space_race_widget_cv_modules$» раздела «$je_space_race_widget_colonies_header$» записи «$je_space_race_solar_colonization$» есть кнопки, добавляющие модуль в конец очереди. Группа методов «$pmg_space_program_module_storage$» нашего здания «$building_space_program$» увеличивает склад, а переключение группы «$pmg_space_program_module_fabrication$» на «$pm_sr_fabrication_none$» прекращает расходы метода, пока нам снова не понадобятся модули."
  },
  "alert_sr_module_stock_full_name": {
-  "en": "[concept_sr_module] Stock Full",
-  "ru": "Склад [Concept('concept_sr_module','колониальных модулей')] заполнен"
+  "en": "Colony Module Stock Full",
+  "ru": "Склад колониальных модулей заполнен"
  },
  "notification_arms_race_pressure_desc": {
   "en": "[SCOPE.sCountry('arms_race_rival').GetName] is matching our military buildup, increasing pressure on our defense budget.",
