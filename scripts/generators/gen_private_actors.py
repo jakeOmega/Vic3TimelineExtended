@@ -89,6 +89,10 @@ hand-set table in ``private_actors_config.py`` (§ 8.1's law table, the sector f
   - Task 4b: the effect ``te_pa_gen_charter_grant`` (a monopoly charter's ``add_company_monopoly`` on the type's
     main building type, ``Sector.expand``'s first) and the trigger ``te_pa_gen_charter_held`` (the
     ``charter_monopoly`` self-check's read).
+  - Issue #2202, a law that forbids monopolies (``private_actors_config.MONOPOLY_FORBIDDING``): the effect
+    ``te_pa_gen_charter_remove`` (``remove_monopoly`` on the main building type, where the company holds it), the
+    trigger ``te_pa_gen_forbids_monopoly`` and the value ``te_pa_gen_forbidding_law_index`` (country scope), and
+    the country custom loc ``te_pa_gen_forbidding_law_name``.
 * Technology (plan Task 7; spec § 10): ``add_technology_progress`` takes a literal amount, and script has no technology
   iterator and no link from a key to a technology, so every technology gets its rules here, on covert tech theft's
   pattern (``gen_covert_tech_theft.py``). Technologies are numbered by key from 1 over every researchable one
@@ -2025,6 +2029,69 @@ def render_charter_trigger(plan: Plan) -> str:
     return _block(lines)
 
 
+# Issue #2202: a law that forbids monopolies (private_actors_config.MONOPOLY_FORBIDDING) ends a monopoly charter, or
+# grandfathers it for ten years (te_pa_ch_monthly and its kin, te_pa_trust_effects.txt). The laws are read from the
+# table here, so a law added to it reaches the detection, the grant's refusal, the ledger line and the event's name.
+CHARTER_REMOVE_PREAMBLE = """\
+# Issue #2202. Scope: a company whose monopoly charter ends under a law that forbids monopolies (te_pa_charter_end):
+# the engine's monopoly on its main building type goes (remove_monopoly, country scope, which takes the monopoly on a
+# building type from whichever company holds it there). Only where the company holds it: the engine strips every
+# monopoly once, within days of such a law coming into force (read in game, 2026-12-01), and nobody has read what a
+# remove_monopoly does where none is held.
+"""
+
+
+def render_charter_remove(plan: Plan) -> str:
+    lines = ["te_pa_gen_charter_remove = {"]
+    for position, s in enumerate(plan.sectors):
+        keyword = "if" if position == 0 else "else_if"
+        b = s.expand[0]
+        lines += [f"\t{keyword} = {{",
+                  f"\t\tlimit = {{ is_company_type = company_type:{s.company} company_has_building_type_monopoly = bt:{b} }}",
+                  f"\t\towner = {{ remove_monopoly = bt:{b} }}", "\t}"]
+    lines.append("}")
+    return _block(lines)
+
+
+def monopoly_forbidding_laws(plan: Plan) -> list:
+    """MONOPOLY_FORBIDDING's laws in the table's order, each as the plan numbers it (in the real data all are covered:
+    test_pa_cartel_side; a synthetic plan may lack one)."""
+    by_key = {law.key: law for law in plan.laws}
+    return [by_key[key] for key in cfg.MONOPOLY_FORBIDDING if key in by_key]
+
+
+def render_monopoly_law_trigger(plan: Plan) -> str:
+    lines = ["# Issue #2202. Scope: a country. A law that forbids monopolies is in force",
+             "# (private_actors_config.MONOPOLY_FORBIDDING: country_forbid_monopoly_bool). No new charter is granted",
+             "# while one is (te_pa_charter_grantable), and its coming into force ends or grandfathers every charter",
+             "# (te_pa_ch_monthly).",
+             "te_pa_gen_forbids_monopoly = {", "\tOR = {"]
+    lines += [f"\t\thas_law = law_type:{law.key}" for law in monopoly_forbidding_laws(plan)]
+    return _block(lines + ["\t}", "}"])
+
+
+def render_monopoly_law_index(plan: Plan) -> str:
+    lines = ["# Issue #2202. Scope: a country. The law table's number of the first law in force that forbids monopolies",
+             "# (MONOPOLY_FORBIDDING's order), 0 when none: a charter's lines name it (te_pa_l_law, te_pa_ledger_law).",
+             "te_pa_gen_forbidding_law_index = {", "\tvalue = 0"]
+    for position, law in enumerate(monopoly_forbidding_laws(plan)):
+        keyword = "if" if position == 0 else "else_if"
+        lines.append(f"\t{keyword} = {{ limit = {{ has_law = law_type:{law.key} }} value = {law.index} }}")
+    return _block(lines + ["}"])
+
+
+def render_monopoly_law_name(plan: Plan) -> str:
+    lines = ["# Issue #2202. The first law in force that forbids monopolies, by its own name (MONOPOLY_FORBIDDING's",
+             "# order), read live from a country: [Country.GetCustom('te_pa_gen_forbidding_law_name')] (te_pa.5, the",
+             "# greyed Grant a Charter and the charter's hover).",
+             "te_pa_gen_forbidding_law_name = {", "\ttype = country", "\trandom_valid = no"]
+    for law in monopoly_forbidding_laws(plan):
+        lines += ["\ttext = {", f"\t\ttrigger = {{ has_law = law_type:{law.key} }}",
+                  f"\t\tlocalization_key = {law.key}", "\t}"]
+    lines += ["\ttext = {", f"\t\tlocalization_key = {LAW_UNKNOWN_KEY}", "\t}", "}"]
+    return _block(lines)
+
+
 def render_found_pick(plan: Plan) -> str:
     return (
         "# Scope: a company endowing a foundation (te_pa_do_endow, § 4.5): the incorporated home state with the most\n"
@@ -3489,6 +3556,7 @@ def render_effects(plan: Plan) -> str:
         MOVEMENT_MONEY_PREAMBLE + render_movement_money_effects(plan),
         EXPAND_PREAMBLE + render_expand(plan),
         CHARTER_PREAMBLE + render_charter(plan),
+        CHARTER_REMOVE_PREAMBLE + render_charter_remove(plan),
         POLITICS_PREAMBLE + render_politics_effects(plan),
         render_tip_effects(plan),
         PETITION_PREAMBLE + render_petition_effects(plan),
@@ -3568,6 +3636,7 @@ def render_triggers(plan: Plan) -> str:
     parts.append(render_trust_triggers(plan))
     parts.append(render_cartel_outlaw_triggers(plan))
     parts.append(render_charter_trigger(plan))
+    parts.append(render_monopoly_law_trigger(plan))
     parts.append(render_town_reads(plan)[0])
     parts.append(render_drawless_trigger(plan))
     parts.append(render_site_has_trigger(plan))
@@ -3750,6 +3819,7 @@ def render_values(plan: Plan) -> str:
     parts.append(render_tip_values(plan))
     parts.append(PETITION_PREAMBLE + render_tariff_values(plan))
     parts.append(render_petition_values(plan))
+    parts.append(render_monopoly_law_index(plan))
     parts.append(render_research_values(plan))
     parts.append(render_standing_values(plan))
     parts.append(render_favor(plan)[0])
@@ -3802,6 +3872,7 @@ def render_custom_loc(plan: Plan) -> str:
         lines += ["\ttext = {", f"\t\tlocalization_key = {unknown[entry.kind]}", "\t}", "}"]
         parts.append(_block(lines))
     parts.append(render_draw_groups_custom(plan))
+    parts.append(render_monopoly_law_name(plan))
     return "\n".join(parts)
 
 

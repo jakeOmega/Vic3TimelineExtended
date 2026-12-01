@@ -83,11 +83,13 @@ te_pa_sa_can_levy = {
 
 # It can be granted a charter unasked (§ 6.5 without the petition): the law allows monopolies, it holds a cartel the
 # state knows of, and it holds no charter yet. The button also waits while the firm's own petition for a charter is
-# under way (te_pa_sa_can_charter_row).
+# under way (te_pa_sa_can_charter_row). Issue #2202: never while a law that forbids monopolies is in force
+# (Laissez-Faire can stand beside Guilds and Chartered Monopolies: they are of two law groups).
 te_pa_sa_can_charter = {
 	owner = { te_pa_charter_law = yes }
 	te_pa_holds_known_cartel = yes
 	NOT = { has_variable = te_pa_charter }
+	owner = { te_pa_gen_forbids_monopoly = no }
 }
 
 # ---------------------------------------------------------------------------
@@ -207,6 +209,11 @@ te_pa_sa_can_charter_row = {
 	custom_tooltip = {
 		text = te_pa_sa_charter_law_tt
 		te_pa_charter_law = yes
+	}
+	# Issue #2202: no new charter under a law that forbids monopolies; the line names the laws.
+	custom_tooltip = {
+		text = te_pa_sa_charter_forbid_tt
+		te_pa_gen_forbids_monopoly = no
 	}
 	custom_tooltip = {
 		text = te_pa_sa_known_cartel_tt

@@ -247,11 +247,13 @@ te_pa_charter_law = {
 # Kind charter (§ 6.5), at its turn: a cartel at strength 80 under a law that allows monopolies, or any cartel of a
 # Favored firm, declares. The cartel must be one the state knows of: a major move is never secret (§ 4.6), so a firm
 # with a secret cartel doesn't announce it by asking. It holds no charter yet, and five years have passed since it was
-# last refused or left unanswered.
+# last refused or left unanswered. Issue #2202: never while a law that forbids monopolies is in force (Antitrust
+# Enforcement, Laissez-Faire: te_pa_gen_forbids_monopoly), under which no charter is granted.
 te_pa_can_declare_charter = {
 	te_pa_move_open = yes
 	te_pa_holds_known_cartel = yes
 	NOT = { has_variable = te_pa_charter }
+	owner = { te_pa_gen_forbids_monopoly = no }
 	OR = {
 		AND = {
 			te_pa_v_cartel >= te_pa_cartel_mark_2
@@ -264,11 +266,30 @@ te_pa_can_declare_charter = {
 
 # Kind charter, at its answer (te_pa_answer_charter_grant): what it asked for six months earlier can still be granted.
 # It still holds a cartel the state knows of, no law bans cartels outright (te_pa_cartel_banned: a charter makes a
-# cartel lawful under any other), and it holds no charter yet.
+# cartel lawful under any other), and it holds no charter yet. Issue #2202: and no law that forbids monopolies is in
+# force (te_pa_gen_forbids_monopoly). A charter grandfathered under one (te_pa_ch_keep_all) is the one exception, and
+# is not a new grant.
 te_pa_charter_grantable = {
 	te_pa_holds_known_cartel = yes
 	te_pa_cartel_banned = no
 	NOT = { has_variable = te_pa_charter }
+	owner = { te_pa_gen_forbids_monopoly = no }
+}
+
+# Issue #2202. Company scope. Its charter is grandfathered under a law that forbids monopolies: it stands until
+# te_pa_ch_until, the month its ten years are out (te_pa_ch_keep_all, te_pa_ch_monthly).
+te_pa_ch_grandfathered = {
+	has_variable = te_pa_ch_until
+}
+
+# Issue #2202. Country scope, a law that forbids monopolies just come into force with charters standing: an AI
+# government lets them stand when one of its chartered firms is Favored (te_pa_ch_keep_all), and otherwise ends them
+# (te_pa_ch_end_all), by the same two effects a player's te_pa.5 runs. Its option weights read the same.
+te_pa_ch_ai_keeps = {
+	any_company = {
+		has_variable = te_pa_charter
+		var:te_pa_posture ?= 1
+	}
 }
 
 # Kind suit (§ 6.3's major move), at a buyer's turn: it seeks Cheaper Inputs with that goal's score past

@@ -6192,6 +6192,17 @@ te_pa_gen_charter_held = {
 	}
 }
 
+# Issue #2202. Scope: a country. A law that forbids monopolies is in force
+# (private_actors_config.MONOPOLY_FORBIDDING: country_forbid_monopoly_bool). No new charter is granted
+# while one is (te_pa_charter_grantable), and its coming into force ends or grandfathers every charter
+# (te_pa_ch_monthly).
+te_pa_gen_forbids_monopoly = {
+	OR = {
+		has_law = law_type:law_trust_busting
+		has_law = law_type:law_laissez_faire
+	}
+}
+
 # Scope: a state. It holds a building of the main building type of the firm type numbered by the global
 # te_pa_sc_tr_type (the state_throughput_reach self-check, probe 12).
 te_pa_gen_town_main_has = {

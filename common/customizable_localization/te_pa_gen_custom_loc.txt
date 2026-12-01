@@ -6240,3 +6240,22 @@ te_pa_cn_draw_groups = {
 		localization_key = te_pa_cn_draw_groups_none
 	}
 }
+
+# Issue #2202. The first law in force that forbids monopolies, by its own name (MONOPOLY_FORBIDDING's
+# order), read live from a country: [Country.GetCustom('te_pa_gen_forbidding_law_name')] (te_pa.5, the
+# greyed Grant a Charter and the charter's hover).
+te_pa_gen_forbidding_law_name = {
+	type = country
+	random_valid = no
+	text = {
+		trigger = { has_law = law_type:law_trust_busting }
+		localization_key = law_trust_busting
+	}
+	text = {
+		trigger = { has_law = law_type:law_laissez_faire }
+		localization_key = law_laissez_faire
+	}
+	text = {
+		localization_key = te_pa_law_unknown
+	}
+}

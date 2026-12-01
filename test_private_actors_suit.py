@@ -846,8 +846,11 @@ class ResumeTest(unittest.TestCase):
     state's actions and the answers to petitions keep moves on by the months off (te_pa_actions_resume)."""
 
     ON_FIRM = {"te_pa_case_end", "te_pa_inquiry_until", "te_pa_audit_again", "te_pa_suit_immune_until",
-               "te_pa_cartel_barred_until", "te_pa_charter_again", "te_pa_suit_again", "te_pa_law_again"}
-    ON_COUNTRY = {"te_pa_move_last"}
+               "te_pa_cartel_barred_until", "te_pa_charter_again", "te_pa_suit_again", "te_pa_law_again",
+               # issue #2202: a grandfathered charter's ten years (te_pa_trust_effects.txt)
+               "te_pa_ch_until"}
+    # issue #2202: grandfathering's legitimacy cost (te_pa_trust_effects.txt)
+    ON_COUNTRY = {"te_pa_move_last", "te_pa_ch_legit_until"}
 
     @staticmethod
     def month_values():
@@ -872,6 +875,10 @@ class ResumeTest(unittest.TestCase):
             stamped |= {n for n in re.findall(r"set_variable = \{ name = (\w+) value = te_pa_move_again_until \}",
                                               no_comments(text(rel)))
                         if n in ("te_pa_charter_again", "te_pa_suit_again", "te_pa_law_again")}
+        # issue #2202: a law that forbids monopolies (te_pa_trust_effects.txt's te_pa_ch_ section)
+        stamped |= {n for n, v in re.findall(r"set_variable = \{ name = (te_pa_ch_\w+) value = (\w+)",
+                                             no_comments(text("common/scripted_effects/te_pa_trust_effects.txt")))
+                    if v in months}
         self.assertEqual(stamped - {"te_pa_suit_view"}, self.ON_FIRM | self.ON_COUNTRY)
         body = no_comments(block(ACTIONS_EFFECTS, "te_pa_actions_resume"))
         firms = body[body.index("every_company"):]
