@@ -730,8 +730,11 @@ CARTEL_OUTLAWING_TESTS = {
     "utility": ("te_pa_cartel_lawful = yes", "te_pa_cartel_utility = yes"),
     "unfavored": ("te_pa_cartel_lawful = yes", "NOT = { var:te_pa_posture ?= 1 }"),
 }
-# A firm's side on a law that would outlaw its cartel: the most against.
+# A firm's side on a law that would outlaw its cartel: the most against, where the state knows of the cartel (a
+# chartered one always is). With a cartel the state does not know of, the firm stays out of it (at most neutral): the
+# side shows on the law's tooltip and in the firm's row, and against would give the cartel away.
 CARTEL_SIDE = -2
+CARTEL_SIDE_SECRET = 0
 
 # ---------------------------------------------------------------------------
 # The trade policies a firm may ask for (the owner, 2026-11-29, on A Friendly Law becoming the most common goal: "I

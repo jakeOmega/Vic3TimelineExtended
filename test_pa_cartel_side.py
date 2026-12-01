@@ -103,10 +103,16 @@ class SmallChartedFirmTest(unittest.TestCase):
     def test_its_side_is_against(self):
         side = flat(block(GEN_VALUES, f"te_pa_gen_side_{self.LAW}"))
         self.assertEqual(side, f"te_pa_gen_side_{self.LAW} = {{ value = te_pa_gen_stance_{self.LAW} "
-                               f"if = {{ limit = {{ te_pa_gen_outlaws_cartel_{self.LAW} = yes }} max = {cfg.CARTEL_SIDE} }}")
-        # its side, worked: the stance +1 held to at most -2
+                               f"if = {{ limit = {{ te_pa_gen_outlaws_cartel_{self.LAW} = yes }} "
+                               f"max = {cfg.CARTEL_SIDE_SECRET} "
+                               f"if = {{ limit = {{ var:te_pa_cartel_known ?= 1 }} max = {cfg.CARTEL_SIDE} }} }}")
+        # its side, worked: the stance +1 held to at most -2 where the state knows of the cartel
         self.assertEqual(min(stance_of(self.LAW, {"small"}), cfg.CARTEL_SIDE), -2)
         self.assertLess(cfg.CARTEL_SIDE, 0)
+        # and to neutral where it does not: the side is shown, and against would give a secret cartel away, while
+        # for would have the firm back the law that ends it (a review's finding, 2026-11-30)
+        self.assertEqual(min(stance_of(self.LAW, {"small"}), cfg.CARTEL_SIDE_SECRET), 0)
+        self.assertEqual(cfg.CARTEL_SIDE_SECRET, 0)
         self.assertIn(f"is_enacting_law = law_type:{self.LAW} }} }} value = te_pa_gen_side_{self.LAW} }}",
                       flat(block(GEN_VALUES, "te_pa_gen_side_enacting")))
 

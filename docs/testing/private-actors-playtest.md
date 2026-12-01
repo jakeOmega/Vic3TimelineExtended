@@ -1774,6 +1774,9 @@ tab or view means the keys did not take.
     monopoly charter (Grant a Charter), its country enacting Antitrust Enforcement: the firm's row reads Against on the
     law being enacted; the law tooltip's Firms block counts it among those against; its money goes on the side
     against (`te_pa_side_against`), never for; it may stall the law and never speeds it; it never picks Antitrust
-    Enforcement as the law to campaign or petition for. A small firm with no cartel still reads For.
+    Enforcement as the law to campaign or petition for. A small firm with no cartel still reads For. A small firm
+    with a cartel the state does not know of (lawful under the law in force, never exposed or audited) reads
+    neither For nor Against on the row and in the tooltip's Firms block, and spends on neither side; once the
+    cartel is known it reads Against.
 385. **Favor reads the same side.** The same firm, asked to Stand Down, is priced as the most opposed (the cartel line
     of the hover), and having stood down spends nothing against the law (`te_pa_fv_side_free`).

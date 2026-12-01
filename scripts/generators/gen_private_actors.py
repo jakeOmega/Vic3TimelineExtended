@@ -1350,12 +1350,17 @@ def render_side_values(plan: Plan) -> str:
     signed = [law for law in plan.laws if _signed(law)]
     parts = ["# Issue #2188. Scope: a company. Its side on a law that could outlaw a cartel: its stance, but at most\n"
              f"# {cfg.CARTEL_SIDE} where it holds a cartel the law would outlaw (te_pa_gen_outlaws_cartel_<law>), whatever the law\n"
-             "# table gives it. The readers that count a firm for or against a law read it (the generator's _side).\n"]
+             f"# table gives it; at most {cfg.CARTEL_SIDE_SECRET} while the state does not know of the cartel, since the side is shown (the\n"
+             "# law's tooltip, the firm's row) and against would give it away. The readers that count a firm for or against\n"
+             "# a law read it (the generator's _side).\n"]
     for law in signed:
         if law.key in cfg.CARTEL_OUTLAWING:
             parts.append(_block([
                 f"te_pa_gen_side_{law.key} = {{", f"\tvalue = te_pa_gen_stance_{law.key}",
-                f"\tif = {{ limit = {{ te_pa_gen_outlaws_cartel_{law.key} = yes }} max = {cfg.CARTEL_SIDE} }}", "}"]))
+                f"\tif = {{", f"\t\tlimit = {{ te_pa_gen_outlaws_cartel_{law.key} = yes }}",
+                f"\t\tmax = {cfg.CARTEL_SIDE_SECRET}",
+                f"\t\tif = {{ limit = {{ var:te_pa_cartel_known ?= 1 }} max = {cfg.CARTEL_SIDE} }}",
+                "\t}", "}"]))
     enacting = ["# Scope: a company. Its side on the law the home country is enacting (te_pa_gen_stance_enacting, its side where",
                 "# its cartel is at stake); 0 when none, or not covered.",
                 "te_pa_gen_side_enacting = {", "\tvalue = 0", "\tif = {",

@@ -927,36 +927,62 @@ te_pa_gen_stance_enacting = {
 
 # Issue #2188. Scope: a company. Its side on a law that could outlaw a cartel: its stance, but at most
 # -2 where it holds a cartel the law would outlaw (te_pa_gen_outlaws_cartel_<law>), whatever the law
-# table gives it. The readers that count a firm for or against a law read it (the generator's _side).
+# table gives it; at most 0 while the state does not know of the cartel, since the side is shown (the
+# law's tooltip, the firm's row) and against would give it away. The readers that count a firm for or against
+# a law read it (the generator's _side).
 
 te_pa_gen_side_law_cooperative_ownership = {
 	value = te_pa_gen_stance_law_cooperative_ownership
-	if = { limit = { te_pa_gen_outlaws_cartel_law_cooperative_ownership = yes } max = -2 }
+	if = {
+		limit = { te_pa_gen_outlaws_cartel_law_cooperative_ownership = yes }
+		max = 0
+		if = { limit = { var:te_pa_cartel_known ?= 1 } max = -2 }
+	}
 }
 
 te_pa_gen_side_law_command_economy = {
 	value = te_pa_gen_stance_law_command_economy
-	if = { limit = { te_pa_gen_outlaws_cartel_law_command_economy = yes } max = -2 }
+	if = {
+		limit = { te_pa_gen_outlaws_cartel_law_command_economy = yes }
+		max = 0
+		if = { limit = { var:te_pa_cartel_known ?= 1 } max = -2 }
+	}
 }
 
 te_pa_gen_side_law_trust_busting = {
 	value = te_pa_gen_stance_law_trust_busting
-	if = { limit = { te_pa_gen_outlaws_cartel_law_trust_busting = yes } max = -2 }
+	if = {
+		limit = { te_pa_gen_outlaws_cartel_law_trust_busting = yes }
+		max = 0
+		if = { limit = { var:te_pa_cartel_known ?= 1 } max = -2 }
+	}
 }
 
 te_pa_gen_side_law_regulated_utilities = {
 	value = te_pa_gen_stance_law_regulated_utilities
-	if = { limit = { te_pa_gen_outlaws_cartel_law_regulated_utilities = yes } max = -2 }
+	if = {
+		limit = { te_pa_gen_outlaws_cartel_law_regulated_utilities = yes }
+		max = 0
+		if = { limit = { var:te_pa_cartel_known ?= 1 } max = -2 }
+	}
 }
 
 te_pa_gen_side_law_dirigisme = {
 	value = te_pa_gen_stance_law_dirigisme
-	if = { limit = { te_pa_gen_outlaws_cartel_law_dirigisme = yes } max = -2 }
+	if = {
+		limit = { te_pa_gen_outlaws_cartel_law_dirigisme = yes }
+		max = 0
+		if = { limit = { var:te_pa_cartel_known ?= 1 } max = -2 }
+	}
 }
 
 te_pa_gen_side_law_command_cooperative_economy = {
 	value = te_pa_gen_stance_law_command_cooperative_economy
-	if = { limit = { te_pa_gen_outlaws_cartel_law_command_cooperative_economy = yes } max = -2 }
+	if = {
+		limit = { te_pa_gen_outlaws_cartel_law_command_cooperative_economy = yes }
+		max = 0
+		if = { limit = { var:te_pa_cartel_known ?= 1 } max = -2 }
+	}
 }
 
 # Scope: a company. Its side on the law the home country is enacting (te_pa_gen_stance_enacting, its side where
