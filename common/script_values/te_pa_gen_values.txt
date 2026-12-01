@@ -23794,3 +23794,108 @@ te_pa_gen_mv_state_support = {
 	else_if = { limit = { global_var:te_pa_sc_cmm_n ?= 44 } value = modifier:state_pop_support_movement_utilitarian_mult }
 	else_if = { limit = { global_var:te_pa_sc_cmm_n ?= 45 } value = modifier:state_pop_support_movement_yugoslav_national_mult }
 }
+
+# Scope: a political movement, a movement actor, inside its turn (the chassis design § 7.2,
+# docs/superpowers/specs/2026-12-01-pa-actor-chassis-design.md), with its voice saved as scope:te_pa_exec_now:
+# its most popular supporting character, else the leader of the interest group it influences most. The voice's
+# temperament on each axis, from the tables te_pa_gen_temper_<axis> reads (private_actors_config.TRAIT_TEMPERAMENT
+# and IDEOLOGY_TEMPERAMENT), summed and clamped to -1..1; 0 with no voice, as a firm with no executive reads.
+
+te_pa_gen_ma_temper_bold = {
+	value = 0
+	scope:te_pa_exec_now ?= {
+		if = { limit = { has_trait = ambitious } add = 1 }
+		if = { limit = { has_trait = arrogant } add = 0.5 }
+		if = { limit = { has_trait = brave } add = 0.5 }
+		if = { limit = { has_trait = cautious } add = -1 }
+		if = { limit = { has_trait = compliant } add = -0.5 }
+		if = { limit = { has_trait = imperious } add = 0.5 }
+		if = { limit = { has_trait = innovative } add = 0.5 }
+		if = { limit = { has_trait = meticulous } add = -0.5 }
+		if = { limit = { has_trait = reckless } add = 1 }
+		if = { limit = { has_trait = reserved } add = -0.5 }
+		if = { limit = { has_ideology = ideology:ideology_corporate } add = 0.5 }
+		if = { limit = { has_ideology = ideology:ideology_modernizer_leader } add = 0.5 }
+		if = { limit = { has_ideology = ideology:ideology_optimist_transhumanist } add = 0.5 }
+	}
+	min = -1
+	max = 1
+}
+
+te_pa_gen_ma_temper_force = {
+	value = 0
+	scope:te_pa_exec_now ?= {
+		if = { limit = { has_trait = compliant } add = -0.5 }
+		if = { limit = { has_trait = cruel } add = 0.5 }
+		if = { limit = { has_trait = imperious } add = 0.5 }
+		if = { limit = { has_trait = ruthless } add = 0.5 }
+		if = { limit = { has_trait = tactful } add = -0.5 }
+		if = { limit = { has_trait = wrathful } add = 0.5 }
+		if = { limit = { has_ideology = ideology:ideology_authoritarian } add = 0.5 }
+		if = { limit = { has_ideology = ideology:ideology_bonapartist } add = 0.5 }
+		if = { limit = { has_ideology = ideology:ideology_ethno_nationalist } add = 0.5 }
+		if = { limit = { has_ideology = ideology:ideology_fascist } add = 1 }
+		if = { limit = { has_ideology = ideology:ideology_humanitarian } add = -0.5 }
+		if = { limit = { has_ideology = ideology:ideology_humanitarian_royalist } add = -0.5 }
+		if = { limit = { has_ideology = ideology:ideology_jingoist_leader } add = 1 }
+		if = { limit = { has_ideology = ideology:ideology_pacifist } add = -1 }
+		if = { limit = { has_ideology = ideology:ideology_shojoi } add = 0.5 }
+		if = { limit = { has_ideology = ideology:ideology_slaver } add = 0.5 }
+		if = { limit = { has_ideology = ideology:ideology_vanguardist } add = 0.5 }
+	}
+	min = -1
+	max = 1
+}
+
+te_pa_gen_ma_temper_patern = {
+	value = 0
+	scope:te_pa_exec_now ?= {
+		if = { limit = { has_trait = cruel } add = -0.5 }
+		if = { limit = { has_trait = honorable } add = 0.5 }
+		if = { limit = { has_trait = pious } add = 0.5 }
+		if = { limit = { has_trait = ruthless } add = -0.5 }
+		if = { limit = { has_ideology = ideology:ideology_abolitionist } add = 0.5 }
+		if = { limit = { has_ideology = ideology:ideology_authoritarian } add = -1 }
+		if = { limit = { has_ideology = ideology:ideology_corporate } add = -0.5 }
+		if = { limit = { has_ideology = ideology:ideology_corporatist_leader } add = 0.5 }
+		if = { limit = { has_ideology = ideology:ideology_environmentalists } add = 0.5 }
+		if = { limit = { has_ideology = ideology:ideology_fascist } add = -0.5 }
+		if = { limit = { has_ideology = ideology:ideology_feminist } add = 0.5 }
+		if = { limit = { has_ideology = ideology:ideology_humanitarian } add = 1 }
+		if = { limit = { has_ideology = ideology:ideology_humanitarian_royalist } add = 1 }
+		if = { limit = { has_ideology = ideology:ideology_integralist } add = 0.5 }
+		if = { limit = { has_ideology = ideology:ideology_land_reformer } add = 0.5 }
+		if = { limit = { has_ideology = ideology:ideology_market_liberal } add = -1 }
+		if = { limit = { has_ideology = ideology:ideology_reformer } add = 1 }
+		if = { limit = { has_ideology = ideology:ideology_slaver } add = -1 }
+		if = { limit = { has_ideology = ideology:ideology_state_socialist } add = 0.5 }
+		if = { limit = { has_ideology = ideology:ideology_theocrat } add = 1 }
+	}
+	min = -1
+	max = 1
+}
+
+te_pa_gen_ma_temper_attach = {
+	value = 0
+	scope:te_pa_exec_now ?= {
+		if = { limit = { has_trait = bigoted } add = 0.5 }
+		if = { limit = { has_ideology = ideology:ideology_anarchist } add = -0.5 }
+		if = { limit = { has_ideology = ideology:ideology_anti_colonialist_leader } add = 0.5 }
+		if = { limit = { has_ideology = ideology:ideology_bonapartist } add = 0.5 }
+		if = { limit = { has_ideology = ideology:ideology_communist_leader } add = -0.5 }
+		if = { limit = { has_ideology = ideology:ideology_ethno_nationalist } add = 1 }
+		if = { limit = { has_ideology = ideology:ideology_fascist } add = 1 }
+		if = { limit = { has_ideology = ideology:ideology_integralist } add = 0.5 }
+		if = { limit = { has_ideology = ideology:ideology_jingoist_leader } add = 0.5 }
+		if = { limit = { has_ideology = ideology:ideology_mitogaku } add = 0.5 }
+		if = { limit = { has_ideology = ideology:ideology_multicultural } add = -1 }
+		if = { limit = { has_ideology = ideology:ideology_multicultural_inclusive } add = -1 }
+		if = { limit = { has_ideology = ideology:ideology_protectionist } add = 0.5 }
+		if = { limit = { has_ideology = ideology:ideology_radical } add = -1 }
+		if = { limit = { has_ideology = ideology:ideology_shojoi } add = 1 }
+		if = { limit = { has_ideology = ideology:ideology_sovereignist_leader } add = 0.5 }
+		if = { limit = { has_ideology = ideology:ideology_vanguardist } add = -0.5 }
+	}
+	min = -1
+	max = 1
+}

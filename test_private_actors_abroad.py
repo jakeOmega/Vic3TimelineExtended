@@ -386,7 +386,8 @@ class TiesTest(unittest.TestCase):
         # pays at the concession's quarter, from its strength step where its upkeep is paid
         # (test_private_actors_privilege.py).
         core = text("common/script_values/te_pa_core_values.txt")
-        self.assertNotIn("te_pa_cn_funds_factor", block(core, "te_pa_funds_year"))
+        # a firm's Funds rate, moved under te_pa_funds_year's dispatch by kind (the chassis design § 7.2, pa6 S1)
+        self.assertNotIn("te_pa_cn_funds_factor", block(core, "te_pa_funds_year_firm"))
         self.assertIn("te_pa_cn_strength_step = { N = $N$ }", block(text(EFFECTS), "te_pa_cn_slot_quarter"))
         self.assertIn("te_pa_cn_pay = { N = $N$ }",
                       block(text("common/scripted_effects/te_pa_strength_effects.txt"), "te_pa_cn_strength_step"))

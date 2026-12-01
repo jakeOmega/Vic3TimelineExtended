@@ -452,7 +452,8 @@ class OldYieldsTest(unittest.TestCase):
         self.assertEqual(re.findall(r"te_pa_income = \{ AMOUNT = (\S+) SRC = (\w+) \}", retain),
                          [("te_pa_ret_rent_value", "rent"), ("te_pa_ret_own_value", "ret")])
         self.assertNotIn("inc_conc_hid", retain)
-        year = block(text(CORE_VALUES), "te_pa_funds_year")
+        # A firm's Funds rate, moved under te_pa_funds_year's dispatch by kind (the chassis design § 7.2, pa6 S1).
+        year = block(text(CORE_VALUES), "te_pa_funds_year_firm")
         self.assertIn("multiply = te_pa_cartel_funds_factor", year)
         rent = block(text(CORE_VALUES), "te_pa_ret_rent_value")
         self.assertNotIn("divide", rent.split("multiply", 1)[0])
