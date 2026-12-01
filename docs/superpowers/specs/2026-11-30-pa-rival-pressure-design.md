@@ -63,6 +63,12 @@ Left out, each with its reason, and recorded in § Later Work: the **captured re
 
 - Everything goes quiet with the `te_private_actors` rule off, and pressure neither fades nor grows while it is off (the months shift as § The Rule's resume does).
 - Check, and say in the report what you closed: two firms pressing each other in a loop that eats both treasuries (one attack a year, the Boldness gate and the reserve rule should bound it: a firm keeps a year's upkeep of everything it holds, § Strength); a firm pressing a holding that is already at its floor (no spend when the pressure is at the cap); pressure outliving its target holding (cleared with the holding) or its attacker (the `_by` reference to a dissolved firm); a secret attack revealed by a card, a hover or a price.
+- Closed after the independent review (2026-11-30):
+  - **An attack that wears nothing.** A press is paid for only where the ceiling it would leave stands below the holding's strength (`te_pa_rv_pressable`), so every paid attack bites: no spend at the cap, at the floor, or on a weak holding (a new press at 5 under a ceiling of 40) that would sit under its lowered ceiling untouched.
+  - **Hoarding for an attack.** The four verbs mark no shortage of Funds, so a firm presses with money it has no better use for and never stops rolling its Funds into points to save up for a press.
+  - **Secret lines linked.** A secret press (231, 234) writes a line of its own instead of rewriting its last one, which told the state that the same unknown firm struck again.
+  - **A dissolved attacker on a card.** Its name leaves the target's row at once, and the card and the ledger test the company is valid.
+  - **Accepted:** a secret stirring's author can often be guessed from the competitors' goals, which every row shows (play-test item 357).
 
 ## Tests, self-check, docs
 
