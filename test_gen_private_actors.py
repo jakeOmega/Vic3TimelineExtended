@@ -894,10 +894,15 @@ class TradePolicyTest(unittest.TestCase):
 
 
 class LawDrawTest(unittest.TestCase):
-    """Among the laws a firm could move to that share its best stance, the one it names is a fair draw (the owner's
+    """Among the laws a firm could move to that share its best score, the one it names is a fair draw (the owner's
     "sufficiently dynamic" law goal and "a bit of randomness", 2026-11-29): a reservoir draw as te_pa_gen_law_pick
-    walks the laws, the n-th tied law taking the pick with a chance of 1 in n, once a turn. The stance, and so the
-    goal's pressure, is the same whichever law carries it."""
+    walks the laws, the n-th tied law taking the pick with a chance of 1 in n, once a turn. pa5 (the owner,
+    2026-12-01: "the firm should aim for what is plausible"): the score is the firm's side times the law's chance to
+    advance if enacted now, a law at or below te_pa_law_pick_floor is no candidate, and the law a campaign, a petition
+    or a pledge already names stays the pick unless another scores te_pa_law_pick_keep times as much or more (the
+    third pass kept the campaign's law among tied laws; a tie keeps it still)."""
+
+    FLOOR, KEEP = 0.05, 1.25
 
     @classmethod
     def setUpClass(cls):
@@ -906,50 +911,167 @@ class LawDrawTest(unittest.TestCase):
         cls.helper = block(cls.effects, "te_pa_gen_law_pick_open")
         cls.pick = block(cls.effects, "te_pa_gen_law_pick")
         cls.plan = gen.build_plan(state())
+        cls.camp_values = read(Path("common/script_values/te_pa_campaign_values.txt"))
 
-    def test_the_helper_keeps_a_higher_stance_and_draws_among_equal_ones(self):
-        higher, _, tie = self.helper.partition("else_if = {")
-        # the law's side (issue #2188: SIDE, its stance or te_pa_gen_side_<law> where it could outlaw a cartel)
-        self.assertIn("$SIDE$ > var:te_pa_g_law_best", higher)
-        self.assertIn("set_variable = { name = te_pa_g_law_best value = $SIDE$ }", higher)
-        self.assertIn("set_variable = { name = te_pa_g_law_best_ties value = 1 }", higher)
+    def test_the_helper_reads_the_chance_after_the_cheap_tests_and_scores_side_by_chance(self):
+        h = self.helper
+        # the side once, then the cheap tests (side above 0, open, allowed), then the one chance read
+        self.assertIn("set_variable = { name = te_pa_g_law_try_side value = $SIDE$ }", h)
+        self.assertEqual(h.count("$SIDE$"), 1, "the side is evaluated once a law")
+        self.assertEqual(h.count("te_pa_gen_try_chance"), 1)
+        read_at = h.index("set_variable = { name = te_pa_g_law_try_chance value = te_pa_gen_try_chance }")
+        for cheap in ("var:te_pa_g_law_try_side > 0", "owner = { te_pa_gen_law_open_$LAW$ = yes }",
+                      "te_pa_camp_law_allowed = { VAR = te_pa_g_law_try }"):
+            self.assertLess(h.index(cheap), read_at, cheap)
+        # the floor, then the score: the side times the chance
+        floor_at = h.index("limit = { var:te_pa_g_law_try_chance > te_pa_law_pick_floor }")
+        self.assertLess(read_at, floor_at)
+        self.assertRegex(h, r"set_variable = \{ name = te_pa_g_law_try_score value = var:te_pa_g_law_try_side \}\s*"
+                            r"change_variable = \{ name = te_pa_g_law_try_score multiply = var:te_pa_g_law_try_chance \}")
+        self.assertIn("change_variable = { name = te_pa_g_law_floor_n add = 1 }", h[floor_at:])
+        self.assertLess(h.index("change_variable = { name = te_pa_g_law_cands add = 1 }"), read_at)
+
+    def test_the_helper_keeps_a_higher_score_and_draws_among_equal_ones(self):
+        higher_at = self.helper.index("limit = { var:te_pa_g_law_try_score > var:te_pa_g_law_best_score }")
+        tie_at = self.helper.index("limit = { var:te_pa_g_law_try_score >= var:te_pa_g_law_best_score }")
+        higher, tie = self.helper[higher_at:tie_at], self.helper[tie_at:]
+        for name, value in (("te_pa_g_law_best", "var:te_pa_g_law_try_side"), ("te_pa_g_law_best_law", "$N$"),
+                            ("te_pa_g_law_best_score", "var:te_pa_g_law_try_score"),
+                            ("te_pa_g_law_best_chance", "var:te_pa_g_law_try_chance"), ("te_pa_g_law_best_ties", "1")):
+            self.assertIn(f"set_variable = {{ name = {name} value = {value} }}", higher)
         self.assertNotIn("random", higher)
-        self.assertIn("var:te_pa_g_law_best > 0", tie)
-        self.assertIn("$SIDE$ >= var:te_pa_g_law_best", tie)
-        self.assertIn("owner = { te_pa_gen_law_open_$LAW$ = yes }", tie)
         self.assertLess(tie.index("change_variable = { name = te_pa_g_law_best_ties add = 1 }"),
                         tie.index("chance = te_pa_gen_law_tie_chance"))
-        self.assertIn("set_variable = { name = te_pa_g_law_best_law value = $N$ }", tie)
-        # a tie never moves the stance kept, so the pressure (te_pa_v_law_best x te_pa_p_law_open_per) is unchanged
-        self.assertNotIn("name = te_pa_g_law_best value", tie)
+        draw = tie[tie.index("random = {"):]
+        # the law drawn carries its own side (the goal's pressure reads it) and chance; the score is the same
+        self.assertIn("set_variable = { name = te_pa_g_law_best_law value = $N$ }", draw)
+        self.assertIn("set_variable = { name = te_pa_g_law_best value = var:te_pa_g_law_try_side }", draw)
+        self.assertNotIn("name = te_pa_g_law_best_score value", tie)
         chance = [line.strip() for line in block(self.values, "te_pa_gen_law_tie_chance").strip().splitlines()]
         self.assertEqual(chance, ["value = 100", "if = {",
                                   "limit = { has_variable = te_pa_g_law_best_ties var:te_pa_g_law_best_ties > 1 }",
                                   "divide = var:te_pa_g_law_best_ties", "}"])
 
-    @staticmethod
-    def walk(stances, rng):
-        """The generated pick over stances (a law's index -> its stance, every law open), rolled with rng."""
-        best, best_law, ties = 0, 0, 0
-        for n, s in stances:
-            if s > best:
-                best, best_law, ties = s, n, 1
-            elif best > 0 and s >= best:
+    def test_the_kept_law_is_read_in_the_walk_and_named_after_it(self):
+        self.assertRegex(self.helper, r"limit = \{ var:te_pa_g_law_keep \?= \$N\$ \}\s*"
+                                      r"set_variable = \{ name = te_pa_g_law_kept_score value = var:te_pa_g_law_try_score \}")
+        # the kept law is recorded only inside the floor's branch, after its score is made: a kept law at the floor
+        # records nothing, so it is let go (the walk model's `continue`)
+        h = self.helper
+        floor_at = h.index("limit = { var:te_pa_g_law_try_chance > te_pa_law_pick_floor }")
+        score_at = h.index("change_variable = { name = te_pa_g_law_try_score multiply = var:te_pa_g_law_try_chance }")
+        kept_at = h.index("limit = { var:te_pa_g_law_keep ?= $N$ }")
+        at_floor = h.index("change_variable = { name = te_pa_g_law_floor_n add = 1 }")
+        self.assertLess(floor_at, score_at)
+        self.assertLess(score_at, kept_at)
+        self.assertLess(kept_at, at_floor)
+        self.assertEqual(h.count("te_pa_g_law_kept_score"), 1)
+        lines = [line.strip() for line in self.pick.strip().splitlines()]
+        self.assertIn("set_variable = { name = te_pa_g_law_keep value = te_pa_law_keep_value }", lines)
+        opens = [i for i, line in enumerate(lines) if line.startswith("te_pa_gen_law_pick_open = ")]
+        after = lines[opens[-1] + 1:]
+        self.assertEqual(after[:4], ["if = {", "limit = {", "has_variable = te_pa_g_law_kept_score",
+                                     "var:te_pa_g_law_best_score < te_pa_law_pick_keep_line"])
+        for name, value in (("te_pa_g_law_best", "var:te_pa_g_law_kept_side"), ("te_pa_g_law_best_law", "var:te_pa_g_law_keep"),
+                            ("te_pa_g_law_best_score", "var:te_pa_g_law_kept_score"),
+                            ("te_pa_g_law_best_chance", "var:te_pa_g_law_kept_chance")):
+            self.assertIn(f"set_variable = {{ name = {name} value = {value} }}", after[:12])
+        # every temporary of the walk goes after the pick; the persistent readings stay
+        for var in ("te_pa_g_law_keep", "te_pa_g_law_kept_score", "te_pa_g_law_kept_side", "te_pa_g_law_kept_chance",
+                    "te_pa_g_law_try", "te_pa_g_law_try_side", "te_pa_g_law_try_chance", "te_pa_g_law_try_score"):
+            self.assertIn(f"te_pa_drop = {{ VAR = {var} }}", lines)
+        for var in ("best_score", "best_chance", "cands", "floor_n"):
+            self.assertIn(f"set_variable = {{ name = te_pa_g_law_{var} value = 0 }}", lines[:16])
+            self.assertNotIn(f"te_pa_drop = {{ VAR = te_pa_g_law_{var} }}", lines)
+        # the kept law: the campaign's, else the petition's, else a law pledge's (the last if that holds wins)
+        keep = block(self.camp_values, "te_pa_law_keep_value")
+        self.assertLess(keep.index("var:te_pa_pl_kind ?= 1"), keep.index("value = var:te_pa_move_law"))
+        self.assertLess(keep.index("value = var:te_pa_move_law"), keep.index("value = var:te_pa_camp_law"))
+        line = block(self.camp_values, "te_pa_law_pick_keep_line")
+        self.assertIn("value = var:te_pa_g_law_kept_score", line)
+        self.assertIn("multiply = te_pa_law_pick_keep", line)
+
+    def test_the_numbers(self):
+        self.assertRegex(self.camp_values, r"(?m)^te_pa_law_pick_floor = 0\.05$")
+        self.assertRegex(self.camp_values, r"(?m)^te_pa_law_pick_keep = 1\.25$")
+
+    def test_the_floor_is_the_spare_authority_bonus(self):
+        """The 0.05 a law nobody in government backs reads is no engine floor but the mod's spare-authority bonus
+        (REPLACE:legislative_efficiency's country_law_enactment_success_add, scaled by spare authority; the owner,
+        2026-12-01), so the floor moves with it: a law at or below it has nothing behind it but spare authority."""
+        mods = read(Path("common/static_modifiers/extra_modifiers.txt"))
+        body = re.search(r"(?ms)^REPLACE:legislative_efficiency = \{\n(.*?)^\}", mods)
+        self.assertIsNotNone(body, "REPLACE:legislative_efficiency in extra_modifiers.txt")
+        bonus = re.findall(r"(?m)^\s*country_law_enactment_success_add = ([-\d.]+)\s*$", body.group(1))
+        self.assertEqual(len(bonus), 1, "one success line in legislative_efficiency")
+        floor = re.search(r"(?m)^te_pa_law_pick_floor = ([-\d.]+)\s*$", self.camp_values).group(1)
+        self.assertEqual(float(floor), float(bonus[0]),
+                         "te_pa_law_pick_floor is legislative_efficiency's country_law_enactment_success_add: change both")
+        # each comment names the other
+        self.assertIn("te_pa_law_pick_floor", mods[:mods.index("REPLACE:legislative_efficiency")][-600:])
+        self.assertIn("legislative_efficiency", self.camp_values[:self.camp_values.index("te_pa_law_pick_floor = ")][-1500:])
+
+    @classmethod
+    def walk(cls, laws, rng, keep=0):
+        """The generated pick over laws (a law's index, the firm's side on it, its chance; every law open and
+        allowed), rolled with rng: (the side named, the law named)."""
+        best, best_law, best_score, ties, kept = 0, 0, 0, 0, None
+        for n, side, chance in laws:
+            if side <= 0 or chance <= cls.FLOOR:
+                continue
+            score = side * chance
+            if n == keep:
+                kept = (side, score)
+            if score > best_score:
+                best, best_law, best_score, ties = side, n, score, 1
+            elif score >= best_score:
                 ties += 1
                 if rng.random() * 100 < 100 / ties:
-                    best_law = n
+                    best, best_law = side, n
+        if kept and best_score < kept[1] * cls.KEEP:
+            best, best_law = kept[0], keep
         return best, best_law
+
+    def test_a_plausible_law_beats_a_favored_one_with_no_backing(self):
+        import random
+        rng = random.Random(7)
+        # the brief's cases: 2 at 28% beats 1 at 30%; 1 at 25% beats 2 at the floor
+        self.assertEqual(self.walk([(16, 2, 0.28), (17, 1, 0.30)], rng), (2, 16))
+        self.assertEqual(self.walk([(16, 2, 0.05), (17, 1, 0.25)], rng), (1, 17))
+        # a law at or below the floor is no candidate; with none the firm names no law, and its side reads 0
+        self.assertEqual(self.walk([(16, 2, 0.05), (9, 1, 0.0), (17, 1, 0.012)], rng), (0, 0))
+        self.assertEqual(self.walk([(16, 2, 0.0501)], rng), (2, 16))
+        # a law it does not favor is never named, whatever its chance
+        self.assertEqual(self.walk([(18, 0, 0.9), (19, -1, 0.9)], rng), (0, 0))
 
     def test_each_tied_law_can_be_named_and_a_higher_one_always_is(self):
         import random
         rng = random.Random(11)
-        named = collections.Counter(self.walk([(3, 2), (20, 1), (54, 2)], rng)[1] for _ in range(4000))
-        self.assertEqual(set(named), {3, 54}, "both laws at the best stance are named, the lower one never")
+        # 1 x 0.5 and 2 x 0.25 tie; 1 x 0.25 is lower
+        laws = [(3, 1, 0.5), (20, 1, 0.25), (54, 2, 0.25)]
+        named = collections.Counter(self.walk(laws, rng)[1] for _ in range(4000))
+        self.assertEqual(set(named), {3, 54}, "both laws at the best score are named, the lower one never")
         self.assertAlmostEqual(named[3] / 4000, 0.5, delta=0.04)
+        # the law drawn carries its own side
+        sides = {law: side for law, side in (self.walk(laws, rng)[::-1] for _ in range(200))}
+        self.assertEqual(sides, {3: 1, 54: 2})
         for _ in range(200):
-            self.assertEqual(self.walk([(3, 1), (20, 2), (54, 1)], rng), (2, 20))
-        # nothing at a stance of 0 is a favor to draw among
-        self.assertEqual(self.walk([(3, 0), (20, 0)], rng), (0, 0))
+            self.assertEqual(self.walk([(3, 1, 0.25), (20, 2, 0.3), (54, 1, 0.5)], rng), (2, 20))
+
+    def test_the_named_law_is_kept_unless_another_scores_a_quarter_more(self):
+        import random
+        rng = random.Random(3)
+        # kept among tied laws (the third pass's rule), never drawn away
+        for _ in range(200):
+            self.assertEqual(self.walk([(3, 1, 0.5), (54, 2, 0.25)], rng, keep=54), (2, 54))
+            self.assertEqual(self.walk([(54, 2, 0.25), (3, 1, 0.5)], rng, keep=54), (2, 54))
+        # and against a law a little ahead: 0.3 x 1.24 is not enough, 0.3 x 1.25 is
+        self.assertEqual(self.walk([(16, 1, 0.30), (17, 1, 0.372)], rng, keep=16), (1, 16))
+        self.assertEqual(self.walk([(16, 1, 0.30), (17, 1, 0.375)], rng, keep=16), (1, 17))
+        self.assertEqual(self.walk([(17, 1, 0.375), (16, 1, 0.30)], rng, keep=16), (1, 17))
+        # only while it is still a candidate: at the floor, or no longer favored, it is let go
+        self.assertEqual(self.walk([(16, 2, 0.05), (17, 1, 0.10)], rng, keep=16), (1, 17))
+        self.assertEqual(self.walk([(16, 0, 0.5), (17, 1, 0.10)], rng, keep=16), (1, 17))
 
     def test_the_reservoirs_chances_are_one_in_the_count(self):
         from fractions import Fraction
@@ -969,7 +1091,7 @@ class LawDrawTest(unittest.TestCase):
         lines = [line.strip() for line in self.pick.strip().splitlines()]
         self.assertIn("set_variable = { name = te_pa_g_law_best_ties value = 0 }", lines[:8])
         opens = [i for i, line in enumerate(lines) if line.startswith("te_pa_gen_law_pick_open = ")]
-        self.assertEqual(lines[opens[-1] + 1], "remove_variable = te_pa_g_law_best_ties")
+        self.assertIn("remove_variable = te_pa_g_law_best_ties", lines[opens[-1] + 1:opens[-1] + 14])
         # te_pa_gen_law_pick runs at the turn, and again only when the generator's version changes (te_pa_gen_ver_firm)
         callers = []
         for path in sorted((ROOT / "common").rglob("te_pa_*.txt")):
@@ -981,6 +1103,50 @@ class LawDrawTest(unittest.TestCase):
                 if re.search(r"\bte_pa_gen_law_pick = yes", body):
                     callers.append(m.group(1))
         self.assertEqual(sorted(callers), ["te_pa_gen_ver_firm", "te_pa_turn"])
+
+
+class LawPickChanceTest(unittest.TestCase):
+    """pa5: the chances the law asks weigh, one branch a law in the campaign's proven quoted form, ask 4's floor, and the
+    fallback switch (private_actors_config.LAW_PICK_BY_CHANCE), under which every chance reads 1."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.values = read(gen.VALUES_OUT)
+        cls.plan = gen.build_plan(state())
+
+    def test_one_branch_a_signed_law_through_the_owner(self):
+        body = block(self.values, "te_pa_gen_try_chance")
+        branches = re.findall(r"limit = \{ var:te_pa_g_law_try \?= (\d+) \} owner = \{ add = "
+                              r"\"enactment_chance_for_law\(law_type:(law_\w+)\)\" \}", body)
+        signed = {str(law.index): law.key for law in self.plan.laws if law.row.terms}
+        self.assertEqual(dict(branches), signed)
+        self.assertEqual(len(branches), len(signed))
+        self.assertIn("\tvalue = 0\n", body)
+        # the same laws, numbers and form as the campaign's own reading
+        camp = re.findall(r"var:te_pa_camp_law \?= (\d+) \} owner = \{ add = \"enactment_chance_for_law\(law_type:(law_\w+)\)",
+                          block(self.values, "te_pa_gen_camp_chance"))
+        self.assertEqual(dict(camp), signed)
+
+    def test_ask_four_reads_its_law_last_against_the_floor(self):
+        anti = block(self.values, "te_pa_gen_antitrust_chance")
+        self.assertIn('add = "enactment_chance_for_law(law_type:law_trust_busting)"', anti)
+        ask = block(read(Path("common/scripted_triggers/te_pa_politics_triggers.txt")), "te_pa_pt_ask_antitrust")
+        lines = [line.strip() for line in ask.strip().splitlines()]
+        self.assertEqual(lines[-2], "te_pa_gen_antitrust_chance > te_pa_law_pick_floor")
+        self.assertLess(ask.index("any_in_list"), ask.index("te_pa_gen_antitrust_chance"))
+
+    def test_the_switch_off_reads_every_chance_as_one(self):
+        self.assertTrue(cfg.LAW_PICK_BY_CHANCE)
+        self.assertRegex(self.values, r"(?m)^te_pa_gen_law_pick_by_chance = 1$")
+        try:
+            cfg.LAW_PICK_BY_CHANCE = False
+            off = gen.render_pick_chance_values(self.plan)
+        finally:
+            cfg.LAW_PICK_BY_CHANCE = True
+        self.assertEqual(block(off, "te_pa_gen_try_chance").strip().splitlines()[-1].strip(), "value = 1")
+        self.assertNotIn("enactment_chance_for_law", block(off, "te_pa_gen_try_chance"))
+        self.assertEqual(block(off, "te_pa_gen_antitrust_chance").strip(), "value = 1")
+        self.assertRegex(off, r"(?m)^te_pa_gen_law_pick_by_chance = 0$")
 
 
 SYNTHETIC = {
@@ -1152,7 +1318,9 @@ class AuditsTest(unittest.TestCase):
               # and the movement money's per-type helpers the generated dispatch calls (te_pa_<x>_one = { MV })
               "common/scripted_effects/te_pa_campaign_effects.txt",
               # Issue #2188: the cartel's lawful and utility tests the generated te_pa_gen_outlaws_cartel_<law> read
-              "common/scripted_triggers/te_pa_trust_triggers.txt")
+              "common/scripted_triggers/te_pa_trust_triggers.txt",
+              # pa5: the law picks' floor, keep rule and kept law (te_pa_law_pick_floor, te_pa_law_keep_value)
+              "common/script_values/te_pa_campaign_values.txt")
 
     @classmethod
     def setUpClass(cls):
