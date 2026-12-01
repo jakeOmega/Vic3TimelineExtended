@@ -429,12 +429,12 @@ class TestAuthorityBind(unittest.TestCase):
                       self.body)
         self.assertIn("AND = { nd_authority_automatic = yes NOT = { nd_can_adopt_automatic_retaliation = yes } }",
                       self.body)
-        self.assertIn("nd_set_authority_1 = yes", self.body)
+        self.assertIn("nd_set_authority = { A = 1 DELEGATED = no AUTOMATIC = no }", self.body)
 
     def test_months_put_back(self):
         save = self.body.index("set_variable = { name = nd_authority_months_before_bind value = var:nd_authority_months }")
         tenure = self.body.index("set_variable = { name = nd_authority_months_before_bind value = nd_authority_tenure_months }")
-        setter = self.body.index("nd_set_authority_1 = yes")
+        setter = self.body.index("nd_set_authority = { A = 1 DELEGATED = no AUTOMATIC = no }")
         restore = self.body.index("set_variable = { name = nd_authority_months value = var:nd_authority_months_before_bind }")
         self.assertLess(max(save, tenure), setter)
         self.assertLess(setter, restore)

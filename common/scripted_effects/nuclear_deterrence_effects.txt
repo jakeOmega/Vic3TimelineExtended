@@ -261,7 +261,9 @@ nd_weekly_update = {
 		else = {
 			set_variable = { name = nd_doctrine_months_before_law value = nd_doctrine_tenure_months }
 		}
-		nd_bind_doctrine_1 = yes
+		# The law's act, not the government's, so the nuclear taboo is not
+		# credited (nd_set_doctrine_1 is the government's pledge).
+		nd_set_doctrine = { D = 1 OFFENSIVE = no LEAVES_NFU = no }
 		set_variable = { name = nd_doctrine_months value = var:nd_doctrine_months_before_law }
 		remove_variable = nd_doctrine_months_before_law
 		if = {
@@ -495,7 +497,7 @@ nd_monthly_update = {
 						nd_protects_anyone = yes
 					}
 				}
-				nd_set_readiness_target_1 = yes
+				nd_set_readiness_target = { R = 1 STANDDOWN = yes }
 			}
 			change_variable = { name = nd_ai_review_months add = 1 }
 			if = {
@@ -663,30 +665,33 @@ nd_snap_public_estimate = {
 # the variables. None advances time.
 # ----------------------------------------------------------------------------
 
-# ---- The three axes. Callers use the per-value wrappers (nd_set_doctrine_3 =
-# yes, …), which pass the literal flags the core effects branch on. A flag,
-# not a variable written a line earlier, because an effect preview (a button
-# tooltip, an event option) evaluates each `limit` against the CURRENT state
+# ---- The three axes. Callers pass the value and the literal flags the core
+# effects branch on, as below: nd_set_doctrine = { D = 3 OFFENSIVE = no
+# LEAVES_NFU = yes }. There is no wrapper per value (every scripted effect
+# counts against the engine's load ceiling), so each call writes the flags
+# itself:
+#   doctrine  D = 2, 3: OFFENSIVE = no,  LEAVES_NFU = yes
+#             D = 4, 5: OFFENSIVE = yes, LEAVES_NFU = yes
+#             D = 1: nd_set_doctrine_1 (the government's pledge), or
+#                    OFFENSIVE = no LEAVES_NFU = no where the law binds it
+#   readiness R = 1: STANDDOWN = yes; R = 2, 3: STANDDOWN = no;
+#             R = 0: nd_set_readiness_target_0
+#   authority A = 1: DELEGATED = no,  AUTOMATIC = no
+#             A = 2, 3: DELEGATED = yes, AUTOMATIC = no
+#             A = 4: DELEGATED = no,  AUTOMATIC = yes
+# A flag, not a variable written a line earlier, because an effect preview
+# (a button tooltip, an event option) evaluates each `limit` against the CURRENT state
 # without running the effects above it: a `var:` just "set" would still read
 # the old value, and the authority tooltip would hide the one warning it
 # exists to show. `always = yes/no` reads the same in the preview and the run.
 # The government's own pledge strengthens the nuclear taboo (weighted by our
-# rank); the law holding us to it does not — nd_bind_doctrine_1 below.
+# rank); the law holding us to it does not (nd_weekly_update's binding).
 nd_set_doctrine_1 = {
 	nd_set_doctrine = { D = 1 OFFENSIVE = no LEAVES_NFU = no }
 	hidden_effect = {
 		nd_taboo_ledger_add_weighted = { POINTS = nd_taboo_ledger_nfu }
 	}
 }
-nd_set_doctrine_2 = { nd_set_doctrine = { D = 2 OFFENSIVE = no LEAVES_NFU = yes } }
-nd_set_doctrine_3 = { nd_set_doctrine = { D = 3 OFFENSIVE = no LEAVES_NFU = yes } }
-nd_set_doctrine_4 = { nd_set_doctrine = { D = 4 OFFENSIVE = yes LEAVES_NFU = yes } }
-nd_set_doctrine_5 = { nd_set_doctrine = { D = 5 OFFENSIVE = yes LEAVES_NFU = yes } }
-
-# The No-First-Strike amendment holding an armed country at doctrine 1
-# (nd_weekly_update): the law's act, not the government's, so the nuclear
-# taboo is not credited.
-nd_bind_doctrine_1 = { nd_set_doctrine = { D = 1 OFFENSIVE = no LEAVES_NFU = no } }
 
 # Leaving no first use after a launch nobody ordered broke it
 # (nuclear_incident.6 option b, #803). The world already blames the launch,
@@ -700,7 +705,7 @@ nd_set_doctrine_2_after_breach = {
 	nd_set_doctrine = { D = 2 OFFENSIVE = no LEAVES_NFU = no }
 }
 
-# D = 1..5; OFFENSIVE / LEAVES_NFU = yes | no. Call through the wrappers.
+# D = 1..5; OFFENSIVE / LEAVES_NFU = yes | no, as the table above gives them.
 nd_set_doctrine = {
 	save_scope_as = nd_sd_self
 	# Leaving no first use is a repudiation (§3.1): it is announced, it is
@@ -781,9 +786,6 @@ nd_set_readiness_target_0 = {
 		custom_tooltip = nd_tt_recessed_alarms_allies
 	}
 }
-nd_set_readiness_target_1 = { nd_set_readiness_target = { R = 1 STANDDOWN = yes } }
-nd_set_readiness_target_2 = { nd_set_readiness_target = { R = 2 STANDDOWN = no } }
-nd_set_readiness_target_3 = { nd_set_readiness_target = { R = 3 STANDDOWN = no } }
 
 # R = 0..3 (0 = Recessed): the target; nd_weekly_update walks the actual
 # readiness there.
@@ -807,11 +809,6 @@ nd_set_readiness_target = {
 		custom_tooltip = nd_tt_standdown_signal
 	}
 }
-
-nd_set_authority_1 = { nd_set_authority = { A = 1 DELEGATED = no AUTOMATIC = no } }
-nd_set_authority_2 = { nd_set_authority = { A = 2 DELEGATED = yes AUTOMATIC = no } }
-nd_set_authority_3 = { nd_set_authority = { A = 3 DELEGATED = yes AUTOMATIC = no } }
-nd_set_authority_4 = { nd_set_authority = { A = 4 DELEGATED = no AUTOMATIC = yes } }
 
 # A = 1..4 (4 = Automatic Retaliation). The caller has checked
 # nd_can_set_authority. Refreshes the upkeep (nd_apply_posture_modifiers)
@@ -866,7 +863,7 @@ nd_authority_bind_check = {
 		else = {
 			set_variable = { name = nd_authority_months_before_bind value = nd_authority_tenure_months }
 		}
-		nd_set_authority_1 = yes
+		nd_set_authority = { A = 1 DELEGATED = no AUTOMATIC = no }
 		set_variable = { name = nd_authority_months value = var:nd_authority_months_before_bind }
 		remove_variable = nd_authority_months_before_bind
 		if = {
@@ -1512,7 +1509,7 @@ nd_ai_review_posture = {
 				}
 				if = {
 					limit = { NOT = { var:nd_doctrine = 2 } }
-					nd_set_doctrine_2 = yes
+					nd_set_doctrine = { D = 2 OFFENSIVE = no LEAVES_NFU = yes }
 				}
 			}
 			# Flexible first use: a conventionally weaker power, or a hawkish one.
@@ -1537,7 +1534,7 @@ nd_ai_review_posture = {
 				}
 				if = {
 					limit = { NOT = { var:nd_doctrine = 3 } }
-					nd_set_doctrine_3 = yes
+					nd_set_doctrine = { D = 3 OFFENSIVE = no LEAVES_NFU = yes }
 				}
 			}
 			# Compellence: militarists, aggressive rulers.
@@ -1568,7 +1565,7 @@ nd_ai_review_posture = {
 				}
 				if = {
 					limit = { NOT = { var:nd_doctrine = 4 } }
-					nd_set_doctrine_4 = yes
+					nd_set_doctrine = { D = 4 OFFENSIVE = yes LEAVES_NFU = yes }
 				}
 			}
 			# Warfighting: militarists — above all a militarist monopolist that
@@ -1602,7 +1599,7 @@ nd_ai_review_posture = {
 				}
 				if = {
 					limit = { NOT = { var:nd_doctrine = 5 } }
-					nd_set_doctrine_5 = yes
+					nd_set_doctrine = { D = 5 OFFENSIVE = yes LEAVES_NFU = yes }
 				}
 			}
 		}
@@ -1644,7 +1641,7 @@ nd_ai_review_posture = {
 			}
 			if = {
 				limit = { NOT = { var:nd_readiness_target = 3 } }
-				nd_set_readiness_target_3 = yes
+				nd_set_readiness_target = { R = 3 STANDDOWN = no }
 			}
 		}
 		else_if = {
@@ -1663,7 +1660,7 @@ nd_ai_review_posture = {
 			}
 			if = {
 				limit = { NOT = { var:nd_readiness_target = 2 } }
-				nd_set_readiness_target_2 = yes
+				nd_set_readiness_target = { R = 2 STANDDOWN = no }
 			}
 		}
 		# Recessed: at peace, nothing to deter, nobody sheltering under our
@@ -1690,7 +1687,7 @@ nd_ai_review_posture = {
 		else = {
 			if = {
 				limit = { NOT = { var:nd_readiness_target = 1 } }
-				nd_set_readiness_target_1 = yes
+				nd_set_readiness_target = { R = 1 STANDDOWN = yes }
 			}
 		}
 	}
@@ -1721,7 +1718,7 @@ nd_ai_review_posture = {
 			}
 			random = {
 				chance = 25
-				nd_set_authority_4 = yes
+				nd_set_authority = { A = 4 DELEGATED = no AUTOMATIC = yes }
 			}
 		}
 		else_if = {
@@ -1735,7 +1732,7 @@ nd_ai_review_posture = {
 			}
 			random = {
 				chance = 25
-				nd_set_authority_3 = yes
+				nd_set_authority = { A = 3 DELEGATED = yes AUTOMATIC = no }
 			}
 		}
 		else_if = {
@@ -1748,7 +1745,7 @@ nd_ai_review_posture = {
 			}
 			random = {
 				chance = 30
-				nd_set_authority_2 = yes
+				nd_set_authority = { A = 2 DELEGATED = yes AUTOMATIC = no }
 			}
 		}
 		else_if = {
@@ -1756,7 +1753,7 @@ nd_ai_review_posture = {
 				NOT = { var:nd_authority = 1 }
 				ruler_is_cautious = yes
 			}
-			nd_set_authority_1 = yes
+			nd_set_authority = { A = 1 DELEGATED = no AUTOMATIC = no }
 		}
 		else_if = {
 			limit = {
@@ -1765,7 +1762,7 @@ nd_ai_review_posture = {
 			}
 			random = {
 				chance = 50
-				nd_set_authority_1 = yes
+				nd_set_authority = { A = 1 DELEGATED = no AUTOMATIC = no }
 			}
 		}
 	}
@@ -4517,7 +4514,7 @@ nd_assemble_for_retaliation = {
 				has_variable = nd_readiness_target
 				var:nd_readiness_target < 1
 			}
-			nd_set_readiness_target_1 = yes
+			nd_set_readiness_target = { R = 1 STANDDOWN = yes }
 		}
 	}
 }
