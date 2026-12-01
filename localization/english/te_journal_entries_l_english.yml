@@ -4138,7 +4138,7 @@
  je_world_climate:0 "World Climate"
  je_world_climate_reason:0 "Every country shares one climate. Once the world is 0.1 °C warmer than before industry, each carries $global_warming$ at the world's temperature: a lower standard of living, higher mortality, poorer farms, and harsher floods, droughts, heatwaves and wildfires. A state between the tropics takes more of the harm, through $global_warming_tropics$, and one 55° or more from the equator less, through $global_warming_high_latitudes$. What you do about it is in the Global Warming entry."
  je_world_war:0 "The Gathering Storm"
- je_world_war_brink_chance:0 "\n#italic Once all of these hold, it comes by chance: about #v 2%#! a month, so it can take years.#!"
+ je_world_war_brink_chance:0 "\n#italic Once all of these hold, it comes by chance: about #v 20%#! a month, so it usually comes within a year.#!"
  je_world_war_brink_clear_met:0 "\n  @green_checkmark! No world war under way, in its aftermath or being decided"
  je_world_war_brink_clear_unmet:0 "\n  @red_cross! No world war under way, in its aftermath or being decided"
  je_world_war_brink_cooldown_unmet:0 "\n  @red_cross! Ten years since it last came to us"

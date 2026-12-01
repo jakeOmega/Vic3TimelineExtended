@@ -362,8 +362,8 @@ The Brink of War can come once all of these hold: your tension is 70 or more, a
 great power of an opposed camp that you have declared your rival holds the entry
 too, at least three great powers exist, no world war is under way, in its
 aftermath or being decided by another great power, and ten years have passed
-since the event last came to you. Even then it is a chance each month, about 2%,
-so it can take years. Until you are in a world war, the entry lists each
+since the event last came to you. Even then it is a chance each month, about 20%,
+so it usually comes within a year. Until you are in a world war, the entry lists each
 condition with a tick or a cross and names the rival that qualifies.
 
 Launching makes you the aggressor and your rival the defender, and opens a Cut

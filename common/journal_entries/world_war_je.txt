@@ -594,7 +594,10 @@ je_world_war = {
 			10 = world_war_events.2   # border incident
 			10 = world_war_events.3   # diplomatic crisis
 			# War outbreak (fire when tension is critical)
-			5 = world_war_events.5    # war breaks out
+			# war breaks out: about 20% a month once its conditions hold, against nothing and
+			# the leadup events (5 until 2026-12-01, about 2%: raised by the owner after a
+			# Workshop player found the mechanic did nothing; the rule is off by default)
+			50 = world_war_events.5
 			# Active war events (fire during the war for belligerents)
 			10 = world_war_events.10  # home front rally
 			10 = world_war_events.11  # strategic bombing

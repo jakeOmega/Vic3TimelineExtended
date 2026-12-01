@@ -8,7 +8,7 @@ whether The Brink of War's launch opens its play at all, which nobody has seen. 
 
 **What the offline checks hold.** `test_world_war_legibility.py`: the tension is the clamped sum of the five term values
 the hover reads; `world_war_conditions_met` is made of the named triggers the list reads, and every condition is listed
-or holds while the list shows; the list's figures (70%, ten years, about 2% a month) follow from the threshold, the
+or holds while the list shows; the list's figures (70%, ten years, about 20% a month) follow from the threshold, the
 cooldown and the pool's weights; the camps hover names every law the camp triggers test; the self-check stores what it
 reads before the play is created.
 

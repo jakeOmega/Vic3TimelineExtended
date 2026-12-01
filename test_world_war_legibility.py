@@ -9,7 +9,7 @@ describes, so neither can drift:
 - the tension is the clamped sum of five term values, and the hover reads each of them, typing no term's figure;
 - world_war_conditions_met is made of the named triggers the list reads, and every condition is either listed or
   guaranteed while the list shows; the event's trigger and its choice of rival read the same triggers;
-- the list's figures (70%, ten years, about 2% a month) follow from the threshold, the cooldown and the pool weights;
+- the list's figures (70%, ten years, about 20% a month) follow from the threshold, the cooldown and the pool weights;
 - the camps hover names every law the camp triggers test;
 - the self-check ww_brink_play stores what it reads before the play is created, and its verdict has every outcome.
 """
