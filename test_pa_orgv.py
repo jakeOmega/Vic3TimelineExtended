@@ -1,0 +1,628 @@
+"""Private Actors organizations, slice A2a: the Union's turn, its verbs' sizes and the firms' hooks
+(docs/superpowers/specs/2026-12-01-pa-organizations-design.md § 10.3, § 10.6, § 10.7, § 11.1, § 21.1, § 21.4, § 21.8,
+§ 21.15, § 21.18).
+
+Each value is evaluated from the script (te_pa_orgv_values.txt and the values it reads, by test_pa_org's evaluator)
+and held to a Python model written from the design's figures, so a play-test that moves a figure, or a later slice that
+moves a term, hears of it here. Pinned:
+
+- each verb's size and price (§ 10.3, § 21.1): Drive's step 10 x reach on the town (capped at the rivals' 30), a
+  Strike's 20 x reach on its firm's Labor Peace for six months, a Boycott's 5 x the open body's reach off Standing and
+  Connections (never below 0), each for a quarter's dues; the reach of the network (strength / 50, 0.2 to 1.5) for a
+  secret verb, of the open body otherwise;
+- the six goals' pressures and weights (§ 10.6, § 21.4, § 15) across readings;
+- the firms' hooks (§ 11.1, § 21.15): strikebreaking's pressure 5, outrage +5 and +10 held to 30, Send Troops' repress
+  +5 and Favor -5, the others' Favor +5, welfare's year and Keep the Peace's term easing hardship 2;
+- the rivals' keys org and cell (§ 21.8): the cut held to the ceiling before pressure less the floor, 0 to 30, and each
+  ceiling less its own cut;
+- a firm with no Union in its country reads what it read before (the brief's requirement): its Labor Peace pressure
+  (te_pa_p_labor_value) with no strike mark at its seat is the old formula exactly, and its rivals' cuts are the old
+  four's; the hooks write nothing on the firm, each hook site is one call, and the turn's verb lists are § 21.4's.
+
+Run: .venv/bin/python -m pytest test_pa_orgv.py -q
+"""
+
+import itertools
+import re
+import unittest
+from pathlib import Path
+
+from test_pa_org import Eval, block, items, parse, text
+
+ROOT = Path(__file__).resolve().parent
+
+ORGV_VALUES = "common/script_values/te_pa_orgv_values.txt"
+ORGV_EFFECTS = "common/scripted_effects/te_pa_orgv_effects.txt"
+ORGV_TRIGGERS = "common/scripted_triggers/te_pa_orgv_triggers.txt"
+GOALS_VALUES = "common/script_values/te_pa_goals_values.txt"
+WF_EFFECTS = "common/scripted_effects/te_pa_workforce_effects.txt"
+FV_EFFECTS = "common/scripted_effects/te_pa_favor_effects.txt"
+VALUE_FILES = (ORGV_VALUES, "common/script_values/te_pa_org_values.txt", "common/script_values/te_pa_osa_values.txt",
+               "common/script_values/te_pa_rivals_values.txt", GOALS_VALUES,
+               "common/script_values/te_pa_core_values.txt")
+
+_CACHE: dict = {}
+
+
+def values() -> dict:
+    if "values" not in _CACHE:
+        merged = {}
+        for rel in VALUE_FILES:
+            merged.update(parse(rel))
+        # the orgv file's own definitions win (none is defined twice: OwnTest)
+        merged.update(parse(ORGV_VALUES))
+        _CACHE["values"] = merged
+    return _CACHE["values"]
+
+
+def fig(name: str) -> float:
+    return float(values()[name][1])
+
+
+class OrgvEval(Eval):
+    """test_pa_org's evaluator with a scope change in a value (`scope:x ?= { ... }`, `var:x ?= { ... }`) read in the
+    readings env[f"in:{key}"] where env[f"exists:{key}"] holds, `round`, and a trigger in `X ?= { trigger }` read as
+    env[f"{X}.{trigger}"]."""
+
+    def __init__(self, env: dict):
+        super().__init__(values(), env)
+
+    def holds(self, limit) -> bool:
+        for key, op, v in items(limit):
+            if op == "?=" and isinstance(v, (dict, list)):
+                inner = [k for k, _o, _x in items(v)]
+                ok = bool(self.env.get(f"{key}." + ".".join(inner), False))
+            elif key == "owner" and isinstance(v, (dict, list)):
+                ok = all(bool(self.env[f"owner.{k}" if x == "yes" else f"owner.{k}:{x}"]) for k, _o, x in items(v))
+            else:
+                ok = super().holds({key: (op, v)})
+            if not ok:
+                return False
+        return True
+
+    def block(self, body, out: float = 0.0) -> float:
+        taken = False
+        for key, op, v in items(body):
+            if key == "limit":
+                continue
+            if isinstance(key, str) and key.startswith(("scope:", "var:")) and isinstance(v, (dict, list)):
+                if self.env.get(f"exists:{key}"):
+                    out = OrgvEval(self.env[f"in:{key}"]).block(v, out)
+            elif key == "round":
+                out = float(int(out + 0.5))
+            elif key in ("if", "else_if", "else"):
+                if key == "if":
+                    taken = self.holds(next(x for k, _o, x in items(v) if k == "limit"))
+                    if taken:
+                        out = self.block(v, out)
+                elif key == "else_if":
+                    if not taken and self.holds(next(x for k, _o, x in items(v) if k == "limit")):
+                        taken = True
+                        out = self.block(v, out)
+                elif not taken:
+                    out = self.block(v, out)
+            else:
+                out = super().block({key: (op, v)}, out)
+        return out
+
+
+def ev(name: str, env: dict) -> float:
+    return OrgvEval(dict(env)).num(name)
+
+
+def clamp(x, lo, hi):
+    return max(lo, min(hi, x))
+
+
+def reach(strength: float) -> float:
+    """§ 21.1: strength / 50, held to 0.2 to 1.5."""
+    return clamp(strength / 50, 0.2, 1.5)
+
+
+# ---------------------------------------------------------------------------
+# The verbs' sizes and prices (§ 10.3, § 21.1, § 21.8)
+# ---------------------------------------------------------------------------
+
+def org_env(org=0.0, cell=0.0, hidden=False, funds_year=400.0) -> dict:
+    env = {"te_history_month_index": 1000, "te_pa_osa_hidden_stage": hidden, "te_pa_funds_year": funds_year}
+    if org:
+        env["var:te_pa_org"] = org
+    if cell:
+        env["var:te_pa_cell"] = cell
+    return env
+
+
+class VerbSizeTest(unittest.TestCase):
+    def test_the_named_first_guesses(self):
+        for name, want in (("te_pa_orgv_drive_step", 10), ("te_pa_orgv_strike_months", 6),
+                           ("te_pa_orgv_strike_labor", 20), ("te_pa_orgv_boycott_cut", 5),
+                           ("te_pa_orgv_price_share", 0.25), ("te_pa_orgv_sb_step", 5), ("te_pa_orgv_sb_outrage", 5),
+                           ("te_pa_orgv_blood_griev", 2), ("te_pa_orgv_blood_outrage", 10),
+                           ("te_pa_orgv_troops_griev", 1), ("te_pa_orgv_troops_repress", 5),
+                           ("te_pa_orgv_troops_fv", 5), ("te_pa_orgv_hit_fv", 5), ("te_pa_orgv_mild_months", 12),
+                           ("te_pa_ml_hardship_ease", 2)):
+            with self.subTest(figure=name):
+                self.assertEqual(fig(name), want)
+        # every figure sits under a comment naming the design's section (the brief: "the design's section beside it")
+        src = text(ORGV_VALUES).splitlines()
+        for i, line in enumerate(src):
+            m = re.match(r"^(te_pa_\w+) = -?[\d.]+$", line)
+            if not m:
+                continue
+            above = []
+            j = i - 1
+            while j >= 0 and not src[j].startswith("#"):
+                j -= 1
+            while j >= 0 and src[j].startswith("#"):
+                above.append(src[j])
+                j -= 1
+            with self.subTest(figure=m.group(1)):
+                self.assertTrue(any("§" in a or "first guess" in a.lower() for a in above), m.group(1))
+
+    def test_the_reach_open_and_secret(self):
+        for org, cell in itertools.product((0, 5, 10, 25, 50, 60, 75, 100), (0, 5, 30, 90)):
+            with self.subTest(org=org, cell=cell):
+                self.assertAlmostEqual(ev("te_pa_org_reach_org", org_env(org, cell)), reach(org))
+                self.assertAlmostEqual(ev("te_pa_org_reach_cell", org_env(org, cell)), reach(cell))
+                self.assertAlmostEqual(ev("te_pa_orgv_reach_now", org_env(org, cell)), reach(org))
+                self.assertAlmostEqual(ev("te_pa_orgv_reach_now", org_env(org, cell, hidden=True)), reach(cell))
+
+    def test_drive(self):
+        for org, cell, hidden in itertools.product((0, 20, 50, 100), (0, 40), (False, True)):
+            env = org_env(org, cell, hidden)
+            r = reach(cell if hidden else org)
+            with self.subTest(org=org, cell=cell, hidden=hidden):
+                self.assertAlmostEqual(ev("te_pa_orgv_drive_step_value", env), 10 * r)
+        # on the firm: its town's pressure before the press plus the staged step, held to 0 to the rivals' cap (30)
+        for old, step in itertools.product((0, 10, 25, 30), (2, 10, 15)):
+            firm = {"te_pa_rv_v_old": old, "scope:te_pa_orgv_mv.var:te_pa_orgv_step": step}
+            with self.subTest(old=old, step=step):
+                self.assertAlmostEqual(ev("te_pa_orgv_rv_after_step", firm), clamp(old + step, 0, 30))
+
+    def test_strike(self):
+        for org, cell, hidden in itertools.product((0, 20, 50, 100), (0, 40), (False, True)):
+            env = org_env(org, cell, hidden)
+            with self.subTest(org=org, cell=cell, hidden=hidden):
+                self.assertAlmostEqual(ev("te_pa_orgv_strike_pts_value", env), 20 * reach(cell if hidden else org))
+        self.assertEqual(ev("te_pa_orgv_strike_end", {"te_history_month_index": 1000}), 1006)
+        # the seat's term: the points while the mark runs, 0 once it has ended or where none was set
+        state = {"te_history_month_index": 1000, "var:te_pa_st_strike_until": 1003, "var:te_pa_st_strike_pts": 14}
+        self.assertEqual(ev("te_pa_orgv_st_strike_term", state), 14)
+        self.assertEqual(ev("te_pa_orgv_st_strike_term", {**state, "var:te_pa_st_strike_until": 1000}), 0)
+        self.assertEqual(ev("te_pa_orgv_st_strike_term", {"te_history_month_index": 1000}), 0)
+        # the modifier's own size: building_throughput_add -0.05 at the reach's multiplier
+        mods = parse("common/static_modifiers/te_pa_modifiers.txt")
+        self.assertEqual(float(mods["te_pa_org_strike"][1]["building_throughput_add"][1]), -0.05)
+
+    def test_boycott(self):
+        for org, cell in itertools.product((0, 20, 50, 100), (0, 40)):
+            with self.subTest(org=org, cell=cell):
+                self.assertAlmostEqual(ev("te_pa_orgv_boycott_step_value", org_env(org, cell)), 5 * reach(org))
+        for stand, conn, step in itertools.product((0, 3, 50, 100), (0, 4, 60), (1, 5, 7.5)):
+            firm = {"var:te_pa_stand": stand, "var:te_pa_conn": conn, "scope:te_pa_orgv_mv.var:te_pa_orgv_step": step}
+            with self.subTest(stand=stand, conn=conn, step=step):
+                self.assertAlmostEqual(ev("te_pa_orgv_stand_after_boycott", firm), clamp(stand - step, 0, 100))
+                self.assertAlmostEqual(ev("te_pa_orgv_conn_after_boycott", firm), clamp(conn - step, 0, 100))
+
+    def test_the_price_is_a_quarters_dues(self):
+        for dues in (0, 120, 400, 2500):
+            with self.subTest(dues=dues):
+                self.assertAlmostEqual(ev("te_pa_orgv_price_value", {"te_pa_funds_year": dues}), dues / 4)
+
+
+# ---------------------------------------------------------------------------
+# The goals (§ 10.6, § 21.4, § 15)
+# ---------------------------------------------------------------------------
+
+def goal_env(**kw) -> dict:
+    r = {"desired": True, "activism": 0.4, "recog": False, "banned": False, "gov": False, "floored": "org", "org": 20,
+         "org_ceil": 50, "cell": 0, "cell_ceil": 0, "posture": 0, "case": False, "convict": None, "immune": None,
+         "sweep": None, "towns": 0, "labor_law": False, "strike_je": False, "foe": None, "bold": 0.0, "force": 0.0}
+    r.update(kw)
+    env = {"te_history_month_index": 1000, "exists:most_desired_law": r["desired"],
+           "te_pa_org_activism_value": r["activism"], "te_pa_org_floored_org": r["floored"] == "org",
+           "te_pa_org_floored_cell": r["floored"] == "cell", "te_pa_org_ceiling_value": r["org_ceil"],
+           "te_pa_cell_ceiling_value": r["cell_ceil"], "te_pa_org_harsh_towns": r["towns"],
+           "most_desired_law.te_pa_orgv_labor_law": r["labor_law"] and r["desired"],
+           "owner.has_journal_entry:je_strike": r["strike_je"], "var:te_pa_bold_t": r["bold"],
+           "var:te_pa_force": r["force"], "var:te_pa_posture": r["posture"], "var:te_pa_org": r["org"],
+           "var:te_pa_cell": r["cell"], "exists:scope:te_pa_orgv_foe": r["foe"] is not None}
+    if r["foe"] is not None:
+        env["in:scope:te_pa_orgv_foe"] = {"var:te_pa_org": r["foe"][0], "var:te_pa_arm": r["foe"][1]}
+    env["var:te_pa_ig_gov"] = 1 if r["gov"] else 0
+    for flag in ("recog", "banned"):
+        if r[flag]:
+            env[f"var:te_pa_org_{flag}"] = 990
+    if r["case"]:
+        env["var:te_pa_org_case_end"] = 1005
+    for key, var in (("convict", "te_pa_org_convict_month"), ("immune", "te_pa_org_immune_until"),
+                     ("sweep", "te_pa_org_sweep_until")):
+        if r[key] is not None:
+            env[f"var:{var}"] = r[key]
+    return env, r
+
+
+def goals_model(r: dict) -> dict:
+    """§ 10.6's pressures, 0 to 100."""
+    out = {"demand": clamp(40 + 60 * r["activism"], 0, 100) if r["desired"] else 0.0,
+           "recog": 50.0 if not (r["recog"] or r["banned"] or r["gov"]) else 0.0}
+    if r["floored"] == "org" and r["org_ceil"] > 0:
+        out["growth"] = 60 * clamp(1 - r["org"] / r["org_ceil"], 0, 1)
+    elif r["floored"] == "cell" and r["cell_ceil"] > 0:
+        out["growth"] = 60 * clamp(1 - r["cell"] / r["cell_ceil"], 0, 1)
+    else:
+        out["growth"] = 0.0
+    recent = (r["case"] or (r["convict"] is not None and r["convict"] > 1000 - 36)
+              or (r["immune"] is not None and r["immune"] > 1000 - 36 + 60)
+              or (r["sweep"] is not None and r["sweep"] > 1000 - 36))
+    out["resist"] = clamp(40 * r["banned"] + 15 * (r["posture"] == -1) + 20 * recent, 0, 100)
+    out["share"] = clamp(10 * r["towns"] + 20 * (r["labor_law"] and r["desired"]) + 30 * r["strike_je"], 0, 100)
+    out["defend"] = clamp(0.5 * max(r["foe"]) if r["foe"] else 0.0, 0, 100)
+    return out
+
+
+def weights_model(r: dict) -> dict:
+    """§ 21.4, § 15: Boldness raises the Demand and Labor's Share, Force Resistance and Defend Its Own, Restrained
+    Resistance; half a weight each, 0.5 to 1.5."""
+    w = lambda x: clamp(x, 0.5, 1.5)  # noqa: E731
+    return {"demand": w(1 + 0.5 * r["bold"]), "recog": 1.0, "growth": 1.0,
+            "resist": w(1 + 0.5 * r["force"] + 0.5 * (r["posture"] == -1)), "share": w(1 + 0.5 * r["bold"]),
+            "defend": w(1 + 0.5 * r["force"])}
+
+
+GOALS = ("demand", "recog", "growth", "resist", "share", "defend")
+
+
+class GoalTest(unittest.TestCase):
+    def check(self, **kw):
+        env, r = goal_env(**kw)
+        want_p, want_w = goals_model(r), weights_model(r)
+        for g in GOALS:
+            with self.subTest(goal=g, reading=kw):
+                self.assertAlmostEqual(ev(f"te_pa_p_o_{g}_value", env), want_p[g], places=6)
+                self.assertAlmostEqual(ev(f"te_pa_w_o_{g}_value", env), want_w[g], places=6)
+
+    def test_the_pressures_and_weights_across_readings(self):
+        for desired, gov, banned, posture, towns, labor, je in itertools.product(
+                (False, True), (False, True), (False, True), (-1, 0, 1), (0, 2, 12), (False, True), (False, True)):
+            self.check(desired=desired, gov=gov, banned=banned, posture=posture, towns=towns, labor_law=labor,
+                       strike_je=je, bold=0.6, force=-0.4)
+
+    def test_growth_resistance_and_defence(self):
+        self.check(floored="org", org=10, org_ceil=40)
+        self.check(floored="org", org=50, org_ceil=40)
+        self.check(floored="org", org=10, org_ceil=0)
+        self.check(floored="cell", cell=12, cell_ceil=30)
+        self.check(floored="none")
+        for case, convict, immune, sweep in ((True, None, None, None), (False, 980, None, None),
+                                             (False, 960, None, None), (False, None, 1030, None),
+                                             (False, None, 1020, None), (False, None, None, 970),
+                                             (False, None, None, 960), (False, None, None, 1003)):
+            self.check(case=case, convict=convict, immune=immune, sweep=sweep, posture=-1, banned=True)
+        self.check(foe=(30, 10))
+        self.check(foe=(10, 70), force=1.0)
+        self.check(recog=True)
+        self.check(bold=1.0, force=1.0, posture=-1)
+        self.check(bold=-1.0, force=-1.0)
+
+    def test_the_turn_scores_the_six_goals_and_takes_the_highest(self):
+        body = re.sub(r"\s+", " ", block(ORGV_EFFECTS, "te_pa_orgv_choose_goal"))
+        for g, code in zip(GOALS, (301, 302, 303, 304, 306, 308)):
+            with self.subTest(goal=g):
+                self.assertIn(f"te_pa_score_one = {{ G = o_{g} CODE = {code} }}", body)
+                self.assertIn(f"te_pa_choose_held = {{ G = o_{g} CODE = {code} }}", body)
+                self.assertIn(f"te_pa_choose_one = {{ G = o_{g} CODE = {code} }}", body)
+        # the shared roll (te_pa_goal_chance_roll, through te_pa_score_one), no line for a change of goal
+        self.assertIn("te_pa_goal_chance_roll = { G = $G$ }", block(GOALS_EFFECTS_REL, "te_pa_score_one"))
+        self.assertNotIn("te_pa_ledger", body)
+        self.assertIn("set_variable = { name = te_pa_goal value = local_var:te_pa_best_g }", body)
+
+
+GOALS_EFFECTS_REL = "common/scripted_effects/te_pa_goals_effects.txt"
+
+
+# ---------------------------------------------------------------------------
+# The verb's choice (§ 21.4, § 10.7)
+# ---------------------------------------------------------------------------
+
+# § 21.4's lists, the Union's verbs in A2a in their order; a verb another slice builds is skipped.
+VERB_LISTS = {301: ["campaign", "rally"], 302: ["rally"], 303: ["rally", "drive"], 306: ["strike", "drive", "boycott"]}
+# § 10.7's Union table: the stages each A2a verb is in the kit at.
+KIT = {"drive": {1, 2, 3}, "strike": {2, 3}, "boycott": {2}, "campaign": {1}}
+
+
+class VerbChoiceTest(unittest.TestCase):
+    def test_each_goals_list_in_its_order(self):
+        act = block(ORGV_EFFECTS, "te_pa_orgv_act")
+        branches = re.findall(r"var:te_pa_goal \?= (\d+) \}(.*?)(?=(?:else_if|\Z))", act, re.S)
+        got = {int(code): re.findall(r"te_pa_orgv_try = \{ V = (\w+) \}", body) for code, body in branches}
+        self.assertEqual(got, VERB_LISTS)
+        # one verb a turn: each try stands down once one has acted
+        try_ = re.sub(r"\s+", " ", block(ORGV_EFFECTS, "te_pa_orgv_try"))
+        self.assertIn("NOT = { local_var:te_pa_orgv_done ?= 1 } te_pa_orgv_can_$V$ = yes", try_)
+        self.assertIn("set_local_variable = { name = te_pa_orgv_done value = 1 }", try_)
+        # the turn calls it once, after the goal
+        turn = re.sub(r"\s+", " ", block(ORGV_EFFECTS, "te_pa_orgv_turn"))
+        self.assertLess(turn.index("te_pa_orgv_choose_goal = yes"), turn.index("te_pa_orgv_act = yes"))
+        self.assertIn("te_pa_gen_org_arch = 1", turn)
+        # A1b's turn calls it in place of its Rally
+        osa = re.sub(r"\s+", " ", block("common/scripted_effects/te_pa_osa_effects.txt", "te_pa_org_turn"))
+        self.assertIn("te_pa_orgv_turn = yes", osa)
+        self.assertNotIn("te_pa_orgv_rally = yes", osa)
+
+    def test_the_kit_by_stage(self):
+        trig = parse(ORGV_TRIGGERS)
+        for verb, stages in KIT.items():
+            body = trig[f"te_pa_orgv_kit_{verb}"][1]
+            got = set()
+            for stage in (1, 2, 3, 4):
+                ok = True
+                for key, op, v in items(body):
+                    self.assertEqual(key, "te_pa_v_stage")
+                    ok &= {"<=": stage <= float(v), ">=": stage >= float(v), "=": stage == float(v)}[op]
+                if ok:
+                    got.add(stage)
+            with self.subTest(verb=verb):
+                self.assertEqual(got, stages)
+            with self.subTest(can=verb):
+                self.assertIn(f"te_pa_orgv_kit_{verb} = yes", block(ORGV_TRIGGERS, f"te_pa_orgv_can_{verb}"))
+        # Hold Back (A1b) bars Strike and Boycott; a Strike waits for its own to end
+        for verb in ("strike", "boycott"):
+            self.assertIn("te_pa_osa_holding_back = no", block(ORGV_TRIGGERS, f"te_pa_orgv_can_{verb}"))
+        self.assertIn("te_pa_orgv_v_strike <= te_history_month_index", block(ORGV_TRIGGERS, "te_pa_orgv_can_strike"))
+
+    def test_the_harshest_town_is_the_strongest_harsh_one(self):
+        pick = re.sub(r"\s+", " ", block(ORGV_EFFECTS, "te_pa_orgv_pick"))
+        self.assertIn("ordered_company = { limit = { te_pa_orgv_$WHO$ = yes } order_by = te_pa_v_town position = 0", pick)
+        self.assertIn("te_pa_holds_harsh_town = yes", block(ORGV_TRIGGERS, "te_pa_orgv_town_firm"))
+        self.assertIn("te_pa_rv_pressable = { H = town }", block(ORGV_TRIGGERS, "te_pa_orgv_drive_target"))
+
+
+# ---------------------------------------------------------------------------
+# The firms' hooks (§ 11.1, § 21.8, § 21.15)
+# ---------------------------------------------------------------------------
+
+# Each hook's site: (file, definition, WHAT).
+HOOK_SITES = [
+    (WF_EFFECTS, "te_pa_welfare_paid", "welfare"),
+    (WF_EFFECTS, "te_pa_do_strikebreak", "sb_secret"),
+    (WF_EFFECTS, "te_pa_do_strikebreak", "sb_open"),
+    (WF_EFFECTS, "te_pa_bloodshed", "blood"),
+    (WF_EFFECTS, "te_pa_sa_troops", "troops"),
+    (WF_EFFECTS, "te_pa_sa_arbitrate", "arbitrate"),
+    (WF_EFFECTS, "te_pa_sa_break_town", "break"),
+    (WF_EFFECTS, "te_pa_labor_case_verdict", "case_won"),
+    (FV_EFFECTS, "te_pa_fv_req_peace", "peace"),
+]
+
+
+class HookTest(unittest.TestCase):
+    def test_each_site_is_one_call_and_the_calls_are_these(self):
+        found = []
+        for path in sorted((ROOT / "common").rglob("*.txt")) + sorted((ROOT / "events").rglob("*.txt")):
+            code = "\n".join(ln.split("#", 1)[0] for ln in path.read_text(encoding="utf-8-sig").splitlines())
+            for m in re.finditer(r"te_pa_org_hit = \{ WHAT = (\w+) \}", code):
+                found.append((path.name, m.group(1)))
+        self.assertEqual(sorted(found), sorted((Path(f).name, w) for f, _d, w in HOOK_SITES))
+        for rel, name, what in HOOK_SITES:
+            with self.subTest(site=name, what=what):
+                self.assertEqual(block(rel, name).count(f"te_pa_org_hit = {{ WHAT = {what} }}"), 1)
+                self.assertIn(f"te_pa_org_hit_{what} = {{", text(ORGV_EFFECTS))
+
+    def test_the_hooks_write_nothing_on_the_firm(self):
+        fx = parse(ORGV_EFFECTS)
+        hooks = [n for n in fx if n.startswith(("te_pa_org_hit", "te_pa_orgv_sb_", "te_pa_orgv_griev",
+                                                "te_pa_orgv_outrage"))]
+        self.assertGreaterEqual(len(hooks), 12)
+        for name in hooks:
+            body = re.sub(r"\s+", " ", block(ORGV_EFFECTS, name))
+            with self.subTest(hook=name):
+                # the firm is a saved scope, read (a limit's has_variable, a value's var), never entered to write
+                for m in re.finditer(r"scope:te_pa_hit_firm = \{([^{}]*)\}", body):
+                    self.assertNotRegex(m.group(1), r"set_variable|change_variable|remove_variable|_set =")
+                self.assertNotIn("te_pa_row_sync", body)
+                self.assertNotIn("te_pa_ledger", body)
+
+    def test_what_each_hook_does(self):
+        def body(name):
+            return re.sub(r"\s+", " ", block(ORGV_EFFECTS, name))
+        self.assertIn("name = te_pa_org_mild_until value = te_pa_orgv_mild_end", body("te_pa_org_hit_welfare"))
+        self.assertIn("KNOWN = 1", body("te_pa_org_hit_sb_open"))
+        self.assertIn("KNOWN = 0", body("te_pa_org_hit_sb_secret"))
+        sb = body("te_pa_orgv_sb_hit")
+        self.assertIn("limit = { te_pa_org_floored_org = yes } te_pa_orgv_sb_press = { H = org KNOWN = $KNOWN$ }", sb)
+        self.assertIn("limit = { te_pa_org_floored_cell = yes } te_pa_orgv_sb_press = { H = cell KNOWN = $KNOWN$ }", sb)
+        self.assertIn("te_pa_orgv_outrage = { TO = te_pa_orgv_outrage_after_sb }", sb)
+        press = body("te_pa_orgv_sb_press")
+        self.assertIn("te_pa_rv_set = { H = $H$ TO = te_pa_orgv_rv_after_sb WHY = in }", press)
+        self.assertIn("name = te_pa_rv_$H$_by value = scope:te_pa_hit_firm", press)
+        blood = body("te_pa_org_hit_blood")
+        self.assertIn("BY = te_pa_orgv_blood_griev", blood)
+        self.assertIn("TO = te_pa_orgv_outrage_after_blood", blood)
+        troops = body("te_pa_org_hit_troops")
+        for need in ("BY = te_pa_orgv_troops_griev", "name = te_pa_org_repress_pts value = te_pa_orgv_repress_after_troops",
+                     "te_pa_favor_set = { BY = te_pa_fv_by_otroops WHY = lost }"):
+            self.assertIn(need, troops)
+        for what in ("arbitrate", "break", "case_won", "peace"):
+            self.assertIn("te_pa_favor_set = { BY = te_pa_fv_by_ohit WHY = earned }", body(f"te_pa_org_hit_{what}"))
+        self.assertIn("name = te_pa_org_peace_until value = scope:te_pa_hit_firm.var:te_pa_fv_peace_until",
+                      body("te_pa_org_hit_peace"))
+
+    def test_the_hooks_sizes(self):
+        for old, want in ((0, 5), (12, 17), (28, 30), (30, 30)):
+            self.assertEqual(ev("te_pa_orgv_rv_after_sb", {"te_pa_rv_v_old": old}), want)
+        for outrage, sb, blood in ((None, 5, 10), (10, 15, 20), (24, 29, 30), (30, 30, 30)):
+            env = {} if outrage is None else {"var:te_pa_org_outrage": outrage}
+            with self.subTest(outrage=outrage):
+                self.assertEqual(ev("te_pa_orgv_outrage_after_sb", env), sb)
+                self.assertEqual(ev("te_pa_orgv_outrage_after_blood", env), blood)
+        self.assertEqual(ev("te_pa_orgv_repress_after_troops", {}), 5)
+        self.assertEqual(ev("te_pa_orgv_repress_after_troops", {"var:te_pa_org_repress_pts": 7}), 12)
+        self.assertEqual(ev("te_pa_fv_by_otroops", {}), -5)
+        self.assertEqual(ev("te_pa_fv_by_ohit", {}), 5)
+        self.assertEqual(ev("te_pa_orgv_mild_end", {"te_history_month_index": 1000}), 1012)
+
+    def test_hardship_eases_while_its_marks_run(self):
+        env = {"te_pa_gen_org_arch": 1, "te_pa_gen_org_flavor": 0, "var:te_pa_cycle": -1, "te_pa_org_harsh_towns": 2,
+               "te_history_month_index": 1000}
+        cases = (({}, 9), ({"var:te_pa_org_mild_until": 1005}, 7), ({"var:te_pa_org_peace_until": 1001}, 7),
+                 ({"var:te_pa_org_mild_until": 1005, "var:te_pa_org_peace_until": 1060}, 5),
+                 ({"var:te_pa_org_mild_until": 1000}, 9))
+        for extra, want in cases:
+            with self.subTest(marks=extra):
+                self.assertEqual(ev("te_pa_ml_hardship_value", {**env, **extra}), want)
+        # held to 0 (no towns, no slump, both easings)
+        self.assertEqual(ev("te_pa_ml_hardship_value", {**env, "var:te_pa_cycle": 0, "te_pa_org_harsh_towns": 0,
+                                                       "var:te_pa_org_mild_until": 1005,
+                                                       "var:te_pa_org_peace_until": 1005}), 0)
+
+
+# ---------------------------------------------------------------------------
+# The rivals' keys for an organization's holdings (§ 21.8), and the firms' four unchanged
+# ---------------------------------------------------------------------------
+
+def rv_cut_model(pressure, bare):
+    """The firms' rule (issue #2160): the pressure, held to the ceiling before pressure less the floor 10, 0 to 30."""
+    return clamp(pressure, 0, clamp(bare - 10, 0, 30))
+
+
+class RivalsKeyTest(unittest.TestCase):
+    def test_org_and_cell_take_the_firms_rule(self):
+        for h in ("org", "cell"):
+            for bare, pressure in itertools.product((0, 5, 15, 40, 60, 100), (0, 5, 10, 30)):
+                env = {f"te_pa_{h}_ceiling_bare": bare}
+                if pressure:
+                    env[f"var:te_pa_rv_{h}"] = pressure
+                with self.subTest(holding=h, bare=bare, pressure=pressure):
+                    cut = ev(f"te_pa_rv_cut_{h}", env)
+                    self.assertEqual(cut, rv_cut_model(pressure, bare))
+                    self.assertEqual(ev(f"te_pa_{h}_ceiling_value", env), bare - cut)
+        # each ceiling reads its own cut and nothing else of the rivals', and the bare ceiling none (no loop)
+        org_values = text("common/script_values/te_pa_org_values.txt")
+        for h in ("org", "cell"):
+            body = re.sub(r"\s+", " ", block("common/script_values/te_pa_org_values.txt", f"te_pa_{h}_ceiling_value"))
+            self.assertEqual(body.strip(), f"value = te_pa_{h}_ceiling_bare subtract = te_pa_rv_cut_{h}")
+            self.assertNotIn("te_pa_rv_", block("common/script_values/te_pa_org_values.txt", f"te_pa_{h}_ceiling_bare"))
+        self.assertIn("te_pa_arm_ceiling_value", org_values)
+
+    def test_a_firms_cuts_are_the_four_it_had(self):
+        """No firm value changed: each of the firms' four cuts and ceilings reads its own pressure as before, so a firm
+        no Union presses reads what it read (and a Union's Drive writes the same field a rival's press does)."""
+        for h in ("cartel", "press", "town", "lab"):
+            for bare, pressure in itertools.product((0, 15, 40, 100), (0, 10, 30)):
+                env = {f"te_pa_{h}_ceiling_bare": bare}
+                if pressure:
+                    env[f"var:te_pa_rv_{h}"] = pressure
+                with self.subTest(holding=h, bare=bare, pressure=pressure):
+                    self.assertEqual(ev(f"te_pa_rv_cut_{h}", env), rv_cut_model(pressure, bare))
+
+    def test_the_fade_runs_at_its_turn_and_the_wing_reads_no_rivals_field(self):
+        turn = re.sub(r"\s+", " ", block(ORGV_EFFECTS, "te_pa_orgv_rv_turn"))
+        for h in ("org", "cell"):
+            self.assertIn(f"te_pa_orgv_rv_fade = {{ H = {h} }}", turn)
+            for why in ("in", "fade"):
+                self.assertIn(f"te_pa_rv_tally = {{ K = rv_{h}_{why} }}", turn)
+        self.assertIn("te_pa_rv_set = { H = $H$ TO = te_pa_rv_after_fade WHY = fade }",
+                      re.sub(r"\s+", " ", block(ORGV_EFFECTS, "te_pa_orgv_rv_fade")))
+        self.assertIn("te_pa_orgv_rv_turn = yes", block("common/scripted_effects/te_pa_osa_effects.txt", "te_pa_org_turn"))
+        zero = re.sub(r"\s+", " ", block("common/scripted_effects/te_pa_org_effects.txt", "te_pa_org_h_zero"))
+        self.assertNotIn("te_pa_strength_drop", zero)
+        self.assertIn("te_pa_org_rv_drop_$H$ = yes", zero)
+        self.assertEqual(block("common/scripted_effects/te_pa_org_effects.txt", "te_pa_org_rv_drop_arm").strip(), "")
+        for path in sorted((ROOT / "common").rglob("*.txt")):
+            with self.subTest(file=path.name):
+                self.assertNotRegex(path.read_text(encoding="utf-8-sig"), r"\bte_pa_rv_arm\b")
+
+
+# ---------------------------------------------------------------------------
+# A firm's Labor Peace (te_pa_p_labor_value): the old formula wherever no strike runs at its seat
+# ---------------------------------------------------------------------------
+
+def labor_base_model(r: dict) -> float:
+    """te_pa_p_labor_value as it stood before A2a: (unrest + law + 30 under vanilla's Strike entry + the harsh town's)
+    x the staff band x the labor factor, held to 0 to 100."""
+    raw = r["unrest"] + r["law"] + (30 if r["je"] else 0) + r["harsh"]
+    return clamp(raw * r["staff"] * r["factor"], 0, 100)
+
+
+def labor_env(r: dict, mark=None) -> dict:
+    env = {"te_pa_p_labor_unrest": r["unrest"], "te_pa_p_labor_law": r["law"], "te_pa_p_labor_harsh": r["harsh"],
+           "te_pa_p_labor_staff_factor": r["staff"], "te_pa_p_labor_factor": r["factor"],
+           "owner.has_journal_entry:je_strike": r["je"], "te_history_month_index": 1000,
+           "exists:var:te_pa_seat": True, "in:var:te_pa_seat": {"te_history_month_index": 1000}}
+    if mark is not None:
+        until, pts = mark
+        env["in:var:te_pa_seat"].update({"var:te_pa_st_strike_until": until, "var:te_pa_st_strike_pts": pts})
+    return env
+
+
+class LaborPeaceTest(unittest.TestCase):
+    READINGS = [dict(unrest=u, law=law, je=je, harsh=h, staff=s, factor=f)
+                for u, law, je, h, s, f in itertools.product((0, 22.5, 60), (0, 30), (False, True), (0, 12),
+                                                              (0.75, 1, 1.25), (0, 0.5, 1))]
+
+    def test_a_firm_with_no_strike_at_its_seat_reads_the_old_formula(self):
+        for r in self.READINGS:
+            with self.subTest(r=r):
+                self.assertAlmostEqual(ev("te_pa_p_labor_value", labor_env(r)), labor_base_model(r), places=6)
+                # a mark run out reads as none; a firm with no seat as none
+                self.assertAlmostEqual(ev("te_pa_p_labor_value", labor_env(r, (1000, 20))), labor_base_model(r),
+                                       places=6)
+                no_seat = {**labor_env(r), "exists:var:te_pa_seat": False}
+                self.assertAlmostEqual(ev("te_pa_p_labor_value", no_seat), labor_base_model(r), places=6)
+
+    def test_a_strike_adds_its_points_before_the_band_and_the_factor(self):
+        for r in self.READINGS:
+            for pts in (4, 20, 30):
+                with self.subTest(r=r, pts=pts):
+                    want = clamp((r["unrest"] + r["law"] + 30 * r["je"] + r["harsh"] + pts) * r["staff"] * r["factor"],
+                                 0, 100)
+                    self.assertAlmostEqual(ev("te_pa_p_labor_value", labor_env(r, (1004, pts))), want, places=6)
+        # the self-check's expectation is that same term
+        r = dict(unrest=10, law=0, je=False, harsh=0, staff=1.25, factor=0.5)
+        env = labor_env(r, (1004, 16))
+        self.assertAlmostEqual(ev("te_pa_orgv_sc_expected", env), 16 * 1.25 * 0.5)
+
+    def test_the_formula_is_the_old_one_with_one_added_line(self):
+        body = [ln.strip() for ln in block(GOALS_VALUES, "te_pa_p_labor_value").splitlines() if ln.strip()]
+        self.assertEqual(body, [
+            "value = te_pa_p_labor_unrest", "add = te_pa_p_labor_law",
+            "if = { limit = { owner = { has_journal_entry = je_strike } } add = te_pa_p_labor_strike }",
+            "add = te_pa_p_labor_harsh", "add = te_pa_p_labor_org_strike", "multiply = te_pa_p_labor_staff_factor",
+            "multiply = te_pa_p_labor_factor", "min = 0", "max = te_pa_pressure_max"])
+
+
+# ---------------------------------------------------------------------------
+# The file's own house
+# ---------------------------------------------------------------------------
+
+class OwnTest(unittest.TestCase):
+    def test_no_value_is_defined_twice(self):
+        own = parse(ORGV_VALUES)
+        for rel in VALUE_FILES[1:]:
+            with self.subTest(file=rel):
+                self.assertEqual(sorted(set(own) & set(parse(rel))), [])
+
+    def test_nothing_names_a_kind_of_people(self):
+        """The identity bar (§ 13.4 (b)): the Union's verbs, values and triggers read no culture, religion, homeland or
+        acceptance (pa_identity_audit reads them under its verb rule; this is the plain-text check beside it)."""
+        for rel in (ORGV_VALUES, ORGV_EFFECTS, ORGV_TRIGGERS):
+            code = "\n".join(ln.split("#", 1)[0] for ln in text(rel).splitlines())
+            with self.subTest(file=rel):
+                self.assertNotRegex(code, r"\b(cu:|rel:|culture|religion|homeland|acceptance|is_pop_type)")
+
+    def test_the_ledger_lines(self):
+        cl = text("common/customizable_localization/te_pa_custom_loc.txt")
+        loc = text("localization/english/te_miscellaneous_l_english.yml")
+        fx = text(ORGV_EFFECTS)
+        self.assertIn("te_pa_orgv_line = { OPEN = 400 SECRET = 401 }", fx)
+        self.assertIn("te_pa_orgv_line = { OPEN = 402 SECRET = 403 }", fx)
+        self.assertIn("te_pa_orgv_line = { OPEN = 404 SECRET = 404 }", fx)
+        for n in range(400, 405):
+            with self.subTest(code=n):
+                self.assertIn(f"var:te_pa_l_verb ?= {n} }}\n\t\tlocalization_key = te_pa_ledger_verb_{n}", cl)
+                self.assertRegex(loc, rf"(?m)^ te_pa_ledger_verb_{n}:0 \"")
+
+
+if __name__ == "__main__":
+    unittest.main()

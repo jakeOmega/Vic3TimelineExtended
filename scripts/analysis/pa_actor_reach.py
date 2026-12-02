@@ -1741,7 +1741,10 @@ def ledger_compare_findings(root, texts: dict | None = None) -> list:
 
 KINDS = ("company", "movement", "either")
 _REF = re.compile(r"^(?:(?:scope|var|root|prev|this|owner)[\w:.]*|scope:\w+(?:\.[\w:]+)*)$")
-_KIND_TOKENS = ("te_pa_is_ma", "te_pa_l_akind", "te_pa_l_is_ma_value")
+# te_pa_rv_by_firm and te_pa_rv_by_org (organizations A2a): a holding's author's own kind (its te_pa_kind, read
+# through ?= as a test of that scope), which a reader of te_pa_rv_<h>_by tests before comparing it with a firm or a
+# movement.
+_KIND_TOKENS = ("te_pa_is_ma", "te_pa_l_akind", "te_pa_l_is_ma_value", "te_pa_rv_by_firm", "te_pa_rv_by_org")
 _ROW_LISTS = {"te_pa_rows": "company", "te_pa_ma_rows": "movement"}
 
 

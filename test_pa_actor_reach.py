@@ -96,6 +96,10 @@ MA_ROOTS = {
     "te_pa_org_ai_quarter@ordered_political_movement#2": PM,
     "te_pa_org_ai_quarter@ordered_political_movement#3": PM,
     "te_pa_osa_teardown@every_political_movement#1": PM,
+    # Organizations A2a: the firms' hook into the Union (te_pa_org_hit, called on a firm's path: its walk over the
+    # country's movements is a movement root, so what it does to the Union is held); the Union's turn, verbs, exposure's
+    # reveal and suspend are reached from te_pa_ma_turn, te_pa_org_turn and te_pa_org_suspend.
+    "te_pa_org_hit@random_political_movement#1": PM,
 }
 
 # (kind, definition, what) -> why it may stand.
@@ -149,8 +153,29 @@ REF_KINDS = {
     ("scope", "te_pa_act_firm"): "either",
     ("scope", "te_pa_org_ev_mv"): "movement",
     ("scope", "te_pa_sc_supp_mv"): "movement",
+    # organizations A2a: the Union at its turn and its verbs, Defend Its Own's foe; a holding's author on a firm, which
+    # the Union's Drive and Strike fill with a movement (te_pa_rv_by_firm / _by_org test its kind before a comparison),
+    # and the Union's authorship as the state knows it, on the firm and on its row; its campaign money's spender
+    # (te_pa_campaign_spend saves the actor that spends, a firm or an organization)
+    ("scope", "te_pa_orgv_mv"): "movement",
+    ("scope", "te_pa_orgv_foe"): "movement",
+    ("var", "te_pa_rv_town_by"): "either",
+    ("var", "te_pa_rv_$H$_by"): "either",
+    ("var", "te_pa_rv_town_by_mv_shown"): "movement",
+    ("var", "te_pa_rv_$H$_by_mv_shown"): "movement",
+    ("var", "te_pa_r_rv_town_by_mv"): "movement",
+    ("scope", "te_pa_stake_firm"): "either",
     # a firm alone
     ("scope", "te_pa_gone_firm"): "company",    # te_pa_clear_firm
+    # organizations A2a: the firm a Union's verb strikes, the firm a hook reports, and the rivals' firms whose
+    # comparisons with a holding's author now test its kind first (a stirrer exposed, a stirrer's exposure roll, a
+    # dissolved firm unnamed)
+    ("scope", "te_pa_orgv_target"): "company",
+    ("scope", "te_pa_hit_firm"): "company",
+    ("scope", "te_pa_rv_stirrer"): "company",
+    ("scope", "te_pa_rv_stirrer_t"): "company",
+    ("scope", "te_pa_rv_gone"): "company",
+    ("scope", "te_pa_rv_attacker"): "company",
     ("scope", "te_pa_wound_firm"): "company",
     ("scope", "te_pa_cn_firm"): "company",      # a concession's
     ("scope", "te_pa_reveal_firm"): "company",
@@ -357,6 +382,15 @@ WALKS = {
     "te_pa_spy_exposed": {"every_company": ["own"]},
     "te_pa_steal_find": {"any_company": ["own"]},
     "te_pa_wf_ai_quarter": {"every_company": ["own"]},
+    # org: an organization's verb picks the firm it presses, or its exposure or its movement's disbanding walks the firms
+    # whose holdings it pressed (organizations A2a, te_pa_orgv_*): a company walk on the movement's path, its scope a
+    # firm, by design (the Union presses firms); no movement sibling
+    "te_pa_orgv_pick": {"ordered_company": ["org"]},
+    "te_pa_orgv_can_drive": {"any_company": ["org"]},
+    "te_pa_orgv_can_strike": {"any_company": ["org"]},
+    "te_pa_orgv_can_boycott": {"any_company": ["org"]},
+    "te_pa_orgv_reveal_cell": {"every_company": ["org"]},
+    "te_pa_orgv_suspend": {"every_company": ["org"]},
 }
 
 
