@@ -47,8 +47,8 @@ SHIPS = [
     ("ship_type_nuclear_submarine",                      "ship_type_submarine"),
     ("ship_type_stealth_attack_submarine",               "ship_type_submarine"),
     ("ship_type_autonomous_swarm_submarine",             "ship_type_submarine"),
-    ("ship_type_nuclear_supercarrier",                   "ship_type_aircraft_carrier"),
-    ("ship_type_fleet_carrier",                          "ship_type_aircraft_carrier"),
+    ("ship_type_nuclear_supercarrier",                   "ship_type_aircraft_carrier", "te_carrier_modern"),
+    ("ship_type_fleet_carrier",                          "ship_type_aircraft_carrier", "te_carrier_modern_fleet"),
     ("ship_type_arsenal_ship",                           "ship_type_super_dreadnought"),
     ("ship_type_antimatter_battleship",                  "ship_type_super_dreadnought"),
     ("ship_type_hypersonic_missile_platform",            "ship_type_super_dreadnought"),
@@ -105,6 +105,81 @@ MODELS = {
         ),
     ),
 }
+
+# The supercarrier (gfx/models/military/navy_modular/te_carrier_modern/), shared by two ship types.
+# Its RAM launchers and close-in guns stand on deck-edge sponsons. Ships fire to starboard, so,
+# as on vanilla's carrier, the starboard mounts rest turned 45 degrees outboard (locator yaw 315
+# forward, 225 aft) and turn the last 45 to fire, and the port mounts are static. The aircraft
+# are static on their parking spots, more of them at the higher gun levels, as vanilla's planes.
+_CV_HULL = Attach("root", "ship_mod_slot_armor", ("te_carrier_modern_hull_entity",) * 3)
+_CV_RAM_FWD = Weapon("te_ram_launcher_entity", fire_angle=45)
+_CV_RAM_AFT = Weapon("te_ram_launcher_entity", fire_angle=-45)
+_CV_RAM_STATIC = Weapon("te_ram_launcher_entity", disabled=True)
+_CV_CIWS_FWD = Weapon("te_ciws_entity", fire_angle=45)
+_CV_CIWS_AFT = Weapon("te_ciws_entity", fire_angle=-45)
+_CV_CIWS_STATIC = Weapon("te_ciws_entity", disabled=True)
+_CV_JET = Weapon("te_jet_fighter_entity", disabled=True)
+_CV_PROP = Weapon("te_prop_fighter_entity", disabled=True)
+_CV_HELO = Weapon("te_helicopter_entity", disabled=True)
+
+
+def _cv_spots(slot_type, rows):
+    """Attach blocks for (locator, levels) rows that share a slot type."""
+    return tuple(Attach(loc, slot_type, levels) for loc, levels in rows)
+
+
+# Motion below vanilla's carrier (0.7, 3): a supercarrier is several times the template's
+# displacement on a broader beam, so it rolls and pitches least of any ship; the tall island
+# and the deck's broad side keep a little lean.
+MODELS["te_carrier_modern"] = Model(
+    # ship_type_nuclear_supercarrier: the full jet air wing and the most mounts. Light: four jets
+    # and a helicopter; medium: eight jets; high: ten jets and two helicopters, RAM launchers at
+    # three corners and close-in guns at three.
+    entity="te_carrier_modern_base_entity",
+    motion_intensity=0.5,
+    max_wind_lean=2,
+    attach=(_CV_HULL,) + _cv_spots("ship_mod_slot_guns", (
+        ("plane_01", (_CV_JET, _CV_JET, _CV_JET)),
+        ("plane_04", (_CV_JET, _CV_JET, _CV_JET)),
+        ("plane_06", (_CV_JET, _CV_JET, _CV_JET)),
+        ("plane_07", (_CV_JET, _CV_JET, _CV_JET)),
+        ("helo_02", (_CV_HELO, _CV_HELO, _CV_HELO)),
+        ("plane_02", (None, _CV_JET, _CV_JET)),
+        ("plane_05", (None, _CV_JET, _CV_JET)),
+        ("plane_08", (None, _CV_JET, _CV_JET)),
+        ("plane_09", (None, _CV_JET, _CV_JET)),
+        ("plane_03", (None, None, _CV_JET)),
+        ("plane_10", (None, None, _CV_JET)),
+        ("helo_01", (None, None, _CV_HELO)),
+        ("mount_fwd_s", (_CV_RAM_FWD, _CV_RAM_FWD, _CV_RAM_FWD)),
+        ("mount_aft_p", (_CV_RAM_STATIC, _CV_RAM_STATIC, _CV_RAM_STATIC)),
+        ("mount_aft_s2", (_CV_CIWS_AFT, _CV_CIWS_AFT, _CV_CIWS_AFT)),
+        ("mount_fwd_p", (None, _CV_CIWS_STATIC, _CV_CIWS_STATIC)),
+        ("mount_aft_s1", (None, None, _CV_RAM_AFT)),
+        ("mount_waist_p", (None, None, _CV_CIWS_STATIC)),
+    )),
+)
+MODELS["te_carrier_modern_fleet"] = Model(
+    # ship_type_fleet_carrier, unlocked by the propeller-aircraft era: propeller fighters on
+    # fewer spots, a helicopter at the high level, and close-in guns only. Light: three
+    # fighters; medium: five; high: seven and the helicopter.
+    entity="te_carrier_modern_base_entity",
+    motion_intensity=0.5,
+    max_wind_lean=2,
+    attach=(_CV_HULL,) + _cv_spots("ship_mod_slot_guns", (
+        ("plane_01", (_CV_PROP, _CV_PROP, _CV_PROP)),
+        ("plane_06", (_CV_PROP, _CV_PROP, _CV_PROP)),
+        ("plane_07", (_CV_PROP, _CV_PROP, _CV_PROP)),
+        ("plane_04", (None, _CV_PROP, _CV_PROP)),
+        ("plane_08", (None, _CV_PROP, _CV_PROP)),
+        ("plane_02", (None, None, _CV_PROP)),
+        ("plane_09", (None, None, _CV_PROP)),
+        ("helo_02", (None, None, _CV_HELO)),
+        ("mount_fwd_s", (_CV_CIWS_FWD, _CV_CIWS_FWD, _CV_CIWS_FWD)),
+        ("mount_aft_s2", (_CV_CIWS_AFT, _CV_CIWS_AFT, _CV_CIWS_AFT)),
+        ("mount_aft_p", (None, _CV_CIWS_STATIC, _CV_CIWS_STATIC)),
+    )),
+)
 
 TEMPLATE_FAMILIES = {
     "ship_type_destroyer":         "Destroyer-class escorts",

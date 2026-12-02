@@ -87,6 +87,9 @@ TARGETS = {
     "destroyer_modern": dict(atlas="te_destroyer_modern", folder="te_destroyer_modern",
                              meshes=["te_destroyer_modern_base", "te_destroyer_modern_hull"],
                              needs=["weapons_modern"]),
+    "carrier_modern": dict(atlas="te_carrier_modern", folder="te_carrier_modern",
+                           meshes=["te_carrier_modern_base", "te_carrier_modern_hull"],
+                           needs=["weapons_modern"]),
 }
 
 
