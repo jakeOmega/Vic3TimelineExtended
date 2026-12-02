@@ -3045,7 +3045,7 @@ always known", and what can be hidden is the proof a suit needs; and "the cartel
 company throughput bonus - i.e. at maximum, it can cancel out the company bonus completely". In the full-screen
 layout (`view set:te_systems_window_wide=yes`), on the soak's 1900 save as Britain: `python3 -m game_qa start --as GBR
 --save te_qa_fixture_d5105e6304fc_d19000101 --capture --setup pa7win_plant=/home/jakef/src/.vic3te-wave/scratch/pa7/firms/window/pa7win_plant.txt --setup
-pa7win_read=/home/jakef/src/.vic3te-wave/scratch/pa7/firms/window/pa7win_read.txt --setup pa7cut_read=/home/jakef/src/.vic3te-wave/scratch/pa7/firms/cartel/pa7cut_read.txt`, then `enter-game` paused, `run-setup
+pa7win_read=/home/jakef/src/.vic3te-wave/scratch/pa7/firms/window/pa7win_read.txt --setup pa7cut_read=/home/jakef/src/.vic3te-wave/scratch/pa7/firms/cartel/pa7cut_read.txt --setup pa7cut_antitrust=/home/jakef/src/.vic3te-wave/scratch/pa7/firms/cartel/pa7cut_antitrust.txt`, then `enter-game` paused, `run-setup
 pa7win_plant` and `run-setup pa7win_read`. The plant gives the country's firm with the most Market Power (A) a cartel
 at 60, ceiling 80, proven; the next (B) one at 35, ceiling 50, unproven; and names the strongest firm with none (C). It
 logs each name (`TE_WIN plant a=`, `b=`, `c=`); read them off the window's list if a name prints as an error. The save
@@ -3087,8 +3087,12 @@ lawful one is proven at its first quarter, an illegal one only once proof is fou
     <good>", and the card's "Unproven" goes.
 482. **Standing counts an unproven cartel.** B's Standing hover lists its cartel's term, as A's does (it counted only a
     known cartel before pa7).
-483. **The self-check.** `debug.log` holds one `TE_SELF_CHECK OK cartel_co_bonus read=` line with `read` 0.1 or more
-    (the Self-checks table).
+483. **The self-check.** It arms only in a country under neither Guilds and Chartered Monopolies nor Freedom of
+    Contract, which in the 1900 save is three of 251 (those under Command/Cooperative Economy), so Britain (Freedom of
+    Contract) never arms it. After items 480 to 482, `run-setup pa7cut_antitrust` (it logs `TE_CUT antitrust enacted`)
+    and advance past the next quarter: `debug.log` holds one `TE_SELF_CHECK OK cartel_co_bonus read=` line with `read`
+    0.1 or more, about 0.4 for Britain (0.1 base, 0.2 top prestige, 0.1 the law), and `run-setup pa7cut_read` gives
+    each cartel's `cut` at the 0.2 cap (the Self-checks table).
 
 ### pa7: patronage is split three ways, and the Politics box says who and why (items 484 to 490; 2026-12-02)
 
