@@ -3274,7 +3274,9 @@ verbs", and the shared requests and secret campaign money after them). With A2b 
 `main` (`MA_HOSTED`), so these sessions run on a plain build; the debug host's build is needed only for another type. The
 setups are the builder's (`/home/jakef/src/.vic3te-wave/scratch/pa7/a2b/setups/`, outside the repository, written by `make_setups.py` beside them), each given at
 `start`; each acts on the played country's labor organization and logs `TE_A2B` lines, a 0 printed as a literal and
-codes 1 yes / 2 no. A setup that calls a verb calls its effect directly; its own test (`can_<verb>`) is logged beside it.
+codes 1 yes / 2 no. A setup that calls a verb logs its test (`can_<verb>`) first and calls the effect only where the
+test passes, so a second run does not act where the game would not (the review, 2026-12-02). Pages and buttons are read
+from the row's arrow in the full-screen layout (in the narrow one the arrow sits under the console).
 
 **Session 1, as Britain**, on the soak's 1900 save (`te_qa_fixture_d5105e6304fc_d19000101`): `python3 -m game_qa start
 --as GBR --save te_qa_fixture_d5105e6304fc_d19000101 --setup pa7a2b_read=/home/jakef/src/.vic3te-wave/scratch/pa7/a2b/setups/pa7a2b_read.txt --setup pa7a2b_open=/home/jakef/src/.vic3te-wave/scratch/pa7/a2b/setups/pa7a2b_open.txt --setup pa7a2b_demand=/home/jakef/src/.vic3te-wave/scratch/pa7/a2b/setups/pa7a2b_demand.txt --setup pa7a2b_recog=/home/jakef/src/.vic3te-wave/scratch/pa7/a2b/setups/pa7a2b_recog.txt --setup pa7a2b_due=/home/jakef/src/.vic3te-wave/scratch/pa7/a2b/setups/pa7a2b_due.txt --setup pa7a2b_pl_due=/home/jakef/src/.vic3te-wave/scratch/pa7/a2b/setups/pa7a2b_pl_due.txt --setup pa7a2b_talks=/home/jakef/src/.vic3te-wave/scratch/pa7/a2b/setups/pa7a2b_talks.txt --setup pa7a2b_strike=/home/jakef/src/.vic3te-wave/scratch/pa7/a2b/setups/pa7a2b_strike.txt --setup pa7a2b_armed=/home/jakef/src/.vic3te-wave/scratch/pa7/a2b/setups/pa7a2b_armed.txt --setup pa7a2b_sabotage=/home/jakef/src/.vic3te-wave/scratch/pa7/a2b/setups/pa7a2b_sabotage.txt --setup pa7a2b_assn=/home/jakef/src/.vic3te-wave/scratch/pa7/a2b/setups/pa7a2b_assn.txt`, then `advance 1`. The order in one game: 506
@@ -3285,7 +3287,7 @@ last (`pa7a2b_armed` takes the Union to Armed). 515 takes a second session or th
 506. **The Union petitions for its Demand.** `run-setup pa7a2b_open` (Militant, Favor 60, the gaps cleared), then
     `run-setup pa7a2b_demand`: `od_law_n` the number of its movement's most desired law in `ORG_DEMAND_LAWS` (1 Worker
     Protections, 2 Compulsory Primary School, 3 Right to Associate, 4 Factory Councils, 5 Pro-Labor Ministry of Labor; 0
-    for any other, and then `can_demand=2` and nothing is declared), `can_demand=1` before it is nominated, then
+    for any other, and then `can_demand_before=2` and `declared=2`), `can_demand_before=1`, `declared=1`, then
     `move_org=1`, `move_firm=2`, `kind=7`, `months` the firms' countdown, `pt_ask=1`, `pt_law` the same number. The
     country's Recent shows "petitions the government for a pledge to enact <law>"; a notice "<organization>: A Petition" whose text names the organization ("The Union of Trades has petitioned…");
     the yellow alert "An Organization's Petition" with its own picture (the union hall with the parchment), which opens
@@ -3299,17 +3301,19 @@ last (`pa7a2b_armed` takes the Union to Armed). 515 takes a second session or th
     `pl_law` the law's number, `pl_until` 24 months on, `move_org=2`, `law_gap_over=2` (the country's five years
     between law petitions run from this answer, so the firms' law petitions wait too); Recent "has its petition for a
     pledge to enact <law> granted by the government". The owner reads the event and its four hovers.
-508. **A pledge kept or broken.** With 507's pledge: enact the law (console or the law screen) and `advance 31`:
+508. **A pledge kept or broken.** With 507's pledge: enact the law from the console and `advance 31`:
     `pl_law` gone, `pl_kept` this month, `fv` 30 higher, `kept_lately=1`, `not_shut=1`; Recent "sees the government keep
     its pledge: <law> is in force". Or, not enacting it, `run-setup pa7a2b_pl_due` then `advance 31`: `pl_law` gone,
     `fv` 30 lower (never below 0), `griev` 1 higher; the notice "<organization>: Our Pledge Broken" ("We pledged the <organization> that…") and Recent "has the
     government's pledge to enact <law> broken". While the law is being enacted at the deadline the pledge waits.
 509. **Recognition, Stand Aside and Refuse.** `run-setup pa7a2b_open`, `run-setup pa7a2b_recog`: `pt_ask=2`, the
     alert; answer from the event (`pa7a2b_due`, `advance 31`) with Stand Aside: `pt_again` 60 months on, nothing else;
-    or Refuse: `griev` +1, Favor −10, `pt_again` 60 months on. A second `pa7a2b_recog` within the five years logs
-    `can_recog=2`.
+    or Refuse: `griev` +1, Favor −10, `pt_again` 60 months on. The five years' wait is `pt_again` (in `pa7a2b_read`,
+    60 months past the answer); `pa7a2b_open` clears it, so do not run it again before reading.
 510. **The talks.** `run-setup pa7a2b_talks` (Underground, banned, Restrained, its Demand written): `a1=4` (the ban
-    lifted), `a2=1` (its Demand, while its law is one the country could move to) or `2`, `a3` the next, `talks_round=1`,
+    lifted), `a2=1` (its Demand, while its law is one the country could move to and is not being enacted), else `6`
+    (the Restrained posture dropped); `a3=6` after the Demand, or `5` only where it has convicted leaders (recognition
+    is not asked while it is banned), `talks_round=1`,
     and `te_pa_org.10` fires: "What It Wants for a Deal", one paragraph an ask, the union negotiators' exchange as
     flavor; options Accept, one "Agree to the rest, but …" for each ask stated (two at most dropped in all), Break Off.
     Drop one: `run-setup pa7a2b_read` gives `d1` that ask, `fv` 10 lower (or `pen=15` if Favor was under 10), and a
@@ -3317,47 +3321,58 @@ last (`pa7a2b_armed` takes the Union to Armed). 515 takes a second session or th
     posture Tolerated if kept, `talks_round` gone) or `te_pa_org.11` "Our Counteroffer Refused". Break Off: `griev` +1,
     `outrage` +5, Recent "has the talks broken off by the government", no notice. The owner reads both events.
 511. **Call Off the Strike.** `run-setup pa7a2b_open` then `run-setup pa7a2b_strike`: `strike_until` six months on,
-    `can_calloff=1`, then `strike_until_after` this month, `fv_after` = `fv_before` − `calloff_price` (15 at the
-    requests' price), `can_strike_after=2` (no new strike for six months), `calloff_month` this month; with vanilla's
-    Strike entry running its progress eases twice. A second Call Off within the year: `can_calloff=2`. The same from the
+    `can_calloff=1`, `called_off=1`, then `strike_until_after` this month, `fv_after` = `fv_before` − `calloff_price`
+    (the logged price: 15 × (1 + militancy/50 + Grievance/10)), `can_strike_after=2` (no new strike for six months), `calloff_month` this month; with vanilla's
+    Strike entry running its progress eases twice. `struck=2` means no firm holds a harsh company town (try another
+    country). A second Call Off within the year: `can_calloff=2`, `called_off=2`, Favor unchanged. The same from the
     page: "Call Off the Strike" beside "Lay Down Arms", priced in its hover, greyed with its reason after.
 512. **Armed, Sabotage.** `run-setup pa7a2b_armed` (`stage=4`, `arm=50`), `run-setup pa7a2b_sabotage`: the harshest
     town's firm named; its strongest of cartel, regulator, press, town and laboratory 15 lower (`sabot_cut` 15 at reach
-    1), none below 1; `seat_modifier=1`. The seat state's hover lists "Sabotage" at −10% throughput, ending in a year.
-    Recent "sabotages the works of <firm>, for £N: its strongest holding −15" where the wing is known, nothing until
-    it is exposed where it is not; the notice names the organization only where its wing is known ("Sabotage at
-    <firm>": "The armed wing of the <organization> has sabotaged…"). The owner looks at the state's hover.
+    1), none below 1, read on the firm saved before the cut; `seat_modifier=1`, `seat_by=1`. The seat state's hover
+    lists "Sabotage" at −10% throughput, ending in a year. The wing set up by `pa7a2b_armed` is secret, so Recent shows
+    the line with its author unknown ("sabotages the works of <firm> through an armed cell", code 408) and the notice
+    does not name the organization; once the wing is exposed, "sabotages the works of <firm>, for £N: its strongest
+    holding −15" (407) and "Sabotage at <firm>": "The armed wing of the <organization> has sabotaged…". Give the seat's
+    state to another country from the console and `advance 31`: the modifier is gone (the review's fix). The owner looks
+    at the state's hover.
 513. **Assassinate, the kill.** `run-setup pa7a2b_assn`: `can_assassinate=1`, `chance` 50 less 5 a level of the
-    Ministry of Home Affairs and 15 under Secret Police, the firm named; on success `victim_marked=1`, `sc_armed=1`,
-    Recent "kills the head of <firm>" (known wing) and the notice "<firm>: Its Head Killed". A month on (`advance 31`)
+    Ministry of Home Affairs and 15 under Secret Police, the firm named; on success `sc_armed=1` (`victim_marked` may
+    read 2 if the engine has removed the dead character at once), Recent "kills the head of <firm> through an armed
+    cell" (410; 409 once the wing is known) and the notice "<firm>: Its Head Killed". The target is never a ruler or an
+    heir (the review's fix): a firm whose executive heads the country is passed over. A month on (`advance 31`)
     `debug.log` has `TE_SELF_CHECK OK org_assassin_exec` with the firm (§ Self-checks), and the firm's page shows a new
     executive. On failure (repeat after `pa7a2b_open`/`pa7a2b_armed` until one fails, or with Secret Police): Recent
     "fails in an attempt to kill the head of <firm>", the wing exposed (line 380), the notice "An Attempt on the Head
-    of <firm>". `can_assassinate=2` for five years after either.
+    of <firm>". `run-setup pa7a2b_read` (not `pa7a2b_assn`, which clears the stamp) logs `can_assassinate=2` for five
+    years after either.
 514. **An AI government's answers.** An observer run on a plain build to 1910: the probe's Z6 line counts
-    `n_org_petition`, `n_org_pt_granted`, `n_org_talks`, `n_org_calloff`, `n_org_sabotage`, `n_org_assn` by country;
+    `n_org_petition`, `n_org_pt_granted`, `n_org_talks`, `n_org_calloff`, `n_org_sabotage`, `n_org_assn` and their
+    unknown-author lines `n_org_sabotage_s`, `n_org_assn_s` (most attacks, the wing being secret), and
+    `n_org_assn_failed` by country;
     petitions granted are few where the governing groups oppose the law, and no AI government pledges a law its
     governing groups are against (Recent of a few AI countries).
-515. **The rule off with a petition or talks running.** With 506's petition under way, switch Private Actors off and
-    `advance 31`: no alert, no event, `move_org=2` (the petition goes as a firm's does); on again, nothing comes back
-    of the old petition and the Union can petition at its next turn. A pledge or talks running when the rule goes off
+515. **The rule off with a petition or talks running.** Run `pa7a2b_open` and `pa7a2b_demand` again (session 1 ends
+    with no petition running), then switch Private Actors off and `advance 31`: no alert, no event, `move_org=2` (the
+    petition goes as a firm's does; the review's fix); on again, nothing comes back of the old petition, and the slot
+    reopens 12 months of the rule's running after the switch (the gap's stamp waits with the rest). A pledge or talks running when the rule goes off
     wait: `run-setup pa7a2b_read` before and after a year off gives `pl_until` moved on by the months off, as the
     record's other stamps.
-516. **Secret campaign money.** A Militant Union under Donation Limits whose year's open room is used (or under
-    Publicly Funded Elections): at a turn whose verb is Campaign, Recent shows the open part as before and a second line
-    with its author unknown, naming its group alone ("<unknown> gives £N in patronage to the <group>"); the Politics
+516. **Secret campaign money.** A Militant Union campaigns only at a request (its own Campaign is Moderate's alone):
+    under Publicly Funded Elections, or Donation Limits with the year's open room used, click Back the Groups in
+    Government. Recent shows the open part, if any, and a line with its author unknown, naming its group alone
+    ("<unknown> gives £N in patronage to the <group>"); the Politics
     box's hover for that group shows the secret part under "Given in secret, or by firms since gone", and the lines still
     add up to 100%. `run-setup pa7a2b_read` shows `cm_secret` the pounds at risk; at its yearly turn the exposure chance
     on its page is rolled: exposed, Recent "is exposed as the author of £N in secret campaign money", the old line names
-    the Union, and `cm_secret` is gone. A Moderate Union under Publicly Funded Elections gives nothing (Campaign is not
-    taken).
+    the Union, what the money bought stays, and `cm_secret` is gone. A Moderate Union under Publicly Funded Elections
+    gives nothing (Campaign is not taken, and its request buttons are greyed).
 517. **Stand Down and Back This Law.** While a law is being enacted, on a Moderate or Militant Union's page: "Stand
     Down" (10 Favor at no militancy) and "Back This Law" (15), each priced in its hover; Stand Down's hover says it gives
     no campaign money of its own for the rest of the enactment, and Back This Law's names the spend (a full campaign's)
     and that it goes to the group or party that stands best for the law. Click Back This Law: Recent "backs <law> at
     the government's request, for N Favor" and a campaign line to that group (not the Union's own, unless its group is
-    the law's best friend); both buttons greyed "It has already stood down on this law" / "It does not already back
-    this law" after; at its next turn it takes no Campaign. When the enactment ends the marks go (`down_law` gone in
+    the law's best friend); both buttons greyed "It has not already stood down on this law" / "It does not already
+    back this law" after; at its next turn it takes no Campaign. When the enactment ends the marks go (`down_law` gone in
     `pa7a2b_read`).
 518. **Back the Groups in Government.** On the same page, "Back the Groups in Government" (15): its hover names the
     governing group (or, in an election, the party) with the most clout and the money; click: Recent "gives patronage to
@@ -3375,5 +3390,6 @@ last (`pa7a2b_armed` takes the Union to Armed). 515 takes a second session or th
     wrap. Its stage over "Militancy N" now sits in the second cell, where "Underground" and "In the Uprising" are
     whole; in the slot right of the bars sit its chips a word a line ("Recognized," over "Pledge"), or with none its
     movement's condition ("Weakening"), whose hover gives the dues. The name's hover begins with the full name, the
-    country's adjective in front. The four bars line up with the firms' rows. Read in the narrow layout and the
-    full-screen one; the owner says whether the layout reads better than A1a's.
+    country's adjective in front; on the page, the name's hover has no adjective. The four bars line up with the
+    firms' rows. The owner reads it by hand in the narrow layout and the full-screen one and says whether the layout
+    reads better than A1a's.
