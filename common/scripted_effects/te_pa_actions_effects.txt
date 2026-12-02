@@ -273,7 +273,7 @@ te_pa_case_verdict = {
 	remove_variable = te_pa_case_end
 	if = {
 		limit = {
-			te_pa_holds_known_cartel = yes
+			te_pa_holds_proven_cartel = yes
 			te_pa_cartel_lawful = no
 		}
 		set_variable = { name = te_pa_case_last value = 0 }
@@ -518,7 +518,7 @@ te_pa_levy_quarter = {
 		if = {
 			limit = {
 				OR = {
-					te_pa_holds_known_cartel = no
+					te_pa_holds_proven_cartel = no
 					te_pa_cartel_lawful = no
 				}
 			}
@@ -545,8 +545,8 @@ te_pa_levy_quarter = {
 
 # Country scope, the quarter (te_pa_quarter, after the firms; scope:te_pa_home the country). An AI government takes
 # one action a quarter against the first firm whose cartel's price effect passes its posture's line
-# (te_pa_sa_ai_target), the first that applies of: a suit, a levy, an audit (of a firm with a known cartel), an
-# inquiry. Each has the player's costs and lines, so what it did and to whom is in the ledger (§ 12.2 rule 1).
+# (te_pa_sa_ai_target), the first that applies of: a suit, a levy (each a proven cartel), an audit (of a firm with a cartel),
+# an inquiry (which finds the proof against an unproven cartel, and what is secret). Each has the player's costs and lines, so what it did and to whom is in the ledger (§ 12.2 rule 1).
 te_pa_sa_ai_quarter = {
 	if = {
 		limit = { is_ai = yes }
@@ -570,7 +570,7 @@ te_pa_sa_ai_quarter = {
 					else_if = {
 						limit = {
 							scope:te_pa_act_firm = {
-								te_pa_holds_known_cartel = yes
+								te_pa_holds_cartel = yes
 								te_pa_sa_can_audit = yes
 							}
 						}
@@ -597,14 +597,14 @@ te_pa_sa_ai_quarter = {
 # court, whole percent; unset, off), and te_pa_ord_watch (1: Restrained firms are kept under oversight; unset, off).
 # The orders keep while the rule is off, as a pledge does, and a revolution's winner keeps them (variables).
 #   The suit order: each month, against every firm not Favored that a suit could be brought against (the button's own
-#     test, te_pa_sa_suable: a known cartel the law forbids, not shielded, no case under way, no immunity) whose chance
+#     test, te_pa_sa_suable: a proven cartel the law forbids, not shielded, no case under way, no immunity) whose chance
 #     as the state can know it, at no pressure, meets the line (te_pa_ord_sues). The suit starts at No Pressure, as
 #     every suit does, and the player presses the court from the cartel's card. An order that also presses is
 #     deferred (the owner, 2026-11-30): a level of pressure ties up that much of the country's authority, a capacity,
 #     for as long as it is held, so it first needs a policy on when it may be applied unasked
 #     (private_actors.md § Later Work).
 #   Standing oversight: each month, every Restrained firm without an inquiry open is placed under one
-#     (te_pa_ord_inquires), so one is always open on it, and one with a cartel the state knows of has the regulator
+#     (te_pa_ord_inquires), so one is always open on it, and one with a cartel has the regulator
 #     audited whenever an audit can be made (te_pa_ord_audits). An inquiry never stacks (one is open or none), and the
 #     manual Inquiry is closed on an overseen firm (te_pa_sa_can_inquire_row), so the order and a click never both pay
 #     for the same year.

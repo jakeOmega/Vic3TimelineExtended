@@ -215,7 +215,7 @@ class StandingAnchorTest(unittest.TestCase):
             self.assertEqual(at, sorted(at), parts)
 
         cartel = values["te_pa_sn_cartel_value"]
-        ordered(cartel, "value = te_pa_cartel_shown_value", "multiply = te_pa_stand_cartel_part", "multiply = -1")
+        ordered(cartel, "value = te_pa_v_cartel", "multiply = te_pa_stand_cartel_part", "multiply = -1")
         town = values["te_pa_sn_town_value"]
         for needed in ("te_pa_v_town > 0", "var:te_pa_town_harsh ?= 1", "value = te_pa_stand_town_harsh",
                        "value = te_pa_stand_town_mild"):
@@ -246,15 +246,17 @@ class StandingAnchorTest(unittest.TestCase):
 
     def test_each_term_reads_only_what_the_state_knows(self):
         values = all_values()
-        secret = re.compile(r"te_pa_v_cartel\b|var:te_pa_cartel\b|te_pa_v_reg\b|var:te_pa_reg\b|secret")
+        # pa7: a cartel is always known (only its proof can be missing), so only the regulator is a secret here.
+        secret = re.compile(r"te_pa_v_reg\b|var:te_pa_reg\b|secret|te_pa_cartel_proven")
         for t in (*SN_TERMS, "found"):
             with self.subTest(term=t):
                 self.assertNotRegex(values[f"te_pa_sn_{t}_value"], secret)
         for name in ("te_pa_stand_neutral_now", "te_pa_stand_ceiling", "te_pa_stand_anchor", "te_pa_sn_seat_levels",
                      "te_pa_wage_share_value"):
             self.assertNotRegex(values[name], secret, name)
-        # A secret cartel moves nothing: the cartel as the state knows it.
-        self.assertIn("te_pa_cartel_shown_value", values["te_pa_sn_cartel_value"])
+        # pa7: a cartel is always known, proven or not, so the term reads its strength itself.
+        self.assertIn("te_pa_v_cartel", values["te_pa_sn_cartel_value"])
+        self.assertNotIn("te_pa_cartel_shown_value", values)
 
     def test_the_wage_share_is_the_owners_formula(self):
         values = all_values()
@@ -368,7 +370,12 @@ class LedgerReplaceTest(unittest.TestCase):
     def test_patronage_and_campaign_lines_replace(self):
         line = block(POLITICS_EFFECTS, "te_pa_cm_line")
         self.assertIn("te_pa_ledger_add_replacing = { VERB = $VERB$ KNOWN = $KNOWN$ }", line)
-        self.assertNotIn("te_pa_ledger_add = {", line)
+        # pa7, the split: a new line (the plain writer, its replace cleared first) only where the line the writer
+        # would rewrite names another second group (te_pa_cm_l_two_gap), so no line sums money two pairs were given.
+        plain = line.index("te_pa_ledger_add = {")
+        self.assertLess(line.index("te_pa_cm_l_two_gap > 0.5"), plain)
+        self.assertLess(line.index("clear_saved_scope = te_pa_l_replace"), plain)
+        self.assertEqual(line.count("te_pa_ledger_add = {"), 1)
         # The group is the line's target, so a firm that patronizes two groups keeps a line for each.
         self.assertIn("save_scope_as = te_pa_l_target", line)
         lines = block(POLITICS_EFFECTS, "te_pa_cm_lines")
@@ -515,23 +522,26 @@ class RowSecrecyTest(unittest.TestCase):
                                                 r"\} \}\n\t+te_pa_spend_funds = \{ AMOUNT = \S+ USE = secret \}")
         hidden = block(self.TRIGGERS, "te_pa_st_hidden")
         self.assertIn("te_pa_st_hidden_$H$ = yes", hidden)
-        # The mark is read by name in the two triggers that can be secret: a shared read of te_pa_$H$_known made
+        # The mark is read by name in the one trigger that can be secret: a shared read of te_pa_$H$_known made
         # the game note four marks nothing sets as "used but never set" at every launch (log triage, 2026-11-29).
         self.assertNotIn("_known", hidden)
-        for h in ("cartel", "reg"):
-            self.assertIn(f"NOT = {{ var:te_pa_{h}_known ?= 1 }}", block(self.TRIGGERS, f"te_pa_st_hidden_{h}"))
-        for h in ("press", "found", "town", "lab"):
+        self.assertIn("NOT = { var:te_pa_reg_known ?= 1 }", block(self.TRIGGERS, "te_pa_st_hidden_reg"))
+        # pa7: a cartel is always known (what it can lack is proof), so it is never a secret holding: its upkeep and
+        # points are open spending.
+        for h in ("cartel", "press", "found", "town", "lab"):
             self.assertIn("always = no", block(self.TRIGGERS, f"te_pa_st_hidden_{h}"))
-        # A secret cartel's rents show as retained earnings on the row; the firm's own figure stays true.
+        # pa7: a cartel's rents show as rents on the row (it is always known); only a concession kept quietly's
+        # privilege still shows as retained earnings.
         values = all_values()
         self.assertIn("FROM = te_pa_inc_rent_shown TO = te_pa_r_inc_rent }", sync)
         self.assertIn("FROM = te_pa_inc_ret_shown TO = te_pa_r_inc_ret }", sync)
         self.assertNotIn("FROM = te_pa_inc_rent_y TO", sync)
-        self.assertIn("var:te_pa_cartel_known ?= 1", values["te_pa_inc_rent_shown_value"])
+        self.assertNotIn("_known", values["te_pa_inc_rent_shown_value"])
+        self.assertIn("value = te_pa_v_inc_rent_y", values["te_pa_inc_rent_shown_value"])
         ret = values["te_pa_inc_ret_shown_value"]
-        for needed in ("value = te_pa_v_inc_ret_y", "add = te_pa_v_inc_rent_y", "subtract = te_pa_inc_rent_shown_value",
-                       "add = te_pa_v_inc_conc_y", "subtract = te_pa_inc_conc_shown_value"):
+        for needed in ("value = te_pa_v_inc_ret_y", "add = te_pa_v_inc_conc_y", "subtract = te_pa_inc_conc_shown_value"):
             self.assertIn(needed, ret)
+        self.assertNotIn("rent", ret)
         # Likewise the concessions' share from a concession kept quietly (te_pa_inc_conc_hid, the firm's own).
         self.assertIn("FROM = te_pa_inc_conc_shown TO = te_pa_r_inc_conc }", sync)
         self.assertIn("te_pa_tally_move = { K = inc_conc_hid }", tally)

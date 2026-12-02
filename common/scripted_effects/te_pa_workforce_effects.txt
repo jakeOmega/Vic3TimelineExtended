@@ -154,7 +154,7 @@ te_pa_welfare_paid = {
 # owed (te_pa_sb_town_owed) and follows at the exposure (te_pa_expose_sb), or at its next strikebreaking in the open.
 # Line 61 names the seat either way: te_pa_strikebreak, the visible effect § 4.6 keeps visible, sits on that state's
 # modifiers whatever the line says, so a region in its place would hide nothing; where one firm alone is seated
-# there, the place narrows the author as a secret cartel's price narrows it to its sector, and the ledger still names
+# there, the place narrows the author as a sector's price narrows a cartel to its sector, and the ledger still names
 # no one.
 te_pa_do_strikebreak = {
 	te_pa_spend_funds = { AMOUNT = te_pa_sb_cost_value USE = labor }

@@ -361,10 +361,17 @@ class SecretMoneyTest(unittest.TestCase):
         self.assertIn("te_pa_press_discredit = yes", expose)
         # B5: kept by group at the spend, taken back from each group
         self.assertIn("te_pa_gen_cms_take = yes", expose)
-        self.assertIn("te_pa_gen_cms_add = yes", block(POLITICS_EFFECTS, "te_pa_campaign_spend"))
+        # pa7, the split: each part of a spend goes through the generated te_pa_gen_pat_part, whose helper keeps the
+        # part's secret units by group (te_pa_cms_add_one) beside the group's total
+        self.assertIn("te_pa_cm_pat_part = { WHO = te_pa_cm_ig SH = te_pa_cm_sh_a_value }",
+                      block(POLITICS_EFFECTS, "te_pa_campaign_spend"))
+        part = block(POLITICS_EFFECTS, "te_pa_pat_part_one")
+        self.assertIn("te_pa_cms_add_one = { IG = $IG$ }", part)
+        self.assertIn("limit = { var:te_pa_cm_hidden > 0 }", part)
+        self.assertIn("te_pa_cm_part_secret_units_value", block(POLITICS_EFFECTS, "te_pa_cms_add_one"))
         self.assertNotIn("te_pa_cm_secret_ig", text(POLITICS_EFFECTS))
         generated = parse(gen.EFFECTS_OUT)
-        for name, helper in (("te_pa_gen_cms_add", "te_pa_cms_add_one"), ("te_pa_gen_cms_take", "te_pa_cms_take_one"),
+        for name, helper in (("te_pa_gen_pat_part", "te_pa_pat_part_one"), ("te_pa_gen_cms_take", "te_pa_cms_take_one"),
                              ("te_pa_gen_cms_quarter", "te_pa_cms_quarter_one"),
                              ("te_pa_gen_cms_clear", "te_pa_cms_clear_one")):
             with self.subTest(effect=name):

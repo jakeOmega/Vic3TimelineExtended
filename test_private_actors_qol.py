@@ -130,8 +130,8 @@ class WatchTest(unittest.TestCase):
     def test_nothing_secret_is_foretold(self):
         write = no_comments(block(self.core, "te_pa_watch_write"))
         cartel = write[write.index("name = te_pa_watch_cartel value = 0"):write.index("name = te_pa_watch_relief")]
-        # only a cartel the state knows of, and a charter keeps one whatever its Market Power
-        self.assertIn("te_pa_holds_known_cartel = yes", cartel)
+        # any cartel (pa7: always known), and a charter keeps one whatever its Market Power
+        self.assertIn("te_pa_holds_cartel = yes", cartel)
         self.assertIn("NOT = { has_variable = te_pa_charter }", cartel)
         self.assertIn("te_pa_v_power < te_pa_cartel_threshold_value", cartel)
         floor = no_comments(block(self.values, "te_pa_watch_cartel_floor_value"))
@@ -235,7 +235,7 @@ class OrdersTest(unittest.TestCase):
         inquires = no_comments(block(self.triggers, "te_pa_ord_inquires"))
         self.assertIn("te_pa_sa_under_inquiry = no", inquires)
         audits = no_comments(block(self.triggers, "te_pa_ord_audits"))
-        self.assertIn("te_pa_holds_known_cartel = yes", audits)
+        self.assertIn("te_pa_holds_cartel = yes", audits)
         self.assertIn("te_pa_sa_can_audit = yes", audits)
         manual = no_comments(block(self.triggers, "te_pa_sa_can_inquire_row"))
         self.assertIn("te_pa_ord_oversees = no", manual)
