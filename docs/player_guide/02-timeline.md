@@ -445,6 +445,12 @@ at a normal pace never pays it, whoever queued the level. Under the Regulated
 regime a party's fee goes to the same place as its royalties; anyone else's is
 simply an expense. The Budget Breakdown lists it under United Nations.
 
+While you hold five claims or more that no level holds, a green Unused Seabed
+Claims alert shows at the top of the screen, with what next January can take
+back. With Build only on local claims ticked it counts only the basins where
+you have coast. It reads the month's recording, so levels you queue now take
+it down next month.
+
 You can Relinquish a basin's claims from your own row in that basin's list of
 claimants: they are gone at once, so Sponsor Contractors' influence falls with
 them, and the next sharing divides them among the other claimants. You claim
@@ -575,7 +581,9 @@ Steel Furniture, Molded Plywood and Plastics, Flat-Pack Furniture and
 Bio-Composite Panels, with Modern Design and Made-to-Order Furniture for luxury
 furniture; and food industries through Enzymatic Processing and Precision
 Fermentation, with Industrial Fermentation, Engineered Yeast and Molecular
-Spirits in their distilleries. A few
+Spirits in their distilleries. Steel mills move on to Basic Oxygen Steelmaking
+and Hydrogen Direct Reduction, with Continuous Casting and Computerized
+Process Control in their automation. A few
 polluting buildings get pollution-control groups
 ([Pollution-control methods](15-climate.md#pollution-control-methods)), and many get a hidden maintenance
 group used by the construction market ([Construction maintenance and

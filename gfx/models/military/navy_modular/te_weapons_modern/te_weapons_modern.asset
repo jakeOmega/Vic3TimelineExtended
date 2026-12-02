@@ -1,0 +1,221 @@
+﻿# Modern naval weapon attachments (GitHub issue #2228). Built by
+# scripts/ship_models/build_ship_model.py weapons_modern. Each mesh has a "gun" locator at
+# the muzzle, the node the fire state's particle event names. All share one atlas.
+# Vanilla has no missile or beam effect, so the launchers fire a thin gun-smoke puff and
+# the laser the close-in gun's light muzzle flash.
+
+# A faceted 127 mm gun with a stealth gunhouse.
+pdxmesh = {
+	name = "te_gun_naval_127_mesh"
+	file = "te_gun_naval_127.mesh"
+
+	meshsettings = {
+		name = "LOD_Group|LOD_0|te_gun_naval_127_0"
+		index = 0
+		texture_diffuse = "te_naval_weapons_modern_diffuse.dds"
+		texture_normal = "te_naval_weapons_modern_normal.dds"
+		texture_specular = "te_naval_weapons_modern_properties.dds"
+		texture = { file = "te_naval_weapons_modern_colormask.dds" index = 6 }
+		shader = "standard"
+		additional_shader_defines = { "UNIT_COLOR" }
+		shader_file = "gfx/FX/pdxmesh.shader"
+	}
+}
+
+entity = {
+	name = "te_gun_naval_127_entity"
+	pdxmesh = "te_gun_naval_127_mesh"
+
+	state = { name = "fire" state_time = 1 time_offset = { 0.0 0.4 } looping = no
+		event = { time = 0.4 node = "gun" particle = "navy/medium_moderate_single_turret" trigger_once = yes keep_particle = yes sound = { soundeffect = "event:/SFX/Animation/vehicles/naval/shared/attachments/wpn_attachment_gun_6inch_shot" } }
+	}
+}
+
+# A close-in weapon system: radome over a rotary cannon.
+pdxmesh = {
+	name = "te_ciws_mesh"
+	file = "te_ciws.mesh"
+
+	meshsettings = {
+		name = "LOD_Group|LOD_0|te_ciws_0"
+		index = 0
+		texture_diffuse = "te_naval_weapons_modern_diffuse.dds"
+		texture_normal = "te_naval_weapons_modern_normal.dds"
+		texture_specular = "te_naval_weapons_modern_properties.dds"
+		texture = { file = "te_naval_weapons_modern_colormask.dds" index = 6 }
+		shader = "standard"
+		additional_shader_defines = { "UNIT_COLOR" }
+		shader_file = "gfx/FX/pdxmesh.shader"
+	}
+}
+
+entity = {
+	name = "te_ciws_entity"
+	pdxmesh = "te_ciws_mesh"
+
+	state = { name = "fire" state_time = 1 time_offset = { 0.0 0.4 } looping = no
+		event = { time = 0.4 node = "gun" particle = "navy/light_autocannon" trigger_once = yes keep_particle = yes sound = { soundeffect = "event:/SFX/Animation/vehicles/naval/shared/attachments/wpn_attachment_gun_40cal_shot" } }
+	}
+}
+
+# A stealth 155 mm gunhouse in the manner of Zumwalt's Advanced Gun System: a big gun's flash.
+pdxmesh = {
+	name = "te_gun_naval_155_mesh"
+	file = "te_gun_naval_155.mesh"
+
+	meshsettings = {
+		name = "LOD_Group|LOD_0|te_gun_naval_155_0"
+		index = 0
+		texture_diffuse = "te_naval_weapons_modern_diffuse.dds"
+		texture_normal = "te_naval_weapons_modern_normal.dds"
+		texture_specular = "te_naval_weapons_modern_properties.dds"
+		texture = { file = "te_naval_weapons_modern_colormask.dds" index = 6 }
+		shader = "standard"
+		additional_shader_defines = { "UNIT_COLOR" }
+		shader_file = "gfx/FX/pdxmesh.shader"
+	}
+}
+
+entity = {
+	name = "te_gun_naval_155_entity"
+	pdxmesh = "te_gun_naval_155_mesh"
+
+	state = { name = "fire" state_time = 1 time_offset = { 0.0 0.4 } looping = no
+		event = { time = 0.4 node = "gun" particle = "navy/large_moderate_single_turret" trigger_once = yes keep_particle = yes sound = { soundeffect = "event:/SFX/Animation/vehicles/naval/shared/attachments/wpn_attachment_gun_6inch_shot" } }
+	}
+}
+
+# A directed-energy turret: the lightest flash vanilla has, the close-in gun's.
+pdxmesh = {
+	name = "te_laser_turret_mesh"
+	file = "te_laser_turret.mesh"
+
+	meshsettings = {
+		name = "LOD_Group|LOD_0|te_laser_turret_0"
+		index = 0
+		texture_diffuse = "te_naval_weapons_modern_diffuse.dds"
+		texture_normal = "te_naval_weapons_modern_normal.dds"
+		texture_specular = "te_naval_weapons_modern_properties.dds"
+		texture = { file = "te_naval_weapons_modern_colormask.dds" index = 6 }
+		shader = "standard"
+		additional_shader_defines = { "UNIT_COLOR" }
+		shader_file = "gfx/FX/pdxmesh.shader"
+	}
+}
+
+entity = {
+	name = "te_laser_turret_entity"
+	pdxmesh = "te_laser_turret_mesh"
+
+	state = { name = "fire" state_time = 1 time_offset = { 0.0 0.4 } looping = no
+		event = { time = 0.4 node = "gun" particle = "navy/light_autocannon" trigger_once = yes keep_particle = yes sound = { soundeffect = "event:/SFX/Animation/vehicles/naval/shared/attachments/wpn_attachment_gun_2inch_shot" } }
+	}
+}
+
+# A 21-cell Rolling Airframe Missile launcher: a thin puff for the motor's light.
+pdxmesh = {
+	name = "te_ram_launcher_mesh"
+	file = "te_ram_launcher.mesh"
+
+	meshsettings = {
+		name = "LOD_Group|LOD_0|te_ram_launcher_0"
+		index = 0
+		texture_diffuse = "te_naval_weapons_modern_diffuse.dds"
+		texture_normal = "te_naval_weapons_modern_normal.dds"
+		texture_specular = "te_naval_weapons_modern_properties.dds"
+		texture = { file = "te_naval_weapons_modern_colormask.dds" index = 6 }
+		shader = "standard"
+		additional_shader_defines = { "UNIT_COLOR" }
+		shader_file = "gfx/FX/pdxmesh.shader"
+	}
+}
+
+entity = {
+	name = "te_ram_launcher_entity"
+	pdxmesh = "te_ram_launcher_mesh"
+
+	state = { name = "fire" state_time = 1 time_offset = { 0.0 0.4 } looping = no
+		event = { time = 0.4 node = "gun" particle = "navy/medium_thin_single_turret" trigger_once = yes keep_particle = yes sound = { soundeffect = "event:/SFX/Animation/vehicles/naval/shared/attachments/wpn_attachment_gun_2inch_shot" } }
+	}
+}
+
+# A triple 324 mm torpedo tube mount: vanilla's torpedo trail and launch sound.
+pdxmesh = {
+	name = "te_torpedo_tubes_mesh"
+	file = "te_torpedo_tubes.mesh"
+
+	meshsettings = {
+		name = "LOD_Group|LOD_0|te_torpedo_tubes_0"
+		index = 0
+		texture_diffuse = "te_naval_weapons_modern_diffuse.dds"
+		texture_normal = "te_naval_weapons_modern_normal.dds"
+		texture_specular = "te_naval_weapons_modern_properties.dds"
+		texture = { file = "te_naval_weapons_modern_colormask.dds" index = 6 }
+		shader = "standard"
+		additional_shader_defines = { "UNIT_COLOR" }
+		shader_file = "gfx/FX/pdxmesh.shader"
+	}
+}
+
+entity = {
+	name = "te_torpedo_tubes_entity"
+	pdxmesh = "te_torpedo_tubes_mesh"
+
+	state = { name = "fire" state_time = 1 time_offset = { 0.0 0.4 } looping = no
+		event = { time = 0.4 node = "gun" particle = "navy/torpedo_trail" trigger_once = yes keep_particle = yes sound = { soundeffect = "event:/SFX/Animation/vehicles/naval/shared/attachments/wpn_attachment_torpedo_shot_sequence" } }
+	}
+}
+
+# A capital twin-rail electromagnetic gun: a big twin turret's thin flash (no propellant smoke).
+pdxmesh = {
+	name = "te_mass_driver_mesh"
+	file = "te_mass_driver.mesh"
+
+	meshsettings = {
+		name = "LOD_Group|LOD_0|te_mass_driver_0"
+		index = 0
+		texture_diffuse = "te_naval_weapons_modern_diffuse.dds"
+		texture_normal = "te_naval_weapons_modern_normal.dds"
+		texture_specular = "te_naval_weapons_modern_properties.dds"
+		texture = { file = "te_naval_weapons_modern_colormask.dds" index = 6 }
+		shader = "standard"
+		additional_shader_defines = { "UNIT_COLOR" }
+		shader_file = "gfx/FX/pdxmesh.shader"
+	}
+}
+
+entity = {
+	name = "te_mass_driver_entity"
+	pdxmesh = "te_mass_driver_mesh"
+
+	state = { name = "fire" state_time = 1 time_offset = { 0.0 0.4 } looping = no
+		event = { time = 0.4 node = "gun" particle = "navy/large_thin_twin_turret" trigger_once = yes keep_particle = yes sound = { soundeffect = "event:/SFX/Animation/vehicles/naval/shared/attachments/wpn_attachment_gun_12inch_twin_shot" } }
+	}
+}
+
+# An armoured box launcher for four large missiles: a large thin puff.
+pdxmesh = {
+	name = "te_missile_box_mesh"
+	file = "te_missile_box.mesh"
+
+	meshsettings = {
+		name = "LOD_Group|LOD_0|te_missile_box_0"
+		index = 0
+		texture_diffuse = "te_naval_weapons_modern_diffuse.dds"
+		texture_normal = "te_naval_weapons_modern_normal.dds"
+		texture_specular = "te_naval_weapons_modern_properties.dds"
+		texture = { file = "te_naval_weapons_modern_colormask.dds" index = 6 }
+		shader = "standard"
+		additional_shader_defines = { "UNIT_COLOR" }
+		shader_file = "gfx/FX/pdxmesh.shader"
+	}
+}
+
+entity = {
+	name = "te_missile_box_entity"
+	pdxmesh = "te_missile_box_mesh"
+
+	state = { name = "fire" state_time = 1 time_offset = { 0.0 0.4 } looping = no
+		event = { time = 0.4 node = "gun" particle = "navy/large_thin_single_turret" trigger_once = yes keep_particle = yes sound = { soundeffect = "event:/SFX/Animation/vehicles/naval/shared/attachments/wpn_attachment_gun_6inch_shot" } }
+	}
+}

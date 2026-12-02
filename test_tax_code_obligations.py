@@ -705,7 +705,7 @@ class FiscalRecordTest(unittest.TestCase):
         self.assertEqual(body.count("te_tax_record_fiscal_month = yes"), 1)
         at = body.find("te_tax_record_fiscal_month = yes")
         self.assertGreater(at, body.find("set_variable = { name = te_tax_last_month value = var:te_tax_now }"))
-        for later in ("te_tax_gen_sunset_wage = yes", "te_tax_gen_commence_", "te_tax_obl_check_month = yes",
+        for later in ("te_tax_gen_sunset = { KEY = wage INST = 1 }", "te_tax_gen_commence_", "te_tax_obl_check_month = yes",
                       "te_tax_refresh_support = yes"):
             with self.subTest(later=later):
                 self.assertLess(at, body.find(later))

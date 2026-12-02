@@ -542,8 +542,8 @@ while a grid is settling and prices are off the grid's.
 
 Three things join grids that don't touch:
 
-- With Clean Energy Technologies, you can build an HVDC Undersea
-Interconnector in a coastal state that has a station, built or queued: one
+- With Transistors, you can build an HVDC Undersea Interconnector in a
+coastal state that has a station, built or queued: one
 per state, for 400 construction. Your government pays its engineers,
 Electronic Components and Conductive Metals. It lays an undersea cable with an
 Undersea Cable Range of 1 Sea Node. Smart Grids and Quantum Materials add 1
@@ -666,8 +666,8 @@ from what the firm faces:
 | Cheaper Inputs | One of its two largest inputs costing more than its base price, or a tariff on one your market imports |
 | A Protected Market | Its output selling below its base price while your market imports it, or no tariff on that import |
 | Security of Its Assets Abroad | Trouble at its concessions abroad, the most troubled one's, weighed by its strength |
-| A Friendly Law | A law in force or being enacted that hurts its sector, one being enacted that helps it, a law you could enact that would help it, or your tariffs: none on its output while your market imports it, or one on an input it buys |
-| Dominance | Its share of its sector: the levels it owns over your levels of its building types (40% reads 50); 20 more while a firm of another country contests one of its concessions; nothing under Command Economy or Cooperative Ownership |
+| A Friendly Law | A law in force or being enacted that hurts its sector, one being enacted that helps it, a law you could enact that would help it and that someone in your government backs, or your tariffs: none on its output while your market imports it, or one on an input it buys |
+| Dominance | Its Market Power (below: 50 reads 50, 100 the full 100); 20 more while a firm of another country contests one of its concessions; nothing under Command Economy or Cooperative Ownership |
 | Labor Peace | Turmoil and radicals in its seat, the state with most of its buildings; a labor law being enacted against it; a strike; a harsh company town of its; half under Corporatized Unions |
 | A Technical Lead | Technologies its buildings use that you haven't researched; weighed at half under No IP Protection and State Intellectual Property |
 | Survival | Low or falling prosperity, months of failing, a banking downturn or panic, a law that would end private ownership, or Managed Fossil Phaseout for a coal or oil firm |
@@ -676,25 +676,49 @@ The executive's temperament weighs each pressure by 0.5 to 1.5: a bold
 executive leans toward Dominance and a technical lead, and one with strong
 views on workers, kindly or harsh, toward labor peace. So does how the firm is
 doing: a failing firm weighs Survival up,
-a prosperous one Dominance. The score is pressure times weight, and the goal a
-firm already holds gets 15 more, so a goal changes only when another clearly
-outscores it. The firm's row on the tab names its goal and the reading behind
-it ("Why: Coal costs 40% more than its base price").
+a prosperous one Dominance, a little. The score is pressure times weight, plus
+a chance of up to 5 either way each turn for a goal with any pressure, and the
+goal a firm already holds gets 15 more, so a goal changes only when another
+clearly outscores it. The firm's row on the tab names its goal and, under it, a
+keyword for the reason, such as Input Prices: hover the goal for what the firm
+wants and what it does about it, the keyword for what the reason means, and the
+cell beside them for the reading behind it ("Input Prices: Iron costs 34% more
+than its base price").
 
-Each firm keeps three currencies. Funds are its claim on your investment pool,
-a tenth a year of its estimated dividends, capped at five years' worth; none
-accrue under Command Economy or Cooperative Ownership. The pool keeps the money
-until the firm spends it: what a firm spends on a foundation, a press, campaign
-money or exposing a cartel leaves your investment pool, never more than the
-pool holds.
+Each firm keeps three currencies. Funds are the firm's own money: each quarter
+it keeps back a tenth a year of its estimated dividends, and your investment
+pool falls by what it keeps, until its Funds reach five years' worth or the
+pool is empty; none accrue under Command Economy or Cooperative Ownership. What
+it then spends, on holdings, campaign money, research, its workers or a
+concession, is its own and takes nothing more from the pool, and a firm
+dissolved returns its Funds to the pool.
 Connections, from 0 to 100, are its reach into government: they grow with its
 years and while its executive's interest group is in government, fade a little
 each quarter, and pay for stalling or speeding a law and for a captured
 regulator.
-Standing, from 0 to 100, is how the public regards it: it drifts toward 50, a
-foundation raises it, and an exposure costs it 15. You get a notification when one of your firms
-starts failing or comes to hold 40% of its sector, once each time it crosses
-the line.
+Standing, from 0 to 100, is how the public regards it: it drifts toward a
+resting level of 50, lower by a fifth of the strength of a cartel you know of,
+10 lower with a harsh company town and 5 higher with a mild one, and moved by
+four things more: your politics (up to 10 either way, by the clout of the
+interest groups friendly to business against those hostile to it), how large an
+employer it is in its state (up to 10 higher), the share of its works' earnings
+it pays in wages (up to 5 either way), and the price of its good (up to 10
+lower when expensive, up to 5 higher when cheap). A foundation raises it, and
+an exposure costs it 15.
+
+Market Power, from 0 to 100, is how far a firm can set its own prices: its hold
+on your market times its reach. Hold is its share of what your market consumes
+of its good, the levels of its building types it owns over all such levels in
+your market, less what the market imports. Reach is its freedom from the world
+price, the largest of three: the import tariff on its good (a third a level,
+and all of it under a closed trade policy), the square root of your market's
+share of the world's production of the good (a hundredth reads a tenth, a
+quarter half, all of it in full), and your country's advantage in exporting the
+good (nothing at 10% below par, a quarter at par, all of it at 30% above). A good that can't be traded, such as electricity or services, gives
+full reach, so a utility's Market Power is its hold. The firm's page in the
+Private Actors window shows the parts. Dominance, the cartel, an AI government's
+actions against a firm and its Boldness all read it. You get a notification when one of your firms starts failing or
+reaches Market Power 40, once each time it crosses the line.
 
 ### The Private Actors tab
 
@@ -702,31 +726,83 @@ The tab is the sixth on the Timeline Extended window's second strip, after
 Global Warming. With the game rule off the tab is not shown.
 
 The overview counts your firms, how many are prospering and failing, the firm
-with the largest share of its sector and that share, and the goal most of your
-firms pursue. Under it, Firms lists one row per firm: its company's icon (hover
-for the company, click to open it), its name and an arrow for its condition;
-its executive (hover for the temperament read from them) and its goal; Why, the
-reading behind the goal; Funds, Connections and Standing, each a bar; and its
-posture. Show Details opens the firm's eight goals with their pressure, weight
-and score, the law being enacted and the firm's stance on it, its seat, its
-share of its sector and its Grievance.
+with the most Market Power and its Market Power, and the goal most of your
+firms pursue. While one of your firms has a petition under way, the petition
+box sits under the overview (see [Petitions and the state's
+actions](#petitions-and-the-states-actions)). Under it, Standing Orders holds
+the two policies that act on your firms each month without a click (also under
+that heading). Then Firms lists one line per
+firm: its company's icon (hover for the company, click to open it), its name,
+its goal over the keyword for its reason, Funds, Connections, Standing and Favor as
+short bars, an icon for each holding you know of, a mark while it has a petition
+under way, and an arrow that opens its page in the Private Actors window. Two
+buttons beside the count switch the list between this Compact view and an
+Expanded one, a card per firm with its Market Power and Boldness, the reason
+behind its goal in a sentence, longer bars with their figures (Standing also
+with the level it drifts to), and each holding by name with its strength over
+its ceiling, in red while it stands above its ceiling or went unpaid. On the
+tab and in the window, hover a term where a label names it (Funds, Connections,
+Standing, Favor, Market Power, Boldness, Grievance, posture, a petition, a holding's
+strength and ceiling, a concession's Trouble, legal basis and privilege) for
+what it means and the figures behind it.
+
+The Private Actors window lists your firms at the left; click one to show its
+page. The page has the firm's posture and the buttons that set it, its
+executive, its headquarters and its seat, its goal, the petition box while its
+petition runs, its three currencies and its Favor with what moved each over its last year
+(for Funds, its income by source and its spending by use; for Standing, also
+its resting level term by term and the level it drifts to), its Market Power
+with its parts, its Boldness term by term, its eight goals with their pressure,
+weight and score, the law being enacted and its stance on it, its Grievance,
+its holdings, your actions against it, the buildings it owns and its recent
+lines in the ledger. A Watch line under its goal warns of what its next turn
+may bring: another goal close enough to take its goal's place, its cartel near
+the Market Power it ends below, a petition for relief coming, or a concession
+nearing Trouble 60, where the firm may petition you for protection. It names
+nothing the government doesn't know of. Its seat, where its laboratory and company town go, is
+the state with most of its buildings, which need not be where its headquarters
+stands; the page names one state when the two are the same. Each
+holding is a card with its strength against its ceiling, where the strength is
+heading (its change over a year at its last quarter's pace, such as "+3/yr",
+"-5/yr" while it wears down above its ceiling, or "Steady"), the next point's
+price, its upkeep and what it does in figures, green where it helps your country
+and red where it harms it. The cards come most pressing first: a
+holding in court, under a levy or facing expulsion, then a concession whose
+Trouble is 50 or more, then a holding left unpaid or above its ceiling, then the
+rest by strength. Three show at a time, and Show All lists the rest.
+
+An arrow beside a state's name, on the page, the cards and the Abroad section,
+opens that state and moves the map to it; one beside the law being enacted
+opens the Politics panel. An arrow beside a firm's name in your Politics and
+Abroad sections or on a state's card opens its page: your own firm's with its
+buttons, and a foreign firm's (one with a concession in your country)
+read-only, as its own government sees it and with none of the buttons.
+
+At the foot of a state's Overview, a Private Actors card lists what the firms
+hold in that state: your firms' headquarters and works there, a line for each
+holding with its strength and its effect on the state in figures, a foreign
+firm's concession with its Trouble, and an arrow to the firm's page, read-only
+for another country's firm.
+A secret holding is not listed. The lines are brought up to date each quarter.
 
 The Ledger, collapsed until you open it, lists the last 20 things your firms
 did, newest first: a new goal and why, a new executive, a firm failing or
-coming to hold 40% of its sector, a firm founded or dissolved, a change of
-posture, the trust's moves, its political money and its press, its research,
+reaching Market Power 40, a firm founded or dissolved, a change of
+posture, the trust's moves, its political money (one line a group, its sum
+raised as the firm pays again) and its press, its research,
 laboratory and thefts, its workers' welfare, strikes broken and company towns,
 its concessions abroad and their rivals, bribes and expulsions, petitions and
 how they were answered, and your actions against a firm. A secret move's line reads "Author
-unknown: a firm …" until it is exposed. National Info shows another country's tab, all of it but the posture
-buttons. The "?" in the header opens How Private Actors Work.
+unknown: a firm …" until it is exposed. A line your Standing Orders caused ends
+"by standing order". National Info shows another country's tab, all of it but the
+petition box's and Standing Orders' buttons and the arrows to firms' pages. The "?" in the header opens How Private Actors Work.
 
-<!-- screenshot: the Private Actors tab with a firm's details open -->
+<!-- screenshot: the Private Actors window on one firm's page, its holdings' cards in view -->
 
 ### Posture toward a firm
 
-Each firm's row has three buttons, Favor, Tolerate and Restrain, which set your
-posture toward it. The posture in force is grayed, and a change goes in the
+Three buttons at the head of each firm's page in the Private Actors window,
+Favor, Tolerate and Restrain, set your posture toward it. The posture in force is grayed, and a change goes in the
 ledger.
 
 | Posture | What it does |
@@ -741,6 +817,57 @@ country has Dirigiste Policy, Restrained while that group is marginalized or
 while the firm holds a cartel the government knows of under Antitrust
 Enforcement, Tolerated otherwise.
 
+### Holdings and their strength
+
+Every holding a firm has (a cartel, a captured regulator, a press, a
+foundation, a laboratory, a company town, a concession) has a strength from 0
+to 100, which the firm buys and keeps. Each point costs more than the last,
+five times the first at 50 and seventeen times at 100, and the upkeep each
+quarter rises with the strength; both rise as the world grows richer. Each
+quarter a firm pays its upkeep first, then buys up to three points a holding,
+the holding its goal needs first, with no more than half of that quarter's
+income and never into the year's upkeep it keeps in reserve. At its turn, a
+firm that isn't saving up for a move puts what it holds above that reserve into
+points, up to 10 a holding. A holding left unpaid loses 5 a year. The captured
+regulator is bought and kept with Connections instead.
+
+Each holding also has a ceiling set by your laws and your posture, and above it
+wears down 5 a year. The ceiling starts at 40, 20 higher for a Favored firm and
+20 lower for a Restrained one, and then:
+
+| Holding | Its ceiling |
+|---|---|
+| Cartel | Its Market Power, whatever your posture; under Regulated Utilities no more than 40 outside infrastructure and power, lifted toward 80 by a captured regulator |
+| Captured Regulator | 20 higher under Contracted Administration or the Spoils System, and higher with the firm's Connections |
+| Press | 20 higher under Protected Speech, 10 under Right of Assembly, 20 lower under Censorship; higher the more its law at stake weighs on its sector |
+| Foundation | Higher with an executive of a reforming, humanitarian or religious bent, lower with a market-liberal or authoritarian one; 20 higher in a state where fewer than half can read |
+| Laboratory | 20 higher with a Ministry of Science and under Strict IP Protection, 20 lower under No IP Protection, Creative Commons or Open Source Innovation |
+| Company Town | Up to 20 higher by the firm's share of its seat's building levels, the full 20 at half or more; a harsh one no more than 40 under Worker Protections or Right to Associate |
+| Concession | 20 higher on your subject, Investment Rights or your power bloc's Foreign Investment, 10 on Corporate Concessions, and 4 higher where you have an interest in its region |
+
+A secret cartel or captured regulator shows on no row or page until it is
+exposed, and its firm pays for it in secret.
+
+Firms also press their rivals in your country: a competitor (of two firms, one
+works a building type that the other works too or could take up under an
+industry charter), the cartel that sells them an input, or a firm on the other
+side of the law you are enacting or the petition before you. Once a year at most, a firm that isn't
+cautious or retrenching pays a year of its income (at least £1,000, keeping a
+year's upkeep in hand) to lower one rival holding's ceiling by 10, but only
+where that puts the holding above its ceiling, and only with money it has no
+other use for: it never saves up for it. That pressure tops out at 30, fades 5 a
+year and never takes a ceiling below 10, so the holding wears down 5 a year
+toward the lower ceiling but is never lost to it. The holding's card says "Under
+pressure from" the firm and by how much, and the Watch line warns when one more
+press would put a holding above its ceiling.
+
+| Move | Who makes it | What it presses |
+|---|---|---|
+| Undercut the Cartel | A firm seeking Cheaper Inputs against the cartel selling to it; one seeking Dominance or A Protected Market against a competitor's cartel | Its cartel. Against a cartel you don't know of, in secret |
+| Press War | A firm seeking A Friendly Law, or one with a strong stance on the law or petition, against the other side; one seeking Dominance or A Protected Market, against a competitor. Both hold a press | Its press. Not while the attacker's press was discredited in the last year |
+| Hire Away Its Researchers | A firm seeking A Technical Lead with a laboratory of its own, against a competitor | Its laboratory |
+| Stir Up Its Town | A bold firm seeking Dominance or A Protected Market, against a competitor's harsh company town | Its company town, in secret. Exposed, the attacker pays what any exposure costs (15 Standing, less with a press of its own; 30 strength off that press and 20 off its foundation) and 10 Connections, and its target gains 10 Connections |
+
 ### The trust and the foundation
 
 At its turn a firm takes one action toward its goal, the first of its list
@@ -748,21 +875,21 @@ that it can afford and that applies, and then endows a foundation if it can:
 
 | Goal | What the firm does |
 |---|---|
-| Dominance | Below half of its sector, it queues a level of its main building type in its seat, as private construction your investment pool pays for. At half of its sector it forms a cartel, then defends it: it stalls a law that would outlaw it and pays off the regulator |
-| A Protected Market | At half of its sector it forms a cartel and defends it the same way |
+| Dominance | Below Market Power 50, it queues a level of its main building type in its seat, as private construction your investment pool pays for. At Market Power 50 it forms a cartel, then defends it: it stalls a law that would outlaw it and pays off the regulator |
+| A Protected Market | At Market Power 50 it forms a cartel and defends it the same way |
 | Cheaper Inputs | It pays to expose a secret cartel that makes one of its inputs |
 
 A cartel cuts the throughput of the firm's building types across your country,
 by 20% at strength 100 and in proportion below that, so their goods grow scarce
 and more expensive in your market. The firm's Funds accrue up to twice as fast,
-and the cartel adds to your wealth concentration. It forms at strength 5 and grows 10 a
-year, up to the firm's share of its sector × 100; it ends when that share falls
-below 45%. The antitrust law decides whether it is open:
+and the cartel adds to your wealth concentration. It forms at strength 5 and the firm
+buys its strength up to its Market Power; it ends when Market Power falls below
+45. The antitrust law decides whether it is open:
 
 | Antitrust law | A cartel |
 |---|---|
 | Guilds and Chartered Monopolies | Legal and open |
-| Freedom of Contract | Legal and open, and it grows 15 a year |
+| Freedom of Contract | Legal and open |
 | Antitrust Enforcement | Illegal, so formed in secret |
 | Regulated Utilities | Secret for an infrastructure or power firm; open for the rest, but held to strength 40, which a captured regulator lifts toward 80 |
 | Dirigiste Policy | Open for a Favored firm, secret for the rest |
@@ -779,13 +906,12 @@ its earlier lines name the firm, and the firm loses 15 Standing and its
 foundation 20 strength. An open cartel that a new law makes illegal stays known.
 
 A cartel firm under a law with a regulator to capture (Antitrust Enforcement,
-Regulated Utilities, Dirigiste Policy) pays the regulator 10 Connections a
-year. The captured regulator grows 8 a year, half again as fast under
-Contracted Administration or the Spoils System, and cuts the cartel's chance of
-exposure by its strength in percent; it is secret too, and is exposed the same
-way. While you enact a law that would outlaw its cartel, the firm spends 20
-Connections a year to give the enactment a setback, never the setback that
-would make it fail.
+Regulated Utilities, Dirigiste Policy) captures the regulator for 5
+Connections, then buys and keeps its strength with Connections. The captured
+regulator cuts the cartel's chance of exposure by its strength in percent; it
+is secret too, and is exposed the same way. While you enact a law that would
+outlaw its cartel, the firm spends 20 Connections a year to give the enactment
+a setback, never the setback that would make it fail.
 
 A firm with Standing under 60 (as high as 80 for an executive with a
 reforming, humanitarian or religious bent, as low as 40 for a market-liberal or
@@ -793,42 +919,51 @@ authoritarian one) and Funds to spare endows a foundation in its seat, or in
 the next state if another firm's foundation is there; a Favored firm's goes where literacy is
 lowest. The state gets education access and lower mortality, up to +10% and
 −5% at strength 100, and the firm gains 2 Standing a year up to the
-foundation's strength. The foundation grows 5 a year while its upkeep is paid
-and decays 5 a year when it isn't, as it does once its firm is gone. Each
-holding you know of shows as an icon on the firm's row, and its hover gives its
-strength and what it does.
+foundation's strength. Unpaid, the foundation decays 5 a year, as it does once
+its firm is gone. Each holding you know of shows as an icon on the firm's row,
+whose hover gives its strength and what it does, and as a card on the firm's
+page.
 
 ### Petitions and the state's actions
 
-A firm's largest moves are petitions to you: it asks in the open, your Firms
-row shows "Petition" with the months left, a notification announces it, and a
-yellow alert sits on the top bar until you answer six months later in an event.
-You grant it, stand aside or refuse it. If you let the event lapse, the firm's
+A firm's largest moves are petitions to you: it asks in the open, a
+notification announces it, its row on the tab carries a mark, and a yellow
+alert sits on the top bar until the petition is answered. The petition box,
+under the tab's overview and on the firm's page, says who asks for what, the
+months left and what the firm's posture will answer if you leave it. You grant
+it, stand aside or refuse it: at any time before its deadline with the box's
+Grant, Stand Aside and Refuse, which settle it at once, or in the event that
+comes six months after the petition. If you let the event lapse, the firm's
 posture answers for you, and the alert turns red two months before the end
 while the firm still has the posture it started with, since that answer is then
-one you never chose; setting any posture with the row's buttons turns it back
-to yellow. Only a refusal raises the firm's Grievance. One petition runs at a
+one you never chose; setting any posture on the firm's page turns it back to
+yellow. Only a refusal raises the firm's Grievance, and every refusal costs the
+firm 10 Connections (forbidding a concession abroad costs 30, and letting a
+failing firm fail costs none). Grievance fades by a twentieth of itself each
+year, so half of it is gone in about fourteen years. One petition runs at a
 time, and none comes within a year of the last; a firm you refused or left
 unanswered waits five years before asking for the same thing again.
 
 | Petition | Who asks | Granted |
 |---|---|---|
-| A monopoly charter | A firm with a cartel you know of, at strength 80 under Guilds and Chartered Monopolies, or at any strength while Favored | The company gets the monopoly on its main building type, its cartel is legal and no longer ends when its share falls, and its Connections rise 15; the Petty Bourgeoisie lose 2 approval for five years. If its cartel has ended by then, or a law now bans cartels, nothing is granted or paid |
+| A monopoly charter | A firm with a cartel you know of, at strength 80 under Guilds and Chartered Monopolies, or at any strength while Favored | The company gets the monopoly on its main building type, its cartel is legal and no longer ends when its Market Power falls, and its Connections rise 15; the Petty Bourgeoisie lose 2 approval for five years. If its cartel has ended by then, or a law now bans cartels or forbids monopolies, nothing is granted or paid |
 | A suit against a cartel | A firm seeking Cheaper Inputs with 30 Connections, whose input a cartel your antitrust law forbids makes | Your government sues the cartel's firm at once, at no cost in approval |
-| A law or a tariff | A firm whose goal scores 70 or more, with 40 Connections (see [Petitions for a law or a tariff](#petitions-for-a-law-or-a-tariff)) | A pledge: the tariff set at once and kept five years, or the law begun within two years |
+| A law or a tariff | A firm whose goal scores 70 or more, with 40 Connections; a law only once it would probably pass (see [Petitions for a law or a tariff](#petitions-for-a-law-or-a-tariff)) | A pledge: the tariff set at once and kept five years, or the law begun within two years |
 | Relief | A failing firm with 5% of your building levels, or Favored (see [Relief for a failing firm](#relief-for-a-failing-firm)) | A tariff kept five years, or a relief line from the treasury |
+| Investment rights | A firm seeking Cheaper Inputs or Dominance whose best site abroad has no legal basis (see [Concessions abroad](#concessions-abroad)) | A pledge to hold a legal basis in that host within three years: kept, the firm's Connections rise 10 and it opens its concession at once if it has the Funds; broken, it counts as a refusal; it lapses if the state changes hands. An AI government takes it up only where it can sign Investment Rights with the host itself, or with the overlord that grants a puppet's rights, which it then does: never with a player's country |
 | Protection abroad | A firm seeking Security of Its Assets Abroad whose concession reaches Trouble 60 or faces expulsion (see [Pulled abroad](#pulled-abroad)) | Your Involvement in the region rises, and you guarantee the concession for ten years, or on a frontier stake a claim to the land and take colonization rights over its people |
 
-Show Details on one of your firms opens State Actions, a row of buttons; a
-grayed one says what it lacks, and each says on hover what it does and costs.
+Your actions against a firm are buttons on its page, each on the card of the
+holding it acts on and the rest after the cards; a grayed one says what it
+lacks, and each says on hover what it does and costs.
 
 | Action | Needs | Does |
 |---|---|---|
 | Inquiry | Nothing open already | For a year, the chance its secret holdings are exposed rises 30 points |
-| Bring Suit | A cartel you know of that your antitrust law forbids, not covered by National Champion Exemption | A year-long case. The court rules for you at 50%, more with Judicial Independence, less with the firm's Connections and a captured regulator. Won, the cartel is broken and can't re-form for ten years; lost, the firm can't be sued for ten years |
+| Bring Suit | A cartel you know of that your antitrust law forbids, not covered by National Champion Exemption | A year-long case. The court rules for you at 50%, more for a strong cartel and less for a weak one, 5 more for each level of your Ministry of Consumer Protection, less for the firm's Connections and a captured regulator, and more while you press the court. Won, the cartel is broken and can't re-form for ten years; lost, the firm can't be sued for ten years |
 | Audit the Regulator | A law with a regulator; once a year | Usually finds and breaks a captured regulator; a miss still weakens it, unseen |
-| Levy on Rents | An open, legal cartel | Each quarter the treasury takes half of what the cartel adds to the firm's Funds, out of the investment pool, until you lift it; Grievance +1 |
-| Grant a Charter | Guilds and Chartered Monopolies and a cartel you know of, while the firm has no charter petition of its own running | The charter above, unasked |
+| Levy on Rents | An open, legal cartel | Each quarter the treasury takes half of what the cartel adds to the firm's Funds, from those Funds, until you lift it; Grievance +1 |
+| Grant a Charter | Guilds and Chartered Monopolies, no law that forbids monopolies, and a cartel you know of, while the firm has no charter petition of its own running | The charter above, unasked |
 | Close the Press | A press, and Censorship or a suit you won against the firm in the last ten years | Closes the firm's press; it may found no other for five years. Free for a Restrained firm under Censorship |
 | End the Relief Line | A relief line running | Ends it now, and the firm fails at half strength (see [Relief for a failing firm](#relief-for-a-failing-firm)); costs half |
 
@@ -839,20 +974,147 @@ enough that moving against it costs no approval and wins loyalists in its seat.
 So it pays to act while a firm's Standing is low, or after an exposure has cut
 it.
 
+Antitrust Enforcement and Laissez-Faire forbid monopolies: while either is in
+force no firm petitions for a charter and you can't grant one. When one comes
+into force while your firms hold charters, an event asks what becomes of all of
+them at once. If the law applies to all, every charter ends now: the firm loses
+its monopoly, and its cartel answers to your antitrust law like any other. If
+existing charters stand, each lasts ten more years and earns you the Favor of a
+charter granted unasked (once in ten years for each firm), but the Petty
+Bourgeoisie lose 2 approval and you lose
+5 legitimacy, each for five years. Let the event lapse and the charters end. A
+charter you keep stands for good if you leave every law that forbids monopolies
+before its ten years are out. An AI government keeps its charters only when one
+of the chartered firms is Favored.
+
+Standing Orders, on the tab, carry two of these out every month so you don't
+have to. Each costs what its button costs, each line it adds to the ledger says
+it came by standing order, and the verdicts and exposures come as usual.
+
+| Order | Settings | What it does |
+|---|---|---|
+| Bring Suits | Off, At 60%, At 75% | Sues every firm that isn't Favored and holds a cartel you know of that your law forbids, once your chance in court reaches the setting. It skips a firm National Champion Exemption covers, one already in court and one still immune after winning. The suit starts at No Pressure; press the court yourself |
+| Oversight | Off, On | Keeps an inquiry open on every Restrained firm, and audits the regulator over each with a cartel you know of whenever an audit can be made. Inquiry on those firms is closed meanwhile, since the order keeps one open |
+
+Bring Suits at 75% sues only the cases you will very likely win; at 60% it
+also sues the closer ones, and loses more of them. Oversight suits a country
+that restrains many firms: each stays under inquiry, at an Inquiry's cost once a
+year.
+
+While a suit runs, the cartel's card shows your chance in court and three
+buttons: No Pressure, Pressure and Heavy Pressure. Pressure costs 100 authority
+and Heavy Pressure 200 for as long as you keep it up, and what counts at the
+verdict is the pressure kept up over the whole case: Heavy Pressure from the
+start adds up to 40 to your chance, but held through the last month only a
+twelfth of that. Each month counts at the lowest level you held through it, so
+a rise counts from the next month; a level you choose the day you sue counts
+from the start. The more independent your courts, the less either side can
+sway them: at Judicial Independence 100 neither the firm's Connections nor your
+pressure counts, at 0 both count in full. Your Ministry of Consumer Protection
+counts whatever your courts, and no court rules for you above 95%: a strong
+cartel against a large ministry can be a sure case, where pressing adds
+nothing. Some laws make a firm's Connections count for more in court, in every
+kind of case: Neocameralism doubles them, Contracted Administration and
+Oligarchy add half, Wealth Voting and Hereditary Bureaucrats a quarter (a
+regional variant of one of these laws counts as that law), and together they
+never more than double. The institution's and each law's
+tooltip shows its figure, and Bring Suit's hover gives the chance and each
+term before you sue.
+
 AI governments answer petitions by the firm's posture, moved by the price of
-the cartel's good, their governing groups' stance on antitrust and the
-Standing of a firm they would sue; the ledger line of each answer gives the
-reason in parentheses. They also sue, levy, audit or inquire into a firm that
-holds 40% of its sector while its good sells well above its base price, never a
-Favored one. With the game rule on, a known cartel can also bring Too Large to
+the cartel's good, their governing groups' stance on antitrust, the Standing
+of a firm they would sue and, for investment rights, their rank against the
+country that grants them, a power bloc they share and their relations with it; the ledger line of
+each answer gives the reason in parentheses. They also sue, levy, audit or inquire into a firm at
+Market Power 40 or more while its good sells well above its base price, never a
+Favored one. They press their suits as hard as their free authority allows,
+and not at all where the courts cannot be swayed or the case is already sure.
+With the game rule on, a known cartel can also bring Too Large to
 Break, the petition for National Champion Exemption, in good times as in bad,
 naming the firm with the largest one.
 
+### Favor
+
+Favor is what your government has in hand with a firm, from 0 to 100. It
+starts at 0, fades by a twentieth of itself each year, and a Favored firm adds
+1 a year while it holds less than 20. A firm counts in your favor what it
+wanted, done without its asking:
+
+| What you did | Favor |
+|---|---|
+| A law it is for came into force | 15, or 30 if it is strongly for it |
+| An import tariff moved its way (up on what it sells, down on what it buys) and held to its next turn | 5 |
+| A legal basis abroad where it had a site in mind | 12 |
+| A monopoly charter granted unasked | 15 |
+| A suit against the cartel that sells it an input | 5 |
+
+A law earns once per law group in ten years, a tariff once per good and a
+charter or a suit once in ten years, so toggling a law or a tariff earns
+nothing more. Meeting a firm's own petition pays **twice** what the same thing
+earns unasked, once the pledge is kept: 30 or 60 for a law when it comes into
+force, 10 for a tariff held its five years, 40 for a rescue or a relief line
+that runs its course and for Back abroad kept ten years with the concession
+still its own (or acted on when it is lost), 24 for investment
+rights when the basis stands; a charter (30) and a suit (10) asked for pay at
+once. Each answer's tooltip says what is at stake. A refusal costs 10, a
+broken pledge 30 and each action against the firm (Bring Suit, Levy on Rents,
+Close the Press, Send Troops, Break the Town) 5, never below 0. Stand aside
+changes nothing.
+
+You spend Favor on the Favors card of a firm's page. A firm with the Favor
+does what you ask; nothing is rolled. Each request's hover gives its price
+term by term, and one more tenth for each point of the firm's Grievance. Under
+Neocameralism every price is then halved, under Contracted Administration cut
+by a quarter, and under both cut to a quarter: the laws that bring firms into
+the state, and make their Connections count for more in court, make their
+favors cheaper. No price is below 1 or above 100, the most Favor a firm can
+hold:
+
+| Request | What the firm does | Price |
+|---|---|---|
+| Ease the Cartel | For five years its cartel restricts no supply: its throughput cut is gone, though the cartel, its strength and its upkeep stand. Ends early, with no refund, if the cartel goes | 20 to 60 by the cartel's strength; more if its goal is Dominance or A Protected Market; under your antitrust law half its base again where the cartel is lawful (one and a half with a charter; under Dirigiste Policy whatever posture you give the firm), a quarter of it less where it is not |
+| Stand Down | On the law being enacted, it stalls no more and puts no money against it | 10, or 20 if it is strongly against the law or the law threatens its cartel |
+| Back This Law | Stands down, speeds the law now (unless a firm sped it this year) and puts a full spend of its campaign money behind it; grayed where none of the three would change anything | 15 for a law it is for, up to 60 for one it is strongly against or that threatens its cartel |
+| Back the Groups in Government | Spends its own campaign money for your side: political strength for the largest group in government, or momentum for the governing party during an election campaign. None of it goes to the treasury. Once a year | 15, twice that while the largest group in government is hostile to business |
+| Keep the Peace | Pays a year's welfare at its works now, then for five years breaks no strike, openly or in secret, and builds no harsh company town nor turns its town harsh; a harsh town it holds stands. Grayed under Corporatized Unions or Factory Councils, where no firm breaks strikes | 15; half again if its executive leans against paternalism, half again where your Labor Associations law lets strikes be broken openly, a quarter less where only in secret or a court bars it |
+| Invest Here | Asked from a state's own card, where List the Firms shows your firms that could build there. For ten years the investors weigh its building types in that state as they would where it holds a concession. One state a firm at a time; ends early, with no refund, if the state leaves your country | 20; half again where the state has none of its buildings or the resources they need, half again under Laissez-Faire, a quarter less under Interventionism or Dirigiste Policy |
+| Leave Them Be | For five years it presses none of its rivals' holdings; pressure it has already laid fades as usual. A way to shield the firms you favor from a rival you can name. Grayed for a firm that could press no one now | 10, twice that while its goal is Dominance |
+
+The money in Back This Law and Back the Groups in Government follows your
+Electoral Finance law, as a firm's own campaign money does: the part that would
+go in secret (past its yearly room under Donation Limits, all of it under
+Publicly Funded Elections) adds up to its base again. A cautious firm gives only
+the open part, so the button grays where nothing can go openly, and Back This
+Law then does all but the money. If secret money you asked for is ever exposed,
+the scandal is yours too: your legitimacy falls by 5 for five years, or 10 if
+you asked under Publicly Funded Elections, one scandal at a time; the hover
+warns of this beforehand. Under Command Economy or Cooperative Ownership your
+firms keep no money of their own, so Ease the Cartel, Back the Groups in
+Government, Keep the Peace, Invest Here and Leave Them Be are grayed (and a term
+of Keep the Peace or Invest Here in force ends); Stand Down and Back This Law's
+stand-down and speed still work. An AI government asks at most once a quarter:
+it backs a law with the largest firm against it, eases a cartel whose good sells
+a fifth over its base price, or backs its groups in a campaign, and asks for no
+secret money while its legitimacy is below 50. Rarely, a year after its last
+request, it asks the firm with the most Favor (45 or more) to invest in its
+capital; and before it sends troops to a state in turmoil it asks the largest
+employer there to keep the peace.
+
 ### Politics at home
 
-Firms take sides on the laws their sectors weigh. While you enact one of them,
-the Politics section of the tab names the law and what the firms for and
+Firms take sides on the laws their sectors weigh. A firm with a cartel you know
+of is against any law that would outlaw it, and a firm with a monopoly charter is
+against a law that forbids monopolies (Antitrust Enforcement, Laissez-Faire),
+whatever its size. The charter keeps its cartel legal under any law that doesn't
+ban cartels outright. While you enact one of them, the Politics section of the tab names the law and what the firms for and
 against it have put in, with the three that have put in most on each side. A
+law's tooltip counts your firms for and against it and names the three with the
+most Market Power on each side. Once the sides of the law you are enacting
+open, soon after the enactment starts, its tooltip gives what each side has put
+in instead, naming the three that have put in most, or the three with the most
+Market Power on a side where no firm has paid yet. The tooltip of your trade
+policy in force names no firms: firms weigh a trade policy as a change from the
+one in force, so a firm it burdens shows on the policies it would rather have. A
 firm whose goal is A Friendly Law puts money behind its side every year, and
 others only when the law weighs heavily on their sector, at half as much. When
 the enactment ends, every firm that paid for the winning side gains 5
@@ -870,6 +1132,7 @@ law, or to its executive's interest group when no side does:
 | When | The money buys |
 |---|---|
 | During an election campaign | Momentum for the party whose interest groups stand best on the firm's law. You get one notification a campaign when the firms together have bought one party more than a medium election event would |
+| At other times, from a firm campaigning for a law (see [Petitions for a law or a tariff](#petitions-for-a-law-or-a-tariff)) | Support for the political movement with most support that stands for the law, or against the one that stands against it: up to 25% more pull on pops in every state for it, or 10% less against it (no firm funds an insurrectionary movement, and none funds or works against a cultural or religious movement), fading over about three years once the money stops, with money for and against a movement canceling out. It shows as Money from Firms in your country's modifiers. With no such movement, patronage |
 | At any other time, or without elections | Patronage: political strength for the interest group that stands best on its law, up to +20%, fading over about three years once the money stops. It shows as Patronage from Firms in your country's modifiers |
 
 If the party it backed is in government after the election, or the group it
@@ -890,7 +1153,7 @@ secret cartel may, and more likely during an Inquiry; exposed, the firm loses
 patronage it bought is taken back.
 
 A firm with a secret to hide or a law at stake, and a year's Funds to spare,
-may found a press. Its strength grows 8 a year while its upkeep is paid. At
+may found a press, at strength 5. At
 100, the chance that its own secrets are exposed falls 30 points, that of the
 firms on the other side of its law and of a cartel that sells it its inputs
 rises 30, its campaign money goes a quarter further, and an exposure costs it
@@ -907,16 +1170,39 @@ you for what would serve that goal:
 
 | Goal | It asks for |
 |---|---|
-| Cheaper Inputs | An import tariff one level lower on an input your market imports, or Antitrust Enforcement when a cartel your antitrust law allows sells it an input |
+| Cheaper Inputs | An import tariff one level lower on an input your market imports, or Antitrust Enforcement when a cartel your antitrust law allows sells it an input and someone in your government backs the law |
 | A Protected Market | An import tariff one level higher on its output while your market imports it, under a trade policy that collects tariffs |
-| A Friendly Law | The law you could enact that would favor it most |
-| Labor Peace | The labor law you could enact that would favor it most |
+| A Friendly Law | The law you could enact that it favors most, weighed by its chance: how much it favors the law times the law's chance to advance if you enacted it now. Laws that weigh within about a tenth of each other are drawn at its turn, the closer the more evenly. A trade policy counts: Free Trade for a firm whose market exports its output or imports its inputs, Protectionism for one whose output your market imports, and under Isolationism or its variants any of Free Trade, Mercantilism and Protectionism for an exporter. No firm asks for Isolationism or its variants, or for any trade policy while forced market opening holds. While a law is being enacted, a firm asks only for one it favors more |
+| Labor Peace | The labor law you could enact that it favors most, weighed by its chance in the same way, leaving out any that a political movement with 5% support or more opposes. While a law is being enacted, a firm asks only for one it favors more |
+
+A firm never names a law whose chance to advance reads 5% or less: a law nobody
+in your government backs reads only what spare authority (at most 5%) and any
+modifier to every law's chance add. It asks instead for another law it favors
+that has backing, or for none until one does. It keeps to a law it already
+campaigns or petitions for, or that you pledged to enact, while that law has
+some backing, unless another weighs a quarter more. A firm asks for a law only
+once it would probably pass: an enactment begun now
+would have a 25% chance or more to advance at each checkpoint, at least 10
+points more than its chance to stall, and no political movement that opposes it
+has 10% support and 25% activism, or is insurrectionary, since enacting a law
+such a movement opposes drives its activism up. Your country also hears only one
+petition for a law every five years, whichever firm asks and however you answer;
+a petition that lapses does not count. Neither holds a tariff. Until then the
+firm campaigns for the law: its page shows "Campaigning for" the law with its
+chances to advance and to stall and what holds it, and its campaign money goes
+to the law (see the campaign money table above). While you enact its law, or
+another law it favors as much, the campaign waits on the enactment.
+Once private ownership has ended, under Command Economy or Cooperative
+Ownership, firms spend no money on politics, and none campaigns or petitions
+for an economic system or a labor law.
 
 Under the Tax Code's customs option your tariffs are legislated, so no firm
 asks for one. While the petition runs, the other firms that stand to gain or
 lose spend Connections on it, once each: 5 or 10, by how much it weighs on
 them. Makers of a good stand against a lower tariff on it and buyers against a
-higher one; for a law, the firms its sector favors or burdens. The Politics
+higher one; for a law, the firms its sector favors or burdens; for a trade
+policy, the firms by what your market imports and exports of what they make
+and buy. The Politics
 section shows the petition, each side's total and the three firms that put in
 most, and the event names them.
 
@@ -924,8 +1210,8 @@ Taking it up is a pledge. A tariff is set at once and must stay there for five
 years, unless you have already moved it as far as the firm asked, when nothing
 is set or pledged; a law must be in force or being enacted within two years,
 and while you enact it the firm speeds it once a year at no cost. At the next election
-campaign the firm puts money behind your governing party. The firm's details
-show the pledge and the time left, and a notification reminds you six months
+campaign the firm puts money behind your governing party. The firm's page
+shows the pledge and the time left, and a notification reminds you six months
 before a law's deadline. A pledge broken (the law not begun in time, the tariff
 moved back, or a trade policy under which a raised tariff no longer collects)
 counts as a refusal. Refusing costs the firm 10 Connections and a point of
@@ -934,7 +1220,11 @@ nothing. Either way, the firm waits five years before asking again.
 
 AI governments answer by the firm's posture, moved by their governing groups'
 stance on the law or on free trade and by the Connections each side spent. An
-AI government that takes up a law while enacting nothing starts it at once.
+AI government takes up a law only when its governing groups favor it, and
+stands aside otherwise, whatever the firm's posture. Nor does it take up a law
+it would never enact as things stand, such as Mercantilism while it holds
+Protectionism or Free Trade. It keeps the pledge only if it chooses to enact
+that law within the two years; nothing makes it.
 
 ### Technology
 
@@ -947,9 +1237,9 @@ firm may push a technology you did not choose. A Favored firm puts it into your
 current research whatever it is, and under State Intellectual Property every
 firm does. The ledger names the technology and the progress.
 
-With Funds to spare such a firm founds a laboratory in its seat. It grows 5 a
-year while its upkeep is paid, 8 with a Ministry of Science, and decays 5 a year
-when it isn't. At strength 100, in proportion below that, the firm's research
+With Funds to spare such a firm founds a laboratory in its seat, at strength 5,
+which a Ministry of Science lets grow stronger (see [Holdings and their
+strength](#holdings-and-their-strength)). At strength 100, in proportion below that, the firm's research
 counts double and its building types' throughput across your country rises 5%,
 shown as a modifier under its name, such as Siemens & Halske Laboratory. Your
 Intellectual Property law shapes the edge:
@@ -958,7 +1248,7 @@ Intellectual Property law shapes the edge:
 |---|---|
 | No IP Protection | No throughput edge; A Technical Lead weighed at half |
 | Traditional IP Protection | As above |
-| Strict IP Protection | The throughput edge is doubled, and a firm with a laboratory at 80 may form a cartel at 40% of its sector, not half |
+| Strict IP Protection | The throughput edge is doubled, and a firm with a laboratory at 80 may form a cartel at Market Power 40, not 50 |
 | Creative Commons, Open Source Innovation | No throughput edge; research counts a quarter more |
 | State Intellectual Property | Research always goes to your current research; A Technical Lead weighed at half |
 
@@ -992,7 +1282,7 @@ Your Labor Associations law decides what strikebreaking is:
 | Labor Associations law | Strikebreaking |
 |---|---|
 | Guild System, Combination Acts, Anti-Strike Laws | Legal and open, at half cost |
-| Right to Associate | Illegal, so done in secret: "author unknown" until it is exposed, as a secret cartel can be, and its harsh town comes only then. Exposed, it costs 10 more Standing, and half the time the courts take the firm to court for a year; lost, it may break no strike for ten years |
+| Right to Associate | Illegal, so done in secret: "author unknown" until it is exposed, as a secret cartel can be, and its harsh town comes only then. Exposed, it costs 10 more Standing, and half the time the courts take the firm to court for a year, a case you win at 50%, less for its Connections, 5 more for each level of a Pro-Labor Ministry of Labor and 5 less for each level of a Pro-Capital one; if you win, it may break no strike for ten years |
 | Corporatized Unions | Not done, and Labor Peace weighs half |
 | Factory Councils | Not done, and no harsh town can stand |
 
@@ -1000,8 +1290,8 @@ Bloodshed radicalizes the seat, costs the firm 20 Standing and 20 of its
 foundation's strength, halves a harsh town and exposes a secret strikebreaking.
 You get a notification. If you favor the firm, the Trade Unions blame you too.
 
-A company town sits in the firm's seat, one town to a state. It grows 5 a year
-while the firm pays its upkeep, and decays 5 a year when it doesn't. At
+A company town sits in the firm's seat, one town to a state. It starts at
+strength 10, and each welfare or broken strike adds 5. At
 strength 100, in proportion below:
 
 - **A mild town** gives a quarter fewer radicals and loyalists from changes in its
@@ -1015,7 +1305,8 @@ strength 100, in proportion below:
 Five years of welfare turn a harsh town mild, and one broken strike turns a mild
 town harsh. Each shows under its company's name in the state's modifiers.
 
-A firm's State Actions, under Show Details, hold three more for its workers:
+A firm's page holds three more actions for its workers, Break the Town on the
+company town's card:
 
 | Action | Needs | Does |
 |---|---|---|
@@ -1040,9 +1331,9 @@ Firms never start a strike of their own.
 
 A firm whose goal is Survival retrenches: it stops paying for what it can live
 without, in a fixed order, one a quarter: its press, its foundation, its
-laboratory, its weakest concession. Each decays while unpaid, the ledger says so, and its detail shows
+laboratory, its weakest concession. Each decays while unpaid, the ledger says so, and its page shows
 how far it has cut. It founds nothing new meanwhile. Once Survival is no longer
-its goal it pays again, and what is left grows back.
+its goal it pays again, and buys strength for what is left.
 
 A failing firm that matters (5% of your building levels, or Favored) and has
 scored Survival 80 or more at two turns running petitions you for relief. It
@@ -1061,13 +1352,13 @@ A relief line costs you each year a share of GDP a fifth of the firm's share of
 your building levels, never more than 0.5% of GDP a year. It is a weekly
 expense, shown in the Budget panel's Breakdown under Energy and Industry
 Programs with the firm's name, such as Krupp Relief Line, and it starts at the
-next quarter. What you pay reaches the firm's Funds and your investment pool,
+next quarter. What you pay reaches the firm's Funds,
 the firm stops retrenching, and while the line runs its building types in its
 seat get 10% more throughput (Krupp Relief Works on that state) and an AI
 country never drops the company for failing. In a banking panic the first two years are paid
 at once. The line ends after five years, or as soon as Survival is no longer the
 firm's goal, and the rest is never paid. End the Relief Line on the firm's
-detail stops it sooner, which lets the firm fail at half strength: its holdings
+page stops it sooner, which lets the firm fail at half strength: its holdings
 keep three quarters of their strength, its Grievance rises by 1, it may not ask
 again for five years, and your firms grow less bold by half as much as at a
 Let it fail. It costs you as the other state actions do, at half.
@@ -1089,24 +1380,73 @@ weighs Survival up, so a rescue is how its owners can be paid.
 
 A firm seeking Cheaper Inputs or Dominance with Funds to spare opens a
 concession in another country, without asking you: in a state that makes its
-input or works its own trade, in a region where you have an interest or a state
-on your border, or anywhere among a decentralized nation's people. It costs a
-year of the firm's accrual, doubled for each of: no interest of yours in the
-region, a host that ranks as high as you or higher, and a host on poor terms
-with you; halved for an unrecognized host and for your subject or a partner in
-your power bloc. A state holds at most two concessions.
+input or works its own trade, in a region where you have an interest, a state
+on your border or a state with one of its regional headquarters, or anywhere
+among a decentralized nation's people. It needs a legal basis your country
+holds in the host:
 
-A concession grows 5 a year while its firm pays for it (half again where you
-hold investment rights in the host), and at full strength:
+- the host is your subject;
+- the host, or the overlord of a host that is its subject, has granted you
+  Investment Rights;
+- your power bloc has Foreign Investment at tier III or higher, and the host is
+  a member of lower rank than you;
+- the host has granted you a Corporate Concessions article naming the firm;
+- you have researched Globalization, and the host is not closed to you;
+- on a frontier, you have a colonial affairs law and an interest in the region,
+  which allows a trading post.
 
-- pays its firm Funds a quarter faster;
-- in a country, raises the throughput of the firm's building types in that state
-  by 10% (Krupp Concession, say, on the state);
+The first three also let your investors own property there. Corporate
+Concessions licenses that one firm and nothing more, for 10 of your influence
+(see [Diplomacy](09-diplomacy.md#treaty-articles-by-purpose)). A host under
+Isolationism, the Canton System, Sakoku, Command Economy or Cooperative
+Ownership, or in an embargo with you either way, takes no new concession of
+yours, and Globalization gives none there; a concession on another basis stays.
+The firm prefers a state with its own regional headquarters, then one where
+your investors own its kinds of building. It costs a year of the firm's
+accrual, doubled for each of: no interest of yours in the region, a host that
+ranks as high as you or higher, and a host on poor terms with you; halved for an
+unrecognized host and for your subject or a partner in your power bloc. A state
+holds at most two concessions.
+
+A concession starts at strength 10, and its firm buys its strength after its
+holdings at home, a point costing a third less where you hold investment rights
+in the host. For each quarter whose upkeep its firm pays, the host pays the
+firm a privilege: 75% of that upkeep, rising to 150% where your investors own
+four levels of the firm's building types in the state under one of the first
+three bases. A concession whose privilege covers its upkeep shows Pays for
+Itself: it needs none of its firm's Funds, and retrenchment never cuts it. The
+host's budget shows what it pays as one line, Concession Privileges, under
+Energy and Industry Programs in the Budget Breakdown, and its Abroad section
+gives each concession's cost a week. A trading post earns its firm Frontier
+Trade instead, new money worth half its upkeep. An unpaid quarter earns
+nothing and costs the host nothing. At full strength a concession also:
+
+- in a country, raises the construction efficiency of the firm's kinds of
+  building in that state by 20%, whoever builds them (Krupp Concession, say, on
+  the state); investors favor building them there too, and an arts or
+  entertainment firm's concession draws nothing;
 - on a frontier, speeds a colony you grow in the same state region by 25%
   (Krupp Trading Post on your colony's state);
 - adds to your Involvement in its strategic region each quarter, so a firm can
   give you an interest there, and with it a tier's plays and claims, that you
   never sought.
+
+If its basis ends, as when your subject breaks free or the treaty is canceled,
+both ledgers say so and you are told. The concession then shows No Basis: it
+is owed no privilege, draws nothing, adds no Involvement, speeds no colony,
+pays no upkeep, buys no strength, loses 5 a year and has 30 more Trouble, until
+a basis stands again. Its firm may still open a concession elsewhere, and it
+asks first to restore the one it holds: a firm whose concession has lost its
+basis, or whose best site has none, may petition you for investment rights in
+that host (see [Petitions and the state's actions](#petitions-and-the-states-actions)),
+and the host sees it coming on an "A Move Abroad" alert. A subject that cannot
+sign treaties itself, such as a puppet, has its rights granted by its overlord,
+whose grant covers it, so the petition asks the overlord. A firm asks first
+where the rights are within reach: a country below your rank, sheltered by no
+other power bloc or great power, whose capital's region holds your interest.
+It asks a great power or a sheltered major power only when its goal scores 80
+or more, or to restore a concession it holds. The petition box gives the reach
+in a word and, on hover, who grants and the ways to meet the petition.
 
 Two concessions of different countries in one state or state region are rivals.
 The stronger, by what it has spent there, its standing with the host and its
@@ -1127,12 +1467,12 @@ countries.
 
 A host may declare it will expel a concession, six months in the open; your
 firm's country is told, and the expulsion costs the host 20 relations with you.
-For a foreign concession in your states, Expel in the tab's Abroad section does
-the same for you: after six months you decide whether to carry it out. The
+For a foreign concession in your states, Expel in the tab's Abroad section, or
+on the state's Private Actors card, does the same for you: after six months you decide whether to carry it out. The
 Abroad section lists the foreign concessions in your country and your firms'
 concessions abroad by host, with each one's strength, Trouble and the country
-whose flag it is under, and counts the bribes taken in your country with their
-author unknown. The Map Room's Concessions map shows the same: your firms'
+whose flag it is under, and under it its basis and privilege, and counts the
+bribes taken in your country with their author unknown. The Map Room's Concessions map shows the same: your firms'
 concessions, foreign ones in your states, other countries', and at home your
 firms' seats, company towns, laboratories and foundations.
 
@@ -1145,10 +1485,11 @@ weakest concession last.
 A firm whose concession reaches Trouble 60, or whose host declares it will
 expel it, petitions you for protection, six months in the open like any
 petition. A firm whose executive's interest group is in your government, or
-whom you favor, goes ahead of others asking that month. Its host, and any
-country with an interest in the region that is allied with or a rival of you
-or the host, sees an "A Move Abroad" alert for the six months, and the host's
-Abroad section says the petition is coming, beside its Expel button.
+whom you favor, goes ahead of others asking that month. Its host sees an "A
+Move Abroad" alert for the six months, and the host's Abroad section says the
+petition is coming, beside its Expel button. Any other country with an interest
+in the region that is allied with or a rival of you or the host is told in a
+notification.
 
 | Answer | You | The firm |
 |---|---|---|
@@ -1174,14 +1515,15 @@ grows bolder toward you and loses 5 Connections. A second pledged concession
 lost within those two years shares the same deadline.
 
 **Boldness.** A forbidden firm's answer follows its Boldness, 0 to 100, which
-its detail in the tab shows: higher with a bold executive, Grievance, a large
-share of its sector and Funds large against your treasury; lower with an
+its page in the Private Actors window shows: higher with a bold executive,
+Grievance, high Market Power, Funds large against your treasury and rescues you
+have paid for; lower with an
 executive attached to home, most of its assets at home, a large navy of yours
 and a strong interest of yours in the concession's region. Most firms comply.
 From 30, a firm may keep the concession open at half strength in secret, until
 your own scrutiny exposes it and embarrasses you with the host. From 55, it may
 defy you openly: you pay authority for as long as the concession stands, every
-firm grows bolder for ten years, and Enforce the Order on its row takes it to
+firm grows bolder for ten years, and Enforce the Order on its concessions' card takes it to
 court for a year (won, the concession closes and its holdings halve). From 75,
 it may ask another country with an interest in the region to take the
 concession under its flag; if that country agrees, you have six months, shown
@@ -1196,7 +1538,8 @@ host's group least hostile to foreign property: patronage, or momentum for its
 party in an election. Both ledgers show it with the author unknown. The host's
 counterintelligence may expose it, and then the concession's Trouble rises, your
 relations with the host fall and the host may expel it at half the usual cost.
-For a foreign concession in your states, Inquire in the Abroad section opens a
+For a foreign concession in your states, Inquire in the Abroad section, or on
+the state's card, opens a
 year's inquiry into its firm's money.
 
 ## Tariffs for all goods at once

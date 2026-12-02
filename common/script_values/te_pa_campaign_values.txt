@@ -1,0 +1,354 @@
+﻿# Private Actors, the campaign for a law: the numbers and the readings (docs/systems/mod_systems/private_actors.md
+# § Politics at Home, "The campaign for a law"; the third pass's laws track,
+# docs/superpowers/specs/2026-11-30-pa-third-pass-laws-design.md, L1 to L4). Every number is a first guess, named here so
+# a play-test can move it. The effects are te_pa_campaign_effects.txt's, the triggers te_pa_campaign_triggers.txt's; the
+# readings of one law by its number are generated (te_pa_gen_want_*, te_pa_gen_pt_*: gen_private_actors.py).
+
+# ---------------------------------------------------------------------------
+# Ripe (L2): a firm petitions for its law only when the law would probably pass and passing it would not set off the
+# unrest the firm fears.
+# ---------------------------------------------------------------------------
+
+# The chance that an enactment of the law advances at a checkpoint (0 to 1, enactment_chance_for_law, stored as a
+# number: te_pa_gen_want_chance) at or above which the law would probably pass, and the margin by which it must also
+# exceed the chance the enactment stalls (stall_chance_for_law: te_pa_gen_want_stall), as vanilla's own estimate of a
+# law's chance is the one less the other (law_estimated_pass_chance, negotiation_values.txt). Read in game on
+# 2026-11-30, 1836 Britain, advance and stall: Census Voting 0.305 and 0.098 (ripe, margin 0.21), Right to Associate
+# 0.305 and 0.19 (ripe, just), Universal Suffrage 0.18 and 0.15 (too unlikely), Free Trade 0.246 and 0.356 (likelier to
+# stall than to advance); a law in force or one that cannot be enacted read 0.05 to advance there, which is no engine
+# floor but the mod's spare-authority bonus (legislative_efficiency, extra_modifiers.txt: country_law_enactment_success_add
+# 0.05, in full at production twice usage, as 1836 Britain had), so with less spare authority such a law reads less,
+# down to 0 (te_pa_law_pick_floor below). An enactment under way does not change another law's readings (read the same
+# day). The margin is the coordinator's first guess.
+te_pa_pt_chance_min = 0.25
+te_pa_pt_margin_min = 0.1
+
+# A movement against the law backfires (te_pa_mv_backfires) with this much support (a fraction of the country's pops)
+# and this much activism, or insurrectionary at any support. Activism's ladder (00_defines.txt): agitating 0.25 (the
+# mod lowers it to 0.1, extra_defines.txt), protesting 0.5, militant 0.75 (MIN_RADICALISM_FOR_CIVIL_WAR_PROGRESSION: a
+# civil war organizes); a movement that strongly disapproves of an enacted law gains up to 0.5 of target activism from
+# it, half at once (MOVEMENT_RADICALISM_FROM_ENACTED_LAW_STANCE -0.25 a step of stance, MOVEMENT_IMMEDIATE_RADICALISM_
+# FROM_ENACTMENT 0.5). So 0.25 is the line below which an enactment it hates cannot carry it to militant, and the line
+# below which a movement does not touch the enactment chance at all (MOVEMENT_MIN_RADICALISM_FOR_LAW_ENACTMENT_IMPACT).
+te_pa_pt_mv_support = 0.1
+te_pa_pt_mv_radical = 0.25
+
+# Labor Peace (L3): a labor law some movement stands against with this much support is not one it asks for, half the
+# general line (te_pa_mv_lp_blocks, read by the generated te_pa_gen_labor_pick_open).
+te_pa_lp_mv_support = 0.05
+
+# A movement counts on a firm's page, and its money goes to it, from this much support (te_pa_mv_counts).
+te_pa_camp_mv_min = 0.02
+
+# ---------------------------------------------------------------------------
+# Movement money (L1): the firms' campaign money behind a movement that stands for the law, or against one that stands
+# against it, kept as one signed total a movement type, as patronage is kept a group (te_pa_pat_full_units, _keep,
+# _floor): the generated te_pa_mvmoney_<movement> moves the movement's pull on pops by te_pa_gen_camp_mv_cap_for (its
+# value) at the full total for it, and by te_pa_gen_camp_mv_cap_against at the full total against it (the multiplier
+# of a total against scaled by te_pa_camp_mv_against_scale); the total keeps te_pa_camp_mv_keep of itself each quarter,
+# and goes below te_pa_camp_mv_floor either way.
+# ---------------------------------------------------------------------------
+
+te_pa_camp_mv_full_units = 10
+te_pa_camp_mv_keep = 0.8
+te_pa_camp_mv_floor = 0.05
+te_pa_camp_mv_floor_neg = { value = te_pa_camp_mv_floor multiply = -1 }
+# Against is weaker than for (the owner, 2026-12-01: "I think the against direction should be fairly weak. The for
+# direction can be stronger."): the multiplier of a total against the movement is scaled by against / for, so its
+# full total moves the pull by the size against (te_pa_mvm_quarter_one). Both sizes in private_actors_config.NUMBERS.
+te_pa_camp_mv_against_scale = {
+	value = te_pa_gen_camp_mv_cap_against
+	divide = te_pa_gen_camp_mv_cap_for
+}
+
+# Company scope, a movement spend (te_pa_cm_mv_sign staged): what its secret part bought, signed.
+te_pa_v_cm_mv_sign = { value = 0 if = { limit = { has_variable = te_pa_cm_mv_sign } value = var:te_pa_cm_mv_sign } }
+te_pa_cm_mv_secret_units = {
+	value = te_pa_cm_secret_units_value
+	multiply = te_pa_v_cm_mv_sign
+}
+
+# ---------------------------------------------------------------------------
+# Rarer (L4): a country hears no petition for a law within this many years of the last one's answer, whoever filed it
+# and however it was answered (te_pa_pt_law_last, te_pa_pt_law_answered).
+# ---------------------------------------------------------------------------
+
+te_pa_pt_law_gap_years = 5
+te_pa_pt_law_gap_months = { value = te_pa_pt_law_gap_years multiply = 12 }
+
+# Country scope. The months left before another petition for a law may be declared, 0 when none is held.
+te_pa_pt_law_gap_left = {
+	value = 0
+	if = {
+		limit = { has_variable = te_pa_pt_law_last }
+		value = var:te_pa_pt_law_last
+		add = te_pa_pt_law_gap_months
+		subtract = te_history_month_index
+		min = 0
+	}
+}
+
+# ---------------------------------------------------------------------------
+# A movement's mood, for the surfaces: 0 passive, 1 agitating, 2 protesting, 3 militant, 4 insurrectionary (vanilla's
+# words, RADICALISM_*; the lines are the defines', the mod's agitating line its own).
+# ---------------------------------------------------------------------------
+
+te_pa_mv_agitating = 0.1
+te_pa_mv_protesting = 0.5
+te_pa_mv_militant = 0.75
+
+# Political movement scope.
+te_pa_mv_mood_value = {
+	value = 0
+	if = { limit = { is_insurrectionary = yes } value = 4 }
+	else_if = { limit = { political_movement_radicalism >= te_pa_mv_militant } value = 3 }
+	else_if = { limit = { political_movement_radicalism >= te_pa_mv_protesting } value = 2 }
+	else_if = { limit = { political_movement_radicalism >= te_pa_mv_agitating } value = 1 }
+}
+
+# ---------------------------------------------------------------------------
+# Readers: a record variable, 0 while unset (company scope unless noted)
+# ---------------------------------------------------------------------------
+
+te_pa_v_camp_law = { value = 0 if = { limit = { has_variable = te_pa_camp_law } value = var:te_pa_camp_law } }
+te_pa_v_camp_chance = { value = 0 if = { limit = { has_variable = te_pa_camp_chance } value = var:te_pa_camp_chance } }
+te_pa_v_camp_stall = { value = 0 if = { limit = { has_variable = te_pa_camp_stall } value = var:te_pa_camp_stall } }
+te_pa_v_want_law = { value = 0 if = { limit = { has_variable = te_pa_want_law } value = var:te_pa_want_law } }
+te_pa_v_camp_ask = { value = 0 if = { limit = { has_variable = te_pa_camp_ask } value = var:te_pa_camp_ask } }
+te_pa_v_want_ask = { value = 0 if = { limit = { has_variable = te_pa_want_ask } value = var:te_pa_want_ask } }
+
+# Company scope. The margin by which the law it would petition for is likelier to advance than to stall, read live
+# (te_pa_want_ripe), and at its last turn (the page).
+te_pa_want_margin_value = {
+	value = te_pa_gen_want_chance
+	subtract = te_pa_gen_want_stall
+}
+te_pa_camp_margin_value = {
+	value = te_pa_v_camp_chance
+	subtract = te_pa_v_camp_stall
+}
+
+# Country scope. The same for the petition under way's law, read live (the petition box, te_pa.4).
+te_pa_pt_margin_value = {
+	value = te_pa_gen_pt_chance
+	subtract = te_pa_gen_pt_stall
+}
+
+# Company scope. The months since its campaign began, 0 with none.
+te_pa_camp_months_value = {
+	value = 0
+	if = {
+		limit = { has_variable = te_pa_camp_month }
+		value = te_history_month_index
+		subtract = var:te_pa_camp_month
+		min = 0
+	}
+}
+
+# Company scope (the row's sync). What holds its campaign from a petition, for the page (te_pa_r_camp_status): 8 the
+# government is enacting its law (the campaign waits on the enactment), 9 the government is enacting another law that
+# it favors as much (its goal asks only for a law it favors more), 1 a movement against it would backfire, 2 its
+# chance to advance is below the line, 10 it is not likely enough to advance rather than stall (te_pa_pt_margin_min),
+# 3 the country heard a law petition within the last five years, 4 it lacks the Connections a petition needs, 6 its
+# goal's score has fallen below the petition's (te_pa_pt_score: a campaign needs it only to begin), 7 it holds a
+# government's pledge, 5 nothing it can see (it petitions at its next turn while no other petition is under way). Read
+# in that order, so the page names the first that holds, and 5 only where te_pa_can_declare_law's own tests on the
+# firm hold.
+te_pa_camp_status_value = {
+	value = 5
+	if = { limit = { te_pa_camp_law_enacting = yes } value = 8 }
+	else_if = { limit = { te_pa_camp_held_by_enactment = yes } value = 9 }
+	else_if = { limit = { var:te_pa_camp_blocked ?= 1 } value = 1 }
+	else_if = { limit = { te_pa_v_camp_chance < te_pa_pt_chance_min } value = 2 }
+	else_if = { limit = { te_pa_camp_margin_value < te_pa_pt_margin_min } value = 10 }
+	else_if = { limit = { owner = { te_pa_pt_law_gap_left > 0 } } value = 3 }
+	else_if = { limit = { te_pa_v_conn < te_pa_pt_conn } value = 4 }
+	else_if = { limit = { te_pa_goal_score_value < te_pa_pt_score } value = 6 }
+	else_if = { limit = { has_variable = te_pa_pl_kind } value = 7 }
+}
+
+# Company scope (the row's sync). Whether its money backs its campaign, for the page (te_pa_r_camp_money): 0 it does
+# (te_pa_cm_allowed), 1 private ownership has ended in its country (L7: it spends nothing on politics there), 2 its
+# country's law lets it spend only in secret (Publicly Funded Elections), where a bold executive does and a cautious
+# one won't (te_pa_cm_secret_bold): one wording for both, so the page does not tell who funds in secret.
+te_pa_camp_money_value = {
+	value = 0
+	if = { limit = { owner = { te_pa_private_ownership_ended = yes } } value = 1 }
+	else_if = { limit = { owner = { te_pa_ef_public = yes } } value = 2 }
+	else_if = { limit = { te_pa_cm_allowed = no } value = 2 }
+}
+
+# Company scope. The months its country's wait between law petitions has left, for the page.
+te_pa_camp_gap_left_value = {
+	value = 0
+	owner = { add = te_pa_pt_law_gap_left }
+}
+
+# Company scope. The chance's line, in percent, for the page ("petitions at 25%").
+te_pa_pt_chance_min_pct = { value = te_pa_pt_chance_min multiply = 100 }
+# The margin's line in points, for the surfaces ("10 points above its chance to stall").
+te_pa_pt_margin_min_pts = { value = te_pa_pt_margin_min multiply = 100 }
+
+# ---------------------------------------------------------------------------
+# The petition box and te_pa.4 (L5): a petition for a law's chance to pass is read live (te_pa_gen_pt_chance), the
+# movement against it each month (te_pa_pt_read)
+# ---------------------------------------------------------------------------
+
+# Country scope. 1 while a petition for a law is under way, for the box's line.
+te_pa_pt_box_law_value = {
+	value = 0
+	if = {
+		limit = {
+			te_pa_pt_running = yes
+			te_pa_pt_asks_law = yes
+		}
+		value = 1
+	}
+}
+
+# ---------------------------------------------------------------------------
+# The Politics section's movement rows (L5; container scope, a row: te_pa_pv_mv the movement's number, te_pa_pv_mvx its
+# modifier's signed multiplier)
+# ---------------------------------------------------------------------------
+
+# The pull on pops the firms' money gives the movement, signed: the modifier's value (te_pa_gen_camp_mv_cap_for) times
+# its multiplier, which is already scaled for money against.
+te_pa_pv_mv_support = {
+	value = 0
+	if = {
+		limit = { has_variable = te_pa_pv_mvx }
+		value = var:te_pa_pv_mvx
+		multiply = te_pa_gen_camp_mv_cap_for
+	}
+}
+
+# ---------------------------------------------------------------------------
+# The self-checks (te_pa_debug_effects.txt)
+# ---------------------------------------------------------------------------
+
+# law_camp_mv_modifier: how far the capital's reading moved from what the modifier should have moved it by (the
+# modifier's value, te_pa_gen_camp_mv_cap_for, times its multiplier as applied, which for money against is already
+# scaled by te_pa_camp_mv_against_scale), as a non-negative number (a sign flip, not abs = yes, which the trigger
+# catalog lacks), and the gap within which it passes.
+te_pa_sc_cmm_gap_signed = {
+	value = 0
+	if = {
+		limit = {
+			has_global_variable = te_pa_sc_cmm_after
+			has_global_variable = te_pa_sc_cmm_before
+			has_global_variable = te_pa_sc_cmm_mult
+		}
+		value = global_var:te_pa_sc_cmm_after
+		subtract = global_var:te_pa_sc_cmm_before
+		subtract = { value = global_var:te_pa_sc_cmm_mult multiply = te_pa_gen_camp_mv_cap_for }
+	}
+}
+te_pa_sc_cmm_gap = {
+	value = te_pa_sc_cmm_gap_signed
+	if = { limit = { te_pa_sc_cmm_gap_signed < 0 } multiply = -1 }
+}
+te_pa_sc_cmm_tolerance = 0.01
+# The check arms only where the modifier moves the reading by this much or more either way (te_pa_debug_camp_mv_arm),
+# so that a modifier that did nothing reads BROKEN: 0.025, the smallest move the check armed at before against had a
+# size of its own (one size, 0.25, at a multiplier of 0.1). As a multiplier of the modifier's value (the size for,
+# 0.25): 0.1, reached for money for it at a tenth of the full total and for money against it at a quarter of the full
+# total (the multiplier against is scaled by te_pa_camp_mv_against_scale, 0.4).
+te_pa_sc_cmm_min_move = 0.025
+te_pa_sc_cmm_min_mult = {
+	value = te_pa_sc_cmm_min_move
+	divide = te_pa_gen_camp_mv_cap_for
+}
+te_pa_sc_cmm_min_mult_neg = { value = te_pa_sc_cmm_min_mult multiply = -1 }
+
+# ---------------------------------------------------------------------------
+# The law a firm names (pa5, the owner, 2026-12-01, on firms campaigning for Combination Acts where nobody in government
+# backed it: "ideally, the firm should aim for what is plausible. I'd expect they would typically aim for the closest
+# law in the direction they want"). Both law picks (the generated te_pa_gen_law_pick_open, te_pa_gen_labor_pick_open)
+# score each law a firm favors by its side times its chance to advance if enacted now (te_pa_gen_try_chance), and ask
+# 4 reads the same floor (te_pa_pt_ask_antitrust)
+# ---------------------------------------------------------------------------
+
+# A law whose chance to advance reads at or below this is not one a firm names, campaigns or petitions for. A law nobody
+# in government backs reads 0 from the engine plus the country's country_law_enactment_success_add, and the one source
+# every country has is the mod's spare-authority bonus, legislative_efficiency (common/static_modifiers/
+# extra_modifiers.txt, REPLACE:legislative_efficiency: 0.05, scaled by spare authority, in full at production twice
+# usage): so 0.05 is the most such a law reads from it, and 0 to 0.05 is a law with nothing behind it but spare
+# authority. The two numbers move together (test_gen_private_actors.py holds this one to the modifier's). In the 64-year
+# run read on 2026-12-01 the law_camp_chance self-check found every one of its first ten campaigns at 0.05 or below, and
+# the save held such readings of 0, 0.012 and 0.05 (most of the run's campaigns were for Combination Acts): campaigns
+# that could never ripen. Another source of country_law_enactment_success_add (a law event's modifier, an amendment, a
+# power bloc's headquarters) moves every law's reading with it, so such a law can read above this while it holds.
+te_pa_law_pick_floor = 0.05
+
+# The law a campaign, a petition or a pledge of the firm already names stays its pick while it is still a candidate,
+# unless another law scores this many times as much or more: the chances move a little every year, and a pick that
+# flipped between two laws close in score would end a campaign and begin another (ledger 181, then 180) each time.
+# A tie keeps it, as the third pass's picks kept the campaign's law among tied laws.
+te_pa_law_pick_keep = 1.25
+
+# Laws close in score are drawn (pa5; the owner, 2026-12-01, asked whether a firm should draw among laws within about
+# 10% of the best score: "Sure, if it is relatively easy"; and 2026-11-29: "a bit of randomness ... enough to
+# occasionally be the difference between close options"). Since a score is the side times the chance, two laws almost
+# never tie, so the reservoir draw among equal scores all but stopped. Each candidate's score is multiplied by
+# te_pa_law_pick_factor, 1 plus a draw between minus and plus this, rolled afresh for each law at each pick, before the
+# walk compares it: two laws whose scores are within (1 + this) / (1 - this) of each other (1.105 at 0.05) can change
+# places, more often the closer they are (even odds at equal scores, about 1 in 8 five percent apart, never 10.6% apart
+# or more). The floor is read on the chance before the factor, and the keep rule reads the scores without it (the
+# highest, te_pa_g_law_pick_top, against the kept law's, te_pa_g_law_kept_score), so the draw decides only which of the
+# close laws is named, never whether a campaign, a petition or a pledge keeps its law. te_pa_law_pick_keep stays above
+# (1 + this) / (1 - this) (test_gen_private_actors.py holds the two), so a firm that lets its law go always names one
+# scoring more than it, never one the draw lifted past it. 0 is the law_pick_factor self-check's fallback: the factor
+# reads 1, with no range read, and the pick is the one before the draw.
+te_pa_law_pick_spread = 0.05
+te_pa_law_pick_spread_neg = { value = te_pa_law_pick_spread multiply = -1 }
+
+# Company scope, inside a law pick's walk (the generated te_pa_gen_law_pick_open and te_pa_gen_labor_pick_open): 1 plus
+# a draw between minus and plus te_pa_law_pick_spread, rolled at each read (vanilla's fixed_range with named bounds, as
+# krakatoa_events.txt rolls its temperature drop; its command_values.txt rolls battle sizes with it in a script value).
+# The mod's first fixed_range in an effect: the law_pick_factor self-check reads it (te_pa_debug_turn). 1 with the spread
+# at 0, and with LAW_PICK_BY_CHANCE off (te_pa_gen_law_pick_by_chance 0), whose pick by side alone is the fallback for
+# the chance reading and stays the pick before pa5: sides come mostly in half steps, which a factor this small never
+# reorders, so it would only break exact ties, which the reservoir draw already does.
+te_pa_law_pick_factor = {
+	value = 1
+	if = {
+		limit = {
+			te_pa_law_pick_spread > 0
+			te_pa_gen_law_pick_by_chance > 0
+		}
+		add = {
+			fixed_range = {
+				min = te_pa_law_pick_spread_neg
+				max = te_pa_law_pick_spread
+			}
+		}
+	}
+}
+
+# Company scope. The law (the law table's number; 0 none) the picks keep: its campaign's (te_pa_camp_law), else the law
+# its petition asks for (te_pa_move_law, set only for a law ask and dropped at its next turn once the move has ended),
+# else its government's pledge's (te_pa_pl_law, a law pledge).
+te_pa_law_keep_value = {
+	value = 0
+	if = {
+		limit = {
+			var:te_pa_pl_kind ?= 1
+			has_variable = te_pa_pl_law
+		}
+		value = var:te_pa_pl_law
+	}
+	if = { limit = { has_variable = te_pa_move_law } value = var:te_pa_move_law }
+	if = { limit = { has_variable = te_pa_camp_law } value = var:te_pa_camp_law }
+}
+
+# Company scope, after a pick's walk: the score another law must reach to take the pick from the kept one
+# (te_pa_g_law_kept_score, the kept law's score this turn). Both sides of the test are scores without the draw's
+# factor: the walk's highest (te_pa_g_law_pick_top) is read against this.
+te_pa_law_pick_keep_line = {
+	value = 0
+	if = {
+		limit = { has_variable = te_pa_g_law_kept_score }
+		value = var:te_pa_g_law_kept_score
+		multiply = te_pa_law_pick_keep
+	}
+}

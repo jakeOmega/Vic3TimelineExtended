@@ -12,13 +12,17 @@ plan's Task 1). Everything the data can say is derived there. This file holds on
   term's comment says what in the law (its modifiers, its ``on_activate``, the system that reads it) the sign
   rests on. These are first readings, checked against the laws' modifiers on 2026-11-28 (vanilla 1.15.2 and
   the mod as merged).
+* ``TRADE_POLICIES``: every trade policy on the firm's protection axis, and which a firm may ask for (the owner,
+  2026-11-29); the candidates join the law table's laws, numbered after them.
 * The numbers: each becomes a named script value in ``common/script_values/te_pa_gen_values.txt``.
 * ``TRAIT_TEMPERAMENT`` and ``IDEOLOGY_TEMPERAMENT`` (with their neutral lists): § 5.3's temperament, what each
   personality trait and character ideology an executive can hold says about the firm, on four axes.
+* ``IG_BUSINESS`` and ``IDEOLOGY_BUSINESS``: Standing's political climate (second pass § 6.7, the owner's, 2026-11-29),
+  which interest groups count as friendly to business and which as hostile, by type and by their leader's ideology.
 
 ``test_gen_private_actors.py`` holds the table to the laws: every law of a covered group has a row (terms or a
 reason), so a law added later fails the test until it is signed here; and the temperament tables to the traits and
-ideologies, the same way.
+ideologies, the same way; and TRADE_POLICIES to the trade policies.
 """
 
 from __future__ import annotations
@@ -36,8 +40,9 @@ NUMBERS = {
     # flavored ones average it with a small flagship building.
     "jobs_band_1": 3000,
     "jobs_band_2": 6000,
-    # A firm this share of its sector or more is "big" on the antitrust laws: § 6.1's threshold, where the
-    # home state is told the firm could soon restrict the market (te_pa_share, Task 2).
+    # A firm with this Market Power or more (0 to 1, te_pa_v_power: Hold x Reach, second pass § 6.2; its share of
+    # the sector until its first turn on that build) is "big" on the antitrust laws: § 6.1's threshold, where the
+    # home state is told the firm could soon restrict the market (the threshold notice, te_pa_notices).
     "big_share": 0.4,
     # The laboratory strength at which a firm under Strict IP Protection may form a patent pool (§ 10.3).
     "patent_pool_lab": 80,
@@ -99,14 +104,466 @@ NUMBERS = {
     # modifier from the state pulse). The one piece of the relief line the owner has not ruled on (§ 18 open 2): set
     # it to 0 and the generator writes the family empty, or drop it in te_pa_relief_state_monthly.
     "relief_lift": 0.1,
-    # Concessions abroad (Task 9, § 7.1): a concession at strength 100 in a weaker country raises the throughput of
-    # each of its firm type's building types in that one state (te_pa_concession_<type>, a state modifier from the
-    # state pulse, as the harsh town's; probe 12 is the same question), and a trading post on the frontier speeds a
-    # colony its home country grows in the same state region (te_pa_post_<type>, state_colony_growth_speed_mult on
-    # that colony's state). First guesses: the harsh town's throughput, and a quarter faster colony growth.
-    "concession_throughput": 0.1,
+    # Concessions abroad (Task 9, § 7.1; the second pass's § 6.5, "What the host gets", and its Concessions track's
+    # C4): a concession at strength 100 under a legal basis draws investment to its state, the construction
+    # efficiency of each building group its firm type works in raised by concession_draw there
+    # (te_pa_concession_<type>, a state modifier from the state pulse; gen_private_actors.Plan.draw_groups), in
+    # proportion below 100 and none without a basis. It no longer raises the throughput of buildings it does not own.
+    # A first guess: +20% at full strength, the size of vanilla's unincorporated-state penalty to infrastructure and
+    # extraction the other way (-20%), twice the mod's directed credit (+10% country-wide). At 0 the generator writes
+    # the family with no lines and the card shows no figure (the concession_draw self-check's fallback). A trading
+    # post on the frontier speeds a colony its home country grows in the same state region (te_pa_post_<type>,
+    # state_colony_growth_speed_mult on that colony's state): a quarter faster, a first guess.
+    "concession_draw": 0.2,
     "post_colony_growth": 0.25,
+    # A concession's pull on the investment AI (second pass § 6.5, "What the host gets"; the owner, 2026-11-29:
+    # "making the investment logic favor locations with concessions might make sense"): at strength 100 under a legal
+    # basis, the ai_value of each firm building type in its state gains this much, for each building group its firm
+    # type draws to (te_pa_pull_<group>, te_pa_cn_pull_full; gen_pa_concession_pull.py), in proportion below 100. A
+    # first guess: two of the engine's base values (1000), between vanilla's +2500 for a building a five-year plan
+    # wants and +4000 for a state's first power plant. At 0 every ai_value is written with no pull line and the state
+    # writes nothing: the build to time the investment pass against.
+    "concession_pull": 2000,
+    # The campaign for a law (the third pass's laws track, docs/superpowers/specs/2026-11-30-pa-third-pass-laws-design.md
+    # L1): the firms' money behind a political movement, or against it, moves its pull on pops in every state of the
+    # country by at most these at its full total (te_pa_camp_mv_full_units): for it, at most +camp_mv_cap_for; against
+    # it, at most -camp_mv_cap_against. One signed modifier a movement type (the generated te_pa_mvmoney_<movement>,
+    # its value camp_mv_cap_for), applied with the signed total over its full figure: up to 1 for, and a total against
+    # scaled by against / for, so down to -0.4 at these sizes (te_pa_mvm_quarter_one, te_pa_camp_mv_against_scale).
+    # The owner, 2026-12-01: "I think the against direction should be fairly weak. The for direction can be
+    # stronger.", and then "maybe we resize to +25%/-10% (i.e. just scale down the against, and less than now)?" So
+    # the size for stays at the 0.25 both had until then (camp_mv_cap), and the size against is 0.10. Vanilla's own
+    # pop-support modifiers run mostly +0.10 to +0.25 and -0.05 to -0.15.
+    "camp_mv_cap_for": 0.25,
+    "camp_mv_cap_against": 0.10,
 }
+
+# The campaign for a law (the third pass's laws track, L1): the movement types whose movement money is left out, for
+# and against, though their pop-support modifier is registered. The owner's standing rule: no mechanic that targets a
+# culture or a religion, so no firm's money moves a movement of a culture's or a religion's own (a minority's rights,
+# a majority's supremacy). The page and the petition box still name such a movement where it opposes a law, and it
+# still blocks a petition (te_pa_mv_backfires) and Labor Peace's law (te_pa_mv_lp_blocks).
+MOVEMENT_MONEY_EXCLUDED = (
+    "movement_cultural_majority",
+    "movement_cultural_minority",
+    "movement_religious_majority",
+    "movement_religious_minority",
+)
+
+# The movement types that host a movement actor (the chassis design § 7.1,
+# docs/superpowers/specs/2026-12-01-pa-actor-chassis-design.md): a political movement of one of these types holds a
+# Private Actors record of its own (S4's attach). Empty until Organized Labor (S5) adds movement_labor. The generated
+# trigger te_pa_gen_ma_hosted reads it; while the debug switch te_pa_ma_debug_on (te_pa_ma_values.txt) is 1 it takes
+# every type the generator knows instead. Never a type of MOVEMENT_MONEY_EXCLUDED (the owner's standing rule: no
+# mechanic that targets a culture or a religion), in play or in debug; test_gen_private_actors.py fails on one. Never a
+# type whose definition picks a culture or a religion for each movement (culture_selection_trigger,
+# religion_selection_trigger: movement_muslim_nationalist, movement_slave_revolt, and movement_hindu_nationalist with
+# them for simplicity, the generator's Plan.ma_keyed, read off the parsed types), since a country can hold more than
+# one movement of such a type and the mirror is keyed by type alone: such types need a key by culture or religion,
+# which the organizations design (docs/superpowers/specs/2026-12-01-pa-organizations-design.md) will give. The
+# generator refuses a type here that te_pa_gen_ma_type_do does not know.
+MA_HOSTED: tuple = ()
+
+# A movement actor's record outlasts its host (the chassis S4, design § 7.4). While the movement lives the record is on
+# it; the country keeps a copy of its lasting state, the mirror, in country variables keyed by the type's key
+# (te_pa_mam_<field without te_pa_>_<type key>, with te_pa_mam_month_<type key> the month it was written), written at
+# the end of every sync of its row (te_pa_row_sync), so a movement gone (disbanded, or lost to an uprising's win) is
+# given back whole when a movement of its type forms again (te_pa_ma_attach). The generator writes the mirror's
+# effects from these lists (te_pa_gen_ma_mirror_write, _read, _clear, te_pa_gen_ma_cw_restore, te_pa_gen_ma_stamps_shift).
+# test_pa_actor_reach.py fails on a record field a movement actor's path writes that is in none of the three lists, so
+# a field the hosted types add (S5) is classed when it is added.
+#
+# The year's tallies (te_pa_tally_year's te_pa_<K>_acc, the year so far, and te_pa_<K>_y, the last turn-year), Favor's
+# among them (te_pa_fv_tally_year).
+MA_TALLIES: tuple = (
+    "inc_ret", "inc_rent", "inc_conc", "inc_relief", "inc_other", "inc_trade", "inc_dues", "inc_conc_hid",
+    "out_points", "out_upkeep", "out_found", "out_camp", "out_tech", "out_labor", "out_abroad", "out_other",
+    "out_rival", "out_secret",
+    "conn_in", "conn_out", "conn_spent", "conn_ev", "conn_secret", "stand_ev",
+    "fv_earned", "fv_petition", "fv_spent", "fv_lost", "fv_fade",
+)
+# Organizations (A1a, the organizations design's § 6.2 and § 21.2): the record's lasting fields. The stage, the month it
+# last changed and the readings running past a line (the hysteresis); the name's part and the armed wing's; the last
+# harm done to it and its month; the holdings' strengths (§ 6.3); the month it was defeated in its movement's uprising
+# and the year after in which a Ban costs no legitimacy (§ 9.2; A1b's Ban reads it); and whether it is in its
+# movement's uprising (te_pa_org_cw: the design's § 6.2 classes it derived, but a record whose movement disbands during
+# the war must come back to the war's end, the defeat at the first month's walk after its return or power through
+# te_pa_org_took_power_mark, so it is mirrored).
+ORG_RECORD_LASTING: tuple = (
+    "te_pa_stage", "te_pa_stage_month", "te_pa_stage_up_n", "te_pa_stage_down_n",
+    "te_pa_org_name", "te_pa_org_wing", "te_pa_org_outrage", "te_pa_org_outrage_month",
+    "te_pa_org", "te_pa_cell", "te_pa_arm",
+    "te_pa_org_defeat_month", "te_pa_org_free_ban_until", "te_pa_org_cw",
+)
+# Read by A1a's militancy terms and ceilings, written by A1b's actions (§ 10.5): mirrored, and the stamps among them
+# moved, from the slice that first reads them, so a wait holds across a disbanding and a rule-off (the ban's month,
+# recognition's, an amnesty's pledge's end, a conviction's month, the fading part of repress, a lost case's immunity,
+# and the months its secret network and armed wing were last exposed, known for three years: § 21.7).
+ORG_RECORD_READ: tuple = (
+    "te_pa_org_banned", "te_pa_org_recog", "te_pa_org_deal_until", "te_pa_org_convict_month",
+    "te_pa_org_repress_pts", "te_pa_org_immune_until", "te_pa_org_cell_known", "te_pa_org_arm_known",
+)
+# Militancy's terms (§ 8.1), in the order the hover lists them: each a value te_pa_ml_<term>_value
+# (common/script_values/te_pa_org_values.txt), written to the record as te_pa_ml_<term> at each quarter and copied to the
+# row as te_pa_r_ml_<term>, so the hover adds up to te_pa_mil before its 0-100 clamp.
+ORG_MIL_TERMS: tuple = (
+    "base", "temper", "voice_ideo", "griev", "lockout", "activism", "enacting", "repress", "outrage", "hardship",
+    "share", "demand", "recog", "deal", "favor", "posture", "defeat", "convict",
+)
+# The lasting set: the record fields a turn or quarter does not derive afresh. An unset field is removed from the
+# mirror, never copied, and a field the mirror lacks is removed from the record it restores, so the record comes back
+# as it was.
+MA_MIRROR_FIELDS: tuple = (
+    # the marker, the record's kind and the turn's countdown; the month the record was made (never shifted)
+    "te_pa_init", "te_pa_kind", "te_pa_turn_in", "te_pa_ma_born",
+    # turns taken, its age in quarters
+    "te_pa_turns", "te_pa_age_q",
+    # the goal held, for its stickiness, and its reason (S5's goals, codes from 301)
+    "te_pa_goal", "te_pa_reason", "te_pa_reason_val", "te_pa_reason_good", "te_pa_reason_law",
+    # the three currencies, Grievance and the Restrained count, the posture and the player's hand on it, Favor
+    "te_pa_funds", "te_pa_conn", "te_pa_stand", "te_pa_griev", "te_pa_restrained_q", "te_pa_posture",
+    "te_pa_posture_hand", "te_pa_fv",
+    *(f"te_pa_{k}_{end}" for k in MA_TALLIES for end in ("acc", "y")),
+    # the holdings' strengths (none until S5)
+    "te_pa_cartel", "te_pa_reg", "te_pa_press", "te_pa_found", "te_pa_town", "te_pa_lab",
+    # the ma_mirror_round_trip self-check's marks (te_pa_ma_suspend): a stamp planted at the suspend, so the stamps'
+    # shift is read in game before a module brings a real stamp; the record's Funds and turns as they were; and how
+    # many of these fields it held
+    "te_pa_ma_sc_month", "te_pa_ma_sc_funds", "te_pa_ma_sc_turns", "te_pa_ma_sc_n",
+    # organizations (A1a): ORG_RECORD_LASTING below, and the stamps A1a's terms read that A1b's actions write
+    *ORG_RECORD_LASTING, *ORG_RECORD_READ,
+)
+# The month stamps among the lasting set: each moves on by the months the record waited, at its attach (the months
+# since the mirror was written) and at the rule's return (te_pa_off_gap, te_pa_resume's movement walk), so a wait or a
+# deadline holds as if no time passed (the owner's rule for game rules: off pauses, on resumes). te_pa_ma_born is not
+# one: it is never shifted. No shared module a movement actor reaches keeps a stamp on it yet; the round trip's own
+# stamp is the one entry until S5 brings a module's.
+MA_MONTH_STAMPS: tuple = (
+    "te_pa_ma_sc_month",
+    # organizations (A1a): the stage's month (a stage is held a year before it falls), the defeat's and the year after
+    # it; and the stamps A1a's terms and ceilings compare with the month that A1b's actions write (an amnesty's
+    # pledge's end, a conviction's month, the months a network and a wing were exposed). The ban's and recognition's
+    # months, a lost case's immunity's end and the last harm's month are mirrored but join this list with the slice
+    # that writes them (A1b; A2 and B for the harm), since A1a reads them only as set or not
+    # (test_private_actors_resume.py holds the list to names some te_pa_ file stamps).
+    "te_pa_stage_month", "te_pa_org_defeat_month", "te_pa_org_free_ban_until",
+    "te_pa_org_deal_until", "te_pa_org_convict_month", "te_pa_org_cell_known", "te_pa_org_arm_known",
+)
+# The fields a turn, a quarter or a sync writes afresh before any reader needs them, so the mirror leaves them out:
+# the turn's readings (§ 7.2), the row and its Funds bar, the quarter's own income and Standing's anchor in force, a
+# spend's sum and whether it was made (te_pa_spend_funds leaves both for its caller, so neither is a temporary), and the
+# strength module's stage, budgets and each holding's price and trend. A holding's ceiling, upkeep, state and starting
+# strength (te_pa_<h>_ceil, _upk, _st, _q0) join when a movement actor holds one (S5): its path does not write them yet.
+# The voice (te_pa_exec) is here, not mirrored (the chassis S4's review): a character reference that waited in the mirror
+# for years came back naming someone long dead. So te_pa_ma_attach drops it, and a record new or restored has no voice
+# and temperaments of 0 until its first turn. A new voice writes no ledger line (344 is kept reserved: the soak of
+# 2026-12-02 found its lines crowding the firms' out of the ledger's 20), so no last voice is kept to compare with.
+MA_DERIVED_FIELDS: tuple = (
+    "te_pa_cond", "te_pa_ma_sup_last", "te_pa_cycle", "te_pa_ma_ig", "te_pa_ig_gov", "te_pa_ig_marginal",
+    "te_pa_exec",
+    "te_pa_bold_t", "te_pa_force", "te_pa_patern", "te_pa_attach", "te_pa_seat", "te_pa_seat_fallback",
+    "te_pa_funds_fill", "te_pa_row", "te_pa_stand_anchor_now", "te_pa_ret_q", "te_pa_spent", "te_pa_spend_amt",
+    "te_pa_st_budget", "te_pa_st_conn_budget", "te_pa_st_bought_q", "te_pa_st_reserve", "te_pa_st_conn_reserve",
+    "te_pa_st_s", "te_pa_st_ceil", "te_pa_st_amt", "te_pa_st_pay",
+    *(f"te_pa_{h}_{part}" for h in ("cartel", "reg", "press", "found", "town", "lab") for part in ("price", "dy")),
+    # organizations (A1a): militancy and each of its terms (te_pa_ml_<term>, ORG_MIL_TERMS), written at each quarter;
+    # its holdings' ceiling, upkeep, state, price, starting strength and trend (the strength module's step and trend,
+    # at each quarter)
+    "te_pa_mil", *(f"te_pa_ml_{t}" for t in ORG_MIL_TERMS),
+    *(f"te_pa_{h}_{part}" for h in ("org", "cell", "arm") for part in ("ceil", "upk", "st", "price", "q0", "dy")),
+)
+# Temporaries the definition that writes one removes before it ends (test_pa_actor_reach.py checks the removal is
+# in the same definition).
+MA_STAGED_FIELDS: tuple = (
+    "te_pa_conn_new", "te_pa_fv_new", "te_pa_inc_amt", "te_pa_st_q0",
+    # organizations (A1a): the stage a change moves from and to, its reason and its ledger line's code, while
+    # te_pa_org_stage_set runs
+    "te_pa_org_from", "te_pa_org_to", "te_pa_org_why", "te_pa_org_verb",
+)
+
+# ---------------------------------------------------------------------------
+# Organizations that represent movements (docs/superpowers/specs/2026-12-01-pa-organizations-design.md, slice A1a)
+# ---------------------------------------------------------------------------
+# A hosted movement of a type the organizations' logic runs for (ORG_BUILT) is represented by an organization: its
+# movement actor's record, with an archetype, a militancy and a stage of four, and holdings (§ 6). The tables below are
+# the design's § 7 and § 8 as data; the generator writes them as script (te_pa_gen_org_*), and test_gen_private_actors.py
+# holds them to the movement types it knows (every type mapped, every exception with its reason, no type mapped by
+# accident: § 18 A1's tests).
+
+# The archetypes (§ 7.2) and their numbers in script (te_pa_gen_org_arch; 0 for a type with no organization).
+ORG_ARCHETYPE_N = {"union": 1, "vanguard": 2, "national": 3, "reform": 4}
+# The flavors of the Vanguard or paramilitary (§ 7.2) and their numbers in script (te_pa_gen_org_flavor; 0 for the other
+# archetypes). The pan-religious type of slice E adds the National organization's flavor "faith" here (§ 7.5).
+ORG_FLAVOR_N = {"vanguard": 1, "paramilitary": 2, "legitimist": 3}
+
+
+@dataclass(frozen=True)
+class OrgFlavor:
+    """A flavor's data columns (§ 7.2): the stage its cells open at (te_pa_gen_org_cell_from), the stage its armed wing
+    opens at (te_pa_gen_org_arm_from), whether that wing marches in the open (not secret: te_pa_gen_org_arm_open), and
+    whom it strikes beyond the state (slice B's verbs read it; recorded here for them)."""
+    cell_from: int
+    arm_from: int
+    arm_open: bool
+    strikes: str
+
+
+# The archetypes with no flavor take ORG_FLAVOR_DEFAULT: cells from Underground, an armed wing from Armed, secret.
+ORG_FLAVOR_DEFAULT = OrgFlavor(cell_from=3, arm_from=4, arm_open=False, strikes="the state")
+ORG_FLAVOR = {
+    "vanguard": OrgFlavor(cell_from=2, arm_from=4, arm_open=False, strikes="firms' holdings, infrastructure"),
+    "paramilitary": OrgFlavor(cell_from=3, arm_from=2, arm_open=True,
+                              strikes="the Union and the left's organizations, their leaders"),
+    "legitimist": OrgFlavor(cell_from=3, arm_from=4, arm_open=False, strikes="the state's presence"),
+}
+
+# The mapping's rule (§ 7.1), as data the generator reads. Step 4's ideology sets: the type's own ideology key
+# (game/common/political_movements/*.txt), never its character ideologies (§ 7.1's last paragraph).
+ORG_RULE_REVOLUTIONARY = ("ideology_socialist_movement", "ideology_communist_movement", "ideology_anarchist_movement",
+                          "ideology_nihilist_movement")
+ORG_RULE_RIGHT = ("ideology_fascist_movement", "ideology_anti_communist_movement", "ideology_reactionary_movement",
+                  "ideology_pro_slavery_movement")
+
+# Every movement type the generator knows, with its archetype and flavor (None for an archetype with none), or None for
+# a type with no organization. test_gen_private_actors.py holds it to gen_private_actors.org_archetype_by_rule: a type
+# whose mapping differs from the rule's must be in ORG_ARCHETYPE_EXCEPTIONS with its reason, and one there must differ.
+ORG_ARCHETYPE: dict = {
+    "movement_labor": ("union", None),
+    # Vanguard or paramilitary, flavor Vanguard (left)
+    "movement_socialist": ("vanguard", "vanguard"),
+    "movement_communist": ("vanguard", "vanguard"),
+    "movement_anarchist": ("vanguard", "vanguard"),
+    "movement_nihilist": ("vanguard", "vanguard"),
+    # flavor Paramilitary (right); the cultural majority's the Supremacist (§ 7.3, the owner's § 26 answer 3)
+    "movement_fascist": ("vanguard", "paramilitary"),
+    "movement_anti_communist": ("vanguard", "paramilitary"),
+    "movement_reactionary": ("vanguard", "paramilitary"),
+    "movement_pro_slavery": ("vanguard", "paramilitary"),
+    "movement_cultural_majority": ("vanguard", "paramilitary"),
+    # flavor Legitimist (dynastic: the exceptions below)
+    "movement_royalist_absolutist": ("vanguard", "legitimist"),
+    "movement_legitimist": ("vanguard", "legitimist"),
+    "movement_orleanist": ("vanguard", "legitimist"),
+    "movement_bonapartist": ("vanguard", "legitimist"),
+    "movement_carlist": ("vanguard", "legitimist"),
+    "movement_miguelist": ("vanguard", "legitimist"),
+    "movement_tokugawa_loyalist": ("vanguard", "legitimist"),
+    "movement_meiji_restorationist": ("vanguard", "legitimist"),
+    # National organization
+    "movement_cultural_minority": ("national", None),
+    "movement_slave_revolt": ("national", None),
+    "movement_religious_minority": ("national", None),
+    "movement_muslim_nationalist": ("national", None),
+    "movement_hindu_nationalist": ("national", None),
+    "movement_india_pan_national": ("national", None),
+    "movement_german_national": ("national", None),
+    "movement_italian_national": ("national", None),
+    "movement_yugoslav_national": ("national", None),
+    "movement_dominican_national": ("national", None),
+    "movement_cossack": ("national", None),
+    # Reform league
+    "movement_anti_slavery": ("reform", None),
+    "movement_royalist_constitutional": ("reform", None),
+    "movement_liberal": ("reform", None),
+    "movement_radical": ("reform", None),
+    "movement_positivist": ("reform", None),
+    "movement_utilitarian": ("reform", None),
+    "movement_land_reform": ("reform", None),
+    "movement_feminist": ("reform", None),
+    "movement_modernizer": ("reform", None),
+    "movement_corporatist": ("reform", None),
+    "movement_minority_rights": ("reform", None),
+    "movement_environmental": ("reform", None),
+    "movement_civil_rights": ("reform", None),
+    "movement_anti_war": ("reform", None),
+    "movement_transhumanist": ("reform", None),
+    # none: the state church, whose body is the Devout interest group (§ 7.3)
+    "movement_religious_majority": None,
+}
+_DYNASTIC = ("Each is a cause to restore a house or a form of rule, not a reform the law can grant in parts; its history "
+             "runs from royalist circles to conspiracies to armed bands in the countryside (the Carlist wars, the "
+             "Bonapartist plots, the shishi of the restoration). Its organization strikes the state, not civilians, and "
+             "not firms (§ 7.3).")
+ORG_ARCHETYPE_EXCEPTIONS = {
+    "movement_royalist_absolutist": _DYNASTIC,
+    "movement_legitimist": _DYNASTIC,
+    "movement_orleanist": _DYNASTIC,
+    "movement_bonapartist": _DYNASTIC,
+    "movement_carlist": _DYNASTIC,
+    "movement_miguelist": _DYNASTIC,
+    "movement_tokugawa_loyalist": _DYNASTIC,
+    "movement_meiji_restorationist": _DYNASTIC,
+    "movement_cossack": ("A host's autonomy and its estate's privileges, with a secession of its own in vanilla where no "
+                         "primary culture is East Slavic or Cossack: a people's cause, so a National organization, one a "
+                         "country (§ 7.3)."),
+}
+# Kept on the default rule on purpose (§ 7.3, "noted"): the test treats them as the rule's.
+ORG_ARCHETYPE_NOTED = {
+    "movement_royalist_constitutional": "A constitutional monarchy is a law, pursued as one: a Reform league.",
+    "movement_corporatist": ("A corporate state is a constitutional program, and the paramilitary road is the fascist "
+                             "type's: a Reform league."),
+}
+
+# The base militancy by type (§ 8.1, the owner's change of 2026-12-01: "perhaps different ideologies get a minor boost
+# to militancy, so vanguardist or fascists are more likely to be militant, all else equal, versus socialists?"), within
+# 10 points of the flavor's one figure before (ORG_BASE_WAS), each archetype's order the design's, held by a test. The
+# pan-religious type of slice E takes 17.
+ORG_BASE_WAS = {("union", None): 10, ("vanguard", "vanguard"): 30, ("vanguard", "paramilitary"): 25,
+                ("vanguard", "legitimist"): 20, ("national", None): 15, ("reform", None): 5}
+ORG_BASE = {
+    "movement_labor": 10,
+    "movement_nihilist": 34, "movement_anarchist": 32, "movement_communist": 30, "movement_socialist": 22,
+    "movement_fascist": 30, "movement_cultural_majority": 27, "movement_pro_slavery": 25, "movement_reactionary": 20,
+    "movement_anti_communist": 20,
+    "movement_carlist": 25, "movement_meiji_restorationist": 23, "movement_tokugawa_loyalist": 23,
+    "movement_miguelist": 22, "movement_bonapartist": 20, "movement_royalist_absolutist": 18,
+    "movement_legitimist": 18, "movement_orleanist": 15,
+    "movement_slave_revolt": 22, "movement_yugoslav_national": 17, "movement_cultural_minority": 15,
+    "movement_dominican_national": 15, "movement_cossack": 15, "movement_hindu_nationalist": 15,
+    "movement_muslim_nationalist": 15, "movement_italian_national": 14, "movement_india_pan_national": 12,
+    "movement_german_national": 10, "movement_religious_minority": 10,
+    "movement_land_reform": 9, "movement_anti_slavery": 8, "movement_radical": 8, "movement_corporatist": 7,
+    "movement_feminist": 6, "movement_modernizer": 5, "movement_minority_rights": 5, "movement_civil_rights": 5,
+    "movement_environmental": 5, "movement_liberal": 4, "movement_royalist_constitutional": 3, "movement_positivist": 3,
+    "movement_transhumanist": 3, "movement_utilitarian": 3, "movement_anti_war": 0,
+}
+
+# The voice's ideology (§ 8.1, the owner's change): a small signed term of its own, the character ideology of the voice
+# (game/common/ideologies/01_character_ideologies.txt and the mod's); every ideology not listed reads 0. A voice holds one
+# ideology; the generated value tests the largest in size first, so one with two would read the larger.
+ORG_VOICE_IDEOLOGY = {
+    "ideology_vanguardist": 5, "ideology_anarchist": 5, "ideology_nihilist": 5, "ideology_fascist": 5,
+    "ideology_communist_leader": 3, "ideology_ethno_nationalist": 3, "ideology_jingoist_leader": 3,
+    "ideology_integralist": 3, "ideology_despotic_utopian": 3, "ideology_anti_colonialist_leader": 3,
+    "ideology_authoritarian": 2, "ideology_slaver": 2, "ideology_shojoi": 2, "ideology_carlist": 2,
+    "ideology_carlist_2": 2,
+    "ideology_liberal_leader": -2, "ideology_market_liberal": -2, "ideology_utilitarian_leader": -2,
+    "ideology_royalist": -2, "ideology_humanitarian_royalist": -2,
+    "ideology_moderate": -3, "ideology_reformer": -3, "ideology_humanitarian": -3,
+    "ideology_pacifist": -5,
+}
+
+# The lines by archetype and flavor (§ 8.3): militancy at which it reaches Militant, Underground and Armed.
+ORG_LINES = {
+    ("union", None): (30, 55, 80),
+    ("vanguard", "vanguard"): (25, 45, 70),
+    ("vanguard", "paramilitary"): (25, 50, 70),
+    ("vanguard", "legitimist"): (30, 50, 75),
+    ("national", None): (30, 55, 75),
+    ("reform", None): (35, 60, 85),
+}
+
+# The types whose organization carries violence against civilians at Armed (§ 13.3; the owner's of 2026-12-01: the
+# Paramilitary flavor's types whose program is a hierarchy of peoples). Slice B builds the verb; the column is here.
+ORG_CIVILIAN_VIOLENCE = ("movement_fascist", "movement_pro_slavery", "movement_cultural_majority")
+# The types whose organization may, rarely, strike the ruler or the heir (§ 10.10, the owner's of 2026-12-01: "I might
+# include that but rarely, and suppressed strongly by police and intelligence laws"): the anarchists and nihilists, the
+# Legitimist flavor, every National organization. Slices B and C build it; the column is here.
+ORG_REGICIDE = (
+    "movement_anarchist", "movement_nihilist",
+    "movement_royalist_absolutist", "movement_legitimist", "movement_orleanist", "movement_bonapartist",
+    "movement_carlist", "movement_miguelist", "movement_tokugawa_loyalist", "movement_meiji_restorationist",
+    "movement_cultural_minority", "movement_slave_revolt", "movement_religious_minority",
+    "movement_muslim_nationalist", "movement_hindu_nationalist", "movement_india_pan_national",
+    "movement_german_national", "movement_italian_national", "movement_yugoslav_national",
+    "movement_dominican_national", "movement_cossack",
+)
+
+# The types the organizations' logic runs for (§ 21.3: te_pa_gen_org_built), a slice at a time: A the Union; B the
+# Vanguard or paramilitary's 17; C the National organization's 11; D the Reform league's 15; E the pan-religious type. A
+# type hosted outside it (under the debug switch every hostable type is hosted) is a bare movement actor: no militancy,
+# stage, holding or name.
+ORG_BUILT: tuple = ("movement_labor",)
+# The hosting guard (§ 21.3), in place of the firms' movement-money list (MOVEMENT_MONEY_EXCLUDED, which stays the firms'
+# list, so firms never fund the supremacist movement): a type never hosted, in play or in debug. The state church's
+# movement has no organization (§ 7.3).
+MA_NEVER_HOSTED: tuple = ("movement_religious_majority",)
+# Types not hosted yet, each with the slice that hosts it: the cultural majority's organization is the identity bar's
+# hardest case, and waits for slice B, after the identity audit has merged (§ 7.3). The types a country can hold more
+# than one movement of (a culture or a religion picked for each: Plan.ma_keyed) are not hosted by type at all; slice C
+# hosts them through the identity slots (§ 14).
+MA_HOST_WAITS = {"movement_cultural_majority": "slice B (§ 7.3): hosted by type once the identity audit has merged"}
+
+
+@dataclass(frozen=True)
+class OrgNamePart:
+    """A name's part (§ 12.3, § 21.13), one of an append-only list: its number is its place from 1 (te_pa_org_name,
+    te_pa_org_wing hold it), so a reordered or remapped type renames nothing. ``template``: "adj" ([Adj] <part>),
+    "adj_short" ([Adj] <short> <part>), "short" (<short> <part>) or "who" ([Who] <part>, slice C). ``wing``: an armed
+    wing's part (te_pa_org_wing) rather than the organization's. ``from_year``, ``to_year``: the years it can be drawn
+    in (0: no bound)."""
+    text: str
+    archetype: str
+    flavor: str | None
+    template: str
+    wing: bool = False
+    from_year: int = 0
+    to_year: int = 0
+
+
+# Append only (a test holds the first entries' texts to their places). The parts that misread are left out (§ 12.3);
+# the deny list (scripts/generators/data/org_name_denylist.txt) holds out real organizations' names, and a part that
+# renders one is changed, never excluded for a country or a culture (§ 12.4).
+ORG_NAME_PARTS: tuple = (
+    # 1-8 the Union. Parts 1 and 4 were changed in place before any save stored a number (nothing is hosted on main):
+    # the design's "Labor Federation" rendered "American Labor Federation", the American Federation of Labor's words
+    # in another order, and its "Confederation of Labor", then A1a's "Labor Confederation", the Italian General
+    # Confederation of Labour's less a word (the deny-list test reads words in any order since the review of #2249)
+    OrgNamePart("Labor Assembly", "union", None, "adj"),
+    OrgNamePart("Workers' Alliance", "union", None, "adj"),
+    OrgNamePart("Trades Council", "union", None, "adj"),
+    OrgNamePart("Trades Confederation", "union", None, "adj"),
+    OrgNamePart("Union of Trades", "union", None, "adj"),
+    OrgNamePart("Workers' Defense Corps", "union", None, "adj", wing=True),
+    OrgNamePart("Workers' Guards", "union", None, "adj", wing=True, from_year=1900),
+    OrgNamePart("Workers' Self-Defense", "union", None, "adj", wing=True),
+    # 9-15 the Vanguard (slice B)
+    OrgNamePart("League", "vanguard", "vanguard", "adj_short"),
+    OrgNamePart("Party", "vanguard", "vanguard", "adj_short"),
+    OrgNamePart("Revolutionary Committee", "vanguard", "vanguard", "adj"),
+    OrgNamePart("Workers' Vanguard", "vanguard", "vanguard", "adj"),
+    OrgNamePart("People's Brigades", "vanguard", "vanguard", "adj", wing=True),
+    OrgNamePart("Fighting Detachments", "vanguard", "vanguard", "adj", wing=True),
+    OrgNamePart("Combat Organization", "vanguard", "vanguard", "adj_short", wing=True),
+    # 16-22 the Paramilitary (slice B)
+    OrgNamePart("Patriotic League", "vanguard", "paramilitary", "adj"),
+    OrgNamePart("Veterans' Association", "vanguard", "paramilitary", "adj"),
+    OrgNamePart("Defense League", "vanguard", "paramilitary", "adj_short"),
+    OrgNamePart("Order", "vanguard", "paramilitary", "adj_short"),
+    OrgNamePart("Volunteer Corps", "vanguard", "paramilitary", "adj", wing=True),
+    OrgNamePart("Volunteer Legions", "vanguard", "paramilitary", "adj", wing=True),
+    OrgNamePart("Patriotic Militia", "vanguard", "paramilitary", "adj", wing=True),
+    # 23-28 the Legitimist (slice B)
+    OrgNamePart("Circles", "vanguard", "legitimist", "adj_short"),
+    OrgNamePart("Committee", "vanguard", "legitimist", "adj_short"),
+    OrgNamePart("Society", "vanguard", "legitimist", "adj_short"),
+    OrgNamePart("League", "vanguard", "legitimist", "adj_short"),
+    OrgNamePart("Volunteers", "vanguard", "legitimist", "short", wing=True),
+    OrgNamePart("Partisans", "vanguard", "legitimist", "short", wing=True),
+    # 29-36 the National organization (slice C)
+    OrgNamePart("National Union", "national", None, "who"),
+    OrgNamePart("People's Council", "national", None, "who"),
+    OrgNamePart("Association", "national", None, "who"),
+    OrgNamePart("Rights League", "national", None, "who"),
+    OrgNamePart("National Assembly", "national", None, "who", from_year=1900),
+    OrgNamePart("Volunteer Army", "national", None, "who", wing=True, to_year=1900),
+    OrgNamePart("Liberation Army", "national", None, "who", wing=True, from_year=1900),
+    OrgNamePart("Freedom Fighters", "national", None, "who", wing=True, from_year=1945),
+    # 37-41 the Reform league (slice D)
+    OrgNamePart("League", "reform", None, "adj_short"),
+    OrgNamePart("Society", "reform", None, "adj_short"),
+    OrgNamePart("Association", "reform", None, "adj_short"),
+    OrgNamePart("Union", "reform", None, "adj_short"),
+    OrgNamePart("Defense Corps", "reform", None, "adj_short", wing=True),
+)
+# A movement type with no short name in vanilla (§ 21.13): the generator writes te_pa_org_short_<type> from its own key
+# where vanilla has one ($movement_<type>_short$), and from these where it has none.
+ORG_SHORT_NAMES = {"movement_carlist": "Carlist", "movement_miguelist": "Miguelist"}
+
+# The concession's pull on vanilla's buildings (gen_pa_concession_pull.py): False writes its INJECT file with no
+# INJECT in it, the fallback if the engine turns out to sum an INJECTed ai_value with vanilla's field rather than
+# replace it (docs/testing/private-actors-playtest.md). The mod's own buildings keep their pull either way.
+CONCESSION_PULL_VANILLA = True
 
 # Concessions abroad (Task 9, § 7.1): a good whose main maker by gen_private_actors.goods_producers' rule (most of a
 # building's output value, then the earliest open) is not where a firm would look for it. Hardwood is a by-product of
@@ -255,10 +712,11 @@ FEATURES = {
 # ---------------------------------------------------------------------------
 
 # Each reads a variable a later task writes (the plan's Storage table), guarded so it reads as false (or, for
-# "small", as true) while the variable is unset.
+# "small", as true) while the variable is unset. "big" and "small" read Market Power (second pass § 6.2), through
+# its reader te_pa_v_power, which reads the share while the power is unset and 0 while both are, so "small" holds.
 CONDITIONS = {
-    "big": "has_variable = te_pa_share var:te_pa_share >= te_pa_gen_big_share",
-    "small": "trigger_if = { limit = { has_variable = te_pa_share } var:te_pa_share < te_pa_gen_big_share }",
+    "big": "te_pa_v_power >= te_pa_gen_big_share",
+    "small": "te_pa_v_power < te_pa_gen_big_share",
     "utility": "OR = { var:te_pa_g_f_infrastructure ?= 1 var:te_pa_g_f_power ?= 1 }",
     "favored": "var:te_pa_posture ?= 1",
     "not_favored": "NOT = { var:te_pa_posture ?= 1 }",
@@ -317,6 +775,13 @@ def campaign(weight: float) -> Term:
     return Term("campaign", weight)
 
 
+def trade(protection: int) -> Term:
+    """The firm's protection stance (te_pa_trade_stance_value, -2 to 2), signed by the move to a trade policy at
+    `protection` on TRADE_POLICIES' axis from the one in force: + toward more protection, - toward less, 0 for the
+    policy in force itself."""
+    return Term("trade", 1, protection)
+
+
 def row(*terms: Term, why: str) -> Row:
     return Row(tuple(terms), why)
 
@@ -328,7 +793,11 @@ def none(why: str) -> Row:
 # Groups § 8.1 leaves out on purpose, with the reason; the test reads these so a covered group is never dropped
 # by accident.
 EXCLUDED_LAW_GROUPS = {
-    "lawgroup_trade_policy": "Read from the market (§ 8.1's first bullet): Task 2's hand-written values.",
+    "lawgroup_trade_policy": (
+        "Read from the market (§ 8.1's first bullet): the policy in force and one being enacted closed to trade are "
+        "Task 2's hand-written burden values; the policies a firm may ask for are TRADE_POLICIES' candidates, whose "
+        "stance is the firm's protection stance signed by the move (the owner, 2026-11-29), numbered after the table."
+    ),
 }
 
 # The labor laws (Task 6, § 9): the groups whose laws a firm seeking Labor Peace petitions for (§ 8.4: "Labor peace
@@ -646,6 +1115,128 @@ LAW_TABLE = {
     },
 }
 
+# ---------------------------------------------------------------------------
+# Issue #2188: the laws that, enacted, would outlaw a cartel a firm holds or take its monopoly charter (§ 6.4's stall),
+# and for which firm. Where one holds, the firm's side on that law is against it (CARTEL_SIDE), whatever LAW_TABLE
+# gives it: a small firm reads +1 on Antitrust Enforcement, but one holding a monopoly charter (its cartel never ended
+# by its Market Power, so the firm can be small) would lose the charter to it. Its side (the generated
+# te_pa_gen_side_<law>) is what every reader that counts it for or against a law reads: the sides on the law being
+# enacted, a stall and a speed, the goal's pressure from the law being enacted and its reason, the petition's sides,
+# the law tooltip's Firms block, the law it would campaign or petition for. The kinds
+# (te_pa_gen_outlaws_cartel_<law>, company scope, a cartel held: te_pa_cartel above 0):
+#   any        it bans every cartel (te_pa_cartel_banned), chartered or not;
+#   lawful     it ends an unchartered cartel the law in force allows (te_pa_cartel_lawful). A charter keeps a cartel
+#              lawful under every law but the bans (te_pa_cartel_lawful's charter clause; te_pa_cartel_quarter never
+#              ends a chartered cartel), so a chartered cartel is never this kind's: its threat is the charter's own,
+#              the monopoly kind below;
+#   utility    the same, only in infrastructure and utilities (te_pa_cartel_utility);
+#   unfavored  the same, only for a firm not Favored (te_pa_posture 1);
+#   monopoly   a law that forbids monopolies (country_forbid_monopoly_bool, MONOPOLY_FORBIDDING) takes a chartered
+#              firm's charter, which is the engine's own monopoly on its building type (add_company_monopoly,
+#              te_pa_gen_charter_grant). A law can be of two kinds (Antitrust Enforcement: lawful and monopoly).
+# te_pa_law_threatens_cartel (te_pa_trust_triggers.txt), the law being enacted, reads the same tables through
+# te_pa_gen_enacting_outlaws_cartel.
+# ---------------------------------------------------------------------------
+
+CARTEL_OUTLAWING = {
+    "law_command_cooperative_economy": "any",
+    "law_command_economy": "any",
+    "law_cooperative_ownership": "any",
+    "law_trust_busting": "lawful",
+    "law_regulated_utilities": "utility",
+    "law_dirigisme": "unfavored",
+}
+# The laws whose modifier carries country_forbid_monopoly_bool: the mod's Antitrust Enforcement (common/laws/
+# extra_laws.txt) and vanilla's Laissez-Faire. test_pa_cartel_side.py holds this to the laws that carry it, read from
+# the mod's laws and vanilla_parsed/common/laws.json, so a new one cannot be missed.
+MONOPOLY_FORBIDDING = ("law_trust_busting", "law_laissez_faire")
+CARTEL_OUTLAWING_TESTS = {
+    "any": (),
+    "lawful": ("te_pa_cartel_lawful = yes", "NOT = { has_variable = te_pa_charter }"),
+    "utility": ("te_pa_cartel_lawful = yes", "NOT = { has_variable = te_pa_charter }", "te_pa_cartel_utility = yes"),
+    "unfavored": ("te_pa_cartel_lawful = yes", "NOT = { has_variable = te_pa_charter }",
+                  "NOT = { var:te_pa_posture ?= 1 }"),
+    "monopoly": ("has_variable = te_pa_charter",),
+}
+
+
+def cartel_threat_kinds(law: str) -> tuple:
+    """The kinds under which the law, enacted, would outlaw a firm's cartel or take its charter: CARTEL_OUTLAWING's,
+    then the monopoly kind for a law of MONOPOLY_FORBIDDING; empty for any other law."""
+    kinds = (CARTEL_OUTLAWING[law],) if law in CARTEL_OUTLAWING else ()
+    return kinds + (("monopoly",) if law in MONOPOLY_FORBIDDING else ())
+# A firm's side on a law that would outlaw its cartel or take its charter: the most against, where the state knows of
+# the cartel (a chartered one always is). With a cartel the state does not know of, the firm stays out of it (at most
+# neutral): the side shows on the law's tooltip and in the firm's row, and against would give the cartel away.
+CARTEL_SIDE = -2
+CARTEL_SIDE_SECRET = 0
+
+# ---------------------------------------------------------------------------
+# The trade policies a firm may ask for (the owner, 2026-11-29, on A Friendly Law becoming the most common goal: "I
+# think this is fine as long as the law can be sufficiently dynamic - labor laws sometimes, but also economic laws
+# (e.g. interventionism -> laisse faire), anti-monopoly laws, trade laws (free trade for exporters, protectionism for
+# industry serving domestic markets), etc.")
+# ---------------------------------------------------------------------------
+
+TRADE_POLICY_GROUP = "lawgroup_trade_policy"
+# The economic system's group: L7 of the third pass's laws track (te_pa_camp_law_allowed) reads its laws as a family
+# (te_pa_gen_law_n_econ_system) beside the labor groups' (te_pa_gen_law_n_labor).
+ECONOMIC_SYSTEM_GROUP = "lawgroup_economic_system"
+
+
+@dataclass(frozen=True)
+class TradePolicy:
+    protection: int    # its place on the firm's protection axis: 0 the freest; higher shields home industry more
+    candidate: bool    # a firm may ask for it (a closed policy, which would end the firm's own trade, never)
+    why: str           # what in the law's effects and loc the place rests on
+    # A candidate a firm may ask for only while a closed policy (candidate False) is in force: the open-law trigger
+    # (te_pa_gen_law_open_<law>) reads one of them in force, for every country
+    only_from_closed: bool = False
+
+
+# Every law of lawgroup_trade_policy in the merged data (vanilla's six; the mod adds or renames none), placed on one
+# axis, how far the policy shields the home market's industry from the world, read from its modifiers (1.15.2) and
+# its description. A candidate's stance for a firm is the firm's protection stance (+1 an output the market imports,
+# -1 an output it exports, -0.5 an input it imports, -2 to 2), signed by the move from the policy in force: + toward
+# a higher place, - toward a lower one. The candidates are numbered after the law table, in this order (54, 55, 56
+# when the table holds 53 laws). Mercantilism is open only from a closed policy (only_from_closed), so an exporter
+# under Protectionism or Mercantilism asks for Free Trade, a firm whose output the market imports under Free Trade or
+# Mercantilism for Protectionism, and an exporter under Isolationism or a variant draws among all three. Among equal
+# stances the law pick draws (te_pa_gen_law_pick_open), so a policy is named as often as a law of the table tied with it.
+# test_gen_private_actors.py holds this to the data, as it holds the law table.
+TRADE_POLICIES = {
+    "law_free_trade": TradePolicy(0, True, (
+        "No import or export tariff, trade advantage +25%; its description: \"the free exchange of goods must not be "
+        "impeded\". The freest: an exporter's, or a firm that imports its inputs."
+    )),
+    "law_protectionism": TradePolicy(2, True, (
+        "Import and export tariffs +50%; its description: \"our industries must be protected from the depredations of "
+        "foreign market actors\". The most shielding of the open policies: a firm whose output the market imports."
+    )),
+    "law_mercantilism": TradePolicy(1, True, (
+        "Import tariff +50% and import advantage -25%, but export tariff only +20% and export advantage +25%; its "
+        "description: \"an export-focused economy\". It shields the home market as much as Protectionism and "
+        "favors its exporters, so it sits between Free Trade and Protectionism. A candidate only from a closed "
+        "policy (a reviewer's finding and the coordinator's call, 2026-11-29): vanilla's AI enacts it from neither "
+        "open policy (its ai_will_do: NOR Protectionism, Free Trade), so an AI government that took up a petition for "
+        "it there broke the pledge every time; and from an open policy it tied with the other open one at every move, "
+        "so the draw made a firm's ask a coin toss between two different policies."
+    ), only_from_closed=True),
+    "law_isolationism": TradePolicy(3, False, (
+        "Disallows trade (country_disallow_trade_bool): a firm never asks for a policy that would end its own trade. "
+        "In force or being enacted it is read as a protective burden (te_pa_trade_burden_value, "
+        "te_pa_trade_enacting_burden_value), and from it every open policy is a freer move."
+    )),
+    "law_canton_system": TradePolicy(3, False, (
+        "Isolationism's variant (its description), trade only through one coastal state "
+        "(country_disallow_trade_outside_canton_bool, trade capacity -25%): never asked for, read as Isolationism."
+    )),
+    "law_sakoku": TradePolicy(3, False, (
+        "Isolationism's variant (its description), trade only through a few ports "
+        "(country_disallow_trade_outside_kyushu_bool, trade capacity -75%): never asked for, read as Isolationism."
+    )),
+}
+
 # The open-law reading (could the country move to this law?) is `law_is_available` on the country's law
 # object. Whether that reads a law's can_enact is unverified, so a covered law with a can_enact block gets its
 # trigger mirrored here, read beside it. test_gen_private_actors.py fails on a covered law with a can_enact and
@@ -655,6 +1246,66 @@ CAN_ENACT_MIRROR = {
     "law_command_economy": "te_cred_leads_consortium = no",
     "law_factory_councils": "is_revolutionary = yes",
     "law_managed_fossil_phaseout": "rt_ministry_funded_for_phaseout = yes",
+}
+
+# An AI country enacts a law only while the law's ai_will_do holds (vanilla's common/laws/readme.md: the AI may not
+# enact a law if "ai_will_do evaluates to false"), and script starts no enactment for a pledge, so an AI government
+# that takes up a petition for a law its ai_will_do rules out breaks the pledge every time (a reviewer's finding
+# for Mercantilism, the coordinator's call for every law, 2026-11-29). Each law of the catalog (the law table's and the trade candidates) with an ai_will_do has it mirrored
+# here as written in the merged data, country scope, as the generated te_pa_gen_law_ai_will_<law>; an AI government
+# stands aside from a petition for one whose mirror is false (te_pa_gen_law_n_ai_rules_out, te_pa_ai_withhold_law,
+# reason 17). test_gen_private_actors.py parses each line and compares it with the law's ai_will_do in the merged data,
+# so a vanilla patch that changes one, adds one or drops one fails until this is brought level. Every ai_will_do of
+# the catalog is a plain trigger (none is a weight; the weights are each law's ai_enact_weight_modifier, left alone).
+# Laws whose stance is never above 0 (Traditionalism, Command Economy, Restricted Child Labor, Corporatized Unions,
+# Factory Councils) are never asked for today; their lines cost nothing and keep the rule whole if a term changes.
+AI_WILL_DO_MIRROR = {
+    "law_traditionalism": "always = no",
+    "law_agrarianism": "OR = { has_law_or_variant = law_type:law_traditionalism literacy_rate < 0.4 }",
+    "law_industry_banned": "OR = { has_law_or_variant = law_type:law_traditionalism literacy_rate < 0.4 }",
+    "law_extraction_economy": "always = no",
+    "law_command_economy": (
+        "calc_true_if = { amount >= 2 has_law_or_variant = law_type:law_technocracy "
+        "has_law_or_variant = law_type:law_council_republic has_law_or_variant = law_type:law_corporate_state "
+        "ruler = { law_stance = { law = law_type:law_command_economy value >= approve } } }"
+    ),
+    "law_child_labor_allowed": "exists = ruler ruler = { has_ideology = ideology:ideology_market_liberal }",
+    "law_restricted_child_labor": (
+        "OR = { has_law_or_variant = law_type:law_child_labor_allowed "
+        "AND = { exists = ruler ruler = { has_ideology = ideology:ideology_market_liberal } } }"
+    ),
+    "law_guild_system": (
+        "NOT = { has_technology_researched = corporatism } any_interest_group = { is_in_government = yes "
+        "leader ?= { OR = { has_ideology = ideology:ideology_traditionalist "
+        "has_ideology = ideology:ideology_traditionalist_minoritarian has_ideology = ideology:ideology_legitimist } } }"
+    ),
+    "law_corporatized_unions": (
+        "any_interest_group = { is_in_government = yes "
+        "law_enactment_stance = { law = law_type:law_corporatized_unions value > neutral } }"
+    ),
+    "law_factory_councils": "always = no",
+    "law_mercantilism": (
+        "NOR = { has_law_or_variant = law_type:law_protectionism has_law_or_variant = law_type:law_free_trade }"
+    ),
+}
+
+# ---------------------------------------------------------------------------
+# The generator's earlier versions the present numbering strictly extends
+# ---------------------------------------------------------------------------
+
+# te_pa_gen_version (Plan.version) is a CRC of every list the generator numbers: the company types, the goods, the
+# sectors' technologies, the researchable technologies, the laws, the building types and the interest groups. A
+# firm, a country and a state keep the version their numbers were written under, and a stale one lapses what an old
+# number names (te_pa_gen_ver_check, te_pa_gen_ver_state). A version listed here, with the count of laws it numbered,
+# is one the present numbering strictly extends: every other list unchanged and laws only appended after that count,
+# so every number written under it names the same thing now. A mark holding one is re-stamped and its firms assessed
+# afresh, with nothing lapsed (the generated te_pa_gen_ver_compatible). The generator checks each entry (the present
+# lists, the laws cut to the count, must hash to it) and writes none that is not, so a save stamped with it gets the
+# full treatment; test_gen_private_actors.py fails on such an entry, so it is dropped here the moment anything is
+# renumbered. A reviewer found the lapse on 2026-11-29; the owner decided on 2026-11-29 that a pledge is kept even while the game rule is off;
+# losing every pledge to an update that renumbers nothing would go against that.
+COMPATIBLE_VERSIONS = {
+    77877: 53,  # laws 54 to 56 (Free Trade, Protectionism, Mercantilism) appended on 2026-11-29; 1 to 53 unchanged
 }
 
 # ---------------------------------------------------------------------------
@@ -778,6 +1429,95 @@ NEUTRAL_IDEOLOGIES = {
 }
 
 # ---------------------------------------------------------------------------
+# Standing's political climate (second pass § 6.7; the owner's, 2026-11-29)
+# ---------------------------------------------------------------------------
+
+# A firm's resting Standing gains the home country's political climate: the clout of the interest groups friendly to
+# business less the clout of those hostile to it (te_pa_sn_climate_value). A group named here counts by its type,
+# whoever leads it: +1 friendly, -1 hostile, with the reason. Every other group counts by its leader's ideology
+# (IDEOLOGY_BUSINESS). The generator writes the two interest-group triggers from both tables
+# (te_pa_gen_ig_business_friendly, te_pa_gen_ig_business_hostile).
+IG_BUSINESS = {
+    "ig_industrialists": (1, "The owners of industry: what helps a firm's public name helps them."),
+    "ig_petty_bourgeoisie": (1, "Shopkeepers and small proprietors: property and enterprise are their creed."),
+    "ig_trade_unions": (-1, "Organized labor: the firm's workers' case against it, whoever leads them."),
+}
+
+# Every character ideology (vanilla's and the mod's), as a leader of some other group: +1 market-liberal (the group
+# is friendly to business), -1 socialist (hostile), 0 neither, with the reason, read from the ideology's stances on
+# the economic system, labor rights and antitrust laws (the merged data, 2026-11-29). test_gen_private_actors.py
+# fails on a character ideology missing here, and on a key that is no character ideology.
+IDEOLOGY_BUSINESS = {
+    "ideology_market_liberal": (1, "Strongly approves Laissez-Faire and Freedom of Contract, strongly disapproves "
+                                   "Worker Protections: the market-liberal creed itself."),
+    "ideology_corporate": (1, "Strongly approves Laissez-Faire and Unregulated Banking: the corporation's own creed."),
+    "ideology_orleanist": (1, "Strongly approves Laissez-Faire and Free Trade: the bourgeois monarchy's program."),
+    "ideology_communist_leader": (-1, "Strongly approves the Command and Cooperative Economy and a pro-labor "
+                                      "Ministry of Labor, strongly disapproves Freedom of Contract."),
+    "ideology_vanguardist": (-1, "Strongly approves the Command Economy and the Command and Cooperative Economy."),
+    "ideology_anarchist": (-1, "Strongly approves Cooperative Ownership, strongly disapproves Laissez-Faire."),
+    "ideology_state_socialist": (-1, "Strongly approves the Command Economy and Worker Protections, strongly "
+                                     "disapproves Laissez-Faire."),
+    "ideology_utopian": (-1, "Strongly approves Cooperative Ownership and Worker Protections, strongly disapproves "
+                             "Laissez-Faire: the utopian socialists."),
+    "ideology_abolitionist": (0, "Against slavery and serfdom, not against owners of industry."),
+    "ideology_anti_colonialist_leader": (0, "Against empire abroad; no stance on the economic system."),
+    "ideology_authoritarian": (0, "A view of the state's power, with no stance on the economic system."),
+    "ideology_bonapartist": (0, "Strongly approves Interventionism: the state steers business, it doesn't oppose it."),
+    "ideology_carlist": (0, "Strongly approves Traditionalism: for the old order, not for or against industry's owners."),
+    "ideology_carlist_2": (0, "Strongly approves Agrarianism: for the land, not for or against industry's owners."),
+    "ideology_child": (0, "A child leads no interest group."),
+    "ideology_corporatist_leader": (0, "Strongly approves Corporatized Unions: owners and workers bound together "
+                                       "under the state, neither side's."),
+    "ideology_despotic_utopian": (0, "A dream of a perfect order, with no stance on the economic system."),
+    "ideology_environmentalists": (0, "Disapproves Laissez-Faire and strongly disapproves the Extraction Economy: "
+                                      "against some industries, not a socialist creed."),
+    "ideology_ethno_nationalist": (0, "A creed of the nation, with no stance on the economic system."),
+    "ideology_fascist": (0, "Strongly approves Corporatized Unions and directed credit: the state over both sides."),
+    "ideology_feminist": (0, "Women's rights, with no stance on the economic system."),
+    "ideology_humanitarian": (0, "Care for the suffering, with no stance on the economic system."),
+    "ideology_humanitarian_royalist": (0, "As the humanitarian's, under a crown."),
+    "ideology_ilustrado_leader": (0, "An educated reformist elite's nationalism, with no stance on the economic system."),
+    "ideology_integralist": (0, "Strongly approves Corporatized Unions: a Catholic corporatism, neither side's."),
+    "ideology_jacksonian_democrat": (0, "A creed of the common man's vote and patronage, with no stance on the "
+                                        "economic system."),
+    "ideology_jingoist_leader": (0, "A creed of war and glory, with no stance on the economic system."),
+    "ideology_land_reformer": (0, "Strongly approves Peasant Proprietorship: against the landlords, not industry's "
+                                  "owners."),
+    "ideology_legitimist": (0, "A dynastic claim, with no stance on the economic system."),
+    "ideology_liberal_leader": (0, "Constitutional liberalism: its stances are on rights and votes, not the economic "
+                                   "system."),
+    "ideology_luddite": (0, "Strongly approves Industry Banned: against machines, not for the workers' ownership; "
+                            "the owner's climate counts socialist leaders only."),
+    "ideology_miguelist": (0, "Strongly approves Traditionalism: for the old order, as the Carlist's."),
+    "ideology_miguelist_2": (0, "Strongly approves Agrarianism: for the land, as the second Carlist's."),
+    "ideology_mitogaku": (0, "Approves Interventionism: a state that builds the nation's industry."),
+    "ideology_moderate": (0, "The middle of the road."),
+    "ideology_modernizer_leader": (0, "Approves Interventionism: a state that builds the nation's industry."),
+    "ideology_multicultural": (0, "A creed of citizenship, with no stance on the economic system."),
+    "ideology_multicultural_inclusive": (0, "As the multiculturalist's."),
+    "ideology_nihilist": (0, "Rejects every creed, this one too."),
+    "ideology_optimist_transhumanist": (0, "A creed of human change, with no stance on the economic system."),
+    "ideology_pacifist": (0, "A creed of peace, with no stance on the economic system."),
+    "ideology_positivist": (0, "Order and progress through science, with no stance on the economic system."),
+    "ideology_protectionist": (0, "Strongly approves Protectionism and approves Interventionism: it shelters "
+                                  "business, it doesn't oppose it."),
+    "ideology_radical": (0, "Approves Trust Busting and strongly disapproves the Command and Cooperative Economy: "
+                            "against monopoly, not against owners."),
+    "ideology_reformer": (0, "Approves Trust Busting and strongly disapproves the Command and Cooperative Economy, "
+                             "as the radical's."),
+    "ideology_republican_leader": (0, "A form of government, with no stance on the economic system."),
+    "ideology_royalist": (0, "Loyalty to a crown, with no stance on the economic system."),
+    "ideology_shojoi": (0, "Against the foreigner and free trade, not against business at home."),
+    "ideology_slaver": (0, "For slavery: no stance on the economic system the climate reads."),
+    "ideology_sovereignist_leader": (0, "A creed of the nation's independence, with no stance on the economic system."),
+    "ideology_theocrat": (0, "A creed of the church in the state, with no stance on the economic system."),
+    "ideology_traditionalist": (0, "Approves Guilds and Chartered Monopolies: the old trades, not against owners."),
+    "ideology_traditionalist_minoritarian": (0, "As the traditionalist's, for a minority's ways."),
+    "ideology_utilitarian_leader": (0, "The greatest good, with no fixed stance on the economic system."),
+}
+
+# ---------------------------------------------------------------------------
 # Names in text
 # ---------------------------------------------------------------------------
 
@@ -785,8 +1525,9 @@ NEUTRAL_IDEOLOGIES = {
 @dataclass(frozen=True)
 class NameLoc:
     key: str        # the customizable localization's key
-    kind: str       # "good", "law", "ig" (an interest group type, numbered by key from 1) or "tech" (a
-                    # researchable technology, numbered by key from 1: Plan.research)
+    kind: str       # "good", "law", "ig" (an interest group type, numbered by key from 1), "tech" (a
+                    # researchable technology, numbered by key from 1: Plan.research) or "movement" (a political
+                    # movement type, numbered by key from 1: Plan.movements)
     variable: str   # the variable holding the index
     scope: str = "container"  # the custom loc's type: a script container's variable, or a country's
 
@@ -818,4 +1559,36 @@ NAME_LOCS = (
     NameLoc("te_pa_row_pl_good", "good", "te_pa_r_pl_good"),
     # technology (Task 7): the technology a ledger line's research or theft went to
     NameLoc("te_pa_ledger_tech", "tech", "te_pa_l_tech"),
+    # the campaign for a law (the third pass's laws track): the law a firm campaigns for and the movement that stands
+    # most against it, on its row (the page's line); the movement a ledger line's money went to or against; the
+    # movement against a petition's law (the petition box, te_pa.4); the Politics section's movement rows
+    NameLoc("te_pa_row_camp_law", "law", "te_pa_r_camp_law"),
+    NameLoc("te_pa_row_camp_mv", "movement", "te_pa_r_camp_opp_mv"),
+    NameLoc("te_pa_ledger_mv", "movement", "te_pa_l_mv"),
+    NameLoc("te_pa_pt_mv_name", "movement", "te_pa_pt_opp_mv", "country"),
+    NameLoc("te_pa_pv_mv_name", "movement", "te_pa_pv_mv"),
 )
+
+# The law tooltip's firms (gen_law_effects_gui.py's Private Actors firms block; private_actors.md § Politics at
+# Home, "The law tooltip"): for a law other than the one being enacted, each side names this many of the player's
+# firms, those with the most Market Power, and counts the rest. Three, as the Politics section names a side's three
+# largest for the law being enacted. A literal in the generated ordered_company's max (GW's emitter list is the
+# mod's precedent for max in a tooltip walk).
+LAW_TIP_NAMED = 3
+
+# pa5 (the owner, 2026-12-01, on firms campaigning for Combination Acts where no group in government backed it: "I
+# think so - ideally, the firm should aim for what is plausible. I'd expect they would typically aim for the closest
+# law in the direction they want"): the law picks weigh each law a firm favors by its chance to advance if enacted now
+# (te_pa_gen_try_chance, the quoted enactment_chance_for_law), skip one at or below te_pa_law_pick_floor, and ask 4
+# reads the same floor (te_pa_gen_antitrust_chance). False is the law_pick_chance self-check's fallback: every chance
+# reads 1, so every law weighs the same and none is at the floor (the pick by side alone, as before pa5); rerun the
+# generator.
+LAW_PICK_BY_CHANCE = True
+
+# Favor's Invest Here (docs/superpowers/specs/2026-11-30-pa-favor-requests-design.md § 1; te_pa_gen_fv_inv_holds): the
+# building groups whose buildings stand on a resource of the state, so that "the state has its building types'
+# resources" reads the resource there (has_potential_resource) for a building type under one of these, and its
+# buildings alone for any other. Vanilla's building groups that declare capped_by_resources = yes (extraction: mines,
+# logging, rubber, whaling, fishing, oil) or land_usage = rural (agriculture, ranching, plantations: arable land);
+# test_private_actors_favor_requests.py holds the list to vanilla's building groups.
+RESOURCE_GROUPS = ("bg_agriculture", "bg_extraction", "bg_plantations", "bg_ranching")

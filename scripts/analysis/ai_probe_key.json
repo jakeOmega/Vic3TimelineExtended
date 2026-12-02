@@ -3073,6 +3073,42 @@
    "n_pa_chassis",
    "n_pa_unknown",
    "n_pa_secret"
+  ],
+  "Z3": [
+   "pa_ma_actors",
+   "pa_ma_unturned",
+   "pa_ma_c_growing",
+   "pa_ma_c_steady",
+   "pa_ma_c_weakening",
+   "pa_ma_dues",
+   "n_ma_attached",
+   "n_ma_reformed",
+   "n_ma_suspended"
+  ],
+  "Z4": [
+   "pa_org_n",
+   "pa_org_s1",
+   "pa_org_s2",
+   "pa_org_s3",
+   "pa_org_s4",
+   "pa_org_a1",
+   "pa_org_a2",
+   "pa_org_a3",
+   "pa_org_a4",
+   "pa_org_m0",
+   "pa_org_m25",
+   "pa_org_m50",
+   "pa_org_m75",
+   "pa_org_cw",
+   "n_org_militant",
+   "n_org_underground",
+   "n_org_armed",
+   "n_org_disarmed",
+   "n_org_surfaced",
+   "n_org_lawful",
+   "n_org_uprising",
+   "n_org_defeated",
+   "n_org_power"
   ]
  },
  "pa_goals": [
@@ -3090,13 +3126,35 @@
   "steady": 0,
   "failing": -1
  },
+ "pa_ma_conditions": {
+  "growing": 1,
+  "steady": 0,
+  "weakening": -1
+ },
+ "pa_ma_counters": {
+  "attached": 340,
+  "reformed": 341,
+  "suspended": 342
+ },
+ "pa_org_counters": {
+  "militant": 360,
+  "underground": 361,
+  "armed": 362,
+  "disarmed": 363,
+  "surfaced": 364,
+  "lawful": 365,
+  "uprising": 366,
+  "defeated": 367,
+  "power": 368
+ },
  "pa_survival_line": 80,
  "pa_kinds": [
   "charter",
   "suit",
   "law",
   "relief",
-  "protection"
+  "protection",
+  "rights"
  ],
  "pa_tiers": [
   "routine",
@@ -3630,6 +3688,254 @@
   "159": [
    "state",
    "is the subject of the host's inquiry into foreign money"
+  ],
+  "160": [
+   "outcome",
+   "loses the legal basis for its concession"
+  ],
+  "161": [
+   "outcome",
+   "regains a legal basis for its concession"
+  ],
+  "162": [
+   "outcome",
+   "has its government obtain the rights it asked for"
+  ],
+  "163": [
+   "outcome",
+   "is let down: its government did not obtain the rights it pledged"
+  ],
+  "164": [
+   "state",
+   "loses its pledge of rights: the state changed hands"
+  ],
+  "165": [
+   "outcome",
+   "has its government sign an investment treaty for it"
+  ],
+  "180": [
+   "routine",
+   "begins to campaign for a law"
+  ],
+  "181": [
+   "routine",
+   "ends its campaign for a law"
+  ],
+  "182": [
+   "outcome",
+   "sees the law it campaigned for in force"
+  ],
+  "183": [
+   "routine",
+   "gives campaign money to a movement"
+  ],
+  "184": [
+   "routine",
+   "spends campaign money against a movement"
+  ],
+  "200": [
+   "outcome",
+   "counts a law now in force in its government's favor"
+  ],
+  "201": [
+   "outcome",
+   "counts a tariff moved its way in its government's favor"
+  ],
+  "202": [
+   "outcome",
+   "counts a legal basis for its concession in its government's favor"
+  ],
+  "203": [
+   "outcome",
+   "counts the charter it was granted in its government's favor"
+  ],
+  "204": [
+   "outcome",
+   "counts a suit against its input's cartel in its government's favor"
+  ],
+  "205": [
+   "outcome",
+   "counts its petition, met, in its government's favor"
+  ],
+  "210": [
+   "state",
+   "eases its cartel at its government's request"
+  ],
+  "211": [
+   "state",
+   "stands down on a law at its government's request"
+  ],
+  "212": [
+   "state",
+   "backs a law at its government's request"
+  ],
+  "213": [
+   "state",
+   "gives patronage to a group in government at its government's request"
+  ],
+  "214": [
+   "state",
+   "gives to the governing party's campaign at its government's request"
+  ],
+  "215": [
+   "state",
+   "restricts supply again: its eased cartel's term is out"
+  ],
+  "216": [
+   "state",
+   "no longer eases its cartel: the cartel is gone"
+  ],
+  "217": [
+   "outcome",
+   "is exposed giving secret money at its government's request"
+  ],
+  "218": [
+   "state",
+   "no longer eases its cartel: its firms keep no money of their own"
+  ],
+  "230": [
+   "routine",
+   "undercuts a rival's known cartel"
+  ],
+  "231": [
+   "routine",
+   "undercuts a secret cartel"
+  ],
+  "232": [
+   "routine",
+   "wages a press war on a rival's paper"
+  ],
+  "233": [
+   "routine",
+   "hires away a rival's researchers"
+  ],
+  "234": [
+   "routine",
+   "stirs up a rival's company town in secret"
+  ],
+  "235": [
+   "outcome",
+   "is exposed stirring up a rival's company town"
+  ],
+  "236": [
+   "outcome",
+   "is free of its rivals' pressure on its cartel"
+  ],
+  "237": [
+   "outcome",
+   "is free of its rivals' pressure on its press"
+  ],
+  "238": [
+   "outcome",
+   "is free of its rivals' pressure on its company town"
+  ],
+  "239": [
+   "outcome",
+   "is free of its rivals' pressure on its laboratory"
+  ],
+  "240": [
+   "state",
+   "leaves its rivals be at its government's request"
+  ],
+  "241": [
+   "state",
+   "may press its rivals again: its five years are out"
+  ],
+  "245": [
+   "state",
+   "leans its investment to a state at its government's request"
+  ],
+  "246": [
+   "state",
+   "no longer leans its investment to a state: the term is out"
+  ],
+  "247": [
+   "state",
+   "no longer leans its investment to a state: the state left its country"
+  ],
+  "248": [
+   "state",
+   "no longer leans its investment to a state: its firms keep no money of their own"
+  ],
+  "249": [
+   "state",
+   "keeps the peace at its works at its government's request"
+  ],
+  "250": [
+   "state",
+   "may break strikes again: its term of keeping the peace is out"
+  ],
+  "251": [
+   "state",
+   "no longer keeps the peace: its firms keep no money of their own"
+  ],
+  "255": [
+   "state",
+   "loses its monopoly charter: a law forbids monopolies"
+  ],
+  "256": [
+   "state",
+   "keeps its monopoly charter ten more years under a law that forbids monopolies"
+  ],
+  "257": [
+   "outcome",
+   "loses its monopoly charter: its ten years under a law that forbids monopolies are out"
+  ],
+  "340": [
+   "chassis",
+   "is organized, and collects dues from its supporters"
+  ],
+  "341": [
+   "chassis",
+   "re-forms, and takes up its organization where it left it"
+  ],
+  "342": [
+   "chassis",
+   "disbands, and its organization waits for it to re-form"
+  ],
+  "343": [
+   "threshold",
+   "is weakening"
+  ],
+  "344": [
+   "chassis",
+   "has a new voice"
+  ],
+  "360": [
+   "threshold",
+   "grows militant"
+  ],
+  "361": [
+   "threshold",
+   "goes underground"
+  ],
+  "362": [
+   "threshold",
+   "takes up arms"
+  ],
+  "363": [
+   "threshold",
+   "lays down its arms but stays underground"
+  ],
+  "364": [
+   "threshold",
+   "comes out of hiding"
+  ],
+  "365": [
+   "threshold",
+   "returns to lawful politics"
+  ],
+  "366": [
+   "outcome",
+   "joins its movement's uprising"
+  ],
+  "367": [
+   "outcome",
+   "is defeated with its movement's uprising"
+  ],
+  "368": [
+   "outcome",
+   "comes to power with its movement's uprising"
   ]
  }
 }

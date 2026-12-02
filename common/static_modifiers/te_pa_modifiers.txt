@@ -17,6 +17,15 @@ te_pa_charter_resented = {
 	interest_group_approval_add = -2
 }
 
+# On a country, from te_pa_press_refresh only (te_pa_actions_effects.txt): the government presses the courts in its
+# cartel suits, at a multiplier of all the authority its running suits are pressed with (Pressure 100, Heavy Pressure
+# 200 a suit; te_pa_actions_values.txt). A positive cost (CLAUDE.md's rule), paid for as long as it presses. One
+# modifier for every suit, named for no firm; the cartel's card shows each case's level.
+te_pa_suit_pressure = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	country_authority_cost_add = 1
+}
+
 # On a state, from the state pulse only (te_pa_wf_state_monthly, te_pa_workforce_effects.txt): a firm has hired men
 # to break its workers' strike at its seat, or the government has sent troops (§ 9.2, § 9.4), for a year. On
 # vanilla's strike_suppression pattern (its radicals line; not its turmoil mortality, which the census leaves to the
@@ -72,4 +81,39 @@ te_pa_pr_reversal = {
 te_pa_pr_redress_infamy = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
 	country_infamy_generation_mult = -0.5
+}
+
+# On a country, from te_pa_cn_host_refresh only (te_pa_abroad_effects.txt; the Concessions track, C3): Concession
+# Privileges, what the country pays the foreign firms' concessions in its states for their exemptions and exclusive
+# rights (second pass § 6.5), at a multiplier of the weekly sum. One modifier for all of them, named for no firm, so a
+# concession kept quietly is charged without being named. The Budget Breakdown lists it under Energy and Industry
+# Programs (gen_budget_breakdown.py's SOURCES), as the relief line is; the icon is the relief line's.
+te_pa_cn_host_privileges = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	country_expenses_add = 1
+	country_te_budget_expense_energy_industry_add = 1
+}
+
+# On a country, from te_pa_fv_cm_exposed (the third pass's Favor, F8; te_pa_favor_effects.txt): secret campaign money a
+# firm gave at the government's request has been exposed, and the scandal lands on the government that asked, for
+# five years. One at a time (a newer replaces an older); the graver where the money was asked under Publicly Funded
+# Elections, where any private campaign money is illegal.
+te_pa_fv_scandal_limits = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	country_legitimacy_base_add = -5
+}
+te_pa_fv_scandal_public = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	country_legitimacy_base_add = -10
+}
+
+# On a country, from te_pa_ch_monthly's one refresh only (te_pa_trust_effects.txt; issue #2202): the government let its
+# firms' monopoly charters stand ten more years under a law that forbids monopolies it had just brought into force
+# (te_pa.5's "Existing charters stand", or an AI government's choice), against the spirit of that law, for five years
+# from its choice (te_pa_ch_legit_until; a later choice starts the five years again). Untimed: the refresh removes it
+# once its month is out, and the teardown removes it with the system (te_pa_actions_teardown). Its 5 is
+# te_pa_ch_legit_pts (test_pa_charter_law.py).
+te_pa_ch_grandfathered = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	country_legitimacy_base_add = -5
 }

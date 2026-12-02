@@ -58,9 +58,9 @@ Outputs, all rewritten only when their content changes (UTF-8 BOM):
   included (they too need their parts held and accepted). Per merge ``<m>``:
   ``te_cmg_<m>_is_candidate``, ``_core_ok``, ``_census_wanted`` (triggers);
   ``te_cmg_<m>_<c>_available``, ``_measured``, ``_years_met`` (tiers 2 and 3),
-  ``_switched_in`` and ``_can_join`` per slot culture; ``te_cmg_census_<m>`` /
-  ``te_cmg_census_<m>_country`` (effects), ``te_cmg_<m>_result_sol`` (merges with optional
-  parts), plus the global ``te_cmg_census_all``.
+  ``_switched_in`` and ``_can_join`` per slot culture; ``te_cmg_census_<m>_country`` (effects),
+  ``te_cmg_<m>_result_sol`` (merges with optional parts), plus the global ``te_cmg_census_all`` and
+  ``te_cmg_census``, the census every merge shares, called with ``MERGE`` (``census_call``).
   A part that has switched is skipped by the census and counts as met in
   ``core_ok``; a part that has joined is walked with its merge's result.
   The hand-written helpers they call are in
@@ -73,8 +73,12 @@ Outputs, all rewritten only when their content changes (UTF-8 BOM):
   ``te_cmg_<m>_bar`` per merge, the progress values the bar shows, and the entry's loc
   (``entry_loc``) in the generated loc file above. The triggers and effects above gain
   ``te_cmg_<m>_can_start`` (each condition its own custom_tooltip), ``_is_starter``,
-  ``_has_other_starter``, ``_starter_gone``, ``_all_switched``, ``te_cmg_<m>_join_ready`` /
-  ``_settle`` / ``te_cmg_start_<m>`` and ``te_cmg_release_lost_starters``.
+  ``_has_other_starter``, ``_starter_gone``, ``_all_switched``, ``te_cmg_<m>_join_ready``, ``_settle`` (a merge with a
+  core wait; the others share ``te_cmg_settle``: ``settle_call``), the start button's effect (``te_cmg_start``,
+  ``_switchable``, ``_gated`` or ``_switchable_gated``, shared and called with ``MERGE`` and ``RESULT``:
+  ``start_call``) and ``te_cmg_release_lost_starters``. (The effects alike but for the merge are shared since
+  2026-11-30, when the game was found to stop loading once vanilla and the mods define about 8,190 scripted
+  effects.)
 * The same two files carry the running merge (Task 6). Triggers: ``te_cmg_<m>_core_switched`` (no joined core
   part is left unswitched, and one has switched: the merge is then complete), and over every culture that can
   switch into a result ``te_cmg_is_switched_part`` and ``te_cmg_switched_part_kept`` (a switched part's homeland
@@ -122,7 +126,7 @@ Outputs, all rewritten only when their content changes (UTF-8 BOM):
   (``docs/systems/mod_systems/culture_merges.md`` § The Notices). The triggers file gains ``te_cmg_<m>_involves`` (a
   culture of the merge is a primary culture here, or a state here is a homeland of one: ``involving_cultures``); the
   effects file ``te_cmg_<m>_tell``, which ``te_cmg_dominance_all`` runs at the end of a merge's pass when a culture
-  switched in it, and a ``te_cm_tell_start`` call at the end of each ``te_cmg_start_<m>``. The loc file gains
+  switched in it, and a ``te_cm_tell_start`` call at the end of each start effect. The loc file gains
   ``te_cmg_<m>_core_names`` and ``te_cmg_<m>_core_switched``, and
   ``common/customizable_localization/te_culture_merges_generated_custom_loc.txt`` the culture-typed ``te_cm_core_names``
   and ``te_cm_core_switched`` that pick them by result (``render_custom_loc``), so one generic text names the cultures a
@@ -155,9 +159,11 @@ import argparse
 import json
 import re
 import sys
+import textwrap
 from contextlib import contextmanager
 from dataclasses import dataclass
 from pathlib import Path
+from types import SimpleNamespace
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
@@ -1557,18 +1563,42 @@ def _write_dead_primary_triggers(out: "_Script", merges: tuple[cfg.Merge, ...], 
                                 out.line("has_journal_entry = %s" % entry)
 
 
-def _write_start_effects(out: "_Script", merge: cfg.Merge, merges: tuple[cfg.Merge, ...]) -> None:
-    """``join_ready``, ``settle`` and ``start`` of one merge.
+# The merges' shared effects (2026-11-30: the game stops loading once vanilla and the mods define about 8,190 scripted
+# effects, so effects alike but for the merge are one effect called with MERGE). A stand-in for a merge in their
+# bodies: the parameters where the key and the result go.
+_PARAMETER_MERGE = SimpleNamespace(key="$MERGE$", result="$RESULT$")
 
-    ``join_ready`` (country scope): joins every slot culture, except an absorb merge's result, that
+
+def start_effect(merge: cfg.Merge, merges: tuple[cfg.Merge, ...]) -> str:
+    """The shared effect a merge's start button runs: te_cmg_start, with _switchable where the merge's result can
+    switch into a wider culture (R36) and _gated where a milestone gate is latched (cfg.Gate)."""
+    return ("te_cmg_start" + ("_switchable" if result_can_switch(merge, merges) else "")
+            + ("_gated" if milestone_gate(merge) else ""))
+
+
+def start_call(merge: cfg.Merge, merges: tuple[cfg.Merge, ...]) -> str:
+    return "%s = { MERGE = %s RESULT = %s }" % (start_effect(merge, merges), merge.key, merge.result)
+
+
+def settle_call(merge: cfg.Merge) -> str:
+    """The tail of a merge's census: te_cmg_settle, shared, or the merge's own where a core part waits on a vanilla
+    entry (te_cmg_<m>_settle, whose wait year names the entries)."""
+    if core_waits(merge):
+        return "te_cmg_%s_settle = yes" % merge.key
+    return "te_cmg_settle = { MERGE = %s }" % merge.key
+
+
+def census_call(merge: cfg.Merge) -> str:
+    return "te_cmg_census = { MERGE = %s }" % merge.key
+
+
+def _write_join_ready(out: "_Script", merge: cfg.Merge, merges: tuple[cfg.Merge, ...]) -> None:
+    """``join_ready`` (country scope): joins every slot culture, except an absorb merge's result, that
     passes ``can_join`` and isn't waiting on a vanilla entry. The start button and the yearly
     census (for a running or complete merge's starter, so a part that comes up late still joins) run it.
-    ``settle`` (country scope) is the tail of the per-country census: a wait year, the journal entry's
-    net, the late joins. ``start`` is the button's effect.
     """
     key = merge.key
     index = 1 + merges.index(merge)
-    entry = "je_te_cm_%s" % key
     out.line()
     out.line("# Country scope. Joins every part of the %s merge that can join now and isn't waiting on a" % key)
     out.line("# vanilla entry: when the merge starts, and each census while its starter holds it. Nothing joins once the")
@@ -1598,73 +1628,125 @@ def _write_start_effects(out: "_Script", merge: cfg.Merge, merges: tuple[cfg.Mer
                         if _part_of(merge, culture).wait_for:
                             out.line("NOT = { te_cmg_%s_%s_waiting = yes }" % (key, culture))
                     out.line("te_cm_join_part = { MERGE = %s CULTURE = %s INDEX = %d }" % (key, culture, index))
-    out.line()
-    out.line("# Country scope: the button's effect. The country starts the %s merge and brings in the parts it" % key)
-    out.line("# holds that qualify now. Only an idle merge starts: a second click on the same day finds it running.")
-    if result_can_switch(merge, merges):
-        out.line("# Not once its result has switched into a wider culture (R36): that culture has gone, and a start would make it a")
-        out.line("# primary culture again. The button's can_start says so too; this is the guard behind it.")
-    out.line("# Last, every other human country hears of the start (te_cm_tell_start).")
-    with out.block("te_cmg_start_%s" % key):
-        with out.block("if"):
-            if result_can_switch(merge, merges):
-                with out.block("limit"):
-                    out.line(_state_idle(key))
-                    out.line("NOT = { %s }" % _result_switched(merge))
-            else:
-                out.line("limit = { %s }" % _state_idle(key))
-            out.line("te_cm_start_merge = { MERGE = %s RESULT = %s }" % (key, merge.result))
-            if milestone_gate(merge):
-                # can_start held, so the milestone did: latch it, as the census would.
-                out.line("set_variable = { name = %s value = 1 }" % gate_latch(merge))
-            out.line("te_cmg_%s_join_ready = yes" % key)
-            out.line("te_cm_tell_start = { MERGE = %s RESULT = %s }" % (key, merge.result))
-    out.line()
-    out.line("# Country scope: the tail of te_cmg_census_%s_country, run after the part gates are fresh." % key)
-    out.line("# 1. A wait year, while the merge could start but a vanilla entry on a core part is open in any country (once a census,")
-    out.line("#    up to te_cm_wait_cap_years).")
-    out.line("# 2. The journal entry's net: an idle merge's candidate that can start, or a running merge's starter,")
-    out.line("#    gets the entry back if it holds neither the active nor the inactive record (a rule switched off and on")
-    out.line("#    prunes the inactive ones; a concluded entry is gone). It reads the entry's own gate and never adds one for")
-    out.line("#    a complete merge, whose finished entry is its end. Merge mechanics never key on the entry.")
-    out.line("# 3. Late joins: the starter of a running or complete merge brings in every part that now qualifies.")
-    with out.block("te_cmg_%s_settle" % key):
-        waits = core_waits(merge)
-        if waits:
-            counter = "te_cm_wait_years_%s" % key
-            with out.block("if"):
-                with out.block("limit"):
-                    out.line("te_cmg_%s_start_basics = yes" % key)
-                    with out.block("OR"):
-                        for part in waits:
-                            _wait_entry_open(out, part.wait_for)
-                with out.block("if"):
-                    out.line("limit = { NOT = { has_variable = %s } }" % counter)
-                    out.line("set_variable = { name = %s value = 0 }" % counter)
-                with out.block("if"):
-                    out.line("limit = { var:%s < te_cm_wait_cap_years }" % counter)
-                    out.line("change_variable = { name = %s add = 1 }" % counter)
+
+
+def _write_start(out: "_Script", merge, switch: bool, gate: bool) -> None:
+    """A start effect's body: the button's effect. ``merge`` is a merge, or the parameters' stand-in."""
+    key = merge.key
+    with out.block("if"):
+        if switch:
+            with out.block("limit"):
+                out.line(_state_idle(key))
+                out.line("NOT = { %s }" % _result_switched(merge))
+        else:
+            out.line("limit = { %s }" % _state_idle(key))
+        out.line("te_cm_start_merge = { MERGE = %s RESULT = %s }" % (key, merge.result))
+        if gate:
+            # can_start held, so the milestone did: latch it, as the census would.
+            out.line("set_variable = { name = %s value = 1 }" % gate_latch(merge))
+        out.line("te_cmg_%s_join_ready = yes" % key)
+        out.line("te_cm_tell_start = { MERGE = %s RESULT = %s }" % (key, merge.result))
+
+
+def _write_settle(out: "_Script", merge, waits: list) -> None:
+    """``settle`` (country scope), the tail of the per-country census: a wait year, the journal entry's net, the late
+    joins. ``merge`` is a merge, or the parameters' stand-in (no waits)."""
+    key = merge.key
+    entry = "je_te_cm_%s" % key
+    if waits:
+        counter = "te_cm_wait_years_%s" % key
         with out.block("if"):
             with out.block("limit"):
-                out.line("te_cm_system_enabled = yes")
-                out.line("NOT = { has_journal_entry = %s }" % entry)
-                out.line("NOT = { has_inactive_journal_entry = %s }" % entry)
+                out.line("te_cmg_%s_start_basics = yes" % key)
                 with out.block("OR"):
-                    out.line("te_cmg_%s_can_start = yes" % key)
-                    with out.block("AND"):
-                        out.line("global_var:te_cm_state_%s ?= 1" % key)
-                        out.line("te_cmg_%s_is_starter = yes" % key)
-            out.line("add_journal_entry = { type = %s }" % entry)
+                    for part in waits:
+                        _wait_entry_open(out, part.wait_for)
+            with out.block("if"):
+                out.line("limit = { NOT = { has_variable = %s } }" % counter)
+                out.line("set_variable = { name = %s value = 0 }" % counter)
+            with out.block("if"):
+                out.line("limit = { var:%s < te_cm_wait_cap_years }" % counter)
+                out.line("change_variable = { name = %s add = 1 }" % counter)
+    with out.block("if"):
+        with out.block("limit"):
+            out.line("te_cm_system_enabled = yes")
+            out.line("NOT = { has_journal_entry = %s }" % entry)
+            out.line("NOT = { has_inactive_journal_entry = %s }" % entry)
+            with out.block("OR"):
+                out.line("te_cmg_%s_can_start = yes" % key)
+                with out.block("AND"):
+                    out.line("global_var:te_cm_state_%s ?= 1" % key)
+                    out.line("te_cmg_%s_is_starter = yes" % key)
+        out.line("add_journal_entry = { type = %s }" % entry)
+    with out.block("if"):
+        out.line("limit = { te_cmg_%s_is_starter = yes }" % key)
+        out.line("te_cmg_%s_join_ready = yes" % key)
+
+
+_SETTLE_NOTE = [
+    "# 1. A wait year, while the merge could start but a vanilla entry on a core part is open in any country (once a census,",
+    "#    up to te_cm_wait_cap_years).",
+    "# 2. The journal entry's net: an idle merge's candidate that can start, or a running merge's starter,",
+    "#    gets the entry back if it holds neither the active nor the inactive record (a rule switched off and on",
+    "#    prunes the inactive ones; a concluded entry is gone). It reads the entry's own gate and never adds one for",
+    "#    a complete merge, whose finished entry is its end. Merge mechanics never key on the entry.",
+    "# 3. Late joins: the starter of a running or complete merge brings in every part that now qualifies.",
+]
+
+
+def _write_shared_effects(out: "_Script", merges: tuple[cfg.Merge, ...]) -> None:
+    """The effects every merge shares, called with MERGE (and RESULT): the census, the settle of a merge with no core
+    wait, and the four kinds of start (te_cmg_start, _switchable, _gated, both)."""
+    m = _PARAMETER_MERGE
+    out.line()
+    out.line("# ---- Shared by the merges ----")
+    out.line("# Effects alike but for the merge are one effect each, called with MERGE, the merge's key, and RESULT, its")
+    out.line("# result culture (the game stops loading once vanilla and the mods define about 8,190 scripted effects).")
+    out.line()
+    out.line("# Any scope. An idle merge: every country that can start it. A running or complete one: only its")
+    out.line("# starter, so a part that comes up late can still join.")
+    with out.block("te_cmg_census"):
         with out.block("if"):
-            out.line("limit = { te_cmg_%s_is_starter = yes }" % key)
-            out.line("te_cmg_%s_join_ready = yes" % key)
+            out.line("limit = { %s }" % _state_idle(m.key))
+            with out.block("every_country"):
+                out.line("limit = { te_cmg_%s_is_candidate = yes }" % m.key)
+                out.line("te_cmg_census_%s_country = yes" % m.key)
+        with out.block("else_if"):
+            out.line("limit = { exists = global_var:te_cm_starter_%s }" % m.key)
+            with out.block("global_var:te_cm_starter_%s" % m.key):
+                out.line("te_cmg_census_%s_country = yes" % m.key)
+    out.line()
+    out.line("# Country scope: the tail of te_cmg_census_<m>_country, run after the part gates are fresh, for a merge with no")
+    out.line("# core part waiting on a vanilla entry (one that waits has its own, te_cmg_<m>_settle).")
+    for line in _SETTLE_NOTE[2:]:
+        out.line(line.replace("# 2. The", "# 1. The").replace("# 3. Late", "# 2. Late"))
+    with out.block("te_cmg_settle"):
+        _write_settle(out, m, [])
+    for switch, gate in ((False, False), (True, False), (False, True), (True, True)):
+        members = [merge for merge in merges if (result_can_switch(merge, merges), milestone_gate(merge)) == (switch, gate)]
+        if not members:
+            continue
+        out.line()
+        out.line("# Country scope: the start button's effect. The country starts the merge and brings in the parts it holds")
+        out.line("# that qualify now. Only an idle merge starts: a second click on the same day finds it running.")
+        if switch:
+            out.line("# Not once its result has switched into a wider culture (R36): that culture has gone, and a start would make it a")
+            out.line("# primary culture again. The button's can_start says so too; this is the guard behind it.")
+        if gate:
+            out.line("# Its milestone gate held (can_start), so it is latched, as the census would.")
+        out.line("# Last, every other human country hears of the start (te_cm_tell_start). The merges that take this one:")
+        for line in textwrap.wrap(", ".join(merge.key for merge in members) + ".", 115):
+            out.line("# " + line)
+        with out.block("te_cmg_start" + ("_switchable" if switch else "") + ("_gated" if gate else "")):
+            _write_start(out, m, switch, gate)
 
 
 def render_effects(vanilla: dict, merges: tuple[cfg.Merge, ...] | None = None) -> str:
-    """The per-merge census effects and te_cmg_census_all."""
+    """The per-merge census effects and te_cmg_census_all, after the effects the merges share."""
     merges = cfg.MERGES if merges is None else merges
     out = _Script()
     out.line(HEADER)
+    _write_shared_effects(out, merges)
     for merge in merges:
         key = merge.key
         cultures = slot_cultures(merge)
@@ -1794,21 +1876,16 @@ def render_effects(vanilla: dict, merges: tuple[cfg.Merge, ...] | None = None) -
                 with out.block("if"):
                     out.line("limit = { NOT = { has_global_variable = te_cm_switched_%s } }" % culture)
                     out.line("te_cm_sol_gate_part = { MERGE = %s CULTURE = %s }" % (key, culture))
-            out.line("te_cmg_%s_settle = yes" % key)
-        _write_start_effects(out, merge, merges)
-        out.line()
-        out.line("# Any scope. An idle merge: every country that can start it. A running or complete one: only its")
-        out.line("# starter, so a part that comes up late can still join.")
-        with out.block("te_cmg_census_%s" % key):
-            with out.block("if"):
-                out.line("limit = { %s }" % _state_idle(key))
-                with out.block("every_country"):
-                    out.line("limit = { te_cmg_%s_is_candidate = yes }" % key)
-                    out.line("te_cmg_census_%s_country = yes" % key)
-            with out.block("else_if"):
-                out.line("limit = { exists = global_var:te_cm_starter_%s }" % key)
-                with out.block("global_var:te_cm_starter_%s" % key):
-                    out.line("te_cmg_census_%s_country = yes" % key)
+            out.line(settle_call(merge))
+        _write_join_ready(out, merge, merges)
+        waits = core_waits(merge)
+        if waits:
+            out.line()
+            out.line("# Country scope: the tail of te_cmg_census_%s_country, run after the part gates are fresh." % key)
+            for line in _SETTLE_NOTE:
+                out.line(line)
+            with out.block("te_cmg_%s_settle" % key):
+                _write_settle(out, merge, waits)
 
     # ---- a running merge whose starter is gone ----
     out.line()
@@ -1882,7 +1959,7 @@ def render_effects(vanilla: dict, merges: tuple[cfg.Merge, ...] | None = None) -
         for merge in merges:
             with out.block("if"):
                 out.line("limit = { te_cmg_%s_census_wanted = yes }" % merge.key)
-                out.line("te_cmg_census_%s = yes" % merge.key)
+                out.line(census_call(merge))
     _write_conversion_effects(out, vanilla, merges)
     _write_debug_dump(out, merges)
     return out.text()
@@ -2744,7 +2821,7 @@ def render_buttons(merges: tuple[cfg.Merge, ...] | None = None) -> str:
             with out.block("effect"):
                 with out.block("custom_tooltip"):
                     out.line("text = te_cmg_start_%s_effect_tt" % key)
-                    out.line("te_cmg_start_%s = yes" % key)
+                    out.line(start_call(merge, merges))
     return out.text()
 
 

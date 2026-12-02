@@ -1,7 +1,7 @@
 ﻿# Private Actors, relief: the failing firm (docs/systems/mod_systems/private_actors.md § Relief; spec §§ 11, 12.1, 13;
 # plan Task 8). Retrenchment, routine (§ 11.1); the petition for relief, kind relief (code 4) on the declared-move
 # frame (te_pa_moves_effects.txt's recipe); the relief line (§ 11.2: its cost a weekly budget line, the money credited
-# to the firm and the pool, the lift at its seat, the failing count held at nothing); the answers, Rescue (with a term
+# to the firm's Funds, the lift at its seat, the failing count held at nothing); the answers, Rescue (with a term
 # a player may name, te_pa.101), Stand aside and Let it fail, and the Boldness swing they leave every firm. Numbers in
 # te_pa_relief_values.txt, triggers in te_pa_relief_triggers.txt, events in events/te_pa_relief_events.txt; the line's
 # cost and its lift, one modifier a firm type each, and their apply and remove effects are generated
@@ -20,9 +20,9 @@
 #     grant, or two years on after a panic's payment at once), te_pa_rl_weekly (the weekly cost the quarter applied,
 #     0 while prepaid), te_pa_rl_paid_month (the month it was last settled), te_pa_rl_paid (what it has received),
 #     te_pa_rl_state (its seat at the grant, the lift's state), te_pa_rl_credit (a payment, staged)
-#   the Funds cap's raise (te_pa_funds_cap, so the cap clips no relief payment at the accrual it lands for):
-#     te_pa_rl_cap_due (payments credited since the last quarter's walk), te_pa_rl_cap_raise (what the walk's accrual
-#     holds above the cap: this quarter's payment and any since the last walk, a panic's two years among them)
+#   the Funds cap's raise (te_pa_funds_cap, so a relief payment takes no room from the accrual it lands for):
+#     te_pa_rl_cap_due (payments credited since the last quarter's walk), te_pa_rl_cap_raise (what the next quarter's
+#     accrual holds above the cap: this walk's payment and any since the last walk, a panic's two years among them)
 # On the country: te_pa_bold_swing (points, signed) and te_pa_bold_swing_until (§ 13: the swing and its ten-year
 #   timer), te_pa_rl_terms_firm (the firm a player's Rescue names a term for, staged for te_pa.101), te_pa_rl_amt (a
 #   payment, staged), te_pa_rm_<type> (each type's line's multiplier, generated), te_pa_rl_ev_cost (the event's quote)
@@ -164,15 +164,17 @@ te_pa_retrench_end = {
 }
 
 # ---------------------------------------------------------------------------
-# The quarter (te_pa_quarter's walk of the firms, first, so a payment is in its Funds before its holdings' upkeep)
+# The quarter (te_pa_quarter's walk of the firms, after the accrual and before the holdings' upkeep, so a payment is
+# in its Funds before that upkeep)
 # ---------------------------------------------------------------------------
 
 # Company scope (scope:te_pa_home). Its relief line: what the treasury paid since the last settlement credited, then
 # ended when its five years are out, otherwise its cost refreshed (the line's one refresh site: te_pa_gen_relief_apply,
 # removed first; nothing while a panic's payment covers it) and its lift written for the state pulse (a seat that has
 # left the country loses the lift there, te_pa_relief_lift_write, and the line pays on). The payments credited since
-# the last walk, this one's included, raise the Funds cap for this walk's accrual (te_pa_rl_cap_raise). Then a
-# retrenching firm's next cut, a quarter after its last.
+# the last walk, this one's included, raise the Funds cap for the next quarter's accrual (te_pa_rl_cap_raise), as
+# this quarter's accrual (te_pa_accrue) ran before this walk. Then a retrenching firm's next cut, a quarter after its
+# last.
 te_pa_relief_firm_quarter = {
 	te_pa_drop = { VAR = te_pa_rl_cap_raise }
 	if = {
@@ -254,7 +256,7 @@ te_pa_relief_line_grant = {
 }
 
 # Company scope (scope:te_pa_home). A panic's two years at once (§ 11.2): out of the treasury now (add_treasury), into
-# the firm's Funds and the pool (te_pa_relief_credit), the ledger says so (109), and weekly payments begin two years
+# the firm's Funds (te_pa_relief_credit), the ledger says so (109), and weekly payments begin two years
 # on. The Banking Cycle is read, never written (§ 11.3).
 te_pa_relief_prepay = {
 	set_variable = { name = te_pa_rl_credit value = te_pa_rl_prepay_value }
@@ -279,26 +281,24 @@ te_pa_relief_prepay = {
 }
 
 # Company scope (scope:te_pa_home). What the treasury has paid the line since its last settlement (the weekly cost the
-# quarter applied, over the weeks since), credited to the firm and the pool, and the settlement's month moved on.
+# quarter applied, over the weeks since), credited to the firm, and the settlement's month moved on.
 te_pa_relief_settle = {
 	set_variable = { name = te_pa_rl_credit value = te_pa_rl_paid_since_value }
 	set_variable = { name = te_pa_rl_paid_month value = te_history_month_index }
 	te_pa_relief_credit = yes
 }
 
-# Company scope (scope:te_pa_home, te_pa_rl_credit staged). The money reaches the firm (§ 11.2, § 4.3): its Funds
-# are credited with what the treasury paid, and the home investment pool with the same sum, so that the claim is
-# real. The sum also raises the claim's cap at the next quarter's accrual (te_pa_rl_cap_due, then te_pa_rl_cap_raise),
-# so the cap doesn't clip it as it lands; what the firm still holds past its cap at the accrual after that goes back
-# to the pool's share, as any claim's does. The only writer of te_pa_funds that adds money from outside the pool
-# (test_private_actors_trust.SpendTest).
+# Company scope (scope:te_pa_home, te_pa_rl_credit staged). The money reaches the firm (§ 11.2; second pass § 6.1):
+# its Funds are credited with what the treasury paid (te_pa_income, SRC = relief), treasury to firm, with no leg
+# through the investment pool. The sum also raises the cap at the next quarter's accrual (te_pa_rl_cap_due, then
+# te_pa_rl_cap_raise), so the payment does not take the room that quarter's retained earnings would fill.
 te_pa_relief_credit = {
 	# Behind the staged figure (a scratch name, never set while a tooltip walks this), so the walk reads none of it.
 	if = {
 		limit = { has_variable = te_pa_rl_credit }
 		if = {
 			limit = { var:te_pa_rl_credit > 0 }
-			set_variable = { name = te_pa_funds value = te_pa_funds_after_relief }
+			te_pa_income = { AMOUNT = var:te_pa_rl_credit SRC = relief }
 			if = {
 				limit = { NOT = { has_variable = te_pa_rl_paid } }
 				set_variable = { name = te_pa_rl_paid value = 0 }
@@ -309,15 +309,6 @@ te_pa_relief_credit = {
 				set_variable = { name = te_pa_rl_cap_due value = 0 }
 			}
 			change_variable = { name = te_pa_rl_cap_due add = var:te_pa_rl_credit }
-			save_scope_as = te_pa_rl_firm
-			scope:te_pa_home = {
-				set_variable = { name = te_pa_rl_amt value = scope:te_pa_rl_firm.var:te_pa_rl_credit }
-				if = {
-					limit = { has_variable = te_pa_rl_amt }
-					add_investment_pool = var:te_pa_rl_amt
-				}
-				te_pa_drop = { VAR = te_pa_rl_amt }
-			}
 		}
 	}
 	te_pa_drop = { VAR = te_pa_rl_credit }
@@ -327,6 +318,8 @@ te_pa_relief_credit = {
 # the government ended it early): settled, its cost off the budget, its lift off its seat at the next state pulse,
 # its record gone, and the ledger gives what it received.
 te_pa_relief_end = {
+	# The third pass's Favor: 105 the rescue's pledge kept, 106 broken (te_pa_favor_effects.txt).
+	te_pa_fv_relief_end_$VERB$ = yes
 	te_pa_relief_settle = yes
 	te_pa_gen_relief_remove = yes
 	te_pa_relief_lift_off = yes
@@ -490,20 +483,24 @@ te_pa_answer_relief_refuse = {
 }
 
 # Company scope (scope:te_pa_home). A Rescue: what it asked for (the tariff kept five years, Task 5b's pledge, or the
-# relief line); Connections +10 and one Grievance cleared; every firm's Boldness +5 for ten years (the country's
-# swing: a second rescue of the same firm adds again); the count of its rescues ("Too Large to Break"'s second
-# cause); and its Survival streak starts over.
+# relief line); Connections +10 and a point of Grievance cleared (never below 0: Grievance fades by a share of itself
+# a year, so it may be less than one); every firm's Boldness +5 for ten years (the country's swing: a second rescue of
+# the same firm adds again); the count of its rescues ("Too Large to Break"'s second cause); and its Survival streak
+# starts over.
 te_pa_relief_rescue = {
 	te_pa_relief_grant_ask = yes
+	te_pa_fv_rescue_tt = yes
 	custom_tooltip = {
 		text = te_pa_relief_conn_tt
-		set_variable = { name = te_pa_conn value = te_pa_conn_after_rescue }
+		te_pa_conn_set = { TO = te_pa_conn_after_rescue WHY = ev }
 	}
 	if = {
 		limit = { te_pa_v_griev > 0 }
 		custom_tooltip = {
 			text = te_pa_relief_griev_tt
+			# A point, or what is left of a faded one (te_pa_griev_tidy: never below 0).
 			change_variable = { name = te_pa_griev add = -1 }
+			te_pa_griev_tidy = yes
 		}
 	}
 	custom_tooltip = {
@@ -727,11 +724,12 @@ te_pa_relief_nominate_standing = {
 
 # Country scope, te_pa_teardown (the rule switched off). Every firm type's relief line cost off this country (a
 # generated effect, so it reaches a modifier whose firm has gone), each line settled to now and its weekly cost set to
-# 0, so the months the rule is off credit nothing (its five years keep running); the retrenchment flags and the
-# standing nominations go (a firm still seeking Survival begins again at its next turn); the events' staged figures go;
-# and, once for the world, every lift off its state (the state pulse applies nothing with the rule off). The Boldness
-# swing (te_pa_bold_swing, _until, its timer running on) and the types' multipliers (te_pa_rm_<type>, 0 or the last
-# applied, rewritten at the quarter's apply) stay on the country (private_actors.md § The Rule).
+# 0, so the months the rule is off credit nothing (its five years wait: te_pa_relief_resume gives them back); the
+# retrenchment flags and the standing nominations go (a firm still seeking Survival begins again at its next turn);
+# the events' staged figures go; and, once for the world, every lift off its state (the state pulse applies nothing
+# with the rule off). The Boldness swing (te_pa_bold_swing, _until, whose timer waits too) and the types' multipliers
+# (te_pa_rm_<type>, 0 or the last applied, rewritten at the quarter's apply) stay on the country (private_actors.md
+# § The Rule).
 te_pa_relief_teardown = {
 	save_scope_as = te_pa_home
 	every_company = {
@@ -765,8 +763,35 @@ te_pa_relief_teardown = {
 	}
 }
 
+# Country scope, te_pa_resume (scope:te_pa_home saved, te_pa_off_gap the months the rule was off; issue #2168). Off
+# pauses and on resumes, so each term and wait relief keeps has the months left it had when the rule went off: the
+# Boldness swing's ten years (te_pa_bold_swing_until, the country's); and on each firm a relief line's five years
+# (te_pa_rl_until), the month its weekly payments start (te_pa_rl_pay_from: a panic's two years paid at once), the
+# month it was last settled (te_pa_rl_paid_month: the teardown settled it to the month the rule went off and set the
+# weekly cost to 0, so the first settlement back credits nothing either way) and the wait before another petition for
+# relief (te_pa_relief_again). Not here: the bar on a cartel given up as a rescue's term (te_pa_cartel_barred_until),
+# which te_pa_actions_resume moves once for both its writers, and retrenchment's last cut (te_pa_retrench_month), which
+# the teardown drops with retrenchment.
+te_pa_relief_resume = {
+	te_pa_month_shift = { VAR = te_pa_bold_swing_until }
+	every_company = {
+		limit = { has_variable = te_pa_init }
+		te_pa_month_shift = { VAR = te_pa_rl_until }
+		te_pa_month_shift = { VAR = te_pa_rl_pay_from }
+		te_pa_month_shift = { VAR = te_pa_rl_paid_month }
+		te_pa_month_shift = { VAR = te_pa_relief_again }
+	}
+}
+
+# State scope, te_pa_resume_world (te_pa_off_gap_world, issue #2168). A relief lift's freshness stamp
+# (te_pa_st_lift_q): the state pulse turns off a lift no firm has written for te_pa_lift_stale_months, and the months
+# off are no sign of a firm gone, so it moves on by the world's gap and the lift waits for its line's next quarter.
+te_pa_relief_state_resume = {
+	te_pa_month_shift_state = { VAR = te_pa_st_lift_q }
+}
+
 # Company scope, te_pa_clear_firm (the company disbanded; scope:te_pa_home its country). Its line is settled (the
-# treasury paid it; the pool takes it) and its cost and lift go; its retrenchment and relief records go. The ledger's
+# treasury paid it; with the rest of its Funds it goes to the pool, te_pa_clear_firm) and its cost and lift go; its retrenchment and relief records go. The ledger's
 # line for the end of the firm is the chassis's (13, te_pa_clear_firm).
 te_pa_relief_clear = {
 	if = {

@@ -6951,6 +6951,12 @@
      "ai_value": [
       "=",
       "0"
+     ],
+     "tags": [
+      "=",
+      [
+       "army"
+      ]
      ]
     }
    ]
@@ -6973,6 +6979,12 @@
      "ai_value": [
       "=",
       "0"
+     ],
+     "tags": [
+      "=",
+      [
+       "navy"
+      ]
      ]
     }
    ]
@@ -7043,6 +7055,12 @@
      "ai_value": [
       "=",
       "0"
+     ],
+     "tags": [
+      "=",
+      [
+       "navy"
+      ]
      ]
     }
    ]
@@ -7187,6 +7205,12 @@
      "ai_value": [
       "=",
       "0"
+     ],
+     "tags": [
+      "=",
+      [
+       "army"
+      ]
      ]
     }
    ]
@@ -7213,6 +7237,12 @@
      "ai_value": [
       "=",
       "0"
+     ],
+     "tags": [
+      "=",
+      [
+       "army"
+      ]
      ]
     }
    ]
@@ -7239,6 +7269,12 @@
      "ai_value": [
       "=",
       "0"
+     ],
+     "tags": [
+      "=",
+      [
+       "navy"
+      ]
      ]
     }
    ]
@@ -7265,6 +7301,12 @@
      "ai_value": [
       "=",
       "0"
+     ],
+     "tags": [
+      "=",
+      [
+       "navy"
+      ]
      ]
     }
    ]
@@ -7309,6 +7351,12 @@
      "ai_value": [
       "=",
       "0"
+     ],
+     "tags": [
+      "=",
+      [
+       "navy"
+      ]
      ]
     }
    ]
@@ -7335,6 +7383,12 @@
      "ai_value": [
       "=",
       "0"
+     ],
+     "tags": [
+      "=",
+      [
+       "navy"
+      ]
      ]
     }
    ]
@@ -21120,6 +21174,32 @@
    ]
   }
  ],
+ "country_liberate_without_secession_movement_bool": [
+  "=",
+  {
+   "decimals": [
+    "=",
+    "1"
+   ],
+   "color": [
+    "=",
+    "good"
+   ],
+   "boolean": [
+    "=",
+    "yes"
+   ],
+   "game_data": [
+    "=",
+    {
+     "ai_value": [
+      "=",
+      "0"
+     ]
+    }
+   ]
+  }
+ ],
  "country_block_government_reform_bool": [
   "=",
   {
@@ -21371,6 +21451,12 @@
      "ai_value": [
       "=",
       "0"
+     ],
+     "tags": [
+      "=",
+      [
+       "army"
+      ]
      ]
     }
    ]
@@ -21401,6 +21487,12 @@
      "ai_value": [
       "=",
       "0"
+     ],
+     "tags": [
+      "=",
+      [
+       "army"
+      ]
      ]
     }
    ]
@@ -21431,6 +21523,12 @@
      "ai_value": [
       "=",
       "0"
+     ],
+     "tags": [
+      "=",
+      [
+       "army"
+      ]
      ]
     }
    ]
@@ -21461,6 +21559,12 @@
      "ai_value": [
       "=",
       "0"
+     ],
+     "tags": [
+      "=",
+      [
+       "army"
+      ]
      ]
     }
    ]
@@ -21491,6 +21595,12 @@
      "ai_value": [
       "=",
       "0"
+     ],
+     "tags": [
+      "=",
+      [
+       "army"
+      ]
      ]
     }
    ]
@@ -21521,6 +21631,12 @@
      "ai_value": [
       "=",
       "0"
+     ],
+     "tags": [
+      "=",
+      [
+       "army"
+      ]
      ]
     }
    ]
@@ -21551,6 +21667,12 @@
      "ai_value": [
       "=",
       "0"
+     ],
+     "tags": [
+      "=",
+      [
+       "army"
+      ]
      ]
     }
    ]
@@ -21581,6 +21703,12 @@
      "ai_value": [
       "=",
       "0"
+     ],
+     "tags": [
+      "=",
+      [
+       "army"
+      ]
      ]
     }
    ]
@@ -21611,6 +21739,12 @@
      "ai_value": [
       "=",
       "0"
+     ],
+     "tags": [
+      "=",
+      [
+       "army"
+      ]
      ]
     }
    ]
@@ -21641,6 +21775,12 @@
      "ai_value": [
       "=",
       "0"
+     ],
+     "tags": [
+      "=",
+      [
+       "army"
+      ]
      ]
     }
    ]
@@ -21671,6 +21811,12 @@
      "ai_value": [
       "=",
       "0"
+     ],
+     "tags": [
+      "=",
+      [
+       "army"
+      ]
      ]
     }
    ]
@@ -21701,6 +21847,12 @@
      "ai_value": [
       "=",
       "0"
+     ],
+     "tags": [
+      "=",
+      [
+       "army"
+      ]
      ]
     }
    ]
@@ -21731,6 +21883,12 @@
      "ai_value": [
       "=",
       "0"
+     ],
+     "tags": [
+      "=",
+      [
+       "army"
+      ]
      ]
     }
    ]
@@ -21761,6 +21919,12 @@
      "ai_value": [
       "=",
       "0"
+     ],
+     "tags": [
+      "=",
+      [
+       "army"
+      ]
      ]
     }
    ]
@@ -21791,6 +21955,12 @@
      "ai_value": [
       "=",
       "0"
+     ],
+     "tags": [
+      "=",
+      [
+       "army"
+      ]
      ]
     }
    ]
@@ -21941,6 +22111,12 @@
      "ai_value": [
       "=",
       "0"
+     ],
+     "tags": [
+      "=",
+      [
+       "army"
+      ]
      ]
     }
    ]
@@ -54070,6 +54246,28 @@
    ]
   }
  ],
+ "country_academics_pol_str_add": [
+  "=",
+  {
+   "decimals": [
+    "=",
+    "2"
+   ],
+   "color": [
+    "=",
+    "neutral"
+   ],
+   "game_data": [
+    "=",
+    {
+     "ai_value": [
+      "=",
+      "0"
+     ]
+    }
+   ]
+  }
+ ],
  "country_soldiers_pol_str_mult": [
   "=",
   {
@@ -54096,6 +54294,28 @@
    ]
   }
  ],
+ "country_soldiers_pol_str_add": [
+  "=",
+  {
+   "decimals": [
+    "=",
+    "2"
+   ],
+   "color": [
+    "=",
+    "neutral"
+   ],
+   "game_data": [
+    "=",
+    {
+     "ai_value": [
+      "=",
+      "0"
+     ]
+    }
+   ]
+  }
+ ],
  "country_clerks_pol_str_mult": [
   "=",
   {
@@ -54110,6 +54330,28 @@
    "percent": [
     "=",
     "yes"
+   ],
+   "game_data": [
+    "=",
+    {
+     "ai_value": [
+      "=",
+      "0"
+     ]
+    }
+   ]
+  }
+ ],
+ "country_clerks_pol_str_add": [
+  "=",
+  {
+   "decimals": [
+    "=",
+    "2"
+   ],
+   "color": [
+    "=",
+    "neutral"
    ],
    "game_data": [
     "=",
@@ -54552,6 +54794,28 @@
    ]
   }
  ],
+ "country_aristocrats_pol_str_add": [
+  "=",
+  {
+   "decimals": [
+    "=",
+    "2"
+   ],
+   "color": [
+    "=",
+    "neutral"
+   ],
+   "game_data": [
+    "=",
+    {
+     "ai_value": [
+      "=",
+      "0"
+     ]
+    }
+   ]
+  }
+ ],
  "country_aristocrats_voting_power_add": [
   "=",
   {
@@ -54722,6 +54986,28 @@
    ]
   }
  ],
+ "country_bureaucrats_pol_str_add": [
+  "=",
+  {
+   "decimals": [
+    "=",
+    "2"
+   ],
+   "color": [
+    "=",
+    "neutral"
+   ],
+   "game_data": [
+    "=",
+    {
+     "ai_value": [
+      "=",
+      "0"
+     ]
+    }
+   ]
+  }
+ ],
  "building_employment_bureaucrats_add": [
   "=",
   {
@@ -54832,6 +55118,28 @@
    "percent": [
     "=",
     "yes"
+   ],
+   "game_data": [
+    "=",
+    {
+     "ai_value": [
+      "=",
+      "0"
+     ]
+    }
+   ]
+  }
+ ],
+ "country_capitalists_pol_str_add": [
+  "=",
+  {
+   "decimals": [
+    "=",
+    "2"
+   ],
+   "color": [
+    "=",
+    "neutral"
    ],
    "game_data": [
     "=",
@@ -54988,6 +55296,28 @@
    ]
   }
  ],
+ "country_clergymen_pol_str_add": [
+  "=",
+  {
+   "decimals": [
+    "=",
+    "2"
+   ],
+   "color": [
+    "=",
+    "neutral"
+   ],
+   "game_data": [
+    "=",
+    {
+     "ai_value": [
+      "=",
+      "0"
+     ]
+    }
+   ]
+  }
+ ],
  "country_clergymen_voting_power_add": [
   "=",
   {
@@ -55090,6 +55420,28 @@
    "percent": [
     "=",
     "yes"
+   ],
+   "game_data": [
+    "=",
+    {
+     "ai_value": [
+      "=",
+      "0"
+     ]
+    }
+   ]
+  }
+ ],
+ "country_engineers_pol_str_add": [
+  "=",
+  {
+   "decimals": [
+    "=",
+    "2"
+   ],
+   "color": [
+    "=",
+    "neutral"
    ],
    "game_data": [
     "=",
@@ -55238,6 +55590,28 @@
    "percent": [
     "=",
     "yes"
+   ],
+   "game_data": [
+    "=",
+    {
+     "ai_value": [
+      "=",
+      "0"
+     ]
+    }
+   ]
+  }
+ ],
+ "country_farmers_pol_str_add": [
+  "=",
+  {
+   "decimals": [
+    "=",
+    "2"
+   ],
+   "color": [
+    "=",
+    "neutral"
    ],
    "game_data": [
     "=",
@@ -55438,6 +55812,28 @@
    "percent": [
     "=",
     "yes"
+   ],
+   "game_data": [
+    "=",
+    {
+     "ai_value": [
+      "=",
+      "0"
+     ]
+    }
+   ]
+  }
+ ],
+ "country_laborers_pol_str_add": [
+  "=",
+  {
+   "decimals": [
+    "=",
+    "2"
+   ],
+   "color": [
+    "=",
+    "neutral"
    ],
    "game_data": [
     "=",
@@ -55672,6 +56068,28 @@
    ]
   }
  ],
+ "country_machinists_pol_str_add": [
+  "=",
+  {
+   "decimals": [
+    "=",
+    "2"
+   ],
+   "color": [
+    "=",
+    "neutral"
+   ],
+   "game_data": [
+    "=",
+    {
+     "ai_value": [
+      "=",
+      "0"
+     ]
+    }
+   ]
+  }
+ ],
  "state_machinists_mortality_mult": [
   "=",
   {
@@ -55834,6 +56252,28 @@
    "percent": [
     "=",
     "yes"
+   ],
+   "game_data": [
+    "=",
+    {
+     "ai_value": [
+      "=",
+      "0"
+     ]
+    }
+   ]
+  }
+ ],
+ "country_officers_pol_str_add": [
+  "=",
+  {
+   "decimals": [
+    "=",
+    "2"
+   ],
+   "color": [
+    "=",
+    "neutral"
    ],
    "game_data": [
     "=",
@@ -56064,6 +56504,28 @@
    ]
   }
  ],
+ "country_peasants_pol_str_add": [
+  "=",
+  {
+   "decimals": [
+    "=",
+    "2"
+   ],
+   "color": [
+    "=",
+    "neutral"
+   ],
+   "game_data": [
+    "=",
+    {
+     "ai_value": [
+      "=",
+      "0"
+     ]
+    }
+   ]
+  }
+ ],
  "state_peasants_mortality_mult": [
   "=",
   {
@@ -56126,6 +56588,28 @@
    "percent": [
     "=",
     "yes"
+   ],
+   "game_data": [
+    "=",
+    {
+     "ai_value": [
+      "=",
+      "0"
+     ]
+    }
+   ]
+  }
+ ],
+ "country_shopkeepers_pol_str_add": [
+  "=",
+  {
+   "decimals": [
+    "=",
+    "2"
+   ],
+   "color": [
+    "=",
+    "neutral"
    ],
    "game_data": [
     "=",

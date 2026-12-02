@@ -20,6 +20,65 @@ te_pa_sa_suable = {
 	te_pa_wait_over = { VAR = te_pa_suit_immune_until }
 }
 
+# A case against the firm is a cartel suit (§ 6.6's Bring Suit, or a petition granted): not a labor case (Task 6,
+# te_pa_case_labor) nor Enforce the Order's (Task 10, te_pa_case_defy). Each of those keeps its mark until its roll
+# is made. With no case at all, a suit about to be brought: the Bring Suit and Grant hovers' figures read the case's
+# strength and the pressure it could have.
+te_pa_case_is_suit = {
+	NOT = { var:te_pa_case_labor ?= 1 }
+	NOT = { var:te_pa_case_defy ?= 1 }
+}
+
+# A cartel suit of the state's runs against the firm, with something to rule on: what the pressure buttons press, the
+# month's tally counts (te_pa_case_press_tally) and the authority modifier charges for (te_pa_press_total_value). A
+# cartel that has ended, been made lawful or been shielded by National Champion Exemption since leaves the verdict
+# nothing to rule on (te_pa_case_verdict tests the same three), so the case stops costing and tallying at once: the
+# cartel's card, which holds the buttons, may be gone with the cartel.
+te_pa_case_pressable = {
+	has_variable = te_pa_case_end
+	te_pa_case_is_suit = yes
+	te_pa_holds_known_cartel = yes
+	te_pa_cartel_lawful = no
+	te_pa_cartel_immune = no
+}
+
+# The case's level of pressure is 0 (No Pressure, unset), 1 (Pressure) or 2 (Heavy Pressure).
+te_pa_case_press_at_0 = {
+	NOT = { has_variable = te_pa_case_press }
+}
+te_pa_case_press_at_1 = {
+	var:te_pa_case_press ?= 1
+}
+te_pa_case_press_at_2 = {
+	var:te_pa_case_press ?= 2
+}
+
+# Its country's free authority carries a rise to the level (1 or 2), or the level is no rise.
+te_pa_case_press_affordable_1 = {
+	OR = {
+		te_pa_case_press_need_1 <= 0
+		te_pa_case_press_short_1 <= 0
+	}
+}
+te_pa_case_press_affordable_2 = {
+	OR = {
+		te_pa_case_press_need_2 <= 0
+		te_pa_case_press_short_2 <= 0
+	}
+}
+
+# Heavy Pressure buys something here that Pressure would not: te_pa_suit_press_worth or more at the chance, and that
+# much more than Pressure, or Pressure alone buys nothing. Not in a sure case (its chance at te_pa_case_max without
+# pressure), nor where Pressure alone takes the chance there (te_pa_case_press_buys_1, _2 and _gain_2 count no more
+# than the room left). An AI government reads it, and so does the note on the player's Heavy Pressure button.
+te_pa_case_heavy_buys = {
+	te_pa_case_press_buys_2 >= te_pa_suit_press_worth
+	OR = {
+		te_pa_case_press_gain_2 >= te_pa_suit_press_worth
+		te_pa_case_press_buys_1 < te_pa_suit_press_worth
+	}
+}
+
 # The regulator can be audited over the firm: the antitrust law has a regulator, and a year has passed since the
 # last audit. Whether the firm has captured it is what the audit is for, so that is not asked.
 te_pa_sa_can_audit = {
@@ -36,11 +95,13 @@ te_pa_sa_can_levy = {
 
 # It can be granted a charter unasked (§ 6.5 without the petition): the law allows monopolies, it holds a cartel the
 # state knows of, and it holds no charter yet. The button also waits while the firm's own petition for a charter is
-# under way (te_pa_sa_can_charter_row).
+# under way (te_pa_sa_can_charter_row). Issue #2202: never while a law that forbids monopolies is in force
+# (Laissez-Faire can stand beside Guilds and Chartered Monopolies: they are of two law groups).
 te_pa_sa_can_charter = {
 	owner = { te_pa_charter_law = yes }
 	te_pa_holds_known_cartel = yes
 	NOT = { has_variable = te_pa_charter }
+	owner = { te_pa_gen_forbids_monopoly = no }
 }
 
 # ---------------------------------------------------------------------------
@@ -68,6 +129,12 @@ te_pa_sa_can_inquire_row = {
 		text = te_pa_sa_no_inquiry_tt
 		scope:te_pa_row ?= { var:te_pa_r_firm ?= { te_pa_sa_under_inquiry = no } }
 	}
+	# The QoL pass: a firm under standing oversight has its inquiry from the order, which keeps one open (subsumed,
+	# so the order and a click never both pay for the same year).
+	custom_tooltip = {
+		text = te_pa_sa_not_overseen_tt
+		scope:te_pa_row ?= { var:te_pa_r_firm ?= { te_pa_ord_oversees = no } }
+	}
 }
 
 te_pa_sa_can_sue_row = {
@@ -91,6 +158,29 @@ te_pa_sa_can_sue_row = {
 	custom_tooltip = {
 		text = te_pa_sa_not_immune_tt
 		scope:te_pa_row ?= { var:te_pa_r_firm ?= { te_pa_wait_over = { VAR = te_pa_suit_immune_until } } }
+	}
+}
+
+# The pressure buttons (te_pa_press_<level>_sgui): LEVEL 0, 1 or 2 can be set on the row's firm's case. The row's
+# firm is ours, a cartel suit of ours runs against it, and the level is not the one in force, which grays that
+# level's button (the "you are here" of the mod's other mode choices).
+te_pa_press_can_set_row = {
+	te_pa_sa_row_ours = yes
+	custom_tooltip = {
+		text = te_pa_press_case_tt
+		scope:te_pa_row ?= { var:te_pa_r_firm ?= { te_pa_case_pressable = yes } }
+	}
+	custom_tooltip = {
+		text = te_pa_press_in_force_tt
+		scope:te_pa_row ?= { var:te_pa_r_firm ?= { NOT = { te_pa_case_press_at_$LEVEL$ = yes } } }
+	}
+}
+
+# A rise to LEVEL 1 or 2: our free authority carries what it adds. A fall needs none.
+te_pa_press_room_row = {
+	custom_tooltip = {
+		text = te_pa_press_room_tt
+		scope:te_pa_row ?= { var:te_pa_r_firm ?= { te_pa_case_press_affordable_$LEVEL$ = yes } }
 	}
 }
 
@@ -132,6 +222,11 @@ te_pa_sa_can_charter_row = {
 		text = te_pa_sa_charter_law_tt
 		te_pa_charter_law = yes
 	}
+	# Issue #2202: no new charter under a law that forbids monopolies; the line names the laws.
+	custom_tooltip = {
+		text = te_pa_sa_charter_forbid_tt
+		te_pa_gen_forbids_monopoly = no
+	}
 	custom_tooltip = {
 		text = te_pa_sa_known_cartel_tt
 		scope:te_pa_row ?= { var:te_pa_r_firm ?= { te_pa_holds_known_cartel = yes } }
@@ -158,11 +253,11 @@ te_pa_sa_can_charter_row = {
 # An AI government's actions (§ 12.1; te_pa_sa_ai_quarter)
 # ---------------------------------------------------------------------------
 
-# The firm draws an AI government's action: it holds its sector's 40% share, its good sells at its posture's price
-# line above base or more (a Favored firm never), and some action applies.
+# The firm draws an AI government's action: its Market Power is at the notice's line (second pass § 6.2), its good
+# sells at its posture's price line above base or more (a Favored firm never), and some action applies.
 te_pa_sa_ai_target = {
 	has_variable = te_pa_init
-	te_pa_v_share >= te_pa_gen_big_share
+	te_pa_v_power >= te_pa_gen_big_share
 	te_pa_v_out_pricier >= te_pa_sa_ai_price_line
 	OR = {
 		te_pa_sa_suable = yes
@@ -173,4 +268,41 @@ te_pa_sa_ai_target = {
 		}
 		te_pa_sa_under_inquiry = no
 	}
+}
+
+# ---------------------------------------------------------------------------
+# Standing orders (the QoL pass; te_pa_actions_effects.txt § Standing orders): set on the tab, run each month by
+# te_pa_orders_month. Company scope, the firm; its owner holds the orders. Each order acts only where the button it
+# stands for could, through the same tests, so the waits and immunities hold.
+# ---------------------------------------------------------------------------
+
+# Its government keeps Restrained firms under standing oversight, and it is Restrained.
+te_pa_ord_oversees = {
+	owner = { var:te_pa_ord_watch ?= 1 }
+	var:te_pa_posture ?= -1
+}
+
+# The suit order brings a suit against it now: the order stands (a chance line above 0), the firm is not Favored, a
+# suit can be brought (te_pa_sa_suable: a cartel the state knows of that the law forbids, not shielded, no case under
+# way, no immunity from one it won), and the state's chance as it can know it, at no pressure, meets the line.
+te_pa_ord_sues = {
+	owner = { has_variable = te_pa_ord_suit }
+	NOT = { var:te_pa_posture ?= 1 }
+	te_pa_sa_suable = yes
+	te_pa_case_chance_shown_value >= te_pa_ord_suit_line
+}
+
+# Standing oversight opens an inquiry into it now: it is overseen and none is open.
+te_pa_ord_inquires = {
+	te_pa_ord_oversees = yes
+	te_pa_sa_under_inquiry = no
+}
+
+# Standing oversight audits the regulator over it now: it is overseen, it holds a cartel the state knows of (only a
+# cartel's firm captures a regulator, and the state names only what it can see), and an audit can be made
+# (te_pa_sa_can_audit: a law with a regulator, a year since the last).
+te_pa_ord_audits = {
+	te_pa_ord_oversees = yes
+	te_pa_holds_known_cartel = yes
+	te_pa_sa_can_audit = yes
 }

@@ -293,21 +293,44 @@ te_jmap_nuke_armed = {
 # viewer's arsenal (nuclear.md's privacy rule: in multiplayer another player can see the viewer's map), and the map
 # draws the bombers' reach whether or not the viewer holds a warhead.
 
-# In the viewer's bombers' reach: its owner is on the viewer's list (te_jmap_rch), or strategically adjacent to the
-# viewer now, read live as a strike reads it, so a war begun since the list was built counts at once. The viewer's own
-# states are not.
+# In the viewer's bombers' reach, state by state as a strike reads it (nd_state_in_reach_of, since 2026-11-30): the
+# state is on the viewer's list (te_jmap_rch_states), or next to the viewer now (nd_base_adjacent_to_state), read live,
+# so a war begun since the list was built counts at once. The viewer's own states are not.
 te_jmap_reach_bombers = {
+	save_temporary_scope_as = te_jmap_reach_state
 	owner ?= { save_temporary_scope_as = te_jmap_reach_owner }
 	global_var:te_jmap_viewer ?= {
 		NOT = { this = scope:te_jmap_reach_owner }
 		OR = {
-			has_strategic_adjacency = scope:te_jmap_reach_owner
 			AND = {
-				has_variable_list = te_jmap_rch
-				is_target_in_variable_list = { name = te_jmap_rch target = scope:te_jmap_reach_owner }
+				has_variable_list = te_jmap_rch_states
+				is_target_in_variable_list = { name = te_jmap_rch_states target = scope:te_jmap_reach_state }
 			}
+			nd_base_adjacent_to_state = { STATE = scope:te_jmap_reach_state }
 		}
 	}
+}
+
+# Why a state is in the bombers' reach, for the hover (2026-11-30): the reason te_jmap_store_reach_why
+# (te_journal_map_effects.txt) stored with the list, te_jmap_rch_why 1 next to the viewer, 2 in a strategic region where
+# it holds a state, 3 next to a direct subject, 4 in a subject's region, 5 next to a host of its weapons, 6 in a host's
+# region (te_jmap_rch_via names the subject or host), and only on a state of this viewer's list, so a reason another
+# player's build left on a state is never read.
+te_jmap_reach_why = {
+	var:te_jmap_rch_why ?= $WHY$
+	save_temporary_scope_as = te_jmap_reach_state
+	global_var:te_jmap_viewer ?= {
+		has_variable_list = te_jmap_rch_states
+		is_target_in_variable_list = { name = te_jmap_rch_states target = scope:te_jmap_reach_state }
+	}
+}
+
+# Next to the viewer now (a border or a coast across the sea, or against an enemy in a war or play a war goal:
+# nd_base_adjacent_to_state; never military access, since 2026-12-01), read live: the hover's reason for a state a war
+# brought into reach since the list was built.
+te_jmap_reach_next_to_viewer = {
+	save_temporary_scope_as = te_jmap_reach_state
+	global_var:te_jmap_viewer ?= { nd_base_adjacent_to_state = { STATE = scope:te_jmap_reach_state } }
 }
 
 # A coastal state, and the viewer fields missile submarines with a coast of its own to sail from.

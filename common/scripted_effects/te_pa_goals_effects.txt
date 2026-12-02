@@ -16,8 +16,8 @@
 #   43 a law being enacted favors it (val, law)                44 a law it could move to favors it (val, law)
 #   45 the trade policy in force burdens it (val: the burden)  46 the trade policy being enacted burdens it (val)
 #   47 it wants a tariff on its output (good)
-#   51 its share of the sector (val: the share)              52 a rival country's firm contests its concession
-#                                                                 (Task 9; val: its share)
+#   51 its Market Power (val: the power, 0-1; second pass)   52 a rival country's firm contests its concession
+#                                                                 (Task 9; val: its Market Power)
 #   61 turmoil and radicals at its seat (val: their mean)      62 a labor law being enacted (val: the stance, law)
 #   63 vanilla's Strike entry                             64 its harsh company town (val: the pressure it adds)
 #   71 the technology gap (val: te_pa_g_tech_gap)
@@ -26,8 +26,10 @@
 #                                                                 buildings (law, when the table covers it)
 #   85 prosperity low (val: prosperity)
 
-# The eight pressures, weights and scores: te_pa_p_<g>, te_pa_w_<g>, te_pa_s_<g>. A firm whose type the sector
-# generator doesn't know (te_pa_g_known 0) scores nothing and holds no goal; its record stays.
+# The eight pressures, weights, chances and scores: te_pa_p_<g>, te_pa_w_<g>, te_pa_n_<g>, te_pa_s_<g>. A firm whose
+# type the sector generator doesn't know (te_pa_g_known 0) scores nothing and holds no goal; its record stays. Called
+# once a turn, from te_pa_turn only, so each goal's chance is rolled once a turn; what reads a score afterwards (the
+# choice, the reason, the petition's rank and thresholds, the row) reads the stored te_pa_s_<g>, the roll in it.
 te_pa_score_goals = {
 	if = {
 		limit = { var:te_pa_g_known ?= 1 }
@@ -53,7 +55,9 @@ te_pa_score_goals = {
 }
 
 # One goal's score: pressure times weight, and te_pa_goal_held_bonus when it is the goal held and has a pressure at
-# all (a goal no verb serves reads 0 and gets no bonus, § 5.2a).
+# all (a goal no verb serves reads 0 and gets no bonus, § 5.2a); then this turn's chance, te_pa_n_<g>, rolled only for a
+# goal with a pressure above 0, so a goal no verb serves stays at 0 and out of the running (the owner's randomness of
+# 2026-11-29, te_pa_goal_chance). The roll stays on the firm, which the row copies for the goal's hover.
 te_pa_score_one = {
 	set_variable = { name = te_pa_p_$G$ value = te_pa_p_$G$_value }
 	set_variable = { name = te_pa_w_$G$ value = te_pa_w_$G$_value }
@@ -66,16 +70,53 @@ te_pa_score_one = {
 		}
 		change_variable = { name = te_pa_s_$G$ add = te_pa_goal_held_bonus }
 	}
+	set_variable = { name = te_pa_n_$G$ value = 0 }
+	if = {
+		limit = { var:te_pa_p_$G$ > 0 }
+		te_pa_goal_chance_roll = { G = $G$ }
+		change_variable = { name = te_pa_s_$G$ add = var:te_pa_n_$G$ }
+	}
+}
+
+# One goal's chance this turn: one of 21 evenly weighted steps from -1 to 1, a tenth apart, times te_pa_goal_chance, so
+# -5 to +5 in half points. Script values have no random operator, so the draw is a random_list whose branches all weigh
+# 1 (its keys are weights).
+te_pa_goal_chance_roll = {
+	random_list = {
+		1 = { set_variable = { name = te_pa_n_$G$ value = -1 } }
+		1 = { set_variable = { name = te_pa_n_$G$ value = -0.9 } }
+		1 = { set_variable = { name = te_pa_n_$G$ value = -0.8 } }
+		1 = { set_variable = { name = te_pa_n_$G$ value = -0.7 } }
+		1 = { set_variable = { name = te_pa_n_$G$ value = -0.6 } }
+		1 = { set_variable = { name = te_pa_n_$G$ value = -0.5 } }
+		1 = { set_variable = { name = te_pa_n_$G$ value = -0.4 } }
+		1 = { set_variable = { name = te_pa_n_$G$ value = -0.3 } }
+		1 = { set_variable = { name = te_pa_n_$G$ value = -0.2 } }
+		1 = { set_variable = { name = te_pa_n_$G$ value = -0.1 } }
+		1 = { set_variable = { name = te_pa_n_$G$ value = 0 } }
+		1 = { set_variable = { name = te_pa_n_$G$ value = 0.1 } }
+		1 = { set_variable = { name = te_pa_n_$G$ value = 0.2 } }
+		1 = { set_variable = { name = te_pa_n_$G$ value = 0.3 } }
+		1 = { set_variable = { name = te_pa_n_$G$ value = 0.4 } }
+		1 = { set_variable = { name = te_pa_n_$G$ value = 0.5 } }
+		1 = { set_variable = { name = te_pa_n_$G$ value = 0.6 } }
+		1 = { set_variable = { name = te_pa_n_$G$ value = 0.7 } }
+		1 = { set_variable = { name = te_pa_n_$G$ value = 0.8 } }
+		1 = { set_variable = { name = te_pa_n_$G$ value = 0.9 } }
+		1 = { set_variable = { name = te_pa_n_$G$ value = 1 } }
+	}
+	change_variable = { name = te_pa_n_$G$ multiply = te_pa_goal_chance }
 }
 
 te_pa_score_zero_one = {
 	set_variable = { name = te_pa_p_$G$ value = 0 }
 	set_variable = { name = te_pa_w_$G$ value = 1 }
+	set_variable = { name = te_pa_n_$G$ value = 0 }
 	set_variable = { name = te_pa_s_$G$ value = 0 }
 }
 
-# The highest score is the goal (§ 5.2). The goal held is considered first, while it scores at all, and the others
-# must beat it, so a tie keeps it; among the rest a tie goes to the lower code. No score above 0: no goal. A change is logged with its
+# The highest score is the goal (§ 5.2), each score with its chance in it. The goal held is considered first, while it
+# scores at all, and the others must beat it, so a tie keeps it; among the rest a tie goes to the lower code. No score above 0: no goal. A change is logged with its
 # reason (ledger verb = the new goal's code, or 17 for none); a goal kept has its reason refreshed silently.
 te_pa_choose_goal = {
 	set_local_variable = { name = te_pa_best_s value = 0 }
@@ -173,10 +214,10 @@ te_pa_reason_write = {
 	else_if = {
 		limit = { var:te_pa_goal ?= 5 }
 		set_variable = { name = te_pa_reason value = 51 }
-		set_variable = { name = te_pa_reason_val value = te_pa_v_share }
-		# Task 9: its rival abroad, where it weighs more than its share at home.
+		set_variable = { name = te_pa_reason_val value = te_pa_v_power }
+		# Task 9: its rival abroad, where it weighs more than its Market Power at home.
 		if = {
-			limit = { te_pa_p_dom_rival > te_pa_p_dom_share }
+			limit = { te_pa_p_dom_rival > te_pa_p_dom_power }
 			set_variable = { name = te_pa_reason value = 52 }
 		}
 	}
@@ -261,10 +302,11 @@ te_pa_reason_law_write = {
 			te_pa_p_law_enacting_against >= te_pa_p_law_enacting_for
 			te_pa_p_law_enacting_against >= te_pa_p_law_open
 		}
+		# Its side (the second review of #2188), as te_pa_p_law_enacting_against reads it.
 		if = {
-			limit = { te_pa_v_law_enacting < 0 }
+			limit = { te_pa_v_side_enacting < 0 }
 			set_variable = { name = te_pa_reason value = 42 }
-			set_variable = { name = te_pa_reason_val value = te_pa_v_law_enacting }
+			set_variable = { name = te_pa_reason_val value = te_pa_v_side_enacting }
 			te_pa_reason_law_from = { WHICH = enacting }
 		}
 		else = {
@@ -278,7 +320,7 @@ te_pa_reason_law_write = {
 			te_pa_p_law_enacting_for >= te_pa_p_law_open
 		}
 		set_variable = { name = te_pa_reason value = 43 }
-		set_variable = { name = te_pa_reason_val value = te_pa_v_law_enacting }
+		set_variable = { name = te_pa_reason_val value = te_pa_v_side_enacting }
 		te_pa_reason_law_from = { WHICH = enacting }
 	}
 	else_if = {

@@ -1,0 +1,204 @@
+﻿### Timeline Extended: where a click on one of the mod's top-bar alerts leads
+### (issues #2179, #2186).
+###
+### WHY. A round alert's click opens what its alert type's `open_panel` names
+### (common/alert_types/), and that reaches only the engine's own panels. The
+### Private Actors window and the Timeline Extended window are mod windows,
+### shown on client-side keys (te_popup, com_open_window), which no
+### `open_panel` value sets.
+###
+### WHERE EACH LEADS. Private Actors (#2179): a petition to the firm's page
+### in the Private Actors window, a move abroad to the Private Actors tab.
+### The Space Race, Colonial Empire and seabed alerts (#2186), each to the
+### Timeline Extended window's tab for what it is about, and the Space Race's
+### to the part of the tab that answers it: the module queue to Colonies'
+### Modules view, a colony's autonomy to Colonies' Autonomy view, a fleet bound
+### for Earth to Fleets, a rival to the tab. The other mod alerts open a tab
+### of the mod's own through `open_panel` (military|te_nuclear,
+### military|te_covert, budget|te_banking) and have no button here.
+###
+### HOW. Vanilla draws each round alert inline in its `topfrontend` type
+### (game/gui/topfrontend.gui, 1.15.2): a 70 square button whose onclick is
+### PopupManager.OpenAlert, and inside it a 63 square icon that draws the
+### alert's picture through the type `alert_icon`, three instances, one or two
+### shown. That small type is redefined here, vanilla's four lines and one
+### marked block: invisible buttons over the picture, one a destination, each
+### shown only for the mod alerts it serves, matched by name
+### (EqualTo_string( Alert.GetName, Localize( 'alert_<key>_name' ) ): both
+### sides are the same key in the player's language). Over every other alert
+### they are hidden and vanilla's button takes the click; if the names never
+### match in game, ours are hidden too and the alert opens its `open_panel`
+### as before, which is why each alert type keeps one.
+###
+### WHY A 00_ FILE. A type's name is global, and the engine keeps the first
+### definition it reads; a 00_ mod file is read before vanilla's (gotcha #30
+### in docs/guides/gui_modding_guide.md). Vanilla's file stays vanilla's. The
+### proof here is the behavior: on 1.15.2 gui.log held no "already
+### registered" line for this type (2026-11-30), though ours won.
+###
+### COMPATIBILITY. One vanilla type of four lines. The Community Mod
+### Framework redefines the whole `topfrontend` type (00_com_topfrontend.gui,
+### to set com_alert_action on a click) and instances `alert_icon` unchanged,
+### so these clicks hold under it; so does any replacement of topfrontend.gui
+### that keeps the three instances. The buttons cover the 63 square picture,
+### so a click on the alert's outer ring, the last few pixels of its 70,
+### still reaches vanilla's button.
+###
+### ADDING AN ALERT. Its name in the button for where it should lead (one
+### line), and its `_action` text, which the alert's tooltip prints after
+### "Click to open the". Its name must be plain words: two Space Race names
+### carried a concept link and were written out for #2186. A new destination
+### is a type below, instanced once in the marked block, its onclicks the
+### keys the destination's own buttons set, the window last.
+###
+### WHILE A POPUP IS OPEN (te_popup), its click-outside backdrop
+### (te_ui_popup, gui/te_widget_library.gui) covers the top bar on the popups
+### layer, so a first click on an alert only closes the popup, as a click
+### anywhere outside it does, and a second click reaches the alert.
+###
+### SEEN IN GAME on 2026-11-30 (1.15.2, Great Britain, QA harness run
+### 20261130T223032Z): the redefinition wins, the names compare equal, and the
+### buttons take the click: both petition alerts opened the window on the
+### firm's page, A Move Abroad the tab, with no companies panel and no log
+### line. Still to see: vanilla's alerts beside them, the right click, German,
+### the Community Mod Framework (docs/testing/private-actors-playtest.md, items
+### 332 to 334), and every destination of #2186 (items 335 to 341).
+###
+### test_alert_clicks.py holds alert_icon to vanilla's (the fixture
+### test_fixtures/vanilla_gui/topfrontend.gui, itself held to the install) and
+### each button to its alerts and to the opener it copies.
+
+types te_alert_clicks {
+	type alert_icon = icon {
+		parentanchor = center
+		size = { 100% 100% }
+		texture = "[Alert.GetTexture]"
+
+		### MOD: Alert clicks: a mod alert's click leads to the mod's own window (the types below)
+		te_alert_click_pa_firm = {}
+		te_alert_click_pa_tab = {}
+		te_alert_click_sr_modules = {}
+		te_alert_click_sr_autonomy = {}
+		te_alert_click_sr_fleets = {}
+		te_alert_click_sr_tab = {}
+		te_alert_click_ce_tab = {}
+		te_alert_click_seabed_tab = {}
+		### END MOD ###
+	}
+
+	### What every button here keeps of vanilla's: the picture's hover
+	### (Alert.GetToolTip, below it), the click sound, and a right click that
+	### hides the alert. No texture: vanilla's button shows through.
+	type te_alert_click = button {
+		size = { 100% 100% }
+		tooltip = "[Alert.GetToolTip]"
+		using = tooltip_below
+		using = current_situation_button_sound
+		onrightclick = "[Alert.MarkAsHidden]"
+	}
+
+	### A Firm's Petition and A Petition Falls Due: the Private Actors window on
+	### the petitioning firm's page, which holds the petition box, as the
+	### roster's arrow opens it (te_pa_firm_open_button, gui/te_pa_widgets.gui):
+	### the firm is the country's te_pa_move_firm, which both alerts' `valid`
+	### require. Not for an observer, who has no GetPlayer and for whom the
+	### window never shows: vanilla's button stays.
+	type te_alert_click_pa_firm = te_alert_click {
+		visible = "[And( Not( GetMetaPlayer.IsObserver ), Or( EqualTo_string( Alert.GetName, Localize( 'alert_te_pa_move_pending_name' ) ), EqualTo_string( Alert.GetName, Localize( 'alert_te_pa_move_due_name' ) ) ) )]"
+		onclick = "[GetVariableSystem.Clear( 'te_pa_actor_foreign' )]"
+		onclick = "[GetVariableSystem.Set( 'te_pa_actor_focus', GetPlayer.MakeScope.Var('te_pa_move_firm').GetCompany.GetNameNoFormatting )]"
+		onclick = "[GetVariableSystem.Set( 'te_popup', 'pa_actor' )]"
+	}
+
+	### A Move Abroad: the Private Actors tab of the Timeline Extended window,
+	### whose Abroad section lists the concession and the move. Its firm may be
+	### another country's, and the window lists only ours (private_actors.md
+	### § The Window). As the state view's links open a tab: the tab, then the
+	### window. With a popup open the click never gets here (above).
+	type te_alert_click_pa_tab = te_alert_click {
+		visible = "[And( Not( GetMetaPlayer.IsObserver ), EqualTo_string( Alert.GetName, Localize( 'alert_te_pa_move_abroad_name' ) ) )]"
+		onclick = "[GetVariableSystem.Set( 'te_systems_window_tab', 'private_actors' )]"
+		onclick = "[GetVariableSystem.Set( 'com_open_window', 'te_systems_window' )]"
+	}
+
+	### The Space Race tab's parts (#2186) are views of Solar System
+	### Colonization's frame on client-side keys
+	### (gui/journal_entry_widgets/space_race_widget.gui): sr_tab, its tab
+	### buttons' (absent for Mission Control), which the side panel reads and
+	### full screen, laying the four parts side by side, does not; and
+	### sr_colony_view, the Colonies view switch's (absent for People), which
+	### both read. Each button sets them as those buttons do, opens the section
+	### if it was folded (its header's Toggle, sr_panel_<section>_closed), then
+	### the tab and the window as above. The keys last for the session, as a
+	### click on the frame's own buttons leaves them.
+
+	### No Colony Modules Queued and Colony Module Stock Full: Colonies' Modules
+	### view, where each colony's row has the buttons that queue a module there.
+	### The queue is the country's, for every colony, so there is no one colony
+	### to open on.
+	type te_alert_click_sr_modules = te_alert_click {
+		visible = "[And( Not( GetMetaPlayer.IsObserver ), Or( EqualTo_string( Alert.GetName, Localize( 'alert_sr_module_queue_empty_name' ) ), EqualTo_string( Alert.GetName, Localize( 'alert_sr_module_stock_full_name' ) ) ) )]"
+		onclick = "[GetVariableSystem.Set('sr_tab', 'colonies')]"
+		onclick = "[GetVariableSystem.Set('sr_colony_view', 'modules')]"
+		onclick = "[GetVariableSystem.Clear('sr_panel_colonies_closed')]"
+		onclick = "[GetVariableSystem.Set( 'te_systems_window_tab', 'space_race' )]"
+		onclick = "[GetVariableSystem.Set( 'com_open_window', 'te_systems_window' )]"
+	}
+
+	### A Colony Will Demand Self-Government and A Colony Nears Independence:
+	### Colonies' Autonomy view, every colony's autonomy and drift with the
+	### charter, garrison and Abandon buttons. Not the Colonies window on the
+	### colony the alert names: that window shows the colony whose key
+	### sr_colony_focus holds, and the alert holds the colony's index
+	### (sr_aut_alert_<kind>_site), which the GUI can't turn into the key
+	### without a string for each of the 34 sites.
+	type te_alert_click_sr_autonomy = te_alert_click {
+		visible = "[And( Not( GetMetaPlayer.IsObserver ), Or( EqualTo_string( Alert.GetName, Localize( 'alert_sr_colony_demand_ahead_name' ) ), EqualTo_string( Alert.GetName, Localize( 'alert_sr_colony_break_ahead_name' ) ) ) )]"
+		onclick = "[GetVariableSystem.Set('sr_tab', 'colonies')]"
+		onclick = "[GetVariableSystem.Set('sr_colony_view', 'autonomy')]"
+		onclick = "[GetVariableSystem.Clear('sr_panel_colonies_closed')]"
+		onclick = "[GetVariableSystem.Set( 'te_systems_window_tab', 'space_race' )]"
+		onclick = "[GetVariableSystem.Set( 'com_open_window', 'te_systems_window' )]"
+	}
+
+	### A Hostile Fleet Bound for Earth: Fleets, whose Space Fleets section
+	### orders our fleets to Earth (the alert's hint); the overview's Hostile
+	### Fleet cell, above every part, lists who is coming.
+	type te_alert_click_sr_fleets = te_alert_click {
+		visible = "[And( Not( GetMetaPlayer.IsObserver ), EqualTo_string( Alert.GetName, Localize( 'alert_sr_earth_fleet_inbound_name' ) ) )]"
+		onclick = "[GetVariableSystem.Set('sr_tab', 'fleets')]"
+		onclick = "[GetVariableSystem.Clear('sr_panel_space_fleets_closed')]"
+		onclick = "[GetVariableSystem.Set( 'te_systems_window_tab', 'space_race' )]"
+		onclick = "[GetVariableSystem.Set( 'com_open_window', 'te_systems_window' )]"
+	}
+
+	### A Rival May Lead the Race: the tab, where each milestone under way has
+	### its Rivals rows. Which of the six it is the alert's text says; the
+	### views above are Solar System Colonization's, which has no first.
+	type te_alert_click_sr_tab = te_alert_click {
+		visible = "[And( Not( GetMetaPlayer.IsObserver ), EqualTo_string( Alert.GetName, Localize( 'alert_sr_rival_may_lead_name' ) ) )]"
+		onclick = "[GetVariableSystem.Set( 'te_systems_window_tab', 'space_race' )]"
+		onclick = "[GetVariableSystem.Set( 'com_open_window', 'te_systems_window' )]"
+	}
+
+	### Colonial Stability Falling: the Colonial Empire tab, whose Why
+	### Stability Is Moving lists what moves the bar, under the colonial
+	### programmes whose steps raise it. The alert needs the entry, which opens
+	### the tab.
+	type te_alert_click_ce_tab = te_alert_click {
+		visible = "[And( Not( GetMetaPlayer.IsObserver ), EqualTo_string( Alert.GetName, Localize( 'alert_colonial_empire_falling_name' ) ) )]"
+		onclick = "[GetVariableSystem.Set( 'te_systems_window_tab', 'colonial_empire' )]"
+		onclick = "[GetVariableSystem.Set( 'com_open_window', 'te_systems_window' )]"
+	}
+
+	### Unused Seabed Claims: the Seabed tab, whose Ocean Basins table gives
+	### each basin's unused claims (Free) and whose overview the room to build.
+	### The tab opens once the country has taken part in a sharing
+	### (te_seabed_shared), which is where claims come from; with it shut the
+	### window shows its first tab, Nation.
+	type te_alert_click_seabed_tab = te_alert_click {
+		visible = "[And( Not( GetMetaPlayer.IsObserver ), EqualTo_string( Alert.GetName, Localize( 'alert_te_seabed_claims_unused_name' ) ) )]"
+		onclick = "[GetVariableSystem.Set( 'te_systems_window_tab', 'seabed' )]"
+		onclick = "[GetVariableSystem.Set( 'com_open_window', 'te_systems_window' )]"
+	}
+}

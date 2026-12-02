@@ -363,3 +363,69 @@ concept_mind_hosting = {}
 # members' debts and the rescue on terms a member's default calls
 # (docs/systems/mod_systems/power_blocs.md § "Creditors' Consortium")
 concept_consortium_guarantee = {}
+
+# Private Actors: the reasons for a firm's goal as keywords (the second pass, spec § 6.6; the owner, 2026-11-28: "one or
+# two word 'keywords' for each reason, each being a tooltippable concept"). The roster's row shows the keyword for its
+# reason code (te_pa_reason_keyword, te_pa_custom_loc.txt), and the goal cell's hover the reading behind it.
+concept_te_pa_reason_input_prices = {}
+concept_te_pa_reason_cheap_imports = {}
+concept_te_pa_reason_trouble_abroad = {}
+concept_te_pa_reason_hostile_law = {}
+concept_te_pa_reason_friendly_law = {}
+concept_te_pa_reason_no_tariff = {}
+concept_te_pa_reason_market_power = {}
+concept_te_pa_reason_rival_abroad = {}
+concept_te_pa_reason_unrest = {}
+concept_te_pa_reason_labor_law = {}
+concept_te_pa_reason_strike = {}
+concept_te_pa_reason_harsh_town = {}
+concept_te_pa_reason_tech_gap = {}
+concept_te_pa_reason_failing = {}
+concept_te_pa_reason_slump = {}
+concept_te_pa_reason_ownership_law = {}
+
+# Private Actors: the eight goals as concepts (the owner, 2026-11-29: "could (should?) the goals also be concepts?";
+# gui_style_guide.md rule 3). Each name is the goal's own (te_pa_goal_<n>, spliced); the roster's row, the firm's page
+# (its header and its goal bars) and the overview's Common Goal box show the link (te_pa_goal_link_<g> and
+# te_pa_goal_link_short_<g>, through te_pa_custom_loc.txt's te_pa_goal_link, te_pa_row_goal_short and
+# te_pa_ov_goal_short). The keys are the goals' own in script, in code order (te_pa_act_<g>, te_pa_p_<g>_value).
+concept_te_pa_goal_inputs = {}
+concept_te_pa_goal_market = {}
+concept_te_pa_goal_abroad = {}
+concept_te_pa_goal_law = {}
+concept_te_pa_goal_dominance = {}
+concept_te_pa_goal_labor = {}
+concept_te_pa_goal_tech = {}
+concept_te_pa_goal_survival = {}
+
+# Private Actors: the system's terms as concepts (the owner, 2026-11-29: "holding strength and trouble, and maybe
+# holding points - any others you think might be worth it?", and "looks good" to the list). Each name is the term's
+# own label where the mod has one (spliced: te_pa_rx_l_funds, te_pa_aw_power and the rest), and the labels that name
+# a term print its link (te_pa_link_<term>, or [Concept(...)] in the label's text). Holding Strength takes a holding's
+# points and upkeep; its ceiling is a concept of its own, since all of it came to more than one hover holds.
+concept_te_pa_strength = {}
+concept_te_pa_ceiling = {}
+concept_te_pa_trouble = {}
+concept_te_pa_funds = {}
+concept_te_pa_connections = {}
+concept_te_pa_standing = {}
+concept_te_pa_boldness = {}
+concept_te_pa_grievance = {}
+concept_te_pa_market_power = {}
+concept_te_pa_posture = {}
+concept_te_pa_petition = {}
+# The Concessions track's two, the same way: Legal Basis (no plain label names it alone, so its name is its own) and
+# Privilege (named from te_pa_aw_l_priv, which the labels that name it print as te_pa_link_privilege).
+concept_te_pa_basis = {}
+concept_te_pa_privilege = {}
+# The third pass's Favor: what the government has in hand with a firm (te_pa_favor_effects.txt).
+concept_te_pa_favor = {}
+# The rights track's third pass (2026-11-30): the reach of a petition for investment rights, how attainable the rights
+# are against the country that grants them, and its words as keywords, as the reasons are (te_pa_rp_box_word,
+# te_pa_rp_row_word, te_pa.160's reach sentence; te_pa_rights_triggers.txt § The grantor and the reach).
+concept_te_pa_reach = {}
+concept_te_pa_reach_within = {}
+concept_te_pa_reach_outranks = {}
+concept_te_pa_reach_peer = {}
+concept_te_pa_reach_sheltered = {}
+concept_te_pa_reach_no_interest = {}

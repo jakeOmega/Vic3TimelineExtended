@@ -14,7 +14,7 @@ founding event), ``sr_site_region_<key>`` (the holder's capital state region),
 ``sr_site_mirror_<key>`` (the country whose variables show the site), and per
 discovery ``sr_site_disc_<d>`` (1 or 2) and ``sr_site_disc_<d>_pending``. The
 holder's ``<modifier>_held`` variables are the projection, written by
-``sr_site_sync_<key>``; its journal entry declares each modifier while the
+``sr_site_sync`` (called with the world's key); its journal entry declares each modifier while the
 variable is held (1.15 ``scaling_modifiers_while_active``, #1404). Slice 5 adds ``sr_site_free_<key>``
 (a free colony: claimed, no holder), ``sr_site_autonomy_<key>`` and the rest of
 ``slice5_vars()``, all cleared by a release.
@@ -24,8 +24,8 @@ Outputs:
 - ``common/scripted_effects/sr_sites_generated.txt``: the founding draw and the
   stage check (``sr_launch_month`` calls the draw), and per world the sync,
   mirror, release, transfer and monthly step; the choice dispatcher
-  (``sr_site_choose_<modifier>``, an option of the founding and discovery
-  events); the revolution repoint, the panel snapshot, Cede
+  (``sr_site_choose_spec`` and ``sr_site_choose_disc``, called by an option of
+  the founding and discovery events as ``choose_call`` writes it); the revolution repoint, the panel snapshot, Cede
   Colony's apply and the console's helpers; each room building's next-day hook
   (``ROOM_BUILDINGS``, below).
 - ``common/journal_entries/sr_sites_generated.txt``: the solar colonization
@@ -66,6 +66,7 @@ from __future__ import annotations
 import argparse
 import re
 import sys
+from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -831,7 +832,7 @@ def spec_modifiers(site: Site) -> tuple[str, str]:
 
 def discovery_modifiers(discovery: str) -> tuple[str, str]:
     """A discovery's two outcomes, in option order: the events'
-    sr_site_choose_<name>, the boon's tooltip (<name>_tt) under simple and full
+    choice (choose_call(<name>)), the boon's tooltip (<name>_tt) under simple and full
     colonies (DISCOVERY_BOONS), and the modifier races only declares."""
     return f"sr_discovery_{discovery}_a", f"sr_discovery_{discovery}_b"
 
@@ -913,7 +914,7 @@ def resort_tiers() -> list[Site | None]:
 
 def choices() -> list[tuple[str, Site, str, int]]:
     """Every modifier an option of the founding and discovery events grants
-    (sr_site_choose_<modifier>): (modifier, site, kind, option)."""
+    (choose_call(modifier)): (modifier, site, kind, option)."""
     out = []
     for site in SITES:
         for option, modifier in enumerate(spec_modifiers(site), start=1):
@@ -955,7 +956,7 @@ def _draw_branch(site: Site, stage0: bool = False) -> list[str]:
     lines += [f"{t}\t}}",
               f"{t}\tset_global_variable = {{ name = sr_colony_{site.key} value = yes }}",
               f"{t}\tset_global_variable = {{ name = sr_site_holder_{site.key} value = root }}",
-              f"{t}\tsr_site_sync_{site.key} = yes"]
+              f"{t}\t{sync_call(site.key)}"]
     if site in LUNAR:
         # The first lunar colony takes the Moon Base's place (design § 3.6), in
         # the stage-0 block and as a released world under a later stage alike.
@@ -1040,6 +1041,167 @@ def render_stage_check() -> list[str]:
 
 
 # ---------------------------------------------------------------------------
+# Parameterized per-world effects (2026-11-30)
+# ---------------------------------------------------------------------------
+# The game never finishes loading once vanilla and the mods define about 8,190
+# scripted effects. So an effect whose body is the same at every world, the
+# world's key aside, is written once and called with the key, and with the
+# world's index, launch-window body or terraformed world where its body names
+# them: `sr_site_sync = { KEY = <key> }`, not `sr_site_sync_<key> = yes`. A
+# family whose bodies take a different shape at some worlds has one such effect
+# a shape (a lunar world's modules: no Spaceport), or keeps one effect a world
+# where the body names the world's neighbours (the Moon's and Mars's colonies
+# defend each other: sr_site_hold_<key>, sr_site_declare_<key>,
+# sr_site_aut_step_<key>). The *_call helpers below name the right one for a
+# world, and every call is written through them. A call passes exactly the
+# arguments its callee's body names (script_argument_audit). An effect a
+# hand-written helper calls as `<effect>_$KEY$ = yes` with no more than the key
+# (sr_site_set_free_<key>, sr_site_rejoin_<key>, sr_mod_install_<key>) stays one
+# a world while its shapes differ.
+KEY_ARG = "$KEY$"
+INDEX_ARG = "$INDEX$"
+
+
+class _KeyArg:
+    """A parameterized body's stand-in for a Site, for the helpers that read
+    only a world's key (level_value, md_floor, md_level_var): its key is the
+    $KEY$ argument."""
+    key = KEY_ARG
+
+
+def _call(name: str, **args: object) -> str:
+    """A call of the parameterized effect `name`, its arguments in order."""
+    return f"{name} = {{ " + " ".join(f"{a} = {v}" for a, v in args.items()) + " }"
+
+
+def sync_call(k: str) -> str:
+    """The world's projection (sr_site_sync). `k` a key or KEY_ARG."""
+    return _call("sr_site_sync", KEY=k)
+
+
+def clear_ties_call(k: str) -> str:
+    return _call("sr_site_clear_ties", KEY=k)
+
+
+def free_or_release_call(k: str) -> str:
+    return _call("sr_site_free_or_release", KEY=k)
+
+
+def self_build_call(k: str) -> str:
+    return _call("sr_site_self_build", KEY=k)
+
+
+def note_inbound_call(k: str) -> str:
+    return _call("sr_cf_note_inbound", KEY=k)
+
+
+def md_clear_call(k: str) -> str:
+    return _call("sr_md_clear", KEY=k)
+
+
+def transfer_call(site: Site, cause: str) -> str:
+    return _call("sr_site_transfer", KEY=site.key, INDEX=site.index, CAUSE=cause)
+
+
+def free_step_call(site: Site) -> str:
+    return _call("sr_site_free_step", KEY=site.key, INDEX=site.index)
+
+
+def terra_step_call(site: Site, months: int) -> str:
+    return _call("sr_site_terra_step", KEY=site.key, WORLD=world_of(site), MONTHS=months)
+
+
+def cf_dispatch_call(site: Site) -> str:
+    """A fleet leaves for the world: a lunar world's founded at once
+    (sr_cf_dispatch_lunar), Mercury's with no launch window (sr_cf_dispatch_ungated),
+    any other's through its window body's gate (sr_cf_dispatch)."""
+    if site in LUNAR:
+        return _call("sr_cf_dispatch_lunar", KEY=site.key, INDEX=site.index)
+    if site.body is None:
+        return _call("sr_cf_dispatch_ungated", KEY=site.key, INDEX=site.index)
+    return _call("sr_cf_dispatch", KEY=site.key, INDEX=site.index, BODY=site.body)
+
+
+def cf_found_now_call(site: Site) -> str:
+    """Founded at once: through the window body's gate (sr_cf_found_now), or with
+    no window, Mercury and the Moon (sr_cf_found_now_ungated)."""
+    if site.body is None:
+        return _call("sr_cf_found_now_ungated", KEY=site.key)
+    return _call("sr_cf_found_now", KEY=site.key, BODY=site.body)
+
+
+def shares_world(site: Site) -> bool:
+    """Other colonies stand on its world (the Moon, Mars): their marines defend
+    it and it declares itself free with them, so its hold, declaration and
+    autonomy step name them and stay its own."""
+    return bool(world_mates(site))
+
+
+def aut_step_call(site: Site) -> str:
+    if shares_world(site):
+        return f"sr_site_aut_step_{site.key} = yes"
+    return _call("sr_site_aut_step", KEY=site.key, INDEX=site.index)
+
+
+def hold_call(site: Site | None) -> str:
+    """`site` None: the call inside a parameterized body, for a world alone on its own."""
+    if site is not None and shares_world(site):
+        return f"sr_site_hold_{site.key} = yes"
+    return _call("sr_site_hold", KEY=site.key if site else KEY_ARG, INDEX=site.index if site else INDEX_ARG)
+
+
+def declare_call(site: Site | None) -> str:
+    if site is not None and shares_world(site):
+        return f"sr_site_declare_{site.key} = yes"
+    return _call("sr_site_declare", KEY=site.key if site else KEY_ARG, INDEX=site.index if site else INDEX_ARG)
+
+
+# The module types a world takes (generic_types) come in three sets: a
+# Spaceport and no Terraforming, both, or a lunar world's Terraforming and no
+# Spaceport. The effects that walk them are one a set: <name><suffix>.
+MODULE_SHAPES: dict[tuple[str, ...], str] = {
+    tuple(t for t in GENERIC_TYPES if t != "terra"): "",
+    GENERIC_TYPES: "_terra",
+    tuple(t for t in GENERIC_TYPES if t != "port"): "_lunar",
+}
+
+
+def module_shape(site: Site) -> str:
+    """The suffix of the world's module set (MODULE_SHAPES); a set not listed fails."""
+    return MODULE_SHAPES[generic_types(site)]
+
+
+def md_month_call(site: Site) -> str:
+    return _call(f"sr_md_month_at{module_shape(site)}", KEY=site.key)
+
+
+def md_finish_call(site: Site) -> str:
+    return _call(f"sr_md_finish{module_shape(site)}", KEY=site.key)
+
+
+def effect_body(text: str, call: str) -> str:
+    """What `call` runs in `text` (an effects file's text): for `name = yes` the
+    effect's own body, for `name = { A = x ... }` the parameterized effect's
+    with each $A$ replaced by its value, as the engine does. It reads the
+    definition (at a line's start), never a call. For tests and tools that read
+    one world's effect: effect_body(text, sync_call(key))."""
+    m = re.fullmatch(r"(\w+) = (?:yes|\{ (.*) \})", call.strip())
+    if not m:
+        raise ValueError(f"not a call: {call}")
+    d = re.search(rf"(?m)^{re.escape(m.group(1))}\s*=\s*\{{", text)
+    if not d:
+        raise ValueError(f"no definition of {m.group(1)}")
+    depth, i = 1, d.end()
+    while depth:
+        depth += (text[i] == "{") - (text[i] == "}")
+        i += 1
+    body = text[d.end():i - 1]
+    for arg, value in re.findall(r"(\w+) = (\S+)", m.group(2) or ""):
+        body = body.replace(f"${arg}$", value)
+    return body
+
+
+# ---------------------------------------------------------------------------
 # The record: sync, mirror, release, transfer, the monthly step
 # ---------------------------------------------------------------------------
 
@@ -1099,15 +1261,19 @@ def _unmirror(site: Site) -> list[str]:
     out += [f"\tif = {{ limit = {{ has_variable = sr_emig_prio_{site.key} }} remove_variable = sr_emig_prio_{site.key} }}"]
     # The world leaves the holder's module queue (slice 4 design § 7), and any
     # level it was taking down stays up (dismantling, owner 2026-10-31).
-    out += [f"\tsr_mq_drop_site = {{ INDEX = {site.index} }}", f"\tsr_md_clear_{site.key} = yes"]
+    out += [f"\tsr_mq_drop_site = {{ INDEX = {site.index} }}", f"\t{md_clear_call(site.key)}"]
     out += ["\tset_variable = { name = sr_colony_count value = sr_sites_held_count }", "}"]
     return out
 
 
-def _sync(site: Site) -> list[str]:
-    k = site.key
+def _sync() -> list[str]:
+    """The world KEY's projection (any scope): the old mirror unmirrors, the
+    holder shows it. The same at every world: one parameterized effect."""
+    k = KEY_ARG
     return [
-        f"sr_site_sync_{k} = {{",
+        "# The world KEY's projection: the country that shows it and no longer holds it",
+        "# unmirrors it, and its holder shows it (sr_site_mirror_on_<key>).",
+        "sr_site_sync = {",
         "\t# The country that shows the site and no longer holds it loses it.",
         "\tif = {",
         "\t\tlimit = {",
@@ -1144,7 +1310,7 @@ def _release(site: Site) -> list[str]:
     k = site.key
     out = [f"sr_site_release_{k} = {{",
            f"\tif = {{ limit = {{ has_global_variable = sr_site_holder_{k} }} remove_global_variable = sr_site_holder_{k} }}",
-           f"\tsr_site_sync_{k} = yes",
+           f"\t{sync_call(k)}",
            f"\tif = {{ limit = {{ has_global_variable = sr_colony_{k} }} remove_global_variable = sr_colony_{k} }}",
            f"\tif = {{ limit = {{ has_global_variable = sr_site_spec_{k} }} remove_global_variable = sr_site_spec_{k} }}",
            f"\tif = {{ limit = {{ has_global_variable = sr_site_region_{k} }} remove_global_variable = sr_site_region_{k} }}",
@@ -1159,7 +1325,7 @@ def _release(site: Site) -> list[str]:
     # Slice 5: a released world is free of autonomy, freedom and ties too.
     out += [f"\tif = {{ limit = {{ has_global_variable = {var} }} remove_global_variable = {var} }}"
             for var in slice5_vars(site)]
-    out += [f"\tsr_site_clear_ties_{k} = yes"]
+    out += [f"\t{clear_ties_call(k)}"]
     # Slice 6: its marines are lost, its integrity, occupation and blockade cleared
     # (a ruin is set after the release, by the destruction itself).
     out += [f"\tif = {{ limit = {{ has_global_variable = {var} }} remove_global_variable = {var} }}"
@@ -1168,18 +1334,19 @@ def _release(site: Site) -> list[str]:
     return out
 
 
-def _transfer(site: Site) -> list[str]:
-    k = site.key
+def _transfer() -> list[str]:
+    """One parameterized effect for every world (KEY, INDEX, CAUSE)."""
+    k, i = KEY_ARG, INDEX_ARG
     return [
-        f"# Moves {site.name} to scope:sr_site_to_{k}; scope:sr_site_from_{k}, when saved,",
-        "# is the country it leaves. CAUSE names what follows (sr_site_effects.txt):",
+        "# Moves the world KEY (index INDEX) to scope:sr_site_to_<key>; scope:sr_site_from_<key>,",
+        "# when saved, is the country it leaves. CAUSE names what follows (sr_site_effects.txt):",
         "# treaty (Cede Colony), heir (a dead holder's), quiet (an adoption).",
-        f"sr_site_transfer_{k} = {{",
+        "sr_site_transfer = {",
         "\tif = {",
         f"\t\tlimit = {{ scope:sr_site_to_{k} ?= {{ is_country_alive = yes }} }}",
         f"\t\tset_global_variable = {{ name = sr_site_holder_{k} value = scope:sr_site_to_{k} }}",
         "\t\t# The garrison is its holder's and goes home (slice 5 design § 1), and with it",
-        "\t\t# the hold at the break level (sr_site_hold_<key>).",
+        "\t\t# the hold at the break level (sr_site_hold).",
         f"\t\tif = {{ limit = {{ has_global_variable = sr_site_garrison_{k} }} remove_global_variable = sr_site_garrison_{k} }}",
         f"\t\tif = {{ limit = {{ has_global_variable = sr_site_resisting_{k} }} remove_global_variable = sr_site_resisting_{k} }}",
         f"\t\tif = {{ limit = {{ has_global_variable = sr_site_garrison_due_{k} }} remove_global_variable = sr_site_garrison_due_{k} }}",
@@ -1187,12 +1354,12 @@ def _transfer(site: Site) -> list[str]:
         "\t\t# occupied. Marines stay with an ally of their owner, else go home (§ 9.6).",
         f"\t\tsr_site_transfer_marines = {{ KEY = {k} }}",
         f"\t\tsr_site_transfer_occupation_$CAUSE$ = {{ KEY = {k} }}",
-        f"\t\tsr_site_sync_{k} = yes",
-        f"\t\tscope:sr_site_to_{k} = {{ sr_site_gained_$CAUSE$ = {{ INDEX = {site.index} }} }}",
+        f"\t\t{sync_call(k)}",
+        f"\t\tscope:sr_site_to_{k} = {{ sr_site_gained_$CAUSE$ = {{ INDEX = {i} }} }}",
         f"\t\tscope:sr_site_from_{k} ?= {{",
         "\t\t\tif = {",
         "\t\t\t\tlimit = { is_country_alive = yes }",
-        f"\t\t\t\tsr_site_lost_$CAUSE$ = {{ INDEX = {site.index} }}",
+        f"\t\t\t\tsr_site_lost_$CAUSE$ = {{ INDEX = {i} }}",
         "\t\t\t}",
         "\t\t}",
         "\t\tsr_sites_refresh_players = yes",
@@ -1210,28 +1377,29 @@ def _terra_monthly(site: Site) -> list[str]:
     return [
         "\t# 3b. Terraforming (simple and full; era 13 spec § 7.11): the colony's staffed",
         "\t# levels add to its world's works, up to the whole job, unless it is occupied",
-        "\t# (sr_site_terra_step_<key>).",
+        "\t# (sr_site_terra_step).",
         "\tif = {",
         "\t\tlimit = {",
         "\t\t\tsr_colonies_contested_enabled = yes",
         f"\t\t\tsr_site_terra_value_{k} > 0",
         "\t\t}",
-        f"\t\tsr_site_terra_step_{k} = {{ MONTHS = 1 }}",
+        f"\t\t{terra_step_call(site, 1)}",
         "\t}",
     ]
 
 
-def _terra_step(site: Site) -> list[str]:
+def _terra_step() -> list[str]:
     """MONTHS months of the colony's share of its world's terraforming at this
     month's pace; once the world is finished, the colony's levels stand down
-    (era 13 spec § 7.11)."""
-    k, w = site.key, world_of(site)
+    (era 13 spec § 7.11). One parameterized effect for every site that takes
+    Terraforming (KEY, WORLD its world_of, MONTHS)."""
+    k, w = KEY_ARG, "$WORLD$"
     return [
-        f"# {site.name}'s part in {world_name(w)}'s works, MONTHS months at this month's pace (its",
-        "# staffed Terraforming levels; none while occupied), up to the world's whole job. The",
-        "# world finished, the colony's levels stand down and free their crews; the work done",
-        "# stays the world's.",
-        f"sr_site_terra_step_{k} = {{",
+        "# The colony KEY's part in its world WORLD's works, MONTHS months at this month's pace",
+        "# (its staffed Terraforming levels; none while occupied), up to the world's whole job.",
+        "# The world finished, the colony's levels stand down and free their crews; the work",
+        "# done stays the world's.",
+        "sr_site_terra_step = {",
         "\tif = {",
         f"\t\tlimit = {{ sr_site_terra_rate_{k} > 0 }}",
         "\t\tset_global_variable = {",
@@ -1300,7 +1468,7 @@ def _monthly(site: Site) -> list[str]:
         "\t\t}",
         "\t\tif = {",
         f"\t\t\tlimit = {{ exists = scope:sr_site_to_{k} }}",
-        f"\t\t\tsr_site_transfer_{k} = {{ CAUSE = heir }}",
+        f"\t\t\t{transfer_call(site, 'heir')}",
         "\t\t\tif = {",
         f"\t\t\t\tlimit = {{ NOT = {{ global_var:sr_site_holder_{k} ?= {{ is_country_alive = yes }} }} }}",
         f'\t\t\t\tdebug_log = "TE_SELF_CHECK BROKEN site_dead_holder {k}: the heir did not take it"',
@@ -1312,10 +1480,10 @@ def _monthly(site: Site) -> list[str]:
         "\t\telse_if = {",
         f"\t\t\tlimit = {{ global_var:sr_site_occupier_{k} ?= {{ sr_site_can_hold = yes }} }}",
         f"\t\t\tglobal_var:sr_site_occupier_{k} = {{ save_scope_as = sr_site_to_{k} }}",
-        f"\t\t\tsr_site_transfer_{k} = {{ CAUSE = heir }}",
+        f"\t\t\t{transfer_call(site, 'heir')}",
         "\t\t}",
         "\t\telse = {",
-        f"\t\t\tsr_site_free_or_release_{k} = yes",
+        f"\t\t\t{free_or_release_call(k)}",
         "\t\t}",
         "\t}",
         "\t# 3. A claim with no holder (a free colony aside): a country showing it adopts it;",
@@ -1335,7 +1503,7 @@ def _monthly(site: Site) -> list[str]:
         "\t\t}",
         "\t\tif = {",
         f"\t\t\tlimit = {{ exists = scope:sr_site_to_{k} }}",
-        f"\t\t\tsr_site_transfer_{k} = {{ CAUSE = quiet }}",
+        f"\t\t\t{transfer_call(site, 'quiet')}",
         "\t\t}",
         "\t\telse = {",
         f"\t\t\tsr_site_release_{k} = yes",
@@ -1343,11 +1511,11 @@ def _monthly(site: Site) -> list[str]:
         "\t}",
         *_terra_monthly(site),
         "\t# 4. The projection.",
-        f"\tsr_site_sync_{k} = yes",
+        f"\t{sync_call(k)}",
         "\t# 5. A free colony: its suppliers, their ties, a petition (slice 5 design § 3).",
         "\tif = {",
         f"\t\tlimit = {{ has_global_variable = sr_site_free_{k} }}",
-        f"\t\tsr_site_free_step_{k} = yes",
+        f"\t\t{free_step_call(site)}",
         "\t}",
         "\t# 6. Growth, up to the room (simple and full; slices 2-3 design § 10.2), less a",
         "\t# Habitat's share while one comes down (sr_site_room_held_<key>); at a free",
@@ -1378,7 +1546,7 @@ def _monthly(site: Site) -> list[str]:
         "\t\t\tsr_colonies_contested_enabled = yes",
         f"\t\t\tglobal_var:sr_site_holder_{k} ?= {{ is_country_alive = yes }}",
         "\t\t}",
-        f"\t\tglobal_var:sr_site_holder_{k} = {{ sr_site_aut_step_{k} = yes }}",
+        f"\t\tglobal_var:sr_site_holder_{k} = {{ {aut_step_call(site)} }}",
         "\t}",
         "\t# 8. Full colonies (slice 6 design §§ 7.3, 9): a garrison waiting for its marines,",
         "\t# integrity regained, an occupation returned at the peace.",
@@ -1398,11 +1566,27 @@ def _monthly(site: Site) -> list[str]:
     ]
 
 
+def choose_call(modifier: str) -> str:
+    """The call an option of the founding or discovery events makes to record its choice: sr_site_choose_spec
+    with the specialization's modifier, the world and its number among the world's specializations, or
+    sr_site_choose_disc with the outcome's modifier, the world, the discovery, the outcome's number and its
+    tooltip (passed whole, so organize_loc sees the key used)."""
+    for m, site, kind, option in choices():
+        if m == modifier:
+            if kind == "spec":
+                return _call("sr_site_choose_spec", MOD=m, KEY=site.key, N=option)
+            return _call("sr_site_choose_disc", MOD=m, KEY=site.key, DISC=kind, N=option, TT=f"{m}_tt")
+    raise KeyError(modifier)
+
+
 def render_dispatcher() -> list[str]:
     out = ["# ===== The choice dispatcher =====",
-           "# sr_site_choose_<m>, an option of space_race_colony_events.1-40 or of",
-           "# space_race_discovery_events. A specialization records the world's choice and",
-           "# the world's sync marks <m>_held, which the entry's declaration reads",
+           "# sr_site_choose_spec and sr_site_choose_disc, called by an option of",
+           "# space_race_colony_events.1-40 or of space_race_discovery_events as",
+           "# gen_solar_sites.choose_call writes it (MOD the option's modifier, KEY the",
+           "# world, N its number; DISC the discovery and TT the outcome's tooltip). A",
+           "# specialization records the world's choice and the world's sync marks",
+           "# <MOD>_held, which the entry's declaration reads",
            "# (common/journal_entries/sr_sites_generated.txt); the option shows the modifier",
            "# the entry declares from then on (a new colony's founding specialization is",
            "# level 1, multiplier 1). A discovery outcome records the discovery's choice,",
@@ -1411,27 +1595,29 @@ def render_dispatcher() -> list[str]:
            "# sr_site_boon_<type>_<key>), the option's tooltip saying which, and under races",
            "# only, with no modules, the outcome's modifier, declared as a specialization's",
            "# is. ROOT = THIS is the country choosing. A world claimed under a save from",
-           "# before the record existed gets its holder here."]
-    show_modifier = "show_as_tooltip = {{ je:je_space_race_solar_colonization ?= {{ add_modifier = {{ name = {} }} }} }}"
-    for modifier, site, kind, option in choices():
-        k = site.key
-        out.append(f"sr_site_choose_{modifier} = {{")
-        if kind == "spec":
-            out.append(f"\t{show_modifier.format(modifier)}")
-        else:
-            out += [f"\tif = {{ limit = {{ sr_colonies_contested_enabled = yes }} custom_tooltip = {modifier}_tt }}",
-                    f"\telse = {{ {show_modifier.format(modifier)} }}"]
-        out += ["\thidden_effect = {",
-                f"\t\tset_variable = {{ name = {modifier}_held value = yes }}",
-                f"\t\tif = {{ limit = {{ NOT = {{ has_global_variable = sr_site_holder_{k} }} }} "
-                f"set_global_variable = {{ name = sr_site_holder_{k} value = root }} }}"]
-        if kind == "spec":
-            out.append(f"\t\tset_global_variable = {{ name = sr_site_spec_{k} value = {option} }}")
-        else:
-            out.append(f"\t\tset_global_variable = {{ name = sr_site_disc_{kind} value = {option} }}")
-            out.append(f"\t\tif = {{ limit = {{ has_global_variable = sr_site_disc_{kind}_pending }} "
-                       f"remove_global_variable = sr_site_disc_{kind}_pending }}")
-        out += [f"\t\tsr_site_sync_{k} = yes", "\t}", "}"]
+           "# before the record existed gets its holder here. Two effects, not one per",
+           "# modifier: every scripted effect counts against the engine's load ceiling."]
+    show_modifier = "show_as_tooltip = { je:je_space_race_solar_colonization ?= { add_modifier = { name = $MOD$ } } }"
+    k = KEY_ARG
+    holder = (f"\t\tif = {{ limit = {{ NOT = {{ has_global_variable = sr_site_holder_{k} }} }} "
+              f"set_global_variable = {{ name = sr_site_holder_{k} value = root }} }}")
+    out += ["sr_site_choose_spec = {",
+            f"\t{show_modifier}",
+            "\thidden_effect = {",
+            "\t\tset_variable = { name = $MOD$_held value = yes }",
+            holder,
+            f"\t\tset_global_variable = {{ name = sr_site_spec_{k} value = $N$ }}",
+            f"\t\t{sync_call(k)}", "\t}", "}"]
+    out += ["sr_site_choose_disc = {",
+            "\tif = { limit = { sr_colonies_contested_enabled = yes } custom_tooltip = $TT$ }",
+            f"\telse = {{ {show_modifier} }}",
+            "\thidden_effect = {",
+            "\t\tset_variable = { name = $MOD$_held value = yes }",
+            holder,
+            "\t\tset_global_variable = { name = sr_site_disc_$DISC$ value = $N$ }",
+            "\t\tif = { limit = { has_global_variable = sr_site_disc_$DISC$_pending } "
+            "remove_global_variable = sr_site_disc_$DISC$_pending }",
+            f"\t\t{sync_call(k)}", "\t}", "}"]
     return out
 
 
@@ -1460,7 +1646,7 @@ def render_repoint() -> list[str]:
         out += ["\t\tif = {",
                 f"\t\t\tlimit = {{ global_var:sr_site_holder_{k} ?= scope:te_cw_loser }}",
                 f"\t\t\tset_global_variable = {{ name = sr_site_holder_{k} value = ROOT }}",
-                f"\t\t\tsr_site_sync_{k} = yes",
+                f"\t\t\t{sync_call(k)}",
                 "\t\t}",
                 "\t\tif = {",
                 f"\t\t\tlimit = {{ global_var:sr_site_occupier_{k} ?= scope:te_cw_loser }}",
@@ -1509,7 +1695,7 @@ def render_cede_apply() -> list[str]:
                 "\t\t}",
                 f"\t\tscope:sr_cede_target = {{ save_scope_as = sr_site_to_{k} }}",
                 f"\t\tscope:sr_cede_source = {{ save_scope_as = sr_site_from_{k} }}",
-                f"\t\tsr_site_transfer_{k} = {{ CAUSE = treaty }}",
+                f"\t\t{transfer_call(site, 'treaty')}",
                 "\t\tset_local_variable = { name = sr_cede_matched value = 1 }",
                 "\t}"]
     out += ["\tsr_cede_colony_self_check = yes", "}"]
@@ -1542,7 +1728,7 @@ def render_debug() -> list[str]:
                 f"\t\tlimit = {{ NOT = {{ has_global_variable = sr_colony_{k} }} }}",
                 f"\t\tset_global_variable = {{ name = sr_colony_{k} value = yes }}",
                 f"\t\tset_global_variable = {{ name = sr_site_holder_{k} value = root }}",
-                f"\t\tsr_site_choose_{a} = yes",
+                f"\t\t{choose_call(a)}",
                 "\t\tsr_sites_stage_after_claim = yes",
                 "\t}"]
     out.append("}")
@@ -1555,7 +1741,7 @@ def render_debug() -> list[str]:
                 f"\t\tlimit = {{ global_var:sr_site_holder_{k} ?= root }}",
                 f"\t\tscope:sr_debug_receiver = {{ save_scope_as = sr_site_to_{k} }}",
                 f"\t\troot = {{ save_scope_as = sr_site_from_{k} }}",
-                f"\t\tsr_site_transfer_{k} = {{ CAUSE = treaty }}",
+                f"\t\t{transfer_call(site, 'treaty')}",
                 "\t}"]
     out.append("}")
     out += ["# Colony fleets and settlers (te_debug_space_race.3): every slot of ROOT's, and",
@@ -1587,7 +1773,7 @@ def render_debug() -> list[str]:
         out += ["\tif = {" if i == 0 else "\telse_if = {",
                 f"\t\tlimit = {{ sr_cf_targetable_{k} = yes sr_cf_departs_{k} = yes }}",
                 f"\t\tchange_variable = {{ name = sr_progress_solar_colonization add = sr_cf_cost_{k} }}",
-                f"\t\tsr_cf_dispatch_{k} = yes",
+                f"\t\t{cf_dispatch_call(site)}",
                 "\t}"]
     out.append("}")
     out += ["# ROOT's colonies filled to half their room.",
@@ -1642,19 +1828,20 @@ def body_group(site: Site) -> list[Site]:
     return [s for s in SITES if transit_body(s) == transit_body(site)]
 
 
-def _index_chain(test: str, body: str) -> list[str]:
+def _index_chain(test: str, body: str | Callable[[Site], str]) -> list[str]:
     """An else_if chain dispatching on a world's index: `test = <index>` runs
-    `body`, with {k} the world's key and {i} its index."""
+    `body`, with {k} the world's key and {i} its index, or what `body(site)`
+    returns."""
     out = []
     for n, site in enumerate(SITES):
         out += ["\tif = {" if n == 0 else "\telse_if = {",
                 f"\t\tlimit = {{ {test} = {site.index} }}",
-                f"\t\t{body.format(k=site.key, i=site.index)}",
+                f"\t\t{body(site) if callable(body) else body.format(k=site.key, i=site.index)}",
                 "\t}"]
     return out
 
 
-def _by_index(name: str, test: str, body: str) -> list[str]:
+def _by_index(name: str, test: str, body: str | Callable[[Site], str]) -> list[str]:
     return [f"{name} = {{", *_index_chain(test, body), "}"]
 
 
@@ -1675,7 +1862,7 @@ def _found(site: Site) -> list[str]:
     out += [f"\tset_global_variable = {{ name = sr_colony_{k} value = yes }}",
            f"\tset_global_variable = {{ name = sr_site_holder_{k} value = this }}",
            f"\tset_global_variable = {{ name = sr_site_contact_{k} value = te_history_month_index }}",
-           f"\tsr_site_sync_{k} = yes"]
+           f"\t{sync_call(k)}"]
     if site in LUNAR:
         # Founded by our own fleet: the first lunar colony takes the Moon Base's
         # place in the race (design § 3.6; space_race_effects.txt).
@@ -1687,42 +1874,49 @@ def _found(site: Site) -> list[str]:
     return out
 
 
-def _dispatch(site: Site) -> list[str]:
-    k = site.key
-    if site in LUNAR:
-        # No transit to the Moon (lunar colonization design § 3.3): founded in the
-        # launch month, through the races-only target's path; no slot, no inbound
-        # record. Then what a landing does after founding (charter, stage, rows).
-        return [f"# A fleet leaves for {site.name}: founded at once, its cost spent; no slot, no inbound record.",
-                f"sr_cf_dispatch_{k} = {{",
-                f"\tsr_cf_found_now_{k} = yes",
-                f"\tsr_cf_after_found = {{ INDEX = {site.index} }}",
+def _dispatch() -> list[str]:
+    """A fleet's dispatch, one parameterized effect a shape (cf_dispatch_call)."""
+    k, i = KEY_ARG, INDEX_ARG
+    # No transit to the Moon (lunar colonization design § 3.3): founded in the
+    # launch month, through the races-only target's path; no slot, no inbound
+    # record. Then what a landing does after founding (charter, stage, rows).
+    out = ["# A fleet leaves for the lunar world KEY (index INDEX): founded at once, its cost",
+           "# spent; no slot, no inbound record.",
+           "sr_cf_dispatch_lunar = {",
+           f"\t{_call('sr_cf_found_now_ungated', KEY=k)}",
+           f"\tsr_cf_after_found = {{ INDEX = {i} }}",
+           "}"]
+    for name, gate in (("sr_cf_dispatch_ungated", ""), ("sr_cf_dispatch", "$BODY$")):
+        out += [f"# A fleet leaves for the world KEY (index INDEX{', its launch window BODY' if gate else ', Mercury: no window'}):",
+                "# its cost spent, a slot filled, the world's inbound record.",
+                f"{name} = {{",
+                f"\tset_local_variable = {{ name = sr_cf_new_site value = {i} }}",
+                f"\tset_local_variable = {{ name = sr_cf_new_arrive value = sr_cf_arrival_{k} }}",
+                f"\tset_variable = {{ name = sr_goal_before_colony value = sr_cf_cost_{k} }}",
+                "\tchange_variable = { name = sr_progress_solar_colonization subtract = var:sr_goal_before_colony }"]
+        if gate:
+            out.append(f"\tsr_launch_window_gate_check = {{ BODY = {gate} }}")
+        out += ["\tremove_variable = sr_goal_before_colony",
+                "\tsr_cf_store_new = yes",
                 "}"]
-    out = [f"# A fleet leaves for {site.name}: its cost spent, a slot filled, the world's inbound record.",
-           f"sr_cf_dispatch_{k} = {{",
-           f"\tset_local_variable = {{ name = sr_cf_new_site value = {site.index} }}",
-           f"\tset_local_variable = {{ name = sr_cf_new_arrive value = sr_cf_arrival_{k} }}",
-           f"\tset_variable = {{ name = sr_goal_before_colony value = sr_cf_cost_{k} }}",
-           "\tchange_variable = { name = sr_progress_solar_colonization subtract = var:sr_goal_before_colony }"]
-    if site.body:
-        out.append(f"\tsr_launch_window_gate_check = {{ BODY = {site.body} }}")
-    out += ["\tremove_variable = sr_goal_before_colony",
-            "\tsr_cf_store_new = yes",
-            "}"]
     return out
 
 
-def _found_now(site: Site) -> list[str]:
+def _found_now() -> list[str]:
     """Races only, a target (D19): founded at once, at the stage's goal. Under
-    simple and full, a lunar world's fleet too (lunar colonization design § 3.3)."""
-    k = site.key
-    out = [f"sr_cf_found_now_{k} = {{",
-           f"\tset_variable = {{ name = sr_goal_before_colony value = sr_cf_cost_{k} }}",
-           "\tchange_variable = { name = sr_progress_solar_colonization subtract = var:sr_goal_before_colony }",
-           f"\tsr_site_found_{k} = yes"]
-    if site.body:
-        out.append(f"\tsr_launch_window_gate_check = {{ BODY = {site.body} }}")
-    out += ["\tremove_variable = sr_goal_before_colony", "}"]
+    simple and full, a lunar world's fleet too (lunar colonization design § 3.3).
+    One parameterized effect a shape (cf_found_now_call)."""
+    k = KEY_ARG
+    out = []
+    for name, gate in (("sr_cf_found_now_ungated", ""), ("sr_cf_found_now", "$BODY$")):
+        out += [f"# The world KEY founded at once{', through its launch window BODY' if gate else ' (Mercury, the Moon: no window)'}.",
+                f"{name} = {{",
+                f"\tset_variable = {{ name = sr_goal_before_colony value = sr_cf_cost_{k} }}",
+                "\tchange_variable = { name = sr_progress_solar_colonization subtract = var:sr_goal_before_colony }",
+                f"\tsr_site_found_{k} = yes"]
+        if gate:
+            out.append(f"\tsr_launch_window_gate_check = {{ BODY = {gate} }}")
+        out += ["\tremove_variable = sr_goal_before_colony", "}"]
     return out
 
 
@@ -1748,10 +1942,12 @@ def _arrive(site: Site) -> list[str]:
     return out
 
 
-def _note_inbound(site: Site) -> list[str]:
-    k = site.key
+def _note_inbound() -> list[str]:
+    """The world KEY's inbound record, one parameterized effect."""
+    k = KEY_ARG
     return [
-        f"sr_cf_note_inbound_{k} = {{",
+        "# A fleet bound for the world KEY: its inbound record.",
+        "sr_cf_note_inbound = {",
         f"\tif = {{ limit = {{ NOT = {{ has_global_variable = sr_site_inbound_{k} }} }} "
         f"set_global_variable = {{ name = sr_site_inbound_{k} value = 0 }} }}",
         f"\tchange_global_variable = {{ name = sr_site_inbound_{k} add = 1 }}",
@@ -1775,20 +1971,23 @@ def render_fleet_effects() -> list[str]:
            "# once, a landing, and the inbound record. Dispatchers by index follow; the",
            "# shared parts (slots, the launch month, notices) are hand-written in",
            "# sr_colony_fleet_effects.txt."]
+    out += ["", "# The same at every world, or at every world of a shape: called with its key (and",
+            "# index, launch-window body)."]
+    out += _dispatch() + _found_now() + _note_inbound()
     for site in SITES:
         out += ["", f"# --- {site.name} ---"]
-        out += _found(site) + _dispatch(site) + _found_now(site) + _arrive(site) + _note_inbound(site)
+        out += _found(site) + _arrive(site)
     out += ["", "# A landing slot's world (local_var:sr_cf_site_now, sr_cf_arrive_slot)."]
     out += _by_index("sr_cf_arrive_by_index", "local_var:sr_cf_site_now", "sr_cf_arrive_{k} = yes")
     out += ["", "# A new or rebuilt fleet's inbound record (local_var:sr_cf_new_site, _new_arrive)."]
-    out += _by_index("sr_cf_note_inbound_by_index", "local_var:sr_cf_new_site", "sr_cf_note_inbound_{k} = yes")
+    out += _by_index("sr_cf_note_inbound_by_index", "local_var:sr_cf_new_site", lambda s: note_inbound_call(s.key))
     out += ["", "# Simple and full: a fleet for the target (sr_cf_target_ready has passed)."]
-    out += _by_index("sr_cf_dispatch_target", "var:sr_cf_target", "sr_cf_dispatch_{k} = yes")
+    out += _by_index("sr_cf_dispatch_target", "var:sr_cf_target", cf_dispatch_call)
     out += ["", "# Races only: the target founded at once (sr_cf_target_ready has passed), then the",
             "# draw's own trailer: the first-colony charter, the stage check."]
     out += ["sr_cf_found_target_now = {",
             "\tset_local_variable = { name = sr_colonies_claimed_before value = sr_total_global_colonies }"]
-    out += _index_chain("var:sr_cf_target", "sr_cf_found_now_{k} = yes")
+    out += _index_chain("var:sr_cf_target", cf_found_now_call)
     out += _draw_trailer() + ["}"]
     out += ["", "# Simple and full, no target: the eligible world with the best score",
             "# (local_var:sr_cf_best, set from sr_cf_best_score), the first in table order on a tie.",
@@ -1797,7 +1996,7 @@ def render_fleet_effects() -> list[str]:
         k = site.key
         out += ["\tif = {" if i == 0 else "\telse_if = {",
                 f"\t\tlimit = {{ sr_cf_eligible_{k} = yes sr_cf_score_{k} >= local_var:sr_cf_best }}",
-                f"\t\tsr_cf_dispatch_{k} = yes",
+                f"\t\t{cf_dispatch_call(site)}",
                 "\t}"]
     out += ["}", "",
             "# The scripted GUI's chosen world (scope:site) becomes the target.",
@@ -1916,16 +2115,71 @@ def render_effects() -> str:
         *render_stage_check(),
         "",
         "# ===== Per world: the projection, release, transfer and monthly step =====",
+        "# The projection and the transfer are the same at every world: one each, called",
+        "# with the world's key (and index).",
+        "",
+        *_sync(),
+        "",
+        *_transfer(),
     ]
     for site in SITES:
         parts += ["", f"# --- {site.name} ({site.key}), stage {site.stage} ---"]
-        parts += _sync(site) + _mirror_on(site) + _unmirror(site) + _release(site) + _transfer(site) + _monthly(site)
+        parts += _mirror_on(site) + _unmirror(site) + _release(site) + _monthly(site)
     parts += ["", *render_dispatcher(), "", *render_monthly_list(), "",
               *render_repoint(), "", *render_snapshot(), "", *render_cede_apply(), "", *render_debug(),
               "", *render_fleet_effects(), "", *render_population_effects(), "", *render_module_effects(),
               "", *render_dismantle_effects(), "", *render_autonomy_effects(), "", *render_overview_effects(),
-              "", *render_terra_migration()]
+              "", *render_autonomy_alert_effects(), "", *render_terra_migration()]
     return "\n".join(parts) + "\n"
+
+
+# The two top-bar alerts' kinds (te_space_race_alerts.txt; owner, 2026-11-30):
+# (kind, the autonomy it is reached at, the world's own condition beside it).
+# A demand for self-government (space_race_events.94) waits out the world's
+# five-year cooldown; a world held at the break level by force is already there.
+AUTONOMY_ALERTS = (("ask", "sr_aut_ask_level", "NOT = {{ has_global_variable = sr_site_aut_asked_{k} }}"),
+                   ("break", "sr_aut_break_level", "NOT = {{ has_global_variable = sr_site_resisting_{k} }}"))
+
+
+def render_autonomy_alert_effects() -> list[str]:
+    """Country scope, a player (sr_sites_refresh_players, after the worlds' month,
+    and space_race_events.94's after): which of its colonies' autonomy reaches
+    the demand or the break level within sr_aut_alert_months at today's
+    pressure (sr_site_aut_ahead_<key>), for the top-bar alerts
+    sr_colony_demand_ahead and sr_colony_break_ahead, whose `valid` is read on
+    drawn frames and so cannot walk the worlds. sr_aut_alert_<kind>_site is the
+    first in the panel's order, which the alert names; sr_aut_alert_<kind>_n
+    how many."""
+    out = ["# ===== The top-bar alerts on colony autonomy (te_space_race_alerts.txt) =====",
+           "# Country scope, a player: sr_aut_alert_ask_site / _break_site, the first colony",
+           "# of ours, in the panel's order, whose autonomy reaches sr_aut_ask_level /",
+           "# sr_aut_break_level within sr_aut_alert_months at today's pressure",
+           "# (sr_site_aut_ahead_<key>), and sr_aut_alert_ask_n / _break_n how many.",
+           "sr_aut_alert_refresh = {"]
+    for kind, _level, _cond in AUTONOMY_ALERTS:
+        for var in (f"sr_aut_alert_{kind}_site", f"sr_aut_alert_{kind}_n"):
+            out.append(f"\tif = {{ limit = {{ has_variable = {var} }} remove_variable = {var} }}")
+    out += ["\tif = {", "\t\tlimit = { sr_colonies_contested_enabled = yes }"]
+    for site in panel_order():
+        k = site.key
+        out += ["\t\tif = {",
+                f"\t\t\tlimit = {{ global_var:sr_site_holder_{k} ?= this sr_site_peopled_{k} = yes }}"]
+        for kind, level, cond in AUTONOMY_ALERTS:
+            site_var, n_var = f"sr_aut_alert_{kind}_site", f"sr_aut_alert_{kind}_n"
+            out += ["\t\t\tif = {",
+                    f"\t\t\t\tlimit = {{ {cond.format(k=k)} sr_site_aut_ahead_{k} >= {level} }}",
+                    "\t\t\t\tif = {",
+                    f"\t\t\t\t\tlimit = {{ has_variable = {n_var} }}",
+                    f"\t\t\t\t\tchange_variable = {{ name = {n_var} add = 1 }}",
+                    "\t\t\t\t}",
+                    "\t\t\t\telse = {",
+                    f"\t\t\t\t\tset_variable = {{ name = {site_var} value = {site.index} }}",
+                    f"\t\t\t\t\tset_variable = {{ name = {n_var} value = 1 }}",
+                    "\t\t\t\t}",
+                    "\t\t\t}"]
+        out.append("\t\t}")
+    out += ["\t}", "}"]
+    return out
 
 
 def render_terra_migration() -> list[str]:
@@ -2790,7 +3044,7 @@ def _module_install(site: Site) -> list[str]:
             f"\t\t\tset_global_variable = {{ name = sr_site_integrity_{k} value = {{ value = global_var:sr_site_integrity_{k} "
             "add = sr_integrity_module_landing max = sr_integrity_full } }",
             "\t\t}",
-            f"\t\tsr_site_sync_{k} = yes", "\t}", "}"]
+            f"\t\t{sync_call(k)}", "\t}", "}"]
     return out
 
 
@@ -3035,11 +3289,11 @@ def render_module_effects() -> list[str]:
            "# Per world: a landing's install and the AI's plan; then the queue, first in first",
            "# out, and dispatchers by index. The shared parts (the month, the shipment slots,",
            "# the AI's review) are hand-written in sr_colony_module_effects.txt."]
+    out += ["", "# Every site that takes Terraforming: its share of its world's works (KEY, WORLD)."]
+    out += _terra_step()
     for site in SITES:
         out += ["", f"# --- {site.name} ---"]
         out += _module_install(site) + _module_ai(site)
-        if terraformable(site):
-            out += _terra_step(site)
     out += [""] + render_module_queue()
     out += ["",
             "# A waiting shipment's world (local_var:sr_ms_site_now): local_var:sr_ms_go = 1 when it",
@@ -3143,10 +3397,10 @@ def render_module_effects() -> list[str]:
     for site in terra:
         k = site.key
         out.append(f"\tif = {{ limit = {{ global_var:sr_site_holder_{k} ?= this }} "
-                   f"sr_site_terra_step_{k} = {{ MONTHS = 120 }} }}")
+                   f"{terra_step_call(site, 120)} }}")
     for site in terra:
         k = site.key
-        out.append(f"\tif = {{ limit = {{ has_global_variable = sr_colony_{k} }} sr_site_sync_{k} = yes }}")
+        out.append(f"\tif = {{ limit = {{ has_global_variable = sr_colony_{k} }} {sync_call(k)} }}")
     out.append("}")
     return out
 
@@ -3587,12 +3841,15 @@ def render_dismantle_values() -> list[str]:
     return out
 
 
-def _md_world(site: Site) -> list[str]:
-    k = site.key
-    types = ("a", "b", *generic_types(site))
-    out = [f"# {site.name}: the month's work, country scope (the holder's). Ended when the",
+def _md_world(shape: str, types: tuple[str, ...]) -> list[str]:
+    """A world's dismantling, one parameterized effect (KEY) a module set
+    (MODULE_SHAPES): the month's work and the level's removal. The month names
+    the set's removal, so it is one a set too."""
+    k, site = KEY_ARG, _KeyArg()
+    types = ("a", "b", *types)
+    out = ["# The world KEY's month's work, country scope (the holder's). Ended when the",
            "# world is no longer ours or is occupied; held while it is blockaded.",
-           f"sr_md_month_{k} = {{",
+           f"sr_md_month_at{shape} = {{",
            "\tif = {",
            f"\t\tlimit = {{ has_variable = sr_md_type_{k} }}",
            "\t\tif = {",
@@ -3602,7 +3859,7 @@ def _md_world(site: Site) -> list[str]:
            f"\t\t\t\t\thas_global_variable = sr_site_occupier_{k}",
            "\t\t\t\t}",
            "\t\t\t}",
-           f"\t\t\tsr_md_clear_{k} = yes",
+           f"\t\t\t{md_clear_call(k)}",
            "\t\t}",
            "\t\telse_if = {",
            f"\t\t\tlimit = {{ NOT = {{ has_global_variable = sr_site_blockaded_{k} }} }}",
@@ -3610,14 +3867,14 @@ def _md_world(site: Site) -> list[str]:
            f"\t\t\tchange_variable = {{ name = sr_md_left_{k} subtract = 1 }}",
            "\t\t\tif = {",
            f"\t\t\t\tlimit = {{ var:sr_md_left_{k} <= 0 }}",
-           f"\t\t\t\tsr_md_finish_{k} = yes",
+           f"\t\t\t\t{_call(f'sr_md_finish{shape}', KEY=k)}",
            "\t\t\t}",
            "\t\t}",
            "\t}",
            "}",
            "# One level of the ordered type comes down (never below its floor), then the",
            "# record is cleared and the world's modifiers follow (the sync).",
-           f"sr_md_finish_{k} = {{",
+           f"sr_md_finish{shape} = {{",
            "\tset_variable = { name = sr_md_last_type value = 0 }"]
     for n, t in enumerate(types):
         out += ["\tif = {" if n == 0 else "\telse_if = {",
@@ -3625,28 +3882,36 @@ def _md_world(site: Site) -> list[str]:
                 f"\t\tset_global_variable = {{ name = {md_level_var(t, site)} value = {{ value = {level_value(t, site)} subtract = 1 }} }}",
                 f"\t\tset_variable = {{ name = sr_md_last_type value = {MODULE_CODES[t]} }}",
                 "\t}"]
-    out += [f"\tsr_md_clear_{k} = yes",
-            f"\tsr_site_sync_{k} = yes",
+    out += [f"\t{md_clear_call(k)}",
+            f"\t{sync_call(k)}",
             f"\tdebug_log = \"TE_SR_MODULES {k}: a module level of type [THIS.Var('sr_md_last_type').GetValue|0] "
             "dismantled country=[THIS.GetCountry.GetTagName]\"",
-            "}",
-            f"sr_md_clear_{k} = {{",
-            f"\tif = {{ limit = {{ has_variable = sr_md_type_{k} }} remove_variable = sr_md_type_{k} }}",
-            f"\tif = {{ limit = {{ has_variable = sr_md_left_{k} }} remove_variable = sr_md_left_{k} }}",
             "}"]
     return out
 
 
+def _md_clear() -> list[str]:
+    k = KEY_ARG
+    return ["# The world KEY's dismantling record ends (also from the unmirror).",
+            "sr_md_clear = {",
+            f"\tif = {{ limit = {{ has_variable = sr_md_type_{k} }} remove_variable = sr_md_type_{k} }}",
+            f"\tif = {{ limit = {{ has_variable = sr_md_left_{k} }} remove_variable = sr_md_left_{k} }}",
+            "}"]
+
+
 def render_dismantle_effects() -> list[str]:
     out = ["# ===== Dismantling (owner, 2026-10-31) =====",
-           "# Per world: the month's work (sr_md_month_<key>), the level's removal",
-           "# (sr_md_finish_<key>) and the record's end (sr_md_clear_<key>; also from the",
-           "# unmirror). The scripted GUI's dispatchers follow."]
-    for site in SITES:
-        out += [""] + _md_world(site)
+           "# A world's month's work (sr_md_month_at, KEY), the level's removal (sr_md_finish)",
+           "# and the record's end (sr_md_clear; also from the unmirror), the first two one",
+           "# for each set of module types a world takes (MODULE_SHAPES: _terra with",
+           "# Terraforming, _lunar a lunar world's, no Spaceport). The scripted GUI's",
+           "# dispatchers follow."]
+    for types, shape in MODULE_SHAPES.items():
+        out += [""] + _md_world(shape, types)
+    out += [""] + _md_clear()
     out += ["", "# Country scope, from sr_mod_month: every world's dismantle, a month on.",
             "sr_md_month = {"]
-    out += [f"\tsr_md_month_{s.key} = yes" for s in SITES]
+    out += [f"\t{md_month_call(s)}" for s in SITES]
     out += ["}", "",
             "# The dismantle scripted GUI's world and type (scope:site, scope:op, the module's",
             "# code): the order is given (sr_md_start, sr_colony_module_effects.txt).",
@@ -3658,10 +3923,10 @@ def render_dismantle_effects() -> list[str]:
                        f"sr_md_start = {{ KEY = {site.key} CODE = {MODULE_CODES[t]} }} }}")
         out.append("\t}")
     out += ["}"]
-    out += _by_index("sr_md_cancel_from_scope", "scope:site", "sr_md_clear_{k} = yes")
+    out += _by_index("sr_md_cancel_from_scope", "scope:site", lambda s: md_clear_call(s.key))
     out += ["", "# Console (te_debug_space_race.4): every dismantle of ours finishes now.",
             "sr_md_debug_finish_all = {"]
-    out += [f"\tif = {{ limit = {{ has_variable = sr_md_type_{s.key} }} sr_md_finish_{s.key} = yes }}" for s in SITES]
+    out += [f"\tif = {{ limit = {{ has_variable = sr_md_type_{s.key} }} {md_finish_call(s)} }}" for s in SITES]
     out += ["}"]
     return out
 
@@ -3754,23 +4019,17 @@ def site_serves(site: Site) -> str:
 
 
 def _autonomy_world(site: Site) -> list[str]:
+    """The world's own autonomy effects: its freedom and its rejoin (each called
+    by a hand-written helper as `_$KEY$` with the key alone), and on a world it
+    shares with other colonies (shares_world) its autonomy step, hold and
+    declaration, which name them."""
     k, i = site.key, site.index
-    return [
-        "# A dead holder's world with no heir: free when it holds people (simple and full), else released.",
-        f"sr_site_free_or_release_{k} = {{",
-        "\tif = {",
-        f"\t\tlimit = {{ sr_colonies_contested_enabled = yes sr_site_pop_value_{k} >= sr_free_colony_minimum }}",
-        f"\t\tsr_site_set_free_{k} = yes",
-        "\t}",
-        "\telse = {",
-        f"\t\tsr_site_release_{k} = yes",
-        "\t}",
-        "}",
+    out = [
         f"# {site.name} becomes a free colony: no holder; its people, modules and discoveries stay.",
         f"sr_site_set_free_{k} = {{",
         f"\tset_global_variable = {{ name = sr_site_free_{k} value = yes }}",
         f"\tif = {{ limit = {{ has_global_variable = sr_site_holder_{k} }} remove_global_variable = sr_site_holder_{k} }}",
-        f"\tsr_site_sync_{k} = yes",
+        f"\t{sync_call(k)}",
         *[f"\tif = {{ limit = {{ has_global_variable = {v} }} remove_global_variable = {v} }}"
           for v in (f"sr_site_autonomy_{k}", f"sr_site_charter_{k}", f"sr_site_garrison_{k}", f"sr_site_aut_asked_{k}",
                     f"sr_site_self_{k}", f"sr_site_resisting_{k}", *slice6_vars(site))],
@@ -3784,23 +4043,45 @@ def _autonomy_world(site: Site) -> list[str]:
         f"\tset_global_variable = {{ name = sr_site_autonomy_{k} value = sr_aut_rejoin_level }}",
         f"\tset_global_variable = {{ name = sr_site_contact_{k} value = te_history_month_index }}",
         f"\tif = {{ limit = {{ has_global_variable = sr_site_suppliers_{k} }} remove_global_variable = sr_site_suppliers_{k} }}",
-        f"\tsr_site_clear_ties_{k} = yes",
-        f"\tsr_site_sync_{k} = yes",
+        f"\t{clear_ties_call(k)}",
+        f"\t{sync_call(k)}",
         f"\tsr_site_gained_quiet = {{ INDEX = {i} }}",
         "\tsr_sites_refresh_players = yes",
         "}",
-        f"# Every country's supply of {site.name} and ties with it.",
-        f"sr_site_clear_ties_{k} = {{",
+    ]
+    if shares_world(site):
+        out += _aut_step(site) + _hold(site)
+    return out
+
+
+def _autonomy_shared() -> list[str]:
+    """The autonomy effects the same at every world, or at every world alone on
+    its own (not shares_world): one parameterized effect each (KEY, INDEX)."""
+    k, i = KEY_ARG, INDEX_ARG
+    return [
+        "# A dead holder's world KEY with no heir: free when it holds people (simple and full),",
+        "# else released.",
+        "sr_site_free_or_release = {",
+        "\tif = {",
+        f"\t\tlimit = {{ sr_colonies_contested_enabled = yes sr_site_pop_value_{k} >= sr_free_colony_minimum }}",
+        f"\t\tsr_site_set_free_{k} = yes",
+        "\t}",
+        "\telse = {",
+        f"\t\tsr_site_release_{k} = yes",
+        "\t}",
+        "}",
+        "# Every country's supply of the world KEY and ties with it.",
+        "sr_site_clear_ties = {",
         "\tevery_country = {",
         f"\t\tlimit = {{ OR = {{ has_variable = sr_free_supply_{k} has_variable = sr_free_ties_{k} }} }}",
         f"\t\tif = {{ limit = {{ has_variable = sr_free_supply_{k} }} remove_variable = sr_free_supply_{k} }}",
         f"\t\tif = {{ limit = {{ has_variable = sr_free_ties_{k} }} remove_variable = sr_free_ties_{k} }}",
         "\t}",
         "}",
-        f"# {site.name} free, its month (the global step): its suppliers counted, their ties",
-        "# grown and every other country's worn down, contact from a supplier, and once a",
-        "# year a petition to the supplier with full ties.",
-        f"sr_site_free_step_{k} = {{",
+        "# The world KEY (index INDEX) free, its month (the global step): its suppliers counted,",
+        "# their ties grown and every other country's worn down, contact from a supplier, and",
+        "# once a year a petition to the supplier with full ties.",
+        "sr_site_free_step = {",
         f"\tset_global_variable = {{ name = sr_site_suppliers_{k} value = 0 }}",
         "\tevery_country = {",
         f"\t\tlimit = {{ OR = {{ has_variable = sr_free_supply_{k} has_variable = sr_free_ties_{k} }} }}",
@@ -3832,16 +4113,32 @@ def _autonomy_world(site: Site) -> list[str]:
         "\t\t}",
         "\t}",
         "}",
-        f"# THIS holds {site.name}: its autonomy for the month, then its thresholds (design § 2),",
-        "# each only with sr_free_colony_minimum people or more (sr_site_peopled_<key>).",
-        "# A colony pushed to 100 since the last step (an incitement, a sabotage, a revoked",
-        "# charter's spike) declares itself free though the month's settling takes it back",
-        "# under (design § 2: \"at 100 the colony breaks away whatever its status\"), so the",
-        "# test reads local_var:sr_aut_peak, the higher of its autonomy before the drift and",
-        "# after; a colony held at 100 by force reads it after alone, since the hold set it",
-        "# there. Under Full Colonies our marines may hold it (sr_site_hold_<key>; owner,",
-        "# 2026-11-25), else it declares, with the world's held colonies (sr_site_declare_<key>).",
-        f"sr_site_aut_step_{k} = {{",
+        "# THIS holds the world KEY (index INDEX): its autonomy for the month, then its",
+        "# thresholds (design § 2), each only with sr_free_colony_minimum people or more",
+        "# (sr_site_peopled_<key>). A colony pushed to 100 since the last step (an incitement,",
+        "# a sabotage, a revoked charter's spike) declares itself free though the month's",
+        "# settling takes it back under (design § 2: \"at 100 the colony breaks away whatever",
+        "# its status\"), so the test reads local_var:sr_aut_peak, the higher of its autonomy",
+        "# before the drift and after; a colony held at 100 by force reads it after alone,",
+        "# since the hold set it there. Under Full Colonies our marines may hold it",
+        "# (sr_site_hold; owner, 2026-11-25), else it declares (sr_site_declare). A world on",
+        "# the Moon or Mars, which it shares with other colonies, has its own step",
+        "# (sr_site_aut_step_<key>), whose hold and declaration name them.",
+        *_aut_step(None),
+        *_hold(None),
+        *_self_build(),
+    ]
+
+
+def _aut_step(site: Site | None) -> list[str]:
+    """The autonomy step: `site` None, the parameterized one for a world alone on
+    its own (KEY, INDEX); else a world's own on a shared world."""
+    k, i = (site.key, site.index) if site else (KEY_ARG, INDEX_ARG)
+    head = ([f"# THIS holds {site.name}: its autonomy step (sr_site_aut_step), its hold and declaration",
+             "# its world's."] if site else [])
+    return [
+        *head,
+        f"sr_site_aut_step_{k} = {{" if site else "sr_site_aut_step = {",
         f"\tif = {{ limit = {{ NOT = {{ has_global_variable = sr_site_contact_{k} }} }} "
         f"set_global_variable = {{ name = sr_site_contact_{k} value = te_history_month_index }} }}",
         f"\tset_local_variable = {{ name = sr_aut_peak value = sr_site_autonomy_value_{k} }}",
@@ -3860,17 +4157,17 @@ def _autonomy_world(site: Site) -> list[str]:
         f"\t\tlimit = {{ NOT = {{ has_global_variable = sr_site_occupier_{k} }} sr_site_self_rate_{k} > 0 }}",
         f"\t\tset_global_variable = {{ name = sr_site_self_{k} value = {{ value = sr_site_self_value_{k} "
         f"add = sr_site_self_rate_{k} max = sr_module_points }} }}",
-        f"\t\tif = {{ limit = {{ sr_site_self_value_{k} >= sr_module_points }} sr_site_self_build_{k} = yes }}",
+        f"\t\tif = {{ limit = {{ sr_site_self_value_{k} >= sr_module_points }} {self_build_call(k)} }}",
         "\t}",
         f"\tset_local_variable = {{ name = sr_aut_peak value = {{ value = local_var:sr_aut_peak min = sr_site_autonomy_value_{k} }} }}",
         "\tif = {",
         f"\t\tlimit = {{ local_var:sr_aut_peak >= sr_aut_break_level sr_site_peopled_{k} = yes }}",
         "\t\tif = {",
         f"\t\t\tlimit = {{ sr_site_may_hold_{k} = yes }}",
-        f"\t\t\tsr_site_hold_{k} = yes",
+        f"\t\t\t{hold_call(site)}",
         "\t\t}",
         "\t\telse = {",
-        f"\t\t\tsr_site_declare_{k} = yes",
+        f"\t\t\t{declare_call(site)}",
         "\t\t}",
         "\t}",
         "\telse_if = {",
@@ -3889,12 +4186,10 @@ def _autonomy_world(site: Site) -> list[str]:
         f"\t\tremove_global_variable = sr_site_resisting_{k}",
         "\t}",
         "}",
-        *_hold(site),
-        *_self_build(site),
     ]
 
 
-def _hold(site: Site) -> list[str]:
+def _hold(site: Site | None) -> list[str]:
     """A colony at the break level held by our marines, or declaring itself free
     (Full Colonies; owner, 2026-11-25). Holder scope. A battalion holds
     sr_hold_people_per_battalion of the people of our colonies at the break level
@@ -3905,13 +4200,16 @@ def _hold(site: Site) -> list[str]:
     interest groups that oppose colonial exploitation (sr_hold_radicals). Once the
     marines fall short, every colony of ours held there declares itself free
     together (owner: "once the British couldn't hold it all, they couldn't hold
-    any"). A player hears the hold begin (space_race_events.114)."""
-    k, i = site.key, site.index
-    mates = world_mates(site)
+    any"). A player hears the hold begin (space_race_events.114). `site` None: the
+    parameterized hold and declaration of a world alone on its own (KEY, INDEX);
+    else a world's own on a shared world, which name its world's other colonies."""
+    k, i = (site.key, site.index) if site else (KEY_ARG, INDEX_ARG)
+    name = site.name if site else "The world KEY (index INDEX)"
+    mates = world_mates(site) if site else []
     shares = {t.key: f"sr_site_shares = {{ A = {k} B = {t.key} }}" for t in mates}
-    out = [f"# {site.name} at the break level, held by our marines: at 100, the month's losses,",
-           "# then the test; short of marines, it declares itself free (sr_site_declare_<key>).",
-           f"sr_site_hold_{k} = {{",
+    out = [f"# {name} at the break level, held by our marines: at 100, the month's losses,",
+           "# then the test; short of marines, it declares itself free (sr_site_declare).",
+           f"sr_site_hold_{k} = {{" if site else "sr_site_hold = {",
            f"\tset_global_variable = {{ name = sr_site_autonomy_{k} value = sr_aut_break_level }}",
            "\tset_local_variable = { name = sr_hold_new value = 0 }",
            "\tif = {",
@@ -3934,7 +4232,7 @@ def _hold(site: Site) -> list[str]:
             "\t}",
             "\tif = {",
             f"\t\tlimit = {{ sr_site_hold_marines_{k} < sr_site_hold_need_{k} }}",
-            f"\t\tsr_site_declare_{k} = yes",
+            f"\t\t{declare_call(site)}",
             "\t}",
             "\telse_if = {",
             "\t\tlimit = {",
@@ -3946,11 +4244,11 @@ def _hold(site: Site) -> list[str]:
             "\t\ttrigger_event = { id = space_race_events.114 days = 1 }",
             "\t}",
             "}",
-            f"# {site.name} declares itself free (sr_aut_break_away): alone, or on the Moon and Mars",
+            f"# {name} declares itself free (sr_aut_break_away): alone, or on the Moon and Mars",
             "# with every colony of ours there held at the break level, whose marines go with them.",
             "# The marines lost (ours at the colonies freed, while none is occupied) are counted",
             "# first, for the event (space_race_events.98).",
-            f"sr_site_declare_{k} = {{",
+            f"sr_site_declare_{k} = {{" if site else "sr_site_declare = {",
             "\tset_local_variable = { name = sr_freed_marines_now value = 0 }",
             "\tset_local_variable = { name = sr_freed_together value = 0 }",
             "\tif = {",
@@ -3968,21 +4266,22 @@ def _hold(site: Site) -> list[str]:
                 f"\t\tlimit = {{ {shares[t.key]} has_global_variable = sr_site_resisting_{t.key} }}",
                 f"\t\tsr_aut_break_away = {{ KEY = {t.key} INDEX = {t.index} }}",
                 "\t}"]
-    world = {"moon": 1, "mars": 2}.get(world_of(site), 0)
+    # The event's world: the Moon 1, Mars 2, any world alone on its own 0.
+    world = {"moon": 1, "mars": 2}.get(world_of(site), 0) if site else 0
     out += [f"\tsr_aut_break_away = {{ KEY = {k} INDEX = {i} }}",
             f"\tsr_freed_note = {{ WORLD = {world} }}",
             "}"]
     return out
 
 
-def _self_build(site: Site) -> list[str]:
+def _self_build() -> list[str]:
     """The colony's own module, free and installed at once (colony management
     design § 4.3): a Habitat within its cap once it fills up, then, within its
     crews (colony people design § 9), its founding specialization's level up to
     3, the other's, then a Research Station or a Cultural Center, whichever it
     has fewer of. Holder scope. With nothing to build its points wait at
-    sr_module_points."""
-    k = site.key
+    sr_module_points. The same at every world: one parameterized effect (KEY)."""
+    k = KEY_ARG
     room = f"sr_mod_hab_used_{k} < sr_site_hab_cap_{k}"
     crew = f"sr_site_crews_{k} >= sr_site_levels_{k}"
     spec = f"sr_mod_spec_used_{k} < sr_mod_spec_budget {crew}"
@@ -4000,8 +4299,8 @@ def _self_build(site: Site) -> list[str]:
     branches.append((f"{crew} sr_site_lab_value_{k} <= sr_site_culture_value_{k}",
                      build(f"sr_site_lab_{k}", f"sr_site_lab_value_{k}")))
     branches.append((crew, build(f"sr_site_culture_{k}", f"sr_site_culture_value_{k}")))
-    out = [f"# {site.name} builds a module of its own (its autonomy's step, holder scope).",
-           f"sr_site_self_build_{k} = {{",
+    out = ["# The world KEY builds a module of its own (its autonomy's step, holder scope).",
+           "sr_site_self_build = {",
            "\tset_local_variable = { name = sr_self_built value = 1 }"]
     for n, (limit, effect) in enumerate(branches):
         out += ["\tif = {" if n == 0 else "\telse_if = {", f"\t\tlimit = {{ {limit} }}"]
@@ -4018,7 +4317,7 @@ def _self_build(site: Site) -> list[str]:
             "\tif = {",
             "\t\tlimit = { local_var:sr_self_built = 1 }",
             f"\t\tset_global_variable = {{ name = sr_site_self_{k} value = 0 }}",
-            f"\t\tsr_site_sync_{k} = yes",
+            f"\t\t{sync_call(k)}",
             f'\t\tdebug_log = "TE_SR_MODULES {k} built a module of its own"',
             "\t}",
             "}"]
@@ -4027,10 +4326,13 @@ def _self_build(site: Site) -> list[str]:
 
 def render_autonomy_effects() -> list[str]:
     out = ["# ===== Autonomy, free colonies, abandonment, colony life (slice 5 design) =====",
-           "# Per world: free or release, freedom, a rejoin, the ties' clearing, a free world's",
-           "# month and a held world's autonomy; then dispatchers by index and by scope, the",
+           "# Free or release, the ties' clearing, a free world's month and a held world's",
+           "# autonomy (one effect each, called with the world's key and index; on the Moon and",
+           "# Mars a world's own autonomy step, hold and declaration); per world, freedom and a",
+           "# rejoin; then dispatchers by index and by scope, the",
            "# covert hooks, the life events' draw, the AI's supply pick and the console's",
            "# helpers. The shared parts are hand-written in sr_colony_autonomy_effects.txt."]
+    out += [""] + _autonomy_shared()
     for site in SITES:
         out += ["", f"# --- {site.name} ---"]
         out += _autonomy_world(site)
@@ -4187,11 +4489,11 @@ def render_autonomy_triggers() -> list[str]:
             "# Per world, any scope: the world holds people enough for colony politics,",
             "# sr_free_colony_minimum, the size at which it could stand as a free colony. Below",
             "# it no autonomy builds (sr_site_aut_pressure_<key> is 0), and it neither demands",
-            "# self-government nor breaks away (sr_site_aut_step_<key>; owner, 2026-11-12)."]
+            "# self-government nor breaks away (sr_site_aut_step; owner, 2026-11-12)."]
     out += [f"sr_site_peopled_{s.key} = {{ sr_site_pop_value_{s.key} >= sr_free_colony_minimum }}" for s in SITES]
     out += ["",
             "# Per world, holder scope: under Full Colonies our marines there, not occupied, may",
-            "# hold the colony at the break level (sr_site_hold_<key>; owner, 2026-11-25). The",
+            "# hold the colony at the break level (sr_site_hold; owner, 2026-11-25). The",
             "# hold's own test, marines against need, comes after the month's losses."]
     out += [f"sr_site_may_hold_{s.key} = {{ sr_colonies_full_enabled = yes "
             f"NOT = {{ has_global_variable = sr_site_occupier_{s.key} }} sr_site_hold_marines_{s.key} > 0 }}" for s in SITES]
@@ -4261,6 +4563,17 @@ def render_autonomy_values() -> list[str]:
                 f"sr_site_aut_drift_{k} = {{",
                 f"\tvalue = sr_site_aut_pressure_{k}",
                 f"\tsubtract = {{ value = sr_site_autonomy_value_{k} multiply = sr_aut_settle_rate }}",
+                "}",
+                "# Its autonomy in sr_aut_alert_months at today's pressure, for the top-bar alerts",
+                "# (sr_aut_alert_refresh): the drift's step, a(n+1) = a(n) x (1 - settle) + pressure,",
+                "# taken that many months at once, where a settles at T = pressure / settle:",
+                "# T + (a - T) x sr_aut_alert_decay. Unclamped, so a value past 100 is one that",
+                "# reaches it within the months.",
+                f"sr_site_aut_ahead_{k} = {{",
+                f"\tvalue = sr_site_autonomy_value_{k}",
+                f"\tsubtract = {{ value = sr_site_aut_pressure_{k} divide = sr_aut_settle_rate }}",
+                "\tmultiply = sr_aut_alert_decay",
+                f"\tadd = {{ value = sr_site_aut_pressure_{k} divide = sr_aut_settle_rate }}",
                 "}",
                 "# The points a month it builds its own modules with (design § 4.3).",
                 f"sr_site_self_rate_{k} = {{",
@@ -4477,7 +4790,7 @@ def render_slice6_values() -> list[str]:
 
 
 def _hold_values(site: Site, mates: list[Site], shares: dict[str, str]) -> list[str]:
-    """A colony held at the break level by force (sr_site_hold_<key>; owner, 2026-11-25),
+    """A colony held at the break level by force (sr_site_hold; owner, 2026-11-25),
     holder scope:
       sr_site_hold_people_<key>   its people and, on the Moon and Mars, those of our other
                                   colonies there held at the break level
@@ -4620,7 +4933,7 @@ def render_autonomy_display() -> list[str]:
            "#   sr_disp_site_aut_drift_<key>  its drift a month, ours only (0 otherwise)",
            "#   sr_disp_site_aut_status_<key> 0 nothing, 1 chartered, 2 garrisoned, 3 both",
            "#   sr_disp_site_held_<key>       1 while ours and held at the break level by force",
-           "#                                 (sr_site_hold_<key>): the status cell says so instead",
+           "#                                 (sr_site_hold): the status cell says so instead",
            "#   sr_disp_hold_<fig>_<key>      a hold's figures, ours only: marines, need, loss",
            "#                                 (the world's) a month, months it holds, and 1 while",
            "#                                 it loses nothing (steady)",
@@ -4697,6 +5010,21 @@ def render_autonomy_display() -> list[str]:
             "sr_disp_aut_destroyed = {", "\tvalue = 0",
             "\tif = { limit = { has_variable = sr_destroyed_colony_until var:sr_destroyed_colony_until > te_history_month_index } value = 1 }",
             "}"]
+    out += ["",
+            "# The top-bar alerts on colony autonomy (te_space_race_alerts.txt): the colony each",
+            "# names (sr_aut_alert_<kind>_site, sr_aut_alert_refresh's), its autonomy now and in",
+            "# sr_aut_alert_months at today's pressure, whole; and how many more there are."]
+    for kind, _level, _cond in AUTONOMY_ALERTS:
+        site_var = f"sr_aut_alert_{kind}_site"
+        for fig, src, clamp in (("now", "sr_site_autonomy_value_{k}", []),
+                                ("ahead", "sr_site_aut_ahead_{k}", ["\tmin = 0", "\tmax = sr_aut_break_level"])):
+            out += [f"sr_aut_alert_{kind}_{fig} = {{", "\tvalue = 0", "\tif = {",
+                    f"\t\tlimit = {{ has_variable = {site_var} }}",
+                    *["\t" + line for line in _index_chain(f"var:{site_var}", "value = " + src)],
+                    "\t}", *clamp, "\tfloor = yes", "}"]
+        out += [f"sr_aut_alert_{kind}_more = {{", "\tvalue = 0",
+                f"\tif = {{ limit = {{ has_variable = sr_aut_alert_{kind}_n }} value = var:sr_aut_alert_{kind}_n subtract = 1 }}",
+                "\tmin = 0", "}"]
     out += ["", "# The free colonies, for the section's empty note.",
             "sr_disp_free_count = {", "\tvalue = 0"]
     out += [f"\tif = {{ limit = {{ has_global_variable = sr_site_free_{s.key} }} add = 1 }}" for s in SITES]
@@ -5099,7 +5427,9 @@ def render_custom_loc() -> str:
              ("sr_seized_free_site_name", "sr_seized_free_site"),
              ("sr_garrison_lapsed_site_name", "sr_garrison_lapsed_site"),
              # A colony held at the break level by force (space_race_events.114).
-             ("sr_rising_site_name", "sr_rising_site")]
+             ("sr_rising_site_name", "sr_rising_site"),
+             # The top-bar alerts on colony autonomy (te_space_race_alerts.txt).
+             *[(f"sr_aut_alert_{kind}_name", f"sr_aut_alert_{kind}_site") for kind, _l, _c in AUTONOMY_ALERTS]]
     for name, var in names:
         out += [f"{name} = {{", "\ttype = country", "\trandom_valid = no", ""]
         for site in SITES:
@@ -5942,7 +6272,7 @@ def render_entry_declarations() -> str:
            "# sr_solar_system_trade among them, is hand-written in je_space_race.txt.",
            "#",
            "# The value's root is the owning country. A world's modifier is on while the",
-           "# holder's <modifier>_held record names it: sr_site_sync_<key> marks it (the",
+           "# holder's <modifier>_held record names it: sr_site_sync marks it (the",
            "# world's mirror, sr_sites_generated.txt) and clears it when the world goes or is",
            "# occupied. A specialization is at its level times the colony's staffing and the",
            "# charter's share (sr_site_mult_<a|b>_<key>), a discovery outcome at 1 under races",

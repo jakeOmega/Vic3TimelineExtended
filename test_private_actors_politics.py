@@ -232,6 +232,41 @@ class SettlementTest(unittest.TestCase):
         opener = [b for b in branches if b is not guarded[0]][0]
         self.assertIn(("NOT", {"has_variable": ("=", "te_pa_side_law")}), list(items(dict(items(opener))["limit"])))
 
+    def test_a_side_s_place_past_its_end_takes_no_firm(self):
+        # 2026-11-29: "Given position was bigger than the list" at the ordered list, 4 lines; a position past the end
+        # takes the last firm again, so the third place showed the second firm. The place is taken only when the
+        # side has that many firms, counted on the ordered list's own conditions, and each call's place is N - 1.
+        one = parse(POLITICS_EFFECTS)["te_pa_side_top_one"][1]
+        guard = next(v for k, v in items(one) if k == "if")
+        count = dict(items(dict(items(guard))["limit"]))["any_company"]
+        ordered = dict(items(guard))["ordered_company"]
+        conditions = [kv for kv in items(count) if kv[0] != "count"]
+        self.assertEqual(conditions, list(items(dict(items(ordered))["limit"])))
+        self.assertIn(("count", "$N$"), list(items(count)))
+        self.assertIn(">=", str(count))
+        self.assertNotIn("ordered_company", [k for k, _ in items(one)])
+        calls = re.findall(r"te_pa_side_top_one = \{ SIDE = (\w+) SIGN = -?1 POS = (\d) N = (\d) \}",
+                           block(POLITICS_EFFECTS, "te_pa_sides_top"))
+        self.assertEqual(len(calls), 6)
+        self.assertTrue(all(int(pos) == int(n) - 1 for _, pos, n in calls))
+
+    def test_a_petition_s_place_past_its_end_takes_no_firm(self):
+        # Seen in game, 2026-11-29 (a copy of the owner's 1936 save, 95 days): the same "Given position was bigger
+        # than the list" at te_pa_pt_top_one, the top three firms behind each side of a petition. It gets the guard
+        # te_pa_side_top_one has: the place is taken only when that many firms have spent on that side.
+        one = parse(POLITICS_EFFECTS)["te_pa_pt_top_one"][1]
+        guard = next(v for k, v in items(one) if k == "if" and "ordered_company" in dict(items(v)))
+        count = dict(items(dict(items(guard))["limit"]))["any_company"]
+        ordered = dict(items(guard))["ordered_company"]
+        conditions = [kv for kv in items(count) if kv[0] != "count"]
+        self.assertEqual(conditions, list(items(dict(items(ordered))["limit"])))
+        self.assertIn(("count", "$N$"), list(items(count)))
+        self.assertNotIn("ordered_company", [k for k, _ in items(one)])
+        calls = re.findall(r"te_pa_pt_top_one = \{ SIDE = (\w+) SIGN = -?1 POS = (\d) N = (\d) \}",
+                           block(POLITICS_EFFECTS, "te_pa_pt_top"))
+        self.assertEqual(len(calls), 6)
+        self.assertTrue(all(int(pos) == int(n) - 1 for _, pos, n in calls))
+
     def test_the_check_runs_at_the_turn_and_the_quarter(self):
         self.assertEqual(callers("te_pa_sides_check"), {"te_pa_politics_turn", "te_pa_politics_quarter_start"})
         self.assertEqual(callers("te_pa_politics_turn"), {"te_pa_turn"})
@@ -258,20 +293,24 @@ class MoneyTest(unittest.TestCase):
 
     def test_campaign_money_is_spent_only_through_te_pa_spend_funds(self):
         spend = block(POLITICS_EFFECTS, "te_pa_campaign_spend")
-        self.assertIn("te_pa_spend_funds = { AMOUNT = te_pa_cm_spend_value }", spend)
+        self.assertIn("te_pa_spend_funds = { AMOUNT = te_pa_cm_spend_value USE = camp }", spend)
         # the money's effects only once it is spent
         self.assertLess(spend.index("te_pa_spend_funds"), spend.index("var:te_pa_spent ?= 1"))
         self.assertLess(spend.index("var:te_pa_spent ?= 1"), spend.index("add_momentum"))
-        # Task 5b: a firm whose petition the government took up backs its side at the next election
+        # Task 5b: a firm whose petition the government took up backs its side at the next election; the third pass's
+        # laws track: a firm's campaign for a law (te_pa_campaign_effects.txt) spends through the same site; the
+        # third pass's Favor (F8): its two money requests spend through the one path, so the Electoral Finance law
+        # splits them as it splits a firm's own (test_private_actors_favor.py)
         self.assertEqual(callers("te_pa_campaign_spend"),
-                         {"te_pa_do_campaign", "te_pa_do_back_side", "te_pa_pledge_back_monthly"})
+                         {"te_pa_do_campaign", "te_pa_do_back_side", "te_pa_pledge_back_monthly",
+                          "te_pa_do_law_campaign", "te_pa_fv_back_spend_now", "te_pa_fv_req_gov"})
         # nothing else in the area touches the funds or the pool
         for rel in (POLITICS_EFFECTS,):
             body = text(rel)
             self.assertNotIn("name = te_pa_funds ", body)
             self.assertNotIn("add_investment_pool", body)
             self.assertNotIn("add_treasury", body)
-        for m in re.finditer(r"te_pa_spend_funds = \{ AMOUNT = (\S+) \}", text(POLITICS_EFFECTS)):
+        for m in re.finditer(r"te_pa_spend_funds = \{ AMOUNT = (\S+) USE = \w+ \}", text(POLITICS_EFFECTS)):
             self.assertRegex(m.group(1), r"^te_pa_\w+_value$")
 
     def test_the_secret_part_is_what_the_law_forbids(self):
@@ -373,8 +412,9 @@ class VerbsTest(unittest.TestCase):
         return [k.removeprefix("te_pa_do_") for k, _ in walk(self.effects[name][1]) if k.startswith("te_pa_do_")]
 
     def test_a_friendly_law_list(self):
-        # Task 5b's petition for the law (a declared move) before campaign money
-        self.assertEqual(self.verbs("te_pa_act_law"), ["stall", "speed", "declare_law", "campaign"])
+        # Task 5b's petition for the law (a declared move) before campaign money; the third pass's laws track: while
+        # its law is not ripe, its campaign's money first (te_pa_do_law_campaign), the law at stake's after
+        self.assertEqual(self.verbs("te_pa_act_law"), ["stall", "speed", "declare_law", "law_campaign", "campaign"])
 
     def test_campaign_money_and_the_press_in_the_lists(self):
         self.assertEqual(self.verbs("te_pa_act_inputs")[-1], "campaign")
@@ -396,8 +436,9 @@ class VerbsTest(unittest.TestCase):
 
     def test_stall_is_widened_and_the_quarter_keeps_the_cartels(self):
         stall = block(POLITICS_TRIGGERS, "te_pa_can_stall")
-        self.assertIn("te_pa_gen_stance_enacting < 0", stall)
-        self.assertIn("te_pa_law_threatens_cartel = yes", stall)
+        # its side (issue #2188): against the law, or against it because the law would outlaw its cartel
+        self.assertIn("te_pa_gen_side_enacting < 0", stall)
+        self.assertNotIn("te_pa_gen_stance_enacting", stall)
         self.assertIn("te_pa_law_setback_open = yes", stall)
         self.assertIn("te_pa_can_stall_cartel = yes", block(TRUST_EFFECTS, "te_pa_trust_quarter"))
         self.assertNotIn("te_pa_can_stall = {", text("common/scripted_triggers/te_pa_trust_triggers.txt"))
@@ -428,11 +469,244 @@ class PressTest(unittest.TestCase):
                       block("common/script_values/te_pa_trust_values.txt", "te_pa_stand_after_exposure"))
         values = parse(POLITICS_VALUES)
         self.assertEqual(values["te_pa_press_discredit"][1], "30")
-        self.assertEqual(values["te_pa_press_growth_year"][1], "8")
+        # second pass § 6.3: a press no longer grows by itself; its points are bought (te_pa_strength_effects.txt)
+        self.assertNotIn("te_pa_press_growth_year", values)
 
     def test_the_press_applies_no_modifier(self):
         for rel in (POLITICS_EFFECTS,):
             self.assertNotIn("add_modifier", text(rel).replace("te_pa_gen_patronage", ""))
+
+
+class LawTooltipTest(unittest.TestCase):
+    """The law tooltip's firms (private_actors.md § Politics at Home, "The law tooltip"; the GUI block's own tests are
+    test_law_effects_gui.FirmsBlockTest): every covered law reachable through the hovered law's ladder, each rung
+    reading its own law's stance, every reader behind the scope-type guard, a law with no terms shown nothing, the
+    counts read as the Politics section reads them, the names by Market Power, the first level's gate on the stored
+    sides, the sides' counts written as they open, and the law_tooltip self-check (each read paired with the
+    Politics section's figure, every variable removed) with its row."""
+
+    VALUES = "common/script_values/te_pa_gen_values.txt"
+    EFFECTS = "common/scripted_effects/te_pa_gen_effects.txt"
+
+    @classmethod
+    def setUpClass(cls):
+        cls.values = text(cls.VALUES)
+        cls.effects = text(cls.EFFECTS)
+
+    def ladder(self, body):
+        return re.findall(r"limit = \{ scope:te_pa_tip_law\.type = law_type:(\w+) \}", body)
+
+    def rungs(self, rel, name):
+        """A reader's outer limit (its guard) and its rungs in order, (law, rung body) each, from the parse."""
+        outer = [v for k, v in items(parse(rel)[name][1]) if k == "if"]
+        self.assertEqual(len(outer), 1, name)
+        guard, rungs = None, []
+        for key, value in items(outer[0]):
+            if key == "limit":
+                guard = list(items(value))
+            elif key in ("if", "else_if"):
+                limit = [v for k, v in items(value) if k == "limit"][0]
+                rungs.append((dict(items(limit))["scope:te_pa_tip_law.type"].removeprefix("law_type:"), value))
+            else:
+                self.fail(f"{name}: {key} beside its rungs")
+        return guard, rungs
+
+    def test_every_covered_law_is_reachable_and_numbered_as_the_enacting_one(self):
+        laws = plan().laws
+        index = block(self.VALUES, "te_pa_gen_tip_law_index")
+        enacting = block(self.VALUES, "te_pa_gen_enacting_law_index")
+        self.assertIn("exists = scope:te_pa_tip_law", index)
+        for law in laws:
+            with self.subTest(law=law.key):
+                self.assertIn(f"scope:te_pa_tip_law.type = law_type:{law.key} }} value = {law.index} }}", index)
+                self.assertIn(f"is_enacting_law = law_type:{law.key} }} value = {law.index} }}", enacting)
+        signed = [law.key for law in laws if law.row.terms]
+        self.assertGreater(len(signed), 40)
+        for name in ("te_pa_gen_tip_shown", "te_pa_gen_tip_n_for", "te_pa_gen_tip_n_against"):
+            with self.subTest(value=name):
+                self.assertEqual(self.ladder(block(self.VALUES, name)), signed)
+        for side in ("for", "against"):
+            with self.subTest(effect=side):
+                self.assertEqual(self.ladder(block(self.EFFECTS, f"te_pa_gen_tip_names_{side}")), signed)
+
+    def test_each_rung_reads_the_stance_of_its_own_law(self):
+        """A rung's limit names a law and its body reads that law's stance and no other's: a ladder shifted by one
+        would show every law's firms as the next law's."""
+        signed = [law.key for law in plan().laws if law.row.terms]
+        readers = [(self.VALUES, "te_pa_gen_tip_shown"), (self.VALUES, "te_pa_gen_tip_n_for"),
+                   (self.VALUES, "te_pa_gen_tip_n_against"), (self.EFFECTS, "te_pa_gen_tip_names_for"),
+                   (self.EFFECTS, "te_pa_gen_tip_names_against")]
+        for rel, name in readers:
+            _guard, rungs = self.rungs(rel, name)
+            with self.subTest(reader=name):
+                self.assertEqual([law for law, _ in rungs], signed)
+            for law, body in rungs:
+                with self.subTest(reader=name, law=law):
+                    # its stance, or its side where the law could outlaw a cartel (issue #2188), of its own law
+                    reads = {re.sub(r"^te_pa_gen_(stance|side)_", "", k) for k, _ in walk(body)
+                             if re.match(r"te_pa_gen_(stance|side)_", k)}
+                    self.assertEqual(reads, {law})
+        index = {law.key: law.index for law in plan().laws}
+        _guard, rungs = self.rungs(self.VALUES, "te_pa_gen_tip_law_index")
+        self.assertEqual([law for law, _ in rungs], [law.key for law in plan().laws])
+        for law, body in rungs:
+            with self.subTest(index=law):
+                self.assertEqual(dict(items(body))["value"], str(index[law]))
+
+    def test_a_scope_of_the_wrong_type_stops_at_the_guard(self):
+        """Every reader's outer limit asks first that the scope exists and then that its type link resolves, the link
+        every rung reads, so a scope that is not a law logs at most once an evaluation, not once a rung."""
+        readers = [(self.VALUES, n) for n in ("te_pa_gen_tip_law_index", "te_pa_gen_tip_shown", "te_pa_gen_tip_n_for",
+                                              "te_pa_gen_tip_n_against")]
+        readers += [(self.EFFECTS, f"te_pa_gen_tip_names_{side}") for side in ("for", "against")]
+        for rel, name in readers:
+            with self.subTest(reader=name):
+                guard, rungs = self.rungs(rel, name)
+                self.assertEqual(guard, [("exists", "scope:te_pa_tip_law"), ("exists", "scope:te_pa_tip_law.type")])
+                self.assertTrue(rungs)
+        # no read of the hovered law anywhere but inside a guarded reader
+        for rel in (self.VALUES, self.EFFECTS):
+            for top, (_op, value) in parse(rel).items():
+                if "scope:te_pa_tip_law" in str(value):
+                    with self.subTest(top=top):
+                        self.assertIn((rel, top), readers)
+        playtest = text(PLAYTEST)
+        item = playtest[playtest.index("273. **"):playtest.index("274. **")]
+        self.assertIn("exists = scope:te_pa_tip_law.type", item)
+        self.assertIn("error.log", item)
+
+    def test_a_law_with_no_terms_shows_nothing(self):
+        unsigned = [law.key for law in plan().laws if not law.row.terms]
+        self.assertTrue(unsigned)
+        shown = block(self.VALUES, "te_pa_gen_tip_shown")
+        for key in unsigned:
+            self.assertNotIn(f"law_type:{key} }}", shown)
+
+    def test_the_counts_read_each_stance_as_the_politics_section_does(self):
+        for side, test in (("for", "> 0"), ("against", "< 0")):
+            body = block(self.VALUES, f"te_pa_gen_tip_n_{side}")
+            for law in plan().laws:
+                if law.row.terms:
+                    with self.subTest(side=side, law=law.key):
+                        read = (f"te_pa_gen_side_{law.key}" if gen.cfg.cartel_threat_kinds(law.key)
+                                else f"te_pa_gen_stance_{law.key}")
+                        self.assertIn(f"every_company = {{ limit = {{ has_variable = te_pa_init "
+                                      f"{read} {test} }} add = 1 }}", body)
+            # the Politics section's count, which the law_tooltip self-check compares with (the side: issue #2188)
+            self.assertIn(f"te_pa_gen_side_enacting {test}", block(POLITICS_VALUES, f"te_pa_side_count_{side}"))
+        shown = block(self.VALUES, "te_pa_gen_tip_shown")
+        # a law outside the cartel tables reads its stance (Laissez-Faire, which forbids monopolies, reads a side since
+        # the second review of #2188; the side's own reads are test_pa_cartel_side.py's)
+        self.assertIn("any_company = { has_variable = te_pa_init te_pa_gen_stance_law_interventionism != 0 }", shown)
+        self.assertIn("any_company = { has_variable = te_pa_init te_pa_gen_side_law_laissez_faire != 0 }", shown)
+
+    def test_the_names_are_the_most_market_power_a_side(self):
+        for side, test in (("for", "> 0"), ("against", "< 0")):
+            body = block(self.EFFECTS, f"te_pa_gen_tip_names_{side}")
+            with self.subTest(side=side):
+                self.assertEqual(body.count("ordered_company = {"), len(self.ladder(body)))
+                self.assertEqual(body.count("order_by = te_pa_v_power"), len(self.ladder(body)))
+                self.assertEqual(body.count(f"max = {gen.cfg.LAW_TIP_NAMED}"), len(self.ladder(body)))
+                self.assertEqual(body.count("custom_tooltip_no_bullet = te_pa_lawtip_name"), len(self.ladder(body)))
+                self.assertIn(f"te_pa_gen_stance_law_interventionism {test} }}", body)
+                self.assertIn(f"te_pa_gen_side_law_laissez_faire {test} }}", body)
+                self.assertNotIn("set_variable", body)
+        self.assertEqual(gen.cfg.LAW_TIP_NAMED, 3)
+
+    def test_the_scripted_guis_only_print(self):
+        sguis = text("common/scripted_guis/te_pa_sguis.txt")
+        for side in ("for", "against"):
+            body = block("common/scripted_guis/te_pa_sguis.txt", f"te_pa_lawtip_{side}_sgui")
+            with self.subTest(side=side):
+                self.assertIn("saved_scopes = { te_pa_tip_law }", body)
+                self.assertIn("is_valid = { always = no }", body)
+                self.assertIn("ai_is_valid = { always = no }", body)
+                self.assertIn(f"effect = {{ te_pa_gen_tip_names_{side} = yes }}", body)
+        self.assertEqual(callers("te_pa_gen_tip_names_for"), {"te_pa_lawtip_for_sgui"})
+        self.assertIn("ExecuteTooltip", sguis)
+
+    def test_the_first_levels_gate_reads_the_open_sides(self):
+        gate = block(POLITICS_VALUES, "te_pa_tip_sides_shown")
+        for needle in ("has_variable = te_pa_side_law", "te_pa_side_law_enacting = yes", "te_pa_pol_n_for > 0",
+                       "te_pa_pol_n_against > 0", "te_pa_pol_for > 0", "te_pa_pol_against > 0"):
+            self.assertIn(needle, gate)
+        self.assertIn("te_pa_tip_power_points = { value = te_pa_v_power multiply = 100 }", text(POLITICS_VALUES))
+
+    def test_the_sides_open_with_their_counts(self):
+        """The counts the first level's gate reads are written the day the sides open, not only at the first spend
+        or the quarter (an enactment opened at a firm's turn read 0 firms until then)."""
+        check = parse(POLITICS_EFFECTS)["te_pa_sides_check"][1]
+        opener = [v for k, v in items(check) if k == "if" and ("te_pa_sides_settle", "yes") not in list(items(v))][0]
+        body = list(items(opener))
+        self.assertIn(("te_pa_sides_top", "yes"), body)
+        keys = [k for k, _ in body]
+        self.assertLess([i for i, (k, v) in enumerate(body) if k == "set_variable"][0], keys.index("te_pa_sides_top"))
+        top = block(POLITICS_EFFECTS, "te_pa_sides_top")
+        self.assertIn("set_variable = { name = te_pa_side_n_for value = te_pa_side_count_for }", top)
+        self.assertIn("set_variable = { name = te_pa_side_n_against value = te_pa_side_count_against }", top)
+
+    def test_the_self_check(self):
+        debug = text("common/scripted_effects/te_pa_debug_effects.txt")
+        body = block("common/scripted_effects/te_pa_debug_effects.txt", "te_pa_debug_lawtip_read")
+        self.assertIn("te_pa_debug_lawtip_read = yes", block("common/scripted_effects/te_pa_debug_effects.txt",
+                                                             "te_pa_debug_politics_monthly"))
+        self.assertIn("NOT = { has_global_variable = te_pa_sc_lawtip_done }", body)
+        self.assertIn("set_global_variable = { name = te_pa_sc_lawtip_done value = 1 }", body)
+        # the degenerate case left out: a law no firm stands on
+        self.assertIn("te_pa_gen_side_enacting != 0", body)
+        saved = body.index("currently_enacting_law = { save_scope_as = te_pa_tip_law }")
+        cleared = body.index("clear_saved_scope = te_pa_tip_law")
+        for read in ("te_pa_gen_tip_law_index", "te_pa_gen_tip_n_for", "te_pa_gen_tip_n_against",
+                     "te_pa_gen_tip_shown", "te_pa_side_count_for", "te_pa_side_count_against"):
+            with self.subTest(read=read):
+                self.assertTrue(saved < body.index(read) < cleared)
+        for verdict in ("OK", "BROKEN"):
+            self.assertIn(f"TE_SELF_CHECK {verdict} law_tooltip", debug)
+        # what each staged variable holds, each tooltip read paired with the Politics section's own figure
+        outer = dict(items(parse("common/scripted_effects/te_pa_debug_effects.txt")["te_pa_debug_lawtip_read"][1]))["if"]
+        steps = list(items(outer))
+        staged = {dict(items(v))["name"]: dict(items(v))["value"] for k, v in steps if k == "set_variable"}
+        self.assertEqual(staged, {
+            "te_pa_sc_lt_n": "te_pa_gen_tip_law_index", "te_pa_sc_lt_want": "te_pa_gen_enacting_law_index",
+            "te_pa_sc_lt_for": "te_pa_gen_tip_n_for", "te_pa_sc_lt_for_want": "te_pa_side_count_for",
+            "te_pa_sc_lt_against": "te_pa_gen_tip_n_against", "te_pa_sc_lt_against_want": "te_pa_side_count_against",
+            "te_pa_sc_lt_shown": "te_pa_gen_tip_shown"})
+        verdict = [v for k, v in steps if k == "if"]
+        self.assertEqual(len(verdict), 1)
+        ok = list(items(dict(items(verdict[0]))["limit"]))
+        tests = {(k, v) for k, v in ok}
+        for got, want in (("n", "want"), ("for", "for_want"), ("against", "against_want")):
+            with self.subTest(pair=got):
+                # equal, in both directions (a script value comparison has no ==)
+                self.assertTrue(any(k == f"var:te_pa_sc_lt_{got}" and v == f"var:te_pa_sc_lt_{want}" for k, v in tests))
+        raw = block("common/scripted_effects/te_pa_debug_effects.txt", "te_pa_debug_lawtip_read")
+        for got, want in (("n", "want"), ("for", "for_want"), ("against", "against_want")):
+            self.assertIn(f"var:te_pa_sc_lt_{got} >= var:te_pa_sc_lt_{want}", raw)
+            self.assertIn(f"var:te_pa_sc_lt_{got} <= var:te_pa_sc_lt_{want}", raw)
+        self.assertIn("var:te_pa_sc_lt_n > 0", raw)
+        self.assertIn("var:te_pa_sc_lt_shown >= 1", raw)
+        # every staged variable removed, after both verdicts' lines; each printed by both
+        keys = [k for k, _ in steps]
+        removed = [v for k, v in steps if k == "remove_variable"]
+        self.assertEqual(sorted(removed), sorted(staged))
+        self.assertTrue(all(i > keys.index("else") for i, k in enumerate(keys) if k == "remove_variable"))
+        self.assertLess(keys.index("clear_saved_scope"), keys.index("if"))
+        for line in (l for l in raw.splitlines() if "TE_SELF_CHECK" in l):
+            for name in staged:
+                with self.subTest(printed=name, line=line[:40]):
+                    self.assertIn(f"THIS.Var('{name}').GetValue", line)
+        self.assertIn("FIRMS_ANY_LAW = False", body[body.index("TE_SELF_CHECK BROKEN"):])
+        playtest = text(PLAYTEST)
+        row = next(line for line in playtest.splitlines() if line.startswith("| `law_tooltip`"))
+        self.assertIn("FIRMS_ANY_LAW", row)
+
+    def test_the_play_test_items(self):
+        playtest = text(PLAYTEST)
+        section = playtest[playtest.index("### The firms in the law tooltip"):]
+        for n in (273, 274, 275, 276):
+            with self.subTest(item=n):
+                self.assertRegex(section, rf"(?m)^{n}\. \*\*")
+        self.assertIn("FIRMS_ANY_LAW", section)
 
 
 class LedgerAndChecksTest(unittest.TestCase):

@@ -103,6 +103,25 @@ def gui_type(source: str, name: str) -> str:
         i += 1
 
 
+def tops(source: str) -> dict:
+    """{name: its text} for every top-level `name = …` of a file, in one pass (a number's text is empty). Braces in
+    comments and strings are not counted: they are masked, the text kept."""
+    masked = re.sub(r'"[^"\n]*"|#[^\n]*', lambda m: " " * len(m.group(0)), source)
+    out, depth, start, name = {}, 0, 0, None
+    for m in re.finditer(r"^(\w+) = |[{}]", masked, re.M):
+        if m.group(1) and depth == 0:
+            name, start = m.group(1), m.start()
+            if masked[m.end()] != "{":
+                out[name] = ""
+        elif m.group(0) == "{":
+            depth += 1
+        elif m.group(0) == "}":
+            depth -= 1
+            if depth == 0 and name:
+                out[name] = source[start:m.end()]
+    return out
+
+
 def callers(effects: dict, name: str) -> set:
     return {top for top, (_op, body) in effects.items() if any(k == name for k, _ in walk(body))}
 
@@ -132,12 +151,13 @@ class OpeningTest(unittest.TestCase):
         cost = block(text(VALUES), "te_pa_cn_open_cost_value")
         self.assertIn("value = te_pa_cn_open_base", cost)
         self.assertIn("scope:te_pa_cn_pick = { multiply = te_pa_cn_site_factor }", cost)
-        # the search takes the cheapest site it reaches
+        # the search takes the cheapest site it reaches within a tier (second pass § 6.5's preference ranks the tiers
+        # first: test_private_actors_site.py)
         self.assertIn("divide = te_pa_cn_site_factor", block(text(VALUES), "te_pa_cn_site_order"))
 
     def test_the_cost_is_spent_through_the_one_spender(self):
         body = block(text(EFFECTS), "te_pa_do_open_concession")
-        self.assertIn("te_pa_spend_funds = { AMOUNT = te_pa_cn_open_cost_value }", body)
+        self.assertIn("te_pa_spend_funds = { AMOUNT = te_pa_cn_open_cost_value USE = abroad }", body)
         self.assertLess(body.index("te_pa_spend_funds"), body.index("te_pa_cn_open = yes"))
         self.assertIn("var:te_pa_spent ?= 1", body)
         # with funds to spare
@@ -145,9 +165,13 @@ class OpeningTest(unittest.TestCase):
 
     def test_every_pound_goes_through_te_pa_spend_funds(self):
         source = text(EFFECTS)
-        spends = re.findall(r"te_pa_spend_funds = \{ AMOUNT = (\S+) \}", source)
+        spends = re.findall(r"te_pa_spend_funds = \{ AMOUNT = (\S+) USE = \w+ \}", source)
         self.assertEqual(sorted(set(spends)), ["te_pa_cn_bribe_cost_value", "te_pa_cn_force_cost_value",
-                                               "te_pa_cn_open_cost_value", "te_pa_cn_upkeep_value"])
+                                               "te_pa_cn_open_cost_value"])
+        # second pass § 6.3: the concession's upkeep and points are spent by its strength step, on its firm
+        step = block(text("common/scripted_effects/te_pa_strength_effects.txt"), "te_pa_cn_strength_step")
+        self.assertIn("set_variable = { name = te_pa_c$N$_upk value = te_pa_cn_upkeep_value }", step)
+        self.assertIn("te_pa_spend_funds = { AMOUNT = te_pa_v_st_amt USE = upkeep }", step)
         for _top, (_op, body) in parse(EFFECTS).items():
             for key, value in walk(body):
                 if key in ("set_variable", "change_variable") and isinstance(value, (dict, list)):
@@ -158,8 +182,9 @@ class OpeningTest(unittest.TestCase):
     def test_the_verb_is_opportunistic_for_the_two_goals(self):
         act = block(text("common/scripted_effects/te_pa_trust_effects.txt"), "te_pa_act")
         self.assertRegex(act, r"limit = \{ te_pa_can_open_concession = yes \}\s*te_pa_do_open_concession = yes")
-        trigger = block(text(TRIGGERS), "te_pa_can_open_concession")
-        for needed in ("var:te_pa_goal ?= 1", "var:te_pa_goal ?= 5", "te_pa_v_cn_n < te_pa_cn_max_firm",
+        # second pass § 6.3: its conditions but money in its twin (te_pa_note_short), the money in the trigger
+        trigger = block(text(TRIGGERS), "te_pa_can_open_concession_but_money") + block(text(TRIGGERS), "te_pa_can_open_concession")
+        for needed in ("var:te_pa_goal ?= 1", "var:te_pa_goal ?= 5", "te_pa_v_cn_based_n < te_pa_cn_max_firm",
                        "te_pa_retrenching = no", "te_pa_v_funds >= te_pa_cn_spare_value"):
             self.assertIn(needed, trigger)
 
@@ -169,6 +194,12 @@ class OpeningTest(unittest.TestCase):
         self.assertIn("every_scope_held_interest_marker", body)
         self.assertIn("every_neighbouring_state", body)
         self.assertNotRegex(body, r"\bevery_(state|country)\b")
+        # second pass § 6.5: every candidate a walk reaches is weighed by its legal basis before it is priced: the home's
+        # two walks, and the firm's own regional headquarters (a few states; their marks rank the site, Task C2)
+        self.assertEqual(body.count("te_pa_cn_site_weigh = yes"), 3)
+        self.assertEqual(len(re.findall(r"scope:te_pa_cn_firm = \{\s*every_scope_regional_hqs = \{", body)), 2)
+        self.assertNotIn("te_pa_cn_site_try", body)
+        self.assertIn("te_pa_cn_site_try = yes", block(text(EFFECTS), "te_pa_cn_site_weigh"))
         generated = block(text(gen.EFFECTS_OUT), "te_pa_gen_cn_search")
         self.assertGreater(generated.count("te_pa_cn_search_sites = { MAIN = building_"), 300)
         self.assertEqual(callers(self.effects | parse(gen.EFFECTS_OUT), "te_pa_gen_cn_search"),
@@ -180,7 +211,10 @@ class SlotsTest(unittest.TestCase):
         script = "".join(text(p) for p in (EFFECTS, TRIGGERS, VALUES))
         self.assertEqual(set(re.findall(r"te_pa_c(\d)_", script)) - {"$"}, {"1", "2"})
         self.assertNotRegex(script, r"te_pa_c[3-9]_")
-        self.assertIn("te_pa_cn_free_slot = yes", block(text(TRIGGERS), "te_pa_cn_site_ok"))
+        site_ok = block(text(TRIGGERS), "te_pa_cn_site_ok")
+        self.assertIn("te_pa_cn_free_slot = yes", site_ok)
+        # the legal basis is the search's own test (te_pa_cn_site_weigh), read once a candidate passes this
+        self.assertNotIn("basis", site_ok.split("\n", 1)[1])
         free = block(text(TRIGGERS), "te_pa_cn_free_slot")
         self.assertIn("NOT = { has_variable = te_pa_c1_str }", free)
         self.assertIn("NOT = { has_variable = te_pa_c2_str }", free)
@@ -221,15 +255,18 @@ class ModifierTest(unittest.TestCase):
         cls.modifiers = parse(gen.STATIC_MODIFIERS_OUT)
         cls.generated = parse(gen.EFFECTS_OUT)
         cls.effects = te_pa("common/scripted_effects")
-        cls.sectors = gen.build_plan(gen.load_state()).sectors
+        cls.plan = gen.build_plan(gen.load_state())
+        cls.sectors = cls.plan.sectors
 
     def test_every_type_has_its_pair(self):
-        tp = gen.cfg.NUMBERS["concession_throughput"]
+        # the Concessions track's C4: the draw of investment, one construction efficiency line a draw group
+        # (test_private_actors_draw.py), in place of the throughput of the type's building types
+        draw = gen.cfg.NUMBERS["concession_draw"]
         for s in self.sectors:
             with self.subTest(company=s.company):
                 fields = {k: v for k, v in items(self.modifiers[gen.CONCESSION_PREFIX + s.company][1]) if k != "icon"}
-                self.assertEqual(set(fields), {f"{b}_throughput_add" for b in s.buildings})
-                self.assertTrue(all(float(v) == tp for v in fields.values()))
+                self.assertEqual(set(fields), {gen.DRAW_TYPE.format(g) for g in self.plan.draw_groups(s)})
+                self.assertTrue(all(float(v) == draw for v in fields.values()))
                 post = {k: v for k, v in items(self.modifiers[gen.POST_PREFIX + s.company][1]) if k != "icon"}
                 self.assertEqual(post, {"state_colony_growth_speed_mult": str(gen.cfg.NUMBERS["post_colony_growth"])})
 
@@ -292,7 +329,7 @@ class GoalsTest(unittest.TestCase):
         lst = block(text(EFFECTS), "te_pa_act_abroad")
         self.assertLess(lst.index("te_pa_can_hire_force"), lst.index("te_pa_can_bribe"))
         # a forceful executive hires force first; a pacifist never does
-        force = block(text(TRIGGERS), "te_pa_can_hire_force")
+        force = block(text(TRIGGERS), "te_pa_can_hire_force_but_money") + block(text(TRIGGERS), "te_pa_can_hire_force")
         self.assertIn("te_pa_v_force >= te_pa_cn_force_never", force)
         self.assertIn("te_pa_v_force >= te_pa_cn_force_first", force)
 
@@ -337,12 +374,23 @@ class TiesTest(unittest.TestCase):
             self.assertIn(f"te_pa_cn_nationalize_{how} = {{", text(EFFECTS))
 
     def test_investment_rights_speed_it(self):
-        self.assertIn("te_pa_cn_rights = yes", block(text(VALUES), "te_pa_cn_growth_value"))
-        self.assertIn("has_type = foreign_investment_rights", block(text(TRIGGERS), "te_pa_cn_rights"))
+        # second pass § 6.3: a point is bought, cheaper under investment rights (it grew half again as fast)
+        self.assertIn("te_pa_cn_rights = yes", block(text(VALUES), "te_pa_cn_price_value"))
+        # read as basis 2 reads it, the host's own grant or its top overlord's (the rights track's third pass, R1)
+        self.assertIn("te_pa_cn_rights_held = { HOST = scope:te_pa_cn_host HOME = scope:te_pa_home }",
+                      block(text(TRIGGERS), "te_pa_cn_rights"))
+        self.assertIn("has_type = foreign_investment_rights", block(text(TRIGGERS), "te_pa_cn_rights_own"))
 
-    def test_the_funds_join_the_accrual(self):
+    def test_the_funds_are_the_hosts_privilege(self):
+        # The Concessions track's C3: no longer a larger share kept back from the home's pool, but privilege the host
+        # pays at the concession's quarter, from its strength step where its upkeep is paid
+        # (test_private_actors_privilege.py).
         core = text("common/script_values/te_pa_core_values.txt")
-        self.assertIn("multiply = te_pa_cn_funds_factor", block(core, "te_pa_funds_year"))
+        # a firm's Funds rate, moved under te_pa_funds_year's dispatch by kind (the chassis design § 7.2, pa6 S1)
+        self.assertNotIn("te_pa_cn_funds_factor", block(core, "te_pa_funds_year_firm"))
+        self.assertIn("te_pa_cn_strength_step = { N = $N$ }", block(text(EFFECTS), "te_pa_cn_slot_quarter"))
+        self.assertIn("te_pa_cn_pay = { N = $N$ }",
+                      block(text("common/scripted_effects/te_pa_strength_effects.txt"), "te_pa_cn_strength_step"))
 
     def test_involvement_each_quarter(self):
         body = block(text(EFFECTS), "te_pa_cn_involve")
@@ -385,18 +433,63 @@ class ExpelTest(unittest.TestCase):
         self.assertIn("te_pa_wait_over = { VAR = te_pa_ex_again }", slot)
         self.assertIn("is_ai = yes", block(text(EFFECTS), "te_pa_ex_ai_quarter"))
 
+    def test_every_reader_of_the_lean_saves_every_scope_it_reads(self):
+        # The 2026-11-29 run: an AI host weighed two concessions whose home was gone for four quarters, and the lean
+        # read scope:te_pa_ex_chome unset (40 lines at te_pa_abroad_values.txt). Every scope the lean's value tree
+        # reads (through the script values and scripted triggers it names) is saved by every effect that reads the
+        # lean or a part of it, in its own body or the loader it calls before the read.
+        named = {}
+        for folder in ("common/script_values", "common/scripted_triggers"):
+            for path in sorted((ROOT / folder).glob("te_pa_*.txt")):
+                named.update(tops(text(path.relative_to(ROOT))))
+        lean, todo = set(), ["te_pa_ex_lean_value"]
+        while todo:
+            name = todo.pop()
+            if name not in lean:
+                lean.add(name)
+                todo += [t for t in re.findall(r"\b(te_pa_\w+)\b", named[name]) if t in named and t not in lean]
+        scopes = {s for name in lean for s in re.findall(r"scope:(\w+)", named[name])}
+        self.assertEqual(scopes, {"te_pa_cn_host", "te_pa_ex_chome", "te_pa_cn_firm"})
+        parts = {n for n in lean if n.startswith("te_pa_ex_")}
+        effects = {}
+        for path in sorted((ROOT / "common/scripted_effects").glob("te_pa_*.txt")):
+            effects.update(tops(text(path.relative_to(ROOT))))
+        read = re.compile(r"\b(" + "|".join(sorted(parts)) + r")\b")
+        readers = {name for name, body in effects.items() if read.search(body)}
+        self.assertEqual(readers, {"te_pa_ex_lean_now_write", "te_pa_ex_weigh", "te_pa_ex_declare_ai"})
+        loader = effects.get("te_pa_ex_lean_load", "")
+        for reader in readers:
+            body = effects[reader]
+            before = body[:read.search(body).start()]
+            saved = set(re.findall(r"save_scope_as = (\w+)", before))
+            if "te_pa_ex_lean_load = { N = $N$ }" in before:
+                saved |= set(re.findall(r"save_scope_as = (\w+)", loader))
+            self.assertLessEqual(scopes, saved, reader)
+        # The loader never leaves a home or a firm from another slot; a term that reads the home asks it exists;
+        # the weighing passes over a slot whose home is gone.
+        for scope in ("te_pa_ex_chome", "te_pa_cn_firm"):
+            self.assertIn(f"clear_saved_scope = {scope}", loader, "te_pa_ex_lean_load clears the slot's home and firm")
+            self.assertLess(loader.index(f"clear_saved_scope = {scope}"), loader.index(f"save_scope_as = {scope}"))
+        for name in lean:
+            for line in named[name].splitlines():
+                if "scope:te_pa_ex_chome" in line:
+                    self.assertTrue(line.split("scope:te_pa_ex_chome")[0].rstrip().endswith("exists ="), (name, line))
+        self.assertIn("exists = var:te_pa_c$N$_home", effects["te_pa_ex_weigh"])
+
 
 class LedgerAndChecksTest(unittest.TestCase):
     def test_the_codes_sit_in_task_9s_block(self):
+        # Task 9's block, and the second pass's Concessions track's (160-179: a legal basis lost and regained)
         codes = {int(c) for c in re.findall(r"VERB = (\d+)", text(EFFECTS))}
         self.assertTrue(codes)
-        self.assertTrue(all(120 <= c <= 139 for c in codes), sorted(codes))
+        self.assertTrue(all(120 <= c <= 139 or 160 <= c <= 179 for c in codes), sorted(codes))
 
     def test_every_self_check_has_its_row(self):
         names = set(re.findall(r"TE_SELF_CHECK (?:OK|BROKEN) (\w+)", text(EFFECTS)))
-        self.assertEqual(names, {"state_holds_company", "state_holds_company_gone", "involvement_added"})
+        self.assertEqual(names, {"state_holds_company", "state_holds_company_gone", "involvement_added",
+                                 "cn_privilege_cost", "concession_draw"})
         rows = text(PLAYTEST)
-        for name in ("state_holds_company", "involvement_added"):
+        for name in ("state_holds_company", "involvement_added", "cn_privilege_cost", "concession_draw"):
             self.assertRegex(rows, r"\| `" + name + r"`")
 
 
@@ -460,7 +553,8 @@ class AbroadSectionTest(unittest.TestCase):
         self.assertIn("GetPlayer.MakeScope", button)
 
     def test_a_bribes_author_shows_nowhere(self):
-        row = block(text(EFFECTS), "te_pa_ab_row_make")
+        # the row's maker and its fields (te_pa_ab_row_fill, the state card's concession lines' too)
+        row = block(text(EFFECTS), "te_pa_ab_row_make") + block(text(EFFECTS), "te_pa_ab_row_fill")
         self.assertNotIn("bribe", row)
         loc = text("localization/english/te_miscellaneous_l_english.yml")
         self.assertIn("author unknown", re.search(r' te_pa_ab_bribes:0 "(.*)"', loc).group(1))
@@ -527,8 +621,10 @@ class ReviewDTest(unittest.TestCase):
         self.assertIn("NOT = { te_pa_cn_is_quiet = { N = $N$ } }",
                       block(text("common/scripted_triggers/te_journal_map_triggers.txt"), "te_jmap_pa_ours_slot"))
         self.assertIn("NOT = { te_pa_cn_is_quiet = { N = $N$ } }", block(self.fx, "te_pa_cn_involve"))
-        # the state modifier names the company: a quiet slot's multiplier is 0, so the apply removes it
-        self.assertIn("NOT = { te_pa_cn_is_quiet = { N = $N$ } }", block(self.fx, "te_pa_cn_mult_write"))
+        # the state modifier names the company: a quiet slot's multiplier is 0, so the apply removes it (the
+        # Concessions track's C4: the test is te_pa_cn_draws, which a basis needs too)
+        self.assertIn("te_pa_cn_draws = { N = $N$ }", block(self.fx, "te_pa_cn_mult_write"))
+        self.assertIn("NOT = { te_pa_cn_is_quiet = { N = $N$ } }", block(self.tr, "te_pa_cn_draws"))
         self.assertIn("te_pa_cn_involve = { N = $N$ }", block(self.fx, "te_pa_cn_slot_quarter"))
         self.assertIn("NOT = { te_pa_cn_is_quiet = { N = $N$ } }", block(self.tr, "te_pa_ab_out_of"))
 
@@ -561,7 +657,8 @@ class ReviewDTest(unittest.TestCase):
         self.assertIn("te_pa.120.d_quiet", block(text(EVENTS), "te_pa.120"))
 
     def test_the_hosts_rows_name_neither_firm_nor_home(self):
-        row = block(self.fx, "te_pa_ab_row_make")
+        self.assertIn("te_pa_ab_row_fill = { N = $N$ }", block(self.fx, "te_pa_ab_row_make"))
+        row = block(self.fx, "te_pa_ab_row_fill")
         self.assertIn("te_pa_cn_is_quiet = { N = $N$ }", row)
         self.assertIn("name = te_pa_ab_quiet value = 1", row)
         for key in ("te_pa_ab_here_row", "te_pa_ab_row_tt"):
@@ -599,7 +696,7 @@ class ReviewDTest(unittest.TestCase):
         for part in ("var:te_pa_c$N$_str > 0", "var:te_pa_c$N$_home ?= scope:te_pa_ab_row_home_t",
                      "var:te_pa_c$N$_type >= scope:te_pa_ab_row.var:te_pa_ab_type"):
             self.assertIn(part, is_row)
-        self.assertIn("FROM = type TO = te_pa_ab_type", block(self.fx, "te_pa_ab_row_make"))
+        self.assertIn("FROM = type TO = te_pa_ab_type", block(self.fx, "te_pa_ab_row_fill"))
 
     # Ruling 7: an expulsion when the state changes hands.
     def test_an_expulsion_ends_with_the_hosts_hold_on_the_state(self):

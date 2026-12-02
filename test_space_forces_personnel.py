@@ -51,6 +51,12 @@ def _raw(path):
     return Path(path).read_text(encoding="utf-8-sig")
 
 
+# A world's garrison dies as it falls (occupied or liberated: the shared marines, with the figure kept for .102), and
+# a destroyed world's own battalions die before its release (no notice figure).
+GARRISON_DEAD = "sr_site_note_marines_dead = { KEY = $KEY$ MARINES = sr_site_shared_marines_$KEY$ NOTICE = yes }"
+DESTROYED_DEAD = "sr_site_note_marines_dead = { KEY = $KEY$ MARINES = sr_site_marines_value_$KEY$ NOTICE = no }"
+
+
 def _strip(text):
     return re.sub(r"#[^\n]*", "", text)
 
@@ -282,15 +288,12 @@ class LossesTest(unittest.TestCase):
     def test_the_garrison_losses(self):
         for name in ("sr_site_occupy", "sr_site_liberate"):
             with self.subTest(effect=name):
-                self.assertTrue(_block(self.combat, name).lstrip().startswith("sr_site_note_garrison_dead = { KEY = $KEY$ }"))
+                self.assertTrue(_block(self.combat, name).lstrip().startswith(GARRISON_DEAD))
         # A destroyed world charges its own marines only: on the Moon and Mars its
         # holder's others there stay in service (review of #2020).
         destroy = _block(self.combat, "sr_site_destroy")
-        self.assertLess(destroy.index("sr_site_note_destroyed_dead = { KEY = $KEY$ }"),
-                        destroy.index("sr_site_release_$KEY$"))
-        self.assertNotIn("sr_site_note_garrison_dead", destroy)
-        self.assertIn("MARINES = sr_site_shared_marines_$KEY$ NOTICE = yes", _block(self.pers, "sr_site_note_garrison_dead"))
-        self.assertIn("MARINES = sr_site_marines_value_$KEY$ NOTICE = no", _block(self.pers, "sr_site_note_destroyed_dead"))
+        self.assertLess(destroy.index(DESTROYED_DEAD), destroy.index("sr_site_release_$KEY$"))
+        self.assertNotIn(GARRISON_DEAD, destroy)
         note = _block(self.pers, "sr_site_note_marines_dead")
         self.assertIn("value = $MARINES$", note)
         self.assertIn("sr_pers_note_people = yes", note)
@@ -335,7 +338,7 @@ class TollTest(unittest.TestCase):
         self.assertIn("subtract = local_var:sr_cb_toll", seize)
         # Effective marines back into battalions before they are spent: at the crewed
         # share and the Training Grounds' weight (sr_marine_weight_value, 2026-11-24).
-        self.assertLess(seize.index("divide = sr_marine_weight_value"), seize.index("sr_fl_spend_marines_$KEY$ = yes"))
+        self.assertLess(seize.index("divide = sr_marine_weight_value"), seize.index("sr_fl_spend_marines = { INDEX = $INDEX$ }"))
 
     def test_the_ai_weighs_it(self):
         generated = _strip(_raw(gsf.ROOT / gsf.EFFECTS_OUT))

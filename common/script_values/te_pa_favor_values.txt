@@ -1,0 +1,881 @@
+﻿# Private Actors, Favor (the third pass; docs/systems/mod_systems/private_actors.md § Favor; design
+# docs/superpowers/specs/2026-11-30-pa-third-pass-favor-design.md). What the government has in hand with a firm,
+# 0 to 100: earned by meeting what the firm wanted (twice over when it keeps a pledge made to the firm's own
+# petition), lost to a refusal, a broken pledge or a hostile action, fading a twentieth a year, and spent on named
+# requests from the firm's page. Every number here is a first guess for the owner to tune. Company scope unless noted.
+
+# ---------------------------------------------------------------------------
+# F1, the number
+# ---------------------------------------------------------------------------
+
+te_pa_favor_max = 100
+# A year's fade at the firm's turn, a share of what it holds (Grievance's pattern), so it is not banked for a
+# generation.
+te_pa_favor_fade = 0.05
+te_pa_v_fv = { value = 0 if = { limit = { has_variable = te_pa_fv } value = var:te_pa_fv } }
+
+# A change through te_pa_favor_set (te_pa_fv_new staged): earned and petition, what came in; spent, lost and faded,
+# what went out. Each 0 where the change was the other way (a floor at 0 can make a loss smaller than asked).
+te_pa_fv_d_signed = {
+	value = 0
+	if = {
+		limit = { has_variable = te_pa_fv_new }
+		value = var:te_pa_fv_new
+		subtract = te_pa_v_fv
+	}
+}
+te_pa_fv_d_earned = { value = te_pa_fv_d_signed min = 0 }
+te_pa_fv_d_petition = { value = te_pa_fv_d_signed min = 0 }
+te_pa_fv_d_spent = { value = te_pa_fv_d_signed multiply = -1 min = 0 }
+te_pa_fv_d_lost = { value = te_pa_fv_d_signed multiply = -1 min = 0 }
+te_pa_fv_d_fade = { value = te_pa_fv_d_signed multiply = -1 min = 0 }
+
+# The year's fade, signed for te_pa_favor_set.
+te_pa_fv_by_fade = {
+	value = te_pa_v_fv
+	multiply = te_pa_favor_fade
+	multiply = -1
+}
+
+# ---------------------------------------------------------------------------
+# F2, earned (the base of each; a kept pledge to the firm's own petition pays te_pa_favor_petition_mult times it)
+# ---------------------------------------------------------------------------
+
+te_pa_favor_petition_mult = 2
+# A law it is for comes into force: this much a point of its stance (so 15 or 30; asked for and kept, 30 or 60). The
+# owner, 2026-12-01: a law is a major change, made for the whole country through a contentious process, so one law a
+# firm asked for pays about one major request (Invest Here 20 to 40, Back This Law 30 to 60). Was 5 until then: in the
+# 1900 run a firm earned about half a point a year against requests priced 10 to 60.
+te_pa_favor_law_point = 15
+# A tariff moves its way (its output's import tariff up, an input's down) and holds to its next turn.
+te_pa_favor_tariff = 5
+# A legal basis appears where it had an ask abroad (8 until 2026-12-01).
+te_pa_favor_basis = 12
+# A charter, granted unasked (Grant a Charter; 10 until 2026-12-01).
+te_pa_favor_charter = 15
+# A rescue or a relief line (always a petition), and Back abroad (always a petition): the base the petition doubles
+# (15 until 2026-12-01).
+te_pa_favor_rescue = 20
+te_pa_favor_back = 20
+# A suit brought against the cartel that sells its input, to each buyer seeking Cheaper Inputs.
+te_pa_favor_suit = 5
+# Favored: a point a year while it holds less than the cap.
+te_pa_favor_posture = 1
+te_pa_favor_posture_cap = 20
+# Against farming: a law once per law group, a tariff once per good, a charter and a suit once, in this many years.
+te_pa_favor_again_years = 10
+# Any scope: the month the span began (a stamp after it is within the span).
+te_pa_fv_again_cut = {
+	value = te_history_month_index
+	subtract = { value = te_pa_favor_again_years multiply = 12 }
+}
+
+# What a petition's pledge pays when kept (twice the unasked base), recorded on the firm when the pledge is made
+# (te_pa_fv_pl_pts) and shown on the answer.
+te_pa_fv_pts_law = {
+	value = te_pa_gen_stance_petition
+	min = 1
+	multiply = te_pa_favor_law_point
+	multiply = te_pa_favor_petition_mult
+}
+te_pa_fv_pts_tariff = {
+	value = te_pa_favor_tariff
+	multiply = te_pa_favor_petition_mult
+}
+te_pa_fv_pts_rescue = {
+	value = te_pa_favor_rescue
+	multiply = te_pa_favor_petition_mult
+}
+te_pa_fv_pts_back = {
+	value = te_pa_favor_back
+	multiply = te_pa_favor_petition_mult
+}
+te_pa_fv_pts_basis = {
+	value = te_pa_favor_basis
+	multiply = te_pa_favor_petition_mult
+}
+# Company scope (scope:te_pa_rp_host_now). What a kept petition for rights pays: the double, less the unasked earn
+# where this host's basis paid it already (a basis pays once a host: twice te_pa_favor_basis in all, 24, review
+# finding 2).
+te_pa_fv_pts_basis_due = {
+	value = te_pa_fv_pts_basis
+	if = {
+		limit = {
+			exists = scope:te_pa_rp_host_now
+			has_variable_list = te_pa_fv_hosts
+			is_target_in_variable_list = { name = te_pa_fv_hosts target = scope:te_pa_rp_host_now }
+		}
+		subtract = te_pa_favor_basis
+	}
+}
+te_pa_fv_pts_charter = {
+	value = te_pa_favor_charter
+	multiply = te_pa_favor_petition_mult
+}
+te_pa_fv_pts_suit = {
+	value = te_pa_favor_suit
+	multiply = te_pa_favor_petition_mult
+}
+# A tariff pledge's points at Take it up: a relief record's (te_pa_pt_kind 4) is a rescue's, any other a tariff's.
+te_pa_fv_pts_tariff_pledge = {
+	value = te_pa_fv_pts_tariff
+	if = {
+		limit = { scope:te_pa_home ?= { var:te_pa_pt_kind ?= 4 } }
+		value = te_pa_fv_pts_rescue
+	}
+}
+# The recorded points of a kept pledge (te_pa_fv_pl_pts), 0 for none.
+te_pa_fv_v_pl_pts = { value = 0 if = { limit = { has_variable = te_pa_fv_pl_pts } value = var:te_pa_fv_pl_pts } }
+te_pa_fv_v_bk_pts = { value = 0 if = { limit = { has_variable = te_pa_fv_bk_pts } value = var:te_pa_fv_bk_pts } }
+
+# A law's earn at the sides' settlement: its stance on the law, stamped while the law was enacted (te_pa_fv_lst: a
+# trade policy's stance reads 0 once it is in force), a point a stance.
+te_pa_fv_law_earn = {
+	value = 0
+	if = {
+		limit = { has_variable = te_pa_fv_lst }
+		value = var:te_pa_fv_lst
+		multiply = te_pa_favor_law_point
+	}
+	min = 0
+}
+
+# Losses, signed for te_pa_favor_set. A pledge broken costs about what a small law pledge earns kept (30; 20 until
+# 2026-12-01, when the earns rose).
+te_pa_favor_broken = 30
+te_pa_favor_refused = 10
+te_pa_favor_hostile = 5
+te_pa_fv_by_broken = { value = te_pa_favor_broken multiply = -1 }
+te_pa_fv_by_refused = { value = te_pa_favor_refused multiply = -1 }
+te_pa_fv_by_hostile = { value = te_pa_favor_hostile multiply = -1 }
+
+# ---------------------------------------------------------------------------
+# F3 and F8, the requests: price = base x (1 + against), against its goal or stance, the law that governs what it
+# touches (F8) and a tenth a point of Grievance; never below te_pa_fv_mult_floor of the base; then times the laws'
+# factor (pa5, te_pa_fv_law_factor, below). Rounded.
+# ---------------------------------------------------------------------------
+# Each price is held to Favor's most (te_pa_favor_max, 100), Grievance's tenths included, so a request is never one
+# no Favor could buy (a chartered cartel above about strength 50, or a firm with Grievance, priced above it); the
+# hover says when the hold is what it pays (te_pa_fv_cap_tt). The coordinator's call, review finding 8. And to at
+# least te_pa_fv_price_least (pa5), so the laws' discount never rounds a request to nothing; the hover says so where
+# it holds (te_pa_fv_cap_tt).
+
+te_pa_fv_griev_step = 0.1
+te_pa_fv_mult_floor = 0.5
+
+# pa5, the laws' discount (the owner, 2026-12-01: "Something like neocameralism could reduce the favor cost of asking
+# firms to do stuff ... you are less able to restrain companies by lawsuits, but gain more from their favor"): every
+# request's price is multiplied by te_pa_fv_law_factor, 1 plus the country's script-only country_firm_favor_price_mult
+# (te_pa_favor_modifier_types.txt; Neocameralism -0.5, Contracted Administration -0.25: together -0.75, a quarter of
+# the price), the sum held to te_pa_fv_law_price_min and te_pa_fv_law_price_max (never more than double). It comes
+# after the request's own terms and their floor, so the floor reads on the request's own terms (half its base) and a
+# law's discount is a real one on top of whatever those give. Then the rounding, then the hold to 1 and Favor's most
+# (te_pa_fv_price_<req>), whose notes (te_pa_fv_cap_tt) read the discounted price; every reader (the buttons, their
+# greyed reasons, the spend, the ledger's size, an AI government's choice) reads te_pa_fv_price_<req>, so all agree.
+# The owner, 2026-12-01, on a first draft that held the two laws together at -50%: "I might remove this - those laws
+# would in practice be paired together often. If it is overpowered, we might want other benefits cut or penalties
+# added. But Contracted Administration is currently kinda bad anyway, to be honest."
+# te_pa_fv_law_price_min is a guard, not a balance figure: it keeps a price above nothing should more carriers be
+# added. No law reaches it today (the most is -0.75).
+te_pa_fv_law_price_min = -0.9
+te_pa_fv_law_price_max = 1
+# The least any request costs, in Favor: at the guard, a base of 10 at its floor of 5 comes to 0.5, which rounding
+# could take to 0.
+te_pa_fv_price_least = 1
+# Country scope. The laws' part, -0.9 to 1.
+te_pa_fv_law_price_extra = {
+	value = modifier:country_firm_favor_price_mult
+	min = te_pa_fv_law_price_min
+	max = te_pa_fv_law_price_max
+}
+# Company scope (the firm asked). What its country's laws multiply a request's price by, 0.1 to 2.
+te_pa_fv_law_factor = {
+	value = 1
+	owner = { add = te_pa_fv_law_price_extra }
+}
+# Company scope. The laws' part, signed (the hovers' line: below 0 the price is that much less).
+te_pa_fv_law_part = {
+	value = te_pa_fv_law_factor
+	subtract = 1
+}
+
+# Ease the Cartel: five years without restricting supply. Base 20 + its strength / 2.5 (20 to 60).
+te_pa_fv_ease_base = 20
+te_pa_fv_ease_strength_div = 2.5
+te_pa_fv_ease_years = 5
+# Against: its goal is Dominance or A Protected Market.
+te_pa_fv_ease_goal = 0.5
+# F8, the antitrust law: lawful under it (the cartel is its right), more with a charter (a right granted), less where
+# the cartel is known and unlawful (the law is already the government's: it could sue instead). Under Dirigiste
+# Policy it is priced as lawful whatever the posture (te_pa_fv_ease_priced_lawful: the posture buttons are free and
+# instant, so a cartel lawful only while Favored would be eased at the unlawful price and Favored again; review,
+# finding 4).
+te_pa_fv_ease_lawful = 0.5
+te_pa_fv_ease_charter = 1
+te_pa_fv_ease_unlawful = -0.25
+te_pa_fv_ease_base_value = {
+	value = te_pa_cartel_shown_value
+	divide = te_pa_fv_ease_strength_div
+	add = te_pa_fv_ease_base
+}
+te_pa_fv_ease_against = {
+	value = 0
+	if = {
+		limit = {
+			OR = {
+				var:te_pa_goal ?= 2
+				var:te_pa_goal ?= 5
+			}
+		}
+		add = te_pa_fv_ease_goal
+	}
+	if = {
+		limit = { te_pa_fv_ease_priced_lawful = yes }
+		add = te_pa_fv_ease_lawful
+	}
+	else = {
+		add = te_pa_fv_ease_unlawful
+	}
+	if = {
+		limit = { has_variable = te_pa_charter }
+		add = te_pa_fv_ease_charter
+	}
+	add = te_pa_fv_griev_against
+}
+te_pa_fv_price_ease_full = {
+	value = te_pa_fv_ease_against
+	add = 1
+	min = te_pa_fv_mult_floor
+	multiply = te_pa_fv_ease_base_value
+	multiply = te_pa_fv_law_factor
+	round = yes
+}
+te_pa_fv_price_ease = {
+	value = te_pa_fv_price_ease_full
+	min = te_pa_fv_price_least
+	max = te_pa_favor_max
+}
+# The modifier's multiplier while eased (te_pa_cartel_mult_value), and the Funds' plain rate (te_pa_cartel_funds_factor).
+te_pa_fv_cartel_keep = {
+	value = 1
+	if = {
+		limit = { te_pa_fv_eased = yes }
+		value = 0
+	}
+}
+te_pa_fv_ease_until_value = {
+	value = te_pa_fv_ease_years
+	multiply = 12
+	add = te_history_month_index
+}
+# The term's end month, 0 while none (te_pa_fv_eased's guarded reader).
+te_pa_fv_v_ease_until = { value = 0 if = { limit = { has_variable = te_pa_fv_ease_until } value = var:te_pa_fv_ease_until } }
+te_pa_fv_ease_left = {
+	value = 0
+	if = {
+		limit = { has_variable = te_pa_fv_ease_until }
+		value = var:te_pa_fv_ease_until
+		subtract = te_history_month_index
+	}
+	min = 0
+}
+
+# Review, finding 5: the stance Stand Down and Back This Law price, the one opposition test's (te_pa_fv_opposes): its
+# side on the law being enacted, its own stance or at most -2 where its cartel is at stake (it would stall and spend in
+# full to defend the cartel whatever its stance, te_pa_can_stall, te_pa_back_side_full), so a cartel defender is priced
+# as the most opposed firm. Issue #2188: the side is the generated one every politics reader shares
+# (te_pa_gen_side_enacting; private_actors_config.CARTEL_SIDE), no longer a copy here.
+te_pa_fv_stance_read = {
+	value = te_pa_gen_side_enacting
+}
+
+# Stand Down: base 10, times its stance against (1 or 2).
+te_pa_fv_down_base = 10
+te_pa_fv_down_against = {
+	value = te_pa_fv_stance_read
+	multiply = -1
+	subtract = 1
+	min = 0
+	add = te_pa_fv_griev_against
+}
+te_pa_fv_price_down_full = {
+	value = te_pa_fv_down_against
+	add = 1
+	min = te_pa_fv_mult_floor
+	multiply = te_pa_fv_down_base
+	multiply = te_pa_fv_law_factor
+	round = yes
+}
+te_pa_fv_price_down = {
+	value = te_pa_fv_price_down_full
+	min = te_pa_fv_price_least
+	max = te_pa_favor_max
+}
+
+# Back This Law: base 15; +0 for a law it is for, +1 neutral, +2 and +3 at stance -1 and -2; F8, the share of its
+# campaign money that would go in secret (0 to 1), where the money part goes at all.
+te_pa_fv_back_base = 15
+te_pa_fv_back_neutral = 1
+te_pa_fv_back_against = {
+	value = 0
+	if = {
+		limit = { te_pa_fv_stance_read <= 0 }
+		value = te_pa_fv_stance_read
+		multiply = -1
+		add = te_pa_fv_back_neutral
+	}
+	if = {
+		limit = { te_pa_fv_back_money_goes = yes }
+		add = te_pa_fv_cm_secret_share
+	}
+	add = te_pa_fv_griev_against
+}
+te_pa_fv_price_back_full = {
+	value = te_pa_fv_back_against
+	add = 1
+	min = te_pa_fv_mult_floor
+	multiply = te_pa_fv_back_base
+	multiply = te_pa_fv_law_factor
+	round = yes
+}
+te_pa_fv_price_back = {
+	value = te_pa_fv_price_back_full
+	min = te_pa_fv_price_least
+	max = te_pa_favor_max
+}
+
+# Back the Groups in Government: base 15; +1 while the largest group in government is hostile to business; F8, the
+# share of the spend that would go in secret. One a year.
+te_pa_fv_gov_base = 15
+te_pa_fv_gov_hostile = 1
+te_pa_fv_gov_again_months = 12
+# Country scope: 1 while the governing group with the most clout is one hostile to business.
+te_pa_fv_gov_top_hostile = {
+	value = 0
+	ordered_interest_group = {
+		limit = { is_in_government = yes }
+		order_by = ig_clout
+		position = 0
+		check_range_bounds = no
+		if = {
+			limit = { te_pa_gen_ig_business_hostile = yes }
+			add = 1
+		}
+	}
+}
+te_pa_fv_gov_against = {
+	value = 0
+	if = {
+		limit = { owner = { te_pa_fv_gov_top_hostile > 0 } }
+		add = te_pa_fv_gov_hostile
+	}
+	add = te_pa_fv_cm_secret_share
+	add = te_pa_fv_griev_against
+}
+te_pa_fv_price_gov_full = {
+	value = te_pa_fv_gov_against
+	add = 1
+	min = te_pa_fv_mult_floor
+	multiply = te_pa_fv_gov_base
+	multiply = te_pa_fv_law_factor
+	round = yes
+}
+te_pa_fv_price_gov = {
+	value = te_pa_fv_price_gov_full
+	min = te_pa_fv_price_least
+	max = te_pa_favor_max
+}
+te_pa_fv_gov_again_value = {
+	value = te_history_month_index
+	add = te_pa_fv_gov_again_months
+}
+
+# Every request: a tenth more a point of Grievance it holds.
+te_pa_fv_griev_against = {
+	value = te_pa_v_griev
+	multiply = te_pa_fv_griev_step
+}
+
+# F8, the Electoral Finance law: a full spend of its campaign money (te_pa_cm_cost_full_value) split as
+# te_pa_campaign_spend splits it (te_pa_cm_open_value and te_pa_cm_hidden_value, read here without the staging they
+# read: test_private_actors_favor.py holds the two alike). Open: all of it but under Donation Limits (up to the
+# firm's room) and Publicly Funded Elections (none). Secret: the rest, but none from a cautious executive
+# (te_pa_cm_secret_bold).
+te_pa_fv_cm_open_now = {
+	value = te_pa_cm_cost_full_value
+	if = {
+		limit = { owner = { te_pa_ef_limits = yes } }
+		max = te_pa_cm_cap_room
+	}
+	if = { limit = { owner = { te_pa_ef_public = yes } } value = 0 }
+	min = 0
+}
+te_pa_fv_cm_hidden_now = {
+	value = 0
+	if = {
+		limit = { te_pa_v_bold >= te_pa_cm_secret_bold }
+		if = {
+			limit = { owner = { te_pa_ef_limits = yes } }
+			value = te_pa_cm_cost_full_value
+			subtract = te_pa_cm_cap_room
+		}
+		else_if = {
+			limit = { owner = { te_pa_ef_public = yes } }
+			value = te_pa_cm_cost_full_value
+		}
+	}
+	min = 0
+}
+te_pa_fv_cm_total_now = {
+	value = te_pa_fv_cm_open_now
+	add = te_pa_fv_cm_hidden_now
+}
+# The share of it that would go in secret, 0 to 1 (0 when nothing goes).
+te_pa_fv_cm_secret_share = {
+	value = 0
+	if = {
+		limit = { te_pa_fv_cm_total_now > 0 }
+		value = te_pa_fv_cm_hidden_now
+		divide = te_pa_fv_cm_total_now
+	}
+	min = 0
+	max = 1
+}
+
+# The solicited mark (F8): the secret money a request asked for, fading as the secret money it rides on fades
+# (te_pa_pat_keep a quarter) and gone below te_pa_cm_secret_floor or with that money. The law it was asked under
+# (te_pa_fv_cm_asked_law: 1 Donation Limits, 2 Publicly Funded Elections), the scandal's size at an exposure.
+te_pa_fv_v_cm_asked = { value = 0 if = { limit = { has_variable = te_pa_fv_cm_asked } value = var:te_pa_fv_cm_asked } }
+te_pa_fv_cm_asked_after_spend = {
+	value = te_pa_fv_v_cm_asked
+	add = var:te_pa_cm_hidden
+}
+te_pa_fv_cm_asked_after_quarter = {
+	value = te_pa_fv_v_cm_asked
+	multiply = te_pa_pat_keep
+	max = te_pa_v_cm_secret
+}
+# Country scope: the law in force for the mark, 2 under Publicly Funded Elections, 1 otherwise (Donation Limits is
+# the only other law with secret money).
+te_pa_fv_cm_law_now = {
+	value = 1
+	if = {
+		limit = { te_pa_ef_public = yes }
+		value = 2
+	}
+}
+
+# ---------------------------------------------------------------------------
+# F4, an AI government
+# ---------------------------------------------------------------------------
+
+# Ease the Cartel where its good costs this much over its base price, as a fraction (te_pa_v_out_pricier: 0.2 is 20%
+# above it), the scale of the AI's own suit lines (te_pa_sa_ai_price_restrained 0.15, _tolerated 0.3).
+te_pa_fv_ai_ease_price = 0.2
+# No request that would solicit secret money while its legitimacy is below this.
+te_pa_fv_ai_legit_min = 50
+
+# ---------------------------------------------------------------------------
+# The rows and the surfaces
+# ---------------------------------------------------------------------------
+
+# Company scope: the stance stamp's law matches the sides now open (te_pa_side_law on its owner).
+te_pa_fv_v_lst_law = { value = 0 if = { limit = { has_variable = te_pa_fv_lst_law } value = var:te_pa_fv_lst_law } }
+te_pa_fv_v_down_law = { value = 0 if = { limit = { has_variable = te_pa_fv_down_law } value = var:te_pa_fv_down_law } }
+te_pa_fv_v_back_law = { value = 0 if = { limit = { has_variable = te_pa_fv_back_law } value = var:te_pa_fv_back_law } }
+# Company scope: the covered law its country is enacting, its number in the law table (0 for none).
+te_pa_fv_enacting_n = { value = 0 owner = { add = te_pa_gen_enacting_law_index } }
+
+# Company scope, the row's copies (te_pa_row_sync): what each request would cost now, and the months left on an
+# eased cartel.
+te_pa_fv_row_ease_price = { value = 0 if = { limit = { te_pa_holds_known_cartel = yes } value = te_pa_fv_price_ease } }
+
+# ---------------------------------------------------------------------------
+# The effects' own reads (te_pa_favor_effects.txt)
+# ---------------------------------------------------------------------------
+
+# Company scope, a settlement (te_pa_fv_law_settled): the law its owner's sides were on (te_pa_side_done).
+te_pa_fv_side_done = {
+	value = 0
+	owner = {
+		if = {
+			limit = { has_variable = te_pa_side_done }
+			add = var:te_pa_side_done
+		}
+	}
+}
+# Company scope, a suit (te_pa_fv_sued, scope:te_pa_fv_sued_firm): the sued cartel's good.
+te_pa_fv_sued_good = {
+	value = 0
+	scope:te_pa_fv_sued_firm ?= {
+		if = {
+			limit = { has_variable = te_pa_g_out_good }
+			add = var:te_pa_g_out_good
+		}
+	}
+}
+# A request's price as staged for its line (te_pa_fv_pay), 0 in a tooltip's walk.
+te_pa_fv_v_paid = { value = 0 if = { limit = { has_variable = te_pa_fv_paid } value = var:te_pa_fv_paid } }
+# Each request's price, signed for te_pa_favor_set.
+te_pa_fv_by_ease = { value = te_pa_fv_price_ease multiply = -1 }
+te_pa_fv_by_down = { value = te_pa_fv_price_down multiply = -1 }
+te_pa_fv_by_back = { value = te_pa_fv_price_back multiply = -1 }
+te_pa_fv_by_gov = { value = te_pa_fv_price_gov multiply = -1 }
+# Company scope: the Electoral Finance law its owner has now, for the solicited mark (te_pa_fv_cm_law_now).
+te_pa_fv_cm_law_firm = { value = 0 owner = { add = te_pa_fv_cm_law_now } }
+
+# The self-check favor_cartel_eased: armed on a multiplier of this or more, so the rise is larger than the tolerance
+# (te_pa_sc_rents_tolerance, the cartel_rents check's); the rise the refresh at 0 should give (company scope: its old
+# multiplier times the cut); the months since arming; how far the country's reading moved from that rise.
+te_pa_fv_sc_ease_min = 0.05
+te_pa_fv_sc_ease_want = {
+	value = 0
+	if = {
+		limit = { has_variable = te_pa_cartel_mult }
+		value = var:te_pa_cartel_mult
+		multiply = te_pa_gen_cartel_cut
+	}
+}
+te_pa_fv_sc_ease_age = {
+	value = 0
+	if = {
+		limit = { has_global_variable = te_pa_sc_fv_ease_month }
+		value = te_history_month_index
+		subtract = global_var:te_pa_sc_fv_ease_month
+	}
+}
+te_pa_fv_sc_ease_delta = {
+	value = 0
+	if = {
+		limit = {
+			has_global_variable = te_pa_sc_fv_ease_c1
+			has_global_variable = te_pa_sc_fv_ease_c0
+			has_global_variable = te_pa_sc_fv_ease_want
+		}
+		value = global_var:te_pa_sc_fv_ease_c1
+		subtract = global_var:te_pa_sc_fv_ease_c0
+		subtract = global_var:te_pa_sc_fv_ease_want
+	}
+}
+te_pa_fv_sc_ease_gap = {
+	value = te_pa_fv_sc_ease_delta
+	if = { limit = { te_pa_fv_sc_ease_delta < 0 } multiply = -1 }
+}
+
+# ---------------------------------------------------------------------------
+# The hovers' figures. A tooltip's loc reads a script value in its own context, saved scopes included
+# ([SCOPE.ScriptValue('x')], as the Subjugate hover's te_subjugation_strength reads scope:target_country): these read
+# the firm a request acts on (scope:te_pa_act_firm) or the petitioner an answer is about (scope:te_pa_mv_firm). A
+# button's own hover reads its row (ScriptContainer.MakeScope.ScriptValue, te_pa_fv_row_*), live from the firm.
+# ---------------------------------------------------------------------------
+
+te_pa_fv_act_fv = { value = 0 scope:te_pa_act_firm ?= { add = te_pa_v_fv } }
+te_pa_fv_act_price_ease = { value = 0 scope:te_pa_act_firm ?= { add = te_pa_fv_price_ease } }
+te_pa_fv_act_price_down = { value = 0 scope:te_pa_act_firm ?= { add = te_pa_fv_price_down } }
+te_pa_fv_act_price_back = { value = 0 scope:te_pa_act_firm ?= { add = te_pa_fv_price_back } }
+te_pa_fv_act_price_gov = { value = 0 scope:te_pa_act_firm ?= { add = te_pa_fv_price_gov } }
+te_pa_fv_act_cm_amount = { value = 0 scope:te_pa_act_firm ?= { add = te_pa_fv_cm_total_now } }
+te_pa_fv_act_cm_secret = { value = 0 scope:te_pa_act_firm ?= { add = te_pa_fv_cm_secret_share } }
+te_pa_fv_act_griev = { value = 0 scope:te_pa_act_firm ?= { add = te_pa_fv_griev_against } }
+# pa5: the laws' part of the price, as the hover's line gives it (te_pa_fv_t_law_less_tt, _more_tt): how much less, or
+# how much more, the whole price is under the firm's country's laws.
+te_pa_fv_act_law_less = { value = 0 scope:te_pa_act_firm ?= { subtract = te_pa_fv_law_part } }
+te_pa_fv_act_law_more = { value = 0 scope:te_pa_act_firm ?= { add = te_pa_fv_law_part } }
+te_pa_fv_act_ease_strength = { value = 0 scope:te_pa_act_firm ?= { add = te_pa_cartel_shown_value } }
+te_pa_fv_mv_pts_law = { value = 0 scope:te_pa_mv_firm ?= { add = te_pa_fv_pts_law } }
+te_pa_fv_mv_law_unasked = {
+	value = te_pa_fv_mv_pts_law
+	divide = te_pa_favor_petition_mult
+}
+# Months, for the hovers.
+te_pa_fv_ease_months = { value = te_pa_fv_ease_years multiply = 12 }
+
+# Container scope, a firm's row (the page's Favors card and its buttons' hovers): Favor and each request's price,
+# read live from the firm (a figure that tells the player to act reads live); the months left on an eased cartel; and
+# what a full spend of its campaign money is now.
+te_pa_fv_row_fv = { value = 0 var:te_pa_r_firm ?= { add = te_pa_v_fv } }
+te_pa_fv_row_price_ease = { value = 0 var:te_pa_r_firm ?= { add = te_pa_fv_price_ease } }
+te_pa_fv_row_price_down = { value = 0 var:te_pa_r_firm ?= { add = te_pa_fv_price_down } }
+te_pa_fv_row_price_back = { value = 0 var:te_pa_r_firm ?= { add = te_pa_fv_price_back } }
+te_pa_fv_row_price_gov = { value = 0 var:te_pa_r_firm ?= { add = te_pa_fv_price_gov } }
+te_pa_fv_row_cm_amount = { value = 0 var:te_pa_r_firm ?= { add = te_pa_fv_cm_total_now } }
+te_pa_fv_row_ease_left = {
+	value = 0
+	if = {
+		limit = { has_variable = te_pa_r_fv_ease_until }
+		value = var:te_pa_r_fv_ease_until
+		subtract = te_history_month_index
+	}
+	min = 0
+}
+te_pa_fv_row_gov_wait = {
+	value = 0
+	if = {
+		limit = { has_variable = te_pa_r_fv_gov_again }
+		value = var:te_pa_r_fv_gov_again
+		subtract = te_history_month_index
+	}
+	min = 0
+}
+# 1 while the firm has stood down on, or backs, the law its country is enacting now.
+te_pa_fv_row_down = { value = 0 var:te_pa_r_firm ?= { if = { limit = { te_pa_fv_stood_down = yes } add = 1 } } }
+te_pa_fv_row_back = { value = 0 var:te_pa_r_firm ?= { if = { limit = { te_pa_fv_backs_law = yes } add = 1 } } }
+
+# The scandal's legitimacy, for the hovers (the static modifiers te_pa_fv_scandal_limits and _public hold -5 and -10;
+# test_private_actors_favor.py holds them alike).
+te_pa_fv_k_scandal_limits = 5
+te_pa_fv_k_scandal_public = 10
+# Its term, in months (vanilla's normal_modifier_time, 1825 days, as it was), and the end month an exposure sets.
+te_pa_fv_scandal_months = 60
+te_pa_fv_scandal_until_value = {
+	value = te_history_month_index
+	add = te_pa_fv_scandal_months
+}
+
+# ===========================================================================
+# Two more requests (docs/superpowers/specs/2026-11-30-pa-favor-requests-design.md, §§ 1 and 2; private_actors.md
+# § Favor): Invest Here and Keep the Peace. First guesses, as above. Company scope unless noted.
+# ===========================================================================
+
+# ---------------------------------------------------------------------------
+# Invest Here: for ten years the firm's investment leans to one of its country's own states, through the concession
+# family's generated ai_value pull, written for that state from the same state pulse (te_pa_fv_inv_state_monthly).
+# Read with the state saved as scope:te_pa_fv_inv_st and the firm as scope:te_pa_fv_inv_firm.
+# ---------------------------------------------------------------------------
+
+# The switch the self-check's fallback names (favor_invest_pull): 0 withdraws the request (its buttons and the AI's
+# use hidden; a term in force runs out).
+te_pa_fv_inv_on = 1
+te_pa_fv_inv_base = 20
+te_pa_fv_inv_years = 10
+# Against: the state holds none of its building types and none of the resources they stand on (te_pa_gen_fv_inv_holds:
+# the firm would break new ground); the economic system law: Laissez-Faire (the state directs no investment, so the
+# firm gives up its own choice), and Interventionism or Dirigiste Policy (the state's directing of investment is the
+# law already: little is given up).
+te_pa_fv_inv_bare = 0.5
+te_pa_fv_inv_laissez = 0.5
+te_pa_fv_inv_directed = -0.25
+te_pa_fv_inv_against = {
+	value = 0
+	if = {
+		limit = { scope:te_pa_fv_inv_st ?= { te_pa_gen_fv_inv_holds = no } }
+		add = te_pa_fv_inv_bare
+	}
+	if = {
+		limit = { owner = { has_law = law_type:law_laissez_faire } }
+		add = te_pa_fv_inv_laissez
+	}
+	if = {
+		limit = { owner = { te_pa_fv_inv_law_directs = yes } }
+		add = te_pa_fv_inv_directed
+	}
+	add = te_pa_fv_griev_against
+}
+te_pa_fv_price_inv_full = {
+	value = te_pa_fv_inv_against
+	add = 1
+	min = te_pa_fv_mult_floor
+	multiply = te_pa_fv_inv_base
+	multiply = te_pa_fv_law_factor
+	round = yes
+}
+te_pa_fv_price_inv = {
+	value = te_pa_fv_price_inv_full
+	min = te_pa_fv_price_least
+	max = te_pa_favor_max
+}
+te_pa_fv_by_inv = { value = te_pa_fv_price_inv multiply = -1 }
+te_pa_fv_inv_until_value = {
+	value = te_pa_fv_inv_years
+	multiply = 12
+	add = te_history_month_index
+}
+te_pa_fv_v_inv_until = { value = 0 if = { limit = { has_variable = te_pa_fv_inv_until } value = var:te_pa_fv_inv_until } }
+# State scope: the pull a firm's Invest Here adds to each group its type draws to (te_pa_gen_cn_pull_add's V): a
+# concession's at full strength (te_pa_cn_pull_full, 2000), times te_pa_fv_inv_pull_mult. A first guess, half: a
+# concession at strength 50, the middle of a Favored one's ceiling (40, +20), so "as in a concession's state" reads
+# true of a typical concession; 1000 is the engine's base value for a building (NAI PRODUCTION_BUILDING_BASE_VALUE).
+te_pa_fv_inv_pull_mult = 0.5
+te_pa_fv_inv_pull_value = {
+	value = te_pa_cn_pull_full
+	multiply = te_pa_fv_inv_pull_mult
+}
+# The AI: Invest Here only from a firm holding this much Favor, and only a year after its last request of any firm.
+# 45 (60 until 2026-12-01: in the 1900 run no firm reached it, the highest 41): a strong law asked for and kept (60)
+# clears it with room for a few years' fade.
+te_pa_fv_ai_inv_favor = 45
+te_pa_fv_ai_calm_months = 12
+# Country scope: months since the AI government last asked any firm for anything (999 before its first).
+te_pa_fv_ai_since = {
+	value = 999
+	if = {
+		limit = { has_variable = te_pa_ai_fv_last }
+		value = te_history_month_index
+		subtract = var:te_pa_ai_fv_last
+	}
+}
+
+# ---------------------------------------------------------------------------
+# Keep the Peace: the firm pays welfare at its works now (the welfare verb's own cost and yield) and for five years
+# breaks no strike, in the open or in secret, and builds no harsh company town.
+# ---------------------------------------------------------------------------
+
+te_pa_fv_peace_base = 15
+te_pa_fv_peace_years = 5
+# Against: its executive's Paternalism below 0 (it gives up what it believes in); the Labour Associations law makes
+# strikebreaking lawful and open (it gives up a right: te_pa_sb_open_law, § The Workforce); where the law forbids it
+# (Right to Associate: only in secret) or a court bars it from hiring men (te_pa_sb_barred_until), little is given
+# up. Under Corporatized Unions or Factory Councils there is no strikebreaking at all: the request is greyed.
+te_pa_fv_peace_patern = 0.5
+# Named apart from the trigger te_pa_fv_peace_open (the request is open): a trigger and a value of one name read as
+# the value wherever a trigger is meant, and the AI's Keep the Peace failed on it every quarter (2026-12-01).
+te_pa_fv_peace_lawful = 0.5
+te_pa_fv_peace_forbidden = -0.25
+te_pa_fv_peace_against = {
+	value = 0
+	if = {
+		limit = { te_pa_v_patern < 0 }
+		add = te_pa_fv_peace_patern
+	}
+	if = {
+		limit = { te_pa_fv_peace_court_barred = yes }
+		add = te_pa_fv_peace_forbidden
+	}
+	else_if = {
+		limit = { owner = { te_pa_sb_open_law = yes } }
+		add = te_pa_fv_peace_lawful
+	}
+	else_if = {
+		limit = { owner = { te_pa_sb_secret_law = yes } }
+		add = te_pa_fv_peace_forbidden
+	}
+	add = te_pa_fv_griev_against
+}
+te_pa_fv_price_peace_full = {
+	value = te_pa_fv_peace_against
+	add = 1
+	min = te_pa_fv_mult_floor
+	multiply = te_pa_fv_peace_base
+	multiply = te_pa_fv_law_factor
+	round = yes
+}
+te_pa_fv_price_peace = {
+	value = te_pa_fv_price_peace_full
+	min = te_pa_fv_price_least
+	max = te_pa_favor_max
+}
+te_pa_fv_by_peace = { value = te_pa_fv_price_peace multiply = -1 }
+te_pa_fv_peace_until_value = {
+	value = te_pa_fv_peace_years
+	multiply = 12
+	add = te_history_month_index
+}
+te_pa_fv_v_peace_until = { value = 0 if = { limit = { has_variable = te_pa_fv_peace_until } value = var:te_pa_fv_peace_until } }
+
+# ---------------------------------------------------------------------------
+# The two requests' hovers and rows (as above: a request's figures read the firm it acts on, scope:te_pa_act_firm,
+# with Invest Here's state as scope:te_pa_fv_inv_st; a button's own hover reads its row or its line, live)
+# ---------------------------------------------------------------------------
+
+te_pa_fv_act_price_inv = { value = 0 scope:te_pa_act_firm ?= { add = te_pa_fv_price_inv } }
+te_pa_fv_act_price_peace = { value = 0 scope:te_pa_act_firm ?= { add = te_pa_fv_price_peace } }
+te_pa_fv_act_welfare = { value = 0 scope:te_pa_act_firm ?= { add = te_pa_welfare_cost_value } }
+te_pa_fv_inv_months = { value = te_pa_fv_inv_years multiply = 12 }
+te_pa_fv_peace_months = { value = te_pa_fv_peace_years multiply = 12 }
+# Container scope, a firm's row (the Favors card): Keep the Peace's price live from the firm, and the months left on
+# each term from the row's copies (te_pa_row_sync).
+te_pa_fv_row_price_peace = { value = 0 var:te_pa_r_firm ?= { add = te_pa_fv_price_peace } }
+te_pa_fv_row_inv_left = {
+	value = 0
+	if = {
+		limit = { has_variable = te_pa_r_fv_inv_until }
+		value = var:te_pa_r_fv_inv_until
+		subtract = te_history_month_index
+	}
+	min = 0
+}
+te_pa_fv_row_peace_left = {
+	value = 0
+	if = {
+		limit = { has_variable = te_pa_r_fv_peace_until }
+		value = var:te_pa_r_fv_peace_until
+		subtract = te_history_month_index
+	}
+	min = 0
+}
+# Container scope, a line of the state card's Invest Here list (te_pa_ih_firm, te_pa_ih_state): the firm's Favor,
+# live. The price reads the state too, so the button's hover gives it from the request's own walk
+# (te_pa_fv_pay_inv_tt, te_pa_fv_act_price_inv).
+te_pa_fv_line_fv = { value = 0 var:te_pa_ih_firm ?= { add = te_pa_v_fv } }
+
+# The self-check favor_invest_pull: the months since arming (its read waits a month), and the pull the state should
+# read on the firm's first group (te_pa_gen_fv_inv_pull_read), to a tolerance.
+te_pa_fv_sc_inv_age = {
+	value = 0
+	if = {
+		limit = { has_global_variable = te_pa_sc_fv_inv_month }
+		value = te_history_month_index
+		subtract = global_var:te_pa_sc_fv_inv_month
+	}
+}
+te_pa_fv_sc_inv_gap = {
+	value = te_pa_gen_fv_inv_pull_read
+	subtract = te_pa_fv_inv_pull_value
+	if = { limit = { te_pa_gen_fv_inv_pull_read < te_pa_fv_inv_pull_value } multiply = -1 }
+}
+te_pa_fv_sc_inv_tolerance = 1
+# The self-check favor_invest_could: BROKEN only where this many of the country's firms hold one of their building
+# types or its resource in the state and can_construct_building reads true for none (one or two could all be at a
+# resource's cap).
+te_pa_fv_sc_could_min = 3
+
+# ---------------------------------------------------------------------------
+# Issue #2160, Leave Them Be (te_pa_rivals_effects.txt; docs/systems/mod_systems/private_actors.md § Rivals): for five
+# years the firm presses no rival. Base 10, twice that while its goal is Dominance (the goal that presses most), and a
+# tenth more a point of Grievance, as every request; at least half the base, at most Favor's most.
+# ---------------------------------------------------------------------------
+
+te_pa_fv_leave_base = 10
+te_pa_fv_leave_years = 5
+te_pa_fv_leave_goal = 1
+te_pa_fv_leave_against = {
+	value = 0
+	if = {
+		limit = { var:te_pa_goal ?= 5 }
+		add = te_pa_fv_leave_goal
+	}
+	add = te_pa_fv_griev_against
+}
+te_pa_fv_price_leave_full = {
+	value = te_pa_fv_leave_against
+	add = 1
+	min = te_pa_fv_mult_floor
+	multiply = te_pa_fv_leave_base
+	multiply = te_pa_fv_law_factor
+	round = yes
+}
+te_pa_fv_price_leave = {
+	value = te_pa_fv_price_leave_full
+	min = te_pa_fv_price_least
+	max = te_pa_favor_max
+}
+te_pa_fv_by_leave = { value = te_pa_fv_price_leave multiply = -1 }
+te_pa_fv_leave_until_value = {
+	value = te_pa_fv_leave_years
+	multiply = 12
+	add = te_history_month_index
+}
+# The term's end month, 0 while none (te_pa_fv_leaves_be's guarded reader).
+te_pa_fv_v_leave_until = { value = 0 if = { limit = { has_variable = te_pa_fv_leave_until } value = var:te_pa_fv_leave_until } }
+te_pa_fv_act_price_leave = { value = 0 scope:te_pa_act_firm ?= { add = te_pa_fv_price_leave } }
+te_pa_fv_row_price_leave = { value = 0 var:te_pa_r_firm ?= { add = te_pa_fv_price_leave } }
+# The months left on its term, for the Favors card.
+te_pa_fv_row_leave_left = {
+	value = 0
+	if = {
+		limit = { has_variable = te_pa_r_fv_leave_until }
+		value = var:te_pa_r_fv_leave_until
+		subtract = te_history_month_index
+	}
+	min = 0
+}

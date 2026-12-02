@@ -60,3 +60,95 @@ sr_module_stock_full = {
 	type = alert
 	color = yellow
 }
+
+# A rival may lead a milestone we fund (the owner, 2026-11-30): a milestone we
+# run at a funding level above 0 that no country has completed, where the top
+# of some rival's band on our Rivals rows is above our progress
+# (sr_race_rival_may_lead). The rivals' bands are walked once a month, for
+# players, in sr_rivals_estimate_refresh_base, which keeps the highest top in
+# sr_rival_hi_<m>; a rival's completion clears it at once (sr_global_first_<m>),
+# and our own progress is read live. Six milestones: solar colonization has no
+# first. The icon is the Rivals list's mark for a first.
+sr_rival_may_lead = {
+	script_context = player_country
+	texture = "gfx/interface/icons/space_race_icons/first.dds"
+
+	valid = {
+		sr_space_race_on = yes
+		OR = {
+			sr_race_rival_may_lead = { MILESTONE = suborbital }
+			sr_race_rival_may_lead = { MILESTONE = orbital }
+			sr_race_rival_may_lead = { MILESTONE = moon_landing }
+			sr_race_rival_may_lead = { MILESTONE = probe }
+			sr_race_rival_may_lead = { MILESTONE = mars_landing }
+			sr_race_rival_may_lead = { MILESTONE = interstellar_probe }
+		}
+	}
+
+	open_panel = journal
+	type = alert
+	color = yellow
+}
+
+# Colony autonomy (simple and full colonies; space_race.md § "Autonomy, free
+# colonies, abandonment and colony life";
+# the owner, 2026-11-30): a colony of ours whose autonomy reaches the level that
+# demands self-government (sr_aut_ask_level, 50; space_race_events.94) or the
+# break level (sr_aut_break_level, 100) within sr_aut_alert_months (18) at
+# today's pressure. The worlds are walked once a month, for players, after
+# their month (sr_aut_alert_refresh, generated), and again when the demand is
+# answered; the demand alert hides while its event is open (sr_aut_site). A
+# colony already held by force is left out of the break. The icon is the
+# colony page's Autonomy tile.
+sr_colony_demand_ahead = {
+	script_context = player_country
+	texture = "gfx/interface/icons/space_race_icons/page_autonomy.dds"
+
+	valid = {
+		sr_colonies_contested_enabled = yes
+		sr_has_space_colony = yes
+		has_variable = sr_aut_alert_ask_site
+		NOT = { has_variable = sr_aut_site }
+	}
+
+	open_panel = journal
+	type = alert
+	color = yellow
+}
+
+sr_colony_break_ahead = {
+	script_context = player_country
+	texture = "gfx/interface/icons/space_race_icons/page_autonomy.dds"
+
+	valid = {
+		sr_colonies_contested_enabled = yes
+		sr_has_space_colony = yes
+		has_variable = sr_aut_alert_break_site
+	}
+
+	open_panel = journal
+	type = alert
+	color = red
+}
+
+# A hostile fleet bound for Earth (Full Colonies; the owner, 2026-11-30): a
+# fleet of a power at war with us in flight to Earth, for as long as it is in
+# flight. The fleets are walked each tick, for players, after the Earth alert's
+# notices (sr_earth_inbound_note keeps the first landing's tick,
+# sr_earth_inbound_first); the tick test drops a record left by a tick that no
+# longer ran for us. The popup (.111) and the feed notice tell of each fleet
+# once; this stays up. The icon is the panel's warship.
+sr_earth_fleet_inbound = {
+	script_context = player_country
+	texture = "gfx/interface/icons/space_race_icons/warship.dds"
+
+	valid = {
+		sr_colonies_full_enabled = yes
+		has_variable = sr_earth_inbound_first
+		var:sr_earth_inbound_first >= sr_fl_tick_now
+	}
+
+	open_panel = journal
+	type = alert
+	color = red
+}

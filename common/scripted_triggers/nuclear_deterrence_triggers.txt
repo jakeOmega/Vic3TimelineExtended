@@ -852,24 +852,27 @@ nd_icbm_force_declared_reads = {
 }
 
 # REACH (rework spec §7; nd_reach_refresh). State scope: can $COUNTRY$ strike
-# this state? ICBMs reach every state; bombers the countries in its nd_reach;
+# this state? ICBMs reach every state; bombers the states in its
+# nd_reach_states (per state since 2026-11-30: a country next to us, or with a
+# state in one of our regions, is no longer in reach to its farthest colony);
 # missile submarines every coastal state (nd_fields_missile_submarines, which
-# needs a coast of our own). Our own strategic adjacency is also read live
-# (final review): the list is weekly, and a war begun mid-week brings its
-# war-goal adjacency at once.
+# needs a coast of our own). Our own adjacency to the state is also read live
+# (final review; nd_base_adjacent_to_state): the list is weekly, and a war
+# begun mid-week brings its war-goal adjacency at once. Never our own states.
 nd_state_in_reach_of = {
 	OR = {
 		$COUNTRY$ = { nd_fields_icbms = yes }
 		AND = {
 			exists = owner
-			owner = { save_temporary_scope_as = nd_reach_owner }
+			NOT = { owner = $COUNTRY$ }
+			save_temporary_scope_as = nd_reach_state
 			$COUNTRY$ = {
 				OR = {
-					has_strategic_adjacency = scope:nd_reach_owner
 					AND = {
-						has_variable_list = nd_reach
-						is_target_in_variable_list = { name = nd_reach target = scope:nd_reach_owner }
+						has_variable_list = nd_reach_states
+						is_target_in_variable_list = { name = nd_reach_states target = scope:nd_reach_state }
 					}
+					nd_base_adjacent_to_state = { STATE = scope:nd_reach_state }
 				}
 			}
 		}
@@ -881,20 +884,132 @@ nd_state_in_reach_of = {
 }
 
 # Country scope (the attacker): can we strike any state of $TARGET$? The same
-# three branches as nd_state_in_reach_of over its states, without walking them
-# all: the list holds countries, and only the coast is per state.
+# three branches as nd_state_in_reach_of, without walking every state for the
+# list: nd_reach holds the owners of the states in nd_reach_states, so a
+# country is in it when one of its states is. The live read walks the states
+# of a country next to us (nd_base_adjacent_to_country, as the build does), so
+# a war begun mid-week counts here exactly where a state picker finds a target.
 nd_reaches_country = {
 	OR = {
 		nd_fields_icbms = yes
-		has_strategic_adjacency = $TARGET$
 		AND = {
 			has_variable_list = nd_reach
 			is_target_in_variable_list = { name = nd_reach target = $TARGET$ }
 		}
 		AND = {
+			nd_base_adjacent_to_country = { TARGET = $TARGET$ }
+			OR = {
+				NOT = { nd_state_adjacency_reads = yes }
+				AND = {
+					save_temporary_scope_as = nd_rc_self
+					$TARGET$ = {
+						any_scope_state = {
+							save_temporary_scope_as = nd_rc_state
+							scope:nd_rc_self = { nd_base_adjacent_to_state = { STATE = scope:nd_rc_state } }
+						}
+					}
+				}
+			}
+		}
+		AND = {
 			nd_fields_missile_submarines = yes
 			$TARGET$ = { any_scope_state = { is_coastal = yes } }
 		}
+	}
+}
+
+# Country scope (a base of our bombers: us, a direct subject of ours or a host
+# of our weapons): is the state $STATE$ next to it, as bombers count it? A
+# border or a coast across the sea (is_adjacent_to_state), per state; and,
+# against the owner of a state the base is at war or in a play with, the
+# engine's strategic adjacency too (the state form of has_strategic_adjacency,
+# which vanilla's ai_state_ambition_overlord_gift reads), so a war goal brings
+# its target into reach. Military access does not extend reach (owner,
+# 2026-12-01: it made Nuclear Basing worth little). Strategic adjacency counts
+# a country that borders a third granting it military access as adjacent to
+# whatever the third borders, so it is read only against an enemy, never in
+# peacetime. Unprobed per state: the self-check nd_reach_state_adjacency
+# (nd_reach_build) measures is_adjacent_to_state once a game. If it reads
+# BROKEN, nd_state_adjacency_reads goes to always = no and this asks about the
+# state's owner instead (nd_base_adjacent_to_country), the whole country, as
+# before 2026-11-30 (the regions stay per state).
+nd_base_adjacent_to_state = {
+	$STATE$ = {
+		exists = owner
+		owner = { save_temporary_scope_as = nd_bas_owner }
+	}
+	OR = {
+		AND = {
+			nd_state_adjacency_reads = yes
+			OR = {
+				is_adjacent_to_state = $STATE$
+				AND = {
+					OR = {
+						has_war_with = scope:nd_bas_owner
+						is_diplomatic_play_enemy_of = scope:nd_bas_owner
+					}
+					has_strategic_adjacency = $STATE$
+				}
+			}
+		}
+		AND = {
+			NOT = { nd_state_adjacency_reads = yes }
+			nd_base_adjacent_to_country = { TARGET = scope:nd_bas_owner }
+		}
+	}
+}
+
+# Country scope (a base, as above): is the country $TARGET$ next to it, as
+# bombers count it? The country form of nd_base_adjacent_to_state: a border or
+# a coast across the sea (is_adjacent_to_country, true for sea-coast neighbors
+# in the 2026-10-28 probe), or strategic adjacency against a country the base
+# is at war or in a play with; never military access alone. The reach build's
+# and nd_reaches_country's filter before their walks of a country's states.
+nd_base_adjacent_to_country = {
+	OR = {
+		is_adjacent_to_country = $TARGET$
+		AND = {
+			OR = {
+				has_war_with = $TARGET$
+				is_diplomatic_play_enemy_of = $TARGET$
+			}
+			has_strategic_adjacency = $TARGET$
+		}
+	}
+}
+
+# Any scope: does is_adjacent_to_state read a single state (self-check
+# nd_reach_state_adjacency)? If the line reads BROKEN, change this to
+# always = no: bomber reach by adjacency then takes the neighbor's whole
+# country again (nd_base_adjacent_to_state, nd_reaches_country).
+nd_state_adjacency_reads = {
+	always = yes
+}
+
+# Country scope (a candidate), scope:nd_reach_self the attacker: the test pair
+# of nd_reach_state_adjacency_self_check. A land neighbor at peace with us and
+# no subject or overlord of ours, with eight states or more, one on our land
+# border and one off it, so "some but not all adjacent" is the expected read.
+# The cheap tests first: any_country runs this at every build until the check
+# is done.
+nd_reach_state_adj_check_pair = {
+	NOT = { THIS = scope:nd_reach_self }
+	save_temporary_scope_as = nd_rsa_cand
+	scope:nd_reach_self = {
+		has_strategic_land_adjacency = scope:nd_rsa_cand
+		NOT = { has_war_with = scope:nd_rsa_cand }
+		NOT = { has_subject_relation_with = scope:nd_rsa_cand }
+	}
+	any_scope_state = {
+		count >= 8
+	}
+	any_scope_state = {
+		save_temporary_scope_as = nd_rsa_cand_state
+		scope:nd_reach_self = { is_land_adjacent_to_state = scope:nd_rsa_cand_state }
+	}
+	any_scope_state = {
+		save_temporary_scope_as = nd_rsa_cand_state
+		scope:nd_reach_self = { NOT = { is_land_adjacent_to_state = scope:nd_rsa_cand_state } }
 	}
 }
 
@@ -2134,6 +2249,220 @@ nd_can_issue_proliferation_ultimatum = {
 		text = nd_tt_dispute_proliferation
 		nd_dispute_proliferation_by = { TARGET = $TARGET$ }
 	}
+}
+
+# ----------------------------------------------------------------------------
+# CRISIS BACKERS — a third power behind the issuer's demand
+# ----------------------------------------------------------------------------
+# Design: docs/superpowers/specs/2026-12-01-nuclear-crisis-backers-design.md.
+# A country is in one crisis at most, so a third power cannot open its own
+# against a target already threatened; it can back the issuer instead. The
+# record is the backer's alone: nd_backing (the issuer) and nd_backing_id (the
+# crisis's nd_crisis_id). The issuer keeps no list; whoever needs the backers
+# walks every_country with nd_backs_crisis_of.
+
+# Backer scope: a backing on record, live or not.
+nd_is_backing = {
+	has_variable = nd_backing
+	has_variable = nd_backing_id
+}
+
+# Backer scope: we back $ISSUER$'s crisis now. The id ties the record to the
+# crisis it was made for, so a later crisis of the same issuer is not backed
+# by an old record.
+nd_backs_crisis_of = {
+	nd_is_backing = yes
+	var:nd_backing ?= $ISSUER$
+	$ISSUER$ = { nd_is_crisis_owner = yes }
+	var:nd_backing_id = $ISSUER$.var:nd_crisis_id
+}
+
+# Backer scope: could we back the demand made of $TARGET$, the target of a
+# running crisis? Design §4, each clause its own line so the World Crises
+# button greys with the reason. Read by the panel (nd_world_crisis_back_sgui),
+# the AI (nd_ai_would_back) and the proliferation alert (.18, opt_a_back).
+nd_can_back_crisis = {
+	# Bookkeeping, kept off the greyed button's list of conditions.
+	hidden_trigger = {
+		save_temporary_scope_as = nd_bk_backer
+		trigger_if = {
+			limit = { exists = $TARGET$ }
+			$TARGET$ = {
+				var:nd_crisis_opponent ?= { save_temporary_scope_as = nd_bk_issuer }
+			}
+		}
+	}
+	custom_tooltip = {
+		text = nd_tt_need_arsenal
+		nd_is_armed = yes
+	}
+	custom_tooltip = {
+		text = nd_tt_back_crisis_running
+		exists = scope:nd_bk_issuer
+		trigger_if = {
+			limit = { exists = scope:nd_bk_issuer }
+			$TARGET$ = { nd_is_crisis_target = yes }
+			scope:nd_bk_issuer = { nd_crisis_pair_intact = yes }
+		}
+	}
+	custom_tooltip = {
+		text = nd_tt_back_not_party
+		NOT = { this = $TARGET$ }
+		trigger_if = {
+			limit = { exists = scope:nd_bk_issuer }
+			NOT = { this = scope:nd_bk_issuer }
+		}
+	}
+	custom_tooltip = {
+		text = nd_tt_back_one_at_a_time
+		NOT = { nd_is_backing = yes }
+	}
+	custom_tooltip = {
+		text = nd_tt_back_quarrel
+		OR = {
+			nd_has_crisis_dispute_with = { TARGET = $TARGET$ }
+			has_war_with = $TARGET$
+			is_diplomatic_play_enemy_of = $TARGET$
+		}
+	}
+	custom_tooltip = {
+		text = nd_tt_no_pledge
+		NOT = { nd_has_nonuse_pledge_with = { TARGET = $TARGET$ } }
+	}
+	custom_tooltip = {
+		text = nd_tt_back_not_protector
+		NOT = { $TARGET$ = { nd_is_guaranteed_by = { GUARANTOR = scope:nd_bk_backer } } }
+		NOT = { is_direct_subject_of = $TARGET$ }
+		NOT = { $TARGET$ = { is_direct_subject_of = scope:nd_bk_backer } }
+	}
+	custom_tooltip = {
+		text = nd_tt_back_not_against_issuer
+		trigger_if = {
+			limit = { exists = scope:nd_bk_issuer }
+			NOT = { has_war_with = scope:nd_bk_issuer }
+			NOT = { is_diplomatic_play_enemy_of = scope:nd_bk_issuer }
+		}
+	}
+	# Withdrawn from this crisis already: no second backing (design §4; a
+	# free toggle would be micromanagement).
+	custom_tooltip = {
+		text = nd_tt_back_not_withdrawn
+		trigger_if = {
+			limit = {
+				has_variable = nd_backing_withdrawn_id
+				exists = scope:nd_bk_issuer
+				scope:nd_bk_issuer = { has_variable = nd_crisis_id }
+			}
+			NOT = { var:nd_backing_withdrawn_id = scope:nd_bk_issuer.var:nd_crisis_id }
+		}
+	}
+}
+
+# Backer scope: would our own threat against $TARGET$ be carried out, as the
+# follow-through classifier reads it (nd_crisis_classify_follow_through)? A
+# bluff (No First Use, the Rules of War, out of reach, or a doctrine that
+# does not permit it: reasons 5-8) counts half in nd_yp_backer_weight_value.
+nd_backer_threat_credible = {
+	NOT = { nd_threat_bluff_nfu = { TARGET = $TARGET$ } }
+	nd_threat_law_permits = { TARGET = $TARGET$ }
+	nd_reaches_country = { TARGET = $TARGET$ }
+	OR = {
+		AND = {
+			has_war_with = $TARGET$
+			nd_doctrine_permits_strike = { ENEMY = $TARGET$ }
+		}
+		nd_threat_backed = { TARGET = $TARGET$ }
+		nd_threat_uncertain = { TARGET = $TARGET$ }
+	}
+}
+
+# AI, backer scope: would we back the demand made of $TARGET$ (design
+# 2026-12-01 §9)? Read by the AI's journal button
+# (nd_ai_back_crisis_button) and nuclear_weapon_events.18's opt_a_back.
+#   * we could (nd_can_back_crisis);
+#   * a reason: the target is our rival or we are hostile to it, or the
+#     issuer is our ally, defensive-pact or bloc partner;
+#   * not the target's friend: no alliance, pact or bloc with it, relations
+#     below Cordial, and relations with the issuer above Poor;
+#   * not a bluff: the issuer's own threat is not one (nd_ft_reason 5 or
+#     more: doctrine, Rules of War, No First Use, out of reach);
+#   * and a cautious ruler stays out of an Acute crisis.
+nd_ai_would_back = {
+	$TARGET$ = {
+		var:nd_crisis_opponent ?= { save_temporary_scope_as = nd_ab_issuer }
+	}
+	exists = scope:nd_ab_issuer
+	OR = {
+		has_diplomatic_pact = { who = $TARGET$ type = rivalry }
+		has_attitude = { who = $TARGET$ attitude = antagonistic }
+		has_attitude = { who = $TARGET$ attitude = belligerent }
+		has_attitude = { who = $TARGET$ attitude = domineering }
+		has_treaty_alliance_with = { TARGET = scope:nd_ab_issuer }
+		has_treaty_defensive_pact_with = { TARGET = scope:nd_ab_issuer }
+		is_in_same_power_bloc = scope:nd_ab_issuer
+	}
+	# Alliances and defensive pacts are treaty articles since 1.15.
+	NOT = { has_treaty_alliance_with = { TARGET = $TARGET$ } }
+	NOT = { has_treaty_defensive_pact_with = { TARGET = $TARGET$ } }
+	NOT = { is_in_same_power_bloc = $TARGET$ }
+	# The complement of nd_ai_would_withdraw_backing after backing's own
+	# relation changes (target -15, issuer +10), so an AI never backs and
+	# then withdraws at its next roll (final review, 2026-12-01).
+	$TARGET$.relations:this < relations_threshold:cordial
+	scope:nd_ab_issuer.relations:this > relations_threshold:poor
+	$TARGET$ = {
+		trigger_if = {
+			limit = { has_variable = nd_ft_reason }
+			NOT = { var:nd_ft_reason >= 5 }
+		}
+	}
+	NOT = {
+		AND = {
+			ruler_is_cautious = yes
+			$TARGET$ = { nd_crisis_stage_at_least = { STAGE = 3 } }
+		}
+	}
+	# Last: the dispute classifier is the costly part.
+	nd_can_back_crisis = { TARGET = $TARGET$ }
+}
+
+# AI, backer scope: would we withdraw the backing we hold (design 2026-12-01
+# §9)? A cautious ruler once the crisis is Acute, or relations that have
+# turned: Cordial or better with the target, Poor or worse with the issuer.
+# The counterweight to nd_ai_would_back, so backing is no ratchet; a close
+# ends every backing anyway.
+nd_ai_would_withdraw_backing = {
+	nd_is_backing = yes
+	exists = var:nd_backing
+	nd_backs_crisis_of = { ISSUER = var:nd_backing }
+	var:nd_backing ?= {
+		save_temporary_scope_as = nd_aw_issuer
+		var:nd_crisis_opponent ?= { save_temporary_scope_as = nd_aw_target }
+	}
+	exists = scope:nd_aw_target
+	OR = {
+		AND = {
+			ruler_is_cautious = yes
+			scope:nd_aw_issuer = { nd_crisis_stage_at_least = { STAGE = 3 } }
+		}
+		scope:nd_aw_target.relations:this >= relations_threshold:cordial
+		scope:nd_aw_issuer.relations:this <= relations_threshold:poor
+	}
+}
+
+# Backer scope: may a backing of $ISSUER$'s demand on $TARGET$ stand? The
+# issuer's weekly tick lapses one that fails, at no cost
+# (nd_crisis_backers_revalidate; design 2026-12-01 §7). The quarrel is a gate
+# on entry only: a public commitment does not dissolve with the reason for it.
+nd_backing_still_valid = {
+	nd_is_armed = yes
+	NOT = { has_war_with = $ISSUER$ }
+	NOT = { is_diplomatic_play_enemy_of = $ISSUER$ }
+	save_temporary_scope_as = nd_bv_backer
+	NOT = { $TARGET$ = { nd_is_guaranteed_by = { GUARANTOR = scope:nd_bv_backer } } }
+	NOT = { is_direct_subject_of = $TARGET$ }
+	NOT = { $TARGET$ = { is_direct_subject_of = scope:nd_bv_backer } }
+	NOT = { nd_has_nonuse_pledge_with = { TARGET = $TARGET$ } }
 }
 
 # Could $GUARANTOR$ offer this country a nuclear guarantee against

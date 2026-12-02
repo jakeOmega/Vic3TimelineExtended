@@ -32,7 +32,7 @@ import gen_culture_merges as gen  # noqa: E402
 import test_add_journal_entry_guard as guard  # noqa: E402
 import test_journal_entry_shape as shape  # noqa: E402
 from je_multiplier_scope_audit import parse_text  # noqa: E402
-from test_culture_merge_census import block, squash, text_of, tier_of, vanilla  # noqa: E402
+from test_culture_merge_census import block, call_body, squash, text_of, tier_of, vanilla  # noqa: E402
 
 JE_FILE = ROOT / "common/journal_entries/te_culture_merges_generated.txt"
 BUTTONS = ROOT / "common/scripted_buttons/te_culture_merges_generated_buttons.txt"
@@ -787,7 +787,8 @@ class ButtonTest(unittest.TestCase):
         for merge in cfg.MERGES:
             body = squash(block(self.text, "te_cmg_start_%s_button" % merge.key))
             self.assertIn(
-                "effect = { custom_tooltip = { text = te_cmg_start_%s_effect_tt te_cmg_start_%s = yes } }" % (merge.key, merge.key),
+                "effect = { custom_tooltip = { text = te_cmg_start_%s_effect_tt %s } }"
+                % (merge.key, gen.start_call(merge, cfg.MERGES)),
                 body,
             )
 
@@ -1119,13 +1120,17 @@ class CensusTailTest(unittest.TestCase):
         cls.effects = text_of(GEN_EFFECTS)
 
     def settle(self, key):
-        return squash(block(self.effects, "te_cmg_%s_settle" % key))
+        """The merge's settle as its census runs it: the shared te_cmg_settle with MERGE filled in, or its own."""
+        return squash(call_body(self.effects, gen.settle_call(cfg.merge_by_key(key))))
 
     def test_the_census_ends_in_the_settle_of_its_merge(self):
         for merge in cfg.MERGES:
             body = squash(block(self.effects, "te_cmg_census_%s_country" % merge.key))
-            self.assertTrue(body.endswith("te_cmg_%s_settle = yes" % merge.key), merge.key)
-            self.assertEqual(body.count("_settle = yes"), 1)
+            self.assertTrue(body.endswith(gen.settle_call(merge)), merge.key)
+            self.assertEqual(body.count("_settle"), 1)
+            # its own where a core part waits on a vanilla entry (the wait year names the entries), else the shared one
+            own = "te_cmg_%s_settle = yes" % merge.key
+            self.assertEqual(gen.settle_call(merge) == own, bool(gen.core_waits(merge)), merge.key)
 
     def test_late_joining_runs_for_the_starter_of_a_running_or_complete_merge(self):
         for merge in cfg.MERGES:
@@ -1171,7 +1176,7 @@ class CensusTailTest(unittest.TestCase):
             latch = " set_variable = { name = te_cm_gate_met_%s value = 1 }" % key if gen.milestone_gate(merge) else ""
             # Last, the other human countries hear of the start (te_cm_tell_start, test_culture_merge_notices.py).
             self.assertEqual(
-                squash(block(self.effects, "te_cmg_start_%s" % key)),
+                squash(call_body(self.effects, gen.start_call(merge, cfg.MERGES))),
                 "if = { limit = { %s } te_cm_start_merge = { MERGE = %s RESULT = %s }%s te_cmg_%s_join_ready = yes "
                 "te_cm_tell_start = { MERGE = %s RESULT = %s } }"
                 % (guard, key, merge.result, latch, key, key, merge.result),
@@ -1230,11 +1235,14 @@ class CensusTailTest(unittest.TestCase):
                                         guard.load_entries(), guard.load_triggers())
         self.assertEqual(flags, [])
         self.assertEqual(stale, [])
+        # Each merge's settle, as its census runs it, adds its own entry and no other.
+        for merge in cfg.MERGES:
+            body = self.settle(merge.key)
+            self.assertEqual(body.count("add_journal_entry"), 1, merge.key)
+            # And the added type is the merge's entry, which exists.
+            self.assertEqual(re.findall(r"add_journal_entry = \{ type = (\w+) \}", body), ["je_te_cm_%s" % merge.key])
         text = GEN_EFFECTS.read_text(encoding="utf-8-sig")
-        self.assertEqual(text.count("add_journal_entry"), len(cfg.MERGES))
-        # And every added type is an entry that exists.
-        types = set(re.findall(r"add_journal_entry = \{ type = (\w+) \}", text))
-        self.assertEqual(types, {"je_te_cm_%s" % m.key for m in cfg.MERGES})
+        self.assertEqual(text.count("add_journal_entry"), 1 + sum(1 for m in cfg.MERGES if gen.core_waits(m)))
 
     def test_merge_mechanics_never_key_on_the_entry(self):
         # R20: has_journal_entry of the merge's own entry appears only in the net, never in a gate or a join.
@@ -1242,8 +1250,9 @@ class CensusTailTest(unittest.TestCase):
             self.assertNotIn("has_journal_entry = je_te_cm_", text_of(path), path.name)
             self.assertNotIn("has_inactive_journal_entry = je_te_cm_", text_of(path), path.name)
         for merge in cfg.MERGES:
-            for name in ("te_cmg_census_%s_country" % merge.key, "te_cmg_%s_join_ready" % merge.key, "te_cmg_start_%s" % merge.key):
-                self.assertNotIn("je_te_cm_", block(self.effects, name), name)
+            for call in ("te_cmg_census_%s_country = yes" % merge.key, "te_cmg_%s_join_ready = yes" % merge.key,
+                         gen.start_call(merge, cfg.MERGES)):
+                self.assertNotIn("je_te_cm_", call_body(self.effects, call), call)
 
 
 class ValuesAndBarsTest(unittest.TestCase):

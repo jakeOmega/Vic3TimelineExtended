@@ -177,12 +177,15 @@ def _someone_between(before: Presence, after: Presence) -> bool:
 class Console:
     def __init__(self, helper: Helper, proc: ProcId, history: Path, log: LogFollower,
                  sleep=time.sleep, clock=time.monotonic, probe: str = PROBE_COMMAND,
-                 unresponsive_s: float = UNRESPONSIVE_S) -> None:
+                 unresponsive_s: float = UNRESPONSIVE_S, on_wait: Callable[[], None] | None = None) -> None:
         """`probe` is the harmless command typed to learn whether the console is open: PROBE_COMMAND in a loaded
         game, MENU_PROBE_COMMAND at the main menu, where the first one crashes the game. A window that has not
-        responded for `unresponsive_s` is a game that is gone (`game_gone`)."""
+        responded for `unresponsive_s` is a game that is gone (`game_gone`). `on_wait`, when given, is called before
+        each pause of the waits for the window and for the console's answer; what it raises ends the wait (the
+        session's load watch: a load stopped at the hang point is not waited out, #2193)."""
         self._helper, self._proc, self._history_path, self._log = helper, proc, Path(history), log
         self._sleep, self._clock = sleep, clock
+        self._on_wait = on_wait
         self._probe = probe
         self._unresponsive_s = unresponsive_s
         self._seen: list[Parsed] = []       # console lines of the log since the current call began
@@ -475,6 +478,7 @@ class Console:
                 stuck_since = now if stuck_since is None else stuck_since
                 if now - stuck_since >= self._unresponsive_s:
                     raise ConsoleError("game_gone", "the game has not responded for %g s" % self._unresponsive_s)
+                self._waiting()
                 self._sleep(FOREGROUND_POLL_S)
                 continue
             stuck_since = None
@@ -490,6 +494,7 @@ class Console:
             if now - started >= FOREGROUND_WAIT_S:
                 raise ConsoleError("not_foreground", "someone has used the machine for %g s" % FOREGROUND_WAIT_S)
             previous = reading
+            self._waiting()
             self._sleep(PRESENCE_GAP_S)
 
     def _keys(self, steps: list[dict]) -> None:
@@ -628,7 +633,12 @@ class Console:
             last = now
             if now >= end:
                 return False
+            self._waiting()
             self._sleep(POLL_S)
+
+    def _waiting(self) -> None:
+        if self._on_wait is not None:
+            self._on_wait()
 
     # ---- typing
 

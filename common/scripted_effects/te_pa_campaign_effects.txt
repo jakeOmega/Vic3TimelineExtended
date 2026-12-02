@@ -1,0 +1,582 @@
+﻿# Private Actors, the campaign for a law (docs/systems/mod_systems/private_actors.md § Politics at Home, "The campaign
+# for a law"; the third pass's laws track, docs/superpowers/specs/2026-11-30-pa-third-pass-laws-design.md, L1 to L5).
+# A firm that would petition its government for a law (asks 1, 4 and 5: A Friendly Law's law, the buyers' Antitrust
+# Enforcement, Labor Peace's labor law) campaigns for it instead while the law is not ripe, and petitions only once the
+# law would probably pass and no strong, angry movement stands against it (te_pa_want_ripe, read live by
+# te_pa_can_declare_law); no firm of a country petitions for a law within five years of the last one's answer there.
+# Numbers in te_pa_campaign_values.txt, triggers in te_pa_campaign_triggers.txt; the readings of one law by its number
+# are generated (te_pa_gen_want_*, te_pa_gen_camp_*, te_pa_gen_pt_*: gen_private_actors.py).
+#
+# On the firm (company variables, unset while unused; te_pa_camp_clear drops them with the firm):
+#   te_pa_want_law, te_pa_want_ask (the law it would petition for now and the ask's code, written at each turn by
+#     te_pa_want_pick; unset when its goal asks for no law) | te_pa_camp_law, te_pa_camp_ask, te_pa_camp_month (its
+#     campaign: the law, the ask, the month it began) | te_pa_camp_chance, te_pa_camp_stall (the chances that an
+#     enactment of its law advances and stalls at a checkpoint, 0 to 1, read at its last turn), te_pa_camp_blocked (1: a movement against it would backfire), te_pa_camp_opp_mv (the number of
+#     the movement with most support against it, 0 none), te_pa_camp_opp_mood (that movement's mood, 0-4,
+#     te_pa_mv_mood_value)
+# On the country:
+#   te_pa_pt_law_last (the month the last petition for a law was answered: L4's wait) | te_pa_pt_opp_mv,
+#     te_pa_pt_opp_mood (the movement with most support against the petition's law, read when the record opens, each
+#     month and when it is answered; dropped with the record, te_pa_pt_close) | te_pa_cl_law (staged)
+#
+# Ledger verbs (the laws track's 180-199), each a predicate after the firm's name:
+#   180 begins to campaign for <law>                181 ends its campaign for <law>
+#   182 sees <law> in force and ends its campaign
+#   183 gives <sum> to the <movement>               184 spends <sum> against the <movement>
+# A campaign that becomes a petition ends without a line of its own: the petition's line 30 says it. 183 and 184 are
+# its money's (KNOWN 0 for the secret part), each rewriting the firm's newest line of the same verb, known flag and
+# movement (te_pa_camp_ledger_replacing), as 43 and 44 do by group.
+#
+# Movement money (L1), on the country (the generated te_pa_gen_mvm_* and the helpers below; one a movement type its
+# money can move, te_pa_gen_mv_fundable):
+#   te_pa_mvt_<type> (the signed total, units: money for it above 0, against it below) | te_pa_mvx_<type> (its
+#     modifier's multiplier, written at the quarter: up to 1 for, down to -0.4 against at the present sizes, the
+#     modifier's value being the size for) | te_pa_mv_view (the Politics section's movement rows)
+# On a firm: te_pa_cmv_<type> (the signed units its secret money bought, taken back on exposure) | te_pa_camp_alt (a
+#   firm with a press: 1 when its last movement money went for, so the next goes against)
+
+# ---------------------------------------------------------------------------
+# The turn (te_pa_act, after te_pa_workforce_turn's labor pick and before the goal's verbs)
+# ---------------------------------------------------------------------------
+
+# Company scope (scope:te_pa_firm the firm, scope:te_pa_home its country). The law it would petition for is read; a
+# campaign for another law, or for none, ends; one begins where the firm would petition for a law it cannot petition
+# for now (not ripe, the country's wait, its Connections, another petition under way), so a firm whose law is ripe at
+# once petitions with no campaign line before it; the campaign's readings are taken for the page.
+te_pa_camp_turn = {
+	te_pa_want_pick = yes
+	if = {
+		limit = {
+			has_variable = te_pa_camp_law
+			te_pa_camp_keeps = no
+		}
+		te_pa_camp_end = yes
+	}
+	if = {
+		limit = {
+			NOT = { has_variable = te_pa_camp_law }
+			te_pa_camp_may_begin = yes
+			te_pa_can_declare_law = no
+		}
+		te_pa_camp_begin = yes
+	}
+	if = {
+		limit = { has_variable = te_pa_camp_law }
+		te_pa_camp_read = yes
+	}
+}
+
+# Company scope. The law its goal would petition for now (te_pa_pt_pick's law asks, in its order), or none.
+te_pa_want_pick = {
+	te_pa_drop = { VAR = te_pa_want_law }
+	te_pa_drop = { VAR = te_pa_want_ask }
+	if = {
+		limit = {
+			var:te_pa_goal ?= 4
+			te_pa_pt_ask_law = yes
+		}
+		set_variable = { name = te_pa_want_ask value = 1 }
+		set_variable = { name = te_pa_want_law value = var:te_pa_g_law_best_law }
+	}
+	else_if = {
+		limit = {
+			var:te_pa_goal ?= 1
+			te_pa_pt_ask_input_tariff = no
+			te_pa_pt_ask_antitrust = yes
+		}
+		set_variable = { name = te_pa_want_ask value = 4 }
+		set_variable = { name = te_pa_want_law value = te_pa_gen_law_index_law_trust_busting }
+	}
+	else_if = {
+		limit = {
+			var:te_pa_goal ?= 6
+			te_pa_pt_ask_labor = yes
+		}
+		set_variable = { name = te_pa_want_ask value = 5 }
+		set_variable = { name = te_pa_want_law value = var:te_pa_g_labor_best_law }
+	}
+}
+
+# Company scope (scope:te_pa_home its country). The campaign begins (verb 180, the law named).
+te_pa_camp_begin = {
+	set_variable = { name = te_pa_camp_law value = var:te_pa_want_law }
+	set_variable = { name = te_pa_camp_ask value = var:te_pa_want_ask }
+	set_variable = { name = te_pa_camp_month value = te_history_month_index }
+	te_pa_camp_line = { VERB = 180 }
+	# The law_camp_chance self-check reads its first reading (te_pa_debug_effects.txt).
+	if = {
+		limit = { NOT = { has_global_variable = te_pa_sc_cc_done } }
+		set_variable = { name = te_pa_sc_cc_first value = 1 }
+	}
+}
+
+# Company scope (scope:te_pa_home its country). The campaign ends: 182 where its law is in force, 181 otherwise (its
+# goal or its pick changed).
+te_pa_camp_end = {
+	save_scope_as = te_pa_cl_firm
+	scope:te_pa_home = {
+		set_variable = { name = te_pa_cl_law value = scope:te_pa_cl_firm.var:te_pa_camp_law }
+	}
+	if = {
+		limit = { scope:te_pa_home = { te_pa_camp_law_won = yes } }
+		te_pa_camp_line = { VERB = 182 }
+	}
+	else = {
+		te_pa_camp_line = { VERB = 181 }
+	}
+	scope:te_pa_home = { remove_variable = te_pa_cl_law }
+	te_pa_camp_drop = yes
+}
+
+# Company scope (scope:te_pa_home its country). A campaign line, its law the campaign's.
+te_pa_camp_line = {
+	save_scope_as = te_pa_l_actor
+	save_scope_as = te_pa_cl_writer
+	scope:te_pa_home = { te_pa_ledger_add = { VERB = $VERB$ KNOWN = 1 } }
+	if = {
+		limit = { exists = scope:te_pa_l_new }
+		scope:te_pa_l_new = { set_variable = { name = te_pa_l_law value = scope:te_pa_cl_writer.var:te_pa_camp_law } }
+	}
+}
+
+# Company scope. The campaign's readings of its own law (te_pa_gen_camp_*: an enactment can hold it apart from the law
+# it would petition for now), for the page (te_pa_camp_row_sync): its chances to advance and to stall, whether a
+# movement against it would backfire, and the movement with most support against it and its mood. The declaration
+# reads ripeness live (te_pa_want_ripe), not these.
+te_pa_camp_read = {
+	set_variable = { name = te_pa_camp_chance value = te_pa_gen_camp_chance }
+	set_variable = { name = te_pa_camp_stall value = te_pa_gen_camp_stall }
+	set_variable = { name = te_pa_camp_blocked value = 0 }
+	if = {
+		limit = { te_pa_gen_camp_against = { TEST = te_pa_mv_backfires } }
+		set_variable = { name = te_pa_camp_blocked value = 1 }
+	}
+	set_variable = { name = te_pa_camp_opp_mv value = 0 }
+	set_variable = { name = te_pa_camp_opp_mood value = 0 }
+	te_pa_gen_camp_mv_against = { TEST = te_pa_mv_counts SAVE = te_pa_camp_opp }
+	if = {
+		limit = { exists = scope:te_pa_camp_opp }
+		scope:te_pa_camp_opp = {
+			save_scope_value_as = { name = te_pa_camp_opp_n value = te_pa_gen_mv_n }
+			save_scope_value_as = { name = te_pa_camp_opp_m value = te_pa_mv_mood_value }
+		}
+		set_variable = { name = te_pa_camp_opp_mv value = scope:te_pa_camp_opp_n }
+		set_variable = { name = te_pa_camp_opp_mood value = scope:te_pa_camp_opp_m }
+	}
+	te_pa_debug_camp_chance = yes
+}
+
+# Company scope. The campaign's variables go (ended, become a petition, the firm cleared). Its money already spent
+# stays where it went.
+te_pa_camp_drop = {
+	te_pa_drop = { VAR = te_pa_camp_law }
+	te_pa_drop = { VAR = te_pa_camp_ask }
+	te_pa_drop = { VAR = te_pa_camp_month }
+	te_pa_drop = { VAR = te_pa_camp_chance }
+	te_pa_drop = { VAR = te_pa_camp_stall }
+	te_pa_drop = { VAR = te_pa_camp_blocked }
+	te_pa_drop = { VAR = te_pa_camp_opp_mv }
+	te_pa_drop = { VAR = te_pa_camp_opp_mood }
+	te_pa_drop = { VAR = te_pa_camp_status_shown }
+	te_pa_drop = { VAR = te_pa_camp_gap_shown }
+	te_pa_drop = { VAR = te_pa_camp_months_shown }
+	te_pa_drop = { VAR = te_pa_camp_money_shown }
+	te_pa_drop = { VAR = te_pa_camp_alt }
+	te_pa_drop = { VAR = te_pa_sc_cc_first }
+}
+
+# ---------------------------------------------------------------------------
+# The verb: its campaign money (te_pa_act_law, te_pa_act_labor, te_pa_act_inputs, before the goal's own campaign money)
+# ---------------------------------------------------------------------------
+
+# Company scope, the turn (scope:te_pa_home its country). Campaign money in full on the law it campaigns for, through
+# the one spend site (te_pa_campaign_spend, its sizes, the Electoral Finance split and the press's quarter), its stake
+# that law, for it. Staged as a campaign's (te_pa_cm_camp), so te_pa_cm_pick weighs the movements (te_pa_camp_mv_pick)
+# after momentum in an election campaign and before patronage.
+te_pa_do_law_campaign = {
+	set_variable = { name = te_pa_stake_law value = var:te_pa_camp_law }
+	set_variable = { name = te_pa_stake_sign value = 1 }
+	set_variable = { name = te_pa_stake_trade value = 0 }
+	set_variable = { name = te_pa_cm_camp value = 1 }
+	te_pa_campaign_spend = { SIZE = full }
+	remove_variable = te_pa_cm_camp
+	te_pa_drop = { VAR = te_pa_cm_mv_sign }
+}
+
+# ---------------------------------------------------------------------------
+# Movement money (L1): where its campaign's money goes when no election campaign takes it
+# ---------------------------------------------------------------------------
+
+# Company scope, te_pa_cm_pick, a campaign's spend (te_pa_cm_camp; its law te_pa_camp_law, read by te_pa_gen_camp_*).
+# The movement its money goes to: the one with most support that stands for the law and that the money can move, not
+# an insurrectionary one (te_pa_mv_money_for), else the one with most support that stands against it
+# (te_pa_mv_money_counts); a firm with a press, finding both, alternates (te_pa_camp_alt: the press carries its message
+# against). Saves scope:te_pa_cm_mv and sets te_pa_cm_mv_sign (1 for, -1 against); neither where none is found, and
+# patronage follows.
+te_pa_camp_mv_pick = {
+	clear_saved_scope = te_pa_cm_mv
+	te_pa_drop = { VAR = te_pa_cm_mv_sign }
+	te_pa_gen_camp_mv_for = { TEST = te_pa_mv_money_for SAVE = te_pa_cm_mv_for }
+	te_pa_gen_camp_mv_against = { TEST = te_pa_mv_money_counts SAVE = te_pa_cm_mv_against }
+	if = {
+		limit = {
+			exists = scope:te_pa_cm_mv_for
+			exists = scope:te_pa_cm_mv_against
+			te_pa_v_press > 0
+		}
+		if = {
+			limit = { var:te_pa_camp_alt ?= 1 }
+			te_pa_camp_mv_take = { WHICH = against SIGN = -1 }
+			set_variable = { name = te_pa_camp_alt value = 0 }
+		}
+		else = {
+			te_pa_camp_mv_take = { WHICH = for SIGN = 1 }
+			set_variable = { name = te_pa_camp_alt value = 1 }
+		}
+	}
+	else_if = {
+		limit = { exists = scope:te_pa_cm_mv_for }
+		te_pa_camp_mv_take = { WHICH = for SIGN = 1 }
+	}
+	else_if = {
+		limit = { exists = scope:te_pa_cm_mv_against }
+		te_pa_camp_mv_take = { WHICH = against SIGN = -1 }
+	}
+}
+
+# Company scope. The movement found for (WHICH for) or against the law is the one the money goes to.
+te_pa_camp_mv_take = {
+	scope:te_pa_cm_mv_$WHICH$ = { save_scope_as = te_pa_cm_mv }
+	set_variable = { name = te_pa_cm_mv_sign value = $SIGN$ }
+}
+
+# Company scope, te_pa_campaign_spend once the money is spent (scope:te_pa_home its country, scope:te_pa_cm_mv the
+# movement, te_pa_cm_units what it bought, te_pa_cm_hidden its secret part): the units, signed, onto the country's
+# total for the movement's type; the secret part's onto the firm's own record of it, so an exposure takes it back; the
+# ledger's lines. No wager: a movement is in no government.
+te_pa_camp_mv_spend = {
+	scope:te_pa_home = {
+		set_variable = { name = te_pa_cm_stage value = scope:te_pa_stake_firm.var:te_pa_cm_units }
+		change_variable = { name = te_pa_cm_stage multiply = scope:te_pa_stake_firm.var:te_pa_cm_mv_sign }
+		te_pa_gen_mvm_add = yes
+		remove_variable = te_pa_cm_stage
+	}
+	if = {
+		limit = { var:te_pa_cm_hidden > 0 }
+		te_pa_gen_cmv_add = yes
+	}
+	clear_saved_scope = te_pa_cm_mvn
+	scope:te_pa_cm_mv = { save_scope_value_as = { name = te_pa_cm_mvn value = te_pa_gen_mv_n } }
+	if = {
+		limit = { var:te_pa_cm_mv_sign ?= 1 }
+		te_pa_camp_mv_lines = { VERB = 183 }
+	}
+	else = {
+		te_pa_camp_mv_lines = { VERB = 184 }
+	}
+}
+
+# Company scope, a movement spend made (scope:te_pa_cm_mvn the movement's number): the open part's line and the secret
+# part's, its author unknown, each with its sum and the movement.
+te_pa_camp_mv_lines = {
+	if = {
+		limit = { var:te_pa_cm_open > 0 }
+		te_pa_camp_mv_line = { VERB = $VERB$ KNOWN = 1 SIZE = te_pa_cm_open }
+	}
+	if = {
+		limit = { var:te_pa_cm_hidden > 0 }
+		te_pa_camp_mv_line = { VERB = $VERB$ KNOWN = 0 SIZE = te_pa_cm_hidden }
+	}
+}
+
+te_pa_camp_mv_line = {
+	save_scope_as = te_pa_l_actor
+	save_scope_value_as = { name = te_pa_l_size value = var:$SIZE$ }
+	scope:te_pa_home = { te_pa_camp_ledger_replacing = { VERB = $VERB$ KNOWN = $KNOWN$ } }
+	if = {
+		limit = { exists = scope:te_pa_l_new }
+		scope:te_pa_l_new = { set_variable = { name = te_pa_l_mv value = scope:te_pa_cm_mvn } }
+	}
+}
+
+# Country scope, the firm's home: te_pa_ledger_add_replacing's rule with the movement for the target (a line's
+# te_pa_l_mv, the movement's number, scope:te_pa_cm_mvn): the newest line by the same firm of this verb and known flag
+# for the same movement is rewritten, its sum added, in place of a new line.
+te_pa_camp_ledger_replacing = {
+	clear_saved_scope = te_pa_l_replace
+	if = {
+		limit = {
+			exists = scope:te_pa_l_actor
+			has_variable_list = te_pa_ledger
+		}
+		ordered_in_list = {
+			variable = te_pa_ledger
+			limit = {
+				has_tag = te_pa_ledger
+				var:te_pa_l_verb ?= $VERB$
+				var:te_pa_l_known ?= $KNOWN$
+				# a line of the actor's own kind alone (te_pa_l_akind 2 a movement actor's, unset a firm's; the chassis S3):
+				# the engine logs a script error for each comparison of a political movement with a company
+				OR = {
+					AND = {
+						var:te_pa_l_akind ?= 2
+						scope:te_pa_l_actor = { te_pa_is_ma = yes }
+					}
+					AND = {
+						NOT = { has_variable = te_pa_l_akind }
+						scope:te_pa_l_actor = { te_pa_is_ma = no }
+					}
+				}
+				var:te_pa_l_actor ?= scope:te_pa_l_actor
+				NOT = { has_variable = te_pa_l_gone }
+				has_variable = te_pa_l_mv
+				var:te_pa_l_mv >= scope:te_pa_cm_mvn
+				var:te_pa_l_mv <= scope:te_pa_cm_mvn
+			}
+			order_by = te_pa_ledger_recency_order
+			position = 0
+			check_range_bounds = no
+			save_scope_as = te_pa_l_replace
+		}
+	}
+	te_pa_ledger_add = { VERB = $VERB$ KNOWN = $KNOWN$ }
+}
+
+# Country scope, the generated te_pa_gen_mvm_* (one line or branch a movement type): the signed total.
+# The money onto it (te_pa_cm_stage: units, signed).
+te_pa_mvm_add_one = {
+	if = {
+		limit = { NOT = { has_variable = te_pa_mvt_$MV$ } }
+		set_variable = { name = te_pa_mvt_$MV$ value = 0 }
+		# made anew: no copy of its modifier is on the country (the law_camp_mv_modifier self-check's arming)
+		set_variable = { name = te_pa_mvn_$MV$ value = 1 }
+	}
+	change_variable = { name = te_pa_mvt_$MV$ add = te_pa_v_cm_stage }
+}
+
+# An exposed firm's secret money off it (te_pa_cm_stage: what it bought, signed).
+te_pa_mvm_take_one = {
+	if = {
+		limit = { has_variable = te_pa_mvt_$MV$ }
+		change_variable = { name = te_pa_mvt_$MV$ subtract = te_pa_v_cm_stage }
+	}
+}
+
+# The quarter: the total decays, gone within te_pa_camp_mv_floor of 0, and its modifier's multiplier is the total over
+# te_pa_camp_mv_full_units, -1 to 1, a negative one scaled by te_pa_camp_mv_against_scale (so -0.4 to 1 at the present
+# sizes; the generated caller replaces the modifier right after). A total gone takes the
+# firms' secret records for its type with it (te_pa_cmv_<type>): money for and against can cancel to nothing while a
+# firm's secret part is still large, and an exposure taking that part back later would leave a later total of the
+# opposite sign.
+te_pa_mvm_quarter_one = {
+	if = {
+		limit = { has_variable = te_pa_mvt_$MV$ }
+		change_variable = { name = te_pa_mvt_$MV$ multiply = te_pa_camp_mv_keep }
+		if = {
+			limit = {
+				var:te_pa_mvt_$MV$ < te_pa_camp_mv_floor
+				var:te_pa_mvt_$MV$ > te_pa_camp_mv_floor_neg
+			}
+			remove_variable = te_pa_mvt_$MV$
+			te_pa_drop = { VAR = te_pa_mvx_$MV$ }
+			every_company = {
+				limit = { has_variable = te_pa_cmv_$MV$ }
+				remove_variable = te_pa_cmv_$MV$
+			}
+		}
+		else = {
+			set_variable = { name = te_pa_mvx_$MV$ value = var:te_pa_mvt_$MV$ }
+			change_variable = { name = te_pa_mvx_$MV$ divide = te_pa_camp_mv_full_units }
+			clamp_variable = { name = te_pa_mvx_$MV$ max = 1 min = -1 }
+			# Against is weaker than for (the owner, 2026-12-01): the modifier's value is the size for it, so a total
+			# against it is scaled by against / for (te_pa_camp_mv_against_scale), and the full total against reaches
+			# only the size against.
+			if = {
+				limit = { var:te_pa_mvx_$MV$ < 0 }
+				change_variable = { name = te_pa_mvx_$MV$ multiply = te_pa_camp_mv_against_scale }
+			}
+		}
+	}
+	else = {
+		te_pa_drop = { VAR = te_pa_mvx_$MV$ }
+	}
+}
+
+# Company scope, the generated te_pa_gen_cmv_* (one line or branch a type): a firm's secret movement money, signed, kept
+# by the movement it went to or against (te_pa_cmv_<type>, units), so an exposure takes back what it gave.
+# A spend's secret part onto its movement's (scope:te_pa_cm_mv, te_pa_gen_cmv_add; te_pa_cm_hidden staged).
+te_pa_cmv_add_one = {
+	if = {
+		limit = { NOT = { has_variable = te_pa_cmv_$MV$ } }
+		set_variable = { name = te_pa_cmv_$MV$ value = 0 }
+	}
+	change_variable = { name = te_pa_cmv_$MV$ add = te_pa_cm_mv_secret_units }
+}
+
+# Exposed (te_pa_gen_cmv_take, scope:te_pa_home its country): what it bought comes off the movement's total, and the
+# record goes.
+te_pa_cmv_take_one = {
+	if = {
+		limit = { has_variable = te_pa_cmv_$MV$ }
+		save_scope_as = te_pa_cm_take_firm
+		scope:te_pa_home = {
+			set_variable = { name = te_pa_cm_stage value = scope:te_pa_cm_take_firm.var:te_pa_cmv_$MV$ }
+			te_pa_mvm_take_one = { MV = $MV$ }
+			remove_variable = te_pa_cm_stage
+		}
+		remove_variable = te_pa_cmv_$MV$
+	}
+}
+
+# The quarter (te_pa_gen_cmv_quarter): it fades with the total it fed (te_pa_camp_mv_keep).
+te_pa_cmv_quarter_one = {
+	if = {
+		limit = { has_variable = te_pa_cmv_$MV$ }
+		change_variable = { name = te_pa_cmv_$MV$ multiply = te_pa_camp_mv_keep }
+	}
+}
+
+# The record goes (te_pa_gen_cmv_clear: the money faded, the firm cleared).
+te_pa_cmv_clear_one = {
+	te_pa_drop = { VAR = te_pa_cmv_$MV$ }
+}
+
+# Country scope (scope:te_pa_pv_home the country), te_pa_gen_mv_view_rebuild: the Politics section's row for movement
+# type N while the firms' money moves it, a script container with the movement's number and its modifier's signed
+# multiplier.
+te_pa_mv_view_one = {
+	if = {
+		limit = { has_variable = te_pa_mvx_$MV$ }
+		clear_saved_scope = te_pa_pv_new
+		create_container = {
+			tags = { te_pa_mv_row }
+			parent = scope:te_pa_pv_home
+			save_scope_as = te_pa_pv_new
+		}
+		if = {
+			limit = { exists = scope:te_pa_pv_new }
+			scope:te_pa_pv_new = {
+				set_variable = { name = te_pa_pv_mv value = $N$ }
+				set_variable = { name = te_pa_pv_mvx value = scope:te_pa_pv_home.var:te_pa_mvx_$MV$ }
+			}
+			add_to_variable_list = { name = te_pa_mv_view target = scope:te_pa_pv_new }
+		}
+	}
+}
+
+# Country scope, te_pa_pol_refresh (scope:te_pa_pv_home saved): the movement rows again, destroyed and made anew.
+te_pa_mv_view_refresh = {
+	te_pa_mv_view_clear = yes
+	te_pa_gen_mv_view_rebuild = yes
+}
+
+# Country scope. The movement rows go.
+te_pa_mv_view_clear = {
+	if = {
+		limit = { has_variable_list = te_pa_mv_view }
+		every_in_list = {
+			variable = te_pa_mv_view
+			add_to_temporary_list = te_pa_mv_view_gone
+		}
+		every_in_list = {
+			list = te_pa_mv_view_gone
+			destroy_container = yes
+		}
+		clear_variable_list = te_pa_mv_view
+	}
+}
+
+# ---------------------------------------------------------------------------
+# The petition (te_pa_politics_effects.txt calls these)
+# ---------------------------------------------------------------------------
+
+# Company scope, the petitioner, as its record opens (te_pa_pt_open): its campaign becomes the petition and ends with no
+# line of its own (line 30 is the petition's).
+te_pa_camp_to_petition = {
+	te_pa_camp_drop = yes
+}
+
+# Country scope, a petition's answer (te_pa_answer_law_grant, _stand, _refuse; the record still open): a petition for a
+# law starts the country's wait before the next (L4), however it was answered.
+te_pa_pt_law_answered = {
+	if = {
+		limit = { te_pa_pt_asks_law = yes }
+		set_variable = { name = te_pa_pt_law_last value = te_history_month_index }
+	}
+}
+
+# Country scope, the record open (te_pa_pt_open, te_pa_pt_monthly, te_pa.4's immediate): the movement with most support
+# that stands against the petition's law, and its mood, for the petition box and te_pa.4 (the chance and whether one
+# would backfire are read live there: te_pa_gen_pt_chance, te_pa_pt_backfires_value).
+te_pa_pt_read = {
+	set_variable = { name = te_pa_pt_opp_mv value = 0 }
+	set_variable = { name = te_pa_pt_opp_mood value = 0 }
+	if = {
+		limit = { te_pa_pt_asks_law = yes }
+		te_pa_gen_pt_mv_against = { TEST = te_pa_mv_counts SAVE = te_pa_pt_opp }
+		if = {
+			limit = { exists = scope:te_pa_pt_opp }
+			scope:te_pa_pt_opp = {
+				save_scope_value_as = { name = te_pa_pt_opp_n value = te_pa_gen_mv_n }
+				save_scope_value_as = { name = te_pa_pt_opp_m value = te_pa_mv_mood_value }
+			}
+			set_variable = { name = te_pa_pt_opp_mv value = scope:te_pa_pt_opp_n }
+			set_variable = { name = te_pa_pt_opp_mood value = scope:te_pa_pt_opp_m }
+		}
+	}
+}
+
+# ---------------------------------------------------------------------------
+# The rule off and on, and the clear
+# ---------------------------------------------------------------------------
+
+# Country scope, te_pa_resume (scope:te_pa_home saved, te_pa_off_gap the months the rule was off): the country's wait
+# between law petitions and each campaign's start move on by the months off, so the wait has the months left it had
+# when the rule went off.
+te_pa_camp_resume = {
+	te_pa_month_shift = { VAR = te_pa_pt_law_last }
+	every_company = {
+		limit = { has_variable = te_pa_camp_month }
+		te_pa_month_shift = { VAR = te_pa_camp_month }
+	}
+}
+
+# Company scope, te_pa_politics_clear (the company disbanded; scope:te_pa_home its country): its campaign and what it
+# would petition for go.
+te_pa_camp_clear = {
+	te_pa_camp_drop = yes
+	te_pa_drop = { VAR = te_pa_want_law }
+	te_pa_drop = { VAR = te_pa_want_ask }
+	# its records of secret movement money (what it gave stays in the totals and fades)
+	te_pa_gen_cmv_clear = yes
+}
+
+# Country scope, te_pa_politics_teardown (the rule switched off): every movement money modifier off and the Politics
+# section's movement rows gone. The totals stay, so switching the rule back on re-applies the modifiers at the next
+# quarter, as patronage's are.
+te_pa_camp_teardown = {
+	te_pa_gen_mvm_remove_all = yes
+	te_pa_mv_view_clear = yes
+}
+
+# ---------------------------------------------------------------------------
+# The row (te_pa_row_sync): the campaign as the firm's page shows it
+# ---------------------------------------------------------------------------
+
+# Company scope, te_pa_row_sync (before it copies the row): what the page shows of its campaign that is not a variable
+# of the campaign itself, written on the firm for the row's copy (te_pa_r_camp_*, 0 while it does not campaign): what
+# holds it from a petition (te_pa_camp_status_value), the months of its country's wait left, the months it has
+# campaigned, and whether its money backs it (te_pa_camp_money_value; L7: none where private ownership has ended).
+te_pa_camp_row_sync = {
+	te_pa_drop = { VAR = te_pa_camp_status_shown }
+	te_pa_drop = { VAR = te_pa_camp_gap_shown }
+	te_pa_drop = { VAR = te_pa_camp_months_shown }
+	te_pa_drop = { VAR = te_pa_camp_money_shown }
+	if = {
+		limit = { has_variable = te_pa_camp_law }
+		set_variable = { name = te_pa_camp_status_shown value = te_pa_camp_status_value }
+		set_variable = { name = te_pa_camp_gap_shown value = te_pa_camp_gap_left_value }
+		set_variable = { name = te_pa_camp_months_shown value = te_pa_camp_months_value }
+		set_variable = { name = te_pa_camp_money_shown value = te_pa_camp_money_value }
+	}
+}

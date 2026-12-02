@@ -82,6 +82,7 @@ REPLACE:building_synthetics_plant = {
 			}
 			add = 2500
 		}
+		add = te_pa_gen_ai_pull_building_synthetics_plant  # a concession's pull in this state (gen_pa_concession_pull.py)
 	}
 
 	possible = {
@@ -145,6 +146,7 @@ REPLACE:building_electrics_industry = {
 			}
 			add = 2500
 		}
+		add = te_pa_gen_ai_pull_building_electrics_industry  # a concession's pull in this state (gen_pa_concession_pull.py)
 	}
 
 	possible = {
@@ -180,7 +182,7 @@ INJECT:building_power_plant = {
 		state = { rt_fossil_construction_allowed_here = yes }
 	}
 
-	# AI coverage (#1822): vanilla 1.15.1's ai_value restated, with one change. Vanilla adds 4000
+	# AI coverage (#1822): vanilla 1.15.3's ai_value restated, with one change. Vanilla adds 4000
 	# in a state with no building_power_plant built or under way; the test is now "nothing here
 	# makes Electricity" (te_state_has_a_power_plant: any plant, a Grid Transfer Station, a company
 	# power station), so a state that already has power no longer draws a coal plant for the
@@ -208,6 +210,19 @@ INJECT:building_power_plant = {
 			}
 			add = 2500
 		}
+
+		# Favor industrialized and populous states, where electricity demand will follow (vanilla 1.15.3)
+		add = {
+			value = "state_has_building_group_levels(bg_manufacturing)"
+			multiply = 100
+			multiply = {
+				value = state_population
+				divide = 1000000
+				max = 2
+			}
+			max = 8000
+		}
+		add = te_pa_gen_ai_pull_building_power_plant  # a concession's pull in this state (gen_pa_concession_pull.py)
 	}
 }
 
@@ -248,6 +263,7 @@ REPLACE:building_automotive_industry = {
 			}
 			add = 2500
 		}
+		add = te_pa_gen_ai_pull_building_automotive_industry  # a concession's pull in this state (gen_pa_concession_pull.py)
 	}
 
 	possible = {
@@ -411,6 +427,13 @@ REPLACE_OR_CREATE:building_space_elevator = {
 	}
 	ownership_type = self
 	background = "gfx/interface/icons/building_icons/backgrounds/building_panel_bg_monuments.dds"
+
+	# Private Actors (second pass § 6.5): the engine's base, and a concession's pull in this state
+	# (gen_pa_concession_pull.py)
+	ai_value = {
+		value = te_pa_gen_ai_base_value
+		add = te_pa_gen_ai_pull_building_space_elevator
+	}
 }
 
 REPLACE_OR_CREATE:building_space_mine = {
@@ -446,6 +469,13 @@ REPLACE_OR_CREATE:building_space_mine = {
 	}
 	ownership_type = self
 	background = "gfx/interface/icons/building_icons/backgrounds/building_panel_bg_monuments.dds"
+
+	# Private Actors (second pass § 6.5): the engine's base, and a concession's pull in this state
+	# (gen_pa_concession_pull.py)
+	ai_value = {
+		value = te_pa_gen_ai_base_value
+		add = te_pa_gen_ai_pull_building_space_mine
+	}
 }
 
 # The Resort Colony (#1948, docs/superpowers/specs/2026-11-21-resort-colony-building-design.md):
@@ -484,6 +514,13 @@ REPLACE_OR_CREATE:building_space_resort = {
 	}
 	ownership_type = self
 	background = "gfx/interface/icons/building_icons/backgrounds/building_panel_bg_monuments.dds"
+
+	# Private Actors (second pass § 6.5): the engine's base, and a concession's pull in this state
+	# (gen_pa_concession_pull.py)
+	ai_value = {
+		value = te_pa_gen_ai_base_value
+		add = te_pa_gen_ai_pull_building_space_resort
+	}
 }
 
 INJECT:building_university = {
@@ -1072,6 +1109,13 @@ REPLACE_OR_CREATE:building_mind_upload_nexus = {
 	}
 	ownership_type = self
 	background = "gfx/interface/icons/building_icons/backgrounds/building_panel_bg_monuments.dds"
+
+	# Private Actors (second pass § 6.5): the engine's base, and a concession's pull in this state
+	# (gen_pa_concession_pull.py)
+	ai_value = {
+		value = te_pa_gen_ai_base_value
+		add = te_pa_gen_ai_pull_building_mind_upload_nexus
+	}
 }
 #==================================================
 # Antimatter Facility Buildings
@@ -1291,6 +1335,13 @@ REPLACE_OR_CREATE:building_nanofabrication_center = {
 	}
 	ownership_type = self
 	background = "gfx/interface/icons/building_icons/backgrounds/building_panel_bg_monuments.dds"
+
+	# Private Actors (second pass § 6.5): the engine's base, and a concession's pull in this state
+	# (gen_pa_concession_pull.py)
+	ai_value = {
+		value = te_pa_gen_ai_base_value
+		add = te_pa_gen_ai_pull_building_nanofabrication_center
+	}
 }
 
 #==================================================

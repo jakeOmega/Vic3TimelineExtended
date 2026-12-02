@@ -1,0 +1,348 @@
+﻿# Private Actors, the petition for investment rights: the triggers (docs/systems/mod_systems/private_actors.md; second
+# pass spec § 6.5, "The petition for investment rights"; the Concessions track's plan, Task C5). The effects are
+# te_pa_rights_effects.txt's, the numbers te_pa_rights_values.txt's.
+
+# Kind rights (code 6), at the firm's turn (scope:te_pa_firm the firm, scope:te_pa_home its country), in Cheaper Inputs'
+# list after the law's and in Dominance's after the charter's: the frame's slot is open, the firm could open a
+# concession but for money (its goal, room, not retrenching, private ownership at home, the wait since its last look
+# over), its last search kept an ask (te_pa_cn_ask: the best site it found with no legal basis, C2), it holds no pledge
+# of rights already, the wait since a refusal is over, and the ask is still a foreign country's state whose host could
+# grant a basis (te_pa_cn_ask_ok: a country, not closed to the home, its grantor able to grant). A hard ask passes the
+# floor only when the firm presses for it (te_pa_rp_floor_ok, the third pass's R3). The ask may be two years old: the
+# declaring effect reads its basis and its host again before it nominates.
+te_pa_can_declare_rights = {
+	te_pa_move_open = yes
+	te_pa_can_open_concession_but_money = yes
+	has_variable = te_pa_cn_ask
+	NOT = { has_variable = te_pa_rp_state }
+	te_pa_wait_over = { VAR = te_pa_rights_again }
+	var:te_pa_cn_ask ?= {
+		exists = owner
+		NOT = { owner = scope:te_pa_home }
+		te_pa_cn_ask_ok = yes
+	}
+	te_pa_rp_floor_ok = yes
+}
+
+# Company scope, the turn (scope:te_pa_home). The third pass's floor (R3): an ask whose reach is below
+# te_pa_rp_reach_hard (a major power a great power shelters, a great power) is declared only when the firm's goal score
+# is at least te_pa_rp_hard_score. A soft cap, never a ban: a firm pressed hard enough still asks. An ask for a
+# concession the firm holds already whose basis has gone (te_pa_cn_ask_held, its quarter's) is exempt: it petitions to
+# restore what it holds whatever the reach.
+te_pa_rp_floor_ok = {
+	OR = {
+		var:te_pa_cn_ask_held ?= 1
+		te_pa_goal_score_value >= te_pa_rp_hard_score
+		var:te_pa_cn_ask ?= { te_pa_cn_ask_reach >= te_pa_rp_reach_hard }
+	}
+}
+
+# Company scope (scope:te_pa_home; scope:te_pa_rp_host_now the state's owner now, saved by the caller). The state is
+# still a foreign country's that could grant a basis: owned, not by the home, not by a decentralized nation (plan P23:
+# the frontier's basis is the home's own law). Grant pledges nothing otherwise.
+te_pa_rp_host_ok = {
+	exists = scope:te_pa_rp_host_now
+	scope:te_pa_rp_host_now = {
+		NOT = { this = scope:te_pa_home }
+		NOT = { is_country_type = decentralized }
+	}
+}
+
+# Company scope, a firm holding a pledge (scope:te_pa_rp_st its state and scope:te_pa_rp_host_now the host it was
+# given about, both saved from the pledge by te_pa_rights_pledge_monthly). The state is still the host's: otherwise the
+# pledge lapses (line 164). Each child is read only once the one before it holds.
+te_pa_rp_stands = {
+	exists = scope:te_pa_rp_st
+	exists = scope:te_pa_rp_host_now
+	scope:te_pa_rp_st = { owner ?= scope:te_pa_rp_host_now }
+}
+
+# Company scope (scope:te_pa_home the firm's home, an AI's; scope:te_pa_rp_host_now the host, scope:te_pa_rp_grantor its
+# grantor, the host itself or its top overlord: te_pa_rp_grantor_save). The home's government can make the investment
+# rights treaty for a pledge itself, from script (P22), with the grantor (the third pass, R2: a puppet's rights are its
+# overlord's to grant): the host is a foreign country's state still (te_pa_rp_host_ok's reading, never the home's), the
+# grantor is an AI's too, since a player's government is never bound by script (it negotiates its own treaties: an AI
+# home whose firm asks for rights a player would grant signs nothing); neither the host nor the grantor is closed to the
+# home (te_pa_cn_host_closed: a basis there would open nothing) nor at war with it; and the engine would make the treaty
+# (a can_create_treaty identical to te_pa_rights_ai_treaty's create_treaty, so the engine's own gates decide: the
+# article's possible and can_ratify, no subject of the home, an interest in the grantor's capital region, no such
+# article between them already). The AI's answer (te_pa_ai_withhold_rights), its Grant and each month of its pledge
+# (te_pa_rights_pledge_monthly) read it.
+te_pa_rp_treaty_ok = {
+	exists = scope:te_pa_rp_host_now
+	exists = scope:te_pa_rp_grantor
+	scope:te_pa_rp_host_now = {
+		NOT = { te_pa_cn_host_closed = { HOME = scope:te_pa_home } }
+		NOT = { has_war_with = scope:te_pa_home }
+	}
+	scope:te_pa_rp_grantor = {
+		NOT = { this = scope:te_pa_home }
+		is_ai = yes
+		NOT = { te_pa_cn_host_closed = { HOME = scope:te_pa_home } }
+		NOT = { has_war_with = scope:te_pa_home }
+	}
+	# Keep identical to the create_treaty in te_pa_rights_ai_treaty (te_pa_rights_effects.txt).
+	can_create_treaty = {
+		first_country = scope:te_pa_rp_grantor
+		second_country = scope:te_pa_home
+		is_draft = no
+		binding_period = { years = 5 }
+		articles_to_create = {
+			{
+				article = foreign_investment_rights
+				source_country = scope:te_pa_rp_grantor
+				target_country = scope:te_pa_home
+			}
+		}
+	}
+}
+
+# ---------------------------------------------------------------------------
+# The grantor and the reach (the third pass's rights track, R2 and R3; docs/systems/mod_systems/private_actors.md
+# § Legal Bases and Privilege). The numbers are te_pa_rights_values.txt's.
+# ---------------------------------------------------------------------------
+#
+# The grantor of a foreign state is the country that can grant the firm's home investment rights there: its owner,
+# where the owner conducts its own diplomacy (a country no one's subject, or a subject permitted its own diplomatic
+# plays: vanilla's protectorate, tributary, dominion and chartered company); otherwise the owner's top overlord (a
+# puppet, vassal, colony, personal union or crown land). Vanilla's foreign_investment_rights article requires both
+# parties to be permitted aggressive diplomatic plays (its requirement_to_maintain, "DIPLOMATIC_AUTONOMY"), so a puppet
+# can grant nothing itself, and the overlord's grant covers it (te_pa_cn_rights_via_overlord). A self-governing subject
+# may grant its own unless its top overlord already has (the article's possible), and either grant counts as basis 2.
+# The grantor is read live from the state every time (te_pa_rp_grantor_save; te_pa_rp_word_is): a host that changes
+# overlord changes grantor.
+
+# Country scope, a host. It grants investment rights itself.
+te_pa_rp_grants_itself = {
+	OR = {
+		is_subject = no
+		aggressive_diplomatic_plays_permitted = yes
+	}
+}
+
+# State scope (scope:te_pa_home). Its grantor could grant the home rights: a country neither the home (a subject of the
+# home or of its subjects is basis 1, so there is nothing to ask) nor closed to it (te_pa_cn_host_closed: by law or an
+# embargo, it grants nothing).
+te_pa_rp_grantor_open = {
+	owner ?= {
+		OR = {
+			AND = {
+				te_pa_rp_grants_itself = yes
+				NOT = { this = scope:te_pa_home }
+				NOT = { te_pa_cn_host_closed = { HOME = scope:te_pa_home } }
+			}
+			AND = {
+				te_pa_rp_grants_itself = no
+				top_overlord ?= {
+					NOT = { this = scope:te_pa_home }
+					NOT = { te_pa_cn_host_closed = { HOME = scope:te_pa_home } }
+				}
+			}
+		}
+	}
+}
+
+# The reach's terms, each in country scope on a grantor, HOME the firm's home (a saved scope, or root where a
+# customizable localization's country is the home). Hostility is deliberately not a term: a hostile weak country stays
+# a target, which gives a reason to force it open (the owner, 2026-11-30).
+
+# The grantor outranks the home.
+te_pa_rp_g_outranks = {
+	country_rank > $HOME$.country_rank
+}
+
+# The grantor is of the home's rank.
+te_pa_rp_g_peer = {
+	NOT = { country_rank > $HOME$.country_rank }
+	NOT = { country_rank < $HOME$.country_rank }
+}
+
+# A power bloc shelters the grantor from the home: it is in a bloc the home is not in, which it leads or whose leader is
+# of the home's rank or above. A bloc the home shares is no shelter against it (the AI's lean counts a shared bloc
+# toward a grant instead).
+te_pa_rp_g_bloc_shelter = {
+	is_in_power_bloc = yes
+	power_bloc ?= {
+		NOT = { any_power_bloc_member = { this = $HOME$ } }
+	}
+	OR = {
+		is_power_bloc_leader = yes
+		power_bloc ?= {
+			power_bloc_leader ?= { country_rank >= $HOME$.country_rank }
+		}
+	}
+}
+
+# A great power other than the home shelters the grantor: an alliance or a defensive pact with one, or one's guarantee
+# of its independence (the article's target the grantor), in a treaty that does not bind the home.
+te_pa_rp_g_pact_shelter = {
+	save_temporary_scope_as = te_pa_rp_g_t
+	any_scope_treaty = {
+		NOT = { binds = $HOME$ }
+		any_scope_article = {
+			OR = {
+				has_type = alliance
+				has_type = defensive_pact
+				AND = {
+					has_type = guarantee_independence
+					target_country = scope:te_pa_rp_g_t
+				}
+			}
+			OR = {
+				first_country ?= { te_pa_rp_shield_gp = yes }
+				second_country ?= { te_pa_rp_shield_gp = yes }
+			}
+		}
+	}
+}
+
+# Country scope, a party to a treaty of scope:te_pa_rp_g_t's: a great power that is not the grantor itself.
+te_pa_rp_shield_gp = {
+	NOT = { this = scope:te_pa_rp_g_t }
+	country_rank >= rank_value:great_power
+}
+
+te_pa_rp_g_sheltered = {
+	OR = {
+		te_pa_rp_g_bloc_shelter = { HOME = $HOME$ }
+		te_pa_rp_g_pact_shelter = { HOME = $HOME$ }
+	}
+}
+
+# The home holds no interest in the grantor's capital region at the tier vanilla's article needs to be ratified
+# (can_ratify: interest_tier_effect_can_sign_foreign_investment_rights_min_tier), read as vanilla reads it, the
+# capital's region through prev. A grantor with no capital reads none.
+te_pa_rp_g_no_interest = {
+	capital ?= {
+		$HOME$ = {
+			NOT = {
+				has_strategic_region_interest_tier = {
+					strategic_region = prev.region
+					value >= interest_tier_effect_can_sign_foreign_investment_rights_min_tier
+				}
+			}
+		}
+	}
+}
+
+# The reach in a word (R4): the first that holds, the hardest obstacle first, read on the grantor. Each is one branch of
+# te_pa_rp_word_value's code and of the customizable localizations that print the word (te_pa_custom_loc.txt):
+#   leads (5)     the grantor leads a power bloc the home is not in
+#   sheltered (4) a bloc it is in, led by another of the home's rank or above, the home not a member
+#   pact (6)      a great power's alliance, defensive pact or guarantee
+#   outranks (2)  of higher rank than the home
+#   interest (7)  no interest of the home's in its capital region at the tier the treaty needs
+#   peer (3)      of the home's rank
+#   within (1)    none of these
+te_pa_rp_g_word_leads = {
+	te_pa_rp_g_bloc_shelter = { HOME = $HOME$ }
+	is_power_bloc_leader = yes
+}
+te_pa_rp_g_word_sheltered = {
+	te_pa_rp_g_bloc_shelter = { HOME = $HOME$ }
+	is_power_bloc_leader = no
+}
+te_pa_rp_g_word_pact = {
+	NOT = { te_pa_rp_g_bloc_shelter = { HOME = $HOME$ } }
+	te_pa_rp_g_pact_shelter = { HOME = $HOME$ }
+}
+te_pa_rp_g_word_outranks = {
+	NOT = { te_pa_rp_g_sheltered = { HOME = $HOME$ } }
+	te_pa_rp_g_outranks = { HOME = $HOME$ }
+}
+te_pa_rp_g_word_interest = {
+	NOT = { te_pa_rp_g_sheltered = { HOME = $HOME$ } }
+	NOT = { te_pa_rp_g_outranks = { HOME = $HOME$ } }
+	te_pa_rp_g_no_interest = { HOME = $HOME$ }
+}
+te_pa_rp_g_word_peer = {
+	NOT = { te_pa_rp_g_sheltered = { HOME = $HOME$ } }
+	te_pa_rp_g_peer = { HOME = $HOME$ }
+	NOT = { te_pa_rp_g_no_interest = { HOME = $HOME$ } }
+}
+te_pa_rp_g_word_within = {
+	NOT = { te_pa_rp_g_sheltered = { HOME = $HOME$ } }
+	NOT = { te_pa_rp_g_outranks = { HOME = $HOME$ } }
+	NOT = { te_pa_rp_g_peer = { HOME = $HOME$ } }
+	NOT = { te_pa_rp_g_no_interest = { HOME = $HOME$ } }
+}
+
+# State scope, a foreign state. WORD (one of the seven above) is the reach's word for HOME, read on the state's grantor
+# live: its owner where it grants itself, else the owner's top overlord.
+te_pa_rp_word_is = {
+	owner ?= {
+		OR = {
+			AND = {
+				te_pa_rp_grants_itself = yes
+				te_pa_rp_g_word_$WORD$ = { HOME = $HOME$ }
+			}
+			AND = {
+				te_pa_rp_grants_itself = no
+				top_overlord ?= { te_pa_rp_g_word_$WORD$ = { HOME = $HOME$ } }
+			}
+		}
+	}
+}
+
+# State scope. Its grantor is its owner's top overlord, not the owner (a subject with no diplomacy of its own): the
+# surfaces' "through its overlord".
+te_pa_rp_via_overlord = {
+	owner ?= { te_pa_rp_grants_itself = no }
+}
+
+# Any scope whose root is the home: STATE (a scope token read from there: var:te_pa_move_target in the petition box's
+# customizable localization, scope:te_pa_mv_target in te_pa.160's description) is still a foreign country's, and WORD is
+# its reach's word for the home, read live.
+te_pa_rp_word_at = {
+	$STATE$ ?= {
+		exists = owner
+		NOT = { owner = root }
+		te_pa_rp_word_is = { HOME = root WORD = $WORD$ }
+	}
+}
+
+# Any scope whose root is the home: STATE is still a foreign country's, and its grantor is its owner's top overlord.
+te_pa_rp_via_at = {
+	$STATE$ ?= {
+		exists = owner
+		NOT = { owner = root }
+		te_pa_rp_via_overlord = yes
+	}
+}
+
+# Container scope, a firm's row (te_pa_row_sync's copies of its pledge): the grantor the pledge last read is not the
+# host, so the firm's page says "through its overlord".
+te_pa_rp_row_is_via = {
+	has_variable = te_pa_r_rp_grantor
+	has_variable = te_pa_r_rp_host
+	NOT = { var:te_pa_r_rp_grantor = var:te_pa_r_rp_host }
+}
+
+# ---------------------------------------------------------------------------
+# Corporate Concessions' AI (104_corporate_concessions.txt; the Concessions track, Task C6): its company filter and
+# the receiving side's score save scope:te_pa_home (the firm's home), scope:te_pa_cn_bhost (the granting country) and,
+# for the second, scope:te_pa_cn_firm (the named firm) as temporary scopes, and read these, so the article reads the
+# bases as the concession does (te_pa_abroad_triggers.txt).
+# ---------------------------------------------------------------------------
+
+# The home can already invest in the host: the host is its subject, granted it investment rights, or shares a bloc
+# that opens it (bases 1-3, which license real investment and come before Corporate Concessions in the code). An
+# article for one of its firms would then add nothing. The open world (basis 5) is not here: the article comes before
+# it, with a higher ceiling.
+te_pa_cc_home_invests = {
+	OR = {
+		te_pa_cn_b_subject = yes
+		te_pa_cn_b_treaty = yes
+		te_pa_cn_b_bloc = yes
+	}
+}
+
+# The firm wants in at the host: its last search's ask (C2's te_pa_cn_ask_host, the best site it found with no legal
+# basis) is a state of the host, or it holds a concession in one of the host's states already (te_pa_cn_holds_firm,
+# which reads scope:te_pa_cn_firm and scope:te_pa_home).
+te_pa_cc_firm_wants_in = {
+	OR = {
+		scope:te_pa_cn_firm = { var:te_pa_cn_ask_host ?= scope:te_pa_cn_bhost }
+		scope:te_pa_cn_bhost = { any_scope_state = { te_pa_cn_holds_firm = yes } }
+	}
+}

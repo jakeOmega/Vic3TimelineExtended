@@ -62,6 +62,11 @@ GENERATED = {
 }
 
 
+# The modifier an option of the founding or discovery events records: its call of sr_site_choose_spec or
+# sr_site_choose_disc (gen_solar_sites.choose_call) names it first, as MOD.
+CHOSEN = r"\bsr_site_choose_(?:spec|disc) = \{ MOD = (\w+) "
+
+
 class TableTest(unittest.TestCase):
     """The table is the script's own."""
 
@@ -72,8 +77,10 @@ class TableTest(unittest.TestCase):
                 start = events.index(f"space_race_colony_events.{site.event} = {{")
                 nxt = events.find("\nspace_race_colony_events.", start + 10)
                 body = events[start:nxt if nxt > 0 else len(events)]
-                granted = re.findall(r"sr_site_choose_(\w+) = yes", body)
+                granted = re.findall(CHOSEN, body)
                 self.assertEqual(tuple(granted), gss.spec_modifiers(site))
+                for modifier in granted:
+                    self.assertIn(gss.choose_call(modifier), body)
 
     def test_every_specialization_modifier_is_a_site_s(self):
         modifiers = _raw("common", "static_modifiers", "space_race_modifiers.txt")
@@ -101,7 +108,7 @@ class TableTest(unittest.TestCase):
                            _raw("common", "scripted_effects", "space_race_discovery_effects.txt"))
         self.assertEqual(sorted(seeded), sorted(rolls))
         self.assertEqual(len(seeded), len(set(seeded)))
-        outcomes = set(re.findall(r"sr_site_choose_(sr_discovery_\w+) = yes", _raw("events", "space_race_discovery_events.txt")))
+        outcomes = set(re.findall(CHOSEN, _raw("events", "space_race_discovery_events.txt")))
         table = {m for d in seeded for m in gss.discovery_modifiers(d)}
         self.assertEqual(table, outcomes)
 
@@ -163,7 +170,7 @@ class GeneratedFilesTest(unittest.TestCase):
         initialized = {"sr_colonization_stage"}
         for path in (gss.EFFECTS_OUT, gss.TRIGGERS_OUT, gss.VALUES_OUT, gss.DISPLAY_OUT):
             text = _strip(_raw(str(path)))
-            for m in re.finditer(r"global_var:(\w+)", text):
+            for m in re.finditer(r"global_var:([\w$]+)", text):
                 var = m.group(1)
                 if var in initialized:
                     continue
@@ -185,21 +192,28 @@ class RecordTest(unittest.TestCase):
 
     def test_every_world_has_its_blocks(self):
         for site in gss.SITES:
-            for kind in ("sync", "mirror_on", "unmirror", "release", "transfer", "monthly"):
+            for kind in ("mirror_on", "unmirror", "release", "monthly"):
                 with self.subTest(site=site.key, kind=kind):
                     self.assertRegex(self.effects, rf"(?m)^sr_site_{kind}_{site.key} = \{{")
+        # The projection and the transfer are the same at every world: one each.
+        for name in ("sr_site_sync", "sr_site_transfer"):
+            with self.subTest(effect=name):
+                self.assertEqual(len(re.findall(rf"(?m)^{name} = \{{", self.effects)), 1)
 
     def test_every_granted_modifier_has_a_dispatcher(self):
         events = _raw("events", "space_race_colony_events.txt") + _raw("events", "space_race_discovery_events.txt")
-        granted = set(re.findall(r"sr_site_choose_(\w+) = yes", events))
+        granted = set(re.findall(CHOSEN, events))
         self.assertEqual(len(granted), 120)
-        dispatched = set(re.findall(r"(?m)^sr_site_choose_(\w+) = \{", self.effects))
-        self.assertEqual(granted, dispatched)
+        # Two dispatchers, a specialization's and a discovery outcome's, not one per modifier.
+        self.assertEqual(re.findall(r"(?m)^(sr_site_choose_\w+) = \{", self.effects),
+                         ["sr_site_choose_spec", "sr_site_choose_disc"])
         self.assertNotIn("sr_grant_colony_modifier", events + _raw("common", "scripted_effects", "space_race_effects.txt"))
         discoveries = {m for s in gss.SITES for d in s.discoveries for m in gss.discovery_modifiers(d)}
         for modifier in granted:
-            body = _block(self.effects, f"sr_site_choose_{modifier}")
+            call = gss.choose_call(modifier)
+            body = gss.effect_body(self.effects, call)
             with self.subTest(modifier=modifier):
+                self.assertIn(call, events)
                 # The option's tooltip shows the modifier the entry then declares (a
                 # preview: has_modifier can't see a declared one, and nothing adds it);
                 # the record, the held mark and the sync are bookkeeping, hidden. A
@@ -213,7 +227,7 @@ class RecordTest(unittest.TestCase):
                 self.assertTrue(body.strip().startswith(preview))
                 hidden = _block(body, "hidden_effect")
                 self.assertIn(f"set_variable = {{ name = {modifier}_held value = yes }}", hidden)
-                self.assertRegex(hidden, r"sr_site_sync_\w+ = yes\s*$")
+                self.assertRegex(hidden, r"sr_site_sync = \{ KEY = \w+ \}\s*$")
                 self.assertNotIn("_mult", body)
 
     def test_the_draw_names_the_holder_after_the_claim(self):
@@ -222,7 +236,7 @@ class RecordTest(unittest.TestCase):
             with self.subTest(site=site.key):
                 claim = f"set_global_variable = {{ name = sr_colony_{site.key} value = yes }}"
                 holder = f"set_global_variable = {{ name = sr_site_holder_{site.key} value = root }}"
-                sync = f"sr_site_sync_{site.key} = yes"
+                sync = gss.sync_call(site.key)
                 self.assertIn(claim, draw)
                 self.assertLess(draw.index(claim), draw.index(holder))
                 self.assertLess(draw.index(holder), draw.index(sync))
@@ -253,7 +267,7 @@ class RecordTest(unittest.TestCase):
 
     def test_the_sync_takes_the_world_from_the_old_mirror_first(self):
         for site in gss.SITES:
-            body = _block(self.effects, f"sr_site_sync_{site.key}")
+            body = gss.effect_body(self.effects, gss.sync_call(site.key))
             with self.subTest(site=site.key):
                 self.assertLess(body.index(f"sr_site_unmirror_{site.key} = yes"),
                                 body.index(f"sr_site_mirror_on_{site.key} = yes"))
@@ -275,13 +289,13 @@ class RecordTest(unittest.TestCase):
                 self.assertIn(f"set_global_variable = {{ name = sr_site_region_{site.key} value = capital.state_region }}", body)
                 self.assertIn("sr_site_can_hold = yes", body)
                 self.assertIn("order_by = state_population", body)
-                self.assertIn(f"sr_site_transfer_{site.key} = {{ CAUSE = heir }}", body)
+                self.assertIn(gss.transfer_call(site, "heir"), body)
                 self.assertIn(f"sr_site_release_{site.key} = yes", body)
         hold = _block(_raw("common", "scripted_triggers", "sr_site_triggers.txt"), "sr_site_can_hold")
         self.assertIn("NOT = { is_country_type = decentralized }", hold)
 
     def test_every_transfer_cause_has_both_sides(self):
-        causes = set(re.findall(r"sr_site_transfer_\w+ = \{ CAUSE = (\w+) \}", self.effects))
+        causes = set(re.findall(r"sr_site_transfer = \{ KEY = \w+ INDEX = \d+ CAUSE = (\w+) \}", self.effects))
         self.assertEqual(causes, {"treaty", "heir", "quiet"})
         for cause in causes:
             for side in ("gained", "lost"):
@@ -378,9 +392,11 @@ class FirstLunarColonyTest(unittest.TestCase):
             with self.subTest(site=k):
                 self.assertEqual(found.count(call), 1 if site in gss.LUNAR else 0)
                 if site in gss.LUNAR:
-                    self.assertLess(found.index(f"sr_site_sync_{k} = yes"), found.index(call))
-                for other in ("transfer", "release", "sync", "monthly"):
+                    self.assertLess(found.index(gss.sync_call(k)), found.index(call))
+                for other in ("release", "monthly"):
                     self.assertNotIn(call, _block(self.effects, f"sr_site_{other}_{k}"))
+                for other in (gss.transfer_call(site, "heir"), gss.sync_call(k)):
+                    self.assertNotIn(call, gss.effect_body(self.effects, other))
         # Every lunar draw branch, the released ones under later stages too.
         draw = _block(self.effects, "sr_establish_colony_effect")
         branches = re.findall(r"set_global_variable = \{ name = sr_colony_(\w+) value = yes \}(.*?)trigger_event",
@@ -391,7 +407,7 @@ class FirstLunarColonyTest(unittest.TestCase):
             with self.subTest(branch=key):
                 self.assertEqual(body.count(call), 1 if key in lunar else 0)
                 if key in lunar:
-                    self.assertLess(body.index(f"sr_site_sync_{key} = yes"), body.index(call))
+                    self.assertLess(body.index(gss.sync_call(key)), body.index(call))
 
     def test_the_bookkeeping_is_the_moon_base_s_without_the_cost_repost(self):
         body = _block(self.space, "sr_lunar_colony_founded")
@@ -404,7 +420,7 @@ class FirstLunarColonyTest(unittest.TestCase):
             self.assertIn(line, body)
         # sr_was_first_moon_base, which .6's text reads, is set before the event.
         self.assertLess(body.index("sr_was_first_moon_base value = yes"), body.index("space_race_events.6"))
-        for repost in ("sr_refresh_milestone_statuses", "sr_complete_milestone_effect", "sr_apply_moon_base_reward"):
+        for repost in ("sr_refresh_milestone_statuses", "sr_complete_milestone_effect", "sr_apply_milestone_reward_base"):
             self.assertNotIn(repost, body)
 
     def test_event_6_pays_the_reward_in_its_one_option(self):
@@ -414,7 +430,7 @@ class FirstLunarColonyTest(unittest.TestCase):
         self.assertEqual(len(options), 1)
         option = _block(event, "option")
         self.assertIn("default_option = yes", option)
-        self.assertIn("sr_apply_moon_base_reward = yes", option)
+        self.assertIn("sr_apply_milestone_reward_base = { MILESTONE = moon_base }", option)
         self.assertIn('lunar_base_dome.dds', event)
         self.assertNotIn("sr_moon_base_scientific", event)
 
@@ -537,7 +553,7 @@ class LunarMoonByChoiceTest(unittest.TestCase):
         entry = _strip(_raw("common", "journal_entries", "je_space_race.txt"))
         pulse = _block(_block(entry, "je_space_race_solar_colonization"), "on_monthly_pulse")
         done = pulse[pulse.index("has_global_variable = sr_all_colonies_complete"):]
-        done = done[:done.index("sr_complete_milestone_effect = yes")]
+        done = done[:done.index("sr_refresh_milestone_statuses = yes")]
         self.assertRegex(done, r"OR = \{\s*NOT = \{ has_variable = sr_colonization_resumed \}\s*"
                                r"NOT = \{ sr_sites_lunar_open = yes \}\s*\}")
         # The record alone: the entry declares Interplanetary Trade Networks from
@@ -616,7 +632,7 @@ class CedeColonyTest(unittest.TestCase):
                 self.assertIn("always = no", _block(body, "potential"))
                 self.assertIn(f"scope:input = bt:{building} global_var:sr_site_holder_{site.key} ?= root", valid)
                 self.assertIn(f"input_building_type ?= bt:{building}", apply)
-                self.assertIn(f"sr_site_transfer_{site.key} = {{ CAUSE = treaty }}", apply)
+                self.assertIn(gss.transfer_call(site, "treaty"), apply)
 
 
 def _gui_type(gui, name):
@@ -771,9 +787,14 @@ class FleetTest(unittest.TestCase):
         for site in gss.SITES:
             k = site.key
             with self.subTest(site=k):
-                for kind in ("found", "dispatch", "found_now", "arrive", "note_inbound"):
+                for kind in ("found", "arrive"):
                     prefix = "sr_site" if kind == "found" else "sr_cf"
                     self.assertRegex(self.effects, rf"(?m)^{prefix}_{kind}_{k} = \{{")
+                # Its dispatch, founding at once and inbound record: one effect a shape,
+                # called with its key.
+                for call in (gss.cf_dispatch_call(site), gss.cf_found_now_call(site), gss.note_inbound_call(k)):
+                    self.assertIn(f"KEY = {k}", call)
+                    self.assertTrue(gss.effect_body(self.effects, call))
                 for kind in ("targetable", "departs", "eligible", "beaten"):
                     self.assertRegex(self.triggers, rf"(?m)^sr_cf_{kind}_{k} = \{{")
                 for kind in ("goal", "cost", "arrival", "score"):
@@ -786,7 +807,7 @@ class FleetTest(unittest.TestCase):
                 claim = f"set_global_variable = {{ name = sr_colony_{site.key} value = yes }}"
                 holder = f"set_global_variable = {{ name = sr_site_holder_{site.key} value = this }}"
                 self.assertLess(body.index(claim), body.index(holder))
-                self.assertLess(body.index(holder), body.index(f"sr_site_sync_{site.key} = yes"))
+                self.assertLess(body.index(holder), body.index(gss.sync_call(site.key)))
                 self.assertEqual(re.findall(r"DISCOVERY = (\w+)", body), list(site.discoveries))
                 self.assertLess(body.index("sr_cf_open_entry = yes"),
                                 body.index(f"trigger_event = {{ id = space_race_colony_events.{site.event} }}"))
@@ -811,7 +832,7 @@ class FleetTest(unittest.TestCase):
         for site in gss.SITES:
             if site in gss.LUNAR:
                 continue  # founded the month it leaves (test_a_lunar_fleet_founds_the_month_it_leaves)
-            body = _block(self.effects, f"sr_cf_dispatch_{site.key}")
+            body = gss.effect_body(self.effects, gss.cf_dispatch_call(site))
             with self.subTest(site=site.key):
                 self.assertIn(f"set_local_variable = {{ name = sr_cf_new_site value = {site.index} }}", body)
                 self.assertIn(f"value = sr_cf_cost_{site.key}", body)
@@ -854,7 +875,7 @@ class FleetTest(unittest.TestCase):
         self.assertNotIn("sr_cf_has_free_slot", launch)
         for site in gss.SITES:
             k = site.key
-            dispatch = _block(self.effects, f"sr_cf_dispatch_{k}")
+            dispatch = gss.effect_body(self.effects, gss.cf_dispatch_call(site))
             eligible = _block(self.triggers, f"sr_cf_eligible_{k}")
             with self.subTest(site=k):
                 # a second country this month can't found it: the first's claim is
@@ -863,12 +884,12 @@ class FleetTest(unittest.TestCase):
                 self.assertIn(f"NOT = {{ has_global_variable = sr_colony_{k} }}",
                               _block(self.triggers, f"sr_cf_targetable_{k}"))
                 if site in gss.LUNAR:
-                    self.assertEqual(dispatch.split(), ["sr_cf_found_now_" + k, "=", "yes", "sr_cf_after_found",
-                                                        "=", "{", "INDEX", "=", str(site.index), "}"])
+                    self.assertEqual(dispatch.split(), ["sr_cf_found_now_ungated", "=", "{", "KEY", "=", k, "}",
+                                                        "sr_cf_after_found", "=", "{", "INDEX", "=", str(site.index), "}"])
                     self.assertNotIn("sr_cf_has_free_slot", eligible)
                     self.assertEqual(gss.transit_body(site), "moon")
                     # the spend before the claim: progress pays the world's cost, then it is founded
-                    now = _block(self.effects, f"sr_cf_found_now_{k}")
+                    now = gss.effect_body(self.effects, gss.cf_found_now_call(site))
                     self.assertLess(now.index(f"set_variable = {{ name = sr_goal_before_colony value = sr_cf_cost_{k} }}"),
                                     now.index("change_variable = { name = sr_progress_solar_colonization "
                                               "subtract = var:sr_goal_before_colony }"))
@@ -1150,7 +1171,7 @@ class PopulationTest(unittest.TestCase):
             with self.subTest(site=k):
                 self.assertIn(f"remove_global_variable = sr_site_pop_{k}", _block(self.effects, f"sr_site_release_{k}"))
                 self.assertIn(f"remove_variable = sr_emig_prio_{k}", _block(self.effects, f"sr_site_unmirror_{k}"))
-                self.assertNotIn("sr_site_pop_", _block(self.effects, f"sr_site_transfer_{k}"))
+                self.assertNotIn("sr_site_pop_", gss.effect_body(self.effects, gss.transfer_call(site, "heir")))
                 monthly = _block(self.effects, f"sr_site_monthly_{k}")
                 growth = monthly[monthly.index("# 5.") if "# 5." in monthly else monthly.index("sr_colonies_contested_enabled"):]
                 self.assertIn("sr_colonies_contested_enabled = yes", growth)
@@ -1401,7 +1422,7 @@ class ModulesTest(unittest.TestCase):
                 for t in gss.generic_types(site):
                     self.assertIn(f"local_var:sr_ms_type_now = {gss.MODULE_CODES[t]}", body)
                     self.assertNotIn("slots", body)
-                self.assertIn(f"sr_site_sync_{k} = yes", body)
+                self.assertIn(gss.sync_call(k), body)
 
     def test_fabrication_builds_the_queue_first_in_first_out(self):
         q = gss.QUEUE_SLOTS
@@ -1834,7 +1855,7 @@ class ModulesTest(unittest.TestCase):
         for term in ("sr_mq_any = yes", "sr_mod_fab_stock_value < sr_mod_fab_stock_fill_cap",
                      "in_default = no", "net_fixed_income > 0"):
             self.assertIn(term, fabricate)
-        self.assertIn("sr_mod_stop_fabrication = yes", review[review.index("sr_mod_activate_best_fabrication = yes"):])
+        self.assertIn("sr_mod_run_method = { PM = pm_sr_fabrication_none }", review[review.index("sr_mod_activate_best_fabrication = yes"):])
 
     def test_a_lunar_module_takes_no_shipment_slot(self):
         lunar = sorted(s.index for s in gss.LUNAR)
@@ -1882,7 +1903,7 @@ class ModulesTest(unittest.TestCase):
         for site in gss.LUNAR:
             install = _block(self.effects, f"sr_mod_install_{site.key}")
             self.assertIn(f"NOT = {{ has_global_variable = sr_site_blockaded_{site.key} }}", install)
-            self.assertIn(f"sr_site_sync_{site.key} = yes", install)
+            self.assertIn(gss.sync_call(site.key), install)
 
     def test_a_module_is_built_only_once_its_window_is_near(self):
         """The owner, 2026-11-23: a module waiting for a launch window stays in
@@ -2188,9 +2209,12 @@ class FreeColoniesTest(unittest.TestCase):
         for site in gss.SITES:
             k = site.key
             with self.subTest(site=k):
-                for name in (f"sr_site_free_or_release_{k}", f"sr_site_set_free_{k}", f"sr_site_rejoin_{k}",
-                             f"sr_site_clear_ties_{k}", f"sr_site_free_step_{k}", f"sr_site_aut_step_{k}"):
+                for name in (f"sr_site_set_free_{k}", f"sr_site_rejoin_{k}"):
                     self.assertRegex(self.effects, rf"(?m)^{name} = \{{")
+                # One effect each for every world (its autonomy step its own on the Moon and Mars).
+                for call in (gss.free_or_release_call(k), gss.clear_ties_call(k), gss.free_step_call(site),
+                             gss.aut_step_call(site)):
+                    self.assertTrue(gss.effect_body(self.effects, call))
                 for name in (f"sr_site_autonomy_value_{k}", f"sr_site_months_since_contact_{k}",
                              f"sr_site_aut_drift_{k}", f"sr_site_charter_factor_{k}", f"sr_site_suppliers_value_{k}",
                              f"sr_free_ties_value_{k}", f"sr_free_trade_share_{k}"):
@@ -2206,7 +2230,7 @@ class FreeColoniesTest(unittest.TestCase):
             with self.subTest(site=site.key):
                 for var in gss.slice5_vars(site):
                     self.assertIn(f"remove_global_variable = {var}", release)
-                self.assertIn(f"sr_site_clear_ties_{site.key} = yes", release)
+                self.assertIn(gss.clear_ties_call(site.key), release)
 
     def test_a_free_colony_keeps_its_people_and_modules(self):
         for site in gss.SITES:
@@ -2215,7 +2239,7 @@ class FreeColoniesTest(unittest.TestCase):
             with self.subTest(site=k):
                 self.assertIn(f"set_global_variable = {{ name = sr_site_free_{k} value = yes }}", free)
                 self.assertIn(f"remove_global_variable = sr_site_holder_{k}", free)
-                self.assertIn(f"sr_site_sync_{k} = yes", free)
+                self.assertIn(gss.sync_call(k), free)
                 for kept in [f"sr_site_pop_{k}", f"sr_colony_{k}", f"sr_site_spec_{k}", *gss.module_vars(site)]:
                     self.assertNotIn(f"remove_global_variable = {kept} ", free + " ")
                 for gone in (f"sr_site_autonomy_{k}", f"sr_site_charter_{k}", f"sr_site_garrison_{k}"):
@@ -2232,14 +2256,14 @@ class FreeColoniesTest(unittest.TestCase):
                 self.assertIn(f"NOT = {{ has_global_variable = sr_site_free_{k} }}", limit[limit.rindex("else_if"):])
                 self.assertIn(f"sr_site_release_{k} = yes", adopt)
                 # No heir: free or released, never straight to a release.
-                self.assertIn(f"sr_site_free_or_release_{k} = yes", monthly)
+                self.assertIn(gss.free_or_release_call(k), monthly)
                 # Growth needs a supplier at a free colony.
                 growth = monthly[monthly.index(f"multiply = sr_site_growth_{k}") - 600:]
                 self.assertIn(f"sr_site_suppliers_value_{k} >= 1", growth)
-                self.assertIn(f"sr_site_free_step_{k} = yes", monthly)
-                self.assertIn(f"sr_site_aut_step_{k} = yes", monthly)
-                self.assertLess(monthly.index(f"sr_site_free_step_{k} = yes"), monthly.index(f"sr_site_suppliers_value_{k} >= 1"))
-                choice = _block(self.effects, f"sr_site_free_or_release_{k}")
+                self.assertIn(gss.free_step_call(site), monthly)
+                self.assertIn(gss.aut_step_call(site), monthly)
+                self.assertLess(monthly.index(gss.free_step_call(site)), monthly.index(f"sr_site_suppliers_value_{k} >= 1"))
+                choice = gss.effect_body(self.effects, gss.free_or_release_call(k))
                 self.assertIn("sr_colonies_contested_enabled = yes", choice)
                 self.assertIn(f"sr_site_pop_value_{k} >= sr_free_colony_minimum", choice)
 
@@ -2249,14 +2273,14 @@ class FreeColoniesTest(unittest.TestCase):
         self.assertEqual(self._number("sr_aut_break_level"), 100)
         for site in gss.SITES:
             k = site.key
-            step = _block(self.effects, f"sr_site_aut_step_{k}")
+            step = gss.effect_body(self.effects, gss.aut_step_call(site))
             with self.subTest(site=k):
                 self.assertIn(f"add = sr_site_aut_drift_{k}", step)
                 self.assertIn("min = 0", step)
                 self.assertIn("max = sr_aut_break_level", step)
-                # At 100 it is held or declares (sr_site_declare_<key> frees it through
+                # At 100 it is held or declares (sr_site_declare frees it through
                 # sr_aut_break_away; owner, 2026-11-25), before the demand at 50.
-                self.assertLess(step.index(f"sr_site_declare_{k} = yes"), step.index("sr_aut_ask ="))
+                self.assertLess(step.index(gss.declare_call(site)), step.index("sr_aut_ask ="))
                 self.assertIn(f"name = sr_site_aut_asked_{k} value = yes days = 1825", step)
                 # The drift is the pressure less settling (colony management design § 4.2).
                 drift = _block(self.values, f"sr_site_aut_drift_{k}")
@@ -2288,7 +2312,7 @@ class FreeColoniesTest(unittest.TestCase):
                 pressure = _block(self.values, f"sr_site_aut_pressure_{k}").strip().splitlines()
                 self.assertEqual(pressure[-1].strip(), f"if = {{ limit = {{ NOT = {{ {peopled} }} }} value = 0 }}")
                 # both thresholds test the people
-                step = _block(self.effects, f"sr_site_aut_step_{k}")
+                step = gss.effect_body(self.effects, gss.aut_step_call(site))
                 brk = step[step.index("local_var:sr_aut_peak >= sr_aut_break_level"):step.index(f"sr_site_may_hold_{k}")]
                 ask = step[step.index("else_if"):step.index("sr_aut_ask =")]
                 self.assertIn("sr_aut_break_level", brk)
@@ -2353,7 +2377,7 @@ class FreeColoniesTest(unittest.TestCase):
                  "subtract = sr_site_autonomy_value_$KEY$",
                  "sr_site_aut_add_at = { KEY = $KEY$ }",
                  "set_global_variable = { name = sr_site_aut_asked_$KEY$ value = yes days = 1825 }",
-                 "sr_site_sync_$KEY$ = yes"]
+                 "sr_site_sync = { KEY = $KEY$ }"]
         at = [body.index(step) for step in order]
         self.assertEqual(at, sorted(at), "the spike must come before the colony is set to its level")
         # The same cooldown the demand sets.
@@ -2406,27 +2430,27 @@ class FreeColoniesTest(unittest.TestCase):
         for site in gss.SITES:
             k = site.key
             with self.subTest(site=k):
-                step = _block(self.effects, f"sr_site_aut_step_{k}")
+                step = gss.effect_body(self.effects, gss.aut_step_call(site))
                 before = step.index(f"set_local_variable = {{ name = sr_aut_peak value = sr_site_autonomy_value_{k} }}")
                 held = step.index(f"if = {{ limit = {{ has_global_variable = sr_site_resisting_{k} }} "
                                   "set_local_variable = { name = sr_aut_peak value = 0 } }")
                 drift = step.index(f"add = sr_site_aut_drift_{k}")
                 after = step.index(f"value = local_var:sr_aut_peak min = sr_site_autonomy_value_{k}")
-                brk = step.index(f"sr_site_declare_{k} = yes")
+                brk = step.index(gss.declare_call(site))
                 self.assertLess(before, held)
                 self.assertLess(held, drift)
                 self.assertLess(drift, after)
                 self.assertLess(after, brk)
                 self.assertIn(f"limit = {{ local_var:sr_aut_peak >= sr_aut_break_level sr_site_peopled_{k} = yes }}",
                               step[after:brk])
-                declare = _block(self.effects, f"sr_site_declare_{k}")
+                declare = gss.effect_body(self.effects, gss.declare_call(site))
                 self.assertIn(f"sr_aut_break_away = {{ KEY = {k} INDEX = {site.index} }}", declare)
 
     def test_the_garrison_goes_home_with_a_cession(self):
         for site in gss.SITES:
             with self.subTest(site=site.key):
                 self.assertIn(f"remove_global_variable = sr_site_garrison_{site.key}",
-                              _block(self.effects, f"sr_site_transfer_{site.key}"))
+                              gss.effect_body(self.effects, gss.transfer_call(site, "treaty")))
 
     def test_every_dispatched_helper_exists_and_names_its_key(self):
         # The fleets' console actions (slice 6) live with the fleets.

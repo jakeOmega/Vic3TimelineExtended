@@ -1175,6 +1175,517 @@ types te_state_panel_widget_types
 		}
 	}
 
+	### PRIVATE ACTORS
+	###
+	### The second pass's state card (plan 2026-11-28-private-actors-second-pass
+	### Task W3; spec § 6.6, "The state card"; the owner approved the sketch):
+	### what the state holds of the firms, a line a holding, each holding's
+	### effect on this state in figures. Shown while the state's list holds a
+	### line and the rule is on, under the tourism card, at the Grand Monument
+	### cards' width (530 outside, 510 inside). Lines are script containers on
+	### the state's list te_pa_st_cards, rebuilt by its owner's quarter and
+	### after Expel, Inquire and Break the Town (te_pa_card_effects.txt), which
+	### keeps every secret holding off it (§ 4.6). Display only but for the
+	### arrow to the player's own firm's page and the two buttons on a foreign
+	### firm's concession in the player's state.
+	### pa4's Invest Here (te_pa_favor_effects.txt; design 2026-11-30 § 1)
+	### shows the card on the player's own state too, with or without a line,
+	### for its own section at the foot (te_state_pa_inv).
+	type te_state_pa_card = flowcontainer {
+		visible = "[And( GetScriptedGui('te_window_private_actors_tab_sgui').IsShown( GuiScope.SetRoot( State.GetOwner.MakeScope ).End ), Or( Not( IsDataModelEmpty( State.MakeScope.GetList('te_pa_st_cards') ) ), And( And( ObjectsEqual( State.GetOwner, GetPlayer.Self ), Not( GetMetaPlayer.IsObserver ) ), GetScriptedGui('te_pa_fv_inv_list_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_fv_inv_st', State.MakeScope ).End ) ) ) )]"
+		direction = vertical
+		parentanchor = hcenter
+		margin_top = 10
+
+		container = {
+			flowcontainer = {
+				direction = vertical
+				ignoreinvisible = yes
+				margin = { 10 8 }
+				spacing = 6
+				minimumsize = { 530 -1 }
+
+				background = {
+					using = entry_bg_simple
+				}
+
+				textbox = {
+					autoresize = yes
+					maximumsize = { 510 -1 }
+					align = left|nobaseline
+					using = te_pa_fontsize_heading
+					text = "te_state_pa_card_title"
+					tooltip = "te_state_pa_card_title_tt"
+				}
+
+				flowcontainer = {
+					datamodel = "[State.MakeScope.GetList('te_pa_st_cards')]"
+					direction = vertical
+					ignoreinvisible = yes
+					spacing = 4
+					minimumsize = { 510 -1 }
+
+					item = {
+						te_state_pa_line = { datacontext = "[Scope.GetScriptContainer]" }
+					}
+				}
+
+				te_state_pa_inv = {}
+			}
+		}
+	}
+
+	### pa4's Invest Here (te_pa_favor_effects.txt; design 2026-11-30 § 1;
+	### private_actors.md § Favor): on the player's own state, not to an
+	### observer, while the request is on. A line and its button, 270 + 4 +
+	### 236 = 510: "List the Firms" makes the list for this state at the click
+	### (which firms are listed is read then, not every frame), "Close the
+	### List" takes it away. The list's lines are script containers on the
+	### state's te_pa_st_ih_rows (te_pa_ih_firm, te_pa_ih_state), each a firm
+	### and its own button; an empty list says so. While the list is open each
+	### line's button reads its validity and its price (the firm can build
+	### here, the state's holdings) at most ten times a second.
+	type te_state_pa_inv = flowcontainer {
+		visible = "[And( And( ObjectsEqual( State.GetOwner, GetPlayer.Self ), Not( GetMetaPlayer.IsObserver ) ), GetScriptedGui('te_pa_fv_inv_list_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_fv_inv_st', State.MakeScope ).End ) )]"
+		direction = vertical
+		ignoreinvisible = yes
+		spacing = 4
+		minimumsize = { 510 -1 }
+
+		flowcontainer = {
+			direction = horizontal
+			ignoreinvisible = yes
+			spacing = 4
+
+			textbox = {
+				size = { 270 28 }
+				align = left|vcenter|nobaseline
+				using = te_pa_fontsize_row
+				elide = right
+				text = "te_state_pa_inv_title"
+				tooltip = "te_state_pa_inv_title_tt"
+			}
+			te_pa_action_button = {
+				visible = "[Not( State.MakeScope.Var('te_pa_st_ih_shown').IsSet )]"
+				datacontext = "[GetScriptedGui('te_pa_fv_inv_list_sgui')]"
+				onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_fv_inv_st', State.MakeScope ).End )]"
+				tooltip = "te_state_pa_inv_list_tt"
+				blockoverride "action_text" {
+					text = "te_state_pa_inv_list"
+				}
+			}
+			te_pa_action_button = {
+				visible = "[State.MakeScope.Var('te_pa_st_ih_shown').IsSet]"
+				datacontext = "[GetScriptedGui('te_pa_fv_inv_unlist_sgui')]"
+				onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_fv_inv_st', State.MakeScope ).End )]"
+				tooltip = "te_state_pa_inv_close_tt"
+				blockoverride "action_text" {
+					text = "te_state_pa_inv_close"
+				}
+			}
+		}
+		textbox = {
+			visible = "[And( State.MakeScope.Var('te_pa_st_ih_shown').IsSet, IsDataModelEmpty( State.MakeScope.GetList('te_pa_st_ih_rows') ) )]"
+			autoresize = yes
+			multiline = yes
+			maximumsize = { 510 -1 }
+			align = left|nobaseline
+			using = te_pa_fontsize_row
+			text = "te_state_pa_inv_none"
+		}
+		### Each line's button reads its request's validity (the generated
+		### readings by firm type): the list updates ten times a second, not
+		### every frame (gotcha #54, as journal_entry.gui's lists do).
+		flowcontainer = {
+			visible = "[State.MakeScope.Var('te_pa_st_ih_shown').IsSet]"
+			datamodel = "[State.MakeScope.GetList('te_pa_st_ih_rows')]"
+			direction = vertical
+			ignoreinvisible = yes
+			spacing = 4
+			max_update_rate = 10
+
+			item = {
+				te_state_pa_inv_line = { datacontext = "[Scope.GetScriptContainer]" }
+			}
+		}
+	}
+
+	### One firm of the list, its line the datacontext: the firm's icon
+	### (vanilla's company tooltip, a click to its panel), its name and its
+	### Favor, and the request's button, its price and its reasons on the
+	### hover (the request's own walk: the price reads the state as well).
+	### 28 + 6 + 236 + 4 + 236 = 510. A line whose firm is gone shows nothing.
+	type te_state_pa_inv_line = flowcontainer {
+		visible = "[ScriptContainer.MakeScope.Var('te_pa_ih_firm').GetCompany.IsValid]"
+		direction = horizontal
+		ignoreinvisible = yes
+
+		widget = {
+			size = { 28 28 }
+			datacontext = "[ScriptContainer.MakeScope.Var('te_pa_ih_firm').GetCompany]"
+
+			button = {
+				size = { 28 28 }
+				parentanchor = center
+				texture = "[Company.GetCompanyType.GetIcon]"
+				onclick = "[InformationPanelBar.OpenCompanyPanel( Company.Self )]"
+
+				tooltipwidget = {
+					FancyTooltip_Company = {}
+				}
+			}
+		}
+		widget = {
+			size = { 6 28 }
+		}
+		textbox = {
+			size = { 236 28 }
+			align = left|vcenter|nobaseline
+			using = te_pa_fontsize_row
+			elide = right
+			text = "te_state_pa_inv_firm"
+		}
+		widget = {
+			size = { 4 28 }
+		}
+		te_pa_action_button = {
+			datacontext = "[GetScriptedGui('te_pa_fv_inv_sgui')]"
+			enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_ih_line', ScriptContainer.MakeScope ).End )]"
+			onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_ih_line', ScriptContainer.MakeScope ).End )]"
+			tooltip = "te_pa_fv_inv_btn_tt"
+			blockoverride "action_text" {
+				text = "te_pa_fv_inv_btn"
+			}
+		}
+	}
+
+	### One line of the card, its container the datacontext (te_pa_k_* fields,
+	### and a concession's te_pa_ab_* fields: te_pa_card_effects.txt). Its
+	### hovers read the line alone (gotcha #24); visible sees the State above.
+	###
+	### HEADER, on a firm's first line in the state (te_pa_k_head): the firm as
+	### its company's icon (vanilla's company tooltip, a click to its panel),
+	### or its home's flag for a foreign firm's concession, or the holding's
+	### chip with no firm; the name (two lines rather than "..."), the
+	### headquarters mark, the arrow to the firm's page in the Private Actors
+	### window for the player's own firm. 28 + 6 + 424 + 4 + 20 + 4 + 24 = 510.
+	### HOLDING, every kind but the works and headquarters: indent 34, name 190,
+	### 6, strength 126, 6, bar 148 = 510.
+	### FIGURES: indent 34 and two te_pa_page_kv cells (label 136, figure 100):
+	### 34 + 236 + 4 + 236 = 510. A concession's figure is the draw of
+	### investment (construction efficiency for its firm's building groups,
+	### shown only while it draws), its Trouble and its cost a week a row of
+	### their own (the Concessions track's C7). Every figure the card shows is
+	### good for the state's owner (style rule 5: green good, red bad, whatever
+	### the direction): education access, lower mortality, fewer radicals from
+	### a mild town, migration pull, throughput (a harsh town's, a laboratory's,
+	### the relief works'), a concession's construction efficiency, research
+	### and colony growth. So both are green, signed by the "="
+	### format: a figure that lowers what the state wants lower (mortality,
+	### radicals) is stored negative (te_pa_card_values.txt) and reads "-5%".
+	### BUTTONS, a foreign firm's concession in the player's own state: the
+	### Abroad row's Inquire and Expel, the line as their te_pa_ab_row;
+	### 182 + 160 + 8 + 160 = 510, Expel at the right as on the Abroad row.
+	type te_state_pa_line = flowcontainer {
+		direction = vertical
+		ignoreinvisible = yes
+		spacing = 2
+
+		### HEADER
+		flowcontainer = {
+			visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_k_head'), '(CFixedPoint)1' )]"
+			direction = horizontal
+			ignoreinvisible = yes
+
+			widget = {
+				size = { 28 28 }
+
+				### Our own firm, or a foreign one with no concession line: its
+				### company.
+				widget = {
+					size = { 28 28 }
+					visible = "[And( ScriptContainer.HasVariable('te_pa_k_firm'), Not( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_k_kind'), '(CFixedPoint)6' ) ) )]"
+
+					widget = {
+						size = { 28 28 }
+						visible = "[ScriptContainer.MakeScope.Var('te_pa_k_firm').GetCompany.IsValid]"
+						datacontext = "[ScriptContainer.MakeScope.Var('te_pa_k_firm').GetCompany]"
+
+						button = {
+							size = { 28 28 }
+							parentanchor = center
+							texture = "[Company.GetCompanyType.GetIcon]"
+							onclick = "[InformationPanelBar.OpenCompanyPanel( Company.Self )]"
+
+							tooltipwidget = {
+								FancyTooltip_Company = {}
+							}
+						}
+					}
+				}
+				### A foreign firm's concession: its home's flag.
+				widget = {
+					size = { 28 28 }
+					visible = "[And( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_k_kind'), '(CFixedPoint)6' ), ScriptContainer.HasVariable('te_pa_k_home') )]"
+
+					widget = {
+						size = { 28 28 }
+						datacontext = "[ScriptContainer.MakeScope.Var('te_pa_k_home').GetCountry]"
+
+						tiny_flag = {
+							parentanchor = center
+						}
+					}
+				}
+				### No firm to show (one kept quietly, or a holding outliving its
+				### firm): the holding's chip.
+				icon = {
+					size = { 26 26 }
+					parentanchor = center
+					visible = "[And( Not( ScriptContainer.HasVariable('te_pa_k_firm') ), EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_k_kind'), '(CFixedPoint)2' ) )]"
+					texture = "gfx/interface/icons/diplomatic_treaties_articles_icons/education_aid.dds"
+				}
+				icon = {
+					size = { 26 26 }
+					parentanchor = center
+					visible = "[And( Not( ScriptContainer.HasVariable('te_pa_k_firm') ), Not( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_k_kind'), '(CFixedPoint)2' ) ) )]"
+					texture = "gfx/interface/icons/diplomatic_treaties_articles_icons/foreign_investment_agreement_treaties.dds"
+				}
+			}
+			widget = {
+				size = { 6 28 }
+			}
+			textbox = {
+				autoresize = yes
+				multiline = yes
+				minimumsize = { 424 28 }
+				maximumsize = { 424 -1 }
+				align = left|vcenter|nobaseline
+				using = te_pa_fontsize_row
+				text = "[ScriptContainer.GetCustom('te_pa_k_head')]"
+				tooltip = "te_pa_k_head_tt"
+			}
+			widget = {
+				size = { 4 28 }
+			}
+			### The headquarters mark (placeholder art, the overview's firm
+			### icon; the icons track draws its own).
+			widget = {
+				size = { 20 28 }
+
+				icon = {
+					size = { 20 20 }
+					parentanchor = center
+					visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_k_kind'), '(CFixedPoint)8' )]"
+					texture = "gfx/interface/icons/generic_icons/privately_owned_building_icon.dds"
+					tooltip = "te_pa_k_hq_mark_tt"
+				}
+			}
+			widget = {
+				size = { 4 28 }
+			}
+			### The arrow, W2's: the window on the player's own firm, with its
+			### buttons; and since the QoL pass's cross-links, on another
+			### country's firm (a foreign firm's concession here, or another
+			### country's state's lines) read-only (te_pa_firm_view_button).
+			widget = {
+				size = { 24 28 }
+				visible = "[ScriptContainer.HasVariable('te_pa_k_firm')]"
+
+				widget = {
+					size = { 24 24 }
+					parentanchor = vcenter
+					visible = "[And( ScriptContainer.MakeScope.Var('te_pa_k_firm').GetCompany.IsValid, And( ScriptContainer.MakeScope.Var('te_pa_k_home').GetCountry.IsLocalPlayer, Not( GetMetaPlayer.IsObserver ) ) )]"
+
+					te_pa_firm_open_button = {
+						datacontext = "[ScriptContainer.MakeScope.Var('te_pa_k_firm').GetCompany]"
+					}
+				}
+				widget = {
+					size = { 24 24 }
+					parentanchor = vcenter
+					visible = "[And( And( ScriptContainer.MakeScope.Var('te_pa_k_firm').GetCompany.IsValid, ScriptContainer.HasVariable('te_pa_k_home') ), And( Not( ScriptContainer.MakeScope.Var('te_pa_k_home').GetCountry.IsLocalPlayer ), Not( GetMetaPlayer.IsObserver ) ) )]"
+
+					te_pa_firm_view_button = {
+						datacontext = "[ScriptContainer.MakeScope.Var('te_pa_k_firm').GetCompany]"
+						size = { 24 24 }
+						blockoverride "view_click" {
+							onclick = "[GetScriptedGui('te_pa_view_firm_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_view_src', ScriptContainer.MakeScope ).AddScope( 'te_pa_view_slot', MakeScopeValue( '(CFixedPoint)21' ) ).End )]"
+						}
+					}
+				}
+			}
+		}
+
+		### HOLDING
+		flowcontainer = {
+			visible = "[GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_k_shows_line'), '(CFixedPoint)0' )]"
+			direction = horizontal
+
+			widget = {
+				size = { 34 22 }
+			}
+			widget = {
+				size = { 190 22 }
+				tooltip = "te_pa_k_line_tt"
+
+				textbox = {
+					parentanchor = left|vcenter
+					autoresize = yes
+					maximumsize = { 190 22 }
+					align = left|nobaseline
+					using = te_pa_fontsize_row
+					text = "[ScriptContainer.GetCustom('te_pa_k_name')]"
+				}
+			}
+			widget = {
+				size = { 6 22 }
+			}
+			widget = {
+				size = { 126 22 }
+				tooltip = "te_pa_k_str_tt"
+
+				textbox = {
+					parentanchor = left|vcenter
+					autoresize = yes
+					maximumsize = { 126 22 }
+					align = left|nobaseline
+					using = te_pa_fontsize_row
+					text = "te_pa_k_str"
+				}
+			}
+			widget = {
+				size = { 6 22 }
+			}
+			widget = {
+				size = { 148 22 }
+				tooltip = "te_pa_k_str_tt"
+
+				widget = {
+					size = { 148 8 }
+					parentanchor = vcenter
+
+					gold_progressbar_horizontal = {
+						size = { 100% 100% }
+						blockoverride "values" {
+							min = 0
+							max = 100
+							value = "[FixedPointToFloat( ScriptContainer.GetVariableValue('te_pa_k_str') )]"
+						}
+					}
+				}
+			}
+		}
+
+		### FIGURES
+		flowcontainer = {
+			visible = "[GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_k_shows_v1'), '(CFixedPoint)0' )]"
+			direction = horizontal
+			ignoreinvisible = yes
+
+			widget = {
+				size = { 34 22 }
+			}
+			te_pa_page_kv = {
+				blockoverride "kv_tooltip" {
+					tooltip = "te_pa_k_v1_tt"
+				}
+				blockoverride "kv_label" {
+					text = "[ScriptContainer.GetCustom('te_pa_k_v1_label')]"
+				}
+				blockoverride "kv_value" {
+					raw_text = "#G [ScriptContainer.GetVariableValue('te_pa_k_v1')|=%0]#!"
+				}
+			}
+			widget = {
+				size = { 4 22 }
+			}
+			te_pa_page_kv = {
+				visible = "[GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_k_shows_v2'), '(CFixedPoint)0' )]"
+				blockoverride "kv_tooltip" {
+					tooltip = "te_pa_k_v2_tt"
+				}
+				blockoverride "kv_label" {
+					text = "[ScriptContainer.GetCustom('te_pa_k_v2_label')]"
+				}
+				blockoverride "kv_value" {
+					raw_text = "#G [ScriptContainer.GetVariableValue('te_pa_k_v2')|=%0]#!"
+				}
+			}
+		}
+
+		### A concession's Trouble and its cost to its host a week (its
+		### privilege, the Concessions track's C3), on a row of their own so the
+		### figures' row holds the draw and room for a second effect: Unpaid or
+		### No Basis where the cost is 0 for that reason, None otherwise at 0.
+		flowcontainer = {
+			visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_k_kind'), '(CFixedPoint)6' )]"
+			direction = horizontal
+			ignoreinvisible = yes
+
+			widget = {
+				size = { 34 22 }
+			}
+			te_pa_page_kv = {
+				blockoverride "kv_tooltip" {
+					tooltip = "te_pa_k_trouble_tt"
+				}
+				blockoverride "kv_label" {
+					text = "te_pa_link_trouble"
+				}
+				blockoverride "kv_value" {
+					raw_text = "[ScriptContainer.GetVariableValue('te_pa_k_trouble')|0]"
+				}
+			}
+			widget = {
+				size = { 4 22 }
+			}
+			te_pa_page_kv = {
+				blockoverride "kv_tooltip" {
+					tooltip = "te_pa_k_cost_tt"
+				}
+				blockoverride "kv_label" {
+					text = "te_pa_k_l_cost"
+				}
+				blockoverride "kv_value" {
+					text = "[SelectLocalization( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_ab_st'), '(CFixedPoint)3' ), 'te_pa_k_cost_no_basis', SelectLocalization( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_ab_st'), '(CFixedPoint)1' ), 'te_pa_k_cost_unpaid', SelectLocalization( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_k_cost'), '(CFixedPoint)0' ), 'te_pa_k_cost_value', 'te_pa_aw_cn_pay_none' ) ) )]"
+				}
+			}
+		}
+
+		### The laboratory's throughput is a country modifier's.
+		flowcontainer = {
+			visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_k_kind'), '(CFixedPoint)5' )]"
+			direction = horizontal
+
+			widget = {
+				size = { 34 22 }
+			}
+			textbox = {
+				autoresize = yes
+				multiline = yes
+				minimumsize = { 476 -1 }
+				maximumsize = { 476 -1 }
+				align = left|nobaseline
+				using = te_pa_fontsize_row
+				default_format = "#lore"
+				text = "te_pa_k_lab_note"
+				tooltip = "te_pa_k_lab_note_tt"
+			}
+		}
+
+		### BUTTONS
+		widget = {
+			size = { 510 26 }
+			visible = "[And( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_k_kind'), '(CFixedPoint)6' ), And( ObjectsEqual( State.GetOwner, GetPlayer.Self ), Not( GetMetaPlayer.IsObserver ) ) )]"
+
+			te_pa_ab_inquire_button = {
+				position = { 182 0 }
+			}
+			te_pa_ab_expel_button = {}
+		}
+	}
+
 	### HOMELAND DYNAMICS
 
 	### One culture's project: its name and progress, the bar, and a warning

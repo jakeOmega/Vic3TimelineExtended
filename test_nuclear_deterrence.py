@@ -457,7 +457,8 @@ class TestFollowThrough(unittest.TestCase):
 DANGER_PARTS = ["nd_cd_stage", "nd_cd_issuer_readiness", "nd_cd_target_readiness", "nd_cd_public",
                 "nd_cd_counter", "nd_cd_reliability", "nd_cd_weeks", "nd_cd_talks", "nd_cd_backed",
                 "nd_cd_exercise", "nd_cd_vulnerability"]
-PRESSURE_PARTS = ["nd_yp_base", "nd_yp_answer", "nd_yp_issuer_exposure", "nd_yp_protector", "nd_yp_credibility", "nd_yp_alert",
+PRESSURE_PARTS = ["nd_yp_base", "nd_yp_answer", "nd_yp_issuer_exposure", "nd_yp_protector", "nd_yp_backers",
+                  "nd_yp_credibility", "nd_yp_alert",
                   "nd_yp_recessed", "nd_yp_danger", "nd_yp_exercise", "nd_yp_temperament", "nd_yp_war",
                   "nd_yp_stakes", "nd_yp_forfeit", "nd_yp_follow_through", "nd_yp_taboo"]
 
@@ -2230,7 +2231,7 @@ class TestSurvivorsAgainstRival(unittest.TestCase):
         effects = strip_comments(read(EFFECTS))
         self.assertIn("nd_refresh_main_rival = yes", block(effects, "nd_monthly_update"))
         review = block(effects, "nd_ai_review_posture")
-        self.assertLess(review.index("nd_refresh_main_rival = yes"), review.index("nd_set_readiness_target_3"))
+        self.assertLess(review.index("nd_refresh_main_rival = yes"), review.index("nd_set_readiness_target = { R = 3 STANDDOWN = no }"))
 
     def test_main_rival_refreshed_when_its_figures_go_stale(self):
         # PR 1b review: a readiness step moves the stored strike figures (the
@@ -2287,7 +2288,8 @@ class TestAuthorityPayoffs(unittest.TestCase):
 
     def test_back_to_central_without_threat(self):
         authority = ai_review_section("# ---- launch authority", "# ---- investment")
-        branches = re.findall(r"else_if = \{\s*limit = \{(.*?)\}\s*(?:random = \{[^}]*)?nd_set_authority_1 = yes",
+        branches = re.findall(r"else_if = \{\s*limit = \{(.*?)\}\s*(?:random = \{[^}]*)?"
+                              r"nd_set_authority = \{ A = 1 DELEGATED = no AUTOMATIC = no \}",
                               authority, re.S)
         self.assertTrue(any("ruler_is_cautious" not in b and "nd_ai_vulnerable_to_main_rival = no" in b
                             for b in branches), branches)
@@ -2878,22 +2880,52 @@ class TestManagedFamilies(unittest.TestCase):
                          "nd_remove_doctrine_modifier", "nd_remove_readiness_modifier"):
                 self.assertNotIn(name, text, path.name)
 
-    def test_posture_wrappers_exist_for_every_value(self):
-        effects = read(EFFECTS)
-        for d in range(1, 6):
-            self.assertRegex(effects, rf"(?m)^nd_set_doctrine_{d} = \{{")
-        for r in range(0, 4):
-            self.assertRegex(effects, rf"(?m)^nd_set_readiness_target_{r} = \{{")
-        for a in range(1, 5):
-            self.assertRegex(effects, rf"(?m)^nd_set_authority_{a} = \{{")
+    # Each value's literal flags, as nd_set_doctrine's header tabulates them. There is no wrapper per value
+    # (every scripted effect counts against the engine's load ceiling), so each call writes them.
+    POSTURE_FLAGS = {
+        "doctrine": ("D", lambda v: {"OFFENSIVE": "yes" if v >= 4 else "no",
+                                     "LEAVES_NFU": "yes" if v >= 2 else "no"}),
+        "readiness_target": ("R", lambda v: {"STANDDOWN": "yes" if v <= 1 else "no"}),
+        "authority": ("A", lambda v: {"DELEGATED": "yes" if v in (2, 3) else "no",
+                                      "AUTOMATIC": "yes" if v == 4 else "no"}),
+    }
 
-    def test_no_bare_parameterised_calls_remain(self):
-        """Callers go through the wrappers, which pass the literal flags the
-        core effects branch on (see nd_set_doctrine's header)."""
+    def test_the_panel_sets_every_posture_value(self):
+        effect = strip_comments(read(SGUIS))
+        for axis, values, own in (("doctrine", range(1, 6), {1}), ("readiness_target", range(0, 4), {0}),
+                                  ("authority", range(1, 5), set())):
+            key = self.POSTURE_FLAGS[axis][0]
+            for v in values:
+                with self.subTest(axis=axis, value=v):
+                    if v in own:
+                        # the setter with more to do than the shared core: the pledge's
+                        # taboo credit, Recessed's warning to allies
+                        self.assertRegex(read(EFFECTS), rf"(?m)^nd_set_{axis}_{v} = \{{")
+                        self.assertIn(f"nd_set_{axis}_{v} = yes", effect)
+                    else:
+                        self.assertRegex(effect, rf"\bnd_set_{axis} = \{{ {key} = {v} ")
+
+    def test_every_posture_call_passes_its_values_flags(self):
+        """A call passes the value and the literal flags the core effects branch on (see nd_set_doctrine's
+        header): never the value alone, and never another value's flags."""
+        calls = 0
         for path in SCRIPT_FILES:
             text = strip_comments(read(path))
-            for m in re.finditer(r"nd_set_(doctrine|readiness_target|authority) = \{ [DRA] = \d \}", text):
-                self.fail(f"{path.name}: {m.group(0)} bypasses the wrapper")
+            for m in re.finditer(r"\bnd_set_(doctrine|readiness_target|authority) = \{([^{}]*)\}", text):
+                key, flags = self.POSTURE_FLAGS[m.group(1)]
+                args = dict(re.findall(r"(\w+) = (\S+)", m.group(2)))
+                if args.get(key, "").startswith("$"):
+                    continue
+                want = {key: args.get(key)}
+                want.update(flags(int(args[key])))
+                if path == EFFECTS and m.group(1) == "doctrine" and args[key] == "2" and \
+                        text.rfind("nd_set_doctrine_2_after_breach = {", 0, m.start()) > text.rfind("\n}", 0, m.start()):
+                    # Repudiating after an unordered launch charges its own, smaller price (#803).
+                    want["LEAVES_NFU"] = "no"
+                with self.subTest(file=path.name, call=m.group(0)):
+                    self.assertEqual(args, want)
+                calls += 1
+        self.assertGreater(calls, 30)
 
 
 class TestProgrammeFunding(unittest.TestCase):
@@ -3345,7 +3377,7 @@ class TestLaunchGate(unittest.TestCase):
     def test_assembling_bypasses_the_lock_but_only_raises(self):
         body = block(strip_comments(read(EFFECTS)), "nd_assemble_for_retaliation")
         self.assertIn("var:nd_readiness_target < 1", body)
-        self.assertIn("nd_set_readiness_target_1 = yes", body)
+        self.assertIn("nd_set_readiness_target = { R = 1 STANDDOWN = yes }", body)
         self.assertNotIn("nd_can_set_readiness", body)
 
 
@@ -3747,7 +3779,7 @@ class TestProtectorsAndProteges(unittest.TestCase):
         self.assertIn("nd_protects_anyone = no", recessed[recessed.rindex("else_if"):])
         monthly = block(self.e, "nd_monthly_update")
         stepout = monthly[monthly.index("var:nd_readiness_target = 0"):]
-        self.assertIn("nd_protects_anyone = yes", stepout[:stepout.index("nd_set_readiness_target_1 = yes")])
+        self.assertIn("nd_protects_anyone = yes", stepout[:stepout.index("nd_set_readiness_target = { R = 1 STANDDOWN = yes }")])
 
     def test_allies_are_alarmed_when_readiness_reaches_recessed(self):
         weekly = block(self.e, "nd_weekly_update")
@@ -3922,7 +3954,7 @@ class TestCustody(unittest.TestCase):
         self.assertIn("nd_cw_apply_split = { MODE = hold TT = nd_tt_cw_split_hold }",
                       option_body(self.ev, "nuclear_custody.1.a"))
         self.assertIn("nd_cw_pull_back = yes", option_body(self.ev, "nuclear_custody.1.b"))
-        self.assertIn("nd_cw_dismantle = yes", option_body(self.ev, "nuclear_custody.1.c"))
+        self.assertIn("nd_cw_dismantle_as = { TT = nd_tt_cw_dismantle }", option_body(self.ev, "nuclear_custody.1.c"))
         self.assertIn("default_option = yes", option_body(self.ev, "nuclear_custody.1.a"))
         self.assertIn("nd_cw_roll_split = yes", block(self.ev, "nuclear_custody.1"))
 

@@ -429,12 +429,12 @@ class TestAuthorityBind(unittest.TestCase):
                       self.body)
         self.assertIn("AND = { nd_authority_automatic = yes NOT = { nd_can_adopt_automatic_retaliation = yes } }",
                       self.body)
-        self.assertIn("nd_set_authority_1 = yes", self.body)
+        self.assertIn("nd_set_authority = { A = 1 DELEGATED = no AUTOMATIC = no }", self.body)
 
     def test_months_put_back(self):
         save = self.body.index("set_variable = { name = nd_authority_months_before_bind value = var:nd_authority_months }")
         tenure = self.body.index("set_variable = { name = nd_authority_months_before_bind value = nd_authority_tenure_months }")
-        setter = self.body.index("nd_set_authority_1 = yes")
+        setter = self.body.index("nd_set_authority = { A = 1 DELEGATED = no AUTOMATIC = no }")
         restore = self.body.index("set_variable = { name = nd_authority_months value = var:nd_authority_months_before_bind }")
         self.assertLess(max(save, tenure), setter)
         self.assertLess(setter, restore)
@@ -1411,9 +1411,12 @@ class TestReviewFixes2b(unittest.TestCase):
                       squash(block(strip_comments(read(DETERRENCE_TRIGGERS)), "nd_is_armed")))
 
     def test_the_bomber_texts_name_a_subjects_and_a_hosts_neighbors(self):
+        # per state since 2026-11-30: the states next to a subject or a host, and every state in a shared region
         for key in ("je_nuclear_ov_delivery_tt_theirs", "nuclear_program_power_leg_bombers_tt"):
             with self.subTest(key=key):
-                self.assertIn("neighbors of a subject or a host of", self.loc[key])
+                self.assertIn("subjects or to a host of", self.loc[key])
+                self.assertIn("the states next to", self.loc[key])
+                self.assertIn("every state in a strategic region", self.loc[key])
 
     def test_the_exposure_line_describes_the_cut(self):
         desc = self.loc["country_nd_exposure_mult_desc"]

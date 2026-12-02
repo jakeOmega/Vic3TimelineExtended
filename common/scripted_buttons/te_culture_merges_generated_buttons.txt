@@ -20,7 +20,7 @@ te_cmg_start_german_button = {
 	effect = {
 		custom_tooltip = {
 			text = te_cmg_start_german_effect_tt
-			te_cmg_start_german = yes
+			te_cmg_start_gated = { MERGE = german RESULT = cm_german }
 		}
 	}
 }
@@ -42,7 +42,7 @@ te_cmg_start_italian_button = {
 	effect = {
 		custom_tooltip = {
 			text = te_cmg_start_italian_effect_tt
-			te_cmg_start_italian = yes
+			te_cmg_start_switchable_gated = { MERGE = italian RESULT = cm_italian }
 		}
 	}
 }
@@ -64,7 +64,7 @@ te_cmg_start_scandinavian_button = {
 	effect = {
 		custom_tooltip = {
 			text = te_cmg_start_scandinavian_effect_tt
-			te_cmg_start_scandinavian = yes
+			te_cmg_start_gated = { MERGE = scandinavian RESULT = cm_scandinavian }
 		}
 	}
 }
@@ -86,7 +86,7 @@ te_cmg_start_east_slavic_button = {
 	effect = {
 		custom_tooltip = {
 			text = te_cmg_start_east_slavic_effect_tt
-			te_cmg_start_east_slavic = yes
+			te_cmg_start_switchable = { MERGE = east_slavic RESULT = cm_east_slavic }
 		}
 	}
 }
@@ -108,7 +108,7 @@ te_cmg_start_yugoslav_button = {
 	effect = {
 		custom_tooltip = {
 			text = te_cmg_start_yugoslav_effect_tt
-			te_cmg_start_yugoslav = yes
+			te_cmg_start_switchable_gated = { MERGE = yugoslav RESULT = cm_yugoslav }
 		}
 	}
 }
@@ -130,7 +130,7 @@ te_cmg_start_czechoslovak_button = {
 	effect = {
 		custom_tooltip = {
 			text = te_cmg_start_czechoslovak_effect_tt
-			te_cmg_start_czechoslovak = yes
+			te_cmg_start_switchable_gated = { MERGE = czechoslovak RESULT = cm_czechoslovak }
 		}
 	}
 }
@@ -152,7 +152,7 @@ te_cmg_start_hungarian_button = {
 	effect = {
 		custom_tooltip = {
 			text = te_cmg_start_hungarian_effect_tt
-			te_cmg_start_hungarian = yes
+			te_cmg_start = { MERGE = hungarian RESULT = hungarian }
 		}
 	}
 }
@@ -174,7 +174,7 @@ te_cmg_start_dutch_button = {
 	effect = {
 		custom_tooltip = {
 			text = te_cmg_start_dutch_effect_tt
-			te_cmg_start_dutch = yes
+			te_cmg_start = { MERGE = dutch RESULT = dutch }
 		}
 	}
 }
@@ -196,7 +196,7 @@ te_cmg_start_finnish_button = {
 	effect = {
 		custom_tooltip = {
 			text = te_cmg_start_finnish_effect_tt
-			te_cmg_start_finnish = yes
+			te_cmg_start = { MERGE = finnish RESULT = finnish }
 		}
 	}
 }
@@ -218,7 +218,7 @@ te_cmg_start_french_button = {
 	effect = {
 		custom_tooltip = {
 			text = te_cmg_start_french_effect_tt
-			te_cmg_start_french = yes
+			te_cmg_start_switchable = { MERGE = french RESULT = french }
 		}
 	}
 }
@@ -240,7 +240,7 @@ te_cmg_start_british_button = {
 	effect = {
 		custom_tooltip = {
 			text = te_cmg_start_british_effect_tt
-			te_cmg_start_british = yes
+			te_cmg_start_switchable = { MERGE = british RESULT = british }
 		}
 	}
 }
@@ -262,7 +262,7 @@ te_cmg_start_american_button = {
 	effect = {
 		custom_tooltip = {
 			text = te_cmg_start_american_effect_tt
-			te_cmg_start_american = yes
+			te_cmg_start_switchable = { MERGE = american RESULT = cm_american }
 		}
 	}
 }
@@ -284,7 +284,7 @@ te_cmg_start_anglophone_button = {
 	effect = {
 		custom_tooltip = {
 			text = te_cmg_start_anglophone_effect_tt
-			te_cmg_start_anglophone = yes
+			te_cmg_start = { MERGE = anglophone RESULT = cm_anglophone }
 		}
 	}
 }
@@ -306,7 +306,7 @@ te_cmg_start_brazilian_button = {
 	effect = {
 		custom_tooltip = {
 			text = te_cmg_start_brazilian_effect_tt
-			te_cmg_start_brazilian = yes
+			te_cmg_start = { MERGE = brazilian RESULT = brazilian }
 		}
 	}
 }
@@ -328,7 +328,7 @@ te_cmg_start_platine_button = {
 	effect = {
 		custom_tooltip = {
 			text = te_cmg_start_platine_effect_tt
-			te_cmg_start_platine = yes
+			te_cmg_start_switchable_gated = { MERGE = platine RESULT = cm_platine }
 		}
 	}
 }
@@ -350,7 +350,7 @@ te_cmg_start_andean_button = {
 	effect = {
 		custom_tooltip = {
 			text = te_cmg_start_andean_effect_tt
-			te_cmg_start_andean = yes
+			te_cmg_start_gated = { MERGE = andean RESULT = cm_andean }
 		}
 	}
 }
@@ -372,7 +372,7 @@ te_cmg_start_gran_colombian_button = {
 	effect = {
 		custom_tooltip = {
 			text = te_cmg_start_gran_colombian_effect_tt
-			te_cmg_start_gran_colombian = yes
+			te_cmg_start_gated = { MERGE = gran_colombian RESULT = cm_gran_colombian }
 		}
 	}
 }
@@ -394,7 +394,7 @@ te_cmg_start_chinese_button = {
 	effect = {
 		custom_tooltip = {
 			text = te_cmg_start_chinese_effect_tt
-			te_cmg_start_chinese = yes
+			te_cmg_start = { MERGE = chinese RESULT = han }
 		}
 	}
 }
@@ -416,7 +416,7 @@ te_cmg_start_japanese_button = {
 	effect = {
 		custom_tooltip = {
 			text = te_cmg_start_japanese_effect_tt
-			te_cmg_start_japanese = yes
+			te_cmg_start_gated = { MERGE = japanese RESULT = japanese }
 		}
 	}
 }
@@ -438,7 +438,7 @@ te_cmg_start_arab_button = {
 	effect = {
 		custom_tooltip = {
 			text = te_cmg_start_arab_effect_tt
-			te_cmg_start_arab = yes
+			te_cmg_start = { MERGE = arab RESULT = cm_arab }
 		}
 	}
 }
@@ -460,7 +460,7 @@ te_cmg_start_persian_button = {
 	effect = {
 		custom_tooltip = {
 			text = te_cmg_start_persian_effect_tt
-			te_cmg_start_persian = yes
+			te_cmg_start = { MERGE = persian RESULT = persian }
 		}
 	}
 }
@@ -482,7 +482,7 @@ te_cmg_start_oghuz_turkic_button = {
 	effect = {
 		custom_tooltip = {
 			text = te_cmg_start_oghuz_turkic_effect_tt
-			te_cmg_start_oghuz_turkic = yes
+			te_cmg_start_switchable = { MERGE = oghuz_turkic RESULT = cm_oghuz_turkic }
 		}
 	}
 }
@@ -504,7 +504,7 @@ te_cmg_start_hindustani_button = {
 	effect = {
 		custom_tooltip = {
 			text = te_cmg_start_hindustani_effect_tt
-			te_cmg_start_hindustani = yes
+			te_cmg_start = { MERGE = hindustani RESULT = hindustani }
 		}
 	}
 }
@@ -526,7 +526,7 @@ te_cmg_start_dravidian_button = {
 	effect = {
 		custom_tooltip = {
 			text = te_cmg_start_dravidian_effect_tt
-			te_cmg_start_dravidian = yes
+			te_cmg_start_gated = { MERGE = dravidian RESULT = cm_dravidian }
 		}
 	}
 }
@@ -548,7 +548,7 @@ te_cmg_start_indonesian_button = {
 	effect = {
 		custom_tooltip = {
 			text = te_cmg_start_indonesian_effect_tt
-			te_cmg_start_indonesian = yes
+			te_cmg_start_switchable_gated = { MERGE = indonesian RESULT = cm_indonesian }
 		}
 	}
 }
@@ -570,7 +570,7 @@ te_cmg_start_filipino_button = {
 	effect = {
 		custom_tooltip = {
 			text = te_cmg_start_filipino_effect_tt
-			te_cmg_start_filipino = yes
+			te_cmg_start_switchable = { MERGE = filipino RESULT = filipino }
 		}
 	}
 }
@@ -592,7 +592,7 @@ te_cmg_start_nguni_button = {
 	effect = {
 		custom_tooltip = {
 			text = te_cmg_start_nguni_effect_tt
-			te_cmg_start_nguni = yes
+			te_cmg_start = { MERGE = nguni RESULT = cm_nguni }
 		}
 	}
 }
@@ -614,7 +614,7 @@ te_cmg_start_latin_button = {
 	effect = {
 		custom_tooltip = {
 			text = te_cmg_start_latin_effect_tt
-			te_cmg_start_latin = yes
+			te_cmg_start = { MERGE = latin RESULT = cm_latin }
 		}
 	}
 }
@@ -636,7 +636,7 @@ te_cmg_start_pan_slavic_button = {
 	effect = {
 		custom_tooltip = {
 			text = te_cmg_start_pan_slavic_effect_tt
-			te_cmg_start_pan_slavic = yes
+			te_cmg_start = { MERGE = pan_slavic RESULT = cm_pan_slavic }
 		}
 	}
 }
@@ -658,7 +658,7 @@ te_cmg_start_pan_turkic_button = {
 	effect = {
 		custom_tooltip = {
 			text = te_cmg_start_pan_turkic_effect_tt
-			te_cmg_start_pan_turkic = yes
+			te_cmg_start = { MERGE = pan_turkic RESULT = cm_pan_turkic }
 		}
 	}
 }
@@ -680,7 +680,7 @@ te_cmg_start_pan_malay_button = {
 	effect = {
 		custom_tooltip = {
 			text = te_cmg_start_pan_malay_effect_tt
-			te_cmg_start_pan_malay = yes
+			te_cmg_start = { MERGE = pan_malay RESULT = cm_pan_malay }
 		}
 	}
 }
@@ -702,7 +702,7 @@ te_cmg_start_east_african_button = {
 	effect = {
 		custom_tooltip = {
 			text = te_cmg_start_east_african_effect_tt
-			te_cmg_start_east_african = yes
+			te_cmg_start = { MERGE = east_african RESULT = cm_east_african }
 		}
 	}
 }

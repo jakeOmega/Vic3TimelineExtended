@@ -980,6 +980,106 @@ sr_disp_rival_hi_solar_colonization = {
 	max = 1
 }
 
+# The top of a rival's band, in progress points: what the monthly refresh
+# keeps the highest of in sr_rival_hi_<m> (sr_rivals_estimate_refresh_base),
+# for the top-bar alert sr_rival_may_lead. scope:sr_rival is the rival, ROOT
+# the viewer, as for the rows.
+sr_rival_hi_points_suborbital = { value = sr_disp_rival_hi_suborbital multiply = sr_suborbital_goal }
+sr_rival_hi_points_orbital = { value = sr_disp_rival_hi_orbital multiply = sr_orbital_goal }
+sr_rival_hi_points_moon_landing = { value = sr_disp_rival_hi_moon_landing multiply = sr_moon_landing_goal }
+sr_rival_hi_points_probe = { value = sr_disp_rival_hi_probe multiply = sr_probe_goal }
+sr_rival_hi_points_mars_landing = { value = sr_disp_rival_hi_mars_landing multiply = sr_mars_landing_goal }
+sr_rival_hi_points_interstellar_probe = { value = sr_disp_rival_hi_interstellar_probe multiply = sr_interstellar_probe_goal }
+sr_rival_hi_points_solar_colonization = { value = sr_disp_rival_hi_solar_colonization multiply = sr_solar_colonization_goal }
+
+# The top-bar alert sr_rival_may_lead's text (te_space_race_alerts.txt): the
+# first milestone in the panel's order that it is up for
+# (sr_race_rival_may_lead), our progress on it and the top of the rivals'
+# bands, both in percent of its goal. Country scope.
+sr_race_alert_ours_pct = {
+	value = 0
+	if = {
+		limit = { sr_race_rival_may_lead = { MILESTONE = suborbital } }
+		value = sr_progress_suborbital_value
+		divide = sr_suborbital_goal
+	}
+	else_if = {
+		limit = { sr_race_rival_may_lead = { MILESTONE = orbital } }
+		value = sr_progress_orbital_value
+		divide = sr_orbital_goal
+	}
+	else_if = {
+		limit = { sr_race_rival_may_lead = { MILESTONE = moon_landing } }
+		value = sr_progress_moon_landing_value
+		divide = sr_moon_landing_goal
+	}
+	else_if = {
+		limit = { sr_race_rival_may_lead = { MILESTONE = probe } }
+		value = sr_progress_probe_value
+		divide = sr_probe_goal
+	}
+	else_if = {
+		limit = { sr_race_rival_may_lead = { MILESTONE = mars_landing } }
+		value = sr_progress_mars_landing_value
+		divide = sr_mars_landing_goal
+	}
+	else_if = {
+		limit = { sr_race_rival_may_lead = { MILESTONE = interstellar_probe } }
+		value = sr_progress_interstellar_probe_value
+		divide = sr_interstellar_probe_goal
+	}
+	multiply = 100
+	min = 0
+	max = 100
+}
+sr_race_alert_theirs_pct = {
+	value = 0
+	if = {
+		limit = { sr_race_rival_may_lead = { MILESTONE = suborbital } }
+		value = var:sr_rival_hi_suborbital
+		divide = sr_suborbital_goal
+	}
+	else_if = {
+		limit = { sr_race_rival_may_lead = { MILESTONE = orbital } }
+		value = var:sr_rival_hi_orbital
+		divide = sr_orbital_goal
+	}
+	else_if = {
+		limit = { sr_race_rival_may_lead = { MILESTONE = moon_landing } }
+		value = var:sr_rival_hi_moon_landing
+		divide = sr_moon_landing_goal
+	}
+	else_if = {
+		limit = { sr_race_rival_may_lead = { MILESTONE = probe } }
+		value = var:sr_rival_hi_probe
+		divide = sr_probe_goal
+	}
+	else_if = {
+		limit = { sr_race_rival_may_lead = { MILESTONE = mars_landing } }
+		value = var:sr_rival_hi_mars_landing
+		divide = sr_mars_landing_goal
+	}
+	else_if = {
+		limit = { sr_race_rival_may_lead = { MILESTONE = interstellar_probe } }
+		value = var:sr_rival_hi_interstellar_probe
+		divide = sr_interstellar_probe_goal
+	}
+	multiply = 100
+	min = 0
+	max = 100
+}
+# Its other milestones, beyond the one the text names.
+sr_race_alert_more = {
+	value = -1
+	if = { limit = { sr_race_rival_may_lead = { MILESTONE = suborbital } } add = 1 }
+	if = { limit = { sr_race_rival_may_lead = { MILESTONE = orbital } } add = 1 }
+	if = { limit = { sr_race_rival_may_lead = { MILESTONE = moon_landing } } add = 1 }
+	if = { limit = { sr_race_rival_may_lead = { MILESTONE = probe } } add = 1 }
+	if = { limit = { sr_race_rival_may_lead = { MILESTONE = mars_landing } } add = 1 }
+	if = { limit = { sr_race_rival_may_lead = { MILESTONE = interstellar_probe } } add = 1 }
+	min = 0
+}
+
 # ---- Space Powers: the standings on the Space Race tab -----------------------
 # Read by te_sr_sec_powers (the Timeline Extended window's Space Race tab).
 # The viewer's count of other powers (sr_power_total, written monthly by

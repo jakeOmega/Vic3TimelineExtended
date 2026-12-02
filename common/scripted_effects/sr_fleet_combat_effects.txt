@@ -1682,7 +1682,7 @@ sr_site_seize = {
 		set_local_variable = { name = sr_cb_pay value = { value = local_var:sr_cb_pay divide = sr_marine_weight_value } }
 		set_local_variable = { name = sr_cb_landed value = { value = local_var:sr_cb_landed divide = sr_marine_weight_value } }
 	}
-	sr_fl_spend_marines_$KEY$ = yes
+	sr_fl_spend_marines = { INDEX = $INDEX$ }
 	if = {
 		limit = { has_global_variable = sr_site_free_$KEY$ }
 		sr_site_take_free = { KEY = $KEY$ INDEX = $INDEX$ }
@@ -1708,12 +1708,15 @@ sr_site_seize = {
 # occupier is set); the world gives its modifiers to no one (the sync), and
 # counts in war support (§ 10).
 sr_site_occupy = {
-	sr_site_note_garrison_dead = { KEY = $KEY$ }
+	# The battalions that defended it die (sr_site_shared_marines_<key>: on the
+	# Moon and Mars, its holder's there too, all of which the fall removes), and
+	# their owner keeps the figure for its notice (.102, sr_occ_dead).
+	sr_site_note_marines_dead = { KEY = $KEY$ MARINES = sr_site_shared_marines_$KEY$ NOTICE = yes }
 	sr_site_lose_shared_marines_$KEY$ = yes
 	set_global_variable = { name = sr_site_occupier_$KEY$ value = this }
 	set_global_variable = { name = sr_site_marines_$KEY$ value = local_var:sr_cb_landed }
 	if = { limit = { has_global_variable = sr_site_bombard_$KEY$ } remove_global_variable = sr_site_bombard_$KEY$ }
-	sr_site_sync_$KEY$ = yes
+	sr_site_sync = { KEY = $KEY$ }
 	sr_site_occupation_notice = { KEY = $KEY$ INDEX = $INDEX$ KIND = 1 }
 	sr_colony_un_on_seizure = yes
 	sr_sites_refresh_players = yes
@@ -1725,11 +1728,12 @@ sr_site_occupy = {
 # occupier's garrison is gone, and dies (space forces personnel design § 5.1),
 # the liberators' marines stand there.
 sr_site_liberate = {
-	sr_site_note_garrison_dead = { KEY = $KEY$ }
+	# As at an occupation: the garrison's battalions die, with the figure kept for .102.
+	sr_site_note_marines_dead = { KEY = $KEY$ MARINES = sr_site_shared_marines_$KEY$ NOTICE = yes }
 	sr_site_occupation_notice = { KEY = $KEY$ INDEX = $INDEX$ KIND = 3 }
 	remove_global_variable = sr_site_occupier_$KEY$
 	set_global_variable = { name = sr_site_marines_$KEY$ value = local_var:sr_cb_landed }
-	sr_site_sync_$KEY$ = yes
+	sr_site_sync = { KEY = $KEY$ }
 	sr_sites_refresh_players = yes
 	set_global_variable = { name = sr_cb_log_world value = $INDEX$ }
 	debug_log = "TE_SR_COMBAT world [GetGlobalVariable('sr_cb_log_world').GetValue|0] liberated by [THIS.GetCountry.GetTagName]"
@@ -1749,12 +1753,12 @@ sr_site_take_free = {
 	}
 	remove_global_variable = sr_site_free_$KEY$
 	if = { limit = { has_global_variable = sr_site_suppliers_$KEY$ } remove_global_variable = sr_site_suppliers_$KEY$ }
-	sr_site_clear_ties_$KEY$ = yes
+	sr_site_clear_ties = { KEY = $KEY$ }
 	set_global_variable = { name = sr_site_holder_$KEY$ value = this }
 	set_global_variable = { name = sr_site_autonomy_$KEY$ value = sr_free_seized_autonomy }
 	set_global_variable = { name = sr_site_contact_$KEY$ value = te_history_month_index }
 	set_global_variable = { name = sr_site_marines_$KEY$ value = local_var:sr_cb_landed }
-	sr_site_sync_$KEY$ = yes
+	sr_site_sync = { KEY = $KEY$ }
 	sr_site_gained_quiet = { INDEX = $INDEX$ }
 	if = {
 		limit = { is_player = yes }
@@ -1800,8 +1804,12 @@ sr_site_destroy = {
 			add = 120
 		}
 	}
-	# The garrison dies with the colony (space forces personnel design § 5.1).
-	sr_site_note_destroyed_dead = { KEY = $KEY$ }
+	# The garrison dies with the colony (space forces personnel design § 5.1):
+	# only its own battalions (sr_site_marines_value_<key>). On the Moon and Mars
+	# the holder's marines at its other colonies there stay in service, since the
+	# release removes this world's alone (review of #2020). No .102 follows, so
+	# no notice figure (the destruction has its own, .103).
+	sr_site_note_marines_dead = { KEY = $KEY$ MARINES = sr_site_marines_value_$KEY$ NOTICE = no }
 	sr_site_release_$KEY$ = yes
 	set_global_variable = { name = sr_site_ruined_$KEY$ value = yes days = 9125 }
 	sr_sites_recompute_stage = yes
@@ -1874,11 +1882,11 @@ sr_site_end_occupation = {
 		remove_global_variable = sr_site_marines_$KEY$
 	}
 	remove_global_variable = sr_site_occupier_$KEY$
-	sr_site_sync_$KEY$ = yes
+	sr_site_sync = { KEY = $KEY$ }
 	sr_sites_refresh_players = yes
 }
 
-# From sr_site_transfer_<key>: a treaty ends an occupation, so a Cede Colony
+# From sr_site_transfer: a treaty ends an occupation, so a Cede Colony
 # enforced in the peace moves the world first and it stays where the treaty
 # put it (§ 9.2); an heir takes it occupied, unless the heir is its occupier;
 # an adoption leaves it as it is.

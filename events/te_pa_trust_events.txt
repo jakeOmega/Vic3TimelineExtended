@@ -12,6 +12,14 @@
 #              answer its posture gives (te_pa_move_default). Only a refusal raises Grievance (te_pa_move_refuse).
 # te_pa.3      A case's verdict (te_pa_case_verdict, which has already applied it), scope:te_pa_case_firm the firm.
 #              The verdict's variable te_pa_case_last picks the description.
+# te_pa.5      Issue #2202: a law that forbids monopolies has come into force while firms hold monopoly charters
+#              (te_pa_ch_monthly, which has set te_pa_ch_asked first). One decision for every charter undecided: "The
+#              law applies to all" ends them (te_pa_ch_end_all, the default, so a player who lets the event lapse gets
+#              it), "Existing charters stand" keeps each ten more years at a price (te_pa_ch_keep_all). Both act on
+#              every undecided charter as it is when answered (te_pa_ch_undecided); the options name the four with the
+#              most Market Power (scope:te_pa_ch_f1 to _f4, saved in immediate) and count the rest. An AI government
+#              decides in script by the same effects, and the options' AI weights give its answer, so a country whose
+#              player leaves before answering gets it too.
 #
 # Each fires undelayed from an effect that has already closed what the event reads, and checks te_pa_on.
 
@@ -100,8 +108,15 @@ te_pa.2 = {
 		exists = scope:te_pa_mv_target
 	}
 
+	# The move is cleared before this fires (te_pa_move_close), so Take it up's hover reads its target's chance
+	# through te_pa_suit_view (te_pa_mv_case_*, te_pa_actions_values.txt) while the event is open.
 	immediate = {
 		save_scope_as = te_pa_home
+		set_variable = { name = te_pa_suit_view value = scope:te_pa_mv_target }
+	}
+
+	after = {
+		te_pa_drop = { VAR = te_pa_suit_view }
 	}
 
 	option = { # Take it up
@@ -178,5 +193,108 @@ te_pa.3 = {
 		name = te_pa.3.a
 		default_option = yes
 		custom_tooltip = te_pa.3.a.tt
+	}
+}
+
+# A law that forbids monopolies has come into force with charters standing (issue #2202): end them, or let them stand
+# ten more years.
+te_pa.5 = {
+	type = country_event
+	placement = root
+
+	title = te_pa.5.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_pa.5.d_one
+				trigger = { te_pa_ch_count_value <= 1 }
+			}
+			triggered_desc = {
+				trigger = { always = yes }
+				desc = te_pa.5.d
+			}
+		}
+	}
+	flavor = te_pa.5.f
+
+	event_image = { texture = "gfx/event_pictures/industrial_monopoly.dds" }
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+
+	duration = 3
+
+	trigger = {
+		te_pa_on = yes
+	}
+
+	immediate = {
+		save_scope_as = te_pa_home
+		ordered_company = {
+			limit = { te_pa_ch_undecided = yes }
+			order_by = te_pa_v_power
+			position = 0
+			check_range_bounds = no
+			save_scope_as = te_pa_ch_f1
+		}
+		ordered_company = {
+			limit = { te_pa_ch_undecided = yes }
+			order_by = te_pa_v_power
+			position = 1
+			check_range_bounds = no
+			save_scope_as = te_pa_ch_f2
+		}
+		ordered_company = {
+			limit = { te_pa_ch_undecided = yes }
+			order_by = te_pa_v_power
+			position = 2
+			check_range_bounds = no
+			save_scope_as = te_pa_ch_f3
+		}
+		ordered_company = {
+			limit = { te_pa_ch_undecided = yes }
+			order_by = te_pa_v_power
+			position = 3
+			check_range_bounds = no
+			save_scope_as = te_pa_ch_f4
+		}
+	}
+
+	option = { # The law applies to all
+		name = te_pa.5.a
+		default_option = yes
+		custom_tooltip = te_pa_ch_end_list_tt
+		if = { limit = { exists = scope:te_pa_ch_f1 } custom_tooltip = te_pa_ch_f1_tt }
+		if = { limit = { exists = scope:te_pa_ch_f2 } custom_tooltip = te_pa_ch_f2_tt }
+		if = { limit = { exists = scope:te_pa_ch_f3 } custom_tooltip = te_pa_ch_f3_tt }
+		if = { limit = { exists = scope:te_pa_ch_f4 } custom_tooltip = te_pa_ch_f4_tt }
+		if = { limit = { te_pa_ch_more_value > 0 } custom_tooltip = te_pa_ch_more_tt }
+		te_pa_ch_end_all = yes
+		ai_chance = {
+			base = 1
+			modifier = {
+				trigger = { te_pa_ch_ai_keeps = yes }
+				factor = 0
+			}
+		}
+	}
+
+	option = { # Existing charters stand
+		name = te_pa.5.b
+		custom_tooltip = te_pa_ch_keep_list_tt
+		if = { limit = { exists = scope:te_pa_ch_f1 } custom_tooltip = te_pa_ch_f1_tt }
+		if = { limit = { exists = scope:te_pa_ch_f2 } custom_tooltip = te_pa_ch_f2_tt }
+		if = { limit = { exists = scope:te_pa_ch_f3 } custom_tooltip = te_pa_ch_f3_tt }
+		if = { limit = { exists = scope:te_pa_ch_f4 } custom_tooltip = te_pa_ch_f4_tt }
+		if = { limit = { te_pa_ch_more_value > 0 } custom_tooltip = te_pa_ch_more_tt }
+		te_pa_ch_keep_all = yes
+		ai_chance = {
+			base = 0
+			modifier = {
+				trigger = { te_pa_ch_ai_keeps = yes }
+				add = 2
+			}
+		}
 	}
 }

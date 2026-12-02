@@ -154,7 +154,7 @@ te_aip_snapshot = {
 	debug_log = "TE_AIP S C2 [THIS.GetCountry.GetTagName] [THIS.ScriptValue('te_aip_id')|0] [THIS.ScriptValue('te_aip_k')|0] companies_max=[THIS.ScriptValue('te_aip_companies_max')|0] bubble=[THIS.ScriptValue('te_aip_bubble')|1] cm_level_max=[THIS.ScriptValue('te_aip_cm_level_max')|2] cm_admin=[THIS.ScriptValue('te_aip_cm_admin')|0] bank_phase=[THIS.ScriptValue('te_aip_bank_phase')|0] bank_cycle=[THIS.ScriptValue('te_aip_bank_cycle')|1] bank_momentum=[THIS.ScriptValue('te_aip_bank_momentum')|2] bank_crashed=[THIS.ScriptValue('te_aip_bank_crashed')|0] rate=[THIS.ScriptValue('te_aip_rate')|2] rate_base=[THIS.ScriptValue('te_aip_rate_base')|1] cm_reserve=[THIS.ScriptValue('te_aip_cm_reserve')|3] cm_credit=[THIS.ScriptValue('te_aip_cm_credit')|3] cm_pass=[THIS.ScriptValue('te_aip_cm_pass')|0] inf_short_states=[THIS.ScriptValue('te_aip_inf_short_states')|0] inf_short=[THIS.ScriptValue('te_aip_inf_short')|0]"
 	debug_log = "TE_AIP S O1 [THIS.GetCountry.GetTagName] [THIS.ScriptValue('te_aip_id')|0] [THIS.ScriptValue('te_aip_k')|0] low_mfg=[THIS.ScriptValue('te_aip_low_mfg')|0] low_infra=[THIS.ScriptValue('te_aip_low_infra')|0] low_power=[THIS.ScriptValue('te_aip_low_power')|0] low_mine=[THIS.ScriptValue('te_aip_low_mine')|0] rt_mfg=[THIS.ScriptValue('te_aip_rt_mfg')|0] rt_infra=[THIS.ScriptValue('te_aip_rt_infra')|0] rt_power=[THIS.ScriptValue('te_aip_rt_power')|0] rt_mine=[THIS.ScriptValue('te_aip_rt_mine')|0] rt_all=[THIS.ScriptValue('te_aip_rt_all')|0] sub_all=[THIS.ScriptValue('te_aip_sub_all')|0] uc_no_light=[THIS.ScriptValue('te_aip_uc_no_light')|0] uc_no_transit=[THIS.ScriptValue('te_aip_uc_no_transit')|0] uc_stalls=[THIS.ScriptValue('te_aip_uc_stalls')|0] ga_simple=[THIS.ScriptValue('te_aip_ga_simple')|0] uni_scholastic=[THIS.ScriptValue('te_aip_uni_scholastic')|0]"
 	debug_log = "TE_AIP S O2 [THIS.GetCountry.GetTagName] [THIS.ScriptValue('te_aip_id')|0] [THIS.ScriptValue('te_aip_k')|0] low_mfg_nc=[THIS.ScriptValue('te_aip_low_mfg_nc')|0] cs_low=[THIS.ScriptValue('te_aip_cs_low')|0] cs_low80=[THIS.ScriptValue('te_aip_cs_low80')|0] cs_staffed=[THIS.ScriptValue('te_aip_cs_staffed')|1] cs_sub=[THIS.ScriptValue('te_aip_cs_sub')|0] cs_pm_wooden=[THIS.ScriptValue('te_aip_cs_pm_wooden')|0] cs_pm_iron_frame=[THIS.ScriptValue('te_aip_cs_pm_iron_frame')|0] cs_pm_steel_frame=[THIS.ScriptValue('te_aip_cs_pm_steel_frame')|0] cs_pm_arc_welded=[THIS.ScriptValue('te_aip_cs_pm_arc_welded')|0] cs_pm_later=[THIS.ScriptValue('te_aip_cs_pm_later')|0] cs_price=[THIS.ScriptValue('te_aip_cs_price')|3] cs_buy=[THIS.ScriptValue('te_aip_cs_buy')|1] cs_sell=[THIS.ScriptValue('te_aip_cs_sell')|1] site_low=[THIS.ScriptValue('te_aip_site_low')|0] site_low80=[THIS.ScriptValue('te_aip_site_low80')|0]"
-	debug_log = "TE_AIP S M1 [THIS.GetCountry.GetTagName] [THIS.ScriptValue('te_aip_id')|0] [THIS.ScriptValue('te_aip_k')|0] army=[THIS.ScriptValue('te_aip_army')|0] army_conscripts=[THIS.ScriptValue('te_aip_army_conscripts')|0] navy=[THIS.ScriptValue('te_aip_navy')|0] army_power=[THIS.ScriptValue('te_aip_army_power')|0] navy_power=[THIS.ScriptValue('te_aip_navy_power')|0] army_tier=[THIS.ScriptValue('te_aip_army_tier')|2] irregular=[THIS.ScriptValue('te_aip_irregular')|3] line=[THIS.ScriptValue('te_aip_line')|3] alliances=[THIS.ScriptValue('te_aip_alliances')|0] defensive_pacts=[THIS.ScriptValue('te_aip_defensive_pacts')|0] rivals=[THIS.ScriptValue('te_aip_rivals')|0] interests=[THIS.ScriptValue('te_aip_interests')|0] colony_growth=[THIS.ScriptValue('te_aip_colony_growth')|1]"
+	debug_log = "TE_AIP S M1 [THIS.GetCountry.GetTagName] [THIS.ScriptValue('te_aip_id')|0] [THIS.ScriptValue('te_aip_k')|0] army=[THIS.ScriptValue('te_aip_army')|0] army_conscripts=[THIS.ScriptValue('te_aip_army_conscripts')|0] navy=[THIS.ScriptValue('te_aip_navy')|0] army_power=[THIS.ScriptValue('te_aip_army_power')|0] navy_power=[THIS.ScriptValue('te_aip_navy_power')|0] army_tier=[THIS.ScriptValue('te_aip_army_tier')|2] irregular=[THIS.ScriptValue('te_aip_irregular')|3] line=[THIS.ScriptValue('te_aip_line')|3] alliances=[THIS.ScriptValue('te_aip_alliances')|0] defensive_pacts=[THIS.ScriptValue('te_aip_defensive_pacts')|0] rivals=[THIS.ScriptValue('te_aip_rivals')|0] interests=[THIS.ScriptValue('te_aip_interests')|0] colony_growth=[THIS.ScriptValue('te_aip_colony_growth')|4]"
 	debug_log = "TE_AIP S Y1 [THIS.GetCountry.GetTagName] [THIS.ScriptValue('te_aip_id')|0] [THIS.ScriptValue('te_aip_k')|0] strat_admin=[THIS.ScriptValue('te_aip_strat_admin')|0] strat_political=[THIS.ScriptValue('te_aip_strat_political')|0] strat_diplomatic=[THIS.ScriptValue('te_aip_strat_diplomatic')|0] law_enacting=[THIS.ScriptValue('te_aip_law_enacting')|0] tech_researching=[THIS.ScriptValue('te_aip_tech_researching')|0]"
 	debug_log = "TE_AIP S L1 [THIS.GetCountry.GetTagName] [THIS.ScriptValue('te_aip_id')|0] [THIS.ScriptValue('te_aip_k')|0] [THIS.ScriptValue('te_aip_lw_governance_principles')|0];[THIS.ScriptValue('te_aip_lw_distribution_of_power')|0];[THIS.ScriptValue('te_aip_lw_citizenship')|0];[THIS.ScriptValue('te_aip_lw_caste_hegemony')|0];[THIS.ScriptValue('te_aip_lw_edo_social_system')|0];[THIS.ScriptValue('te_aip_lw_church_and_state')|0];[THIS.ScriptValue('te_aip_lw_bureaucracy')|0];[THIS.ScriptValue('te_aip_lw_army_model')|0];[THIS.ScriptValue('te_aip_lw_navy_model')|0];[THIS.ScriptValue('te_aip_lw_internal_security')|0];[THIS.ScriptValue('te_aip_lw_economic_system')|0];[THIS.ScriptValue('te_aip_lw_trade_policy')|0];[THIS.ScriptValue('te_aip_lw_taxation')|0];[THIS.ScriptValue('te_aip_lw_land_reform')|0];[THIS.ScriptValue('te_aip_lw_colonization')|0];[THIS.ScriptValue('te_aip_lw_policing')|0];[THIS.ScriptValue('te_aip_lw_education_system')|0];[THIS.ScriptValue('te_aip_lw_health_system')|0];[THIS.ScriptValue('te_aip_lw_free_speech')|0];[THIS.ScriptValue('te_aip_lw_labor_rights')|0];[THIS.ScriptValue('te_aip_lw_childrens_rights')|0];[THIS.ScriptValue('te_aip_lw_rights_of_women')|0]"
 	debug_log = "TE_AIP S L2 [THIS.GetCountry.GetTagName] [THIS.ScriptValue('te_aip_id')|0] [THIS.ScriptValue('te_aip_k')|0] [THIS.ScriptValue('te_aip_lw_welfare')|0];[THIS.ScriptValue('te_aip_lw_migration')|0];[THIS.ScriptValue('te_aip_lw_slavery')|0];[THIS.ScriptValue('te_aip_lw_labour_associations')|0];[THIS.ScriptValue('te_aip_lw_privacy_rights')|0];[THIS.ScriptValue('te_aip_lw_inheritance')|0];[THIS.ScriptValue('te_aip_lw_rules_of_war')|0];[THIS.ScriptValue('te_aip_lw_intellectual_property')|0];[THIS.ScriptValue('te_aip_lw_monetary_policy')|0];[THIS.ScriptValue('te_aip_lw_right_to_information')|0];[THIS.ScriptValue('te_aip_lw_minority_rights')|0];[THIS.ScriptValue('te_aip_lw_criminal_justice')|0];[THIS.ScriptValue('te_aip_lw_lgbtq_rights')|0];[THIS.ScriptValue('te_aip_lw_human_augmentation')|0];[THIS.ScriptValue('te_aip_lw_bodily_autonomy')|0];[THIS.ScriptValue('te_aip_lw_state_power')|0];[THIS.ScriptValue('te_aip_lw_judiciary')|0];[THIS.ScriptValue('te_aip_lw_electoral_finance')|0];[THIS.ScriptValue('te_aip_lw_financial_regulation')|0];[THIS.ScriptValue('te_aip_lw_genetic_rights')|0];[THIS.ScriptValue('te_aip_lw_internet_governance')|0];[THIS.ScriptValue('te_aip_lw_frontier_ai_control')|0]"
@@ -303,6 +303,8 @@ te_aip_pa_count = {
 te_aip_pa_snapshot = {
 	debug_log = "TE_AIP S Z1 [THIS.GetCountry.GetTagName] [THIS.ScriptValue('te_aip_id')|0] [THIS.ScriptValue('te_aip_k')|0] pa_firms=[THIS.ScriptValue('te_aip_pa_firms')|0] pa_unturned=[THIS.ScriptValue('te_aip_pa_unturned')|0] pa_g_inputs=[THIS.ScriptValue('te_aip_pa_g_inputs')|0] pa_g_market=[THIS.ScriptValue('te_aip_pa_g_market')|0] pa_g_abroad=[THIS.ScriptValue('te_aip_pa_g_abroad')|0] pa_g_law=[THIS.ScriptValue('te_aip_pa_g_law')|0] pa_g_dominance=[THIS.ScriptValue('te_aip_pa_g_dominance')|0] pa_g_labor=[THIS.ScriptValue('te_aip_pa_g_labor')|0] pa_g_tech=[THIS.ScriptValue('te_aip_pa_g_tech')|0] pa_g_survival=[THIS.ScriptValue('te_aip_pa_g_survival')|0] pa_g_none=[THIS.ScriptValue('te_aip_pa_g_none')|0] pa_c_prospering=[THIS.ScriptValue('te_aip_pa_c_prospering')|0] pa_c_steady=[THIS.ScriptValue('te_aip_pa_c_steady')|0] pa_c_failing=[THIS.ScriptValue('te_aip_pa_c_failing')|0] pa_surv80=[THIS.ScriptValue('te_aip_pa_surv80')|0]"
 	debug_log = "TE_AIP S Z2 [THIS.GetCountry.GetTagName] [THIS.ScriptValue('te_aip_id')|0] [THIS.ScriptValue('te_aip_k')|0] n_pa_routine=[THIS.ScriptValue('te_aip_n_pa_routine')|0] n_pa_opportunistic=[THIS.ScriptValue('te_aip_n_pa_opportunistic')|0] n_pa_threshold=[THIS.ScriptValue('te_aip_n_pa_threshold')|0] n_pa_declared=[THIS.ScriptValue('te_aip_n_pa_declared')|0] n_pa_answer=[THIS.ScriptValue('te_aip_n_pa_answer')|0] n_pa_state=[THIS.ScriptValue('te_aip_n_pa_state')|0] n_pa_outcome=[THIS.ScriptValue('te_aip_n_pa_outcome')|0] n_pa_goal=[THIS.ScriptValue('te_aip_n_pa_goal')|0] n_pa_posture=[THIS.ScriptValue('te_aip_n_pa_posture')|0] n_pa_chassis=[THIS.ScriptValue('te_aip_n_pa_chassis')|0] n_pa_unknown=[THIS.ScriptValue('te_aip_n_pa_unknown')|0] n_pa_secret=[THIS.ScriptValue('te_aip_n_pa_secret')|0]"
+	debug_log = "TE_AIP S Z3 [THIS.GetCountry.GetTagName] [THIS.ScriptValue('te_aip_id')|0] [THIS.ScriptValue('te_aip_k')|0] pa_ma_actors=[THIS.ScriptValue('te_aip_pa_ma_actors')|0] pa_ma_unturned=[THIS.ScriptValue('te_aip_pa_ma_unturned')|0] pa_ma_c_growing=[THIS.ScriptValue('te_aip_pa_ma_c_growing')|0] pa_ma_c_steady=[THIS.ScriptValue('te_aip_pa_ma_c_steady')|0] pa_ma_c_weakening=[THIS.ScriptValue('te_aip_pa_ma_c_weakening')|0] pa_ma_dues=[THIS.ScriptValue('te_aip_pa_ma_dues')|0] n_ma_attached=[THIS.ScriptValue('te_aip_n_ma_attached')|0] n_ma_reformed=[THIS.ScriptValue('te_aip_n_ma_reformed')|0] n_ma_suspended=[THIS.ScriptValue('te_aip_n_ma_suspended')|0]"
+	debug_log = "TE_AIP S Z4 [THIS.GetCountry.GetTagName] [THIS.ScriptValue('te_aip_id')|0] [THIS.ScriptValue('te_aip_k')|0] pa_org_n=[THIS.ScriptValue('te_aip_pa_org_n')|0] pa_org_s1=[THIS.ScriptValue('te_aip_pa_org_s1')|0] pa_org_s2=[THIS.ScriptValue('te_aip_pa_org_s2')|0] pa_org_s3=[THIS.ScriptValue('te_aip_pa_org_s3')|0] pa_org_s4=[THIS.ScriptValue('te_aip_pa_org_s4')|0] pa_org_a1=[THIS.ScriptValue('te_aip_pa_org_a1')|0] pa_org_a2=[THIS.ScriptValue('te_aip_pa_org_a2')|0] pa_org_a3=[THIS.ScriptValue('te_aip_pa_org_a3')|0] pa_org_a4=[THIS.ScriptValue('te_aip_pa_org_a4')|0] pa_org_m0=[THIS.ScriptValue('te_aip_pa_org_m0')|0] pa_org_m25=[THIS.ScriptValue('te_aip_pa_org_m25')|0] pa_org_m50=[THIS.ScriptValue('te_aip_pa_org_m50')|0] pa_org_m75=[THIS.ScriptValue('te_aip_pa_org_m75')|0] pa_org_cw=[THIS.ScriptValue('te_aip_pa_org_cw')|0] n_org_militant=[THIS.ScriptValue('te_aip_n_org_militant')|0] n_org_underground=[THIS.ScriptValue('te_aip_n_org_underground')|0] n_org_armed=[THIS.ScriptValue('te_aip_n_org_armed')|0] n_org_disarmed=[THIS.ScriptValue('te_aip_n_org_disarmed')|0] n_org_surfaced=[THIS.ScriptValue('te_aip_n_org_surfaced')|0] n_org_lawful=[THIS.ScriptValue('te_aip_n_org_lawful')|0] n_org_uprising=[THIS.ScriptValue('te_aip_n_org_uprising')|0] n_org_defeated=[THIS.ScriptValue('te_aip_n_org_defeated')|0] n_org_power=[THIS.ScriptValue('te_aip_n_org_power')|0]"
 	set_variable = { name = te_aip_n_pa_routine value = 0 }
 	set_variable = { name = te_aip_n_pa_opportunistic value = 0 }
 	set_variable = { name = te_aip_n_pa_threshold value = 0 }
@@ -315,6 +317,18 @@ te_aip_pa_snapshot = {
 	set_variable = { name = te_aip_n_pa_chassis value = 0 }
 	set_variable = { name = te_aip_n_pa_unknown value = 0 }
 	set_variable = { name = te_aip_n_pa_secret value = 0 }
+	set_variable = { name = te_aip_n_pa_ma_attached value = 0 }
+	set_variable = { name = te_aip_n_pa_ma_reformed value = 0 }
+	set_variable = { name = te_aip_n_pa_ma_suspended value = 0 }
+	set_variable = { name = te_aip_n_pa_org_militant value = 0 }
+	set_variable = { name = te_aip_n_pa_org_underground value = 0 }
+	set_variable = { name = te_aip_n_pa_org_armed value = 0 }
+	set_variable = { name = te_aip_n_pa_org_disarmed value = 0 }
+	set_variable = { name = te_aip_n_pa_org_surfaced value = 0 }
+	set_variable = { name = te_aip_n_pa_org_lawful value = 0 }
+	set_variable = { name = te_aip_n_pa_org_uprising value = 0 }
+	set_variable = { name = te_aip_n_pa_org_defeated value = 0 }
+	set_variable = { name = te_aip_n_pa_org_power value = 0 }
 }
 
 # A Private Actors ledger line, counted for the country whose ledger it goes in (country scope; scope:te_pa_l_actor
@@ -325,7 +339,9 @@ te_aip_pa_snapshot = {
 # move (te_pa_move_close). So an answer for that firm with no move under way answers it (a pa_answer line: the
 # end, the kind, the firm's te_pa_move_why, 1 for the posture's default), and any other answer is the state's own
 # act (a charter granted unasked, te_pa_sa_charter), counted with the state's actions (a pa_state line, as each
-# of those logs).
+# of those logs). Only a firm's line is held or compared as a move's (the actor chassis S4: a movement actor
+# declares no move until S5, and comparing a movement with a company logs a script error), so each test of the
+# line's author reads its kind first.
 te_aip_pa_ledger = {
 	te_aip_ensure_id = yes
 	set_variable = { name = te_aip_pa_verb value = $VERB$ }
@@ -338,6 +354,7 @@ te_aip_pa_ledger = {
 				has_variable = te_aip_pa_mv_firm
 				NOT = { has_variable = te_pa_move_firm }
 				exists = scope:te_pa_l_actor
+				scope:te_pa_l_actor = { te_pa_is_ma = no }
 				scope:te_pa_l_actor = var:te_aip_pa_mv_firm
 			}
 			set_variable = { name = te_aip_pa_why value = 0 }
@@ -367,7 +384,10 @@ te_aip_pa_ledger = {
 		}
 		set_variable = { name = te_aip_pa_goal value = 0 }
 		if = {
-			limit = { exists = scope:te_pa_l_actor }
+			limit = {
+				exists = scope:te_pa_l_actor
+				scope:te_pa_l_actor = { te_pa_is_ma = no }
+			}
 			set_variable = { name = te_aip_pa_mv_firm value = scope:te_pa_l_actor }
 			if = {
 				limit = { scope:te_pa_l_actor = { has_variable = te_pa_goal } }
@@ -392,6 +412,18 @@ te_aip_pa_ledger = {
 	else_if = { limit = { te_aip_pa_tier_now = 9 } te_aip_pa_count = { N = posture } }
 	else_if = { limit = { te_aip_pa_tier_now = 10 } te_aip_pa_count = { N = chassis } }
 	else = { te_aip_pa_count = { N = unknown } }
+	if = { limit = { te_aip_pa_verb_now = 340 } te_aip_pa_count = { N = ma_attached } }
+	else_if = { limit = { te_aip_pa_verb_now = 341 } te_aip_pa_count = { N = ma_reformed } }
+	else_if = { limit = { te_aip_pa_verb_now = 342 } te_aip_pa_count = { N = ma_suspended } }
+	else_if = { limit = { te_aip_pa_verb_now = 360 } te_aip_pa_count = { N = org_militant } }
+	else_if = { limit = { te_aip_pa_verb_now = 361 } te_aip_pa_count = { N = org_underground } }
+	else_if = { limit = { te_aip_pa_verb_now = 362 } te_aip_pa_count = { N = org_armed } }
+	else_if = { limit = { te_aip_pa_verb_now = 363 } te_aip_pa_count = { N = org_disarmed } }
+	else_if = { limit = { te_aip_pa_verb_now = 364 } te_aip_pa_count = { N = org_surfaced } }
+	else_if = { limit = { te_aip_pa_verb_now = 365 } te_aip_pa_count = { N = org_lawful } }
+	else_if = { limit = { te_aip_pa_verb_now = 366 } te_aip_pa_count = { N = org_uprising } }
+	else_if = { limit = { te_aip_pa_verb_now = 367 } te_aip_pa_count = { N = org_defeated } }
+	else_if = { limit = { te_aip_pa_verb_now = 368 } te_aip_pa_count = { N = org_power } }
 	set_variable = { name = te_aip_pa_known value = $KNOWN$ }
 	if = {
 		limit = { var:te_aip_pa_known ?= 0 }

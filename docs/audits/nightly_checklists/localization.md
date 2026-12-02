@@ -6,11 +6,10 @@ For each selected `.yml` file under `localization/english/`. Skip what `loc_cove
 
 ## Checks
 
-- **Tone matches the style guide.** Formal but not archaic; modern terminology preferred where the era allows; sardonic / wry register; show-don't-tell. (`docs/guides/event_creation_guide.md` § General Tone and Voice)
+- **Style follows `docs/guides/loc_style_guide.md`.** The voice, the form a flavor text takes and how it varies across a chain, sentences and punctuation are all there; read it rather than a summary. Habits repeated across many texts are the loc-style review's (`nightly_checklists/loc_style.md`): note one you see, but leave the sweep to that section.
 - **Bold/italic syntax.** Uses `#b X#!` / `#i X#!` only — never `[b]X[/b]` brackets. Bracket form emits per-render data-system errors and causes synchronous-log-spam-driven lag. (memory: vic3 loc syntax)
 - **Scope reference syntax.** Uses typed form `[SCOPE.sCountry('x').GetName]` — not `[scope:x.GetName]`. (`docs/guides/event_creation_guide.md` § Localization Scope References)
 - **Accessor-chain semantics.** `[X.Y.Z]` accessor chains return what the surrounding sentence implies. (Catalog correctness is covered by `localization_accessor_audit`; this is the *semantic* check that the chain produces the intended result, not just that it parses.)
 - **Mechanical-narrative alignment.** Descriptions don't claim effects the script doesn't produce, and don't omit a major effect the script does produce. Cross-read the description against the source event / law / modifier.
-- **Flavor text form distribution.** For event `.f` keys: dialogue-dominant, 3–8 sentences / 50–150 words, anchored in a perspective. Anti-patterns: two-line reportage, subject-less observation, formulaic repetition across a chain. (`docs/guides/event_creation_guide.md` § Flavor Text)
 - **No color codes in descriptions.** No `#R`, `#G`, etc. baked into descriptions; flavor text uses `#bold` / `#italic` / `\n` sparingly. (`docs/guides/event_creation_guide.md` § General Tone)
 - **Concept link sanity.** `[concept_X]` references point at concepts whose meaning matches the sentence. (Presence is covered by `concept_reference_audit`; this is the semantic match.)

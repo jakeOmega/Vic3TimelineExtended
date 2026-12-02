@@ -1,0 +1,28 @@
+{
+ "repo": "ammil-industries/vale-signs-of-ai-writing",
+ "commit": "384c07c9e2a23ac233e6804d1868c29aee0d5228",
+ "fetched": "2026-12-01",
+ "files": {
+  "AspectOveruse.yml": "83e9da3581a50401733b3d694d59550ebd78d653",
+  "ChatGPTArtifacts.yml": "883cb043be200e9baad3dd971ec62284e2520948",
+  "ChatbotCommunication.yml": "fe2b1980974f15df8d4798e9d8ef75ffb634e3a8",
+  "CitationArtifacts.yml": "b2f7026675eda5807ffb541bfbdb8b95f15ef653",
+  "ColonOveruse.yml": "5176043cd6a6d94838f6dd6bfc631723f51ba685",
+  "Enumeration.yml": "41359ac5c9cc7a686e97924982791b23b1a33485",
+  "Hedging.yml": "2336322e94c33d5ad3b443f03de7dd3c521f21d7",
+  "Intensifiers.yml": "b7dc3daec1b646f96df6dd4c8bb91c171206fe32",
+  "KnowledgeCutoff.yml": "b4118e5a44108e3abd69a9c74f0e5288cf1f71d1",
+  "Lists.yml": "400040b0f48eec0c93d45746423f56323b08ae65",
+  "Narrative.yml": "0db38355ef3643d019c442eea6f9753e9be1ecaa",
+  "NegativeParallelisms.yml": "4213707df40f2ab7662641698c5377c12f1ab95a",
+  "Passive.yml": "b664c1adfe98e13e0bed9a79411de853a599391c",
+  "Placeholders.yml": "7130192cb3b86ea78f8cb02fcf6e4d156f937702",
+  "ScareQuotes.yml": "2ba59ca0bca3def12841f5adf345507cd71f3a88",
+  "Signposting.yml": "3a03f96d26c2ee5228bdd3d8339affac1975e7f5",
+  "StandInEndings.yml": "b25dce42a05575ffd708253945ffa2d1367f3b6c",
+  "Symbolism.yml": "52967ed891f3cac589e94512de9e023d132be272",
+  "Transitions.yml": "0653b4da856b95fe971c7bb5113e6e0682ef974d",
+  "UTMParameters.yml": "e618c087856b9e39d8ca22aee5f153f5d26b47bf",
+  "Vocabulary.yml": "6b8152b2e1d528fb6d3482e3edd48afaa7f7dce1"
+ }
+}

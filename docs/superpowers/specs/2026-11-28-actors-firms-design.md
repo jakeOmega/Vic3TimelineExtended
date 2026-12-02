@@ -545,11 +545,23 @@ bounded by principle 3):
 | Action | Needs | Does |
 |---|---|---|
 | **Inquiry** | Nothing | For a year, +30% to the exposure chance of the firm's secret holdings |
-| **Bring suit** | An exposed cartel, or an open one under a law that forbids it | A twelve-month case. Success rises with Judicial Independence and falls with the firm's Connections and its captured regulator. Won: the cartel is removed and cannot re-form for ten years. Lost: it is immune from suit for ten years |
+| **Bring suit** | An exposed cartel, or an open one under a law that forbids it | A twelve-month case. Success rises with the cartel's strength and falls with the firm's Connections and its captured regulator; the state may press the court at a cost in authority; Judicial Independence decides how far either side can sway it (below). Won: the cartel is removed and cannot re-form for ten years. Lost: it is immune from suit for ten years |
 | **Audit the regulator** | A regulator under the law | An exposure roll on the Captured regulator; removes it or cuts it by 20 |
 | **Levy on rents** | An open cartel | The treasury takes a share of the rents; the firm's Grievance rises |
 | **Grant a charter** | A law that allows monopolies | § 6.5 without waiting to be asked |
 | **Change the law** | The usual enactment | § 6.2; the trust contests it (§ 6.4) |
+
+**The suit's chance (revised 2026-11-29).** The owner: "it is a little odd that an independent judiciary only works
+in your favor here - doesn't an independent judiciary also mean you cannot influence it? Maybe we should allow
+spending authority to influence the result." So the chance is 50%, plus the case's strength (0.5 a point of the
+cartel's strength above 50, less below it), less the firm's influence (0.3 a point of its Connections and of its
+captured regulator), plus the state's pressure (20 points for each 100 authority of its average pressure over the
+case), the last two times the share of the court that can be swayed, (100 − Judicial Independence) / 100; held to
+5–95%. While the case runs the state chooses No Pressure, Pressure (100 authority, what vanilla charges for a company
+charter) or Heavy Pressure (200), paid for as long as it presses, and what counts is the pressure kept up over the
+case, not the level on the day of the verdict. The centering at 50 and the three levels were proposed by the
+coordinator and accepted by the owner on 2026-11-29 ("Great, thanks! I think I like your formula."). Bring Suit's
+hover, the case's line on the cartel's card and a suit petition's Grant give the chance as a number, with its terms.
 
 ### 6.7 Ties to other systems
 

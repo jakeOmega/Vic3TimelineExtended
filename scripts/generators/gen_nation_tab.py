@@ -230,6 +230,23 @@ KEEP_IN_LIST = {
                   "while its concession stands, a broken pledge for five years, a reversal for two, a play's reduced "
                   "infamy for two), each standing for a firm's concession the ledger names; the Private Actors tab's "
                   "detail and ledger show the cause, and All Modifiers the modifier",
+    "te_pa_fv_scandal_*": "Private Actors' Favor: the scandal of secret campaign money the government asked a firm "
+                          "for, exposed (two, by the Electoral Finance law it was asked under), one at a time, which "
+                          "the system's own monthly refresh adds and removes for its five years; the Private Actors "
+                          "ledger names the firm and the money, and All Modifiers the modifier",
+    "te_pa_mvmoney_*": "Private Actors' movement money: the firms' campaign money for or against a political movement, "
+                       "one modifier a movement type (32, at a section's MAX_GROUP, and more with each movement type "
+                       "added), each carrying its movement's pop attraction, which no section's rows place; the "
+                       "Private Actors tab's Politics section shows each movement's money, and All Modifiers the "
+                       "modifier",
+    "te_pa_suit_pressure": "Private Actors: the authority the government spends pressing the courts in its running "
+                           "cartel suits, one modifier for all of them that the system's own refresh adds and removes "
+                           "as levels change and cases end; the cartel's card on each firm's page shows the case's "
+                           "level and chance, and All Modifiers the modifier",
+    "te_pa_ch_grandfathered": "Private Actors (issue #2202): the legitimacy the government loses for five years for "
+                              "letting its firms' monopoly charters stand under a law that forbids monopolies, which "
+                              "the system's own monthly refresh adds and removes; the Private Actors ledger names the "
+                              "firms, and All Modifiers the modifier",
     "sr_orbital_superiority": "a wartime edge from holding Earth orbit, refreshed monthly with the fleets there: it "
                               "belongs beside the anti-satellite strike's timed te_orbital_network_disrupted in "
                               "All Modifiers",

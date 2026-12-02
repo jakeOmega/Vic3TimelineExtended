@@ -1,5 +1,5 @@
 ---
-description: Run a judgment-based mod audit interactively in this Claude Code session — either today's full nightly slice OR a user-scoped targeted slice. Triggers on /nightly-audit, generic phrasings ("run the audit", "do the nightly", "trigger today's audit"), AND area-targeted phrasings like "audit event localization", "audit the laws", "audit journal entries tonight", "review the GUI files", "deep pass on UN events" — any "audit/review <area or file pattern>" request where the area maps to one of the selector's known areas (events, gui, journal_entries, laws_and_politics, localization, production_methods_and_buildings, scripted_effects_and_triggers, technologies) or to a `common/`/`events/`/`gui/`/`localization/` file pattern. The selector translates the scope into flags; bare invocations get today's rotation slice. Generates the per-day prompt via the selector, then has Claude follow that prompt end-to-end. Pairs with the headless scripts/run_nightly_audit.sh that fires from Windows Task Scheduler on logon — both update the same .nightly_last_run marker so they don't double-audit.
+description: Run a judgment-based mod audit interactively in this Claude Code session — either today's full nightly slice OR a user-scoped targeted slice. Triggers on /nightly-audit, generic phrasings ("run the audit", "do the nightly", "trigger today's audit"), AND area-targeted phrasings like "audit event localization", "audit the laws", "audit journal entries tonight", "review the GUI files", "deep pass on UN events" — any "audit/review <area or file pattern>" request where the area maps to one of the selector's known areas (events, gui, journal_entries, laws_and_politics, localization, production_methods_and_buildings, scripted_effects_and_triggers, technologies), or the loc-style review ("review loc style", "loc AI tells") or to a `common/`/`events/`/`gui/`/`localization/` file pattern. The selector translates the scope into flags; bare invocations get today's rotation slice. Generates the per-day prompt via the selector, then has Claude follow that prompt end-to-end. Pairs with the headless scripts/run_nightly_audit.sh that fires from Windows Task Scheduler on logon — both update the same .nightly_last_run marker so they don't double-audit.
 ---
 
 # Run today's nightly mod audit
@@ -34,7 +34,7 @@ If the curl fails or status isn't `running`, start the server yourself per CLAUD
 
    Scheduled runs via `scripts/run_nightly_audit.sh` deliberately do *not* pass this flag — the marker-gate keeps them at one run per day.
 
-   **Targeted runs.** If the user's `/nightly-audit` message includes a scope (an area name, a file pattern, a directory, "only X tonight", etc.), translate it into selector flags and append them. Valid areas: `events`, `gui`, `journal_entries`, `laws_and_politics`, `localization`, `production_methods_and_buildings`, `scripted_effects_and_triggers`, `technologies`. Globs match the repo-relative path via `fnmatch`. Examples:
+   **Targeted runs.** If the user's `/nightly-audit` message includes a scope (an area name, a file pattern, a directory, "only X tonight", etc.), translate it into selector flags and append them. Valid areas: `events`, `gui`, `journal_entries`, `laws_and_politics`, `localization`, `production_methods_and_buildings`, `scripted_effects_and_triggers`, `technologies`, and `loc_style`, the loc-style review. That review is a section of its own, outside the file budget: every bare run appends the next five items of its queue, a targeted run has it only when `--areas` names `loc_style`, and `--no-loc-style` leaves it out. Globs match the repo-relative path via `fnmatch`. Examples:
 
    | User says | You run |
    |---|---|
@@ -43,6 +43,8 @@ If the curl fails or status isn't `running`, start the server yourself per CLAUD
    | "audit only journal entries tonight" | `python3 scripts/nightly_audit_select.py --allow-rerun --areas journal_entries` |
    | "deep pass on UN events, 1000 lines max" | `python3 scripts/nightly_audit_select.py --allow-rerun --include 'events/un_*.txt' --budget 1000` |
    | "skip the gfx and gui stuff tonight" | `python3 scripts/nightly_audit_select.py --allow-rerun --exclude 'gfx/*' --exclude 'gui/*'` |
+   | "review loc style", "just the loc AI-tells queue, ten items" | `python3 scripts/nightly_audit_select.py --allow-rerun --areas loc_style --loc-style-items 10` |
+   | "tonight's audit without the loc-style review" | `python3 scripts/nightly_audit_select.py --allow-rerun --no-loc-style` |
 
    Targeted runs write to `docs/audits/nightly/YYYY-MM-DD-<slug>/` (slug derived from filters), distinct from the bare `YYYY-MM-DD/` of a full nightly. The selector exits 2 with a clear error if an area name is misspelled or the filter combination is empty — fix the flags and re-run rather than falling back to an unfiltered audit silently.
 

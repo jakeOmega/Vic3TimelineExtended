@@ -72,19 +72,14 @@ te_pa_cm_allowed = {
 # The verbs (te_pa_act's lists, te_pa_politics_effects.txt)
 # ---------------------------------------------------------------------------
 
-# Stall the law (§ 8.3; Task 4a's, widened): a law being enacted that it is against, or one that would outlaw its
-# cartel (§ 6.4); it has the Connections; a year has passed since its last stall; no firm has set this law back in
-# the last year (one setback a year a law from all firms together); and the enactment can take another setback
-# without failing outright (vanilla's guard, events/ministry_law_events.txt).
+# Stall the law (§ 8.3; Task 4a's, widened): a law being enacted that it is against (its side, issue #2188: against
+# too where the law would outlaw its cartel, § 6.4, te_pa_gen_side_<law>); it has the Connections; a year has passed
+# since its last stall; no firm has set this law back in the last year (one setback a year a law from all firms
+# together); and the enactment can take another setback without failing outright (vanilla's guard,
+# events/ministry_law_events.txt).
 te_pa_can_stall = {
 	owner = { enacting_any_law = yes }
-	OR = {
-		te_pa_gen_stance_enacting < 0
-		AND = {
-			te_pa_v_cartel > 0
-			te_pa_law_threatens_cartel = yes
-		}
-	}
+	te_pa_gen_side_enacting < 0
 	te_pa_v_conn >= te_pa_stall_conn
 	trigger_if = {
 		limit = { has_variable = te_pa_stall_month }
@@ -94,21 +89,25 @@ te_pa_can_stall = {
 		te_pa_law_setback_open = yes
 		enactment_setback_count < max_setbacks_minus_one
 	}
+	# The third pass's Favor: not a firm that has stood down on it at its government's request (te_pa_favor_triggers.txt).
+	te_pa_fv_may_oppose = yes
 }
 
-# The quarter's stall (te_pa_trust_quarter): a cartel firm defends its cartel whatever its goal (§ 6.4), so a law
-# that would outlaw it can start and end between two turns; any other firm stalls at its turn only.
+# The quarter's stall (te_pa_trust_quarter): a cartel firm defends its cartel, or its monopoly charter, whatever its
+# goal (§ 6.4), so a law that would outlaw the one or take the other can start and end between two turns; any other
+# firm stalls at its turn only.
 te_pa_can_stall_cartel = {
 	te_pa_v_cartel > 0
 	te_pa_law_threatens_cartel = yes
 	te_pa_can_stall = yes
 }
 
-# Speed the law (§ 8.3): a law being enacted that it is for; the Connections; a year since its last speed; no firm
+# Speed the law (§ 8.3): a law being enacted that it is for (its side: never one that would outlaw its cartel, issue
+# #2188); the Connections; a year since its last speed; no firm
 # has sped this law in the last year (one progress a year a law from all firms together).
 te_pa_can_speed = {
 	owner = { enacting_any_law = yes }
-	te_pa_gen_stance_enacting > 0
+	te_pa_gen_side_enacting > 0
 	te_pa_v_conn >= te_pa_speed_conn
 	trigger_if = {
 		limit = { has_variable = te_pa_speed_month }
@@ -132,7 +131,9 @@ te_pa_law_progress_open = {
 # one is te_pa_do_back_side's, after the goal's verb, so it is not paid for twice in a turn), the law lets it spend,
 # and it can pay. Cheaper Inputs spends only where the trade policy taxes its imported inputs (§ 8.3's "a tariff on
 # its input": the tariffs themselves are Task 5b's).
-te_pa_can_campaign = {
+# te_pa_can_campaign in everything but money (second pass § 6.3: te_pa_note_short marks the turn short of Funds when this
+# holds and te_pa_can_campaign does not).
+te_pa_can_campaign_but_money = {
 	te_pa_has_stake = yes
 	te_pa_stake_is_enacting = no
 	trigger_if = {
@@ -141,21 +142,29 @@ te_pa_can_campaign = {
 		var:te_pa_stake_sign ?= 1
 	}
 	te_pa_cm_allowed = yes
+}
+
+te_pa_can_campaign = {
+	te_pa_can_campaign_but_money = yes
 	te_pa_can_afford = { AMOUNT = te_pa_cm_cost_full_value }
 }
 
 # Back its side on the law being enacted (§ 8.2), after the goal's verb, like the foundation: a firm whose goal is A
-# Friendly Law spends on its side every turn, a cartel firm against a law that would outlaw its cartel (§ 6.4) too;
+# Friendly Law spends on its side every turn, a cartel firm against a law that would outlaw its cartel or take its
+# monopoly charter (§ 6.4) too;
 # a firm with another goal only on a stance of weight 2, and half as much (te_pa_back_side_size).
-te_pa_can_back_side = {
+# te_pa_can_back_side in everything but money (second pass § 6.3: te_pa_note_short marks the turn short of Funds when this
+# holds and te_pa_can_back_side does not).
+te_pa_can_back_side_but_money = {
 	owner = {
 		enacting_any_law = yes
 		has_variable = te_pa_side_law
 		te_pa_side_law_enacting = yes
 	}
+	# Its side (issue #2188): a firm whose cartel the law would outlaw is against it, whatever its stance.
 	OR = {
-		te_pa_gen_stance_enacting > 0
-		te_pa_gen_stance_enacting < 0
+		te_pa_gen_side_enacting > 0
+		te_pa_gen_side_enacting < 0
 	}
 	OR = {
 		var:te_pa_goal ?= 4
@@ -166,10 +175,16 @@ te_pa_can_back_side = {
 		}
 	}
 	te_pa_cm_allowed = yes
+	# The third pass's Favor: no money against it from a firm that has stood down (te_pa_favor_triggers.txt).
+	te_pa_fv_side_free = yes
+}
+
+te_pa_can_back_side = {
+	te_pa_can_back_side_but_money = yes
 	te_pa_can_afford = { AMOUNT = te_pa_cm_cost_side_value }
 }
 
-# It backs its side in full (its goal, or its cartel at stake), not at half.
+# It backs its side in full (its goal, or its cartel or its charter at stake), not at half.
 te_pa_back_side_full = {
 	OR = {
 		var:te_pa_goal ?= 4
@@ -240,18 +255,24 @@ te_pa_has_secret = {
 # Found a press (§ 8.5), an opportunistic verb after the goal's (and the trust's defence in the cartel firm's lists,
 # § 6.4): it holds none, the speech law allows one, it has the founding cost and a year's accrual besides, it has a
 # secret holding to hide or a law at stake, and five years have passed since a press of its was closed.
-te_pa_can_found_press = {
+# te_pa_can_found_press in everything but money (second pass § 6.3: te_pa_note_short marks the turn short of Funds when this
+# holds and te_pa_can_found_press does not).
+te_pa_can_found_press_but_money = {
 	te_pa_v_press <= 0
 	# Task 8: a retrenching firm founds nothing it would stop paying for (§ 11.1).
 	te_pa_retrenching = no
 	te_pa_press_allowed = yes
 	owner = { te_pa_private_ownership_ended = no }
-	te_pa_v_funds >= te_pa_press_spare_value
 	OR = {
 		te_pa_has_secret = yes
 		te_pa_has_stake = yes
 	}
 	te_pa_wait_over = { VAR = te_pa_press_again }
+}
+
+te_pa_can_found_press = {
+	te_pa_can_found_press_but_money = yes
+	te_pa_v_funds >= te_pa_press_spare_value
 }
 
 # The government may close its press (§ 8.7): under Censorship (a speech law that allows it), or once it has won a
@@ -324,6 +345,9 @@ te_pa_ledger_verb_of_cm = {
 	OR = {
 		var:te_pa_l_verb ?= 43
 		var:te_pa_l_verb ?= 44
+		# the third pass's laws track: money given to or spent against a movement (te_pa_camp_mv_lines)
+		var:te_pa_l_verb ?= 183
+		var:te_pa_l_verb ?= 184
 	}
 }
 
@@ -352,7 +376,11 @@ te_pa_tariffs_settable = {
 
 # Kind law, at its turn (scope:te_pa_firm the firm): its goal's score is 70 or more and it holds 40 Connections, it
 # holds no pledge from the government already, five years have passed since it was last refused or left unanswered,
-# and a law or a tariff would serve its goal (te_pa_pt_can_ask).
+# and a law or a tariff would serve its goal (te_pa_pt_can_ask). The third pass's laws track: a law (asks 1, 4 and 5,
+# te_pa_pt_would_ask_law) only once it is ripe, read live (L2, te_pa_want_ripe: it would probably pass and no movement
+# against it would backfire), and five years after its country last answered a petition for a law (L4); until then
+# the firm campaigns for it (te_pa_campaign_effects.txt). The tariff asks are held by neither. L7: nor a law it may not
+# campaign or petition for in its country (te_pa_camp_law_allowed: the owner's rule of 2026-11-30, for now).
 te_pa_can_declare_law = {
 	te_pa_move_open = yes
 	te_pa_goal_score_value >= te_pa_pt_score
@@ -360,6 +388,12 @@ te_pa_can_declare_law = {
 	NOT = { has_variable = te_pa_pl_kind }
 	te_pa_wait_over = { VAR = te_pa_law_again }
 	te_pa_pt_can_ask = yes
+	trigger_if = {
+		limit = { te_pa_pt_would_ask_law = yes }
+		owner = { te_pa_pt_law_gap_over = yes }
+		te_pa_want_ripe = yes
+		te_pa_camp_law_allowed = { VAR = te_pa_want_law }
+	}
 }
 
 # A law or a tariff that would serve the goal it holds (§ 8.4): Cheaper Inputs asks for a lower tariff on an input
@@ -418,8 +452,13 @@ te_pa_pt_ask_output_tariff = {
 	te_pa_v_out_tariff_level < te_pa_tariff_top
 }
 
-# A law it could move to that favors it (te_pa_gen_law_pick's best), not the one being enacted (that one it speeds
-# and backs its side on, § 8.2).
+# A law it could move to that favors it (te_pa_gen_law_pick's best: since pa5 the one whose side times its chance to
+# advance scores most, none with no backing), not the one being enacted (that one it speeds
+# and backs its side on, § 8.2), and while a law is being enacted, one it favors more than that one: with ties drawn,
+# its best may be another law of the same stance, and a pledge for it would compete with the enactment the firm itself
+# backs (a reviewer's finding, 2026-11-29). Both are the same pick's sides (te_pa_g_law_best, the named law's side,
+# te_pa_g_law_side_enacting: 0 for a law the table doesn't sign; a law that would outlaw its cartel at most -2, issue
+# #2188); with nothing being enacted the test is not read.
 te_pa_pt_ask_law = {
 	te_pa_v_law_best > 0
 	has_variable = te_pa_g_law_best_law
@@ -430,11 +469,18 @@ te_pa_pt_ask_law = {
 			te_pa_enacting_law_firm <= var:te_pa_g_law_best_law
 		}
 	}
+	trigger_if = {
+		limit = { owner = { enacting_any_law = yes } }
+		te_pa_v_side_enacting < te_pa_v_law_best
+	}
 }
 
 # The buyers' other petition (§ 6.3): a cartel the state knows of, lawful under the antitrust law in force and
 # holding no charter, makes one of its inputs, so it can't be sued; the country could move to Antitrust Enforcement,
-# under which it would not be lawful, and is not enacting it already. scope:te_pa_firm is the buyer.
+# under which it would not be lawful, and is not enacting it already. scope:te_pa_firm is the buyer. pa5: and the law
+# has some backing, its chance to advance if enacted now above te_pa_law_pick_floor (te_pa_gen_antitrust_chance, read
+# last, once the cheap tests have passed), so a buyer neither campaigns nor petitions for it where nobody in government
+# backs it; it is the ask's one law, so there is no score to weigh.
 te_pa_pt_ask_antitrust = {
 	owner = {
 		te_pa_gen_law_open_law_trust_busting = yes
@@ -447,6 +493,7 @@ te_pa_pt_ask_antitrust = {
 			te_pa_cartel_lawful = yes
 			NOT = { has_variable = te_pa_charter }
 		}
+		te_pa_gen_antitrust_chance > te_pa_law_pick_floor
 	}
 }
 

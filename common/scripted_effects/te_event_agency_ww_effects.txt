@@ -62,6 +62,7 @@ ww_stop_for_rule = {
 	remove_variable = ww_peace_concluded
 	remove_variable = ww_peace_months
 	remove_variable = ww_fully_resolved
+	remove_variable = ww_brink_rival
 	ww_clear_outcome_latches = yes
 }
 

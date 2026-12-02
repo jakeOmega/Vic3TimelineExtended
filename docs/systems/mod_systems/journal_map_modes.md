@@ -352,6 +352,18 @@ entry, in no country's journal.
   private: no `nd_is_armed`, no arsenal (in multiplayer another player can see the viewer's map), and an unarmed
   viewer's map looks like an armed one's. The walk is the deterrent's weekly one, once, for one country. Unverified
   (play-test check 36): the live adjacency in a paint, the stripes on small coasts and the four colors' look.
+  **State by state, with the reason on hover (2026-11-30, the owner's ask).** The deterrent's reach became a list of
+  states (`nd_reach_states`; nuclear.md § Range), so the map's is too: `te_jmap_reach_bombers` reads
+  `te_jmap_rch_states` and the viewer's adjacency to the state itself (`nd_base_adjacent_to_state`), and a neighbor's
+  far colonies are no longer orange. After each build `te_jmap_store_reach_why` stores on each listed state why it is
+  there (`te_jmap_rch_why` 1 to 6: next to the viewer, in its strategic region, next to a direct subject, in a
+  subject's region, next to a host of its weapons, in a host's region; `te_jmap_rch_via`, the subject or host), the
+  region walks done there, monthly, so no paint makes them; the last build's reasons come off first
+  (`te_jmap_reach_why_clear`). The hover reads them through `te_jmap_reach_why`, only on a state of this viewer's list,
+  so a reason another player's build left is never read; a state a war brought next to the viewer since the build says
+  so live (`te_jmap_reach_next_to_viewer`). The hovers name the state's strategic region
+  (`GetStateRegion.GetStrategicRegion.GetNameNoFormatting`) and the subject or host (`Var('te_jmap_rch_via')`, the one
+  variable a reach hover reads: the map's own, and public).
 - **Picks are scripted GUIs on a page widget, not scripted buttons.** The engine locks a scripted button for a country
   not involved in its entry ("Countries that are not involved in the Journal Entry may not take this action"), and
   nobody is involved in the Map Room. So `te_jmap_pick_<map>_sgui`
@@ -468,6 +480,17 @@ which is what the Map Room showed before it had options.
   it; under Country or Bloc a short list is the usual case. `test_journal_map_scales.py` (`RangeRunTest`) runs the
   generated effects over made-up states against a plain sort, taking the last state for a position past the end as
   the engine does.
+- **Families (2026-11-30).** Vanilla 1.15.2 stopped loading once vanilla and the mods defined about 8,190 scripted
+  effects (1.15.3 loads 70,000), so maps whose measured states differ in one token alone share one parameterized effect per job (the generator's
+  `FAMILIES`): `te_jmap_range_<family>`, `te_jmap_family_measure_<family>` and `te_jmap_rank_<family>` (`_mid` on a map with
+  a meaningful midpoint), called with `MAP`, `FIGURE` (the one token of the map's `where`: `state_population` in
+  `state_population > 0`, `te_dg_gini` in `has_variable = te_dg_gini`) and, for `_mid`, `MID`. A family's range
+  reaches its measure through `te_jmap_family_measure_at`, the same ladder passing those on (named apart from
+  `te_jmap_measure_*`: both ladders call their measure by a name built from an argument, and `script_argument_audit`
+  reads such a call as reaching every effect its name's pattern matches). Five families hold 64 of
+  the 78 ranges the Map Room reads (every class map among them); a map whose `where` fits none, and each entry's own
+  range, keep effects of their own, `te_jmap_range_<map>` and the rest. The generator's `range_call`, `measure_call`
+  and `rank_call` name the call that does each job for a map, and the tests run each map through it.
 - **The Map Room only.** Seven maps are also drawn by their system's own entry, and two of those are fitted:
   Emissions and Grandeur. An entry's paint never reads the mark, so its page greys nothing. Its range is kept apart
   too: `te_jmap_range_gw` and `te_jmap_range_gm` stay the entries', the whole world on the default trim whatever the

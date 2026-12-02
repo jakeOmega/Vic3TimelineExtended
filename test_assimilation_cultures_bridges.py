@@ -1,4 +1,4 @@
-"""The assimilation cultures' bridges, and the one-time repair for a game played before them.
+"""The assimilation cultures' bridges.
 
 Docs: docs/systems/mod_systems/assimilation_cultures.md, "The Bridges" (owner, 2026-11-29). Vanilla's heritage groups
 cut through peoples who have long lived on the same land. Across an OPEN PAIR of groups (te_hc_open_pair), a culture
@@ -11,28 +11,20 @@ The pairs left closed are the ones whose shared homelands come from settlement o
 two lists to the base game: every pair of groups with a shared homeland state in vanilla's start is in one of them,
 so a patch that adds a pair gets a decision.
 
-The repair (TEMPORARY) joins the pops of two hybrids (Greek-speaking Middle Eastern, Oghuz-speaking European) to
-their state's host, whole. It runs once a game from the monthly pulse and shows each player the notice
-te_debug_hc.2; te_debug_hc.1 runs it again from the console.
-
 The script runs through test_assimilation_cultures_pass.py's interpreter, over stub worlds.
 
 Run: python3 -m pytest test_assimilation_cultures_bridges.py
 """
 
 import itertools
-import re
 import unittest
 
 import test_assimilation_cultures_pass as tp
 from test_assimilation_cultures_pass import (
-    CROSS_STEP, GROUPS, ROOT, STEP, Interp, Script, World, body_text, code, conversions_of, country_modifiers,
-    named_cultures, read, script, top_level, vanilla_parsed,
+    CROSS_STEP, GROUPS, ROOT, STEP, Interp, World, body_text, conversions_of, country_modifiers,
+    named_cultures, script, vanilla_parsed,
 )
 
-DEBUG_EFFECTS = ROOT / "common/scripted_effects/te_debug_hc_effects.txt"
-DEBUG_EVENTS = ROOT / "events/te_debug_hc_events.txt"
-DEBUG_ON_ACTIONS = ROOT / "common/on_actions/te_debug_hc_on_actions.txt"
 LIST = "te_hc_bridged"
 
 
@@ -350,109 +342,6 @@ class BridgePassTest(unittest.TestCase):
         country = tp.words(body_text(tp.EFFECTS, "te_hc_yearly_country"))
         self.assertLess(country.index("name = te_hc_has_bridged value = 0"), country.index("te_hc_find_bridged = yes"))
         self.assertEqual(country.count("te_hc_clear_bridged = yes"), 2)
-
-
-# ---------------------------------------------------------------------------------------------------------------
-# The one-time repair (TEMPORARY: delete with events/te_debug_hc_events.txt)
-# ---------------------------------------------------------------------------------------------------------------
-
-class FixScript(Script):
-    def __init__(self):
-        super().__init__()
-        self.effects = dict(self.effects, **top_level(DEBUG_EFFECTS))
-
-
-def fix_world():
-    """GRC (primary GREEK), TUR (primary TURK) and ANC (primary GREEK, under Ancestral Citizenship's block), each
-    with one state holding a pop of the primary culture and pops of the two hybrids the repair takes (GME: Greek
-    language, Middle Eastern diaspora heritage; TEU: Oghuz language, European diaspora heritage) and of one it does
-    not (GAF: Greek language, the African diaspora heritage)."""
-    w = World(mode=1)
-    w.culture("GREEK", "european", "greek", homelands={"R_GRC"})
-    w.culture("TURK", "middle_eastern", "oghuz", homelands={"R_TUR"})
-    w.culture("GME", "middle_eastern", "greek", heritage="heritage_hc_middle_eastern")
-    w.culture("TEU", "european", "oghuz", heritage="heritage_hc_european")
-    w.culture("GAF", "african", "greek", heritage="heritage_african_diaspora")
-    for tag, primary, blocked in (("GRC", "GREEK", 0), ("TUR", "TURK", 0), ("ANC", "GREEK", 1)):
-        w.country(tag, [primary], capital=f"S_{tag}", modifiers=country_modifiers(blocked=blocked))
-        w.state(f"S_{tag}", tag, region=f"R_{tag}")
-        w.state(f"U_{tag}", tag, region=f"R_U_{tag}", incorporated=False)
-        w.pop(f"{tag}_OWN", f"S_{tag}", primary)
-        for hyb in ("GME", "TEU", "GAF"):
-            w.pop(f"{tag}_{hyb}", f"S_{tag}", hyb)
-        w.pop(f"{tag}_GME_SLAVE", f"S_{tag}", "GME", slave=True)
-        w.pop(f"{tag}_GME_UNINC", f"U_{tag}", "GME")
-    return w
-
-
-class RepairTest(unittest.TestCase):
-    def test_the_two_hybrids_join_their_host_whole(self):
-        world = fix_world()
-        interp = Interp(FixScript(), world)
-        for tag in ("GRC", "TUR", "ANC"):
-            interp.run_effect("te_hc_debug_fix_country", [tag])
-        got = {pop: (saved, value) for pop, target, saved, value in interp.conversions}
-        self.assertEqual(got, {"GRC_GME": ("GREEK", "1"), "TUR_TEU": ("TURK", "1")})
-        self.assertEqual({target for _, target, _, _ in interp.conversions}, {"scope:te_hc_host"})
-
-    def test_the_repair_names_no_culture_and_reads_no_rule(self):
-        text = code(DEBUG_EFFECTS)
-        self.assertNotIn("cu:", text)
-        self.assertEqual(named_cultures(text), set())
-        self.assertNotIn("has_game_rule", text + code(DEBUG_EVENTS))
-        self.assertNotIn("te_hc_mode", text)
-
-    def test_the_repair_runs_once_a_game_from_the_monthly_pulse(self):
-        hook = tp.words(code(DEBUG_ON_ACTIONS))
-        self.assertIn("on_monthly_pulse = { on_actions = { te_hc_debug_fix_on_action } }", hook)
-        self.assertIn("te_hc_debug_fix_on_action = { effect = { te_hc_debug_fix_once = yes } }", hook)
-        once = tp.words(top_level(DEBUG_EFFECTS)["te_hc_debug_fix_once"][1])
-        # Everything sits behind the latch, and the latch is set before the work and the notice.
-        self.assertTrue(once.startswith("if = { limit = { NOT = { has_global_variable = te_hc_fix_done } }"), once)
-        order = [once.index(part) for part in (
-            "set_global_variable = { name = te_hc_fix_done value = yes }", "te_hc_debug_fix_world = yes",
-            "every_country = { limit = { is_player = yes } trigger_event = { id = te_debug_hc.2 popup = yes } }")]
-        self.assertEqual(order, sorted(order))
-        self.assertEqual(once.count("if ="), 1)
-        # Nothing else sets or clears the latch.
-        self.assertEqual(code(DEBUG_EFFECTS).count("te_hc_fix_done"), 2)
-
-    def test_the_world_repair_counts_then_runs_every_country_then_logs(self):
-        world = tp.words(top_level(DEBUG_EFFECTS)["te_hc_debug_fix_world"][1])
-        order = [world.index(part) for part in ("set_global_variable = { name = te_hc_fix_pops value = 0 }",
-                                               "every_country = { te_hc_debug_fix_country = yes }",
-                                               "debug_log = \"TE_HC_FIX")]
-        self.assertEqual(order, sorted(order))
-        # The count stays: the notice prints it.
-        self.assertNotIn("remove_global_variable", code(DEBUG_EFFECTS) + code(DEBUG_EVENTS))
-        country = top_level(DEBUG_EFFECTS)["te_hc_debug_fix_country"][1]
-        self.assertEqual(country.count("change_global_variable = { name = te_hc_fix_pops add = 1 }"), 1)
-
-    def test_the_console_event_and_the_notice(self):
-        text = read(DEBUG_EVENTS)
-        self.assertRegex(text, r"(?m)^namespace = te_debug_hc$")
-        self.assertRegex(text, r"(?m)^te_debug_hc\.1 = \{ # REVIEWED \d{4}-\d{2}-\d{2}: console-only")
-        events = top_level(DEBUG_EVENTS)
-        console, notice = tp.words(events["te_debug_hc.1"][1]), tp.words(events["te_debug_hc.2"][1])
-        self.assertIn("hidden = yes", console)
-        self.assertIn("immediate = { te_hc_debug_fix_world = yes trigger_event = { id = te_debug_hc.2 popup = yes } }",
-                      console)
-        # The notice: visible, with a picture, no trigger (it is fired undelayed) and nothing that runs script.
-        self.assertNotIn("hidden", notice)
-        self.assertIn("event_image", notice)
-        for word in ("trigger =", "immediate", "te_hc_"):
-            self.assertNotIn(word, notice)
-        loc = read(ROOT / "localization/english/te_events_l_english.yml")
-        for suffix in ("t", "d", "f", "a"):
-            self.assertIn(f"te_debug_hc.2.{suffix}", notice)
-            self.assertRegex(loc, rf"(?m)^ te_debug_hc\.2\.{suffix}:0 \"")
-        self.assertIn("GetGlobalVariable('te_hc_fix_pops')", loc)
-        # Only the repair's own files fire these events.
-        own = {DEBUG_EVENTS, DEBUG_EFFECTS}
-        for root in ("common", "events"):
-            for path in sorted((ROOT / root).rglob("*.txt")):
-                if path not in own:
-                    self.assertNotIn("te_debug_hc.", code(path), path)
 
 
 if __name__ == "__main__":

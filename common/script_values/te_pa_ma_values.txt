@@ -1,0 +1,150 @@
+﻿# Private Actors: a movement actor's readings (the chassis design § 7.2,
+# docs/superpowers/specs/2026-12-01-pa-actor-chassis-design.md; docs/systems/mod_systems/private_actors.md). A movement
+# actor is a political movement that holds a Private Actors record (te_pa_is_ma, te_pa_core_triggers.txt). Nothing
+# makes one yet: S4's attach makes the first, for the types te_pa_gen_ma_hosted names. Each reading is read live in the
+# movement's own scope; S2's turn writes the record fields named below from them. Every size here is a first guess, to
+# be read against S4's soak and set for labor by S5. The temperament values are generated (te_pa_gen_ma_temper_<axis>,
+# te_pa_gen_values.txt), and so is the hosted trigger (te_pa_gen_ma_hosted, te_pa_gen_triggers.txt).
+
+# The debug host's switch (§ 7.1; the switch pattern of te_mv_probe_on). 1: te_pa_gen_ma_hosted takes every movement
+# type the generator knows but the cultural and religious ones, for S4's soak. 0 (on main): only the types of
+# private_actors_config.MA_HOSTED, none until S5.
+te_pa_ma_debug_on = 0
+
+# ---------------------------------------------------------------------------
+# Size: its support
+# ---------------------------------------------------------------------------
+
+# Political movement scope. Its support, 0 to 1, read live wherever it is wanted (dues, S5's goals); no record field
+# holds it.
+te_pa_ma_support_value = { value = this.political_movement_support }
+
+# ---------------------------------------------------------------------------
+# Income: dues (te_pa_funds_year's movement branch)
+# ---------------------------------------------------------------------------
+
+# The dues' share of the country's GDP a year at full support (§ 7.2). The owner's bound, 2026-12-01 (the design's
+# § 15, question 4): "new money is fine as long is it is small relative to the pops total income". So a movement with a
+# tenth of the country's support takes a four-thousandth of GDP a year (0.1 x 0.0025 = 0.00025, 0.025%), and one with
+# all of it 0.25%; half of each while suppressed. The engine gives a script no reading of the pops' income (no value or
+# trigger in country, state, building or pop scope reads wages, dividends or a pop's income: a building's earnings is
+# its earnings per employee, a trigger only, and a country's income is its treasury's); a save holds it (the pops'
+# weekly budget, scripts/analysis/econ_save_series.py). The nearest reading a script makes is GDP, which dues are sized
+# on (te_pa_ma_home_gdp). In the saves of one game (c480d386, France, Britain and China, 1867 to 2045, 55 readings) the
+# pops' wages alone came to 6% to 68% of GDP, a fifth at the median: so a tenth's support takes about 0.125% of the
+# pops' wages (0.4% at the least share measured) and all of it about 1.25% (4%). The pops' whole income (wages,
+# dividends, welfare, the peasants' own produce) is larger, and these shares smaller. test_pa_movement_actor.py holds
+# the arithmetic to these figures; S4's soak prints dues beside the country's GDP (play-test item 434). No cap stands
+# on the result: the bound is on this constant.
+te_pa_ma_dues_share = 0.0025
+# While the state suppresses the movement (is_being_suppressed, vanilla's suppression), its dues are this share of the
+# rest.
+te_pa_ma_dues_suppressed = 0.5
+
+# Political movement scope. Its country's GDP a year (gdp is yearly), 0 with none: the figure dues are sized on, and
+# the nearest a script reads to the pops' income (above).
+te_pa_ma_home_gdp = {
+	value = 0
+	owner = { add = gdp }
+	min = 0
+}
+
+# Political movement scope. A movement actor's dues a year, its own income at today's rate: its support x its
+# country's GDP x te_pa_ma_dues_share, x te_pa_ma_dues_suppressed while the state suppresses it or, for an organization,
+# while it is banned, Underground or Armed (the organizations design § 21.15: one factor, never stacked;
+# te_pa_org_dues_halved). New money, debited from no one: a movement's Funds never touch the investment pool (second
+# pass § 6.1).
+te_pa_ma_dues_year = {
+	value = te_pa_ma_support_value
+	multiply = te_pa_ma_home_gdp
+	multiply = te_pa_ma_dues_share
+	if = { limit = { is_being_suppressed = yes } multiply = te_pa_ma_dues_suppressed }
+	else_if = { limit = { te_pa_org_dues_halved = yes } multiply = te_pa_ma_dues_suppressed }
+	min = 0
+}
+
+# Political movement scope. The quarter's dues, for S2's quarter (te_pa_income = { SRC = dues }): a quarter of a year's
+# at today's rate (te_pa_funds_quarter, through te_pa_funds_year's movement branch), held to the room under the cap
+# (te_pa_funds_room: five years' dues less its Funds), never below 0. As a firm's retained earnings are held
+# (te_pa_retain_value), less the pool's limit: dues come from no pool.
+te_pa_ma_dues_quarter = {
+	value = te_pa_funds_quarter
+	max = te_pa_funds_room
+	min = 0
+}
+
+# ---------------------------------------------------------------------------
+# The voice (te_pa_ma_turn, S2)
+# ---------------------------------------------------------------------------
+
+# Character scope, a supporting character of a movement actor: its popularity (-100 to 100, the engine's popularity
+# link, as vanilla's company_values.txt reads an executive's), the order the turn picks its voice by: its most popular
+# supporting character (ordered_supporting_character), whose temperament is the movement's (te_pa_gen_ma_temper_<axis>).
+te_pa_ma_voice_order = { value = popularity }
+
+# ---------------------------------------------------------------------------
+# Health: the condition (te_pa_cond's scale, written by S2's turn)
+# ---------------------------------------------------------------------------
+
+# Growing: its support has risen by at least this share of itself since its last turn (a fifth).
+te_pa_ma_grow_share = 0.2
+# Weakening: its support is under this (3%) and below its last turn's.
+te_pa_ma_weak_support = 0.03
+
+# Political movement scope. Its support at its last turn (te_pa_ma_sup_last, a record field S2's turn writes after the
+# condition), 0 while unset. S2 writes the field only while the support is above 0 and removes it otherwise: a
+# variable set to 0 holds no value, and a read of it as a value logs "Value of wrong type".
+te_pa_ma_v_sup_last = { value = 0 if = { limit = { has_variable = te_pa_ma_sup_last } value = var:te_pa_ma_sup_last } }
+
+# Political movement scope. The support that counts as growing: the last turn's x (1 + te_pa_ma_grow_share).
+te_pa_ma_grow_line = {
+	value = te_pa_ma_grow_share
+	add = 1
+	multiply = te_pa_ma_v_sup_last
+}
+
+# Political movement scope. Its condition, on te_pa_cond's scale (1 growing, 0 steady, -1 weakening; the firm's is
+# te_pa_cond_value): 1 when a last support above 0 is held and support now stands at te_pa_ma_grow_line or more; -1
+# when support is under te_pa_ma_weak_support and below the last; 0 otherwise, and 0 while no last support is held
+# (its first turn, or a record armed by hand).
+te_pa_ma_cond_value = {
+	value = 0
+	if = {
+		limit = {
+			te_pa_ma_v_sup_last > 0
+			te_pa_ma_support_value >= te_pa_ma_grow_line
+		}
+		value = 1
+	}
+	else_if = {
+		limit = {
+			te_pa_ma_v_sup_last > 0
+			te_pa_ma_support_value < te_pa_ma_weak_support
+			te_pa_ma_support_value < te_pa_ma_v_sup_last
+		}
+		value = -1
+	}
+}
+
+# ---------------------------------------------------------------------------
+# What the tab and the window show (the chassis S3; gui/te_pa_widgets.gui, te_pa_ma_*)
+# ---------------------------------------------------------------------------
+
+# Country scope: how many movement actors the country has (its te_pa_ma_rows), the count beside the section's heading.
+# A short list: one movement of a type a country.
+te_pa_ma_tab_n = {
+	value = 0
+	if = {
+		limit = { has_variable_list = te_pa_ma_rows }
+		every_in_list = {
+			variable = te_pa_ma_rows
+			add = 1
+		}
+	}
+}
+
+# The dues hover's figure (te_pa_ma_inc_dues_tt): a year's dues at a tenth's support, as a share of the country's GDP.
+te_pa_ma_dues_share_tenth = {
+	value = te_pa_ma_dues_share
+	multiply = 0.1
+}

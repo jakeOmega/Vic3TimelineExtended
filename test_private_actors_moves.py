@@ -8,8 +8,8 @@ What is pinned here:
   move's variables (or the case's mark) go before any trigger_event or AI answer (plan Review Focus 3);
 - every kind of petition (a te_pa_move_code_<token>) has its trigger, its declaring effect in a goal's list, its three
   answers, a branch in te_pa_move_end naming an end event with the four options (the posture's default the default
-  option), an AI weight block, and its ledger, row and notice lines; the posture's default covers all three postures,
-  and only a refusal raises Grievance;
+  option), an AI weight block (its lean, its reason and its withholding), and its ledger, row and notice lines; the
+  posture's default covers all three postures, and only a refusal raises Grievance;
 - every state action's scripted GUI has an is_valid and a cost (Lift the Levy excepted), and a button in the tab;
 - the alerts' valid blocks read the rule and country variables only, and walk no list;
 - the teardown reaches the move's clear and the actions' modifiers; the ledger codes sit in Task 4b's block, 30-39.
@@ -138,6 +138,11 @@ class FrameTest(unittest.TestCase):
             "te_pa_ld_seek": "set_variable = { name = te_pa_pq_n",
             "te_pa_pp_end": "te_pa_pp_clear = yes",
             "te_pa_rd_monthly": "remove_variable = te_pa_rd_new",
+            # The second pass's W1: a petition answered from its box clears the move before a Rescue opens its term
+            # (te_pa.101); EarlyAnswerTest pins the order in each kind's branch
+            "te_pa_move_answer_now": "te_pa_move_clear = yes",
+            # Issue #2202: a charter undecided under a law that forbids monopolies; te_pa.5 marked out before it fires
+            "te_pa_ch_monthly": "set_variable = { name = te_pa_ch_asked value = 1 }",
         }
         fired = set()
         for rel in sorted((ROOT / "common/scripted_effects").glob("te_pa_*.txt")):
@@ -174,6 +179,92 @@ class FrameTest(unittest.TestCase):
         self.assertIn("set_variable = { name = te_pa_move_hand value = 1 }", cmd)
 
 
+class RefusalTest(unittest.TestCase):
+    """Refusing a petition always costs the firm Connections (the owner, 2026-11-29: "Why should a player choose to
+    refuse a petition rather than stand aside? It seems it usually just adds greviance, which is typically bad. Should
+    it reduce connections perhaps"). One shared value, te_pa_move_refuse_conn (10, the coordinator's size: the law's
+    figure), through te_pa_conn_after_refuse, shown by te_pa_move_refuse_conn_tt; the frame's Grievance besides. A kind
+    whose refusal is an outcome of its own is listed here with its reason."""
+
+    # Refusals that cost Connections by a value of their own: protection's Forbid orders the concession out, a larger
+    # step than a refusal at home (te_pa_pr_forbid_conn, 30).
+    OWN_COST = {"protection": "te_pa_conn_after_forbid"}
+    # Refusals that are an outcome of their own and cost no Connections: relief's Let it fail halves the firm's holdings
+    # and makes every firm less bold for ten years (§ 11.2).
+    OWN_OUTCOME = {"relief": "te_pa_relief_let_fail"}
+    SHARED = "te_pa_conn_set = { TO = te_pa_conn_after_refuse WHY = ev }"
+
+    @classmethod
+    def setUpClass(cls):
+        cls.files = {}
+        for rel in sorted((ROOT / "common/scripted_effects").glob("te_pa_*.txt")):
+            body = rel.read_text(encoding="utf-8-sig")
+            for m in re.finditer(r"^(te_pa_answer_\w+) = \{", body, re.M):
+                cls.files[m.group(1)] = str(rel.relative_to(ROOT))
+        cls.loc = (ROOT / "localization/english/te_miscellaneous_l_english.yml").read_text(encoding="utf-8-sig")
+
+    def answer(self, token: str, shape: str) -> str:
+        name = f"te_pa_answer_{token}_{shape}"
+        return block(self.files[name], name)
+
+    def loc_line(self, key: str) -> str:
+        m = re.search(rf'^ {key}:0 "(.*)"', self.loc, re.M)
+        self.assertIsNotNone(m, key)
+        return m.group(1)
+
+    def test_the_shared_value(self):
+        values = parse(MOVES_VALUES)
+        self.assertEqual(float(values["te_pa_move_refuse_conn"][1]), 10)
+        after = list(items(values["te_pa_conn_after_refuse"][1]))
+        self.assertEqual(after, [("value", "te_pa_v_conn"), ("subtract", "te_pa_move_refuse_conn"), ("min", "0")])
+        # the law's own names read it, so the pledge broken and the law's refusal cost the same
+        politics = text("common/script_values/te_pa_politics_values.txt")
+        self.assertIn("te_pa_pt_refuse_conn = { value = te_pa_move_refuse_conn }", politics)
+        self.assertIn("te_pa_conn_after_pt_refuse = {\n\tvalue = te_pa_conn_after_refuse\n}", politics)
+
+    def test_every_kinds_refusal_costs_connections_or_is_its_own_outcome(self):
+        for token in kinds():
+            with self.subTest(kind=token):
+                refuse = self.answer(token, "refuse")
+                if token in self.OWN_OUTCOME:
+                    self.assertIn(self.OWN_OUTCOME[token], refuse)
+                    self.assertNotIn("te_pa_conn_set", refuse)
+                elif token in self.OWN_COST:
+                    self.assertIn(f"te_pa_conn_set = {{ TO = {self.OWN_COST[token]} WHY = ev }}", refuse)
+                else:
+                    # the shared cost, inside the custom_tooltip that names it
+                    self.assertRegex(refuse, r"custom_tooltip = \{\s*text = te_pa_move_refuse_conn_tt\s*"
+                                     + re.escape(self.SHARED) + r"\s*\}")
+        self.assertLessEqual(set(self.OWN_OUTCOME) | set(self.OWN_COST), set(kinds()))
+
+    def test_refuse_is_more_than_stand_aside_with_a_grievance(self):
+        for token in ("charter", "suit", "law"):
+            with self.subTest(kind=token):
+                stand, refuse = self.answer(token, "stand"), self.answer(token, "refuse")
+                self.assertNotIn("te_pa_conn", stand)
+                self.assertIn(self.SHARED, refuse)
+                # both wait the same five years; Refuse's Connections are the difference
+                self.assertIn("te_pa_answer_wait_tt", stand)
+                self.assertIn("te_pa_answer_wait_tt", refuse)
+        # and the frame adds the Grievance to every refusal alone
+        frame = block(MOVES_EFFECTS, "te_pa_move_refuse")
+        self.assertRegex(frame, r"custom_tooltip = \{\s*text = te_pa_move_griev_tt\s*"
+                                r"change_variable = \{ name = te_pa_griev add = 1 \}")
+
+    def test_the_tooltips_say_what_both_costs_mean(self):
+        conn = self.loc_line("te_pa_move_refuse_conn_tt")
+        self.assertIn("ScriptValue('te_pa_move_refuse_conn')", conn)
+        for word in ("Connections", "law", "petition", "captured regulator"):
+            self.assertIn(word, conn)
+        griev = self.loc_line("te_pa_move_griev_tt")
+        self.assertIn("ScriptValue('te_pa_bd_griev_points')", griev)
+        for word in ("Grievance", "Boldness", "rescue", "concession", "ScriptValue('te_pa_griev_fade')|%0] of itself a year"):
+            self.assertIn(word, griev.replace("#!", ""))
+        self.assertNotIn("te_pa_pt_refuse_conn_tt", self.loc)
+        # the petition box's early Refuse walks the same answers as the end event's option
+        self.assertIn("te_pa_move_$SHAPE$ = { KIND = charter }", block(MOVES_EFFECTS, "te_pa_move_answer_now"))
+
+
 class KindTest(unittest.TestCase):
     """A later task adds a kind by its code and these pieces (te_pa_moves_effects.txt's header)."""
 
@@ -189,9 +280,9 @@ class KindTest(unittest.TestCase):
         cls.end = block(MOVES_EFFECTS, "te_pa_move_end")
 
     def test_the_kinds_built_so_far(self):
-        # Task 4b's two, Task 5b's petition for a law or a tariff (3), Task 8's for relief (4) and Task 10's for
-        # protection abroad (5)
-        self.assertEqual(kinds(), {"charter": 1, "suit": 2, "law": 3, "relief": 4, "protection": 5})
+        # Task 4b's two, Task 5b's petition for a law or a tariff (3), Task 8's for relief (4), Task 10's for
+        # protection abroad (5) and the Concessions track's for investment rights abroad (6, Task C5)
+        self.assertEqual(kinds(), {"charter": 1, "suit": 2, "law": 3, "relief": 4, "protection": 5, "rights": 6})
 
     def test_each_kind_has_its_pieces(self):
         for token, code in kinds().items():
@@ -202,6 +293,7 @@ class KindTest(unittest.TestCase):
                     self.assertIn(f"te_pa_answer_{token}_{shape}", self.effects)
                 self.assertIn(f"te_pa_ai_lean_{token}", self.values)
                 self.assertIn(f"te_pa_ai_why_{token}", self.values)
+                self.assertIn(f"te_pa_ai_withhold_{token}", self.values)
                 self.assertIn(f"te_pa_move_nominate = {{ KIND = {token} }}",
                               block(self._file_of(f"te_pa_do_declare_{token}"), f"te_pa_do_declare_{token}"))
 
@@ -275,12 +367,137 @@ class KindTest(unittest.TestCase):
         self.assertIn("te_pa_ai_lean_$KIND$", answer)
         why = block(MOVES_EFFECTS, "te_pa_move_ai_why")
         self.assertIn("te_pa_ai_why_$KIND$", why)
+        # a Grant the kind withholds is Stand aside (te_pa_ai_withhold_<kind>; test_private_actors_petition.AIGrantTest)
+        self.assertIn("te_pa_ai_withhold_$KIND$ <= 0", answer)
         # The reason reaches the ledger entry.
         self.assertIn("name = te_pa_l_why", block(MOVES_EFFECTS, "te_pa_move_log_from"))
 
 
+class EarlyAnswerTest(unittest.TestCase):
+    """The second pass, Task W1 (spec § 6.6, plan Review Focus 5): a petition answered from its box, at any point in
+    the countdown. te_pa_move_answer_now saves the firm and the target, clears the move first (as te_pa_move_close does
+    before it fires the event), and then runs, kind by kind, what the end event's option runs: the frame's answer with
+    the same kind, the same reason (0, a player's own) and what the event's immediate stages, opening the second event
+    where the option does."""
+
+    SHAPES = ("grant", "stand", "refuse")
+
+    @classmethod
+    def setUpClass(cls):
+        cls.now = block(MOVES_EFFECTS, "te_pa_move_answer_now")
+        cls.events = {}
+        for rel in EVENT_FILES:
+            cls.events.update({k: v[1] for k, v in parse(rel).items()})
+        cls.end = block(MOVES_EFFECTS, "te_pa_move_end")
+
+    def branch(self, code: int) -> str:
+        m = re.search(r"limit = \{ var:te_pa_move_kind \?= %d \}" % code, self.now)
+        self.assertIsNotNone(m, f"te_pa_move_answer_now has no branch for kind {code}")
+        start = self.now.rfind("if = {", 0, m.start())
+        depth, i = 0, self.now.index("{", start)
+        while True:
+            depth += {"{": 1, "}": -1}.get(self.now[i], 0)
+            if depth == 0:
+                return self.now[start:i + 1]
+            i += 1
+
+    def end_event(self, token: str, code: int) -> str:
+        m = re.search(r"var:te_pa_move_kind \?= %d \}\s*te_pa_move_close = \{ KIND = %s EVENT = (\S+) \}"
+                      % (code, token), self.end)
+        return m.group(1)
+
+    def test_answer_now_clears_before_it_answers(self):
+        # the firm and the target saved before anything clears them
+        saved = self.now.index("var:te_pa_move_firm = { save_scope_as = te_pa_mv_firm }")
+        self.assertLess(self.now.index("save_scope_as = te_pa_home"), saved)
+        self.assertLess(self.now.index("var:te_pa_move_target ?= { save_scope_as = te_pa_mv_target }"),
+                        self.now.index("te_pa_move_clear = yes"))
+        for token, code in kinds().items():
+            with self.subTest(kind=token):
+                body = self.branch(code)
+                cleared = body.index("te_pa_move_clear = yes")
+                answer = body.index(f"te_pa_move_$SHAPE$ = {{ KIND = {token} }}")
+                self.assertLess(cleared, answer)
+                if "trigger_event" in body:
+                    self.assertLess(cleared, body.index("trigger_event"))
+                # the reason is the player's own, as each option sets it
+                self.assertLess(body.index("set_variable = { name = te_pa_move_why value = 0 }"), answer)
+                # the same answers the end event's three options call
+                event = self.events[self.end_event(token, code)]
+                calls = {k for o in (v for k, v in items(event) if k == "option") for k, _ in walk(o)}
+                for shape in self.SHAPES:
+                    self.assertIn(f"te_pa_move_{shape}", calls)
+        # nothing answers before a clear: every frame answer in the effect sits after the first clear
+        first = self.now.index("te_pa_move_clear = yes")
+        for m in re.finditer(r"te_pa_move_(?:\$SHAPE\$|grant|stand|refuse) = \{", self.now):
+            self.assertLess(first, m.start())
+
+    def test_what_the_events_immediates_stage(self):
+        # te_pa.4 (law): the sides for the tooltips and the firms a refusal pays; Take it up and Refuse show the sides
+        law = self.branch(3)
+        self.assertIn("te_pa_pt_save_sides = yes", law)
+        self.assertIn("set_variable = { name = te_pa_pt_n_other value = te_pa_pt_count_against }", law)
+        self.assertIn("te_pa_pt_sides_tt = yes", law)
+        immediate = dict(items(self.events["te_pa.4"]))["immediate"]
+        self.assertIn("te_pa_pt_save_sides", [k for k, _ in walk(immediate)])
+        # te_pa.100 (relief): the line's cost as it stands, for its tooltips and te_pa.101's
+        relief = self.branch(4)
+        self.assertIn("set_variable = { name = te_pa_rl_ev_cost value = te_pa_rl_quote_mv_value }", relief)
+
+    def test_a_rescue_opens_its_term_as_the_option_does(self):
+        relief = self.branch(4)
+        opens = relief.index("trigger_event = { id = te_pa.101 popup = yes }")
+        self.assertLess(relief.index("scope:te_pa_mv_firm = { te_pa_relief_terms_open = yes }"), opens)
+        self.assertLess(relief.index("set_variable = { name = te_pa_rl_terms_firm value = scope:te_pa_mv_firm }"),
+                        opens)
+        self.assertIn("te_pa_move_shape_$SHAPE$ > 0", relief)    # only a Rescue names a term
+        option = text("events/te_pa_relief_events.txt")
+        option = option[option.index("name = te_pa.100.a"):option.index("name = te_pa.100.b")]
+        self.assertIn("te_pa_relief_terms_open = yes", option)
+        self.assertIn("trigger_event = { id = te_pa.101 popup = yes }", option)
+        values = parse(MOVES_VALUES)
+        self.assertEqual({s: values[f"te_pa_move_shape_{s}"][1] for s in self.SHAPES},
+                         {"grant": "1", "stand": "0", "refuse": "-1"})
+
+    def test_a_cleared_move_cannot_be_answered_again(self):
+        # the buttons need a move under way, the country's own firm's
+        sguis = parse(SGUIS)
+        answerable = block("common/scripted_triggers/te_pa_moves_triggers.txt", "te_pa_move_answerable")
+        self.assertIn("has_variable = te_pa_move_firm", answerable)
+        self.assertIn("owner = root", answerable)
+        self.assertIn("has_variable = te_pa_init", answerable)
+        for shape in self.SHAPES:
+            body = dict(items(sguis[f"te_pa_move_{shape}_sgui"][1]))
+            self.assertEqual(dict(items(body["is_valid"])), {"te_pa_move_answerable": "yes"})
+            effect = dict(items(body["effect"]))
+            self.assertEqual(list(effect), ["te_pa_move_answer_now"])
+            self.assertEqual(dict(items(effect["te_pa_move_answer_now"])), {"SHAPE": shape})
+        # the effect itself does nothing once the move is cleared (a second Execute finds none)
+        guard = self.now.index("has_variable = te_pa_move_firm")
+        self.assertLess(guard, self.now.index("save_scope_as = te_pa_home"))
+        # the clear takes the move's firm, and the countdown ends nothing without one
+        self.assertIn("VAR = te_pa_move_firm }", block(MOVES_EFFECTS, "te_pa_move_clear"))
+        monthly = block(MOVES_EFFECTS, "te_pa_move_monthly")
+        self.assertLess(monthly.index("has_variable = te_pa_move_firm"), monthly.index("te_pa_move_end = yes"))
+        self.assertNotIn("te_pa_move_close", monthly)
+
+    def test_the_self_check_has_its_lines_and_row(self):
+        debug = text("common/scripted_effects/te_pa_debug_effects.txt")
+        for verdict in ("OK", "BROKEN"):
+            self.assertIn(f"TE_SELF_CHECK {verdict} petition_answered_early", debug)
+        playtest = (ROOT / "docs/testing/private-actors-playtest.md").read_text(encoding="utf-8")
+        self.assertIn("| `petition_answered_early`", playtest)
+        # armed by the early answer before its clear (it reads the months left), marked by any end after it, read at
+        # the country's monthly pulse
+        self.assertLess(self.now.index("te_pa_debug_early_arm = yes"), self.now.index("te_pa_move_clear = yes"))
+        self.assertIn("te_pa_debug_early_closed = yes", block(MOVES_EFFECTS, "te_pa_move_close"))
+        self.assertIn("te_pa_debug_early_read = yes", block("common/scripted_effects/te_pa_debug_effects.txt",
+                                                            "te_pa_debug_monthly"))
+
+
 class StateActionsTest(unittest.TestCase):
-    # Task 8's End the Relief Line (end_relief) sits in its own row, te_pa_relief_actions, under the same guards
+    # Task 8's End the Relief Line (end_relief) sits on its own row in the firm's group on its page (te_pa_page_firm),
+    # under the same guards
     ACTIONS = ("inquiry", "suit", "audit", "levy", "lift", "charter", "close_press", "end_relief")
     # Task 5a's Close the Press costs through te_pa_sa_close_press_cost (te_pa_sa_cost, or nothing for a Restrained
     # firm's press under Censorship)
@@ -307,9 +524,17 @@ class StateActionsTest(unittest.TestCase):
                 self.assertIn(f"GetScriptedGui('{name}')", self.gui)
 
     def test_the_buttons_sit_under_the_own_country_guard(self):
-        actions = self.gui[self.gui.index("type te_pa_actions = widget {"):]
-        self.assertIn("using = te_own_country_only", actions[:200])
-        self.assertIn("Not( GetMetaPlayer.IsObserver )", actions[:400])
+        # the second pass (Task W2): on the firm's page in the Private Actors window, each under the holding it acts
+        # on or in the firm's own group, and every control the window holds under te_own_country_only
+        # (test_private_actors_window.py's WindowTest)
+        from gui_test_helpers import mod_types, unguarded_controls
+        self.assertEqual([str(f) for f in unguarded_controls({"te_pa_actor_popup"}, mod_types())], [])
+        for action in self.ACTIONS:
+            with self.subTest(action=action):
+                before = self.gui[:self.gui.index(f"GetScriptedGui('te_pa_sa_{action}_sgui')")]
+                guard = before.rindex("using = te_own_country_only")
+                self.assertGreater(guard, before.rindex("\ttype "))
+                self.assertIn("Not( GetMetaPlayer.IsObserver )", before[guard:])
 
     def test_the_costs_scale_with_standing_and_are_bounded(self):
         values = parse("common/script_values/te_pa_actions_values.txt")
@@ -329,11 +554,14 @@ class StateActionsTest(unittest.TestCase):
         self.assertNotIn("multiplier", cost)
         ladder = block(ACTIONS_EFFECTS, "te_pa_sa_backers_apply")
         rungs = re.findall(r"multiplier = (\S+)", ladder)
-        self.assertEqual(rungs, ["4", "3.5", "3", "2.5", "2", "1.5", "1", "0.5"])
+        # whole points (the owner's screenshot, 2026-11-29: a half point printed "-0"); under half a point nothing,
+        # and te_pa_sa_cost says the move costs no approval (test_private_actors_suit.py's OutcomeTest)
+        self.assertEqual(rungs, ["4", "3", "2", "1"])
         self.assertEqual(float(rungs[0]), float(parse("common/script_values/te_pa_actions_values.txt")
                                                    ["te_pa_sa_backers_max"][1]))
         self.assertEqual(len(re.findall(r"te_pa_sa_backers_\$SIZE\$ >= ", ladder)), len(rungs))
-        self.assertLess(ladder.index("remove_modifier = te_pa_sa_backers"), ladder.index("add_modifier"))
+        self.assertLess(ladder.index("remove_modifier_if_exists_effect = { MODIFIER = te_pa_sa_backers }"),
+                        ladder.index("add_modifier"))
         # No timed te_pa_ modifier anywhere reads a saved scope through its multiplier.
         for path in sorted((ROOT / "common/scripted_effects").glob("te_pa_*.txt")):
             body = path.read_text(encoding="utf-8-sig")
@@ -342,6 +570,55 @@ class StateActionsTest(unittest.TestCase):
                     mult = re.search(r"multiplier = (\S+)", m.group(1))
                     with self.subTest(file=path.name, modifier=m.group(1).strip()[:60]):
                         self.assertTrue(mult is None or re.fullmatch(r"[\d.]+|te_pa_pr_forbid_backers", mult.group(1)))
+
+    def test_a_timed_modifier_is_never_removed_bare(self):
+        # The owner's game, 2026-11-29: Grant a Charter's hover walked `remove_modifier = te_pa_charter_resented` on a
+        # group that held none and logged an error each frame it was up (743 lines). Every removal of a modifier the
+        # system adds with a term goes behind its test (remove_modifier_if_exists_effect), a hidden one too: a
+        # hidden_effect hides the line and still runs.
+        def code(text):
+            out = []
+            for line in text.splitlines():
+                quoted = False
+                for i, ch in enumerate(line):
+                    if ch == '"':
+                        quoted = not quoted
+                    elif ch == "#" and not quoted:
+                        line = line[:i]
+                        break
+                out.append(line)
+            return "\n".join(out)
+
+        def braced(text, start):
+            depth = 0
+            for i in range(start, len(text)):
+                depth += {"{": 1, "}": -1}.get(text[i], 0)
+                if depth == 0:
+                    return text[start:i + 1]
+            return text[start:]
+
+        paths = [path for folder in ("common/scripted_effects", "common/scripted_guis", "common/on_actions",
+                                     "common/journal_entries", "events")
+                 for path in sorted((ROOT / folder).glob("te_pa*.txt"))]
+        bodies = {str(path.relative_to(ROOT)): code(path.read_text(encoding="utf-8-sig")) for path in paths}
+        self.assertGreater(len(bodies), 15)
+        timed = set()
+        for body in bodies.values():
+            for m in re.finditer(r"\badd_modifier = \{", body):
+                added = braced(body, m.end() - 1)
+                if re.search(r"\b(days|weeks|months|years) = |\bis_decaying\b", added):
+                    timed.add(re.search(r"\bname = (\S+)", added).group(1))
+        # the third pass's Favor's scandal is untimed, its end month a variable (the dynamic-modifier pattern)
+        self.assertEqual(timed, {"te_pa_charter_resented", "te_pa_sa_backers", "te_pa_troops_unions",
+                                 "te_pa_troops_industrialists", "te_pa_bloodshed_blame"})
+        guarded = 0
+        for name, body in bodies.items():
+            for m in re.finditer(r"\bremove_modifier = (\S+)", body):
+                with self.subTest(file=name, modifier=m.group(1)):
+                    self.assertNotIn(m.group(1), timed)
+            guarded += len(re.findall(r"remove_modifier_if_exists_effect = \{ MODIFIER = (?:%s) \}" % "|".join(timed),
+                                      body))
+        self.assertGreaterEqual(guarded, 10)
 
     def test_actions_on_a_holding_need_one_the_state_knows_of(self):
         triggers = te_pa("common/scripted_triggers")
@@ -355,12 +632,14 @@ class StateActionsTest(unittest.TestCase):
         self.assertIn("add = te_pa_inquiry_term", hook)
 
     def test_the_levy_moves_money_once(self):
+        # second pass § 6.1: the firm pays from its Funds and the treasury receives the sum the spend took
         levy = block(ACTIONS_EFFECTS, "te_pa_levy_quarter")
-        take, spend, pay = (levy.index("te_pa_levy_take value = te_pa_levy_take_value"),
-                            levy.index("te_pa_spend_funds = { AMOUNT = te_pa_levy_quarter_value }"),
+        spend, take, pay = (levy.index("te_pa_spend_funds = { AMOUNT = te_pa_levy_quarter_value USE = other }"),
+                            levy.index("te_pa_levy_take value = scope:te_pa_levy_firm.var:te_pa_spend_amt"),
                             levy.index("add_treasury = var:te_pa_levy_take"))
-        self.assertLess(take, spend)
-        self.assertLess(spend, pay)
+        self.assertLess(spend, take)
+        self.assertLess(take, pay)
+        self.assertNotIn("investment_pool", levy)
 
     def test_the_ai_acts_once_a_quarter(self):
         quarter = block("common/scripted_effects/te_pa_core_effects.txt", "te_pa_quarter")
@@ -390,7 +669,8 @@ class AlertsTest(unittest.TestCase):
                 for key, _value in walk(valid):
                     self.assertIsNone(self.LIST_KEYS.search(key), key)
                     self.assertIn(key, {"te_pa_on", "has_variable", "OR", "var:te_pa_move_hand",
-                                        "te_pa_v_move_months"}, key)
+                                        "te_pa_v_move_months", "var:te_pa_fm_home", "var:te_pa_fm_prot",
+                                        "var:te_pa_fm_state", "owner"}, key)
                 reader = [k for k, _ in walk(values["te_pa_v_move_months"][1])]
                 self.assertFalse([k for k in reader if self.LIST_KEYS.search(k)])
 
@@ -403,12 +683,25 @@ class AlertsTest(unittest.TestCase):
         for var in ("te_pa_move_firm", "te_pa_move_months", "te_pa_move_hand", "te_pa_move_kind"):
             self.assertIn(f"VAR = {var} }}", clear)
 
-    def test_the_icons_are_listed_as_placeholders_to_paint(self):
-        prompts = (ROOT / "scripts/image_pipeline/icon_prompts.py").read_text(encoding="utf-8")
+    def test_each_alert_has_its_own_painted_icon(self):
+        """Until 2026-11-30 the petition alert and the move abroad borrowed the picture of vanilla's free company
+        slot alert, so the top bar could not tell the three apart (the owner: "It'd be worth knowing at a glance if
+        you have a free company slot or a petition pending"). Each alert now draws the icon painted for it, named for
+        the alert. CI checks out without gfx/, so the file is held to what git tracks."""
+        import subprocess
+
+        seen = set()
         for name, (_op, body) in parse(ALERTS).items():
             texture = dict(items(body))["texture"].strip('"')
             with self.subTest(alert=name):
-                self.assertIn(f'"now": f"{{_GI}}/{texture.removeprefix("gfx/interface/icons/")}"', prompts)
+                self.assertEqual(
+                    texture, f"gfx/interface/icons/private_actors_icons/{name.removeprefix('te_pa_')}.dds")
+                tracked = subprocess.run(["git", "ls-files", "--error-unmatch", texture], cwd=ROOT,
+                                         capture_output=True).returncode == 0
+                self.assertTrue(tracked or (ROOT / texture).is_file(), f"{texture} is not in the repository")
+                self.assertNotIn(texture, seen, "two alerts share one picture")
+                seen.add(texture)
+        self.assertEqual(len(seen), 3)
 
 
 class LedgerTest(unittest.TestCase):
@@ -478,12 +771,19 @@ class ReviewFixesTest(unittest.TestCase):
 
     def test_the_printed_chance_leaves_a_secret_regulator_out(self):
         # E6: the ledger's chance and the roll differ only by a regulator the state can't see.
+        # The firm's influence is the term that differs (the owner's new chance, 2026-11-29:
+        # test_private_actors_suit.py's ChanceTest evaluates both).
         values = text("common/script_values/te_pa_actions_values.txt")
         shown = block("common/script_values/te_pa_actions_values.txt", "te_pa_case_chance_shown_value")
         rolled = block("common/script_values/te_pa_actions_values.txt", "te_pa_case_chance_value")
-        self.assertIn("value = te_pa_reg_shown_value", shown)
-        self.assertNotIn("te_pa_v_reg", shown)
-        self.assertIn("value = te_pa_v_reg", rolled)
+        self.assertIn("add = te_pa_case_influence_shown_term", shown)
+        self.assertNotIn("te_pa_case_influence_term", shown)
+        self.assertIn("add = te_pa_case_influence_term", rolled)
+        shown_term = block("common/script_values/te_pa_actions_values.txt", "te_pa_case_influence_shown_term")
+        rolled_term = block("common/script_values/te_pa_actions_values.txt", "te_pa_case_influence_term")
+        self.assertIn("value = te_pa_reg_shown_value", shown_term)
+        self.assertNotIn("te_pa_v_reg", shown_term)
+        self.assertIn("value = te_pa_v_reg", rolled_term)
         self.assertIn("te_pa_case_chance_part", values)
         self.assertIn("value = te_pa_case_chance_shown_value", block(ACTIONS_EFFECTS, "te_pa_case_begin"))
         self.assertIn("chance = te_pa_case_chance_value", block(ACTIONS_EFFECTS, "te_pa_case_verdict"))
@@ -495,7 +795,102 @@ class ReviewFixesTest(unittest.TestCase):
     def test_arbitrate_copies_the_row_after_its_cost(self):
         # E8: the Connections cost is taken after the action's own sync, so the cost syncs again.
         cost = block("common/scripted_effects/te_pa_workforce_effects.txt", "te_pa_arb_cost")
-        self.assertLess(cost.index("name = te_pa_conn value = te_pa_conn_after_arb"), cost.index("te_pa_row_sync = yes"))
+        self.assertLess(cost.index("te_pa_conn_set = { TO = te_pa_conn_after_arb WHY = ev }"), cost.index("te_pa_row_sync = yes"))
+
+
+
+def _system(path: Path) -> str:
+    """The system a file belongs to: te_pa_relief_values.txt and te_pa_relief_effects.txt are both relief's."""
+    return re.sub(r"_(values|effects|events)$", "", path.stem[len("te_pa_"):])
+
+
+class ReasonCodeTest(unittest.TestCase):
+    """No two reasons share a code. The Standing branch and the Concessions branch both took 17 on 2026-11-29 (a law
+    its government would not enact now; the state's rank against the host), and nothing failed until the merge; the
+    rights petition's moved up by one. One code, one meaning: the code list in te_pa_moves_values.txt names each code
+    once and in order, te_pa_ledger_why turns each into words of its own, and every value or effect that writes a code
+    (te_pa_ai_why_<kind>, te_pa_ai_withhold_<kind>, a literal te_pa_move_why) is one system's, but for the frame's 0
+    and 1 and the moot 16 that several kinds share by design."""
+
+    SHARED = {0, 1, 16}
+    # Codes with no words of their own: 0 says nothing, and 16's line is te_pa_ledger_move_31_moot.
+    WORDLESS = {0, 16}
+    # One reason in two kinds' terms, two codes by design: the executive's interest group in government, the
+    # protection petition's (15) and the rights petition's (21).
+    SAME_WORDS = ({15, 21},)
+
+    @classmethod
+    def setUpClass(cls):
+        values = text(MOVES_VALUES)
+        start = values.index("# Why an answer was given")
+        end = values.index("# Later tasks add theirs from", start)
+        cls.listed = [int(c) for c in re.findall(r"(?:^#\s+|\s{2,})(\d+) (?=[a-z])", values[start:end], re.M)]
+        cls.next_free = int(re.search(r"# Later tasks add theirs from (\d+)\.", values[end:]).group(1))
+        why = next(v for k, v in items(parse(CUSTOM_LOC)) if k == "te_pa_ledger_why")
+        cls.branches = []
+        for k, v in items(why):
+            if k != "text":
+                continue
+            body = dict(items(v))
+            code = None
+            if "trigger" in body:
+                code = int(dict(items(body["trigger"]))["var:te_pa_l_why"])
+            cls.branches.append((code, body["localization_key"]))
+        cls.loc = {}
+        for path in sorted((ROOT / "localization" / "english").glob("*.yml")):
+            for m in re.finditer(r'(?m)^ (te_pa_why_\w+):0 "(.*)"$', path.read_text(encoding="utf-8-sig")):
+                cls.loc[m.group(1)] = m.group(2)
+        # who writes each code: the kinds' script values, and the effects and events that set one outright
+        cls.writers = {}
+        for path in sorted((ROOT / "common" / "script_values").glob("te_pa_*.txt")):
+            for name, body in items(parse(path.relative_to(ROOT))):
+                if not re.fullmatch(r"te_pa_ai_(why|withhold)_\w+", name):
+                    continue
+                found = [body] if not isinstance(body, (dict, list)) else [v for k, v in walk(body) if k == "value"]
+                for v in found:
+                    if isinstance(v, str) and v.isdigit():
+                        cls.writers.setdefault(int(v), set()).add((_system(path), name))
+        for folder in ("common/scripted_effects", "events"):
+            for path in sorted((ROOT / folder).glob("te_pa_*.txt")):
+                for m in re.finditer(r"name = te_pa_move_why value = (\d+)\b", path.read_text(encoding="utf-8-sig")):
+                    cls.writers.setdefault(int(m.group(1)), set()).add((_system(path), path.name))
+
+    def test_the_list_names_each_code_once_in_order(self):
+        doubled = sorted({c for c in self.listed if self.listed.count(c) > 1})
+        self.assertEqual(doubled, [], "a code listed twice")
+        # the codes run 0 up, and the next free follows; the third pass's Favor keeps its own block, 200 up
+        self.assertEqual([c for c in self.listed if c < 200], list(range(self.next_free)),
+                         "the codes run 0 up, and the next free follows")
+        # pa4's two requests (Invest Here, Keep the Peace) take codes from their reserved ledger range, 245 up
+        self.assertEqual([c for c in self.listed if c >= 200], [200, 201, 202, 203, 245, 246], "the Favor's block")
+
+    def test_each_code_has_words_of_its_own(self):
+        codes = [c for c, _key in self.branches if c is not None]
+        self.assertEqual(sorted({c for c in codes if codes.count(c) > 1}), [], "two branches for one code")
+        self.assertEqual(self.branches[-1][0], None, "the fallback last")
+        for code, key in self.branches:
+            if code is not None:
+                self.assertEqual(key, f"te_pa_why_{code}")
+        self.assertEqual(set(codes), set(self.listed) - self.WORDLESS)
+        by_text = {}
+        for c in codes:
+            by_text.setdefault(self.loc[f"te_pa_why_{c}"], set()).add(c)
+        same = [shared for shared in by_text.values() if len(shared) > 1]
+        self.assertEqual(sorted(map(sorted, same)), sorted(map(sorted, self.SAME_WORDS)), "two codes with the same words")
+
+    def test_each_code_is_one_systems(self):
+        self.assertTrue(self.writers)
+        self.assertLessEqual(set(self.writers), set(self.listed), "a code written that the list does not name")
+        for code, who in sorted(self.writers.items()):
+            if code in self.SHARED:
+                continue
+            with self.subTest(code=code):
+                self.assertEqual(len({system for system, _name in who}), 1, sorted(who))
+        # the rights petition's and the law's withholding stay apart, as the merge left them
+        self.assertEqual({s for s, _n in self.writers[17]}, {"politics"})
+        self.assertEqual({s for s, _n in self.writers[22]}, {"rights"})
+        for code in (18, 19, 20, 21):
+            self.assertEqual({s for s, _n in self.writers[code]}, {"rights"}, code)
 
 
 if __name__ == "__main__":

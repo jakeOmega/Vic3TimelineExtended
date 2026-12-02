@@ -9,8 +9,9 @@ its own file:
   and ``un_propose_<key>_possible``, and its ``effect`` runs
   ``un_propose_<key>_effect``
   (``common/scripted_guis/un_chamber_sguis.txt``);
-* ``un_chamber_propose_row_sgui`` renders ``un_chamber_propose_<key>_row``
-  (the same file, over ``common/scripted_effects/un_chamber_display_effects.txt``);
+* ``un_chamber_propose_row_sgui`` renders ``un_chamber_propose_<key>_row``, or
+  ``un_chamber_propose_convention_row`` with ``TOPIC = <key>`` (the same file, over
+  ``common/scripted_effects/un_chamber_display_effects.txt``);
 * ``un_chamber_propose_ready_sgui`` and ``un_chamber_propose_shelved_sgui``
   decide which of the list's two passes shows the row (the 2026-10-27 audit,
   UN-7): the topics with a case under "Ready to Table", the rest under "No
@@ -94,6 +95,17 @@ def _one(pattern, branch, what, op):
     return found.pop()
 
 
+def _row_call(branch, op):
+    """(topic, effect called) of a row-renderer branch: its own ``un_chamber_propose_<key>_row``, or the shared
+    ``un_chamber_propose_convention_row`` with the topic as its TOPIC argument (the conventions that add nothing to
+    the shared row call it directly)."""
+    if re.search(r"\bun_chamber_propose_convention_row\s*=", branch):
+        topic = _one(r"\bTOPIC\s*=\s*(\w+)", _sub_block(branch, "un_chamber_propose_convention_row"), "TOPIC", op)
+        return topic, "un_chamber_propose_convention_row"
+    topic = _one(r"\bun_chamber_propose_(\w+?)_row\b", branch, "row renderer", op)
+    return topic, f"un_chamber_propose_{topic}_row"
+
+
 class ChamberProposeOpTableTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -161,7 +173,7 @@ class ChamberProposeOpTableTest(unittest.TestCase):
                 available = _one(r"\bun_propose_(\w+?)_available\b", self.valid[op], "available gate", op)
                 possible = _one(r"\bun_propose_(\w+?)_possible\b", self.valid[op], "possible gate", op)
                 effect = _one(r"\bun_propose_(\w+?)_effect\b", self.effect[op], "effect", op)
-                row = _one(r"\bun_chamber_propose_(\w+?)_row\b", self.row[op], "row renderer", op)
+                row = _row_call(self.row[op], op)[0]
                 self.assertEqual({available, possible, effect, row}, {available}, f"op {op} disagrees")
 
     def test_every_name_the_switches_call_exists(self):
@@ -171,7 +183,7 @@ class ChamberProposeOpTableTest(unittest.TestCase):
                 f"un_propose_{key}_available",
                 f"un_propose_{key}_possible",
                 f"un_propose_{key}_effect",
-                f"un_chamber_propose_{key}_row",
+                _row_call(self.row[op], op)[1],
             ):
                 with self.subTest(op=op, name=name):
                     self.assertIn(name, self.defined)

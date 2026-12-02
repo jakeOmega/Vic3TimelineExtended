@@ -123,6 +123,18 @@ def labour_association_laws() -> set:
     return laws
 
 
+def _type_body_of(gui, name):
+    """A type's body in a GUI file's text, braces included."""
+    m = re.search(rf"type {name} = \w+ \{{", gui)
+    assert m, f"no type {name}"
+    depth = 0
+    for k in range(m.end() - 1, len(gui)):
+        depth += {"{": 1, "}": -1}.get(gui[k], 0)
+        if depth == 0:
+            return gui[m.end() - 1:k + 1]
+    raise AssertionError("unbalanced")
+
+
 class StrikebreakingRuleTest(unittest.TestCase):
     """§ 9.2's second table: what each Labour Associations law means for strikebreaking."""
 
@@ -160,7 +172,7 @@ class StrikebreakingRuleTest(unittest.TestCase):
                         "strikebreaking costs fewer funds than welfare (§ 9.2)")
 
     def test_strikebreaking_is_closed_by_the_barred_laws(self):
-        can = block(WF_TRIGGERS, "te_pa_can_strikebreak")
+        can = block(WF_TRIGGERS, "te_pa_can_strikebreak_but_money")
         self.assertIn("te_pa_sb_barred_law = no", can)
         self.assertIn("te_pa_sb_secret_law = yes", block(WF_EFFECTS, "te_pa_do_strikebreak"))
 
@@ -209,6 +221,10 @@ class TeardownTest(unittest.TestCase):
             for key, value in walk(self.effects[name][1]):
                 if key == "remove_modifier":
                     removed.add(value)
+                elif key == "remove_modifier_if_exists_effect":
+                    # the removal behind its test (extra_effects.txt): a timed modifier's, which logs where a bare
+                    # one finds nothing to remove
+                    removed.add(dict(items(value))["MODIFIER"])
                 elif key in self.effects:
                     visit(key)
 
@@ -248,14 +264,16 @@ class TeardownTest(unittest.TestCase):
 class SpendTest(unittest.TestCase):
     def test_every_pound_goes_through_the_spend(self):
         effects = parse(WF_EFFECTS)
-        for name in ("te_pa_do_welfare", "te_pa_do_strikebreak", "te_pa_town_quarter", "te_pa_arb_pay"):
+        for name in ("te_pa_do_welfare", "te_pa_do_strikebreak", "te_pa_arb_pay"):
             with self.subTest(effect=name):
                 self.assertIn("te_pa_spend_funds", keys(effects[name][1]))
+        # second pass § 6.3: the town's upkeep is spent by its strength step
+        self.assertIn("te_pa_strength_step", keys(effects["te_pa_town_quarter"][1]))
         body = text(WF_EFFECTS)
         self.assertNotIn("name = te_pa_funds ", body)
         self.assertNotIn("add_investment_pool", body)
         self.assertNotIn("add_treasury", body)
-        for m in re.finditer(r"te_pa_spend_funds = \{ AMOUNT = (\S+) \}", body):
+        for m in re.finditer(r"te_pa_spend_funds = \{ AMOUNT = (\S+) USE = \w+ \}", body):
             self.assertRegex(m.group(1), r"^te_pa_\w+_value$")
 
     def test_a_scripted_gui_spends_nothing(self):
@@ -332,11 +350,12 @@ class VerbTest(unittest.TestCase):
     def test_the_list_order(self):
         body = self.effects["te_pa_act_labor"][1]
         order = [k for k in keys(body) if k.startswith("te_pa_do_")]
+        # the third pass's laws track: a labor law it campaigns for gets its money before its law at stake
         self.assertEqual(order, ["te_pa_do_declare_law", "te_pa_do_stall", "te_pa_do_welfare", "te_pa_do_strikebreak",
-                                 "te_pa_do_campaign"])
+                                 "te_pa_do_law_campaign", "te_pa_do_campaign"])
 
     def test_paternalism_chooses_welfare_or_strikebreaking(self):
-        can = block(WF_TRIGGERS, "te_pa_can_welfare")
+        can = block(WF_TRIGGERS, "te_pa_can_welfare_but_money")
         self.assertIn("te_pa_v_patern >= 0", can)
         self.assertIn("te_pa_can_strikebreak = no", can)
 
@@ -510,9 +529,13 @@ class ActionsTest(unittest.TestCase):
                 self.assertEqual([k for k in keys(body["effect"]) if k in self.ACTIONS.values()], [cost])
                 self.assertIn(f"GetScriptedGui('{name}')", self.gui)
 
-    def test_the_widget_holds_five_rows(self):
-        actions = self.gui[self.gui.index("type te_pa_actions = widget {"):]
-        self.assertIn("size = { 480 168 }", actions[:300])
+    def test_the_buttons_act_on_the_firm(self):
+        # the second pass (Task W2): Send Troops and Arbitrate act on the firm's workers at its seat, so they sit in
+        # the firm's own group on its page; Break the Town on the company town's card
+        firm = _type_body_of(self.gui, "te_pa_page_firm")
+        for action in ("troops", "arbitrate"):
+            self.assertIn(f"GetScriptedGui('te_pa_sa_{action}_sgui')", firm)
+        self.assertIn("GetScriptedGui('te_pa_sa_break_town_sgui')", _type_body_of(self.gui, "te_pa_card_town"))
 
     def test_an_ai_government_acts_by_who_governs(self):
         ai = block(WF_EFFECTS, "te_pa_wf_ai_quarter")

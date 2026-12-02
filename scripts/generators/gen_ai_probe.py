@@ -91,6 +91,13 @@ of the state's actions also log an E line as they happen (pa_declare, pa_answer,
 the ledger's one writer, te_pa_ledger_add (te_pa_ledger_effects.txt, hand-written), which calls te_aip_pa_ledger
 behind the probe's latch: that one call is the probe's only line in Private Actors' files, and goes with the probe.
 PA_LEDGER maps every ledger code to its tier; the W line gains the rule's setting (`r_pa`).
+The actor chassis S4 (2026-12-01) adds Z3, the movement host: the country's movement actors (political movements
+holding a Private Actors record), those awaiting their first turn, by condition (growing, steady, weakening), their
+dues a year, and the host's own lines since the last report by code (attached 340, re-formed 341, suspended 342), so a
+soak with the debug host on reads how many records were made, waited and came back. A game with no movement actor
+prints zeros there; the line is keyed under `pa_lines`, so an older log simply has none.
+The organizations' slice A1a (2026-12-01) adds Z4: the country's organizations by stage, by archetype, by militancy's
+band (0-24, 25-49, 50-74, 75-100) and those in their movement's uprising, keyed under `pa_lines` as Z3 is.
 Every figure in an S line comes through a script value (`[THIS.ScriptValue('x')|n]`), the one accessor form the
 mod has always seen print (docs/guides/scripting_best_practices.md, `debug_log` Loc-String Templating Limitations).
 
@@ -398,8 +405,9 @@ PA_GOALS = ["inputs", "market", "abroad", "law", "dominance", "labor", "tech", "
 PA_CONDITIONS = [("prospering", 1), ("steady", 0), ("failing", -1)]
 # Survival's pressure passes this only when prosperity is low and falling (§ 5.2a): it interrupts, and does not linger.
 PA_SURVIVAL_LINE = 80
-# The declared moves' kinds (te_pa_move_code_<token>, te_pa_moves_values.txt), 1-based. Protection is Task 10's.
-PA_KINDS = ["charter", "suit", "law", "relief", "protection"]
+# The declared moves' kinds (te_pa_move_code_<token>, te_pa_moves_values.txt), 1-based. Protection is Task 10's;
+# rights (investment rights abroad) the second pass's Concessions track's C5.
+PA_KINDS = ["charter", "suit", "law", "relief", "protection", "rights"]
 # The tiers a ledger line is counted under (§ 4.6's three, split as the report reads them), 1-based in the order the
 # report prints them: a firm's routine verb (on its turn, from its goal's list, or the Survival chain's retrenchment);
 # an opportunistic one, a holding founded when it can whatever its goal (a foundation endowed, a press or a laboratory
@@ -471,6 +479,13 @@ PA_LEDGER = {
     55: ("outcome", "the government breaks its pledge on a tariff"),
     56: ("outcome", "speeds a law at no cost, on the government's pledge"),
     57: ("outcome", "the pledge on a tariff lapses"),
+    # The third pass's laws track, the campaign for a law (te_pa_campaign_effects.txt; 180-199): its start and end are the
+    # goal's routine (the turn decides them), the law in force an outcome.
+    180: ("routine", "begins to campaign for a law"),
+    181: ("routine", "ends its campaign for a law"),
+    182: ("outcome", "sees the law it campaigned for in force"),
+    183: ("routine", "gives campaign money to a movement"),
+    184: ("routine", "spends campaign money against a movement"),
     # Task 6, the workforce (te_pa_workforce_effects.txt)
     60: ("routine", "pays for its workers' welfare"),
     61: ("routine", "hires men to break a strike"),
@@ -546,10 +561,102 @@ PA_LEDGER = {
     157: ("outcome", "wins its case: its defiance stands"),
     158: ("routine", "is matched by a foreign government's election interference (the host's line)"),
     159: ("state", "is the subject of the host's inquiry into foreign money"),
+    # The second pass's Concessions track (te_pa_abroad_effects.txt; 160-179). A line written to both ledgers counts in
+    # each.
+    160: ("outcome", "loses the legal basis for its concession"),
+    161: ("outcome", "regains a legal basis for its concession"),
+    # C5, the petition for investment rights (te_pa_rights_effects.txt): its pledge's endings and the treaty an AI
+    # government signs for it, in the home's ledger only.
+    162: ("outcome", "has its government obtain the rights it asked for"),
+    163: ("outcome", "is let down: its government did not obtain the rights it pledged"),
+    164: ("state", "loses its pledge of rights: the state changed hands"),
+    165: ("outcome", "has its government sign an investment treaty for it"),
+    # The third pass's Favor (te_pa_favor_effects.txt; 200-229): Favor earned by its cause and a petition met (the
+    # outcomes), a favor called in and a request's end (the state of the relation), and secret money asked for exposed.
+    200: ("outcome", "counts a law now in force in its government's favor"),
+    201: ("outcome", "counts a tariff moved its way in its government's favor"),
+    202: ("outcome", "counts a legal basis for its concession in its government's favor"),
+    203: ("outcome", "counts the charter it was granted in its government's favor"),
+    204: ("outcome", "counts a suit against its input's cartel in its government's favor"),
+    205: ("outcome", "counts its petition, met, in its government's favor"),
+    210: ("state", "eases its cartel at its government's request"),
+    211: ("state", "stands down on a law at its government's request"),
+    212: ("state", "backs a law at its government's request"),
+    213: ("state", "gives patronage to a group in government at its government's request"),
+    214: ("state", "gives to the governing party's campaign at its government's request"),
+    215: ("state", "restricts supply again: its eased cartel's term is out"),
+    216: ("state", "no longer eases its cartel: the cartel is gone"),
+    217: ("outcome", "is exposed giving secret money at its government's request"),
+    218: ("state", "no longer eases its cartel: its firms keep no money of their own"),
+    # Pressure on a rival's holding (issue #2160, te_pa_rivals_effects.txt; 230-244): the four attacks (a firm's own
+    # verbs, by its goal), a secret stirring exposed and a holding free of pressure (outcomes), and Leave Them Be, a
+    # Favor request, and its end (the state of the relation).
+    230: ("routine", "undercuts a rival's known cartel"),
+    231: ("routine", "undercuts a secret cartel"),
+    232: ("routine", "wages a press war on a rival's paper"),
+    233: ("routine", "hires away a rival's researchers"),
+    234: ("routine", "stirs up a rival's company town in secret"),
+    235: ("outcome", "is exposed stirring up a rival's company town"),
+    236: ("outcome", "is free of its rivals' pressure on its cartel"),
+    237: ("outcome", "is free of its rivals' pressure on its press"),
+    238: ("outcome", "is free of its rivals' pressure on its company town"),
+    239: ("outcome", "is free of its rivals' pressure on its laboratory"),
+    240: ("state", "leaves its rivals be at its government's request"),
+    241: ("state", "may press its rivals again: its five years are out"),
+    # pa4's Favor requests (te_pa_favor_effects.txt; 245-254): Invest Here and Keep the Peace, asked and ended.
+    245: ("state", "leans its investment to a state at its government's request"),
+    246: ("state", "no longer leans its investment to a state: the term is out"),
+    247: ("state", "no longer leans its investment to a state: the state left its country"),
+    248: ("state", "no longer leans its investment to a state: its firms keep no money of their own"),
+    249: ("state", "keeps the peace at its works at its government's request"),
+    250: ("state", "may break strikes again: its term of keeping the peace is out"),
+    251: ("state", "no longer keeps the peace: its firms keep no money of their own"),
+    # Issue #2202, a law that forbids monopolies (te_pa_trust_effects.txt; 255-257): the government's choice for its
+    # chartered firms (the state's), and a grandfathered charter's years out (an outcome).
+    255: ("state", "loses its monopoly charter: a law forbids monopolies"),
+    256: ("state", "keeps its monopoly charter ten more years under a law that forbids monopolies"),
+    257: ("outcome", "loses its monopoly charter: its ten years under a law that forbids monopolies are out"),
+    # The actor chassis S3, a movement actor's own lines (te_pa_ma_effects.txt; 340-359 the chassis's): its record
+    # attached, re-formed and suspended (S4's), and a new voice, the record's own events; its condition weakening, a
+    # threshold crossed. Its goals' (301-339, S5) are added when they land; the organizations' (360 and up) below.
+    340: ("chassis", "is organized, and collects dues from its supporters"),
+    341: ("chassis", "re-forms, and takes up its organization where it left it"),
+    342: ("chassis", "disbands, and its organization waits for it to re-form"),
+    343: ("threshold", "is weakening"),
+    344: ("chassis", "has a new voice"),
+    # Organizations A1a (the organizations design § 21.20; te_pa_org_effects.txt): a stage crossed, up or down, a
+    # threshold; the uprising's join, defeat and rise to power, outcomes.
+    360: ("threshold", "grows militant"),
+    361: ("threshold", "goes underground"),
+    362: ("threshold", "takes up arms"),
+    363: ("threshold", "lays down its arms but stays underground"),
+    364: ("threshold", "comes out of hiding"),
+    365: ("threshold", "returns to lawful politics"),
+    366: ("outcome", "joins its movement's uprising"),
+    367: ("outcome", "is defeated with its movement's uprising"),
+    368: ("outcome", "comes to power with its movement's uprising"),
 }
 # The counters Z2 prints (te_aip_n_pa_<name>), flows since the country's last report: one a tier, the lines of a code
 # PA_LEDGER lacks, and the secret lines (KNOWN 0) among all of them.
 PA_COUNTERS = PA_TIERS + ["unknown", "secret"]
+# The actor chassis S4 (docs/superpowers/specs/2026-12-01-pa-actor-chassis-design.md § 7.4): the movement host's own
+# lines, counted by code beside their tier's count and printed in Z3 (te_aip_n_pa_ma_<name>, as n_ma_<name>, so the
+# report's sum of Z2's n_pa_ fields counts each line once): a record attached anew, re-formed from the mirror, and its
+# movement disbanded (the record waiting). Their lines are written only once the system has run a quarter in the
+# country (te_pa_ma_attach's guard), so a game's first movements are in Z3's actors and not in attached.
+PA_MA_COUNTERS = {"attached": 340, "reformed": 341, "suspended": 342}
+# Organizations A1a (the organizations design § 21.21; the soak of 2026-12-02 could not count them): an organization's
+# stage lines and its uprising's, counted by code beside their tier's count and printed in Z4 (te_aip_n_pa_org_<name>,
+# as n_org_<name>), so a soak reads the ladder's traffic by year.
+PA_ORG_COUNTERS = {
+    "militant": 360, "underground": 361, "armed": 362, "disarmed": 363, "surfaced": 364, "lawful": 365,
+    "uprising": 366, "defeated": 367, "power": 368,
+}
+# Z3's movement actors by condition (te_pa_cond): 1 growing, 0 steady, -1 weakening (te_pa_ma_cond_value).
+PA_MA_CONDITIONS = [("growing", 1), ("steady", 0), ("weakening", -1)]
+# Z4's organizations by militancy's band (te_pa_mil, 0 to 100): its spread, so a soak reads whether the ladder's lines
+# sit where the organizations are (the organizations design § 21.21).
+PA_ORG_MIL_BANDS = [(0, 25), (25, 50), (50, 75), (75, 101)]
 # How the E line of an answer ends (its verb less 30); an answer whose firm's te_pa_move_why is 1 was the posture's
 # default (te_pa_moves_values.txt's reason codes: the player let the event go, or an AI answered as its posture has it).
 PA_ENDS = ["granted", "stood aside", "refused"]
@@ -1028,7 +1135,9 @@ def field_groups(cat: dict) -> list[tuple[str, list[Field]]]:
         read("defensive_pacts", "num_defensive_pacts"),
         read("rivals", "num_rivals"),
         read("interests", "num_active_interests"),
-        read("colony_growth", "colonial_growth_per_colony", 1),
+        # Four decimals: a colony grows by a few thousandths a day (0.0075 a day, the floor, shared by five
+        # colonies is 0.0015), which one decimal printed as 0.0 (2026-12-01).
+        read("colony_growth", "colonial_growth_per_colony", 4),
     ]
     strategy = [
         index(f"strat_{kind}", [f"has_strategy = {name}" for name in names]) for kind, names in STRATEGIES.items()
@@ -1793,7 +1902,35 @@ def pa_lines() -> list[tuple[str, list[Field]]]:
         + [firms("pa_surv80", f"has_variable = te_pa_p_survival var:te_pa_p_survival > {PA_SURVIVAL_LINE}")]
     )
     moves = [variable(f"n_pa_{name}", f"te_aip_n_pa_{name}") for name in PA_COUNTERS]
-    return [("Z1", goals), ("Z2", moves)]
+
+    def actors(key: str, test: str = "") -> Field:
+        limit = "has_variable = te_pa_init te_pa_is_ma = yes" + (f" {test}" if test else "")
+        return Field(key, f"\tvalue = 0\n\tevery_political_movement = {{\n\t\tlimit = {{ {limit} }}\n\t\tadd = 1\n\t}}")
+
+    # Z3, the movement host (the actor chassis S4): the country's movement actors, those awaiting their first turn, by
+    # condition, their dues a year at today's rate, and the host's lines since the last report.
+    hosted = (
+        [actors("pa_ma_actors"), actors("pa_ma_unturned", "var:te_pa_turns ?= 0")]
+        + [actors(f"pa_ma_c_{name}", f"var:te_pa_cond ?= {value}") for name, value in PA_MA_CONDITIONS]
+        + [Field("pa_ma_dues", "\tvalue = 0\n\tevery_political_movement = {\n\t\tlimit = { has_variable = te_pa_init "
+                 "te_pa_is_ma = yes }\n\t\tadd = te_pa_ma_dues_year\n\t}")]
+        + [variable(f"n_ma_{name}", f"te_aip_n_pa_ma_{name}") for name in PA_MA_COUNTERS]
+    )
+    # Z4, the organizations (the organizations design § 21.21, slice A1a): the country's organizations (movement actors
+    # of a built type with a stage), by stage, by archetype, by militancy's band, and those in their movement's uprising.
+    def orgs(key: str, test: str = "") -> Field:
+        limit = "has_variable = te_pa_init te_pa_is_ma = yes has_variable = te_pa_stage" + (f" {test}" if test else "")
+        return Field(key, f"\tvalue = 0\n\tevery_political_movement = {{\n\t\tlimit = {{ {limit} }}\n\t\tadd = 1\n\t}}")
+
+    organized = (
+        [orgs("pa_org_n")]
+        + [orgs(f"pa_org_s{n}", f"var:te_pa_stage ?= {n}") for n in range(1, 5)]
+        + [orgs(f"pa_org_a{n}", f"te_pa_gen_org_arch = {n}") for n in range(1, 5)]
+        + [orgs(f"pa_org_m{lo}", f"te_pa_v_mil >= {lo} te_pa_v_mil < {hi}") for lo, hi in PA_ORG_MIL_BANDS]
+        + [orgs("pa_org_cw", "var:te_pa_org_cw ?= 1")]
+        + [variable(f"n_org_{name}", f"te_aip_n_pa_org_{name}") for name in PA_ORG_COUNTERS]
+    )
+    return [("Z1", goals), ("Z2", moves), ("Z3", hosted), ("Z4", organized)]
 
 
 def pa_values() -> str:
@@ -1840,7 +1977,7 @@ def pa_effects() -> str:
     ]
     for name, fields in pa_lines():
         out.append(f'\tdebug_log = "TE_AIP S {name} {LINE_HEAD} ' + " ".join(f.accessor() for f in fields) + '"\n')
-    for name in PA_COUNTERS:
+    for name in PA_COUNTERS + [f"ma_{name}" for name in PA_MA_COUNTERS] + [f"org_{name}" for name in PA_ORG_COUNTERS]:
         out.append(f"\tset_variable = {{ name = te_aip_n_pa_{name} value = 0 }}\n")
     out.append("}\n\n")
     count = []
@@ -1848,6 +1985,11 @@ def pa_effects() -> str:
         word = "if" if i == 1 else "else_if"
         count.append(f"\t{word} = {{ limit = {{ te_aip_pa_tier_now = {i} }} te_aip_pa_count = {{ N = {name} }} }}\n")
     count.append("\telse = { te_aip_pa_count = { N = unknown } }\n")
+    by_code = [("ma", name, code) for name, code in PA_MA_COUNTERS.items()]
+    by_code += [("org", name, code) for name, code in PA_ORG_COUNTERS.items()]
+    for i, (prefix, name, code) in enumerate(by_code):
+        word = "if" if i == 0 else "else_if"
+        count.append(f"\t{word} = {{ limit = {{ te_aip_pa_verb_now = {code} }} te_aip_pa_count = {{ N = {prefix}_{name} }} }}\n")
     out.append(
         "# A Private Actors ledger line, counted for the country whose ledger it goes in (country scope; scope:te_pa_l_actor\n"
         "# the firm). Called from the ledger's one writer, te_pa_ledger_add (te_pa_ledger_effects.txt), behind the probe's\n"
@@ -1857,7 +1999,9 @@ def pa_effects() -> str:
         "# move (te_pa_move_close). So an answer for that firm with no move under way answers it (a pa_answer line: the\n"
         "# end, the kind, the firm's te_pa_move_why, 1 for the posture's default), and any other answer is the state's own\n"
         "# act (a charter granted unasked, te_pa_sa_charter), counted with the state's actions (a pa_state line, as each\n"
-        "# of those logs).\n"
+        "# of those logs). Only a firm's line is held or compared as a move's (the actor chassis S4: a movement actor\n"
+        "# declares no move until S5, and comparing a movement with a company logs a script error), so each test of the\n"
+        "# line's author reads its kind first.\n"
         "te_aip_pa_ledger = {\n"
         "\tte_aip_ensure_id = yes\n"
         "\tset_variable = { name = te_aip_pa_verb value = $VERB$ }\n"
@@ -1870,6 +2014,7 @@ def pa_effects() -> str:
         "\t\t\t\thas_variable = te_aip_pa_mv_firm\n"
         "\t\t\t\tNOT = { has_variable = te_pa_move_firm }\n"
         "\t\t\t\texists = scope:te_pa_l_actor\n"
+        "\t\t\t\tscope:te_pa_l_actor = { te_pa_is_ma = no }\n"
         "\t\t\t\tscope:te_pa_l_actor = var:te_aip_pa_mv_firm\n"
         "\t\t\t}\n"
         "\t\t\tset_variable = { name = te_aip_pa_why value = 0 }\n"
@@ -1900,7 +2045,10 @@ def pa_effects() -> str:
         "\t\t}\n"
         "\t\tset_variable = { name = te_aip_pa_goal value = 0 }\n"
         "\t\tif = {\n"
-        "\t\t\tlimit = { exists = scope:te_pa_l_actor }\n"
+        "\t\t\tlimit = {\n"
+        "\t\t\t\texists = scope:te_pa_l_actor\n"
+        "\t\t\t\tscope:te_pa_l_actor = { te_pa_is_ma = no }\n"
+        "\t\t\t}\n"
         "\t\t\tset_variable = { name = te_aip_pa_mv_firm value = scope:te_pa_l_actor }\n"
         "\t\t\tif = {\n"
         "\t\t\t\tlimit = { scope:te_pa_l_actor = { has_variable = te_pa_goal } }\n"
@@ -2016,6 +2164,9 @@ def render_key(cat: dict) -> str:
         "pa_lines": {name: [field.key for field in fields] for name, fields in pa_lines()},
         "pa_goals": PA_GOALS,
         "pa_conditions": dict(PA_CONDITIONS),
+        "pa_ma_conditions": dict(PA_MA_CONDITIONS),
+        "pa_ma_counters": PA_MA_COUNTERS,
+        "pa_org_counters": PA_ORG_COUNTERS,
         "pa_survival_line": PA_SURVIVAL_LINE,
         "pa_kinds": PA_KINDS,
         "pa_tiers": PA_TIERS,

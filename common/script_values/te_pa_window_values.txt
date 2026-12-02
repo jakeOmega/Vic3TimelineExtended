@@ -1,0 +1,895 @@
+﻿# ============================================================================
+# PRIVATE ACTORS: the firm's page in the Private Actors window (gui/te_pa_widgets.gui, te_pa_actor_page; the second
+# pass's Task W2, spec docs/superpowers/specs/2026-11-28-private-actors-second-pass-design.md § 6.6)
+# ============================================================================
+# Container scope, a firm's row (an entry of the country list te_pa_rows), each read from the page as
+# ScriptContainer.MakeScope.ScriptValue('<name>'). Every read is the row's own copy of its firm, which is the state's
+# view of it: a secret holding's strength is 0 on the row (te_pa_cartel_shown_value), so it ranks 0 and draws no card.
+# Four values read the country's lists the page shows already, each line of them public: its concessions abroad
+# (te_pa_ab_out, a concession kept quietly left out) and its ledger lines (te_pa_ledger_view, a line still secret left
+# out). The cartel suit's (te_pa_page_case_*) read the row's firm itself, since a chance the player acts on is read
+# live (gui_style_guide.md), and only its values as the state can know them. Nothing here is stored; the page reads
+# each while it is shown.
+#
+# Names: te_pa_row_holding_rank_<h> (the plan's), every other te_pa_page_. The te_pa_row_*_points and te_pa_v_* values
+# are the rules' (te_pa_core_values.txt and the rest); none of those names is defined here.
+#
+# THE HOLDINGS' ORDER (§ 6.6; the owner: "the most important (high trouble, important, etc.) at the top with a 'Show
+# All' type expand view"). A GUI cannot sort a fixed set of cards, so each holding gets a place, 1 to 7
+# (te_pa_page_holding_pos_<h>), and the page draws seven slots, each drawing the card whose place it is: the first
+# three always, the rest under Show All. A place is one plus the number of holdings that come before it: a higher rank
+# first, then the stronger (to a tenth of a point), then the chips' fixed order (cartel, regulator, press, company
+# town, laboratory, foundation, concessions). A key a holding carries all three as one number, rank, then strength in
+# tenths, then its order digit, so no two holdings' keys are equal and the places are 1 to N exactly. A holding the
+# firm does not hold (or holds in secret) has rank 0 and no place.
+#
+# The rank, te_pa_row_holding_rank_<h>, in § 6.6's order:
+#   4  under a suit, an expulsion or a state action: the cartel while the firm is in court over it or its rents are
+#      levied; the company town while a labor case runs (won, a harsh town is broken up); the concessions while the
+#      firm defies its government over one, has turned to a protector, or a host has declared it will expel one. A
+#      case is read from the row: a labor case is te_pa_r_case_labor, the one against a defiant firm runs while it
+#      defies (te_pa_r_defy; the two cases can't overlap, each needs none open), any other is the cartel's.
+#   3  Trouble at te_pa_page_trouble_line or more: the concessions' most troubled (te_pa_r_cn_trouble)
+#   2  unpaid at its last quarter or above its ceiling (te_pa_r_<h>_st 1 or 2; the concessions', any of them)
+#   1  held
+#   0  not held, or held in secret
+# ============================================================================
+
+# § 6.6: "Trouble 50 or more". A first guess beside the petition for protection's line of 60.
+te_pa_page_trouble_line = 50
+
+# The key's parts: strength in tenths (times ten, floored), times ten again to leave the last digit to the order;
+# the rank a step above the largest of those (100 x 10 x 10 + 7). Not tunables: they only keep the parts apart.
+te_pa_page_key_tenths = 10
+te_pa_page_key_rank = 100000
+te_pa_page_order_cartel = 7
+te_pa_page_order_reg = 6
+te_pa_page_order_press = 5
+te_pa_page_order_town = 4
+te_pa_page_order_lab = 3
+te_pa_page_order_found = 2
+te_pa_page_order_cn = 1
+
+# ---------------------------------------------------------------------------
+# The ranks
+# ---------------------------------------------------------------------------
+
+te_pa_row_holding_rank_cartel = {
+	value = 0
+	if = {
+		limit = { has_variable = te_pa_r_cartel var:te_pa_r_cartel > 0 }
+		value = 1
+		if = {
+			limit = { has_variable = te_pa_r_cartel_st var:te_pa_r_cartel_st >= 1 }
+			value = 2
+		}
+		if = {
+			limit = {
+				OR = {
+					AND = {
+						has_variable = te_pa_r_case
+						var:te_pa_r_case > 0
+						NOT = { var:te_pa_r_case_labor ?= 1 }
+						NOT = { var:te_pa_r_defy ?= 1 }
+					}
+					var:te_pa_r_levy ?= 1
+				}
+			}
+			value = 4
+		}
+	}
+}
+
+te_pa_row_holding_rank_reg = {
+	value = 0
+	if = {
+		limit = { has_variable = te_pa_r_reg var:te_pa_r_reg > 0 }
+		value = 1
+		if = {
+			limit = { has_variable = te_pa_r_reg_st var:te_pa_r_reg_st >= 1 }
+			value = 2
+		}
+	}
+}
+
+te_pa_row_holding_rank_press = {
+	value = 0
+	if = {
+		limit = { has_variable = te_pa_r_press var:te_pa_r_press > 0 }
+		value = 1
+		if = {
+			limit = { has_variable = te_pa_r_press_st var:te_pa_r_press_st >= 1 }
+			value = 2
+		}
+	}
+}
+
+te_pa_row_holding_rank_town = {
+	value = 0
+	if = {
+		limit = { has_variable = te_pa_r_town var:te_pa_r_town > 0 }
+		value = 1
+		if = {
+			limit = { has_variable = te_pa_r_town_st var:te_pa_r_town_st >= 1 }
+			value = 2
+		}
+		if = {
+			limit = {
+				has_variable = te_pa_r_case
+				var:te_pa_r_case > 0
+				var:te_pa_r_case_labor ?= 1
+			}
+			value = 4
+		}
+	}
+}
+
+te_pa_row_holding_rank_lab = {
+	value = 0
+	if = {
+		limit = { has_variable = te_pa_r_lab var:te_pa_r_lab > 0 }
+		value = 1
+		if = {
+			limit = { has_variable = te_pa_r_lab_st var:te_pa_r_lab_st >= 1 }
+			value = 2
+		}
+	}
+}
+
+te_pa_row_holding_rank_found = {
+	value = 0
+	if = {
+		limit = { has_variable = te_pa_r_found var:te_pa_r_found > 0 }
+		value = 1
+		if = {
+			limit = { has_variable = te_pa_r_found_st var:te_pa_r_found_st >= 1 }
+			value = 2
+		}
+	}
+}
+
+# The concessions, one card for them all (as their chip is): the count its home sees (te_pa_r_cn_n leaves out one kept
+# quietly), the most troubled one's Trouble, and each one's own figures from the country's Abroad rows.
+te_pa_row_holding_rank_cn = {
+	value = 0
+	if = {
+		limit = { has_variable = te_pa_r_cn_n var:te_pa_r_cn_n > 0 }
+		value = 1
+		if = {
+			limit = { te_pa_page_cn_unsound > 0 }
+			value = 2
+		}
+		if = {
+			limit = { has_variable = te_pa_r_cn_trouble var:te_pa_r_cn_trouble >= te_pa_page_trouble_line }
+			value = 3
+		}
+		if = {
+			limit = {
+				OR = {
+					var:te_pa_r_defy ?= 1
+					AND = { has_variable = te_pa_r_pp_months var:te_pa_r_pp_months > 0 }
+					te_pa_page_cn_expelled > 0
+				}
+			}
+			value = 4
+		}
+	}
+}
+
+# 1 while one of the firm's concessions its home knows of is unpaid, above its ceiling or without a legal basis (its
+# Abroad row's te_pa_ab_st 1, 2 or 3, the Concessions track's C7). A declared expulsion is te_pa_page_cn_expelled's,
+# below.
+te_pa_page_cn_unsound = {
+	value = 0
+	if = {
+		limit = {
+			var:te_pa_r_firm ?= {
+				owner = {
+					has_variable_list = te_pa_ab_out
+					any_in_list = {
+						variable = te_pa_ab_out
+						var:te_pa_ab_firm ?= root.var:te_pa_r_firm
+						var:te_pa_ab_quiet ?= 0
+						OR = {
+							var:te_pa_ab_st ?= 1
+							var:te_pa_ab_st ?= 2
+							var:te_pa_ab_st ?= 3
+						}
+					}
+				}
+			}
+		}
+		value = 1
+	}
+}
+te_pa_page_cn_expelled = {
+	value = 0
+	if = {
+		limit = {
+			var:te_pa_r_firm ?= {
+				owner = {
+					has_variable_list = te_pa_ab_out
+					any_in_list = {
+						variable = te_pa_ab_out
+						var:te_pa_ab_firm ?= root.var:te_pa_r_firm
+						var:te_pa_ab_quiet ?= 0
+						var:te_pa_ab_expel ?= 1
+					}
+				}
+			}
+		}
+		value = 1
+	}
+}
+
+# The concessions' card's head (gui/te_pa_widgets.gui, te_pa_card_cn), after Contested and Troubled: Above Ceiling
+# while one of the firm's concessions its home knows of is above its ceiling (te_pa_ab_st 2), else Unpaid while one is
+# unpaid at its last quarter (1), as every other card's head reads its own holding.
+te_pa_page_cn_above = {
+	value = 0
+	if = {
+		limit = {
+			var:te_pa_r_firm ?= {
+				owner = {
+					has_variable_list = te_pa_ab_out
+					any_in_list = {
+						variable = te_pa_ab_out
+						var:te_pa_ab_firm ?= root.var:te_pa_r_firm
+						var:te_pa_ab_quiet ?= 0
+						var:te_pa_ab_st ?= 2
+					}
+				}
+			}
+		}
+		value = 1
+	}
+}
+te_pa_page_cn_unpaid = {
+	value = 0
+	if = {
+		limit = {
+			var:te_pa_r_firm ?= {
+				owner = {
+					has_variable_list = te_pa_ab_out
+					any_in_list = {
+						variable = te_pa_ab_out
+						var:te_pa_ab_firm ?= root.var:te_pa_r_firm
+						var:te_pa_ab_quiet ?= 0
+						var:te_pa_ab_st ?= 1
+					}
+				}
+			}
+		}
+		value = 1
+	}
+}
+# The Concessions track's C7: one stands on no legal basis (st 3; te_pa_cn_strength_step), its own word at the card's
+# head, before Above Ceiling and Unpaid (it pays no upkeep, so it is neither).
+te_pa_page_cn_no_basis = {
+	value = 0
+	if = {
+		limit = {
+			var:te_pa_r_firm ?= {
+				owner = {
+					has_variable_list = te_pa_ab_out
+					any_in_list = {
+						variable = te_pa_ab_out
+						var:te_pa_ab_firm ?= root.var:te_pa_r_firm
+						var:te_pa_ab_quiet ?= 0
+						var:te_pa_ab_st ?= 3
+					}
+				}
+			}
+		}
+		value = 1
+	}
+}
+
+# Container scope, an Abroad row on the concession card (the Concessions track's C7): what the concession is paid a
+# quarter, its privilege or a trading post's frontier trade (te_pa_ab_pw, _tw, the slot's weekly figures) times the
+# weeks its firm is paid at its quarter (te_pa_cn_priv_paid_value), beside its upkeep a quarter.
+te_pa_page_cn_pay_q = {
+	value = 0
+	if = {
+		limit = { has_variable = te_pa_ab_pw }
+		add = var:te_pa_ab_pw
+	}
+	if = {
+		limit = { has_variable = te_pa_ab_tw }
+		add = var:te_pa_ab_tw
+	}
+	multiply = te_pa_cn_weeks_quarter
+}
+
+# Container scope, an Abroad row on the concessions' card: 1 while its firm holds two or more concessions its home knows
+# of (the company's te_pa_cn_shown_n, which its row copies as te_pa_r_cn_n), so the row names its own status only when
+# the card's head cannot say whose it is.
+te_pa_page_cn_row_many = {
+	value = 0
+	if = {
+		limit = {
+			var:te_pa_ab_firm ?= {
+				has_variable = te_pa_cn_shown_n
+				var:te_pa_cn_shown_n >= 2
+			}
+		}
+		value = 1
+	}
+}
+
+# ---------------------------------------------------------------------------
+# The keys and the places
+# ---------------------------------------------------------------------------
+
+te_pa_page_holding_key_cartel = {
+	value = 0
+	if = { limit = { has_variable = te_pa_r_cartel } value = var:te_pa_r_cartel }
+	multiply = te_pa_page_key_tenths
+	floor = yes
+	multiply = te_pa_page_key_tenths
+	add = te_pa_page_order_cartel
+	add = { value = te_pa_row_holding_rank_cartel multiply = te_pa_page_key_rank }
+}
+te_pa_page_holding_key_reg = {
+	value = 0
+	if = { limit = { has_variable = te_pa_r_reg } value = var:te_pa_r_reg }
+	multiply = te_pa_page_key_tenths
+	floor = yes
+	multiply = te_pa_page_key_tenths
+	add = te_pa_page_order_reg
+	add = { value = te_pa_row_holding_rank_reg multiply = te_pa_page_key_rank }
+}
+te_pa_page_holding_key_press = {
+	value = 0
+	if = { limit = { has_variable = te_pa_r_press } value = var:te_pa_r_press }
+	multiply = te_pa_page_key_tenths
+	floor = yes
+	multiply = te_pa_page_key_tenths
+	add = te_pa_page_order_press
+	add = { value = te_pa_row_holding_rank_press multiply = te_pa_page_key_rank }
+}
+te_pa_page_holding_key_town = {
+	value = 0
+	if = { limit = { has_variable = te_pa_r_town } value = var:te_pa_r_town }
+	multiply = te_pa_page_key_tenths
+	floor = yes
+	multiply = te_pa_page_key_tenths
+	add = te_pa_page_order_town
+	add = { value = te_pa_row_holding_rank_town multiply = te_pa_page_key_rank }
+}
+te_pa_page_holding_key_lab = {
+	value = 0
+	if = { limit = { has_variable = te_pa_r_lab } value = var:te_pa_r_lab }
+	multiply = te_pa_page_key_tenths
+	floor = yes
+	multiply = te_pa_page_key_tenths
+	add = te_pa_page_order_lab
+	add = { value = te_pa_row_holding_rank_lab multiply = te_pa_page_key_rank }
+}
+te_pa_page_holding_key_found = {
+	value = 0
+	if = { limit = { has_variable = te_pa_r_found } value = var:te_pa_r_found }
+	multiply = te_pa_page_key_tenths
+	floor = yes
+	multiply = te_pa_page_key_tenths
+	add = te_pa_page_order_found
+	add = { value = te_pa_row_holding_rank_found multiply = te_pa_page_key_rank }
+}
+# The concessions' strength is the strongest one's.
+te_pa_page_holding_key_cn = {
+	value = 0
+	if = { limit = { has_variable = te_pa_r_cn_top } value = var:te_pa_r_cn_top }
+	multiply = te_pa_page_key_tenths
+	floor = yes
+	multiply = te_pa_page_key_tenths
+	add = te_pa_page_order_cn
+	add = { value = te_pa_row_holding_rank_cn multiply = te_pa_page_key_rank }
+}
+
+te_pa_page_holding_pos_cartel = {
+	value = 0
+	if = {
+		limit = { te_pa_row_holding_rank_cartel > 0 }
+		value = 1
+		if = { limit = { te_pa_page_holding_key_reg > te_pa_page_holding_key_cartel } add = 1 }
+		if = { limit = { te_pa_page_holding_key_press > te_pa_page_holding_key_cartel } add = 1 }
+		if = { limit = { te_pa_page_holding_key_town > te_pa_page_holding_key_cartel } add = 1 }
+		if = { limit = { te_pa_page_holding_key_lab > te_pa_page_holding_key_cartel } add = 1 }
+		if = { limit = { te_pa_page_holding_key_found > te_pa_page_holding_key_cartel } add = 1 }
+		if = { limit = { te_pa_page_holding_key_cn > te_pa_page_holding_key_cartel } add = 1 }
+	}
+}
+te_pa_page_holding_pos_reg = {
+	value = 0
+	if = {
+		limit = { te_pa_row_holding_rank_reg > 0 }
+		value = 1
+		if = { limit = { te_pa_page_holding_key_cartel > te_pa_page_holding_key_reg } add = 1 }
+		if = { limit = { te_pa_page_holding_key_press > te_pa_page_holding_key_reg } add = 1 }
+		if = { limit = { te_pa_page_holding_key_town > te_pa_page_holding_key_reg } add = 1 }
+		if = { limit = { te_pa_page_holding_key_lab > te_pa_page_holding_key_reg } add = 1 }
+		if = { limit = { te_pa_page_holding_key_found > te_pa_page_holding_key_reg } add = 1 }
+		if = { limit = { te_pa_page_holding_key_cn > te_pa_page_holding_key_reg } add = 1 }
+	}
+}
+te_pa_page_holding_pos_press = {
+	value = 0
+	if = {
+		limit = { te_pa_row_holding_rank_press > 0 }
+		value = 1
+		if = { limit = { te_pa_page_holding_key_cartel > te_pa_page_holding_key_press } add = 1 }
+		if = { limit = { te_pa_page_holding_key_reg > te_pa_page_holding_key_press } add = 1 }
+		if = { limit = { te_pa_page_holding_key_town > te_pa_page_holding_key_press } add = 1 }
+		if = { limit = { te_pa_page_holding_key_lab > te_pa_page_holding_key_press } add = 1 }
+		if = { limit = { te_pa_page_holding_key_found > te_pa_page_holding_key_press } add = 1 }
+		if = { limit = { te_pa_page_holding_key_cn > te_pa_page_holding_key_press } add = 1 }
+	}
+}
+te_pa_page_holding_pos_town = {
+	value = 0
+	if = {
+		limit = { te_pa_row_holding_rank_town > 0 }
+		value = 1
+		if = { limit = { te_pa_page_holding_key_cartel > te_pa_page_holding_key_town } add = 1 }
+		if = { limit = { te_pa_page_holding_key_reg > te_pa_page_holding_key_town } add = 1 }
+		if = { limit = { te_pa_page_holding_key_press > te_pa_page_holding_key_town } add = 1 }
+		if = { limit = { te_pa_page_holding_key_lab > te_pa_page_holding_key_town } add = 1 }
+		if = { limit = { te_pa_page_holding_key_found > te_pa_page_holding_key_town } add = 1 }
+		if = { limit = { te_pa_page_holding_key_cn > te_pa_page_holding_key_town } add = 1 }
+	}
+}
+te_pa_page_holding_pos_lab = {
+	value = 0
+	if = {
+		limit = { te_pa_row_holding_rank_lab > 0 }
+		value = 1
+		if = { limit = { te_pa_page_holding_key_cartel > te_pa_page_holding_key_lab } add = 1 }
+		if = { limit = { te_pa_page_holding_key_reg > te_pa_page_holding_key_lab } add = 1 }
+		if = { limit = { te_pa_page_holding_key_press > te_pa_page_holding_key_lab } add = 1 }
+		if = { limit = { te_pa_page_holding_key_town > te_pa_page_holding_key_lab } add = 1 }
+		if = { limit = { te_pa_page_holding_key_found > te_pa_page_holding_key_lab } add = 1 }
+		if = { limit = { te_pa_page_holding_key_cn > te_pa_page_holding_key_lab } add = 1 }
+	}
+}
+te_pa_page_holding_pos_found = {
+	value = 0
+	if = {
+		limit = { te_pa_row_holding_rank_found > 0 }
+		value = 1
+		if = { limit = { te_pa_page_holding_key_cartel > te_pa_page_holding_key_found } add = 1 }
+		if = { limit = { te_pa_page_holding_key_reg > te_pa_page_holding_key_found } add = 1 }
+		if = { limit = { te_pa_page_holding_key_press > te_pa_page_holding_key_found } add = 1 }
+		if = { limit = { te_pa_page_holding_key_town > te_pa_page_holding_key_found } add = 1 }
+		if = { limit = { te_pa_page_holding_key_lab > te_pa_page_holding_key_found } add = 1 }
+		if = { limit = { te_pa_page_holding_key_cn > te_pa_page_holding_key_found } add = 1 }
+	}
+}
+te_pa_page_holding_pos_cn = {
+	value = 0
+	if = {
+		limit = { te_pa_row_holding_rank_cn > 0 }
+		value = 1
+		if = { limit = { te_pa_page_holding_key_cartel > te_pa_page_holding_key_cn } add = 1 }
+		if = { limit = { te_pa_page_holding_key_reg > te_pa_page_holding_key_cn } add = 1 }
+		if = { limit = { te_pa_page_holding_key_press > te_pa_page_holding_key_cn } add = 1 }
+		if = { limit = { te_pa_page_holding_key_town > te_pa_page_holding_key_cn } add = 1 }
+		if = { limit = { te_pa_page_holding_key_lab > te_pa_page_holding_key_cn } add = 1 }
+		if = { limit = { te_pa_page_holding_key_found > te_pa_page_holding_key_cn } add = 1 }
+	}
+}
+
+# ---------------------------------------------------------------------------
+# The cartel's suit (te_pa_card_cartel): its chance and terms as the state can know them, for Bring Suit's hover and
+# the card's line while the case runs, read live from the row's firm (te_pa_actions_values.txt § Bring suit), never
+# from a stored copy, and the terms rounded for print, so a "-0" never shows. A regulator captured in secret is in
+# none of them (te_pa_case_chance_shown_value, te_pa_case_influence_shown_term).
+# ---------------------------------------------------------------------------
+
+te_pa_page_case_chance = {
+	value = 0
+	var:te_pa_r_firm ?= { add = te_pa_case_chance_shown_value }
+}
+te_pa_page_case_strength = {
+	value = 0
+	var:te_pa_r_firm ?= { add = te_pa_case_strength_term }
+	round = yes
+}
+te_pa_page_case_influence = {
+	value = 0
+	var:te_pa_r_firm ?= { add = te_pa_case_influence_shown_term }
+	round = yes
+}
+# How much more the firm's Connections count under its country's laws, 0 to 1 (the influence line's "counted N% more").
+te_pa_page_case_conn_weight = {
+	value = 0
+	var:te_pa_r_firm ?= {
+		add = te_pa_case_conn_weight_value
+		subtract = 1
+	}
+}
+# The Ministry of Consumer Protection's part of a cartel suit, and 1 where the government invests in it but the law in
+# force allows the cartel (the hover's line saying why it adds nothing).
+te_pa_page_case_ministry = {
+	value = 0
+	var:te_pa_r_firm ?= { add = te_pa_case_ministry_term }
+	round = yes
+}
+te_pa_page_case_ministry_idle = {
+	value = 0
+	var:te_pa_r_firm ?= { add = te_pa_case_ministry_idle }
+}
+# The Ministry of Labor's part of a labor case: up under a Pro-Labor ministry, down under a Pro-Capital one.
+te_pa_page_case_labor_ministry = {
+	value = 0
+	var:te_pa_r_firm ?= { add = te_pa_case_labor_ministry_term }
+	round = yes
+}
+te_pa_page_case_press = {
+	value = 0
+	var:te_pa_r_firm ?= { add = te_pa_case_press_term }
+	round = yes
+}
+te_pa_page_case_more = {
+	value = 0
+	var:te_pa_r_firm ?= { add = te_pa_case_press_more_term }
+	round = yes
+}
+# The share of the court either side can sway, 0 to 1, for the Judicial Independence line.
+te_pa_page_case_sway = {
+	value = 0
+	var:te_pa_r_firm ?= { add = te_pa_case_sway_value }
+}
+# 1 while a cartel suit of the state's runs against the row's firm: the card's line and the three pressure buttons.
+te_pa_page_case_pressable = {
+	value = 0
+	var:te_pa_r_firm ?= { add = te_pa_case_pressable_value }
+}
+
+# ---------------------------------------------------------------------------
+# What each section reads to say "Not read yet": 1 once any of its figures is other than 0. A field the second pass
+# added reads 0 until a firm's first turn or quarter on this build (a save's firms from the first version).
+# ---------------------------------------------------------------------------
+
+te_pa_page_power_read = {
+	value = 0
+	if = {
+		limit = {
+			OR = {
+				AND = { has_variable = te_pa_r_hold var:te_pa_r_hold > 0 }
+				AND = { has_variable = te_pa_r_reach var:te_pa_r_reach > 0 }
+				var:te_pa_r_reach_local ?= 1
+			}
+		}
+		value = 1
+	}
+}
+
+te_pa_page_bold_read = {
+	value = 0
+	if = {
+		limit = {
+			OR = {
+				AND = { has_variable = te_pa_r_bd_base NOT = { var:te_pa_r_bd_base = 0 } }
+				AND = { has_variable = te_pa_r_bd_temper NOT = { var:te_pa_r_bd_temper = 0 } }
+				AND = { has_variable = te_pa_r_bd_swing NOT = { var:te_pa_r_bd_swing = 0 } }
+				AND = { has_variable = te_pa_r_bd_griev NOT = { var:te_pa_r_bd_griev = 0 } }
+				AND = { has_variable = te_pa_r_bd_power NOT = { var:te_pa_r_bd_power = 0 } }
+				AND = { has_variable = te_pa_r_bd_funds NOT = { var:te_pa_r_bd_funds = 0 } }
+				AND = { has_variable = te_pa_r_bd_attach NOT = { var:te_pa_r_bd_attach = 0 } }
+				AND = { has_variable = te_pa_r_bd_cn NOT = { var:te_pa_r_bd_cn = 0 } }
+				AND = { has_variable = te_pa_r_bd_reach NOT = { var:te_pa_r_bd_reach = 0 } }
+			}
+		}
+		value = 1
+	}
+}
+
+# Funds' year: what came in and what went out.
+te_pa_page_funds_read = {
+	value = 0
+	if = {
+		limit = {
+			OR = {
+				AND = { has_variable = te_pa_r_inc_ret var:te_pa_r_inc_ret > 0 }
+				AND = { has_variable = te_pa_r_inc_rent var:te_pa_r_inc_rent > 0 }
+				AND = { has_variable = te_pa_r_inc_conc var:te_pa_r_inc_conc > 0 }
+				AND = { has_variable = te_pa_r_inc_trade var:te_pa_r_inc_trade > 0 }
+				AND = { has_variable = te_pa_r_inc_relief var:te_pa_r_inc_relief > 0 }
+				AND = { has_variable = te_pa_r_inc_other var:te_pa_r_inc_other > 0 }
+				AND = { has_variable = te_pa_r_out_points var:te_pa_r_out_points > 0 }
+				AND = { has_variable = te_pa_r_out_upkeep var:te_pa_r_out_upkeep > 0 }
+				AND = { has_variable = te_pa_r_out_found var:te_pa_r_out_found > 0 }
+				AND = { has_variable = te_pa_r_out_camp var:te_pa_r_out_camp > 0 }
+				AND = { has_variable = te_pa_r_out_tech var:te_pa_r_out_tech > 0 }
+				AND = { has_variable = te_pa_r_out_labor var:te_pa_r_out_labor > 0 }
+				AND = { has_variable = te_pa_r_out_abroad var:te_pa_r_out_abroad > 0 }
+				AND = { has_variable = te_pa_r_out_other var:te_pa_r_out_other > 0 }
+				# Issue #2160: pressing its rivals openly.
+				AND = { has_variable = te_pa_r_out_rival var:te_pa_r_out_rival > 0 }
+			}
+		}
+		value = 1
+	}
+}
+
+te_pa_page_conn_read = {
+	value = 0
+	if = {
+		limit = {
+			OR = {
+				AND = { has_variable = te_pa_r_conn_in var:te_pa_r_conn_in > 0 }
+				AND = { has_variable = te_pa_r_conn_out var:te_pa_r_conn_out > 0 }
+				AND = { has_variable = te_pa_r_conn_spent var:te_pa_r_conn_spent > 0 }
+				AND = { has_variable = te_pa_r_conn_ev NOT = { var:te_pa_r_conn_ev = 0 } }
+			}
+		}
+		value = 1
+	}
+}
+
+te_pa_page_stand_read = {
+	value = 0
+	if = {
+		limit = {
+			OR = {
+				AND = { has_variable = te_pa_r_stand_anchor var:te_pa_r_stand_anchor > 0 }
+				AND = { has_variable = te_pa_r_stand_ev NOT = { var:te_pa_r_stand_ev = 0 } }
+			}
+		}
+		value = 1
+	}
+}
+
+# Standing's resting level term by term (second pass § 6.7; te_pa_r_sn_<term>, written each quarter): 1 once a term,
+# the foundation's floor or the wage share is other than 0, so a firm before its first quarter on this build reads
+# "Not read yet" over the terms while its anchor, the first version's figure, still shows.
+te_pa_page_sn_read = {
+	value = 0
+	if = {
+		limit = {
+			OR = {
+				AND = { has_variable = te_pa_r_sn_climate NOT = { var:te_pa_r_sn_climate = 0 } }
+				AND = { has_variable = te_pa_r_sn_employ NOT = { var:te_pa_r_sn_employ = 0 } }
+				AND = { has_variable = te_pa_r_sn_wage NOT = { var:te_pa_r_sn_wage = 0 } }
+				AND = { has_variable = te_pa_r_sn_price NOT = { var:te_pa_r_sn_price = 0 } }
+				AND = { has_variable = te_pa_r_sn_cartel NOT = { var:te_pa_r_sn_cartel = 0 } }
+				AND = { has_variable = te_pa_r_sn_town NOT = { var:te_pa_r_sn_town = 0 } }
+				AND = { has_variable = te_pa_r_sn_found var:te_pa_r_sn_found > 0 }
+				AND = { has_variable = te_pa_r_wage_share var:te_pa_r_wage_share > 0 }
+			}
+		}
+		value = 1
+	}
+}
+
+# The resting level the terms make on the row: the base and the six, held to 0-100, as te_pa_stand_neutral_now sums
+# them on the firm.
+te_pa_page_sn_rest = {
+	value = te_pa_stand_neutral
+	add = { value = 0 if = { limit = { has_variable = te_pa_r_sn_climate } value = var:te_pa_r_sn_climate } }
+	add = { value = 0 if = { limit = { has_variable = te_pa_r_sn_employ } value = var:te_pa_r_sn_employ } }
+	add = { value = 0 if = { limit = { has_variable = te_pa_r_sn_wage } value = var:te_pa_r_sn_wage } }
+	add = { value = 0 if = { limit = { has_variable = te_pa_r_sn_price } value = var:te_pa_r_sn_price } }
+	add = { value = 0 if = { limit = { has_variable = te_pa_r_sn_cartel } value = var:te_pa_r_sn_cartel } }
+	add = { value = 0 if = { limit = { has_variable = te_pa_r_sn_town } value = var:te_pa_r_sn_town } }
+	min = 0
+	max = 100
+}
+
+# How far the anchor stands above that resting level: more than 0 only while a foundation stronger than the resting
+# level holds Standing up (te_pa_stand_anchor: Standing held between the resting level and the foundation's strength).
+te_pa_page_sn_lift = {
+	value = 0
+	if = {
+		limit = { has_variable = te_pa_r_stand_anchor }
+		value = var:te_pa_r_stand_anchor
+		subtract = te_pa_page_sn_rest
+	}
+}
+
+# The roster's expanded row (te_pa_firm_row_expanded): how far the anchor Standing drifts to stands from Standing, and
+# 1 while the anchor has been read (a firm before its first quarter on this build has none) and stands a point or more
+# away, when the row prints "55 → 62"; else it prints Standing alone. A point or more, so the two figures, each cut
+# toward zero, never both print 100 and the cell's widest is "100 → 99".
+te_pa_page_stand_gap = {
+	value = 0
+	if = {
+		limit = { has_variable = te_pa_r_stand_anchor has_variable = te_pa_r_stand }
+		value = var:te_pa_r_stand_anchor
+		subtract = var:te_pa_r_stand
+	}
+}
+
+te_pa_page_stand_drifts = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_pa_r_stand_anchor
+			var:te_pa_r_stand_anchor > 0
+			OR = {
+				te_pa_page_stand_gap >= 1
+				te_pa_page_stand_gap <= -1
+			}
+		}
+		value = 1
+	}
+}
+
+# 1 while the foundation's floor is what holds Standing up, when the page draws it between the terms and the anchor.
+te_pa_page_sn_found_holds = {
+	value = 0
+	if = {
+		limit = {
+			te_pa_page_sn_read > 0
+			has_variable = te_pa_r_sn_found
+			var:te_pa_r_sn_found > te_pa_page_sn_rest
+			te_pa_page_sn_lift >= te_pa_shown_min
+		}
+		value = 1
+	}
+}
+
+# Employment's own figure for its hover: the firm's share of its works' state's building levels, counted up to the
+# quarter at which the term is full (te_pa_sn_employ_value, read back from the term).
+te_pa_page_sn_employ_share = {
+	value = 0
+	if = {
+		limit = { has_variable = te_pa_r_sn_employ }
+		value = var:te_pa_r_sn_employ
+		divide = te_pa_sn_employ_max
+		multiply = te_pa_sn_employ_full
+	}
+}
+
+# Reach's largest part, marked on the page: 1 while the part named is at least each of the other two, and only while
+# Reach prints above 0% (te_pa_shown_min): the second in-game look (2026-11-29) saw the mark on a World Share of 0%
+# beside a Reach of 0%, both a sliver above 0.
+te_pa_page_reach_tariff_top = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_pa_r_reach
+			var:te_pa_r_reach >= te_pa_shown_min
+			has_variable = te_pa_r_reach_tariff
+			var:te_pa_r_reach_tariff > 0
+			var:te_pa_r_reach_tariff >= te_pa_page_reach_world
+			var:te_pa_r_reach_tariff >= te_pa_page_reach_adv
+		}
+		value = 1
+	}
+}
+te_pa_page_reach_world_top = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_pa_r_reach
+			var:te_pa_r_reach >= te_pa_shown_min
+			has_variable = te_pa_r_reach_world
+			var:te_pa_r_reach_world > 0
+			var:te_pa_r_reach_world >= te_pa_page_reach_tariff
+			var:te_pa_r_reach_world >= te_pa_page_reach_adv
+		}
+		value = 1
+	}
+}
+te_pa_page_reach_adv_top = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_pa_r_reach
+			var:te_pa_r_reach >= te_pa_shown_min
+			has_variable = te_pa_r_reach_adv
+			var:te_pa_r_reach_adv > 0
+			var:te_pa_r_reach_adv >= te_pa_page_reach_tariff
+			var:te_pa_r_reach_adv >= te_pa_page_reach_world
+		}
+		value = 1
+	}
+}
+te_pa_page_reach_tariff = { value = 0 if = { limit = { has_variable = te_pa_r_reach_tariff } value = var:te_pa_r_reach_tariff } }
+te_pa_page_reach_world = { value = 0 if = { limit = { has_variable = te_pa_r_reach_world } value = var:te_pa_r_reach_world } }
+te_pa_page_reach_adv = { value = 0 if = { limit = { has_variable = te_pa_r_reach_adv } value = var:te_pa_r_reach_adv } }
+
+# How many of the ledger's lines (te_pa_ledger_view, its last 20) are this firm's and known: the Recent section says
+# "None" while this is 0. A line still secret names no author, so it is not counted. The chassis S3: a movement
+# actor's page reads it too (te_pa_ma_page_recent), and each line's actor is compared with the row's only where the
+# line is of the row's kind (te_pa_l_akind 2 a movement actor's, unset a firm's): the engine logs "Left side and right
+# side during comparison were of different types" at every comparison of a political movement with a company (read
+# in game on 2026-12-01, every frame a firm's page was open beside a movement actor's lines).
+te_pa_page_recent_n = {
+	value = 0
+	if = {
+		limit = { var:te_pa_r_firm ?= { owner = { has_variable_list = te_pa_ledger_view } } }
+		var:te_pa_r_firm = {
+			if = {
+				limit = { te_pa_is_ma = yes }
+				owner = {
+					every_in_list = {
+						variable = te_pa_ledger_view
+						limit = {
+							var:te_pa_l_known ?= 1
+							NOT = { has_variable = te_pa_l_gone }
+							var:te_pa_l_akind ?= 2
+							var:te_pa_l_actor ?= root.var:te_pa_r_firm
+						}
+						add = 1
+					}
+				}
+			}
+			else = {
+				owner = {
+					every_in_list = {
+						variable = te_pa_ledger_view
+						limit = {
+							var:te_pa_l_known ?= 1
+							NOT = { has_variable = te_pa_l_gone }
+							NOT = { has_variable = te_pa_l_akind }
+							var:te_pa_l_actor ?= root.var:te_pa_r_firm
+						}
+						add = 1
+					}
+				}
+			}
+		}
+	}
+}
+
+# How many of its concessions abroad the Abroad rows list (te_pa_ab_out), its home's view: the concessions' card lists
+# them while this is above 0.
+te_pa_page_cn_rows = {
+	value = 0
+	if = {
+		limit = { var:te_pa_r_firm ?= { owner = { has_variable_list = te_pa_ab_out } } }
+		var:te_pa_r_firm = {
+			owner = {
+				every_in_list = {
+					variable = te_pa_ab_out
+					limit = {
+						var:te_pa_ab_firm ?= root.var:te_pa_r_firm
+						var:te_pa_ab_quiet ?= 0
+					}
+					add = 1
+				}
+			}
+		}
+	}
+}
+
+# ---------------------------------------------------------------------------
+# The Watch line (the QoL pass's foreshadowing): how many of its items the row holds (te_pa_watch_write), so the
+# header shows the line only while something is near a line.
+# ---------------------------------------------------------------------------
+te_pa_page_watch_n = {
+	value = 0
+	if = { limit = { has_variable = te_pa_r_watch_goal var:te_pa_r_watch_goal > 0 } add = 1 }
+	if = { limit = { var:te_pa_r_watch_cartel ?= 1 } add = 1 }
+	if = { limit = { var:te_pa_r_watch_relief ?= 1 } add = 1 }
+	if = { limit = { var:te_pa_r_watch_relief ?= 2 } add = 1 }
+	if = { limit = { var:te_pa_r_watch_cn ?= 1 } add = 1 }
+	# Issue #2160: a holding under a rival's pressure near its ceiling.
+	if = { limit = { var:te_pa_r_watch_rv ?= 1 } add = 1 }
+}
+
+# ---------------------------------------------------------------------------
+# A movement actor's page (the chassis S3, design § 7.6; gui/te_pa_widgets.gui, te_pa_ma_*), reading the row of a
+# movement actor (an entry of te_pa_ma_rows); the page's Connections and Standing take the firm's te_pa_page_conn_read
+# and te_pa_page_stand_read, which read only fields both kinds' rows hold. The section's count and the dues hover's
+# figure are the movement's own values (te_pa_ma_values.txt).
+# ---------------------------------------------------------------------------
+
+# Container scope, a movement actor's row: 1 once any of its Funds' sources or uses over its last turn-year is above 0
+# (its dues, other income, points and upkeep: what its row holds), so "Not read yet" shows before its first turn.
+te_pa_page_ma_funds_read = {
+	value = 0
+	if = {
+		limit = {
+			OR = {
+				AND = { has_variable = te_pa_r_inc_dues var:te_pa_r_inc_dues > 0 }
+				AND = { has_variable = te_pa_r_inc_other var:te_pa_r_inc_other > 0 }
+				AND = { has_variable = te_pa_r_out_points var:te_pa_r_out_points > 0 }
+				AND = { has_variable = te_pa_r_out_upkeep var:te_pa_r_out_upkeep > 0 }
+			}
+		}
+		value = 1
+	}
+}

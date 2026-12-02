@@ -9,11 +9,15 @@ What is pinned here:
 - the game rule is read only through te_pa_on;
 - every te_pa_r_ variable read anywhere (the tab, its loc) is one te_pa_row_sync writes;
 - the teardown removes every static modifier the system applies (none yet; the test holds later tasks to it);
-- every ledger verb and every reason code has its loc line.
+- every ledger verb and every reason code has its loc line;
+- every order_by in a te_pa_ script file names a script value the mod or vanilla defines, or an engine trigger that
+  reads as a number (an undefined name is an error.log line, "Cannot read [X] as a script value", and the order
+  falls back to none: te_pa_party_gov_clout was one, smoke run of 2026-11-28).
 
 Run: .venv/bin/python -m pytest test_private_actors.py -q
 """
 
+import json
 import re
 import unittest
 from pathlib import Path
@@ -113,6 +117,17 @@ class PressureAndWeightTest(unittest.TestCase):
         self.assertIn("company_prosperity", [k for k, _ in conditions])
         self.assertIn("te_pa_prosperity_change", [k for k, _ in conditions])
 
+    def test_dominance_is_chosen_a_little_less(self):
+        # The owner, 2026-11-29: "I think dominance might be a bit overrepresented still. I don't think it needs a
+        # huge rebalance, but a tweak may be nice." The coordinator's sizes, which the owner accepted: Market Power 0.5
+        # reads 50 and 1 the full 100 (125 read 0.4 as 50), and a prosperous firm's weight on it +0.15 (was 0.3).
+        self.assertEqual(number(self.values, "te_pa_p_dom_scale"), 100)
+        self.assertEqual(number(self.values, "te_pa_w_dom_prosperous"), 0.15)
+        self.assertEqual(list(items(self.values["te_pa_p_dom_power"][1])),
+                         [("value", "te_pa_v_power"), ("multiply", "te_pa_p_dom_scale")])
+        # a prosperous firm still weighs it no more than a fully bold one does
+        self.assertLess(number(self.values, "te_pa_w_dom_prosperous"), number(self.values, "te_pa_w_dom_bold"))
+
     def test_dominance_reads_0_where_no_verb_serves_it(self):
         ops = list(items(self.values["te_pa_p_dominance_value"][1]))
         branch = next(val for key, val in ops if key == "if")
@@ -125,6 +140,96 @@ class PressureAndWeightTest(unittest.TestCase):
         ended = str(parse("common/scripted_triggers/te_pa_core_triggers.txt")["te_pa_private_ownership_ended"][1])
         self.assertIn("law_type:law_command_economy", ended)
         self.assertIn("law_type:law_cooperative_ownership", ended)
+
+
+class ChanceTest(unittest.TestCase):
+    """The owner, 2026-11-29: "a bit of randomness to it - small compared to the real causes, but enough to
+    occasionally be the difference between close options. Since the choice is sticky, that shouldn't lead to flip
+    flopping I think." Each turn a goal with a pressure above 0 adds a roll of at most te_pa_goal_chance (5, the
+    coordinator's size) either way, stored on the firm as te_pa_n_<g>."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.effects = parse(GOALS)
+        cls.core_values = parse(CORE_VALUES)
+        cls.text = (ROOT / GOALS).read_text(encoding="utf-8-sig")
+
+    def test_twice_the_chance_stays_under_the_held_bonus(self):
+        chance = number(self.core_values, "te_pa_goal_chance")
+        bonus = number(self.core_values, "te_pa_goal_held_bonus")
+        self.assertEqual(chance, 5)
+        self.assertLess(2 * chance, bonus,
+                        "te_pa_goal_chance x 2 must stay under te_pa_goal_held_bonus: a challenger must truly lead the "
+                        "held goal by more than the bonus less twice the chance to win, and the old goal must lead "
+                        "by as much to win back, so chance alone never flips a firm back and forth")
+
+    def test_the_roll_is_only_for_a_goal_with_a_pressure(self):
+        ops = list(items(self.effects["te_pa_score_one"][1]))
+        keys = [k for k, _ in ops]
+        # zeroed first, then rolled and added inside the one branch for a pressure above 0, after the held bonus
+        zero = keys.index("set_variable", 3)
+        self.assertEqual(dict(items(ops[zero][1])), {"name": "te_pa_n_$G$", "value": "0"})
+        branches = [v for k, v in ops if k == "if"]
+        self.assertEqual(len(branches), 2)
+        roll = list(items(branches[1]))
+        self.assertEqual(list(items(dict(roll)["limit"])), [("var:te_pa_p_$G$", "0")])
+        self.assertIn("var:te_pa_p_$G$ > 0 }\n\t\tte_pa_goal_chance_roll = { G = $G$ }", self.text)
+        self.assertEqual([k for k, _ in roll], ["limit", "te_pa_goal_chance_roll", "change_variable"])
+        self.assertEqual(dict(items(dict(roll)["change_variable"])), {"name": "te_pa_s_$G$", "add": "var:te_pa_n_$G$"})
+        self.assertLess(keys.index("if"), zero)
+
+    def test_the_roll_is_even_and_bounded_by_the_named_value(self):
+        ops = list(items(self.effects["te_pa_goal_chance_roll"][1]))
+        self.assertEqual([k for k, _ in ops], ["random_list", "change_variable"])
+        self.assertEqual(dict(items(ops[1][1])), {"name": "te_pa_n_$G$", "multiply": "te_pa_goal_chance"})
+        branches = list(items(ops[0][1]))
+        self.assertGreaterEqual(len(branches), 5)
+        self.assertEqual({w for w, _ in branches}, {"1"}, "every step weighs the same (a random_list's keys are weights)")
+        steps = []
+        for _w, body in branches:
+            sets = [dict(items(v)) for k, v in items(body) if k == "set_variable"]
+            self.assertEqual(len(sets), 1)
+            self.assertEqual(sets[0]["name"], "te_pa_n_$G$")
+            steps.append(float(sets[0]["value"]))
+        self.assertEqual(steps, sorted(steps))
+        self.assertEqual((steps[0], steps[-1]), (-1.0, 1.0), "the steps span -1 to 1, so the roll is at most the value")
+        gaps = {round(b - a, 6) for a, b in zip(steps, steps[1:])}
+        self.assertEqual(len(gaps), 1, "the steps are evenly spaced")
+        self.assertEqual(steps, [-s for s in reversed(steps)])
+
+    def test_the_roll_is_drawn_once_a_turn(self):
+        # te_pa_score_goals has one caller, the turn, which a firm takes once in twelve months; nothing else rolls
+        callers, rollers = [], []
+        for folder in ("common", "events"):
+            for path in sorted((ROOT / folder).rglob("*.txt")):
+                body = path.read_text(encoding="utf-8-sig")
+                callers += [path.name for _ in re.finditer(r"\bte_pa_score_goals = yes", body)]
+                rollers += [path.name for _ in re.finditer(r"\bte_pa_goal_chance_roll = \{", body)]
+        self.assertEqual(callers, ["te_pa_core_effects.txt"])
+        self.assertEqual(rollers, ["te_pa_goals_effects.txt", "te_pa_goals_effects.txt"])  # its definition and call
+        turn = parse(CORE)["te_pa_turn"][1]
+        self.assertEqual([k for k, _ in items(turn)].count("te_pa_score_goals"), 1)
+        # the choice and every later reader read the stored score, with its chance in it
+        for name in ("te_pa_choose_held", "te_pa_choose_one"):
+            self.assertIn("var:te_pa_s_$G$", str(self.effects[name][1]))
+        self.assertNotIn("te_pa_goal_chance_roll", str(self.effects["te_pa_choose_goal"][1]))
+
+    def test_chance_alone_never_flips_a_firm_back_and_forth(self):
+        """The choice with its chance, run in Python: two goals of equal true score, the held one keeps it whatever
+        the rolls; a challenger takes it only with a true lead of more than the bonus less twice the chance, and the
+        old goal takes it back only with as much."""
+        chance = number(self.core_values, "te_pa_goal_chance")
+        bonus = number(self.core_values, "te_pa_goal_held_bonus")
+        rolls = [chance * s / 10 for s in range(-10, 11)]
+        margin = bonus - 2 * chance
+
+        def can_win(challenger, held):
+            return any(challenger + a > held + bonus + b for a in rolls for b in rolls)
+
+        for held_true in (20.0, 60.0, 100.0):
+            self.assertFalse(can_win(held_true, held_true))
+            self.assertFalse(can_win(held_true + margin, held_true))
+            self.assertTrue(can_win(held_true + margin + 0.5, held_true))
 
 
 class ScoreTest(unittest.TestCase):
@@ -143,6 +248,7 @@ class ScoreTest(unittest.TestCase):
             ("te_pa_p_$G$", "te_pa_p_$G$_value"),
             ("te_pa_w_$G$", "te_pa_w_$G$_value"),
             ("te_pa_s_$G$", "var:te_pa_p_$G$"),
+            ("te_pa_n_$G$", "0"),     # this turn's chance, rolled below for a goal with a pressure (ChanceTest)
         ])
         changes = [dict(items(val)) for key, val in ops if key == "change_variable"]
         self.assertEqual(changes, [{"name": "te_pa_s_$G$", "multiply": "var:te_pa_w_$G$"}])
@@ -155,6 +261,11 @@ class ScoreTest(unittest.TestCase):
         text = (ROOT / GOALS).read_text(encoding="utf-8-sig")
         self.assertIn("var:te_pa_goal ?= $CODE$", text)
         self.assertIn("var:te_pa_p_$G$ > 0", text)
+
+    def test_an_unknown_type_scores_no_chance(self):
+        sets = {dict(items(v))["name"]: dict(items(v))["value"]
+                for k, v in items(self.effects["te_pa_score_zero_one"][1]) if k == "set_variable"}
+        self.assertEqual(sets, {"te_pa_p_$G$": "0", "te_pa_w_$G$": "1", "te_pa_n_$G$": "0", "te_pa_s_$G$": "0"})
 
     def test_every_goal_is_scored_with_its_code(self):
         known = dict(items(self.effects["te_pa_score_goals"][1]))["if"]
@@ -229,6 +340,31 @@ class RuleTest(unittest.TestCase):
         inner = dict(items(first["if"]))
         self.assertEqual([k for k in inner if k != "limit"], ["te_pa_teardown"])
 
+    def test_a_country_with_no_state_takes_no_step(self):
+        # The 2026-11-29 run: a country that lost every state while its war ran on stays in the game with no market
+        # and no capital (docs/vanilla/vanilla_known_bugs.md). The rule-on branch asks for a state and a market
+        # first, and the turn and the quarter are called from nowhere else, so its firms take neither.
+        monthly = list(items(parse(CORE)["te_pa_monthly"][1]))
+        self.assertEqual([k for k, _ in monthly], ["if", "else_if", "else_if"])
+        branch = list(items(monthly[1][1]))
+        self.assertEqual(branch[0][0], "limit")
+        self.assertEqual(list(items(branch[0][1])), [("is_country_alive", "yes"), ("exists", "market")])
+        # such a country's Concession Privileges come off there: its quarter, their one refresh site, never comes
+        # (the Concessions track's C3; the reviewers' item 6, 2026-11-29)
+        last = list(items(monthly[2][1]))
+        self.assertEqual(last, [("limit", {"has_modifier": ("=", "te_pa_cn_host_privileges")}),
+                                ("remove_modifier", "te_pa_cn_host_privileges"),
+                                ("te_pa_drop", {"VAR": ("=", "te_pa_cn_priv_wk")})])
+        text = block(CORE, "te_pa_monthly")
+        guarded = text[text.index("else_if = {"):text.rindex("else_if = {")]
+        for call in ("te_pa_turn = yes", "te_pa_quarter = yes"):
+            self.assertIn(call, guarded)
+            callers = [(path.name, n) for path in sorted((ROOT / "common").rglob("*.txt")) + sorted(
+                (ROOT / "events").rglob("*.txt"))
+                for n, line in enumerate(path.read_text(encoding="utf-8-sig").splitlines(), 1)
+                if line.strip() == call]
+            self.assertEqual(len(callers), 1, (call, callers))
+
 
 class RowsTest(unittest.TestCase):
     @classmethod
@@ -236,11 +372,21 @@ class RowsTest(unittest.TestCase):
         core = parse(CORE)
         sync = core["te_pa_row_sync"][1]
         cls.written = set()
-        for key, value in walk(sync):
-            if key in ("te_pa_copy_from", "te_pa_copy_scope"):
-                cls.written.add(dict(items(value))["TO"])
-            elif key == "set_variable":
-                cls.written.add(dict(items(value))["name"])
+        # Organizations A1a: the sync's movement branch calls te_pa_org_row_copy for an organization, which copies its
+        # secret holdings through te_pa_org_row_secret (H = cell, arm); their writes are the sync's.
+        org_text = (ROOT / "common/scripted_effects/te_pa_org_effects.txt").read_text(encoding="utf-8-sig")
+        bodies = [sync]
+        for h in ("cell", "arm"):
+            p = ParadoxFileParser()
+            bodies.append(p.parse_object(p.tokenize("{" + org_text.replace("$H$", h) + "}"))[0]["te_pa_org_row_secret"][1])
+        p = ParadoxFileParser()
+        bodies.append(p.parse_object(p.tokenize("{" + org_text + "}"))[0]["te_pa_org_row_copy"][1])
+        for body in bodies:
+            for key, value in walk(body):
+                if key in ("te_pa_copy_from", "te_pa_copy_scope"):
+                    cls.written.add(dict(items(value))["TO"])
+                elif key == "set_variable":
+                    cls.written.add(dict(items(value))["name"])
 
     def test_every_row_variable_read_is_written_by_the_sync(self):
         roots = ["common", "events", "gui", "localization/english"]
@@ -297,6 +443,9 @@ class TeardownTest(unittest.TestCase):
             for key, value in walk(effects[name][1]):
                 if key == "remove_modifier":
                     removed.add(value)
+                elif key == "remove_modifier_if_exists_effect" and isinstance(value, (dict, list)):
+                    # the guarded removal (extra_effects.txt): a modifier the scope lacks logs a line a bare call
+                    removed.add(dict(items(value)).get("MODIFIER"))
                 elif key in effects:
                     visit(key)
 
@@ -341,7 +490,14 @@ class LedgerTest(unittest.TestCase):
         lines = self.lines("te_pa_ledger_line", "te_pa_l_verb")
         for verb in sorted(verbs):
             with self.subTest(verb=verb):
-                self.assertLessEqual(verb, 159, "plan § Storage: codes run 1-159")
+                # plan § Storage: codes run 1-159; the second pass's Concessions track adds 160-179; the third pass's
+                # laws track 180-199 (the campaign for a law, te_pa_campaign_effects.txt), its Favor 200-229; the
+                # rivals' pressure 230-244 (issue #2160, te_pa_rivals_effects.txt); pa4's Favor requests (Invest Here,
+                # Keep the Peace) 245-254; a law that forbids monopolies 255-257 (issue #2202, te_pa_trust_effects.txt);
+                # a movement actor's own lines 301-499 (the chassis design § 7.6: its goals from 301, the chassis's
+                # 340-359; the organizations' 360-499, the organizations design § 21.20: te_pa_org_effects.txt)
+                self.assertTrue(verb <= 199 or 200 <= verb <= 257 or 301 <= verb <= 499,
+                                f"codes run 1-257 and 301-499, not {verb}")
                 self.assertIn(str(verb), lines)
                 self.assertIn(lines[str(verb)], self.loc)
         self.assertIn(lines["fallback"], self.loc)
@@ -452,8 +608,62 @@ class VersionTest(unittest.TestCase):
         for path in te_pa_files("common/scripted_effects"):
             stored.update(re.findall(r"name = (te_pa_(?:st_\w+|c\$N\$)_type) value = scope:\w+\.var:te_pa_g_type",
                                      path.read_text(encoding="utf-8-sig")))
+        # pa4's Invest Here stages its firm's type on the state for the generated pull and removes it in the same
+        # effect (te_pa_fv_inv_state_monthly, the firm's own version checked first): nothing stored to check
+        stored.discard("te_pa_st_ih_type")
+        walk = block("common/scripted_effects/te_pa_favor_effects.txt", "te_pa_fv_inv_state_monthly")
+        self.assertRegex(walk, r"te_pa_gen_ver_firm = yes[\s\S]*name = te_pa_st_ih_type value = scope:te_pa_ih_firm"
+                               r"\.var:te_pa_g_type \}\s*te_pa_gen_cn_pull_add = \{ T = te_pa_st_ih_type V = "
+                               r"te_pa_fv_inv_pull_value \}\s*remove_variable = te_pa_st_ih_type")
         self.assertEqual(stored, {"te_pa_st_found_type", "te_pa_st_town_type", "te_pa_st_lift_type",
                                   "te_pa_c$N$_type"})
+
+    def test_a_compatible_version_is_only_restamped(self):
+        """A version the present numbering strictly extends (the generated te_pa_gen_ver_compatible: laws appended,
+        no number moved; a reviewer's finding, 2026-11-29) re-stamps the country and assesses its firms afresh, with
+        none of the lapses, drops or blanking; a state is only re-stamped; any other stored version, or none, still
+        gets the full treatment."""
+        check = block(CORE, "te_pa_gen_ver_check")
+        compatible, _, rest = check.partition("\n\telse_if = {")
+        self.assertRegex(compatible, r"\n\tif = \{\s*limit = \{ te_pa_gen_ver_compatible = \{ VAR = te_pa_gen_ver \} \}")
+        self.assertIn("set_variable = { name = te_pa_gen_ver value = te_pa_gen_version }", compatible)
+        self.assertRegex(compatible, r"every_company = \{\s*limit = \{ has_variable = te_pa_init \}\s*"
+                                     r"te_pa_gen_ver_firm = yes\s*\}")
+        lapses = ("te_pa_move_lapse", "te_pa_pt_close", "te_pa_move_ask_clear", "te_pa_pledge_drop",
+                  "te_pa_gen_ver_zero", "te_pa_drop", "te_pa_sides_clear", "te_pa_row_sync")
+        for name in lapses:
+            self.assertNotIn(name, compatible, name)
+            self.assertIn(name, rest, name)
+        self.assertRegex(rest, r"^\s*limit = \{ te_pa_gen_ver_stale = \{ VAR = te_pa_gen_ver \} \}")
+        state = block("common/scripted_effects/te_pa_trust_effects.txt", "te_pa_gen_ver_state")
+        compatible, _, rest = state.partition("\n\telse_if = {")
+        self.assertEqual([line.strip() for line in compatible.strip().splitlines()[1:]], [
+            "if = {", "limit = { te_pa_gen_ver_compatible = { VAR = te_pa_st_gen_ver } }",
+            "set_variable = { name = te_pa_st_gen_ver value = te_pa_gen_version }", "}"])
+        self.assertIn("te_pa_gen_ver_stale = { VAR = te_pa_st_gen_ver }", rest)
+        self.assertIn("te_pa_gen_found_remove_all = yes", rest)
+        # the lift's writer takes no compatible mark for an old number
+        self.assertIn("NOT = { te_pa_gen_ver_compatible = { VAR = $VAR$ } }",
+                      block("common/scripted_triggers/te_pa_core_triggers.txt", "te_pa_gen_ver_old"))
+
+        # The branches as the script takes them, for a stored version read from the generated trigger.
+        generated = block("common/scripted_triggers/te_pa_gen_triggers.txt", "te_pa_gen_ver_compatible")
+        listed = {int(v) for v in re.findall(r"var:\$VAR\$ \?= (\d+)", generated)}
+        current = int(re.search(r"(?m)^te_pa_gen_version = (\d+)",
+                                (ROOT / "common/script_values/te_pa_gen_values.txt").read_text(encoding="utf-8-sig"))
+                      .group(1))
+
+        def branch(stored):
+            if stored is not None and stored in listed:
+                return "re-stamped"
+            if stored is None or stored != current:
+                return "full"
+            return "none"
+
+        self.assertEqual(branch(77877), "re-stamped")
+        self.assertEqual(branch(12345), "full", "an unknown version still lapses what it names")
+        self.assertEqual(branch(None), "full")
+        self.assertEqual(branch(current), "none")
 
     def test_the_lift_takes_an_old_number_for_its_own(self):
         relief = "common/scripted_effects/te_pa_relief_effects.txt"
@@ -480,14 +690,195 @@ class FavoredRivalTest(unittest.TestCase):
         rival = block(CORE, "te_pa_favored_rival_quarter")
         for needed in ("NOT = { this = scope:te_pa_fr_firm }", "var:te_pa_posture ?= 1", "te_pa_v_g_main > 0",
                        "te_pa_v_g_main >= te_pa_fr_g_main", "te_pa_v_g_main <= te_pa_fr_g_main",
-                       "subtract = te_pa_favored_rival_stand", "clamp_variable = { name = te_pa_stand min = 0"):
+                       "te_pa_stand_set = { TO = te_pa_stand_after_favored_rival }"):
             self.assertIn(needed, rival)
+        # The loss, held at 0 or more (second pass: through te_pa_stand_set, so the year's tally sees it).
+        after = block(CORE_VALUES, "te_pa_stand_after_favored_rival")
+        for needed in ("subtract = te_pa_favored_rival_stand", "min = 0"):
+            self.assertIn(needed, after)
 
     def test_the_posture_says_so(self):
         loc = "".join(p.read_text(encoding="utf-8-sig") for p in (ROOT / "localization/english").glob("*.yml"))
         favored = re.search(r"^ te_pa_posture_favored_does_tt:0 \"(.*)\"$", loc, re.M).group(1)
         self.assertIn("lose 2 Standing a quarter", favored)
         self.assertIn("te_pa_favored_rival_stand", re.search(r"^ te_pa_how_posture:0 (.*)$", loc, re.M).group(1))
+
+
+class OrderByTest(unittest.TestCase):
+    """An ordered iterator's order_by names a value the engine can read.
+
+    The engine reads an unknown name as an event target link, logs it to error.log and orders the list by nothing, so
+    position = 0 picks an arbitrary element: te_pa_cm_pick_gov's te_pa_party_gov_clout was undefined from the first
+    version until the second pass's smoke run (2026-11-28).
+    """
+
+    SCRIPT_DIRS = ("common/scripted_effects", "common/scripted_triggers", "common/script_values",
+                   "common/scripted_guis", "events")
+
+    def test_every_order_by_names_a_defined_value(self):
+        defined = set()
+        for path in (ROOT / "common/script_values").glob("*.txt"):
+            defined |= set(re.findall(r"^([A-Za-z0-9_.\-]+)\s*=", path.read_text(encoding="utf-8-sig"), re.M))
+        defined |= set(json.loads((ROOT / "vanilla_parsed/common/script_values.json").read_text(encoding="utf-8")))
+        engine = set()
+        for line in (ROOT / "docs/engine/triggers_summary.txt").read_text(encoding="utf-8").splitlines():
+            parts = line.split("|")
+            if len(parts) >= 3 and not line.startswith("#"):
+                engine.add(parts[1])
+        self.assertIn("ig_clout", engine)
+        seen, unknown = 0, []
+        for path in te_pa_files(*self.SCRIPT_DIRS, generated=True):
+            for match in re.finditer(r"\border_by\s*=\s*([^\s{}]+)", path.read_text(encoding="utf-8-sig")):
+                seen += 1
+                if match.group(1) not in defined | engine:
+                    unknown.append(f"{path.name}: {match.group(1)}")
+        self.assertGreater(seen, 100)
+        self.assertEqual(unknown, [], "order_by names no script value or engine trigger")
+
+    def test_the_governments_party_is_ordered_by_its_governing_members_clout(self):
+        values = parse("common/script_values/te_pa_politics_values.txt")
+        body = repr(values["te_pa_party_gov_clout"][1])
+        self.assertIn("every_member", body)
+        self.assertIn("is_in_government", body)
+        self.assertIn("ig_clout", body)
+        self.assertIn("order_by = te_pa_party_gov_clout",
+                      block("common/scripted_effects/te_pa_politics_effects.txt", "te_pa_cm_pick_gov"))
+
+
+class FirstTurnSpreadTest(unittest.TestCase):
+    """A new firm's first turn falls in each of the twelve months as often as in any other, so the world's turns
+    spread over the year. A random_list's key is its entry's weight: with the keys 1 to 12 the twelfth month was
+    drawn twelve times as often as the first (found 2026-11-29)."""
+
+    def test_each_month_is_as_likely_as_another(self):
+        record = parse(CORE)["te_pa_make_record"][1]
+        lists = [v for k, v in items(record) if k == "random_list"]
+        self.assertEqual(len(lists), 1)
+        branches = list(items(lists[0]))
+        self.assertEqual({w for w, _ in branches}, {"1"}, "every month weighs the same (a random_list's keys are weights)")
+        months = []
+        for _w, body in branches:
+            sets = [dict(items(v)) for k, v in items(body) if k == "set_variable"]
+            self.assertEqual([s["name"] for s in sets], ["te_pa_turn_in"])
+            months.append(int(float(sets[0]["value"])))
+        self.assertEqual(months, list(range(1, 13)))
+
+
+class GrievanceFadeTest(unittest.TestCase):
+    """The owner, 2026-11-29: "I might say X%/year, so if you accumulate a ton of grievance, it isn't stuck at high
+    boldness for many decades - a generation or two should be enough to wipe the slate clean, more or less." Each year
+    at its turn, before anything that turn reads it, a firm's Grievance loses te_pa_griev_fade of itself (5%, the
+    coordinator's first guess for the X); a remainder under te_pa_griev_floor becomes 0. Grievance is a fraction."""
+
+    READ = re.compile(r"(var:te_pa_griev|te_pa_v_griev|var:te_pa_r_griev)\s*(\?=|<=|>=|<|>|=)\s*([\w.:-]+)")
+    # The only comparisons a fraction cannot break: set or not, and under the floor.
+    ALLOWED = {(">", "0"), ("=", "0"), ("?=", "0"), ("<", "te_pa_griev_floor")}
+
+    @classmethod
+    def setUpClass(cls):
+        cls.values = parse(CORE_VALUES)
+        cls.values_text = (ROOT / CORE_VALUES).read_text(encoding="utf-8-sig")
+        # the texts, and the concepts' (Grievance's own, concept_te_pa_grievance_desc)
+        cls.loc = "".join((ROOT / f"localization/english/te_{name}_l_english.yml").read_text(encoding="utf-8-sig")
+                          for name in ("miscellaneous", "concepts"))
+
+    def loc_line(self, key):
+        m = re.search(rf'^ {key}:0 "(.*)"', self.loc, re.M)
+        self.assertIsNotNone(m, key)
+        return m.group(1)
+
+    def test_the_fade_is_a_named_first_guess_with_the_owners_words(self):
+        self.assertEqual(number(self.values, "te_pa_griev_fade"), 0.05)
+        self.assertEqual(number(self.values, "te_pa_griev_floor"), 0.05)
+        above = self.values_text[:self.values_text.index("\nte_pa_griev_fade = ")][-900:]
+        self.assertIn("wipe the slate clean", above)
+        self.assertIn("A first guess, the\n# coordinator's", above)
+        keep = list(items(self.values["te_pa_griev_keep"][1]))
+        self.assertEqual(keep, [("value", "1"), ("subtract", "te_pa_griev_fade")])
+
+    def test_the_fade_is_the_turns_first_step_and_runs_nowhere_else(self):
+        turn = block(CORE, "te_pa_turn")
+        steps = [line.strip() for line in turn.splitlines()[1:-1] if line.strip() and not line.strip().startswith("#")]
+        self.assertEqual(steps[:2], ["save_scope_as = te_pa_firm", "te_pa_griev_fade_year = yes"])
+        callers = []
+        for path in te_pa_files("common/scripted_effects", "events", "common/on_actions", generated=True):
+            text = path.read_text(encoding="utf-8-sig")
+            callers += [path.name for _ in re.finditer(r"\bte_pa_griev_fade_year = yes", text)]
+        # The chassis S2: a movement actor's turn (te_pa_ma_turn, te_pa_ma_effects.txt) is its other caller, also first.
+        self.assertEqual(callers, ["te_pa_core_effects.txt", "te_pa_ma_effects.txt"],
+                         "once a year: the turns, a firm's and a movement actor's, are its callers")
+        ma_turn = block("common/scripted_effects/te_pa_ma_effects.txt", "te_pa_ma_turn")
+        ma_steps = [ln.strip() for ln in ma_turn.splitlines()[1:-1] if ln.strip() and not ln.strip().startswith("#")]
+        self.assertEqual(ma_steps[:2], ["save_scope_as = te_pa_firm", "te_pa_griev_fade_year = yes"])
+        # te_pa_turn itself has one caller, the monthly countdown that runs it every te_pa_turn_months, and so has
+        # te_pa_ma_turn, the same countdown's movement walk
+        core = (ROOT / CORE).read_text(encoding="utf-8-sig")
+        self.assertEqual(len(re.findall(r"\bte_pa_turn = yes", core)), 1)
+        self.assertEqual(len(re.findall(r"\bte_pa_ma_turn = yes", core)), 1)
+        fade = block(CORE, "te_pa_griev_fade_year")
+        self.assertIn("change_variable = { name = te_pa_griev multiply = te_pa_griev_keep }", fade)
+        self.assertLess(fade.index("multiply = te_pa_griev_keep"), fade.index("te_pa_griev_tidy = yes"))
+
+    def test_ten_points_fade_as_the_owner_asked(self):
+        fade, floor = number(self.values, "te_pa_griev_fade"), number(self.values, "te_pa_griev_floor")
+
+        def after(points, years):
+            for _ in range(years):
+                points *= 1 - fade
+                if points < floor:
+                    points = 0.0
+            return points
+
+        self.assertAlmostEqual(after(10, 10), 6, delta=0.1)
+        self.assertLess(after(10, 46), 1)
+        self.assertGreater(after(10, 27), 2, "a generation leaves about a quarter")
+        self.assertLess(after(10, 27), 3)
+        self.assertEqual(after(1, 60), 0, "a point's remainder goes to 0 within two generations")
+
+    def test_the_remainder_under_the_floor_becomes_0(self):
+        tidy = block(CORE, "te_pa_griev_tidy")
+        self.assertIn("var:te_pa_griev < te_pa_griev_floor", tidy)
+        self.assertIn("set_variable = { name = te_pa_griev value = 0 }", tidy)
+
+    def test_a_rescue_never_takes_grievance_below_0(self):
+        rescue = block("common/scripted_effects/te_pa_relief_effects.txt", "te_pa_relief_rescue")
+        at = rescue.index("change_variable = { name = te_pa_griev add = -1 }")
+        self.assertIn("te_pa_griev_tidy = yes", rescue[at:at + 200])
+        self.assertIn("limit = { te_pa_v_griev > 0 }", rescue[:at])
+        self.assertEqual(self.loc_line("te_pa_relief_griev_tt"), "Its Grievance falls by #v 1#!, or to none if it has less.")
+
+    def test_nothing_compares_grievance_in_a_way_a_fraction_breaks(self):
+        found = []
+        for d in ("common/scripted_effects", "common/script_values", "common/scripted_triggers", "events",
+                  "common/scripted_guis", "common/customizable_localization"):
+            for path in te_pa_files(d, generated=True):
+                for line in path.read_text(encoding="utf-8-sig").splitlines():
+                    code = line.split("#", 1)[0]
+                    for m in self.READ.finditer(code):
+                        found.append((path.name, m.group(2), m.group(3)))
+        self.assertTrue(found)
+        for name, op, right in found:
+            with self.subTest(file=name, compare=f"{op} {right}"):
+                self.assertIn((op, right), self.ALLOWED)
+        gui = "\n".join(path.read_text(encoding="utf-8-sig") for path in sorted((ROOT / "gui").glob("te_pa*.gui")))
+        self.assertNotIn("te_pa_r_griev", gui, "the page prints it through its loc line, which tests 0 alone")
+        self.assertIn("EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_griev'), '(CFixedPoint)0' )",
+                      self.loc_line("te_pa_det_griev"))
+
+    def test_the_page_prints_one_decimal_and_none_at_0(self):
+        self.assertEqual(self.loc_line("te_pa_det_griev_n"), "#v [ScriptContainer.GetVariableValue('te_pa_r_griev')|1]#!")
+        self.assertEqual(self.loc_line("te_pa_det_griev_none"), "None")
+        self.assertIn("'te_pa_det_griev_none', 'te_pa_det_griev_n'", self.loc_line("te_pa_det_griev"))
+
+    def test_the_hovers_read_the_named_value_and_none_says_it_is_permanent(self):
+        for key, scope in (("te_pa_move_griev_tt", "GetPlayer"), ("te_pa_how_moves", "GetPlayer"),
+                           ("concept_te_pa_grievance_desc", "GetPlayer"), ("te_pa_aw_bd_griev_tt", "ScriptContainer")):
+            with self.subTest(key=key):
+                self.assertIn(f"[{scope}.MakeScope.ScriptValue('te_pa_griev_fade')|%0]", self.loc_line(key))
+        self.assertTrue(self.loc_line("te_pa_move_griev_tt").endswith("of itself a year, and a rescue clears a point."))
+        for line in self.loc.splitlines():
+            if "Grievance" in line:
+                self.assertNotIn("not fade", line)
 
 
 if __name__ == "__main__":

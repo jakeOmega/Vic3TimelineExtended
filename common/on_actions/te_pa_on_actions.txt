@@ -31,7 +31,9 @@ te_pa_state_monthly_on_action = {
 }
 
 # Once a year: which of the sectors' technologies some country holds (te_pa_gen_tech_cache, generated), read by
-# every firm's technology gap. The first monthly pulse with the rule on fills it once (te_pa_monthly).
+# every firm's technology gap; the world's production of each good Market Power reads (te_pa_gen_world_prod_cache,
+# generated: the global te_pa_wp_<good>, second pass § 6.2) and how many times richer the world is than in 1836
+# (te_pa_world_factor, § 6.3). The first monthly pulse with the rule on fills each once (te_pa_monthly).
 on_yearly_pulse = {
 	on_actions = {
 		te_pa_yearly_on_action
@@ -45,6 +47,9 @@ te_pa_yearly_on_action = {
 	effect = {
 		te_pa_gen_tech_cache = yes
 		set_global_variable = { name = te_pa_tech_cached value = te_pa_gen_version }
+		te_pa_gen_world_prod_cache = yes
+		set_global_variable = { name = te_pa_world_factor value = te_pa_world_factor_now }
+		set_global_variable = { name = te_pa_world_cached value = te_pa_gen_version }
 	}
 }
 
@@ -79,6 +84,33 @@ te_pa_company_disbanded = {
 				limit = { has_variable = te_pa_init }
 				te_pa_clear_firm = yes
 			}
+		}
+	}
+}
+
+# The chassis S4 (docs/superpowers/specs/2026-12-01-pa-actor-chassis-design.md § 7.4): a movement actor's movement
+# disbanded. Root = the movement, whose variables and owner still read. Its record lets go of the movement and waits in
+# its country's mirror (te_pa_ma_suspend): written a last time with the rule on, left as it was with the rule off. The
+# engine unions this with the other files' declarations of the same on_action (te_mv_probe_on_actions.txt).
+on_political_movement_disbanded = {
+	on_actions = {
+		te_pa_movement_disbanded
+	}
+}
+
+te_pa_movement_disbanded = {
+	trigger = {
+		has_variable = te_pa_init
+		te_pa_is_ma = yes
+	}
+	effect = {
+		owner ?= { save_scope_as = te_pa_home }
+		if = {
+			limit = { te_pa_on = yes }
+			te_pa_ma_suspend = { MIRROR = yes }
+		}
+		else = {
+			te_pa_ma_suspend = { MIRROR = no }
 		}
 	}
 }

@@ -261,7 +261,9 @@ nd_weekly_update = {
 		else = {
 			set_variable = { name = nd_doctrine_months_before_law value = nd_doctrine_tenure_months }
 		}
-		nd_bind_doctrine_1 = yes
+		# The law's act, not the government's, so the nuclear taboo is not
+		# credited (nd_set_doctrine_1 is the government's pledge).
+		nd_set_doctrine = { D = 1 OFFENSIVE = no LEAVES_NFU = no }
 		set_variable = { name = nd_doctrine_months value = var:nd_doctrine_months_before_law }
 		remove_variable = nd_doctrine_months_before_law
 		if = {
@@ -495,7 +497,7 @@ nd_monthly_update = {
 						nd_protects_anyone = yes
 					}
 				}
-				nd_set_readiness_target_1 = yes
+				nd_set_readiness_target = { R = 1 STANDDOWN = yes }
 			}
 			change_variable = { name = nd_ai_review_months add = 1 }
 			if = {
@@ -663,30 +665,33 @@ nd_snap_public_estimate = {
 # the variables. None advances time.
 # ----------------------------------------------------------------------------
 
-# ---- The three axes. Callers use the per-value wrappers (nd_set_doctrine_3 =
-# yes, …), which pass the literal flags the core effects branch on. A flag,
-# not a variable written a line earlier, because an effect preview (a button
-# tooltip, an event option) evaluates each `limit` against the CURRENT state
+# ---- The three axes. Callers pass the value and the literal flags the core
+# effects branch on, as below: nd_set_doctrine = { D = 3 OFFENSIVE = no
+# LEAVES_NFU = yes }. There is no wrapper per value (every scripted effect
+# counts against the engine's load ceiling), so each call writes the flags
+# itself:
+#   doctrine  D = 2, 3: OFFENSIVE = no,  LEAVES_NFU = yes
+#             D = 4, 5: OFFENSIVE = yes, LEAVES_NFU = yes
+#             D = 1: nd_set_doctrine_1 (the government's pledge), or
+#                    OFFENSIVE = no LEAVES_NFU = no where the law binds it
+#   readiness R = 1: STANDDOWN = yes; R = 2, 3: STANDDOWN = no;
+#             R = 0: nd_set_readiness_target_0
+#   authority A = 1: DELEGATED = no,  AUTOMATIC = no
+#             A = 2, 3: DELEGATED = yes, AUTOMATIC = no
+#             A = 4: DELEGATED = no,  AUTOMATIC = yes
+# A flag, not a variable written a line earlier, because an effect preview
+# (a button tooltip, an event option) evaluates each `limit` against the CURRENT state
 # without running the effects above it: a `var:` just "set" would still read
 # the old value, and the authority tooltip would hide the one warning it
 # exists to show. `always = yes/no` reads the same in the preview and the run.
 # The government's own pledge strengthens the nuclear taboo (weighted by our
-# rank); the law holding us to it does not — nd_bind_doctrine_1 below.
+# rank); the law holding us to it does not (nd_weekly_update's binding).
 nd_set_doctrine_1 = {
 	nd_set_doctrine = { D = 1 OFFENSIVE = no LEAVES_NFU = no }
 	hidden_effect = {
 		nd_taboo_ledger_add_weighted = { POINTS = nd_taboo_ledger_nfu }
 	}
 }
-nd_set_doctrine_2 = { nd_set_doctrine = { D = 2 OFFENSIVE = no LEAVES_NFU = yes } }
-nd_set_doctrine_3 = { nd_set_doctrine = { D = 3 OFFENSIVE = no LEAVES_NFU = yes } }
-nd_set_doctrine_4 = { nd_set_doctrine = { D = 4 OFFENSIVE = yes LEAVES_NFU = yes } }
-nd_set_doctrine_5 = { nd_set_doctrine = { D = 5 OFFENSIVE = yes LEAVES_NFU = yes } }
-
-# The No-First-Strike amendment holding an armed country at doctrine 1
-# (nd_weekly_update): the law's act, not the government's, so the nuclear
-# taboo is not credited.
-nd_bind_doctrine_1 = { nd_set_doctrine = { D = 1 OFFENSIVE = no LEAVES_NFU = no } }
 
 # Leaving no first use after a launch nobody ordered broke it
 # (nuclear_incident.6 option b, #803). The world already blames the launch,
@@ -700,7 +705,7 @@ nd_set_doctrine_2_after_breach = {
 	nd_set_doctrine = { D = 2 OFFENSIVE = no LEAVES_NFU = no }
 }
 
-# D = 1..5; OFFENSIVE / LEAVES_NFU = yes | no. Call through the wrappers.
+# D = 1..5; OFFENSIVE / LEAVES_NFU = yes | no, as the table above gives them.
 nd_set_doctrine = {
 	save_scope_as = nd_sd_self
 	# Leaving no first use is a repudiation (§3.1): it is announced, it is
@@ -781,9 +786,6 @@ nd_set_readiness_target_0 = {
 		custom_tooltip = nd_tt_recessed_alarms_allies
 	}
 }
-nd_set_readiness_target_1 = { nd_set_readiness_target = { R = 1 STANDDOWN = yes } }
-nd_set_readiness_target_2 = { nd_set_readiness_target = { R = 2 STANDDOWN = no } }
-nd_set_readiness_target_3 = { nd_set_readiness_target = { R = 3 STANDDOWN = no } }
 
 # R = 0..3 (0 = Recessed): the target; nd_weekly_update walks the actual
 # readiness there.
@@ -807,11 +809,6 @@ nd_set_readiness_target = {
 		custom_tooltip = nd_tt_standdown_signal
 	}
 }
-
-nd_set_authority_1 = { nd_set_authority = { A = 1 DELEGATED = no AUTOMATIC = no } }
-nd_set_authority_2 = { nd_set_authority = { A = 2 DELEGATED = yes AUTOMATIC = no } }
-nd_set_authority_3 = { nd_set_authority = { A = 3 DELEGATED = yes AUTOMATIC = no } }
-nd_set_authority_4 = { nd_set_authority = { A = 4 DELEGATED = no AUTOMATIC = yes } }
 
 # A = 1..4 (4 = Automatic Retaliation). The caller has checked
 # nd_can_set_authority. Refreshes the upkeep (nd_apply_posture_modifiers)
@@ -866,7 +863,7 @@ nd_authority_bind_check = {
 		else = {
 			set_variable = { name = nd_authority_months_before_bind value = nd_authority_tenure_months }
 		}
-		nd_set_authority_1 = yes
+		nd_set_authority = { A = 1 DELEGATED = no AUTOMATIC = no }
 		set_variable = { name = nd_authority_months value = var:nd_authority_months_before_bind }
 		remove_variable = nd_authority_months_before_bind
 		if = {
@@ -1512,7 +1509,7 @@ nd_ai_review_posture = {
 				}
 				if = {
 					limit = { NOT = { var:nd_doctrine = 2 } }
-					nd_set_doctrine_2 = yes
+					nd_set_doctrine = { D = 2 OFFENSIVE = no LEAVES_NFU = yes }
 				}
 			}
 			# Flexible first use: a conventionally weaker power, or a hawkish one.
@@ -1537,7 +1534,7 @@ nd_ai_review_posture = {
 				}
 				if = {
 					limit = { NOT = { var:nd_doctrine = 3 } }
-					nd_set_doctrine_3 = yes
+					nd_set_doctrine = { D = 3 OFFENSIVE = no LEAVES_NFU = yes }
 				}
 			}
 			# Compellence: militarists, aggressive rulers.
@@ -1568,7 +1565,7 @@ nd_ai_review_posture = {
 				}
 				if = {
 					limit = { NOT = { var:nd_doctrine = 4 } }
-					nd_set_doctrine_4 = yes
+					nd_set_doctrine = { D = 4 OFFENSIVE = yes LEAVES_NFU = yes }
 				}
 			}
 			# Warfighting: militarists — above all a militarist monopolist that
@@ -1602,7 +1599,7 @@ nd_ai_review_posture = {
 				}
 				if = {
 					limit = { NOT = { var:nd_doctrine = 5 } }
-					nd_set_doctrine_5 = yes
+					nd_set_doctrine = { D = 5 OFFENSIVE = yes LEAVES_NFU = yes }
 				}
 			}
 		}
@@ -1644,7 +1641,7 @@ nd_ai_review_posture = {
 			}
 			if = {
 				limit = { NOT = { var:nd_readiness_target = 3 } }
-				nd_set_readiness_target_3 = yes
+				nd_set_readiness_target = { R = 3 STANDDOWN = no }
 			}
 		}
 		else_if = {
@@ -1663,7 +1660,7 @@ nd_ai_review_posture = {
 			}
 			if = {
 				limit = { NOT = { var:nd_readiness_target = 2 } }
-				nd_set_readiness_target_2 = yes
+				nd_set_readiness_target = { R = 2 STANDDOWN = no }
 			}
 		}
 		# Recessed: at peace, nothing to deter, nobody sheltering under our
@@ -1690,7 +1687,7 @@ nd_ai_review_posture = {
 		else = {
 			if = {
 				limit = { NOT = { var:nd_readiness_target = 1 } }
-				nd_set_readiness_target_1 = yes
+				nd_set_readiness_target = { R = 1 STANDDOWN = yes }
 			}
 		}
 	}
@@ -1721,7 +1718,7 @@ nd_ai_review_posture = {
 			}
 			random = {
 				chance = 25
-				nd_set_authority_4 = yes
+				nd_set_authority = { A = 4 DELEGATED = no AUTOMATIC = yes }
 			}
 		}
 		else_if = {
@@ -1735,7 +1732,7 @@ nd_ai_review_posture = {
 			}
 			random = {
 				chance = 25
-				nd_set_authority_3 = yes
+				nd_set_authority = { A = 3 DELEGATED = yes AUTOMATIC = no }
 			}
 		}
 		else_if = {
@@ -1748,7 +1745,7 @@ nd_ai_review_posture = {
 			}
 			random = {
 				chance = 30
-				nd_set_authority_2 = yes
+				nd_set_authority = { A = 2 DELEGATED = yes AUTOMATIC = no }
 			}
 		}
 		else_if = {
@@ -1756,7 +1753,7 @@ nd_ai_review_posture = {
 				NOT = { var:nd_authority = 1 }
 				ruler_is_cautious = yes
 			}
-			nd_set_authority_1 = yes
+			nd_set_authority = { A = 1 DELEGATED = no AUTOMATIC = no }
 		}
 		else_if = {
 			limit = {
@@ -1765,7 +1762,7 @@ nd_ai_review_posture = {
 			}
 			random = {
 				chance = 50
-				nd_set_authority_1 = yes
+				nd_set_authority = { A = 1 DELEGATED = no AUTOMATIC = no }
 			}
 		}
 	}
@@ -2822,26 +2819,33 @@ nd_record_nuclear_use = {
 }
 
 # ----------------------------------------------------------------------------
-# REACH (rework spec §7) — who an armed country without ICBMs can strike.
-# nd_reach, a list of countries on the attacker, rebuilt from scratch every
-# week (nd_weekly_update) and a day after a Nuclear Basing article starts or
-# ends (nuclear_weapon_events.32): every country strategically adjacent to us,
-# a direct subject of ours or a host of our weapons (land and sea-coast
-# neighbors and war-goal adjacency; military access too, per the engine's
-# docs), and every owner of a state in a
-# strategic region where we, a subject or a host holds a state. Delivery
-# comes from the arsenal, not the technology: any armed country has bombers.
-# With ICBMs the list is gone and nothing reads it; submarines' coasts are
-# per state (nd_state_in_reach_of). Built by effects alone: the region half
-# is the unprobed one (TE_SELF_CHECK nd_reach).
+# REACH (rework spec §7) — what an armed country without ICBMs can strike.
+# Per state since 2026-11-30 (the owner's ask: one subject in South America
+# had put the whole of the Americas in a Mediterranean country's reach, every
+# state of each country next to it or sharing its region). nd_reach_states, a list of
+# states on the attacker, rebuilt from scratch every week (nd_weekly_update)
+# and a day after a Nuclear Basing article starts or ends
+# (nuclear_weapon_events.32): every state strategically adjacent to us, a
+# direct subject of ours or a host of our weapons (a border or a coast across
+# the sea, and against an enemy in a war or play a war goal:
+# nd_base_adjacent_to_state; military access never, since 2026-12-01), and
+# every state in a strategic region where we, a subject or a host holds a
+# state. Beside it nd_reach, the owners of those states, which
+# nd_reaches_country and the Reach row read. Delivery comes from the arsenal,
+# not the technology: any armed country has bombers. With ICBMs the lists are
+# gone and nothing reads them; submarines' coasts are per state
+# (nd_state_in_reach_of). Built by effects alone: the region half and the
+# state form of adjacency are unprobed (TE_SELF_CHECK nd_reach,
+# nd_reach_state_adjacency).
 #
 # The list is named by $LIST$ in the four helpers below (nd_reach_reset,
 # nd_reach_build, nd_reach_add_from, nd_reach_add), so the Map Room's Nuclear
 # Reach map (te_jmap_store_reach, te_journal_map_effects.txt) builds the same
-# bomber reach into a list of its own, te_jmap_rch, for its viewer, whatever
-# that country's arsenal or delivery: a second list, so the map never
-# changes what a strike can hit. Each list keeps its own counters
-# ($LIST$_count, $LIST$_adjacency_added, $LIST$_region_added).
+# bomber reach into lists of its own, te_jmap_rch and te_jmap_rch_states, for
+# its viewer, whatever that country's arsenal or delivery: second lists, so
+# the map never changes what a strike can hit. Each pair keeps its own
+# counters ($LIST$_count, countries; $LIST$_adjacency_added and
+# $LIST$_region_added, states).
 # ----------------------------------------------------------------------------
 nd_reach_refresh = {
 	save_scope_as = nd_reach_self
@@ -2852,8 +2856,8 @@ nd_reach_refresh = {
 			NOT = { nd_fields_icbms = yes }
 		}
 		nd_reach_build = { LIST = nd_reach }
-		# Once a game: the first rebuild with a strategically adjacent country
-		# finds it in the list. The line prints what each half added, so a
+		# Once a game: the first rebuild with a country next to us
+		# (nd_base_adjacent_to_country) finds it in the list. The line prints what each half added, so a
 		# zero in the region half shows.
 		if = {
 			limit = {
@@ -2861,7 +2865,7 @@ nd_reach_refresh = {
 				any_country = {
 					NOT = { THIS = scope:nd_reach_self }
 					save_temporary_scope_as = nd_reach_chk
-					scope:nd_reach_self = { has_strategic_adjacency = scope:nd_reach_chk }
+					scope:nd_reach_self = { nd_base_adjacent_to_country = { TARGET = scope:nd_reach_chk } }
 				}
 			}
 			set_global_variable = nd_reach_self_check_done
@@ -2869,7 +2873,7 @@ nd_reach_refresh = {
 				limit = {
 					NOT = { THIS = scope:nd_reach_self }
 					save_temporary_scope_as = nd_reach_chk
-					scope:nd_reach_self = { has_strategic_adjacency = scope:nd_reach_chk }
+					scope:nd_reach_self = { nd_base_adjacent_to_country = { TARGET = scope:nd_reach_chk } }
 				}
 				save_scope_as = nd_reach_chk_country
 			}
@@ -2878,10 +2882,10 @@ nd_reach_refresh = {
 					has_variable_list = nd_reach
 					is_target_in_variable_list = { name = nd_reach target = scope:nd_reach_chk_country }
 				}
-				debug_log = "TE_SELF_CHECK OK nd_reach count=[THIS.Var('nd_reach_count').GetValue|0] adjacency=[THIS.Var('nd_reach_adjacency_added').GetValue|0] regions=[THIS.Var('nd_reach_region_added').GetValue|0] (a strategically adjacent country is in reach)"
+				debug_log = "TE_SELF_CHECK OK nd_reach count=[THIS.Var('nd_reach_count').GetValue|0] adjacency=[THIS.Var('nd_reach_adjacency_added').GetValue|0] regions=[THIS.Var('nd_reach_region_added').GetValue|0] (an adjacent country has a state in reach; count is countries, adjacency and regions are states)"
 			}
 			else = {
-				debug_log = "TE_SELF_CHECK BROKEN nd_reach count=[THIS.Var('nd_reach_count').GetValue|0] adjacency=[THIS.Var('nd_reach_adjacency_added').GetValue|0] regions=[THIS.Var('nd_reach_region_added').GetValue|0] (a strategically adjacent country is missing from the list; see docs/testing/nuclear-playtest.md)"
+				debug_log = "TE_SELF_CHECK BROKEN nd_reach count=[THIS.Var('nd_reach_count').GetValue|0] adjacency=[THIS.Var('nd_reach_adjacency_added').GetValue|0] regions=[THIS.Var('nd_reach_region_added').GetValue|0] (an adjacent country has no state in reach; count is countries, adjacency and regions are states; see docs/testing/nuclear-playtest.md)"
 			}
 		}
 	}
@@ -3043,22 +3047,26 @@ nd_based_near_refresh = {
 	}
 }
 
-# Attacker scope: empty the list $LIST$ and zero its counters, before a build
-# or in place of one (a country nd_reach_refresh builds no list for still
-# reads a count of 0).
+# Attacker scope: empty the lists $LIST$ (countries) and $LIST$_states and
+# zero their counters, before a build or in place of one (a country
+# nd_reach_refresh builds no list for still reads a count of 0).
 nd_reach_reset = {
 	if = {
 		limit = { has_variable_list = $LIST$ }
 		clear_variable_list = $LIST$
+	}
+	if = {
+		limit = { has_variable_list = $LIST$_states }
+		clear_variable_list = $LIST$_states
 	}
 	set_variable = { name = $LIST$_count value = 0 }
 	set_variable = { name = $LIST$_adjacency_added value = 0 }
 	set_variable = { name = $LIST$_region_added value = 0 }
 }
 
-# Attacker scope: build the bomber reach into $LIST$, from us, each direct
-# subject and each host of our weapons (a Nuclear Basing article we are the
-# source of). Run nd_reach_reset on the same list first.
+# Attacker scope: build the bomber reach into $LIST$_states and $LIST$, from
+# us, each direct subject and each host of our weapons (a Nuclear Basing
+# article we are the source of). Run nd_reach_reset on the same list first.
 nd_reach_build = {
 	save_scope_as = nd_reach_self
 	nd_reach_add_from = { LIST = $LIST$ }
@@ -3072,20 +3080,31 @@ nd_reach_build = {
 			target_country = { nd_reach_add_from = { LIST = $LIST$ } }
 		}
 	}
+	nd_reach_state_adjacency_self_check = yes
 }
 
 # A base country's scope (us, a subject, a host); scope:nd_reach_self is the
-# attacker whose list $LIST$ grows.
+# attacker whose lists grow. Adjacency: each state next to the base
+# (nd_base_adjacent_to_state), looked for among the countries next to it
+# (nd_base_adjacent_to_country: the country test first, so the walk is of a
+# few neighbors' states, not the world's). Regions: each state in a strategic region where the base holds
+# one. Never the attacker's own states.
 nd_reach_add_from = {
 	save_scope_as = nd_reach_base
 	every_country = {
 		limit = {
 			NOT = { THIS = scope:nd_reach_self }
 			save_temporary_scope_as = nd_reach_cand
-			scope:nd_reach_base = { has_strategic_adjacency = scope:nd_reach_cand }
+			scope:nd_reach_base = { nd_base_adjacent_to_country = { TARGET = scope:nd_reach_cand } }
 		}
-		save_scope_as = nd_reach_new
-		scope:nd_reach_self = { nd_reach_add = { LIST = $LIST$ KIND = adjacency } }
+		every_scope_state = {
+			limit = {
+				save_temporary_scope_as = nd_reach_cand_state
+				scope:nd_reach_base = { nd_base_adjacent_to_state = { STATE = scope:nd_reach_cand_state } }
+			}
+			save_scope_as = nd_reach_new_state
+			scope:nd_reach_self = { nd_reach_add = { LIST = $LIST$ KIND = adjacency } }
+		}
 	}
 	every_country_strategic_region = {
 		every_scope_state = {
@@ -3093,25 +3112,122 @@ nd_reach_add_from = {
 				exists = owner
 				NOT = { owner = scope:nd_reach_self }
 			}
-			owner = { save_scope_as = nd_reach_new }
+			save_scope_as = nd_reach_new_state
 			scope:nd_reach_self = { nd_reach_add = { LIST = $LIST$ KIND = region } }
 		}
 	}
 }
 
-# Attacker scope: scope:nd_reach_new joins $LIST$ once. $KIND$ names the
-# half that added it, for the self-check.
+# Attacker scope: scope:nd_reach_new_state joins $LIST$_states once, and its
+# owner joins $LIST$ once. $KIND$ names the half that added the state, for
+# the self-check.
 nd_reach_add = {
 	if = {
 		limit = {
 			OR = {
-				NOT = { has_variable_list = $LIST$ }
-				NOT = { is_target_in_variable_list = { name = $LIST$ target = scope:nd_reach_new } }
+				NOT = { has_variable_list = $LIST$_states }
+				NOT = { is_target_in_variable_list = { name = $LIST$_states target = scope:nd_reach_new_state } }
 			}
 		}
-		add_to_variable_list = { name = $LIST$ target = scope:nd_reach_new }
-		change_variable = { name = $LIST$_count add = 1 }
+		add_to_variable_list = { name = $LIST$_states target = scope:nd_reach_new_state }
 		change_variable = { name = $LIST$_$KIND$_added add = 1 }
+		scope:nd_reach_new_state = {
+			owner = { save_scope_as = nd_reach_new }
+		}
+		if = {
+			limit = {
+				OR = {
+					NOT = { has_variable_list = $LIST$ }
+					NOT = { is_target_in_variable_list = { name = $LIST$ target = scope:nd_reach_new } }
+				}
+			}
+			add_to_variable_list = { name = $LIST$ target = scope:nd_reach_new }
+			change_variable = { name = $LIST$_count add = 1 }
+		}
+	}
+}
+
+# Attacker scope, after a build (TE_SELF_CHECK nd_reach_state_adjacency, once
+# a game): does is_adjacent_to_state read a single state, as
+# nd_base_adjacent_to_state needs in peacetime (since 2026-12-01; until then
+# it read has_strategic_adjacency)? The test pair is a land neighbor of ours
+# with eight states or more, at peace with us and no subject or overlord of
+# ours (war goals and the subject tie could make every state read adjacent),
+# with a state off our border. Counted: its states adjacent to us
+# (is_adjacent_to_state, adjacent=), those on our land border
+# (is_land_adjacent_to_state, border=), those strategically adjacent
+# (has_strategic_adjacency, strategic=, which the wartime branch reads: a
+# strategic count above adjacent is military access at work, or a coast across
+# the sea that is_adjacent_to_state misses), and all its states (states=). OK when some but not all read
+# adjacent. BROKEN when none do (the state form reads nothing: no neighbor's
+# state would be in reach but by region) or all do (it reads the owner:
+# adjacency is whole countries again, as before 2026-11-30). The fallback is
+# nd_state_adjacency_reads (nuclear_deterrence_triggers.txt).
+nd_reach_state_adjacency_self_check = {
+	# The click-only marker: a tooltip walk that reaches a build (an option's, a
+	# treaty's, a Map Room button's) writes nothing, so it stops here, before
+	# the scope saved in random_country and the counts below, which it
+	# couldn't resolve (scripting_best_practices.md § "An Option's Tooltip
+	# Walks Its Effects").
+	set_variable = nd_rsa_running
+	if = {
+		limit = { has_variable = nd_rsa_running }
+		remove_variable = nd_rsa_running
+		if = {
+			limit = {
+				NOT = { has_global_variable = nd_reach_state_adj_check_done }
+				nd_state_adjacency_reads = yes
+				any_country = { nd_reach_state_adj_check_pair = yes }
+			}
+			set_global_variable = nd_reach_state_adj_check_done
+			random_country = {
+				limit = { nd_reach_state_adj_check_pair = yes }
+				save_scope_as = nd_rsa_neighbor
+			}
+			set_variable = { name = nd_rsa_adjacent value = 0 }
+			set_variable = { name = nd_rsa_strategic value = 0 }
+			set_variable = { name = nd_rsa_border value = 0 }
+			set_variable = { name = nd_rsa_states value = 0 }
+			scope:nd_rsa_neighbor = {
+				every_scope_state = {
+					save_scope_as = nd_rsa_state
+					scope:nd_reach_self = {
+						change_variable = { name = nd_rsa_states add = 1 }
+						if = {
+							limit = { is_adjacent_to_state = scope:nd_rsa_state }
+							change_variable = { name = nd_rsa_adjacent add = 1 }
+						}
+						if = {
+							limit = { has_strategic_adjacency = scope:nd_rsa_state }
+							change_variable = { name = nd_rsa_strategic add = 1 }
+						}
+						if = {
+							limit = { is_land_adjacent_to_state = scope:nd_rsa_state }
+							change_variable = { name = nd_rsa_border add = 1 }
+						}
+					}
+				}
+			}
+			if = {
+				limit = {
+					var:nd_rsa_adjacent ?= 0
+				}
+				debug_log = "TE_SELF_CHECK BROKEN nd_reach_state_adjacency country=[THIS.GetCountry.GetNameNoFormatting] neighbor=[SCOPE.sCountry('nd_rsa_neighbor').GetNameNoFormatting] adjacent=[THIS.Var('nd_rsa_adjacent').GetValue|0] border=[THIS.Var('nd_rsa_border').GetValue|0] strategic=[THIS.Var('nd_rsa_strategic').GetValue|0] states=[THIS.Var('nd_rsa_states').GetValue|0] (is_adjacent_to_state reads no state of a land neighbor; set nd_state_adjacency_reads to always = no: docs/testing/nuclear-playtest.md)"
+			}
+			else_if = {
+				limit = {
+					var:nd_rsa_adjacent >= var:nd_rsa_states
+				}
+				debug_log = "TE_SELF_CHECK BROKEN nd_reach_state_adjacency country=[THIS.GetCountry.GetNameNoFormatting] neighbor=[SCOPE.sCountry('nd_rsa_neighbor').GetNameNoFormatting] adjacent=[THIS.Var('nd_rsa_adjacent').GetValue|0] border=[THIS.Var('nd_rsa_border').GetValue|0] strategic=[THIS.Var('nd_rsa_strategic').GetValue|0] states=[THIS.Var('nd_rsa_states').GetValue|0] (is_adjacent_to_state reads every state of a land neighbor, so it asks about the owner; set nd_state_adjacency_reads to always = no: docs/testing/nuclear-playtest.md)"
+			}
+			else = {
+				debug_log = "TE_SELF_CHECK OK nd_reach_state_adjacency country=[THIS.GetCountry.GetNameNoFormatting] neighbor=[SCOPE.sCountry('nd_rsa_neighbor').GetNameNoFormatting] adjacent=[THIS.Var('nd_rsa_adjacent').GetValue|0] border=[THIS.Var('nd_rsa_border').GetValue|0] strategic=[THIS.Var('nd_rsa_strategic').GetValue|0] states=[THIS.Var('nd_rsa_states').GetValue|0] (is_adjacent_to_state reads some states of a land neighbor, not all)"
+			}
+			remove_variable = nd_rsa_adjacent
+			remove_variable = nd_rsa_strategic
+			remove_variable = nd_rsa_border
+			remove_variable = nd_rsa_states
+		}
 	}
 }
 
@@ -4409,7 +4525,7 @@ nd_assemble_for_retaliation = {
 				has_variable = nd_readiness_target
 				var:nd_readiness_target < 1
 			}
-			nd_set_readiness_target_1 = yes
+			nd_set_readiness_target = { R = 1 STANDDOWN = yes }
 		}
 	}
 }
@@ -4535,6 +4651,23 @@ nd_country_monthly_cleanup = {
 			nd_crisis_save_parties = yes
 			nd_crisis_close = { OUTCOME = 9 }
 		}
+	}
+	# A backing whose crisis is gone (design 2026-12-01 §7): the issuer
+	# annexed, a revolution that dropped the crisis, a close that never ran, or
+	# the rule switched off. The close and the issuer's tick handle the rest.
+	if = {
+		limit = {
+			nd_is_backing = yes
+			OR = {
+				NOT = { exists = var:nd_backing }
+				var:nd_backing ?= { nd_is_crisis_owner = no }
+				var:nd_backing ?= {
+					nd_is_crisis_owner = yes
+					NOT = { var:nd_crisis_id = ROOT.var:nd_backing_id }
+				}
+			}
+		}
+		nd_backing_clear = yes
 	}
 	if = {
 		limit = {

@@ -63,13 +63,21 @@ te_pa_town_capped_law = {
 # Strikebreaking (§ 9.2): its seat is its country's, private ownership stands, the Labour Associations law allows it
 # (openly or in secret), no court has barred it from hiring men (a labor case lost, te_pa_labor_case_verdict), and it
 # can pay.
-te_pa_can_strikebreak = {
+# te_pa_can_strikebreak in everything but money (second pass § 6.3: te_pa_note_short marks the turn short of Funds when this
+# holds and te_pa_can_strikebreak does not).
+te_pa_can_strikebreak_but_money = {
 	te_pa_seat_kept = yes
 	owner = {
 		te_pa_private_ownership_ended = no
 		te_pa_sb_barred_law = no
 	}
 	te_pa_wait_over = { VAR = te_pa_sb_barred_until }
+	# Favor's Keep the Peace: none, open or secret, while it keeps the peace at the government's request.
+	te_pa_fv_peace_free = yes
+}
+
+te_pa_can_strikebreak = {
+	te_pa_can_strikebreak_but_money = yes
 	te_pa_can_afford = { AMOUNT = te_pa_sb_cost_value }
 }
 
@@ -77,14 +85,20 @@ te_pa_can_strikebreak = {
 # Paternalism leans that way (0 or more: reforming, humanitarian, religious, or neither) or strikebreaking is closed
 # to it. A market-liberal or authoritarian executive breaks strikes where it can (te_pa_act_labor takes welfare
 # first, strikebreaking next).
-te_pa_can_welfare = {
+# te_pa_can_welfare in everything but money (second pass § 6.3: te_pa_note_short marks the turn short of Funds when this
+# holds and te_pa_can_welfare does not).
+te_pa_can_welfare_but_money = {
 	te_pa_seat_kept = yes
 	owner = { te_pa_private_ownership_ended = no }
-	te_pa_can_afford = { AMOUNT = te_pa_welfare_cost_value }
 	OR = {
 		te_pa_v_patern >= 0
 		te_pa_can_strikebreak = no
 	}
+}
+
+te_pa_can_welfare = {
+	te_pa_can_welfare_but_money = yes
+	te_pa_can_afford = { AMOUNT = te_pa_welfare_cost_value }
 }
 
 # It may found a company town at its seat (§ 9.3, § 4.5): it holds none, its type has been read (a turn taken), its
@@ -120,7 +134,11 @@ te_pa_labor_troubled = {
 
 # The petition (§ 8.4: "Labor peace for a labor law"; ask 5, te_pa_pt_can_ask): a labor law it could move to favors it
 # (te_pa_gen_labor_law_pick's best, the Labour Associations group and the other labor groups,
-# private_actors_config.LABOR_LAW_GROUPS), not the one being enacted (that one it speeds and backs, § 8.2).
+# private_actors_config.LABOR_LAW_GROUPS, leaving out a law a movement of 5% support stands against: the third pass's
+# L3; since pa5 the one whose stance times its chance to advance scores most, none with no backing), not the one being
+# enacted (that one it speeds and backs, § 8.2), and while a law is being enacted, one it favors
+# strictly more than that one (issue #2169, as te_pa_pt_ask_law: a pledge for a law it likes no more would compete
+# with the enactment it backs). Both stances are the labor pick's (te_pa_g_labor_best, te_pa_g_labor_enacting).
 te_pa_pt_ask_labor = {
 	te_pa_v_labor_best > 0
 	has_variable = te_pa_g_labor_best_law
@@ -130,6 +148,10 @@ te_pa_pt_ask_labor = {
 			te_pa_enacting_law_firm >= var:te_pa_g_labor_best_law
 			te_pa_enacting_law_firm <= var:te_pa_g_labor_best_law
 		}
+	}
+	trigger_if = {
+		limit = { owner = { enacting_any_law = yes } }
+		te_pa_v_labor_enacting < te_pa_v_labor_best
 	}
 }
 
@@ -231,13 +253,16 @@ te_pa_wf_ai_breaks = {
 }
 
 # Send Troops: the Industrialists are in government without the Trade Unions, and the action is open (its seat ours, a
-# law that lets a strike be broken, none broken there this year).
+# law that lets a strike be broken, none broken there this year). Not to a firm keeping the peace at the government's
+# request (Favor's Keep the Peace, te_pa_fv_keeps_peace), in any quarter of its term: an AI government that asked it
+# turns to arbitration instead. A player may still send troops, at the usual Favor cost (te_pa_fv_hostile).
 te_pa_wf_ai_troops = {
 	owner = {
 		ig:ig_industrialists ?= { is_in_government = yes }
 		NOT = { ig:ig_trade_unions ?= { is_in_government = yes } }
 	}
 	te_pa_sa_can_troops = yes
+	te_pa_fv_keeps_peace = no
 }
 
 # Arbitrate: no arbitration holds it already.

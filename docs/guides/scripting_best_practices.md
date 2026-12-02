@@ -4,12 +4,12 @@ Lessons learned from developing the Vic3TimelineExtended mod. Covers modifier va
 
 ## Placeholder-Parameterized Script Helpers (`$GOOD$`, `$TYPE$`, `$RANK$`)
 
-When several scripted effects, triggers, or script values are structurally identical and only the identifiers differ, prefer one shared helper parameterized with uppercase placeholders plus thin explicit wrappers or unrolled call sites.
+When several scripted effects, triggers, or script values are structurally identical and only the identifiers differ, prefer one shared helper parameterized with uppercase placeholders, called with literal arguments at unrolled call sites. Don't add a thin wrapper effect per identifier: it is a second name for one call (on vanilla 1.15.2 every scripted effect also counted against a load limit, which 1.15.3 does not have up to 70,000: "Vanilla 1.15.3 Loads 70,000 Scripted Effects Without a Hang; 1.15.2 Hung at 8,190").
 
 ### Repo examples
 
 - `covert_op_sync` in `common/scripted_effects/covert_warfare_effects.txt` uses `$TYPE$`, `$ACTION$`, and `$DEFENSE_MOD$`.
-- `st_res_rebuild_good_flow_modifiers_effect` in `common/scripted_effects/st_res_effects.txt` uses `$GOOD$` behind explicit grain/ammunition/oil wrapper effects while keeping the hub scope bridge in the outer orchestrator.
+- `st_res_rebuild_good_flow_modifiers_effect` in `common/scripted_effects/st_res_effects.txt` uses `$GOOD$`, called once per good with `GOOD = <good>` inside the outer orchestrator's single hub scope bridge.
 - `covert_ops_type_below_cap` in `common/scripted_triggers/covert_warfare_triggers.txt` uses `$TYPE$`.
 - `ch_apply_primary_or_fallback_movement_pressure` in `common/scripted_effects/cultural_hegemony_effects.txt` uses `$PRIMARY$`, `$FALLBACK_1$`, `$FALLBACK_2$`, `$MODIFIER$`, `$FALLBACK_MODIFIER$`, `$MONTHS$`, `$DECAYING$` and `$MULT$` (the `add_modifier` multiplier: `1`, or a script value name such as `ch_model_pressure_mult`). `ch_reset_model_bucket` / `ch_add_to_model_bucket` / `ch_finish_model_bucket` in the same file substitute `$MODEL$` into global-variable **names** (`ch_ideology_$MODEL$_share`) — parameter substitution is textual, so it works inside a `name =`.
 - `generic_wonder_construction_base` in `common/scripted_effects/extra_effects.txt` uses `$WONDER$`, `$MAX_LEVEL$` and `$REBUILD$` (a `yes`/`no` read through `always = $REBUILD$`) to drive 7 wonder construction effects, with a 19-branch level-up chain for the unowned wonders and a remove-and-rebuild at level + 1 for the owned ones. See "Numeric placeholder substitution into trigger guards" below and "Building Lifecycle Effect Gotchas".
@@ -33,8 +33,8 @@ Because the substitution is textual, **an argument is read in whatever scope the
 - Use short, descriptive uppercase placeholder names such as `$GOOD$`, `$TYPE$`, or `$MODIFIER$`.
 - Document the scope contract and every parameter immediately above the shared helper.
 - Pass arguments by name at the call site: `my_effect = { GOOD = grain }`, not by position.
-- Keep thin explicit wrappers or unrolled callers when the engine does not provide a safe data-driven loop. They make the supported concrete types grep-able and easy to audit.
-- If the repeated logic includes a scope bridge, do the bridge once in the outer orchestrator and call the typed wrappers after entering the target scope. Do not duplicate the same `owner = {}` or `random_scope_building = {}` hop inside every wrapper unless each wrapper genuinely needs its own scope selection.
+- Unroll the callers when the engine does not provide a safe data-driven loop, each passing its literal arguments. That keeps the supported concrete types grep-able and easy to audit without a wrapper effect per type.
+- If the repeated logic includes a scope bridge, do the bridge once in the outer orchestrator and make the typed calls after entering the target scope. Do not duplicate the same `owner = {}` or `random_scope_building = {}` hop inside every wrapper unless each wrapper genuinely needs its own scope selection.
 
 ### Practical rule
 
@@ -169,7 +169,7 @@ When adding a new option that pairs `add_treasury` with `add_modifier`, sanity-c
 
 ## Authority/Bureaucracy/Influence Costs: prefer `country_*_cost_add` (1.13.9+)
 
-For a **persistent cost** ("spend exactly N authority to run this policy"), use **`country_authority_cost_add = N`** (or `country_bureaucracy_cost_add` / `country_influence_cost_add`). Added in 1.13.9, these render on the *expense* side of the capacity breakdown and are a **flat expense — NOT scaled by `country_authority_mult`** — so the cost is exactly N regardless of the country's mult, and an affordability gate is just `produced_authority > N` (raw). The mod migrated its persistent negative capacity `_add` drains to this form in #224.
+For a **persistent cost** ("spend exactly N authority to run this policy"), use **`country_authority_cost_add = N`** (or `country_bureaucracy_cost_add` / `country_influence_cost_add`). Added in 1.13.9, these render on the *expense* side of the capacity breakdown and are a **flat expense — NOT scaled by `country_authority_mult`** — so the cost is exactly N regardless of the country's mult, and an affordability gate is just `produced_authority > N` (raw). The mod migrated its persistent negative capacity `_add` drains to this form in #224. Authority, bureaucracy and influence are capacities, not flows, so word a `_cost_add` that way in comments, docs and tooltips: it ties up N for as long as it holds ("Heavy Pressure holds 200 authority while kept up"), never "costs N a month" (the owner, 2026-11-30, on a PR that called the suit's pressure a monthly cost).
 
 **Never write a negative `country_authority_add`** — not for a persistent spend, and not for a short-lived event penalty or "capacity destroyed" shock either (owner, 2026-10-21; the 55 that remained went to `_cost_add` that day). Two reasons: (1) it lowers *produced* authority, and when that reaches zero or below the penalties for using more authority than you have stop applying, so a heavy enough drain stops hurting a low-authority country; (2) it **is** scaled by `country_authority_mult` (a flat `-250` → `-375` effective at +50% mult), so the same modifier bites harder the more authority multiplier a country has. A penalty that should hurt is a `country_authority_cost_add`; if it reads too weak, raise the number. A *positive* `country_authority_add` (a law, institution or building that grants capacity) is fine. `test_authority_cost_modifiers.py` fails on a negative one under `common/` or `events/`.
 
@@ -599,7 +599,13 @@ A script value's `desc = "KEY"` labels its line in whatever breakdown shows it: 
 
 A modifier added with `days`, `months` or `is_decaying` has its `multiplier` read again after the effect that added it has ended (§ "Variables backing `add_modifier { multiplier = ... }` must persist", above), and a saved scope (`scope:X`) lives only as long as that effect. So a script value that reads the scope, `te_pa_sa_backers_full` reading `scope:te_pa_act_firm`'s Standing, sizes the modifier right when it is added, but a later read finds no scope and takes the value's fallback (0 behind an `exists` guard): the approval cost of a state action against a firm would vanish (Private Actors, review A's 5, 2026-11-28). Not seen in game either way. Vanilla 1.15's changelog says it fixed timed modifiers taking wrong values when the scale read a saved scope, which is unverified (§ "1.15: saved-scope scales" above; the population transfer's two timed modifiers still read `scope:source_country.var:…` and wait on a play-test), so a new one doesn't lean on it.
 
-**Rule:** a timed modifier's multiplier is a literal, or a variable on ROOT (the scope the multiplier resolves against) that persists for the modifier's life. Where the size comes from a saved scope, pick a rung of literals while the scope still exists: `te_pa_sa_backers_apply` compares the size against the midpoints of a half-point ladder (`>= 3.75` → `multiplier = 4`, … `>= 0.25` → `0.5`) and adds the rung. A variable on the modified scope is no use (the multiplier resolves against ROOT, not the interest group), and one variable on ROOT serves only one such modifier at a time, so several at once (one per interest group) need the ladder. `test_private_actors_moves.py` holds every timed `te_pa_` modifier to a literal multiplier.
+**Rule:** a timed modifier's multiplier is a literal, or a variable on ROOT (the scope the multiplier resolves against) that persists for the modifier's life. Where the size comes from a saved scope, pick a rung of literals while the scope still exists: `te_pa_sa_backers_apply` compares the size against the midpoints of a whole-point ladder (`>= 3.5` → `multiplier = 4`, … `>= 0.5` → `1`) and adds the rung, or nothing under half a point. Make the rungs whole where the engine prints the figure as a whole number: a half point of interest group approval printed as "-0 Interest Group Approval" (the owner's screenshot, 2026-11-29), so the ladder went from half points to whole ones and a cost that rounds to none applies no modifier and says so in a line of its own (`te_pa_sa_no_approval_tt`). A variable on the modified scope is no use (the multiplier resolves against ROOT, not the interest group), and one variable on ROOT serves only one such modifier at a time, so several at once (one per interest group) need the ladder. `test_private_actors_moves.py` holds every timed `te_pa_` modifier to a literal multiplier.
+
+## A Bare `remove_modifier` of a Timed Modifier the Scope Does Not Hold Logs an Error: Remove It Behind Its Test
+
+"Remove the old copy, then add" is the mod's idiom, and for a modifier added with `days`, `months` or `is_decaying` the bare remove logs `remove_modifier effect [ Timed modifier X in scope object … not found ]` whenever the scope holds none. A button's hover walks its effect each frame it is up, so one such line in a button's effect fills the log: Grant a Charter's `remove_modifier = te_pa_charter_resented` on the Petite Bourgeoisie logged 743 lines in one afternoon's play (2026-11-29), nearly all with the game paused. In the same game the quarterly bare removes of modifiers added with no term (the dynamic-modifier pattern's, thousands of them in `te_pa_gen_effects.txt`, most on scopes holding none) logged nothing. Outside a hover it logs once a call: `cr_je_cleanup_effect` removed seven from a pulse and logged 120 lines in a session (§ "Deleted-tool migration").
+
+**Rule:** remove a modifier the script adds with a term through `remove_modifier_if_exists_effect = { MODIFIER = X }` (`extra_effects.txt`). A `hidden_effect` around a bare remove is not enough: it hides the line from the tooltip and the remove still runs. `test_private_actors_moves.py` (`test_a_timed_modifier_is_never_removed_bare`) holds the Private Actors' five modifiers to it; a test that walks an effect for what it removes has to read the guarded form too (`test_private_actors_workforce.py`'s `reached`).
 
 ## `add_modifier { multiplier = var:X }` Resolves Against ROOT, Not the Scope It Runs In
 
@@ -757,7 +763,7 @@ set_variable = { name = prior_shield value = var:new_multiplier }  # remember fo
 
 **A toggle's Enable stacks too, when its gate can't see the first press yet (#1811).** Hiding the button while the modifier is on (`is_shown`, an AI button's `visible`) is not enough: a 1957 save held three copies of the banking tool Moral Suasion, holding 3 points, because each press's gate read the points through `modifier:` (which takes in the first copy's cost only after the effect has ended) and the dashboard's `is_valid` never asked whether the tool was on. Mark the switch-on in a timed variable the gate reads (`banking_pending_<modifier>`, `days = 7`, set in `banking_tool_before_switch_on`; the gate is `banking_tool_not_pending`), clear it in the tool's own switch-off and in every scripted lift, and take off a copy `has_modifier` can see before the add.
 
-**A recompute that removes and re-adds stacks too when it runs twice in one effect.** The Space Race's old `sr_recalculate_cost` removed its cost modifier and added it again; called twice in one effect, the second remove couldn't see the first add, so the country carried two copies. The milestone costs are declared on their entries since #1404, which needs no recompute. Where one must stay, a step that must reprice before a later step that also reprices sets a flag for the later step instead of calling the recompute itself (the inactive-milestone cleanup's `sr_space_race_cleanup_changed`, which now runs `sr_refresh_milestone_statuses` once), as the retired Moon Base's old-save carry (`sr_lunar_carry_moon_base`, lunar colonization 2b, removed with vanilla 1.15) did. And a step that reads a retired entry's variables runs before the cleanup that clears them.
+**A recompute that removes and re-adds stacks too when it runs twice in one effect.** The Space Race's old `sr_recalculate_cost` removed its cost modifier and added it again; called twice in one effect, the second remove couldn't see the first add, so the country carried two copies. The milestone costs are declared on their entries since #1404, which needs no recompute. Private Actors' cartel suits did it again (review of 2026-11-29): a case's verdict in the monthly walk refreshed `te_pa_suit_pressure`, and the month's own step refreshed it again, so a country with two pressed suits kept two copies; the pulse now marks itself (`te_pa_press_in_pulse`) and refreshes once at its end. A record of the multiplier applied would not have done, since the AI's choice changes the wanted value inside the same pulse. Where one must stay, a step that must reprice before a later step that also reprices sets a flag for the later step instead of calling the recompute itself (the inactive-milestone cleanup's `sr_space_race_cleanup_changed`, which now runs `sr_refresh_milestone_statuses` once), as the retired Moon Base's old-save carry (`sr_lunar_carry_moon_base`, lunar colonization 2b, removed with vanilla 1.15) did. And a step that reads a retired entry's variables runs before the cleanup that clears them.
 
 ## `ig:` Accessor Requires Country Scope
 
@@ -1602,7 +1608,7 @@ Don't apply ministry laws via broad filters like `is_country_type = recognized` 
 - **Always guard `var:X` with `has_variable = X`** when the variable may not be set on all entities in scope. This is especially critical in `any_country` iterators where a variable is set only on one country (e.g., JE owner). Without the guard, every non-matching country generates "Failed to fetch variable" + "Invalid left side during comparison 'var'" errors that spam every tick.
 - **A sibling `has_variable` guard holds only where the engine evaluates the block as a whole.** Two places read each child on its own. One is a multi-child `NOT` (§ "Write `NOR` or `NAND`, Never a Multi-Child `NOT`"; `variable_guard_audit` flags a guard beside its read in a `NOT`, `NAND` or `NOR`). The other is a trigger a tooltip lays out line by line, such as an `is_valid` clause not wrapped in `custom_tooltip`. `un_mission_in_slot` (`has_tag = un_msn_active`, `has_variable = un_msn_slot`, `var:un_msn_slot = $SLOT$`) ran clean through the four `custom_tooltip`-wrapped `any_in_global_list` calls in the chamber's Join rule. Through the one bare call, which the Join tooltip expands, it logged three errors per closed mission per frame (2026-10-18). For an equality write `var:X ?= N`, which is false when X is unset (vanilla: `var:dictate_plantation_type ?= 4`, `04_plantations.txt`). For an inequality write `trigger_if = { limit = { has_variable = X } <read> }`, or wrap the clause in `custom_tooltip` where a tooltip shows it.
 - **For `var:X` holding an object reference (country, character, state), `has_variable` is NOT sufficient — also add `exists = var:X`.** `has_variable` only confirms the variable was set; the referenced object can be destroyed (country annexed, character died) while the variable still points at the now-invalid index. The engine logs `Event target link 'var' returned an invalid object` + `save_scope_as effect [ Scoped object is not valid. Type: Country (NNN) ]` (with NNN = the dead object's index). Pattern: `limit = { has_variable = my_country  exists = var:my_country }`.
-- **A country with no states can stay in the game, so a per-country `capital = { }` or `market_capital.owner` needs `exists`.** A country that loses its last state while it is still at war stays in the game until that war ends (though `is_country_alive` is false for it, below), with no `capital` and no `market_capital`, and `every_country` pulses, journal entries and GUI rows still reach it. Every read logs `Event target link 'capital' returned an invalid object` (then the next link in the chain, then `Scoped object is not valid. Type: State NULL_STATE` for the effect inside). 2026-10-04: Khiva for about 70 game weeks, about 190 mod lines from the construction-market weekly pulse and the global-warming market-role row. Guard with `exists = capital` (vanilla does, `00_dynamic_country_names.txt`) or `exists = market_capital.owner`. Its interest groups lose their leaders too, so the same window shows `Could not get leader of interest group '…' in country '<name>'`, which is how to tell which country it is.
+- **A country with no states can stay in the game, so a per-country `capital = { }` or `market_capital.owner` needs `exists`.** A country that loses its last state while it is still at war stays in the game until that war ends (though `is_country_alive` is false for it, below), with no `capital` and no `market_capital`, and `every_country` pulses, journal entries and GUI rows still reach it. Every read logs `Event target link 'capital' returned an invalid object` (then the next link in the chain, then `Scoped object is not valid. Type: State NULL_STATE` for the effect inside). 2026-10-04: Khiva for about 70 game weeks, about 190 mod lines from the construction-market weekly pulse and the global-warming market-role row. Guard with `exists = capital` (vanilla does, `00_dynamic_country_names.txt`) or `exists = market_capital.owner`. A walk of every country that compares each one's market (`every_country = { limit = { market = scope:x.market } }`) reaches it too, on the left side, whatever country the walk is for: Private Actors' Market Power read logged 190 lines from every firm's turn in the 2026-11-29 run, the shape of vanilla's silkworm entry; write `exists = market` first in the same limit, and `market ?= { }` for a read of one's own. Its interest groups lose their leaders too, so the same window shows `Could not get leader of interest group '…' in country '<name>'`, which is how to tell which country it is.
 - **Such a country's `capital` can also still resolve, to the state it lost, and it still takes decisions.** In the 2026-10-10 observer run Anhui (`game_over_date=1885.3.11` in the save, 0 states) kept `capital=925`, a state now another country's. `adopt_local_culture` was `is_shown = { NOT = { any_scope_state = { … } } }`, which is true for a country with no states, and its `possible` read that capital, so the AI took the decision every month for five game years while `add_primary_culture` / `remove_primary_culture` refused with `non existing country Anhui`. So `exists = capital` is not enough to know a country holds land; ask `is_country_alive = yes` ("at least one state on the map"), which the decision now does. The same goes for a diplomatic catalyst or `change_relations` aimed at such a country: the catalyst makes vanilla's AI strategies read its capital (`un_vote_relations_reachable`, 2026-10-10).
 - **On such a country, some engine triggers crash the game, not just log an error.** `is_market_reachable_for_trade` is one: § "`is_market_reachable_for_trade` Crashes the Game on a Country With No States: Put `is_country_alive = yes` First" below.
 - **An interest group's `leader = { }` is not fail-soft: write `leader ?= { }`.** An IG can be without a leader for months, in government too (a stateless country's groups, above; Pudukottai's Zamindars in 1938–1939). The bare link comes out false there, but every read logs `Could not get leader of interest group '<IG>' in country '<country>'` and `Event target link 'leader' returned an unset scope`. `irredentist_unifier_can_act` read it eleven times in one `OR` from a monthly pulse, 220 lines in nine game months (2026-11-12), under a comment that called it fail-soft. `leader ?= { OR = { has_ideology = … } }` reads the link once and logs nothing; the mod's 43 one-line `leader = { has_ideology … }` reads were converted that day. The one bare `leader = {` left is an effect in a vanilla journal entry the tax code restates as vanilla wrote it (`te_tax_vanilla_je_overrides.txt`).
@@ -1714,7 +1720,39 @@ Script can read a company's `company_prosperity`, `company_productivity`, `compa
 
 ## A Company's Headquarters Is a Building Type of Its Own: Find It by Group
 
-The engine makes a building type for each company type, `building_<company type>` (`building_company_basic_fabrics`, `building_regional_company_hbc`, a mod company's `building_company_<key>`), from vanilla's two templates in `common/buildings/14_companies.txt`; each runs the template's ownership method (`pm_company_headquarter_*`). So `has_building = building_company_headquarter` and `is_building_type = building_company_headquarter` (or `_regional_headquarter`) match no headquarters in a game, and nothing logs: a 1890 save held 61 headquarters and no building of either template type, and the Map Room's Company HQs map painted every state grey (2026-11-08). Test the group, as vanilla's own count does (`08_tsarpoints_buttons.txt`): `any_scope_building = { is_building_group = bg_company_headquarter }` (`bg_company_regional_headquarter` for regional ones). `has_building` takes no group, so a state test walks its buildings; store the result where a map or hover reads it often (`te_jmap_store_hqs`). `test_company_hq_building_tests.py` fails on a test by template type under `common/` or `events/`. The building panel's `Building.IsBuildingType('building_company_headquarter')` lines are vanilla's own GUI and left as they are. That map's self-check had the same blind spot: it armed on `has_building = building_company_headquarter`, so it never armed and never spoke. **Arm a self-check on a different fact from the one it tests**, or a broken test silences its own check: the rebuilt map's `hq_found` arms on three countries having a company. **Nor does any link lead from a company to its own headquarters' state** (1.15's event targets give a company `executive`, `owner`, `type`, `prosperity` and `weekly_prosperity_change`; `any_scope_regional_hqs` reaches its regional headquarters' buildings, not its main one, and no building leads to its owning company). Private Actors seats a firm at the incorporated home state with the most levels of its building types instead (`te_pa_gen_seat_pick`, generated per type; self-check `firm_hq`).
+The engine makes a building type for each company type, `building_<company type>` (`building_company_basic_fabrics`, `building_regional_company_hbc`, a mod company's `building_company_<key>`), from vanilla's two templates in `common/buildings/14_companies.txt`; each runs the template's ownership method (`pm_company_headquarter_*`). So `has_building = building_company_headquarter` and `is_building_type = building_company_headquarter` (or `_regional_headquarter`) match no headquarters in a game, and nothing logs: a 1890 save held 61 headquarters and no building of either template type, and the Map Room's Company HQs map painted every state grey (2026-11-08). Test the group, as vanilla's own count does (`08_tsarpoints_buttons.txt`): `any_scope_building = { is_building_group = bg_company_headquarter }` (`bg_company_regional_headquarter` for regional ones). `has_building` takes no group, so a state test walks its buildings; store the result where a map or hover reads it often (`te_jmap_store_hqs`). `test_company_hq_building_tests.py` fails on a test by template type under `common/` or `events/`. The building panel's `Building.IsBuildingType('building_company_headquarter')` lines are vanilla's own GUI and left as they are. That map's self-check had the same blind spot: it armed on `has_building = building_company_headquarter`, so it never armed and never spoke. **Arm a self-check on a different fact from the one it tests**, or a broken test silences its own check: the rebuilt map's `hq_found` arms on three countries having a company. **A company's own headquarters is found by its type, not by a link**: 1.15's event targets give a company `executive`, `owner`, `type`, `prosperity` and `weekly_prosperity_change` and no building, and no building leads to its owning company, but `is_building_type = building_<its type key>` finds the one headquarters that is its own, and the building's `state` is its state (§ "A Company's Own Headquarters Is `building_` Plus Its Type Key", 2026-11-28; `any_scope_regional_hqs` reaches its regional ones). Private Actors finds a firm's headquarters that way (`te_pa_gen_hq_find`, generated per type; self-check `firm_hq`) and still seats it at the incorporated home state with the most levels of its building types, where its works are (`te_pa_gen_seat_pick`).
+
+## A Company's Own Headquarters Is `building_` Plus Its Type Key
+
+`is_building_type = building_<company type key>` finds one company's own headquarters, and `is_building_group = bg_company_headquarter` all of a country's. In a copy of the owner's 1882 save (`game_qa` run `20261129T055416Z`, 2026-11-28), `every_scope_building = { limit = { is_building_type = building_company_kouppas } }` over Byzantium found Kouppas's headquarters, in Stereá Elláda, and the group test found the four headquarters of its four companies. The building's `state` is the company's headquarters state, which no link from the company gives (§ "A Company's Headquarters Is a Building Type of Its Own"). Private Actors looks for a firm's this way, one branch a type, first in the state it found it in last (`te_pa_gen_hq_find`, `te_pa_hq_state`). A type the engine doesn't make is a script error (next section).
+
+## A Headquarters' Owned Levels of One Type Read as `"num_building_assets_of_type(building_X)"`; an Unknown Type Logs `Invalid building type`
+
+In a headquarters' building scope, `add = "num_building_assets_of_type(building_tooling_workshop)"` counts the levels of that type its company owns, wherever they stand. Kouppas's read 16 tooling workshops of Byzantium's 17 and 4 motor industry of its 4, and its levels over the nine owner groups (`te_demog_building_owned_levels`) came to 33, the headquarters' own `level` (the same run). A name that isn't a building type (`building_textile_mills`) is an `Invalid building type` script error in `error.log`, not a quiet 0, so a generated list of types shows its mistakes at the first launch. Private Actors' Hold sums it over a firm's types (`te_pa_gen_own_levels`) against its market's `"country_has_building_type_levels(bt:building_X)"`, and `power_parts` checks that no firm owns more than its market holds.
+
+## `any_scope_regional_hqs` Reaches a Company's Regional Headquarters, Each With a State and Countable Levels
+
+`every_company = { every_scope_regional_hqs = { ... } }` walks a company's regional headquarters buildings, each with its owner, its `state` and its owned levels: over the world in the same save, 12 companies held 42 of them with 478 levels between them (`te_demog_building_owned_levels`). It does not reach the company's main headquarters, which its type finds (§ "A Company's Own Headquarters Is `building_` Plus Its Type Key").
+
+## `levels_owned_by_country` Reads a Building's Levels Owned by a Country or Its Investors, Abroad Too
+
+In building scope, `levels_owned_by_country = { target = c:BYZ value >= 1 }` is the trigger and `"levels_owned_by_country(c:BYZ)"` the value (`fraction_of_levels_owned_by_country` the share): the levels a country or investors in it own in the building, in any country. Walked over every other country's buildings in the same save, Byzantium's read 32 levels in 17 buildings in 9 states. It names a country, not a company: script still can't tell which company owns a given building.
+
+## Vanilla's Company Panel Lists a Headquarters' Assets: `company_hq_assets_item`
+
+`company_panel.gui`'s `company_hq_assets_item` lists the buildings a headquarters owns levels in, from `datacontext = "[Company.GetBuilding]"` (the main headquarters) or each of `"[Company.GetRegionalHQs]"`, through `"[Building.GetBuildingAssets]"`. A mod panel can show a company's holdings from these, with no script copying them into variables.
+
+## A Good's Export Advantage Is Read at a Capital's State Goods, Its Trade at the Market's Goods
+
+`export_advantage` and `relative_export_advantage` are `state_goods` values: `capital ?= { sg:fabric ?= { value = relative_export_advantage } }` in country scope. A market's `market_goods_production`, `_consumption`, `_imports`, `_exports`, `_import_share` and `_export_share` are `market_goods` values: `market ?= { mg:fabric ?= { value = market_goods_imports } }`. Read in the owner's 1882 save (`game_qa` run `20261129T062301Z`, 16 country-goods): export advantage 103 to 271; relative export advantage −0.58 to +0.19 (Russia grain +0.19, Britain tools −0.11, Byzantium fabric −0.11, tools −0.32, iron −0.58). What the relative figure is relative to was not read: Private Actors' Reach takes −0.10 to +0.20 as its span (`te_pa_reach_adv_lo`, `_hi`, provisional since 2026-11-29; −0.3 to 0 before), keeps the raw figure on each firm and its row (`te_pa_export_adv`), which `pa_save_scan.py` spreads, and its self-check `power_parts` logs it, the fallback being to leave the term out. `market_goods_import_share` and `_export_share` are the market's share of the world's imports and exports, not of its own trade.
+
+## World Trade in Vanilla Is Thin: Read a Good's Imports Against Its Consumption Before Calling a Market Open
+
+A market's trade in a good is a small part of what it makes and uses. In the 1882 save Byzantium imported none of its fabric, tools and grain and 165 of the 880 iron it consumed, and exported 90 of 2,203 fabric and 315 of 1,488 tools it produced; Britain made 89% of the world's tool exports from 1,833 of 8,985 tools produced. A rule that treats an open trade policy as exposure to world prices overstates it: measure the good's imports over its consumption (`market_goods_imports` / `market_goods_consumption`), as Private Actors' Hold does (`te_pa_gen_imp_share`).
+
+## A One-Writer Effect Run From a Button or an Option Sets the Value From Its Argument, Not From a Copy It Staged
+
+When one scripted effect is the only place a variable changes (so it can tally the change), and it is called from a scripted GUI's effect, a state action's button or an event option, the tooltip's walk runs it and writes nothing (§ "An Option's Tooltip Walks Its Effects"). So `set_variable = { name = x_new value = $TO$ }` followed by `set_variable = { name = x value = var:x_new }` reads `x_new` unset in the walk and logs every frame the tooltip shows; the click works. Set the value from the argument again, `set_variable = { name = x value = $TO$ }`, and guard the tally's own read of the staged figure with `has_variable`. Private Actors' `te_pa_conn_set` and `te_pa_stand_set` read their staged copy until 2026-11-29, the kind of read `tooltip_walk_variable_audit` flags; both now set from `$TO$`.
 
 ## A Company's Flagship Buildings Sit Under `bg_private_infrastructure`: Skip Them When You Classify by Group
 
@@ -2721,13 +2759,13 @@ Script values (`common/script_values/`) evaluate mathematical expressions with t
 - `save_civil_rights_movement_scope` — Saves the active civil rights movement as `scope:civil_rights_movement`
 
 **`space_race_effects.txt`** — Space race milestone effects:
-- `sr_complete_milestone_effect`, `sr_complete_*_effect` (per-milestone), `sr_refresh_milestone_statuses`, etc.
+- `sr_complete_milestone_effect_base = { MILESTONE = <m> }` (`sr_complete_interstellar_probe_effect` for the probe), `sr_apply_milestone_reward_base = { MILESTONE = <m> }`, `sr_refresh_milestone_statuses`, etc.
 
 **`build_effects.txt`** — Building construction:
 - `extended_timeline_add_specified_building_level` — Creates building with correct ownership (handles subjects)
 
 **`extra_effects.txt`** — Wonder construction, private investment, bloc unity:
-- `space_elevator_construction`, `solar_collector_construction`, `orbital_battlestation_construction`, `mind_upload_nexus_construction`
+- `generic_wonder_construction_base = { WONDER = <name> MAX_LEVEL = <n> REBUILD = yes|no }`, each megaproject's monthly construction tick
 - `expand_building_private_construction`, `expand_random_building`, `queue_more_private_investment`
 
 **`banking_cycle_effects.txt`** — `banking_cycle_random_event_effect`, `banking_cycle_advance_variables` (uses `banking_random_nudge_down/up_value`), `banking_cycle_check_and_execute_crash` (uses `banking_crash_chance_multiplier_value`)
@@ -3440,6 +3478,8 @@ Four country-scope authority triggers, easy to confuse:
 - **`produced_authority`** — *generated* authority over time (effectively used + free). High in almost every late-game country regardless of how much is actually spendable.
 - **`relative_authority`** — unused fraction (`authority / produced_authority`, 0–1). Useful for "do I have plenty of headroom?" checks.
 
+**Whether `authority` takes in a cost modifier added the same day is unread.** A gate that must hold while the game is paused, where one click adds a `country_authority_cost_add` and the next click's gate reads `authority`, counts the day's changes itself: Private Actors keeps the multiplier in force before the day's first change for a day (`te_pa_press_base`, `days = 1`) and gates a rise on the free figure less what the suits are now set to beyond it (`te_pa_press_free_now`). If the figure does take the change in at once, the second rise of the day asks for more than it needs, which errs the safe way.
+
 **Common pitfall:** using `produced_authority > N` to gate an option that costs authority. Once a country has been generating authority for a few decades, `produced_authority` is essentially always `> N` even if every drop is already committed to existing decrees. AI weights tied to `produced_authority` cause AI to dump authority it doesn't actually have. Use `authority > N` for cost gates and AI-spend decisions.
 
 ### Lawgroup Orthogonality
@@ -3534,6 +3574,10 @@ Invoke-RestMethod "http://localhost:8950/unlocalized?mod_only=false"
 3. Run `python organize_loc.py` to sort and categorize all keys
 4. Verify with another `/unlocalized` call
 
+## A trigger written for a treaty article reads `scope:treaty`: call it from a pulse and it logs and reads false
+
+`te_treaty_parties_have_military_ties` (`misc_triggers.txt`) is written for an article's `can_ratify`: inside its `any_scope_treaty` it reads `scope:treaty`, the draft being ratified, to skip the treaty being renegotiated. Private Actors called it from the monthly pulse (the notices a move abroad sends to the allies and rivals of the countries concerned, an AI home's choice to press a play, two weights). Outside a ratification there is no `scope:treaty`: every treaty binding the two countries logged `Undefined event target 'treaty'` with `Invalid left side during comparison 'amended_treaty'`, the `OR` held for neither branch, and the trigger read no ties at all. Seen in game on 2026-11-29: 60 script errors in 95 days on a 1936 save, once petitions for investment rights began sending those notices; nothing had exercised the call before. A system that needs "an alliance or defensive pact in force" from a pulse or an event reads `any_scope_treaty = { binds = <other> any_scope_article = { OR = { has_type = alliance has_type = defensive_pact } } }` in a trigger of its own (`te_pa_military_ties`). Before reusing any shared trigger, read its header for the scope it expects: one that names `scope:treaty`, `scope:article`, `scope:source_country` or `scope:target_country` belongs to treaty script.
+
 ## Treaty Article Cross-Article Exclusion: `any_scope_treaty` Misses the Draft
 
 When a treaty article must reject **another article in the same draft** (e.g. nuclear program aid and a nuclear program freeze in one treaty are nonsense), the trigger must reach the **in-construction draft**, not just in-force treaties.
@@ -3606,7 +3650,7 @@ How the engine loads a `common/` database, read in game: probes of paired files,
 | `08_zz_te_*.txt` | the vanilla monuments: Grand Monuments, National Park, Tourism Industry, the wonders |
 | `11_zz_te_infrastructure.txt` | Financial Districts: Airport, Highway, Network Infrastructure |
 
-`company_buildings.txt` follows `14_companies.txt` (Company Headquarters), and the space buildings and megastructures in `extra_buildings.txt` close the list. A REPLACE keeps the vanilla building's place (Synthetic Dyes, Construction Sector), and an INJECT never moves one. Write a sector file's buildings as bare definitions: a `*_OR_CREATE` applies after every bare definition (facts 4 and 7), so the entry it creates may land at the end (unprobed, below). A bare copy that a later vanilla patch also defines loses to vanilla's, with a `:378` line (fact 3); a `REPLACE_OR_CREATE` would have replaced vanilla's without a word, so `building_copper_mine` (#558) is now the loud case. An INJECT also adds production method groups after the ones already there, in file order (fact 9), and the panel shows a building's groups in that order. So the generated carbon capture injects load last (`zz_te_carbon_capture_injects.txt`). Until 2026-11-03 they sorted before `extra_buildings.txt`, which put carbon capture ahead of Furniture's Marketing, the Chemical Plant's and Explosives Factory's automation, the Power Plant's automation, the Shipyard's focus and the Oil Rig's depth. `test_building_list_order.py` checks the file names, that a new building sits in a sector file, and that no production group follows a pollution control (a group that cuts pollution or greenhouse gas and makes no goods). In-game checks: `docs/testing/building-list-order-playtest.md`.
+`company_buildings.txt` follows `14_companies.txt` (Company Headquarters), and the space buildings and megastructures in `extra_buildings.txt` close the list. A REPLACE keeps the vanilla building's place (Synthetic Dyes, Construction Sector), and an INJECT never moves one. Write a sector file's buildings as bare definitions: a `*_OR_CREATE` applies after every bare definition (facts 4 and 7), so the entry it creates may land at the end (unprobed, below). A bare copy that a later vanilla patch also defines loses to vanilla's, with a `:378` line (fact 3); a `REPLACE_OR_CREATE` would have replaced vanilla's without a word, so `building_copper_mine` (#558) is now the loud case. An INJECT also adds production method groups after the ones already there, in file order (fact 9), and the panel shows a building's groups in that order. So the generated carbon capture injects are the last to add any (`zz_te_carbon_capture_injects.txt`); the one file after them, the concession pull's `ai_value` INJECTs (`zz_te_pa_ai_value_injects.txt`), adds no group. Until 2026-11-03 they sorted before `extra_buildings.txt`, which put carbon capture ahead of Furniture's Marketing, the Chemical Plant's and Explosives Factory's automation, the Power Plant's automation, the Shipyard's focus and the Oil Rig's depth. `test_building_list_order.py` checks the file names, that a new building sits in a sector file, and that no production group follows a pollution control (a group that cuts pollution or greenhouse gas and makes no goods). In-game checks: `docs/testing/building-list-order-playtest.md`.
 
 Not probed:
 - which bare definition wins in the folders outside `inject_types.md` that weren't probed (`messages`, …; `game_rules` was read: fact 3);
@@ -4063,7 +4107,7 @@ ordered_scope_state = { ... position = 2 check_range_bounds = no save_scope_as =
 
 With only 2 eligible states, the `position = 2` call **does not silently skip** — it clamps to the last valid index (1) and `top_3` ends up the same state as `top_2`. With only 1 eligible state, all three saves end up the same state. `check_range_bounds = no` doesn't silence it either: each out-of-range call still logs `Given position was bigger than the list, capping at list size` (`jomini_scriptlists.cpp:406`). The Seabed tab's build-in hover logged 1,040 of them in one session, and showed its last state in every empty slot (2026-10-17).
 
-**In a tooltip, guard the position with a count.** The marker pattern below needs `set_variable`, which a tooltip's preview doesn't run. A trigger does run, so wrap slot K (position K − 1) in `if = { limit = { any_scope_state = { <the same limit> count >= K } } … }`: a slot past the end saves nothing and prints nothing (`te_seabed_build_in_slot`).
+**In a tooltip, guard the position with a count.** The marker pattern below needs `set_variable`, which a tooltip's preview doesn't run. A trigger does run, so wrap slot K (position K − 1) in `if = { limit = { any_scope_state = { <the same limit> count >= K } } … }`: a slot past the end saves nothing and prints nothing (`te_seabed_build_in_slot`). The same count works in an effect, with no markers: Private Actors' top three firms a side (`te_pa_side_top_one`) showed a side of two firms with its second firm in third place until the count went in (4 lines, 2026-11-29).
 
 **`min = 0 max = N` runs on N elements, not N + 1** (2026-11-28, the AI electrification pass in game: `min = 0 max = 1` queued one state's batch a month for each of 19 countries, never two). So `max` is a count, as the patterns here use it.
 
@@ -4835,7 +4879,7 @@ Probed in game on 2026-10-06 (`te_debug_covert.6`–`.10` on the throwaway branc
 - `technology =` takes a scope: `technology_being_researched` and a saved scope both work. A country variable can hold a technology scope, and loc names it with `.Var('x').GetTechnology.GetName`.
 - **There is no `technology:<key>` link** (`Failed to find a valid event target link`). The engine drops that one effect line; the event still opens. Nothing else turns a key into a technology scope either: there is no technology iterator, and `technology_being_researched` is the only source. No trigger reads a technology scope's era, cost or category, so a rule per technology has to be generated from the files (`scripts/generators/gen_covert_tech_theft.py`).
 - `[GetTechnology('key').GetName]` renders the name with the technology's full tooltip on hover.
-- **Reading progress**: `has_technology_progress` is in `triggers.log` (country scope: "X is an technology and Y is a fixed point") and nothing in the mod used it before Private Actors. Its self-check `firm_research` reads it as `has_technology_progress = { technology = X progress = Y }`, the shape of `add_technology_progress`, in points; whether that form loads, and whether Y is points or a share of the cost, is unverified until that line has run (`docs/testing/private-actors-playtest.md`).
+- **Reading progress**: `has_technology_progress = { technology = X progress >= Y }` (country scope). `triggers.log` lists its traits as `<, <=, =, !=, >, >=`, so the comparator goes on `progress`, as `blockaded_gdp_share = { target = root value >= 0.2 }` does, and `progress = Y` is an equality (a number compared with `=` is one: `var:x ?= 4` tests that x is 4), which no grant meets. Private Actors' first `firm_research` self-check read `progress = Y` and logged BROKEN in the second pass's smoke run (2026-11-28: `bessemer_process`, a grant of 500, `after<375`). Vanilla's loc prints Y as a percentage (`TRIGGER_HAS_TECHNOLOGY_PROGRESS`, `$NUM|%$`), so Y may be a share of the technology's cost and not points. Neither is read in game yet: the check now reads, with `>=`, a ladder that tells the two scales apart, before and after a grant (`te_pa_debug_research_ladder`; `docs/testing/private-actors-playtest.md`).
 - To show a technology chosen by key (where no scope exists), store a number and turn it back into a name with customizable localization: one `text = { trigger = { var:x = N } localization_key = <tech key> }` per technology, since a technology's name key is its own key. The lookup can live on a script container: `type = container` custom loc, called from a GUI row as `[ScriptContainer.GetCustom('key')]`, rendered correctly in game (covert tech theft's `covert_stolen_tech_name`, confirmed 2026-10-06).
 
 ## System-Scope Cheat Sheet
@@ -5703,9 +5747,9 @@ add_involvement = { strategic_region = sr:region_pacific_coast value = 2500 }
 ```
 
 That is vanilla's only use (a journal entry's option). `has_strategic_region_interest_tier`
-reads the tier that results. Not yet known, and to be checked in game before a design leans
-on them: whether Involvement added this way stays, decays or sits under a cap like the
-treaties' 5,000 a region, and whether a negative `value` takes it back.
+reads the tier that results. Involvement added this way is held to the engine's 0 to 10,000 and
+decays like any other (the next section). Not yet known, and to be checked in game before a
+design leans on it: whether a negative `value` takes it back (`involvement_taken_back`).
 
 No trigger or value reads the Involvement score itself (the 1.15 trigger and event-target
 lists have only `has_strategic_region_interest_tier`, `highest_overlapping_interest_tier` and
@@ -5715,6 +5759,34 @@ Actors' `involvement_added` arms where the home has no tier and waits for 2,500,
 vanilla's Texas entry gives from None (2026-11-28). The regions a country holds an interest
 in are `every_scope_held_interest_marker` (country scope) → `region` → `every_scope_state`,
 a bounded walk where "every state in the world" is too dear (the concession's site search).
+
+## `add_involvement` must keep a region's Involvement between 0 and 10,000, which script can't read: hold each add to the room the tier leaves
+
+The engine asserts when an add leaves an interest's Involvement outside 0 to
+`NDiplomacy::INTEREST_MAX_INVOLVEMENT` (10,000), and names no script location:
+`[pdx_assert.cpp:641]: Assertion failed: Value >= 0_fixed && Value <= NDefines::NDiplomacy::INTEREST_MAX_INVOLVEMENT`
+(issue #2171, three times in Private Actors' first games with concessions; what the engine does after
+it, clamp or keep, is not known). No trigger or value reads the score, only the tier
+(`has_strategic_region_interest_tier`), so script bounds an add by the tier instead
+(`interest_tier_types.txt`, by rank: None to 100, Observant to 1,000, Engaged to 2,500, Influential
+to 5,000, Pervasive to 9,000, Hegemonic to 10,000):
+
+- **Up:** add at most 10,000 less the top of the country's current tier (1,000 at Pervasive, nothing
+  at Hegemonic). The score is somewhere in its tier, so the add can't pass 10,000. Several adds to one
+  country in one region inside one effect share that room unguarded, since the tier is read again for
+  each.
+- **Down:** take back at most the bottom of the tier (the score is at least that), and at most what
+  could still remain of what you added. The engine moves every interest toward its target each week:
+  above it, down by `INTEREST_DECAY_SPEED` (20 a week, about 87 a month); below it, up by
+  `INTEREST_GROWTH_RATIO` (2% of the gap, at least `INTEREST_MIN_GROWTH` 10). So a running total of
+  your adds overstates what remains, by everything decayed since; fade the total at 20 a week from the
+  month of the last fade before each add and before the take-back.
+
+A tier falls only after `INTEREST_TIER_REDUCTION_GRACE_PERIOD_DAYS` (30), so for up to a month the tier
+can read above the score: the room it gives is then smaller than the real one (safe), but its bottom
+can sit above the score, a small residual risk the fade usually covers. Private Actors' worked example:
+`te_pa_inv_room`, `te_pa_inv_home_floor` and `te_pa_cn_inv_fade` (`te_pa_abroad_values.txt`,
+`te_pa_abroad_effects.txt`), read in game by the self-checks `fix_inv_add` and `fix_inv_take`.
 
 ## An "at least tier N" trigger must list every higher tier — extending a ladder breaks the short ones
 
@@ -5789,7 +5861,7 @@ Four more engine facts from the same runs:
 
 ## `$D$ = 1` Is Not a Trigger — Branch on a Literal `yes`/`no` Flag
 
-A numeric parameter substituted into a condition gives `2 = 1`, which has nothing on its left to look up and is not a trigger (§ A trigger's left side must name a value). Writing the argument into a variable first and testing that (`set_variable = { name = x value = $D$ }` … `limit = { var:x >= 4 }`) runs correctly but **previews wrongly**: a button or option tooltip evaluates every `limit` against the current state without running the effects above it, so the `var:` still holds the old value and the preview shows the wrong branch. Have the caller pass the branch as a literal flag and test it with `always = $FLAG$`, which reads the same in the preview and in the run. One wrapper per value keeps call sites short: `nd_set_doctrine_4 = { nd_set_doctrine = { D = 4 OFFENSIVE = yes LEAVES_NFU = yes } }` (`nuclear_deterrence_effects.txt`). Comparing a variable *to* a parameter (`var:nd_doctrine = $D$`) is fine.
+A numeric parameter substituted into a condition gives `2 = 1`, which has nothing on its left to look up and is not a trigger (§ A trigger's left side must name a value). Writing the argument into a variable first and testing that (`set_variable = { name = x value = $D$ }` … `limit = { var:x >= 4 }`) runs correctly but **previews wrongly**: a button or option tooltip evaluates every `limit` against the current state without running the effects above it, so the `var:` still holds the old value and the preview shows the wrong branch. Have the caller pass the branch as a literal flag and test it with `always = $FLAG$`, which reads the same in the preview and in the run. The caller passes the flags with the value, `nd_set_doctrine = { D = 4 OFFENSIVE = yes LEAVES_NFU = yes }` (`nuclear_deterrence_effects.txt`, which tabulates each value's flags above the setters). A wrapper per value would keep call sites shorter; the setters' twelve were folded into their callers on 2026-12-01, when every scripted effect still counted against vanilla 1.15.2's load limit ("Vanilla 1.15.3 Loads 70,000 Scripted Effects Without a Hang; 1.15.2 Hung at 8,190"). Comparing a variable *to* a parameter (`var:nd_doctrine = $D$`) is fine.
 
 ## A Per-Mille Chance: Roll Twice Rather Than Pass a Fraction to `random`
 
@@ -6075,6 +6147,8 @@ One auto-running probe in an 1836 observer game (`te_probe_nr_*`, the nuclear cr
 - **In a war, read goals with `war_participant_…`/`war_side_has_war_goal_of_type_against`**: `play_participant_…`/`play_side_…` read `no` once the play is a war, though the play scope's `has_play_goal` still sees them.
 - **`is_target_of_wargoal = <country>`** (state scope) finds nothing in a play, not even a primary demand's state. In a war it is true for a goal's state **and for the target's capital whenever a country-level goal (a humiliation) exists**, so "an incorporated state is under a goal" is also true of a mere humiliation. Pair it with a state-taking goal type (`nd_core_threatened_by` does).
 - **`has_strategic_adjacency`** is true for land and sea-coast neighbors (Japan–Korea, Denmark–Norway, Denmark–Sweden), false for distant coasts (Sweden–Japan) and landlocked pairs. `has_strategic_land_adjacency` excludes the sea pairs. **`is_adjacent_to_country` is also true for the sea-coast pairs.**
+- **`has_strategic_adjacency` counts military access through a third country.** Vanilla's concept text (`concept_strategic_adjacency_desc`) lists six ways two countries are adjacent: a shared border, a border with one Sea Node between, either bordering the other's subject, their subjects bordering, one bordering a third country that grants it military access and borders the other, and one bordering an unpressed war goal. So a military access treaty stretches it to the neighbors of whoever grants access. The nuclear bomber reach read it until 2026-12-01, and a military access treaty did what Nuclear Basing was for; a test of geography is `is_adjacent_to_state` / `is_adjacent_to_country` (true for sea-coast neighbors too, above), and the reach now reads `has_strategic_adjacency` only against an enemy in a war or play (`nd_base_adjacent_to_state`).
+- **`has_strategic_adjacency` also takes a state** (2026-11-30, not part of the probe): vanilla's `ai_state_ambition_overlord_gift` reads `has_strategic_adjacency = scope:target_state`, and `is_adjacent_to_state` and `is_land_adjacent_to_state` are its state-only kin. Whether the state form reads the state itself or its owner is unmeasured; the nuclear bomber reach rests on it, with `TE_SELF_CHECK nd_reach_state_adjacency` and a switch back to the owner (`nd_state_adjacency_reads`). A state's strategic region is the `region` link (`capital.region`, `region = sr:<key>`); in loc, `State.GetStateRegion.GetStrategicRegion.GetNameNoFormatting` names it.
 - **`any_neighbouring_state` works at strategic-region scope**: the states bordering the region, inside it and outside (France's region: 48).
 - **`remove_claim = <country>`** (state-region scope) removes another country's claim, including one from history, at once.
 - **`remove_diplomatic_pact = { country = X type = <covert operation> }`** from the pact's first country ends it at once; another country's pact of the same type stays.
@@ -6322,8 +6396,35 @@ opens the Journal, not an entry: vanilla never passes it a tab. `valid` is read 
 `low_expected_sol_in_state`, a walk of the player's states, ran 12,460 times in 60 game days at 446 µs a call
 (`docs/audits/late_game_performance.md`). Test the rule and variables first and walk no long list; the mod's
 module-queue alerts leave out `sr_launch_site_lost` for its walk of every building (`te_space_race_alerts.txt`).
-Unverified in game until the module-queue alerts are seen: that the engine reads a mod file in the folder beside
-vanilla's (`docs/testing/solar-colonies-playtest.md` § "Module queue alerts on the top bar").
+The engine reads a mod file in the folder beside vanilla's: the owner saw Private Actors' Move Abroad alert on the top
+bar (2026-11-30, `te_pa_alerts.txt`).
+
+A condition that needs a walk is cached by the pulse that already walks, and the alert reads the variable: the Space
+Race's rivals loop keeps the highest top of their bands (`sr_rival_hi_<m>`), and the worlds' month projects each
+colony's autonomy and keeps the first that crosses (`sr_aut_alert_refresh`), refreshed again where the player's
+answer changes it (`.94`'s `after`). `test_top_bar_alerts.py` follows every scripted trigger and script value a mod
+alert's `valid` reaches, with its arguments, and fails on an iterator (2026-11-30). A click can name a mod tab of a
+vanilla panel by the key its own tab button selects (`open_panel = military|te_nuclear`, `budget|te_banking`), since
+`InformationPanelBar.OpenPanelTab('budget', 'te_banking')` works from a widget; vanilla only ever passes its own tabs'
+keys, so this is unverified until seen (`docs/testing/top-bar-alerts-playtest.md`, with the fallback).
+
+`open_panel` reaches only the engine's panels and their tabs, never a mod window shown on a client-side key (the Private
+Actors window's `te_popup`, the Timeline Extended window's `com_open_window`), and a panel can't tell that an alert
+opened it. A mod window needs the GUI: `gui/00_te_alert_clicks.gui` redefines vanilla's `alert_icon`, the alert's
+picture inside its button, with invisible buttons over it, each shown for its alerts by `EqualTo_string( Alert.GetName,
+Localize( 'alert_<key>_name' ) )` (`gui_modding_guide.md` gotcha #55). The Private Actors petitions open the window on
+the firm's page, a move abroad the Private Actors tab (#2179); the Space Race's alerts, Colonial Stability Falling and
+Unused Seabed Claims their tabs (#2186), the Space Race's on the view that answers them, by setting that view's own
+client-side keys (`sr_tab`, `sr_colony_view`, the section's fold) before the tab and the window. A click opens on one
+thing only where the GUI can write that thing's key from what the alert holds: a firm's page by its company's name, but
+not a colony's, which opens on its site's key while the alert holds the site's index. Keep the alert's `open_panel`: it
+is what a click does if the names never match, and an observer's click. Write the `_action` text as where the click
+leads, since the tooltip prints it after "Click to open the", and keep the alert's name plain words in English and in
+every translation (`test_alert_clicks.py`): the two module-queue alerts' concept links came out. Adding an alert to the
+hook is its name in a button's `visible` and its `_action` text. Seen in game on 2026-11-30 (1.15.2, QA harness run
+20261130T223032Z): the names compare equal and the buttons take the click (`docs/testing/private-actors-playtest.md`
+items 330 and 331). While a popup is open, its click-outside backdrop covers the top bar, so a first click on an alert
+only closes the popup. `gui.log` held no "already registered" line for the redefined type: the proof is the behavior.
 
 ## `start_privately_funded_building_construction` Takes a Literal Building and No Investor, and Queues Past the Engine's 1,000
 
@@ -6360,3 +6461,156 @@ group type, whose key is its loc (`ig_landowners`), as Private Actors' campaign 
 ## No Effect Starts a Colony: Script Gives a Claim, Involvement and Colonization Rights, or a Whole State
 
 1.15.2's effect list (`docs/engine/effects_summary.txt`, from `effects.log`) has no effect that starts colonizing a state region; colonization starts only from the colonization lens or the engine's own AI. Land moves by script only as a whole state (`set_state_owner`, which is colonization finished, not begun) or by literal province ids (`create_state`'s `owned_provinces`, `set_owner_of_provinces`), and the province iterators don't run from a state (`gm_trophy_values.txt`), so a script can't pick "one province of this state" to seed a colony. What script can do toward one: `add_claim` on the state region (state-region scope; while a claimant holds Engaged Involvement there, only claimants may colonize), `add_involvement` up to the Engaged tier colonization needs, and `state_colony_growth_speed_mult` on a colony state once one exists. Script can also give what a won native uprising gives: vanilla's `colonization_rights` diplomatic action is a one-sided pact (`is_colonization_rights = yes`; the second country grants it to the first, so the colonizer creates it) that speeds the holder's colonization of a decentralized nation's land, and it lasts while its `requirement_to_maintain` (`has_truce_with`) holds, so create the truce first: `create_bidirectional_truce = { country = X months = 120 }` then `create_diplomatic_pact = { country = X type = colonization_rights }` (literal months, as every truce in the mod). Vanilla marks the action `selectable = { always = no }`; whether `create_diplomatic_pact` makes it anyway is the self-check `colonization_rights_pact`. Private Actors' Back on the frontier (`te_pa_pr_back`, 2026-11-28) does all of this: claim, Involvement and rights.
+
+## Investment Rights from a Top Overlord Cover Its Subjects, and a Puppet Can Grant None Itself (1.15.2, Read Offline)
+
+Vanilla's `foreign_investment_rights` (`game/common/treaty_articles/07_foreign_investment_rights.txt`) shows two rules that decide who can grant a country investment rights in a subject. Its `possible`, with ROOT the granting source, refuses a subject whose top overlord has already granted the other party: `trigger_if = { limit = { is_subject = yes NOT = { is_subject_of = scope:other_country } } NOT = { scope:other_country = { any_scope_treaty = { binds = root.top_overlord any_scope_article = { has_type = foreign_investment_rights source_country = root.top_overlord } } } } }`. The overlord's grant therefore already covers the subject, as the owner reports from play: rights in Russia let him build in Iraq, Russia's puppet. Its `requirement_to_maintain` needs both parties `aggressive_diplomatic_plays_permitted = yes` (`DIPLOMATIC_PACT_REQUIREMENT_DIPLOMATIC_AUTONOMY`), so a puppet, vassal, colony, personal union or crown land holds none. A protectorate, tributary, dominion or chartered company may grant its own, unless its overlord already has. A script asking "does X hold rights in host H" must read H's own article **or** its top overlord's (source `H.top_overlord`, target X; Private Actors' `te_pa_cn_rights_held`). The party to deal with, the **grantor**, is the top overlord wherever H cannot start plays (`te_pa_rp_grantor_save`). Basis 1 needs no such change: `is_subject_of` is true of a subject-of-subject (engine docs, `triggers.log`). A firm asking a puppet's own government for rights it could never sign was the bug (the rights track's third pass, 2026-11-30). The self-check `rights_overlord_basis` tests the mod's reading (the `top_overlord ?=` scope and the `source_country = <host>.top_overlord` chain) against a walk of the overlord's treaties; that the engine's own investors build in the subject under the overlord's grant rests on the owner's report and vanilla's `possible`.
+
+## `enactment_chance_for_law` and `stall_chance_for_law` Store as Numbers by the Quoted Call; the Block Form Needs `target =`
+
+Two triggers read a law's chances in country scope, each on a scale of 0 to 1: `enactment_chance_for_law`, the chance an
+enactment of the law begun now would advance at a checkpoint (the game's Advance), and `stall_chance_for_law`, the
+chance it would stall (Stall). Vanilla's own estimate of a law's chance is the first less the second
+(`law_estimated_pass_chance`, `game/common/script_values/negotiation_values.txt`). Read in game on 2026-11-30, 1836
+Britain, advance and stall: Free Trade 0.246 and 0.356, Census Voting 0.305 and 0.098, Right to Associate 0.305 and
+0.19, Universal Suffrage 0.18 and 0.15; a law in force, or one the country cannot enact, read 0.05 to advance there,
+Protectionism 0.05 and 0, Command Economy 0.05 and 0.13. That 0.05 is no engine floor but the mod's spare-authority
+bonus, which Britain had in full (below).
+
+- **The block form compares and takes `target`:** `enactment_chance_for_law = { target = law_type:law_free_trade value
+  > 0.2 }`. Any other key for the law (`law =`, `type =`) loads without a word and reads 0, so a gate on it silently
+  never opens.
+- **The quoted call stores the exact number**, in three forms, each read in game: `set_variable = { name = x value =
+  "enactment_chance_for_law(law_type:law_free_trade)" }` (0.24576), `"root.enactment_chance_for_law(law_type:<law>)"`,
+  and with a law type saved as a scope first (`law_type:<law> = { save_scope_as = x }`),
+  `"root.enactment_chance_for_law(scope:x)"`, the form vanilla uses; `stall_chance_for_law` the same. In a script value, `add = "<the call>"`. As a
+  trigger the quoted form also compares, with `>` and `<`, not `>=` (`"enactment_chance_for_law(law_type:x)" > 0.2`).
+- **An enactment under way does not hide another law's readings:** with Census Voting being enacted, Free Trade still
+  read 0.24 and 0.35 and Right to Associate 0.30 and 0.19.
+
+Private Actors' campaign for a law reads both as numbers, one branch a law of its table (`te_pa_gen_want_chance`,
+`_stall`, `gen_private_actors.py`; `test_private_actors_campaign.py` holds every read to these forms), and a law is
+ripe for a firm's petition at an advance chance of 0.25 and a margin over stalling of 0.10, with the `law_camp_chance`
+self-check on the readings. Political movements' `political_movement_support` and `political_movement_radicalism` are
+fractions 0 to 1 too, and a movement's side on a law is `law_enactment_stance = { law = law_type:<law> value < neutral }`
+(or `> neutral`) in movement scope.
+
+**A law with no backing reads only the country's `country_law_enactment_success_add`: 0 to 0.05 from spare
+authority.** The mod's `REPLACE:legislative_efficiency` (`common/static_modifiers/extra_modifiers.txt`) adds
+`country_law_enactment_success_add = 0.05` to vanilla's speed line, and the engine scales the modifier by spare
+authority (vanilla's comment: in full at production twice usage). So a law nobody in government backs, one in force or
+one the country cannot enact reads that share to advance: 0.05 in 1836 Britain, down to 0 with no authority to spare
+(the owner, 2026-12-01). In a 64-year AI run (save read on 2026-12-01), 8 of the 16 campaigns' laws read 0.05 or below
+to advance (two 0.05, one 0.012, five 0, three of those 0 to stall too), the rest 0.07 to 0.50. Every other source of
+the modifier should move every law's reading in its country the same way (not yet read in game): a law event's modifier
+(+0.05 to +0.25 while it lasts), a power bloc's Ideological Union headquarters (+0.1), an amendment or a ministry's or
+law event's stall modifier (−0.05 to −0.15), vanilla's `modifier_angered_minorities_with_nationalism` (−1). A rule that
+weighs laws by this chance should treat a reading at or below the bonus as no backing rather than a small chance (a campaign for such a law
+never ripens) and tie its line to the modifier's: Private Actors' law picks skip it (`te_pa_law_pick_floor`, which
+`test_gen_private_actors.py` holds equal to `legislative_efficiency`'s success line) and score the rest by side times
+chance (`te_pa_gen_try_chance`).
+
+## Vanilla 1.15.3 Loads 70,000 Scripted Effects Without a Hang; 1.15.2 Hung at 8,190
+
+On vanilla 1.15.2 every top-level definition under `common/scripted_effects/` was drawn from one fixed budget, shared
+by vanilla and every loaded mod, and past about 8,190 the game never finished loading. On 1.15.3 no such line was
+found up to 70,000, ten times what vanilla and the mod define. So scripted effects are no longer scarce. The old line
+still matters in two ways: past it the mod does not load on 1.15.2, and a patch could bring a line back. (Until
+2026-12-01 this section was "The Game Hangs on Load Once Vanilla and Its Mods Define About 8,190 Scripted Effects",
+the name that comments in script and generators written under the line still cite.)
+
+**1.15.2: the line (2026-11-30).** The load stopped right after the log's game-rules line (`Duplicated key
+free_construction will not be created from file: common/game_rules/00_game_rules.txt`), the process was "Not
+Responding" with a few cores busy and its memory flat, and nothing was logged. A healthy load reaches the engine's
+`Flag '…' is set but is never used` lines about fifteen seconds after that line. Measured in the running game,
+counting `name = {` at the top level of every file in the folder: vanilla had 1,382, the mod 6,783, and the QA
+harness's overlay added 34. A total of **8,189 loaded and 8,190 hung**, which is 8,192 less whatever two the counter
+misses. What was ruled out along the way:
+
+- **It was the count, not the content.** With one 68-effect file emptied the build loaded; with every body in that
+  file blanked and the names kept it hung; with the file emptied and 58 empty dummy effects added it loaded, with 59
+  it hung, and it made no difference whether the dummies went into that file or were appended to another.
+- **It was scripted effects only.** 900 extra scripted triggers, taking triggers past 8,192, loaded; the mod's script
+  values number 28,000.
+- **A parameterized effect counts once**, however many argument sets call it: the mod's 1,536 parameterized effects
+  were already being called with more than 22,000 distinct sets of literal arguments while it loaded.
+
+CI and the offline audits could not see it: the merge that crossed the line (#2185) was green everywhere, and six
+hours went into its script before a file of dummies showed that any 68 effects would do the same.
+
+**1.15.3: no line up to 70,000 (2026-12-01, #2237).** Five harness sessions, each a fresh 1836 game as Great Britain
+with the deployed mod (`main` at `00608bd86`: vanilla 1,383 and the mod 5,731), the harness's overlay (32), three
+setups, and a throwaway mod of dummy effects that brought the total to the figure. Each dummy had a body of its own
+(`te_hang_probe_NNNNN = { set_global_variable = { name = te_hang_probe_ran value = N+1 } }`), and a setup called a
+spread of them by name and logged what ran:
+
+| Total | Dummies | Start (launch to a made save) | Dummies called, each ran its own body | The mod's own effects | Marker through `read` |
+|---:|---:|---|---|---|---|
+| 7,200 | 51 | 5 min 44 s | 0, 12, 25, 38, 50 | ok | 42 |
+| 8,195 | 1,046 | 5 min 09 s | 0, 261, 523, 784, 1038, 1044, 1045 | ok | 42 |
+| 16,390 | 9,241 | 4 min 41 s | 0, 1038, 1044, 2310, 4620, 6930, 9232, 9238, 9240 | ok | 42 |
+| 40,000 | 32,851 | 4 min 40 s | 0, 1038, 1044, 8212, 9232, 9238, 16425, 24638, 32850 | ok | 42 |
+| 70,000 | 62,851 | 4 min 22 s | 0, 1038, 1044, 9232, 9238, 15712, 31425, 47138, 58384, 58390, 62850 | ok | 42 |
+
+The dummies called sit on either side of the old line (1038 to 1045 bring the total across 8,190), of 2^14 (9232 to
+9240) and of 2^16 (58384 to 58390), and include the last: every one ran its own body, so effects past the old line
+are compiled and dispatch rightly. Eleven of the mod's own Private Actors effects, run on a firm and read back, gave
+the expected figures at every size; the throwaway mod's script value read 42 through the harness's `read`; and starts
+were no slower with more effects (the first is the slowest, as the first launch of an evening is). Nothing hung, so
+the harness's hung-load paths (`load_hung`, `stop --force` ending a hung load) are still unseen live.
+
+**Writing script.** A family of effects that differ only in a key (one per site, culture, class or good) is still
+best written as one effect that takes the key as a parameter, `sr_site_sync = { KEY = titan }` rather than forty
+`sr_site_sync_<site>`, and a generator still writes the parameterized form: one body is easier to read, change and
+test than forty copies. That is the reason now, not the load. The same holds for a *wrapper*, an effect whose whole
+body is one call of another with fixed arguments (`st_res_increase_grain_rate_effect = { st_res_increase_rate_base =
+{ GOOD = grain } }`): its callers can make that call themselves. Keep one that another effect takes by name
+(`nd_loose_on_each_suspect = { EFFECT = nd_loose_ask_one }`), and one reached through a name built from a parameter
+whose other values are real effects (`gm_state_offer_skins_$AXIS$`). The folds made under the 1.15.2 line stand: the
+Space Race's generated per-site effects from 1,492 to 892 (#2199, with a script that proved each converted body equal
+to the one it replaced for every site), and 101 wrappers and the solar colonies' 120 choice effects into two (#2204).
+The comments in script and generators that give the line as the reason for a shape record why it was made then.
+
+**Game versions.** The line was a property of 1.15.2's engine, not of the script. Once vanilla, the mod and the
+harness together pass 8,190, the mod no longer loads on a game older than 1.15.3; `.metadata/metadata.json` names
+1.15.3, and `scripts/analysis/scripted_effect_budget.py` says so in its report from that point on. A later patch could
+bring a line back, so after each one, once the total is past 8,190, `docs/guides/vanilla_patch_runbook.md` § 6b asks
+for one probe session at the current total plus a margin before anything else is trusted.
+
+**The tools.** `scripts/analysis/scripted_effect_budget.py` counts the mod against a budget that is now the edge of
+what was measured (70,000, less vanilla, the harness and a reserve for other mods); `--check` is preflight's
+`effect-count`, a guard against a generator that writes one effect per entity and runs away rather than a known
+limit, and `--families` lists the families whose bodies are identical apart from the key
+(`test_scripted_effect_budget.py` holds each figure to its source and re-counts vanilla wherever the game is
+installed). `scripts/analysis/effect_ceiling_probe.py` writes the throwaway mod for a total and prints one harness
+session a total, the method of the table above. The QA harness counts each run before it launches
+(`game_qa/effects.py`: refused `effect_ceiling` past 70,000) and ends a load that stops after the game-rules line by
+itself (`game_qa/loadwatch.py`: `load_hung` once neither log has grown for 120 s, #2193). A load that stops there on
+1.15.3 with fewer than 70,000 effects has another cause: the log-triage lessons, "A load that stops right after the
+game-rules line".
+
+## Comparing Two Scopes of Different Types Logs a Script Error Each Time; Test the Kind First (Read in Game, 2026-12-01)
+
+`=` and `?=` between two scopes of different types (a political movement and a company, a country and a lobby) are not
+a quiet false: each evaluation logs `Script system error! Error: Left side and right side during comparison were of
+different types (left was 'political_movement', right was 'company')`, and a script value a panel reads every frame
+logs it every frame. The Private Actors chassis met it once movement actors wrote ledger lines beside the firms':
+`te_pa_page_recent_n`, the firm's page's count of its own lines, compared each line's `te_pa_l_actor` with the row's
+firm and logged 192 lines in a few seconds with a firm's page open. A list that holds more than one type, or a variable
+that can, tests the kind before the comparison, in the same limit (a limit stops at its first false line): the ledger's
+walks put `var:te_pa_l_akind ?= 2` (a movement actor's line) or `NOT = { has_variable = te_pa_l_akind }` (a firm's), or
+a verb only one kind writes, before `var:te_pa_l_actor ?= ...`. `?=` does not help: it guards an unset left side, not
+a type. `pa_actor_reach.py`'s `ledger_compare_findings` (in `test_pa_actor_reach.py`) fails on a ledger walk that
+compares a line's actor before its kind or a firm-only verb, or its target before its verb. The lobby-appeasement
+wrapper's `THIS` (§ "`change_appeasement`'s `appeasement_special_events_*` Factor Names the Event, Not the Sign")
+was the same error.
+
+## A mesh's texture is found by file name anywhere under `gfx/models/`, so a mod texture needs a name vanilla doesn't use
+
+An `.asset`'s `texture_diffuse = "x.dds"` is not a path relative to the asset: vanilla's destroyer asset
+(`navy_modular/destroyer/`) names `flag_wrinkles_diffuse.dds`, which is in `gfx/models/utility/`, and
+`damage_metal.dds`, in `gfx/models/debug/naval/`, and the game draws both. A mod model can therefore name vanilla's
+flag and hull-damage textures bare, and gives each texture of its own a `te_` name no vanilla file has, so the two
+can't be confused. `test_ship_models.py` checks that the mod's ship-model textures exist under those names and that
+each `meshsettings` name equals a sub-mesh of its `.mesh`; the pipeline is `docs/guides/ship_models.md` (#2228,
+2026-12-01).

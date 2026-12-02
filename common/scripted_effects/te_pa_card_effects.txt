@@ -1,0 +1,401 @@
+﻿# Private Actors, the state card (the second pass's Task W3; spec
+# docs/superpowers/specs/2026-11-28-private-actors-second-pass-design.md § 6.6, "The state card", and § 7 fact 4;
+# docs/systems/mod_systems/private_actors.md). The owner: "(Non-secret) holdings need to be viewable from the state view
+# and its impacts need to be clearer." What a state holds of the firms, for its Overview (te_state_pa_card,
+# gui/te_state_panel_widgets.gui): a line a holding the state can know of, each a script container on the state's list
+# te_pa_st_cards, rebuilt by its owner's te_pa_cards_refresh. It describes and asks nothing (gui_style_guide.md rule 5),
+# so it is stored; the line's buttons read live, through their scripted GUIs.
+#
+# A line (a container: tag te_pa_card, parent its state, so it goes with the state):
+#   te_pa_k_kind     1 the works (the firm's seat, § 4.5), 2 foundation, 3 company town (mild), 4 company town (harsh),
+#                    5 laboratory, 6 concession, 7 trading post, 8 headquarters (the firm's te_pa_hq_state, which
+#                    te_pa_read_seat writes at its turn, unset while none was found: one line, kind 8, where it is the
+#                    works' state too, as te_pa_seat_hq says)
+#   te_pa_k_firm     the company; unset for a foreign firm's concession kept quietly (te_pa_cn_is_quiet: its home
+#                    believes it closed, so it reads "a foreign firm", as the host's Abroad row does) and for a
+#                    foundation or a trading post whose firm is gone
+#   te_pa_k_home     the firm's country; unset with te_pa_k_firm
+#   te_pa_k_head     1 on the first line of its firm in the state: the GUI draws the firm's name over it
+#   te_pa_k_str      the holding's strength, 0-100 (0 for the works and the headquarters)
+#   te_pa_k_v1, _v2  its two effects on this state as its modifier applies them at that strength
+#                    (te_pa_card_values.txt), 0 where it has no second; the works' and headquarters' first is the
+#                    relief works there while the firm's relief line runs
+#   te_pa_k_trouble  a concession's Trouble, 0 otherwise
+#   te_pa_k_cost     what a concession costs its host a week: its slot's privilege (te_pa_c<N>_pw, the Concessions
+#                    track's C3, through te_pa_ab_pw), 0 for every other line
+#   te_pa_ab_*       a concession's Abroad row fields (te_pa_ab_row_fill), so the Abroad row's Inquire and Expel
+#                    (te_pa_ab_inquire_sgui, te_pa_ab_expel_sgui) take the line as their te_pa_ab_row unchanged, and
+#                    the line's hover is the Abroad row's (te_pa_ab_row_tt)
+# The state: te_pa_st_cards (the list), te_pa_st_cards_by (the country whose refresh made it), te_pa_st_cards_q (the
+# month it was made). The global list te_pa_card_states indexes the states holding a list, so a refresh and the
+# teardown never walk every state.
+#
+# Which states list what. A country's own firms' holdings in its own states (works, headquarters, foundation, town,
+# laboratory, and a trading post, which stands on the home's colony state); a foreign firm's concession in the host's
+# state, from the slot variables, with the host's buttons. A country's own firm's concession abroad lists in its host's
+# state, never in the home's.
+#
+# Secrecy (§ 4.6): no secret holding is a line. A cartel and a captured regulator are the country's, on no state; a
+# harsh town a secret strikebreaking would found is owed, not built (te_pa_sb_town_owed, te_pa_workforce_effects.txt);
+# a concession kept quietly names no firm and no home. The refresh reads nothing a secret holding keeps.
+#
+# Rebuilt at each quarter (te_pa_quarter) and after the three clicks that change a line at once: Expel and Inquire on a
+# foreign concession (te_pa_cmd_expel, te_pa_cmd_inquire) and Break the Town (te_pa_sa_break_town_sgui), behind a
+# click-only marker (te_pa_cards_refresh_click). A firm's clear drops its lines at the next refresh; meanwhile the card
+# draws a line whose company is gone as "A Former Firm", as it does a holding no firm keeps up. The teardown (the rule
+# off) destroys every state's lines.
+#
+# Self-check state_card_list (§ 7 fact 4): armed at a refresh, read a month on (te_pa_debug_effects.txt).
+
+# ---------------------------------------------------------------------------
+# The refresh (country scope)
+# ---------------------------------------------------------------------------
+
+# Country scope. The lines this country made, and any in its states, go; then each holding in its states that the state
+# can know of is a line again: its firms' own (in the order te_pa_k_head assumes), a foundation that outlived its firm,
+# a trading post, a foreign firm's concession.
+te_pa_cards_refresh = {
+	save_scope_as = te_pa_k_c
+	te_pa_cards_clear = yes
+	every_company = {
+		limit = { has_variable = te_pa_init }
+		te_pa_k_firm_lines = yes
+	}
+	# A foundation its firm stopped writing (§ 5.5: it outlasts its firm, decaying alone), whose firm is gone.
+	if = {
+		limit = { has_global_variable_list = te_pa_found_states }
+		every_in_global_list = {
+			variable = te_pa_found_states
+			limit = {
+				owner ?= scope:te_pa_k_c
+				has_variable = te_pa_st_found_str
+				var:te_pa_st_found_str > 0
+				te_pa_st_found_age > te_pa_found_stale_months
+				NOT = { te_pa_k_found_claimed = yes }
+			}
+			te_pa_k_orphan_line = yes
+		}
+	}
+	if = {
+		limit = { has_global_variable_list = te_pa_post_states }
+		every_in_global_list = {
+			variable = te_pa_post_states
+			limit = {
+				owner ?= scope:te_pa_k_c
+				has_variable = te_pa_st_post_str
+				var:te_pa_st_post_str > 0
+			}
+			te_pa_k_post_line = yes
+		}
+	}
+	if = {
+		limit = { has_global_variable_list = te_pa_concession_states }
+		every_in_global_list = {
+			variable = te_pa_concession_states
+			limit = { owner ?= scope:te_pa_k_c }
+			te_pa_k_cn_line = { N = 1 }
+			te_pa_k_cn_line = { N = 2 }
+		}
+	}
+	# § 7 fact 4's self-check: the first state given lines, read a month on.
+	if = {
+		limit = {
+			NOT = { has_global_variable = te_pa_sc_card_done }
+			NOT = { has_global_variable = te_pa_sc_card_armed }
+			has_global_variable_list = te_pa_card_states
+		}
+		random_in_global_list = {
+			variable = te_pa_card_states
+			limit = { var:te_pa_st_cards_by ?= scope:te_pa_k_c }
+			te_pa_debug_card_arm = yes
+		}
+	}
+}
+
+# Country scope, a player's click (te_pa_cmd_expel, te_pa_cmd_inquire, te_pa_sa_break_town_sgui). The refresh behind a
+# click-only marker: a button's tooltip walks its effect every frame and writes nothing, so the marker is unset there
+# and the walk skips the refresh (scripting_best_practices.md, "An Option's Tooltip Walks Its Effects"). An armed
+# state_card_list check is disarmed first: its guard compares the month the lines were made, which a click in the
+# arming month leaves as it was while it remakes the lines, so the read would count the click's lines against the
+# arm's. The refresh arms it again on the lines it makes.
+te_pa_cards_refresh_click = {
+	set_variable = te_pa_k_click
+	if = {
+		limit = { has_variable = te_pa_k_click }
+		remove_variable = te_pa_k_click
+		if = {
+			limit = {
+				has_global_variable = te_pa_sc_card_armed
+				NOT = { has_global_variable = te_pa_sc_card_done }
+			}
+			te_pa_debug_card_disarm = yes
+		}
+		te_pa_cards_refresh = yes
+	}
+}
+
+# Country scope (scope:te_pa_k_c this country). The lines its last refresh made, and any in a state it holds now that a
+# former owner's made, go, and their states leave the index.
+te_pa_cards_clear = {
+	if = {
+		limit = { has_global_variable_list = te_pa_card_states }
+		every_in_global_list = {
+			variable = te_pa_card_states
+			limit = {
+				OR = {
+					var:te_pa_st_cards_by ?= scope:te_pa_k_c
+					owner ?= scope:te_pa_k_c
+				}
+			}
+			add_to_temporary_list = te_pa_k_clear_states
+		}
+		every_in_list = {
+			list = te_pa_k_clear_states
+			te_pa_k_state_clear = yes
+		}
+		every_in_list = {
+			list = te_pa_k_gone
+			destroy_container = yes
+		}
+	}
+}
+
+# Country scope, te_pa_teardown (the rule switched off). Every state's lines go and the index with them, once for the
+# world: the first country's teardown takes them all, and the next finds no index. The holdings' own records stay on the
+# states and the firms, so the rule back on lists them again at each country's next quarter.
+te_pa_cards_teardown = {
+	if = {
+		limit = { has_global_variable_list = te_pa_card_states }
+		every_in_global_list = {
+			variable = te_pa_card_states
+			add_to_temporary_list = te_pa_k_clear_states
+		}
+		every_in_list = {
+			list = te_pa_k_clear_states
+			te_pa_k_state_clear = yes
+		}
+		every_in_list = {
+			list = te_pa_k_gone
+			destroy_container = yes
+		}
+		clear_global_variable_list = te_pa_card_states
+	}
+}
+
+# State scope. Its lines onto the temporary list te_pa_k_gone, which the caller destroys once every state is cleared
+# (a list is never edited while it is walked); its list and marks go, and it leaves the index.
+te_pa_k_state_clear = {
+	if = {
+		limit = { has_variable_list = te_pa_st_cards }
+		every_in_list = {
+			variable = te_pa_st_cards
+			add_to_temporary_list = te_pa_k_gone
+		}
+		clear_variable_list = te_pa_st_cards
+	}
+	te_pa_drop = { VAR = te_pa_st_cards_by }
+	te_pa_drop = { VAR = te_pa_st_cards_q }
+	if = {
+		limit = { has_global_variable_list = te_pa_card_states }
+		remove_list_global_variable = { name = te_pa_card_states target = this }
+	}
+}
+
+# ---------------------------------------------------------------------------
+# The lines
+# ---------------------------------------------------------------------------
+
+# Company scope, a firm of scope:te_pa_k_c. Its headquarters and works, its foundation, its company town and its
+# laboratory, each in its state while the country holds that state, in this order: a firm's lines in one state stand
+# together under its name (te_pa_k_head_*).
+te_pa_k_firm_lines = {
+	save_scope_as = te_pa_k_line_firm
+	scope:te_pa_k_c = { save_scope_as = te_pa_k_line_home }
+	# The real headquarters (te_pa_hq_state, te_pa_read_seat's; unset where the turn found none, or before the firm's
+	# first turn on this build): read once, so a firm with none draws no line.
+	clear_saved_scope = te_pa_k_hq
+	var:te_pa_hq_state ?= { save_scope_as = te_pa_k_hq }
+	scope:te_pa_k_hq ?= {
+		if = {
+			limit = { owner ?= scope:te_pa_k_c }
+			te_pa_k_add = { KIND = 8 STR = 0 V1 = te_pa_k_lift_v1 V2 = 0 TROUBLE = 0 HEAD = 1 }
+		}
+	}
+	# The works: the seat, but not the capital for want of a state with its buildings, and not a second line where the
+	# headquarters stand.
+	if = {
+		limit = { NOT = { var:te_pa_seat_fallback ?= 1 } }
+		var:te_pa_seat ?= {
+			if = {
+				limit = {
+					owner ?= scope:te_pa_k_c
+					NOT = { te_pa_k_is_hq = yes }
+				}
+				te_pa_k_add = { KIND = 1 STR = 0 V1 = te_pa_k_lift_v1 V2 = 0 TROUBLE = 0 HEAD = 1 }
+			}
+		}
+	}
+	var:te_pa_found_state ?= {
+		if = {
+			limit = {
+				owner ?= scope:te_pa_k_c
+				has_variable = te_pa_st_found_str
+				var:te_pa_st_found_str > 0
+			}
+			te_pa_k_add = {
+				KIND = 2 STR = te_pa_k_found_str V1 = te_pa_k_found_v1 V2 = te_pa_k_found_v2 TROUBLE = 0
+				HEAD = te_pa_k_head_found
+			}
+		}
+	}
+	var:te_pa_town_state ?= {
+		if = {
+			limit = {
+				owner ?= scope:te_pa_k_c
+				has_variable = te_pa_st_town_str
+				var:te_pa_st_town_str > 0
+			}
+			if = {
+				limit = { var:te_pa_st_town_harsh ?= 1 }
+				te_pa_k_add = {
+					KIND = 4 STR = te_pa_k_town_str V1 = te_pa_k_town_tp V2 = 0 TROUBLE = 0 HEAD = te_pa_k_head_town
+				}
+			}
+			else = {
+				te_pa_k_add = {
+					KIND = 3 STR = te_pa_k_town_str V1 = te_pa_k_town_sol V2 = te_pa_k_town_migration TROUBLE = 0
+					HEAD = te_pa_k_head_town
+				}
+			}
+		}
+	}
+	var:te_pa_lab_state ?= {
+		if = {
+			limit = {
+				owner ?= scope:te_pa_k_c
+				scope:te_pa_k_line_firm = { te_pa_v_lab > 0 }
+			}
+			te_pa_k_add = {
+				KIND = 5 STR = te_pa_k_lab_str V1 = te_pa_k_lab_tp V2 = te_pa_k_lab_research TROUBLE = 0
+				HEAD = te_pa_k_head_lab
+			}
+		}
+	}
+}
+
+# State scope, a foundation no firm of its country holds any longer: its line, with no firm.
+te_pa_k_orphan_line = {
+	clear_saved_scope = te_pa_k_line_firm
+	clear_saved_scope = te_pa_k_line_home
+	clear_saved_scope = te_pa_k_hq
+	te_pa_k_add = { KIND = 2 STR = te_pa_k_found_str V1 = te_pa_k_found_v1 V2 = te_pa_k_found_v2 TROUBLE = 0 HEAD = 1 }
+}
+
+# State scope, a trading post on its home's colony state (scope:te_pa_k_c its home, the state's owner). Its firm is the
+# home's firm of the post's type; with none (it decays alone, § Abroad), the line has no firm.
+te_pa_k_post_line = {
+	save_scope_as = te_pa_k_post_st
+	clear_saved_scope = te_pa_k_line_firm
+	clear_saved_scope = te_pa_k_line_home
+	clear_saved_scope = te_pa_k_hq
+	scope:te_pa_k_c = {
+		random_company = {
+			limit = { te_pa_k_is_post_firm = yes }
+			save_scope_as = te_pa_k_line_firm
+		}
+	}
+	if = {
+		limit = { exists = scope:te_pa_k_line_firm }
+		scope:te_pa_k_c = { save_scope_as = te_pa_k_line_home }
+	}
+	te_pa_k_add = { KIND = 7 STR = te_pa_k_post_str V1 = te_pa_k_post_v1 V2 = 0 TROUBLE = 0 HEAD = te_pa_k_head_post }
+}
+
+# State scope, a concession slot N in a state of scope:te_pa_k_c's (the host). A foreign firm's concession here: its
+# line, with the Abroad row's fields for the host's Inquire and Expel. One kept quietly names no firm and no home ("a
+# foreign firm"). Its figures are read with the slot loaded (te_pa_cn_load), as its quarter reads them.
+te_pa_k_cn_line = {
+	if = {
+		limit = {
+			has_variable = te_pa_c$N$_str
+			var:te_pa_c$N$_str > 0
+			NOT = { var:te_pa_c$N$_home ?= scope:te_pa_k_c }
+		}
+		save_scope_as = te_pa_ab_row_state
+		clear_saved_scope = te_pa_k_line_firm
+		clear_saved_scope = te_pa_k_line_home
+		clear_saved_scope = te_pa_k_hq
+		if = {
+			limit = { NOT = { te_pa_cn_is_quiet = { N = $N$ } } }
+			var:te_pa_c$N$_firm ?= { save_scope_as = te_pa_k_line_firm }
+			var:te_pa_c$N$_home ?= { save_scope_as = te_pa_k_line_home }
+		}
+		te_pa_cn_load = { N = $N$ }
+		# The Concessions track's C4: its figure is the draw the state pulse applies, so only while the slot draws; C7:
+		# and not for a firm type whose concession draws for no building group (its modifier carries no draw line).
+		if = {
+			limit = {
+				te_pa_cn_draws = { N = $N$ }
+				NOT = { te_pa_gen_cn_type_drawless = { VAR = te_pa_c$N$_type } }
+			}
+			set_variable = { name = te_pa_cn_w_draws value = 1 }
+		}
+		te_pa_k_add = { KIND = 6 STR = te_pa_v_cn_w_str V1 = te_pa_k_cn_v1 V2 = 0 TROUBLE = te_pa_v_cn_w_trouble HEAD = 1 }
+		te_pa_cn_unload = yes
+		scope:te_pa_k_new ?= { te_pa_ab_row_fill = { N = $N$ } }
+		# C7: its cost to the host a week is its privilege, the row's copy of the slot's.
+		scope:te_pa_k_new ?= { set_variable = { name = te_pa_k_cost value = var:te_pa_ab_pw } }
+	}
+}
+
+# State scope (scope:te_pa_k_c the country making its cards; scope:te_pa_k_line_firm and scope:te_pa_k_line_home the
+# line's firm and home, each when it has one). A line of KIND on this state's list: its strength, its two figures and
+# its Trouble from the named values STR, V1, V2 and TROUBLE, and HEAD (1 for the first line of its firm here), each
+# read in this state and staged on it, as a container's scope can't read a state's script value; the state joins the
+# index once. A line always gets its cost, 0 until the Concessions track writes it.
+te_pa_k_add = {
+	save_scope_as = te_pa_k_st
+	set_variable = { name = te_pa_k_s_str value = $STR$ }
+	set_variable = { name = te_pa_k_s_v1 value = $V1$ }
+	set_variable = { name = te_pa_k_s_v2 value = $V2$ }
+	set_variable = { name = te_pa_k_s_trouble value = $TROUBLE$ }
+	set_variable = { name = te_pa_k_s_head value = $HEAD$ }
+	clear_saved_scope = te_pa_k_new
+	create_container = {
+		tags = { te_pa_card }
+		parent = scope:te_pa_k_st
+		save_scope_as = te_pa_k_new
+	}
+	if = {
+		limit = { exists = scope:te_pa_k_new }
+		scope:te_pa_k_new = {
+			set_variable = { name = te_pa_k_kind value = $KIND$ }
+			set_variable = { name = te_pa_k_str value = scope:te_pa_k_st.var:te_pa_k_s_str }
+			set_variable = { name = te_pa_k_v1 value = scope:te_pa_k_st.var:te_pa_k_s_v1 }
+			set_variable = { name = te_pa_k_v2 value = scope:te_pa_k_st.var:te_pa_k_s_v2 }
+			set_variable = { name = te_pa_k_trouble value = scope:te_pa_k_st.var:te_pa_k_s_trouble }
+			set_variable = { name = te_pa_k_head value = scope:te_pa_k_st.var:te_pa_k_s_head }
+			set_variable = { name = te_pa_k_cost value = 0 }
+			if = {
+				limit = { exists = scope:te_pa_k_line_firm }
+				set_variable = { name = te_pa_k_firm value = scope:te_pa_k_line_firm }
+			}
+			if = {
+				limit = { exists = scope:te_pa_k_line_home }
+				set_variable = { name = te_pa_k_home value = scope:te_pa_k_line_home }
+			}
+		}
+		add_to_variable_list = { name = te_pa_st_cards target = scope:te_pa_k_new }
+		set_variable = { name = te_pa_st_cards_by value = scope:te_pa_k_c }
+		set_variable = { name = te_pa_st_cards_q value = te_history_month_index }
+		if = {
+			limit = { NOT = { is_target_in_global_variable_list = { name = te_pa_card_states target = this } } }
+			add_to_global_variable_list = { name = te_pa_card_states target = this }
+		}
+	}
+	te_pa_drop = { VAR = te_pa_k_s_str }
+	te_pa_drop = { VAR = te_pa_k_s_v1 }
+	te_pa_drop = { VAR = te_pa_k_s_v2 }
+	te_pa_drop = { VAR = te_pa_k_s_trouble }
+	te_pa_drop = { VAR = te_pa_k_s_head }
+}

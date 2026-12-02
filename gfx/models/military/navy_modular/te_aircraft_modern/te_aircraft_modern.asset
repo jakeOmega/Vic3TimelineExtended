@@ -1,0 +1,120 @@
+﻿# Naval aircraft attachments (GitHub issue #2228). Built by
+# scripts/ship_models/build_ship_model.py aircraft_modern: the .mesh and .dds files beside this
+# one are its output. Static parts on one atlas, drawn at 20 m to the unit; ships mount them
+# with disabled = yes, so the entities carry no states. Each mesh has a "gun" locator at the
+# nose because the build gives every attachment one; nothing fires from it.
+
+# A Seahawk-type naval helicopter, rotor spread.
+pdxmesh = {
+	name = "te_helicopter_mesh"
+	file = "te_helicopter.mesh"
+
+	meshsettings = {
+		name = "LOD_Group|LOD_0|te_helicopter_0"
+		index = 0
+		texture_diffuse = "te_naval_aircraft_modern_diffuse.dds"
+		texture_normal = "te_naval_aircraft_modern_normal.dds"
+		texture_specular = "te_naval_aircraft_modern_properties.dds"
+		texture = { file = "te_naval_aircraft_modern_colormask.dds" index = 6 }
+		shader = "standard"
+		additional_shader_defines = { "UNIT_COLOR" }
+		shader_file = "gfx/FX/pdxmesh.shader"
+	}
+}
+
+entity = {
+	name = "te_helicopter_entity"
+	pdxmesh = "te_helicopter_mesh"
+}
+
+# An F-35C-type carrier fighter, wings spread.
+pdxmesh = {
+	name = "te_jet_fighter_mesh"
+	file = "te_jet_fighter.mesh"
+
+	meshsettings = {
+		name = "LOD_Group|LOD_0|te_jet_fighter_0"
+		index = 0
+		texture_diffuse = "te_naval_aircraft_modern_diffuse.dds"
+		texture_normal = "te_naval_aircraft_modern_normal.dds"
+		texture_specular = "te_naval_aircraft_modern_properties.dds"
+		texture = { file = "te_naval_aircraft_modern_colormask.dds" index = 6 }
+		shader = "standard"
+		additional_shader_defines = { "UNIT_COLOR" }
+		shader_file = "gfx/FX/pdxmesh.shader"
+	}
+}
+
+entity = {
+	name = "te_jet_fighter_entity"
+	pdxmesh = "te_jet_fighter_mesh"
+}
+
+# A Hellcat-type carrier fighter, tail down on its tailwheel.
+pdxmesh = {
+	name = "te_prop_fighter_mesh"
+	file = "te_prop_fighter.mesh"
+
+	meshsettings = {
+		name = "LOD_Group|LOD_0|te_prop_fighter_0"
+		index = 0
+		texture_diffuse = "te_naval_aircraft_modern_diffuse.dds"
+		texture_normal = "te_naval_aircraft_modern_normal.dds"
+		texture_specular = "te_naval_aircraft_modern_properties.dds"
+		texture = { file = "te_naval_aircraft_modern_colormask.dds" index = 6 }
+		shader = "standard"
+		additional_shader_defines = { "UNIT_COLOR" }
+		shader_file = "gfx/FX/pdxmesh.shader"
+	}
+}
+
+entity = {
+	name = "te_prop_fighter_entity"
+	pdxmesh = "te_prop_fighter_mesh"
+}
+
+# A medium fixed-wing drone with a pusher propeller.
+pdxmesh = {
+	name = "te_uav_mesh"
+	file = "te_uav.mesh"
+
+	meshsettings = {
+		name = "LOD_Group|LOD_0|te_uav_0"
+		index = 0
+		texture_diffuse = "te_naval_aircraft_modern_diffuse.dds"
+		texture_normal = "te_naval_aircraft_modern_normal.dds"
+		texture_specular = "te_naval_aircraft_modern_properties.dds"
+		texture = { file = "te_naval_aircraft_modern_colormask.dds" index = 6 }
+		shader = "standard"
+		additional_shader_defines = { "UNIT_COLOR" }
+		shader_file = "gfx/FX/pdxmesh.shader"
+	}
+}
+
+entity = {
+	name = "te_uav_entity"
+	pdxmesh = "te_uav_mesh"
+}
+
+# An Osprey-type tiltrotor, nacelles up.
+pdxmesh = {
+	name = "te_tiltrotor_mesh"
+	file = "te_tiltrotor.mesh"
+
+	meshsettings = {
+		name = "LOD_Group|LOD_0|te_tiltrotor_0"
+		index = 0
+		texture_diffuse = "te_naval_aircraft_modern_diffuse.dds"
+		texture_normal = "te_naval_aircraft_modern_normal.dds"
+		texture_specular = "te_naval_aircraft_modern_properties.dds"
+		texture = { file = "te_naval_aircraft_modern_colormask.dds" index = 6 }
+		shader = "standard"
+		additional_shader_defines = { "UNIT_COLOR" }
+		shader_file = "gfx/FX/pdxmesh.shader"
+	}
+}
+
+entity = {
+	name = "te_tiltrotor_entity"
+	pdxmesh = "te_tiltrotor_mesh"
+}

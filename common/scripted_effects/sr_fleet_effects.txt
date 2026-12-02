@@ -646,6 +646,23 @@ sr_fl_tick_alerts = {
 			}
 		}
 		sr_earth_alert_step = yes
+		sr_earth_inbound_note = yes
+	}
+}
+
+# Country scope, a player, each tick after its Earth alert: the tick the first
+# fleet of a power at war with us in flight to Earth lands
+# (sr_loc_hostile_inbound_first_earth), or nothing with none. The top-bar alert
+# sr_earth_fleet_inbound (te_space_race_alerts.txt) reads it, since an alert's
+# `valid` runs on drawn frames and cannot walk the fleet powers.
+sr_earth_inbound_note = {
+	if = {
+		limit = { sr_loc_hostile_inbound_count_earth > 0 }
+		set_variable = { name = sr_earth_inbound_first value = sr_loc_hostile_inbound_first_earth }
+	}
+	else_if = {
+		limit = { has_variable = sr_earth_inbound_first }
+		remove_variable = sr_earth_inbound_first
 	}
 }
 
@@ -1220,7 +1237,7 @@ sr_site_garrison_take_effect = {
 	sr_site_aut_add_at = { KEY = $KEY$ }
 }
 
-# Called from sr_site_transfer_<key> (global scope, scope:sr_site_to_<key> and,
+# Called from sr_site_transfer (global scope, scope:sr_site_to_<key> and,
 # for a treaty, scope:sr_site_from_<key> saved). Marines stay with the world
 # when the new holder is their owner's ally; otherwise they come home; a dead
 # holder's are lost. While it is occupied they are the occupier's, and stay.
@@ -1419,7 +1436,7 @@ sr_site_debug_occupy_at = {
 	if = {
 		limit = { has_global_variable = sr_site_occupier_$KEY$ }
 		sr_site_end_occupation_quiet = { KEY = $KEY$ }
-		sr_site_sync_$KEY$ = yes
+		sr_site_sync = { KEY = $KEY$ }
 	}
 	else_if = {
 		limit = { any_country = { has_war_with = root } }
@@ -1430,7 +1447,7 @@ sr_site_debug_occupy_at = {
 			save_temporary_scope_as = sr_debug_occupier
 		}
 		set_global_variable = { name = sr_site_occupier_$KEY$ value = scope:sr_debug_occupier }
-		sr_site_sync_$KEY$ = yes
+		sr_site_sync = { KEY = $KEY$ }
 	}
 	sr_sites_refresh_players = yes
 }

@@ -264,13 +264,6 @@ sr_lose_progress_months = {
 	}
 }
 
-# Called when a milestone is completed: the widget's statuses follow at once
-# (per-JE vars cleaned in the per-milestone effect). Its cost and funding
-# modifiers need nothing: the entry declares them, and it closes now.
-sr_complete_milestone_effect = {
-	sr_refresh_milestone_statuses = yes
-}
-
 # Notify all countries about a space race milestone achievement
 # Scope: Country that achieved the milestone
 # $MILESTONE$ = suborbital, orbital, moon_landing, probe, moon_base, mars_landing, interstellar_probe
@@ -362,7 +355,9 @@ sr_complete_milestone_effect_base = {
 	if = { limit = { has_variable = sr_safe_$MILESTONE$ } remove_variable = sr_safe_$MILESTONE$ }
 	if = { limit = { has_variable = sr_ambitious_$MILESTONE$ } remove_variable = sr_ambitious_$MILESTONE$ }
 	if = { limit = { has_variable = sr_progress_$MILESTONE$ } remove_variable = sr_progress_$MILESTONE$ }
-	sr_complete_milestone_effect = yes
+	# The widget's statuses follow at once. Its cost and funding modifiers need
+	# nothing: the entry declares them, and it closes now.
+	sr_refresh_milestone_statuses = yes
 }
 
 # Adds the reward modifier and nothing else. Keep it that way:
@@ -732,28 +727,16 @@ sr_count_setback_base = {
 	change_variable = { name = sr_$MILESTONE$_setbacks add = 1 }
 }
 
-# --- Concrete per-milestone wrappers (kept as named entry points) ------------
-
-sr_complete_suborbital_effect       = { sr_complete_milestone_effect_base = { MILESTONE = suborbital       } }
-sr_complete_orbital_effect          = { sr_complete_milestone_effect_base = { MILESTONE = orbital          } }
-sr_complete_moon_landing_effect     = { sr_complete_milestone_effect_base = { MILESTONE = moon_landing     } }
-sr_complete_probe_effect            = { sr_complete_milestone_effect_base = { MILESTONE = probe            } }
-sr_complete_mars_landing_effect     = { sr_complete_milestone_effect_base = { MILESTONE = mars_landing     } }
-
-# Interstellar probe is the same shape but additionally raises the
+# --- Per-milestone completion ---------------------------------------------------
+# Each milestone's entry calls sr_complete_milestone_effect_base with its
+# MILESTONE, and its event's options sr_apply_milestone_reward_base: no wrapper
+# per milestone, since every scripted effect counts against the engine's load
+# ceiling. The Interstellar Probe keeps its own, which also raises the
 # sr_probe_launched flag used by downstream colony-establishment logic.
 sr_complete_interstellar_probe_effect = {
 	set_variable = { name = sr_probe_launched value = yes }
 	sr_complete_milestone_effect_base = { MILESTONE = interstellar_probe }
 }
-
-sr_apply_suborbital_reward         = { sr_apply_milestone_reward_base = { MILESTONE = suborbital         } }
-sr_apply_orbital_reward            = { sr_apply_milestone_reward_base = { MILESTONE = orbital            } }
-sr_apply_moon_landing_reward       = { sr_apply_milestone_reward_base = { MILESTONE = moon_landing       } }
-sr_apply_probe_reward              = { sr_apply_milestone_reward_base = { MILESTONE = probe              } }
-sr_apply_moon_base_reward          = { sr_apply_milestone_reward_base = { MILESTONE = moon_base          } }
-sr_apply_mars_landing_reward       = { sr_apply_milestone_reward_base = { MILESTONE = mars_landing       } }
-sr_apply_interstellar_probe_reward = { sr_apply_milestone_reward_base = { MILESTONE = interstellar_probe } }
 
 # --- The first lunar colony (lunar colonization design § 3.6) ------------------
 # The Moon Base milestone is retired (§ 7): the first lunar world a country
@@ -766,7 +749,7 @@ sr_apply_interstellar_probe_reward = { sr_apply_milestone_reward_base = { MILEST
 # (the Program row, Space Powers, the UN count, covert "ahead in space", the
 # Grand Monument) works unchanged. The bookkeeping is
 # sr_complete_milestone_effect_base's record and notice, without its tail
-# (sr_complete_milestone_effect): this runs inside the colonization pulse,
+# (sr_refresh_milestone_statuses): this runs inside the colonization pulse,
 # whose programme goes on. Until #1404 that tail re-posted the cost, which
 # there stacked the cost modifier. The reward is paid by space_race_events.6's
 # option, which plays the day after the founding event. Country scope: the
@@ -1018,7 +1001,12 @@ sr_rivals_estimate_refresh_base = {
 	if = {
 		limit = { has_variable = sr_active_$MILESTONE$ }
 		save_scope_as = sr_rivals_viewer
+		set_variable = { name = sr_rival_hi_$MILESTONE$ value = 0 }
 		# 1. Each rival's offset: drawn if it has none, again a year after.
+		# Then the top of its band as the Rivals row draws it, in progress
+		# points, if the highest yet: sr_rival_hi_<m>, the top-bar alert
+		# sr_rival_may_lead's (te_space_race_alerts.txt), which compares it with
+		# our progress on drawn frames and so cannot walk the rivals itself.
 		every_country = {
 			limit = { sr_is_rival = { MILESTONE = $MILESTONE$ } }
 			if = {
@@ -1028,6 +1016,13 @@ sr_rivals_estimate_refresh_base = {
 			else_if = {
 				limit = { var:sr_fuzz_until_$MILESTONE$ <= te_history_month_index }
 				sr_roll_rival_fuzz = { MILESTONE = $MILESTONE$ }
+			}
+			save_scope_as = sr_rival
+			scope:sr_rivals_viewer = {
+				if = {
+					limit = { var:sr_rival_hi_$MILESTONE$ < sr_rival_hi_points_$MILESTONE$ }
+					set_variable = { name = sr_rival_hi_$MILESTONE$ value = sr_rival_hi_points_$MILESTONE$ }
+				}
 			}
 		}
 		# 2. Every rival's capital, by the open estimate, furthest first. 40 is
@@ -1090,9 +1085,11 @@ sr_own_fuzz_refresh = {
 	sr_power_fuzz_base = { MILESTONE = solar_colonization }
 }
 
-# The viewer's snapshot for a milestone: the list. Scope: the viewer.
+# The viewer's snapshot for a milestone: the list, and the top of the rivals'
+# bands. Scope: the viewer.
 sr_clear_rival_slots = {
 	if = { limit = { has_variable_list = sr_rivals_list_$MILESTONE$ } clear_variable_list = sr_rivals_list_$MILESTONE$ }
+	if = { limit = { has_variable = sr_rival_hi_$MILESTONE$ } remove_variable = sr_rival_hi_$MILESTONE$ }
 }
 
 # --- Display-only: the Space Powers standings --------------------------------

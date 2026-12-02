@@ -11,7 +11,7 @@ What is pinned here:
   ends (te_pa_pr_on_close, from Task 9's close) and with the rule (the teardown), and its refresh is the quarter's;
 - campaign money abroad spends only through te_pa_spend_funds, never through Task 5a's te_pa_campaign_spend, and its
   lines are always secret until exposed, the host's counterintelligence rolling on it;
-- the money of a compensation moves once (treasury, pool, the firm's claim);
+- the money of a compensation moves once (treasury to the firm's Funds);
 - a pledged concession's loss (driven out, expelled, nationalized) opens the redress before Task 9 closes it, and the
   redress presses vanilla's own play types, with its self-check;
 - § 12.2: every effect on another country (relations, Involvement, infamy, plays, claims, momentum and patronage)
@@ -47,7 +47,9 @@ PLAYTEST = "docs/testing/private-actors-playtest.md"
 # The effects that change another country, or a country's standing with another (§ 12.2 rules 1 and 2).
 FOREIGN = {"change_relations", "create_incident", "create_diplomatic_play", "change_infamy", "add_involvement",
            "add_momentum", "add_claim", "te_pa_gen_pat_add", "set_state_owner", "annex", "create_diplomatic_pact",
-           "create_bidirectional_truce", "create_unidirectional_truce"}
+           "create_bidirectional_truce", "create_unidirectional_truce",
+           # the Concessions track's C5: an AI home's government signs the rights it pledged (te_pa_rights_ai_treaty)
+           "create_treaty"}
 # The one ledger writer (plan § Storage).
 LEDGER = "te_pa_ledger_add"
 # Effects with a foreign effect that write no line of their own, each with where the player sees it.
@@ -159,6 +161,33 @@ class KindTest(unittest.TestCase):
             self.assertIn(f"localization_key = te_pa_why_{code}", reasons)
 
 
+class MilitaryTiesTest(unittest.TestCase):
+    """The system reads an alliance or a defensive pact in force through a trigger of its own. The mod's shared one,
+    te_treaty_parties_have_military_ties, is written for a treaty article's can_ratify and reads scope:treaty, the
+    draft being ratified: called from a pulse it logged "Undefined event target 'treaty'" for every treaty binding
+    the two countries and read no ties (seen in game on 2026-11-29: 60 errors in 95 days, from the notices a petition
+    for investment rights sends to the countries concerned)."""
+
+    def test_no_private_actors_file_calls_the_ratifying_trigger(self):
+        for path in sorted((ROOT / "common").rglob("te_pa_*.txt")):
+            code = "\n".join(line.split("#", 1)[0] for line in path.read_text(encoding="utf-8-sig").splitlines())
+            self.assertNotIn("te_treaty_parties_have_military_ties", code, path.name)
+
+    def test_the_systems_own_reads_treaties_in_force_only(self):
+        ties = parse(TRIGGERS)["te_pa_military_ties"][1]
+        self.assertNotIn("scope:treaty", str(ties))
+        treaty = dict(items(ties))["any_scope_treaty"]
+        self.assertEqual(dict(items(treaty))["binds"], "$OTHER$")
+        kinds = {v for k, v in items(dict(items(dict(items(treaty))["any_scope_article"]))["OR"]) if k == "has_type"}
+        self.assertEqual(kinds, {"alliance", "defensive_pact"})
+
+    def test_its_callers_pass_the_other_country(self):
+        used = 0
+        for rel in (TRIGGERS, VALUES):
+            used += len(re.findall(r"te_pa_military_ties = \{ OTHER = [^ }]+ \}", text(rel)))
+        self.assertEqual(used, 4)
+
+
 class AnswersTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -206,7 +235,7 @@ class AnswersTest(unittest.TestCase):
 
     def test_forbid_costs_the_firm_and_opens_the_ladder(self):
         refuse = block(EFFECTS, "te_pa_answer_protection_refuse")
-        self.assertIn("te_pa_conn value = te_pa_conn_after_forbid", refuse)
+        self.assertIn("te_pa_conn_set = { TO = te_pa_conn_after_forbid WHY = ev }", refuse)
         self.assertEqual(parse(VALUES)["te_pa_pr_forbid_conn"][1], "30")
         forbid = block(EFFECTS, "te_pa_pr_forbid_do")
         self.assertIn("name = te_pa_sa_backers", forbid)
@@ -278,17 +307,22 @@ class LadderTest(unittest.TestCase):
             self.assertIn("multiply = 100", body)
 
     def test_one_boldness_with_the_specs_terms(self):
+        # Second pass § 6.7: nine signed terms (test_private_actors_scales.py pins them and their scales).
         bold = block(VALUES, "te_pa_ladder_bold_value")
-        for term in ("te_pa_ld_base_value", "te_pa_ld_strength_value", "subtract = te_pa_ld_attach_value",
-                     "subtract = te_pa_ld_reach_value", "min = 0", "max = 100"):
+        for term in ("te_pa_bd_base_value", "te_pa_bd_temper_value", "te_pa_bd_swing_value",
+                     "te_pa_bd_griev_value", "te_pa_bd_power_value", "te_pa_bd_funds_value",
+                     "te_pa_bd_attach_value", "te_pa_bd_cn_value", "te_pa_bd_reach_value", "min = 0", "max = 100"):
             self.assertIn(term, bold)
-        self.assertIn("navy_size", block(VALUES, "te_pa_ld_reach_value"))
-        self.assertIn("gold_reserves", block(VALUES, "te_pa_ld_funds_value"))
-        self.assertIn("te_pa_v_attach", block(VALUES, "te_pa_ld_attach_value"))
+        self.assertIn("navy_size", block(VALUES, "te_pa_bd_reach_value"))
+        # 2026-11-29: the most troubled concession's state had gone (a null state, 10 lines); it is asked to exist
+        self.assertRegex(block(VALUES, "te_pa_bd_reach_value"),
+                         r"has_variable = te_pa_cn_worst\s+exists = var:te_pa_cn_worst")
+        self.assertIn("gold_reserves", block(VALUES, "te_pa_bd_funds_value"))
+        self.assertIn("te_pa_v_attach", block(VALUES, "te_pa_bd_attach_value"))
         # Task 8's Boldness reads the same figure, and the swing is in it
         self.assertIn("value = te_pa_ladder_bold_value",
                       block("common/script_values/te_pa_relief_values.txt", "te_pa_boldness_value"))
-        self.assertIn("te_pa_v_bold", block(VALUES, "te_pa_ld_base_value"))
+        self.assertIn("te_pa_v_bold_swing", block(VALUES, "te_pa_bd_swing_value"))
         # the firm's detail shows it
         self.assertIn("te_pa_r_ladder_bold", text("gui/te_pa_widgets.gui") + text(
             "localization/english/te_miscellaneous_l_english.yml"))
@@ -343,12 +377,12 @@ class DefianceTest(unittest.TestCase):
 class CampaignAbroadTest(unittest.TestCase):
     def test_it_spends_only_through_the_one_spender(self):
         body = block(EFFECTS, "te_pa_do_cm_abroad")
-        self.assertIn("te_pa_spend_funds = { AMOUNT = te_pa_pr_cm_cost_value }", body)
+        self.assertIn("te_pa_spend_funds = { AMOUNT = te_pa_pr_cm_cost_value USE = secret }", body)
         keys = {k for _n, (_op, b) in parse(EFFECTS).items() for k, _ in walk(b)}
         self.assertNotIn("te_pa_campaign_spend", keys)
-        # the one write of te_pa_funds in this file is Compensate's credit (SpendTest's allowed list)
+        # no write of te_pa_funds in this file: Compensate credits it through te_pa_income (SpendTest's allowed list)
         writes = re.findall(r"name = te_pa_funds value = (\w+)", text(EFFECTS))
-        self.assertEqual(writes, ["te_pa_funds_after_comp"])
+        self.assertEqual(writes, [])
 
     def test_it_is_always_secret(self):
         spent = block(EFFECTS, "te_pa_pr_cm_spent")
@@ -365,7 +399,7 @@ class CampaignAbroadTest(unittest.TestCase):
 
     def test_it_needs_boldness_30_and_a_state_that_stood_aside_or_was_not_asked(self):
         self.assertEqual(parse(VALUES)["te_pa_pr_cm_bold"][1], "30")
-        self.assertIn("te_pa_ladder_bold_value >= te_pa_pr_cm_bold", block(TRIGGERS, "te_pa_can_cm_abroad"))
+        self.assertIn("te_pa_ladder_bold_value >= te_pa_pr_cm_bold", block(TRIGGERS, "te_pa_can_cm_abroad_but_money"))
         ok = block(TRIGGERS, "te_pa_pr_cm_slot_ok")
         self.assertIn("NOT = { var:te_pa_c$N$_answer ?= 1 }", ok)
         self.assertIn("NOT = { var:te_pa_c$N$_answer ?= -1 }", ok)
@@ -382,10 +416,11 @@ class CampaignAbroadTest(unittest.TestCase):
 
 class MoneyAndRedressTest(unittest.TestCase):
     def test_a_compensation_moves_money_once(self):
+        # second pass § 6.1: treasury to firm, no leg through the pool
         credit = block(EFFECTS, "te_pa_pp_comp_credit")
         self.assertIn("add_treasury = te_pa_pp_comp_treasury", credit)
-        self.assertIn("add_investment_pool = var:te_pa_pp_comp_amt", credit)
-        self.assertEqual(credit.count("te_pa_funds value"), 1)
+        self.assertNotIn("add_investment_pool", credit)
+        self.assertEqual(credit.count("te_pa_income = { AMOUNT = var:te_pa_pp_comp_paid SRC = other }"), 1)
         self.assertIn("subtract = var:te_pa_pp_comp_amt", block(VALUES, "te_pa_pp_comp_treasury"))
 
     def test_a_pledged_concession_lost_opens_the_redress_before_it_closes(self):
@@ -511,13 +546,21 @@ class RuleThreeAndFiveTest(unittest.TestCase):
         for other in ("scope:te_pa_fm_home", "scope:te_pa_fm_host", "scope:te_pa_fm_third"):
             self.assertIn(f"te_pa_fm_tied = {{ OTHER = {other} }}", mark)
         tied = block(TRIGGERS, "te_pa_fm_tied")
-        self.assertIn("te_treaty_parties_have_military_ties", tied)
+        self.assertIn("te_pa_military_ties", tied)
         self.assertIn("type = rivalry", tied)
         self.assertIn("te_pa_fm_mark_all = { KIND = 5 }", block(EFFECTS, "te_pa_pr_mark_declared"))
         self.assertIn("te_pa_fm_mark_all = { KIND = 6 }", block(EFFECTS, "te_pa_pp_accept"))
         alerts = parse("common/alert_types/te_pa_alerts.txt")
         valid = dict(items(dict(items(alerts["te_pa_move_abroad"][1]))["valid"]))
-        self.assertEqual(valid, {"te_pa_on": "yes", "has_variable": "te_pa_fm_months"})
+        self.assertEqual(valid["te_pa_on"], "yes")
+        self.assertEqual(valid["has_variable"], "te_pa_fm_months")
+        # the top bar only for the countries the move is between (the home, the protector, the host); a bystander,
+        # the ally or rival of one with an interest in the region, has the feed notice alone (the owner, 2026-11-30)
+        party = dict(items(valid["OR"]))
+        self.assertEqual(party["var:te_pa_fm_home"], "this")
+        self.assertEqual(party["var:te_pa_fm_prot"], "this")
+        self.assertEqual(dict(items(party["var:te_pa_fm_state"])), {"owner": "prev"})
+        self.assertIn("post_notification = te_pa_foreign_move", block(EFFECTS, "te_pa_fm_mark_one"))
         self.assertIn("te_pa_fm_monthly = yes", block(EFFECTS, "te_pa_pr_monthly"))
         self.assertIn("te_pa_fm_clear = yes", block(EFFECTS, "te_pa_protect_teardown"))
 
@@ -535,7 +578,9 @@ class RuleThreeAndFiveTest(unittest.TestCase):
     def test_a_host_can_act_on_a_firm_whose_petition_it_sees(self):
         # rule 6: the Abroad row says a petition is coming, and Expel (Task 9) and Inquire sit on the row
         self.assertIn("te_pa_ab_pet", block(EFFECTS, "te_pa_pr_row_copy"))
-        self.assertIn("te_pa_pr_row_copy = { N = $N$ }", block(ABROAD, "te_pa_ab_row_make"))
+        # the row's fields are te_pa_ab_row_fill's (the second pass's W3: the state card's concession lines take them too)
+        self.assertIn("te_pa_ab_row_fill = { N = $N$ }", block(ABROAD, "te_pa_ab_row_make"))
+        self.assertIn("te_pa_pr_row_copy = { N = $N$ }", block(ABROAD, "te_pa_ab_row_fill"))
         gui = text("gui/te_pa_widgets.gui")
         self.assertIn("te_pa_ab_inquire_button = {", gui)
         self.assertIn("te_pa_ab_expel_button = {", gui)
@@ -558,7 +603,8 @@ class TiesAndLedgerTest(unittest.TestCase):
 
     def test_every_self_check_has_its_row(self):
         names = set(re.findall(r"TE_SELF_CHECK (?:OK|BROKEN) (\w+)", text(EFFECTS)))
-        self.assertEqual(names, {"colonization_rights_pact", "play_from_script", "involvement_taken_back"})
+        self.assertEqual(names, {"colonization_rights_pact", "play_from_script", "involvement_taken_back",
+                                 "fix_inv_add", "fix_inv_take"})
         rows = text(PLAYTEST)
         for name in names:
             self.assertRegex(rows, r"\| `" + name + r"`")

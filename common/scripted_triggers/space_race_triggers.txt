@@ -313,6 +313,22 @@ sr_is_rival = {
 	sr_ai_should_participate = yes
 }
 
+# The top-bar alert sr_rival_may_lead (te_space_race_alerts.txt; owner,
+# 2026-11-30), one milestone: we run and fund it (a funding level above 0), no
+# country has completed it, and the top of some rival's band on our Rivals rows
+# is above our progress (sr_rival_hi_<m>, the monthly refresh's; absent until
+# the first refresh and with no rival). An alert's `valid` is read on drawn
+# frames, so this reads variables only. Six milestones: solar colonization has
+# no first. Country scope.
+sr_race_rival_may_lead = {
+	has_variable = sr_active_$MILESTONE$
+	has_variable = sr_funding_$MILESTONE$
+	var:sr_funding_$MILESTONE$ > 0
+	NOT = { has_global_variable = sr_global_first_$MILESTONE$ }
+	has_variable = sr_rival_hi_$MILESTONE$
+	var:sr_rival_hi_$MILESTONE$ > sr_progress_$MILESTONE$_value
+}
+
 # This country (the viewer) holds a covert network in $TARGET$ whose
 # intelligence tier is at least $TIER$ (1: strength 50+, 2: 75+). Reads the
 # covert system's own stored tier code, iw_net_intel_tier (covert_net_clamp

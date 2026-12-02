@@ -18,6 +18,12 @@ too. Claims on other countries' states, such as the ones a conquest leaves you
 with or the ones behind
 [reunification](09-diplomacy.md#irredentism-and-reunification), stay.
 
+Colonizing itself works as in the base game, half again as fast: the colonial
+growth your population generates, its floor and cap, and the most one colony
+can grow in a day are all 1.5 times the base game's. AI colonial powers fund
+Colonial Affairs while a colony is growing, and let it go once they have
+Decolonization and none left to grow.
+
 ## The Colonial Empire journal entry
 
 Decolonization is a society technology in era 6, the first of the mod's eras.
@@ -175,7 +181,8 @@ three also raise your colonial subjects' liberty desire.
 
 Why Stability Is Moving shows the projected change for the month and where it
 comes from, in the rows below. Hover the bar itself for every term with its
-current value.
+current value. While the bar is below 30 and the projected change is below
+zero, a red Colonial Stability Falling alert shows at the top of the screen.
 
 | Row | What it contains |
 |---|---|

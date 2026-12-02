@@ -108,6 +108,8 @@ te_pa_steal_find = {
 # A Technical Lead (§ 10.2): a bold firm steals from a rival's country first, where one holds a technology on its
 # list; otherwise it pays for research. Its laboratory is the opportunistic check after the list (te_pa_act).
 te_pa_act_tech = {
+	# Second pass § 6.3: its paid moves open to it but for money mark the turn short of Funds (te_pa_strength_rollover).
+	te_pa_note_short = { VERB = research }
 	if = {
 		limit = { te_pa_can_steal = yes }
 		te_pa_do_steal = yes
@@ -125,11 +127,11 @@ te_pa_do_research = {
 	if = {
 		limit = { te_pa_v_funds >= te_pa_research_cost_value }
 		set_variable = { name = te_pa_rs_size value = 1 }
-		te_pa_spend_funds = { AMOUNT = te_pa_research_cost_value }
+		te_pa_spend_funds = { AMOUNT = te_pa_research_cost_value USE = tech }
 	}
 	else = {
 		set_variable = { name = te_pa_rs_size value = te_pa_research_half }
-		te_pa_spend_funds = { AMOUNT = te_pa_research_half_value }
+		te_pa_spend_funds = { AMOUNT = te_pa_research_half_value USE = tech }
 	}
 	if = {
 		limit = { var:te_pa_spent ?= 1 }
@@ -151,7 +153,7 @@ te_pa_do_research = {
 # rolls once (te_pa_spy_expose_value, read in the target's scope). Unexposed, the lines in both ledgers name no author
 # (§ 4.6); exposed, te_pa_spy_exposed.
 te_pa_do_steal = {
-	te_pa_spend_funds = { AMOUNT = te_pa_spy_cost_value }
+	te_pa_spend_funds = { AMOUNT = te_pa_spy_cost_value USE = secret }
 	if = {
 		limit = { var:te_pa_spent ?= 1 }
 		set_variable = { name = te_pa_sp_amt value = 0 }
@@ -245,7 +247,7 @@ te_pa_ledger_note_tech = {
 # Company scope, the turn (te_pa_act's opportunistic check). Founds a laboratory at its seat: the founding cost, then
 # upkeep each quarter. Its modifier comes with the next quarter, the one refresh site. Ledger 81.
 te_pa_do_found_lab = {
-	te_pa_spend_funds = { AMOUNT = te_pa_lab_cost_value }
+	te_pa_spend_funds = { AMOUNT = te_pa_lab_cost_value USE = found }
 	if = {
 		limit = { var:te_pa_spent ?= 1 }
 		set_variable = { name = te_pa_lab value = te_pa_lab_start }
@@ -258,8 +260,9 @@ te_pa_do_found_lab = {
 }
 
 # Company scope, the quarter (te_pa_tech_firm_quarter; scope:te_pa_home its country, ROOT the country). It ends when
-# its state has left the country (§ 13); otherwise upkeep through te_pa_spend_funds: paid, it grows (5 a year, 8 with
-# a Ministry of Science); unpaid, it decays; at 0 it is gone (one a rival's exposed theft robs to 0 ends at the
+# its state has left the country (§ 13); otherwise the strength step (second pass § 6.3: its ceiling, +20 with a
+# Ministry of Science, its upkeep through te_pa_spend_funds, unpaid a decay of te_pa_lab_decay_year a year; its points
+# are bought later in the quarter); at 0 it is gone (one a rival's exposed theft robs to 0 ends at the
 # robbery, te_pa_spy_exposed; a record left at 0 from before that ends here). Then its modifier is replaced, at its
 # strength times the Intellectual Property law's factor (te_pa_gen_lab_apply, the one refresh site), and the row's
 # figure written.
@@ -278,14 +281,7 @@ te_pa_lab_quarter = {
 			te_pa_lab_end = yes
 		}
 		else = {
-			te_pa_spend_funds = { AMOUNT = te_pa_lab_upkeep_value }
-			if = {
-				limit = { var:te_pa_spent ?= 1 }
-				set_variable = { name = te_pa_lab value = te_pa_lab_after_growth }
-			}
-			else = {
-				set_variable = { name = te_pa_lab value = te_pa_lab_after_decay }
-			}
+			te_pa_strength_step = { H = lab }
 			if = {
 				limit = { te_pa_v_lab <= 0 }
 				te_pa_lab_end = yes
@@ -317,6 +313,7 @@ te_pa_lab_quarter = {
 te_pa_lab_end = {
 	te_pa_gen_lab_remove = yes
 	te_pa_drop = { VAR = te_pa_lab }
+	te_pa_strength_drop = { H = lab }
 	te_pa_drop = { VAR = te_pa_lab_state }
 	te_pa_drop = { VAR = te_pa_lab_mark }
 	te_pa_drop = { VAR = te_pa_lab_mult }
@@ -340,6 +337,16 @@ te_pa_tech_firm_quarter = {
 # re-applies the modifiers at the next quarter.
 te_pa_tech_teardown = {
 	te_pa_gen_lab_remove_all = yes
+}
+
+# Country scope, te_pa_resume (scope:te_pa_home saved, te_pa_off_gap the months the rule was off; issue #2168). The wait
+# before a firm founds another laboratory (te_pa_lab_again) moves on by the gap, so it has the months left it had when
+# the rule went off.
+te_pa_tech_resume = {
+	every_company = {
+		limit = { has_variable = te_pa_lab_again }
+		te_pa_month_shift = { VAR = te_pa_lab_again }
+	}
 }
 
 # Company scope, te_pa_clear_firm (the company disbanded; scope:te_pa_home its country): its laboratory's modifier

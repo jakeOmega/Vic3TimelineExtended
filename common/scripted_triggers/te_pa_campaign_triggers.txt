@@ -1,0 +1,215 @@
+﻿# Private Actors, the campaign for a law: the triggers (docs/systems/mod_systems/private_actors.md § Politics at Home,
+# "The campaign for a law"; the third pass's laws track, docs/superpowers/specs/2026-11-30-pa-third-pass-laws-design.md).
+# Company scope (the firm) unless noted. The numbers are te_pa_campaign_values.txt's.
+
+# ---------------------------------------------------------------------------
+# The movements (political movement scope): the movement triggers the generated readers take as TEST
+# (te_pa_gen_want_against, te_pa_gen_pt_against, te_pa_gen_want_mv_<for|against>, te_pa_gen_pt_mv_against)
+# ---------------------------------------------------------------------------
+
+# Passing a law it stands against would backfire (L2): it is insurrectionary, or it has the support and the activism
+# from which an enactment it hates would carry it toward revolt (te_pa_pt_mv_support, te_pa_pt_mv_radical).
+te_pa_mv_backfires = {
+	OR = {
+		is_insurrectionary = yes
+		AND = {
+			political_movement_support >= te_pa_pt_mv_support
+			political_movement_radicalism >= te_pa_pt_mv_radical
+		}
+	}
+}
+
+# Labor Peace leaves out a labor law it stands against (L3): its support is at half the general line or more.
+te_pa_mv_lp_blocks = {
+	political_movement_support >= te_pa_lp_mv_support
+}
+
+# It counts on a firm's page and in the petition box (te_pa_camp_mv_min).
+te_pa_mv_counts = {
+	political_movement_support >= te_pa_camp_mv_min
+}
+
+# A campaign's money can go to it or against it (L1): it counts, and its type has a pop-support modifier the money can
+# move (te_pa_gen_mv_fundable); a firm whose only movement has none gives patronage instead.
+te_pa_mv_money_counts = {
+	te_pa_mv_counts = yes
+	te_pa_gen_mv_fundable = yes
+}
+
+# The money can go to it (the "for" side of te_pa_camp_mv_pick): as te_pa_mv_money_counts, and not insurrectionary, as
+# a firm that wants its law without a revolution does not fund one. Money against an insurrectionary movement stands.
+te_pa_mv_money_for = {
+	te_pa_mv_money_counts = yes
+	is_insurrectionary = no
+}
+
+# ---------------------------------------------------------------------------
+# The law a firm would petition for (te_pa_camp_turn's te_pa_want_pick)
+# ---------------------------------------------------------------------------
+
+# L7, once private ownership has ended. May this firm campaign or petition for the law numbered by its variable VAR
+# (the law table's number)? The one test of it: both law picks read it for each law they weigh, in force or open
+# (te_pa_gen_law_pick_in_force, te_pa_gen_law_pick_open, te_pa_gen_labor_pick_open, VAR = te_pa_g_law_try), and so do
+# a campaign's start and its going on (te_pa_camp_may_begin, te_pa_camp_keeps) and te_pa_can_declare_law's law asks.
+# The owner's rule of 2026-11-30, for now ("quiet for now makes sense"): in a country where private ownership has ended
+# (te_pa_private_ownership_ended: Command Economy or Cooperative Ownership alike), where a firm spends no money on
+# politics either (te_pa_cm_allowed), a firm neither campaigns nor petitions for a law of the economic system group or
+# of the labor groups; its other asks stand (a trade policy, the tariffs, Antitrust Enforcement where it could apply). A
+# fuller model of state enterprises and cooperatives is later work (private_actors.md § Later Work).
+te_pa_camp_law_allowed = {
+	trigger_if = {
+		limit = { owner = { te_pa_private_ownership_ended = yes } }
+		NOT = { te_pa_gen_law_n_econ_system = { VAR = $VAR$ } }
+		NOT = { te_pa_gen_law_n_labor = { VAR = $VAR$ } }
+	}
+}
+
+# Its goal's petition, given te_pa_pt_can_ask, is for a law (asks 1, 4 and 5), not a tariff: A Friendly Law asks for
+# a law and Labor Peace for a labor law; Cheaper Inputs for Antitrust Enforcement only where it has no lower input
+# tariff to ask for, which te_pa_pt_pick takes first.
+te_pa_pt_would_ask_law = {
+	OR = {
+		var:te_pa_goal ?= 4
+		var:te_pa_goal ?= 6
+		AND = {
+			var:te_pa_goal ?= 1
+			te_pa_pt_ask_input_tariff = no
+		}
+	}
+}
+
+# Ripe (L2), read live: the law it would petition for (te_pa_want_law) would probably pass, its chance to advance at a
+# checkpoint at te_pa_pt_chance_min or more and above its chance to stall by te_pa_pt_margin_min or more (vanilla's
+# estimate of a law's chance is the one less the other), and no movement stands against it that it would rouse
+# (te_pa_mv_backfires).
+te_pa_want_ripe = {
+	has_variable = te_pa_want_law
+	te_pa_gen_want_chance >= te_pa_pt_chance_min
+	te_pa_want_margin_value >= te_pa_pt_margin_min
+	NOT = { te_pa_gen_want_against = { TEST = te_pa_mv_backfires } }
+}
+
+# Country scope. No petition for a law has been answered here within te_pa_pt_law_gap_years (L4).
+te_pa_pt_law_gap_over = {
+	te_pa_pt_law_gap_left <= 0
+}
+
+# It may begin a campaign for the law it would petition for: everything a petition needs (te_pa_can_declare_law) but
+# ripeness, the country's wait, the Connections and a free slot: the goal's score, no pledge held, its own wait after a
+# refusal over, and no petition of its own under way (scope:te_pa_firm the firm, the turn's).
+te_pa_camp_may_begin = {
+	has_variable = te_pa_want_law
+	te_pa_goal_score_value >= te_pa_pt_score
+	NOT = { has_variable = te_pa_pl_kind }
+	te_pa_wait_over = { VAR = te_pa_law_again }
+	te_pa_is_move_firm = no
+	te_pa_camp_law_allowed = { VAR = te_pa_want_law }
+}
+
+# Its campaign goes on: it would still petition for the same law with the same ask, or an enactment holds it (its own
+# law being enacted, or another enactment that holds its goal's ask: te_pa_camp_law_enacting,
+# te_pa_camp_held_by_enactment) while its goal still asks for such a law. A change of goal, of the law its pick names,
+# or the law in force (no longer one it could move to) ends it, so an enactment of its law that passes ends it with 182
+# at its next turn after. pa5: the picks keep its law while it is still a candidate (its side above 0, open, its
+# chance above te_pa_law_pick_floor) unless another law scores te_pa_law_pick_keep times as much or more
+# (te_pa_law_keep_value), so the chances' yearly drift does not end it; its law losing all backing does.
+te_pa_camp_keeps = {
+	te_pa_camp_law_allowed = { VAR = te_pa_camp_law }
+	OR = {
+		AND = {
+			has_variable = te_pa_want_law
+			te_pa_v_want_law >= te_pa_v_camp_law
+			te_pa_v_want_law <= te_pa_v_camp_law
+			te_pa_v_want_ask >= te_pa_v_camp_ask
+			te_pa_v_want_ask <= te_pa_v_camp_ask
+		}
+		AND = {
+			te_pa_camp_goal_asks = yes
+			OR = {
+				te_pa_camp_law_enacting = yes
+				te_pa_camp_held_by_enactment = yes
+			}
+		}
+	}
+}
+
+# Its goal still asks for the kind of law its campaign is for: ask 1 A Friendly Law (goal 4), ask 4 Cheaper Inputs'
+# Antitrust Enforcement (goal 1), ask 5 Labor Peace (goal 6).
+te_pa_camp_goal_asks = {
+	OR = {
+		AND = {
+			var:te_pa_camp_ask ?= 1
+			var:te_pa_goal ?= 4
+		}
+		AND = {
+			var:te_pa_camp_ask ?= 4
+			var:te_pa_goal ?= 1
+		}
+		AND = {
+			var:te_pa_camp_ask ?= 5
+			var:te_pa_goal ?= 6
+		}
+	}
+}
+
+# The government is enacting its campaign's law: the campaign waits on the enactment, its money paused (the firm backs
+# its side of the law being enacted instead, te_pa_do_back_side), and ends with 182 once the law is in force.
+te_pa_camp_law_enacting = {
+	has_variable = te_pa_camp_law
+	te_pa_enacting_law_firm >= te_pa_v_camp_law
+	te_pa_enacting_law_firm <= te_pa_v_camp_law
+}
+
+# Another enactment holds its goal's ask: while a law is being enacted a firm asks only for a law it favors more than
+# that one (te_pa_pt_ask_law, te_pa_pt_ask_labor), so a campaign's law that its pick still names as the best, favored
+# no more than the law being enacted, drops out of the ask until the enactment ends. The campaign waits rather than
+# ending and beginning again.
+te_pa_camp_held_by_enactment = {
+	owner = { enacting_any_law = yes }
+	te_pa_camp_law_enacting = no
+	OR = {
+		AND = {
+			var:te_pa_camp_ask ?= 1
+			te_pa_v_law_best > 0
+			has_variable = te_pa_g_law_best_law
+			var:te_pa_g_law_best_law >= te_pa_v_camp_law
+			var:te_pa_g_law_best_law <= te_pa_v_camp_law
+		}
+		AND = {
+			var:te_pa_camp_ask ?= 5
+			te_pa_v_labor_best > 0
+			has_variable = te_pa_g_labor_best_law
+			var:te_pa_g_labor_best_law >= te_pa_v_camp_law
+			var:te_pa_g_labor_best_law <= te_pa_v_camp_law
+		}
+	}
+}
+
+# Country scope, with te_pa_cl_law staged (te_pa_camp_end): the campaign's law is in force.
+te_pa_camp_law_won = {
+	te_pa_gen_law_n_in_force = { VAR = te_pa_cl_law }
+}
+
+# ---------------------------------------------------------------------------
+# The verb (te_pa_act_law, te_pa_act_labor, te_pa_act_inputs: before the goal's campaign money)
+# ---------------------------------------------------------------------------
+
+# Its money behind the campaign: it campaigns, and its country's law lets it spend.
+# te_pa_can_law_campaign in everything but money (second pass § 6.3: te_pa_note_short marks the turn short of Funds when
+# this holds and te_pa_can_law_campaign does not).
+te_pa_can_law_campaign_but_money = {
+	has_variable = te_pa_camp_law
+	# While a law it has a stance on is being enacted, its money goes to its side of that law (te_pa_do_back_side), as
+	# the goal's own campaign money waits then (te_pa_can_campaign_but_money): one spend a turn, not two. Its own law
+	# being enacted is such a law, and so is one that holds its ask (te_pa_camp_held_by_enactment); paused either way,
+	# its spend reads the want readings, the campaign's law only while it is the law it would petition for.
+	te_pa_stake_is_enacting = no
+	te_pa_camp_law_enacting = no
+	te_pa_camp_held_by_enactment = no
+	te_pa_cm_allowed = yes
+}
+
+te_pa_can_law_campaign = {
+	te_pa_can_law_campaign_but_money = yes
+	te_pa_can_afford = { AMOUNT = te_pa_cm_cost_full_value }
+}

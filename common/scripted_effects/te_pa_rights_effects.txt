@@ -1,0 +1,860 @@
+﻿# Private Actors, the petition for investment rights (docs/systems/mod_systems/private_actors.md; second pass spec
+# § 6.5, "The petition for investment rights", § 7 fact 2 and § 11 call 8; the Concessions track's plan, Task C5). A
+# firm seeking Cheaper Inputs or Dominance whose best site abroad has no legal basis (its ask, te_pa_cn_ask, kept by its
+# search: Task C2) petitions its government to obtain one in that host: kind rights, code 6, on the declared-move frame
+# (te_pa_moves_effects.txt's steps). Grant is a pledge, kept or broken as a law pledge is: the government has three
+# years to hold any legal basis there (P18: an investment rights treaty, the host as its subject, a power bloc that
+# opens it, a Corporate Concessions article naming the firm, the open world). Kept, the firm gains Connections and opens
+# its concession at once, or at its next turn without the Funds (P20); broken, it counts as a refusal (P21). An AI
+# government that grants signs the treaty from script with an AI host where the engine allows it (P22: never a
+# player's government, home or host, which negotiates its own). Stand aside and Refuse are every kind's. Numbers in te_pa_rights_values.txt, triggers in
+# te_pa_rights_triggers.txt, the end event te_pa.160 in events/te_pa_abroad_events.txt.
+#
+# The third pass (rights track; docs/superpowers/specs/2026-11-30-pa-third-pass-rights-design.md, R1 to R5): the party to
+# deal with is the state's grantor, its owner or, for a subject with no diplomacy of its own, the owner's top overlord
+# (te_pa_rp_grantor_save; te_pa_rights_triggers.txt § The grantor and the reach), whose Investment Rights grant counts
+# as basis 2 (te_pa_cn_rights_held); a hard ask ranks low and passes a floor only when pressed (the reach,
+# te_pa_cn_ask_reach, te_pa_rights_values.txt); and the surfaces say who grants, how it could be met and the reach in a
+# word, read live (the petition box, te_pa.160) or, on the firm's page, as the pledge's monthly copy.
+#
+# On the firm (company variables, unset while unused):
+#   the pledge (P19: apart from a law pledge's te_pa_pl_*, since a firm may hold both): te_pa_rp_state (the state it
+#     would open in), te_pa_rp_host (its owner when the pledge was given), te_pa_rp_until (the month it falls due),
+#     te_pa_rp_reminded (1 once a player's government has been reminded) | te_pa_rights_again (no new petition for
+#     rights before this month: a refusal's, a Stand aside's or a broken pledge's five years). The pledge is kept while
+#     the rule is off, its deadline moved on by the months it was off (te_pa_rights_teardown, te_pa_rights_resume).
+#   For the firm's page, written with the pledge and each month it runs (te_pa_rp_page_write; the row copies them):
+#     te_pa_rp_grantor (the state's grantor), te_pa_rp_word (the reach's word, te_pa_rp_word_value's code),
+#     te_pa_rp_shelter (the leader of the bloc that shelters the grantor, for word 4). Dropped with the pledge.
+# On the country: te_pa_rights_marked (its petition for rights under way has told those it concerns, § 12.2 rule 3).
+#
+# Ledger verbs (the Concessions track's 160-179; C5's 162-165), in the home's ledger, the state the line's target:
+#   162 sees its government keep its pledge: it holds a legal basis for a concession in <state>
+#   163 sees its government break its pledge of a basis in <state> (counted as a refusal: Grievance +1, Connections -10)
+#   164 loses its government's pledge for <state>: the state changed hands
+#   165 has its government sign an investment rights treaty with <host> for its concession in <state> (an AI home)
+# The petition's own lines are the frame's (30-33, kind 6), the state its target.
+
+# ---------------------------------------------------------------------------
+# The petition (kind rights, code 6): the declaring verb
+# ---------------------------------------------------------------------------
+
+# Company scope, the turn (scope:te_pa_firm, scope:te_pa_home), after te_pa_can_declare_rights. Its ask (the strongest
+# of its concessions whose basis has ended, from its quarter, or else its search's best site with no basis) is read
+# again: C2's search refreshes it only when it looks, so it may be two years old. A basis there now (the search after this
+# list opens where one stands), or the state in another country's hands than when the search ranked it, makes the ask
+# stale: it goes, and the firm nominates nothing this turn. Otherwise the ask's state is the move's target, and the
+# nomination ranks at the firm's goal score times the ask's reach (the third pass's R3, the frame's step 8:
+# te_pa_rp_nom_rank_value), so a hard ask loses the month's slot to another firm's petition.
+te_pa_do_declare_rights = {
+	te_pa_move_ask_clear = yes
+	save_scope_as = te_pa_cn_firm
+	clear_saved_scope = te_pa_rp_ask_state
+	clear_saved_scope = te_pa_rp_ask_host
+	var:te_pa_cn_ask ?= { save_scope_as = te_pa_rp_ask_state }
+	var:te_pa_cn_ask_host ?= { save_scope_as = te_pa_rp_ask_host }
+	scope:te_pa_rp_ask_state ?= { te_pa_cn_basis_write = yes }
+	if = {
+		limit = {
+			exists = scope:te_pa_rp_ask_host
+			scope:te_pa_rp_ask_state ?= {
+				var:te_pa_cn_basis_now ?= 0
+				owner ?= scope:te_pa_rp_ask_host
+			}
+		}
+		scope:te_pa_rp_ask_state = { save_scope_as = te_pa_move_nom_target }
+		set_variable = { name = te_pa_move_nom_rank value = te_pa_rp_nom_rank_value }
+		te_pa_move_nominate = { KIND = rights }
+	}
+	else = {
+		te_pa_drop = { VAR = te_pa_cn_ask }
+		te_pa_drop = { VAR = te_pa_cn_ask_host }
+		te_pa_drop = { VAR = te_pa_cn_ask_held }
+	}
+	scope:te_pa_rp_ask_state ?= { te_pa_drop = { VAR = te_pa_cn_basis_now } }
+}
+
+# ---------------------------------------------------------------------------
+# The answers (company scope, the petitioner; scope:te_pa_home its country, scope:te_pa_mv_target the state). The
+# frame logs each (30-33, kind 6) and gives Refuse's Grievance. A player's three run in a tooltip walk too (the
+# event's options, the petition box's buttons), which writes no variable but saves scopes: Grant reads the basis as a
+# trigger (te_pa_cn_basis_any) after saving the scopes its bases read (te_pa_cn_basis_scopes), staging nothing, so the
+# walk shows what the click does, the pledge kept at once where a basis stands.
+# ---------------------------------------------------------------------------
+
+# Grant (§ 6.5): the state and its owner now (scope:te_pa_rp_st, scope:te_pa_rp_host_now) and the scopes its bases read
+# saved first. A state no longer a foreign country's that could grant one (ours now, or a decentralized nation's) is
+# moot: nothing is pledged, reason 16. A basis already standing (a treaty signed, the host made a subject, since the
+# petition) keeps the pledge at once (te_pa_rights_keep), and its hover says so (te_pa_rp_stands_tt). Otherwise the
+# pledge: three years to hold a basis there, and an AI government signs the treaty itself where it can (P22,
+# te_pa_rights_ai_treaty), with the state's grantor (scope:te_pa_rp_grantor, saved here with the rest: the third pass's
+# R2, so the hovers name the country that grants).
+te_pa_answer_rights_grant = {
+	save_scope_as = te_pa_cn_firm
+	clear_saved_scope = te_pa_rp_st
+	clear_saved_scope = te_pa_rp_host_now
+	clear_saved_scope = te_pa_cn_bstate
+	clear_saved_scope = te_pa_cn_bhost
+	clear_saved_scope = te_pa_rp_grantor
+	scope:te_pa_mv_target ?= {
+		save_scope_as = te_pa_rp_st
+		owner ?= { save_scope_as = te_pa_rp_host_now }
+		te_pa_cn_basis_scopes = yes
+		te_pa_rp_grantor_save = yes
+	}
+	if = {
+		limit = { te_pa_rp_host_ok = no }
+		custom_tooltip = te_pa_rp_moot_tt
+		hidden_effect = { set_variable = { name = te_pa_move_why value = 16 } }
+	}
+	else_if = {
+		limit = { scope:te_pa_rp_st = { te_pa_cn_basis_any = yes } }
+		# The hover shows te_pa_rp_stands_tt, as the click does. The keep itself pays and opens (te_pa_rights_open
+		# stages its spend), so it runs behind the click-only marker: the walk never enters it.
+		te_pa_fv_rights_stands_tt = yes
+		custom_tooltip = {
+			text = te_pa_rp_stands_tt
+			set_variable = te_pa_rights_click
+			if = {
+				limit = { has_variable = te_pa_rights_click }
+				remove_variable = te_pa_rights_click
+				te_pa_rights_keep = yes
+			}
+		}
+	}
+	else = {
+		custom_tooltip = {
+			text = te_pa_rp_pledge_tt
+			set_variable = { name = te_pa_rp_state value = scope:te_pa_rp_st }
+			set_variable = { name = te_pa_rp_host value = scope:te_pa_rp_host_now }
+			set_variable = { name = te_pa_rp_until value = te_pa_rp_until_value }
+			te_pa_rp_page_write = yes
+		}
+		te_pa_fv_rights_pledge_tt = yes
+		if = {
+			limit = { scope:te_pa_home = { is_ai = yes } }
+			te_pa_rights_ai_treaty = yes
+		}
+	}
+}
+
+# Stand aside: nothing is promised, and the firm waits five years before it asks again.
+te_pa_answer_rights_stand = {
+	custom_tooltip = te_pa_rp_stand_tt
+	custom_tooltip = {
+		text = te_pa_answer_wait_tt
+		set_variable = { name = te_pa_rights_again value = te_pa_move_again_until }
+	}
+}
+
+# Refuse: the Connections every refusal costs (te_pa_move_refuse_conn; the frame adds Grievance +1), so Refuse is more
+# than Stand aside (the owner, 2026-11-29), and the same wait. A broken pledge costs the same two (te_pa_rights_break),
+# so "counts as a refusal" means one thing.
+te_pa_answer_rights_refuse = {
+	custom_tooltip = te_pa_rp_refuse_tt
+	custom_tooltip = {
+		text = te_pa_move_refuse_conn_tt
+		te_pa_conn_set = { TO = te_pa_conn_after_refuse WHY = ev }
+	}
+	custom_tooltip = {
+		text = te_pa_answer_wait_tt
+		set_variable = { name = te_pa_rights_again value = te_pa_move_again_until }
+	}
+}
+
+# Company scope, an AI government's Grant (scope:te_pa_home the home, scope:te_pa_rp_host_now the host, scope:te_pa_rp_st
+# the state, scope:te_pa_rp_grantor the state's grantor). It signs vanilla's foreign_investment_rights with the grantor
+# (the third pass, R2: the host, or the overlord that grants a puppet's rights), source the grantor and target the home,
+# in force at once, only where te_pa_rp_treaty_ok holds: the grantor is an AI's too (never a player's, who negotiates its
+# own treaties) and a can_create_treaty identical to it passes, so the engine's own gates decide (the article's
+# possible and can_ratify: no subject of the home, an interest in the grantor's capital region, no such article between
+# them already). Whether create_treaty from a pulse makes an in-force treaty between two countries without the
+# grantor's acceptance is spec § 7's fact 2, unread: the self-check rights_treaty arms here. Where the guard fails, the
+# pledge stands as a player's would. The binding years are a literal (te_pa_rp_treaty_years, held to it by a test), as
+# create_treaty needs.
+te_pa_rights_ai_treaty = {
+	if = {
+		limit = { te_pa_rp_treaty_ok = yes }
+		# Keep identical to the can_create_treaty in te_pa_rp_treaty_ok (te_pa_rights_triggers.txt).
+		create_treaty = {
+			first_country = scope:te_pa_rp_grantor
+			second_country = scope:te_pa_home
+			is_draft = no
+			binding_period = { years = 5 }
+			articles_to_create = {
+				{
+					article = foreign_investment_rights
+					source_country = scope:te_pa_rp_grantor
+					target_country = scope:te_pa_home
+				}
+			}
+		}
+		te_pa_rights_line = { VERB = 165 }
+		te_pa_debug_rt_arm = yes
+	}
+}
+
+# Company scope, the petitioner (scope:te_pa_home its country, scope:te_pa_mv_target the state): an AI government's
+# answer, before it reads te_pa_ai_withhold_rights (te_pa_move_ai_stage). The scopes Grant would save (the firm, the
+# state, its owner now, its grantor) and those its legal bases read (te_pa_cn_basis_scopes), so the lean reads the
+# grantor and the withholding can ask whether a basis stands there or the government could make the treaty now. Saves
+# scopes only.
+te_pa_rights_ai_scopes = {
+	save_scope_as = te_pa_cn_firm
+	clear_saved_scope = te_pa_rp_st
+	clear_saved_scope = te_pa_rp_host_now
+	clear_saved_scope = te_pa_cn_bstate
+	clear_saved_scope = te_pa_cn_bhost
+	clear_saved_scope = te_pa_rp_grantor
+	scope:te_pa_mv_target ?= {
+		save_scope_as = te_pa_rp_st
+		owner ?= { save_scope_as = te_pa_rp_host_now }
+		te_pa_cn_basis_scopes = yes
+		te_pa_rp_grantor_save = yes
+	}
+}
+
+# State scope, a foreign state. Its grantor now as scope:te_pa_rp_grantor (te_pa_rights_triggers.txt § The grantor and
+# the reach): its owner where the owner conducts its own diplomacy, else the owner's top overlord; cleared for a state
+# with no owner. Saves only, so a tooltip walk runs it as a click does.
+te_pa_rp_grantor_save = {
+	clear_saved_scope = te_pa_rp_grantor
+	owner ?= {
+		if = {
+			limit = { te_pa_rp_grants_itself = yes }
+			save_scope_as = te_pa_rp_grantor
+		}
+		else = {
+			top_overlord ?= { save_scope_as = te_pa_rp_grantor }
+		}
+	}
+}
+
+# Company scope, a firm whose pledge was just given or is read this month (scope:te_pa_rp_st its state,
+# scope:te_pa_rp_grantor the state's grantor, scope:te_pa_home its country). The firm's page's copy of who grants and
+# the reach's word (R4: te_pa_rp_grantor, te_pa_rp_word, and for a bloc's shelter its leader, te_pa_rp_shelter), which
+# te_pa_row_sync copies to the row. The page reads the row, a month at most behind, as it reads the pledge's months.
+te_pa_rp_page_write = {
+	te_pa_drop = { VAR = te_pa_rp_grantor }
+	te_pa_drop = { VAR = te_pa_rp_word }
+	te_pa_drop = { VAR = te_pa_rp_shelter }
+	if = {
+		limit = { exists = scope:te_pa_rp_grantor }
+		set_variable = { name = te_pa_rp_grantor value = scope:te_pa_rp_grantor }
+	}
+	if = {
+		limit = { exists = scope:te_pa_rp_st }
+		set_variable = { name = te_pa_rp_word value = scope:te_pa_rp_st.te_pa_rp_word_value }
+	}
+	if = {
+		limit = {
+			var:te_pa_rp_word ?= 4
+			scope:te_pa_rp_grantor ?= { exists = power_bloc.power_bloc_leader }
+		}
+		set_variable = { name = te_pa_rp_shelter value = scope:te_pa_rp_grantor.power_bloc.power_bloc_leader }
+	}
+}
+
+# ---------------------------------------------------------------------------
+# The pledge (country scope, te_pa_monthly after te_pa_politics_monthly; scope:te_pa_home the country)
+# ---------------------------------------------------------------------------
+
+# The month: a petition declared this month tells those it concerns; each pledge is read; the self-checks (C6's
+# cc_names_firm last, plan P25).
+te_pa_rights_monthly = {
+	te_pa_rights_mark_declared = yes
+	every_company = {
+		limit = {
+			has_variable = te_pa_rp_state
+			owner = root
+		}
+		te_pa_rights_pledge_monthly = yes
+	}
+	te_pa_debug_rt_read = yes
+	te_pa_cc_check = yes
+}
+
+# Company scope, a firm holding a pledge. In order: the state changed hands (its owner is not the host the pledge was
+# given about), so it lapses (164); a basis there now (any basis, P18), so it is kept (162); its deadline come, so it is
+# broken (163); or six months before it, a player's government reminded once. An AI home with no basis there yet tries
+# the treaty again first, under its Grant's guard (te_pa_rights_ai_treaty: te_pa_rp_treaty_ok), one test a month for
+# the few firms holding a pledge, so a pledge is not lost to one month the engine refused it; a treaty made now keeps
+# the pledge now (the basis read again after it). The treaty is with the state's grantor read now (the third pass's
+# R2: a host that changes overlord changes grantor), and the firm's page's copy of who grants and the reach is written
+# again (te_pa_rp_page_write).
+te_pa_rights_pledge_monthly = {
+	save_scope_as = te_pa_cn_firm
+	clear_saved_scope = te_pa_rp_st
+	clear_saved_scope = te_pa_rp_host_now
+	clear_saved_scope = te_pa_rp_grantor
+	var:te_pa_rp_state ?= { save_scope_as = te_pa_rp_st }
+	var:te_pa_rp_host ?= { save_scope_as = te_pa_rp_host_now }
+	if = {
+		limit = { te_pa_rp_stands = no }
+		te_pa_rights_lapse = yes
+	}
+	else = {
+		scope:te_pa_rp_st = { te_pa_rp_grantor_save = yes }
+		te_pa_rp_page_write = yes
+		scope:te_pa_rp_st = { te_pa_cn_basis_write = yes }
+		if = {
+			limit = {
+				scope:te_pa_home = { is_ai = yes }
+				scope:te_pa_rp_st = { var:te_pa_cn_basis_now ?= 0 }
+			}
+			te_pa_rights_ai_treaty = yes
+			scope:te_pa_rp_st = { te_pa_cn_basis_write = yes }
+		}
+		if = {
+			limit = { scope:te_pa_rp_st = { var:te_pa_cn_basis_now > 0 } }
+			te_pa_rights_keep = yes
+		}
+		else_if = {
+			limit = {
+				has_variable = te_pa_rp_until
+				te_history_month_index >= var:te_pa_rp_until
+			}
+			te_pa_rights_break = yes
+		}
+		else_if = {
+			limit = {
+				NOT = { has_variable = te_pa_rp_reminded }
+				te_pa_rp_left_value <= te_pa_rp_due_months
+				scope:te_pa_home = { is_ai = no }
+			}
+			set_variable = { name = te_pa_rp_reminded value = 1 }
+			save_scope_as = te_pa_note_firm
+			scope:te_pa_rp_st = { save_scope_as = te_pa_note_state }
+			clear_saved_scope = te_pa_note_grantor
+			scope:te_pa_rp_grantor ?= { save_scope_as = te_pa_note_grantor }
+			scope:te_pa_home = { post_notification = te_pa_rights_due }
+		}
+		scope:te_pa_rp_st = { te_pa_drop = { VAR = te_pa_cn_basis_now } }
+	}
+	te_pa_row_sync = yes
+}
+
+# Company scope (scope:te_pa_home, scope:te_pa_cn_firm the firm, scope:te_pa_rp_st the state). Kept, or a Grant whose
+# basis already stood: the pledge and the ask go first, so it is kept once; the line; Connections; the concession.
+te_pa_rights_keep = {
+	te_pa_rights_done = yes
+	te_pa_rights_line = { VERB = 162 }
+	te_pa_conn_set = { TO = te_pa_conn_after_rp_kept WHY = ev }
+	te_pa_fv_rights_kept = yes
+	te_pa_rights_open = yes
+}
+
+# Company scope, as te_pa_rights_keep. P20: the right is granted, not money. Where the firm holds a concession in the
+# state already (its ask was one whose basis had ended, te_pa_cn_held_ask_write), nothing opens: no second concession
+# in one state, and its wait since its last look stands; the concession's next quarter reads the basis (line 161 in
+# both ledgers), so it pays its upkeep, buys points, is paid privilege and draws again, and counts toward the cap of
+# two once more. Otherwise the wait goes, so a firm that cannot open here now looks again at its next turn, and it
+# opens now, as its search would (the cost through te_pa_spend_funds by the soft caps, with Funds to spare, the wait
+# set again), where it could open a concession at all, the state still takes one of its (te_pa_cn_site_ok), still has
+# what the firm came for (te_pa_gen_cn_site_has: the search's te_pa_cn_site_has with its type's buildings, since the
+# ask may be years old) and the host is not closed to the home.
+te_pa_rights_open = {
+	clear_saved_scope = te_pa_cn_pick
+	scope:te_pa_rp_st = { save_scope_as = te_pa_cn_pick }
+	if = {
+		limit = { NOT = { scope:te_pa_cn_pick = { te_pa_cn_holds_firm = yes } } }
+		te_pa_drop = { VAR = te_pa_cn_again }
+		if = {
+			limit = {
+				te_pa_can_open_concession = yes
+				scope:te_pa_cn_pick = {
+					te_pa_cn_site_ok = yes
+					te_pa_gen_cn_site_has = yes
+					owner = { NOT = { te_pa_cn_host_closed = { HOME = scope:te_pa_home } } }
+				}
+				te_pa_v_funds >= te_pa_cn_open_need_value
+			}
+			te_pa_spend_funds = { AMOUNT = te_pa_cn_open_cost_value USE = abroad }
+			if = {
+				limit = { var:te_pa_spent ?= 1 }
+				set_variable = { name = te_pa_cn_again value = te_pa_cn_again_until }
+				set_variable = { name = te_pa_cn_open_paid value = var:te_pa_spend_amt }
+				scope:te_pa_cn_pick = { te_pa_cn_open = yes }
+				remove_variable = te_pa_cn_open_paid
+			}
+		}
+	}
+	clear_saved_scope = te_pa_cn_pick
+}
+
+# Company scope, as te_pa_rights_keep. Broken (P21: what a broken law pledge costs, a refusal): the pledge goes first;
+# Grievance +1, Connections -10, the refusal's five years' wait, the line and a player's notice.
+te_pa_rights_break = {
+	te_pa_rights_done = yes
+	change_variable = { name = te_pa_griev add = 1 }
+	te_pa_conn_set = { TO = te_pa_conn_after_pt_refuse WHY = ev }
+	te_pa_fv_pledge_broken = yes
+	set_variable = { name = te_pa_rights_again value = te_pa_move_again_until }
+	te_pa_rights_line = { VERB = 163 }
+	if = {
+		limit = { scope:te_pa_home = { is_ai = no } }
+		save_scope_as = te_pa_note_firm
+		scope:te_pa_rp_st ?= { save_scope_as = te_pa_note_state }
+		scope:te_pa_home = { post_notification = te_pa_rights_broken }
+	}
+}
+
+# Company scope. The state changed hands (or is gone): the pledge lapses, at no cost to anyone.
+te_pa_rights_lapse = {
+	te_pa_rights_done = yes
+	te_pa_rights_line = { VERB = 164 }
+}
+
+# Company scope (scope:te_pa_rp_host_now the host the pledge was given about). Every ending's drop: the pledge's four
+# variables, and the ask where it is still the pledge's own, the same host (C2 drops it only at a search that finds
+# none such; the pledge has answered it either way, and the next search writes it anew). An ask a newer search has
+# pointed at another host (the state changed hands, or a better site elsewhere) stays, for the firm's next petition
+# once its wait is over. With no host to compare (an older ask, a scope gone) it goes, as before.
+te_pa_rights_done = {
+	te_pa_rp_drop = yes
+	if = {
+		limit = {
+			OR = {
+				NOT = { has_variable = te_pa_cn_ask_host }
+				NOT = { exists = scope:te_pa_rp_host_now }
+				var:te_pa_cn_ask_host ?= scope:te_pa_rp_host_now
+			}
+		}
+		te_pa_drop = { VAR = te_pa_cn_ask }
+		te_pa_drop = { VAR = te_pa_cn_ask_host }
+		te_pa_drop = { VAR = te_pa_cn_ask_held }
+	}
+}
+
+# Company scope. The pledge's variables go, with the firm's page's copy of who grants and the reach.
+te_pa_rp_drop = {
+	te_pa_drop = { VAR = te_pa_rp_state }
+	te_pa_drop = { VAR = te_pa_rp_host }
+	te_pa_drop = { VAR = te_pa_rp_until }
+	te_pa_drop = { VAR = te_pa_rp_reminded }
+	te_pa_drop = { VAR = te_pa_rp_grantor }
+	te_pa_drop = { VAR = te_pa_rp_word }
+	te_pa_drop = { VAR = te_pa_rp_shelter }
+}
+
+# Company scope (scope:te_pa_home; scope:te_pa_rp_st the state, when it still exists; scope:te_pa_rp_host_now the host;
+# scope:te_pa_rp_grantor its grantor, when saved). A pledge's line (162-165), never secret. The entry keeps the host
+# (te_pa_l_host, the ledger's field for a caller), so an old line names the country it was about once the state changes
+# hands, and where the grantor was the host's overlord, the grantor too (te_pa_l_grantor: line 165's treaty is with it).
+te_pa_rights_line = {
+	save_scope_as = te_pa_l_actor
+	clear_saved_scope = te_pa_l_target
+	scope:te_pa_rp_st ?= { save_scope_as = te_pa_l_target }
+	scope:te_pa_home = { te_pa_ledger_add = { VERB = $VERB$ KNOWN = 1 } }
+	if = {
+		limit = {
+			exists = scope:te_pa_l_new
+			exists = scope:te_pa_rp_host_now
+		}
+		scope:te_pa_l_new = { set_variable = { name = te_pa_l_host value = scope:te_pa_rp_host_now } }
+		if = {
+			limit = {
+				scope:te_pa_rp_grantor ?= { NOT = { this = scope:te_pa_rp_host_now } }
+			}
+			scope:te_pa_l_new = { set_variable = { name = te_pa_l_grantor value = scope:te_pa_rp_grantor } }
+		}
+	}
+}
+
+# Country scope, monthly after the frame's settlement (te_pa_rights_monthly). § 12.2 rule 3, as for a petition for
+# protection (te_pa_pr_mark_declared, te_pa_protect_effects.txt): a petition for rights declared this month tells
+# those it concerns, the host first, once a move; the mark goes with the move. Kind 8 of te_pa_fm_kind (5 is a petition
+# for protection, 6 a protector's countdown, 7 a host's expulsion). Where the state's grantor is the host's overlord
+# (the third pass's R2: the one asked), it is marked as the move's third party in the protector's field
+# (te_pa_fm_prot), so it is told, gets the alert te_pa_move_abroad (which reads that field) and draws in its own allies
+# and rivals with an interest in the region; te_pa_fm_kind_now gives it the grantor's text.
+te_pa_rights_mark_declared = {
+	if = {
+		limit = {
+			var:te_pa_move_kind ?= 6
+			NOT = { has_variable = te_pa_rights_marked }
+		}
+		set_variable = { name = te_pa_rights_marked value = 1 }
+		clear_saved_scope = te_pa_fm_firm
+		clear_saved_scope = te_pa_fm_state
+		clear_saved_scope = te_pa_fm_host
+		clear_saved_scope = te_pa_fm_prot
+		var:te_pa_move_firm ?= { save_scope_as = te_pa_fm_firm }
+		var:te_pa_move_target ?= {
+			save_scope_as = te_pa_fm_state
+			owner ?= { save_scope_as = te_pa_fm_host }
+			te_pa_rp_grantor_save = yes
+		}
+		if = {
+			limit = {
+				exists = scope:te_pa_fm_host
+				scope:te_pa_rp_grantor ?= {
+					NOT = { this = scope:te_pa_fm_host }
+					NOT = { this = root }
+				}
+			}
+			scope:te_pa_rp_grantor = { save_scope_as = te_pa_fm_prot }
+		}
+		save_scope_as = te_pa_fm_home
+		if = {
+			limit = {
+				exists = scope:te_pa_fm_firm
+				exists = scope:te_pa_fm_host
+			}
+			te_pa_fm_mark_all = { KIND = 8 }
+		}
+	}
+	else_if = {
+		limit = {
+			has_variable = te_pa_rights_marked
+			NOT = { var:te_pa_move_kind ?= 6 }
+		}
+		remove_variable = te_pa_rights_marked
+	}
+}
+
+# ---------------------------------------------------------------------------
+# The rule off and the firm cleared
+# ---------------------------------------------------------------------------
+
+# Country scope, te_pa_teardown (the rule switched off). Only the mark of a petition for rights under way goes: the
+# petition is a declared move, which goes with the rule (te_pa_actions_teardown). The pledges are kept, as the law
+# pledges are (te_pa_politics_teardown; the owner, 2026-11-29: "let's keep for now"), with the ask each rests on (C2's
+# te_pa_cn_ask and te_pa_cn_ask_host, which the teardown never touched): te_pa_teardown records the month the rule went
+# off and te_pa_rights_resume gives the months back, so no deadline runs while the rule is off. The five years' wait
+# before a firm asks again (te_pa_rights_again) waits too, as the law's own wait does (issue #2168).
+te_pa_rights_teardown = {
+	te_pa_drop = { VAR = te_pa_rights_marked }
+}
+
+# Country scope, te_pa_resume (the rule on again after a teardown; scope:te_pa_home saved, te_pa_off_gap the months it
+# was off), under the politics line and before te_pa_rights_monthly reads a pledge. Every firm's pledge of rights,
+# kept across the rule-off, gets those months back, so its months left are what they were when the rule went off: its
+# deadline (te_pa_rp_until) is the one pledge variable that holds a month index. Its state, its host and its reminder
+# (te_pa_rp_state, _host, _reminded) stay as they are. A state that changed hands while the rule was off lapses the
+# pledge at the first month back, as it would have then. Issue #2168: the wait before a firm petitions for rights
+# again (te_pa_rights_again) moves too, as the law's own wait does (te_pa_actions_resume's te_pa_law_again).
+te_pa_rights_resume = {
+	every_company = {
+		limit = { has_variable = te_pa_rp_state }
+		te_pa_month_shift = { VAR = te_pa_rp_until }
+	}
+	every_company = {
+		limit = { has_variable = te_pa_rights_again }
+		te_pa_month_shift = { VAR = te_pa_rights_again }
+	}
+}
+
+# Company scope, te_pa_clear_firm (the company disbanded): its pledge and its wait go.
+te_pa_rights_clear = {
+	te_pa_rp_drop = yes
+	te_pa_drop = { VAR = te_pa_rights_again }
+}
+
+# ---------------------------------------------------------------------------
+# The self-check (CLAUDE.md, "In-game checks"; docs/testing/private-actors-playtest.md's Self-checks)
+# ---------------------------------------------------------------------------
+
+# rights_treaty (spec § 7 fact 2). Armed at the first treaty an AI government signs for a pledge, once its guard
+# passed (company scope, te_pa_rights_ai_treaty: the host, the home and the month), and read at once at the home: OK
+# when the host holds a foreign_investment_rights article with the home (source the host, target the home,
+# te_pa_cn_rights's form), so create_treaty from a pulse makes the treaty in force without the host's acceptance. Not
+# there at once (the engine may make it later in the day), it is read again at the home's monthly pulse
+# te_pa_sc_rt_months later: OK as above; BROKEN when it holds none (not made, made as a draft, or left for the host to
+# accept). Degenerate cases say nothing, so the check disarms and re-arms at the next such treaty: the home gone (no
+# pulse of its would read it: any country's pulse disarms it), and, at the later read, the host gone (annexed), the
+# two at war, or one now the other's subject, any of which can end the article within the month. An article ended
+# otherwise in its first month (the host breaking a five-year treaty at once) can still read BROKEN. Fallback (the
+# design's): an AI's Grant weighed only where the home outranks the host, and the right held in script as a state
+# variable read as a seventh basis licensing a concession only. Since the third pass (R2) the treaty is with the state's
+# grantor, so "the host" here is the grantor: the state's owner, or the top overlord that grants a puppet's rights.
+te_pa_debug_rt_arm = {
+	if = {
+		limit = {
+			NOT = { has_global_variable = te_pa_sc_rt_done }
+			NOT = { has_global_variable = te_pa_sc_rt_armed }
+		}
+		set_global_variable = { name = te_pa_sc_rt_armed value = 1 }
+		set_global_variable = { name = te_pa_sc_rt_host value = scope:te_pa_rp_grantor }
+		set_global_variable = { name = te_pa_sc_rt_home value = scope:te_pa_home }
+		set_global_variable = { name = te_pa_sc_rt_month value = te_history_month_index }
+		# Read at once: a treaty in force the moment it is made is the fact, and nothing that ends it later hides it.
+		scope:te_pa_home = { te_pa_debug_rt_read = yes }
+	}
+}
+
+# Country scope: every country's monthly pulse (te_pa_rights_monthly), and the home's at the arming. See above.
+te_pa_debug_rt_read = {
+	if = {
+		limit = { has_global_variable = te_pa_sc_rt_armed }
+		if = {
+			limit = { NOT = { global_var:te_pa_sc_rt_home ?= { is_country_alive = yes } } }
+			te_pa_debug_rt_disarm = yes
+		}
+		else_if = {
+			limit = { global_var:te_pa_sc_rt_home ?= this }
+			save_scope_as = te_pa_sc_rt_home_now
+			clear_saved_scope = te_pa_sc_rt_host_now
+			global_var:te_pa_sc_rt_host ?= { save_scope_as = te_pa_sc_rt_host_now }
+			if = {
+				limit = {
+					exists = scope:te_pa_sc_rt_host_now
+					scope:te_pa_sc_rt_host_now = {
+						any_scope_treaty = {
+							any_scope_article = {
+								has_type = foreign_investment_rights
+								source_country = scope:te_pa_sc_rt_host_now
+								target_country = scope:te_pa_sc_rt_home_now
+							}
+						}
+					}
+				}
+				debug_log = "TE_SELF_CHECK OK rights_treaty article=1 host=[SCOPE.sCountry('te_pa_sc_rt_host_now').GetNameNoFormatting] home=[SCOPE.sCountry('te_pa_sc_rt_home_now').GetNameNoFormatting] months=[THIS.ScriptValue('te_pa_sc_rt_since')|0] (after an AI government signed investment rights for a firm's pledge, the host holds the foreign_investment_rights article with the home: create_treaty from a pulse makes the treaty in force without the host's acceptance; months=0 read at once) date=[TimeKeeper.GetCurrentDate.GetString]"
+				te_pa_debug_rt_done = yes
+			}
+			else_if = {
+				limit = { te_pa_sc_rt_since >= te_pa_sc_rt_months }
+				if = {
+					limit = {
+						OR = {
+							NOT = { exists = scope:te_pa_sc_rt_host_now }
+							scope:te_pa_sc_rt_host_now = { is_country_alive = no }
+							has_war_with = scope:te_pa_sc_rt_host_now
+							is_subject_of = scope:te_pa_sc_rt_host_now
+							scope:te_pa_sc_rt_host_now = { is_subject_of = scope:te_pa_sc_rt_home_now }
+						}
+					}
+					te_pa_debug_rt_disarm = yes
+				}
+				else = {
+					debug_log = "TE_SELF_CHECK BROKEN rights_treaty article=0 host=[SCOPE.sCountry('te_pa_sc_rt_host_now').GetNameNoFormatting] home=[SCOPE.sCountry('te_pa_sc_rt_home_now').GetNameNoFormatting] (neither at once nor a month after an AI government's create_treaty for a firm's pledge passed its guard does the host hold a foreign_investment_rights article with the home, the two still at peace, neither the other's subject: the treaty was not made, was made as a draft, or waits on the host. Fallback: an AI's Grant weighed only where the home outranks the host, and the right held in script as a state variable read as a seventh basis; docs/testing/private-actors-playtest.md) date=[TimeKeeper.GetCurrentDate.GetString]"
+					te_pa_debug_rt_done = yes
+				}
+			}
+		}
+	}
+}
+
+# Its verdict logged: done for the game.
+te_pa_debug_rt_done = {
+	set_global_variable = { name = te_pa_sc_rt_done value = 1 }
+	te_pa_debug_rt_disarm = yes
+}
+
+# Armed no longer (a verdict, or a degenerate case that waits for the next treaty).
+te_pa_debug_rt_disarm = {
+	if = { limit = { has_global_variable = te_pa_sc_rt_armed } remove_global_variable = te_pa_sc_rt_armed }
+	if = { limit = { has_global_variable = te_pa_sc_rt_host } remove_global_variable = te_pa_sc_rt_host }
+	if = { limit = { has_global_variable = te_pa_sc_rt_home } remove_global_variable = te_pa_sc_rt_home }
+	if = { limit = { has_global_variable = te_pa_sc_rt_month } remove_global_variable = te_pa_sc_rt_month }
+}
+
+# cc_names_firm (plan facts 3 and 4; the Concessions track, Task C6; run from te_pa_rights_monthly, P25, so line B stays
+# out of te_pa_quarter). Once a game, at the first country that is the target of an in-force Corporate Concessions
+# article (104_corporate_concessions.txt), found by the article's type and that party alone, so the find reads no
+# company input. The plan arms it at the source; it runs at the target instead, where the pulse's scope:te_pa_home is
+# already the firm's home, so it can read the basis trigger itself (te_pa_cn_b_cc) without moving the home the rest of
+# te_pa_monthly reads. The article's company input is read as a scope, then te_pa_cn_b_cc twice, with the article's
+# source as the host: for that company, and for a company of a third country, which no article between the two can
+# name. OK (input=1 named=1 other=0): input_company resolves in an article scope and the basis's
+# `input_company ?= <the firm>` tells the named firm from any other, so basis 4 licenses that firm alone; and a firm
+# was named at all, so the treaty window (or the AI) offered the target's companies (fact 3). BROKEN: input=0, the
+# input read as nothing (or its company is gone: the diplomacy panel shows which); named=0, the comparison failed for
+# the named firm; other=1, it held for a company the article does not name. Degenerate cases wait for another month,
+# so OK cannot be a false pass: a named company that is not a firm of the target's with a Private Actors record, or no
+# third country with a company to compare. Fallback (the plan's): a scripted button on the host's Abroad section
+# granting a named foreign firm the right, held in script and read as basis 4. The pulse's own scope:te_pa_cn_firm and
+# scope:te_pa_cn_bhost are put back as they were.
+te_pa_cc_check = {
+	if = {
+		limit = {
+			NOT = { has_global_variable = te_pa_sc_cc_done }
+			any_scope_treaty = {
+				any_scope_article = {
+					has_type = corporate_concessions
+					target_country = scope:te_pa_home
+				}
+			}
+		}
+		clear_saved_scope = te_pa_sc_cc_host
+		clear_saved_scope = te_pa_sc_cc_firm
+		clear_saved_scope = te_pa_sc_cc_other
+		random_scope_treaty = {
+			limit = {
+				any_scope_article = {
+					has_type = corporate_concessions
+					target_country = scope:te_pa_home
+				}
+			}
+			random_scope_article = {
+				limit = {
+					has_type = corporate_concessions
+					target_country = scope:te_pa_home
+				}
+				source_country = { save_scope_as = te_pa_sc_cc_host }
+				input_company ?= { save_scope_as = te_pa_sc_cc_firm }
+			}
+		}
+		if = {
+			limit = {
+				exists = scope:te_pa_sc_cc_host
+				NOT = { exists = scope:te_pa_sc_cc_firm }
+			}
+			debug_log = "TE_SELF_CHECK BROKEN cc_names_firm input=0 named=0 other=0 host=[SCOPE.sCountry('te_pa_sc_cc_host').GetNameNoFormatting] home=[SCOPE.sCountry('te_pa_home').GetNameNoFormatting] (a Corporate Concessions article is in force, source the host, target the home, and its input_company read as nothing: the link does not resolve in an article scope, or the company it named is gone, which the diplomacy panel shows. Fallback: a scripted button on the host's Abroad section granting a named foreign firm the right, read as basis 4; docs/testing/private-actors-playtest.md) date=[TimeKeeper.GetCurrentDate.GetString]"
+			te_pa_debug_cc_done = yes
+		}
+		else_if = {
+			limit = {
+				exists = scope:te_pa_sc_cc_host
+				scope:te_pa_sc_cc_firm ?= {
+					has_variable = te_pa_init
+					owner = scope:te_pa_home
+				}
+			}
+			random_country = {
+				limit = {
+					NOT = { this = scope:te_pa_home }
+					NOT = { this = scope:te_pa_sc_cc_host }
+					any_company = { always = yes }
+				}
+				random_company = { save_scope_as = te_pa_sc_cc_other }
+			}
+			if = {
+				limit = { exists = scope:te_pa_sc_cc_other }
+				clear_saved_scope = te_pa_sc_cc_keep_cn_firm
+				clear_saved_scope = te_pa_sc_cc_keep_cn_bhost
+				scope:te_pa_cn_firm ?= { save_scope_as = te_pa_sc_cc_keep_cn_firm }
+				scope:te_pa_cn_bhost ?= { save_scope_as = te_pa_sc_cc_keep_cn_bhost }
+				scope:te_pa_sc_cc_host = { save_scope_as = te_pa_cn_bhost }
+				scope:te_pa_sc_cc_firm = { save_scope_as = te_pa_cn_firm }
+				set_global_variable = { name = te_pa_sc_cc_named value = 0 }
+				if = {
+					limit = { te_pa_cn_b_cc = yes }
+					set_global_variable = { name = te_pa_sc_cc_named value = 1 }
+				}
+				scope:te_pa_sc_cc_other = { save_scope_as = te_pa_cn_firm }
+				set_global_variable = { name = te_pa_sc_cc_other value = 0 }
+				if = {
+					limit = { te_pa_cn_b_cc = yes }
+					set_global_variable = { name = te_pa_sc_cc_other value = 1 }
+				}
+				if = {
+					limit = { exists = scope:te_pa_sc_cc_keep_cn_firm }
+					scope:te_pa_sc_cc_keep_cn_firm = { save_scope_as = te_pa_cn_firm }
+				}
+				else = {
+					clear_saved_scope = te_pa_cn_firm
+				}
+				if = {
+					limit = { exists = scope:te_pa_sc_cc_keep_cn_bhost }
+					scope:te_pa_sc_cc_keep_cn_bhost = { save_scope_as = te_pa_cn_bhost }
+				}
+				else = {
+					clear_saved_scope = te_pa_cn_bhost
+				}
+				if = {
+					limit = {
+						global_var:te_pa_sc_cc_named ?= 1
+						global_var:te_pa_sc_cc_other ?= 0
+					}
+					debug_log = "TE_SELF_CHECK OK cc_names_firm input=1 named=1 other=0 host=[SCOPE.sCountry('te_pa_sc_cc_host').GetNameNoFormatting] home=[SCOPE.sCountry('te_pa_home').GetNameNoFormatting] firm=[SCOPE.sCompany('te_pa_sc_cc_firm').GetNameNoFormatting] (a Corporate Concessions article in force names a firm of the home with a record; te_pa_cn_b_cc holds for that firm and not for another country's company, so input_company resolves in an article scope and basis 4 licenses the named firm alone) date=[TimeKeeper.GetCurrentDate.GetString]"
+				}
+				else = {
+					debug_log = "TE_SELF_CHECK BROKEN cc_names_firm input=1 named=[GetGlobalVariable('te_pa_sc_cc_named').GetValue|0] other=[GetGlobalVariable('te_pa_sc_cc_other').GetValue|0] host=[SCOPE.sCountry('te_pa_sc_cc_host').GetNameNoFormatting] home=[SCOPE.sCountry('te_pa_home').GetNameNoFormatting] firm=[SCOPE.sCompany('te_pa_sc_cc_firm').GetNameNoFormatting] (a Corporate Concessions article in force names a firm of the home with a record, and te_pa_cn_b_cc read wrong: named=0, the input_company comparison failed for the named firm; other=1, it held for another country's company. Fallback: a scripted button on the host's Abroad section granting a named foreign firm the right, read as basis 4; docs/testing/private-actors-playtest.md) date=[TimeKeeper.GetCurrentDate.GetString]"
+				}
+				te_pa_debug_cc_done = yes
+			}
+		}
+		clear_saved_scope = te_pa_sc_cc_host
+		clear_saved_scope = te_pa_sc_cc_firm
+		clear_saved_scope = te_pa_sc_cc_other
+	}
+}
+
+te_pa_debug_cc_done = {
+	set_global_variable = { name = te_pa_sc_cc_done value = 1 }
+	if = {
+		limit = { has_global_variable = te_pa_sc_cc_named }
+		remove_global_variable = te_pa_sc_cc_named
+	}
+	if = {
+		limit = { has_global_variable = te_pa_sc_cc_other }
+		remove_global_variable = te_pa_sc_cc_other
+	}
+}
+
+# rights_overlord_basis (the third pass's R5). Basis 2 reads an Investment Rights article from a subject host's top
+# overlord as well as the host's own (te_pa_cn_rights_via_overlord: `top_overlord ?=` as a scope and
+# `source_country = <host>.top_overlord`, vanilla's forms, never read in this mod before). Run where a basis is written
+# for a state (state scope, after te_pa_cn_basis_write: the search's te_pa_cn_site_weigh and the quarter's
+# te_pa_cn_basis_read; scope:te_pa_cn_bhost the host, scope:te_pa_home the home), once a game: at the first host that is
+# a subject of another country than the home whose top overlord holds, found by a walk of its treaties (no comparison
+# with the overlord in the find), a foreign_investment_rights article whose target is the home. OK when the trigger
+# reads it too (via=1) and the basis written is 2; BROKEN when the trigger misses the article the walk found (via=0),
+# or reads it and the code is not 2. own= says whether the host had granted its own as well. Degenerate cases wait:
+# a host that is no subject, a subject of the home (basis 1), a decentralized one (no basis), no such article.
+# Fallback: basis 2 reads the host's own article only (the behavior before the third pass), so a subject's firms
+# petition for rights its overlord's grant already gives; the play-test list.
+te_pa_debug_rob_check = {
+	if = {
+		limit = {
+			NOT = { has_global_variable = te_pa_sc_rob_done }
+			scope:te_pa_cn_bhost ?= {
+				is_subject = yes
+				NOT = { is_subject_of = scope:te_pa_home }
+				NOT = { is_country_type = decentralized }
+			}
+		}
+		clear_saved_scope = te_pa_sc_rob_ov
+		clear_saved_scope = te_pa_sc_rob_src
+		scope:te_pa_cn_bhost.top_overlord ?= { save_scope_as = te_pa_sc_rob_ov }
+		scope:te_pa_sc_rob_ov ?= {
+			random_scope_treaty = {
+				limit = {
+					any_scope_article = {
+						has_type = foreign_investment_rights
+						target_country = scope:te_pa_home
+					}
+				}
+				random_scope_article = {
+					limit = {
+						has_type = foreign_investment_rights
+						target_country = scope:te_pa_home
+					}
+					source_country = { save_scope_as = te_pa_sc_rob_src }
+				}
+			}
+		}
+		if = {
+			limit = {
+				exists = scope:te_pa_sc_rob_src
+				scope:te_pa_sc_rob_src = { this = scope:te_pa_sc_rob_ov }
+			}
+			set_global_variable = { name = te_pa_sc_rob_via value = 0 }
+			if = {
+				limit = { te_pa_cn_rights_via_overlord = { HOST = scope:te_pa_cn_bhost HOME = scope:te_pa_home } }
+				set_global_variable = { name = te_pa_sc_rob_via value = 1 }
+			}
+			set_global_variable = { name = te_pa_sc_rob_own value = 0 }
+			if = {
+				limit = { te_pa_cn_rights_own = { HOST = scope:te_pa_cn_bhost HOME = scope:te_pa_home } }
+				set_global_variable = { name = te_pa_sc_rob_own value = 1 }
+			}
+			if = {
+				limit = {
+					global_var:te_pa_sc_rob_via ?= 1
+					var:te_pa_cn_basis_now ?= 2
+				}
+				debug_log = "TE_SELF_CHECK OK rights_overlord_basis via=1 own=[GetGlobalVariable('te_pa_sc_rob_own').GetValue|0] code=[THIS.Var('te_pa_cn_basis_now').GetValue|0] host=[SCOPE.sCountry('te_pa_cn_bhost').GetNameNoFormatting] overlord=[SCOPE.sCountry('te_pa_sc_rob_ov').GetNameNoFormatting] home=[SCOPE.sCountry('te_pa_home').GetNameNoFormatting] state=[THIS.GetState.GetNameNoFormatting] (a subject's top overlord holds a foreign_investment_rights article granting the home, found by a walk of its treaties; te_pa_cn_rights_via_overlord reads it and the state's legal basis is 2, Investment Rights through its overlord) date=[TimeKeeper.GetCurrentDate.GetString]"
+			}
+			else = {
+				debug_log = "TE_SELF_CHECK BROKEN rights_overlord_basis via=[GetGlobalVariable('te_pa_sc_rob_via').GetValue|0] own=[GetGlobalVariable('te_pa_sc_rob_own').GetValue|0] code=[THIS.Var('te_pa_cn_basis_now').GetValue|0] host=[SCOPE.sCountry('te_pa_cn_bhost').GetNameNoFormatting] overlord=[SCOPE.sCountry('te_pa_sc_rob_ov').GetNameNoFormatting] home=[SCOPE.sCountry('te_pa_home').GetNameNoFormatting] state=[THIS.GetState.GetNameNoFormatting] (a subject's top overlord holds a foreign_investment_rights article granting the home, found by a walk of its treaties, and the basis misread it: via=0, te_pa_cn_rights_via_overlord's top_overlord scope or its source_country chain failed; code not 2, the code took another basis or none. Fallback: basis 2 reads the host's own article only, the behavior before the third pass; docs/testing/private-actors-playtest.md) date=[TimeKeeper.GetCurrentDate.GetString]"
+			}
+			set_global_variable = { name = te_pa_sc_rob_done value = 1 }
+			remove_global_variable = te_pa_sc_rob_via
+			remove_global_variable = te_pa_sc_rob_own
+		}
+		clear_saved_scope = te_pa_sc_rob_ov
+		clear_saved_scope = te_pa_sc_rob_src
+	}
+}

@@ -3,14 +3,44 @@
 # te_pa_abroad_triggers.txt's. A concession lives on the state it sits in, in one of two slots (te_pa_c<N>_*); its
 # quarter loads a slot into the state's work variables (te_pa_cn_w_*) and saves it back, so one set of values serves
 # both slots (a script value takes no argument). State scope reads the work variables; company scope the firm.
+#
+# Privilege (second pass § 6.5, "What it yields"; the Concessions track's C3, sized on the owner's word of 2026-11-29,
+# "Agreed - size against upkeep"): each quarter a concession's host pays, and its firm receives, the concession's own
+# upkeep that quarter at its strength times a multiple by what stands behind it. The working, in 1836 pounds (times
+# the world factor, as upkeep is), beside te_pa_strength_values.txt's medians (a median firm's income 707 a year):
+#   upkeep a quarter (te_pa_cn_upkeep_gross_value, 20 x (1 + s/25)):      at 25: 40   at 50: 60   at 100: 100
+#   privilege, no real property behind it (x 0.75: a licence alone):           30          45           75
+#   privilege, four or more owned levels behind it (x 1.5):                    60          90          150
+#   a trading post's frontier trade (x 0.5, new money):                        20          30           50
+#   So a concession at 50 with four levels earns its firm 30 a quarter over its upkeep (120 a year, a sixth of the
+#   median income), one with none costs it 15, and a trading post 30; the host pays 45 to 90 a quarter for one at 50,
+#   3.46 to 6.92 a week on its budget. The first target, a tenth of the firm's retained earnings (about 71 a year for
+#   the median firm), was a third of the upkeep, so a concession would have cost most firms Funds.
+# Privilege and trade are paid, and the host charged, only for a quarter whose upkeep was paid, and the two settle
+# together (te_pa_cn_strength_step, te_pa_cn_settle_need_value): the firm needs Funds only for the upkeep less the
+# pay. So the concession at 50 with four levels keeps itself with no Funds at all, and retrenchment never cuts it; a
+# licence alone needs 15 a quarter, a trading post 30. Unpaid (retrenchment's cut, or Funds short of that), it pays
+# nothing, charges its host nothing and wears down at the unpaid rate. Both sides stay whole in the books: the pay as
+# income (conc, trade), the upkeep as spending.
 
 # ---------------------------------------------------------------------------
 # Readers: a record variable, 0 while unset
 # ---------------------------------------------------------------------------
 
 te_pa_v_cn_n = { value = 0 if = { limit = { has_variable = te_pa_cn_n } value = var:te_pa_cn_n } }
+# Its concessions on a legal basis (te_pa_cn_based_n, its quarter's tally): the cap of two counts these alone
+# (te_pa_cn_max_firm), so a concession whose basis has ended, wearing down for the eight or so years it takes, keeps its
+# firm from neither a new site nor a petition for rights. A firm whose quarter has not tallied them yet (a save from
+# before the tally) counts every concession it holds.
+te_pa_v_cn_based_n = {
+	value = 0
+	if = { limit = { has_variable = te_pa_cn_based_n } value = var:te_pa_cn_based_n }
+	else_if = { limit = { has_variable = te_pa_cn_n } value = var:te_pa_cn_n }
+}
 te_pa_v_cn_press = { value = 0 if = { limit = { has_variable = te_pa_cn_press } value = var:te_pa_cn_press } }
 te_pa_v_cn_yield = { value = 0 if = { limit = { has_variable = te_pa_cn_yield } value = var:te_pa_cn_yield } }
+# The yield of the concessions its home sees (none kept quietly): the row's Boldness reads it (te_pa_bd_cn_shown_value).
+te_pa_v_cn_yield_shown = { value = 0 if = { limit = { has_variable = te_pa_cn_yield_shown } value = var:te_pa_cn_yield_shown } }
 te_pa_v_cn_top = { value = 0 if = { limit = { has_variable = te_pa_cn_top } value = var:te_pa_cn_top } }
 te_pa_v_cn_worst_trouble = { value = 0 if = { limit = { has_variable = te_pa_cn_worst_trouble } value = var:te_pa_cn_worst_trouble } }
 te_pa_v_cn_rivals = { value = 0 if = { limit = { has_variable = te_pa_cn_rivals } value = var:te_pa_cn_rivals } }
@@ -25,7 +55,8 @@ te_pa_v_cn_w_inv = { value = 0 if = { limit = { has_variable = te_pa_cn_w_inv } 
 # Opening (§ 7.1): the cost, by the soft caps
 # ---------------------------------------------------------------------------
 
-# A firm may hold this many concessions (two slots a state, any number of states: a bound on the walk).
+# A firm may hold this many concessions on a legal basis (te_pa_v_cn_based_n; two slots a state, any number of states:
+# a bound on the walk). One whose basis has ended doesn't count: it pays and buys nothing, and wears down.
 te_pa_cn_max_firm = 2
 # A firm that opened one (or found no site) looks again no sooner than this.
 te_pa_cn_again_months = 24
@@ -94,15 +125,78 @@ te_pa_cn_site_factor = {
 	}
 }
 
+# ---------------------------------------------------------------------------
+# The legal basis (second pass § 6.5; the Concessions track, Task C1)
+# ---------------------------------------------------------------------------
+
+# State scope, after te_pa_cn_basis_write saved scope:te_pa_cn_bstate and scope:te_pa_cn_bhost (with scope:te_pa_home
+# and scope:te_pa_cn_firm saved by its caller); only that effect reads it. The code of the legal basis the firm's home
+# holds there (te_pa_abroad_triggers.txt lists the six), the first that holds: the frontier first, then no other basis
+# for a decentralized host (it has no treaties or bloc, plan P3); then the ones that license real investment, which
+# carry the larger ceiling term and privilege rate, before Corporate Concessions and the open world. 0: none.
+te_pa_cn_basis_code = {
+	value = 0
+	if = {
+		limit = { te_pa_cn_b_frontier = yes }
+		value = 6
+	}
+	else_if = {
+		limit = { scope:te_pa_cn_bhost = { is_country_type = decentralized } }
+		value = 0
+	}
+	else_if = {
+		limit = { te_pa_cn_b_subject = yes }
+		value = 1
+	}
+	else_if = {
+		limit = { te_pa_cn_b_treaty = yes }
+		value = 2
+	}
+	else_if = {
+		limit = { te_pa_cn_b_bloc = yes }
+		value = 3
+	}
+	else_if = {
+		limit = { te_pa_cn_b_cc = yes }
+		value = 4
+	}
+	else_if = {
+		limit = { te_pa_cn_b_open = yes }
+		value = 5
+	}
+}
+
 te_pa_cn_again_until = {
 	value = te_history_month_index
 	add = te_pa_cn_again_months
 }
 
-# State scope, a candidate site: the search's order, the cheapest first (the soft caps' product, inverted).
+# State scope, a candidate site (scope:te_pa_home, scope:te_pa_cn_firm): the search's order, the larger first. Its tier
+# first (second pass § 6.5, "The site": te_pa_cn_site_tier), then within a tier the cheapest (the soft caps' product,
+# inverted: 100 / the factor, 12.5 to 400 between every halving and every doubling, so a tier's step of 1000 keeps the
+# dearest site of a tier above the cheapest of the tier below).
 te_pa_cn_site_order = {
-	value = 100
-	divide = te_pa_cn_site_factor
+	value = te_pa_cn_site_tier
+	multiply = te_pa_cn_tier_step
+	add = { value = 100 divide = te_pa_cn_site_factor }
+}
+te_pa_cn_tier_step = 1000
+
+# State scope, a candidate site (scope:te_pa_home, scope:te_pa_cn_firm). Second pass § 6.5: a firm prefers a state where
+# it has a regional headquarters (3: te_pa_cn_search_sites marks their states for the walk), then one where its home's
+# investors own levels of its building types (2: te_pa_gen_cn_owned_levels), then one that answers its goal as before
+# (1: every candidate does, by the search's limit). A headquarters' read only loses a preference if it is wrong (plan
+# P10: no self-check; play-test 252).
+te_pa_cn_site_tier = {
+	value = 1
+	if = {
+		limit = { var:te_pa_cn_rhq_of ?= scope:te_pa_cn_firm }
+		value = 3
+	}
+	else_if = {
+		limit = { te_pa_gen_cn_owned_levels > 0 }
+		value = 2
+	}
 }
 
 # Company scope, scope:te_pa_cn_pick the site found (te_pa_cn_search_sites). What opening it costs: the base times the
@@ -136,14 +230,21 @@ te_pa_cn_spare_value = {
 
 te_pa_cn_start = 10
 te_pa_cn_max = 100
-# Upkeep: a fifth of a year's accrual a year, at least £50 a quarter (as the foundation's).
-te_pa_cn_upkeep_years = 0.05
-te_pa_cn_upkeep_min = 50
-# Strength: 5 a year paid (§ 7.1), half again where the home country holds investment rights in the host (§ 7.6);
-# 5 a year lost unpaid.
-te_pa_cn_growth_quarter = 1.25
-te_pa_cn_rights_mult = 1.5
+# Strength (second pass § 6.3): bought with the firm's Funds up to its ceiling (te_pa_cn_strength_step,
+# te_pa_strength_effects.txt); 5 a year lost unpaid. First guesses (the working is te_pa_strength_values.txt's header):
+# a point's base price and the base upkeep a quarter, in 1836 pounds; a point costs this fraction where the home
+# country holds investment rights in the host (§ 7.6, which made it grow half again as fast).
+te_pa_cn_base_price = { value = te_pa_strength_base_price }
+te_pa_cn_base_upkeep = { value = te_pa_strength_base_upkeep }
+te_pa_cn_rights_price = 0.67
 te_pa_cn_decay_quarter = 1.25
+# First guesses (§ 6.3's table): its ceiling's terms beyond the base and the posture: its legal basis (§ 6.5:
+# te_pa_cn_legal_value, +20 a subject, an investment treaty or a power bloc, +10 Corporate Concessions, 0 the open world
+# and the frontier) and the home's interest in the region (one tier read: an interest marker there).
+te_pa_ceiling_cn_legal_rights = 20
+te_pa_ceiling_cn_legal_cc = 10
+te_pa_ceiling_cn_legal_open = 0
+te_pa_ceiling_cn_interest = 4
 # Trouble above this wears the concession down, a twentieth of a point of strength a quarter for each point over.
 te_pa_cn_trouble_wear_line = 50
 te_pa_cn_trouble_wear_per = 0.05
@@ -158,37 +259,167 @@ te_pa_cn_spent_keep = 0.75
 # without end). At strength 100: 125 a quarter, to 3,000, a little above an investment-rights treaty's 2,000.
 te_pa_cn_inv_per_str = 1.25
 te_pa_cn_inv_cap_per_str = 30
-# The yield: a concession at strength 100 adds this share of a year's accrual to the firm's Funds (§ 7.1: "pays the
-# firm funds"), through te_pa_cn_funds_factor in te_pa_funds_year, as a cartel's rents do: a larger claim on the
-# home's pool, no money from nowhere.
-te_pa_cn_funds_full = 0.25
 
-# Company scope. A quarter's upkeep for the slot loaded on scope:te_pa_cn_state: nothing once retrenchment has cut it
-# (Task 8's hook: te_pa_retrench_cuts at te_pa_retrench_concession, and the slot marked unpaid).
-te_pa_cn_upkeep_value = {
-	value = te_pa_funds_year
-	multiply = te_pa_cn_upkeep_years
-	min = te_pa_cn_upkeep_min
-	if = { limit = { var:te_pa_posture ?= -1 } multiply = te_pa_cn_restrained_mult }
+# Issue #2171: the engine holds an interest's Involvement between 0 and 10,000 and asserts when an add would leave
+# that range. Script reads only the tier, never the score, so the adds are held to the room the tier leaves and the
+# take-back to what could still remain. Read from vanilla 1.15.2 (common/defines/00_defines.txt, NDiplomacy;
+# common/interest_tier_types/interest_tier_types.txt), which the mod does not change:
+#   INTEREST_MAX_INVOLVEMENT = 10000, the bound;
+#   INTEREST_DECAY_SPEED = 20: what an interest above its target loses a week (below its target it grows instead, by
+#   INTEREST_GROWTH_RATIO 2% of the gap and at least INTEREST_MIN_GROWTH 10 a week), so what a concession added lifts
+#   the home above its target only until it has faded at this rate, and the slot's tally of it fades at the same rate
+#   (te_pa_cn_inv_fade);
+#   the tiers, by rank: 0 None to 100, 1 Observant to 1,000, 2 Engaged to 2,500, 3 Influential to 5,000, 4 Pervasive
+#   to 9,000, 5 Hegemonic to 10,000 (each from its lower bound, the last inclusive).
+te_pa_inv_max = 10000
+te_pa_inv_fade_week = 20
+# A month's fade: the weekly decay times 52 weeks over 12 months (86.7).
+te_pa_inv_fade_month = {
+	value = te_pa_inv_fade_week
+	multiply = 52
+	divide = 12
+}
+
+# Country scope, with scope:te_pa_inv_region a strategic region: its interest tier there, 0 None to 5 Hegemonic.
+te_pa_inv_tier = {
+	value = 0
+	if = { limit = { has_strategic_region_interest_tier = { strategic_region = scope:te_pa_inv_region value >= 5 } } value = 5 }
+	else_if = { limit = { has_strategic_region_interest_tier = { strategic_region = scope:te_pa_inv_region value >= 4 } } value = 4 }
+	else_if = { limit = { has_strategic_region_interest_tier = { strategic_region = scope:te_pa_inv_region value >= 3 } } value = 3 }
+	else_if = { limit = { has_strategic_region_interest_tier = { strategic_region = scope:te_pa_inv_region value >= 2 } } value = 2 }
+	else_if = { limit = { has_strategic_region_interest_tier = { strategic_region = scope:te_pa_inv_region value >= 1 } } value = 1 }
+}
+# Country scope (scope:te_pa_inv_region): the most Involvement its tier there can hold, and the least.
+te_pa_inv_tier_top = {
+	value = 100
+	if = { limit = { te_pa_inv_tier >= 5 } value = te_pa_inv_max }
+	else_if = { limit = { te_pa_inv_tier >= 4 } value = 9000 }
+	else_if = { limit = { te_pa_inv_tier >= 3 } value = 5000 }
+	else_if = { limit = { te_pa_inv_tier >= 2 } value = 2500 }
+	else_if = { limit = { te_pa_inv_tier >= 1 } value = 1000 }
+}
+te_pa_inv_tier_floor = {
+	value = 0
+	if = { limit = { te_pa_inv_tier >= 5 } value = 9000 }
+	else_if = { limit = { te_pa_inv_tier >= 4 } value = 5000 }
+	else_if = { limit = { te_pa_inv_tier >= 3 } value = 2500 }
+	else_if = { limit = { te_pa_inv_tier >= 2 } value = 1000 }
+	else_if = { limit = { te_pa_inv_tier >= 1 } value = 100 }
+}
+# Country scope (scope:te_pa_inv_region): the room below the bound that an add there may take whatever the score
+# within the tier, 0 at Hegemonic and 1,000 at Pervasive; an add held to it cannot pass 10,000. Several adds to one
+# home in one region share it unguarded where the tier is not read again between them (whether the engine moves the
+# tier at once on an add, or at its weekly step, is unknown): at Pervasive the score is below 9,000, so they pass
+# 10,000 only past 1,000 together, nine concessions at full strength (125 each) in one quarter's walk, or Back's step
+# (at most 1,000) and any quarter's add in the same week. No one-line hold closes that soundly, since a home may hold
+# any number of concessions in a region.
+te_pa_inv_room = {
+	value = te_pa_inv_max
+	subtract = te_pa_inv_tier_top
+	min = 0
+}
+# Any scope, with scope:te_pa_inv_to the country an add goes to and scope:te_pa_inv_region the region: that room.
+te_pa_inv_room_at = {
+	value = 0
+	scope:te_pa_inv_to ?= { add = te_pa_inv_room }
+}
+# Any scope (scope:te_pa_inv_to, scope:te_pa_inv_region): that country's tier there; and the home's (scope:te_pa_home),
+# for the fix_inv self-checks.
+te_pa_inv_tier_at = {
+	value = 0
+	scope:te_pa_inv_to ?= { add = te_pa_inv_tier }
+}
+te_pa_inv_home_tier = {
+	value = 0
+	scope:te_pa_home ?= { add = te_pa_inv_tier }
+}
+# The most the engine's decay can take from an interest while a tier that has just risen is kept: vanilla's
+# INTEREST_TIER_REDUCTION_GRACE_PERIOD_DAYS (30) holds five of its weekly steps of 20 where the tier rose between two.
+te_pa_inv_grace_drop = 100
+# State scope, slot N's take-back (scope:te_pa_home, scope:te_pa_inv_region): the least Involvement the home holds
+# there, so a take-back held to it cannot pass 0 whatever the fade has missed. That is the bottom of its tier less the
+# decay of the 30 days the engine keeps a tier that has just risen before it may fall (te_pa_inv_grace_drop), never
+# below 0: over them the score can sit that far below the tier's bottom (the second review of #2171: Observant's 100
+# against a score of about 65, three weeks after a concession's add lifted a home with no other presence there). So
+# nothing is taken back at Observant or None. test_pa_involvement_bounds.py works it.
+te_pa_inv_home_floor = {
+	value = 0
+	scope:te_pa_home ?= { add = te_pa_inv_tier_floor }
+	subtract = te_pa_inv_grace_drop
+	min = 0
+}
+
+# State scope, the slot loaded (its basis read this quarter: te_pa_cn_basis_read). The ceiling's legal-basis term
+# (§ 6.3's table, § 6.5): a subject, an investment treaty or a power bloc (codes 1-3) the most, since they license real
+# investment by the engine too; Corporate Concessions (4) less; the open world (5) nothing; the frontier (6) and no
+# basis (0, or a slot not yet read) nothing.
+te_pa_cn_legal_value = {
+	value = 0
 	if = {
 		limit = {
-			te_pa_retrench_cuts = { STAGE = te_pa_retrench_concession }
-			scope:te_pa_cn_state = { var:te_pa_cn_w_unpaid ?= 1 }
+			has_variable = te_pa_cn_w_basis
+			var:te_pa_cn_w_basis >= 1
+			var:te_pa_cn_w_basis <= 3
 		}
-		value = 0
+		value = te_pa_ceiling_cn_legal_rights
+	}
+	else_if = {
+		limit = { var:te_pa_cn_w_basis ?= 4 }
+		value = te_pa_ceiling_cn_legal_cc
+	}
+	else_if = {
+		limit = { var:te_pa_cn_w_basis ?= 5 }
+		value = te_pa_ceiling_cn_legal_open
 	}
 }
 
-# State scope (scope:te_pa_cn_host, scope:te_pa_home saved). A paid quarter's growth.
-te_pa_cn_growth_value = {
-	value = te_pa_cn_growth_quarter
-	if = { limit = { te_pa_cn_rights = yes } multiply = te_pa_cn_rights_mult }
+# State scope, the slot loaded (scope:te_pa_cn_state, scope:te_pa_cn_firm, scope:te_pa_home). Its ceiling: 40, +20
+# Favored / -20 Restrained (its firm's posture), its legal basis, +4 where its home holds an interest in its region,
+# 0 to 100. No rival's pressure (issue #2160, § Rivals): a concession has its rivalry already (§ Abroad).
+te_pa_cn_ceiling_value = {
+	value = te_pa_ceiling_base
+	add = { value = 0 scope:te_pa_cn_firm = { add = te_pa_ceiling_posture_term } }
+	add = te_pa_cn_legal_value
+	if = {
+		limit = {
+			scope:te_pa_home = {
+				any_scope_held_interest_marker = {
+					region ?= { any_scope_state = { this = scope:te_pa_cn_state } }
+				}
+			}
+		}
+		add = te_pa_ceiling_cn_interest
+	}
+	max = te_pa_cn_max
+	min = 0
 }
 
-te_pa_cn_str_after_growth = {
-	value = te_pa_v_cn_w_str
-	add = te_pa_cn_growth_value
-	max = te_pa_cn_max
+# State scope, the slot loaded, te_pa_st_s staged on the state: the next point's price in pounds of the day (cheaper
+# under investment rights), and the quarter's upkeep (half again for a Restrained firm; nothing once retrenchment has
+# cut it, Task 8's hook: te_pa_retrench_cuts at te_pa_retrench_concession and the slot marked unpaid). Its gross
+# figure, the upkeep at the strength before the posture and retrenchment, is what privilege is sized against (C3), so
+# a Restrained firm's posture does not raise what its host pays.
+te_pa_cn_price_value = {
+	value = te_pa_cn_base_price
+	multiply = te_pa_point_factor
+	multiply = te_pa_world_factor_value
+	if = { limit = { te_pa_cn_rights = yes } multiply = te_pa_cn_rights_price }
+}
+te_pa_cn_upkeep_gross_value = {
+	value = te_pa_cn_base_upkeep
+	multiply = te_pa_upkeep_factor
+	multiply = te_pa_world_factor_value
+}
+te_pa_cn_upkeep_value = {
+	value = te_pa_cn_upkeep_gross_value
+	if = { limit = { scope:te_pa_cn_firm = { var:te_pa_posture ?= -1 } } multiply = te_pa_cn_restrained_mult }
+	if = {
+		limit = {
+			scope:te_pa_cn_firm = { te_pa_retrench_cuts = { STAGE = te_pa_retrench_concession } }
+			var:te_pa_cn_w_unpaid ?= 1
+		}
+		value = 0
+	}
 }
 
 te_pa_cn_str_after_decay = {
@@ -237,21 +468,145 @@ te_pa_cn_inv_cap_value = {
 	multiply = te_pa_cn_inv_cap_per_str
 }
 
+# State scope, the slot loaded: its total added after this quarter's add, what was added (te_pa_cn_w_add, held to the
+# room the tier leaves: issue #2171).
 te_pa_cn_inv_after = {
 	value = te_pa_v_cn_w_inv
-	add = te_pa_cn_inv_quarter_value
+	add = var:te_pa_cn_w_add
 }
 
-# Company scope. The Funds a year's accrual gains from the firm's concessions: 1 plus a quarter of a year's for each
-# at full strength (te_pa_cn_yield, the sum of their strengths over 100, written by the quarter).
-te_pa_cn_funds_factor = {
-	value = te_pa_v_cn_yield
-	multiply = te_pa_cn_funds_full
-	add = 1
+# ---------------------------------------------------------------------------
+# Privilege and frontier trade (second pass § 6.5, "What it yields" and "A trading post pays"; the Concessions track,
+# C3, sized against upkeep: the working is this file's header)
+# ---------------------------------------------------------------------------
+
+# First guesses (the owner's rule, 2026-11-29; the multiples are mine): privilege a quarter is the concession's own
+# upkeep at its strength times a multiple, te_pa_cn_priv_mult_base with no real property behind it, rising linearly
+# with the home investors' levels of the firm's building types in the state to te_pa_cn_priv_mult_full at
+# te_pa_cn_priv_levels_full levels or more, where a basis licenses real investment (codes 1-3). A trading post's
+# frontier trade is its upkeep times te_pa_cn_trade_mult, new money, well under a concession's privilege.
+te_pa_cn_priv_mult_base = 0.75
+te_pa_cn_priv_mult_full = 1.5
+te_pa_cn_priv_levels_full = 4
+te_pa_cn_trade_mult = 0.5
+# A first guess: the weeks in a quarter. A slot stores its privilege and trade a week (a budget's unit); its firm is
+# paid this many weeks of them at its quarter.
+te_pa_cn_weeks_quarter = 13
+
+te_pa_cn_priv_mult_span = {
+	value = te_pa_cn_priv_mult_full
+	subtract = te_pa_cn_priv_mult_base
 }
 
-# State scope. The concession modifier's multiplier for the loaded slot: its strength over 100 in a weaker country
-# (kind 1), none on the frontier (kind 2, whose yield is the trading post: te_pa_cn_post_mult).
+# State scope: the home investors' levels of the firm's building types in the state, as te_pa_cn_pay_write staged them
+# (te_pa_cn_lv_now, read under a basis for real investment only), 0 while unset.
+te_pa_cn_v_lv_now = { value = 0 if = { limit = { has_variable = te_pa_cn_lv_now } value = var:te_pa_cn_lv_now } }
+
+# State scope, the slot loaded. The multiple on its upkeep: the base, plus the span by its owned levels (four or more
+# count in full) under codes 1-3. Corporate Concessions and the open world license no property, so a licence alone
+# pays the base.
+te_pa_cn_priv_mult_value = {
+	value = te_pa_cn_priv_mult_base
+	if = {
+		limit = {
+			has_variable = te_pa_cn_w_basis
+			var:te_pa_cn_w_basis >= 1
+			var:te_pa_cn_w_basis <= 3
+		}
+		add = {
+			value = te_pa_cn_v_lv_now
+			divide = te_pa_cn_priv_levels_full
+			max = 1
+			min = 0
+			multiply = te_pa_cn_priv_mult_span
+		}
+	}
+}
+
+# State scope, the slot loaded this quarter (its basis read, its strength after the step, te_pa_st_s staged at it by
+# te_pa_cn_pay_write). Its privilege a week: what its host pays and its firm receives. Nothing without a basis (plan
+# P8: what the basis licensed goes with it), nothing at strength 0, nothing on the frontier (kind 2: a decentralized
+# host has no budget, and pays in trade), nothing under a protector's flag (the concession yields to the protector,
+# not the firm, as te_pa_cn_tally's yield does). A concession kept quietly is still paid for: its host knows a foreign
+# firm is there.
+te_pa_cn_priv_week_value = {
+	value = 0
+	if = {
+		limit = {
+			te_pa_v_cn_w_str > 0
+			var:te_pa_cn_w_kind ?= 1
+			has_variable = te_pa_cn_w_basis
+			var:te_pa_cn_w_basis >= 1
+			var:te_pa_cn_w_basis <= 5
+			NOT = { var:te_pa_cn_w_flag ?= 1 }
+		}
+		value = te_pa_cn_upkeep_gross_value
+		multiply = te_pa_cn_priv_mult_value
+		divide = te_pa_cn_weeks_quarter
+	}
+}
+
+# State scope, the same. A trading post's frontier trade a week (plan P15: new money, its own source): only on the
+# frontier (kind 2) under its basis (6), not under a protector's flag; one kept quietly pays none (te_pa_cn_pay_write).
+te_pa_cn_trade_week_value = {
+	value = 0
+	if = {
+		limit = {
+			te_pa_v_cn_w_str > 0
+			var:te_pa_cn_w_kind ?= 2
+			var:te_pa_cn_w_basis ?= 6
+			NOT = { var:te_pa_cn_w_flag ?= 1 }
+		}
+		value = te_pa_cn_upkeep_gross_value
+		multiply = te_pa_cn_trade_mult
+		divide = te_pa_cn_weeks_quarter
+	}
+}
+
+# Company scope, scope:te_pa_cn_state the concession's state with its slot loaded (te_pa_cn_pay). The quarter's
+# privilege and trade paid to the firm: the weekly figures the quarter wrote, thirteen weeks of each.
+te_pa_cn_priv_paid_value = {
+	value = 0
+	if = {
+		limit = { scope:te_pa_cn_state ?= { has_variable = te_pa_cn_w_pw } }
+		value = scope:te_pa_cn_state.var:te_pa_cn_w_pw
+		multiply = te_pa_cn_weeks_quarter
+	}
+}
+te_pa_cn_trade_paid_value = {
+	value = 0
+	if = {
+		limit = { scope:te_pa_cn_state ?= { has_variable = te_pa_cn_w_tw } }
+		value = scope:te_pa_cn_state.var:te_pa_cn_w_tw
+		multiply = te_pa_cn_weeks_quarter
+	}
+}
+
+# State scope, the slot loaded in its strength step, its upkeep staged (te_pa_st_amt). What its firm needs in Funds to
+# keep it this quarter: the upkeep less the quarter's privilege and trade, the same thirteen weeks te_pa_cn_pay credits.
+# At 0 or below it pays for itself.
+te_pa_cn_settle_need_value = {
+	value = te_pa_v_st_amt
+	if = {
+		limit = { has_variable = te_pa_cn_w_pw }
+		subtract = {
+			value = var:te_pa_cn_w_pw
+			multiply = te_pa_cn_weeks_quarter
+		}
+	}
+	if = {
+		limit = { has_variable = te_pa_cn_w_tw }
+		subtract = {
+			value = var:te_pa_cn_w_tw
+			multiply = te_pa_cn_weeks_quarter
+		}
+	}
+}
+
+# State scope. The concession modifier's multiplier for the loaded slot, its draw of investment (the Concessions track's
+# C4): its strength over 100 in another country (kind 1), none on the frontier (kind 2, whose yield is the trading
+# post: te_pa_cn_post_mult). Written only for a slot that draws (te_pa_cn_mult_write, te_pa_cn_draws: a legal basis,
+# not kept quietly); the state card reads it the same way (te_pa_k_cn_v1).
 te_pa_cn_mult_value = {
 	value = 0
 	if = {
@@ -305,6 +660,48 @@ te_pa_cn_post_age = {
 	if = { limit = { has_variable = te_pa_st_post_q } subtract = var:te_pa_st_post_q }
 }
 
+# State scope, slot 1 or 2 (issue #2171). What could still remain of what its concession added to its home: after this
+# quarter's add (te_pa_cn_w_add, staged), and faded by the engine's decay since its month (te_pa_c<N>_inv_m), at least
+# 0. Read behind has_variable guards (te_pa_cn_inv_fade).
+te_pa_cn_inv_left_after_1 = {
+	value = var:te_pa_cn_w_add
+	if = { limit = { has_variable = te_pa_c1_inv_left } add = var:te_pa_c1_inv_left }
+}
+te_pa_cn_inv_left_after_2 = {
+	value = var:te_pa_cn_w_add
+	if = { limit = { has_variable = te_pa_c2_inv_left } add = var:te_pa_c2_inv_left }
+}
+te_pa_cn_inv_left_faded_1 = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_pa_c1_inv_left
+			has_variable = te_pa_c1_inv_m
+		}
+		value = te_history_month_index
+		subtract = var:te_pa_c1_inv_m
+		multiply = te_pa_inv_fade_month
+		multiply = -1
+		add = var:te_pa_c1_inv_left
+	}
+	min = 0
+}
+te_pa_cn_inv_left_faded_2 = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_pa_c2_inv_left
+			has_variable = te_pa_c2_inv_m
+		}
+		value = te_history_month_index
+		subtract = var:te_pa_c2_inv_m
+		multiply = te_pa_inv_fade_month
+		multiply = -1
+		add = var:te_pa_c2_inv_left
+	}
+	min = 0
+}
+
 # ---------------------------------------------------------------------------
 # Trouble (§ 7.3), 0-100, state scope with the slot loaded (scope:te_pa_cn_firm, scope:te_pa_cn_host, scope:te_pa_home)
 # ---------------------------------------------------------------------------
@@ -327,6 +724,8 @@ te_pa_cn_t_native = 15
 te_pa_cn_t_nat = 30
 # A declared expulsion hangs over it.
 te_pa_cn_t_expel = 20
+# It stands on no legal basis (second pass § 6.5, "When the basis ends": its firm petitions for protection).
+te_pa_cn_t_no_basis = 30
 # How long nationalization's trouble lasts (te_pa_cn_nat_until), in months, and in years for its tooltip.
 te_pa_cn_nat_months = 60
 te_pa_cn_nat_years = 5
@@ -356,6 +755,8 @@ te_pa_cn_trouble_value = {
 	if = { limit = { var:te_pa_cn_w_kind ?= 2 } add = te_pa_cn_t_native }
 	if = { limit = { te_pa_cn_w_open = { VAR = te_pa_cn_w_nat } } add = te_pa_cn_t_nat }
 	if = { limit = { te_pa_cn_expel_on = yes } add = te_pa_cn_t_expel }
+	# Second pass § 6.5: no legal basis this quarter (te_pa_cn_basis_read wrote it before the strength step).
+	if = { limit = { var:te_pa_cn_w_basis ?= 0 } add = te_pa_cn_t_no_basis }
 	if = { limit = { te_pa_cn_w_open = { VAR = te_pa_cn_w_bribe } } subtract = te_pa_cn_bribe_cut }
 	if = { limit = { te_pa_cn_w_open = { VAR = te_pa_cn_w_force } } subtract = te_pa_cn_force_cut }
 	# Task 10: the guarantee while its home's pledge holds (§ 7.4), and a year after its campaign money is exposed
@@ -530,6 +931,15 @@ te_pa_ex_law_term = 1
 te_pa_ex_gov_term = 0.5
 te_pa_ex_firm_term = 0.5
 te_pa_ex_rank_term = -0.5
+# First guesses (second pass § 6.5, "What the host gets": the lean gains a term for what the concession costs it; the
+# Concessions track, C3): its privilege a year over the host's GDP, times te_pa_ex_cost_per_gdp, at most
+# te_pa_ex_cost_max. A concession costing a thousandth of its host's GDP a year counts 0.5; most cost far less (one at
+# 50 with four levels behind it, 360 1836 pounds a year, is 0.018 against a GDP of 10 million). The cap is 0.75 (a
+# first guess, the reviewers' of 2026-11-29): at 0.5 the cost could never be the reason (5), which needs it above
+# every other part while the lean passes te_pa_ex_line (1), so the rest summed to under 0.5 and the lean to under 1.
+# At 0.75 it can (with Trouble at 65, the cost in full: 0.3 + 0.75), and the cost alone still cannot pass the line.
+te_pa_ex_cost_per_gdp = 500
+te_pa_ex_cost_max = 0.75
 
 te_pa_ex_again_until = {
 	value = te_history_month_index
@@ -544,8 +954,9 @@ te_pa_ex_months_left = {
 	if = { limit = { has_variable = te_pa_ex_months } value = var:te_pa_ex_months }
 }
 
-# State scope, the loaded slot (scope:te_pa_cn_host the host, scope:te_pa_ex_chome the concession's home: the host's
-# own pulse holds scope:te_pa_home). How far an AI host leans to expel it, and its parts.
+# State scope, the loaded slot (te_pa_ex_lean_load: scope:te_pa_cn_host the host, scope:te_pa_ex_chome the
+# concession's home, scope:te_pa_cn_firm its firm, the last two unset when gone). How far an AI host leans to expel
+# it, and its parts; a term that reads the home is 0 without one.
 te_pa_ex_trouble_part = {
 	value = te_pa_v_cn_w_trouble
 	subtract = te_pa_ex_trouble_from
@@ -557,7 +968,7 @@ te_pa_ex_law_part = {
 }
 te_pa_ex_gov_part = {
 	value = 0
-	if = { limit = { scope:te_pa_cn_host = { scope:te_pa_ex_chome.relations:this <= relations_threshold:poor } } value = te_pa_ex_gov_term }
+	if = { limit = { exists = scope:te_pa_ex_chome scope:te_pa_cn_host = { scope:te_pa_ex_chome.relations:this <= relations_threshold:poor } } value = te_pa_ex_gov_term }
 }
 te_pa_ex_firm_part = {
 	value = 0
@@ -565,7 +976,26 @@ te_pa_ex_firm_part = {
 }
 te_pa_ex_rank_part = {
 	value = 0
-	if = { limit = { scope:te_pa_ex_chome = { country_rank > scope:te_pa_cn_host.country_rank } } value = te_pa_ex_rank_term }
+	if = { limit = { exists = scope:te_pa_ex_chome scope:te_pa_ex_chome = { country_rank > scope:te_pa_cn_host.country_rank } } value = te_pa_ex_rank_term }
+}
+# The host's GDP, at least 1. What the concession costs it (its privilege a week, the slot's te_pa_cn_w_pw, a year of
+# it over that GDP), to te_pa_ex_cost_max: a concession kept quietly counts, since its host pays for it.
+te_pa_ex_host_gdp = {
+	value = 0
+	scope:te_pa_cn_host ?= { add = gdp }
+	min = 1
+}
+te_pa_ex_cost_part = {
+	value = 0
+	if = {
+		limit = { has_variable = te_pa_cn_w_pw }
+		value = var:te_pa_cn_w_pw
+		multiply = te_pa_weeks_a_year
+		divide = te_pa_ex_host_gdp
+		multiply = te_pa_ex_cost_per_gdp
+	}
+	max = te_pa_ex_cost_max
+	min = 0
 }
 te_pa_ex_lean_value = {
 	value = te_pa_ex_trouble_part
@@ -573,6 +1003,7 @@ te_pa_ex_lean_value = {
 	add = te_pa_ex_gov_part
 	add = te_pa_ex_firm_part
 	add = te_pa_ex_rank_part
+	add = te_pa_ex_cost_part
 }
 
 # ---------------------------------------------------------------------------
@@ -602,6 +1033,53 @@ te_pa_sc_inv_enough = 2500
 te_pa_sc_inv_added = {
 	value = 0
 	if = { limit = { has_global_variable = te_pa_sc_inv_sum } value = global_var:te_pa_sc_inv_sum }
+}
+
+# cn_privilege_cost (plan fact 7; the Concessions track, C3): the host's Energy and Industry Programs mirror, read
+# before Concession Privileges is first applied and at the host's next month; of the weekly cost asked, this much must
+# show (a modifier's sum is read a tick late at most), as relief_line_cost asks.
+te_pa_cn_priv_mirror_read = {
+	value = modifier:country_te_budget_expense_energy_industry_add
+}
+te_pa_cn_priv_check_share = 0.99
+te_pa_cn_priv_check_line = {
+	value = global_var:te_pa_sc_cnp_want
+	multiply = te_pa_cn_priv_check_share
+	add = global_var:te_pa_sc_cnp_before
+}
+
+# concession_draw (plan facts 2 and 8; the Concessions track, C4): the least multiplier worth reading (a new concession's
+# strength 10, +2% construction efficiency at the full draw), as state_throughput_reach's te_pa_sc_tr_min_mult; the draw
+# a loaded slot asks of its state's sum (its multiplier times te_pa_gen_concession_draw, state scope); the draw the
+# multiplier last applied asks (te_pa_sc_cnd_m1); of it, this much must show at the read (a modifier's sum is read a
+# tick late at most), as cn_privilege_cost asks; the months since arming, and when the levels are read again.
+te_pa_sc_cnd_min_mult = 0.1
+te_pa_sc_cnd_share = 0.99
+te_pa_sc_cnd_info_months = 12
+te_pa_sc_cnd_want_value = {
+	value = te_pa_cn_mult_value
+	multiply = te_pa_gen_concession_draw
+}
+te_pa_sc_cnd_want1_value = {
+	value = 0
+	if = {
+		limit = { has_global_variable = te_pa_sc_cnd_m1 }
+		value = global_var:te_pa_sc_cnd_m1
+		multiply = te_pa_gen_concession_draw
+	}
+}
+te_pa_sc_cnd_line = {
+	value = global_var:te_pa_sc_cnd_want1
+	multiply = te_pa_sc_cnd_share
+	add = global_var:te_pa_sc_cnd_before
+}
+te_pa_sc_cnd_age = {
+	value = 0
+	if = {
+		limit = { has_global_variable = te_pa_sc_cnd_month }
+		value = te_history_month_index
+		subtract = global_var:te_pa_sc_cnd_month
+	}
 }
 
 # ---------------------------------------------------------------------------

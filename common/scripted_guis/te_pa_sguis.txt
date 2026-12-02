@@ -2,7 +2,8 @@
 # PRIVATE ACTORS: the tab's scripted GUIs (gui/te_pa_widgets.gui;
 # docs/systems/mod_systems/private_actors.md § The Tab)
 # ============================================================================
-# The posture control (§ 4.7), three buttons on each firm's row of the roster:
+# The posture control (§ 4.7), three buttons on each firm (on its roster row until the second pass, Task W1, made
+# the row one line; since Task W2 in the head of the firm's page in the Private Actors window, te_pa_page_header):
 # Favored, Tolerated, Restrained. One handler a posture, each taking the row as
 # its one saved scope, te_pa_row (the row's container,
 # AddScope( 'te_pa_row', ScriptContainer.MakeScope ), the covert rows' shape:
@@ -77,8 +78,12 @@ te_pa_posture_restrained_sgui = {
 }
 
 # ============================================================================
-# The state's actions against a firm (Task 4b, § 6.6; te_pa_actions_effects.txt), buttons in the firm's detail under
-# te_own_country_only. One handler an action, each with the row as its one saved scope, as the posture's are:
+# The state's actions against a firm (Task 4b, § 6.6; te_pa_actions_effects.txt), buttons on the firm's page in the
+# Private Actors window under te_own_country_only, each under the holding it acts on (the second pass, Task W2: Bring
+# Suit, Levy on Rents, Lift the Levy and Grant a Charter on the cartel's card, Close the Press on the press's, Break
+# the Town on the company town's, Enforce the Order on the concessions'; Inquiry, Audit the Regulator, Send Troops,
+# Arbitrate and End the Relief Line in the firm's own group, te_pa_page_firm). One handler an action, each with the
+# row as its one saved scope, as the posture's are:
 #   is_valid  te_pa_sa_can_<action>_row (te_pa_actions_triggers.txt): one custom_tooltip a condition, so a grayed
 #             button says which fails, and every condition only what the state knows (§ 4.6)
 #   effect    the row's firm saved as scope:te_pa_act_firm, then what it does in a custom_tooltip (te_pa_sa_<x>_does_tt)
@@ -116,6 +121,90 @@ te_pa_sa_suit_sgui = {
 			te_pa_sa_suit = yes
 		}
 		te_pa_sa_cost = { SIZE = full }
+		te_pa_fv_hostile_act_tt = yes
+	}
+}
+
+# Pressing the court (te_pa_actions_effects.txt, § Pressing the court): three buttons on the cartel's card while a
+# cartel suit of ours runs, No Pressure, Pressure and Heavy Pressure, the level in force grayed as the mod's other
+# mode choices are (gui_style_guide.md: a mode is chosen with visible buttons). One handler a level, the row as its
+# one saved scope, as the actions' are:
+#   is_valid  te_pa_press_can_set_row (te_pa_actions_triggers.txt): the row's firm is ours, a cartel suit of ours
+#             runs against it, the level is not the one in force; and for a rise, te_pa_press_room_row: our free
+#             authority carries what it adds
+#   effect    te_pa_cmd_press: the level and the one refresh, in a custom_tooltip that says what it costs and what it
+#             is worth, since the refresh's modifier would print the total as it stood before the click
+# None is ever the AI's: an AI government sets its level at the month (te_pa_press_month).
+te_pa_press_none_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_press_can_set_row = { LEVEL = 0 } }
+	effect = {
+		custom_tooltip = {
+			text = te_pa_press_none_does_tt
+			te_pa_cmd_press = { LEVEL = 0 }
+		}
+	}
+}
+
+te_pa_press_on_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = {
+		te_pa_press_can_set_row = { LEVEL = 1 }
+		te_pa_press_room_row = { LEVEL = 1 }
+	}
+	effect = {
+		custom_tooltip = {
+			text = te_pa_press_on_does_tt
+			te_pa_cmd_press = { LEVEL = 1 }
+		}
+		# Said, not grayed: a player may press for reasons of their own (te_pa_suit_press_worth). A sure case, whose
+		# chance stands at its ceiling without pressure, buys nothing either (te_pa_case_press_buys_1).
+		if = {
+			limit = { te_pa_press_full_1 < te_pa_suit_press_worth }
+			custom_tooltip = te_pa_press_buys_nothing_tt
+		}
+		else_if = {
+			limit = {
+				scope:te_pa_row ?= { var:te_pa_r_firm ?= { te_pa_case_press_buys_1 < te_pa_suit_press_worth } }
+			}
+			custom_tooltip = te_pa_press_at_ceiling_tt
+		}
+	}
+}
+
+te_pa_press_heavy_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = {
+		te_pa_press_can_set_row = { LEVEL = 2 }
+		te_pa_press_room_row = { LEVEL = 2 }
+	}
+	effect = {
+		custom_tooltip = {
+			text = te_pa_press_heavy_does_tt
+			te_pa_cmd_press = { LEVEL = 2 }
+		}
+		# Said, not grayed: a player may press for reasons of their own (te_pa_suit_press_worth). Nor does it buy
+		# anything in a sure case, or more than Pressure where Pressure alone takes the chance to its ceiling: the
+		# test an AI government presses by (te_pa_case_heavy_buys).
+		if = {
+			limit = { te_pa_press_full_2 < te_pa_suit_press_worth }
+			custom_tooltip = te_pa_press_buys_nothing_tt
+		}
+		else_if = {
+			limit = {
+				scope:te_pa_row ?= { var:te_pa_r_firm ?= { te_pa_case_heavy_buys = no } }
+			}
+			custom_tooltip = te_pa_press_at_ceiling_tt
+		}
 	}
 }
 
@@ -148,6 +237,7 @@ te_pa_sa_levy_sgui = {
 			te_pa_sa_levy = yes
 		}
 		te_pa_sa_cost = { SIZE = full }
+		te_pa_fv_hostile_act_tt = yes
 	}
 }
 
@@ -198,6 +288,7 @@ te_pa_sa_close_press_sgui = {
 			te_pa_sa_close_press = yes
 		}
 		te_pa_sa_close_press_cost = yes
+		te_pa_fv_hostile_act_tt = yes
 	}
 }
 
@@ -217,6 +308,7 @@ te_pa_sa_troops_sgui = {
 			te_pa_sa_troops = yes
 		}
 		te_pa_troops_cost = yes
+		te_pa_fv_hostile_act_tt = yes
 	}
 }
 
@@ -247,8 +339,11 @@ te_pa_sa_break_town_sgui = {
 		custom_tooltip = {
 			text = te_pa_sa_break_town_does_tt
 			te_pa_sa_break_town = yes
+			# The second pass's W3: the town's line leaves the state card at once.
+			te_pa_cards_refresh_click = yes
 		}
 		te_pa_sa_cost = { SIZE = full }
+		te_pa_fv_hostile_act_tt = yes
 	}
 }
 
@@ -267,6 +362,7 @@ te_pa_sa_end_relief_sgui = {
 			te_pa_sa_end_relief = yes
 		}
 		te_pa_sa_cost = { SIZE = half }
+		te_pa_fv_broken_act_tt = yes
 	}
 }
 
@@ -320,5 +416,311 @@ te_pa_ab_inquire_sgui = {
 			text = te_pa_ab_inquire_does_tt
 			te_pa_cmd_inquire = yes
 		}
+	}
+}
+
+# The petition box (the second pass's Task W1, spec § 6.6; te_pa_petition_box in gui/te_pa_widgets.gui): Grant, Stand
+# aside and Refuse answer the country's declared move now, at any point in its countdown, as the end event's options of
+# the same shape do (te_pa_move_answer_now, te_pa_moves_effects.txt: the move cleared first, so the countdown ends and
+# no event follows; a Rescue that can name a term opens te_pa.101, as the event's does). No saved scope: the move is
+# the country's own variables, read live. One handler an answer, rooted on the player (GetPlayer, under the box's
+# te_own_country_only), never the AI's (an AI government answers at the end, by weight):
+#   is_valid  te_pa_move_answerable (te_pa_moves_triggers.txt): a move under way, its firm still the country's; false
+#             once the move is answered or ended, so a petition is answered once
+#   effect    te_pa_move_answer_now = { SHAPE = <grant|stand|refuse> }; its tooltip walk prints what the answer does now
+te_pa_move_grant_sgui = {
+	scope = country
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_move_answerable = yes }
+	effect = { te_pa_move_answer_now = { SHAPE = grant } }
+}
+
+te_pa_move_stand_sgui = {
+	scope = country
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_move_answerable = yes }
+	effect = { te_pa_move_answer_now = { SHAPE = stand } }
+}
+
+te_pa_move_refuse_sgui = {
+	scope = country
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_move_answerable = yes }
+	effect = { te_pa_move_answer_now = { SHAPE = refuse } }
+}
+
+# ----------------------------------------------------------------------------
+# The law tooltip's firms (gui/00_te_law_effects.gui's Private Actors firms block, gen_law_effects_gui.py, its
+# second level; private_actors.md § Politics at Home, "The law tooltip"): the names under each side's count, for a
+# law other than the one being enacted. Read only as
+#   GetScriptedGui('te_pa_lawtip_<for|against>_sgui').ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_tip_law', Law.MakeScope ).End )
+# so nothing here runs: the tooltip walk of the generated te_pa_gen_tip_names_<side> prints a line for each of the
+# LAW_TIP_NAMED firms with the most Market Power on that side (te_pa_lawtip_name). The hovered law is the one saved
+# scope, te_pa_tip_law (a law; whether Law.MakeScope arrives as one is play-test item 273). Not a control: no
+# button calls them, so they need no is_valid of substance and no observer test (the block they sit in is shown
+# only for the local player's own law).
+# ----------------------------------------------------------------------------
+te_pa_lawtip_for_sgui = {
+	scope = country
+	saved_scopes = { te_pa_tip_law }
+	ai_is_valid = { always = no }
+	is_valid = { always = no }
+	effect = { te_pa_gen_tip_names_for = yes }
+}
+
+te_pa_lawtip_against_sgui = {
+	scope = country
+	saved_scopes = { te_pa_tip_law }
+	ai_is_valid = { always = no }
+	is_valid = { always = no }
+	effect = { te_pa_gen_tip_names_against = yes }
+}
+
+# ============================================================================
+# Standing orders (the QoL pass; te_pa_actions_effects.txt § Standing orders): on the tab's Standing Orders panel,
+# under te_own_country_only and the observer test, rooted on the player. The suit order is Off, At 60% or At 75%
+# (literals, as a ?= reads a number: te_pa_ord_suit_low and _high in te_pa_actions_values.txt name them for the hovers,
+# and test_private_actors_orders.py holds the two equal);
+# standing oversight Off or On; the setting in force grayed (the mode choice's "you are here"). Each says in a
+# custom_tooltip what the order does, since a set_variable renders nothing. None is ever the AI's: an AI government
+# acts from te_pa_sa_ai_quarter.
+# ============================================================================
+
+te_pa_ord_suit_off_sgui = {
+	scope = country
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = {
+		custom_tooltip = {
+			text = te_pa_ord_in_force_tt
+			has_variable = te_pa_ord_suit
+		}
+	}
+	effect = {
+		custom_tooltip = {
+			text = te_pa_ord_suit_off_does_tt
+			te_pa_ord_lift_suit = yes
+		}
+	}
+}
+
+te_pa_ord_suit_low_sgui = {
+	scope = country
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = {
+		custom_tooltip = {
+			text = te_pa_ord_in_force_tt
+			NOT = { var:te_pa_ord_suit ?= 60 }
+		}
+	}
+	effect = {
+		custom_tooltip = {
+			text = te_pa_ord_suit_low_does_tt
+			te_pa_ord_set_suit = { LINE = 60 }
+		}
+	}
+}
+
+te_pa_ord_suit_high_sgui = {
+	scope = country
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = {
+		custom_tooltip = {
+			text = te_pa_ord_in_force_tt
+			NOT = { var:te_pa_ord_suit ?= 75 }
+		}
+	}
+	effect = {
+		custom_tooltip = {
+			text = te_pa_ord_suit_high_does_tt
+			te_pa_ord_set_suit = { LINE = 75 }
+		}
+	}
+}
+
+te_pa_ord_watch_off_sgui = {
+	scope = country
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = {
+		custom_tooltip = {
+			text = te_pa_ord_in_force_tt
+			var:te_pa_ord_watch ?= 1
+		}
+	}
+	effect = {
+		custom_tooltip = {
+			text = te_pa_ord_watch_off_does_tt
+			te_pa_ord_lift_watch = yes
+		}
+	}
+}
+
+te_pa_ord_watch_on_sgui = {
+	scope = country
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = {
+		custom_tooltip = {
+			text = te_pa_ord_in_force_tt
+			NOT = { var:te_pa_ord_watch ?= 1 }
+		}
+	}
+	effect = {
+		custom_tooltip = {
+			text = te_pa_ord_watch_on_does_tt
+			te_pa_ord_set_watch = yes
+		}
+	}
+}
+
+# ============================================================================
+# Cross-links (the QoL pass): another country's firm opened in the Private Actors window, read-only. The arrow beside
+# its name (te_pa_firm_view_button) passes where the firm is named, never the company itself (Company.MakeScope is
+# unproven in GUI): te_pa_view_src, the container or country holding it, and te_pa_view_slot, which of its variables
+# (te_pa_view_pick_firm's table: 1-6 the Politics section's largest firms on each side of the law, 7-12 the
+# petition's, 13 the petitioner, 20 an Abroad row's firm, 21 a state card line's). te_pa_view_keep keeps that firm's
+# row as the one item of our own country's list te_pa_view_rows and its home's capital as te_pa_view_cap; the window's
+# foreign page shows the row under that country (te_pa_view_cap's state's country, the stored-capital route of
+# gui_modding_guide.md gotcha #15), so every control on it (te_own_country_only) stays hidden. Nothing else changes.
+# Never the AI's.
+# ============================================================================
+
+te_pa_view_firm_sgui = {
+	scope = country
+	saved_scopes = { te_pa_view_src te_pa_view_slot }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { exists = scope:te_pa_view_src }
+	effect = {
+		te_pa_view_keep = yes
+	}
+}
+
+# The third pass's Favor (te_pa_favor_effects.txt, F3): calling in a favor, four requests on the firm's page's Favors
+# card, the row as their one saved scope, as the state's actions'. Each is_valid gives a reason a condition (F9: the
+# money requests are greyed where private ownership has ended), and each effect gives the price in words, a line a
+# term, before what the firm does. None is the AI's: an AI government asks at its quarter (te_pa_fv_ai_quarter),
+# through the same effects.
+te_pa_fv_ease_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_fv_can_ease_row = yes }
+	effect = {
+		scope:te_pa_row = { var:te_pa_r_firm ?= { save_scope_as = te_pa_act_firm } }
+		te_pa_fv_req_ease = yes
+	}
+}
+
+te_pa_fv_down_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_fv_can_down_row = yes }
+	effect = {
+		scope:te_pa_row = { var:te_pa_r_firm ?= { save_scope_as = te_pa_act_firm } }
+		te_pa_fv_req_down = yes
+	}
+}
+
+te_pa_fv_back_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_fv_can_back_row = yes }
+	effect = {
+		scope:te_pa_row = { var:te_pa_r_firm ?= { save_scope_as = te_pa_act_firm } }
+		te_pa_fv_req_back = yes
+	}
+}
+
+te_pa_fv_gov_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_fv_can_gov_row = yes }
+	effect = {
+		scope:te_pa_row = { var:te_pa_r_firm ?= { save_scope_as = te_pa_act_firm } }
+		te_pa_fv_req_gov = yes
+	}
+}
+
+# pa4 (docs/superpowers/specs/2026-11-30-pa-favor-requests-design.md): Keep the Peace, on the Favors card beside the
+# four above; and Invest Here, on the state's own card (gui/te_state_panel_widgets.gui), where the list of the firms
+# that could invest there is made at the player's click (te_pa_fv_inv_list_open), each line its own button with the
+# line as its saved scope. None is the AI's: an AI government asks through the same effects (te_pa_fv_ai_peace,
+# te_pa_fv_ai_inv).
+te_pa_fv_peace_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_fv_can_peace_row = yes }
+	effect = {
+		scope:te_pa_row = { var:te_pa_r_firm ?= { save_scope_as = te_pa_act_firm } }
+		te_pa_fv_req_peace = yes
+	}
+}
+
+# The state card's "List the Firms" (scope:te_pa_fv_inv_st the state): the player's own states, the request on.
+te_pa_fv_inv_list_sgui = {
+	scope = country
+	saved_scopes = { te_pa_fv_inv_st }
+	is_shown = { te_pa_fv_inv_list_shown = yes }
+	ai_is_valid = { always = no }
+	effect = {
+		custom_tooltip = te_pa_fv_inv_list_does_tt
+		te_pa_fv_inv_list_open = yes
+	}
+}
+
+# Its "Close" (the same state): the list goes.
+te_pa_fv_inv_unlist_sgui = {
+	scope = country
+	saved_scopes = { te_pa_fv_inv_st }
+	is_shown = { te_pa_fv_inv_list_shown = yes }
+	ai_is_valid = { always = no }
+	effect = {
+		te_pa_fv_inv_list_close = yes
+	}
+}
+
+# A line's Invest Here (scope:te_pa_ih_line the line: its firm and its state).
+te_pa_fv_inv_sgui = {
+	scope = country
+	saved_scopes = { te_pa_ih_line }
+	is_shown = { te_pa_on = yes te_pa_fv_inv_on > 0 }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_fv_can_inv_line = yes }
+	effect = {
+		scope:te_pa_ih_line = {
+			var:te_pa_ih_firm ?= { save_scope_as = te_pa_act_firm }
+			var:te_pa_ih_state ?= { save_scope_as = te_pa_fv_inv_st }
+		}
+		te_pa_fv_req_inv = yes
+	}
+}
+
+# Issue #2160: Leave Them Be, Favor's request that the firm press no rival for five years (te_pa_fv_req_leave,
+# te_pa_favor_effects.txt).
+te_pa_fv_leave_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_fv_can_leave_row = yes }
+	effect = {
+		scope:te_pa_row = { var:te_pa_r_firm ?= { save_scope_as = te_pa_act_firm } }
+		te_pa_fv_req_leave = yes
 	}
 }

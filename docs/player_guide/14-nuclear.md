@@ -39,7 +39,7 @@ button, are only on your own.
 The overview is a grid of boxes, two to a row. Each box has an icon, a caption,
 the reading in a word and one figure beneath it; hover a box for the detail.
 
-- While you are in a crisis, the first box is the crisis: its stage, and the weeks to its deadline, red from two weeks out.
+- While you are in a crisis, the first box is the crisis: its stage, and the weeks to its deadline, red from two weeks out. An alert at the top of the screen shows for as long as the crisis lasts, on either side of it: yellow, then red once the crisis is Acute or two weeks from its deadline. A click opens this tab.
 - The program's state (Unfunded, Developing, Producing, Frozen, At Ceiling, Dismantling, No Program, Renounced or Disarmed; hover it for the program's status) and when its next warhead comes; your warheads, with the world's estimate beneath.
 - While you hold warheads, your posture. Doctrine and launch authority each say when they can next change. Readiness says where it is moving or, when it is not, what your deterrent costs a week.
 - Your credibility, once you have a record: Doubted, Steady or Trusted, and the figure out of 100.
@@ -58,7 +58,7 @@ strikes is a switch of its own.
 |---|---|---|
 | The Program | You have a program | Program funding (a stepper), warhead production a month, the time to the next warhead, and the year of your first device and whether it was the world's first |
 | Nuclear Crisis | You are in a crisis | A line naming your opponent, your side and the dispute; boxes for the stage, the weeks to the deadline, danger, pressure, whether the threat can be carried out and when the target is pressed next; your buttons under Our Moves; then Outcomes, what each ending would bring and do to your credibility |
-| World Crises | Any crisis is running, anywhere | Every crisis, yours included and tinted, most dangerous first: the two countries' flags, the stage and the danger; hover a row for who threatened whom, the dispute, the deadline, any talks and whether it is public. Private warnings are listed too, since governments know of them even when the public doesn't |
+| World Crises | Any crisis is running, anywhere | Every crisis, yours included and tinted, most dangerous first: the two countries' flags, the stage, the danger and, while you hold warheads, a Back button (Withdraw once you back it; see [Backing another country's demand](#backing-another-countrys-demand)); hover a row for who threatened whom, the dispute, the deadline, any talks, whether it is public and who backs it. Private warnings are listed too, since governments know of them even when the public doesn't |
 | Nuclear Posture | You hold warheads | Doctrine, readiness (with the level it is moving to) and launch authority, each with a Change button that opens its choices; whether you disavow your strikes; your nuclear umbrella, warheads unaccounted for, upkeep and incident exposure |
 | Forces | You hold warheads | Survivability with its target and floor, first-strike survivors against your main rival, launch credit, your reach, command reliability, crew strain and the chance of a halt; safeguards and hardening under Investment; under Arsenal Size, warheads held beside the world's estimate, your arsenal ceiling and dismantling |
 | At Home | You hold warheads | A small table for each interest group with a view of your posture |
@@ -164,7 +164,9 @@ the nuclear taboo costs](#what-the-nuclear-taboo-costs)).
 A later program is noticed at 75 progress on its first device: the great powers,
 its rivals and its neighbors get "A Bomb Nearly Built". A nuclear power
 can answer with a public ultimatum, or with a public denunciation where no
-crisis can be opened. A country with a program of its own can crash it or stay
+crisis can be opened. When another country already threatens it over the
+bomb, a nuclear power can [back that demand](#backing-another-countrys-demand)
+instead. A country with a program of its own can crash it or stay
 the course. Anyone can push for a non-proliferation treaty, accept the new
 reality, or, with the Covert Warfare rule off, sponsor sabotage. Once the
 Non-Proliferation Treaty is in force, a UN member pushing for it refers the
@@ -308,19 +310,26 @@ section](#salvos-and-the-strike-section)), with its parts on hover.
 
 ### Range and Nuclear Basing
 
-Until you field ICBMs, your weapons go only as far as your bombers fly. That is every country next to you by land or sea, next
-to one of your direct subjects or next to a country that hosts your weapons, and
-every country with a state in a strategic region where you, a subject or a host
-holds one. Missile submarines at sea add every coastal state while you hold a
+Until you field ICBMs, your weapons go only as far as your bombers fly, and
+reach is counted state by state. Your bombers reach every state next to you by
+land or sea, next to one of your direct subjects or next to a country that
+hosts your weapons, and every state in a strategic region where you, a subject
+or a host holds one. Military access doesn't extend it: to fly from another
+country's soil, base your weapons there. A large neighbor can be only partly in
+reach: its far provinces and its colonies are out of reach unless one of these
+rules covers them.
+Missile submarines at sea add every coastal state while you hold a
 coast of your own; without one they stay fielded and return to service when you
 regain a coast. A war goal
-between you and a country puts it in reach, so range matters most in peacetime
-crises and against your enemies' distant allies. No strike, salvo or answer can
+between you and a country counts as being next to it, so a war can bring its
+states into reach; range matters most in peacetime crises and against your
+enemies' distant allies. No strike, salvo or answer can
 hit a state out of reach, a Leadership salvo needs the capital in reach, and a
-threat against a country you can't reach is a bluff. The Forces section's Reach
-row counts the countries in reach and lists them on hover; with ICBMs fielded
-it reads Every country. The Map Room's [Nuclear Reach](01-introduction.md)
-map shows the same reach state by state, each leg in its own color.
+threat against a country with no state in reach is a bluff. The Forces
+section's Reach row counts the countries with a state in reach and lists them
+on hover; with ICBMs fielded it reads Every country. The Map Room's
+[Nuclear Reach](01-introduction.md) map shows the same reach state by state,
+each leg in its own color, and a state's hover says why your bombers reach it.
 
 In a game saved before the delivery projects, every country that had
 researched Intercontinental Ballistic Missiles keeps its missiles as fielded,
@@ -337,7 +346,9 @@ then chooses to order your weapons out (ending the whole treaty that holds the
 article, with no penalty for breaking it even while it binds), to protest (−30 relations) or
 to say nothing (+10 relations, and −3 legitimacy fading over two and a half
 years). A country struck from a host next door may have no reach back to you,
-and then no answer at all.
+and then no answer at all. An AI country counts the article at no more than +10
+acceptance, as host or as guest, so a deployment pays for little else in a
+treaty.
 
 ## Nuclear posture
 
@@ -414,7 +425,8 @@ deadline puts your forces on High Alert and a counter-threat puts them on
 Heightened, so when a crisis ends with your forces above the level you had
 ordered when it opened, the outcome notice offers to stand them back down to
 it. If you keep them on High Alert, a reminder comes after six months at High
-Alert with no crisis under way.
+Alert with no crisis under way, and a yellow Forces Still on High Alert alert
+stays at the top of the screen until you order a lower readiness.
 
 ### Launch authority
 
@@ -576,6 +588,41 @@ hostile to; over any of the four only when nothing weightier divides you and its
 doctrine makes the threat more than a bluff. An AI won't concede forces next to
 you when that would end a treaty holding its alliance or defensive pact.
 
+### Backing another country's demand
+
+A country already in a crisis can't be threatened by a second one, but a
+nuclear power can back the threat that was made. Press Back on the crisis's row
+in World Crises (or, when the threat is over a bomb, the option in "A Bomb
+Nearly Built"). You need warheads and a quarrel of your own with the target,
+one of the disputes in the table above, or a place against it in a war or a diplomatic
+play. You must not protect the target, rule it or answer to it, fight the
+issuer, or have a non-use pledge with the target. You can back one demand at a
+time, and a demand you have withdrawn from can't be backed again. The grayed
+button's tooltip says which of these fails.
+
+| | Effect |
+|---|---|
+| Backing | −15 relations with the target, +10 with the issuer, and a small knock to the nuclear taboo. The target's pressure to concede rises: +15 for the first backer, +5 for each one after, at most +25. A backer counts half while its warheads are in storage, and half again when its own threat against the target would be a bluff |
+| The target concedes | +5 credibility |
+| The issuer backs down | −5 credibility |
+| The demand expires | −3 credibility |
+| Any other ending | Nothing |
+| Withdraw | −5 credibility and −10 relations with the issuer |
+
+A backer is not a party to the crisis: it gets no deadline, no moves and no
+concession of its own, and its backing adds nothing to the danger. Backing ends
+at no cost if you lose your warheads, turn against the issuer, come to protect,
+rule or answer to the target, or pledge non-use toward it. The issuer and the
+target hear when you back the demand, the issuer when you withdraw, and you when
+your backing lapses or the crisis ends. An armed guarantor who stands by the
+target outweighs any number of backers, or matches them while its warheads are
+in storage. The AI backs the demands made of its rivals and of countries it is
+hostile to, and the demands of its allies, defensive-pact partners and bloc
+partners, while its relations with the target are below Cordial and with the
+issuer above Poor. It never backs a bluff or a demand on its own ally, and a
+cautious ruler stays out of an Acute crisis. It withdraws when a cautious
+ruler's crisis turns Acute, or when those relations cross Cordial or Poor.
+
 ### Crisis stages, danger and pressure
 
 A private warning starts at Warning; a public ultimatum starts at Confrontation.
@@ -592,7 +639,7 @@ us when you are the target), each a word over the figure. Pressure reads Firm
 below 50, Wavering from 50, Yielding from 70 and Breaking from 85.
 
 - Danger (0–100) rises with the stage, time, publicity, readiness, poor command reliability, counter-threats, exercises and a vulnerable force on either side (up to +10 at survivability 0), and falls with open talks. It is lower when the target has no arsenal and no armed protector. High danger makes incidents likelier.
-- Pressure on the target (0–100) is what makes an AI target concede. The issuer's credibility, the danger, a threat that can be carried out, and the issuer's exercises and alerts raise it. The target's ability to answer in kind (up to −25, for three warheads that would survive the issuer's whole arsenal) and an armed protector behind it lower it, as does a threat from an issuer the armed target could disarm first (up to −15), counting the issuer's warheads at the world's estimate and its forces as secure as its technology allows. So do the demands at stake: an annexation −30, a subjugation −20, each goal that takes a state or a subject −10 and each lesser goal −4, at most −40; the AI won't back with a nuclear threat a demand so large that it alone keeps an AI target from conceding. In a war, the goals the target would give up by conceding lower it too, on half that scale: an annexation −15, a subjugation −10, each goal that takes a state or a subject −5 and each lesser goal −2, at most −20, and half that while it is losing the war. The course of the war, the target ruler's temperament and the nuclear taboo shift it either way: up to +8 where the taboo is near 0 and threats are believed, down to −8 near 100 where nobody believes them, with the doubt halved for a public ultimatum. When first threatened, an AI target concedes only rarely below 40. Pressed again later, it never concedes below 50, does so about half the time from 70, and two times in three from 85.
+- Pressure on the target (0–100) is what makes an AI target concede. The issuer's credibility, the danger, a threat that can be carried out, the issuer's exercises and alerts, and other powers [backing the demand](#backing-another-countrys-demand) raise it. The target's ability to answer in kind (up to −25, for three warheads that would survive the issuer's whole arsenal) and an armed protector behind it lower it, as does a threat from an issuer the armed target could disarm first (up to −15), counting the issuer's warheads at the world's estimate and its forces as secure as its technology allows. So do the demands at stake: an annexation −30, a subjugation −20, each goal that takes a state or a subject −10 and each lesser goal −4, at most −40; the AI won't back with a nuclear threat a demand so large that it alone keeps an AI target from conceding. In a war, the goals the target would give up by conceding lower it too, on half that scale: an annexation −15, a subjugation −10, each goal that takes a state or a subject −5 and each lesser goal −2, at most −20, and half that while it is losing the war. The course of the war, the target ruler's temperament and the nuclear taboo shift it either way: up to +8 where the taboo is near 0 and threats are believed, down to −8 near 100 where nobody believes them, with the doubt halved for a public ultimatum. When first threatened, an AI target concedes only rarely below 40. Pressed again later, it never concedes below 50, does so about half the time from 70, and two times in three from 85.
 
 Under the pressure's two parts that count warheads, its tooltip gives the
 warheads behind them. The target's that would survive the issuer's whole arsenal
@@ -964,8 +1011,10 @@ the usual consequences, but it does not end No First Use or strike the
 No-First-Strike Pledge amendment: your government never chose to. It decides
 afterwards (see [Nuclear doctrine](#nuclear-doctrine)).
 
-After at least seven days without another launch, the next weekly review offers
-both governments "After the Exchange". If both stand down, the exchange ends
+While the exchange is open, a red Nuclear Exchange Under Way alert at the top
+of the screen names the other country, on both sides. After at least seven days
+without another launch, the next weekly review offers both governments "After
+the Exchange". If both stand down, the exchange ends
 without a conventional war and a five-year truce binds the two countries. If
 either refuses, a conventional war starts after both have answered. The
 refusing country initiates it, and either side may still answer the strike
@@ -1170,7 +1219,7 @@ a strategic strike, 6 and 4 for a tactical one. An answer to a strike counts hal
 as much and cuts the tradition by a quarter. Other acts move the ledger only.
 These lower it:
 
-- Threats: a public ultimatum, and less so a private warning or taking one public.
+- Threats: a public ultimatum, and less so a private warning, taking one public or backing another country's demand.
 - Adopting Compellence or Warfighting.
 - Repudiating No First Use or breaking a non-use pledge.
 - A breakout: a country that gave up an arsenal holding a warhead again.

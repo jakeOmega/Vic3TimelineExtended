@@ -759,3 +759,94 @@ sr_power_prog_solar_colonization = {
 		localization_key = sr_prog_state_open
 	}
 }
+
+# The top-bar alert sr_rival_may_lead (te_space_race_alerts.txt): the first
+# milestone in the panel's order that a rival's band may lead us on
+# (sr_race_rival_may_lead), the one its text gives figures for.
+sr_race_alert_milestone = {
+	type = country
+	random_valid = no
+
+	text = {
+		trigger = { sr_race_rival_may_lead = { MILESTONE = suborbital } }
+		localization_key = je_space_race_suborbital
+	}
+	text = {
+		trigger = { sr_race_rival_may_lead = { MILESTONE = orbital } }
+		localization_key = je_space_race_orbital
+	}
+	text = {
+		trigger = { sr_race_rival_may_lead = { MILESTONE = moon_landing } }
+		localization_key = je_space_race_moon_landing
+	}
+	text = {
+		trigger = { sr_race_rival_may_lead = { MILESTONE = probe } }
+		localization_key = je_space_race_probe
+	}
+	text = {
+		trigger = { sr_race_rival_may_lead = { MILESTONE = mars_landing } }
+		localization_key = je_space_race_mars_landing
+	}
+	text = {
+		trigger = { sr_race_rival_may_lead = { MILESTONE = interstellar_probe } }
+		localization_key = je_space_race_interstellar_probe
+	}
+	text = {
+		localization_key = je_space_race_suborbital
+	}
+}
+
+# The top-bar alerts' optional sentences (te_space_race_alerts.txt): the other
+# milestones a rival may lead us on, the other colonies an autonomy alert
+# covers, and the hold by force under Full Colonies (sr_site_hold).
+sr_race_alert_more_line = {
+	type = country
+	random_valid = no
+
+	text = {
+		trigger = { sr_race_alert_more > 0 }
+		localization_key = sr_race_alert_more_some
+	}
+	text = {
+		localization_key = sr_alert_empty
+	}
+}
+
+sr_aut_alert_ask_more_line = {
+	type = country
+	random_valid = no
+
+	text = {
+		trigger = { sr_aut_alert_ask_more > 0 }
+		localization_key = sr_aut_alert_ask_more_some
+	}
+	text = {
+		localization_key = sr_alert_empty
+	}
+}
+
+sr_aut_alert_break_more_line = {
+	type = country
+	random_valid = no
+
+	text = {
+		trigger = { sr_aut_alert_break_more > 0 }
+		localization_key = sr_aut_alert_break_more_some
+	}
+	text = {
+		localization_key = sr_alert_empty
+	}
+}
+
+sr_aut_alert_break_hold_line = {
+	type = country
+	random_valid = no
+
+	text = {
+		trigger = { sr_colonies_full_enabled = yes }
+		localization_key = sr_aut_alert_break_hold_some
+	}
+	text = {
+		localization_key = sr_alert_empty
+	}
+}

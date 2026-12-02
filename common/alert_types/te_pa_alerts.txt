@@ -19,18 +19,32 @@
 # te_pa_move_hand: 1 when the player has set the firm's posture with the tab's
 # buttons at any time (te_pa_posture_hand, te_pa_cmd_set_posture), so its
 # default is the player's own standing answer; 0 while the firm still holds
-# the posture every firm starts with. A player still answers in the event;
-# the red alert says that leaving it lets a default nobody chose decide.
+# the posture every firm starts with. A player answers in the tab's petition
+# box at any point in the countdown (the second pass, Task W1:
+# te_pa_move_answer_now, which clears the move and so ends both alerts), or in
+# the event at the end; the red alert says that leaving it lets a default
+# nobody chose decide.
 #
 # Icons: placeholders, vanilla's company alert icons, until the two are
 # painted (icon_prompts.py, category `pa`; private_actors.md § Declared Moves).
-# A click opens the companies panel: no panel shows the Timeline Extended
-# window's tabs, and the alert's hint names the tab.
+#
+# Clicks (issue #2179): `open_panel` reaches only the engine's panels, never a
+# mod window, so gui/00_te_alert_clicks.gui lays a button over these alerts'
+# icons, matched by name (alert_<key>_name): the two petition alerts open the
+# Private Actors window on the petitioning firm's page, the move abroad the
+# Private Actors tab of the Timeline Extended window (seen in game 2026-11-30,
+# docs/testing/private-actors-playtest.md items 330 and 331). `open_panel =
+# companies` stays as the fallback: an observer's click, and every click if a
+# later build's names stop matching.
+# Each `_action` text names where the click leads, since the tooltip prints it
+# after "Click to open the". A new alert here needs its name in one of those
+# buttons, and a renamed one keeps its click only if the GUI's name key
+# follows (test_alert_clicks.py fails otherwise).
 # ============================================================================
 
 te_pa_move_pending = {
 	script_context = player_country
-	texture = "gfx/interface/icons/alert_icons/can_establish_company.dds"
+	texture = "gfx/interface/icons/private_actors_icons/move_pending.dds"
 
 	valid = {
 		te_pa_on = yes
@@ -48,7 +62,7 @@ te_pa_move_pending = {
 
 te_pa_move_due = {
 	script_context = player_country
-	texture = "gfx/interface/icons/alert_icons/company_losing_prosperity.dds"
+	texture = "gfx/interface/icons/private_actors_icons/move_due.dds"
 
 	valid = {
 		te_pa_on = yes
@@ -67,14 +81,25 @@ te_pa_move_due = {
 # rival of one of the parties, or a firm's turn to a protector, which this country may be (the candidate), host or
 # answer (the home: Reverse, Compensate or Let it go). The country's te_pa_fm_* mark, written when the move is
 # declared and counted down monthly (te_pa_protect_effects.txt); a separate alert rather than a wider trigger on the
-# two above, so each keeps one text. A click opens the companies panel, as the two above do.
+# two above, so each keeps one text. A click opens the Private Actors tab of the Timeline Extended window (the header's
+# Clicks), not the window on the firm: the firm may be another country's, and the window lists only ours.
+# Only the countries the move is between keep it on the top bar for the countdown: the home (a protector's countdown,
+# an expulsion), the protector and the state's owner (the host). A country marked only as the ally or rival of one of
+# them, with an interest in the region, is told by the feed notice and no more (the owner, 2026-11-30: the top bar
+# holds "the most important stuff", and a bystander had only this beside a front with no troops). Read from the mark
+# itself, so a mark written before this line was added clears too.
 te_pa_move_abroad = {
 	script_context = player_country
-	texture = "gfx/interface/icons/alert_icons/can_establish_company.dds"
+	texture = "gfx/interface/icons/private_actors_icons/move_abroad.dds"
 
 	valid = {
 		te_pa_on = yes
 		has_variable = te_pa_fm_months
+		OR = {
+			var:te_pa_fm_home ?= this
+			var:te_pa_fm_prot ?= this
+			var:te_pa_fm_state ?= { owner ?= prev }
+		}
 	}
 
 	open_panel = companies

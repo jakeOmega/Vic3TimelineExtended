@@ -430,7 +430,7 @@ The twelve per-good policy settings need **no** new init code — `st_res_init_g
 Inside the `random_scope_building = { limit = { is_building_type = building_strategic_reserve_hub } … }` block of `st_res_rebuild_hub_flow_modifiers_effect`:
 
 ```
-			st_res_rebuild_<GOOD>_flow_modifiers_effect = yes
+			st_res_rebuild_good_flow_modifiers_effect = { GOOD = <GOOD> }
 ```
 
 ### 7b. Extend `st_res_clamp_stockpiles_effect` (one stored clamp + two rate clamps)
@@ -464,19 +464,9 @@ Must come **before** the `st_res_set_good_status_effect` calls — the status de
 	change_variable = { name = st_res_sell_profit add = st_res_<GOOD>_sale_profit }
 ```
 
-### 7f. New wrapper effects (four one-liners per good)
+### 7f. No wrapper effects
 
-```
-st_res_rebuild_<GOOD>_flow_modifiers_effect = {
-	st_res_rebuild_good_flow_modifiers_effect = { GOOD = <GOOD> }
-}
-```
-
-```
-st_res_increase_<GOOD>_rate_effect  = { st_res_increase_rate_base = { GOOD = <GOOD> } }
-st_res_decrease_<GOOD>_rate_effect  = { st_res_decrease_rate_base = { GOOD = <GOOD> } }
-st_res_stop_<GOOD>_rate_effect      = { st_res_stop_rate_base     = { GOOD = <GOOD> } }
-```
+A good gets no effects of its own: the hub rebuild (above) calls `st_res_rebuild_good_flow_modifiers_effect = { GOOD = <GOOD> }` and the row controls (File 8) call `st_res_increase_rate_base`, `st_res_decrease_rate_base` and `st_res_stop_rate_base` with `GOOD = <GOOD>`. Don't add a per-good wrapper around them: it would be a second name for one call (the wrappers were folded under vanilla 1.15.2's scripted-effect line, which 1.15.3 no longer has: `docs/guides/scripting_best_practices.md`, "Vanilla 1.15.3 Loads 70,000 Scripted Effects Without a Hang; 1.15.2 Hung at 8,190").
 
 ### 7g. The good's history series (`common/scripted_effects/te_history_strategic_reserve_effects.txt`)
 
@@ -539,14 +529,14 @@ st_res_adjust_<GOOD>_sgui = {
 	effect = {
 		if = {
 			limit = { scope:dir = 0 }
-			st_res_decrease_<GOOD>_rate_effect = yes
+			st_res_decrease_rate_base = { GOOD = <GOOD> }
 		}
 		else_if = {
 			limit = { scope:dir = 2 }
-			st_res_increase_<GOOD>_rate_effect = yes
+			st_res_increase_rate_base = { GOOD = <GOOD> }
 		}
 		else = {
-			st_res_stop_<GOOD>_rate_effect = yes
+			st_res_stop_rate_base = { GOOD = <GOOD> }
 		}
 	}
 }

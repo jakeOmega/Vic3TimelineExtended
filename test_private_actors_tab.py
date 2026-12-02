@@ -28,6 +28,7 @@ CORE_EFFECTS = os.path.join(REPO, "common", "scripted_effects", "te_pa_core_effe
 LEDGER_EFFECTS = os.path.join(REPO, "common", "scripted_effects", "te_pa_ledger_effects.txt")
 CORE_TRIGGERS = os.path.join(REPO, "common", "scripted_triggers", "te_pa_core_triggers.txt")
 CORE_VALUES = os.path.join(REPO, "common", "script_values", "te_pa_core_values.txt")
+CONCEPTS = os.path.join(REPO, "common", "game_concepts", "extra_concepts.txt")
 
 # The longest a printed figure can be: a count two digits, a currency (0 to
 # 100) three, a share four ("100%"), money five ("99.9K").
@@ -70,8 +71,10 @@ class _Budget:
         v = self.loc.get(key)
         self.assertIsNotNone(v, key)
         self.assertLess(depth, 6, key)
-        v = re.sub(r"\$(\w+)\$", lambda m: self.shown(m.group(1), number, depth + 1), v)
+        v = re.sub(r"\$(\w+)(?:\|[^$]*)?\$", lambda m: self.shown(m.group(1), number, depth + 1), v)
         v = re.sub(r"\[(concept_\w+)\]", lambda m: self.shown(m.group(1), number, depth + 1), v)
+        # a concept link under other words prints the words (the goals' short names, 2026-11-29)
+        v = re.sub(r"\[Concept\('\w+',\s*'([^']*)'\)\]", lambda m: m.group(1), v)
         v = re.sub(r"\[[^\[\]]*\]", number, v)
         v = re.sub(r"@\w+!", "£", v)
         v = re.sub(r"#[A-Za-z_]+(?:;\S*)? ", "", v).replace("#!", "")
@@ -105,28 +108,69 @@ class WidthTest(_Budget, unittest.TestCase):
             if key == "te_pa_ov_top_fig":
                 continue    # the firm's name, shrunk toward 12 before it elides (the type's comment)
             with self.subTest(key=key):
-                number = SHARE if key == "te_pa_ov_top_word" else NUMBER
+                # the Market Power box's word, "Highest: N", at its top of 100 points
+                number = CURRENCY if key == "te_pa_ov_top_word" else NUMBER
                 self.fits(key, column, "overview", number)
-        # the goal's short names, which the box's word prints (te_pa_ov_goal_short)
-        for n in range(1, 9):
-            with self.subTest(goal=n):
-                self.fits(f"te_pa_goal_short_{n}", column, "overview")
+        # the goal's short names, which the box's word prints as the goal's concept link (te_pa_ov_goal_short)
+        for g in GOALS:
+            with self.subTest(goal=g):
+                self.fits(f"te_pa_goal_link_short_{g}", column, "overview")
 
-    def test_the_firms_first_line(self):
-        """Icon 40, 4, the name 248, 4, then the chips' slot (seven at 20 with 2 between) and the condition's 28:
-        480."""
+    def test_the_firms_line(self):
+        """The second pass's one line (spec § 6.6): icon 28, 4, the name 130 (two lines), 4, the goal and its
+        keyword 150, 4, the four bars 40, 4, the chips 70 (two rows: four and three at 16, 2 between), 2, the
+        petition mark 18, 2, the arrow 24: 480, each slot at its place."""
         row = _type_body(self.gui, "te_pa_firm_row")
         self.assertIn("size = { 480 44 }", row)
-        self.assertIn("size = { 296 44 }", row)
-        self.assertIn("size = { 40 40 }", row)
-        self.assertIn("position = { 44 0 }", row)
-        self.assertIn("maximumsize = { 248 44 }", row)
-        self.assertIn("position = { 296 0 }", row)
-        self.assertEqual(40 + 4 + 248 + 4, 296)
+        slots = [(0, 28), (32, 130), (166, 150), (320, 40), (364, 70), (436, 18), (456, 24)]
+        for (x, w), (nx, _) in zip(slots, slots[1:] + [(480, 0)]):
+            self.assertIn(f"position = {{ {x} 0 }}", row)
+            self.assertLessEqual(x + w, nx)
+        self.assertEqual(slots[-1][0] + slots[-1][1], 480)
+        self.assertIn("maximumsize = { 130 44 }", row)
+        self.assertIn("size = { 150 44 }", row)
+        self.assertIn("size = { 40 44 }", row)
+        self.assertIn("size = { 70 44 }", row)
         chip = _type_body(self.gui, "te_pa_holding_chip")
-        self.assertIn("size = { 20 20 }", chip)
-        self.assertIn("spacing = 2", _type_body(self.gui, "te_pa_holding_chips"))
-        self.assertLessEqual(296 + 7 * 20 + 6 * 2, 480 - 28)
+        self.assertIn("size = { 16 16 }", chip)
+        chips = _type_body(self.gui, "te_pa_holding_chips")
+        self.assertIn("spacing = 2", chips)
+        self.assertLessEqual(4 * 16 + 3 * 2, 70)
+        self.assertLessEqual(2 * 16 + 2, 44)
+        self.assertEqual(chips.count("te_pa_holding_chip = {"), 7)
+        bar = _type_body(self.gui, "te_pa_row_bar")
+        # four bars since the third pass's Favor: a slot of 10, the bar 7 inside, 1 between
+        self.assertIn("size = { 40 10 }", bar)
+        self.assertIn("size = { 40 7 }", bar)
+        self.assertLessEqual(4 * 10 + 3 * 1, 44)
+
+    def test_the_goal_and_its_keyword(self):
+        """Two lines in a 150 cell: the goal's short name (its concept's link), then the reason's keyword (a concept,
+        one or two words)."""
+        for g in GOALS:
+            with self.subTest(goal=g):
+                self.fits(f"te_pa_goal_link_short_{g}", 150, "row")
+        self.fits("te_pa_goal_0", 150, "row")
+        for m in re.finditer(r"(?m)^(concept_te_pa_reason_\w+) = \{", _read(CONCEPTS)):
+            with self.subTest(keyword=m.group(1)):
+                self.fits(m.group(1), 150, "row")
+
+    def test_the_petition_box(self):
+        """The heading 480 (its icon 24, the title, the months at the right); the firm's icon 40, 6, the ask 434;
+        three answers of 156 with 6 between: 480."""
+        box = _type_body(self.gui, "te_pa_petition_box")
+        self.assertIn("maximumsize = { 434 -1 }", box)
+        self.assertIn("size = { 40 40 }", box)
+        self.assertEqual(40 + 6 + 434, 480)
+        button = _type_body(self.gui, "te_pa_box_button")
+        self.assertIn("size = { 156 28 }", button)
+        self.assertIn("max_width = 148", button)
+        self.assertEqual(3 * 156 + 2 * 6, 480)
+        for shape in ("grant", "stand", "refuse"):
+            with self.subTest(shape=shape):
+                self.fits(f"te_pa_move_{shape}_btn", 148, "row")
+        self.fits("te_pa_box_header", 300, "heading")
+        self.fits("te_pa_box_months", 150, "row")
 
     def test_executive_and_goal(self):
         cell = _type_body(self.gui, "te_pa_cell")
@@ -143,29 +187,6 @@ class WidthTest(_Budget, unittest.TestCase):
         self.fits("te_pa_row_funds_small", 156, "row", "999")
         self.fits("te_pa_row_conn", 156, "row", CURRENCY)
         self.fits("te_pa_row_stand", 156, "row", CURRENCY)
-
-    def test_the_posture_line(self):
-        """Posture 192, then three buttons of 92, 4 between: 480."""
-        row = _type_body(self.gui, "te_pa_firm_row")
-        self.assertIn("maximumsize = { 192 -1 }", row)
-        self.assertIn("size = { 284 28 }", row)
-        self.assertEqual(row.count("size = { 92 28 }"), 3)
-        self.assertEqual(192 + 4 + 284, 480)
-        self.assertEqual(3 * 92 + 2 * 4, 284)
-        for name in ("favored", "tolerated", "restrained"):
-            with self.subTest(posture=name):
-                self.fits("te_pa_row_posture", 192, "row", self.shown(f"te_pa_posture_{name}"))
-                self.fits(f"te_pa_posture_{name}_btn", 84, "row")
-
-    def test_the_goals_table(self):
-        """The held mark 20, the goal 184 (wraps), Pressure, Weight and Score 84 each, 6 between: 480."""
-        cells = _type_body(self.gui, "te_pa_goal_cells")
-        self.assertIn("size = { 20 22 }", cells)
-        self.assertIn("maximumsize = { 184 -1 }", cells)
-        self.assertEqual(cells.count("maximumsize = { 84 -1 }"), 3)
-        self.assertEqual(20 + 184 + 3 * 84 + 4 * 6, 480)
-        for key in ("te_pa_det_pressure_head", "te_pa_det_weight_head", "te_pa_det_score_head"):
-            self.fits(key, 84, "row")
 
     def test_the_detail_cells(self):
         self.fits("te_pa_det_share", 236, "row", SHARE)
@@ -189,9 +210,11 @@ class StructureTest(unittest.TestCase):
     def test_the_sections_in_order(self):
         body = _type_body(self.gui, "te_pa_tab_body")
         content = _no_comments(body[body.index('block "te_pa_tab_layout"'):])
+        # the second pass's petition box (Task W1) straight under the overview, the QoL pass's Standing Orders under
+        # it, the chassis S3's movement actors between them and the firms (shown only while one exists)
         self.assertEqual(re.findall(r"^\t+(te_pa_\w+_panel) = \{\}", content, re.M),
-                         ["te_pa_overview_panel", "te_pa_roster_panel", "te_pa_politics_panel",
-                          "te_pa_abroad_panel", "te_pa_ledger_panel"])
+                         ["te_pa_overview_panel", "te_pa_petition_panel", "te_pa_orders_panel", "te_pa_ma_roster_panel",
+                          "te_pa_roster_panel", "te_pa_politics_panel", "te_pa_abroad_panel", "te_pa_ledger_panel"])
         self.assertIn("GetVariableSystem.Set('te_popup', 'help_private_actors')", body)
         self.assertIn('blockoverride "tab_open_journal" {}', body)
         self.assertIn("te_window_private_actors_tab_sgui", body[body.index('blockoverride "tab_gate"'):])
@@ -199,9 +222,12 @@ class StructureTest(unittest.TestCase):
     def test_the_columns(self):
         columns = assert_wide_matches_narrow(self, "te_pa_wide_sections",
                                              layout=("te_pa_tab_body", "te_pa_tab_layout"))
-        # in the tab's order, the roster a column of its own, Politics (Task 5a) and Abroad (Task 9) above the ledger;
-        # none hides while the tab is open
-        self.assertEqual(columns, [["te_pa_overview_panel"], ["te_pa_roster_panel"],
+        # in the tab's order, the roster a column of its own, Politics (Task 5a) and Abroad (Task 9) above the ledger,
+        # the chassis S3's movement actors at the foot of column 1; none but theirs hides while the tab is open (it
+        # shows only while a movement actor exists)
+        self.assertEqual(columns, [["te_pa_overview_panel", "te_pa_petition_panel", "te_pa_orders_panel",
+                                    "te_pa_ma_roster_panel"],
+                                   ["te_pa_roster_panel"],
                                    ["te_pa_politics_panel", "te_pa_abroad_panel", "te_pa_ledger_panel"]])
         self.assertNotIn("_visible", _type_body(self.gui, "te_pa_wide_sections"))
 
@@ -249,17 +275,13 @@ class StructureTest(unittest.TestCase):
         self.assertIn("FancyTooltip_Company = {}", row)
 
     def test_the_posture_buttons(self):
-        """Three buttons, one scripted GUI a posture, the row passed as te_pa_row, under the own-country guard
-        and the observer test; each scripted GUI sets its posture with Task 2's verb, grays the posture held and
-        says in a custom_tooltip what the posture does."""
-        row = _type_body(self.gui, "te_pa_firm_row")
-        slot = _block_from(row, row.index("using = te_own_country_only") - 40)
-        self.assertIn('visible = "[Not( GetMetaPlayer.IsObserver )]"', slot)
+        """One scripted GUI a posture, the row passed as te_pa_row; each sets its posture with Task 2's verb, grays
+        the posture held and says in a custom_tooltip what the posture does. The second pass moves the three buttons
+        off the roster's row (spec § 6.6: the window is the detail; Task W2 mounts them on the firm's page)."""
         sguis = _read(SGUIS)
         for name, (code, verb) in POSTURES.items():
             with self.subTest(posture=name):
                 sgui = f"te_pa_posture_{name}_sgui"
-                self.assertIn(f"datacontext = \"[GetScriptedGui('{sgui}')]\"", slot)
                 block = _no_comments(_txt_block(sguis, sgui))
                 self.assertIn("saved_scopes = { te_pa_row }", block)
                 self.assertIn("ai_is_valid = { always = no }", block)
@@ -272,7 +294,6 @@ class StructureTest(unittest.TestCase):
                 self.assertIn("ScriptedGui.ExecuteTooltip(", tooltip)
                 for key in (f"te_pa_posture_{name}_does_tt", f"te_pa_posture_not_held_{name}_tt"):
                     self.assertIn(key, self.loc)
-        self.assertEqual(slot.count("AddScope( 'te_pa_row', ScriptContainer.MakeScope )"), 6)
         # the command saves the owner as te_pa_home before te_pa_set_posture, and copies the row again
         cmd = _txt_block(_read(CORE_EFFECTS), "te_pa_cmd_set_posture")
         self.assertLess(cmd.index("save_scope_as = te_pa_home"), cmd.index("te_pa_set_posture = {"))
@@ -306,43 +327,52 @@ class StructureTest(unittest.TestCase):
         clear = _txt_block(_read(CORE_EFFECTS), "te_pa_clear_firm")
         self.assertIn("set_variable = { name = te_pa_l_gone value = 1 }", clear)
 
-    def test_every_holding_has_a_chip_a_line_and_a_count(self):
+    def test_every_holding_has_a_chip_a_card_and_a_count(self):
+        # the second pass (Task W2): a holding's card in the Private Actors window, ranked in
+        # te_pa_window_values.txt (test_private_actors_window.py holds the order)
         chips = _type_body(self.gui, "te_pa_holding_chips")
-        lines = _type_body(self.gui, "te_pa_firm_holdings")
         count = _txt_block(_read(CORE_VALUES), "te_pa_row_holdings_count")
+        ranks = _read(os.path.join(REPO, "common", "script_values", "te_pa_window_values.txt"))
         for h in HOLDINGS:
             with self.subTest(holding=h):
                 shown = f"[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_{h}'), '(CFixedPoint)0' )]"
                 self.assertIn(f'visible = "{shown}"', chips)
-                self.assertIn(f'visible = "{shown}"', lines)
+                self.assertRegex(self.gui, rf"type te_pa_card_{h} = te_pa_holding_card \{{")
                 self.assertIn(f"var:te_pa_r_{h} > 0", count)
-                for key in (f"te_pa_chip_{h}_tt", f"te_pa_det_{h}", f"te_pa_holding_{h}"):
+                self.assertIn(f"var:te_pa_r_{h} > 0", _txt_block(ranks, f"te_pa_row_holding_rank_{h}"))
+                for key in (f"te_pa_chip_{h}_tt", f"te_pa_holding_{h}"):
                     self.assertIn(key, self.loc)
 
-    def test_the_goals_table_has_every_goal(self):
-        table = _type_body(self.gui, "te_pa_goals_table")
+    def test_the_goals_have_every_goal(self):
+        # the second pass (Task W2): the goals as bars on the firm's page in the window
+        goals = _type_body(self.gui, "te_pa_page_goals")
         for n, g in enumerate(GOALS, 1):
             with self.subTest(goal=g):
-                self.assertIn(f"'(CFixedPoint){n}' )]", table)
-                self.assertIn(f'text = "te_pa_goal_{n}"', table)
-                for kind in ("p", "w", "s"):
-                    self.assertIn(f"GetVariableValue('te_pa_r_{kind}_{g}')", table)
-
-    def test_the_detail_opens_per_firm(self):
-        """A GetVariableSystem key per firm, named for its company (te_pa_firm_open_<name>), collapsed until
-        opened; the detail is built only while it is open."""
-        row = _type_body(self.gui, "te_pa_firm_row")
-        key = "Concatenate( 'te_pa_firm_open_', ScriptContainer.MakeScope.Var('te_pa_r_firm').GetCompany.GetNameNoFormatting )"
-        self.assertIn(f"GetVariableSystem.Toggle( {key} )", row)
-        self.assertIn(f'visible = "[GetVariableSystem.Exists( {key} )]"', row)
-        self.assertIn("te_pa_firm_detail = {}", row)
+                self.assertIn(f"'(CFixedPoint){n}' )]", goals)
+                self.assertIn(f'text = "te_pa_goal_link_short_{g}"', goals)
+                self.assertIn(f"GetVariableValue('te_pa_r_s_{g}')", goals)
+                tip = self.loc[f"te_pa_aw_goal_{n}_tt"] + self.loc[f"te_pa_aw_goal_{n}_fig"]
+                for kind in ("p", "w", "s", "n"):
+                    self.assertIn(f"GetVariableValue('te_pa_r_{kind}_{g}')", tip)
+                # this turn's chance (the owner's randomness of 2026-11-29): its own line under the figures, signed
+                # and colored as the page's other signed figures, and none while it is 0 or unread (the row's copy is
+                # 0 then); the figures line alone in its place, so no loc value starts with a line break (rule 8)
+                self.assertIn(f"SelectLocalization( Not( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue("
+                              f"'te_pa_r_n_{g}'), '(CFixedPoint)0' ) ), 'te_pa_aw_goal_{n}_chance', "
+                              f"'te_pa_aw_goal_{n}_fig' )", self.loc[f"te_pa_aw_goal_{n}_tt"])
+                self.assertEqual(self.loc[f"te_pa_aw_goal_{n}_chance"],
+                                 f"$te_pa_aw_goal_{n}_fig$\\nChance this turn: "
+                                 f"[ScriptContainer.GetVariableValue('te_pa_r_n_{g}')|+=1]")
 
     def test_a_rows_hovers_read_the_row_alone(self):
         """A tooltip inside a datamodel item renders with the item's datacontext only (gotcha #24): each hover
         key a row or a ledger line shows reads its ScriptContainer (or a company or state reached from it), or
         GetPlayer under the guard, never the tab's Country."""
-        types = ("te_pa_firm_row", "te_pa_firm_detail", "te_pa_goals_table", "te_pa_goal_held_icon",
-                 "te_pa_firm_holdings", "te_pa_holding_chips", "te_pa_currency", "te_pa_ledger_row")
+        # (the firm's page in the window, the second pass's Task W2: test_private_actors_window.py's WindowTest)
+        types = ("te_pa_firm_row", "te_pa_goal_held_icon", "te_pa_holding_chips", "te_pa_currency",
+                 "te_pa_ledger_row", "te_pa_row_bar", "te_pa_firm_open_button",
+                 # the roster's expanded view (test_private_actors_window.py's RosterViewTest)
+                 "te_pa_firm_row_expanded", "te_pa_rx_currency", "te_pa_rx_chips", "te_pa_rx_chip")
         seen = set()
         for name in types:
             body = _type_body(self.gui, name)
@@ -351,7 +381,7 @@ class StructureTest(unittest.TestCase):
                 with self.subTest(key=key):
                     text = self._closure(key)
                     self.assertNotIn("Country.", text)
-        self.assertGreater(len(seen), 15)
+        self.assertGreater(len(seen), 10)
 
     def _closure(self, key, depth=0):
         v = self.loc.get(key, "")
@@ -364,7 +394,29 @@ class StructureTest(unittest.TestCase):
     def test_every_key_exists(self):
         keys = set(re.findall(r'\b(?:text|tooltip) = "(te_\w+)"', self.gui))
         keys |= set(re.findall(r"'(te_pa_\w+)'", self.gui)) - {"te_pa_row", "te_pa_rows", "te_pa_ledger_view",
-                                                                  "te_pa_ledger_open", "te_pa_firm_open_"}
+                                                                  "te_pa_ledger_open", "te_pa_firm_open_",
+                                                                  # the second pass's W1: the move's and the record's
+                                                                  # firm (country variables), the window's focus key
+                                                                  "te_pa_move_firm", "te_pa_pt_firm",
+                                                                  "te_pa_actor_focus",
+                                                                  # W2: the window's two client-side flags
+                                                                  "te_pa_holdings_all_open", "te_pa_property_open",
+                                                                  # the roster's view (Compact or Expanded)
+                                                                  "te_pa_roster_view",
+                                                                  # the QoL pass's cross-links: the foreign page's
+                                                                  # client-side flag, the view's list, capital and two
+                                                                  # saved scopes, and the Politics section's firms
+                                                                  # (country variables) its arrows read
+                                                                  "te_pa_actor_foreign", "te_pa_view_rows",
+                                                                  "te_pa_view_cap", "te_pa_view_src", "te_pa_view_slot",
+                                                                  # the rights track's third pass: the petition box's
+                                                                  # reach line, shown for kind 6 (a country variable)
+                                                                  "te_pa_move_kind",
+                                                                  # the chassis S3: the movement actors' rows (a
+                                                                  # country list); S4: the Movements section's Show
+                                                                  # All (a client-side flag)
+                                                                  "te_pa_ma_rows", "te_pa_ma_all_open"}
+        keys = {k for k in keys if not k.startswith(("te_pa_side_top_", "te_pa_pt_top_"))}
         keys = {k for k in keys if not k.startswith(("te_pa_r_", "te_pa_l_", "te_pa_tab_", "te_pa_row_holdings"))
                 and not k.endswith("_sgui")}
         # Task 5a's Politics section: the guarded readers it calls (te_pa_pol_*, te_pa_politics_values.txt), its list
@@ -378,10 +430,35 @@ class StructureTest(unittest.TestCase):
         # the Expel button's saved scope
         abroad = os.path.join(REPO, "common", "script_values", "te_pa_abroad_values.txt")
         values |= set(re.findall(r"(?m)^(te_pa_\w+) = ", _read(abroad)))
-        keys = {k for k in keys - values - {"te_pa_pol_view", "te_pa_ab_here", "te_pa_ab_out", "te_pa_ab_row"}
+        # the frame's readers the petition box calls (te_pa_v_move_months, te_pa_moves_values.txt)
+        moves = os.path.join(REPO, "common", "script_values", "te_pa_moves_values.txt")
+        values |= set(re.findall(r"(?m)^(te_pa_\w+) = ", _read(moves)))
+        # the second pass's W2: the window's readers (te_pa_window_values.txt), and the holdings' and the ladder's
+        # values its cards and its Boldness read
+        # and the third pass's Favor: its card's readers (te_pa_fv_row_*); the third pass's laws track: the petition
+        # box's reader, te_pa_campaign_values.txt
+        for name in ("window", "trust", "tech", "protect", "core", "actions", "favor", "campaign"):
+            path = os.path.join(REPO, "common", "script_values", f"te_pa_{name}_values.txt")
+            values |= set(re.findall(r"(?m)^(te_pa_\w+) = ", _read(path)))
+        # the customizable localizations the row's cells call (te_pa_row_goal_short, te_pa_reason_keyword)
+        custom = os.path.join(REPO, "common", "customizable_localization", "te_pa_custom_loc.txt")
+        values |= set(re.findall(r"(?m)^(te_pa_\w+) = \{", _read(custom)))
+        # and the generated ones (organizations A1a: the organization's name, te_pa_org_name_c)
+        gen_custom = os.path.join(REPO, "common", "customizable_localization", "te_pa_gen_custom_loc.txt")
+        values |= set(re.findall(r"(?m)^(te_pa_\w+) = \{", _read(gen_custom)))
+        # (the third pass's laws track: the Politics section's movement rows, te_pa_mv_view)
+        keys = {k for k in keys - values - {"te_pa_pol_view", "te_pa_mv_view", "te_pa_ab_here", "te_pa_ab_out",
+                                            "te_pa_ab_row"}
                 if not k.startswith(("te_pa_pv_", "te_pa_ab_state", "te_pa_ab_firm", "te_pa_ab_home", "te_pa_ab_host",
                                      "te_pa_ab_prot", "te_pa_ab_str", "te_pa_ab_trouble", "te_pa_ab_kind",
-                                     "te_pa_ab_rival", "te_pa_ab_force", "te_pa_ab_expel", "te_pa_ab_n"))
+                                     "te_pa_ab_rival", "te_pa_ab_force", "te_pa_ab_expel", "te_pa_ab_n",
+                                     # W2: a concession's row on its card (te_pa_ab_quiet, and the rules track's four)
+                                     "te_pa_ab_quiet", "te_pa_ab_ceil", "te_pa_ab_price", "te_pa_ab_upk",
+                                     "te_pa_ab_st",
+                                     # the Concessions track's C7: its draw and whether it pays for itself
+                                     "te_pa_ab_draw", "te_pa_ab_sf",
+                                     # the QoL pass's holding deltas: its trend
+                                     "te_pa_ab_dy"))
                 or k in self.loc}
         self.assertGreater(len(keys), 60)
         for key in sorted(keys):

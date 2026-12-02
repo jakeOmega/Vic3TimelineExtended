@@ -17,6 +17,18 @@
    "modifier": [
     "=",
     {
+     "country_officers_pol_str_add": [
+      "=",
+      "10"
+     ],
+     "country_soldiers_pol_str_add": [
+      "=",
+      "1"
+     ],
+     "country_aristocrats_pol_str_add": [
+      "=",
+      "2.5"
+     ],
      "country_can_only_conscript_peasants_bool": [
       "=",
       "yes"
@@ -36,10 +48,6 @@
      "state_conscription_rate_add": [
       "=",
       "0.04"
-     ],
-     "country_aristocrats_pol_str_mult": [
-      "=",
-      "0.25"
      ],
      "country_military_goods_cost_mult": [
       "=",
@@ -223,6 +231,14 @@
    "modifier": [
     "=",
     {
+     "country_officers_pol_str_add": [
+      "=",
+      "15"
+     ],
+     "country_soldiers_pol_str_add": [
+      "=",
+      "2"
+     ],
      "country_limit_officers_qualifications_to_upper_strata": [
       "=",
       "yes"
@@ -242,10 +258,6 @@
      "unit_morale_loss_mult": [
       "=",
       "-0.15"
-     ],
-     "country_officers_pol_str_mult": [
-      "=",
-      "0.25"
      ],
      "country_military_goods_cost_mult": [
       "=",
@@ -336,6 +348,14 @@
    "modifier": [
     "=",
     {
+     "country_officers_pol_str_add": [
+      "=",
+      "25"
+     ],
+     "country_soldiers_pol_str_add": [
+      "=",
+      "1.5"
+     ],
      "unit_morale_loss_mult": [
       "=",
       "-0.1"
@@ -343,10 +363,6 @@
      "state_conscription_rate_add": [
       "=",
       "0.01"
-     ],
-     "country_officers_pol_str_mult": [
-      "=",
-      "0.5"
      ],
      "state_building_barrack_max_level_add": [
       "=",
@@ -587,6 +603,14 @@
    "modifier": [
     "=",
     {
+     "country_officers_pol_str_add": [
+      "=",
+      "5"
+     ],
+     "country_soldiers_pol_str_add": [
+      "=",
+      "1"
+     ],
      "unit_morale_loss_mult": [
       "=",
       "-0.05"
@@ -598,10 +622,6 @@
      "country_leverage_resistance_mult": [
       "=",
       "0.5"
-     ],
-     "country_officers_pol_str_mult": [
-      "=",
-      "-0.25"
      ],
      "state_building_barrack_max_level_add": [
       "=",
@@ -768,6 +788,14 @@
    "modifier": [
     "=",
     {
+     "country_officers_pol_str_add": [
+      "=",
+      "10"
+     ],
+     "country_soldiers_pol_str_add": [
+      "=",
+      "1"
+     ],
      "unit_morale_loss_mult": [
       "=",
       "0.05"
@@ -779,10 +807,6 @@
      "building_training_rate_mult": [
       "=",
       "1"
-     ],
-     "country_officers_pol_str_mult": [
-      "=",
-      "0.25"
      ],
      "state_building_barrack_max_level_add": [
       "=",
@@ -1014,6 +1038,14 @@
    "modifier": [
     "=",
     {
+     "country_officers_pol_str_add": [
+      "=",
+      "5"
+     ],
+     "country_soldiers_pol_str_add": [
+      "=",
+      "2"
+     ],
      "state_conscription_rate_add": [
       "=",
       "0.05"
@@ -1025,14 +1057,6 @@
      "country_leverage_resistance_mult": [
       "=",
       "0.5"
-     ],
-     "country_soldiers_pol_str_mult": [
-      "=",
-      "0.25"
-     ],
-     "country_officers_pol_str_mult": [
-      "=",
-      "-0.5"
      ],
      "state_building_barrack_max_level_add": [
       "=",
@@ -1470,13 +1494,17 @@
    "modifier": [
     "=",
     {
+     "country_aristocrats_pol_str_add": [
+      "=",
+      "15"
+     ],
+     "country_bureaucrats_pol_str_add": [
+      "=",
+      "5"
+     ],
      "state_bureaucracy_population_base_cost_factor_mult": [
       "=",
       "-0.25"
-     ],
-     "country_aristocrats_pol_str_mult": [
-      "=",
-      "0.25"
      ]
     }
    ],
@@ -1609,13 +1637,17 @@
    "modifier": [
     "=",
     {
+     "country_aristocrats_pol_str_add": [
+      "=",
+      "10"
+     ],
+     "country_bureaucrats_pol_str_add": [
+      "=",
+      "5"
+     ],
      "state_bureaucracy_population_base_cost_factor_mult": [
       "=",
       "-0.25"
-     ],
-     "country_aristocrats_pol_str_mult": [
-      "=",
-      "0.10"
      ]
     }
    ],
@@ -1717,17 +1749,21 @@
    "modifier": [
     "=",
     {
+     "country_aristocrats_pol_str_add": [
+      "=",
+      "10"
+     ],
+     "country_bureaucrats_pol_str_add": [
+      "=",
+      "5"
+     ],
+     "country_officers_pol_str_add": [
+      "=",
+      "5"
+     ],
      "state_bureaucracy_population_base_cost_factor_mult": [
       "=",
       "-0.25"
-     ],
-     "country_officers_pol_str_mult": [
-      "=",
-      "0.25"
-     ],
-     "country_bureaucrats_pol_str_mult": [
-      "=",
-      "0.25"
      ]
     }
    ],
@@ -1838,9 +1874,13 @@
    "modifier": [
     "=",
     {
-     "country_bureaucrats_pol_str_mult": [
+     "country_aristocrats_pol_str_add": [
       "=",
-      "0.50"
+      "10"
+     ],
+     "country_bureaucrats_pol_str_add": [
+      "=",
+      "10"
      ],
      "state_tax_capacity_mult": [
       "=",
@@ -2029,6 +2069,14 @@
    "modifier": [
     "=",
     {
+     "country_aristocrats_pol_str_add": [
+      "=",
+      "5"
+     ],
+     "country_bureaucrats_pol_str_add": [
+      "=",
+      "10"
+     ],
      "country_bureaucracy_investment_cost_factor_mult": [
       "=",
       "-0.15"
@@ -2162,11 +2210,15 @@
    "modifier": [
     "=",
     {
-     "state_bureaucracy_population_base_cost_factor_mult": [
+     "country_aristocrats_pol_str_add": [
       "=",
-      "-0.25"
+      "5"
      ],
-     "country_bureaucrats_pol_str_mult": [
+     "country_bureaucrats_pol_str_add": [
+      "=",
+      "10"
+     ],
+     "state_bureaucracy_population_base_cost_factor_mult": [
       "=",
       "-0.25"
      ],
@@ -11950,6 +12002,35 @@
    "can_enact": [
     "=",
     {
+     "trigger_if": [
+      "=",
+      {
+       "limit": [
+        "=",
+        {
+         "is_subject": [
+          "=",
+          "yes"
+         ]
+        }
+       ],
+       "NOR": [
+        "=",
+        {
+         "is_subject_type": [
+          [
+           "=",
+           "subject_type_personal_union"
+          ],
+          [
+           "=",
+           "subject_type_crown_land"
+          ]
+         ]
+        }
+       ]
+      }
+     ],
      "is_country_type": [
       "=",
       "decentralized"
@@ -12817,6 +12898,35 @@
    "can_enact": [
     "=",
     {
+     "trigger_if": [
+      "=",
+      {
+       "limit": [
+        "=",
+        {
+         "is_subject": [
+          "=",
+          "yes"
+         ]
+        }
+       ],
+       "NOR": [
+        "=",
+        {
+         "is_subject_type": [
+          [
+           "=",
+           "subject_type_personal_union"
+          ],
+          [
+           "=",
+           "subject_type_crown_land"
+          ]
+         ]
+        }
+       ]
+      }
+     ],
      "country_is_colonial_or_company": [
       "=",
       "yes"
@@ -12915,6 +13025,35 @@
     "=",
     {
      "trigger_if": [
+      [
+       "=",
+       {
+        "limit": [
+         "=",
+         {
+          "is_subject": [
+           "=",
+           "yes"
+          ]
+         }
+        ],
+        "NOR": [
+         "=",
+         {
+          "is_subject_type": [
+           [
+            "=",
+            "subject_type_personal_union"
+           ],
+           [
+            "=",
+            "subject_type_crown_land"
+           ]
+          ]
+         }
+        ]
+       }
+      ],
       [
        "=",
        {
@@ -13395,6 +13534,35 @@
          {
           "is_subject": [
            "=",
+           "yes"
+          ]
+         }
+        ],
+        "NOR": [
+         "=",
+         {
+          "is_subject_type": [
+           [
+            "=",
+            "subject_type_personal_union"
+           ],
+           [
+            "=",
+            "subject_type_crown_land"
+           ]
+          ]
+         }
+        ]
+       }
+      ],
+      [
+       "=",
+       {
+        "limit": [
+         "=",
+         {
+          "is_subject": [
+           "=",
            "no"
           ]
          }
@@ -13837,6 +14005,35 @@
     "=",
     {
      "trigger_if": [
+      [
+       "=",
+       {
+        "limit": [
+         "=",
+         {
+          "is_subject": [
+           "=",
+           "yes"
+          ]
+         }
+        ],
+        "NOR": [
+         "=",
+         {
+          "is_subject_type": [
+           [
+            "=",
+            "subject_type_personal_union"
+           ],
+           [
+            "=",
+            "subject_type_crown_land"
+           ]
+          ]
+         }
+        ]
+       }
+      ],
       [
        "=",
        {
@@ -14391,6 +14588,35 @@
     "=",
     {
      "trigger_if": [
+      [
+       "=",
+       {
+        "limit": [
+         "=",
+         {
+          "is_subject": [
+           "=",
+           "yes"
+          ]
+         }
+        ],
+        "NOR": [
+         "=",
+         {
+          "is_subject_type": [
+           [
+            "=",
+            "subject_type_personal_union"
+           ],
+           [
+            "=",
+            "subject_type_crown_land"
+           ]
+          ]
+         }
+        ]
+       }
+      ],
       [
        "=",
        {
@@ -15154,6 +15380,35 @@
     "=",
     {
      "trigger_if": [
+      [
+       "=",
+       {
+        "limit": [
+         "=",
+         {
+          "is_subject": [
+           "=",
+           "yes"
+          ]
+         }
+        ],
+        "NOR": [
+         "=",
+         {
+          "is_subject_type": [
+           [
+            "=",
+            "subject_type_personal_union"
+           ],
+           [
+            "=",
+            "subject_type_crown_land"
+           ]
+          ]
+         }
+        ]
+       }
+      ],
       [
        "=",
        {
@@ -21306,9 +21561,9 @@
       "=",
       "0.1"
      ],
-     "interest_group_ig_devout_pol_str_mult": [
+     "country_clergymen_pol_str_add": [
       "=",
-      "0.1"
+      "5"
      ]
     }
    ],
@@ -23811,9 +24066,9 @@
    "modifier": [
     "=",
     {
-     "country_farmers_pol_str_mult": [
+     "country_farmers_pol_str_add": [
       "=",
-      "0.15"
+      "0.25"
      ],
      "building_group_bg_subsistence_agriculture_allowed_collectivization_add": [
       "=",
@@ -24156,9 +24411,9 @@
    "modifier": [
     "=",
     {
-     "country_farmers_pol_str_mult": [
+     "country_farmers_pol_str_add": [
       "=",
-      "0.25"
+      "0.5"
      ],
      "building_group_bg_agriculture_allowed_collectivization_add": [
       "=",
@@ -27584,6 +27839,10 @@
      "country_war_support_casualties_mult": [
       "=",
       "-0.25"
+     ],
+     "country_academics_pol_str_add": [
+      "=",
+      "-5"
      ]
     }
    ],
@@ -27778,6 +28037,10 @@
      "country_war_support_casualties_mult": [
       "=",
       "0.1"
+     ],
+     "country_academics_pol_str_add": [
+      "=",
+      "5"
      ]
     }
    ],
@@ -27877,6 +28140,10 @@
      "country_war_support_casualties_mult": [
       "=",
       "0.2"
+     ],
+     "country_academics_pol_str_add": [
+      "=",
+      "10"
      ]
     }
    ],

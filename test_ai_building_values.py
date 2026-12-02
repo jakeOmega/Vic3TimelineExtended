@@ -12,10 +12,13 @@ Coverage of the Mod's Content). What the tests hold is each rule, not a number t
 - Highway, Airport and Network Infrastructure use a named value, so the size can be tuned in one place;
 - vanilla's power plant is restated with one change: its first-plant bonus asks whether anything in the state makes
   Electricity (te_state_has_a_power_plant), and that trigger names every building whose methods output Electricity;
-- the mod's own power plants carry no `ai_value` (no first-plant bonus: they cost 2,000 to 10,000 points).
+- the mod's own power plants take no first-plant bonus (they cost 2,000 to 10,000 points).
 
 Every value is written `ai_value = { value = <script value> }`, the form the company flagships already use; a bare
-name there is a form no vanilla or mod building has.
+name there is a form no vanilla or mod building has. A building a Private Actors firm's sector runs ends its `ai_value`
+with `add = te_pa_gen_ai_pull_<building>`, a concession's pull in the state (gen_pa_concession_pull.py; one with no
+`ai_value` before opens with the engine's base, te_pa_gen_ai_base_value): test_pa_concession_pull.py holds that, and
+the tests here take the line off the end before comparing (PULL).
 """
 import json
 import re
@@ -54,6 +57,10 @@ METHOD_FILES = sorted((ROOT / "common/production_methods").glob("*.txt"))
 GROUP_FILES = sorted((ROOT / "common/production_method_groups").glob("*.txt"))
 INSOLVENT = [["owner", [["OR", [["in_default", "yes"], ["has_modifier", "declared_bankruptcy"]]]]]]
 INFRASTRUCTURE = ("building_airport", "building_highway", "building_network_infrastructure")
+# A concession's pull (gen_pa_concession_pull.py), the last step of a firm building's ai_value; the engine's base where
+# the building had no ai_value before it.
+PULL = "te_pa_gen_ai_pull_{}"
+ENGINE_BASE = "te_pa_gen_ai_base_value"
 
 
 def entries(node):
@@ -212,6 +219,7 @@ class GovernmentBuildingTests(unittest.TestCase):
 
     def test_megaprojects_cannot_be_started_from_the_queue(self):
         effects = (ROOT / "common/scripted_effects/extra_effects.txt").read_text(encoding="utf-8-sig")
+        on_actions = (ROOT / "common/on_actions/extra_on_actions.txt").read_text(encoding="utf-8-sig")
         self.assertIn("create_building = { building = building_$WONDER$ level = 1 }", effects)
         methods = (ROOT / "common/production_methods/extra_pms.txt").read_text(encoding="utf-8-sig")
         for name in SELF_POTENTIAL:
@@ -222,7 +230,13 @@ class GovernmentBuildingTests(unittest.TestCase):
                 grants = re.findall(r"state_" + name + r"_max_level_add\s*=\s*(\S+)", methods)
                 self.assertEqual(grants, ["1"], "its only max level is the one its own method grants per level")
                 short = name.removeprefix("building_")
-                self.assertRegex(effects, r"(?m)^" + short + r"_construction\s*=\s*\{\s*generic_wonder_construction_base")
+                # raised by script alone, through the shared effect: called by the megaproject's own code in
+                # extra_on_actions.txt, or by a <wonder>_construction effect that does more than that one call (the
+                # one-call wrappers went when the scripted effects were cut back, 2026-12-01)
+                call = r"generic_wonder_construction_base\s*=\s*\{\s*WONDER\s*=\s*" + short + r"\b"
+                wrapper = r"(?m)^" + short + r"_construction\s*=\s*\{\s*generic_wonder_construction_base"
+                self.assertTrue(re.search(call, on_actions) or re.search(wrapper, effects),
+                                f"nothing calls generic_wonder_construction_base for {short}")
 
     def test_the_space_program_is_placed_by_its_decision(self):
         decisions = (ROOT / "common/decisions/extra_decisions.txt").read_text(encoding="utf-8-sig")
@@ -275,13 +289,19 @@ class ValueTests(unittest.TestCase):
     def test_infrastructure_uses_its_named_value(self):
         for name in INFRASTRUCTURE:
             with self.subTest(building=name):
-                self.assertEqual(self.ai_value(name), [["value", "te_infrastructure_ai_value"]])
+                self.assertEqual(self.ai_value(name), [["value", "te_infrastructure_ai_value"],
+                                                       ["add", PULL.format(name)]])
         self.assertGreater(float(field(self.values, "te_infrastructure_ai_value")), 0)
 
     def test_the_mods_power_plants_take_no_first_plant_bonus(self):
+        # the engine's base and a concession's pull where a firm runs the plant (Fusion Plants are no firm's)
         for name in CLEAN_POWER:
             with self.subTest(building=name):
-                self.assertIsNone(field(self.buildings[name][1], "ai_value"))
+                value = field(self.buildings[name][1], "ai_value")
+                if name == "building_fusion_plant":
+                    self.assertIsNone(value)
+                else:
+                    self.assertEqual(self.ai_value(name), [["value", ENGINE_BASE], ["add", PULL.format(name)]])
 
     def test_every_electricity_maker_counts_as_a_power_plant(self):
         makers = electricity_makers()
@@ -303,10 +323,14 @@ class ValueTests(unittest.TestCase):
                     self.assertIsNone(injected, "two INJECTs restate the field")
                     injected = plain(field(block, "ai_value"))
         self.assertIsNotNone(injected)
+        # its last step is a concession's pull (gen_pa_concession_pull.py), which vanilla's field lacks
+        self.assertEqual(injected[-1], ["add", PULL.format("building_power_plant")])
+        injected = injected[:-1]
         theirs = [v for k, v in vanilla_block(self.vanilla_buildings["building_power_plant"]) if k == "ai_value"][0]
         self.assertEqual([k for k, _ in injected], [k for k, _ in theirs])
         self.assertEqual(injected[0], theirs[0])   # value = 1000
         self.assertEqual(injected[2], theirs[2])   # the Five-Year Plan branch, unchanged
+        self.assertEqual(injected[3], theirs[3])   # 1.15.3's industry and population term, unchanged
         # The one change: vanilla's NOR on building_power_plant alone becomes the any-maker test; the bonus is vanilla's.
         self.assertEqual(theirs[1][1][0][0], "limit")
         self.assertEqual(theirs[1][1][0][1][0][0], "NOR")

@@ -36,10 +36,15 @@
 #
 # A later task adds a verb with one line in a list here (else_if = { limit = { te_pa_can_<verb> = yes }
 # te_pa_do_<verb> = yes }), one trigger and one effect; a goal with no list yet gets a te_pa_act_<g> and a line
-# below. test_private_actors_trust.py fails on a listed verb with no trigger or no effect.
+# below. test_private_actors_trust.py fails on a listed verb with no trigger or no effect. A verb that costs Funds
+# splits its trigger (te_pa_can_<verb>_but_money and the money) and its list notes it first (te_pa_note_short = {
+# VERB = <verb> }), so a turn short of Funds for it rolls nothing over to points (second pass § 6.3,
+# test_private_actors_strength.py).
 te_pa_act = {
 	# Task 6 (te_pa_workforce_effects.txt): Labor Peace's count of turns held, and the labor law it would petition for.
 	te_pa_workforce_turn = yes
+	# The third pass's laws track (te_pa_campaign_effects.txt): the law it would petition for, and its campaign for it.
+	te_pa_camp_turn = yes
 	if = {
 		limit = { var:te_pa_goal ?= 1 }
 		te_pa_act_inputs = yes
@@ -79,40 +84,73 @@ te_pa_act = {
 		limit = { var:te_pa_goal ?= 8 }
 		te_pa_act_survival = yes
 	}
+	te_pa_note_short = { VERB = endow }
 	if = {
 		limit = { te_pa_can_endow = yes }
 		te_pa_do_endow = yes
 	}
 	# Task 5a (te_pa_politics_effects.txt): its money on its side of the law being enacted (§ 8.2), and a press where
 	# it has a secret to hide or a law at stake (§ 8.5), after the goal's verb like the foundation.
+	te_pa_note_short = { VERB = back_side }
 	if = {
 		limit = { te_pa_can_back_side = yes }
 		te_pa_do_back_side = yes
 	}
+	te_pa_note_short = { VERB = found_press }
 	if = {
 		limit = { te_pa_can_found_press = yes }
 		te_pa_do_found_press = yes
 	}
 	# Task 7 (te_pa_tech_effects.txt): a laboratory at its seat, for a firm seeking A Technical Lead with Funds to spare
 	# (§ 10.2), after the goal's verb like the press.
+	te_pa_note_short = { VERB = found_lab }
 	if = {
 		limit = { te_pa_can_found_lab = yes }
 		te_pa_do_found_lab = yes
 	}
 	# Task 9 (te_pa_abroad_effects.txt): a concession abroad, for a firm seeking Cheaper Inputs or Dominance with Funds
 	# to spare (§ 7.1), after the goal's verb like the laboratory.
+	te_pa_note_short = { VERB = open_concession }
 	if = {
 		limit = { te_pa_can_open_concession = yes }
 		te_pa_do_open_concession = yes
+	}
+	# Issue #2160 (te_pa_rivals_effects.txt): pressure on a rival's holding, after its ordinary moves, once a year
+	# whatever the kind (each trigger waits on te_pa_rv_again, which the first that runs sets): Undercut the Cartel
+	# (Cheaper Inputs, Dominance, A Protected Market), Press War (A Friendly Law, or a stance of weight 2; Dominance or A
+	# Protected Market against a competitor), Hire Away Its Researchers (A Technical Lead), Stir Up Its Town (Dominance,
+	# A Protected Market; secret). None notes a shortage of Funds (te_pa_note_short): a firm presses a rival with money
+	# it has no better use for, and never saves up for it, so a move it cannot afford leaves the turn's roll-over to
+	# points as it was.
+	if = {
+		limit = { te_pa_can_undercut = yes }
+		te_pa_do_undercut = yes
+	}
+	if = {
+		limit = { te_pa_can_press_war = yes }
+		te_pa_do_press_war = yes
+	}
+	if = {
+		limit = { te_pa_can_hire_away = yes }
+		te_pa_do_hire_away = yes
+	}
+	if = {
+		limit = { te_pa_can_stir_town = yes }
+		te_pa_do_stir_town = yes
 	}
 }
 
 # Cheaper Inputs (§ 6.3): a buyer of a known cartel's good petitions the state to sue it (a declared move, Task 4b);
 # failing that, it petitions for a lower tariff on its input or, a buyer of a lawful cartel's good, for Antitrust
-# Enforcement (§ 8.4, § 6.3's other form, Task 5b); a buyer of a secret cartel's good pays to expose it; where a
-# tariff taxes its imported inputs, campaign money for the side that would lift it (Task 5a, § 8.3). A concession
+# Enforcement (§ 8.4, § 6.3's other form, Task 5b); failing that, for investment rights where its best site abroad has
+# no legal basis (second pass § 6.5, the Concessions track's C5); a buyer of a secret cartel's good pays to expose it;
+# where a tariff taxes its imported inputs, campaign money for the side that would lift it (Task 5a, § 8.3). A concession
 # where the good is made is te_pa_act's opportunistic check (Task 9, § 7.1).
 te_pa_act_inputs = {
+	# Second pass § 6.3: its paid moves open to it but for money mark the turn short of Funds (te_pa_strength_rollover).
+	te_pa_note_short = { VERB = press_cartel }
+	te_pa_note_short = { VERB = law_campaign }
+	te_pa_note_short = { VERB = campaign }
 	if = {
 		limit = { te_pa_can_declare_suit = yes }
 		te_pa_do_declare_suit = yes
@@ -121,9 +159,20 @@ te_pa_act_inputs = {
 		limit = { te_pa_can_declare_law = yes }
 		te_pa_do_declare_law = yes
 	}
+	# The Concessions track's C5: its best site abroad has no legal basis, so it petitions for investment rights there
+	# (te_pa_rights_effects.txt).
+	else_if = {
+		limit = { te_pa_can_declare_rights = yes }
+		te_pa_do_declare_rights = yes
+	}
 	else_if = {
 		limit = { te_pa_can_press_cartel = yes }
 		te_pa_do_press_cartel = yes
+	}
+	# The third pass's laws track: a buyer campaigning for Antitrust Enforcement puts its money behind it.
+	else_if = {
+		limit = { te_pa_can_law_campaign = yes }
+		te_pa_do_law_campaign = yes
 	}
 	else_if = {
 		limit = { te_pa_can_campaign = yes }
@@ -135,6 +184,9 @@ te_pa_act_inputs = {
 # petition for a tariff on its output (§ 8.4, a declared move, Task 5b), then the cartel; then the defence's press
 # and campaign money (§ 6.4, Task 5a).
 te_pa_act_market = {
+	# Second pass § 6.3: its paid moves open to it but for money mark the turn short of Funds (te_pa_strength_rollover).
+	te_pa_note_short = { VERB = found_press }
+	te_pa_note_short = { VERB = campaign }
 	if = {
 		limit = { te_pa_can_stall = yes }
 		te_pa_do_stall = yes
@@ -166,11 +218,14 @@ te_pa_act_market = {
 }
 
 # Dominance (§ 6.1): defend the cartel, ask for a charter for it (§ 6.5, a declared move), form it, entrench it behind
-# a regulator and a press (§ 6.4, Task 5a); below the cartel's share, build in the sector; else campaign money on its
-# law at stake. The spec orders no trust verb by temperament (Paternalism's "endows a foundation early" moves the
-# foundation's Standing line, te_pa_found_stand_line), and each of these four needs its own position (a cartel or
-# none, the share or below it), so the order tells only for a cartel firm: defend it, then entrench it.
+# a regulator and a press (§ 6.4, Task 5a); below the cartel's Market Power, build in the sector; else campaign money
+# on its law at stake. The spec orders no trust verb by temperament (Paternalism's "endows a foundation early" moves
+# the foundation's Standing line, te_pa_found_stand_line), and each of these four needs its own position (a cartel or
+# none, the power or below it), so the order tells only for a cartel firm: defend it, then entrench it.
 te_pa_act_dominance = {
+	# Second pass § 6.3: its paid moves open to it but for money mark the turn short of Funds (te_pa_strength_rollover).
+	te_pa_note_short = { VERB = found_press }
+	te_pa_note_short = { VERB = campaign }
 	if = {
 		limit = { te_pa_can_stall = yes }
 		te_pa_do_stall = yes
@@ -178,6 +233,11 @@ te_pa_act_dominance = {
 	else_if = {
 		limit = { te_pa_can_declare_charter = yes }
 		te_pa_do_declare_charter = yes
+	}
+	# The Concessions track's C5: the petition for investment rights abroad, as under Cheaper Inputs.
+	else_if = {
+		limit = { te_pa_can_declare_rights = yes }
+		te_pa_do_declare_rights = yes
 	}
 	else_if = {
 		limit = { te_pa_can_form_cartel = yes }
@@ -202,16 +262,46 @@ te_pa_act_dominance = {
 }
 
 # ---------------------------------------------------------------------------
-# Spending
+# Funds: income and spending (second pass § 6.1: the firm's own money)
 # ---------------------------------------------------------------------------
 
-# Company scope. The one place a firm's funds are spent (plan Review Focus 4): AMOUNT, a script value in the firm's
-# scope (pounds; a scripted effect's argument is one token), comes off te_pa_funds and the same sum leaves the home
-# country's investment pool, capped at what the pool holds (te_mon_union_exit_pool_hit's pattern), since the funds
-# are a claim on it (§ 4.3). A firm that can't afford it spends nothing. Sets te_pa_spent 1 or 0 for the caller.
-# Construction the firm starts is ordinary private construction, which the pool pays for itself: not a spend.
+# Company scope. The one place a firm's Funds rise: AMOUNT, a script value in the firm's scope (pounds; a scripted
+# effect's argument is one token), is added to te_pa_funds and to the year's tally te_pa_inc_<SRC>_acc (moved to
+# te_pa_inc_<SRC>_y at the firm's turn, te_pa_tally_year). SRC names where the money came from: ret (retained
+# earnings, out of the investment pool), rent (the cartel's part of them), conc (its concessions' privilege, paid by
+# their hosts through their budgets: the Concessions track's C3, te_pa_cn_pay), relief (the treasury's relief line),
+# other (its capital at founding, a compensation), trade (a trading post's frontier trade, new money, C3). It moves no
+# money itself: the caller has taken the sum from wherever it came (a host's privilege is charged by its Concession
+# Privileges, te_pa_cn_host_refresh; frontier trade comes from nowhere, as the design says it does). Nothing for 0 or
+# less. The staged figure is read only once set, so a tooltip's walk, which writes nothing, reads none of it.
+te_pa_income = {
+	set_variable = { name = te_pa_inc_amt value = $AMOUNT$ }
+	if = {
+		limit = {
+			has_variable = te_pa_inc_amt
+			var:te_pa_inc_amt > 0
+		}
+		set_variable = { name = te_pa_funds value = te_pa_funds_after_income }
+		if = {
+			limit = { NOT = { has_variable = te_pa_inc_$SRC$_acc } }
+			set_variable = { name = te_pa_inc_$SRC$_acc value = 0 }
+		}
+		change_variable = { name = te_pa_inc_$SRC$_acc add = var:te_pa_inc_amt }
+	}
+	te_pa_drop = { VAR = te_pa_inc_amt }
+}
+
+# Company scope. The one place a firm's Funds are spent (plan Review Focus 4): AMOUNT, a script value in the firm's
+# scope (pounds), comes off te_pa_funds and nothing else (second pass § 6.1: what it spends left the investment pool
+# when it was kept back). USE is what it is spent on, one of points, upkeep, found, camp, tech, labor, abroad, other,
+# or secret: the sum is added to the year's tally te_pa_out_<USE>_acc (moved to te_pa_out_<USE>_y at the firm's turn,
+# te_pa_tally_year). secret is a spend the state doesn't know of (§ 4.6: an act the ledger logs with KNOWN 0, or a
+# holding the state doesn't know): the points and upkeep of a secret cartel or of a concession kept quietly, bribes,
+# campaign money abroad, a secret strikebreaking, a theft, and the secret part of campaign money
+# (te_pa_spend_reclass). te_pa_out_secret_y is the firm's own and reaches no row field. A firm that can't afford it spends nothing. Sets te_pa_spent 1 or 0 for the caller, and leaves
+# the sum in te_pa_spend_amt (the levy pays it to the treasury). Construction the firm starts is ordinary private
+# construction, which the pool pays for itself: not a spend.
 te_pa_spend_funds = {
-	save_scope_as = te_pa_spend_firm
 	set_variable = { name = te_pa_spend_amt value = $AMOUNT$ }
 	if = {
 		limit = {
@@ -219,15 +309,34 @@ te_pa_spend_funds = {
 			te_pa_v_funds >= var:te_pa_spend_amt
 		}
 		set_variable = { name = te_pa_funds value = te_pa_funds_after_spend }
-		owner = {
-			set_variable = { name = te_pa_spend_amt value = scope:te_pa_spend_firm.var:te_pa_spend_amt }
-			add_investment_pool = te_pa_spend_pool_hit
+		if = {
+			limit = { NOT = { has_variable = te_pa_out_$USE$_acc } }
+			set_variable = { name = te_pa_out_$USE$_acc value = 0 }
 		}
+		change_variable = { name = te_pa_out_$USE$_acc add = var:te_pa_spend_amt }
 		set_variable = { name = te_pa_spent value = 1 }
 	}
 	else = {
 		set_variable = { name = te_pa_spent value = 0 }
 	}
+}
+
+# Company scope, straight after a te_pa_spend_funds that spent (te_pa_spent 1): AMOUNT, a part of that spend, moves
+# from the year's tally of use FROM to that of TO. Campaign money's secret part (te_pa_campaign_spend), one spend with
+# an open part and a secret part, goes to secret this way.
+te_pa_spend_reclass = {
+	set_variable = { name = te_pa_reclass_amt value = $AMOUNT$ }
+	if = {
+		limit = { NOT = { has_variable = te_pa_out_$TO$_acc } }
+		set_variable = { name = te_pa_out_$TO$_acc value = 0 }
+	}
+	if = {
+		limit = { NOT = { has_variable = te_pa_out_$FROM$_acc } }
+		set_variable = { name = te_pa_out_$FROM$_acc value = 0 }
+	}
+	change_variable = { name = te_pa_out_$FROM$_acc subtract = var:te_pa_reclass_amt }
+	change_variable = { name = te_pa_out_$TO$_acc add = var:te_pa_reclass_amt }
+	remove_variable = te_pa_reclass_amt
 }
 
 # ---------------------------------------------------------------------------
@@ -255,7 +364,7 @@ te_pa_do_form_cartel = {
 			add_to_variable_list = { name = te_pa_cartels target = scope:te_pa_cartel_new }
 		}
 	}
-	save_scope_value_as = { name = te_pa_l_size value = var:te_pa_share }
+	save_scope_value_as = { name = te_pa_l_size value = te_pa_v_power }
 	te_pa_ledger_cartel = { VERB = 20 }
 }
 
@@ -306,9 +415,12 @@ te_pa_cartels_rebuild = {
 }
 
 # Company scope, the quarter. The cartel re-reads the law (legislated away when a law bans cartels; a secret one the
-# law now allows comes into the open) and its share (it ends below te_pa_cartel_end_value, unless it holds a monopoly
-# charter, which makes it permanent: § 6.5, te_pa_cartel_after_quarter's floor), grows toward its cap,
-# logs a mark it passes, and re-applies its modifier (the dynamic-modifier pattern: one refresh site, removed first).
+# law now allows comes into the open) and its Market Power (second pass § 6.2; it ends below te_pa_cartel_end_value,
+# unless it holds a monopoly charter, which makes it permanent: § 6.5, it never falls below its starting strength),
+# takes the strength step (second pass § 6.3: its ceiling, Market Power x 100, its upkeep in Funds, unpaid a loss of
+# te_pa_cartel_unpaid_year a year, above the ceiling a wear of te_pa_over_ceiling_year; its points are bought later in
+# the quarter, te_pa_strength_buy_quarter), logs a mark it passes, and re-applies its modifier (the dynamic-modifier
+# pattern: one refresh site, removed first).
 te_pa_cartel_quarter = {
 	if = {
 		limit = { te_pa_v_cartel > 0 }
@@ -318,7 +430,7 @@ te_pa_cartel_quarter = {
 					te_pa_cartel_banned = yes
 					AND = {
 						NOT = { has_variable = te_pa_charter }
-						te_pa_v_share < te_pa_cartel_end_value
+						te_pa_v_power < te_pa_cartel_end_value
 					}
 				}
 			}
@@ -333,7 +445,14 @@ te_pa_cartel_quarter = {
 				set_variable = { name = te_pa_cartel_known value = 1 }
 				te_pa_ledger_reveal = { WHICH = cartel }
 			}
-			set_variable = { name = te_pa_cartel value = te_pa_cartel_after_quarter }
+			te_pa_strength_step = { H = cartel }
+			if = {
+				limit = {
+					has_variable = te_pa_charter
+					te_pa_v_cartel < te_pa_cartel_start
+				}
+				set_variable = { name = te_pa_cartel value = te_pa_cartel_start }
+			}
 			if = {
 				limit = { te_pa_v_cartel <= 0 }
 				te_pa_cartel_end = yes
@@ -397,6 +516,7 @@ te_pa_cartel_end = {
 	te_pa_drop = { VAR = te_pa_cartel_known }
 	te_pa_drop = { VAR = te_pa_cartel_mark }
 	te_pa_drop = { VAR = te_pa_cartel_applied }
+	te_pa_strength_drop = { H = cartel }
 }
 
 # Any scope. Removes VAR when it is set.
@@ -411,18 +531,20 @@ te_pa_drop = {
 # The captured regulator (§ 6.4)
 # ---------------------------------------------------------------------------
 
-# Company scope, the turn. Begins paying the regulator: a quarter's Connections now, then each quarter
-# (te_pa_reg_quarter). Secret.
+# Company scope, the turn. Captures the regulator: the capture's Connections now, at te_pa_reg_start, then upkeep and
+# points in Connections each quarter (te_pa_reg_quarter, te_pa_strength_buy_quarter). Secret.
 te_pa_do_capture_reg = {
-	set_variable = { name = te_pa_conn value = te_pa_conn_after_reg }
-	set_variable = { name = te_pa_reg value = te_pa_reg_growth_quarter }
+	te_pa_conn_set = { TO = te_pa_conn_after_capture WHY = secret }
+	set_variable = { name = te_pa_reg value = te_pa_reg_start }
 	set_variable = { name = te_pa_reg_known value = 0 }
 	save_scope_as = te_pa_l_actor
 	scope:te_pa_home = { te_pa_ledger_add = { VERB = 25 KNOWN = 0 } }
 }
 
-# Company scope, the quarter. Paid while it holds a cartel under a law with a regulator and has the Connections, it
-# grows; otherwise it decays, and at 0 it is gone.
+# Company scope, the quarter. While it holds a cartel under a law with a regulator it takes the strength step (second
+# pass § 6.3: its ceiling, its upkeep in Connections, unpaid a loss of te_pa_reg_decay_year a year; its points are
+# bought with Connections later in the quarter); otherwise it is not kept and decays at that rate, its ceiling 0. At 0
+# it is gone.
 te_pa_reg_quarter = {
 	if = {
 		limit = { te_pa_v_reg > 0 }
@@ -430,18 +552,19 @@ te_pa_reg_quarter = {
 			limit = {
 				te_pa_v_cartel > 0
 				owner = { te_pa_law_has_regulator = yes }
-				te_pa_v_conn >= te_pa_reg_conn_quarter
 			}
-			set_variable = { name = te_pa_conn value = te_pa_conn_after_reg }
-			set_variable = { name = te_pa_reg value = te_pa_reg_after_growth }
+			te_pa_strength_step = { H = reg }
 		}
 		else = {
-			set_variable = { name = te_pa_reg value = te_pa_reg_after_decay }
+			set_variable = { name = te_pa_reg_ceil value = 0 }
+			set_variable = { name = te_pa_reg_upk value = 0 }
+			te_pa_strength_unpaid = { H = reg }
 		}
 		if = {
 			limit = { te_pa_v_reg <= 0 }
 			te_pa_drop = { VAR = te_pa_reg }
 			te_pa_drop = { VAR = te_pa_reg_known }
+			te_pa_strength_drop = { H = reg }
 		}
 	}
 }
@@ -454,7 +577,7 @@ te_pa_reg_quarter = {
 # with the law named (te_pa_l_law, the law table's number); the country marks the law and the month, so no other
 # firm sets it back within the year (§ 8.3: one setback a year a law from all firms together).
 te_pa_do_stall = {
-	set_variable = { name = te_pa_conn value = te_pa_conn_after_stall }
+	te_pa_conn_set = { TO = te_pa_conn_after_stall WHY = spent }
 	set_variable = { name = te_pa_stall_month value = te_history_month_index }
 	scope:te_pa_home = {
 		set_variable = { name = te_pa_stall_law value = te_pa_gen_enacting_law_index }
@@ -506,7 +629,7 @@ te_pa_do_press_cartel = {
 	}
 	if = {
 		limit = { exists = scope:te_pa_buyer_target }
-		te_pa_spend_funds = { AMOUNT = te_pa_buyer_cost_value }
+		te_pa_spend_funds = { AMOUNT = te_pa_buyer_cost_value USE = other }
 		if = {
 			limit = { var:te_pa_spent ?= 1 }
 			scope:te_pa_buyer_target = {
@@ -578,6 +701,8 @@ te_pa_expose_rolls = {
 	}
 	# Task 10: a concession kept open against its government's orders in secret (te_pa_protect_effects.txt).
 	te_pa_pr_quiet_roll = yes
+	# Issue #2160: a company town it stirs up in secret (te_pa_rivals_effects.txt).
+	te_pa_rv_expose_roll = yes
 }
 
 # Company scope. The cartel is exposed: known, its lines get their author, a line says so (verb 23), and the firm
@@ -603,7 +728,7 @@ te_pa_expose_reg = {
 # Company scope. What an exposure costs (§ 4.3: attacks aim at a currency; § 5.5: the gift now looks like cover):
 # Standing (halved by its press, § 8.5), the foundation's taint, and its press discredited (Task 5a).
 te_pa_exposure_costs = {
-	set_variable = { name = te_pa_stand value = te_pa_stand_after_exposure }
+	te_pa_stand_set = { TO = te_pa_stand_after_exposure }
 	te_pa_press_discredit = yes
 	te_pa_taint_found = yes
 }
@@ -635,9 +760,12 @@ te_pa_ledger_reveal = {
 			every_in_list = {
 				variable = te_pa_ledger
 				limit = {
+					NOT = { has_variable = te_pa_l_gone }
 					var:te_pa_l_known ?= 0
 					has_variable = te_pa_l_actor
-					var:te_pa_l_actor = scope:te_pa_reveal_firm
+					# a firm's line alone (no te_pa_l_akind, the chassis S3): a movement's compared with a company logs
+					NOT = { has_variable = te_pa_l_akind }
+					var:te_pa_l_actor ?= scope:te_pa_reveal_firm
 					te_pa_ledger_verb_of_$WHICH$ = yes
 				}
 				set_variable = { name = te_pa_l_known value = 1 }
@@ -687,7 +815,7 @@ te_pa_do_endow = {
 	}
 	if = {
 		limit = { exists = scope:te_pa_found_pick }
-		te_pa_spend_funds = { AMOUNT = te_pa_found_cost_value }
+		te_pa_spend_funds = { AMOUNT = te_pa_found_cost_value USE = found }
 		if = {
 			limit = { var:te_pa_spent ?= 1 }
 			set_variable = { name = te_pa_found value = te_pa_found_start }
@@ -701,8 +829,9 @@ te_pa_do_endow = {
 	}
 }
 
-# Company scope, the quarter. Upkeep through te_pa_spend_funds: paid, it grows; unpaid, it decays. It ends at 0, or
-# when its state leaves the country. Its Standing comes through te_pa_stand_after_quarter.
+# Company scope, the quarter. The strength step (second pass § 6.3: its ceiling, its upkeep through te_pa_spend_funds,
+# unpaid a decay of te_pa_found_decay_year a year; its points are bought later in the quarter). It ends at 0, or when
+# its state leaves the country. Its Standing comes through te_pa_stand_after_quarter.
 te_pa_found_quarter = {
 	if = {
 		limit = { te_pa_v_found > 0 }
@@ -711,14 +840,7 @@ te_pa_found_quarter = {
 			te_pa_found_end = yes
 		}
 		else = {
-			te_pa_spend_funds = { AMOUNT = te_pa_found_upkeep_value }
-			if = {
-				limit = { var:te_pa_spent ?= 1 }
-				set_variable = { name = te_pa_found value = te_pa_found_after_growth }
-			}
-			else = {
-				set_variable = { name = te_pa_found value = te_pa_found_after_decay }
-			}
+			te_pa_strength_step = { H = found }
 			if = {
 				limit = { te_pa_v_found <= 0 }
 				te_pa_found_end = yes
@@ -761,6 +883,7 @@ te_pa_found_end = {
 	scope:te_pa_home = { te_pa_ledger_add = { VERB = 28 KNOWN = 1 } }
 	te_pa_drop = { VAR = te_pa_found }
 	te_pa_drop = { VAR = te_pa_found_state }
+	te_pa_strength_drop = { H = found }
 }
 
 # State scope, the monthly state pulse (te_pa_state_monthly_on_action; ROOT the state, which the modifier's
@@ -768,6 +891,15 @@ te_pa_found_end = {
 # quarter wrote. One no firm has written for te_pa_found_stale_months has lost its firm and decays by itself; at 0
 # its modifier goes and the state is cleared.
 te_pa_state_monthly = {
+	# Issue #2168: the rule on again after a teardown, and this the first pulse of either kind since: every state's
+	# month stamps get the months back, once for the world, before this pulse reads any (te_pa_core_effects.txt).
+	if = {
+		limit = {
+			te_pa_on = yes
+			has_global_variable = te_pa_off_month_world
+		}
+		te_pa_resume_world = yes
+	}
 	# Review A's 4: a state whose firms' type numbers predate a mod update has them re-derived first, so the refreshes
 	# below apply the right names.
 	if = {
@@ -823,9 +955,15 @@ te_pa_state_monthly = {
 #   - a concession slot's is its te_pa_c<N>_firm; with none its number goes, and it decays as an unwritten slot;
 #   - a trading post's number comes from its concession at its home's next quarter (te_pa_cn_post_write), and until
 #     then it has none.
-# The families' refreshes below re-add each modifier in the same pulse. Review C's 7 (the lift) is the same fix.
+# The families' refreshes below re-add each modifier in the same pulse. Review C's 7 (the lift) is the same fix. A
+# version the present numbering strictly extends (te_pa_gen_ver_compatible: laws appended, no type renumbered) is
+# only re-stamped: every number on the state names the same firm type now.
 te_pa_gen_ver_state = {
 	if = {
+		limit = { te_pa_gen_ver_compatible = { VAR = te_pa_st_gen_ver } }
+		set_variable = { name = te_pa_st_gen_ver value = te_pa_gen_version }
+	}
+	else_if = {
 		limit = {
 			OR = {
 				has_variable = te_pa_st_found_type
@@ -843,6 +981,7 @@ te_pa_gen_ver_state = {
 		te_pa_gen_town_remove_all = yes
 		te_pa_gen_lift_remove_all = yes
 		te_pa_gen_cn_remove_all = yes
+		te_pa_gen_cn_pull_clear = yes
 		te_pa_gen_post_remove_all = yes
 		if = {
 			limit = { has_variable = te_pa_st_found_type }
@@ -971,6 +1110,7 @@ te_pa_answer_charter_grant = {
 		limit = { te_pa_charter_grantable = yes }
 		te_pa_charter_grant = yes
 		te_pa_charter_cost = yes
+		te_pa_fv_charter = { HOW = asked }
 	}
 	else = {
 		custom_tooltip = te_pa_answer_charter_moot_tt
@@ -986,7 +1126,13 @@ te_pa_answer_charter_stand = {
 	}
 }
 
+# Refused: the Connections every refusal costs (te_pa_move_refuse_conn; the frame adds Grievance +1), so Refuse is more
+# than Stand aside (the owner, 2026-11-29), and the same five years' wait.
 te_pa_answer_charter_refuse = {
+	custom_tooltip = {
+		text = te_pa_move_refuse_conn_tt
+		te_pa_conn_set = { TO = te_pa_conn_after_refuse WHY = ev }
+	}
 	custom_tooltip = {
 		text = te_pa_answer_wait_tt
 		set_variable = { name = te_pa_charter_again value = te_pa_move_again_until }
@@ -998,6 +1144,7 @@ te_pa_answer_charter_refuse = {
 te_pa_answer_suit_grant = {
 	if = {
 		limit = { scope:te_pa_mv_target ?= { te_pa_sa_suable = yes } }
+		te_pa_fv_suit_asked = yes
 		custom_tooltip = {
 			text = te_pa_answer_suit_grant_tt
 			scope:te_pa_mv_target = { te_pa_case_begin = yes }
@@ -1016,7 +1163,12 @@ te_pa_answer_suit_stand = {
 	}
 }
 
+# Refused: as a charter's refusal, the Connections every refusal costs and the five years' wait.
 te_pa_answer_suit_refuse = {
+	custom_tooltip = {
+		text = te_pa_move_refuse_conn_tt
+		te_pa_conn_set = { TO = te_pa_conn_after_refuse WHY = ev }
+	}
 	custom_tooltip = {
 		text = te_pa_answer_wait_tt
 		set_variable = { name = te_pa_suit_again value = te_pa_move_again_until }
@@ -1037,7 +1189,7 @@ te_pa_charter_grant = {
 			set_variable = { name = te_pa_cartel_known value = 1 }
 			te_pa_ledger_reveal = { WHICH = cartel }
 		}
-		set_variable = { name = te_pa_conn value = te_pa_conn_after_charter }
+		te_pa_conn_set = { TO = te_pa_conn_after_charter WHY = ev }
 		te_pa_gen_charter_grant = yes
 		te_pa_debug_charter_arm = yes
 	}
@@ -1045,11 +1197,12 @@ te_pa_charter_grant = {
 
 # Company scope. The price of a charter: small proprietors resent a chartered monopoly (the Petty Bourgeoisie's
 # approval, -2 for five years, the latest charter's replacing an earlier one's). The goods' price is the cartel's,
-# which goes on.
+# which goes on. The old copy goes behind its test: a bare remove_modifier logs an error where there is none, and the
+# hover of Grant a Charter walks this each frame it is up (743 lines in one afternoon's play, 2026-11-29).
 te_pa_charter_cost = {
 	owner = {
 		ig:ig_petty_bourgeoisie ?= {
-			remove_modifier = te_pa_charter_resented
+			remove_modifier_if_exists_effect = { MODIFIER = te_pa_charter_resented }
 			add_modifier = { name = te_pa_charter_resented days = normal_modifier_time is_decaying = yes }
 		}
 	}
@@ -1071,6 +1224,317 @@ te_pa_save_largest_cartel = {
 			save_scope_as = $NAME$
 		}
 	}
+}
+
+# ---------------------------------------------------------------------------
+# A law that forbids monopolies (issue #2202; the owner, 2026-12-01: "Maybe an event to choose? I think by default,
+# end, but you can grandfather for favor?"). Antitrust Enforcement and Laissez-Faire carry
+# country_forbid_monopoly_bool (private_actors_config.MONOPOLY_FORBIDDING; the generated te_pa_gen_forbids_monopoly).
+# Read in game on 2026-12-01 (vanilla 1.15.2, docs/testing/private-actors-playtest.md): the engine strips every
+# company monopoly once, within days of such a law coming into force (not the same day), and leaves te_pa_charter
+# alone; add_company_monopoly works under the law, and a monopoly added there stays (38 days read). So when one comes
+# into force in a country whose firms hold charters, its government decides once for all of them: every charter ends
+# now (te_pa_ch_end_all: te_pa.5's default, and an AI government's unless a chartered firm is Favored), or each stands
+# ten more years (te_pa_ch_keep_all). No new charter is granted while such a law is in force
+# (te_pa_charter_grantable, te_pa_can_declare_charter, te_pa_sa_can_charter_row).
+#
+# What asks for the decision is a charter standing undecided under such a law (te_pa_ch_undecided: chartered and not
+#   grandfathered), not the law's arrival: so it is asked however the law arrived (enacted, imposed, a revolution),
+#   once, since both answers leave no charter undecided; one such law replacing the other asks nothing; and a charter
+#   that arrives undecided later (with its firm, or a civil war's winner that latched nothing of the loser's) is asked
+#   about too. (Review of 2026-12-01: a latch on the law's arrival let a rebel side that had come under such a law
+#   with no charters of its own win and keep the loser's charters under it, undecided, for good.)
+# On the country: te_pa_ch_asked 1 while a player's te_pa.5 is out (set before it fires, dropped by its answer, by no
+#   such law being in force, and by a civil war's win, te_pa_repair_after_civil_war, whose loser's event dies with
+#   it), te_pa_ch_legit_until (the month grandfathering's legitimacy cost ends), te_pa_ch_law (the law's table number,
+#   staged for the lines and dropped in the same effect).
+#   te_pa_ch_laws (te_pa_gen_forbidding_law_set at its last grandfathering, for the charter_grandfathered self-check;
+#   dropped with the last such law).
+# On the firm: te_pa_ch_until, the month a grandfathered charter ends (unset for any other charter); te_pa_ch_fv_month,
+#   the month grandfathering last earned its government Favor (once in te_pa_favor_again_years).
+# Ledger verbs: 255 loses its monopoly charter: <law> forbids monopolies; 256 keeps it ten more years under <law> and
+# counts it in its government's favor (size: the Favor); 257 loses it: its ten years under <law> are out.
+# ---------------------------------------------------------------------------
+
+# Country scope, te_pa_monthly (the rule on; scope:te_pa_home): the decision, the grandfathered charters' month and
+# the legitimacy cost's one refresh site, in that order, so an AI government's choice and its cost land this pulse.
+# - A law that forbids monopolies in force, with a charter standing undecided: te_pa.5 for a player (te_pa_ch_asked set
+#   first, so nothing fires it again while it is out), the AI's choice at once. A country that sat under such a law
+#   with charters when this shipped sees it once, at its first pulse.
+# - Each grandfathered charter: the sunset dropped once no such law is in force (the country left every one, or the
+#   firm moved to a country with none: it stands as any charter, and a law that comes back is a new event); at its
+#   ten years, its end (257); otherwise, from the month after the choice (the engine's one strip comes within days of
+#   the law, so a monopoly granted at the choice may still be stripped once), the monopoly granted again where it is
+#   gone. charter_grandfathered (te_pa_debug_effects.txt's table) reads that monopoly before the grant.
+te_pa_ch_monthly = {
+	if = {
+		limit = { te_pa_gen_forbids_monopoly = yes }
+		if = {
+			limit = {
+				NOT = { has_variable = te_pa_ch_asked }
+				any_company = { te_pa_ch_undecided = yes }
+			}
+			if = {
+				limit = { is_ai = no }
+				set_variable = { name = te_pa_ch_asked value = 1 }
+				trigger_event = { id = te_pa.5 popup = yes }
+			}
+			else_if = {
+				limit = { te_pa_ch_ai_keeps = yes }
+				te_pa_ch_keep_all = yes
+			}
+			else = {
+				te_pa_ch_end_all = yes
+			}
+		}
+	}
+	else = {
+		te_pa_drop = { VAR = te_pa_ch_asked }
+		te_pa_drop = { VAR = te_pa_ch_laws }
+	}
+	if = {
+		limit = { any_company = { te_pa_ch_grandfathered = yes } }
+		set_variable = { name = te_pa_ch_law value = te_pa_gen_forbidding_law_index }
+		# charter_grandfathered: an armed firm no longer grandfathered (its sunset dropped or out, or the firm gone)
+		# disarms it, for the next to arm.
+		if = {
+			limit = {
+				has_global_variable = te_pa_sc_chg_firm
+				NOT = { global_var:te_pa_sc_chg_firm ?= { te_pa_ch_grandfathered = yes } }
+			}
+			remove_global_variable = te_pa_sc_chg_firm
+			remove_global_variable = te_pa_sc_chg_reads
+			remove_global_variable = te_pa_sc_chg_miss
+		}
+		every_company = {
+			limit = { te_pa_ch_grandfathered = yes }
+			# charter_grandfathered: the armed firm's sunset dropped or its ten years out disarms it at once, before a
+			# law that comes back can grandfather it again in a later pulse with its readings still counting.
+			if = {
+				limit = {
+					has_global_variable = te_pa_sc_chg_firm
+					this = global_var:te_pa_sc_chg_firm
+					OR = {
+						owner = { te_pa_gen_forbids_monopoly = no }
+						te_pa_wait_over = { VAR = te_pa_ch_until }
+					}
+				}
+				remove_global_variable = te_pa_sc_chg_firm
+				remove_global_variable = te_pa_sc_chg_reads
+				remove_global_variable = te_pa_sc_chg_miss
+			}
+			if = {
+				limit = { owner = { te_pa_gen_forbids_monopoly = no } }
+				remove_variable = te_pa_ch_until
+				# The chip's years left go now, not at the quarter's sync.
+				te_pa_row_sync = yes
+			}
+			else_if = {
+				limit = { te_pa_wait_over = { VAR = te_pa_ch_until } }
+				te_pa_charter_end = { VERB = 257 }
+			}
+			else_if = {
+				limit = { var:te_pa_ch_until < te_pa_ch_until_value }
+				save_scope_as = te_pa_ch_sc_firm
+				# charter_grandfathered's monthly reading of the armed firm, before this month's grant: a miss counted
+				# where its monopoly is gone. Disarmed instead, the readings void, where the window is spoilt
+				# (te_pa_ch_sc_clean: its country's laws that forbid monopolies changed since it grandfathered, or
+				# another grandfathered firm there shares its main building type); a firm grandfathered later arms it
+				# again. The verdict after te_pa_ch_sc_months readings: OK with none missed.
+				if = {
+					limit = {
+						NOT = { has_global_variable = te_pa_sc_chg_done }
+						has_global_variable = te_pa_sc_chg_firm
+						this = global_var:te_pa_sc_chg_firm
+					}
+					if = {
+						limit = { te_pa_ch_sc_clean = no }
+						remove_global_variable = te_pa_sc_chg_firm
+						remove_global_variable = te_pa_sc_chg_reads
+						remove_global_variable = te_pa_sc_chg_miss
+					}
+					else = {
+						change_global_variable = { name = te_pa_sc_chg_reads add = 1 }
+						if = {
+							limit = { te_pa_gen_charter_held = no }
+							change_global_variable = { name = te_pa_sc_chg_miss add = 1 }
+						}
+						if = {
+							limit = { global_var:te_pa_sc_chg_reads >= te_pa_ch_sc_months }
+							set_global_variable = { name = te_pa_sc_chg_done value = 1 }
+							root = {
+								if = {
+									limit = { global_var:te_pa_sc_chg_miss ?= 0 }
+									debug_log = "TE_SELF_CHECK OK charter_grandfathered readings=[GetGlobalVariable('te_pa_sc_chg_reads').GetValue|0] missed=[GetGlobalVariable('te_pa_sc_chg_miss').GetValue|0] country=[THIS.GetCountry.GetTagName] (a monopoly granted again under a law that forbids monopolies, after the engine's one strip at the law, was held at every monthly reading for that many months, with the country's laws that forbid monopolies unchanged and no other grandfathered firm there on its building type: the engine did not strip it again in that time, a yearly strip included) date=[TimeKeeper.GetCurrentDate.GetString]"
+								}
+								else = {
+									debug_log = "TE_SELF_CHECK BROKEN charter_grandfathered readings=[GetGlobalVariable('te_pa_sc_chg_reads').GetValue|0] missed=[GetGlobalVariable('te_pa_sc_chg_miss').GetValue|0] country=[THIS.GetCountry.GetTagName] (the engine took a monopoly granted under a law that forbids monopolies again, after its strip at the law, at that many of the monthly readings, with the country's laws that forbid monopolies unchanged and no other grandfathered firm there on its building type; the monthly grant puts it back, so the charter holds its monopoly for part of each month at best. Fallback: the grandfathered charter rests on the lawful, permanent cartel alone: drop the grant from te_pa_ch_keep_all and te_pa_ch_monthly) date=[TimeKeeper.GetCurrentDate.GetString]"
+								}
+							}
+							remove_global_variable = te_pa_sc_chg_firm
+							remove_global_variable = te_pa_sc_chg_reads
+							remove_global_variable = te_pa_sc_chg_miss
+						}
+					}
+				}
+				if = {
+					limit = { te_pa_gen_charter_held = no }
+					te_pa_gen_charter_grant = yes
+				}
+				# charter_grandfathered armed on the first grandfathered firm whose month after the choice has come
+				# and whose window is clean (te_pa_ch_sc_clean): its monopoly is held now, or has just been granted
+				# again, and its readings start next month.
+				if = {
+					limit = {
+						NOT = { has_global_variable = te_pa_sc_chg_done }
+						NOT = { has_global_variable = te_pa_sc_chg_firm }
+						te_pa_ch_sc_clean = yes
+					}
+					set_global_variable = { name = te_pa_sc_chg_firm value = this }
+					set_global_variable = { name = te_pa_sc_chg_reads value = 0 }
+					set_global_variable = { name = te_pa_sc_chg_miss value = 0 }
+				}
+			}
+		}
+		remove_variable = te_pa_ch_law
+	}
+	if = {
+		limit = { has_variable = te_pa_ch_legit_until }
+		remove_modifier_if_exists_effect = { MODIFIER = te_pa_ch_grandfathered }
+		if = {
+			limit = { te_pa_cn_w_open = { VAR = te_pa_ch_legit_until } }
+			add_modifier = { name = te_pa_ch_grandfathered }
+		}
+		else = {
+			remove_variable = te_pa_ch_legit_until
+		}
+	}
+}
+
+# Country scope: te_pa.5's "The law applies to all" (its default, and what a player who lets it lapse gets), and an AI
+# government's choice unless a chartered firm is Favored. Every charter undecided ends at once (te_pa_charter_end, line
+# 255 a firm); a charter already grandfathered keeps its own ten years. No Favor is lost and no Grievance added: the
+# firm fought the law already (its side on it was against, te_pa_gen_side_<law>, issue #2188).
+te_pa_ch_end_all = {
+	save_scope_as = te_pa_home
+	custom_tooltip = te_pa_ch_end_tt
+	hidden_effect = {
+		te_pa_drop = { VAR = te_pa_ch_asked }
+		set_variable = { name = te_pa_ch_law value = te_pa_gen_forbidding_law_index }
+		every_company = {
+			limit = { te_pa_ch_undecided = yes }
+			te_pa_charter_end = { VERB = 255 }
+		}
+		remove_variable = te_pa_ch_law
+	}
+}
+
+# Country scope: te_pa.5's "Existing charters stand", and an AI government's choice when a chartered firm is Favored
+# (te_pa_ch_ai_keeps). Each firm whose charter is undecided keeps it ten more years (te_pa_ch_until; te_pa_ch_monthly
+# ends it then, or drops the sunset once no law forbids monopolies; a charter already grandfathered keeps its own ten
+# years, and earns nothing again), and the monopoly the law strips is granted again now
+# (te_pa_gen_charter_grant; te_pa_ch_monthly grants it again in any later month it is gone). The government earns
+# with each the Favor of a charter granted unasked (te_pa_favor_charter, read by name; line 256), once in
+# te_pa_favor_again_years a firm (te_pa_ch_fv_month, te_pa_ch_fv_due: a law left and passed again earns nothing more;
+# the rest happens all the same), and pays twice: the
+# Petty Bourgeoisie's resentment of a new charter (te_pa_charter_cost's modifier, once for all of them: two adds in one
+# effect would leave two copies, since a remove cannot see an add made earlier in it), and, for going against the
+# spirit of the law it has just passed (the owner, 2026-12-01), legitimacy for five years (te_pa_ch_grandfathered,
+# applied by te_pa_ch_monthly's refresh from te_pa_ch_legit_until: at this pulse for an AI government, at the next for
+# a player's answer).
+te_pa_ch_keep_all = {
+	# Nothing undecided (a second te_pa.5 answered after the first, or a law gone and back while one was out): no
+	# price for nothing kept.
+	if = {
+		limit = { any_company = { te_pa_ch_undecided = yes } }
+		save_scope_as = te_pa_home
+		custom_tooltip = te_pa_ch_keep_tt
+		# The Favor, promised only for the firms that will earn it (te_pa_ch_fv_due).
+		if = {
+			limit = { te_pa_ch_fv_unpaid_value <= 0 }
+			custom_tooltip = te_pa_ch_keep_favor_tt
+		}
+		else_if = {
+			limit = { te_pa_ch_fv_paying_value > 0 }
+			custom_tooltip = te_pa_ch_keep_favor_some_tt
+		}
+		else = {
+			custom_tooltip = te_pa_ch_keep_favor_none_tt
+		}
+		hidden_effect = {
+			te_pa_drop = { VAR = te_pa_ch_asked }
+			# The laws that forbid monopolies it grandfathers under (charter_grandfathered's te_pa_ch_sc_clean). Where
+			# they changed since its last grandfathering and the self-check is armed on one of its firms, the new
+			# stamp would hide the change from that firm's next reading: disarmed here first.
+			if = {
+				limit = {
+					has_variable = te_pa_ch_laws
+					NOT = { var:te_pa_ch_laws = te_pa_gen_forbidding_law_set }
+					has_global_variable = te_pa_sc_chg_firm
+					global_var:te_pa_sc_chg_firm ?= { owner = scope:te_pa_home }
+				}
+				remove_global_variable = te_pa_sc_chg_firm
+				remove_global_variable = te_pa_sc_chg_reads
+				remove_global_variable = te_pa_sc_chg_miss
+			}
+			set_variable = { name = te_pa_ch_laws value = te_pa_gen_forbidding_law_set }
+			set_variable = { name = te_pa_ch_law value = te_pa_gen_forbidding_law_index }
+			every_company = {
+				limit = { te_pa_ch_undecided = yes }
+				set_variable = { name = te_pa_ch_until value = te_pa_ch_until_value }
+				te_pa_gen_charter_grant = yes
+				# Favor once in te_pa_favor_again_years a firm (te_pa_ch_fv_month): its line's size, 0 where none
+				# is earned, picks its wording (te_pa_ledger_line's 256).
+				clear_saved_scope = te_pa_l_size
+				if = {
+					limit = { te_pa_ch_fv_due = yes }
+					set_variable = { name = te_pa_ch_fv_month value = te_history_month_index }
+					te_pa_favor_set = { BY = te_pa_favor_charter WHY = earned }
+					save_scope_value_as = { name = te_pa_l_size value = te_pa_favor_charter }
+				}
+				te_pa_ledger_firm = { VERB = 256 }
+				if = {
+					limit = {
+						exists = scope:te_pa_l_new
+						scope:te_pa_home = { has_variable = te_pa_ch_law }
+					}
+					scope:te_pa_l_new = { set_variable = { name = te_pa_l_law value = scope:te_pa_home.var:te_pa_ch_law } }
+				}
+				te_pa_row_sync = yes
+			}
+			remove_variable = te_pa_ch_law
+		}
+		ig:ig_petty_bourgeoisie ?= {
+			remove_modifier_if_exists_effect = { MODIFIER = te_pa_charter_resented }
+			add_modifier = { name = te_pa_charter_resented days = normal_modifier_time is_decaying = yes }
+		}
+		custom_tooltip = {
+			text = te_pa_ch_legit_tt
+			set_variable = { name = te_pa_ch_legit_until value = te_pa_ch_legit_until_value }
+		}
+	}
+}
+
+# Company scope (scope:te_pa_home its country, which has its te_pa_ch_law staged): its charter ends under a law that
+# forbids monopolies, at once (VERB 255, te_pa_ch_end_all) or when its ten years are out (257, te_pa_ch_monthly). The
+# engine's monopoly is removed by script too (te_pa_gen_charter_remove, where it is still held: the engine's own strip
+# may not have come yet), and the record goes, so its cartel is from now on an unchartered one under the laws in force:
+# lawful or not by the antitrust law (te_pa_cartel_lawful: a known cartel the law forbids stays open and known, and
+# can be sued), and ended by its Market Power at the quarter like any other (te_pa_cartel_quarter). Its line names
+# the law.
+te_pa_charter_end = {
+	te_pa_gen_charter_remove = yes
+	te_pa_drop = { VAR = te_pa_charter }
+	te_pa_drop = { VAR = te_pa_ch_until }
+	te_pa_ledger_firm = { VERB = $VERB$ }
+	if = {
+		limit = {
+			exists = scope:te_pa_l_new
+			scope:te_pa_home = { has_variable = te_pa_ch_law }
+		}
+		scope:te_pa_l_new = { set_variable = { name = te_pa_l_law value = scope:te_pa_home.var:te_pa_ch_law } }
+	}
+	te_pa_row_sync = yes
 }
 
 # ---------------------------------------------------------------------------
@@ -1115,6 +1579,26 @@ te_pa_trust_teardown = {
 	}
 }
 
+# Country scope, te_pa_resume (scope:te_pa_home saved, te_pa_off_gap the months the rule was off; issue #2168). Off
+# pauses and on resumes: a firm's last stall (te_pa_stall_month, its own year's wait) and the country's last stalled
+# law's month (te_pa_stall_law_month, one setback a year a law from all firms together) move on by the gap, so each
+# wait has the months left it had when the rule went off.
+te_pa_trust_resume = {
+	te_pa_month_shift = { VAR = te_pa_stall_law_month }
+	every_company = {
+		limit = { has_variable = te_pa_stall_month }
+		te_pa_month_shift = { VAR = te_pa_stall_month }
+	}
+}
+
+# State scope, te_pa_resume_world (te_pa_off_gap_world, issue #2168). A foundation's freshness stamp (te_pa_st_found_q,
+# the month its firm last wrote it) moves on by the world's gap: the state pulse decays a foundation no firm has
+# written for te_pa_found_stale_months as one that has lost its firm, and the months off are no sign of that, so the
+# first pulses back, before its firm's quarter writes it again, leave it whole.
+te_pa_trust_state_resume = {
+	te_pa_month_shift_state = { VAR = te_pa_st_found_q }
+}
+
 # Company scope, te_pa_clear_firm (the company disbanded; scope:te_pa_home its country). Its cartel's modifier goes
 # with it; its foundation outlasts it (§ 5.5), decaying by itself once no firm writes it (te_pa_state_monthly).
 te_pa_trust_clear = {
@@ -1147,5 +1631,8 @@ te_pa_trust_clear = {
 	te_pa_drop = { VAR = te_pa_charter }
 	te_pa_drop = { VAR = te_pa_charter_again }
 	te_pa_drop = { VAR = te_pa_suit_again }
+	# Issue #2202: a grandfathered charter's end month, and the month grandfathering last earned Favor.
+	te_pa_drop = { VAR = te_pa_ch_until }
+	te_pa_drop = { VAR = te_pa_ch_fv_month }
 	te_pa_actions_clear = yes
 }

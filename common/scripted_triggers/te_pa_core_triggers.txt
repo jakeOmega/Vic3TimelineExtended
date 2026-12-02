@@ -1,6 +1,14 @@
 ﻿# Private Actors, the chassis's triggers (docs/systems/mod_systems/private_actors.md). The rule's one reader is
 # te_pa_on (te_pa_rule_triggers.txt).
 
+# An actor's scope (a firm or a movement actor). The record's kind (the chassis design § 7.1,
+# docs/superpowers/specs/2026-12-01-pa-actor-chassis-design.md): te_pa_kind is 2 on a movement actor, a political
+# movement that holds a record, and unset on a firm, so no firm's record, save or turn changes. The one reader of
+# te_pa_kind: a definition that differs by kind branches on this (te_pa_funds_year, te_pa_core_values.txt).
+te_pa_is_ma = {
+	var:te_pa_kind ?= 2
+}
+
 # Company scope. The firm is failing (§ 5.4): prosperity under te_pa_cond_low_prosperity and falling, or the mod's
 # failing-company count at te_pa_cond_failing_months or more (te_company_months_failing, te_company_effects.txt).
 te_pa_is_failing = {
@@ -91,8 +99,9 @@ te_pa_banking_boom = {
 	banking_cycle_is_expansion_or_boom = yes
 }
 
-# Country scope. A trade policy that protects the home market: everything but Free Trade (vanilla's six; § 8.1's
-# first bullet reads trade policy from the market, not from the law table).
+# Country scope. A trade policy in force that protects the home market: everything but Free Trade (vanilla's six;
+# § 8.1's first bullet reads trade policy from the market, not from the law table). One being enacted is read by
+# the law pick for the policies a firm may ask for, and by te_pa_gen_trade_enacting_closed for the rest.
 te_pa_trade_protective = {
 	OR = {
 		has_law = law_type:law_protectionism
@@ -100,16 +109,6 @@ te_pa_trade_protective = {
 		has_law = law_type:law_isolationism
 		has_law = law_type:law_canton_system
 		has_law = law_type:law_sakoku
-	}
-}
-
-te_pa_trade_enacting_protective = {
-	OR = {
-		is_enacting_law = law_type:law_protectionism
-		is_enacting_law = law_type:law_mercantilism
-		is_enacting_law = law_type:law_isolationism
-		is_enacting_law = law_type:law_canton_system
-		is_enacting_law = law_type:law_sakoku
 	}
 }
 
@@ -163,7 +162,8 @@ te_pa_can_set_posture = {
 # ---------------------------------------------------------------------------
 # The generated numbers after a mod update (Review A's 4): te_pa_gen_version, the generator's stable number for the
 # lists it numbers (company types, goods, technologies, laws, building types, interest groups). A firm, a country and
-# a state keep the version their numbers were written under (te_pa_g_ver, te_pa_gen_ver, te_pa_st_gen_ver).
+# a state keep the version their numbers were written under (te_pa_g_ver, te_pa_gen_ver, te_pa_st_gen_ver). One the
+# present numbering strictly extends (laws appended, nothing renumbered) is te_pa_gen_ver_compatible, generated.
 # ---------------------------------------------------------------------------
 
 # Any scope. The variable VAR holds no version, or another than te_pa_gen_version: the numbers it marks may name
@@ -178,13 +178,16 @@ te_pa_gen_ver_stale = {
 	}
 }
 
-# Any scope. VAR holds a version, and another than te_pa_gen_version (unset is not old: nothing was written under one).
+# Any scope. VAR holds a version, another than te_pa_gen_version and not one the present numbering strictly extends
+# (unset is not old: nothing was written under one; a compatible one, the generated te_pa_gen_ver_compatible, names
+# the same things now).
 te_pa_gen_ver_old = {
 	has_variable = $VAR$
 	OR = {
 		var:$VAR$ < te_pa_gen_version
 		var:$VAR$ > te_pa_gen_version
 	}
+	NOT = { te_pa_gen_ver_compatible = { VAR = $VAR$ } }
 }
 
 # The global VAR holds no version, or another than te_pa_gen_version.
@@ -194,6 +197,45 @@ te_pa_gen_ver_stale_global = {
 		OR = {
 			global_var:$VAR$ < te_pa_gen_version
 			global_var:$VAR$ > te_pa_gen_version
+		}
+	}
+}
+
+# ---------------------------------------------------------------------------
+# The Watch line (the QoL pass's foreshadowing; te_pa_watch_write, te_pa_core_effects.txt)
+# ---------------------------------------------------------------------------
+
+# Company scope. One turn from a petition for relief: seeking Survival at a score of te_pa_relief_score or more for
+# fewer turns running than the petition needs (te_pa_relief_turns), and in everything else able to ask
+# (te_pa_relief_wants' other conditions): so if the score holds at its next turn, it will petition.
+te_pa_watch_relief_near = {
+	var:te_pa_goal ?= 8
+	has_variable = te_pa_surv_turns
+	var:te_pa_surv_turns >= 1
+	var:te_pa_surv_turns < te_pa_relief_turns
+	OR = {
+		te_pa_funds_level_share >= te_pa_relief_large_share
+		var:te_pa_posture ?= 1
+	}
+	te_pa_relief_line_on = no
+	te_pa_wait_over = { VAR = te_pa_relief_again }
+	owner = { te_pa_private_ownership_ended = no }
+}
+
+# State scope, the firm's most troubled concession's state (scope:te_pa_watch_firm the firm). Its slot there
+# (te_pa_cn_worst_n) is in the open under its home's flag with no pledge on it (te_pa_pr_slot_plain,
+# te_pa_pr_open_off), as the petition for protection asks of the concession it names (te_pa_pr_slot_asks).
+te_pa_watch_cn_slot_asks = {
+	OR = {
+		AND = {
+			scope:te_pa_watch_firm = { var:te_pa_cn_worst_n ?= 1 }
+			te_pa_pr_slot_plain = { N = 1 }
+			te_pa_pr_open_off = { VAR = te_pa_c1_pledge }
+		}
+		AND = {
+			scope:te_pa_watch_firm = { var:te_pa_cn_worst_n ?= 2 }
+			te_pa_pr_slot_plain = { N = 2 }
+			te_pa_pr_open_off = { VAR = te_pa_c2_pledge }
 		}
 	}
 }

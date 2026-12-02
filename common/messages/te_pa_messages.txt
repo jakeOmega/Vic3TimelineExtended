@@ -134,3 +134,58 @@ te_pa_pledge_broken_abroad = {
 	notification_type = feed
 	color = bad
 }
+
+# The Concessions track (second pass § 6.5; te_pa_cn_basis_read, te_pa_abroad_effects.txt): a concession of one of our
+# firms abroad no longer stands on a legal basis, scope:te_pa_note_firm the firm and scope:te_pa_note_state the state.
+# On a loss only (plan P5): a basis regained calls for nothing.
+te_pa_cn_basis_lost = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/journal.dds"
+	notification_type = feed
+	color = bad
+}
+
+# The Concessions track's C5 (second pass § 6.5; te_pa_rights_pledge_monthly, te_pa_rights_effects.txt): a pledge of
+# investment rights to one of our firms, scope:te_pa_note_firm the firm and scope:te_pa_note_state the state it would
+# open in, and (the third pass) scope:te_pa_note_grantor the country the treaty would be with, the host or the overlord
+# that grants its rights. Its reminder, te_pa_rp_due_months before the deadline with no basis there yet.
+te_pa_rights_due = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/journal.dds"
+	notification_type = feed
+	color = neutral
+}
+
+# Broken (te_pa_rights_break): no legal basis there by the deadline, which counts as a refusal.
+te_pa_rights_broken = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/journal.dds"
+	notification_type = feed
+	color = bad
+}
+
+# The third pass's Favor (F8; te_pa_fv_cm_exposed, te_pa_favor_effects.txt): secret campaign money one of our firms
+# gave at our request has been exposed, and the scandal is ours too; scope:te_pa_note_firm the firm.
+te_pa_fv_scandal = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/journal.dds"
+	notification_type = feed
+	color = bad
+}
+
+# Organizations A1a (the organizations design § 8.5, § 16; te_pa_org_stage_set): one of the player's country's
+# organizations has moved a stage by its readings, a ban or a request, scope:te_pa_note_mv its movement. A rise to
+# Underground or to Armed takes slice A1b's popup event instead (te_pa_org.1, .2) once it lands; until then this notice.
+te_pa_org_stage_up = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/journal.dds"
+	notification_type = feed
+	color = bad
+}
+
+te_pa_org_stage_down = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/journal.dds"
+	notification_type = feed
+	color = good
+}

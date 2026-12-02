@@ -1,0 +1,537 @@
+﻿# Private Actors: organizations that represent movements, their militancy, stages and holdings (the organizations
+# design, docs/superpowers/specs/2026-12-01-pa-organizations-design.md, slice A1a; docs/systems/mod_systems/
+# private_actors.md § Organizations). An organization is a movement actor's record (te_pa_is_ma) on a movement of a type
+# te_pa_gen_org_built names (private_actors_config.ORG_BUILT: the Union's labor movement in A1a). Its archetype, flavor,
+# base militancy and lines are read live from the type (te_pa_gen_org_*, te_pa_gen_values.txt), never stored (§ 6.2).
+# Every size here is a first guess (the design's, "mine"), to be read against slice A's soak.
+#
+# Scope: a political movement, an organization, unless a line says otherwise. Its record's fields read here:
+#   te_pa_stage 1 Moderate, 2 Militant, 3 Underground, 4 Armed (§ 8.2); te_pa_stage_month the month it last changed
+#   te_pa_mil militancy 0-100, the sum of te_pa_ml_<term> (each written at the quarter from te_pa_ml_<term>_value)
+#   te_pa_org, te_pa_cell, te_pa_arm its holdings' strengths (§ 6.3)
+#   te_pa_org_outrage the last harms done to it, held to 30, fading 1.5 a quarter (§ 21.15)
+# and the fields A1b's actions will write, read here as 0 or unset until then (each term names its slice).
+
+# ---------------------------------------------------------------------------
+# The founding floor (§ 6.1) and the hysteresis (§ 8.4)
+# ---------------------------------------------------------------------------
+
+# A hosted movement of a built type gets an organization only once its support reaches this (3%: the owner's approval
+# of the working answer, § 26 answer 8). A restore from the mirror reads none (te_pa_ma_attach).
+te_pa_org_found_support = 0.03
+# Up one stage at this many quarterly readings running at or above the next line; down one at this many below its
+# own stage's line less the margin, once the stage has been held the months below.
+te_pa_org_up_readings = 2
+te_pa_org_down_readings = 2
+te_pa_org_down_margin = 10
+te_pa_org_hold_months = 12
+# The soak's reading of stage changes (te_pa_org_stage_log): the first this many in a game each log a TE_ORG_STAGE line
+# (200: a 64-year soak logged 20 by 1852 at 20; its 1900 ledgers held 46 more stage lines from 1884 to 1899 alone).
+te_pa_org_stage_log_max = 200
+
+# ---------------------------------------------------------------------------
+# Militancy's terms (§ 8.1): each a value, written to the record as te_pa_ml_<term> at the quarter and copied to the
+# row as te_pa_r_ml_<term>, so the hover adds up. private_actors_config.ORG_MIL_TERMS lists them in the hover's order;
+# test_pa_org.py holds a Python model of them to the design's worked readings.
+# ---------------------------------------------------------------------------
+
+# base: by movement type (te_pa_gen_org_base, ORG_BASE).
+te_pa_ml_base_value = { value = te_pa_gen_org_base }
+
+# temper: the voice's Boldness x 10 + its Taste for Force x 15 (-25 to +25; the chassis's temperament, written at the
+# turn).
+te_pa_ml_temper_bold = 10
+te_pa_ml_temper_force = 15
+te_pa_ml_temper_value = {
+	value = 0
+	if = { limit = { has_variable = te_pa_bold_t } add = { value = var:te_pa_bold_t multiply = te_pa_ml_temper_bold } }
+	if = { limit = { has_variable = te_pa_force } add = { value = var:te_pa_force multiply = te_pa_ml_temper_force } }
+}
+
+# voice_ideo: the voice's own ideology, +5 to -5 (te_pa_gen_org_voice_ideo, ORG_VOICE_IDEOLOGY; the owner's change).
+te_pa_ml_voice_ideo_value = { value = te_pa_gen_org_voice_ideo }
+
+# griev: 6 a point of Grievance.
+te_pa_ml_griev_point = 6
+te_pa_ml_griev_value = {
+	value = 0
+	if = { limit = { has_variable = te_pa_griev } add = { value = var:te_pa_griev multiply = te_pa_ml_griev_point } }
+}
+
+# lockout: out of government, 25 x activism x (1 - support / 0.2, at least 0) + 5, x 1.5 when its group is
+# marginalized or it influences none; 0 while its group is in government. A fringe with high activism and no share of
+# power climbs; a mass movement out of office barely does.
+te_pa_ml_lockout_scale = 25
+te_pa_ml_lockout_support = 0.2
+te_pa_ml_lockout_floor = 5
+te_pa_ml_lockout_marginal = 1.5
+te_pa_org_activism_value = { value = this.political_movement_radicalism }
+te_pa_ml_lockout_share = {
+	value = te_pa_ma_support_value
+	divide = te_pa_ml_lockout_support
+	multiply = -1
+	add = 1
+	min = 0
+}
+te_pa_ml_lockout_value = {
+	value = 0
+	if = {
+		limit = { NOT = { var:te_pa_ig_gov ?= 1 } }
+		value = te_pa_org_activism_value
+		multiply = te_pa_ml_lockout_scale
+		multiply = te_pa_ml_lockout_share
+		add = te_pa_ml_lockout_floor
+		if = {
+			limit = {
+				OR = {
+					var:te_pa_ig_marginal ?= 1
+					NOT = { has_variable = te_pa_ma_ig }
+				}
+			}
+			multiply = te_pa_ml_lockout_marginal
+		}
+	}
+}
+
+# activism: 20 x (activism - 0.25), at least 0 (up to 15). Reform backlash: vanilla's activism already carries a law it
+# hates being enacted or just enacted, so it is read here and not counted twice (§ 23, item 5).
+te_pa_ml_activism_scale = 20
+te_pa_ml_activism_from = 0.25
+te_pa_ml_activism_value = {
+	value = te_pa_org_activism_value
+	subtract = te_pa_ml_activism_from
+	multiply = te_pa_ml_activism_scale
+	min = 0
+}
+
+# enacting: +8 while a law its movement opposes is being enacted (its enactment stance on the law in enactment below
+# neutral: the fight itself). The law is read only while one is being enacted.
+te_pa_ml_enacting_pts = 8
+te_pa_ml_enacting_value = {
+	value = 0
+	if = {
+		limit = { owner = { enacting_any_law = yes } }
+		if = {
+			limit = { law_enactment_stance = { law = owner.currently_enacting_law.type value < neutral } }
+			value = te_pa_ml_enacting_pts
+		}
+	}
+}
+
+# repress: banned +20, Restrained +5, its movement suppressed (vanilla's suppression) +8, and the fading part of
+# repress (te_pa_org_repress_pts: +5 a Sweep or Prosecute against it, fading 5 a year: A1b writes it); at most 35. The
+# ban (te_pa_org_banned) is A1b's Ban.
+te_pa_ml_repress_banned = 20
+te_pa_ml_repress_restrained = 5
+te_pa_ml_repress_suppressed = 8
+te_pa_ml_repress_max = 35
+te_pa_ml_repress_value = {
+	value = 0
+	if = { limit = { has_variable = te_pa_org_banned } add = te_pa_ml_repress_banned }
+	if = { limit = { var:te_pa_posture ?= -1 } add = te_pa_ml_repress_restrained }
+	if = { limit = { is_being_suppressed = yes } add = te_pa_ml_repress_suppressed }
+	if = { limit = { has_variable = te_pa_org_repress_pts } add = var:te_pa_org_repress_pts }
+	max = te_pa_ml_repress_max
+	min = 0
+}
+
+# outrage: the last harms done to it or to those it speaks for (te_pa_org_outrage: blood at a strike 10, a member killed
+# in a street fight 10, an attack on the people it speaks for 15), held to 30 and fading 1.5 a quarter, five years from
+# 30 to 0 (§ 21.15; te_pa_org_quarter fades it). Slices A2 and B write the harms.
+te_pa_org_outrage_max = 30
+te_pa_org_outrage_fade_step = -1.5
+te_pa_ml_outrage_value = {
+	value = 0
+	if = { limit = { has_variable = te_pa_org_outrage } add = var:te_pa_org_outrage }
+	max = te_pa_org_outrage_max
+	min = 0
+}
+
+# hardship: the Union and the Vanguard flavor +5 in a downturn or a panic (the home Banking Cycle read as a slump,
+# te_pa_cycle -1); the Union +2 a harsh company town at home (a state whose town the firms' workforce marks harsh);
+# at most 10. A2's hooks ease it after a firm's welfare or a state's arbitration (§ 11.1, § 21.15).
+te_pa_ml_hardship_cycle = 5
+te_pa_ml_hardship_town = 2
+te_pa_ml_hardship_max = 10
+te_pa_org_harsh_towns = {
+	value = 0
+	owner = {
+		every_scope_state = {
+			limit = { var:te_pa_st_town_harsh ?= 1 }
+			add = 1
+		}
+	}
+}
+te_pa_ml_hardship_value = {
+	value = 0
+	if = {
+		limit = {
+			OR = {
+				te_pa_gen_org_arch = 1
+				AND = {
+					te_pa_gen_org_arch = 2
+					te_pa_gen_org_flavor = 1
+				}
+			}
+		}
+		if = { limit = { var:te_pa_cycle ?= -1 } add = te_pa_ml_hardship_cycle }
+		if = {
+			limit = { te_pa_gen_org_arch = 1 }
+			add = { value = te_pa_org_harsh_towns multiply = te_pa_ml_hardship_town }
+		}
+	}
+	max = te_pa_ml_hardship_max
+	min = 0
+}
+
+# share: -20 while its group is in government (a share of power).
+te_pa_ml_share_pts = 20
+te_pa_ml_share_value = {
+	value = 0
+	if = { limit = { var:te_pa_ig_gov ?= 1 } value = { value = te_pa_ml_share_pts multiply = -1 } }
+}
+
+# demand: -15 while its movement has no most desired law (what it wants is in force).
+te_pa_ml_demand_pts = 15
+te_pa_ml_demand_value = {
+	value = 0
+	if = { limit = { NOT = { exists = most_desired_law } } value = { value = te_pa_ml_demand_pts multiply = -1 } }
+}
+
+# recog: -15 while recognized (te_pa_org_recog: A1b's Recognize).
+te_pa_ml_recog_pts = 15
+te_pa_ml_recog_value = {
+	value = 0
+	if = { limit = { has_variable = te_pa_org_recog } value = { value = te_pa_ml_recog_pts multiply = -1 } }
+}
+
+# deal: -25 while an amnesty's pledge runs (te_pa_org_deal_until, its end month: A1b's Lay Down Arms and Offer Terms).
+te_pa_ml_deal_pts = 25
+te_pa_ml_deal_value = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_pa_org_deal_until
+			var:te_pa_org_deal_until > te_history_month_index
+		}
+		value = { value = te_pa_ml_deal_pts multiply = -1 }
+	}
+}
+
+# favor: - Favor / 10 (0 to -10): a government it has done business with.
+te_pa_ml_favor_div = 10
+te_pa_ml_favor_value = {
+	value = 0
+	if = { limit = { has_variable = te_pa_fv } subtract = { value = var:te_pa_fv divide = te_pa_ml_favor_div } }
+	max = 0
+	min = -10
+}
+
+# posture: Favored -10 (Restrained's +5 is repress's).
+te_pa_ml_posture_pts = 10
+te_pa_ml_posture_value = {
+	value = 0
+	if = { limit = { var:te_pa_posture ?= 1 } value = { value = te_pa_ml_posture_pts multiply = -1 } }
+}
+
+# defeat: -15, fading in a straight line over ten years after its movement lost a civil war (te_pa_org_defeat_month,
+# stamped when the uprising it joined ends with the government standing: te_pa_org_uprising_lost).
+te_pa_ml_defeat_pts = 15
+te_pa_ml_defeat_months = 120
+te_pa_ml_defeat_value = {
+	value = 0
+	if = {
+		limit = { has_variable = te_pa_org_defeat_month }
+		value = te_history_month_index
+		subtract = var:te_pa_org_defeat_month
+		divide = te_pa_ml_defeat_months
+		min = 0
+		max = 1
+		subtract = 1
+		multiply = te_pa_ml_defeat_pts
+	}
+}
+
+# convict: -15, fading over three years after its leaders were convicted (te_pa_org_convict_month: A1b's Prosecute).
+te_pa_ml_convict_pts = 15
+te_pa_ml_convict_months = 36
+te_pa_ml_convict_value = {
+	value = 0
+	if = {
+		limit = { has_variable = te_pa_org_convict_month }
+		value = te_history_month_index
+		subtract = var:te_pa_org_convict_month
+		divide = te_pa_ml_convict_months
+		min = 0
+		max = 1
+		subtract = 1
+		multiply = te_pa_ml_convict_pts
+	}
+}
+
+# The terms as written at the last quarter, summed before the clamp (the hover's sum), and militancy itself, held to 0
+# to 100.
+te_pa_org_mil_raw = {
+	value = 0
+	if = { limit = { has_variable = te_pa_ml_base } add = var:te_pa_ml_base }
+	if = { limit = { has_variable = te_pa_ml_temper } add = var:te_pa_ml_temper }
+	if = { limit = { has_variable = te_pa_ml_voice_ideo } add = var:te_pa_ml_voice_ideo }
+	if = { limit = { has_variable = te_pa_ml_griev } add = var:te_pa_ml_griev }
+	if = { limit = { has_variable = te_pa_ml_lockout } add = var:te_pa_ml_lockout }
+	if = { limit = { has_variable = te_pa_ml_activism } add = var:te_pa_ml_activism }
+	if = { limit = { has_variable = te_pa_ml_enacting } add = var:te_pa_ml_enacting }
+	if = { limit = { has_variable = te_pa_ml_repress } add = var:te_pa_ml_repress }
+	if = { limit = { has_variable = te_pa_ml_outrage } add = var:te_pa_ml_outrage }
+	if = { limit = { has_variable = te_pa_ml_hardship } add = var:te_pa_ml_hardship }
+	if = { limit = { has_variable = te_pa_ml_share } add = var:te_pa_ml_share }
+	if = { limit = { has_variable = te_pa_ml_demand } add = var:te_pa_ml_demand }
+	if = { limit = { has_variable = te_pa_ml_recog } add = var:te_pa_ml_recog }
+	if = { limit = { has_variable = te_pa_ml_deal } add = var:te_pa_ml_deal }
+	if = { limit = { has_variable = te_pa_ml_favor } add = var:te_pa_ml_favor }
+	if = { limit = { has_variable = te_pa_ml_posture } add = var:te_pa_ml_posture }
+	if = { limit = { has_variable = te_pa_ml_defeat } add = var:te_pa_ml_defeat }
+	if = { limit = { has_variable = te_pa_ml_convict } add = var:te_pa_ml_convict }
+}
+te_pa_org_mil_value = {
+	value = te_pa_org_mil_raw
+	min = 0
+	max = 100
+}
+# Militancy as written at the last quarter, 0 while unset.
+te_pa_v_mil = { value = 0 if = { limit = { has_variable = te_pa_mil } value = var:te_pa_mil } }
+
+# ---------------------------------------------------------------------------
+# The stages (§ 8.2 to § 8.4)
+# ---------------------------------------------------------------------------
+
+# Its stage, 1 (Moderate) while unset.
+te_pa_v_stage = { value = 1 if = { limit = { has_variable = te_pa_stage } value = var:te_pa_stage } }
+# The hysteresis' counters, 0 while unset (te_pa_org_stage_read drops a counter a reading resets).
+te_pa_v_stage_up_n = { value = 0 if = { limit = { has_variable = te_pa_stage_up_n } value = var:te_pa_stage_up_n } }
+te_pa_v_stage_down_n = { value = 0 if = { limit = { has_variable = te_pa_stage_down_n } value = var:te_pa_stage_down_n } }
+
+# The line to the next stage (§ 8.3, by its archetype and flavor); past Armed, none (a figure militancy never reaches).
+te_pa_org_line_up_value = {
+	value = 1000
+	if = { limit = { te_pa_v_stage = 1 } value = te_pa_gen_org_line_2 }
+	else_if = { limit = { te_pa_v_stage = 2 } value = te_pa_gen_org_line_3 }
+	else_if = { limit = { te_pa_v_stage = 3 } value = te_pa_gen_org_line_4 }
+}
+# Its own stage's line, the one it crossed to reach it; at Moderate, none.
+te_pa_org_line_own_value = {
+	value = -1000
+	if = { limit = { te_pa_v_stage = 2 } value = te_pa_gen_org_line_2 }
+	else_if = { limit = { te_pa_v_stage = 3 } value = te_pa_gen_org_line_3 }
+	else_if = { limit = { te_pa_v_stage = 4 } value = te_pa_gen_org_line_4 }
+}
+# The line it falls below to step down: its own stage's less the margin.
+te_pa_org_line_down_value = {
+	value = te_pa_org_line_own_value
+	subtract = te_pa_org_down_margin
+}
+# The months its stage has been held.
+te_pa_org_stage_months = {
+	value = 0
+	if = {
+		limit = { has_variable = te_pa_stage_month }
+		value = te_history_month_index
+		subtract = var:te_pa_stage_month
+		min = 0
+	}
+}
+
+# ---------------------------------------------------------------------------
+# Holdings (§ 6.3, § 21.1): org (its open body), cell (its secret network), arm (its armed wing), each a strength on
+# the record bought and kept by the strength module (te_pa_strength_step and te_pa_strength_buy, H = org, cell, arm),
+# as a firm's holdings are. Each is open at the stages § 6.3 gives (te_pa_org_h_open, te_pa_org_triggers.txt); outside
+# them its ceiling is 0, so the module wears it down. press is slice D's.
+# ---------------------------------------------------------------------------
+
+te_pa_v_org = { value = 0 if = { limit = { has_variable = te_pa_org } value = var:te_pa_org } }
+te_pa_v_cell = { value = 0 if = { limit = { has_variable = te_pa_cell } value = var:te_pa_cell } }
+te_pa_v_arm = { value = 0 if = { limit = { has_variable = te_pa_arm } value = var:te_pa_arm } }
+
+# The seeds (§ 21.1): a holding is seeded, not bought (te_pa_strength_buy buys only one above 0), and costs nothing.
+te_pa_org_seed_org = 10
+te_pa_org_seed_cell = 5
+te_pa_org_seed_militia = 5
+te_pa_org_seed_arm = 10
+# The floor of the holding that keeps the organization alive (te_pa_org_h_floored): half org's seed. Below every reach's
+# minimum (§ 21.1: strength / 50, held to 0.2), so it does nothing a holding of 0 would not.
+te_pa_org_h_floor = { value = te_pa_org_seed_org multiply = 0.5 }
+
+# Paid in Funds; org at the press's base price and upkeep, cell and arm at the cartel's (secret, so they pay as secret
+# spending while te_pa_st_hidden holds them).
+te_pa_org_base_price = { value = te_pa_strength_base_price }
+te_pa_org_base_upkeep = { value = te_pa_strength_base_upkeep }
+te_pa_org_in_conn = 0
+te_pa_cell_base_price = { value = te_pa_strength_base_price }
+te_pa_cell_base_upkeep = { value = te_pa_strength_base_upkeep }
+te_pa_cell_in_conn = 0
+te_pa_arm_base_price = { value = te_pa_strength_base_price }
+te_pa_arm_base_upkeep = { value = te_pa_strength_base_upkeep }
+te_pa_arm_in_conn = 0
+# Each loses this much a year unpaid.
+te_pa_org_h_decay_year = 5
+
+# Ceiling terms (first guesses, § 6.3). org: 40 (te_pa_ceiling_base) and the posture's +/-20; the speech law; the
+# Union's own law, the Labour Associations law (the National organization's citizenship law is slice C's); recognition
+# +10 (A1b's Recognize). Rivals' pressure (a fifth key) is A2's.
+te_pa_ceiling_org_protected = 20
+te_pa_ceiling_org_assembly = 10
+te_pa_ceiling_org_censorship = 10
+te_pa_ceiling_org_outlawed = 20
+te_pa_ceiling_org_assoc_high = 20
+te_pa_ceiling_org_assoc_mid = 10
+te_pa_ceiling_org_assoc_low = 10
+te_pa_ceiling_org_assoc_banned = 20
+te_pa_ceiling_org_recog = 10
+# cell: 30 and the posture; + militancy / 5; - 5 a level of the police law above Local Police; - Home Affairs' level x 2.
+te_pa_ceiling_cell_base = 30
+te_pa_ceiling_cell_mil_div = 5
+te_pa_ceiling_police_step = 5
+te_pa_ceiling_cell_home_affairs = 2
+# arm: 20 and the posture; + militancy / 4; - 5 a level of the police law above Local Police; 0 for five years after a
+# conviction (A1b's Prosecute).
+te_pa_ceiling_arm_base = 20
+te_pa_ceiling_arm_mil_div = 4
+te_pa_org_convict_hold_months = 60
+
+# Country scope: the police law's levels above Local Police (Dedicated 1, Militarized 2; none, Local and the mod's
+# Private Policing 0).
+te_pa_org_police_above_local = {
+	value = 0
+	if = { limit = { has_law = law_type:law_dedicated_police } value = 1 }
+	else_if = { limit = { has_law = law_type:law_militarized_police } value = 2 }
+}
+# Country scope: Home Affairs' level (its investment level; 0 without the institution).
+te_pa_org_home_affairs_level = {
+	value = 0
+	if = {
+		limit = { has_institution = institution_home_affairs }
+		value = "institution_investment_level(institution_home_affairs)"
+	}
+}
+
+# Its open body's ceiling, 0 outside its open stages (Moderate and Militant, not banned).
+te_pa_org_ceiling_value = {
+	value = 0
+	if = {
+		limit = { te_pa_org_h_open = { H = org } }
+		value = te_pa_ceiling_common
+		if = { limit = { owner = { has_law = law_type:law_protected_speech } } add = te_pa_ceiling_org_protected }
+		else_if = { limit = { owner = { has_law = law_type:law_right_of_assembly } } add = te_pa_ceiling_org_assembly }
+		else_if = { limit = { owner = { has_law = law_type:law_censorship } } subtract = te_pa_ceiling_org_censorship }
+		else_if = { limit = { owner = { has_law = law_type:law_outlawed_dissent } } subtract = te_pa_ceiling_org_outlawed }
+		if = {
+			limit = { te_pa_gen_org_arch = 1 }
+			if = {
+				limit = { owner = { OR = { has_law = law_type:law_factory_councils has_law = law_type:law_right_to_associate } } }
+				add = te_pa_ceiling_org_assoc_high
+			}
+			else_if = { limit = { owner = { has_law = law_type:law_corporatized_unions } } add = te_pa_ceiling_org_assoc_mid }
+			else_if = { limit = { owner = { has_law = law_type:law_anti_strike_laws } } subtract = te_pa_ceiling_org_assoc_low }
+			else_if = {
+				limit = { owner = { OR = { has_law = law_type:law_combination_acts has_law = law_type:law_guild_system } } }
+				subtract = te_pa_ceiling_org_assoc_banned
+			}
+		}
+		if = { limit = { has_variable = te_pa_org_recog } add = te_pa_ceiling_org_recog }
+		max = 100
+		min = 0
+	}
+}
+# Its secret network's ceiling, 0 outside its open stages (from te_pa_gen_org_cell_from: Underground, the Vanguard
+# flavor's from Militant).
+te_pa_cell_ceiling_value = {
+	value = 0
+	if = {
+		limit = { te_pa_org_h_open = { H = cell } }
+		value = te_pa_ceiling_cell_base
+		add = te_pa_ceiling_posture_term
+		add = { value = te_pa_v_mil divide = te_pa_ceiling_cell_mil_div }
+		subtract = { value = 0 owner = { add = te_pa_org_police_above_local } multiply = te_pa_ceiling_police_step }
+		subtract = { value = 0 owner = { add = te_pa_org_home_affairs_level } multiply = te_pa_ceiling_cell_home_affairs }
+		max = 100
+		min = 0
+	}
+}
+# Its armed wing's ceiling, 0 outside its open stages (from te_pa_gen_org_arm_from: Armed, the Paramilitary's from
+# Militant) and for five years after a conviction.
+te_pa_arm_ceiling_value = {
+	value = 0
+	if = {
+		limit = { te_pa_org_h_open = { H = arm } }
+		value = te_pa_ceiling_arm_base
+		add = te_pa_ceiling_posture_term
+		add = { value = te_pa_v_mil divide = te_pa_ceiling_arm_mil_div }
+		subtract = { value = 0 owner = { add = te_pa_org_police_above_local } multiply = te_pa_ceiling_police_step }
+		max = 100
+		min = 0
+	}
+}
+
+# te_pa_st_s staged (te_pa_strength_effects.txt): the next point's price and the quarter's upkeep, in pounds of the day,
+# on the firms' curve; the loss a quarter unpaid.
+te_pa_org_price_value = { value = te_pa_org_base_price multiply = te_pa_point_factor multiply = te_pa_world_factor_value }
+te_pa_org_upkeep_value = { value = te_pa_org_base_upkeep multiply = te_pa_upkeep_factor multiply = te_pa_world_factor_value }
+te_pa_org_unpaid_quarter = { value = te_pa_org_h_decay_year divide = te_pa_quarters_a_year }
+te_pa_cell_price_value = { value = te_pa_cell_base_price multiply = te_pa_point_factor multiply = te_pa_world_factor_value }
+te_pa_cell_upkeep_value = { value = te_pa_cell_base_upkeep multiply = te_pa_upkeep_factor multiply = te_pa_world_factor_value }
+te_pa_cell_unpaid_quarter = { value = te_pa_org_h_decay_year divide = te_pa_quarters_a_year }
+te_pa_arm_price_value = { value = te_pa_arm_base_price multiply = te_pa_point_factor multiply = te_pa_world_factor_value }
+te_pa_arm_upkeep_value = { value = te_pa_arm_base_upkeep multiply = te_pa_upkeep_factor multiply = te_pa_world_factor_value }
+te_pa_arm_unpaid_quarter = { value = te_pa_org_h_decay_year divide = te_pa_quarters_a_year }
+
+# A stage's moves of its holdings (§ 8.5): half of org passes to cell at a fall to Underground, where that is more;
+# half the cells' strength reopens org at a step back to Militant.
+te_pa_org_half_org = { value = te_pa_v_org multiply = 0.5 }
+te_pa_org_half_cell = { value = te_pa_v_cell multiply = 0.5 }
+te_pa_org_half_arm = { value = te_pa_v_arm multiply = 0.5 }
+# The most of the three (a script value's `min =` is a floor)
+te_pa_org_cell_at_fall = {
+	value = te_pa_org_seed_cell
+	min = te_pa_v_cell
+	min = te_pa_org_half_org
+}
+
+# ---------------------------------------------------------------------------
+# The uprising (§ 9.2, § 21.16)
+# ---------------------------------------------------------------------------
+
+# Grievance its defeat leaves (§ 9.2: the government won).
+te_pa_org_defeat_griev = 2
+# The year after its defeat in which a Ban costs no legitimacy (A1b's Ban reads te_pa_org_free_ban_until).
+te_pa_org_free_ban_months = 12
+
+# ---------------------------------------------------------------------------
+# The ledger, the tab and the window
+# ---------------------------------------------------------------------------
+
+# A ledger entry (container scope): 1 where it carries an organization's name (te_pa_l_oname), 0 otherwise, so the
+# ledger's movement row names the organization where it has one (te_pa_ma_ledger_row).
+te_pa_l_is_org_value = { value = 0 if = { limit = { has_variable = te_pa_l_oname } value = 1 } }
+
+# The month from which a stamp still counts: a conviction holds the armed wing at 0 for five years, an exposure keeps a
+# holding known for three (§ 10.5, § 21.7; both stamps A1b's).
+te_pa_org_convict_hold_since = { value = te_history_month_index subtract = te_pa_org_convict_hold_months }
+te_pa_org_known_months = 36
+te_pa_org_known_since = { value = te_history_month_index subtract = te_pa_org_known_months }
+
+# The stage one up and one down from its own (te_pa_org_stage_read's TO).
+te_pa_org_stage_next = { value = te_pa_v_stage add = 1 max = 4 }
+te_pa_org_stage_prev = { value = te_pa_v_stage subtract = 1 min = 1 }
+# A rise to power read at an attach more than a year after the win writes no line (te_pa_org_took_power_read).
+te_pa_org_took_power_late = { value = te_history_month_index subtract = 12 }
+# org_joins_uprising: the last month an organization may join and still be on time, a month after its country first
+# read the war (te_pa_org_selfcheck_joins).
+te_pa_org_sc_cw_late = { value = global_var:te_pa_sc_org_cw_start add = 1 }
+
+# Political movement scope, a movement actor: a year's upkeep of the holdings an organization pays for in Funds, for the
+# strength module's reserve (te_pa_st_reserve_value's movement branch); 0 for a movement actor with none.
+te_pa_org_upk_sum = {
+	value = 0
+	if = { limit = { has_variable = te_pa_org_upk } add = var:te_pa_org_upk }
+	if = { limit = { has_variable = te_pa_cell_upk } add = var:te_pa_cell_upk }
+	if = { limit = { has_variable = te_pa_arm_upk } add = var:te_pa_arm_upk }
+}

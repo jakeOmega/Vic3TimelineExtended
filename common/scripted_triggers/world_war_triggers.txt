@@ -226,27 +226,57 @@ world_war_conditions_met = {
 	# Not already in a world war
 	NOT = { has_variable = ww_active_phase }
 	NOT = { has_variable = ww_peace_concluded }
-	# Global singleton guard: only one world war may run at a time. The ROOT-only
-	# checks above stop the *initiating* GP re-triggering, but ww_active_phase is set
-	# only on the two primary belligerents (world_war_events.5), so a non-belligerent
-	# third GP would otherwise pass and fire its own world_war_events.5, overwriting the
-	# singleton ww_main_aggressor/ww_main_defender scopes. Mirrors can_join_world_war's
-	# global form below.
-	NOT = { any_country = { has_variable = ww_active_phase } }
-	# world_war_events.5 sets ww_active_phase only in its launch option, so while one
-	# great power is still deciding, this global marks the outbreak as taken.
-	NOT = { has_global_variable = ww_outbreak_pending }
+	# No world war under way or being decided anywhere (ww_brink_world_clear)
+	ww_brink_world_clear = yes
 	# Must have at least one great power rival with opposed ideology that holds the
-	# journal entry (world_war_events.5 picks its target among these: a target
-	# without the entry would never have its side variables latched or cleared)
-	any_rival_country = {
-		country_rank >= rank_value:great_power
-		has_journal_entry = je_world_war
-		NOT = { has_variable = ww_peace_concluded }
-		ROOT = { country_has_opposed_ideology = { TARGET = prev } }
-	}
+	# journal entry (ww_brink_rival_qualifies)
+	any_rival_country = { ww_brink_rival_qualifies = yes }
 	# At least 3 great powers exist (need enough participants)
-	# ROOT is already a great power (checked above), so check for 2 more
+	ww_brink_three_great_powers = yes
+}
+
+# --- The Brink of War's conditions, one trigger each ---
+# world_war_conditions_met and world_war_events.5 are made of these, and the
+# entry's list of what the event still needs (je_world_war's status_desc,
+# je_world_war_brink_*) reads the same triggers, so the list can't drift from
+# the event. test_world_war_legibility.py holds the two together.
+
+# Country scope: our tension has reached The Brink of War's threshold.
+ww_brink_tension_reached = {
+	ww_ideological_tension >= 70
+}
+
+# Country scope (the rival); ROOT = the great power that would launch. A rival
+# The Brink of War can be launched against: world_war_events.5 picks its target
+# among these, and world_war_conditions_met asks for one. It must hold the
+# journal entry: a target without it would never have its side variables
+# latched or cleared. any_rival_country lists the countries ROOT has declared
+# its rivals, not the ones that rival ROOT.
+ww_brink_rival_qualifies = {
+	country_rank >= rank_value:great_power
+	has_journal_entry = je_world_war
+	NOT = { has_variable = ww_peace_concluded }
+	ROOT = { country_has_opposed_ideology = { TARGET = prev } }
+}
+
+# Any scope: no world war is under way or being decided anywhere.
+# Global singleton guard: only one world war may run at a time. The ROOT-only
+# checks in world_war_conditions_met stop the *initiating* GP re-triggering, but
+# ww_active_phase is set only on the two primary belligerents
+# (world_war_events.5), so a non-belligerent third GP would otherwise pass and
+# fire its own world_war_events.5, overwriting the singleton
+# ww_main_aggressor/ww_main_defender scopes. Mirrors can_join_world_war's global
+# form below. world_war_events.5 sets ww_active_phase only in its launch option,
+# so while one great power is still deciding, ww_outbreak_pending marks the
+# outbreak as taken.
+ww_brink_world_clear = {
+	NOT = { any_country = { has_variable = ww_active_phase } }
+	NOT = { has_global_variable = ww_outbreak_pending }
+}
+
+# Country scope (ROOT, a great power): two more great powers exist, so at least
+# three in all (need enough participants).
+ww_brink_three_great_powers = {
 	any_country = {
 		country_rank >= rank_value:great_power
 		NOT = { this = ROOT }
@@ -254,6 +284,84 @@ world_war_conditions_met = {
 			country_rank >= rank_value:great_power
 			NOT = { this = ROOT }
 			NOT = { this = PREV }
+		}
+	}
+}
+
+# Country scope: in a diplomatic play, on either side or still deciding. The
+# self-check ww_brink_play stores it for both sides of a launch
+# (world_war_events.5): create_diplomatic_play opens nothing while either is
+# committed to another play.
+ww_in_any_play = {
+	OR = {
+		is_diplomatic_play_initiator = yes
+		is_diplomatic_play_target = yes
+		is_diplomatic_play_committed_participant = yes
+		is_diplomatic_play_undecided_participant = yes
+	}
+}
+
+# Country scope: the entry lists The Brink of War's conditions. Before our own
+# world war and outside anyone's: not a belligerent, not in a war's peace.
+ww_brink_list_shown = {
+	NOT = { has_variable = ww_active_phase }
+	NOT = { has_variable = ww_peace_concluded }
+	NOT = { country_is_ww_belligerent = yes }
+}
+
+# Country scope (ROOT): another great power's camp opposes ours, so the entry
+# can open (its possible). The opposition the tension counts and The Brink of
+# War is fought over.
+ww_opposed_great_power_exists = {
+	any_country = {
+		country_rank >= rank_value:great_power
+		NOT = { this = ROOT }
+		ROOT = { country_has_opposed_ideology = { TARGET = prev } }
+	}
+}
+
+# ww_opposed_great_power_exists as one line of the entry's activation list,
+# which names our camp where it is the reason (an inactive entry's page shows
+# its possible list, never its status). A communist one-party state without
+# Council Republic counts as Authoritarian, which no camp opposes under the
+# late unlock: the line says so, and its hover gives each camp's laws.
+# Scope: country
+ww_opposed_great_power_exists_tt = {
+	trigger_if = {
+		limit = {
+			OR = {
+				country_is_democratic = yes
+				country_is_communist = yes
+				country_is_fascist = yes
+			}
+		}
+		custom_tooltip = {
+			text = WW_REQ_OPPOSED_GP_TT
+			ww_opposed_great_power_exists = yes
+		}
+	}
+	trigger_else_if = {
+		limit = {
+			country_is_authoritarian = yes
+			te_world_war_early = yes
+			NOT = { has_technology_researched = combined_arms }
+		}
+		custom_tooltip = {
+			text = WW_REQ_OPPOSED_GP_AUTHORITARIAN_EARLY_TT
+			ww_opposed_great_power_exists = yes
+		}
+	}
+	trigger_else_if = {
+		limit = { country_is_authoritarian = yes }
+		custom_tooltip = {
+			text = WW_REQ_OPPOSED_GP_AUTHORITARIAN_TT
+			ww_opposed_great_power_exists = yes
+		}
+	}
+	trigger_else = {
+		custom_tooltip = {
+			text = WW_REQ_OPPOSED_GP_NONALIGNED_TT
+			ww_opposed_great_power_exists = yes
 		}
 	}
 }

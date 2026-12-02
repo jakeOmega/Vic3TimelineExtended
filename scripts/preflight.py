@@ -286,6 +286,18 @@ def check_tests(ctx: Ctx) -> Result:
     return sh(ctx, argv + tests)
 
 
+def check_loc_style(ctx: Ctx) -> Result:
+    """The style ratchet (a failure), then the report-only Vale rules' hits on the keys this branch changed (a note:
+    "worth a look", never a failure). The note is kept out of a failing check's output, whose tail must show the
+    findings, and out of CI."""
+    verdict = sh(ctx, [PY, "scripts/analysis/check_loc_style.py", "--check", "--no-worth-a-look"])
+    if not verdict.ok or ctx.ci:
+        return verdict
+    proc = subprocess.run([PY, "scripts/analysis/check_loc_style.py", "--worth-a-look"], cwd=REPO_ROOT, env=ctx.env,
+                          text=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+    return Result(True, verdict.output, note=proc.stdout.strip())
+
+
 def check_guide_shots(ctx: Ctx) -> Result:
     """The shot manifest is valid (a failure), and the pictures whose files changed since they were taken (a note:
     CI can't take pictures, and the release checklist refreshes them). Under --changed, only the pictures this diff
@@ -351,9 +363,10 @@ CHECKS: tuple[Check, ...] = (
           check_organize_loc, ("localization/*", "organize_loc.py"),
           fix="Run `python3 organize_loc.py` and commit everything it rewrote, new files and deletions included."),
     Check("loc-style", "content", "In-game text: no new stock phrases (ratchet against a baseline)",
-          command(PY, "scripts/analysis/check_loc_style.py", "--check"),
+          check_loc_style,
           ("localization/*", "scripts/analysis/check_loc_style.py", "scripts/analysis/loc_style_baseline.txt",
-           "scripts/analysis/check_player_guide_style.py"),
+           "scripts/analysis/check_player_guide_style.py", "scripts/analysis/vale_styles/*",
+           "scripts/analysis/loc_style_rules.json", "scripts/analysis/vale_rules.py", "scripts/analysis/loc_corpus.py"),
           fix="Rewrite the text (docs/guides/loc_style_guide.md). If only baseline lines are stale, run "
               "`python3 scripts/analysis/check_loc_style.py --update` and commit the baseline."),
     Check("flavor-forms", "content", "Event flavor: no chain's dominant form has grown",
@@ -365,6 +378,12 @@ CHECKS: tuple[Check, ...] = (
           check_line_endings, CRLF_DOCS,
           fix="Restore the file's line endings (`unix2dos <file>`, or redo the edit with "
               "newline=\"\" on read and write)."),
+    Check("effect-count", "content", "Scripted effects stay within the largest total measured to load",
+          command(PY, "scripts/analysis/scripted_effect_budget.py", "--check"),
+          ("common/scripted_effects/*", "scripts/analysis/scripted_effect_budget.py", "game_qa/overlay.py"),
+          fix="Look for a generator writing one effect per entity, and fold a family of near-copies into one "
+              "parameterized effect (`python3 scripts/analysis/scripted_effect_budget.py --families` lists them); "
+              "a mod meant to be that large is measured first (scripts/analysis/effect_ceiling_probe.py)."),
     # --- audits ---------------------------------------------------------------
     Check("audits", "audits", "The offline audits (audit_registry.py), in parallel",
           check_audits, MOD_CONTENT + PYTHON + ("docs/engine/*", "vanilla_parsed/*"),

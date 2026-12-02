@@ -7858,7 +7858,7 @@ sr_disp_md_left_imbrium = {
 #   sr_disp_site_aut_drift_<key>  its drift a month, ours only (0 otherwise)
 #   sr_disp_site_aut_status_<key> 0 nothing, 1 chartered, 2 garrisoned, 3 both
 #   sr_disp_site_held_<key>       1 while ours and held at the break level by force
-#                                 (sr_site_hold_<key>): the status cell says so instead
+#                                 (sr_site_hold): the status cell says so instead
 #   sr_disp_hold_<fig>_<key>      a hold's figures, ours only: marines, need, loss
 #                                 (the world's) a month, months it holds, and 1 while
 #                                 it loses nothing (steady)
@@ -10081,6 +10081,692 @@ sr_disp_aut_war = {
 sr_disp_aut_destroyed = {
 	value = 0
 	if = { limit = { has_variable = sr_destroyed_colony_until var:sr_destroyed_colony_until > te_history_month_index } value = 1 }
+}
+
+# The top-bar alerts on colony autonomy (te_space_race_alerts.txt): the colony each
+# names (sr_aut_alert_<kind>_site, sr_aut_alert_refresh's), its autonomy now and in
+# sr_aut_alert_months at today's pressure, whole; and how many more there are.
+sr_aut_alert_ask_now = {
+	value = 0
+	if = {
+		limit = { has_variable = sr_aut_alert_ask_site }
+		if = {
+			limit = { var:sr_aut_alert_ask_site = 1 }
+			value = sr_site_autonomy_value_valles_marineris
+		}
+		else_if = {
+			limit = { var:sr_aut_alert_ask_site = 2 }
+			value = sr_site_autonomy_value_olympus_mons
+		}
+		else_if = {
+			limit = { var:sr_aut_alert_ask_site = 3 }
+			value = sr_site_autonomy_value_hellas_planitia
+		}
+		else_if = {
+			limit = { var:sr_aut_alert_ask_site = 4 }
+			value = sr_site_autonomy_value_utopia_planitia
+		}
+		else_if = {
+			limit = { var:sr_aut_alert_ask_site = 5 }
+			value = sr_site_autonomy_value_arcadia_planitia
+		}
+		else_if = {
+			limit = { var:sr_aut_alert_ask_site = 6 }
+			value = sr_site_autonomy_value_ceres
+		}
+		else_if = {
+			limit = { var:sr_aut_alert_ask_site = 7 }
+			value = sr_site_autonomy_value_vesta
+		}
+		else_if = {
+			limit = { var:sr_aut_alert_ask_site = 8 }
+			value = sr_site_autonomy_value_psyche
+		}
+		else_if = {
+			limit = { var:sr_aut_alert_ask_site = 9 }
+			value = sr_site_autonomy_value_pallas
+		}
+		else_if = {
+			limit = { var:sr_aut_alert_ask_site = 10 }
+			value = sr_site_autonomy_value_hygiea
+		}
+		else_if = {
+			limit = { var:sr_aut_alert_ask_site = 11 }
+			value = sr_site_autonomy_value_io
+		}
+		else_if = {
+			limit = { var:sr_aut_alert_ask_site = 12 }
+			value = sr_site_autonomy_value_europa
+		}
+		else_if = {
+			limit = { var:sr_aut_alert_ask_site = 13 }
+			value = sr_site_autonomy_value_ganymede
+		}
+		else_if = {
+			limit = { var:sr_aut_alert_ask_site = 14 }
+			value = sr_site_autonomy_value_callisto
+		}
+		else_if = {
+			limit = { var:sr_aut_alert_ask_site = 15 }
+			value = sr_site_autonomy_value_himalia
+		}
+		else_if = {
+			limit = { var:sr_aut_alert_ask_site = 16 }
+			value = sr_site_autonomy_value_amalthea
+		}
+		else_if = {
+			limit = { var:sr_aut_alert_ask_site = 17 }
+			value = sr_site_autonomy_value_venus
+		}
+		else_if = {
+			limit = { var:sr_aut_alert_ask_site = 18 }
+			value = sr_site_autonomy_value_mercury
+		}
+		else_if = {
+			limit = { var:sr_aut_alert_ask_site = 19 }
+			value = sr_site_autonomy_value_titan
+		}
+		else_if = {
+			limit = { var:sr_aut_alert_ask_site = 20 }
+			value = sr_site_autonomy_value_enceladus
+		}
+		else_if = {
+			limit = { var:sr_aut_alert_ask_site = 21 }
+			value = sr_site_autonomy_value_rhea
+		}
+		else_if = {
+			limit = { var:sr_aut_alert_ask_site = 22 }
+			value = sr_site_autonomy_value_mimas
+		}
+		else_if = {
+			limit = { var:sr_aut_alert_ask_site = 23 }
+			value = sr_site_autonomy_value_iapetus
+		}
+		else_if = {
+			limit = { var:sr_aut_alert_ask_site = 24 }
+			value = sr_site_autonomy_value_titania
+		}
+		else_if = {
+			limit = { var:sr_aut_alert_ask_site = 25 }
+			value = sr_site_autonomy_value_oberon
+		}
+		else_if = {
+			limit = { var:sr_aut_alert_ask_site = 26 }
+			value = sr_site_autonomy_value_miranda
+		}
+		else_if = {
+			limit = { var:sr_aut_alert_ask_site = 27 }
+			value = sr_site_autonomy_value_ariel
+		}
+		else_if = {
+			limit = { var:sr_aut_alert_ask_site = 28 }
+			value = sr_site_autonomy_value_triton
+		}
+		else_if = {
+			limit = { var:sr_aut_alert_ask_site = 29 }
+			value = sr_site_autonomy_value_proteus
+		}
+		else_if = {
+			limit = { var:sr_aut_alert_ask_site = 30 }
+			value = sr_site_autonomy_value_pluto
+		}
+		else_if = {
+			limit = { var:sr_aut_alert_ask_site = 31 }
+			value = sr_site_autonomy_value_eris
+		}
+		else_if = {
+			limit = { var:sr_aut_alert_ask_site = 32 }
+			value = sr_site_autonomy_value_makemake
+		}
+		else_if = {
+			limit = { var:sr_aut_alert_ask_site = 33 }
+			value = sr_site_autonomy_value_haumea
+		}
+		else_if = {
+			limit = { var:sr_aut_alert_ask_site = 34 }
+			value = sr_site_autonomy_value_sedna
+		}
+		else_if = {
+			limit = { var:sr_aut_alert_ask_site = 35 }
+			value = sr_site_autonomy_value_shackleton
+		}
+		else_if = {
+			limit = { var:sr_aut_alert_ask_site = 36 }
+			value = sr_site_autonomy_value_peary
+		}
+		else_if = {
+			limit = { var:sr_aut_alert_ask_site = 37 }
+			value = sr_site_autonomy_value_tranquility
+		}
+		else_if = {
+			limit = { var:sr_aut_alert_ask_site = 38 }
+			value = sr_site_autonomy_value_marius_hills
+		}
+		else_if = {
+			limit = { var:sr_aut_alert_ask_site = 39 }
+			value = sr_site_autonomy_value_daedalus
+		}
+		else_if = {
+			limit = { var:sr_aut_alert_ask_site = 40 }
+			value = sr_site_autonomy_value_imbrium
+		}
+	}
+	floor = yes
+}
+sr_aut_alert_ask_ahead = {
+	value = 0
+	if = {
+		limit = { has_variable = sr_aut_alert_ask_site }
+		if = {
+			limit = { var:sr_aut_alert_ask_site = 1 }
+			value = sr_site_aut_ahead_valles_marineris
+		}
+		else_if = {
+			limit = { var:sr_aut_alert_ask_site = 2 }
+			value = sr_site_aut_ahead_olympus_mons
+		}
+		else_if = {
+			limit = { var:sr_aut_alert_ask_site = 3 }
+			value = sr_site_aut_ahead_hellas_planitia
+		}
+		else_if = {
+			limit = { var:sr_aut_alert_ask_site = 4 }
+			value = sr_site_aut_ahead_utopia_planitia
+		}
+		else_if = {
+			limit = { var:sr_aut_alert_ask_site = 5 }
+			value = sr_site_aut_ahead_arcadia_planitia
+		}
+		else_if = {
+			limit = { var:sr_aut_alert_ask_site = 6 }
+			value = sr_site_aut_ahead_ceres
+		}
+		else_if = {
+			limit = { var:sr_aut_alert_ask_site = 7 }
+			value = sr_site_aut_ahead_vesta
+		}
+		else_if = {
+			limit = { var:sr_aut_alert_ask_site = 8 }
+			value = sr_site_aut_ahead_psyche
+		}
+		else_if = {
+			limit = { var:sr_aut_alert_ask_site = 9 }
+			value = sr_site_aut_ahead_pallas
+		}
+		else_if = {
+			limit = { var:sr_aut_alert_ask_site = 10 }
+			value = sr_site_aut_ahead_hygiea
+		}
+		else_if = {
+			limit = { var:sr_aut_alert_ask_site = 11 }
+			value = sr_site_aut_ahead_io
+		}
+		else_if = {
+			limit = { var:sr_aut_alert_ask_site = 12 }
+			value = sr_site_aut_ahead_europa
+		}
+		else_if = {
+			limit = { var:sr_aut_alert_ask_site = 13 }
+			value = sr_site_aut_ahead_ganymede
+		}
+		else_if = {
+			limit = { var:sr_aut_alert_ask_site = 14 }
+			value = sr_site_aut_ahead_callisto
+		}
+		else_if = {
+			limit = { var:sr_aut_alert_ask_site = 15 }
+			value = sr_site_aut_ahead_himalia
+		}
+		else_if = {
+			limit = { var:sr_aut_alert_ask_site = 16 }
+			value = sr_site_aut_ahead_amalthea
+		}
+		else_if = {
+			limit = { var:sr_aut_alert_ask_site = 17 }
+			value = sr_site_aut_ahead_venus
+		}
+		else_if = {
+			limit = { var:sr_aut_alert_ask_site = 18 }
+			value = sr_site_aut_ahead_mercury
+		}
+		else_if = {
+			limit = { var:sr_aut_alert_ask_site = 19 }
+			value = sr_site_aut_ahead_titan
+		}
+		else_if = {
+			limit = { var:sr_aut_alert_ask_site = 20 }
+			value = sr_site_aut_ahead_enceladus
+		}
+		else_if = {
+			limit = { var:sr_aut_alert_ask_site = 21 }
+			value = sr_site_aut_ahead_rhea
+		}
+		else_if = {
+			limit = { var:sr_aut_alert_ask_site = 22 }
+			value = sr_site_aut_ahead_mimas
+		}
+		else_if = {
+			limit = { var:sr_aut_alert_ask_site = 23 }
+			value = sr_site_aut_ahead_iapetus
+		}
+		else_if = {
+			limit = { var:sr_aut_alert_ask_site = 24 }
+			value = sr_site_aut_ahead_titania
+		}
+		else_if = {
+			limit = { var:sr_aut_alert_ask_site = 25 }
+			value = sr_site_aut_ahead_oberon
+		}
+		else_if = {
+			limit = { var:sr_aut_alert_ask_site = 26 }
+			value = sr_site_aut_ahead_miranda
+		}
+		else_if = {
+			limit = { var:sr_aut_alert_ask_site = 27 }
+			value = sr_site_aut_ahead_ariel
+		}
+		else_if = {
+			limit = { var:sr_aut_alert_ask_site = 28 }
+			value = sr_site_aut_ahead_triton
+		}
+		else_if = {
+			limit = { var:sr_aut_alert_ask_site = 29 }
+			value = sr_site_aut_ahead_proteus
+		}
+		else_if = {
+			limit = { var:sr_aut_alert_ask_site = 30 }
+			value = sr_site_aut_ahead_pluto
+		}
+		else_if = {
+			limit = { var:sr_aut_alert_ask_site = 31 }
+			value = sr_site_aut_ahead_eris
+		}
+		else_if = {
+			limit = { var:sr_aut_alert_ask_site = 32 }
+			value = sr_site_aut_ahead_makemake
+		}
+		else_if = {
+			limit = { var:sr_aut_alert_ask_site = 33 }
+			value = sr_site_aut_ahead_haumea
+		}
+		else_if = {
+			limit = { var:sr_aut_alert_ask_site = 34 }
+			value = sr_site_aut_ahead_sedna
+		}
+		else_if = {
+			limit = { var:sr_aut_alert_ask_site = 35 }
+			value = sr_site_aut_ahead_shackleton
+		}
+		else_if = {
+			limit = { var:sr_aut_alert_ask_site = 36 }
+			value = sr_site_aut_ahead_peary
+		}
+		else_if = {
+			limit = { var:sr_aut_alert_ask_site = 37 }
+			value = sr_site_aut_ahead_tranquility
+		}
+		else_if = {
+			limit = { var:sr_aut_alert_ask_site = 38 }
+			value = sr_site_aut_ahead_marius_hills
+		}
+		else_if = {
+			limit = { var:sr_aut_alert_ask_site = 39 }
+			value = sr_site_aut_ahead_daedalus
+		}
+		else_if = {
+			limit = { var:sr_aut_alert_ask_site = 40 }
+			value = sr_site_aut_ahead_imbrium
+		}
+	}
+	min = 0
+	max = sr_aut_break_level
+	floor = yes
+}
+sr_aut_alert_ask_more = {
+	value = 0
+	if = { limit = { has_variable = sr_aut_alert_ask_n } value = var:sr_aut_alert_ask_n subtract = 1 }
+	min = 0
+}
+sr_aut_alert_break_now = {
+	value = 0
+	if = {
+		limit = { has_variable = sr_aut_alert_break_site }
+		if = {
+			limit = { var:sr_aut_alert_break_site = 1 }
+			value = sr_site_autonomy_value_valles_marineris
+		}
+		else_if = {
+			limit = { var:sr_aut_alert_break_site = 2 }
+			value = sr_site_autonomy_value_olympus_mons
+		}
+		else_if = {
+			limit = { var:sr_aut_alert_break_site = 3 }
+			value = sr_site_autonomy_value_hellas_planitia
+		}
+		else_if = {
+			limit = { var:sr_aut_alert_break_site = 4 }
+			value = sr_site_autonomy_value_utopia_planitia
+		}
+		else_if = {
+			limit = { var:sr_aut_alert_break_site = 5 }
+			value = sr_site_autonomy_value_arcadia_planitia
+		}
+		else_if = {
+			limit = { var:sr_aut_alert_break_site = 6 }
+			value = sr_site_autonomy_value_ceres
+		}
+		else_if = {
+			limit = { var:sr_aut_alert_break_site = 7 }
+			value = sr_site_autonomy_value_vesta
+		}
+		else_if = {
+			limit = { var:sr_aut_alert_break_site = 8 }
+			value = sr_site_autonomy_value_psyche
+		}
+		else_if = {
+			limit = { var:sr_aut_alert_break_site = 9 }
+			value = sr_site_autonomy_value_pallas
+		}
+		else_if = {
+			limit = { var:sr_aut_alert_break_site = 10 }
+			value = sr_site_autonomy_value_hygiea
+		}
+		else_if = {
+			limit = { var:sr_aut_alert_break_site = 11 }
+			value = sr_site_autonomy_value_io
+		}
+		else_if = {
+			limit = { var:sr_aut_alert_break_site = 12 }
+			value = sr_site_autonomy_value_europa
+		}
+		else_if = {
+			limit = { var:sr_aut_alert_break_site = 13 }
+			value = sr_site_autonomy_value_ganymede
+		}
+		else_if = {
+			limit = { var:sr_aut_alert_break_site = 14 }
+			value = sr_site_autonomy_value_callisto
+		}
+		else_if = {
+			limit = { var:sr_aut_alert_break_site = 15 }
+			value = sr_site_autonomy_value_himalia
+		}
+		else_if = {
+			limit = { var:sr_aut_alert_break_site = 16 }
+			value = sr_site_autonomy_value_amalthea
+		}
+		else_if = {
+			limit = { var:sr_aut_alert_break_site = 17 }
+			value = sr_site_autonomy_value_venus
+		}
+		else_if = {
+			limit = { var:sr_aut_alert_break_site = 18 }
+			value = sr_site_autonomy_value_mercury
+		}
+		else_if = {
+			limit = { var:sr_aut_alert_break_site = 19 }
+			value = sr_site_autonomy_value_titan
+		}
+		else_if = {
+			limit = { var:sr_aut_alert_break_site = 20 }
+			value = sr_site_autonomy_value_enceladus
+		}
+		else_if = {
+			limit = { var:sr_aut_alert_break_site = 21 }
+			value = sr_site_autonomy_value_rhea
+		}
+		else_if = {
+			limit = { var:sr_aut_alert_break_site = 22 }
+			value = sr_site_autonomy_value_mimas
+		}
+		else_if = {
+			limit = { var:sr_aut_alert_break_site = 23 }
+			value = sr_site_autonomy_value_iapetus
+		}
+		else_if = {
+			limit = { var:sr_aut_alert_break_site = 24 }
+			value = sr_site_autonomy_value_titania
+		}
+		else_if = {
+			limit = { var:sr_aut_alert_break_site = 25 }
+			value = sr_site_autonomy_value_oberon
+		}
+		else_if = {
+			limit = { var:sr_aut_alert_break_site = 26 }
+			value = sr_site_autonomy_value_miranda
+		}
+		else_if = {
+			limit = { var:sr_aut_alert_break_site = 27 }
+			value = sr_site_autonomy_value_ariel
+		}
+		else_if = {
+			limit = { var:sr_aut_alert_break_site = 28 }
+			value = sr_site_autonomy_value_triton
+		}
+		else_if = {
+			limit = { var:sr_aut_alert_break_site = 29 }
+			value = sr_site_autonomy_value_proteus
+		}
+		else_if = {
+			limit = { var:sr_aut_alert_break_site = 30 }
+			value = sr_site_autonomy_value_pluto
+		}
+		else_if = {
+			limit = { var:sr_aut_alert_break_site = 31 }
+			value = sr_site_autonomy_value_eris
+		}
+		else_if = {
+			limit = { var:sr_aut_alert_break_site = 32 }
+			value = sr_site_autonomy_value_makemake
+		}
+		else_if = {
+			limit = { var:sr_aut_alert_break_site = 33 }
+			value = sr_site_autonomy_value_haumea
+		}
+		else_if = {
+			limit = { var:sr_aut_alert_break_site = 34 }
+			value = sr_site_autonomy_value_sedna
+		}
+		else_if = {
+			limit = { var:sr_aut_alert_break_site = 35 }
+			value = sr_site_autonomy_value_shackleton
+		}
+		else_if = {
+			limit = { var:sr_aut_alert_break_site = 36 }
+			value = sr_site_autonomy_value_peary
+		}
+		else_if = {
+			limit = { var:sr_aut_alert_break_site = 37 }
+			value = sr_site_autonomy_value_tranquility
+		}
+		else_if = {
+			limit = { var:sr_aut_alert_break_site = 38 }
+			value = sr_site_autonomy_value_marius_hills
+		}
+		else_if = {
+			limit = { var:sr_aut_alert_break_site = 39 }
+			value = sr_site_autonomy_value_daedalus
+		}
+		else_if = {
+			limit = { var:sr_aut_alert_break_site = 40 }
+			value = sr_site_autonomy_value_imbrium
+		}
+	}
+	floor = yes
+}
+sr_aut_alert_break_ahead = {
+	value = 0
+	if = {
+		limit = { has_variable = sr_aut_alert_break_site }
+		if = {
+			limit = { var:sr_aut_alert_break_site = 1 }
+			value = sr_site_aut_ahead_valles_marineris
+		}
+		else_if = {
+			limit = { var:sr_aut_alert_break_site = 2 }
+			value = sr_site_aut_ahead_olympus_mons
+		}
+		else_if = {
+			limit = { var:sr_aut_alert_break_site = 3 }
+			value = sr_site_aut_ahead_hellas_planitia
+		}
+		else_if = {
+			limit = { var:sr_aut_alert_break_site = 4 }
+			value = sr_site_aut_ahead_utopia_planitia
+		}
+		else_if = {
+			limit = { var:sr_aut_alert_break_site = 5 }
+			value = sr_site_aut_ahead_arcadia_planitia
+		}
+		else_if = {
+			limit = { var:sr_aut_alert_break_site = 6 }
+			value = sr_site_aut_ahead_ceres
+		}
+		else_if = {
+			limit = { var:sr_aut_alert_break_site = 7 }
+			value = sr_site_aut_ahead_vesta
+		}
+		else_if = {
+			limit = { var:sr_aut_alert_break_site = 8 }
+			value = sr_site_aut_ahead_psyche
+		}
+		else_if = {
+			limit = { var:sr_aut_alert_break_site = 9 }
+			value = sr_site_aut_ahead_pallas
+		}
+		else_if = {
+			limit = { var:sr_aut_alert_break_site = 10 }
+			value = sr_site_aut_ahead_hygiea
+		}
+		else_if = {
+			limit = { var:sr_aut_alert_break_site = 11 }
+			value = sr_site_aut_ahead_io
+		}
+		else_if = {
+			limit = { var:sr_aut_alert_break_site = 12 }
+			value = sr_site_aut_ahead_europa
+		}
+		else_if = {
+			limit = { var:sr_aut_alert_break_site = 13 }
+			value = sr_site_aut_ahead_ganymede
+		}
+		else_if = {
+			limit = { var:sr_aut_alert_break_site = 14 }
+			value = sr_site_aut_ahead_callisto
+		}
+		else_if = {
+			limit = { var:sr_aut_alert_break_site = 15 }
+			value = sr_site_aut_ahead_himalia
+		}
+		else_if = {
+			limit = { var:sr_aut_alert_break_site = 16 }
+			value = sr_site_aut_ahead_amalthea
+		}
+		else_if = {
+			limit = { var:sr_aut_alert_break_site = 17 }
+			value = sr_site_aut_ahead_venus
+		}
+		else_if = {
+			limit = { var:sr_aut_alert_break_site = 18 }
+			value = sr_site_aut_ahead_mercury
+		}
+		else_if = {
+			limit = { var:sr_aut_alert_break_site = 19 }
+			value = sr_site_aut_ahead_titan
+		}
+		else_if = {
+			limit = { var:sr_aut_alert_break_site = 20 }
+			value = sr_site_aut_ahead_enceladus
+		}
+		else_if = {
+			limit = { var:sr_aut_alert_break_site = 21 }
+			value = sr_site_aut_ahead_rhea
+		}
+		else_if = {
+			limit = { var:sr_aut_alert_break_site = 22 }
+			value = sr_site_aut_ahead_mimas
+		}
+		else_if = {
+			limit = { var:sr_aut_alert_break_site = 23 }
+			value = sr_site_aut_ahead_iapetus
+		}
+		else_if = {
+			limit = { var:sr_aut_alert_break_site = 24 }
+			value = sr_site_aut_ahead_titania
+		}
+		else_if = {
+			limit = { var:sr_aut_alert_break_site = 25 }
+			value = sr_site_aut_ahead_oberon
+		}
+		else_if = {
+			limit = { var:sr_aut_alert_break_site = 26 }
+			value = sr_site_aut_ahead_miranda
+		}
+		else_if = {
+			limit = { var:sr_aut_alert_break_site = 27 }
+			value = sr_site_aut_ahead_ariel
+		}
+		else_if = {
+			limit = { var:sr_aut_alert_break_site = 28 }
+			value = sr_site_aut_ahead_triton
+		}
+		else_if = {
+			limit = { var:sr_aut_alert_break_site = 29 }
+			value = sr_site_aut_ahead_proteus
+		}
+		else_if = {
+			limit = { var:sr_aut_alert_break_site = 30 }
+			value = sr_site_aut_ahead_pluto
+		}
+		else_if = {
+			limit = { var:sr_aut_alert_break_site = 31 }
+			value = sr_site_aut_ahead_eris
+		}
+		else_if = {
+			limit = { var:sr_aut_alert_break_site = 32 }
+			value = sr_site_aut_ahead_makemake
+		}
+		else_if = {
+			limit = { var:sr_aut_alert_break_site = 33 }
+			value = sr_site_aut_ahead_haumea
+		}
+		else_if = {
+			limit = { var:sr_aut_alert_break_site = 34 }
+			value = sr_site_aut_ahead_sedna
+		}
+		else_if = {
+			limit = { var:sr_aut_alert_break_site = 35 }
+			value = sr_site_aut_ahead_shackleton
+		}
+		else_if = {
+			limit = { var:sr_aut_alert_break_site = 36 }
+			value = sr_site_aut_ahead_peary
+		}
+		else_if = {
+			limit = { var:sr_aut_alert_break_site = 37 }
+			value = sr_site_aut_ahead_tranquility
+		}
+		else_if = {
+			limit = { var:sr_aut_alert_break_site = 38 }
+			value = sr_site_aut_ahead_marius_hills
+		}
+		else_if = {
+			limit = { var:sr_aut_alert_break_site = 39 }
+			value = sr_site_aut_ahead_daedalus
+		}
+		else_if = {
+			limit = { var:sr_aut_alert_break_site = 40 }
+			value = sr_site_aut_ahead_imbrium
+		}
+	}
+	min = 0
+	max = sr_aut_break_level
+	floor = yes
+}
+sr_aut_alert_break_more = {
+	value = 0
+	if = { limit = { has_variable = sr_aut_alert_break_n } value = var:sr_aut_alert_break_n subtract = 1 }
+	min = 0
 }
 
 # The free colonies, for the section's empty note.

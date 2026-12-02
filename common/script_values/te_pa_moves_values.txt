@@ -23,15 +23,39 @@ te_pa_move_again_until = {
 	add = te_history_month_index
 }
 
+# A refusal costs the petitioner this many Connections, whatever it asked for: one rule for every kind, so Refuse is
+# never Stand aside with a Grievance added. The owner, 2026-11-29: "Why should a player choose to refuse a petition
+# rather than stand aside? It seems it usually just adds greviance, which is typically bad. Should it reduce connections
+# perhaps (maybe it already does? if so, it seems like the tooltip does not state that, in at least some cases)". A
+# first guess, the coordinator's: the petition for a law's own 10 (§ 8.4), now every kind's, through te_pa_conn_after_refuse
+# and the tooltip te_pa_move_refuse_conn_tt. The kinds whose refusal is an outcome of its own keep it: relief's Let it
+# fail (its holdings halved), and protection's Forbid, which costs 30 (te_pa_pr_forbid_conn).
+te_pa_move_refuse_conn = 10
+
+# Company scope. The petitioner's Connections after a refusal (te_pa_conn_set's TO, WHY = ev).
+te_pa_conn_after_refuse = {
+	value = te_pa_v_conn
+	subtract = te_pa_move_refuse_conn
+	min = 0
+}
+
 # Kind codes (te_pa_move_kind, te_pa_l_kind), one a kind of petition, and the token its pieces are named by
 # (te_pa_move_code_<token>). 1 and 2 are Task 4b's; 3 law (Task 5b: a law or a tariff, te_pa_politics_effects.txt),
 # 4 relief (Task 8: a tariff or a relief line, te_pa_relief_effects.txt), 5 protection (Task 10: a concession abroad,
-# te_pa_protect_effects.txt).
+# te_pa_protect_effects.txt), 6 rights (the Concessions track's C5: investment rights abroad, te_pa_rights_effects.txt).
 te_pa_move_code_charter = 1
 te_pa_move_code_suit = 2
 te_pa_move_code_law = 3
 te_pa_move_code_relief = 4
 te_pa_move_code_protection = 5
+te_pa_move_code_rights = 6
+
+# The three answers by their place on § 4.7's axis (Grant 1, Stand aside 0, Refuse -1, as te_pa_move_ai_why's SHAPE),
+# for a branch of te_pa_move_answer_now that only one shape takes (te_pa_move_shape_$SHAPE$ > 0: a Rescue's term).
+# Codes, not tuning.
+te_pa_move_shape_grant = 1
+te_pa_move_shape_stand = 0
+te_pa_move_shape_refuse = -1
 
 # Country scope. Months since the last move against this government ended (a long time while none has).
 te_pa_move_since = {
@@ -120,7 +144,15 @@ te_pa_ai_lean_posture = {
 	else_if = { limit = { var:te_pa_posture ?= -1 } value = -1 }
 }
 
-# Why an answer was given (te_pa_move_why, onto the ledger entry as te_pa_l_why; te_pa_move_why_text names it):
+# A kind's withholding (te_pa_ai_withhold_<kind>, company scope): 0, or the reason's code (te_pa_move_why) while an
+# AI government won't grant what the weights say it would, so the Grant is Stand aside (te_pa_move_ai_answer). The
+# law's is te_pa_politics_values.txt's and rights' te_pa_rights_values.txt's; these four withhold nothing.
+te_pa_ai_withhold_charter = 0
+te_pa_ai_withhold_suit = 0
+te_pa_ai_withhold_relief = 0
+te_pa_ai_withhold_protection = 0
+
+# Why an answer was given (te_pa_move_why, onto the ledger entry as te_pa_l_why; te_pa_ledger_why names it):
 #   0 the player's own answer (nothing more is said)    1 the posture's default
 #   2 the price the cartel holds up                     3 the government's stance on the antitrust laws
 #   4 the Standing of the firm a suit would be brought against
@@ -134,5 +166,23 @@ te_pa_ai_lean_posture = {
 #   13 its pacts with the host (Task 10)                               14 its ruler's ideology (Task 10)
 #   15 the firm's executive's interest group in government (Task 10)
 #   16 moot: granted, but what it asked for no longer stood (a charter's cartel ended or banned, a suit's cartel no
-#      longer suable), so nothing changed; its line is te_pa_ledger_move's te_pa_ledger_move_31_moot
-# Later tasks add theirs from 17.
+#      longer suable, a state for rights no longer a foreign country's), so nothing changed; its line is
+#      te_pa_ledger_move's te_pa_ledger_move_31_moot
+#   17 a law the government's own rule for enacting it (its ai_will_do) rules out now, so an AI government stood
+#      aside (te_pa_ai_withhold_law)
+#   18 the state's rank against the host (the Concessions track's C5, rights)
+#   19 a power bloc shared with the host (C5)
+#   20 its relations with the host (C5)
+#   21 the firm's executive's interest group in government (C5)
+#   22 no investment rights treaty it could sign with the host now, and no basis there: an AI government's Grant of
+#      rights withheld (te_pa_ai_withhold_rights)
+#   The third pass's Favor's block, kept apart from the run above: why an AI government called in a favor
+#   (te_pa_fv_ai_quarter, its te_pa_fv_why onto the request's ledger line)
+#   200 the largest firm against the law being enacted, asked to back it
+#   201 a cartel whose good costs a fifth or more over its base price, asked to ease it
+#   202 an election campaign, the firm asked to back the groups in government
+#   203 the largest firm against the law being enacted, asked to stand down (it could not pay to back it)
+#   245 the firm holding the most Favor, asked to invest at its capital a year after any other request (pa4's Invest
+#       Here; pa4's two codes follow its reserved ledger codes, so no other track's Favor reason can take them)
+#   246 the largest employer in a state in turmoil, asked to keep the peace before any other labor action (pa4)
+# Later tasks add theirs from 23. No two reasons share a code (test_private_actors_moves.py's ReasonCodeTest).

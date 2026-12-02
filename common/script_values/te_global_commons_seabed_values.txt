@@ -513,6 +513,30 @@ te_seabed_unbuilt_total = {
 	}
 }
 
+# The top-bar alert te_seabed_claims_unused (common/alert_types/te_system_alerts.txt;
+# owner, 2026-11-30): the claims a level of ours could still take, that no
+# level, built or queued, holds. With Build only on local claims ticked, only
+# the basins where we have coast (te_seabed_coast_<basin>, yearly), since a
+# level is queued only in a state whose own basin has a claim to spare. As of
+# the last monthly recording: levels queued since count from the next. An
+# alert's `valid` is read on drawn frames, so this reads variables only, where
+# te_seabed_room walks every state.
+te_seabed_alert_claims = {
+	value = te_seabed_unbuilt_total
+	if = {
+		limit = {
+			has_variable = te_seabed_local_only
+			is_ai = no
+		}
+		value = 0
+		if = { limit = { te_seabed_coast_disp_pacific > 0 } add = te_seabed_unbuilt_disp_pacific }
+		if = { limit = { te_seabed_coast_disp_atlantic > 0 } add = te_seabed_unbuilt_disp_atlantic }
+		if = { limit = { te_seabed_coast_disp_indian > 0 } add = te_seabed_unbuilt_disp_indian }
+		if = { limit = { te_seabed_coast_disp_arctic > 0 } add = te_seabed_unbuilt_disp_arctic }
+		if = { limit = { te_seabed_coast_disp_southern > 0 } add = te_seabed_unbuilt_disp_southern }
+	}
+}
+
 # Country scope. Model: own_claims. Its claims in the basin less those it holds by
 # lease (te_seabed_lease_unused_<basin>) or its subjects passed it
 # (te_seabed_subj_unused_<basin>): only these can be leased out, passed on

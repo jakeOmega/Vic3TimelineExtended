@@ -383,3 +383,131 @@ te_pa.143 = {
 		}
 	}
 }
+
+# The second pass's Concessions track, C5: the petition for investment rights (te_pa_rights_effects.txt; spec § 6.5). A
+# player's country only: an AI government answers in script (te_pa_move_ai_answer, te_pa_ai_lean_rights), its reason
+# on the ledger, and its Grant signs the treaty itself where the engine allows it (te_pa_rights_ai_treaty).
+#
+# te_pa.160  The end of a petition for investment rights (kind rights, code 6), fired by te_pa_move_close once the
+#            move's six months are up and its variables are cleared, so nothing an option does can end it again (plan
+#            Review Focus 3). scope:te_pa_mv_firm the petitioner, scope:te_pa_mv_target the state it would open in,
+#            whose owner is the host. The frame's four options: Take it up (a pledge of three years), Stand aside,
+#            Refuse, and the posture's default. The rights track's third pass (R4): the description says who grants
+#            the rights (scope:te_pa_rp_grantor, the host or, for a subject with no diplomacy of its own, its top
+#            overlord, saved in the immediate) and the reach in a sentence, read as the event fires (te_pa_rp_word_at).
+#
+# Ids from 160, beside the track's ledger block (160-179). It fires undelayed from an effect that has closed the move,
+# and checks te_pa_on.
+
+te_pa.160 = {
+	type = country_event
+	placement = root
+
+	title = te_pa.160.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_pa.160.d_ours
+				trigger = { scope:te_pa_mv_target ?= { owner ?= root } }
+			}
+			triggered_desc = {
+				desc = te_pa.160.d_via
+				trigger = {
+					exists = scope:te_pa_rp_grantor
+					te_pa_rp_via_at = { STATE = scope:te_pa_mv_target }
+				}
+			}
+			triggered_desc = {
+				trigger = { always = yes }
+				desc = te_pa.160.d
+			}
+		}
+		# The reach, one sentence after the description (none for a state of ours): each trigger is one word of
+		# te_pa_rp_word_is, which are exclusive, so one shows.
+		triggered_desc = {
+			trigger = { exists = scope:te_pa_rp_grantor te_pa_rp_word_at = { STATE = scope:te_pa_mv_target WORD = leads } }
+			desc = te_pa.160.d_reach_leads
+		}
+		triggered_desc = {
+			trigger = { exists = scope:te_pa_rp_grantor te_pa_rp_word_at = { STATE = scope:te_pa_mv_target WORD = sheltered } }
+			desc = te_pa.160.d_reach_sheltered
+		}
+		triggered_desc = {
+			trigger = { exists = scope:te_pa_rp_grantor te_pa_rp_word_at = { STATE = scope:te_pa_mv_target WORD = pact } }
+			desc = te_pa.160.d_reach_pact
+		}
+		triggered_desc = {
+			trigger = { exists = scope:te_pa_rp_grantor te_pa_rp_word_at = { STATE = scope:te_pa_mv_target WORD = outranks } }
+			desc = te_pa.160.d_reach_outranks
+		}
+		triggered_desc = {
+			trigger = { exists = scope:te_pa_rp_grantor te_pa_rp_word_at = { STATE = scope:te_pa_mv_target WORD = interest } }
+			desc = te_pa.160.d_reach_interest
+		}
+		triggered_desc = {
+			trigger = { exists = scope:te_pa_rp_grantor te_pa_rp_word_at = { STATE = scope:te_pa_mv_target WORD = peer } }
+			desc = te_pa.160.d_reach_peer
+		}
+		triggered_desc = {
+			trigger = { exists = scope:te_pa_rp_grantor te_pa_rp_word_at = { STATE = scope:te_pa_mv_target WORD = within } }
+			desc = te_pa.160.d_reach_within
+		}
+	}
+	flavor = te_pa.160.f
+
+	event_image = { video = "europenorthamerica_capitalists_meeting" }
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_trade.dds"
+
+	duration = 3
+
+	trigger = {
+		te_pa_on = yes
+		exists = scope:te_pa_mv_firm
+		exists = scope:te_pa_mv_target
+	}
+
+	immediate = {
+		save_scope_as = te_pa_home
+		# Who grants the rights, read now (the third pass's R2), for the description and the options' hovers.
+		clear_saved_scope = te_pa_rp_grantor
+		scope:te_pa_mv_target ?= { te_pa_rp_grantor_save = yes }
+	}
+
+	option = { # Take it up
+		name = te_pa.160.a
+		scope:te_pa_mv_firm = {
+			hidden_effect = { set_variable = { name = te_pa_move_why value = 0 } }
+			te_pa_move_grant = { KIND = rights }
+		}
+		ai_chance = { base = 1 }
+	}
+
+	option = { # Stand aside
+		name = te_pa.160.b
+		scope:te_pa_mv_firm = {
+			hidden_effect = { set_variable = { name = te_pa_move_why value = 0 } }
+			te_pa_move_stand = { KIND = rights }
+		}
+		ai_chance = { base = 1 }
+	}
+
+	option = { # Refuse it
+		name = te_pa.160.c
+		scope:te_pa_mv_firm = {
+			hidden_effect = { set_variable = { name = te_pa_move_why value = 0 } }
+			te_pa_move_refuse = { KIND = rights }
+		}
+		ai_chance = { base = 1 }
+	}
+
+	option = { # As the posture has it
+		name = te_pa.160.e
+		default_option = yes
+		custom_tooltip = te_pa_move_default_tt
+		scope:te_pa_mv_firm = { te_pa_move_default = { KIND = rights } }
+		ai_chance = { base = 3 }
+	}
+}

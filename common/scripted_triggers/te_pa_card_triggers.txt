@@ -1,0 +1,59 @@
+﻿# Private Actors, the state card: the triggers (te_pa_card_effects.txt; the second pass's Task W3, spec
+# docs/superpowers/specs/2026-11-28-private-actors-second-pass-design.md § 6.6, "The state card"). Each reads a line's
+# state as it is made (te_pa_k_add): scope:te_pa_k_st the state, scope:te_pa_k_line_firm its firm, scope:te_pa_k_hq its
+# firm's headquarters' state while one is read (te_pa_hq_state, te_pa_read_seat's).
+
+# State scope. This state is the firm's headquarters'.
+te_pa_k_is_hq = {
+	exists = scope:te_pa_k_hq
+	this = scope:te_pa_k_hq
+}
+
+# State scope. The firm's works or headquarters line stands in this state: its headquarters, or its seat (the works:
+# not the capital for want of a state with its buildings, which draws no line). Both are listed only in a state of the
+# firm's country, and so is every holding line that asks.
+te_pa_k_firm_marked_here = {
+	OR = {
+		te_pa_k_is_hq = yes
+		scope:te_pa_k_line_firm = {
+			NOT = { var:te_pa_seat_fallback ?= 1 }
+			var:te_pa_seat ?= scope:te_pa_k_st
+		}
+	}
+}
+
+# State scope. The firm's foundation's line stands in this state.
+te_pa_k_firm_found_here = {
+	has_variable = te_pa_st_found_str
+	var:te_pa_st_found_str > 0
+	scope:te_pa_k_line_firm = { var:te_pa_found_state ?= scope:te_pa_k_st }
+}
+
+# State scope. The firm's company town's line stands in this state.
+te_pa_k_firm_town_here = {
+	has_variable = te_pa_st_town_str
+	var:te_pa_st_town_str > 0
+	scope:te_pa_k_line_firm = { var:te_pa_town_state ?= scope:te_pa_k_st }
+}
+
+# State scope (scope:te_pa_k_c the country making its cards). A firm of the country holds this state's foundation, so
+# its own walk lists it (te_pa_k_firm_lines).
+te_pa_k_found_claimed = {
+	save_temporary_scope_as = te_pa_k_found_t
+	scope:te_pa_k_c = {
+		any_company = {
+			has_variable = te_pa_init
+			var:te_pa_found_state ?= scope:te_pa_k_found_t
+		}
+	}
+}
+
+# Company scope (scope:te_pa_k_post_st a trading post's state). The firm is the post's: its type's number is the
+# post's (a country establishes a company type once).
+te_pa_k_is_post_firm = {
+	has_variable = te_pa_init
+	has_variable = te_pa_g_type
+	scope:te_pa_k_post_st = { has_variable = te_pa_st_post_type }
+	var:te_pa_g_type >= scope:te_pa_k_post_st.var:te_pa_st_post_type
+	var:te_pa_g_type <= scope:te_pa_k_post_st.var:te_pa_st_post_type
+}
