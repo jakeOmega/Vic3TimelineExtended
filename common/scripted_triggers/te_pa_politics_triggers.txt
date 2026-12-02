@@ -242,7 +242,7 @@ te_pa_has_secret = {
 	OR = {
 		AND = {
 			te_pa_v_cartel > 0
-			var:te_pa_cartel_proven ?= 0
+			NOT = { var:te_pa_cartel_proven ?= 1 }
 		}
 		AND = {
 			te_pa_v_reg > 0

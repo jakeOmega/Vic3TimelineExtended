@@ -162,7 +162,7 @@ te_pa_can_expand = {
 # The cartel's firm (an entry of the country list te_pa_cartels), with scope:te_pa_firm a buyer at its turn: it is
 # another firm, holds an unproven cartel, and makes one of the buyer's two inputs.
 te_pa_cartel_sells_to_buyer = {
-	var:te_pa_cartel_proven ?= 0
+	NOT = { var:te_pa_cartel_proven ?= 1 }
 	te_pa_cartel_makes_buyer_input = yes
 }
 

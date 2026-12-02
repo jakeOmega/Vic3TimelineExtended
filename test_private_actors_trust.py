@@ -550,6 +550,20 @@ class ProofTest(unittest.TestCase):
             "\nte_pa_expose_rolls = {")[1].split("\n}")[0])
         self.assertIn("te_pa_expose_cartel yes", rolls)
 
+    def test_unproven_is_not_proven(self):
+        """A cartel with no mark (a save from before pa7) is unproven, not stranded: every reader of "unproven" takes
+        "not 1", since `var:X ?= 0` is false on an unset X and would keep such a cartel from its quarter's proof, the
+        exposure roll, a buyer's press and a charter's proof alike (the review of #2264)."""
+        for folder in self.FOLDERS:
+            for path in sorted((ROOT / folder).glob("te_pa_*.txt")):
+                text = path.read_text(encoding="utf-8-sig", errors="replace")
+                self.assertNotIn("var:te_pa_cartel_proven ?= 0", text, path.name)
+        effects = (ROOT / TRUST_EFFECTS).read_text(encoding="utf-8-sig")
+        for top in ("te_pa_cartel_quarter", "te_pa_expose_rolls", "te_pa_charter_grant"):
+            with self.subTest(top=top):
+                body = effects.split(f"\n{top} = {{")[1].split("\n}")[0]
+                self.assertIn("NOT = { var:te_pa_cartel_proven ?= 1 }", body)
+
     def test_what_needs_proof(self):
         self.assertEqual(self.tops_with(r"te_pa_holds_proven_cartel yes|te_pa_holds_proven_cartel no"),
                          {"te_pa_case_verdict", "te_pa_levy_quarter", "te_pa_sa_suable", "te_pa_case_pressable",

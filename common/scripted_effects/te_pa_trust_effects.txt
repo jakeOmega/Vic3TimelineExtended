@@ -6,7 +6,9 @@
 #
 # A holding's record (company variables, unset while the firm has none; readers te_pa_v_<h> read unset as 0):
 #   te_pa_cartel 0-100, te_pa_cartel_proven 1 (formed lawful, or proof found) / 0 (unproven: no suit can be
-#     brought; pa7: a cartel itself is always known), te_pa_cartel_mark (the strongest mark the ledger has logged),
+#     brought; pa7: a cartel itself is always known; every reader takes "not 1" for unproven, so a cartel with no
+#     mark, as in a save from before pa7, is proven at its quarter where lawful and found by the roll otherwise),
+#     te_pa_cartel_mark (the strongest mark the ledger has logged),
 #     te_pa_cartel_mult (the rents modifier's multiplier, strength over 100), te_pa_co_bonus (its country's company
 #     throughput bonus as the quarter read it), te_pa_cartel_cut (the cut now, a share) and te_pa_cartel_cut_pts
 #     (the cut modifier's multiplier, in points), te_pa_cartel_applied (its modifiers have been applied once: the
@@ -439,7 +441,7 @@ te_pa_cartel_quarter = {
 		else = {
 			if = {
 				limit = {
-					var:te_pa_cartel_proven ?= 0
+					NOT = { var:te_pa_cartel_proven ?= 1 }
 					te_pa_cartel_lawful = yes
 				}
 				set_variable = { name = te_pa_cartel_proven value = 1 }
@@ -675,7 +677,7 @@ te_pa_expose_rolls = {
 	if = {
 		limit = {
 			te_pa_v_cartel > 0
-			var:te_pa_cartel_proven ?= 0
+			NOT = { var:te_pa_cartel_proven ?= 1 }
 		}
 		random = {
 			chance = te_pa_expose_cartel_value
@@ -1192,7 +1194,7 @@ te_pa_charter_grant = {
 		text = te_pa_charter_grant_tt
 		set_variable = { name = te_pa_charter value = 1 }
 		if = {
-			limit = { var:te_pa_cartel_proven ?= 0 }
+			limit = { NOT = { var:te_pa_cartel_proven ?= 1 } }
 			set_variable = { name = te_pa_cartel_proven value = 1 }
 		}
 		te_pa_conn_set = { TO = te_pa_conn_after_charter WHY = ev }
