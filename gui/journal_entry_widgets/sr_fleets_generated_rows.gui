@@ -40750,6 +40750,17 @@ types sr_fleets_generated_rows_types
 				onclick = "[GetScriptedGui('sr_fleet_set_stance_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)1' ) ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)4' ) ).End )]"
 				tooltip = "[Concatenate( GetScriptedGui('sr_fleet_set_stance_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)1' ) ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)4' ) ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_fleet_set_stance_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)1' ) ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)4' ) ).End ) ) )]"
 			}
+			blockoverride "fp_pursue_button" {
+				enabled = "[GetScriptedGui('sr_fleet_pursue_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)1' ) ).End )]"
+				onclick = "[GetScriptedGui('sr_fleet_pursue_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)1' ) ).End )]"
+				tooltip = "[Concatenate( GetScriptedGui('sr_fleet_pursue_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)1' ) ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_fleet_pursue_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)1' ) ).End ) ) )]"
+			}
+			blockoverride "fp_pursue_on_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_1_pursue'), '(CFixedPoint)1' )]"
+			}
+			blockoverride "fp_pursue_off_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_1_pursue'), '(CFixedPoint)0' )]"
+			}
 			blockoverride "fp_role_war" {
 				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_1_war_value')|0]#! / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_1_war_full_value')|0]"
 			}
@@ -41042,6 +41053,17 @@ types sr_fleets_generated_rows_types
 				enabled = "[GetScriptedGui('sr_fleet_set_stance_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)2' ) ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)4' ) ).End )]"
 				onclick = "[GetScriptedGui('sr_fleet_set_stance_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)2' ) ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)4' ) ).End )]"
 				tooltip = "[Concatenate( GetScriptedGui('sr_fleet_set_stance_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)2' ) ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)4' ) ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_fleet_set_stance_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)2' ) ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)4' ) ).End ) ) )]"
+			}
+			blockoverride "fp_pursue_button" {
+				enabled = "[GetScriptedGui('sr_fleet_pursue_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)2' ) ).End )]"
+				onclick = "[GetScriptedGui('sr_fleet_pursue_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)2' ) ).End )]"
+				tooltip = "[Concatenate( GetScriptedGui('sr_fleet_pursue_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)2' ) ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_fleet_pursue_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)2' ) ).End ) ) )]"
+			}
+			blockoverride "fp_pursue_on_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_2_pursue'), '(CFixedPoint)1' )]"
+			}
+			blockoverride "fp_pursue_off_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_2_pursue'), '(CFixedPoint)0' )]"
 			}
 			blockoverride "fp_role_war" {
 				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_2_war_value')|0]#! / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_2_war_full_value')|0]"
@@ -41336,6 +41358,17 @@ types sr_fleets_generated_rows_types
 				onclick = "[GetScriptedGui('sr_fleet_set_stance_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)3' ) ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)4' ) ).End )]"
 				tooltip = "[Concatenate( GetScriptedGui('sr_fleet_set_stance_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)3' ) ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)4' ) ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_fleet_set_stance_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)3' ) ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)4' ) ).End ) ) )]"
 			}
+			blockoverride "fp_pursue_button" {
+				enabled = "[GetScriptedGui('sr_fleet_pursue_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)3' ) ).End )]"
+				onclick = "[GetScriptedGui('sr_fleet_pursue_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)3' ) ).End )]"
+				tooltip = "[Concatenate( GetScriptedGui('sr_fleet_pursue_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)3' ) ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_fleet_pursue_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)3' ) ).End ) ) )]"
+			}
+			blockoverride "fp_pursue_on_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_3_pursue'), '(CFixedPoint)1' )]"
+			}
+			blockoverride "fp_pursue_off_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_3_pursue'), '(CFixedPoint)0' )]"
+			}
 			blockoverride "fp_role_war" {
 				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_3_war_value')|0]#! / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_3_war_full_value')|0]"
 			}
@@ -41628,6 +41661,17 @@ types sr_fleets_generated_rows_types
 				enabled = "[GetScriptedGui('sr_fleet_set_stance_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)4' ) ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)4' ) ).End )]"
 				onclick = "[GetScriptedGui('sr_fleet_set_stance_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)4' ) ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)4' ) ).End )]"
 				tooltip = "[Concatenate( GetScriptedGui('sr_fleet_set_stance_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)4' ) ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)4' ) ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_fleet_set_stance_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)4' ) ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)4' ) ).End ) ) )]"
+			}
+			blockoverride "fp_pursue_button" {
+				enabled = "[GetScriptedGui('sr_fleet_pursue_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)4' ) ).End )]"
+				onclick = "[GetScriptedGui('sr_fleet_pursue_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)4' ) ).End )]"
+				tooltip = "[Concatenate( GetScriptedGui('sr_fleet_pursue_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)4' ) ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_fleet_pursue_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)4' ) ).End ) ) )]"
+			}
+			blockoverride "fp_pursue_on_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_4_pursue'), '(CFixedPoint)1' )]"
+			}
+			blockoverride "fp_pursue_off_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_4_pursue'), '(CFixedPoint)0' )]"
 			}
 			blockoverride "fp_role_war" {
 				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_4_war_value')|0]#! / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_4_war_full_value')|0]"
@@ -41922,6 +41966,17 @@ types sr_fleets_generated_rows_types
 				onclick = "[GetScriptedGui('sr_fleet_set_stance_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)5' ) ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)4' ) ).End )]"
 				tooltip = "[Concatenate( GetScriptedGui('sr_fleet_set_stance_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)5' ) ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)4' ) ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_fleet_set_stance_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)5' ) ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)4' ) ).End ) ) )]"
 			}
+			blockoverride "fp_pursue_button" {
+				enabled = "[GetScriptedGui('sr_fleet_pursue_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)5' ) ).End )]"
+				onclick = "[GetScriptedGui('sr_fleet_pursue_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)5' ) ).End )]"
+				tooltip = "[Concatenate( GetScriptedGui('sr_fleet_pursue_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)5' ) ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_fleet_pursue_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)5' ) ).End ) ) )]"
+			}
+			blockoverride "fp_pursue_on_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_5_pursue'), '(CFixedPoint)1' )]"
+			}
+			blockoverride "fp_pursue_off_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_5_pursue'), '(CFixedPoint)0' )]"
+			}
 			blockoverride "fp_role_war" {
 				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_5_war_value')|0]#! / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_5_war_full_value')|0]"
 			}
@@ -42214,6 +42269,17 @@ types sr_fleets_generated_rows_types
 				enabled = "[GetScriptedGui('sr_fleet_set_stance_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)6' ) ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)4' ) ).End )]"
 				onclick = "[GetScriptedGui('sr_fleet_set_stance_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)6' ) ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)4' ) ).End )]"
 				tooltip = "[Concatenate( GetScriptedGui('sr_fleet_set_stance_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)6' ) ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)4' ) ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_fleet_set_stance_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)6' ) ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)4' ) ).End ) ) )]"
+			}
+			blockoverride "fp_pursue_button" {
+				enabled = "[GetScriptedGui('sr_fleet_pursue_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)6' ) ).End )]"
+				onclick = "[GetScriptedGui('sr_fleet_pursue_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)6' ) ).End )]"
+				tooltip = "[Concatenate( GetScriptedGui('sr_fleet_pursue_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)6' ) ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_fleet_pursue_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)6' ) ).End ) ) )]"
+			}
+			blockoverride "fp_pursue_on_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_6_pursue'), '(CFixedPoint)1' )]"
+			}
+			blockoverride "fp_pursue_off_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_6_pursue'), '(CFixedPoint)0' )]"
 			}
 			blockoverride "fp_role_war" {
 				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_6_war_value')|0]#! / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_6_war_full_value')|0]"
@@ -42508,6 +42574,17 @@ types sr_fleets_generated_rows_types
 				onclick = "[GetScriptedGui('sr_fleet_set_stance_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)7' ) ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)4' ) ).End )]"
 				tooltip = "[Concatenate( GetScriptedGui('sr_fleet_set_stance_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)7' ) ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)4' ) ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_fleet_set_stance_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)7' ) ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)4' ) ).End ) ) )]"
 			}
+			blockoverride "fp_pursue_button" {
+				enabled = "[GetScriptedGui('sr_fleet_pursue_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)7' ) ).End )]"
+				onclick = "[GetScriptedGui('sr_fleet_pursue_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)7' ) ).End )]"
+				tooltip = "[Concatenate( GetScriptedGui('sr_fleet_pursue_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)7' ) ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_fleet_pursue_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)7' ) ).End ) ) )]"
+			}
+			blockoverride "fp_pursue_on_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_7_pursue'), '(CFixedPoint)1' )]"
+			}
+			blockoverride "fp_pursue_off_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_7_pursue'), '(CFixedPoint)0' )]"
+			}
 			blockoverride "fp_role_war" {
 				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_7_war_value')|0]#! / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_7_war_full_value')|0]"
 			}
@@ -42801,6 +42878,17 @@ types sr_fleets_generated_rows_types
 				onclick = "[GetScriptedGui('sr_fleet_set_stance_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)8' ) ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)4' ) ).End )]"
 				tooltip = "[Concatenate( GetScriptedGui('sr_fleet_set_stance_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)8' ) ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)4' ) ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_fleet_set_stance_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)8' ) ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)4' ) ).End ) ) )]"
 			}
+			blockoverride "fp_pursue_button" {
+				enabled = "[GetScriptedGui('sr_fleet_pursue_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)8' ) ).End )]"
+				onclick = "[GetScriptedGui('sr_fleet_pursue_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)8' ) ).End )]"
+				tooltip = "[Concatenate( GetScriptedGui('sr_fleet_pursue_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)8' ) ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_fleet_pursue_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)8' ) ).End ) ) )]"
+			}
+			blockoverride "fp_pursue_on_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_8_pursue'), '(CFixedPoint)1' )]"
+			}
+			blockoverride "fp_pursue_off_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_8_pursue'), '(CFixedPoint)0' )]"
+			}
 			blockoverride "fp_role_war" {
 				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_8_war_value')|0]#! / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_8_war_full_value')|0]"
 			}
@@ -43093,6 +43181,17 @@ types sr_fleets_generated_rows_types
 				enabled = "[GetScriptedGui('sr_fleet_set_stance_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)9' ) ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)4' ) ).End )]"
 				onclick = "[GetScriptedGui('sr_fleet_set_stance_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)9' ) ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)4' ) ).End )]"
 				tooltip = "[Concatenate( GetScriptedGui('sr_fleet_set_stance_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)9' ) ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)4' ) ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_fleet_set_stance_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)9' ) ).AddScope( 'pick', MakeScopeValue( '(CFixedPoint)4' ) ).End ) ) )]"
+			}
+			blockoverride "fp_pursue_button" {
+				enabled = "[GetScriptedGui('sr_fleet_pursue_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)9' ) ).End )]"
+				onclick = "[GetScriptedGui('sr_fleet_pursue_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)9' ) ).End )]"
+				tooltip = "[Concatenate( GetScriptedGui('sr_fleet_pursue_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)9' ) ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_fleet_pursue_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)9' ) ).End ) ) )]"
+			}
+			blockoverride "fp_pursue_on_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_9_pursue'), '(CFixedPoint)1' )]"
+			}
+			blockoverride "fp_pursue_off_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_9_pursue'), '(CFixedPoint)0' )]"
 			}
 			blockoverride "fp_role_war" {
 				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_9_war_value')|0]#! / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_9_war_full_value')|0]"

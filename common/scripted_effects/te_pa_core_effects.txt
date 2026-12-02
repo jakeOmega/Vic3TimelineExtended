@@ -399,6 +399,69 @@ te_pa_read_position = {
 	set_variable = { name = te_pa_cycle value = { value = 0 owner = { add = te_pa_cycle_value } } }
 }
 
+# Company scope, the turn (te_pa_read_power, after te_pa_gen_hq_find: scope:te_pa_hq its headquarters where found).
+# Its owners' group, a part of the split of its money (pa7, te_pa_cm_pick; the owner, 2026-12-02: "Ideally, the owner
+# bit could be from the owners in the company headquarters building, since capitalists can sometimes favor an IG other
+# than industrialists", and of the fallbacks: "a better fallback, if it is possible, is the owning pop type's political
+# leanings in the state (if possible) or country in question, rather than their usual in an abstract sense").
+# Neither the owners' own leanings nor their kind's in the state or the country can be read in script: a pop leads to
+# no interest group, an interest group's pops (every_scope_pop in its scope) are every pop with any pull toward it,
+# each at its full size (the 1900 soak's save lists 88% of its pops under two groups or more), and no trigger splits a
+# state's or a country's political strength by kind and group at once. So the read is the owners' kind's usual group,
+# the fourth of the owner's five steps: the aristocrats where its headquarters employs more of them than of
+# capitalists (Landowners), else the capitalists where it employs any (Industrialists), else its bureaucrats
+# (Intelligentsia), shopkeepers (Petty Bourgeoisie) or clergy (Devout); each kind's largest pull in vanilla's interest
+# groups, and the kinds that hold an headquarters' shares (the aristocrats and capitalists hold as many as each other
+# where both do, so the more numerous leads). In the 1900 save this names the group the owners favor most for 103 of
+# 111 headquarters; the eight it misses are capitalists who favor the Trade Unions, the Petty Bourgeoisie or the Rural
+# Folk. With no headquarters, or no owners in it, te_pa_own_ig is removed and the split takes its executive's group
+# in its place (the fifth step). The read holds until the next turn, a year at most (te_pa_turn_months).
+# te_pa_debug_own_read checks once a game that the walk finds the pops a staffed headquarters employs.
+te_pa_own_read = {
+	te_pa_drop = { VAR = te_pa_own_ig }
+	clear_saved_scope = te_pa_own_found
+	if = {
+		limit = { exists = scope:te_pa_hq }
+		set_variable = { name = te_pa_own_cap value = te_pa_own_cap_n }
+		set_variable = { name = te_pa_own_ari value = te_pa_own_ari_n }
+		owner = {
+			if = {
+				limit = {
+					scope:te_pa_firm = {
+						var:te_pa_own_ari > 0
+						var:te_pa_own_ari > var:te_pa_own_cap
+					}
+				}
+				ig:ig_landowners ?= { save_scope_as = te_pa_own_found }
+			}
+			else_if = {
+				limit = { scope:te_pa_firm = { var:te_pa_own_cap > 0 } }
+				ig:ig_industrialists ?= { save_scope_as = te_pa_own_found }
+			}
+			else_if = {
+				limit = { scope:te_pa_hq = { te_pa_hq_employs = { TYPE = bureaucrats } } }
+				ig:ig_intelligentsia ?= { save_scope_as = te_pa_own_found }
+			}
+			else_if = {
+				limit = { scope:te_pa_hq = { te_pa_hq_employs = { TYPE = shopkeepers } } }
+				ig:ig_petty_bourgeoisie ?= { save_scope_as = te_pa_own_found }
+			}
+			else_if = {
+				limit = { scope:te_pa_hq = { te_pa_hq_employs = { TYPE = clergymen } } }
+				ig:ig_devout ?= { save_scope_as = te_pa_own_found }
+			}
+		}
+		te_pa_debug_own_read = yes
+		if = {
+			limit = { exists = scope:te_pa_own_found }
+			set_variable = { name = te_pa_own_ig value = scope:te_pa_own_found }
+			clear_saved_scope = te_pa_own_found
+		}
+		remove_variable = te_pa_own_cap
+		remove_variable = te_pa_own_ari
+	}
+}
+
 # Market Power (second pass §§ 6.2, 6.4; the values are te_pa_core_values.txt's). The firm's own headquarters is
 # looked for first in the state the last turn found it in, while that state stays in the country (te_pa_hq_state as
 # scope:te_pa_hq_seat, a few buildings), then in every building of its home country (te_pa_gen_hq_find, generated:
@@ -421,6 +484,8 @@ te_pa_read_power = {
 		var:te_pa_hq_state = { save_scope_as = te_pa_hq_seat }
 	}
 	te_pa_gen_hq_find = yes
+	# pa7: its owners' group, read where its headquarters is found (the split of its money, te_pa_cm_pick).
+	te_pa_own_read = yes
 	if = {
 		limit = { exists = scope:te_pa_hq }
 		set_variable = { name = te_pa_own_levels value = te_pa_gen_own_levels }
@@ -580,7 +645,7 @@ te_pa_read_seat = {
 
 # An AI country's posture toward the firm, derived each turn (§ 12.1): Favored when the executive's interest group
 # is in government or the antitrust law is Dirigiste Policy; Restrained when that group is marginalized, or under
-# Antitrust Enforcement while the firm holds a cartel the state knows of (a secret one it can't see); Tolerated
+# Antitrust Enforcement while the firm holds a cartel (pa7: always known, proven or not); Tolerated
 # otherwise. A player's posture is the player's
 # (Task 3's control). A change goes in the ledger (verbs 14-16).
 te_pa_ai_posture = {
@@ -601,7 +666,7 @@ te_pa_ai_posture = {
 					var:te_pa_ig_marginal ?= 1
 					AND = {
 						scope:te_pa_home = { has_law = law_type:law_trust_busting }
-						te_pa_holds_known_cartel = yes
+						te_pa_holds_cartel = yes
 					}
 				}
 			}
@@ -788,7 +853,7 @@ te_pa_accrue = {
 # (second pass § 6.7; the owner's four sources of 2026-11-29: the political climate, employment, wages and the price of
 # its good, beside the cartel's and the company town's), each to its own variable, which te_pa_stand_neutral_now sums
 # and the row copies (te_pa_r_sn_<term>), with the foundation's floor beside them. Each reads only what the state
-# knows (a secret cartel moves nothing). The wage term reads the share its last turn measured (te_pa_wage_read); the
+# knows (a cartel is always known, pa7). The wage term reads the share its last turn measured (te_pa_wage_read); the
 # rest are read now. Values: te_pa_core_values.txt, te_pa_sn_<term>_value.
 te_pa_stand_terms_write = {
 	set_variable = { name = te_pa_sn_cartel value = te_pa_sn_cartel_value }
@@ -1030,25 +1095,20 @@ te_pa_row_sync = {
 	if = {
 		limit = { te_pa_is_ma = no }
 		# The holdings as the state knows them (Task 4, § 4.6: a secret holding shows nowhere under its firm's name, so
-		# its strength reads 0 on the row until it is exposed), and whether the cartel is lawful.
-		set_variable = { name = te_pa_cartel_shown value = te_pa_cartel_shown_value }
+		# its strength reads 0 on the row until it is exposed: the captured regulator; a cartel is always known, pa7,
+		# and the row copies its own figures), and whether the cartel is lawful.
 		set_variable = { name = te_pa_reg_shown value = te_pa_reg_shown_value }
-		# Second pass § 6.3: the cartel's and the regulator's ceiling, price, upkeep and state, as the state knows them.
-		set_variable = { name = te_pa_cartel_ceil_shown value = te_pa_cartel_ceil_shown_value }
-		set_variable = { name = te_pa_cartel_price_shown value = te_pa_cartel_price_shown_value }
-		set_variable = { name = te_pa_cartel_upk_shown value = te_pa_cartel_upk_shown_value }
-		set_variable = { name = te_pa_cartel_st_shown value = te_pa_cartel_st_shown_value }
+		# Second pass § 6.3: the regulator's ceiling, price, upkeep and state, as the state knows them.
 		set_variable = { name = te_pa_reg_ceil_shown value = te_pa_reg_ceil_shown_value }
 		set_variable = { name = te_pa_reg_price_shown value = te_pa_reg_price_shown_value }
 		set_variable = { name = te_pa_reg_upk_shown value = te_pa_reg_upk_shown_value }
 		set_variable = { name = te_pa_reg_st_shown value = te_pa_reg_st_shown_value }
-		# The QoL pass's holding deltas: the cartel's and the regulator's trend as the state knows them, unset while secret
-		# or not yet measured (te_pa_strength_trend), as every holding's is on the row.
-		te_pa_trend_shown = { H = cartel }
+		# The QoL pass's holding deltas: the regulator's trend as the state knows it, unset while secret or not yet
+		# measured (te_pa_strength_trend), as every holding's is on the row.
 		te_pa_trend_shown = { H = reg }
 		set_variable = { name = te_pa_cartel_open value = te_pa_cartel_open_value }
-		# Second pass: the year's retained earnings and rents as the state knows them (a secret cartel's rents show as
-		# retained earnings).
+		# Second pass: the year's retained earnings and rents, and a concession kept quietly's share of the
+		# concessions' as the state knows it (pa7: a cartel's rents always show as rents).
 		set_variable = { name = te_pa_inc_ret_shown value = te_pa_inc_ret_shown_value }
 		set_variable = { name = te_pa_inc_rent_shown value = te_pa_inc_rent_shown_value }
 		set_variable = { name = te_pa_inc_conc_shown value = te_pa_inc_conc_shown_value }
@@ -1221,10 +1281,21 @@ te_pa_row_sync = {
 			# Its side on it (issue #2188: against a law that would outlaw its cartel), as the counts read it.
 			te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_g_law_side_enacting TO = te_pa_r_stance_enacting }
 			te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_g_law_enacting_law TO = te_pa_r_enacting_law }
-			# Holdings' strengths, 0 until the tasks that build them (Tasks 4 to 9) set their variables. The cartel's and
-			# the regulator's as the state knows them (0 while secret).
-			te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_cartel_shown TO = te_pa_r_cartel }
+			# Holdings' strengths, 0 until the tasks that build them (Tasks 4 to 9) set their variables. The regulator's
+			# as the state knows it (0 while secret); the cartel's always (pa7: a cartel is always known), with whether
+			# the state can prove it (te_pa_cartel_proven: 0 unproven, so no suit can be brought), its cut now, the
+			# company throughput bonus its quarter sized the cut by and the ratio its rents follow (te_pa_trust_values.txt
+			# § The cut).
+			te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_cartel TO = te_pa_r_cartel }
 			te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_cartel_open TO = te_pa_r_cartel_open }
+			te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_cartel_proven TO = te_pa_r_cartel_proven }
+			te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_cartel_cut TO = te_pa_r_cartel_cut }
+			te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_co_bonus TO = te_pa_r_co_bonus }
+			te_pa_drop = { VAR = te_pa_r_cartel_ratio }
+			if = {
+				limit = { scope:te_pa_sync_firm = { has_variable = te_pa_cartel_ratio } }
+				set_variable = { name = te_pa_r_cartel_ratio value = scope:te_pa_sync_firm.var:te_pa_cartel_ratio }
+			}
 			te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_reg_shown TO = te_pa_r_reg }
 			te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_press TO = te_pa_r_press }
 			te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_town TO = te_pa_r_town }
@@ -1232,11 +1303,11 @@ te_pa_row_sync = {
 			te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_found TO = te_pa_r_found }
 			te_pa_copy_scope = { FIRM = te_pa_sync_firm FROM = te_pa_found_state TO = te_pa_r_found_state }
 			# Second pass § 6.3: each holding's ceiling, next point's price, upkeep a quarter and state (0 sound, 1 unpaid,
-			# 2 above its ceiling); the cartel's and the regulator's as the state knows them (0 while secret).
-			te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_cartel_ceil_shown TO = te_pa_r_cartel_ceil }
-			te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_cartel_price_shown TO = te_pa_r_cartel_price }
-			te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_cartel_upk_shown TO = te_pa_r_cartel_upk }
-			te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_cartel_st_shown TO = te_pa_r_cartel_st }
+			# 2 above its ceiling); the regulator's as the state knows them (0 while secret).
+			te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_cartel_ceil TO = te_pa_r_cartel_ceil }
+			te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_cartel_price TO = te_pa_r_cartel_price }
+			te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_cartel_upk TO = te_pa_r_cartel_upk }
+			te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_cartel_st TO = te_pa_r_cartel_st }
 			te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_reg_ceil_shown TO = te_pa_r_reg_ceil }
 			te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_reg_price_shown TO = te_pa_r_reg_price }
 			te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_reg_upk_shown TO = te_pa_r_reg_upk }
@@ -1259,9 +1330,9 @@ te_pa_row_sync = {
 			te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_lab_upk TO = te_pa_r_lab_upk }
 			te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_lab_st TO = te_pa_r_lab_st }
 			# The QoL pass's holding deltas: each holding's trend, the change a year at its last quarter's pace
-			# (te_pa_strength_trend); the cartel's and the regulator's as the state knows them.
+			# (te_pa_strength_trend); the regulator's as the state knows it.
 			# Unset on the row until a quarter on this build has measured it, so the card can say "not read yet".
-			te_pa_copy_scope = { FIRM = te_pa_sync_firm FROM = te_pa_cartel_dy_shown TO = te_pa_r_cartel_dy }
+			te_pa_copy_scope = { FIRM = te_pa_sync_firm FROM = te_pa_cartel_dy TO = te_pa_r_cartel_dy }
 			te_pa_copy_scope = { FIRM = te_pa_sync_firm FROM = te_pa_reg_dy_shown TO = te_pa_r_reg_dy }
 			te_pa_copy_scope = { FIRM = te_pa_sync_firm FROM = te_pa_press_dy TO = te_pa_r_press_dy }
 			te_pa_copy_scope = { FIRM = te_pa_sync_firm FROM = te_pa_found_dy TO = te_pa_r_found_dy }
@@ -1609,14 +1680,14 @@ te_pa_view_drop_firm = {
 
 # Company scope (te_pa_row_sync). The Watch line on the firm's page (the QoL pass's foreshadowing): what is near enough
 # a line to change at its next turn or quarter, each read from what the state knows, so nothing secret is foretold (a
-# secret cartel has no floor to near, a concession kept quietly is not its most troubled, a move is foretold only once
+# concession kept quietly is not its most troubled, a move is foretold only once
 # its terms are the state's to see). Each 0 when it does not apply.
 #   te_pa_watch_goal      the goal that may take the held goal's place (1-8): the best other goal with a pressure,
 #                         when next turn's margin (te_pa_watch_goal_margin_value: the held goal's pressure times its
 #                         weight plus the bonus for being held, less the other's) is within what next turn's chance
 #                         alone can swing (te_pa_watch_goal_line, twice te_pa_goal_chance)
 #   te_pa_watch_goal_gap  that margin
-#   te_pa_watch_cartel    1: a cartel the state knows of, with no charter, whose Market Power is below the line a cartel
+#   te_pa_watch_cartel    1: a cartel (always known, pa7), with no charter, whose Market Power is below the line a cartel
 #                         forms at, so within te_pa_cartel_end_margin of the floor it ends below
 #   te_pa_watch_cartel_floor  that floor, in points (Market Power x 100)
 #   te_pa_watch_relief    1: seeking Survival at a score of te_pa_relief_score or more for one turn of the
@@ -1663,7 +1734,7 @@ te_pa_watch_write = {
 	set_variable = { name = te_pa_watch_cartel_floor value = 0 }
 	if = {
 		limit = {
-			te_pa_holds_known_cartel = yes
+			te_pa_holds_cartel = yes
 			NOT = { has_variable = te_pa_charter }
 			te_pa_v_power < te_pa_cartel_threshold_value
 		}
@@ -1710,7 +1781,8 @@ te_pa_watch_goal_try = {
 }
 
 # Company scope (te_pa_row_sync). Holding H's trend as the state knows it, te_pa_<h>_dy_shown: unset while the holding
-# is secret (te_pa_<h>_known not 1: the cartel and the captured regulator) or its trend not yet measured.
+# is secret (te_pa_<h>_known not 1: the captured regulator; a cartel is always known, pa7) or its trend not yet
+# measured.
 te_pa_trend_shown = {
 	te_pa_drop = { VAR = te_pa_$H$_dy_shown }
 	if = {
@@ -2243,6 +2315,11 @@ te_pa_clear_firm = {
 		if = {
 			limit = { te_pa_on = yes }
 			te_pa_ov_refresh = yes
+			# The Politics section's patrons read again without it (its records went with te_pa_politics_clear), so no
+			# row names a firm that has gone (review, 2026-12-02): every path that clears a firm comes here (the
+			# engine's on_company_disbanded, te_pa_company_disbanded, and the mod's own removals,
+			# te_pa_clear_before_removal).
+			te_pa_pol_refresh = yes
 		}
 	}
 }

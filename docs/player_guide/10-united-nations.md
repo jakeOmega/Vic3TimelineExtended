@@ -739,7 +739,8 @@ serves in every peacekeeping and Stabilization mission as one more contributor,
 and those missions no longer lapse unstaffed or fail when the last contingent
 goes home. It costs a tenth of the UN's budget. At Supranational, a war goal a
 member adds against a country hosting such a mission, in a play it started, is
-struck as soon as it is added. A goal of the same kind that the member holds
+struck as soon as it is added, and so is one to free or take one of that
+country's subjects. A goal of the same kind that the member holds
 against another country in that play may be struck with it, and the infamy
 surcharge paid for that goal is given back. Three kinds of goal are not struck
 but pay the doubled surcharge instead: the goal the play opens with, another

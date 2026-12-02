@@ -328,8 +328,8 @@ amendment_petition_events.3 = {
 # ======================================================================
 #  4 – Too Large to Break  (National Champion Exemption)
 #  Hard times under an antitrust law; the Industrialists ask that the
-#  nation's companies be spared. With Private Actors on, a known cartel
-#  qualifies the country as hard times do, and the petition is the
+#  nation's companies be spared. With Private Actors on, a cartel (always
+#  known) qualifies the country as hard times do, and the petition is the
 #  largest such cartel's firm's (scope:petition_firm, named in .d_firm;
 #  spec § 6.7, plan Task 4b). Its timing is still the yearly roll.
 # ======================================================================
@@ -368,7 +368,7 @@ amendment_petition_events.4 = {
 		num_companies >= 1
 		OR = {
 			te_ap_economy_faltering = yes
-			te_pa_holds_known_cartels = yes
+			te_pa_holds_cartels = yes
 			# Private Actors: a firm the state has rescued twice (§ 11.4).
 			te_pa_holds_twice_rescued = yes
 		}

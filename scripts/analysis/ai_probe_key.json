@@ -3335,7 +3335,7 @@
   ],
   "23": [
    "outcome",
-   "is exposed as a cartel's author"
+   "is caught: proof found of its cartel"
   ],
   "24": [
    "outcome",
@@ -3359,7 +3359,7 @@
   ],
   "29": [
    "routine",
-   "pays to expose a cartel"
+   "pays to find proof against a cartel"
   ],
   "30": [
    "declared",
@@ -3851,11 +3851,7 @@
   ],
   "230": [
    "routine",
-   "undercuts a rival's known cartel"
-  ],
-  "231": [
-   "routine",
-   "undercuts a secret cartel"
+   "undercuts a rival's cartel"
   ],
   "232": [
    "routine",

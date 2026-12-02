@@ -233,8 +233,8 @@ class FullColoniesGateTest(unittest.TestCase):
         # orders and the modes took the pause's place (sr_sc_order_sgui, sr_sc_mode_sgui, 2026-11-25);
         # 23 with Engage / Avoid (sr_fleet_avoid_sgui, 2026-11-25 design § 2.9); 24 with the
         # stances in its place, the card's step and the page's four (sr_fleet_stance_sgui,
-        # sr_fleet_set_stance_sgui, § 5.1)
-        self.assertEqual(len(names), 24)
+        # sr_fleet_set_stance_sgui, § 5.1); 25 with Pursue (sr_fleet_pursue_sgui, § 6)
+        self.assertEqual(len(names), 25)
         for name in names:
             with self.subTest(sgui=name):
                 self.assertIn("sr_colonies_full_enabled = yes", _block(sguis, name))

@@ -118,18 +118,14 @@ class SmallChartedFirmTest(unittest.TestCase):
         side = flat(block(GEN_VALUES, f"te_pa_gen_side_{self.LAW}"))
         self.assertEqual(side, f"te_pa_gen_side_{self.LAW} = {{ value = te_pa_gen_stance_{self.LAW} "
                                f"if = {{ limit = {{ te_pa_gen_outlaws_cartel_{self.LAW} = yes }} "
-                               f"max = {cfg.CARTEL_SIDE_SECRET} "
-                               f"if = {{ limit = {{ var:te_pa_cartel_known ?= 1 }} max = {cfg.CARTEL_SIDE} }} }}")
-        # its side, worked: the stance +1 held to at most -2 where the state knows of the cartel (a chartered one always
-        # is: te_pa_charter_grant sets te_pa_cartel_known)
+                               f"max = {cfg.CARTEL_SIDE} }}")
+        # its side, worked: the stance +1 held to at most -2 for every cartel the law would outlaw. pa7: a cartel is
+        # always known (only the proof a suit needs can be missing), so the side, shown on the law's tooltip and the
+        # row, gives nothing away, and the old neutral cap for a cartel the state did not know of is gone.
         self.assertEqual(min(stance_of(self.LAW, {"small"}), cfg.CARTEL_SIDE), -2)
-        self.assertIn("set_variable = { name = te_pa_cartel_known value = 1 }",
-                      flat(block("common/scripted_effects/te_pa_trust_effects.txt", "te_pa_charter_grant")))
         self.assertLess(cfg.CARTEL_SIDE, 0)
-        # and to neutral where it does not: the side is shown, and against would give a secret cartel away, while
-        # for would have the firm back the law that ends it (a review's finding, 2026-11-30)
-        self.assertEqual(min(stance_of(self.LAW, {"small"}), cfg.CARTEL_SIDE_SECRET), 0)
-        self.assertEqual(cfg.CARTEL_SIDE_SECRET, 0)
+        self.assertFalse(hasattr(cfg, "CARTEL_SIDE_SECRET"))
+        self.assertNotIn("te_pa_cartel_known", side)
         self.assertIn(f"is_enacting_law = law_type:{self.LAW} }} }} value = te_pa_gen_side_{self.LAW} }}",
                       flat(block(GEN_VALUES, "te_pa_gen_side_enacting")))
 
@@ -220,7 +216,7 @@ class ChartedCartelTest(unittest.TestCase):
         self.assertTrue(threatened("law_dirigisme", charter=False, lawful=True))
         self.assertFalse(threatened("law_dirigisme", charter=False, lawful=True, favored=True))
         self.assertFalse(threatened("law_laissez_faire", charter=False, lawful=True))
-        # an unlawful (secret) cartel is no lawful kind's: the law in force has outlawed it already
+        # an unlawful cartel (proven or not) is no lawful kind's: the law in force has outlawed it already
         self.assertFalse(threatened("law_trust_busting", charter=False, lawful=False))
 
     def test_the_generated_triggers_carry_the_tests(self):

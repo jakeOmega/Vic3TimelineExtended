@@ -24,15 +24,57 @@ te_pa_sc_size_gap = {
 # from the cut, and the reads (te_pa_debug_rents_arm / _read).
 te_pa_sc_rents_min = -0.01
 te_pa_sc_rents_tolerance = 0.002
+# cartel_co_bonus (pa7): vanilla's base_values line of country_company_throughput_bonus_add, the most its
+# prestige_ranking line adds outside the top ten (0.1, times 1 - rank / count there), the define's top ten
+# (TOP_PRESTIGE_RANK_BONUS_THRESHOLD), the antitrust laws' step (Guilds and Chartered Monopolies and Freedom of Contract
+# -0.1, Antitrust Enforcement and Regulated Utilities +0.1), and the room a fixed-point read may sit under the low end.
+# Each held to vanilla's files and the mod's laws by test_private_actors_trust.py.
+te_pa_sc_cob_base = 0.1
+te_pa_sc_cob_rank_most = 0.1
+te_pa_sc_cob_top = 10
+te_pa_sc_cob_law_step = 0.1
+te_pa_sc_cob_slack = 0.001
+# Country scope: the antitrust law's term.
+te_pa_sc_cob_law_value = {
+	value = 0
+	if = {
+		limit = {
+			OR = {
+				has_law = law_type:law_guilds_chartered_monopolies
+				has_law = law_type:law_freedom_of_contract
+			}
+		}
+		subtract = te_pa_sc_cob_law_step
+	}
+	else_if = {
+		limit = {
+			OR = {
+				has_law = law_type:law_trust_busting
+				has_law = law_type:law_regulated_utilities
+			}
+		}
+		add = te_pa_sc_cob_law_step
+	}
+}
+# Country scope: the range a qualifying country's read must lie in, [low, high).
+te_pa_sc_cob_low_value = {
+	value = te_pa_sc_cob_base
+	add = te_pa_sc_cob_law_value
+	subtract = te_pa_sc_cob_slack
+}
+te_pa_sc_cob_high_value = {
+	value = te_pa_sc_cob_base
+	add = te_pa_sc_cob_law_value
+	add = te_pa_sc_cob_rank_most
+}
 
-# Company scope. The cut the firm's cartel asks of each of its building types: minus te_pa_gen_cartel_cut times its
-# multiplier.
+# Company scope. The cut the firm's cartel asks of each of its building types: minus the cut its quarter applied
+# (te_pa_cartel_cut, the company bonus at most the cap, times the strength over 100: te_pa_trust_values.txt).
 te_pa_sc_rents_want_value = {
 	value = 0
 	if = {
-		limit = { has_variable = te_pa_cartel_mult }
-		value = var:te_pa_cartel_mult
-		multiply = te_pa_gen_cartel_cut
+		limit = { has_variable = te_pa_cartel_cut }
+		value = var:te_pa_cartel_cut
 		multiply = -1
 	}
 }
@@ -253,5 +295,29 @@ te_pa_sc_wg_share_value = {
 		}
 		value = 1
 		subtract = { value = global_var:te_pa_sc_wg_pr divide = global_var:te_pa_sc_wg_va }
+	}
+}
+
+# owners_read (pa7, te_pa_debug_own_read): everyone a headquarters employs (its state's pops that work there, by size),
+# and its occupancy, in the firm's scope with scope:te_pa_hq saved.
+te_pa_sc_own_pops_value = {
+	value = 0
+	if = {
+		limit = { exists = scope:te_pa_hq }
+		scope:te_pa_hq = {
+			state = {
+				every_scope_pop = {
+					limit = { workplace ?= { this = scope:te_pa_hq } }
+					add = total_size
+				}
+			}
+		}
+	}
+}
+te_pa_sc_own_occ_value = {
+	value = 0
+	if = {
+		limit = { exists = scope:te_pa_hq }
+		scope:te_pa_hq = { add = occupancy }
 	}
 }

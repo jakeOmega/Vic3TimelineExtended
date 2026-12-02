@@ -61,9 +61,10 @@ class _FxWorld(_Fx):
         self.saved = {}
 
     # -- fixtures --------------------------------------------------------------
-    def fleet(self, tag, n, loc, drive=1, posture=1, avoid=False, stance=None, **roles):
+    def fleet(self, tag, n, loc, drive=1, posture=1, avoid=False, stance=None, pursue=False, **roles):
         """Slot n of tag at loc, each role (now, full) or now; its stance 1 to 4
-        (avoid=True is 1, Avoid; none is Engage)."""
+        (avoid=True is 1, Avoid; none is Engage); pursue=True its Pursue order
+        on (§ 6; off, a new fleet's, unless set)."""
         v = self.world[tag]
         v[f"sr_fl_{n}_loc"] = _fxn(CODE[loc])
         total = 0
@@ -75,6 +76,8 @@ class _FxWorld(_Fx):
         v[f"sr_fl_{n}_posture"] = _fxn(posture)
         if avoid or stance:
             v[f"sr_fl_{n}_stance"] = _fxn(stance or 1)
+        if pursue:
+            v[f"sr_fl_{n}_pursue"] = _FX_SCALE   # value = yes
         # What sr_loc_rebuild sets (stubbed): the country's strength there.
         v[f"sr_fl_at_{loc}"] = v.get(f"sr_fl_at_{loc}", 0) + _fxn(total)
 
@@ -471,6 +474,25 @@ class ReviewFixesTest(unittest.TestCase):
         self.assertNotIn("sr_bt_broken_logged", w.globals)
         self.assertNotIn("sr_bt_ok_logged", w.globals)
 
+    def test_a_fleet_destroyed_no_longer_counts_as_paired(self):
+        """A fleet destroyed keeps the pair mark of its last step (sr_bt_engaged
+        sets it only for a unit still in), so sr_fl_bt_count_at asks it be in:
+        otherwise, once every fleet is gone, two battlestations would go on
+        exchanging full steps to the ceiling rather than stop (found with § 6,
+        2026-12-02; a broken fleet, which kept the mark too, now stays in)."""
+        w = _two(players=["A"])
+        w.fleet("A", 1, "earth", war=100)
+        for still_in, counted in ((True, 1), (False, 0)):
+            with self.subTest(still_in=still_in), w._in("A"):
+                w.vars["sr_fl_1_bt_p"] = _FX_SCALE
+                if still_in:
+                    w.vars["sr_fl_1_bt_in"] = _FX_SCALE
+                else:
+                    w.vars.pop("sr_fl_1_bt_in", None)
+                w.locals = {"sr_bt_fleet_pairs": 0}
+                w.run(_parse("sr_fl_bt_count_at = { N = 1 }"))
+                self.assertEqual(w.locals["sr_bt_fleet_pairs"], _fxn(counted))
+
     def test_a_fleet_keeps_the_battle_going_beside_a_battlestation(self):
         bs = {r"sr_battlestation_fire": lambda t, n: 50, r"sr_battlestation_full": lambda t, n: 100}
         w = _two(values=bs, triggers={r"sr_battlestation_held": _always(("A", r"sr_battlestation_held"))})
@@ -828,6 +850,236 @@ class ForecastTest(unittest.TestCase):
                 self.assertNotIn("sr_disp_fc_alert_tier'", desc)
         rows = _raw(ROOT / "gui/journal_entry_widgets/sr_fleets_generated_rows.gui")
         self.assertIn("GetScriptedGui('sr_fleet_pick_sgui').Execute(", rows)
+
+
+def _one_step(w, units, broke=()):
+    """The setup of sr_battle_run for these (tag, slot) units at Mars, the
+    (tag, slot) units in `broke` marked broken as a step's break leaves them,
+    then one step (sr_bt_step)."""
+    w.locals = {}
+    w.run(_parse("set_local_variable = { name = sr_cb_code value = 3 } set_local_variable = { name = sr_bt_steps value = 0 } "
+                 "set_local_variable = { name = sr_bt_debris value = 0 } set_local_variable = { name = sr_bt_ends value = 0 } "
+                 "set_local_variable = { name = sr_bt_battle value = 0 } set_local_variable = { name = sr_bt_run_down value = 0 }"))
+    for t in sorted({t for t, _ in units}):
+        with w._in(t):
+            w.run(_parse("set_variable = { name = sr_bt_before value = 0 } set_variable = { name = sr_bt_lost value = 0 } "
+                         "set_variable = { name = sr_bt_dead value = 0 } set_variable = { name = sr_bt_present value = yes } "
+                         "set_local_variable = { name = sr_bt_held value = 0 } set_local_variable = { name = sr_bt_units value = 0 } "
+                         "set_variable = { name = sr_bt_s value = 0 } set_variable = { name = sr_bt_f value = 0 } "
+                         "set_variable = { name = sr_bt_qr value = 1 }"))
+            for tag, n in units:
+                if tag == t:
+                    w.run(_parse(f"sr_fl_bt_setup_at = {{ N = {n} }} sr_fl_bt_ready_at = {{ N = {n} }}"))
+    for t, n in broke:
+        w.world[t][f"sr_fl_{n}_bt_broke"] = _FX_SCALE
+    w.run(_parse("sr_bt_step = yes"))
+
+
+class PursuitTest(unittest.TestCase):
+    """2026-11-25 design § 6 (the owner, 2026-12-02): a fleet that breaks stays
+    in the battle as a target while an enemy fleet with Pursue on, engaging and
+    not broken itself, is strictly faster; it fires back at three-quarters; the
+    steps go on until it is destroyed, the pursuer breaks or leaves, or the
+    ceiling. Players both, unless said, so each keeps its orders."""
+
+    def _fight(self, drive_a=2, drive_b=1, pursue=True, war_a=200, war_b=100, stance_a=None, stance_b=None,
+               loc="mars", players=("A", "B")):
+        """A against B at loc. B may retreat to Earth from Mars, and from Earth
+        to its Spaceport at Mars."""
+        if loc == "earth":
+            triggers = {r"sr_loc_port_mars": _always(("B", r"sr_loc_port_mars")),
+                        r"sr_fl_\d_may_depart_mars": _always(("B", r"sr_fl_1_may_depart_mars"))}
+        else:
+            triggers = {r"sr_fl_\d_may_depart_earth": _always(("B", r"sr_fl_1_may_depart_earth"))}
+        w = _two(players=list(players), values={r"sr_fl_\d_leg_quarters_\w+": lambda t, n: 5}, triggers=triggers)
+        w.fleet("A", 1, loc, drive=drive_a, stance=stance_a, pursue=pursue, war=war_a)
+        w.fleet("B", 1, loc, drive=drive_b, posture=2, stance=stance_b, war=war_b)
+        w.battle(loc)
+        return w
+
+    def test_a_faster_pursuer_runs_down_a_broken_fleet(self):
+        w = self._fight()
+        self.assertLess(w.strength("B", 1), Decimal("0.05"))
+        self.assertGreater(w.strength("A", 1), 150)
+        self.assertLess(w.locals["sr_bt_steps"], _fxn(60))
+        self.assertEqual(w.locals["sr_bt_run_down"], _fxn(1))
+        # Destroyed, not broken: no retreat, and the battle's ends count its break once.
+        self.assertEqual(w.dispatched, [])
+        self.assertEqual(w.locals["sr_bt_ends"], _fxn(1))
+        # Counted as destroyed, as today: war support's rout on both sides.
+        self.assertEqual(w.var("A", "sr_ws_battle"), Decimal("0.25"))
+        self.assertEqual(w.var("B", "sr_ws_battle"), Decimal("-0.25"))
+        self.assertIn("sr_bt_pursuit_logged", w.globals)
+        self.assertTrue(any("TE_SELF_CHECK OK fleet_pursuit" in line for line, _ in w.logs))
+        for tag in "AB":
+            left = [k for k in w.world[tag] if "_bt_" in k or k.startswith("sr_bt_")]
+            self.assertEqual(left, [], tag)
+
+    def test_pursue_off_lets_it_go(self):
+        w = self._fight(pursue=False)
+        self.assertLessEqual(w.strength("B", 1), 50)
+        self.assertGreater(w.strength("B", 1), 40)
+        self.assertEqual([(t, d["N"], d["LOC"]) for t, d in w.dispatched], [("B", "1", "earth")])
+        self.assertEqual(w.locals["sr_bt_run_down"], 0)
+        self.assertNotIn("sr_bt_pursuit_logged", w.globals)
+
+    def test_a_pursuer_no_faster_can_t_follow(self):
+        for drive_a, why in ((1, "equal"), (0, "slower")):
+            with self.subTest(pace=why):
+                w = self._fight(drive_a=drive_a)
+                self.assertGreater(w.strength("B", 1), 40)
+                self.assertEqual([(t, d["N"]) for t, d in w.dispatched], [("B", "1")])
+
+    def test_rapid_response_alone_pursues_a_drive_faster(self):
+        # Both fusion (1); A all rapid response: pace 2, so it follows B.
+        w = _two(players=["A", "B"])
+        w.fleet("A", 1, "mars", drive=1, pursue=True, rapid=400)
+        w.fleet("B", 1, "mars", drive=1, posture=2, war=100)
+        w.battle("mars")
+        self.assertLess(w.strength("B", 1), Decimal("0.05"))
+
+    def test_avoid_never_pursues(self):
+        # A1, slow, breaks B; A2, faster, has Pursue on but avoids: B gets away.
+        w = _two(players=["A", "B"], values={r"sr_fl_\d_leg_quarters_\w+": lambda t, n: 5},
+                 triggers={r"sr_fl_\d_may_depart_earth": _always(("B", r"sr_fl_1_may_depart_earth"))})
+        w.fleet("A", 1, "mars", drive=1, war=200)
+        w.fleet("A", 2, "mars", drive=3, avoid=True, pursue=True, war=100)
+        w.fleet("B", 1, "mars", drive=1, posture=2, war=100)
+        w.battle("mars")
+        self.assertGreater(w.strength("B", 1), 40)
+        self.assertEqual(w.strength("A", 2), 100)
+        self.assertEqual([(t, d["N"]) for t, d in w.dispatched], [("B", "1")])
+
+    def test_fight_to_the_last_is_never_pursued(self):
+        # It never breaks, so Pursue changes nothing: the same fight either way.
+        on = self._fight(stance_b=4)
+        off = self._fight(stance_b=4, pursue=False)
+        for tag in "AB":
+            self.assertEqual(on.strength(tag, 1), off.strength(tag, 1))
+        self.assertEqual(on.locals["sr_bt_run_down"], 0)
+
+    def test_at_earth_a_slower_engager_doesn_t_pursue(self):
+        # At Earth both are tied, so the battle starts whatever the pace; once B
+        # breaks, only a strictly faster pursuer follows it (§ 6, rule 5).
+        slow = self._fight(drive_a=1, drive_b=2, loc="earth")
+        self.assertGreater(slow.strength("B", 1), 40)
+        self.assertEqual([(t, d["N"], d["LOC"]) for t, d in slow.dispatched], [("B", "1", "mars")])
+        fast = self._fight(drive_a=2, drive_b=1, loc="earth")
+        self.assertLess(fast.strength("B", 1), Decimal("0.05"))
+        self.assertEqual(fast.dispatched, [])
+
+    def test_the_pursued_fleet_fires_at_three_quarters_and_the_pursuer_fights_on(self):
+        """One step, B1 broken: A's pursuer shares its fire between B1 (pursued)
+        and B2 (unbroken) by strength, pairs being per fleet; B1 fires at 0.75."""
+        w = _two(players=["A", "B"])
+        w.fleet("A", 1, "mars", drive=2, pursue=True, war=100)
+        w.fleet("B", 1, "mars", drive=1, posture=2, war=40)
+        w.fleet("B", 2, "mars", drive=1, posture=2, war=60)
+        _one_step(w, [("A", 1), ("B", 1), ("B", 2)], broke=[("B", 1)])
+        k = Decimal("0.05")
+        # B1: 40 x k x 100/100; B2: 60 x k x 100/100.
+        self.assertEqual(w.strength("B", 1), 40 - 40 * k)
+        self.assertEqual(w.strength("B", 2), 60 - 60 * k)
+        # A: k x (0.75 x 40 + 60) = 4.5, where at the full rate it would be 5.
+        self.assertEqual(w.strength("A", 1), 100 - k * (Decimal("0.75") * 40 + 60))
+        self.assertEqual(w.var("B", "sr_fl_1_bt_f"), 30)
+
+    def test_two_broken_fleets_never_fight(self):
+        w = _two(players=["A", "B"])
+        w.fleet("A", 1, "mars", drive=2, pursue=True, war=100)
+        w.fleet("B", 1, "mars", drive=1, posture=2, war=100)
+        _one_step(w, [("A", 1), ("B", 1)], broke=[("A", 1), ("B", 1)])
+        self.assertEqual(w.locals["sr_bt_pairs"], 0)
+        self.assertEqual(w.strength("A", 1), 100)
+
+    def test_the_ai_pursues_on_a_clear_win(self):
+        """§ 6, rule 4: an AI with a Space Command sets Pursue on where its side's
+        strength x fire is at least sr_fc_clear (3) times the enemy's, and off
+        otherwise; whether it can follow is the pace's. B, a player, keeps Engage."""
+        cases = {
+            # (A's warships, A's drive): (A's Pursue, B run down)
+            "R 4, faster": ((200, 2), (True, True)),
+            "R 4, no faster": ((200, 1), (True, False)),
+            "R 2.25, faster": ((150, 2), (False, False)),
+        }
+        for name, ((war_a, drive_a), (pursues, run_down)) in cases.items():
+            with self.subTest(case=name):
+                w = self._fight(drive_a=drive_a, war_a=war_a, pursue=not pursues, players=("B",))
+                self.assertEqual("sr_fl_1_pursue" in w.world["A"], pursues)
+                self.assertNotIn("sr_fl_1_stance", w.world["A"])   # it engages
+                self.assertEqual(w.strength("B", 1) < Decimal("0.05"), run_down)
+
+    def test_without_a_space_command_an_ai_keeps_its_pursue(self):
+        # Neither turned on (a clear win, faster) nor off (already on): the order stays as it was.
+        for on in (False, True):
+            with self.subTest(pursue=on):
+                w = _two(players=["B"], triggers={r"sr_sc_operational": lambda t, n: False})
+                w.fleet("A", 1, "mars", drive=2, war=200, pursue=on)
+                w.fleet("B", 1, "mars", drive=1, posture=2, war=100)
+                w.battle("mars")
+                self.assertEqual("sr_fl_1_pursue" in w.world["A"], on)
+                if on:
+                    self.assertLess(w.strength("B", 1), Decimal("0.05"))
+                else:
+                    self.assertGreater(w.strength("B", 1), 20)
+
+    def test_the_forecast_s_hover_says_a_broken_fleet_can_be_pursued(self):
+        """Rule 7: the forecast's arithmetic stays (it reckons the loser's loss at
+        a break); its hover says pursuit can cost more."""
+        import gen_space_fleets as gsf
+        loc = _raw(ROOT / "localization/english/te_journal_entries_l_english.yml")
+        self.assertEqual(len(gsf.LOCATIONS), 9)
+        for lc in gsf.LOCATIONS:
+            with self.subTest(location=lc.key):
+                line = next(l for l in loc.split("\n") if l.startswith(f" je_space_race_widget_fc_{lc.key}_tt:"))
+                self.assertTrue(line.endswith('\\n$sr_fc_pursuit_note$"'), line[-80:])
+
+    def test_the_toggle(self):
+        w = _two(players=["A"])
+        w.fleet("A", 1, "mars", war=100)
+        with w._in("A"):
+            self.assertTrue(w.click("sr_fleet_pursue_sgui", op=1))
+            self.assertEqual(w.vars.get("sr_fl_1_pursue"), _FX_SCALE)
+            self.assertTrue(w.click("sr_fleet_pursue_sgui", op=1))
+            self.assertNotIn("sr_fl_1_pursue", w.vars)
+        # Only with a Space Command: without one a fleet keeps what it had.
+        w = _two(players=["A"], triggers={r"sr_sc_operational": lambda t, n: False})
+        w.fleet("A", 1, "mars", war=100)
+        with w._in("A"):
+            self.assertFalse(w.click("sr_fleet_pursue_sgui", op=1))
+            self.assertNotIn("sr_fl_1_pursue", w.vars)
+
+
+class PursuitCeilingTest(unittest.TestCase):
+    """§ 6: fleet_battle's BROKEN counts a pursued fleet at the fire it fires,
+    three-quarters, so a pursuit the ceiling cuts short is BROKEN only where the
+    fire is real. A1 (slow, strong) breaks B; A2 (faster, Fight to the Last, so
+    left out of the sums, and of assault carriers, whose fire is a quarter of
+    their strength) pursues it until the ceiling."""
+
+    def _cut(self, carriers, **b_roles):
+        w = _two(players=["A", "B"])
+        w.fleet("A", 1, "mars", drive=1, war=3000)
+        w.fleet("A", 2, "mars", drive=2, stance=4, pursue=True, carrier=carriers)
+        w.fleet("B", 1, "mars", drive=1, posture=2, **b_roles)
+        w.battle("mars")
+        self.assertEqual(w.locals["sr_bt_steps"], _fxn(60))
+        # Broken at half of its 2,000 and pursued since, it is still there.
+        self.assertLess(w.strength("B", 1), 900)
+        self.assertGreater(w.strength("B", 1), 100)
+        self.assertEqual(w.locals["sr_bt_run_down"], 0)
+        return w
+
+    def test_a_pursuit_cut_with_reduced_fire_is_no_broken(self):
+        # Siege ships fire at half their strength: BROKEN's threshold at the full
+        # rate, 0.375 at three-quarters.
+        w = self._cut(1000, siege=2000)
+        self.assertNotIn("sr_bt_broken_logged", w.globals)
+
+    def test_a_pursuit_cut_with_real_fire_is_broken(self):
+        # Warships fire at their strength: 0.75 at three-quarters, still half or more.
+        w = self._cut(2000, war=2000)
+        self.assertIn("sr_bt_broken_logged", w.globals)
 
 
 class CeilingTest(unittest.TestCase):

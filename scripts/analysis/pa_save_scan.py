@@ -733,9 +733,13 @@ def readings(data, gen_version=None, ends=None):
         put(f"{name}: unpaid / above its ceiling, last quarter",
             f"{sum(v.get(f'te_pa_{h}_st', 0) == 1 for v in held)} / {sum(v.get(f'te_pa_{h}_st', 0) == 2 for v in held)}")
     put("Monopoly charters", pct(sum(v.get("te_pa_charter", 0) == 1 for v in V), n))
-    put("Secret holdings (cartel or regulator the state doesn't know of)",
-        str(sum((v.get("te_pa_cartel", 0) > 0 and v.get("te_pa_cartel_known", 0) != 1)
-                + (v.get("te_pa_reg", 0) > 0 and v.get("te_pa_reg_known", 0) != 1) for v in V)))
+    # pa7: a cartel is always known; what it can lack is proof (te_pa_cartel_proven; a save from before pa7 holds the
+    # same mark as te_pa_cartel_known, which the scan reads in its place).
+    put("Unproven cartels (no suit can be brought yet)",
+        str(sum(v.get("te_pa_cartel", 0) > 0 and v.get("te_pa_cartel_proven", v.get("te_pa_cartel_known", 0)) != 1
+                for v in V)))
+    put("Secret regulators (captured, the state doesn't know)",
+        str(sum(v.get("te_pa_reg", 0) > 0 and v.get("te_pa_reg_known", 0) != 1 for v in V)))
     share = [v.get("te_pa_share", 0) for v in V]
     put("Sector share 0.4 or more / exactly 1",
         f"{pct(sum(x >= 0.4 for x in share), n)} / {pct(sum(x >= 0.9995 for x in share), n)}")
@@ -820,14 +824,17 @@ def readings_table(columns, gen_version=None):
 
 
 def holding_cell(v, h):
-    """A holding's strength, `/ceiling` when it has one, `*` while the state doesn't know of it; '-' with none."""
+    """A holding's strength, `/ceiling` when it has one, `*` for a cartel the state cannot prove or a regulator it
+    doesn't know of; '-' with none."""
     s = v.get(f"te_pa_{h}", 0)
     if s <= 0:
         return "-"
     cell = f"{s:.0f}"
     if f"te_pa_{h}_ceil" in v:
         cell += f"/{v[f'te_pa_{h}_ceil']:.0f}"
-    if h in ("cartel", "reg") and v.get(f"te_pa_{h}_known", 0) != 1:
+    if h == "cartel" and v.get("te_pa_cartel_proven", v.get("te_pa_cartel_known", 0)) != 1:
+        cell += "*"
+    if h == "reg" and v.get("te_pa_reg_known", 0) != 1:
         cell += "*"
     return cell
 
@@ -1065,7 +1072,7 @@ def main(argv=None):
             print(f"WARNING ({label}): {w}")
     for tag in args.tag:
         for label, data in columns:
-            print(f"\n{tag} in {label} ({data.get('date', '?')}); strength/ceiling, * a holding the state doesn't know of")
+            print(f"\n{tag} in {label} ({data.get('date', '?')}); strength/ceiling, * an unproven cartel or a secret regulator")
             rows = firm_rows(data, tag, goods)
             print(table(FIRM_HEADER, rows) if rows else "no firms")
     if args.movements:

@@ -7123,6 +7123,40 @@ types space_race_widget_types
 		}
 	}
 
+	### The Pursue order on a fleet's page in the Fleets window (2026-11-25
+	### design § 6; the owner, 2026-12-02: an order beside the stance, on the
+	### page alone, the card's orders line being full): one button reading
+	### "Pursue: On" or "Pursue: Off", a click the other, as Space Command's
+	### Auto-launch reads its setting. Under the stances, in their first column
+	### and at their width (te_sr_stance_choice's 180).
+	type te_sr_pursue_toggle = button {
+		using = default_button_action
+		size = { 180 26 }
+		parentanchor = vcenter
+		block "pt_button" {}
+
+		textbox = {
+			parentanchor = center
+			align = center|nobaseline
+			autoresize = yes
+			max_width = 172
+			elide = right
+			using = te_sr_fontsize_row
+			text = "je_space_race_widget_fw_pursue_on"
+			block "pt_on" {}
+		}
+		textbox = {
+			parentanchor = center
+			align = center|nobaseline
+			autoresize = yes
+			max_width = 172
+			elide = right
+			using = te_sr_fontsize_row
+			text = "je_space_race_widget_fw_pursue_off"
+			block "pt_off" {}
+		}
+	}
+
 	### One posture button on a fleet's card (UI pass design § 7; the fleet
 	### cards, owner 2026-11-14): its icon over its word, four to the line
 	### (4 × 114 + 3 × 4 = 468). The button while its posture isn't the
@@ -11086,7 +11120,7 @@ types space_race_widget_types
 				### The stance (2026-11-25 design §§ 2.9, 5.1), at a location and in
 				### flight: whom the fleet fights and when it breaks off. Two to
 				### the line, Avoid and Hit and Run, then Engage and Fight to the
-				### Last, the one in force lit.
+				### Last, the one in force lit; then Pursue (§ 6) under Engage.
 				flowcontainer = {
 					direction = horizontal
 					ignoreinvisible = yes
@@ -11180,6 +11214,20 @@ types space_race_widget_types
 								blockoverride "sc_label" {
 									text = "je_space_race_widget_fl_stance_4"
 								}
+							}
+						}
+						### Pursue (2026-11-25 design § 6), under the stances: whether
+						### the fleet keeps fighting a slower enemy fleet that breaks
+						### off.
+						te_sr_pursue_toggle = {
+							blockoverride "pt_button" {
+								block "fp_pursue_button" {}
+							}
+							blockoverride "pt_on" {
+								block "fp_pursue_on_visible" {}
+							}
+							blockoverride "pt_off" {
+								block "fp_pursue_off_visible" {}
 							}
 						}
 					}
