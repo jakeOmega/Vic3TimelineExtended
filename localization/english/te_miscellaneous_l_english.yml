@@ -12058,7 +12058,7 @@
  te_pa_ord_watch_on_does_tt:0 "Each month we place every Restrained firm with no inquiry open under one, and audit the regulator over each that holds a cartel we know of whenever an audit can be made."
  te_pa_ord_watch_tt:0 "#b Standing Oversight#!\nEach month every Restrained firm with no inquiry open is placed under one, so an inquiry always runs on it: the yearly chance that its secret holdings and money are exposed is #v [Country.MakeScope.ScriptValue('te_pa_inquiry_bonus')|0]#! higher. One with a cartel the government knows of also has the regulator audited whenever an audit can be made. Each costs what its button costs. While the order stands, Inquiry is closed on those firms, since the order keeps one open."
  te_pa_org_adj_ledger:0 "[ScriptContainer.MakeScope.Var('te_pa_l_country').GetCountry.GetAdjectiveNoFormatting]"
- te_pa_org_adj_row:0 "[ScriptContainer.MakeScope.Var('te_pa_r_firm').GetPoliticalMovement.GetCountry.GetAdjectiveNoFormatting]"
+ te_pa_org_adj_row:0 "[Country.GetAdjectiveNoFormatting]"
  te_pa_org_arch_1:0 "Union"
  te_pa_org_arch_2:0 "Vanguard or paramilitary"
  te_pa_org_arch_3:0 "National organization"
