@@ -516,7 +516,7 @@ te_pa_org_uprising_lost = {
 # own civil_war_type_var is gone by on_civil_war_won's children, the soak of 2026-12-02) takes power (§ 9.2): its
 # organization's waiting record, in the
 # winner's mirror, is set Moderate with its readings reset, its Grievance 0, and its outrage, ban, pledge, immunity and
-# uprising cleared, so whenever its movement forms there again it comes back so; and a mark the next attach reads for
+# uprising cleared, with the fallen government's other actions against it (A1b's case, Sweep, inquiry and the rest), so whenever its movement forms there again it comes back so; and a mark the next attach reads for
 # the line and the self-check (te_pa_org_took_power_read), with te_pa_org_took_any on the country so an attach looks
 # for it only then. A type with no organization (no te_pa_mam_stage_<type>) is left as it is.
 te_pa_org_took_power_mark = {
@@ -545,6 +545,19 @@ te_pa_org_took_power_mark = {
 		te_pa_drop = { VAR = te_pa_mam_org_deal_until_$MV$ }
 		te_pa_drop = { VAR = te_pa_mam_org_immune_until_$MV$ }
 		te_pa_drop = { VAR = te_pa_mam_org_cw_$MV$ }
+		# A1b's marks of the fallen government's actions against it: a case and a Sweep under way (the month would
+		# decide or close them against the party in power), an inquiry, the repression points they added, Hold Back,
+		# the ban's backlash (the quarter would give the movement its modifier back) and free-ban flag, a broken
+		# pledge's mark and the AI pairing's suppression mark. The once-in-N stamps and its own Rally stay.
+		te_pa_drop = { VAR = te_pa_mam_org_case_end_$MV$ }
+		te_pa_drop = { VAR = te_pa_mam_org_sweep_until_$MV$ }
+		te_pa_drop = { VAR = te_pa_mam_org_inquiry_until_$MV$ }
+		te_pa_drop = { VAR = te_pa_mam_org_repress_pts_$MV$ }
+		te_pa_drop = { VAR = te_pa_mam_org_hold_until_$MV$ }
+		te_pa_drop = { VAR = te_pa_mam_org_backlash_until_$MV$ }
+		te_pa_drop = { VAR = te_pa_mam_org_ban_free_$MV$ }
+		te_pa_drop = { VAR = te_pa_mam_org_broke_month_$MV$ }
+		te_pa_drop = { VAR = te_pa_mam_org_ai_supp_$MV$ }
 		# te_pa_org_took_any counts the types whose mark waits, so one type's read leaves another's to its own attach
 		if = {
 			limit = { NOT = { has_variable = te_pa_mam_took_power_$MV$ } }

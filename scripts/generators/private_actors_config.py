@@ -211,7 +211,8 @@ ORG_RECORD_READ: tuple = (
 # the quarter when the stamp passes); and whether its ban came in the year after a defeated uprising, so it costs no
 # legitimacy (§ 9.2); and whether an AI government's pairing (§ 15 step 2) suppressed its movement, so that pairing lets
 # go only a suppression of its own (te_pa_org_ai_supp). A movement that disbands drops its case and Sweep (§ 21.12:
-# they close with no verdict, te_pa_org_suspend) before the mirror's last write; the rest wait with the record.
+# they close with no verdict, te_pa_org_suspend) and the pairing's mark (its suppression goes with it) before the
+# mirror's last write; the rest wait with the record.
 ORG_RECORD_STATE: tuple = (
     "te_pa_org_inquiry_until", "te_pa_org_case_end", "te_pa_org_sweep_until", "te_pa_org_hold_until",
     "te_pa_org_recog_fv_month", "te_pa_org_lift_fv_month", "te_pa_org_terms_month", "te_pa_org_broke_month",

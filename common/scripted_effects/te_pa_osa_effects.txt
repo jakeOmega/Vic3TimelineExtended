@@ -1029,10 +1029,14 @@ te_pa_org_ai_posture = {
 #   6 Militant: Recognize a Union or National organization where its group is in government; Ban one whose group is
 #     marginalized where the ban costs no legitimacy.
 #   7 Moderate: Recognize where its group is in government.
-# Each action pays its price as a player's would. te_pa_osa_ai_done (a country variable, removed at the end) makes it one.
+# Only where the host can hold an organization (te_pa_gen_ma_any_hosted, a constant's compare): main walks no movement.
+# Each action pays its price as a player's would. An AI government keeps an amnesty's pledge it holds: no Prosecute, Sweep
+# or Ban of an organization while its pledge runs (a player may break one, at the breach's price; the AI's own terms
+# would be undone the next quarter). te_pa_osa_ai_done (a country variable, removed at the end) makes it one.
 te_pa_org_ai_quarter = {
 	if = {
 		limit = {
+			te_pa_gen_ma_any_hosted = yes
 			is_ai = yes
 			te_pa_osa_any_org = yes
 		}
@@ -1127,6 +1131,7 @@ te_pa_org_ai_armed = {
 	else_if = {
 		limit = {
 			te_pa_osa_can_sweep = yes
+			te_pa_osa_pledge_running = no
 			scope:te_pa_home = { te_pa_osa_police_can_sweep = yes }
 		}
 		te_pa_osa_sweep = yes
@@ -1144,7 +1149,10 @@ te_pa_org_ai_armed = {
 		te_pa_org_ai_took = yes
 	}
 	else_if = {
-		limit = { te_pa_osa_can_prosecute = yes }
+		limit = {
+			te_pa_osa_can_prosecute = yes
+			te_pa_osa_pledge_running = no
+		}
 		te_pa_osa_prosecute = yes
 		te_pa_org_ai_took = yes
 	}
@@ -1160,7 +1168,10 @@ te_pa_org_ai_underground = {
 		te_pa_org_ai_took = yes
 	}
 	else_if = {
-		limit = { te_pa_osa_can_prosecute = yes }
+		limit = {
+			te_pa_osa_can_prosecute = yes
+			te_pa_osa_pledge_running = no
+		}
 		te_pa_osa_prosecute = yes
 		te_pa_org_ai_took = yes
 	}
@@ -1192,6 +1203,7 @@ te_pa_org_ai_open = {
 		limit = {
 			te_pa_v_stage = 2
 			te_pa_osa_can_ban = yes
+			te_pa_osa_pledge_running = no
 			var:te_pa_ig_marginal ?= 1
 			scope:te_pa_home = { te_pa_osa_ban_free_now = yes }
 		}
@@ -1205,8 +1217,9 @@ te_pa_org_ai_open = {
 # ---------------------------------------------------------------------------
 
 # Country scope, te_pa_teardown: the country's costs and Emergency Measures' modifiers, the approval costs the actions
-# left on its groups, and each organization's movement modifiers (Rally's, the backlash), with the refresh's counts. The
-# records keep their stamps, and Emergency Measures' month stays (te_pa_osa_resume moves it); the next quarter after the
+# left on its groups, each organization's movement modifiers (Rally's, the backlash), vanilla's suppression an AI
+# government's pairing placed (it costs authority each week; the pairing places it again at the first quarter back),
+# and the refresh's counts. The records keep their stamps, and Emergency Measures' month stays (te_pa_osa_resume moves it); the next quarter after the
 # rule is back gives each movement modifier back while its stamp runs (te_pa_osa_quarter), and the next refresh the
 # country's costs.
 te_pa_osa_teardown = {
@@ -1227,10 +1240,16 @@ te_pa_osa_teardown = {
 			OR = {
 				has_modifier = te_pa_org_rally
 				has_modifier = te_pa_org_backlash
+				has_variable = te_pa_org_ai_supp
 			}
 		}
 		remove_modifier = te_pa_org_rally
 		remove_modifier = te_pa_org_backlash
+		if = {
+			limit = { has_variable = te_pa_org_ai_supp }
+			set_suppression = no
+			remove_variable = te_pa_org_ai_supp
+		}
 	}
 	te_pa_drop = { VAR = te_pa_c_armed_n }
 	te_pa_drop = { VAR = te_pa_c_banned_n }
@@ -1248,10 +1267,18 @@ te_pa_osa_resume = {
 
 # Political movement scope, te_pa_ma_suspend before the mirror's last write (§ 21.12): a running case or Sweep closes with
 # no verdict, and the movement's modifiers go with it (their stamps wait in the mirror; a re-formed movement gets them
-# back at its quarter while they run).
+# back at its quarter while they run). The AI pairing lets go of its suppression and drops its mark: the pairing walks
+# only live records, so nothing else would end a suppression it placed on a movement no longer hosted (the debug
+# switch off), and the mark restored onto a re-formed movement that is not suppressed, the org_ai_suppress self-check
+# would read it as BROKEN.
 te_pa_org_suspend = {
 	te_pa_drop = { VAR = te_pa_org_case_end }
 	te_pa_drop = { VAR = te_pa_org_sweep_until }
+	if = {
+		limit = { has_variable = te_pa_org_ai_supp }
+		set_suppression = no
+		remove_variable = te_pa_org_ai_supp
+	}
 	remove_modifier = te_pa_org_rally
 	remove_modifier = te_pa_org_backlash
 }

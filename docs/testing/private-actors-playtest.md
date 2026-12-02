@@ -2831,10 +2831,12 @@ until a posture is set by hand.
     posture, `ig_gov`, `suppressed` and `ai_supp` (1 only where the posture is −1 and the speech law is not Protected
     Speech), and the marks the quarter's actions left. In the soak's probe (`ai_probe_report.py`, Z5): the
     `n_org_*` counters above 0 where AI organizations reached Militant or beyond; `grep -a "TE_SELF_CHECK [A-Z]*
-    org_ai_suppress"` gives OK, or BROKEN with the Self-checks table's fallback. No AI country under Dirigisme holds a
-    Favored organization (`posture=1` with Dirigisme: none). The soak's seven Unions in government at militancy 0 (LAN,
+    org_ai_suppress"` gives OK, or BROKEN with the Self-checks table's fallback. Dirigisme favors no organization by
+    itself: each `posture=1` reads `ig_gov=1` (its group governs and it is Moderate or Militant) or its group is the
+    strongest in government, under Dirigisme or not. The soak's seven Unions in government at militancy 0 (LAN,
     CUB, FIN, LIB, HAI, SWE, OMA) read `ig_gov=1`: the quarter may have recognized them, and has banned, prosecuted or
-    swept none.
+    swept none. An organization with `pledge=1` reads `case=2`, and Z5's `n_org_breach` is 0: an AI government keeps
+    the pledges it gives.
 467. **The row's chips and the posture's buttons.** In item 460's session after `pa7a1b_ban`: the labor row's second
     line reads "Banned" in the dues line's place, with its hover; on the page, the three posture buttons under the
     posture line (the one in force greyed) and "Its movement: …" beside it; a posture set by hand and back within a
