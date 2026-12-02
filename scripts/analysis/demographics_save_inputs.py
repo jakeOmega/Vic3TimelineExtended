@@ -540,6 +540,36 @@ def _binary_variables(path, _mtime):
     return out_c, out_s
 
 
+# #2234: the census's stored inputs and outcomes per state, the ones the model's medicine and cause factors read, so a
+# save's country can be put through the harness as the AI played it.
+CENSUS_STATE_VARS = (
+    "te_dg_acc", "te_dg_trt_inf", "te_dg_trt_chr", "te_dg_trt_mat", "te_dg_in_sol", "te_dg_in_lit", "te_dg_in_crowd",
+    "te_dg_urban_share", "te_dg_m_inf", "te_dg_m_chr", "te_dg_m_ext", "te_dg_m_work", "te_dg_m_mat", "te_dg_e0",
+    "te_dg_imr",
+)
+
+
+def census_inputs(path, tags):
+    """{tag: {variable: the people-weighted mean over its states, "people": their sum}} for each tag in `tags` that owns
+    a state with te_dg_people (a plain-text or a binary save). A state without a variable counts as 0 in its mean."""
+    countries, states = read_save_variables(path, (), CENSUS_STATE_VARS + ("te_dg_people",))
+    tag_of = {cid: c["tag"] for cid, c in countries.items()}
+    out = {}
+    for st in states.values():
+        tag = tag_of.get(st["owner"])
+        people = st["vars"].get("te_dg_people") or 0.0
+        if tag not in tags or people <= 0:
+            continue
+        acc = out.setdefault(tag, {"people": 0.0, **{k: 0.0 for k in CENSUS_STATE_VARS}})
+        acc["people"] += people
+        for k in CENSUS_STATE_VARS:
+            acc[k] += people * (st["vars"].get(k) or 0.0)
+    for acc in out.values():
+        for k in CENSUS_STATE_VARS:
+            acc[k] /= acc["people"]
+    return out
+
+
 def write_slice(sections, tags, max_pops, out_path):
     """A small save holding only the read fields of the named countries' first pops."""
     ids = {cid for cid, rec in sections["country_manager"].items() if rec.get("definition", "").strip('"') in tags}
@@ -579,7 +609,23 @@ def main(argv=None):
     sl.add_argument("--tag", action="append", required=True)
     sl.add_argument("--max-pops", type=int, default=300)
     sl.add_argument("-o", "--out", required=True)
+    cn = sub.add_parser("census", help="a country's stored census inputs, weighted by people (#2234)")
+    cn.add_argument("save")
+    cn.add_argument("--tag", action="append", required=True)
     args = ap.parse_args(argv)
+    if args.cmd == "census":
+        try:
+            found = census_inputs(args.save, set(args.tag))
+        except NotPlainText as e:
+            print(e, file=sys.stderr)
+            return 1
+        for tag in args.tag:
+            c = found.get(tag)
+            if c is None:
+                print(f"{tag} absent")
+                continue
+            print(f"{tag} people={c['people'] / 1e6:.2f}M " + " ".join(f"{k}={c[k]:.3f}" for k in CENSUS_STATE_VARS))
+        return 0
     try:
         sections = read_sections(args.save)
     except NotPlainText as e:
