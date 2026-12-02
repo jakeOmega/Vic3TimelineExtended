@@ -2397,12 +2397,13 @@ nd_ai_would_back = {
 		has_attitude = { who = $TARGET$ attitude = antagonistic }
 		has_attitude = { who = $TARGET$ attitude = belligerent }
 		has_attitude = { who = $TARGET$ attitude = domineering }
-		has_diplomatic_pact = { who = scope:nd_ab_issuer type = alliance }
-		has_diplomatic_pact = { who = scope:nd_ab_issuer type = defensive_pact }
+		has_treaty_alliance_with = { TARGET = scope:nd_ab_issuer }
+		has_treaty_defensive_pact_with = { TARGET = scope:nd_ab_issuer }
 		is_in_same_power_bloc = scope:nd_ab_issuer
 	}
-	NOT = { has_diplomatic_pact = { who = $TARGET$ type = alliance } }
-	NOT = { has_diplomatic_pact = { who = $TARGET$ type = defensive_pact } }
+	# Alliances and defensive pacts are treaty articles since 1.15.
+	NOT = { has_treaty_alliance_with = { TARGET = $TARGET$ } }
+	NOT = { has_treaty_defensive_pact_with = { TARGET = $TARGET$ } }
 	NOT = { is_in_same_power_bloc = $TARGET$ }
 	# The complement of nd_ai_would_withdraw_backing after backing's own
 	# relation changes (target -15, issuer +10), so an AI never backs and

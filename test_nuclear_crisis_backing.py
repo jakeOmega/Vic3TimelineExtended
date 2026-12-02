@@ -274,7 +274,10 @@ class TestAI(unittest.TestCase):
         body = block(self.triggers, "nd_ai_would_back")
         self.assertIn("nd_can_back_crisis = { TARGET = $TARGET$ }", body)
         self.assertRegex(body, r"var:nd_ft_reason >= 5")
-        self.assertRegex(body, r"NOT = \{[^{}]*has_diplomatic_pact = \{ who = \$TARGET\$ type = alliance \}")
+        # Alliances and defensive pacts are treaty articles since 1.15
+        # (test_diplomatic_pact_types): has_diplomatic_pact never matches them.
+        self.assertIn("NOT = { has_treaty_alliance_with = { TARGET = $TARGET$ } }", body)
+        self.assertIn("has_treaty_alliance_with = { TARGET = scope:nd_ab_issuer }", body)
         self.assertIn("ruler_is_cautious", body)
         self.assertIn("ruler_is_cautious", block(self.triggers, "nd_ai_would_withdraw_backing"))
 
