@@ -18,7 +18,8 @@
 #                       influences most (saved as scope:te_pa_exec_now while the turn reads its temperament); removed
 #                       on a turn that finds none, kept as te_pa_ma_exec_was until one is found
 #   te_pa_ma_exec_was   the voice it had before a turn found none: a voice found again is new (344) only when it is
-#                       someone else
+#                       someone else. Neither is mirrored: te_pa_ma_attach drops both, so a record's first voice,
+#                       new or restored, writes no 344
 #   te_pa_bold_t, te_pa_force, te_pa_patern, te_pa_attach  the voice's temperament (te_pa_gen_ma_temper_<axis>), with
 #                       attachment's culture term as the firm's: the voice's culture a primary culture of the country
 #   te_pa_ma_ig         the interest group it influences most (removed when it influences none), and
@@ -245,9 +246,11 @@ te_pa_ma_quarter_one = {
 # dues (te_pa_funds_starting, through the dispatcher) credited as other income, Connections and Standing at their
 # start: the ledger's 340, "is organized". Either line only in a country the system has already run in, so a game's or
 # the rule's first month doesn't fill the ledger. Its kind is set before either line (te_pa_ledger_add writes the
-# entry's kind from it), and the readings a turn writes are at 0, with no last support, until its first turn. Then its
-# row. The two self-checks a restore reads are inline: ma_mirror_round_trip (te_pa_ma_suspend arms it) and
-# ma_revolution (te_pa_gen_ma_cw_restore marks the type).
+# entry's kind from it), and the readings a turn writes are at 0, with no last support and no voice, until its first
+# turn: the voice is not mirrored (the chassis S4's review: a character reference that waited for years came back naming
+# someone long dead), and one the movement still carries from an earlier record of its own goes too, so the first voice
+# a turn finds writes no 344, as a new record's does not. Then its row. The two self-checks a restore reads are
+# inline: ma_mirror_round_trip (te_pa_ma_suspend arms it) and ma_revolution (te_pa_gen_ma_cw_restore marks the type).
 te_pa_ma_attach = {
 	te_pa_gen_ma_type_do = { DO = te_pa_gen_ma_mirror_read }
 	set_variable = { name = te_pa_kind value = 2 }
@@ -260,6 +263,8 @@ te_pa_ma_attach = {
 	set_variable = { name = te_pa_patern value = 0 }
 	set_variable = { name = te_pa_attach value = 0 }
 	te_pa_drop = { VAR = te_pa_ma_sup_last }
+	te_pa_drop = { VAR = te_pa_exec }
+	te_pa_drop = { VAR = te_pa_ma_exec_was }
 	if = {
 		limit = { has_variable = te_pa_init }
 		te_pa_gen_ma_stamps_shift = yes

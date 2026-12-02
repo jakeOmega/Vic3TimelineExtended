@@ -456,9 +456,14 @@ class RecordFieldTest(unittest.TestCase):
         self.assertIn("te_pa_ma_born", mirror)
         self.assertNotIn("te_pa_ma_born", cfg.MA_MONTH_STAMPS)
         for field in ("te_pa_init", "te_pa_kind", "te_pa_turn_in", "te_pa_funds", "te_pa_conn", "te_pa_stand",
-                      "te_pa_griev", "te_pa_posture", "te_pa_fv", "te_pa_exec", "te_pa_goal"):
+                      "te_pa_griev", "te_pa_posture", "te_pa_fv", "te_pa_goal"):
             with self.subTest(lasting=field):
                 self.assertIn(field, mirror)
+        # S4's review: the voice is written afresh, not mirrored (a character reference that waited for years named
+        # someone long dead, and the first turn compared the new voice with it)
+        for field in ("te_pa_exec", "te_pa_ma_exec_was"):
+            with self.subTest(written_afresh=field):
+                self.assertIn(field, derived)
 
 
 class KindTableTest(unittest.TestCase):

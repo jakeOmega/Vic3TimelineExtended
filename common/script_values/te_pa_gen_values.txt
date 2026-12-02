@@ -23982,8 +23982,6 @@ te_pa_gen_ma_fields_set = {
 	if = { limit = { has_variable = te_pa_fv_lost_y } add = 1 }
 	if = { limit = { has_variable = te_pa_fv_fade_acc } add = 1 }
 	if = { limit = { has_variable = te_pa_fv_fade_y } add = 1 }
-	if = { limit = { has_variable = te_pa_exec } add = 1 }
-	if = { limit = { has_variable = te_pa_ma_exec_was } add = 1 }
 	if = { limit = { has_variable = te_pa_cartel } add = 1 }
 	if = { limit = { has_variable = te_pa_reg } add = 1 }
 	if = { limit = { has_variable = te_pa_press } add = 1 }

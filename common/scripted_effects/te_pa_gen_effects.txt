@@ -92511,10 +92511,6 @@ te_pa_gen_ma_mirror_write = {
 		else_if = { limit = { has_variable = te_pa_mam_fv_fade_acc_$MV$ } remove_variable = te_pa_mam_fv_fade_acc_$MV$ }
 		if = { limit = { scope:te_pa_mam_actor = { has_variable = te_pa_fv_fade_y } } set_variable = { name = te_pa_mam_fv_fade_y_$MV$ value = scope:te_pa_mam_actor.var:te_pa_fv_fade_y } }
 		else_if = { limit = { has_variable = te_pa_mam_fv_fade_y_$MV$ } remove_variable = te_pa_mam_fv_fade_y_$MV$ }
-		if = { limit = { scope:te_pa_mam_actor = { has_variable = te_pa_exec } } set_variable = { name = te_pa_mam_exec_$MV$ value = scope:te_pa_mam_actor.var:te_pa_exec } }
-		else_if = { limit = { has_variable = te_pa_mam_exec_$MV$ } remove_variable = te_pa_mam_exec_$MV$ }
-		if = { limit = { scope:te_pa_mam_actor = { has_variable = te_pa_ma_exec_was } } set_variable = { name = te_pa_mam_ma_exec_was_$MV$ value = scope:te_pa_mam_actor.var:te_pa_ma_exec_was } }
-		else_if = { limit = { has_variable = te_pa_mam_ma_exec_was_$MV$ } remove_variable = te_pa_mam_ma_exec_was_$MV$ }
 		if = { limit = { scope:te_pa_mam_actor = { has_variable = te_pa_cartel } } set_variable = { name = te_pa_mam_cartel_$MV$ value = scope:te_pa_mam_actor.var:te_pa_cartel } }
 		else_if = { limit = { has_variable = te_pa_mam_cartel_$MV$ } remove_variable = te_pa_mam_cartel_$MV$ }
 		if = { limit = { scope:te_pa_mam_actor = { has_variable = te_pa_reg } } set_variable = { name = te_pa_mam_reg_$MV$ value = scope:te_pa_mam_actor.var:te_pa_reg } }
@@ -92701,10 +92697,6 @@ te_pa_gen_ma_mirror_read = {
 	else_if = { limit = { has_variable = te_pa_fv_fade_acc } remove_variable = te_pa_fv_fade_acc }
 	if = { limit = { scope:te_pa_home = { has_variable = te_pa_mam_fv_fade_y_$MV$ } } set_variable = { name = te_pa_fv_fade_y value = scope:te_pa_home.var:te_pa_mam_fv_fade_y_$MV$ } }
 	else_if = { limit = { has_variable = te_pa_fv_fade_y } remove_variable = te_pa_fv_fade_y }
-	if = { limit = { scope:te_pa_home = { has_variable = te_pa_mam_exec_$MV$ } } set_variable = { name = te_pa_exec value = scope:te_pa_home.var:te_pa_mam_exec_$MV$ } }
-	else_if = { limit = { has_variable = te_pa_exec } remove_variable = te_pa_exec }
-	if = { limit = { scope:te_pa_home = { has_variable = te_pa_mam_ma_exec_was_$MV$ } } set_variable = { name = te_pa_ma_exec_was value = scope:te_pa_home.var:te_pa_mam_ma_exec_was_$MV$ } }
-	else_if = { limit = { has_variable = te_pa_ma_exec_was } remove_variable = te_pa_ma_exec_was }
 	if = { limit = { scope:te_pa_home = { has_variable = te_pa_mam_cartel_$MV$ } } set_variable = { name = te_pa_cartel value = scope:te_pa_home.var:te_pa_mam_cartel_$MV$ } }
 	else_if = { limit = { has_variable = te_pa_cartel } remove_variable = te_pa_cartel }
 	if = { limit = { scope:te_pa_home = { has_variable = te_pa_mam_reg_$MV$ } } set_variable = { name = te_pa_reg value = scope:te_pa_home.var:te_pa_mam_reg_$MV$ } }
@@ -92824,8 +92816,6 @@ te_pa_gen_ma_mirror_clear = {
 		if = { limit = { has_variable = te_pa_mam_fv_lost_y_$MV$ } remove_variable = te_pa_mam_fv_lost_y_$MV$ }
 		if = { limit = { has_variable = te_pa_mam_fv_fade_acc_$MV$ } remove_variable = te_pa_mam_fv_fade_acc_$MV$ }
 		if = { limit = { has_variable = te_pa_mam_fv_fade_y_$MV$ } remove_variable = te_pa_mam_fv_fade_y_$MV$ }
-		if = { limit = { has_variable = te_pa_mam_exec_$MV$ } remove_variable = te_pa_mam_exec_$MV$ }
-		if = { limit = { has_variable = te_pa_mam_ma_exec_was_$MV$ } remove_variable = te_pa_mam_ma_exec_was_$MV$ }
 		if = { limit = { has_variable = te_pa_mam_cartel_$MV$ } remove_variable = te_pa_mam_cartel_$MV$ }
 		if = { limit = { has_variable = te_pa_mam_reg_$MV$ } remove_variable = te_pa_mam_reg_$MV$ }
 		if = { limit = { has_variable = te_pa_mam_press_$MV$ } remove_variable = te_pa_mam_press_$MV$ }
@@ -93006,10 +92996,6 @@ te_pa_gen_ma_cw_restore = {
 		else_if = { limit = { has_variable = te_pa_mam_fv_fade_acc_$MV$ } remove_variable = te_pa_mam_fv_fade_acc_$MV$ }
 		if = { limit = { scope:te_cw_loser = { has_variable = te_pa_mam_fv_fade_y_$MV$ } } set_variable = { name = te_pa_mam_fv_fade_y_$MV$ value = scope:te_cw_loser.var:te_pa_mam_fv_fade_y_$MV$ } }
 		else_if = { limit = { has_variable = te_pa_mam_fv_fade_y_$MV$ } remove_variable = te_pa_mam_fv_fade_y_$MV$ }
-		if = { limit = { scope:te_cw_loser = { has_variable = te_pa_mam_exec_$MV$ } } set_variable = { name = te_pa_mam_exec_$MV$ value = scope:te_cw_loser.var:te_pa_mam_exec_$MV$ } }
-		else_if = { limit = { has_variable = te_pa_mam_exec_$MV$ } remove_variable = te_pa_mam_exec_$MV$ }
-		if = { limit = { scope:te_cw_loser = { has_variable = te_pa_mam_ma_exec_was_$MV$ } } set_variable = { name = te_pa_mam_ma_exec_was_$MV$ value = scope:te_cw_loser.var:te_pa_mam_ma_exec_was_$MV$ } }
-		else_if = { limit = { has_variable = te_pa_mam_ma_exec_was_$MV$ } remove_variable = te_pa_mam_ma_exec_was_$MV$ }
 		if = { limit = { scope:te_cw_loser = { has_variable = te_pa_mam_cartel_$MV$ } } set_variable = { name = te_pa_mam_cartel_$MV$ value = scope:te_cw_loser.var:te_pa_mam_cartel_$MV$ } }
 		else_if = { limit = { has_variable = te_pa_mam_cartel_$MV$ } remove_variable = te_pa_mam_cartel_$MV$ }
 		if = { limit = { scope:te_cw_loser = { has_variable = te_pa_mam_reg_$MV$ } } set_variable = { name = te_pa_mam_reg_$MV$ value = scope:te_cw_loser.var:te_pa_mam_reg_$MV$ } }

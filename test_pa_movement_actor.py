@@ -48,6 +48,8 @@ SERIES = "scripts/analysis/econ_series_c480d386.json"
 MA_EFFECTS = "common/scripted_effects/te_pa_ma_effects.txt"
 CORE_EFFECTS = "common/scripted_effects/te_pa_core_effects.txt"
 FAVOR_EFFECTS = "common/scripted_effects/te_pa_favor_effects.txt"
+GEN_EFFECTS = "common/scripted_effects/te_pa_gen_effects.txt"
+GEN_VALUES = "common/script_values/te_pa_gen_values.txt"
 
 
 def text(rel) -> str:
@@ -690,6 +692,23 @@ class LedgerKindTest(unittest.TestCase):
                           r"scope:te_pa_home = \{ te_pa_ledger_add = \{ VERB = 344 KNOWN = 1 \} \}\s*\}", turn)
         self.assertIsNotNone(voice)
         self.assertLess(voice.start(), turn.index("set_variable = { name = te_pa_exec value = scope:te_pa_exec_now }"))
+
+    def test_a_record_new_or_restored_has_no_voice_until_its_first_turn(self):
+        # S4's review: the voice is not mirrored, and attach drops it before either branch, so the first voice a turn
+        # finds writes no 344, on a restored record as on a new one; the mirror's effects never name it
+        attach = block(MA_EFFECTS, "te_pa_ma_attach")
+        branch = attach.index("limit = { has_variable = te_pa_init }")
+        for field in ("te_pa_exec", "te_pa_ma_exec_was"):
+            with self.subTest(field=field):
+                self.assertLess(attach.index(f"te_pa_drop = {{ VAR = {field} }}"), branch)
+                self.assertGreater(attach.index(f"te_pa_drop = {{ VAR = {field} }}"),
+                                   attach.index("te_pa_gen_ma_type_do = { DO = te_pa_gen_ma_mirror_read }"))
+                for name in ("te_pa_gen_ma_mirror_write", "te_pa_gen_ma_mirror_read", "te_pa_gen_ma_mirror_clear",
+                             "te_pa_gen_ma_cw_restore"):
+                    self.assertNotIn(field, block(GEN_EFFECTS, name))
+                self.assertNotIn(field, block(GEN_VALUES, "te_pa_gen_ma_fields_set"))
+        for axis in ("bold_t", "force", "patern", "attach"):
+            self.assertLess(attach.index(f"set_variable = {{ name = te_pa_{axis} value = 0 }}"), branch)
 
     def test_each_chassis_line_has_its_text(self):
         line = block(CUSTOM_LOC, "te_pa_ledger_line")

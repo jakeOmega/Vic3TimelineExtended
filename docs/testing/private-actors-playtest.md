@@ -2523,11 +2523,13 @@ are fine; the scripted-effect count does not change):
     `rows_naming_it=0`, `lines_342=1`. Then `advance 31` and `run-setup pa6s4_back`: the next pulse attached it again.
     Expect `found=1`, `gap=1`, `init=1`, `kind_2=1`, `funds_same=1`, `born_same=1`, `turns_same=1`, `age_q_same=1`,
     `turn_in_one_less=1` (the countdown ran after the attach), `fields_same=1`, `rows_naming_it=1`, `lines_341=1`,
-    `lines_342=1`, `lines_340=0`, `mirror_month_now=1`; and in the run's `debug.log` `TE_SELF_CHECK OK
+    `lines_342=1`, `lines_340=0`, `mirror_month_now=1`, and `voice=2` with `voice_was=2` (the voice is not
+    mirrored, and attach drops the one the movement kept through the hand suspend: the record has none until its
+    first turn, and that turn's voice writes no 344); and in the run's `debug.log` `TE_SELF_CHECK OK
     ma_mirror_round_trip` with `fields` = `of`, `funds` = `funds_was`, `turns` = `turns_was`, `months=1` and `stamp`
     = `now`. With `gap=0` (Britain's pulse fell in the month of the suspend) the self-check is left for the next
     suspend (item 450 arms it). On the tab, the movement leaves the Movements section at the suspend and is back,
-    with its figures, after the pulse.
+    with its figures, after the pulse, its page reading "Voice: None" until its next turn.
 450. **A year of the rule off, planted: the stamps move by 12 and a waiting record's once.** The harness switches a
     rule only in a fresh save of its own, so this plants the year: `run-setup pa6s4_offyear` lets one more actor wait
     (its stamp `te_pa_ma_sc_month` set to this month first, so the mirror holds it), plants the same stamp on every
