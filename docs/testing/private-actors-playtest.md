@@ -2474,8 +2474,9 @@ are fine; the scripted-effect count does not change):
     447), `ma_mirror_round_trip` OK at the first type to re-form a month or more after its movement disbanded (item
     452) and, only where revolutionaries won, `ma_revolution` OK; `grep -a "TE_SELF_CHECK BROKEN"` should hold no
     line it did not hold in the last run. `python3 scripts/analysis/ai_probe_report.py report <run>/fixture_debug.log
-    --md <scratch>/soak_report.md`, section 6c: the movement actors a country holds (the world's total about 1,000 by
-    1900, as many as the save's movements less the cultural and religious), not yet turned falling to a few percent
+    --md <scratch>/soak_report.md`, section 6c: the movement actors a country holds (the world's movements were about
+    1,090 in 1836 and 1,329 in 1900 in the last run, the actors those less the cultural and religious; about 35 form
+    and 17 disband a year), not yet turned falling to a few percent
     after the first year, the conditions' shares, their dues a year, and the host's lines (organized, re-formed,
     disbanded) above 0 by the 1850s. From the 1900 save: `python3 scripts/analysis/pa_save_scan.py
     "<save games>/te_qa_fixture_<key>_d19000101.v3" --json <scratch>/extract_soak_1900.json`, then `python3
@@ -2549,11 +2550,13 @@ are fine; the scripted-effect count does not change):
 452. **Disbanding and re-forming for real, and a revolution.** In the soak's log and report: 6c's "Disbanded,
     waiting" and "Re-formed" above 0 (the on-action `te_pa_movement_disbanded` ran, and a later movement of the type
     took its record back), `ma_mirror_round_trip` OK (item 449's reading, on a real disbanding), and, where an
-    uprising won, `ma_revolution` OK. No `ma_revolution` line means no revolution won where the loser held a mirror:
-    note it, the check stays open.
+    uprising won, `ma_revolution` OK (the last run saw 160 civil wars begun and 102 won by 1900, so it should read).
+    No `ma_revolution` line means no revolution won where the loser held a mirror: note it, the check stays open.
 453. **Many movements on the tab.** Before putting `main` back: `start --as <the tag of item 451> --save
     te_qa_fixture_<the soak's key>_d19000101`, `enter-game`, `view set:com_open_window=te_systems_window then
     set:te_systems_window_tab=private_actors`, and crop the Movements section: its count, five rows and a "Show All"
     button under them, with Firms below in reach. Click "Show All": every row, and the button reads "Show Fewer";
     click it again: five. Full screen (`set:te_systems_window_wide=yes`): the same at the foot of column 1. A row's
-    hovers and arrow read as item 440's. `stop`.
+    hovers and arrow read as item 440's; its arrow opens the movement's page (item 441's), with its figures after 64
+    years: Funds held to its cap, Connections, Standing and Favor where they stood, its tallies, and Recent. The
+    owner looks at both pictures. `stop`.

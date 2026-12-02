@@ -413,8 +413,9 @@ class StructureTest(unittest.TestCase):
                                                                   # reach line, shown for kind 6 (a country variable)
                                                                   "te_pa_move_kind",
                                                                   # the chassis S3: the movement actors' rows (a
-                                                                  # country list)
-                                                                  "te_pa_ma_rows"}
+                                                                  # country list); S4: the Movements section's Show
+                                                                  # All (a client-side flag)
+                                                                  "te_pa_ma_rows", "te_pa_ma_all_open"}
         keys = {k for k in keys if not k.startswith(("te_pa_side_top_", "te_pa_pt_top_"))}
         keys = {k for k in keys if not k.startswith(("te_pa_r_", "te_pa_l_", "te_pa_tab_", "te_pa_row_holdings"))
                 and not k.endswith("_sgui")}

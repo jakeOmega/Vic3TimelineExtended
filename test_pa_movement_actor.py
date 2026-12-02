@@ -696,7 +696,17 @@ class MovementGuiTest(unittest.TestCase):
             with self.subTest(section=name):
                 body = gui_type(name)
                 self.assertIn(f'visible = "[{MA_EMPTY}]"', body)
-                self.assertIn("datamodel = \"[Country.MakeScope.GetList('te_pa_ma_rows')]\"", body)
+                if name == "te_pa_ma_actor_list":
+                    self.assertIn("datamodel = \"[Country.MakeScope.GetList('te_pa_ma_rows')]\"", body)
+        # S4: the tab's section draws the first five rows, and the rest while Show All is open and there are more
+        roster = gui_type("te_pa_ma_roster_panel")
+        self.assertIn("datamodel = \"[DataModelFirst( Country.MakeScope.GetList('te_pa_ma_rows'), '(int32)5' )]\"",
+                      roster)
+        self.assertIn("datamodel = \"[DataModelSkipFirst( Country.MakeScope.GetList('te_pa_ma_rows'), '(int32)5' )]\"",
+                      roster)
+        self.assertIn("visible = \"[And( GetVariableSystem.Exists('te_pa_ma_all_open'), GreaterThanOrEqualTo_int32( "
+                      "GetDataModelSize( Country.MakeScope.GetList('te_pa_ma_rows') ), '(int32)6' ) )]\"", roster)
+        self.assertIn("onclick = \"[GetVariableSystem.Toggle('te_pa_ma_all_open')]\"", roster)
         popup = gui_type("te_pa_actor_popup_body")
         self.assertIn("te_pa_ma_actor_list = {}", popup)
         self.assertLess(popup.index("te_pa_ma_actor_list = {}"), popup.index('text = "te_pa_roster_header"'))
@@ -763,7 +773,12 @@ class PlaytestTest(unittest.TestCase):
                             (435, "pa6s2_read"), (436, "attach_raw"), (437, "on_firms=2"), (438, "te_pa_ma_rows"),
                             # S3: the lines' kind, the section, the window, the ledger, the firms unchanged, the read
                             (439, "akind=2"), (440, "Movements"), (441, "Voice:"), (442, "A disbanded movement"),
-                            (443, "firms are unchanged"), (444, "GetCompany.IsValid")):
+                            (443, "firms are unchanged"), (444, "GetCompany.IsValid"),
+                            # S4: the soak, the firms against the last run, the hooks, attach, suspend and re-attach,
+                            # the planted year off, main afterwards, real disbanding, the capped section
+                            (445, "fixture --until 1900"), (446, "extract_1900.json"), (447, "ma_hooks_read"),
+                            (448, "mirror_match"), (449, "ma_mirror_round_trip"), (450, "attached_moved_12_off"),
+                            (451, "debug=2"), (452, "ma_revolution"), (453, "Show All")):
             with self.subTest(item=item):
                 m = re.search(rf"^{item}\. (.*?)(?=^\d+\. |^### |\Z)", source, re.M | re.S)
                 self.assertIsNotNone(m, item)

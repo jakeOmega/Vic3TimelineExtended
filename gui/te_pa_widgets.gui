@@ -7256,7 +7256,6 @@ blockoverride "link_own" {
 				}
 			}
 			flowcontainer = {
-				visible = "[Not( GetVariableSystem.Exists('te_pa_ma_all_open') )]"
 				direction = vertical
 				ignoreinvisible = yes
 				spacing = 6
@@ -7269,13 +7268,14 @@ blockoverride "link_own" {
 					}
 				}
 			}
+			# the rest, while Show All is open and there are more than five (a skip past the list's end logs every frame)
 			flowcontainer = {
-				visible = "[GetVariableSystem.Exists('te_pa_ma_all_open')]"
+				visible = "[And( GetVariableSystem.Exists('te_pa_ma_all_open'), GreaterThanOrEqualTo_int32( GetDataModelSize( Country.MakeScope.GetList('te_pa_ma_rows') ), '(int32)6' ) )]"
 				direction = vertical
 				ignoreinvisible = yes
 				spacing = 6
-				margin_top = 4
-				datamodel = "[Country.MakeScope.GetList('te_pa_ma_rows')]"
+				margin_top = 6
+				datamodel = "[DataModelSkipFirst( Country.MakeScope.GetList('te_pa_ma_rows'), '(int32)5' )]"
 
 				item = {
 					te_pa_ma_row = {
