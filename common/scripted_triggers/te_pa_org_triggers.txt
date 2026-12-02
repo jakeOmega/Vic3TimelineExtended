@@ -77,9 +77,26 @@ te_pa_org_frozen = {
 }
 
 # Its movement's civil war, by either link (§ 9.2, § 23 item 7): the movement's own (civil_war) for a revolution, or the
-# country's civil war whose movement it is (political_movement), which vanilla's own secession effect reads. scope:
-# te_pa_org_mv is the movement, saved by the caller.
+# country's civil war whose movement it is (political_movement), which vanilla's own secession effect reads. Only a war
+# that has begun (civil_war_progress 1, vanilla's own test for a revolution under way, on_revolution_start's
+# random_civil_war): a civil war object exists while the revolution only brews (progress 0 to 1, vanilla's
+# can_abdicate_alert reads one at 0.5 to 1), and while it brews the organization acts as its stage allows (§ 9.2); one
+# that fizzles was never an uprising, so it leaves no defeat. scope:te_pa_org_mv is the movement, saved by the caller.
 te_pa_org_in_uprising = {
+	OR = {
+		civil_war ?= { civil_war_progress >= 1 }
+		owner ?= {
+			any_civil_war = {
+				civil_war_progress >= 1
+				political_movement ?= { this = scope:te_pa_org_mv }
+			}
+		}
+	}
+}
+
+# Either link at any progress: read by the org_war_reads_started self-check where a joined organization's war no longer
+# reads begun (te_pa_org_month).
+te_pa_org_cw_linked = {
 	OR = {
 		exists = civil_war
 		owner ?= {

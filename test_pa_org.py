@@ -498,6 +498,44 @@ class HysteresisTest(unittest.TestCase):
             self.assertIn(f"VERB = {code}", body)
 
 
+class UprisingTest(unittest.TestCase):
+    """§ 9.2: an organization joins its movement's civil war once it has begun. Vanilla keeps a civil war object while
+    a revolution only brews (civil_war_progress 0 to 1: its can_abdicate_alert reads one at 0.5 to 1, and
+    on_revolution_start picks the started one by progress 1), so a read of the link alone froze an organization in a
+    brewing revolution and, when it fizzled, defeated it (Underground, the wing gone, Grievance +2). The review of
+    PR #2249."""
+
+    def test_the_join_reads_a_war_begun_by_either_link(self):
+        body = re.sub(r"\s+", " ", block(ORG_TRIGGERS, "te_pa_org_in_uprising"))
+        self.assertIn("civil_war ?= { civil_war_progress >= 1 }", body)
+        self.assertIn("any_civil_war = { civil_war_progress >= 1 political_movement ?= { this = scope:te_pa_org_mv } }",
+                      body)
+        self.assertNotIn("exists = civil_war", body)
+
+    def test_the_countrys_stamp_and_the_self_checks_link_read_a_war_begun(self):
+        monthly = re.sub(r"\s+", " ", block(ORG_EFFECTS, "te_pa_org_monthly"))
+        self.assertIn("any_civil_war = { civil_war_progress >= 1 }", monthly)
+        self.assertNotIn("always = yes", monthly)
+        joins = re.sub(r"\s+", " ", block(ORG_EFFECTS, "te_pa_org_selfcheck_joins"))
+        self.assertIn("civil_war ?= { civil_war_progress >= 1 }", joins)
+
+    def test_a_joined_organization_is_defeated_only_through_the_month_and_says_why(self):
+        body = re.sub(r"\s+", " ", block(ORG_EFFECTS, "te_pa_org_month"))
+        self.assertIn("limit = { te_pa_org_in_uprising = yes }", body)
+        self.assertIn("else = { te_pa_org_selfcheck_war = { OK = yes } }", body)
+        self.assertIn("limit = { te_pa_org_cw_linked = yes } te_pa_org_selfcheck_war = { OK = no } } "
+                      "te_pa_org_uprising_lost = yes", body)
+        linked = re.sub(r"\s+", " ", block(ORG_TRIGGERS, "te_pa_org_cw_linked"))
+        self.assertIn("exists = civil_war", linked)
+
+    def test_the_took_power_stamp_is_in_the_mirrors_time_and_marks_are_counted(self):
+        mark = re.sub(r"\s+", " ", block(ORG_EFFECTS, "te_pa_org_took_power_mark"))
+        self.assertIn("set_variable = { name = te_pa_mam_stage_month_$MV$ value = var:te_pa_mam_month_$MV$ }", mark)
+        self.assertIn("change_variable = { name = te_pa_org_took_any add = 1 }", mark)
+        read = re.sub(r"\s+", " ", block(ORG_EFFECTS, "te_pa_org_took_power_read"))
+        self.assertIn("change_variable = { name = te_pa_org_took_any add = -1 }", read)
+
+
 class HoldingsTest(unittest.TestCase):
     """§ 8.5's moves: at a fall to Underground the cells hold the most of their seed, their strength and half of org;
     the inline moves take the larger of two (a script value's `min =` floors, `max =` caps)."""
