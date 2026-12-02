@@ -250,8 +250,9 @@ class DuesTest(unittest.TestCase):
         cls.values = parse(MA_VALUES)
         cls.values.update({k: v for k, v in parse(CORE_VALUES).items() if k not in cls.values})
 
-    def dues(self, support: float, gdp: float, suppressed: bool = False) -> float:
-        env = {"this.political_movement_support": support, "owner.gdp": gdp, "is_being_suppressed": suppressed}
+    def dues(self, support: float, gdp: float, suppressed: bool = False, org_halved: bool = False) -> float:
+        env = {"this.political_movement_support": support, "owner.gdp": gdp, "is_being_suppressed": suppressed,
+               "te_pa_org_dues_halved": org_halved}
         return Eval(self.values, env).value("te_pa_ma_dues_year")
 
     def test_the_sizes_are_named_numbers(self):
@@ -266,6 +267,9 @@ class DuesTest(unittest.TestCase):
         self.assertAlmostEqual(self.dues(0.1, gdp) / gdp, 0.00025)
         self.assertAlmostEqual(self.dues(1.0, gdp) / gdp, 0.0025)
         self.assertAlmostEqual(self.dues(0.1, gdp, suppressed=True) / gdp, 0.000125)
+        # Organizations A1a (§ 21.15): banned, Underground or Armed halves them too, one factor, never stacked
+        self.assertAlmostEqual(self.dues(0.1, gdp, org_halved=True) / gdp, 0.000125)
+        self.assertAlmostEqual(self.dues(0.1, gdp, suppressed=True, org_halved=True) / gdp, 0.000125)
         self.assertEqual(self.dues(0.0, gdp), 0)
         self.assertEqual(self.dues(0.3, 0), 0, "no country GDP, no dues")
 

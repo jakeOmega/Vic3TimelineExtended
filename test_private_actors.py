@@ -372,11 +372,21 @@ class RowsTest(unittest.TestCase):
         core = parse(CORE)
         sync = core["te_pa_row_sync"][1]
         cls.written = set()
-        for key, value in walk(sync):
-            if key in ("te_pa_copy_from", "te_pa_copy_scope"):
-                cls.written.add(dict(items(value))["TO"])
-            elif key == "set_variable":
-                cls.written.add(dict(items(value))["name"])
+        # Organizations A1a: the sync's movement branch calls te_pa_org_row_copy for an organization, which copies its
+        # secret holdings through te_pa_org_row_secret (H = cell, arm); their writes are the sync's.
+        org_text = (ROOT / "common/scripted_effects/te_pa_org_effects.txt").read_text(encoding="utf-8-sig")
+        bodies = [sync]
+        for h in ("cell", "arm"):
+            p = ParadoxFileParser()
+            bodies.append(p.parse_object(p.tokenize("{" + org_text.replace("$H$", h) + "}"))[0]["te_pa_org_row_secret"][1])
+        p = ParadoxFileParser()
+        bodies.append(p.parse_object(p.tokenize("{" + org_text + "}"))[0]["te_pa_org_row_copy"][1])
+        for body in bodies:
+            for key, value in walk(body):
+                if key in ("te_pa_copy_from", "te_pa_copy_scope"):
+                    cls.written.add(dict(items(value))["TO"])
+                elif key == "set_variable":
+                    cls.written.add(dict(items(value))["name"])
 
     def test_every_row_variable_read_is_written_by_the_sync(self):
         roots = ["common", "events", "gui", "localization/english"]

@@ -766,6 +766,44 @@ te_pa_ledger_line = {
 		trigger = { var:te_pa_l_verb ?= 344 }
 		localization_key = te_pa_ledger_verb_344
 	}
+	# An organization's (the organizations design § 21.20; te_pa_org_effects.txt), written after its name: 360-365 its
+	# stage's changes, each with its militancy and reason (te_pa_org_why_c), 366-368 its movement's uprising.
+	text = {
+		trigger = { var:te_pa_l_verb ?= 360 }
+		localization_key = te_pa_ledger_verb_360
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 361 }
+		localization_key = te_pa_ledger_verb_361
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 362 }
+		localization_key = te_pa_ledger_verb_362
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 363 }
+		localization_key = te_pa_ledger_verb_363
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 364 }
+		localization_key = te_pa_ledger_verb_364
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 365 }
+		localization_key = te_pa_ledger_verb_365
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 366 }
+		localization_key = te_pa_ledger_verb_366
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 367 }
+		localization_key = te_pa_ledger_verb_367
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 368 }
+		localization_key = te_pa_ledger_verb_368
+	}
 	text = {
 		localization_key = te_pa_ledger_verb_unknown
 	}
@@ -3502,5 +3540,129 @@ te_pa_ma_posture_does = {
 	}
 	text = {
 		localization_key = te_pa_ma_posture_tolerated_does_tt
+	}
+}
+
+# ---------------------------------------------------------------------------
+# Organizations (the organizations design § 12, § 16; slice A1a: te_pa_org_effects.txt)
+# ---------------------------------------------------------------------------
+
+# Its country's adjective, for a name's part (the generated te_pa_oname_<n> keys splice it): on a ledger entry the
+# country it was written in (te_pa_l_country, kept, so a line of a movement since gone still renders); on a row its
+# movement's country.
+te_pa_org_adj_c = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { has_variable = te_pa_l_country }
+		localization_key = te_pa_org_adj_ledger
+	}
+	text = {
+		trigger = { has_variable = te_pa_r_firm }
+		localization_key = te_pa_org_adj_row
+	}
+	text = {
+		localization_key = te_pa_empty
+	}
+}
+
+# The reason on a stage's ledger line (te_pa_l_why: 1 its militancy, 2 a ban, 5 a request of the government's).
+te_pa_org_why_c = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { var:te_pa_l_why ?= 2 }
+		localization_key = te_pa_org_why_2
+	}
+	text = {
+		trigger = { var:te_pa_l_why ?= 5 }
+		localization_key = te_pa_org_why_5
+	}
+	text = {
+		localization_key = te_pa_org_why_1
+	}
+}
+
+# Its stage's word on a row (te_pa_r_stage), colored on Banking's ladder worst to best (Armed red, Underground gold,
+# Militant yellow, Moderate white: scripting_best_practices.md, "A Tier Ladder's Colors"); while its movement's uprising
+# runs, In the Uprising, red, in its place (te_pa_r_org_cw).
+te_pa_org_stage_c = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { var:te_pa_r_org_cw ?= 1 }
+		localization_key = te_pa_org_stage_cw
+	}
+	text = {
+		trigger = { var:te_pa_r_stage ?= 4 }
+		localization_key = te_pa_org_stage_4
+	}
+	text = {
+		trigger = { var:te_pa_r_stage ?= 3 }
+		localization_key = te_pa_org_stage_3
+	}
+	text = {
+		trigger = { var:te_pa_r_stage ?= 2 }
+		localization_key = te_pa_org_stage_2
+	}
+	text = {
+		localization_key = te_pa_org_stage_1
+	}
+}
+
+# Its archetype's word on its page (te_pa_r_oarch, read live from its type at the sync: te_pa_gen_org_arch).
+te_pa_org_arch_c = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { var:te_pa_r_oarch ?= 1 }
+		localization_key = te_pa_org_arch_1
+	}
+	text = {
+		trigger = { var:te_pa_r_oarch ?= 2 }
+		localization_key = te_pa_org_arch_2
+	}
+	text = {
+		trigger = { var:te_pa_r_oarch ?= 3 }
+		localization_key = te_pa_org_arch_3
+	}
+	text = {
+		localization_key = te_pa_org_arch_4
+	}
+}
+
+# Its holdings' names on its page, by its archetype (§ 6.3: the Union's locals, a league's branches; slices B to D add
+# theirs): te_pa_org_h_<h>_<archetype>, the plain name where its archetype has none of its own.
+te_pa_org_h_org_c = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { var:te_pa_r_oarch ?= 1 }
+		localization_key = te_pa_org_h_org_1
+	}
+	text = {
+		localization_key = te_pa_org_h_org
+	}
+}
+te_pa_org_h_cell_c = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { var:te_pa_r_oarch ?= 1 }
+		localization_key = te_pa_org_h_cell_1
+	}
+	text = {
+		localization_key = te_pa_org_h_cell
+	}
+}
+te_pa_org_h_arm_c = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { var:te_pa_r_oarch ?= 1 }
+		localization_key = te_pa_org_h_arm_1
+	}
+	text = {
+		localization_key = te_pa_org_h_arm
 	}
 }

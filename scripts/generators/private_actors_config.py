@@ -185,12 +185,15 @@ MA_TALLIES: tuple = (
 # Organizations (A1a, the organizations design's § 6.2 and § 21.2): the record's lasting fields. The stage, the month it
 # last changed and the readings running past a line (the hysteresis); the name's part and the armed wing's; the last
 # harm done to it and its month; the holdings' strengths (§ 6.3); the month it was defeated in its movement's uprising
-# and the year after in which a Ban costs no legitimacy (§ 9.2; A1b's Ban reads it).
+# and the year after in which a Ban costs no legitimacy (§ 9.2; A1b's Ban reads it); and whether it is in its
+# movement's uprising (te_pa_org_cw: the design's § 6.2 classes it derived, but a record whose movement disbands during
+# the war must come back to the war's end, the defeat at the first month's walk after its return or power through
+# te_pa_org_took_power_mark, so it is mirrored).
 ORG_RECORD_LASTING: tuple = (
     "te_pa_stage", "te_pa_stage_month", "te_pa_stage_up_n", "te_pa_stage_down_n",
     "te_pa_org_name", "te_pa_org_wing", "te_pa_org_outrage", "te_pa_org_outrage_month",
     "te_pa_org", "te_pa_cell", "te_pa_arm",
-    "te_pa_org_defeat_month", "te_pa_org_free_ban_until",
+    "te_pa_org_defeat_month", "te_pa_org_free_ban_until", "te_pa_org_cw",
 )
 # Read by A1a's militancy terms and ceilings, written by A1b's actions (§ 10.5): mirrored, and the stamps among them
 # moved, from the slice that first reads them, so a wait holds across a disbanding and a rule-off (the ban's month,
@@ -237,13 +240,14 @@ MA_MIRROR_FIELDS: tuple = (
 # stamp is the one entry until S5 brings a module's.
 MA_MONTH_STAMPS: tuple = (
     "te_pa_ma_sc_month",
-    # organizations (A1a): the stage's month (a stage is held a year before it falls), the last harm's, the defeat's and
-    # the year after it; the stamps A1a's terms compare with the month that A1b's actions write (an amnesty's pledge's
-    # end, a conviction's month, a lost case's immunity). The ban's and recognition's months are read only as set or
-    # not, but move with them so their age reads true when A1b's text reads it.
-    "te_pa_stage_month", "te_pa_org_outrage_month", "te_pa_org_defeat_month", "te_pa_org_free_ban_until",
-    "te_pa_org_banned", "te_pa_org_recog", "te_pa_org_deal_until", "te_pa_org_convict_month",
-    "te_pa_org_immune_until", "te_pa_org_cell_known", "te_pa_org_arm_known",
+    # organizations (A1a): the stage's month (a stage is held a year before it falls), the defeat's and the year after
+    # it; and the stamps A1a's terms and ceilings compare with the month that A1b's actions write (an amnesty's
+    # pledge's end, a conviction's month, the months a network and a wing were exposed). The ban's and recognition's
+    # months, a lost case's immunity's end and the last harm's month are mirrored but join this list with the slice
+    # that writes them (A1b; A2 and B for the harm), since A1a reads them only as set or not
+    # (test_private_actors_resume.py holds the list to names some te_pa_ file stamps).
+    "te_pa_stage_month", "te_pa_org_defeat_month", "te_pa_org_free_ban_until",
+    "te_pa_org_deal_until", "te_pa_org_convict_month", "te_pa_org_cell_known", "te_pa_org_arm_known",
 )
 # The fields a turn, a quarter or a sync writes afresh before any reader needs them, so the mirror leaves them out:
 # the turn's readings (§ 7.2), the row and its Funds bar, the quarter's own income and Standing's anchor in force, a
@@ -264,17 +268,18 @@ MA_DERIVED_FIELDS: tuple = (
     "te_pa_st_s", "te_pa_st_ceil", "te_pa_st_amt", "te_pa_st_pay",
     *(f"te_pa_{h}_{part}" for h in ("cartel", "reg", "press", "found", "town", "lab") for part in ("price", "dy")),
     # organizations (A1a): militancy and each of its terms (te_pa_ml_<term>, ORG_MIL_TERMS), written at each quarter;
-    # whether its movement's uprising runs (the month's walk); its holdings' ceiling, upkeep, state, price, starting
-    # strength and trend (the strength module's step and trend, at each quarter)
-    "te_pa_mil", *(f"te_pa_ml_{t}" for t in ORG_MIL_TERMS), "te_pa_org_cw",
+    # its holdings' ceiling, upkeep, state, price, starting strength and trend (the strength module's step and trend,
+    # at each quarter)
+    "te_pa_mil", *(f"te_pa_ml_{t}" for t in ORG_MIL_TERMS),
     *(f"te_pa_{h}_{part}" for h in ("org", "cell", "arm") for part in ("ceil", "upk", "st", "price", "q0", "dy")),
 )
 # Temporaries the definition that writes one removes before it ends (test_pa_actor_reach.py checks the removal is
 # in the same definition).
 MA_STAGED_FIELDS: tuple = (
     "te_pa_conn_new", "te_pa_fv_new", "te_pa_inc_amt", "te_pa_st_q0",
-    # organizations (A1a): the stage a change moves from, and the stage it moves to, while te_pa_org_stage_set runs
-    "te_pa_org_from", "te_pa_org_to",
+    # organizations (A1a): the stage a change moves from and to, its reason and its ledger line's code, while
+    # te_pa_org_stage_set runs
+    "te_pa_org_from", "te_pa_org_to", "te_pa_org_why", "te_pa_org_verb",
 )
 
 # ---------------------------------------------------------------------------

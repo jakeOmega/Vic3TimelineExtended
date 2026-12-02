@@ -165,6 +165,18 @@ te_pa_monthly = {
 				te_pa_case_monthly = yes
 			}
 		}
+		# Organizations A1a (§ 9.2): each organization reads its movement's uprising, joins it, or is found defeated
+		# when it has ended (te_pa_org_monthly, te_pa_org_effects.txt), before the turns count down.
+		if = {
+			limit = {
+				any_political_movement = {
+					has_variable = te_pa_init
+					te_pa_is_ma = yes
+					te_pa_gen_org_built = yes
+				}
+			}
+			te_pa_org_monthly = yes
+		}
 		# The chassis (S2, § 7.3): a movement actor's turn counts down the same way, after the firms', and its turn is
 		# its own (te_pa_ma_turn, te_pa_ma_effects.txt). The host above makes the records (S4), none on main.
 		every_political_movement = {
@@ -1424,6 +1436,11 @@ te_pa_row_sync = {
 			te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_fv_spent_y TO = te_pa_r_fv_spent }
 			te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_fv_lost_y TO = te_pa_r_fv_lost }
 			te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_fv_fade_y TO = te_pa_r_fv_fade }
+			# Organizations A1a (§ 16): an organization's name, stage, militancy and its terms, and its holdings.
+			if = {
+				limit = { scope:te_pa_sync_firm = { te_pa_gen_org_built = yes } }
+				te_pa_org_row_copy = yes
+			}
 		}
 	}
 	# The chassis S4 (§ 7.4): a movement actor's lasting fields onto its country's mirror for its type, at every sync
@@ -2395,6 +2412,14 @@ te_pa_repair_after_civil_war = {
 		}
 		save_scope_as = te_pa_home
 		te_pa_gen_ma_each_type = { DO = te_pa_gen_ma_cw_restore }
+		# Organizations A1a (§ 9.2, § 21.16): the type that won takes power, its waiting record set Moderate in the
+		# mirror just copied (te_pa_org_took_power_mark); a winner that names no type logs org_took_power's BROKEN
+		# where the host can hold an organization.
+		te_pa_gen_ma_each_type = { DO = te_pa_org_took_power_mark }
+		if = {
+			limit = { te_pa_gen_ma_any_hosted = yes }
+			te_pa_org_selfcheck_took_none = yes
+		}
 	}
 	# ma_revolution's other verdict: where the revolutionaries won and the loser does not resolve, nothing can copy the
 	# nation's mirror, so the attach that would read the mark never comes. Logged once a game under the attach's done

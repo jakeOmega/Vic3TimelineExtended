@@ -96,6 +96,8 @@ holding a Private Actors record), those awaiting their first turn, by condition 
 dues a year, and the host's own lines since the last report by code (attached 340, re-formed 341, suspended 342), so a
 soak with the debug host on reads how many records were made, waited and came back. A game with no movement actor
 prints zeros there; the line is keyed under `pa_lines`, so an older log simply has none.
+The organizations' slice A1a (2026-12-01) adds Z4: the country's organizations by stage, by archetype, by militancy's
+band (0-24, 25-49, 50-74, 75-100) and those in their movement's uprising, keyed under `pa_lines` as Z3 is.
 Every figure in an S line comes through a script value (`[THIS.ScriptValue('x')|n]`), the one accessor form the
 mod has always seen print (docs/guides/scripting_best_practices.md, `debug_log` Loc-String Templating Limitations).
 
@@ -616,12 +618,23 @@ PA_LEDGER = {
     257: ("outcome", "loses its monopoly charter: its ten years under a law that forbids monopolies are out"),
     # The actor chassis S3, a movement actor's own lines (te_pa_ma_effects.txt; 340-359 the chassis's): its record
     # attached, re-formed and suspended (S4's), and a new voice, the record's own events; its condition weakening, a
-    # threshold crossed. Its goals' (301-339, S5) and the hosted types' (360 and up) are added when they land.
+    # threshold crossed. Its goals' (301-339, S5) are added when they land; the organizations' (360 and up) below.
     340: ("chassis", "is organized, and collects dues from its supporters"),
     341: ("chassis", "re-forms, and takes up its organization where it left it"),
     342: ("chassis", "disbands, and its organization waits for it to re-form"),
     343: ("threshold", "is weakening"),
     344: ("chassis", "has a new voice"),
+    # Organizations A1a (the organizations design § 21.20; te_pa_org_effects.txt): a stage crossed, up or down, a
+    # threshold; the uprising's join, defeat and rise to power, outcomes.
+    360: ("threshold", "grows militant"),
+    361: ("threshold", "goes underground"),
+    362: ("threshold", "takes up arms"),
+    363: ("threshold", "lays down its arms but stays underground"),
+    364: ("threshold", "comes out of hiding"),
+    365: ("threshold", "returns to lawful politics"),
+    366: ("outcome", "joins its movement's uprising"),
+    367: ("outcome", "is defeated with its movement's uprising"),
+    368: ("outcome", "comes to power with its movement's uprising"),
 }
 # The counters Z2 prints (te_aip_n_pa_<name>), flows since the country's last report: one a tier, the lines of a code
 # PA_LEDGER lacks, and the secret lines (KNOWN 0) among all of them.
@@ -634,6 +647,9 @@ PA_COUNTERS = PA_TIERS + ["unknown", "secret"]
 PA_MA_COUNTERS = {"attached": 340, "reformed": 341, "suspended": 342}
 # Z3's movement actors by condition (te_pa_cond): 1 growing, 0 steady, -1 weakening (te_pa_ma_cond_value).
 PA_MA_CONDITIONS = [("growing", 1), ("steady", 0), ("weakening", -1)]
+# Z4's organizations by militancy's band (te_pa_mil, 0 to 100): its spread, so a soak reads whether the ladder's lines
+# sit where the organizations are (the organizations design § 21.21).
+PA_ORG_MIL_BANDS = [(0, 25), (25, 50), (50, 75), (75, 101)]
 # How the E line of an answer ends (its verb less 30); an answer whose firm's te_pa_move_why is 1 was the posture's
 # default (te_pa_moves_values.txt's reason codes: the player let the event go, or an AI answered as its posture has it).
 PA_ENDS = ["granted", "stood aside", "refused"]
@@ -1893,7 +1909,20 @@ def pa_lines() -> list[tuple[str, list[Field]]]:
                  "te_pa_is_ma = yes }\n\t\tadd = te_pa_ma_dues_year\n\t}")]
         + [variable(f"n_ma_{name}", f"te_aip_n_pa_ma_{name}") for name in PA_MA_COUNTERS]
     )
-    return [("Z1", goals), ("Z2", moves), ("Z3", hosted)]
+    # Z4, the organizations (the organizations design § 21.21, slice A1a): the country's organizations (movement actors
+    # of a built type with a stage), by stage, by archetype, by militancy's band, and those in their movement's uprising.
+    def orgs(key: str, test: str = "") -> Field:
+        limit = "has_variable = te_pa_init te_pa_is_ma = yes has_variable = te_pa_stage" + (f" {test}" if test else "")
+        return Field(key, f"\tvalue = 0\n\tevery_political_movement = {{\n\t\tlimit = {{ {limit} }}\n\t\tadd = 1\n\t}}")
+
+    organized = (
+        [orgs("pa_org_n")]
+        + [orgs(f"pa_org_s{n}", f"var:te_pa_stage ?= {n}") for n in range(1, 5)]
+        + [orgs(f"pa_org_a{n}", f"te_pa_gen_org_arch = {n}") for n in range(1, 5)]
+        + [orgs(f"pa_org_m{lo}", f"te_pa_v_mil >= {lo} te_pa_v_mil < {hi}") for lo, hi in PA_ORG_MIL_BANDS]
+        + [orgs("pa_org_cw", "var:te_pa_org_cw ?= 1")]
+    )
+    return [("Z1", goals), ("Z2", moves), ("Z3", hosted), ("Z4", organized)]
 
 
 def pa_values() -> str:

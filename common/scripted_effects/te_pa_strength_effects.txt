@@ -138,12 +138,21 @@ te_pa_strength_buy_quarter = {
 		te_pa_strength_buy_order = { N = te_pa_buy_points_quarter }
 		te_pa_strength_buy_conn = { H = reg N = te_pa_buy_points_quarter }
 	}
-	te_pa_strength_trend = { H = cartel }
-	te_pa_strength_trend = { H = reg }
-	te_pa_strength_trend = { H = press }
-	te_pa_strength_trend = { H = found }
-	te_pa_strength_trend = { H = town }
-	te_pa_strength_trend = { H = lab }
+	# Organizations A1a (§ 21.1): a movement actor's holdings are an organization's (org, cell, arm), a firm's its six.
+	if = {
+		limit = { te_pa_is_ma = yes }
+		te_pa_strength_trend = { H = org }
+		te_pa_strength_trend = { H = cell }
+		te_pa_strength_trend = { H = arm }
+	}
+	else = {
+		te_pa_strength_trend = { H = cartel }
+		te_pa_strength_trend = { H = reg }
+		te_pa_strength_trend = { H = press }
+		te_pa_strength_trend = { H = found }
+		te_pa_strength_trend = { H = town }
+		te_pa_strength_trend = { H = lab }
+	}
 	te_pa_debug_strength = yes
 }
 
@@ -181,7 +190,12 @@ te_pa_strength_trend = {
 # foundation, the press, the laboratory, the town). Its concessions buy on their slots, after these
 # (te_pa_cn_strength_step).
 te_pa_strength_buy_order = {
+	# Organizations A1a (§ 21.1): a movement actor buys an organization's holdings in its stage's order (te_pa_org_buy).
 	if = {
+		limit = { te_pa_is_ma = yes }
+		te_pa_org_buy = { N = $N$ }
+	}
+	else_if = {
 		limit = { var:te_pa_goal ?= 4 }
 		te_pa_strength_buy = { H = press N = $N$ }
 		te_pa_strength_buy = { H = cartel N = $N$ }

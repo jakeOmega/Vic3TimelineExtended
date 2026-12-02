@@ -7131,6 +7131,7 @@ blockoverride "link_own" {
 			size = { 150 44 }
 
 			textbox = {
+				visible = "[Not( ScriptContainer.HasVariable('te_pa_r_oname') )]"
 				parentanchor = left|vcenter
 				autoresize = yes
 				multiline = yes
@@ -7140,6 +7141,34 @@ blockoverride "link_own" {
 				using = te_pa_fontsize_row
 				default_format = "#title"
 				raw_text = "[PoliticalMovement.GetNameNoFormatting]"
+			}
+			### Organizations A1a (§ 16): an organization's name over its
+			### movement's, one line each.
+			flowcontainer = {
+				visible = "[ScriptContainer.HasVariable('te_pa_r_oname')]"
+				direction = vertical
+				ignoreinvisible = yes
+				parentanchor = left|vcenter
+
+				textbox = {
+					autoresize = yes
+					elide = right
+					maximumsize = { 150 22 }
+					align = left|nobaseline
+					using = te_pa_fontsize_row
+					default_format = "#title"
+					tooltip = "te_pa_org_row_name_tt"
+					text = "[ScriptContainer.GetCustom('te_pa_org_name_c')]"
+				}
+				textbox = {
+					autoresize = yes
+					elide = right
+					maximumsize = { 150 22 }
+					align = left|nobaseline
+					using = te_pa_fontsize_row
+					default_format = "#lore"
+					raw_text = "[PoliticalMovement.GetNameNoFormatting]"
+				}
 			}
 		}
 		widget = {
@@ -7214,6 +7243,36 @@ blockoverride "link_own" {
 						max = 100
 					}
 				}
+			}
+		}
+		### Organizations A1a (§ 16): in the slot a firm's holdings take, an
+		### organization's stage (Banking's ladder, so a worse stage never
+		### looks calmer; In the Uprising, red, in its place while its
+		### movement's uprising runs) over its militancy, the terms on hover.
+		flowcontainer = {
+			visible = "[ScriptContainer.HasVariable('te_pa_r_stage')]"
+			position = { 364 0 }
+			direction = vertical
+			ignoreinvisible = yes
+			parentanchor = vcenter
+
+			textbox = {
+				autoresize = yes
+				max_width = 88
+				elide = right
+				align = left|nobaseline
+				using = te_pa_fontsize_row
+				tooltip = "te_pa_org_stage_tt"
+				text = "[ScriptContainer.GetCustom('te_pa_org_stage_c')]"
+			}
+			textbox = {
+				autoresize = yes
+				max_width = 88
+				elide = right
+				align = left|nobaseline
+				using = te_pa_fontsize_row
+				tooltip = "te_pa_org_mil_tt"
+				text = "te_pa_org_row_mil"
 			}
 		}
 		### The arrow to its page in the window, under the own-country guard
@@ -7407,6 +7466,8 @@ blockoverride "link_own" {
 			minimumsize = { 480 -1 }
 
 			te_pa_ma_page_header = {}
+			te_pa_ma_page_org = {}
+			te_pa_ma_page_holdings = {}
 			te_pa_ma_page_currencies = {}
 		}
 		flowcontainer = {
@@ -7488,6 +7549,80 @@ blockoverride "link_own" {
 		te_pa_line = {
 			tooltip = "te_pa_ma_page_griev_tt"
 			text = "te_pa_ma_page_griev"
+		}
+	}
+
+	### Organizations A1a (§ 16): an organization's own section, shown only
+	### for one (its row carries a stage). Its name and archetype; its stage
+	### with the lines to the next and back on hover; its militancy, the
+	### terms on hover adding up to it; and, while its movement's uprising
+	### runs, that it is in it. Requests and the State's Actions are A1b's.
+	type te_pa_ma_page_org = flowcontainer {
+		visible = "[ScriptContainer.HasVariable('te_pa_r_stage')]"
+		direction = vertical
+		ignoreinvisible = yes
+		spacing = 4
+
+		te_pa_heading = {
+			blockoverride "heading_text" {
+				text = "te_pa_org_page_heading"
+			}
+		}
+		te_pa_line = {
+			tooltip = "te_pa_org_row_name_tt"
+			text = "te_pa_org_page_name"
+		}
+		te_pa_line = {
+			tooltip = "te_pa_org_arch_tt"
+			text = "te_pa_org_page_arch"
+		}
+		flowcontainer = {
+			direction = horizontal
+			ignoreinvisible = yes
+			spacing = 8
+
+			te_pa_cell = {
+				tooltip = "te_pa_org_stage_tt"
+				text = "te_pa_org_page_stage"
+			}
+			te_pa_cell = {
+				tooltip = "te_pa_org_mil_tt"
+				text = "te_pa_org_page_mil"
+			}
+		}
+		te_pa_note = {
+			visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_org_cw'), '(CFixedPoint)0' )]"
+			tooltip = "te_pa_org_cw_tt"
+			text = "te_pa_org_page_cw"
+		}
+	}
+
+	### Organizations A1a (§ 16, § 6.3): its holdings, one line each with its
+	### archetype's name for it: strength over ceiling and the trend, or
+	### that the state does not know it (a secret network or wing), or that
+	### it holds none.
+	type te_pa_ma_page_holdings = flowcontainer {
+		visible = "[ScriptContainer.HasVariable('te_pa_r_stage')]"
+		direction = vertical
+		ignoreinvisible = yes
+		spacing = 4
+
+		te_pa_heading = {
+			blockoverride "heading_text" {
+				text = "te_pa_org_page_holdings"
+			}
+		}
+		te_pa_line = {
+			tooltip = "te_pa_org_h_org_tt"
+			text = "[SelectLocalization( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_org'), '(CFixedPoint)0' ), 'te_pa_org_page_h_org', 'te_pa_org_page_h_org_none' )]"
+		}
+		te_pa_line = {
+			tooltip = "te_pa_org_h_cell_tt"
+			text = "[SelectLocalization( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_cell_hid'), '(CFixedPoint)0' ), 'te_pa_org_page_h_cell_hid', SelectLocalization( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_cell'), '(CFixedPoint)0' ), 'te_pa_org_page_h_cell', 'te_pa_org_page_h_cell_none' ) )]"
+		}
+		te_pa_line = {
+			tooltip = "te_pa_org_h_arm_tt"
+			text = "[SelectLocalization( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_arm_hid'), '(CFixedPoint)0' ), 'te_pa_org_page_h_arm_hid', SelectLocalization( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_arm'), '(CFixedPoint)0' ), 'te_pa_org_page_h_arm', 'te_pa_org_page_h_arm_none' ) )]"
 		}
 	}
 
@@ -7836,7 +7971,7 @@ blockoverride "link_own" {
 		align = left|nobaseline
 		using = te_pa_fontsize_row
 		tooltip = "te_pa_ledger_row_tt"
-		text = "[SelectLocalization( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_l_known'), '(CFixedPoint)0' ), 'te_pa_ma_ledger_row_unknown', SelectLocalization( ScriptContainer.HasVariable('te_pa_l_gone'), 'te_pa_ma_ledger_row_gone', SelectLocalization( ScriptContainer.MakeScope.Var('te_pa_l_actor').GetPoliticalMovement.IsValid, 'te_pa_ma_ledger_row_named', 'te_pa_ma_ledger_row_gone' ) ) )]"
+		text = "[SelectLocalization( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_l_known'), '(CFixedPoint)0' ), 'te_pa_ma_ledger_row_unknown', SelectLocalization( ScriptContainer.HasVariable('te_pa_l_oname'), 'te_pa_ma_ledger_row_org', SelectLocalization( ScriptContainer.HasVariable('te_pa_l_gone'), 'te_pa_ma_ledger_row_gone', SelectLocalization( ScriptContainer.MakeScope.Var('te_pa_l_actor').GetPoliticalMovement.IsValid, 'te_pa_ma_ledger_row_named', 'te_pa_ma_ledger_row_gone' ) ) ) )]"
 	}
 
 	### ----------------------------------------------------------------------

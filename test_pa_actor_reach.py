@@ -71,6 +71,10 @@ MA_ROOTS = {
     "te_pa_monthly@every_political_movement#1": PM,
     "te_pa_resume@every_political_movement#1": PM,
     "te_pa_gen_ma_cw_restore@every_political_movement#1": PM,
+    # Organizations A1a: the month's walk over the organizations (te_pa_org_monthly, from te_pa_monthly), where each
+    # reads its movement's uprising and is found defeated; the quarter's org logic, the founding and the took-power read
+    # are reached from te_pa_ma_quarter_one and te_pa_ma_attach.
+    "te_pa_org_monthly@every_political_movement#1": PM,
 }
 
 # (kind, definition, what) -> why it may stand.
@@ -129,6 +133,9 @@ REF_KINDS = {
     ("var", "te_pa_r_firm"): "either",          # a row's actor (te_pa_rows' rows a firm, te_pa_ma_rows' a movement)
     ("scope", "te_pa_ma_gone"): "movement",     # te_pa_ma_suspend
     ("scope", "te_pa_mam_actor"): "movement",   # te_pa_gen_ma_mirror_write
+    ("scope", "te_pa_note_mv"): "movement",     # organizations A1a: a stage notice's movement (te_pa_org_stage_set)
+    ("scope", "te_pa_org_ledger_mv"): "movement",  # te_pa_org_stage_set's line code read off the movement
+    ("scope", "te_pa_org_mv"): "movement",      # te_pa_org_month: its movement, for the civil war's link
     # a firm alone
     ("scope", "te_pa_gone_firm"): "company",    # te_pa_clear_firm
     ("scope", "te_pa_wound_firm"): "company",
