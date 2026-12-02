@@ -2849,7 +2849,10 @@ until a posture is set by hand.
     `case_end` the current month, the chance printed), `advance 31`, `run-setup pa7a1b_verdict`: `case=2` and either
     `convicted=1` with `org` and `cell` halved and `arm=0`, ledger "has its leaders convicted" and the feed notice "Its
     Leaders Convicted"; or `immune=1`, ledger "has its leaders acquitted" and "Its Leaders Acquitted". Both raise
-    Grievance by 1. Run it a few times from the same save for both verdicts against `case_chance`.
+    Grievance by 1. Run it a few times from the same save for both verdicts against `case_chance`. A convicted Armed
+    organization (`pa7a1b_armed` first) reads `arm=0` for five years and its seed, `arm=10`, from the first quarter
+    after, with no ledger line (the wing re-forms quietly); the arithmetic is `test_pa_osa.py`'s, so this is read in a
+    soak's later year, not waited for.
 463. **Emergency Measures set and lifted in one month cost and gain nothing.** On an Armed organization
     (`pa7a1b_armed`): `run-setup pa7a1b_country` (note `free_authority`, `legitimacy`), `run-setup pa7a1b_em_on`
     (`em_set=1`, `em_in_force=2`), `run-setup pa7a1b_em_off` (`em_set=2`), `advance 31`, `run-setup pa7a1b_country`:
