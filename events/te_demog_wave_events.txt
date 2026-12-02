@@ -18,6 +18,8 @@
 #    8   The Empty Villages         a farm state old and shrinking (yearly; a harm menu)
 #    9   The Overspill              a Primate or Dominant country's largest city at Migration Crowding's ceiling (yearly)
 #    10  The Last Generation?       Biological Immortality (at once; once a game)
+#    11  A Report on Social Insurance  no health insurance once Antibiotics exists anywhere (#2234; yearly on its own
+#                               clock and ten-year hold, sooner behind a neighbour or after a war that cost a generation)
 #
 # No event has a trigger of its own: the dispatcher holds every condition, and a trigger would block the console. Each
 # immediate picks what it names (the village state, the city) itself, with fallbacks for the console.
@@ -817,6 +819,156 @@ te_demog_wave.10 = {
 			modifier = {
 				trigger = { te_demog_ms_ai_shrinking = yes }
 				add = 2
+			}
+		}
+	}
+}
+
+# ======================================================================
+#  11 – A Report on Social Insurance (#2234)
+#  Spec: docs/superpowers/specs/2026-12-02-demographics-20th-century-mortality-design.md § 4.6. Not a generational
+#  event: te_demog_health_report_yearly fires it on its own clock and ten-year hold once anyone holds Antibiotics,
+#  for a country with no health insurance. Its options pass a health law outright, the te_peg.3 pattern: under the
+#  law's own gate (Pharmaceuticals), greyed with the gate shown when it is missing, an enactment in the health
+#  system's group cancelled first, through te_enact_law_checked; enact_law moves each interest group's approval as a
+#  law change does. Shelving it disappoints the groups that back either insurance law. The AI passes a law two times
+#  in three when its treasury can take the bill (owner, 2026-12-02: "I am happy with the 2/3rd suggestion").
+# ======================================================================
+te_demog_wave.11 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_demog_wave.11.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_demog_wave.11.d_war
+				trigger = { exists = scope:te_dg_hr_after_war }
+			}
+			triggered_desc = {
+				desc = te_demog_wave.11.d_behind
+				trigger = { exists = scope:te_dg_hr_neighbour }
+			}
+			triggered_desc = {
+				desc = te_demog_wave.11.d
+				trigger = { always = yes }
+			}
+		}
+	}
+	flavor = te_demog_wave.11.f
+
+	event_image = { texture = "gfx/event_pictures/planning_bureau.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+
+	duration = 3
+
+	# why it came: a war's end (te_dg_hr_war, set for a month by te_demog_wave_war_monthly), else the neighbour or bloc
+	# partner the papers compare it with, the largest economy among those whose infants die two-thirds as often or less
+	immediate = {
+		save_scope_as = te_dg_hr_self
+		if = {
+			limit = { has_variable = te_dg_hr_war }
+			save_scope_as = te_dg_hr_after_war
+			remove_variable = te_dg_hr_war
+		}
+		else_if = {
+			limit = {
+				has_variable = te_dg_imr
+				var:te_dg_imr > 0
+				any_country = { te_demog_health_report_better_neighbour = yes }
+			}
+			ordered_country = {
+				limit = { te_demog_health_report_better_neighbour = yes }
+				order_by = gdp
+				max = 1
+				check_range_bounds = no
+				save_scope_as = te_dg_hr_neighbour
+			}
+		}
+	}
+
+	# Public Health Insurance
+	option = {
+		name = te_demog_wave.11.a
+		trigger = {
+			has_technology_researched = pharmaceuticals
+			NOT = { has_law = law_type:law_public_health_insurance }
+		}
+		show_as_unavailable = { always = yes }
+		# an enactment in the health system's group answers the question this option settles: cancelled first (the
+		# te_peg.3 pattern; one in another group is left alone). ADD A LAW HERE if lawgroup_health_system gains a fifth.
+		if = {
+			limit = {
+				OR = {
+					is_enacting_law = law_type:law_no_health_system
+					is_enacting_law = law_type:law_charitable_health_system
+					is_enacting_law = law_type:law_private_health_insurance
+					is_enacting_law = law_type:law_public_health_insurance
+				}
+			}
+			cancel_enactment = yes
+		}
+		te_enact_law_checked = { LAW = law_type:law_public_health_insurance }
+		ai_chance = {
+			base = 1
+		}
+	}
+
+	# Private Health Insurance
+	option = {
+		name = te_demog_wave.11.b
+		trigger = {
+			has_technology_researched = pharmaceuticals
+			NOT = { has_law = law_type:law_private_health_insurance }
+		}
+		show_as_unavailable = { always = yes }
+		if = {
+			limit = {
+				OR = {
+					is_enacting_law = law_type:law_no_health_system
+					is_enacting_law = law_type:law_charitable_health_system
+					is_enacting_law = law_type:law_private_health_insurance
+					is_enacting_law = law_type:law_public_health_insurance
+				}
+			}
+			cancel_enactment = yes
+		}
+		te_enact_law_checked = { LAW = law_type:law_private_health_insurance }
+		ai_chance = {
+			base = 1
+		}
+	}
+
+	# Shelve it: the groups that back either insurance law take it badly; the question returns in ten years, sooner
+	# after a war that cost a generation. The AI shelves it one time in three, three in four when the treasury can't
+	# take the bill.
+	option = {
+		name = te_demog_wave.11.c
+		default_option = yes
+		every_interest_group = {
+			limit = {
+				OR = {
+					law_stance = {
+						law = law_type:law_public_health_insurance
+						value > neutral
+					}
+					law_stance = {
+						law = law_type:law_private_health_insurance
+						value > neutral
+					}
+				}
+			}
+			add_modifier = { name = te_demog_wave_health_shelved days = normal_modifier_time is_decaying = yes }
+		}
+		custom_tooltip = te_demog_wave.11.c.tt
+		ai_chance = {
+			base = 1
+			modifier = {
+				trigger = {
+					NOT = { te_demog_health_report_affordable = yes }
+				}
+				add = 5
 			}
 		}
 	}

@@ -20,9 +20,8 @@ Its Close does nothing for a scripted widget, which isn't a vanilla panel,
 so the mod's copy is generated from the committed fixture by
 scripts/generators/gen_te_systems_window.py with four changes: the type's
 name, Back and Close clearing com_open_window as the narrow frame's do, and
-an instant _hide. Vanilla's fade drew the whole frame over the screen on the
-window's first opening in Side Panel mode, when the frame's `visible` is
-first read (FRAME_CHANGES in the generator says why).
+an instant _hide, so Side Panel and closing take the frame away at once
+(FRAME_CHANGES in the generator says why).
 A vanilla patch that changes the type: replace the fixture, rerun the
 generator.
 """
@@ -76,9 +75,11 @@ class FrameTest(unittest.TestCase):
         ]))
 
     def test_the_hide_is_instant(self):
-        """The root hides the frame while the window is closed, so the frame's `visible` is first read on the
-        window's first opening, with the frame still shown, its default. A fade-out then drew the full screen over
-        the side panel for 0.2 s (owner, 2026-12-02). The show stays vanilla's, which ducks the world's sound."""
+        """Side Panel and closing take the frame away at once. The instant hide was first tried against the
+        flicker on the window's first opening (owner, 2026-12-02) and did not cure it: the frame's own root did
+        (test_te_systems_window.py, WideTest). It stays, since the frame's visible now carries the open state and
+        a fade would run on each closing from Full Screen. The show stays vanilla's, which ducks the world's
+        sound."""
         states = {m.group(1): m.group(0) for m in re.finditer(r"state = \{\s*name = (_show|_hide)[^}]*\}", self.ours)}
         self.assertEqual(set(states), {"_show", "_hide"})
         self.assertRegex(states["_hide"], r"\bduration = 0\s")

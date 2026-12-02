@@ -129,6 +129,10 @@ class TestCarriersInTheGameFiles(unittest.TestCase):
                    P.CAPACITY_TYPE: {"law"},
                    # calibration step 3: Malaria Prevention's control
                    P.MALARIA_CONTROL_TYPE: {"technology"},
+                   # #2234: public health on Modern Sewerage and Pasteurization
+                   P.PUBLIC_HEALTH_TYPE: {"technology"},
+                   # #2234 stage 3: reach on Modern Vaccines
+                   P.REACH_TYPE: {"technology"},
                    # modern safety (2026-10-16): the era 7-9 technologies, and since 2026-11-24 one law, Clade
                    # Citizenship (people born to bodies built for the work; test_modern_safety_... names it)
                    **{t: {"technology", "law"} for t in P.SAFETY_TYPES.values()},
@@ -271,19 +275,45 @@ class TestCarriersInTheGameFiles(unittest.TestCase):
         self-driving cars in era 11, 0.50. One law carries both (owner, 2026-11-24): Clade Citizenship, people born
         to bodies built for the work in workplaces and streets rebuilt around them, work 0.05 (the cap, 0.95; its
         technology, Self-Directed Evolution, carried that until then) and accidents and violence 0.15 (0.65)."""
+        # #2234 stage 3 (spec § 4.5): three era 3 technologies prevent a fifth of work deaths first, and Knowledge
+        # Economy's line went from 0.25 to 0.05 so the technologies still reach 0.90 by era 9 and Clade Citizenship
+        # the cap (every line counts: the assertion below)
         carried = {}
         for c in self.carriers:
             if c.type in P.SAFETY_TYPES.values():
                 carried.setdefault(c.type, {})[c.key] = c.value
         self.assertEqual(carried, {
-            P.SAFETY_TYPES["work"]: {"prefabricated_construction": 0.15, "robotics": 0.35, "containerization": 0.15,
-                                     "knowledge_economy": 0.25, "law_clade_citizenship": 0.05},
+            P.SAFETY_TYPES["work"]: {"dynamite": 0.07, "electrical_generation": 0.07, "steel_railway_cars": 0.06,
+                                     "prefabricated_construction": 0.15, "robotics": 0.35, "containerization": 0.15,
+                                     "knowledge_economy": 0.05, "law_clade_citizenship": 0.05},
             P.SAFETY_TYPES["external"]: {"modern_urban_planning": 0.2, "computer_aided_design": 0.1,
                                          "cellular_networks": 0.1, "autonomous_vehicles": 0.1,
                                          "law_clade_citizenship": 0.15}})
         self.assertEqual({c.kind for c in self.carriers
                           if c.type in P.SAFETY_TYPES.values() and c.key == "law_clade_citizenship"}, {"law"})
-        self.assertLessEqual(max(sum(v.values()) for v in carried.values()), P.SAFETY_MAX)
+        # 1e-9: Python 3.11's sum() rounds the eight work lines to 0.9500000000000001; 3.12's compensates
+        self.assertLessEqual(max(sum(v.values()) for v in carried.values()), P.SAFETY_MAX + 1e-9)
+
+    def test_early_safety_is_a_fifth_and_the_laws_stay_bigger(self):
+        """#2234 stage 3 (spec § 4.5): safer blasting, electric light and air brakes prevent a fifth of work deaths by
+        era 4; Workplace Safety at level 5 under Regulatory Bodies still takes more, half."""
+        early = DM.totals(self.carriers, {"dynamite", "electrical_generation", "steel_railway_cars"})
+        self.assertAlmostEqual(early[P.SAFETY_TYPES["work"]], 0.20)
+        laws = DM.totals(self.carriers, laws={"law_regulatory_bodies"}, institutions={"institution_workplace_safety": 5},
+                         institution_impact=1.0)
+        self.assertLessEqual(sum(laws[t] for t in P.MORTALITY_TYPES["work"]), -0.5 + 1e-9)
+
+    def test_the_work_hover_names_every_safety_source(self):
+        """The review of #2234 stage 3: the Work hover's Safety lore lists where the factor comes from, so every
+        technology and law that carries a work-safety line is named there by its loc key (from era 3 a player sees
+        the factor below 1 from Dynamite, Electrical Generation and Steel Railway Cars)."""
+        loc = (ROOT / "localization" / "english" / "te_miscellaneous_l_english.yml").read_text(encoding="utf-8-sig")
+        hover = re.search(r'(?m)^ te_demog_st_dc_work_tt:0 "(.*)"', loc).group(1)
+        lore = hover[hover.rindex("#lore"):]
+        for c in self.carriers:
+            if c.type == P.SAFETY_TYPES["work"]:
+                with self.subTest(source=c.key):
+                    self.assertIn(f"${c.key}$", lore)
 
     def test_policing_and_criminal_justice_lower_deaths_from_violence(self):
         """Accidents and violence (2026-10-16): every police law but No Police lowers the cause a level of the Ministry of
@@ -744,6 +774,40 @@ class TestModifierNamesRenderWithNoPlayer(unittest.TestCase):
                                         "te_demog_wf_womens_desc"})
         for entry in guarded:
             self.assertEqual(self.loc[entry + "_ingame"], f"[GetPlayer.GetCustom('{entry}')]", entry)
+
+class TestHealthLawAccess(unittest.TestCase):
+    """#2234 stage 3 (spec § 4.3): the health laws' access a level of the Ministry of Health, read from the game files."""
+
+    def test_charitable_private_and_public_lines(self):
+        carriers = DM.load_carriers()
+        for law, line in (("law_charitable_health_system", 0.06), ("law_private_health_insurance", 0.08),
+                          ("law_public_health_insurance", 0.10)):
+            with self.subTest(law=law):
+                t = DM.totals(carriers, laws={law}, institutions={"institution_health_system": 1},
+                              institution_impact=1.0)
+                self.assertAlmostEqual(t[P.ACCESS_TYPE], line)
+
+
+class TestReachCarriers(unittest.TestCase):
+    """#2234 stage 3 (spec § 4.4): Modern Vaccines carries reach, which literacy scales."""
+
+    def test_modern_vaccines_carries_reach(self):
+        carriers = DM.load_carriers()
+        self.assertAlmostEqual(DM.totals(carriers, {"modern_vaccines"})[P.REACH_TYPE], 0.25)
+        self.assertEqual(DM.totals(carriers, {"antibiotics"}).get(P.REACH_TYPE, 0.0), 0.0)
+
+
+class TestPublicHealthCarriers(unittest.TestCase):
+    """#2234 (spec § 4.2): Modern Sewerage and Pasteurization carry the census's public-health share."""
+
+    def test_sewerage_and_pasteurization_carry_public_health(self):
+        carriers = DM.load_carriers()
+        # Task 6's fit: a sewerage share above about 0.03 takes Britain 1900's infant deaths under their band, so
+        # Pasteurization carries the factor (the spec's tie-break)
+        self.assertAlmostEqual(DM.totals(carriers, {"modern_sewerage"})[P.PUBLIC_HEALTH_TYPE], 0.03)
+        self.assertAlmostEqual(DM.totals(carriers, {"pasteurization"})[P.PUBLIC_HEALTH_TYPE], 0.40)
+        self.assertEqual(DM.totals(carriers, {"medical_degrees"}).get(P.PUBLIC_HEALTH_TYPE, 0.0), 0.0)
+
 
 
 if __name__ == "__main__":

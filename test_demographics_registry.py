@@ -547,9 +547,11 @@ class _Engine:
                                  **{f"te_demog_town_{k}_work": False
                                     for k in ("port", "mine", "farm", "wood", "subsistence")},
                                  **(triggers or {})}
+        # the owner's health law's access cap (#2234 stage 3): this engine reads no laws, so no law's;
+        # _OwnerEngine runs te_demog_access_cap unless a test gives it, and _mod_fixtures gives the model's
         self.fixtures = {**WORK_DEFAULTS, **FAMILY_DEFAULTS, **LX_DEFAULTS, **PHASE3_DEFAULTS, **PANEL_DEFAULTS,
                          **WEALTH_LINE_DEFAULTS, **CAUSE_TAG_DEFAULTS, **POP_LINE_DEFAULTS, **TERRITORY_DEFAULTS,
-                         **fixtures}
+                         "te_demog_access_cap": P.ACCESS_CAP_OTHER, **fixtures}
         self.vars, self.locals, self._trees = {}, {}, {}
         # the walk's bare deaths x wealth (te_demog_absorbed_walk_init sets it in every walk, 0 outside Full): the refresh
         # and the split read it beside the wealth line since 2026-10-20, and a stubbed walk need not give it; nor the
@@ -868,6 +870,12 @@ def _stored(inp):
         out[f"te_dg_in_saf_{P.CAUSE_SHORT[cause]}"] = min(max(inp.mods.get(st, 0.0), 0.0), P.SAFETY_MAX)
     for cause in P.MEDICINE_CAUSES:
         out[f"te_dg_trt_{P.CAUSE_SHORT[cause]}"] = med[cause]
+    # #2234: the walk's urban share and the drifted public-health share (inp.public_health, or its target)
+    out["te_dg_urban_share"] = float(inp.urban_share)
+    out["te_dg_ph"] = (inp.public_health if inp.public_health is not None
+                       else demographics_model.public_health_target(inp))
+    # #2234 stage 3: the reach the step stores, Modern Vaccines' line x the walk's literacy
+    out["te_dg_in_reach"] = demographics_model.reach(inp)
     for cause, types in P.MORTALITY_TYPES.items():
         out[f"te_dg_in_{P.CAUSE_SHORT[cause]}"] = sum(inp.mods.get(t, 0.0) for t in types)
     return out
@@ -892,6 +900,9 @@ def _mod_fixtures(inp):
     for t in (P.WOMENS_WORK_TYPE, *P.PARTICIPATION_TYPES):
         out[f"modifier:{t}"] = inp.mods.get(t, 0.0)
     out["turmoil"] = inp.turmoil
+    # the owner's health law's access cap (#2234 stage 3): the base engine reads no laws; TestAccessCapScript runs the
+    # script's
+    out["te_demog_access_cap"] = demographics_model.access_cap(inp)
     out["te_demog_malaria_level"] = float(inp.malaria)   # has_state_trait, which _Engine can't read (calibration step 3)
     out.update(_family_fixtures(inp))
     out.update(_lx_fixtures(inp))
@@ -3703,9 +3714,14 @@ class _OwnerEngine(_Engine):
     absorbed terms. owner = { } and state = { } read the same facts (one state, one owner, one pop); the state's
     incorporation and the pop's starvation are trigger fixtures (is_incorporated, is_in_*_starvation)."""
 
-    def __init__(self, fixtures, laws=(), techs=(), levels=None, pop_type=None, workplace=None, strata=None, **kwargs):
+    def __init__(self, fixtures, laws=(), techs=(), levels=None, pop_type=None, workplace=None, strata=None, variants=(),
+                 **kwargs):
         super().__init__(fixtures, **kwargs)
+        if "te_demog_access_cap" not in fixtures:
+            del self.fixtures["te_demog_access_cap"]   # the owner's laws are here: the script's cap reads them
         self.laws, self.techs, self.levels, self.pop_type = set(laws), set(techs), dict(levels or {}), pop_type
+        # laws the owner holds a variant of: has_law_or_variant answers yes for them, has_law no (#2234 stage 3)
+        self.variants = set(variants)
         self.workplace = workplace   # the pop's workplace's building group; None: not employed (calibration step 3)
         self.strata = strata         # the pop's stratum (lower, middle, upper); None: no stratum line applies
 
@@ -3723,6 +3739,9 @@ class _OwnerEngine(_Engine):
         if key == "has_law":
             assert arg.startswith("law_type:"), arg
             return arg[9:] in self.laws
+        if key == "has_law_or_variant":
+            assert arg.startswith("law_type:"), arg
+            return arg[9:] in self.laws | self.variants
         if key == "has_technology_researched":
             return arg in self.techs
         if key == "institution_investment_level":
@@ -5837,6 +5856,9 @@ class _LawEngine(_Engine):
         if key == "has_law":
             assert arg.startswith("law_type:"), arg
             return arg[9:] in self.laws
+        if key == "has_law_or_variant":
+            assert arg.startswith("law_type:"), arg
+            return arg[9:] in self.laws | self.variants
         return super()._test(key, op, arg)
 
 
@@ -7114,9 +7136,10 @@ class TestMedicalOutreach(unittest.TestCase):
                 for trt_short in (0.0, 0.004, 0.02):
                     mods = {P.ACCESS_TYPE: 0.3, **{P.TREATMENT_TYPE[c]: v for c, v in targets.items()}}
                     prev = {"access": 0.7 - short, "infection": 0.4 - trt_short, "maternal": 0.0, "chronic": 0.0}
-                    without = demographics_model.medicine_drift(prev, SimpleNamespace(mods={**mods,
-                                                                                       P.DIFFUSION_TYPE: spread}))
-                    with_it = demographics_model.medicine_drift(prev, SimpleNamespace(mods={
+                    # no health law (the engine below reads none): access stops at P.ACCESS_CAP_OTHER, above 0.7
+                    without = demographics_model.medicine_drift(prev, SimpleNamespace(
+                        laws=frozenset(), mods={**mods, P.DIFFUSION_TYPE: spread}))
+                    with_it = demographics_model.medicine_drift(prev, SimpleNamespace(laws=frozenset(), mods={
                         **mods, P.DIFFUSION_TYPE: spread + P.MEDICAL_OUTREACH_DIFFUSION}))
                     changes = any(abs(without[k] - with_it[k]) > 1e-9 for k in without)
                     trig = _find(_parse_script(_block(_text(self.DECREES), "decree_medical_outreach")),
@@ -7144,6 +7167,7 @@ class TestMedicalOutreach(unittest.TestCase):
         weight = _find(_parse_script(_block(_text(self.DECREES), "decree_medical_outreach")), "ai_weight")
         fixtures = {f"modifier:{t}": 0.0 for t in P.DEMOG_TYPES}
         fixtures[f"modifier:{P.ACCESS_TYPE}"] = 0.6          # access heading for 1.0
+        fixtures["te_demog_access_cap"] = 1.0                 # under Public Health Insurance, the one law that reaches it
         for acc, issued, people, want in ((1.0, False, 250e3, 0.0), (0.95, False, 250e3, 0.0),
                                           (0.85, False, 250e3, 100.0), (0.6, False, 250e3, 200.0),
                                           (0.93, True, 250e3, 100.0), (0.75, True, 250e3, 200.0),
@@ -7247,6 +7271,21 @@ class TestCausesDisplay(unittest.TestCase):
         eng.vars["te_dg_acc"] = demographics_model.medicine_targets(inp)["access"]
         eng.vars["te_dg_trt_inf"] = 0.4 - 0.008 / eng.vars["te_dg_acc"]
         self.assertEqual(eng.value(eng._tree(eng.values, "te_demog_medicine_moving_infection")), 0)
+
+    def test_each_treatments_arrow_shows_while_it_moves(self):
+        """#2234's follow-up (owner, 2026-12-02): each treatment's row reads "now -> target" while the stored treatment
+        is more than the shown step (0.01) from its target, either way, and the figure alone once within it."""
+        targets = {"infection": 0.4, "chronic": 0.2, "maternal": 0.6}
+        inp = demographics_model.Inputs(mods={P.TREATMENT_TYPE[c]: t for c, t in targets.items()})
+        eng = _Engine(_mod_fixtures(inp))
+        eng.vars.update(_stored(inp))
+        for cause, var in (("infection", "te_dg_trt_inf"), ("chronic", "te_dg_trt_chr"), ("maternal", "te_dg_trt_mat")):
+            t = targets[cause]
+            for now, want in ((t - 0.3, 1), (t - 0.012, 1), (t - 0.008, 0), (t, 0), (t + 0.008, 0), (t + 0.012, 1)):
+                eng.vars[var] = now
+                with self.subTest(cause=cause, now=now):
+                    self.assertEqual(eng.value(eng._tree(eng.values, f"te_demog_treatment_moving_{cause}")), want)
+            eng.vars[var] = t
 
     def test_every_key_the_section_names_exists(self):
         # in any English file: organize_loc files a key no .gui names yet (until Task 9) in te_unused_l_english.yml
@@ -7354,6 +7393,73 @@ class TestCausesSection(unittest.TestCase):
         # the access hover's two lines sum to where access is heading, not the row (panel M2)
         self.assertIn("Where it is heading:", self.loc["te_demog_st_acc_tt"])
 
+    TREATMENT_ROWS = (("inf", "infection"), ("chr", "chronic"), ("mat", "maternal"))
+
+    @staticmethod
+    def _rows(text):
+        """Each te_demog_figure_row's block by its tooltip."""
+        rows = {}
+        for part in text.split("te_demog_figure_row = {")[1:]:
+            tip = re.search(r'tooltip = "(\w+)"', part)
+            if tip:
+                rows[tip.group(1)] = part
+        return rows
+
+    def test_each_treatment_has_a_row_under_access(self):
+        """#2234's follow-up (owner, 2026-12-02): where each treatment stands and where it is heading, a row each under
+        Health Care Access, in the legend's order, under the same gate, "now -> target" while it moves."""
+        acc = self.section[self.section.index('tooltip = "te_demog_st_acc_tt"'):]
+        self.assertEqual(re.findall(r'tooltip = "(te_demog_st_trt_\w+_tt)"', acc),
+                         [f"te_demog_st_trt_{c}_tt" for c, _ in self.TREATMENT_ROWS])
+        rows = self._rows(self.section)
+        for c, cause in self.TREATMENT_ROWS:
+            with self.subTest(cause=cause):
+                row = rows[f"te_demog_st_trt_{c}_tt"]
+                self.assertIn("te_demog_state_causes_sgui", row)
+                self.assertIn(f'text = "te_demog_st_trt_{c}"', row)
+                self.assertIn(f'text = "te_demog_st_trt_{c}_value"', row)
+                self.assertEqual(self.loc[f"te_demog_st_trt_{c}_value"],
+                                 f"[SelectLocalization( EqualTo_CFixedPoint( State.MakeScope.ScriptValue("
+                                 f"'te_demog_treatment_moving_{cause}'), '(CFixedPoint)1' ), "
+                                 f"'te_demog_st_trt_{c}_moving', 'te_demog_st_trt_{c}_still' )]")
+                self.assertIn(f"State.MakeScope.Var('te_dg_trt_{c}').GetValue|%0", self.loc[f"te_demog_st_trt_{c}_moving"])
+                self.assertIn(f"State.MakeScope.ScriptValue('te_demog_treatment_target_{cause}')|%0",
+                              self.loc[f"te_demog_st_trt_{c}_moving"])
+                self.assertIn(f"State.MakeScope.Var('te_dg_trt_{c}').GetValue|%0", self.loc[f"te_demog_st_trt_{c}_still"])
+                self.assertIn("te_demog_medical_diffusion", self.loc[f"te_demog_st_trt_{c}_tt"])
+
+    def test_the_chronic_hover_names_the_augmentation_laws_without_a_line(self):
+        """It says every human augmentation law but the ones it names raises chronic treatment: those are the group's
+        laws whose modifier carries no state_chronic_treatment_add."""
+        laws = _text(ROOT / "common" / "laws" / "extra_laws.txt")
+        group = re.findall(r"(?ms)^(law_\w+) = \{\n\tgroup = lawgroup_human_augmentation\n(.*?)^\}", laws)
+        self.assertGreaterEqual(len(group), 5)
+        without = {name for name, body in group if "state_chronic_treatment_add" not in body}
+        named = set(re.findall(r"\$(law_\w+)\$", self.loc["te_demog_st_trt_chr_tt"]))
+        self.assertEqual(named, without)
+
+    def test_the_country_tab_shows_each_treatment_under_access(self):
+        """The country's rows: its states' figures weighted by their people (te_demog_country_census), no arrow, as the
+        country's access row, under a gate that waits for all three (a count from before the rows has none)."""
+        country = _gui_type(self.gui, "te_demog_sec_causes")
+        acc = country[country.index('tooltip = "te_demog_cd_acc_tt"'):]
+        self.assertEqual(re.findall(r'tooltip = "(te_demog_cd_trt_\w+_tt)"', acc),
+                         [f"te_demog_cd_trt_{c}_tt" for c, _ in self.TREATMENT_ROWS])
+        rows = self._rows(country)
+        loc = dict(self.loc)
+        for c, _ in self.TREATMENT_ROWS:
+            with self.subTest(c=c):
+                row = rows[f"te_demog_cd_trt_{c}_tt"]
+                self.assertIn("te_demog_trt_ready_sgui", row)
+                self.assertIn(f'text = "te_demog_st_trt_{c}"', row)
+                self.assertIn(f'text = "te_demog_cd_trt_{c}_value"', row)
+                self.assertEqual(loc[f"te_demog_cd_trt_{c}_value"],
+                                 f"#v [Country.MakeScope.Var('te_dg_trt_{c}').GetValue|%0]#!")
+        sgui = _block(_text(ROOT / "common" / "scripted_guis" / "te_demog_sguis.txt"), "te_demog_trt_ready_sgui")
+        self.assertIn("scope = country", sgui)
+        for c, _ in self.TREATMENT_ROWS:
+            self.assertIn(f"has_variable = te_dg_trt_{c}", sgui)
+
     def test_the_country_tab_has_its_own(self):
         """Issue #1029 built the country tab's section where #894's TODO stood, straight after the overview."""
         tab = _gui_type(_text(ROOT / "gui" / "te_demographics_layout.gui"), "te_demog_tab_sections")
@@ -7408,6 +7514,28 @@ class TestCauseFactorsScript(unittest.TestCase):
                         got = eng.value(eng._tree(eng.values, f"te_demog_mult_{cause}"))
                         self.assertAlmostEqual(got, want[cause] * scale, places=6)
 
+    def test_the_public_factor_matches_the_model(self):
+        """#2234: public health at the held share, and at the target where the step holds none yet."""
+        for urban in (0.0, 0.3, 0.6, 0.9):
+            for share in (0.0, 0.25, 0.4, 0.9):
+                for held in (None, 0.1):
+                    inp = demographics_model.Inputs(sol=12, literacy=0.5, urban_share=urban, public_health=held,
+                                                    mods={P.PUBLIC_HEALTH_TYPE: share})
+                    eng = self._eng(inp)
+                    want = demographics_model.cause_factors(inp)["infection"]["public"]
+                    with self.subTest(urban=urban, share=share, held=held):
+                        self.assertAlmostEqual(eng.value(eng._tree(eng.values, "te_demog_f_infection_public")), want,
+                                               places=9)
+                        self.assertAlmostEqual(eng.value(eng._tree(eng.values, "te_demog_mult_infection")),
+                                               demographics_model.cause_multipliers(inp)["infection"], places=6)
+
+    def test_a_step_from_before_2234_reads_no_public_health(self):
+        """A census whose last step predates #2234 holds no te_dg_ph: the factor reads 1 until its next step."""
+        inp = demographics_model.Inputs(sol=12, literacy=0.5, urban_share=0.9, mods={P.PUBLIC_HEALTH_TYPE: 0.4})
+        eng = self._eng(inp)
+        del eng.vars["te_dg_ph"]
+        self.assertEqual(eng.value(eng._tree(eng.values, "te_demog_f_infection_public")), 1.0)
+
     def test_the_factors_read_the_drifted_medicine(self):
         inp = demographics_model.Inputs(sol=12, literacy=0.3, mods=dict(self.CASES[2]),
                                         medicine={"access": 0.45, "infection": 0.2, "maternal": 0.3, "chronic": 0.05})
@@ -7421,6 +7549,35 @@ class TestCauseFactorsScript(unittest.TestCase):
         got = eng.value(eng._tree(eng.values, "te_demog_f_infection_medicine_target"))
         self.assertAlmostEqual(got, target, places=9)
 
+    def test_reach_matches_the_model(self):
+        """#2234 stage 3 (spec § 4.4): infection's medicine and its target with reach, over literacy and the type."""
+        for lit in (0.0, 0.35, 0.8, 1.0):
+            for reach in (0.0, 0.25, 0.6, 1.5):
+                for held in (None, {"access": 0.5, "infection": 0.3, "maternal": 0.1, "chronic": 0.05}):
+                    inp = demographics_model.Inputs(sol=12, literacy=lit, medicine=held,
+                                                    mods={P.REACH_TYPE: reach, P.ACCESS_TYPE: 0.1,
+                                                          P.TREATMENT_TYPE["infection"]: 0.6})
+                    eng = self._eng(inp)
+                    with self.subTest(lit=lit, reach=reach, held=held is not None):
+                        self.assertAlmostEqual(eng.value(eng._tree(eng.values, "te_demog_f_infection_medicine")),
+                                               demographics_model.medicine(inp, "infection"), places=9)
+                        self.assertAlmostEqual(eng.value(eng._tree(eng.values, "te_demog_infection_adult")),
+                                               demographics_model.infection_adult(inp), places=9)
+                        eng.fixtures.update(_mod_fixtures(inp))
+                        target = demographics_model.medicine(dataclasses.replace(inp, medicine=None), "infection")
+                        self.assertAlmostEqual(
+                            eng.value(eng._tree(eng.values, "te_demog_f_infection_medicine_target")), target, places=9)
+
+    def test_a_state_from_before_reads_no_reach(self):
+        """A census whose last step predates stage 3 holds no te_dg_in_reach: medicine reads 1 - access x treatment
+        until the state's next step."""
+        inp = demographics_model.Inputs(sol=12, literacy=0.8, mods={P.REACH_TYPE: 0.25, P.TREATMENT_TYPE["infection"]: 0.6})
+        eng = self._eng(inp)
+        del eng.vars["te_dg_in_reach"]
+        med = demographics_model.medicine_targets(inp)
+        self.assertAlmostEqual(eng.value(eng._tree(eng.values, "te_demog_f_infection_medicine")),
+                               1 - med["access"] * med["infection"], places=9)
+
     def test_the_inputs_store_takes_the_steps_reads(self):
         inp = demographics_model.Inputs(sol=12, literacy=0.3, turmoil=1.4, mods=dict(self.CASES[5]))
         eng = _Engine(_mod_fixtures(inp))
@@ -7428,7 +7585,7 @@ class TestCauseFactorsScript(unittest.TestCase):
         eng.call("te_demog_cause_inputs_store")
         want = _stored(inp)
         for name in ("te_dg_in_ext", "te_dg_in_work", "te_dg_in_chr", "te_dg_in_turm", "te_dg_in_crowd", "te_dg_in_sol",
-                     "te_dg_in_lit"):
+                     "te_dg_in_lit", "te_dg_in_reach"):
             self.assertAlmostEqual(eng.vars[name], want[name], places=9, msg=name)
         self.assertEqual(eng.vars["te_dg_in_turm"], 1.0, "turmoil is a 0-1 share")
 
@@ -7611,6 +7768,106 @@ class TestMedicineDriftScript(unittest.TestCase):
         eng.vars.update(te_dg_acc=target - 0.005, te_dg_trt_inf=0.4, te_dg_trt_mat=0.35, te_dg_trt_chr=0.1)
         eng.call("te_demog_medicine_drift")
         self.assertAlmostEqual(eng.vars["te_dg_acc"], target, places=12)
+
+
+class TestAccessCapScript(unittest.TestCase):
+    """#2234 stage 3 (spec § 4.3): te_demog_access_target stops at te_demog_access_cap, by the owner's health law or a
+    variant of it, as demographics_model.access_cap does. _mod_fixtures gives the other suites the model's cap; these
+    run the script's."""
+
+    def _target(self, inp, laws=(), variants=()):
+        fixtures = _mod_fixtures(inp)
+        del fixtures["te_demog_access_cap"]   # so _OwnerEngine runs the script's
+        eng = _OwnerEngine(fixtures, laws=laws, variants=variants)
+        return eng.value(eng._tree(eng.values, "te_demog_access_target"))
+
+    def test_the_cap_matches_the_model_under_each_law(self):
+        for law in (None, "law_no_health_system", "law_charitable_health_system", "law_private_health_insurance",
+                    "law_public_health_insurance"):
+            for access in (0.1, 0.45, 0.55, 0.9):
+                laws = frozenset({law}) if law else frozenset()
+                inp = demographics_model.Inputs(laws=laws, mods={P.ACCESS_TYPE: access})
+                with self.subTest(law=law, access=access):
+                    self.assertAlmostEqual(self._target(inp, laws=laws),
+                                           demographics_model.medicine_targets(inp)["access"], places=9)
+
+    def test_a_variant_of_public_reaches_everyone(self):
+        inp = demographics_model.Inputs(mods={P.ACCESS_TYPE: 0.9})
+        self.assertAlmostEqual(self._target(inp, variants={"law_public_health_insurance"}), 1.0, places=9)
+        self.assertAlmostEqual(self._target(inp), 0.8, places=9)
+
+
+class TestPublicHealthDriftScript(unittest.TestCase):
+    """#2234: te_dg_ph and te_demog_public_health_target (generated) against demographics_model.public_health_drift and
+    public_health_target."""
+
+    INP = demographics_model.Inputs(urban_share=0.45, mods={P.PUBLIC_HEALTH_TYPE: 0.4, P.ACCESS_TYPE: 0.3,
+                                                            P.TREATMENT_TYPE["infection"]: 0.4})
+
+    def _eng(self, inp, **held):
+        eng = _Engine(_mod_fixtures(inp))
+        eng.vars["te_dg_urban_share"] = float(inp.urban_share)
+        eng.vars.update(held)
+        return eng
+
+    def test_the_target_matches_the_model(self):
+        for urban in (0.0, 0.3, 0.6, 0.9):
+            for share in (0.0, 0.25, 0.4, 0.9):
+                inp = demographics_model.Inputs(urban_share=urban, mods={P.PUBLIC_HEALTH_TYPE: share})
+                eng = self._eng(inp)
+                with self.subTest(urban=urban, share=share):
+                    self.assertAlmostEqual(eng.value(eng._tree(eng.values, "te_demog_public_health_target")),
+                                           demographics_model.public_health_target(inp), places=9)
+
+    def test_no_urban_share_means_no_public_health(self):
+        eng = self._eng(self.INP)
+        del eng.vars["te_dg_urban_share"]
+        self.assertEqual(eng.value(eng._tree(eng.values, "te_demog_public_health_target")), 0.0)
+
+    def test_the_drift_moves_te_dg_ph_as_the_model_does(self):
+        for prev in (0.0, 0.1, 0.4):
+            eng = self._eng(self.INP, te_dg_ph=prev, te_dg_acc=0.4, te_dg_trt_inf=0.1, te_dg_trt_mat=0.0,
+                            te_dg_trt_chr=0.0)
+            eng.call("te_demog_medicine_drift")
+            with self.subTest(prev=prev):
+                self.assertAlmostEqual(eng.vars["te_dg_ph"],
+                                       demographics_model.public_health_drift(prev, self.INP), places=9)
+                # medicine drifts at its own share, untouched by public health's
+                want = demographics_model.medicine_drift(
+                    {"access": 0.4, "infection": 0.1, "maternal": 0.0, "chronic": 0.0}, self.INP)
+                self.assertAlmostEqual(eng.vars["te_dg_acc"], want["access"], places=9)
+
+    def test_a_state_without_te_dg_ph_starts_at_its_target_and_keeps_its_medicine(self):
+        eng = self._eng(self.INP, te_dg_acc=0.4, te_dg_trt_inf=0.1, te_dg_trt_mat=0.0, te_dg_trt_chr=0.0)
+        eng.call("te_demog_medicine_drift")
+        self.assertAlmostEqual(eng.vars["te_dg_ph"], demographics_model.public_health_target(self.INP), places=9)
+        want = demographics_model.medicine_drift({"access": 0.4, "infection": 0.1, "maternal": 0.0, "chronic": 0.0},
+                                                 self.INP)
+        self.assertAlmostEqual(eng.vars["te_dg_acc"], want["access"], places=9, msg="medicine drifts, not reset")
+
+    def test_a_seed_sets_its_target(self):
+        eng = self._eng(self.INP)
+        eng.call("te_demog_medicine_at_target")
+        self.assertAlmostEqual(eng.vars["te_dg_ph"], demographics_model.public_health_target(self.INP), places=9)
+
+    def test_a_reseed_keeps_a_held_share(self):
+        """The Task 5 review: the rule off across a pulse reseeds every state; the held share stays, as
+        demographics_model.seed keeps inp.public_health."""
+        eng = self._eng(self.INP, te_dg_ph=0.1)
+        eng.call("te_demog_medicine_at_target")
+        self.assertAlmostEqual(eng.vars["te_dg_ph"], 0.1, places=9)
+
+    def test_the_first_step_after_a_seed_drifts_from_the_seeds_share_as_the_model_does(self):
+        """The Task 5 review: the technology lands between the seed and the first step."""
+        before = dataclasses.replace(self.INP, mods={})
+        eng = self._eng(before)
+        eng.call("te_demog_medicine_at_target")      # the seed: te_dg_ph, te_dg_acc and the treatments at target
+        ring = demographics_model.seed(before, 1900, 1e6)
+        after = self._eng(self.INP)
+        after.vars.update(eng.vars)
+        after.call("te_demog_medicine_drift")
+        demographics_model.step(ring, self.INP, 1901)
+        self.assertAlmostEqual(after.vars["te_dg_ph"], ring.public_health, places=9)
 
 
 class TestMeansScript(unittest.TestCase):
