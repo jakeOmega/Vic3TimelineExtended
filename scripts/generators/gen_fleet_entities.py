@@ -51,9 +51,9 @@ OUT_VFX = Path(mod_path) / "gfx" / "models" / "military" / "navy_modular" / "te_
 # The optional third element names an entry of MODELS (#2228). Keep this a literal list:
 # roster_membership_audit reads it with ast.literal_eval.
 SHIPS = [
-    ("ship_type_asw_destroyer",                          "ship_type_destroyer"),
+    ("ship_type_asw_destroyer",                          "ship_type_destroyer", "te_destroyer_modern_asw"),
     ("ship_type_guided_missile_ship",                    "ship_type_destroyer", "te_destroyer_modern"),
-    ("ship_type_pulsed_laser_escort",                    "ship_type_destroyer"),
+    ("ship_type_pulsed_laser_escort",                    "ship_type_destroyer", "te_destroyer_modern_laser"),
     ("ship_type_nuclear_submarine",                      "ship_type_submarine", "te_submarine_modern"),
     ("ship_type_stealth_attack_submarine",               "ship_type_submarine", "te_submarine_modern_stealth"),
     ("ship_type_autonomous_swarm_submarine",             "ship_type_submarine", "te_submarine_modern_swarm"),
@@ -129,6 +129,12 @@ _DESTROYER_DAMAGE = Damage(
     fires=((0.0, -3.1, 0.49), (0.0, -2.0, 0.71), (0.0, -0.9, 1.19), (0.0, 1.5, 0.71)),
     hit=(0.0, 0.3, 0.71),
 )
+# The ASW destroyer's torpedo tubes rest fore and aft; the starboard set trains outboard to fire,
+# the port set stays put, as vanilla's destroyer's port tubes do. The laser escort's lasers stand
+# on the centreline, facing the bow.
+_DESTROYER_TUBES = Weapon("te_torpedo_tubes_entity", fire_angle=90)
+_DESTROYER_TUBES_PORT = Weapon("te_torpedo_tubes_entity", disabled=True)
+_DESTROYER_LASER = Weapon("te_laser_turret_entity", fire_angle=90)
 
 # The missile capital ship's mounts. A mount on a locator turned 180 (aft) fires at -90, and the
 # corner sponsons follow vanilla's super-dreadnought casemates: the starboard ones, resting at 315
@@ -229,6 +235,38 @@ MODELS = {
             Attach("gun_fore", "ship_mod_slot_guns", (_GUN, _GUN, _GUN)),
             Attach("ciws_fore", "ship_mod_slot_guns", (_CIWS, _CIWS, _CIWS)),
             Attach("ciws_aft", "ship_mod_slot_guns", (None, _CIWS, _CIWS)),
+        ),
+    ),
+    # The ASW destroyer: the guided missile ship's mounts, with triple torpedo tubes either side
+    # of the after missile cells and a helicopter on the flight deck at every level, as vanilla's
+    # destroyer shows its first pair of tubes at every level.
+    "te_destroyer_modern_asw": Model(
+        entity="te_destroyer_modern_base_entity",
+        motion_intensity=0.6,
+        max_wind_lean=2,
+        damage=_DESTROYER_DAMAGE,
+        attach=(
+            Attach("root", "ship_mod_slot_armor", ("te_destroyer_modern_hull_entity",) * 3),
+            Attach("gun_fore", "ship_mod_slot_guns", (_GUN, _GUN, _GUN)),
+            Attach("tube_r", "ship_mod_slot_guns", (_DESTROYER_TUBES,) * 3),
+            Attach("tube_l", "ship_mod_slot_guns", (_DESTROYER_TUBES_PORT,) * 3),
+            Attach("heli_deck", "ship_mod_slot_guns", (_HELICOPTER,) * 3),
+            Attach("ciws_fore", "ship_mod_slot_guns", (_CIWS, _CIWS, _CIWS)),
+            Attach("ciws_aft", "ship_mod_slot_guns", (None, _CIWS, _CIWS)),
+        ),
+    ),
+    # The pulsed laser escort: a laser turret where the guided missile ship has its close-in
+    # guns, the after one from the medium level as there.
+    "te_destroyer_modern_laser": Model(
+        entity="te_destroyer_modern_base_entity",
+        motion_intensity=0.6,
+        max_wind_lean=2,
+        damage=_DESTROYER_DAMAGE,
+        attach=(
+            Attach("root", "ship_mod_slot_armor", ("te_destroyer_modern_hull_entity",) * 3),
+            Attach("gun_fore", "ship_mod_slot_guns", (_GUN, _GUN, _GUN)),
+            Attach("ciws_fore", "ship_mod_slot_guns", (_DESTROYER_LASER,) * 3),
+            Attach("ciws_aft", "ship_mod_slot_guns", (None, _DESTROYER_LASER, _DESTROYER_LASER)),
         ),
     ),
     # gfx/models/military/navy_modular/te_cruiser_modern/, te_weapons_modern/ and te_aircraft_modern/

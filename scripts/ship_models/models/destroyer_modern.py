@@ -6,8 +6,14 @@ which the fleet entity block reuses, still fit: flared hull with a raked bow and
 transom stern; an angular deckhouse with four radar faces; a raked mast; two stacks;
 forward and aft missile cells; a hangar and a flight deck.
 
-Weapons are not part of the base: the gun and both close-in guns sit on locators and
-come from ``weapons_modern`` (``te_gun_naval_127``, ``te_ciws``).
+Weapons and aircraft are not part of the base, so one base serves three ship types, told apart
+by what stands on its locators (``VARIANTS``, and ``MODELS`` in gen_fleet_entities.py). All three
+mount the 127 mm gun forward. The guided missile ship (``ship_type_guided_missile_ship``) has a
+close-in gun before the bridge and one on the hangar; the ASW destroyer
+(``ship_type_asw_destroyer``) has them too, and adds triple torpedo tubes on the main deck
+either side of the after missile cells and a helicopter on the flight deck; the pulsed laser
+escort (``ship_type_pulsed_laser_escort``) mounts a laser turret on each close-in gun's place.
+The parts come from ``weapons_modern`` and ``aircraft_modern``.
 """
 
 from __future__ import annotations
@@ -23,16 +29,34 @@ Y_BOW = -4.8
 CAMBER = 0.012
 
 # Locators on the base mesh, (x, y, z) or (x, y, z, yaw degrees: 180 faces aft). root
-# carries the hull (armor slot); the rest carry weapons, all facing the bow here.
+# carries the hull (armor slot); the rest carry weapons and, on the ASW destroyer, the
+# helicopter, all facing the bow. +x is port. ciws_fore and ciws_aft carry a laser turret on
+# the pulsed laser escort. The torpedo tubes stand on the open main deck between the after
+# missile cells and the rails, resting fore and aft as a destroyer's Mk 32 tubes do; the
+# starboard set trains outboard to fire, its muzzle over the side. The helicopter stands on
+# the painted landing circle (y 4.20), its rotor 0.10 clear of the hangar's after face.
 LOCATORS = {
     "root": (0.0, 0.0, 0.0),
     "loc_figurehead": (0.0, -4.78, 0.63),
     "gun_fore": (0.0, -3.30, 0.489),
     "ciws_fore": (0.0, -2.14, 0.70),
     "ciws_aft": (0.0, 3.10, 0.80),
+    "tube_l": (0.38, 2.20, 0.404),
+    "tube_r": (-0.38, 2.20, 0.404),
+    "heli_deck": (0.0, 4.20, 0.411),
 }
-# Which weapon stands on which locator while the ship is baked (for ambient occlusion only).
-MOUNTS = {"gun_fore": "te_gun_naval_127", "ciws_fore": "te_ciws", "ciws_aft": "te_ciws"}
+# Which part stands on which locator while the ship is baked (ambient occlusion only): the
+# mounts all three ship types share. The close-in guns' places carry lasers on the laser escort,
+# so neither part's shadow is baked under them.
+MOUNTS = {"gun_fore": "te_gun_naval_127"}
+# Each ship type's mounts, for --preview (gen_fleet_entities.MODELS says what the game mounts).
+_CIWS_PAIR = {"ciws_fore": "te_ciws", "ciws_aft": "te_ciws"}
+VARIANTS = {
+    "guided_missile": {**MOUNTS, **_CIWS_PAIR},
+    "asw": {**MOUNTS, **_CIWS_PAIR, "tube_l": "te_torpedo_tubes", "tube_r": "te_torpedo_tubes",
+            "heli_deck": "te_helicopter"},
+    "laser": {**MOUNTS, "ciws_fore": "te_laser_turret", "ciws_aft": "te_laser_turret"},
+}
 
 
 # --- hull lines ---------------------------------------------------------------------------

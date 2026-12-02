@@ -22,12 +22,11 @@ ship_type_asw_destroyer = {
     ship_type = ship_type_asw_destroyer
 	weapon_type = turret
 	hull_type = steel
-	motion_intensity = 0.7
-	max_wind_lean = 3
+	motion_intensity = 0.6
+	max_wind_lean = 2
 	length = 6.0
 
-	entity = "destroyer_base_entity"
-	flagship_signalflags_entity = "destroyer_signalflags_01_entity"
+	entity = "te_destroyer_modern_base_entity"
 
 	locator = {
 		name = loc_foam
@@ -44,13 +43,13 @@ ship_type_asw_destroyer = {
 
 	# VFX entity for states: 'damaged_light' and 'damaged_heavy'
 	vfx_entity = {
-		entity = "vfx_ship_hull_destroyer_damaged_entity"
+		entity = "te_destroyer_modern_hull_damaged_vfx_entity"
 		attach = yes  								# Controls whether VFX should follow ship animation or not
 	}
 
 	# VFX entity for states: 'damage' and 'damage_weak'
 	vfx_entity = {
-		entity = "vfx_ship_destroyer_damage_entity"
+		entity = "te_destroyer_modern_damage_vfx_entity"
 		attach = yes
 	}
 
@@ -66,103 +65,61 @@ ship_type_asw_destroyer = {
 		locator = loc_foam
 	}
 
-	# Armour
+	# The mod's own model (te_destroyer_modern_base_entity): armor, guns
 	attach = {
 		locator = root
 		slot_type = ship_mod_slot_armor
-		modification = { entity = "hull_destroyer_light_entity" }
-		modification = { entity = "hull_destroyer_medium_entity" }
-		modification = { entity = "hull_destroyer_heavy_entity" }
-	}
-
-	# Guns
-	attach = {
-		locator = gun_torpedotube_r_01
-		slot_type = ship_mod_slot_guns
-		modification = { entity = "gun_torpedotube_tripple_01_entity"				fire_angle = 90 }
-		modification = { entity = "gun_torpedotube_tripple_01_entity"				fire_angle = 90 }
-		modification = { entity = "gun_torpedotube_tripple_01_entity"				fire_angle = 90 }
-	}
-	attach = {
-		locator = gun_torpedotube_r_02
-		slot_type = ship_mod_slot_guns
-		modification = { }
-		modification = { entity = "gun_torpedotube_tripple_01_entity" 				fire_angle = 90 }
-		modification = { entity = "gun_torpedotube_tripple_01_entity" 				fire_angle = 90 }
+		modification = { entity = "te_destroyer_modern_hull_entity" }
+		modification = { entity = "te_destroyer_modern_hull_entity" }
+		modification = { entity = "te_destroyer_modern_hull_entity" }
 	}
 
 	attach = {
-		locator = gun_torpedotube_l_01
+		locator = gun_fore
 		slot_type = ship_mod_slot_guns
-		modification = { entity = "gun_torpedotube_tripple_01_entity"   			disabled = yes }
-		modification = { entity = "gun_torpedotube_tripple_01_entity"   			disabled = yes }
-		modification = { entity = "gun_torpedotube_tripple_01_entity"   			disabled = yes }
-	}
-	attach = {
-		locator = gun_torpedotube_l_02
-		slot_type = ship_mod_slot_guns
-		modification = { }
-		modification = { entity = "gun_torpedotube_tripple_01_entity"   			disabled = yes }
-		modification = { entity = "gun_torpedotube_tripple_01_entity"   			disabled = yes }
+		modification = { entity = "te_gun_naval_127_entity" fire_angle = 90 }
+		modification = { entity = "te_gun_naval_127_entity" fire_angle = 90 }
+		modification = { entity = "te_gun_naval_127_entity" fire_angle = 90 }
 	}
 
 	attach = {
-		locator = gun_deckmounted_01
+		locator = tube_r
 		slot_type = ship_mod_slot_guns
-		modification = { entity = "gun_deckmounted_01_entity" 						fire_angle = 90 }
-		modification = { entity = "gun_deckmounted_01_entity" 						fire_angle = 90 }
-		modification = { entity = "gun_deckmounted_twin_01_entity" 					fire_angle = 90 }
-	}
-	attach = {
-		locator = gun_deckmounted_02
-		slot_type = ship_mod_slot_guns
-		modification = { entity = "gun_deckmounted_01_entity" 						fire_angle = -90 }
-		modification = { entity = "gun_deckmounted_01_entity" 						fire_angle = -90 }
-		modification = { entity = "gun_deckmounted_twin_01_entity" 					fire_angle = -90 }
-	}
-	attach = {
-		locator = gun_deckmounted_l_01
-		slot_type = ship_mod_slot_guns
-		modification = { }
-		modification = { entity = "gun_deckmounted_01_entity"   					disabled = yes }
-		modification = { entity = "gun_deckmounted_01_entity"   					disabled = yes }
-	}
-	attach = {
-		locator = gun_deckmounted_r_01
-		slot_type = ship_mod_slot_guns
-		modification = { }
-		modification = { entity = "gun_deckmounted_01_entity" 						fire_angle = 90 }
-		modification = { entity = "gun_deckmounted_01_entity" 						fire_angle = 90 }
+		modification = { entity = "te_torpedo_tubes_entity" fire_angle = 90 }
+		modification = { entity = "te_torpedo_tubes_entity" fire_angle = 90 }
+		modification = { entity = "te_torpedo_tubes_entity" fire_angle = 90 }
 	}
 
-	# Propulsion
 	attach = {
-		locator = funnel_01
-		slot_type = ship_mod_slot_propulsion
-		modification = { entity = "funnel_small_03_entity" }
-		modification = { entity = "funnel_small_03_entity" }
-		modification = { entity = "funnel_small_03_entity" }
+		locator = tube_l
+		slot_type = ship_mod_slot_guns
+		modification = { entity = "te_torpedo_tubes_entity" disabled = yes }
+		modification = { entity = "te_torpedo_tubes_entity" disabled = yes }
+		modification = { entity = "te_torpedo_tubes_entity" disabled = yes }
 	}
+
 	attach = {
-		locator = funnel_02
-		slot_type = ship_mod_slot_propulsion
-		modification = { entity = "funnel_tiny_none_01_entity" }
-		modification = { entity = "funnel_small_03_entity" }
-		modification = { entity = "funnel_small_03_entity" }
+		locator = heli_deck
+		slot_type = ship_mod_slot_guns
+		modification = { entity = "te_helicopter_entity" disabled = yes }
+		modification = { entity = "te_helicopter_entity" disabled = yes }
+		modification = { entity = "te_helicopter_entity" disabled = yes }
 	}
+
 	attach = {
-		locator = funnel_03
-		slot_type = ship_mod_slot_propulsion
-		modification = { entity = "funnel_tiny_none_01_entity" }
-		modification = { entity = "funnel_small_03_entity" }
-		modification = { entity = "funnel_small_03_entity" }
+		locator = ciws_fore
+		slot_type = ship_mod_slot_guns
+		modification = { entity = "te_ciws_entity" fire_angle = 90 }
+		modification = { entity = "te_ciws_entity" fire_angle = 90 }
+		modification = { entity = "te_ciws_entity" fire_angle = 90 }
 	}
+
 	attach = {
-		locator = funnel_04
-		slot_type = ship_mod_slot_propulsion
-		modification = { entity = "funnel_tiny_none_01_entity" }
-		modification = { entity = "funnel_tiny_none_01_entity" }
-		modification = { entity = "funnel_small_03_entity" }
+		locator = ciws_aft
+		slot_type = ship_mod_slot_guns
+		modification = { }
+		modification = { entity = "te_ciws_entity" fire_angle = 90 }
+		modification = { entity = "te_ciws_entity" fire_angle = 90 }
 	}
 }
 
@@ -251,12 +208,11 @@ ship_type_pulsed_laser_escort = {
     ship_type = ship_type_pulsed_laser_escort
 	weapon_type = turret
 	hull_type = steel
-	motion_intensity = 0.7
-	max_wind_lean = 3
+	motion_intensity = 0.6
+	max_wind_lean = 2
 	length = 6.0
 
-	entity = "destroyer_base_entity"
-	flagship_signalflags_entity = "destroyer_signalflags_01_entity"
+	entity = "te_destroyer_modern_base_entity"
 
 	locator = {
 		name = loc_foam
@@ -273,13 +229,13 @@ ship_type_pulsed_laser_escort = {
 
 	# VFX entity for states: 'damaged_light' and 'damaged_heavy'
 	vfx_entity = {
-		entity = "vfx_ship_hull_destroyer_damaged_entity"
+		entity = "te_destroyer_modern_hull_damaged_vfx_entity"
 		attach = yes  								# Controls whether VFX should follow ship animation or not
 	}
 
 	# VFX entity for states: 'damage' and 'damage_weak'
 	vfx_entity = {
-		entity = "vfx_ship_destroyer_damage_entity"
+		entity = "te_destroyer_modern_damage_vfx_entity"
 		attach = yes
 	}
 
@@ -295,103 +251,37 @@ ship_type_pulsed_laser_escort = {
 		locator = loc_foam
 	}
 
-	# Armour
+	# The mod's own model (te_destroyer_modern_base_entity): armor, guns
 	attach = {
 		locator = root
 		slot_type = ship_mod_slot_armor
-		modification = { entity = "hull_destroyer_light_entity" }
-		modification = { entity = "hull_destroyer_medium_entity" }
-		modification = { entity = "hull_destroyer_heavy_entity" }
-	}
-
-	# Guns
-	attach = {
-		locator = gun_torpedotube_r_01
-		slot_type = ship_mod_slot_guns
-		modification = { entity = "gun_torpedotube_tripple_01_entity"				fire_angle = 90 }
-		modification = { entity = "gun_torpedotube_tripple_01_entity"				fire_angle = 90 }
-		modification = { entity = "gun_torpedotube_tripple_01_entity"				fire_angle = 90 }
-	}
-	attach = {
-		locator = gun_torpedotube_r_02
-		slot_type = ship_mod_slot_guns
-		modification = { }
-		modification = { entity = "gun_torpedotube_tripple_01_entity" 				fire_angle = 90 }
-		modification = { entity = "gun_torpedotube_tripple_01_entity" 				fire_angle = 90 }
+		modification = { entity = "te_destroyer_modern_hull_entity" }
+		modification = { entity = "te_destroyer_modern_hull_entity" }
+		modification = { entity = "te_destroyer_modern_hull_entity" }
 	}
 
 	attach = {
-		locator = gun_torpedotube_l_01
+		locator = gun_fore
 		slot_type = ship_mod_slot_guns
-		modification = { entity = "gun_torpedotube_tripple_01_entity"   			disabled = yes }
-		modification = { entity = "gun_torpedotube_tripple_01_entity"   			disabled = yes }
-		modification = { entity = "gun_torpedotube_tripple_01_entity"   			disabled = yes }
-	}
-	attach = {
-		locator = gun_torpedotube_l_02
-		slot_type = ship_mod_slot_guns
-		modification = { }
-		modification = { entity = "gun_torpedotube_tripple_01_entity"   			disabled = yes }
-		modification = { entity = "gun_torpedotube_tripple_01_entity"   			disabled = yes }
+		modification = { entity = "te_gun_naval_127_entity" fire_angle = 90 }
+		modification = { entity = "te_gun_naval_127_entity" fire_angle = 90 }
+		modification = { entity = "te_gun_naval_127_entity" fire_angle = 90 }
 	}
 
 	attach = {
-		locator = gun_deckmounted_01
+		locator = ciws_fore
 		slot_type = ship_mod_slot_guns
-		modification = { entity = "gun_deckmounted_01_entity" 						fire_angle = 90 }
-		modification = { entity = "gun_deckmounted_01_entity" 						fire_angle = 90 }
-		modification = { entity = "gun_deckmounted_twin_01_entity" 					fire_angle = 90 }
-	}
-	attach = {
-		locator = gun_deckmounted_02
-		slot_type = ship_mod_slot_guns
-		modification = { entity = "gun_deckmounted_01_entity" 						fire_angle = -90 }
-		modification = { entity = "gun_deckmounted_01_entity" 						fire_angle = -90 }
-		modification = { entity = "gun_deckmounted_twin_01_entity" 					fire_angle = -90 }
-	}
-	attach = {
-		locator = gun_deckmounted_l_01
-		slot_type = ship_mod_slot_guns
-		modification = { }
-		modification = { entity = "gun_deckmounted_01_entity"   					disabled = yes }
-		modification = { entity = "gun_deckmounted_01_entity"   					disabled = yes }
-	}
-	attach = {
-		locator = gun_deckmounted_r_01
-		slot_type = ship_mod_slot_guns
-		modification = { }
-		modification = { entity = "gun_deckmounted_01_entity" 						fire_angle = 90 }
-		modification = { entity = "gun_deckmounted_01_entity" 						fire_angle = 90 }
+		modification = { entity = "te_laser_turret_entity" fire_angle = 90 }
+		modification = { entity = "te_laser_turret_entity" fire_angle = 90 }
+		modification = { entity = "te_laser_turret_entity" fire_angle = 90 }
 	}
 
-	# Propulsion
 	attach = {
-		locator = funnel_01
-		slot_type = ship_mod_slot_propulsion
-		modification = { entity = "funnel_small_03_entity" }
-		modification = { entity = "funnel_small_03_entity" }
-		modification = { entity = "funnel_small_03_entity" }
-	}
-	attach = {
-		locator = funnel_02
-		slot_type = ship_mod_slot_propulsion
-		modification = { entity = "funnel_tiny_none_01_entity" }
-		modification = { entity = "funnel_small_03_entity" }
-		modification = { entity = "funnel_small_03_entity" }
-	}
-	attach = {
-		locator = funnel_03
-		slot_type = ship_mod_slot_propulsion
-		modification = { entity = "funnel_tiny_none_01_entity" }
-		modification = { entity = "funnel_small_03_entity" }
-		modification = { entity = "funnel_small_03_entity" }
-	}
-	attach = {
-		locator = funnel_04
-		slot_type = ship_mod_slot_propulsion
-		modification = { entity = "funnel_tiny_none_01_entity" }
-		modification = { entity = "funnel_tiny_none_01_entity" }
-		modification = { entity = "funnel_small_03_entity" }
+		locator = ciws_aft
+		slot_type = ship_mod_slot_guns
+		modification = { }
+		modification = { entity = "te_laser_turret_entity" fire_angle = 90 }
+		modification = { entity = "te_laser_turret_entity" fire_angle = 90 }
 	}
 }
 
