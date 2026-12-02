@@ -691,10 +691,11 @@ pool falls by what it keeps, until its Funds reach their capacity of five years'
 worth or the pool is empty; none accrue under Command Economy or Cooperative
 Ownership. What it then spends, on holdings, campaign money, research, its
 workers or a concession, is its own and takes nothing more from the pool, and a
-firm dissolved returns its Funds to the pool. Money kept back is money your pool
-does not invest: a firm's Funds hover gives what it kept back last quarter as a
-yearly sum and as a share of the pool's income, and the Kept Back line in the
-tab's overview gives the sum for all your firms.
+firm dissolved returns its Funds to the pool. What a firm keeps back is its
+Investment Reduction, money your pool does not invest: its Funds hover gives it
+at last quarter's rate, as a yearly sum and as a share of the pool's income, and
+the Investment Reduction line in the tab's overview gives the total for all your
+firms.
 Connections, from 0 to 100, are its reach into government: they grow with its
 years and while its executive's interest group is in government, fade a little
 each quarter, and pay for stalling or speeding a law and for a captured
@@ -887,20 +888,31 @@ that it can afford and that applies, and then endows a foundation if it can:
 
 A cartel cuts the throughput of the firm's building types across your country,
 so their goods grow scarce and more expensive in your market. At strength 100
-the cut matches the throughput bonus your companies give the buildings they own
-(10% to start, more with prestige, principles, laws and traits), so at most it
-cancels that bonus out, and never more than 20%; below 100 it is in proportion.
-Guilds and Chartered Monopolies lowers the bonus, so under it a cartel cuts
-little or nothing outside the great powers; Antitrust Enforcement and Regulated
-Utilities raise it, so under them a cartel cuts the full 20%. Freedom of
-Contract leaves the bonus as it is. The cartel earns in proportion to its cut:
-at full strength, where it can withhold the full 20%, the firm's Funds accrue
-twice as fast and the cartel adds 5 to your wealth concentration; where your
-bonus lets it withhold only 9%, a little under half that. Its hover gives your
-bonus, its share of the full rents and what its rents took out of your
-investment pool last quarter, as a yearly sum. It forms at strength 5 and the
-firm buys its strength up to its Market Power; it ends when Market Power falls
-below 45.
+the cut is the throughput bonus your companies give the buildings they own (10%
+to start, more with prestige, principles, laws and traits) times the share of
+the sector's building levels the firm's company owns: its own buildings keep the
+rest of their bonus, and the sector's other buildings, which never had it, lose
+output. Below 100 it is in proportion. Guilds and Chartered Monopolies lowers
+the bonus, so under it a cartel cuts little or nothing outside the great powers;
+Antitrust Enforcement and Regulated Utilities raise it. Freedom of Contract
+leaves the bonus as it is. The cartel earns in proportion to its cut: at full
+strength, one that withholds a fifth of its sector's output makes the firm's
+Funds accrue twice as fast and adds 5 to your wealth concentration, and one that
+withholds more earns more, up to five times as fast and 20 (the economic laws'
+part of wealth concentration never passes 15). Its hover gives your bonus, the
+company's share of the sector, its rents against a cartel withholding a fifth,
+and what its rents add to the firm's Investment Reduction. It forms at strength
+5 and the firm buys its strength up to its Market Power; it ends when Market
+Power falls below 45.
+
+Competition matters more here than in vanilla. There, a second company in a
+sector adds only its own bonuses. Here it also splits the sector: the levels it
+owns count in the sector's total but not in the first firm's, so each firm owns
+less of it and has less Market Power. Each may then fall short of the 50 a
+cartel needs, or below the 45 at which one ends, and a cartel either does form
+is weaker, cuts less and keeps less back from your investment pool. A competitor
+seeking Dominance or A Protected Market also presses a rival's cartel (Undercut
+the Cartel, above).
 
 You always know of a cartel: your country's modifiers show it under its
 company's name (such as Friedrich Krupp Cartel, and its Cartel Rents), and so do
