@@ -23899,3 +23899,99 @@ te_pa_gen_ma_temper_attach = {
 	min = -1
 	max = 1
 }
+
+# Scope: a political movement. How many of the lasting fields (private_actors_config.MA_MIRROR_FIELDS) it
+# holds: the ma_mirror_round_trip self-check counts them at the suspend it arms and again at the attach that
+# restores the record (te_pa_ma_effects.txt).
+te_pa_gen_ma_fields_set = {
+	value = 0
+	if = { limit = { has_variable = te_pa_init } add = 1 }
+	if = { limit = { has_variable = te_pa_kind } add = 1 }
+	if = { limit = { has_variable = te_pa_turn_in } add = 1 }
+	if = { limit = { has_variable = te_pa_ma_born } add = 1 }
+	if = { limit = { has_variable = te_pa_turns } add = 1 }
+	if = { limit = { has_variable = te_pa_age_q } add = 1 }
+	if = { limit = { has_variable = te_pa_goal } add = 1 }
+	if = { limit = { has_variable = te_pa_reason } add = 1 }
+	if = { limit = { has_variable = te_pa_reason_val } add = 1 }
+	if = { limit = { has_variable = te_pa_reason_good } add = 1 }
+	if = { limit = { has_variable = te_pa_reason_law } add = 1 }
+	if = { limit = { has_variable = te_pa_funds } add = 1 }
+	if = { limit = { has_variable = te_pa_conn } add = 1 }
+	if = { limit = { has_variable = te_pa_stand } add = 1 }
+	if = { limit = { has_variable = te_pa_griev } add = 1 }
+	if = { limit = { has_variable = te_pa_restrained_q } add = 1 }
+	if = { limit = { has_variable = te_pa_posture } add = 1 }
+	if = { limit = { has_variable = te_pa_posture_hand } add = 1 }
+	if = { limit = { has_variable = te_pa_fv } add = 1 }
+	if = { limit = { has_variable = te_pa_inc_ret_acc } add = 1 }
+	if = { limit = { has_variable = te_pa_inc_ret_y } add = 1 }
+	if = { limit = { has_variable = te_pa_inc_rent_acc } add = 1 }
+	if = { limit = { has_variable = te_pa_inc_rent_y } add = 1 }
+	if = { limit = { has_variable = te_pa_inc_conc_acc } add = 1 }
+	if = { limit = { has_variable = te_pa_inc_conc_y } add = 1 }
+	if = { limit = { has_variable = te_pa_inc_relief_acc } add = 1 }
+	if = { limit = { has_variable = te_pa_inc_relief_y } add = 1 }
+	if = { limit = { has_variable = te_pa_inc_other_acc } add = 1 }
+	if = { limit = { has_variable = te_pa_inc_other_y } add = 1 }
+	if = { limit = { has_variable = te_pa_inc_trade_acc } add = 1 }
+	if = { limit = { has_variable = te_pa_inc_trade_y } add = 1 }
+	if = { limit = { has_variable = te_pa_inc_dues_acc } add = 1 }
+	if = { limit = { has_variable = te_pa_inc_dues_y } add = 1 }
+	if = { limit = { has_variable = te_pa_inc_conc_hid_acc } add = 1 }
+	if = { limit = { has_variable = te_pa_inc_conc_hid_y } add = 1 }
+	if = { limit = { has_variable = te_pa_out_points_acc } add = 1 }
+	if = { limit = { has_variable = te_pa_out_points_y } add = 1 }
+	if = { limit = { has_variable = te_pa_out_upkeep_acc } add = 1 }
+	if = { limit = { has_variable = te_pa_out_upkeep_y } add = 1 }
+	if = { limit = { has_variable = te_pa_out_found_acc } add = 1 }
+	if = { limit = { has_variable = te_pa_out_found_y } add = 1 }
+	if = { limit = { has_variable = te_pa_out_camp_acc } add = 1 }
+	if = { limit = { has_variable = te_pa_out_camp_y } add = 1 }
+	if = { limit = { has_variable = te_pa_out_tech_acc } add = 1 }
+	if = { limit = { has_variable = te_pa_out_tech_y } add = 1 }
+	if = { limit = { has_variable = te_pa_out_labor_acc } add = 1 }
+	if = { limit = { has_variable = te_pa_out_labor_y } add = 1 }
+	if = { limit = { has_variable = te_pa_out_abroad_acc } add = 1 }
+	if = { limit = { has_variable = te_pa_out_abroad_y } add = 1 }
+	if = { limit = { has_variable = te_pa_out_other_acc } add = 1 }
+	if = { limit = { has_variable = te_pa_out_other_y } add = 1 }
+	if = { limit = { has_variable = te_pa_out_rival_acc } add = 1 }
+	if = { limit = { has_variable = te_pa_out_rival_y } add = 1 }
+	if = { limit = { has_variable = te_pa_out_secret_acc } add = 1 }
+	if = { limit = { has_variable = te_pa_out_secret_y } add = 1 }
+	if = { limit = { has_variable = te_pa_conn_in_acc } add = 1 }
+	if = { limit = { has_variable = te_pa_conn_in_y } add = 1 }
+	if = { limit = { has_variable = te_pa_conn_out_acc } add = 1 }
+	if = { limit = { has_variable = te_pa_conn_out_y } add = 1 }
+	if = { limit = { has_variable = te_pa_conn_spent_acc } add = 1 }
+	if = { limit = { has_variable = te_pa_conn_spent_y } add = 1 }
+	if = { limit = { has_variable = te_pa_conn_ev_acc } add = 1 }
+	if = { limit = { has_variable = te_pa_conn_ev_y } add = 1 }
+	if = { limit = { has_variable = te_pa_conn_secret_acc } add = 1 }
+	if = { limit = { has_variable = te_pa_conn_secret_y } add = 1 }
+	if = { limit = { has_variable = te_pa_stand_ev_acc } add = 1 }
+	if = { limit = { has_variable = te_pa_stand_ev_y } add = 1 }
+	if = { limit = { has_variable = te_pa_fv_earned_acc } add = 1 }
+	if = { limit = { has_variable = te_pa_fv_earned_y } add = 1 }
+	if = { limit = { has_variable = te_pa_fv_petition_acc } add = 1 }
+	if = { limit = { has_variable = te_pa_fv_petition_y } add = 1 }
+	if = { limit = { has_variable = te_pa_fv_spent_acc } add = 1 }
+	if = { limit = { has_variable = te_pa_fv_spent_y } add = 1 }
+	if = { limit = { has_variable = te_pa_fv_lost_acc } add = 1 }
+	if = { limit = { has_variable = te_pa_fv_lost_y } add = 1 }
+	if = { limit = { has_variable = te_pa_fv_fade_acc } add = 1 }
+	if = { limit = { has_variable = te_pa_fv_fade_y } add = 1 }
+	if = { limit = { has_variable = te_pa_exec } add = 1 }
+	if = { limit = { has_variable = te_pa_ma_exec_was } add = 1 }
+	if = { limit = { has_variable = te_pa_cartel } add = 1 }
+	if = { limit = { has_variable = te_pa_reg } add = 1 }
+	if = { limit = { has_variable = te_pa_press } add = 1 }
+	if = { limit = { has_variable = te_pa_found } add = 1 }
+	if = { limit = { has_variable = te_pa_town } add = 1 }
+	if = { limit = { has_variable = te_pa_lab } add = 1 }
+	if = { limit = { has_variable = te_pa_ma_sc_month } add = 1 }
+	if = { limit = { has_variable = te_pa_ma_sc_funds } add = 1 }
+	if = { limit = { has_variable = te_pa_ma_sc_turns } add = 1 }
+	if = { limit = { has_variable = te_pa_ma_sc_n } add = 1 }
+}

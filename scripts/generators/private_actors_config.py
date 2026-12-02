@@ -158,6 +158,72 @@ MOVEMENT_MONEY_EXCLUDED = (
 # mechanic that targets a culture or a religion), in play or in debug; test_gen_private_actors.py fails on one.
 MA_HOSTED: tuple = ()
 
+# A movement actor's record outlasts its host (the chassis S4, design § 7.4). While the movement lives the record is on
+# it; the country keeps a copy of its lasting state, the mirror, in country variables keyed by the type's key
+# (te_pa_mam_<field without te_pa_>_<type key>, with te_pa_mam_month_<type key> the month it was written), written at
+# the end of every sync of its row (te_pa_row_sync), so a movement gone (disbanded, or lost to an uprising's win) is
+# given back whole when a movement of its type forms again (te_pa_ma_attach). The generator writes the mirror's
+# effects from these lists (te_pa_gen_ma_mirror_write, _read, _clear, te_pa_gen_ma_cw_restore, te_pa_gen_ma_stamps_shift).
+# test_pa_actor_reach.py fails on a record field a movement actor's path writes that is in none of the three lists, so
+# a field the hosted types add (S5) is classed when it is added.
+#
+# The year's tallies (te_pa_tally_year's te_pa_<K>_acc, the year so far, and te_pa_<K>_y, the last turn-year), Favor's
+# among them (te_pa_fv_tally_year).
+MA_TALLIES: tuple = (
+    "inc_ret", "inc_rent", "inc_conc", "inc_relief", "inc_other", "inc_trade", "inc_dues", "inc_conc_hid",
+    "out_points", "out_upkeep", "out_found", "out_camp", "out_tech", "out_labor", "out_abroad", "out_other",
+    "out_rival", "out_secret",
+    "conn_in", "conn_out", "conn_spent", "conn_ev", "conn_secret", "stand_ev",
+    "fv_earned", "fv_petition", "fv_spent", "fv_lost", "fv_fade",
+)
+# The lasting set: the record fields a turn or quarter does not derive afresh. An unset field is removed from the
+# mirror, never copied, and a field the mirror lacks is removed from the record it restores, so the record comes back
+# as it was.
+MA_MIRROR_FIELDS: tuple = (
+    # the marker, the record's kind and the turn's countdown; the month the record was made (never shifted)
+    "te_pa_init", "te_pa_kind", "te_pa_turn_in", "te_pa_ma_born",
+    # turns taken, its age in quarters
+    "te_pa_turns", "te_pa_age_q",
+    # the goal held, for its stickiness, and its reason (S5's goals, codes from 301)
+    "te_pa_goal", "te_pa_reason", "te_pa_reason_val", "te_pa_reason_good", "te_pa_reason_law",
+    # the three currencies, Grievance and the Restrained count, the posture and the player's hand on it, Favor
+    "te_pa_funds", "te_pa_conn", "te_pa_stand", "te_pa_griev", "te_pa_restrained_q", "te_pa_posture",
+    "te_pa_posture_hand", "te_pa_fv",
+    *(f"te_pa_{k}_{end}" for k in MA_TALLIES for end in ("acc", "y")),
+    # the voice, and the last voice it had while it has none (te_pa_ma_turn: line 344 compares a voice regained with it)
+    "te_pa_exec", "te_pa_ma_exec_was",
+    # the holdings' strengths (none until S5)
+    "te_pa_cartel", "te_pa_reg", "te_pa_press", "te_pa_found", "te_pa_town", "te_pa_lab",
+    # the ma_mirror_round_trip self-check's marks (te_pa_ma_suspend): a stamp planted at the suspend, so the stamps'
+    # shift is read in game before a module brings a real stamp; the record's Funds and turns as they were; and how
+    # many of these fields it held
+    "te_pa_ma_sc_month", "te_pa_ma_sc_funds", "te_pa_ma_sc_turns", "te_pa_ma_sc_n",
+)
+# The month stamps among the lasting set: each moves on by the months the record waited, at its attach (the months
+# since the mirror was written) and at the rule's return (te_pa_off_gap, te_pa_resume's movement walk), so a wait or a
+# deadline holds as if no time passed (the owner's rule for game rules: off pauses, on resumes). te_pa_ma_born is not
+# one: it is never shifted. No shared module a movement actor reaches keeps a stamp on it yet; the round trip's own
+# stamp is the one entry until S5 brings a module's.
+MA_MONTH_STAMPS: tuple = ("te_pa_ma_sc_month",)
+# The fields a turn, a quarter or a sync writes afresh before any reader needs them, so the mirror leaves them out:
+# the turn's readings (§ 7.2), the row and its Funds bar, the quarter's own income and Standing's anchor in force, a
+# spend's sum and whether it was made (te_pa_spend_funds leaves both for its caller, so neither is a temporary), and the
+# strength module's stage, budgets and each holding's price and trend. A holding's ceiling, upkeep, state and starting
+# strength (te_pa_<h>_ceil, _upk, _st, _q0) join when a movement actor holds one (S5): its path does not write them yet.
+MA_DERIVED_FIELDS: tuple = (
+    "te_pa_cond", "te_pa_ma_sup_last", "te_pa_cycle", "te_pa_ma_ig", "te_pa_ig_gov", "te_pa_ig_marginal",
+    "te_pa_bold_t", "te_pa_force", "te_pa_patern", "te_pa_attach", "te_pa_seat", "te_pa_seat_fallback",
+    "te_pa_funds_fill", "te_pa_row", "te_pa_stand_anchor_now", "te_pa_ret_q", "te_pa_spent", "te_pa_spend_amt",
+    "te_pa_st_budget", "te_pa_st_conn_budget", "te_pa_st_bought_q", "te_pa_st_reserve", "te_pa_st_conn_reserve",
+    "te_pa_st_s", "te_pa_st_ceil", "te_pa_st_amt", "te_pa_st_pay",
+    *(f"te_pa_{h}_{part}" for h in ("cartel", "reg", "press", "found", "town", "lab") for part in ("price", "dy")),
+)
+# Temporaries the definition that writes one removes before it ends (test_pa_actor_reach.py checks the removal is
+# in the same definition).
+MA_STAGED_FIELDS: tuple = (
+    "te_pa_conn_new", "te_pa_fv_new", "te_pa_inc_amt", "te_pa_st_q0",
+)
+
 # The concession's pull on vanilla's buildings (gen_pa_concession_pull.py): False writes its INJECT file with no
 # INJECT in it, the fallback if the engine turns out to sum an INJECTed ai_value with vanilla's field rather than
 # replace it (docs/testing/private-actors-playtest.md). The mod's own buildings keep their pull either way.

@@ -93,10 +93,18 @@ NUM = re.compile(r"^-?\d+(\.\d+)?$")
 ON_ACTION_SCOPES = {
     "te_pa_monthly_on_action": "country", "te_pa_state_monthly_on_action": "state", "te_pa_yearly_on_action": "none",
     "te_pa_election_end_on_action": "country", "te_pa_company_disbanded": "none",
+    # the chassis S4: on_political_movement_disbanded's, ROOT the movement
+    "te_pa_movement_disbanded": "political_movement",
 }
 # Called from outside the system, with the scope their caller gives.
 EXTERNAL_ENTRIES = {"te_pa_clear_before_removal": "company", "te_pa_repair_after_civil_war": "country",
                     "te_pa_cn_nationalize": "state", "te_pa_on": "country"}
+# A movement actor's own definitions a country calls (the chassis S4, § 7.4): the generated loop over the movement types,
+# whose DO runs in the country's scope (the mirror's clear, a revolution's restore) and holds no actor, so no company
+# can be THIS there. The firm-side check (firm_side_findings) passes a call to one of these from a country's scope.
+COUNTRY_MA_ENTRIES = {"te_pa_gen_ma_each_type"}
+# The helpers a definition removes a variable through: a removal there counts as the caller's (the staged rule).
+DROP_HELPERS = {"te_pa_drop"}
 
 # ---------------------------------------------------------------------------------------------------------------
 # The engine: the committed summaries
@@ -1421,6 +1429,58 @@ def reach_findings(m: Model, roots: dict) -> list:
     return found
 
 
+class _FieldReach(Reach):
+    """The movement reach, recording each variable written on the actor (THIS, or a reference that may hold it) and each
+    removal there, by the definition that does it (a removal through te_pa_drop counts as its caller's)."""
+
+    def __init__(self, m: Model):
+        super().__init__(m, "movement")
+        self.field_writes: dict = {}         # name -> {definition: chain}
+        self.field_removes: set = set()      # (name, definition)
+
+    def var(self, k, v, scope, stack, args, chain):
+        if scope in ("MA", "company") and chain and "global" not in k and "local" not in k:
+            where = chain[-2] if chain[-1] in DROP_HELPERS and len(chain) > 1 else chain[-1]
+            if isinstance(v, str):
+                if k.startswith("remove"):
+                    self.field_removes.add((self.subst(v, args), where))
+            else:
+                name = next((self.subst(c.val, args) for c in v if c.key == "name" and isinstance(c.val, str)), None)
+                if name and k.startswith(WRITES):
+                    self.field_writes.setdefault(name, {}).setdefault(where, tuple(chain))
+        return super().var(k, v, scope, stack, args, chain)
+
+
+def record_field_findings(m: Model, roots: dict, mirror, derived, staged) -> list:
+    """The chassis S4 (§ 7.4): every record field a movement actor's path writes on it is classed, in the mirror's
+    lasting set (private_actors_config.MA_MIRROR_FIELDS), the fields a turn or quarter writes afresh (MA_DERIVED_FIELDS)
+    or the temporaries (MA_STAGED_FIELDS), each of which every definition that writes it also removes. A field in none,
+    or one in two, is a Finding of kind "record_field"; a staged field a definition writes and does not remove, of kind
+    "staged"."""
+    r = _FieldReach(m)
+    r.run(roots)
+    lists = {"mirror": set(mirror), "derived": set(derived), "staged": set(staged)}
+    found = []
+    for name, wheres in sorted(r.field_writes.items()):
+        if not name.startswith("te_pa_"):
+            continue
+        where, chain = sorted(wheres.items())[0]
+        homes = [k for k, v in lists.items() if name in v]
+        if not homes:
+            found.append(Finding("record_field", name, where, chain,
+                                 "a record field written on a movement actor in no list: add it to "
+                                 "private_actors_config.MA_MIRROR_FIELDS (lasting), MA_DERIVED_FIELDS (written afresh "
+                                 "before it is read) or MA_STAGED_FIELDS (removed by the definition that writes it)"))
+        elif len(homes) > 1:
+            found.append(Finding("record_field", name, where, chain, "in more than one list: " + ", ".join(homes)))
+        elif homes == ["staged"]:
+            for w, ch in sorted(wheres.items()):
+                if (name, w) not in r.field_removes:
+                    found.append(Finding("staged", name, w, ch, "a staged field this definition writes and does not "
+                                                                "remove before it ends"))
+    return found
+
+
 def firm_side_findings(m: Model) -> list:
     """A call into a movement actor's own definitions from a firm's side: outside the movement side of a kind gate,
     a political movement's scope (an iterator over movements) or a movement on-action."""
@@ -1446,6 +1506,8 @@ class _CallSpy(Reach):
         self.calls_into_ma: list = []
 
     def call(self, name, scope, args, chain):
+        if name in COUNTRY_MA_ENTRIES and scope == "country":
+            return
         if name.startswith(MA_PREFIXES) and scope not in (MOVEMENT,):
             self.calls_into_ma.append(Finding("firm_enters_ma", name, chain[-1], tuple(chain) + (name,),
                                               f"called in the {scope} scope, outside the movement side of a kind gate"))
@@ -1670,6 +1732,182 @@ def ledger_compare_findings(root, texts: dict | None = None) -> list:
     return list({f.key: f for f in found}.values())
 
 
+# ---------------------------------------------------------------------------------------------------------------
+# The kind table (S3's review; the chassis S4): a comparison of a reference that may hold a movement actor with one
+# that holds a firm logs a script error at each evaluation where the two differ in type
+# ---------------------------------------------------------------------------------------------------------------
+
+KINDS = ("company", "movement", "either")
+_REF = re.compile(r"^(?:(?:scope|var|root|prev|this|owner)[\w:.]*|scope:\w+(?:\.[\w:]+)*)$")
+_KIND_TOKENS = ("te_pa_is_ma", "te_pa_l_akind", "te_pa_l_is_ma_value")
+_ROW_LISTS = {"te_pa_rows": "company", "te_pa_ma_rows": "movement"}
+
+
+class _StoreReach(Reach):
+    """The movement reach, recording each saved scope set while the actor is THIS and each variable given the actor as
+    its value (THIS while the actor is THIS, or a saved scope that holds it): where a movement actor is stored."""
+
+    def __init__(self, m: Model):
+        super().__init__(m, "movement")
+        self.saved_actor: dict = {}          # saved scope -> first chain
+        self.var_actor: dict = {}            # variable -> first chain
+        self.firm_only: list = []            # refs a limit above has held to a firm (`X ?= { te_pa_is_ma = no }`)
+        self.created = _created_scopes(m)
+
+    def walk(self, nodes, scope, stack, args, chain, trig=False):
+        if scope == "MA":
+            for n in nodes or []:
+                if n.key in ("save_scope_as", "save_temporary_scope_as") and isinstance(n.val, str):
+                    name = self.subst(n.val, args)
+                    if name not in self.created:
+                        self.saved_actor.setdefault(name, tuple(chain))
+        limit = next((n for n in nodes or [] if n.key == "limit" and isinstance(n.val, list)), None)
+        held = [c.key for c in (limit.val if limit else []) if c.key and isinstance(c.val, list) and c.op in ("=", "?=")
+                and any(g.key == GATE and g.val == "no" for g in c.val)]
+        self.firm_only += held
+        try:
+            return super().walk(nodes, scope, stack, args, chain, trig)
+        finally:
+            del self.firm_only[len(self.firm_only) - len(held):]
+
+    def var(self, k, v, scope, stack, args, chain):
+        if k == "set_variable" and isinstance(v, list):
+            name = next((self.subst(c.val, args) for c in v if c.key == "name" and isinstance(c.val, str)), None)
+            val = next((self.subst(c.val, args) for c in v if c.key == "value" and isinstance(c.val, str)), "")
+            holds = (val.lower() == "this" and scope == "MA") or (
+                val.startswith("scope:") and "." not in val and val[6:] in self.saved_actor)
+            if name and holds and val not in self.firm_only:
+                self.var_actor.setdefault(name, tuple(chain))
+        return super().var(k, v, scope, stack, args, chain)
+
+
+def _created_scopes(m: Model) -> set:
+    """Saved scopes a definition saves inside a create_* block: the thing created, never the actor."""
+    out = set()
+
+    def rec(nodes, inside):
+        for n in nodes or []:
+            if inside and n.key in ("save_scope_as", "save_temporary_scope_as") and isinstance(n.val, str):
+                out.add(n.val)
+            if isinstance(n.val, list):
+                rec(n.val, inside or n.key in CREATES)
+    for d in m.pa_defs:
+        rec(d.node.block, False)
+    return out
+
+
+def actor_store_findings(m: Model, roots: dict, ref_kinds: dict) -> list:
+    """Every saved scope and variable the movement path stores a movement actor in is in the kind table as "movement" or
+    "either" (a Finding of kind "kind_table" where it is missing or says "company"), so a reference a slice opens to a
+    movement actor is classed when it is opened; and every row of the table names a kind of KINDS."""
+    r = _StoreReach(m)
+    r.run(roots)
+    found = []
+    for (kind, name), chain in sorted([(("scope", n), c) for n, c in r.saved_actor.items()]
+                                      + [(("var", n), c) for n, c in r.var_actor.items()]):
+        got = ref_kinds.get((kind, name))
+        if got not in ("movement", "either"):
+            found.append(Finding("kind_table", f"{kind}:{name}", chain[-1] if chain else "?", chain,
+                                 f"a movement actor is stored here, and the kind table says {got or 'nothing'}"))
+    for key, kind in ref_kinds.items():
+        if kind not in KINDS:
+            found.append(Finding("kind_table", f"{key[0]}:{key[1]}", "the table", (), f"no such kind: {kind}"))
+    return found
+
+
+def _ref_kind(word: str, this: str, ref_kinds: dict, ctx: dict) -> str:
+    """The kind of a reference in a comparison: its last segment's row of the table (a list walk's context first),
+    THIS's kind for this; "" for anything else (a state, a country, an unknown)."""
+    if not isinstance(word, str) or not _REF.match(word):
+        return ""
+    last = word.split(".")[-1]
+    if last.lower() == "this":
+        return this
+    if ":" not in last:
+        return ""
+    pre, name = last.split(":", 1)
+    if pre not in ("scope", "var"):
+        return ""
+    return ctx.get((pre, name)) or ref_kinds.get((pre, name), "")
+
+
+def _has_kind_test(node: Node) -> bool:
+    def rec(n):
+        if n.key and (n.key in _KIND_TOKENS or any(t in n.key for t in _KIND_TOKENS)):
+            return True
+        if isinstance(n.val, str):
+            if any(t in n.val for t in _KIND_TOKENS):
+                return True
+            if n.key == "var:te_pa_l_verb" and n.val.isdigit() and int(n.val) < 300 and int(n.val) not in SHARED_VERBS:
+                return True
+        return isinstance(n.val, list) and any(rec(c) for c in n.val)
+    return rec(node)
+
+
+_SCOPE_KEEPERS = CONTROL | {"if", "else_if", "else", "limit", "AND", "OR", "NOT", "NOR", "NAND"}
+
+
+def _compare_walk(nodes, this, tested, ctx, ref_kinds, d, found, chain):
+    for n in nodes or []:
+        if n.key and isinstance(n.val, str) and n.op in ("=", "?=") and _REF.match(n.key) and _REF.match(n.val):
+            a, b = _ref_kind(n.key, this, ref_kinds, ctx), _ref_kind(n.val, this, ref_kinds, ctx)
+            if a and b and a != b and not tested:
+                found.append(Finding("kind_compare", f"{n.key} {n.op} {n.val}", d.name, chain,
+                                     f"a reference that may hold a {a} compared with one that holds a {b}, with no "
+                                     "test of the kind before it (te_pa_is_ma, te_pa_l_akind, te_pa_l_is_ma_value, or "
+                                     "a verb only a firm writes)"))
+        if isinstance(n.val, list):
+            inner_ctx = ctx
+            lname = next((c.val for c in n.val if c.key in ("variable", "list") and isinstance(c.val, str)), None)
+            if n.key and n.key.endswith("_in_list") and lname in _ROW_LISTS:
+                inner_ctx = {**ctx, ("var", "te_pa_r_firm"): _ROW_LISTS[lname]}
+            keeps = n.key is None or n.key in _SCOPE_KEEPERS
+            _compare_walk(n.val, this if keeps else "", tested, inner_ctx, ref_kinds, d, found, chain)
+        if _has_kind_test(n):
+            tested = True
+
+
+def kind_compare_table_findings(m: Model, roots: dict, ref_kinds: dict, texts: dict | None = None) -> list:
+    """The kind table's comparison rule (S3's review; the chassis S4). Over the definitions the movement roots reach,
+    and every Private Actors definition (and custom loc) that names a reference the table calls "either" or
+    "movement", a comparison (= or ?=) of two references of different kinds (an "either" with a "company" or a
+    "movement", a "movement" with a "company") with no test of the kind before it in its block or an enclosing one is a
+    Finding of kind "kind_compare". THIS is "either" in a shared definition the roots reach, "movement" in a movement
+    actor's own, "company" in a firm's own; inside a block that changes scope it is unknown. A walk over te_pa_rows or
+    te_pa_ma_rows gives its rows' te_pa_r_firm that list's kind. texts: {path relative to the root: text} whose
+    definitions are read instead of the mod's (a test plants one)."""
+    r = Reach(m, "movement")
+    r.run(roots)
+    either = {f"{k}:{n}" for (k, n), kind in ref_kinds.items() if kind in ("either", "movement")}
+    found: list = []
+    defs = m.pa_defs
+    if texts is not None:
+        defs = []
+        for rel, text in texts.items():
+            nodes = _nodes(_PARSER.parse_object(_PARSER.tokenize("{" + text + "}"))[0])
+            for node in nodes:
+                if node.key:
+                    node.comment = ""
+                    defs.append(Def(node.key, "effect", m.root / rel, node, False, True, m.root))
+    for d in defs:
+        if d.kind not in ("effect", "trigger", "value", "custom_loc", "sgui", "on_action"):
+            continue
+        flat = _flat(d.node)
+        reached = d.name in r.reached
+        if not reached and not any(re.search(rf"(?<![\w:]){re.escape(e)}\b", flat) for e in either):
+            continue
+        if d.name.startswith(MA_PREFIXES):
+            this = "movement"
+        elif reached:
+            this = "either"
+        elif d.scopes == {ACTOR}:
+            this = "company"
+        else:
+            this = ""
+        _compare_walk(d.node.block or [], this, False, {}, ref_kinds, d, found, (d.rel, d.name))
+    return list({f.key: f for f in found}.values())
+
+
 def allowed(findings: list, allowlist: dict) -> tuple:
     """(findings left, allowlist rows no finding used)."""
     left = [f for f in findings if f.key not in allowlist]
@@ -1703,8 +1941,11 @@ def main(argv=None) -> int:
     m = model(args.mod)
     findings = (reach_findings(m, t.MA_ROOTS) + check_walk_table(m, t.WALKS) + firm_side_findings(m)
                 + text_findings(m, t.MA_ROOTS, t.MA_GUI_ROOTS) + gui_company_reads(m, t.MA_GUI_ROOTS)
-                + ledger_compare_findings(m.root))
-    allow = {**t.ALLOW, **t.TEXT_ALLOW}
+                + ledger_compare_findings(m.root)
+                + record_field_findings(m, t.MA_ROOTS, *t.ma_field_lists())
+                + actor_store_findings(m, t.MA_ROOTS, t.REF_KINDS)
+                + kind_compare_table_findings(m, t.MA_ROOTS, t.REF_KINDS))
+    allow = {**t.ALLOW, **t.TEXT_ALLOW, **t.KIND_ALLOW}
     left, unused = allowed(findings, allow)
     for f in findings:
         print(("allowed  " if f.key in allow else "FINDING  ") + str(f))
