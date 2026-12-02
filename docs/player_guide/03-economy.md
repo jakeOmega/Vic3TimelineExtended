@@ -890,9 +890,10 @@ A cartel cuts the throughput of the firm's building types across your country,
 so their goods grow scarce and more expensive in your market. The cut falls on
 each building type: it is the throughput bonus your companies give the
 buildings they own (10% to start, more with prestige, principles, laws and
-traits) times the share of that type's levels in your country the cartel firms
-own, each in proportion to its cartel's strength, and never more than the
-bonus, however many cartels share the type. The cartel firms' own buildings
+traits) times the type's Cartel Control, the share of its levels in your
+country the cartel firms own, each counted in proportion to its cartel's
+strength. Cartel Control never passes 100%, so the cut never passes the bonus,
+however many cartels share the type. The cartel firms' own buildings
 keep the rest of their bonus, and the type's other buildings, which never had
 it, lose output. Guilds and Chartered Monopolies lowers the bonus, so under it a
 cartel cuts little or nothing outside the great powers; Antitrust Enforcement
@@ -902,9 +903,10 @@ building types: at full strength, one that withholds a fifth of their output
 makes the firm's Funds accrue twice as fast and adds 5 to your wealth
 concentration, and one that withholds more earns more, up to five times as fast
 and 20 (the economic laws' part of wealth concentration never passes 15). Its
-hover gives your bonus, the share of its types' levels the company owns, its
-part of the cut, its rents against a cartel withholding a fifth, and what its
-rents add to the firm's Investment Reduction. It forms at strength
+hover gives your bonus, its Cartel Control at full strength (the share of its
+types' levels the company owns), its part of the cut, its rents against a
+cartel withholding a fifth, and what its rents add to the firm's Investment
+Reduction. It forms at strength
 5 and the firm buys its strength up to its Market Power; it ends when Market
 Power falls below 45.
 

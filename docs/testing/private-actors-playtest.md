@@ -3300,10 +3300,10 @@ total.
     quarter, so for now it takes nothing from this country's Investment Pool." A figure under 1,000 prints whole
     (`850`), one over it short (`1.23K`). "Investment Reduction" is a link whose hover is the concept (item 504).
 502. **The cartel's hover.** Hover a logged cartel's chip on the tab, its card's name and strength, and the "Cartel"
-    line of its page's summary: each ends "Its rents are £R a year of the firm's Investment Reduction at last
-    quarter's rate: money that leaves this country's Investment Pool (the firm keeps it rather than invest it).", R
-    its `row_rents_year`, or "Its rents added nothing to the firm's Investment Reduction last quarter." where
-    `rent_q` is 0. Its card's Funds Accrue hover ends the same way.
+    line of its page's summary: each ends "Its rents are £R a year of the firm's Investment Reduction, at last
+    quarter's rate.", R its `row_rents_year`, or "Its rents added nothing to the firm's Investment Reduction last
+    quarter." where `rent_q` is 0 (the review shortened the line: the linked concept says the money leaves the pool).
+    Its card's Funds Accrue hover ends the same way.
 503. **The overview's line.** Under the overview's four boxes, in the tab and in the full-screen layout's left column:
     "Investment Reduction: £T a year, s% of the Investment Pool's income", T the country's `kb_year` and s its
     `kb_share`, "Investment Reduction" a link. Its hover says what it is ("It leaves the Investment Pool (they keep
@@ -3461,16 +3461,18 @@ and start as items 499 to 505, with one more setup:
     about 0.79 and a Danish agriculture firm's about 0.29; the save's figures are the PR's table. A firm whose types
     have no levels at home (Pirelli in the Netherlands) reads 0 and cuts nothing.
 522. **The hovers.** On a logged cartel's card, the Throughput hover reads "The cartels' cut to the throughput of the
-    firm's building types, so their goods cost more. On each type it is this country's company throughput bonus, now
-    B%, times the share of the type's levels its cartel firms own, each in proportion to its strength, and never more
-    than the bonus. This firm's part, averaged over its types by their levels, is P%: the bonus times the S% of those
-    levels it owns, its levels abroad counted up to the country's, in proportion to its strength." (B the line's
-    `bonus`, S its `share`, P its `part`). The cartel's hover (chip, card, the page's summary) ends "At full strength
-    its part of the cut is C% of its building types' output, averaged by their levels: this country's company
-    throughput bonus, B%, times the S% of their levels the company owns. Its rents grow with its part: R% of those of a
-    cartel withholding 20%, at most 400%." (C = B x S, R = `ratio` in percent); a cartel held at 4 reads "... and are
-    at their most, 400% of those of a cartel withholding 20%." The Funds Accrue hover gives the rise at 20% (100%), the
-    most (400%) and this cartel's rise, `rents` in percent.
+    firm's building types, so their goods cost more. On each building type it is this country's company throughput
+    bonus, now B%, times the type's Cartel Control. This firm's Cartel Control of its types, averaged by their levels,
+    is K%, so its part of the cut is P%." (B the line's `bonus`, P its `part`, K = P / B, which is its `share` times
+    its strength / 100 as its quarter read them). Hover "Cartel Control": the concept says what it is (each cartel
+    firm's levels of the type at its strength, over the type's levels in the country, 0 to 100%, levels abroad
+    counted up to the country's) and that the cut is the bonus times it. The cartel's hover (chip, card, the page's
+    summary) ends "At full strength its Cartel Control would be S%, the share of its building types' levels the
+    company owns, so its part of the cut would be C%. Its rents grow with its part: R% of those of a cartel withholding
+    20%, at most 400%." (S its `share`, C = B x S, R = `ratio` in percent); a cartel held at 4 reads "... and are at
+    their most, 400% of those of a cartel withholding 20%." The Funds Accrue hover opens "The cartel's rents make the
+    firm's Funds accrue X% faster" (X its `rents` in percent, 0% while eased) and gives the rise at 20% (100%) and the
+    most (400%).
 523. **The self-check.** `debug.log` holds one `TE_SELF_CHECK OK cartel_sector` line after five cartels' quarters
     (the Self-checks table).
 524. **Competition splits the sector.** No setup: compare any two firms of one country that share building types
@@ -3510,8 +3512,11 @@ line a type (`make_cut_read.py` writes `pa7cut_read.txt` under `cartel2/`).
     has `part` = the levels-weighted mean of its types' `pts`/100.
 528. **The country's modifiers.** All Modifiers (the Nation tab) lists one "Cartels in <building>" a type with a line
     in item 527, its throughput at minus `pts`%, and "<company> Cartel Rents" a cartel; no "<company> Cartel" is left.
-    The description says what it is and that the Private Actors window shows each cartel and its part on its firm's
-    page. Judge the names: "Cartels in Shipyards", "Cartels in Motor Industries".
+    The description says what it is (the bonus times the type's Cartel Control, a link) and that the Private Actors
+    window shows each cartel and its part on its firm's page. Judge the names: "Cartels in Shipyards", "Cartels in
+    Motor Industries". On this save, made before the change, no raw `te_pa_cartel_company_` key shows and `error.log`
+    holds at most a line a former cartel for the old modifiers at load (the owner, 2026-12-02, on their vanishing:
+    "that's fine"), none after.
 529. **Two cartels on one type.** Where two cartels share a building type (in the owner's Byzantium 1927 save, the North
     German Federation's motor industry under Schichau and Renault; any shared type in a run), the type's `pts` is at
     most 100 x `bonus` (it was 1.9 x the bonus there under one share a firm), and the two firms' `part`s are each their

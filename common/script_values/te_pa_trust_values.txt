@@ -648,6 +648,40 @@ te_pa_row_cartel_unproven = {
 # Container scope (a row): the share of its sector the firm's company owns, as its cartel's quarter read it, and the
 # cut that gives at full strength, the bonus times it (te_pa_cartel_cut_full_value, read from the row's copies).
 te_pa_row_cartel_sector = { value = 0 if = { limit = { has_variable = te_pa_r_cartel_sector } value = var:te_pa_r_cartel_sector } }
+# The firm's own Cartel Control of its building types (concept_te_pa_cartel_control; the owner, 2026-12-02, on the
+# Throughput hover: "I think people understand it better when we define intermediate concepts"), averaged by their
+# levels: its share counted at its cartel's strength, as its quarter made its part of the cut (te_pa_r_cartel_cut over
+# the bonus that quarter read, so the hover's bonus times it is its part exactly); where the bonus read 0, its share
+# times its strength over 100 (0 while eased). 0 to 1.
+te_pa_row_cartel_control = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_pa_r_cartel_cut
+			var:te_pa_r_co_bonus ?= 0
+		}
+		if = {
+			limit = {
+				has_variable = te_pa_r_cartel_sector
+				has_variable = te_pa_r_cartel
+				te_pa_fv_row_ease_left <= 0
+			}
+			value = var:te_pa_r_cartel_sector
+			multiply = var:te_pa_r_cartel
+			divide = 100
+		}
+	}
+	else_if = {
+		limit = {
+			has_variable = te_pa_r_cartel_cut
+			has_variable = te_pa_r_co_bonus
+		}
+		value = var:te_pa_r_cartel_cut
+		divide = var:te_pa_r_co_bonus
+	}
+	min = 0
+	max = 1
+}
 te_pa_row_cartel_full_cut = {
 	value = 0
 	if = {

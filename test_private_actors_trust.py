@@ -812,11 +812,56 @@ class CartelCutTest(unittest.TestCase):
                     got = self.firm(e, 0.3, strength * 100, held, levels)[1]
                     self.assertAlmostEqual(got["cut"], sum(alone[t] * home[t] for t in home) / levels, places=6)
 
+    def test_the_rows_cartel_control_times_the_bonus_is_its_part(self):
+        """The review of #2285 (the owner, 2026-12-02, on the Throughput hover: "I think people understand it better
+        when we define intermediate concepts, usually"): the hover gives the bonus, the firm's Cartel Control of its
+        types and its part, so the row's Cartel Control (te_pa_row_cartel_control) times the bonus the quarter read is
+        its part exactly; where that bonus was 0, its share at its strength (0 while eased). And the card's Funds
+        Accrue rise (te_pa_row_cartel_funds) is 0 while eased, as te_pa_cartel_funds_factor accrues it."""
+        for bonus, share, strength in ((0.3, 0.8, 75.0), (0.196, 1.0, 100.0), (0.181, 0.292, 5.0), (0.45, 0.5, 50.0)):
+            with self.subTest(bonus=bonus, share=share, strength=strength):
+                e = self.Engine(te_history_month_index=10)
+                firm, got = self.firm(e, bonus, strength, share * 1000, 1000)
+                row = self.Scope("container", te_pa_r_cartel_cut=got["cut"], te_pa_r_co_bonus=got["given"],
+                                 te_pa_r_cartel_sector=got["share"], te_pa_r_cartel=strength,
+                                 te_pa_r_cartel_ratio=got["ratio"])
+                control = e.ev("te_pa_row_cartel_control", row)
+                self.assertAlmostEqual(control, share * strength / 100, places=6)
+                self.assertAlmostEqual(control * got["given"], e.ev("te_pa_row_cartel_cut", row), places=6)
+                self.assertAlmostEqual(e.ev("te_pa_row_cartel_funds", row), got["funds"] - 1, places=6)
+                eased = self.Scope("container", te_pa_r_cartel_cut=got["cut"], te_pa_r_co_bonus=got["given"],
+                                   te_pa_r_cartel_sector=got["share"], te_pa_r_cartel=strength,
+                                   te_pa_r_cartel_ratio=got["ratio"], te_pa_r_fv_ease_until=20)
+                self.assertEqual(e.ev("te_pa_row_cartel_funds", eased), 0.0)
+        e = self.Engine(te_history_month_index=10)
+        nothing = self.Scope("container", te_pa_r_cartel_cut=0.0, te_pa_r_co_bonus=0.0, te_pa_r_cartel_sector=0.6,
+                             te_pa_r_cartel=50.0)
+        self.assertAlmostEqual(e.ev("te_pa_row_cartel_control", nothing), 0.3, places=6)
+        nothing.vars["te_pa_r_fv_ease_until"] = 20
+        self.assertEqual(e.ev("te_pa_row_cartel_control", nothing), 0.0)
+        self.assertEqual(e.ev("te_pa_row_cartel_control", self.Scope("container")), 0.0)
+        # the texts: the concept is defined, the hovers name it and none states the old product in words
+        misc = (ROOT / "localization/english/te_miscellaneous_l_english.yml").read_text(encoding="utf-8-sig")
+        concepts = (ROOT / "localization/english/te_concepts_l_english.yml").read_text(encoding="utf-8-sig")
+        self.assertIn(' concept_te_pa_cartel_control:0 "Cartel Control"', misc)
+        self.assertIn("concept_te_pa_cartel_control_desc:0 ", concepts)
+        self.assertIn("concept_te_pa_cartel_control = {}", (ROOT / "common/game_concepts/extra_concepts.txt")
+                      .read_text(encoding="utf-8-sig"))
+        for key in ("te_pa_aw_cartel_cut_tt", "te_pa_cartel_bonus_some", "te_pa_cartel_bonus_held", "te_pa_cut_desc",
+                    "te_pa_how_holdings"):
+            line = re.search(rf'(?m)^ {key}:0 "(.*)"$', misc).group(1)
+            with self.subTest(text=key):
+                self.assertIn("[concept_te_pa_cartel_control]", line)
+                self.assertNotIn("each in proportion to its strength", line)
+        cut_tt = re.search(r'(?m)^ te_pa_aw_cartel_cut_tt:0 "(.*)"$', misc).group(1)
+        self.assertIn("te_pa_row_cartel_control", cut_tt)
+
     def test_where_the_rents_pass_the_combined_firm(self):
-        """Left for the coordinator (#2285): the rents follow each firm's one share, its levels of its types over the
-        country's levels of those types, so two cartels earn more than a combined firm would where their types differ
-        (each share has its own denominator; the combined firm's covers both) or their levels abroad sum past the
-        country's (each reads the whole country). With the same types at home they never do
+        """Accepted, the coordinator's call on #2285 (2026-12-02): the rents follow each firm's one share, its levels of
+        its types over the country's levels of those types, so two cartels earn more than a combined firm would where
+        their types differ (each share has its own denominator; the combined firm's covers both: two cartels are two
+        cartels) or their levels abroad sum past the country's (each reads the whole country; the residual stays with
+        #2289). With the same types at home they never do
         (test_split_firms_with_the_same_types_never_pass_the_combined_firm)."""
         e = self.Engine()
         home = {"A": 100, "B": 100}
