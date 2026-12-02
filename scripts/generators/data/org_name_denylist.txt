@@ -1,0 +1,144 @@
+# Real organizations' names that an organization's generated name must not equal, or come within one word of (the
+# organizations design § 12.4; test_pa_org.py's DenyListTest renders every part of the built kinds with every country
+# adjective and fails on a match). One name a line; case, punctuation and British spelling (Labour, Defence,
+# Organisation) are normalized before comparing. The fix for a match is to change the part, never to exclude a country
+# or a culture (§ 13.4).
+#
+# Unions and their federations
+American Federation of Labor
+Congress of Industrial Organizations
+Knights of Labor
+National Labor Union
+Industrial Workers of the World
+Western Federation of Miners
+United Mine Workers of America
+Trades Union Congress
+Grand National Consolidated Trades Union
+General Federation of Trade Unions
+London Trades Council
+General Confederation of Labour
+National Confederation of Labour
+General Union of Workers
+Italian General Confederation of Labour
+General German Trade Union Federation
+German Trade Union Confederation
+Free Trade Unions
+Australian Council of Trade Unions
+Canadian Labour Congress
+Trades and Labour Congress of Canada
+All-Russian Central Council of Trade Unions
+General Jewish Labour Bund
+International Workingmen's Association
+Solidarity
+Workers' Opposition
+Red Guards
+White Guard
+# Parties
+Independent Labour Party
+Labour Party
+Social Democratic Federation
+Social Democratic Party of Germany
+Russian Social Democratic Labour Party
+Socialist Revolutionary Party
+Communist League
+Communist Party of the Soviet Union
+French Communist Party
+Italian Communist Party
+Italian Socialist Party
+Spanish Socialist Workers' Party
+Communist Party of Germany
+Chinese Communist Party
+Workers' Party
+National Fascist Party
+National Socialist German Workers' Party
+British Union of Fascists
+Arrow Cross Party
+Black Panther Party
+Kuomintang
+Revolutionary Alliance
+# Leagues, fronts and paramilitaries
+Action Française
+Croix-de-Feu
+Iron Guard
+Black Hundreds
+Union of the Russian People
+Ku Klux Klan
+Knights of the White Camelia
+White League
+Red Shirts
+Freikorps
+Stahlhelm
+Silver Legion
+American Legion
+Veterans of Foreign Wars
+Heimwehr
+Republican Protection League
+Red Front Fighters' League
+League of Patriots
+Patriotic Front
+Fatherland Front
+Pan-German League
+Navy League
+Primrose League
+Estonian Defence League
+Jewish Defense League
+Combat Organization
+People's Will
+Black Hand
+Red Army Faction
+Red Brigades
+Weather Underground
+Shining Path
+# National movements
+Irish Republican Army
+Irish Republican Brotherhood
+Fenian Brotherhood
+Irish Volunteers
+Irish Citizen Army
+Ulster Volunteer Force
+Irish National League
+Irish Land League
+Land League
+Internal Macedonian Revolutionary Organization
+Armenian Revolutionary Federation
+Committee of Union and Progress
+Young Turks
+Young Italy
+Young Ireland
+Carbonari
+Indian National Congress
+All-India Muslim League
+Muslim League
+Hindu Mahasabha
+Indian National Army
+African National Congress
+Pan Africanist Congress
+Kenya African National Union
+National Liberation Front
+Viet Minh
+Palestine Liberation Organization
+Kosovo Liberation Army
+Sandinista National Liberation Front
+Liberation Tigers of Tamil Eelam
+Basque Homeland and Liberty
+German National Association
+Slovak National Council
+Czechoslovak National Council
+Polish National Committee
+Serbian National Defense
+Muslim Brotherhood
+Catholic League
+# Reform societies
+Anti-Slavery Society
+American Anti-Slavery Society
+Anti-Corn Law League
+Anti-Saloon League
+Women's Social and Political Union
+National Woman Suffrage Association
+National American Woman Suffrage Association
+Women's Christian Temperance Union
+Fabian Society
+National Association for the Advancement of Colored People
+Southern Christian Leadership Conference
+Peace Society
+Sierra Club

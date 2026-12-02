@@ -510,7 +510,9 @@ ORG_NAME_PARTS: tuple = (
     OrgNamePart("Labor Federation", "union", None, "adj"),
     OrgNamePart("Workers' Alliance", "union", None, "adj"),
     OrgNamePart("Trades Council", "union", None, "adj"),
-    OrgNamePart("Confederation of Labor", "union", None, "adj"),
+    # the design's "Confederation of Labor" came within a word of the Italian General Confederation of Labour
+    # (the deny-list test, test_pa_org.py), so A1a changed the part before any save stored it
+    OrgNamePart("Labor Confederation", "union", None, "adj"),
     OrgNamePart("Union of Trades", "union", None, "adj"),
     OrgNamePart("Workers' Defense Corps", "union", None, "adj", wing=True),
     OrgNamePart("Workers' Guards", "union", None, "adj", wing=True, from_year=1900),

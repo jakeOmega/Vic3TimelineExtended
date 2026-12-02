@@ -4016,7 +4016,7 @@
  te_pa_oname_1:0 "[ScriptContainer.GetCustom('te_pa_org_adj_c')] Labor Federation"
  te_pa_oname_2:0 "[ScriptContainer.GetCustom('te_pa_org_adj_c')] Workers' Alliance"
  te_pa_oname_3:0 "[ScriptContainer.GetCustom('te_pa_org_adj_c')] Trades Council"
- te_pa_oname_4:0 "[ScriptContainer.GetCustom('te_pa_org_adj_c')] Confederation of Labor"
+ te_pa_oname_4:0 "[ScriptContainer.GetCustom('te_pa_org_adj_c')] Labor Confederation"
  te_pa_oname_5:0 "[ScriptContainer.GetCustom('te_pa_org_adj_c')] Union of Trades"
  te_pa_oname_6:0 "[ScriptContainer.GetCustom('te_pa_org_adj_c')] Workers' Defense Corps"
  te_pa_oname_7:0 "[ScriptContainer.GetCustom('te_pa_org_adj_c')] Workers' Guards"
