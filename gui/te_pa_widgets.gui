@@ -7911,6 +7911,18 @@ blockoverride "link_own" {
 	### (te_pa_l_is_ma_value) and its movement's name the window's focus, on
 	### nested tests so a firm's line reads no movement and a movement's line
 	### no company.
+	###
+	### ITS COUNTRY is the Country the page is drawn under: the page is drawn
+	### only from Country.MakeScope.GetList('te_pa_ma_rows'), so that Country
+	### holds the row, and a row sits on its own movement's country's list. It
+	### is not read from the movement: a movement read out of a variable
+	### (MakeScope.Var('te_pa_r_firm').GetPoliticalMovement) is const, and the
+	### engine refuses PoliticalMovement.GetCountry on a const one at load
+	### ("Invalid promote 'Var'(1) ... requires non const promote", then
+	### "failed reading property", from S3 to 2026-12-02) and drops the
+	### property, so the list already read this Country (the S3 session's
+	### Recent, item 442) and nothing drawn changes. gui_modding_guide.md, "A
+	### Movement Read Out of a Variable Is Const".
 	type te_pa_ma_page_recent = flowcontainer {
 		direction = vertical
 		ignoreinvisible = yes
@@ -7926,30 +7938,24 @@ blockoverride "link_own" {
 			text = "te_pa_aw_recent_none"
 		}
 		flowcontainer = {
-			datacontext = "[ScriptContainer.MakeScope.Var('te_pa_r_firm').GetPoliticalMovement.GetCountry]"
+			datamodel = "[Country.MakeScope.GetList('te_pa_ledger_view')]"
 			direction = vertical
 			ignoreinvisible = yes
 
-			flowcontainer = {
-				datamodel = "[Country.MakeScope.GetList('te_pa_ledger_view')]"
-				direction = vertical
-				ignoreinvisible = yes
+			item = {
+				flowcontainer = {
+					datacontext = "[Scope.GetScriptContainer]"
+					visible = "[And( And( And( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_l_known'), '(CFixedPoint)0' ), Not( ScriptContainer.HasVariable('te_pa_l_gone') ) ), ScriptContainer.HasVariable('te_pa_l_actor') ), GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_l_is_ma_value'), '(CFixedPoint)0' ) )]"
+					direction = vertical
+					ignoreinvisible = yes
 
-				item = {
 					flowcontainer = {
-						datacontext = "[Scope.GetScriptContainer]"
-						visible = "[And( And( And( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_l_known'), '(CFixedPoint)0' ), Not( ScriptContainer.HasVariable('te_pa_l_gone') ) ), ScriptContainer.HasVariable('te_pa_l_actor') ), GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_l_is_ma_value'), '(CFixedPoint)0' ) )]"
+						visible = "[GetVariableSystem.HasValue( 'te_pa_actor_focus', ScriptContainer.MakeScope.Var('te_pa_l_actor').GetPoliticalMovement.GetNameNoFormatting )]"
 						direction = vertical
 						ignoreinvisible = yes
+						margin_bottom = 4
 
-						flowcontainer = {
-							visible = "[GetVariableSystem.HasValue( 'te_pa_actor_focus', ScriptContainer.MakeScope.Var('te_pa_l_actor').GetPoliticalMovement.GetNameNoFormatting )]"
-							direction = vertical
-							ignoreinvisible = yes
-							margin_bottom = 4
-
-							te_pa_ma_ledger_row = {}
-						}
+						te_pa_ma_ledger_row = {}
 					}
 				}
 			}
