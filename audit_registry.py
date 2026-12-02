@@ -289,9 +289,11 @@ AUDITS: tuple[Audit, ...] = (
         "and script values through `vanilla_parsed/` too, the events it fires, and the entities it starts: a journal "
         "entry, a decree, a trait, an amendment, a building): a `cu:` or `rel:` literal, a culture, religion or "
         "discrimination trait key as a value or a key, a people named through a country (`c:JAP`), a `$CULTURE$` or "
-        "`$RELIGION$` parameter, a culture or religion stored other than from the pop being iterated or as the slot "
-        "key `te_pa_mai<n>_who` from the movement's own, or a call from anywhere in the mod that hands one of its "
-        "definitions a culture or religion; in a state action, any culture, religion, homeland or acceptance reading "
+        "`$RELIGION$` parameter, a culture or religion stored other than from the pop being iterated, as the slot "
+        "key `te_pa_mai<n>_who` from the movement's own, or as a display copy for a ledger line's or a row's text "
+        "(`te_pa_l_who`, `te_pa_r_who`), a display copy read by any script but the customizable localization, or a "
+        "call from anywhere in the mod that hands one of its definitions a culture or religion; in a state action, "
+        "any culture, religion, homeland or acceptance reading "
         "or argument, an effect that moves, kills or converts pops, a change of a law of a group that acts by kind "
         "of people (citizenship, church and state, slavery, and every group one of whose laws' modifiers or script "
         "act by kind), or a modifier added, removed or carried by an entity it starts whose lines act by kind of "
@@ -305,9 +307,13 @@ AUDITS: tuple[Audit, ...] = (
         "variable, a law of a group that acts by kind, or a modifier that acts by kind; and either line past its "
         "bound or not a plain number. It fails closed on what it cannot read: an event the mod does not define "
         "(`v_unresolved`, the snapshot holds no events), a call that names nothing the mod, the snapshot or the "
-        "engine has, an entity nothing defines or named through a scope, and a modifier name no static modifier has "
+        "engine has (an event's, a button's or a journal entry's own fields are not calls), an entity nothing "
+        "defines or named through a scope, and a modifier name no static modifier has "
         "(`m_unresolved`). A flag in vanilla's text names the mod's call site. Target the organization (its "
-        "holdings, leaders, Funds, legal standing), never the kind of people.",
+        "holdings, leaders, Funds, legal standing), never the kind of people. No comment in script suppresses a "
+        "flag: one the owner has allowed is listed in the module's `OWNER_ALLOWED` (its definition, rule, file and a "
+        "phrase of it, the reason, the date and the owner's words quoted), the report prints the list, and an entry "
+        "that lacks a field or matches no live flag fails.",
         note="The owner's bar (2026-12-01): an action may target the organization, even tyrannically, but not the "
              "kind of people. A read of identity in a trigger or a value is allowed outside a state action. "
              "`test_pa_identity_audit.py` holds a fixture of each forbidden and each allowed form, and each evasion "
@@ -317,7 +323,13 @@ AUDITS: tuple[Audit, ...] = (
              "module), and walks on from every call of a root made outside the organizations' script with that "
              "call's arguments. It follows calls, not data: a variable, flag or list the organizations' script sets "
              "that a system outside its reach reads to act by kind, and a neutral-named script-only modifier type the "
-             "mod's script reads elsewhere, are for review (the module's docstring lists what is not caught).",
+             "mod's script reads elsewhere, are for review (the module's docstring lists what is not caught). The "
+             "reviewed list is the owner's word (2026-12-02): \"The false positives aren't terrible if we can mark "
+             "them as reviewed, so rare over-firing is not a problem, but if it is tuned to what we have but over "
+             "fires on many new cases, we'll start ignoring it by habit, and then it is no longer useful.\" Its "
+             "over-firing check that day: 40 legitimate cases of the next slices laid on the organizations' script, "
+             "3 flagged, each the audit's fault and fixed (a display copy of the people's name, and an event's, a "
+             "button's and a journal entry's own fields read as calls); the test pins their forms.",
     ),
     Audit(
         "change_variable_init_audit",
