@@ -887,21 +887,24 @@ that it can afford and that applies, and then endows a foundation if it can:
 | Cheaper Inputs | It pays to find proof against an unproven cartel that makes one of its inputs |
 
 A cartel cuts the throughput of the firm's building types across your country,
-so their goods grow scarce and more expensive in your market. At strength 100
-the cut is the throughput bonus your companies give the buildings they own (10%
-to start, more with prestige, principles, laws and traits) times the share of
-the sector's building levels the firm's company owns: its own buildings keep the
-rest of their bonus, and the sector's other buildings, which never had it, lose
-output. Below 100 it is in proportion. Guilds and Chartered Monopolies lowers
-the bonus, so under it a cartel cuts little or nothing outside the great powers;
-Antitrust Enforcement and Regulated Utilities raise it. Freedom of Contract
-leaves the bonus as it is. The cartel earns in proportion to its cut: at full
-strength, one that withholds a fifth of its sector's output makes the firm's
-Funds accrue twice as fast and adds 5 to your wealth concentration, and one that
-withholds more earns more, up to five times as fast and 20 (the economic laws'
-part of wealth concentration never passes 15). Its hover gives your bonus, the
-company's share of the sector, its rents against a cartel withholding a fifth,
-and what its rents add to the firm's Investment Reduction. It forms at strength
+so their goods grow scarce and more expensive in your market. The cut falls on
+each building type: it is the throughput bonus your companies give the
+buildings they own (10% to start, more with prestige, principles, laws and
+traits) times the share of that type's levels in your country the cartel firms
+own, each in proportion to its cartel's strength, and never more than the
+bonus, however many cartels share the type. The cartel firms' own buildings
+keep the rest of their bonus, and the type's other buildings, which never had
+it, lose output. Guilds and Chartered Monopolies lowers the bonus, so under it a
+cartel cuts little or nothing outside the great powers; Antitrust Enforcement
+and Regulated Utilities raise it. Freedom of Contract leaves the bonus as it
+is. A cartel earns in proportion to its part of the cut, averaged over its
+building types: at full strength, one that withholds a fifth of their output
+makes the firm's Funds accrue twice as fast and adds 5 to your wealth
+concentration, and one that withholds more earns more, up to five times as fast
+and 20 (the economic laws' part of wealth concentration never passes 15). Its
+hover gives your bonus, the share of its types' levels the company owns, its
+part of the cut, its rents against a cartel withholding a fifth, and what its
+rents add to the firm's Investment Reduction. It forms at strength
 5 and the firm buys its strength up to its Market Power; it ends when Market
 Power falls below 45.
 
@@ -914,9 +917,10 @@ form is weaker, cuts less and keeps less back from your investment pool. A compe
 seeking Dominance or A Protected Market also presses a rival's cartel (Undercut
 the Cartel, above).
 
-You always know of a cartel: your country's modifiers show it under its
-company's name (such as Friedrich Krupp Cartel, and its Cartel Rents), and so do
-the firm's row, its page and the ledger. What a cartel your law forbids can lack
+You always know of a cartel: your country's modifiers show the cut on each
+building type (such as Cartels in Arms Industries) and each cartel's rents under
+its company's name (such as Friedrich Krupp Cartel Rents), and the firm's row,
+its page and the ledger show the cartel and its part. What a cartel your law forbids can lack
 is proof. The antitrust law decides:
 
 | Antitrust law | A cartel |
