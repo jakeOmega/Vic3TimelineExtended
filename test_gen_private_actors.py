@@ -383,6 +383,80 @@ class TemperamentTest(unittest.TestCase):
             self.assertIn(f"has_ideology = ideology:{ideology} }}", ideologies)
 
 
+class mock_hosted:
+    """private_actors_config.MA_HOSTED replaced for a block."""
+
+    def __init__(self, entries):
+        self.entries = entries
+
+    def __enter__(self):
+        self.saved = cfg.MA_HOSTED
+        cfg.MA_HOSTED = self.entries
+
+    def __exit__(self, *exc):
+        cfg.MA_HOSTED = self.saved
+
+
+class MovementActorTest(unittest.TestCase):
+    """The chassis design's movement actor (docs/superpowers/specs/2026-12-01-pa-actor-chassis-design.md §§ 7.1,
+    7.2): its voice's temperament from the firms' tables, and the hosted types, never a cultural or religious one
+    (the owner's standing rule; § 3's anti-goal)."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.plan = gen.build_plan(state())
+        cls.values = read(gen.VALUES_OUT)
+        cls.triggers = read(gen.TRIGGERS_OUT)
+
+    def test_no_hosted_type_is_cultural_or_religious(self):
+        self.assertFalse(set(cfg.MA_HOSTED) & set(cfg.MOVEMENT_MONEY_EXCLUDED))
+        for movement in cfg.MA_HOSTED:
+            self.assertIn(movement, self.plan.movements)
+        hosted = block(self.triggers, "te_pa_gen_ma_hosted")
+        named = re.findall(r"is_political_movement_type = (\w+)", hosted)
+        self.assertTrue(named)
+        for movement in cfg.MOVEMENT_MONEY_EXCLUDED:
+            self.assertIn(movement, self.plan.movements, "an excluded type the generator does not know")
+            self.assertNotIn(movement, named)
+        self.assertEqual(sorted(set(named)), sorted(set(self.plan.movements) - set(cfg.MOVEMENT_MONEY_EXCLUDED)))
+
+    def test_the_generator_refuses_a_cultural_or_religious_hosted_type(self):
+        for movement in cfg.MOVEMENT_MONEY_EXCLUDED:
+            with self.subTest(movement=movement), mock_hosted((movement,)):
+                with self.assertRaises(ValueError):
+                    gen.render_ma_triggers(self.plan)
+        with mock_hosted(("movement_no_such_type",)), self.assertRaises(ValueError):
+            gen.render_ma_triggers(self.plan)
+
+    def test_hosted_reads_the_list_and_the_debug_switch_and_writes_no_empty_or(self):
+        hosted = block(self.triggers, "te_pa_gen_ma_hosted")
+        self.assertEqual(cfg.MA_HOSTED, ())
+        self.assertIn("te_pa_ma_debug_on > 0", hosted)
+        self.assertNotRegex(hosted, r"OR = \{\s*\}")
+        with mock_hosted(("movement_labor",)):
+            text = gen.render_ma_triggers(self.plan)
+        body = block(text, "te_pa_gen_ma_hosted")
+        self.assertRegex(body, r"^\n\tOR = \{\n\t\tis_political_movement_type = movement_labor\n\t\tAND = \{\n"
+                               r"\t\t\tte_pa_ma_debug_on > 0\n\t\t\tOR = \{\n")
+        self.assertNotRegex(body, r"OR = \{\s*\}")
+        # the switch is a hand-written value, 0 on main
+        switch = (ROOT / "common/script_values/te_pa_ma_values.txt").read_text(encoding="utf-8-sig")
+        self.assertRegex(switch, r"(?m)^te_pa_ma_debug_on = 0$")
+
+    def test_each_axis_renders_clamped_through_the_voice_from_the_firms_tables(self):
+        for axis, lines in gen.temperament_weights(self.plan).items():
+            with self.subTest(axis=axis):
+                firm = block(self.values, f"te_pa_gen_temper_{axis}")
+                body = block(self.values, f"te_pa_gen_ma_temper_{axis}")
+                self.assertIn("scope:te_pa_exec_now ?= {", body)
+                self.assertNotIn("executive", body)
+                self.assertTrue(body.rstrip().endswith("min = -1\n\tmax = 1"))
+                for kind, key, weight in lines:
+                    self.assertIn(f"{gen._temper_test(kind, key)} }} add = {gen._fmt(weight)} }}", body)
+                # the same lines as the firm's, in the same order, read off the voice instead of the executive
+                self.assertEqual(body.replace("scope:te_pa_exec_now ?= {", "executive ?= {"), firm)
+
+
 class SeatAndGroupsTest(unittest.TestCase):
     """The seat (§ 4.5) is picked by each type's own building types; the enacting triggers name each group's laws."""
 

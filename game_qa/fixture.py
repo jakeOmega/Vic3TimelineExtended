@@ -59,6 +59,7 @@ BUSY_RETRY_TOTAL_S = 60     # while it refuses busy: another session's protectiv
 # still loading, would hold the run for good (other_game_running) with its playset left in place.
 RESTORE_RETRIES = {"watch_still_recording": RESTORE_RETRY_TOTAL_S, "busy": BUSY_RETRY_TOTAL_S}
 GAME_MAY_BE_UP = "game_may_be_up"
+LOAD_HUNG = "load_hung"     # the run's load stopped at the hang point (game_qa.loadwatch): ended as at the time limit
 
 # `launch` refusals given before it claims the snapshot: no game was started (game_qa/__main__.py). Any other
 # reply that is not a success (not_recorded, start_unconfirmed, a refusal after the claim, a name not known here,
@@ -464,13 +465,14 @@ def no_game(reply: dict) -> bool:
 
 
 def restore_retried(run_cli: RunCli, snapshot_id: str, sleep, retries: Mapping[str, float]) -> tuple[dict, int]:
-    """`restore <id>`, run again every RESTORE_RETRY_S while it refuses for a reason in `retries`, for up to that
-    reason's seconds in all; then its last (reply, exit code). A call that raises, or a reply that is not an
-    object, is a refusal that is not retried (`error`, `bad_reply`)."""
+    """`restore <id> --unless-judged`, run again every RESTORE_RETRY_S while it refuses for a reason in `retries`, for
+    up to that reason's seconds in all; then its last (reply, exit code). A call that raises, or a reply that is not
+    an object, is a refusal that is not retried (`error`, `bad_reply`). `--unless-judged`: a run another path has
+    already judged (`stop --force`'s restore, #2193) gets its verdict reported, never a second judgment."""
     waited = dict.fromkeys(retries, 0.0)
     while True:
         try:
-            reply, code = run_cli(["restore", snapshot_id])
+            reply, code = run_cli(["restore", snapshot_id, "--unless-judged"])
         except Exception as error:
             return {"held": False, "refused": "error", "detail": f"restore could not be run: {error!r}"}, 2
         if not isinstance(reply, dict):
@@ -576,6 +578,7 @@ def make(
     long_run: str | None = None,
     facts: dict | None = None,
     mark: Callable[..., Any] | None = None,
+    load_watch: Callable[[str], Any] | None = None,
 ) -> Path:
     """Make the fixture for `key` with one unattended run of the game, and return its save. `playset` is the
     run's (`launch --playset`), so the fixture is made in the world the run will load; `add_mods`, the session's
@@ -591,7 +594,10 @@ def make(
     `game_date` (from the save's own meta_data) and `date_matches`. A name or a date other than the expected is
     reported there, never refused: one save is the only test, since the restore would remove it. `mark(snapshot_id,
     event, **fields)` journals an event in the run's snapshot: when the save could be neither renamed nor copied,
-    HOLD_ASKED, so that the restore holds rather than remove it.
+    HOLD_ASKED, so that the restore holds rather than remove it. `load_watch(snapshot_id)`, when given, makes a
+    `loadwatch.LoadWatch` over the run's logs once its game may be up (None, or a call that raises, leaves the run to
+    its time limit): a load it finds stopped at the hang point ends the wait as the time limit does, refused
+    `load_hung` with its verdict (#2193).
 
     The order is `snapshot`, `launch`, `watch` (spawned the moment launch returns, and followed until it has
     recorded the game's exit, which `-run_until` brings), the rename of the run's save, and `restore` (retried
@@ -641,7 +647,7 @@ def make(
     launch += ["--", *fixture_args(date)]
 
     run = _run(run_cli, launch, snapshot, saves, target, spawn_watch, sleep, clock, started, limit_s, follow,
-               date, facts)
+               date, facts, load_watch)
     if run.up is not None:
         failure = run.failure
         raise FixtureError(f"the fixture's run (snapshot {snapshot}) may have left its game up: {run.up}, so it was "
@@ -780,8 +786,9 @@ def _failure(step: str, reply: dict, snapshot: str) -> FixtureError:
 
 def _run(run_cli: RunCli, launch: list[str], snapshot: str, saves: Path, target: Path, spawn_watch: SpawnWatch,
          sleep, clock, started, limit_s: float = FIXTURE_LIMIT_S, follow=None, date: Date = DEFAULT_DATE,
-         facts: dict | None = None) -> _Run:
-    """Launch, follow the game with `watch` until it has quit, and keep the run's save."""
+         facts: dict | None = None, load_watch=None) -> _Run:
+    """Launch, follow the game with `watch` until it has quit, and keep the run's save. A load the load watch finds
+    stopped at the hang point ends the wait as the time limit does: the game may be up, and the caller ends it."""
     try:
         reply, ok = _call(run_cli, launch)
     except Exception as error:
@@ -801,11 +808,18 @@ def _run(run_cli: RunCli, launch: list[str], snapshot: str, saves: Path, target:
         return _Run(failure or _failure("watch", {"refused": "not_spawned", "detail": why}, snapshot), why, proc)
     deadline = clock() + limit_s
     next_follow = clock()
+    hang = _load_watch(load_watch, snapshot)
     try:
         while (code := watch.poll()) is None:
             if follow is not None and clock() >= next_follow:
                 _follow(follow, snapshot)
                 next_follow = clock() + FOLLOW_S
+            verdict = hang.check() if hang is not None else None
+            if verdict is not None:
+                why = (f"its load stopped at the hang point: no log line for {verdict['silent_s']:g} s after the "
+                       "game-rules line (its `watch` still follows it)")
+                reply = {"refused": LOAD_HUNG, **verdict, "detail": why}
+                return _Run(failure or _failure("watch", reply, snapshot), why, proc, watch)
             if clock() >= deadline:
                 why = f"the game had not quit {limit_s:g} s after its launch (its `watch` still follows it)"
                 return _Run(failure or _failure("watch", {"refused": "time_limit", "detail": why}, snapshot), why,
@@ -828,6 +842,16 @@ def _run(run_cli: RunCli, launch: list[str], snapshot: str, saves: Path, target:
         error.snapshot = snapshot
         return _Run(error)
     return _Run()
+
+
+def _load_watch(make_watch, snapshot: str):
+    """The run's load watch, or None when none is asked for or it cannot be made (the time limit then decides)."""
+    if make_watch is None:
+        return None
+    try:
+        return make_watch(snapshot)
+    except Exception:
+        return None
 
 
 def _follow(follow, snapshot: str) -> None:

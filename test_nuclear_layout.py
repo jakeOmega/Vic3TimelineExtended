@@ -917,11 +917,13 @@ class LabelBudgetTest(unittest.TestCase):
     def test_the_lists(self):
         det, prog = _read(DETERRENCE), _read(PROGRAM)
         wc = _type_body(det, "nd_world_crisis_row")
-        self._fits(["nd_wc_item_stage"], 168, ROW, "world crisis stage")
-        self._fits(["nd_wc_item_danger"], 180, ROW, "world crisis danger")
-        for key, width in zip(re.findall(r'text = "(\w+)"', _type_body(det, "nd_world_crisis_head")), (108, 168, 180)):
+        # Narrowed for the Back / Withdraw cell (crisis backers, 2026-12-01).
+        self._fits(["nd_wc_item_stage"], 122, ROW, "world crisis stage")
+        self._fits(["nd_wc_item_danger"], 142, ROW, "world crisis danger")
+        self._fits(["nd_wc_btn_back", "nd_wc_btn_withdraw"], 80, ROW, "world crisis button")
+        for key, width in zip(re.findall(r'text = "(\w+)"', _type_body(det, "nd_world_crisis_head")), (108, 122, 142)):
             self._fits([key], width, ROW, "world crisis head")
-        self.assertIn("size = { 168 28 }", wc)
+        self.assertIn("size = { 122 28 }", wc)
         self._fits(["nuclear_program_power_estimate"], 80, ROW, "power estimate")
         for key, width in zip(re.findall(r'text = "(\w+)"', _type_body(prog, "nuclear_program_powers_head")), (254, 80)):
             self._fits([key], width, ROW, "powers head")

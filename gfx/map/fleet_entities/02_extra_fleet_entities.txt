@@ -5,16 +5,13 @@
 ### Do not edit manually — re-run the generator after changing
 ### the SHIPS table or after a vanilla 1.X bump.
 ###
-### Each block below is a verbatim copy of the named vanilla
-### fleet_entity from gfx/map/fleet_entities/01_fleet_entities.txt,
-### with only the top-level key and inner `ship_type =` line
-### changed to the mod ship_type ID. Every entity, vfx_entity,
-### attach, damage_decal_positions, and locator field is
-### unchanged so the new ship_types render using vanilla 3D
-### assets they reference.
-###
-### Authoring original 3D ship art is out of scope (Paradox's
-### .mesh format is proprietary with no public exporter).
+### Each block below is a copy of the named vanilla fleet_entity
+### from gfx/map/fleet_entities/01_fleet_entities.txt, with the
+### top-level key and inner `ship_type =` line changed to the mod
+### ship_type ID. Most keep every other field, so they render with
+### the vanilla template's 3D model. A ship type with a model of
+### its own (GitHub issue #2228, the MODELS table) takes its base
+### entity, motion and attach blocks from that model instead.
 ###################################################################
 
 
@@ -26,9 +23,11 @@ ship_type_asw_destroyer = {
 	weapon_type = turret
 	hull_type = steel
 	motion_intensity = 0.7
+	max_wind_lean = 3
 	length = 6.0
 
 	entity = "destroyer_base_entity"
+	flagship_signalflags_entity = "destroyer_signalflags_01_entity"
 
 	locator = {
 		name = loc_foam
@@ -171,10 +170,11 @@ ship_type_guided_missile_ship = {
     ship_type = ship_type_guided_missile_ship
 	weapon_type = turret
 	hull_type = steel
-	motion_intensity = 0.7
+	motion_intensity = 0.6
+	max_wind_lean = 2
 	length = 6.0
 
-	entity = "destroyer_base_entity"
+	entity = "te_destroyer_modern_base_entity"
 
 	locator = {
 		name = loc_foam
@@ -213,103 +213,37 @@ ship_type_guided_missile_ship = {
 		locator = loc_foam
 	}
 
-	# Armour
+	# The mod's own model (te_destroyer_modern_base_entity): armor, guns
 	attach = {
 		locator = root
 		slot_type = ship_mod_slot_armor
-		modification = { entity = "hull_destroyer_light_entity" }
-		modification = { entity = "hull_destroyer_medium_entity" }
-		modification = { entity = "hull_destroyer_heavy_entity" }
-	}
-
-	# Guns
-	attach = {
-		locator = gun_torpedotube_r_01
-		slot_type = ship_mod_slot_guns
-		modification = { entity = "gun_torpedotube_tripple_01_entity"				fire_angle = 90 }
-		modification = { entity = "gun_torpedotube_tripple_01_entity"				fire_angle = 90 }
-		modification = { entity = "gun_torpedotube_tripple_01_entity"				fire_angle = 90 }
-	}
-	attach = {
-		locator = gun_torpedotube_r_02
-		slot_type = ship_mod_slot_guns
-		modification = { }
-		modification = { entity = "gun_torpedotube_tripple_01_entity" 				fire_angle = 90 }
-		modification = { entity = "gun_torpedotube_tripple_01_entity" 				fire_angle = 90 }
+		modification = { entity = "te_destroyer_modern_hull_entity" }
+		modification = { entity = "te_destroyer_modern_hull_entity" }
+		modification = { entity = "te_destroyer_modern_hull_entity" }
 	}
 
 	attach = {
-		locator = gun_torpedotube_l_01
+		locator = gun_fore
 		slot_type = ship_mod_slot_guns
-		modification = { entity = "gun_torpedotube_tripple_01_entity"   			disabled = yes }
-		modification = { entity = "gun_torpedotube_tripple_01_entity"   			disabled = yes }
-		modification = { entity = "gun_torpedotube_tripple_01_entity"   			disabled = yes }
-	}
-	attach = {
-		locator = gun_torpedotube_l_02
-		slot_type = ship_mod_slot_guns
-		modification = { }
-		modification = { entity = "gun_torpedotube_tripple_01_entity"   			disabled = yes }
-		modification = { entity = "gun_torpedotube_tripple_01_entity"   			disabled = yes }
+		modification = { entity = "te_gun_naval_127_entity" fire_angle = 90 }
+		modification = { entity = "te_gun_naval_127_entity" fire_angle = 90 }
+		modification = { entity = "te_gun_naval_127_entity" fire_angle = 90 }
 	}
 
 	attach = {
-		locator = gun_deckmounted_01
+		locator = ciws_fore
 		slot_type = ship_mod_slot_guns
-		modification = { entity = "gun_deckmounted_01_entity" 						fire_angle = 90 }
-		modification = { entity = "gun_deckmounted_01_entity" 						fire_angle = 90 }
-		modification = { entity = "gun_deckmounted_twin_01_entity" 					fire_angle = 90 }
-	}
-	attach = {
-		locator = gun_deckmounted_02
-		slot_type = ship_mod_slot_guns
-		modification = { entity = "gun_deckmounted_01_entity" 						fire_angle = -90 }
-		modification = { entity = "gun_deckmounted_01_entity" 						fire_angle = -90 }
-		modification = { entity = "gun_deckmounted_twin_01_entity" 					fire_angle = -90 }
-	}
-	attach = {
-		locator = gun_deckmounted_l_01
-		slot_type = ship_mod_slot_guns
-		modification = { }
-		modification = { entity = "gun_deckmounted_01_entity"   					disabled = yes }
-		modification = { entity = "gun_deckmounted_01_entity"   					disabled = yes }
-	}
-	attach = {
-		locator = gun_deckmounted_r_01
-		slot_type = ship_mod_slot_guns
-		modification = { }
-		modification = { entity = "gun_deckmounted_01_entity" 						fire_angle = 90 }
-		modification = { entity = "gun_deckmounted_01_entity" 						fire_angle = 90 }
+		modification = { entity = "te_ciws_entity" fire_angle = 90 }
+		modification = { entity = "te_ciws_entity" fire_angle = 90 }
+		modification = { entity = "te_ciws_entity" fire_angle = 90 }
 	}
 
-	# Propulsion
 	attach = {
-		locator = funnel_01
-		slot_type = ship_mod_slot_propulsion
-		modification = { entity = "funnel_small_03_entity" }
-		modification = { entity = "funnel_small_03_entity" }
-		modification = { entity = "funnel_small_03_entity" }
-	}
-	attach = {
-		locator = funnel_02
-		slot_type = ship_mod_slot_propulsion
-		modification = { entity = "funnel_tiny_none_01_entity" }
-		modification = { entity = "funnel_small_03_entity" }
-		modification = { entity = "funnel_small_03_entity" }
-	}
-	attach = {
-		locator = funnel_03
-		slot_type = ship_mod_slot_propulsion
-		modification = { entity = "funnel_tiny_none_01_entity" }
-		modification = { entity = "funnel_small_03_entity" }
-		modification = { entity = "funnel_small_03_entity" }
-	}
-	attach = {
-		locator = funnel_04
-		slot_type = ship_mod_slot_propulsion
-		modification = { entity = "funnel_tiny_none_01_entity" }
-		modification = { entity = "funnel_tiny_none_01_entity" }
-		modification = { entity = "funnel_small_03_entity" }
+		locator = ciws_aft
+		slot_type = ship_mod_slot_guns
+		modification = { }
+		modification = { entity = "te_ciws_entity" fire_angle = 90 }
+		modification = { entity = "te_ciws_entity" fire_angle = 90 }
 	}
 }
 
@@ -318,9 +252,11 @@ ship_type_pulsed_laser_escort = {
 	weapon_type = turret
 	hull_type = steel
 	motion_intensity = 0.7
+	max_wind_lean = 3
 	length = 6.0
 
 	entity = "destroyer_base_entity"
+	flagship_signalflags_entity = "destroyer_signalflags_01_entity"
 
 	locator = {
 		name = loc_foam
@@ -467,6 +403,7 @@ ship_type_nuclear_submarine = {
 	weapon_type = turret
 	hull_type = steel
 	motion_intensity = 0.7
+	max_wind_lean = 3
 	length = 4.0
 	entity = "submarine_base_entity"
 
@@ -514,6 +451,15 @@ ship_type_nuclear_submarine = {
 		modification = { entity = "hull_submarine_light_entity" }
 		modification = { entity = "hull_submarine_medium_entity" }
 		modification = { entity = "hull_submarine_heavy_entity" }
+	}
+
+	# Guns
+	attach = {
+		locator = root
+		slot_type = ship_mod_slot_guns
+		modification = { entity = "submarine_gun_torpedo_single_01_entity"				fire_angle = 90 }
+		modification = { entity = "submarine_gun_torpedo_single_01_entity"				fire_angle = 90 }
+		modification = { entity = "submarine_gun_torpedo_single_01_entity"				fire_angle = 90 }
 	}
 
 }
@@ -523,6 +469,7 @@ ship_type_stealth_attack_submarine = {
 	weapon_type = turret
 	hull_type = steel
 	motion_intensity = 0.7
+	max_wind_lean = 3
 	length = 4.0
 	entity = "submarine_base_entity"
 
@@ -570,6 +517,15 @@ ship_type_stealth_attack_submarine = {
 		modification = { entity = "hull_submarine_light_entity" }
 		modification = { entity = "hull_submarine_medium_entity" }
 		modification = { entity = "hull_submarine_heavy_entity" }
+	}
+
+	# Guns
+	attach = {
+		locator = root
+		slot_type = ship_mod_slot_guns
+		modification = { entity = "submarine_gun_torpedo_single_01_entity"				fire_angle = 90 }
+		modification = { entity = "submarine_gun_torpedo_single_01_entity"				fire_angle = 90 }
+		modification = { entity = "submarine_gun_torpedo_single_01_entity"				fire_angle = 90 }
 	}
 
 }
@@ -579,6 +535,7 @@ ship_type_autonomous_swarm_submarine = {
 	weapon_type = turret
 	hull_type = steel
 	motion_intensity = 0.7
+	max_wind_lean = 3
 	length = 4.0
 	entity = "submarine_base_entity"
 
@@ -626,6 +583,15 @@ ship_type_autonomous_swarm_submarine = {
 		modification = { entity = "hull_submarine_light_entity" }
 		modification = { entity = "hull_submarine_medium_entity" }
 		modification = { entity = "hull_submarine_heavy_entity" }
+	}
+
+	# Guns
+	attach = {
+		locator = root
+		slot_type = ship_mod_slot_guns
+		modification = { entity = "submarine_gun_torpedo_single_01_entity"				fire_angle = 90 }
+		modification = { entity = "submarine_gun_torpedo_single_01_entity"				fire_angle = 90 }
+		modification = { entity = "submarine_gun_torpedo_single_01_entity"				fire_angle = 90 }
 	}
 
 }
@@ -638,7 +604,9 @@ ship_type_nuclear_supercarrier = {
 	weapon_type = turret
 	hull_type = steel
 	motion_intensity = 0.7
+	max_wind_lean = 3
 	length = 9.0
+	flagship_signalflags_entity = "aircraftcarrier_signalflags_01_entity"
 
 	entity = "aircraftcarrier_base_entity"
 
@@ -875,7 +843,9 @@ ship_type_fleet_carrier = {
 	weapon_type = turret
 	hull_type = steel
 	motion_intensity = 0.7
+	max_wind_lean = 3
 	length = 9.0
+	flagship_signalflags_entity = "aircraftcarrier_signalflags_01_entity"
 
 	entity = "aircraftcarrier_base_entity"
 
@@ -1115,9 +1085,11 @@ ship_type_arsenal_ship = {
 	weapon_type = turret
 	hull_type = steel
 	motion_intensity = 0.7
+	max_wind_lean = 3
 	length = 9.0
 
 	entity = "superdreadnought_base_entity"
+	flagship_signalflags_entity = "superdreadnought_signalflags_01_entity"
 
 	locator = {
 		name = loc_foam
@@ -1349,9 +1321,11 @@ ship_type_antimatter_battleship = {
 	weapon_type = turret
 	hull_type = steel
 	motion_intensity = 0.7
+	max_wind_lean = 3
 	length = 9.0
 
 	entity = "superdreadnought_base_entity"
+	flagship_signalflags_entity = "superdreadnought_signalflags_01_entity"
 
 	locator = {
 		name = loc_foam
@@ -1583,9 +1557,11 @@ ship_type_hypersonic_missile_platform = {
 	weapon_type = turret
 	hull_type = steel
 	motion_intensity = 0.7
+	max_wind_lean = 3
 	length = 9.0
 
 	entity = "superdreadnought_base_entity"
+	flagship_signalflags_entity = "superdreadnought_signalflags_01_entity"
 
 	locator = {
 		name = loc_foam
@@ -1820,9 +1796,11 @@ ship_type_stealth_battlecruiser = {
 	weapon_type = turret
 	hull_type = steel
 	motion_intensity = 0.7
+	max_wind_lean = 3
 	length = 8.0
 
 	entity = "dreadnought_base_entity"
+	flagship_signalflags_entity = "dreadnought_signalflags_01_entity"
 
 	locator = {
 		name = loc_foam
@@ -2067,9 +2045,11 @@ ship_type_networked_air_defense_cruiser = {
 	weapon_type = turret
 	hull_type = steel
 	motion_intensity = 0.7
+	max_wind_lean = 3
 	length = 8.0
 
 	entity = "lightcruiser_base_entity"
+	flagship_signalflags_entity = "lightcruiser_signalflags_01_entity"
 
 	locator = {
 		name = loc_foam
@@ -2264,9 +2244,11 @@ ship_type_swarm_coordination_vessel = {
 	weapon_type = turret
 	hull_type = steel
 	motion_intensity = 0.7
+	max_wind_lean = 3
 	length = 8.0
 
 	entity = "lightcruiser_base_entity"
+	flagship_signalflags_entity = "lightcruiser_signalflags_01_entity"
 
 	locator = {
 		name = loc_foam
@@ -2464,6 +2446,7 @@ ship_type_amphibious_assault_ship = {
 	weapon_type = turret
 	hull_type = steel
 	motion_intensity = 0.7
+	max_wind_lean = 3
 	length = 7
 
 	entity = "troopship_base_entity"
@@ -2654,6 +2637,7 @@ ship_type_marine_assault_ship = {
 	weapon_type = turret
 	hull_type = steel
 	motion_intensity = 0.7
+	max_wind_lean = 3
 	length = 7
 
 	entity = "troopship_base_entity"
@@ -2844,6 +2828,7 @@ ship_type_expeditionary_sea_base = {
 	weapon_type = turret
 	hull_type = steel
 	motion_intensity = 0.7
+	max_wind_lean = 3
 	length = 7
 
 	entity = "troopship_base_entity"
@@ -3034,6 +3019,7 @@ ship_type_expeditionary_fast_transport = {
 	weapon_type = turret
 	hull_type = steel
 	motion_intensity = 0.7
+	max_wind_lean = 3
 	length = 7
 
 	entity = "troopship_base_entity"
@@ -3224,6 +3210,7 @@ ship_type_orbital_support_amphibious_mothership = {
 	weapon_type = turret
 	hull_type = steel
 	motion_intensity = 0.7
+	max_wind_lean = 3
 	length = 7
 
 	entity = "troopship_base_entity"

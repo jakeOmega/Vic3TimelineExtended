@@ -318,7 +318,7 @@ class MakeTest(FixtureTestCase):
                     "--add-mod", OVERLAY, "--",
                     "-gdpr-compliant", "-debug_mode", "-handsoff", "-scripted_tests", "-run_until=1836.1.4",
                 ],
-                ["restore", SNAPSHOT],
+                ["restore", SNAPSHOT, "--unless-judged"],
             ],
         )
         # watch is started the moment launch returns, and followed to the game's exit before restore

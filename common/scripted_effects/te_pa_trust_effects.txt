@@ -762,6 +762,8 @@ te_pa_ledger_reveal = {
 				limit = {
 					var:te_pa_l_known ?= 0
 					has_variable = te_pa_l_actor
+					# a firm's line alone (no te_pa_l_akind, the chassis S3): a movement's compared with a company logs
+					NOT = { has_variable = te_pa_l_akind }
 					var:te_pa_l_actor = scope:te_pa_reveal_firm
 					te_pa_ledger_verb_of_$WHICH$ = yes
 				}

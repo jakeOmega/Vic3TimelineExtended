@@ -228,6 +228,20 @@ The delivery spec's phase 2b (`docs/superpowers/plans/2026-11-20-nuclear-deliver
 130. **A landlocked country's Submarines row.** An armed country with no coastal state: the Submarines hover says boats would stay in port and gives no target, reach or upkeep figures. After a peace that gives it a coast, the figures appear.
 131. **Disarmament's reach.** A human country signs the Nuclear Disarmament article: the same day, its `nd_reach` list is empty and `nd_reach_count_now` is 0 (console), not its bomber reach from before the zeroing.
 
+## Backers (2026-12-01)
+
+A third power backs the issuer's demand in a running crisis (design `docs/superpowers/specs/2026-12-01-nuclear-crisis-backers-design.md`; `nuclear_crisis_design.md` §0.21). No new engine fact in script; the GUI's `AddScope` of a row's issuer is new to this panel, and the AI's path rests on the journal entry taking new buttons. `event te_debug_deterrence.3` option d opens a crisis between two other countries.
+
+132. **Back from the row.** Armed, with a quarrel against the target (a rival with a bomb program, say): World Crises shows Back on that crisis's row, enabled; its tooltip lists −15 relations with the target, +10 with the issuer, the pressure line and the credibility at stake. Press it: the row turns a lighter gold, the label reads Withdraw, the row's hover ends "Backed by:" with your name, and the issuer and target get feed notices. The target's Pressure breakdown (console-switch to it) shows a backers line of +15 the same day, or +8 with your forces Recessed or with your own threat against the target a bluff (Recessed and a bluff: +4).
+133. **Greyed with the reason.** On a row whose target you have no quarrel with, Back is greyed and its tooltip (rooted on the player, gotcha #24: a blank tooltip means the root failed) names the failing line ("We have a quarrel of our own with them …"). On your own crisis's row there is no button. Unarmed, there is no button on any row. In another country's National Info, and as an observer, no row has a button.
+134. **The row's width.** The stage reads "Confrontation" and the danger "Dangerous (85)" in full beside the button, and "Withdraw" fits its button without eliding. If not, shorten the label or narrow the flag cells.
+135. **Withdraw.** Press Withdraw: credibility −5, relations with the issuer −10, the issuer's notice, the backers line gone from the target's breakdown. Back on the same row is then greyed ("not already withdrawn").
+136. **The close.** Back a crisis and let it end each way (console the outcome where needed): the target concedes, +5 credibility and "The Demand We Backed Succeeded"; the issuer backs down, −5; the year runs out, −3; a stand-down, unchanged. After each, Back shows again on any new crisis.
+137. **A lapse.** While backing, sign a non-use pledge with the target, or go to war with the issuer: at the issuer's next weekly tick the backing ends with "Our Backing Has Lapsed" and no credibility change.
+138. **The alert option.** With a crisis over another country's bomb running (issuer not you), "A Bomb Nearly Built" offers "Back the demand already made of them." beside the denunciation; its tooltip names the issuer in the relations line, and taking it backs the crisis as the row's button does. With a crisis over anything else running, the option isn't there.
+139. **The AI backs, in a new game.** In an observer run from a new game, `TE_NUCLEAR: type=crisis_backed` lines name AI backers within a few crises, mostly rivals of the target, and `type=backing_end` lines follow each close. No AI backs a crisis whose issuer bluffs.
+140. **The AI in a running save.** In a save from before this change, with a crisis an armed AI would back running for a few months, do any `type=crisis_backed` lines name an AI whose Nuclear Weapons entry was already active? None is the expected engine behavior (the entry took its buttons at activation); the owner accepted it. Note which.
+
 ## Self-checks
 
 | Line | What it tests | If BROKEN |

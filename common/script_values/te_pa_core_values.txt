@@ -521,9 +521,23 @@ te_pa_funds_prosperity_factor = {
 	max = te_pa_funds_pros_max
 }
 
-# A year's accrual at today's rate: none under Command Economy or Cooperative Ownership, which take the private
-# investment it draws on (§ 8.1).
+# Any actor's scope. A year's own income at today's rate, by the actor's kind (the chassis design § 7.2): a firm's
+# retained earnings (te_pa_funds_year_firm), a movement actor's dues (te_pa_ma_dues_year, te_pa_ma_values.txt). Every
+# reader of the Funds rate reads this one: the quarter's accrual, the cap and the room under it, the starting Funds,
+# and every price sized as a year's accrual.
 te_pa_funds_year = {
+	if = {
+		limit = { te_pa_is_ma = yes }
+		value = te_pa_ma_dues_year
+	}
+	else = {
+		value = te_pa_funds_year_firm
+	}
+}
+
+# Company scope. A firm's year's accrual at today's rate: none under Command Economy or Cooperative Ownership, which
+# take the private investment it draws on (§ 8.1).
+te_pa_funds_year_firm = {
 	value = te_pa_funds_level_share
 	multiply = te_pa_pool_income_year
 	multiply = te_pa_funds_prosperity_factor

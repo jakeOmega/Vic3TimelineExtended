@@ -1,9 +1,17 @@
 """`scripts/analysis/check_loc_style.py`: its rules, its exceptions and its ratchet."""
+import io
+import json
+import os
+import shutil
+import subprocess
 import tempfile
 import unittest
+from contextlib import redirect_stdout
 from pathlib import Path
+from unittest import mock
 
 import scripts.analysis.check_loc_style as cls
+import scripts.analysis.vale_rules as vr
 
 
 def rules(value):
@@ -71,6 +79,22 @@ class ScanTests(unittest.TestCase):
         )
         self.assertEqual(found, [("ai-word", "a"), ("ai-word", "c"), ("ellipsis-end", "other_desc")])
 
+    def test_a_reviewed_comment_can_name_its_rules(self):
+        # The nightly review rules on one rule at a time: its comment must not clear the line's other findings.
+        found = self.scan(
+            ' a:0 "A robust hull - it holds." # REVIEWED 2026-12-01 (loc_style: ai-word): the class name\n'
+            ' b:0 "A robust hull - it holds." # REVIEWED 2026-12-01 (loc_style: ai-word, spaced-hyphen): both meant\n'
+            ' c:0 "A robust hull - it holds." # REVIEWED 2026-12-01 (loc_style): the whole line\n'
+        )
+        self.assertEqual(found, [("spaced-hyphen", "a")])
+
+    def test_reviewed_for(self):
+        self.assertTrue(cls.reviewed_for("# REVIEWED 2026-12-01 (loc_style): x", "ai-word"))
+        self.assertTrue(cls.reviewed_for("# REVIEWED 2026-12-01 (loc_style: vale:AiTells.Dash): x", "vale:AiTells.Dash"))
+        self.assertFalse(cls.reviewed_for("# REVIEWED 2026-12-01 (loc_style: vale:AiTells.Dash): x", "ai-word"))
+        self.assertFalse(cls.reviewed_for("# REVIEWED 2026-12-01 (loc_style: ai-word):", "ai-word"))  # no why
+        self.assertFalse(cls.reviewed_for("", "ai-word"))
+
     def test_technology_description_listing_its_unlocks(self):
         """Only a technology's own description, in the technology file, and only
         a sentence that opens on "Unlocks" (the panel lists the unlocks)."""
@@ -109,6 +133,97 @@ class BaselineTests(unittest.TestCase):
         baseline = cls.read_baseline()
         self.assertEqual(sorted(current - baseline), [], "new style findings: see check_loc_style.py --check")
         self.assertEqual(sorted(baseline - current), [], "stale baseline lines: run check_loc_style.py --update")
+
+
+class ValeRuleTests(unittest.TestCase):
+    """The vendored rules (loc_style_rules.json): a gate rule rides the ratchet, a report rule never fails."""
+
+    BODY = ' x_events.1.d:0 "We rebuilt the port — and then the road."\n'
+
+    def setUp(self):
+        self.tmp = Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, self.tmp)
+        self.loc = self.tmp / "loc"
+        self.loc.mkdir()
+        self.baseline = self.tmp / "baseline.txt"
+        self.baseline.write_text("", encoding="utf-8")
+
+    def write_loc(self, body):
+        (self.loc / "te_sample_l_english.yml").write_text("﻿l_english:\n" + body, encoding="utf-8")
+
+    def table(self, state):
+        table = vr.load_table()
+        table["rules"]["AiTells.Dash"]["state"] = state
+        path = self.tmp / "table.json"
+        path.write_text(json.dumps(table), encoding="utf-8")
+        return path
+
+    def check(self, state, *extra):
+        out = io.StringIO()
+        with redirect_stdout(out):
+            code = cls.main(["--check", "--loc-dir", str(self.loc), "--baseline", str(self.baseline),
+                             "--table", str(self.table(state)), *extra])
+        return code, out.getvalue()
+
+    def test_gate_rule_joins_ratchet(self):
+        self.write_loc(self.BODY)
+        code, out = self.check("gate", "--no-worth-a-look")
+        self.assertEqual(code, 1, out)
+        self.assertIn("vale:AiTells.Dash", out)
+        self.write_loc(self.BODY.rstrip("\n") + " # REVIEWED 2026-12-01 (loc_style): test\n")
+        self.assertEqual(self.check("gate", "--no-worth-a-look")[0], 0)
+
+    def test_report_rule_never_fails(self):
+        self.write_loc(self.BODY)
+        code, out = self.check("report", "--no-worth-a-look")
+        self.assertEqual(code, 0, out)
+
+    def test_worth_a_look_without_base(self):
+        self.write_loc(self.BODY)
+        self.assertIsNone(cls.changed_keys("no/such/ref", self.loc))
+        with mock.patch.dict(os.environ, {}, clear=False):
+            os.environ.pop("CI", None)
+            code, out = self.check("report", "--base", "no/such/ref")
+        self.assertEqual(code, 0)
+        self.assertIn("worth a look: skipped", out)
+
+    def test_worth_a_look_alone_prints_only_the_section(self):
+        self.write_loc(self.BODY)
+        out = io.StringIO()
+        with redirect_stdout(out):
+            code = cls.main(["--worth-a-look", "--base", "no/such/ref", "--loc-dir", str(self.loc),
+                             "--baseline", str(self.baseline), "--table", str(self.table("report"))])
+        self.assertEqual(code, 0)
+        self.assertIn("worth a look: skipped", out.getvalue())
+        self.assertNotIn("OK:", out.getvalue())
+
+    def test_ci_env_skips_worth_a_look(self):
+        self.write_loc(self.BODY)
+        with mock.patch.dict(os.environ, {"CI": "1"}):
+            code, out = self.check("report", "--base", "no/such/ref")
+        self.assertNotIn("worth a look", out)
+
+    def test_worth_a_look_lists_report_hits_on_changed_keys(self):
+        repo = self.tmp / "repo"
+        loc = repo / "localization" / "english"
+        loc.mkdir(parents=True)
+        path = loc / "te_sample_l_english.yml"
+
+        def git(*args):
+            subprocess.run(["git", "-c", "user.email=t@example.com", "-c", "user.name=t", *args],
+                           cwd=repo, check=True, capture_output=True)
+
+        git("init", "-q", "-b", "main")
+        path.write_text('﻿l_english:\n x_events.1.d:0 "Old — text."\n x_events.2.d:0 "Kept — text."\n', encoding="utf-8")
+        git("add", "-A")
+        git("commit", "-q", "-m", "base")
+        path.write_text('﻿l_english:\n x_events.1.d:0 "New — text."\n x_events.2.d:0 "Kept — text."\n x_events.3.d:0 "Added — text."\n',
+                        encoding="utf-8")
+        self.assertEqual(cls.changed_keys("main", loc), {"x_events.1.d", "x_events.3.d"})
+        table = json.loads(self.table("report").read_text(encoding="utf-8"))
+        hits = cls.worth_a_look({"x_events.1.d", "x_events.3.d"}, loc, table)
+        self.assertEqual(sorted({(rule, key) for rule, key, *_ in hits}),
+                         [("vale:AiTells.Dash", "x_events.1.d"), ("vale:AiTells.Dash", "x_events.3.d")])
 
 
 if __name__ == "__main__":

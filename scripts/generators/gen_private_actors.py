@@ -67,6 +67,11 @@ hand-set table in ``private_actors_config.py`` (§ 8.1's law table, the sector f
 * Favor (the third pass, ``render_favor``): ``te_pa_gen_fv_law_group`` (country scope, the law group's number of the
   law its ``te_pa_fv_law`` numbers), and for a firm's once-per-group span the effects ``te_pa_gen_fv_lg_stamp``,
   ``_clear`` and ``_shift`` and the trigger ``te_pa_gen_fv_lg_recent`` (each reading the staged ``te_pa_fv_g``).
+* Movement actors (the chassis design, docs/superpowers/specs/2026-12-01-pa-actor-chassis-design.md §§ 7.1, 7.2):
+  the values ``te_pa_gen_ma_temper_<axis>`` (a political movement's scope, its voice saved as
+  ``scope:te_pa_exec_now``: the firms' temperament tables read off the voice) and the trigger
+  ``te_pa_gen_ma_hosted`` (a political movement's scope: its type hosts a movement actor, ``MA_HOSTED``, or any type
+  but the cultural and religious ones while the debug switch ``te_pa_ma_debug_on`` is 1), each at the end of its file.
 * Rivals (pa5, ``render_rival_triggers``): the trigger ``te_pa_gen_rv_shares`` (company scope, the candidate, with
   ``scope:te_pa_firm`` the attacker: their types share a building type one of them works), through
   ``te_pa_gen_rv_works_<building>`` and ``te_pa_gen_rv_near_<building>`` (company scope: its type works it, or works
@@ -2449,6 +2454,55 @@ _CAMPAIGN_SOURCES = (
 _CAMPAIGN_MOVEMENT_PICKS = {("camp", "for"), ("camp", "against"), ("pt", "against")}
 
 
+def ma_debug_hosted(plan: Plan) -> list[str]:
+    """The movement types the debug host takes (the chassis design § 7.1): every type the generator knows but the
+    cultural and religious ones (private_actors_config.MOVEMENT_MONEY_EXCLUDED), which are never hosted."""
+    return [m for m in plan.movements if m not in cfg.MOVEMENT_MONEY_EXCLUDED]
+
+
+def render_ma_values(plan: Plan) -> str:
+    """A movement actor's temperament (the chassis design § 7.2): its voice's, from the firms' tables."""
+    parts = [
+        "# Scope: a political movement, a movement actor, inside its turn (the chassis design § 7.2,\n"
+        "# docs/superpowers/specs/2026-12-01-pa-actor-chassis-design.md), with its voice saved as scope:te_pa_exec_now:\n"
+        "# its most popular supporting character, else the leader of the interest group it influences most. The voice's\n"
+        "# temperament on each axis, from the tables te_pa_gen_temper_<axis> reads (private_actors_config.TRAIT_TEMPERAMENT\n"
+        "# and IDEOLOGY_TEMPERAMENT), summed and clamped to -1..1; 0 with no voice, as a firm with no executive reads.\n"
+    ]
+    for axis, lines_of in temperament_weights(plan).items():
+        lines = [f"te_pa_gen_ma_temper_{axis} = {{", "\tvalue = 0", "\tscope:te_pa_exec_now ?= {"]
+        lines += [f"\t\tif = {{ limit = {{ {_temper_test(kind, key)} }} add = {_fmt(weight)} }}"
+                  for kind, key, weight in lines_of]
+        lines += ["\t}", "\tmin = -1", "\tmax = 1", "}"]
+        parts.append(_block(lines))
+    return "\n".join(parts)
+
+
+def render_ma_triggers(plan: Plan) -> str:
+    """Whether a movement's type hosts a movement actor (the chassis design § 7.1)."""
+    for m in cfg.MA_HOSTED:
+        if m in cfg.MOVEMENT_MONEY_EXCLUDED:
+            raise ValueError(f"MA_HOSTED names {m}, a cultural or religious movement (MOVEMENT_MONEY_EXCLUDED)")
+        if m not in plan.movements:
+            raise ValueError(f"MA_HOSTED names {m}, which is no movement type the generator knows")
+    debug = ["\t\tte_pa_ma_debug_on > 0", "\t\tOR = {",
+             *(f"\t\t\tis_political_movement_type = {m}" for m in ma_debug_hosted(plan)), "\t\t}"]
+    lines = [
+        "# Scope: a political movement. Its type hosts a movement actor (the chassis design § 7.1,",
+        "# docs/superpowers/specs/2026-12-01-pa-actor-chassis-design.md): one of private_actors_config.MA_HOSTED, or,",
+        "# while the debug switch te_pa_ma_debug_on (te_pa_ma_values.txt) is 1, any type this generator knows. The",
+        "# cultural and religious types (MOVEMENT_MONEY_EXCLUDED) are never hosted, in play or in debug.",
+        "te_pa_gen_ma_hosted = {",
+    ]
+    if cfg.MA_HOSTED:
+        lines += ["\tOR = {", *(f"\t\tis_political_movement_type = {m}" for m in cfg.MA_HOSTED),
+                  "\t\tAND = {", *("\t" + line for line in debug), "\t\t}", "\t}"]
+    else:
+        lines += [line[1:] for line in debug]
+    lines.append("}")
+    return _block(lines)
+
+
 def render_campaign_values(plan: Plan) -> str:
     signed = [law for law in plan.laws if _signed(law)]
     parts = []
@@ -3878,6 +3932,7 @@ def render_triggers(plan: Plan) -> str:
     parts.append(CAMPAIGN_PREAMBLE + render_campaign_triggers(plan))
     parts.append(render_favor_invest_triggers(plan))
     parts.append(render_rival_triggers(plan))
+    parts.append(render_ma_triggers(plan))
     return "\n".join(parts)
 
 
@@ -4058,6 +4113,7 @@ def render_values(plan: Plan) -> str:
     parts.append(render_standing_values(plan))
     parts.append(render_favor(plan)[0])
     parts.append(CAMPAIGN_PREAMBLE + render_campaign_values(plan))
+    parts.append(render_ma_values(plan))
     return "\n".join(parts)
 
 

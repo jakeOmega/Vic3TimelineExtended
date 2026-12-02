@@ -24,6 +24,13 @@ nd_crisis_pressure_interval_weeks = 6   # target's pressure event cadence
 nd_crisis_notice_talks_weeks_value = 6  # talks an exercise notice opens (nuclear_incident.10.a, .12.a): as long as an exercise runs
 nd_crisis_transit_weeks_value = 3       # weeks the clock waits for the threat to reach the target (it arrives after 14-21 days)
 nd_crisis_cooldown_months_value = 24    # no second crisis with the same country
+nd_yp_backer_first = 15                 # pressure the first whole backer of a demand adds (nd_yp_backers_value; design 2026-12-01 §6)
+nd_yp_backer_more = 5                   # and each further one
+nd_yp_backers_cap = 25                  # the most a demand's backers add in all: a ready protector who honours (-35) outweighs them, a Recessed one (-25) matches them
+nd_backing_withdraw_credibility = -5    # a backer that withdraws mid-crisis (nd_crisis_unback)
+nd_backing_cred_won = 5                 # a backed demand the target yielded to (outcomes 1, 4)
+nd_backing_cred_lost = -5               # a backed demand the issuer dropped (outcomes 2, 5)
+nd_backing_cred_expired = -3            # a backed demand left to expire (outcome 8)
 nd_readiness_lock_months_value = 24     # a conceded or agreed stand-down
 nd_crisis_freeze_months_value = 122     # a conceded programme freeze, in 30-day country pulses: outlasts its modifier's years = 10 by under a pulse (nd_crisis_freeze_monthly)
 nd_pledge_broken_months_value = 120     # a repudiation is remembered this long
@@ -2615,6 +2622,81 @@ nd_yp_protector_value = {
 	}
 }
 
+# Backer scope, scope:nd_target saved: what one backer of the issuer's demand
+# weighs (design 2026-12-01 §6). Whole, halved at Recessed readiness (it
+# threatens at weeks' remove, as a Recessed protector counts half), and halved
+# again when its own threat against the target would be a bluff
+# (nd_backer_threat_credible): a steep discount, not a ban.
+nd_yp_backer_weight_value = {
+	value = 1
+	if = {
+		limit = { nd_readiness_recessed = yes }
+		multiply = 0.5
+	}
+	if = {
+		limit = { NOT = { nd_backer_threat_credible = { TARGET = scope:nd_target } } }
+		multiply = 0.5
+	}
+}
+
+# Target scope, parties saved: the summed weight of the issuer's backers (W).
+nd_yp_backers_weight_total = {
+	value = 0
+	# No walk for a country with no crisis: the AI's stake gate
+	# (nd_ai_stakes_block) reads the totals before any crisis opens.
+	if = {
+		limit = { scope:nd_issuer = { nd_is_crisis_owner = yes } }
+		every_country = {
+			limit = { nd_backs_crisis_of = { ISSUER = scope:nd_issuer } }
+			add = nd_yp_backer_weight_value
+		}
+	}
+}
+
+# Target scope, parties saved: the backers' pressure part. 15 for the first
+# whole backer and 5 for each after, at most 25: 15 x min(W, 1) + 5 x
+# max(0, W - 1), which is 5 x W + 10 x min(W, 1).
+nd_yp_backers_value = {
+	value = 0
+	add = {
+		value = nd_yp_backers_weight_total
+		multiply = nd_yp_backer_more
+	}
+	add = {
+		value = nd_yp_backers_weight_total
+		max = 1
+		multiply = {
+			value = nd_yp_backer_first
+			subtract = nd_yp_backer_more
+		}
+	}
+	max = nd_yp_backers_cap
+	round = yes
+}
+
+# AI, a candidate crisis target's scope, ROOT the AI weighing it
+# (nd_ai_back_crisis_button's ordered_country): which demand to back first.
+# A rival above all, then a country we are hostile to or on cold terms with,
+# then the crisis further along.
+nd_ai_back_order_value = {
+	value = 0
+	if = {
+		limit = {
+			save_temporary_scope_as = nd_abo_candidate
+			ROOT = { any_rival_country = { THIS = scope:nd_abo_candidate } }
+		}
+		add = 50
+	}
+	if = {
+		limit = { ROOT.relations:this < relations_threshold:cold }
+		add = 20
+	}
+	if = {
+		limit = { nd_crisis_stage_at_least = { STAGE = 2 } }
+		add = 10
+	}
+}
+
 # Issuer scope: what the issuer's record of following through is worth.
 # Also printed by the action preview (nd_crisis_preview).
 nd_credibility_pressure_term = {
@@ -3328,6 +3410,7 @@ nd_yield_pressure_value = {
 	add = nd_yp_answer_value
 	add = nd_yp_issuer_exposure_value
 	add = nd_yp_protector_value
+	add = nd_yp_backers_value
 	add = nd_yp_credibility_value
 	add = nd_yp_alert_value
 	add = nd_yp_recessed_value
@@ -3354,6 +3437,7 @@ nd_yield_pressure_unstaked_value = {
 	add = nd_yp_answer_value
 	add = nd_yp_issuer_exposure_value
 	add = nd_yp_protector_value
+	add = nd_yp_backers_value
 	add = nd_yp_credibility_value
 	add = nd_yp_alert_value
 	add = nd_yp_recessed_value

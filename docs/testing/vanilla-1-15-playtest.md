@@ -677,6 +677,10 @@ What the 1.15.3 bump (`docs/audits/vanilla_1_15_3_migration.md`) leaves for the 
 - **Troop ships (owner call 3).** The ship designer shows the Amphibious Assault Ship carrying 1.92 with +45%
   naval invasion efficiency, the Marine Assault Ship 2.56 and +50%, the Expeditionary Fast Transport 0.8 and
   +35%, the Expeditionary Sea Base 3.2 and +55%, the Orbital Support Mothership 6.4 and +75%.
+- **The mod's ship models (fleet entities regenerated, #2228's header PR).** A fleet led by one of the mod's
+  destroyers, cruisers, battleships or carriers flies signal flags on its flagship, as vanilla's do, and the mod's
+  three submarines show the torpedo attachment in the ship designer and in battle. Nothing draws magenta, and
+  `debug.log` has no line naming a `*_signalflags_01_entity` or `submarine_gun_torpedo_single_01_entity`.
 - **Market panel, seven tabs (owner call 2).** On your own market late in a game, with Global Warming and the
   Strategic Reserve both running: Goods, Trade, Straits, Food Security, Members, Climate, Reserve. Note whether
   any label is cut or overlaps, and whether the strip fits the panel. Each tab opens its own content, Straits
