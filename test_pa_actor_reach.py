@@ -419,6 +419,7 @@ WALKS = {
     "te_pa_can_stir_town_but_money": {"any_company": ["own"]},
     "te_pa_can_undercut_but_money": {"any_company": ["own"]},
     "te_pa_cartels_rebuild": {"every_company": ["own"]},
+    "te_pa_cut_rebuild": {"every_company": ["own"]},
     "te_pa_cc_check": {"any_company": ["own"], "random_company": ["own"]},
     "te_pa_ch_ai_keeps": {"any_company": ["own"]},
     "te_pa_ch_count_value": {"every_company": ["own"]},

@@ -203,6 +203,12 @@ te_pa_monthly = {
 			set_variable = { name = te_pa_q_in value = te_pa_quarter_months }
 			te_pa_quarter = yes
 		}
+		# #2288: a cartel ended since the quarter, so its part of the cartels' cut goes this month (te_pa_cut_rebuild,
+		# te_pa_trust_effects.txt); never in the quarter's month, whose refresh is the cut's one in that pulse.
+		else_if = {
+			limit = { has_variable = te_pa_cut_dirty }
+			te_pa_cut_rebuild = yes
+		}
 		# The declared move (te_pa_moves_effects.txt): a month off the move under way, then the month's best candidate
 		# declares, so a new move starts its six months next month.
 		te_pa_move_monthly = yes
@@ -789,6 +795,8 @@ te_pa_quarter = {
 		te_pa_abroad_firm_quarter = yes
 		te_pa_row_sync = yes
 	}
+	# #2288: the cartels' cut on each building type, once every cartel has added its part (te_pa_trust_effects.txt).
+	te_pa_cut_refresh = yes
 	# The chassis (S2, § 7.3): each movement actor's quarter, after the firms' (te_pa_ma_quarter_one, te_pa_ma_effects.txt:
 	# its dues, Connections, Standing, strength and row), so the firms' walk order is as it was.
 	every_political_movement = {
@@ -2507,6 +2515,9 @@ te_pa_clear_before_removal = {
 # variables do move: probe 8, the firm_revolution self-check, armed here (te_pa_debug_effects.txt).
 te_pa_repair_after_civil_war = {
 	te_pa_debug_revolution_arm = yes
+	# #2288: the winner inherits the cut's variables and none of its modifiers, so the next month's rebuild sums the
+	# standing cartels again and applies the cut (te_pa_cut_rebuild), dropping what no firm still stands behind.
+	set_variable = { name = te_pa_cut_dirty value = 1 }
 	# Issue #2202: where the revolutionaries won, a player's te_pa.5 out on the loser died with it; the mark the winner
 	# inherits would keep the charters it now holds undecided under a law that forbids monopolies from being asked
 	# about again (te_pa_ch_monthly).

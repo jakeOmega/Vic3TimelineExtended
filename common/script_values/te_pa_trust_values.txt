@@ -207,24 +207,22 @@ te_pa_cartel_funds_rise_max = { value = te_pa_cartel_funds_extra multiply = te_p
 # Company scope. Its country's company bonus as its cartel's quarter read it (te_pa_co_bonus, the one read), 0 unset.
 te_pa_v_co_bonus = { value = 0 if = { limit = { has_variable = te_pa_co_bonus } value = var:te_pa_co_bonus } }
 # Company scope, at the cartel's quarter, its headquarters looked for (te_pa_hq_locate). The share of its sector it
-# owns: the levels its headquarters owns of its type's building types (te_pa_gen_own_levels; the levels ladder,
-# te_pa_v_levels, without a headquarters, as Market Power's turn does) over those types' levels in its home country
-# (te_pa_gen_home_levels), 0 to 1, 0 where the country has none. The asset count is worldwide (the 1900 soak save:
-# Bolckow Vaughan's 1,097 read at its turn against 380 owned at home and 715 abroad in the save's ownership), and the
-# engine has no read of a company's levels in one country, so the levels it owns abroad count too, held to the
-# country's levels: a firm with many levels abroad reads high (1900: a Cuban plantation firm 1 against 0.59).
+# owns, held type by type (#2288): on each of its type's building types, the levels its headquarters owns held to the
+# country's levels of it (te_pa_gen_held_levels), summed, over those types' levels in its home country
+# (te_pa_gen_home_levels); 0 to 1, 0 where the country has none or the headquarters isn't found. It is the firm's own
+# cut on each type averaged by the country's levels of the types, so the firm's figures and its part of the
+# country's cut on each type (te_pa_gen_cut_add) come from the same reads. The asset count is worldwide (#2289; the
+# 1900 soak save: Bolckow Vaughan's 1,097 read at its turn against 380 owned at home and 715 abroad), and the engine
+# has no read of a company's levels in one country, so levels it owns abroad count too, held on each type to the
+# country's levels of that type: they never fill another type.
 te_pa_cartel_sector_value = {
 	value = 0
 	if = {
-		limit = { te_pa_gen_home_levels > 0 }
-		if = {
-			limit = { exists = scope:te_pa_hq }
-			value = te_pa_gen_own_levels
+		limit = {
+			exists = scope:te_pa_hq
+			te_pa_gen_home_levels > 0
 		}
-		else = {
-			value = te_pa_v_levels
-		}
-		max = te_pa_gen_home_levels
+		value = te_pa_gen_held_levels
 		divide = te_pa_gen_home_levels
 	}
 	min = 0
@@ -232,8 +230,8 @@ te_pa_cartel_sector_value = {
 }
 # Company scope. Its sector share as its cartel's quarter read it (te_pa_cartel_sector), 0 unset.
 te_pa_v_cartel_sector = { value = 0 if = { limit = { has_variable = te_pa_cartel_sector } value = var:te_pa_cartel_sector } }
-# Company scope, at the quarter (te_pa_co_bonus and te_pa_cartel_sector written). Its cartel's cut at strength 100:
-# the bonus times the share, no cap.
+# Company scope, at the quarter (te_pa_co_bonus and te_pa_cartel_sector written). Its cartel's cut at strength 100,
+# averaged over its types: the bonus times the share, no cap.
 te_pa_cartel_cut_full_value = {
 	value = te_pa_v_co_bonus
 	multiply = te_pa_v_cartel_sector
@@ -259,17 +257,12 @@ te_pa_cartel_rents_mult_value = {
 	value = te_pa_cartel_mult_value
 	multiply = te_pa_v_cartel_ratio
 }
-# Company scope. The cut now, a share of throughput (0.12 is 12%): at strength 100 the full cut, in proportion
-# below it, none while eased (te_pa_cartel_mult_value).
+# Company scope. Its part of the cut now, a share of throughput (0.12 is 12%) averaged over its types by their levels:
+# at strength 100 the full cut, in proportion below it, none while eased (te_pa_cartel_mult_value). The country's cut
+# on a type is every cartel's part summed, at most the bonus (te_pa_cut_refresh, #2288).
 te_pa_cartel_cut_value = {
 	value = te_pa_cartel_cut_full_value
 	multiply = te_pa_cartel_mult_value
-}
-# Company scope. The cut modifier's multiplier (te_pa_cartel_<type> carries te_pa_gen_cartel_cut_unit, a point of
-# throughput, a building type): the cut now in points.
-te_pa_cartel_cut_pts_value = {
-	value = te_pa_cartel_cut_value
-	divide = te_pa_gen_cartel_cut_unit
 }
 
 # Company scope. 1 while it holds a cartel the antitrust law in force allows (the chip's hover: lawful, or illegal,

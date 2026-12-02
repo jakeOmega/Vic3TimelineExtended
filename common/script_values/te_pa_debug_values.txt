@@ -24,9 +24,9 @@ te_pa_sc_size_gap = {
 	}
 }
 
-# cartel_rents (probe 2): the smallest cut worth reading (a cartel at strength 5 cuts 1%), how far a reading may sit
-# from the cut, and the reads (te_pa_debug_rents_arm / _read).
-te_pa_sc_rents_min = -0.01
+# cartel_rents (probe 2): the smallest cut worth reading, in points (1%), how far a reading may sit from the cut, and
+# the reads (te_pa_debug_cut_arm / te_pa_debug_rents_read).
+te_pa_sc_rents_min_pts = 1
 te_pa_sc_rents_tolerance = 0.002
 # cartel_co_bonus (pa7): vanilla's base_values line of country_company_throughput_bonus_add, the most its
 # prestige_ranking line adds outside the top ten (0.1, times 1 - rank / count there), the define's top ten
@@ -68,15 +68,30 @@ te_pa_sc_cob_high_value = {
 	add = te_pa_sc_cob_rank_most
 }
 
-# Company scope. The cut the firm's cartel asks of each of its building types: minus the cut its quarter applied
-# (te_pa_cartel_cut, the company bonus at most the cap, times the strength over 100: te_pa_trust_values.txt).
+# Country scope, inside te_pa_gen_cut_apply. The change a building type's cut asks of its throughput: minus the cut in
+# points the quarter summed (var:te_pa_cut_now) times a point (te_pa_gen_cartel_cut_unit).
 te_pa_sc_rents_want_value = {
 	value = 0
 	if = {
-		limit = { has_variable = te_pa_cartel_cut }
-		value = var:te_pa_cartel_cut
+		limit = { has_variable = te_pa_cut_now }
+		value = var:te_pa_cut_now
+		multiply = te_pa_gen_cartel_cut_unit
 		multiply = -1
 	}
+}
+# Country scope. How far the armed type's cut in points now (te_pa_gen_cut_tp_pts) sits from the one armed, either way:
+# above the tolerance, the cut was applied again at another figure since, and the reads no longer compare.
+te_pa_sc_rents_pts_delta = {
+	value = 0
+	if = {
+		limit = { has_global_variable = te_pa_sc_rents_pts }
+		value = te_pa_gen_cut_tp_pts
+		subtract = global_var:te_pa_sc_rents_pts
+	}
+}
+te_pa_sc_rents_pts_moved = {
+	value = te_pa_sc_rents_pts_delta
+	if = { limit = { te_pa_sc_rents_pts_delta < 0 } multiply = -1 }
 }
 
 # Any scope. Months since cartel_rents was armed.
