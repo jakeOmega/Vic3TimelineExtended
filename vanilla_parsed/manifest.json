@@ -356,6 +356,11 @@
   "file": "localization_english.json",
   "keys": 108359
  },
+ "localization_files": {
+  "dir": "game/localization/english",
+  "file": "localization_english_files.json",
+  "keys": 108359
+ },
  "state_history": {
   "dir": "game/common/history/states",
   "file": "history/states.json",

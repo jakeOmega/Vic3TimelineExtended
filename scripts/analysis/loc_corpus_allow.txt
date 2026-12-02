@@ -1,0 +1,4 @@
+# Corpus findings of scripts/analysis/loc_corpus_tells.py judged NOT to be a problem.
+# One per line, tab-separated: id <TAB> detector <TAB> pattern <TAB> YYYY-MM-DD <TAB> why
+# Written by the nightly loc-style review (docs/audits/nightly_checklists/loc_style.md). An allowlisted
+# finding stays in the report, marked, and leaves the review queue.

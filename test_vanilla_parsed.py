@@ -141,6 +141,19 @@ class BuildLoadTests(unittest.TestCase):
         self.assertNotIn("law_new", fast.base_parsers["Laws"].data)
         self.assertIn("law_new", fast.mod_parsers["Laws"].data)
 
+    def test_build_writes_loc_source_files(self):
+        manifest = vp.build(self.game, self.out)
+        self.assertEqual(manifest["localization_files"]["file"], vp.LOC_FILES_FILE)
+        files = vp.load_localization_files(self.out)
+        snap = vp.load(self.out)
+        self.assertEqual(set(files), set(snap.localization))
+        self.assertTrue(all(f.endswith("_l_english.yml") for f in files.values()), files)
+        self.assertEqual(files["STATE_X"], "game/localization/english/map/states_l_english.yml")
+        # On disk it is {file under the loc dir: [keys]}, which keeps the path out of 100,000 lines.
+        with open(os.path.join(self.out, vp.LOC_FILES_FILE), encoding="utf-8") as f:
+            on_disk = json.load(f)
+        self.assertIn("STATE_X", on_disk["map/states_l_english.yml"])
+
     def test_state_history_is_stored_beside_the_entity_types(self):
         manifest = vp.build(self.game, self.out)
         info = manifest["state_history"]
@@ -346,7 +359,8 @@ class FreshnessTests(unittest.TestCase):
 
     def test_snapshot_without_the_new_tables_is_stale(self):
         for key, words in (("country_history", "country history"), ("defines", "defines"),
-                           ("lookup_types", "lookup types")):
+                           ("lookup_types", "lookup types"),
+                           ("localization_files", "localization source files")):
             with self.subTest(section=key):
                 manifest = vp.read_manifest(self.out)
                 del manifest[key]

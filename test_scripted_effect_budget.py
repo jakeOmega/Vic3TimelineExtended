@@ -1,12 +1,16 @@
 """The scripted-effect budget (scripts/analysis/scripted_effect_budget.py).
 
-The game hangs while loading once vanilla and every loaded mod together define about 8,190 scripted effects, and it
-logs nothing (measured 2026-11-30, vanilla 1.15.2). These tests hold the counter to what the engine counts, the
-figures the budget rests on to their sources, and the mod to its budget.
+Vanilla 1.15.2 hung while loading once vanilla and every loaded mod together defined about 8,190 scripted effects
+(measured 2026-11-30); vanilla 1.15.3 loaded 70,000 and hung at none (re-measured 2026-12-01, #2237). The budget is
+the edge of that measurement. These tests hold the counter to what the engine counts, the figures the budget rests on
+to their sources, the report to the measurement whether or not a hang was seen, and the mod to its budget.
 """
+import json
+import re
 import sys
 import unittest
 from pathlib import Path
+from unittest import mock
 
 REPO = Path(__file__).resolve().parent
 sys.path.insert(0, str(REPO / "scripts" / "analysis"))
@@ -73,8 +77,19 @@ class Families(unittest.TestCase):
 
 
 class Figures(unittest.TestCase):
-    def test_the_measured_totals_are_one_apart(self):
-        self.assertEqual(budget.MEASURED_HANGS, budget.MEASURED_LOADS + 1)
+    def test_the_1_15_3_measurement(self):
+        """#2237's last comment: five sessions on 1.15.3 loaded totals up to 70,000 and none hung."""
+        self.assertEqual(budget.MEASURED_ON, "1.15.3")
+        self.assertEqual(budget.MEASURED_LOADS, 70000)
+        self.assertIsNone(budget.MEASURED_HANGS)
+
+    def test_the_1_15_2_line_is_kept_as_history(self):
+        """2026-11-30 on 1.15.2: a total of 8,189 loaded and 8,190 hung. 1.15.3 loads past it."""
+        self.assertEqual((budget.LOADED_ON_1_15_2, budget.HUNG_ON_1_15_2), (8189, 8190))
+        self.assertGreater(budget.MEASURED_LOADS, budget.HUNG_ON_1_15_2)
+
+    def test_a_hang_once_measured_lies_past_what_loaded(self):
+        self.assertTrue(budget.MEASURED_HANGS is None or budget.MEASURED_HANGS > budget.MEASURED_LOADS)
 
     def test_the_budget_is_what_loads_less_everyone_elses_share(self):
         self.assertEqual(
@@ -115,7 +130,47 @@ class Figures(unittest.TestCase):
             f"and VANILLA_VERSION in scripts/analysis/scripted_effect_budget.py")
 
 
+class Report(unittest.TestCase):
+    def by_file(self, count):
+        return {"many.txt": ["e%05d" % n for n in range(count)]}
+
+    def test_with_no_hang_measured_it_says_so_and_never_prints_none(self):
+        with mock.patch.object(budget, "MEASURED_HANGS", None):
+            text = budget.report(self.by_file(10))
+        self.assertIn("none was seen to hang", text)
+        self.assertIn(f"{budget.MEASURED_LOADS:,} loaded", text)
+        self.assertNotIn("None", text)
+
+    def test_with_a_hang_measured_it_gives_the_figure(self):
+        with mock.patch.object(budget, "MEASURED_HANGS", budget.MEASURED_LOADS + 1):
+            text = budget.report(self.by_file(10))
+        self.assertIn(f"{budget.MEASURED_LOADS + 1:,} hung while loading", text)
+        self.assertNotIn("none was seen to hang", text)
+
+    def test_past_the_1_15_2_line_it_says_the_mod_needs_1_15_3(self):
+        """The line appears once vanilla, the mod and the harness together pass 8,189, and not before."""
+        at_the_line = budget.LOADED_ON_1_15_2 - budget.with_harness(0)
+        self.assertNotIn("older than 1.15.3", budget.report(self.by_file(at_the_line)))
+        past = budget.report(self.by_file(at_the_line + 1))
+        self.assertIn("older than 1.15.3", past)
+        self.assertIn(f"together define {budget.HUNG_ON_1_15_2:,}", past)
+
+    def test_the_fix_no_longer_says_the_game_hangs(self):
+        self.assertNotIn("game hangs", budget.FIX)
+        self.assertIn("measured", budget.FIX)
+        self.assertIn("--families", budget.FIX)
+
+
 class TheMod(unittest.TestCase):
+    def test_past_the_1_15_2_line_the_metadata_names_1_15_3_or_later(self):
+        """Vanilla 1.15.2 hung at a total of 8,190: a mod whose total passes it must not claim an older game."""
+        count = budget.total(budget.count_tree(REPO))
+        if budget.with_harness(count) <= budget.LOADED_ON_1_15_2:
+            self.skipTest("vanilla, the mod and the harness are still under the 1.15.2 line")
+        meta = json.loads((REPO / ".metadata" / "metadata.json").read_text(encoding="utf-8-sig"))
+        version = tuple(int(part) for part in re.findall(r"\d+", meta["supported_game_version"])[:3])
+        self.assertGreaterEqual(version, (1, 15, 3), meta["supported_game_version"])
+
     def test_the_mod_is_within_its_budget(self):
         by_file = budget.count_tree(REPO)
         self.assertTrue(by_file, "no scripted-effects files were found: the count would pass on nothing")
