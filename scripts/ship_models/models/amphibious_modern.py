@@ -154,7 +154,7 @@ def half_at(y):
 
 def build_hull(kit):
     b = kit.Builder()
-    stations = 58
+    stations = 66
     n_above, n_below = 5, 6
     i_wl = n_above + 1  # the waterline's index in a station's port profile
     rings = []
@@ -325,13 +325,52 @@ def sponson(b, surface, side, y0, y1, z_top):
     b.face([b.vert((side * SPONSON_OUT, y0, z_lo)), b.vert((side * SPONSON_OUT, y1, z_lo)),
             b.vert((side * x_in, y1, z_web)), b.vert((side * x_in, y0, z_web))], "wall",
            want=(side, 0, -1))
+    xh = hull_x(surface, side, y1 - 0.06, z_top + 0.03) or (x_in + 0.04)
+    lo, hi = sorted((side * (xh - 0.01), side * (xh + 0.05)))
+    b.box(lo, hi, y1 - 0.11, y1 - 0.02, z_top, z_top + 0.05, "wall", top_category="roof")
     return x_in
+
+
+def boat(kit, b, surface, side, yc):
+    """A rigid inflatable boat hung in davits beside the hull, in front of a dark recess."""
+    x0 = hull_x(surface, side, yc, 0.50) or 0.68
+    hull_plate(b, surface, side, yc, 0.52, rect(0.44, 0.17), "dark", thickness=0.002)
+    xc = side * (x0 + 0.065)
+    plan = [(xc + px, yc + py) for px, py in ((0.045, -0.12), (0.045, 0.18), (-0.045, 0.18), (-0.045, -0.12),
+                                              (0.0, -0.18))]
+    b.prism(plan, 0.465, 0.49, "hull", inset=-0.008, bottom=True)
+    b.prism(kit.inset_polygon(plan, -0.008), 0.49, 0.515, "dark", top_category="roof")
+    b.box(xc - 0.02, xc + 0.02, yc + 0.01, yc + 0.06, 0.515, 0.545, "white", top_category="white")
+    old, b.detail = b.detail, True
+    for dy in (-0.13, 0.13):
+        b.beam((side * (x0 - 0.01), yc + dy, 0.64), (side * (x0 + 0.07), yc + dy, 0.61), 0.012, "mast")
+        b.beam((xc, yc + dy, 0.61), (xc, yc + dy * 0.85, 0.515), 0.004, "dark")
+    b.detail = old
+
+
+def ladder(b, a, c, width=0.03, step=0.03):
+    """A ladder from a to c: two stringers and rungs (detail)."""
+    from mathutils import Vector
+    a, c = Vector(a), Vector(c)
+    d = c - a
+    across = Vector((-d.y, d.x, 0.0))
+    across = (across.normalized() if across.length > 1e-6 else Vector((1, 0, 0))) * (width / 2)
+    old, b.detail = b.detail, True
+    for sgn in (-1, 1):
+        b.beam(a + across * sgn, c + across * sgn, 0.005, "rail")
+    n = max(2, int(d.length / step))
+    for i in range(1, n):
+        p = a + d * (i / n)
+        b.beam(p - across, p + across, 0.004, "rail")
+    b.detail = old
 
 
 def elevator(b, surface, side, y0, y1):
     """A deck-edge elevator in its raised position, its guide towers and the hangar opening."""
     lo, hi = sorted((side * 0.70, side * ELEV_OUT))
     b.box(lo, hi, y0, y1, DECK - 0.035, DECK, "wall", top_category="deck", bottom=True)
+    for y in (y0 + 0.15, y1 - 0.15):
+        b.box(lo + 0.01, hi - 0.01, y - 0.015, y + 0.015, DECK - 0.06, DECK - 0.035, "dark", bottom=True)
     for y in (y0 + 0.03, y1 - 0.03):
         x = hull_x(surface, side, y, 0.6) or 0.69
         gx0, gx1 = sorted((side * (x - 0.02), side * (x + 0.035)))
@@ -392,10 +431,39 @@ def build_island(kit, b):
     b.cylinder((-0.68, 0.24, L2_TOP - 0.01), (-0.68, 0.24, 1.62), 0.028, 0.022, 8, "mast")
     b.box(-0.70, -0.66, 0.20, 0.28, 1.62, 1.68, "mast")
     b.plate(Vector((-0.68, 0.245, 1.74)), (1, 0, 0), Vector((0, 0.35, 1)).normalized(), rect(0.36, 0.12),
-            0.012, "mast", rim_category="dark")
+            0.012, "panel", rim_category="dark")
     # level 2's roof: a satellite dome and a director, outboard between bridge and funnel
     satcom(b, -0.79, 0.11, L2_TOP)
     director(b, -0.79, 0.36, L2_TOP, -1)
+    # aft mast on the funnel's after end: a yard, lights and a whip
+    b.cylinder((-0.68, 0.775, 1.73), (-0.68, 0.79, 2.02), 0.012, 0.007, 6, "mast")
+    b.box(-0.79, -0.57, 0.778, 0.792, 1.93, 1.942, "mast")
+    for x in (-0.78, -0.58):
+        b.cylinder((x, 0.785, 1.942), (x, 0.785, 1.965), 0.008, 0.008, 6, "white")
+    # electronic-support pods on the tower's platform corners
+    for x in (-0.775, -0.565):
+        for y in (-0.415, -0.105):
+            b.box(x - 0.014, x + 0.014, y - 0.014, y + 0.014, 1.90, 1.935, "white")
+    # ladders: deck to level 1 at the island's after face, level 1 to level 2 outboard aft,
+    # bridge roof to the tower's platform
+    ladder(b, (-0.56, ISL_AFT + 0.012, DECK), (-0.56, ISL_AFT + 0.012, L1_TOP + 0.04))
+    ladder(b, (-0.80, 0.812, L1_TOP), (-0.80, 0.812, L2_TOP + 0.04))
+    ladder(b, (-0.60, -0.08, BRIDGE_TOP), (-0.60, -0.115, 1.90))
+    # flight-deck control's windows on level 1, facing the deck and the bow
+    wall_plate(b, (1, 0, 0), (ISL_IN, 0.25, 0.97), 0.40, 0.05, "glass")
+    wall_plate(b, (0, -1, 0), (-0.73, ISL_FORE, 0.97), 0.20, 0.04, "glass")
+    # ventilation louvres on the island's outboard walls
+    for y, x, z in ((-0.70, ISL_OUT, 0.98), (0.0, ISL_OUT, 0.98), (0.80, ISL_OUT, 0.98), (-0.25, -0.84, 1.24),
+                    (0.65, -0.84, 1.24)):
+        wall_plate(b, (-1, 0, 0), (x, y, z), 0.08, 0.05, "door")
+    # the air-search radar's feed arm
+    b.beam((-0.68, 0.23, 1.70), (-0.68, 0.16, 1.70), 0.008, "mast")
+    b.box(-0.695, -0.665, 0.145, 0.165, 1.69, 1.715, "dark")
+    # signal halyards from the yard's ends to the bridge roof
+    old, b.detail = b.detail, True
+    for xa, xb in ((mx - 0.21, -0.80), (mx + 0.21, -0.54)):
+        b.beam((xa, my, 2.075), (xb, 0.03, BRIDGE_TOP), 0.003, "dark")
+    b.detail = old
     # hull number on level 2's sides
     text_on_wall(b, "4", 1, -0.51, 0.30, 1.23, 0.22, "white")
     text_on_wall(b, "4", -1, -0.84, 0.30, 1.23, 0.22, "white")
@@ -418,8 +486,15 @@ def build_base(kit, hull):
     for x in (-0.48, 0.48):
         b.plate(Vector((x, Y_STERN + 0.001, 0.58)), (-1, 0, 0), (0, 0, 1), rect(0.05, 0.11), 0.003, "door",
                 rim_category="dark")
+    for x in (-0.20, -0.10, 0.0, 0.10, 0.20):
+        b.plate(Vector((x, Y_STERN + 0.001, 0.50)), (-1, 0, 0), (0, 0, 1), rect(0.06, 0.035), 0.003, "glass",
+                rim_category="dark")
+    b.plate(Vector((0.36, Y_STERN + 0.001, 0.34)), (-1, 0, 0), (0, 0, 1), kit.octagon(0.035), 0.003, "dark")
     # vehicle side port, starboard aft
     hull_plate(b, surface, -1, 3.85, 0.32, rect(0.50, 0.24), "door", thickness=0.004, rim="dark")
+    # boat bay on the port quarter: two rigid inflatable boats in their davits
+    for yc in (1.80, 2.30):
+        boat(kit, b, surface, 1, yc)
 
     # catwalks along the deck edges, broken by the island, the elevators and the sponsons
     catwalks = {1: [(-4.55, -4.12), (-3.48, -2.22), (-1.63, -0.40), (0.45, 4.20)],
@@ -434,7 +509,7 @@ def build_base(kit, hull):
                 b.face([b.vert(a), b.vert(c), b.vert(d), b.vert(e)], "dark", want=(0, 0, 1))
                 b.face([b.vert(e), b.vert(d), b.vert(d - Vector((0, 0, 0.008))), b.vert(e - Vector((0, 0, 0.008)))],
                        "wall", want=(side, 0, 0))
-            b.railing([tuple(p - Vector((side * 0.006, 0, 0))) for p in outer], height=0.045, spacing=0.10)
+            b.railing([tuple(p - Vector((side * 0.006, 0, 0))) for p in outer], height=0.045, spacing=0.08)
 
     # ---- detail ----------------------------------------------------------------------
     # Faces built while b.detail is True are small fittings: LOD 1 drops them and the atlas
@@ -460,20 +535,21 @@ def build_base(kit, hull):
         xi = side * (hull_x(surface, side, y0, z) or 0.66)
         xj = side * (hull_x(surface, side, y1, z) or 0.66)
         b.railing([(xi, y0 + 0.008, z), (xo, y0 + 0.008, z), (xo, y1 - 0.008, z), (xj, y1 - 0.008, z)],
-                  height=0.04, spacing=0.07)
+                  height=0.04, spacing=0.06)
     r1 = 0.012
     b.railing([(ISL_IN - r1, -0.58, L1_TOP), (ISL_IN - r1, ISL_FORE + 0.12, L1_TOP),
                (ISL_IN - 0.12, ISL_FORE + r1, L1_TOP), (ISL_OUT + r1, ISL_FORE + r1, L1_TOP),
-               (ISL_OUT + r1, -0.58, L1_TOP)], height=0.04, spacing=0.07)
+               (ISL_OUT + r1, -0.58, L1_TOP)], height=0.04, spacing=0.06)
     b.railing([(ISL_IN - r1, 0.80, L1_TOP), (ISL_IN - r1, ISL_AFT - r1, L1_TOP),
-               (ISL_OUT + r1, ISL_AFT - r1, L1_TOP), (ISL_OUT + r1, 0.80, L1_TOP)], height=0.04, spacing=0.07)
+               (ISL_OUT + r1, ISL_AFT - r1, L1_TOP), (ISL_OUT + r1, 0.80, L1_TOP)], height=0.04, spacing=0.06)
     for side_x in (ISL_IN - r1, ISL_OUT + r1):
         b.railing([(side_x, -0.58, L1_TOP), (side_x, 0.80, L1_TOP)], height=0.04, spacing=0.08)
     b.railing([(-0.52, 0.04, L2_TOP), (-0.52, 0.07, L2_TOP)], height=0.04)
-    b.railing([(-0.83, 0.05, L2_TOP), (-0.83, 0.79, L2_TOP), (-0.56, 0.79, L2_TOP)], height=0.04, spacing=0.07)
+    b.railing([(-0.522, 0.41, L2_TOP), (-0.522, 0.79, L2_TOP), (-0.56, 0.79, L2_TOP)], height=0.04, spacing=0.06)
+    b.railing([(-0.83, 0.05, L2_TOP), (-0.83, 0.79, L2_TOP), (-0.56, 0.79, L2_TOP)], height=0.04, spacing=0.06)
     top = kit.inset_polygon([(-0.53, -0.44), (-0.53, 0.04), (-0.81, 0.04), (-0.81, -0.44), (-0.75, -0.52),
                              (-0.59, -0.52)], 0.03 * (BRIDGE_TOP - L2_TOP) + 0.012)
-    b.railing([(x, y, BRIDGE_TOP) for x, y in top + top[:1]], height=0.035, spacing=0.07)
+    b.railing([(x, y, BRIDGE_TOP) for x, y in top + top[:1]], height=0.035, spacing=0.06)
     b.railing([(-0.93, -0.42, 1.46), (-0.83, -0.42, 1.46)], height=0.035)
     b.railing([(-0.51, -0.42, 1.46), (-0.45, -0.42, 1.46)], height=0.035)
     b.railing([(-0.785, -0.425, 1.90), (-0.555, -0.425, 1.90), (-0.555, -0.095, 1.90), (-0.785, -0.095, 1.90),
@@ -510,23 +586,39 @@ def build_base(kit, hull):
             if side < 0 and -1.05 < y < 1.17:
                 continue
             hull_plate(b, surface, side, y, 0.62, rect(0.05, 0.10), "door", rim="dark")
+        # ventilation louvres low on the hull, mooring chocks fore and aft
+        for y in ((-3.2, -2.6, -1.55, 2.9, 3.4) if side > 0 else (-3.0, -2.2, -0.4, 0.6, 2.4)):
+            hull_plate(b, surface, side, y, 0.42, rect(0.09, 0.05), "door", rim="dark")
+        for y in (-4.72, 4.08):
+            hull_plate(b, surface, side, y, 0.66, [(0.03 * math.cos(a * math.pi / 4), 0.018 * math.sin(a * math.pi / 4))
+                                                   for a in range(8)], "dark", thickness=0.004, rim="wall")
+        # fuel and fire stations on the catwalks
+        for y in ((-2.5, -1.0, 0.8, 3.4) if side > 0 else (-3.0, -1.3, 2.5, 3.7)):
+            h = half_at(y)
+            lo, hi = sorted((side * (h + 0.012), side * (h + 0.045)))
+            b.box(lo, hi, y - 0.03, y + 0.03, DECK - 0.035, DECK - 0.005, "wall", top_category="white")
         # whip antennas on the catwalks, lowered outboard for flight operations
         for y in ((-3.0, -0.9, 1.5, 3.0) if side > 0 else (-2.8, -1.6, 2.6, 3.9)):
             x = side * (half_at(y) + 0.06)
             b.beam((x, y, DECK - 0.03), (x + side * 0.30, y + 0.02, DECK + 0.06), 0.008, "mast")
 
-    # life-raft canisters in racks hung on the hull side below the catwalks
+    # accommodation ladder stowed on the port side
+    hull_plate(b, surface, 1, -1.0, 0.36, [(-0.36, -0.06), (0.36, 0.02), (0.36, 0.05), (-0.36, -0.03)], "wall",
+               thickness=0.012, rim="dark")
+
+    # life-raft canisters in racks hung on the hull side below the catwalks, two rows
     b.detail = False
-    racks = {1: (-3.00, -1.20, 1.20, 2.80, 3.65), -1: (-2.60, -1.60, 2.65, 3.85)}
+    racks = {1: (-3.00, -2.45, -1.20, 0.75, 1.20, 2.80, 3.65), -1: (-3.20, -2.60, -1.60, 2.65, 3.85)}
     for side, ys in racks.items():
         for yc in ys:
             x0 = hull_x(surface, side, yc, 0.64) or 0.69
             lo, hi = sorted((side * (x0 - 0.02), side * (x0 + 0.06)))
             b.box(lo, hi, yc - 0.16, yc + 0.16, 0.615, 0.63, "wall", bottom=True)
             for dy in (-0.10, 0.0, 0.10):
-                xc = side * (x0 + 0.032)
-                b.cylinder((xc, yc + dy - 0.042, 0.652), (xc, yc + dy + 0.042, 0.652), 0.022, 0.022, 8,
-                           "white", cap_category="white")
+                for zc, dx in ((0.652, 0.032), (0.697, 0.022)):
+                    xc = side * (x0 + dx)
+                    b.cylinder((xc, yc + dy - 0.042, zc), (xc, yc + dy + 0.042, zc), 0.022, 0.022, 8,
+                               "white", cap_category="white")
 
     # flight-deck vehicles: the crash crane forward of the island, two tow tractors
     x, y = -0.42, -1.55
@@ -535,6 +627,11 @@ def build_base(kit, hull):
     b.box(x - 0.045, x + 0.045, y + 0.095, y + 0.102, DECK + 0.065, DECK + 0.095, "glass")
     b.beam((x, y - 0.06, DECK + 0.07), (x, y - 0.34, DECK + 0.20), 0.022, "orange")
     b.beam((x, y - 0.34, DECK + 0.20), (x, y - 0.34, DECK + 0.10), 0.005, "dark")
+    x, y = -0.33, 0.25  # fire truck alongside the island
+    b.box(x - 0.035, x + 0.035, y - 0.08, y + 0.08, DECK, DECK + 0.05, "white", top_category="white")
+    b.box(x - 0.033, x + 0.033, y - 0.075, y - 0.03, DECK + 0.05, DECK + 0.07, "white", top_category="white")
+    b.box(x - 0.03, x + 0.03, y - 0.082, y - 0.076, DECK + 0.05, DECK + 0.066, "glass")
+    b.box(x - 0.02, x + 0.02, y - 0.06, y - 0.045, DECK + 0.07, DECK + 0.078, "glass")
     for (x, y) in ((-0.26, -2.25), (-0.27, 1.45)):
         b.box(x - 0.035, x + 0.035, y - 0.06, y + 0.06, DECK, DECK + 0.035, "orange", top_category="orange")
         b.box(x - 0.03, x + 0.03, y + 0.01, y + 0.05, DECK + 0.035, DECK + 0.055, "orange", top_category="dark")
@@ -682,14 +779,15 @@ def procedural(nt_kit):
         # deck-edge lines (from where the bow's corners have widened) and the foul line
         edge = p.m("MULTIPLY", p.near(p.m("ABSOLUTE", p.x), 0.655, 0.009), p.m("GREATER_THAN", p.y, -4.42))
         white.append(p.m("MULTIPLY", edge, p.m("LESS_THAN", p.y, Y_STERN - 0.04)))
-        foul = p.m("MULTIPLY", p.near(p.x, -0.12, 0.009), p.near(p.y, 0.0, 4.75))
-        # dashed: drop every third 0.2 of its length
+        # the centreline, dashed (0.23 of each 0.33), and the foul line inboard of the parking
+        centre = p.m("MULTIPLY", p.near(p.x, -0.02, 0.009), p.near(p.y, 0.0, 4.75))
         dash = p.m("LESS_THAN", p.m("FRACT", p.m("MULTIPLY", p.y, 3.0)), 0.7)
-        white.append(p.m("MULTIPLY", foul, dash))
+        white.append(p.m("MULTIPLY", centre, dash))
+        white.append(p.m("MULTIPLY", p.near(p.x, -0.15, 0.010), p.near(p.y, 0.0, 4.75)))
         for k, ys in enumerate(SPOTS):
-            white.append(p.ring(SPOT_X, ys, 0.25, 0.011))
-            white.append(p.box(SPOT_X, ys - 0.01, 0.009, 0.43))                  # lineup line
-            white.append(p.box(SPOT_X, ys, 0.30, 0.008))                          # touchdown line
+            white.append(p.ring(SPOT_X, ys, 0.22, 0.011))
+            white.append(p.box(SPOT_X, ys - 0.01, 0.009, 0.40))                  # lineup line
+            white.append(p.box(SPOT_X + 0.01, ys, 0.25, 0.008))                  # touchdown line
             for bx in digit_boxes(str(k + 1), SPOT_X, ys - 0.63, 0.20, 0.12, 0.032):
                 white.append(p.box(*bx))
         for bx in digit_boxes("4", 0.0, -4.78, 0.34, 0.20, 0.05):              # hull number, bow
@@ -749,11 +847,35 @@ def procedural(nt_kit):
     def door_detail(nt, base):
         return lines(nt, base, "Z", 70.0, 0.25, 0.86)
 
+    def panel_detail(nt, base):
+        """Radar array faces: darker than the walls, with a fine grid of elements."""
+        out = p_scale(nt, base, 0.78)
+        out = lines(nt, out, "Z", 45.0, 0.14, 0.80)
+        return lines(nt, out, None, 45.0, 0.14, 0.80, coord=along_wall(nt))
+
+    def p_scale(nt, base, k):
+        return _Paint(nt, srgb).scale(base, k)
+
+    def hull_ports(nt, base):
+        """hull_detail plus rows of small square ports under the deck edge, in groups."""
+        out = hull_detail(nt, base)
+        p = _Paint(nt, srgb)
+        side = p.m("GREATER_THAN", p.m("ABSOLUTE", p.x), 0.30)
+        cols = p.m("LESS_THAN", p.m("FRACT", p.m("MULTIPLY", p.y, 9.0)), 0.24)
+        ports = []
+        for z0, groups in ((0.69, ((-4.25, -3.25), (-3.05, -2.25), (-1.45, -0.55), (0.55, 1.45), (2.45, 2.95))),
+                           (0.505, ((-3.85, -2.35), (2.55, 3.00), (3.60, 4.60)))):
+            rows = p.near(p.z, z0, 0.012)
+            spans = p.union([p.near(p.y, (a + c) / 2, (c - a) / 2) for a, c in groups])
+            ports.append(p.m("MULTIPLY", p.m("MULTIPLY", rows, spans), cols))
+        return p.mix(out, p.m("MULTIPLY", p.union(ports), side), (30, 34, 38))
+
     def yellow(nt, base):
         """The kit has no yellow and this model no orange: its vehicles take the yellow."""
         rgb = nt.nodes.new("ShaderNodeRGB")
         rgb.outputs[0].default_value = (*srgb(178, 150, 44), 1.0)
         return rgb.outputs[0]
 
-    return {("deck", "albedo"): deck_detail, ("hull", "albedo"): hull_detail, ("wall", "albedo"): wall_detail,
-            ("glass", "albedo"): glass_detail, ("door", "albedo"): door_detail, ("orange", "albedo"): yellow}
+    return {("deck", "albedo"): deck_detail, ("hull", "albedo"): hull_ports, ("wall", "albedo"): wall_detail,
+            ("glass", "albedo"): glass_detail, ("door", "albedo"): door_detail, ("orange", "albedo"): yellow,
+            ("panel", "albedo"): panel_detail}
