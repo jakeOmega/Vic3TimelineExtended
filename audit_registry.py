@@ -303,8 +303,13 @@ AUDITS: tuple[Audit, ...] = (
         "iterated pop's own, a removal of pops outside such an iterator below te_pa_org_victim_line, a mass "
         "migration, the people an act reaches chosen by anything but standing and the pop's own identity (the "
         "movement's people, a religion, a homeland, a trait, in a limit above the act or a scripted trigger it "
-        "calls), a conversion, enslavement or acceptance change, a selection by a people held in a saved scope or a "
-        "variable, a law of a group that acts by kind, or a modifier that acts by kind; and either line past its "
+        "calls; a removal so held whatever its arguments), a conversion, enslavement or acceptance change, a "
+        "selection by a people held in a saved scope or a variable, a culture or religion read that is not its own "
+        "movement's (`c_people`: only `scope:te_pa_org_mv`, `scope:te_pa_orgv_mv`, the voice "
+        "`scope:te_pa_exec_now`, its own scope where every call is an actor's, the slot key, the iterated pop's own "
+        "choosing no state, pop or character, and a walked organization's own that no choosing condition reads), "
+        "one of those names filled from anything but the acting organization (`c_fill`), a law of a group that acts "
+        "by kind, or a modifier that acts by kind; and either line past its "
         "bound or not a plain number. It fails closed on what it cannot read: an event the mod does not define "
         "(`v_unresolved`, the snapshot holds no events), a call that names nothing the mod, the snapshot or the "
         "engine has (an event's, a button's or a journal entry's own fields are not calls), an entity nothing "
@@ -341,7 +346,9 @@ AUDITS: tuple[Audit, ...] = (
              "fair to allow, I think.\"); held by the reviewed list since the coordinator's decision of the same "
              "day, not by a rule: two break-it reviews of a rule for it (#2277) found 34 of 64 and then 63 of 67 "
              "forbidden forms passing. The rule is kept on the branch `pa7-audit-avail-rule`; the reviews' forms are "
-             "test data (`test_fixtures/pa_identity/review_forms.json`), none of which the audit lets pass.",
+             "test data (`test_fixtures/pa_identity/review_forms.json`), none of which the audit lets pass. Since "
+             "#2287 a verb's \"own movement\" is checked, not assumed: the test pins the trusted names and every "
+             "name the organizations' definitions save at an actor's scope, so a new name is added on purpose.",
     ),
     Audit(
         "change_variable_init_audit",
