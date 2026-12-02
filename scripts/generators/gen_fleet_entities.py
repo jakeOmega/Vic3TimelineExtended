@@ -54,9 +54,9 @@ SHIPS = [
     ("ship_type_asw_destroyer",                          "ship_type_destroyer"),
     ("ship_type_guided_missile_ship",                    "ship_type_destroyer", "te_destroyer_modern"),
     ("ship_type_pulsed_laser_escort",                    "ship_type_destroyer"),
-    ("ship_type_nuclear_submarine",                      "ship_type_submarine"),
-    ("ship_type_stealth_attack_submarine",               "ship_type_submarine"),
-    ("ship_type_autonomous_swarm_submarine",             "ship_type_submarine"),
+    ("ship_type_nuclear_submarine",                      "ship_type_submarine", "te_submarine_modern"),
+    ("ship_type_stealth_attack_submarine",               "ship_type_submarine", "te_submarine_modern_stealth"),
+    ("ship_type_autonomous_swarm_submarine",             "ship_type_submarine", "te_submarine_modern_swarm"),
     ("ship_type_nuclear_supercarrier",                   "ship_type_aircraft_carrier"),
     ("ship_type_fleet_carrier",                          "ship_type_aircraft_carrier"),
     ("ship_type_arsenal_ship",                           "ship_type_super_dreadnought", "te_capital_modern"),
@@ -168,6 +168,19 @@ def _capital(big_fore_01, big_fore_02, big_aft_01, sec_fore, sec_aft, pd_aft):
     attach.append(Attach("heli_deck", "ship_mod_slot_guns", (_HELICOPTER,) * 3))
     return tuple(attach)
 
+
+# vanilla's submarine fires from a meshless entity on root: a torpedo trail and its sound
+_SUB_TORPEDO = Weapon("submarine_gun_torpedo_single_01_entity", fire_angle=90)
+
+
+def _sub_fitting(locator: str, entity: str) -> Attach:
+    """A static fitting of te_submarine_fittings, the same at every gun level."""
+    return Attach(locator, "ship_mod_slot_guns", (Weapon(entity, disabled=True),) * 3)
+
+
+_SUB_ARMOR = Attach("root", "ship_mod_slot_armor", ("te_submarine_modern_hull_entity",) * 3)
+_SUB_GUNS = Attach("root", "ship_mod_slot_guns", (_SUB_TORPEDO,) * 3)
+
 MODELS = {
     # gfx/models/military/navy_modular/te_destroyer_modern/ and te_weapons_modern/
     # Motion below vanilla's destroyer (0.7, 3): a modern destroyer is several times its
@@ -261,6 +274,34 @@ MODELS = {
                         sec_fore=((_LASER_PORT,) * 3, (_LASER_FORE_R,) * 3),
                         sec_aft=((None, _LASER_PORT, _LASER_PORT), (None, _LASER_AFT_R, _LASER_AFT_R)),
                         pd_aft=(None, None, _LASER_AFT)),
+    ),
+    # gfx/models/military/navy_modular/te_submarine_modern/ and te_submarine_fittings/
+    # Motion below vanilla's submarine (0.7, 3): a modern attack boat displaces about ten
+    # times as much and carries no rigging, but a round hull still rolls on the surface, so
+    # no lower than the destroyer's. Vanilla's torpedo fires from root at every level; the
+    # three ship types differ only by static fittings, shown at every level.
+    "te_submarine_modern": Model(
+        entity="te_submarine_modern_base_entity",
+        motion_intensity=0.6,
+        max_wind_lean=2,
+        attach=(_SUB_ARMOR, _SUB_GUNS),
+    ),
+    "te_submarine_modern_stealth": Model(
+        entity="te_submarine_modern_base_entity",
+        motion_intensity=0.6,
+        max_wind_lean=2,
+        attach=(_SUB_ARMOR, _SUB_GUNS,
+                _sub_fitting("fit_sail", "te_submarine_lo_sail_entity"),
+                _sub_fitting("fit_deck_aft", "te_submarine_dry_deck_entity")),
+    ),
+    "te_submarine_modern_swarm": Model(
+        entity="te_submarine_modern_base_entity",
+        motion_intensity=0.6,
+        max_wind_lean=2,
+        attach=(_SUB_ARMOR, _SUB_GUNS,
+                _sub_fitting("fit_sail", "te_submarine_datalink_mast_entity"),
+                _sub_fitting("fit_deck_aft", "te_submarine_drone_hangar_entity"),
+                _sub_fitting("fit_deck_fore", "te_submarine_uuv_pods_entity")),
     ),
 }
 

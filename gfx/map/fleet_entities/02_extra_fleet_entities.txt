@@ -402,10 +402,10 @@ ship_type_nuclear_submarine = {
     ship_type = ship_type_nuclear_submarine
 	weapon_type = turret
 	hull_type = steel
-	motion_intensity = 0.7
-	max_wind_lean = 3
+	motion_intensity = 0.6
+	max_wind_lean = 2
 	length = 4.0
-	entity = "submarine_base_entity"
+	entity = "te_submarine_modern_base_entity"
 
 	locator = {
 		name = loc_foam
@@ -444,34 +444,32 @@ ship_type_nuclear_submarine = {
 		locator = loc_foam
 	}
 
-	# Armour
+	# The mod's own model (te_submarine_modern_base_entity): armor, guns
 	attach = {
 		locator = root
 		slot_type = ship_mod_slot_armor
-		modification = { entity = "hull_submarine_light_entity" }
-		modification = { entity = "hull_submarine_medium_entity" }
-		modification = { entity = "hull_submarine_heavy_entity" }
+		modification = { entity = "te_submarine_modern_hull_entity" }
+		modification = { entity = "te_submarine_modern_hull_entity" }
+		modification = { entity = "te_submarine_modern_hull_entity" }
 	}
 
-	# Guns
 	attach = {
 		locator = root
 		slot_type = ship_mod_slot_guns
-		modification = { entity = "submarine_gun_torpedo_single_01_entity"				fire_angle = 90 }
-		modification = { entity = "submarine_gun_torpedo_single_01_entity"				fire_angle = 90 }
-		modification = { entity = "submarine_gun_torpedo_single_01_entity"				fire_angle = 90 }
+		modification = { entity = "submarine_gun_torpedo_single_01_entity" fire_angle = 90 }
+		modification = { entity = "submarine_gun_torpedo_single_01_entity" fire_angle = 90 }
+		modification = { entity = "submarine_gun_torpedo_single_01_entity" fire_angle = 90 }
 	}
-
 }
 
 ship_type_stealth_attack_submarine = {
     ship_type = ship_type_stealth_attack_submarine
 	weapon_type = turret
 	hull_type = steel
-	motion_intensity = 0.7
-	max_wind_lean = 3
+	motion_intensity = 0.6
+	max_wind_lean = 2
 	length = 4.0
-	entity = "submarine_base_entity"
+	entity = "te_submarine_modern_base_entity"
 
 	locator = {
 		name = loc_foam
@@ -510,34 +508,48 @@ ship_type_stealth_attack_submarine = {
 		locator = loc_foam
 	}
 
-	# Armour
+	# The mod's own model (te_submarine_modern_base_entity): armor, guns
 	attach = {
 		locator = root
 		slot_type = ship_mod_slot_armor
-		modification = { entity = "hull_submarine_light_entity" }
-		modification = { entity = "hull_submarine_medium_entity" }
-		modification = { entity = "hull_submarine_heavy_entity" }
+		modification = { entity = "te_submarine_modern_hull_entity" }
+		modification = { entity = "te_submarine_modern_hull_entity" }
+		modification = { entity = "te_submarine_modern_hull_entity" }
 	}
 
-	# Guns
 	attach = {
 		locator = root
 		slot_type = ship_mod_slot_guns
-		modification = { entity = "submarine_gun_torpedo_single_01_entity"				fire_angle = 90 }
-		modification = { entity = "submarine_gun_torpedo_single_01_entity"				fire_angle = 90 }
-		modification = { entity = "submarine_gun_torpedo_single_01_entity"				fire_angle = 90 }
+		modification = { entity = "submarine_gun_torpedo_single_01_entity" fire_angle = 90 }
+		modification = { entity = "submarine_gun_torpedo_single_01_entity" fire_angle = 90 }
+		modification = { entity = "submarine_gun_torpedo_single_01_entity" fire_angle = 90 }
 	}
 
+	attach = {
+		locator = fit_sail
+		slot_type = ship_mod_slot_guns
+		modification = { entity = "te_submarine_lo_sail_entity" disabled = yes }
+		modification = { entity = "te_submarine_lo_sail_entity" disabled = yes }
+		modification = { entity = "te_submarine_lo_sail_entity" disabled = yes }
+	}
+
+	attach = {
+		locator = fit_deck_aft
+		slot_type = ship_mod_slot_guns
+		modification = { entity = "te_submarine_dry_deck_entity" disabled = yes }
+		modification = { entity = "te_submarine_dry_deck_entity" disabled = yes }
+		modification = { entity = "te_submarine_dry_deck_entity" disabled = yes }
+	}
 }
 
 ship_type_autonomous_swarm_submarine = {
     ship_type = ship_type_autonomous_swarm_submarine
 	weapon_type = turret
 	hull_type = steel
-	motion_intensity = 0.7
-	max_wind_lean = 3
+	motion_intensity = 0.6
+	max_wind_lean = 2
 	length = 4.0
-	entity = "submarine_base_entity"
+	entity = "te_submarine_modern_base_entity"
 
 	locator = {
 		name = loc_foam
@@ -576,24 +588,46 @@ ship_type_autonomous_swarm_submarine = {
 		locator = loc_foam
 	}
 
-	# Armour
+	# The mod's own model (te_submarine_modern_base_entity): armor, guns
 	attach = {
 		locator = root
 		slot_type = ship_mod_slot_armor
-		modification = { entity = "hull_submarine_light_entity" }
-		modification = { entity = "hull_submarine_medium_entity" }
-		modification = { entity = "hull_submarine_heavy_entity" }
+		modification = { entity = "te_submarine_modern_hull_entity" }
+		modification = { entity = "te_submarine_modern_hull_entity" }
+		modification = { entity = "te_submarine_modern_hull_entity" }
 	}
 
-	# Guns
 	attach = {
 		locator = root
 		slot_type = ship_mod_slot_guns
-		modification = { entity = "submarine_gun_torpedo_single_01_entity"				fire_angle = 90 }
-		modification = { entity = "submarine_gun_torpedo_single_01_entity"				fire_angle = 90 }
-		modification = { entity = "submarine_gun_torpedo_single_01_entity"				fire_angle = 90 }
+		modification = { entity = "submarine_gun_torpedo_single_01_entity" fire_angle = 90 }
+		modification = { entity = "submarine_gun_torpedo_single_01_entity" fire_angle = 90 }
+		modification = { entity = "submarine_gun_torpedo_single_01_entity" fire_angle = 90 }
 	}
 
+	attach = {
+		locator = fit_sail
+		slot_type = ship_mod_slot_guns
+		modification = { entity = "te_submarine_datalink_mast_entity" disabled = yes }
+		modification = { entity = "te_submarine_datalink_mast_entity" disabled = yes }
+		modification = { entity = "te_submarine_datalink_mast_entity" disabled = yes }
+	}
+
+	attach = {
+		locator = fit_deck_aft
+		slot_type = ship_mod_slot_guns
+		modification = { entity = "te_submarine_drone_hangar_entity" disabled = yes }
+		modification = { entity = "te_submarine_drone_hangar_entity" disabled = yes }
+		modification = { entity = "te_submarine_drone_hangar_entity" disabled = yes }
+	}
+
+	attach = {
+		locator = fit_deck_fore
+		slot_type = ship_mod_slot_guns
+		modification = { entity = "te_submarine_uuv_pods_entity" disabled = yes }
+		modification = { entity = "te_submarine_uuv_pods_entity" disabled = yes }
+		modification = { entity = "te_submarine_uuv_pods_entity" disabled = yes }
+	}
 }
 
 # ===== Aircraft carriers (clones of ship_type_aircraft_carrier) =====
