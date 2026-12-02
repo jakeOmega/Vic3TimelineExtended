@@ -5,15 +5,21 @@
 # every_political_movement after the company walk, chassis § 7.3), and where the firm's walk calls te_pa_turn or the
 # quarter's firm steps, the movement's calls these two. They call only shared definitions and the movement's own
 # (te_pa_ma_values.txt, the generated te_pa_gen_ma_*), and write the record fields a firm's turn and quarter write, from
-# the movement's own readings (§ 7.2), so every shared reader reads a movement actor as it reads a firm. Nothing makes
-# a movement record yet (S4's attach makes the first), so on main the sibling walks find none.
+# the movement's own readings (§ 7.2), so every shared reader reads a movement actor as it reads a firm. The host (S4,
+# § 7.4, at the foot of this file) makes a record on a movement of a hosted type (te_pa_gen_ma_hosted: none on main,
+# where private_actors_config.MA_HOSTED is empty and the debug switch te_pa_ma_debug_on is 0), so on main the sibling
+# walks find none.
 #
 # The record's fields a firm's turn writes from its executive, its condition and its seat, a movement actor's turn
 # writes from these:
 #   te_pa_cond          its condition (te_pa_ma_cond_value: 1 growing, -1 weakening, 0 steady), then
 #   te_pa_ma_sup_last   its support at this turn, kept only while above 0 (read through te_pa_ma_v_sup_last)
 #   te_pa_exec          its voice: its most popular supporting character, else the leader of the interest group it
-#                       influences most (saved as scope:te_pa_exec_now while the turn reads its temperament)
+#                       influences most (saved as scope:te_pa_exec_now while the turn reads its temperament); removed
+#                       on a turn that finds none, kept as te_pa_ma_exec_was until one is found
+#   te_pa_ma_exec_was   the voice it had before a turn found none: a voice found again is new (344) only when it is
+#                       someone else. Neither is mirrored: te_pa_ma_attach drops both, so a record's first voice,
+#                       new or restored, writes no 344
 #   te_pa_bold_t, te_pa_force, te_pa_patern, te_pa_attach  the voice's temperament (te_pa_gen_ma_temper_<axis>), with
 #                       attachment's culture term as the firm's: the voice's culture a primary culture of the country
 #   te_pa_ma_ig         the interest group it influences most (removed when it influences none), and
@@ -120,24 +126,44 @@ te_pa_ma_turn = {
 		}
 		clamp_variable = { name = te_pa_attach max = 1 min = -1 }
 		# The chassis S3: a new voice is a ledger line (344), the character its target, as a firm's new executive is
-		# (9); the first voice it finds is not.
+		# (9); the first voice it finds is not. S4: after a turn with no voice, the voice found is new only when it is
+		# not the one it had before (te_pa_ma_exec_was), so a voice lost and regained writes no line.
 		if = {
 			limit = {
-				has_variable = te_pa_exec
-				NOT = { scope:te_pa_exec_now = var:te_pa_exec }
+				OR = {
+					AND = {
+						has_variable = te_pa_exec
+						NOT = { scope:te_pa_exec_now = var:te_pa_exec }
+					}
+					AND = {
+						NOT = { has_variable = te_pa_exec }
+						has_variable = te_pa_ma_exec_was
+						NOT = { scope:te_pa_exec_now = var:te_pa_ma_exec_was }
+					}
+				}
 			}
 			save_scope_as = te_pa_l_actor
 			scope:te_pa_exec_now = { save_scope_as = te_pa_l_target }
 			scope:te_pa_home = { te_pa_ledger_add = { VERB = 344 KNOWN = 1 } }
 		}
 		set_variable = { name = te_pa_exec value = scope:te_pa_exec_now }
+		te_pa_drop = { VAR = te_pa_ma_exec_was }
 	}
 	else = {
 		set_variable = { name = te_pa_bold_t value = 0 }
 		set_variable = { name = te_pa_force value = 0 }
 		set_variable = { name = te_pa_patern value = 0 }
 		set_variable = { name = te_pa_attach value = 0 }
+		# S4: no voice this turn. The last one is dropped, so its row names none (te_pa_copy_scope removes the row's
+		# copy), and kept as the voice it had until one is found.
+		if = {
+			limit = { has_variable = te_pa_exec }
+			set_variable = { name = te_pa_ma_exec_was value = var:te_pa_exec }
+			remove_variable = te_pa_exec
+		}
 	}
+	# S4's ma_hooks_read self-check (te_pa_debug_effects.txt): a sample of turns with a voice and support.
+	te_pa_debug_ma_turn = yes
 	# The seat: the capital (chassis § 7.2), as a firm with no works is seated; kept where the country has none.
 	clear_saved_scope = te_pa_seat_pick
 	scope:te_pa_home = {
@@ -201,4 +227,249 @@ te_pa_ma_quarter_one = {
 	te_pa_strength_quarter_start = yes
 	te_pa_strength_buy_quarter = yes
 	te_pa_row_sync = yes
+}
+
+# ---------------------------------------------------------------------------
+# The host (the chassis S4, § 7.4): the record is made, waits while its movement is gone, and is given back
+# ---------------------------------------------------------------------------
+# While the movement lives the record is on it. Its country keeps a copy of the lasting fields, the mirror
+# (private_actors_config.MA_MIRROR_FIELDS; te_pa_gen_ma_mirror_write, written at the end of every sync of its row,
+# te_pa_row_sync), so a record whose movement disbands, or whose nation loses its movements to an uprising's win, waits
+# whole on the country (the owner, 2026-12-01: no decay, no expiry) until a movement of its type forms there again.
+
+# Political movement scope, te_pa_monthly's movement walk (scope:te_pa_home its country): a movement of a hosted type
+# (te_pa_gen_ma_hosted) with no record. Its country's mirror for its type gives the record back where one is held
+# (te_pa_gen_ma_mirror_read), its month stamps moved on by the months it waited (te_pa_gen_ma_stamps_shift), as the
+# rule's off and on pauses: the ledger's 341, "re-forms". Otherwise a new record, as a firm's (te_pa_make_record) but
+# with what a movement actor has: the month it was made (te_pa_ma_born, mirrored, never shifted), its first turn 1 to
+# 12 months away, each month as likely as another, its counts, goal, posture and Grievance at 0, its Funds at a year's
+# dues (te_pa_funds_starting, through the dispatcher) credited as other income, Connections and Standing at their
+# start: the ledger's 340, "is organized". Either line only in a country the system has already run in, so a game's or
+# the rule's first month doesn't fill the ledger. Its kind is set before either line (te_pa_ledger_add writes the
+# entry's kind from it), and the readings a turn writes are at 0, with no last support and no voice, until its first
+# turn: the voice is not mirrored (the chassis S4's review: a character reference that waited for years came back naming
+# someone long dead), and one the movement still carries from an earlier record of its own goes too, so the first voice
+# a turn finds writes no 344, as a new record's does not. Then its row. The two self-checks a restore reads are
+# inline: ma_mirror_round_trip (te_pa_ma_suspend arms it) and ma_revolution (te_pa_gen_ma_cw_restore marks the type).
+te_pa_ma_attach = {
+	te_pa_gen_ma_type_do = { DO = te_pa_gen_ma_mirror_read }
+	set_variable = { name = te_pa_kind value = 2 }
+	set_variable = { name = te_pa_cond value = 0 }
+	set_variable = { name = te_pa_cycle value = 0 }
+	set_variable = { name = te_pa_ig_gov value = 0 }
+	set_variable = { name = te_pa_ig_marginal value = 0 }
+	set_variable = { name = te_pa_bold_t value = 0 }
+	set_variable = { name = te_pa_force value = 0 }
+	set_variable = { name = te_pa_patern value = 0 }
+	set_variable = { name = te_pa_attach value = 0 }
+	te_pa_drop = { VAR = te_pa_ma_sup_last }
+	te_pa_drop = { VAR = te_pa_exec }
+	te_pa_drop = { VAR = te_pa_ma_exec_was }
+	if = {
+		limit = { has_variable = te_pa_init }
+		te_pa_gen_ma_stamps_shift = yes
+		# ma_mirror_round_trip: the record a suspend marked comes back with every lasting field it held (the count at
+		# the suspend, and the count's own mark), its Funds and its turns as they were, and its stamp moved by exactly
+		# the months it waited (the suspend's month now reads this month). A re-forming in the month it went says
+		# nothing of the shift and is left out (the next suspend arms it again). The marks go either way.
+		if = {
+			limit = { has_variable = te_pa_ma_sc_n }
+			if = {
+				limit = {
+					NOT = { has_global_variable = te_pa_sc_ma_rt_done }
+					scope:te_pa_home = {
+						has_variable = te_pa_ma_gap
+						var:te_pa_ma_gap > 0
+					}
+				}
+				set_global_variable = { name = te_pa_sc_ma_rt_done value = 1 }
+				set_global_variable = { name = te_pa_sc_ma_rt_n value = te_pa_gen_ma_fields_set }
+				set_global_variable = { name = te_pa_sc_ma_rt_want value = { value = var:te_pa_ma_sc_n add = 1 } }
+				set_global_variable = { name = te_pa_sc_ma_rt_funds value = te_pa_v_funds }
+				set_global_variable = { name = te_pa_sc_ma_rt_funds_was value = 0 }
+				if = {
+					limit = { has_variable = te_pa_ma_sc_funds }
+					set_global_variable = { name = te_pa_sc_ma_rt_funds_was value = var:te_pa_ma_sc_funds }
+				}
+				set_global_variable = { name = te_pa_sc_ma_rt_turns value = { value = 1 if = { limit = { has_variable = te_pa_turns } add = var:te_pa_turns } } }
+				set_global_variable = { name = te_pa_sc_ma_rt_turns_was value = 0 }
+				if = {
+					limit = { has_variable = te_pa_ma_sc_turns }
+					set_global_variable = { name = te_pa_sc_ma_rt_turns_was value = var:te_pa_ma_sc_turns }
+				}
+				set_global_variable = { name = te_pa_sc_ma_rt_gap value = scope:te_pa_home.var:te_pa_ma_gap }
+				set_global_variable = { name = te_pa_sc_ma_rt_stamp value = 0 }
+				if = {
+					limit = { has_variable = te_pa_ma_sc_month }
+					set_global_variable = { name = te_pa_sc_ma_rt_stamp value = var:te_pa_ma_sc_month }
+				}
+				set_global_variable = { name = te_pa_sc_ma_rt_now value = te_history_month_index }
+				if = {
+					limit = {
+						global_var:te_pa_sc_ma_rt_n = global_var:te_pa_sc_ma_rt_want
+						global_var:te_pa_sc_ma_rt_funds > 0
+						global_var:te_pa_sc_ma_rt_funds = global_var:te_pa_sc_ma_rt_funds_was
+						global_var:te_pa_sc_ma_rt_turns = global_var:te_pa_sc_ma_rt_turns_was
+						global_var:te_pa_sc_ma_rt_stamp = global_var:te_pa_sc_ma_rt_now
+					}
+					debug_log = "TE_SELF_CHECK OK ma_mirror_round_trip fields=[GetGlobalVariable('te_pa_sc_ma_rt_n').GetValue|0] of=[GetGlobalVariable('te_pa_sc_ma_rt_want').GetValue|0] funds=[GetGlobalVariable('te_pa_sc_ma_rt_funds').GetValue|2] funds_was=[GetGlobalVariable('te_pa_sc_ma_rt_funds_was').GetValue|2] turns=[GetGlobalVariable('te_pa_sc_ma_rt_turns').GetValue|0] turns_was=[GetGlobalVariable('te_pa_sc_ma_rt_turns_was').GetValue|0] months=[GetGlobalVariable('te_pa_sc_ma_rt_gap').GetValue|0] stamp=[GetGlobalVariable('te_pa_sc_ma_rt_stamp').GetValue|0] now=[GetGlobalVariable('te_pa_sc_ma_rt_now').GetValue|0] (a disbanded movement's record came back whole, its stamp moved by the months away) date=[TimeKeeper.GetCurrentDate.GetString]"
+				}
+				else = {
+					debug_log = "TE_SELF_CHECK BROKEN ma_mirror_round_trip fields=[GetGlobalVariable('te_pa_sc_ma_rt_n').GetValue|0] of=[GetGlobalVariable('te_pa_sc_ma_rt_want').GetValue|0] funds=[GetGlobalVariable('te_pa_sc_ma_rt_funds').GetValue|2] funds_was=[GetGlobalVariable('te_pa_sc_ma_rt_funds_was').GetValue|2] turns=[GetGlobalVariable('te_pa_sc_ma_rt_turns').GetValue|0] turns_was=[GetGlobalVariable('te_pa_sc_ma_rt_turns_was').GetValue|0] months=[GetGlobalVariable('te_pa_sc_ma_rt_gap').GetValue|0] stamp=[GetGlobalVariable('te_pa_sc_ma_rt_stamp').GetValue|0] now=[GetGlobalVariable('te_pa_sc_ma_rt_now').GetValue|0] (fields below of: the mirror lost a field; funds or turns off: the record moved while it waited, or the mirror held an older copy; stamp off now: the stamps' shift misread the gap) date=[TimeKeeper.GetCurrentDate.GetString]"
+				}
+				debug_log_scopes = yes
+				remove_global_variable = te_pa_sc_ma_rt_n
+				remove_global_variable = te_pa_sc_ma_rt_want
+				remove_global_variable = te_pa_sc_ma_rt_funds
+				remove_global_variable = te_pa_sc_ma_rt_funds_was
+				remove_global_variable = te_pa_sc_ma_rt_turns
+				remove_global_variable = te_pa_sc_ma_rt_turns_was
+				remove_global_variable = te_pa_sc_ma_rt_gap
+				remove_global_variable = te_pa_sc_ma_rt_stamp
+				remove_global_variable = te_pa_sc_ma_rt_now
+			}
+			te_pa_drop = { VAR = te_pa_ma_sc_n }
+			te_pa_drop = { VAR = te_pa_ma_sc_month }
+			te_pa_drop = { VAR = te_pa_ma_sc_funds }
+			te_pa_drop = { VAR = te_pa_ma_sc_turns }
+		}
+		# ma_revolution: the record restored on a revolution's winner is the nation's (the loser's mirrored
+		# te_pa_ma_born), not the one the winner's own movement held during the war.
+		if = {
+			limit = {
+				NOT = { has_global_variable = te_pa_sc_ma_rev_done }
+				scope:te_pa_home = { has_variable = te_pa_ma_rev_want }
+			}
+			set_global_variable = { name = te_pa_sc_ma_rev_done value = 1 }
+			set_global_variable = { name = te_pa_sc_ma_rev_want value = scope:te_pa_home.var:te_pa_ma_rev_want }
+			set_global_variable = { name = te_pa_sc_ma_rev_born value = 0 }
+			if = {
+				limit = { has_variable = te_pa_ma_born }
+				set_global_variable = { name = te_pa_sc_ma_rev_born value = var:te_pa_ma_born }
+			}
+			if = {
+				limit = { global_var:te_pa_sc_ma_rev_born = global_var:te_pa_sc_ma_rev_want }
+				debug_log = "TE_SELF_CHECK OK ma_revolution born=[GetGlobalVariable('te_pa_sc_ma_rev_born').GetValue|0] want=[GetGlobalVariable('te_pa_sc_ma_rev_want').GetValue|0] (a revolution's winner took the nation's record, not its own war-time one) date=[TimeKeeper.GetCurrentDate.GetString]"
+			}
+			else = {
+				debug_log = "TE_SELF_CHECK BROKEN ma_revolution born=[GetGlobalVariable('te_pa_sc_ma_rev_born').GetValue|0] want=[GetGlobalVariable('te_pa_sc_ma_rev_want').GetValue|0] (the winner's record is not the nation's: the loser's mirror did not resolve at on_civil_war_won, or the merge's value beat the copy; fallback: copy the original's mirror onto the uprising at on_revolution_start under a second prefix) date=[TimeKeeper.GetCurrentDate.GetString]"
+			}
+			debug_log_scopes = yes
+			remove_global_variable = te_pa_sc_ma_rev_born
+			remove_global_variable = te_pa_sc_ma_rev_want
+		}
+		if = {
+			limit = { scope:te_pa_home = { has_variable = te_pa_q_in } }
+			te_pa_ledger_firm = { VERB = 341 }
+		}
+	}
+	else = {
+		set_variable = { name = te_pa_init value = 1 }
+		set_variable = { name = te_pa_ma_born value = te_history_month_index }
+		random_list = {
+			1 = { set_variable = { name = te_pa_turn_in value = 1 } }
+			1 = { set_variable = { name = te_pa_turn_in value = 2 } }
+			1 = { set_variable = { name = te_pa_turn_in value = 3 } }
+			1 = { set_variable = { name = te_pa_turn_in value = 4 } }
+			1 = { set_variable = { name = te_pa_turn_in value = 5 } }
+			1 = { set_variable = { name = te_pa_turn_in value = 6 } }
+			1 = { set_variable = { name = te_pa_turn_in value = 7 } }
+			1 = { set_variable = { name = te_pa_turn_in value = 8 } }
+			1 = { set_variable = { name = te_pa_turn_in value = 9 } }
+			1 = { set_variable = { name = te_pa_turn_in value = 10 } }
+			1 = { set_variable = { name = te_pa_turn_in value = 11 } }
+			1 = { set_variable = { name = te_pa_turn_in value = 12 } }
+		}
+		set_variable = { name = te_pa_turns value = 0 }
+		set_variable = { name = te_pa_age_q value = 0 }
+		set_variable = { name = te_pa_goal value = 0 }
+		set_variable = { name = te_pa_reason value = 0 }
+		set_variable = { name = te_pa_reason_val value = 0 }
+		set_variable = { name = te_pa_reason_good value = 0 }
+		set_variable = { name = te_pa_reason_law value = 0 }
+		set_variable = { name = te_pa_posture value = 0 }
+		set_variable = { name = te_pa_griev value = 0 }
+		set_variable = { name = te_pa_restrained_q value = 0 }
+		set_variable = { name = te_pa_funds value = 0 }
+		te_pa_income = { AMOUNT = te_pa_funds_starting SRC = other }
+		set_variable = { name = te_pa_conn value = te_pa_conn_start }
+		set_variable = { name = te_pa_stand value = te_pa_stand_start }
+		if = {
+			limit = { scope:te_pa_home = { has_variable = te_pa_q_in } }
+			te_pa_ledger_firm = { VERB = 340 }
+		}
+	}
+	scope:te_pa_home = {
+		te_pa_drop = { VAR = te_pa_ma_gap }
+		te_pa_drop = { VAR = te_pa_ma_rev_want }
+	}
+	te_pa_row_sync = yes
+}
+
+# Political movement scope, a movement actor, with scope:te_pa_home its country where it has one: on its disbanding
+# (te_pa_movement_disbanded, te_pa_on_actions.txt), in te_pa_monthly's movement walk (a record whose type is no longer
+# hosted) and at a revolution's win (te_pa_gen_ma_cw_restore). The record lets go of its host and waits in its
+# country's mirror. MIRROR = yes, with the rule on: the mirror written a last time, after ma_mirror_round_trip's arm,
+# and the ledger's 342, "disbands, and its organization waits". MIRROR = no writes neither: with the rule off nothing
+# has moved since the last sync, and the mirror's month must stay the month the record last ran; a type no longer
+# hosted is not to be mirrored (te_pa_gen_ma_mirror_clear clears its mirror); a revolution's winner's own record gives
+# way to the nation's, which the restore has just copied over its mirror. Always: its ledger lines marked gone, its own
+# last line among them (its kind stays on it, so the kind test reads it to the last); its row let go by any country
+# viewing it, then destroyed and taken off te_pa_ma_rows; te_pa_init and te_pa_turn_in removed, so the object never
+# carries a live record. A movement actor declares no move and stands for no election until S5, which adds
+# te_pa_actions_clear here when it opens them to one.
+te_pa_ma_suspend = {
+	save_scope_as = te_pa_ma_gone
+	if = {
+		limit = {
+			always = $MIRROR$
+			exists = scope:te_pa_home
+			te_pa_on = yes
+		}
+		# ma_mirror_round_trip's arm, until its verdict: the month, its Funds, its turns plus one (never 0) and how many
+		# lasting fields it holds, each itself a lasting field, so the mirror carries them to the attach that reads them.
+		if = {
+			limit = {
+				NOT = { has_global_variable = te_pa_sc_ma_rt_done }
+				te_pa_v_funds > 0
+			}
+			set_variable = { name = te_pa_ma_sc_month value = te_history_month_index }
+			set_variable = { name = te_pa_ma_sc_funds value = var:te_pa_funds }
+			set_variable = { name = te_pa_ma_sc_turns value = { value = 1 if = { limit = { has_variable = te_pa_turns } add = var:te_pa_turns } } }
+			set_variable = { name = te_pa_ma_sc_n value = te_pa_gen_ma_fields_set }
+		}
+		te_pa_gen_ma_type_do = { DO = te_pa_gen_ma_mirror_write }
+		te_pa_ledger_firm = { VERB = 342 }
+	}
+	te_pa_view_drop_firm = yes
+	scope:te_pa_home ?= {
+		if = {
+			limit = { has_variable_list = te_pa_ledger }
+			every_in_list = {
+				variable = te_pa_ledger
+				limit = {
+					has_variable = te_pa_l_actor
+					var:te_pa_l_akind ?= 2
+					var:te_pa_l_actor = scope:te_pa_ma_gone
+				}
+				set_variable = { name = te_pa_l_gone value = 1 }
+			}
+		}
+	}
+	if = {
+		limit = { has_variable = te_pa_row }
+		var:te_pa_row ?= {
+			save_scope_as = te_pa_row_dead
+			scope:te_pa_home ?= {
+				if = {
+					limit = { has_variable_list = te_pa_ma_rows }
+					remove_list_variable = { name = te_pa_ma_rows target = scope:te_pa_row_dead }
+				}
+			}
+			destroy_container = yes
+		}
+		remove_variable = te_pa_row
+	}
+	te_pa_drop = { VAR = te_pa_init }
+	te_pa_drop = { VAR = te_pa_turn_in }
 }

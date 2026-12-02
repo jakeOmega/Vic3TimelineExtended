@@ -1362,7 +1362,7 @@ Appended after `|` in data binding expressions. Combinable.
 |---|---|---|
 | `\|D` | Large numbers | `1,234,567` |
 | `\|D+=` | Signed large numbers | `+1,234,567` |
-| `\|%0` | Percentage (integer) | `45%` |
+| `\|%0` | Percentage (integer), truncated like `\|K`: a movement's support of 0.1997 printed `19%` (2026-12-01), so a share that can be small or sits near a whole percent takes `\|%1` | `45%` |
 | `\|%1` | Percentage (1 decimal) | `45.3%` |
 | `\|v1*` | Clout display (fraction→%) | `15.3` |
 | `\|Kv` | Abbreviated | `12.3K` |

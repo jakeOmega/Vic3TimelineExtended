@@ -418,7 +418,33 @@ class MovementActorTest(unittest.TestCase):
         for movement in cfg.MOVEMENT_MONEY_EXCLUDED:
             self.assertIn(movement, self.plan.movements, "an excluded type the generator does not know")
             self.assertNotIn(movement, named)
-        self.assertEqual(sorted(set(named)), sorted(set(self.plan.movements) - set(cfg.MOVEMENT_MONEY_EXCLUDED)))
+        self.assertEqual(sorted(set(named)), sorted(set(self.plan.movements) - set(cfg.MOVEMENT_MONEY_EXCLUDED)
+                                                    - set(self.plan.ma_keyed)))
+
+    def test_no_type_a_country_can_hold_twice_is_hosted(self):
+        """The chassis S4's review: a type whose definition picks a culture or a religion for each movement can have
+        more than one movement in a country, and the mirror is keyed by type alone, so a second movement of the type
+        would be given the first's live record. Read off the parsed types, never a hand list."""
+        keyed = {m for m in self.plan.movements
+                 if {"culture_selection_trigger", "religion_selection_trigger"}
+                 & set(gen._body(state().get_data("Political Movements") or {}, m))}
+        self.assertEqual(set(self.plan.ma_keyed), keyed)
+        for movement in ("movement_muslim_nationalist", "movement_slave_revolt", "movement_hindu_nationalist"):
+            self.assertIn(movement, self.plan.ma_keyed)
+        hosted = block(self.triggers, "te_pa_gen_ma_hosted")
+        effects = read(gen.EFFECTS_OUT)
+        type_do = block(effects, "te_pa_gen_ma_type_do")
+        each = block(effects, "te_pa_gen_ma_each_type")
+        for movement in self.plan.ma_keyed:
+            with self.subTest(movement=movement):
+                self.assertNotRegex(hosted, rf"\b{movement}\b")
+                self.assertNotRegex(type_do, rf"\b{movement}\b")
+                self.assertNotRegex(each, rf"\b{movement}\b")
+                self.assertNotRegex(self.triggers, rf"te_pa_gen_ma_listed_{movement}\b")
+                with mock_hosted((movement,)), self.assertRaises(ValueError):
+                    gen.render_ma_triggers(self.plan)
+        # every type the debug host takes is one te_pa_gen_ma_type_do knows, and the generator refuses any other
+        self.assertEqual(re.findall(r"is_political_movement_type = (\w+)", type_do), gen.ma_debug_hosted(self.plan))
 
     def test_the_generator_refuses_a_cultural_or_religious_hosted_type(self):
         for movement in cfg.MOVEMENT_MONEY_EXCLUDED:
@@ -442,6 +468,26 @@ class MovementActorTest(unittest.TestCase):
         # the switch is a hand-written value, 0 on main
         switch = (ROOT / "common/script_values/te_pa_ma_values.txt").read_text(encoding="utf-8-sig")
         self.assertRegex(switch, r"(?m)^te_pa_ma_debug_on = 0$")
+
+    def test_any_hosted_is_the_switch_on_main_and_always_with_a_listed_type(self):
+        """The chassis S4's review: ma_revolution's BROKEN line for a loser that does not resolve is gated on the host
+        being able to hold anything, by a trigger that costs nothing: the switch's compare while MA_HOSTED is empty,
+        always once it names a type."""
+        self.assertEqual(block(self.triggers, "te_pa_gen_ma_any_hosted").split(), ["te_pa_ma_debug_on", ">", "0"])
+        with mock_hosted(("movement_labor",)):
+            text = gen.render_ma_triggers(self.plan)
+        self.assertEqual(block(text, "te_pa_gen_ma_any_hosted").split(), ["always", "=", "yes"])
+        repair = block(read("common/scripted_effects/te_pa_core_effects.txt"), "te_pa_repair_after_civil_war")
+        broken = re.search(r"if = \{\s*limit = \{\s*var:te_cw_rebels_won \?= 1\s*NOT = \{ exists = scope:te_cw_loser \}\s*"
+                           r"te_pa_gen_ma_any_hosted = yes\s*NOT = \{ has_global_variable = te_pa_sc_ma_rev_done \}\s*\}\s*"
+                           r"set_global_variable = \{ name = te_pa_sc_ma_rev_done value = 1 \}\s*"
+                           r'debug_log = "TE_SELF_CHECK BROKEN ma_revolution loser=none [^"]*"\s*'
+                           r"debug_log_scopes = yes\s*\}", repair)
+        self.assertIsNotNone(broken)
+        # the done mark is the attach's verdict's, so no OK can follow the BROKEN line
+        attach = block(read("common/scripted_effects/te_pa_ma_effects.txt"), "te_pa_ma_attach")
+        self.assertIn("NOT = { has_global_variable = te_pa_sc_ma_rev_done }", attach)
+        self.assertNotIn("TE_SELF_CHECK OK ma_revolution", repair)
 
     def test_each_axis_renders_clamped_through_the_voice_from_the_firms_tables(self):
         for axis, lines in gen.temperament_weights(self.plan).items():
@@ -1583,7 +1629,10 @@ class AuditsTest(unittest.TestCase):
               # Issue #2188: the cartel's lawful and utility tests the generated te_pa_gen_outlaws_cartel_<law> read
               "common/scripted_triggers/te_pa_trust_triggers.txt",
               # pa5: the law picks' floor, keep rule and kept law (te_pa_law_pick_floor, te_pa_law_keep_value)
-              "common/script_values/te_pa_campaign_values.txt")
+              "common/script_values/te_pa_campaign_values.txt",
+              # The actor chassis S4: the kind test and the suspend a revolution's restore calls (te_pa_gen_ma_cw_restore)
+              "common/scripted_triggers/te_pa_core_triggers.txt",
+              "common/scripted_effects/te_pa_ma_effects.txt")
 
     @classmethod
     def setUpClass(cls):

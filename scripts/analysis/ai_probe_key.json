@@ -3073,6 +3073,17 @@
    "n_pa_chassis",
    "n_pa_unknown",
    "n_pa_secret"
+  ],
+  "Z3": [
+   "pa_ma_actors",
+   "pa_ma_unturned",
+   "pa_ma_c_growing",
+   "pa_ma_c_steady",
+   "pa_ma_c_weakening",
+   "pa_ma_dues",
+   "n_ma_attached",
+   "n_ma_reformed",
+   "n_ma_suspended"
   ]
  },
  "pa_goals": [
@@ -3089,6 +3100,16 @@
   "prospering": 1,
   "steady": 0,
   "failing": -1
+ },
+ "pa_ma_conditions": {
+  "growing": 1,
+  "steady": 0,
+  "weakening": -1
+ },
+ "pa_ma_counters": {
+  "attached": 340,
+  "reformed": 341,
+  "suspended": 342
  },
  "pa_survival_line": 80,
  "pa_kinds": [

@@ -91,6 +91,11 @@ of the state's actions also log an E line as they happen (pa_declare, pa_answer,
 the ledger's one writer, te_pa_ledger_add (te_pa_ledger_effects.txt, hand-written), which calls te_aip_pa_ledger
 behind the probe's latch: that one call is the probe's only line in Private Actors' files, and goes with the probe.
 PA_LEDGER maps every ledger code to its tier; the W line gains the rule's setting (`r_pa`).
+The actor chassis S4 (2026-12-01) adds Z3, the movement host: the country's movement actors (political movements
+holding a Private Actors record), those awaiting their first turn, by condition (growing, steady, weakening), their
+dues a year, and the host's own lines since the last report by code (attached 340, re-formed 341, suspended 342), so a
+soak with the debug host on reads how many records were made, waited and came back. A game with no movement actor
+prints zeros there; the line is keyed under `pa_lines`, so an older log simply has none.
 Every figure in an S line comes through a script value (`[THIS.ScriptValue('x')|n]`), the one accessor form the
 mod has always seen print (docs/guides/scripting_best_practices.md, `debug_log` Loc-String Templating Limitations).
 
@@ -621,6 +626,14 @@ PA_LEDGER = {
 # The counters Z2 prints (te_aip_n_pa_<name>), flows since the country's last report: one a tier, the lines of a code
 # PA_LEDGER lacks, and the secret lines (KNOWN 0) among all of them.
 PA_COUNTERS = PA_TIERS + ["unknown", "secret"]
+# The actor chassis S4 (docs/superpowers/specs/2026-12-01-pa-actor-chassis-design.md § 7.4): the movement host's own
+# lines, counted by code beside their tier's count and printed in Z3 (te_aip_n_pa_ma_<name>, as n_ma_<name>, so the
+# report's sum of Z2's n_pa_ fields counts each line once): a record attached anew, re-formed from the mirror, and its
+# movement disbanded (the record waiting). Their lines are written only once the system has run a quarter in the
+# country (te_pa_ma_attach's guard), so a game's first movements are in Z3's actors and not in attached.
+PA_MA_COUNTERS = {"attached": 340, "reformed": 341, "suspended": 342}
+# Z3's movement actors by condition (te_pa_cond): 1 growing, 0 steady, -1 weakening (te_pa_ma_cond_value).
+PA_MA_CONDITIONS = [("growing", 1), ("steady", 0), ("weakening", -1)]
 # How the E line of an answer ends (its verb less 30); an answer whose firm's te_pa_move_why is 1 was the posture's
 # default (te_pa_moves_values.txt's reason codes: the player let the event go, or an AI answered as its posture has it).
 PA_ENDS = ["granted", "stood aside", "refused"]
@@ -1866,7 +1879,21 @@ def pa_lines() -> list[tuple[str, list[Field]]]:
         + [firms("pa_surv80", f"has_variable = te_pa_p_survival var:te_pa_p_survival > {PA_SURVIVAL_LINE}")]
     )
     moves = [variable(f"n_pa_{name}", f"te_aip_n_pa_{name}") for name in PA_COUNTERS]
-    return [("Z1", goals), ("Z2", moves)]
+
+    def actors(key: str, test: str = "") -> Field:
+        limit = "has_variable = te_pa_init te_pa_is_ma = yes" + (f" {test}" if test else "")
+        return Field(key, f"\tvalue = 0\n\tevery_political_movement = {{\n\t\tlimit = {{ {limit} }}\n\t\tadd = 1\n\t}}")
+
+    # Z3, the movement host (the actor chassis S4): the country's movement actors, those awaiting their first turn, by
+    # condition, their dues a year at today's rate, and the host's lines since the last report.
+    hosted = (
+        [actors("pa_ma_actors"), actors("pa_ma_unturned", "var:te_pa_turns ?= 0")]
+        + [actors(f"pa_ma_c_{name}", f"var:te_pa_cond ?= {value}") for name, value in PA_MA_CONDITIONS]
+        + [Field("pa_ma_dues", "\tvalue = 0\n\tevery_political_movement = {\n\t\tlimit = { has_variable = te_pa_init "
+                 "te_pa_is_ma = yes }\n\t\tadd = te_pa_ma_dues_year\n\t}")]
+        + [variable(f"n_ma_{name}", f"te_aip_n_pa_ma_{name}") for name in PA_MA_COUNTERS]
+    )
+    return [("Z1", goals), ("Z2", moves), ("Z3", hosted)]
 
 
 def pa_values() -> str:
@@ -1913,7 +1940,7 @@ def pa_effects() -> str:
     ]
     for name, fields in pa_lines():
         out.append(f'\tdebug_log = "TE_AIP S {name} {LINE_HEAD} ' + " ".join(f.accessor() for f in fields) + '"\n')
-    for name in PA_COUNTERS:
+    for name in PA_COUNTERS + [f"ma_{name}" for name in PA_MA_COUNTERS]:
         out.append(f"\tset_variable = {{ name = te_aip_n_pa_{name} value = 0 }}\n")
     out.append("}\n\n")
     count = []
@@ -1921,6 +1948,9 @@ def pa_effects() -> str:
         word = "if" if i == 1 else "else_if"
         count.append(f"\t{word} = {{ limit = {{ te_aip_pa_tier_now = {i} }} te_aip_pa_count = {{ N = {name} }} }}\n")
     count.append("\telse = { te_aip_pa_count = { N = unknown } }\n")
+    for i, (name, code) in enumerate(PA_MA_COUNTERS.items()):
+        word = "if" if i == 0 else "else_if"
+        count.append(f"\t{word} = {{ limit = {{ te_aip_pa_verb_now = {code} }} te_aip_pa_count = {{ N = ma_{name} }} }}\n")
     out.append(
         "# A Private Actors ledger line, counted for the country whose ledger it goes in (country scope; scope:te_pa_l_actor\n"
         "# the firm). Called from the ledger's one writer, te_pa_ledger_add (te_pa_ledger_effects.txt), behind the probe's\n"
@@ -1930,7 +1960,9 @@ def pa_effects() -> str:
         "# move (te_pa_move_close). So an answer for that firm with no move under way answers it (a pa_answer line: the\n"
         "# end, the kind, the firm's te_pa_move_why, 1 for the posture's default), and any other answer is the state's own\n"
         "# act (a charter granted unasked, te_pa_sa_charter), counted with the state's actions (a pa_state line, as each\n"
-        "# of those logs).\n"
+        "# of those logs). Only a firm's line is held or compared as a move's (the actor chassis S4: a movement actor\n"
+        "# declares no move until S5, and comparing a movement with a company logs a script error), so each test of the\n"
+        "# line's author reads its kind first.\n"
         "te_aip_pa_ledger = {\n"
         "\tte_aip_ensure_id = yes\n"
         "\tset_variable = { name = te_aip_pa_verb value = $VERB$ }\n"
@@ -1943,6 +1975,7 @@ def pa_effects() -> str:
         "\t\t\t\thas_variable = te_aip_pa_mv_firm\n"
         "\t\t\t\tNOT = { has_variable = te_pa_move_firm }\n"
         "\t\t\t\texists = scope:te_pa_l_actor\n"
+        "\t\t\t\tscope:te_pa_l_actor = { te_pa_is_ma = no }\n"
         "\t\t\t\tscope:te_pa_l_actor = var:te_aip_pa_mv_firm\n"
         "\t\t\t}\n"
         "\t\t\tset_variable = { name = te_aip_pa_why value = 0 }\n"
@@ -1973,7 +2006,10 @@ def pa_effects() -> str:
         "\t\t}\n"
         "\t\tset_variable = { name = te_aip_pa_goal value = 0 }\n"
         "\t\tif = {\n"
-        "\t\t\tlimit = { exists = scope:te_pa_l_actor }\n"
+        "\t\t\tlimit = {\n"
+        "\t\t\t\texists = scope:te_pa_l_actor\n"
+        "\t\t\t\tscope:te_pa_l_actor = { te_pa_is_ma = no }\n"
+        "\t\t\t}\n"
         "\t\t\tset_variable = { name = te_aip_pa_mv_firm value = scope:te_pa_l_actor }\n"
         "\t\t\tif = {\n"
         "\t\t\t\tlimit = { scope:te_pa_l_actor = { has_variable = te_pa_goal } }\n"
@@ -2089,6 +2125,8 @@ def render_key(cat: dict) -> str:
         "pa_lines": {name: [field.key for field in fields] for name, fields in pa_lines()},
         "pa_goals": PA_GOALS,
         "pa_conditions": dict(PA_CONDITIONS),
+        "pa_ma_conditions": dict(PA_MA_CONDITIONS),
+        "pa_ma_counters": PA_MA_COUNTERS,
         "pa_survival_line": PA_SURVIVAL_LINE,
         "pa_kinds": PA_KINDS,
         "pa_tiers": PA_TIERS,
