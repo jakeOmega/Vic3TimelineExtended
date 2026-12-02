@@ -52,8 +52,13 @@ STBD_EDGE = [(-8.05, 0.62), (-7.55, 0.86), (-7.0, 1.05), (-6.3, 1.18), (-5.6, 1.
 ELEVATORS = [(-1, 0.98, 1.54, -2.55, -1.60), (-1, 0.98, 1.54, -1.25, -0.30), (-1, 0.98, 1.54, 2.65, 3.60),
              (1, 0.98, 1.52, 4.35, 5.30)]
 GAP = 0.014            # between an elevator platform and the deck around it
-# Island footprint (starboard), y from fore to aft.
-XI0, XI1, YI0, YI1 = -1.40, -0.90, 0.95, 2.15
+SKIRT_Y = (-7.97, 7.83)  # the sponson skirts run between these; the slab's underside closes the ends
+# Island footprint (starboard), y from fore to aft, and its levels: the body's top, the bridge's,
+# the roof's. The mast stands on the roof; the ensign hangs from its gaff.
+XI0, XI1, YI0, YI1 = -1.42, -0.88, 0.85, 2.25
+Z_ISL1, Z_ISL2, Z_ISL3 = 1.60, 1.70, 1.82
+MAST_X, MAST_Y = -1.17, 1.42
+FLAG_Y, FLAG_Z = 1.60, 2.48
 
 # The angled deck: the landing area's centreline crosses the stern edge at LAND_X and runs
 # toward the port bow at LAND_DEG; LAND_HALF is half the landing area's width.
@@ -169,8 +174,12 @@ def build_hull(kit):
         # ring order (port top -> keel -> starboard top) x aft winds every side quad outward
         for j in range(len(ra) - 1):
             b.face([ra[j], ra[j + 1], rb[j + 1], rb[j]], "hull", smooth=True)
+        # the top, hidden under the flight deck: marked as detail so it takes little of the atlas
+        # (the hull has no LOD 1 to drop it from)
+        b.detail = True
         b.face([ra[0], rb[0], cb, ca], "deck", want=(0, 0, 1))
         b.face([ca, cb, rb[-1], ra[-1]], "deck", want=(0, 0, 1))
+        b.detail = False
     verts, centre = rings[-1]
     b.face(verts + [centre], "hull", want=(0, 1, 0))   # transom
 
@@ -428,67 +437,99 @@ def build_island(kit, b):
     from mathutils import Vector
     plan = island_plan()
     slope = ISLAND_SLOPE
-    b.stacked_prism(plan, [(Z_FD - 0.01, 1.30, "wall"), (1.30, 1.56, "wall")], slope=slope, top_category="roof")
-    for side in (1, 3, 5, 7):   # radar faces on the chamfers: fore and aft, both sides
-        spy_panel(kit, b, plan, side, Z_FD - 0.01, slope, 1.42, 0.10)
-    # bridge: windows leaning outward, then the flag level
-    plan_b = kit.inset_polygon(plan, slope * (1.56 - Z_FD + 0.01))
-    lean = -0.35
-    b.stacked_prism(plan_b, [(1.56, 1.66, {4: "wall", "default": "glass"})], slope=lean, top_category="roof")
-    plan_c = kit.inset_polygon(plan_b, lean * 0.10)
-    b.stacked_prism(plan_c, [(1.66, 1.76, "wall")], slope=0.04, top_category="roof")
-    # primary flight control, overhanging the deck at the island's after port corner
-    pri = [(-0.84, 1.70), (-0.84, 2.08), (-1.06, 2.08), (-1.06, 1.70)]
-    b.stacked_prism(pri, [(1.76, 1.84, {2: "wall", "default": "glass"}), (1.84, 1.88, "wall")], slope=-0.15,
+    z0 = Z_FD - 0.01
+    # the island body, with a band of windows across its front on the third level
+    front = {5: "glass", 6: "glass", 7: "glass", "default": "wall"}
+    b.stacked_prism(plan, [(z0, 1.30, "wall"), (1.30, 1.34, front), (1.34, Z_ISL1, "wall")], slope=slope,
                     top_category="roof")
-    b.box(-1.06, -0.84, 1.70, 2.08, 1.748, 1.762, "wall", bottom=True)   # its floor, seen from the deck
+    for side in (1, 3, 5, 7):   # radar faces on the chamfers: fore and aft, both sides
+        spy_panel(kit, b, plan, side, z0, slope, 1.47, 0.105)
+    # bridge: windows leaning outward, then the flag level
+    plan_b = kit.inset_polygon(plan, slope * (Z_ISL1 - z0))
+    lean = -0.35
+    b.stacked_prism(plan_b, [(Z_ISL1, Z_ISL2, {4: "wall", "default": "glass"})], slope=lean, top_category="roof")
+    plan_c = kit.inset_polygon(plan_b, lean * (Z_ISL2 - Z_ISL1))
+    b.stacked_prism(plan_c, [(Z_ISL2, Z_ISL3, "wall")], slope=0.04, top_category="roof")
+    # primary flight control, overhanging the deck at the island's after port corner
+    pri = [(XI1 + 0.06, 1.78), (XI1 + 0.06, 2.18), (XI1 - 0.17, 2.18), (XI1 - 0.17, 1.78)]
+    b.stacked_prism(pri, [(Z_ISL3, Z_ISL3 + 0.08, {2: "wall", "default": "glass"}),
+                          (Z_ISL3 + 0.08, Z_ISL3 + 0.12, "wall")], slope=-0.15, top_category="roof")
+    b.box(pri[2][0], pri[0][0], pri[0][1], pri[1][1], Z_ISL3 - 0.012, Z_ISL3 + 0.002, "wall", bottom=True)
+    z_pri = Z_ISL3 + 0.12
 
     # mast: a tapered tower on the roof, platform, planar air-search array, yards, top
-    mx, my = -1.18, 1.45
-    mast = [(mx + 0.08, my - 0.08), (mx + 0.08, my + 0.08), (mx - 0.08, my + 0.08), (mx - 0.08, my - 0.08)]
-    b.stacked_prism(mast, [(1.76, 2.58, "mast")], slope=0.03, rake=0.03, top_category="mast")
-    b.box(mx - 0.13, mx + 0.13, my - 0.20, my + 0.15, 2.03, 2.055, "mast", top_category="roof")
-    b.cylinder((mx, my - 0.15, 2.055), (mx, my - 0.17, 2.11), 0.02, 0.02, 8, "dark")
-    b.plate(Vector((mx, my - 0.18, 2.20)), (1, 0, 0), (0, math.sin(math.radians(15)), math.cos(math.radians(15))),
-            [(-0.15, -0.10), (0.15, -0.10), (0.15, 0.10), (-0.15, 0.10)], 0.02, "panel", rim_category="dark")
-    b.box(mx - 0.26, mx + 0.26, my + 0.005, my + 0.03, 2.34, 2.36, "mast")
-    b.box(mx - 0.17, mx + 0.17, my + 0.015, my + 0.04, 2.48, 2.50, "mast")
-    for x in (mx - 0.24, mx + 0.24):   # electronic-support pods on the yard ends
-        b.box(x - 0.018, x + 0.018, my - 0.01, my + 0.05, 2.30, 2.34, "white")
-    b.cylinder((mx, my + 0.025, 2.58), (mx, my + 0.025, 2.64), 0.055, 0.05, 14, "white")   # TACAN
-    b.cylinder((mx, my + 0.025, 2.64), (mx, my + 0.03, 2.98), 0.012, 0.007, 8, "mast")
-    b.dome((mx, my + 0.03, 2.97), 0.026, 0.026, 10, 3, "white")
-    b.cylinder((mx, my + 0.05, 2.38), (mx, 1.98, 2.45), 0.006, 0.005, 6, "mast")   # gaff for the ensign
-    # satellite-communication domes on the roof
-    for y in (1.10, 1.92):
-        x = -1.28
-        b.cylinder((x, y, 1.755), (x, y, 1.80), 0.05, 0.05, 16, "white", caps=(True, False))
-        b.dome((x, y, 1.80), 0.05, 0.05, 16, 4, "white")
-    # fire-control directors at the island's forward corners
-    for x in (-1.02, -1.30):
-        b.cylinder((x, 1.03, 1.755), (x, 1.03, 1.80), 0.025, 0.022, 8, "wall")
-        b.cylinder((x, 1.03, 1.83), (x, 1.01, 1.83), 0.04, 0.036, 12, "white", cap_category="white")
+    mx, my = MAST_X, MAST_Y
+    zm = Z_ISL3
+    mast = [(mx + 0.085, my - 0.085), (mx + 0.085, my + 0.085), (mx - 0.085, my + 0.085), (mx - 0.085, my - 0.085)]
+    b.stacked_prism(mast, [(zm, zm + 0.88, "mast")], slope=0.03, rake=0.03, top_category="mast")
+    zp = zm + 0.30
+    b.box(mx - 0.14, mx + 0.14, my - 0.22, my + 0.16, zp - 0.025, zp, "mast", top_category="roof")
+    b.cylinder((mx, my - 0.16, zp), (mx, my - 0.18, zp + 0.06), 0.022, 0.022, 8, "dark")
+    tilt = math.radians(15)
+    b.plate(Vector((mx, my - 0.20, zp + 0.16)), (1, 0, 0), (0, math.sin(tilt), math.cos(tilt)),
+            [(-0.16, -0.11), (0.16, -0.11), (0.16, 0.11), (-0.16, 0.11)], 0.022, "panel", rim_category="dark")
+    b.cylinder((mx + 0.10, my + 0.12, zp), (mx + 0.10, my + 0.12, zp + 0.05), 0.035, 0.035, 12, "white",
+               caps=(False, False))   # data-link radome on the platform's after corner
+    b.dome((mx + 0.10, my + 0.12, zp + 0.05), 0.035, 0.03, 12, 3, "white")
+    zy = zm + 0.62
+    b.box(mx - 0.28, mx + 0.28, my + 0.01, my + 0.035, zy, zy + 0.02, "mast")
+    b.box(mx - 0.18, mx + 0.18, my + 0.02, my + 0.045, zy + 0.14, zy + 0.16, "mast")
+    for x in (mx - 0.25, mx + 0.25):   # electronic-support pods on the yard ends
+        b.box(x - 0.02, x + 0.02, my - 0.01, my + 0.055, zy - 0.045, zy, "white")
+    zt = zm + 0.88
+    b.cylinder((mx, my + 0.026, zt), (mx, my + 0.026, zt + 0.06), 0.058, 0.052, 14, "white")   # TACAN
+    b.cylinder((mx, my + 0.026, zt + 0.06), (mx, my + 0.03, zt + 0.42), 0.012, 0.007, 8, "mast")
+    b.dome((mx, my + 0.03, zt + 0.41), 0.026, 0.026, 10, 3, "white")
+    b.cylinder((mx, my + 0.05, FLAG_Z + 0.025), (mx, FLAG_Y + 0.40, FLAG_Z + 0.09), 0.006, 0.005, 6,
+               "mast")   # gaff for the ensign
+    # satellite-communication domes and fire-control directors on the roof
+    for y in (YI0 + 0.16, YI1 - 0.22):
+        x = XI0 + 0.13
+        b.cylinder((x, y, Z_ISL3 - 0.005), (x, y, Z_ISL3 + 0.045), 0.055, 0.055, 16, "white", caps=(True, False))
+        b.dome((x, y, Z_ISL3 + 0.045), 0.055, 0.055, 16, 4, "white")
+    for x in (XI1 - 0.11, XI0 + 0.30):
+        y = YI0 + 0.12
+        b.cylinder((x, y, Z_ISL3 - 0.005), (x, y, Z_ISL3 + 0.045), 0.025, 0.022, 8, "wall")
+        b.cylinder((x, y + 0.01, Z_ISL3 + 0.075), (x, y - 0.012, Z_ISL3 + 0.075), 0.04, 0.036, 12, "white",
+                   cap_category="white")
+    # exhaust vents for the ship's diesel generators, aft on the roof
+    b.box(XI0 + 0.24, XI0 + 0.36, YI1 - 0.30, YI1 - 0.12, Z_ISL3 - 0.005, Z_ISL3 + 0.07, "wall", top_category="dark")
+
+    # bridge wings at the navigation bridge, both sides, forward
+    for side in (1, -1):
+        x_wall = (XI1 if side > 0 else XI0) - side * slope * (Z_ISL1 - z0)
+        xa, xb = sorted((x_wall - side * 0.02, x_wall + side * 0.10))
+        b.box(xa, xb, YI0 + 0.04, YI0 + 0.30, Z_ISL1 - 0.02, Z_ISL1, "wall", top_category="roof", bottom=True)
 
     # ---- island detail ----
     b.detail = True
-    for y in (1.25, 1.85):   # doors onto the deck
+    for side in (1, -1):
+        x_wall = (XI1 if side > 0 else XI0) - side * slope * (Z_ISL1 - z0)
+        xo = x_wall + side * 0.088
+        b.railing([(xo - side * 0.08, YI0 + 0.052, Z_ISL1), (xo, YI0 + 0.052, Z_ISL1), (xo, YI0 + 0.288, Z_ISL1),
+                   (xo - side * 0.08, YI0 + 0.288, Z_ISL1)], height=0.035, spacing=0.06)
+    for y in (YI0 + 0.30, YI1 - 0.40):   # doors onto the deck
         wall_plate(kit, b, (1, 0, slope), (XI1 - slope * 0.06 + 0.001, y, Z_FD + 0.06), 0.05, 0.11, "door")
-    wall_plate(kit, b, (-1, 0, slope), (XI0 + slope * 0.06 - 0.001, 1.55, Z_FD + 0.06), 0.05, 0.11, "door")
+    wall_plate(kit, b, (-1, 0, slope), (XI0 + slope * 0.06 - 0.001, YI0 + 0.70, Z_FD + 0.06), 0.05, 0.11, "door")
     # hull number on both sides
     for side in (1, -1):
-        x = (XI1 if side > 0 else XI0) - side * slope * 0.22
+        x = (XI1 if side > 0 else XI0) - side * slope * 0.20
         up = Vector((-side * slope, 0, 1)).normalized()
-        text_on_plane(b, "82", (x + side * 0.004, 1.52, 1.22), (0, side, 0), up, 0.30, "white")
-    # lifelines round the roofs, vulture's row
-    top = kit.inset_polygon(plan_c, 0.04 * 0.10 + 0.015)
-    b.railing([(x, y, 1.76) for x, y in top + top[:1]], height=0.04, spacing=0.08)
-    b.railing([(x, y, 1.88) for x, y in kit.inset_polygon(pri, -0.15 * 0.12 + 0.012)]
-              + [kit.inset_polygon(pri, -0.15 * 0.12 + 0.012)[0] + (1.88,)], height=0.035, spacing=0.08)
-    b.railing([(mx - 0.12, my - 0.19, 2.055), (mx + 0.12, my - 0.19, 2.055), (mx + 0.12, my + 0.14, 2.055),
-               (mx - 0.12, my + 0.14, 2.055), (mx - 0.12, my - 0.19, 2.055)], height=0.03, spacing=0.06)
-    # whip antennas from the roof corners
-    for (x0, y0, dx) in ((-0.92, 1.12, 0.05), (-0.92, 1.95, 0.05), (-1.38, 1.15, -0.05), (-1.38, 1.98, -0.05)):
-        b.beam((x0, y0, 1.76), (x0 + dx, y0, 2.10), 0.006, "mast")
+        text_on_plane(b, "82", (x + side * 0.004, (YI0 + YI1) / 2 + 0.05, 1.19), (0, side, 0), up, 0.32, "white")
+    # lifelines round the roofs and the mast platform; vulture's row
+    top = kit.inset_polygon(plan_c, 0.04 * (Z_ISL3 - Z_ISL2) + 0.015)
+    b.railing([(x, y, Z_ISL3) for x, y in top + top[:1]], height=0.04, spacing=0.08)
+    ring = kit.inset_polygon(pri, -0.15 * 0.12 + 0.012)
+    b.railing([(x, y, z_pri) for x, y in ring + ring[:1]], height=0.035, spacing=0.08)
+    b.railing([(mx - 0.13, my - 0.21, zp), (mx + 0.13, my - 0.21, zp), (mx + 0.13, my + 0.15, zp),
+               (mx - 0.13, my + 0.15, zp), (mx - 0.13, my - 0.21, zp)], height=0.03, spacing=0.06)
+    # whip antennas from the roof corners, dipoles hanging from the yards
+    for (x0, y0, dx) in ((XI1 - 0.03, YI0 + 0.25, 0.05), (XI1 - 0.03, YI1 - 0.45, 0.05),
+                         (XI0 + 0.03, YI0 + 0.25, -0.05), (XI0 + 0.03, YI1 - 0.10, -0.05),
+                         (XI0 + 0.03, YI0 + 0.75, -0.06)):
+        b.beam((x0, y0, Z_ISL3), (x0 + dx, y0, Z_ISL3 + 0.36), 0.006, "mast")
+    for x in (mx - 0.20, mx - 0.12, mx + 0.12, mx + 0.20):
+        b.beam((x, my + 0.02, zy), (x, my + 0.02, zy - 0.10), 0.005, "mast")
     b.detail = False
 
 
@@ -498,8 +539,16 @@ def build_base(kit, hull):
     surface = kit.Surface(hull)
 
     # flight deck slab and its elevators
+    # The slab has no underside of its own: the skirts below close the overhang along both
+    # sides, the hull closes the rest, and only the strips past the stem and the transom need
+    # a face (an underside the size of the deck would take as much of the atlas as the deck).
     outline = deck_outline()
-    b.prism(outline, Z_SLAB, Z_FD, "hull", top_category="deck", bottom=True)
+    b.prism(outline, Z_SLAB, Z_FD, "hull", top_category="deck")
+    yb, ys = SKIRT_Y
+    for y0, y1 in ((Y_DECK_BOW, yb), (ys, Y_DECK_STERN)):
+        quad = [(-edge_half(STBD_EDGE, y0), y0), (edge_half(PORT_EDGE, y0), y0), (edge_half(PORT_EDGE, y1), y1),
+                (-edge_half(STBD_EDGE, y1), y1)]
+        b.face([b.vert((x, y, Z_SLAB)) for x, y in quad], "hull", want=(0, 0, -1))
     for side, x_in, x_out, y0, y1 in ELEVATORS:
         xa, xb = sorted((side * x_in, side * x_out))
         b.box(xa, xb, y0, y1, Z_FD - 0.042, Z_FD - 0.003, "hull", top_category="deck", bottom=True)
@@ -507,10 +556,11 @@ def build_base(kit, hull):
         hull_patch(b, surface, side, y0 + 0.06, y1 - 0.06, 0.50, 0.86, "dark")
 
     # sponson skirts: the overhang's underside, from the deck edge down to the hull side
+    bow_ends = []
     for side in (1, -1):
         def skip(y, side=side):
             return in_elevator(side, y)
-        for run in edge_runs(side, Y_STEM + 0.05, Y_TRANSOM - 0.02, 0.25, skip):
+        for run in edge_runs(side, SKIRT_Y[0], SKIRT_Y[1], 0.25, skip):
             tops, bots, roots = [], [], []
             for x, y, _ in run:
                 loc_top, _n = surface.side_point(side, y, Z_SLAB - 0.005)
@@ -519,6 +569,9 @@ def build_base(kit, hull):
                 over = abs(x) - abs(loc_top.x)
                 zb = max(0.55, Z_SLAB - 0.55 * max(over, 0.0))
                 loc_bot, _n = surface.side_point(side, y, zb)
+                while loc_bot is None and zb < Z_SLAB - 0.02:   # past the raked stem: meet it higher up
+                    zb += 0.02
+                    loc_bot, _n = surface.side_point(side, y, zb)
                 if loc_bot is None:
                     continue
                 tops.append(b.vert((x, y, Z_SLAB)))
@@ -529,6 +582,12 @@ def build_base(kit, hull):
             if tops:
                 b.face([tops[0], bots[0], roots[0]], "hull", want=(0, -1, 0))
                 b.face([tops[-1], bots[-1], roots[-1]], "hull", want=(0, 1, 0))
+            if run[0][1] <= SKIRT_Y[0] + 1e-6 and tops:
+                bow_ends.append((tops[0].co.copy(), bots[0].co.copy()))
+    # the bow between the two skirts' forward ends
+    if len(bow_ends) == 2:
+        (tp, bp), (ts, bs) = bow_ends
+        b.face([b.vert(tp), b.vert(ts), b.vert(bs), b.vert(bp)], "hull", want=(0, -1, 0))
 
     # weapon sponsons
     for name in ("mount_fwd_s", "mount_fwd_p", "mount_waist_p", "mount_aft_s1", "mount_aft_s2", "mount_aft_p"):
@@ -557,6 +616,10 @@ def build_base(kit, hull):
         hull_plate(kit, b, surface, side, -7.15, 0.585, [(-0.034, -0.008), (0.034, -0.008), (0.034, 0.005),
                                                           (-0.034, 0.005)], "barrel", thickness=0.008)
     wall_plate(kit, b, (0, 1, 0), (0.0, Y_TRANSOM + 0.002, 0.68), 1.20, 0.30, "dark", rim="hull")
+    # underway replenishment stations: recesses in the hull side below the deck edge
+    for side, ys in ((1, (3.55, 6.15)), (-1, (-4.30, 4.35, 5.55))):
+        for y in ys:
+            hull_patch(b, surface, side, y - 0.16, y + 0.16, 0.60, 0.80, "dark", nu=2, nv=1)
 
     # ---- detail ----------------------------------------------------------------------
     # Faces built while b.detail is True are small fittings: LOD 1 drops them and the atlas
@@ -603,20 +666,27 @@ def build_base(kit, hull):
 
     # deck numbers: at the bow between the catapults, and at the landing area's after end,
     # both reading from astern (the landing pilot's view)
-    text_on_plane(b, "82", (0.0, -7.18, Z_FD + 0.002), (-1, 0, 0), (0, -1, 0), 0.95, "white")
+    text_on_plane(b, "82", (0.0, -7.18, Z_FD + 0.002), (-1, 0, 0), (0, -1, 0), 0.95, "white", resolution=5)
     (lx, ly), (ax, ay), (cx, cy) = landing_frame()
     a = 0.85
-    text_on_plane(b, "82", (lx + ax * a, ly + ay * a, Z_FD + 0.002), (ay, -ax, 0), (ax, ay, 0), 0.70, "white")
+    text_on_plane(b, "82", (lx + ax * a, ly + ay * a, Z_FD + 0.002), (ay, -ax, 0), (ax, ay, 0), 0.70, "white",
+                  resolution=5)
 
     # folding whip antennas along the deck edges, leaning outboard
-    for side, ys in ((1, (-3.60, 0.40, 2.40, 6.30)), (-1, (-4.40, 4.55, 5.30, 6.75))):
+    for side, ys in ((1, (-6.80, -5.00, -3.60, 0.40, 2.40, 3.80, 6.30)),
+                     (-1, (-7.00, -4.40, -3.40, 0.55, 2.40, 4.55, 5.30, 6.75))):
         chain = PORT_EDGE if side > 0 else STBD_EDGE
         for y in ys:
             x = side * (edge_half(chain, y) + 0.03)
-            b.beam((x, y, Z_SLAB - 0.02), (x + side * 0.20, y, Z_SLAB + 0.30), 0.008, "mast")
+            b.beam((x, y, Z_SLAB - 0.02), (x + side * 0.08, y, Z_SLAB + 0.32), 0.008, "mast")
 
-    # deck tractors by the island
+    # the crash crane, parked forward of the elevators, and deck tractors by the island
     b.detail = False
+    b.box(-1.21, -1.03, -3.17, -2.95, Z_FD - 0.002, Z_FD + 0.07, "orange", top_category="orange")
+    b.box(-1.21, -1.12, -3.25, -3.17, Z_FD - 0.002, Z_FD + 0.09, "orange", top_category="orange")
+    b.box(-1.205, -1.125, -3.255, -3.245, Z_FD + 0.05, Z_FD + 0.085, "glass")
+    b.beam((-1.10, -3.05, Z_FD + 0.07), (-1.06, -3.55, Z_FD + 0.24), 0.03, "orange")
+    b.beam((-1.06, -3.55, Z_FD + 0.24), (-1.06, -3.56, Z_FD + 0.10), 0.006, "dark")
     for x, y, yaw in ((-0.62, 0.95, 20), (-0.66, 2.30, -15), (-0.58, -0.20, 80)):
         c, s = math.cos(math.radians(yaw)), math.sin(math.radians(yaw))
         pl = [(x + c * dx - s * dy, y + s * dx + c * dy) for dx, dy in ((0.03, -0.05), (0.03, 0.05), (-0.03, 0.05),
@@ -632,7 +702,7 @@ def build_flag(kit):
     hoist (the flag shader's wave grows along map2's u)."""
     import bmesh
     import bpy
-    x0, y_hoist, z_top, width, height = -1.18, 1.60, 2.40, 0.34, 0.22
+    x0, y_hoist, z_top, width, height = MAST_X, FLAG_Y, FLAG_Z, 0.34, 0.22
     nu, nv = 12, 8
     bm = bmesh.new()
     uv1 = bm.loops.layers.uv.new("map1")
@@ -710,6 +780,21 @@ class _Nodes:
     def stripes(self, v, per_unit, duty):
         return self.m("LESS_THAN", self.m("FRACT", self.m("MULTIPLY", v, per_unit)), duty)
 
+    def noise(self, u, v, scale, lo, hi, detail=6.0):
+        """Noise over the plane (u, v), mapped so that lo..hi in the noise becomes 0..1."""
+        comb = self.nt.nodes.new("ShaderNodeCombineXYZ")
+        self.nt.links.new(u, comb.inputs[0])
+        self.nt.links.new(v, comb.inputs[1])
+        tex = self.nt.nodes.new("ShaderNodeTexNoise")
+        tex.inputs["Scale"].default_value = scale
+        tex.inputs["Detail"].default_value = detail
+        self.nt.links.new(comb.outputs[0], tex.inputs["Vector"])
+        mr = self.nt.nodes.new("ShaderNodeMapRange")
+        self.nt.links.new(tex.outputs["Fac"], mr.inputs["Value"])
+        mr.inputs["From Min"].default_value = lo
+        mr.inputs["From Max"].default_value = hi
+        return mr.outputs[0]
+
     def paint(self, base, fac, color, kit):
         mix = self.nt.nodes.new("ShaderNodeMix")
         mix.data_type = "RGBA"
@@ -738,7 +823,9 @@ def procedural(nt_kit):
 
     def deck_detail(nt, base):
         n = _Nodes(nt)
-        out = base
+        # weathering: patchy, streaked fore and aft, as aircraft and tractors wear the non-skid
+        patches = n.noise(n.m("MULTIPLY", n.x, 3.0), n.m("MULTIPLY", n.y, 0.6), 2.5, 0.45, 0.75)
+        out = n.shade(base, patches, 0.12)
         # tie-down points on a grid
         dots = n.all(n.stripes(n.x, 12.0, 0.12), n.stripes(n.y, 12.0, 0.12))
         out = n.shade(out, dots, 0.30)
@@ -749,9 +836,15 @@ def procedural(nt_kit):
         a_end = (Y_DECK_STERN - (-1.35)) / math.cos(math.radians(LAND_DEG))
         land = n.within(along, 0.02, a_end)
         # touchdown wear along the centreline, then the arresting wires
-        wear = n.all(n.within(along, 1.4, 4.4), n.m("MAXIMUM", n.m("SUBTRACT", 1.0, n.m("MULTIPLY",
-                     n.m("ABSOLUTE", across), 2.6)), 0.0))
+        def tent(v, centre, half):
+            return n.m("MAXIMUM", n.m("SUBTRACT", 1.0, n.m("MULTIPLY", n.m("ABSOLUTE", n.m("SUBTRACT", v, centre)),
+                                                          1.0 / half)), 0.0)
+        wear = n.all(tent(along, 2.9, 1.7), tent(across, 0.0, 0.40))
         out = n.shade(out, wear, 0.30)
+        # tyre marks streaked along the landing axis
+        skids = n.all(n.within(along, 0.8, 4.6), n.band(across, 0.0, 0.30),
+                      n.noise(n.m("MULTIPLY", along, 0.4), n.m("MULTIPLY", across, 14.0), 3.0, 0.55, 0.72))
+        out = n.shade(out, skids, 0.22)
         wires = n.all(n.any(*(n.band(along, a, 0.007) for a in (2.30, 2.62, 2.94, 3.26))),
                       n.band(across, 0.0, LAND_HALF - 0.02))
         out = n.paint(out, wires, SLOT, nt_kit)
@@ -771,6 +864,8 @@ def procedural(nt_kit):
             a = n.lin(ux, uy, -(ux * x0 + uy * y0))
             s = n.lin(-uy, ux, -(-uy * x0 + ux * y0))
             on = n.within(a, -0.02, ln)
+            # exhaust soot on the deck behind the jet-blast deflector
+            out = n.shade(out, n.all(n.within(a, -0.60, -0.16), n.band(s, 0.0, 0.15)), 0.22)
             out = n.paint(out, n.all(on, n.band(s, 0.0, 0.045)), TRACK, nt_kit)
             out = n.paint(out, n.all(on, n.band(s, 0.0, 0.009)), SLOT, nt_kit)
             edges = n.any(n.band(s, 0.058, 0.007), n.band(s, -0.058, 0.007))
@@ -796,7 +891,15 @@ def procedural(nt_kit):
 
     def hull_albedo(nt, base):
         n = _Nodes(nt)
-        out = n.paint(base, n.m("LESS_THAN", n.z, 0.02), (32, 32, 34), nt_kit)
+        # a row of scuttles along the gallery deck, on the upright hull sides only
+        geo = nt.nodes.new("ShaderNodeNewGeometry")
+        nrm = nt.nodes.new("ShaderNodeSeparateXYZ")
+        nt.links.new(geo.outputs["Normal"], nrm.inputs[0])
+        upright = n.m("LESS_THAN", n.m("ABSOLUTE", nrm.outputs["Z"]), 0.35)
+        rows = n.any(n.band(n.z, 0.80, 0.013), n.band(n.z, 0.70, 0.013))
+        scuttles = n.all(rows, n.stripes(n.m("ADD", n.y, 0.03), 4.0, 0.18), n.band(n.y, 0.4, 6.6), upright)
+        out = n.paint(base, scuttles, (34, 36, 38), nt_kit)
+        out = n.paint(out, n.m("LESS_THAN", n.z, 0.02), (32, 32, 34), nt_kit)
         return n.paint(out, n.m("LESS_THAN", n.z, -0.06), (112, 40, 34), nt_kit)
 
     def lines(nt, base, coord_fn, period_scale, width, shade):
