@@ -94,6 +94,7 @@
 #                       step's other inputs the factors read (te_demog_cause_inputs_store; the last two the
 #                       walk's te_dg_sol and te_dg_lit as the step used them)
 #   te_dg_in_saf_work, te_dg_in_saf_ext  the share of work and of accident and violence deaths modern safety prevents
+#   te_dg_ph            the share of infection deaths public health prevents, drifted (#2234; te_demog_medicine_drift)
 #                       (the era 7-9 technologies; te_demog_cause_inputs_store); absent before a state's first step
 #                       since 2026-10-16, when the factor reads 1
 #   te_dg_median, te_dg_young_share, te_dg_working_share, te_dg_old_share,

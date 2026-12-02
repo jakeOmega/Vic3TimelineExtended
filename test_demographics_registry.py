@@ -7688,9 +7688,28 @@ class TestPublicHealthDriftScript(unittest.TestCase):
         self.assertAlmostEqual(eng.vars["te_dg_acc"], want["access"], places=9, msg="medicine drifts, not reset")
 
     def test_a_seed_sets_its_target(self):
-        eng = self._eng(self.INP, te_dg_ph=0.9)
+        eng = self._eng(self.INP)
         eng.call("te_demog_medicine_at_target")
         self.assertAlmostEqual(eng.vars["te_dg_ph"], demographics_model.public_health_target(self.INP), places=9)
+
+    def test_a_reseed_keeps_a_held_share(self):
+        """The Task 5 review: the rule off across a pulse reseeds every state; the held share stays, as
+        demographics_model.seed keeps inp.public_health."""
+        eng = self._eng(self.INP, te_dg_ph=0.1)
+        eng.call("te_demog_medicine_at_target")
+        self.assertAlmostEqual(eng.vars["te_dg_ph"], 0.1, places=9)
+
+    def test_the_first_step_after_a_seed_drifts_from_the_seeds_share_as_the_model_does(self):
+        """The Task 5 review: the technology lands between the seed and the first step."""
+        before = dataclasses.replace(self.INP, mods={})
+        eng = self._eng(before)
+        eng.call("te_demog_medicine_at_target")      # the seed: te_dg_ph, te_dg_acc and the treatments at target
+        ring = demographics_model.seed(before, 1900, 1e6)
+        after = self._eng(self.INP)
+        after.vars.update(eng.vars)
+        after.call("te_demog_medicine_drift")
+        demographics_model.step(ring, self.INP, 1901)
+        self.assertAlmostEqual(after.vars["te_dg_ph"], ring.public_health, places=9)
 
 
 class TestMeansScript(unittest.TestCase):

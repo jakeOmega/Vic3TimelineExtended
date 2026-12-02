@@ -1097,8 +1097,12 @@ def medicine_effects(o):
     o("te_demog_medicine_at_target = {")
     for var, target in pairs:
         o(f"set_variable = {{ name = {var} value = {target} }}")
-    o("# #2234: public health at its target too")
+    o("# #2234: public health at its target where the state holds none; a reseed keeps a held share, since the rule off")
+    o("# across a pulse reseeds every state and a snap to the target would pay the toggle (demographics_model.seed)")
+    o("if = {")
+    o("limit = { NOT = { has_variable = te_dg_ph } }")
     o("set_variable = { name = te_dg_ph value = te_demog_public_health_target }")
+    o("}")
     o("}")
     o("")
     o("# THIS = a state at the start of its step (te_demog_step_begin): health-care access and each cause's treatment")

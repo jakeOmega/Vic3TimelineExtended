@@ -80,7 +80,8 @@ Fast mode's class pairs (#1046, 2026-11-12) add one sum to the walk's two absorb
 only on fast mode's first Full step; no case holds a class pair, so no number changes.
 
 Public health (#2234, 2026-12-02) multiplies infection by a factor of its own, 1 - te_dg_ph, which the seed sets to its
-target and the yearly step drifts toward it (MORTALITY_2234_DIGESTS, PUBLIC_HEALTH_VARS). No case holds Modern Sewerage
+target where it holds none (a reseed keeps a held share) and the yearly step drifts toward it
+(MORTALITY_2234_DIGESTS, PUBLIC_HEALTH_VARS). No case holds Modern Sewerage
 or Pasteurization, so te_dg_ph is 0, the factor 1, and no number changes.
 
 The death rates' decimals (#967, 2026-11-12) change the three census cases on purpose, in their last places, and
@@ -363,7 +364,7 @@ SPACERS_DIGESTS = {
 # Public health (#2234, the docstring): the seed sets te_dg_ph, the step drifts it, and infection multiplies in its factor
 MORTALITY_2234_DIGESTS = {
     ("generated_effects", "te_demog_medicine_at_target"):
-        "4384c90b4beb42de1dc33d888ecc678aa3fd1c00eac6e85716ef6d37bdc1a381",
+        "46464879fbc17a59aec28afdcc6bd010df9459f75d6a66e3db54e7ea57bc3a83",
     ("generated_effects", "te_demog_medicine_drift"): "ba26956d8162c0b45a16a61dad75f9d8318192db565515d1540bdf91e6fb48bf",
     ("generated_values", "te_demog_mult_infection"): "1f0b84f55e33e7afc34523a98ff9073d832ad946ebd398b68d32cdc809c0e95b",
 }

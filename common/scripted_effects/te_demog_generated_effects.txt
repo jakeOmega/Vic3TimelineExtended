@@ -10361,8 +10361,12 @@ te_demog_medicine_at_target = {
 	set_variable = { name = te_dg_trt_inf value = te_demog_treatment_target_infection }
 	set_variable = { name = te_dg_trt_mat value = te_demog_treatment_target_maternal }
 	set_variable = { name = te_dg_trt_chr value = te_demog_treatment_target_chronic }
-	# #2234: public health at its target too
-	set_variable = { name = te_dg_ph value = te_demog_public_health_target }
+	# #2234: public health at its target where the state holds none; a reseed keeps a held share, since the rule off
+	# across a pulse reseeds every state and a snap to the target would pay the toggle (demographics_model.seed)
+	if = {
+		limit = { NOT = { has_variable = te_dg_ph } }
+		set_variable = { name = te_dg_ph value = te_demog_public_health_target }
+	}
 }
 
 # THIS = a state at the start of its step (te_demog_step_begin): health-care access and each cause's treatment

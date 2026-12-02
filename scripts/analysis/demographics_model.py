@@ -1229,14 +1229,17 @@ def seed(inp, year, engine_pop):
     The women's survivorship includes maternal deaths, so the seed is the step's own
     equilibrium; nrr and life_table leave them out (a documented approximation). Medicine starts at its targets,
     as the script's seed sets it (te_demog_medicine_at_target before te_demog_prepare), whatever inp.medicine holds.
+    Public health (#2234) starts at its target too, but a share the state already holds (inp.public_health) stays:
+    a reseed after the rule was off keeps it, so switching the rule off and on pays nothing.
     """
-    inp = replace(inp, medicine=None, public_health=None)
+    inp = replace(inp, medicine=None)
     qf, qm, mmr = group_rates(inp)
     e0 = life_table(qf)["e0"] * 0.5 + life_table(qm)["e0"] * 0.5
     tfr = fertility(inp, e0)["tfr"]
     d = growth_factor(nrr(tfr, qf))
     ring = Ring(year=year)
     ring.medicine = medicine_targets(inp)
+    ring.public_health = inp.public_health if inp.public_health is not None else public_health_target(inp)
     lf = lm = 100000.0
     dpow = 1.0
     # phase 3: once ageing is slowed, the adults' survivorship blends in the treated share E at the steady biological age
