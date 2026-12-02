@@ -369,9 +369,16 @@ nd_covered_country_struck = {
 	}
 }
 
-# $ENEMY$'s side holds a subjugation or annexation goal against us. PREV inside
-# the $ENEMY$ block is this country.
+# $ENEMY$'s side holds a subjugation or annexation goal against us, in a war
+# $ENEMY$ is not losing to us. PREV inside the $ENEMY$ block is this country.
+# The goal alone used to count (owner, 2026-12-02: a bug), so a war we were
+# winning still read as one for our survival: the doctrine licence, the AI's
+# reserve, its cautious ruler and its crisis warnings all opened on it. As
+# with nd_core_threatened_by (#1447), a war that has turned our way no longer
+# counts; one neither side is losing still does. The Rules of War exception
+# reads nd_fighting_for_existence, the goal alone, as its law text says.
 nd_enemy_threatens_existence = {
+	save_temporary_scope_as = nd_ete_self
 	$ENEMY$ = {
 		OR = {
 			war_side_has_war_goal_of_type_against = { type = annex_country target = PREV }
@@ -383,6 +390,7 @@ nd_enemy_threatens_existence = {
 			war_side_has_war_goal_of_type_against = { type = make_crown_land target = PREV }
 			war_side_has_war_goal_of_type_against = { type = make_chartered_company target = PREV }
 		}
+		NOT = { nd_is_losing_war_to = { ENEMY = scope:nd_ete_self } }
 	}
 }
 
@@ -2721,7 +2729,11 @@ nd_state_has_military_target = {
 # warfighting power that nobody can answer may use nuclear weapons in an
 # ordinary war it is winning; a flexible one when it is losing; everyone for
 # survival or retaliation. Perceived retaliation (their arsenal or an armed
-# guarantor) and a six-month pause between first uses bound it.
+# guarantor) and a six-month pause between first uses bound it. From a taboo of
+# 30, against an enemy able to answer, only a disarming salvo or a war for our
+# survival we are losing (nd_ai_answer_restrains): callers whose strike can't
+# disarm (the tactical action, a crisis threat carried out) also refuse the
+# first.
 nd_ai_nuclear_use_justified = {
 	nd_is_armed = yes
 	nd_reaches_country = { TARGET = $ENEMY$ }
@@ -2747,6 +2759,14 @@ nd_ai_nuclear_use_justified = {
 			OR = {
 				nd_taboo_value < nd_taboo_ai_survival_only_line
 				nd_enemy_threatens_existence = { ENEMY = $ENEMY$ }
+			}
+			# ...and from 30, against an enemy that could answer in kind,
+			# only to disarm it or in a war for our survival we are losing
+			# (owner, 2026-12-02; nd_ai_answer_restrains below).
+			OR = {
+				NOT = { nd_ai_answer_restrains = { ENEMY = $ENEMY$ } }
+				nd_ai_could_disarm = { ENEMY = $ENEMY$ }
+				nd_ai_last_resort_against = { ENEMY = $ENEMY$ }
 			}
 			OR = {
 				# National survival.
@@ -2786,6 +2806,50 @@ nd_ai_nuclear_use_justified = {
 			}
 		}
 	}
+}
+
+# ---- An enemy that can answer (owner, 2026-12-02) ---------------------------
+# From a nuclear taboo of 30 (nd_taboo_ai_answerable_line), a first strike on
+# an enemy that could answer in kind, from its own arsenal or an armed
+# guarantor's (nd_faces_retaliation_from), is one the AI makes only to disarm
+# it (nd_ai_could_disarm, a Forces salvo) or as a last resort: a war for its
+# survival it is losing. Even then it is a tenth as likely
+# (nd_taboo_ai_last_resort_factor). Retaliation is exempt, as from the rest of
+# the taboo. Country scope, the AI deciding. Readers: nd_ai_nuclear_use_justified,
+# both strike actions (nuke.txt), carrying out a crisis threat
+# (nuclear_crisis.4.g, .7.a) and the salvo's mission and size.
+
+# Past the line, a first use $ENEMY$ could answer.
+nd_ai_answer_restrains = {
+	nd_taboo_value >= nd_taboo_ai_answerable_line
+	NOT = { nd_was_struck_by = { ENEMY = $ENEMY$ } }
+	nd_faces_retaliation_from = { ENEMY = $ENEMY$ }
+}
+
+# A Forces salvo of our spare warheads would likely leave $ENEMY$ nothing to
+# answer with: stored weekly by nd_ai_refresh_disarmable (the estimate:
+# nd_ai_disarm_survivors_vs_saved), never for an enemy with an armed guarantor.
+nd_ai_could_disarm = {
+	has_variable_list = nd_ai_disarmable
+	is_target_in_variable_list = { name = nd_ai_disarmable target = $ENEMY$ }
+}
+
+# The last resort: $ENEMY$ means to annex or subjugate us, and we are losing
+# the war to it. nd_is_losing_war_to reads the scoped country, where
+# is_losing_war_against reads ROOT, which an event's ai_chance may not be.
+nd_ai_last_resort_against = {
+	nd_enemy_threatens_existence = { ENEMY = $ENEMY$ }
+	nd_is_losing_war_to = { ENEMY = $ENEMY$ }
+}
+
+# The strike the restraint leaves us is a disarming salvo: the AI's salvo is
+# then a Forces mission with every spare warhead it needs
+# (nd_ai_salvo_mission_value, nd_ai_salvo_size_value), whatever its doctrine
+# or the enemy's command. A cut command answers once restored
+# (nd_pending_retaliation), so Leadership never disarms anyone.
+nd_ai_strike_must_disarm = {
+	nd_ai_answer_restrains = { ENEMY = $ENEMY$ }
+	nd_ai_could_disarm = { ENEMY = $ENEMY$ }
 }
 
 # ----------------------------------------------------------------------------
