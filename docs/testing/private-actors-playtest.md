@@ -2657,7 +2657,7 @@ A movement read out of a variable is const, and the engine refused `PoliticalMov
 from S3 to 2026-12-02 (item 444's correction; GUI guide, "A Movement Read Out of a Variable Is Const"). The movement
 page's Recent and an organization's adjective on its row now read the `Country` they are drawn under, which is the
 movement's: both are drawn only from that country's `te_pa_ma_rows`. The session needs **the debug host's build** (§ pa6
-S4 above says how to make it and put `main` back) on `main` with this fix merged, and the soak's 1900 save (item 454);
+S4 above says how to make it and put `main` back) on `main` with #2253 merged, and the soak's 1900 save (item 454);
 it can be item 455's session with these readings added. The setups are A1a's (§ Organizations A1a above).
 
 459. **No movement chain is refused at load, and the organization's name and Recent draw.** `python3 -m game_qa start
