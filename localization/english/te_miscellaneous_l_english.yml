@@ -6365,7 +6365,7 @@
  nd_w_doctrine_choice_1:0 "No First Use"
  nd_w_doctrine_choice_1_tt:0 "#tooltip_header No First Use#!\n$TOOLTIP_DELIMITER$\nWe will use nuclear weapons only in retaliation. Reassuring to neighbors and weak for coercion. Leaving it later is a repudiation.\n\n[GetStaticModifier('nd_doctrine_mod_1').GetDesc]"
  nd_w_doctrine_choice_2:0 "Existential Deterrence"
- nd_w_doctrine_choice_2_tt:0 "#tooltip_header Existential Deterrence#!\n$TOOLTIP_DELIMITER$\nWe will use them if our survival is at stake: an enemy that means to annex or subjugate us, or takes our core while we are losing. The default.\n\n[GetStaticModifier('nd_doctrine_mod_2').GetDesc]"
+ nd_w_doctrine_choice_2_tt:0 "#tooltip_header Existential Deterrence#!\n$TOOLTIP_DELIMITER$\nWe will use them if our survival is at stake: an enemy that means to annex or subjugate us and is not losing the war, or takes our core while we are losing. The default.\n\n[GetStaticModifier('nd_doctrine_mod_2').GetDesc]"
  nd_w_doctrine_choice_3:0 "Flexible First Use"
  nd_w_doctrine_choice_3_tt:0 "#tooltip_header Flexible First Use#!\n$TOOLTIP_DELIMITER$\nWe may use them first in a war we are losing, or when our core is threatened — a check on a stronger conventional attacker. Limited use never guarantees a limited answer.\n\n[GetStaticModifier('nd_doctrine_mod_3').GetDesc]"
  nd_w_doctrine_choice_4:0 "Nuclear Compellence"
