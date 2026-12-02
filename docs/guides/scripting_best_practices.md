@@ -6570,3 +6570,13 @@ a type. `pa_actor_reach.py`'s `ledger_compare_findings` (in `test_pa_actor_reach
 compares a line's actor before its kind or a firm-only verb, or its target before its verb. The lobby-appeasement
 wrapper's `THIS` (§ "`change_appeasement`'s `appeasement_special_events_*` Factor Names the Event, Not the Sign")
 was the same error.
+
+## A mesh's texture is found by file name anywhere under `gfx/models/`, so a mod texture needs a name vanilla doesn't use
+
+An `.asset`'s `texture_diffuse = "x.dds"` is not a path relative to the asset: vanilla's destroyer asset
+(`navy_modular/destroyer/`) names `flag_wrinkles_diffuse.dds`, which is in `gfx/models/utility/`, and
+`damage_metal.dds`, in `gfx/models/debug/naval/`, and the game draws both. A mod model can therefore name vanilla's
+flag and hull-damage textures bare, and gives each texture of its own a `te_` name no vanilla file has, so the two
+can't be confused. `test_ship_models.py` checks that the mod's ship-model textures exist under those names and that
+each `meshsettings` name equals a sub-mesh of its `.mesh`; the pipeline is `docs/guides/ship_models.md` (#2228,
+2026-12-01).

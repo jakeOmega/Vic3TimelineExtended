@@ -51,6 +51,7 @@ Build with `scripts/build_player_guide.py` (pandoc + Typst from `requirements-do
 | [`guides/release_checklist.md`](guides/release_checklist.md) | Cutting a release: pre-release checks, what ships (`main`, or a branch that strips the Demographics census), how to write the notes, the Workshop description's images and links, deploy and upload, tag and GitHub release | Before a release |
 | [`guides/quick_reference_ids.md`](guides/quick_reference_ids.md) | Vanilla law / IG / pop / strata IDs, script values, modifier durations | Looking up game IDs or script-value names quickly |
 | [`guides/audits.md`](guides/audits.md) | `[auto-gen]` Every offline audit: what a flag means, how CI runs it, the suppression comment and where it goes. Generated from `audit_registry.py` | An audit flagged your change; adding an audit |
+| [`guides/ship_models.md`](guides/ship_models.md) | Building the mod's own 3D ship models in headless Blender: the pipeline, vanilla's three layers, axes, names, texture channels, adding a model, what broke | Making or changing a ship model, or a fleet entity block that uses one |
 | [`guides/git_workflow.md`](guides/git_workflow.md) | Sparse worktrees, stacked PRs and squash-merged stacks, multi-branch agent waves, play-testing unmerged work, `gh` traps | Before opening a stacked PR, merging a stack, dispatching sub-agents on branches, or deploying an unmerged branch |
 
 ## Mod Systems — `systems/`
