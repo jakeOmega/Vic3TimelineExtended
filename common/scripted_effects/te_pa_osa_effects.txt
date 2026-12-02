@@ -10,7 +10,7 @@
 #
 # Each action and request is political movement scope (THIS the organization), with scope:te_pa_home its country, the
 # government acting (ROOT: a button's, an event option's or the AI's quarter), and saves the organization as
-# scope:te_pa_act_firm, which te_pa_sa_cost reads (its movement branch, te_pa_ma_sa_cost). Called from the buttons
+# scope:te_pa_act_firm, which its cost reads (te_pa_ma_sa_cost, the firms' te_pa_sa_cost's own). Called from the buttons
 # (te_pa_osa_<x>_sgui), the stage events' options (te_pa_org.1, .2) and te_pa_org_ai_quarter alike: no effect differs
 # by is_ai.
 #
@@ -29,18 +29,19 @@
 # was Armed while they stand), and the refresh's te_pa_c_armed_n, te_pa_c_banned_n, te_pa_c_violence, te_pa_c_ban_legit,
 # te_pa_c_sweep_auth (te_pa_osa_refresh).
 #
-# Ledger lines (te_pa_ledger_line; § 21.20's 370 to 399 for the actions and requests, 400 for Rally):
+# Ledger lines (te_pa_ledger_line; § 21.20's 370 to 399 for the actions and requests; a Rally, yearly for nearly every
+# open organization, writes none, so the ledger keeps room for what does not happen to every actor):
 #   370 an inquiry is opened          371 recognized                   372 its recognition revoked
 #   373 banned                        374 its ban lifted               375 prosecuted (the chance)
 #   376 convicted                     377 acquitted                    378 swept (the first cut)
 #   379 its network exposed           380 its armed wing exposed       381 Emergency Measures declared
 #   382 Emergency Measures lifted     383 accepts terms                384 refuses terms
 #   385 holds back (the price)        387 lays down its arms (the price) 388 the government breaks its pledge
-#   389 its recognition lapses        400 rallies
+#   389 its recognition lapses
 # Come Into the Open writes its stage line (364, at the government's request) and no line of its own.
 
 # ---------------------------------------------------------------------------
-# The cost (§ 10.5): te_pa_sa_cost's movement branch, the chassis's executive dispatcher converted
+# The cost (§ 10.5): the firms' te_pa_sa_cost for an organization, the chassis's executive dispatcher converted
 # ---------------------------------------------------------------------------
 
 # Political movement scope, the organization acted on (scope:te_pa_act_firm), ROOT the government. SIZE full or half.
@@ -114,7 +115,7 @@ te_pa_osa_breach_if = {
 				set_variable = { name = te_pa_griev value = 0 }
 			}
 			change_variable = { name = te_pa_griev add = te_pa_osa_breach_griev }
-			te_pa_favor_set = { BY = te_pa_osa_breach_fv WHY = lost }
+			te_pa_favor_set = { BY = te_pa_fv_by_obreach WHY = lost }
 			set_variable = { name = te_pa_org_outrage value = te_pa_osa_outrage_after_breach }
 			set_variable = { name = te_pa_org_outrage_month value = te_history_month_index }
 			set_variable = { name = te_pa_org_broke_month value = te_history_month_index }
@@ -135,7 +136,7 @@ te_pa_osa_inquiry = {
 		text = te_pa_osa_inquiry_does_tt
 		set_variable = { name = te_pa_org_inquiry_until value = te_pa_osa_inquiry_end }
 	}
-	te_pa_sa_cost = { SIZE = half }
+	te_pa_ma_sa_cost = { SIZE = half }
 	hidden_effect = {
 		te_pa_ledger_firm = { VERB = 370 }
 		te_pa_row_sync = yes
@@ -186,7 +187,7 @@ te_pa_osa_revoke = {
 			set_variable = { name = te_pa_griev value = 0 }
 		}
 		change_variable = { name = te_pa_griev add = te_pa_osa_revoke_griev }
-		te_pa_favor_set = { BY = te_pa_osa_revoke_fv WHY = lost }
+		te_pa_favor_set = { BY = te_pa_fv_by_orevoke WHY = lost }
 	}
 	hidden_effect = {
 		te_pa_ledger_firm = { VERB = 372 }
@@ -223,7 +224,7 @@ te_pa_osa_ban = {
 		else = {
 			te_pa_drop = { VAR = te_pa_org_ban_free }
 		}
-		te_pa_favor_set = { BY = te_pa_osa_ban_fv WHY = lost }
+		te_pa_favor_set = { BY = te_pa_fv_by_oban WHY = lost }
 		set_variable = { name = te_pa_org_backlash_until value = te_pa_osa_backlash_end }
 		remove_modifier = te_pa_org_backlash
 		add_modifier = { name = te_pa_org_backlash }
@@ -282,7 +283,7 @@ te_pa_osa_prosecute = {
 		set_variable = { name = te_pa_org_case_end value = te_pa_case_end_value }
 		set_variable = { name = te_pa_org_repress_pts value = te_pa_osa_repress_after_step }
 	}
-	te_pa_sa_cost = { SIZE = full }
+	te_pa_ma_sa_cost = { SIZE = full }
 	hidden_effect = {
 		save_scope_value_as = { name = te_pa_l_size value = te_pa_osa_case_chance }
 		te_pa_ledger_firm = { VERB = 375 }
@@ -562,21 +563,17 @@ te_pa_osa_em_off = {
 # The requests (§ 10.2): paid in its Favor, each its own effect
 # ---------------------------------------------------------------------------
 
-# Political movement scope: its Favor spent on REQ (te_pa_ofv_price_<REQ>), in a line of the hover.
-te_pa_ofv_pay = {
-	custom_tooltip = {
-		text = te_pa_ofv_pay_$REQ$_tt
-		te_pa_favor_set = { BY = te_pa_ofv_by_$REQ$ WHY = spent }
-	}
-}
-
 # Hold Back (named by archetype: Industrial Truce, Keep Off the Streets, Suspend the Campaign): three years with no
 # Strike, Boycott, Disobedience or Street Fight (slice A2's and B's verbs read te_pa_osa_holding_back). A rise to
 # Underground ends it, with no breach on either side (te_pa_osa_stage_after).
 te_pa_ofv_hold = {
 	save_scope_as = te_pa_act_firm
 	save_scope_value_as = { name = te_pa_l_size value = te_pa_ofv_price_hold }
-	te_pa_ofv_pay = { REQ = hold }
+	# its Favor spent (te_pa_ofv_price_hold), a line of the hover
+	custom_tooltip = {
+		text = te_pa_ofv_pay_hold_tt
+		te_pa_favor_set = { BY = te_pa_fv_by_ohold WHY = spent }
+	}
 	custom_tooltip = {
 		text = te_pa_ofv_hold_does_tt
 		set_variable = { name = te_pa_org_hold_until value = te_pa_osa_hold_end }
@@ -591,7 +588,11 @@ te_pa_ofv_hold = {
 # stage line says so.
 te_pa_ofv_open = {
 	save_scope_as = te_pa_act_firm
-	te_pa_ofv_pay = { REQ = open }
+	# its Favor spent (te_pa_ofv_price_open), a line of the hover
+	custom_tooltip = {
+		text = te_pa_ofv_pay_open_tt
+		te_pa_favor_set = { BY = te_pa_fv_by_oopen WHY = spent }
+	}
 	custom_tooltip = {
 		text = te_pa_ofv_open_does_tt
 		te_pa_org_stage_set = { TO = 2 WHY = 5 }
@@ -605,7 +606,11 @@ te_pa_ofv_open = {
 te_pa_ofv_arms = {
 	save_scope_as = te_pa_act_firm
 	save_scope_value_as = { name = te_pa_l_size value = te_pa_ofv_price_arms }
-	te_pa_ofv_pay = { REQ = arms }
+	# its Favor spent (te_pa_ofv_price_arms), a line of the hover
+	custom_tooltip = {
+		text = te_pa_ofv_pay_arms_tt
+		te_pa_favor_set = { BY = te_pa_fv_by_oarms WHY = spent }
+	}
 	custom_tooltip = {
 		text = te_pa_ofv_arms_does_tt
 		te_pa_ledger_firm = { VERB = 387 }
@@ -668,13 +673,11 @@ te_pa_org_turn = {
 # one copy, untimed with its end stamp (§ 21.9: the quarter removes it, te_pa_osa_quarter), for half a year's dues. Its
 # multiplier is a literal rung (a movement's modifier resolves its multiplier against ROOT, the country).
 te_pa_orgv_rally = {
-	te_pa_spend_funds = { AMOUNT = te_pa_orgv_rally_cost USE = other }
+	te_pa_spend_funds = { AMOUNT = te_pa_orgv_rally_value USE = other }
 	if = {
 		limit = { var:te_pa_spent ?= 1 }
 		set_variable = { name = te_pa_org_rally_until value = te_pa_osa_rally_end }
 		te_pa_orgv_rally_apply = yes
-		save_scope_value_as = { name = te_pa_l_size value = te_pa_org_reach_org }
-		te_pa_ledger_firm = { VERB = 400 }
 	}
 }
 te_pa_orgv_rally_apply = {

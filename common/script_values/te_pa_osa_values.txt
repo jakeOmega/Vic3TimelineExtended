@@ -150,11 +150,13 @@ te_pa_osa_expose_decree_term = {
 	value = 0
 	if = { limit = { var:te_pa_seat ?= { has_decree = decree_antiterrorism_campaign } } value = te_pa_org_expose_decree }
 }
+# Political movement scope, an organization: its movement's support's part of its exposure chance (less, the larger).
 te_pa_osa_expose_support_term = {
 	value = te_pa_ma_support_value
 	multiply = te_pa_org_expose_support
 	multiply = -1
 }
+# Political movement scope, an organization: its exposure chance, the terms above summed (the turn's roll, a Sweep's).
 te_pa_org_expose_value = {
 	value = te_pa_org_expose_base
 	owner ?= { add = te_pa_osa_expose_laws }
@@ -186,6 +188,7 @@ te_pa_org_stand_gov = 10
 te_pa_org_stand_banned = 30
 te_pa_org_stand_convict = 15
 te_pa_org_stand_armed = 20
+# Political movement scope, an organization: its movement's support's part of its neutral Standing (at most 20).
 te_pa_osa_stand_support_term = {
 	value = te_pa_ma_support_value
 	multiply = te_pa_org_stand_support
@@ -205,6 +208,7 @@ te_pa_osa_stand_convict_term = {
 		multiply = te_pa_org_stand_convict
 	}
 }
+# Political movement scope, an organization: its own neutral Standing, the terms above summed.
 te_pa_org_stand_neutral = {
 	value = te_pa_stand_neutral
 	add = te_pa_osa_stand_support_term
@@ -216,7 +220,8 @@ te_pa_org_stand_neutral = {
 	min = 0
 	max = 100
 }
-# A movement actor's neutral value: an organization's own, the chassis's base (50) for any other.
+# Political movement scope, a movement actor: its neutral value, an organization's own, the chassis's base (50) for any
+# other.
 te_pa_ma_stand_neutral = {
 	value = te_pa_stand_neutral
 	if = {
@@ -242,7 +247,7 @@ te_pa_osa_stand_after_acquit = {
 te_pa_osa_recog_conn = 10
 te_pa_osa_recog_fv = 15
 te_pa_osa_revoke_griev = 2
-te_pa_osa_revoke_fv = -30
+te_pa_osa_revoke_fv = 30
 te_pa_osa_lift_fv = 10
 te_pa_osa_conn_after_recog = {
 	value = te_pa_v_conn
@@ -250,11 +255,15 @@ te_pa_osa_conn_after_recog = {
 	min = 0
 	max = 100
 }
-# Ban: Favor halved (what it loses, negative).
+# Ban: Favor halved (what it loses).
 te_pa_osa_ban_fv = {
 	value = te_pa_v_fv
-	multiply = -0.5
+	multiply = 0.5
 }
+# Each loss of Favor as te_pa_favor_set takes it, signed (the Favor tallies' rule: a loss is a named value times -1):
+# Revoke, Ban, a broken pledge, and the three requests' prices.
+te_pa_fv_by_orevoke = { value = te_pa_osa_revoke_fv multiply = -1 }
+te_pa_fv_by_oban = { value = te_pa_osa_ban_fv multiply = -1 }
 
 # Ban's legitimacy (§ 10.5), country scope: each ban in force for two years costs by the speech law in force, Outlawed
 # Dissent 0, Censorship 3, Right of Assembly 8, Protected Speech 15 (one refresh site, te_pa_osa_refresh: the modifier
@@ -515,13 +524,14 @@ te_pa_ofv_price_arms = {
 	min = te_pa_fv_price_least
 	max = te_pa_favor_max
 }
-te_pa_ofv_by_hold = { value = te_pa_ofv_price_hold multiply = -1 }
-te_pa_ofv_by_open = { value = te_pa_ofv_price_open multiply = -1 }
-te_pa_ofv_by_arms = { value = te_pa_ofv_price_arms multiply = -1 }
+te_pa_fv_by_ohold = { value = te_pa_ofv_price_hold multiply = -1 }
+te_pa_fv_by_oopen = { value = te_pa_ofv_price_open multiply = -1 }
+te_pa_fv_by_oarms = { value = te_pa_ofv_price_arms multiply = -1 }
 
 # A broken pledge (§ 10.2, § 21.17): Grievance +2, Favor -30, outrage +15 (held to A1a's 30).
 te_pa_osa_breach_griev = 2
-te_pa_osa_breach_fv = -30
+te_pa_osa_breach_fv = 30
+te_pa_fv_by_obreach = { value = te_pa_osa_breach_fv multiply = -1 }
 te_pa_osa_breach_outrage = 15
 te_pa_osa_outrage_after_breach = {
 	value = 0
@@ -596,7 +606,7 @@ te_pa_org_reach_org = {
 	min = te_pa_orgv_rally_reach_min
 	max = te_pa_orgv_rally_reach_max
 }
-te_pa_orgv_rally_cost = {
+te_pa_orgv_rally_value = {
 	value = te_pa_funds_year
 	multiply = 0.5
 }
@@ -705,5 +715,3 @@ te_pa_osa_chips_value = {
 }
 
 # The Favor a breach and a Revoke take, as positive figures for their hovers.
-te_pa_osa_breach_fv_abs = { value = te_pa_osa_breach_fv multiply = -1 }
-te_pa_osa_revoke_fv_abs = { value = te_pa_osa_revoke_fv multiply = -1 }

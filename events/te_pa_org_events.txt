@@ -152,6 +152,7 @@ te_pa_org.1 = {
 	}
 
 	option = { # Let It Be
+		# REVIEWED 2026-12-02 (no_effect_option): waiting is the choice; the tooltip says every action stays on the organization's page
 		name = te_pa_org.1.e
 		default_option = yes
 		custom_tooltip = te_pa_org_ev_let_be_tt
@@ -296,6 +297,7 @@ te_pa_org.2 = {
 	}
 
 	option = { # Let It Be
+		# REVIEWED 2026-12-02 (no_effect_option): waiting is the choice; the tooltip says every action stays on the organization's page
 		name = te_pa_org.2.e
 		default_option = yes
 		custom_tooltip = te_pa_org_ev_let_be_tt
