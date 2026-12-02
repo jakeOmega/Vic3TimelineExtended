@@ -699,8 +699,10 @@ class LedgerKindTest(unittest.TestCase):
         for field in ("te_pa_exec",):
             with self.subTest(field=field):
                 self.assertLess(attach.index(f"te_pa_drop = {{ VAR = {field} }}"), branch)
+                # the read through its wrapper (A2b's review: only where a mirror of the type is held or the
+                # movement carries a record's fields, te_pa_ma_mirror_read_held)
                 self.assertGreater(attach.index(f"te_pa_drop = {{ VAR = {field} }}"),
-                                   attach.index("te_pa_gen_ma_type_do = { DO = te_pa_gen_ma_mirror_read }"))
+                                   attach.index("te_pa_gen_ma_type_do = { DO = te_pa_ma_mirror_read_held }"))
                 for name in ("te_pa_gen_ma_mirror_write", "te_pa_gen_ma_mirror_read", "te_pa_gen_ma_mirror_clear",
                              "te_pa_gen_ma_cw_restore"):
                     self.assertNotIn(field, block(GEN_EFFECTS, name))
