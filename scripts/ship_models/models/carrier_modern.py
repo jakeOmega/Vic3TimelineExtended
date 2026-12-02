@@ -70,8 +70,14 @@ CATS = [((-0.32, -3.40), (-0.50, -7.75)), ((0.30, -3.90), (0.48, -7.85)),
 # Locators on the base mesh, (x, y, z) or (x, y, z, yaw degrees: 0 bow, 90 port, 180 aft).
 # Weapon mounts stand on sponsons just below the deck edge; the starboard ones turn to fire
 # (vanilla's carrier pattern: rest at 315/225, fire_angle +45/-45), the port ones are static.
-# Parking spots face inboard with their tails over the deck edge, as vanilla's plane_02-04
-# do; none stands in the landing area or on the waist catapults.
+# Parking spots face 45 degrees inboard with their tails toward the deck edge, as vanilla's
+# plane_02-04 do; none stands in the landing area or on a catapult. Two planes ride the
+# starboard elevators (plane_04, plane_07: centred on the platform, which lies 0.003 below
+# the deck). Spacing, for a jet 0.66 across and 0.79 long turned 45 degrees: along one row
+# 0.95 apart keeps the wings clear; a deck plane 0.70 aft of an elevator plane, 0.32 further
+# inboard, keeps them clear too.
+Z_ELEV = Z_FD - 0.003
+X_ELEV = -1.24
 LOCATORS = {
     "root": (0.0, 0.0, 0.0),
     "loc_figurehead": (0.0, -8.04, 0.95),
@@ -81,30 +87,39 @@ LOCATORS = {
     "mount_aft_s1": (-1.49, 6.20, 0.90, 225),
     "mount_aft_s2": (-1.46, 7.25, 0.90, 225),
     "mount_aft_p": (1.37, 7.05, 0.90, 135),
-    "plane_01": (-0.85, -6.30, Z_FD, 45),
+    "plane_01": (-0.85, -6.55, Z_FD, 45),
     "plane_02": (-0.90, -5.60, Z_FD, 45),
+    "plane_10": (-0.90, -4.65, Z_FD, 45),
     "plane_03": (0.85, -6.30, Z_FD, 315),
-    "plane_04": (-0.90, -0.95, Z_FD - 0.003, 45),
+    "plane_04": (X_ELEV, -0.78, Z_ELEV, 45),
     "plane_05": (-0.90, 0.30, Z_FD, 45),
-    "plane_06": (-0.92, 2.80, Z_FD, 45),
-    "plane_07": (-0.92, 3.50, Z_FD - 0.003, 45),
-    "plane_08": (-0.92, 4.20, Z_FD, 45),
-    "plane_09": (-0.92, 4.90, Z_FD, 45),
-    "plane_10": (-0.92, 5.60, Z_FD, 45),
-    "helo_01": (0.80, -5.30, Z_FD, 0),
-    "helo_02": (-0.95, 6.45, Z_FD, 0),
+    "plane_07": (X_ELEV, 3.10, Z_ELEV, 45),
+    "plane_06": (-0.92, 3.80, Z_FD, 45),
+    "plane_08": (-0.92, 4.75, Z_FD, 45),
+    "plane_09": (-0.92, 5.70, Z_FD, 45),
+    "helo_01": (0.95, -5.10, Z_FD, 0),
+    "helo_02": (-0.95, 6.75, Z_FD, 0),
 }
-# Weapons standing on their locators while the ship is baked (ambient occlusion) and in the
-# default preview: the supercarrier's full fit. Stand-ins until the attachment set lands:
-# te_gun_naval_127 for a RAM launcher, te_ciws for a close-in gun. The aircraft stay out:
-# their shadows would be baked into a deck they don't always stand on.
-_RAM, _CIWS = "te_gun_naval_127", "te_ciws"
-MOUNTS = {"mount_fwd_s": _RAM, "mount_fwd_p": _CIWS, "mount_waist_p": _CIWS,
-          "mount_aft_s1": _RAM, "mount_aft_s2": _CIWS, "mount_aft_p": _RAM}
+# What stands on the locators while the ship is baked (ambient occlusion): only what both
+# ship types mount. Every other mount differs between them (a RAM launcher on one, a close-in
+# gun or nothing on the other), and the aircraft stay out too, as their shadows would be
+# baked into a deck they don't always stand on.
+_RAM, _CIWS = "te_ram_launcher", "te_ciws"
+_JET, _PROP, _HELO = "te_jet_fighter", "te_prop_fighter", "te_helicopter"
+MOUNTS = {"mount_aft_s2": _CIWS}
 # One per ship type, its high level (gen_fleet_entities.MODELS has every level).
 VARIANTS = {
-    "nuclear_supercarrier": dict(MOUNTS),
-    "fleet_carrier": {"mount_fwd_s": _CIWS, "mount_aft_s2": _CIWS, "mount_aft_p": _CIWS},
+    "nuclear_supercarrier": {
+        **MOUNTS, "mount_fwd_s": _RAM, "mount_fwd_p": _CIWS, "mount_waist_p": _CIWS, "mount_aft_s1": _RAM,
+        "mount_aft_p": _RAM,
+        **{f"plane_{i:02d}": _JET for i in range(1, 11)}, "helo_01": _HELO, "helo_02": _HELO,
+    },
+    "fleet_carrier": {
+        **MOUNTS, "mount_fwd_s": _CIWS, "mount_aft_p": _CIWS,
+        **{loc: _PROP for loc in ("plane_01", "plane_02", "plane_04", "plane_06", "plane_07", "plane_08",
+                                  "plane_09")},
+        "helo_02": _HELO,
+    },
 }
 
 
@@ -674,7 +689,7 @@ def build_base(kit, hull):
 
     # folding whip antennas along the deck edges, leaning outboard
     for side, ys in ((1, (-6.80, -5.00, -3.60, 0.40, 2.40, 3.80, 6.30)),
-                     (-1, (-7.00, -4.40, -3.40, 0.55, 2.40, 4.55, 5.30, 6.75))):
+                     (-1, (-7.00, -4.40, -3.40, -0.15, 2.40, 4.55, 5.30, 7.70))):   # clear of the parked aircraft
         chain = PORT_EDGE if side > 0 else STBD_EDGE
         for y in ys:
             x = side * (edge_half(chain, y) + 0.03)
