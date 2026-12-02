@@ -6554,3 +6554,13 @@ re-counts vanilla wherever the game is installed). **A load that stops at the ga
 otherwise:** count first, then probe with a file of dummy effects, before reading any script. The QA harness counts each run
 before it launches (`game_qa/effects.py`: refused `effect_ceiling` past 8,189) and ends a load that stops there by
 itself (`game_qa/loadwatch.py`: `load_hung` once neither log has grown for 120 s after the game-rules line, #2193).
+
+## A mesh's texture is found by file name anywhere under `gfx/models/`, so a mod texture needs a name vanilla doesn't use
+
+An `.asset`'s `texture_diffuse = "x.dds"` is not a path relative to the asset: vanilla's destroyer asset
+(`navy_modular/destroyer/`) names `flag_wrinkles_diffuse.dds`, which is in `gfx/models/utility/`, and
+`damage_metal.dds`, in `gfx/models/debug/naval/`, and the game draws both. A mod model can therefore name vanilla's
+flag and hull-damage textures bare, and gives each texture of its own a `te_` name no vanilla file has, so the two
+can't be confused. `test_ship_models.py` checks that the mod's ship-model textures exist under those names and that
+each `meshsettings` name equals a sub-mesh of its `.mesh`; the pipeline is `docs/guides/ship_models.md` (#2228,
+2026-12-01).
