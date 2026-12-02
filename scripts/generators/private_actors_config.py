@@ -1034,7 +1034,7 @@ LAW_TABLE = {
             when("big", 2), when("small", 1),
             why=(
                 "A cartel legal and open, growing 15 a year (§ 6.2); company construction efficiency +40% for every "
-                "firm, against company throughput -10%."
+                "firm, and no company throughput cost since the pa7 follow-up (the cartel stands for it)."
             ),
         ),
         "law_trust_busting": row(

@@ -1260,8 +1260,8 @@ te_pa_debug_early_disarm = {
 # wherever another line covers it): outside the top ten of the ranking (prestige_ranking's 0.1 times 1 - rank / count
 # there, under 0.1; the define TOP_PRESTIGE_RANK_BONUS_THRESHOLD), with none of the positive lines a cheap test rules
 # out. Its read must then lie in [0.1 + the antitrust law's term, that + 0.1) (te_pa_sc_cob_low_value, _high_value,
-# te_pa_debug_values.txt; the law's term -0.1 under Guilds and Chartered Monopolies or Freedom of Contract, +0.1 under
-# Antitrust Enforcement or Regulated Utilities, 0 under the rest). OK: in the range; BROKEN: outside it, with the three
+# te_pa_debug_values.txt; the law's term -0.1 under Guilds and Chartered Monopolies, +0.1 under Antitrust Enforcement
+# or Regulated Utilities, 0 under the rest, Freedom of Contract among them since the pa7 follow-up). OK: in the range; BROKEN: outside it, with the three
 # numbers. Lines no cheap test rules out (the Devout's Work Ethic trait, the Infosys company and its campus method)
 # can only push the read over the range, so they can make it read BROKEN, never OK falsely. Stays armed until a
 # country qualifies. A law enacted within the last day may read BROKEN once (a modifier sum can lag a day). Fallback:

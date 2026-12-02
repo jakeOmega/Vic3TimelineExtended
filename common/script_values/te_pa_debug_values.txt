@@ -26,8 +26,9 @@ te_pa_sc_rents_min = -0.01
 te_pa_sc_rents_tolerance = 0.002
 # cartel_co_bonus (pa7): vanilla's base_values line of country_company_throughput_bonus_add, the most its
 # prestige_ranking line adds outside the top ten (0.1, times 1 - rank / count there), the define's top ten
-# (TOP_PRESTIGE_RANK_BONUS_THRESHOLD), the antitrust laws' step (Guilds and Chartered Monopolies and Freedom of Contract
-# -0.1, Antitrust Enforcement and Regulated Utilities +0.1), and the room a fixed-point read may sit under the low end.
+# (TOP_PRESTIGE_RANK_BONUS_THRESHOLD), the antitrust laws' step (Guilds and Chartered Monopolies -0.1, Antitrust
+# Enforcement and Regulated Utilities +0.1; Freedom of Contract none since the pa7 follow-up), and the room a
+# fixed-point read may sit under the low end.
 # Each held to vanilla's files and the mod's laws by test_private_actors_trust.py.
 te_pa_sc_cob_base = 0.1
 te_pa_sc_cob_rank_most = 0.1
@@ -38,12 +39,7 @@ te_pa_sc_cob_slack = 0.001
 te_pa_sc_cob_law_value = {
 	value = 0
 	if = {
-		limit = {
-			OR = {
-				has_law = law_type:law_guilds_chartered_monopolies
-				has_law = law_type:law_freedom_of_contract
-			}
-		}
+		limit = { has_law = law_type:law_guilds_chartered_monopolies }
 		subtract = te_pa_sc_cob_law_step
 	}
 	else_if = {

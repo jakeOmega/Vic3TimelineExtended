@@ -480,15 +480,16 @@ class CartelCutTest(unittest.TestCase):
 
     # The eight rows of the PR's 1900 table: the bonus a country's companies give, and at strength 100 the cut, the
     # ratio, the Funds factor and the Wealth Concentration (the coordinator's call of 2026-12-02 on the owner's rule:
-    # the rents follow the cut, ratio = min(bonus, cap) / cap).
+    # the rents follow the cut, ratio = min(bonus, cap) / cap). Freedom of Contract's rows as they read since the pa7
+    # follow-up took the law's -0.10 away (Britain 0.20 and Denmark 0.081 before).
     ROWS_1900 = (
-        ("Britain, Freedom of Contract", 0.20, 0.20, 1.0, 2.0, 5.0),
+        ("Britain, Freedom of Contract", 0.30, 0.20, 1.0, 2.0, 5.0),
         ("Germany, an Experienced Entrepreneur ruler", 0.239, 0.20, 1.0, 2.0, 5.0),
         ("Britain under Antitrust Enforcement", 0.40, 0.20, 1.0, 2.0, 5.0),
         ("Brazil, Guilds", 0.094, 0.094, 0.47, 1.47, 2.35),
         ("Brazil with Mass Media", 0.144, 0.144, 0.72, 1.72, 3.6),
         ("Brazil with Mass Media and Companies", 0.244, 0.20, 1.0, 2.0, 5.0),
-        ("Denmark, Freedom of Contract", 0.081, 0.081, 0.405, 1.405, 2.025),
+        ("Denmark, Freedom of Contract", 0.181, 0.181, 0.905, 1.905, 4.525),
         ("Belgium, Command or Cooperative Economy", 0.185, 0.185, 0.925, 1.925, 4.625),
     )
 
@@ -563,7 +564,7 @@ class CartelCutTest(unittest.TestCase):
     # cartel_co_bonus judges only where the answer is known in advance (review, 2026-12-02): every line that carries
     # the bonus is in the range it reads, ruled out by its limit, or one that can only push the read over the range.
     IN_RANGE = {"base_values", "prestige_ranking", "top_prestige_ranking", "law_guilds_chartered_monopolies",
-                "law_freedom_of_contract", "law_trust_busting", "law_regulated_utilities"}
+                "law_trust_busting", "law_regulated_utilities"}
     RULED_OUT = {"mass_media", "biological_immortality", "experienced_entrepreneur", "expert_entrepreneur",
                  "law_unregulated_internet", "law_corporate_genetic_licensing", "law_neocameralism",
                  "amendment_national_champion_exemption", "modifier_russia_armaments_showcase",
@@ -638,9 +639,16 @@ class CartelCutTest(unittest.TestCase):
         self.assertEqual(int(float(defines["NDiplomacy"]["TOP_PRESTIGE_RANK_BONUS_THRESHOLD"])),
                          int(values["te_pa_sc_cob_top"][1]))
         step = float(values["te_pa_sc_cob_law_step"][1])
-        for law, sign in (("law_guilds_chartered_monopolies", -1), ("law_freedom_of_contract", -1),
-                          ("law_trust_busting", 1), ("law_regulated_utilities", 1)):
+        for law, sign in (("law_guilds_chartered_monopolies", -1), ("law_trust_busting", 1),
+                          ("law_regulated_utilities", 1)):
             self.assertEqual(found[law], [sign * step], law)
+        # pa7 follow-up (the owner, 2026-12-02: "We can probably remove or reduce the debuff for Freedom of Contract.
+        # We can leave it for Guilds, though."): the cartel now stands for its rents, so the law carries no line, and
+        # the self-check's law term gives it none.
+        self.assertNotIn("law_freedom_of_contract", found)
+        text = (ROOT / "common/script_values/te_pa_debug_values.txt").read_text(encoding="utf-8-sig")
+        term = text[text.index("\nte_pa_sc_cob_law_value = {"):]
+        self.assertNotIn("law_freedom_of_contract", term[:term.index("\n}\n")])
         # judged from the monthly pulse, every country, until one qualifies; no longer at a cartel's refresh
         self.assertIn("te_pa_debug_co_bonus = yes", debug[debug.index("\nte_pa_debug_monthly = {"):][:400])
         self.assertNotIn("te_pa_debug_co_bonus", (ROOT / TRUST_EFFECTS).read_text(encoding="utf-8-sig"))
