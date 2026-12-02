@@ -126,10 +126,16 @@ NUMBERS = {
     "concession_pull": 2000,
     # The campaign for a law (the third pass's laws track, docs/superpowers/specs/2026-11-30-pa-third-pass-laws-design.md
     # L1): the firms' money behind a political movement, or against it, moves its pull on pops in every state of the
-    # country by this much at its full total (te_pa_camp_mv_full_units; the generated te_pa_mvmoney_<movement>, one
-    # signed modifier a movement type, applied with the signed total over its full figure, -1 to 1). The design's
-    # first guess: a quarter, as a law of the Labour Associations group moves the labor movement by 5 to 10.
-    "camp_mv_cap": 0.25,
+    # country by at most these at its full total (te_pa_camp_mv_full_units): for it, at most +camp_mv_cap_for; against
+    # it, at most -camp_mv_cap_against. One signed modifier a movement type (the generated te_pa_mvmoney_<movement>,
+    # its value camp_mv_cap_for), applied with the signed total over its full figure: up to 1 for, and a total against
+    # scaled by against / for, so down to -0.4 at these sizes (te_pa_mvm_quarter_one, te_pa_camp_mv_against_scale).
+    # The owner, 2026-12-01: "I think the against direction should be fairly weak. The for direction can be
+    # stronger.", and then "maybe we resize to +25%/-10% (i.e. just scale down the against, and less than now)?" So
+    # the size for stays at the 0.25 both had until then (camp_mv_cap), and the size against is 0.10. Vanilla's own
+    # pop-support modifiers run mostly +0.10 to +0.25 and -0.05 to -0.15.
+    "camp_mv_cap_for": 0.25,
+    "camp_mv_cap_against": 0.10,
 }
 
 # The campaign for a law (the third pass's laws track, L1): the movement types whose movement money is left out, for
@@ -143,6 +149,14 @@ MOVEMENT_MONEY_EXCLUDED = (
     "movement_religious_majority",
     "movement_religious_minority",
 )
+
+# The movement types that host a movement actor (the chassis design § 7.1,
+# docs/superpowers/specs/2026-12-01-pa-actor-chassis-design.md): a political movement of one of these types holds a
+# Private Actors record of its own (S4's attach). Empty until Organized Labor (S5) adds movement_labor. The generated
+# trigger te_pa_gen_ma_hosted reads it; while the debug switch te_pa_ma_debug_on (te_pa_ma_values.txt) is 1 it takes
+# every type the generator knows instead. Never a type of MOVEMENT_MONEY_EXCLUDED (the owner's standing rule: no
+# mechanic that targets a culture or a religion), in play or in debug; test_gen_private_actors.py fails on one.
+MA_HOSTED: tuple = ()
 
 # The concession's pull on vanilla's buildings (gen_pa_concession_pull.py): False writes its INJECT file with no
 # INJECT in it, the fallback if the engine turns out to sum an INJECTed ai_value with vanilla's field rather than
@@ -700,6 +714,62 @@ LAW_TABLE = {
 }
 
 # ---------------------------------------------------------------------------
+# Issue #2188: the laws that, enacted, would outlaw a cartel a firm holds or take its monopoly charter (§ 6.4's stall),
+# and for which firm. Where one holds, the firm's side on that law is against it (CARTEL_SIDE), whatever LAW_TABLE
+# gives it: a small firm reads +1 on Antitrust Enforcement, but one holding a monopoly charter (its cartel never ended
+# by its Market Power, so the firm can be small) would lose the charter to it. Its side (the generated
+# te_pa_gen_side_<law>) is what every reader that counts it for or against a law reads: the sides on the law being
+# enacted, a stall and a speed, the goal's pressure from the law being enacted and its reason, the petition's sides,
+# the law tooltip's Firms block, the law it would campaign or petition for. The kinds
+# (te_pa_gen_outlaws_cartel_<law>, company scope, a cartel held: te_pa_cartel above 0):
+#   any        it bans every cartel (te_pa_cartel_banned), chartered or not;
+#   lawful     it ends an unchartered cartel the law in force allows (te_pa_cartel_lawful). A charter keeps a cartel
+#              lawful under every law but the bans (te_pa_cartel_lawful's charter clause; te_pa_cartel_quarter never
+#              ends a chartered cartel), so a chartered cartel is never this kind's: its threat is the charter's own,
+#              the monopoly kind below;
+#   utility    the same, only in infrastructure and utilities (te_pa_cartel_utility);
+#   unfavored  the same, only for a firm not Favored (te_pa_posture 1);
+#   monopoly   a law that forbids monopolies (country_forbid_monopoly_bool, MONOPOLY_FORBIDDING) takes a chartered
+#              firm's charter, which is the engine's own monopoly on its building type (add_company_monopoly,
+#              te_pa_gen_charter_grant). A law can be of two kinds (Antitrust Enforcement: lawful and monopoly).
+# te_pa_law_threatens_cartel (te_pa_trust_triggers.txt), the law being enacted, reads the same tables through
+# te_pa_gen_enacting_outlaws_cartel.
+# ---------------------------------------------------------------------------
+
+CARTEL_OUTLAWING = {
+    "law_command_cooperative_economy": "any",
+    "law_command_economy": "any",
+    "law_cooperative_ownership": "any",
+    "law_trust_busting": "lawful",
+    "law_regulated_utilities": "utility",
+    "law_dirigisme": "unfavored",
+}
+# The laws whose modifier carries country_forbid_monopoly_bool: the mod's Antitrust Enforcement (common/laws/
+# extra_laws.txt) and vanilla's Laissez-Faire. test_pa_cartel_side.py holds this to the laws that carry it, read from
+# the mod's laws and vanilla_parsed/common/laws.json, so a new one cannot be missed.
+MONOPOLY_FORBIDDING = ("law_trust_busting", "law_laissez_faire")
+CARTEL_OUTLAWING_TESTS = {
+    "any": (),
+    "lawful": ("te_pa_cartel_lawful = yes", "NOT = { has_variable = te_pa_charter }"),
+    "utility": ("te_pa_cartel_lawful = yes", "NOT = { has_variable = te_pa_charter }", "te_pa_cartel_utility = yes"),
+    "unfavored": ("te_pa_cartel_lawful = yes", "NOT = { has_variable = te_pa_charter }",
+                  "NOT = { var:te_pa_posture ?= 1 }"),
+    "monopoly": ("has_variable = te_pa_charter",),
+}
+
+
+def cartel_threat_kinds(law: str) -> tuple:
+    """The kinds under which the law, enacted, would outlaw a firm's cartel or take its charter: CARTEL_OUTLAWING's,
+    then the monopoly kind for a law of MONOPOLY_FORBIDDING; empty for any other law."""
+    kinds = (CARTEL_OUTLAWING[law],) if law in CARTEL_OUTLAWING else ()
+    return kinds + (("monopoly",) if law in MONOPOLY_FORBIDDING else ())
+# A firm's side on a law that would outlaw its cartel or take its charter: the most against, where the state knows of
+# the cartel (a chartered one always is). With a cartel the state does not know of, the firm stays out of it (at most
+# neutral): the side shows on the law's tooltip and in the firm's row, and against would give the cartel away.
+CARTEL_SIDE = -2
+CARTEL_SIDE_SECRET = 0
+
+# ---------------------------------------------------------------------------
 # The trade policies a firm may ask for (the owner, 2026-11-29, on A Friendly Law becoming the most common goal: "I
 # think this is fine as long as the law can be sufficiently dynamic - labor laws sometimes, but also economic laws
 # (e.g. interventionism -> laisse faire), anti-monopoly laws, trade laws (free trade for exporters, protectionism for
@@ -1103,3 +1173,20 @@ NAME_LOCS = (
 # largest for the law being enacted. A literal in the generated ordered_company's max (GW's emitter list is the
 # mod's precedent for max in a tooltip walk).
 LAW_TIP_NAMED = 3
+
+# pa5 (the owner, 2026-12-01, on firms campaigning for Combination Acts where no group in government backed it: "I
+# think so - ideally, the firm should aim for what is plausible. I'd expect they would typically aim for the closest
+# law in the direction they want"): the law picks weigh each law a firm favors by its chance to advance if enacted now
+# (te_pa_gen_try_chance, the quoted enactment_chance_for_law), skip one at or below te_pa_law_pick_floor, and ask 4
+# reads the same floor (te_pa_gen_antitrust_chance). False is the law_pick_chance self-check's fallback: every chance
+# reads 1, so every law weighs the same and none is at the floor (the pick by side alone, as before pa5); rerun the
+# generator.
+LAW_PICK_BY_CHANCE = True
+
+# Favor's Invest Here (docs/superpowers/specs/2026-11-30-pa-favor-requests-design.md § 1; te_pa_gen_fv_inv_holds): the
+# building groups whose buildings stand on a resource of the state, so that "the state has its building types'
+# resources" reads the resource there (has_potential_resource) for a building type under one of these, and its
+# buildings alone for any other. Vanilla's building groups that declare capped_by_resources = yes (extraction: mines,
+# logging, rubber, whaling, fishing, oil) or land_usage = rural (agriculture, ranching, plantations: arable land);
+# test_private_actors_favor_requests.py holds the list to vanilla's building groups.
+RESOURCE_GROUPS = ("bg_agriculture", "bg_extraction", "bg_plantations", "bg_ranching")

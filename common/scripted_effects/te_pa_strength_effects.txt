@@ -302,6 +302,8 @@ te_pa_strength_drop = {
 	te_pa_drop = { VAR = te_pa_$H$_st }
 	te_pa_drop = { VAR = te_pa_$H$_q0 }
 	te_pa_drop = { VAR = te_pa_$H$_dy }
+	# Issue #2160: a rival's pressure ends with the holding, so a new one never inherits it (te_pa_rivals_effects.txt).
+	te_pa_rv_drop = { H = $H$ }
 }
 
 # ---------------------------------------------------------------------------

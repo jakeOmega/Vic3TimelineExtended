@@ -1557,10 +1557,10 @@ nd_stand_down_to_pre_crisis = {
 	}
 	else_if = {
 		limit = { nd_pre_crisis_readiness_value < 2 }
-		nd_set_readiness_target_1 = yes
+		nd_set_readiness_target = { R = 1 STANDDOWN = yes }
 	}
 	else = {
-		nd_set_readiness_target_2 = yes
+		nd_set_readiness_target = { R = 2 STANDDOWN = no }
 	}
 }
 
@@ -2149,7 +2149,7 @@ nd_crisis_act_yield = {
 							# already stands lower.
 							if = {
 								limit = { var:nd_readiness_target > 1 }
-								nd_set_readiness_target_1 = yes
+								nd_set_readiness_target = { R = 1 STANDDOWN = yes }
 							}
 							set_variable = { name = nd_readiness_lock_months value = nd_readiness_lock_months_value }
 						}
@@ -2749,7 +2749,7 @@ nd_crisis_act_counter_threat = {
 			var:nd_readiness_target < 2
 			nd_readiness_locked = no
 		}
-		nd_set_readiness_target_2 = yes
+		nd_set_readiness_target = { R = 2 STANDDOWN = no }
 	}
 	hidden_effect = {
 		nd_crisis_save_parties = yes
@@ -2855,7 +2855,7 @@ nd_standdown_one_side = {
 		limit = { has_variable = nd_readiness }
 		if = {
 			limit = { var:nd_readiness_target > 1 }
-			nd_set_readiness_target_1 = yes
+			nd_set_readiness_target = { R = 1 STANDDOWN = yes }
 		}
 		set_variable = { name = nd_readiness_lock_months value = nd_readiness_lock_months_value }
 	}
@@ -3130,7 +3130,7 @@ nd_crisis_act_hold = {
 			nd_readiness_locked = no
 			var:nd_readiness_target < 3
 		}
-		nd_set_readiness_target_3 = yes
+		nd_set_readiness_target = { R = 3 STANDDOWN = no }
 		if = {
 			limit = { var:nd_readiness = 0 }
 			custom_tooltip = nd_tt_hold_alert_6w

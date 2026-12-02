@@ -356,8 +356,9 @@ Three Bureaucracy laws decide who does the work of your Government
 Administrations in ways this chapter covers: the mod's Contracted
 Administration and Automated Bureaucracy, and the base game's Communal
 Administration, which the mod opens to more governments. Each replaces
-Professional Bureaucrats there with its own staffing, and each moves political
-strength away from bureaucrats.
+Professional Bureaucrats there with its own staffing. The mod's two also hold
+the bureaucrats' political strength below what the other administrations give
+them.
 Automated Bureaucracy is covered further in [Machine administration and machine
 rule](#machine-administration-and-machine-rule).
 
@@ -367,7 +368,7 @@ rule](#machine-administration-and-machine-rule).
 | Staffing | Service Contractors: 250 bureaucrats a level, buying 20 Services | Communal Representatives: 250 bureaucrats and 500 clerks a level | Automated Casework: 150 bureaucrats and 100 engineers a level, buying Digital Access and Software |
 | You gain | Institutions change size 25% faster; capitalists +15% political strength | Bureaucracy cost from population −25%; government wages −15% | Institutions cost 20% less bureaucracy and change size 50% faster; engineers +15% political strength; Legislative Override Capacity +1 |
 | You pay | Institutions cost 5% more bureaucracy | Legislative Override Capacity −2 | Nothing beyond the staffing |
-| Bureaucrats | −25% political strength | −25% political strength | −25% political strength |
+| Political strength | Aristocrats and bureaucrats +5 base; bureaucrats −25% | Aristocrats +5 base, bureaucrats +10 base | Aristocrats and bureaucrats +5 base; bureaucrats −25% |
 
 Contracted Administration suits a market economy with high wages. Each
 Government Administration level employs half the bureaucrats and buys Services

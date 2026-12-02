@@ -182,4 +182,7 @@ te_pa_ai_withhold_protection = 0
 #   201 a cartel whose good costs a fifth or more over its base price, asked to ease it
 #   202 an election campaign, the firm asked to back the groups in government
 #   203 the largest firm against the law being enacted, asked to stand down (it could not pay to back it)
+#   245 the firm holding the most Favor, asked to invest at its capital a year after any other request (pa4's Invest
+#       Here; pa4's two codes follow its reserved ledger codes, so no other track's Favor reason can take them)
+#   246 the largest employer in a state in turmoil, asked to keep the peace before any other labor action (pa4)
 # Later tasks add theirs from 23. No two reasons share a code (test_private_actors_moves.py's ReasonCodeTest).

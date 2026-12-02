@@ -222,7 +222,7 @@ je_space_race_suborbital = {
 			}
 		}
 		effect = {
-			sr_complete_suborbital_effect = yes
+			sr_complete_milestone_effect_base = { MILESTONE = suborbital }
 			remove_variable = sr_active_suborbital
 			trigger_event = { id = space_race_events.1 }
 		}
@@ -249,7 +249,7 @@ je_space_race_suborbital = {
 			}
 		}
 		effect = {
-			sr_complete_suborbital_effect = yes
+			sr_complete_milestone_effect_base = { MILESTONE = suborbital }
 			remove_variable = sr_active_suborbital
 			trigger_event = { id = space_race_events.1 }
 		}
@@ -528,7 +528,7 @@ je_space_race_orbital = {
 			}
 		}
 		effect = {
-			sr_complete_orbital_effect = yes
+			sr_complete_milestone_effect_base = { MILESTONE = orbital }
 			remove_variable = sr_active_orbital
 			trigger_event = { id = space_race_events.2 }
 		}
@@ -554,7 +554,7 @@ je_space_race_orbital = {
 			}
 		}
 		effect = {
-			sr_complete_orbital_effect = yes
+			sr_complete_milestone_effect_base = { MILESTONE = orbital }
 			remove_variable = sr_active_orbital
 			trigger_event = { id = space_race_events.2 }
 		}
@@ -847,7 +847,7 @@ je_space_race_moon_landing = {
 			}
 		}
 		effect = {
-			sr_complete_moon_landing_effect = yes
+			sr_complete_milestone_effect_base = { MILESTONE = moon_landing }
 			remove_variable = sr_active_moon_landing
 			trigger_event = { id = space_race_events.3 }
 		}
@@ -873,7 +873,7 @@ je_space_race_moon_landing = {
 			}
 		}
 		effect = {
-			sr_complete_moon_landing_effect = yes
+			sr_complete_milestone_effect_base = { MILESTONE = moon_landing }
 			remove_variable = sr_active_moon_landing
 			trigger_event = { id = space_race_events.3 }
 		}
@@ -1167,7 +1167,7 @@ je_space_race_probe = {
 			}
 		}
 		effect = {
-			sr_complete_probe_effect = yes
+			sr_complete_milestone_effect_base = { MILESTONE = probe }
 			remove_variable = sr_active_probe
 			trigger_event = { id = space_race_events.4 }
 		}
@@ -1193,7 +1193,7 @@ je_space_race_probe = {
 			}
 		}
 		effect = {
-			sr_complete_probe_effect = yes
+			sr_complete_milestone_effect_base = { MILESTONE = probe }
 			remove_variable = sr_active_probe
 			trigger_event = { id = space_race_events.4 }
 		}
@@ -1474,7 +1474,7 @@ je_space_race_mars_landing = {
 			}
 		}
 		effect = {
-			sr_complete_mars_landing_effect = yes
+			sr_complete_milestone_effect_base = { MILESTONE = mars_landing }
 			remove_variable = sr_active_mars_landing
 			trigger_event = { id = space_race_events.7 }
 		}
@@ -1500,7 +1500,7 @@ je_space_race_mars_landing = {
 			}
 		}
 		effect = {
-			sr_complete_mars_landing_effect = yes
+			sr_complete_milestone_effect_base = { MILESTONE = mars_landing }
 			remove_variable = sr_active_mars_landing
 			trigger_event = { id = space_race_events.7 }
 		}
@@ -2356,7 +2356,7 @@ je_space_race_solar_colonization = {
 				if = { limit = { has_variable = sr_safe_solar_colonization } remove_variable = sr_safe_solar_colonization }
 				if = { limit = { has_variable = sr_ambitious_solar_colonization } remove_variable = sr_ambitious_solar_colonization }
 				if = { limit = { has_variable = sr_progress_solar_colonization } remove_variable = sr_progress_solar_colonization }
-				sr_complete_milestone_effect = yes
+				sr_refresh_milestone_statuses = yes
 			}
 			sr_set_milestone_status_base = { MILESTONE = solar_colonization }
 			# Colony population (simple and full; slices 2-3 design § 10): the

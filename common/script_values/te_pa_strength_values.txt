@@ -50,11 +50,11 @@ te_pa_cartel_unpaid_year = 5
 # (2.5 a quarter at strength 100, the first version's payment).
 te_pa_reg_base_price = 1
 te_pa_reg_base_upkeep = 0.5
-# First guesses (§ 6.3's table): every ceiling's base, the posture's term (+ Favored, - Restrained), and pressure from
-# rivals (0 for now: the slot the deferred attacks will use, issue #2160).
+# First guesses (§ 6.3's table): every ceiling's base and the posture's term (+ Favored, - Restrained). Pressure from
+# rivals (issue #2160) is each pressable holding's own term, te_pa_rv_cut_<h> (te_pa_rivals_values.txt), which its
+# ceiling subtracts: the cartel's, the press's, the company town's and the laboratory's.
 te_pa_ceiling_base = 40
 te_pa_ceiling_posture = 20
-te_pa_ceiling_rivals = 0
 # A first guess: how many times richer the world was at the 1882 snapshot the sums were set from (see the header).
 te_pa_strength_calib_factor_1882 = 3
 # First guesses (the header's working): the base price of a point and the base upkeep a quarter, in 1836 pounds, that
@@ -253,11 +253,11 @@ te_pa_ceiling_posture_term = {
 	else_if = { limit = { var:te_pa_posture ?= -1 } value = { value = te_pa_ceiling_posture multiply = -1 } }
 }
 
-# The base, the posture and pressure from rivals: where every ceiling but the cartel's starts.
+# The base and the posture: where every ceiling but the cartel's starts (a pressable holding's own rivals' term is
+# its own, te_pa_rv_cut_<h>).
 te_pa_ceiling_common = {
 	value = te_pa_ceiling_base
 	add = te_pa_ceiling_posture_term
-	subtract = te_pa_ceiling_rivals
 }
 
 # ---------------------------------------------------------------------------

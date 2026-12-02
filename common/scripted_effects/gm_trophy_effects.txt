@@ -1185,13 +1185,6 @@ gm_tr_count_add = {
 	}
 }
 
-# ---- The national pulse and the Homecoming (spec §3) -----------------------------------------
-# Country scope, from gm_country_monthly: a month off the Homecoming. The
-# journal entry declares gm_boon_homecoming while it runs (je_grand_monuments.txt).
-gm_tr_country_monthly = {
-	gm_tick_boon = { SRC = homecoming }
-}
-
 # ---- The trophies of 1836 (loot spec 2026-10-12 §2) ---------------------------------------
 # No root scope: once per game, from on_game_started_after_lobby after the
 # landmarks (gm_landmarks_on_game_started_after_lobby), and from the debug

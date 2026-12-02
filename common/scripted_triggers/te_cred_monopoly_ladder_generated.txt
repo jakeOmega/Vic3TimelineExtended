@@ -76,7 +76,7 @@ te_cred_company_can_take_monopoly_generated = {
 				any_scope_building = {
 					OR = {
 						is_building_type = building_wheat_farm
-						is_building_type = building_rye_farm
+						is_building_type = building_food_industry
 						is_building_type = building_allatini_thessaloniki_flour_mill
 					}
 				}
@@ -1155,7 +1155,7 @@ te_cred_company_can_take_monopoly_generated = {
 				any_scope_building = {
 					OR = {
 						is_building_type = building_vineyard
-						is_building_type = building_food_industry
+						is_building_type = building_port
 						is_building_type = building_douro_wine_lodge
 					}
 				}
@@ -2141,7 +2141,7 @@ te_cred_company_can_take_monopoly_generated = {
 			scope:te_cc_debtor = {
 				any_scope_building = {
 					OR = {
-						is_building_type = building_arms_industry
+						is_building_type = building_munition_plant
 						is_building_type = building_artillery_foundry
 						is_building_type = building_steel_mill
 						is_building_type = building_krupp_essen_works

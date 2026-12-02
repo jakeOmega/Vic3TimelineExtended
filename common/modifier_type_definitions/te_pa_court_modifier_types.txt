@@ -1,0 +1,39 @@
+﻿# ======================================================================
+#  PRIVATE ACTORS: the court's chance in a case against a firm
+#  (docs/systems/mod_systems/private_actors.md § The State's Actions, "The ministries in a case" and "Connections in
+#  court"; pa5, the owner, 2026-12-01: "I think it might be worth making some of these things script-only modifiers,
+#  so you can see the effect from the institution").
+#  The judiciary's pattern (judiciary_modifier_types.txt): the institution or the law carries the number, so its
+#  tooltip states it and the engine renders the breakdown. Script reads the country's sum (te_pa_actions_values.txt
+#  § Bring suit) and applies it; the engine applies none of these itself.
+# ======================================================================
+
+# Points added to the state's chance of winning a suit against a cartel the law in force forbids
+# (te_pa_case_ministry_term): the Ministry of Consumer Protection's evidence, 5 a level of investment. Nothing for a
+# lawful cartel, a labor case or Enforce the Order's case.
+country_cartel_suit_chance_add = {
+	color = good
+	decimals = 0
+	script_only = yes
+	game_data = { ai_value = 0 }
+}
+
+# Points added to the state's chance of winning a labor case (te_pa_case_labor_ministry_term): the Ministry of Labor's,
+# 5 a level under Pro-Labor Ministry of Labor and -5 under Pro-Capital, on the laws' institution_modifier.
+country_labor_case_chance_add = {
+	color = good
+	decimals = 0
+	script_only = yes
+	game_data = { ai_value = 0 }
+}
+
+# How much more a firm's Connections count against the state in any case against it (te_pa_case_conn_weight_value):
+# 0.5 is half as much again. The sum is held to 0 to te_pa_case_conn_weight_max (1: never more than double).
+# Neocameralism, Contracted Administration, Oligarchy, Wealth Voting, Hereditary Bureaucrats.
+country_firm_connections_in_court_mult = {
+	color = bad
+	percent = yes
+	decimals = 0
+	script_only = yes
+	game_data = { ai_value = 0 }
+}

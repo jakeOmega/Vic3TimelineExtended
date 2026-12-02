@@ -166,6 +166,8 @@ INJECT:law_anarchy = {
 INJECT:law_organic_regulation = {
 	modifier = {
 		country_cultural_pull_mult = -0.01
+		# Private Actors (pa5): Oligarchy's line, carried by its variant too (law_variant_parity)
+		country_firm_connections_in_court_mult = 0.5
 	}
 }
 INJECT:law_elder_council = {
@@ -181,6 +183,9 @@ INJECT:law_landed_voting = {
 INJECT:law_wealth_voting = {
 	modifier = {
 		country_cultural_pull_mult = -0.03
+		# Private Actors (pa5): a firm's Connections count for more in court (te_pa_case_conn_weight_value):
+		# only the wealthy vote
+		country_firm_connections_in_court_mult = 0.25
 	}
 }
 INJECT:law_technocracy = {
@@ -191,6 +196,9 @@ INJECT:law_technocracy = {
 INJECT:law_oligarchy = {
 	modifier = {
 		country_cultural_pull_mult = -0.03
+		# Private Actors (pa5): a firm's Connections count for more in court (te_pa_case_conn_weight_value):
+		# a small circle of powerful, unelected men shares the head of state's power
+		country_firm_connections_in_court_mult = 0.5
 	}
 }
 INJECT:law_autocracy = {
@@ -4658,6 +4666,9 @@ law_pro_labor_ministry_of_labor = {
 		state_labor_participation_add = 0.0035	# the census's participation input (phase 2 step 1; the design §1.7): placement and training bring the marginal into work
 		building_company_worker_dividends_add = 0.01
 		state_political_strength_from_wealth_mult = -0.05
+		# Private Actors (pa5): its inspectors build the state's labor case against a strikebreaking firm
+		# (te_pa_case_labor_ministry_term, te_pa_actions_values.txt)
+		country_labor_case_chance_add = 5
 	}
 
 	unlocking_technologies = {
@@ -4700,6 +4711,9 @@ law_pro_capital_ministry_of_labor = {
 		state_political_strength_from_wealth_mult = 0.05
 		state_radicals_from_political_movements_mult = 0.05
 		building_minimum_wage_mult = -0.05
+		# Private Actors (pa5): it sides with the employer in the state's labor case against a strikebreaking firm
+		# (te_pa_case_labor_ministry_term, te_pa_actions_values.txt)
+		country_labor_case_chance_add = -5
 	}
 
 	unlocking_technologies = {
@@ -5411,6 +5425,17 @@ law_neocameralism = {
 	}
 
 	can_enact = {
+		# 1.15.3: personal unions and crown lands keep a monarchy, as vanilla's
+		# republics, theocracy and chiefdom require of them.
+		trigger_if = {
+			limit = {
+				is_subject = yes
+			}
+			NOR = {
+				is_subject_type = subject_type_personal_union
+				is_subject_type = subject_type_crown_land
+			}
+		}
 		NOT = { has_government_type = gov_chartered_company }
 	}
 
@@ -5434,6 +5459,12 @@ law_neocameralism = {
 		state_political_strength_from_wealth_mult = 1.0
 		country_company_throughput_bonus_add = 0.1
 		building_minimum_wage_mult = -0.1
+		# Private Actors (pa5): a firm's Connections count for more in court (te_pa_case_conn_weight_value):
+		# the state is a joint-stock corporation, and its shareholders control the government
+		country_firm_connections_in_court_mult = 1
+		# Private Actors (pa5): every request to a firm costs less Favor (te_pa_fv_law_factor): the state is a
+		# joint-stock corporation whose shareholders control government, so the firms are asked from inside the house
+		country_firm_favor_price_mult = -0.5
 	}
 
 	ai_will_do = {
@@ -5507,6 +5538,17 @@ law_direct_democracy = {
 	}
 
 	can_enact = {
+		# 1.15.3: personal unions and crown lands keep a monarchy, as vanilla's
+		# republics, theocracy and chiefdom require of them.
+		trigger_if = {
+			limit = {
+				is_subject = yes
+			}
+			NOR = {
+				is_subject_type = subject_type_personal_union
+				is_subject_type = subject_type_crown_land
+			}
+		}
 		NOT = { has_government_type = gov_chartered_company }
 	}
 
@@ -5714,6 +5756,10 @@ law_contracted_administration = {
 	# Professional Bureaucrats while this law holds (extra_pms.txt).
 	modifier = {
 		# The contracting firms' owners gain what the career service loses.
+		# 1.15.3 gives every bureaucracy law flat base strength for
+		# aristocrats and bureaucrats; this one takes the group's lowest.
+		country_aristocrats_pol_str_add = 5
+		country_bureaucrats_pol_str_add = 5
 		country_capitalists_pol_str_mult = 0.15
 		country_bureaucrats_pol_str_mult = -0.25
 		# Contracts are let and ended faster than officials are hired and
@@ -5724,6 +5770,12 @@ law_contracted_administration = {
 		# the terms they were hired on. They are neither the ruler's own
 		# appointees (Appointed +1) nor officials with a mandate of their own
 		# (Elected -1).
+		# Private Actors (pa5): a firm's Connections count for more in court (te_pa_case_conn_weight_value):
+		# private firms carry out the state's administration under contract
+		country_firm_connections_in_court_mult = 0.5
+		# Private Actors (pa5): every request to a firm costs less Favor (te_pa_fv_law_factor): private firms already
+		# carry out the state's administration under contract
+		country_firm_favor_price_mult = -0.25
 	}
 
 	ai_enact_weight_modifier = {
@@ -5788,6 +5840,9 @@ law_automated_bureaucracy = {
 	modifier = {
 		country_bureaucracy_investment_cost_factor_mult = -0.2
 		country_institution_size_change_speed_mult = 0.5
+		# 1.15.3's flat base strength, the bureaucracy group's lowest.
+		country_aristocrats_pol_str_add = 5
+		country_bureaucrats_pol_str_add = 5
 		country_bureaucrats_pol_str_mult = -0.25
 		country_engineers_pol_str_mult = 0.15
 		# An apparatus without discretion carries out what it is told, as the
@@ -6106,8 +6161,13 @@ law_private_military_contractors = {
 		unit_offense_mult = -0.1
 		unit_defense_mult = -0.1
 
-		# Talent flows to the private market; formal officer corps shrinks
-		country_officers_pol_str_mult = -0.2
+		# Talent flows to the private market; formal officer corps shrinks.
+		# 1.15.3 gives each army model law a flat base strength for officers
+		# and soldiers (Professional Army +25 / +1.5) in place of the old
+		# x4 / x2.5 base multipliers; +20 keeps PMC's officers at about the
+		# 84% of Professional Army's they had under -20% on that base.
+		country_officers_pol_str_add = 20
+		country_soldiers_pol_str_add = 1
 		interest_group_ig_armed_forces_pol_str_mult = -0.1
 
 		# PMC industry empowered
@@ -6176,7 +6236,7 @@ law_littoral_defense = {
 
 		# Small-craft yards favored, blue-water officer prestige diminished
 		country_shopkeepers_pol_str_mult = 0.1
-		country_officers_pol_str_mult = -0.1
+		country_officers_pol_str_mult = -0.025	# -0.1 on 1.15.2's x4 officer base; 1.15.3 dropped that base
 
 		# Coastal flagships own home waters: blockade specialist admirals
 		character_blockade_mult = 0.15

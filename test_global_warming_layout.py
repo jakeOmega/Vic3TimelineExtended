@@ -901,19 +901,25 @@ COUNTRY_TYPES = ["te_gw_sec_policies", "gw_policy_row", "gw_adopt_button", "gw_r
 # The market cells' texts that say "our" or "we", each switched on IsLocalPlayer.
 OUR_KEYS = ["gw_cond_role_tt", "gw_ov_treaty_tt", "gw_emis_market_label", "gw_cond_emis_tt",
             "gw_emis_capture_tt", "gw_cond_share_tt"]
-# Vanilla's four Market tabs, as market_panel.gui has them: slot, tab name, label,
-# tooltip (vanilla gives Members none) and the selected half's label.
+# Vanilla's five Market tabs (1.15.3 added Straits), as market_panel.gui has them:
+# slot, tab name, label, tooltip (vanilla gives Members none) and the selected
+# half's label.
 VANILLA_TABS = [("first", "default", "MARKET_PANEL_DETAILS_TAB_LABEL", "MARKET_PANEL_DETAILS_TAB_LABEL",
                  "MARKET_PANEL_DETAILS_TAB_LABEL_BOLD"),
                 ("second", "world_market_trade", "MARKET_PANEL_WORLD_MARKET_TRADE", "MARKET_PANEL_WORLD_MARKET_TRADE",
                  "MARKET_PANEL_WORLD_MARKET_TRADE"),
-                ("third", "food_security", "MARKET_PANEL_FOOD_SECURITY_TAB_LABEL",
+                ("third", "straits", "MARKET_PANEL_STRAITS_TAB_LABEL", "MARKET_PANEL_STRAITS_TAB_LABEL",
+                 "MARKET_PANEL_STRAITS_TAB_LABEL_BOLD"),
+                ("fourth", "food_security", "MARKET_PANEL_FOOD_SECURITY_TAB_LABEL",
                  "MARKET_PANEL_FOOD_SECURITY_TAB_LABEL", "MARKET_PANEL_FOOD_SECURITY_TAB_LABEL"),
-                ("fourth", "states", "MARKET_PANEL_STATES_TAB_LABEL", None, "MARKET_PANEL_STATES_TAB_LABEL_BOLD")]
-# The width budget (style guide rule 3) at the tab font, and one slot of six: the
-# panel's 540 less the strip's 3 + 3 margin and its two 5-wide dividers.
+                ("fifth", "states", "MARKET_PANEL_STATES_TAB_LABEL", None, "MARKET_PANEL_STATES_TAB_LABEL_BOLD")]
+# The width budget (style guide rule 3) at the tab font, and one slot of seven:
+# the panel's 540 less the strip's 3 + 3 margin and its two 5-wide dividers.
+# Seven slots leave no room for the budget's 10% margin: the mod's two labels
+# fit a slot at the tab font alone, and the owner kept both tabs on the panel
+# knowing the strip runs tight (2026-12-01; on the 1.15.3 play-test list).
 TAB_UNITS, TAB_MARGIN = 10.0, 1.1
-SIX_SLOT = (540 - 6 - 10) / 6
+SEVEN_SLOT = (540 - 6 - 10) / 7
 
 
 def _te_blocks(text, tag):
@@ -955,8 +961,8 @@ def _market_cells(overview):
 
 def _strip(text):
     """The body of the Market panel's tab strip."""
-    m = re.search(r"(?m)^\t\t\tte_tab_buttons_six = \{", text)
-    assert m, "no te_tab_buttons_six strip"
+    m = re.search(r"(?m)^\t\t\tte_tab_buttons_seven = \{", text)
+    assert m, "no te_tab_buttons_seven strip"
     return _block_from(text, m.end())
 
 
@@ -1018,7 +1024,7 @@ class MarketTabTest(unittest.TestCase):
     """The Market panel's Climate tab (style guide rule 9; feasibility §5.1): the
     journal entry's own composers under GetPlayerJournalEntry, gated, greyed
     until the entry runs, and ending with Open Journal Entry. Also the strip it
-    sits on: te_tab_buttons_six, with vanilla's four tabs unchanged."""
+    sits on: te_tab_buttons_seven, with vanilla's five tabs unchanged."""
 
     @classmethod
     def setUpClass(cls):
@@ -1030,7 +1036,7 @@ class MarketTabTest(unittest.TestCase):
         cls.body = _type_body(_read(GUI), "te_gw_tab_body")
 
     def _gw_buttons(self):
-        return {k: v for k, v in _overrides(self.buttons[0]).items() if k.startswith("fifth_button")}
+        return {k: v for k, v in _overrides(self.buttons[0]).items() if k.startswith("sixth_button")}
 
     def test_one_button_block_and_one_content_block(self):
         self.assertEqual(len(self.buttons), 1)
@@ -1038,17 +1044,17 @@ class MarketTabTest(unittest.TestCase):
         self.assertIn('name = "te_market_global_warming_tab"', self.content[0])
         self.assertIn("visible = \"[InformationPanel.IsTabSelected('te_global_warming')]\"", self.content[0])
 
-    def test_the_strip_has_six_slots(self):
+    def test_the_strip_has_seven_slots(self):
         fixed_top = self.market[self.market.index('blockoverride "fixed_top"'):
                                 self.market.index('blockoverride "scrollarea_content"')]
         self.assertNotRegex(fixed_top, r"(?<!\w)tab_buttons = \{")
-        self.assertIn("te_tab_buttons_six = {", fixed_top)
-        self.assertIn("type te_tab_buttons_six = hbox", _read(TAB_WIDGETS))
+        self.assertIn("te_tab_buttons_seven = {", fixed_top)
+        self.assertIn("type te_tab_buttons_seven = hbox", _read(TAB_WIDGETS))
         # The type change is marked as the mod's, as every changed vanilla line is.
-        comment = fixed_top[:fixed_top.index("te_tab_buttons_six = {")]
+        comment = fixed_top[:fixed_top.index("te_tab_buttons_seven = {")]
         self.assertIn("### TE: Climate and Reserve tabs", comment)
 
-    def test_vanillas_four_tabs_are_unchanged(self):
+    def test_vanillas_five_tabs_are_unchanged(self):
         expected = {}
         for slot, tab, label, tooltip, selected in VANILLA_TABS:
             expected[f"{slot}_button"] = f'text = "{label}"'
@@ -1061,21 +1067,21 @@ class MarketTabTest(unittest.TestCase):
             expected[f"{slot}_button_selected"] = f'text = "{selected}"'
         expected["first_button_name"] = 'name = "tutorial_highlight_market_details"'
         found = {k: v for k, v in _overrides(_strip(self.market)).items()
-                 if k.split("_")[0] in ("first", "second", "third", "fourth")}
+                 if k.split("_")[0] in ("first", "second", "third", "fourth", "fifth")}
         self.assertEqual(found, expected)
         # ...and they come before the mod's two, which are all in the marked block.
         strip = _strip(self.market)
-        self.assertLess(strip.index('blockoverride "fourth_button_selected"'), strip.index(BUTTONS_TAG))
-        for slot in ("fifth", "sixth"):
+        self.assertLess(strip.index('blockoverride "fifth_button_selected"'), strip.index(BUTTONS_TAG))
+        for slot in ("sixth", "seventh"):
             self.assertEqual(strip.count(f'blockoverride "{slot}_button'), self.buttons[0].count(f'blockoverride "{slot}_button'))
 
-    def test_the_climate_tab_is_slot_five(self):
+    def test_the_climate_tab_is_slot_six(self):
         halves = self._gw_buttons()
-        self.assertEqual(set(halves), {"fifth_button", "fifth_button_tooltip", "fifth_button_click",
-                                       "fifth_button_visibility", "fifth_button_visibility_checked",
-                                       "fifth_button_selected"})
-        self.assertEqual(halves["fifth_button"], 'text = "te_market_tab_global_warming"')
-        self.assertEqual(halves["fifth_button_selected"], 'text = "te_market_tab_global_warming"')
+        self.assertEqual(set(halves), {"sixth_button", "sixth_button_tooltip", "sixth_button_click",
+                                       "sixth_button_visibility", "sixth_button_visibility_checked",
+                                       "sixth_button_selected"})
+        self.assertEqual(halves["sixth_button"], 'text = "te_market_tab_global_warming"')
+        self.assertEqual(halves["sixth_button_selected"], 'text = "te_market_tab_global_warming"')
 
     def test_the_tab_composes_the_journal_roots_types_in_order(self):
         """On the player's own market, the roots' types in the entry's order;
@@ -1113,12 +1119,12 @@ class MarketTabTest(unittest.TestCase):
 
     def test_the_button_is_greyed_until_the_entry_runs(self):
         halves = self._gw_buttons()
-        self.assertEqual(halves["fifth_button_click"],
+        self.assertEqual(halves["sixth_button_click"],
                          f'enabled = "[{GW_TAB_GATE}]" onclick = "[InformationPanel.SelectTab(\'te_global_warming\')]"')
-        self.assertIn(f"{GW_TAB_UNLOCK}.IsValidTooltip(", halves["fifth_button_tooltip"])
-        self.assertIn("'te_market_tab_global_warming_tt'", halves["fifth_button_tooltip"])
-        self.assertIn("'te_market_tab_global_warming_locked_tt'", halves["fifth_button_tooltip"])
-        for half in ("fifth_button_visibility", "fifth_button_visibility_checked"):
+        self.assertIn(f"{GW_TAB_UNLOCK}.IsValidTooltip(", halves["sixth_button_tooltip"])
+        self.assertIn("'te_market_tab_global_warming_tt'", halves["sixth_button_tooltip"])
+        self.assertIn("'te_market_tab_global_warming_locked_tt'", halves["sixth_button_tooltip"])
+        for half in ("sixth_button_visibility", "sixth_button_visibility_checked"):
             self.assertIn("IsTabSelected('te_global_warming')", halves[half], half)
             self.assertIn(f"{GW_TAB_UNLOCK}.IsShown(", halves[half], half)
         for key in ("te_market_tab_global_warming", "te_market_tab_global_warming_tt",
@@ -1299,7 +1305,7 @@ class MarketTabTest(unittest.TestCase):
                     f"SelectLocalization( {GW_TAB_UNLOCK}.IsValid( {root} ), 'te_system_tab_met_tt', "
                     f"Concatenate( Localize( 'te_market_tab_global_warming_locked_tt' ), "
                     f"{GW_TAB_UNLOCK}.IsValidTooltip( {root} ) ) ) )]\"")
-        self.assertEqual(self._gw_buttons()["fifth_button_tooltip"], expected)
+        self.assertEqual(self._gw_buttons()["sixth_button_tooltip"], expected)
         met = _loc_value("te_system_tab_met_tt")
         self.assertTrue(met.startswith("#b Not open yet#!"), met)
         self.assertIn("conditions are met", met)
@@ -1310,8 +1316,9 @@ class MarketTabTest(unittest.TestCase):
         self.assertEqual([k for k in _overrides(self.buttons[0]) if k.endswith("_icon")], [])
         self.assertNotIn("@", _loc_value("te_market_tab_global_warming"))
 
-    def test_the_label_fits_one_of_six_slots(self):
-        self.assertLessEqual(_label_units(_loc_value("te_market_tab_global_warming")), SIX_SLOT)
+    def test_the_label_fits_one_of_seven_slots(self):
+        """At the tab font, without the budget's margin (SEVEN_SLOT's note)."""
+        self.assertLessEqual(_label_units(_loc_value("te_market_tab_global_warming")) / TAB_MARGIN, SEVEN_SLOT)
 
     def test_the_gates_read_the_rule_and_the_entry(self):
         sguis = _read(TAB_SGUIS)

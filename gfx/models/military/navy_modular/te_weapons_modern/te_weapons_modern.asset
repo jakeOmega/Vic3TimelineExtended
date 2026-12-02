@@ -1,0 +1,57 @@
+﻿# Modern naval weapon attachments (GitHub issue #2228). Built by
+# scripts/ship_models/build_ship_model.py weapons_modern. Each mesh has a "gun" locator at
+# the muzzle, the node the fire state's particle event names. Both share one atlas.
+
+# A faceted 127 mm gun with a stealth gunhouse.
+pdxmesh = {
+	name = "te_gun_naval_127_mesh"
+	file = "te_gun_naval_127.mesh"
+
+	meshsettings = {
+		name = "LOD_Group|LOD_0|te_gun_naval_127_0"
+		index = 0
+		texture_diffuse = "te_naval_weapons_modern_diffuse.dds"
+		texture_normal = "te_naval_weapons_modern_normal.dds"
+		texture_specular = "te_naval_weapons_modern_properties.dds"
+		texture = { file = "te_naval_weapons_modern_colormask.dds" index = 6 }
+		shader = "standard"
+		additional_shader_defines = { "UNIT_COLOR" }
+		shader_file = "gfx/FX/pdxmesh.shader"
+	}
+}
+
+entity = {
+	name = "te_gun_naval_127_entity"
+	pdxmesh = "te_gun_naval_127_mesh"
+
+	state = { name = "fire" state_time = 1 time_offset = { 0.0 0.4 } looping = no
+		event = { time = 0.4 node = "gun" particle = "navy/medium_moderate_single_turret" trigger_once = yes keep_particle = yes sound = { soundeffect = "event:/SFX/Animation/vehicles/naval/shared/attachments/wpn_attachment_gun_6inch_shot" } }
+	}
+}
+
+# A close-in weapon system: radome over a rotary cannon.
+pdxmesh = {
+	name = "te_ciws_mesh"
+	file = "te_ciws.mesh"
+
+	meshsettings = {
+		name = "LOD_Group|LOD_0|te_ciws_0"
+		index = 0
+		texture_diffuse = "te_naval_weapons_modern_diffuse.dds"
+		texture_normal = "te_naval_weapons_modern_normal.dds"
+		texture_specular = "te_naval_weapons_modern_properties.dds"
+		texture = { file = "te_naval_weapons_modern_colormask.dds" index = 6 }
+		shader = "standard"
+		additional_shader_defines = { "UNIT_COLOR" }
+		shader_file = "gfx/FX/pdxmesh.shader"
+	}
+}
+
+entity = {
+	name = "te_ciws_entity"
+	pdxmesh = "te_ciws_mesh"
+
+	state = { name = "fire" state_time = 1 time_offset = { 0.0 0.4 } looping = no
+		event = { time = 0.4 node = "gun" particle = "navy/light_autocannon" trigger_once = yes keep_particle = yes sound = { soundeffect = "event:/SFX/Animation/vehicles/naval/shared/attachments/wpn_attachment_gun_40cal_shot" } }
+	}
+}

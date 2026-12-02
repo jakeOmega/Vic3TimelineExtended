@@ -666,7 +666,7 @@ from what the firm faces:
 | Cheaper Inputs | One of its two largest inputs costing more than its base price, or a tariff on one your market imports |
 | A Protected Market | Its output selling below its base price while your market imports it, or no tariff on that import |
 | Security of Its Assets Abroad | Trouble at its concessions abroad, the most troubled one's, weighed by its strength |
-| A Friendly Law | A law in force or being enacted that hurts its sector, one being enacted that helps it, a law you could enact that would help it, or your tariffs: none on its output while your market imports it, or one on an input it buys |
+| A Friendly Law | A law in force or being enacted that hurts its sector, one being enacted that helps it, a law you could enact that would help it and that someone in your government backs, or your tariffs: none on its output while your market imports it, or one on an input it buys |
 | Dominance | Its Market Power (below: 50 reads 50, 100 the full 100); 20 more while a firm of another country contests one of its concessions; nothing under Command Economy or Cooperative Ownership |
 | Labor Peace | Turmoil and radicals in its seat, the state with most of its buildings; a labor law being enacted against it; a strike; a harsh company town of its; half under Corporatized Unions |
 | A Technical Lead | Technologies its buildings use that you haven't researched; weighed at half under No IP Protection and State Intellectual Property |
@@ -842,11 +842,31 @@ wears down 5 a year. The ceiling starts at 40, 20 higher for a Favored firm and
 | Press | 20 higher under Protected Speech, 10 under Right of Assembly, 20 lower under Censorship; higher the more its law at stake weighs on its sector |
 | Foundation | Higher with an executive of a reforming, humanitarian or religious bent, lower with a market-liberal or authoritarian one; 20 higher in a state where fewer than half can read |
 | Laboratory | 20 higher with a Ministry of Science and under Strict IP Protection, 20 lower under No IP Protection, Creative Commons or Open Source Innovation |
-| Company Town | A harsh one no more than 40 under Worker Protections or Right to Associate |
+| Company Town | Up to 20 higher by the firm's share of its seat's building levels, the full 20 at half or more; a harsh one no more than 40 under Worker Protections or Right to Associate |
 | Concession | 20 higher on your subject, Investment Rights or your power bloc's Foreign Investment, 10 on Corporate Concessions, and 4 higher where you have an interest in its region |
 
 A secret cartel or captured regulator shows on no row or page until it is
 exposed, and its firm pays for it in secret.
+
+Firms also press their rivals in your country: a competitor (of two firms, one
+works a building type that the other works too or could take up under an
+industry charter), the cartel that sells them an input, or a firm on the other
+side of the law you are enacting or the petition before you. Once a year at most, a firm that isn't
+cautious or retrenching pays a year of its income (at least £1,000, keeping a
+year's upkeep in hand) to lower one rival holding's ceiling by 10, but only
+where that puts the holding above its ceiling, and only with money it has no
+other use for: it never saves up for it. That pressure tops out at 30, fades 5 a
+year and never takes a ceiling below 10, so the holding wears down 5 a year
+toward the lower ceiling but is never lost to it. The holding's card says "Under
+pressure from" the firm and by how much, and the Watch line warns when one more
+press would put a holding above its ceiling.
+
+| Move | Who makes it | What it presses |
+|---|---|---|
+| Undercut the Cartel | A firm seeking Cheaper Inputs against the cartel selling to it; one seeking Dominance or A Protected Market against a competitor's cartel | Its cartel. Against a cartel you don't know of, in secret |
+| Press War | A firm seeking A Friendly Law, or one with a strong stance on the law or petition, against the other side; one seeking Dominance or A Protected Market, against a competitor. Both hold a press | Its press. Not while the attacker's press was discredited in the last year |
+| Hire Away Its Researchers | A firm seeking A Technical Lead with a laboratory of its own, against a competitor | Its laboratory |
+| Stir Up Its Town | A bold firm seeking Dominance or A Protected Market, against a competitor's harsh company town | Its company town, in secret. Exposed, the attacker pays what any exposure costs (15 Standing, less with a press of its own; 30 strength off that press and 20 off its foundation) and 10 Connections, and its target gains 10 Connections |
 
 ### The trust and the foundation
 
@@ -926,7 +946,7 @@ unanswered waits five years before asking for the same thing again.
 
 | Petition | Who asks | Granted |
 |---|---|---|
-| A monopoly charter | A firm with a cartel you know of, at strength 80 under Guilds and Chartered Monopolies, or at any strength while Favored | The company gets the monopoly on its main building type, its cartel is legal and no longer ends when its Market Power falls, and its Connections rise 15; the Petty Bourgeoisie lose 2 approval for five years. If its cartel has ended by then, or a law now bans cartels, nothing is granted or paid |
+| A monopoly charter | A firm with a cartel you know of, at strength 80 under Guilds and Chartered Monopolies, or at any strength while Favored | The company gets the monopoly on its main building type, its cartel is legal and no longer ends when its Market Power falls, and its Connections rise 15; the Petty Bourgeoisie lose 2 approval for five years. If its cartel has ended by then, or a law now bans cartels or forbids monopolies, nothing is granted or paid |
 | A suit against a cartel | A firm seeking Cheaper Inputs with 30 Connections, whose input a cartel your antitrust law forbids makes | Your government sues the cartel's firm at once, at no cost in approval |
 | A law or a tariff | A firm whose goal scores 70 or more, with 40 Connections; a law only once it would probably pass (see [Petitions for a law or a tariff](#petitions-for-a-law-or-a-tariff)) | A pledge: the tariff set at once and kept five years, or the law begun within two years |
 | Relief | A failing firm with 5% of your building levels, or Favored (see [Relief for a failing firm](#relief-for-a-failing-firm)) | A tariff kept five years, or a relief line from the treasury |
@@ -940,10 +960,10 @@ lacks, and each says on hover what it does and costs.
 | Action | Needs | Does |
 |---|---|---|
 | Inquiry | Nothing open already | For a year, the chance its secret holdings are exposed rises 30 points |
-| Bring Suit | A cartel you know of that your antitrust law forbids, not covered by National Champion Exemption | A year-long case. The court rules for you at 50%, more for a strong cartel and less for a weak one, less for the firm's Connections and a captured regulator, and more while you press the court. Won, the cartel is broken and can't re-form for ten years; lost, the firm can't be sued for ten years |
+| Bring Suit | A cartel you know of that your antitrust law forbids, not covered by National Champion Exemption | A year-long case. The court rules for you at 50%, more for a strong cartel and less for a weak one, 5 more for each level of your Ministry of Consumer Protection, less for the firm's Connections and a captured regulator, and more while you press the court. Won, the cartel is broken and can't re-form for ten years; lost, the firm can't be sued for ten years |
 | Audit the Regulator | A law with a regulator; once a year | Usually finds and breaks a captured regulator; a miss still weakens it, unseen |
 | Levy on Rents | An open, legal cartel | Each quarter the treasury takes half of what the cartel adds to the firm's Funds, from those Funds, until you lift it; Grievance +1 |
-| Grant a Charter | Guilds and Chartered Monopolies and a cartel you know of, while the firm has no charter petition of its own running | The charter above, unasked |
+| Grant a Charter | Guilds and Chartered Monopolies, no law that forbids monopolies, and a cartel you know of, while the firm has no charter petition of its own running | The charter above, unasked |
 | Close the Press | A press, and Censorship or a suit you won against the firm in the last ten years | Closes the firm's press; it may found no other for five years. Free for a Restrained firm under Censorship |
 | End the Relief Line | A relief line running | Ends it now, and the firm fails at half strength (see [Relief for a failing firm](#relief-for-a-failing-firm)); costs half |
 
@@ -953,6 +973,19 @@ an Inquiry or an audit costs half. A firm with Standing under 30 is unpopular
 enough that moving against it costs no approval and wins loyalists in its seat.
 So it pays to act while a firm's Standing is low, or after an exposure has cut
 it.
+
+Antitrust Enforcement and Laissez-Faire forbid monopolies: while either is in
+force no firm petitions for a charter and you can't grant one. When one comes
+into force while your firms hold charters, an event asks what becomes of all of
+them at once. If the law applies to all, every charter ends now: the firm loses
+its monopoly, and its cartel answers to your antitrust law like any other. If
+existing charters stand, each lasts ten more years and earns you the Favor of a
+charter granted unasked (once in ten years for each firm), but the Petty
+Bourgeoisie lose 2 approval and you lose
+5 legitimacy, each for five years. Let the event lapse and the charters end. A
+charter you keep stands for good if you leave every law that forbids monopolies
+before its ten years are out. An AI government keeps its charters only when one
+of the chartered firms is Favored.
 
 Standing Orders, on the tab, carry two of these out every month so you don't
 have to. Each costs what its button costs, each line it adds to the ledger says
@@ -977,8 +1010,16 @@ twelfth of that. Each month counts at the lowest level you held through it, so
 a rise counts from the next month; a level you choose the day you sue counts
 from the start. The more independent your courts, the less either side can
 sway them: at Judicial Independence 100 neither the firm's Connections nor your
-pressure counts, at 0 both count in full. Bring Suit's hover gives the chance
-and each term before you sue.
+pressure counts, at 0 both count in full. Your Ministry of Consumer Protection
+counts whatever your courts, and no court rules for you above 95%: a strong
+cartel against a large ministry can be a sure case, where pressing adds
+nothing. Some laws make a firm's Connections count for more in court, in every
+kind of case: Neocameralism doubles them, Contracted Administration and
+Oligarchy add half, Wealth Voting and Hereditary Bureaucrats a quarter (a
+regional variant of one of these laws counts as that law), and together they
+never more than double. The institution's and each law's
+tooltip shows its figure, and Bring Suit's hover gives the chance and each
+term before you sue.
 
 AI governments answer petitions by the firm's posture, moved by the price of
 the cartel's good, their governing groups' stance on antitrust, the Standing
@@ -987,7 +1028,7 @@ country that grants them, a power bloc they share and their relations with it; t
 each answer gives the reason in parentheses. They also sue, levy, audit or inquire into a firm at
 Market Power 40 or more while its good sells well above its base price, never a
 Favored one. They press their suits as hard as their free authority allows,
-and not at all where the courts cannot be swayed.
+and not at all where the courts cannot be swayed or the case is already sure.
 With the game rule on, a known cartel can also bring Too Large to
 Break, the petition for National Champion Exemption, in good times as in bad,
 naming the firm with the largest one.
@@ -1001,29 +1042,33 @@ wanted, done without its asking:
 
 | What you did | Favor |
 |---|---|
-| A law it is for came into force | 5, or 10 if it is strongly for it |
+| A law it is for came into force | 15, or 30 if it is strongly for it |
 | An import tariff moved its way (up on what it sells, down on what it buys) and held to its next turn | 5 |
-| A legal basis abroad where it had a site in mind | 8 |
-| A monopoly charter granted unasked | 10 |
+| A legal basis abroad where it had a site in mind | 12 |
+| A monopoly charter granted unasked | 15 |
 | A suit against the cartel that sells it an input | 5 |
 
 A law earns once per law group in ten years, a tariff once per good and a
 charter or a suit once in ten years, so toggling a law or a tariff earns
 nothing more. Meeting a firm's own petition pays **twice** what the same thing
-earns unasked, once the pledge is kept: 10 or 20 for a law when it comes into
-force, 10 for a tariff held its five years, 30 for a rescue or a relief line
+earns unasked, once the pledge is kept: 30 or 60 for a law when it comes into
+force, 10 for a tariff held its five years, 40 for a rescue or a relief line
 that runs its course and for Back abroad kept ten years with the concession
-still its own (or acted on when it is lost), 16 for investment
-rights when the basis stands; a charter (20) and a suit (10) asked for pay at
+still its own (or acted on when it is lost), 24 for investment
+rights when the basis stands; a charter (30) and a suit (10) asked for pay at
 once. Each answer's tooltip says what is at stake. A refusal costs 10, a
-broken pledge 20 and each action against the firm (Bring Suit, Levy on Rents,
+broken pledge 30 and each action against the firm (Bring Suit, Levy on Rents,
 Close the Press, Send Troops, Break the Town) 5, never below 0. Stand aside
 changes nothing.
 
 You spend Favor on the Favors card of a firm's page. A firm with the Favor
 does what you ask; nothing is rolled. Each request's hover gives its price
-term by term, and one more tenth for each point of the firm's Grievance; no
-price is above 100, the most Favor a firm can hold:
+term by term, and one more tenth for each point of the firm's Grievance. Under
+Neocameralism every price is then halved, under Contracted Administration cut
+by a quarter, and under both cut to a quarter: the laws that bring firms into
+the state, and make their Connections count for more in court, make their
+favors cheaper. No price is below 1 or above 100, the most Favor a firm can
+hold:
 
 | Request | What the firm does | Price |
 |---|---|---|
@@ -1031,26 +1076,37 @@ price is above 100, the most Favor a firm can hold:
 | Stand Down | On the law being enacted, it stalls no more and puts no money against it | 10, or 20 if it is strongly against the law or the law threatens its cartel |
 | Back This Law | Stands down, speeds the law now (unless a firm sped it this year) and puts a full spend of its campaign money behind it; grayed where none of the three would change anything | 15 for a law it is for, up to 60 for one it is strongly against or that threatens its cartel |
 | Back the Groups in Government | Spends its own campaign money for your side: political strength for the largest group in government, or momentum for the governing party during an election campaign. None of it goes to the treasury. Once a year | 15, twice that while the largest group in government is hostile to business |
+| Keep the Peace | Pays a year's welfare at its works now, then for five years breaks no strike, openly or in secret, and builds no harsh company town nor turns its town harsh; a harsh town it holds stands. Grayed under Corporatized Unions or Factory Councils, where no firm breaks strikes | 15; half again if its executive leans against paternalism, half again where your Labor Associations law lets strikes be broken openly, a quarter less where only in secret or a court bars it |
+| Invest Here | Asked from a state's own card, where List the Firms shows your firms that could build there. For ten years the investors weigh its building types in that state as they would where it holds a concession. One state a firm at a time; ends early, with no refund, if the state leaves your country | 20; half again where the state has none of its buildings or the resources they need, half again under Laissez-Faire, a quarter less under Interventionism or Dirigiste Policy |
+| Leave Them Be | For five years it presses none of its rivals' holdings; pressure it has already laid fades as usual. A way to shield the firms you favor from a rival you can name. Grayed for a firm that could press no one now | 10, twice that while its goal is Dominance |
 
-The money in the last two follows your Electoral Finance law, as a firm's own
-campaign money does: the part that would go in secret (past its yearly room
-under Donation Limits, all of it under Publicly Funded Elections) adds up to
-its base again. A cautious firm gives only the open part, so the button grays
-where nothing can go openly, and Back This Law then does all but the money. If
-secret money you asked for is ever exposed, the scandal is yours too: your
-legitimacy falls by 5 for five years, or 10 if you asked under Publicly Funded
-Elections, one scandal at a time; the hover warns of this beforehand. Under
-Command Economy or Cooperative Ownership your firms keep no money of their own,
-so Ease the Cartel and Back the Groups in Government are grayed; Stand Down
-and Back This Law's stand-down and speed still work. An AI government asks at
-most once a quarter: it backs a law with the largest firm against it, eases a
-cartel whose good sells a fifth over its base price, or backs its groups in a
-campaign, and asks for no secret money while its legitimacy is below 50.
+The money in Back This Law and Back the Groups in Government follows your
+Electoral Finance law, as a firm's own campaign money does: the part that would
+go in secret (past its yearly room under Donation Limits, all of it under
+Publicly Funded Elections) adds up to its base again. A cautious firm gives only
+the open part, so the button grays where nothing can go openly, and Back This
+Law then does all but the money. If secret money you asked for is ever exposed,
+the scandal is yours too: your legitimacy falls by 5 for five years, or 10 if
+you asked under Publicly Funded Elections, one scandal at a time; the hover
+warns of this beforehand. Under Command Economy or Cooperative Ownership your
+firms keep no money of their own, so Ease the Cartel, Back the Groups in
+Government, Keep the Peace, Invest Here and Leave Them Be are grayed (and a term
+of Keep the Peace or Invest Here in force ends); Stand Down and Back This Law's
+stand-down and speed still work. An AI government asks at most once a quarter:
+it backs a law with the largest firm against it, eases a cartel whose good sells
+a fifth over its base price, or backs its groups in a campaign, and asks for no
+secret money while its legitimacy is below 50. Rarely, a year after its last
+request, it asks the firm with the most Favor (45 or more) to invest in its
+capital; and before it sends troops to a state in turmoil it asks the largest
+employer there to keep the peace.
 
 ### Politics at home
 
-Firms take sides on the laws their sectors weigh. While you enact one of them,
-the Politics section of the tab names the law and what the firms for and
+Firms take sides on the laws their sectors weigh. A firm with a cartel you know
+of is against any law that would outlaw it, and a firm with a monopoly charter is
+against a law that forbids monopolies (Antitrust Enforcement, Laissez-Faire),
+whatever its size. The charter keeps its cartel legal under any law that doesn't
+ban cartels outright. While you enact one of them, the Politics section of the tab names the law and what the firms for and
 against it have put in, with the three that have put in most on each side. A
 law's tooltip counts your firms for and against it and names the three with the
 most Market Power on each side. Once the sides of the law you are enacting
@@ -1076,7 +1132,7 @@ law, or to its executive's interest group when no side does:
 | When | The money buys |
 |---|---|
 | During an election campaign | Momentum for the party whose interest groups stand best on the firm's law. You get one notification a campaign when the firms together have bought one party more than a medium election event would |
-| At other times, from a firm campaigning for a law (see [Petitions for a law or a tariff](#petitions-for-a-law-or-a-tariff)) | Support for the political movement with most support that stands for the law, or against the one that stands against it: up to 25% more or less pull on pops in every state (no firm funds an insurrectionary movement, and none funds or works against a cultural or religious movement), fading over about three years once the money stops, with money for and against a movement canceling out. It shows as Money from Firms in your country's modifiers. With no such movement, patronage |
+| At other times, from a firm campaigning for a law (see [Petitions for a law or a tariff](#petitions-for-a-law-or-a-tariff)) | Support for the political movement with most support that stands for the law, or against the one that stands against it: up to 25% more pull on pops in every state for it, or 10% less against it (no firm funds an insurrectionary movement, and none funds or works against a cultural or religious movement), fading over about three years once the money stops, with money for and against a movement canceling out. It shows as Money from Firms in your country's modifiers. With no such movement, patronage |
 | At any other time, or without elections | Patronage: political strength for the interest group that stands best on its law, up to +20%, fading over about three years once the money stops. It shows as Patronage from Firms in your country's modifiers |
 
 If the party it backed is in government after the election, or the group it
@@ -1114,12 +1170,18 @@ you for what would serve that goal:
 
 | Goal | It asks for |
 |---|---|
-| Cheaper Inputs | An import tariff one level lower on an input your market imports, or Antitrust Enforcement when a cartel your antitrust law allows sells it an input |
+| Cheaper Inputs | An import tariff one level lower on an input your market imports, or Antitrust Enforcement when a cartel your antitrust law allows sells it an input and someone in your government backs the law |
 | A Protected Market | An import tariff one level higher on its output while your market imports it, under a trade policy that collects tariffs |
-| A Friendly Law | The law you could enact that would favor it most, drawn at its turn among those that favor it as much. A trade policy counts: Free Trade for a firm whose market exports its output or imports its inputs, Protectionism for one whose output your market imports, and under Isolationism or its variants any of Free Trade, Mercantilism and Protectionism for an exporter. No firm asks for Isolationism or its variants, or for any trade policy while forced market opening holds. While a law is being enacted, a firm asks only for one it favors more |
-| Labor Peace | The labor law you could enact that would favor it most, leaving out any that a political movement with 5% support or more opposes. While a law is being enacted, a firm asks only for one it favors more |
+| A Friendly Law | The law you could enact that it favors most, weighed by its chance: how much it favors the law times the law's chance to advance if you enacted it now. Laws that weigh within about a tenth of each other are drawn at its turn, the closer the more evenly. A trade policy counts: Free Trade for a firm whose market exports its output or imports its inputs, Protectionism for one whose output your market imports, and under Isolationism or its variants any of Free Trade, Mercantilism and Protectionism for an exporter. No firm asks for Isolationism or its variants, or for any trade policy while forced market opening holds. While a law is being enacted, a firm asks only for one it favors more |
+| Labor Peace | The labor law you could enact that it favors most, weighed by its chance in the same way, leaving out any that a political movement with 5% support or more opposes. While a law is being enacted, a firm asks only for one it favors more |
 
-A firm asks for a law only once it would probably pass: an enactment begun now
+A firm never names a law whose chance to advance reads 5% or less: a law nobody
+in your government backs reads only what spare authority (at most 5%) and any
+modifier to every law's chance add. It asks instead for another law it favors
+that has backing, or for none until one does. It keeps to a law it already
+campaigns or petitions for, or that you pledged to enact, while that law has
+some backing, unless another weighs a quarter more. A firm asks for a law only
+once it would probably pass: an enactment begun now
 would have a 25% chance or more to advance at each checkpoint, at least 10
 points more than its chance to stall, and no political movement that opposes it
 has 10% support and 25% activism, or is insurrectionary, since enacting a law
@@ -1220,7 +1282,7 @@ Your Labor Associations law decides what strikebreaking is:
 | Labor Associations law | Strikebreaking |
 |---|---|
 | Guild System, Combination Acts, Anti-Strike Laws | Legal and open, at half cost |
-| Right to Associate | Illegal, so done in secret: "author unknown" until it is exposed, as a secret cartel can be, and its harsh town comes only then. Exposed, it costs 10 more Standing, and half the time the courts take the firm to court for a year; lost, it may break no strike for ten years |
+| Right to Associate | Illegal, so done in secret: "author unknown" until it is exposed, as a secret cartel can be, and its harsh town comes only then. Exposed, it costs 10 more Standing, and half the time the courts take the firm to court for a year, a case you win at 50%, less for its Connections, 5 more for each level of a Pro-Labor Ministry of Labor and 5 less for each level of a Pro-Capital one; if you win, it may break no strike for ten years |
 | Corporatized Unions | Not done, and Labor Peace weighs half |
 | Factory Councils | Not done, and no harsh town can stand |
 

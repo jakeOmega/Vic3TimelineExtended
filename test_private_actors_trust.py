@@ -403,7 +403,8 @@ class LedgerAndChecksTest(unittest.TestCase):
     def test_the_trust_codes_sit_in_task_4as_block(self):
         text = (ROOT / TRUST_EFFECTS).read_text(encoding="utf-8-sig")
         verbs = {int(v) for v in re.findall(r"\bVERB = (\d+)", text)}
-        self.assertEqual(verbs, set(range(20, 30)))
+        # and issue #2202's 255-257, a law that forbids monopolies (its section of the same file)
+        self.assertEqual(verbs, set(range(20, 30)) | {255, 256, 257})
 
     def test_the_self_check_has_its_row(self):
         playtest = (ROOT / "docs/testing/private-actors-playtest.md").read_text(encoding="utf-8")

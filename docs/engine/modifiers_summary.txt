@@ -1,4 +1,4 @@
-# Auto-generated from modifiers.log (engine docs 1.15.2). Do not hand-edit. Run POST /reload after the engine regenerates the source.
+# Auto-generated from modifiers.log (engine docs 1.15.3). Do not hand-edit. Run POST /reload after the engine regenerates the source.
 
 battle|battle_casualties_mult|A bonus or penalty to the number of Casualties this side takes in Battle
 battle|battle_combat_width_mult|A bonus or penalty to the Terrain Combat Width for this side of the Battle
@@ -4127,6 +4127,7 @@ character|character_prominence_add|An increase or decrease to a Character’s Pr
 character|character_raid_supply_add|The chance the Admiral’s Fleet has at raiding Fleets supply ships every quarter of a day
 country|country_abkhazian_cultural_acceptance_add|A bonus or penalty to a specific culture's [concept_acceptance]
 country|country_aborigine_cultural_acceptance_add|A bonus or penalty to a specific culture's [concept_acceptance]
+country|country_academics_pol_str_add|An increase or decrease in the base Political Strength of each of the academics! Academics
 country|country_academics_pol_str_mult|An increase or decrease in the Political Strength of academics! Academics
 country|country_academics_voting_power_add|An increase or decrease to amount of Political Strength gained from the Votes of academics! Academics in Elections
 country|country_acceptance_homeland_add|The amount of Acceptance a Pop is subject to from living in Homeland
@@ -4197,6 +4198,7 @@ country|country_anglo_canadian_cultural_acceptance_add|A bonus or penalty to a s
 country|country_apache_cultural_acceptance_add|A bonus or penalty to a specific culture's [concept_acceptance]
 country|country_aragonese_cultural_acceptance_add|A bonus or penalty to a specific culture's [concept_acceptance]
 country|country_argentine_cultural_acceptance_add|A bonus or penalty to a specific culture's [concept_acceptance]
+country|country_aristocrats_pol_str_add|An increase or decrease in the base Political Strength of each of the aristocrats! Aristocrats
 country|country_aristocrats_pol_str_mult|An increase or decrease in the Political Strength of aristocrats! Aristocrats
 country|country_aristocrats_voting_power_add|An increase or decrease to amount of Political Strength gained from the Votes of aristocrats! Aristocrats in Elections
 country|country_armenian_cultural_acceptance_add|A bonus or penalty to a specific culture's [concept_acceptance]
@@ -4465,6 +4467,7 @@ country|country_bureaucracy_add|How much bur! Bureaucracy the country has
 country|country_bureaucracy_cost_add|Adds a flat cost to the country's bur! Bureaucracy usage
 country|country_bureaucracy_investment_cost_factor_mult|An increase or reduction to the Bureaucracy cost of bringing a Institution Investment to the citizens
 country|country_bureaucracy_mult|The amount of bur! Bureaucracy is modified up or down
+country|country_bureaucrats_pol_str_add|An increase or decrease in the base Political Strength of each of the bureaucrats! Bureaucrats
 country|country_bureaucrats_pol_str_mult|An increase or decrease in the Political Strength of bureaucrats! Bureaucrats
 country|country_bureaucrats_voting_power_add|An increase or decrease to amount of Political Strength gained from the Votes of bureaucrats! Bureaucrats in Elections
 country|country_burmese_cultural_acceptance_add|A bonus or penalty to a specific culture's [concept_acceptance]
@@ -4491,6 +4494,7 @@ country|country_cannot_decrease_autonomy_bool|A guarantee preventing the Overlor
 country|country_cannot_enact_laws_bool|A penalty preventing a country from enacting any Laws
 country|country_cannot_join_power_bloc_bool|This country recently declared its Neutrality and cannot join any Power Bloc
 country|country_cannot_start_law_enactment_bool|A penalty preventing a country from starting to enact any new Laws
+country|country_capitalists_pol_str_add|An increase or decrease in the base Political Strength of each of the capitalists! Capitalists
 country|country_capitalists_pol_str_mult|An increase or decrease in the Political Strength of capitalists! Capitalists
 country|country_capitalists_voting_power_add|An increase or decrease to amount of Political Strength gained from the Votes of capitalists! Capitalists in Elections
 country|country_cariban_cultural_acceptance_add|A bonus or penalty to a specific culture's [concept_acceptance]
@@ -4507,8 +4511,10 @@ country|country_chilean_cultural_acceptance_add|A bonus or penalty to a specific
 country|country_chukchi_cultural_acceptance_add|A bonus or penalty to a specific culture's [concept_acceptance]
 country|country_chuvash_cultural_acceptance_add|A bonus or penalty to a specific culture's [concept_acceptance]
 country|country_circassian_cultural_acceptance_add|A bonus or penalty to a specific culture's [concept_acceptance]
+country|country_clergymen_pol_str_add|An increase or decrease in the base Political Strength of each of the clergymen! Clergymen
 country|country_clergymen_pol_str_mult|An increase or decrease in the Political Strength of clergymen! Clergymen
 country|country_clergymen_voting_power_add|An increase or decrease to amount of Political Strength gained from the Votes of clergymen! Clergymen in Elections
+country|country_clerks_pol_str_add|An increase or decrease in the base Political Strength of each of the clerks! Clerks
 country|country_clerks_pol_str_mult|An increase or decrease in the Political Strength of clerks! Clerks
 country|country_clerks_voting_power_add|An increase or decrease to amount of Political Strength gained from the Votes of clerks! Clerks in Elections
 country|country_clippers_export_tariffs_rate_add|
@@ -4776,6 +4782,7 @@ country|country_enactment_success_chance_law_women_in_the_workplace_add|
 country|country_enactment_success_chance_law_women_own_property_add|
 country|country_enactment_success_chance_law_womens_suffrage_add|
 country|country_enactment_success_chance_law_worker_protections_add|
+country|country_engineers_pol_str_add|An increase or decrease in the base Political Strength of each of the engineers! Engineers
 country|country_engineers_pol_str_mult|An increase or decrease in the Political Strength of engineers! Engineers
 country|country_engineers_voting_power_add|An increase or decrease to amount of Political Strength gained from the Votes of engineers! Engineers in Elections
 country|country_engines_export_tariffs_rate_add|
@@ -4803,6 +4810,7 @@ country|country_fabric_max_import_tariffs_level_add|
 country|country_fabric_min_export_tariffs_level_add|
 country|country_fabric_min_import_tariffs_level_add|
 country|country_fang_cultural_acceptance_add|A bonus or penalty to a specific culture's [concept_acceptance]
+country|country_farmers_pol_str_add|An increase or decrease in the base Political Strength of each of the farmers! Farmers
 country|country_farmers_pol_str_mult|An increase or decrease in the Political Strength of farmers! Farmers
 country|country_farmers_voting_power_add|An increase or decrease to amount of Political Strength gained from the Votes of farmers! Farmers in Elections
 country|country_fertilizer_export_tariffs_rate_add|
@@ -5321,6 +5329,7 @@ country|country_kshatriyas_qualification_growth_mult|A percentage increase or de
 country|country_kshatriyas_qualification_growth_other_class_mult|A percentage increase or decrease to Qualification Growth for the Kshatriyas towards Professions in other Social Classes
 country|country_kshatriyas_qualification_growth_same_class_mult|A percentage increase or decrease to Qualification Growth for the Kshatriyas Social Class towards Professions in the Kshatriyas Social Class
 country|country_kurdish_cultural_acceptance_add|A bonus or penalty to a specific culture's [concept_acceptance]
+country|country_laborers_pol_str_add|An increase or decrease in the base Political Strength of each of the laborers! Laborers
 country|country_laborers_pol_str_mult|An increase or decrease in the Political Strength of laborers! Laborers
 country|country_laborers_voting_power_add|An increase or decrease to amount of Political Strength gained from the Votes of laborers! Laborers in Elections
 country|country_lacustrine_bantu_cultural_acceptance_add|A bonus or penalty to a specific culture's [concept_acceptance]
@@ -5351,6 +5360,7 @@ country|country_leverage_generation_add|An increase or decrease to the amount of
 country|country_leverage_generation_mult|An increase or decrease to the amount of Leverage the Country’s Power Bloc generates in other Countries while they are the Power Bloc Leader
 country|country_leverage_resistance_add|An increase or decrease to the amount of Leverage the Country always retains over itself, setting the bar higher for any Power Blocs that wish to i...
 country|country_leverage_resistance_mult|An increase or decrease to the amount of Leverage the Country always retains over itself, setting the bar higher for any Power Blocs that wish to i...
+country|country_liberate_without_secession_movement_bool|Whether the Country can demand the liberation of a Country even when no Political Movement seeks its Secession
 country|country_liberty_desire_add|An increase or decrease to the amount of Liberty Desire the subject gains each week
 country|country_liberty_desire_decrease_mult|Modifies the amount Liberty Desire decreases by, if it is decreasing
 country|country_liberty_desire_increase_mult|Modifies the amount Liberty Desire increases by, if it is increasing
@@ -5393,6 +5403,7 @@ country|country_luxury_furniture_max_import_tariffs_level_add|
 country|country_luxury_furniture_min_export_tariffs_level_add|
 country|country_luxury_furniture_min_import_tariffs_level_add|
 country|country_maasai_cultural_acceptance_add|A bonus or penalty to a specific culture's [concept_acceptance]
+country|country_machinists_pol_str_add|An increase or decrease in the base Political Strength of each of the machinists! Machinists
 country|country_machinists_pol_str_mult|An increase or decrease in the Political Strength of machinists! Machinists
 country|country_machinists_voting_power_add|An increase or decrease to amount of Political Strength gained from the Votes of machinists! Machinists vote in Elections
 country|country_maghrebi_cultural_acceptance_add|A bonus or penalty to a specific culture's [concept_acceptance]
@@ -5479,6 +5490,7 @@ country|country_nuba_cultural_acceptance_add|A bonus or penalty to a specific cu
 country|country_nuer_cultural_acceptance_add|A bonus or penalty to a specific culture's [concept_acceptance]
 country|country_nyamwezi_cultural_acceptance_add|A bonus or penalty to a specific culture's [concept_acceptance]
 country|country_occitan_cultural_acceptance_add|A bonus or penalty to a specific culture's [concept_acceptance]
+country|country_officers_pol_str_add|An increase or decrease in the base Political Strength of each of the officers! Officers
 country|country_officers_pol_str_mult|An increase or decrease in the Political Strength of officers! Officers
 country|country_officers_voting_power_add|An increase or decrease to amount of Political Strength gained from the Votes of officers! Officers in Elections
 country|country_oil_export_tariffs_rate_add|
@@ -5522,6 +5534,7 @@ country|country_pashtun_cultural_acceptance_add|A bonus or penalty to a specific
 country|country_patagonian_cultural_acceptance_add|A bonus or penalty to a specific culture's [concept_acceptance]
 country|country_pathan_cultural_acceptance_add|A bonus or penalty to a specific culture's [concept_acceptance]
 country|country_paulista_cultural_acceptance_add|A bonus or penalty to a specific culture's [concept_acceptance]
+country|country_peasants_pol_str_add|An increase or decrease in the base Political Strength of each of the peasants! Peasants
 country|country_peasants_pol_str_mult|An increase or decrease in the Political Strength of peasants! Peasants
 country|country_peasants_voting_power_add|An increase or decrease to amount of Political Strength gained from the Votes of peasants! Peasants in Elections
 country|country_persian_cultural_acceptance_add|A bonus or penalty to a specific culture's [concept_acceptance]
@@ -5656,6 +5669,7 @@ country|country_ship_type_torpedo_boat_construction_efficiency_add|
 country|country_ship_type_torpedo_boat_destroyer_construction_efficiency_add|
 country|country_ship_type_troop_ship_construction_efficiency_add|The efficiency of Iron Troopship ship_construction! Ship Construction
 country|country_shona_cultural_acceptance_add|A bonus or penalty to a specific culture's [concept_acceptance]
+country|country_shopkeepers_pol_str_add|An increase or decrease in the base Political Strength of each of the shopkeepers! Shopkeepers
 country|country_shopkeepers_pol_str_mult|An increase or decrease in the Political Strength of shopkeepers! Shopkeepers
 country|country_shopkeepers_voting_power_add|An increase or decrease to amount of Political Strength gained from the Votes of shopkeepers! Shopkeepers in Elections
 country|country_shudras_acceptance_max_add|A threshold describing the Acceptance value that Pops in the Shudras Social Class won't be able to exceed
@@ -5677,6 +5691,7 @@ country|country_silk_min_import_tariffs_level_add|
 country|country_sindi_cultural_acceptance_add|A bonus or penalty to a specific culture's [concept_acceptance]
 country|country_sinhala_cultural_acceptance_add|A bonus or penalty to a specific culture's [concept_acceptance]
 country|country_siouan_cultural_acceptance_add|A bonus or penalty to a specific culture's [concept_acceptance]
+country|country_slaves_pol_str_add|
 country|country_slaves_pol_str_mult|
 country|country_slaves_voting_power_add|An increase or decrease to amount of Political Strength gained from the Votes of slaves! Slaves in Elections
 country|country_slovak_cultural_acceptance_add|A bonus or penalty to a specific culture's [concept_acceptance]
@@ -5689,6 +5704,7 @@ country|country_small_arms_min_export_tariffs_level_add|
 country|country_small_arms_min_import_tariffs_level_add|
 country|country_society_tech_research_speed_mult|A bonus or penalty to the speed at which Technology in the Society category is researched when spending Innovation
 country|country_society_tech_spread_mult|The speed at which Society technologies spread from other countries
+country|country_soldiers_pol_str_add|An increase or decrease in the base Political Strength of each of the soldiers! Servicemen
 country|country_soldiers_pol_str_mult|An increase or decrease in the Political Strength of soldiers! Servicemen
 country|country_soldiers_voting_power_add|An increase or decrease to amount of Political Strength gained from the Votes of soldiers! Servicemen in Elections
 country|country_somali_cultural_acceptance_add|A bonus or penalty to a specific culture's [concept_acceptance]
@@ -6257,30 +6273,30 @@ interest_group|interest_group_ideology_traditionalist_minoritarian_leader_chance
 interest_group|interest_group_ideology_utilitarian_leader_leader_chance_mult|An increase or decrease to the chance for this Interest Group to select a Leader with the Utilitarian Ideology
 interest_group|interest_group_ideology_utopian_leader_chance_mult|An increase or decrease to the chance for this Interest Group to select a Leader with the Utopian Ideology
 interest_group|interest_group_ideology_vanguardist_leader_chance_mult|An increase or decrease to the chance for this Interest Group to select a Leader with the Vanguardist Ideology
-interest_group|interest_group_ig_armed_forces_approval_add|A bonus or penalty to the total Approval of the Politically Unaligned () Interest Group
-interest_group|interest_group_ig_armed_forces_pol_str_mult|A bonus or penalty to the total Political Strength of the Politically Unaligned () Interest Group
-interest_group|interest_group_ig_armed_forces_pop_attraction_mult|A bonus or penalty to the how attracted Pops are to the Politically Unaligned () Interest Group
-interest_group|interest_group_ig_devout_approval_add|A bonus or penalty to the total Approval of the Politically Unaligned () Interest Group
-interest_group|interest_group_ig_devout_pol_str_mult|A bonus or penalty to the total Political Strength of the Politically Unaligned () Interest Group
-interest_group|interest_group_ig_devout_pop_attraction_mult|A bonus or penalty to the how attracted Pops are to the Politically Unaligned () Interest Group
-interest_group|interest_group_ig_industrialists_approval_add|A bonus or penalty to the total Approval of the Politically Unaligned () Interest Group
-interest_group|interest_group_ig_industrialists_pol_str_mult|A bonus or penalty to the total Political Strength of the Politically Unaligned () Interest Group
-interest_group|interest_group_ig_industrialists_pop_attraction_mult|A bonus or penalty to the how attracted Pops are to the Politically Unaligned () Interest Group
-interest_group|interest_group_ig_intelligentsia_approval_add|A bonus or penalty to the total Approval of the Politically Unaligned () Interest Group
-interest_group|interest_group_ig_intelligentsia_pol_str_mult|A bonus or penalty to the total Political Strength of the Politically Unaligned () Interest Group
-interest_group|interest_group_ig_intelligentsia_pop_attraction_mult|A bonus or penalty to the how attracted Pops are to the Politically Unaligned () Interest Group
-interest_group|interest_group_ig_landowners_approval_add|A bonus or penalty to the total Approval of the Politically Unaligned () Interest Group
-interest_group|interest_group_ig_landowners_pol_str_mult|A bonus or penalty to the total Political Strength of the Politically Unaligned () Interest Group
-interest_group|interest_group_ig_landowners_pop_attraction_mult|A bonus or penalty to the how attracted Pops are to the Politically Unaligned () Interest Group
-interest_group|interest_group_ig_petty_bourgeoisie_approval_add|A bonus or penalty to the total Approval of the Politically Unaligned () Interest Group
-interest_group|interest_group_ig_petty_bourgeoisie_pol_str_mult|A bonus or penalty to the total Political Strength of the Politically Unaligned () Interest Group
-interest_group|interest_group_ig_petty_bourgeoisie_pop_attraction_mult|A bonus or penalty to the how attracted Pops are to the Politically Unaligned () Interest Group
-interest_group|interest_group_ig_rural_folk_approval_add|A bonus or penalty to the total Approval of the Politically Unaligned () Interest Group
+interest_group|interest_group_ig_armed_forces_approval_add|A bonus or penalty to the total Approval of the armed_forces! Armed Forces Interest Group
+interest_group|interest_group_ig_armed_forces_pol_str_mult|A bonus or penalty to the total Political Strength of the armed_forces! Armed Forces Interest Group
+interest_group|interest_group_ig_armed_forces_pop_attraction_mult|A bonus or penalty to the how attracted Pops are to the armed_forces! Armed Forces Interest Group
+interest_group|interest_group_ig_devout_approval_add|A bonus or penalty to the total Approval of the devout! Anglican Church (Devout) Interest Group
+interest_group|interest_group_ig_devout_pol_str_mult|A bonus or penalty to the total Political Strength of the devout! Anglican Church (Devout) Interest Group
+interest_group|interest_group_ig_devout_pop_attraction_mult|A bonus or penalty to the how attracted Pops are to the devout! Anglican Church (Devout) Interest Group
+interest_group|interest_group_ig_industrialists_approval_add|A bonus or penalty to the total Approval of the industrialists! Industrialists Interest Group
+interest_group|interest_group_ig_industrialists_pol_str_mult|A bonus or penalty to the total Political Strength of the industrialists! Industrialists Interest Group
+interest_group|interest_group_ig_industrialists_pop_attraction_mult|A bonus or penalty to the how attracted Pops are to the industrialists! Industrialists Interest Group
+interest_group|interest_group_ig_intelligentsia_approval_add|A bonus or penalty to the total Approval of the intelligentsia! Intelligentsia Interest Group
+interest_group|interest_group_ig_intelligentsia_pol_str_mult|A bonus or penalty to the total Political Strength of the intelligentsia! Intelligentsia Interest Group
+interest_group|interest_group_ig_intelligentsia_pop_attraction_mult|A bonus or penalty to the how attracted Pops are to the intelligentsia! Intelligentsia Interest Group
+interest_group|interest_group_ig_landowners_approval_add|A bonus or penalty to the total Approval of the landowners! Landed Gentry (Landowners) Interest Group
+interest_group|interest_group_ig_landowners_pol_str_mult|A bonus or penalty to the total Political Strength of the landowners! Landed Gentry (Landowners) Interest Group
+interest_group|interest_group_ig_landowners_pop_attraction_mult|A bonus or penalty to the how attracted Pops are to the landowners! Landed Gentry (Landowners) Interest Group
+interest_group|interest_group_ig_petty_bourgeoisie_approval_add|A bonus or penalty to the total Approval of the petty_bourgeoisie! Petite Bourgeoisie Interest Group
+interest_group|interest_group_ig_petty_bourgeoisie_pol_str_mult|A bonus or penalty to the total Political Strength of the petty_bourgeoisie! Petite Bourgeoisie Interest Group
+interest_group|interest_group_ig_petty_bourgeoisie_pop_attraction_mult|A bonus or penalty to the how attracted Pops are to the petty_bourgeoisie! Petite Bourgeoisie Interest Group
+interest_group|interest_group_ig_rural_folk_approval_add|A bonus or penalty to the total Approval of the rural_folk! Rural Folk Interest Group
 interest_group|interest_group_ig_rural_folk_pol_str_mult|A bonus or penalty to the total Political Strength of the Politically Unaligned () Interest Group
-interest_group|interest_group_ig_rural_folk_pop_attraction_mult|A bonus or penalty to the how attracted Pops are to the Politically Unaligned () Interest Group
-interest_group|interest_group_ig_trade_unions_approval_add|A bonus or penalty to the total Approval of the Politically Unaligned () Interest Group
-interest_group|interest_group_ig_trade_unions_pol_str_mult|A bonus or penalty to the total Political Strength of the Politically Unaligned () Interest Group
-interest_group|interest_group_ig_trade_unions_pop_attraction_mult|A bonus or penalty to the how attracted Pops are to the Politically Unaligned () Interest Group
+interest_group|interest_group_ig_rural_folk_pop_attraction_mult|A bonus or penalty to the how attracted Pops are to the rural_folk! Rural Folk Interest Group
+interest_group|interest_group_ig_trade_unions_approval_add|A bonus or penalty to the total Approval of the trade_unions! Trade Unions Interest Group
+interest_group|interest_group_ig_trade_unions_pol_str_mult|A bonus or penalty to the total Political Strength of the trade_unions! Trade Unions Interest Group
+interest_group|interest_group_ig_trade_unions_pop_attraction_mult|A bonus or penalty to the how attracted Pops are to the trade_unions! Trade Unions Interest Group
 interest_group|interest_group_in_government_approval_add|A bonus or penalty to the Approval of an Interest Group that is in government.
 interest_group|interest_group_in_government_attraction_mult|Impacts the Attraction of Interest Groups if In Government
 interest_group_in_opposition|interest_group_in_opposition_agitator_popularity_add|An increase or decrease to Popularity of Agitators belonging to an Interest Group In Opposition

@@ -110,7 +110,9 @@ te_pa_camp_may_begin = {
 # law being enacted, or another enactment that holds its goal's ask: te_pa_camp_law_enacting,
 # te_pa_camp_held_by_enactment) while its goal still asks for such a law. A change of goal, of the law its pick names,
 # or the law in force (no longer one it could move to) ends it, so an enactment of its law that passes ends it with 182
-# at its next turn after.
+# at its next turn after. pa5: the picks keep its law while it is still a candidate (its side above 0, open, its
+# chance above te_pa_law_pick_floor) unless another law scores te_pa_law_pick_keep times as much or more
+# (te_pa_law_keep_value), so the chances' yearly drift does not end it; its law losing all backing does.
 te_pa_camp_keeps = {
 	te_pa_camp_law_allowed = { VAR = te_pa_camp_law }
 	OR = {

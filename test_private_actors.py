@@ -481,8 +481,10 @@ class LedgerTest(unittest.TestCase):
         for verb in sorted(verbs):
             with self.subTest(verb=verb):
                 # plan § Storage: codes run 1-159; the second pass's Concessions track adds 160-179; the third pass's
-                # laws track 180-199 (the campaign for a law, te_pa_campaign_effects.txt), its Favor 200-229
-                self.assertTrue(verb <= 199 or 200 <= verb <= 229, f"codes run 1-229, not {verb}")
+                # laws track 180-199 (the campaign for a law, te_pa_campaign_effects.txt), its Favor 200-229; the
+                # rivals' pressure 230-244 (issue #2160, te_pa_rivals_effects.txt); pa4's Favor requests (Invest Here,
+                # Keep the Peace) 245-254; a law that forbids monopolies 255-257 (issue #2202, te_pa_trust_effects.txt)
+                self.assertTrue(verb <= 199 or 200 <= verb <= 257, f"codes run 1-257, not {verb}")
                 self.assertIn(str(verb), lines)
                 self.assertIn(lines[str(verb)], self.loc)
         self.assertIn(lines["fallback"], self.loc)
@@ -593,6 +595,13 @@ class VersionTest(unittest.TestCase):
         for path in te_pa_files("common/scripted_effects"):
             stored.update(re.findall(r"name = (te_pa_(?:st_\w+|c\$N\$)_type) value = scope:\w+\.var:te_pa_g_type",
                                      path.read_text(encoding="utf-8-sig")))
+        # pa4's Invest Here stages its firm's type on the state for the generated pull and removes it in the same
+        # effect (te_pa_fv_inv_state_monthly, the firm's own version checked first): nothing stored to check
+        stored.discard("te_pa_st_ih_type")
+        walk = block("common/scripted_effects/te_pa_favor_effects.txt", "te_pa_fv_inv_state_monthly")
+        self.assertRegex(walk, r"te_pa_gen_ver_firm = yes[\s\S]*name = te_pa_st_ih_type value = scope:te_pa_ih_firm"
+                               r"\.var:te_pa_g_type \}\s*te_pa_gen_cn_pull_add = \{ T = te_pa_st_ih_type V = "
+                               r"te_pa_fv_inv_pull_value \}\s*remove_variable = te_pa_st_ih_type")
         self.assertEqual(stored, {"te_pa_st_found_type", "te_pa_st_town_type", "te_pa_st_lift_type",
                                   "te_pa_c$N$_type"})
 
@@ -782,10 +791,17 @@ class GrievanceFadeTest(unittest.TestCase):
         for path in te_pa_files("common/scripted_effects", "events", "common/on_actions", generated=True):
             text = path.read_text(encoding="utf-8-sig")
             callers += [path.name for _ in re.finditer(r"\bte_pa_griev_fade_year = yes", text)]
-        self.assertEqual(callers, ["te_pa_core_effects.txt"], "once a year: the turn is its one caller")
-        # te_pa_turn itself has one caller, the monthly countdown that runs it every te_pa_turn_months
+        # The chassis S2: a movement actor's turn (te_pa_ma_turn, te_pa_ma_effects.txt) is its other caller, also first.
+        self.assertEqual(callers, ["te_pa_core_effects.txt", "te_pa_ma_effects.txt"],
+                         "once a year: the turns, a firm's and a movement actor's, are its callers")
+        ma_turn = block("common/scripted_effects/te_pa_ma_effects.txt", "te_pa_ma_turn")
+        ma_steps = [ln.strip() for ln in ma_turn.splitlines()[1:-1] if ln.strip() and not ln.strip().startswith("#")]
+        self.assertEqual(ma_steps[:2], ["save_scope_as = te_pa_firm", "te_pa_griev_fade_year = yes"])
+        # te_pa_turn itself has one caller, the monthly countdown that runs it every te_pa_turn_months, and so has
+        # te_pa_ma_turn, the same countdown's movement walk
         core = (ROOT / CORE).read_text(encoding="utf-8-sig")
         self.assertEqual(len(re.findall(r"\bte_pa_turn = yes", core)), 1)
+        self.assertEqual(len(re.findall(r"\bte_pa_ma_turn = yes", core)), 1)
         fade = block(CORE, "te_pa_griev_fade_year")
         self.assertIn("change_variable = { name = te_pa_griev multiply = te_pa_griev_keep }", fade)
         self.assertLess(fade.index("multiply = te_pa_griev_keep"), fade.index("te_pa_griev_tidy = yes"))

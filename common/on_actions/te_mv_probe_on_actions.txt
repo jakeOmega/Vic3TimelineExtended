@@ -1,0 +1,739 @@
+﻿# ============================================================================
+# MOVEMENTS — the long-run probe (TE_MV_LONG lines; log lines and invisible markers only)
+# ============================================================================
+# What it is for: the design of an actor hosted on a political movement (organized labor on the labor movement)
+# needs three answers only a long game gives: how long movements live and how they end, how many form and
+# disband each year, and what a civil war's winner keeps of the movements the nation had. This file writes one
+# debug.log line per event; docs/testing/movements-probe.md says what each line means and gives the greps that
+# turn a run's log into those answers. It changes nothing in play: no modifier, no event, no effect a player can
+# see; only debug_log lines, variables on movements and countries that nothing else reads, and te_mvp_ globals.
+#
+# The switch: every hook's trigger reads te_mv_probe_on (common/script_values/te_mv_probe_values.txt), 0 (off)
+# since 2026-12-01, when the 1900 run had answered its questions. Set it to 1 to run the probe again, or delete this
+# file and te_mv_probe_values.txt (nothing else refers to them).
+#
+# Hooks, and their scopes (vanilla game/common/on_actions/00_code_on_actions.txt; the civil-war ones as
+# te_civil_war_on_actions.txt documents them):
+#   on_political_movement_formed      ROOT = the movement             formed
+#   on_political_movement_disbanded   ROOT = the movement             disbanded
+#   on_revolution_start               ROOT = the original country,    rev_start (head, cause, mv lines)
+#   on_secession_start                  scope:target = the uprising   sec_start
+#   on_revolution_end                   country                       rev_end
+#   on_secession_end                                                  sec_end
+#   on_civil_war_won                  ROOT = the winner               war_won
+#   on_game_started, on_yearly_pulse  no ROOT (once for the world)    year, seen
+# The engine unions same-name on_action declarations across files, so these appends leave every other file's
+# hooks untouched. No scripted effect: the logic is inline (the scripted-effect budget, scripts/analysis/
+# scripted_effect_budget.py).
+#
+# Markers. At formation a movement gets te_mvp_serial (a running number, global te_mvp_serial) and te_mvp_born
+# (the month, te_history_month_index). Whether a movement holds a variable at all is the question the 2026-12-01
+# short session answers; every line here is complete without the stamp (formed and disbanded pair by type and
+# tag), and each line that reads one says whether it could (marker=0: none; 1: stamped at formation; 2: stamped
+# by the yearly sweep, so born is the month it was first seen). Every read is behind has_variable.
+# A country in an uprising gets te_mvp_cw_id (the civil war's number, global te_mvp_cw) and te_mvp_side (1: the
+# original, 2: the uprising). The winner of a merge keeps its own values (scripting_best_practices.md, "What a
+# Civil War's Winner Inherits"), so war_won's side= says which object won.
+#
+# Left out, because a debug_log reading could fail on every event: the movement's and the type's names (no
+# tested accessor prints them: the type is printed as a number, te_mvp_type_code), and any THIS accessor on a
+# country that may be dead (rev_end and sec_end print a dead side's head from globals only, and no mv lines).
+# Figures go through global variables and [GetGlobalVariable('x').GetValue], the scope-free form; tags through
+# [THIS.GetCountry.GetTagName] from inside the country's own scope.
+# ============================================================================
+
+on_political_movement_formed = {
+	on_actions = {
+		te_mvp_on_formed
+	}
+}
+
+on_political_movement_disbanded = {
+	on_actions = {
+		te_mvp_on_disbanded
+	}
+}
+
+on_revolution_start = {
+	on_actions = {
+		te_mvp_on_rev_start
+	}
+}
+
+on_secession_start = {
+	on_actions = {
+		te_mvp_on_sec_start
+	}
+}
+
+on_revolution_end = {
+	on_actions = {
+		te_mvp_on_rev_end
+	}
+}
+
+on_secession_end = {
+	on_actions = {
+		te_mvp_on_sec_end
+	}
+}
+
+on_civil_war_won = {
+	on_actions = {
+		te_mvp_on_war_won
+	}
+}
+
+# The world line: at the start of a new game (the history's movements are stamped then, as first seen) and on
+# vanilla's global yearly pulse, which runs once for the world.
+on_game_started = {
+	on_actions = {
+		te_mvp_on_year
+	}
+}
+
+on_yearly_pulse = {
+	on_actions = {
+		te_mvp_on_year
+	}
+}
+
+# ----------------------------------------------------------------------------
+# formed: ROOT = the new movement.
+#   TE_MV_LONG formed tag=GBR type=5 serial=812 marker=1 sup=0.031 m=22437 date=...
+# ----------------------------------------------------------------------------
+te_mvp_on_formed = {
+	trigger = {
+		te_mv_probe_on > 0
+	}
+	effect = {
+		if = {
+			limit = { NOT = { has_global_variable = te_mvp_serial } }
+			set_global_variable = { name = te_mvp_serial value = 0 }
+		}
+		if = {
+			limit = { NOT = { has_global_variable = te_mvp_formed_y } }
+			set_global_variable = { name = te_mvp_formed_y value = 0 }
+		}
+		change_global_variable = { name = te_mvp_serial add = 1 }
+		change_global_variable = { name = te_mvp_formed_y add = 1 }
+		set_variable = { name = te_mvp_serial value = global_var:te_mvp_serial }
+		set_variable = { name = te_mvp_born value = te_history_month_index }
+		set_global_variable = { name = te_mvp_m value = te_history_month_index }
+		set_global_variable = { name = te_mvp_t value = te_mvp_type_code }
+		set_global_variable = { name = te_mvp_sup value = this.political_movement_support }
+		set_global_variable = { name = te_mvp_mk value = 0 }
+		if = {
+			limit = { has_variable = te_mvp_born }
+			set_global_variable = { name = te_mvp_mk value = 1 }
+		}
+		if = {
+			limit = { exists = owner }
+			owner = {
+				debug_log = "TE_MV_LONG formed tag=[THIS.GetCountry.GetTagName] type=[GetGlobalVariable('te_mvp_t').GetValue|0] serial=[GetGlobalVariable('te_mvp_serial').GetValue|0] marker=[GetGlobalVariable('te_mvp_mk').GetValue|0] sup=[GetGlobalVariable('te_mvp_sup').GetValue|3] m=[GetGlobalVariable('te_mvp_m').GetValue|0] date=[TimeKeeper.GetCurrentDate.GetString]"
+			}
+		}
+		else = {
+			debug_log = "TE_MV_LONG formed tag=none type=[GetGlobalVariable('te_mvp_t').GetValue|0] serial=[GetGlobalVariable('te_mvp_serial').GetValue|0] marker=[GetGlobalVariable('te_mvp_mk').GetValue|0] sup=[GetGlobalVariable('te_mvp_sup').GetValue|3] m=[GetGlobalVariable('te_mvp_m').GetValue|0]"
+		}
+	}
+}
+
+# ----------------------------------------------------------------------------
+# disbanded: ROOT = the movement that is ending. age is in months (-1 when the marker cannot be read there).
+#   TE_MV_LONG disbanded tag=GBR type=5 serial=812 born=22437 age=14 marker=1 sup=0.019 act=0.120 m=22451 date=...
+# ----------------------------------------------------------------------------
+te_mvp_on_disbanded = {
+	trigger = {
+		te_mv_probe_on > 0
+	}
+	effect = {
+		if = {
+			limit = { NOT = { has_global_variable = te_mvp_disbanded_y } }
+			set_global_variable = { name = te_mvp_disbanded_y value = 0 }
+		}
+		change_global_variable = { name = te_mvp_disbanded_y add = 1 }
+		set_global_variable = { name = te_mvp_m value = te_history_month_index }
+		set_global_variable = { name = te_mvp_t value = te_mvp_type_code }
+		set_global_variable = { name = te_mvp_sup value = this.political_movement_support }
+		set_global_variable = { name = te_mvp_act value = this.political_movement_radicalism }
+		set_global_variable = { name = te_mvp_s value = -1 }
+		set_global_variable = { name = te_mvp_b value = -1 }
+		set_global_variable = { name = te_mvp_age value = -1 }
+		set_global_variable = { name = te_mvp_mk value = 0 }
+		if = {
+			limit = { has_variable = te_mvp_serial }
+			set_global_variable = { name = te_mvp_s value = var:te_mvp_serial }
+		}
+		if = {
+			limit = { has_variable = te_mvp_born }
+			set_global_variable = { name = te_mvp_mk value = 1 }
+			set_global_variable = { name = te_mvp_b value = var:te_mvp_born }
+			set_global_variable = { name = te_mvp_age value = te_history_month_index }
+			change_global_variable = { name = te_mvp_age subtract = var:te_mvp_born }
+		}
+		if = {
+			limit = { has_variable = te_mvp_seen }
+			set_global_variable = { name = te_mvp_mk value = 2 }
+		}
+		if = {
+			limit = { exists = owner }
+			owner = {
+				debug_log = "TE_MV_LONG disbanded tag=[THIS.GetCountry.GetTagName] type=[GetGlobalVariable('te_mvp_t').GetValue|0] serial=[GetGlobalVariable('te_mvp_s').GetValue|0] born=[GetGlobalVariable('te_mvp_b').GetValue|0] age=[GetGlobalVariable('te_mvp_age').GetValue|0] marker=[GetGlobalVariable('te_mvp_mk').GetValue|0] sup=[GetGlobalVariable('te_mvp_sup').GetValue|3] act=[GetGlobalVariable('te_mvp_act').GetValue|3] m=[GetGlobalVariable('te_mvp_m').GetValue|0] date=[TimeKeeper.GetCurrentDate.GetString]"
+			}
+		}
+		else = {
+			debug_log = "TE_MV_LONG disbanded tag=none type=[GetGlobalVariable('te_mvp_t').GetValue|0] serial=[GetGlobalVariable('te_mvp_s').GetValue|0] born=[GetGlobalVariable('te_mvp_b').GetValue|0] age=[GetGlobalVariable('te_mvp_age').GetValue|0] marker=[GetGlobalVariable('te_mvp_mk').GetValue|0] sup=[GetGlobalVariable('te_mvp_sup').GetValue|3] act=[GetGlobalVariable('te_mvp_act').GetValue|3] m=[GetGlobalVariable('te_mvp_m').GetValue|0]"
+		}
+	}
+}
+
+# ----------------------------------------------------------------------------
+# rev_start / sec_start: ROOT = the original country, scope:target = the uprising one. Numbers the war, marks both
+# sides, and lists the original's movements and the uprising's (if it has any yet).
+#   TE_MV_LONG rev_start head tag=RUS cw=4 orig_movements=6 rebel_movements=0 m=... date=...
+#   TE_MV_LONG rev_start cause war=rev tag=RUS cw=4 type=8 serial=... born=... marker=...   (the movement that
+#                                                              started each of ROOT's civil wars, when it has one)
+#   TE_MV_LONG rev_start mv side=orig tag=RUS cw=4 type=5 serial=... born=... marker=1 sup=0.120 m=...
+# ----------------------------------------------------------------------------
+te_mvp_on_rev_start = {
+	trigger = {
+		te_mv_probe_on > 0
+	}
+	effect = {
+		if = {
+			limit = { NOT = { has_global_variable = te_mvp_cw } }
+			set_global_variable = { name = te_mvp_cw value = 0 }
+		}
+		change_global_variable = { name = te_mvp_cw add = 1 }
+		set_global_variable = { name = te_mvp_m value = te_history_month_index }
+		set_variable = { name = te_mvp_cw_id value = global_var:te_mvp_cw }
+		set_variable = { name = te_mvp_side value = 1 }
+		set_global_variable = { name = te_mvp_n value = 0 }
+		set_global_variable = { name = te_mvp_n2 value = 0 }
+		every_political_movement = {
+			change_global_variable = { name = te_mvp_n add = 1 }
+		}
+		scope:target ?= {
+			set_variable = { name = te_mvp_cw_id value = global_var:te_mvp_cw }
+			set_variable = { name = te_mvp_side value = 2 }
+			every_political_movement = {
+				change_global_variable = { name = te_mvp_n2 add = 1 }
+			}
+		}
+		debug_log = "TE_MV_LONG rev_start head tag=[THIS.GetCountry.GetTagName] cw=[GetGlobalVariable('te_mvp_cw').GetValue|0] orig_movements=[GetGlobalVariable('te_mvp_n').GetValue|0] rebel_movements=[GetGlobalVariable('te_mvp_n2').GetValue|0] m=[GetGlobalVariable('te_mvp_m').GetValue|0] date=[TimeKeeper.GetCurrentDate.GetString]"
+		every_civil_war = {
+			political_movement ?= {
+				set_global_variable = { name = te_mvp_t value = te_mvp_type_code }
+				set_global_variable = { name = te_mvp_s value = -1 }
+				set_global_variable = { name = te_mvp_b value = -1 }
+				set_global_variable = { name = te_mvp_mk value = 0 }
+				if = {
+					limit = { has_variable = te_mvp_serial }
+					set_global_variable = { name = te_mvp_s value = var:te_mvp_serial }
+				}
+				if = {
+					limit = { has_variable = te_mvp_born }
+					set_global_variable = { name = te_mvp_b value = var:te_mvp_born }
+					set_global_variable = { name = te_mvp_mk value = 1 }
+				}
+				if = {
+					limit = { has_variable = te_mvp_seen }
+					set_global_variable = { name = te_mvp_mk value = 2 }
+				}
+				owner ?= {
+					debug_log = "TE_MV_LONG rev_start cause tag=[THIS.GetCountry.GetTagName] cw=[GetGlobalVariable('te_mvp_cw').GetValue|0] type=[GetGlobalVariable('te_mvp_t').GetValue|0] serial=[GetGlobalVariable('te_mvp_s').GetValue|0] born=[GetGlobalVariable('te_mvp_b').GetValue|0] marker=[GetGlobalVariable('te_mvp_mk').GetValue|0] m=[GetGlobalVariable('te_mvp_m').GetValue|0]"
+				}
+			}
+		}
+		every_political_movement = {
+			set_global_variable = { name = te_mvp_t value = te_mvp_type_code }
+			set_global_variable = { name = te_mvp_sup value = this.political_movement_support }
+			set_global_variable = { name = te_mvp_s value = -1 }
+			set_global_variable = { name = te_mvp_b value = -1 }
+			set_global_variable = { name = te_mvp_mk value = 0 }
+			if = {
+				limit = { has_variable = te_mvp_serial }
+				set_global_variable = { name = te_mvp_s value = var:te_mvp_serial }
+			}
+			if = {
+				limit = { has_variable = te_mvp_born }
+				set_global_variable = { name = te_mvp_b value = var:te_mvp_born }
+				set_global_variable = { name = te_mvp_mk value = 1 }
+			}
+			if = {
+				limit = { has_variable = te_mvp_seen }
+				set_global_variable = { name = te_mvp_mk value = 2 }
+			}
+			owner ?= {
+				debug_log = "TE_MV_LONG rev_start mv side=orig tag=[THIS.GetCountry.GetTagName] cw=[GetGlobalVariable('te_mvp_cw').GetValue|0] type=[GetGlobalVariable('te_mvp_t').GetValue|0] serial=[GetGlobalVariable('te_mvp_s').GetValue|0] born=[GetGlobalVariable('te_mvp_b').GetValue|0] marker=[GetGlobalVariable('te_mvp_mk').GetValue|0] sup=[GetGlobalVariable('te_mvp_sup').GetValue|3] m=[GetGlobalVariable('te_mvp_m').GetValue|0]"
+			}
+		}
+		scope:target ?= {
+			every_political_movement = {
+				set_global_variable = { name = te_mvp_t value = te_mvp_type_code }
+				set_global_variable = { name = te_mvp_sup value = this.political_movement_support }
+				set_global_variable = { name = te_mvp_s value = -1 }
+				set_global_variable = { name = te_mvp_b value = -1 }
+				set_global_variable = { name = te_mvp_mk value = 0 }
+				if = {
+					limit = { has_variable = te_mvp_serial }
+					set_global_variable = { name = te_mvp_s value = var:te_mvp_serial }
+				}
+				if = {
+					limit = { has_variable = te_mvp_born }
+					set_global_variable = { name = te_mvp_b value = var:te_mvp_born }
+					set_global_variable = { name = te_mvp_mk value = 1 }
+				}
+				if = {
+					limit = { has_variable = te_mvp_seen }
+					set_global_variable = { name = te_mvp_mk value = 2 }
+				}
+				owner ?= {
+					debug_log = "TE_MV_LONG rev_start mv side=rebel tag=[THIS.GetCountry.GetTagName] cw=[GetGlobalVariable('te_mvp_cw').GetValue|0] type=[GetGlobalVariable('te_mvp_t').GetValue|0] serial=[GetGlobalVariable('te_mvp_s').GetValue|0] born=[GetGlobalVariable('te_mvp_b').GetValue|0] marker=[GetGlobalVariable('te_mvp_mk').GetValue|0] sup=[GetGlobalVariable('te_mvp_sup').GetValue|3] m=[GetGlobalVariable('te_mvp_m').GetValue|0]"
+				}
+			}
+		}
+	}
+}
+
+te_mvp_on_sec_start = {
+	trigger = {
+		te_mv_probe_on > 0
+	}
+	effect = {
+		if = {
+			limit = { NOT = { has_global_variable = te_mvp_cw } }
+			set_global_variable = { name = te_mvp_cw value = 0 }
+		}
+		change_global_variable = { name = te_mvp_cw add = 1 }
+		set_global_variable = { name = te_mvp_m value = te_history_month_index }
+		set_variable = { name = te_mvp_cw_id value = global_var:te_mvp_cw }
+		set_variable = { name = te_mvp_side value = 1 }
+		set_global_variable = { name = te_mvp_n value = 0 }
+		set_global_variable = { name = te_mvp_n2 value = 0 }
+		every_political_movement = {
+			change_global_variable = { name = te_mvp_n add = 1 }
+		}
+		scope:target ?= {
+			set_variable = { name = te_mvp_cw_id value = global_var:te_mvp_cw }
+			set_variable = { name = te_mvp_side value = 2 }
+			every_political_movement = {
+				change_global_variable = { name = te_mvp_n2 add = 1 }
+			}
+		}
+		debug_log = "TE_MV_LONG sec_start head tag=[THIS.GetCountry.GetTagName] cw=[GetGlobalVariable('te_mvp_cw').GetValue|0] orig_movements=[GetGlobalVariable('te_mvp_n').GetValue|0] rebel_movements=[GetGlobalVariable('te_mvp_n2').GetValue|0] m=[GetGlobalVariable('te_mvp_m').GetValue|0] date=[TimeKeeper.GetCurrentDate.GetString]"
+		every_civil_war = {
+			political_movement ?= {
+				set_global_variable = { name = te_mvp_t value = te_mvp_type_code }
+				set_global_variable = { name = te_mvp_s value = -1 }
+				set_global_variable = { name = te_mvp_b value = -1 }
+				set_global_variable = { name = te_mvp_mk value = 0 }
+				if = {
+					limit = { has_variable = te_mvp_serial }
+					set_global_variable = { name = te_mvp_s value = var:te_mvp_serial }
+				}
+				if = {
+					limit = { has_variable = te_mvp_born }
+					set_global_variable = { name = te_mvp_b value = var:te_mvp_born }
+					set_global_variable = { name = te_mvp_mk value = 1 }
+				}
+				if = {
+					limit = { has_variable = te_mvp_seen }
+					set_global_variable = { name = te_mvp_mk value = 2 }
+				}
+				owner ?= {
+					debug_log = "TE_MV_LONG sec_start cause tag=[THIS.GetCountry.GetTagName] cw=[GetGlobalVariable('te_mvp_cw').GetValue|0] type=[GetGlobalVariable('te_mvp_t').GetValue|0] serial=[GetGlobalVariable('te_mvp_s').GetValue|0] born=[GetGlobalVariable('te_mvp_b').GetValue|0] marker=[GetGlobalVariable('te_mvp_mk').GetValue|0] m=[GetGlobalVariable('te_mvp_m').GetValue|0]"
+				}
+			}
+		}
+		every_political_movement = {
+			set_global_variable = { name = te_mvp_t value = te_mvp_type_code }
+			set_global_variable = { name = te_mvp_sup value = this.political_movement_support }
+			set_global_variable = { name = te_mvp_s value = -1 }
+			set_global_variable = { name = te_mvp_b value = -1 }
+			set_global_variable = { name = te_mvp_mk value = 0 }
+			if = {
+				limit = { has_variable = te_mvp_serial }
+				set_global_variable = { name = te_mvp_s value = var:te_mvp_serial }
+			}
+			if = {
+				limit = { has_variable = te_mvp_born }
+				set_global_variable = { name = te_mvp_b value = var:te_mvp_born }
+				set_global_variable = { name = te_mvp_mk value = 1 }
+			}
+			if = {
+				limit = { has_variable = te_mvp_seen }
+				set_global_variable = { name = te_mvp_mk value = 2 }
+			}
+			owner ?= {
+				debug_log = "TE_MV_LONG sec_start mv side=orig tag=[THIS.GetCountry.GetTagName] cw=[GetGlobalVariable('te_mvp_cw').GetValue|0] type=[GetGlobalVariable('te_mvp_t').GetValue|0] serial=[GetGlobalVariable('te_mvp_s').GetValue|0] born=[GetGlobalVariable('te_mvp_b').GetValue|0] marker=[GetGlobalVariable('te_mvp_mk').GetValue|0] sup=[GetGlobalVariable('te_mvp_sup').GetValue|3] m=[GetGlobalVariable('te_mvp_m').GetValue|0]"
+			}
+		}
+		scope:target ?= {
+			every_political_movement = {
+				set_global_variable = { name = te_mvp_t value = te_mvp_type_code }
+				set_global_variable = { name = te_mvp_sup value = this.political_movement_support }
+				set_global_variable = { name = te_mvp_s value = -1 }
+				set_global_variable = { name = te_mvp_b value = -1 }
+				set_global_variable = { name = te_mvp_mk value = 0 }
+				if = {
+					limit = { has_variable = te_mvp_serial }
+					set_global_variable = { name = te_mvp_s value = var:te_mvp_serial }
+				}
+				if = {
+					limit = { has_variable = te_mvp_born }
+					set_global_variable = { name = te_mvp_b value = var:te_mvp_born }
+					set_global_variable = { name = te_mvp_mk value = 1 }
+				}
+				if = {
+					limit = { has_variable = te_mvp_seen }
+					set_global_variable = { name = te_mvp_mk value = 2 }
+				}
+				owner ?= {
+					debug_log = "TE_MV_LONG sec_start mv side=rebel tag=[THIS.GetCountry.GetTagName] cw=[GetGlobalVariable('te_mvp_cw').GetValue|0] type=[GetGlobalVariable('te_mvp_t').GetValue|0] serial=[GetGlobalVariable('te_mvp_s').GetValue|0] born=[GetGlobalVariable('te_mvp_b').GetValue|0] marker=[GetGlobalVariable('te_mvp_mk').GetValue|0] sup=[GetGlobalVariable('te_mvp_sup').GetValue|3] m=[GetGlobalVariable('te_mvp_m').GetValue|0]"
+				}
+			}
+		}
+	}
+}
+
+# ----------------------------------------------------------------------------
+# rev_end / sec_end: ROOT = the original country, scope:target = the uprising one. A head line for each side,
+# with alive=0 or 1, and mv lines for each side still alive. A dead side's head is printed from globals only (a
+# THIS accessor on a dead country printed blanks in the 2026-09-26 civil-war probe), so it carries no tag: its
+# cw= number pairs it with the start lines.
+#   TE_MV_LONG rev_end head side=orig alive=1 tag=RUS cw=4 movements=5 m=... date=...
+#   TE_MV_LONG rev_end head side=rebel alive=0 cw=4 movements=0 m=...
+#   TE_MV_LONG rev_end mv side=orig tag=RUS cw=4 type=5 serial=... born=... marker=1 sup=... m=...
+# ----------------------------------------------------------------------------
+te_mvp_on_rev_end = {
+	trigger = {
+		te_mv_probe_on > 0
+	}
+	effect = {
+		set_global_variable = { name = te_mvp_m value = te_history_month_index }
+		set_global_variable = { name = te_mvp_cwid value = -1 }
+		if = {
+			limit = { has_variable = te_mvp_cw_id }
+			set_global_variable = { name = te_mvp_cwid value = var:te_mvp_cw_id }
+		}
+		set_global_variable = { name = te_mvp_n value = 0 }
+		every_political_movement = {
+			change_global_variable = { name = te_mvp_n add = 1 }
+		}
+		if = {
+			limit = { is_country_alive = yes }
+			debug_log = "TE_MV_LONG rev_end head side=orig alive=1 tag=[THIS.GetCountry.GetTagName] cw=[GetGlobalVariable('te_mvp_cwid').GetValue|0] movements=[GetGlobalVariable('te_mvp_n').GetValue|0] m=[GetGlobalVariable('te_mvp_m').GetValue|0] date=[TimeKeeper.GetCurrentDate.GetString]"
+			every_political_movement = {
+				set_global_variable = { name = te_mvp_t value = te_mvp_type_code }
+				set_global_variable = { name = te_mvp_sup value = this.political_movement_support }
+				set_global_variable = { name = te_mvp_s value = -1 }
+				set_global_variable = { name = te_mvp_b value = -1 }
+				set_global_variable = { name = te_mvp_mk value = 0 }
+				if = {
+					limit = { has_variable = te_mvp_serial }
+					set_global_variable = { name = te_mvp_s value = var:te_mvp_serial }
+				}
+				if = {
+					limit = { has_variable = te_mvp_born }
+					set_global_variable = { name = te_mvp_b value = var:te_mvp_born }
+					set_global_variable = { name = te_mvp_mk value = 1 }
+				}
+				if = {
+					limit = { has_variable = te_mvp_seen }
+					set_global_variable = { name = te_mvp_mk value = 2 }
+				}
+				owner ?= {
+					debug_log = "TE_MV_LONG rev_end mv side=orig tag=[THIS.GetCountry.GetTagName] cw=[GetGlobalVariable('te_mvp_cwid').GetValue|0] type=[GetGlobalVariable('te_mvp_t').GetValue|0] serial=[GetGlobalVariable('te_mvp_s').GetValue|0] born=[GetGlobalVariable('te_mvp_b').GetValue|0] marker=[GetGlobalVariable('te_mvp_mk').GetValue|0] sup=[GetGlobalVariable('te_mvp_sup').GetValue|3] m=[GetGlobalVariable('te_mvp_m').GetValue|0]"
+				}
+			}
+		}
+		else = {
+			debug_log = "TE_MV_LONG rev_end head side=orig alive=0 cw=[GetGlobalVariable('te_mvp_cwid').GetValue|0] movements=[GetGlobalVariable('te_mvp_n').GetValue|0] m=[GetGlobalVariable('te_mvp_m').GetValue|0]"
+		}
+		scope:target ?= {
+			set_global_variable = { name = te_mvp_cwid value = -1 }
+			if = {
+				limit = { has_variable = te_mvp_cw_id }
+				set_global_variable = { name = te_mvp_cwid value = var:te_mvp_cw_id }
+			}
+			set_global_variable = { name = te_mvp_n value = 0 }
+			every_political_movement = {
+				change_global_variable = { name = te_mvp_n add = 1 }
+			}
+			if = {
+				limit = { is_country_alive = yes }
+				debug_log = "TE_MV_LONG rev_end head side=rebel alive=1 tag=[THIS.GetCountry.GetTagName] cw=[GetGlobalVariable('te_mvp_cwid').GetValue|0] movements=[GetGlobalVariable('te_mvp_n').GetValue|0] m=[GetGlobalVariable('te_mvp_m').GetValue|0] date=[TimeKeeper.GetCurrentDate.GetString]"
+				every_political_movement = {
+					set_global_variable = { name = te_mvp_t value = te_mvp_type_code }
+					set_global_variable = { name = te_mvp_sup value = this.political_movement_support }
+					set_global_variable = { name = te_mvp_s value = -1 }
+					set_global_variable = { name = te_mvp_b value = -1 }
+					set_global_variable = { name = te_mvp_mk value = 0 }
+					if = {
+						limit = { has_variable = te_mvp_serial }
+						set_global_variable = { name = te_mvp_s value = var:te_mvp_serial }
+					}
+					if = {
+						limit = { has_variable = te_mvp_born }
+						set_global_variable = { name = te_mvp_b value = var:te_mvp_born }
+						set_global_variable = { name = te_mvp_mk value = 1 }
+					}
+					if = {
+						limit = { has_variable = te_mvp_seen }
+						set_global_variable = { name = te_mvp_mk value = 2 }
+					}
+					owner ?= {
+						debug_log = "TE_MV_LONG rev_end mv side=rebel tag=[THIS.GetCountry.GetTagName] cw=[GetGlobalVariable('te_mvp_cwid').GetValue|0] type=[GetGlobalVariable('te_mvp_t').GetValue|0] serial=[GetGlobalVariable('te_mvp_s').GetValue|0] born=[GetGlobalVariable('te_mvp_b').GetValue|0] marker=[GetGlobalVariable('te_mvp_mk').GetValue|0] sup=[GetGlobalVariable('te_mvp_sup').GetValue|3] m=[GetGlobalVariable('te_mvp_m').GetValue|0]"
+					}
+				}
+			}
+			else = {
+				debug_log = "TE_MV_LONG rev_end head side=rebel alive=0 cw=[GetGlobalVariable('te_mvp_cwid').GetValue|0] movements=[GetGlobalVariable('te_mvp_n').GetValue|0] m=[GetGlobalVariable('te_mvp_m').GetValue|0]"
+			}
+		}
+	}
+}
+
+te_mvp_on_sec_end = {
+	trigger = {
+		te_mv_probe_on > 0
+	}
+	effect = {
+		set_global_variable = { name = te_mvp_m value = te_history_month_index }
+		set_global_variable = { name = te_mvp_cwid value = -1 }
+		if = {
+			limit = { has_variable = te_mvp_cw_id }
+			set_global_variable = { name = te_mvp_cwid value = var:te_mvp_cw_id }
+		}
+		set_global_variable = { name = te_mvp_n value = 0 }
+		every_political_movement = {
+			change_global_variable = { name = te_mvp_n add = 1 }
+		}
+		if = {
+			limit = { is_country_alive = yes }
+			debug_log = "TE_MV_LONG sec_end head side=orig alive=1 tag=[THIS.GetCountry.GetTagName] cw=[GetGlobalVariable('te_mvp_cwid').GetValue|0] movements=[GetGlobalVariable('te_mvp_n').GetValue|0] m=[GetGlobalVariable('te_mvp_m').GetValue|0] date=[TimeKeeper.GetCurrentDate.GetString]"
+			every_political_movement = {
+				set_global_variable = { name = te_mvp_t value = te_mvp_type_code }
+				set_global_variable = { name = te_mvp_sup value = this.political_movement_support }
+				set_global_variable = { name = te_mvp_s value = -1 }
+				set_global_variable = { name = te_mvp_b value = -1 }
+				set_global_variable = { name = te_mvp_mk value = 0 }
+				if = {
+					limit = { has_variable = te_mvp_serial }
+					set_global_variable = { name = te_mvp_s value = var:te_mvp_serial }
+				}
+				if = {
+					limit = { has_variable = te_mvp_born }
+					set_global_variable = { name = te_mvp_b value = var:te_mvp_born }
+					set_global_variable = { name = te_mvp_mk value = 1 }
+				}
+				if = {
+					limit = { has_variable = te_mvp_seen }
+					set_global_variable = { name = te_mvp_mk value = 2 }
+				}
+				owner ?= {
+					debug_log = "TE_MV_LONG sec_end mv side=orig tag=[THIS.GetCountry.GetTagName] cw=[GetGlobalVariable('te_mvp_cwid').GetValue|0] type=[GetGlobalVariable('te_mvp_t').GetValue|0] serial=[GetGlobalVariable('te_mvp_s').GetValue|0] born=[GetGlobalVariable('te_mvp_b').GetValue|0] marker=[GetGlobalVariable('te_mvp_mk').GetValue|0] sup=[GetGlobalVariable('te_mvp_sup').GetValue|3] m=[GetGlobalVariable('te_mvp_m').GetValue|0]"
+				}
+			}
+		}
+		else = {
+			debug_log = "TE_MV_LONG sec_end head side=orig alive=0 cw=[GetGlobalVariable('te_mvp_cwid').GetValue|0] movements=[GetGlobalVariable('te_mvp_n').GetValue|0] m=[GetGlobalVariable('te_mvp_m').GetValue|0]"
+		}
+		scope:target ?= {
+			set_global_variable = { name = te_mvp_cwid value = -1 }
+			if = {
+				limit = { has_variable = te_mvp_cw_id }
+				set_global_variable = { name = te_mvp_cwid value = var:te_mvp_cw_id }
+			}
+			set_global_variable = { name = te_mvp_n value = 0 }
+			every_political_movement = {
+				change_global_variable = { name = te_mvp_n add = 1 }
+			}
+			if = {
+				limit = { is_country_alive = yes }
+				debug_log = "TE_MV_LONG sec_end head side=rebel alive=1 tag=[THIS.GetCountry.GetTagName] cw=[GetGlobalVariable('te_mvp_cwid').GetValue|0] movements=[GetGlobalVariable('te_mvp_n').GetValue|0] m=[GetGlobalVariable('te_mvp_m').GetValue|0] date=[TimeKeeper.GetCurrentDate.GetString]"
+				every_political_movement = {
+					set_global_variable = { name = te_mvp_t value = te_mvp_type_code }
+					set_global_variable = { name = te_mvp_sup value = this.political_movement_support }
+					set_global_variable = { name = te_mvp_s value = -1 }
+					set_global_variable = { name = te_mvp_b value = -1 }
+					set_global_variable = { name = te_mvp_mk value = 0 }
+					if = {
+						limit = { has_variable = te_mvp_serial }
+						set_global_variable = { name = te_mvp_s value = var:te_mvp_serial }
+					}
+					if = {
+						limit = { has_variable = te_mvp_born }
+						set_global_variable = { name = te_mvp_b value = var:te_mvp_born }
+						set_global_variable = { name = te_mvp_mk value = 1 }
+					}
+					if = {
+						limit = { has_variable = te_mvp_seen }
+						set_global_variable = { name = te_mvp_mk value = 2 }
+					}
+					owner ?= {
+						debug_log = "TE_MV_LONG sec_end mv side=rebel tag=[THIS.GetCountry.GetTagName] cw=[GetGlobalVariable('te_mvp_cwid').GetValue|0] type=[GetGlobalVariable('te_mvp_t').GetValue|0] serial=[GetGlobalVariable('te_mvp_s').GetValue|0] born=[GetGlobalVariable('te_mvp_b').GetValue|0] marker=[GetGlobalVariable('te_mvp_mk').GetValue|0] sup=[GetGlobalVariable('te_mvp_sup').GetValue|3] m=[GetGlobalVariable('te_mvp_m').GetValue|0]"
+					}
+				}
+			}
+			else = {
+				debug_log = "TE_MV_LONG sec_end head side=rebel alive=0 cw=[GetGlobalVariable('te_mvp_cwid').GetValue|0] movements=[GetGlobalVariable('te_mvp_n').GetValue|0] m=[GetGlobalVariable('te_mvp_m').GetValue|0]"
+			}
+		}
+	}
+}
+
+# ----------------------------------------------------------------------------
+# war_won: ROOT = the winner, after the merge. side= is the winner's own te_mvp_side (1: the original government
+# won, 2: the uprising won; 0: unmarked, a war that began before this probe). Its movements follow, so a serial
+# seen at rev_start on the original and here on an uprising that won is a movement (or its markers) carried over.
+#   TE_MV_LONG war_won head tag=RUS side=2 cw=4 movements=5 m=... date=...
+#   TE_MV_LONG war_won mv tag=RUS side=2 cw=4 type=5 serial=... born=... marker=1 sup=... m=...
+# ----------------------------------------------------------------------------
+te_mvp_on_war_won = {
+	trigger = {
+		te_mv_probe_on > 0
+	}
+	effect = {
+		set_global_variable = { name = te_mvp_m value = te_history_month_index }
+		set_global_variable = { name = te_mvp_cwid value = -1 }
+		set_global_variable = { name = te_mvp_side value = 0 }
+		if = {
+			limit = { has_variable = te_mvp_cw_id }
+			set_global_variable = { name = te_mvp_cwid value = var:te_mvp_cw_id }
+		}
+		if = {
+			limit = { has_variable = te_mvp_side }
+			set_global_variable = { name = te_mvp_side value = var:te_mvp_side }
+		}
+		set_global_variable = { name = te_mvp_n value = 0 }
+		every_political_movement = {
+			change_global_variable = { name = te_mvp_n add = 1 }
+		}
+		debug_log = "TE_MV_LONG war_won head tag=[THIS.GetCountry.GetTagName] side=[GetGlobalVariable('te_mvp_side').GetValue|0] cw=[GetGlobalVariable('te_mvp_cwid').GetValue|0] movements=[GetGlobalVariable('te_mvp_n').GetValue|0] m=[GetGlobalVariable('te_mvp_m').GetValue|0] date=[TimeKeeper.GetCurrentDate.GetString]"
+		every_political_movement = {
+			set_global_variable = { name = te_mvp_t value = te_mvp_type_code }
+			set_global_variable = { name = te_mvp_sup value = this.political_movement_support }
+			set_global_variable = { name = te_mvp_s value = -1 }
+			set_global_variable = { name = te_mvp_b value = -1 }
+			set_global_variable = { name = te_mvp_mk value = 0 }
+			if = {
+				limit = { has_variable = te_mvp_serial }
+				set_global_variable = { name = te_mvp_s value = var:te_mvp_serial }
+			}
+			if = {
+				limit = { has_variable = te_mvp_born }
+				set_global_variable = { name = te_mvp_b value = var:te_mvp_born }
+				set_global_variable = { name = te_mvp_mk value = 1 }
+			}
+			if = {
+				limit = { has_variable = te_mvp_seen }
+				set_global_variable = { name = te_mvp_mk value = 2 }
+			}
+			owner ?= {
+				debug_log = "TE_MV_LONG war_won mv tag=[THIS.GetCountry.GetTagName] side=[GetGlobalVariable('te_mvp_side').GetValue|0] cw=[GetGlobalVariable('te_mvp_cwid').GetValue|0] type=[GetGlobalVariable('te_mvp_t').GetValue|0] serial=[GetGlobalVariable('te_mvp_s').GetValue|0] born=[GetGlobalVariable('te_mvp_b').GetValue|0] marker=[GetGlobalVariable('te_mvp_mk').GetValue|0] sup=[GetGlobalVariable('te_mvp_sup').GetValue|3] m=[GetGlobalVariable('te_mvp_m').GetValue|0]"
+			}
+		}
+	}
+}
+
+# ----------------------------------------------------------------------------
+# year: once for the world, at a new game's start and at each global yearly pulse. Walks every country's
+# movements once (a few hundred: no per-pop or per-state work). A movement without te_mvp_born is stamped here
+# (te_mvp_seen = 1: born is the month first seen) and gets one seen line; at the game's start that is every
+# movement the history made, unless on_political_movement_formed fired for them.
+#   TE_MV_LONG seen tag=GBR type=5 serial=17 m=22032
+#   TE_MV_LONG year m=22044 world=312 countries_with=97 max=9 max_tag=CHI labor_countries=21 insurrectionary=4
+#              formed=55 disbanded=40 stamped=290 seen=22 civil_wars=3 date=...
+# formed and disbanded count since the line before; stamped counts movements that already carried the marker
+# (a year's persistence, at scale); civil_wars is the running total of uprisings since the game began.
+# ----------------------------------------------------------------------------
+te_mvp_on_year = {
+	trigger = {
+		te_mv_probe_on > 0
+	}
+	effect = {
+		if = {
+			limit = { NOT = { has_global_variable = te_mvp_serial } }
+			set_global_variable = { name = te_mvp_serial value = 0 }
+		}
+		if = {
+			limit = { NOT = { has_global_variable = te_mvp_formed_y } }
+			set_global_variable = { name = te_mvp_formed_y value = 0 }
+		}
+		if = {
+			limit = { NOT = { has_global_variable = te_mvp_disbanded_y } }
+			set_global_variable = { name = te_mvp_disbanded_y value = 0 }
+		}
+		if = {
+			limit = { NOT = { has_global_variable = te_mvp_cw } }
+			set_global_variable = { name = te_mvp_cw value = 0 }
+		}
+		if = {
+			limit = { has_global_variable = te_mvp_max_c }
+			remove_global_variable = te_mvp_max_c
+		}
+		set_global_variable = { name = te_mvp_m value = te_history_month_index }
+		set_global_variable = { name = te_mvp_w value = 0 }
+		set_global_variable = { name = te_mvp_with value = 0 }
+		set_global_variable = { name = te_mvp_max value = 0 }
+		set_global_variable = { name = te_mvp_lab value = 0 }
+		set_global_variable = { name = te_mvp_ins value = 0 }
+		set_global_variable = { name = te_mvp_stamped value = 0 }
+		set_global_variable = { name = te_mvp_seen_n value = 0 }
+		every_country = {
+			set_global_variable = { name = te_mvp_cn value = 0 }
+			every_political_movement = {
+				change_global_variable = { name = te_mvp_w add = 1 }
+				change_global_variable = { name = te_mvp_cn add = 1 }
+				if = {
+					limit = { is_insurrectionary = yes }
+					change_global_variable = { name = te_mvp_ins add = 1 }
+				}
+				if = {
+					limit = { has_variable = te_mvp_born }
+					change_global_variable = { name = te_mvp_stamped add = 1 }
+				}
+				else = {
+					change_global_variable = { name = te_mvp_serial add = 1 }
+					change_global_variable = { name = te_mvp_seen_n add = 1 }
+					set_variable = { name = te_mvp_serial value = global_var:te_mvp_serial }
+					set_variable = { name = te_mvp_born value = te_history_month_index }
+					set_variable = { name = te_mvp_seen value = 1 }
+					set_global_variable = { name = te_mvp_t value = te_mvp_type_code }
+					owner ?= {
+						debug_log = "TE_MV_LONG seen tag=[THIS.GetCountry.GetTagName] type=[GetGlobalVariable('te_mvp_t').GetValue|0] serial=[GetGlobalVariable('te_mvp_serial').GetValue|0] m=[GetGlobalVariable('te_mvp_m').GetValue|0]"
+					}
+				}
+			}
+			if = {
+				limit = { global_var:te_mvp_cn > 0 }
+				change_global_variable = { name = te_mvp_with add = 1 }
+			}
+			if = {
+				limit = {
+					any_political_movement = { is_political_movement_type = movement_labor }
+				}
+				change_global_variable = { name = te_mvp_lab add = 1 }
+			}
+			if = {
+				limit = { global_var:te_mvp_cn > global_var:te_mvp_max }
+				set_global_variable = { name = te_mvp_max value = global_var:te_mvp_cn }
+				set_global_variable = { name = te_mvp_max_c value = this }
+			}
+		}
+		if = {
+			limit = { has_global_variable = te_mvp_max_c }
+			global_var:te_mvp_max_c = {
+				debug_log = "TE_MV_LONG year m=[GetGlobalVariable('te_mvp_m').GetValue|0] world=[GetGlobalVariable('te_mvp_w').GetValue|0] countries_with=[GetGlobalVariable('te_mvp_with').GetValue|0] max=[GetGlobalVariable('te_mvp_max').GetValue|0] max_tag=[THIS.GetCountry.GetTagName] labor_countries=[GetGlobalVariable('te_mvp_lab').GetValue|0] insurrectionary=[GetGlobalVariable('te_mvp_ins').GetValue|0] formed=[GetGlobalVariable('te_mvp_formed_y').GetValue|0] disbanded=[GetGlobalVariable('te_mvp_disbanded_y').GetValue|0] stamped=[GetGlobalVariable('te_mvp_stamped').GetValue|0] seen=[GetGlobalVariable('te_mvp_seen_n').GetValue|0] civil_wars=[GetGlobalVariable('te_mvp_cw').GetValue|0] date=[TimeKeeper.GetCurrentDate.GetString]"
+			}
+		}
+		else = {
+			debug_log = "TE_MV_LONG year m=[GetGlobalVariable('te_mvp_m').GetValue|0] world=0 countries_with=0 max=0 max_tag=none labor_countries=0 formed=[GetGlobalVariable('te_mvp_formed_y').GetValue|0] disbanded=[GetGlobalVariable('te_mvp_disbanded_y').GetValue|0] civil_wars=[GetGlobalVariable('te_mvp_cw').GetValue|0]"
+		}
+		set_global_variable = { name = te_mvp_formed_y value = 0 }
+		set_global_variable = { name = te_mvp_disbanded_y value = 0 }
+	}
+}

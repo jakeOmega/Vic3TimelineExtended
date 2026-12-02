@@ -5588,7 +5588,6 @@ te_pa_cn_draw_groups = {
 	text = {
 		trigger = {
 			OR = {
-				var:te_pa_ab_type ?= 6
 				var:te_pa_ab_type ?= 14
 				var:te_pa_ab_type ?= 19
 				var:te_pa_ab_type ?= 25
@@ -5630,6 +5629,7 @@ te_pa_cn_draw_groups = {
 		trigger = {
 			OR = {
 				var:te_pa_ab_type ?= 1
+				var:te_pa_ab_type ?= 95
 			}
 		}
 		localization_key = te_pa_cn_groups_agriculture_infrastructure
@@ -5637,8 +5637,8 @@ te_pa_cn_draw_groups = {
 	text = {
 		trigger = {
 			OR = {
+				var:te_pa_ab_type ?= 6
 				var:te_pa_ab_type ?= 73
-				var:te_pa_ab_type ?= 95
 				var:te_pa_ab_type ?= 103
 				var:te_pa_ab_type ?= 233
 				var:te_pa_ab_type ?= 315
@@ -6238,5 +6238,24 @@ te_pa_cn_draw_groups = {
 	}
 	text = {
 		localization_key = te_pa_cn_draw_groups_none
+	}
+}
+
+# Issue #2202. The first law in force that forbids monopolies, by its own name (MONOPOLY_FORBIDDING's
+# order), read live from a country: [Country.GetCustom('te_pa_gen_forbidding_law_name')] (te_pa.5, the
+# greyed Grant a Charter and the charter's hover).
+te_pa_gen_forbidding_law_name = {
+	type = country
+	random_valid = no
+	text = {
+		trigger = { has_law = law_type:law_trust_busting }
+		localization_key = law_trust_busting
+	}
+	text = {
+		trigger = { has_law = law_type:law_laissez_faire }
+		localization_key = law_laissez_faire
+	}
+	text = {
+		localization_key = te_pa_law_unknown
 	}
 }

@@ -446,7 +446,12 @@ un_ceasefire_order_month = {
 		if = {
 			limit = { var:un_cf_order_months <= 0 }
 			un_ceasefire_book_accrued_debit = yes
-			un_ceasefire_order_defied = yes
+			un_ledger_entry_on = {
+				PILLAR = credibility
+				POINTS = un_cf_defied_debit
+				REASON = 32
+				SUBJECT = scope:un_cf_aggressor
+			}
 			trigger_event = { id = un_ceasefire.4 }
 			un_ceasefire_order_notify_others = { EVENT = un_ceasefire.4 }
 			un_ceasefire_order_clear = yes
@@ -466,7 +471,12 @@ un_ceasefire_order_month = {
 	else_if = {
 		limit = { un_order_ceasefire_aggressor_gained = yes }
 		un_ceasefire_book_accrued_debit = yes
-		un_ceasefire_order_defied = yes
+		un_ledger_entry_on = {
+			PILLAR = credibility
+			POINTS = un_cf_defied_debit
+			REASON = 32
+			SUBJECT = scope:un_cf_aggressor
+		}
 		trigger_event = { id = un_ceasefire.5 }
 		un_ceasefire_order_notify_others = { EVENT = un_ceasefire.5 }
 		un_ceasefire_order_clear = yes
@@ -526,13 +536,6 @@ un_ceasefire_order_kept = {
 		scope:un_cf_victim_scope = { save_scope_as = un_msn_host }
 		un_mission_join_host = { TYPE = peacekeeping CODE = 1 ORDER = un_docket_devastation_order }
 	}
-}
-
-# The order was defied: it ran out with the war still on, or the war ended
-# with the aggressor holding gains from the victim. A credibility debit.
-# Scope: the aggressor; expects scope:un_cf_aggressor
-un_ceasefire_order_defied = {
-	un_ledger_entry_on = { PILLAR = credibility POINTS = un_cf_defied_debit REASON = 32 SUBJECT = scope:un_cf_aggressor }
 }
 
 # Tell the victim (if it still stands) and the proposer (if it is neither the

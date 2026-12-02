@@ -2046,7 +2046,7 @@ class DebugTests(unittest.TestCase):
         body = squash(strip_comments(raw_block_at(text, r"(?m)^te_debug_monuments\.1\s*=\s*\{")))
         for s in ("create_building = { building = building_grand_monument_site level = 20 }",
                   "gm_country_monthly = yes", "gm_state_contest = yes",
-                  "gm_state_vanity_backlash = yes", "gm_debug_log = yes"):
+                  "gm_state_vanity_backlash_for = { AMOUNT = 1 }", "gm_debug_log = yes"):
             self.assertIn(s, body)
         # Option c (Minor 1): gm_country_refresh would re-run gm_check_contests
         # and immediately lift the just-forced contest, since the monument

@@ -1,6 +1,14 @@
 ﻿# Private Actors, the chassis's triggers (docs/systems/mod_systems/private_actors.md). The rule's one reader is
 # te_pa_on (te_pa_rule_triggers.txt).
 
+# An actor's scope (a firm or a movement actor). The record's kind (the chassis design § 7.1,
+# docs/superpowers/specs/2026-12-01-pa-actor-chassis-design.md): te_pa_kind is 2 on a movement actor, a political
+# movement that holds a record, and unset on a firm, so no firm's record, save or turn changes. The one reader of
+# te_pa_kind: a definition that differs by kind branches on this (te_pa_funds_year, te_pa_core_values.txt).
+te_pa_is_ma = {
+	var:te_pa_kind ?= 2
+}
+
 # Company scope. The firm is failing (§ 5.4): prosperity under te_pa_cond_low_prosperity and falling, or the mod's
 # failing-company count at te_pa_cond_failing_months or more (te_company_months_failing, te_company_effects.txt).
 te_pa_is_failing = {

@@ -57,3 +57,6 @@ docs/player_guide/.player_guide.typ
 # game language by scripts/generators/gen_non_english_loc.py. Committing it would put
 # ten copies of every English loc change into each diff.
 /build/
+
+# Ship model builds (scripts/ship_models/build_ship_model.py): bakes, logs, io_pdx_mesh
+.ship_model_build/
