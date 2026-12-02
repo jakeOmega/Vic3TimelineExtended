@@ -419,6 +419,7 @@ te_pa_read_position = {
 # te_pa_debug_own_read checks once a game that the walk finds the pops a staffed headquarters employs.
 te_pa_own_read = {
 	te_pa_drop = { VAR = te_pa_own_ig }
+	clear_saved_scope = te_pa_own_found
 	if = {
 		limit = { exists = scope:te_pa_hq }
 		set_variable = { name = te_pa_own_cap value = te_pa_own_cap_n }
