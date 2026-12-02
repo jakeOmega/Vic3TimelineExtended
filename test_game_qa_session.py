@@ -6715,6 +6715,11 @@ class LoadHangTest(SessionTestCase):
         self.assertEqual(error.info["effects"]["over"], 1)
         self.assertIn("1 more than the", error.detail)
         self.assertIn("--families", error.info["next"])
+        # 1.15.3 hung at no total measured (#2237): the reply carries None and the text never prints it.
+        self.assertEqual(error.info["effects"]["hangs_at"], effects.budget().MEASURED_HANGS)
+        if error.info["effects"]["hangs_at"] is None:
+            self.assertNotIn("None", error.detail)
+            self.assertIn("no total was seen to hang", error.detail)
         self.assertEqual(self.cli.verbs, ["held"])                              # no snapshot, no launch
         self.assertFalse(self.paths.overlay_dir.exists())
 
@@ -6735,6 +6740,10 @@ class LoadHangTest(SessionTestCase):
         with mock.patch.dict(os.environ, {session.EFFECT_CEILING_ENV: "off"}):
             reply = self.start(save=self.fixture_save.stem)       # the fresh save of the build before the change
         self.assertIn("launched all the same", reply["effects"]["ceiling_off"])
+        self.setUp()
+        with mock.patch.dict(os.environ, {session.EFFECT_CEILING_ENV: "off"}):
+            reply = self.start(save=self.fixture_save.stem)       # within what was measured: nothing to refuse
+        self.assertIn("nothing to refuse", reply["effects"]["ceiling_off"])
         self.setUp()
         self.a_real_snapshot()
         self.on_launch(lambda: self.write(HANG_LINE))

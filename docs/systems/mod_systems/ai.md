@@ -602,3 +602,35 @@ Left alone, AI countries make almost no Electricity until about 40 technologies 
 - *Correction.* The staffing figures first published for the revision's test (48% and 65%) read the logger's staffed plant levels as a percentage; the true shares are 54% and 62%.
 
 So in 1925–1930 the pass shows no measurable gain, even with free plants. The 1964 runs' gain is the case for it, and a later save is the next test.
+
+## AI Institution Scores: Colonial Affairs
+
+A Workshop player found the AI colonizing slowly (Africa colonized by 1950), and the owner thinks colonization too slow (2026-11-01). The AI-only run of 2026-12-01 on main still held 87 decentralized states in 1899 (259 in 1836, falling about three a year), Germany, Italy, Belgium and Spain never took a colonization law before 1900, and countries with one held Colonial Affairs below its cap in 74% of yearly readings from 1860, most often at level 1 of 2. The owner's call (2026-12-01): fund Colonial Affairs while it does something, and let it go late, by technology, "once all uncolonized land is colonized (that is what that term was supposed to be for)".
+
+**What Colonial Affairs does.** Vanilla's institution has one modifier, `state_colony_growth_creation_factor` 0.1 a level: the speed of colonies in progress. Neocolonialism (`law_neocolonialism`) turns it into dependence leverage, and the Colonial Offices principle group raises it; those countries keep vanilla's score.
+
+**The score** (`institution_scores` in `common/ai_strategies/edited_default_strategy.txt`; the political agendas add 50 to 150 on top, vanilla's, which the mod leaves alone: `test_tax_code_ai.py`):
+
+| Country | Before | Now |
+|---|---|---|
+| A colony growing (`any_scope_state = { is_under_colonization = yes }`) | 0 | 40 |
+| None growing | −10 | −10 |
+| None growing, with Decolonization (era 6; it ends claims on decentralized nations, `tech_marker_grants_on_action`) | −10 | −150, cancelling the largest agenda's 150 |
+| Neocolonialism or a Colonial Offices principle, none growing | 0 | 10 |
+
+Whether an INJECT of `institution_scores` replaces vanilla's block (`value = 10`) or adds to it is unread (spec §2.8 of the tax code); the block restates vanilla's 10, and either reading moves each figure by 10 at most. A country still growing a colony after Decolonization keeps the 40.
+
+**Colonial growth half again vanilla's** (`common/defines/extra_defines.txt`, NPops: `COLONIAL_GROWTH_BASE_FACTOR` 0.000015, `MIN_BASE_COLONIAL_GROWTH` 0.0075, `MAX_BASE_COLONIAL_GROWTH` 0.15, `MAX_COLONIAL_GROWTH` 0.03, each vanilla's × 1.5). A country's growth is its incorporated pops / 1,000 × the base factor × Colonial Affairs' 0.1 a level, between the floor and the cap; it is shared among its colonies, and a colony gains a province each time it reaches 100%, so the growth a day is about the provinces a day the country colonizes, before each colony's size, population and malaria terms. For the player too:
+
+| Country (incorporated pops) | Colonial Affairs | Provinces a year, vanilla | Now |
+|---|---|---|---|
+| Britain (20M) | 1 | 7.3 | 11.0 |
+| Britain | 2 | 14.6 | 21.9 |
+| France (34M) | 3 | 36.5 (cap) | 54.8 (cap) |
+| Netherlands (3M) | 1 | 1.8 (floor) | 2.7 (floor) |
+
+The AI keeps 1 + growth / 0.01 colonies going at once, up to 5 (vanilla `NUM_GROWING_COLONIES_*`), so more growth mostly means more colonies, not faster ones. Each province colonized adds tension with the decentralized nation, so native uprisings come sooner. Not changed: vanilla's AI navy gate (a navy of 50 for Colonial Resettlement and Colonial Exploitation, `01_colonial_affairs.txt`), which keeps most minor powers out and would take a `REPLACE` of vanilla laws, and the malaria technologies' pace.
+
+- **The probe** logs `colony_growth` (`colonial_growth_per_colony`) with four decimals; one printed 0.0 almost everywhere.
+- `test_colonization_pace.py` holds the defines against vanilla's, the four scores and the probe's decimals.
+- **Not verified in game:** `docs/testing/colonization-pace-playtest.md`.

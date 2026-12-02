@@ -466,7 +466,7 @@ Must come **before** the `st_res_set_good_status_effect` calls — the status de
 
 ### 7f. No wrapper effects
 
-A good gets no effects of its own: the hub rebuild (above) calls `st_res_rebuild_good_flow_modifiers_effect = { GOOD = <GOOD> }` and the row controls (File 8) call `st_res_increase_rate_base`, `st_res_decrease_rate_base` and `st_res_stop_rate_base` with `GOOD = <GOOD>`. Every scripted effect counts against the engine's load ceiling (`docs/guides/scripting_best_practices.md`, "The Game Hangs on Load Once Vanilla and Its Mods Define About 8,190 Scripted Effects"), so don't add a per-good wrapper around them.
+A good gets no effects of its own: the hub rebuild (above) calls `st_res_rebuild_good_flow_modifiers_effect = { GOOD = <GOOD> }` and the row controls (File 8) call `st_res_increase_rate_base`, `st_res_decrease_rate_base` and `st_res_stop_rate_base` with `GOOD = <GOOD>`. Don't add a per-good wrapper around them: it would be a second name for one call (the wrappers were folded under vanilla 1.15.2's scripted-effect line, which 1.15.3 no longer has: `docs/guides/scripting_best_practices.md`, "Vanilla 1.15.3 Loads 70,000 Scripted Effects Without a Hang; 1.15.2 Hung at 8,190").
 
 ### 7g. The good's history series (`common/scripted_effects/te_history_strategic_reserve_effects.txt`)
 

@@ -87,3 +87,30 @@ te_pa_company_disbanded = {
 		}
 	}
 }
+
+# The chassis S4 (docs/superpowers/specs/2026-12-01-pa-actor-chassis-design.md § 7.4): a movement actor's movement
+# disbanded. Root = the movement, whose variables and owner still read. Its record lets go of the movement and waits in
+# its country's mirror (te_pa_ma_suspend): written a last time with the rule on, left as it was with the rule off. The
+# engine unions this with the other files' declarations of the same on_action (te_mv_probe_on_actions.txt).
+on_political_movement_disbanded = {
+	on_actions = {
+		te_pa_movement_disbanded
+	}
+}
+
+te_pa_movement_disbanded = {
+	trigger = {
+		has_variable = te_pa_init
+		te_pa_is_ma = yes
+	}
+	effect = {
+		owner ?= { save_scope_as = te_pa_home }
+		if = {
+			limit = { te_pa_on = yes }
+			te_pa_ma_suspend = { MIRROR = yes }
+		}
+		else = {
+			te_pa_ma_suspend = { MIRROR = no }
+		}
+	}
+}

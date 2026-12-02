@@ -6589,6 +6589,94 @@ pm_chromium_substitution = {
 	required_input_goods = electricity
 }
 
+# Steelmaking through the late eras (Workshop request, 2026-12-01): two process tiers
+# between Chromium Substitution (era 6) and Microgravity Alloying (era 12), at about a
+# third more profit a worker each (production_methods.md § "Steel through the late eras").
+# Each keeps Chromium Substitution's staff, so the automation methods' fixed cuts leave
+# what they leave there. Basic Oxygen is the cheap, coal-heavy route; Hydrogen Direct
+# Reduction burns no coal.
+pm_basic_oxygen_steelmaking = {
+	texture = "gfx/interface/icons/production_method_icons/bessemer_process.dds"
+
+	unlocking_technologies = {
+		prefabricated_construction
+	}
+
+	state_modifiers = {
+		workforce_scaled = {
+			state_greenhouse_gas_emissions_add = 14.00 # AUTO-GENERATED: industrial emissions
+			state_pollution_generation_add = 25
+		}
+	}
+
+	building_modifiers = {
+		workforce_scaled = {
+			# Input goods
+			goods_input_iron_add = 220                           # Price:   40, Total cost:  8800.0 (74.58%)
+			goods_input_coal_add = 70                            # Price:   30, Total cost:  2100.0 (17.80%)
+			goods_input_electricity_add = 30                     # Price:   30, Total cost:   900.0 (7.63%)
+			# Output goods
+			goods_output_steel_add = 330                         # Price:   50, Total cost: 16500.0 (100.00%)
+			# Total input cost: 11800.0
+			# Total output cost: 16500.0
+			# Profit: 4700.0
+			# Profit margin: 39.83%
+			# Zero profit price multiplier: 0.72
+			# Employment: 4500
+			# Wage breakeven: 1.04
+		}
+
+		level_scaled = {
+			# employment
+			building_employment_laborers_add = 2000
+			building_employment_machinists_add = 1500
+			building_employment_engineers_add = 1000
+		}
+	}
+
+	required_input_goods = electricity
+}
+
+pm_hydrogen_direct_reduction = {
+	texture = "gfx/interface/icons/production_method_icons/electric_arc_process.dds"
+
+	unlocking_technologies = {
+		clean_energy_technologies
+	}
+
+	state_modifiers = {
+		workforce_scaled = {
+			state_pollution_generation_add = 10
+		}
+	}
+
+	building_modifiers = {
+		workforce_scaled = {
+			# Input goods
+			goods_input_iron_add = 180                           # Price:   40, Total cost:  7200.0 (50.00%)
+			goods_input_electricity_add = 240                    # Price:   30, Total cost:  7200.0 (50.00%)
+			# Output goods
+			goods_output_steel_add = 420                         # Price:   50, Total cost: 21000.0 (100.00%)
+			# Total input cost: 14400.0
+			# Total output cost: 21000.0
+			# Profit: 6600.0
+			# Profit margin: 45.83%
+			# Zero profit price multiplier: 0.69
+			# Employment: 4500
+			# Wage breakeven: 1.47
+		}
+
+		level_scaled = {
+			# employment
+			building_employment_laborers_add = 2000
+			building_employment_machinists_add = 1500
+			building_employment_engineers_add = 1000
+		}
+	}
+
+	required_input_goods = electricity
+}
+
 pm_microgravity_alloying = {
 	texture = "gfx/interface/icons/production_method_icons/pm_microgravity_alloying.dds"
 
@@ -6673,6 +6761,87 @@ pm_fusion_torch_reclamation = {
 	required_input_goods = electricity
 }
 
+# Steel automation between vanilla's Rotary Valve Engine (era 3) and Bespoke Alloys
+# (era 13). Continuous Casting cuts Rotary Valve's laborers, which every base method
+# has, and saves metal: slabs cast straight from the furnace lose less than ingots
+# cropped and reheated. Computerized Process Control also cuts machinists, so it skips
+# Microgravity Alloying and Fusion Torch Reclamation, which hire none.
+pm_continuous_casting = {
+	texture = "gfx/interface/icons/production_method_icons/pm_continuous_processing.dds"
+
+	unlocking_technologies = {
+		modern_tools
+	}
+
+	building_modifiers = {
+		workforce_scaled = {
+			# Input goods
+			goods_input_tools_add = 5                            # Price:   40, Total cost:   200.0 (200.00%)
+			goods_input_electricity_add = 10                     # Price:   30, Total cost:   300.0 (300.00%)
+			goods_input_iron_add = -10                           # Price:   40, Total cost:  -400.0 (-400.00%)
+			# Output goods
+			# Total input cost: 100.0
+			# Total output cost: 0
+			# Profit: -100.0
+			# Profit margin: -100.00%
+			# Zero profit price multiplier: 0.00
+			# Employment: -2000
+			# Wage breakeven: 0.05
+		}
+
+		level_scaled = {
+			building_employment_laborers_add = -2000
+		}
+	}
+
+	required_input_goods = electricity
+}
+
+pm_computerized_process_control = {
+	texture = "gfx/interface/icons/production_method_icons/pm_advanced_process_control.dds"
+
+	unlocking_technologies = {
+		microprocessor
+	}
+
+	# Gated to base PMs that employ enough to keep employment non-negative (pm_employment_audit)
+	unlocking_production_methods = {
+		pm_blister_steel_process
+		pm_bessemer_process
+		pm_open_hearth_process
+		pm_electric_arc_process
+		pm_aluminum_substitution
+		pm_chromium_substitution
+		pm_basic_oxygen_steelmaking
+		pm_hydrogen_direct_reduction
+	}
+
+	building_modifiers = {
+		workforce_scaled = {
+			# Input goods
+			goods_input_tools_add = 5                            # Price:   40, Total cost:   200.0 (30.77%)
+			goods_input_electricity_add = 15                     # Price:   30, Total cost:   450.0 (69.23%)
+			goods_input_electronic_components_add = 5            # Price:   80, Total cost:   400.0 (61.54%)
+			goods_input_iron_add = -10                           # Price:   40, Total cost:  -400.0 (-61.54%)
+			# Output goods
+			# Total input cost: 650.0
+			# Total output cost: 0
+			# Profit: -650.0
+			# Profit margin: -100.00%
+			# Zero profit price multiplier: 0.00
+			# Employment: -2500
+			# Wage breakeven: 0.26
+		}
+
+		level_scaled = {
+			building_employment_laborers_add = -2000
+			building_employment_machinists_add = -500
+		}
+	}
+
+	required_input_goods = electricity
+}
+
 pm_bespoke_alloys = {
 	texture = "gfx/interface/icons/production_method_icons/chrome.dds"
 
@@ -6685,6 +6854,8 @@ pm_bespoke_alloys = {
 		pm_electric_arc_process
 		pm_aluminum_substitution
 		pm_chromium_substitution
+		pm_basic_oxygen_steelmaking
+		pm_hydrogen_direct_reduction
 		pm_microgravity_alloying
 		pm_fusion_torch_reclamation
 	}

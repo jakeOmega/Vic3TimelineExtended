@@ -378,7 +378,7 @@ te_pa_gen_assess = {
 		set_variable = { name = te_pa_g_f_collectivizable value = 1 }
 		set_variable = { name = te_pa_g_f_rm_industry_banned value = 1 }
 		set_variable = { name = te_pa_g_f_rm_extraction_economy value = 1 }
-		set_variable = { name = te_pa_g_tech_count value = 29 }
+		set_variable = { name = te_pa_g_tech_count value = 31 }
 		te_pa_gen_tech_check = { TECH = atmospheric_engine N = 19 R = 37 }
 		te_pa_gen_tech_check = { TECH = bessemer_process N = 25 R = 51 }
 		te_pa_gen_tech_check = { TECH = nitroglycerin N = 108 R = 241 }
@@ -397,8 +397,10 @@ te_pa_gen_assess = {
 		te_pa_gen_tech_check = { TECH = stainless_steel_mass_production N = 145 R = 325 }
 		te_pa_gen_tech_check = { TECH = mainframe_computers N = 86 R = 190 }
 		te_pa_gen_tech_check = { TECH = pollution_control N = 118 R = 265 }
+		te_pa_gen_tech_check = { TECH = prefabricated_construction N = 120 R = 274 }
 		te_pa_gen_tech_check = { TECH = transistors N = 159 R = 350 }
 		te_pa_gen_tech_check = { TECH = cellular_networks N = 34 R = 64 }
+		te_pa_gen_tech_check = { TECH = microprocessor N = 92 R = 204 }
 		te_pa_gen_tech_check = { TECH = robotics N = 133 R = 297 }
 		te_pa_gen_tech_check = { TECH = clean_energy_technologies N = 36 R = 74 }
 		te_pa_gen_tech_check = { TECH = carbon_capture_and_storage N = 33 R = 62 }
@@ -557,7 +559,7 @@ te_pa_gen_assess = {
 		set_variable = { name = te_pa_g_f_collectivizable value = 1 }
 		set_variable = { name = te_pa_g_f_rm_industry_banned value = 1 }
 		set_variable = { name = te_pa_g_f_rm_extraction_economy value = 1 }
-		set_variable = { name = te_pa_g_tech_count value = 31 }
+		set_variable = { name = te_pa_g_tech_count value = 33 }
 		te_pa_gen_tech_check = { TECH = artillery N = 17 R = 35 }
 		te_pa_gen_tech_check = { TECH = steelworking N = 150 R = 332 }
 		te_pa_gen_tech_check = { TECH = bessemer_process N = 25 R = 51 }
@@ -577,7 +579,9 @@ te_pa_gen_assess = {
 		te_pa_gen_tech_check = { TECH = stainless_steel_mass_production N = 145 R = 325 }
 		te_pa_gen_tech_check = { TECH = laser_technology N = 83 R = 182 }
 		te_pa_gen_tech_check = { TECH = pollution_control N = 118 R = 265 }
+		te_pa_gen_tech_check = { TECH = prefabricated_construction N = 120 R = 274 }
 		te_pa_gen_tech_check = { TECH = advanced_assembly_lines N = 2 R = 8 }
+		te_pa_gen_tech_check = { TECH = microprocessor N = 92 R = 204 }
 		te_pa_gen_tech_check = { TECH = precision_guided_munitions N = 119 R = 272 }
 		te_pa_gen_tech_check = { TECH = robotics N = 133 R = 297 }
 		te_pa_gen_tech_check = { TECH = clean_energy_technologies N = 36 R = 74 }
@@ -2247,15 +2251,18 @@ te_pa_gen_assess = {
 		set_variable = { name = te_pa_g_f_collectivizable value = 1 }
 		set_variable = { name = te_pa_g_f_rm_industry_banned value = 1 }
 		set_variable = { name = te_pa_g_f_rm_extraction_economy value = 1 }
-		set_variable = { name = te_pa_g_tech_count value = 14 }
+		set_variable = { name = te_pa_g_tech_count value = 17 }
 		te_pa_gen_tech_check = { TECH = bessemer_process N = 25 R = 51 }
 		te_pa_gen_tech_check = { TECH = watertube_boiler N = 167 R = 366 }
 		te_pa_gen_tech_check = { TECH = open_hearth_process N = 110 R = 246 }
 		te_pa_gen_tech_check = { TECH = rotary_valve_engine N = 135 R = 300 }
 		te_pa_gen_tech_check = { TECH = electric_arc_process N = 56 R = 119 }
 		te_pa_gen_tech_check = { TECH = aluminum_mass_production N = 10 R = 19 }
+		te_pa_gen_tech_check = { TECH = modern_tools N = 101 R = 222 }
 		te_pa_gen_tech_check = { TECH = stainless_steel_mass_production N = 145 R = 325 }
 		te_pa_gen_tech_check = { TECH = pollution_control N = 118 R = 265 }
+		te_pa_gen_tech_check = { TECH = prefabricated_construction N = 120 R = 274 }
+		te_pa_gen_tech_check = { TECH = microprocessor N = 92 R = 204 }
 		te_pa_gen_tech_check = { TECH = clean_energy_technologies N = 36 R = 74 }
 		te_pa_gen_tech_check = { TECH = carbon_capture_and_storage N = 33 R = 62 }
 		te_pa_gen_tech_check = { TECH = modern_material_science N = 97 R = 216 }
@@ -2887,7 +2894,7 @@ te_pa_gen_assess = {
 		set_variable = { name = te_pa_g_f_collectivizable value = 1 }
 		set_variable = { name = te_pa_g_f_rm_industry_banned value = 1 }
 		set_variable = { name = te_pa_g_f_rm_extraction_economy value = 1 }
-		set_variable = { name = te_pa_g_tech_count value = 29 }
+		set_variable = { name = te_pa_g_tech_count value = 31 }
 		te_pa_gen_tech_check = { TECH = atmospheric_engine N = 19 R = 37 }
 		te_pa_gen_tech_check = { TECH = bessemer_process N = 25 R = 51 }
 		te_pa_gen_tech_check = { TECH = nitroglycerin N = 108 R = 241 }
@@ -2906,8 +2913,10 @@ te_pa_gen_assess = {
 		te_pa_gen_tech_check = { TECH = stainless_steel_mass_production N = 145 R = 325 }
 		te_pa_gen_tech_check = { TECH = mainframe_computers N = 86 R = 190 }
 		te_pa_gen_tech_check = { TECH = pollution_control N = 118 R = 265 }
+		te_pa_gen_tech_check = { TECH = prefabricated_construction N = 120 R = 274 }
 		te_pa_gen_tech_check = { TECH = transistors N = 159 R = 350 }
 		te_pa_gen_tech_check = { TECH = cellular_networks N = 34 R = 64 }
+		te_pa_gen_tech_check = { TECH = microprocessor N = 92 R = 204 }
 		te_pa_gen_tech_check = { TECH = robotics N = 133 R = 297 }
 		te_pa_gen_tech_check = { TECH = clean_energy_technologies N = 36 R = 74 }
 		te_pa_gen_tech_check = { TECH = carbon_capture_and_storage N = 33 R = 62 }
@@ -4241,7 +4250,7 @@ te_pa_gen_assess = {
 		set_variable = { name = te_pa_g_f_collectivizable value = 1 }
 		set_variable = { name = te_pa_g_f_rm_industry_banned value = 1 }
 		set_variable = { name = te_pa_g_f_rm_extraction_economy value = 1 }
-		set_variable = { name = te_pa_g_tech_count value = 29 }
+		set_variable = { name = te_pa_g_tech_count value = 31 }
 		te_pa_gen_tech_check = { TECH = atmospheric_engine N = 19 R = 37 }
 		te_pa_gen_tech_check = { TECH = bessemer_process N = 25 R = 51 }
 		te_pa_gen_tech_check = { TECH = nitroglycerin N = 108 R = 241 }
@@ -4260,8 +4269,10 @@ te_pa_gen_assess = {
 		te_pa_gen_tech_check = { TECH = stainless_steel_mass_production N = 145 R = 325 }
 		te_pa_gen_tech_check = { TECH = mainframe_computers N = 86 R = 190 }
 		te_pa_gen_tech_check = { TECH = pollution_control N = 118 R = 265 }
+		te_pa_gen_tech_check = { TECH = prefabricated_construction N = 120 R = 274 }
 		te_pa_gen_tech_check = { TECH = transistors N = 159 R = 350 }
 		te_pa_gen_tech_check = { TECH = cellular_networks N = 34 R = 64 }
+		te_pa_gen_tech_check = { TECH = microprocessor N = 92 R = 204 }
 		te_pa_gen_tech_check = { TECH = robotics N = 133 R = 297 }
 		te_pa_gen_tech_check = { TECH = clean_energy_technologies N = 36 R = 74 }
 		te_pa_gen_tech_check = { TECH = carbon_capture_and_storage N = 33 R = 62 }
@@ -5321,7 +5332,7 @@ te_pa_gen_assess = {
 		set_variable = { name = te_pa_g_f_collectivizable value = 1 }
 		set_variable = { name = te_pa_g_f_rm_industry_banned value = 1 }
 		set_variable = { name = te_pa_g_f_rm_extraction_economy value = 1 }
-		set_variable = { name = te_pa_g_tech_count value = 29 }
+		set_variable = { name = te_pa_g_tech_count value = 31 }
 		te_pa_gen_tech_check = { TECH = atmospheric_engine N = 19 R = 37 }
 		te_pa_gen_tech_check = { TECH = bessemer_process N = 25 R = 51 }
 		te_pa_gen_tech_check = { TECH = nitroglycerin N = 108 R = 241 }
@@ -5340,8 +5351,10 @@ te_pa_gen_assess = {
 		te_pa_gen_tech_check = { TECH = stainless_steel_mass_production N = 145 R = 325 }
 		te_pa_gen_tech_check = { TECH = mainframe_computers N = 86 R = 190 }
 		te_pa_gen_tech_check = { TECH = pollution_control N = 118 R = 265 }
+		te_pa_gen_tech_check = { TECH = prefabricated_construction N = 120 R = 274 }
 		te_pa_gen_tech_check = { TECH = transistors N = 159 R = 350 }
 		te_pa_gen_tech_check = { TECH = cellular_networks N = 34 R = 64 }
+		te_pa_gen_tech_check = { TECH = microprocessor N = 92 R = 204 }
 		te_pa_gen_tech_check = { TECH = robotics N = 133 R = 297 }
 		te_pa_gen_tech_check = { TECH = clean_energy_technologies N = 36 R = 74 }
 		te_pa_gen_tech_check = { TECH = carbon_capture_and_storage N = 33 R = 62 }
@@ -5378,7 +5391,7 @@ te_pa_gen_assess = {
 		set_variable = { name = te_pa_g_f_collectivizable value = 1 }
 		set_variable = { name = te_pa_g_f_rm_industry_banned value = 1 }
 		set_variable = { name = te_pa_g_f_rm_extraction_economy value = 1 }
-		set_variable = { name = te_pa_g_tech_count value = 29 }
+		set_variable = { name = te_pa_g_tech_count value = 31 }
 		te_pa_gen_tech_check = { TECH = atmospheric_engine N = 19 R = 37 }
 		te_pa_gen_tech_check = { TECH = bessemer_process N = 25 R = 51 }
 		te_pa_gen_tech_check = { TECH = nitroglycerin N = 108 R = 241 }
@@ -5397,8 +5410,10 @@ te_pa_gen_assess = {
 		te_pa_gen_tech_check = { TECH = stainless_steel_mass_production N = 145 R = 325 }
 		te_pa_gen_tech_check = { TECH = mainframe_computers N = 86 R = 190 }
 		te_pa_gen_tech_check = { TECH = pollution_control N = 118 R = 265 }
+		te_pa_gen_tech_check = { TECH = prefabricated_construction N = 120 R = 274 }
 		te_pa_gen_tech_check = { TECH = transistors N = 159 R = 350 }
 		te_pa_gen_tech_check = { TECH = cellular_networks N = 34 R = 64 }
+		te_pa_gen_tech_check = { TECH = microprocessor N = 92 R = 204 }
 		te_pa_gen_tech_check = { TECH = robotics N = 133 R = 297 }
 		te_pa_gen_tech_check = { TECH = clean_energy_technologies N = 36 R = 74 }
 		te_pa_gen_tech_check = { TECH = carbon_capture_and_storage N = 33 R = 62 }
@@ -6515,7 +6530,7 @@ te_pa_gen_assess = {
 		set_variable = { name = te_pa_g_f_collectivizable value = 1 }
 		set_variable = { name = te_pa_g_f_rm_industry_banned value = 1 }
 		set_variable = { name = te_pa_g_f_rm_extraction_economy value = 1 }
-		set_variable = { name = te_pa_g_tech_count value = 29 }
+		set_variable = { name = te_pa_g_tech_count value = 31 }
 		te_pa_gen_tech_check = { TECH = atmospheric_engine N = 19 R = 37 }
 		te_pa_gen_tech_check = { TECH = bessemer_process N = 25 R = 51 }
 		te_pa_gen_tech_check = { TECH = nitroglycerin N = 108 R = 241 }
@@ -6534,8 +6549,10 @@ te_pa_gen_assess = {
 		te_pa_gen_tech_check = { TECH = stainless_steel_mass_production N = 145 R = 325 }
 		te_pa_gen_tech_check = { TECH = mainframe_computers N = 86 R = 190 }
 		te_pa_gen_tech_check = { TECH = pollution_control N = 118 R = 265 }
+		te_pa_gen_tech_check = { TECH = prefabricated_construction N = 120 R = 274 }
 		te_pa_gen_tech_check = { TECH = transistors N = 159 R = 350 }
 		te_pa_gen_tech_check = { TECH = cellular_networks N = 34 R = 64 }
+		te_pa_gen_tech_check = { TECH = microprocessor N = 92 R = 204 }
 		te_pa_gen_tech_check = { TECH = robotics N = 133 R = 297 }
 		te_pa_gen_tech_check = { TECH = clean_energy_technologies N = 36 R = 74 }
 		te_pa_gen_tech_check = { TECH = carbon_capture_and_storage N = 33 R = 62 }
@@ -7177,7 +7194,7 @@ te_pa_gen_assess = {
 		set_variable = { name = te_pa_g_f_collectivizable value = 1 }
 		set_variable = { name = te_pa_g_f_rm_industry_banned value = 1 }
 		set_variable = { name = te_pa_g_f_rm_extraction_economy value = 1 }
-		set_variable = { name = te_pa_g_tech_count value = 20 }
+		set_variable = { name = te_pa_g_tech_count value = 23 }
 		te_pa_gen_tech_check = { TECH = bessemer_process N = 25 R = 51 }
 		te_pa_gen_tech_check = { TECH = screw_frigate N = 137 R = 304 }
 		te_pa_gen_tech_check = { TECH = watertube_boiler N = 167 R = 366 }
@@ -7188,9 +7205,12 @@ te_pa_gen_assess = {
 		te_pa_gen_tech_check = { TECH = arc_welding N = 14 R = 30 }
 		te_pa_gen_tech_check = { TECH = aluminum_mass_production N = 10 R = 19 }
 		te_pa_gen_tech_check = { TECH = modern_management_techniques N = 96 R = 215 }
+		te_pa_gen_tech_check = { TECH = modern_tools N = 101 R = 222 }
 		te_pa_gen_tech_check = { TECH = stainless_steel_mass_production N = 145 R = 325 }
 		te_pa_gen_tech_check = { TECH = advanced_submarine_technology N = 7 R = 15 }
 		te_pa_gen_tech_check = { TECH = pollution_control N = 118 R = 265 }
+		te_pa_gen_tech_check = { TECH = prefabricated_construction N = 120 R = 274 }
+		te_pa_gen_tech_check = { TECH = microprocessor N = 92 R = 204 }
 		te_pa_gen_tech_check = { TECH = robotics N = 133 R = 297 }
 		te_pa_gen_tech_check = { TECH = clean_energy_technologies N = 36 R = 74 }
 		te_pa_gen_tech_check = { TECH = carbon_capture_and_storage N = 33 R = 62 }
@@ -7226,7 +7246,7 @@ te_pa_gen_assess = {
 		set_variable = { name = te_pa_g_f_collectivizable value = 1 }
 		set_variable = { name = te_pa_g_f_rm_industry_banned value = 1 }
 		set_variable = { name = te_pa_g_f_rm_extraction_economy value = 1 }
-		set_variable = { name = te_pa_g_tech_count value = 29 }
+		set_variable = { name = te_pa_g_tech_count value = 31 }
 		te_pa_gen_tech_check = { TECH = steelworking N = 150 R = 332 }
 		te_pa_gen_tech_check = { TECH = bessemer_process N = 25 R = 51 }
 		te_pa_gen_tech_check = { TECH = mechanical_tools N = 89 R = 199 }
@@ -7244,7 +7264,9 @@ te_pa_gen_assess = {
 		te_pa_gen_tech_check = { TECH = stainless_steel_mass_production N = 145 R = 325 }
 		te_pa_gen_tech_check = { TECH = laser_technology N = 83 R = 182 }
 		te_pa_gen_tech_check = { TECH = pollution_control N = 118 R = 265 }
+		te_pa_gen_tech_check = { TECH = prefabricated_construction N = 120 R = 274 }
 		te_pa_gen_tech_check = { TECH = advanced_assembly_lines N = 2 R = 8 }
+		te_pa_gen_tech_check = { TECH = microprocessor N = 92 R = 204 }
 		te_pa_gen_tech_check = { TECH = robotics N = 133 R = 297 }
 		te_pa_gen_tech_check = { TECH = clean_energy_technologies N = 36 R = 74 }
 		te_pa_gen_tech_check = { TECH = carbon_capture_and_storage N = 33 R = 62 }
@@ -7329,7 +7351,7 @@ te_pa_gen_assess = {
 		set_variable = { name = te_pa_g_f_collectivizable value = 1 }
 		set_variable = { name = te_pa_g_f_rm_industry_banned value = 1 }
 		set_variable = { name = te_pa_g_f_rm_extraction_economy value = 1 }
-		set_variable = { name = te_pa_g_tech_count value = 29 }
+		set_variable = { name = te_pa_g_tech_count value = 31 }
 		te_pa_gen_tech_check = { TECH = atmospheric_engine N = 19 R = 37 }
 		te_pa_gen_tech_check = { TECH = bessemer_process N = 25 R = 51 }
 		te_pa_gen_tech_check = { TECH = nitroglycerin N = 108 R = 241 }
@@ -7348,8 +7370,10 @@ te_pa_gen_assess = {
 		te_pa_gen_tech_check = { TECH = stainless_steel_mass_production N = 145 R = 325 }
 		te_pa_gen_tech_check = { TECH = mainframe_computers N = 86 R = 190 }
 		te_pa_gen_tech_check = { TECH = pollution_control N = 118 R = 265 }
+		te_pa_gen_tech_check = { TECH = prefabricated_construction N = 120 R = 274 }
 		te_pa_gen_tech_check = { TECH = transistors N = 159 R = 350 }
 		te_pa_gen_tech_check = { TECH = cellular_networks N = 34 R = 64 }
+		te_pa_gen_tech_check = { TECH = microprocessor N = 92 R = 204 }
 		te_pa_gen_tech_check = { TECH = robotics N = 133 R = 297 }
 		te_pa_gen_tech_check = { TECH = clean_energy_technologies N = 36 R = 74 }
 		te_pa_gen_tech_check = { TECH = carbon_capture_and_storage N = 33 R = 62 }
@@ -7428,15 +7452,18 @@ te_pa_gen_assess = {
 		set_variable = { name = te_pa_g_f_collectivizable value = 1 }
 		set_variable = { name = te_pa_g_f_rm_industry_banned value = 1 }
 		set_variable = { name = te_pa_g_f_rm_extraction_economy value = 1 }
-		set_variable = { name = te_pa_g_tech_count value = 14 }
+		set_variable = { name = te_pa_g_tech_count value = 17 }
 		te_pa_gen_tech_check = { TECH = bessemer_process N = 25 R = 51 }
 		te_pa_gen_tech_check = { TECH = watertube_boiler N = 167 R = 366 }
 		te_pa_gen_tech_check = { TECH = open_hearth_process N = 110 R = 246 }
 		te_pa_gen_tech_check = { TECH = rotary_valve_engine N = 135 R = 300 }
 		te_pa_gen_tech_check = { TECH = electric_arc_process N = 56 R = 119 }
 		te_pa_gen_tech_check = { TECH = aluminum_mass_production N = 10 R = 19 }
+		te_pa_gen_tech_check = { TECH = modern_tools N = 101 R = 222 }
 		te_pa_gen_tech_check = { TECH = stainless_steel_mass_production N = 145 R = 325 }
 		te_pa_gen_tech_check = { TECH = pollution_control N = 118 R = 265 }
+		te_pa_gen_tech_check = { TECH = prefabricated_construction N = 120 R = 274 }
+		te_pa_gen_tech_check = { TECH = microprocessor N = 92 R = 204 }
 		te_pa_gen_tech_check = { TECH = clean_energy_technologies N = 36 R = 74 }
 		te_pa_gen_tech_check = { TECH = carbon_capture_and_storage N = 33 R = 62 }
 		te_pa_gen_tech_check = { TECH = modern_material_science N = 97 R = 216 }
@@ -7887,7 +7914,7 @@ te_pa_gen_assess = {
 		set_variable = { name = te_pa_g_f_collectivizable value = 1 }
 		set_variable = { name = te_pa_g_f_rm_industry_banned value = 1 }
 		set_variable = { name = te_pa_g_f_rm_extraction_economy value = 1 }
-		set_variable = { name = te_pa_g_tech_count value = 29 }
+		set_variable = { name = te_pa_g_tech_count value = 32 }
 		te_pa_gen_tech_check = { TECH = artillery N = 17 R = 35 }
 		te_pa_gen_tech_check = { TECH = bessemer_process N = 25 R = 51 }
 		te_pa_gen_tech_check = { TECH = shell_gun N = 139 R = 313 }
@@ -7900,12 +7927,15 @@ te_pa_gen_assess = {
 		te_pa_gen_tech_check = { TECH = conveyors N = 45 R = 90 }
 		te_pa_gen_tech_check = { TECH = electric_arc_process N = 56 R = 119 }
 		te_pa_gen_tech_check = { TECH = aluminum_mass_production N = 10 R = 19 }
+		te_pa_gen_tech_check = { TECH = modern_tools N = 101 R = 222 }
 		te_pa_gen_tech_check = { TECH = rocketry N = 134 R = 298 }
 		te_pa_gen_tech_check = { TECH = semiautomatic_rifle N = 138 R = 310 }
 		te_pa_gen_tech_check = { TECH = stainless_steel_mass_production N = 145 R = 325 }
 		te_pa_gen_tech_check = { TECH = integrated_circuits N = 78 R = 163 }
 		te_pa_gen_tech_check = { TECH = pollution_control N = 118 R = 265 }
+		te_pa_gen_tech_check = { TECH = prefabricated_construction N = 120 R = 274 }
 		te_pa_gen_tech_check = { TECH = advanced_assembly_lines N = 2 R = 8 }
+		te_pa_gen_tech_check = { TECH = microprocessor N = 92 R = 204 }
 		te_pa_gen_tech_check = { TECH = precision_guided_munitions N = 119 R = 272 }
 		te_pa_gen_tech_check = { TECH = clean_energy_technologies N = 36 R = 74 }
 		te_pa_gen_tech_check = { TECH = network_centric_warfare N = 105 R = 238 }
@@ -7945,7 +7975,7 @@ te_pa_gen_assess = {
 		set_variable = { name = te_pa_g_f_collectivizable value = 1 }
 		set_variable = { name = te_pa_g_f_rm_industry_banned value = 1 }
 		set_variable = { name = te_pa_g_f_rm_extraction_economy value = 1 }
-		set_variable = { name = te_pa_g_tech_count value = 29 }
+		set_variable = { name = te_pa_g_tech_count value = 32 }
 		te_pa_gen_tech_check = { TECH = artillery N = 17 R = 35 }
 		te_pa_gen_tech_check = { TECH = bessemer_process N = 25 R = 51 }
 		te_pa_gen_tech_check = { TECH = rifling N = 132 R = 296 }
@@ -7960,11 +7990,14 @@ te_pa_gen_assess = {
 		te_pa_gen_tech_check = { TECH = conveyors N = 45 R = 90 }
 		te_pa_gen_tech_check = { TECH = electric_arc_process N = 56 R = 119 }
 		te_pa_gen_tech_check = { TECH = aluminum_mass_production N = 10 R = 19 }
+		te_pa_gen_tech_check = { TECH = modern_tools N = 101 R = 222 }
 		te_pa_gen_tech_check = { TECH = rocketry N = 134 R = 298 }
 		te_pa_gen_tech_check = { TECH = semiautomatic_rifle N = 138 R = 310 }
 		te_pa_gen_tech_check = { TECH = stainless_steel_mass_production N = 145 R = 325 }
 		te_pa_gen_tech_check = { TECH = pollution_control N = 118 R = 265 }
+		te_pa_gen_tech_check = { TECH = prefabricated_construction N = 120 R = 274 }
 		te_pa_gen_tech_check = { TECH = advanced_assembly_lines N = 2 R = 8 }
+		te_pa_gen_tech_check = { TECH = microprocessor N = 92 R = 204 }
 		te_pa_gen_tech_check = { TECH = precision_guided_munitions N = 119 R = 272 }
 		te_pa_gen_tech_check = { TECH = clean_energy_technologies N = 36 R = 74 }
 		te_pa_gen_tech_check = { TECH = network_centric_warfare N = 105 R = 238 }
@@ -8103,7 +8136,7 @@ te_pa_gen_assess = {
 		set_variable = { name = te_pa_g_f_collectivizable value = 1 }
 		set_variable = { name = te_pa_g_f_rm_industry_banned value = 1 }
 		set_variable = { name = te_pa_g_f_rm_extraction_economy value = 1 }
-		set_variable = { name = te_pa_g_tech_count value = 37 }
+		set_variable = { name = te_pa_g_tech_count value = 39 }
 		te_pa_gen_tech_check = { TECH = steelworking N = 150 R = 332 }
 		te_pa_gen_tech_check = { TECH = atmospheric_engine N = 19 R = 37 }
 		te_pa_gen_tech_check = { TECH = bessemer_process N = 25 R = 51 }
@@ -8127,9 +8160,11 @@ te_pa_gen_assess = {
 		te_pa_gen_tech_check = { TECH = laser_technology N = 83 R = 182 }
 		te_pa_gen_tech_check = { TECH = mainframe_computers N = 86 R = 190 }
 		te_pa_gen_tech_check = { TECH = pollution_control N = 118 R = 265 }
+		te_pa_gen_tech_check = { TECH = prefabricated_construction N = 120 R = 274 }
 		te_pa_gen_tech_check = { TECH = transistors N = 159 R = 350 }
 		te_pa_gen_tech_check = { TECH = advanced_assembly_lines N = 2 R = 8 }
 		te_pa_gen_tech_check = { TECH = cellular_networks N = 34 R = 64 }
+		te_pa_gen_tech_check = { TECH = microprocessor N = 92 R = 204 }
 		te_pa_gen_tech_check = { TECH = robotics N = 133 R = 297 }
 		te_pa_gen_tech_check = { TECH = clean_energy_technologies N = 36 R = 74 }
 		te_pa_gen_tech_check = { TECH = carbon_capture_and_storage N = 33 R = 62 }
@@ -8383,7 +8418,7 @@ te_pa_gen_assess = {
 		set_variable = { name = te_pa_g_f_collectivizable value = 1 }
 		set_variable = { name = te_pa_g_f_rm_industry_banned value = 1 }
 		set_variable = { name = te_pa_g_f_rm_extraction_economy value = 1 }
-		set_variable = { name = te_pa_g_tech_count value = 23 }
+		set_variable = { name = te_pa_g_tech_count value = 26 }
 		te_pa_gen_tech_check = { TECH = bessemer_process N = 25 R = 51 }
 		te_pa_gen_tech_check = { TECH = watertube_boiler N = 167 R = 366 }
 		te_pa_gen_tech_check = { TECH = open_hearth_process N = 110 R = 246 }
@@ -8394,9 +8429,12 @@ te_pa_gen_assess = {
 		te_pa_gen_tech_check = { TECH = compression_ignition N = 40 R = 81 }
 		te_pa_gen_tech_check = { TECH = aluminum_mass_production N = 10 R = 19 }
 		te_pa_gen_tech_check = { TECH = modern_automotive_technology N = 94 R = 212 }
+		te_pa_gen_tech_check = { TECH = modern_tools N = 101 R = 222 }
 		te_pa_gen_tech_check = { TECH = stainless_steel_mass_production N = 145 R = 325 }
 		te_pa_gen_tech_check = { TECH = pollution_control N = 118 R = 265 }
+		te_pa_gen_tech_check = { TECH = prefabricated_construction N = 120 R = 274 }
 		te_pa_gen_tech_check = { TECH = advanced_assembly_lines N = 2 R = 8 }
+		te_pa_gen_tech_check = { TECH = microprocessor N = 92 R = 204 }
 		te_pa_gen_tech_check = { TECH = robotics N = 133 R = 297 }
 		te_pa_gen_tech_check = { TECH = clean_energy_technologies N = 36 R = 74 }
 		te_pa_gen_tech_check = { TECH = carbon_capture_and_storage N = 33 R = 62 }
@@ -8435,7 +8473,7 @@ te_pa_gen_assess = {
 		set_variable = { name = te_pa_g_f_collectivizable value = 1 }
 		set_variable = { name = te_pa_g_f_rm_industry_banned value = 1 }
 		set_variable = { name = te_pa_g_f_rm_extraction_economy value = 1 }
-		set_variable = { name = te_pa_g_tech_count value = 30 }
+		set_variable = { name = te_pa_g_tech_count value = 33 }
 		te_pa_gen_tech_check = { TECH = bessemer_process N = 25 R = 51 }
 		te_pa_gen_tech_check = { TECH = watertube_boiler N = 167 R = 366 }
 		te_pa_gen_tech_check = { TECH = dynamite N = 53 R = 115 }
@@ -8447,12 +8485,15 @@ te_pa_gen_assess = {
 		te_pa_gen_tech_check = { TECH = mobile_armor N = 93 R = 211 }
 		te_pa_gen_tech_check = { TECH = aluminum_mass_production N = 10 R = 19 }
 		te_pa_gen_tech_check = { TECH = modern_automotive_technology N = 94 R = 212 }
+		te_pa_gen_tech_check = { TECH = modern_tools N = 101 R = 222 }
 		te_pa_gen_tech_check = { TECH = semiautomatic_rifle N = 138 R = 310 }
 		te_pa_gen_tech_check = { TECH = stainless_steel_mass_production N = 145 R = 325 }
 		te_pa_gen_tech_check = { TECH = integrated_circuits N = 78 R = 163 }
 		te_pa_gen_tech_check = { TECH = pollution_control N = 118 R = 265 }
+		te_pa_gen_tech_check = { TECH = prefabricated_construction N = 120 R = 274 }
 		te_pa_gen_tech_check = { TECH = advanced_assembly_lines N = 2 R = 8 }
 		te_pa_gen_tech_check = { TECH = advanced_materials_armor N = 4 R = 11 }
+		te_pa_gen_tech_check = { TECH = microprocessor N = 92 R = 204 }
 		te_pa_gen_tech_check = { TECH = robotics N = 133 R = 297 }
 		te_pa_gen_tech_check = { TECH = clean_energy_technologies N = 36 R = 74 }
 		te_pa_gen_tech_check = { TECH = network_centric_warfare N = 105 R = 238 }
@@ -9918,7 +9959,7 @@ te_pa_gen_assess = {
 		set_variable = { name = te_pa_g_f_collectivizable value = 1 }
 		set_variable = { name = te_pa_g_f_rm_industry_banned value = 1 }
 		set_variable = { name = te_pa_g_f_rm_extraction_economy value = 1 }
-		set_variable = { name = te_pa_g_tech_count value = 29 }
+		set_variable = { name = te_pa_g_tech_count value = 31 }
 		te_pa_gen_tech_check = { TECH = atmospheric_engine N = 19 R = 37 }
 		te_pa_gen_tech_check = { TECH = bessemer_process N = 25 R = 51 }
 		te_pa_gen_tech_check = { TECH = nitroglycerin N = 108 R = 241 }
@@ -9937,8 +9978,10 @@ te_pa_gen_assess = {
 		te_pa_gen_tech_check = { TECH = stainless_steel_mass_production N = 145 R = 325 }
 		te_pa_gen_tech_check = { TECH = mainframe_computers N = 86 R = 190 }
 		te_pa_gen_tech_check = { TECH = pollution_control N = 118 R = 265 }
+		te_pa_gen_tech_check = { TECH = prefabricated_construction N = 120 R = 274 }
 		te_pa_gen_tech_check = { TECH = transistors N = 159 R = 350 }
 		te_pa_gen_tech_check = { TECH = cellular_networks N = 34 R = 64 }
+		te_pa_gen_tech_check = { TECH = microprocessor N = 92 R = 204 }
 		te_pa_gen_tech_check = { TECH = robotics N = 133 R = 297 }
 		te_pa_gen_tech_check = { TECH = clean_energy_technologies N = 36 R = 74 }
 		te_pa_gen_tech_check = { TECH = carbon_capture_and_storage N = 33 R = 62 }
@@ -11210,7 +11253,7 @@ te_pa_gen_assess = {
 		set_variable = { name = te_pa_g_f_collectivizable value = 1 }
 		set_variable = { name = te_pa_g_f_rm_industry_banned value = 1 }
 		set_variable = { name = te_pa_g_f_rm_extraction_economy value = 1 }
-		set_variable = { name = te_pa_g_tech_count value = 37 }
+		set_variable = { name = te_pa_g_tech_count value = 39 }
 		te_pa_gen_tech_check = { TECH = steelworking N = 150 R = 332 }
 		te_pa_gen_tech_check = { TECH = atmospheric_engine N = 19 R = 37 }
 		te_pa_gen_tech_check = { TECH = bessemer_process N = 25 R = 51 }
@@ -11234,9 +11277,11 @@ te_pa_gen_assess = {
 		te_pa_gen_tech_check = { TECH = laser_technology N = 83 R = 182 }
 		te_pa_gen_tech_check = { TECH = mainframe_computers N = 86 R = 190 }
 		te_pa_gen_tech_check = { TECH = pollution_control N = 118 R = 265 }
+		te_pa_gen_tech_check = { TECH = prefabricated_construction N = 120 R = 274 }
 		te_pa_gen_tech_check = { TECH = transistors N = 159 R = 350 }
 		te_pa_gen_tech_check = { TECH = advanced_assembly_lines N = 2 R = 8 }
 		te_pa_gen_tech_check = { TECH = cellular_networks N = 34 R = 64 }
+		te_pa_gen_tech_check = { TECH = microprocessor N = 92 R = 204 }
 		te_pa_gen_tech_check = { TECH = robotics N = 133 R = 297 }
 		te_pa_gen_tech_check = { TECH = clean_energy_technologies N = 36 R = 74 }
 		te_pa_gen_tech_check = { TECH = carbon_capture_and_storage N = 33 R = 62 }
@@ -12158,7 +12203,7 @@ te_pa_gen_assess = {
 		set_variable = { name = te_pa_g_f_collectivizable value = 1 }
 		set_variable = { name = te_pa_g_f_rm_industry_banned value = 1 }
 		set_variable = { name = te_pa_g_f_rm_extraction_economy value = 1 }
-		set_variable = { name = te_pa_g_tech_count value = 30 }
+		set_variable = { name = te_pa_g_tech_count value = 33 }
 		te_pa_gen_tech_check = { TECH = artillery N = 17 R = 35 }
 		te_pa_gen_tech_check = { TECH = bessemer_process N = 25 R = 51 }
 		te_pa_gen_tech_check = { TECH = shell_gun N = 139 R = 313 }
@@ -12173,10 +12218,13 @@ te_pa_gen_assess = {
 		te_pa_gen_tech_check = { TECH = compression_ignition N = 40 R = 81 }
 		te_pa_gen_tech_check = { TECH = aluminum_mass_production N = 10 R = 19 }
 		te_pa_gen_tech_check = { TECH = modern_automotive_technology N = 94 R = 212 }
+		te_pa_gen_tech_check = { TECH = modern_tools N = 101 R = 222 }
 		te_pa_gen_tech_check = { TECH = rocketry N = 134 R = 298 }
 		te_pa_gen_tech_check = { TECH = stainless_steel_mass_production N = 145 R = 325 }
 		te_pa_gen_tech_check = { TECH = pollution_control N = 118 R = 265 }
+		te_pa_gen_tech_check = { TECH = prefabricated_construction N = 120 R = 274 }
 		te_pa_gen_tech_check = { TECH = advanced_assembly_lines N = 2 R = 8 }
+		te_pa_gen_tech_check = { TECH = microprocessor N = 92 R = 204 }
 		te_pa_gen_tech_check = { TECH = precision_guided_munitions N = 119 R = 272 }
 		te_pa_gen_tech_check = { TECH = robotics N = 133 R = 297 }
 		te_pa_gen_tech_check = { TECH = clean_energy_technologies N = 36 R = 74 }
@@ -12215,7 +12263,7 @@ te_pa_gen_assess = {
 		set_variable = { name = te_pa_g_f_collectivizable value = 1 }
 		set_variable = { name = te_pa_g_f_rm_industry_banned value = 1 }
 		set_variable = { name = te_pa_g_f_rm_extraction_economy value = 1 }
-		set_variable = { name = te_pa_g_tech_count value = 20 }
+		set_variable = { name = te_pa_g_tech_count value = 23 }
 		te_pa_gen_tech_check = { TECH = bessemer_process N = 25 R = 51 }
 		te_pa_gen_tech_check = { TECH = screw_frigate N = 137 R = 304 }
 		te_pa_gen_tech_check = { TECH = watertube_boiler N = 167 R = 366 }
@@ -12226,9 +12274,12 @@ te_pa_gen_assess = {
 		te_pa_gen_tech_check = { TECH = arc_welding N = 14 R = 30 }
 		te_pa_gen_tech_check = { TECH = aluminum_mass_production N = 10 R = 19 }
 		te_pa_gen_tech_check = { TECH = modern_management_techniques N = 96 R = 215 }
+		te_pa_gen_tech_check = { TECH = modern_tools N = 101 R = 222 }
 		te_pa_gen_tech_check = { TECH = stainless_steel_mass_production N = 145 R = 325 }
 		te_pa_gen_tech_check = { TECH = advanced_submarine_technology N = 7 R = 15 }
 		te_pa_gen_tech_check = { TECH = pollution_control N = 118 R = 265 }
+		te_pa_gen_tech_check = { TECH = prefabricated_construction N = 120 R = 274 }
+		te_pa_gen_tech_check = { TECH = microprocessor N = 92 R = 204 }
 		te_pa_gen_tech_check = { TECH = robotics N = 133 R = 297 }
 		te_pa_gen_tech_check = { TECH = clean_energy_technologies N = 36 R = 74 }
 		te_pa_gen_tech_check = { TECH = carbon_capture_and_storage N = 33 R = 62 }
@@ -12569,7 +12620,7 @@ te_pa_gen_assess = {
 		set_variable = { name = te_pa_g_f_collectivizable value = 1 }
 		set_variable = { name = te_pa_g_f_rm_industry_banned value = 1 }
 		set_variable = { name = te_pa_g_f_rm_extraction_economy value = 1 }
-		set_variable = { name = te_pa_g_tech_count value = 30 }
+		set_variable = { name = te_pa_g_tech_count value = 33 }
 		te_pa_gen_tech_check = { TECH = artillery N = 17 R = 35 }
 		te_pa_gen_tech_check = { TECH = bessemer_process N = 25 R = 51 }
 		te_pa_gen_tech_check = { TECH = shell_gun N = 139 R = 313 }
@@ -12584,10 +12635,13 @@ te_pa_gen_assess = {
 		te_pa_gen_tech_check = { TECH = compression_ignition N = 40 R = 81 }
 		te_pa_gen_tech_check = { TECH = aluminum_mass_production N = 10 R = 19 }
 		te_pa_gen_tech_check = { TECH = modern_automotive_technology N = 94 R = 212 }
+		te_pa_gen_tech_check = { TECH = modern_tools N = 101 R = 222 }
 		te_pa_gen_tech_check = { TECH = rocketry N = 134 R = 298 }
 		te_pa_gen_tech_check = { TECH = stainless_steel_mass_production N = 145 R = 325 }
 		te_pa_gen_tech_check = { TECH = pollution_control N = 118 R = 265 }
+		te_pa_gen_tech_check = { TECH = prefabricated_construction N = 120 R = 274 }
 		te_pa_gen_tech_check = { TECH = advanced_assembly_lines N = 2 R = 8 }
+		te_pa_gen_tech_check = { TECH = microprocessor N = 92 R = 204 }
 		te_pa_gen_tech_check = { TECH = precision_guided_munitions N = 119 R = 272 }
 		te_pa_gen_tech_check = { TECH = robotics N = 133 R = 297 }
 		te_pa_gen_tech_check = { TECH = clean_energy_technologies N = 36 R = 74 }
@@ -13109,7 +13163,7 @@ te_pa_gen_assess = {
 		set_variable = { name = te_pa_g_f_collectivizable value = 1 }
 		set_variable = { name = te_pa_g_f_rm_industry_banned value = 1 }
 		set_variable = { name = te_pa_g_f_rm_extraction_economy value = 1 }
-		set_variable = { name = te_pa_g_tech_count value = 36 }
+		set_variable = { name = te_pa_g_tech_count value = 38 }
 		te_pa_gen_tech_check = { TECH = atmospheric_engine N = 19 R = 37 }
 		te_pa_gen_tech_check = { TECH = bessemer_process N = 25 R = 51 }
 		te_pa_gen_tech_check = { TECH = nitroglycerin N = 108 R = 241 }
@@ -13132,8 +13186,10 @@ te_pa_gen_assess = {
 		te_pa_gen_tech_check = { TECH = mainframe_computers N = 86 R = 190 }
 		te_pa_gen_tech_check = { TECH = plastic_mass_production N = 116 R = 261 }
 		te_pa_gen_tech_check = { TECH = pollution_control N = 118 R = 265 }
+		te_pa_gen_tech_check = { TECH = prefabricated_construction N = 120 R = 274 }
 		te_pa_gen_tech_check = { TECH = transistors N = 159 R = 350 }
 		te_pa_gen_tech_check = { TECH = cellular_networks N = 34 R = 64 }
+		te_pa_gen_tech_check = { TECH = microprocessor N = 92 R = 204 }
 		te_pa_gen_tech_check = { TECH = robotics N = 133 R = 297 }
 		te_pa_gen_tech_check = { TECH = clean_energy_technologies N = 36 R = 74 }
 		te_pa_gen_tech_check = { TECH = hydraulic_fracturing N = 76 R = 156 }
@@ -13251,7 +13307,7 @@ te_pa_gen_assess = {
 		set_variable = { name = te_pa_g_f_collectivizable value = 1 }
 		set_variable = { name = te_pa_g_f_rm_industry_banned value = 1 }
 		set_variable = { name = te_pa_g_f_rm_extraction_economy value = 1 }
-		set_variable = { name = te_pa_g_tech_count value = 26 }
+		set_variable = { name = te_pa_g_tech_count value = 29 }
 		te_pa_gen_tech_check = { TECH = lathe N = 84 R = 183 }
 		te_pa_gen_tech_check = { TECH = bessemer_process N = 25 R = 51 }
 		te_pa_gen_tech_check = { TECH = mechanized_workshops N = 91 R = 201 }
@@ -13265,10 +13321,13 @@ te_pa_gen_assess = {
 		te_pa_gen_tech_check = { TECH = aluminum_mass_production N = 10 R = 19 }
 		te_pa_gen_tech_check = { TECH = marketing_research N = 87 R = 194 }
 		te_pa_gen_tech_check = { TECH = modern_chemical_processes N = 95 R = 213 }
+		te_pa_gen_tech_check = { TECH = modern_tools N = 101 R = 222 }
 		te_pa_gen_tech_check = { TECH = stainless_steel_mass_production N = 145 R = 325 }
 		te_pa_gen_tech_check = { TECH = pollution_control N = 118 R = 265 }
+		te_pa_gen_tech_check = { TECH = prefabricated_construction N = 120 R = 274 }
 		te_pa_gen_tech_check = { TECH = transistors N = 159 R = 350 }
 		te_pa_gen_tech_check = { TECH = computer_aided_design N = 41 R = 82 }
+		te_pa_gen_tech_check = { TECH = microprocessor N = 92 R = 204 }
 		te_pa_gen_tech_check = { TECH = clean_energy_technologies N = 36 R = 74 }
 		te_pa_gen_tech_check = { TECH = e-commerce N = 54 R = 116 }
 		te_pa_gen_tech_check = { TECH = additive_manufacturing N = 1 R = 5 }
@@ -13401,7 +13460,7 @@ te_pa_gen_assess = {
 		set_variable = { name = te_pa_g_f_collectivizable value = 1 }
 		set_variable = { name = te_pa_g_f_rm_industry_banned value = 1 }
 		set_variable = { name = te_pa_g_f_rm_extraction_economy value = 1 }
-		set_variable = { name = te_pa_g_tech_count value = 29 }
+		set_variable = { name = te_pa_g_tech_count value = 31 }
 		te_pa_gen_tech_check = { TECH = atmospheric_engine N = 19 R = 37 }
 		te_pa_gen_tech_check = { TECH = bessemer_process N = 25 R = 51 }
 		te_pa_gen_tech_check = { TECH = nitroglycerin N = 108 R = 241 }
@@ -13420,8 +13479,10 @@ te_pa_gen_assess = {
 		te_pa_gen_tech_check = { TECH = stainless_steel_mass_production N = 145 R = 325 }
 		te_pa_gen_tech_check = { TECH = mainframe_computers N = 86 R = 190 }
 		te_pa_gen_tech_check = { TECH = pollution_control N = 118 R = 265 }
+		te_pa_gen_tech_check = { TECH = prefabricated_construction N = 120 R = 274 }
 		te_pa_gen_tech_check = { TECH = transistors N = 159 R = 350 }
 		te_pa_gen_tech_check = { TECH = cellular_networks N = 34 R = 64 }
+		te_pa_gen_tech_check = { TECH = microprocessor N = 92 R = 204 }
 		te_pa_gen_tech_check = { TECH = robotics N = 133 R = 297 }
 		te_pa_gen_tech_check = { TECH = clean_energy_technologies N = 36 R = 74 }
 		te_pa_gen_tech_check = { TECH = carbon_capture_and_storage N = 33 R = 62 }
@@ -13916,7 +13977,7 @@ te_pa_gen_assess = {
 		set_variable = { name = te_pa_g_f_collectivizable value = 1 }
 		set_variable = { name = te_pa_g_f_rm_industry_banned value = 1 }
 		set_variable = { name = te_pa_g_f_rm_extraction_economy value = 1 }
-		set_variable = { name = te_pa_g_tech_count value = 29 }
+		set_variable = { name = te_pa_g_tech_count value = 31 }
 		te_pa_gen_tech_check = { TECH = atmospheric_engine N = 19 R = 37 }
 		te_pa_gen_tech_check = { TECH = bessemer_process N = 25 R = 51 }
 		te_pa_gen_tech_check = { TECH = nitroglycerin N = 108 R = 241 }
@@ -13935,8 +13996,10 @@ te_pa_gen_assess = {
 		te_pa_gen_tech_check = { TECH = stainless_steel_mass_production N = 145 R = 325 }
 		te_pa_gen_tech_check = { TECH = mainframe_computers N = 86 R = 190 }
 		te_pa_gen_tech_check = { TECH = pollution_control N = 118 R = 265 }
+		te_pa_gen_tech_check = { TECH = prefabricated_construction N = 120 R = 274 }
 		te_pa_gen_tech_check = { TECH = transistors N = 159 R = 350 }
 		te_pa_gen_tech_check = { TECH = cellular_networks N = 34 R = 64 }
+		te_pa_gen_tech_check = { TECH = microprocessor N = 92 R = 204 }
 		te_pa_gen_tech_check = { TECH = robotics N = 133 R = 297 }
 		te_pa_gen_tech_check = { TECH = clean_energy_technologies N = 36 R = 74 }
 		te_pa_gen_tech_check = { TECH = carbon_capture_and_storage N = 33 R = 62 }
@@ -13980,7 +14043,7 @@ te_pa_gen_assess = {
 		set_variable = { name = te_pa_g_f_collectivizable value = 1 }
 		set_variable = { name = te_pa_g_f_rm_industry_banned value = 1 }
 		set_variable = { name = te_pa_g_f_rm_extraction_economy value = 1 }
-		set_variable = { name = te_pa_g_tech_count value = 31 }
+		set_variable = { name = te_pa_g_tech_count value = 33 }
 		te_pa_gen_tech_check = { TECH = atmospheric_engine N = 19 R = 37 }
 		te_pa_gen_tech_check = { TECH = bessemer_process N = 25 R = 51 }
 		te_pa_gen_tech_check = { TECH = nitroglycerin N = 108 R = 241 }
@@ -13999,8 +14062,10 @@ te_pa_gen_assess = {
 		te_pa_gen_tech_check = { TECH = stainless_steel_mass_production N = 145 R = 325 }
 		te_pa_gen_tech_check = { TECH = mainframe_computers N = 86 R = 190 }
 		te_pa_gen_tech_check = { TECH = pollution_control N = 118 R = 265 }
+		te_pa_gen_tech_check = { TECH = prefabricated_construction N = 120 R = 274 }
 		te_pa_gen_tech_check = { TECH = transistors N = 159 R = 350 }
 		te_pa_gen_tech_check = { TECH = cellular_networks N = 34 R = 64 }
+		te_pa_gen_tech_check = { TECH = microprocessor N = 92 R = 204 }
 		te_pa_gen_tech_check = { TECH = robotics N = 133 R = 297 }
 		te_pa_gen_tech_check = { TECH = clean_energy_technologies N = 36 R = 74 }
 		te_pa_gen_tech_check = { TECH = carbon_capture_and_storage N = 33 R = 62 }
@@ -14403,15 +14468,18 @@ te_pa_gen_assess = {
 		set_variable = { name = te_pa_g_f_collectivizable value = 1 }
 		set_variable = { name = te_pa_g_f_rm_industry_banned value = 1 }
 		set_variable = { name = te_pa_g_f_rm_extraction_economy value = 1 }
-		set_variable = { name = te_pa_g_tech_count value = 14 }
+		set_variable = { name = te_pa_g_tech_count value = 17 }
 		te_pa_gen_tech_check = { TECH = bessemer_process N = 25 R = 51 }
 		te_pa_gen_tech_check = { TECH = watertube_boiler N = 167 R = 366 }
 		te_pa_gen_tech_check = { TECH = open_hearth_process N = 110 R = 246 }
 		te_pa_gen_tech_check = { TECH = rotary_valve_engine N = 135 R = 300 }
 		te_pa_gen_tech_check = { TECH = electric_arc_process N = 56 R = 119 }
 		te_pa_gen_tech_check = { TECH = aluminum_mass_production N = 10 R = 19 }
+		te_pa_gen_tech_check = { TECH = modern_tools N = 101 R = 222 }
 		te_pa_gen_tech_check = { TECH = stainless_steel_mass_production N = 145 R = 325 }
 		te_pa_gen_tech_check = { TECH = pollution_control N = 118 R = 265 }
+		te_pa_gen_tech_check = { TECH = prefabricated_construction N = 120 R = 274 }
+		te_pa_gen_tech_check = { TECH = microprocessor N = 92 R = 204 }
 		te_pa_gen_tech_check = { TECH = clean_energy_technologies N = 36 R = 74 }
 		te_pa_gen_tech_check = { TECH = carbon_capture_and_storage N = 33 R = 62 }
 		te_pa_gen_tech_check = { TECH = modern_material_science N = 97 R = 216 }
@@ -92337,4 +92405,801 @@ te_pa_gen_fv_lg_shift = {
 	te_pa_month_shift = { VAR = te_pa_fv_lg_10 }
 	te_pa_month_shift = { VAR = te_pa_fv_lg_11 }
 	te_pa_month_shift = { VAR = te_pa_fv_lg_12 }
+}
+
+
+# ---------------------------------------------------------------------------
+# The movement host's mirror (the chassis S4: docs/superpowers/specs/2026-12-01-pa-actor-chassis-design.md § 7.4;
+# private_actors_config.MA_MIRROR_FIELDS, MA_MONTH_STAMPS). A movement actor's record is on the movement while it
+# lives; its country keeps a copy of the lasting fields, the mirror, in country variables keyed by the type's key,
+# te_pa_mam_<field without te_pa_>_<type key>, with te_pa_mam_month_<type key> the month it was written, so a movement
+# gone (disbanded, or lost to an uprising's win) is given back whole when one of its type forms again. MV is the type's
+# key. An unset field is removed from the mirror, never copied, so no read of an unset variable logs. Each effect is
+# called only through te_pa_gen_ma_type_do (from a movement) or te_pa_gen_ma_each_type (from a country), over the same
+# types, so every name written is read and every name read is written.
+# ---------------------------------------------------------------------------
+
+# Scope: a political movement, a movement actor (te_pa_row_sync's end, through te_pa_gen_ma_type_do;
+# te_pa_ma_suspend's last write). Its lasting fields onto its country's mirror for its type, each field unset
+# on the record removed from the mirror, and the month written.
+te_pa_gen_ma_mirror_write = {
+	save_scope_as = te_pa_mam_actor
+	owner = {
+		if = { limit = { scope:te_pa_mam_actor = { has_variable = te_pa_init } } set_variable = { name = te_pa_mam_init_$MV$ value = scope:te_pa_mam_actor.var:te_pa_init } }
+		else_if = { limit = { has_variable = te_pa_mam_init_$MV$ } remove_variable = te_pa_mam_init_$MV$ }
+		if = { limit = { scope:te_pa_mam_actor = { has_variable = te_pa_kind } } set_variable = { name = te_pa_mam_kind_$MV$ value = scope:te_pa_mam_actor.var:te_pa_kind } }
+		else_if = { limit = { has_variable = te_pa_mam_kind_$MV$ } remove_variable = te_pa_mam_kind_$MV$ }
+		if = { limit = { scope:te_pa_mam_actor = { has_variable = te_pa_turn_in } } set_variable = { name = te_pa_mam_turn_in_$MV$ value = scope:te_pa_mam_actor.var:te_pa_turn_in } }
+		else_if = { limit = { has_variable = te_pa_mam_turn_in_$MV$ } remove_variable = te_pa_mam_turn_in_$MV$ }
+		if = { limit = { scope:te_pa_mam_actor = { has_variable = te_pa_ma_born } } set_variable = { name = te_pa_mam_ma_born_$MV$ value = scope:te_pa_mam_actor.var:te_pa_ma_born } }
+		else_if = { limit = { has_variable = te_pa_mam_ma_born_$MV$ } remove_variable = te_pa_mam_ma_born_$MV$ }
+		if = { limit = { scope:te_pa_mam_actor = { has_variable = te_pa_turns } } set_variable = { name = te_pa_mam_turns_$MV$ value = scope:te_pa_mam_actor.var:te_pa_turns } }
+		else_if = { limit = { has_variable = te_pa_mam_turns_$MV$ } remove_variable = te_pa_mam_turns_$MV$ }
+		if = { limit = { scope:te_pa_mam_actor = { has_variable = te_pa_age_q } } set_variable = { name = te_pa_mam_age_q_$MV$ value = scope:te_pa_mam_actor.var:te_pa_age_q } }
+		else_if = { limit = { has_variable = te_pa_mam_age_q_$MV$ } remove_variable = te_pa_mam_age_q_$MV$ }
+		if = { limit = { scope:te_pa_mam_actor = { has_variable = te_pa_goal } } set_variable = { name = te_pa_mam_goal_$MV$ value = scope:te_pa_mam_actor.var:te_pa_goal } }
+		else_if = { limit = { has_variable = te_pa_mam_goal_$MV$ } remove_variable = te_pa_mam_goal_$MV$ }
+		if = { limit = { scope:te_pa_mam_actor = { has_variable = te_pa_reason } } set_variable = { name = te_pa_mam_reason_$MV$ value = scope:te_pa_mam_actor.var:te_pa_reason } }
+		else_if = { limit = { has_variable = te_pa_mam_reason_$MV$ } remove_variable = te_pa_mam_reason_$MV$ }
+		if = { limit = { scope:te_pa_mam_actor = { has_variable = te_pa_reason_val } } set_variable = { name = te_pa_mam_reason_val_$MV$ value = scope:te_pa_mam_actor.var:te_pa_reason_val } }
+		else_if = { limit = { has_variable = te_pa_mam_reason_val_$MV$ } remove_variable = te_pa_mam_reason_val_$MV$ }
+		if = { limit = { scope:te_pa_mam_actor = { has_variable = te_pa_reason_good } } set_variable = { name = te_pa_mam_reason_good_$MV$ value = scope:te_pa_mam_actor.var:te_pa_reason_good } }
+		else_if = { limit = { has_variable = te_pa_mam_reason_good_$MV$ } remove_variable = te_pa_mam_reason_good_$MV$ }
+		if = { limit = { scope:te_pa_mam_actor = { has_variable = te_pa_reason_law } } set_variable = { name = te_pa_mam_reason_law_$MV$ value = scope:te_pa_mam_actor.var:te_pa_reason_law } }
+		else_if = { limit = { has_variable = te_pa_mam_reason_law_$MV$ } remove_variable = te_pa_mam_reason_law_$MV$ }
+		if = { limit = { scope:te_pa_mam_actor = { has_variable = te_pa_funds } } set_variable = { name = te_pa_mam_funds_$MV$ value = scope:te_pa_mam_actor.var:te_pa_funds } }
+		else_if = { limit = { has_variable = te_pa_mam_funds_$MV$ } remove_variable = te_pa_mam_funds_$MV$ }
+		if = { limit = { scope:te_pa_mam_actor = { has_variable = te_pa_conn } } set_variable = { name = te_pa_mam_conn_$MV$ value = scope:te_pa_mam_actor.var:te_pa_conn } }
+		else_if = { limit = { has_variable = te_pa_mam_conn_$MV$ } remove_variable = te_pa_mam_conn_$MV$ }
+		if = { limit = { scope:te_pa_mam_actor = { has_variable = te_pa_stand } } set_variable = { name = te_pa_mam_stand_$MV$ value = scope:te_pa_mam_actor.var:te_pa_stand } }
+		else_if = { limit = { has_variable = te_pa_mam_stand_$MV$ } remove_variable = te_pa_mam_stand_$MV$ }
+		if = { limit = { scope:te_pa_mam_actor = { has_variable = te_pa_griev } } set_variable = { name = te_pa_mam_griev_$MV$ value = scope:te_pa_mam_actor.var:te_pa_griev } }
+		else_if = { limit = { has_variable = te_pa_mam_griev_$MV$ } remove_variable = te_pa_mam_griev_$MV$ }
+		if = { limit = { scope:te_pa_mam_actor = { has_variable = te_pa_restrained_q } } set_variable = { name = te_pa_mam_restrained_q_$MV$ value = scope:te_pa_mam_actor.var:te_pa_restrained_q } }
+		else_if = { limit = { has_variable = te_pa_mam_restrained_q_$MV$ } remove_variable = te_pa_mam_restrained_q_$MV$ }
+		if = { limit = { scope:te_pa_mam_actor = { has_variable = te_pa_posture } } set_variable = { name = te_pa_mam_posture_$MV$ value = scope:te_pa_mam_actor.var:te_pa_posture } }
+		else_if = { limit = { has_variable = te_pa_mam_posture_$MV$ } remove_variable = te_pa_mam_posture_$MV$ }
+		if = { limit = { scope:te_pa_mam_actor = { has_variable = te_pa_posture_hand } } set_variable = { name = te_pa_mam_posture_hand_$MV$ value = scope:te_pa_mam_actor.var:te_pa_posture_hand } }
+		else_if = { limit = { has_variable = te_pa_mam_posture_hand_$MV$ } remove_variable = te_pa_mam_posture_hand_$MV$ }
+		if = { limit = { scope:te_pa_mam_actor = { has_variable = te_pa_fv } } set_variable = { name = te_pa_mam_fv_$MV$ value = scope:te_pa_mam_actor.var:te_pa_fv } }
+		else_if = { limit = { has_variable = te_pa_mam_fv_$MV$ } remove_variable = te_pa_mam_fv_$MV$ }
+		if = { limit = { scope:te_pa_mam_actor = { has_variable = te_pa_inc_ret_acc } } set_variable = { name = te_pa_mam_inc_ret_acc_$MV$ value = scope:te_pa_mam_actor.var:te_pa_inc_ret_acc } }
+		else_if = { limit = { has_variable = te_pa_mam_inc_ret_acc_$MV$ } remove_variable = te_pa_mam_inc_ret_acc_$MV$ }
+		if = { limit = { scope:te_pa_mam_actor = { has_variable = te_pa_inc_ret_y } } set_variable = { name = te_pa_mam_inc_ret_y_$MV$ value = scope:te_pa_mam_actor.var:te_pa_inc_ret_y } }
+		else_if = { limit = { has_variable = te_pa_mam_inc_ret_y_$MV$ } remove_variable = te_pa_mam_inc_ret_y_$MV$ }
+		if = { limit = { scope:te_pa_mam_actor = { has_variable = te_pa_inc_rent_acc } } set_variable = { name = te_pa_mam_inc_rent_acc_$MV$ value = scope:te_pa_mam_actor.var:te_pa_inc_rent_acc } }
+		else_if = { limit = { has_variable = te_pa_mam_inc_rent_acc_$MV$ } remove_variable = te_pa_mam_inc_rent_acc_$MV$ }
+		if = { limit = { scope:te_pa_mam_actor = { has_variable = te_pa_inc_rent_y } } set_variable = { name = te_pa_mam_inc_rent_y_$MV$ value = scope:te_pa_mam_actor.var:te_pa_inc_rent_y } }
+		else_if = { limit = { has_variable = te_pa_mam_inc_rent_y_$MV$ } remove_variable = te_pa_mam_inc_rent_y_$MV$ }
+		if = { limit = { scope:te_pa_mam_actor = { has_variable = te_pa_inc_conc_acc } } set_variable = { name = te_pa_mam_inc_conc_acc_$MV$ value = scope:te_pa_mam_actor.var:te_pa_inc_conc_acc } }
+		else_if = { limit = { has_variable = te_pa_mam_inc_conc_acc_$MV$ } remove_variable = te_pa_mam_inc_conc_acc_$MV$ }
+		if = { limit = { scope:te_pa_mam_actor = { has_variable = te_pa_inc_conc_y } } set_variable = { name = te_pa_mam_inc_conc_y_$MV$ value = scope:te_pa_mam_actor.var:te_pa_inc_conc_y } }
+		else_if = { limit = { has_variable = te_pa_mam_inc_conc_y_$MV$ } remove_variable = te_pa_mam_inc_conc_y_$MV$ }
+		if = { limit = { scope:te_pa_mam_actor = { has_variable = te_pa_inc_relief_acc } } set_variable = { name = te_pa_mam_inc_relief_acc_$MV$ value = scope:te_pa_mam_actor.var:te_pa_inc_relief_acc } }
+		else_if = { limit = { has_variable = te_pa_mam_inc_relief_acc_$MV$ } remove_variable = te_pa_mam_inc_relief_acc_$MV$ }
+		if = { limit = { scope:te_pa_mam_actor = { has_variable = te_pa_inc_relief_y } } set_variable = { name = te_pa_mam_inc_relief_y_$MV$ value = scope:te_pa_mam_actor.var:te_pa_inc_relief_y } }
+		else_if = { limit = { has_variable = te_pa_mam_inc_relief_y_$MV$ } remove_variable = te_pa_mam_inc_relief_y_$MV$ }
+		if = { limit = { scope:te_pa_mam_actor = { has_variable = te_pa_inc_other_acc } } set_variable = { name = te_pa_mam_inc_other_acc_$MV$ value = scope:te_pa_mam_actor.var:te_pa_inc_other_acc } }
+		else_if = { limit = { has_variable = te_pa_mam_inc_other_acc_$MV$ } remove_variable = te_pa_mam_inc_other_acc_$MV$ }
+		if = { limit = { scope:te_pa_mam_actor = { has_variable = te_pa_inc_other_y } } set_variable = { name = te_pa_mam_inc_other_y_$MV$ value = scope:te_pa_mam_actor.var:te_pa_inc_other_y } }
+		else_if = { limit = { has_variable = te_pa_mam_inc_other_y_$MV$ } remove_variable = te_pa_mam_inc_other_y_$MV$ }
+		if = { limit = { scope:te_pa_mam_actor = { has_variable = te_pa_inc_trade_acc } } set_variable = { name = te_pa_mam_inc_trade_acc_$MV$ value = scope:te_pa_mam_actor.var:te_pa_inc_trade_acc } }
+		else_if = { limit = { has_variable = te_pa_mam_inc_trade_acc_$MV$ } remove_variable = te_pa_mam_inc_trade_acc_$MV$ }
+		if = { limit = { scope:te_pa_mam_actor = { has_variable = te_pa_inc_trade_y } } set_variable = { name = te_pa_mam_inc_trade_y_$MV$ value = scope:te_pa_mam_actor.var:te_pa_inc_trade_y } }
+		else_if = { limit = { has_variable = te_pa_mam_inc_trade_y_$MV$ } remove_variable = te_pa_mam_inc_trade_y_$MV$ }
+		if = { limit = { scope:te_pa_mam_actor = { has_variable = te_pa_inc_dues_acc } } set_variable = { name = te_pa_mam_inc_dues_acc_$MV$ value = scope:te_pa_mam_actor.var:te_pa_inc_dues_acc } }
+		else_if = { limit = { has_variable = te_pa_mam_inc_dues_acc_$MV$ } remove_variable = te_pa_mam_inc_dues_acc_$MV$ }
+		if = { limit = { scope:te_pa_mam_actor = { has_variable = te_pa_inc_dues_y } } set_variable = { name = te_pa_mam_inc_dues_y_$MV$ value = scope:te_pa_mam_actor.var:te_pa_inc_dues_y } }
+		else_if = { limit = { has_variable = te_pa_mam_inc_dues_y_$MV$ } remove_variable = te_pa_mam_inc_dues_y_$MV$ }
+		if = { limit = { scope:te_pa_mam_actor = { has_variable = te_pa_inc_conc_hid_acc } } set_variable = { name = te_pa_mam_inc_conc_hid_acc_$MV$ value = scope:te_pa_mam_actor.var:te_pa_inc_conc_hid_acc } }
+		else_if = { limit = { has_variable = te_pa_mam_inc_conc_hid_acc_$MV$ } remove_variable = te_pa_mam_inc_conc_hid_acc_$MV$ }
+		if = { limit = { scope:te_pa_mam_actor = { has_variable = te_pa_inc_conc_hid_y } } set_variable = { name = te_pa_mam_inc_conc_hid_y_$MV$ value = scope:te_pa_mam_actor.var:te_pa_inc_conc_hid_y } }
+		else_if = { limit = { has_variable = te_pa_mam_inc_conc_hid_y_$MV$ } remove_variable = te_pa_mam_inc_conc_hid_y_$MV$ }
+		if = { limit = { scope:te_pa_mam_actor = { has_variable = te_pa_out_points_acc } } set_variable = { name = te_pa_mam_out_points_acc_$MV$ value = scope:te_pa_mam_actor.var:te_pa_out_points_acc } }
+		else_if = { limit = { has_variable = te_pa_mam_out_points_acc_$MV$ } remove_variable = te_pa_mam_out_points_acc_$MV$ }
+		if = { limit = { scope:te_pa_mam_actor = { has_variable = te_pa_out_points_y } } set_variable = { name = te_pa_mam_out_points_y_$MV$ value = scope:te_pa_mam_actor.var:te_pa_out_points_y } }
+		else_if = { limit = { has_variable = te_pa_mam_out_points_y_$MV$ } remove_variable = te_pa_mam_out_points_y_$MV$ }
+		if = { limit = { scope:te_pa_mam_actor = { has_variable = te_pa_out_upkeep_acc } } set_variable = { name = te_pa_mam_out_upkeep_acc_$MV$ value = scope:te_pa_mam_actor.var:te_pa_out_upkeep_acc } }
+		else_if = { limit = { has_variable = te_pa_mam_out_upkeep_acc_$MV$ } remove_variable = te_pa_mam_out_upkeep_acc_$MV$ }
+		if = { limit = { scope:te_pa_mam_actor = { has_variable = te_pa_out_upkeep_y } } set_variable = { name = te_pa_mam_out_upkeep_y_$MV$ value = scope:te_pa_mam_actor.var:te_pa_out_upkeep_y } }
+		else_if = { limit = { has_variable = te_pa_mam_out_upkeep_y_$MV$ } remove_variable = te_pa_mam_out_upkeep_y_$MV$ }
+		if = { limit = { scope:te_pa_mam_actor = { has_variable = te_pa_out_found_acc } } set_variable = { name = te_pa_mam_out_found_acc_$MV$ value = scope:te_pa_mam_actor.var:te_pa_out_found_acc } }
+		else_if = { limit = { has_variable = te_pa_mam_out_found_acc_$MV$ } remove_variable = te_pa_mam_out_found_acc_$MV$ }
+		if = { limit = { scope:te_pa_mam_actor = { has_variable = te_pa_out_found_y } } set_variable = { name = te_pa_mam_out_found_y_$MV$ value = scope:te_pa_mam_actor.var:te_pa_out_found_y } }
+		else_if = { limit = { has_variable = te_pa_mam_out_found_y_$MV$ } remove_variable = te_pa_mam_out_found_y_$MV$ }
+		if = { limit = { scope:te_pa_mam_actor = { has_variable = te_pa_out_camp_acc } } set_variable = { name = te_pa_mam_out_camp_acc_$MV$ value = scope:te_pa_mam_actor.var:te_pa_out_camp_acc } }
+		else_if = { limit = { has_variable = te_pa_mam_out_camp_acc_$MV$ } remove_variable = te_pa_mam_out_camp_acc_$MV$ }
+		if = { limit = { scope:te_pa_mam_actor = { has_variable = te_pa_out_camp_y } } set_variable = { name = te_pa_mam_out_camp_y_$MV$ value = scope:te_pa_mam_actor.var:te_pa_out_camp_y } }
+		else_if = { limit = { has_variable = te_pa_mam_out_camp_y_$MV$ } remove_variable = te_pa_mam_out_camp_y_$MV$ }
+		if = { limit = { scope:te_pa_mam_actor = { has_variable = te_pa_out_tech_acc } } set_variable = { name = te_pa_mam_out_tech_acc_$MV$ value = scope:te_pa_mam_actor.var:te_pa_out_tech_acc } }
+		else_if = { limit = { has_variable = te_pa_mam_out_tech_acc_$MV$ } remove_variable = te_pa_mam_out_tech_acc_$MV$ }
+		if = { limit = { scope:te_pa_mam_actor = { has_variable = te_pa_out_tech_y } } set_variable = { name = te_pa_mam_out_tech_y_$MV$ value = scope:te_pa_mam_actor.var:te_pa_out_tech_y } }
+		else_if = { limit = { has_variable = te_pa_mam_out_tech_y_$MV$ } remove_variable = te_pa_mam_out_tech_y_$MV$ }
+		if = { limit = { scope:te_pa_mam_actor = { has_variable = te_pa_out_labor_acc } } set_variable = { name = te_pa_mam_out_labor_acc_$MV$ value = scope:te_pa_mam_actor.var:te_pa_out_labor_acc } }
+		else_if = { limit = { has_variable = te_pa_mam_out_labor_acc_$MV$ } remove_variable = te_pa_mam_out_labor_acc_$MV$ }
+		if = { limit = { scope:te_pa_mam_actor = { has_variable = te_pa_out_labor_y } } set_variable = { name = te_pa_mam_out_labor_y_$MV$ value = scope:te_pa_mam_actor.var:te_pa_out_labor_y } }
+		else_if = { limit = { has_variable = te_pa_mam_out_labor_y_$MV$ } remove_variable = te_pa_mam_out_labor_y_$MV$ }
+		if = { limit = { scope:te_pa_mam_actor = { has_variable = te_pa_out_abroad_acc } } set_variable = { name = te_pa_mam_out_abroad_acc_$MV$ value = scope:te_pa_mam_actor.var:te_pa_out_abroad_acc } }
+		else_if = { limit = { has_variable = te_pa_mam_out_abroad_acc_$MV$ } remove_variable = te_pa_mam_out_abroad_acc_$MV$ }
+		if = { limit = { scope:te_pa_mam_actor = { has_variable = te_pa_out_abroad_y } } set_variable = { name = te_pa_mam_out_abroad_y_$MV$ value = scope:te_pa_mam_actor.var:te_pa_out_abroad_y } }
+		else_if = { limit = { has_variable = te_pa_mam_out_abroad_y_$MV$ } remove_variable = te_pa_mam_out_abroad_y_$MV$ }
+		if = { limit = { scope:te_pa_mam_actor = { has_variable = te_pa_out_other_acc } } set_variable = { name = te_pa_mam_out_other_acc_$MV$ value = scope:te_pa_mam_actor.var:te_pa_out_other_acc } }
+		else_if = { limit = { has_variable = te_pa_mam_out_other_acc_$MV$ } remove_variable = te_pa_mam_out_other_acc_$MV$ }
+		if = { limit = { scope:te_pa_mam_actor = { has_variable = te_pa_out_other_y } } set_variable = { name = te_pa_mam_out_other_y_$MV$ value = scope:te_pa_mam_actor.var:te_pa_out_other_y } }
+		else_if = { limit = { has_variable = te_pa_mam_out_other_y_$MV$ } remove_variable = te_pa_mam_out_other_y_$MV$ }
+		if = { limit = { scope:te_pa_mam_actor = { has_variable = te_pa_out_rival_acc } } set_variable = { name = te_pa_mam_out_rival_acc_$MV$ value = scope:te_pa_mam_actor.var:te_pa_out_rival_acc } }
+		else_if = { limit = { has_variable = te_pa_mam_out_rival_acc_$MV$ } remove_variable = te_pa_mam_out_rival_acc_$MV$ }
+		if = { limit = { scope:te_pa_mam_actor = { has_variable = te_pa_out_rival_y } } set_variable = { name = te_pa_mam_out_rival_y_$MV$ value = scope:te_pa_mam_actor.var:te_pa_out_rival_y } }
+		else_if = { limit = { has_variable = te_pa_mam_out_rival_y_$MV$ } remove_variable = te_pa_mam_out_rival_y_$MV$ }
+		if = { limit = { scope:te_pa_mam_actor = { has_variable = te_pa_out_secret_acc } } set_variable = { name = te_pa_mam_out_secret_acc_$MV$ value = scope:te_pa_mam_actor.var:te_pa_out_secret_acc } }
+		else_if = { limit = { has_variable = te_pa_mam_out_secret_acc_$MV$ } remove_variable = te_pa_mam_out_secret_acc_$MV$ }
+		if = { limit = { scope:te_pa_mam_actor = { has_variable = te_pa_out_secret_y } } set_variable = { name = te_pa_mam_out_secret_y_$MV$ value = scope:te_pa_mam_actor.var:te_pa_out_secret_y } }
+		else_if = { limit = { has_variable = te_pa_mam_out_secret_y_$MV$ } remove_variable = te_pa_mam_out_secret_y_$MV$ }
+		if = { limit = { scope:te_pa_mam_actor = { has_variable = te_pa_conn_in_acc } } set_variable = { name = te_pa_mam_conn_in_acc_$MV$ value = scope:te_pa_mam_actor.var:te_pa_conn_in_acc } }
+		else_if = { limit = { has_variable = te_pa_mam_conn_in_acc_$MV$ } remove_variable = te_pa_mam_conn_in_acc_$MV$ }
+		if = { limit = { scope:te_pa_mam_actor = { has_variable = te_pa_conn_in_y } } set_variable = { name = te_pa_mam_conn_in_y_$MV$ value = scope:te_pa_mam_actor.var:te_pa_conn_in_y } }
+		else_if = { limit = { has_variable = te_pa_mam_conn_in_y_$MV$ } remove_variable = te_pa_mam_conn_in_y_$MV$ }
+		if = { limit = { scope:te_pa_mam_actor = { has_variable = te_pa_conn_out_acc } } set_variable = { name = te_pa_mam_conn_out_acc_$MV$ value = scope:te_pa_mam_actor.var:te_pa_conn_out_acc } }
+		else_if = { limit = { has_variable = te_pa_mam_conn_out_acc_$MV$ } remove_variable = te_pa_mam_conn_out_acc_$MV$ }
+		if = { limit = { scope:te_pa_mam_actor = { has_variable = te_pa_conn_out_y } } set_variable = { name = te_pa_mam_conn_out_y_$MV$ value = scope:te_pa_mam_actor.var:te_pa_conn_out_y } }
+		else_if = { limit = { has_variable = te_pa_mam_conn_out_y_$MV$ } remove_variable = te_pa_mam_conn_out_y_$MV$ }
+		if = { limit = { scope:te_pa_mam_actor = { has_variable = te_pa_conn_spent_acc } } set_variable = { name = te_pa_mam_conn_spent_acc_$MV$ value = scope:te_pa_mam_actor.var:te_pa_conn_spent_acc } }
+		else_if = { limit = { has_variable = te_pa_mam_conn_spent_acc_$MV$ } remove_variable = te_pa_mam_conn_spent_acc_$MV$ }
+		if = { limit = { scope:te_pa_mam_actor = { has_variable = te_pa_conn_spent_y } } set_variable = { name = te_pa_mam_conn_spent_y_$MV$ value = scope:te_pa_mam_actor.var:te_pa_conn_spent_y } }
+		else_if = { limit = { has_variable = te_pa_mam_conn_spent_y_$MV$ } remove_variable = te_pa_mam_conn_spent_y_$MV$ }
+		if = { limit = { scope:te_pa_mam_actor = { has_variable = te_pa_conn_ev_acc } } set_variable = { name = te_pa_mam_conn_ev_acc_$MV$ value = scope:te_pa_mam_actor.var:te_pa_conn_ev_acc } }
+		else_if = { limit = { has_variable = te_pa_mam_conn_ev_acc_$MV$ } remove_variable = te_pa_mam_conn_ev_acc_$MV$ }
+		if = { limit = { scope:te_pa_mam_actor = { has_variable = te_pa_conn_ev_y } } set_variable = { name = te_pa_mam_conn_ev_y_$MV$ value = scope:te_pa_mam_actor.var:te_pa_conn_ev_y } }
+		else_if = { limit = { has_variable = te_pa_mam_conn_ev_y_$MV$ } remove_variable = te_pa_mam_conn_ev_y_$MV$ }
+		if = { limit = { scope:te_pa_mam_actor = { has_variable = te_pa_conn_secret_acc } } set_variable = { name = te_pa_mam_conn_secret_acc_$MV$ value = scope:te_pa_mam_actor.var:te_pa_conn_secret_acc } }
+		else_if = { limit = { has_variable = te_pa_mam_conn_secret_acc_$MV$ } remove_variable = te_pa_mam_conn_secret_acc_$MV$ }
+		if = { limit = { scope:te_pa_mam_actor = { has_variable = te_pa_conn_secret_y } } set_variable = { name = te_pa_mam_conn_secret_y_$MV$ value = scope:te_pa_mam_actor.var:te_pa_conn_secret_y } }
+		else_if = { limit = { has_variable = te_pa_mam_conn_secret_y_$MV$ } remove_variable = te_pa_mam_conn_secret_y_$MV$ }
+		if = { limit = { scope:te_pa_mam_actor = { has_variable = te_pa_stand_ev_acc } } set_variable = { name = te_pa_mam_stand_ev_acc_$MV$ value = scope:te_pa_mam_actor.var:te_pa_stand_ev_acc } }
+		else_if = { limit = { has_variable = te_pa_mam_stand_ev_acc_$MV$ } remove_variable = te_pa_mam_stand_ev_acc_$MV$ }
+		if = { limit = { scope:te_pa_mam_actor = { has_variable = te_pa_stand_ev_y } } set_variable = { name = te_pa_mam_stand_ev_y_$MV$ value = scope:te_pa_mam_actor.var:te_pa_stand_ev_y } }
+		else_if = { limit = { has_variable = te_pa_mam_stand_ev_y_$MV$ } remove_variable = te_pa_mam_stand_ev_y_$MV$ }
+		if = { limit = { scope:te_pa_mam_actor = { has_variable = te_pa_fv_earned_acc } } set_variable = { name = te_pa_mam_fv_earned_acc_$MV$ value = scope:te_pa_mam_actor.var:te_pa_fv_earned_acc } }
+		else_if = { limit = { has_variable = te_pa_mam_fv_earned_acc_$MV$ } remove_variable = te_pa_mam_fv_earned_acc_$MV$ }
+		if = { limit = { scope:te_pa_mam_actor = { has_variable = te_pa_fv_earned_y } } set_variable = { name = te_pa_mam_fv_earned_y_$MV$ value = scope:te_pa_mam_actor.var:te_pa_fv_earned_y } }
+		else_if = { limit = { has_variable = te_pa_mam_fv_earned_y_$MV$ } remove_variable = te_pa_mam_fv_earned_y_$MV$ }
+		if = { limit = { scope:te_pa_mam_actor = { has_variable = te_pa_fv_petition_acc } } set_variable = { name = te_pa_mam_fv_petition_acc_$MV$ value = scope:te_pa_mam_actor.var:te_pa_fv_petition_acc } }
+		else_if = { limit = { has_variable = te_pa_mam_fv_petition_acc_$MV$ } remove_variable = te_pa_mam_fv_petition_acc_$MV$ }
+		if = { limit = { scope:te_pa_mam_actor = { has_variable = te_pa_fv_petition_y } } set_variable = { name = te_pa_mam_fv_petition_y_$MV$ value = scope:te_pa_mam_actor.var:te_pa_fv_petition_y } }
+		else_if = { limit = { has_variable = te_pa_mam_fv_petition_y_$MV$ } remove_variable = te_pa_mam_fv_petition_y_$MV$ }
+		if = { limit = { scope:te_pa_mam_actor = { has_variable = te_pa_fv_spent_acc } } set_variable = { name = te_pa_mam_fv_spent_acc_$MV$ value = scope:te_pa_mam_actor.var:te_pa_fv_spent_acc } }
+		else_if = { limit = { has_variable = te_pa_mam_fv_spent_acc_$MV$ } remove_variable = te_pa_mam_fv_spent_acc_$MV$ }
+		if = { limit = { scope:te_pa_mam_actor = { has_variable = te_pa_fv_spent_y } } set_variable = { name = te_pa_mam_fv_spent_y_$MV$ value = scope:te_pa_mam_actor.var:te_pa_fv_spent_y } }
+		else_if = { limit = { has_variable = te_pa_mam_fv_spent_y_$MV$ } remove_variable = te_pa_mam_fv_spent_y_$MV$ }
+		if = { limit = { scope:te_pa_mam_actor = { has_variable = te_pa_fv_lost_acc } } set_variable = { name = te_pa_mam_fv_lost_acc_$MV$ value = scope:te_pa_mam_actor.var:te_pa_fv_lost_acc } }
+		else_if = { limit = { has_variable = te_pa_mam_fv_lost_acc_$MV$ } remove_variable = te_pa_mam_fv_lost_acc_$MV$ }
+		if = { limit = { scope:te_pa_mam_actor = { has_variable = te_pa_fv_lost_y } } set_variable = { name = te_pa_mam_fv_lost_y_$MV$ value = scope:te_pa_mam_actor.var:te_pa_fv_lost_y } }
+		else_if = { limit = { has_variable = te_pa_mam_fv_lost_y_$MV$ } remove_variable = te_pa_mam_fv_lost_y_$MV$ }
+		if = { limit = { scope:te_pa_mam_actor = { has_variable = te_pa_fv_fade_acc } } set_variable = { name = te_pa_mam_fv_fade_acc_$MV$ value = scope:te_pa_mam_actor.var:te_pa_fv_fade_acc } }
+		else_if = { limit = { has_variable = te_pa_mam_fv_fade_acc_$MV$ } remove_variable = te_pa_mam_fv_fade_acc_$MV$ }
+		if = { limit = { scope:te_pa_mam_actor = { has_variable = te_pa_fv_fade_y } } set_variable = { name = te_pa_mam_fv_fade_y_$MV$ value = scope:te_pa_mam_actor.var:te_pa_fv_fade_y } }
+		else_if = { limit = { has_variable = te_pa_mam_fv_fade_y_$MV$ } remove_variable = te_pa_mam_fv_fade_y_$MV$ }
+		if = { limit = { scope:te_pa_mam_actor = { has_variable = te_pa_cartel } } set_variable = { name = te_pa_mam_cartel_$MV$ value = scope:te_pa_mam_actor.var:te_pa_cartel } }
+		else_if = { limit = { has_variable = te_pa_mam_cartel_$MV$ } remove_variable = te_pa_mam_cartel_$MV$ }
+		if = { limit = { scope:te_pa_mam_actor = { has_variable = te_pa_reg } } set_variable = { name = te_pa_mam_reg_$MV$ value = scope:te_pa_mam_actor.var:te_pa_reg } }
+		else_if = { limit = { has_variable = te_pa_mam_reg_$MV$ } remove_variable = te_pa_mam_reg_$MV$ }
+		if = { limit = { scope:te_pa_mam_actor = { has_variable = te_pa_press } } set_variable = { name = te_pa_mam_press_$MV$ value = scope:te_pa_mam_actor.var:te_pa_press } }
+		else_if = { limit = { has_variable = te_pa_mam_press_$MV$ } remove_variable = te_pa_mam_press_$MV$ }
+		if = { limit = { scope:te_pa_mam_actor = { has_variable = te_pa_found } } set_variable = { name = te_pa_mam_found_$MV$ value = scope:te_pa_mam_actor.var:te_pa_found } }
+		else_if = { limit = { has_variable = te_pa_mam_found_$MV$ } remove_variable = te_pa_mam_found_$MV$ }
+		if = { limit = { scope:te_pa_mam_actor = { has_variable = te_pa_town } } set_variable = { name = te_pa_mam_town_$MV$ value = scope:te_pa_mam_actor.var:te_pa_town } }
+		else_if = { limit = { has_variable = te_pa_mam_town_$MV$ } remove_variable = te_pa_mam_town_$MV$ }
+		if = { limit = { scope:te_pa_mam_actor = { has_variable = te_pa_lab } } set_variable = { name = te_pa_mam_lab_$MV$ value = scope:te_pa_mam_actor.var:te_pa_lab } }
+		else_if = { limit = { has_variable = te_pa_mam_lab_$MV$ } remove_variable = te_pa_mam_lab_$MV$ }
+		if = { limit = { scope:te_pa_mam_actor = { has_variable = te_pa_ma_sc_month } } set_variable = { name = te_pa_mam_ma_sc_month_$MV$ value = scope:te_pa_mam_actor.var:te_pa_ma_sc_month } }
+		else_if = { limit = { has_variable = te_pa_mam_ma_sc_month_$MV$ } remove_variable = te_pa_mam_ma_sc_month_$MV$ }
+		if = { limit = { scope:te_pa_mam_actor = { has_variable = te_pa_ma_sc_funds } } set_variable = { name = te_pa_mam_ma_sc_funds_$MV$ value = scope:te_pa_mam_actor.var:te_pa_ma_sc_funds } }
+		else_if = { limit = { has_variable = te_pa_mam_ma_sc_funds_$MV$ } remove_variable = te_pa_mam_ma_sc_funds_$MV$ }
+		if = { limit = { scope:te_pa_mam_actor = { has_variable = te_pa_ma_sc_turns } } set_variable = { name = te_pa_mam_ma_sc_turns_$MV$ value = scope:te_pa_mam_actor.var:te_pa_ma_sc_turns } }
+		else_if = { limit = { has_variable = te_pa_mam_ma_sc_turns_$MV$ } remove_variable = te_pa_mam_ma_sc_turns_$MV$ }
+		if = { limit = { scope:te_pa_mam_actor = { has_variable = te_pa_ma_sc_n } } set_variable = { name = te_pa_mam_ma_sc_n_$MV$ value = scope:te_pa_mam_actor.var:te_pa_ma_sc_n } }
+		else_if = { limit = { has_variable = te_pa_mam_ma_sc_n_$MV$ } remove_variable = te_pa_mam_ma_sc_n_$MV$ }
+		set_variable = { name = te_pa_mam_month_$MV$ value = te_history_month_index }
+	}
+}
+
+# Scope: a political movement with no record (te_pa_ma_attach, through te_pa_gen_ma_type_do; scope:te_pa_home
+# its country). Each lasting field from the country's mirror for its type, or removed where the mirror holds
+# none, so with no mirror the movement keeps nothing of an old record and with one the record comes back as it
+# was (te_pa_init among the fields: the attach reads it to tell a restore from a new record). Then, on the
+# country, the months since the mirror was written (te_pa_ma_gap, never below 0, for the stamps' shift; the
+# attach removes it), and the ma_revolution self-check's mark for the type, moved to te_pa_ma_rev_want for the
+# attach to read.
+te_pa_gen_ma_mirror_read = {
+	if = { limit = { scope:te_pa_home = { has_variable = te_pa_mam_init_$MV$ } } set_variable = { name = te_pa_init value = scope:te_pa_home.var:te_pa_mam_init_$MV$ } }
+	else_if = { limit = { has_variable = te_pa_init } remove_variable = te_pa_init }
+	if = { limit = { scope:te_pa_home = { has_variable = te_pa_mam_kind_$MV$ } } set_variable = { name = te_pa_kind value = scope:te_pa_home.var:te_pa_mam_kind_$MV$ } }
+	else_if = { limit = { has_variable = te_pa_kind } remove_variable = te_pa_kind }
+	if = { limit = { scope:te_pa_home = { has_variable = te_pa_mam_turn_in_$MV$ } } set_variable = { name = te_pa_turn_in value = scope:te_pa_home.var:te_pa_mam_turn_in_$MV$ } }
+	else_if = { limit = { has_variable = te_pa_turn_in } remove_variable = te_pa_turn_in }
+	if = { limit = { scope:te_pa_home = { has_variable = te_pa_mam_ma_born_$MV$ } } set_variable = { name = te_pa_ma_born value = scope:te_pa_home.var:te_pa_mam_ma_born_$MV$ } }
+	else_if = { limit = { has_variable = te_pa_ma_born } remove_variable = te_pa_ma_born }
+	if = { limit = { scope:te_pa_home = { has_variable = te_pa_mam_turns_$MV$ } } set_variable = { name = te_pa_turns value = scope:te_pa_home.var:te_pa_mam_turns_$MV$ } }
+	else_if = { limit = { has_variable = te_pa_turns } remove_variable = te_pa_turns }
+	if = { limit = { scope:te_pa_home = { has_variable = te_pa_mam_age_q_$MV$ } } set_variable = { name = te_pa_age_q value = scope:te_pa_home.var:te_pa_mam_age_q_$MV$ } }
+	else_if = { limit = { has_variable = te_pa_age_q } remove_variable = te_pa_age_q }
+	if = { limit = { scope:te_pa_home = { has_variable = te_pa_mam_goal_$MV$ } } set_variable = { name = te_pa_goal value = scope:te_pa_home.var:te_pa_mam_goal_$MV$ } }
+	else_if = { limit = { has_variable = te_pa_goal } remove_variable = te_pa_goal }
+	if = { limit = { scope:te_pa_home = { has_variable = te_pa_mam_reason_$MV$ } } set_variable = { name = te_pa_reason value = scope:te_pa_home.var:te_pa_mam_reason_$MV$ } }
+	else_if = { limit = { has_variable = te_pa_reason } remove_variable = te_pa_reason }
+	if = { limit = { scope:te_pa_home = { has_variable = te_pa_mam_reason_val_$MV$ } } set_variable = { name = te_pa_reason_val value = scope:te_pa_home.var:te_pa_mam_reason_val_$MV$ } }
+	else_if = { limit = { has_variable = te_pa_reason_val } remove_variable = te_pa_reason_val }
+	if = { limit = { scope:te_pa_home = { has_variable = te_pa_mam_reason_good_$MV$ } } set_variable = { name = te_pa_reason_good value = scope:te_pa_home.var:te_pa_mam_reason_good_$MV$ } }
+	else_if = { limit = { has_variable = te_pa_reason_good } remove_variable = te_pa_reason_good }
+	if = { limit = { scope:te_pa_home = { has_variable = te_pa_mam_reason_law_$MV$ } } set_variable = { name = te_pa_reason_law value = scope:te_pa_home.var:te_pa_mam_reason_law_$MV$ } }
+	else_if = { limit = { has_variable = te_pa_reason_law } remove_variable = te_pa_reason_law }
+	if = { limit = { scope:te_pa_home = { has_variable = te_pa_mam_funds_$MV$ } } set_variable = { name = te_pa_funds value = scope:te_pa_home.var:te_pa_mam_funds_$MV$ } }
+	else_if = { limit = { has_variable = te_pa_funds } remove_variable = te_pa_funds }
+	if = { limit = { scope:te_pa_home = { has_variable = te_pa_mam_conn_$MV$ } } set_variable = { name = te_pa_conn value = scope:te_pa_home.var:te_pa_mam_conn_$MV$ } }
+	else_if = { limit = { has_variable = te_pa_conn } remove_variable = te_pa_conn }
+	if = { limit = { scope:te_pa_home = { has_variable = te_pa_mam_stand_$MV$ } } set_variable = { name = te_pa_stand value = scope:te_pa_home.var:te_pa_mam_stand_$MV$ } }
+	else_if = { limit = { has_variable = te_pa_stand } remove_variable = te_pa_stand }
+	if = { limit = { scope:te_pa_home = { has_variable = te_pa_mam_griev_$MV$ } } set_variable = { name = te_pa_griev value = scope:te_pa_home.var:te_pa_mam_griev_$MV$ } }
+	else_if = { limit = { has_variable = te_pa_griev } remove_variable = te_pa_griev }
+	if = { limit = { scope:te_pa_home = { has_variable = te_pa_mam_restrained_q_$MV$ } } set_variable = { name = te_pa_restrained_q value = scope:te_pa_home.var:te_pa_mam_restrained_q_$MV$ } }
+	else_if = { limit = { has_variable = te_pa_restrained_q } remove_variable = te_pa_restrained_q }
+	if = { limit = { scope:te_pa_home = { has_variable = te_pa_mam_posture_$MV$ } } set_variable = { name = te_pa_posture value = scope:te_pa_home.var:te_pa_mam_posture_$MV$ } }
+	else_if = { limit = { has_variable = te_pa_posture } remove_variable = te_pa_posture }
+	if = { limit = { scope:te_pa_home = { has_variable = te_pa_mam_posture_hand_$MV$ } } set_variable = { name = te_pa_posture_hand value = scope:te_pa_home.var:te_pa_mam_posture_hand_$MV$ } }
+	else_if = { limit = { has_variable = te_pa_posture_hand } remove_variable = te_pa_posture_hand }
+	if = { limit = { scope:te_pa_home = { has_variable = te_pa_mam_fv_$MV$ } } set_variable = { name = te_pa_fv value = scope:te_pa_home.var:te_pa_mam_fv_$MV$ } }
+	else_if = { limit = { has_variable = te_pa_fv } remove_variable = te_pa_fv }
+	if = { limit = { scope:te_pa_home = { has_variable = te_pa_mam_inc_ret_acc_$MV$ } } set_variable = { name = te_pa_inc_ret_acc value = scope:te_pa_home.var:te_pa_mam_inc_ret_acc_$MV$ } }
+	else_if = { limit = { has_variable = te_pa_inc_ret_acc } remove_variable = te_pa_inc_ret_acc }
+	if = { limit = { scope:te_pa_home = { has_variable = te_pa_mam_inc_ret_y_$MV$ } } set_variable = { name = te_pa_inc_ret_y value = scope:te_pa_home.var:te_pa_mam_inc_ret_y_$MV$ } }
+	else_if = { limit = { has_variable = te_pa_inc_ret_y } remove_variable = te_pa_inc_ret_y }
+	if = { limit = { scope:te_pa_home = { has_variable = te_pa_mam_inc_rent_acc_$MV$ } } set_variable = { name = te_pa_inc_rent_acc value = scope:te_pa_home.var:te_pa_mam_inc_rent_acc_$MV$ } }
+	else_if = { limit = { has_variable = te_pa_inc_rent_acc } remove_variable = te_pa_inc_rent_acc }
+	if = { limit = { scope:te_pa_home = { has_variable = te_pa_mam_inc_rent_y_$MV$ } } set_variable = { name = te_pa_inc_rent_y value = scope:te_pa_home.var:te_pa_mam_inc_rent_y_$MV$ } }
+	else_if = { limit = { has_variable = te_pa_inc_rent_y } remove_variable = te_pa_inc_rent_y }
+	if = { limit = { scope:te_pa_home = { has_variable = te_pa_mam_inc_conc_acc_$MV$ } } set_variable = { name = te_pa_inc_conc_acc value = scope:te_pa_home.var:te_pa_mam_inc_conc_acc_$MV$ } }
+	else_if = { limit = { has_variable = te_pa_inc_conc_acc } remove_variable = te_pa_inc_conc_acc }
+	if = { limit = { scope:te_pa_home = { has_variable = te_pa_mam_inc_conc_y_$MV$ } } set_variable = { name = te_pa_inc_conc_y value = scope:te_pa_home.var:te_pa_mam_inc_conc_y_$MV$ } }
+	else_if = { limit = { has_variable = te_pa_inc_conc_y } remove_variable = te_pa_inc_conc_y }
+	if = { limit = { scope:te_pa_home = { has_variable = te_pa_mam_inc_relief_acc_$MV$ } } set_variable = { name = te_pa_inc_relief_acc value = scope:te_pa_home.var:te_pa_mam_inc_relief_acc_$MV$ } }
+	else_if = { limit = { has_variable = te_pa_inc_relief_acc } remove_variable = te_pa_inc_relief_acc }
+	if = { limit = { scope:te_pa_home = { has_variable = te_pa_mam_inc_relief_y_$MV$ } } set_variable = { name = te_pa_inc_relief_y value = scope:te_pa_home.var:te_pa_mam_inc_relief_y_$MV$ } }
+	else_if = { limit = { has_variable = te_pa_inc_relief_y } remove_variable = te_pa_inc_relief_y }
+	if = { limit = { scope:te_pa_home = { has_variable = te_pa_mam_inc_other_acc_$MV$ } } set_variable = { name = te_pa_inc_other_acc value = scope:te_pa_home.var:te_pa_mam_inc_other_acc_$MV$ } }
+	else_if = { limit = { has_variable = te_pa_inc_other_acc } remove_variable = te_pa_inc_other_acc }
+	if = { limit = { scope:te_pa_home = { has_variable = te_pa_mam_inc_other_y_$MV$ } } set_variable = { name = te_pa_inc_other_y value = scope:te_pa_home.var:te_pa_mam_inc_other_y_$MV$ } }
+	else_if = { limit = { has_variable = te_pa_inc_other_y } remove_variable = te_pa_inc_other_y }
+	if = { limit = { scope:te_pa_home = { has_variable = te_pa_mam_inc_trade_acc_$MV$ } } set_variable = { name = te_pa_inc_trade_acc value = scope:te_pa_home.var:te_pa_mam_inc_trade_acc_$MV$ } }
+	else_if = { limit = { has_variable = te_pa_inc_trade_acc } remove_variable = te_pa_inc_trade_acc }
+	if = { limit = { scope:te_pa_home = { has_variable = te_pa_mam_inc_trade_y_$MV$ } } set_variable = { name = te_pa_inc_trade_y value = scope:te_pa_home.var:te_pa_mam_inc_trade_y_$MV$ } }
+	else_if = { limit = { has_variable = te_pa_inc_trade_y } remove_variable = te_pa_inc_trade_y }
+	if = { limit = { scope:te_pa_home = { has_variable = te_pa_mam_inc_dues_acc_$MV$ } } set_variable = { name = te_pa_inc_dues_acc value = scope:te_pa_home.var:te_pa_mam_inc_dues_acc_$MV$ } }
+	else_if = { limit = { has_variable = te_pa_inc_dues_acc } remove_variable = te_pa_inc_dues_acc }
+	if = { limit = { scope:te_pa_home = { has_variable = te_pa_mam_inc_dues_y_$MV$ } } set_variable = { name = te_pa_inc_dues_y value = scope:te_pa_home.var:te_pa_mam_inc_dues_y_$MV$ } }
+	else_if = { limit = { has_variable = te_pa_inc_dues_y } remove_variable = te_pa_inc_dues_y }
+	if = { limit = { scope:te_pa_home = { has_variable = te_pa_mam_inc_conc_hid_acc_$MV$ } } set_variable = { name = te_pa_inc_conc_hid_acc value = scope:te_pa_home.var:te_pa_mam_inc_conc_hid_acc_$MV$ } }
+	else_if = { limit = { has_variable = te_pa_inc_conc_hid_acc } remove_variable = te_pa_inc_conc_hid_acc }
+	if = { limit = { scope:te_pa_home = { has_variable = te_pa_mam_inc_conc_hid_y_$MV$ } } set_variable = { name = te_pa_inc_conc_hid_y value = scope:te_pa_home.var:te_pa_mam_inc_conc_hid_y_$MV$ } }
+	else_if = { limit = { has_variable = te_pa_inc_conc_hid_y } remove_variable = te_pa_inc_conc_hid_y }
+	if = { limit = { scope:te_pa_home = { has_variable = te_pa_mam_out_points_acc_$MV$ } } set_variable = { name = te_pa_out_points_acc value = scope:te_pa_home.var:te_pa_mam_out_points_acc_$MV$ } }
+	else_if = { limit = { has_variable = te_pa_out_points_acc } remove_variable = te_pa_out_points_acc }
+	if = { limit = { scope:te_pa_home = { has_variable = te_pa_mam_out_points_y_$MV$ } } set_variable = { name = te_pa_out_points_y value = scope:te_pa_home.var:te_pa_mam_out_points_y_$MV$ } }
+	else_if = { limit = { has_variable = te_pa_out_points_y } remove_variable = te_pa_out_points_y }
+	if = { limit = { scope:te_pa_home = { has_variable = te_pa_mam_out_upkeep_acc_$MV$ } } set_variable = { name = te_pa_out_upkeep_acc value = scope:te_pa_home.var:te_pa_mam_out_upkeep_acc_$MV$ } }
+	else_if = { limit = { has_variable = te_pa_out_upkeep_acc } remove_variable = te_pa_out_upkeep_acc }
+	if = { limit = { scope:te_pa_home = { has_variable = te_pa_mam_out_upkeep_y_$MV$ } } set_variable = { name = te_pa_out_upkeep_y value = scope:te_pa_home.var:te_pa_mam_out_upkeep_y_$MV$ } }
+	else_if = { limit = { has_variable = te_pa_out_upkeep_y } remove_variable = te_pa_out_upkeep_y }
+	if = { limit = { scope:te_pa_home = { has_variable = te_pa_mam_out_found_acc_$MV$ } } set_variable = { name = te_pa_out_found_acc value = scope:te_pa_home.var:te_pa_mam_out_found_acc_$MV$ } }
+	else_if = { limit = { has_variable = te_pa_out_found_acc } remove_variable = te_pa_out_found_acc }
+	if = { limit = { scope:te_pa_home = { has_variable = te_pa_mam_out_found_y_$MV$ } } set_variable = { name = te_pa_out_found_y value = scope:te_pa_home.var:te_pa_mam_out_found_y_$MV$ } }
+	else_if = { limit = { has_variable = te_pa_out_found_y } remove_variable = te_pa_out_found_y }
+	if = { limit = { scope:te_pa_home = { has_variable = te_pa_mam_out_camp_acc_$MV$ } } set_variable = { name = te_pa_out_camp_acc value = scope:te_pa_home.var:te_pa_mam_out_camp_acc_$MV$ } }
+	else_if = { limit = { has_variable = te_pa_out_camp_acc } remove_variable = te_pa_out_camp_acc }
+	if = { limit = { scope:te_pa_home = { has_variable = te_pa_mam_out_camp_y_$MV$ } } set_variable = { name = te_pa_out_camp_y value = scope:te_pa_home.var:te_pa_mam_out_camp_y_$MV$ } }
+	else_if = { limit = { has_variable = te_pa_out_camp_y } remove_variable = te_pa_out_camp_y }
+	if = { limit = { scope:te_pa_home = { has_variable = te_pa_mam_out_tech_acc_$MV$ } } set_variable = { name = te_pa_out_tech_acc value = scope:te_pa_home.var:te_pa_mam_out_tech_acc_$MV$ } }
+	else_if = { limit = { has_variable = te_pa_out_tech_acc } remove_variable = te_pa_out_tech_acc }
+	if = { limit = { scope:te_pa_home = { has_variable = te_pa_mam_out_tech_y_$MV$ } } set_variable = { name = te_pa_out_tech_y value = scope:te_pa_home.var:te_pa_mam_out_tech_y_$MV$ } }
+	else_if = { limit = { has_variable = te_pa_out_tech_y } remove_variable = te_pa_out_tech_y }
+	if = { limit = { scope:te_pa_home = { has_variable = te_pa_mam_out_labor_acc_$MV$ } } set_variable = { name = te_pa_out_labor_acc value = scope:te_pa_home.var:te_pa_mam_out_labor_acc_$MV$ } }
+	else_if = { limit = { has_variable = te_pa_out_labor_acc } remove_variable = te_pa_out_labor_acc }
+	if = { limit = { scope:te_pa_home = { has_variable = te_pa_mam_out_labor_y_$MV$ } } set_variable = { name = te_pa_out_labor_y value = scope:te_pa_home.var:te_pa_mam_out_labor_y_$MV$ } }
+	else_if = { limit = { has_variable = te_pa_out_labor_y } remove_variable = te_pa_out_labor_y }
+	if = { limit = { scope:te_pa_home = { has_variable = te_pa_mam_out_abroad_acc_$MV$ } } set_variable = { name = te_pa_out_abroad_acc value = scope:te_pa_home.var:te_pa_mam_out_abroad_acc_$MV$ } }
+	else_if = { limit = { has_variable = te_pa_out_abroad_acc } remove_variable = te_pa_out_abroad_acc }
+	if = { limit = { scope:te_pa_home = { has_variable = te_pa_mam_out_abroad_y_$MV$ } } set_variable = { name = te_pa_out_abroad_y value = scope:te_pa_home.var:te_pa_mam_out_abroad_y_$MV$ } }
+	else_if = { limit = { has_variable = te_pa_out_abroad_y } remove_variable = te_pa_out_abroad_y }
+	if = { limit = { scope:te_pa_home = { has_variable = te_pa_mam_out_other_acc_$MV$ } } set_variable = { name = te_pa_out_other_acc value = scope:te_pa_home.var:te_pa_mam_out_other_acc_$MV$ } }
+	else_if = { limit = { has_variable = te_pa_out_other_acc } remove_variable = te_pa_out_other_acc }
+	if = { limit = { scope:te_pa_home = { has_variable = te_pa_mam_out_other_y_$MV$ } } set_variable = { name = te_pa_out_other_y value = scope:te_pa_home.var:te_pa_mam_out_other_y_$MV$ } }
+	else_if = { limit = { has_variable = te_pa_out_other_y } remove_variable = te_pa_out_other_y }
+	if = { limit = { scope:te_pa_home = { has_variable = te_pa_mam_out_rival_acc_$MV$ } } set_variable = { name = te_pa_out_rival_acc value = scope:te_pa_home.var:te_pa_mam_out_rival_acc_$MV$ } }
+	else_if = { limit = { has_variable = te_pa_out_rival_acc } remove_variable = te_pa_out_rival_acc }
+	if = { limit = { scope:te_pa_home = { has_variable = te_pa_mam_out_rival_y_$MV$ } } set_variable = { name = te_pa_out_rival_y value = scope:te_pa_home.var:te_pa_mam_out_rival_y_$MV$ } }
+	else_if = { limit = { has_variable = te_pa_out_rival_y } remove_variable = te_pa_out_rival_y }
+	if = { limit = { scope:te_pa_home = { has_variable = te_pa_mam_out_secret_acc_$MV$ } } set_variable = { name = te_pa_out_secret_acc value = scope:te_pa_home.var:te_pa_mam_out_secret_acc_$MV$ } }
+	else_if = { limit = { has_variable = te_pa_out_secret_acc } remove_variable = te_pa_out_secret_acc }
+	if = { limit = { scope:te_pa_home = { has_variable = te_pa_mam_out_secret_y_$MV$ } } set_variable = { name = te_pa_out_secret_y value = scope:te_pa_home.var:te_pa_mam_out_secret_y_$MV$ } }
+	else_if = { limit = { has_variable = te_pa_out_secret_y } remove_variable = te_pa_out_secret_y }
+	if = { limit = { scope:te_pa_home = { has_variable = te_pa_mam_conn_in_acc_$MV$ } } set_variable = { name = te_pa_conn_in_acc value = scope:te_pa_home.var:te_pa_mam_conn_in_acc_$MV$ } }
+	else_if = { limit = { has_variable = te_pa_conn_in_acc } remove_variable = te_pa_conn_in_acc }
+	if = { limit = { scope:te_pa_home = { has_variable = te_pa_mam_conn_in_y_$MV$ } } set_variable = { name = te_pa_conn_in_y value = scope:te_pa_home.var:te_pa_mam_conn_in_y_$MV$ } }
+	else_if = { limit = { has_variable = te_pa_conn_in_y } remove_variable = te_pa_conn_in_y }
+	if = { limit = { scope:te_pa_home = { has_variable = te_pa_mam_conn_out_acc_$MV$ } } set_variable = { name = te_pa_conn_out_acc value = scope:te_pa_home.var:te_pa_mam_conn_out_acc_$MV$ } }
+	else_if = { limit = { has_variable = te_pa_conn_out_acc } remove_variable = te_pa_conn_out_acc }
+	if = { limit = { scope:te_pa_home = { has_variable = te_pa_mam_conn_out_y_$MV$ } } set_variable = { name = te_pa_conn_out_y value = scope:te_pa_home.var:te_pa_mam_conn_out_y_$MV$ } }
+	else_if = { limit = { has_variable = te_pa_conn_out_y } remove_variable = te_pa_conn_out_y }
+	if = { limit = { scope:te_pa_home = { has_variable = te_pa_mam_conn_spent_acc_$MV$ } } set_variable = { name = te_pa_conn_spent_acc value = scope:te_pa_home.var:te_pa_mam_conn_spent_acc_$MV$ } }
+	else_if = { limit = { has_variable = te_pa_conn_spent_acc } remove_variable = te_pa_conn_spent_acc }
+	if = { limit = { scope:te_pa_home = { has_variable = te_pa_mam_conn_spent_y_$MV$ } } set_variable = { name = te_pa_conn_spent_y value = scope:te_pa_home.var:te_pa_mam_conn_spent_y_$MV$ } }
+	else_if = { limit = { has_variable = te_pa_conn_spent_y } remove_variable = te_pa_conn_spent_y }
+	if = { limit = { scope:te_pa_home = { has_variable = te_pa_mam_conn_ev_acc_$MV$ } } set_variable = { name = te_pa_conn_ev_acc value = scope:te_pa_home.var:te_pa_mam_conn_ev_acc_$MV$ } }
+	else_if = { limit = { has_variable = te_pa_conn_ev_acc } remove_variable = te_pa_conn_ev_acc }
+	if = { limit = { scope:te_pa_home = { has_variable = te_pa_mam_conn_ev_y_$MV$ } } set_variable = { name = te_pa_conn_ev_y value = scope:te_pa_home.var:te_pa_mam_conn_ev_y_$MV$ } }
+	else_if = { limit = { has_variable = te_pa_conn_ev_y } remove_variable = te_pa_conn_ev_y }
+	if = { limit = { scope:te_pa_home = { has_variable = te_pa_mam_conn_secret_acc_$MV$ } } set_variable = { name = te_pa_conn_secret_acc value = scope:te_pa_home.var:te_pa_mam_conn_secret_acc_$MV$ } }
+	else_if = { limit = { has_variable = te_pa_conn_secret_acc } remove_variable = te_pa_conn_secret_acc }
+	if = { limit = { scope:te_pa_home = { has_variable = te_pa_mam_conn_secret_y_$MV$ } } set_variable = { name = te_pa_conn_secret_y value = scope:te_pa_home.var:te_pa_mam_conn_secret_y_$MV$ } }
+	else_if = { limit = { has_variable = te_pa_conn_secret_y } remove_variable = te_pa_conn_secret_y }
+	if = { limit = { scope:te_pa_home = { has_variable = te_pa_mam_stand_ev_acc_$MV$ } } set_variable = { name = te_pa_stand_ev_acc value = scope:te_pa_home.var:te_pa_mam_stand_ev_acc_$MV$ } }
+	else_if = { limit = { has_variable = te_pa_stand_ev_acc } remove_variable = te_pa_stand_ev_acc }
+	if = { limit = { scope:te_pa_home = { has_variable = te_pa_mam_stand_ev_y_$MV$ } } set_variable = { name = te_pa_stand_ev_y value = scope:te_pa_home.var:te_pa_mam_stand_ev_y_$MV$ } }
+	else_if = { limit = { has_variable = te_pa_stand_ev_y } remove_variable = te_pa_stand_ev_y }
+	if = { limit = { scope:te_pa_home = { has_variable = te_pa_mam_fv_earned_acc_$MV$ } } set_variable = { name = te_pa_fv_earned_acc value = scope:te_pa_home.var:te_pa_mam_fv_earned_acc_$MV$ } }
+	else_if = { limit = { has_variable = te_pa_fv_earned_acc } remove_variable = te_pa_fv_earned_acc }
+	if = { limit = { scope:te_pa_home = { has_variable = te_pa_mam_fv_earned_y_$MV$ } } set_variable = { name = te_pa_fv_earned_y value = scope:te_pa_home.var:te_pa_mam_fv_earned_y_$MV$ } }
+	else_if = { limit = { has_variable = te_pa_fv_earned_y } remove_variable = te_pa_fv_earned_y }
+	if = { limit = { scope:te_pa_home = { has_variable = te_pa_mam_fv_petition_acc_$MV$ } } set_variable = { name = te_pa_fv_petition_acc value = scope:te_pa_home.var:te_pa_mam_fv_petition_acc_$MV$ } }
+	else_if = { limit = { has_variable = te_pa_fv_petition_acc } remove_variable = te_pa_fv_petition_acc }
+	if = { limit = { scope:te_pa_home = { has_variable = te_pa_mam_fv_petition_y_$MV$ } } set_variable = { name = te_pa_fv_petition_y value = scope:te_pa_home.var:te_pa_mam_fv_petition_y_$MV$ } }
+	else_if = { limit = { has_variable = te_pa_fv_petition_y } remove_variable = te_pa_fv_petition_y }
+	if = { limit = { scope:te_pa_home = { has_variable = te_pa_mam_fv_spent_acc_$MV$ } } set_variable = { name = te_pa_fv_spent_acc value = scope:te_pa_home.var:te_pa_mam_fv_spent_acc_$MV$ } }
+	else_if = { limit = { has_variable = te_pa_fv_spent_acc } remove_variable = te_pa_fv_spent_acc }
+	if = { limit = { scope:te_pa_home = { has_variable = te_pa_mam_fv_spent_y_$MV$ } } set_variable = { name = te_pa_fv_spent_y value = scope:te_pa_home.var:te_pa_mam_fv_spent_y_$MV$ } }
+	else_if = { limit = { has_variable = te_pa_fv_spent_y } remove_variable = te_pa_fv_spent_y }
+	if = { limit = { scope:te_pa_home = { has_variable = te_pa_mam_fv_lost_acc_$MV$ } } set_variable = { name = te_pa_fv_lost_acc value = scope:te_pa_home.var:te_pa_mam_fv_lost_acc_$MV$ } }
+	else_if = { limit = { has_variable = te_pa_fv_lost_acc } remove_variable = te_pa_fv_lost_acc }
+	if = { limit = { scope:te_pa_home = { has_variable = te_pa_mam_fv_lost_y_$MV$ } } set_variable = { name = te_pa_fv_lost_y value = scope:te_pa_home.var:te_pa_mam_fv_lost_y_$MV$ } }
+	else_if = { limit = { has_variable = te_pa_fv_lost_y } remove_variable = te_pa_fv_lost_y }
+	if = { limit = { scope:te_pa_home = { has_variable = te_pa_mam_fv_fade_acc_$MV$ } } set_variable = { name = te_pa_fv_fade_acc value = scope:te_pa_home.var:te_pa_mam_fv_fade_acc_$MV$ } }
+	else_if = { limit = { has_variable = te_pa_fv_fade_acc } remove_variable = te_pa_fv_fade_acc }
+	if = { limit = { scope:te_pa_home = { has_variable = te_pa_mam_fv_fade_y_$MV$ } } set_variable = { name = te_pa_fv_fade_y value = scope:te_pa_home.var:te_pa_mam_fv_fade_y_$MV$ } }
+	else_if = { limit = { has_variable = te_pa_fv_fade_y } remove_variable = te_pa_fv_fade_y }
+	if = { limit = { scope:te_pa_home = { has_variable = te_pa_mam_cartel_$MV$ } } set_variable = { name = te_pa_cartel value = scope:te_pa_home.var:te_pa_mam_cartel_$MV$ } }
+	else_if = { limit = { has_variable = te_pa_cartel } remove_variable = te_pa_cartel }
+	if = { limit = { scope:te_pa_home = { has_variable = te_pa_mam_reg_$MV$ } } set_variable = { name = te_pa_reg value = scope:te_pa_home.var:te_pa_mam_reg_$MV$ } }
+	else_if = { limit = { has_variable = te_pa_reg } remove_variable = te_pa_reg }
+	if = { limit = { scope:te_pa_home = { has_variable = te_pa_mam_press_$MV$ } } set_variable = { name = te_pa_press value = scope:te_pa_home.var:te_pa_mam_press_$MV$ } }
+	else_if = { limit = { has_variable = te_pa_press } remove_variable = te_pa_press }
+	if = { limit = { scope:te_pa_home = { has_variable = te_pa_mam_found_$MV$ } } set_variable = { name = te_pa_found value = scope:te_pa_home.var:te_pa_mam_found_$MV$ } }
+	else_if = { limit = { has_variable = te_pa_found } remove_variable = te_pa_found }
+	if = { limit = { scope:te_pa_home = { has_variable = te_pa_mam_town_$MV$ } } set_variable = { name = te_pa_town value = scope:te_pa_home.var:te_pa_mam_town_$MV$ } }
+	else_if = { limit = { has_variable = te_pa_town } remove_variable = te_pa_town }
+	if = { limit = { scope:te_pa_home = { has_variable = te_pa_mam_lab_$MV$ } } set_variable = { name = te_pa_lab value = scope:te_pa_home.var:te_pa_mam_lab_$MV$ } }
+	else_if = { limit = { has_variable = te_pa_lab } remove_variable = te_pa_lab }
+	if = { limit = { scope:te_pa_home = { has_variable = te_pa_mam_ma_sc_month_$MV$ } } set_variable = { name = te_pa_ma_sc_month value = scope:te_pa_home.var:te_pa_mam_ma_sc_month_$MV$ } }
+	else_if = { limit = { has_variable = te_pa_ma_sc_month } remove_variable = te_pa_ma_sc_month }
+	if = { limit = { scope:te_pa_home = { has_variable = te_pa_mam_ma_sc_funds_$MV$ } } set_variable = { name = te_pa_ma_sc_funds value = scope:te_pa_home.var:te_pa_mam_ma_sc_funds_$MV$ } }
+	else_if = { limit = { has_variable = te_pa_ma_sc_funds } remove_variable = te_pa_ma_sc_funds }
+	if = { limit = { scope:te_pa_home = { has_variable = te_pa_mam_ma_sc_turns_$MV$ } } set_variable = { name = te_pa_ma_sc_turns value = scope:te_pa_home.var:te_pa_mam_ma_sc_turns_$MV$ } }
+	else_if = { limit = { has_variable = te_pa_ma_sc_turns } remove_variable = te_pa_ma_sc_turns }
+	if = { limit = { scope:te_pa_home = { has_variable = te_pa_mam_ma_sc_n_$MV$ } } set_variable = { name = te_pa_ma_sc_n value = scope:te_pa_home.var:te_pa_mam_ma_sc_n_$MV$ } }
+	else_if = { limit = { has_variable = te_pa_ma_sc_n } remove_variable = te_pa_ma_sc_n }
+	scope:te_pa_home = {
+		if = { limit = { has_variable = te_pa_mam_month_$MV$ } set_variable = { name = te_pa_ma_gap value = { value = te_history_month_index subtract = var:te_pa_mam_month_$MV$ min = 0 } } }
+		if = {
+			limit = { has_variable = te_pa_ma_rev_$MV$ }
+			set_variable = { name = te_pa_ma_rev_want value = var:te_pa_ma_rev_$MV$ }
+			remove_variable = te_pa_ma_rev_$MV$
+		}
+	}
+}
+
+# Country scope, te_pa_monthly's step after its movement walk (through te_pa_gen_ma_each_type). A mirror whose
+# type is not hosted (neither in private_actors_config.MA_HOSTED nor taken by the debug switch
+# te_pa_ma_debug_on) is cleared, with the ma_revolution self-check's mark for the type, so switching the debug
+# host off, or taking a type out of the list, leaves no mirror behind, even where no movement of the type is
+# left to suspend.
+te_pa_gen_ma_mirror_clear = {
+	if = {
+		limit = {
+			has_variable = te_pa_mam_month_$MV$
+			te_pa_gen_ma_listed_$MV$ = no
+			NOT = { te_pa_ma_debug_on > 0 }
+		}
+		if = { limit = { has_variable = te_pa_mam_init_$MV$ } remove_variable = te_pa_mam_init_$MV$ }
+		if = { limit = { has_variable = te_pa_mam_kind_$MV$ } remove_variable = te_pa_mam_kind_$MV$ }
+		if = { limit = { has_variable = te_pa_mam_turn_in_$MV$ } remove_variable = te_pa_mam_turn_in_$MV$ }
+		if = { limit = { has_variable = te_pa_mam_ma_born_$MV$ } remove_variable = te_pa_mam_ma_born_$MV$ }
+		if = { limit = { has_variable = te_pa_mam_turns_$MV$ } remove_variable = te_pa_mam_turns_$MV$ }
+		if = { limit = { has_variable = te_pa_mam_age_q_$MV$ } remove_variable = te_pa_mam_age_q_$MV$ }
+		if = { limit = { has_variable = te_pa_mam_goal_$MV$ } remove_variable = te_pa_mam_goal_$MV$ }
+		if = { limit = { has_variable = te_pa_mam_reason_$MV$ } remove_variable = te_pa_mam_reason_$MV$ }
+		if = { limit = { has_variable = te_pa_mam_reason_val_$MV$ } remove_variable = te_pa_mam_reason_val_$MV$ }
+		if = { limit = { has_variable = te_pa_mam_reason_good_$MV$ } remove_variable = te_pa_mam_reason_good_$MV$ }
+		if = { limit = { has_variable = te_pa_mam_reason_law_$MV$ } remove_variable = te_pa_mam_reason_law_$MV$ }
+		if = { limit = { has_variable = te_pa_mam_funds_$MV$ } remove_variable = te_pa_mam_funds_$MV$ }
+		if = { limit = { has_variable = te_pa_mam_conn_$MV$ } remove_variable = te_pa_mam_conn_$MV$ }
+		if = { limit = { has_variable = te_pa_mam_stand_$MV$ } remove_variable = te_pa_mam_stand_$MV$ }
+		if = { limit = { has_variable = te_pa_mam_griev_$MV$ } remove_variable = te_pa_mam_griev_$MV$ }
+		if = { limit = { has_variable = te_pa_mam_restrained_q_$MV$ } remove_variable = te_pa_mam_restrained_q_$MV$ }
+		if = { limit = { has_variable = te_pa_mam_posture_$MV$ } remove_variable = te_pa_mam_posture_$MV$ }
+		if = { limit = { has_variable = te_pa_mam_posture_hand_$MV$ } remove_variable = te_pa_mam_posture_hand_$MV$ }
+		if = { limit = { has_variable = te_pa_mam_fv_$MV$ } remove_variable = te_pa_mam_fv_$MV$ }
+		if = { limit = { has_variable = te_pa_mam_inc_ret_acc_$MV$ } remove_variable = te_pa_mam_inc_ret_acc_$MV$ }
+		if = { limit = { has_variable = te_pa_mam_inc_ret_y_$MV$ } remove_variable = te_pa_mam_inc_ret_y_$MV$ }
+		if = { limit = { has_variable = te_pa_mam_inc_rent_acc_$MV$ } remove_variable = te_pa_mam_inc_rent_acc_$MV$ }
+		if = { limit = { has_variable = te_pa_mam_inc_rent_y_$MV$ } remove_variable = te_pa_mam_inc_rent_y_$MV$ }
+		if = { limit = { has_variable = te_pa_mam_inc_conc_acc_$MV$ } remove_variable = te_pa_mam_inc_conc_acc_$MV$ }
+		if = { limit = { has_variable = te_pa_mam_inc_conc_y_$MV$ } remove_variable = te_pa_mam_inc_conc_y_$MV$ }
+		if = { limit = { has_variable = te_pa_mam_inc_relief_acc_$MV$ } remove_variable = te_pa_mam_inc_relief_acc_$MV$ }
+		if = { limit = { has_variable = te_pa_mam_inc_relief_y_$MV$ } remove_variable = te_pa_mam_inc_relief_y_$MV$ }
+		if = { limit = { has_variable = te_pa_mam_inc_other_acc_$MV$ } remove_variable = te_pa_mam_inc_other_acc_$MV$ }
+		if = { limit = { has_variable = te_pa_mam_inc_other_y_$MV$ } remove_variable = te_pa_mam_inc_other_y_$MV$ }
+		if = { limit = { has_variable = te_pa_mam_inc_trade_acc_$MV$ } remove_variable = te_pa_mam_inc_trade_acc_$MV$ }
+		if = { limit = { has_variable = te_pa_mam_inc_trade_y_$MV$ } remove_variable = te_pa_mam_inc_trade_y_$MV$ }
+		if = { limit = { has_variable = te_pa_mam_inc_dues_acc_$MV$ } remove_variable = te_pa_mam_inc_dues_acc_$MV$ }
+		if = { limit = { has_variable = te_pa_mam_inc_dues_y_$MV$ } remove_variable = te_pa_mam_inc_dues_y_$MV$ }
+		if = { limit = { has_variable = te_pa_mam_inc_conc_hid_acc_$MV$ } remove_variable = te_pa_mam_inc_conc_hid_acc_$MV$ }
+		if = { limit = { has_variable = te_pa_mam_inc_conc_hid_y_$MV$ } remove_variable = te_pa_mam_inc_conc_hid_y_$MV$ }
+		if = { limit = { has_variable = te_pa_mam_out_points_acc_$MV$ } remove_variable = te_pa_mam_out_points_acc_$MV$ }
+		if = { limit = { has_variable = te_pa_mam_out_points_y_$MV$ } remove_variable = te_pa_mam_out_points_y_$MV$ }
+		if = { limit = { has_variable = te_pa_mam_out_upkeep_acc_$MV$ } remove_variable = te_pa_mam_out_upkeep_acc_$MV$ }
+		if = { limit = { has_variable = te_pa_mam_out_upkeep_y_$MV$ } remove_variable = te_pa_mam_out_upkeep_y_$MV$ }
+		if = { limit = { has_variable = te_pa_mam_out_found_acc_$MV$ } remove_variable = te_pa_mam_out_found_acc_$MV$ }
+		if = { limit = { has_variable = te_pa_mam_out_found_y_$MV$ } remove_variable = te_pa_mam_out_found_y_$MV$ }
+		if = { limit = { has_variable = te_pa_mam_out_camp_acc_$MV$ } remove_variable = te_pa_mam_out_camp_acc_$MV$ }
+		if = { limit = { has_variable = te_pa_mam_out_camp_y_$MV$ } remove_variable = te_pa_mam_out_camp_y_$MV$ }
+		if = { limit = { has_variable = te_pa_mam_out_tech_acc_$MV$ } remove_variable = te_pa_mam_out_tech_acc_$MV$ }
+		if = { limit = { has_variable = te_pa_mam_out_tech_y_$MV$ } remove_variable = te_pa_mam_out_tech_y_$MV$ }
+		if = { limit = { has_variable = te_pa_mam_out_labor_acc_$MV$ } remove_variable = te_pa_mam_out_labor_acc_$MV$ }
+		if = { limit = { has_variable = te_pa_mam_out_labor_y_$MV$ } remove_variable = te_pa_mam_out_labor_y_$MV$ }
+		if = { limit = { has_variable = te_pa_mam_out_abroad_acc_$MV$ } remove_variable = te_pa_mam_out_abroad_acc_$MV$ }
+		if = { limit = { has_variable = te_pa_mam_out_abroad_y_$MV$ } remove_variable = te_pa_mam_out_abroad_y_$MV$ }
+		if = { limit = { has_variable = te_pa_mam_out_other_acc_$MV$ } remove_variable = te_pa_mam_out_other_acc_$MV$ }
+		if = { limit = { has_variable = te_pa_mam_out_other_y_$MV$ } remove_variable = te_pa_mam_out_other_y_$MV$ }
+		if = { limit = { has_variable = te_pa_mam_out_rival_acc_$MV$ } remove_variable = te_pa_mam_out_rival_acc_$MV$ }
+		if = { limit = { has_variable = te_pa_mam_out_rival_y_$MV$ } remove_variable = te_pa_mam_out_rival_y_$MV$ }
+		if = { limit = { has_variable = te_pa_mam_out_secret_acc_$MV$ } remove_variable = te_pa_mam_out_secret_acc_$MV$ }
+		if = { limit = { has_variable = te_pa_mam_out_secret_y_$MV$ } remove_variable = te_pa_mam_out_secret_y_$MV$ }
+		if = { limit = { has_variable = te_pa_mam_conn_in_acc_$MV$ } remove_variable = te_pa_mam_conn_in_acc_$MV$ }
+		if = { limit = { has_variable = te_pa_mam_conn_in_y_$MV$ } remove_variable = te_pa_mam_conn_in_y_$MV$ }
+		if = { limit = { has_variable = te_pa_mam_conn_out_acc_$MV$ } remove_variable = te_pa_mam_conn_out_acc_$MV$ }
+		if = { limit = { has_variable = te_pa_mam_conn_out_y_$MV$ } remove_variable = te_pa_mam_conn_out_y_$MV$ }
+		if = { limit = { has_variable = te_pa_mam_conn_spent_acc_$MV$ } remove_variable = te_pa_mam_conn_spent_acc_$MV$ }
+		if = { limit = { has_variable = te_pa_mam_conn_spent_y_$MV$ } remove_variable = te_pa_mam_conn_spent_y_$MV$ }
+		if = { limit = { has_variable = te_pa_mam_conn_ev_acc_$MV$ } remove_variable = te_pa_mam_conn_ev_acc_$MV$ }
+		if = { limit = { has_variable = te_pa_mam_conn_ev_y_$MV$ } remove_variable = te_pa_mam_conn_ev_y_$MV$ }
+		if = { limit = { has_variable = te_pa_mam_conn_secret_acc_$MV$ } remove_variable = te_pa_mam_conn_secret_acc_$MV$ }
+		if = { limit = { has_variable = te_pa_mam_conn_secret_y_$MV$ } remove_variable = te_pa_mam_conn_secret_y_$MV$ }
+		if = { limit = { has_variable = te_pa_mam_stand_ev_acc_$MV$ } remove_variable = te_pa_mam_stand_ev_acc_$MV$ }
+		if = { limit = { has_variable = te_pa_mam_stand_ev_y_$MV$ } remove_variable = te_pa_mam_stand_ev_y_$MV$ }
+		if = { limit = { has_variable = te_pa_mam_fv_earned_acc_$MV$ } remove_variable = te_pa_mam_fv_earned_acc_$MV$ }
+		if = { limit = { has_variable = te_pa_mam_fv_earned_y_$MV$ } remove_variable = te_pa_mam_fv_earned_y_$MV$ }
+		if = { limit = { has_variable = te_pa_mam_fv_petition_acc_$MV$ } remove_variable = te_pa_mam_fv_petition_acc_$MV$ }
+		if = { limit = { has_variable = te_pa_mam_fv_petition_y_$MV$ } remove_variable = te_pa_mam_fv_petition_y_$MV$ }
+		if = { limit = { has_variable = te_pa_mam_fv_spent_acc_$MV$ } remove_variable = te_pa_mam_fv_spent_acc_$MV$ }
+		if = { limit = { has_variable = te_pa_mam_fv_spent_y_$MV$ } remove_variable = te_pa_mam_fv_spent_y_$MV$ }
+		if = { limit = { has_variable = te_pa_mam_fv_lost_acc_$MV$ } remove_variable = te_pa_mam_fv_lost_acc_$MV$ }
+		if = { limit = { has_variable = te_pa_mam_fv_lost_y_$MV$ } remove_variable = te_pa_mam_fv_lost_y_$MV$ }
+		if = { limit = { has_variable = te_pa_mam_fv_fade_acc_$MV$ } remove_variable = te_pa_mam_fv_fade_acc_$MV$ }
+		if = { limit = { has_variable = te_pa_mam_fv_fade_y_$MV$ } remove_variable = te_pa_mam_fv_fade_y_$MV$ }
+		if = { limit = { has_variable = te_pa_mam_cartel_$MV$ } remove_variable = te_pa_mam_cartel_$MV$ }
+		if = { limit = { has_variable = te_pa_mam_reg_$MV$ } remove_variable = te_pa_mam_reg_$MV$ }
+		if = { limit = { has_variable = te_pa_mam_press_$MV$ } remove_variable = te_pa_mam_press_$MV$ }
+		if = { limit = { has_variable = te_pa_mam_found_$MV$ } remove_variable = te_pa_mam_found_$MV$ }
+		if = { limit = { has_variable = te_pa_mam_town_$MV$ } remove_variable = te_pa_mam_town_$MV$ }
+		if = { limit = { has_variable = te_pa_mam_lab_$MV$ } remove_variable = te_pa_mam_lab_$MV$ }
+		if = { limit = { has_variable = te_pa_mam_ma_sc_month_$MV$ } remove_variable = te_pa_mam_ma_sc_month_$MV$ }
+		if = { limit = { has_variable = te_pa_mam_ma_sc_funds_$MV$ } remove_variable = te_pa_mam_ma_sc_funds_$MV$ }
+		if = { limit = { has_variable = te_pa_mam_ma_sc_turns_$MV$ } remove_variable = te_pa_mam_ma_sc_turns_$MV$ }
+		if = { limit = { has_variable = te_pa_mam_ma_sc_n_$MV$ } remove_variable = te_pa_mam_ma_sc_n_$MV$ }
+		if = { limit = { has_variable = te_pa_ma_rev_$MV$ } remove_variable = te_pa_ma_rev_$MV$ }
+		remove_variable = te_pa_mam_month_$MV$
+	}
+}
+
+# Country scope, a civil war's winner where the revolutionaries won (te_pa_repair_after_civil_war, through
+# te_pa_gen_ma_each_type; scope:te_cw_loser the original, which still resolves, and scope:te_pa_home the
+# winner). The winner continues the nation (owner, 2026-09-26), and where both sides held a variable the
+# winner's own value is kept, so a mirror the uprising wrote during the war would beat the nation's: where the
+# loser held a mirror for the type, it is copied over the winner's field by field, and the winner's movement
+# of the type lets its own record go (te_pa_ma_suspend, no mirror write), so the next pulse's attach gives it
+# the nation's. Where the loser held none, the winner's own record stands. The ma_revolution self-check's
+# mark: the loser's te_pa_ma_born for the type, on the winner, read at the attach that restores the type.
+te_pa_gen_ma_cw_restore = {
+	if = {
+		limit = { scope:te_cw_loser ?= { has_variable = te_pa_mam_month_$MV$ } }
+		if = { limit = { scope:te_cw_loser = { has_variable = te_pa_mam_init_$MV$ } } set_variable = { name = te_pa_mam_init_$MV$ value = scope:te_cw_loser.var:te_pa_mam_init_$MV$ } }
+		else_if = { limit = { has_variable = te_pa_mam_init_$MV$ } remove_variable = te_pa_mam_init_$MV$ }
+		if = { limit = { scope:te_cw_loser = { has_variable = te_pa_mam_kind_$MV$ } } set_variable = { name = te_pa_mam_kind_$MV$ value = scope:te_cw_loser.var:te_pa_mam_kind_$MV$ } }
+		else_if = { limit = { has_variable = te_pa_mam_kind_$MV$ } remove_variable = te_pa_mam_kind_$MV$ }
+		if = { limit = { scope:te_cw_loser = { has_variable = te_pa_mam_turn_in_$MV$ } } set_variable = { name = te_pa_mam_turn_in_$MV$ value = scope:te_cw_loser.var:te_pa_mam_turn_in_$MV$ } }
+		else_if = { limit = { has_variable = te_pa_mam_turn_in_$MV$ } remove_variable = te_pa_mam_turn_in_$MV$ }
+		if = { limit = { scope:te_cw_loser = { has_variable = te_pa_mam_ma_born_$MV$ } } set_variable = { name = te_pa_mam_ma_born_$MV$ value = scope:te_cw_loser.var:te_pa_mam_ma_born_$MV$ } }
+		else_if = { limit = { has_variable = te_pa_mam_ma_born_$MV$ } remove_variable = te_pa_mam_ma_born_$MV$ }
+		if = { limit = { scope:te_cw_loser = { has_variable = te_pa_mam_turns_$MV$ } } set_variable = { name = te_pa_mam_turns_$MV$ value = scope:te_cw_loser.var:te_pa_mam_turns_$MV$ } }
+		else_if = { limit = { has_variable = te_pa_mam_turns_$MV$ } remove_variable = te_pa_mam_turns_$MV$ }
+		if = { limit = { scope:te_cw_loser = { has_variable = te_pa_mam_age_q_$MV$ } } set_variable = { name = te_pa_mam_age_q_$MV$ value = scope:te_cw_loser.var:te_pa_mam_age_q_$MV$ } }
+		else_if = { limit = { has_variable = te_pa_mam_age_q_$MV$ } remove_variable = te_pa_mam_age_q_$MV$ }
+		if = { limit = { scope:te_cw_loser = { has_variable = te_pa_mam_goal_$MV$ } } set_variable = { name = te_pa_mam_goal_$MV$ value = scope:te_cw_loser.var:te_pa_mam_goal_$MV$ } }
+		else_if = { limit = { has_variable = te_pa_mam_goal_$MV$ } remove_variable = te_pa_mam_goal_$MV$ }
+		if = { limit = { scope:te_cw_loser = { has_variable = te_pa_mam_reason_$MV$ } } set_variable = { name = te_pa_mam_reason_$MV$ value = scope:te_cw_loser.var:te_pa_mam_reason_$MV$ } }
+		else_if = { limit = { has_variable = te_pa_mam_reason_$MV$ } remove_variable = te_pa_mam_reason_$MV$ }
+		if = { limit = { scope:te_cw_loser = { has_variable = te_pa_mam_reason_val_$MV$ } } set_variable = { name = te_pa_mam_reason_val_$MV$ value = scope:te_cw_loser.var:te_pa_mam_reason_val_$MV$ } }
+		else_if = { limit = { has_variable = te_pa_mam_reason_val_$MV$ } remove_variable = te_pa_mam_reason_val_$MV$ }
+		if = { limit = { scope:te_cw_loser = { has_variable = te_pa_mam_reason_good_$MV$ } } set_variable = { name = te_pa_mam_reason_good_$MV$ value = scope:te_cw_loser.var:te_pa_mam_reason_good_$MV$ } }
+		else_if = { limit = { has_variable = te_pa_mam_reason_good_$MV$ } remove_variable = te_pa_mam_reason_good_$MV$ }
+		if = { limit = { scope:te_cw_loser = { has_variable = te_pa_mam_reason_law_$MV$ } } set_variable = { name = te_pa_mam_reason_law_$MV$ value = scope:te_cw_loser.var:te_pa_mam_reason_law_$MV$ } }
+		else_if = { limit = { has_variable = te_pa_mam_reason_law_$MV$ } remove_variable = te_pa_mam_reason_law_$MV$ }
+		if = { limit = { scope:te_cw_loser = { has_variable = te_pa_mam_funds_$MV$ } } set_variable = { name = te_pa_mam_funds_$MV$ value = scope:te_cw_loser.var:te_pa_mam_funds_$MV$ } }
+		else_if = { limit = { has_variable = te_pa_mam_funds_$MV$ } remove_variable = te_pa_mam_funds_$MV$ }
+		if = { limit = { scope:te_cw_loser = { has_variable = te_pa_mam_conn_$MV$ } } set_variable = { name = te_pa_mam_conn_$MV$ value = scope:te_cw_loser.var:te_pa_mam_conn_$MV$ } }
+		else_if = { limit = { has_variable = te_pa_mam_conn_$MV$ } remove_variable = te_pa_mam_conn_$MV$ }
+		if = { limit = { scope:te_cw_loser = { has_variable = te_pa_mam_stand_$MV$ } } set_variable = { name = te_pa_mam_stand_$MV$ value = scope:te_cw_loser.var:te_pa_mam_stand_$MV$ } }
+		else_if = { limit = { has_variable = te_pa_mam_stand_$MV$ } remove_variable = te_pa_mam_stand_$MV$ }
+		if = { limit = { scope:te_cw_loser = { has_variable = te_pa_mam_griev_$MV$ } } set_variable = { name = te_pa_mam_griev_$MV$ value = scope:te_cw_loser.var:te_pa_mam_griev_$MV$ } }
+		else_if = { limit = { has_variable = te_pa_mam_griev_$MV$ } remove_variable = te_pa_mam_griev_$MV$ }
+		if = { limit = { scope:te_cw_loser = { has_variable = te_pa_mam_restrained_q_$MV$ } } set_variable = { name = te_pa_mam_restrained_q_$MV$ value = scope:te_cw_loser.var:te_pa_mam_restrained_q_$MV$ } }
+		else_if = { limit = { has_variable = te_pa_mam_restrained_q_$MV$ } remove_variable = te_pa_mam_restrained_q_$MV$ }
+		if = { limit = { scope:te_cw_loser = { has_variable = te_pa_mam_posture_$MV$ } } set_variable = { name = te_pa_mam_posture_$MV$ value = scope:te_cw_loser.var:te_pa_mam_posture_$MV$ } }
+		else_if = { limit = { has_variable = te_pa_mam_posture_$MV$ } remove_variable = te_pa_mam_posture_$MV$ }
+		if = { limit = { scope:te_cw_loser = { has_variable = te_pa_mam_posture_hand_$MV$ } } set_variable = { name = te_pa_mam_posture_hand_$MV$ value = scope:te_cw_loser.var:te_pa_mam_posture_hand_$MV$ } }
+		else_if = { limit = { has_variable = te_pa_mam_posture_hand_$MV$ } remove_variable = te_pa_mam_posture_hand_$MV$ }
+		if = { limit = { scope:te_cw_loser = { has_variable = te_pa_mam_fv_$MV$ } } set_variable = { name = te_pa_mam_fv_$MV$ value = scope:te_cw_loser.var:te_pa_mam_fv_$MV$ } }
+		else_if = { limit = { has_variable = te_pa_mam_fv_$MV$ } remove_variable = te_pa_mam_fv_$MV$ }
+		if = { limit = { scope:te_cw_loser = { has_variable = te_pa_mam_inc_ret_acc_$MV$ } } set_variable = { name = te_pa_mam_inc_ret_acc_$MV$ value = scope:te_cw_loser.var:te_pa_mam_inc_ret_acc_$MV$ } }
+		else_if = { limit = { has_variable = te_pa_mam_inc_ret_acc_$MV$ } remove_variable = te_pa_mam_inc_ret_acc_$MV$ }
+		if = { limit = { scope:te_cw_loser = { has_variable = te_pa_mam_inc_ret_y_$MV$ } } set_variable = { name = te_pa_mam_inc_ret_y_$MV$ value = scope:te_cw_loser.var:te_pa_mam_inc_ret_y_$MV$ } }
+		else_if = { limit = { has_variable = te_pa_mam_inc_ret_y_$MV$ } remove_variable = te_pa_mam_inc_ret_y_$MV$ }
+		if = { limit = { scope:te_cw_loser = { has_variable = te_pa_mam_inc_rent_acc_$MV$ } } set_variable = { name = te_pa_mam_inc_rent_acc_$MV$ value = scope:te_cw_loser.var:te_pa_mam_inc_rent_acc_$MV$ } }
+		else_if = { limit = { has_variable = te_pa_mam_inc_rent_acc_$MV$ } remove_variable = te_pa_mam_inc_rent_acc_$MV$ }
+		if = { limit = { scope:te_cw_loser = { has_variable = te_pa_mam_inc_rent_y_$MV$ } } set_variable = { name = te_pa_mam_inc_rent_y_$MV$ value = scope:te_cw_loser.var:te_pa_mam_inc_rent_y_$MV$ } }
+		else_if = { limit = { has_variable = te_pa_mam_inc_rent_y_$MV$ } remove_variable = te_pa_mam_inc_rent_y_$MV$ }
+		if = { limit = { scope:te_cw_loser = { has_variable = te_pa_mam_inc_conc_acc_$MV$ } } set_variable = { name = te_pa_mam_inc_conc_acc_$MV$ value = scope:te_cw_loser.var:te_pa_mam_inc_conc_acc_$MV$ } }
+		else_if = { limit = { has_variable = te_pa_mam_inc_conc_acc_$MV$ } remove_variable = te_pa_mam_inc_conc_acc_$MV$ }
+		if = { limit = { scope:te_cw_loser = { has_variable = te_pa_mam_inc_conc_y_$MV$ } } set_variable = { name = te_pa_mam_inc_conc_y_$MV$ value = scope:te_cw_loser.var:te_pa_mam_inc_conc_y_$MV$ } }
+		else_if = { limit = { has_variable = te_pa_mam_inc_conc_y_$MV$ } remove_variable = te_pa_mam_inc_conc_y_$MV$ }
+		if = { limit = { scope:te_cw_loser = { has_variable = te_pa_mam_inc_relief_acc_$MV$ } } set_variable = { name = te_pa_mam_inc_relief_acc_$MV$ value = scope:te_cw_loser.var:te_pa_mam_inc_relief_acc_$MV$ } }
+		else_if = { limit = { has_variable = te_pa_mam_inc_relief_acc_$MV$ } remove_variable = te_pa_mam_inc_relief_acc_$MV$ }
+		if = { limit = { scope:te_cw_loser = { has_variable = te_pa_mam_inc_relief_y_$MV$ } } set_variable = { name = te_pa_mam_inc_relief_y_$MV$ value = scope:te_cw_loser.var:te_pa_mam_inc_relief_y_$MV$ } }
+		else_if = { limit = { has_variable = te_pa_mam_inc_relief_y_$MV$ } remove_variable = te_pa_mam_inc_relief_y_$MV$ }
+		if = { limit = { scope:te_cw_loser = { has_variable = te_pa_mam_inc_other_acc_$MV$ } } set_variable = { name = te_pa_mam_inc_other_acc_$MV$ value = scope:te_cw_loser.var:te_pa_mam_inc_other_acc_$MV$ } }
+		else_if = { limit = { has_variable = te_pa_mam_inc_other_acc_$MV$ } remove_variable = te_pa_mam_inc_other_acc_$MV$ }
+		if = { limit = { scope:te_cw_loser = { has_variable = te_pa_mam_inc_other_y_$MV$ } } set_variable = { name = te_pa_mam_inc_other_y_$MV$ value = scope:te_cw_loser.var:te_pa_mam_inc_other_y_$MV$ } }
+		else_if = { limit = { has_variable = te_pa_mam_inc_other_y_$MV$ } remove_variable = te_pa_mam_inc_other_y_$MV$ }
+		if = { limit = { scope:te_cw_loser = { has_variable = te_pa_mam_inc_trade_acc_$MV$ } } set_variable = { name = te_pa_mam_inc_trade_acc_$MV$ value = scope:te_cw_loser.var:te_pa_mam_inc_trade_acc_$MV$ } }
+		else_if = { limit = { has_variable = te_pa_mam_inc_trade_acc_$MV$ } remove_variable = te_pa_mam_inc_trade_acc_$MV$ }
+		if = { limit = { scope:te_cw_loser = { has_variable = te_pa_mam_inc_trade_y_$MV$ } } set_variable = { name = te_pa_mam_inc_trade_y_$MV$ value = scope:te_cw_loser.var:te_pa_mam_inc_trade_y_$MV$ } }
+		else_if = { limit = { has_variable = te_pa_mam_inc_trade_y_$MV$ } remove_variable = te_pa_mam_inc_trade_y_$MV$ }
+		if = { limit = { scope:te_cw_loser = { has_variable = te_pa_mam_inc_dues_acc_$MV$ } } set_variable = { name = te_pa_mam_inc_dues_acc_$MV$ value = scope:te_cw_loser.var:te_pa_mam_inc_dues_acc_$MV$ } }
+		else_if = { limit = { has_variable = te_pa_mam_inc_dues_acc_$MV$ } remove_variable = te_pa_mam_inc_dues_acc_$MV$ }
+		if = { limit = { scope:te_cw_loser = { has_variable = te_pa_mam_inc_dues_y_$MV$ } } set_variable = { name = te_pa_mam_inc_dues_y_$MV$ value = scope:te_cw_loser.var:te_pa_mam_inc_dues_y_$MV$ } }
+		else_if = { limit = { has_variable = te_pa_mam_inc_dues_y_$MV$ } remove_variable = te_pa_mam_inc_dues_y_$MV$ }
+		if = { limit = { scope:te_cw_loser = { has_variable = te_pa_mam_inc_conc_hid_acc_$MV$ } } set_variable = { name = te_pa_mam_inc_conc_hid_acc_$MV$ value = scope:te_cw_loser.var:te_pa_mam_inc_conc_hid_acc_$MV$ } }
+		else_if = { limit = { has_variable = te_pa_mam_inc_conc_hid_acc_$MV$ } remove_variable = te_pa_mam_inc_conc_hid_acc_$MV$ }
+		if = { limit = { scope:te_cw_loser = { has_variable = te_pa_mam_inc_conc_hid_y_$MV$ } } set_variable = { name = te_pa_mam_inc_conc_hid_y_$MV$ value = scope:te_cw_loser.var:te_pa_mam_inc_conc_hid_y_$MV$ } }
+		else_if = { limit = { has_variable = te_pa_mam_inc_conc_hid_y_$MV$ } remove_variable = te_pa_mam_inc_conc_hid_y_$MV$ }
+		if = { limit = { scope:te_cw_loser = { has_variable = te_pa_mam_out_points_acc_$MV$ } } set_variable = { name = te_pa_mam_out_points_acc_$MV$ value = scope:te_cw_loser.var:te_pa_mam_out_points_acc_$MV$ } }
+		else_if = { limit = { has_variable = te_pa_mam_out_points_acc_$MV$ } remove_variable = te_pa_mam_out_points_acc_$MV$ }
+		if = { limit = { scope:te_cw_loser = { has_variable = te_pa_mam_out_points_y_$MV$ } } set_variable = { name = te_pa_mam_out_points_y_$MV$ value = scope:te_cw_loser.var:te_pa_mam_out_points_y_$MV$ } }
+		else_if = { limit = { has_variable = te_pa_mam_out_points_y_$MV$ } remove_variable = te_pa_mam_out_points_y_$MV$ }
+		if = { limit = { scope:te_cw_loser = { has_variable = te_pa_mam_out_upkeep_acc_$MV$ } } set_variable = { name = te_pa_mam_out_upkeep_acc_$MV$ value = scope:te_cw_loser.var:te_pa_mam_out_upkeep_acc_$MV$ } }
+		else_if = { limit = { has_variable = te_pa_mam_out_upkeep_acc_$MV$ } remove_variable = te_pa_mam_out_upkeep_acc_$MV$ }
+		if = { limit = { scope:te_cw_loser = { has_variable = te_pa_mam_out_upkeep_y_$MV$ } } set_variable = { name = te_pa_mam_out_upkeep_y_$MV$ value = scope:te_cw_loser.var:te_pa_mam_out_upkeep_y_$MV$ } }
+		else_if = { limit = { has_variable = te_pa_mam_out_upkeep_y_$MV$ } remove_variable = te_pa_mam_out_upkeep_y_$MV$ }
+		if = { limit = { scope:te_cw_loser = { has_variable = te_pa_mam_out_found_acc_$MV$ } } set_variable = { name = te_pa_mam_out_found_acc_$MV$ value = scope:te_cw_loser.var:te_pa_mam_out_found_acc_$MV$ } }
+		else_if = { limit = { has_variable = te_pa_mam_out_found_acc_$MV$ } remove_variable = te_pa_mam_out_found_acc_$MV$ }
+		if = { limit = { scope:te_cw_loser = { has_variable = te_pa_mam_out_found_y_$MV$ } } set_variable = { name = te_pa_mam_out_found_y_$MV$ value = scope:te_cw_loser.var:te_pa_mam_out_found_y_$MV$ } }
+		else_if = { limit = { has_variable = te_pa_mam_out_found_y_$MV$ } remove_variable = te_pa_mam_out_found_y_$MV$ }
+		if = { limit = { scope:te_cw_loser = { has_variable = te_pa_mam_out_camp_acc_$MV$ } } set_variable = { name = te_pa_mam_out_camp_acc_$MV$ value = scope:te_cw_loser.var:te_pa_mam_out_camp_acc_$MV$ } }
+		else_if = { limit = { has_variable = te_pa_mam_out_camp_acc_$MV$ } remove_variable = te_pa_mam_out_camp_acc_$MV$ }
+		if = { limit = { scope:te_cw_loser = { has_variable = te_pa_mam_out_camp_y_$MV$ } } set_variable = { name = te_pa_mam_out_camp_y_$MV$ value = scope:te_cw_loser.var:te_pa_mam_out_camp_y_$MV$ } }
+		else_if = { limit = { has_variable = te_pa_mam_out_camp_y_$MV$ } remove_variable = te_pa_mam_out_camp_y_$MV$ }
+		if = { limit = { scope:te_cw_loser = { has_variable = te_pa_mam_out_tech_acc_$MV$ } } set_variable = { name = te_pa_mam_out_tech_acc_$MV$ value = scope:te_cw_loser.var:te_pa_mam_out_tech_acc_$MV$ } }
+		else_if = { limit = { has_variable = te_pa_mam_out_tech_acc_$MV$ } remove_variable = te_pa_mam_out_tech_acc_$MV$ }
+		if = { limit = { scope:te_cw_loser = { has_variable = te_pa_mam_out_tech_y_$MV$ } } set_variable = { name = te_pa_mam_out_tech_y_$MV$ value = scope:te_cw_loser.var:te_pa_mam_out_tech_y_$MV$ } }
+		else_if = { limit = { has_variable = te_pa_mam_out_tech_y_$MV$ } remove_variable = te_pa_mam_out_tech_y_$MV$ }
+		if = { limit = { scope:te_cw_loser = { has_variable = te_pa_mam_out_labor_acc_$MV$ } } set_variable = { name = te_pa_mam_out_labor_acc_$MV$ value = scope:te_cw_loser.var:te_pa_mam_out_labor_acc_$MV$ } }
+		else_if = { limit = { has_variable = te_pa_mam_out_labor_acc_$MV$ } remove_variable = te_pa_mam_out_labor_acc_$MV$ }
+		if = { limit = { scope:te_cw_loser = { has_variable = te_pa_mam_out_labor_y_$MV$ } } set_variable = { name = te_pa_mam_out_labor_y_$MV$ value = scope:te_cw_loser.var:te_pa_mam_out_labor_y_$MV$ } }
+		else_if = { limit = { has_variable = te_pa_mam_out_labor_y_$MV$ } remove_variable = te_pa_mam_out_labor_y_$MV$ }
+		if = { limit = { scope:te_cw_loser = { has_variable = te_pa_mam_out_abroad_acc_$MV$ } } set_variable = { name = te_pa_mam_out_abroad_acc_$MV$ value = scope:te_cw_loser.var:te_pa_mam_out_abroad_acc_$MV$ } }
+		else_if = { limit = { has_variable = te_pa_mam_out_abroad_acc_$MV$ } remove_variable = te_pa_mam_out_abroad_acc_$MV$ }
+		if = { limit = { scope:te_cw_loser = { has_variable = te_pa_mam_out_abroad_y_$MV$ } } set_variable = { name = te_pa_mam_out_abroad_y_$MV$ value = scope:te_cw_loser.var:te_pa_mam_out_abroad_y_$MV$ } }
+		else_if = { limit = { has_variable = te_pa_mam_out_abroad_y_$MV$ } remove_variable = te_pa_mam_out_abroad_y_$MV$ }
+		if = { limit = { scope:te_cw_loser = { has_variable = te_pa_mam_out_other_acc_$MV$ } } set_variable = { name = te_pa_mam_out_other_acc_$MV$ value = scope:te_cw_loser.var:te_pa_mam_out_other_acc_$MV$ } }
+		else_if = { limit = { has_variable = te_pa_mam_out_other_acc_$MV$ } remove_variable = te_pa_mam_out_other_acc_$MV$ }
+		if = { limit = { scope:te_cw_loser = { has_variable = te_pa_mam_out_other_y_$MV$ } } set_variable = { name = te_pa_mam_out_other_y_$MV$ value = scope:te_cw_loser.var:te_pa_mam_out_other_y_$MV$ } }
+		else_if = { limit = { has_variable = te_pa_mam_out_other_y_$MV$ } remove_variable = te_pa_mam_out_other_y_$MV$ }
+		if = { limit = { scope:te_cw_loser = { has_variable = te_pa_mam_out_rival_acc_$MV$ } } set_variable = { name = te_pa_mam_out_rival_acc_$MV$ value = scope:te_cw_loser.var:te_pa_mam_out_rival_acc_$MV$ } }
+		else_if = { limit = { has_variable = te_pa_mam_out_rival_acc_$MV$ } remove_variable = te_pa_mam_out_rival_acc_$MV$ }
+		if = { limit = { scope:te_cw_loser = { has_variable = te_pa_mam_out_rival_y_$MV$ } } set_variable = { name = te_pa_mam_out_rival_y_$MV$ value = scope:te_cw_loser.var:te_pa_mam_out_rival_y_$MV$ } }
+		else_if = { limit = { has_variable = te_pa_mam_out_rival_y_$MV$ } remove_variable = te_pa_mam_out_rival_y_$MV$ }
+		if = { limit = { scope:te_cw_loser = { has_variable = te_pa_mam_out_secret_acc_$MV$ } } set_variable = { name = te_pa_mam_out_secret_acc_$MV$ value = scope:te_cw_loser.var:te_pa_mam_out_secret_acc_$MV$ } }
+		else_if = { limit = { has_variable = te_pa_mam_out_secret_acc_$MV$ } remove_variable = te_pa_mam_out_secret_acc_$MV$ }
+		if = { limit = { scope:te_cw_loser = { has_variable = te_pa_mam_out_secret_y_$MV$ } } set_variable = { name = te_pa_mam_out_secret_y_$MV$ value = scope:te_cw_loser.var:te_pa_mam_out_secret_y_$MV$ } }
+		else_if = { limit = { has_variable = te_pa_mam_out_secret_y_$MV$ } remove_variable = te_pa_mam_out_secret_y_$MV$ }
+		if = { limit = { scope:te_cw_loser = { has_variable = te_pa_mam_conn_in_acc_$MV$ } } set_variable = { name = te_pa_mam_conn_in_acc_$MV$ value = scope:te_cw_loser.var:te_pa_mam_conn_in_acc_$MV$ } }
+		else_if = { limit = { has_variable = te_pa_mam_conn_in_acc_$MV$ } remove_variable = te_pa_mam_conn_in_acc_$MV$ }
+		if = { limit = { scope:te_cw_loser = { has_variable = te_pa_mam_conn_in_y_$MV$ } } set_variable = { name = te_pa_mam_conn_in_y_$MV$ value = scope:te_cw_loser.var:te_pa_mam_conn_in_y_$MV$ } }
+		else_if = { limit = { has_variable = te_pa_mam_conn_in_y_$MV$ } remove_variable = te_pa_mam_conn_in_y_$MV$ }
+		if = { limit = { scope:te_cw_loser = { has_variable = te_pa_mam_conn_out_acc_$MV$ } } set_variable = { name = te_pa_mam_conn_out_acc_$MV$ value = scope:te_cw_loser.var:te_pa_mam_conn_out_acc_$MV$ } }
+		else_if = { limit = { has_variable = te_pa_mam_conn_out_acc_$MV$ } remove_variable = te_pa_mam_conn_out_acc_$MV$ }
+		if = { limit = { scope:te_cw_loser = { has_variable = te_pa_mam_conn_out_y_$MV$ } } set_variable = { name = te_pa_mam_conn_out_y_$MV$ value = scope:te_cw_loser.var:te_pa_mam_conn_out_y_$MV$ } }
+		else_if = { limit = { has_variable = te_pa_mam_conn_out_y_$MV$ } remove_variable = te_pa_mam_conn_out_y_$MV$ }
+		if = { limit = { scope:te_cw_loser = { has_variable = te_pa_mam_conn_spent_acc_$MV$ } } set_variable = { name = te_pa_mam_conn_spent_acc_$MV$ value = scope:te_cw_loser.var:te_pa_mam_conn_spent_acc_$MV$ } }
+		else_if = { limit = { has_variable = te_pa_mam_conn_spent_acc_$MV$ } remove_variable = te_pa_mam_conn_spent_acc_$MV$ }
+		if = { limit = { scope:te_cw_loser = { has_variable = te_pa_mam_conn_spent_y_$MV$ } } set_variable = { name = te_pa_mam_conn_spent_y_$MV$ value = scope:te_cw_loser.var:te_pa_mam_conn_spent_y_$MV$ } }
+		else_if = { limit = { has_variable = te_pa_mam_conn_spent_y_$MV$ } remove_variable = te_pa_mam_conn_spent_y_$MV$ }
+		if = { limit = { scope:te_cw_loser = { has_variable = te_pa_mam_conn_ev_acc_$MV$ } } set_variable = { name = te_pa_mam_conn_ev_acc_$MV$ value = scope:te_cw_loser.var:te_pa_mam_conn_ev_acc_$MV$ } }
+		else_if = { limit = { has_variable = te_pa_mam_conn_ev_acc_$MV$ } remove_variable = te_pa_mam_conn_ev_acc_$MV$ }
+		if = { limit = { scope:te_cw_loser = { has_variable = te_pa_mam_conn_ev_y_$MV$ } } set_variable = { name = te_pa_mam_conn_ev_y_$MV$ value = scope:te_cw_loser.var:te_pa_mam_conn_ev_y_$MV$ } }
+		else_if = { limit = { has_variable = te_pa_mam_conn_ev_y_$MV$ } remove_variable = te_pa_mam_conn_ev_y_$MV$ }
+		if = { limit = { scope:te_cw_loser = { has_variable = te_pa_mam_conn_secret_acc_$MV$ } } set_variable = { name = te_pa_mam_conn_secret_acc_$MV$ value = scope:te_cw_loser.var:te_pa_mam_conn_secret_acc_$MV$ } }
+		else_if = { limit = { has_variable = te_pa_mam_conn_secret_acc_$MV$ } remove_variable = te_pa_mam_conn_secret_acc_$MV$ }
+		if = { limit = { scope:te_cw_loser = { has_variable = te_pa_mam_conn_secret_y_$MV$ } } set_variable = { name = te_pa_mam_conn_secret_y_$MV$ value = scope:te_cw_loser.var:te_pa_mam_conn_secret_y_$MV$ } }
+		else_if = { limit = { has_variable = te_pa_mam_conn_secret_y_$MV$ } remove_variable = te_pa_mam_conn_secret_y_$MV$ }
+		if = { limit = { scope:te_cw_loser = { has_variable = te_pa_mam_stand_ev_acc_$MV$ } } set_variable = { name = te_pa_mam_stand_ev_acc_$MV$ value = scope:te_cw_loser.var:te_pa_mam_stand_ev_acc_$MV$ } }
+		else_if = { limit = { has_variable = te_pa_mam_stand_ev_acc_$MV$ } remove_variable = te_pa_mam_stand_ev_acc_$MV$ }
+		if = { limit = { scope:te_cw_loser = { has_variable = te_pa_mam_stand_ev_y_$MV$ } } set_variable = { name = te_pa_mam_stand_ev_y_$MV$ value = scope:te_cw_loser.var:te_pa_mam_stand_ev_y_$MV$ } }
+		else_if = { limit = { has_variable = te_pa_mam_stand_ev_y_$MV$ } remove_variable = te_pa_mam_stand_ev_y_$MV$ }
+		if = { limit = { scope:te_cw_loser = { has_variable = te_pa_mam_fv_earned_acc_$MV$ } } set_variable = { name = te_pa_mam_fv_earned_acc_$MV$ value = scope:te_cw_loser.var:te_pa_mam_fv_earned_acc_$MV$ } }
+		else_if = { limit = { has_variable = te_pa_mam_fv_earned_acc_$MV$ } remove_variable = te_pa_mam_fv_earned_acc_$MV$ }
+		if = { limit = { scope:te_cw_loser = { has_variable = te_pa_mam_fv_earned_y_$MV$ } } set_variable = { name = te_pa_mam_fv_earned_y_$MV$ value = scope:te_cw_loser.var:te_pa_mam_fv_earned_y_$MV$ } }
+		else_if = { limit = { has_variable = te_pa_mam_fv_earned_y_$MV$ } remove_variable = te_pa_mam_fv_earned_y_$MV$ }
+		if = { limit = { scope:te_cw_loser = { has_variable = te_pa_mam_fv_petition_acc_$MV$ } } set_variable = { name = te_pa_mam_fv_petition_acc_$MV$ value = scope:te_cw_loser.var:te_pa_mam_fv_petition_acc_$MV$ } }
+		else_if = { limit = { has_variable = te_pa_mam_fv_petition_acc_$MV$ } remove_variable = te_pa_mam_fv_petition_acc_$MV$ }
+		if = { limit = { scope:te_cw_loser = { has_variable = te_pa_mam_fv_petition_y_$MV$ } } set_variable = { name = te_pa_mam_fv_petition_y_$MV$ value = scope:te_cw_loser.var:te_pa_mam_fv_petition_y_$MV$ } }
+		else_if = { limit = { has_variable = te_pa_mam_fv_petition_y_$MV$ } remove_variable = te_pa_mam_fv_petition_y_$MV$ }
+		if = { limit = { scope:te_cw_loser = { has_variable = te_pa_mam_fv_spent_acc_$MV$ } } set_variable = { name = te_pa_mam_fv_spent_acc_$MV$ value = scope:te_cw_loser.var:te_pa_mam_fv_spent_acc_$MV$ } }
+		else_if = { limit = { has_variable = te_pa_mam_fv_spent_acc_$MV$ } remove_variable = te_pa_mam_fv_spent_acc_$MV$ }
+		if = { limit = { scope:te_cw_loser = { has_variable = te_pa_mam_fv_spent_y_$MV$ } } set_variable = { name = te_pa_mam_fv_spent_y_$MV$ value = scope:te_cw_loser.var:te_pa_mam_fv_spent_y_$MV$ } }
+		else_if = { limit = { has_variable = te_pa_mam_fv_spent_y_$MV$ } remove_variable = te_pa_mam_fv_spent_y_$MV$ }
+		if = { limit = { scope:te_cw_loser = { has_variable = te_pa_mam_fv_lost_acc_$MV$ } } set_variable = { name = te_pa_mam_fv_lost_acc_$MV$ value = scope:te_cw_loser.var:te_pa_mam_fv_lost_acc_$MV$ } }
+		else_if = { limit = { has_variable = te_pa_mam_fv_lost_acc_$MV$ } remove_variable = te_pa_mam_fv_lost_acc_$MV$ }
+		if = { limit = { scope:te_cw_loser = { has_variable = te_pa_mam_fv_lost_y_$MV$ } } set_variable = { name = te_pa_mam_fv_lost_y_$MV$ value = scope:te_cw_loser.var:te_pa_mam_fv_lost_y_$MV$ } }
+		else_if = { limit = { has_variable = te_pa_mam_fv_lost_y_$MV$ } remove_variable = te_pa_mam_fv_lost_y_$MV$ }
+		if = { limit = { scope:te_cw_loser = { has_variable = te_pa_mam_fv_fade_acc_$MV$ } } set_variable = { name = te_pa_mam_fv_fade_acc_$MV$ value = scope:te_cw_loser.var:te_pa_mam_fv_fade_acc_$MV$ } }
+		else_if = { limit = { has_variable = te_pa_mam_fv_fade_acc_$MV$ } remove_variable = te_pa_mam_fv_fade_acc_$MV$ }
+		if = { limit = { scope:te_cw_loser = { has_variable = te_pa_mam_fv_fade_y_$MV$ } } set_variable = { name = te_pa_mam_fv_fade_y_$MV$ value = scope:te_cw_loser.var:te_pa_mam_fv_fade_y_$MV$ } }
+		else_if = { limit = { has_variable = te_pa_mam_fv_fade_y_$MV$ } remove_variable = te_pa_mam_fv_fade_y_$MV$ }
+		if = { limit = { scope:te_cw_loser = { has_variable = te_pa_mam_cartel_$MV$ } } set_variable = { name = te_pa_mam_cartel_$MV$ value = scope:te_cw_loser.var:te_pa_mam_cartel_$MV$ } }
+		else_if = { limit = { has_variable = te_pa_mam_cartel_$MV$ } remove_variable = te_pa_mam_cartel_$MV$ }
+		if = { limit = { scope:te_cw_loser = { has_variable = te_pa_mam_reg_$MV$ } } set_variable = { name = te_pa_mam_reg_$MV$ value = scope:te_cw_loser.var:te_pa_mam_reg_$MV$ } }
+		else_if = { limit = { has_variable = te_pa_mam_reg_$MV$ } remove_variable = te_pa_mam_reg_$MV$ }
+		if = { limit = { scope:te_cw_loser = { has_variable = te_pa_mam_press_$MV$ } } set_variable = { name = te_pa_mam_press_$MV$ value = scope:te_cw_loser.var:te_pa_mam_press_$MV$ } }
+		else_if = { limit = { has_variable = te_pa_mam_press_$MV$ } remove_variable = te_pa_mam_press_$MV$ }
+		if = { limit = { scope:te_cw_loser = { has_variable = te_pa_mam_found_$MV$ } } set_variable = { name = te_pa_mam_found_$MV$ value = scope:te_cw_loser.var:te_pa_mam_found_$MV$ } }
+		else_if = { limit = { has_variable = te_pa_mam_found_$MV$ } remove_variable = te_pa_mam_found_$MV$ }
+		if = { limit = { scope:te_cw_loser = { has_variable = te_pa_mam_town_$MV$ } } set_variable = { name = te_pa_mam_town_$MV$ value = scope:te_cw_loser.var:te_pa_mam_town_$MV$ } }
+		else_if = { limit = { has_variable = te_pa_mam_town_$MV$ } remove_variable = te_pa_mam_town_$MV$ }
+		if = { limit = { scope:te_cw_loser = { has_variable = te_pa_mam_lab_$MV$ } } set_variable = { name = te_pa_mam_lab_$MV$ value = scope:te_cw_loser.var:te_pa_mam_lab_$MV$ } }
+		else_if = { limit = { has_variable = te_pa_mam_lab_$MV$ } remove_variable = te_pa_mam_lab_$MV$ }
+		if = { limit = { scope:te_cw_loser = { has_variable = te_pa_mam_ma_sc_month_$MV$ } } set_variable = { name = te_pa_mam_ma_sc_month_$MV$ value = scope:te_cw_loser.var:te_pa_mam_ma_sc_month_$MV$ } }
+		else_if = { limit = { has_variable = te_pa_mam_ma_sc_month_$MV$ } remove_variable = te_pa_mam_ma_sc_month_$MV$ }
+		if = { limit = { scope:te_cw_loser = { has_variable = te_pa_mam_ma_sc_funds_$MV$ } } set_variable = { name = te_pa_mam_ma_sc_funds_$MV$ value = scope:te_cw_loser.var:te_pa_mam_ma_sc_funds_$MV$ } }
+		else_if = { limit = { has_variable = te_pa_mam_ma_sc_funds_$MV$ } remove_variable = te_pa_mam_ma_sc_funds_$MV$ }
+		if = { limit = { scope:te_cw_loser = { has_variable = te_pa_mam_ma_sc_turns_$MV$ } } set_variable = { name = te_pa_mam_ma_sc_turns_$MV$ value = scope:te_cw_loser.var:te_pa_mam_ma_sc_turns_$MV$ } }
+		else_if = { limit = { has_variable = te_pa_mam_ma_sc_turns_$MV$ } remove_variable = te_pa_mam_ma_sc_turns_$MV$ }
+		if = { limit = { scope:te_cw_loser = { has_variable = te_pa_mam_ma_sc_n_$MV$ } } set_variable = { name = te_pa_mam_ma_sc_n_$MV$ value = scope:te_cw_loser.var:te_pa_mam_ma_sc_n_$MV$ } }
+		else_if = { limit = { has_variable = te_pa_mam_ma_sc_n_$MV$ } remove_variable = te_pa_mam_ma_sc_n_$MV$ }
+		set_variable = { name = te_pa_mam_month_$MV$ value = scope:te_cw_loser.var:te_pa_mam_month_$MV$ }
+		if = {
+			limit = {
+				NOT = { has_global_variable = te_pa_sc_ma_rev_done }
+				scope:te_cw_loser = { has_variable = te_pa_mam_ma_born_$MV$ }
+			}
+			set_variable = { name = te_pa_ma_rev_$MV$ value = scope:te_cw_loser.var:te_pa_mam_ma_born_$MV$ }
+		}
+		every_political_movement = {
+			limit = {
+				is_political_movement_type = $MV$
+				has_variable = te_pa_init
+				te_pa_is_ma = yes
+			}
+			te_pa_ma_suspend = { MIRROR = no }
+		}
+	}
+}
+
+# Scope: a political movement of a type a movement actor can be hosted on. Calls DO with MV its type's key:
+# the one place a movement is taken to its key (every type the generator knows but the cultural and religious
+# ones; nothing for another).
+te_pa_gen_ma_type_do = {
+	if = { limit = { is_political_movement_type = movement_anarchist } $DO$ = { MV = movement_anarchist } }
+	else_if = { limit = { is_political_movement_type = movement_anti_communist } $DO$ = { MV = movement_anti_communist } }
+	else_if = { limit = { is_political_movement_type = movement_anti_slavery } $DO$ = { MV = movement_anti_slavery } }
+	else_if = { limit = { is_political_movement_type = movement_anti_war } $DO$ = { MV = movement_anti_war } }
+	else_if = { limit = { is_political_movement_type = movement_bonapartist } $DO$ = { MV = movement_bonapartist } }
+	else_if = { limit = { is_political_movement_type = movement_carlist } $DO$ = { MV = movement_carlist } }
+	else_if = { limit = { is_political_movement_type = movement_civil_rights } $DO$ = { MV = movement_civil_rights } }
+	else_if = { limit = { is_political_movement_type = movement_communist } $DO$ = { MV = movement_communist } }
+	else_if = { limit = { is_political_movement_type = movement_corporatist } $DO$ = { MV = movement_corporatist } }
+	else_if = { limit = { is_political_movement_type = movement_cossack } $DO$ = { MV = movement_cossack } }
+	else_if = { limit = { is_political_movement_type = movement_dominican_national } $DO$ = { MV = movement_dominican_national } }
+	else_if = { limit = { is_political_movement_type = movement_environmental } $DO$ = { MV = movement_environmental } }
+	else_if = { limit = { is_political_movement_type = movement_fascist } $DO$ = { MV = movement_fascist } }
+	else_if = { limit = { is_political_movement_type = movement_feminist } $DO$ = { MV = movement_feminist } }
+	else_if = { limit = { is_political_movement_type = movement_german_national } $DO$ = { MV = movement_german_national } }
+	else_if = { limit = { is_political_movement_type = movement_india_pan_national } $DO$ = { MV = movement_india_pan_national } }
+	else_if = { limit = { is_political_movement_type = movement_italian_national } $DO$ = { MV = movement_italian_national } }
+	else_if = { limit = { is_political_movement_type = movement_labor } $DO$ = { MV = movement_labor } }
+	else_if = { limit = { is_political_movement_type = movement_land_reform } $DO$ = { MV = movement_land_reform } }
+	else_if = { limit = { is_political_movement_type = movement_legitimist } $DO$ = { MV = movement_legitimist } }
+	else_if = { limit = { is_political_movement_type = movement_liberal } $DO$ = { MV = movement_liberal } }
+	else_if = { limit = { is_political_movement_type = movement_meiji_restorationist } $DO$ = { MV = movement_meiji_restorationist } }
+	else_if = { limit = { is_political_movement_type = movement_miguelist } $DO$ = { MV = movement_miguelist } }
+	else_if = { limit = { is_political_movement_type = movement_minority_rights } $DO$ = { MV = movement_minority_rights } }
+	else_if = { limit = { is_political_movement_type = movement_modernizer } $DO$ = { MV = movement_modernizer } }
+	else_if = { limit = { is_political_movement_type = movement_nihilist } $DO$ = { MV = movement_nihilist } }
+	else_if = { limit = { is_political_movement_type = movement_orleanist } $DO$ = { MV = movement_orleanist } }
+	else_if = { limit = { is_political_movement_type = movement_positivist } $DO$ = { MV = movement_positivist } }
+	else_if = { limit = { is_political_movement_type = movement_pro_slavery } $DO$ = { MV = movement_pro_slavery } }
+	else_if = { limit = { is_political_movement_type = movement_radical } $DO$ = { MV = movement_radical } }
+	else_if = { limit = { is_political_movement_type = movement_reactionary } $DO$ = { MV = movement_reactionary } }
+	else_if = { limit = { is_political_movement_type = movement_royalist_absolutist } $DO$ = { MV = movement_royalist_absolutist } }
+	else_if = { limit = { is_political_movement_type = movement_royalist_constitutional } $DO$ = { MV = movement_royalist_constitutional } }
+	else_if = { limit = { is_political_movement_type = movement_socialist } $DO$ = { MV = movement_socialist } }
+	else_if = { limit = { is_political_movement_type = movement_tokugawa_loyalist } $DO$ = { MV = movement_tokugawa_loyalist } }
+	else_if = { limit = { is_political_movement_type = movement_transhumanist } $DO$ = { MV = movement_transhumanist } }
+	else_if = { limit = { is_political_movement_type = movement_utilitarian } $DO$ = { MV = movement_utilitarian } }
+	else_if = { limit = { is_political_movement_type = movement_yugoslav_national } $DO$ = { MV = movement_yugoslav_national } }
+}
+
+# Country scope. Calls DO with MV each type's key, for every type te_pa_gen_ma_type_do knows, in the same
+# order.
+te_pa_gen_ma_each_type = {
+	$DO$ = { MV = movement_anarchist }
+	$DO$ = { MV = movement_anti_communist }
+	$DO$ = { MV = movement_anti_slavery }
+	$DO$ = { MV = movement_anti_war }
+	$DO$ = { MV = movement_bonapartist }
+	$DO$ = { MV = movement_carlist }
+	$DO$ = { MV = movement_civil_rights }
+	$DO$ = { MV = movement_communist }
+	$DO$ = { MV = movement_corporatist }
+	$DO$ = { MV = movement_cossack }
+	$DO$ = { MV = movement_dominican_national }
+	$DO$ = { MV = movement_environmental }
+	$DO$ = { MV = movement_fascist }
+	$DO$ = { MV = movement_feminist }
+	$DO$ = { MV = movement_german_national }
+	$DO$ = { MV = movement_india_pan_national }
+	$DO$ = { MV = movement_italian_national }
+	$DO$ = { MV = movement_labor }
+	$DO$ = { MV = movement_land_reform }
+	$DO$ = { MV = movement_legitimist }
+	$DO$ = { MV = movement_liberal }
+	$DO$ = { MV = movement_meiji_restorationist }
+	$DO$ = { MV = movement_miguelist }
+	$DO$ = { MV = movement_minority_rights }
+	$DO$ = { MV = movement_modernizer }
+	$DO$ = { MV = movement_nihilist }
+	$DO$ = { MV = movement_orleanist }
+	$DO$ = { MV = movement_positivist }
+	$DO$ = { MV = movement_pro_slavery }
+	$DO$ = { MV = movement_radical }
+	$DO$ = { MV = movement_reactionary }
+	$DO$ = { MV = movement_royalist_absolutist }
+	$DO$ = { MV = movement_royalist_constitutional }
+	$DO$ = { MV = movement_socialist }
+	$DO$ = { MV = movement_tokugawa_loyalist }
+	$DO$ = { MV = movement_transhumanist }
+	$DO$ = { MV = movement_utilitarian }
+	$DO$ = { MV = movement_yugoslav_national }
+}
+
+# Scope: a political movement, a movement actor (te_pa_ma_attach after a restore; te_pa_resume's movement
+# walk), with scope:te_pa_home its country holding te_pa_ma_gap, the months the record waited. Each month
+# stamp the record keeps (private_actors_config.MA_MONTH_STAMPS) moves on by them, so a wait or a deadline
+# holds as if no time had passed; nothing while the record holds none, or the country no gap.
+te_pa_gen_ma_stamps_shift = {
+	if = {
+		limit = {
+			has_variable = te_pa_ma_sc_month
+			scope:te_pa_home = { has_variable = te_pa_ma_gap }
+		}
+		change_variable = { name = te_pa_ma_sc_month add = scope:te_pa_home.var:te_pa_ma_gap }
+	}
 }

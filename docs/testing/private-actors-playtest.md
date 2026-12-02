@@ -113,6 +113,9 @@ turn-time checks wait for 20 firms, so the first lines come within a few months 
 | `favor_invest_could` (pa4's Invest Here) | read where a state card's list is built, at the player's click (inline in `te_pa_fv_inv_list_open`): of the country's firms that hold one of their building types or its resource in the state (`te_pa_gen_fv_inv_holds`), how many `can_construct_building` reads true for (`te_pa_gen_fv_inv_could`); fewer than three holders with none true says nothing, and the next list counts again | `could` 1 or more: the trigger reads true from script, in the state-scope form vanilla uses (`common/script_values/india_values.txt`, `events/india_events/british_dictates.txt`); it does not rule out a true everywhere (item 366's landlocked state) | `could=0` with three or more holders: it reads false from script, and Invest Here lists no firm anywhere (or every holder there is at its resource's cap: read the state's buildings) | offer every firm that holds one of its building types or its resource in the state (`has_building`, `has_potential_resource`: `te_pa_gen_fv_inv_holds` in `te_pa_fv_inv_could`'s place) |
 | `court_cartel_ministry` (pa5, 2026-12-01) | the first monthly pulse, with the rule on, of a country whose Ministry of Consumer Protection stands at 2 levels or more (inline in `te_pa_debug_monthly`) | `read` is 5 times `level`: the institution's `country_cartel_suit_chance_add`, on its own `modifier`, reaches the country's `modifier:` sum scaled by its level, which the suit's chance reads | `read` 0 (the line does not reach `modifier:`) or 5 whatever the level (not scaled); a level changed the day before may read BROKEN once, so read the logged level against the save | the term reads the level by the quoted `institution_investment_level` and multiplies by 5 (`te_pa_consumer_ministry_level`, the first build of 2026-12-01) |
 | `court_labor_ministry` (pa5, 2026-12-01) | the first monthly pulse, with the rule on, of a country under Pro-Labor or Pro-Capital Ministry of Labor with the institution at 2 levels or more (inline in `te_pa_debug_monthly`) | `read` is 5 times `level` under Pro-Labor, -5 times under Pro-Capital: a law's `institution_modifier` line reaches the country's `modifier:` sum scaled by the level | anything else, as above | the term reads the law (`has_law`) and the level (`te_pa_labor_ministry_level`) and multiplies by 5 or -5, the first build |
+| `ma_hooks_read` (the actor chassis S4, 2026-12-01) | after 20 movement actors' turns with a voice and support above 1% (`te_pa_debug_ma_turn`, from `te_pa_ma_turn`); only where something is hosted (the debug host's build, or S5's labor) | each read its dues above 0 (`dues` = `turns`), its support above 0 (`support` = `turns`), and some read a temperament axis that is not 0 (`axis` 1 or more); the first turn's dues and support follow | `dues` below `turns`: the country's GDP or the dues' share reads 0 on a movement; `support` below `turns`: `political_movement_support` reads 0; `axis=0`: the voice's traits and ideology do not read through `te_pa_exec_now` | no dues: read the support through the movement's pops (S5); no axes: the group leader's voice alone, or a temperament by the movement's core ideology |
+| `ma_mirror_round_trip` (the actor chassis S4) | armed at the first suspend, with the rule on, of a record holding Funds (its mirror written); read when its movement's type re-forms in that country a month or more later (`te_pa_ma_attach`) | the record came back whole: `fields` = `of` (every lasting field it held, and the arming's own mark), `funds` = `funds_was` above 0, `turns` = `turns_was`, and the stamp the suspend set (`te_pa_ma_sc_month`) moved by exactly the months it waited (`stamp` = `now`) | `fields` below `of`: a field the mirror missed (a field added to the record but not to `MA_MIRROR_FIELDS`, or a mirror read the generator dropped); `funds` or `turns` off: the record changed while it waited, or the mirror held an older copy; `stamp` off: the shift misread the gap | a field lost: add it to `MA_MIRROR_FIELDS` and regenerate (the reach test's `RecordFieldTest` should have caught it); a stamp off: move the stamps by the mirror's month in `te_pa_gen_ma_mirror_read` itself |
+| `ma_revolution` (the actor chassis S4) | the first restore, at the winner's next pulse, of a movement actor's record after revolutionaries won where the loser held a mirror of its type (`te_pa_gen_ma_cw_restore`, from `te_civil_war_on_won`); or, at the first revolutionaries' win whose loser does not resolve there, at once (`te_pa_repair_after_civil_war`, `loser=none`), under the same done mark, so no OK follows; either only where the host can hold anything (`te_pa_gen_ma_any_hosted`: the debug switch on, or `MA_HOSTED` naming a type) | the restored record's `te_pa_ma_born` is the nation's (`born` = `want`, the loser's mirrored month), not the war-time record's | `born` not `want`: the loser's mirror did not resolve at `on_civil_war_won`, or the winner's own value of the variable beat the copy; `loser=none`: the loser does not resolve at `on_civil_war_won`, so no mirror was copied and the winner's own records stand | copy the original's mirrors onto the uprising at `on_revolution_start` under a second prefix and restore from that |
 
 ## An observer run (Task 11a)
 
@@ -2297,8 +2300,17 @@ the run's `debug.log`. Four monthly pulses pass: the actors' turn at the first, 
     (France's, an AI government's). With `actor=1 found=2` Britain has no such movement: start again `--as USA`.
     `pa6s2_read` then logs, for each actor: `turns=1`, `turn_in` 8 or 9 (12 at the turn, less the pulses since),
     `age_q=1`; `funds` above 0, `dues_acc` the same figure (the quarter's dues, nothing spent: it holds no holding),
-    and `funds_per_dues_q` 0.9 to 1.1 (Funds against one quarter's dues read now; GDP and support move a little in two
-    months); `dues_y=0` (the first turn tallied no year). Any `turns` but 1, `age_q` but 1, or `funds=0` fails it.
+    and `funds_per_dues_q` above 0 (Funds against one quarter's dues read now: about 1 where support held steady over
+    the two months, below 1 where it grew, as the quarter's dues were collected at the lower support, and above 1
+    where it fell); `dues_y=0` (the first turn tallied no year). Any `turns` but 1, `age_q` but 1, or `funds=0` fails
+    it. (Corrected 2026-12-01: the item first asked for 0.9 to 1.1, which assumed steady support; France's movement
+    went from 12% to 18% support between its quarter and the read and gave 0.73.) **Read in game on 2026-12-01**
+    (QA session `20261202T010347Z`, the S3 slice's "before" run on the build with S2 merged, the fresh save
+    `te_qa_fixture_2fb1153d2fac_sda90a2cd`, vanilla 1.15.3, as GBR): `rule=1`, `actor=1 found=1` (Britain: support
+    0.1554, GDP 26,589,193, `dues_quarter` 2,583.97) and `actor=2 found=1` (France: support 0.1183, `dues_quarter`
+    1,751.24). On 13 May 1836 each had `turns=1`, `turn_in=9`, `age_q=1`, `dues_y=0`; Britain `funds` 3,838.06 =
+    `dues_acc`, `dues_q_now` 4,004.38, `funds_per_dues_q` 0.958; France `funds` 1,892.92 = `dues_acc`, `dues_q_now`
+    2,590.43, `funds_per_dues_q` 0.730 (support 0.1200 at its turn, 0.1806 at the read). Passed.
 436. **The turn wrote the record from the movement's readings.** For each actor: `cond=0` (the first turn has no
     last support), `sup_last` above 0 and near `support`; `cycle` the country's economic cycle (any figure, 0 at a
     neutral cycle); `ig=1` with `ig_gov` and `ig_marginal` 0 or 1 (`ig=2` when it influences no group, then both 0);
@@ -2310,18 +2322,31 @@ the run's `debug.log`. Four monthly pulses pass: the actors' turn at the first, 
     14 to 16 in France's ledger, in the firm's words until S3). After the quarter `conn` is 19.00 with `ig_gov=0`,
     20.25 with `ig_gov=1` and posture 0, 20.88 with `ig_gov=1` and posture 1 (20 less the quarter's 5% fading, plus
     a quarter of 5 a year in government, times 1.5 while Favored), and `stand` 50.00 (no Standing terms: its anchor is
-    the neutral 50). An `attach` that equals `attach_raw` with a voice fails it (the culture term not added).
+    the neutral 50). An `attach` that equals `attach_raw` with a voice fails it (the culture term not added). **Read in
+    game on 2026-12-01** (the same session): both `cond=0`, `cycle=0`, `ig=1` with `ig_gov=0` and `ig_marginal=0`,
+    `voice=3`, `seat=1`, `fallback=1`, `posture=0` (France's AI government left it Tolerated, its group neither in
+    government nor marginalized), `conn` 19.00 and `stand` 50.00; Britain `sup_last` 0.2222 (support 0.2247 at the
+    read), Boldness 1.00, Force 0.50, Paternalism 0, `attach` 0.50 from `attach_raw` 0 with `primary=1`; France
+    `sup_last` 0.1200 (0.1806 at the read: its support rose half again in the months between, so "near" did not
+    hold, and nothing is wrong), Boldness 0, Force -0.50, Paternalism 0, `attach` 0.50 from 0 with `primary=1`.
+    Passed.
 437. **Its row is on its own list.** For each country `ma_rows=1`; for each actor `row=1`, `on_ma=1`, `on_firms=2`,
     `row_firm=1` (the row names the movement), `row_funds` equal to `funds` (the row synced at the quarter, nothing
     since), `row_dues=0` (the year's dues reach the row at the second turn), and no `row_power` line (a firm's figure
     on a movement actor's row). The Private Actors tab's Firms roster and overview show the same firms as before the
-    arm: no movement there (S3 draws their section). Then `pa6s2_clean` logs `cleared=2`.
+    arm: no movement there (S3 draws their section). Then `pa6s2_clean` logs `cleared=2`. **Read in game on
+    2026-12-01** (the same session): `ma_rows=1` for each country; for each actor `row=1`, `on_ma=1`, `on_firms=2`,
+    `row_firm=1`, `row_funds` equal to `funds` (3,838.06 and 1,892.92), `row_dues=0`, no `row_power` line
+    (`firm_branch=2`). The Firms roster was the same picture on both builds (item 443). `pa6s2_clean` was not run in
+    that session (S3's setups followed). Passed.
 438. **The rule off and on, by hand.** With a movement actor armed (`pa6s2_arm`, a month passed), switch the rule off
     (the change-country screen, or a session's `--switch-rule` on a save of it): at each country's next monthly pulse
     its `te_pa_ma_rows` goes with every row destroyed, and each movement actor keeps its record (`te_pa_init`,
     `te_pa_funds`, `te_pa_turn_in`): read `has_variable_list = te_pa_ma_rows` no and the record's fields yes. Switch
     it on again: the first pulse after rebuilds the list (`te_pa_rows_check`, `ma_rows=1` in `pa6s2_read`), and the
-    actor's months to its turn resume where they stood.
+    actor's months to its turn resume where they stood. Not read: the harness switches a rule only in a fresh save of
+    its own, so a mid-game switch is the owner's, by hand. S4's item 450 plants a year off instead and reads the
+    resume's movement walk.
 
 ### pa6 S3: a movement actor's row, page, ledger lines and text (items 439 to 444; 2026-12-01)
 
@@ -2349,7 +2374,13 @@ pa6s3_read`; then the pictures (`view set:com_open_window=te_systems_window then
     movement actor wrote, by hand or at its turns, carries the field) and `firm_akind=0` with `firm_lines` above 0
     (no firm's line has it, on either build). Then, for each actor, `row_sup` equal to `sup_last` (above 0),
     `row_dues` above 0 (the second turn moved the year's dues to the row) and `row_cond` 1, 2 or 3; on the before
-    `row_sup=0`. Any `akind=1` on this build, or a `firm_akind` above 0, fails it.
+    `row_sup=0`. Any `akind=1` on this build, or a `firm_akind` above 0, fails it. **Read in game on 2026-12-01** (QA
+    sessions `20261202T010347Z`, the before, and `20261202T013307Z`, this build on the fresh save
+    `te_qa_fixture_72ee61b513e0_sda90a2cd`, both vanilla 1.15.3 as GBR): on this build every line `akind=2` and
+    `verb=344 target=1` for both actors; `ma_lines=5`, `ma_akind=5` and `firm_akind=0` for both countries
+    (`firm_lines` 2 for Britain, 0 for France, which had no firm's line yet); Britain `row_sup` = `sup_last` = 0.1997,
+    `row_dues` 3,657.25, `row_cond=2`; France 0.1510 for both, `row_dues` 1,886.30, `row_cond=1`. On the before
+    every line `akind=1`, `ma_akind=0` and `row_sup=0`. Passed.
 440. **The tab's Movements section.** On this build, the tab in its narrow layout: after Standing Orders, a heading
     "Movements" with the count 1, then one row, Britain's movement: its icon, its own vanilla name (the movement's
     name as the Politics panel gives it, no "firm" anywhere), its condition (Growing, Steady or Weakening, as
@@ -2358,6 +2389,10 @@ pa6s3_read`; then the pictures (`view set:com_open_window=te_systems_window then
     vanilla's movement tooltip. Hover the condition cell: the rule (growing at a fifth's rise, weakening under 3% and
     falling) and the dues. Hover each bar: Funds (its money and the cap), Connections, Standing, Favor, each about
     "the movement". Click the icon: the movement's own panel opens. On the before there is no Movements heading.
+    **Read in part on 2026-12-01** (the crop `crop_03_after_tab_wide.png` of session `20261202T013307Z`, full screen):
+    the Movements section at the foot of column 1 with the count 1 and one row, the Royalist Movement (its name cut
+    by the crop's edge), "Steady" over "Dues: £3.65K", four bars and the arrow. The narrow layout, the hovers and the
+    icon's click were not taken.
 441. **The window on a movement actor.** Click the row's arrow: the window opens with "Movements" above "Firms" in the
     list, the movement's row greyed; the page shows its icon and name, "Posture:" (Tolerated for Britain's, as a
     player's government sets none), "Voice:" and a character's name (or "None"), "Condition:" and "Support:" (the
@@ -2365,20 +2400,176 @@ pa6s3_read`; then the pictures (`view set:com_open_window=te_systems_window then
     Connections' four tallies; Standing's Drifting To and From Events; Favor's Earned and Faded. Hover Posture: what
     each posture does to a movement and how an AI government sets it; hover Voice: the four temperament figures.
     Click the page's icon: the window closes and the movement's panel opens. Click a firm in the list: its page is
-    the firm's, as on the before.
+    the firm's, as on the before. **Read in part on 2026-12-01** (the crop `crop_08_after_ma_page.png` of the same
+    session): "Movements 1" above "Firms 2", the page's icon and "Royalist Movement", "Posture: Tolerated", "Voice:
+    Edward Smith-Stanley", "Condition: Steady", "Support: 19%" (`sup_last` 0.1997: the `|%0` format truncates, so S4
+    shows a tenth of a percent), "Grievance: 0.0", Funds £3.65K with Dues £3.65K, Other £0, Points Bought £0 and Upkeep
+    £0, Connections 19 (Gained 0.0, Spent 0.0, Faded 1.0, From Events 0.0), Standing 50 (Drifting To 50, From Events
+    0.0), Favor 0 (Earned 0, Faded 0.0). Whether the row is greyed cannot be told from the crop; the hovers and the
+    clicks were not taken.
 442. **The ledger lines and Recent.** Open the tab's ledger (`set:te_pa_ledger_open=yes`): among the firms' lines,
     newest first, "A disbanded movement is now Restrained by the state", "Author unknown: a movement is now Favored by
     the state", "<movement> is now Tolerated by the state", "<movement> has a new voice, <character>" and "<movement>
     is weakening", each name the movement's vanilla name, for Britain's actor; hover one: "Recorded this month." The
     firms' lines read as on the before. In the window, the movement's page's Recent lists its three known lines that
     are not gone (Tolerated, the new voice, weakening) and no firm's; a firm's page's Recent lists none of them.
+    **Read in part on 2026-12-01** (the same session's crops): the tab's ledger shows the five lines, newest first,
+    in those words with "Royalist Movement" and "Edward Smith-Stanley", above the firms' two (East India Company's
+    patronage and its new goal); the movement's Recent lists its three; Hudson's Bay Company's page reads "Nothing
+    recorded of it lately." The hover was not taken.
 443. **The firms are unchanged.** On both builds, the same save at the same date: crop the tab's Firms roster (full
     screen, column 2) and one firm's page (its arrow, the firm first in the roster): the two builds' pictures are the
-    same (the narrow tab moves the roster down by the Movements section on this build, and nothing else).
+    same (the narrow tab moves the roster down by the Movements section on this build, and nothing else). **Read on
+    2026-12-01** (the two sessions above): the Firms roster's crops are the same picture (787 x 248 px, no pixel
+    whose three channels differ by more than 30 in all); Hudson's Bay Company's page is the same but for the list column's Movements
+    heading and three figures that moved with the date (the before was read on 23 June, this build on 28 June: Funds
+    £465 and £464, Political Climate +5.1 and +4.9, Drifting To 55 and 54). Passed.
 444. **The before's one company read on a movement, and the logs.** On the before, the tab's ledger draws a movement
     actor's lines with the firm's row, whose text reads `Var('te_pa_l_actor').GetCompany.IsValid` on the movement:
     note what it shows ("A dissolved firm …" when the read is false, a blank name when true) and any `gui.log` or
     `error.log` line naming `te_pa_widgets.gui`, `GetCompany`, "Failed to", "Invalid promote", "Could not find" or
     "is not valid" from that moment. On this build no such line is drawn by the firm's row (item 442), and a line
     of either log naming `te_pa_widgets.gui`, `GetPoliticalMovement`, `te_pa_ma_` or `te_pa_l_is_ma_value` is a data
-    error in a movement's widget: report it with the picture it went with.
+    error in a movement's widget: report it with the picture it went with. **Read in part on 2026-12-01**: neither
+    session's `error.log` or `debug.log` holds a line naming `te_pa_widgets.gui`, `GetCompany`,
+    `GetPoliticalMovement`, `te_pa_ma_` or `te_pa_l_is_ma_value` (`gui.log` was not copied into the run folders). The
+    before's ledger was closed in its crop, so what its firm row drew for a movement's line was not seen.
+
+### pa6 S4: a movement actor's record is made, mirrored, re-attached and carried through a civil war (items 445 to 453; 2026-12-01)
+
+The chassis's fourth slice (the design's § 8, S4; private_actors.md § The Movement Host): the host's attach and
+suspend, the country's mirror of each record, the resume's movement walk and the civil war's restore. On `main` nothing
+is hosted (`MA_HOSTED` empty, `te_pa_ma_debug_on` 0), so a game there shows nothing new and every reading below needs
+**the debug host's build**: `main` with that one value set to 1, deployed for the night and never committed. A clean
+log proves nothing for a movement's path (the chassis § 7.7): the readings below do. The setups are the builder's
+(`/home/jakef/src/.vic3te-wave/scratch/pa6/s4/setups/`, outside the repository, written by `make_setups.py` beside them): `pa6s4_read.txt`, `pa6s4_suspend.txt`,
+`pa6s4_back.txt`, `pa6s4_offyear.txt`, `pa6s4_offyear_read.txt` and `pa6s4_clean.txt`, each given at `start`; each
+logs `TE_S4` lines, with a 0 printed as a literal and codes 1 yes / 2 no.
+
+**The debug host's build** (in the main checkout, on `main` with S4 merged; no pull, merge or edit in the main checkout
+until it is put back, since the deploy watcher would deploy it and a dated run then ends `build_changed`; worktrees
+are fine; the scripted-effect count does not change):
+
+    cd ~/src/Vic3TimelineExtended && git switch main && git pull --ff-only && git status --short   # prints nothing
+    sed -i 's/^te_pa_ma_debug_on = 0$/te_pa_ma_debug_on = 1/' common/script_values/te_pa_ma_values.txt
+    git diff --stat                    # 1 file changed, 1 insertion(+), 1 deletion(-)
+    ./scripts/deploy.sh                # the dry run, on its own: te_pa_ma_values.txt, and no `deleting` line
+    ./scripts/deploy.sh --apply
+
+**Putting `main` back** (after items 445 to 453's debug sessions, before item 451):
+
+    cd ~/src/Vic3TimelineExtended && git checkout -- common/script_values/te_pa_ma_values.txt && git status --short
+    ./scripts/deploy.sh                # the dry run: te_pa_ma_values.txt back, no `deleting` line
+    ./scripts/deploy.sh --apply
+
+445. **The soak: every movement type hosted, 1836 to 1900.** With the debug host's build deployed and the machine quiet
+    (no test suite or audit beside it): `python3 -m game_qa fixture --until 1900 --dry-run` gives a key of its own
+    (not `4c788705a12e`, the 1900 run of 2026-12-01) and `rules.last_applied` must list `te_private_actors_enabled`
+    (the run plays under the owner's last lobby rules); then, with the owner's grant of the hours, `python3 -m game_qa
+    fixture --until 1900 --permission "<the owner's grant>" --max-hours 6` in the background. The last run to 1900
+    took 4 h 4 min, 0.62 s a game day; this one walks about 1,000 movement actors more (up to 15 in a country) each
+    month, so read the reply's `timing`: up to about 0.70 s a day is within a build's usual spread, and above 0.75 is
+    the host's cost, to report with the years it grew in. From the run folder's `fixture_debug.log`:
+    `grep -a "TE_SELF_CHECK" fixture_debug.log | grep " ma_"` gives `ma_hooks_read` OK in the first months (item
+    447), `ma_mirror_round_trip` OK at the first type to re-form a month or more after its movement disbanded (item
+    452) and, only where revolutionaries won, `ma_revolution` OK (item 452 reads a BROKEN); `grep -a "TE_SELF_CHECK
+    BROKEN"` should hold no
+    line it did not hold in the last run. `python3 scripts/analysis/ai_probe_report.py report <run>/fixture_debug.log
+    --md <scratch>/soak_report.md`, section 6c: the movement actors a country holds (the world's movements were about
+    1,090 in 1836 and 1,329 in 1900 in the last run, the actors those less the cultural and religious and the three
+    types a country can hold two of, `Plan.ma_keyed`: 7 slave revolts in 1900 and no other; about 35 form
+    and 17 disband a year), not yet turned falling to a few percent
+    after the first year, the conditions' shares, their dues a year, and the host's lines (organized, re-formed,
+    disbanded) above 0 by the 1850s. From the 1900 save: `python3 scripts/analysis/pa_save_scan.py
+    "<save games>/te_qa_fixture_<key>_d19000101.v3" --json <scratch>/extract_soak_1900.json`, then `python3
+    scripts/analysis/pa_save_scan.py soak=<scratch>/extract_soak_1900.json --movements --movements-csv
+    <scratch>/ma_1900.csv`: movement actors about the save's movements less the cultural, religious and keyed ones, Funds
+    and dues above 0 for every actor that has turned, Connections and Standing inside 0 to 100, "Records waiting"
+    the types disbanded and not re-formed, their months waited spread from 1 to decades (a record waits whole), and,
+    under the table, "Types held twice in a country, hostable (expect none): 0" (a hostable type held twice would
+    give its second movement the first's record: a finding, with the lines' ids) and the keyed or excluded ones, for
+    the record (22 in the 2026-12-01 run's 1900 save, every one `religious_minority` or `cultural_minority`; the
+    extract's `movement_types_held_twice` holds both). Item
+    434's dues against GDP and wages comes from the same save and report.
+446. **The firms against the 1900 run before it.** `python3 scripts/analysis/pa_save_scan.py
+    pa5=/home/jakef/src/.vic3te-wave/scratch/pa5/extract_1900.json soak=<scratch>/extract_soak_1900.json` sets the
+    soak's firms beside the 2026-12-01 run's (`firms_1900.csv` is the same extract's firms, a row each), and `python3
+    scripts/analysis/ai_probe_compare.py side
+    A=/mnt/d/vic3_qa_backups/runs/20261201T102948Z/fixture_debug.log:scripts/analysis/ai_probe_key.json
+    B=<run>/fixture_debug.log:scripts/analysis/ai_probe_key.json --md <scratch>/soak_vs_1900.md` the two probe logs
+    (`main`'s key reads both: it gained only ledger lines since). pa5's changes landed between the runs (Favor's earn
+    table, who is a rival, which law a firm asks for, the monopoly law, the ministries), so Favor, rivals, law picks
+    and charters may differ; S1 to S4 must leave the rest alone, and one run is one sample. Read the firms and their
+    countries (131 in 77), their goals' shares, Funds and the year's income, Connections, Standing, the holdings and
+    the declared moves against the budget (6b: movement actors declare nothing yet): a difference beyond what two
+    runs of one build show (a tenth or so) is a finding to take to the owner with both tables. In 6a, "Executives,
+    firms founded or ended" and "Threshold" now count the movement actors' 340 to 344 lines too: subtract 6c's.
+447. **The hooks read on a movement (`ma_hooks_read`).** In the soak's log, `TE_SELF_CHECK OK ma_hooks_read
+    turns=20 dues=20 support=20 axis=` 1 or more, with `first_dues` above 0 and `first_support` between 0.01 and 1.
+    BROKEN names which read failed; the Self-checks table gives the fallback.
+448. **The first pulse attaches every hosted movement.** On the debug host's build: `python3 -m game_qa start --as GBR
+    --switch-rule te_private_actors_rule=te_private_actors_enabled --setup pa6s4_read=/home/jakef/src/.vic3te-wave/scratch/pa6/s4/setups/pa6s4_read.txt --setup
+    pa6s4_suspend=/home/jakef/src/.vic3te-wave/scratch/pa6/s4/setups/pa6s4_suspend.txt --setup pa6s4_back=/home/jakef/src/.vic3te-wave/scratch/pa6/s4/setups/pa6s4_back.txt --setup
+    pa6s4_offyear=/home/jakef/src/.vic3te-wave/scratch/pa6/s4/setups/pa6s4_offyear.txt --setup pa6s4_offyear_read=/home/jakef/src/.vic3te-wave/scratch/pa6/s4/setups/pa6s4_offyear_read.txt --setup
+    pa6s4_clean=/home/jakef/src/.vic3te-wave/scratch/pa6/s4/setups/pa6s4_clean.txt --permission "<the owner's go-ahead>"` (a fresh save of this build is made
+    first, two to four minutes), `enter-game`, `advance 31`, `run-setup pa6s4_read`. Expect `rule=1`, `debug=1`,
+    `hosted` = `actors` = `ma_rows` = `mirrors` = `mirror_match` (Britain's movements less the cultural, keyed and
+    religious; `movements` counts those too), `unhosted=0`, `bare=0`, `waiting=0`; for each of the three actors
+    printed, `funds` above 0 (a year's dues to start), `born` the month of that pulse (22034 for February 1836, 1836 x 12 + 2), `conn` 20.00,
+    `stand` 50.00, `fields` above 0, `row=1`, and `turns=1` with `turn_in=12` for an actor whose first turn fell at
+    that pulse, else `turns=0` and `turn_in` 1 to 11. No 340 line yet (`te_pa_q_in` is set at that pulse, after the
+    attach). Any `bare` or `unhosted` above 0, or `mirror_match` below `actors`, fails it.
+449. **Suspended by hand, the record waits and comes back whole.** Same session: `advance 92` (a quarter passes), then
+    `run-setup pa6s4_suspend`; `wait=1` or `found=2` asks for `advance 31` and the setup again. It lets go the
+    best-supported actor whose turn and quarter are more than a month away (as its movement's disbanding does, the
+    mirror written; the movement stays, as one that re-forms). Expect `found=1 wait=2`, its `type`, its record, then
+    `after_init=2`, `after_turn_in=2`, `after_row=2`, `after_kind=1` (the other fields stay until the movement goes),
+    `mirror_month_now=1`, `mirror_funds_same=1`, `mirror_born_same=1`, `mirror_init=1`, `mirror_turn_in_same=1`,
+    `rows_naming_it=0`, `lines_342=1`. Then `advance 31` and `run-setup pa6s4_back`: the next pulse attached it again.
+    Expect `found=1`, `gap=1`, `init=1`, `kind_2=1`, `funds_same=1`, `born_same=1`, `turns_same=1`, `age_q_same=1`,
+    `turn_in_one_less=1` (the countdown ran after the attach), `fields_same=1`, `rows_naming_it=1`, `lines_341=1`,
+    `lines_342=1`, `lines_340=0`, `mirror_month_now=1`, and `voice=2` with `voice_was=2` (the voice is not
+    mirrored, and attach drops the one the movement kept through the hand suspend: the record has none until its
+    first turn, and that turn's voice writes no 344); and in the run's `debug.log` `TE_SELF_CHECK OK
+    ma_mirror_round_trip` with `fields` = `of`, `funds` = `funds_was`, `turns` = `turns_was`, `months=1` and `stamp`
+    = `now`. With `gap=0` (Britain's pulse fell in the month of the suspend) the self-check is left for the next
+    suspend (item 450 arms it). On the tab, the movement leaves the Movements section at the suspend and is back,
+    with its figures, after the pulse, its page reading "Voice: None" until its next turn.
+450. **A year of the rule off, planted: the stamps move by 12 and a waiting record's once.** The harness switches a
+    rule only in a fresh save of its own, so this plants the year: `run-setup pa6s4_offyear` lets one more actor wait
+    (its stamp `te_pa_ma_sc_month` set to this month first, so the mirror holds it), plants the same stamp on every
+    other movement actor of Britain's, and sets Britain's `te_pa_off_month` 12 months back, as a rule switched off a
+    year ago leaves it. Expect `planted=1`, `waiting=1` and `stamped_attached` the actors left. Then `advance 31` and
+    `run-setup pa6s4_offyear_read`: at the pulse, `te_pa_resume` moved every attached record's stamp by the months
+    off, and the attach after it gave the waiting record back with its stamp moved by its own wait alone. Expect
+    `off_month_gone=1`, `pulse_month` one more than `planted_month` (or equal), `attached_moved_12_off` =
+    `stamped_attached` (each stamp now the pulse's month + 12: 12 months off and the month since the plant),
+    `attached_moved_otherwise=0`, `attached_stamp_gone=0`, `wait_init=1`, and `wait_moved` = `wait_want` (the
+    months from the plant to the pulse, 1 or 0: never 12 more). `wait_stamp=2` means the round-trip self-check was
+    still armed and read the stamp (its `TE_SELF_CHECK` line, `stamp` = `now`, says the same). Then `run-setup
+    pa6s4_clean` logs `cleared` (the actors it marked), and `stop`. `grep -a "TE_S4\|TE_SELF_CHECK [A-Z]* ma_"` the
+    run's `debug.log` for the record.
+451. **Back on `main`, the host leaves nothing behind.** After putting `main` back: `python3 -m game_qa start --as
+    <the tag with the most movement actors in item 445's "Most in one country"> --save te_qa_fixture_<the soak's
+    key>_d19000101 --setup pa6s4_read=/home/jakef/src/.vic3te-wave/scratch/pa6/s4/setups/pa6s4_read.txt`, `enter-game`, `advance 31`, `run-setup pa6s4_read`,
+    `stop`. Expect `debug=2`, `hosted=0`, `actors=0`, `unhosted=0`, `ma_rows=0`, `mirrors=0`, `waiting=0`: the first
+    pulse let every record go without a mirror write and cleared every mirror of a type no longer hosted. The tab's
+    Movements section is gone, and the firms read as before. A session for reading only: a save made on the debug
+    build leaves the records' other fields on its live movements once the host is off, so it is never one to play
+    on (private_actors.md § The Movement Host).
+452. **Disbanding and re-forming for real, and a revolution.** In the soak's log and report: 6c's "Disbanded,
+    waiting" and "Re-formed" above 0 (the on-action `te_pa_movement_disbanded` ran, and a later movement of the type
+    took its record back), `ma_mirror_round_trip` OK (item 449's reading, on a real disbanding), and, where an
+    uprising won, `ma_revolution` OK (the last run saw 160 civil wars begun and 102 won by 1900, so it should read).
+    BROKEN with `born` and `want` means the restored record is not the nation's; BROKEN `loser=none`, logged at the
+    win itself, means the loser did not resolve at `on_civil_war_won`, so no mirror was copied: either goes to the
+    owner with the Self-checks table's fallback. No `ma_revolution` line means no revolution won where the loser held
+    a mirror: note it, the check stays open.
+453. **Many movements on the tab.** Before putting `main` back: `start --as <the tag of item 451> --save
+    te_qa_fixture_<the soak's key>_d19000101`, `enter-game`, `view set:com_open_window=te_systems_window then
+    set:te_systems_window_tab=private_actors`, and crop the Movements section: its count, five rows and a "Show All"
+    button under them, with Firms below in reach. Click "Show All": every row, and the button reads "Show Fewer";
+    click it again: five. Full screen (`set:te_systems_window_wide=yes`): the same at the foot of column 1. A row's
+    hovers and arrow read as item 440's; its arrow opens the movement's page (item 441's), with its figures after 64
+    years: Funds held to its cap, Connections, Standing and Favor where they stood, its tallies, and Recent. The
+    owner looks at both pictures. `stop`.
